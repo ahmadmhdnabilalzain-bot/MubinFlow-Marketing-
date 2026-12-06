@@ -160,6 +160,13 @@ export type MarketingAgencyRecommendationBody =
 export const MarketingAgencyRecommendation = marketingArtifact(
   "agency-recommendation", MarketingAgencyRecommendationBody)
   .superRefine((d, ctx) => {
+    const chosen = d.envelope.clientApproval;
+    if (chosen && !/^Tier chosen: (lean|standard|ambitious|none)\./
+      .test(chosen.proof)) {
+      ctx.addIssue({ code: "custom",
+        path: ["envelope", "clientApproval", "proof"],
+        message: "the choice names the tier, or none" });
+    }
     d.envelope.reviews.forEach((r, i) => {
       if (!r.note) {
         ctx.addIssue({ code: "custom",

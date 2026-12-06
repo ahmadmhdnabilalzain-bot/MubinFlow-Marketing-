@@ -57,7 +57,10 @@ export type PilotOptions = {
   clock?: MarketingClock;
   /** Most runs for one client and period in one walk; 100 if unset. */
   maxRuns?: number;
-  /** Most agent steps run side by side in one walk; 4 if unset. */
+  /** Most agent steps run side by side in one walk; 6 if unset. Each
+   * is a model session of its own, so the limits are the machine, the
+   * model client's rate limits and the cost bound; steps on one
+   * document never run together. */
   parallel?: number;
   /** The intake sorter; a model's (`modelSorter(sdkAsk())`) if unset. */
   sorter?: MarketingIntakeSorter;
@@ -72,6 +75,9 @@ export type PilotOptions = {
   /** Only for tests: lets the folder lie inside the repository. */
   allowInsideRepository?: boolean;
 };
+
+/** Steps side by side when nothing says otherwise. */
+export const PILOT_PARALLEL = 6;
 
 const LIMITS: RunLimits = { maxTurns: 60, maxSeconds: 900,
   maxCostMicros: 5_000_000 };
@@ -149,7 +155,7 @@ function build(o: PilotOptions, host: FileHost, clock: MarketingClock) {
   const orchestrator = (owner: string, more: { maxRuns?: number } = {}) =>
     marketingOrchestrator(ports, { run: cap.run, tools, meter }, { owner,
       maxRuns: o.maxRuns ?? 100, leaseSeconds: o.leaseSeconds ?? 60,
-      ...(o.parallel === undefined ? {} : { parallel: o.parallel }),
+      parallel: o.parallel ?? PILOT_PARALLEL,
       ...more });
   return { host, ports, folder: o.folder, orchestrator,
     intake: marketingIntake(ports, { reader,

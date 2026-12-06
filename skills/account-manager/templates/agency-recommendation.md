@@ -27,9 +27,9 @@ words. No number is promised as a result.
   `creative-director`: ...; `performance-lead`: ...;
   `operations-manager`: ...
 - Sign-off: `managing-director`, <YYYY-MM-DD>
-- Client approval: <name and role>, <YYYY-MM-DD>, <the tier chosen and
-  where the proof is>
-- Release: <person>, <YYYY-MM-DD>, level <n>
+- Client choice: <name and role>, <YYYY-MM-DD>, "Tier chosen: lean |
+  standard | ambitious | none." and where the proof is
+- Release: <person>, <YYYY-MM-DD>, level <n> (made by the choice itself)
 
 ## Summary
 - Three or four sentences: what we looked at, what we think, what we

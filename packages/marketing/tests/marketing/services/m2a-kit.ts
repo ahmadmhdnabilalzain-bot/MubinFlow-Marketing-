@@ -139,7 +139,9 @@ export async function approveAsClient(r: M2aRig,
     if (!g) throw new Error("no such document");
     const m = marketingApplyMove(g.record.envelope, { kind:
       "client-approve", name: "Faisal", role: "Operations manager",
-      date: DATE, proof: "The strategy screen" }, { today: DATE,
+      date: DATE, proof: s.artifact === "agency-recommendation"
+        ? "Tier chosen: standard. The recommendation screen"
+        : "The strategy screen" }, { today: DATE,
       major: v.view.major, newerSignedOff: false });
     if (!m.ok) throw new Error(m.message);
     const w = await r.ports.store.replace(CLIENT, "document", {

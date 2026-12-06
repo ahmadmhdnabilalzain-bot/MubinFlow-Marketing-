@@ -140,8 +140,8 @@ Documents: client-brief.
 
 #### `recommendation`
 Performed by: the client.
-Gesture: approve.
-Read the agency's recommendation and choose a tier.
+Gesture: choose.
+Choose what to buy: a tier, or none.
 Documents: agency-recommendation.
 
 #### `setup`

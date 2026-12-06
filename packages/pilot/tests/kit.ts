@@ -76,6 +76,8 @@ export function answerAll(waiting: readonly { kind: string;
     if (out.some((d) => d.id === id)) continue;
     out.push({ kind, id, by: "owner", at: new Date().toISOString(),
       artifact: s.artifact, version: s.version,
+      ...(s.artifact === "agency-recommendation"
+        ? { tier: "standard" } : {}),
       ...(s.key ? { key: s.key } : {}) } as never);
   }
   return out;

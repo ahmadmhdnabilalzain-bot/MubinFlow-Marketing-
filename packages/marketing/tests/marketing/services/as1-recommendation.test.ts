@@ -61,8 +61,9 @@ describe("the agency recommends: the scripted walk of a made-up client",
         expect(rec.reviews.map((x: any) => x.by).sort())
           .toEqual([...want].sort());
         expect(rec.reviews.every((x: any) => x.note)).toBe(true);
-        expect(last?.ok && last.walk.waiting.some((s) =>
-          s.artifact === "agency-recommendation")).toBe(true);
+        const asks = last?.ok ? last.walk.waiting.filter((s) =>
+          s.artifact === "agency-recommendation") : [];
+        expect(asks.map((s) => s.kind)).toEqual(["client-approve"]);
       }, 240_000);
 
     it("starts the recommendation only after all nine are signed",

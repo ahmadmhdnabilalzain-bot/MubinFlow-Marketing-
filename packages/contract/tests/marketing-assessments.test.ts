@@ -105,4 +105,13 @@ describe("agency-recommendation", () => {
     expect(at("envelope.signOff.by", "account-manager"))
       .toBe("envelope.signOff.by");
   });
+  it("records the choice as a tier, or none", () => {
+    const ok = withPath(rec, "envelope.clientApproval", { name: "Layla",
+      role: "founder", date: "2026-12-13",
+      proof: "Tier chosen: none. Email thread" });
+    expect(firstIssuePath(MarketingAgencyRecommendation, ok)).toBe("");
+    expect(at("envelope.clientApproval", { name: "Layla", role: "founder",
+      date: "2026-12-13", proof: "Looks fine" }))
+      .toBe("envelope.clientApproval.proof");
+  });
 });

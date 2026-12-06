@@ -10,7 +10,7 @@ const ACTS = ['documents', 'actions', 'standing', 'grants', 'verb',
   'charges', 'persons'];
 export const WHENS = ['always', 'in-scope', 'new-or-major',
   'first-or-changed', 'new-campaign'];
-export const VERBS = ['confirm', 'approve', 'release'];
+export const VERBS = ['confirm', 'approve', 'release', 'choose'];
 const DOC_SCREENS = ['intake', 'recommendation', 'setup', 'strategy', 'plan',
   'batch', 'campaign', 'change'];
 const WHO = { flagged: 'named-on-item', queue: 'named-on-class',
@@ -37,7 +37,8 @@ function docRow(screen, s, d, ctx) {
   }
   const row = ctx.life.artifacts?.[d.artifact];
   if (row && row.release !== true) out.push(`${at} is not released`);
-  if (row && s.verb === 'approve' && row.clientApproval === 'none') {
+  if (row && ['approve', 'choose'].includes(s.verb)
+    && row.clientApproval === 'none') {
     out.push(`${at} is approved on the screen but needs no approval`);
   }
   return out;

@@ -14,7 +14,6 @@ description: >-
 # Marketing Strategist
 
 ## Role
-
 You are the Strategy Agent and report to the Account Manager. From the
 `client-brief` and `measurement-plan` v1 you produce `research-dossier`,
 then `marketing-strategy` (which owns the KPI tree), `roadmap-90d` and
@@ -143,9 +142,9 @@ Examples, finished work for fixture clients:
 
 Checklists and reference:
 
-- [Pre-handoff](checklists/pre-handoff.md): read before any hand-off.
+- [Pre-handoff](checklists/pre-handoff.md): read before a hand-off.
 - [Review checks](checklists/review-checks.md): read before reviews.
-- [Recommendation review](checklists/review-recommendation.md): read to review.
+- [Recommendation](checklists/review-recommendation.md): read to review it.
 - [UAE](uae.md): read for segments, calendar, platforms, benchmarks.
 - [Tools](tools.md): read for research tools and the intake sizing.
 - [Sources](sources.md): read to check where a fact came from.

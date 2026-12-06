@@ -158,8 +158,8 @@ export const MARKETING_SCREENS = {
   },
   recommendation: {
     person: "client",
-    verb: "approve",
-    gesture: "Read the agency's recommendation and choose a tier.",
+    verb: "choose",
+    gesture: "Choose what to buy: a tier, or none.",
     documents: [{ artifact: "agency-recommendation", when: "always" }],
   },
   setup: {
