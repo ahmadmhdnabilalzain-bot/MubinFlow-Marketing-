@@ -116,8 +116,9 @@ Pure rules, added to `packages/engine/src/marketing/`:
   capability data: the smallest output profile that serves them all
   (one master, one file per destination). A media job above that
   profile is refused.
-- **Content budget.** Estimate, reserve, settle: cost times the
-  multiplier against what remains; never below zero.
+- **Content budget.** Size a plan so that estimated cost times the
+  multiplier equals the budget; reserve each piece; record actual
+  cost; hold every job to its ceiling; price a top-up.
 - **Spend check** for a paid action against the boosting budget,
   what is committed and what platforms report.
 - **Due.** Which stored actions are due, inside quiet hours rules,
@@ -188,8 +189,9 @@ Services:
   the operator.
 - **Meter.** Records the actual cost of every runner and media job
   for its client, and settles it against the content budget.
-- **Billing.** Charges the card, sends the invoice, renews with
-  notice, refunds on the operator's word, calls the Finance port.
+- **Billing.** Charges the card in full at plan approval and for a
+  top-up, sends the invoice, renews with notice, refunds only on the
+  operator's word, calls the Finance port.
 - **Sync.** Refreshes tokens before they lapse; reads results and
   actual spend; compares spend to the record; applies retention.
 - **Intake.** Reads the attached files into text for the onboarding

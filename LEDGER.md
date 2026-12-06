@@ -587,3 +587,28 @@ render costs more to make and is squeezed by the platform anyway.
   destinations, and a job asking for more is refused. Money is the
   reason it is a rule: the cost of generated video rises with size
   and length, and the client pays three times that cost.
+
+### 4j. Charging, VAT and the pilot (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-11.md`.
+
+- **The content creating budget is taken in full, at once, when the
+  client approves the plan.** It is not charged in parts and nothing
+  is carried into the next month. This closes the question of
+  charging at approval or afterwards.
+- What follows, by the lead's reading: a period's content is a fixed
+  price for a stated plan. The plan is sized so that its estimated
+  cost times the multiplier equals the budget, and the pieces the
+  client approved are delivered even where a job costs more than its
+  estimate; the margin carries that difference, inside a ceiling per
+  job. One round of changes per piece is inside the price. More
+  content or more changes in the same month is a top-up, charged the
+  same way. The terms the client accepts must say plainly that the
+  month's budget does not carry over; those words are the owner's.
+- **No value added tax for now.** The operating company is below the
+  registration threshold. The invoice carries no tax line; a tax
+  number and a rate are settings for the day that changes.
+- **The pilot is the owner's own company.** It tests the quality of
+  the work and the workflow, on accounts the company owns, which
+  work before any platform has approved the application.

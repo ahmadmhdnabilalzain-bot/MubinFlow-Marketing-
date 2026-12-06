@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 10; a later file
+owner's words in `docs/direction/` (files 2 to 11; a later file
 overrides an earlier one). The rules and the parts of the core are in
 the companion, `2026-12-06-stage-3-core-design.md`. Facts about
 outside services come from `docs/research/`; a fact not verified
@@ -125,17 +125,21 @@ exists, and where scenario 1 and scenario 2 are one codebase.
   a default mix and what the ticked platforms can carry, the engine
   gives the expected count and length per kind. It is labelled an
   estimate; the approved plan states the final numbers.
-- Before a piece is made the engine estimates its cost and does not
-  start what the remaining budget cannot pay for. A job that fails
-  is not charged. At the budget the module makes nothing new,
-  publishes what is already made and approved, and tells the client.
-- **Charging.** The card is charged for the content creating budget
+- **A fixed price for a stated plan.** The plan is sized so that
+  its estimated cost times the multiplier equals the budget. The
+  card is charged for the whole content creating budget, at once,
   when the client approves the plan, on the payment provider's own
   form, into the operator's bank account; the module sends its
-  invoice with the usage behind it. What is not used is carried into
-  the next period and refunded when the client leaves. Charging
-  afterwards for actual usage is the other mode of the same service.
-  Which mode is the default is the owner's to confirm.
+  invoice. Nothing is charged in parts and nothing carries into the
+  next month (`LEDGER.md` 4j). The approved pieces are delivered
+  even where a job costs more than its estimate, inside a ceiling
+  per job; a job that fails is made again at the operator's cost.
+  One round of changes per piece is inside the price. More content
+  or more changes in the same month is a top-up, charged the same
+  way. The invoice has no tax line until the operator registers for
+  value added tax; a tax number and rate are settings.
+- The meter still records the actual cost of every job per client,
+  so the operator sees the real margin and the cost table learns.
 - **Boosting and others budget.** Spent on the client's own
   advertising account on each platform and taken by that platform
   from the client's own payment method; the platform invoices the
@@ -264,9 +268,8 @@ send or charge before it is merged.
 
 ## Open, the owner's
 
-Charging at approval or afterwards (recommended: at approval); the
-payment provider account, provider accounts and developer accounts
-in the company's name; how value added tax appears on the module's
-invoice (a question for the company's accountant); the pilot client
-(recommended: the owner's own business); the name and domain of the
-standalone product.
+The payment provider account, provider accounts and developer
+accounts in the company's name; the words of the terms a client
+accepts (that a month's budget does not carry over among them); the
+name and domain of the standalone product. Settled: the pilot is the
+owner's own company.
