@@ -7,7 +7,7 @@
 - Built from: `client-brief` v1
 - Sign-off: `performance-lead`, 2026-12-07
 
-## Looked
+## Looked at
 - Five-page site, English only, most business by referral; intake; given;
   2026-12-06 09:00
 - Home page, desktop; tharwaadvisory.example/; seen; 2026-12-06 09:12

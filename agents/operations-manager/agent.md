@@ -1863,9 +1863,8 @@ supplies with the customer's permission; never generate one.
 ### What else you handle
 
 - You consume: `proposal`, `client-brief`, `access-checklist`,
-  `onboarding-pack`, `assessment-website`, `agency-recommendation`,
-  `project-plan`, `status-report`, `task-log`, `change-order`, `sop`,
-  `agency-scorecard`.
+  `onboarding-pack`, `project-plan`, `status-report`, `task-log`,
+  `change-order`, `sop`, `agency-scorecard`.
 - You review: `agency-recommendation`.
 - You sign off: `assessment-website`, `project-plan`, `landing-page-build`,
   `qa-report`.

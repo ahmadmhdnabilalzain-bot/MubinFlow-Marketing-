@@ -1858,11 +1858,9 @@ supplies with the customer's permission; never generate one.
 
 ### What else you handle
 
-- You consume: `assessment-search`, `assessment-paid`, `assessment-conversion`,
-  `assessment-lifecycle`, `agency-recommendation`, `research-dossier`,
-  `competitor-watch`, `marketing-strategy`, `measurement-plan`, `project-plan`,
-  `work-request`, `performance-dashboard`, `performance-report`,
-  `lifecycle-report`, `sop`, `agency-scorecard`.
+- You consume: `research-dossier`, `competitor-watch`, `marketing-strategy`,
+  `measurement-plan`, `project-plan`, `work-request`, `performance-dashboard`,
+  `performance-report`, `lifecycle-report`, `sop`, `agency-scorecard`.
 - You review: `agency-recommendation`, `marketing-strategy`.
 - You sign off: `assessment-search`, `assessment-paid`, `assessment-conversion`,
   `assessment-lifecycle`, `seo-audit`, `keyword-map`, `seo-change-set`,

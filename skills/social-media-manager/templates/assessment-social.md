@@ -78,6 +78,7 @@ Up to three opportunity ids, in order, each with one line of reason.
 
 ## Hand-off
 | To | What they do next | By |
+| `account-manager` | Read it into the recommendation | YYYY-MM-DD |
 ```
 
 Rows to fill in "Hand-off": the account manager (signs it, then reads it

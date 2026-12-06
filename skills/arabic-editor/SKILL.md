@@ -116,8 +116,6 @@ Frameworks:
 - [Ear](frameworks/writing-for-the-ear.md): read when text will be spoken.
 - [Severity](frameworks/severity-ranking.md): read when writing a finding.
 Template and examples:
-- [T-arabic](templates/assessment-arabic.md): read for a new client.
-- [E-arabic](examples/rimal-assessment-arabic.md): read for one done.
 - [Template](templates/arabic-brand-sheet.md): read when structuring the sheet.
 - [Assessment](templates/assessment-arabic.md): read to write it.
 - [Rimal assessment](examples/assessment-arabic-rimal.md): read for one done.

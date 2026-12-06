@@ -118,11 +118,11 @@ export type MarketingAssessmentBody = z.infer<typeof MarketingAssessmentBody>;
 
 /** Template heading -> body key, the same for all nine. */
 export const MARKETING_ASSESSMENT_SECTIONS = {
-  "What was looked at": "looked",
+  "Looked at": "looked",
   "Findings": "findings",
   "Opportunities": "opportunities",
   "Not assessed": "notAssessed",
-  "What we advise against": "doNot",
+  "Do not": "doNot",
   "Top three": "topThree",
 } as const;
 

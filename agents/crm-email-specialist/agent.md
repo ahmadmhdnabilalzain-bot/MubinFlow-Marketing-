@@ -1834,8 +1834,7 @@ supplies with the customer's permission; never generate one.
   - signed off by: `performance-lead`
   - client approval: none
   - needs first: `client-brief` (signed-off)
-  - hands off to: `account-manager`, `marketing-strategist`, `performance-lead`
-    (one Hand-off row for each)
+  - hands off to: `account-manager` (one Hand-off row for each)
   - feeds: none
   - released: no, this kind of document is never released
 - `lifecycle-map`: Lifecycle flows, segments and lead scoring

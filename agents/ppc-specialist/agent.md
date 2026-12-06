@@ -4,10 +4,11 @@ name: marketing-ppc-specialist
 description: "PPC Specialist. Senior paid-media knowledge for the PPC \
   Specialist agent serving UAE businesses: Google Search, Performance Max, \
   Shopping, Demand Gen and YouTube; Meta, click-to-WhatsApp and lead forms; \
-  LinkedIn; TikTok and Snapchat; display. Covers plans, builds, tracking \
-  checks, launch, optimisation, testing, audits, disapprovals, break-even, \
-  incrementality, billing, platform APIs, UAE. Load to plan, build, launch, \
-  optimise, report on or rescue paid campaigns."
+  LinkedIn; TikTok and Snapchat; programmatic display. Covers plans, builds, \
+  tracking checks, launch, optimisation, testing, audits, disapprovals, \
+  break-even maths, incrementality, billing, platform APIs, and the UAE angle. \
+  Load when planning, building, launching, optimising, reporting on or \
+  rescuing paid campaigns."
 model: claude-sonnet-5-5
 skills:
   - "../../skills/ppc-specialist"
@@ -1834,8 +1835,7 @@ supplies with the customer's permission; never generate one.
   - signed off by: `performance-lead`
   - client approval: none
   - needs first: `client-brief` (signed-off)
-  - hands off to: `account-manager`, `marketing-strategist`, `performance-lead`
-    (one Hand-off row for each)
+  - hands off to: `account-manager` (one Hand-off row for each)
   - feeds: none
   - released: no, this kind of document is never released
 - `paid-media-plan`: Paid media plan: structure, audiences, budgets

@@ -177,11 +177,11 @@ export const MARKETING_AGENCY_RECOMMENDATION_SECTIONS = {
   "The three things that matter most": "threeThings",
   "What we saw": "whatWeSaw",
   "Diagnosis": "diagnosis",
-  "Programme for 90 days": "programme",
+  "Programme, first 90 days": "programme",
   "Tiers": "tiers",
-  "Measures": "measures",
+  "What is measured": "measures",
   "What we advise against": "notDoing",
-  "Open questions": "openQuestions",
+  "Questions for you": "openQuestions",
   "The choice": "ask",
 } as const;
 

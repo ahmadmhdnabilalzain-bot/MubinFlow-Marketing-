@@ -7,7 +7,7 @@
 - Built from: `client-brief` v1
 - Sign-off: `performance-lead`, 2026-12-07
 
-## Looked
+## Looked at
 - 9,400 addresses on Klaviyo, 6,100 with consent on record; welcome email only;
   intake; given; 2026-12-06 09:00
 - Home page, mobile; rimalroastery.example/; seen; 2026-12-06 09:10

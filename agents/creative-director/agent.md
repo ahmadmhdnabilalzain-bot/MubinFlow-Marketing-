@@ -1889,10 +1889,9 @@ supplies with the customer's permission; never generate one.
 
 ### What else you handle
 
-- You consume: `arabic-brand-sheet`, `assessment-copy`, `assessment-design`,
-  `assessment-arabic`, `agency-recommendation`, `research-dossier`,
-  `competitor-watch`, `marketing-strategy`, `content-pillars`, `project-plan`,
-  `work-request`, `copy-deliverable`, `production-plan`, `learning-log`, `sop`,
+- You consume: `arabic-brand-sheet`, `research-dossier`, `competitor-watch`,
+  `marketing-strategy`, `content-pillars`, `project-plan`, `work-request`,
+  `copy-deliverable`, `production-plan`, `learning-log`, `sop`,
   `agency-scorecard`.
 - You review: `agency-recommendation`, `marketing-strategy`.
 - You sign off: `arabic-brand-sheet`, `assessment-copy`, `assessment-design`,

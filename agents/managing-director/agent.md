@@ -1852,9 +1852,9 @@ supplies with the customer's permission; never generate one.
 
 ### What else you handle
 
-- You consume: `client-brief`, `resource-confirmation`, `agency-recommendation`,
-  `project-plan`, `change-order`, `client-report`, `account-plan`, `escalation`,
-  `ops-review`, `sop`.
+- You consume: `client-brief`, `resource-confirmation`, `project-plan`,
+  `change-order`, `client-report`, `account-plan`, `escalation`, `ops-review`,
+  `sop`.
 - You review: `client-report`.
 - You sign off: `agency-recommendation`, `budget-allocation`, `change-order`,
   `account-plan`, `ops-review`, `sop`.

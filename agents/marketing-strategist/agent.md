@@ -1889,10 +1889,7 @@ supplies with the customer's permission; never generate one.
 
 ### What else you handle
 
-- You consume: `client-brief`, `assessment-social`, `assessment-copy`,
-  `assessment-design`, `assessment-arabic`, `assessment-search`,
-  `assessment-paid`, `assessment-conversion`, `assessment-lifecycle`,
-  `assessment-website`, `agency-recommendation`, `measurement-plan`,
+- You consume: `client-brief`, `agency-recommendation`, `measurement-plan`,
   `project-plan`, `keyword-map`, `learning-log`, `performance-report`,
   `client-update`, `sop`.
 - You review: `agency-recommendation`.

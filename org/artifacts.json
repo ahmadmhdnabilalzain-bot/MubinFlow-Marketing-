@@ -106,8 +106,7 @@
       "inProduct": true,
       "producer": "social-media-manager",
       "consumers": [
-        "account-manager",
-        "marketing-strategist"
+        "account-manager"
       ],
       "reviewers": [],
       "signOff": "account-manager"
@@ -119,9 +118,7 @@
       "inProduct": true,
       "producer": "copywriter",
       "consumers": [
-        "account-manager",
-        "marketing-strategist",
-        "creative-director"
+        "account-manager"
       ],
       "reviewers": [],
       "signOff": "creative-director"
@@ -133,9 +130,7 @@
       "inProduct": true,
       "producer": "graphic-designer",
       "consumers": [
-        "account-manager",
-        "marketing-strategist",
-        "creative-director"
+        "account-manager"
       ],
       "reviewers": [],
       "signOff": "creative-director"
@@ -147,9 +142,7 @@
       "inProduct": true,
       "producer": "arabic-editor",
       "consumers": [
-        "account-manager",
-        "marketing-strategist",
-        "creative-director"
+        "account-manager"
       ],
       "reviewers": [],
       "signOff": "creative-director"
@@ -161,9 +154,7 @@
       "inProduct": true,
       "producer": "seo-specialist",
       "consumers": [
-        "account-manager",
-        "marketing-strategist",
-        "performance-lead"
+        "account-manager"
       ],
       "reviewers": [],
       "signOff": "performance-lead"
@@ -175,9 +166,7 @@
       "inProduct": true,
       "producer": "ppc-specialist",
       "consumers": [
-        "account-manager",
-        "marketing-strategist",
-        "performance-lead"
+        "account-manager"
       ],
       "reviewers": [],
       "signOff": "performance-lead"
@@ -189,9 +178,7 @@
       "inProduct": true,
       "producer": "cro-specialist",
       "consumers": [
-        "account-manager",
-        "marketing-strategist",
-        "performance-lead"
+        "account-manager"
       ],
       "reviewers": [],
       "signOff": "performance-lead"
@@ -203,9 +190,7 @@
       "inProduct": true,
       "producer": "crm-email-specialist",
       "consumers": [
-        "account-manager",
-        "marketing-strategist",
-        "performance-lead"
+        "account-manager"
       ],
       "reviewers": [],
       "signOff": "performance-lead"
@@ -217,9 +202,7 @@
       "inProduct": true,
       "producer": "web-developer",
       "consumers": [
-        "account-manager",
-        "marketing-strategist",
-        "operations-manager"
+        "account-manager"
       ],
       "reviewers": [],
       "signOff": "operations-manager"
@@ -231,13 +214,7 @@
       "inProduct": true,
       "producer": "account-manager",
       "consumers": [
-        "managing-director",
-        "marketing-strategist",
-        "project-manager",
-        "marketing-analyst",
-        "creative-director",
-        "performance-lead",
-        "operations-manager"
+        "marketing-strategist"
       ],
       "reviewers": [
         "marketing-strategist",

@@ -1865,9 +1865,9 @@ supplies with the customer's permission; never generate one.
 ### What else you handle
 
 - You consume: `client-brief`, `onboarding-pack`, `resource-confirmation`,
-  `agency-recommendation`, `marketing-strategy`, `roadmap-90d`,
-  `content-pillars`, `project-plan`, `work-request`, `change-order`,
-  `content-calendar`, `optimisation-plan`, `client-update`, `ops-review`, `sop`.
+  `marketing-strategy`, `roadmap-90d`, `content-pillars`, `project-plan`,
+  `work-request`, `change-order`, `content-calendar`, `optimisation-plan`,
+  `client-update`, `ops-review`, `sop`.
 - You review: `agency-recommendation`.
 - You sign off: none.
 - You approve: none.

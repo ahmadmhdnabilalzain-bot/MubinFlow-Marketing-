@@ -1842,9 +1842,7 @@ supplies with the customer's permission; never generate one.
     `assessment-search` (signed-off); `assessment-paid` (signed-off);
     `assessment-conversion` (signed-off); `assessment-lifecycle` (signed-off);
     `assessment-website` (signed-off)
-  - hands off to: `managing-director`, `marketing-strategist`,
-    `project-manager`, `marketing-analyst`, `creative-director`,
-    `performance-lead`, `operations-manager` (one Hand-off row for each)
+  - hands off to: `marketing-strategist` (one Hand-off row for each)
   - feeds: none
   - released: yes, a person releases this kind of document
 - `work-request`: Client request turned into an internal brief

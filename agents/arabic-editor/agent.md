@@ -1846,8 +1846,7 @@ supplies with the customer's permission; never generate one.
   - signed off by: `creative-director`
   - client approval: none
   - needs first: `client-brief` (signed-off)
-  - hands off to: `account-manager`, `marketing-strategist`, `creative-director`
-    (one Hand-off row for each)
+  - hands off to: `account-manager` (one Hand-off row for each)
   - feeds: none
   - released: no, this kind of document is never released
 

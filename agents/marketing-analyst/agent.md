@@ -1890,12 +1890,11 @@ supplies with the customer's permission; never generate one.
 
 ### What else you handle
 
-- You consume: `client-brief`, `access-checklist`, `agency-recommendation`,
-  `marketing-strategy`, `budget-allocation`, `project-plan`, `task-log`,
-  `publishing-log`, `engagement-log`, `paid-media-plan`, `campaign-build`,
-  `experiment-plan`, `landing-page-build`, `qa-report`, `lifecycle-map`,
-  `email-campaign`, `social-report`, `ranking-report`, `paid-report`,
-  `lifecycle-report`, `sop`.
+- You consume: `client-brief`, `access-checklist`, `marketing-strategy`,
+  `budget-allocation`, `project-plan`, `task-log`, `publishing-log`,
+  `engagement-log`, `paid-media-plan`, `campaign-build`, `experiment-plan`,
+  `landing-page-build`, `qa-report`, `lifecycle-map`, `email-campaign`,
+  `social-report`, `ranking-report`, `paid-report`, `lifecycle-report`, `sop`.
 - You review: `agency-recommendation`, `competitor-watch`, `campaign-build`,
   `paid-report`.
 - You sign off: none.

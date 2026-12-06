@@ -7,7 +7,7 @@
 - Built from: `client-brief` v1
 - Sign-off: `performance-lead`, 2026-12-07
 
-## Looked
+## Looked at
 - Inherited Google Ads account, one broad campaign, calls untracked; intake;
   given; 2026-12-06 09:00
 - Break-even: AED 45 a booked job; 46% of leads book; intake; given; 2026-12-06

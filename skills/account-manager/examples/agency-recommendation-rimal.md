@@ -15,7 +15,6 @@
   `performance-lead`: agree, 2026-12-06; `operations-manager`: agree,
   2026-12-06
 - Sign-off: `managing-director`, 2026-12-06
-- Client choice: Waiting.
 
 ## Summary
 - We looked at the store, the posts, the emails and the ads from

@@ -118,8 +118,6 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Ranking signals](frameworks/ranking-signals.md): read on "algorithm" claims.
 - [Bilingual](frameworks/bilingual-posting.md): read for Arabic, English.
 ## Templates
-- [T-social](templates/assessment-social.md): read for a new client.
-- [E-social](examples/rimal-assessment-social.md): read for one done.
 - [content-calendar](templates/content-calendar.md): read for the calendar.
 - [video-brief](templates/video-brief.md): read for a video brief.
 - [community-rules](templates/community-rules.md): read for the rules.

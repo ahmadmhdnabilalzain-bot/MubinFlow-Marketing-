@@ -115,8 +115,6 @@ Frameworks:
 
 Templates, checklists, examples:
 
-- [T-design](templates/assessment-design.md): read for a new client.
-- [E-design](examples/rimal-assessment-design.md): read for one done.
 - [design-deliverable](templates/design-deliverable.md):
   read when assembling any output.
 - [production-plan](templates/production-plan.md): read to plan a media piece.

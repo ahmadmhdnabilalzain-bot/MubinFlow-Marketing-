@@ -7,7 +7,7 @@
 - Built from: `client-brief` v1
 - Sign-off: `performance-lead`, 2026-12-07
 
-## Looked
+## Looked at
 - A booking is a consultation by phone or WhatsApp; no CRM; tracking counts page
   views; intake; given; 2026-12-06 09:00
 - Home page, mobile; sahaab.example/; seen; 2026-12-06 09:10

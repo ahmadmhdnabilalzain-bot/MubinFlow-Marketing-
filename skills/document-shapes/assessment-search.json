@@ -1,11 +1,11 @@
 {
   "artifact": "assessment-search",
   "headings": [
-    {"heading": "What was looked at", "key": "looked"},
+    {"heading": "Looked at", "key": "looked"},
     {"heading": "Findings", "key": "findings"},
     {"heading": "Opportunities", "key": "opportunities"},
     {"heading": "Not assessed", "key": "notAssessed"},
-    {"heading": "What we advise against", "key": "doNot"},
+    {"heading": "Do not", "key": "doNot"},
     {"heading": "Top three", "key": "topThree"}
   ],
   "headerKeys": [],

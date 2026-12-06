@@ -17,7 +17,7 @@ block below; the notes outside it are for the author.
 - Built from: `client-brief` v<n>
 - Sign-off: `performance-lead`, <YYYY-MM-DD>
 
-## Looked
+## Looked at
 One line per thing looked at, in the form
 `- what; where; how; when`, wrapped lines indented two spaces.
 Things to list: the results page for each money query (adverts shown, who bids,

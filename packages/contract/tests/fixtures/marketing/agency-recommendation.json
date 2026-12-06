@@ -1,5 +1,5 @@
 {
-  "_from": "skills/account-manager/examples/rimal-agency-recommendation.md",
+  "_from": "skills/account-manager/examples/agency-recommendation-rimal.md",
   "envelope": {
     "artifact": "agency-recommendation",
     "client": "Rimal Roastery",

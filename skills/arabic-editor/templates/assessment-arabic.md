@@ -79,6 +79,8 @@ Up to three opportunity ids, in order, each with one line of reason.
 
 ## Hand-off
 | To | What they do next | By |
+| `creative-director` | Sign it off, or return it | YYYY-MM-DD |
+| `account-manager` | Read it into the recommendation | YYYY-MM-DD |
 ```
 
 Rows to fill in "Hand-off": the creative director (signs); the account
