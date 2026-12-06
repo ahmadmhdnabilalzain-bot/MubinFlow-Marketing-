@@ -66,7 +66,8 @@ State which agents the Operations Manager confirmed and when.
 ## 9. Client inputs and dependencies
 
 Each input the client owes: item, client owner, due date, tasks that
-wait for it, stop rule date ([client input chasing](../playbooks/client-input-chasing.md)).
+wait for it, stop rule date
+([client input chasing](../playbooks/client-input-chasing.md)).
 External dependencies (regulator, platform) with their published
 durations and the source tag.
 
