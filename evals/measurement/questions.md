@@ -160,8 +160,9 @@ percent power, 5 percent two-sided. Sample per group and total?
 ### Q23
 Planned 50/50 split; observed 50,000 and 48,800. Is it a sample-ratio
 mismatch?
-- Answer: chi-square 14.57, p about 0.00013, below the 0.0005 alarm
-  threshold: yes; do not read the result, find the cause.
+- Answer: chi-square 14.57, p about 0.00013, below 0.001: yes; do not
+  read the result, find the cause. (Between 0.001 and 0.01: flag and
+  recheck, provisional only.)
 - File: test-statistics.md
 
 ### Q24

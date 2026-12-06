@@ -185,11 +185,14 @@ analysis after a flat result is a search for noise.
 If a test is meant to split 50/50 and the observed split differs by more
 than chance allows, the data are broken, and the result cannot be
 trusted. Check with a chi-square goodness-of-fit test [S106][S107].
-Microsoft Research fails an experiment at p below 0.0005, which it calls
-conservative [S106]. Other tools use 0.001 or 0.01 [unverified:
-search results only]; the pack's default is 0.0005, and any value
-below 0.001 is a hard stop. If you cannot open the source, the rule
-still stands: a split that far from plan is not chance.
+Microsoft Research fails an experiment at p below 0.0005, which it
+calls conservative [S106]; other tools use 0.001 or 0.01 [unverified:
+search results only].
+
+**The rule (default, one sentence): do not read a test result when the
+sample-ratio p-value is below 0.001; between 0.001 and 0.01, flag it,
+find the cause and recheck before any decision, reading the result only
+as provisional; at 0.01 or above, carry on.** [judgment]
 
 ### Worked example 4
 
@@ -197,7 +200,8 @@ Planned 50/50; observed 50,000 control and 48,800 variant (98,800).
 - Expected 49,400 each.
 - Chi-square = (50,000 - 49,400)^2 / 49,400 + (48,800 - 49,400)^2 /
   49,400 = 7.29 + 7.29 = 14.57 with 1 degree of freedom.
-- p = 0.00013, below 0.0005: SRM alarm.
+- p = 0.00013, below 0.001: stop. (A p of about 0.003 would be
+  flagged and rechecked, not stopped.)
 Do not read the result. Look for causes: bucketing or identifier faults,
 a redirect in one arm that drops visitors, tag firing differing by arm,
 log joins, filters applied to one arm, uneven ramp-up [S106]. Fix,
