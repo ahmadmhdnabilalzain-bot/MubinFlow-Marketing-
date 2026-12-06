@@ -98,8 +98,9 @@ describe("the trade licence", () => {
     const m = (await r.list(r.client, "customer-material"))[0];
     expect(m.textData).toBe("Medical clinic");
     const t: any = await r.host.ports.audit.list(r.client);
+    // one for the attached file, one for the verdict
     expect(t.entries.filter((e: any) => e.kind === "setting"))
-      .toHaveLength(1);
+      .toHaveLength(2);
   });
   it("is one answer for twenty at once and two instances", async () => {
     const r = await rig();
@@ -113,7 +114,7 @@ describe("the trade licence", () => {
     expect(await r.list(r.client, "customer-material")).toHaveLength(1);
     const t: any = await r.host.ports.audit.list(r.client);
     expect(t.entries.filter((e: any) => e.kind === "setting"))
-      .toHaveLength(1);
+      .toHaveLength(2);
     expect((await advice(r))).toHaveLength(1);
   });
   it("refuses with no profile and another client's file",
