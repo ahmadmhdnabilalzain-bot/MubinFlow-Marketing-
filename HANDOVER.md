@@ -167,7 +167,9 @@ Stage 3 is designed and planned; part 3A has begun.
   `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Facts:
   `docs/research/`.
 - Merged since: delivery ceilings in `platform-specs`; the
-  `video-editing` pack (26 packs now validate).
+  `video-editing` and `media-generation` packs (27 packs now
+  validate; `media-generation` is not yet linked from the role
+  packs, so no agent file carries it).
 - Merged: unit A0, the policy map (`docs/standards/product-policy.md`
   and its parts are generated from `org/`).
 - Running or waiting for review when this was written: units A1, A2
