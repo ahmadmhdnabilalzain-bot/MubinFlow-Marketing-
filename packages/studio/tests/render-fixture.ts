@@ -20,7 +20,7 @@ export function piece(o: PieceOptions = {}): Record<string, unknown> {
   const frames = o.frames ?? 40;
   const half = Math.floor(frames / 2);
   const props = { size: o.size ?? 150, y: 0.5, duration: 8,
-    panel: o.panel ?? 'none' };
+    panel: o.panel ?? 'solid' };
   return {
     canvas: { width: 1080, height: 1920, fps: 30, frames }, safe: SAFE,
     render: { blurSamples: o.blurSamples ?? 3, shutter: 0.5,
