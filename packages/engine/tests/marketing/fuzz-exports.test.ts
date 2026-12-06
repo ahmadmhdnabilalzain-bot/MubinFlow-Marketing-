@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
+import { INHERITED } from "./inherited";
 import * as release from "../../src/marketing/release";
 import * as carry from "../../src/marketing/carry-out";
 import * as cover from "../../src/marketing/standing-cover";
@@ -27,6 +28,12 @@ describe("no export throws, alone or paired with {} and null", () => {
         expect(() => fn(...args)).not.toThrow();
       }
     }), { numRuns: 400 });
+    for (const s of INHERITED) {
+      for (const args of [[s], [s, {}], [s, null], [{}, s], [null, s],
+        [s, s]]) {
+        expect(() => fn(...args)).not.toThrow();
+      }
+    }
     for (const args of [[], [undefined], [null], [{}], [{}, {}],
       [null, null], [undefined, undefined]]) {
       expect(() => fn(...args)).not.toThrow();

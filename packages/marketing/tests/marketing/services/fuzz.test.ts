@@ -1,6 +1,10 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { rig } from "./kit";
+import { INHERITED } from "./inherited";
+
+const inheritedValues = () => INHERITED.flatMap((s) => [s, { client: s,
+  action: s, artifact: s, platform: s, piece: s, id: s, kind: s, type: s }]);
 
 const walk = (o: object) => Object.entries(o)
   .filter(([, v]) => typeof v === "function") as
@@ -32,7 +36,8 @@ describe("no method throws, whatever it is given", () => {
         }), { numRuns: 60 });
       }
       for (const [name, f] of methods) {
-        for (const v of [null, undefined, 0, "x", [], {}]) {
+        for (const v of [null, undefined, 0, "x", [], {},
+          ...inheritedValues()]) {
           expect(typeof (await f(v)).ok, name).toBe("boolean");
         }
       }

@@ -219,7 +219,8 @@ async function boost(ctx: MarketingConnectorCtx, run: Run, cap: unknown,
     || fils(i.amount) > fils(i.total)) return bad("amount or total");
   if (!x) return missing();
   if (x.client !== client) return other();
-  if (!(FAMILY[i.platform] ?? []).includes(x.post.platform)
+  const family = Object.hasOwn(FAMILY, i.platform) ? FAMILY[i.platform]! : [];
+  if (!family.includes(x.post.platform)
     || x.state !== "public") {
     return bad("that post cannot be boosted on this platform");
   }
