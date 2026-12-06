@@ -121,3 +121,10 @@ export async function plannedRig(more: object = {}, stated?: any) {
   if (!s.ok) throw new Error(s.message);
   return r;
 }
+
+/** A stored document and its version, found by its artifact. */
+export async function getDoc(r: Rig, artifact: string) {
+  const l: any = await r.host.ports.store.list(r.client, "document",
+    (d: any) => d.envelope.artifact === artifact);
+  return l.records[0] as { record: any; version: number };
+}

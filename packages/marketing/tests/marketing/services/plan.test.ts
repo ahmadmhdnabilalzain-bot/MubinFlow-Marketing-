@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { marketingPlan } from "../../../src/marketing";
-import { PLAN_DOCS, peopleRig, setSwitch, storePlanDocs, document }
+import { PLAN_DOCS, document, getDoc, peopleRig, setSwitch, storePlanDocs }
   from "./people-kit";
 import { uid } from "./kit";
 
@@ -18,8 +18,8 @@ async function fresh(more: object = {}) {
 const list = async (r: any, c: string) =>
   ((await r.host.ports.store.list(r.client, c)) as any).records
     .map((x: any) => x.record);
-const status = async (r: any, a: string) => ((await r.host.ports.store
-  .get(r.client, "document", `${a}/1`)) as any).record.envelope.status;
+const status = async (r: any, a: string) =>
+  (await getDoc(r, a)).record.envelope.status;
 const sw = async (r: any) => ((await r.host.ports.store
   .get(r.client, "switch", r.client)) as any).record;
 const SET = { client: "demo-bakery", period: "2026-12" };

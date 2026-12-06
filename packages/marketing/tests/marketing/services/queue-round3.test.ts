@@ -3,7 +3,7 @@ import { MARKETING_SCREENS } from "@payroll/contract";
 import { marketingPlan, marketingQueue } from "../../../src/marketing";
 import { action, fx, uid } from "../kit";
 import {
-  PLAN_DOCS, peopleRig, plannedRig, setSwitch, storePlanDocs, storePost,
+  PLAN_DOCS, getDoc, peopleRig, plannedRig, setSwitch, storePlanDocs, storePost,
 } from "./people-kit";
 
 const SET = { client: "demo-bakery", period: "2026-12" };
@@ -88,8 +88,7 @@ describe("2. a document edited after it was shown is not released", () => {
   it("refuses the whole settle", async () => {
     const r = await fresh();
     await paidPending(r);
-    const g: any = await r.host.ports.store.get(r.client, "document",
-      "content-calendar/1");
+    const g: any = await getDoc(r, "content-calendar");
     const body = structuredClone(g.record.body);
     expect(tweak(body)).toBe(true);
     const w = await r.host.ports.store.replace(r.client, "document",
@@ -107,8 +106,7 @@ describe("2. a document edited after it was shown is not released", () => {
     r.say.charge = { state: "failed" };
     await r.plan.approve(await approveIn(r));
     delete r.say.charge;
-    const g: any = await r.host.ports.store.get(r.client, "document",
-      "content-calendar/1");
+    const g: any = await getDoc(r, "content-calendar");
     const body = structuredClone(g.record.body);
     tweak(body);
     await r.host.ports.store.replace(r.client, "document",

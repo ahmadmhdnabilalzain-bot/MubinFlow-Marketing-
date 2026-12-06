@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingPayloadHash } from "@payroll/contract";
 import { marketingQueue } from "../../../src/marketing";
-import { storePost, peopleRig, setSwitch, storePlanDocs, document }
+import { getDoc, storePost, peopleRig, setSwitch, storePlanDocs, document }
   from "./people-kit";
 
 const pair = (a: any) => ({ action: a.id, hash: a.payload.hash });
@@ -109,8 +109,7 @@ describe("a document of the client", () => {
     const b: any = await r.queue.releaseDocument({ session: r.owner,
       client: r.client, artifact: "client-brief", version: 1 });
     expect(b).toMatchObject({ ok: true, status: "released" });
-    const g: any = await r.host.ports.store.get(r.client, "document",
-      "client-brief/1");
+    const g: any = await getDoc(r, "client-brief");
     expect(g.record.envelope.release.by).toBe("Sam Owner");
   });
   it("is refused to a member and to the operator", async () => {
