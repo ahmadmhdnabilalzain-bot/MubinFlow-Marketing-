@@ -1110,3 +1110,36 @@ changes what the owner decided.
 - **A class of action carries only its own kind of change.** A
   protective action can pause or take down, and nothing else.
 
+### 4ab. Publishable by the leader of the category (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-28.md`. He scored the
+second sample 2 out of 10 and asked whether a leading coffee brand
+would publish it. It would not, and the lead's own score was wrong.
+
+- **The bar is the category's leader, not the checklist.** A piece
+  passes only if a brand that leads its category could publish it
+  beside its own work. Measures of legibility, safe zones, loudness
+  and file format are the floor under that question, never the
+  answer to it.
+- **The judge is not the maker, and not the lead's eye alone.** A
+  finished piece is laid beside named reference pieces from leading
+  brands of the same category and judged against them. Until a
+  viewer or a person has made that comparison, the piece has no
+  score for craft.
+- **How a piece is made decides its ceiling.** A product film is
+  made from real footage or photographs of the product, or from
+  photoreal generated shots built on the client's own product
+  pictures, with designed sound. Drawing in code is for lettering,
+  graphics and assembly. A piece drawn wholly in code is a sketch of
+  the idea, or the finished work only where illustration is the
+  brand's own style.
+- **Both samples so far were drawn in code** because the product has
+  no generating account yet. They prove the measuring and the Arabic
+  lettering and nothing about craft. No further sample is made that
+  way.
+- Asked of the owner: access to the generating services the product
+  is designed on, with a spending cap, and one real product
+  photograph, so that the next sample is made the way a client's
+  would be.
+
