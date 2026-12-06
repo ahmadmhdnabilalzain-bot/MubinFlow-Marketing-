@@ -1,8 +1,9 @@
 # MubinFlow Marketing
 
-An AI marketing agency for UAE businesses: 18 agents, each with a
-senior-level knowledge pack, an org chart and a client workflow from
-onboarding to reporting. It will link into the MubinFlow platform as
+An AI marketing agency for UAE businesses: 18 agents (26 once the
+units of `LEDGER.md` 4bf are merged), each with a senior-level
+knowledge pack, an org chart and a client workflow from onboarding to
+reporting. It will link into the MubinFlow platform as
 the "Social media and digital marketing" module group. Read
 `HANDOVER.md` first; owner decisions are in `LEDGER.md`; the plan is
 `docs/plan/phases.md`.
