@@ -1,55 +1,47 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
-import { MARKETING_ACTION_CLASSES } from "@payroll/contract";
+import {
+  MARKETING_ACTION_CLASSES, MARKETING_CLASS_PAYLOADS,
+  MarketingActionPayloadType,
+} from "@payroll/contract";
 import * as rules from "../../src/marketing/worker-rules";
 import {
-  MARKETING_CLASS_PAYLOADS, MARKETING_PAYLOAD_OPERATION,
   marketingAmountMatches, marketingClassMayCarry, marketingHoldCanChange,
-  marketingLevelStops, marketingNotAfter, marketingQuotaCount,
+  marketingLevelStops, marketingQuotaCount,
   marketingQuotaWindowStart, marketingRateLimitWait, marketingRetryWait,
 } from "../../src/marketing";
 
-const QUIET = ["internal", "shown-to-client", "sent-to-client"];
-
 describe("which class may carry which payload", () => {
-  it("names only classes of the policy, and maps no quiet class", () => {
-    for (const id of Object.keys(MARKETING_CLASS_PAYLOADS)) {
-      expect(MARKETING_ACTION_CLASSES.some((c) => c.id === id), id)
-        .toBe(true);
-    }
-    for (const c of MARKETING_ACTION_CLASSES) {
-      const row = MARKETING_CLASS_PAYLOADS[c.id] ?? [];
-      if (QUIET.includes(c.kind)) expect(row, c.id).toEqual([]);
-      if (c.kind === "protective") {
-        expect(row.every((t) => t === "pause"), c.id).toBe(true);
-      }
-      if (row.length > 0) expect(c.inProduct, c.id).toBe(true);
-      for (const t of row) {
-        expect(MARKETING_PAYLOAD_OPERATION[t], t).toBeDefined();
-      }
-    }
-  });
-  it("decides every class of the policy, mapped or not", () => {
-    for (const c of MARKETING_ACTION_CLASSES) {
-      const r = marketingClassMayCarry(c.id, "post");
-      expect(typeof r.ok, c.id).toBe("boolean");
-      if (!MARKETING_CLASS_PAYLOADS[c.id]?.includes("post")) {
-        expect(r.ok, c.id).toBe(false);
-      }
-    }
-  });
-  it("accepts a match and refuses a mismatch or an unknown class", () => {
+  it("accepts a match by the contract's map, refuses the rest", () => {
     expect(marketingClassMayCarry("pause-own-campaign", "pause"))
       .toEqual({ ok: true, operation: "pause" });
+    expect(marketingClassMayCarry("take-down-own-post", "remove-post"))
+      .toEqual({ ok: true, operation: "removePost" });
     for (const [c, t] of [["pause-own-campaign", "post"],
       ["publish-post-outside-calendar", "boost"], ["nope", "post"],
       ["publish-post-outside-calendar", "charge"],
-      ["send-client-update", "post"]] as const) {
+      ["send-client-update", "post"], ["pause-own-campaign", "report"],
+    ] as const) {
       expect(marketingClassMayCarry(c, t)).toMatchObject({ ok: false,
         code: "payload-not-for-class" });
     }
-    expect(marketingClassMayCarry("x", "post", { x: ["post"] }))
+  });
+  it("decides every class of the policy for every payload type", () => {
+    for (const c of MARKETING_ACTION_CLASSES) {
+      for (const t of MarketingActionPayloadType.options) {
+        const r = marketingClassMayCarry(c.id, t);
+        const listed = MARKETING_CLASS_PAYLOADS[c.id]
+          .some((x) => x.payload === t && x.operation !== null);
+        expect(r.ok, `${c.id} ${t}`).toBe(listed);
+      }
+    }
+  });
+  it("takes a map as data", () => {
+    expect(marketingClassMayCarry("x", "post",
+      { x: [{ payload: "post", operation: "publish" }] }))
       .toEqual({ ok: true, operation: "publish" });
+    expect(marketingClassMayCarry("x", "post", null as never)).toMatchObject(
+      { ok: false });
   });
 });
 
@@ -98,16 +90,6 @@ describe("level 0, quotas, retries, holds", () => {
       "operation-not-offered", "retries-exhausted"]) {
       expect(marketingHoldCanChange(c), c).toBe(false);
     }
-  });
-  it("gives a post or reply six hours, anything else a day", () => {
-    const due = "2026-12-06T08:00:00.000Z";
-    expect(marketingNotAfter(due, "public", "post"))
-      .toBe("2026-12-06T14:00:00.000Z");
-    expect(marketingNotAfter(due, "live-change", "reply"))
-      .toBe("2026-12-06T14:00:00.000Z");
-    expect(marketingNotAfter(due, "paid", "boost"))
-      .toBe("2026-12-07T08:00:00.000Z");
-    expect(marketingNotAfter("bad", "paid", "boost")).toBeNull();
   });
   it("matches an amount to the payload's money exactly", () => {
     expect(marketingAmountMatches("400.00", "400.00")).toBe(true);

@@ -21,7 +21,7 @@ export type MarketingWorkerWrites = {
 /** The action's next turn. */
 export type MarketingWorkerNext = {
   state: MarketingAction["state"]; attempts: number; answer: unknown;
-  dueAt?: string;
+  dueAt?: string; awaitingSince?: string;
 };
 
 /** The usage of a record after one more action of an amount. */
@@ -107,6 +107,8 @@ export async function marketingWorkerSettle(
     const { leaseUntil: _l, ...rest } = cur.record;
     const rec = { ...rest, state: next.state, attempts: next.attempts,
       ...(next.dueAt ? { dueAt: next.dueAt } : {}),
+      ...(next.awaitingSince ? { awaitingSince: next.awaitingSince }
+        : {}),
       answerData: next.answer as never };
     const put = await tx.replace(client, "action", rec, cur.version);
     const back = giving ? await giveBack(tx, client, giving) : true;

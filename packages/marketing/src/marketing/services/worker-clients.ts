@@ -80,3 +80,15 @@ export async function marketingWorkerOne(
     RUNNING.delete(client);
   }
 }
+
+/** The retry schedule: the operator's latest settings, else `fallback`.
+ * A schedule that cannot be read is the fallback, never none. */
+export async function marketingWorkerRetry(
+  deps: MarketingWorkerDeps, holder: string, fallback: readonly number[],
+): Promise<readonly number[]> {
+  const l = await deps.store.list(holder, "operator-settings")
+    .catch(() => undefined);
+  const top = l?.ok ? l.records.map((r) => r.record)
+    .sort((a, b) => a.version - b.version).pop() : undefined;
+  return top ? top.settings.retryMinutes : fallback;
+}

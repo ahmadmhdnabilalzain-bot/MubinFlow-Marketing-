@@ -1,12 +1,8 @@
 // Before a run leases anything: debts of audit are paid, a hold whose
 // reason can change goes back to be judged again, and an action past
 // its latest time ends for good, the client told once.
-import {
-  MARKETING_ACTION_CLASSES, type MarketingAction,
-} from "@payroll/contract";
-import {
-  marketingHoldCanChange, marketingNotAfter,
-} from "@payroll/engine/marketing";
+import type { MarketingAction } from "@payroll/contract";
+import { marketingHoldCanChange } from "@payroll/engine/marketing";
 import {
   marketingWorkerFinish, type MarketingWorkerCtx,
   type MarketingWorkerResult,
@@ -19,11 +15,10 @@ type Data = { code?: string; outcome?: string; auditOwed?: boolean;
 const data = (a: MarketingAction) => a.answerData as Data;
 const FAILS = 3;
 
+// An action with no latest time does not expire by time.
 function late(a: MarketingAction, now: string): boolean {
-  const kind = MARKETING_ACTION_CLASSES.find((c) => c.id === a.classId)
-    ?.kind ?? "";
-  const by = marketingNotAfter(a.dueAt, kind, a.payload.type);
-  return by !== null && Date.parse(now) > Date.parse(by);
+  return a.notAfter !== undefined
+    && Date.parse(now) > Date.parse(a.notAfter);
 }
 
 /** Appends the audit entries earlier runs owed. */
@@ -56,7 +51,7 @@ export async function marketingWorkerSweep(
   await payDebts(c, client, all.records);
   for (const { record: a, version } of all.records) {
     const waiting = a.state === "stored"
-      || (a.state === "held" && data(a)?.outcome !== "awaiting-holder"
+      || (a.state === "held"
         && marketingHoldCanChange(String(data(a)?.code)));
     if (!waiting) continue;
     if (late(a, c.now)) {

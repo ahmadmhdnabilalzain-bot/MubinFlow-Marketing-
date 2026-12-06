@@ -2,8 +2,9 @@ import {
   MARKETING_STANDING_RELEASES, marketingStatedWords,
 } from "@payroll/contract";
 import {
-  marketingPayloadHash, marketingWorker, type MarketingMemoryHost,
+  marketingWorker, type MarketingMemoryHost,
 } from "../../../src/marketing";
+import { marketingPayloadHash } from "@payroll/contract";
 import { fx, seededHost, uid } from "../kit";
 
 /** The demo connector's hooks, wherever the host keeps them. */
@@ -87,10 +88,10 @@ export async function boostAction(h: WorkerHost, n: number,
     amount };
   const a = fx("action", h.client, {
     id: uid(n), idempotencyKey: `key-boost-${n}`,
-    classId: "spend-extra-for-tests", agent: "cro-specialist",
+    classId: "send-boost-brief", agent: "social-media-manager",
     platform: "meta-ads", carriesArabic: false, amount,
     payload: { type: "boost", ref: post.id,
-      hash: marketingPayloadHash("boost", body, amount) },
+      hash: marketingPayloadHash("boost", body) },
     allowedBy: { by: "person", release: uid(900) }, dueAt: DUE, ...more });
   const r = await h.s.create(h.client, "action", a);
   if (!r.ok) throw new Error(r.message);
@@ -124,4 +125,11 @@ export function standing(kind: string, client: string, over = {}) {
     status: "active", releasedOn: "2026-11-30",
     releasedBy: { name: "Layla", role: "Owner" },
     limits: { perActionCap: "100.00", budgetCap: "1000.00" }, ...over };
+}
+
+/** Puts the client at level 2: review off, plan approved. */
+export async function levelTwo(h: WorkerHost) {
+  const g = await h.s.get(h.client, "switch", h.client) as any;
+  await h.s.replace(h.client, "switch", { ...g.record, review: "off",
+    level: 2 }, g.version);
 }

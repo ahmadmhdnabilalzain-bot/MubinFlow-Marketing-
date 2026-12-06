@@ -90,7 +90,8 @@ describe("a holder who must confirm", () => {
     const { h, a } = await waiting();
     expect(out(await run(h))).toEqual(["awaiting-holder"]);
     const s = await stored(h, a.id);
-    expect(s).toMatchObject({ state: "held", attempts: 1 });
+    expect(s).toMatchObject({ state: "awaiting-holder", attempts: 1 });
+    expect(s.awaitingSince).toBeDefined();
     expect(s.answerData.outcome).toBe("awaiting-holder");
     const post = await h.s.get(h.client, "post", a.payload.ref) as any;
     expect(post.record.state).toBe("publishing");

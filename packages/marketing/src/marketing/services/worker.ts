@@ -10,7 +10,7 @@ import {
 } from "../ports";
 import {
   marketingWorkerOne, marketingWorkerOrder, marketingWorkerShared,
-  marketingWorkerToday,
+  marketingWorkerRetry, marketingWorkerToday,
 } from "./worker-clients";
 import type { MarketingWorkerResult } from "./worker-finish";
 import { marketingWorkerConfirm } from "./worker-confirm";
@@ -20,7 +20,6 @@ export type { MarketingWorkerDeps } from "./worker-tell";
 export type {
   MarketingWorkerOutcome, MarketingWorkerResult,
 } from "./worker-finish";
-export { marketingPayloadHash } from "./worker-payload";
 
 /** Why a worker method refused. */
 export type MarketingWorkerCode =
@@ -29,10 +28,11 @@ export type MarketingWorkerCode =
 
 /** What a caller may set. */
 export type MarketingWorkerOptions = {
-  /** Minutes to wait before each retry after a platform error; its
-   * length is the number of retries. */
-  // contract: missing. The operator's settings give no schedule.
+  /** The retry schedule to use while the operator's settings, held
+   * under `operatorHolder`, give none. */
   retryMinutes?: readonly number[];
+  /** The id the operator's settings are stored under. */
+  operatorHolder?: string;
 };
 
 type R<T extends object> = Promise<MarketingAnswer<T, MarketingWorkerCode>>;
@@ -95,26 +95,28 @@ export function marketingWorker(
   deps: MarketingWorkerDeps, cap: MarketingWorkerCapability,
   options: MarketingWorkerOptions = {},
 ): MarketingWorker {
-  const retry = options.retryMinutes ?? RETRY;
+  const holder = options.operatorHolder ?? "marketing-operator";
+  const retryOf = () => marketingWorkerRetry(deps, holder,
+    options.retryMinutes ?? RETRY);
   const may = () => marketingHolds(cap, "worker");
   return {
     runDue: async (input) => {
       const p = marketingParse(Run, input, "invalid-input");
       if (!p.ok) return p;
-      return may() ? runAll(deps, cap, retry)
+      return may() ? runAll(deps, cap, await retryOf())
         : no("not-permitted", "no worker capability");
     },
     runClient: async (input) => {
       const p = marketingParse(Client, input, "invalid-input");
       if (!p.ok) return p;
-      return may() ? runOneClient(deps, cap, retry, p.value.client)
+      return may() ? runOneClient(deps, cap, await retryOf(), p.value.client)
         : no("not-permitted", "no worker capability");
     },
     confirmHolder: async (input) => {
       const p = marketingParse(Confirm, input, "invalid-input");
       if (!p.ok) return p;
       if (!may()) return no("not-permitted", "no worker capability");
-      const c = await marketingWorkerToday(deps, retry);
+      const c = await marketingWorkerToday(deps, await retryOf());
       if (!c) return no("unavailable", "no clock");
       return marketingWorkerConfirm(c, p.value.client, p.value.action);
     },

@@ -23,7 +23,7 @@ export async function marketingWorkerConfirm(
   const got = await c.deps.store.get(client, "action", id);
   if (!got.ok) return marketingRefuse("not-found", "no such action");
   const a = got.record, s = Stored.safeParse(a.answerData);
-  if (a.state !== "held" || !s.success || !a.platform) {
+  if (a.state !== "awaiting-holder" || !s.success || !a.platform) {
     return marketingRefuse("not-waiting", "no post waits for its holder");
   }
   const pid = s.data.answer.platformPostId;
@@ -40,7 +40,7 @@ export async function marketingWorkerConfirm(
     { action: a, version: got.version }, { state: "done",
       attempts: a.attempts, answer: { at: c.now, outcome: "done",
         answer: marketingWorkerAnswer({ platformPostId: pid,
-          confirmed: true }) } }, w, "held");
+          confirmed: true }) } }, w, "awaiting-holder");
   if (ok) await marketingWorkerAudit(c.deps, client, a, c.now);
   return marketingOk({ confirmed: ok });
 }

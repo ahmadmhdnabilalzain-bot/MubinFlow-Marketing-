@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
-import {
-  marketingPayloadHash, marketingWorker,
-} from "../../../src/marketing";
+import { marketingPayloadHash } from "@payroll/contract";
+import { marketingWorker } from "../../../src/marketing";
 import { fx, uid } from "../kit";
 import {
   boostAction, postAction, publicPost, release, setBudget, standing,
-  stored, workerHost, DUE,
+  stored, workerHost, DUE, levelTwo,
 } from "./worker-kit";
 
 const out = (r: any) => r.results.map((x: any) =>
@@ -88,15 +87,16 @@ describe("review focus: money", () => {
   async function standingBoost(withUsage: boolean) {
     const h = await workerHost();
     const post = await publicPost(h, 5);
+    await levelTwo(h);
     await h.s.create(h.client, "standing-release",
-      standing("budget-and-bid-limits", h.client, { level: 1 }));
+      standing("released-paid-plan", h.client, { level: 2 }));
     if (withUsage) {
       await h.s.create(h.client, "standing-usage", { record: "rec-1",
         client: h.client, period: "2026-12", amountSpent: "0.00",
         actionsPerDay: [] });
     }
     const a = await boostAction(h, 1, post, "10.00", {
-      classId: "optimise-bids-and-budgets", agent: "ppc-specialist",
+      classId: "send-boost-brief", agent: "social-media-manager",
       item: { type: "campaign", id: uid(77) },
       allowedBy: { by: "standing", record: "rec-1" } });
     return { h, a };
@@ -128,7 +128,7 @@ describe("review focus: a campaign starts paused", () => {
       idempotencyKey: "key-make-1", classId: "auto-create-ads-or-targeting",
       agent: "ppc-specialist", platform: "meta-ads", carriesArabic: false,
       amount: "400.00", payload: { type: "campaign", ref: spec.id,
-        hash: marketingPayloadHash("campaign", spec, "400.00") },
+        hash: marketingPayloadHash("campaign", spec) },
       allowedBy: { by: "person", release: uid(900) }, dueAt: DUE });
     await h.s.create(h.client, "action", make);
     await release(h, 901, [make]);
@@ -144,7 +144,7 @@ describe("review focus: a campaign starts paused", () => {
       agent: "ppc-specialist", platform: "meta-ads", carriesArabic: false,
       amount: "400.00", item: { type: "campaign", id: campaign.id },
       payload: { type: "activate", ref: campaign.id,
-        hash: marketingPayloadHash("activate", body, "400.00") },
+        hash: marketingPayloadHash("activate", body) },
       allowedBy: { by: "person", release: uid(900) }, dueAt: DUE, ...more });
   };
   it("creates it paused, and starts it only by its own released action",
@@ -188,12 +188,12 @@ describe("the other operations", () => {
         allowedBy: { by: "person", release: uid(900) }, ...more });
       const a = mk(51, { classId: "upload-audience-or-outcomes-to-ad-platform",
         payload: { type: "audience", ref: aud.id,
-          hash: marketingPayloadHash("audience", aud, undefined) } });
+          hash: marketingPayloadHash("audience", aud) } });
       const body = { platform: "meta-ads", amount: "100.00" };
-      const b = mk(52, { classId: "spend-above-client-budget",
-        agent: "managing-director", carriesArabic: false,
+      const b = mk(52, { classId: "build-campaign-paused",
+        agent: "ppc-specialist", carriesArabic: false,
         amount: "100.00", payload: { type: "account-limit", ref: uid(53),
-          hash: marketingPayloadHash("account-limit", body, "100.00") } });
+          hash: marketingPayloadHash("account-limit", body) } });
       for (const x of [a, b]) await h.s.create(h.client, "action", x);
       await release(h, 901, [a, b]);
       expect(out(await run(h)).sort()).toEqual(["done", "done"]);
@@ -219,7 +219,7 @@ describe("the other operations", () => {
         agent: "ppc-specialist", platform: "meta-ads", dueAt: DUE,
         item: { type: "campaign", id: c.id },
         payload: { type: "pause", ref: c.id,
-          hash: marketingPayloadHash("pause", body, undefined) },
+          hash: marketingPayloadHash("pause", body) },
         allowedBy: { by: "protective" } });
       await h.s.create(h.client, "action", stop);
       const g = await h.s.get(h.client, "switch", h.client) as any;

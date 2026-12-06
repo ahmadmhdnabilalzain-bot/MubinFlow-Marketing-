@@ -39,7 +39,7 @@ export type MarketingWorkerEnding = {
   from?: MarketingAction["state"];
 };
 
-const STATE = { done: "done", "awaiting-holder": "held", "put-back":
+const STATE = { done: "done", "awaiting-holder": "awaiting-holder", "put-back":
   "stored", held: "held", refused: "refused", expired: "cancelled",
 } as const;
 const AUDITED = ["done", "awaiting-holder", "held", "refused", "expired"];
@@ -64,7 +64,9 @@ export async function marketingWorkerFinish(
       : { answer: marketingWorkerAnswer(e.answer) }) };
   const stored = await marketingWorkerSettle(c.deps, a.client, lease,
     { state: STATE[e.outcome], attempts: e.attempts ?? a.attempts, answer,
-      ...(e.dueAt ? { dueAt: e.dueAt } : {}) }, e.writes,
+      ...(e.dueAt ? { dueAt: e.dueAt } : {}),
+      ...(e.outcome === "awaiting-holder" ? { awaitingSince: c.now } : {}),
+    }, e.writes,
     e.from ?? "leased", e.giving);
   if (!stored) return { ...base, outcome: "lost" };
   if (audited) await marketingWorkerSettleAudit(c, lease, answer);

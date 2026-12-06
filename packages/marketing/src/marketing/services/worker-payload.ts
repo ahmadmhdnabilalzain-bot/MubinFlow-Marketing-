@@ -1,7 +1,7 @@
 // What an action points at, read back from the Store and checked
 // against the hash a person released. A payload that cannot be read,
 // or that no longer matches its hash, is never carried out.
-import { createHash } from "node:crypto";
+import { marketingPayloadHash } from "@payroll/contract";
 import type {
   MarketingAction, MarketingAudienceSpec, MarketingCampaignSpec,
   MarketingPlatformCampaign, MarketingPost,
@@ -10,28 +10,6 @@ import {
   marketingAmountMatches, marketingClassMayCarry,
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
-
-/** Canonical JSON: keys in order, so one record has one hash. */
-function canonical(v: unknown): string {
-  if (Array.isArray(v)) return `[${v.map(canonical).join(",")}]`;
-  if (v && typeof v === "object") {
-    const keys = Object.keys(v).sort();
-    return `{${keys.map((k) => `${JSON.stringify(k)}:${
-      canonical((v as Record<string, unknown>)[k])}`).join(",")}}`;
-  }
-  return JSON.stringify(v) ?? "null";
-}
-
-/** The hash of what an action would do: its type, its body and its
- * amount, so a release covers the money as well as the thing. */
-// contract: missing. The contract says a payload has a hash but not
-// how it is made; this is the form the worker checks.
-export function marketingPayloadHash(
-  type: string, body: unknown, amount?: string,
-): string {
-  return createHash("sha256").update(canonical([type, body,
-    amount ?? null])).digest("hex");
-}
 
 /** What the connector is asked to do, once the payload is read. */
 export type MarketingWorkerPayload =
@@ -180,8 +158,7 @@ export async function marketingWorkerPayload(
   if (!may.ok) return no("payload-not-for-class", may.message);
   const m = await made(store, a);
   if ("ok" in m) return m;
-  const hash = marketingPayloadHash(a.payload.type, m.payload.body,
-    a.amount);
+  const hash = marketingPayloadHash(a.payload.type, m.payload.body);
   if (hash !== a.payload.hash) {
     return no("payload-changed", "the payload is not the one released");
   }

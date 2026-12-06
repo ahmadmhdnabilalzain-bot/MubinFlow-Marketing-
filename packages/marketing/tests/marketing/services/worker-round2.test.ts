@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
-import {
-  marketingPayloadHash, marketingSeedClient, marketingWorker,
-} from "../../../src/marketing";
+import { marketingPayloadHash } from "@payroll/contract";
+import { marketingSeedClient, marketingWorker } from "../../../src/marketing";
 import { fx, uid } from "../kit";
 import {
   boostAction, DUE, postAction, publicPost, release, setBudget, standing,
-  stored, workerHost,
+  stored, workerHost, levelTwo,
 } from "./worker-kit";
 
 const out = (r: any) => r.results.map((x: any) =>
@@ -44,7 +43,7 @@ describe("a campaign's money is the action's money", () => {
       idempotencyKey: "key-make-1", classId: "auto-create-ads-or-targeting",
       agent: "ppc-specialist", platform: "meta-ads", carriesArabic: false,
       amount, payload: { type: "campaign", ref: spec.id,
-        hash: marketingPayloadHash("campaign", spec, amount) },
+        hash: marketingPayloadHash("campaign", spec) },
       allowedBy: { by: "person", release: uid(900) }, dueAt: DUE });
     await h.s.create(h.client, "action", a);
     await release(h, 901, [a]);
@@ -59,12 +58,12 @@ describe("a campaign's money is the action's money", () => {
     const { h } = await made("40.00", "40.00");
     expect(out(await run(h))).toEqual(["done"]);
   });
-  it("covers the amount in the hash", async () => {
+  it("refuses an amount changed after the release", async () => {
     const { h, a } = await made("40.00", "40.00");
     const g = await h.s.get(h.client, "action", a.id) as any;
     await h.s.replace(h.client, "action", { ...g.record, amount: "41.00" },
       g.version);
-    expect(out(await run(h))).toEqual(["refused:payload-changed"]);
+    expect(out(await run(h))).toEqual(["refused:amount-mismatch"]);
   });
 });
 
@@ -124,14 +123,15 @@ describe("one run per client, and usage that adds", () => {
     async () => {
       const h = await workerHost();
       const post = await publicPost(h, 5);
+      await levelTwo(h);
       await h.s.create(h.client, "standing-release",
-        standing("budget-and-bid-limits", h.client, { level: 1,
+        standing("released-paid-plan", h.client, { level: 2,
           limits: { perActionCap: "50.00", budgetCap: "20.00" } }));
       await h.s.create(h.client, "standing-usage", { record: "rec-1",
         client: h.client, period: "2026-12", amountSpent: "0.00",
         actionsPerDay: [] });
       const mk = (n: number) => boostAction(h, n, post, "15.00", {
-        classId: "optimise-bids-and-budgets", agent: "ppc-specialist",
+        classId: "send-boost-brief", agent: "social-media-manager",
         item: { type: "campaign", id: uid(77) },
         allowedBy: { by: "standing", record: "rec-1" } });
       await mk(1); await mk(2);
@@ -175,7 +175,7 @@ describe("a hold is judged again until it runs out", () => {
   it("tells the client once, then expires it when its time passes",
     async () => {
       const h = await workerHost();
-      const a = await postAction(h, 1);
+      const a = await postAction(h, 1, { notAfter: "2026-12-06T14:00:00Z" });
       await run(h);
       h.host.test.clock.advance(MIN);
       await run(h);
@@ -289,5 +289,29 @@ describe("a quota is counted in its own window", () => {
     expect(out(await run(h)).sort()).toEqual(["done", "put-back:daily-limit"]);
     h.host.test.clock.advance(61 * 1000);
     expect(out(await run(h))).toEqual(["done"]);
+  });
+});
+
+describe("the operator's schedule and an action with no latest time", () => {
+  it("retries on the operator's retryMinutes", async () => {
+    const h = await workerHost();
+    const rec = fx("operator-settings-record", "marketing-operator");
+    delete rec.client;
+    rec.settings.retryMinutes = [2];
+    await h.s.create("marketing-operator", "operator-settings", rec);
+    const a = await postAction(h, 1);
+    await release(h, 901, [a]);
+    h.conn.failNext({ platform: "instagram", op: "publish",
+      code: "platform-error" }, 5);
+    expect(out(await run(h))).toEqual(["put-back:platform-error"]);
+    h.host.test.clock.advance(3 * MIN);
+    expect(out(await run(h))).toEqual(["held:retries-exhausted"]);
+  });
+  it("does not expire an action that has no notAfter", async () => {
+    const h = await workerHost();
+    await postAction(h, 1);
+    await run(h);
+    h.host.test.clock.advance(48 * 60 * MIN);
+    expect(out(await run(h))).toEqual(["held:no-release"]);
   });
 });
