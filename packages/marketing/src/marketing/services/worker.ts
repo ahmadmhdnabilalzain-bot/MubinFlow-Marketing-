@@ -4,7 +4,7 @@
 // parses its input at the door and answers `ok` or a refusal.
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { Id, MarketingClientId } from "@payroll/contract";
+import { MarketingClientId, MarketingId } from "@payroll/contract";
 import {
   marketingHolds, marketingOk, marketingParse, marketingRefuse,
   type MarketingAnswer, type MarketingWorkerCapability,
@@ -57,7 +57,8 @@ export interface MarketingWorker {
 const RETRY = [5, 30, 120] as const;
 const Run = z.strictObject({});
 const Client = z.strictObject({ client: MarketingClientId });
-const Confirm = z.strictObject({ client: MarketingClientId, action: Id });
+const Confirm = z.strictObject({ client: MarketingClientId,
+  action: MarketingId });
 const no = (code: MarketingWorkerCode, message: string) =>
   marketingRefuse(code, message);
 
