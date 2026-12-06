@@ -166,12 +166,16 @@ Stage 3 is designed and planned; part 3A has begun.
   and `2026-12-06-stage-3-core-design.md`. Plan:
   `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Facts:
   `docs/research/`.
+- Merged since: delivery ceilings in `platform-specs`; the
+  `video-editing` pack (26 packs now validate).
 - Running or waiting for review when this was written: unit A0 (the
   policy map, `docs/briefs/s3-a0-policy-map.md`, branch
-  `claude/s3-a0`); the `video-editing` pack (branch
-  `claude/kb-video-editing`); delivery ceilings for `platform-specs`
-  (branch `claude/kb-platform-ceilings`). Merge the ceilings before
-  the video pack, then run `npm run gen` and `npm run check`.
+  `claude/s3-a0`, third round); the `media-generation` pack (branch
+  `claude/kb-media-generation`, second review; it still has to be
+  linked into the four role packs and `video-production`); the
+  upgrade of `video-production` (branch `claude/kb-video-production-2`).
+  Briefed and waiting for A0: A1 (`s3-a1-words.md`), A2
+  (`s3-a2-competitor-watch.md`), C1 (`s3-c1-product-records.md`).
 - Next units, in the plan's order: A1 and C1 once A0 is accepted,
   then the engine units, then the core.
 - Owner's part: accounts in the company's name (payment provider,
