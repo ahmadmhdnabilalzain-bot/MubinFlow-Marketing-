@@ -2,10 +2,10 @@
 
 Sahaab Skin Clinic (fictional): a laser hair removal campaign for men
 and women in Dubai, drawn from `roadmap-90d`. This is an excerpt of the
-project plan (version 1.0), then the change request that moved it to
-version 1.1.
+project plan (version 1), then the change request that moved it to
+version 2.
 
-## 1. The chain, version 1.0
+## 1. The chain, version 1
 
 Tracking was fixed on 15 January (booking events and call tracking
 pass the test). Health advertisements need a licence number on the
@@ -79,7 +79,7 @@ Recommendation: B. The Account Manager takes it to Faisal and Dr Reem
 the same day; Operations Manager signs off the extra filing effort.
 
 Decision recorded: Tuesday 26 January 15:10, Faisal approves B. Plan
-version 1.1 issued 27 January with "What changed: S5 to S10 split
+version 2 issued 27 January with "What changed: S5 to S10 split
 into batches; first launch 4 February; second 8 February; buffer 2
 days on batch 1, 0 on batch 2".
 
