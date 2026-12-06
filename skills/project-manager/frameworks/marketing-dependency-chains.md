@@ -87,7 +87,8 @@ by account-manager) -> copy and design -> approvals -> scheduling ->
 
 Access, logos, photographs, price lists, medical or legal sign-off:
 each is a task owned by the client, run by the Account Manager, with a
-due date and a stop rule ([client input chasing](../playbooks/client-input-chasing.md)).
+due date and a stop rule
+([client input chasing](../playbooks/client-input-chasing.md)).
 Link every dependent task to it so the plan moves when the input does.
 
 ## Worked mini-example

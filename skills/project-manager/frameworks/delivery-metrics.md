@@ -34,7 +34,8 @@ work item age and cycle time [S4]. Add three agency measures.
 - 85th percentile cycle time: set as the service level expectation
   and review monthly [S4].
 - Blocked share of WIP: under 10 per cent.
-- Buffer consumption: see [critical path and buffers](critical-path-and-buffers.md).
+- Buffer consumption: see
+  [critical path and buffers](critical-path-and-buffers.md).
 
 ## How to calculate
 

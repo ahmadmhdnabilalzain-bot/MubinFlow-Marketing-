@@ -48,7 +48,8 @@ backward moves, a reason.
 - To in review: output attached, self-check against the brief done.
 - To signed off: decision recorded as sign-off or decline note
   (for creative, the `review-decision`).
-- To delivered: gate passed ([pre-delivery gate](../playbooks/pre-delivery-gate.md))
+- To delivered: gate passed
+  ([pre-delivery gate](../playbooks/pre-delivery-gate.md))
   and version recorded.
 - Backward move: allowed only from in review to in progress, and from
   signed off to in progress if new facts arrive; count both as
