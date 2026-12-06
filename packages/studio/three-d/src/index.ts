@@ -4,7 +4,7 @@ export * from "./compile";
 export * from "./shapes";
 export * from "./shots";
 export * from "./renderer";
-export * from "./environment";
+export * from "./studio-lights";
 export * from "./frames";
 export * from "./blender";
 export * from "./threejs";

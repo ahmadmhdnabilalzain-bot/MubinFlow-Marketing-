@@ -3,7 +3,7 @@
 import type { Shot } from "./schema";
 import { hullPoints, meshFor, type Mesh } from "./shapes";
 import { rng } from "./rng";
-import { environmentFor, type Environment } from "./environment";
+import { environmentFor, type Environment } from "./studio-lights";
 
 type V3 = [number, number, number];
 export interface Instance {

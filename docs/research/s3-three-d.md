@@ -111,9 +111,17 @@ Whole sequences, 540 by 960, 30 frames a second, 4 s, 120 frames:
 - Three.js, coffee: 883 s (simulation 2.7 s). H.264 at CRF 16: 1.2 MB.
 - Blender, coffee: 1387 s (simulation about 30 s). 1.2 MB.
 - Three.js, pack: 292 s (2.4 s a frame). 1.1 MB.
-- Blender, pack: slow, about a minute a frame (a glossy dark floor and
-  a metal can); stopped at frame 85 of 120 to stay inside the time. The
-  frames up to 85 exist; the rest were not rendered.
+- Blender, pack: frames 1 to 85 of 120 rendered, then I stopped the
+  run to stay inside the time. It ran slowly (about a minute a frame)
+  while I was using the same four cores for other work; a clean
+  1080 by 1920 frame at 8 samples took 23.8 s, so the contention, not
+  the scene, was the cause. The last 35 frames were not rendered.
+
+Single 1080 by 1920 frames, run alone: Three.js coffee 17.2 s at 32
+passes (page set-up and simulation 3 s more); Blender coffee 46.6 s at
+16 samples (simulation 36 s more, each time, unless `--tracks` is
+given); Three.js pack 12.1 s at 32 passes; Blender pack 23.8 s at 8
+samples.
 
 The PNG sequences are large (0.65 to 0.8 MB a frame at 540 by 960)
 because the seeded dither is noise; encode before storing.
@@ -161,7 +169,11 @@ Not tested: whether 8 samples is clean enough.
   line is also there. Closer to a good game render than to a still from
   a studio, but not drawn.
 
-### Pack, Three.js, 540 by 960 (Blender was cut)
+### Pack, both engines (Blender frames 1 to 85)
+
+At full size the two agree closely on layout, colour and label. Blender
+adds a reflection of the can in the glossy floor and softer metal rims;
+Three.js has none of the reflection.
 
 - Works: a real label texture wrapped right round, metal ends, a
   turning can, a light moving across it, a cool rim light, a glossy
