@@ -10,6 +10,10 @@ approved idea; use the [critique method](critique-method.md). Territories
 [direction playbook](../playbooks/creative-direction.md)) come first; a
 route is a finished idea inside one.
 
+**Required.** The creative brief carries at least three different
+routes, each with its case for attention, and says why one was chosen;
+the `creative-brief` has the section for it.
+
 ## 1. Build routes that are really different
 
 Generate more than you show: write five or six one-line ideas, cut to
@@ -35,7 +39,7 @@ differ only in tone, colour or casting are one route.
   proposition) and the proof it can show. "It is bold" is not a reason.
 - **Device that repeats**: what appears in every execution.
 - **Opening**: the first frame and the first line, which must not
-  mislead.
+  mislead; the case for attention in its fields.
 - **Needs**: assets, people, locations, footage, budget band.
 - **Risk and kill test**: what would make it fail, and the cheapest way
   to find out.

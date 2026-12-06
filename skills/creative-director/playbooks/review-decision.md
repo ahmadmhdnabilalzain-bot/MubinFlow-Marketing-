@@ -25,20 +25,27 @@ source log, the `creative-brief`, the
    fit, hierarchy, legibility, craft, voice, distinctiveness, risk.
 4. **Check rights and culture** ([rights](rights-clearance.md),
    [cultural review](../checklists/cultural-review.md)).
-5. **Decide.** One of three:
-   - **Sign off:** every gate passes.
+5. **Judge the case for attention**, with the social media manager's
+   read as the platform expert. Give a verdict, pass or fail, on each
+   field (hook, who stops, why stay, share/save/comment, origin,
+   pattern and asset); a generality fails. Lay the viewer's answers
+   (what it is about after two seconds, would the first frame stop a
+   scroll and why, the one thing remembered) beside the stated case.
+   Done when each field has its verdict.
+6. **Decide.** One of three:
+   - **Sign off:** every gate passes, the case for attention too.
    - **Sign off with changes:** only named, minor, mechanical fixes
      remain (typo, crop, contrast); the maker fixes and files without
      re-review.
    - **Decline:** a gate fails that changes the idea, hierarchy or
-     risk.
-6. **Write the note** with the [template](../templates/review-decision.md):
+     risk, or a field of the case fails; name that field.
+7. **Write the note** with the [template](../templates/review-decision.md):
    decision, then for each issue: criterion, evidence, change wanted,
    how it will be checked. At most five issues, ranked. Done when
    the maker can act without asking a question.
-7. **Record and file** with the version and date. Tell the account
+8. **Record and file** with the version and date. Tell the account
    manager if the item is client-facing.
-8. **Close the loop** on resubmission: review only the named issues
+9. **Close the loop** on resubmission: review only the named issues
    plus anything new that the change caused.
 
 ## Decision points

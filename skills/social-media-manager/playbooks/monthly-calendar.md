@@ -7,7 +7,8 @@ added. Output: `content-calendar`, signed off by the Account Manager.
 
 ## Inputs
 
-`content-pillars`, platform strategy, last month's `social-report`,
+signed `brand-guidelines`, `content-pillars`,
+platform strategy, last month's `social-report`,
 this month's `competitor-watch`,
 approved offers and events, `copy-deliverable` and
 `design-deliverable` capacity, the UAE calendar.
@@ -19,15 +20,19 @@ approved offers and events, `copy-deliverable` and
    Done when each has a decision: post, adapt, or stay silent.
 2. Read last month's report; take the three best and three worst posts
    and the series verdicts. Done when keep, change and drop lists exist.
-3. Set slot count per platform from the platform strategy, then
-   subtract: holidays, shoot days and designer capacity. Done when the
-   slot count equals what the team can deliver.
+3. Read the intake sizing (`intake_read`, part `sizing`) first: plan no more
+   pieces and no more days than it gives; when it is not available, say so in
+   the calendar and ask through the Account Manager, never guess a count. Set
+   slot count per platform from the platform strategy, then subtract: holidays,
+   shoot days and designer capacity. Done when the slot count equals what the
+   team can deliver.
 4. Fill slots from the [content matrix](../frameworks/content-matrix.md):
    pillar, job, format, series. Done when the mix is within 5 points of
    the target.
-5. Write the hook and the one-line message for each slot with the
-   [hooks framework](../frameworks/hooks.md). Done when no slot says
-   "tbc".
+5. Write the hook and the one-line message for each slot, and its case
+   for attention, with the [hooks framework](../frameworks/hooks.md).
+   Done when no slot says "tbc" and no field of any case is a
+   generality.
 6. Choose times from the account's own data
    ([best time](../frameworks/best-time-to-post.md)). Done when each
    slot has a day and time with the reason in the header.

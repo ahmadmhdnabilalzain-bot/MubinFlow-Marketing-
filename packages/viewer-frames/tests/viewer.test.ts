@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { MarketingViewerReport } from "@payroll/contract";
 import { createFrameViewer, sampleTimes } from "../src";
 import type { ViewerEvent } from "../src";
+import { QUESTIONS, SEEN } from "../src/questions";
 import { clock, good, rig, scripted, SEEN_IDS } from "./kit";
 
 const SOUND = ["lips-and-sound", "names-and-prices-said", "voice-tone",
@@ -96,7 +97,7 @@ describe("watch", () => {
       const { events, files } = await run({ answers: [good("motion")] });
       const e = events[0]!;
       expect(e.model).toBe("stand-in");
-      expect(e.questions.length).toBe(8);
+      expect(e.questions.length).toBe(11);
       expect(e.frames.length).toBe(4);
       expect(JSON.stringify(e.submitted)).toContain("Looks steady");
       const read = await files.read("demo-cafe", e.frames[0]!.ref);
@@ -142,10 +143,20 @@ describe("listen", () => {
       const n = session.seen.length;
       const out = await v.listen("demo-cafe", file);
       if (!out.ok) throw new Error("refused");
-      expect(out.report.answers.length).toBe(8);
+      expect(out.report.answers.length).toBe(11);
       expect(out.report.answers.every((a) => a.result === "not-answered"
         && a.reasonData === "This viewer cannot hear.")).toBe(true);
       expect(out.report.cost).toBe(0);
       expect(session.seen.length).toBe(n);
     });
+  it("asks the three questions of attention, from pictures alone", () => {
+    const ids = ["about-after-two-seconds", "first-frame-stops-a-scroll",
+      "one-thing-remembered"];
+    for (const id of ids) {
+      const q = QUESTIONS.find((x) => x.id === id);
+      expect(q?.needsSound).toBe(false);
+      expect(SEEN.map((x) => x.id)).toContain(id);
+      expect(q?.ask).not.toMatch(/intended|meant to|made by/i);
+    }
+  });
 });

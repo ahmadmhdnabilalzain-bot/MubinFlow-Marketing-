@@ -50,4 +50,5 @@ export const good = (q: string, extra = {}) => ({ question: q,
   result: "answered", problemFound: false, answer: "Looks steady.",
   confidence: 0.8, fromFrame: 1, toFrame: 2, ...extra });
 export const SEEN_IDS = ["motion", "artefacts", "product-true",
-  "words-on-screen-readable"];
+  "words-on-screen-readable", "about-after-two-seconds",
+  "first-frame-stops-a-scroll", "one-thing-remembered"];

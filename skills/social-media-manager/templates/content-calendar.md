@@ -1,12 +1,13 @@
 # Template: content-calendar
 
-Produced monthly by you; the Account Manager signs it off and prepares
-it for release, and a person releases it. Build it with the
-[monthly calendar playbook](../playbooks/monthly-calendar.md). One
-calendar per client per month; one row per planned post, with the same
-`id` in every table. Consumers read: the Copywriter and Graphic
-Designer read Post content and Post assets; the Project Manager reads
-Post slots and Post assets.
+Produced monthly by you; the Account Manager signs it off and prepares it for
+release, and a person releases it. Build it with the [monthly calendar
+playbook](../playbooks/monthly-calendar.md). Plan no more slots or days than the
+intake sizing gives (`intake_read`, part `sizing`); if it is not available, say
+so in the header and ask through the Account Manager. One calendar per client
+per month; one row per planned post, with the same `id` in every table.
+Consumers read: the Copywriter and Graphic Designer read Post content and Post
+assets; the Project Manager reads Post slots and Post assets.
 
 ```
 # Content calendar (`content-calendar`)

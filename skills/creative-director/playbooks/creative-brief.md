@@ -8,9 +8,10 @@ or the account manager requests an asset or campaign.
 ## Inputs
 
 `work-request` (from the account manager), `marketing-strategy`,
-`content-pillars`, `research-dossier`, the client's existing
-`brand-guidelines` if any, the budget, the calendar, the client's own
-documents for every claim the work will make.
+`content-pillars`, `research-dossier`, the client's signed
+`brand-guidelines` (made and signed first when none exist), the budget,
+the calendar, the client's own documents for every claim the work will
+make.
 
 ## Steps
 
@@ -27,6 +28,14 @@ documents for every claim the work will make.
    customer quote or review line.
 4. **Write the proposition,** at most 20 words, with its proof. Done
    when it passes the swap and reverse tests.
+4b. **Write at least three routes with their cases for attention**
+   ([concept routes](../frameworks/concept-routes.md),
+   the Social Media Manager's hooks framework): each
+   with the hook in full, who stops and why, why they stay, share,
+   save and comment, the finding and the competitors, the pattern
+   and the brand asset. Choose one and say why
+   ([idea evaluation](../frameworks/idea-evaluation.md)). Done when a
+   generality ("engaging content about our services") is nowhere.
 5. **Set the audience's awareness level.** Choose one of unaware,
    problem, solution, product or most aware (the copywriter's awareness
    stages), from where the viewer meets the piece and what they have

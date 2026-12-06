@@ -6,6 +6,16 @@ Use it when choosing between two or more concepts, or when a client
 asks "why this one?". Skip it for execution decisions inside an
 signed-off idea; use the [critique method](critique-method.md).
 
+## Before the gates: the case for attention
+
+An idea with no reason to stop, watch, share or comment is out,
+whatever it scores: it is about the client's trade and gives the
+audience nothing. Each idea in a brief carries its case (hook in
+full; who stops and why; why they stay; share, save, comment; the
+finding and the competitors; the pattern and the brand asset), per the
+the Social Media Manager's hooks framework. A
+hook that bluffs, or promises reach, is out too.
+
 ## The four gates
 
 Score each idea 0 to 3 on each gate, in order. An idea scoring 0 on

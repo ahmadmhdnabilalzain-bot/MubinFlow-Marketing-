@@ -25,7 +25,9 @@ location, client approver for claims.
    creators) [S84]; YouTube Shorts run up to 3 minutes. [S38]
    Done when the master spec is in the brief.
 3. Pick the hook from [hooks](../frameworks/hooks.md); the first
-   second must show the subject or the claim. [S62]
+   second must show the subject or the claim. [S62] Fill the case
+   for attention in full: who stops and why, why they stay, share,
+   save, comment, the finding, the pattern and the brand asset.
 4. Write the script in beats with timecodes, one idea per beat; read it
    aloud against the target runtime. Done when it fits with 2 seconds
    to spare.

@@ -29,7 +29,8 @@ const Range = z.strictObject({ startMs: ms, endMs: ms })
 export const MarketingViewerQuestionId = z.enum([
   "motion", "artefacts", "lips-and-sound", "product-true",
   "names-and-prices-said", "voice-tone", "music-mood-and-tempo",
-  "words-on-screen-readable",
+  "words-on-screen-readable", "about-after-two-seconds",
+  "first-frame-stops-a-scroll", "one-thing-remembered",
 ]);
 export type MarketingViewerQuestionId =
   z.infer<typeof MarketingViewerQuestionId>;
@@ -66,10 +67,10 @@ export const MarketingViewerReport = z.strictObject({
   answers: z.array(z.discriminatedUnion("result",
     [Answered, NotApplicable, NotAnswered])).superRefine((a, ctx) => {
     const got = a.map((x) => x.question);
-    if (new Set(got).size !== got.length || got.length !== 8
+    if (new Set(got).size !== got.length || got.length !== ALL_QUESTIONS.length
       || !ALL_QUESTIONS.every((q) => got.includes(q))) {
       ctx.addIssue({ code: "custom", path: [],
-        message: "all eight questions, once each" });
+        message: "every question, once each" });
     }
   }),
   cost: MarketingUsdMicros,

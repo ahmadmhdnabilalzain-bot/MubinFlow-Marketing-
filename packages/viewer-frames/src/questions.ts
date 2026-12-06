@@ -6,7 +6,10 @@ export type Question = {
   id: MarketingViewerQuestionId; ask: string; needsSound: boolean;
 };
 
-/** The eight questions, in the contract's order of asking. */
+/** The questions, in the contract's order of asking. The last three
+ * are asked of the finished file with no word of what it was meant
+ * to do; their answers go beside the stated case for attention in
+ * the review. */
 export const QUESTIONS: readonly Question[] = [
   { id: "motion", needsSound: false, ask: "Does anything move in a "
     + "way that looks wrong or cheap: jumps, stutter, drift, "
@@ -30,6 +33,17 @@ export const QUESTIONS: readonly Question[] = [
   { id: "words-on-screen-readable", needsSound: false, ask: "Can "
     + "every word shown on screen be read: size, contrast, time on "
     + "screen, nothing cut off or covered?" },
+  { id: "about-after-two-seconds", needsSound: false, ask: "Looking "
+    + "only at the first two seconds, what is this about, in one "
+    + "plain sentence? If you cannot tell, say so: that is a "
+    + "problem found." },
+  { id: "first-frame-stops-a-scroll", needsSound: false, ask: "Would "
+    + "the first frame stop someone scrolling a feed, and why: what "
+    + "in it would catch the eye, or why it would be passed? If it "
+    + "would not, that is a problem found." },
+  { id: "one-thing-remembered", needsSound: false, ask: "After the "
+    + "last frame, what is the one thing a viewer would remember? "
+    + "If nothing stands out, say so: that is a problem found." },
 ];
 
 /** What a sound question is answered with, always. */

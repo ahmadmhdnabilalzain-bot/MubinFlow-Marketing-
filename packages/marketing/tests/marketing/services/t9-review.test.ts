@@ -292,7 +292,7 @@ describe("failures of the ports", () => {
       const a = ask(await host.call("media_render", { ...scene(), ...final }));
       expect(a.ok).toBe(true);
       expect(a.output.checks.viewer).toBe("not-available");
-      expect(a.output.checks.heldForClient).toHaveLength(8);
+      expect(a.output.checks.heldForClient).toHaveLength(11);
     });
 });
 

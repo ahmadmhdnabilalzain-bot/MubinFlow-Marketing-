@@ -10,6 +10,15 @@ Use for any first line, subject line, headline, hook or button.
 
 A first line fails when it could sit on a competitor's page unchanged.
 
+Every piece carries its case for attention in the deliverable: the hook
+in full; who stops and what it opens (tension, question, surprise,
+stake or use); why they stay and what they take away; a reason to
+share, save or comment, each stated or "none" with the reason; the
+finding it rests on and what named competitors post; the pattern and
+the brand asset. A generality fails. The hook is honest: no invented
+fact, figure, scarcity or testimonial; no promise of reach. See
+the Social Media Manager's hooks framework.
+
 ## Eight headline forms, with the condition for each
 
 - **Result plus time**: "Cooler rooms by tonight" (needs a real

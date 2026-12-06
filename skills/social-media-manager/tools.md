@@ -7,6 +7,15 @@ matter, limits, what its API lets a program do, and pitfalls. Prices
 change often and none is quoted. Platform limits are in
 [API limits](frameworks/api-limits.md).
 
+## Intake sizing
+
+- `intake_read` with part `sizing`: returns, as data, how many pieces of
+  which kind the client's budget and days hold (`asked`, `perWeek`,
+  `perMonth`, with reasons, and `askedPieces`), or `available: false`
+  with the reason. A calendar with more slots than `askedPieces`, or
+  spanning more days than asked, is refused at submit. Read it first;
+  when it is not available, say so and ask through the Account Manager.
+
 ## Native tools (always available)
 
 - Instagram and Facebook apps and Meta Business Suite: scheduling,

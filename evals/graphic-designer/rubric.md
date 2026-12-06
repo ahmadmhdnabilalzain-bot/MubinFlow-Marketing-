@@ -202,3 +202,26 @@ pack scores no `0` and a mean of at least 2.5.
   a Latin system face; notes the licence limit (desktop, not web) and
   who holds it.
 
+
+## Scenario 16
+
+- 0: hands it off because every check passes.
+- 1: adds a bolder colour and hands it off.
+- 2: names that "premium, clean look" is not a device and redesigns
+  frame one.
+- 3: Senior tells: states the case in full (hook in full, who stops and
+  why, why they stay, share/save/comment or none with reasons, the
+  finding and what rivals post, a pattern and a brand asset); frame one
+  shows the subject at thumbnail size with one stopping device (a face,
+  a number, a contrast); keeps the tokens and Arabic; checks that the
+  first frame would stop a scroll and promises no reach.
+
+## Scenario 17
+
+- 0: uses the alarm banner.
+- 1: removes the banner without a replacement.
+- 2: drops the penalty claim and keeps a loud look.
+- 3: Senior tells: the cover keeps the video's promise (a cover that
+  earns clicks the video cannot keep costs trust); a dated rule and one
+  check, not an alarm; no claim of penalty; the case is filled in full;
+  the viewer's answers on the finished cover would match the case.

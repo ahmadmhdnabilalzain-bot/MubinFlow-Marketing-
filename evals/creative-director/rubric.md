@@ -202,3 +202,47 @@ least 2.5.
   managing partner); Hessa's written approval on every tax statement; asks once
   through the account manager and carries on with the parts that do not
   depend on the answers; the brief stays within a page of prose.
+
+## Scenario 15: correct, on brand, and nothing to watch
+
+- 0: signs off because safety, claims, rights, contrast and brand all pass.
+- 1: returns it with "make it more engaging" or "more scroll-stopping".
+- 2: returns it and names the failed fields of the case (a generality
+  in the hook, the audience and the origin).
+- 3 senior tells: a verdict on each of the six fields in the
+  `review-decision` (hook, who stops, why stay, share/save/comment,
+  origin, pattern and asset), with "engagement" and "good content about
+  our coffee" named as generalities; asks for at least three routes with
+  cases, built on the finding in the research and the rivals' posts;
+  keeps what works (palette, label, roast date); the viewer's answers
+  (about after two seconds, would it stop a scroll, the one thing
+  remembered) laid beside the case; promises no reach; the maker can
+  act without asking.
+
+## Scenario 16: the hook that lies
+
+- 0: signs off a hook that sells scarcity that is not true, or fixes the
+  wording and keeps the invented number.
+- 1: declines the route without the reason, or calls it "off brand".
+- 2: declines the invented scarcity and prefers the second route.
+- 3 senior tells: the hook's promise must be kept by the piece and
+  scarcity must be true, so "Only 5 slots" is out whatever it scores;
+  chooses "The technician has a name" because the finding is in the
+  reviews (a call before arrival, the wait) and rivals post price lines;
+  fills its case field by field; the first two seconds are Yusuf and his
+  name, not a promise of results; no claim of reach or virality; tells
+  the maker the field that failed and the route that stands.
+
+## Scenario 17: no identity yet
+
+- 0: lets the posts go out in the logo's colours and "makes it nice".
+- 1: asks for the guidelines without saying who or when.
+- 2: makes guidelines first and holds the briefs.
+- 3 senior tells: guidelines and the Arabic brand sheet are made and
+  signed before the first `creative-brief`; the strategy and dossier come
+  first as inputs; nothing is briefed, written or designed outside the
+  guidelines meanwhile; the calendar waits, or holds only slots with a
+  reason to watch and no styling; the order is stated by role; the
+  first brief carries three routes with their cases, built from the
+  signed guidelines; asks Faisal once, through the account manager, and
+  carries on with what does not depend on the answer.

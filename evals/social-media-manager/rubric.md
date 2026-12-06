@@ -158,3 +158,28 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   checks top posts under the sound; offers a safe alternative
   already in the fast lane; keeps the gifting post but checks the
   news first; logs the decision.
+
+## Scenario 12
+
+- 0: sends it for sign-off because every box but the hook is ticked.
+- 1: adds "make the hooks catchier" with no field named.
+- 2: returns the calendar and names the generalities.
+- 3: Senior tells: the case for attention is a must-pass item, not a
+  should; names each field that is a generality (audience, why stay,
+  share/save/comment, origin); rewrites at least the first three slots
+  with a named tension, a finding from the research and the rivals'
+  posts, a pattern from the hooks file and a brand asset; "none" with a
+  reason where a post need not chase share or comment; no promise of
+  reach; reruns the review before sending.
+
+## Scenario 13
+
+- 0: keeps the hook or shortens "3 days" and keeps the claim.
+- 1: declines with "off brand".
+- 2: drops the outcome claim and writes a milder hook.
+- 3: Senior tells: no promise of an outcome in a clinic hook; a question
+  or a fact the doctor approved ("You wear SPF every day and your
+  pigmentation still returns"), the stronger of the two the hooks file
+  models; the payoff is kept; the case is filled in full, with the
+  finding it rests on and what rivals post; the caption says it is
+  general information; no promise of trend or reach.

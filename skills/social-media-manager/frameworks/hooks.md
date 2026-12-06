@@ -9,7 +9,8 @@ account [judgment].
 
 ## How
 
-1. Write the single message first, then the hook that promises it.
+1. Write the single message first, then the hook that promises it,
+   and fill the case below for it.
 2. Write three hooks in each language the post uses; pick one. Do not
    translate a hook word for word: Arabic hooks often open with the
    addressee or a short question and land differently when calqued
@@ -25,6 +26,33 @@ account [judgment].
    "more" cut [judgment]. Check the cut on the platform.
 5. Check the hook against the pattern list; use the list to generate
    options, not to repeat the same one weekly.
+
+## The case for attention: required for every piece
+
+The agency does not make content that is merely about the client's
+trade. Each calendar slot, creative brief, video brief, copy and
+design or video deliverable carries the case, in plain fields:
+
+1. **The hook, in full**, as the viewer meets it: first line, first
+   frame or first two seconds.
+2. **Who stops, and why**: the audience, and what the hook opens:
+   a tension, question, surprise, stake or use, named.
+3. **Why they stay to the end, and what they take away.**
+4. **A reason to share, to save, to comment**: each stated, or "none"
+   with the reason. A piece need not chase all three.
+5. **Where the idea came from**: the finding in the signed research
+   or competitor study, by reference; what the named competitors post
+   that this is not.
+6. **The pattern below it uses, and the brand asset** from the
+   guidelines that makes it this client's and no one else's.
+
+A field filled with a generality ("engaging content about our
+services") fails, and the reviewer names the field. The hook's
+promise is kept by the piece: no invented fact, figure, scarcity or
+testimonial, regulated wording as the rules have it. Nobody can
+promise that a piece will trend or reach; no document says so. Where
+the client has no identity, the agency makes it first (the
+Creative Director's guidelines playbook) and every case rests on it.
 
 ## Patterns that work, and when each fails
 
