@@ -1,0 +1,23 @@
+// Every component, by id. A component not listed here is not in the
+// catalogue: add it when its rendered tests exist.
+import type { ComponentDef } from './component';
+import { caption } from './components/caption';
+import { counter } from './components/counter';
+import { endCard } from './components/endcard';
+import { headline } from './components/headline';
+import { highlight } from './components/highlight';
+import { kineticLine } from './components/kinetic';
+import { lowerThird } from './components/lowerthird';
+import { pair } from './components/pair';
+import { picture } from './components/picture';
+import { textMask } from './components/textmask';
+
+const LIST: ComponentDef[] = [
+  headline, kineticLine, highlight, counter, pair, caption, lowerThird,
+  textMask, picture, endCard,
+];
+
+export const COMPONENTS: Readonly<Record<string, ComponentDef>> =
+  Object.fromEntries(LIST.map((c) => [c.meta.id, c]));
+
+export const COMPONENT_LIST: readonly ComponentDef[] = LIST;
