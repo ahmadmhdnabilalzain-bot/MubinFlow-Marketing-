@@ -1,0 +1,24 @@
+{
+  "t01": {"ar": "محمّصة يوم الإثنين", "en": ["Roasted Monday."]},
+  "t03": {"ar": "عند بابك يوم الثلاثاء", "en": ["At your door Tuesday."]},
+  "t03b": {
+    "ar": "دبي: الطلبات قبل 10 مساءً يوم الأحد",
+    "en": ["Dubai: orders by Sunday, 10 pm"]
+  },
+  "t04": {
+    "ar": "تاريخ التحميص على كل كيس",
+    "en": ["Roast date on every bag."]
+  },
+  "t05": {
+    "ar": "اطلبوا قبل 10 مساءً الأحد",
+    "en": ["Order by Sunday, 10 pm."]
+  },
+  "t06": {
+    "ar": "محمّصة هذا الأسبوع. عند بابك خلال خمسة أيام.",
+    "en": ["Roasted this week. At your door in five days."]
+  },
+  "stamp": {"ring": "ROAST DATE", "day": "MON", "date": "07.12",
+    "dayAr": "الإثنين"},
+  "url": "rimalroastery.example",
+  "lockup": {"ar": "رمال", "en": "RIMAL ROASTERY"}
+}

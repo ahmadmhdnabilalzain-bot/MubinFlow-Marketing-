@@ -1,0 +1,322 @@
+{
+ "file": "out/rimal-reel-master.mp4",
+ "size_bytes": 3286711,
+ "probe": {
+  "format": {
+   "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+   "duration": "15.000000",
+   "size": "3286711",
+   "bit_rate": "1752912"
+  },
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "codec_type": "video",
+   "width": 1080,
+   "height": 1920,
+   "pix_fmt": "yuv420p",
+   "level": 42,
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "color_primaries": "bt709",
+   "avg_frame_rate": "30/1",
+   "start_time": "0.000000",
+   "duration": "15.000000",
+   "bit_rate": "1551136"
+  },
+  "audio": {
+   "codec_name": "aac",
+   "profile": "LC",
+   "codec_type": "audio",
+   "sample_rate": "48000",
+   "channels": 2,
+   "avg_frame_rate": "0/0",
+   "start_time": "0.000000",
+   "duration": "15.000000",
+   "bit_rate": "192340"
+  }
+ },
+ "loudness_export": {
+  "integrated_lufs": -13.9,
+  "true_peak_dbtp": -1.7,
+  "loudness_range_lu": 2.8,
+  "short_term_max_lufs": -12.7,
+  "momentary_max_lufs": -11.5
+ },
+ "mono_sum_lufs": -14,
+ "signal": {
+  "sample_peak_dbfs": -1.8037110228727449,
+  "longest_full_scale_run": 0,
+  "head_silence_s": 0,
+  "tail_silence_s": 0.019520833333333334,
+  "duration_s": 15.018666666666666
+ },
+ "cut_jumps": {
+  "file_max_step": 0.47411516308784485,
+  "cuts": [
+   {
+    "t": 2,
+    "max_step": 0.3287228047847748
+   },
+   {
+    "t": 5,
+    "max_step": 0.4415765851736069
+   },
+   {
+    "t": 6.5,
+    "max_step": 0.4209773540496826
+   },
+   {
+    "t": 9,
+    "max_step": 0.44107066094875336
+   },
+   {
+    "t": 12,
+    "max_step": 0.29569409042596817
+   }
+  ]
+ },
+ "mix": {
+  "target": {
+   "I": -14,
+   "TP": -2,
+   "LRA": 11
+  },
+  "trims_db": {
+   "music": 0,
+   "sfx": -6
+  },
+  "mix_gain_applied_db": 6.5
+ },
+ "stems_in_final_mix": {
+  "music": {
+   "integrated_lufs": -11.8,
+   "true_peak_dbtp": 4.1,
+   "loudness_range_lu": 4.6,
+   "short_term_max_lufs": -9.5,
+   "momentary_max_lufs": -7.4
+  },
+  "effects": {
+   "integrated_lufs": -16,
+   "true_peak_dbtp": -0.1,
+   "loudness_range_lu": 7.2,
+   "short_term_max_lufs": -17.6,
+   "momentary_max_lufs": -11.2
+  }
+ },
+ "picture": {
+  "frames": 450,
+  "cut_difference": {
+   "60": 0.7276,
+   "150": 0.7163,
+   "195": 0.8109,
+   "270": 0.354,
+   "360": 0.4557
+  },
+  "detected_cuts_over_0.08": [
+   60,
+   150,
+   195,
+   270,
+   360
+  ],
+  "frames_identical_to_previous": [],
+  "flash_events_gt25pct_area": [
+   [
+    60,
+    0.9182870370370371,
+    -1
+   ],
+   [
+    150,
+    0.9035416666666667,
+    1
+   ],
+   [
+    195,
+    0.9766435185185185,
+    -1
+   ],
+   [
+    270,
+    0.9082561728395062,
+    1
+   ],
+   [
+    360,
+    0.9358410493827161,
+    1
+   ]
+  ],
+  "max_flashes_in_any_second": 0,
+  "mean_luminance_min_max": [
+   0.0115,
+   0.854
+  ],
+  "palette_share_of_pixels": {
+   "cream": 0.389,
+   "black": 0.321,
+   "orange": 0.177
+  },
+  "ground_samples": {
+   "f0": {
+    "expected": "#F5EEE3",
+    "sampled": [
+     243,
+     237,
+     225
+    ],
+    "max_channel_error": 2
+   },
+   "f100": {
+    "expected": "#1B1613",
+    "sampled": [
+     27,
+     20,
+     17
+    ],
+    "max_channel_error": 2
+   },
+   "f330": {
+    "expected": "#C8682F",
+    "sampled": [
+     199,
+     102,
+     45
+    ],
+    "max_channel_error": 2
+   },
+   "f400": {
+    "expected": "#F5EEE3",
+    "sampled": [
+     243,
+     237,
+     225
+    ],
+    "max_channel_error": 2
+   },
+   "f230": {
+    "expected": "#1B1613",
+    "sampled": [
+     27,
+     20,
+     17
+    ],
+    "max_channel_error": 2
+   }
+  },
+  "bands_off_ground_fraction": {
+   "f30": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "f330": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "f400": {
+    "top": 0.00008261049153242462,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+   },
+   "f245": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0.11221955128205129,
+    "right": 0.1119140625
+   }
+  }
+ },
+ "text": {
+  "T01 hook": {
+   "frame": 30,
+   "text_box_xyxy": [
+    80,
+    963,
+    1003,
+    1221
+   ],
+   "inside_safe_zone": true,
+   "text_colour_sampled": [
+    26,
+    20,
+    16
+   ],
+   "ground_sampled": [
+    243,
+    237,
+    225
+   ],
+   "contrast_ratio_sampled": 15.59
+  },
+  "T03 claim + T03b terms": {
+   "frame": 240,
+   "text_box_xyxy": [
+    74,
+    905,
+    1005,
+    1241
+   ],
+   "inside_safe_zone": true,
+   "text_colour_sampled": [
+    242,
+    236,
+    228
+   ],
+   "ground_sampled": [
+    27,
+    20,
+    17
+   ],
+   "contrast_ratio_sampled": 15.58
+  },
+  "T04 proof": {
+   "frame": 330,
+   "text_box_xyxy": [
+    77,
+    1074,
+    1008,
+    1231
+   ],
+   "inside_safe_zone": true,
+   "text_colour_sampled": [
+    23,
+    19,
+    18
+   ],
+   "ground_sampled": [
+    197,
+    102,
+    45
+   ],
+   "contrast_ratio_sampled": 4.63
+  },
+  "end card T05, URL, T06": {
+   "frame": 449,
+   "text_box_xyxy": [
+    76,
+    480,
+    1005,
+    1239
+   ],
+   "inside_safe_zone": true,
+   "text_colour_sampled": [
+    28,
+    20,
+    15
+   ],
+   "ground_sampled": [
+    243,
+    237,
+    225
+   ],
+   "contrast_ratio_sampled": 15.53
+  }
+ }
+}

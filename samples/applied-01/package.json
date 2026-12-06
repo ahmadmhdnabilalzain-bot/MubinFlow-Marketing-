@@ -1,0 +1,24 @@
+{
+  "name": "applied-01",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Rimal Roastery reel, made in code",
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "5.3.0",
+    "@fontsource/ibm-plex-sans-arabic": "5.3.0",
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "scripts": {
+    "stills": "node tools/render.mjs stills out/work/st",
+    "render": "node tools/render.mjs video out/work/picture.mov",
+    "audio": "node src/audio/build.mjs out/work && node tools/mix.mjs",
+    "encode": "./tools/encode.sh",
+    "measure": "./tools/measure.sh"
+  }
+}
