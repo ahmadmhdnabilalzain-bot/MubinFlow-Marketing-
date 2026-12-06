@@ -142,21 +142,46 @@ Start with `pnpm install --frozen-lockfile`.
 
 ## When a template or an example is wrong
 
-Do not edit anything under `skills/`. An artifact is blocked when its
-template fails the template test, its example fails the example test
-or lacks a field the template names, a value has no type the rules
-allow (a date that is not a date), or the example's header breaks an
-envelope rule. For a blocked artifact commit nothing, go on with the
-others, and report the defect exactly: file, heading or field, what
-is there, what the template says. Do not add an id to
-`MARKETING_PENDING_PACK_FIX`.
+Do not edit anything under `skills/`. The schema follows the template
+and stays tight; a small defect in an example does not block you.
+
+- The example lacks a field the template names, gives a value that
+  does not fit the field's type (a date written as "April week 1", a
+  goal with no date), or joins two fields in one line: write the
+  fixture so that it parses, changing only that field, and record it
+  in `tests/fixtures/marketing/<id>.patches.json`: a list of
+  `{ "path", "example", "fixture", "why" }`. A patch may restructure
+  what the example says, use `notKnown` where the field is
+  `marketingKnown`, or fill a missing value with the plainest value
+  the example's text supports. It never changes a figure the example
+  gives.
+- The example carries content the template has no field for: leave it
+  out of the fixture and record it in the same file with `"fixture":
+  null`. The schema gets no key for it.
+- A section the template writes as a paragraph, not as field lines:
+  if the paragraph names its parts ("five attributes: ..."), type them
+  as an object; otherwise it is `marketingProse`.
+- A date the example gives as "Pending" or "On approval" belongs to a
+  field that is `marketingKnown(IsoDate)`: `{ "notKnown": "Pending" }`.
+- A unit that `MarketingUnit` lacks (minutes, a count per week): do
+  not edit the shared file. Define one loose measure in your unit's
+  fields file, `z.strictObject({ value: z.number(), unit: text(1, 40)
+  })`, use it for those cells, and list the units in your report. A
+  template column named "Unit" is `text(1, 40)`.
+
+An artifact is blocked only when its template fails the template
+test, or it has no example. For a blocked artifact commit nothing, go
+on with the others, and report the defect exactly. Do not add an id
+to `MARKETING_PENDING_PACK_FIX`. The lead sends every patches file to
+the pack that owns the example; the aim is that they end up empty.
 
 ## Limits
 
 Touch only: `src/marketing-art-<your ids>*.ts`, your stage file (added
 lines only), `src/marketing-fields-<unit>.ts`,
 `tests/marketing-art-<your ids>.test.ts` and
-`tests/fixtures/marketing/<your ids>.json`. Do not edit `index.ts`
+`tests/fixtures/marketing/<your ids>.json` with their
+`.patches.json` files. Do not edit `index.ts`
 (the lead adds the export lines), `marketing-fields.ts`, the envelope,
 the registry, any other test, `org/`, `tools/`, `skills/`, `docs/`.
 Tool versions are fixed by the lockfile: add no dependency. If a rule
@@ -174,7 +199,8 @@ Send the lead a message, and repeat it as your final message:
 `s2-<unit>: pushed <sha>`; the result of each check and the test
 count; per artifact: entered or blocked, the example used, the
 fields you made `marketingKnown` or optional and the template words
-that allow it, the cross-field rules written; blocked artifacts with
+that allow it, the cross-field rules written, the number of patches; blocked
+artifacts with
 the exact defect; kinds you put in your unit's fields file; skipped
 or could not do; deviated and why; risks. End commit messages with:
 
