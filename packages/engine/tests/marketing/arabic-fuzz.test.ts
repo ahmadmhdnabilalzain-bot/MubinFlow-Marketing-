@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import * as arabic from "../../src/marketing/arabic";
+import * as normalise from "../../src/marketing/arabic-normalise";
+import * as terms from "../../src/marketing/arabic-terms";
+import * as compare from "../../src/marketing/arabic-compare";
+import * as ready from "../../src/marketing/arabic-ready";
 import * as regulated from "../../src/marketing/regulated";
 
 /** Every export of the Arabic and regulated files, found from the
  * modules, so a new export is fuzzed without anyone adding it here. */
 const modules: Record<string, Record<string, unknown>> = { arabic,
-  regulated };
+  normalise, terms, compare, ready, regulated };
 type Fn = (...a: unknown[]) => unknown;
 const fns: [string, Fn][] = Object.entries(modules).flatMap(([file, m]) =>
   Object.entries(m).filter(([, v]) => typeof v === "function")
@@ -14,7 +18,7 @@ const fns: [string, Fn][] = Object.entries(modules).flatMap(([file, m]) =>
 
 describe("no export throws, alone or paired with {} and null", () => {
   it("finds the exports", () => {
-    expect(fns.length).toBeGreaterThanOrEqual(5);
+    expect(fns.length).toBeGreaterThanOrEqual(8);
   });
   it.each(fns)("%s", (_name, fn) => {
     fc.assert(fc.property(fc.anything(), (x) => {
@@ -25,7 +29,8 @@ describe("no export throws, alone or paired with {} and null", () => {
     const text = fc.string({ unit: "binary" });
     fc.assert(fc.property(text, text, (a, b) => {
       expect(() => fn({ script: a, transcript: b, protectedTerms: [a],
-        passAt: 0.1, failAt: 0.5, activities: [a, b], table: {} })).not
+        passAt: 0.1, failAt: 0.5, activities: [a, b], table: {},
+        texts: { caption: a } })).not
         .toThrow();
     }), { numRuns: 200 });
     for (const args of [[], [undefined], [null], [{}], [{}, {}],

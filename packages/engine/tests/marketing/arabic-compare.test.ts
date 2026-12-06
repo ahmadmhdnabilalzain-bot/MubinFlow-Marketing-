@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import { marketingCompareTranscript } from "../../src/marketing/arabic";
 
-const base = { passAt: 0.1, failAt: 0.4, protectedTerms: [] as string[] };
+const base = { passAt: 0.1, failAt: 0.4, maxDiffer: 5,
+  protectedTerms: [] as string[] };
 const cmp = (script: string, transcript: string, over: object = {}) =>
   marketingCompareTranscript({ ...base, script, transcript, ...over });
 const result = (r: ReturnType<typeof cmp>) => (r.ok ? r.result : r.code);
@@ -27,26 +28,33 @@ describe("marketingCompareTranscript", () => {
       substituted: [{ index: 2, script: "c", transcript: "x",
         transcriptIndex: 2 }] } });
   });
-  it("gives the share of words that differ", () => {
-    const r = cmp("a b c d e f g h i j", "a b c d e f g h i x",
-      { passAt: 0.2, failAt: 0.5 });
-    expect(r).toMatchObject({ ok: true, share: 0.1, result: "passed" });
+  const TEN = "alpha bravo charlie delta echoes foxtrot golfers hotels " +
+    "indigo juliet";
+  const typo = (n: number) => TEN.split(" ").map((w, i) => (i < n ? w + "s"
+    : w)).join(" ");
+  it("gives the share of words that differ by a letter", () => {
+    const r = cmp(TEN, typo(1), { passAt: 0.2, failAt: 0.5 });
+    expect(r).toMatchObject({ ok: true, share: 0.1, harmless: 1,
+      result: "passed" });
   });
   it("passes at passAt, fails at failAt, is unsure between", () => {
-    const s = "a b c d e f g h i j";
-    const t = (n: number) => s.split(" ").map((w, i) => (i < n ? "z" + w : w))
-      .join(" ");
-    const o = { passAt: 0.2, failAt: 0.5 };
-    expect(result(cmp(s, t(2), o))).toBe("passed");
-    expect(result(cmp(s, t(3), o))).toBe("unsure");
-    expect(result(cmp(s, t(5), o))).toBe("failed");
-    expect(result(cmp(s, t(6), o))).toBe("failed");
+    const o = { passAt: 0.2, failAt: 0.5, maxDiffer: 9 };
+    expect(result(cmp(TEN, typo(2), o))).toBe("passed");
+    expect(result(cmp(TEN, typo(3), o))).toBe("unsure");
+    expect(result(cmp(TEN, typo(5), o))).toBe("failed");
+    expect(result(cmp(TEN, typo(6), o))).toBe("failed");
+  });
+  it("needs both the share and the cap to pass", () => {
+    const o = { passAt: 0.9, failAt: 0.95 };
+    expect(result(cmp(TEN, typo(3), { ...o, maxDiffer: 3 }))).toBe("passed");
+    expect(result(cmp(TEN, typo(3), { ...o, maxDiffer: 2 }))).toBe("unsure");
+    expect(result(cmp(TEN, typo(1), { ...o, maxDiffer: 0 }))).toBe("unsure");
   });
   it("takes the thresholds from its arguments", () => {
-    const s = "a b c d e f g h i j";
-    const t = "za b c d e f g h i j";
-    expect(result(cmp(s, t, { passAt: 0.05, failAt: 0.09 }))).toBe("failed");
-    expect(result(cmp(s, t, { passAt: 0.1, failAt: 0.9 }))).toBe("passed");
+    expect(result(cmp(TEN, typo(1), { passAt: 0.05, failAt: 0.09 })))
+      .toBe("failed");
+    expect(result(cmp(TEN, typo(1), { passAt: 0.1, failAt: 0.9 })))
+      .toBe("passed");
   });
   it("fails any change to a protected term", () => {
     const terms = ["نور"];
@@ -90,7 +98,8 @@ describe("marketingCompareTranscript", () => {
     expect(result(cmp(SCRIPT, "،،، !!"))).toBe("empty-transcript");
     for (const o of [{ passAt: 0.5, failAt: 0.2 }, { passAt: 0.3, failAt: 0.3 },
       { passAt: -0.1, failAt: 0.5 }, { passAt: 0.1, failAt: 1.5 },
-      { passAt: Number.NaN, failAt: 0.5 }, { passAt: "x", failAt: 0.5 }]) {
+      { passAt: Number.NaN, failAt: 0.5 }, { passAt: "x", failAt: 0.5 },
+      { maxDiffer: -1 }, { maxDiffer: 1.5 }, { maxDiffer: "x" }]) {
       expect(result(cmp(SCRIPT, SCRIPT, o))).toBe("bad-thresholds");
     }
     expect(result(cmp(SCRIPT, SCRIPT, { protectedTerms: ["،،"] })))

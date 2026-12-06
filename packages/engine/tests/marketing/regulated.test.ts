@@ -104,7 +104,7 @@ describe("marketingRegulatedFromLicence", () => {
     expect(verdict(["الأسلحة"])).toBe("prohibited");
     expect(verdict(["الاسلحة"])).toBe("prohibited");
     expect(verdict(["صَيْدَلِيَّة"])).toBe("regulated");
-    expect(verdict(["مطعم ـــ ١٢٣"])).toBe("not-regulated");
+    expect(verdict(["مـطـعـم"])).toBe("not-regulated");
   });
   it("refuses a table that is not valid, and bad input", () => {
     expect(verdict(["restaurant"], { sectors: [] })).toBe("invalid-table");
@@ -116,3 +116,47 @@ describe("marketingRegulatedFromLicence", () => {
     expect(verdict(["x".repeat(5000)])).toBe("invalid-input");
   });
 });
+
+describe("one ordinary term never clears a whole activity", () => {
+  const T = { ...TABLE, ordinary: { en: [...TABLE.ordinary.en,
+    "general trading", "jewellery"], ar: [...TABLE.ordinary.ar] } };
+  it.each([
+    "banking cafe", "restaurant, money lending",
+    "general trading of gold bullion and jewellery",
+    "مطعم وتجارة الذهب", "مطعم ومصرف", "تجارة الملابس وصيدليات",
+    "restaurant 24 hours", "cafe and unknown things",
+  ])("%s is not not-regulated", (activity) => {
+    expect(verdict([activity], T)).not.toBe("not-regulated");
+  });
+  it("is unsure when a word is left uncovered", () => {
+    expect(verdict(["restaurant, money lending"], T)).toBe("unsure");
+    expect(verdict(["banking cafe"], T)).toBe("unsure");
+    expect(verdict(["مطعم ومصرف"], T)).toBe("unsure");
+  });
+  it("is regulated when a regulated term is anywhere in it", () => {
+    expect(verdict(["restaurant and bank"], T)).toBe("regulated");
+    expect(verdict(["مطعم وبنك"], T)).toBe("unsure");
+    expect(verdict(["مطعم و بنك"], T)).toBe("regulated");
+  });
+  it("is not-regulated when every word is covered or a filler", () => {
+    for (const a of ["restaurant and cafe", "General Trading of Jewellery",
+      "the restaurant", "مطعم و مقهى", "مطعم وفي مقهى", "مطعم ومن مقهى",
+      "مطعم على مقهى"]) {
+      expect([a, verdict([a], T)]).toEqual([a, "not-regulated"]);
+    }
+  });
+  it("takes the filler words from its argument", () => {
+    const r = (fillers: unknown) => marketingRegulatedFromLicence({
+      activities: ["restaurant and cafe"], table: T, fillers });
+    expect(r(["and"])).toMatchObject({ overall: "not-regulated" });
+    expect(r(["of"])).toMatchObject({ overall: "unsure" });
+    expect(r([])).toMatchObject({ overall: "unsure" });
+    expect(r(["،،"])).toMatchObject({ ok: false, code: "invalid-input" });
+    expect(r("and")).toMatchObject({ ok: false });
+  });
+  it("strips attached particles only to test for a filler", () => {
+    expect(verdict(["مطعم ولمقهى"], T)).toBe("unsure");
+    expect(verdict(["مطعم وللمقهى"], T)).toBe("unsure");
+  });
+});
+
