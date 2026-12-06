@@ -37,6 +37,8 @@ make.
    post, the pattern and brand asset, each claim with its proof. The
    Social Media Manager's hooks framework has the fields. Done when no
    field is a generality and no two fields say the same.
+   The brief has no reviewer: its Arabic hook is working text, and the
+   Arabic editor judges the hook as written at the copy deliverable.
 6. **Set the audience's awareness level.** Choose one of unaware,
    problem, solution, product or most aware (the copywriter's awareness
    stages), from where the viewer meets the piece and what they have
