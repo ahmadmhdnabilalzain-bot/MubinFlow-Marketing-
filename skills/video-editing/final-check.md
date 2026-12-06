@@ -49,7 +49,8 @@ never delivered.
    it (12 frames at 24 fps, scaled to the frame rate) is fully static,
    read as zero difference between consecutive frames (input 10); a
    declared hold needs ambient motion beyond that (slow continuous
-   movement; the motion craft belongs to the `motion-design` pack).
+   movement; the motion craft belongs to the
+   [motion-design](../motion-design/SKILL.md) pack).
    Evidence: timecodes and the declared hold. [judgment]
 4. **Pace**: no stretch with no change longer than the format allows
    (rhythm-by-format.md). Evidence: input 3 and 11 against the table.

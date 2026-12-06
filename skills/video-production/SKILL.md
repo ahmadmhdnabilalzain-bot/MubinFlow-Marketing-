@@ -16,7 +16,8 @@ description: >-
 Used by the social media manager, creative director, graphic designer
 and copywriter. The craft of editing (takes, rhythm, sound, colour,
 titles, export, final check) is in
-[video-editing](../video-editing/SKILL.md). Sizes, lengths and safe
+[video-editing](../video-editing/SKILL.md); motion graphics:
+[motion design](../motion-design/SKILL.md). Sizes, lengths and safe
 zones are not here: see
 [platform-specs](../platform-specs/SKILL.md). UAE culture and calendar:
 [uae-market](../uae-market/SKILL.md). Advertising law and platform ad
