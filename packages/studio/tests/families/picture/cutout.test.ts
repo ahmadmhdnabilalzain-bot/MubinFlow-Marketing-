@@ -12,7 +12,7 @@ clipFrames: 90 };
 
 function keys(props: Record<string, unknown>, f: number): string[] {
   const raw = composition([{ id: 'c', component: 'cutout-in-scene',
-    from: 0, to: 89, props: { plate: 'scene', cutout: 'scene',
+    from: 0, to: 89, props: { plate: 'scene', source: 'scene',
       alpha: true, ...props } }]);
   const v = validateComposition(raw);
   if (!v.ok) throw new Error(v.refusals.map((r) => r.message).join('; '));
@@ -47,7 +47,7 @@ describe('cutout in scene', () => {
 
   it('refuses a JPEG source at render rather than faking a matte', () => {
     const raw = composition([{ id: 'c', component: 'cutout-in-scene',
-      from: 0, to: 89, props: { plate: 'scene', cutout: 'cut',
+      from: 0, to: 89, props: { plate: 'scene', source: 'cut',
         alpha: true } }], { sources: [
       { id: 'scene', kind: 'photograph', path: 'scene.jpg' },
       { id: 'cut', kind: 'image', path: 'cut.jpg' }] });

@@ -34,6 +34,6 @@ export const CASES: Case[] = [
     filled: true, start: true, props: { source: 'scene',
       text: { text: 'صيف دبي', lang: 'ar' }, size: 300 } },
   { name: 'cutout-in-scene', component: 'cutout-in-scene', rest: 40,
-    length: 90, noInk: true, props: { plate: 'scene', cutout: 'scene',
+    length: 90, noInk: true, props: { plate: 'scene', source: 'scene',
       alpha: true, width: 0.4 } },
 ];

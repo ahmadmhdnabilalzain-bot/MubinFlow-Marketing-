@@ -176,3 +176,68 @@ Worked example (frames 0 to 89):
   }
 }
 ```
+
+## cutout-in-scene
+
+Use for: A product cut-out (a transparent image the host supplies) set on a
+plate photograph so it sits there: a soft contact shadow under its base, a
+longer cast shadow, a faint fading reflection, a thin rim light and a
+brightness and saturation match to the plate. It rises into place as it
+arrives.
+Never for: Cutting a subject out of a photograph (the studio has no
+segmentation: supply the transparent file); a drawn stand-in for a real
+product; a cut-out whose base is not its lowest edge (crop it tight first); a
+plate with no floor or surface.
+Languages: en and ar.
+
+Properties:
+
+- `plate` (source id, required): Id of the photograph the product is set on.
+- `source` (source id, required): Id of the transparent cut-out image (PNG or
+  WebP), cropped tight so its base is its lowest edge.
+- `alpha` (true or false, default false): Must be true: you confirm the
+  cut-out source carries real transparency. Without a cut-out the effect is
+  refused, not faked.
+- `x` (number, 0 to 1, default 0.5): Centre of the product across the frame, 0
+  to 1.
+- `y` (number, 0.2 to 0.95, default 0.62): Where its base rests down the
+  frame, 0 to 1: the surface line of the plate.
+- `width` (number, 0.1 to 0.9, default 0.45): Product width as a share of the
+  frame.
+- `contact` (number, 0 to 0.8, default 0.6): Opacity of the contact shadow
+  (0.35 to 0.55 reads as grounded).
+- `cast` (number, 0 to 0.5, default 0.22): Opacity of the cast shadow (0.15 to
+  0.3).
+- `castSkew` (number, 0 to 60, default 28): Degrees the cast shadow leans away
+  from the light.
+- `reflection` (number, 0 to 0.25, default 0.12): Opacity of the reflection; 0
+  on a matt surface, up to 0.25 on gloss.
+- `rim` (number, 0 to 0.3, default 0.15): Opacity of the rim light on the top
+  edge.
+- `brightness` (number, 0.6 to 1.3, default 1): Brightness of the product to
+  match the plate.
+- `saturation` (number, 0.5 to 1.5, default 1): Saturation of the product to
+  match the plate.
+- `enter` (whole number, 6 to 60, default 18): Frames the product takes to
+  arrive.
+- `push` (number, 1 to 1.2, default 1.03): Scale of the plate at the last
+  frame.
+
+Worked example (frames 0 to 89):
+
+```json
+{
+  "id": "example",
+  "component": "cutout-in-scene",
+  "from": 0,
+  "to": 89,
+  "props": {
+    "plate": "scene",
+    "source": "scene",
+    "alpha": true,
+    "x": 0.5,
+    "y": 0.62,
+    "width": 0.4
+  }
+}
+```

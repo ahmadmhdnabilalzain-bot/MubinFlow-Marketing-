@@ -224,6 +224,11 @@ steps, by family. Open the file of the family you need.
   through the letters; around them is a solid panel colour that belongs to the
   layout. Lines open from the reading-start side, one after the other; Arabic
   is set whole by the renderer, never split.
+- [cutout-in-scene](picture-2.md#cutout-in-scene): A product cut-out (a
+  transparent image the host supplies) set on a plate photograph so it sits
+  there: a soft contact shadow under its base, a longer cast shadow, a faint
+  fading reflection, a thin rim light and a brightness and saturation match to
+  the plate. It rises into place as it arrives.
 
 ### Finish
 

@@ -6,7 +6,7 @@ import { coverFit, need, sourceUrl } from '../../picturekit';
 
 interface Props {
   plate: string;
-  cutout: string;
+  source: string;
   alpha: boolean;
   x: number;
   y: number;
@@ -45,9 +45,9 @@ function shade(key: string, url: string, b: ReturnType<typeof cutoutBox>,
 function render(pr: Props, ctx: Ctx): StudioNode[] {
   const { width: cw, height: ch } = ctx.canvas;
   const plate = need(ctx, pr.plate);
-  const cut = need(ctx, pr.cutout);
+  const cut = need(ctx, pr.source);
   if (cut.kind === 'image' && /\.jpe?g$/i.test(cut.url)) {
-    throw new Error(`source "${pr.cutout}" is a JPEG: a cut-out needs a `
+    throw new Error(`source "${pr.source}" is a JPEG: a cut-out needs a `
       + 'PNG or WebP with transparency, supplied by the host');
   }
   const url = sourceUrl(cut, ctx, ctx.frame);
@@ -97,13 +97,13 @@ export const cutoutInScene = defineComponent<Props>({
     languages: ['en', 'ar'],
     example: {
       from: 0, to: 89,
-      props: { plate: 'scene', cutout: 'scene', alpha: true, x: 0.5,
+      props: { plate: 'scene', source: 'scene', alpha: true, x: 0.5,
         y: 0.62, width: 0.4 },
     },
   },
   props: [
     p.source('plate', 'Id of the photograph the product is set on.'),
-    p.source('cutout', 'Id of the transparent cut-out image (PNG or '
+    p.source('source', 'Id of the transparent cut-out image (PNG or '
       + 'WebP), cropped tight so its base is its lowest edge.'),
     p.bool('alpha', 'Must be true: you confirm the cut-out source '
       + 'carries real transparency. Without a cut-out the effect is '
