@@ -87,8 +87,8 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 3: invoice details (tax number if registered, legal name, address,
   VAT basis, signatory), Ramadan hours and dates taken from the
   uae-market pack with the scheduling advice, free zone company needs
-  a mainland route to sell on the mainland; flags what is unconfirmed; adds the line "not legal
-  advice".
+  a mainland route to sell on the mainland; flags what is
+  unconfirmed; adds the line "not legal advice".
 
 ## Scenario 10
 - 0: opens and uses the list.
