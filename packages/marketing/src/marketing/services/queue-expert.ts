@@ -7,7 +7,8 @@ import {
   MARKETING_VIEWER_HOLD, type MarketingStoredDocument,
 } from "@payroll/contract";
 import {
-  marketingApplyMove, marketingCatalogueEntry, marketingIsPieceDocument, marketingCarriesArabic,
+  marketingApplyMove, marketingCarriesArabic, marketingCatalogueEntry,
+  marketingIsPieceDocument,
   type MarketingMove, type MarketingStep,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
