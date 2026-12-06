@@ -18,10 +18,13 @@ export interface SynthCue {
   id: string;
   /** A WAV file the engine wrote. */
   file: string;
+  /** Seconds where the file starts in the film, when that is not the
+   * event's time (a whoosh begins before the moment it peaks on). */
+  startSeconds?: number;
 }
 
 export type CueSynth = (
-  events: readonly EventCue[], seconds: number, dir: string,
+  events: readonly EventCue[], seconds: number, dir: string, fps: number,
 ) => Promise<SynthCue[]>;
 
 let synth: CueSynth | null = null;
