@@ -1,0 +1,94 @@
+# Playbook: technical and content audit
+
+Trigger: new client, a quarterly health check, a traffic drop that is
+not yet diagnosed ([traffic drop](traffic-drop-diagnosis.md)), or before
+a migration. Output: `seo-audit` ([template](../templates/seo-audit.md)).
+
+Inputs: `client-brief` (goals, markets, languages, conversion events),
+read access to Search Console and analytics, a full-site crawl, server
+logs if obtainable, staging access if a build is planned.
+
+## Steps
+
+1. Confirm access and scope. Done when you hold Search Console (every
+   property: domain, each language folder), analytics, CMS read access
+   and a list of hosts. Missing access is a finding, not a blocker.
+2. Pull the baseline from Search Console and analytics: 16 months of
+   clicks and impressions, brand and non-brand split, top pages, device
+   split, country split. Done when the scorecard in the template has
+   no blank cells. See [reports](../frameworks/search-console-reports.md).
+3. Crawl twice: as a plain HTTP fetch, and with JavaScript rendering
+   on. Done when both exports are saved and you have compared URL
+   counts, titles and link counts between them
+   ([rendering](../frameworks/crawl-render-index.md)).
+4. Reconcile the three counts: URLs found by crawl, URLs in the sitemap,
+   URLs Google reports indexed. Done when every gap over 5 per cent
+   [judgment] has an explanation or a finding.
+5. Walk the indexing layer: robots rules, status codes, canonicals,
+   redirects, noindex, sitemap hygiene, duplicates and parameters
+   ([duplicates](../frameworks/duplicates-facets.md)). Done when each
+   problem class has a count and three example URLs.
+6. Check speed on real-user data per URL group, not on the homepage
+   alone ([Core Web Vitals](../frameworks/core-web-vitals.md)). Done when
+   each template (home, category, article, product, location) has a
+   field-data status or "insufficient data".
+7. Judge architecture: depth from home, orphan pages, link equity to
+   money pages, navigation labels
+   ([architecture](../frameworks/architecture-linking.md)).
+   Done when the ten most valuable pages have their inlink counts and
+   click depth.
+8. Judge content against the results page: for the top 20 clusters,
+   does the page type match what ranks
+   ([intent](../frameworks/search-intent-serp.md))?
+   Done when each mismatch is listed with the proposed fix.
+9. Check structured data, titles, descriptions and media against
+   [structured data](../frameworks/structured-data.md) and
+   [titles](../frameworks/titles-media.md).
+10. Check links and trust: referring-domain profile, spam signals,
+    manual actions, brand mentions, author and about pages
+    ([link quality](../frameworks/link-quality-spam.md),
+    [trust](../frameworks/clusters-eeat.md)).
+11. For multilingual or local sites, add the audits in
+    [multilingual](multilingual-seo.md) and [local](local-seo.md).
+12. Prioritise and write up (below). Done when the pre-handoff
+    checklist passes ([checklist](../checklists/pre-handoff.md)).
+
+## Prioritisation rule
+
+Score each finding: impact (1 to 5) times confidence (1 to 5) divided
+by effort in days, with impact judged by the share of organic clicks or
+valuable URLs touched. Sort descending [judgment]. Then apply two
+overrides: anything that blocks indexing of a revenue page goes first
+whatever its score, and any fix with migration-level risk waits for the
+[migration playbook](migration-protection.md) treatment.
+
+## Decision points
+
+- Tool severity labels are not priorities. A "high" warning on 40
+  low-traffic URLs ranks below a "medium" one on the product template.
+- If the crawler cannot reach more than 90 per cent of known URLs
+  [judgment], stop and find out why (blocks, rate limits, logins) before
+  reporting anything on completeness.
+- A site under about 500 URLs does not have a crawl-budget problem; do
+  not report one ([crawl](../frameworks/crawl-render-index.md)).
+
+## Quality gate
+
+Every finding has evidence, mechanism, fix, owner, effort and a stated
+confidence. A senior reader can answer "what do we do first and why"
+from the verdict section alone.
+
+## Failure modes
+
+- Reporting 300 warnings instead of 12 decisions. Detect: the verdict
+  needs scrolling. Fix: group by cause and cut to causes.
+- Auditing the homepage only. Detect: no template-level sampling.
+- Trusting the crawler's view of a JavaScript site. Detect: rendered
+  and raw crawls disagree on links or titles.
+- Treating the sitemap as the truth. Detect: the sitemap lists
+  redirected or noindexed URLs.
+
+## Effort
+
+Small site (under 500 URLs): 1 to 2 days. Mid-size (up to 20,000): 3 to
+5 days. Larger or multi-language: 1 to 2 weeks [judgment].
