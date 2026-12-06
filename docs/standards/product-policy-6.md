@@ -136,7 +136,8 @@ Needs: marketing-strategy, measurement-plan, access-checklist.
 
 #### `email-campaign`
 Service: email-and-messaging. Cadence: per-campaign.
-Client approval: unless-standing. Release: yes, by person.
+Client approval: unless-standing, waived by approved-message-flow. Release: yes,
+by person.
 Screen: queue, with the action it feeds.
 Needs: marketing-strategy, copy-deliverable, measurement-plan, lifecycle-map,
 design-deliverable (email-carries-designs), arabic-brand-sheet

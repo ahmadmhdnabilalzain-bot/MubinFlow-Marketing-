@@ -7,6 +7,7 @@ import {
   checkArtifacts, checkTemplates, checkReporting, checkSkillNames,
 } from './lib/org.mjs';
 import { checkLifecycle } from './lib/lifecycle.mjs';
+import { checkWaivedBy } from './lib/waived.mjs';
 import { checkRelease } from './lib/release.mjs';
 import { checkServices } from './lib/services.mjs';
 import { checkProduct } from './lib/product.mjs';
@@ -54,6 +55,8 @@ export function problems(root, opts = {}) {
     ...checkProduct(product, arts, rel.data.standingReleases,
       rel.data.classes, services, life.data),
     ...checkReleasedBy(life.data, arts, rel.data.classes),
+    ...checkWaivedBy(life.data, arts, rel.data.standingReleases,
+      rel.data.classes),
     ...checkArtifactFiles(root, arts),
     ...checkAgentFiles(root, org.agents, runtime),
     ...checkReservedNames(root),

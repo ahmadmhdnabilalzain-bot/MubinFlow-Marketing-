@@ -24,8 +24,8 @@ Examples follow this block heading for heading.
   `arabic-editor`: agree | change | object, YYYY-MM-DD
 - Sign-off: `creative-director`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
-  ("Not known:" and when expected until given; left out when the
-  client does not approve the piece)
+  ("Not known:" and when expected until given; the client sees every
+  video and audio piece before it goes public)
 - Release: who, YYYY-MM-DD, level <n>; add the standing release name
   when one covers it ("Not known:" and when expected until released)
 

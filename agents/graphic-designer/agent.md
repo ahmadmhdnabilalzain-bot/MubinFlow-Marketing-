@@ -1368,7 +1368,7 @@ supplies with the customer's permission; never generate one.
   - stage production; cadence per-campaign
   - reviewed by: `social-media-manager`, `arabic-editor`
   - signed off by: `creative-director`
-  - client approval: unless-standing
+  - client approval: always
   - needs first: `production-plan` (signed-off)
   - needs first when the asset carries copy: `copy-deliverable` (draft)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
