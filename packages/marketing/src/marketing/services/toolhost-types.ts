@@ -18,6 +18,7 @@ export const MARKETING_TOOL_REASONS = [
   "no-link", "over-quota", "facts-unreadable", "store-failed",
   "internal", "arabic-unknown", "not-ready", "arabic-review-missing",
   "render-refused", "not-rendered", "not-connected", "over-size",
+  "site-refused",
 ] as const;
 /** A reason a tool call is refused. */
 export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];
@@ -25,7 +26,7 @@ export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];
 /** The ports the tool host works through. */
 export type MarketingToolPorts = Pick<MarketingPorts,
   "store" | "clock" | "audit" | "notify" | "connector" | "files"
-  | "media" | "viewer">;
+  | "media" | "viewer" | "site">;
 
 /** What the host knows of a run, and the input never says. */
 export type MarketingToolRun = {
@@ -43,6 +44,9 @@ export type MarketingToolOptions = {
   renders?: { stills: number; draft: number; final: number };
   /** Failed renders one task may have; the contract's if unset. */
   failedRenders?: number;
+  /** Looks at the client's site one task may make; the contract's
+   * if unset. */
+  looks?: number;
   /** The multiplier and today's rate, for sizing a plan. None: no
    * sizing, and nothing is enforced by it. */
   pricing?: MarketingPricing;

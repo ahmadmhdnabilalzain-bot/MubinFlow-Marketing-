@@ -1,0 +1,89 @@
+// A small site served from the test itself: a page in English, one in
+// Arabic, a form, a slow picture, a sitemap, a robots file.
+import { createServer, type IncomingMessage, type Server }
+  from "node:http";
+import type { AddressInfo } from "node:net";
+import {
+  marketingMemoryFiles, type MarketingClock,
+} from "@payroll/marketing/marketing";
+
+export const clock: MarketingClock = {
+  now: async () => ({ ok: true, instant: "2026-12-06T09:00:00.000Z" }),
+  localDate: async () => ({ ok: true, date: "2026-12-06" }) };
+
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUl"
+  + "EQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==", "base64");
+
+const EN = `<!doctype html><html lang="en"><head><title>Sand Cafe</title>
+<meta name="viewport" content="width=device-width">
+<meta name="description" content="Coffee by the sea">
+<link rel="canonical" href="http://127.0.0.1/">
+<meta name="robots" content="index,follow">
+<link rel="alternate" hreflang="ar" href="/ar">
+<script type="application/ld+json">{"@type":"CafeOrCoffeeShop"}</script>
+<style>body{font-family:Georgia,serif;background:#fff;color:#111}
+.tall{height:2600px;background:#e0e0e0}
+@media (max-width:600px){.tall{height:1000px}}</style></head><body>
+<h1>Welcome to Sand Cafe</h1><h2>Fresh every morning</h2>
+<p>We roast our beans daily and serve them warm.</p>
+<a href="/menu">Menu</a> <a href="http://elsewhere.test/">Away</a>
+<img src="/slow.png" alt="" width="200"><img src="/pic.png" alt="a cup">
+<form method="post" action="/book"><label>Name<input name="who"
+ required></label><input type="email" name="mail" placeholder="Email">
+<input type="hidden" name="secret" value="x"><button>Book a table</button>
+</form><div class="tall"></div>
+<script>console.error("boom on the page");document.cookie="seen=1"</script>
+</body></html>`;
+
+const AR = `<!doctype html><html lang="ar" dir="rtl"><head>
+<title>مقهى الرمال</title></head><body><h1>أهلاً بكم في مقهى الرمال</h1>
+<p>نحمّص حبوبنا كل يوم ونقدمها دافئة</p></body></html>`;
+
+export type Site = { url: string; host: string; server: Server;
+  seen: { ua: string[]; cookies: string[]; posts: number };
+  close(): Promise<void> };
+
+function route(req: IncomingMessage, seen: Site["seen"],
+  base: () => string) {
+  seen.ua.push(String(req.headers["user-agent"]));
+  if (req.url === "/") seen.cookies.push(String(req.headers["cookie"] ?? ""));
+  if (req.method === "POST") seen.posts += 1;
+  const u = req.url ?? "/";
+  if (u === "/") return { type: "text/html", body: EN,
+    headers: { "set-cookie": "visit=1; Path=/" } };
+  if (u === "/ar") return { type: "text/html; charset=utf-8", body: AR };
+  if (u === "/pic.png") return { type: "image/png", body: PNG };
+  if (u === "/slow.png") return { type: "image/png", body: PNG, wait: 900 };
+  if (u === "/sitemap.xml") return { type: "application/xml",
+    body: "<urlset><url><loc>x</loc></url></urlset>" };
+  if (u === "/robots.txt") return { type: "text/plain",
+    body: "User-agent: *\nAllow: /" };
+  if (u === "/out") return { type: "text/html", status: 302,
+    body: "", headers: { location: "http://elsewhere.test/" } };
+  if (u === "/hang") return { type: "text/html", body: "", wait: 30000 };
+  if (u === "/post") return { type: "text/html", body: `<html><body>
+<form id=f method=post action=/book><input name=a value=1></form>
+<script>document.getElementById("f").submit()</script></body></html>` };
+  void base;
+  return { type: "text/html", status: 404, body: "<h1>Not found</h1>" };
+}
+
+/** Serves the test site on 127.0.0.1, on a port the system picks. */
+export async function serve(): Promise<Site> {
+  const seen = { ua: [] as string[], cookies: [] as string[], posts: 0 };
+  const server = createServer((req, res) => {
+    const r = route(req, seen, () => "");
+    setTimeout(() => {
+      res.writeHead(r.status ?? 200, { "content-type": r.type,
+        ...(r.headers ?? {}) });
+      res.end(r.body);
+    }, r.wait ?? 0);
+  });
+  await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));
+  const port = (server.address() as AddressInfo).port;
+  return { url: `http://127.0.0.1:${port}`, host: "127.0.0.1", server, seen,
+    close: () => new Promise((ok) => { server.closeAllConnections();
+      server.close(() => ok()); }) };
+}
+
+export const files = () => marketingMemoryFiles(clock);

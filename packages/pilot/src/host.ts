@@ -11,18 +11,20 @@ import {
   marketingSwitches, marketingToolHost, type MarketingClock,
   type MarketingFiles,
   type MarketingMedia, type MarketingPorts, type MarketingRunner,
-  type MarketingViewer,
+  type MarketingSite, type MarketingViewer,
 } from "@payroll/marketing/marketing";
 import { openFileHost, type FileHost } from "@payroll/marketing-host-file";
 import {
   createRunner, sdkSession, type ModelSession, type RunLimits,
 } from "@payroll/marketing-runner";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
+import { createSiteLook } from "@payroll/marketing-site-look";
 import {
   createFrameViewer, defaultViewerModel, type ViewerEvent,
 } from "@payroll/marketing-viewer-frames";
 import { hostDir } from "./ledger";
 import { noteViewer } from "./ledger";
+import { withPictures } from "./pictures";
 import { reader } from "./reader";
 import { taskSink } from "./sinks";
 
@@ -42,6 +44,9 @@ export type PilotOptions = {
   media?: MarketingMedia | false | ((f: MarketingFiles) => MarketingMedia);
   viewer?: MarketingViewer | false
   | ((f: MarketingFiles) => MarketingViewer);
+  /** The site viewer, which sees the client's own pages. Unset: the
+   * browser package over this host's files. `false`: the "off" form. */
+  site?: MarketingSite | false | ((f: MarketingFiles) => MarketingSite);
   /** Model session of the viewer; the signed-in client if unset. */
   viewerSession?: ModelSession;
   clock?: MarketingClock;
@@ -99,14 +104,17 @@ function build(o: PilotOptions, host: FileHost, clock: MarketingClock) {
       session: o.viewerSession ?? sdkSession(o.claude),
       model: defaultViewerModel(o.root),
       sink: { event: (e: ViewerEvent) => noteViewer(o.folder, e) } }));
-  const ports: MarketingPorts = { ...base, runner, media, viewer };
+  const site = pick(o.site, base.site, () =>
+    createSiteLook({ files: base.files }));
+  const ports: MarketingPorts = { ...base, runner, media, viewer, site };
   const settings = MarketingOperatorSettings.parse(
     marketingFixture("operator-settings"));
   const read = async () => settings;
   const meter = marketingMeter(ports, read);
   const flagger = marketingFlagger({ ...ports,
     classifier: marketingScriptedClassifier(() => undefined) });
-  const tools = marketingToolHost(ports, flagger, {});
+  const tools = withPictures(marketingToolHost(ports, flagger, {}),
+    ports.files, o.folder);
   const cap = host.capabilities;
   const billing = marketingBilling(ports, cap.billing, read);
   const rawPlan = marketingPlan(ports, billing, cap.billing);
