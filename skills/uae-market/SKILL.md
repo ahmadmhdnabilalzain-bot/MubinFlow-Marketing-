@@ -59,6 +59,9 @@ general facts and keep only their role-specific consequences.
 - [Moving calendar](calendar-moving.md): read when a plan touches
   Ramadan, either Eid, the Islamic new year or any date that is
   announced late.
+- [Sport, culture and community calendar](calendar-sport-culture.md):
+  read when a plan needs sport, culture, food, Gulf national days or
+  community seasons, and to see which dates are still to confirm.
 - [2027 planner](planner-2027.md): read when drafting an annual or
   quarterly plan for 2027.
 - [Working week](working-week.md): read when scheduling posts, calls,
