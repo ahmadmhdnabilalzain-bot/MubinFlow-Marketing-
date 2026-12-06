@@ -20,7 +20,7 @@ evidence.
 
 ## Creative brief
 
-- [ ] The proposition is 20 words or fewer and has one verb.
+- [ ] The proposition is 20 words or fewer and states one claim.
 - [ ] Each deliverable names format, language, length, owner and date.
 - [ ] Mandatories and no-gos each trace to a rule or an instruction.
 - [ ] The success metric belongs to the objective.

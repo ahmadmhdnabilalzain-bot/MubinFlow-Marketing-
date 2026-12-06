@@ -40,14 +40,16 @@ or counsel before acting.
   by Cabinet resolution [S28]. We did not locate that resolution; ask
   the client or counsel for it before any flag use.
 - A trade mark cannot be registered if it contains state symbols,
-  flags, badges or imitations of them, or a religious symbol [S36].
+  flags, badges or imitations of them, or a religious symbol [unverified].
 - Rules: no flag or emblem on product packs, no flag as a texture or
   confetti, no placing the flag on the ground or beneath other items,
   no distorted or recoloured flags [judgment]. Use the year's official
   National Day logo only under its issued guidelines; check each year.
-- Images of rulers and leaders: no official page on commercial use was
-  found. Default to not using them; if the client insists, require
-  written approval from the relevant office before any concept work.
+- Images of rulers and leaders: never used without written permission.
+  A request goes to the managing director and the client's counsel
+  before any concept work; until permission is on file, no concept,
+  mock-up or AI image shows a ruler. No official page on commercial
+  use was found, so this is the pack's own hard rule [judgment].
 
 ## Religion
 
@@ -67,6 +69,9 @@ or counsel before acting.
   aimed at a general audience; show preparation, gathering, giving
   and the iftar table at dusk instead. This is custom, not a rule we
   found on an official page [judgment].
+- Dates move every year. Fetch Ramadan, Eid and National Day dates
+  from the official announcement each year; gifting peaks in the weeks
+  before Eid and again in December for some clients.
 - Tone: reflective, generous, family and charity; avoid hard-sell
   discounts framed as "Ramadan madness" and avoid party imagery.
 - Timing: evening and post-iftar are the high-attention hours; day

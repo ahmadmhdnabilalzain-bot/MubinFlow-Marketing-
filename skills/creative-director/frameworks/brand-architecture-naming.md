@@ -52,11 +52,11 @@ description, no sub-brand until it has its own revenue and budget.
 - Avoid a name that fixes the brand to one product it may outgrow.
 - Avoid religious words, divine names or national-symbol terms as
   commercial names; they may fail registration ([cultural
-  sensitivity](cultural-sensitivity.md)) [S36].
+  sensitivity](cultural-sensitivity.md)) [unverified].
 - Arabic names: confirm the diacritics-free reading is clear; a
   native speaker signs off the meaning.
 - A name containing a third party's name or nickname cannot be
-  registered without approval [S36].
+  registered without approval [unverified].
 
 ## When the standard move is wrong
 

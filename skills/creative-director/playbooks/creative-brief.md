@@ -60,7 +60,7 @@ the audience and the next action after reading the brief once.
 ## Failure modes
 
 - Brief restates the strategy deck. Detect: no tension or insight.
-- Brief lists five messages. Detect: more than one verb in the
+- Brief lists five messages. Detect: more than one claim in the
   proposition.
 - Makers return generic work. Detect: references missing or vague.
 

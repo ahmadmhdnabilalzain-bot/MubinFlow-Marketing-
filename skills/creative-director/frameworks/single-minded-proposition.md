@@ -25,8 +25,9 @@ turns them into something a maker can use:
 
 ## Tests
 
-- **One-breath test.** Say it in one breath. Two verbs joined by "and"
-  means two propositions.
+- **One-breath test.** Say it in one breath. Two separate claims
+  joined by "and" mean two propositions; one promise with its parts
+  listed (who, when, what it costs) is one.
 - **Swap test.** Put a competitor's name in. If it still reads true,
   it is a category claim, not a proposition.
 - **Tuesday test.** Would a busy person act on it on an ordinary

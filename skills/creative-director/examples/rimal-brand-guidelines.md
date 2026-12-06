@@ -53,8 +53,9 @@ Proxy test on five recent assets: stamp recognised 4 of 5, colour
 - Latin: IBM Plex Sans (headings 700, body 400). Arabic: IBM Plex Sans
   Arabic with matching weights; both under the SIL OFL, which permits
   use and embedding [S7][S18].
-- Sizes on a 1080 px canvas: headline 72 px, body 32 px; Arabic 10
-  per cent larger at the same size so x-heights match [S4].
+- Sizes on a 1080 px canvas: headline 72 px, body 32 px; Arabic is set
+  about 6 per cent larger (17 px on 16 px) after overlaying x-heights
+  [S4]; re-measure if the font changes.
 - Line height: Latin 1.4, Arabic 1.7.
 - No letter-spacing on Arabic [S3]. Western numerals in prices and
   phone numbers.

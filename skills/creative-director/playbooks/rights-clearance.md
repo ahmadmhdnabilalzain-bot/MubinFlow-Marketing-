@@ -37,8 +37,11 @@ asset's source log; client contracts.
    swapped for a licensed one. Never use a trending sound in an ad.
 5. **People.** Photographing or filming identifiable people needs
    consent; an image is personal data and consent must be provable and
-   withdrawable [S32]. Taking photos of third parties without consent
-   in public or private places can attract criminal liability [S33].
+   withdrawable [S32]. The cybercrime law's privacy offence covers
+   photographing third parties when done with the intention of
+   invading private or family life without consent [S33]. Our working
+   rule goes further: a signed release for everyone identifiable
+   [judgment].
    Done when a signed release states purpose, media, duration, region
    and withdrawal route.
 6. **Commissioned work.** Rights transfers must be in writing and
@@ -50,7 +53,7 @@ asset's source log; client contracts.
    the national register before presenting. Check the Nice class for
    the goods; an existing mark in the same class can block
    registration [S25]. A mark cannot include state symbols or
-   religious symbols [S36]. Done when a dated search note is on file.
+   religious symbols [unverified]. Done when a dated search note is on file.
 8. **AI assets.** Follow [AI assets](../frameworks/ai-asset-direction.md):
    terms, human authorship, disclosure, log.
 9. **Record.** Add a "Rights" line to the `review-decision`.

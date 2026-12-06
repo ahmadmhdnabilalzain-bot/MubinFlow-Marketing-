@@ -51,6 +51,12 @@ refresh; or the strategist's `content-pillars` need a creative frame.
   smaller version of the same idea, not a different idea.
 - A client-favoured idea fails fit: present the evidence, offer to
   rescue its best part.
+- Client at or near capacity (Daleel's technicians, a roaster's
+  stock): design a slow-down plan. Name what is paused first (offer-led
+  creative, urgency lines), what stays (brand and booking-ahead
+  creative) and the trigger. Make no same-day or five-day promise
+  unless operations confirm it in writing; if they cannot, change
+  the line.
 - Regulated category: build the idea on process, access and care;
   leave outcome claims out ([compliance](../../compliance/SKILL.md)).
 

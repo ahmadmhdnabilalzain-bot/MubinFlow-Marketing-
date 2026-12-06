@@ -55,7 +55,11 @@ or counsel before acting.
   traditions, and notes that dining options in malls are in
   designated areas [S34]. Daytime food visuals and a party tone suit
   no general-audience ad [judgment].
-- Gift and charity themes work; discount hysteria jars.
+- Gift and charity themes work; discount hysteria jars. Plan the
+  windows: the pre-Ramadan lead-in, the nights of Ramadan, the Eid
+  gifting run before the holiday, then Eid itself. The dates move
+  each year: fetch them from the official announcement and put them
+  in the brief, never from memory.
 - Evening is the peak attention window; schedule hero content after
   iftar [judgment].
 - Clichés: crescent and lantern wallpaper, a calligraphic greeting as
@@ -73,6 +77,12 @@ or counsel before acting.
   expatriate professionals; Urdu or Hindi where the client's customers
   use them (Daleel's customers write in Arabic, English and Urdu or
   Hindi).
+- Urdu is written in Nastaliq-style Arabic script and read right to
+  left; Hindi is written in Devanagari and read left to right. Never
+  machine-translate into either; a native reader of the same script
+  reviews every line and signs it before the client sees it. Hindi and
+  Urdu are close in speech but not in script; do not mix them in one
+  asset. Check the typeface covers the script [judgment].
 - The Emirati kandura is reported to be reserved for Emirati citizens
   in promotional content [S30]; do not cast non-Emiratis in it.
 
@@ -92,15 +102,19 @@ or counsel before acting.
 - Transfers of copyright must be in writing and name the right,
   purpose, duration and place; moral rights stay with the author [S35].
 - Trademarks: register with the Ministry of Economy; state symbols
-  and religious symbols are not registrable [S36]; search first
+  and religious symbols are not registrable [unverified]; search first
   [S25][S26].
 
 ## 7. Photographing people
 
-- Consent is needed for identifiable people; the privacy offence in
-  the cybercrime law covers photographing third parties without
-  consent in public or private places [S33]. Use written releases
-  with withdrawal rights [S32].
+- The cybercrime law's privacy offence applies to someone who uses an
+  information network or technology with the intention of invading the
+  privacy or sanctity of private or family life without consent; one
+  listed act is taking photos of third parties in a public or private
+  place [S33]. An image is personal data, and consent must be provable
+  and withdrawable [S32].
+- Working rule of this pack: get a signed release for every
+  identifiable person, whatever the intent [judgment].
 
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.

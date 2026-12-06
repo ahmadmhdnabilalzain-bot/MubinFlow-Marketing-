@@ -35,10 +35,17 @@ lead.
    capped at about a fifth of the budget [S44]. Confirm the
    platform's current test tool limits in its help centre. Check
    duration and sample with
-   [measurement](../../measurement/SKILL.md).
+   [measurement](../../measurement/SKILL.md). Working rule: do not
+   call a test before 7 days and before each variant has at least 50
+   conversions on the primary metric [judgment]; with fewer, report
+   "no difference" and rerun longer.
 6. **Pre-agree the decision rule:** the winner needs a stated margin on
-   the primary metric and no loss on the guardrail (conversion quality,
-   brand safety, complaint rate).
+   the primary metric and no loss on the guardrails: purchase quality
+   (for a store, the cash-on-delivery or prepaid share and refusal
+   rate per variant; for leads, the qualified share), brand safety and
+   complaint rate. A variant that wins on cost per order but pulls
+   more cash-on-delivery orders is judged on cost per delivered,
+   paid order.
 7. **Run.** No mid-test edits. Done when the planned run is complete.
 8. **Read** by the primary metric first, then guardrails, then by
    language and placement. A result under the margin is "no
