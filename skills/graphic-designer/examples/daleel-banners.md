@@ -56,7 +56,8 @@ Not applicable: one concept across sizes; no test in this set.
 - Canvas and grid: 300 x 250 master, 16 px margin; each aspect group has
   its own master (728 x 90, 160 x 600, 320 x 50).
 - Type: English Inter 700 26/30 headline, 14 px support, 18 px button
-  label. Arabic Cairo 700, set 12% larger.
+  label. Arabic Cairo 700, sized for the pair by the method of the Arabic
+  typography framework.
 - Colour: navy #0B3C5D, sky #E6F3FA, amber #F5A623, ink #14202B, white.
   White on navy = 11.5:1; amber on navy = 5.7:1; ink on amber button =
   8.2:1.

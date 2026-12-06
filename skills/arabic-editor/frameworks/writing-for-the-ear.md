@@ -15,8 +15,14 @@ finding says "person to confirm". [judgment]
 
 ## Rules for a script
 
-1. **Short sentences, subject first.** Up to about 12 words for a
-   line spoken fast and 18 for a calm one; one idea each. [judgment]
+1. **Short sentences, the doer named early.** Up to about 12 words for
+   a line spoken fast and 18 for a calm one; one idea each. For a line
+   that is heard, the listener cannot look back, so the sentence names
+   who acts before a long clause and keeps no suspended verb: noun
+   first or verb first, whichever puts the doer within the first three
+   words. A line that is read may follow the written default of verb
+   first (machine-and-translated framework), since the reader can scan
+   back. [judgment]
 2. **One language per sentence.** A Latin name sits in its own phrase,
    not at the sentence end, with the Arabic form where the sheet gives
    one.

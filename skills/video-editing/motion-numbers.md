@@ -62,7 +62,7 @@ with IBM Plex Sans pair; a single family built for both scripts.
 [unverified]
 
 Test string for every pair, rendered at the title size on a frame:
-`ليلى الراشد Layla Al Rashid 2026 ٢٠٢٦ 50٪ AED`
+`ليلى الرشيد Layla Al Rashid 2026 ٢٠٢٦ 50٪ AED`
 A person who reads Arabic checks (`person to confirm`): joins
 unbroken; Latin and Arabic baselines level; weight matches; digits in
 the set chosen; the percent sign and "AED" on the correct sides.
