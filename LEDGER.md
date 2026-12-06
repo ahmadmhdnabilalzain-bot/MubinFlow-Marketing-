@@ -1588,3 +1588,23 @@ The owner's words are in
   what limit, the applications each platform must approve under
   the business's name, when a first piece is published for real,
   and which sectors come first.
+
+### 4aq. No outside workflow tool inside the product (lead, 2026-12-06)
+
+The owner asked whether the product needs n8n workflows, since it
+is to run on its own. The lead's call:
+
+- **No.** The product's own engine is the workflow: the order of
+  work, who may review and sign, the holds for a person, the
+  money rules and the audit chain live there and in one place
+  only. A second tool that also decides what runs next would
+  split those rules in two.
+- **At the edge only, if at all.** A tool of that kind could
+  serve as one adapter behind the Connector port, to reach a
+  platform or a client's own systems. Whether any is worth using
+  turns on its terms for a product that acts on many clients'
+  own account grants, on what it covers and on its price: scout
+  SA brings those back with sources before anything is chosen.
+- **Schedules** (a daily trend note, a weekly rival note, reading
+  results) are jobs of the host platform, entered through the
+  product's own services.
