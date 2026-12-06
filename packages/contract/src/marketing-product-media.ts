@@ -149,11 +149,17 @@ export const MarketingMaterialPermission = z.strictObject({
   evidence: MarketingFileRef,
 });
 
+/** What a document the client attached at set-up is. */
+export const MarketingDocumentPurpose = z.enum([
+  "profile", "price-list", "brand-book", "licence", "catalogue",
+]);
+
 /** A customer's own material, and whether it may be used. */
 export const MarketingCustomerMaterial = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
-  kind: z.enum(["testimonial", "customer-content"]),
+  kind: z.enum(["testimonial", "customer-content", "client-document"]),
+  purpose: MarketingDocumentPurpose.optional(),
   file: MarketingFileRef,
   textData: marketingData(2000).optional(),
   givenBy: z.enum(["client", "customer"]),
@@ -164,6 +170,19 @@ export const MarketingCustomerMaterial = z.strictObject({
   if (m.usable && !m.permission) {
     ctx.addIssue({ code: "custom", path: ["usable"],
       message: "material with no permission is not usable" });
+  }
+  const doc = m.kind === "client-document";
+  if (doc !== (m.purpose !== undefined)) {
+    ctx.addIssue({ code: "custom", path: ["purpose"],
+      message: "a client document has a purpose; nothing else does" });
+  }
+  if (doc && m.usable) {
+    ctx.addIssue({ code: "custom", path: ["usable"],
+      message: "a client document is never usable in public" });
+  }
+  if (doc && m.givenBy !== "client") {
+    ctx.addIssue({ code: "custom", path: ["givenBy"],
+      message: "the client gives its own documents" });
   }
 });
 export type MarketingCustomerMaterial =
