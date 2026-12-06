@@ -77,8 +77,9 @@ async function storePause(
       .includes(a.state))) return marketingOk({ id: "" });
     const id = marketingKeyedId("sync-pause", c.client, c.id,
       String(mine.length));
-    const body = { type: "pause", campaign: c.id };
-    // contract: missing: the pause payload has no body shape of its own.
+    // The contract has no body for a pause; the action worker reads the
+    // campaign itself and hashes its identity (no state, no total).
+    const { state: _s, total: _t, totalEnforced: _e, ...body } = c;
     const rec = MarketingAction.parse({ id, client: c.client,
       classId: cls.id as never, agent: cls.owner as never, platform: c.platform,
       item: { type: "campaign", id: c.id },

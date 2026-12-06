@@ -2,7 +2,7 @@
 // the ports it is built over. Sync holds no rule: the engine decides
 // what is over budget, what is due and what a level is.
 import type {
-  MarketingAnswer, MarketingConnector, MarketingPorts,
+  MarketingAnswer, MarketingConnector, MarketingPorts, MarketingStore,
 } from "../ports";
 import type { MarketingSettingsReader } from "./meter-types";
 
@@ -41,13 +41,19 @@ export const MARKETING_SYNC_CONNECTOR_METHODS = [
   "readInvoices",
 ] as const;
 
-// engine: missing. `worker-rules.ts` (the quota window) is not on this
-// tree, so the quota window is one function the factory is given.
-/** Takes `reads` from a platform's quota window if they fit, counting
- * what the tool host and the worker used; false when they would pass it. */
-export type MarketingQuotaWindow = (
-  platform: string, reads: number,
-) => Promise<boolean>;
+// ports: missing. The Store's run lease asks for the worker's
+// capability, which Sync must never see: the host gives Sync the
+// three lease calls instead, with the capability already in hand.
+/** The run lease of a client, as the Store gives it, without a
+ * capability in the signature. */
+export type MarketingSyncLease = {
+  acquire: (client: string, input: { owner: string; ttlSeconds: number })
+  => ReturnType<MarketingStore["acquireRunLease"]>;
+  renew: (client: string, input: { owner: string; ttlSeconds: number })
+  => ReturnType<MarketingStore["renewRunLease"]>;
+  release: (client: string, input: { owner: string })
+  => ReturnType<MarketingStore["releaseRunLease"]>;
+};
 
 /** What the host chooses; Sync holds no default of its own. */
 export type MarketingSyncOptions = {
@@ -60,8 +66,8 @@ export type MarketingSyncOptions = {
   clientLeftDays: number;
   /** The operator's settings (the master's retention period is theirs). */
   settings: MarketingSettingsReader;
-  /** The quota window, as the worker's rules would give it. */
-  quota: MarketingQuotaWindow;
+  /** The run lease of a client. */
+  lease: MarketingSyncLease;
   /** Seconds a run lease is held for a refresh. */
   leaseSeconds?: number;
 };

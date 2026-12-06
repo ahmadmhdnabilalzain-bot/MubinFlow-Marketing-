@@ -1,7 +1,9 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { marketingSync } from "../../../src/marketing";
-import { addCampaign, OPERATOR, OWNER, syncRig } from "./sync-kit";
+import {
+  addCampaign, OPERATOR, OWNER, setQuota, syncRig,
+} from "./sync-kit";
 
 const state = (r: any, platform = "meta-ads") =>
   r.host.ports.store.get(r.client, "account-state", platform) as
@@ -61,7 +63,10 @@ describe("account: what each platform says the account may do", () => {
     expect((await state(r)).ok).toBe(false);
   });
   it("reads nothing when the quota is passed", async () => {
-    const r = await syncRig({ quota: async () => false });
+    const r = await syncRig();
+    await setQuota(r, "meta-ads", 1);
+    await setQuota(r, "instagram", 1);
+    await setQuota(r, "tiktok", 1);
     const out = await r.sync.syncAccount({ client: r.client }) as any;
     expect(out.report.every((x: any) => x.deferred)).toBe(true);
     expect(r.w.reads).not.toContain("accountState");
@@ -104,7 +109,6 @@ describe("results: the contract has no record for them", () => {
       platform: "instagram", from: "2026-12-01", to: "2026-12-06" }) as any;
     expect(out).toMatchObject({ ok: false, code: "contract-missing" });
     expect(r.w.reads).not.toContain("readResults");
-    expect(r.calls).toEqual([]);
   });
   it("still checks its input first", async () => {
     const r = await syncRig();

@@ -191,7 +191,7 @@ describe("library: at the same instant", () => {
     expect(await there(r, refs.master)).toBe(false);
     expect((await stored(r, asset.id)).masterDeletedOn).toBe("2027-01-04");
     const trail = await r.host.ports.audit.list(r.client) as any;
-    expect(trail.entries).toHaveLength(4);
+    expect(trail.entries).toHaveLength(6);
   });
   it("answers a failing Files port with a count, never a throw",
     async () => {
@@ -206,4 +206,72 @@ describe("library: at the same instant", () => {
       expect(out.ok === true || typeof out.code === "string").toBe(true);
       expect((await stored(r, asset.id)).state).toBe("scheduled");
     });
+});
+
+describe("library: a removal that stops half way is finished", () => {
+  /** A Sync whose audit, Files or record write can be made to fail. */
+  async function flaky() {
+    const r = await syncRig();
+    const fail = { intent: false, file: false, record: false };
+    const real = r.ports as any;
+    const ports = { ...real,
+      audit: { ...real.audit, append: async (c: string, i: any) =>
+        fail.intent && i.idempotencyKey?.startsWith("sync-removing")
+          ? { ok: false, code: "invalid-entry", message: "x" }
+          : real.audit.append(c, i) },
+      files: { ...real.files, remove: async (c: string, f: string) =>
+        fail.file ? { ok: false, code: "invalid-input", message: "x" }
+          : real.files.remove(c, f) },
+      store: new Proxy(real.store, { get: (t: any, n: string) =>
+        n === "replace" ? async (c: string, col: string, ...a: any[]) =>
+          fail.record && col === "media-asset"
+            ? { ok: false, code: "version-mismatch", message: "x" }
+            : t.replace(c, col, ...a) : t[n] }) };
+    const { marketingSync } = await import("../../../src/marketing");
+    const sync = marketingSync(ports, r.caps, r.options);
+    return { r, fail, sync };
+  }
+  const at = async (r: SyncRig, f: any, iso: string) => {
+    day(r, iso);
+    return f.sync.sweepFiles({ client: r.client }) as Promise<any>;
+  };
+  for (const point of ["intent", "file", "record"] as const) {
+    it(`finishes the work after a failure of the ${point}`, async () => {
+      const f = await flaky();
+      const { asset, refs } = await addAsset(f.r);
+      (f.fail as any)[point] = true;
+      const first = await at(f.r, f, "2026-12-06T09:00:00.000Z");
+      expect(first.report.failed).toBeGreaterThan(0);
+      const early = await stored(f.r, asset.id);
+      expect(early.state).toBe("scheduled");
+      expect(await there(f.r, refs.preview))
+        .toBe(point === "intent" || point === "file");
+      (f.fail as any)[point] = false;
+      await at(f.r, f, "2026-12-06T09:05:00.000Z");
+      const done = await stored(f.r, asset.id);
+      expect(done).toMatchObject({ state: "published", inLibrary: false });
+      expect(await there(f.r, refs.preview)).toBe(false);
+    });
+    it(`finishes the master after a failure of the ${point}`, async () => {
+      const f = await flaky();
+      const { asset, refs } = await addAsset(f.r);
+      await at(f.r, f, "2026-12-06T09:00:00.000Z");
+      (f.fail as any)[point] = true;
+      await at(f.r, f, "2027-01-04T09:00:00.000Z");
+      expect((await stored(f.r, asset.id)).master).toBe(refs.master);
+      (f.fail as any)[point] = false;
+      await at(f.r, f, "2027-01-04T09:05:00.000Z");
+      const done = await stored(f.r, asset.id);
+      expect(done.master).toBeUndefined();
+      expect(done.masterDeletedOn).toBe("2027-01-04");
+      expect(await there(f.r, refs.master)).toBe(false);
+    });
+  }
+  it("removes nothing when the intent cannot be written", async () => {
+    const f = await flaky();
+    const { refs } = await addAsset(f.r);
+    f.fail.intent = true;
+    await at(f.r, f, "2026-12-06T09:00:00.000Z");
+    for (const x of Object.values(refs)) expect(await there(f.r, x)).toBe(true);
+  });
 });

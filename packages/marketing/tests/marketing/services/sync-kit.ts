@@ -39,16 +39,16 @@ export async function syncRig(more: Partial<MarketingSyncOptions> = {},
   const { client } = await marketingSeedClient(host,
     { totalEnforced: false, ...seed });
   const w = watched(host);
-  const calls: [string, number][] = [];
-  const quota = async (p: string, n: number) => {
-    calls.push([p, n]);
-    return true;
-  };
+  const w_ = host.capabilities.worker;
+  const store = host.ports.store;
+  const lease = {
+    acquire: (c: string, i: any) => store.acquireRunLease(w_, c, i),
+    renew: (c: string, i: any) => store.renewRunLease(w_, c, i),
+    release: (c: string, i: any) => store.releaseRunLease(w_, c, i) };
   const options: MarketingSyncOptions = { ...OPTIONS,
-    settings: async () => STORED, quota, ...more };
+    settings: async () => STORED, lease, ...more };
   const ports = { ...host.ports, connector: w.connector };
-  const caps = { link: host.capabilities.link,
-    worker: host.capabilities.worker };
+  const caps = { link: host.capabilities.link };
   const make = (o = options) => marketingSync(ports, caps, o);
   const sync = make();
   const owner = { userId: "u-owner-1", role: "client-owner" as const };
@@ -59,7 +59,7 @@ export async function syncRig(more: Partial<MarketingSyncOptions> = {},
       any).records.map((r: any) => r.record),
     entries: async () => (await host.ports.store.list(client_,
       "spend-entry") as any).records.map((r: any) => r.record) });
-  return { host, client, sync, make, options, ports, caps, w, calls, ...ctl(),
+  return { host, client, sync, make, options, ports, caps, w, ...ctl(),
     ctl };
 }
 export type SyncRig = Awaited<ReturnType<typeof syncRig>>;
@@ -87,3 +87,27 @@ export async function addCampaign(r: SyncRig, total: string, n = 1,
 /** Spend on the platform, as the platform will report it. */
 export const spend = (r: SyncRig, id: string, amount: number) =>
   r.host.test.connector.spend(id, amount);
+
+/** States a quota on every capability record of a platform. */
+export async function setQuota(r: SyncRig, platform: string, amount: number,
+  per: "minute" | "hour" | "day" | "month" = "hour",
+  heldBy: "application" | "account" = "application") {
+  const all = await r.host.ports.store.list(r.client, "capability",
+    (c) => c.platform === platform) as any;
+  for (const { record, version } of all.records) {
+    await r.host.ports.store.replace(r.client, "capability",
+      { ...record, quota: { amount, per, heldBy } }, version);
+  }
+}
+
+/** A carried-out action of the worker on a platform, as of now. */
+export async function addDone(r: SyncRig, n: number, platform: string) {
+  const a = fx("action", r.client, { id: uid(n), platform, state: "done",
+    attempts: 1, idempotencyKey: `act-done-${n}000`, carriesArabic: false,
+    classId: "publish-post-in-released-calendar",
+    allowedBy: { by: "person", release: uid(n + 900) },
+    answerData: { at: r.host.test.clock.peek() },
+    payload: { type: "post", ref: uid(n + 500), hash: "a".repeat(64) } });
+  const w = await r.host.ports.store.create(r.client, "action", a);
+  if (!w.ok) throw new Error(w.message);
+}

@@ -1,7 +1,8 @@
 import { marketingPayloadHash } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
-  addCampaign, OPERATOR, OWNER, spend, syncRig, type SyncRig,
+  addCampaign, addDone, OPERATOR, OWNER, setQuota, spend, syncRig,
+  type SyncRig,
 } from "./sync-kit";
 
 const run = (r: SyncRig, more: object = {}) => r.sync.syncSpend(
@@ -51,8 +52,9 @@ describe("spend: the pause is a stored action, never a call", () => {
       expect(a).toMatchObject({ allowedBy: { by: "protective" },
         state: "stored", attempts: 0, platform: "meta-ads",
         item: { type: "campaign", id: c.id } });
-      expect(a.payload.hash).toBe(marketingPayloadHash("pause",
-        { type: "pause", campaign: c.id }));
+      const { state: _s, total: _t, totalEnforced: _e, ...body } = c as any;
+      expect(a.payload).toMatchObject({ type: "pause", ref: c.id });
+      expect(a.payload.hash).toBe(marketingPayloadHash("pause", body));
       expect(r.w.writes).toEqual([]);
       const log = r.host.test.connector.callLog().slice(before)
         .map((l) => l.op);
@@ -210,24 +212,80 @@ describe("spend: what the product did not make", () => {
 });
 
 describe("spend: reads that cannot be made", () => {
-  it("makes no read when the quota is passed or cannot be read",
-    async () => {
-      for (const quota of [async () => false, async () => {
-        throw new Error("no window"); }]) {
-        const r = await syncRig({ quota });
-        const c = await addCampaign(r, "100.00");
-        spend(r, c.id, 150);
-        const out = await run(r);
-        expect(out.read).toEqual({ read: [], deferred: ["meta-ads"],
-          unread: [], unconverted: 0, kept: 0 });
-        expect(r.w.reads).not.toContain("readSpend");
-        expect(await pauses(r)).toHaveLength(0);
-      }
-    });
-  it("counts one read for each platform against its quota", async () => {
+  it("makes no read when the worker has used the window", async () => {
     const r = await syncRig();
+    const c = await addCampaign(r, "100.00");
+    spend(r, c.id, 150);
+    await setQuota(r, "meta-ads", 2);
+    await addDone(r, 70, "meta-ads");
+    await addDone(r, 71, "meta-ads");
+    const out = await run(r);
+    expect(out.read).toEqual({ read: [], deferred: ["meta-ads"],
+      unread: [], unconverted: 0, kept: 0 });
+    expect(r.w.reads).not.toContain("readSpend");
+    expect(await pauses(r)).toHaveLength(0);
+  });
+  it("counts its own reads, and the next window starts afresh",
+    async () => {
+      const r = await syncRig();
+      await setQuota(r, "meta-ads", 2);
+      await addDone(r, 70, "meta-ads");
+      expect((await run(r)).read.read).toEqual(["meta-ads"]);
+      expect((await run(r)).read.deferred).toEqual(["meta-ads"]);
+      r.host.test.clock.advance(3_600_000);
+      expect((await run(r)).read.read).toEqual(["meta-ads"]);
+    });
+  it("reads freely where the platform states no quota", async () => {
+    const r = await syncRig();
+    expect((await run(r)).read.read).toEqual(["meta-ads"]);
+  });
+  it("counts what other clients' workers used, for an application quota",
+    async () => {
+      const r = await syncRig();
+      const { marketingSeedClient } = await import("../../../src/marketing");
+      await marketingSeedClient(r.host, { client: "other-shop" });
+      await setQuota(r, "meta-ads", 1);
+      const o = { ...r, client: "other-shop" } as any;
+      await addDone(o, 80, "meta-ads");
+      expect((await run(r)).read.deferred).toEqual(["meta-ads"]);
+    });
+  it("treats a quota it cannot read as passed", async () => {
+    const r = await syncRig();
+    const { marketingSync } = await import("../../../src/marketing");
+    const store = new Proxy(r.ports.store, { get: (t: any, n: string) =>
+      n === "list" ? async (c: string, col: string, ...a: any[]) =>
+        col === "capability" ? { ok: false, code: "x", message: "x" }
+          : t.list(c, col, ...a) : t[n] });
+    const s = marketingSync({ ...r.ports, store } as any, r.caps, r.options);
+    const out = await s.syncSpend({ client: r.client,
+      period: "2026-12" }) as any;
+    expect(out.read.deferred).toEqual(["meta-ads"]);
+  });
+  it("replaces a day's entry on a later read, never adds", async () => {
+    const r = await syncRig();
+    const c = await addCampaign(r, "1000.00");
+    spend(r, c.id, 10);
     await run(r);
-    expect(r.calls).toEqual([["meta-ads", 1]]);
+    r.host.test.clock.advance(86_400_000);
+    spend(r, c.id, 5);
+    await run(r);
+    r.host.test.clock.advance(86_400_000);
+    await run(r);
+    const e = await r.entries();
+    expect(e).toHaveLength(1);
+    expect(e[0].aed).toBe("15.00");
+  });
+  it("stores a pause the action worker would carry out", async () => {
+    const r = await syncRig();
+    const c = await addCampaign(r, "100.00");
+    spend(r, c.id, 150);
+    await run(r);
+    const [a] = await pauses(r);
+    const { marketingWorkerPayload } = await import(
+      "../../../src/marketing/services/worker-payload");
+    const got = await marketingWorkerPayload(r.host.ports.store, a);
+    expect(got).toMatchObject({ ok: true,
+      payload: { op: "pause" } });
   });
   it("tells the operator once when a platform cannot be read",
     async () => {

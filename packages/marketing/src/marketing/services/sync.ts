@@ -13,6 +13,7 @@ import {
 import { syncAccount } from "./sync-account";
 import { syncDoor, syncToday } from "./sync-common";
 import { syncSweep } from "./sync-library";
+import { syncQuotaGate } from "./sync-quota";
 import { syncCompare, syncPauseClass } from "./sync-spend";
 import { syncReadSpend } from "./sync-spend-read";
 import { syncSpan } from "./sync-time";
@@ -45,9 +46,7 @@ export function marketingSync(
 ) {
   const p: MarketingSyncPorts = { ...ports,
     connector: narrow(ports.connector) };
-  const quota = (platform: string, n: number) =>
-    Promise.resolve().then(() => options.quota(platform, n))
-      .then((x) => x === true).catch(() => false);
+  const quota = syncQuotaGate(p);
   const run = <S extends Parameters<typeof syncDoor>[0], R extends object>(
     schema: S, f: (i: never) => Promise<MarketingSyncAnswer<R>>,
   ) => async (raw: unknown): Promise<MarketingSyncAnswer<R>> => {

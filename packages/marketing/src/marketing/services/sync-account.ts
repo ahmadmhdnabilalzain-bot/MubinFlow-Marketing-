@@ -8,6 +8,7 @@ import {
 } from "@payroll/contract";
 import { syncKey, syncNow, syncTellOperator, syncTellOwner }
   from "./sync-common";
+import type { MarketingSyncGate } from "./sync-quota";
 import type { MarketingSyncPorts } from "./sync-types";
 
 /** What an account refresh found, by platform. */
@@ -15,7 +16,7 @@ export type MarketingAccountReport = {
   platform: string; accountLost: boolean; capabilitiesLost: string[];
   unread: boolean; deferred: boolean }[];
 
-type Quota = (platform: string, reads: number) => Promise<boolean>;
+type Quota = MarketingSyncGate;
 const capKey = (c: MarketingCapability) => [c.platform,
   c.operation ?? "-", c.contentKind ?? "-", c.placement ?? "-"].join("/");
 const TRANSIENT = ["rate-limited", "platform-error"];
@@ -86,7 +87,7 @@ export async function syncAccount(
   const out: MarketingAccountReport = [];
   for (const { record: c } of all.records) {
     if (c.state !== "linked") continue;
-    const room = await quota(c.platform, 2).catch(() => false);
+    const room = await quota(client, c.platform, 2).catch(() => false);
     if (!room) {
       out.push({ platform: c.platform, accountLost: false,
         capabilitiesLost: [], unread: false, deferred: true });

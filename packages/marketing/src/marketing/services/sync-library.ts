@@ -56,6 +56,14 @@ async function sweepAssets(
       <= facts.today ? step.asset.removeBy.reason
       : step.asset.state === "published" && step.removeRefs.length === 1
         && record.preview ? "published" : "retention-period-ended";
+    // The intent is written first, so that a removal that stops half
+    // way is known; the next sweep finds the record unchanged and
+    // finishes it. contract: missing: no field marks an asset as being
+    // removed for the reasons "published" and "retention period ended".
+    const intent = step.removeRefs.length === 0 || await syncAudit(p,
+      client, "move", [record.id],
+      syncKey("removing", client, record.id, String(version)));
+    if (!intent) { out.failed++; continue; }
     let ok = true;
     for (const ref of step.removeRefs) {
       ok = await drop(p, client, ref, record.id, why) && ok;

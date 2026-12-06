@@ -5,8 +5,9 @@
 // once. No token is read here and none is ever put in an answer.
 import { randomUUID } from "node:crypto";
 import type { MarketingConnection } from "@payroll/contract";
-import { marketingOk, marketingRefuse, type MarketingLinkCapability,
-  type MarketingWorkerCapability } from "../ports";
+import {
+  marketingOk, marketingRefuse, type MarketingLinkCapability,
+} from "../ports";
 import { marketingKeyedId } from "./common";
 import {
   syncAudit, syncKey, syncOwner, syncTellOperator, syncTellOwner,
@@ -24,11 +25,8 @@ export type MarketingRefreshOutcome =
 export type MarketingRefreshReport = {
   platform: string; outcome: MarketingRefreshOutcome }[];
 
-/** The capabilities Sync is given: linking to refresh, and the
- * worker's only for the Store's run lease (never a writing call). */
-export type MarketingSyncCaps = {
-  link: MarketingLinkCapability; worker: MarketingWorkerCapability;
-};
+/** The one capability Sync is given: linking, to refresh a token. */
+export type MarketingSyncCaps = { link: MarketingLinkCapability };
 
 const TRANSIENT = ["rate-limited", "platform-error"];
 const DAY = 86_400_000;
@@ -88,7 +86,7 @@ export async function syncRefresh(
   const all = await p.store.list(i.client, "connection");
   if (!all.ok) return marketingRefuse("port-failed", "no connections");
   const owner = `sync-${randomUUID()}`;
-  const lease = await p.store.acquireRunLease(caps.worker, i.client,
+  const lease = await o.lease.acquire(i.client,
     { owner, ttlSeconds: o.leaseSeconds ?? 120 });
   if (!lease.ok) return marketingRefuse("busy", "another run holds it");
   try {
@@ -99,6 +97,6 @@ export async function syncRefresh(
     }
     return marketingOk({ report });
   } finally {
-    await p.store.releaseRunLease(caps.worker, i.client, { owner });
+    await o.lease.release(i.client, { owner });
   }
 }

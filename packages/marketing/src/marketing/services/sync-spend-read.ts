@@ -8,6 +8,7 @@ import { marketingFils, marketingMoneyFrom } from "@payroll/engine/marketing";
 import { marketingOk } from "../ports";
 import { marketingKeyedId } from "./common";
 import { syncKey, syncNow, syncTellOperator } from "./sync-common";
+import type { MarketingSyncGate } from "./sync-quota";
 import type { MarketingSyncPorts } from "./sync-types";
 
 /** What reading a period's spend found. */
@@ -83,11 +84,11 @@ async function keep(
 
 /** Reads one ad platform's spend for the span, within its quota. */
 async function readOne(
-  p: MarketingSyncPorts, quota: (pl: string, n: number) => Promise<boolean>,
+  p: MarketingSyncPorts, quota: MarketingSyncGate,
   client: string, period: string, platform: string, span: [string, string],
   out: MarketingSpendRead,
 ): Promise<void> {
-  const room = await quota(platform, 1).catch(() => false);
+  const room = await quota(client, platform, 1).catch(() => false);
   if (!room) { out.deferred.push(platform); return; }
   const r = await p.connector.readSpend(client, {
     platform: platform as never, from: span[0], to: span[1] });
@@ -109,7 +110,7 @@ async function readOne(
 
 /** Reads every linked advertising platform's spend for a period. */
 export async function syncReadSpend(
-  p: MarketingSyncPorts, quota: (pl: string, n: number) => Promise<boolean>,
+  p: MarketingSyncPorts, quota: MarketingSyncGate,
   client: string, period: string, span: [string, string],
 ): Promise<MarketingSpendRead> {
   const out: MarketingSpendRead = { read: [], deferred: [], unread: [],
