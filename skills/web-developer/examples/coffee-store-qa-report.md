@@ -34,8 +34,7 @@
 | Desktop | Safari | 1280 | pass | shots/desk-safari.png |
 
 ## Links and buttons
-- Crawl summary: 214 links checked, 0 broken; 2 external links returned
-  403 because of a firewall and opened by hand: fine.
+- Crawl summary: 214 links checked, 0 broken.
 - Manual checks: the footer tel link opens the dialler on iPhone and
   Android: pass; the WhatsApp link opens with the pre-filled text on
   both: pass.
@@ -56,9 +55,6 @@
 | Cash on delivery | pass | order, unpaid | 60 |
 | Pay-later widget | pass in Arabic | none | 0 |
 
-Seconds is the time to the welcome email or the cash on delivery
-confirmation; 0 means none is sent.
-
 ## Tracking
 | Event | Preview | Debug | Helper | Denied | Reload |
 |-------|---------|-------|--------|--------|--------|
@@ -76,7 +72,8 @@ confirmation; 0 means none is sent.
 
 ## Speed
 - Method: throttled mobile profile, 2026-12-05.
-- LCP 2900 ms against a target of 2500 ms, CLS 0.04, 61 requests.
+- LCP 2900 ms; LCP target 2500 ms.
+- CLS 0.04; 61 requests.
 - Interaction: total blocking time 140 ms.
 - Weight 1433 KB against a budget of 1500 KB.
 - Main cause and proposed fix: a 310 KB JPEG hero; convert to AVIF at
@@ -87,8 +84,8 @@ confirmation; 0 means none is sent.
 ## Accessibility
 - Automated tool and result: axe DevTools; missing alt on 6 gift-box
   images and a 4.1:1 caption, both fixed (caption now 4.6:1).
-- Keyboard pass after the sticky bar fix; 200% zoom pass; VoiceOver on
-  iPhone pass.
+- Keyboard: pass; 200% zoom: pass; screen reader: VoiceOver on iPhone,
+  pass.
 - Six common categories: contrast and alt found and fixed; the other
   four none.
 
@@ -100,7 +97,8 @@ confirmation; 0 means none is sent.
   renders correctly with bdi: pass.
 
 ## Search basics
-- Title and description: present on all tested pages.
+- Title: present on all tested pages.
+- Description: present on all tested pages.
 - Canonical: present. Robots: index. hreflang en and ar: reciprocal.
 - Schema: product markup valid. Redirects: Not applicable: none
   changed.
@@ -126,7 +124,8 @@ confirmation; 0 means none is sent.
 - Restore point location: a duplicate of the live theme in the admin.
 - Rollback steps: publish the duplicate theme.
 - Rollback time: 3 minutes.
-- Tested: yes, on staging.
+- Tested: yes.
+- Tested where: staging.
 
 ## Defects
 | Id | Severity | Where | Evidence | Owner | Status |
