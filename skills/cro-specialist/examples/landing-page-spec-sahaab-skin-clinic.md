@@ -3,12 +3,13 @@
 - Client: Sahaab Skin Clinic (fictional)
 - Version: v1, 2026-12-06
 - Author: `cro-specialist`
-- Status: signed off
+- Status: released
 - Built from: `marketing-strategy` v1, `measurement-plan` v2,
   `performance-report` v2, `optimisation-plan` v1
 - Sign-off: `performance-lead`, 2026-12-06
 - Client approval: Dr Reem (medical director), 2026-12-07, written
   approval filed in the client folder
+- Release: Hanan (account manager), 2026-12-06, level 1
 
 ## Purpose
 - Offer: a doctor's consultation for laser hair removal, in English and
@@ -206,8 +207,7 @@ page (see Compliance below).
 ## Launch and test plan
 - QA steps: iOS and Android, both languages, a test booking arriving at
   Faisal's phone. Launch date 2027-01-05.
-- Release made by: Faisal (client operations manager).
-- Release level: 1.
+- Page release: Faisal (client operations manager), level 1.
 - Rollback condition: form submits fall by half in the first 3 days
   against the plan; revert to the old page and investigate.
 - First test: none queued. The page cannot be tested in the first 8
