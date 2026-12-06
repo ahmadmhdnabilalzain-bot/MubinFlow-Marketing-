@@ -52,6 +52,7 @@ risks to ideas (capacity, approvals). One row each, each with a date.
 ## Hand-off
 | To | What they do next | By |
 `social-media-manager`: build the `content-calendar`.
+`project-manager`: schedule the content work in the `project-plan`.
 `creative-director`: concepts from the campaign ideas.
 `copywriter`: draft from the topics and constraints.
 ```

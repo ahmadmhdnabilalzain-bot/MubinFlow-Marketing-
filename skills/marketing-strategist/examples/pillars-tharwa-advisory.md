@@ -120,3 +120,4 @@ client names stay confidential, so cases are anonymised.
 | `social-media-manager` | Build January `content-calendar` | 2026-12-18 |
 | `creative-director` | Concepts from the campaign ideas | 2026-12-18 |
 | `copywriter` | Draft pillar A posts and the guide | 2026-12-21 |
+| `project-manager` | Schedule the content work in the plan | 2026-12-21 |
