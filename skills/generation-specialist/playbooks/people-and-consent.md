@@ -13,7 +13,7 @@ The `production-plan` rights rows, consent forms on file, the
 `creative-brief`, `compliance` guidance. The shared rules on consent and AI
 labels: [video-production](../../video-production/SKILL.md);
 [compliance](../../compliance/SKILL.md). This file says what changes for a
-generator; it is guidance for marketers, not legal advice.
+generator.
 
 ## Steps
 
@@ -81,3 +81,6 @@ people.
 ## Effort
 
 Fifteen minutes per person; longer where consent must be sought.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.
