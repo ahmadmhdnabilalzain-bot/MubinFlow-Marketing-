@@ -165,7 +165,11 @@ the operator person).
 
 Services:
 
-- **Tool host.** The host side of the seven tools: knows the caller
+- **Tool host.** The host side of the seven tools and of an eighth,
+  `platform_read`, which asks a linked platform a read-only question
+  through its connector (structure, audiences, targeting options, an
+  audience estimate, results), for the client of the task only,
+  inside a quota, with the answer marked as data. It knows the caller
   and the date, applies the engine, writes through the Store. It
   stores whether a strategy is major, chooses the required reviewers
   (every reviewer in scope), writes a returned document's open items
@@ -219,8 +223,14 @@ enforced, the output ceiling per placement, whether the holder
 must confirm each post, the consents to
 ask at linking, how long data may be kept); `link`, `refresh`,
 `unlink`; `accountState` (payment method present, restricted);
-`publish`, `removePost`; `createCampaign` (always paused, with a
-total), `activate`, `pause`, `setAccountLimit`, `boost`;
+`publish`, `removePost`; `createCampaign` and `updateCampaign` from
+a campaign specification (a common part: objective, budget and
+total, schedule, audiences, placements, bidding, creative, tracking;
+and the platform's own part, with every parameter its interface
+offers, typed), always created paused; `createAudience`; `activate`,
+`pause`, `setAccountLimit`, `boost`; `read` (the read-only questions
+behind `platform_read`: structure, audiences, pixels, catalogues,
+targeting options, estimates);
 `readResults`, `readSpend`, `readInvoices`; `listConversations`,
 `reply`, `moderate`; `handleCallback` for the platform's signed
 call-backs (comments, de-authorisation, deletion). An operation a

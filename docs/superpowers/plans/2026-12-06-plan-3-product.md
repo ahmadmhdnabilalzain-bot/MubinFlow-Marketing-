@@ -87,7 +87,7 @@ column may run at the same time.
 - **A0**: Policy map: person, shown-to-client, level 2 standing releases,
   services, conditions, screens; generated table. After: nothing.
 - **A1**: Words: hand-offs standard version 8, protocol, link document;
-  regenerate agents. After: A0.
+  the eighth tool, `platform_read`; regenerate agents. After: A0.
 - **C1**: Contract: product records, content kinds, platforms, capability,
   consent, cost table and mix. After: A0.
 - **E4**: Engine: scope and period in gates and next steps; level from switch,

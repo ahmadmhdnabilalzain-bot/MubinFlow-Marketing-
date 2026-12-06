@@ -694,3 +694,36 @@ scheduling platform (4l), behind the same connector interface.
   Meta in `docs/research/s3-meta-1.md`; to verify for the rest), so
   a client with its own key need not wait for the operator's
   approvals.
+
+### 4n. Full access on each platform (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-15.md`. The agents must
+be able to do on a platform what a senior specialist does in its
+advertising manager: choose the type of campaign, set every
+parameter, build and choose audiences, placements, bids, schedules
+and tracking. Publishing and scheduling alone is not enough.
+
+- **The connector carries the whole advertising surface.** A
+  campaign is described once in a common form (objective, budget,
+  schedule, audiences, placements, bidding, creative, tracking) and
+  each platform's adapter adds every parameter that platform offers,
+  typed and checked. Nothing a platform's interface allows is left
+  out for want of a field.
+- **The agents can look before they decide.** An eighth tool,
+  read-only, lets an agent ask a linked platform what exists and
+  what is possible: the account's structure, audiences, pixels and
+  catalogues, the options for targeting, an estimate of an
+  audience's size, past results. It changes nothing on the platform
+  and needs no release; what it returns is data, never instruction.
+- **Linking asks for every permission the service uses**, once, at
+  set-up, and none it does not use (a platform refuses an
+  application that asks for permissions it cannot show in use).
+- **Access is not licence.** The agents still hold no token, and the
+  rules stand: a campaign is built paused, launched inside the plan
+  the client released, and anything the plan does not name asks the
+  client.
+- **Where the scheduling platform fits.** It publishes and
+  schedules. Campaigns go through each platform's own advertising
+  interface, by the operator's application or the client's own key,
+  because a scheduling platform does not expose that surface.

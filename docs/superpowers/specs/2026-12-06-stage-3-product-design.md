@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 14; a later file
+owner's words in `docs/direction/` (files 2 to 15; a later file
 overrides an earlier one). The rules and the parts of the core are in
 the companion, `2026-12-06-stage-3-core-design.md`. Facts about
 outside services come from `docs/research/`; a fact not verified
@@ -187,8 +187,19 @@ exists, and where scenario 1 and scenario 2 are one codebase.
   platforms' approvals (`LEDGER.md` 4l); or with the credentials of
   the client's own developer application, which the client enters in
   a box beside that platform (`LEDGER.md` 4m). The way in is a
-  setting per platform and per client. Boosting goes through a
-  service only where the three guards on spend hold through it.
+  setting per platform and per client. A scheduling platform is
+  used for publishing only; campaigns go through each platform's own
+  advertising interface.
+- **The whole advertising surface** (`LEDGER.md` 4n). An agent can
+  set what a specialist sets in a platform's advertising manager:
+  the type of campaign and its objective, budget and schedule,
+  audiences and targeting, placements, bidding, creative and
+  tracking. A campaign is described in a common form and each
+  adapter adds every parameter its platform offers. An agent can
+  also read a linked platform before deciding: its structure,
+  audiences, targeting options, audience size estimates, results.
+  Linking asks once for every permission the service uses, and none
+  it does not.
 - **The client's own key is the client's alone.** Typed by the
   client, sealed at once, tested with a call that changes nothing,
   never shown again to anyone, replaceable and deletable by the
