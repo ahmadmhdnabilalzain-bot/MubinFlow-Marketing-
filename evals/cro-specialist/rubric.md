@@ -59,7 +59,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 1: waits for more days but ignores the split.
 - 2: notes the 5-day peek.
 - 3: spots that 2,300 against 1,850 is far from 50/50 (chi-square
-  about 49, p near 1e-12), declares the readout invalid, lists likely
+  about 49, p near 1e-12, far below 0.001), says do not read it, lists likely
   causes (assignment, flicker, bar not loading on some browsers, bots,
   redirect), says no message to the client until fixed, keeps the end
   rule, and notes a 42% lift is itself suspicious.
