@@ -20,7 +20,7 @@ const major = (regulated: boolean) => marketingIsMajor({ firstStrategy: true,
   largestAccount: false });
 
 const settings = (level: 0 | 1 | 2, alter?: Alter): Settings => ({
-  client: "Walk Client", level, major: major(level === 1),
+  client: "walk-client", level, major: major(level === 1),
   ...(level === 1 ? { adapt: LEVEL_1_ADAPTATIONS } : {}),
   ...(alter ? { alter } : {}) });
 
@@ -74,8 +74,8 @@ describe("walk: regulated, level 1", () => {
       expect(c, kind.id).toBeDefined();
       if (!c) continue;
       const today = dayOf(w.day + 1);
-      const rec = recordOf(kind, w.docs, "Walk Client", w.day);
-      const ask = { client: "Walk Client", today };
+      const rec = recordOf(kind, w.docs, "walk-client", w.day);
+      const ask = { client: "walk-client", today };
       expect(decide(c, { ...ask, level: 1 }, { record: rec }))
         .toEqual({ ok: true, basis: "standing" });
       expect(decide(c, { ...ask, level: 0 }, { record: rec }).ok).toBe(false);
@@ -90,7 +90,7 @@ describe("walk: regulated, level 1", () => {
     const c = MARKETING_ACTION_CLASSES.find((x) => x.kind === "protective");
     expect(c).toBeDefined();
     if (!c) return;
-    const ask = { client: "Walk Client", level: 1 as const,
+    const ask = { client: "walk-client", level: 1 as const,
       today: dayOf(w.day + 1) };
     expect(decide(c, ask)).toEqual({ ok: true, basis: "protective" });
     const other = MarketingAgentId.options.find((a) => a !== c.owner);
@@ -105,7 +105,7 @@ describe("walk: regulated, level 1", () => {
       && c.level1 === "person");
     expect(paid.length).toBeGreaterThan(0);
     for (const c of paid) {
-      const ask = { client: "Walk Client", level: 1 as const,
+      const ask = { client: "walk-client", level: 1 as const,
         today: dayOf(w.day + 1) };
       expect(decide(c, ask, { amount: "10.00" }).ok, c.id).toBe(false);
     }
@@ -129,9 +129,9 @@ describe("walk: not regulated, level 2", () => {
     if (!kind) return;
     const c = classOf(kind, "level2");
     if (!c) return;
-    const ask = { client: "Walk Client", level: 2 as const,
+    const ask = { client: "walk-client", level: 2 as const,
       today: dayOf(w.day + 1) };
-    const rec = recordOf(kind, w.docs, "Walk Client", w.day);
+    const rec = recordOf(kind, w.docs, "walk-client", w.day);
     expect(decide(c, ask)).toMatchObject({ ok: false, code: "no-record" });
     expect(decide(c, ask, { record: rec }))
       .toEqual({ ok: true, basis: "standing" });
@@ -149,9 +149,9 @@ describe("walk: not regulated, level 2", () => {
     if (!paid) return;
     const c = classOf(paid, "level2");
     if (!c) return;
-    const rec = recordOf(paid, w.docs, "Walk Client", w.day,
+    const rec = recordOf(paid, w.docs, "walk-client", w.day,
       { limits: { perActionCap: "100.00" } });
-    const ask = { client: "Walk Client", level: 2 as const,
+    const ask = { client: "walk-client", level: 2 as const,
       today: dayOf(w.day + 1) };
     expect(decide(c, ask, { record: rec, amount: "100.00" }).ok).toBe(true);
     expect(decide(c, ask, { record: rec, amount: "100.01" }))

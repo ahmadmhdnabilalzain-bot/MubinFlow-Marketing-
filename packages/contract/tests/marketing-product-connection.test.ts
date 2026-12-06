@@ -4,7 +4,11 @@ import {
   MarketingCapability,
   MarketingConnection,
 } from "../src/marketing-product-connection";
-import { MarketingAudienceSpec, MarketingCampaignSpec }
+import {
+  MarketingAudienceSpec,
+  MarketingCampaignSpec,
+  MarketingPlatformCampaign,
+}
   from "../src/marketing-product-campaign";
 import { checkRecord, issuePath, product } from "./marketing-product-fixture";
 
@@ -135,4 +139,27 @@ describe("campaign spec (rule 7)", () => {
     ["a schedule in the settings", "platform.settings.schedule", {},
       "platform.settings"],
   ]);
+});
+describe("platform campaign (as created)", () => {
+  checkRecord("platform-campaign", MarketingPlatformCampaign, [
+    ["no platform campaign id", "platformCampaignIdData", undefined],
+    ["an id field without Data", "platformCampaignId", "1", ""],
+    ["no specification", "spec", undefined],
+    ["a specification that is not an id", "spec", "spec-1"],
+    ["no total", "total", undefined],
+    ["a total that is a number", "total", 400],
+    ["no totalEnforced", "totalEnforced", undefined],
+    ["a totalEnforced that is a word", "totalEnforced", "yes"],
+    ["a state that is unknown", "state", "live"],
+    ["a platform that is not for adverts", "platform", "instagram"],
+  ]);
+  it("accepts a campaign whose total the platform does not enforce", () => {
+    const c = { ...product("platform-campaign"), totalEnforced: false };
+    expect(issuePath(MarketingPlatformCampaign, c)).toBe(null);
+  });
+  it.each(["paused", "active", "ended", "removed"])(
+    "accepts the state %s", (state) => {
+      const c = { ...product("platform-campaign"), state };
+      expect(issuePath(MarketingPlatformCampaign, c)).toBe(null);
+    });
 });

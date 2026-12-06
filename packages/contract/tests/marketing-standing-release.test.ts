@@ -18,7 +18,7 @@ const states = Object.fromEntries(
 const good = {
   id: "clinic-standing-release",
   kind: kind.id,
-  client: "Test Clinic",
+  client: "test-clinic",
   owner: kind.owner,
   basedOn: { artifact: kind.basedOn, version: 1 },
   states,
@@ -56,6 +56,10 @@ describe("standing release record", () => {
     : "web-developer";
   it.each([
     ["an owner that is not the kind's owner", "owner", other, "owner"],
+    ["a client that is not a slug", "client", "Test Clinic", "client"],
+    ["a client with a capital", "client", "Clinic", "client"],
+    ["a client of one character", "client", "a", "client"],
+    ["no client", "client", undefined, "client"],
     ["no base when the policy gives one", "basedOn", undefined, "basedOn"],
     ["the wrong base artifact", "basedOn.artifact", "proposal", "basedOn"],
     ["a missing stated word", `states.${word}`, undefined,

@@ -13,7 +13,7 @@ export const PERSON = "Walk Person";
 
 /** The client's approval, as a move or a release carries it. */
 export const clientWords = (date: string) => ({
-  name: "Walk Client", role: "Owner", date, proof: "Signed note on file",
+  name: "walk-client", role: "Owner", date, proof: "Signed note on file",
 });
 
 /** Whether the release itself carries the client's approval. */
