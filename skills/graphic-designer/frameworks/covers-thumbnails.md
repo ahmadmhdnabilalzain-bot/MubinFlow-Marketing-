@@ -21,6 +21,11 @@ keep costs watch time, trust and sometimes the platform's goodwill.
 
 ## The frame that earns the tap
 
+The cover carries the hook of the case for attention, which is in the
+creative brief: the deliverable points to it and says in a line what the
+first frame shows. A cover that is correct and on brand but gives no
+reason to stop is sent back.
+
 1. Start from the video's one promise (the brief's single message). The
    cover shows that promise's most concrete moment, not the logo or
    the title card.

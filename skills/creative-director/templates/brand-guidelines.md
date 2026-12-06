@@ -23,7 +23,10 @@ it will be found, or "Not applicable:" and why.
 
 ## Purpose and personality
 Purpose in one sentence; three traits with "this, not that" pairs; the
-positioning line.
+positioning line. Where the client arrives with an identity, the
+guidelines record it: provenance, one line per element (name, logo,
+palette, type, voice, assets) marked supplied by the client or made by
+the agency, with a note.
 
 ## Logo system
 Versions: primary, stacked, compact, wordmark; Arabic, English,

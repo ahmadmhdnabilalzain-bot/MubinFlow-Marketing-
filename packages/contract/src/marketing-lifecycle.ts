@@ -514,6 +514,7 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "marketing-strategy", status: "signed-off" },
       { artifact: "content-pillars", status: "signed-off" },
       { artifact: "research-dossier", status: "signed-off" },
+      { artifact: "brand-guidelines", status: "signed-off" },
     ],
     needsWhen: [
       {
@@ -522,6 +523,13 @@ export const MARKETING_LIFECYCLE = {
         when: "the work is asked for by a client's request",
         whenId: "work-from-request",
         holdsWhen: "agent",
+      },
+      {
+        artifact: "arabic-brand-sheet",
+        status: "signed-off",
+        when: "the piece carries Arabic",
+        whenId: "piece-carries-arabic",
+        holdsWhen: "plan",
       },
     ],
     cadence: "per-campaign",
@@ -536,6 +544,16 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "marketing-strategy", status: "signed-off" },
       { artifact: "content-pillars", status: "signed-off" },
       { artifact: "research-dossier", status: "signed-off" },
+      { artifact: "brand-guidelines", status: "signed-off" },
+    ],
+    needsWhen: [
+      {
+        artifact: "arabic-brand-sheet",
+        status: "signed-off",
+        when: "the piece carries Arabic",
+        whenId: "piece-carries-arabic",
+        holdsWhen: "plan",
+      },
     ],
     cadence: "per-campaign",
     clientApproval: "always",
@@ -548,6 +566,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "creative-brief", status: "draft" },
       { artifact: "creative-direction", status: "signed-off" },
+      { artifact: "brand-guidelines", status: "signed-off" },
     ],
     needsWhen: [
       {
@@ -671,6 +690,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "content-pillars", status: "signed-off" },
       { artifact: "marketing-strategy", status: "signed-off" },
+      { artifact: "brand-guidelines", status: "signed-off" },
     ],
     needsWhen: [
       {

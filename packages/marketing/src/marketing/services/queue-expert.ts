@@ -4,7 +4,8 @@
 // yes the client-approve move is made with the approval the engine
 // gave; on no the piece waits for the client as before, and says why.
 import {
-  MARKETING_VIEWER_HOLD, type MarketingStoredDocument,
+  MARKETING_VIEWER_HOLD, marketingHoldWords,
+  type MarketingStoredDocument,
 } from "@payroll/contract";
 import {
   marketingApplyMove, marketingCarriesArabic, marketingCatalogueEntry,
@@ -45,7 +46,7 @@ export function marketingExpertReads(d: MarketingStoredDocument) {
       || ["uncertain", "unsupported"].includes(String(c["confidence"]))
       || c["usageDecision"] === "ask-for-approval") },
     viewerHolds: [...waits.map((r) => String(r["item"])),
-      ...(limits.includes(hold.itemPrefix) ? [limits] : [])],
+      ...(marketingHoldWords(limits) ? [limits] : [])],
   };
 }
 

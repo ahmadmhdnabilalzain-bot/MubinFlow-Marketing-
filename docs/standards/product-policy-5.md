@@ -80,6 +80,16 @@ When: the work is asked for by a client's request.
 Holds when in scope: the producing agent only.
 
 #### `piece-carries-arabic`
+Row: creative-brief needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `piece-carries-arabic`
+Row: creative-direction needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `piece-carries-arabic`
 Row: copy-deliverable needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
@@ -239,14 +249,15 @@ Needs: marketing-strategy, research-dossier, arabic-brand-sheet
 Service: always. Cadence: per-campaign.
 Client approval: always. Release: yes, by person.
 Screen: plan.
-Needs: creative-brief, marketing-strategy, content-pillars, research-dossier.
+Needs: creative-brief, marketing-strategy, content-pillars, research-dossier,
+brand-guidelines, arabic-brand-sheet (piece-carries-arabic).
 
 #### `creative-brief`
 Service: always. Cadence: per-campaign.
 Client approval: none. Release: no.
 Screen: none.
-Needs: marketing-strategy, content-pillars, research-dossier, work-request
-(work-from-request).
+Needs: marketing-strategy, content-pillars, research-dossier, brand-guidelines,
+work-request (work-from-request), arabic-brand-sheet (piece-carries-arabic).
 
 #### `review-decision`
 Service: always. Cadence: on-event.
@@ -259,7 +270,7 @@ Service: always. Cadence: per-campaign.
 Client approval: unless-standing, waived by released-content-calendar,
 approved-message-flow, released-paid-plan. Release: yes, by person.
 Screen: batch.
-Needs: creative-brief, creative-direction, arabic-brand-sheet
+Needs: creative-brief, creative-direction, brand-guidelines, arabic-brand-sheet
 (piece-carries-arabic).
 
 #### `design-deliverable`
@@ -276,10 +287,3 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: creative-brief, video-brief (piece-is-video), arabic-brand-sheet
 (piece-carries-arabic).
-
-#### `video-deliverable`
-Service: always. Cadence: per-campaign.
-Client approval: always. Release: yes, by person.
-Screen: batch.
-Needs: production-plan, copy-deliverable (asset-carries-copy),
-arabic-brand-sheet (piece-carries-arabic).

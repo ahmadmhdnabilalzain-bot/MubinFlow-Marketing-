@@ -24,6 +24,16 @@
   indoors near windows.
 - Why now: February sun is rising and outdoor plans start.
 
+## Attention case
+
+The case is in the `creative-brief`; this document adds its own part.
+
+- Case of: `creative-brief` v1.
+- Copy asset whose hook is shown: `sah_c0306_vid_9x16_en_v1`.
+- First frame (first two seconds): a hand applies sunscreen; the hook line is on
+  screen in the first second.
+
+
 ## Delivery specification
 
 - Master ratio: 9x16.

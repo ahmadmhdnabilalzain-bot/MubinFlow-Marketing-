@@ -11,12 +11,12 @@ import type {
   ModelSession, RunLimits, SessionEnd, ToolReply,
 } from "@payroll/marketing-runner";
 import {
-  cutFrames, frameReply, tmpWrite, type Cut, type Ref,
+  cutFrames, earlyFrames, frameReply, tmpWrite, type Cut, type Ref,
 } from "./frames";
-import { firstMessage, SYSTEM } from "./prompt";
+import { firstMessage, SYSTEM, SYSTEM_STILL } from "./prompt";
 import { CANNOT_HEAR, QUESTIONS } from "./questions";
 import type { ViewerSink } from "./record";
-import { allNone, buildAnswers, SUBMIT_SCHEMA } from "./report";
+import { allNone, buildAnswers, submitSchema } from "./report";
 
 export type ViewerConfig = {
   files: MarketingFiles; session: ModelSession; model: string;
@@ -32,11 +32,11 @@ const LIMITS: RunLimits = { maxTurns: 6, maxSeconds: 240,
   maxCostMicros: 1_000_000 };
 type Out = Awaited<ReturnType<MarketingViewer["watch"]>>;
 type Answers = ReturnType<typeof allNone>;
-const TOOLS = [
+const tools = (still: boolean) => [
   { name: "show_frames", description: "Shows the frames in order.",
     inputSchema: { properties: {} } },
   { name: "submit_report", description: "Submits the answers, once.",
-    inputSchema: SUBMIT_SCHEMA as Record<string, unknown> }];
+    inputSchema: submitSchema(still) as Record<string, unknown> }];
 
 /** The viewer over frames. */
 export function createFrameViewer(c: ViewerConfig): MarketingViewer {
@@ -76,14 +76,15 @@ export function createFrameViewer(c: ViewerConfig): MarketingViewer {
     return out;
   }
 
-  async function ask(cuts: Cut[], refs: Ref[]) {
+  async function ask(cuts: Cut[], refs: Ref[], still: boolean) {
     const calls: { name: string; input: unknown }[] = [];
     const t = { said: "", submitted: undefined as unknown };
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), limits.maxSeconds * 1000);
-    const end: SessionEnd = await c.session.run({ system: SYSTEM,
-      model: c.model, first: firstMessage(cuts.length, refs.length),
-      tools: TOOLS, native: [], limits, signal: ctl.signal,
+    const end: SessionEnd = await c.session.run({
+      system: still ? SYSTEM_STILL : SYSTEM, model: c.model,
+      first: firstMessage(cuts.length, refs.length, earlyFrames(cuts),
+        still), tools: tools(still), native: [], limits, signal: ctl.signal,
       emit: (e) => { if (e.kind === "message") t.said += `${e.text}\n`; },
       dispatch: async (name, input): Promise<ToolReply> => {
         calls.push({ name, input });
@@ -102,21 +103,23 @@ export function createFrameViewer(c: ViewerConfig): MarketingViewer {
     if (!f.ok) return f;
     const cuts = await cutFrames(f.bytes, c.maxFrames ?? 8, bins);
     if (!cuts) return marketingRefuse("invalid-input",
-      "the file could not be read as a video with a length");
+      "the file could not be read as a video with a length or a picture");
     const refs = await references(client);
     const shown = await store(client, cuts);
     const t0 = Date.now();
-    const r = await ask(cuts, refs);
+    const still = cuts[0]?.role === "still";
+    const r = await ask(cuts, refs, still);
     const at = await c.clock.now();
     await c.sink?.event({ kind: "viewer", at: at.ok ? at.instant : "",
       client, file, model: c.model, questions: QUESTIONS.map((q) => q.id),
       frames: cuts.map((k, i) => ({ ref: shown[i]!, atMs: k.atMs,
         role: k.role })), references: refs.map((x) => x.label),
-      system: SYSTEM, calls: r.calls, said: r.said, submitted: r.submitted,
+      system: still ? SYSTEM_STILL : SYSTEM, calls: r.calls, said: r.said,
+      submitted: r.submitted,
       end: r.end, seconds: (Date.now() - t0) / 1000 });
     const answers = r.submitted === undefined
-      ? allNone(`the model run ended: ${r.end.reason}`)
-      : buildAnswers(r.submitted, cuts);
+      ? allNone(`the model run ended: ${r.end.reason}`, still)
+      : buildAnswers(r.submitted, cuts, still);
     return finish(file, c.model, r.end.costMicros, answers);
   }
 

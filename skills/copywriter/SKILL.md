@@ -37,7 +37,9 @@ sign-off.
 6. **Arabic is written, not converted.**
 7. **Vary one thing at a time**, and label it.
 8. **Persuade, never trap**: urgency, scarcity and proof must be true.
-9. **Submit only what you have checked**: run the pre-handoff checklist.
+9. **Give a reason to stop**: the case is in the brief; each asset
+   points to it and gives its hook as written, in each language.
+10. **Submit only what you have checked**: run the pre-handoff checklist.
 
 ## Definition of done
 A `copy-deliverable` is done when it names brief, reader, stage,

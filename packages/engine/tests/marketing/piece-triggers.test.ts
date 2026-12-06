@@ -303,7 +303,7 @@ describe("a brief asked for by a client's request waits for the request",
     const done = (artifact: string, status = "signed-off") => ({ artifact,
       version: 1, status, clientApproved: true, period: "2026-12" });
     const base = ["marketing-strategy", "content-pillars",
-      "research-dossier"].map((a) => done(a));
+      "research-dossier", "brand-guidelines"].map((a) => done(a));
     const run = (have: object[], from: object) => marketingNextSteps(
       have as never, { client: "c-1" as never, period: "2026-12",
         today: "2026-12-05", level: 1, scope: FULL_SCOPE, major: false,
@@ -425,7 +425,8 @@ describe("the ruling that a calendar's slot is the request (LEDGER 4al)",
       expect(from).toEqual({ document: { artifact: "content-calendar",
         version: 1 } });
       const have = ["marketing-strategy", "content-pillars",
-        "research-dossier", "content-calendar"].map((a) => ({ artifact: a,
+        "research-dossier", "brand-guidelines", "content-calendar"]
+        .map((a) => ({ artifact: a,
         version: 1, status: a === "content-calendar" ? "released"
           : "signed-off", clientApproved: true, period: "2026-12" }));
       const r = marketingNextSteps(have as never, { client: "c-1" as never,
@@ -435,3 +436,27 @@ describe("the ruling that a calendar's slot is the request (LEDGER 4al)",
         .toBe(true);
     });
   });
+
+describe("a client with no identity: the guidelines come first", () => {
+  const done = (artifact: string, status = "signed-off") => ({ artifact,
+    version: 1, status, clientApproved: true, period: "2026-12" });
+  const ground = ["marketing-strategy", "content-pillars",
+    "research-dossier"].map((a) => done(a));
+  const ask = (artifact: string, docs: object[]) => marketingCanStart(
+    artifact as never, docs as never, { scope: FULL_SCOPE,
+      period: "2026-12", key: "a", conditions: [] });
+  it("starts the guidelines from the strategy and the research", () => {
+    expect(ask("brand-guidelines", ground).ok).toBe(true);
+  });
+  it.each(["creative-brief", "creative-direction", "copy-deliverable",
+    "content-calendar"])("holds the %s for them", (a) => {
+    const r = ask(a, [...ground, done("creative-brief", "draft"),
+      done("creative-direction")]);
+    expect(r.ok).toBe(false);
+    expect(r.missing.map((m) => m.artifact)).toContain("brand-guidelines");
+  });
+  it("starts the brief once the guidelines are signed: no deadlock", () => {
+    const r = ask("creative-brief", [...ground, done("brand-guidelines")]);
+    expect(r.ok).toBe(true);
+  });
+});

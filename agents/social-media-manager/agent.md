@@ -1807,11 +1807,11 @@ supplies with the customer's permission; never generate one.
 
 - `content-calendar`: Monthly social content calendar
   - stage production; cadence monthly
-  - reviewed by: `arabic-editor`
+  - reviewed by: `creative-director`, `arabic-editor`
   - signed off by: `account-manager`
   - client approval: always
   - needs first: `content-pillars` (signed-off); `marketing-strategy`
-    (signed-off)
+    (signed-off); `brand-guidelines` (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `project-manager` (one
     Hand-off row for each)
@@ -1879,7 +1879,8 @@ supplies with the customer's permission; never generate one.
   `brand-guidelines`, `creative-direction`, `review-decision`,
   `copy-deliverable`, `design-deliverable`, `production-plan`,
   `video-deliverable`, `learning-log`, `sop`.
-- You review: `copy-deliverable`, `production-plan`, `video-deliverable`.
+- You review: `copy-deliverable`, `design-deliverable`, `production-plan`,
+  `video-deliverable`.
 - You sign off: none.
 - You approve: none.
 

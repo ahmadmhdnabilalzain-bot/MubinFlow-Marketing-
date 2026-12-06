@@ -1803,7 +1803,8 @@ supplies with the customer's permission; never generate one.
     `social-media-manager`, `arabic-editor`
   - signed off by: `creative-director`
   - client approval: unless-standing
-  - needs first: `creative-brief` (draft); `creative-direction` (signed-off)
+  - needs first: `creative-brief` (draft); `creative-direction` (signed-off);
+    `brand-guidelines` (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `graphic-designer`, `social-media-manager`, `ppc-specialist`,
     `crm-email-specialist`, `web-developer`, `seo-specialist`,

@@ -43,6 +43,7 @@ export const MARKETING_RELEASE_CODES = [
   "platform-hold",
   "replies-not-agents",
   "arabic-check",
+  "attention-hold",
   "total-not-enforced",
   "needs-person",
   "policy-fault",
@@ -74,11 +75,16 @@ export type MarketingActionRequest = {
   spend?: MarketingSpendFacts;
   arabic?: boolean;
   arabicCheck?: boolean;
+  /** The viewer found a problem with one of the three attention
+   * questions on the piece's latest final, called it not applicable or
+   * did not answer. Only a later final that is clear lifts it. */
+  attentionHold?: boolean;
   clientReleasedPiece?: boolean;
 };
 
 /** Where a person's name came from: the item, the class, the rule. */
-export type MarketingPersonSource = "never" | "class" | "platform" | "arabic";
+export type MarketingPersonSource = "never" | "class" | "platform" | "arabic"
+  | "attention";
 
 /** A refusal; a person who could release it, when one could. */
 export type MarketingActionRefusal = MarketingRefusal<MarketingReleaseCode>
@@ -111,6 +117,7 @@ const RequestShape = z.object({
   spend: MarketingSpendFactsShape.optional(),
   arabic: z.boolean().optional(),
   arabicCheck: z.boolean().optional(),
+  attentionHold: z.boolean().optional(),
   clientReleasedPiece: z.boolean().optional(),
 });
 type Request = z.infer<typeof RequestShape>;
@@ -121,7 +128,8 @@ const no = (code: MarketingReleaseCode, message: string): Refusal =>
 
 /** The codes a person's release of the exact action can answer. */
 const PERSON_CODES: readonly MarketingReleaseCode[] = [
-  "flagged", "platform-hold", "arabic-check", "total-not-enforced",
+  "flagged", "platform-hold", "arabic-check", "attention-hold",
+  "total-not-enforced",
   "needs-person", "no-record", "record-wrong-kind", "record-wrong-client",
   "record-wrong-owner", "record-not-active", "record-out-of-dates",
   "record-level-too-high", "record-wrong-platform", "record-wrong-item",
@@ -205,6 +213,12 @@ function reasons(c: MarketingActionClass, r: Request, cell: string):
     && r.arabicCheck !== false && r.clientReleasedPiece !== true) {
     add("arabic-check", "client", "arabic",
       "The client sees a piece with Arabic first.");
+  }
+  if (OUTWARD.includes(c.kind) && r.attentionHold === true) {
+    add("attention-hold", "client", "attention",
+      "The viewer found a problem with the first two seconds, or did "
+      + "not answer: a person decides, and only a later final that is "
+      + "clear lifts it.");
   }
   if (c.kind === "paid" && r.totalEnforced !== true) {
     add("total-not-enforced", "client", "class",

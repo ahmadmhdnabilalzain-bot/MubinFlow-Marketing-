@@ -130,6 +130,20 @@
 - Title and description: as V1 Arabic.
 - Variant: `dal_c0423`; the hook only.
 
+## Attention case
+
+The case is in the `creative-brief`; each row adds the hook as written.
+
+- `dal_c0422_vid_9x16_en_v1`, `dal_c0422_vid_9x16_ar_v1`
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Cold again."; ar "بارد من جديد"
+  - Changed from the brief's hook, and why: nothing: the hook is the brief's.
+- `dal_c0423_vid_9x16_en_v1`, `dal_c0423_vid_9x16_ar_v1`
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Waiting all day?"; ar "انتظرت طول اليوم؟"
+  - Changed from the brief's hook, and why: nothing: the variant changes the
+    hook only, from the pain.
+
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |
 |---|---|---|---|---|

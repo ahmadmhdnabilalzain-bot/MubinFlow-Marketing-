@@ -276,8 +276,7 @@ describe("walk: a released calendar with a video slot and a picture slot",
         .not.toContain("client-approve video-deliverable");
     });
     it("holds the Arabic video for the sheet, not the English one", () => {
-      expect(stuck({ without: ["arabic-brand-sheet"] }))
-        .toEqual(["creative-brief"]);
+      expect(stuck({ without: ["arabic-brand-sheet"] })).toEqual([]);
       expect(stuck({ without: ["arabic-brand-sheet"] }, "en"))
         .toEqual(VIDEO_CHAIN);
       const w = walkPieces({ language: "both",
