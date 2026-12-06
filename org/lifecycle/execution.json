@@ -146,7 +146,7 @@
       ],
       "cadence": "per-campaign",
       "clientApproval": "always",
-      "release": false
+      "release": true
     },
     "landing-page-build": {
       "needs": [

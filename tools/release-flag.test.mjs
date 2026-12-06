@@ -14,7 +14,7 @@ const tpl = (release) => ['# Template: x', '', '```', '# X (`x`)', '',
   '## Open items', '```'].join('\n');
 const row = (o = {}) => ({ release: true, clientApproval: 'none', ...o });
 
-function run(rows, released = { plan: true, log: false }, except = []) {
+function run(rows, released = { plan: true, log: false }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'flag-'));
   fs.mkdirSync(path.join(root, 'skills/worker/templates'),
     { recursive: true });
@@ -24,7 +24,7 @@ function run(rows, released = { plan: true, log: false }, except = []) {
         tpl(r));
     }
   }
-  const out = checkReleaseFlag(root, ARTS, { artifacts: rows }, except);
+  const out = checkReleaseFlag(root, ARTS, { artifacts: rows });
   fs.rmSync(root, { recursive: true, force: true });
   return out;
 }
@@ -87,11 +87,8 @@ test('a missing template fails', () => {
     'artifact log: template skills/worker/templates/log.md is missing');
 });
 
-test('an excepted artifact skips only the client-approval rule', () => {
+test('the client-approval rule holds for every row', () => {
   const r = good();
   r.log.clientApproval = 'always';
-  assert.deepEqual(run(r, { plan: true, log: false }, ['log']), []);
-  r.log.release = true;
-  has(run(r, { plan: true, log: false }, ['log']),
-    'release is true but the template has no');
+  has(run(r), 'artifact log: clientApproval "always" needs release');
 });

@@ -147,7 +147,7 @@ export const MARKETING_LIFECYCLE = {
     ],
     cadence: "per-campaign",
     clientApproval: "always",
-    release: false,
+    release: true,
     feeds: [],
   },
   "landing-page-build": {
@@ -479,7 +479,7 @@ export const MARKETING_LIFECYCLE = {
     ],
     cadence: "per-campaign",
     clientApproval: "unless-standing",
-    release: false,
+    release: true,
     feeds: ["video-brief"],
   },
   "review-decision": {
@@ -639,7 +639,7 @@ export const MARKETING_LIFECYCLE = {
     ],
     cadence: "monthly",
     clientApproval: "always",
-    release: false,
+    release: true,
     feeds: ["performance-report"],
   },
   "roadmap-90d": {

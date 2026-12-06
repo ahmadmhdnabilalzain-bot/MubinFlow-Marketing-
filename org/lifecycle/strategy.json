@@ -59,7 +59,7 @@
       ],
       "cadence": "monthly",
       "clientApproval": "always",
-      "release": false,
+      "release": true,
       "feeds": ["performance-report"]
     },
     "roadmap-90d": {

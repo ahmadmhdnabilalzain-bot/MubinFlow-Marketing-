@@ -14,11 +14,6 @@ import { loadLifecycle, loadRelease } from './lib/split.mjs';
 const readJson = (root, name) =>
   JSON.parse(fs.readFileSync(path.join(root, 'org', name), 'utf8'));
 
-// Client approves, but the template has no Release line: to be fixed in
-// the packs; remove each id from here when its template is fixed.
-const TEMPLATE_GAPS = ['budget-allocation', 'design-deliverable',
-  'landing-page-spec'];
-
 export function problems(root) {
   const org = readJson(root, 'org.json');
   const arts = readJson(root, 'artifacts.json').artifacts;
@@ -34,7 +29,7 @@ export function problems(root) {
     ...checkSkillNames(root),
     ...life.problems,
     ...checkLifecycle(life.data, arts, org),
-    ...checkReleaseFlag(root, arts, life.data, TEMPLATE_GAPS),
+    ...checkReleaseFlag(root, arts, life.data),
     ...rel.problems,
     ...checkRelease(rel.data, agents, artIds, root),
   ];

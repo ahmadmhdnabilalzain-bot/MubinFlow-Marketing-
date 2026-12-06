@@ -10,7 +10,7 @@ function hasReleaseLine(file) {
   return blocks.some((b) => b.lines.some((l) => /^- Release:/.test(l.text)));
 }
 
-function rowProblems(at, row, found, skip) {
+function rowProblems(at, row, found) {
   const out = [];
   if (typeof row.release !== 'boolean') {
     return [`${at}: release is missing or not true or false`];
@@ -20,7 +20,7 @@ function rowProblems(at, row, found, skip) {
   } else if (found !== null && !row.release && found) {
     out.push(`${at}: release is false but the template has a Release line`);
   }
-  if (!skip && row.clientApproval && row.clientApproval !== 'none'
+  if (row.clientApproval && row.clientApproval !== 'none'
     && !row.release) {
     out.push(`${at}: clientApproval "${row.clientApproval}" needs `
       + 'release true');
@@ -28,9 +28,7 @@ function rowProblems(at, row, found, skip) {
   return out;
 }
 
-// `except` lists artifact ids whose client-approval rule is not yet met
-// because the template lacks a Release line (reported, not hidden).
-export function checkReleaseFlag(root, arts, lifecycle, except = []) {
+export function checkReleaseFlag(root, arts, lifecycle) {
   const out = [];
   for (const a of arts) {
     const row = lifecycle.artifacts?.[a.id];
@@ -40,8 +38,7 @@ export function checkReleaseFlag(root, arts, lifecycle, except = []) {
     const file = path.join(root, rel);
     const exists = fs.existsSync(file);
     if (!exists) out.push(`${at}: template ${rel} is missing`);
-    out.push(...rowProblems(at, row, exists ? hasReleaseLine(file) : null,
-      except.includes(a.id)));
+    out.push(...rowProblems(at, row, exists ? hasReleaseLine(file) : null));
   }
   return out;
 }
