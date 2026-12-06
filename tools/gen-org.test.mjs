@@ -22,10 +22,11 @@ const ORG = {
 const ARTS = {
   artifacts: [
     { id: 'brief', name: 'A brief', stage: 'onboarding',
-      producer: 'aide', consumers: ['boss'], signOff: 'boss' },
+      producer: 'aide', consumers: ['boss'], signOff: 'boss',
+      inProduct: true },
     { id: 'plan', name: 'A plan', stage: 'planning', producer: 'boss',
       consumers: ['all'], reviewers: ['aide'], signOff: null,
-      approval: { by: 'boss', when: 'major' } },
+      inProduct: false, approval: { by: 'boss', when: 'major' } },
   ],
 };
 
@@ -131,7 +132,8 @@ const agent = (id, extra = {}) => ({
   id, title: id, group: 'g', reportsTo: null, manages: [], ...extra,
 });
 const art = (id, stage, producer, extra = {}) => ({
-  id, name: id, stage, producer, consumers: [], signOff: null, ...extra,
+  id, name: id, stage, producer, consumers: [], signOff: null,
+  inProduct: true, ...extra,
 });
 const ORG2 = {
   agents: ['social-media-manager', 'seo-specialist', 'ppc-specialist',
@@ -286,4 +288,12 @@ test('--check writes no index.ts', () => {
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
+});
+
+test('the catalogue rows carry inProduct, and a missing one is refused', () => {
+  assert.match(generate(ORG, ARTS), /inProduct: true/);
+  assert.match(generate(ORG, ARTS), /inProduct: false/);
+  const bad = structuredClone(ARTS);
+  delete bad.artifacts[0].inProduct;
+  assert.throws(() => generate(ORG, bad), /brief: inProduct/);
 });

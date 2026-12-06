@@ -11,6 +11,8 @@
       "level1": "alone",
       "level2": "alone",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/crm-email-specialist/SKILL.md"]
     },
     {
@@ -22,6 +24,8 @@
       "level1": "alone",
       "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": ["skills/crm-email-specialist/SKILL.md"]
     },
     {
@@ -33,6 +37,8 @@
       "level1": "alone",
       "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": [
         "skills/crm-email-specialist/SKILL.md",
         "docs/standards/hand-offs.md"
@@ -47,6 +53,8 @@
       "level1": "standing",
       "level2": "standing",
       "standing": "approved-message-flow",
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/crm-email-specialist/SKILL.md"]
     },
     {
@@ -58,6 +66,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/crm-email-specialist/SKILL.md"]
     },
     {
@@ -69,6 +79,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/crm-email-specialist/SKILL.md"]
     },
     {
@@ -80,6 +92,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/crm-email-specialist/SKILL.md"]
     },
     {
@@ -91,6 +105,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/crm-email-specialist/SKILL.md"]
     },
     {
@@ -102,6 +118,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/crm-email-specialist/SKILL.md"]
     },
     {
@@ -113,6 +131,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/crm-email-specialist/SKILL.md"]
     }
   ]

@@ -8,7 +8,8 @@
       "owner": "social-media-manager",
       "basedOn": "content-calendar",
       "mustState": ["platforms", "slots", "limits", "owner", "end date"],
-      "fromLevel": 1
+      "fromLevel": 1,
+      "inProduct": true
     },
     {
       "id": "approved-message-flow",
@@ -24,7 +25,8 @@
         "owner",
         "end date"
       ],
-      "fromLevel": 1
+      "fromLevel": 1,
+      "inProduct": true
     },
     {
       "id": "onboarding-message-flow",
@@ -39,7 +41,8 @@
         "limits",
         "end date"
       ],
-      "fromLevel": 1
+      "fromLevel": 1,
+      "inProduct": false
     },
     {
       "id": "reply-rules",
@@ -53,7 +56,8 @@
         "owner",
         "end date"
       ],
-      "fromLevel": 2
+      "fromLevel": 1,
+      "inProduct": true
     },
     {
       "id": "budget-and-bid-limits",
@@ -68,7 +72,8 @@
         "owner",
         "end date"
       ],
-      "fromLevel": 2
+      "fromLevel": 1,
+      "inProduct": true
     },
     {
       "id": "budget-move-limits",
@@ -76,7 +81,23 @@
       "owner": "performance-lead",
       "basedOn": "budget-allocation",
       "mustState": ["channels", "step size", "envelope", "owner", "end date"],
-      "fromLevel": 2
+      "fromLevel": 1,
+      "inProduct": true
+    },
+    {
+      "id": "released-paid-plan",
+      "name": "Released paid plan",
+      "owner": "ppc-specialist",
+      "basedOn": "paid-media-plan",
+      "mustState": [
+        "platforms",
+        "campaigns",
+        "limits",
+        "owner",
+        "end date"
+      ],
+      "fromLevel": 2,
+      "inProduct": true
     },
     {
       "id": "maintenance-mandate",
@@ -84,7 +105,8 @@
       "owner": "web-developer",
       "basedOn": null,
       "mustState": ["sites", "listed fixes", "limits", "owner", "end date"],
-      "fromLevel": 2
+      "fromLevel": 2,
+      "inProduct": true
     },
     {
       "id": "routine-client-updates",
@@ -99,7 +121,8 @@
         "owner",
         "end date"
       ],
-      "fromLevel": 2
+      "fromLevel": 2,
+      "inProduct": false
     },
     {
       "id": "freelancer-roster",
@@ -113,7 +136,8 @@
         "owner",
         "end date"
       ],
-      "fromLevel": 2
+      "fromLevel": 2,
+      "inProduct": false
     },
     {
       "id": "test-programme",
@@ -127,7 +151,8 @@
         "owner",
         "end date"
       ],
-      "fromLevel": 2
+      "fromLevel": 2,
+      "inProduct": true
     },
     {
       "id": "research-pull-rules",
@@ -135,7 +160,8 @@
       "owner": "marketing-strategist",
       "basedOn": null,
       "mustState": ["named pulls", "sources", "owner", "limits", "end date"],
-      "fromLevel": 2
+      "fromLevel": 2,
+      "inProduct": true
     },
     {
       "id": "ops-queue-rules",
@@ -149,7 +175,8 @@
         "owner",
         "end date"
       ],
-      "fromLevel": 2
+      "fromLevel": 2,
+      "inProduct": true
     },
     {
       "id": "client-reminder-templates",
@@ -163,7 +190,8 @@
         "owner",
         "end date"
       ],
-      "fromLevel": 2
+      "fromLevel": 2,
+      "inProduct": false
     },
     {
       "id": "invoice-chase-release",
@@ -178,7 +206,8 @@
         "limits",
         "end date"
       ],
-      "fromLevel": 2
+      "fromLevel": 2,
+      "inProduct": false
     },
     {
       "id": "owner-scorecard-release",
@@ -186,7 +215,8 @@
       "owner": "managing-director",
       "basedOn": "agency-scorecard",
       "mustState": ["recipient", "schedule", "owner", "limits", "end date"],
-      "fromLevel": 2
+      "fromLevel": 2,
+      "inProduct": false
     },
     {
       "id": "template-reexport-rules",
@@ -201,7 +231,8 @@
         "limits",
         "end date"
       ],
-      "fromLevel": 2
+      "fromLevel": 2,
+      "inProduct": true
     }
   ]
 }

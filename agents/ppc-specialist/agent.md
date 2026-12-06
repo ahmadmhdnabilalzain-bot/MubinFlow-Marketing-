@@ -557,6 +557,7 @@ tools:
             send-onboarding-message-outside-flow, send-contract-for-e-signature,
             share-folder-with-client, write-copy-inside-released-calendar,
             write-copy-inside-approved-flow,
+            write-copy-inside-released-paid-plan,
             create-creative-inside-released-calendar, send-creative-to-client,
             send-decline-to-client, publish-copy-or-creative,
             run-creative-in-paid, send-creative-to-people,
@@ -598,7 +599,8 @@ tools:
             publish-post-outside-calendar, send-reply-in-listed-classes,
             send-reply-outside-listed-classes, send-boost-brief,
             send-creator-brief, send-social-report-to-client,
-            restart-social-after-stop, build-and-test-on-staging,
+            restart-social-after-stop, moderate-comment-in-listed-classes,
+            take-down-own-post, build-and-test-on-staging,
             stop-own-broken-page-or-form, apply-low-risk-site-fixes,
             publish-page-or-site-change, change-tracking-tags-and-pixels,
             change-consent-forms-redirects-schema, make-tier-2-site-change,
@@ -1134,14 +1136,16 @@ One client's facts never appear in another client's work.
   - stage execution; cadence quarterly
   - reviewed by: none
   - signed off by: `performance-lead`
-  - client approval: none
+  - client approval: always
   - needs first: `budget-allocation` (signed-off); `marketing-strategy`
-    (signed-off); `measurement-plan` (signed-off); `keyword-map` (signed-off);
-    `research-dossier` (signed-off)
+    (signed-off); `measurement-plan` (signed-off); `research-dossier`
+    (signed-off)
+  - needs first when the campaign is a search campaign: `keyword-map`
+    (signed-off)
   - hands off to: `graphic-designer`, `copywriter`, `marketing-analyst` (one
     Hand-off row for each)
   - feeds: none
-  - released: no, this kind of document is never released
+  - released: yes, a person releases this kind of document
 - `campaign-build`: Campaign build sheet ready to upload
   - stage execution; cadence per-campaign
   - reviewed by: `marketing-analyst`
@@ -1192,20 +1196,21 @@ a person makes the release.
 - `pause-own-campaign`: Pause own campaign when a stop rule trips (protective)
   - level 0: alone; level 1: alone; level 2: alone
 - `optimise-bids-and-budgets`: Auto-optimise bids and budgets in limits (paid)
-  - level 0: person; level 1: person; level 2: standing
+  - level 0: person; level 1: standing; level 2: standing
   - standing release: `budget-and-bid-limits`
 - `run-ab-tests-in-test-reserve`: Run A/B tests inside the test reserve (paid)
-  - level 0: person; level 1: person; level 2: standing
+  - level 0: person; level 1: standing; level 2: standing
   - standing release: `budget-and-bid-limits`
 - `launch-or-unpause-campaign`: Launch or unpause a campaign (paid)
-  - level 0: person; level 1: person; level 2: person
+  - level 0: person; level 1: person; level 2: standing
+  - standing release: `released-paid-plan`
 - `auto-create-ads-or-targeting`: Auto-created ads and auto-set targeting (paid)
   - level 0: person; level 1: person; level 2: person
 - `change-above-ppc-limits`: Any change above the signed limits (paid)
   - level 0: person; level 1: person; level 2: person
 - `send-roi-report-to-client`: Send the ROI report to the client
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 
 Open to every role, alone at every level: `read-analyse-and-draft`,
 `hand-off-and-log`, `sign-off-or-return`.
@@ -1213,9 +1218,12 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 ### Standing releases you may work inside
 
 - `budget-and-bid-limits`: Budget and bid limits
-  - based on `budget-allocation`; from level 2
+  - based on `budget-allocation`; from level 1
   - it must state: budget limits, bid limits, test reserve, platforms, owner,
     end date
+- `released-paid-plan`: Released paid plan
+  - based on `paid-media-plan`; from level 2
+  - it must state: platforms, campaigns, limits, owner, end date
 
 ### Never, for your role
 

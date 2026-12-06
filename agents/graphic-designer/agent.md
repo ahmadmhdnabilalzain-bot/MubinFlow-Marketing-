@@ -19,6 +19,7 @@ skills:
   - "../../skills/measurement"
   - "../../skills/platform-specs"
   - "../../skills/uae-market"
+  - "../../skills/video-editing"
   - "../../skills/video-production"
 tools:
   - type: agent_toolset_20260401
@@ -558,6 +559,7 @@ tools:
             send-onboarding-message-outside-flow, send-contract-for-e-signature,
             share-folder-with-client, write-copy-inside-released-calendar,
             write-copy-inside-approved-flow,
+            write-copy-inside-released-paid-plan,
             create-creative-inside-released-calendar, send-creative-to-client,
             send-decline-to-client, publish-copy-or-creative,
             run-creative-in-paid, send-creative-to-people,
@@ -599,7 +601,8 @@ tools:
             publish-post-outside-calendar, send-reply-in-listed-classes,
             send-reply-outside-listed-classes, send-boost-brief,
             send-creator-brief, send-social-report-to-client,
-            restart-social-after-stop, build-and-test-on-staging,
+            restart-social-after-stop, moderate-comment-in-listed-classes,
+            take-down-own-post, build-and-test-on-staging,
             stop-own-broken-page-or-form, apply-low-risk-site-fixes,
             publish-page-or-site-change, change-tracking-tags-and-pixels,
             change-consent-forms-redirects-schema, make-tier-2-site-change,

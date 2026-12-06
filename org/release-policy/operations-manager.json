@@ -11,6 +11,8 @@
       "level1": "alone",
       "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": [
         "skills/operations-manager/SKILL.md",
         "skills/project-manager/SKILL.md"
@@ -25,6 +27,8 @@
       "level1": "alone",
       "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": ["skills/operations-manager/SKILL.md"]
     },
     {
@@ -36,6 +40,8 @@
       "level1": "alone",
       "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": ["skills/operations-manager/SKILL.md"]
     },
     {
@@ -47,6 +53,8 @@
       "level1": "person",
       "level2": "standing",
       "standing": "ops-queue-rules",
+      "person": "operator",
+      "inProduct": true,
       "from": ["skills/operations-manager/SKILL.md"]
     },
     {
@@ -58,6 +66,8 @@
       "level1": "alone",
       "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": [
         "skills/operations-manager/SKILL.md",
         "skills/managing-director/SKILL.md"
@@ -72,6 +82,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "operator",
+      "inProduct": true,
       "from": ["skills/operations-manager/SKILL.md"]
     },
     {
@@ -83,6 +95,8 @@
       "level1": "person",
       "level2": "standing",
       "standing": "freelancer-roster",
+      "person": "operator",
+      "inProduct": false,
       "from": ["skills/operations-manager/SKILL.md"]
     },
     {
@@ -94,6 +108,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "operator",
+      "inProduct": false,
       "from": ["skills/operations-manager/SKILL.md"]
     },
     {
@@ -105,6 +121,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "operator",
+      "inProduct": true,
       "from": ["skills/operations-manager/SKILL.md"]
     },
     {
@@ -116,6 +134,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "operator",
+      "inProduct": true,
       "from": ["skills/operations-manager/SKILL.md"]
     },
     {
@@ -127,6 +147,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "operator",
+      "inProduct": false,
       "from": [
         "skills/operations-manager/SKILL.md",
         "skills/managing-director/SKILL.md"
@@ -141,6 +163,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "operator",
+      "inProduct": true,
       "from": ["skills/operations-manager/SKILL.md"]
     }
   ]

@@ -4,9 +4,13 @@ import path from 'node:path';
 import { KEBAB } from './util.mjs';
 
 export const KINDS = ['public', 'paid', 'sent-to-people', 'live-change',
-  'sent-to-client', 'internal', 'protective'];
-export const OUTWARD = KINDS.filter((k) => k !== 'internal'
-  && k !== 'protective');
+  'sent-to-client', 'shown-to-client', 'internal', 'protective'];
+// Kinds that reach the public, spend, or send to people: never alone.
+export const OUTWARD = KINDS.filter((k) => !['internal', 'protective',
+  'shown-to-client'].includes(k));
+export const PERSONS = ['client', 'operator'];
+// A never item may also be done by no-one: the product never does it.
+export const NEVER_PERSONS = [...PERSONS, 'no-one'];
 const LEVELS = {
   level0: ['alone', 'person'],
   level1: ['alone', 'standing', 'person'],
@@ -56,9 +60,48 @@ function levelProblems(c, standing) {
   return out;
 }
 
+function personProblems(c) {
+  const at = `class ${c.id}`;
+  const cells = [c.level0, c.level1, c.level2];
+  const alone = cells.every((v) => v === 'alone');
+  const out = [];
+  if (typeof c.inProduct !== 'boolean') {
+    out.push(`${at}: inProduct is missing or not true or false`);
+  }
+  if (c.person !== null && !PERSONS.includes(c.person)) {
+    out.push(`${at}: person "${c.person}" is not client, operator or null`);
+  } else if (alone && c.person !== null) {
+    out.push(`${at}: all cells are alone but person is "${c.person}"`);
+  } else if (!alone && c.person === null) {
+    out.push(`${at}: a cell asks a person but person is null`);
+  }
+  if (c.kind === 'shown-to-client') {
+    if (!alone) out.push(`${at}: shown-to-client is not alone at every level`);
+    if (c.standing !== null) {
+      out.push(`${at}: shown-to-client names a standing release`);
+    }
+  }
+  return out;
+}
+
+function standingNameProblems(c, standing) {
+  const s = standing.get(c.standing);
+  const at = `class ${c.id}`;
+  if (!s) return [];
+  const out = [];
+  if (!['level0', 'level1', 'level2'].some((k) => c[k] === 'standing')) {
+    out.push(`${at}: names a standing release but no cell is standing`);
+  }
+  if (c.inProduct === true && s.inProduct !== true) {
+    out.push(`${at}: in product but standing release "${s.id}" is not`);
+  }
+  return out;
+}
+
 function classProblems(c, agents, standing, root) {
   const at = `class ${c.id}`;
-  const out = levelProblems(c, standing);
+  const out = [...levelProblems(c, standing), ...personProblems(c),
+    ...standingNameProblems(c, standing)];
   if (c.owner !== 'all' && !agents.has(c.owner)) {
     out.push(`${at}: owner "${c.owner}" is not an agent`);
   }
@@ -83,6 +126,9 @@ function standingProblems(s, agents, arts) {
   if (![1, 2].includes(s.fromLevel)) {
     out.push(`${at}: fromLevel ${s.fromLevel} is not 1 or 2`);
   }
+  if (typeof s.inProduct !== 'boolean') {
+    out.push(`${at}: inProduct is missing or not true or false`);
+  }
   if (list(s.mustState).length === 0) {
     out.push(`${at}: mustState is empty`);
   }
@@ -92,6 +138,22 @@ function standingProblems(s, agents, arts) {
     }
   }
   return out;
+}
+
+function neverProblems(n, root) {
+  const out = fromProblems(`never ${n.id}`, n.from, root);
+  if (!NEVER_PERSONS.includes(n.person)) {
+    out.push(`never ${n.id}: person "${n.person}" is not client, operator `
+      + 'or no-one');
+  }
+  return out;
+}
+
+// A standing release that is in the product must be used by a class.
+function unusedProblems(sr, classes) {
+  const used = new Set(classes.map((c) => c.standing));
+  return sr.filter((s) => s.inProduct === true && !used.has(s.id))
+    .map((s) => `standing release ${s.id}: in product but no class names it`);
 }
 
 export function checkRelease(rp, agents, arts, root) {
@@ -111,8 +173,7 @@ export function checkRelease(rp, agents, arts, root) {
     out.push(...classProblems(c, agents, standing, root));
   }
   for (const s of sr) out.push(...standingProblems(s, agents, arts));
-  for (const n of never) {
-    out.push(...fromProblems(`never ${n.id}`, n.from, root));
-  }
+  for (const n of never) out.push(...neverProblems(n, root));
+  out.push(...unusedProblems(sr, classes));
   return out;
 }

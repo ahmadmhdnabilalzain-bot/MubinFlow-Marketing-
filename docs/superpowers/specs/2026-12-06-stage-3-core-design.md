@@ -161,6 +161,7 @@ Ports, each with an in-memory or "off" form used by the proofs:
 | Runner | Run one agent on one task with the seven tools; report cost |
 | Connector | One per platform (section 6) |
 | Media | Analyse; render; generate; each job reports its cost |
+| Viewer | Watch and listen to a file; answer a fixed list, with confidence |
 | Rates | The day's dollar to dirham rate, with its source |
 
 Roles: client owner (approves plans, sets the switch, releases),
@@ -188,6 +189,14 @@ Services:
   for words from outside (a comment, a message, a file), a separate
   classification with a fixed list of answers. No answer, or an
   unsure one, is a flag.
+- **Arabic check.** No one at the operator reads Arabic
+  (`LEDGER.md` 4r). Lettering is set only by the renderer; the brand
+  sheet the client confirmed at set-up fixes names and how they are
+  said; a checker that did not write the words reads them against a
+  fixed list; speech is transcribed without being told the expected
+  words and compared with the script. A failed or unsure check holds
+  the piece. A client setting, on by default, shows Arabic pieces to
+  the client before they go out even when review is off.
 - **Release queue.** What waits for a person, for whom (client or
   operator), with what was prepared; batches; a release is stored
   against the exact action.

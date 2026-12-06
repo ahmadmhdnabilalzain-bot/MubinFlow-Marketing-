@@ -15,7 +15,8 @@
       "needs": [{ "artifact": "measurement-plan", "status": "signed-off" }],
       "cadence": "weekly",
       "clientApproval": "none",
-      "release": true
+      "release": true,
+      "releasedBy": "show"
     },
     "social-report": {
       "needs": [
@@ -38,6 +39,7 @@
       "cadence": "monthly",
       "clientApproval": "none",
       "release": true,
+      "releasedBy": "show",
       "feeds": ["optimisation-plan"]
     },
     "lifecycle-report": {
@@ -58,7 +60,8 @@
       ],
       "cadence": "monthly",
       "clientApproval": "none",
-      "release": true
+      "release": true,
+      "releasedBy": "show"
     },
     "client-update": {
       "needs": [
@@ -68,6 +71,7 @@
       "cadence": "weekly",
       "clientApproval": "none",
       "release": true,
+      "releasedBy": "show",
       "feeds": ["client-update"]
     },
     "account-plan": {

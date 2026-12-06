@@ -774,3 +774,161 @@ client's own setting, separate from the review switch:
   the data, the reply rules become a standing release available
   from level 1, created at plan approval only when the setting is
   "agents".
+
+### 4q. Competitor study (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-18.md`.
+
+- **There is one, at the start.** The marketing strategist studies
+  competitors when a client is taken on
+  (`skills/marketing-strategist/playbooks/competitor-analysis.md`):
+  the set of rivals, their offers and prices, their positioning,
+  share of search, the adverts they are running, their reviews and
+  their presence in search. It goes into the research dossier, which
+  every later document is built from. The onboarding agent collects
+  the rivals the client names.
+- **What was missing is the watch.** The dossier is made once. An
+  agency keeps looking: what rivals posted and advertised this
+  month, what changed in their offers and prices, who is new. The
+  lead adds it: a short monthly document, the competitor watch, made
+  by the marketing strategist and read by the social media manager,
+  the creative director, the PPC specialist and the performance
+  lead before the month's calendar and paid plan are written.
+- It uses what is public: the platforms' own advert libraries and
+  transparency pages, rivals' public pages and price lists, reviews
+  and search results. It contacts no one and copies nothing.
+
+### 4r. No one will review the Arabic (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-19.md`. The operator has
+no Arabic reviewer, so the product may not depend on one. The lead's
+way of managing it, in three layers:
+
+1. **Leave as little as possible to chance.** Arabic lettering is
+   never drawn by a model: it is set by the renderer with a proper
+   shaping engine and a known font, which does not misjoin letters.
+   Numbers, dates and prices are written out by rule. At set-up the
+   client confirms, once, how the brand and its products are written
+   and said in Arabic; that sheet is used ever after.
+2. **A second, independent check by machine.** Arabic words are read
+   by a checker that did not write them, against a fixed list
+   (grammar and agreement, register, numerals, mixed-direction
+   lines, a translation back into English compared with the brief).
+   Arabic speech is transcribed by a transcriber that was not told
+   the expected words and compared with the script. A failed or
+   unsure check holds the piece.
+3. **The client is the reader.** A UAE business can read its own
+   Arabic. With review on, the client sees every piece anyway. With
+   review off, a setting, on by default, still shows the client the
+   Arabic pieces before they go out; the client may switch it off
+   and then accepts machine checks alone.
+
+What this does not do is make a guarantee: the terms a client accepts
+should say that Arabic content is checked by machine and that the
+client may review it.
+
+### 4s. What the media agents must master (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-20.md`: knowledge,
+judgement and workflow of a senior editor and creator. Where each
+part lives, and what is added:
+
+- **Editing theory, audio, colour, standards**: the `video-editing`
+  pack. Added: colour theory; sound design; a file that diagnoses
+  technical faults (compression, colour shift, noise, sync) from
+  symptom to cause to fix; where each control lives in Premiere,
+  Resolve, CapCut and Final Cut.
+- **Cinematography** (framing, composition, light, camera movement),
+  **storyboards and shot lists**, **hooks, narrative and retention**
+  as decision frameworks, **trends and formats**: the
+  `video-production` pack. Added: cinematography in depth, a
+  storyboard format, the three frameworks, and how trends are
+  watched each month.
+- **Platform optimisation and export settings**: the `platform-specs`
+  pack and its delivery ceilings; export presets are those figures
+  as ready sets.
+- **Branding and creative direction**: the creative director's pack.
+- **Generation**: the `media-generation` pack.
+- **Judgement that can be shown**: a scoring sheet, one to ten with
+  written anchors, for hook, story, pacing, clarity, picture, colour,
+  sound, titles, brand fit, platform fit and technical quality; a
+  feedback note in a professional's form, with timecodes and
+  reasons; and for each pack ten worked decisions, each with the
+  situation, the options, the senior choice and why.
+- **The stance**: every agent's instructions open by saying it works
+  at the level of a senior practitioner of its craft, holds work to
+  professional standards and justifies its decisions. The lead's
+  note: the stance alone changes little; the knowledge, the worked
+  decisions and the scoring sheets are what make the difference, so
+  all four are built.
+- The knowledge base an agent retrieves from is the packs themselves:
+  each has a router, and an agent opens only the file a task needs.
+
+### 4t. Applied, and better than the best (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-21.md`. Knowledge in a
+pack is not the test. The test is the work: content that stands
+beside what the six agencies the owner named publish, and is better.
+
+- **A bar that can be checked.** A scout reads what those agencies
+  show in public (services, case studies, the work itself) and
+  reports facts, without judging them. From it the lead writes
+  `docs/standards/quality-bar.md`: for each kind of content, what
+  "better" means in terms a reviewer can score.
+- **Made, not described.** A finished sample is produced from the
+  packs alone, start to end: brief, script, storyboard, title sheet,
+  edit list, a rendered video, its measurements, its check report
+  and its score. The lead looks at the frames and the numbers before
+  the owner sees it, and each fault found goes back into the pack
+  that should have prevented it.
+- **Every pack is run, not only read.** A fresh agent holding only a
+  pack does its scenarios, and an independent grader scores the
+  answers against the pack's rubric and the quality bar. A pack that
+  cannot produce senior work is rewritten.
+- **Generated pictures, video and voice need the real services.**
+  Samples of those wait for the operator's ElevenLabs and Higgsfield
+  access and a small spending limit set by the owner.
+- No claim is made about quality until there is work to show.
+
+### 4u. A way to watch and to listen (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-22.md`. The agents judge
+from measurements and still frames; what needs eyes on moving
+picture or ears was marked for a person. The owner's ruling: find a
+tool that watches and listens, and use another maker's model for
+that one task where it is the one that can.
+
+- **A viewer.** The product gains a port, the viewer: a model that
+  takes the finished file itself, picture and sound, and answers a
+  fixed list of questions about it: motion, artefacts, whether lips
+  and sound agree, whether the product stays true while it moves,
+  how names and prices are said, the tone of a voice, the mood and
+  tempo of music, whether words on screen can be read. Each answer
+  comes with how sure it is.
+- **It is a check, not the author.** The agent that made the piece
+  never says it watched it. The viewer's report is an input like the
+  measurements; an unsure answer, or a viewer that is not connected,
+  still holds the piece for a person, who in this product is the
+  client.
+- **Which model** is a fact to verify, not to assume: a scout reads
+  the makers' own pages for which models accept video and sound
+  today, including the model the owner named, what they cost, their
+  limits, and what they do with what they are sent. The adapter is
+  built for the one that fits, behind the port, so it can be
+  changed.
+- This also strengthens the Arabic check (4r): Arabic speech can be
+  listened to, not only transcribed.
+- It narrows the open question on generated video and voice when
+  review is off: a piece the viewer passes with confidence can go
+  out; the rest is shown to the client.
+- The owner named a second candidate
+  (`docs/direction/2026-12-06-owner-direction-23.md`). Both named
+  models go to the scout on the same terms: whether the model exists
+  under that name, what it accepts, what it costs, whether a UAE
+  company can use it, and where a client's files would be processed
+  and kept. The choice is made on those facts.

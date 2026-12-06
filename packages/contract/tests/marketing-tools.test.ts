@@ -204,7 +204,8 @@ describe("release_request", () => {
       base(paid, { amount: "250.00" }))).toEqual([]);
   });
   it("needs no amount for another kind", () => {
-    for (const k of ["public", "internal", "protective", "sent-to-client"]) {
+    for (const k of ["public", "internal", "protective", "sent-to-client",
+      "shown-to-client"]) {
       expect(issues(MarketingReleaseRequestInput, base(pickClass(k))))
         .toEqual([]);
     }

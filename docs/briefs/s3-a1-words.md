@@ -151,6 +151,42 @@ group's patterns; "deliberately not here" corrected. Keep it under
 
 `npm run gen`; commit every generated file.
 
+## Rulings made after this brief was first written (include them)
+
+Read `LEDGER.md` sections 4p to 4u and `org/product.json` as it is
+now (fourteen screens, a `replies` setting, persons on every screen).
+
+- **Three new classes have no sentence in a pack yet**: the
+  copywriter's `write-copy-inside-released-paid-plan`, the social
+  media manager's `moderate-comment-in-listed-classes` and
+  `take-down-own-post`. Add one sentence for each in the "Acting
+  alone" part of the pack its `from` names, saying what the data
+  says.
+- **Never items** now have three persons: `client`, `operator`,
+  `no-one` (the product never does it, whoever asks). Say so in the
+  standard and in protocol section 8.
+- **Replies** are the client's setting, separate from the review
+  switch (`LEDGER.md` 4p): say it in the standard's levels part and
+  in protocol section 6.
+- **Released by being shown**: a report or update whose lifecycle
+  row says `releasedBy: "show"` becomes released when it is shown to
+  the client; no person's gesture. Say it once in the standard.
+- **The stance** (`LEDGER.md` 4s): protocol section 1 opens by
+  saying the agent works at the level of a senior practitioner of
+  its craft with long experience at leading agencies, holds every
+  piece of work to professional standards, and gives the reason for
+  each decision. The generated "Your role" section names the craft.
+- **Protocol section 14, Making media**, also says: a viewer may be
+  connected that watches and listens to a finished file and answers
+  a fixed list with how sure it is; its report is an input, never a
+  licence to say you watched; an unsure answer holds the piece. No
+  one at the operator reads Arabic: Arabic lettering is set only by
+  the renderer, the brand sheet fixes names and how they are said,
+  and an Arabic piece is checked by a check that did not write it.
+- **Scoring** (`LEDGER.md` 4s, 4t): work that has a scoring sheet in
+  its pack is scored before it goes to sign-off, and a line with no
+  input is "not scored", never guessed.
+
 ## Limits
 
 Touch only: `docs/standards/hand-offs.md`,

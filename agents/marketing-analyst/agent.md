@@ -556,6 +556,7 @@ tools:
             send-onboarding-message-outside-flow, send-contract-for-e-signature,
             share-folder-with-client, write-copy-inside-released-calendar,
             write-copy-inside-approved-flow,
+            write-copy-inside-released-paid-plan,
             create-creative-inside-released-calendar, send-creative-to-client,
             send-decline-to-client, publish-copy-or-creative,
             run-creative-in-paid, send-creative-to-people,
@@ -597,7 +598,8 @@ tools:
             publish-post-outside-calendar, send-reply-in-listed-classes,
             send-reply-outside-listed-classes, send-boost-brief,
             send-creator-brief, send-social-report-to-client,
-            restart-social-after-stop, build-and-test-on-staging,
+            restart-social-after-stop, moderate-comment-in-listed-classes,
+            take-down-own-post, build-and-test-on-staging,
             stop-own-broken-page-or-form, apply-low-risk-site-fixes,
             publish-page-or-site-change, change-tracking-tags-and-pixels,
             change-consent-forms-redirects-schema, make-tier-2-site-change,
@@ -1206,23 +1208,20 @@ the named standing release; `person` means you prepare it, stop and
 a person makes the release.
 
 - `send-routine-weekly-report`: Routine weekly report to named contacts
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: standing
-  - standing release: `routine-client-updates`
-- `send-monthly-client-report`: Send the monthly client report (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
+- `send-monthly-client-report`: Send the monthly client report (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `share-live-dashboard-with-client`: Give the client a live dashboard link
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 
 Open to every role, alone at every level: `read-analyse-and-draft`,
 `hand-off-and-log`, `sign-off-or-return`.
 
 ### Standing releases you may work inside
 
-- `routine-client-updates`: Routine client updates
-  - based on `client-update`; from level 2
-  - it must state: documents, recipients, frequency, limits, owner, end date
+None.
 
 ### Never, for your role
 
@@ -1230,7 +1229,7 @@ You prepare these and stop; a person decides, at every level.
 
 - `pause-another-roles-channel`: Pause another role's channel
 - `claim-a-plan-is-compliant`: Say a plan is compliant
-- `send-report-or-export-without-release`: Send a report or export to a client
-  without a release
+- `send-report-or-export-without-release`: Report or export to anyone but the
+  client's users, unreleased
 
 Before any work, open `skills/marketing-analyst/SKILL.md`.

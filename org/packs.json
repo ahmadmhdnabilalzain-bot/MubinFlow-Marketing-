@@ -248,6 +248,12 @@
       "minSources": 30,
       "minQuestions": 24
     },
+    "video-editing": {
+      "kind": "shared",
+      "minTopicFiles": 12,
+      "minSources": 30,
+      "minQuestions": 24
+    },
     "industry-playbooks": {
       "kind": "shared",
       "minTopicFiles": 11,

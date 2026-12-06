@@ -11,17 +11,21 @@
       "level1": "alone",
       "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": ["skills/client-onboarding/SKILL.md"]
     },
     {
       "id": "send-onboarding-message-in-signed-flow",
       "what": "Send welcome and reminder messages of a signed flow",
       "owner": "client-onboarding",
-      "kind": "sent-to-client",
-      "level0": "person",
-      "level1": "standing",
-      "level2": "standing",
-      "standing": "onboarding-message-flow",
+      "kind": "shown-to-client",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": ["skills/client-onboarding/SKILL.md"]
     },
     {
@@ -33,6 +37,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/client-onboarding/SKILL.md"]
     },
     {
@@ -44,6 +50,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "operator",
+      "inProduct": false,
       "from": ["skills/client-onboarding/SKILL.md"]
     },
     {
@@ -55,6 +63,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": false,
       "from": ["skills/client-onboarding/SKILL.md"]
     }
   ]

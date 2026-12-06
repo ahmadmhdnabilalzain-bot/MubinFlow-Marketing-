@@ -88,6 +88,9 @@ column may run at the same time.
   services, conditions, screens; generated table. After: nothing.
 - **A1**: Words: hand-offs standard version 8, protocol, link document;
   the eighth tool, `platform_read`; regenerate agents. After: A0.
+- **A2**: The competitor watch: a monthly document by the marketing
+  strategist (`LEDGER.md` 4q): playbook, template, example, catalogue
+  and lifecycle rows, schema, fixture. After: A0.
 - **C1**: Contract: product records, content kinds, platforms, capability,
   consent, cost table and mix. After: A0.
 - **E4**: Engine: scope and period in gates and next steps; level from switch,
@@ -113,6 +116,10 @@ A0, A1, E4 and E5 are read by an independent reviewer before merge.
   Finance port. After: M1, E6.
 - **M6**: Sync: token refresh, results, spend compare, retention, quotas.
   After: M1, E5.
+- **M8**: Arabic check (`LEDGER.md` 4r): the brand sheet confirmed at
+  set-up; an independent check of Arabic words; un-primed transcription
+  of Arabic speech compared with the script; the client's Arabic
+  setting. After: M1.
 - **M7**: Intake: files to text, licence to regulated flag, brief draft task.
   After: M1.
 
@@ -149,6 +156,10 @@ fixed the interfaces.
 - **V2**: Media: template renderer for pictures and video.
 - **V3**: Media: ElevenLabs (voice, sound, timed transcript).
 - **V4**: Media: Higgsfield (pictures, video; estimate before, usage after).
+- **V5**: Viewer: a model that watches and listens (`LEDGER.md` 4u), once
+  a scout has verified which model fits.
+- **V0**: One finished piece made from the packs alone (`LEDGER.md` 4t);
+  it runs first, and its gaps list goes back into the packs.
 - **R1**: Runner: hosted agents.
 - **R2**: Runner: self-hosted loop.
 

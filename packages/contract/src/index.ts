@@ -71,6 +71,7 @@ export * from "./marketing-fields-b7b";
 export * from "./marketing-lifecycle";
 export * from "./marketing-org";
 export * from "./marketing-policy";
+export * from "./marketing-product";
 export * from "./marketing-registry";
 export * from "./marketing-stage-convert";
 export * from "./marketing-stage-onboarding";
