@@ -29,12 +29,13 @@ client reports.
 Revenue: AED 262,000: fees AED 214,000, project AED 48,000,
 pass-through AED 0 (clients pay platforms direct).
 Delivery margin: 43% in the month, 47% year to date. Net margin: 9% in
-the month, 12% year to date. Delivery margin fell six points: Daleel's
-summer package ran 40 hours over plan and Rimal's video work took two
-extra revision rounds.
+the month, 12% year to date.
+Reason for the margin change: Daleel's summer package ran 40 hours over
+plan and Rimal's video work took two extra revision rounds.
 Cash: invoiced AED 270,000; collected AED 241,000; overdue over 30 days
-AED 63,000; over 60 days AED 0 (AED 30,000 from Sahaab Skin Clinic is
-52 days old); days sales outstanding 41; cash 2.4 months of fixed cost.
+AED 63,000; over 60 days AED 0; days sales outstanding 41; cash 2.4
+months of fixed cost.
+Largest overdue invoice: Sahaab Skin Clinic, AED 30,000, 52 days.
 Forecast, AED:
 | Month | Committed | Likely | Possible |
 |---|---|---|---|
@@ -56,9 +57,9 @@ Largest share 27%; above the 25% cap: Daleel Home Care.
 Renewals due in 90 days: none. Notices received: none.
 
 ## Delivery
-On-time delivery 91%; first-time approval 68% (four of the rejected
-items were Arabic copy); client-reported errors 0; escalations opened 1,
-closed 1 (Sahaab claims review).
+On-time delivery 91%; first-time approval 68%; client-reported errors 0;
+escalations opened 1, closed 1.
+Cause of approval misses: Arabic copy, four of the rejected items.
 | Client | Measure | Result | Target |
 |---|---|---|---|
 | Daleel Home Care | booked jobs | 455 | 450 |
@@ -69,7 +70,7 @@ closed 1 (Sahaab claims review).
 ## People and capacity
 Utilisation: paid media and copy 88%; design 71%; AI agents: copy agent
 64%. Hours over plan: Daleel 40. Unplanned work 9%. Freelancers AED
-14,000, covering design. Vacancies: none; paid media depends on one
+14,000. Vacancies: none; paid media depends on one
 person.
 
 ## Pipeline
@@ -77,13 +78,13 @@ person.
 |---|---|---|---|
 | Proposal sent | 2 | AED 23,500 | 35% |
 | Verbal yes | 1 | AED 9,000 | 70% |
-Coverage 104% of next quarter's target. Losses: one price-only tender,
-declined at the gate. Pitch hours 22, 6% of delivery hours.
+Coverage: 1.04 times next quarter's target. Losses: one price-only tender,
+declined at the gate. Pitch hours: 22, 6% of delivery hours.
 
 ## Incidents
-2026-10-21, Rimal Roastery: one Meta ad rejection on a gifting creative;
-fixed within a day; owner `social-media-manager`. No data incidents or
-legal notices.
+| Date | Account | Effect | Owner |
+|---|---|---|---|
+| 2026-10-21 | Rimal Roastery | Meta ad rejected; fixed in a day | `social-media-manager` |
 
 ## Open items
 | Item | Owner | Due |
