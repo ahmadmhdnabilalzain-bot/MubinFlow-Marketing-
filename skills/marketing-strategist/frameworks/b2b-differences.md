@@ -17,7 +17,7 @@ decides with others over weeks: high-ticket, property, fit-out.
 - **Few buyers are in market at once.** The 95:5 idea says only a small
   share of B2B buyers (about 5%) are buying now [S33]. It is a mental
   model, not a measured constant: the sources offer it without a
-  stated method [S33]. Use it to justify reaching future buyers; do
+  stated method [S34]. Use it to justify reaching future buyers; do
   not quote 5% as a fact for a client's market.
 - **Long cycles.** Measure by stage, not by close. Tharwa's cycle is 30
   to 60 days to a proposal; a lead sourced today is revenue in two to

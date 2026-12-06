@@ -298,3 +298,43 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: nudge meta-analysis: d 0.45, over 200 studies, domain variation
+## S5
+- title: Ads transparency
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/13733850
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Ads Transparency Center scope and filters
+## S6
+- title: Creative Center: Top Ads
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: TikTok top ads inspiration filters
+## S10
+- title: How to set LinkedIn ad budgets
+- publisher: LinkedIn Marketing Solutions
+- url: https://business.linkedin.com/advertise/ads/best-practices/maximize-your-budget
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: LinkedIn minimum daily budget
+## S15
+- title: Data protection laws
+- publisher: u.ae, UAE Government portal
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: 2025-12-04
+- retrieved: 2026-12-06
+- tier: P
+- supports: PDPL summary, Data Office role
+## S34
+- title: The 95-5 rule
+- publisher: LinkedIn B2B Institute
+- url: https://business.linkedin.com/advertise/resources/b2b-institute/b2b-research/trends/95-5-rule
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: 95:5 as a mental model, no method stated

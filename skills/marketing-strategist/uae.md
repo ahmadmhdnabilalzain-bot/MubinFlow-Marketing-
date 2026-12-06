@@ -102,7 +102,7 @@ full overlay. Key facts for 2027:
   work [unverified].
 - The Personal Data Protection law requires consent that is specific,
   clear and unambiguous, and allows people to object to direct
-  marketing [S14]. Check consent before emailing a CRM or
+  marketing [S14][S15]. Check consent before emailing a CRM or
   messaging on WhatsApp.
 - Consumer protection restricts misleading prices and use of
   consumer data for marketing [S17].

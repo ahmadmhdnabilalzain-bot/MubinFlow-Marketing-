@@ -37,10 +37,11 @@ the vendor's current documentation before building on them.
   not advertise.
 - **Google Ads Transparency Center**: advertisers and their ads on
   Google surfaces, filterable by date and location; use alongside
-  the Meta library [unverified].
-- **TikTok Creative Center, Top Ads**: TikTok's own gallery of ads with
-  filters for region and format. Use for ideas, not for effectiveness
-  proof; its selection criteria were not verified [unverified].
+  the Meta library [S5].
+- **TikTok Creative Center, Top Ads**: TikTok's own gallery of high-performing
+  auction ads with filters for region, objective, language and format
+  [S6]. Use for ideas, not proof; its selection criteria were not
+  visible [unverified].
 - **Website and traffic estimators** (vendor tools): traffic and
   keyword estimates for rivals. X-tier; treat as direction only.
 
@@ -62,7 +63,7 @@ the vendor's current documentation before building on them.
   type (for example 15 in 30 days for Search target ROAS; 50 in 35 days
   for Demand Gen campaigns) [S8].
 - LinkedIn: audiences of at least 300 members; recommended sizes are
-  much larger [S9].
+  much larger [S9]; the minimum daily budget is USD 10 [S10].
 
 ## Measurement beyond platform reports
 
