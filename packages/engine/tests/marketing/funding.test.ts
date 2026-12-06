@@ -3,13 +3,15 @@ import fc from "fast-check";
 import { marketingFundingNeed } from "../../src/marketing/funding";
 import type { MarketingFundingInput } from "../../src/marketing/funding";
 
-const line = (provider: string, piece: string, step: string,
-  estimate: number) => ({ provider, piece, step, estimate });
+type Step = { id: string; kind: "generate"; provider: string;
+  estimate: number };
+const st = (provider: string, id: string, estimate: number): Step =>
+  ({ id, kind: "generate", provider, estimate });
 const base = (over: Partial<MarketingFundingInput> = {}):
   MarketingFundingInput => ({
-  lines: [line("voice", "p1", "a", 300), line("video", "p1", "b", 1000),
-    line("video", "p2", "c", 500)],
-  pieces: [{ id: "p1", estimate: 1300 }, { id: "p2", estimate: 500 }],
+  pieces: [{ id: "p1", estimate: 1300,
+    steps: [st("voice", "a", 300), st("video", "b", 1000)] },
+  { id: "p2", estimate: 500, steps: [st("video", "c", 500)] }],
   balances: [], settings: { attemptsPerStep: 2, pieceCeilingFactor: 2 },
   ...over });
 const run = (o?: Partial<MarketingFundingInput>) => {
@@ -39,7 +41,7 @@ describe("marketingFundingNeed", () => {
   it("is bound by the piece's ceiling when attempts are many", () => {
     // 4 attempts: steps bound 4x1300=5200; ceiling 2x1300=2600 is less.
     const r = run({ settings: { attemptsPerStep: 4, pieceCeilingFactor: 2 },
-      pieces: [{ id: "p1", estimate: 1300 }, { id: "p2", estimate: 500 }] });
+      });
     const video = r.find((p) => p.provider === "video")!;
     const voice = r.find((p) => p.provider === "voice")!;
     // p1: 2600 shared 1000:300 -> video ceil(2000), voice ceil(600);
@@ -52,8 +54,8 @@ describe("marketingFundingNeed", () => {
     expect(r.find((p) => p.provider === "voice")!.mustHold).toBe(600);
   });
   it("rounds the shares up to a millionth", () => {
-    const r = run({ lines: [line("a", "p1", "x", 1), line("b", "p1", "y", 1),
-      line("c", "p1", "z", 1)], pieces: [{ id: "p1", estimate: 1 }],
+    const r = run({ pieces: [{ id: "p1", estimate: 1, steps: [
+      st("a", "x", 1), st("b", "y", 1), st("c", "z", 1)] }],
     settings: { attemptsPerStep: 2, pieceCeilingFactor: 1 } });
     expect(r.map((p) => p.mustHold)).toEqual([1, 1, 1]);
   });
@@ -62,15 +64,16 @@ describe("marketingFundingNeed", () => {
       pieceCeilingFactor: f });
     expect(code({ settings: s(0, 2) })).toBe("bad-attempts");
     expect(code({ settings: s(2, 0) })).toBe("bad-factor");
-    expect(code({ lines: [line("a", "p1", "x", 1.5)] })).toBe("bad-amount");
+    const one = (steps: Step[], estimate = 5) => ({ pieces: [
+      { id: "p1", estimate, steps }] });
+    expect(code(one([st("a", "x", 1.5)]))).toBe("bad-amount");
     expect(code({ balances: [{ provider: "a", balance: -1 }] }))
       .toBe("bad-amount");
-    expect(code({ lines: [line("a", "p9", "x", 1)] })).toBe("unknown-piece");
-    expect(code({ lines: [line("a", "p1", "x", 1), line("b", "p1", "x", 1)] }))
+    expect(code({ pieces: [{ id: "p1", estimate: 5, steps: [st("a", "x", 1)] },
+      { id: "p1", estimate: 5, steps: [st("a", "x", 1)] }] }))
       .toBe("duplicate-step");
-    expect(code({ lines: [line("a", "p1", "x", Number.MAX_SAFE_INTEGER),
-      line("a", "p1", "y", Number.MAX_SAFE_INTEGER)],
-    pieces: [{ id: "p1", estimate: Number.MAX_SAFE_INTEGER }] }))
+    const max = Number.MAX_SAFE_INTEGER;
+    expect(code(one([st("a", "x", max), st("a", "y", max)], max)))
       .toBe("too-large");
     expect(code({})).toBe("ok");
   });
@@ -83,10 +86,10 @@ describe("marketingFundingNeed", () => {
       { minLength: 1, maxLength: 8 }),
       fc.integer({ min: 0, max: 10 ** 6 }),
       (n, f, ls, pieceEst) => {
-        const lines = ls.map((l, i) => ({ ...l, piece: "p1",
-          step: `s${i}` }));
-        const r = marketingFundingNeed({ lines,
-          pieces: [{ id: "p1", estimate: pieceEst }], balances: [],
+        const steps = ls.map((l, i) => st(l.provider, `s${i}`, l.estimate));
+        const lines = steps;
+        const r = marketingFundingNeed({
+          pieces: [{ id: "p1", estimate: pieceEst, steps }], balances: [],
           settings: { attemptsPerStep: n, pieceCeilingFactor: f } });
         if (!r.ok) throw new Error(r.code);
         const total = r.providers.reduce((a, p) => a + p.mustHold, 0);

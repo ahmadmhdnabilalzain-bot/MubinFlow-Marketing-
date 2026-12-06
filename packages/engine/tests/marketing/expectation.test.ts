@@ -31,6 +31,18 @@ describe("marketingExpectation", () => {
     expect(r.perKind.find((k) => k.kind === "image")?.lengthEachSeconds)
       .toBeUndefined();
   });
+  it("takes the length from the cost row unless it is overridden", () => {
+    const own = run({ unitsEach: {} });
+    const v = own.perKind.find((k) => k.kind === "short-video")!;
+    expect(v.lengthEachSeconds).toBe(15);
+    const cut = run({ unitsEach: { "short-video": 5 } });
+    expect(cut.perKind.find((k) => k.kind === "short-video")!
+      .lengthEachSeconds).toBe(5);
+    const tbl = { ...TABLE, rows: TABLE.rows.map((r) => (
+      { ...r, defaultLength: 0 })) };
+    const bad = marketingExpectation(base({ costTable: tbl }));
+    expect(bad.ok ? "ok" : bad.code).toBe("bad-units");
+  });
   it("is the same for the same inputs", () => {
     expect(run()).toEqual(run());
   });

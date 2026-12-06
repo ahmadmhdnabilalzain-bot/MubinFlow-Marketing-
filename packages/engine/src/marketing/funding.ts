@@ -1,11 +1,11 @@
-import type { MarketingUsdMicros } from "@payroll/contract";
+import type { MarketingPiece, MarketingUsdMicros } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 
 /** Why a funding figure could not be worked out. */
 export const MARKETING_FUNDING_CODES = [
-  "bad-attempts", "bad-factor", "bad-amount", "unknown-piece",
-  "duplicate-step", "too-large",
+  "bad-attempts", "bad-factor", "bad-amount", "duplicate-step",
+  "too-large",
 ] as const;
 export type MarketingFundingCode = (typeof MARKETING_FUNDING_CODES)[number];
 type Refused = MarketingRefusal<MarketingFundingCode>;
@@ -18,10 +18,13 @@ export type MarketingFundingLine = {
   estimate: MarketingUsdMicros;
 };
 
+/** A reserved piece: its estimate and its declared steps. */
+export type MarketingFundingPiece = Pick<MarketingPiece,
+  "id" | "estimate" | "steps">;
+
 /** What the engine needs to say what balances must hold. */
 export type MarketingFundingInput = {
-  lines: readonly MarketingFundingLine[];
-  pieces: readonly { id: string; estimate: MarketingUsdMicros }[];
+  pieces: readonly MarketingFundingPiece[];
   balances: readonly { provider: string; balance: MarketingUsdMicros }[];
   settings: { attemptsPerStep: number; pieceCeilingFactor: number };
 };
@@ -35,6 +38,12 @@ export type MarketingFundingNeed = {
   balance: number | null;
   short: number;
 };
+
+/** The lines of funding: one for each declared step of each piece. */
+function linesOf(i: MarketingFundingInput): MarketingFundingLine[] {
+  return i.pieces.flatMap((p) => p.steps.map((s) => ({
+    provider: s.provider, piece: p.id, step: s.id, estimate: s.estimate })));
+}
 
 const whole = (n: unknown, min = 0): n is number =>
   typeof n === "number" && Number.isSafeInteger(n) && n >= min;
@@ -51,17 +60,14 @@ function check(i: MarketingFundingInput): Refused | null {
     return marketingRefuse("bad-factor",
       "The piece ceiling factor must be a whole number of at least one.");
   }
-  const amounts = [...i.lines.map((l) => l.estimate),
+  const lines = linesOf(i);
+  const amounts = [...lines.map((l) => l.estimate),
     ...i.pieces.map((p) => p.estimate), ...i.balances.map((b) => b.balance)];
   if (!amounts.every((a) => whole(a))) {
     return marketingRefuse("bad-amount",
       "Every amount must be a whole number of millionths.");
   }
-  const ids = new Set(i.pieces.map((p) => p.id));
-  if (i.lines.some((l) => !ids.has(l.piece))) {
-    return marketingRefuse("unknown-piece", "A line names an unknown piece.");
-  }
-  const keys = i.lines.map((l) => `${l.piece}/${l.step}`);
+  const keys = lines.map((l) => `${l.piece}/${l.step}`);
   if (new Set(keys).size !== keys.length) {
     return marketingRefuse("duplicate-step",
       "A step of a piece appears on more than one line.");
@@ -72,7 +78,7 @@ function check(i: MarketingFundingInput): Refused | null {
 /** The most a piece may spend, shared by provider, rounded up. */
 function shares(i: MarketingFundingInput, piece: { id: string;
   estimate: number }): Map<string, bigint> | null {
-  const mine = i.lines.filter((l) => l.piece === piece.id);
+  const mine = linesOf(i).filter((l) => l.piece === piece.id);
   const by = new Map<string, bigint>();
   for (const l of mine) {
     by.set(l.provider, (by.get(l.provider) ?? 0n) + BigInt(l.estimate));
@@ -102,7 +108,7 @@ export function marketingFundingNeed(input: MarketingFundingInput):
   if (wrong) return wrong;
   const estimated = new Map<string, bigint>();
   const must = new Map<string, bigint>();
-  for (const l of input.lines) {
+  for (const l of linesOf(input)) {
     estimated.set(l.provider,
       (estimated.get(l.provider) ?? 0n) + BigInt(l.estimate));
   }

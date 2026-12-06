@@ -1,8 +1,16 @@
+import { marketingJobCharged } from "@payroll/contract";
+import type {
+  MarketingJobVia as JobViaSchema,
+  MarketingMediaJobState as JobStateSchema,
+  MarketingRefusal as BeyondSchema,
+} from "@payroll/contract";
+import type { z } from "zod";
 import type {
   MarketingAttemptDecision,
   MarketingCostEntry,
   MarketingOperatorRelease,
   MarketingOperatorSettings,
+  MarketingPieceSettlement,
   MarketingUsdMicros,
 } from "@payroll/contract";
 import { marketingRefuse } from "./common";
@@ -18,31 +26,37 @@ import {
 export const MARKETING_ATTEMPT_CODES = [
   "batch", "undeclared-step", "third-attempt", "past-ceiling",
   "unpaid-calls", "bad-input", "foreign-entry", "bad-price", "too-large",
+  "job-in-flight",
 ] as const;
 export type MarketingAttemptCode = (typeof MARKETING_ATTEMPT_CODES)[number];
 type Refused = MarketingRefusal<MarketingAttemptCode>;
 
-const OUTCOMES = ["charged", "refused", "failed-uncharged"] as const;
+type MarketingJobVia = z.infer<typeof JobViaSchema>;
+type MarketingMediaJobState = z.infer<typeof JobStateSchema>;
+type MarketingBeyondRule = z.infer<typeof BeyondSchema>;
+const STATES: readonly string[] = [
+  "queued", "running", "succeeded", "accepted", "rejected",
+  "failed-charged", "failed", "refused", "cancelled",
+];
+const IN_FLIGHT: readonly string[] = ["queued", "running"];
 
-/** How a call on a step ended: only a charged call is an attempt. */
-export type MarketingAttemptOutcome = (typeof OUTCOMES)[number];
-
-/** One call made on a piece. A charged call states its cost; `via`
- * names the release or decisions the call used. */
+/** One media job of a piece, as the ledger holds it: its step id, its
+ * state, its actual cost when charged, and the `via` it carried. */
 export type MarketingAttemptMade = {
   piece: string;
   step: string;
-  outcome: MarketingAttemptOutcome;
+  state: MarketingMediaJobState;
   cost?: MarketingUsdMicros;
-  via?: readonly string[];
+  via?: MarketingJobVia;
 };
 
 /**
  * What the engine needs to judge one more paid call on a step. The host
- * must guarantee two things: `history` is the COMPLETE ledger of calls
- * for this piece (a call left out is spend the engine cannot see), and
- * `via` is written on every call that used a release or a decision (a
- * missing `via` lets the same authority be used again).
+ * must guarantee two things: `history` is the COMPLETE ledger of jobs
+ * for this piece (a job left out is spend the engine cannot see), and
+ * `via` is written on every job that used a release or a decision (a
+ * missing `via` lets the same authority be used again). A job that is
+ * still queued or running is refused as `job-in-flight`.
  */
 export type MarketingAttemptRequest = {
   piece: string;
@@ -80,10 +94,14 @@ function ledger(r: MarketingAttemptRequest):
       return marketingRefuse("foreign-entry",
         "A history entry belongs to another piece.");
     }
-    if (!OUTCOMES.includes(h.outcome)) {
-      return bad("A history entry has an outcome that is not known.");
+    if (!STATES.includes(h.state)) {
+      return bad("A history entry has a state that is not known.");
     }
-    const charged = h.outcome === "charged";
+    if (IN_FLIGHT.includes(h.state)) {
+      return marketingRefuse("job-in-flight",
+        "A job of the piece is still queued or running.");
+    }
+    const charged = marketingJobCharged(h.state);
     if (charged ? !whole(h.cost, 0) : h.cost !== undefined) {
       return bad("Only a charged entry states a cost, a whole number.");
     }
@@ -99,7 +117,7 @@ const tooLarge = (): Refused => marketingRefuse("too-large",
 function reasons(r: MarketingAttemptRequest, mine: MarketingAttemptMade[],
   cost: number) {
   const { attemptsPerStep: limit, pieceCeilingFactor: f } = r.settings;
-  const paid = mine.filter((a) => a.outcome === "charged").length;
+  const paid = mine.filter((a) => marketingJobCharged(a.state)).length;
   const unpaid = mine.length - paid;
   const out: Reason[] = [];
   if (!r.declaredSteps.some((s) => s.id === r.step)) {
@@ -113,8 +131,9 @@ function reasons(r: MarketingAttemptRequest, mine: MarketingAttemptMade[],
   return { out, paid };
 }
 
-const used = (mine: readonly MarketingAttemptMade[]) =>
-  new Set(mine.flatMap((a) => a.via ?? []));
+const used = (mine: readonly MarketingAttemptMade[]) => new Set(
+  mine.flatMap((a) => [a.via?.release?.release, a.via?.decision])
+    .filter((x): x is string => x !== undefined));
 
 function releaseOk(r: MarketingAttemptRequest, spent: Set<string>) {
   const x = r.release;
@@ -131,17 +150,15 @@ function decisionFor(
     && d.step === r.step && d.refused === reason && !spent.has(d.id))?.id;
 }
 
+/** A release covers every reason; a decision covers one reason only,
+ * because a job carries at most one decision. */
 function authorise(r: MarketingAttemptRequest, found: Reason[],
-  spent: Set<string>): { via: string[] } | Reason {
-  if (releaseOk(r, spent)) return { via: [r.release!.release] };
-  const via: string[] = [];
-  for (const reason of found) {
-    const id = reason === "unpaid-calls"
-      ? undefined : decisionFor(r, reason, spent);
-    if (!id) return reason;
-    via.push(id);
-  }
-  return { via };
+  spent: Set<string>): { via: MarketingJobVia } | Reason {
+  if (releaseOk(r, spent)) return { via: { release: r.release! } };
+  const [first] = found;
+  if (found.length !== 1 || first === "unpaid-calls") return found[0]!;
+  const id = decisionFor(r, first!, spent);
+  return id ? { via: { decision: id } } : first!;
 }
 
 function checkRequest(r: MarketingAttemptRequest): Refused | null {
@@ -161,7 +178,8 @@ function checkRequest(r: MarketingAttemptRequest): Refused | null {
 
 /** Whether one more paid call on a step is allowed, and by what. */
 export function marketingMayAttempt(r: MarketingAttemptRequest):
-  | { ok: true; attemptNumber: number; via: string[] } | Refused {
+  | { ok: true; attemptNumber: number; via?: MarketingJobVia;
+    beyondRules: MarketingBeyondRule[] } | Refused {
   const wrong = checkRequest(r);
   if (wrong) return wrong;
   const led = ledger(r);
@@ -170,13 +188,15 @@ export function marketingMayAttempt(r: MarketingAttemptRequest):
   const mine = r.history.filter((a) => a.step === r.step);
   const { out, paid } = reasons(r, mine, led.cost);
   if (out.length === 0) {
-    return { ok: true, attemptNumber: paid + 1, via: [] };
+    return { ok: true, attemptNumber: paid + 1, beyondRules: [] };
   }
   const got = authorise(r, out, used(r.history));
   if (typeof got === "string") {
     return marketingRefuse(got, MESSAGES[got]);
   }
-  return { ok: true, attemptNumber: paid + 1, via: got.via };
+  const beyondRules = out.filter(
+    (x): x is MarketingBeyondRule => x !== "unpaid-calls");
+  return { ok: true, attemptNumber: paid + 1, via: got.via, beyondRules };
 }
 
 function sums(input: { entries: readonly MarketingCostEntry[] }) {
@@ -200,8 +220,9 @@ export function marketingSettle(input: {
   price: string;
   estimate: MarketingUsdMicros;
   entries: readonly MarketingCostEntry[];
-}): { ok: true; actualCost: number; actualFils: number;
-  actual: string; marginFils: number; margin: string;
+}): { ok: true; settlement: Pick<MarketingPieceSettlement,
+  "piece" | "actualCost" | "price" | "margin">; actualMicros: number;
+  actualFils: number; marginFils: number;
   passedEstimate: boolean } | Refused {
   const price = marketingMoneyToFils(input.price);
   if (price === null) {
@@ -218,8 +239,9 @@ export function marketingSettle(input: {
   if (total === "bad") return bad("A cost entry is not valid.");
   if (total === "large") return tooLarge();
   const marginFils = price - total.fils;
-  return { ok: true, actualCost: total.cost, actualFils: total.fils,
-    actual: marketingFilsToMoney(total.fils)!, marginFils,
-    margin: marketingSignedMoney(marginFils)!,
-    passedEstimate: total.cost > input.estimate };
+  return { ok: true, actualMicros: total.cost, actualFils: total.fils,
+    marginFils, passedEstimate: total.cost > input.estimate,
+    settlement: { piece: input.piece, price: input.price,
+      actualCost: marketingFilsToMoney(total.fils)!,
+      margin: marketingSignedMoney(marginFils)! } };
 }

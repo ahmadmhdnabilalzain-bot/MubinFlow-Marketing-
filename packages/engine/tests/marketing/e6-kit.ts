@@ -10,11 +10,14 @@ export const RATE: MarketingRate =
 export const TABLE: MarketingCostTable = {
   version: 1, updatedOn: "2026-12-01",
   rows: [
-    { kind: "short-video", per: "second", typicalCost: 120000,
+    { kind: "short-video", per: "second", defaultLength: 15,
+      typicalCost: 120000,
       asOf: "2026-12-01", source: "t" },
-    { kind: "image", per: "piece", typicalCost: 40000,
+    { kind: "image", per: "piece", defaultLength: 1,
+      typicalCost: 40000,
       asOf: "2026-12-01", source: "t" },
-    { kind: "long-video", per: "minute", typicalCost: 9000000,
+    { kind: "long-video", per: "minute", defaultLength: 1,
+      typicalCost: 9000000,
       asOf: "2026-12-01", source: "t" },
   ],
 };

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { MarketingPieceSettlement } from "@payroll/contract";
 import type { MarketingCostEntry } from "@payroll/contract";
 import { marketingSettle } from "../../src/marketing/attempts";
 import { RATE } from "./e6-kit";
@@ -14,13 +15,22 @@ describe("marketingSettle", () => {
       estimate: 1_000_000,
       entries: [entry("p1", 600_000, "2.20"),
         entry("p1", 500_000, "1.84")] });
-    expect(r).toMatchObject({ ok: true, actualCost: 1_100_000,
-      actual: "4.04", margin: "15.96", passedEstimate: true });
+    expect(r).toMatchObject({ ok: true, actualMicros: 1_100_000,
+      passedEstimate: true,
+      settlement: { piece: "p1", price: "20.00", actualCost: "4.04",
+        margin: "15.96" } });
+    if (r.ok) {
+      const parsed = MarketingPieceSettlement.safeParse({ client: "client-1",
+        period: "2026-12", settledAt: "2026-12-06T09:00:00Z",
+        ...r.settlement, piece: crypto.randomUUID() });
+      expect(parsed.error?.issues).toBeUndefined();
+    }
   });
   it("shows a negative margin and a cost within estimate", () => {
     const r = marketingSettle({ piece: "p1", price: "1.00",
       estimate: 2_000_000, entries: [entry("p1", 600_000, "2.20")] });
-    expect(r).toMatchObject({ margin: "-1.20", passedEstimate: false });
+    expect(r).toMatchObject({ settlement: { margin: "-1.20" },
+      passedEstimate: false });
   });
   it("refuses an entry of another piece or a bad price", () => {
     const c = (o: object) => {

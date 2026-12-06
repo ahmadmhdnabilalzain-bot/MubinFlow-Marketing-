@@ -27,15 +27,16 @@ const req = (over: Partial<MarketingAttemptRequest> = {}):
   pieceEstimate: 100, callEstimate: 50,
   settings: { attemptsPerStep: 2, pieceCeilingFactor: 2 }, ...over,
 });
-const made = (n: number, cost = 0, via?: string[], step = "s1"):
+type Via = MarketingAttemptMade["via"];
+const made = (n: number, cost = 0, via?: Via, step = "s1"):
   MarketingAttemptMade[] => Array.from({ length: n }, () => ({
-  piece: "p1", step, outcome: "charged" as const, cost,
+  piece: "p1", step, state: "succeeded" as const, cost,
   ...(via ? { via } : {}) }));
-const charged = (n: number, via?: string[]) => made(n, 0, via);
+const charged = (n: number, via?: Via) => made(n, 0, via);
 const code = (r: ReturnType<typeof marketingMayAttempt>) =>
   r.ok ? "ok" : r.code;
-const tail = (outcome: MarketingAttemptMade["outcome"], step = "s1") =>
-  ({ piece: "p1", step, outcome }) as MarketingAttemptMade;
+const tail = (state: MarketingAttemptMade["state"], step = "s1") =>
+  ({ piece: "p1", step, state }) as MarketingAttemptMade;
 
 describe("marketingMayAttempt", () => {
   it("allows a first and a second paid attempt", () => {
@@ -56,7 +57,7 @@ describe("marketingMayAttempt", () => {
     expect(code(marketingMayAttempt(req({ history: some })))).toBe("ok");
   });
   it("stops a step after two unpaid calls", () => {
-    const two = [tail("refused"), tail("failed-uncharged")];
+    const two = [tail("refused"), tail("failed")];
     expect(code(marketingMayAttempt(req({ history: two }))))
       .toBe("unpaid-calls");
   });
@@ -76,11 +77,19 @@ describe("marketingMayAttempt", () => {
     const c = (e: object) => code(marketingMayAttempt(req({
       history: [{ ...charged(1)[0]!, ...e } as MarketingAttemptMade] })));
     expect(c({ piece: "p2" })).toBe("foreign-entry");
-    expect(c({ outcome: "paid" })).toBe("bad-input");
+    expect(c({ state: "paid" })).toBe("bad-input");
+    expect(c({ state: "running", cost: undefined }))
+      .toBe("job-in-flight");
+    expect(c({ state: "failed-charged" })).toBe("ok");
+    expect(c({ state: "failed-charged", cost: undefined }))
+      .toBe("bad-input");
+    for (const state of ["failed", "cancelled"]) {
+      expect(c({ state, cost: undefined })).toBe("ok");
+    }
     expect(c({ cost: undefined })).toBe("bad-input");
     expect(c({ cost: -1 })).toBe("bad-input");
     expect(c({ cost: 1.5 })).toBe("bad-input");
-    expect(c({ outcome: "refused", cost: 5 })).toBe("bad-input");
+    expect(c({ state: "refused", cost: 5 })).toBe("bad-input");
     expect(c({})).toBe("ok");
   });
   it("refuses numbers that are too large, without throwing", () => {
@@ -106,8 +115,9 @@ describe("marketingMayAttempt", () => {
   it("lets a release for this piece and step allow it, once", () => {
     const base = { history: charged(2) };
     const ok = marketingMayAttempt(req({ ...base, release: release() }));
-    expect(ok).toMatchObject({ ok: true, via: ["rel1"] });
-    const again = req({ history: charged(3, ["rel1"]),
+    expect(ok).toMatchObject({ ok: true, beyondRules: ["third-attempt"],
+      via: { release: { release: "rel1" } } });
+    const again = req({ history: charged(3, { release: release() }),
       release: release() });
     expect(code(marketingMayAttempt(again))).toBe("third-attempt");
   });
@@ -123,9 +133,21 @@ describe("marketingMayAttempt", () => {
     const d = [decision()];
     const one = marketingMayAttempt(req({ history: charged(2),
       decisions: d }));
-    expect(one).toMatchObject({ ok: true, via: ["d1"] });
-    const two = req({ history: charged(3, ["d1"]), decisions: d });
+    expect(one).toMatchObject({ ok: true, via: { decision: "d1" },
+      beyondRules: ["third-attempt"] });
+    const two = req({ history: charged(3, { decision: "d1" }),
+      decisions: d });
     expect(code(marketingMayAttempt(two))).toBe("third-attempt");
+  });
+  it("a decision covers one reason; two reasons need a release", () => {
+    const h = charged(2);
+    const both = req({ history: h, callEstimate: 500,
+      decisions: [decision(),
+        decision({ id: "d2", refused: "past-ceiling" })] });
+    expect(code(marketingMayAttempt(both))).toBe("third-attempt");
+    const rel = marketingMayAttempt({ ...both, release: release() });
+    expect(rel).toMatchObject({ ok: true,
+      beyondRules: ["third-attempt", "past-ceiling"] });
   });
   it("make-another-way and drop allow none", () => {
     for (const choice of ["make-another-way", "drop"]) {
@@ -155,6 +177,8 @@ describe("marketingMayAttempt", () => {
 });
 
 type Auth = { rel?: MarketingOperatorRelease; dec: MarketingAttemptDecision[] };
+const isPaid = (st: string) => ["succeeded", "accepted", "rejected",
+  "failed-charged"].includes(st);
 const STEPS = ["s1", "s2", "s3"] as const;
 const authArb = fc.record({
   kind: fc.constantFrom("release", "decision"),
@@ -174,7 +198,8 @@ describe("attempt properties", () => {
         step: fc.constantFrom(...STEPS, "ghost"),
         est: fc.integer({ min: 0, max: 400 }),
         actual: fc.integer({ min: 0, max: 400 }),
-        end: fc.constantFrom("charged", "refused", "failed-uncharged"),
+        end: fc.constantFrom("succeeded", "failed-charged", "refused",
+          "failed", "cancelled"),
         auth: fc.option(authArb, { nil: undefined }),
       }), { maxLength: 40 }),
       (limit, factor, estimate, calls) => {
@@ -198,19 +223,19 @@ describe("attempt properties", () => {
             pieceEstimate: estimate, callEstimate: c.est, settings,
             ...(rel ? { release: rel } : {}), decisions: decs });
           if (!r.ok) continue;
-          const bought = r.via.length > 0;
+          const bought = r.via !== undefined;
           if (bought) freeBought++;
           history.push({ piece: "p1", step: c.step,
-            outcome: c.end as "charged",
-            ...(c.end === "charged"
+            state: c.end as "succeeded",
+            ...(isPaid(c.end)
               ? { cost: Math.min(c.actual, c.est) } : {}),
-            ...(bought ? { via: r.via } : {}) });
+            ...(r.via ? { via: r.via } : {}) });
         }
         const grouped = (s: string, pred: (h: MarketingAttemptMade) =>
           boolean) => history.filter((h) => h.step === s && pred(h)).length;
         let beyond = 0;
         for (const s of STEPS) {
-          const paid = grouped(s, (h) => h.outcome === "charged");
+          const paid = grouped(s, (h) => isPaid(h.state));
           beyond += Math.max(0, paid - limit);
         }
         expect(beyond).toBeLessThanOrEqual(freeBought);
@@ -228,7 +253,8 @@ describe("attempt properties", () => {
         fc.integer({ min: 1, max: 500 }),
         fc.array(fc.record({ step: fc.constantFrom(...STEPS, "ghost"),
           est: fc.integer({ min: 0, max: 400 }),
-          end: fc.constantFrom("charged", "refused", "failed-uncharged"),
+          end: fc.constantFrom("succeeded", "failed-charged", "refused",
+          "failed", "cancelled"),
           bad: fc.constantFrom("piece", "step", "reason", "role") }),
         { maxLength: 40 }),
         (limit, factor, estimate, calls) => {
@@ -252,12 +278,12 @@ describe("attempt properties", () => {
                   id: "w" })] });
             if (!r.ok) continue;
             history.push({ piece: "p1", step: c.step,
-              outcome: c.end as "charged",
-              ...(c.end === "charged" ? { cost: c.est } : {}) });
+              state: c.end as "succeeded",
+              ...(isPaid(c.end) ? { cost: c.est } : {}) });
           }
           for (const s of [...STEPS, "ghost"]) {
             expect(history.filter((h) => h.step === s
-              && h.outcome === "charged").length).toBeLessThanOrEqual(limit);
+              && isPaid(h.state)).length).toBeLessThanOrEqual(limit);
           }
           expect(history.some((h) => h.step === "ghost")).toBe(false);
           const cost = history.reduce((a, h) => a + (h.cost ?? 0), 0);
@@ -273,15 +299,15 @@ describe("attempt properties", () => {
         let bought = 0;
         for (let i = 0; i < limit + n + 3; i++) {
           const spare = ids.find((id) => !history.some(
-            (h) => h.via?.includes(id)));
+            (h) => h.via?.release?.release === id));
           const r = marketingMayAttempt({ piece: "p1", step: "s1",
             declaredSteps: [{ id: "s1" }], history, pieceEstimate: 1000,
             callEstimate: 1, settings,
             ...(spare ? { release: release({ release: spare }) } : {}) });
           if (!r.ok) break;
-          if (r.via.length) bought++;
-          history.push({ piece: "p1", step: "s1", outcome: "charged",
-            cost: 1, ...(r.via.length ? { via: r.via } : {}) });
+          if (r.via) bought++;
+          history.push({ piece: "p1", step: "s1", state: "succeeded",
+            cost: 1, ...(r.via ? { via: r.via } : {}) });
         }
         expect(history.length).toBe(limit + n);
         expect(bought).toBe(n);

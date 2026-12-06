@@ -96,7 +96,7 @@ function candidates(i: MarketingExpectationInput, rate: bigint) {
   for (const kind of kindsOf(i)) {
     const weight = i.mix.weights.find((w) => w.kind === kind)?.weight;
     const row = i.costTable.rows.find((r) => r.kind === kind);
-    const units = i.unitsEach?.[kind] ?? 1;
+    const units = i.unitsEach?.[kind] ?? row?.defaultLength ?? 1;
     const cost = (row?.typicalCost ?? 0) * units;
     if (!Number.isSafeInteger(cost)) return null;
     const pieceFils = marketingUsdToFils(cost, rate, i.multiplier);
@@ -140,8 +140,9 @@ function allocate(cands: Cand[], budget: number) {
 
 function badInput(i: MarketingExpectationInput):
   MarketingRefusal<MarketingExpectationCode> | null {
-  if (!Object.values(i.unitsEach ?? {}).every(
-    (u) => whole(u) && u >= 1)) {
+  const lengths = [...Object.values(i.unitsEach ?? {}),
+    ...i.costTable.rows.map((r) => r.defaultLength)];
+  if (!lengths.every((u) => whole(u) && u >= 1)) {
     return marketingRefuse("bad-units",
       "Each length must be a whole number of at least one.");
   }
