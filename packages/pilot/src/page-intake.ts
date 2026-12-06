@@ -1,10 +1,43 @@
 // What the client wrote at intake, sorted by what each statement is,
 // and each use of "let the expert decide": who decided, on whose
 // choice, and why. Both are read from the host's records as kept.
+import type { FileNote } from "./ledger";
 import type { RunData } from "./page-data";
 import { esc, kv, section } from "./page-html";
 
 type Rec = Record<string, any>;
+
+const cost = (m: number) => `$${(m / 1_000_000).toFixed(3)}`;
+
+function readRow(r: FileNote, name: string): string {
+  const how = r.pages.length === 0 ? "nothing read" : r.pages.map((p) =>
+    `page ${p.page} ${p.how}`).join(", ");
+  const found = r.fields.map((f) => `${f.field}: ${f.value} `
+    + `(page ${f.page})`).join("; ");
+  const model = r.model ? `${r.model}, ${r.ms} ms, ${cost(r.costMicros)}`
+    : "none needed";
+  const left = [...r.leftOut, r.unreadableMarks > 0
+    ? `${r.unreadableMarks} parts marked unreadable` : ""]
+    .filter((x) => x !== "").join("; ") || "nothing";
+  return `<tr><td>${esc(name)}</td><td>${esc(r.purpose)} / ${esc(r.kind)}`
+    + `</td><td>${esc(r.outcome)}: ${esc(how)}</td><td>${esc(model)}`
+    + `</td><td>${esc(found || "none")}</td><td>${esc(left)}</td></tr>`;
+}
+
+/** Each attached file: how it was read, and what was found in it. */
+export function readsSection(d: RunData): string {
+  const latest = new Map(d.reads.map((r) => [r.id, r]));
+  const rows = [...latest.values()].map((r) => readRow(r,
+    d.attached.find((a) => a.id === r.id)?.path ?? r.id)).join("");
+  return section("reads", "What the client's papers say",
+    "Each file the client attached: how it was read (taken from the "
+    + "file, or seen as a picture), by which model, and the fields it "
+    + "states. These are the client's own papers saying so; nothing "
+    + "here is checked.", rows === "" ? "<p class=n>No files were "
+    + "attached.</p>" : `<table><tr><th>File</th><th>Purpose / kind</th>`
+    + `<th>How read</th><th>Model, time, cost</th><th>Found</th>`
+    + `<th>Left out</th></tr>${rows}</table>`);
+}
 
 /** The sorted statements of the intake notes, with their kinds. */
 export function intakeSection(d: RunData): string {

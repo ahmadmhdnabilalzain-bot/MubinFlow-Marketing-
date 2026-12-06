@@ -24,9 +24,10 @@ import { createStudioMedia } from "@payroll/marketing-media-studio";
 import {
   createFrameViewer, defaultViewerModel, type ViewerEvent,
 } from "@payroll/marketing-viewer-frames";
-import { hostDir } from "./ledger";
-import { noteViewer } from "./ledger";
-import { reader } from "./reader";
+import {
+  createIntakeReader, sdkSee, type ReaderLimits, type See,
+} from "@payroll/marketing-intake-reader";
+import { hostDir, noteRead, noteViewer } from "./ledger";
 import { taskSink } from "./sinks";
 
 /** What the caller chooses. Media and viewer may be absent: the "off"
@@ -57,6 +58,11 @@ export type PilotOptions = {
   /** The classifier the flagger and the intake screen are given; the
    * scripted "off" one if unset (the pilot has no other). */
   classifier?: MarketingClassifier;
+  /** The model that sees pages that are pictures; the signed-in
+   * client if unset. */
+  see?: See;
+  /** Limits of the intake reader, over its defaults. */
+  readerLimits?: Partial<ReaderLimits>;
   /** The intake screen; made from the classifier if unset. */
   screen?: MarketingIntakeScreen;
   /** Seconds a walk holds the client; the walk renews it while it
@@ -65,6 +71,10 @@ export type PilotOptions = {
   /** Only for tests: lets the folder lie inside the repository. */
   allowInsideRepository?: boolean;
 };
+
+/** The kinds of file the intake reader can read. */
+const READABLE = ["pdf", "docx", "pptx", "xlsx", "txt", "md", "csv",
+  "png", "jpg", "jpeg", "webp"];
 
 const LIMITS: RunLimits = { maxTurns: 60, maxSeconds: 900,
   maxCostMicros: 5_000_000 };
@@ -141,8 +151,15 @@ function build(o: PilotOptions, host: FileHost, clock: MarketingClock) {
       maxRuns: o.maxRuns ?? 100, leaseSeconds: o.leaseSeconds ?? 60,
       ...(o.parallel === undefined ? {} : { parallel: o.parallel }),
       ...more });
+  const r = createIntakeReader({
+    see: o.see ?? sdkSee(undefined, o.claude),
+    ...(o.readerLimits ? { limits: o.readerLimits } : {}),
+    sink: { file: (f) => noteRead(o.folder, f) } });
   return { host, ports, folder: o.folder, orchestrator,
-    intake: marketingIntake(ports, { reader,
+    newIntake: r.newIntake,
+    intake: marketingIntake(ports, { reader: r.reader,
+      allowedExtensions: READABLE, maxBytes: r.limits.maxBytes,
+      readerTimeoutMs: (r.limits.maxSeconds + 30) * 1000,
       sorter: o.sorter ?? modelSorter(sdkAsk(undefined, o.claude)),
       screen: o.screen ?? marketingScreenFromClassifier(classifier) }),
     plan: rawPlan, queue: marketingQueue(ports, read),

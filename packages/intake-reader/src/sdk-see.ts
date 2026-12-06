@@ -31,6 +31,14 @@ async function* once(r: SeeRequest): AsyncGenerator<SDKUserMessage> {
     message: { role: "user", content: blocks(r) as never } };
 }
 
+/** The model that did the work: the one that cost the most. */
+function mainModel(use: unknown, fallback: string): string {
+  const u = (use ?? {}) as Record<string, { costUSD?: number }>;
+  const top = Object.entries(u).sort((a, b) =>
+    (b[1].costUSD ?? 0) - (a[1].costUSD ?? 0))[0];
+  return top?.[0] ?? fallback;
+}
+
 /** The model that sees, over the signed-in client. */
 export function sdkSee(model = "claude-sonnet-5-5", exe?: string): See {
   return async (r) => {
@@ -53,7 +61,7 @@ export function sdkSee(model = "claude-sonnet-5-5", exe?: string): See {
         const x = m as Record<string, any>;
         if (x["type"] !== "result") continue;
         cost = Math.round(Number(x["total_cost_usd"] ?? 0) * 1_000_000);
-        used = Object.keys(x["modelUsage"] ?? {})[0] ?? model;
+        used = mainModel(x["modelUsage"], model);
         if (x["subtype"] !== "success") throw new Error(x["subtype"]);
         text = String(x["result"] ?? "");
       }

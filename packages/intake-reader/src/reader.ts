@@ -39,7 +39,8 @@ export function createIntakeReader(o: ReaderOptions = {}) {
     try { o.sink?.file(rec); } catch { /* the record is not the file */ }
     return reply;
   };
-  return { reader, newIntake: () => { budget.pages = 0; budget.cost = 0; } };
+  return { reader, limits: lim,
+    newIntake: () => { budget.pages = 0; budget.cost = 0; } };
 }
 
 function blank(i: In, kind: FileKind): FileRecord {

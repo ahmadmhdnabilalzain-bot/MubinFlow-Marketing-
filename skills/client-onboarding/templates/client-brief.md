@@ -130,6 +130,7 @@ and how it will be found.
 ## Open items
 | Item | Owner | Due |
 | Risk, dependency or condition on the verdict | agent id or role | YYYY-MM-DD |
+| Paper vs website: sides, sources, question | account-manager | YYYY-MM-DD |
 
 ## Hand-off
 | To | What they do next | By |
