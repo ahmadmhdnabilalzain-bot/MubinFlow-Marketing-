@@ -9,7 +9,8 @@ in [test statistics](../frameworks/test-statistics.md).
 
 `optimisation-plan` (what the performance-lead has prioritised), the
 hypothesis from the backlog, `landing-page-build` and `qa-report` for
-the page under test, `performance-report` for the baseline.
+the page under test, `performance-report` for the baseline, and
+`measurement-plan` for the event names.
 
 ## Steps
 
@@ -60,10 +61,10 @@ the page under test, `performance-report` for the baseline.
 ## Worked case (summary)
 
 See [Rimal example](../examples/experiment-plan-rimal-roastery.md):
-2.4% baseline, 11,000 sessions a week on the product page, MDE +15%
-needs about 30,400 per arm, 5.5 weeks; the plan chooses a +25% MDE
-because the change is large (11,450 per arm, 2.1 weeks, rounded up to
-three whole weeks).
+2.4% baseline, 11,000 sessions a week on the five best-selling product
+pages. A +15% MDE needs about 30,440 per variant, 5.5 weeks; the plan
+chooses a +25% MDE because the change is large (11,452 per variant,
+2.1 weeks, rounded up to three whole weeks).
 
 ## Failure modes
 
