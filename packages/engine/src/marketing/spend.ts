@@ -1,7 +1,7 @@
 import { z } from "zod";
 import {
-  Id,
   MARKETING_PAYLOAD_OPERATION,
+  MarketingId,
   MarketingActionPayloadType,
   MarketingActionState,
   MarketingPeriod,
@@ -48,16 +48,16 @@ export function marketingMoneyFrom(fils: number): string {
 }
 
 const Campaign = z.looseObject({
-  id: Id,
+  id: MarketingId,
   total: Money,
   totalEnforced: z.boolean(),
   platform: z.string().optional(),
 });
 const Stored = z.looseObject({
-  id: Id,
+  id: MarketingId,
   amount: Money.optional(),
   state: MarketingActionState,
-  campaign: Id.optional(),
+  campaign: MarketingId.optional(),
   item: z.looseObject({ type: z.string(), id: z.string() }).optional(),
   payload: z.looseObject({ type: MarketingActionPayloadType }).optional(),
   platform: z.string().optional(),
@@ -71,10 +71,13 @@ export const MarketingSpendFactsShape = z.object({
   actions: z.array(Stored),
   entries: z.array(MarketingSpendEntry).optional(),
 });
+const Judged = Stored.partial({ state: true });
 const Input = MarketingSpendFactsShape.extend({
-  amount: Money,
-  self: Id.optional(),
-});
+  amount: Money.optional(),
+  action: Judged.optional(),
+  self: MarketingId.optional(),
+}).refine((i) => (i.amount === undefined) !== (i.action === undefined),
+{ message: "the amount or the action, not both" });
 
 /** What the check reads: the paid action and what is committed.
  * `campaigns` are `MarketingPlatformCampaign` records and `actions`
@@ -122,7 +125,8 @@ type Parsed = z.infer<typeof Input>;
  * until it is cancelled. */
 const OPEN = ["stored", "held", "leased", "awaiting-holder"];
 
-function enforcedTotals(i: Parsed): Map<string, number> {
+function enforcedTotals(i: { campaigns: Parsed["campaigns"] }):
+  Map<string, number> {
   const totals = new Map<string, number>();
   for (const c of i.campaigns) {
     if (!c.totalEnforced) continue;
@@ -154,6 +158,29 @@ function openFils(a: Action, enforced: Campaigns): number {
   const op = MARKETING_PAYLOAD_OPERATION[type];
   return op === "activate" || op === "pause" || op === "updateCampaign"
     ? 0 : amount;
+}
+
+const AddsInput = z.object({
+  action: Judged,
+  campaigns: z.array(Campaign),
+  actions: z.array(Stored).optional(),
+});
+
+/** The money one action adds to the period's spend, as dirhams, by the
+ * same rule that counts the open actions of the facts: its `payload`
+ * type, its `item` or `campaign`, and for a raise its `newTotal`
+ * (taken from the facts' entry for the same action when the action
+ * itself carries none). Null when the input is not valid. */
+export function marketingSpendAdds(input: {
+  action: unknown; campaigns: unknown; actions?: unknown;
+}): string | null {
+  const p = AddsInput.safeParse(input);
+  if (!p.success) return null;
+  const enforced = enforcedTotals({ campaigns: p.data.campaigns } as Parsed);
+  const theirs = p.data.actions?.find((x) => x.id === p.data.action.id);
+  const a = { ...p.data.action, newTotal: p.data.action.newTotal
+    ?? theirs?.newTotal } as Action;
+  return marketingMoneyFrom(openFils(a, enforced));
 }
 
 /** Done creating actions that name no campaign are matched one to one
@@ -215,9 +242,14 @@ export function marketingSpendCheck(input: MarketingSpendInput):
   const wrong = (p.data.entries ?? []).some((e) =>
     e.period !== p.data.period);
   if (wrong) return bad("A spend entry is of another period.");
+  const judged = p.data.action === undefined ? undefined
+    : marketingSpendAdds({ action: p.data.action,
+      campaigns: p.data.campaigns, actions: p.data.actions });
+  const amount = judged ?? p.data.amount ?? "0.00";
+  p.data.self ??= p.data.action?.id;
   const committed = committedFils(p.data);
   const left = marketingFilsOf(p.data.budget) - committed;
-  const after = left - marketingFilsOf(p.data.amount);
+  const after = left - marketingFilsOf(amount);
   if (after < 0) {
     return { ...marketingRefuse("above-budget" as const,
       "The amount would take the spend past the boosting budget."),

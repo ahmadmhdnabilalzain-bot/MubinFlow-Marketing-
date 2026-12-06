@@ -19,6 +19,17 @@ rule exists to prevent. Never "submit to see".
    estimate. No estimate in the brief: stop and ask the host. Two
    failed or refused calls on the step: stop and tell the operator.
 
+## A2. The route and the references
+
+- The route table is filled with measured `exists` values and the
+  route follows route-decision.md: an illustration route for a
+  product, food or place piece is refused unless the brand's documented
+  style is illustration. With no usable picture of the product,
+  the piece is held and the client asked for pictures.
+- The reference sheet exists (reference-method.md) with observed, not
+  remembered, entries.
+- For any product shot, product-fidelity.md's pre-flight passes.
+
 ## B. The brief and the claim
 
 4. The brief names the piece, destination, language and use.

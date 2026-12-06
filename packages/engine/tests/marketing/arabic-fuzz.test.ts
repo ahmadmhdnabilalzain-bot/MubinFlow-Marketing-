@@ -29,7 +29,7 @@ describe("no export throws, alone or paired with {} and null", () => {
     const text = fc.string({ unit: "binary" });
     fc.assert(fc.property(text, text, (a, b) => {
       expect(() => fn({ script: a, transcript: b, protectedTerms: [a],
-        passAt: 0.1, failAt: 0.5, activities: [a, b], table: {},
+        failAt: 0.5, activities: [a, b], table: {},
         texts: { caption: a } })).not
         .toThrow();
     }), { numRuns: 200 });

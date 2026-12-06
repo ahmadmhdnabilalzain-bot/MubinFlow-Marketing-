@@ -39,7 +39,7 @@ export type MarketingWorkerEnding = {
   writes?: MarketingWorkerWrites; giving?: MarketingWorkerReserve;
   persons?: readonly ("client" | "operator")[]; tell?: boolean;
   from?: MarketingAction["state"];
-  item?: MarketingAction["item"];
+  item?: MarketingAction["item"]; keep?: Record<string, string>;
 };
 
 const STATE = { done: "done", "awaiting-holder": "awaiting-holder", "put-back":
@@ -64,7 +64,7 @@ export async function marketingWorkerFinish(
     ...(e.code ? { code: e.code } : {}),
     ...(audited ? { auditOwed: true } : {}),
     ...(e.answer === undefined ? {}
-      : { answer: marketingWorkerAnswer(e.answer) }) };
+      : { answer: marketingWorkerAnswer(e.answer, e.keep) }) };
   const stored = await marketingWorkerSettle(c.deps, a.client, lease,
     { state: STATE[e.outcome], attempts: e.attempts ?? a.attempts, answer,
       ...(e.dueAt ? { dueAt: e.dueAt } : {}),

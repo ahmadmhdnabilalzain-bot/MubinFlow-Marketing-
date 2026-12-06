@@ -11,6 +11,8 @@ sound-and-music.md.
 
 ## Step 1: choose the route, not the model
 
+Fill the route table first (route-decision.md); this step reads it.
+
 1. Does the shot need the real product, real food, real premises or
    a real person? Then it starts from the client's own photo, or it
    is not generated (fallbacks.md).

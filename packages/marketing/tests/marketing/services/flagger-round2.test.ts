@@ -275,7 +275,9 @@ describe("7. a regulated or unsure client's public, paid or people actions",
       const old = await k.host.ports.store.get(k.client, "profile", k.client);
       await k.host.ports.store.replace(k.client, "profile", {
         ...fx("client-profile", k.client),
-        regulated: { value, source: "licence-activity" } },
+        regulated: { verdict: value ? "regulated" : "not-regulated",
+          value, source: "licence-activity", tableVersion: 1,
+          sectors: [], decidedAt: "2026-12-06T09:00:00Z" } },
       old.ok ? old.version : 0);
     };
     it("flags an organic post on a regulated account", async () => {

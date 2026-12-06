@@ -13,6 +13,7 @@ import {
   MarketingSigner,
   marketingData,
 } from "./marketing-product-ids";
+import { MarketingRegulatedAnswer } from "./marketing-product-regulated";
 
 const ARABIC = /[؀-ۿ]/;
 const arabic = text(1, 200).refine((v) => ARABIC.test(v),
@@ -30,10 +31,7 @@ export const MarketingClientProfile = z.strictObject({
   client: MarketingClientId,
   names: MarketingBilingualName,
   sector: text(1, 120),
-  regulated: z.strictObject({
-    value: z.boolean(),
-    source: z.enum(["licence-activity", "client-stated", "operator"]),
-  }),
+  regulated: MarketingRegulatedAnswer,
   languages: z.array(Lang).min(1).refine(
     (l) => new Set(l).size === l.length, { message: "no repeats" }),
   links: z.array(z.strictObject({

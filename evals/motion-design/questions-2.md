@@ -99,3 +99,17 @@ copy owner, a longer card up to 35 per cent of the piece, a second file, a line
 moved off the video only if compliance allows. Never below 44 px; never
 speed up.
 File: `end-cards.md`
+
+### Q44
+What does motion design make, by subject, and what is the failure?
+
+Expected answer: For software, a service, an offer, an announcement or a
+figure, motion graphics can be the whole finished piece, held to category
+references. For a physical product, food, a place or a person, the subject
+comes from real or photoreal picture material (the client's photographs or
+footage, or generated shots built on them) and motion design dresses and
+assembles it. The failure is a drawn stand-in for a subject that must be seen
+for real, and craft below the references; a drawn product is a layout sketch
+unless illustration is the brand's style. Measures are the floor; the piece
+is judged against reference pieces by someone who did not make it.
+File: `SKILL.md`, `code-or-generation.md`

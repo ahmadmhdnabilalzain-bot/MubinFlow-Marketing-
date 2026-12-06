@@ -33,7 +33,8 @@ describe("nothing else writes", () => {
       && /MarketingWorkerCapability|capabilities\.worker/.test(f.text))
       .map((f) => f.name).sort();
     expect(named).toEqual(["services/worker-carry.ts",
-      "services/worker-clients.ts", "services/worker-run.ts",
+      "services/worker-clients.ts", "services/worker-one.ts",
+      "services/worker-run.ts",
       "services/worker.ts"]);
   });
   it("hands the capability to a connector only from the worker", () => {

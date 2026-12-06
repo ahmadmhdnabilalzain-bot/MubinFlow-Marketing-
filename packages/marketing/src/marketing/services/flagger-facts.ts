@@ -11,7 +11,7 @@ import {
   marketingSpendCheck, type MarketingRaise, type MarketingRaised,
 } from "@payroll/engine/marketing";
 import type { MarketingNeverId } from "@payroll/contract";
-import type { MarketingStoreOps } from "../ports";
+import { marketingGulfDate, type MarketingStoreOps } from "../ports";
 
 type Store = Pick<MarketingStoreOps, "get" | "list">;
 
@@ -72,12 +72,16 @@ async function spendRaises(
   const use = await store.get(client, "standing-usage",
     `${a.allowedBy.record}/${period}`);
   const limits = rec.ok ? rec.record.limits : undefined;
+  // A record not active, or not in its dates on the due day, cannot be
+  // relied on for its limits.
+  const usable = rec.ok && rec.record.status === "active"
+    && rec.record.start <= today && today <= rec.record.end;
   return marketingRaisesOf(marketingFlagSpend({ ...base,
     perActionCap: limits?.perActionCap, budgetCap: limits?.budgetCap,
     spent: use.ok ? use.record.amountSpent : undefined,
     usageRowMissing: !use.ok && use.code === "not-found",
     // A record that cannot be read has limits that cannot be read.
-    ...(rec.ok ? {} : { perActionCap: "0.00" }) }), "spend-above-a-limit");
+    ...(usable ? {} : { perActionCap: "0.00" }) }), "spend-above-a-limit");
 }
 
 async function advertRaises(
@@ -102,6 +106,7 @@ async function actionRuleRaises(
 
 async function audienceUsed(
   store: Store, client: string, audience: string, a: MarketingAction,
+  own: string,
 ): Promise<boolean | undefined> {
   const [camps, acts] = await Promise.all([
     store.list(client, "platform-campaign"), store.list(client, "action")]);
@@ -113,34 +118,56 @@ async function audienceUsed(
     const spec = await store.get(client, "campaign-spec", pc.spec);
     if (!spec.ok) return undefined;
     if (spec.record.common.audiences.includes(audience)
-      && pc.spec !== a.payload.ref) return true;
+      && pc.spec !== own) return true;
   }
   return other;
 }
 
+/** The campaign specification a payload names, straight or through the
+ * campaign made from it; a boosted post names none. */
+async function specOf(store: Store, client: string, ref: string,
+  postOk: boolean): Promise<{ id: string; audiences: string[] } | "post"
+  | undefined> {
+  const s = await store.get(client, "campaign-spec", ref);
+  if (s.ok) return { id: ref, audiences: s.record.common.audiences };
+  const pc = await store.get(client, "platform-campaign", ref);
+  if (pc.ok) {
+    const via = await store.get(client, "campaign-spec", pc.record.spec);
+    return via.ok ? { id: pc.record.spec,
+      audiences: via.record.common.audiences } : undefined;
+  }
+  const post = postOk ? await store.get(client, "post", ref) : null;
+  return post?.ok ? "post" : undefined;
+}
+
+const SPEC_PAYLOADS = ["campaign", "boost", "activate", "update-campaign",
+  "raise-campaign-total"];
+
 async function audienceIds(
   store: Store, client: string, a: MarketingAction,
-): Promise<string[] | undefined> {
-  if (a.payload.type === "audience") return [a.payload.ref];
-  if (a.payload.type !== "campaign") return [];
-  const spec = await store.get(client, "campaign-spec", a.payload.ref);
-  return spec.ok ? spec.record.common.audiences : undefined;
+): Promise<{ ids: string[]; own: string } | undefined> {
+  const t = a.payload.type;
+  if (t === "audience") return { ids: [a.payload.ref], own: "" };
+  if (!SPEC_PAYLOADS.includes(t)) return { ids: [], own: "" };
+  const s = await specOf(store, client, a.payload.ref, t === "boost");
+  if (s === "post") return { ids: [], own: "" };
+  return s ? { ids: s.audiences, own: s.id } : undefined;
 }
 
 async function audienceRaises(
   store: Store, client: string, a: MarketingAction,
 ): Promise<MarketingRaise[]> {
-  const ids = await audienceIds(store, client, a);
+  const found = await audienceIds(store, client, a);
   const guard = "contact-clients-customers" as const;
-  if (ids === undefined) {
+  if (found === undefined) {
     return [{ id: guard, evidence: "audience-unreadable" }];
   }
   const out: MarketingRaise[] = [];
-  for (const id of ids) {
+  for (const id of found.ids) {
     const spec = await store.get(client, "audience-spec", id);
     if (!spec.ok) { out.push({ id: guard, evidence: "audience-unreadable" });
       continue; }
-    const used = await audienceUsed(store, client, id, a);
+    const used = await audienceUsed(store, client, id, a, found.own);
     // contract: missing. Consent on record for a customer list: the
     // People port is off, so no consent can be read.
     out.push(...marketingRaisesOf(marketingFlagAudience({
@@ -154,8 +181,11 @@ const PEOPLE = ["public", "paid", "sent-to-people"];
 /** Every raise the facts of a stored action call for. Spend is judged
  * by what the action carries, not by the class an agent chose. */
 export async function marketingActionRaises(
-  store: Store, client: string, a: MarketingAction, today: string,
+  store: Store, client: string, a: MarketingAction,
 ): Promise<MarketingRaise[]> {
+  // The period is the one that holds the action's due time, in Gulf
+  // local time: not today's.
+  const today = marketingGulfDate(a.dueAt);
   const kind = MARKETING_ACTION_CLASSES.find((c) => c.id === a.classId)
     ?.kind as string | undefined;
   const out: MarketingRaise[] = [];

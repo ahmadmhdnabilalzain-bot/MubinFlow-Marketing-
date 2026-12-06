@@ -81,15 +81,13 @@ function neverSet(list: readonly string[]): Set<string> | null {
   return out;
 }
 
-const Input = z.object({
+const Input = z.strictObject({
   script: z.string().max(MAX_TEXT), transcript: z.string().max(MAX_TEXT),
   protectedTerms: z.array(z.string().max(300)).max(500),
-  passAt: z.unknown().optional(), failAt: z.unknown(),
-  maxDiffer: z.unknown().optional(),
+  failAt: z.unknown(),
   neverDiffer: z.array(z.string().max(100)).max(2000).optional(),
 });
 const Unit = z.number().min(0).max(1);
-const Whole = z.number().int().min(0);
 
 /** A compared pair of texts and why it came out as it did. */
 export type MarketingTranscriptComparison = {
@@ -213,15 +211,8 @@ function compare(input: unknown): MarketingTranscriptComparison | Refused {
     return marketingRefuse("invalid-input", "The input is not valid.");
   }
   const failAt = Unit.safeParse(p.data.failAt);
-  const passAt = p.data.passAt === undefined ? null
-    : Unit.safeParse(p.data.passAt);
-  const cap = p.data.maxDiffer === undefined ? null
-    : Whole.safeParse(p.data.maxDiffer);
-  if (!failAt.success || (passAt && !passAt.success)
-    || (passAt && passAt.success && passAt.data >= failAt.data)
-    || (cap && !cap.success)) {
-    return marketingRefuse("bad-thresholds",
-      "failAt must be from 0 to 1, above passAt if that is given.");
+  if (!failAt.success) {
+    return marketingRefuse("bad-thresholds", "failAt must be from 0 to 1.");
   }
   const [a, b] = [split(p.data.script), split(p.data.transcript)];
   if (a.length === 0) {
@@ -259,8 +250,9 @@ function compare(input: unknown): MarketingTranscriptComparison | Refused {
  * a protected term (also a word added or dropped beside one), or when the
  * share of differing words reaches `failAt`. A number in digits against
  * words is `unsure`; a protected term that differs only by an attached
- * particle is `unsure`. `passAt` and `maxDiffer` are not read (a given
- * `passAt` must still be below `failAt`). The answer lists every
+ * particle is `unsure`. Only `failAt` is a threshold: `passAt` and
+ * `maxDiffer` are not accepted (an unknown field is refused as
+ * invalid-input). The answer lists every
  * difference by position and normalised word.
  */
 export function marketingCompareTranscript(input: unknown):

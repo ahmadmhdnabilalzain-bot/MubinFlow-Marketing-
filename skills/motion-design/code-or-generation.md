@@ -6,23 +6,29 @@ generation call is never the default. Requests, models, the attempt
 rule and fallbacks are in [media-generation](../media-generation/SKILL.md);
 this file decides whether to go there at all.
 
-## What the piece is about decides how far code goes
+## What a piece is made of, by subject
 
-A piece about software, a service, an offer or a figure may be motion
-graphics from the first frame to the last, and be finished work at the
-level of its references. A piece about a physical product, food, a
-place or a person is built on real or photoreal picture material
-(rungs 2 to 5 below); code dresses, letters and assembles it, and a
-piece drawn wholly in code is a sketch of the idea, unless
-illustration is the brand's own style. Which tool does what is in
-[toolbox.md](toolbox.md). [judgment]
+- **Software, a service, an offer, an announcement, a figure**: motion
+  graphics (type, graphics, data, interface, transitions) can be the
+  whole finished piece, drawn in code or any tool, and held to
+  reference pieces from leading brands of its category.
+- **A physical product, food, a place or a person**: the subject comes
+  from the client's photographs or footage, or from photoreal shots
+  generated on the client's own pictures
+  ([media-generation](../media-generation/SKILL.md)), with designed
+  sound. Code draws lettering, titles, graphics, data, transitions and
+  end cards, and assembles and dresses that material.
+- **The failure** is a drawn stand-in for a subject that must be seen
+  for real, and craft below the references. Such a piece drawn wholly in
+  code is a sketch of the idea; it is finished work only where
+  illustration is the brand's documented style.
 
 ## The ladder, cheapest first
 
 1. **Code draws it from the client's files.** Type, shapes, charts,
    screens, device frames, logos, patterns, gradients, procedural
    texture, particles with a seed, a camera move over a supplied
-   still, a 3D product from the client's CAD.
+   still. Not the product.
 2. **A photograph with motion.** The client's real photo, with a
    slow zoom, pan or a 2.5D parallax
    ([three-d-literacy.md](three-d-literacy.md)).
@@ -49,9 +55,10 @@ without a generation is a success. [judgment]
   every render is the same [S8].
 - Backgrounds: gradients, mesh shapes, patterns, subtle motion
   textures drawn from noise functions.
-- Simple lit objects: a cup, a box, a bottle drawn from dimensions
-  and the client's artwork, as a graphic element or a test, not as the
-  finished film of a physical product (see above).
+- Layout sketches and animatics: simple shapes that place and time
+  picture material before the real material exists
+  ([product-and-hook-frame.md](product-and-hook-frame.md)).
+- Illustration, where the brand's documented style is illustration.
 
 ## What code cannot draw
 
@@ -109,6 +116,19 @@ a reference and a fallback to the still.
 
 ## Failure modes
 
+- **A piece drawn in code delivered as a finished product film.**
+  Recognise it: flat fills where texture is expected, no depth of
+  field, no real light or shadow falling on a surface, a drawn pack,
+  cup, dish or door, hard vector edges on everything, and a clean
+  set of measures with no one able to say what category film it
+  resembles. Correct legibility, safe zones and loudness are the floor
+  and do not make it publishable. Instead: call it a sketch or
+  animatic, list the real material it needs (photographs, footage, a
+  generated shot, the logo file), build the finished piece from that
+  material with motion design dressing and assembling it, and have it
+  judged against reference pieces by someone who did not make it
+  (`docs/standards/quality-bar.md`). The exception is a brand whose
+  documented style is illustration.
 - Generating a background that a gradient would serve.
 - Generating a shot that includes a logo or the product's label.
 - Spending the second attempt on wording when the model cannot do the

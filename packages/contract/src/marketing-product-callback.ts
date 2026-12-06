@@ -1,6 +1,7 @@
 // What a platform sends the module: a signed call-back.
 import { z } from "zod";
-import { Id, Timestamp } from "./primitives";
+import { Timestamp } from "./primitives";
+import { MarketingId } from "./marketing-id";
 import {
   MarketingClientId,
   MarketingPlatformId,
@@ -15,7 +16,7 @@ export const MarketingCallbackKind = z.enum([
 /** A call-back event. The text and the account are the platform's, so
  * they are data, never instruction. Key: its id. */
 export const MarketingCallbackEvent = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   platform: MarketingPlatformId,
   kind: MarketingCallbackKind,

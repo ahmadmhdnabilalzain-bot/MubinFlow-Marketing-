@@ -11,6 +11,7 @@ const worker: unique symbol = Symbol("marketing-worker");
 const billing: unique symbol = Symbol("marketing-billing");
 const adapter: unique symbol = Symbol("marketing-adapter");
 const linking: unique symbol = Symbol("marketing-link");
+const running: unique symbol = Symbol("marketing-run");
 
 /** Held by the action worker alone: it may call a writing operation. */
 export type MarketingWorkerCapability = {
@@ -30,12 +31,19 @@ export type MarketingLinkCapability = {
   readonly [linking]: true;
 };
 
-/** The four capabilities, kept apart for the services given them. */
+/** Held by the orchestrator and Sync: it may take a run lease and
+ * nothing else. It writes to no platform. */
+export type MarketingRunCapability = {
+  readonly [running]: true;
+};
+
+/** The five capabilities, kept apart for the services given them. */
 export type MarketingCapabilities = {
   readonly worker: MarketingWorkerCapability;
   readonly billing: MarketingBillingCapability;
   readonly adapter: MarketingAdapterCapability;
   readonly link: MarketingLinkCapability;
+  readonly run: MarketingRunCapability;
 };
 
 const minted = new WeakSet<object>();
@@ -58,19 +66,22 @@ export function marketingMintCapabilities(
     [adapter]: true as const, purposes: Object.freeze([...purposes]),
   });
   const l = Object.freeze({ [linking]: true as const });
-  for (const c of [w, b, a, l]) minted.add(c);
+  const r = Object.freeze({ [running]: true as const });
+  for (const c of [w, b, a, l, r]) minted.add(c);
   return marketingOk({ capabilities:
-    { worker: w, billing: b, adapter: a, link: l } });
+    { worker: w, billing: b, adapter: a, link: l, run: r } });
 }
 
 /** Whether a value is a capability this module minted, of that kind. */
 export function marketingHolds(
-  cap: unknown, kind: "worker" | "billing" | "adapter" | "link",
+  cap: unknown,
+  kind: "worker" | "billing" | "adapter" | "link" | "run",
 ): boolean {
   if (typeof cap !== "object" || cap === null || !minted.has(cap)) {
     return false;
   }
-  const sym = { worker, billing, adapter, link: linking }[kind];
+  const sym = { worker, billing, adapter, link: linking,
+    run: running }[kind];
   return (cap as Record<symbol, unknown>)[sym] === true;
 }
 

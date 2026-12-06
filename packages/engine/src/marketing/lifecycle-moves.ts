@@ -1,10 +1,15 @@
-import { MARKETING_ACTION_CLASSES } from "@payroll/contract";
+import {
+  MARKETING_ACTION_CLASSES,
+  MARKETING_ARABIC_REVIEWER as ED,
+} from "@payroll/contract";
 import type { MarketingAgentId, MarketingArtifactId }
   from "@payroll/contract";
 import {
   marketingApprovalRequired,
   marketingCatalogueEntry,
+  marketingIsPaidArtifact,
   marketingLifecycleRow,
+  marketingPaidReason,
   marketingScreenOf,
   marketingServiceOf,
 } from "./common";
@@ -54,6 +59,10 @@ export type MarketingMoveDoc = {
   key?: string | undefined;
   reviewedBy?: readonly string[] | undefined;
   approved?: boolean | undefined;
+  /** The row's own reviewers asked for on this document. */
+  requiredReviewers?: readonly string[] | undefined;
+  /** True when this document carries Arabic. */
+  carriesArabic?: boolean | undefined;
 };
 /** The facts a move is judged by. */
 export type MarketingMoveFactsIn = {
@@ -62,6 +71,8 @@ export type MarketingMoveFactsIn = {
   level: 0 | 1 | 2;
   hold?: "no-plan" | "paused" | undefined;
   scope: readonly string[];
+  /** The sector's verdict on advertising; missing is unknown. */
+  paidAdvertising?: string | undefined;
   /** With no plan: the documents that lead to the first plan. */
   closure?: ReadonlySet<string> | undefined;
   major: boolean;
@@ -87,9 +98,12 @@ const person = (d: D, kind: "release" | "client-approve",
 
 function inReview(d: D, e: Entry, f: F): Out {
   const done: readonly string[] = d.reviewedBy ?? [];
-  const asked: readonly string[] = f.requiredReviewers ?? e.reviewers;
-  const pending = e.reviewers.filter((r) => asked.includes(r)
-    && !done.includes(r));
+  const asked: readonly string[] = d.requiredReviewers ?? f.requiredReviewers
+    ?? e.reviewers;
+  const row = e.reviewers.filter((r) => asked.includes(r));
+  const wanted = d.carriesArabic === true && !row.includes(ED as never)
+    ? [...row, ED] : row;
+  const pending = wanted.filter((r) => !done.includes(r));
   if (pending.length > 0) return pending.map((r) => step(d, "review", r));
   return e.signOff === null ? [] : [step(d, "sign-off", e.signOff)];
 }
@@ -165,6 +179,13 @@ function unshown(d: D): string | null {
     : "The class that shows this document is outside the product.";
 }
 
+/** True when the document is one the Arabic editor writes and is still
+ * being written or reviewed. */
+function editorIsAuthor(d: D): boolean {
+  return marketingCatalogueEntry(d.artifact)?.producer === ED
+    && ["draft", "changes-requested", "in-review"].includes(d.status);
+}
+
 function waiting(steps: readonly MarketingStep[]): string {
   return steps.map((s) => `${s.kind} by ${s.by}`).join(", ");
 }
@@ -190,6 +211,20 @@ function movesFor(d: D, f: F):
   const service = marketingServiceOf(d.artifact);
   const inScope = service !== undefined && f.scope.includes(service);
   const blocked: MarketingBlocked[] = [];
+  const writer = d.carriesArabic === true && editorIsAuthor(d);
+  if (writer) {
+    return { steps: [], blocked: [{ ...id, why: "The Arabic editor is the "
+      + "author, so cannot review the Arabic it carries." }] };
+  }
+  const barred = marketingIsPaidArtifact(d.artifact)
+    ? marketingPaidReason(f.paidAdvertising) : null;
+  if (barred !== null) {
+    if (all.length > 0) {
+      blocked.push({ ...id, why: `out of scope: ${barred}; it was waiting `
+        + `for ${waiting(all)}` });
+    }
+    return { steps: [], blocked };
+  }
   const stuck = product && all.length === 0 ? unshown(d) : null;
   if (stuck !== null) blocked.push({ ...id, why: stuck });
   let keep = product ? all : [];

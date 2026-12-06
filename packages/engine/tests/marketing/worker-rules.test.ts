@@ -7,7 +7,7 @@ import {
 import * as rules from "../../src/marketing/worker-rules";
 import {
   marketingAmountMatches, marketingClassMayCarry, marketingHoldCanChange,
-  marketingLevelStops, marketingQuotaCount,
+  marketingChangedOnly, marketingLevelStops, marketingQuotaCount,
   marketingQuotaWindowStart, marketingRateLimitWait, marketingRetryWait,
 } from "../../src/marketing";
 
@@ -107,5 +107,27 @@ describe("no rule throws", () => {
       for (const a of [[x], [x, {}], [x, null], [{}, x], [null, x],
         [x, x, x]]) expect(() => fn(...a)).not.toThrow();
     }), { numRuns: 300 });
+  });
+});
+
+describe("what a change may touch", () => {
+  const spec = { id: "a", platform: { platform: "meta-ads" },
+    common: { total: "400.00", objective: "traffic", placements: ["feed"],
+      budget: { amount: "1.00", per: "day" } } };
+  const withCommon = (c: object) => ({ ...spec,
+    common: { ...spec.common, ...c } });
+  it("accepts a difference only in a named field", () => {
+    expect(marketingChangedOnly(spec, withCommon({ placements: ["x"] }),
+      ["placements"])).toBe(true);
+    expect(marketingChangedOnly(spec, spec, ["placements"])).toBe(true);
+  });
+  it("refuses any other difference", () => {
+    expect(marketingChangedOnly(spec, withCommon({ total: "30.00" }),
+      ["placements"])).toBe(false);
+    expect(marketingChangedOnly(spec, withCommon({ objective: "sales" }),
+      ["placements"])).toBe(false);
+    expect(marketingChangedOnly(spec, { ...spec, id: "b" },
+      ["placements"])).toBe(false);
+    expect(marketingChangedOnly(null, spec, [])).toBe(false);
   });
 });

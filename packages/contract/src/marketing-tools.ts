@@ -9,6 +9,10 @@ import {
   MARKETING_ACTION_CLASSES,
   MarketingActionClassId,
 } from "./marketing-policy";
+import { MarketingId } from "./marketing-id";
+import { MARKETING_CLASS_PAYLOADS }
+  from "./marketing-product-class-payloads";
+import { MarketingPayloadBody } from "./marketing-product-payload";
 import { marketingSchemaFor } from "./marketing-registry";
 import { MarketingStandingReleaseRecordId }
   from "./marketing-standing-release";
@@ -102,12 +106,41 @@ export const MarketingSignoffDecideInput = z.strictObject({
 export type MarketingSignoffDecideInput =
   z.infer<typeof MarketingSignoffDecideInput>;
 
-/** The host judges the action against the release policy; the door. */
+type Request = {
+  action: string; payload?: { type: string } | undefined;
+  post?: string | undefined;
+};
+
+/** What a request carries must be what its class may carry. */
+function checkPayload(v: Request, ctx: Ctx) {
+  const carried = (MARKETING_CLASS_PAYLOADS as Record<string,
+    readonly { payload: string }[]>)[v.action]?.map((p) => p.payload) ?? [];
+  if (v.payload && v.post) {
+    fail(ctx, ["post"], "a post is named or a payload is given, not both");
+  }
+  if (v.payload && !carried.includes(v.payload.type)) {
+    fail(ctx, ["payload", "type"], `${v.action} cannot carry it`);
+  }
+  if (v.post && !carried.includes("post")) {
+    fail(ctx, ["post"], `${v.action} carries no post`);
+  }
+  if (!v.payload && !v.post && carried.length > 0) {
+    fail(ctx, ["payload"], `${v.action} carries a payload: give it`);
+  }
+}
+
+/** The host judges the action against the release policy; the door.
+ * `payload` is what the action would do: the host stores it and works
+ * out its hash, so the agent never supplies one. It may be left out
+ * only for a class that carries none (a show of a document, named by
+ * `ref`) and for a post already stored, named by `post`. */
 export const MarketingReleaseRequestInput = z.strictObject({
   client,
   action: MarketingActionClassId,
   summary: note,
   ref: MarketingRef.optional(),
+  payload: MarketingPayloadBody.optional(),
+  post: MarketingId.optional(),
   standingRelease: MarketingStandingReleaseRecordId.optional(),
   amount: Money.optional(),
   audience: text(1, 300).optional(),
@@ -117,6 +150,7 @@ export const MarketingReleaseRequestInput = z.strictObject({
   if (c?.kind === "paid" && v.amount === undefined) {
     fail(ctx, ["amount"], `${v.action} spends money: state the amount`);
   }
+  checkPayload(v, ctx);
 });
 export type MarketingReleaseRequestInput =
   z.infer<typeof MarketingReleaseRequestInput>;
@@ -194,7 +228,9 @@ export const MARKETING_TOOLS = {
   signoff_decide: { input: MarketingSignoffDecideInput,
     description: "Pass or return a version you sign off or approve." },
   release_request: { input: MarketingReleaseRequestInput,
-    description: "Ask to act outwardly; the host applies the policy." },
+    description: "Ask to act outwardly, with what the action would do as "
+      + "its payload (or the stored post, or a document to show); the "
+      + "host stores it, hashes it and applies the policy." },
   task_update: { input: MarketingTaskUpdateInput,
     description: "Say a task has started, is blocked or is done." },
   escalate: { input: MarketingEscalateInput,

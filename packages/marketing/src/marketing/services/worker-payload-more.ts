@@ -4,10 +4,14 @@
 // to the records it names. Outside words (a conversation) are only
 // ever looked up by id here, never copied anywhere an agent reads.
 import {
-  MarketingCampaignSpec, type MarketingAction, type MarketingConversation,
-  type MarketingPayloadBody, type MarketingPost,
+  MarketingCampaignSpec, marketingPayloadHash, type MarketingAction,
+  type MarketingConversation,
+  type MarketingPayloadBody, type MarketingPlatformCampaign,
+  type MarketingPost,
 } from "@payroll/contract";
-import { marketingFils, marketingMoneyOf } from "@payroll/engine/marketing";
+import {
+  marketingChangedOnly, marketingFils, marketingMoneyOf,
+} from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
 import type {
   MarketingPayloadCode, MarketingWorkerPayload,
@@ -69,27 +73,62 @@ async function campaignOf(store: MarketingStore, a: MarketingAction,
   return s.ok ? { campaign: c.record, spec: s.record } : undefined;
 }
 
-/** The stored spec with the changes, and nothing that sets the total,
- * the status or the objective may differ from what is stored. */
-function changed(spec: MarketingCampaignSpec,
-  body: Body<"update-campaign">): MarketingCampaignSpec | undefined {
-  const { name: _n, ...rest } = body.changes;
+type Changes = Body<"update-campaign">["changes"];
+
+/** The spec with changes laid over it; null if the result is not a spec. */
+function laid(spec: MarketingCampaignSpec, changes: Changes) {
+  const { name: _n, ...rest } = changes;
   const next = MarketingCampaignSpec.safeParse({ ...spec,
     common: { ...spec.common, ...rest } });
-  const same = next.success && next.data.common.total === spec.common.total
-    && next.data.common.objective === spec.common.objective
-    && next.data.statusAtCreation === spec.statusAtCreation;
-  return same ? next.data : undefined;
+  return next.success ? next.data : null;
+}
+
+/** The campaign as the platform has it now: the spec it was created
+ * from (which must still be the one released), with the changes of
+ * every update carried out since, in order. The stored spec is never
+ * taken on trust. */
+async function platformSpec(store: MarketingStore, a: MarketingAction,
+  c: MarketingPlatformCampaign): Promise<MarketingCampaignSpec | null> {
+  const list = await store.list(a.client, "action");
+  const s = await store.get(a.client, "campaign-spec", c.spec);
+  if (!list.ok || !s.ok) return null;
+  const done = list.records.map((x) => x.record)
+    .filter((x) => x.state === "done");
+  const made = done.find((x) => x.payload.type === "campaign"
+    && x.item?.type === "campaign" && x.item.id === c.id);
+  const same = made !== undefined && made.payload.ref === c.spec
+    && made.payload.hash === marketingPayloadHash("campaign", s.record)
+    && s.record.common.total === c.total;
+  if (!same) return null;
+  let spec: MarketingCampaignSpec | null = s.record;
+  const past = done.filter((x) => x.payload.type === "update-campaign")
+    .sort((x, y) => doneAt(x).localeCompare(doneAt(y))
+      || x.id.localeCompare(y.id));
+  for (const u of past) {
+    const r = await store.get(a.client, "payload", u.payload.ref);
+    const b = r.ok ? r.record.body : undefined;
+    if (b?.type === "update-campaign" && b.campaign === c.id && spec) {
+      spec = laid(spec, b.changes);
+    }
+  }
+  return spec;
+}
+
+function doneAt(a: MarketingAction): string {
+  const at = (a.answerData as { at?: unknown } | null)?.at;
+  return typeof at === "string" ? at : a.dueAt;
 }
 
 async function update(store: MarketingStore, a: MarketingAction,
   body: Body<"update-campaign">): Promise<Out> {
   const c = await campaignOf(store, a, body.campaign);
   if (!c) return no("payload-unreadable", "the campaign is not stored");
-  const spec = changed(c.spec, body);
-  return spec ? { payload: { op: "updateCampaign",
-    campaign: c.campaign, spec, body } }
-    : no("payload-mismatch", "a change would touch total, status or goal");
+  const before = await platformSpec(store, a, c.campaign);
+  const spec = before ? laid(before, body.changes) : null;
+  const named = Object.keys(body.changes);
+  return before && spec && marketingChangedOnly(before, spec, named)
+    ? { payload: { op: "updateCampaign", campaign: c.campaign, spec, body } }
+    : no("payload-mismatch", "the campaign is not as it was released");
 }
 
 async function raise(store: MarketingStore, a: MarketingAction,

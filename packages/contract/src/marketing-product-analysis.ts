@@ -1,7 +1,8 @@
 // The analysis of a media file: fourteen parts, each marked present
 // or missing so that "not checked" is never read as "pass".
 import { z } from "zod";
-import { Id, Timestamp, text } from "./primitives";
+import { Timestamp, text } from "./primitives";
+import { MarketingId } from "./marketing-id";
 import {
   MarketingClientId,
   MarketingFileRef,
@@ -155,7 +156,7 @@ const Parts = {
 /** The analysis of one file: the twelve inputs and two more. The
  * viewer's report inside it is for the same file. Key: its id. */
 export const MarketingAnalysis = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   file: MarketingFileRef,
   analysedAt: Timestamp,
@@ -173,14 +174,14 @@ export type MarketingAnalysis = z.infer<typeof MarketingAnalysis>;
 /** What an Arabic check looked at, by which check, with what result.
  * Key: its id. */
 export const MarketingArabicCheck = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
-  piece: Id,
+  piece: MarketingId,
   subject: z.enum(["words", "speech"]),
   check: z.enum([
     "grammar-and-agreement", "register", "numerals", "mixed-direction",
     "back-translation", "speech-transcript", "viewer-listening",
-    "brand-sheet",
+    "brand-sheet", "lettering", "client-confirmation",
   ]),
   checker: text(1, 80),
   result: z.enum(["passed", "failed", "unsure"]),

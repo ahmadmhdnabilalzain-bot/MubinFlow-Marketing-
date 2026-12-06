@@ -1,0 +1,144 @@
+// What waits for a signed-in person: documents the engine says the
+// client must act on, stored actions that still need a person's
+// release, and tasks an agent could not finish.
+import type {
+  MarketingAction, MarketingRelease, MarketingStoredDocument,
+} from "@payroll/contract";
+import {
+  marketingConditions, marketingLevel, marketingMayCarryOut,
+  marketingMayCarryOutBatch, marketingNextSteps,
+  type MarketingBatchInput, type MarketingHaveDoc,
+} from "@payroll/engine/marketing";
+import { marketingOk, type MarketingStoreOps } from "../ports";
+import { marketingMajorOf } from "./queue-docs";
+import {
+  marketingGatherFacts, type MarketingFacts, type MarketingItemFacts,
+} from "./queue-facts";
+import {
+  marketingActRefuse, marketingPersonKind, type MarketingActAnswer,
+} from "./queue-types";
+import {
+  marketingActionEntry, marketingDocumentEntry, marketingTaskEntry,
+  type MarketingQueueEntry,
+} from "./queue-view";
+
+type Reads = Pick<MarketingStoreOps, "get" | "list">;
+type Seat = { kind: "client" | "operator" | null; owner: boolean };
+const OPEN = ["stored", "held", "awaiting-holder"];
+
+function haveOf(d: MarketingStoredDocument): MarketingHaveDoc {
+  const e = d.envelope;
+  return { artifact: e.artifact, version: e.version, status: e.status,
+    clientApproved: e.clientApproval !== undefined,
+    ...(d.period === undefined ? {} : { period: d.period }),
+    ...(d.key === undefined ? {} : { key: d.key }),
+    reviewedBy: e.reviews.map((r) => r.by),
+    approved: e.approval !== undefined };
+}
+
+async function documentEntries(r: Reads, client: string, today: string,
+  seat: Seat): Promise<MarketingQueueEntry[]> {
+  const [docs, sw, sc, st] = await Promise.all([r.list(client, "document"),
+    r.get(client, "switch", client), r.get(client, "scope",
+      today.slice(0, 7)), r.list(client, "standing-release")]);
+  if (!docs.ok || !sw.ok || !sc.ok || !st.ok) return [];
+  const lvl = marketingLevel({ review: sw.record.review,
+    planApproved: sw.record.planApproved, pauses: sw.record.pauses });
+  const held = marketingConditions({ inScope: sc.record.inScope,
+    planIds: [], declared: [] });
+  if (!lvl.ok || !held.ok) return [];
+  const steps = marketingNextSteps(docs.records.map((d) =>
+    haveOf(d.record)), { client, period: today.slice(0, 7), today,
+    level: lvl.level, scope: sc.record.inScope, conditions: held.held,
+    major: marketingMajorOf(docs.records.map((x) => x.record)),
+    standing: st.records.map((x) => x.record),
+    ...(lvl.why ? { hold: lvl.why.reason === "paused" ? "paused" as const
+      : "no-plan" as const } : {}) });
+  if (!steps.ok) return [];
+  return steps.steps.filter((s) => s.person === "client").map((s) => {
+    const d = docs.records.find((x) => x.record.envelope.artifact
+      === s.artifact && x.record.envelope.version === s.version
+      && x.record.period === s.period && x.record.key === s.key);
+    return marketingDocumentEntry(client, s,
+      seat.kind === "client" && seat.owner,
+      d ? { status: d.record.envelope.status, body: d.record.body } : null);
+  });
+}
+
+/** Which of the asked kinds still has to release: a kind has released
+ * when the engine, given only that kind's releases, finds nothing wrong
+ * with them and misses only the other kind's. */
+function stillWaiting(a: MarketingAction, item: MarketingItemFacts,
+  g: MarketingFacts, releases: MarketingRelease[],
+  persons: readonly ("client" | "operator")[]) {
+  if (persons.length < 2) return persons;
+  return persons.filter((p) => {
+    const mine = releases.filter((r) => r.personKind === p
+      && r.actions.some((x) => x.action === a.id));
+    if (mine.length === 0) return true;
+    const own = marketingMayCarryOut({ action: a, flags: item.flags,
+      releases: mine, facts: { ...item.facts, ...(item.usage
+        ? { usage: item.usage } : {}), ...(g.spend ? { spend: g.spend }
+        : {}) } });
+    return own.ok || own.code !== "no-release";
+  });
+}
+
+async function actionEntries(r: Reads, client: string, seat: Seat,
+  clock: Parameters<typeof marketingGatherFacts>[1]):
+  Promise<MarketingQueueEntry[]> {
+  const acts = await r.list(client, "action", (a) => OPEN.includes(a.state));
+  const rels = await r.list(client, "release");
+  if (!acts.ok || !rels.ok || acts.records.length === 0) return [];
+  const every = acts.records.map((x) => x.record);
+  const g = await marketingGatherFacts(r, clock, client, every);
+  if (!g.ok) return [];
+  // what waits: an action that awaits a person, a held one, a flagged one
+  const list = every.filter((a) => a.allowedBy.by === "awaiting"
+    || a.state === "held" || g.facts.items.get(a.id)!.flags.length > 0);
+  if (list.length === 0) return [];
+  const releases = rels.records.map((x) => x.record);
+  const input: MarketingBatchInput = { usage: g.facts.usage,
+    ...(g.facts.spend ? { spend: g.facts.spend } : {}),
+    items: list.map((a) => ({ action: a, releases,
+      flags: g.facts.items.get(a.id)!.flags,
+      facts: g.facts.items.get(a.id)!.facts })) };
+  const out = marketingMayCarryOutBatch(input);
+  if (!out.ok) return [];
+  return Promise.all(out.results.flatMap((x) => {
+    const a = list.find((y) => y.id === x.action) as MarketingAction;
+    const ans = x.answer;
+    if (ans.ok || !("persons" in ans) || !ans.persons) return [];
+    const item = g.facts.items.get(a.id)!;
+    return stillWaiting(a, item, g.facts, releases, ans.persons)
+      .map((p) => marketingActionEntry(r, a, { person: p,
+      canAct: seat.kind === p && (p !== "client" || seat.owner),
+      why: { code: ans.code, message: ans.message, flags:
+        g.facts.items.get(a.id)!.flags } }));
+  }));
+}
+
+async function taskEntries(r: Reads, client: string, seat: Seat) {
+  const t = await r.list(client, "task", (x) => x.state === "blocked");
+  return t.ok ? t.records.map((x) => marketingTaskEntry(client, x.record,
+    seat.kind === "operator")) : [];
+}
+
+/** Everything that waits in one client's queue, for one seat. */
+export async function marketingClientQueue(
+  r: Reads, clock: Parameters<typeof marketingGatherFacts>[1],
+  client: string, signer: { role: string }, today: string,
+): Promise<MarketingActAnswer<{ entries: MarketingQueueEntry[] }>> {
+  const seat: Seat = { kind: marketingPersonKind(signer as never),
+    owner: signer.role === "client-owner" };
+  try {
+    const all = (await Promise.all([documentEntries(r, client, today, seat),
+      actionEntries(r, client, seat, clock), taskEntries(r, client, seat),
+    ])).flat();
+    all.sort((a, b) => (a.until ?? "~").localeCompare(b.until ?? "~")
+      || a.id.localeCompare(b.id));
+    return marketingOk({ entries: all });
+  } catch {
+    return marketingActRefuse("internal-error", "the queue was not read");
+  }
+}

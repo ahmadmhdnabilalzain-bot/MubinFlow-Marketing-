@@ -1,7 +1,8 @@
 // One line of the audit trail: who did what, to what, and the hash
 // of the entry before it, so a change or a removal shows.
 import { z } from "zod";
-import { Id, Timestamp } from "./primitives";
+import { Timestamp } from "./primitives";
+import { MarketingId } from "./marketing-id";
 import { MarketingAgentId } from "./marketing-org";
 import {
   MarketingClientId,
@@ -12,7 +13,7 @@ import {
 /** The kinds of move the trail records. */
 export const MarketingAuditKind = z.enum([
   "move", "release", "action", "charge", "link", "switch", "setting",
-  "secret",
+  "secret", "arabic-confirmation", "arabic-check",
 ]);
 export type MarketingAuditKind = z.infer<typeof MarketingAuditKind>;
 
@@ -32,7 +33,7 @@ export const MarketingAuditEntry = z.strictObject({
   who: MarketingAuditWho,
   at: Timestamp,
   kind: MarketingAuditKind,
-  refersTo: z.array(Id).min(1),
+  refersTo: z.array(MarketingId).min(1),
   previousHash: MarketingHash,
   hash: MarketingHash,
 }).superRefine((e, ctx) => {

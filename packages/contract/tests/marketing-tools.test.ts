@@ -6,6 +6,8 @@ import {
   marketingSchemaFor,
 } from "../src/marketing-registry";
 import { MarketingArtifactId } from "../src/marketing-org";
+import { MARKETING_CLASS_PAYLOADS }
+  from "../src/marketing-product-class-payloads";
 import {
   MARKETING_TOOLS,
   MarketingArtifactReadInput,
@@ -196,10 +198,32 @@ describe("release_request", () => {
     if (!c) throw new Error(`no ${kind} class in the policy data`);
     return c.id;
   };
+  const POST = "0a0b0c0d-0000-4000-8000-00000000000a";
+  const BODIES: Record<string, object> = {
+    pause: { type: "pause", target: { kind: "campaign", id: POST } },
+    "remove-post": { type: "remove-post", post: POST,
+      platformPostIdData: "p-1" },
+    reply: { type: "reply", conversation: POST, words: "Thanks",
+      replyClass: "thanks" },
+    "raise-campaign-total": { type: "raise-campaign-total",
+      campaign: POST, newTotal: "500.00" },
+  };
+  /** What a class needs: a stored post, a body, or nothing. */
+  const need = (action: string): object => {
+    const carried = (MARKETING_CLASS_PAYLOADS as unknown as Record<string,
+      { payload: string }[]>)[action]!.map((c) => c.payload);
+    if (carried.length === 0) return {};
+    if (carried.includes("post")) return { post: POST };
+    const type = carried.find((t: string) => BODIES[t]);
+    return type ? { payload: BODIES[type] } : {};
+  };
   const base = (action: string, extra: object = {}) => ({
-    client: "Test Clinic", action, summary: "Do the thing", ...extra });
+    client: "Test Clinic", action, summary: "Do the thing",
+    ...need(action), ...extra });
   it("needs the amount when the class is paid, at amount", () => {
-    const paid = pickClass("paid");
+    const paid = "spend-above-client-budget";
+    expect(MARKETING_ACTION_CLASSES.find((c: { id: string }) =>
+      c.id === paid)?.kind).toBe("paid");
     expect(at(MarketingReleaseRequestInput, base(paid))).toBe("amount");
     expect(issues(MarketingReleaseRequestInput,
       base(paid, { amount: "250.00" }))).toEqual([]);
@@ -227,6 +251,55 @@ describe("release_request", () => {
   ])("rejects %s, at its path", (_n, extra, p) => {
     expect(at(MarketingReleaseRequestInput,
       base(pickClass("public"), extra))).toBe(p);
+  });
+});
+
+describe("release_request payload", () => {
+  const POST = "0a0b0c0d-0000-4000-8000-00000000000a";
+  const req = (action: string, extra: object = {}) => ({
+    client: "Test Clinic", action, summary: "Do it", ...extra });
+  const pause = { type: "pause", target: { kind: "schedule", id: POST } };
+  it("takes a pause body for a pausing class", () => {
+    expect(issues(MarketingReleaseRequestInput,
+      req("pause-own-campaign", { payload: pause }))).toEqual([]);
+  });
+  it("needs the payload where the class carries one", () => {
+    expect(at(MarketingReleaseRequestInput, req("pause-own-campaign")))
+      .toBe("payload");
+  });
+  it("takes a stored post, named by its id, for a post class", () => {
+    expect(issues(MarketingReleaseRequestInput,
+      req("publish-post-in-released-calendar", { post: POST })))
+      .toEqual([]);
+  });
+  it("refuses a stored post for a class that carries none", () => {
+    expect(at(MarketingReleaseRequestInput,
+      req("pause-own-campaign", { post: POST }))).toBe("post");
+  });
+  it("refuses a payload of a type the class does not carry", () => {
+    expect(at(MarketingReleaseRequestInput,
+      req("take-down-own-post", { payload: pause }))).toBe("payload.type");
+  });
+  it("refuses a payload and a post together", () => {
+    expect(at(MarketingReleaseRequestInput,
+      req("pause-own-campaign", { payload: pause, post: POST })))
+      .toBe("post");
+  });
+  it("refuses a hash the agent supplies", () => {
+    expect(at(MarketingReleaseRequestInput,
+      req("pause-own-campaign", { payload: pause, hash: "a".repeat(64) })))
+      .toBe("");
+  });
+  it("needs no payload for a show of a document", () => {
+    const shown = MARKETING_ACTION_CLASSES.find(
+      (c: { kind: string }) => c.kind === "shown-to-client")!.id;
+    expect(issues(MarketingReleaseRequestInput, req(shown, { ref })))
+      .toEqual([]);
+  });
+  it("refuses a payload body that is broken, at its path", () => {
+    expect(at(MarketingReleaseRequestInput, req("pause-own-campaign",
+      { payload: { type: "pause", target: { kind: "campaign", id: "X" } } })))
+      .toMatch(/^payload/);
   });
 });
 

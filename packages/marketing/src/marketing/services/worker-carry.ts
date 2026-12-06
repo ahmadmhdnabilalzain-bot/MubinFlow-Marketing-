@@ -14,6 +14,9 @@ import {
 } from "./worker-finish";
 import type { MarketingWorkerReserve } from "./worker-store";
 import type { MarketingWorkerPayload } from "./worker-payload";
+import {
+  MARKETING_PLATFORM_ID, marketingWorkerCampaignRecord,
+} from "./worker-campaign";
 
 type Lease = { action: MarketingAction; version: number };
 type Fail = { ok: false; code: string; wait?: unknown };
@@ -25,12 +28,12 @@ const KNOWN = ["invalid-input", "not-permitted", "operation-not-offered",
   "rate-limited", "token-lapsed", "platform-error"];
 
 const Good = z.looseObject({ ok: z.literal(true) });
-const Id = z.string().min(1).max(200);
+const Ref = z.string().regex(MARKETING_PLATFORM_ID);
 const SHAPE = {
-  publish: Good.extend({ platformPostId: Id,
+  publish: Good.extend({ platformPostId: Ref,
     status: z.enum(["published", "awaiting-holder-confirmation"]) }),
   campaign: Good.extend({ campaign: MarketingPlatformCampaign }),
-  audience: Good.extend({ platformAudienceId: Id }),
+  audience: Good.extend({ platformAudienceId: Ref }),
   plain: Good,
 };
 const Bad = z.looseObject({ ok: z.literal(false),
@@ -102,16 +105,26 @@ Promise<{ ok: true; data: Record<string, unknown> } | Fail> {
   } catch {
     return { ok: false, code: "platform-error" };
   }
-  const bad = Bad.safeParse(raw);
-  if (bad.success) {
-    const code = KNOWN.includes(bad.data.code) ? bad.data.code
-      : "platform-error";
-    return { ok: false, code, wait: bad.data.retryAfterSeconds };
+  return parsed(raw, p);
+}
+
+/** An answer parsed; a getter that throws is a platform error. */
+function parsed(raw: unknown, p: MarketingWorkerPayload):
+{ ok: true; data: Record<string, unknown> } | Fail {
+  try {
+    const bad = Bad.safeParse(raw);
+    if (bad.success) {
+      const code = KNOWN.includes(bad.data.code) ? bad.data.code
+        : "platform-error";
+      return { ok: false, code, wait: bad.data.retryAfterSeconds };
+    }
+    const good = shapeOf(p).safeParse(raw);
+    if (!good.success) return { ok: false, code: "platform-error" };
+    const { ok: _ok, ...data } = good.data;
+    return { ok: true, data };
+  } catch {
+    return { ok: false, code: "platform-error" };
   }
-  const good = shapeOf(p).safeParse(raw);
-  if (!good.success) return { ok: false, code: "platform-error" };
-  const { ok: _ok, ...data } = good.data;
-  return { ok: true, data };
 }
 
 function later(c: MarketingWorkerCtx, minutes: number): string {
@@ -141,9 +154,30 @@ Promise<MarketingWorkerResult> {
     ...(lapsed ? { persons: ["client", "operator"] as const } : {}) });
 }
 
+/** The platform's total for a campaign, read through the connector. */
+async function platformTotal(c: MarketingWorkerCtx, a: MarketingAction,
+  camp: { platformCampaignIdData: string; platform: string }) {
+  const r = await c.deps.connector.read(a.client, { client: a.client,
+    platform: camp.platform, question: "structure",
+    about: camp.platformCampaignIdData }).catch(() => undefined);
+  const seen = r?.ok ? Totals.safeParse(r.answer.data) : undefined;
+  return seen?.success ? seen.data.campaigns[camp.platformCampaignIdData]
+    ?.total : undefined;
+}
+const Totals = z.looseObject({ campaigns: z.record(z.string(),
+  z.looseObject({ total: z.string() })) });
+
+/** What the run knows when it carries one action out. */
+export type MarketingWorkerCarryRun = {
+  /** The ceiling a boost is sent with: what was released for its post. */
+  total: string; reserve: MarketingWorkerReserve | undefined;
+  /** Whether the platform holds campaigns to their totals. */
+  enforced: boolean; again: boolean;
+};
+
 /** The records a carried-out action changes beside itself. */
-function marketingWorkerWrites(p: MarketingWorkerPayload,
-  data: Record<string, unknown>) {
+function writesOf(p: MarketingWorkerPayload, data: Record<string, unknown>,
+  camp: MarketingPlatformCampaign | undefined) {
   const pid = data["platformPostId"];
   if (p.op === "publish" && typeof pid === "string") {
     const awaiting = data["status"] === "awaiting-holder-confirmation";
@@ -153,29 +187,71 @@ function marketingWorkerWrites(p: MarketingWorkerPayload,
   if (p.op === "removePost") {
     return { post: { ...p.post, state: "removed" as const } };
   }
-  const campaign = data["campaign"];
-  return CAMPAIGN.includes(p.op) && campaign
-    ? { campaign: campaign as never } : {};
+  return camp && p.op !== "updateCampaign" ? { campaign: camp } : {};
 }
 
-/** Calls the connector for a claimed action and ends its turn. The
- * platform's own ceiling for a boost is the period's budget, which the
- * engine has already checked the action against. */
+/** The ids of an answer, validated, kept as given. */
+function keptIds(data: Record<string, unknown>,
+  camp: MarketingPlatformCampaign | undefined) {
+  const out: Record<string, string> = {};
+  for (const k of ["platformPostId", "platformAudienceId"]) {
+    if (typeof data[k] === "string") out[k] = data[k] as string;
+  }
+  return camp ? { ...out, campaignId: camp.id } : out;
+}
+
+const CHANGES = ["createCampaign", "activate", "pause", "updateCampaign",
+  "raiseTotal"];
+
+/** A raise already made on the platform ends done without a call. */
+async function raised(c: MarketingWorkerCtx, lease: Lease,
+  p: Extract<MarketingWorkerPayload, { op: "raiseTotal" }>,
+  run: MarketingWorkerCarryRun): Promise<MarketingWorkerResult | undefined> {
+  if (!run.again) return undefined;
+  const a = lease.action;
+  const seen = await platformTotal(c, a, p.campaign);
+  if (seen !== p.total) return undefined;
+  const campaign = { ...p.campaign, total: p.total };
+  return marketingWorkerFinish(c, lease, { attempts: Math.max(1, a.attempts),
+    outcome: "done", code: "already-done", writes: { campaign },
+    answer: { confirmed: true } });
+}
+
+/** An answer that changed more than its operation can: held, the
+ * operator told, nothing of it stored. */
+const wrong = (c: MarketingWorkerCtx, lease: Lease,
+  giving: MarketingWorkerReserve | undefined) => marketingWorkerFinish(c,
+  lease, { attempts: lease.action.attempts + 1, outcome: "held",
+    code: "platform-answer-wrong", tell: true,
+    ...(giving ? { giving } : {}) });
+
+/** Calls the connector for a claimed action and ends its turn. */
 export async function marketingWorkerCarry(
   c: MarketingWorkerCtx, cap: MarketingWorkerCapability, lease: Lease,
-  p: MarketingWorkerPayload, run: { budget: string | undefined;
-    reserve: MarketingWorkerReserve | undefined },
+  p: MarketingWorkerPayload, run: MarketingWorkerCarryRun,
 ): Promise<MarketingWorkerResult> {
   const a = lease.action;
-  const r = await answered(c, cap, a, p, run.budget ?? a.amount ?? "0.00");
+  if (p.op === "raiseTotal") {
+    const done = await raised(c, lease, p, run);
+    if (done) return done;
+  }
+  const r = await answered(c, cap, a, p, run.total);
   if (!r.ok) return failed(c, lease, r, run.reserve);
+  const got = CHANGES.includes(p.op)
+    ? marketingWorkerCampaignRecord(p, r.data["campaign"] as never,
+      run.enforced) : undefined;
+  const fresh = p.op === "createCampaign" && got
+    ? await c.deps.store.get(a.client, "platform-campaign", got.id) : undefined;
+  if (CHANGES.includes(p.op) && (!got || fresh?.ok)) {
+    return wrong(c, lease, run.reserve);
+  }
   const awaiting = r.data["status"] === "awaiting-holder-confirmation";
-  const made = p.op === "createCampaign"
-    ? (r.data["campaign"] as { id: string }).id : undefined;
   return marketingWorkerFinish(c, lease, { attempts: a.attempts + 1,
     outcome: awaiting ? "awaiting-holder" : "done", answer: r.data,
-    writes: marketingWorkerWrites(p, r.data),
+    keep: keptIds(r.data, got ?? undefined),
+    writes: writesOf(p, r.data, got ?? undefined),
     // The done action names the campaign it made, so the spend rule
     // counts that money once, as the campaign's enforced total.
-    ...(made ? { item: { type: "campaign" as const, id: made } } : {}) });
+    ...(p.op === "createCampaign" && got
+      ? { item: { type: "campaign" as const, id: got.id } } : {}) });
 }

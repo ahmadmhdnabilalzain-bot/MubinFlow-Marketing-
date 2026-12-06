@@ -7,7 +7,7 @@
 // standing, and a flag that cannot be read is a refusal.
 import { z } from "zod";
 import {
-  Id, MarketingAgentId, MarketingClientId, MarketingNeverId,
+  MarketingAgentId, MarketingClientId, MarketingId, MarketingNeverId,
 } from "@payroll/contract";
 import {
   marketingFlagAction, marketingFlagAudience, marketingFlagConsent,
@@ -34,15 +34,18 @@ export * from "./flagger-raise";
 export type { MarketingStoredFlag } from "./flagger-store";
 export type { MarketingTextOutcome } from "./flagger-text";
 
-const Action = z.strictObject({ client: MarketingClientId, action: Id });
+const Action = z.strictObject({ client: MarketingClientId,
+  action: MarketingId });
 const Type = z.enum(["action", "incoming"]);
-const Facts = z.strictObject({ client: MarketingClientId, subject: Id,
+const Facts = z.strictObject({ client: MarketingClientId,
+  subject: MarketingId,
   subjectType: Type, agent: MarketingAgentId,
   rule: z.enum(MARKETING_FLAG_RULES),
   facts: z.unknown() });
-const Host = z.strictObject({ client: MarketingClientId, subject: Id,
+const Host = z.strictObject({ client: MarketingClientId,
+  subject: MarketingId,
   subjectType: Type, agent: MarketingAgentId, flag: MarketingNeverId,
-  ref: Id.optional() });
+  ref: MarketingId.optional() });
 
 const RULES: Record<(typeof MARKETING_FLAG_RULES)[number],
   (f: unknown) => MarketingRaised> = {
@@ -106,10 +109,8 @@ export function marketingFlagger(
       if (!p.success) return bad("client and action ids are needed");
       const a = await load(p.data.client, p.data.action);
       if (!a) return marketingRefuse("not-found", "no such action");
-      const day = await ports.clock.localDate();
-      if (!day.ok) return marketingRefuse("no-clock", "the clock is down");
       const raises = [...await marketingActionRaises(ports.store, a.client,
-        a, day.date), ...await unclassified(a)];
+        a), ...await unclassified(a)];
       const made = await marketingRaiseAll(env, a.client,
         { type: "action", id: a.id }, raises, { kind: "agent",
           agent: a.agent }, "rule");

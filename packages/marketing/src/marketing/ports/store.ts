@@ -5,7 +5,8 @@ import type {
   MarketingAction, MarketingInvoiceNumber,
 } from "@payroll/contract";
 import type {
-  MarketingBillingCapability, MarketingWorkerCapability,
+  MarketingBillingCapability, MarketingRunCapability,
+  MarketingWorkerCapability,
 } from "./capability";
 import type { MarketingAnswer } from "./common";
 import type {
@@ -78,10 +79,16 @@ export interface MarketingStoreOps {
 /** The invoice number record is the contract's. */
 export type { MarketingInvoiceNumber };
 
-/** The run lease of one client: who runs it, and until when. */
+/** The run lease of one client for one purpose (`worker` by default;
+ * `orchestrator`, `sync`, ...): who runs it, and until when. */
 export type MarketingRunLease = {
-  client: string; owner: string; expiresAt: string;
+  client: string; purpose: string; owner: string; expiresAt: string;
 };
+
+/** What may take a run lease: the worker's capability or the run
+ * capability. */
+export type MarketingLeaseCapability =
+  MarketingWorkerCapability | MarketingRunCapability;
 
 /** The Store: its operations, transactions and the operator view. */
 export interface MarketingStore extends MarketingStoreOps {
@@ -92,17 +99,22 @@ export interface MarketingStore extends MarketingStoreOps {
     step: (tx: MarketingStoreOps) => Promise<
       MarketingAnswer<T, string>>,
   ): Promise<MarketingAnswer<T, string>>;
-  /** Takes the run lease of a client for `owner` for `ttlSeconds` of
-   * the Clock's time. Refused while another owner's lease is live;
-   * the same owner taking it again renews it. */
-  acquireRunLease(cap: MarketingWorkerCapability, client: string, input: {
-    owner: string; ttlSeconds: number }): R<{ lease: MarketingRunLease }>;
+  /** Takes the run lease of a client for one purpose (default
+   * `worker`) for `owner`, for `ttlSeconds` of the Clock's time. Leases
+   * of different purposes on one client do not block each other. Refused
+   * while another owner's lease of the same purpose is live; the same
+   * owner taking it again renews it. */
+  acquireRunLease(cap: MarketingLeaseCapability, client: string, input: {
+    owner: string; ttlSeconds: number; purpose?: string;
+  }): R<{ lease: MarketingRunLease }>;
   /** Extends a live lease for its owner. */
-  renewRunLease(cap: MarketingWorkerCapability, client: string, input: {
-    owner: string; ttlSeconds: number }): R<{ lease: MarketingRunLease }>;
+  renewRunLease(cap: MarketingLeaseCapability, client: string, input: {
+    owner: string; ttlSeconds: number; purpose?: string;
+  }): R<{ lease: MarketingRunLease }>;
   /** Gives a lease up; only its owner may. */
-  releaseRunLease(cap: MarketingWorkerCapability, client: string, input: {
-    owner: string }): R<object>;
+  releaseRunLease(cap: MarketingLeaseCapability, client: string, input: {
+    owner: string; purpose?: string;
+  }): R<object>;
   /** Issues the next invoice number for an issuer and a year, to a
    * charge, across all clients; a charge has one number, and a second
    * call for it answers the first (`created: false`). */
