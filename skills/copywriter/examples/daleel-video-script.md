@@ -66,7 +66,7 @@
 - Title and description: title "AC fixed: the technician calls first";
   description "Two-hour window, price agreed before work. Book on
   WhatsApp."
-- Variant: `dal_c0422`; control, which opens on the end state.
+- Variant: `dal_c0422`; control.
 
 ### dal_c0422_vid_9x16_ar_v1
 - Asset id: `dal_c0422_vid_9x16_ar_v1`, the Arabic of V1.
@@ -86,10 +86,7 @@
      is enough."
   On-screen cards: بارد من جديد · نتصل أولاً · نافذة ساعتين · السعر
   أولاً · احجز عبر واتساب.
-- Arabic register, digits and route: MSA-leaning with a friendly Gulf
-  voice; Western digits; original Arabic. The dialect stays MSA-leaning
-  because the status of rules on Emirati dialect in ads was not
-  confirmed [S70]; the voice talent reads it aloud before sign-off.
+- Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: احجز عبر واتساب, "Book on WhatsApp".
 - Form text: Not applicable: a video has no form.
 - Title and description: title "إصلاح التكييف: الفني يتصل أولاً",
@@ -127,8 +124,7 @@
   الفني يتصل بك قبل أن يأتي" ("With Daleel, the technician calls you
   before he comes"); lines 3 to 5 as V1 Arabic. Line 1:
   انتظرت فني التكييف طول اليوم؟ "Waited all day for the AC technician?"
-- Arabic register, digits and route: as V1 Arabic; "طول اليوم" is a
-  light Gulf touch; original Arabic.
+- Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: احجز عبر واتساب.
 - Form text: Not applicable: a video has no form.
 - Title and description: as V1 Arabic.
@@ -138,8 +134,8 @@
 | Claim | Type | Proof held | Status | Approver |
 |---|---|---|---|---|
 | Cold again | fact | shoot of a real job | supported | Khalid, owner |
-| Calls before he comes | fact | Not known | needs document | Khalid, owner |
-| Two-hour window | fact | Not known | needs document | Mariam, dispatcher |
+| Call first | fact | Not known: Open items | needs document | Khalid, owner |
+| Window | fact | Not known: Open items | needs document | Mariam, dispatcher |
 | Price agreed first | fact | quote form | supported | Khalid, owner |
 
 ## Policy and compliance
@@ -166,7 +162,7 @@
 | Item | Owner | Due |
 |---|---|---|
 | Native Arabic read-aloud by the voice talent | `account-manager` | - |
-| Confirm call-first and the two-hour window | Khalid, owner | - |
+| Confirm call-first and the two-hour window | Khalid, owner | 2026-12-13 |
 | Choose V1 or V2 as the lead | `creative-director` | - |
 
 ## Hand-off
