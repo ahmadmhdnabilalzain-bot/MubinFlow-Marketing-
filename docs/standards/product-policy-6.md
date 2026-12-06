@@ -1,0 +1,90 @@
+# The product policy map, part 6
+
+Part 6 of 6.
+
+#### `keyword-map`
+Service: search-keywords. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: research-dossier, marketing-strategy.
+
+#### `lifecycle-map`
+Service: email-and-messaging. Cadence: quarterly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: marketing-strategy, measurement-plan, access-checklist.
+
+#### `email-campaign`
+Service: email-and-messaging. Cadence: per-campaign.
+Client approval: unless-standing. Release: yes, by person.
+Screen: queue, with the action it feeds.
+Needs: marketing-strategy, copy-deliverable, measurement-plan, lifecycle-map,
+design-deliverable (email-carries-designs).
+
+#### `lifecycle-report`
+Service: email-and-messaging. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: lifecycle-map, email-campaign.
+
+#### `cro-audit`
+Service: conversion. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: marketing-strategy, performance-report.
+
+#### `experiment-plan`
+Service: conversion. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: cro-audit, optimisation-plan.
+
+#### `landing-page-spec`
+Service: conversion. Cadence: per-campaign.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
+Needs: marketing-strategy, measurement-plan, optimisation-plan
+(page-from-optimisation), cro-audit (page-changes-existing).
+
+#### `landing-page-build`
+Service: website. Cadence: per-campaign.
+Client approval: always. Release: yes, by person.
+Screen: queue, with the action it feeds.
+Needs: landing-page-spec, copy-deliverable, design-deliverable,
+measurement-plan.
+
+#### `qa-report`
+Service: website. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: landing-page-build, landing-page-spec, measurement-plan.
+
+#### `proposal`
+Service: agency-only. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: not in the product.
+Needs: none.
+
+#### `resource-confirmation`
+Service: agency-only. Cadence: once.
+Client approval: none. Release: no.
+Screen: not in the product.
+Needs: proposal, client-brief, access-checklist, onboarding-pack.
+
+#### `ops-review`
+Service: agency-only. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: not in the product.
+Needs: task-log, status-report.
+
+#### `agency-scorecard`
+Service: agency-only. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: not in the product.
+Needs: client-report, ops-review.
+
+#### `account-plan`
+Service: agency-only. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: not in the product.
+Needs: client-report, engagement-log, agency-scorecard.

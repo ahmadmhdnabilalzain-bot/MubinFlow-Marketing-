@@ -15,6 +15,7 @@ import type { MarketingActionRequest } from "../../src/marketing/release";
 
 const TODAY = "2026-12-20";
 const CLIENT = "Test Client";
+// shown-to-client is not hard: the host puts it in the client's inbox.
 const HARD = ["public", "paid", "sent-to-people", "live-change",
   "sent-to-client"];
 const cents = (m: string) => Number(m.replace(".", ""));
@@ -113,6 +114,11 @@ describe("every class, every level, every agent", () => {
             record: rec(c, agent) });
           if (!owns) expect(good.ok).toBe(false);
           if (hard && level === 0) expect(good.ok).toBe(false);
+          if (c.kind === "shown-to-client" && owns) {
+            expect(HARD).not.toContain(c.kind);
+            expect(marketingDecideAction(base))
+              .toEqual({ ok: true, basis: "alone" });
+          }
           if (c.kind !== "protective") {
             const flagged = marketingDecideAction({ ...base,
               record: rec(c, agent), flags: ["spend-above-a-limit"] });

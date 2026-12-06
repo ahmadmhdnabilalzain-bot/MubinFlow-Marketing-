@@ -11,6 +11,8 @@
       "level1": "person",
       "level2": "standing",
       "standing": "research-pull-rules",
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/marketing-strategist/SKILL.md"]
     },
     {
@@ -22,6 +24,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/marketing-strategist/SKILL.md"]
     },
     {
@@ -33,6 +37,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/marketing-strategist/SKILL.md"]
     },
     {
@@ -44,6 +50,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/marketing-strategist/SKILL.md"]
     },
     {
@@ -55,6 +63,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/seo-specialist/SKILL.md"]
     }
   ]

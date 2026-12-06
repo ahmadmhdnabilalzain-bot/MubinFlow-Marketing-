@@ -250,3 +250,25 @@ describe("unknown class", () => {
     expect(code(r)).toBe("unknown-class");
   });
 });
+
+describe("shown-to-client", () => {
+  const c = () => cls((x) => x.kind === "shown-to-client");
+  const req = (level: 0 | 1 | 2, flags: string[] = []) => ({
+    action: c().id, agent: ag(c()), client: CLIENT, level,
+    today: TODAY, flags,
+  }) as MarketingActionRequest;
+  it("is alone at every level, with no record", () => {
+    for (const level of [0, 1, 2] as const) {
+      expect(marketingDecideAction(req(level)))
+        .toEqual({ ok: true, basis: "alone" });
+    }
+  });
+  it("still goes to a person when a never-automatic flag is raised", () => {
+    const d = marketingDecideAction(req(1, ["spend-above-a-limit"]));
+    expect(d.ok).toBe(false);
+  });
+  it("is another role's when the agent does not own it", () => {
+    const d = marketingDecideAction({ ...req(1), agent: stranger(c()) });
+    expect(d.ok).toBe(false);
+  });
+});

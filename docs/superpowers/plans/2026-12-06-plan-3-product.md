@@ -156,6 +156,10 @@ fixed the interfaces.
 - **V2**: Media: template renderer for pictures and video.
 - **V3**: Media: ElevenLabs (voice, sound, timed transcript).
 - **V4**: Media: Higgsfield (pictures, video; estimate before, usage after).
+- **V5**: Viewer: a model that watches and listens (`LEDGER.md` 4u), once
+  a scout has verified which model fits.
+- **V0**: One finished piece made from the packs alone (`LEDGER.md` 4t);
+  it runs first, and its gaps list goes back into the packs.
 - **R1**: Runner: hosted agents.
 - **R2**: Runner: self-hosted loop.
 

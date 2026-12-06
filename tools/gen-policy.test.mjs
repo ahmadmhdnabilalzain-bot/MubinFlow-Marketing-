@@ -7,23 +7,27 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { generatePolicy, generateLifecycle, main, POLICY_PATH,
   LIFECYCLE_PATH } from './gen-policy.mjs';
+import { generateProduct } from './lib/gen-product.mjs';
 
 const SCRIPT = fileURLToPath(new URL('./gen-policy.mjs', import.meta.url));
-const ORG = { agents: [{ id: 'boss' }, { id: 'aide' }] };
+const ORG = { agents: [{ id: 'boss' }, { id: 'aide' }],
+  stages: [], supportStages: [] };
 const ARTS = { artifacts: [{ id: 'brief' }, { id: 'plan' }] };
 const cls = (id, extra = {}) => ({ id, what: `Does ${id}`, owner: 'aide',
   kind: 'internal', level0: 'alone', level1: 'alone', level2: 'alone',
-  standing: null, from: ['x.md'], ...extra });
+  standing: null, person: null, inProduct: true, from: ['x.md'],
+  ...extra });
 const FILES = [
   { agent: 'all', classes: [cls('draft', { owner: 'all' })] },
   { agent: 'aide', classes: [cls('post', { kind: 'public',
     level0: 'person', level1: 'person', level2: 'standing',
-    standing: 'calendar' })] },
+    standing: 'calendar', person: 'client' }),
+  cls('tell', { kind: 'shown-to-client' })] },
   { standingReleases: [{ id: 'calendar', name: 'Calendar',
     owner: 'aide', basedOn: 'plan', mustState: ['slots', 'owner'],
-    fromLevel: 2 }] },
+    fromLevel: 2, inProduct: true }] },
   { never: [{ id: 'overspend', what: 'Spend above a limit',
-    from: ['y.md'] }] },
+    person: 'client', from: ['y.md'] }] },
 ];
 const STAGES = [
   { stage: 'strategy', order: ['plan'], artifacts: { plan: {
@@ -47,7 +51,7 @@ test('policy: headed, within 80 columns, and the enums exist', () => {
     assert.match(t, new RegExp(`export const ${n} = z\\.enum\\(`));
   }
   assert.match(t, /"draft",\n  "post",\n/);
-  assert.match(t, /"internal",\n  "public",\n\]/);
+  assert.match(t, /"internal",\n  "public",\n  "shown-to-client",\n\]/);
 });
 
 test('policy: rows carry their fields and leave the from lists out', () => {
@@ -116,9 +120,20 @@ test('lifecycle: rows keep every key of a needs row', () => {
 test('lifecycle: needsWhen is carried when the data has it', () => {
   const s = structuredClone(STAGES);
   s[0].artifacts.plan.needsWhen = [{ artifact: 'brief',
-    status: 'signed-off', when: 'major' }];
-  assert.match(generateLifecycle(ARTS, s), /needsWhen: \[/);
+    status: 'signed-off', when: 'major', whenId: 'plan-is-major',
+    holdsWhen: ['website'] }];
+  const t = generateLifecycle(ARTS, s);
+  assert.match(t, /needsWhen: \[/);
+  assert.match(t, /whenId: "plan-is-major"/);
+  assert.match(t, /holdsWhen: \["website"\]/);
   assert.doesNotMatch(generateLifecycle(ARTS, STAGES), /needsWhen/);
+});
+
+test('lifecycle refuses a conditional need with no whenId', () => {
+  const s = structuredClone(STAGES);
+  s[0].artifacts.plan.needsWhen = [{ artifact: 'brief',
+    status: 'signed-off', when: 'major' }];
+  assert.throws(() => generateLifecycle(ARTS, s), /whenId or holdsWhen/);
 });
 
 test('lifecycle: MARKETING_ORDER maps stage to ordered ids', () => {
@@ -159,6 +174,84 @@ test('lifecycle refuses an artifact in two stages', () => {
   assert.throws(() => generateLifecycle(ARTS, s), /duplicate/);
 });
 
+test('policy: the new fields and the new kind are carried', () => {
+  const t = generatePolicy(ORG, FILES);
+  assert.match(t, /person: "client"/);
+  assert.match(t, /person: null/);
+  assert.match(t, /inProduct: true/);
+  assert.match(t, /"shown-to-client",/);
+  assert.match(t, /export const MarketingReleasePerson = z\.enum\(/);
+});
+
+test('policy refuses a class with no person or inProduct', () => {
+  let f = structuredClone(FILES);
+  delete f[1].classes[0].person;
+  assert.throws(() => generatePolicy(ORG, f), /person is not/);
+  f = structuredClone(FILES);
+  delete f[1].classes[0].inProduct;
+  assert.throws(() => generatePolicy(ORG, f), /inProduct is not/);
+});
+
+test('policy refuses a standing release or never item missing a field', () => {
+  let f = structuredClone(FILES);
+  delete f[2].standingReleases[0].inProduct;
+  assert.throws(() => generatePolicy(ORG, f), /inProduct is not/);
+  f = structuredClone(FILES);
+  delete f[3].never[0].person;
+  assert.throws(() => generatePolicy(ORG, f), /person is not/);
+});
+
+const SERVICES = { services: [
+  { id: 'always', name: 'Always', available: true, artifacts: ['brief'] },
+  { id: 'website', name: 'Website', available: false,
+    artifacts: ['plan'] },
+  { id: 'web-part', name: 'Web part', available: false, partOf: 'website',
+    artifacts: [] }] };
+const doc = { artifact: 'plan', when: 'always' };
+const shot = (extra) => ({ person: 'client', verb: 'release',
+  gesture: 'Do.', documents: [doc], ...extra });
+const simple = { person: 'client', gesture: 'Do.' };
+const SCREENS = ['intake', 'setup', 'strategy', 'plan', 'batch',
+  'campaign', 'change'];
+const PRODUCT = { settings: { replies: { options: ['client', 'agents'],
+  default: null, creates: 'cal', when: 'agents', note: 'None yet.' } },
+screens: {
+  ...Object.fromEntries(SCREENS.map((k) => [k, shot(
+    k === 'plan' ? { standing: [], period: 'x', renews: true,
+      note: 'Renews.', charges: 'content-creating-budget' }
+      : k === 'batch' || k === 'campaign' ? { actions: ['post'] } : {})])),
+  terms: simple, link: simple, 'top-up': { ...simple, charges: 'top-up' },
+  queue: { person: 'named-on-class', gesture: 'Do.',
+    persons: ['client'] },
+  grant: { person: 'named-on-grant', gesture: 'Do.', grants: [] },
+  flagged: { person: 'named-on-item', gesture: 'Decide.',
+    holds: ['platform-rule'] },
+  switch: { person: 'client', on: 1, off: 2, default: 'on',
+    level0: 'none' } } };
+
+test('product: services and screens become typed constants', () => {
+  const t = generateProduct(SERVICES, PRODUCT, new Set(['brief', 'plan']));
+  assert.match(t, /export const MarketingServiceId = z\.enum\(/);
+  assert.match(t, /export const MARKETING_SERVICES = \[/);
+  assert.match(t, /export const MARKETING_SCREENS = \{/);
+  assert.match(t, /available: false/);
+  assert.match(t, /partOf: "website"/);
+  assert.match(t, /export const MARKETING_SETTINGS = \{/);
+  for (const l of t.split('\n')) assert.ok(l.length <= 80, l);
+});
+
+test('product refuses an unknown artifact, a duplicate or no screen', () => {
+  assert.throws(() => generateProduct(SERVICES, PRODUCT, new Set(['brief'])),
+    /plan is not an artifact/);
+  const dup = structuredClone(SERVICES);
+  dup.services.push(dup.services[0]);
+  assert.throws(() => generateProduct(dup, PRODUCT,
+    new Set(['brief', 'plan'])), /duplicate service id/);
+  const bare = { screens: {} };
+  assert.throws(() => generateProduct(SERVICES, bare,
+    new Set(['brief', 'plan'])), /screen intake is missing/);
+});
+
 function tempRoot() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gen-policy-'));
   const put = (rel, v) => {
@@ -167,6 +260,8 @@ function tempRoot() {
   };
   put('org/org.json', ORG);
   put('org/artifacts.json', ARTS);
+  put('org/services.json', SERVICES);
+  put('org/product.json', PRODUCT);
   FILES.forEach((f, i) => put(`org/release-policy/f${i}.json`, f));
   STAGES.forEach((s, i) => put(`org/lifecycle/s${i}.json`, s));
   return root;
@@ -179,9 +274,11 @@ test('write, --check passes, drift makes --check fail', () => {
   try {
     assert.equal(run(root, '--check').status, 1);
     assert.ok(!fs.existsSync(path.join(root, POLICY_PATH)));
-    assert.equal(run(root).status, 0);
+    const wrote = run(root);
+    assert.equal(wrote.status, 0, wrote.stderr);
     assert.ok(fs.existsSync(path.join(root, LIFECYCLE_PATH)));
-    assert.equal(run(root, '--check').status, 0);
+    const same = run(root, '--check');
+    assert.equal(same.status, 0, same.stderr);
     fs.appendFileSync(path.join(root, LIFECYCLE_PATH), '// drift\n');
     const stale = run(root, '--check');
     assert.equal(stale.status, 1);

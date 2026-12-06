@@ -161,6 +161,7 @@ Ports, each with an in-memory or "off" form used by the proofs:
 | Runner | Run one agent on one task with the seven tools; report cost |
 | Connector | One per platform (section 6) |
 | Media | Analyse; render; generate; each job reports its cost |
+| Viewer | Watch and listen to a file; answer a fixed list, with confidence |
 | Rates | The day's dollar to dirham rate, with its source |
 
 Roles: client owner (approves plans, sets the switch, releases),

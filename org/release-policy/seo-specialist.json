@@ -11,6 +11,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/seo-specialist/SKILL.md"]
     },
     {
@@ -22,6 +24,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/seo-specialist/SKILL.md"]
     },
     {
@@ -33,17 +37,21 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/seo-specialist/SKILL.md"]
     },
     {
       "id": "send-ranking-report-to-client",
       "what": "Send the ranking report to the client",
       "owner": "seo-specialist",
-      "kind": "sent-to-client",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
+      "kind": "shown-to-client",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": ["skills/seo-specialist/SKILL.md"]
     }
   ]

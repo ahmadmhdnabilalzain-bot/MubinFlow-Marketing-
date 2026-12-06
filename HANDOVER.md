@@ -168,9 +168,12 @@ Stage 3 is designed and planned; part 3A has begun.
   `docs/research/`.
 - Merged since: delivery ceilings in `platform-specs`; the
   `video-editing` pack (26 packs now validate).
-- Running or waiting for review when this was written: unit A0 (the
-  policy map, `docs/briefs/s3-a0-policy-map.md`, branch
-  `claude/s3-a0`, third round); the `media-generation` pack (branch
+- Merged: unit A0, the policy map (`docs/standards/product-policy.md`
+  and its parts are generated from `org/`).
+- Running or waiting for review when this was written: units A1, A2
+  and C1; the applied sample V0 (`claude/s3-v0`); scouts for the
+  benchmark agencies and for a viewer model; the `media-generation`
+  pack (branch
   `claude/kb-media-generation`, second review; it still has to be
   linked into the four role packs and `video-production`); the
   upgrade of `video-production` (branch `claude/kb-video-production-2`).

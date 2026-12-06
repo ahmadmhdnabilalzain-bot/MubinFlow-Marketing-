@@ -62,7 +62,8 @@ function artifactRow(a) {
   const consumers = a.consumers?.length === 1 && a.consumers[0] === 'all'
     ? 'all' : a.consumers ?? [];
   return { id: a.id, name: a.name, stage: a.stage, producer: a.producer,
-    consumers, reviewers: a.reviewers ?? [], signOff: a.signOff ?? null,
+    inProduct: a.inProduct, consumers, reviewers: a.reviewers ?? [],
+    signOff: a.signOff ?? null,
     approval: a.approval ? { by: a.approval.by, when: a.approval.when }
       : null };
 }
@@ -140,6 +141,8 @@ export function generate(org, catalogue) {
   checkIds('artifact', arts.map((a) => a.id));
   checkIds('stage', stageIds);
   checkRefs(agents, stageIds, arts);
+  for (const a of arts) need(typeof a.inProduct === 'boolean',
+    `${a.id}: inProduct is not true or false`);
   const files = Object.fromEntries(arts.map((a) => [a.id, stageFile(a)]));
   const whens = [...new Set(arts.flatMap((a) =>
     a.approval ? [a.approval.when] : []))].sort();

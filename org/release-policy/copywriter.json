@@ -11,6 +11,8 @@
       "level1": "person",
       "level2": "standing",
       "standing": "released-content-calendar",
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/copywriter/SKILL.md"]
     },
     {
@@ -22,6 +24,21 @@
       "level1": "person",
       "level2": "standing",
       "standing": "approved-message-flow",
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/copywriter/SKILL.md"]
+    },
+    {
+      "id": "write-copy-inside-released-paid-plan",
+      "what": "Release finished advert copy that the released plan names",
+      "owner": "copywriter",
+      "kind": "internal",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "released-paid-plan",
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/copywriter/SKILL.md"]
     }
   ]

@@ -11,6 +11,8 @@
       "level1": "alone",
       "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": ["skills/managing-director/SKILL.md"]
     },
     {
@@ -22,6 +24,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "operator",
+      "inProduct": true,
       "from": [
         "skills/managing-director/SKILL.md",
         "skills/account-manager/SKILL.md"
@@ -36,6 +40,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "operator",
+      "inProduct": false,
       "from": ["skills/managing-director/SKILL.md"]
     },
     {
@@ -47,6 +53,8 @@
       "level1": "person",
       "level2": "standing",
       "standing": "invoice-chase-release",
+      "person": "operator",
+      "inProduct": false,
       "from": ["skills/managing-director/SKILL.md"]
     },
     {
@@ -58,6 +66,8 @@
       "level1": "person",
       "level2": "standing",
       "standing": "owner-scorecard-release",
+      "person": "operator",
+      "inProduct": false,
       "from": ["skills/managing-director/SKILL.md"]
     },
     {
@@ -69,6 +79,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/managing-director/SKILL.md"]
     },
     {
@@ -80,6 +92,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "operator",
+      "inProduct": false,
       "from": ["skills/managing-director/SKILL.md"]
     }
   ]
