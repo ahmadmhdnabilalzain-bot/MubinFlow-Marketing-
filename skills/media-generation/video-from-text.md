@@ -3,112 +3,98 @@
 Verified: 2026-12-06
 
 Use text to video only when no picture of the scene exists and none
-should (mood plates, abstract motion, establishing atmosphere,
-b-roll with no product). A product, a dish, a place or a person the
-client owns starts from a picture instead (video-from-image.md).
+should (mood plates, abstract motion, atmosphere, b-roll with no
+product). A product, dish, place or person the client owns starts
+from a picture (video-from-image.md). Fields and defaults:
+model-parameters.md.
 
 ## The anatomy, by model guide
 
-Write in the order the chosen model's own guide uses.
+Write in the order the chosen model's own guide gives. For the
+models the operator can call:
 
-- Kling: subject (with description) + subject movement + scene,
-  then optionally camera language, lighting, atmosphere [S26].
-  Subject description is a few short sentences of fixed visible
-  facts. Movement should be simple enough for the clip's length.
-  Scene is short and fits the clip.
+- Kling: subject with description, subject movement, scene, then
+  optionally camera language, lighting and atmosphere [S26]. Subject
+  description is a few short sentences of visible facts; movement
+  simple enough for the clip's length; the scene short.
 - Seedance 2.0: precise subject, action details, scene and
   environment, lighting and colour tone, camera movement, visual
-  style, image quality, then constraints [S23]. Define the subject
-  by two or three stable visible features, and use the same label
-  every time it is mentioned [S23].
-- Veo: split the idea into subject, background, action and the
-  modifiers around them; give each prompt one specific moment, since
-  chaining several events in a short clip often confuses the result
-  [S24][S25].
+  style, image quality, then constraints [S23]. Define a subject by
+  two or three stable visible features and use one label every time
+  [S23]. For several shots, "Shot 1, Shot 2, Shot 3" in event order;
+  per shot: camera move, subject action, position, sound [S23].
 
-One order for your own sheet, then reorder to the guide: subject,
-action, setting, camera, light, style, length, exclusions.
+Google's Veo guide (split the idea into subject, background and
+action; one specific moment per short prompt) is borrowed craft:
+the operator cannot call Veo [S24][S25]. Use it for the one-moment
+habit only. [judgment]
 
-## Rules that apply to every family
+Sheet order of your own: subject, action, setting, camera, light,
+style, length, exclusions; then reorder to the chosen model's guide.
+
+## Rules that apply to the callable families
 
 1. One moment per short clip. A 5-second clip carries one action.
-2. One camera move per shot. The Seedance guide says to specify a
-   single type of camera movement, not push, pull and pan together
-   [S23].
-3. Slow, small, continuous movement. Prefer "slowly raises a hand"
-   to "jumps". Large bursts of action are where models fail [S23].
-4. Name camera terms plainly: close-up, medium shot, wide shot, slow
-   push-in, lateral track, fixed shot [S23]. Veo's own guide warns
-   that some advanced angles are not officially supported [S24].
-5. Show feeling as a visible detail, not an adjective: the Seedance
-   guide turns "nervous" into frequent glances at a watch, tapping
-   fingers and quick breathing [S23].
-6. Do not state exact timings inside a prompt. The Seedance guide
-   says precise timing such as "0 to 3 seconds" is unstable and may
-   cause abnormal results [S23]. Set the length in the field.
-7. Set length and aspect ratio in the parameters, not the prose.
-8. Say what is absent, as a noun list (Veo's guidance), and use the
-   constraint phrases the Seedance guide gives: no subtitles, no
-   logo, no watermark [S23][S24].
-9. Audio is a separate decision. Describe sound in its own sentences
-   if the model makes it [S24], or switch it off and plan sound
+   [judgment]
+2. One camera move per shot (Seedance guide) [S23].
+3. Slow, small, continuous movement; large bursts are where models
+   fail [S23].
+4. Plain camera terms: close-up, medium, wide, slow push-in, lateral
+   track, fixed shot [S23].
+5. Feeling as visible detail: the Seedance guide turns "nervous" into
+   glances at a watch, tapping fingers, quick breathing [S23].
+6. No timings inside the prompt: the Seedance guide says precise
+   timing is unstable [S23]. Length goes in the field.
+7. Exclusions: Seedance takes constraint wording inside the prompt
+   (subtitle-free, no logo, no watermark) [S23]. Kling 3.0 has no
+   exclusion field in its schema [S18]; keep Kling requests
+   positive and put no unwanted object in the text. [judgment]
+8. Audio is a separate decision: set `generate_audio` or `sound`
+   explicitly; the usual setting is off, with voice and music made
    separately (sound-and-music.md).
-10. Speech inside a clip: Google advises a colon after the speaker's
-    action and no quotation marks, so the model does not render the
-    words as text [S25]. Do not use generated in-clip speech for
-    anything the client must say word for word: use generated voice
-    (voice.md) and lay it on afterwards. [judgment]
+9. Speech inside a clip is not used for client words
+   (never-in-a-request.md).
 
-## Parameters that matter (Higgsfield)
+## Parameters that matter
 
-- Seedance 2.0 text to video: `prompt` required; `duration` 4 to 15
-  (default 5); `resolution` 480p, 720p, 1080p or 4k (default 720p);
-  `aspect_ratio` 16:9, 4:3, 1:1, 3:4, 9:16 or 21:9 (default 16:9);
-  `generate_audio` default true [S16].
-- Kling 3.0 Pro text to video: `duration` 3 to 15 (default 5);
-  aspect 16:9, 9:16 or 1:1; `sound` on or off, default on; the
-  prompt may run to 2,500 characters and longer is truncated;
-  `cfg_scale` 0 to 1, default 0.5 [S18].
-- Kling multi-shot: `multi_shots` true with 1 to 6 shots, each up to
-  512 characters and 1 to 15 seconds; the shot lengths are summed
-  and billed, overriding the top-level duration [S18].
+Fields and defaults are in model-parameters.md. Set explicitly:
+duration, resolution or tier, aspect ratio, audio flag. Kling's
+multi-shot is one step (video-from-image.md, sequences).
 
 ## Shot lengths
 
-- Ask for the shortest length that serves the destination: a hook
-  shot of 3 to 5 seconds, a b-roll cutaway of 2 to 4 seconds
-  trimmed from a 4 or 5 second clip. [judgment]
+- Ask for the shortest length that serves: a hook shot of 3 to 5
+  seconds; a cutaway of 2 to 4 seconds trimmed from the minimum.
+  [judgment]
 - Seedance cannot go below 4 seconds and Kling 3.0 below 3
-  [S16][S18]; if the editor needs 2 seconds, generate the minimum
-  and trim in editing.
-- Do not generate 10 seconds to cut 3. The cost is the length
-  asked, and coherence falls with length. [judgment]
-- A story longer than one clip is several components, each with its
-  own two attempts and its own still (video-from-image.md).
+  [S16][S18]; trim in editing.
+- Never generate 10 seconds to cut 3. [judgment]
+- A story longer than one shot: plan it as shots first
+  (video-from-image.md, sequences).
 
-## Worked request (fictional client: Daleel Home Care)
+## Worked piece: a background clip (fictional client Daleel Home Care)
 
-Brief: a 4-second background loop of drifting sunlight through a
-window onto a plain tiled floor, vertical, for a story with
-renderer text on top. Assets held: none; no product shown.
+Brief: a 4-second vertical background for a story, with renderer text
+on top; no people, no product. One piece, one step; worst case two
+paid calls. Size from `skills/platform-specs/delivery-ceilings.md`:
+the vertical master is 1080 x 1920, so tier 1080p.
 
-- Model and mode: Seedance 2.0 text to video; duration 4;
-  resolution 720p; aspect 9:16; `generate_audio` false [S16].
-- Request text: "Slow fixed shot of a bright empty living room
-  floor with pale tiles. Warm morning sunlight enters from a window
-  on the left and the patch of light drifts slowly to the right
-  across the tiles. Soft shadows, clean, calm, natural colour.
-  Fixed camera, no movement. Keep the upper half of the frame plain.
-  Subtitle-free, no logo, no watermark, no people, no furniture,
-  no text."
-- Why this lands: one slow action, fixed camera, plain top half for
-  the renderer's words, exclusions as nouns, audio off.
-- Judge: shot boundaries (expect none), frame samples for flicker
-  and new objects, technical data for length and ratio.
+- Model: Seedance 2.0 text to video; `duration` 4; `resolution`
+  1080p; `aspect_ratio` 9:16; `generate_audio` false [S16].
+- Request: "Slow fixed shot of a bright empty living room floor with
+  pale tiles. Warm morning sunlight enters from a window on the left
+  and the patch of light drifts slowly to the right across the
+  tiles. Soft shadows, calm, natural colour. Fixed camera. The upper
+  half of the frame is plain. Keep it subtitle-free. Do not generate
+  a logo. Do not generate a watermark."
+- Why it lands: one slow action, fixed camera, plain upper half for
+  words, Seedance's own constraint wording, audio off.
+- Judge: shot boundaries (none), technical data (4.0 s, 9:16, 1080p),
+  samples for new objects and subtitles. Flicker and smoothness of
+  the light: person to confirm (judging.md).
 
 ## Failure modes
 
-- Writing a story in one prompt: split it into components.
-- Using adjectives for emotion or quality in place of visible
-  details.
-- Asking for a brand colour or a label in text-to-video.
+- A story in one prompt.
+- Adjectives for feeling in place of visible details.
+- A brand colour or a label asked for in text to video.

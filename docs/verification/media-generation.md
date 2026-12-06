@@ -5,8 +5,8 @@ Shared pack, `skills/media-generation/`, with evals in
 
 ## What was built
 
-Router and 14 topic files, a sources file of 34 primary sources, 30
-questions, 10 scenarios and a rubric. The pack covers the two-attempt
+Router and 16 topic files, a sources file of 40 primary sources, 36
+questions, 12 scenarios and a rubric. The pack covers the two-attempt
 budget, model and mode choice, request anatomy for stills, video,
 voice, sound and music, references, pre-flight, judging from analysis,
 the second attempt, fallbacks and the request sheet.
@@ -22,6 +22,7 @@ the second attempt, fallbacks and the request sheet.
 - What never goes in a request: `never-in-a-request.md`
 - Voice, Arabic voice: `voice.md`, `voice-arabic.md`
 - Sound effects and music: `sound-and-music.md`
+- Dated model parameters: `model-parameters.md`
 - Pre-flight, judging, second attempt, fallbacks, request sheet:
   `preflight.md`, `judging.md`, `second-attempt.md`,
   `fallbacks.md`, `request-sheet.md`

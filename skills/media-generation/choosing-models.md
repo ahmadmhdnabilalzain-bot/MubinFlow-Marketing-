@@ -3,10 +3,10 @@
 Verified: 2026-12-06
 
 Higgsfield lists 67 video and 17 image catalogue entries across 22
-video families; what an account can use varies, so check the console
-list before naming a model [S13][S14]. Models change quickly: pick
-from the families below, then read the model's own page before
-writing the request. ElevenLabs models are in voice.md and
+video families; what an account can use varies, so use the host's list of
+models before naming one [S13][S14]. Models change quickly: pick
+from the families below and take the fields from the host's list or
+model-parameters.md. ElevenLabs models are in voice.md and
 sound-and-music.md.
 
 ## Step 1: choose the route, not the model
@@ -14,8 +14,10 @@ sound-and-music.md.
 1. Does the shot need the real product, real food, real premises or
    a real person? Then it starts from the client's own photo, or it
    is not generated (fallbacks.md).
-2. Can a still carry the piece? Make a still. A still is the
-   cheapest component and fixes the look before motion.
+2. Can a still carry the piece? Make a still. A still fixes the look
+   before motion is paid for. [judgment]
+   For a pack with print, the first choice is plate and composite
+   (still-requests.md).
 3. Does the piece need motion the camera of a template cannot fake?
    Only then generate video, and from a still when the model allows.
 
@@ -41,7 +43,9 @@ Done when the sheet states route and reason in one line.
 - Clip from text alone: Seedance 2.0 text to video [S16] or Kling
   3.0 text to video [S18]. Use only where no still can exist.
 - Multi-shot sequence in one call: Kling 3.0 takes 1 to 6 shots of
-  1 to 15 seconds each [S18]. Judge each shot as its own component.
+  1 to 15 seconds each [S18]. The call is one step and one attempt,
+  whatever the number of shots; the result is judged as one clip
+  (video-from-image.md, sequences).
 - Clip that must follow reference images, video or audio: Seedance
   2.0 reference to video (up to 9 images, 3 videos, 3 audio files)
   [S17], Kling O3 references [S34].
@@ -82,8 +86,9 @@ These are craft judgments from practice unless tagged. [judgment]
   delivery ceiling needs it. Which costs more than which: read the
   estimate, never assume. [judgment]
 - Seedance resolution is a tier, `480p` to `4k`, default `720p`
-  [S15]. Most social destinations need no more than 1080p: check
-  `skills/platform-specs/delivery-ceilings.md`.
+  [S15]. Take the master from
+  `skills/platform-specs/delivery-ceilings.md` and the smallest tier
+  that reaches it; never 4k unless that file says so.
 - Sound: Kling 3.0 defaults native sound on; Kling O3 first and
   last frame defaults it off [S18][S20]. Seedance defaults audio on
   [S15]. Set the flag in every request; generated sound is a separate

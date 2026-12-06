@@ -1,99 +1,117 @@
 # The second attempt
 
-The second attempt changes exactly one thing, chosen from the table
-below, and says what and why on the sheet. If the cause is the
-model, change the model, not the wording. If the cause cannot be
-named or fits no single change, do not retry: take the fallback.
+The second attempt of a step changes exactly one thing, chosen from
+the table below, and says what and why on the sheet. If the cause is
+the model, change the model, not the wording. If the cause cannot be
+named, or fits no single change, do not retry: take the fallback.
+Every row of the table is craft practice, not a provider statement
+[judgment] unless a source is tagged.
 
 ## Procedure
 
 1. Judge the first result (judging.md). Name every failed check.
-2. Find the single failure cause that explains the failures. If two
-   independent causes remain, stop.
-3. Pick the one change from the table. Write: cause, change, why it
-   should fix it, what will be checked.
-4. Keep everything else identical: model, mode, references, seed
-   where there is one, size, length. Re-run the pre-flight.
-5. Submit once. Judge it. The second result is the last: accept, or
-   stop and take the fallback.
+2. Find the single cause that explains the failures. Two independent
+   causes: stop.
+3. Check the piece's ceiling: a second attempt that would pass twice
+   the estimate is not made (attempt-budget.md).
+4. Pick the one change. Write cause, change, why, and what will be
+   checked.
+5. Keep everything else identical: model, mode, references, size,
+   length, seed where the model has one. Take a new idempotency key.
+   Re-run preflight.md.
+6. Submit once. Judge it. It is the last: accept, or stop.
 
-Done when the sheet records attempt 2 with the change and the verdict.
+## Causes the analysis can detect, and the one change
 
-## Failure causes and the single change
+Picture and video [judgment]:
 
-Picture and video:
+- Product drifted from the reference in a sample. Cause: the model
+  redrew it. Change: a shorter length or a slower, smaller camera
+  move; if it drifted in more than the print area, change the model.
+- Words, logo or subtitles appeared. Cause: wording invited text,
+  or portrait framing [S23]. Change: remove the object that carries
+  text; on Seedance add its constraint wording [S23]. Never ask
+  for "correct" text.
+- A finger count wrong in a sample. Cause: model weakness. Change:
+  reframe so hands are out of frame or small; if the hand is the
+  subject, change route (fallbacks.md).
+- A jump or cut in the difference scores or boundaries where none
+  was asked. Cause: two events in the request, or end frames too
+  different. Change: one event, or closer end frames.
+- Extra objects or people. Cause: open scene. Change: restate what
+  stays, using the model family's own exclusion wording
+  (video-from-image.md).
+- No clean space. Cause: space not asked for positively. Change: say
+  where it is empty.
+- Wrong light or style in samples. Cause: conflicting style words.
+  Change: one style sentence.
+- Wrong size, ratio or length. Cause: a parameter. Change: that
+  parameter only.
+- Face changed between shots. Cause: no reference, or a different
+  model. Change: attach the reference, same model.
+- Provider returns `nsfw`. Not a retry: stop (attempt-budget.md).
 
-- Product drifted from the reference. Cause: the model re-drew the
-  product. Change: shorter length or a slower camera move; or a
-  model that takes the reference more strictly. If it drifted in
-  more than the label, change the model.
-- Words or logo appeared. Cause: wording invited text (a sign, a
-  screen, a pack described in words). Change: remove the object that
-  carries text and add the exclusions. Never "fix" text by asking
-  for correct text.
-- Hands or fingers wrong. Cause: model weakness. Change: reframe so
-  hands are out of frame or tiny; if the hand is the subject, change
-  the route (fallbacks.md).
-- Motion smeared or limbs broke. Cause: action too fast or
-  complex. Change: replace with slow continuous motion; shorten.
-- The clip morphed or cut where none was asked. Cause: frames too
-  different (first and last) or a request with two events. Change:
-  one event, or closer end frames.
-- Extra objects or people appeared. Cause: open scene wording.
-  Change: name the empty space and list the objects to leave out.
-- Composition wrong (no clean space). Cause: space not asked for in
-  positive terms. Change: state the empty third in the request.
-- Wrong light or style. Cause: style words conflicting. Change:
-  one style sentence; drop competing adjectives.
-- Wrong aspect or size. Cause: wrong parameter. Change: the
-  parameter; that costs an attempt, so read the pre-flight.
-- Face or character changed between shots. Cause: no reference or
-  different model. Change: attach the character reference, same model.
-- Model refuses or returns `nsfw`. Cause: input or topic. Change:
-  not wording tricks; stop (attempt-budget.md).
-- Too slow or static. Cause: motion under-specified. Change: one
-  motion verb with a manner and a speed.
+Voice [judgment]:
 
-Voice:
-
-- A name was mispronounced. Cause: no pronunciation help. Change:
-  add the IPA or dictionary entry for that word; nothing else.
-- A number, date or price misread. Cause: model reading digits.
-  Change: write it as words; if already words, change the model.
-- Flat or wrong emotion. Cause: no delivery direction. Change: one
-  audio tag in the right place, or the voice if the voice never
-  delivers that style.
-- Too fast or too slow. Cause: script or setting. Change: speed, by
-  0.1 at most; or cut words.
-- Wrong accent or dialect. Cause: voice. Change: the voice, not the
-  script.
-- Spoke a tag aloud. Cause: tag read as text. Change: replace the
-  tag with a plainer voice-quality tag.
+- A number, date or price misread in the transcript. Cause: digits
+  or the model's number reading. Change: write the figure as words;
+  if already words, change the model to Multilingual v2.
+- A word wrong in the transcript. Cause: script or voice. Change:
+  rewrite that sentence.
+- Read too long or too short against the slot. Cause: script length;
+  pace cannot be set on v4. Change: cut or lengthen words. If
+  another model's speed setting is in the host's list, a change of
+  model counts as the one change (and speed is then set once).
 - Artefacts after many pauses. Cause: too many break tags. Change:
-  halve them.
+  halve them [S1].
+- A tag spoken aloud in the transcript. Cause: tag read as text.
+  Change: a plainer voice-quality tag [S1].
 
-Sound and music:
+Sound and music [judgment]:
 
-- Vocals in a bed. Change: "instrumental only".
-- Too long or too short. Change: the length field.
-- Wrong tempo or mood. Change: one musical term (BPM or mood).
-- Effect not as expected. Change: reword to action, setting,
-  atmosphere; raise prompt influence.
+- Sung words in a bed (transcript or analysis). Change: set
+  `force_instrumental` true [S38].
+- Duration wrong. Change: the length field.
+- A peak at the limit or clipping (measure). Cause: dynamics. Change:
+  ask for steadier dynamics and fewer loud hits; level in editing
+  cannot repair a gate fail.
+- An effect not as described. Change: reword to action, setting,
+  atmosphere; raise prompt influence [S3].
+
+## Causes reported by a person
+
+The agent cannot detect these. They arrive as a person's report and
+each maps to one change [judgment]:
+
+- Motion stutters or flickers: shorter length or a simpler move.
+- Steam, liquid or cloth looks wrong: simpler physics, or drop it.
+- Product looks wrong in motion: shorter, slower move; or route
+  change to plate and composite.
+- Hands or faces wrong in a hero shot: reframe, or change route.
+- Dress or setting culturally wrong: rewrite those words plainly,
+  once.
+- A name or stress mispronounced: a dictionary entry or IPA for
+  that word, nothing else.
+- Voice flat, wrong emotion, wrong accent or dialect: one audio tag,
+  or another voice; accent and dialect are the voice, not the
+  script.
+- Music tempo or mood wrong: one musical term (BPM or mood).
+- A cloned voice does not sound like the speaker: the source audio,
+  not the wording; usually not retryable within the ceiling: stop.
 
 ## When the cause is the model
 
-- Signs: the same failure appears in every sampled frame; the shot
-  is in the model's weakness list; the wording already follows the
-  model's guide. Change: another model that fits the shot type in
-  choosing-models.md. Say which and why. Keep the wording as it is
-  except for field names.
-- Never bounce between wording variants on the same model: that is
-  two attempts spent on the same cause.
+- Signs: the same failure in every sample; the shot is in the
+  weakness list (choosing-models.md); the wording already follows
+  the model's guide. Change: another model that fits the shot type.
+  Say which and why. Keep the wording except field names.
+- Never bounce between wordings on one model: that spends both
+  attempts on one cause.
 
 ## Never
 
 - Change two things "to be safe".
-- Change the seed to see what happens.
-- Add more detail when the first request was already complete.
+- Change a seed to see what happens.
+- Add detail when the first request was complete.
 - Change the model and the wording together.
 - Raise the resolution or length as a fix.

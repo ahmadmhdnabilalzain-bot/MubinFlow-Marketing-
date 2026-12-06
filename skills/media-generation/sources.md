@@ -307,3 +307,57 @@ Every source below was opened on the retrieval date.
 - retrieved: 2026-12-06
 - tier: P
 - supports: first and last frame, image and video references, video edit
+
+## S35
+- title: Cinema Studio 4.0 generate
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/cinema-studio-4/generate
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: reference limits: 30 images, 10 videos, 10 audio, 50 items
+
+## S36
+- title: Idempotent requests
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/concepts/idempotency
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: key rules, replay, mismatch refusal
+
+## S37
+- title: Headers
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/api-reference/headers
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Idempotency-Key and Hf-Expires-After headers
+
+## S38
+- title: Compose music API reference
+- publisher: ElevenLabs Docs
+- url: https://elevenlabs.io/docs/api-reference/music/compose
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: music fields: length, model, seed, instrumental flag, C2PA
+
+## S39
+- title: Create a pronunciation dictionary from a file
+- publisher: ElevenLabs Docs
+- url: https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/create-from-file
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: dictionary upload from a .pls file
+
+## S40
+- title: File uploads
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/concepts/file-uploads
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: inputs need a public HTTPS URL or an upload URL

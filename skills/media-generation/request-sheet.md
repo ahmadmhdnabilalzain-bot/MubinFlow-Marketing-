@@ -1,99 +1,100 @@
 # The request sheet
 
-One sheet per component, opened before the first attempt and closed
-at accept or stop. The sheet is the record that lets the engine and
-the operator see what was asked, what came back and why a second
-attempt was or was not made.
+One sheet per piece, opened before the first call and closed at
+accept or stop. Each step of the piece has its own attempt blocks.
+The sheet lets the operator see what was asked, what came back and
+why a second attempt was or was not made.
 
 ## Fields
 
-- `component`: id, kind (still, clip, voice, effect, music), piece
-  and destination it serves.
-- `brief_line`: the sentence of the brief this serves.
-- `route`: client photo, still then motion, text only, or template
-  (with the reason; if template, the sheet ends here).
-- `model` and `mode`: the family, the workflow or endpoint path, and
-  the page tag read.
-- `references`: each URL or file id, its role, its measured quality.
-- `request_text`: the exact text sent.
-- `parameters`: size or resolution, aspect ratio, length, sound
-  flag, seed (where the model has one), voice id and settings.
-- `exclusions`: what must not appear.
-- `clean_space`: where the renderer will place words.
-- `preflight`: items passed, with any "not applicable" reasons.
-- `attempt`: 1 or 2. Never 3.
-- `idempotency_key` and `request_id`.
-- `changed`: for attempt 2, the single thing changed and why.
-- `cause`: failure cause from second-attempt.md.
-- `result`: provider status, file id, saved location.
-- `evidence`: for each check, the input and what it showed.
-- `verdict`: accept, retry, or stop; with the editing needed.
-- `fallback`: if stop, the route taken.
+Piece header (before any money moves):
+- `piece`: id, kind (still, clip, voice, effect, music, reference
+  set), the destination it serves, the brief line.
+- `route`: plate and composite, client photo, still then motion,
+  text only, or template (with the reason; if template the sheet
+  ends here with 0 calls).
+- `steps`: the list of steps and the model of each.
+- `worst_case_calls`: two per step, summed.
+- `estimate`: the plan's estimate for the piece, and twice it as the
+  ceiling; `spent_so_far`.
+- `parameters_source`: "host list, <date>" or "pack, 2026-12-06".
 
-Done when every field is filled or marked "not applicable".
+Each attempt:
+- `step`, `attempt` (1 or 2; never 3), `idempotency_key` (new for
+  every attempt), `request_id`, `expires_at`.
+- `model`, `mode`, every parameter set explicitly, seed or "none in
+  its schema".
+- `references` with role and measured quality; each a public URL
+  from the host.
+- `request_text` verbatim; `exclusions` in the family's wording;
+  `clean_space`.
+- `preflight`: items passed.
+- `expected`: one line.
+- `changed` and `cause` (attempt 2 only).
+- `result`: status, file saved to, call cost if reported.
+- `evidence`: each check, the input and what it showed.
+- `person_to_confirm`: each item, who confirmed, when.
+- `verdict`: accept, retry or stop, with the editing needed; and
+  `fallback` if stop.
 
-## Worked example: attempt 1 and accept (fictional client Rimal Roastery)
+Done when every field is filled or "not applicable".
+
+## Worked example: attempt 1, accepted pending a person
 
 ```text
-component: C-014, clip, Reel hook, Instagram 9:16
-brief_line: Show the 250 g bag with steam, 5 seconds.
-route: still then motion. Reason: real product; the accepted
-  still S-009 exists.
+piece: P-014, clip, Reel b-roll (fictional client Rimal Roastery)
+brief_line: cup with rising steam, space for the real bag and price
+route: plate and composite (the bag has print)
+steps: S1 plate still (Marketing Studio Image),
+       S2 animation (Seedance 2.0 image to video)
+worst_case_calls: 4
+estimate: <from the plan>; ceiling twice that; spent_so_far: 0
+parameters_source: pack, 2026-12-06
+
+step: S2  attempt: 1  idempotency_key: P-014-S2-a1
 model: Seedance 2.0 image to video
-  (/bytedance/seedance-2.0/image-to-video); page read today.
-mode: image to video, resolution 720p, duration 5.
-references:
-  image_url = S-009 (9:16, bag fills 60 per cent, sharp,
-  measured 1080x1920).
-request_text: The steam above the cup rises slowly and curls to
-  the left. The camera pushes in very slightly toward the bag. The
-  bag, its printed design and its position stay exactly as in the
-  picture. Fixed light.
-exclusions: any new object, hand, text, logo, watermark.
-clean_space: upper third plain (renderer places the price).
-parameters: aspect follows image; generate_audio false.
-preflight: 22 of 22 pass (item 9: reference measured).
-attempt: 1
-idempotency_key: C-014-a1
-request_id: (from the provider)
-result: completed; saved as C-014-a1.mp4
-evidence:
-  - frames 1, 3, 5 vs S-009: bag shape and band position match.
-  - shot boundaries: none.
-  - technical: 5.0 s, 9:16, 720p, audio track absent.
-  - text check: none in any frame.
-verdict: accept. Editing: overlay price in renderer; trim 0.2 s.
+parameters: image_url = S1 plate (9:16, 2k); duration 5;
+  resolution 1080p; generate_audio false; seed none in its schema
+  (master 1080 x 1920 from delivery-ceilings.md, vertical short)
+request_text: The steam above the cup rises slowly in a steady
+  column and curls gently to the left. The camera pushes in very
+  slightly. The cup, the table, the wall and the clear space stay
+  exactly as in the picture. Fixed light. Keep it subtitle-free. Do
+  not generate a logo. Do not generate a watermark.
+expected: steam moves, nothing else changes, 5 s 9:16
+evidence: frames 1, 3, 5 match the plate; no boundaries; 5.0 s,
+  9:16, 1080p, no audio; no subtitles in samples; difference scores
+  show no jump.
+person_to_confirm: smoothness of the steam; steady push-in
+verdict: accept after a person confirms; editing adds the real bag
+  and price.
 ```
 
-## Worked example: attempt 2 with the single change
+## Worked example: attempt 2, one change, new key
 
 ```text
-component: C-015, clip, product orbit, 6 s, 9:16
-attempt: 2
-cause: product drifted: the print band slid in frames 4 and 5.
-  The camera orbit was too large (a big move on a pack with print).
-changed: camera move only: from "orbit" to "very slight push in".
-  Everything else the same (model, mode, still, seed none,
-  length 6 seconds, aspect, exclusions).
-why: the Seedance guide asks for one slow camera move, and a
-  small move keeps the pack's print stable.
-verdict after judging: accept. If it fails: stop, template render
-  with the real photo and a slow zoom, client told: "built from your
-  own photograph".
+step: S2  attempt: 2  idempotency_key: P-014-S2-a2
+cause: a second cup appeared at frame 4 (samples).
+changed: the request now adds "one cup only" and nothing else.
+  Everything else identical: model, tier, duration, plate.
+why: the first request left the scene open about the number of
+  cups.
+spent_so_far: <as reported by the host>
+verdict: if it fails, stop; fallback 1: renderer places the real
+  bag on the accepted plate still with a slow zoom.
 ```
 
 ## Worked example: no generation
 
 ```text
-component: C-021, still, offer card
-route: template. Reason: the piece is a price and a date over the
-  client's own product photo; words must be exact; renderer does
-  it. No request is sent. Attempts used: 0.
+piece: P-021, still, offer card
+route: template. Reason: a price and a date over the client's own
+  product photo; words must be exact. Calls: 0.
 ```
 
 ## Filling rules
 
-- Write the request text verbatim, not as a summary.
-- Never reuse a sheet for a new component.
-- Never edit an attempt 1 record after the fact; add attempt 2 below.
-- A change recorded as "tweaks" is not a single change: name it.
+- Request text verbatim, never summarised.
+- Never reuse a sheet for a new piece.
+- Never edit an attempt 1 record afterwards; add attempt 2 below.
+- "Tweaks" is not a change: name it.

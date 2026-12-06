@@ -26,10 +26,14 @@ mixing what was generated: the video-editing material in
 
 ## The hard rule
 
-Each generated component may be attempted twice at most. A third
-attempt turns the job into a loss, the engine refuses it, and only
-the operator may ask for one. Every request is written to land the
-first time; the second changes one thing and says why.
+A **piece** is one deliverable slot of the plan; a **step** is one
+kind of paid call inside it (attempt-budget.md). Each step may be
+attempted twice at most, and a piece's total actual cost may not
+pass twice its estimate, whichever bites first. Every paid call that
+produces or changes media counts. A third attempt is the operator's
+decision, never the agent's; the engine refuses it. Every request is
+written to land the first time; the second changes one thing and
+says why.
 
 ## What the agent can and cannot do
 
@@ -60,13 +64,17 @@ judge", never "looks fine".
    (judging.md).
 8. If the cause of a failure is the model, change the model, not the
    wording (second-attempt.md).
-9. Prices and the cost rule live in the product, not here.
+9. Parameters come from the host's list for the model; the dated
+   list in this pack is the fallback, and every costly default is
+   set explicitly (model-parameters.md).
+10. Prices and the cost rule live in the product, not here.
 
 ## Definition of done
 
 A request sheet ([request-sheet.md](request-sheet.md)) exists for every
-component: model, mode, references, request text, size, length,
-attempt number, what changed, result and evidence.
+piece: its steps, worst-case calls and estimate, then per attempt the
+model, mode, references, request text, size, length, key, what
+changed, result, evidence and the items a person confirmed.
 
 ## Acting alone
 
@@ -83,8 +91,10 @@ attempt number, what changed, result and evidence.
 
 ## Router
 
-- [The attempt budget](attempt-budget.md): read first, always; what
-  counts as an attempt and the record to keep.
+- [The attempt budget](attempt-budget.md): read first, always; pieces,
+  steps, what counts, the ceiling, keys and retention.
+- [Model parameters, dated](model-parameters.md): read when filling
+  any field of a request, and to see defaults, limits and seeds.
 - [Choosing a model and mode](choosing-models.md): read when a shot
   needs a model, or a retry may need another.
 - [Requests for still pictures](still-requests.md): read when a

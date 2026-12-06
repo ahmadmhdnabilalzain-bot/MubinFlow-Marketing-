@@ -4,115 +4,136 @@ Verified: 2026-12-06
 
 What the provider states: Eleven v4 and v3 list Arabic (`ar`);
 Multilingual v2 lists "Arabic (Saudi Arabia, UAE)" and Flash v2.5
-carries the same set [S6]. What it does not state on the pages read:
-a way to select a Gulf dialect for speech. Treat Gulf (Khaleeji)
-delivery as something the voice itself must carry, and test it.
-[judgment]
+carries the same set [S6]. No Gulf-dialect selector for speech was
+found on the pages read. Gulf (Khaleeji) delivery must come from the
+voice itself and a person confirms it. [judgment]
 
 ## Choosing the Arabic register
 
 - Modern Standard Arabic (MSA) is the safe register for adverts,
   explainers, finance, health and anything a regulator may read.
-  It is understood across the Gulf and avoids dialect errors.
-- Khaleeji dialect suits lifestyle, retail and social pieces for a
-  Gulf audience, but only if a native voice from the library
-  actually speaks it. Choose by listening-equivalent evidence: the
-  voice's library description, then a short test.
-- You cannot hear. Obtain judgment of dialect from a native speaker
-  through the person-release step before a Khaleeji piece goes out
-  (video-production pack says the same for Arabic voices). When no
-  native check is possible, write "dialect not verified" on the
-  sheet and use MSA. [judgment]
-
-## Script rewrite for the ear (Arabic)
-
-1. Write with full diacritics on any word whose reading is
-   ambiguous (a name, a homograph). Diacritics steer the reading;
-   test the first output. [judgment]
-2. Short sentences, subject first. Avoid long relative clauses.
-3. Use one script, one language per sentence. Mixed Arabic-English
-   lines are read with the wrong accent on either half: place
-   English brand names in their own phrase with a pause (ellipsis)
-   either side. [judgment]
-4. Latin acronyms: spell as letters in Arabic form or as the spoken
-   words ("إي سي" or "التكييف").
-5. Remove digits written in Latin where the voice reads Arabic:
-   write the number in words in the language of the sentence.
-
-## Names of brands and places said correctly
-
-- ElevenLabs offers pronunciation help in three forms: IPA inside
-  forward slashes on v4 (`"/ˈdʊbaɪ/"`), CMU Arpabet or IPA phoneme
-  tags (only on the `eleven_flash_v2` model), and alias tags or
-  pronunciation dictionaries that replace a word with its spoken
-  spelling [S1].
-- Use IPA on v4 for each brand or place name that a model may say
-  wrongly. Write the IPA with stress marks, wrap the word only, and
-  test it: results vary by voice and phrase, so generate more than
-  once if it matters [S1]. The page itself says to test important
-  pronunciations with your chosen voice [S1].
-- Pronunciation dictionaries (`.pls` or text): case-sensitive, and
-  only the first matching replacement is used [S1]. Keep one
-  dictionary per client with brand names, product names, areas and
-  staff names, each entry confirmed by the client.
-- Alias tags for models without phoneme support: write the word as
-  it should sound, or replace "UN" with "United Nations" [S1].
-- Place names to check on every Gulf script: Dubai, Abu Dhabi,
-  Sharjah, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain, Al Ain,
-  Jumeirah, Deira, Al Barsha, Khalifa. If the voice stumbles, the
-  fix is a dictionary entry, never a second guess in the wording.
   [judgment]
-- Names of people: ask the client how they say it, once, and record
-  it in the dictionary.
+- Khaleeji suits lifestyle, retail and social pieces, but only with
+  a library voice described as Gulf and confirmed by a native
+  speaker (a person) before release. Without that confirmation write
+  "dialect not verified" on the sheet and use MSA.
+- Choose from the free library previews. A paid test line is an
+  attempt (attempt-budget.md); never "test with a short line" as a
+  habit.
 
-## Numbers, dates, prices and times
+## Rewriting an Arabic script for the ear
 
-- The provider's text normalisation is on by default, and a smaller
-  model such as Flash v2.5 reads "$1,000,000" worse than Multilingual
-  v2, which reads it as a human would [S1]. Do not leave number
-  reading to the model on a client script.
-- Write every number as words in the script, in the language of the
-  sentence: "ثلاثمئة وخمسون درهماً" for AED 350; "three hundred and
-  fifty dirhams" in English. Gloss: three hundred fifty dirhams.
-- Prices: write the amount, then the currency word. Never "AED" as
-  letters in an Arabic sentence.
-- Phone numbers: digits in groups, with commas between groups, as
-  the provider's own examples do ("five five five, five five
-  five") [S1]. In Arabic write each digit as a word.
-- Dates: write the whole date in words, with the day first as a
-  Gulf listener says it: "العاشر من ديسمبر" (the tenth of December).
-  Avoid numeric dates like 10/12: locale ambiguity changes the
+1. Short sentences, subject first; avoid long relative clauses.
+   [judgment]
+2. Write ambiguous words (names, homographs) with diacritics. The
+   effect on this provider is untested; a person confirms the
+   reading. [judgment]
+3. Phonetic respelling inside Arabic script (a "sounds-like"
+   spelling) is untested on these models; use a pronunciation
+   dictionary or IPA instead, and a person confirms the result.
+   [judgment]
+4. One language per sentence. Put an English brand name in its own
+   phrase with an ellipsis pause each side. [judgment]
+5. No Latin digits or symbols inside Arabic lines (below).
+
+## Names of brands and places
+
+The provider's three forms of help [S1]:
+
+- IPA inside forward slashes on v4: `"/ˈdʊbaɪ/"`. Include stress marks
+  and wrap only the word. Results still vary by voice and phrase.
+- Phoneme tags (CMU Arpabet or IPA): only on the
+  `eleven_flash_v2` model; one tag per word.
+- Alias tags and pronunciation dictionaries: replace a word with a
+  spelling that sounds right. Searches are case sensitive and the
+  first matching rule is used.
+
+How a dictionary is made and attached: write a `.pls` lexicon file
+(`<lexeme>` with `<grapheme>` and `<phoneme>` or `<alias>`),
+upload it with `POST /v1/pronunciation-dictionaries/add-from-file`
+(name and file; the response returns the dictionary `id` and
+`version_id`) [S39], then pass up to three
+`pronunciation_dictionary_locators` (`id`, `version_id`) on each
+speech request [S9]. Keep one dictionary per client with brand,
+product, area and staff names, each entry confirmed by the client.
+Uploading is free of generation but the file is the client's data:
+the host handles it. [judgment]
+
+Place names to cover on Gulf scripts: Dubai, Abu Dhabi, Sharjah,
+Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain, Al Ain, Jumeirah,
+Deira, Al Barsha, Khalifa. [judgment] The agent cannot hear whether
+a name is right. A person confirms every brand, place and person
+name, and every price, in Arabic before release.
+
+## Text normalisation
+
+The setting is `apply_text_normalization`: `auto` (default), `on`,
+`off` [S9]. With `auto` the system decides whether to spell out
+numbers, and a smaller model such as Flash v2.5 reads "$1,000,000"
+less well than Multilingual v2 [S1]. Do not leave number reading to
+the model: write numbers as words in the script and set `on`.
+Normalisation works on the text; the transcript you get back
+carries no diacritics, so the transcript cannot confirm that a
+name or a stress was spoken right (judging.md).
+
+## Numbers, dates, prices and times: Arabic
+
+- Every number as words, in the sentence's language: "ثلاثمئة
+  وخمسون درهماً" for AED 350 (three hundred fifty dirhams). Say the
+  amount, then the currency word; never "AED" as letters in an
+  Arabic sentence.
+- Dates: whole date in words, day first: "العاشر من ديسمبر" (the
+  tenth of December). Avoid numeric dates: locale changes the
   reading [S1].
 - Times: "الساعة الثالثة والنصف عصراً" (half past three in the
-  afternoon). Never "15:30".
-- Percentages and units: words ("عشرة بالمئة", "ثلاثة كيلوغرامات").
-- Hijri dates and holidays (Ramadan, Eid): write the name; confirm
-  the date from the client or the calendar pack; never let a
-  generated voice state a date the sheet has not confirmed.
-- URL or handle: spoken as words; better, cut it and let the
-  renderer show it on screen.
+  afternoon); never "15:30".
+- Phone numbers: digits in groups with commas between, each digit
+  as a word [S1].
+- Percentages and units as words. Hijri dates and holidays: write the
+  name and confirm the date from the client; never let a generated
+  voice state an unconfirmed date.
+- URLs and handles: cut them; the renderer shows them on screen.
 
-## Pace and emphasis
+## Numbers, dates, prices and times: English
 
-- Arabic reads slower than English per word; budget about 110 to
-  130 words a minute for narration. [judgment]
-- Use ellipsis for a pause, capital letters do not exist: for
-  emphasis, restructure the sentence so the key word ends it.
-- Keep `speed` between 0.9 and 1.1 (range 0.7 to 1.2) [S1].
+- Integers in words by group: "one thousand two hundred and fifty".
+- Decimals: "three point five". Currency: "three hundred and fifty
+  dirhams" for AED 350; "two thousand five hundred dirhams" for
+  AED 2,500. Say "dirhams", not "A-E-D", unless the brand does.
+- Years: "twenty twenty-six" (not "two thousand and twenty-six")
+  unless the client says otherwise. Ranges: "ten to fifteen per
+  cent", not "10-15%". Dates: "the tenth of December" in British
+  speech [S1].
+- Times: "half past three in the afternoon"; avoid 24-hour digits.
+- Percentages: "fifteen per cent". Units spelled out: "kilograms".
+- Phone numbers: groups of digits spoken singly with commas [S1].
+- Acronyms: write the spoken form ("A C" or "air conditioning").
+
+## Pace and length
+
+- Arabic narration runs about 110 to 130 words a minute and English
+  about 150, as a planning guide. [judgment]
+- Pace is fixed by the script on v4: cut words or lengthen sentences;
+  see voice.md. Fit the script to the slot before the first call.
+- Accept a read within about 5 per cent of the slot.
 
 ## Checks (see judging.md)
 
-- Transcribe the output with Scribe v3, which lists Arabic and gives
-  word-level timestamps, and supports up to 1,000 key terms to
-  prime brand names [S7]. Compare to the script word by word.
+- The product's analysis supplies a timed transcript (Scribe v3 lists
+  Arabic and gives word-level timestamps [S7]). Compare it to the
+  script word by word. Key terms can prime the transcriber with the
+  brand's names [S7]: a primed transcript can show the name as
+  written even when it was said wrongly, so a transcript with
+  priming cannot prove pronunciation.
 - Missing transcript: write "speech not checked" and do not accept.
+- Pronunciation, stress, MSA correctness and dialect: person to
+  confirm.
 
 ## Failure modes
 
 - Latin digits in an Arabic line.
-- A brand name spelled in Latin inside an Arabic sentence with no
-  pause.
+- A brand name in Latin inside an Arabic sentence without a pause.
 - Accepting an MSA read as Khaleeji.
-- Using the same voice for English and Arabic and expecting the
-  same accent: v4 speaks the target language fluently and does not
-  carry the clone's accent across [S2].
+- Trusting a keyterm-primed transcript for a name.
+- Expecting the same accent in Arabic from a clone made in English:
+  v4 does not carry it across [S2].

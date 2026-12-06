@@ -3,227 +3,290 @@
 Factual questions an agent must answer from the pack.
 
 ### Q1
-How many attempts may one generated component have, and who may allow more?
+What is a piece, what is a step, and what is the rule that limits them?
 
-Expected answer: Two at most. A third is the operator's decision, never the
-agent's; the engine refuses it. [judgment]
+Expected answer: A piece is one deliverable slot of the plan (a picture, a
+clip, a voice track, a music track, a reference set). A step is one kind of
+paid call inside it. Each step may be attempted twice at most, and a piece's
+total actual cost may not pass twice its estimate, whichever bites first.
 File: `attempt-budget.md`
 
 ### Q2
-A call ends with status nsfw. Is it a charged attempt, and what do you do
-after a second one?
+Does a multi-shot call of six shots count as six attempts? Does a batch of four?
 
-Expected answer: Not charged (failed and nsfw are not billed), but record it.
-After a second, stop: do not reword to slip past moderation; take the
-fallback. [S11][S29]
+Expected answer: No. A multi-shot call is one step and one attempt, whatever
+the number of shots. A batch is always 1: never ask for four.
 File: `attempt-budget.md`
 
 ### Q3
-What header prevents a repeated network call becoming a second paid job at
-Higgsfield?
+Name five kinds of paid call, besides a first generation, that count as an
+attempt.
 
-Expected answer: An Idempotency-Key header on each submission; also read the
-first request's status before resubmitting. [S10]
+Expected answer: Edit, extend, restyle, upscale, inpaint or repairing a
+section, a paid voice test line, and training a character or reference set.
+Any paid call that produces or changes media counts.
 File: `attempt-budget.md`
 
 ### Q4
-How long does Higgsfield keep result files, and what must be done?
+What does not count as an attempt?
 
-Expected answer: Seven days after the request finishes; save the accepted file
-to the product's store at once. [S11]
+Expected answer: A call ended as failed or nsfw (not charged), a request
+cancelled while queued, a 429 from a full queue, choosing a voice from free
+previews, and the product's own transcription or measuring of a result.
+[S11][S31]
 File: `attempt-budget.md`
 
 ### Q5
-May an agent ask a model to draw the client's logo or a price on a pack? What
-is done instead?
+A fallback simpler shot is needed for a piece whose two attempts failed. How
+many fresh attempts does it get?
 
-Expected answer: No. Words, logos, prices and Arabic lettering are laid on
-later by the template renderer from the client's files; leave clean space in
-the request. [judgment]
-File: `never-in-a-request.md`
+Expected answer: None. A fallback draws on the same piece's ceiling; steps
+already spent stay spent, and if the ceiling is spent it is not made.
+File: `fallbacks.md`
 
 ### Q6
-A brief asks for a clip of the client's real coffee bag. Which route?
+How long does Higgsfield keep finished request files, and what must the agent
+do?
 
-Expected answer: Start from the client's photo: make and accept a still, then
-animate it with an image-to-video mode. Text to video is not used for a real
-product. [judgment]
-File: `video-from-image.md`
+Expected answer: Seven days is the default, not a minimum: an account may be
+set from one hour to seven days, a call can shorten it, and the URL stops at
+expires_at. Read expires_at and save the accepted file at once.
+[S11][S30][S37]
+File: `attempt-budget.md`
 
 ### Q7
-What is the order of fields in Seedance 2.0's advanced prompt formula?
+What are the idempotency rules for a Higgsfield call?
 
-Expected answer: Precise subject, action details, scene and environment,
-lighting and colour tone, camera movement, visual style, image quality,
-constraints. [S23]
-File: `video-from-text.md`
+Expected answer: A new unique key for each intended generation, so attempt 2
+takes a new key; repeating the same request with the same key returns the
+original request without a new charge; the same key with a changed body is
+refused with 422; a finished request keeps its identity. [S36]
+File: `attempt-budget.md`
 
 ### Q8
-What does the Seedance guide say about timings such as 0 to 3 seconds inside a
-prompt?
+Where does the agent get a model's fields and defaults, and which fields are
+always set explicitly?
 
-Expected answer: Precise timing is unstable and may cause abnormal generation;
-set length in the field and let pacing follow the plot. [S23]
-File: `video-from-text.md`
+Expected answer: From the host's parameter list for the model; the dated list
+in the pack is the fallback and the sheet says so. Every field with a costly
+default (tier, resolution, quality, sound, batch, duration, model id) is set
+explicitly.
+File: `model-parameters.md`
 
 ### Q9
-What is Kling's text-to-video prompt formula?
+May the agent upload a client's photo to get a public URL?
 
-Expected answer: Subject (with description) plus subject movement plus scene,
-with optional camera language, lighting and atmosphere. [S26]
-File: `video-from-text.md`
+Expected answer: No. A client's file becomes a public address only through the
+host, which gives a short-lived URL for a stored file.
+File: `references-consistency.md`
 
 ### Q10
-Why does Google's guide advise a colon, not quotation marks, before spoken
-words in a video prompt?
+What is the first-choice route for a clip showing a pack with print?
 
-Expected answer: Quotation marks can make the model render the words as text
-in the video. [S25]
-File: `video-from-text.md`
-
-### Q11
-How should exclusions be phrased for Veo?
-
-Expected answer: As a list of what not to see (for example wall, frame), not
-instructions such as no walls or don't show walls. [S24]
+Expected answer: Plate and composite: generate only the surface or scene with
+an empty place, and the renderer sets the real cut-out photograph into it.
 File: `still-requests.md`
 
-### Q12
-What is the duration range of Seedance 2.0 video, and what is the Kling 3.0
-range?
+### Q11
+Which Higgsfield image and video models have a seed in their schema?
 
-Expected answer: Seedance 2.0: 4 to 15 seconds. Kling 3.0: 3 to 15 seconds.
-[S15][S18]
-File: `video-from-text.md`
+Expected answer: Soul 2 has one (1 to 1,000,000). Seedance 2.0, Kling 3.0,
+Kling O3 and Marketing Studio Image have none in their schemas.
+[S21][S15][S18][S20][S22]
+File: `references-consistency.md`
+
+### Q12
+Do Soul 2, Marketing Studio Image or Kling have a negative-prompt field? What
+is done instead?
+
+Expected answer: No exclusion field in the schemas read; state the wanted
+scene positively and do not name unwanted objects in the request. Seedance's
+guide gives constraint wording inside the prompt (subtitle-free, no logo, no
+watermark). [S21][S22][S19][S23]
+File: `never-in-a-request.md`
 
 ### Q13
-How are multi-shot sequences set in Kling 3.0?
+A portrait Seedance clip shows subtitles that were not asked for. What does
+the model's guide say?
 
-Expected answer: multi_shots true with 1 to 6 shot prompts, each up to 512
-characters and 1 to 15 seconds; shot lengths are summed and billed. [S18]
-File: `video-from-text.md`
-
-### Q14
-Which field names differ between Kling 3.0 and Kling O3 for frames?
-
-Expected answer: Kling 3.0: image_url and last_image_url. Kling O3 first and
-last frame: first_frame_url and last_frame_url. Copy from the page. [S19][S20]
+Expected answer: Subtitles appear more often in portrait than landscape and
+cannot be avoided 100 per cent; add the constraint wording, remove non-
+essential text from references, and check every result. [S23]
 File: `video-from-image.md`
 
-### Q15
-What are the reference limits of Seedance 2.0 reference to video?
+### Q14
+What are Seedance 2.0's reference limits?
 
-Expected answer: 1 to 9 images, 1 to 3 videos, 1 to 3 audio files; audio alone
-is not enough; do not mix with image_url. [S17]
+Expected answer: 1 to 9 images, 1 to 3 videos and 1 to 3 audio files; audio
+alone is not enough; do not mix with image_url. [S17]
+File: `references-consistency.md`
+
+### Q15
+What are Cinema Studio 4.0's reference limits?
+
+Expected answer: At most 30 images, 10 videos and 10 audio files, 50 items in
+all. [S35]
 File: `references-consistency.md`
 
 ### Q16
-How many reference images does Marketing Studio Image take for editing?
+Which field names carry the frames in Kling 3.0 and in Kling O3?
 
-Expected answer: Up to 16 URLs when prompt enhancement is off; with
-enhancement on, a preset and one or two images, product first. [S22]
-File: `still-requests.md`
+Expected answer: Kling 3.0: image_url and last_image_url. Kling O3 first and
+last frame: first_frame_url and last_frame_url. [S19][S20]
+File: `model-parameters.md`
 
 ### Q17
-Does a seed guarantee an identical result?
+How is a loop made in video, and in music?
 
-Expected answer: No. ElevenLabs says determinism is not guaranteed; Soul 2
-takes a seed of 1 to 1,000,000. Never promise an identical result. [S9][S21]
-File: `references-consistency.md`
+Expected answer: Video: same image as first and last frame with cyclical
+motion, or a cross-fade in the edit. Music: length in seconds = bars x beats x
+60 / BPM, cut on a bar line, no closing ending.
+File: `sound-and-music.md`
 
 ### Q18
-Which Eleven model should a client voice-over use by default, and why might
-you switch?
+Compute the length of eight bars of 4/4 at 96 BPM.
 
-Expected answer: Eleven v4 by default. Switch to Multilingual v2 when v4 fails
-on numbers or long-form steadiness; Flash v2.5 reads numbers worse. [S1][S6]
-File: `voice.md`
+Expected answer: 8 x 4 x 60 / 96 = 20 seconds, so music_length_ms 20000.
+File: `sound-and-music.md`
 
 ### Q19
-Do Eleven v4 and v3 accept SSML break tags?
+What does the pace lever look like on Eleven v4?
 
-Expected answer: No. Control pauses with audio tags, ellipses and text
-structure. Break tags suit other models and many of them cause instability.
-[S1]
+Expected answer: There is none: Speed and Style are not available on v4 and
+SSML is not supported. Pace is set by cutting or lengthening words. [S2]
 File: `voice.md`
 
 ### Q20
-What is the speed setting range for ElevenLabs speech?
+Which music model id must be set, and why?
 
-Expected answer: 0.7 to 1.2, default 1.0; extreme values may harm quality. The
-pack keeps to 0.9 to 1.1. [S1]
-File: `voice.md`
+Expected answer: music_v2_5. The API default is music_v1, which is deprecated.
+[S38][S6]
+File: `sound-and-music.md`
 
 ### Q21
-How is a brand name pronunciation fixed on Eleven v4, and how on other models?
+How do you guarantee a music bed has no vocals?
 
-Expected answer: On v4 write IPA inside forward slashes; phoneme tags work
-only on eleven_flash_v2; otherwise alias tags or a pronunciation dictionary
-(case sensitive, first match used). [S1]
-File: `voice-arabic.md`
+Expected answer: Set force_instrumental true; also say instrumental only in
+the prompt. [S38][S5]
+File: `sound-and-music.md`
 
 ### Q22
-How must prices, dates and times appear in a speech script?
+Is language_code supported on Multilingual v2?
 
-Expected answer: Written as words in the language of the sentence, never
-digits or numeric dates; do not leave number reading to the model.
-[S1][judgment]
-File: `voice-arabic.md`
+Expected answer: No. It is not supported for multilingual_v2 models. [S9]
+File: `voice.md`
 
 ### Q23
-Does the provider let you select a Gulf dialect for speech?
+What does the text-normalisation setting call itself, and what value for a
+client script?
 
-Expected answer: Not on the pages read: Arabic (Saudi Arabia, UAE) is listed
-for Multilingual v2, but no dialect selector was found. Test with a native
-speaker; use MSA when unverified. [S6][judgment]
+Expected answer: apply_text_normalization with auto, on or off; use on and
+write figures as words. [S9]
 File: `voice-arabic.md`
 
 ### Q24
-What happens to a clone's accent when v4 generates a different language?
+How is a pronunciation dictionary made and attached?
 
-Expected answer: It produces fluent speech in the target language and does not
-carry over the source accent. [S2]
-File: `voice.md`
+Expected answer: Write a .pls lexicon, upload it to the add-from-file
+endpoint, then pass up to three locators (id and version_id) on each speech
+request. Searches are case sensitive and the first matching rule is used.
+[S39][S9][S1]
+File: `voice-arabic.md`
 
 ### Q25
-What is the length range of an ElevenLabs sound effect, and the looping option?
+Can a keyterm-primed transcript prove that a brand name was said right?
 
-Expected answer: 0.1 to 30 seconds; a seamless loop option exists. [S3]
-File: `sound-and-music.md`
-
-### Q26
-What five questions does an ElevenLabs music prompt answer?
-
-Expected answer: Genre, mood, instrumentation, tempo and production era; leave
-one open and the model picks the most average. [S5]
-File: `sound-and-music.md`
-
-### Q27
-How do you get music with no vocals, and what is the music length range?
-
-Expected answer: Add instrumental only to the prompt; length 3 seconds to 5
-minutes. [S4][S5]
-File: `sound-and-music.md`
-
-### Q28
-What does the agent do when the analysis gives no timed transcript of
-generated speech?
-
-Expected answer: Write 'speech not checked' (cannot judge) and do not accept.
-[judgment]
+Expected answer: No. It can show the name as written even when it was said
+wrongly, and it carries no diacritics. A person confirms names and prices in
+Arabic. [S7]
 File: `judging.md`
 
-### Q29
-What are the three fallbacks, in order of cost?
+### Q26
+List five things an agent cannot judge and must mark person to confirm.
 
-Expected answer: A template render from the client's own pictures; a simpler
-shot; dropping the piece with the client told in plain words. [judgment]
-File: `fallbacks.md`
+Expected answer: Any five of: smoothness and flicker, physics, product
+fidelity in motion, hands and faces across frames, cultural correctness for
+the UAE, pronunciation and dialect, emotion and accent, tempo and mood of
+music, cloned voice quality.
+File: `judging.md`
+
+### Q27
+Is a peak at the limit fixed in editing by the agent?
+
+Expected answer: No. It is a hard gate that fails the result. Level changes in
+editing do not repair a gate fail.
+File: `judging.md`
+
+### Q28
+What does Seedance's guide recommend for character references?
+
+Expected answer: A headshot plus a full-body photo; multi-view character
+sheets are not recommended because they can be read as several people. [S23]
+File: `references-consistency.md`
+
+### Q29
+What must the sheet state before the first call?
+
+Expected answer: The piece, its steps, the worst-case number of paid calls
+(two per step) and the plan's estimate with the ceiling of twice that.
+File: `request-sheet.md`
 
 ### Q30
-When the failure cause is the model, what is the one change?
+DECISION: The first clip of a pack-with-print piece drifted. The obvious fix
+is to re-run with a longer description of the print. What is right?
 
-Expected answer: Change the model, not the wording; keep everything else
-identical. [judgment]
+Expected answer: Do not add description. One change from the table: a shorter
+length or a slower, smaller camera move, or change route or model. Better:
+plate and composite so the print is the client's file.
 File: `second-attempt.md`
 
+### Q31
+DECISION: Voice-over on v4 reads 22 seconds against a 20 second slot. The
+obvious fix is speed 1.1. What is right?
+
+Expected answer: Speed is not available on v4. Cut words or restructure the
+script; within about 5 per cent accept and trim in editing.
+File: `voice.md`
+
+### Q32
+DECISION: A client wants a 15-second sequence of five shots. The obvious route
+is five clips. What is right?
+
+Expected answer: Count the worst case: five clips mean ten calls and probably
+pass the ceiling. One multi-shot call is one step and two calls at worst; or
+fewer shots; or a template route.
+File: `video-from-image.md`
+
+### Q33
+DECISION: The result looks right in four sampled frames. May the agent accept
+a long take?
+
+Expected answer: No. Sparse frames cannot show drift between samples; ask for
+difference scores and a person confirms continuity.
+File: `video-from-image.md`
+
+### Q34
+DECISION: The first attempt returned nsfw and the agent wants to soften the
+wording and resubmit. Is that allowed?
+
+Expected answer: Not as a way past moderation: the first nsfw is not charged
+but the request or input touches something refused. A second nsfw means stop
+and take the fallback; never probe the filter.
+File: `attempt-budget.md`
+
+### Q35
+DECISION: The brief asks for the client's price in Arabic on a generated
+video. The obvious route is to put it in the prompt. What is right?
+
+Expected answer: Never ask a model for lettering. Leave clean space and let
+the renderer lay the real text; if the piece is mostly words, use a template
+render with no generation.
+File: `never-in-a-request.md`
+
+### Q36
+DECISION: The only product photo is small and dim. Should the agent generate
+the pack from it?
+
+Expected answer: No. A poor reference is a pre-flight failure: take a template
+render or ask for a new photo from a person.
+File: `references-consistency.md`

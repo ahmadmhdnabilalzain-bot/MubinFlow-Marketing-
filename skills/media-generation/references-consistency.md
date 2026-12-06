@@ -3,84 +3,93 @@
 Verified: 2026-12-06
 
 A real product stays the real product, a character stays the same
-person across pieces, and the look stays the client's. References
-are how a request does that; wording alone does not.
+across pieces, and the look stays the client's. References are how a
+request does that. Inputs are public HTTPS URLs supplied by the host
+for files it stores; the agent never uploads a client's file itself
+[S40] (model-parameters.md).
 
 ## What a reference can do, by model
 
-- Marketing Studio Image: up to 16 image URLs for editing; with
-  prompt enhancement on, one or two images, product first and an
-  optional person or model reference second [S22].
+- Marketing Studio Image: up to 16 image URLs for editing with
+  enhancement off; with enhancement on, a preset and one or two
+  images, product first [S22].
 - Grok Image 2.0: up to ten image references [S14].
-- Soul 2: a completed character reference owned by the account, with
-  `custom_reference_strength` above 0 and up to 1; a seed [S21].
+- Soul 2: a completed character reference the account owns
+  (strength above 0, up to 1) and a seed [S21].
 - Seedance 2.0 reference to video: 1 to 9 images, 1 to 3 videos, 1
-  to 3 audio files; audio alone does not satisfy the requirement;
-  do not mix reference arrays with `image_url` [S17].
-- Kling 3.0: `elements` are Kling element ids that must belong to
-  the account [S18].
-- Cinema Studio 4.0: up to 30 images, 10 videos and 10 audio
-  references, 50 items at most [S13].
+  to 3 audio files; audio alone is not enough; do not mix with
+  `image_url` [S17].
+- Kling 3.0: `elements` are Kling element ids the account owns
+  [S18].
+- Cinema Studio 4.0: up to 30 images, 10 videos, 10 audio files, 50
+  items in all [S35].
+
+## Counting
+
+Building a reference set (generating several images to serve as
+references), training a character (Soul ID) and any finetune are paid
+calls. Each is a step of a reference-set piece and counts toward its
+attempts and ceiling (attempt-budget.md). A reference set that is
+already accepted and stored costs nothing to reuse.
 
 ## Rules
 
-1. Real product: the reference is the client's photograph, at
-   usable quality (below). Say "keep exactly as in image 1".
-2. Real person: only with consent on file for that use and
-   that medium (never-in-a-request.md).
-3. A character who is not a real person: create one reference
-   image set once, accept it, and attach it to every later piece.
-   Do not describe the character afresh each time.
+1. Real product: the reference is the client's photograph. Say
+   "keep exactly as in image 1". Product truth for printed packs
+   starts at plate and composite (still-requests.md).
+2. A real person or voice: only with consent on file
+   (`video-production/permits-and-consent.md`).
+3. A character who is not a real person: make one reference set, have
+   it accepted, attach it to every later piece. Do not describe the
+   character afresh each time.
 4. Reference by position or label, consistently. The Seedance guide
    binds each subject to an asset with a label and says to use the
-   same label every time the subject is mentioned [S23]. Black Forest
-   Labs refers to inputs by position ("image 1") [S28].
-5. When several assets show the same subject, bind them to one label
-   [S23].
-6. Keep descriptions short and free of conflict; where possible
-   express spatial relations through a reference image rather than
-   words [S23].
-7. One style reference per request. Two competing style references
-   average into neither. [judgment]
+   same label every time [S23]; bind several assets of one subject
+   to one label [S23].
+5. For a character, the Seedance guide recommends a headshot plus a
+   full-body photo, and warns that multi-view character sheets can
+   be read as several people and worsen identity drift [S23].
+6. Put the assets needing the most precise reference first [S23].
+7. Express spatial relations through a reference image rather than
+   long text where possible [S23].
+8. Remove text from reference images first when it is not essential:
+   the Seedance guide says text in references can reappear as
+   subtitles [S23].
+9. One style reference per request. [judgment]
 
 ## Quality of a reference (check before attaching)
 
-- Product photo: product fills at least half the frame, sharp, even
-  light, no cut-off edges, not a screenshot of a screenshot. [judgment]
-- Resolution at least the size you will request; never upscale a
-  reference to meet a minimum. [judgment]
-- Format: Marketing Studio accepts JPEG, PNG and WebP and
-  normalises oversized ones [S22]. URLs must be public [S15].
-- If the only photo is poor, the route is a template render or a
-  new photo from a person, not a generation (fallbacks.md).
-- Label and pack text in the reference may drift in motion. If it
-  matters, shorten the clip or cover the area with the renderer's
-  real overlay.
+All of these are craft thresholds [judgment]:
+
+- Product photo: the product fills most of the frame, sharp, even
+  light, no cut-off edges. (Half the frame is a floor.)
+- Size at least the output size; never upscale a reference.
+- Format: JPEG, PNG or WebP for Marketing Studio [S22].
+- Evidence: the analysis's technical data for each file. If absent:
+  "reference not measured", stop for that reference.
+- If the only photo is poor, the route is a template render or a new
+  photo from a person (fallbacks.md).
 
 ## Consistency across pieces
 
 - Keep one record per product or character: the accepted reference
-  files, the model and mode that produced the accepted piece, the
-  seed where the model has one, and the request text. Reuse all of
-  them in the next piece; change only what the new brief changes.
-- Seeds: Soul 2 takes a seed of 1 to 1,000,000 [S21]. ElevenLabs
-  speech takes a seed, but its page says determinism is not
-  guaranteed [S9]. A seed narrows variation; it does not guarantee a
-  repeat. Never promise the client an identical result. [judgment]
-- Keep the same model between pieces of one series. Moving a
-  character to another model changes the face even with the same
-  reference. [judgment]
-- Series look: write one style sentence once (light, palette, lens)
-  and reuse it word for word.
-- A trained character (Soul ID) is a likeness of whoever the
-  images show: treat it as a real person's likeness when the images
-  are of a real person, and never train one without consent.
+  files, the model and mode, the seed where there is one, and the
+  request text. Reuse all of them; change only what the brief
+  changes.
+- Seeds, by model: Soul 2 has one (1 to 1,000,000) [S21]; speech has
+  one, best effort and not guaranteed [S9]; music has one, best
+  effort [S38]; Seedance 2.0, Kling 3.0, Kling O3 and Marketing
+  Studio Image have none in their schemas [S15][S18][S20][S22]. A
+  seed narrows variation; never promise an identical result.
+- Keep the same model between pieces of one series: a different
+  model changes the face. [judgment]
+- Series look: one style sentence, reused word for word. [judgment]
+- A trained character of a real person's images is that person's
+  likeness: consent first; never train one without it.
 
 ## Failure modes
 
-- Describing the product in words while also attaching a photo; the
-  two disagree and the model picks one.
-- Many references of mixed lighting: the model blends them.
+- Describing the product in words while a photo is attached.
+- Mixed lighting across many references.
 - Treating a seed as a guarantee.
-- A reference that includes a visible stranger's face: faces in a
-  reference count as faces submitted; see never-in-a-request.md.
+- A visible stranger's face in a reference.

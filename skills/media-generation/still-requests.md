@@ -2,131 +2,157 @@
 
 Verified: 2026-12-06
 
-A still is the cheapest component and the one that fixes the look
-for everything after it. Write the still request as if it were the
-only chance, because under the budget it nearly is.
+A still fixes the look for everything after it, so it is the first
+step of any clip. Sizes come from `skills/platform-specs/delivery-ceilings.md`
+(master first, then the smallest tier that reaches it); parameters
+from model-parameters.md.
+
+## Choose the route first
+
+1. **Plate and composite (first choice for any pack with print).**
+   Generate only the surface, background or scene, with an empty
+   place for the product, and let the renderer set the real
+   cut-out photograph of the product into it, with the client's real
+   words on top. The print on the pack is then the client's file, not
+   a model's drawing. [judgment]
+2. **Edit from the client's photo.** Use when the product itself must
+   sit in a changed scene and no cut-out composite can do it. The
+   model redraws the product, so print and label may drift: judging
+   needs a person (judging.md). [judgment]
+3. **Text only.** For backgrounds and moods with no product.
+
+Done when the sheet names the route and why.
 
 ## The anatomy
 
-Order, from the makers' own guides: the photographic template from
-Google is type of shot, subject, setting, light, camera angle and
-lens [S27]. Black Forest Labs asks for subject, setting, style,
-lighting and composition, and says to refer to input images by
-position ("image 1", "image 2") [S28]. Use one order for every model
-and adjust the wording to the model's guide:
+One working order for your own sheet: type of picture, subject,
+state or action, setting, light, camera, style, composition and
+clean space, exclusions, then size and aspect set as parameters.
+Reorder to the wording the chosen model's own page or guide uses;
+the sheet records which guide. For the models the operator can call:
 
-1. Type of picture (photographic product shot, flat lay, interior).
-2. Subject: what it is, in two or three fixed visual facts.
-3. Action or state (steaming, closed, arranged).
-4. Setting: surface, background, props.
-5. Light: direction, softness, time of day.
-6. Camera: angle, distance, lens, depth of field.
-7. Style: documentary, editorial, clean catalogue.
-8. Composition and clean space: where the renderer will lay words
-   (see never-in-a-request.md).
-9. Exclusions, written as things to leave out.
-10. Size and aspect ratio, set in the parameters, not the prose.
+- Soul 2 and Marketing Studio Image: the pages read give fields,
+  not a prompt guide. Use the plain order above. [judgment]
+- Borrowed craft [judgment]: Google's guide for its image models
+  gives type of shot, subject, setting, light, angle and lens
+  [S27]; Black Forest Labs asks for subject, setting, style,
+  lighting and composition and refers to inputs by position [S28].
+  Neither model can be called by the operator. They are borrowed
+  for the order only; take no wording rule from them.
 
-Done when each of the ten is answered or deliberately empty.
+## Exclusions, by family
 
-Keep the request plain. Long lists of quality words ("8k, masterpiece")
-add nothing a guide recommends. [judgment]
+- Soul 2: no negative or exclusion field in its schema [S21]. State
+  the wanted scene positively ("a clear, empty terracotta
+  surface") rather than naming unwanted objects in the request,
+  which invites them. [judgment]
+- Marketing Studio Image: no exclusion field in its schema [S22].
+  Same positive wording. Name the thing that must not change
+  ("keep the pack exactly as in image 1"), not a list of things to
+  avoid. [judgment]
+- If the host's list shows a negative field for a model, use it for
+  the unwanted objects and use that model's own wording.
+- Text: do not name text at all in a picture request except to ask
+  for plain, empty space where words will go (never-in-a-request.md).
 
-## Exclusions
+## Camera, lens and light words models respond to
 
-Google's Veo guide says to describe what you do not want as a noun
-list ("wall, frame") rather than "no walls" [S24]. That guide covers
-video; apply the same habit to stills unless the model's own page
-says it has a negative field. Black Forest Labs has a page on working
-without negative prompts [S28]: read the model's page and, if it
-takes none, state the wanted scene positively (a "clear, empty
-white surface") instead. [judgment]
+A product photographer's vocabulary. These are craft words, not
+fields; test on the first request only through judging. [judgment]
+
+- Camera height and angle: eye-level, high three-quarter, top-down
+  flat lay, low angle looking up at the product.
+- Distance and framing: macro close-up, close-up, medium, wide
+  environmental; centred, rule of thirds, product in the lower
+  third.
+- Lens and focus: 35 mm for environment, 50 mm for natural
+  perspective, 85 mm for flattering compression, 100 mm macro for
+  detail; shallow depth of field with the background softly blurred;
+  everything sharp front to back.
+- Light: soft window light from the left; large diffused softbox
+  above; hard side light with crisp shadows; backlit with a rim of
+  light; golden-hour low sun; overcast even light.
+- Quality of light: soft, diffused, glowing, high contrast, low
+  key, high key; warm 3000 K or cool 6500 K for colour mood.
+- Surfaces and props: matte, glossy, brushed, textured linen;
+  one prop at most.
+- Light direction fixes shadow side: say where the shadow falls so
+  the renderer's added elements can match it.
 
 ## By subject
 
-### Product on clean background
+### Product on a clean background or in a scene
 
-- Start from the client's photo when the model takes references.
-  Marketing Studio Image takes up to 16 URLs for editing when prompt
-  enhancement is off; with enhancement on it needs a preset and one or
-  two images, product first [S22]. Use enhancement only with a preset
-  the brief names; otherwise keep it off so the wording stays yours.
-- Request: edit the photo (image 1): same product unchanged, new
-  surface and light. Name what must not change: shape, colour,
-  label, proportions.
-- Aspect: the destination's, set in the field. Marketing Studio takes
-  1:1, 3:2, 2:3, 4:3, 3:4, 16:9, 9:16 and 21:9 [S22].
-- Quality field: use `medium` unless the picture is the final
-  deliverable at large size; the tiers are `low`, `medium`, `high`
-  [S22]. Which costs more: read the estimate. [judgment]
+- Route 1 above for printed packs. For a plain product (no print),
+  route 2 is acceptable.
+- Edit requests say what stays: "keep the product exactly as in
+  image 1: shape, colour, printed design, proportions". Marketing
+  Studio takes up to 16 images when enhancement is off [S22].
+- Quality field: set it deliberately. Use `medium` unless the picture
+  is the final deliverable at large size. [judgment]
 
 ### Food
 
-- Real dishes: use the client's photograph as reference. A generated
-  dish is not the menu item and is a claim problem.
+- Real dishes come from the client's photograph. A generated dish is
+  not the menu item and is a claim problem.
 - Generated is acceptable for mood only: steam over a neutral plate,
-  ingredients scattered, a table setting without the dish named.
-- Fix: light from the side or behind, shallow depth, one hero item.
-  Specify the state (freshly poured, cut open). Avoid counts.
+  scattered ingredients, a table setting with no named dish.
 
 ### Interior and property
 
-- Never generate a real property or a unit for sale: the buyer will
-  compare it with the real thing. Use photographs; generate only
-  abstract textures or lifestyle plates with no claim attached.
-- If the brief asks for a staged room, state it is illustrative and
-  take the claim to the compliance pack before the request.
+- Never generate a real property or a unit for sale: buyers will
+  compare it with the real thing. Use photographs. Generate only
+  textures or lifestyle plates with no claim attached.
 
 ### People
 
-- A person with no likeness on file: describe by role, clothing
-  and setting, never by resemblance to anyone. Give two or three
-  fixed features if the person must repeat across pieces, and see
-  references-consistency.md.
-- Keep hands in pockets, behind objects or out of frame. Keep to one
-  or two people. Backs, silhouettes and side views are safer than
-  close faces looking at camera, which expose small errors.
-  [judgment]
-- Dress and setting: say exactly what is worn and where, in plain
-  terms. Models fall back on clichés when left alone. Check frames
-  for cultural error before release.
-- A real person (founder, staff, a customer): consent on file or no
-  request (never-in-a-request.md).
+- No likeness on file: describe role, clothing and setting, never
+  resemblance to anyone. If the person must repeat across pieces,
+  see references-consistency.md.
+- Keep hands out of frame or small and still; one or two people;
+  backs, silhouettes and side views hide small errors. [judgment]
+- Say plainly what is worn and where; models default to clichés.
+  Whether dress and setting are right for a UAE audience is for a
+  person to confirm (judging.md).
 
 ### Abstract backgrounds
 
 - Describe colour fields, gradient direction, grain and light, never
-  objects. State "empty, no objects, no text" in the exclusions.
-- Ask for the destination aspect and 1k or lower; backgrounds scale
-  with the renderer.
-- Brand colour: describe the mood, then match the exact colour in the
-  renderer. Models drift on exact colours.
+  objects; ask for the destination aspect and the smallest tier that
+  reaches the master.
+- Brand colour: describe the mood and match the exact colour in the
+  renderer.
 
 ## Seeds
 
-Soul 2 takes a seed from 1 to 1,000,000, random by default [S21].
-Record the seed in the sheet. A seed with an unchanged request is for
-reproducing a result, not for retrying: on a changed request it
-helps only to hold the rest steady while one thing changes. [judgment]
+Soul 2 takes a seed [S21]; Marketing Studio Image has none in its
+schema [S22]. Record it. A seed with an unchanged request reproduces
+a result; it is not a retry device. [judgment]
 
-## Worked request (fictional client: Rimal Roastery)
+## Worked piece: a plate for a vertical clip (fictional client)
 
-Brief: square product still of the real 250 g coffee bag on a
-terracotta surface, space on the right for the renderer's price panel.
-Assets held: product photo of the bag (front, even light).
+Rimal Roastery: a 9:16 Reel plate to which the renderer will add the
+real bag and the price. This is step 1 of the clip piece in
+video-from-image.md.
 
-- Model and mode: Marketing Studio Image, edit, enhancement off,
-  quality medium, resolution 2k, aspect 1:1 [S22].
-- References: product photo as image 1.
-- Request text: "Photographic product shot. Edit image 1: keep the
-  coffee bag exactly as in the photo, same shape, colour and printed
-  design. Place it on a matte terracotta surface in the left
-  two thirds of the frame. Soft window light from the left, gentle
-  shadow to the right, shallow depth of field, eye-level camera, plain
-  warm wall behind. Keep the right third of the frame empty and
-  uncluttered. Leave out: extra bags, hands, steam, text, labels
-  other than those on the bag, logos."
-- Why this lands: the bag comes from the photo, the empty third is
-  asked for in positive terms, exclusions are nouns.
-- Judge: the bag's printed design against the photo, as described by
-  the analysis (judging.md).
+- Route: plate and composite (the bag has print).
+- Model and mode: Marketing Studio Image, text to image,
+  enhancement off, `quality` medium, `aspect_ratio` 9:16,
+  `resolution` 2k [S22]. Why 2k: the clip master is 1080 x 1920
+  (`delivery-ceilings.md`, row 2), the start image should reach at
+  least that size, and 1k at 9:16 is not stated to do so; 2k is the
+  next tier up, not 4k.
+- Request: "Photographic still, vertical. A matte terracotta
+  tabletop with a white ceramic cup of black coffee on the right,
+  a thin wisp of steam rising from the cup. Soft window light from
+  the left, gentle shadow falling right, shallow depth of field,
+  eye-level camera, plain warm wall behind. The left half of the
+  tabletop is clear and empty. The upper third of the frame is plain
+  wall."
+- Why it lands: everything the clip will move (cup, steam) is in the
+  still; the bag is absent and will be composited; clean space is
+  asked for positively; there is no product print to drift.
+- Judge: pixel size and ratio (technical data), the cup and steam
+  wisp present, clear left half, plain upper third (frames).
+  Lighting direction and the look of the steam need a person
+  (judging.md).
