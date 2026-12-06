@@ -1,19 +1,16 @@
 # Copy deliverable (`copy-deliverable`)
 
-Example: video script, Daleel Home Care (fictional)
-
 - Client: Daleel Home Care (fictional)
 - Version: v1, 2026-12-06
 - Author: `copywriter`
 - Status: in review
-- Built from: `video-brief` v1,
-  `creative-direction` v1,
-  `creative-brief` v1
+- Built from: `creative-brief` v1, `creative-direction` v1; also useful:
+  `video-brief` v1
 - Reviews: `social-media-manager`: agree, 2026-12-06
-- Asset ids: `dal_c0420_vid_9x16_en_v1` and `dal_c0420_vid_9x16_ar_v1`
-  (V2: `dal_c0421_vid_9x16_en_v1`)
-- Sign-off: `creative-director`, pending
-- Client approval: pending, from the client's named approver
+- Sign-off: `creative-director`, Not known: date, after review
+- Client approval: Not known: Khalid (owner), requested with this deliverable
+- Release: Not known: a person releases after sign-off, at level 1
+
 
 A finished `copy-deliverable` extract: a 25-second vertical ad, English
 voice-over with Arabic captions and an Arabic voice-over version.
@@ -32,12 +29,30 @@ voice-over with Arabic captions and an Arabic voice-over version.
 - **Variable**: the hook. V1 opens on the end state (cold home);
   V2 opens on the pain (a person waiting by the door).
 
-## Voice-of-customer evidence
+## Voice of customer
 
 - "I waited all day and nobody called" (two 3-star reviews).
 - "He called before coming and wore shoe covers" (seven reviews).
 
-## Script, V1 (end-state hook)
+## Assets
+
+### Asset register
+- Asset id: `dal_c0422_vid_9x16_en_v1` (V1, control) and
+  `dal_c0422_vid_9x16_ar_v1` (the Arabic of the same concept);
+  `dal_c0423_vid_9x16_en_v1` and `_ar_v1` for V2.
+- Placement: vertical 25-second ad; safe zones in `platform-specs`.
+- Language: en voice-over with Arabic captions; ar voice-over version.
+- Headline: on-screen hook card, "Cold again." (V1), "Waiting all
+  day?" (V2).
+- Body: the voice-over in the beats below.
+- Call to action: "Book on WhatsApp" (Arabic: احجز عبر واتساب).
+- Form text: Not applicable: a video has no form.
+- Title and description: title "AC fixed: the technician calls first";
+  description "Two-hour window, price agreed before work. Book on
+  WhatsApp."
+- Variant: V1 end-state hook is the control; V2 pain hook.
+
+### Script, V1 (end-state hook)
 
 Beats (seconds, visual, voice-over, on-screen text):
 
@@ -61,7 +76,7 @@ Word count of voice-over: about 45 words, about 18 seconds at 2.5 words a
 second with pauses for pictures [judgment]; the final read is timed
 with the talent.
 
-## Script, V2 (pain hook)
+### Script, V2 (pain hook)
 
 Beats (seconds, visual, voice-over, on-screen text):
 
@@ -88,7 +103,7 @@ Retention is read per second in the platform report; if V2 drops more
 steeply in the first three seconds, the pain hook is too negative for
 this audience.
 
-## Arabic version (written in Arabic first)
+### Arabic version (written in Arabic first)
 
 Voice-over, Khaleeji-leaning MSA for a friendly local presenter
 voice:
@@ -123,7 +138,21 @@ reads the script aloud before sign-off.
 - "Two-hour window": Mariam confirms dispatch can hold it.
 - "Price agreed before work": quote process; confirm no extras.
 
-## Self-check result
+## Policy and compliance
+- The shoot shows a real completed job; no timing promise beyond the
+  arrival window, so no outcome claim is made.
+- Platform health and claims rules do not apply to an AC repair; the
+  claims log covers every promise made on camera.
+- Nothing to obtain from a regulator for this service.
+
+## Test plan
+- Hypothesis: if the video opens on the pain (waiting by the door)
+  instead of the end state, hook rate rises because reviews cite the
+  waiting worry.
+- Metric and source: hook rate on 3-second views and hold rate, from
+  the measurement pack; one variable, the hook; same beats after it.
+
+## Self-check
 
 Checklist passed except native Arabic review and the three confirms
 above. Open question for the Creative Director: V1 or V2 as the lead.

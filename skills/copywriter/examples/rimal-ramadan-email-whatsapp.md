@@ -1,20 +1,16 @@
 # Copy deliverable (`copy-deliverable`)
 
-Example: Ramadan email and WhatsApp, Rimal Roastery (fictional)
-
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2026-12-06
 - Author: `copywriter`
 - Status: in review
-- Built from: `lifecycle-map` v1,
-  `creative-brief` v1,
-  `creative-direction` v1
+- Built from: `creative-brief` v1, `creative-direction` v1; also useful:
+  `lifecycle-map` v1
 - Reviews: `crm-email-specialist`: agree, 2026-12-06
-- Asset ids: `rim_flow_ramadan_e1_en`, `rim_flow_ramadan_e2_en`,
-  `rim_flow_ramadan_e3_en` (each with an `_ar` twin); WhatsApp
-  `rim_flow_ramadan_wa1_en` and `rim_flow_ramadan_wa2_en`
-- Sign-off: `creative-director`, pending
-- Client approval: pending, from the client's named approver
+- Sign-off: `creative-director`, Not known: date, after review
+- Client approval: Not known: Layla (founder), requested with this deliverable
+- Release: Not known: a person releases after sign-off, at level 1
+
 
 Verified: 2026-12-06
 
@@ -45,12 +41,29 @@ are set after the announcement [S75].
   `e2-cta`), per the measurement pack's UTM convention; WhatsApp links use
   `utm_source=whatsapp`, `utm_medium=whatsapp`.
 
-## Voice-of-customer evidence
+## Voice of customer
 
 - "I drink coffee after iftar, not before" (two reviews and a DM).
 - "Need a gift that isn't chocolates" (reviews).
 
-## Email 1: announce (sent the evening Ramadan is announced)
+## Assets
+
+### Asset register
+- Asset ids: `rim_flow_ramadan_e1_en`, `rim_flow_ramadan_e2_en`,
+  `rim_flow_ramadan_e3_en` and WhatsApp `rim_flow_ramadan_wa1_en`,
+  `rim_flow_ramadan_wa2_en`; each Arabic twin shares the name with `_ar`.
+- Placement: Klaviyo email flow and WhatsApp Business templates.
+- Language: en and ar for every message.
+- Headline: the subject line of each email and the opening line of each
+  template.
+- Body: the message texts below, with preheaders.
+- Call to action: Order the Ramadan evening box; Reorder my box; Choose
+  a box; reply BOXES on WhatsApp.
+- Form text: Not applicable: no form; unsubscribe line in every email.
+- Title and description: Not applicable: not video.
+- Variant: email 1 subject control versus challenger.
+
+### Email 1: announce (sent the evening Ramadan is announced)
 
 - **Subject (control)**: Ramadan Kareem from Rimal
 - **Subject (challenger)**: Coffee for after iftar, roasted this week
@@ -95,7 +108,7 @@ Register: warm MSA with a Gulf feel; plural address ("اطلبوا") for a
 list of mixed gender [unverified as a convention]. Greeting before
 the month starts [S77].
 
-## Email 2: mid-month reorder (day 12 after announcement, trigger-based
+### Email 2: mid-month reorder (day 12 after announcement, trigger-based
 for buyers of email 1)
 
 - **Subject**: Running low on the evening roast?
@@ -141,7 +154,7 @@ not want a subscription, a single box is available. Reorder my box.
 Stop rule: leaves the flow on purchase or reply. Offer terms (10%,
 pause or skip) confirmed by Layla before sending.
 
-## Email 3: Eid gifting (sent after the Eid announcement)
+### Email 3: Eid gifting (sent after the Eid announcement)
 
 - **Subject**: Eid gift boxes: order by the 12th, at the door before Eid
 - **Preheader**: Pick a box, add a card in Arabic or English.
@@ -195,7 +208,7 @@ them); the delivery cut-off is confirmed by Omar and the date comes from
 the announced Eid date, not assumed [S75]; "handwritten card" needs
 Omar's confirmation that cards are written by hand.
 
-## WhatsApp templates
+### WhatsApp templates
 
 Template A, utility (order shipped): "Hi {{1}}, your Rimal order
 {{2}} has shipped. Roast date: {{3}}. Track it here: {{4}}." Category:
@@ -230,7 +243,7 @@ visit the link. To unsubscribe send "stop".
   roaster; Layla approves.
 - Eid cut-off: date from the confirmed Eid announcement.
 
-## Policy and compliance notes
+## Policy and compliance
 
 - Unsubscribe link in each email; Gmail and Yahoo bulk-sender rules
   require one-click unsubscribe and low complaint rates [S21][S22];
@@ -239,7 +252,13 @@ visit the link. To unsubscribe send "stop".
 - No pressure or false scarcity: the Eid cut-off is real, not a
   countdown.
 
-## Self-check result
+## Test plan
+- Hypothesis: if the subject names the evening roast instead of the
+  greeting, clicks rise because buyers asked for an after-iftar coffee.
+- Metric and source: click-to-order rate, from the measurement pack;
+  one variable, the subject; random split of the 6,100 with consent.
+
+## Self-check
 
 Checklist passed except Arabic native review and the confirms above.
 Open question: send time on the announcement evening, to be set with

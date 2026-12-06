@@ -1,18 +1,17 @@
 # Copy deliverable (`copy-deliverable`)
 
-Example: SEO article, Tharwa Advisory (fictional)
-
 - Client: Tharwa Advisory (fictional)
 - Version: v2, 2026-12-06
 - Author: `copywriter`
 - Status: in review
-- Built from: `keyword-map` v1,
-  `creative-brief` v1,
-  interview notes
+- Built from: `creative-brief` v1, `creative-direction` v1; also useful:
+  `keyword-map` v1, interview notes
 - Reviews: `seo-specialist`: agree, 2026-12-06
-- Asset ids: `thw_corp-tax-registration_art_en_v2`
-- Sign-off: `creative-director`, pending
-- Client approval: pending, from the client's named approver
+- Sign-off: `creative-director`, Not known: date, after review
+- Client approval: Not known: Hessa (managing partner), requested with this
+  deliverable
+- Release: Not known: a person releases after sign-off, at level 1
+
 
 Verified: 2026-12-06
 
@@ -35,7 +34,7 @@ claims log shows which figures are pending and who supplies them.
 - **Single action**: book a 20-minute discovery call.
 - **Language**: English; an Arabic version is a separate brief.
 
-## Voice-of-customer evidence
+## Voice of customer
 
 - "Do I need to register if I'm in a free zone?" (call notes, repeated
   by clients).
@@ -43,7 +42,22 @@ claims log shows which figures are pending and who supplies them.
 - Hessa's insight: clients confuse registration with filing and think
   a free-zone licence settles both.
 
-## Copy
+## Assets
+
+### Asset register
+- Asset id: `thw_c0311_doc_en_v2`; an Arabic version is a separate
+  brief.
+- Placement: website article at `/guides/corporate-tax-registration`.
+- Language: en.
+- Headline: the H1 below.
+- Body: the article below, answer first.
+- Call to action: Book a 20-minute discovery call.
+- Form text: Not applicable: the call booking form sits in the
+  `landing-page-spec`.
+- Title and description: title tag and meta description below.
+- Variant: Not applicable: a single version.
+
+### Copy
 
 **Title tag**: Corporate Tax Registration in the UAE: Do Free Zone
 Companies Need It?
@@ -139,7 +153,7 @@ in your documents and what the authority's guidance says.
 - No outcome promise or saving claim appears; "we do not promise a tax
   outcome" is a deliberate line.
 
-## Policy and compliance notes
+## Policy and compliance
 
 - People-first content: clear byline, review date and a plain account
   of who wrote it, as Google's guidance asks [S1].
@@ -148,7 +162,12 @@ in your documents and what the authority's guidance says.
   the interview material, which keeps it clear of the scaled-content
   policy [S2].
 
-## Self-check result
+## Test plan
+- No test: a single article for a single query. Not applicable: the
+  SEO Specialist reads rankings and clicks from Search Console after
+  publication and returns title tests.
+
+## Self-check
 
 Checklist passed except claims pending from Hessa. Open question: does
 the client want her named as author or a "Tharwa team" byline?

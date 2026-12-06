@@ -74,3 +74,10 @@
   that duplicated those homes were removed (70 remain).
 - Video hook set at 3 seconds; subject lines follow the CRM pack's rule.
 - Meta health page re-stated from its 23 July 2026 wording.
+
+## Final round
+
+- Template holds its structure in one fenced block; the six examples
+  carry its headings; assets are named in an Assets section.
+- Creative ids follow the measurement pack pattern and share one id per
+  concept across languages.

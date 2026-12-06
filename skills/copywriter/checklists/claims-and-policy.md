@@ -58,7 +58,8 @@ open the live policy for each placement.
       beyond the greeting norms in `uae.md`.
 - [ ] Flag, emblem and anthem use follows the official guidelines or is
       taken to the client's counsel [S79].
-- [ ] No alcohol, tobacco, gambling or astrology content.
+- [ ] Theme and sector checked against the compliance pack's lists
+      (`media-content-standards.md`, `restricted-categories.md`).
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

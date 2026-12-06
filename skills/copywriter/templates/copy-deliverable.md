@@ -1,126 +1,98 @@
 # Template: copy-deliverable
 
-The artifact the Creative Director signs off. One deliverable per job;
-a campaign with several jobs is several deliverables sharing one
-header. Fill every field; write "none" rather than leave one empty.
+Artifact id `copy-deliverable`. Produced by the copywriter, reviewed by
+the SEO specialist, the paid specialist, the CRM specialist and the
+social media manager where they own the placement, signed off by the
+creative director. One deliverable per job; a campaign with several jobs
+is several deliverables. Fill every field; write "Not known:" and how it
+will be found, or "Not applicable:" and why, rather than leave one empty.
+A person makes every release.
 
+```
 # Copy deliverable (`copy-deliverable`)
 
-- Client: the client's name
-- Version: v1, YYYY-MM-DD; version up on every revision, never overwrite
+- Client: <client name>
+- Version: v<n>, <YYYY-MM-DD>; version up on every revision
 - Author: `copywriter`
-- Status: draft | in review | changes requested | signed off |
-  released | superseded
-- Built from: `creative-brief` v<n>, `creative-direction` v<n> and any
-  of `content-calendar`, `keyword-map`, `landing-page-spec`,
+- Status: draft | in review | changes requested | signed off | released
+- Built from: `creative-brief` v<n>, `creative-direction` v<n>; also
+  useful: `content-calendar`, `keyword-map`, `landing-page-spec`,
   `lifecycle-map`, `research-dossier`, `content-pillars`,
-  `brand-guidelines`, `video-brief`, `paid-media-plan`; say which you
-  did not receive
-- Reviews: `<agent-id>`: agree | change | object, date (SEO, PPC or
-  CRM reviewers where they own the placement)
-- Sign-off: `creative-director`, date, with the `review-decision` id if
-  work was returned
-- Client approval: name and role, date, where the proof is (needed for
-  claims and for medical, tax and finance copy)
-- Release: who, date, level <n> | standing release <name>
-
-The artifact the Creative Director signs off. One deliverable per job;
-a campaign with several jobs is several deliverables sharing one
-header. Fill every field; write "none" rather than leave one empty.
+  `brand-guidelines`, `video-brief`, `paid-media-plan`
+- Reviews: <agent-id>: agree | change | object, <YYYY-MM-DD>; only
+  `seo-specialist`, `ppc-specialist`, `crm-email-specialist` or
+  `social-media-manager`, whoever owns the placement
+- Sign-off: `creative-director`, <YYYY-MM-DD>
+- Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
+- Release: <who>, <YYYY-MM-DD>, level <n> | standing release <name>
 
 ## Brief
+- Job: one of the ten playbooks, by name.
+- Reader: one sentence: who, where, doing what.
+- Awareness stage: unaware | problem | solution | product | most aware,
+  and the evidence for the call.
+- Single action: the one verb phrase a tracker can count.
+- Language and address: English | Arabic (MSA or Khaleeji) | both; the
+  Arabic form of address from the voice guide and why.
+- Tracking: UTM values and names per the measurement pack.
 
-- **Job**: one of the ten playbooks, by name.
-- **Asset ids**: one per item, from the creative brief's deliverables
-  table; the designer's deliverable points to the same ids.
-- **Reader**: one sentence. Who, where they are, what they were doing.
-- **Awareness stage**: unaware, problem, solution, product or most
-  aware; and the evidence for the call.
-- **Single action**: the one thing the reader should do next, as a
-  verb phrase a tracker can count.
-- **Placement and limits**: platform, format, field names, the limit
-  source (`platform-specs` entry) and the counts achieved.
-- **Language**: English, Arabic (MSA or Khaleeji), or both; layout
-  order for bilingual pieces; the Arabic form of address fixed in the
-  client's voice guide (masculine singular, plural or neutral) and
-  why.
-- **Tracking**: UTM values and file names follow the measurement pack's
-  naming and UTM conventions; list the values used for each link.
+## Voice of customer
+- Phrases used: verbatim phrases, each with source and date.
+- Gaps: what you could not find and how it limits the draft.
 
-## Voice-of-customer evidence
-
-- **Phrases used**: the verbatim customer phrases the copy draws on,
-  each with where it came from (review, call, chat, survey).
-- **Gaps**: what you could not find and how it limits the draft.
-
-## Copy
-
-One block per variant, in the order the platform shows them.
-
-- **Variant id**: V1, V2.
-- **Variable changed**: the single thing that differs from the control
-  (angle, proof, CTA, opening, length). "Control" for the baseline.
-- **Text**: the final words, exactly as they will be pasted, with
-  field labels (headline, primary text, description, subject,
-  preheader, body, CTA label, on-screen text, voice-over).
-- **Counts**: characters or words per field against its limit.
-- **Arabic text and English gloss**: both for every Arabic field.
-- **Why it should work**: one line tying it to the stage and a
-  customer phrase.
+## Assets
+- One block per asset, under a `### ` heading, in platform order.
+- Asset id: creative id from the brief's deliverables table, in the
+  measurement pack's file pattern; the language is its own field.
+- Placement: platform, format and field names; limits source and counts.
+- Language: en | ar | both.
+- Headline: the final words, with count against the limit.
+- Body: the final words exactly as pasted; Arabic with an English gloss.
+- Call to action: label and destination, matching the landing page.
+- Form text: labels, helper text, errors, confirmation; or Not applicable.
+- Title and description: for video and articles; or Not applicable.
+- Variant: id, the one variable changed, or "control".
 
 ## Claims log
+| Claim | Type | Proof held | Status | Approver |
+|---|---|---|---|---|
+| words as written | fact, offer, health | document, date | supported | person |
 
-One row per claim, number, comparison or superlative in the copy.
-
-- **Claim**: the words as written.
-- **Type**: fact, number, comparison, superlative, outcome, testimonial,
-  price or offer, health, finance or tax.
-- **Proof the client holds**: document, date, owner; or "none".
-- **Status**: supported, needs client document, softened, removed.
-- **Approver**: the named person who must clear it (for example a
-  medical director or the managing partner) and whether they have.
-
-## Policy and compliance notes
-
+## Policy and compliance
 - Platform rules touched and how the wording stays inside them.
-- Sector rules touched (link the `compliance` pack entry used).
-- Anything the client must obtain before the copy runs, such as a
-  regulator's advertising approval.
+- Sector rules touched, with the compliance pack entry used.
+- What the client must hold before release, such as an advertising
+  licence number.
 
 ## Test plan
+- Hypothesis: "If we change X, Y will move because Z."
+- Metric and source: from the measurement pack; minimum run. "No test:
+  single placement" is valid.
 
-- **Hypothesis**: "If we change X, Y will move because Z."
-- **Control and challenger**; **metric and its source** (`measurement`
-  pack); **minimum run** before a call. "No test: single placement" is
-  a valid entry.
-
-## Self-check result
-
-The [pre-handoff checklist](../checklists/pre-handoff.md) outcome,
-each failed item and how it was fixed.
-
-## Fields a senior fills in with care
-
-- The single action. A deliverable with two is returned.
-- The variable column. "Different wording" is not a variable.
-- The claims log. An empty log on copy that contains any number fails
-  review.
+## Self-check
+- Pre-handoff checklist result: each failed item and its fix.
 
 ## Open items
-
 | Item | Owner | Due |
 |---|---|---|
-| Question for the Creative Director (at most three) | agent | date |
-| Claim needing a client document; risk; open decision | owner | date |
+| question, claim needing a document, risk | agent id or role | YYYY-MM-DD |
 
 ## Hand-off
-
 | To | What they do next | By |
 |---|---|---|
-| Graphic Designer | lays out to counts, breaks, bilingual order | date |
-| PPC, SEO, CRM or Social role | prepares fields, tracking, window | date |
+| `graphic-designer` | lay out to counts, breaks, order | YYYY-MM-DD |
+| `social-media-manager` | prepare posts and tags | YYYY-MM-DD |
+| `ppc-specialist`, `seo-specialist` | prepare fields and tracking | date |
+| `crm-email-specialist` | build the flow from templates | YYYY-MM-DD |
+| `web-developer` | set lang, direction, links | YYYY-MM-DD |
+| `creative-director` | sign off or return | YYYY-MM-DD |
+```
 
-Notes for the hand-off rows: the designer needs text length at each
-size, line breaks that matter and what must not be cropped; the
-channel roles need where each field goes, the tracking parameters and
-the send or publish window requested. A person makes every release.
+## Notes on filling it in
+
+- The single action: a deliverable with two is returned.
+- The variable: "different wording" is not a variable.
+- The claims log: an empty log on copy that contains any number fails
+  review.
+- Designer notes (counts, line breaks, bilingual order) and channel
+  notes (field placement, tracking, window) go in Hand-off rows.

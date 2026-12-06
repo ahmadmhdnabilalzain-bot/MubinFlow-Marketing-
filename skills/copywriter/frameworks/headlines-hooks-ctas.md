@@ -30,7 +30,8 @@ an English sound; questions with an obvious "no".
 
 ## Hooks for video and reels
 
-- The hook is the first two seconds of picture and words together.
+- The hook is the first 3 seconds of picture and words together,
+  the window the measurement pack's hook rate uses.
   Write both lines in the script; if either alone is generic, rewrite.
 - Open on the end state, the problem moment, or a pattern break. Do
   not open on a logo, a greeting or "In this video".

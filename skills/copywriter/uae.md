@@ -65,17 +65,20 @@ layout notes: no flag over or beside a logo, no ruler portrait as a
 sales hook, no flag on products, and send any exception to the
 client's counsel.
 
-Themes the content standards exclude, as consequences for copy:
+The list of excluded content and sectors is in `media-content-standards.md`
+and `restricted-categories.md` of the [compliance](../compliance/SKILL.md)
+pack; this file does not carry its own. Consequences for copy:
 
-1. No alcohol, tobacco, gambling, astrology, adult or dating content.
+1. Check every theme and sector against that list before you draft.
 2. No religious texts or sacred phrases as decoration or sales hooks.
 3. No jokes about religion, nationality, tribe or sect; test humour
    with a native reviewer.
 4. No images or wording that disrespect modesty norms; keep skincare
    and fitness tone factual.
-5. Label every ad: put "Ad" or "إعلان" first in the caption or on
-   the creative; a hashtag alone does not label it. The rule and the
-   disclosure of paid or gifted content are in `media-content-standards.md`.
+5. Label every ad. The agency's rule [judgment]: put "Ad" or "إعلان"
+   first in the caption or on the creative. The label and the
+   disclosure of paid or gifted content are in
+   `media-content-standards.md` of the compliance pack.
 6. Social advertisers and creators may need a permit from the National
    Media Authority (formerly the UAE Media Council); see
    `advertiser-and-creator-permits.md`. Ask the client whether their
