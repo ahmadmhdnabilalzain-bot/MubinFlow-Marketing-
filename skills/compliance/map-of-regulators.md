@@ -1,0 +1,165 @@
+# Map of regulators: who regulates a marketer, and where
+
+Verified: 2026-12-06
+
+Read this first. It tells you which body and which law sit behind a
+marketing action, so you route the question before you answer it.
+Detail lives in the topic files; this file only routes.
+
+## The two questions that decide everything
+
+1. Where is the business licensed: mainland, a free zone, DIFC or ADGM?
+2. What exactly is being published, sent or sold, and to whom?
+
+Licence location decides which local body licenses and supervises the
+business. It does not decide which content rules apply to a post:
+the media law applies to all persons practising media activities in
+the State, including media free zones [S1]. Treat "we are in a free
+zone" as a routing fact, never as an exemption. [judgment]
+
+## Layer 1: federal media regulator
+
+- The National Media Authority (NMA) was set up by Federal Decree-Law
+  No. 11 of 2025 as a federal authority under the Cabinet. It replaces
+  the UAE Media Council, the National Media Office and the news agency
+  WAM in their functions [S5].
+- Its mandate includes setting media content standards and monitoring
+  printed, published and broadcast media content in the UAE, free zones
+  included [S5].
+- Commentary dates the switch to December 2025 [S7]. A start date of
+  1 January 2026 is reported but not confirmed on a page opened for
+  this pack [unverified].
+- Older texts still say "the Council" (the media law, its regulation,
+  the fines resolution). Read "Council" as the NMA unless a dated
+  source shows otherwise. Write the NMA, with "formerly UAE Media
+  Council" in brackets, in anything you draft. [judgment]
+- Old uaemc.gov.ae addresses were observed redirecting to nma.gov.ae
+  pages on 2026-12-06. Prefer nma.gov.ae links. [judgment]
+
+## Layer 2: the instruments, in order of authority
+
+- Federal Decree-Law No. 55 of 2023 on media regulation, in force from
+  1 December 2023 [S1].
+- Cabinet Resolution No. 68 of 2024, its executive regulation. Article
+  33 is the advertising article [S2].
+- Cabinet Resolutions No. 41 and 42 of 2025: media fees, and fines for
+  licensing and content-standard violations. 42 applies from 29 May
+  2025, to individuals, institutions and platforms, free zones
+  included [S8]. Their full text was not opened for this pack; see
+  the limits below.
+- The permit rules for creators: see advertiser-and-creator-permits.md.
+
+## Layer 3: local "competent authority" for licensing
+
+The media law lets each emirate name the body that licenses and
+supervises media activity; where none exists, the federal body acts
+[S1].
+
+- Dubai: the Dubai Media Council is the competent authority for all
+  media activities across the emirate, including special development
+  zones and free zones such as DIFC [S6].
+- Dubai Development Authority (DDA) is the competent authority for
+  media activities in zones within its own jurisdiction. Its licences
+  are valid only inside those zones and do not need a second licence
+  from the Dubai Media Council there [S6].
+- Abu Dhabi: the Creative Media Authority licenses media entities and
+  freelancers in the twofour54 creative zone [unverified]. For other
+  Abu Dhabi activity, ask the licensing authority which body applies.
+- Other emirates: not researched. Ask the licensing authority.
+- A media-free-zone licence is valid for activity inside the zone's
+  geographic border; outside it, national law applies [S1].
+
+## Layer 4: sector authorities ("concerned authorities")
+
+A media licence or permit does not replace approvals from sector
+authorities [S1]. For advertising, the executive regulation names the
+sectors needing prior approval: real estate; medical products, clinics,
+hospitals, health or pharmaceutical services; securities and financial
+services; educational services; food; and anything else the NMA or the
+competent authority specifies [S2].
+
+- Route each of those to its own topic file in this pack. Each file
+  names the authority and the approval route.
+- The regulation names the sectors, not the approving body. Never
+  invent an authority name. If the topic file does not name it, stop
+  and ask a person (stop rule below).
+
+## Layer 5: financial free zones
+
+- DIFC (Dubai): only an authorised or otherwise exempt person may make
+  a financial promotion in or from DIFC. Promotions must be clear, fair
+  and not misleading and name the maker and its regulatory status
+  [S9]. The guide read is dated June 2018; the rules were later
+  consulted on and may have changed, so confirm the current DFSA text
+  before relying on it.
+- ADGM (Abu Dhabi): a person must not, in the course of business,
+  communicate an invitation or inducement to engage in investment
+  activity unless an exception applies, for example the person is
+  authorised, or the content is approved by an authorised person [S10].
+- Media content in DIFC still falls under the Dubai Media Council as
+  competent authority [S6]. DIFC and ADGM have their own data
+  protection laws; the personal-data file covers the federal law and
+  its free-zone limits. Do not apply either until the entity's location
+  is confirmed.
+- Consumer protection is federal law enforced mainly by the Ministry of
+  Economy [unverified]; the consumer file covers it.
+
+## What a marketer does, and who is watching
+
+- Publishes any post, ad, video or caption: NMA content standards and
+  the advertising rules [S1][S2].
+- Pays or gifts a creator: the creator's Advertiser Permit (NMA)
+  [S7]. Licensed advertising and media-consultancy activities are in
+  the regulation's licence list [S2].
+- Sends marketing messages or handles lead data: telecom and data
+  regulators; see the electronic-marketing and personal-data files.
+- Promotes a regulated sector: the sector authority plus Article 33(10)
+  approval [S2].
+- Runs promotions or raffles: permit rules; see the promotions file.
+
+## Decision rules
+
+- Business in a free zone, audience on the mainland: apply the content
+  rules in full; confirm with the free zone authority that its licence
+  allows the advertising activity. [judgment]
+- Business in DIFC or ADGM selling a financial product: stop; this is
+  a financial-promotion question for a licensed compliance person.
+- The person responsible for a digital media activity answers for what
+  it publishes, whether or not the activity is permitted [S1]. Agency
+  accounts therefore carry responsibility; do not publish on a client's
+  behalf without written approval of the final copy. [judgment]
+- Two sources disagree on a body or date: use the primary text, name
+  the conflict in the hand-off, and do not smooth it over.
+
+## Failure modes
+
+- Citing "UAE Media Council" as the current regulator.
+- Treating a free zone licence as permission to publish anything.
+- Assuming a sector approval is covered by a media permit [S1].
+- Quoting a fine from a news article. See the limits below.
+
+## Worked example: Tharwa Advisory (fictional)
+
+Tharwa is licensed in a Dubai free zone and wants LinkedIn posts that
+promise "zero corporate tax risk" to mainland SMEs.
+
+1. Licence location: free zone. That routes licensing questions to the
+   zone authority, not content questions.
+2. Content: the media content standards apply to the post wherever the
+   firm is licensed [S1]. "Zero risk" is an exaggerated claim; Article
+   33 bars exaggeration and exclusivity claims [S2].
+3. Sector: tax advice is not on the Article 33(10) list [S2]. Whether
+   another authority regulates tax advice promotion was not researched;
+   flag it to a person.
+4. Output: rewrite the claim, date the tax statements, hand off with
+   the open sector question named.
+
+## Limits of this file
+
+- Cabinet Resolutions 41 and 42 of 2025: text not opened. Only a law
+  firm summary was read [S8]. Do not quote fine rows.
+- Abu Dhabi and other emirates: only partly covered.
+- Sector authority names: left to the sector files.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.
