@@ -96,7 +96,7 @@ Sahaab books by phone and WhatsApp. Plan, with names from the shared
 measurement pack's event taxonomy:
 `click_whatsapp`, `click_to_call`, `generate_lead`, and a Measurement
 Protocol `booking_confirmed` sent when staff mark a CRM stage. Register
-`booking_channel` and `treatment` as event-scoped dimensions (2 of 50).
+`booking_channel` and `service` as event-scoped dimensions (2 of 50).
 Mark only `booking_confirmed` and `generate_lead` as key events.
 Expected result: the web key events undercount real bookings; the plan
 records the ratio observed in a four-week match to the booking log.

@@ -47,3 +47,9 @@ See the commit for results of `validate-pack` and `check-lines`.
   with a KPI map; event, medium and campaign names, tolerances,
   unit economics, sample size, data protection status and calendar
   dates now point to the measurement, compliance and uae-market packs.
+- Final round: each template holds its structure in one fenced block;
+  the four examples carry the template headings and header fields; the
+  client-report example gained goal, actual, gap and pace per KPI, a
+  channel table with figure source, learnings with a null result,
+  recommendations with owner, cost, effect, deadline and client
+  decision, and next-month lists.

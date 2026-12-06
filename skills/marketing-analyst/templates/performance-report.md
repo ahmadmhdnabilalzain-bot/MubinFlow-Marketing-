@@ -1,45 +1,52 @@
+# Template: performance-report
+
+Produced by the Marketing Analyst, every week. No sign-off step. It feeds
+the Account Manager, the Performance Lead, the Marketing Strategist and
+the CRO specialist. Playbook:
+[weekly analysis](../playbooks/weekly-analysis.md).
+
+```
 # Weekly performance analysis (`performance-report`)
 
-Produced by the Marketing Analyst. No sign-off step; it feeds the
-Performance Lead, the Account Manager and the Marketing Strategist.
-Built with the [weekly analysis playbook](../playbooks/weekly-analysis.md).
-
-## Header (fill in first)
-
-- Client: <client>
+- Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `marketing-analyst`
 - Status: draft | in review | changes requested | superseded
-- Built from: `paid-report` v<n>, `social-report` v<n>,
-  `ranking-report` v<n>, `lifecycle-report` v<n>
+- Period: <ISO week, YYYY-Www>
+- Built from: `paid-report` v<n>, `social-report` v<n>, `ranking-report`
+  v<n>, `lifecycle-report` v<n>, `publishing-log` v<n>
 
-Week (dates), comparison basis, data pulled at (date, time, GST).
+## Verdict
+- Two sentences: on target, ahead or behind; the one thing that matters
+  most. Data pulled at: <YYYY-MM-DD HH:MM GST>. Comparison basis.
 
-## 1. Verdict
-- Two sentences: on target, ahead or behind, and the one thing that
-  matters most this week.
+## Scorecard
+| KPI | This week | Comparison | Change | Target or pace | Status |
+- Status is one of: on pace, watch, act, no reliable change. Sources named.
 
-## 2. Scorecard
-- Table: KPI, this week, comparison, change, target or pace, status
-  (rules in [signal vs noise](../frameworks/signal-vs-noise.md)).
+## What changed and why
+- Up to three findings; for each: what (numbers, window), cause with
+  confidence (confirmed, probable, possible), so what (AED or units).
+- Bridge: the changes by driver, summing to the total change.
 
-## 3. What changed and why
-- Up to three findings: what, evidence, cause with confidence, so what.
+## Recommendations
+| Action | Owner (agent id) | Impact (AED) | Effort (days) | Confidence | Due |
+- Ranked by impact times confidence over effort; each says how we will
+  know it worked.
 
-## 4. Recommendations
-- Ranked: action, owner role, expected AED impact, effort, confidence,
-  deadline, how we will know it worked.
-
-## 5. Data caveats
-- Tracking gaps, lagged conversions, platform disagreement.
+## Data caveats
+- Tracking gaps, lagged days, platform disagreement, each with size.
 
 ## Open items
 | Item | Owner | Due |
-|---|---|---|
-| Next week's watch list, tests running, decisions due | | |
 
 ## Hand-off
 | To | What they do next | By |
-|---|---|---|
-| `performance-lead` | Decide on the recommendations in `optimisation-plan` | |
-| `account-manager` | Use in client conversations | |
+| `account-manager` | <use the verdict in the client call> | <YYYY-MM-DD> |
+| `performance-lead` | <decide on the recommendations> | <YYYY-MM-DD> |
+| `marketing-strategist` | <check findings against the strategy> | <date> |
+| `cro-specialist` | <use traffic and conversion findings> | <YYYY-MM-DD> |
+```
+
+Fill every field; write "Not known:" and how it will be found where a
+value does not exist yet.

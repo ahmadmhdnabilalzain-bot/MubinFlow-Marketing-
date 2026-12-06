@@ -37,9 +37,9 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
   seasonal index per client, not per country.
 
 ## The 2022 weekend change
-- From 1 January 2022 federal and Dubai government offices work Monday
-  to Thursday plus a half day on Friday, with Saturday and Sunday off
-   [S45]. Private firms vary.
+- The working-week facts (federal and Dubai government from 1 January
+  2022, private-sector variation) are in the uae-market pack's working
+  week file: [uae-market](../uae-market/SKILL.md).
 - In multi-year trends mark the break at 1 January 2022 and compare
   weekday patterns only inside one regime. B2B clients (Tharwa) saw
   lead timing and call-booking days move; check by weekday before

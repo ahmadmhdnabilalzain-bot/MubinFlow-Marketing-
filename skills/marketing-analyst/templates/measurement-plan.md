@@ -1,76 +1,84 @@
+# Template: measurement-plan
+
+Produced by the Marketing Analyst, signed off by the Account Manager.
+Written twice: v1 from the client brief before the strategy, v2 after the
+strategy is signed off. Playbook:
+[measurement plan](../playbooks/measurement-plan.md). KPI definitions,
+event names, UTM values and tolerances live in the shared
+[measurement](../../measurement/SKILL.md) pack: link, never restate.
+
+```
 # Measurement plan (`measurement-plan`)
 
-Produced by the Marketing Analyst; signed off by the Account Manager.
-Written twice: v1 before the strategy and v2 after it. Built with the
-[measurement plan playbook](../playbooks/measurement-plan.md).
-
-## Header (fill in first)
-
-- Client: <client>
+- Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `marketing-analyst`
 - Status: draft | in review | changes requested | signed off |
   superseded
 - Built from: `client-brief` v<n>, `access-checklist` v<n>; v2 adds
-  `marketing-strategy` v<n> and `budget-allocation` v<n>
-- Sign-off: `account-manager`, <date>
+  `marketing-strategy` v<n>, `budget-allocation` v<n>
+- Sign-off: `account-manager`, <YYYY-MM-DD>
 
-Reporting currency (AED), time zone (Gulf Standard Time), week start.
+## Baseline and tracking audit
+- Baseline: each figure with its source, window and value (units, AED).
+- Audit result: what can be measured today; each fault with severity.
+- Reporting currency, time zone and week start: AED, Gulf Standard Time,
+  one weekday.
 
-## 1. Baseline and tracking audit (v1)
-- What can be measured today, the baseline figures with source and
-  window, and the result of the
-  [tracking audit](../playbooks/tracking-audit.md).
+## Decisions
+- Three to five decisions the data must support, each with an owner (agent
+  id or role) and a cadence (weekly, monthly). A KPI with no decision is cut.
 
-## 2. Decisions the data must support
-- Three to five decisions, each with an owner and cadence. A KPI with
-  no decision behind it is cut.
+## KPI map
+| KPI | Events | Data source | Target (unit) | Basis |
+- One row per KPI of `marketing-strategy` v<n>; add none. Target basis is
+  one of: client goal, history, benchmark `[judgment]`.
+- Kind of each KPI: outcome | driver | diagnostic.
 
-## 3. KPI map (v2)
-- Each KPI of the signed-off `marketing-strategy` mapped to its events
-  and data sources: definition (linked to the shared
-  [measurement](../../measurement/SKILL.md) pack, never restated),
-  source system, refresh, owner, target and the basis of the target.
-- Mark each `outcome`, `driver` or `diagnostic`. The strategy owns the
-  tree; this section adds no KPI of its own.
+## Events
+- Events to expect and what should exist on the site; what must be built.
+  Names come from the measurement pack's event taxonomy.
+- Key event: yes or no. Test: how each is verified (debug view, test lead).
+| Event | Trigger | Parameters | Key event | Value (AED) | Builder |
+- Offline outcomes (phone, WhatsApp, CRM): capture route and expected
+  undercount as a percentage.
 
-## 4. Events
-- Table: event (names from the measurement pack's event taxonomy),
-  trigger, parameters, key event yes or no, value, system, builder,
-  test method.
-- Phone, WhatsApp and CRM outcomes: capture route and expected
-  undercount.
-
-## 5. UTM rules
+## UTM rules
 - Allowed values per parameter, case rule, who creates links, where the
-  register lives; campaign names follow the shared naming convention.
+  register lives. Campaign names follow the shared naming convention.
 
-## 6. Data sources and joins
-- Per source: account id, access holder, export or API route, refresh,
-  lag, limits. Join keys; currency and time-zone rule.
+## Data sources and joins
+| Source | Account id | Route (export or API) | Refresh | Lag | Owner |
+- Join keys; currency rule (AED); time-zone rule (Gulf Standard Time).
 
-## 7. Attribution stance
-- Which number answers which question; the tolerances live in the
-  measurement pack's data-quality checklist (linked, not restated).
+## Attribution stance
+- Which number answers which question (outcome, channel, campaign).
+- Tolerances: the measurement pack's data-quality checklist, linked.
 
-## 8. Consent, privacy and retention
-- Banner behaviour, modelling expected, retention setting, the
-  personal-data rule for reports.
+## Consent, privacy and retention
+- Banner behaviour; modelling expected (yes/no); retention in months;
+  the rule that keeps personal data out of reports.
 
-## 9. Reporting rhythm
-- Weekly, monthly, alert rules, recipients and route to sign-off.
+## Reporting rhythm
+- Weekly and monthly reports, alert rules, recipients (agent ids).
 
-## 10. Build list
-- Ordered tasks: owner, due date, how each is verified.
+## Build list
+| Task | Owner | Due (YYYY-MM-DD) | Verified by |
 
 ## Open items
 | Item | Owner | Due |
-|---|---|---|
-| Known gaps with estimated size and plan to close them | | |
-| Risks, open decisions, dependencies | | |
 
 ## Hand-off
 | To | What they do next | By |
-|---|---|---|
-| `web-developer` | Build the events and test them | |
-| `ppc-specialist` | Use the UTM rules and conversion set | |
+| `web-developer` | <build and test the events> | <YYYY-MM-DD> |
+| `ppc-specialist` | <use the UTM rules and conversions> | <YYYY-MM-DD> |
+| `seo-specialist` | <use the UTM rules and events> | <YYYY-MM-DD> |
+| `crm-email-specialist` | <use the events and UTM rules> | <YYYY-MM-DD> |
+| `marketing-strategist` | <read the KPI map against the strategy> | <date> |
+| `performance-lead` | <use targets and rhythm> | <YYYY-MM-DD> |
+| `cro-specialist` | <use the events for test metrics> | <YYYY-MM-DD> |
+| `social-media-manager` | <use the UTM rules and events> | <YYYY-MM-DD> |
+```
+
+Fill every field; write "Not known:" and how it will be found where a
+value does not exist yet.
