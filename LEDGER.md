@@ -774,3 +774,27 @@ client's own setting, separate from the review switch:
   the data, the reply rules become a standing release available
   from level 1, created at plan approval only when the setting is
   "agents".
+
+### 4q. Competitor study (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-18.md`.
+
+- **There is one, at the start.** The marketing strategist studies
+  competitors when a client is taken on
+  (`skills/marketing-strategist/playbooks/competitor-analysis.md`):
+  the set of rivals, their offers and prices, their positioning,
+  share of search, the adverts they are running, their reviews and
+  their presence in search. It goes into the research dossier, which
+  every later document is built from. The onboarding agent collects
+  the rivals the client names.
+- **What was missing is the watch.** The dossier is made once. An
+  agency keeps looking: what rivals posted and advertised this
+  month, what changed in their offers and prices, who is new. The
+  lead adds it: a short monthly document, the competitor watch, made
+  by the marketing strategist and read by the social media manager,
+  the creative director, the PPC specialist and the performance
+  lead before the month's calendar and paid plan are written.
+- It uses what is public: the platforms' own advert libraries and
+  transparency pages, rivals' public pages and price lists, reviews
+  and search results. It contacts no one and copies nothing.
