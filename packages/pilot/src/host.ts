@@ -9,7 +9,8 @@ import {
   marketingMeter, marketingOk, marketingOrchestrator, marketingPlan,
   marketingQueue, marketingRefuse, marketingScriptedClassifier,
   marketingSwitches, marketingToolHost, type MarketingClock,
-  type MarketingFiles,
+  type MarketingAdapterCapability, type MarketingFiles,
+  type MarketingSecrets,
   type MarketingMedia, type MarketingPorts, type MarketingRunner,
   type MarketingViewer, marketingScreenFromClassifier,
   type MarketingClassifier, type MarketingIntakeScreen,
@@ -29,6 +30,11 @@ import { noteViewer } from "./ledger";
 import { reader } from "./reader";
 import { taskSink } from "./sinks";
 
+/** What a viewer that calls a provider needs of the host: the secrets
+ * and the adapter capability to open its key. */
+export type ViewerHost = { secrets: MarketingSecrets;
+  adapter: MarketingAdapterCapability };
+
 /** What the caller chooses. Media and viewer may be absent: the "off"
  * forms are used then. */
 export type PilotOptions = {
@@ -44,7 +50,7 @@ export type PilotOptions = {
    * frame viewer, over this host's files. `false`: the "off" form. */
   media?: MarketingMedia | false | ((f: MarketingFiles) => MarketingMedia);
   viewer?: MarketingViewer | false
-  | ((f: MarketingFiles) => MarketingViewer);
+  | ((f: MarketingFiles, h: ViewerHost) => MarketingViewer);
   /** Model session of the viewer; the signed-in client if unset. */
   viewerSession?: ModelSession;
   clock?: MarketingClock;
@@ -112,10 +118,13 @@ function build(o: PilotOptions, host: FileHost, clock: MarketingClock) {
       session: o.session ? o.session(input.task)
         : sdkSession(o.claude),
       sink: taskSink(o.folder, input.task.id) }).run(client, input) };
-  const pick = <T>(v: T | false | ((f: MarketingFiles) => T) | undefined,
+  const vh: ViewerHost = { secrets: base.secrets,
+    adapter: host.capabilities.adapter };
+  const pick = <T>(
+    v: T | false | ((f: MarketingFiles, h: ViewerHost) => T) | undefined,
     off: T, def: () => T): T => v === false ? off : v === undefined ? def()
-    : typeof v === "function" ? (v as (f: MarketingFiles) => T)(base.files)
-      : v;
+    : typeof v === "function"
+      ? (v as (f: MarketingFiles, h: ViewerHost) => T)(base.files, vh) : v;
   const media = pick(o.media, base.media, () =>
     createStudioMedia({ files: base.files, clock }));
   const viewer = pick(o.viewer, base.viewer, () => createFrameViewer({
