@@ -72,3 +72,7 @@ Manager (pipeline: Operations Agent).
   and the three examples carry the same headings; `resource-confirmation`
   has the parts People, Hours, Tools and Start date; release wording
   follows version 4 of the hand-offs standard.
+
+- Examples pass: each example checked field by field against its
+  template (versions whole numbers, dates YYYY-MM-DD, tables as Markdown
+  tables, owners as agent ids, `client` or named people with role).
