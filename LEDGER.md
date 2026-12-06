@@ -1517,3 +1517,29 @@ The owner's words are in
   documents and the agents' own records, never written for them.
 - **The lead examines every part** of the run and says where it
   falls short.
+
+### 4ao. Speed, and content that earns attention (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-36.md`.
+
+- **Speed.** As many workers at once as the work allows. Eleven
+  were started on this direction (six effect families; render
+  speed, sound, side-by-side work, "let the expert decide", plan
+  sizing), and a twelfth for the ruling below.
+- **The purpose of every piece.** No piece is made because it is
+  merely about the client's trade. Each piece must give its
+  audience a reason to stop, watch, share and comment: a hook, an
+  idea of its own, words that catch, all in the brand's identity.
+- **Identity.** Where a client has no brand identity the agency
+  makes one first, and every later piece follows it.
+- **The lead's finding.** The knowledge of hooks and of what
+  platforms reward is in the packs, but the sign-off lists make
+  safety and correctness the "must pass" items and leave the hook
+  as a "should pass". A piece can therefore be signed off while
+  giving nobody a reason to watch it. Unit HK makes the case for
+  attention a required part of every brief, calendar slot and
+  piece, and a must-pass item for the reviewer and the signer.
+- **Renderer samples** (a pack, a panel, a heap of beans) are
+  tests of the tools with made-up names. They are not content and
+  are not shown as content.
