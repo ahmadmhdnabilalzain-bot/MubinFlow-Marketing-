@@ -10,7 +10,7 @@ Every finding, executive summary and recommendation list.
 2. **Why.** The cause with a confidence level (confirmed, probable,
    possible) and the evidence for it and against it.
 3. **So what.** The consequence in AED or outcomes: "at AED 18,000 a
-   month this removes about 90 bookings a quarter".
+   month this means about 99 fewer bookings a month (439 to 340)".
 4. **Now what.** The action, owner role, deadline, and the signal that
    will show it worked.
 An insight without a "now what" is an observation; park it in the

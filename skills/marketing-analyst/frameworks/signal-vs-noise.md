@@ -10,7 +10,9 @@ status, anomaly rules and experiment reads.
 1. **Control-limit rule for routine metrics.** Take 8 to 12 recent
    comparable periods. Mean plus or minus three standard deviations
    gives control limits; points outside, or a run of points on one side
-   of the mean, signal a real shift [S69]. For small accounts use
+   of the mean, signal a real shift [S69]. Use the sample standard
+   deviation (n minus 1). Four-week limits are a stopgap for new
+   accounts; widen to eight weeks as soon as they exist. For small accounts use
    two standard deviations as "watch" and three as "act"
    `[judgment]`.
 2. **Interval for a rate.** For a conversion rate with n visits and x
@@ -32,8 +34,13 @@ status, anomaly rules and experiment reads.
   detecting, power and alpha. Example from a standard calculator:
   baseline 10.2% and a detectable lift to 13.2% needs 2,545 visitors
   per variation [S56].
-- Roughly, n per arm = 16 x sigma squared / delta squared, where
-  delta is the absolute difference to detect [S57].
+- Rough rule: n per arm = 16 x sigma squared / delta squared, where
+  delta is the absolute difference to detect [S57]. It assumes 80%
+  power and 5% significance, and calculators differ: for the inputs
+  above it gives about 1,600 to 1,800 per arm, against 2,545 from the
+  calculator [S56]. Use a calculator for plans; the rule is for a
+  quick check. Full test statistics: the shared
+  [measurement](../../measurement/SKILL.md) pack.
 - Small UAE accounts rarely reach this in a month. Choose bolder
   changes, larger effects, or lead-quality proxies; or accept a
   before-and-after read and label it weaker evidence.
@@ -61,7 +68,7 @@ Check four things before accepting a change as real:
 
 ## Worked mini-example
 Sahaab books 62, 55, 71, 58, 64, 49, 60, 66 consultations over eight
-weeks: mean 60.6, standard deviation about 6.7. Limits 40.5 to 80.7.
+weeks: mean 60.6, sample standard deviation 6.8. Limits 40.2 to 81.0.
 This week's 52 is inside the limits: report "no reliable change from
 the 8-week mean" and do not trigger a budget cut. A 38 would be
 outside and would trigger the anomaly playbook.

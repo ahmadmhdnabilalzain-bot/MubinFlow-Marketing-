@@ -8,7 +8,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Event collection limits
+- supports: event, parameter, user-property and per-user limits
 
 ## S2
 - title: About custom dimensions and metrics (limits table)
@@ -17,7 +17,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules About custom dimensions and metrics (limits table)
+- supports: custom dimension and metric quotas
 
 ## S3
 - title: Configuration limits
@@ -26,16 +26,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Configuration limits
-
-## S4
-- title: Sessions in Analytics
-- publisher: Google Analytics Help
-- url: https://support.google.com/analytics/answer/9191807
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: figures and rules Sessions in Analytics
+- supports: configuration limits: key events, audiences, explorations
 
 ## S5
 - title: Session
@@ -44,7 +35,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Session
+- supports: session timeout range; engaged session definition
 
 ## S6
 - title: About key events
@@ -53,7 +44,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules About key events
+- supports: what a key event is; Google Ads link
 
 ## S7
 - title: Attribution overview
@@ -62,7 +53,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Attribution overview
+- supports: attribution models in reporting
 
 ## S10
 - title: Select attribution settings
@@ -71,7 +62,16 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Select attribution settings
+- supports: lookback windows; scope of the reporting attribution setting
+
+## S11
+- title: Data thresholds
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9383630
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: data thresholds; Google signals not exported to BigQuery
 
 ## S12
 - title: About data sampling
@@ -80,7 +80,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules About data sampling
+- supports: exploration sampling at 10 million events
 
 ## S13
 - title: About the (other) row
@@ -89,7 +89,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules About the (other) row
+- supports: the (other) row; high cardinality guidance
 
 ## S15
 - title: Data retention
@@ -98,7 +98,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Data retention
+- supports: event data retention periods and what they affect
 
 ## S16
 - title: BigQuery Export
@@ -107,7 +107,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules BigQuery Export
+- supports: BigQuery daily and streaming export limits and cost
 
 ## S17
 - title: Data API quotas
@@ -116,7 +116,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Data API quotas
+- supports: Data API quotas and the returnPropertyQuota option
 
 ## S18
 - title: Data API basics (core reporting)
@@ -125,7 +125,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Data API basics (core reporting)
+- supports: Data API row limits per request
 
 ## S19
 - title: Realtime reporting basics
@@ -134,7 +134,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Realtime reporting basics
+- supports: Realtime API window
 
 ## S22
 - title: Measurement Protocol: sending events
@@ -143,7 +143,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Measurement Protocol: sending events
+- supports: Measurement Protocol limits and backdating
 
 ## S23
 - title: DebugView
@@ -152,7 +152,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules DebugView
+- supports: DebugView and debug mode; consent effect on debugging
 
 ## S24
 - title: Consent mode (tag platform)
@@ -161,7 +161,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Consent mode (tag platform)
+- supports: consent mode parameters and November 2023 update
 
 ## S25
 - title: Behavioral modeling
@@ -170,7 +170,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Behavioral modeling
+- supports: behavioural modelling thresholds
 
 ## S26
 - title: Reporting identity / User-ID
@@ -179,7 +179,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Reporting identity / User-ID
+- supports: blended and observed reporting identity
 
 ## S27
 - title: Google signals
@@ -188,7 +188,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Google signals
+- supports: Google signals and duplicate user counts
 
 ## S28
 - title: Cross-domain measurement
@@ -197,7 +197,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Cross-domain measurement
+- supports: cross-domain linker behaviour
 
 ## S29
 - title: List unwanted referrals
@@ -206,7 +206,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules List unwanted referrals
+- supports: unwanted referral list size and scope
 
 ## S30
 - title: Default channel group
@@ -215,7 +215,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Default channel group
+- supports: default channel group rules and medium mapping
 
 ## S41
 - title: Data protection laws
@@ -224,7 +224,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Data protection laws
+- supports: UAE personal data law status; health data law
 
 ## S42
 - title: UAE data protection (DLA Piper)
@@ -233,7 +233,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: figures and rules UAE data protection (DLA Piper)
+- supports: PDPL scope and executive regulations status
 
 ## S44
 - title: Office of Data Protection
@@ -242,7 +242,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Office of Data Protection
+- supports: ADGM data protection regime
 
 ## S45
 - title: Changes to the working week system
@@ -251,7 +251,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Changes to the working week system
+- supports: UAE working week from 1 January 2022
 
 ## S47
 - title: UAE time zone
@@ -260,7 +260,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: figures and rules UAE time zone
+- supports: Gulf Standard Time UTC+4 with no daylight saving
 
 ## S51
 - title: Eid Al Fitr 2026 UAE
@@ -269,7 +269,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: figures and rules Eid Al Fitr 2026 UAE
+- supports: Eid al-Fitr 2026 start
 
 ## S53
 - title: Ramadan, Eid 2027 likely dates
@@ -278,7 +278,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: figures and rules Ramadan, Eid 2027 likely dates
+- supports: Ramadan 2026 start; Ramadan and Eid 2027 forecast
 
 ## S54
 - title: Public holidays
@@ -287,7 +287,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Public holidays
+- supports: federal public holiday rules
 
 ## S55
 - title: 2026 UAE public holidays
@@ -296,7 +296,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: figures and rules 2026 UAE public holidays
+- supports: holiday entitlements; holidays not moved
 
 ## S56
 - title: A/B sample size calculator
@@ -305,7 +305,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: figures and rules A/B sample size calculator
+- supports: sample size example for a test
 
 ## S57
 - title: How not to run an A/B test
@@ -314,7 +314,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: figures and rules How not to run an A/B test
+- supports: peeking and false positive inflation; sample size rule
 
 ## S58
 - title: Simpson's Paradox
@@ -323,7 +323,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Simpson's Paradox
+- supports: reversal on aggregation definition
 
 ## S59
 - title: Regression toward the mean
@@ -332,7 +332,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: X
-- supports: figures and rules Regression toward the mean
+- supports: regression to the mean definition
 
 ## S60
 - title: Survivorship bias
@@ -341,7 +341,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: X
-- supports: figures and rules Survivorship bias
+- supports: survivorship bias definition
 
 ## S61
 - title: Conversion Lift
@@ -350,7 +350,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Conversion Lift
+- supports: Google Ads conversion lift availability
 
 ## S64
 - title: Meridian GeoX FAQs
@@ -359,7 +359,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Meridian GeoX FAQs
+- supports: geo experiment data needs
 
 ## S66
 - title: Meridian
@@ -368,7 +368,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Meridian
+- supports: Meridian mix model scope
 
 ## S67
 - title: Robyn
@@ -377,7 +377,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Robyn
+- supports: Robyn mix model scope
 
 ## S68
 - title: trimmed_match
@@ -386,7 +386,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules trimmed_match
+- supports: trimmed match for paired geo tests
 
 ## S69
 - title: Control charts
@@ -395,7 +395,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Control charts
+- supports: control chart limits
 
 ## S70
 - title: Cohort analysis
@@ -404,7 +404,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: X
-- supports: figures and rules Cohort analysis
+- supports: cohort analysis definition
 
 ## S71
 - title: Customer lifetime value
@@ -413,7 +413,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: X
-- supports: figures and rules Customer lifetime value
+- supports: customer lifetime value definition
 
 ## S72
 - title: WCAG 2.2 (1.4.3)
@@ -422,7 +422,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules WCAG 2.2 (1.4.3)
+- supports: text contrast ratio
 
 ## S73
 - title: Unicode Bidi Algorithm basics
@@ -431,7 +431,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Unicode Bidi Algorithm basics
+- supports: bidirectional text handling
 
 ## S74
 - title: Visual Vocabulary
@@ -440,7 +440,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: figures and rules Visual Vocabulary
+- supports: chart choice by relationship
 
 ## S101
 - title: How blends work in Looker Studio
@@ -449,7 +449,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules How blends work in Looker Studio
+- supports: blend source limit and join types
 
 ## S102
 - title: Manage data freshness
@@ -458,7 +458,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Manage data freshness
+- supports: data freshness by connector; extract limits
 
 ## S103
 - title: Extract data for faster performance
@@ -467,7 +467,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Extract data for faster performance
+- supports: extract size and row limits
 
 ## S104
 - title: Schedule automatic report delivery
@@ -476,7 +476,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Schedule automatic report delivery
+- supports: scheduled delivery quotas
 
 ## S105
 - title: Doubled cell limits in Google Sheets
@@ -485,7 +485,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: 2026-09-10
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Doubled cell limits in Google Sheets
+- supports: Sheets cell limit
 
 ## S108
 - title: IMPORTRANGE
@@ -494,7 +494,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules IMPORTRANGE
+- supports: IMPORTRANGE limits
 
 ## S109
 - title: Apps Script quotas
@@ -503,7 +503,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Apps Script quotas
+- supports: Apps Script quotas
 
 ## S110
 - title: Ads Insights API metric availability updates
@@ -512,7 +512,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: 2025-10-16
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Ads Insights API metric availability updates
+- supports: Meta attribution windows and retention periods
 
 ## S111
 - title: Insights API best practices
@@ -521,7 +521,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Insights API best practices
+- supports: Meta refresh delay, async jobs and throttle header
 
 ## S113
 - title: GAQL overview
@@ -530,7 +530,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules GAQL overview
+- supports: Google Ads GAQL reporting
 
 ## S114
 - title: Access levels
@@ -539,7 +539,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Access levels
+- supports: Google Ads access levels and quotas
 
 ## S115
 - title: About data freshness
@@ -548,7 +548,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules About data freshness
+- supports: Google Ads data freshness
 
 ## S116
 - title: About conversion lag reporting
@@ -557,7 +557,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules About conversion lag reporting
+- supports: conversions on click date; lag
 
 ## S117
 - title: Conversion reporting
@@ -566,7 +566,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Conversion reporting
+- supports: by-conversion-time metrics
 
 ## S118
 - title: Data-driven attribution
@@ -575,7 +575,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Data-driven attribution
+- supports: data-driven attribution default
 
 ## S119
 - title: About enhanced conversions
@@ -584,7 +584,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules About enhanced conversions
+- supports: enhanced conversions
 
 ## S122
 - title: Reporting (adAnalytics)
@@ -593,7 +593,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: 2026-11-05
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Reporting (adAnalytics)
+- supports: LinkedIn analytics retention, limits and delays
 
 ## S123
 - title: Getting all your data (Search Analytics)
@@ -602,7 +602,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Getting all your data (Search Analytics)
+- supports: Search Console API row limits and delay
 
 ## S124
 - title: Performance data deep dive
@@ -611,7 +611,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: 2022-10-19
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Performance data deep dive
+- supports: anonymised queries; UI export limit
 
 ## S125
 - title: Search Analytics query
@@ -620,7 +620,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Search Analytics query
+- supports: Search Analytics query parameters
 
 ## S128
 - title: Instagram Platform insights
@@ -629,7 +629,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Instagram Platform insights
+- supports: Instagram insights availability
 
 ## S129
 - title: API usage limits
@@ -638,7 +638,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules API usage limits
+- supports: Shopify API limits
 
 ## S130
 - title: ShopifyQL
@@ -647,7 +647,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules ShopifyQL
+- supports: ShopifyQL through the Admin API
 
 ## S131
 - title: Rate limits and error handling
@@ -656,7 +656,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Rate limits and error handling
+- supports: Klaviyo rate tiers
 
 ## S132
 - title: Mail Privacy Protection and privacy
@@ -665,7 +665,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Mail Privacy Protection and privacy
+- supports: Apple Mail Privacy Protection effect on opens
 
 ## S134
 - title: Tracking Prevention
@@ -674,7 +674,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Tracking Prevention
+- supports: Safari storage caps
 
 ## S136
 - title: Update on plans for Privacy Sandbox technologies
@@ -683,4 +683,40 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: 2025-10-17
 - retrieved: 2026-12-06
 - tier: P
-- supports: figures and rules Update on plans for Privacy Sandbox technologies
+- supports: Chrome third-party cookie plan, October 2025
+
+## S200
+- title: Value Added Tax (VAT)
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/?p=2710
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: UAE standard VAT rate of 5%
+
+## S201
+- title: UAE Central Bank exchange rates, August 2026
+- publisher: Central Bank of the UAE
+- url: https://centralbank.ae/media/jqkdbidg/fx_aug26_en.pdf
+- published: 2026-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: dirham rate of 3.6725 per US dollar
+
+## S210
+- title: Method: locations.fetchMultiDailyMetricsTimeSeries
+- publisher: Google for Developers
+- url: https://developers.google.com/my-business/reference/performance/rest/v1/locations/fetchMultiDailyMetricsTimeSeries
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Business Profile daily metrics method and definitions
+
+## S211
+- title: Measurement
+- publisher: Snap Developers
+- url: https://developers.snap.com/marketing-api/Ads-API/measurement
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Snapchat stats parameters and attribution windows

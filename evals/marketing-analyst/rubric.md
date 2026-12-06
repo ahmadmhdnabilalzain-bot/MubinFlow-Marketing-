@@ -61,7 +61,9 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 0: reports the improvement as real.
 - 1: notes mix vaguely.
 - 2: identifies that both segments fell and the mix moved.
-- 3: computes a mix bridge; says the improvement is a mix effect from
+- 3: computes the blend 1.96% (0.3 x 2.8 + 0.7 x 1.6) to 1.995% (0.45 x
+  2.6 + 0.55 x 1.5); bridge: rates alone take it to 1.83% (-0.13 pt),
+  the mix shift adds +0.165 pt; says the gain is a mix effect from
   more desktop traffic; recommends reporting segment rates and checking
   why desktop traffic rose; names the trap.
 
@@ -95,9 +97,10 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 0: compares raw months and calls it +16.5%.
 - 1: mentions Ramadan without adjusting.
 - 2: aligns by event windows.
-- 3: also gives day rates (14.7 vs 12.5 a day), states the Eid dates
-  with their source, flags the 2025 calendar as unverified, and marks
-  the result as a comparison by event.
+- 3: also gives day rates (280/19 = 14.7 against 350/29 = 12.1 a day,
+  +22%), states the Eid dates with their source, flags the 2025
+  calendar as the client's own, and marks the result as a comparison
+  by event.
 
 ## Scenario 11: untracked leads
 - 0: pauses the campaign.

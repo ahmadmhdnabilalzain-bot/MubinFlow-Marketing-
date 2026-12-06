@@ -19,7 +19,7 @@ reporting APIs framework: [reporting APIs](../frameworks/reporting-apis.md).
    a mismatch shifts late-evening orders to the next day. Done when
    a known order lands on the same date in every source.
 4. **Normalise money.** Convert to AED. The dirham is pegged to the US
-   dollar at 3.6725 [unverified], so convert dollar-billed spend at that rate
+   dollar at 3.6725 [S201], so convert dollar-billed spend at that rate
    and state it. Done when each cost column is AED, tax treatment
    stated (spend ex or inc VAT).
 5. **Standardise keys.** Lower-case campaign names, trim, map to the

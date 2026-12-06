@@ -30,6 +30,25 @@ the calendar of Ramadan, Eid and school terms.
 7. **Report the gap and options:** money needed to close it at current
    efficiency, and the diminishing-return caution.
 
+## Formula and worked example
+Weekly outcome = planned spend (AED thousand) x efficiency (outcomes
+per AED thousand) x seasonal index. Range: efficiency at the 10th
+percentile (low), the mean (central) and the 90th percentile (high) of
+the last eight weekly values. Seasonal index = the week's value over
+the annual weekly average, from last cycle, with holidays moved to this
+year's dates.
+
+Daleel, peak week: spend AED 4,150 (4.15 thousand); eight weekly
+efficiencies 26.1, 24.8, 27.3, 25.5, 23.9, 26.6, 25.0, 27.0 jobs per
+AED thousand: 10th percentile 24.5, mean 25.8, 90th percentile 27.1.
+- Index 1.15: low 4.15 x 24.5 x 1.15 = 117; central 123; high 129 jobs.
+- Index 1.30 (hot week): central 139, high 146; capacity is 130 jobs a
+  week, so the forecast is capped at 130 and the surplus is lost demand
+  the dispatcher must be warned about.
+- Pacing for a month goal of 520 jobs: straight line by day 12 is
+  520 / 30 x 12 = 208; actual 190 is 91% of pace; at that daily rate the
+  month ends near 475, so show the gap and the options.
+
 ## Decision points
 - **Little history.** Use a wide range and name the first re-forecast
   date after four weeks of data.

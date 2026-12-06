@@ -3,7 +3,7 @@
 ## What was built
 Role pack `skills/marketing-analyst/`: router, 12 playbooks, 15
 frameworks, 4 templates, 4 examples, 2 checklists, `uae.md`,
-`tools.md`, `sources.md` (37 sources). Evals in
+`tools.md`, `sources.md` (80 sources). Evals in
 `evals/marketing-analyst/`: 11 scenarios and a rubric.
 
 ## Coverage map
@@ -34,9 +34,11 @@ See the commit for results of `validate-pack` and `check-lines`.
 
 ## What remains
 - Facts tagged `[unverified]` were not confirmed on an opened page
-  (AED peg, 2026 Ramadan day, TikTok limits, Search Console window and
-  similar). A reviewer should re-check them.
+  (2026 Eid al-Adha date, TikTok limits, Search Console window,
+  click-to-WhatsApp reporting and similar). A reviewer should re-check
+  them.
 - Platform limits change; the files carry a Verified date.
-- Second pass: 76 sources restored after the `sources.md` line limit
-  was lifted; key limits re-checked by search (GA4 key events, Meta
-  attribution windows, Google Ads access levels).
+- `sources.md` exceeds the old 300-line limit by design (80 sources).
+- Review pass: worked numbers recomputed by script; source ids
+  corrected; managing director review step added; local and messaging
+  reporting sections added to `frameworks/reporting-apis.md`.

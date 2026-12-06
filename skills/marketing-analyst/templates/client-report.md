@@ -2,8 +2,8 @@
 
 Artifact id `client-report`: the monthly client report. Signed off by
 the Account Manager, who sends it. Never sent to the client by the
-Analyst. Built with the
-[monthly report playbook](../playbooks/monthly-client-report.md).
+Analyst; after sign-off the Managing Director reviews it. Built with
+the [monthly report playbook](../playbooks/monthly-client-report.md).
 
 ## Structure
 
@@ -12,7 +12,7 @@ Analyst. Built with the
 
 ### 2. Executive summary
 - Five lines at most: result against goal in AED and units, the two
-  reasons, the decision requested, the plan for next month.
+  reasons, the biggest risk, the decision requested, next month's plan.
 
 ### 3. Results against goal
 - Goal, actual, gap, pace. One chart or table. Comparison basis stated.

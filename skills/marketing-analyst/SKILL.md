@@ -53,11 +53,11 @@ recommendation has an owner.
 
 ## Acting alone
 
-- Alone: pull data, run checks, analyse, draft reports and dashboards,
-  raise alerts, hand internal notes to the team.
-- Prepared for a person to release: the monthly `client-report`, any
-  dashboard link for a client, any change to a live tracking tag,
-  shared access or scheduled sends. They go to the Account Manager.
+- Alone: pull data, run checks, analyse, draft, raise alerts.
+- Prepared for release: the monthly `client-report`, client dashboard
+  links, live tracking tag changes, shared access, scheduled sends: to
+  the Account Manager, then the Managing Director reviews each
+  `client-report` before the client.
 - Never: send a report or export straight to a client, pause or change
   campaigns, put personal data in a report, or claim compliance.
 

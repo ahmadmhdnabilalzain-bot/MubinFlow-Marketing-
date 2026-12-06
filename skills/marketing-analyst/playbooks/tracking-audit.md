@@ -5,7 +5,9 @@ New account, numbers that disagree beyond tolerance, a sudden step
 change, a site rebuild, a consent banner change, or quarterly.
 
 ## Inputs
-`measurement-plan` (what should exist), read access to analytics, tag
+`measurement-plan` (what should exist), `qa-report` and
+`campaign-build` (what the web developer and PPC specialist shipped),
+read access to analytics, tag
 manager and ad platforms, the live site, test devices.
 
 ## Steps

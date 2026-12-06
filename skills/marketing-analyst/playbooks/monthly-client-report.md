@@ -37,7 +37,9 @@ client's mood and questions.
    ([personal data](../frameworks/personal-data-reports.md)).
 10. **Send to the Account Manager** with a cover note listing the
     three hardest questions the client may ask and your answers.
-    Stop: the Analyst never sends the report to the client.
+    Stop: the Analyst never sends the report to the client. After the
+    Account Manager signs off, the Managing Director reviews it before
+    it goes out.
 
 ## Decision points
 - **Bad month.** Lead with the number, then cause and plan. Never bury

@@ -82,8 +82,15 @@ when a total and its parts disagree.
 5. Real cause.
 
 ## Worked mini-example
-Daleel's cost per booked job rose from AED 41 to AED 53. Re-cut: Abu
-Dhabi AED 40 to AED 42; Al Ain AED 44 to AED 46. Both barely moved,
-but Al Ain's share of spend went from 20% to 55% after a budget shift:
-the blend rose through mix, not performance. The decision is about the
-budget split, not the ads.
+Daleel's blended cost per booked job rose with total spend flat at AED
+18,000. Table (spend in AED, booked jobs):
+- Period A: Abu Dhabi 14,400 and 360 jobs (AED 40.0 each); Al Ain
+  3,600 and 80 jobs (AED 45.0). Blend 18,000 / 440 = AED 40.9.
+- Period B: Abu Dhabi 8,100 and 200 jobs (AED 40.5); Al Ain 9,900 and
+  220 jobs (AED 45.0). Blend 18,000 / 420 = AED 42.9.
+Within each city the cost barely moved (+0.5 and 0.0), yet the blend
+rose AED 1.95. Al Ain's share of spend went from 20% to 55%. Mix
+bridge: hold B's spend split at A's city costs: 8,100/40 + 9,900/45 =
+422.5 jobs, blend AED 42.6. Mix explains +1.69 of the +1.95; the rate
+change explains +0.26. The decision is about the budget split, not
+the ads.

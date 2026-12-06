@@ -11,8 +11,12 @@ counts per arm, test dates, traffic split, any incidents.
 ## Steps
 1. **Verify the design held.** Planned split versus actual (sample
    ratio check), run length, no overlapping tests, no tracking
-   change. Done when each passes or is flagged. A sample ratio off
-   from plan by more than the chance explanation voids the result.
+   change. Done when each passes or is flagged. Sample ratio check:
+   chi-square test of observed arm counts against the planned split;
+   a p-value below 0.001 voids the result. Worked: planned 50/50;
+   observed 1,840 and 1,810 of 3,650 gives chi-square 0.12, fine.
+   Observed 5,200 and 4,800 of 10,000 gives chi-square 16.0, p below
+   0.001: stop, find the allocation fault, rerun.
 2. **Verify the stopping rule.** Compare the end date and size to the
    plan. Done when the test did not stop early on a good-looking
    interim read.

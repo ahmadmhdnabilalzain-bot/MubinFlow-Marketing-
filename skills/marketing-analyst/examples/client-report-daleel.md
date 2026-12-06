@@ -33,13 +33,15 @@ calls that do not book.
 Raw March 2026 against March 2025 shows +16.5% (452 against 388), but
 the calendars differ: in 2026 Ramadan covered 1 to 19 March and Eid
 al-Fitr began on 20 March [S51]; in 2025 Ramadan covered most of the
-month [unverified]. Aligned by event:
-- Ramadan days (19 days): 280 jobs, 14.7 a day, against 12.5 a day in
-  the matching Ramadan days in 2025: +18%.
-- Eid days 20 to 22 (3 days): 36 jobs, 12.0 a day.
-- Post-Eid days 23 to 31 (9 days): 136 jobs, 15.1 a day.
-(Sum 280 + 36 + 136 = 452.) The underlying growth is about 18%, close
-to the raw figure, so the result is not a calendar artefact.
+month [unverified]. Dispatcher log by window:
+- 2026: Ramadan days 1 to 19 March, 19 days, 280 jobs (14.7 a day);
+  Eid days 20 to 22, 3 days, 36 jobs (12.0 a day); post-Eid days 23 to
+  31, 9 days, 136 jobs (15.1 a day). Sum 280 + 36 + 136 = 452.
+- 2025 (client log): Ramadan days 1 to 29 March, 29 days, 350 jobs
+  (12.1 a day); the last 2 days, 38 jobs. Sum 388.
+Ramadan day against Ramadan day: 14.7 against 12.1 a day, +22%. The
+aligned growth is above the raw +16.5%, so the calendar hid some of
+the improvement.
 
 ## The story
 1. **Maps and repeat customers carry the month.** Organic, repeat and
@@ -56,8 +58,9 @@ to the raw figure, so the result is not a calendar artefact.
    figures before that date are estimates and excluded from rates.
 
 ## Recommendations (ranked)
-1. Move AED 1,500 a month Al Ain ads to review requests. Impact: +25
-   jobs a quarter at 0.6 confidence; effort 2 days.
+1. Move AED 1,500 a month from Al Ain ads to review requests. Cost:
+   about 26 ad-driven jobs a month (1,500 / 58.1); the programme must
+   add more than that in Al Ain jobs to pay back. Judge at 8 weeks.
 2. Add a response-time dashboard tile for emergency calls; target
    answer within minutes. Owner: Mariam with the Analyst.
 3. Prepare April to September capacity plan with Khalid; marketing must

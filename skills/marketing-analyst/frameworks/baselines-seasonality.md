@@ -28,7 +28,7 @@ Any "up or down" statement, any forecast and any year-on-year view.
 ## The UAE calendar problem
 - Ramadan and the Eids follow the lunar calendar, so they arrive about
   10 to 11 days earlier each Gregorian year. Ramadan began on 18
-  February in 2026 [unverified]; the forecast for 2027 is about 8 February
+  February in 2026 [S53]; the forecast for 2027 is about 8 February
    [S53]. Eid al-Fitr began on 20 March in 2026 [S51]; Eid al-Adha fell
   on 27 May in 2026 [unverified] and is forecast for 16 or 17 May in
   2027 [S53].
@@ -61,11 +61,13 @@ Any "up or down" statement, any forecast and any year-on-year view.
    the comparison is not available.
 
 ## Worked mini-example
-Rimal revenue in AED: March 2026 held Eid (from 20 March) and the end
-of Ramadan; March 2025 held Ramadan throughout. Raw growth is +9%.
-By event: Ramadan weeks 2 to 4 2025 against Ramadan weeks 1 to 4 2026,
-and the two Eid gifting weeks, give +17% on the matched windows. The
-raw figure understated a stronger underlying result.
+Rimal revenue in AED (fictional): March 2026 held the last 19 days of
+Ramadan and Eid from 20 March; in 2025 Ramadan ran through the month
+(per the client's calendar). Raw March: 232,000 against 212,000,
++9.4%. By event: the 30 Ramadan days of 2026 earned 215,000 (7,167 a
+day) against 183,000 for the 30 Ramadan days of 2025 (6,100 a day):
++17.5% per day. The raw figure understated the stronger underlying
+result because 2026's March held only 19 Ramadan days and Eid.
 
 ## Failure modes
 - Last year's dates reused for a moving holiday.

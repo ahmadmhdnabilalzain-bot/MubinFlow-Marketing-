@@ -19,10 +19,10 @@ number is late or truncated. Operating detail per tool is in
   impression share arrives daily [S115]. Conversions sit on the click
   date unless you use the `by_conversion_date` metrics [S116][S117].
   Daily quotas depend on the access level (Explorer 2,880 production
-  operations a day, Basic 15,000, Standard unlimited) [S114]; one
-  fetched copy of that page also said developer tokens ended on 9
-  September 2026, which later searches did not corroborate
-  [unverified]: confirm the current regime before building.
+  operations a day, Basic 15,000, Standard unlimited) [S114]; the
+  page states that developer tokens were sunset on 9 September 2026
+  and that access is now managed per Cloud project [S114]. Check the
+  page again before building.
 - **Meta Insights API.** Data refreshes about every 15 minutes and may
   keep changing for a couple of days, with no change after 28 days
    [S111]. Totals are kept for 37 months; unique-count fields and hourly
@@ -57,6 +57,37 @@ number is late or truncated. Operating detail per tool is in
   2026 [S105]. IMPORTRANGE allows 10 MB per request [S108]. Apps Script
   allows 20,000 URL fetches a day for consumer and 100,000 for
   Workspace accounts [S109].
+
+## Local and messaging sources
+
+- **Google Business Profile.** The Business Profile Performance API
+  returns daily metrics for a location over a date range through
+  `fetchMultiDailyMetricsTimeSeries`, with several metrics per request
+  and the `business.manage` scope [S210]. Useful daily metrics are call
+  clicks, website clicks and direction requests; several clicks by one
+  unique user in a day count once [S210]. They are intent signals, not
+  bookings: join them to the call log or dispatcher log. The older v4
+  insights method is on a deprecation path [S210]; check the live
+  reference for dates before building. Essential for Sahaab and Daleel,
+  whose Maps profiles carry much of their volume.
+- **TikTok Ads.** Reporting is an integrated report endpoint with data
+  levels (advertiser, campaign, ad group, ad) and report types; which
+  dimensions work depends on the level, and video metrics are lifetime
+  only [unverified]. Third-party connector notes put the synchronous
+  window at 365 days [unverified]. TikTok's own page did not open, so
+  confirm limits there before automating.
+- **Snapchat Ads.** The stats endpoint accepts `granularity`,
+  `breakdown` and an attribution window for swipe-ups (1, 7 or 28
+  days) and for views [S211]. Ad-squad and campaign breakdowns work only
+  on specific endpoints [S211]. Match the window to the one shown in Ads
+  Manager, or the figures will not reconcile [S211].
+- **Click-to-WhatsApp ads.** Meta's Ads Manager reports conversations
+  started and cost per conversation; a conversation is not an outcome
+  [unverified]. The conversation opens in WhatsApp, so analytics sees
+  nothing. Carry a source code in the prefilled message, log the
+  outcome in the CRM, and send it back as a conversion event only with
+  the client's consent basis. Report cost per conversation, conversation
+  to booking rate from the log, and cost per booking.
 
 ## Design rules
 1. **Pull late, settle later.** Schedule the main pull after the

@@ -9,14 +9,16 @@ The clean table, `measurement-plan` targets, last week's
 `performance-report`, the publishing log, `paid-report`,
 `ranking-report`, `social-report` and `lifecycle-report` from the
 channel roles, `task-log` from the Project Manager, any
-change log (budget, creative, site, tracking).
+change log (budget, creative, site, tracking) built from `task-log`
+state-change dates.
 
 ## Steps
 1. **Check data health first.** Run the daily-use tests in
    [data quality checks](../frameworks/data-quality-checks.md). Done
    when all pass or each failure is a caveat.
 2. **Fix the comparison.** Week against the prior week, the same week
-   last year if holidays align, and the four-week mean. Use
+   last year if holidays align, and the four-week mean (a stopgap for
+   control limits; widen to eight weeks once they exist). Use
    [baselines and seasonality](../frameworks/baselines-seasonality.md).
    Done when the basis is written in the header.
 3. **Fill the scorecard.** Status per KPI via

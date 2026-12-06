@@ -55,7 +55,7 @@ pacing, small forecasts, the prepared table behind a dashboard.
   another.
 
 ## Worked mini-example
-Tharwa's lead sheet: 60 rows per month (date, source, company,
+Tharwa's lead sheet: 85 rows a month (date, source, company,
 turnover band, call booked yes/no). Qualified lead =
 `COUNTIFS(turnover,">=3000000",call,"yes")`. Cost per qualified lead
 = spend over that count, with AED 900 as the red threshold. A second

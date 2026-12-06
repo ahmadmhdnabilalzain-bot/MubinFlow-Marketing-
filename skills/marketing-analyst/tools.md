@@ -11,7 +11,7 @@ before committing to a client.
   DebugView, data quality indicator.
 - **Limits.** 40-character event names, 25 parameters, 30 key events;
   explorations sample above 10 million events; data thresholds on
-  demographics [S2][S4][S12][S1].
+  demographics [S1][S3][S12][S11].
 - **API.** Data API reads reports (200,000 tokens a day standard),
   Measurement Protocol writes server-side events, the Admin API
   changes configuration, BigQuery export gives raw events [S17][S22][S16].

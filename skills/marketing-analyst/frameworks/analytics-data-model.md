@@ -17,19 +17,19 @@ reporting (see [reporting APIs](reporting-apis.md)).
 - A **key event** is an event the business marks as important, and
   Google Ads conversions can be created from it [S6].
 - Parameters appear in reports only after you register them as custom
-  dimensions or metrics [S3].
+  dimensions or metrics [S2].
 - Standard reports and explorations read different stores: thresholds,
   sampling and retention apply differently (below).
 - Raw events can go to BigQuery; the interface is a summary of them.
 
 ## Limits that shape a plan (standard property)
 - Event name up to 40 characters; 25 parameters per event; parameter
-  value up to 100 characters [S2].
+  value up to 100 characters [S1].
 - Custom dimensions: 50 event-scoped, 25 user-scoped, 10 item-scoped;
-  custom metrics 50 [S3]. Spend them on parameters you will report.
-- Key events: 30 per property [S4]. A name over 40 characters cannot be
-  reported as a key event [S2].
-- Per user per day: 2,000 sessions and 100,000 events [S2].
+  custom metrics 50 [S2]. Spend them on parameters you will report.
+- Key events: 30 per property [S3]. A name over 40 characters cannot be
+  reported as a key event [S1].
+- Per user per day: 2,000 sessions and 100,000 events [S1].
 - Sessions end after 30 minutes of inactivity by default; the timeout
   can be raised up to 7 hours 55 minutes [S5].
 - An engaged session lasts over 10 seconds, has a key event, or has at
@@ -50,7 +50,7 @@ reporting (see [reporting APIs](reporting-apis.md)).
 ## What hides or reduces data
 - **Thresholds.** Demographic and some search-query rows are withheld
   when too few users; you cannot adjust them. Widen the date range
-   [S1].
+   [S11].
 - **Sampling.** Explorations sample above 10 million events per
   query on a standard property [S12]. Standard reports are not
   sampled in the same way; use them for totals.
@@ -74,7 +74,7 @@ reporting (see [reporting APIs](reporting-apis.md)).
 - BigQuery daily export: up to 1 million events a day on a standard
   property; streaming export has no cap but may have gaps [S16].
   Google signals data is not exported, so BigQuery and the interface
-  user counts differ [S1].
+  user counts differ [S11].
 - Data API quotas, standard property: 200,000 tokens a day, 40,000 an
   hour, 10 concurrent requests [S17]. A core request returns up to
   250,000 rows [S18].

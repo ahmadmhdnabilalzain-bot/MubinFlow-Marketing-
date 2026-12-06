@@ -6,9 +6,9 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
 
 ## Currency and time
 - Report in AED. The dirham is pegged to the US dollar at 3.6725
-  [unverified]; convert dollar-billed ad spend at that rate and say so.
+  [S201]; convert dollar-billed ad spend at that rate and say so.
   Check whether each platform bills in AED or USD and whether the
-  figure shown includes VAT (5% in the UAE [unverified]); state "ex VAT" or
+  figure shown includes VAT (5% in the UAE [S200]); state "ex VAT" or
   "inc VAT" beside spend `[judgment]`.
 - Gulf Standard Time is UTC+4 all year with no daylight saving [S47].
   Set every ad account, analytics property, store and CRM to
@@ -18,7 +18,7 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
 ## The calendar that distorts comparisons
 - Ramadan and Eid move about 10 to 11 days earlier each year: Ramadan
   is expected about 8 February 2027, ten days before 18 February 2026
-  [unverified]; the 2027 date is a forecast [S53]. Eid al-Fitr 2027
+  [S53]; the 2027 date is a forecast [S53]. Eid al-Fitr 2027
   is forecast for 9 or 10 March and Eid al-Adha for 16 or 17 May
   [S53]. Dates follow moon sighting, so confirm each year.
 - Align comparisons by event, not by date; see

@@ -59,12 +59,23 @@ share of new customers with suspicion `[judgment]`.
   Abu Dhabi stays on; measure calls and bookings in both.
 
 ## Worked mini-example
-Rimal's Meta retargeting claims 38% of revenue at ROAS 9. A 3-week
-holdout with 30% of the retargeting pool excluded shows purchase rate
-down only 6% in the exposed group against the holdout: the ads are
-adding about 6% on those buyers, so incremental ROAS is near 1.8, not
-9. Action: cut retargeting budget by half and redeploy to prospecting
-test, with a re-check at week 4.
+Formulas. Expected purchases without ads = exposed people x holdout
+rate. Incremental purchases = observed exposed purchases minus that.
+Incremental revenue = incremental purchases x average order.
+Incremental ROAS = incremental revenue / spend.
+
+Rimal retargeting pool of 10,000 people; 30% (3,000) held out for 3
+weeks; 7,000 exposed; spend AED 4,200; average order AED 138.
+- Exposed purchase rate 4.5%: 315 purchases (revenue AED 43,470,
+  platform-style ROAS 43,470 / 4,200 = 10.4).
+- Holdout purchase rate 3.6%. Without ads the 7,000 would have bought
+  7,000 x 0.036 = 252.
+- Incremental purchases 315 - 252 = 63 (20% of the 315).
+- Incremental revenue 63 x 138 = AED 8,694; incremental ROAS 8,694 /
+  4,200 = 2.1, not 10.4.
+Action: cut retargeting budget by half, redeploy to a prospecting
+test, re-check at week 4. With 63 purchases the interval is wide;
+treat the result as directional.
 
 ## Failure modes
 - Reading the on-off test across a calendar event.

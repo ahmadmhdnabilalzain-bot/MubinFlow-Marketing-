@@ -52,7 +52,7 @@ diagnosis, comparing audiences.
 ## Segmentation
 - Prefer behavioural and value segments (first channel, product,
   language, area, recency) over demographic ones; demographic data is
-  thresholded in GA4 [S1].
+  thresholded in GA4 [S11].
 - Keep segments mutually exclusive, big enough to read (30 or more
   outcomes), and stable enough to act on.
 - RFM (recency, frequency, monetary) works for Rimal-type stores;

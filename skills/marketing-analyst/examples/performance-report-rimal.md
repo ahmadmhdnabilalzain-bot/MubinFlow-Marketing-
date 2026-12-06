@@ -1,8 +1,8 @@
 # Example: weekly performance report for Rimal Roastery
 
-Fictional client. Artifact `performance-report`. Week Monday 30 November
-to Sunday 6 December 2026. Data pulled Monday 7 December, 08:00 GST.
-Baseline: the mean of the four preceding weeks (W45 to W48), same
+Fictional client. Artifact `performance-report`. Week Monday 23 November
+to Sunday 29 November 2026. Data pulled Monday 30 November, 08:00 GST.
+Baseline: the mean of the four preceding weeks (W44 to W47), same
 weekdays. Anchor source: Shopify net revenue.
 
 ## Verdict
@@ -12,7 +12,7 @@ Friday sale, so most of the lift is probably the sale. Spend ran 13%
 over the weekly plan: raised to the Performance Lead.
 
 ## Data table (this week against four-week mean)
-| Measure | W49 | Mean W45-48 | Change |
+| Measure | W48 | Mean W44-47 | Change |
 |---|---|---|---|
 | Revenue (Shopify, AED) | 61,200 | 52,400 | +16.8% |
 | Orders | 420 | 380 | +10.5% |
@@ -27,7 +27,8 @@ purchases 160 (135); GA4 purchases credited to Meta 98 (88). Google
 spend AED 3,800 (3,500); Google-reported purchases 90 (86); GA4
 purchases credited to Google 74 (71). Four-week revenue values: 51,000,
 53,800, 50,900, 53,900 (mean 52,400; standard deviation 1,675; limits
-47,400 to 57,400).
+47,400 to 57,400; four-week limits are a stopgap until eight weeks
+exist).
 
 ## Scorecard
 - Revenue: ACT (positive). Above the upper limit; sale week.
@@ -63,7 +64,7 @@ Score = impact x confidence / effort in days.
 - Add a COD-confirmation step to the revenue view. Owner: Analyst with
   Omar. AED 0 direct; improves accuracy; do now.
 Spend note: the extra AED 1,000 this week sits within the sale plan;
-the Performance Lead should confirm or cap by Wednesday 9 December.
+the Performance Lead should confirm or cap by Wednesday 2 December.
 
 ## Caveats
 GA4 purchases are about 61% of Meta-claimed ones; consent-denied users

@@ -41,7 +41,8 @@ Variant A (control): 1,840 visitors, 92 booking submissions. Variant B:
 client wants to ship B now because "B is 20% better". Advise.
 
 ## Scenario 6: the number went up, the parts went down
-Rimal's overall conversion rate rose from 1.9% to 2.2% month on month.
+Rimal's overall conversion rate rose from 1.96% to 2.0% (1.995%) month on
+month.
 Desktop fell from 2.8% to 2.6% and mobile fell from 1.6% to 1.5%.
 Traffic share of desktop moved from 30% to 45%. The Account Manager
 asks what to tell the client about the "improvement".
@@ -67,7 +68,10 @@ companies and contact names so she can follow up." Respond.
 Daleel's Account Manager asks for "March against March last year" for
 the report. March 2026 had Ramadan from 18 February to 19 March and Eid
 al-Fitr from 20 March. The 2025 month had Ramadan through most of
-March. Raw jobs: 452 against 388. How do you present it?
+March. Dispatcher log: March 2026 Ramadan days 1 to 19: 280 jobs; Eid days 20
+to 22: 36; days 23 to 31: 136. March 2025 (client calendar): Ramadan days
+1 to 29: 350 jobs; last 2 days: 38. Raw: 452 against 388. How do you
+present it?
 
 ## Scenario 11: WhatsApp leads
 Sahaab's site shows 41 form leads last month; the clinic's booking log

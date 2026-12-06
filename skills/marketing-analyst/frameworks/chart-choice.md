@@ -50,7 +50,7 @@ being shown [S74]; use it as a lookup.
 Tharwa's lead chart first showed total leads by month in a 3D column.
 Redrawn: a line of qualified leads against the target of 25, a grey
 line of unqualified leads, an annotation on the month the website form
-changed, and title "Qualified leads reached 14 in October, up from 8".
+changed, and title "Qualified leads reached 19 in October, up from 8".
 
 ## Failure modes
 - Dual axes that imply correlation. Use two charts.
