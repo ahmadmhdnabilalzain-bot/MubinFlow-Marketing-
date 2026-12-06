@@ -1,10 +1,19 @@
-# Template: video-brief
+# Video brief (`video-brief`)
+
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `social-media-manager`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `content-calendar` v<n> row <id>, `content-pillars`,
+  `brand-guidelines`
+- Sign-off: `creative-director`, <date>
 
 Artifact id `video-brief`. Produced by you; signed off by the Creative
 Director. Use it with the [video brief playbook](../playbooks/video-brief.md).
 Production craft sits in the shared video production pack.
 
-## Header
+## Brief header
 
 - Client, working title, brief id, version, date.
 - Platform and placement: reel, TikTok, Short, Story; one primary,
@@ -40,13 +49,14 @@ inside the target; state it (for example 24 seconds).
   music (name the library, check the rights for business accounts).
 - Captions: burned-in subtitle language(s); Arabic right to left.
 
-## Compliance and risk
+## Claims and rights
 
-- Claims made on screen or in speech, each with its sign-off owner.
+- Claims made on screen or in speech, each with the client's named
+  approver for it.
 - Talent: names, release status, minors, creator permit if paid.
-- Disclosure: paid partnership label, AI-generated content label.
-- Sensitive content check: religion, nationality, dress, alcohol,
-  pork, gambling, medical outcomes. List what was checked.
+- Disclosure: paid-partnership label, AI-generated content label.
+- Sensitive content check: religion, nationality, dress, alcohol, pork,
+  gambling, medical outcomes. List what was checked.
 
 ## Delivery
 
@@ -54,3 +64,21 @@ inside the target; state it (for example 24 seconds).
 - Deliverables: master, cut-downs, cover frame, caption text, alt text.
 - Dates: shoot, first cut, review, final, publication slot.
 - Approvals: Creative Director, client, expert; sign-off line each.
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Claim without its client approval yet | <owner> | <date> |
+| Talent release or permit still missing | <owner> | <date> |
+| Shoot, review and publication dates agreed | <owner> | <date> |
+
+Rows to write: risks, decisions still open and dependencies; one row
+each, with a named owner and a date.
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| Graphic Designer | Cover frame and graphics for the cut-downs | <date> |
+| Copywriter | Captions in each language | <date> |

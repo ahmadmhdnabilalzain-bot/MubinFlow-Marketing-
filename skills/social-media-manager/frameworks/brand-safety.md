@@ -46,7 +46,7 @@ and when choosing where a brand's content and comments appear.
    account.
 4. Comment filters: set keyword lists in Arabic, English and
    transliterated forms on each platform that supports them. [S45][S91]
-5. Name a stop switch: who can pause all scheduled posts.
+5. Name a stop switch: who can safe-stop all scheduled posts.
 6. UAE content standards: nothing that offends religion, state
    symbols or public morals; no alcohol, gambling or unlicensed
    finance. [S108][S109]

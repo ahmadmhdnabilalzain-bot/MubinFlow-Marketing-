@@ -1,11 +1,18 @@
-# Template: social-report
+# Social report (`social-report`)
+
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `social-media-manager`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `publishing-log`, `engagement-log`, `measurement-plan`
 
 Artifact id `social-report`. Produced by you weekly; no sign-off step,
 but the Account Manager reads it before the client does. Metric names
 and formulas come from the shared measurement pack; restate none.
 Build it with the [weekly report playbook](../playbooks/weekly-report.md).
 
-## Header
+## Report header
 
 - Client, week (Monday to Sunday, Gulf Standard Time), version.
 - One-line verdict: on track, ahead or behind, against the month goal.
@@ -38,7 +45,19 @@ Build it with the [weekly report playbook](../playbooks/weekly-report.md).
 - Experiments running: hypothesis, start date, decision date.
 - Boost candidates and the hand-off status to the PPC Specialist.
 
-## Section 5: risks and asks
+## Open items
 
-- Risks to cadence, assets or approvals.
-- Decisions needed from the client, with dates.
+| Item | Owner | Due |
+|---|---|---|
+| Risk to cadence, assets or approvals | <owner> | <date> |
+| Decision needed from the client, with the date | <owner> | <date> |
+
+Rows to write: risks, decisions still open and dependencies; one row
+each, with a named owner and a date.
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| Account Manager | Read it; prepare any client version | <date> |
+| Marketing Analyst | Use the numbers in the monthly report | <date> |

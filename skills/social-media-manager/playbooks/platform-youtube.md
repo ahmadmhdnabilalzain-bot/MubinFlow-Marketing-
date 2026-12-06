@@ -35,7 +35,7 @@ explainers) or wants search-driven discovery; or wants Shorts.
    discovery (Shorts). Done when written in the strategy.
 2. Write the title with the viewer's search phrase in Arabic or
    English as the audience searches it; a thumbnail with one idea and
-   readable text at phone size. Done when both are approved.
+   readable text at phone size. Done when both are signed off.
 3. Set the disclosures in YouTube Studio: paid promotion label for any
    sponsorship [S44]; "AI use" for realistic AI-made or altered
    content. [S43]

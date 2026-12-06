@@ -1,7 +1,14 @@
-# Example: social-report, Daleel Home Care
+# Social report (`social-report`)
 
-Fictional client. Week of Monday 12 to Sunday 18 April 2027 (the
-season's first heat), Gulf Standard Time. Version 1.
+- Client: Daleel Home Care (fictional)
+- Version: v1, 2027-04-19
+- Author: `social-media-manager`
+- Status: in review
+- Built from: `publishing-log` and `engagement-log` for 12 to 18 April
+  2027, `measurement-plan` v2
+
+Week of Monday 12 to Sunday 18 April 2027 (the season's first heat),
+Gulf Standard Time.
 
 ## Verdict
 
@@ -59,9 +66,17 @@ reach 41% above the four-week median.
   for reach); hand-off to the PPC Specialist after the end card is
   added.
 
-## Risks and asks
+## Open items
 
-- Urdu captions arrive late; ask Mariam to approve Urdu copy by
-  Tuesday each week.
-- Decision for Khalid: confirm whether booking capacity allows an April
-  boost of AED 3,000.
+| Item | Owner | Due |
+|---|---|---|
+| Urdu copy approved by Tuesday each week | Mariam | 2027-04-20 |
+| Decision: capacity for an April boost of AED 3,000 | Khalid | 2027-04-21 |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| Account Manager | Read it; prepare any client version | 2027-04-19 |
+| Marketing Analyst | Use the numbers in the monthly report | 2027-04-30 |
+| PPC Specialist | Boost brief for the AC drip reel | 2027-04-23 |

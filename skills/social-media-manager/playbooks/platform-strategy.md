@@ -59,7 +59,7 @@ the client's production capacity.
   costs about three hours across brief, copy, design and publish
   [judgment]; ten posts a week is 30 hours.
 - Regulated clients (clinic, tax): fewer platforms, slower cadence,
-  every post reviewed by the expert; LinkedIn and Instagram first.
+  every post approved by the client's expert; LinkedIn and Instagram first.
 - Seasonal clients (Daleel): plan capacity so marketing can slow down.
 
 ## Quality gate

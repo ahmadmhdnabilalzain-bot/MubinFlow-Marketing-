@@ -1,8 +1,11 @@
-# Playbook: sign-off workflow before anything is published
+# Playbook: sign-off, client approval and release before publishing
 
 ## Trigger
 
-Any post, video, reply template, or paid boost. Run it per item.
+Any post, video, reply rule or boost brief. Run it per item. The words
+mean one thing each: sign-off is an agent's quality gate; client
+approval is the client's named approver saying yes; release is a
+person making something public, or a standing release covering it.
 
 ## Inputs
 
@@ -11,45 +14,74 @@ from the Creative Director, `content-calendar`, `community-rules`.
 
 ## Chain
 
-1. Copy and design complete: Copywriter and Graphic Designer deliver
-   (`copy-deliverable`, `design-deliverable`), each signed off by the
+1. Copy and design: the Copywriter and the Graphic Designer deliver
+   `copy-deliverable` and `design-deliverable`, each signed off by the
    Creative Director.
 2. You assemble the post; the `content-calendar` row shows asset
    status "final".
-3. Expert review where the content needs it: doctor for medical
-   content, the client's finance lead for tax or price claims, legal
-   for contests. Done when a named person and date are recorded.
-4. Client approval at the cadence agreed: weekly batch for routine
-   posts, per post for sensitive ones.
-5. Account Manager signs the monthly calendar and the community rules.
-6. Creative Director signs each video brief.
-7. Permits and disclosures verified: creator permit reference, paid
-   partnership label planned, contest permit if a giveaway runs.
+3. Client approval where the content needs it: the client's named
+   approver for claims (for Sahaab, Dr Reem for medical content; for
+   Tharwa, the managing partner for tax statements), and the client's
+   approver for prices, offers and contests. Record who, when and where
+   the proof is.
+4. The Account Manager signs off the monthly `content-calendar` and
+   `community-rules`; the Creative Director signs off each `video-brief`.
+5. Release: a person releases the signed-off calendar, which is then a
+   standing release for the posts in it (level 1 and up). A post outside
+   it needs its own release by a person.
+6. Permits and disclosures verified before release: creator permit
+   reference, paid-partnership label planned, promotion permit where a
+   giveaway or offer runs.
+
+## Standing releases
+
+A standing release names its limits, its owner and its end date.
+
+- Calendar release: the posts, platforms and slots in that month's
+  calendar; owner the Account Manager; ends with the month. A change of
+  claim, price, language, image or slot is outside it.
+- Reply release (level 2): the reply classes in `community-rules`
+  (for example praise, dated FAQ answers, booking links); owner the
+  Account Manager; ends at the next quarterly rules review.
+- Safe stop: you pause your own schedule or replies when a stop rule
+  trips, log it and tell the Account Manager at once; starting again is
+  a release by a person.
 
 ## Rules
 
-- Approvals are recorded as a link or a quoted message with date.
-  A verbal "fine" is not a record; ask for text.
-- Approval covers the version shown. A change in claim, price,
+- Approvals are recorded as a link or a quoted message with date. A
+  verbal "fine" is not a record; ask for text.
+- Client approval covers the version shown. A change in claim, price,
   language or image voids it; a typo fix does not.
-- Silence is not approval. After 48 working hours with no answer,
-  chase once; then move the post to the reserve.
-- Reply templates go through the same chain once, as rules; individual
+- Silence is not approval. After 48 working hours with no answer, chase
+  once; then move the post to the reserve.
+- Reply templates go through the chain once, as rules; individual
   replies do not.
 
 ## Escalation
 
-- Expert refuses a claim: the claim is out; do not rephrase to get
-  around it.
+- The client's approver refuses a claim: the claim is out; do not
+  rephrase to get around it.
 - Client insists on a claim you believe breaches a rule: send to the
   Account Manager with the rule cited; do not publish.
 
 ## Quality gate
 
-Every published post has an approvals field in `publishing-log` that
-points to records.
+Every published post has, in its `publishing-log` row, the sign-off, the
+client approval where needed, and the release (person or standing
+release) pointing to records.
+
+## Output
+
+An approvals line in each `publishing-log` row; no separate artifact.
 
 ## Failure modes
 
-- Approval by a person without authority (an intern, not the doctor).
-- Last-minute edits after approval.
+- Client approval from someone without authority (an assistant, not the
+  doctor).
+- Edits after sign-off.
+- Publishing from a calendar whose standing release has ended.
+
+## Effort
+
+Ten minutes per post; one hour a month for the standing releases.

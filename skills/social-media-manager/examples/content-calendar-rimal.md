@@ -1,8 +1,19 @@
-# Example: content-calendar, Rimal Roastery, February 2027
+# Content calendar (`content-calendar`)
 
-Fictional client. Version 1, issued 2027-01-11 for sign-off by the
-Account Manager. Ramadan is expected to begin on 8 February 2027;
-the date depends on moon sighting. [S126][S127]
+- Client: Rimal Roastery (fictional)
+- Version: v1, 2027-01-11
+- Author: `social-media-manager`
+- Status: released
+- Built from: `content-pillars` v2, `marketing-strategy` v1,
+  `social-report` week of 2027-01-04
+- Sign-off: `account-manager`, 2027-01-14
+- Client approval: Layla, founder, 2027-01-15, email "Rimal Feb
+  calendar"
+- Release: account lead, 2027-01-18, level 1; standing release
+  rim_cal_202702 (the posts and slots below; ends 2027-02-28)
+
+February 2027. Ramadan begins about Monday 8 February 2027
+(estimate); moon sighting decides. [S126][S127]
 
 ## Header
 
@@ -12,8 +23,8 @@ the date depends on moon sighting. [S126][S127]
   stories; TikTok 3 videos a week; WhatsApp Channel 1 post a week.
 - Pillar mix target: brewing craft (reach) 45%, the roastery (trust)
   30%, subscription and gifting (action) 25%.
-- Calendar moments: 1 to 7 Feb pre-Ramadan stock-up (action); 8 Feb
-  Ramadan begins (tone shift, evening slots); Valentine's Day 14 Feb
+- Calendar moments: 1 to 7 Feb pre-Ramadan stock-up (action); about 8 Feb
+  Ramadan begins (estimate; tone shift, evening slots); Valentine's Day 14 Feb
   (skip: off pillar, no gifting angle for the audience); Ramadan gifting
   pre-Eid planning from 22 Feb; Eid al-Fitr expected 9 or 10 March
   (next month). [S126]
@@ -29,49 +40,56 @@ the date depends on moon sighting. [S126][S127]
 
 ## Posts (excerpt: weeks 1 and 2)
 
-- RIM-2027-02-001, Mon 1 Feb 12:30, Instagram carousel, pillar
+- rim_202702_001, Mon 1 Feb 12:30, Instagram carousel, pillar
   roastery, job trust, series "Roast day". Hook: "Roasted Sunday,
   at your door Thursday." Message: five days from roast to door. CTA:
-  shop link in bio, UTM `ig_roastday_feb`. Language: English caption,
+  shop link in bio: source `meta`, medium `bio`, campaign
+  `rim_uae_eng_meta_roast-day_202702`. Language: English caption,
   Arabic second paragraph. Asset: final. Owner: Omar approves dates.
   Risk: freshness claim must match fulfilment data.
-- RIM-2027-02-002, Tue 2 Feb 19:30, Instagram reel and TikTok, pillar
+- rim_202702_002, Tue 2 Feb 19:30, Instagram reel and TikTok, pillar
   craft, job reach, series "60-second brew". Hook: "Your V60 is bitter
   because of one thing." Message: grind one step coarser. CTA: save.
   Asset: shoot 2 Feb. Owner: social-media-manager.
-- RIM-2027-02-003, Wed 3 Feb 12:30, Instagram story set, pillar
+- rim_202702_003, Wed 3 Feb 12:30, Instagram story set, pillar
   subscription, job action. Hook: "Stock up before the month changes."
   Message: skip-a-month and pause options. CTA: link sticker to
-  subscription page, UTM `ig_story_sub`.
-- RIM-2027-02-004, Thu 4 Feb 19:30, TikTok, pillar craft, job reach.
+  subscription page: source `meta`, medium `organic-social`, campaign
+  `rim_uae_sal_meta_subscription_202702`, content `story-sub`.
+- rim_202702_004, Thu 4 Feb 19:30, TikTok, pillar craft, job reach.
   Hook: "I tasted the same coffee at 7 grinds." CTA: none; comment bait
   avoided.
-- RIM-2027-02-005, Sat 6 Feb 12:30, Instagram feed, pillar roastery,
+- rim_202702_005, Sat 6 Feb 12:30, Instagram feed, pillar roastery,
   job trust: "Meet Omar who packs your box." Consent from Omar noted.
-- RIM-2027-02-006, Mon 8 Feb 21:30, Instagram reel, pillar craft,
+- rim_202702_006, Mon 8 Feb 21:30, Instagram reel, pillar craft,
   job reach, series "Slow evenings": the iftar-hour brew. Hook:
   "After iftar, the best 4 minutes of your night." Language: Arabic
   voice, English captions. Risk: no daytime eating or drinking on
   screen; shoot indoors after sunset.
-- RIM-2027-02-007, Wed 10 Feb 20:30, Instagram carousel, pillar
+- rim_202702_007, Wed 10 Feb 20:30, Instagram carousel, pillar
   subscription, job action: "A box for the Ramadan table", a gift plan
   with prices from the shop sheet. Disclosure: none. Owner: Layla
   checks prices.
 - (Weeks 3 and 4 follow the same pattern; gifting posts 22 to 28 Feb.)
 
-## Gaps and risks
-
-- RIM-2027-02-006 has no final asset until the 2 Feb shoot is cut;
-  fallback is RIM-RES-001.
-- Valentine's slot left for a story-only "brew for two" reuse.
-
 ## Reserve posts
 
-- RIM-RES-001: evergreen "How to store beans" carousel, approved.
-- RIM-RES-002: evergreen "Whole bean or ground?" reel, approved.
+- rim_res_001: evergreen "How to store beans" carousel, approved.
+- rim_res_002: evergreen "Whole bean or ground?" reel, approved.
 
-## Decisions needed
 
-- Layla to confirm Ramadan delivery hours by 25 Jan.
-- Giveaway proposed for Eid: not in this calendar until the permit
-  route is confirmed with counsel.
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| rim_202702_006: no final asset until the 2 Feb cut | Omar | 2027-02-05 |
+| Valentine's slot: story-only reuse of the brew reel | lead | 2027-02-10 |
+| Confirm Ramadan delivery hours | Layla | 2027-01-25 |
+| Giveaway for Eid: permit route with counsel | account lead | 2027-02-15 |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| Copywriter | Captions for rows 001 to 007 | 2027-01-20 |
+| Graphic Designer | Carousels and story frames, 14 assets | 2027-01-28 |

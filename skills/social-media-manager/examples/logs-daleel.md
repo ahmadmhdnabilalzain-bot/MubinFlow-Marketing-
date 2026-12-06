@@ -1,38 +1,67 @@
-# Example: publishing-log and engagement-log, Daleel Home Care
+# Publishing log (`publishing-log`)
 
-Fictional client. Extracts.
+- Client: Daleel Home Care (fictional)
+- Version: v1, 2027-04-18
+- Author: `social-media-manager`
+- Status: draft
+- Built from: `content-calendar` v1 (April 2027), `copy-deliverable`,
+  `design-deliverable`
 
-## publishing-log
+Extract, April 2027. Each entry names the sign-off, the client approval
+and the release (the calendar's standing release unless stated).
 
-Entry PUB-DAL-2027-04-031
+Entry pub_dal_202704_031
 
-- Calendar id: DAL-2027-04-014. Platform: Instagram `@daleelhome`.
+- Calendar id: dal_202704_014. Platform: Instagram `@daleelhome`.
 - Planned 14 April 19:00; published 19:02. Method: native scheduler.
 - Format: reel, 27 seconds, vertical, captions in Arabic and English.
 - Caption: as approved, Arabic first paragraph then English; tags:
   #AbuDhabi #ACcare #daleelhome.
-- Link: `daleelhome.example/ac-drip?utm_source=instagram&utm_medium=
-  organic&utm_campaign=ac_drip_apr`; link-in-bio slot 2.
-- Assets: DAL-REEL-061 master; cover frame 2; alt text yes.
+- Link: `daleelhome.example/ac-drip` with `utm_source=meta`,
+  `utm_medium=organic-social`,
+  `utm_campaign=dal_auh_eng_meta_ac-drip_202704` and
+  `utm_content=reel-ac-drip`; link-in-bio slot 2 uses medium `bio`.
+- Assets: `dal_c0061_vid_9x16_ar_v1.mp4` master; cover frame 2; alt text yes.
 - Disclosures: none; no AI content.
-- Approvals: copy approved by Mariam 12 April 10:41 (message saved);
-  design approved by Creative Director 12 April 15:20.
+- Sign-off and approval: client approval of the copy by Mariam 12
+  April 10:41 (message saved); design signed off by the Creative
+  Director 12 April 15:20. Release: standing release dal_cal_202704.
 - Live URL recorded; 30-minute check: pass (link opens, captions
   readable, comments on).
 - Deviations: none.
 - First 24 hours: reach 14,900, saves 71, comments 18, link taps 33.
 
-Entry PUB-DAL-2027-04-034
+Entry pub_dal_202704_034
 
-- Calendar id: DAL-2027-04-016. Platform: Instagram. Planned 16 April
+- Calendar id: dal_202704_016. Platform: Instagram. Planned 16 April
   12:30; published at 13:10 after the scheduler timed out; manual
   post; first attempt logged as failed (timeout), retried once.
 - Deviation: caption's Urdu line missing: edit applied at 13:25;
-  approved by Mariam by phone, confirmed in text at 13:40.
+  client approval by Mariam by phone, confirmed in text at 13:40.
 
-## engagement-log
+## Open items
 
-Entry ENG-DAL-2027-04-088
+| Item | Owner | Due |
+|---|---|---|
+| Edit after publication: approval of the Urdu line recorded | me | 2027-04-17 |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| Marketing Analyst | Read the log for attribution | 2027-04-30 |
+
+# Engagement log (`engagement-log`)
+
+- Client: Daleel Home Care (fictional)
+- Version: v1, 2027-04-18
+- Author: `social-media-manager`
+- Status: draft
+- Built from: `community-rules` v2
+
+Extract, April 2027.
+
+Entry eng_dal_202704_088
 
 - Received 14 April 19:20, Instagram, reel comment. Type: complaint.
 - Author handle only: `@khaled_m`. Language Arabic; sentiment negative.
@@ -43,7 +72,7 @@ Entry ENG-DAL-2027-04-088
 - Resolution: visit booked for 15 April 09:00; closed 15 April 11:30.
 - Learning: add "technician late" to the complaint patterns.
 
-Entry ENG-DAL-2027-04-091
+Entry eng_dal_202704_091
 
 - Received 15 April 08:05, Instagram DM. Type: emergency. Handled by
   Mariam within 4 minutes by phone after an alert.
@@ -51,3 +80,15 @@ Entry ENG-DAL-2027-04-091
 
 Weekly summary: 94 items; machine alone 41; me 44; Mariam 9;
 inside window 91%; median first response 14 minutes; 90th percentile 52.
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Add "technician late" to the complaint patterns | me | 2027-04-19 |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| Account Manager | Review the week's three escalations | 2027-04-19 |

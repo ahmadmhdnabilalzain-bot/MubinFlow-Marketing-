@@ -30,12 +30,15 @@ approved offers and events, `copy-deliverable` and
 6. Choose times from the account's own data
    ([best time](../frameworks/best-time-to-post.md)). Done when each
    slot has a day and time with the reason in the header.
-7. Mark dependencies: copy due, visual due, expert review, client
-   approval, permit; each with a date five working days before
+7. Mark dependencies: copy due, visual due, client approval of
+   claims, permit; each with a date five working days before
    publication. [judgment]
-8. Add two reserve posts and a crisis-pause note. Done when approved.
+8. Add two reserve posts and a safe-stop note. Done when the client
+   has approved the reserve posts.
 9. Run the [calendar review checklist](../checklists/calendar-review.md)
-   and send to the Account Manager. Done when sign-off is logged.
+   and send to the Account Manager. Done when sign-off is logged and a
+   person has released the calendar (a standing release for its
+   posts, with an end date at month end).
 10. After sign-off, brief the Copywriter, Graphic Designer and
     video work from the calendar rows.
 
@@ -43,7 +46,7 @@ approved offers and events, `copy-deliverable` and
 
 - Sensitive dates: nothing promotional on a day of national mourning
   or a regional tragedy; check news on publication morning and keep
-  the pause rule in the header.
+  the safe-stop rule in the header.
 - A promotion in Ramadan: shift the time to after iftar and use
   evening slots; see the [UAE file](../uae.md).
 - Not enough assets: cut slots, never lower quality to fill them.

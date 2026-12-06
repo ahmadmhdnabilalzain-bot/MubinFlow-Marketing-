@@ -46,8 +46,11 @@ strategy cadence.
   not be read on a primary page today. [unverified]
 - Carousels hold up to 20 items; all crop to the first item's ratio.
   [S54]
-- Instagram will gradually cut caption hashtags to five, per press
-  reporting; confirm in the app. [S65] Plan for five or fewer.
+- Caption hashtags: the current limit is 30 per the
+  [platform specs pack](../../platform-specs/SKILL.md) (its Instagram
+  file, from the platform's page). Press reports Instagram will cut it
+  to five; that is reported, not on the platform's page. [S65] Plan
+  for five or fewer.
 - Trial reels show a reel to non-followers first and can be shared to
   followers by hand or automatically after 72 hours. [S66]
 - Collab posts invite up to three co-authors (2023 figure). [S68]

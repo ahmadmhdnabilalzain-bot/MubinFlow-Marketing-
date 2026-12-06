@@ -1,4 +1,14 @@
-# Template: community-rules
+# Community rules (`community-rules`)
+
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `social-media-manager`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `brand-guidelines`, `marketing-strategy`
+- Sign-off: `account-manager`, <date>
+- Client approval: <name and role>, <date>, <where the proof is>
+- Release: <who>, <date>, level <n> | standing release <name>
 
 Artifact id `community-rules`. Produced by you once per client and
 revised quarterly; signed off by the Account Manager. Build it with the
@@ -50,6 +60,24 @@ One row per inbound type, as a list of fields:
   advice, promise outcomes, answer a complaint with a template.
 - Stop switch: who can turn automation off, and how.
 
-## Review
+## Standing release
 
-- Date of next review and the metrics that trigger an early review.
+- Reply classes the machine may send alone (level 2 only), each with
+  its limits, the owner and the end date (the next quarterly review).
+- Review date, and the metrics that trigger an early review.
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Reply class not yet agreed; client decision date | <owner> | <date> |
+| Keyword list review | <owner> | <date> |
+
+Rows to write: risks, decisions still open and dependencies; one row
+each, with a named owner and a date.
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| Account Manager | Prepare the rules for release and the review date | <date> |

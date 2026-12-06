@@ -14,9 +14,12 @@ account [judgment].
    translate a hook word for word: Arabic hooks often open with the
    addressee or a short question and land differently when calqued
    from English.
-3. Video: the promise is visible and audible in the first 1 to 2
-   seconds. Put the subject, a movement or the on-screen words in
-   frame one. Do not open on a logo, a fade or "hi, I am".
+3. Video: the first frame and first second carry the subject; the
+   promise is visible and audible in the first 1 to 2 seconds. The hook
+   is judged on 3-second views, the hook rate in the [measurement
+   pack](../../measurement/SKILL.md). Put the subject, a movement or
+   the on-screen words in frame one. Do not open on a logo, a fade or
+   "hi, I am".
 4. Text and carousel: the first line carries the promise within about
    the first 125 characters, because feeds truncate captions behind a
    "more" cut [judgment]. Check the cut on the platform.

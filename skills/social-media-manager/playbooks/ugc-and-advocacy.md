@@ -3,7 +3,8 @@
 ## Trigger
 
 A client has happy customers or staff who could carry the message.
-Do not start before consent and approval routes exist.
+Do not start before consent, client approval and release routes
+exist.
 
 ## Inputs
 
@@ -22,7 +23,8 @@ Do not start before consent and approval routes exist.
    line does not make someone else's work yours. [S60]
 5. Check the content: no third-party faces without consent, no
    regulated claims; Sahaab patient content needs written patient
-   consent and doctor approval under the health standard. [S120]
+   consent and the medical director's approval under the health
+   standard. [S120]
 6. Log use and credit in the `publishing-log`.
 
 ## Employee advocacy steps

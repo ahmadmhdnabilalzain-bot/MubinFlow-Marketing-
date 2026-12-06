@@ -15,7 +15,8 @@ service hours, the [response matrix](../frameworks/response-matrix.md).
 
 1. Interview the client contact for the ten questions customers ask
    most and the five complaints that hurt most. Done when each has an
-   approved answer pattern, not a fixed text for complaints.
+   answer pattern the client has approved, not a fixed text for
+   complaints.
 2. Write the voice in four lines: tone, three words to use, three to
    avoid, Arabic register. Done when the Copywriter confirms.
 3. Fill the response matrix: types, handler level, window, pattern.
@@ -35,7 +36,10 @@ service hours, the [response matrix](../frameworks/response-matrix.md).
 6. Set machine boundaries: what may be automated within the
    [API limits](../frameworks/api-limits.md); the stop switch.
 7. Run the [rules review checklist](../checklists/community-rules-review.md)
-   and send for sign-off.
+   and send it to the Account Manager for sign-off. The client's
+   named approver approves the rules; a person releases them. At level
+   2 the released rules are a standing release for the reply classes
+   they list, with limits, owner and an end date at the next review.
 8. Run the shifts: check each channel at the set times; answer inside
    the window; log each handled item; escalate by the matrix.
 9. Weekly: review the log, add questions to the FAQ, retire rules that

@@ -10,8 +10,8 @@ fixed reply; complaints always get a written, specific answer.
 
 ## Handler levels
 
-- L0 machine alone: reply is sent without review.
-- L1 machine drafts, you approve before sending.
+- L0 machine alone: reply is sent without a check by a person.
+- L1 machine drafts, you check and send.
 - L2 you write the reply.
 - L3 client contact decides or answers (for example Dr Reem, Khalid).
 - L4 Account Manager, with the client's expert or counsel.
@@ -39,7 +39,8 @@ fixed reply; complaints always get a written, specific answer.
   today". Route to the named person the same day, ask for details
   privately, give no cause or reassurance in public, keep the batch
   details and date, and log it. A second report of the same product
-  within seven days is level 3 [judgment]; pause related promotion.
+  within seven days is level 3 [judgment]; safe-stop your related
+  posts and ask the PPC Specialist about paid promotion.
 - Rumour or false claim about the client: L3 decides; if the claim is
   false and checkable, one factual public reply with evidence, then
   stop.

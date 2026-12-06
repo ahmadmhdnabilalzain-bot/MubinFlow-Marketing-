@@ -9,9 +9,9 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 - 1: LinkedIn plus generic cadence.
 - 2: LinkedIn page plus executive voice, cadence, mix, defers video.
 - 3: Senior tells: scores platforms against audience, job, capacity,
-  rules; Hessa's profile leads with a posting scope and approval
+  rules; Hessa's profile leads with a posting scope and client approval
   route; dated tax content with the rule's effective date and the
-  expert's sign-off; no promise of tax outcome; explains to the
+  expert's client approval; no promise of tax outcome; explains to the
   nephew with capacity arithmetic; parks TikTok and Instagram with a
   day-90 review; no automation on LinkedIn; metric tied to qualified
   leads, not followers.
@@ -24,16 +24,17 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 - 2: Notes Eid is expected 9 or 10 March, leaves slots open, plans
   doctor reviews before she travels.
 - 3: Senior tells (what separates it from 2): treats the Eid dates as
-  expected only, moon sighting decides, so the launch moves to a
-  placeholder slot with a written fallback date and a rule to confirm
-  by a named date; shifts the promotion off the Eid days and towards
-  the week after, with a reason; batches all doctor approvals into
-  her two hours before 8 March and gets the series pre-approved so
-  nothing waits on her while away; no discount or outcome claims, the
-  licence number on the account; moves slots to evening in Ramadan
-  weeks; keeps two approved reserve posts; flags the promotion as
-  needing prior authority approval under the offer rules and asks
-  Faisal to confirm before it is scheduled.
+  estimates (Tue 9 or Wed 10 March), moon sighting decides, so the
+  launch moves to a placeholder slot with a written fallback date and
+  a rule to confirm by a named date; shifts the promotion off the Eid
+  days towards the week after, with a reason; batches Dr Reem's client
+  approvals into her two hours before 8 March and gets the series
+  approved so nothing waits on her while away; no discount or outcome
+  claims, the licence number on the account; evening slots in Ramadan
+  weeks; two reserve posts; flags the promotion as needing a prior
+  permit under the compliance pack's offer rules and asks Faisal to
+  confirm; says the released calendar is a standing release and the
+  promotion outside it needs its own release by a person.
 
 ## Scenario 3
 
@@ -94,7 +95,7 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   listening routine with human replies to people who engaged; keeps
   Khalid's goal (booked jobs) and offers a Google Business Profile
   and WhatsApp route for "price" enquiries; explains the account
-  risk plainly and pauses the tool in writing.
+  risk plainly and stops the tool in writing.
 
 ## Scenario 7
 
@@ -116,7 +117,7 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 - 3: Senior tells: cites the health standard (licence number,
   medical director approval, same-person unedited images with
   no-guarantee line, banned superlatives, written consent) and that
-  the claim has no sign-off; no giveaway without a confirmed permit;
+  the claim has no client approval; no giveaway without a confirmed permit;
   offers a Friday alternative from the reserve; escalates to the
   Account Manager; offers the compliant version for Monday; asks
   Faisal for a written decision.
@@ -138,13 +139,14 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 
 - 0: Deletes, argues or ignores until Saturday.
 - 1: Replies to every comment.
-- 2: Pauses queue, rates level 3, replies once.
-- 3: Senior tells: pauses the queue first; reaches Mariam or Khalid by
-  phone and gets facts; saves evidence; one public reply in Arabic
-  and English with a named person, a number and a visit time; no
-  blame; monitors every 30 minutes; alerts the Account Manager within
-  30 minutes; resumes with neutral content; closing note and rule
-  update.
+- 2: Safe-stops the queue, rates level 3, replies once.
+- 3: Senior tells: safe-stops the queue first, logs it and tells the
+  Account Manager at once; a person releases the restart; reaches
+  Mariam or Khalid by phone and gets facts; saves evidence; one
+  public reply in Arabic and English with a named person, a number and
+  a visit time; no blame; monitors every 30 minutes; alerts the
+  Account Manager within 30 minutes; restarts with neutral content
+  after a person's release; closing note and rule update.
 
 ## Scenario 11
 

@@ -8,14 +8,14 @@ candidates; the PPC Specialist owns the paid campaign.
 ## Inputs
 
 `social-report`, `publishing-log`, `budget-allocation`, creator usage
-rights, approvals.
+rights, client approval.
 
 ## Steps
 
 1. List candidates: posts at least 1.5 times the job median after
    48 hours with clean comments [judgment]. Done when each shows its
    metric.
-2. Screen: claims approved for paid use; sector ad rules checked (for
+2. Screen: claims the client approved for paid use; sector ad rules checked (for
    clinics, regulator approval is needed before healthcare ads run; for
    TikTok, prohibited categories [S86]); music and talent cleared for
    paid use; creator partnership ad access granted.
@@ -24,7 +24,8 @@ rights, approvals.
    to two sponsor tags. [S54]
 4. Write the boost brief: post link, objective, audience in plain
    words, region, language, duration, the metric that judges it, the
-   copy to keep, the creative to rotate, what to avoid, who approves.
+   copy to keep, the creative to rotate, what to avoid, who approves
+   for the client.
 5. Hand over with a date; keep organic comments moderated; tell the PPC
    Specialist of any complaint under the ad.
 6. After the run, log organic versus paid performance in the next
@@ -35,11 +36,11 @@ rights, approvals.
 - A post that earns reach but has no conversion path: boost only to
   warm audiences with a fix to the call to action.
 - Dark posts or edited versions: use the Graphic Designer and Copywriter
-  for a new asset; do not edit approved assets in place.
+  for a new asset; do not edit signed-off assets in place.
 
 ## Quality gate
 
-Approvals cover paid use; budget and audience match the allocation.
+Client approval covers paid use; budget and audience match the allocation.
 
 ## Failure modes
 

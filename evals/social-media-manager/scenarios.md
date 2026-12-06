@@ -32,7 +32,7 @@ every field, dependencies and risks.
 
 ## Scenario 3: video brief (core job)
 
-Daleel Home Care, Abu Dhabi. Calendar slot DAL-2027-05-009: a 25
+Daleel Home Care, Abu Dhabi. Calendar slot dal_202705_009: a 25
 second reel for Instagram and TikTok on "three AC mistakes in May
 heat". A technician, Imran, will appear. Audience: villa owners.
 Mariam says: "Add 'we are the best AC company in Abu Dhabi' and a

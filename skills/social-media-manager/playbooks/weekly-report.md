@@ -2,8 +2,9 @@
 
 ## Trigger
 
-Every Monday for the week before. Output: `social-report`, no sign-off,
-read by the Account Manager before the client.
+Every Monday for the week before. Output: `social-report`, no sign-off
+step; it goes to the Account Manager, who prepares it for release to
+the client.
 
 ## Inputs
 

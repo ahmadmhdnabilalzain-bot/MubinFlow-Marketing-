@@ -32,7 +32,7 @@ regularly, or that sits in a prohibited paid category (see below).
    the platform strategy says so.
 2. Brief with the [video brief playbook](video-brief.md): hook in the
    first second, one idea, finishable length; shorter is safer until
-   completion rate is known [judgment]. Done when the brief is signed.
+   completion rate is known [judgment]. Done when the brief is signed off.
 3. Write a search-led caption: what the video is, in the words the
    viewer would type, in the language of the voice. [S79]
 4. Use sounds from the Commercial Music Library for a business
@@ -53,7 +53,7 @@ professional services such as legal and accounting, weight loss and
 sensitive religious content. [S86] A clinic or an advisory firm does
 not run branded content or paid creators on TikTok until the policy
 page is re-read for that category; organic educational posts follow
-the community guidelines and client sign-off.
+the community guidelines and client approval.
 
 ## Automation
 

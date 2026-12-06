@@ -21,3 +21,5 @@ Run before sending `community-rules` for sign-off.
 - [ ] A stop switch and its owner are named.
 - [ ] Platform automation limits checked on the date of review.
 - [ ] Review date set.
+- [ ] Standing release limits, owner and end date written for each
+      reply class the machine may send alone.

@@ -19,11 +19,19 @@ access.
 
 ## Output format
 
-Not a catalogued artifact. Deliver: the finished file in each ratio
-needed, the editable source (project or template link), the cover
-frame, alt text, a caption file, and a production note of five lines
-(tools, templates, AI use, music source, who approved). The production
-note goes in the `publishing-log` entry. The asset then follows the
+A finished graphic is a `design-deliverable` and finished copy a
+`copy-deliverable` only when the Graphic Designer or the Copywriter
+makes them. What you make yourself is recorded in the `publishing-log`
+row for the post, with the asset id and file name. Name files by the
+[measurement pack](../../measurement/SKILL.md) convention (its naming
+conventions file): client, creative id, format, ratio, language and
+version, for example `rim_c0142_vid_9x16_ar_v2.mp4`.
+
+Deliver: the finished file in each ratio needed, the editable source
+(project or template link), the cover frame, alt text, a caption file
+and a production note of five lines (tools, templates, AI use, music
+source, who signed off and who approved for the client). The note
+goes in the `publishing-log` row. The asset then follows the
 [sign-off workflow](signoff-workflow.md) like any other.
 
 ## Choosing the route
