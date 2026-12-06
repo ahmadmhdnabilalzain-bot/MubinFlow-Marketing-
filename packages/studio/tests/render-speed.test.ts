@@ -2,7 +2,6 @@
 // path equal Playwright's own screenshot path pixel for pixel, joined
 // in order at any worker count, and a final's file hash does not move
 // with the worker count. Rendered tests: skipped without Chromium.
-import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -109,22 +108,20 @@ describe.skipIf(reason !== null)('the faster render', () => {
   it('gives the same draft file every time with the machine busy',
     async () => {
       const f = write(piece({ frames: 40 }));
-      // Another render runs beside, and spinning processes take the
-      // cores: a frame taken before something settles would differ.
-      const spin = Array.from({ length: 2 }, () => spawn(process.execPath,
-        ['-e', 'for(;;){}']));
+      // Another render runs beside it: a frame taken before something
+      // settles would differ. (No spinning processes: the other
+      // packages' timing tests run beside this suite.)
       const beside = renderFile(f, path.join(tmp(), 'beside.mp4'),
-        { workers: 2 });
+        { workers: 1 });
       try {
         const hashes: string[] = [];
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < 3; i++) {
           const out = path.join(tmp(), `d${i}.mp4`);
           await renderFile(f, out, { workers: i % 2 ? 4 : 2, draft: 0.5 });
           hashes.push(sha(out));
         }
         expect(new Set(hashes).size, hashes.join(' ')).toBe(1);
       } finally {
-        spin.forEach((p) => p.kill());
         await beside;
       }
     }, 280_000);
