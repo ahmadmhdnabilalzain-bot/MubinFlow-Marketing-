@@ -151,9 +151,12 @@ lifecycle (9), optimisation, reporting and operations (13). Files: only
 `marketing-art-<id>.ts` of its artifacts, its `marketing-stage-<s>.ts`,
 its tests and fixtures.
 
-**C. Tool inputs.** `marketing-tools.ts` and tests: the seven tools of
-decision 5, each input a schema that refers to the envelope and the
-registry.
+**C. Tool inputs and standing releases.** `marketing-tools.ts` and
+tests: the seven tools of decision 5, each input a schema that refers
+to the envelope and the registry. `marketing-standing-release.ts`: the
+record of a standing release (its kind from the release policy, the
+client, the owner role, its limits, start and end dates, the person
+who released it), since no artifact carries it.
 
 **D. Order and release data (lead writes, a sub-session checks).**
 `org/lifecycle.json`: for each artifact, what must exist first and in
