@@ -183,8 +183,9 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   - S2b, `claude/s3-s2b`: framing, sets, light rigs, a panel for
     screens, contact shadow, a heap
     (`docs/briefs/s3-s2b-three-d-look.md`).
-  - Q2, `claude/s3-q2`: the route rule corrected to 4ae
-    (`docs/briefs/s3-q2-route-rule.md`).
+  - Q2 is MERGED: the route rule corrected to 4ae in the quality
+    bar, the `motion-design` and `media-generation` packs and their
+    tests (`docs/briefs/s3-q2-route-rule.md`).
   After P1 and F7a: the six other families, one worker each; a
   faster render with a measuring pass for text; core and sound
   wired into the composition. The soft plate behind text is
