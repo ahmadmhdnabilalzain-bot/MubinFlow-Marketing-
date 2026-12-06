@@ -44,6 +44,8 @@ export type MarketingPaymentEvent = z.infer<typeof MarketingPaymentEvent>;
 
 const UUID_SHAPE = new RegExp("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-"
   + "[0-9a-f]{4}-[0-9a-f]{12}", "gi");
+const EASTERN = /[\u0660-\u0669\u06f0-\u06f9]/g;
+const GAP = /^[ \-./_,]{0,3}$/;
 
 function luhn(digits: string): boolean {
   let sum = 0;
@@ -60,17 +62,51 @@ function luhn(digits: string): boolean {
   return sum % 10 === 0;
 }
 
-/** Whether free text holds a card number: a run of 13 to 19 digits,
- * spaces or dashes allowed between them, that passes the Luhn check.
- * An id in UUID shape is not text and is left out. Ids and keys are
- * checked by their shape instead and are not scanned. */
-export function marketingLooksLikeCardNumber(text: string): boolean {
-  for (const m of text.replace(UUID_SHAPE, " ")
-    .match(/\d(?:[ -]?\d)*/g) ?? []) {
-    const digits = m.replace(/\D/g, "");
-    if (digits.length >= 13 && digits.length <= 19 && luhn(digits)) {
-      return true;
+const card = (d: string) => d.length >= 13 && d.length <= 19 && luhn(d);
+
+/** Western digits, one form of each letter: so a card number cannot
+ * hide in full-width, Arabic-Indic or Persian digits. */
+function plain(text: string): string {
+  return text.normalize("NFKC").replace(EASTERN,
+    (c) => String((c.charCodeAt(0) - 0x660) % 16));
+}
+
+/** A window of 13 to 19 digits inside one long group that passes. */
+function windowed(group: string): boolean {
+  for (let n = 13; n <= 19; n++) {
+    for (let i = 0; i + n <= group.length; i++) {
+      if (card(group.slice(i, i + n))) return true;
     }
+  }
+  return false;
+}
+
+/** Whether free text holds a card number. The text is normalised (NFKC,
+ * Arabic-Indic and Persian digits made Western), split into groups of
+ * digits, and two groups are neighbours when only spaces, `-`, `.`,
+ * `/`, `_` or `,` (at most three characters) lie between them. It is
+ * refused when any run of neighbouring groups, taken whole, has 13 to
+ * 19 digits and passes the Luhn check, or when a group of more than 19
+ * digits holds a window of 13 to 19 that passes. An id in UUID shape is
+ * not text and is left out. A false refusal of a note is acceptable; a
+ * stored card number is not. Ids and keys are checked by shape. */
+export function marketingLooksLikeCardNumber(text: string): boolean {
+  const t = plain(text.replace(UUID_SHAPE, "|"));
+  const groups = [...t.matchAll(/\d+/g)].map((m) => ({
+    d: m[0], at: m.index ?? 0 }));
+  for (let i = 0; i < groups.length; i++) {
+    let digits = "";
+    for (let j = i; j < groups.length; j++) {
+      const g = groups[j]!;
+      const before = groups[j - 1];
+      if (before && !GAP.test(t.slice(before.at + before.d.length, g.at))) {
+        break;
+      }
+      digits += g.d;
+      if (digits.length > 19) break;
+      if (card(digits)) return true;
+    }
+    if (groups[i]!.d.length > 19 && windowed(groups[i]!.d)) return true;
   }
   return false;
 }

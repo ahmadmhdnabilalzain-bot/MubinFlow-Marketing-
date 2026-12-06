@@ -6,7 +6,8 @@ import {
   marketingRecordCost, type MarketingCostInput,
 } from "./meter-cost";
 import {
-  marketingMayStep, marketingSettlePiece, type MarketingAttemptInput,
+  marketingMayStep, marketingSettlePiece, marketingStartStep,
+  type MarketingAttemptInput,
 } from "./meter-ledger";
 import {
   marketingAdviseFunding, marketingPositionOf, type MarketingBalance,
@@ -32,6 +33,9 @@ export function marketingMeter(
     recordCost: guard((i: unknown) => marketingRecordCost(ports, i)),
     /** Says whether a step may be attempted; stores no job. */
     mayAttempt: guard((i: unknown) => marketingMayStep(ports, settings, i)),
+    /** Checks a step and creates its job in one write. */
+    startAttempt: guard((i: unknown) =>
+      marketingStartStep(ports, settings, i)),
     /** Settles a piece whose last job is accepted, or that is dropped. */
     settle: guard((i: unknown) => marketingSettlePiece(ports, i)),
     /** The month's budget charged, spent, reserved, owed and left. */

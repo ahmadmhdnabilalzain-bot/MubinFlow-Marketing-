@@ -9,7 +9,7 @@ import {
   marketingKeyedId, marketingNow, marketingTellOperator,
 } from "./common";
 import { MarketingCostIn } from "./input";
-import { marketingResettle } from "./meter-ledger";
+import { marketingStoreLateCost } from "./meter-ledger";
 import type {
   MarketingMeterAnswer, MarketingMeterPorts,
 } from "./meter-types";
@@ -70,20 +70,31 @@ export async function marketingRecordCost(
   if (!entry.ok) return entry;
   const old = await p.store.get(i.client, "cost-entry", id);
   if (old.ok) return replay(old.record, entry.value);
-  const made = await p.store.create(i.client, "cost-entry", entry.value);
-  if (!made.ok) {
-    if (made.code !== "exists") {
-      return marketingRefuse("store-failed", made.message);
-    }
+  const made = found.settled && found.piece
+    ? await marketingStoreLateCost(p, i.client, found.piece, entry.value)
+    : await plainCreate(p, i.client, entry.value);
+  if (!made.ok) return made;
+  if (!made.stored) {
     const again = await p.store.get(i.client, "cost-entry", id);
     return again.ok ? replay(again.record, entry.value)
-      : marketingRefuse("store-failed", made.message);
+      : marketingRefuse("store-failed", "the entry could not be kept");
   }
   const a = await marketingAuditNow(p, i.client, MARKETING_METER_ACTOR,
     "move", [id]);
   if (a) return a;
-  if (found.settled && found.piece) await late(p, i.client, found.piece, id);
+  if (found.settled && found.piece) {
+    await marketingTellOperator(p, i.client, ["cost-after-settlement",
+      found.piece, id]);
+  }
   return marketingOk({ entry: entry.value, already: false });
+}
+
+async function plainCreate(p: MarketingMeterPorts, client: string,
+  entry: object): Promise<MarketingMeterAnswer<{ stored: boolean }>> {
+  const made = await p.store.create(client, "cost-entry", entry);
+  if (made.ok) return marketingOk({ stored: true });
+  return made.code === "exists" ? marketingOk({ stored: false })
+    : marketingRefuse("store-failed", made.message);
 }
 
 function replay(old: MarketingCostEntry, now: MarketingCostEntry):
@@ -92,14 +103,6 @@ function replay(old: MarketingCostEntry, now: MarketingCostEntry):
     && old.piece === now.piece;
   return same ? marketingOk({ entry: old, already: true })
     : marketingRefuse("conflict", "that source was recorded otherwise");
-}
-
-/** A cost for a piece already settled: settle again, tell the operator. */
-async function late(p: MarketingMeterPorts, client: string,
-  piece: string, entry: string) {
-  await marketingResettle(p, client, piece);
-  await marketingTellOperator(p, client, ["cost-after-settlement",
-    piece, entry]);
 }
 
 async function build(
