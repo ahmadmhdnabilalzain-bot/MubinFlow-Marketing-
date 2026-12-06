@@ -1,18 +1,26 @@
-# Example: email-campaign build sheet, renewal, Daleel Home Care
+# Email or WhatsApp campaign build sheet (`email-campaign`)
 
-Artifact `email-campaign`, version 1. Fictional client. Owner Khalid;
-Mariam handles customers. Email plus WhatsApp reminder.
+- Client: Daleel Home Care (fictional)
+- Version: v1, 2027-02-09
+- Author: `crm-email-specialist`
+- Status: signed off
+- Built from: `marketing-strategy` v2, `copy-deliverable` v2,
+  `design-deliverable` v1, `measurement-plan` v2
+- Sign-off: `performance-lead`, 2027-02-10
+- Release: Khalid (owner), 2027-02-11, standing release `renewal flow`
+  ending 2027-08-11
 
-## 1. Header
+Example. Owner Khalid; Mariam handles customers. Email plus WhatsApp.
+
+## 1. Campaign
 
 - Campaign D-12: annual maintenance contract renewal, 30-day notice.
   It is an automated flow step with a sheet per message. Send time:
   10:00 Gulf time on weekdays.
 - Objective: renew 60 per cent of expiring contracts (AED 1,450 average
   a year); read monthly.
-
-Margin note: annual contracts earn 55 per cent gross margin against 42
-per cent on one-off jobs, so each renewal outweighs a discount-led job.
+- Margin note: contracts carry 55 per cent gross margin against 42 per
+  cent on one-off jobs, so a renewal outweighs a discount-led job.
 
 ## 2. Audience
 
@@ -45,7 +53,9 @@ checked; the greeting uses the saved language.
 
 Tokens tested with empty value (falls back to "your contract");
 dates in `dd mmm yyyy`; both languages in dark mode; link opens the
-renewal page with UTM `utm_source=email&utm_medium=flow&utm_campaign=d12`.
+renewal page with UTM values per the measurement pack: source `klaviyo`
+or the email platform in use, medium `email`, campaign
+`dal_flow_renewal`, content `e1-cta`.
 One-click unsubscribe header set for the offers stream; the renewal
 notice sits in the service stream.
 
@@ -65,6 +75,14 @@ Renewal rate within 30 days of notice, split by channel touched; revenue
 renewed; unsubscribe rate. Compare to the 31 per cent repeat-booking
 baseline for one-off customers.
 
-## 7. Sign-off
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Price lock date confirmed | Khalid | 2027-02-10 |
+| Pre-send checklist attached | `crm-email-specialist` | 2027-02-10 |
 
-Pre-send checklist attached; price lock date confirmed by Khalid.
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| Mariam | Review the first 10 sends and renewals above AED 3,000 | live |
+| `marketing-analyst` | Read renewal rate monthly | monthly |

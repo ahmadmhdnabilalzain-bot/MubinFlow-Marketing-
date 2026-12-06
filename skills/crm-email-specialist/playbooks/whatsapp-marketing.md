@@ -47,18 +47,28 @@ status, `budget-allocation` (message spend and pacing).
    seven days [S14]; low-rated templates are paused for 3 hours, then
    6, then disabled [S46]. Keep marketing frequency to no more than
    one or two a week per contact [judgment] and give a clear stop word.
-7. Use structure where it helps: reply buttons (up to 3, titles up to 20
-   characters) and lists (up to 10 rows) [S43][S44]. Done when buttons
-   fit the limits and each has a handled reply.
+7. Use structure where it helps. Inside a session (the 24-hour window)
+   an interactive message offers up to 3 reply buttons with titles up to
+   20 characters, or a list of up to 10 rows [S43][S44]. Template
+   buttons have their own limits (up to 10 buttons, label 25
+   characters): read them in the platform-specs pack
+   ([platform-specs](../../platform-specs/SKILL.md), WhatsApp file).
+   Done when every button fits its limit and has a handled reply.
 8. Hand over to a person. Automation is allowed in the window if a
    prompt escalation route to a human exists [S13]. Set the triggers:
    a question the bot cannot answer, the word "agent", a price
    negotiation, a complaint, a medical or tax question. Done when the
    hand-over is tested with a real message and a named person answers
    inside the stated minutes.
-9. Pass the [pre-send checklist](../checklists/pre-send.md) and release
-   under the gate: a person releases any broadcast above 500
-   recipients [judgment].
+9. Apply the compliance pack's reading of the telemarketing rules to
+   WhatsApp promotions: they cover messages on social apps, so screen
+   against the Do Not Call register and schedule promotional sends
+   between 09:00 and 18:00 Gulf time as the agency's working rule until
+   a person confirms otherwise [judgment]; see its electronic marketing
+   file ([compliance](../../compliance/SKILL.md)).
+10. Pass the [pre-send checklist](../checklists/pre-send.md). A person
+   releases any broadcast above 500 recipients unless a standing
+   release covers it [judgment].
 
 ## Decision points
 

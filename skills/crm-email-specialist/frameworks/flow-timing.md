@@ -23,8 +23,10 @@ client's timings.
 ## Rules
 
 - Delay in hours inside the first day, days after.
-- Quiet hours: no sends 21:00 to 08:00 Gulf time on any channel; SMS
-  marketing 21:00 to 07:00 is barred [S20].
+- Quiet hours: no email sends 21:00 to 08:00 Gulf time [judgment].
+  Promotional SMS and WhatsApp go only between 09:00 and 18:00 as the
+  agency's working rule until a person confirms the window [judgment];
+  see [compliance](../../compliance/SKILL.md), electronic marketing file.
 - Conditional splits beat linear flows only when each branch has volume;
   with under 200 entrants a month use a linear flow.
 - Each message has one job and one call to action.

@@ -1,7 +1,8 @@
 # Checklist: pre-send
 
-Run before releasing any email, WhatsApp or SMS send. Every item passes
-or fails on evidence; attach the evidence to the build sheet.
+Run before any email, WhatsApp or SMS send is prepared for release.
+Every item passes or fails on evidence; attach the
+evidence to the build sheet.
 
 ## Audience and consent
 
@@ -12,9 +13,12 @@ or fails on evidence; attach the evidence to the build sheet.
       excluded; counts of each are on the sheet.
 - [ ] Contacts in a conflicting flow or with an open complaint are
       excluded.
-- [ ] For SMS: consent record, sending hours (not 21:00 to 07:00) and
-      approved AD- sender ID checked. The Do Not Call register applies
-      to voice calls only; check it before any telemarketing call.
+- [ ] For SMS and WhatsApp promotions: consent record, send time inside
+      09:00 to 18:00 Gulf time (working rule), and the list screened
+      against the Do Not Call register, as the compliance pack's
+      electronic marketing file reads it
+      ([compliance](../../compliance/SKILL.md)).
+- [ ] For SMS: approved AD- sender ID checked.
 
 ## Content
 
@@ -42,6 +46,7 @@ or fails on evidence; attach the evidence to the build sheet.
 - [ ] Frequency cap respected; no contact receives more than the cap.
 - [ ] Release gate named: sends above the stated list size wait for a
       named person's explicit release.
-- [ ] Stop rules set: complaint, bounce and error thresholds pause
-      the send; the person who can pause is reachable during send.
+- [ ] Stop rules set: complaint, bounce and error thresholds stop the
+      send (safe stop: the specialist pauses, logs it and tells the
+      performance lead); restarting is a release.
 - [ ] Measurement ready: events live, read date set.

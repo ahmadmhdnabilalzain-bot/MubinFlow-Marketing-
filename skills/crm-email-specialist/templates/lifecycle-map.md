@@ -1,14 +1,23 @@
-# Template: lifecycle-map
+# Lifecycle map (`lifecycle-map`)
 
-Artifact id `lifecycle-map`. Produced by this role, signed off by the
-performance lead. One map per client, versioned, reviewed every quarter
-or after any change of offer, channel or CRM.
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `crm-email-specialist`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `marketing-strategy` v<n>, `measurement-plan` v<n>,
+  `access-checklist` v<n>
+- Sign-off: `performance-lead`, <date>
+- Release: <who>, <date>, level <n> | standing release <name>
 
-## 1. Header
+One map per client, versioned, reviewed every quarter or after any
+change of offer, channel or CRM. Fields in angle brackets are filled
+by the author; every other line says what a senior writes there.
 
-- Client, date, version, author, sign-off owner. Fill from the brief.
-- Business model: e-commerce, lead generation, B2B, or mixed. Pick
-  the model in [lifecycle models](../frameworks/lifecycle-models.md).
+## 1. Scope
+
+- Business model: e-commerce, lead generation, B2B, or mixed. Pick the
+  model in [lifecycle models](../frameworks/lifecycle-models.md).
 - Goal and the one number it serves (revenue, booked jobs, qualified
   leads). Copy it from `marketing-strategy`; never invent a target.
 
@@ -62,12 +71,18 @@ One block per flow. Fields:
 - Events needed from the site, store or call tracking.
 - Offline outcomes sent back to ad platforms and how.
 
-## 8. Risks and open decisions
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Each risk with its detection signal and fallback | <name> | <date> |
+| Each unknown the client must answer | <person> | <date> |
+| Weights review date, with the won and lost data used | <name> | <date> |
 
-- Each risk with its detection signal and fallback. List unknowns the
-  client must answer, with the person and the date.
+Checks attached: [flow go-live](../checklists/flow-go-live.md) result.
 
-## 9. Sign-off block
-
-- Checks attached: [flow go-live](../checklists/flow-go-live.md) result.
-- Performance lead decision and date.
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `copywriter` | Write each flow message by purpose | <date> |
+| `graphic-designer` | Design the templates the flows need | <date> |
+| `marketing-analyst` | Wire events and the KPI map | <date> |

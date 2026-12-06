@@ -1,18 +1,27 @@
-# Example: lifecycle-map with scoring for Tharwa Advisory
+# Lifecycle map (`lifecycle-map`)
 
-Artifact `lifecycle-map`, version 1, for Hessa (managing partner) and
-Arjun (business development). Fictional client. CRM: HubSpot.
+- Client: Tharwa Advisory (fictional)
+- Version: v1, 2027-01-12
+- Author: `crm-email-specialist`
+- Status: signed off
+- Built from: `marketing-strategy` v2, `measurement-plan` v2,
+  `access-checklist` v1
+- Sign-off: `performance-lead`, 2027-01-14
+- Release: Hessa (managing partner), 2027-01-16, level 1; standing
+  release for T2 and T3, ending 2027-04-16
 
-## 1. Header
+Example for Hessa and Arjun. CRM: HubSpot.
+
+## 1. Scope
 
 - Model: B2B services, 30 to 60 day cycle to proposal. Email supports
   Arjun's calls.
 - Goal: from 8 to 25 qualified leads a month (company with at least
   AED 3 million turnover that has booked a discovery call) at no more
   than AED 900 each.
-
-Economics: 22 per cent of qualified leads become clients at 52 per cent
-gross margin, so 25 qualified leads a month yield about 5 clients.
+- Economics: 22 per cent of qualified leads become clients, so 25
+  qualified leads a month yield about 5 clients a month; client value
+  is judged on contribution (measurement pack, unit economics file).
 
 ## 2. Starting list
 
@@ -71,9 +80,17 @@ Source fields as per taxonomy; qualified-lead event sent to the ad
 platform on discovery booked (deals are rare, so the event is the
 booking).
 
-## 8. Risks
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Tax content going stale: dated items, monthly check | Hessa | monthly |
+| Referral leads: route to Hessa, no email nurture | Arjun | 2027-01-20 |
+| Count clickers of the 1,900 | `crm-email-specialist` | 2027-02-01 |
+| Weights review on won and lost data | `crm-email-specialist` | 2027-04-12 |
 
-- Tax content going stale: each calendar item carries its date; review
-  monthly.
-- Referral leads receiving automation: referral source routes to Hessa,
-  no email nurture.
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `copywriter` | Write T1 and T3 messages with dated rule items | 2027-01-22 |
+| `marketing-analyst` | Send booked-call event to ad platforms | 2027-01-25 |
+| Arjun | Call within 5 minutes of a routed alert | live |

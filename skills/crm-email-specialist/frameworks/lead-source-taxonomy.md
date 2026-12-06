@@ -13,17 +13,22 @@ On the deal: source of the deal (the touch that created it), campaign.
 
 ## Allowed values
 
-- Source: google, meta, tiktok, linkedin, email, whatsapp, sms,
-  organic-search, direct, referral, partner, offline-event, phone.
-- Medium: cpc, paid-social, email, organic, referral, qr, offline.
-- Campaign: client slug plus quarter plus name, lower case, hyphens.
-Picklists only; any new value needs the analyst's approval.
+The values for links come from the UTM convention and the naming
+conventions in the [measurement](../../measurement/SKILL.md) pack
+(UTM convention file; naming conventions file). Use them unchanged:
+source is the sending platform (the email platform's name, `whatsapp`
+or `sms`), medium is `email`, `whatsapp` or `sms`, and the campaign
+value follows the naming pattern. The CRM picklists below mirror them
+and add the sources that never have a link: `phone`, `walk-in`,
+`referral`, `offline-event`.
+Picklists only; any new value is added in the measurement plan first.
 
 ## Rules
 
-1. Email and WhatsApp links always carry UTM values:
-   `utm_source=email|whatsapp`, `utm_medium=flow|campaign`,
-   `utm_campaign=<id>`, `utm_content=<message id>`.
+1. Email, WhatsApp and SMS links always carry UTM values built to the
+   measurement pack's convention: source is the sending platform,
+   medium is the channel, campaign follows the naming pattern, content
+   is the message position (for example `e2-cta`).
 2. Forms capture the UTM values in hidden fields and write to the
    first-touch fields only when empty.
 3. Phone and walk-in leads: ask "how did you hear" and pick from the

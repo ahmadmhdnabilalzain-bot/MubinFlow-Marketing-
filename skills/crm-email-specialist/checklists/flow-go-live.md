@@ -16,5 +16,7 @@ its trigger, filter or content.
       are either excluded or deliberately enrolled, in batches.
 - [ ] Monitoring: owner, dashboard, and an alert on send volume that
       doubles or falls to zero.
-- [ ] Rollback: how to pause the flow in one step, written down.
+- [ ] Safe stop: how the specialist pauses the flow in one step is
+      written down; it logs the stop and tells the performance lead and
+      account manager at once. Restarting is a release.
 - [ ] First live run: first ten real sends checked by a person.

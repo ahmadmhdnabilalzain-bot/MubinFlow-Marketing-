@@ -52,6 +52,15 @@ with them. No `[unverified]` tags remain. The Gmail FAQ, the TDRA policy text an
 messaging limits and pricing pages were re-read directly and match the
 pack. `sources.md` exceeds 300 lines by design.
 
+## Alignment pass
+
+The pack was aligned to the shared hand-off standard and the home
+packs: Acting alone in four columns, template headers and closing
+sections, UTM values and test figures from the measurement pack, the
+compliance pack's reading of the Do Not Call register and the working
+send window, dates from the calendar files, and contribution used for
+unit economics.
+
 ## What remains
 
 - No primary text of the personal-data law or of the telemarketing

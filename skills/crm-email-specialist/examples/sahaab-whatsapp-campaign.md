@@ -1,18 +1,28 @@
-# Example: email-campaign build sheet, WhatsApp, Sahaab Skin Clinic
+# Email or WhatsApp campaign build sheet (`email-campaign`)
 
-Artifact `email-campaign`, version 1. Fictional client. Contacts: Dr
-Reem (medical director, signs off claims) and Faisal (operations).
+- Client: Sahaab Skin Clinic (fictional)
+- Version: v1, 2027-03-23
+- Author: `crm-email-specialist`
+- Status: in review
+- Built from: `marketing-strategy` v2, `copy-deliverable` v3,
+  `design-deliverable` v1, `measurement-plan` v2
+- Sign-off: `performance-lead`, pending
+- Client approval: Dr Reem (medical director), 2027-03-22, written
+  approval in the project folder
+- Release: Faisal (operations manager), daily, level 1
 
-## 1. Header
+Example. Contacts: Dr Reem (signs off claims) and Faisal (operations).
+
+## 1. Campaign
 
 - Campaign S-03: "Laser hair removal, spring booking window" (WhatsApp
   with an email twin). Send: Tuesday 11:00 Gulf time.
 - Objective: 40 booked laser consultations in 14 days at no more than
   AED 260 each in agency effort and media; read date: day 15.
-
-Funnel check: 72 per cent of bookings attend and 48 per cent of those buy
-a treatment, so 40 bookings give about 29 visits and 14 treatments at
-60 per cent gross margin; the cost cap is read against that.
+- Funnel check: 72 per cent of bookings attend and 48 per cent of those
+  buy a treatment, so 40 bookings give about 29 visits and 14
+  treatments. The cost cap is read against contribution per patient,
+  using the measurement pack's unit economics file.
 
 ## 2. Inputs
 
@@ -78,7 +88,16 @@ Primary: confirmed bookings from the link and from replies (reception
 records the source). Guardrails: opt-out rate under 1.5 per cent,
 quality rating. Source field: whatsapp, campaign S-03.
 
-## 8. Sign-off
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Healthcare advertising approval reference on the sheet | Faisal | 2027-03-23 |
+| Pre-send evidence for each daily batch | `crm-email-specialist` | daily |
+| Performance lead sign-off | `performance-lead` | 2027-03-24 |
 
-Pre-send checklist attached; Dr Reem's written approval of copy;
-performance lead decision pending.
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| Faisal | Release each day's batch of 250 | daily |
+| Reception | Answer replies inside 10 minutes in clinic hours | live |
+| `marketing-analyst` | Read bookings and source on day 15 | 2027-04-08 |

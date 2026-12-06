@@ -162,14 +162,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: SMS consent records, hours, AD sender prefix
-## S21
-- title: Telemarketing and voice spam
-- publisher: TDRA
-- url: https://tdra.gov.ae/en/consumer-tool-hub/topics/telemarketing-voice-spam
-- published: 2026-07-13
-- retrieved: 2026-12-06
-- tier: P
-- supports: Do Not Call Register how to join
 ## S22
 - title: Consumer protection
 - publisher: UAE Government portal
@@ -282,14 +274,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: GCLID and enhanced conversion windows
-## S36
-- title: Sample size calculator
-- publisher: Evan Miller
-- url: https://www.evanmiller.org/ab-testing/sample-size.html
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: S
-- supports: A/B sample size inputs
 ## S37
 - title: RFC 7489: DMARC
 - publisher: IETF RFC Editor
