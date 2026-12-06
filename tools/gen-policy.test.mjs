@@ -214,13 +214,16 @@ const simple = { person: 'client', gesture: 'Do.' };
 const SCREENS = ['intake', 'setup', 'strategy', 'plan', 'batch',
   'campaign', 'change'];
 const PRODUCT = { settings: { replies: { options: ['client', 'agents'],
-  default: null, creates: 'cal', when: 'agents', note: 'None yet.' } },
+  default: null, creates: 'cal', when: 'agents', note: 'None yet.' },
+  arabicCheck: { options: ['on', 'off'], default: 'on', note: 'Shown.' } },
 screens: {
   ...Object.fromEntries(SCREENS.map((k) => [k, shot(
     k === 'plan' ? { standing: [], period: 'x', renews: true,
       note: 'Renews.', charges: 'content-creating-budget' }
       : k === 'batch' || k === 'campaign' ? { actions: ['post'] } : {})])),
-  terms: simple, link: simple, 'top-up': { ...simple, charges: 'top-up' },
+  terms: simple, link: simple,
+  library: { person: 'client', gesture: 'Look.', shows: ['preview'],
+    leaves: 'posted' }, 'top-up': { ...simple, charges: 'top-up' },
   queue: { person: 'named-on-class', gesture: 'Do.',
     persons: ['client'] },
   grant: { person: 'named-on-grant', gesture: 'Do.', grants: [] },

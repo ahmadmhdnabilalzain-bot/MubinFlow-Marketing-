@@ -21,8 +21,8 @@ function serviceRow(s) {
 function screensRow(p) {
   const s = p.screens ?? {};
   for (const k of ['intake', 'setup', 'terms', 'strategy', 'plan', 'batch',
-    'campaign', 'queue', 'grant', 'change', 'flagged', 'link', 'top-up',
-    'switch']) {
+    'campaign', 'queue', 'grant', 'change', 'library', 'flagged', 'link',
+    'top-up', 'switch']) {
     need(s[k] !== undefined, `screen ${k} is missing`);
   }
   return s;
@@ -50,7 +50,7 @@ export function generateProduct(services, product, artifactIds) {
     constant('MARKETING_SERVICES', rows),
     '/** The client\'s screens and what one gesture on each performs. */',
     constant('MARKETING_SCREENS', screensRow(product)),
-    '/** Settings the client chooses; replies has no default. */',
+    '/** Settings the client chooses; replies has no default, Arabic is on. */',
     constant('MARKETING_SETTINGS', product.settings ?? {}),
   ].join('\n');
   for (const l of text.split('\n')) {

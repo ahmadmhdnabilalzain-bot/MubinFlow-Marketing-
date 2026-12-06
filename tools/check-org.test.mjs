@@ -59,7 +59,8 @@ const shot = (o = {}) => ({ person: 'client', verb: 'release',
 const SIMPLE = { person: 'client', gesture: 'Do.' };
 const PRODUCT = {
   settings: { replies: { options: ['client', 'agents'], default: null,
-    creates: 'reply-rules', when: 'agents', note: 'None until chosen.' } },
+    creates: 'reply-rules', when: 'agents', note: 'None until chosen.' },
+  arabicCheck: { options: ['on', 'off'], default: 'on', note: 'Shown.' } },
   screens: {
     intake: shot(), setup: shot(), terms: SIMPLE, strategy: shot(),
     plan: shot({ charges: 'content-creating-budget', renews: true,
@@ -70,6 +71,7 @@ const PRODUCT = {
       persons: ['client', 'operator'] },
     grant: { person: 'named-on-grant', gesture: 'Do.', grants: [] },
     change: shot(),
+    library: { person: 'client', shows: ['preview'], leaves: 'posted' },
     flagged: { person: 'named-on-item', holds: ['never-automatic'] },
     link: SIMPLE, 'top-up': { ...SIMPLE, charges: 'top-up' },
     switch: { person: 'client', on: 1, off: 2, default: 'on',

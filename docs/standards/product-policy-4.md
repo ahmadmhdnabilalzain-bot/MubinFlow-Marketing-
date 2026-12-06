@@ -121,9 +121,14 @@ Person: client.
 ## Settings
 
 #### `replies`
-Options: client, agents. Default: none chosen. Until chosen at set-up, no reply
-is sent.
+Options: client, agents. Default: none chosen.
+Until chosen at set-up, no reply is sent.
 Creates reply-rules on the plan screen only when the setting is "agents".
+
+#### `arabicCheck`
+Options: on, off. Default: on.
+On: a piece with Arabic is shown to the client before it goes public, even at
+level 2. No one at the operator reads it.
 
 ## Screens
 
@@ -197,6 +202,13 @@ Performed by: the client.
 Gesture: approve.
 Approve a change to scope, price or dates.
 Documents: change-order.
+
+#### `library`
+Performed by: the client.
+Look through approved media not yet posted.
+Shows: preview, piece, destination, due.
+Filters: month, platform, kind.
+A piece leaves when: posted on every destination it was made for.
 
 #### `flagged`
 Performed by: the person the held item names.
@@ -275,15 +287,3 @@ Documents: landing-page-build, qa-report.
 The agency's own work: not available yet.
 Documents: proposal, resource-confirmation, ops-review, agency-scorecard,
 account-plan.
-
-## Conditional needs
-
-#### `campaign-is-search`
-Row: paid-media-plan needs keyword-map (signed-off).
-When: the campaign is a search campaign.
-Holds when in scope: paid-search.
-
-#### `campaign-uses-media`
-Row: campaign-build needs design-deliverable (signed-off).
-When: the campaign uses image or video assets.
-Holds when in scope: the released plan says so.

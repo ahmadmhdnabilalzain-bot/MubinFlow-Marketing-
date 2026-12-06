@@ -38,15 +38,21 @@ describe("generated services", () => {
 describe("generated screens", () => {
   const classes: string[] = MARKETING_ACTION_CLASSES.map((c) => c.id);
   const standing: string[] = MARKETING_STANDING_RELEASES.map((s) => s.id);
-  it("has the fourteen screens, each with its person", () => {
+  it("has the fifteen screens, each with its person", () => {
     expect(Object.keys(MARKETING_SCREENS).sort()).toEqual(
-      ["batch", "campaign", "change", "flagged", "grant", "intake", "link",
-        "plan", "queue", "setup", "strategy", "switch", "terms", "top-up"]);
+      ["batch", "campaign", "change", "flagged", "grant", "intake", "library",
+        "link", "plan", "queue", "setup", "strategy", "switch", "terms", "top-up"]);
     const named: Record<string, string> = { flagged: "named-on-item",
       queue: "named-on-class", grant: "named-on-grant" };
     for (const [id, s] of Object.entries(MARKETING_SCREENS)) {
       expect(s.person).toBe(named[id] ?? "client");
     }
+  });
+  it("arabicCheck is on by default and the library only shows", () => {
+    expect(MARKETING_SETTINGS.arabicCheck.default).toBe("on");
+    expect(MARKETING_SETTINGS.arabicCheck.options).toEqual(["on", "off"]);
+    expect(Object.keys(MARKETING_SCREENS.library)).not.toContain(
+      "documents");
   });
   it("replies has no default and creates a plan release", () => {
     const r = MARKETING_SETTINGS.replies;

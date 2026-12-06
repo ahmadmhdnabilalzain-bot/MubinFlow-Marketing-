@@ -2,6 +2,18 @@
 
 Part 5 of 6.
 
+## Conditional needs
+
+#### `campaign-is-search`
+Row: paid-media-plan needs keyword-map (signed-off).
+When: the campaign is a search campaign.
+Holds when in scope: paid-search.
+
+#### `campaign-uses-media`
+Row: campaign-build needs design-deliverable (signed-off).
+When: the campaign uses image or video assets.
+Holds when in scope: the released plan says so.
+
 #### `campaign-is-search`
 Row: campaign-build needs keyword-map (signed-off).
 When: the campaign is a search campaign.
@@ -271,15 +283,3 @@ Service: paid. Cadence: weekly.
 Client approval: none. Release: yes, by show.
 Screen: shown to the client.
 Needs: measurement-plan.
-
-#### `seo-audit`
-Service: search-optimisation. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief, access-checklist, measurement-plan.
-
-#### `seo-change-set`
-Service: search-optimisation. Cadence: monthly.
-Client approval: none. Release: yes, by person.
-Screen: queue, with the action it feeds.
-Needs: seo-audit, keyword-map.

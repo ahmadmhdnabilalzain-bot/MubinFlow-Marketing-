@@ -3,8 +3,11 @@
 import { OUTWARD } from './release.mjs';
 
 export const SCREEN_IDS = ['intake', 'setup', 'terms', 'strategy', 'plan',
-  'batch', 'campaign', 'queue', 'grant', 'change', 'flagged', 'link',
-  'top-up', 'switch'];
+  'batch', 'campaign', 'queue', 'grant', 'change', 'library', 'flagged',
+  'link', 'top-up', 'switch'];
+// A read-only screen shows things; it asks for and creates nothing.
+const ACTS = ['documents', 'actions', 'standing', 'grants', 'verb',
+  'charges', 'persons'];
 export const WHENS = ['always', 'in-scope', 'new-or-major',
   'first-or-changed', 'new-campaign'];
 export const VERBS = ['confirm', 'approve', 'release'];
@@ -110,10 +113,29 @@ function grantProblems(grant, ctx, planIds) {
   return out;
 }
 
+function libraryProblems(lib) {
+  const out = ACTS.filter((k) => lib[k] !== undefined)
+    .map((k) => `library: ${k} on a screen that only shows`);
+  if (list(lib.shows).length === 0) out.push('library: shows nothing');
+  if (!lib.leaves) out.push('library: says nothing of when a piece leaves');
+  return out;
+}
+
+function arabicProblems(a) {
+  if (!a) return ['settings: arabicCheck is missing'];
+  const out = [];
+  if (JSON.stringify(a.options) !== '["on","off"]') {
+    out.push('settings: arabicCheck options are not on and off');
+  }
+  if (a.default !== 'on') out.push('settings: arabicCheck default is not on');
+  if (!a.note) out.push('settings: arabicCheck says nothing');
+  return out;
+}
+
 function settingsProblems(settings, planIds) {
   const r = settings?.replies;
   if (!r) return ['settings: replies is missing'];
-  const out = [];
+  const out = arabicProblems(settings.arabicCheck);
   if (JSON.stringify(r.options) !== '["client","agents"]') {
     out.push('settings: replies options are not client and agents');
   }
@@ -196,6 +218,7 @@ function screenProblems(screens, ctx) {
   }
   if (screens.grant) out.push(...grantProblems(screens.grant, ctx, planIds));
   if (screens.switch) out.push(...switchProblems(screens.switch));
+  if (screens.library) out.push(...libraryProblems(screens.library));
   if (screens['top-up']?.charges !== 'top-up') {
     out.push('top-up: charges is not "top-up"');
   }

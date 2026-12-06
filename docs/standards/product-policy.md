@@ -205,7 +205,7 @@ Standing release: none. Person: operator.
 
 #### `send-project-plan-to-client`
 Send the project plan to the client
-Agent: project-manager. Kind: shown-to-client. In product: yes.
+Agent: project-manager. Kind: shown-to-client. In product: no.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none. Person: none.
 
