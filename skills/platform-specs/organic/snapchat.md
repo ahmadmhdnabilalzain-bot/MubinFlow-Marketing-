@@ -2,24 +2,32 @@
 
 Verified: 2026-12-06
 
-Snapchat's own organic sizing pages could not be read this session.
-Only the paid page below was read. The organic figures are therefore
-unverified until re-checked.
+Snapchat publishes few organic numbers. What is confirmed is below;
+the rest is marked and must be tested.
 
-## What is verified
-- Snap creative is full-screen vertical 9:16; paid placements
-  (Stories and Spotlight) take 720 x 1280 [S37].
-- Snap ads run 3 to 180 seconds [S37].
+## Web upload to My Story and Spotlight [S53]
+- Upload at profile.snapchat.com on a desktop browser.
+- Video Snaps must be 5 to 60 seconds with a minimum resolution of
+  540 x 960.
+- Snapchat content is 9:16; other ratios are cropped automatically,
+  so supply 9:16 to keep control of the crop.
+- Spotlight uploads from the web take #Topics and need the Creator
+  Terms accepted [S54].
+
+## Paid creative as a size cue [S37]
+- Full-screen vertical 9:16; paid placements list 720 x 1280.
+- Ad length 3 to 180 seconds.
 
 ## What to check before use [unverified]
-- Spotlight clip length and file size.
+- Spotlight maximum length and file size in the app.
 - Public profile photo, Bitmoji and banner sizes.
-- Story length, caption character limit.
-- Test by uploading a 1080 x 1920 MP4 under 100 MB and reading the
-  rejection message if any. Record the result and its date here.
+- Caption character limit.
+- Test by uploading a 1080 x 1920 H.264 MP4 and record any
+  rejection message and the date here.
 
 ## Working rules
-- Produce 1080 x 1920 H.264 MP4 masters; they scale down to the
-  720 x 1280 paid requirement [judgment].
+- Export 1080 x 1920 H.264 MP4 masters; they scale down to the
+  720 x 1280 paid requirement [S37][judgment].
 - Keep text clear of the top and bottom 150 px until the safe zone is
-  confirmed [judgment].
+  confirmed in the preview [judgment].
+- A clip under 5 seconds cannot be posted from the web [S53].

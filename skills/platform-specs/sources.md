@@ -458,3 +458,21 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Apple Mail dark mode and color-scheme behaviour
+
+## S53
+- title: How to Post a Snap to My Story from the Web
+- publisher: Snapchat Support
+- url: https://help.snapchat.com/hc/en-us/articles/7012310003348
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Snapchat web upload length and minimum resolution
+
+## S54
+- title: How do I submit a Snap to Spotlight from the web?
+- publisher: Snapchat Support
+- url: https://help.snapchat.com/hc/en-us/articles/7012293789972
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Spotlight web submission steps

@@ -1,7 +1,6 @@
 # Refresh procedure
 
-Specs change without notice; Meta alone has re-numbered ad sizes
-several times. Re-check on the schedule below, and at once when a
+Specs change without notice. Re-check on the schedule below, and at once when a
 placement rejects an asset or a preview crops differently.
 
 ## Intervals [judgment]
@@ -52,4 +51,4 @@ placement rejects an asset or a preview crops differently.
 ## Log
 - Record each refresh as a dated line below; keep the last five.
 - 2026-12-06: first full build; Snapchat organic, Facebook organic
-  feed, TikTok organic app limits and X Articles-type content not read.
+  feed, TikTok organic app limits and LinkedIn articles not read.
