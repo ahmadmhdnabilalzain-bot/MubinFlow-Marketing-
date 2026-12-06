@@ -4,7 +4,11 @@
 // the hash is that of the latest final of the piece, the analysis
 // stored for that file holds a viewer report, `none` is refused when a
 // final exists, and the platform expert read is by the right person.
-import type { MarketingArtifactSubmitInput } from "@payroll/contract";
+import {
+  MARKETING_ATTENTION_QUESTIONS, type MarketingArtifactSubmitInput,
+} from "@payroll/contract";
+import { marketingAttentionHolds } from "@payroll/engine/marketing";
+import { marketingPieceIdFor } from "./piece-id";
 import { marketingRefuse, type MarketingStoreOps } from "../ports";
 import { marketingFinalsOf } from "./toolhost-render-ledger";
 import { marketingHashOfFile } from "./toolhost-render-final";
@@ -90,4 +94,72 @@ export async function marketingReviewCheck(env: MarketingToolEnv,
   const bySide = !seen || piece === undefined ? null
     : await viewerOf(env, tx, piece, v?.report);
   return bySide ?? await platformOf(env, tx, i, body);
+}
+
+type Item = { type: string; id: string } | undefined;
+type Reads = Pick<MarketingStoreOps, "get" | "list">;
+type Said = { question: string; result: string; problemFound?: boolean;
+  answerData?: string; reasonData?: string };
+type Seen = { file: string; answers: readonly Said[] | undefined };
+
+/** The latest final of the piece an item names, and what the viewer
+ * said of it: null when the piece has no final, or the item is no
+ * piece; `unreadable` when the store would not say. */
+async function seenOf(r: Reads, client: string, item: Item):
+  Promise<Seen | null | "unreadable"> {
+  if (item === undefined) return null;
+  const id = item.type === "piece" ? item.id
+    : item.type === "calendar-slot"
+      ? await marketingPieceIdFor(r as MarketingStoreOps, client, item.id,
+        "content-calendar") : undefined;
+  if (id === undefined) return null;
+  const jobs = await r.list(client, "media-job", (j) => j.piece === id
+    && j.stepId.startsWith("render-final-") && j.state === "succeeded");
+  if (!jobs.ok) return "unreadable";
+  const nth = (s: string) => Number(s.split("-")[2]);
+  const top = jobs.records.map((x) => x.record)
+    .sort((a, b) => nth(b.stepId) - nth(a.stepId))[0];
+  if (top?.result === undefined) return null;
+  const an = await r.list(client, "analysis",
+    (a) => a.file === top.result);
+  const v = an.ok ? an.records[0]?.record.parts.viewerReport : undefined;
+  return { file: top.result, answers: v?.status === "present"
+    ? v.report.answers : undefined };
+}
+
+/** Whether the viewer's report on the latest final of the piece an
+ * item names holds it for a person: a problem found with one of the
+ * three attention questions, one called not applicable or not answered,
+ * or a final whose report is missing. A piece with no final rendered
+ * has nothing to hold. Read from the stored jobs and analysis alone:
+ * what a signer wrote of the viewer never lifts it, and a later final
+ * with a clear report replaces it. */
+export async function marketingAttentionHoldOf(r: Reads, client: string,
+  item: Item): Promise<boolean> {
+  const seen = await seenOf(r, client, item);
+  if (seen === null) return false;
+  return seen === "unreadable" || marketingAttentionHolds(seen.answers,
+    MARKETING_ATTENTION_QUESTIONS).length > 0;
+}
+
+/** What the person who decides is shown: what the viewer said of each
+ * attention question on the latest final, and the signer's stance and
+ * reason on each, from the latest review decision of the piece. */
+export async function marketingAttentionShown(r: Reads, client: string,
+  item: Item) {
+  const seen = await seenOf(r, client, item);
+  if (seen === null || seen === "unreadable") return null;
+  const mine = (q: string) => MARKETING_ATTENTION_QUESTIONS
+    .includes(q as never);
+  const docs = await r.list(client, "document", (d) =>
+    d.envelope.artifact === "review-decision" && d.key === item?.id);
+  const top = docs.ok ? docs.records.map((x) => x.record).sort((a, b) =>
+    b.envelope.version - a.envelope.version)[0] : undefined;
+  const rows = (top?.body as { attentionReview?: { onViewer?: unknown } })
+    ?.attentionReview?.onViewer;
+  return { file: seen.file,
+    viewerSaid: seen.answers === undefined ? "no report"
+      : seen.answers.filter((x) => mine(x.question)),
+    signer: top === undefined ? null : { reviewDecisionVersion:
+      top.envelope.version, onViewer: Array.isArray(rows) ? rows : [] } };
 }

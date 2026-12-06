@@ -137,6 +137,13 @@ describe("holds and the Arabic check", () => {
     expect(code(i)).toBe("no-release");
     expect(code({ ...i, releases: [release()] })).toBe("ok");
   });
+  it("a piece the viewer holds needs the client's release", () => {
+    const i = input(c, {}, { level: 2, attentionHold: true });
+    expect(code(i)).toBe("no-release");
+    expect(code({ ...i, releases: [operatorRelease()] })).toBe(
+      "release-wrong-person");
+    expect(code({ ...i, releases: [release()] })).toBe("ok");
+  });
   it("a piece with Arabic needs the client's release at level 2", () => {
     const i = input(c, {}, { level: 2, arabic: true });
     expect(code(i)).toBe("no-release");
