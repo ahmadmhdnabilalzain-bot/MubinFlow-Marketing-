@@ -41,9 +41,9 @@ current form, the lead log kept by the client.
 9. Consent and privacy line: purpose of data use; link to the privacy
    notice; see [compliance](../../compliance/SKILL.md). UAE data law
    generally prohibits processing without consent except in listed
-   cases; a law-firm review dated January 2025 said the executive
-   regulations were not yet published [S43]; confirm the current
-   position with counsel.
+   cases [S43]; the status of the executive regulations is in the
+   [compliance pack](../../compliance/SKILL.md) (data protection file),
+   with its date; confirm the current position with counsel.
 10. Quality gate: submit test leads in English and Arabic on iOS and
     Android; each reaches the owner within one minute.
 

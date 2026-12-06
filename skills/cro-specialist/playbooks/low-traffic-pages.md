@@ -27,7 +27,7 @@ chat notes.
 2. Choose the best available evidence instead:
    - qualitative: five to six user tests per audience group, recordings
      of 20 sessions, transcripts, a survey ([user research](user-research.md));
-   - heuristic review against the [audit lenses](cro-audit.md);
+   - heuristic check against the [audit lenses](cro-audit.md);
    - competitor and review mining.
 3. Make bigger changes, bundled, grounded in evidence: a rebuilt first
    screen, a shorter form with WhatsApp, price shown. Big changes
@@ -61,8 +61,8 @@ chat notes.
 ## Decision points
 
 - Change is cheap and well supported: just ship it.
-- Change is risky (price, claim): get qualitative approval from users
-  and the client's signer; ship to a share of traffic through a
+- Change is risky (price, claim): get feedback from target users
+  and the client's named signer; ship to a share of traffic through a
   second URL used by one campaign if possible.
 - Before and after shows a gain smaller than the normal week-to-week
   swing: report "no detectable change"; do not claim.

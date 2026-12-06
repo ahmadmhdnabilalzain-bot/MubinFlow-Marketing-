@@ -1,9 +1,18 @@
-# Template: landing-page-spec
+# Landing page requirements (`landing-page-spec`)
 
-Artifact id `landing-page-spec`. Producer: CRO Specialist. Sign-off:
-Performance Marketing Lead. Consumers: web-developer, copywriter,
-graphic-designer, ppc-specialist. Read the
-[spec playbook](../playbooks/landing-page-spec.md) first.
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `cro-specialist`
+- Status: draft | in review | changes requested | signed off |
+  superseded
+- Built from: `marketing-strategy` v<n>, `optimisation-plan` v<n>,
+  `measurement-plan` v<n>
+- Sign-off: `performance-lead`, <date>
+- Client approval: <name and role>, <date>, <where the proof is>
+
+Read the [spec playbook](../playbooks/landing-page-spec.md) first. The
+client approval line is for claims, prices and legal wording on the
+page; the page goes live only through a release by a person.
 
 ## 1. Purpose
 
@@ -51,15 +60,36 @@ One block per section, in order:
 
 ## 8. Technical requirements
 
-- Speed budget with targets for LCP, INP and CLS and page weight.
-- Tracking events and parameters, consent handling.
+- Speed and page weight: copy the budget from the web-developer
+  pack's performance budget file (landing page column), and the
+  targets for LCP, INP and CLS.
+- Events the page must fire, copied from `measurement-plan` v<n> by
+  the measurement pack's event names (for example `click_to_call`,
+  `click_whatsapp`, `generate_lead`, `booking_confirmed`). This spec
+  does not define events. Consent handling as in the plan.
 - Accessibility requirements, tap target size, contrast.
 - No pop-ups on first load; exceptions stated.
 
-## 9. Compliance and approvals
+## 9. Compliance and client approval
 
-- Claims needing a named signer; legal text; price and VAT display.
+- Claims needing the client's named signer; legal text; price and VAT
+  display. Law and consent: see the compliance pack.
 
 ## 10. Launch and test plan
 
 - QA steps, launch date, first test queued, rollback condition.
+- Launch is prepared for a person's release; name who makes it.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Risks and dependencies (assets, copy, signer availability) | | |
+| Decisions still open | | |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `web-developer` | builds `landing-page-build` to budget, events | |
+| `copywriter` | writes the copy for each section from the points | |
+| `graphic-designer` | produces the hero and proof visuals | |
+| `ppc-specialist` | points ad groups to the page once it is live | |

@@ -11,9 +11,10 @@ the shipped page, `optimisation-plan` for what is next.
 
 ## Steps
 
-1. Review the read-out ([checklist](../checklists/test-readout-review.md)):
+1. Check the read-out ([checklist](../checklists/test-readout-review.md)):
    SRM passed, stopping rule followed, primary metric result with
-   interval, guardrails fine. Done when the reviewer signs it.
+   interval, guardrails fine. Done when the performance-lead signs it
+   off.
 2. Decide: ship, do not ship, or iterate. Rules:
    - Win on primary, no guardrail breach: ship to 100%.
    - Loss: keep the control; record why the hypothesis failed.
@@ -49,7 +50,7 @@ the shipped page, `optimisation-plan` for what is next.
 
 - Do not generalise one test across pages or languages; log it as a
   lead for the next page.
-- Old learnings expire: tag each with a review date of six months,
+- Old learnings expire: tag each with a re-check date six months out,
   because pages, traffic mix and seasons change [judgment].
 - Failed tests are as valuable as winners when the learning is
   recorded.

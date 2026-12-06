@@ -39,33 +39,37 @@ and `performance-report`.
    - Cost 1 to 5: 1 = a day or less of work; 5 = weeks.
    - Priority = (impact x confidence) / cost.
    Each score carries a one-line reason. Scores without reasons are
-   rejected at review.
+   rejected at sign-off.
 4. Cap work in progress: no more than two live tests per page, and no
    overlapping tests on the same traffic [judgment].
 5. Sequence: big leaks first, then quick fixes in parallel with tests
    because they do not use test traffic. Done when the next 30 days
    are scheduled.
-6. Review monthly: re-score with new data; retire items that lost.
+6. Re-score monthly: with new data; retire items that lost.
 
 ## Valuing a change in AED
 
 Express impact in money so the performance-lead can compare it with
-media spend. Value of one extra conversion = share that becomes a sale
-x revenue per sale x gross margin. Worked cases (fixture figures):
+media spend. Value of one extra conversion = chance it becomes a sale x
+contribution of that sale. Contribution, not gross margin, is the
+measure; the method and the break-even are in the
+[measurement pack](../../measurement/SKILL.md) (unit economics file).
+Worked cases with the fixture figures:
 
-- Sahaab: 72% of booked consultations attend; first-visit value AED
-  650; gross margin 60%. One extra booked consultation is worth
-  0.72 x 650 x 0.60 = AED 281 of margin from the first visit alone,
-  before the 48% of attendees who buy a treatment. Ten extra a month
-  is about AED 2,810 a month of first-visit margin.
-- Daleel: 46% of leads become booked jobs; average job AED 290; margin
-  42%. One booked job earns 290 x 0.42 = AED 122 of margin against the
-  AED 45 cost cap; one extra lead is worth 0.46 x 122 = AED 56.
-- Rimal: average order AED 138 at 58% margin is AED 80 per order; a
-  14% refusal rate on COD orders removes the order and costs delivery.
-- Tharwa: 22% of qualified leads become clients at AED 30,000 a year,
-  margin 52%: one qualified lead is worth 0.22 x 30,000 x 0.52 =
-  AED 3,432 of annual margin, which is why quality beats volume.
+- Sahaab: a booked consultation is expected to be worth AED 871 of
+  twelve-month contribution (72% attend x 48% buy = 34.6%; AED 4,200
+  x 0.60 = AED 2,520; 0.3456 x 2,520), the measurement pack's figure.
+  Ten extra booked consultations a month are worth about AED 8,710.
+- Daleel: 46% of leads become booked jobs; a one-off job averages AED
+  290 at 42% gross margin. The fixture gives no contribution, so use
+  AED 122 (290 x 0.42) as a ceiling per booked job and say so; one
+  extra lead is then worth at most 0.46 x 122 = AED 56.
+- Rimal: contribution before advertising is AED 53.59 an order
+  (break-even return on ad spend 2.58); a refused cash-on-delivery
+  order costs AED 138.96, or AED 5.45 on every order placed.
+- Tharwa: 22% of qualified leads become clients at AED 30,000 a year
+  and 52% gross margin: 0.22 x 15,600 = AED 3,432 per qualified lead,
+  which is why quality beats volume.
 
 Use the result in the impact score: an item that adds AED 2,000 a month
 and costs a day outranks one that adds AED 300 and costs a week.

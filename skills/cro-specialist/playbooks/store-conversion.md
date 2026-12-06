@@ -45,9 +45,9 @@ reviews, discount history.
    orders; 14% of COD orders are refused at the door). Decide with
    the client whether to charge a COD fee, require a deposit, or
    confirm COD orders by WhatsApp before dispatch. Arithmetic: 28%
-   COD x 14% refused = about 3.9% of all orders lost at the door,
-   each with delivery cost and no revenue. Measure net revenue after
-   refusals and returns, not orders.
+   COD x 14% refused = about 3.9% of all orders lost at the door; the
+   fixture puts the cost at AED 5.45 on every order placed. Measure
+   net revenue after refusals and returns, not orders.
 6. Email and subscription capture: offer at a point that does not
    block purchase; the subscription option shown as a clear
    choice with the price per delivery.
@@ -65,7 +65,8 @@ reviews, discount history.
   with no stated sample [S79]; offer wallets as a good practice, not
   a forecast.
 - Discounts: raise conversion, lower margin; judge by revenue per
-  visitor and contribution margin; Rimal gross margin 58%.
+  visitor and contribution; Rimal earns AED 53.59 an order before
+  advertising.
 - The Baymard checkout study covers 272 usability test sessions across
   many sites [S7]; US and European samples; check against UAE
   behaviour with the store's own recordings.

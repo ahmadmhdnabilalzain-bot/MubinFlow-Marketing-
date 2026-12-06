@@ -19,7 +19,7 @@ metrics and test cadence.
 - Appointment booking (Sahaab Skin Clinic): the page's job is a booked
   slot. Barriers: trust in clinicians, price, claims limits, calendar
   friction. Healthcare claims and before-and-after imagery are
-  restricted and need the medical director's sign-off.
+  restricted and need the medical director's client approval.
 - E-commerce (Rimal Roastery): volume allows more testing. Macro:
   purchase and revenue per visitor. Levers: product page, basket,
   checkout, delivery and returns information, payment options,

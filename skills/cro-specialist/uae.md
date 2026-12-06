@@ -99,8 +99,11 @@ specific to conversion craft.
   or social media, under a 2023 federal law on modern technology-based
   trade [S44]; keep opt-in clear in forms.
 - Personal data: the PDPL prohibits processing without consent except
-  in listed cases, and a January 2025 review said executive regulations
-  were not yet published [S43]. Keep form consent clear and short.
+  in listed cases [S43]. Status, as the
+  [compliance pack](../compliance/SKILL.md) (data protection file)
+  states it: as at 2026-11-25 a law firm reports
+  the executive regulations still unpublished; re-check before
+  advising on deadlines. Keep form consent clear and short.
 
 ## Payments
 
@@ -121,9 +124,11 @@ specific to conversion craft.
 
 - Ramadan shifts browsing and buying to the evening and changes
   conversion by hour; Eid and December gifting peaks change offers and
-  traffic mix. Never compare a Ramadan week to an ordinary week
-  without saying so; exclude or segment these windows from tests,
-  see the [calendar in the UAE market pack](../uae-market/SKILL.md).
+  traffic mix. Dates come from the
+  [UAE market pack](../uae-market/SKILL.md) (moving calendar): for 2027
+  Ramadan begins about Mon 8 Feb, an estimate until announced. Never
+  compare a Ramadan week with an ordinary week without saying so;
+  exclude or segment these windows from tests.
 - Summer peaks for air-conditioning services (April to September for
   Daleel); conversion work may aim to slow demand when capacity is
   full.

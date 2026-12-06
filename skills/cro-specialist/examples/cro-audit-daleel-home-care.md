@@ -1,15 +1,22 @@
-# Example: cro-audit for Daleel Home Care (quote page)
+# Conversion audit (`cro-audit`)
 
-Fictional client and data, invented for illustration. Follows the
-[cro-audit template](../templates/cro-audit.md).
+- Client: Daleel Home Care (fictional)
+- Version: v1, 2026-12-06
+- Author: `cro-specialist`
+- Status: signed off
+- Built from: `marketing-strategy` v1, `performance-report` v3
+- Sign-off: `performance-lead`, 2026-12-07
 
-## 1. Header
+Follows the [cro-audit template](../templates/cro-audit.md). The audit
+stays inside the agency.
 
-- Client: Daleel Home Care, Abu Dhabi and Al Ain.
+## 1. Scope
+
+- Business: home maintenance, Abu Dhabi and Al Ain.
 - Page audited: `daleelhome.example/ac-repair` and its quote form.
 - Model: local services; macro conversion is a booked job (average
   AED 290). Target: AED 45 or less per booked job.
-- Data window: 8 weeks to the audit date. Auditor: CRO Specialist.
+- Data window: 8 weeks to the audit date.
 - Inputs: `marketing-strategy`, latest `performance-report`, GA4 (page
   views only), 20 session recordings, 14 days of dispatcher log.
 
@@ -26,7 +33,7 @@ Fictional client and data, invented for illustration. Follows the
   straight from the page; neither is counted.
 - Testing is not feasible: detecting a 30% relative gain on the 13.6%
   completion rate (to 17.7%) at 5% significance and 80% power needs
-  about 1,243 mobile starts per arm, 2,486 for two arms; the page gets
+  about 1,240 mobile starts per arm, 2,480 for two arms; the page gets
   about 138 a week, so 18 weeks.
 - Risk if unchanged: at 138 mobile starts a week and a 13.6% completion
   rate, lifting completion to 25% would add about 16 quote requests
@@ -135,8 +142,18 @@ F7. No price range or VAT statement.
 - Test: none now; revisit when traffic allows
   ([low-traffic playbook](../playbooks/low-traffic-pages.md)).
 
-## 9. Sign-off block
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Agree a call tracking number trial (spend) | `performance-lead` | week 1 |
+| Confirm the call-out price before copy is written | Khalid | week 1 |
+| Outcome column in the dispatcher sheet | Mariam | week 1 |
+| Pre-handoff checklist: pass, tracking gap noted | `cro-specialist` | done |
 
-- Pre-handoff checklist run: pass, with measurement gap noted.
-- Questions for the performance-lead: approve a call tracking number
-  trial; confirm the call-out price with Khalid before copy is written.
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `web-developer` | tracking events, F1, F3, F5, Arabic page | week 1-3 |
+| `copywriter` | headline F4, proof F6, price line F7 | week 2 |
+| `graphic-designer` | WhatsApp and call bar, first-screen image | week 2 |
+| `ppc-specialist` | call tracking for the ads; ad-to-page match | week 2 |
