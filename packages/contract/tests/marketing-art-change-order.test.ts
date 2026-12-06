@@ -26,6 +26,9 @@ describe("change-order", () => {
       ? "body.change.hours.unit" : p;
     expect(path(p, value)).toBe(want);
   });
+  it("rejects an effect line that is neither value nor not known", () => {
+    expect(path("body.effect.margin", "low")).toBe("body.effect.margin");
+  });
   it("rejects a sign-off by someone else, at its path", () => {
     expect(path("envelope.signOff.by", "operations-manager"))
       .toBe("envelope.signOff.by");

@@ -1,92 +1,14 @@
 [
   {
-    "path": "envelope.builtFrom.2",
-    "example": "client-update v5",
-    "fixture": null,
-    "why": "A v1 cannot be built from its own v5; the envelope refuses it."
-  },
-  {
-    "path": "body.headline.arabicSummary",
-    "example": "Arabic summary and Gloss in one paragraph, label included",
-    "fixture": "split into text and gloss, labels dropped",
-    "why": "Two fields joined in one line."
-  },
-  {
-    "path": "body.meeting.attendees.1",
-    "example": "the Account Manager",
-    "fixture": "name and role both Account Manager",
-    "why": "Roles without names; the person type needs both."
-  },
-  {
-    "path": "body.meeting.attendees.2",
-    "example": "the Performance Lead",
-    "fixture": "name and role both Performance Lead",
-    "why": "Roles without names; the person type needs both."
-  },
-  {
-    "path": "body.decisionsMade.1.file",
-    "example": "no file or version named",
-    "fixture": "notKnown",
-    "why": "The template asks for the file and version."
-  },
-  {
-    "path": "body.decisionsMade.1.decidedBy",
-    "example": "owner Faisal",
-    "fixture": "Faisal, operations manager",
-    "why": "Role taken from the first decision."
-  },
-  {
     "path": "body.progressAgainstThePlan.milestones.*",
-    "example": "notes after the status (live 2026-06-19, waiting for the",
+    "example": "a note after the status, e.g. live 2026-06-19",
     "fixture": null,
-    "why": "The template has no field for a note on a milestone."
+    "why": "Each milestone with status; no field for a note"
   },
   {
-    "path": "body.progressAgainstThePlan.dueNextWeek",
-    "example": "one bullet of three deliverables with dates",
-    "fixture": "three rows",
-    "why": "Several values joined in one line."
-  },
-  {
-    "path": "body.resultsThisWeek.numbers.0.value",
-    "example": "14 against 18 targeted",
-    "fixture": "value 14, target 18",
-    "why": "Two fields joined in one line."
-  },
-  {
-    "path": "body.resultsThisWeek.numbers.2.target",
-    "example": "no target for the rating",
-    "fixture": "notKnown",
-    "why": "The template asks for a target beside each number."
-  },
-  {
-    "path": "body.resultsThisWeek.numbers.*.window",
-    "example": "this week, said once",
-    "fixture": "this week on each row",
-    "why": "The template asks for a window on each number."
-  },
-  {
-    "path": "body.resultsThisWeek.dataLag",
-    "example": "the call-tracking gap in the first result",
-    "fixture": "that sentence",
-    "why": "The template asks to state that data lags; no separate line."
-  },
-  {
-    "path": "body.resultsThisWeek.numbers.2.meaning",
-    "example": "4.3 stars from 212 reviews; 6 new reviews this week",
-    "fixture": "212 reviews in all; 6 new reviews this week",
-    "why": "The value and its meaning joined in one line."
-  },
-  {
-    "path": "(closing note)",
-    "example": "A regulated-sector update: the medical director gets lead",
-    "fixture": null,
-    "why": "Commentary after the rule; the template has no field for it."
-  },
-  {
-    "path": "envelope.openItems.*.owner",
-    "example": "Dr Reem, Faisal, Account Manager, Social Media Mgr",
-    "fixture": "person objects with the same words",
-    "why": "Names and roles are owners of the person kind."
+    "path": "body.resultsThisWeek.2.value",
+    "example": "4.3 stars from 212 reviews, 6 new this week",
+    "fixture": "4.3 stars",
+    "why": "Value is one number; the review counts have no field"
   }
 ]

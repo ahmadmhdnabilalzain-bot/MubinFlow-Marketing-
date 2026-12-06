@@ -26,36 +26,66 @@ Purpose in one sentence; three traits with "this, not that" pairs; the
 positioning line.
 
 ## Logo system
-Versions (primary, stacked, compact, wordmark; Arabic, English,
-bilingual); clear-space unit; minimum sizes in px and mm; colour
-versions; five misuse examples; file list.
+Versions: primary, stacked, compact, wordmark; Arabic, English,
+bilingual.
+Scripts: how the Arabic logotype, the Latin wordmark and the bilingual
+lockup relate.
+Clear space: the unit, in words.
+Minimum sizes: one line per version, in px for digital and mm for print.
+Colour versions: positive, reversed, one-colour and any other.
+File list: the file formats delivered.
+Misuse examples: five, one line each.
 
 ## Distinctive assets
-The two or three core assets, the rule for each, and the test result.
+Assets: one bullet per core asset (two or three), each with its rule.
+Test result: the proxy-test result.
 
 ## Colour
-Core, neutral and accent colours with HEX, RGB, CMYK and Pantone; the
-proportion; a contrast table of computed ratios and the banned pairs.
+Colours: one bullet per colour, with its name, role (core, neutral or
+accent), HEX, RGB, CMYK, Pantone, and use (where it may be used).
+Proportion: the share of each role.
+Contrast: one bullet per pair, with the pair, the computed ratio and
+the rule that follows from it (for example, large text only).
+Banned pairs: pairs that must not be used, with the reason.
 
 ## Typography
-Arabic and Latin families with licences; sizes and line heights per
-use; weight pairs; the digits rule; no tracking on Arabic.
+Families: the Arabic and Latin families, with licences.
+Weight pairs: which weight serves headings and body in each script.
+Sizes: size per use in px.
+Line heights: per script.
+Digits rule: Western or Eastern numerals, and where.
+Tracking: the rule for Arabic.
 
 ## Layout
 Grid, margins, alignment per direction, RTL mirroring rules, safe zones
 per placement.
 
 ## Imagery
-Subjects, light, framing, authenticity, five references and five
-anti-references, consent-form rules.
+Subjects: what is shown.
+Authenticity: real or styled, and what is never staged.
+Light: the lighting.
+Colour grade: the grade, in words.
+Framing: the framing and crop safety.
+Imagery rule: the one rule every image obeys.
+References: five, each with a one-line reason.
+Anti-references: five, each with a one-line reason.
+Consent forms: what a signed form states.
 
 ## Motion and sound
-Principle, timings in ms or s, logo animation, sonic asset, subtitle
-rules.
+Principle: one sentence.
+Timings: durations in ms or s for text and transitions.
+Logo animation: the reveal and the end frame.
+Sonic asset: the sound and where it plays.
+Subtitle rules: languages and style.
 
 ## Voice and messaging
-Traits, tone dial, hierarchy, proof bank, words to use and avoid,
-Arabic samples with an English gloss.
+Traits: three, with a "this, not that" pair each.
+Tone dial: one line per context.
+Message pillars: each with its benefit.
+Proof bank: facts and quotes with sources.
+English sample: one sample line.
+Arabic sample: one sample line with an English gloss.
+Words to use and avoid: two lists.
 
 ## Templates and applications
 The locked templates for the five core assets in both languages, and
@@ -66,8 +96,12 @@ Font licences, stock policy, music source, consent-form rules, who
 holds the files.
 
 ## Governance
-Who signs off what, turnaround in working days, version rules, contact,
-change log.
+Sign-off: who signs off what.
+Turnaround: working days for review.
+Version rules: how versions are numbered.
+Contact: the agent or person to ask.
+Change log: where it is kept.
+Spot check: the sample size and the frequency.
 
 ## Open items
 | Item | Owner | Due |

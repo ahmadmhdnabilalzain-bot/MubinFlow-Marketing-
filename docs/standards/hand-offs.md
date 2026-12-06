@@ -1,6 +1,6 @@
 # Standard: hand-offs, sign-off and release
 
-Version 6, 2026-12-06. It adds to `docs/standards/knowledge-pack.md`
+Version 7, 2026-12-06. It adds to `docs/standards/knowledge-pack.md`
 and wins where the two differ. It exists because 25 packs were written
 apart and must now read as one agency. The agent files, the artifact
 schemas and the workflow of stage 2 are built from these rules.
@@ -117,8 +117,10 @@ before its own sections, and the examples carry it filled in:
 
 Lines that do not apply to an artifact are left out, not left blank:
 no `Sign-off` line when `signOff` is null, no `Client approval` or
-`Release` line for an artifact that stays inside the agency. More
-exactly:
+`Release` line for an artifact that stays inside the agency. A line
+for a step not yet taken (a sign-off still to come, a release not yet
+made) says "Not known:" and when it is expected; in the stored
+document that step is simply absent. More exactly:
 
 - `Version` is a whole number: v1, v2. A date is YYYY-MM-DD wherever
   a document gives one, in the header, in tables and in fields; where

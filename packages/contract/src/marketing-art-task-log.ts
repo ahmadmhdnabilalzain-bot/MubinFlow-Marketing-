@@ -1,49 +1,72 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
-import { marketingProse, marketingTable } from "./marketing-fields";
 import {
-  MarketingParty,
-  MarketingStamp,
-  MarketingTaskState,
-} from "./marketing-fields-b3";
+  MarketingGulfTime,
+  marketingProse,
+  marketingSection,
+  marketingTable,
+} from "./marketing-fields";
+import { MarketingParty, MarketingTaskState } from "./marketing-fields-b3";
 import { MarketingArtifactId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
 
-const Row = z.strictObject({
+const Move = z.strictObject({
+  n: z.number().int().min(1),
   taskId: text(1, 20),
   artifactId: z.union([MarketingArtifactId, z.literal("none")]),
   owner: MarketingParty,
   from: MarketingTaskState,
   to: MarketingTaskState,
-  timestamp: MarketingStamp,
-  reason: marketingProse(500).or(z.literal("")),
+});
+
+const When = z.strictObject({
+  n: z.number().int().min(1),
+  timestamp: MarketingGulfTime,
+  reason: marketingProse(500).nullable(), // null: a dash
 });
 
 const FLOW = ["queued", "in-progress", "in-review", "signed-off",
   "delivered"];
 
-function needsReason(r: z.infer<typeof Row>): string | null {
-  if (r.reason !== "") return null;
-  if (r.to === "blocked") return "a block gives its reason";
-  if (r.to === "cancelled") return "a cancellation gives its change id";
-  const a = FLOW.indexOf(r.from);
-  const b = FLOW.indexOf(r.to);
-  if (a >= 0 && b >= 0 && b < a) return "a backward move gives its reason";
-  return null;
+function needsReason(m: z.infer<typeof Move>): string | null {
+  if (m.to === "blocked") return "a block gives its reason";
+  if (m.to === "cancelled") return "a cancellation gives its change id";
+  const a = FLOW.indexOf(m.from);
+  const b = FLOW.indexOf(m.to);
+  return a >= 0 && b >= 0 && b < a ? "a backward move gives its reason"
+    : null;
 }
 
-/** The body of a task log: the header fact and the rows table. */
+const Rows = marketingSection({
+  moves: marketingTable(Move, { min: 1 }),
+  times: marketingTable(When, { min: 1 }),
+});
+
+/** The body of a task log: the header fact and the two row tables. */
 export const MarketingTaskLogBody = z.strictObject({
   rowsTo: IsoDate,
-  rows: marketingTable(Row, { min: 1 }),
+  rows: Rows,
 }).superRefine((b, ctx) => {
-  b.rows.forEach((r, i) => {
-    const why = needsReason(r);
-    if (why) ctx.addIssue({ code: "custom", message: why,
-      path: ["rows", i, "reason"] });
-    const prev = b.rows[i - 1];
-    if (prev && r.timestamp < prev.timestamp) {
-      ctx.addIssue({ code: "custom", path: ["rows", i, "timestamp"],
+  const { moves, times } = b.rows;
+  if (moves.length !== times.length) {
+    ctx.addIssue({ code: "custom", path: ["rows", "times"],
+      message: "both tables have one row for each n" });
+  }
+  moves.forEach((m, i) => {
+    const t = times[i];
+    if (!t) return;
+    const at = (k: string) => ["rows", "times", i, k];
+    if (t.n !== m.n) {
+      ctx.addIssue({ code: "custom", path: at("n"),
+        message: "n is the same in both tables" });
+    }
+    const why = needsReason(m);
+    if (why && t.reason === null) {
+      ctx.addIssue({ code: "custom", path: at("reason"), message: why });
+    }
+    const prev = times[i - 1];
+    if (prev && t.timestamp < prev.timestamp) {
+      ctx.addIssue({ code: "custom", path: at("timestamp"),
         message: "rows are appended in time order" });
     }
   });

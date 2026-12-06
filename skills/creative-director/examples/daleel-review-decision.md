@@ -19,36 +19,47 @@ his name on screen in the first second. It carries the idea; keep it.
 
 ## Issues
 
-1. **Brief fit.** The brief's proposition is "you know who is coming,
-   when, and what it costs". The ad's closing line is "أفضل خدمة تكييف
-   في أبوظبي" (The best air-conditioning service in Abu Dhabi), a
-   category claim any competitor can make, and the arrival window and
-   price never appear.
+1. Item 1
+   - Criterion: brief fit.
+   - Reason: the closing line is a category claim any competitor can
+     make: "أفضل خدمة تكييف في أبوظبي" (The best air-conditioning
+     service in Abu Dhabi), and the proposition is "you know who is
+     coming, when, and what it costs".
    - Evidence: no arrival window or price on screen in 14 seconds.
    - Change wanted: replace the closing line with the name, window and
      quoted-price promise, for example "يوسف عندك بين ٢ و٤، والسعر
      قبل الزيارة" (Yusuf is with you between 2 and 4, and the price
      before the visit).
-   - Check: I will restate the ad's one message from the final frame.
-2. **Hierarchy.** At thumbnail size the eye lands on the orange
-   "50% off" starburst, not the technician or the promise.
-   - Evidence: starburst is 38 per cent of the frame height and
+   - Check: restate the ad's one message from the final frame.
+2. Item 2
+   - Criterion: hierarchy.
+   - Reason: at thumbnail size the eye lands on the orange "50% off"
+     starburst, not the technician or the promise.
+   - Evidence: the starburst is 38 per cent of the frame height and the
      brightest element; the name is 24 px.
    - Change wanted: remove the starburst or reduce it below the name
-     size; name at 64 px or larger in the top third.
+     size; set the name at 64 px or larger in the top third.
    - Check: view at 200 px wide.
-3. **Legibility.** White Arabic subtitles over the pale wall fail.
+3. Item 3
+   - Criterion: legibility.
+   - Reason: white Arabic subtitles over the pale wall fail the
+     guideline ratio.
    - Evidence: measured contrast against the wall behind the words is
      2.1:1; the guidelines require 4.5:1 [S1].
    - Change wanted: add a 60 per cent dark scrim behind subtitles or
      move them to the dark lower band.
    - Check: re-measure the ratio on three frames.
-4. **Craft.** Arabic subtitle has letter-spacing applied, breaking the
-   joins on the word "التكييف" (air conditioning).
+4. Item 4
+   - Criterion: craft.
+   - Reason: letter-spacing on the Arabic subtitle breaks the joins in
+     the word "التكييف" (air conditioning) [S3].
    - Evidence: gaps between connected letters at 00:06.
-   - Change wanted: remove tracking from the Arabic layer [S3].
+   - Change wanted: remove tracking from the Arabic layer.
    - Check: zoom to 200 per cent on the frame.
-5. **Risk.** The music track is a trending sound.
+5. Item 5
+   - Criterion: risk.
+   - Reason: the music track is a trending sound with no licence for
+     paid use.
    - Evidence: the source log has no licence line for it.
    - Change wanted: use a track from the platform's commercial music
      library and log it [S19][S20].
@@ -60,17 +71,14 @@ Source log incomplete: music missing. Other elements logged.
 
 ## Cultural line
 
-Arabic read by the Arabic copy lead on 2027-04-14; no concerns. The
-"50% off" claim is an offer for the client to confirm; the account
-manager checks it with Khalid, owner, before it is prepared for
-release.
+Reviewer: the Arabic copy lead. Date: 2027-04-14. Outcome: no concerns.
 
 ## Open items
 
 | Item | Owner | Due |
 |---|---|---|
 | Fix issues 1 to 5, resubmit v3 | `graphic-designer` | 2027-04-16 |
-| Confirm the offer with Khalid | `account-manager` | 2027-04-15 |
+| Confirm the "50% off" offer (Khalid) | `account-manager` | 2027-04-15 |
 
 ## Hand-off
 

@@ -13,11 +13,12 @@
 
 ## Summary
 
-Territory: "Skin, understood". Idea: **"Ask Dr Reem"**, a series in
-which the clinic's doctors answer one real question a patient has
-asked, in under 30 seconds, in Arabic or English. The audience takes
-one action: book a consultation by WhatsApp. Goal: 55 to 95
-consultations a month within six months at no more than AED 260 each.
+- Territory: "Skin, understood".
+- Idea: "Ask Dr Reem", a series in which a doctor answers one real
+  patient question in under 30 seconds, in Arabic or English.
+- Audience action: book a consultation by WhatsApp.
+- Goal: 95 consultations a month within six months, at no more than
+  AED 260 each (from 55 today).
 
 ## The problem
 
@@ -45,13 +46,13 @@ consultations a month within six months at no more than AED 260 each.
 
 ## The idea
 
-- Headline: "Ask Dr Reem". Repeating device: the question on screen
-  in the patient's words,
+- Headline: "Ask Dr Reem".
+- Repeating device: the question on screen in the patient's words,
   then the doctor's answer. Example question: "هل يناسبني الليزر في
   الصيف؟" (Is laser suitable for me in summer?).
-- Swap test: passed; no local clinic owns a doctor-led answer format; the
-  a competitor without a recognisable doctor cannot run it. What stays
-  fixed is listed under Fixed and flexible.
+- Swap test: passed; no local clinic owns a doctor-led answer format,
+  and a competitor without a recognisable doctor cannot run it.
+- Fixed elements: see Fixed and flexible.
 
 ## The story
 
@@ -65,16 +66,10 @@ consultations a month within six months at no more than AED 260 each.
 
 | Asset id | Channel | Type | Ratio | Language | Hook | Call to action |
 |---|---|---|---|---|---|---|
-| c0301 | Reels | vid | 9x16 | ar, en | Question | WhatsApp book |
+| c0301 | Reels | vid | 9x16 | ar, en | Question by 2 s | WhatsApp book |
 | c0302 | Carousel | car | 4x5 | ar, en | Question | WhatsApp book |
 | c0303 | Profile post | img | 1x1 | ar, en | Question | Call or book |
 | c0304 | Broadcast | img | 1x1 | ar, en | Question | Reply to book |
-
-The Reels cut is 20 seconds; the question is on screen by second 2, so
-it counts in the 3-second view. The content system is 20 questions
-harvested from enquiries and reviews, scheduled twice a week. Carousel
-cards 2 to 4 give the answer in three sentences; card 5 is the booking
-line.
 
 ## Arabic and English
 
@@ -87,17 +82,19 @@ Arabic; subtitles at a 1.7 line height.
 
 ## Look and sound
 
-Natural window light, real doctors in clinic uniform. No
-before-and-after frames and no skin close-ups of patients until the
-client has the regulator's approval and written consent for each use,
-per the healthcare advertising file of the
-[compliance](../../compliance/SKILL.md) pack. Dubai conditions these
-images and does not ban them; keeping them out for now is the
-agency's stricter rule [judgment]. Teal 1F5C5B,
-warm white F7F3EE, clay C8683F accent. Type: IBM Plex Sans and IBM
-Plex Sans Arabic [S7]. Motion: slow push-in, 1.2-second logo
-reveal. Music: a track from the
-platform's commercial library; no sonic logo.
+- Imagery: natural window light; real doctors in clinic uniform.
+- Imagery rules:
+  - No before-and-after frames and no skin close-ups of patients until
+    the client has the regulator's approval and written consent for
+    each use. Reason: Dubai conditions these images and does not ban
+    them (healthcare advertising file of the
+    [compliance](../../compliance/SKILL.md) pack); keeping them out for
+    now is the agency's stricter rule [judgment].
+- Colour use: teal 1F5C5B, warm white F7F3EE, clay C8683F as accent.
+- Typography: IBM Plex Sans and IBM Plex Sans Arabic [S7].
+- Motion: slow push-in; a 1.2-second logo reveal.
+- Music or sonic device: a track from the platform's commercial
+  library; no sonic logo.
 
 ## Fixed and flexible
 
@@ -107,18 +104,21 @@ platform's commercial library; no sonic logo.
 
 ## Rights and cultural record
 
-- Source log: clinic photographs only; no stock; music from the
-  platform's commercial library [S20].
-- Consent forms: signed by every doctor and staff member; no patient
-  appears.
-- Medical content reviewed by Dr Reem; the regulator's approval is
-  required before any advertisement runs, and health advertising
-  needs approval from the relevant authority [S29]. The account
-  manager confirms the route with Faisal before production.
-- Cultural check: Arabic read by the clinic's Arabic copy lead on
-  2026-12-16; dress modest; no Ramadan overlap in the first wave (dates
-  from the uae-market pack, as estimates); if scheduled in Ramadan,
-  shoot indoors only.
+- Asset rights: clinic photographs only, no stock; music from the
+  platform's commercial library [S20]; consent forms signed by every
+  doctor and staff member; no patient appears.
+- Expert review: Dr Reem, medical director, reviews each script;
+  health advertising needs approval from the relevant authority before
+  it runs [S29]; the account manager confirms the route with Faisal,
+  operations manager, before production.
+- Cultural checks:
+  - Arabic read by the clinic's Arabic copy lead, 2026-12-16, no
+    concerns.
+  - Dress and setting checked by `creative-director`, 2026-12-16:
+    modest uniform, indoor clinic, no concerns.
+  - Ramadan overlap checked by `account-manager`, 2026-12-17 (dates
+    from the uae-market pack, as estimates): none in the first wave;
+    if scheduled in Ramadan, shoot indoors only.
 
 ## Production and budget
 
@@ -130,11 +130,14 @@ share of recording time saved.
 
 ## Testing plan
 
-Hypothesis: a question hook raises bookings per dirham over a
-treatment-name hook. One variable, same footage. Primary metric:
-cost per booked consultation (target AED 260 or less). Guardrail: no
-medical complaints. Stop date: Not known: set from the measurement
-pack's sample-size method before launch.
+- Hypothesis: a question hook raises bookings per dirham over a
+  treatment-name hook.
+- Variable: the hook, with the same footage.
+- Primary metric: cost per booked consultation, target AED 260 or
+  less.
+- Guardrail: no medical complaints.
+- Stop date: Not known: set from the measurement pack's sample-size
+  method before launch.
 
 ## Open items
 
