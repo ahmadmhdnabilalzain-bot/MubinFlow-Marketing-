@@ -7,7 +7,16 @@
     "date": "2026-12-06",
     "author": "operations-manager",
     "status": "signed-off",
-    "builtFrom": [],
+    "builtFrom": [
+      {
+        "artifact": "task-log",
+        "version": 3
+      },
+      {
+        "artifact": "project-plan",
+        "version": 2
+      }
+    ],
     "reviews": [],
     "signOff": {
       "by": "managing-director",
@@ -27,8 +36,18 @@
     ],
     "handOff": [
       {
+        "to": "all",
+        "next": "Read the SOP",
+        "by": "2026-12-07"
+      },
+      {
+        "to": "ppc-specialist",
+        "next": "Run steps 1 to 8 per status change",
+        "by": "2026-12-07"
+      },
+      {
         "to": "account-manager",
-        "next": "Tell Khalid of an emergency stop"
+        "next": "Tell Khalid, owner (client), of an emergency stop"
       }
     ]
   },
@@ -50,7 +69,7 @@
           "Dhabi and Al Ain."
         ]
       },
-      "doesNotApplyTo": "Google Business Profile or organic."
+      "doesNotApplyTo": "Google Business Profile, organic work."
     },
     "purpose": {
       "$lines": [
@@ -75,47 +94,41 @@
         "the campaign list with daily budgets"
       ]
     },
-    "roles": {
-      "does": {
-        "$lines": [
-          "PPC specialist agent: owns the campaigns; changes",
-          "budgets inside its standing release (the limits in",
-          "the paid-media-plan, signed by the performance",
-          "lead). It safe-stops its own campaigns under this",
-          "SOP."
-        ]
-      },
-      "signsOff": "Operations Manager: owns this SOP, checks the log.",
-      "releases": {
-        "$lines": [
-          "Dispatcher (client): reports capacity; confirms",
-          "Green for a restart."
-        ]
-      },
-      "told": "Account manager: tells Khalid (owner) of any stop."
-    },
-    "toolsAndAccess": [
+    "roles": [
       {
-        "tool": "Google Ads",
-        "accountType": "standard access for the PPC specialist agent",
-        "permissionLevel": "admin stays with Khalid and the second agency admin"
+        "who": {
+          "person": "Mariam, dispatcher"
+        },
+        "responsibility": "reports capacity; confirms Green for a restart."
       },
       {
-        "tool": "the shared channel",
-        "accountType": "Not stated in the example",
-        "permissionLevel": "Not stated in the example"
+        "who": "ppc-specialist",
+        "responsibility": {
+          "$lines": [
+            "owns the campaigns; changes budgets inside its",
+            "standing release (the limits in the paid-media-plan,",
+            "signed by a person); safe-stops its own campaigns",
+            "under this SOP."
+          ]
+        }
       },
       {
-        "tool": "the dispatch spreadsheet",
-        "accountType": "Not stated in the example",
-        "permissionLevel": "read-only"
+        "who": "operations-manager",
+        "responsibility": "owns this SOP, checks the log."
       },
       {
-        "tool": "the capacity log",
-        "accountType": "Not stated in the example",
-        "permissionLevel": "Not stated in the example"
+        "who": "account-manager",
+        "responsibility": "tells Khalid, owner (client), of any stop."
       }
     ],
+    "toolsAndAccess": {
+      "$lines": [
+        "Google Ads (standard access for the PPC specialist",
+        "agent; admin stays with Khalid and the second agency",
+        "admin), the shared channel, the dispatch spreadsheet",
+        "(read-only), the capacity log."
+      ]
+    },
     "steps": [
       {
         "action": {
@@ -240,18 +253,12 @@
       }
     ],
     "qualityGate": {
-      "checked": {
-        "$lines": [
-          "After each change: budgets in the platform equal the",
-          "log; no campaign is stopped that the plan marks",
-          "\"never stop\" (emergency brand search); the",
-          "dispatcher confirmed."
-        ]
-      },
-      "by": "Not stated in the example",
-      "evidence": "Not stated in the example",
-      "failAction": "Not stated in the example",
-      "checklist": "Not stated in the example"
+      "$lines": [
+        "After each change: budgets in the platform equal the",
+        "log; no campaign is stopped that the plan marks",
+        "\"never stop\" (emergency brand search); the",
+        "dispatcher confirmed."
+      ]
     },
     "guardrails": [
       {
@@ -275,65 +282,70 @@
     ],
     "failureModes": [
       {
-        "whatGoesWrong": "Status stale",
-        "howToSpot": "Mariam's last message is older than 4 hours.",
-        "whatToDo": "Ask before acting."
+        "$lines": [
+          "Status stale: Mariam's last message is older than 4",
+          "hours. Ask before acting."
+        ]
       },
       {
-        "whatGoesWrong": "Restart too fast",
-        "howToSpot": "a surge of enquiries after Red.",
-        "whatToDo": "Use steps in step 7."
+        "$lines": [
+          "Restart too fast: a surge of enquiries after Red.",
+          "Use steps in step 7."
+        ]
       },
       {
-        "whatGoesWrong": "Agent changes the wrong account",
-        "howToSpot": "Not stated in the example",
-        "whatToDo": {
-          "$lines": [
-            "confirm the account id in the log before each",
-            "change."
-          ]
-        }
+        "$lines": [
+          "Agent changes the wrong account: confirm the account",
+          "id in the log before each change."
+        ]
       }
     ],
     "outputsAndRecords": {
-      "artifact": "the capacity log",
+      "produced": "Capacity log",
       "storedAt": "agency storage",
-      "logged": "time, state, action, before, after, signer",
-      "retention": {
+      "logged": {
         "$lines": [
-          "12 months; references to campaigns only, no customer",
-          "data"
+          "one row per check with time, state, action, before,",
+          "after, signer; references to campaigns only, no",
+          "customer data"
         ]
-      }
+      },
+      "retentionMonths": 12
     },
     "timeAndServiceLevel": {
-      "effort": "Each check takes 10 minutes.",
+      "effortPerRun": {
+        "value": 10,
+        "unit": "minutes"
+      },
       "longestWait": {
-        "$lines": [
-          "Response to a status change: within 30 minutes",
-          "during working hours."
-        ]
+        "value": 30,
+        "unit": "minutes"
       }
     },
     "changeLog": [
       {
         "date": "2026-12-06",
-        "version": "v1.0",
+        "version": "v1",
         "change": "First version",
         "reason": "Capacity peak",
         "signer": "managing-director"
       }
     ],
     "testRecord": {
-      "testedBy": "the project manager",
+      "tester": "project-manager",
       "date": "2026-12-06",
       "asked": {
         "$lines": [
-          "Followed steps 1 to 5 on a past Amber day without",
-          "help; two questions about the 24 and 48 hour rule."
+          "what the 24 and 48 hour rule counts from; whether",
+          "call extensions stay on in Red."
         ]
       },
-      "fixed": "The 24 and 48 hour rule, in step 1."
+      "fixed": {
+        "$lines": [
+          "step 1 now states the time the state is read from;",
+          "step 4 says call extensions stay on."
+        ]
+      }
     }
   }
 }

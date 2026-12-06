@@ -18,8 +18,8 @@ describe("account-plan", () => {
     ["a band outside the three", "body.health.band", "yellow"],
     ["a status outside the three", "body.goalsAndResults.0.status", "late"],
     ["a total that is not the sum", "body.health.total", 75],
-    ["a review after the renewal", "body.nextQuarter.reviewDate",
-      "2026-09-01"],
+    ["a review not 120 days before renewal",
+      "body.nextQuarter.reviewDate", "2026-05-02"],
     ["a sign-off by someone else", "envelope.signOff.by", "account-manager"],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);

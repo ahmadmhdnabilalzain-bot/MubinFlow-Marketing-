@@ -1,32 +1,34 @@
 import { z } from "zod";
-import { IsoDate, Money, text } from "./primitives";
+import { IsoDate, text } from "./primitives";
 import {
-  MarketingLooseMeasure,
   MarketingMeasure,
-  MarketingOwner,
   marketingKnown,
   marketingOptionalSection,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
+import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
 import {
+  MarketingOpsCell,
   MarketingOpsChangeRow,
   MarketingOpsErrorRow,
   MarketingOpsLoadRow,
   MarketingOpsLogRow,
   MarketingOpsMetricRow,
+  MarketingOpsSpanRow,
   MarketingOpsSpendRow,
-  MarketingOpsStageRow,
 } from "./marketing-art-ops-review-rows";
 
 const Action = z.strictObject({
-  action: marketingProse(800),
-  owner: MarketingOwner,
-  metric: marketingKnown(text(1, 300)),
-  baseline: marketingKnown(MarketingLooseMeasure),
-  date: marketingKnown(IsoDate),
+  action: marketingProse(400),
+  owner: MarketingAgentId,
+  metric: text(1, 200),
+  baseline: MarketingOpsCell,
+  target: MarketingOpsCell,
+  date: IsoDate,
   rung: z.number().int().min(1).max(4),
 });
 
@@ -35,9 +37,17 @@ const LogAndMethod = marketingSection({
   periodEnd: IsoDate,
   workingDays: z.number().int().min(1),
   itemCount: z.number().int().min(0),
-  missingLogDays: z.number().int().min(0),
+  missingLogDays: z.array(text(1, 40)),
   log: marketingTable(MarketingOpsLogRow),
   formulas: marketingProse(1500),
+  workings: marketingSection({
+    metricLines: z.array(marketingProse(500)).min(1),
+    littlesLaw: marketingSection({
+      itemsInSystem: z.number(),
+      throughputTimesLeadTime: z.number(),
+      comparison: marketingProse(800),
+    }),
+  }),
 }).superRefine((s, ctx) => {
   if (s.periodEnd < s.periodStart) {
     ctx.addIssue({ code: "custom", path: ["periodEnd"],
@@ -45,16 +55,45 @@ const LogAndMethod = marketingSection({
   }
 });
 
-const Workload = marketingSection({
-  rows: marketingTable(MarketingOpsLoadRow, { min: 1 }),
-  decidedBy: text(1, 200),
-}).superRefine((s, ctx) => {
-  s.rows.forEach((r, i) => {
-    if (r.load.value > 80 && !r.decision) {
-      ctx.addIssue({ code: "custom", path: ["rows", i, "decision"],
-        message: "a load above 80 percent has its decision" });
+const Metrics = marketingSection({
+  rows: marketingTable(MarketingOpsMetricRow, { min: 1 }),
+  firstReview: z.boolean(),
+}).superRefine((m, ctx) => {
+  m.rows.forEach((r, i) => {
+    const dash = r.previous === null || r.change === null;
+    if (dash && !m.firstReview) {
+      ctx.addIssue({ code: "custom", path: ["rows", i, "previous"],
+        message: "a dash for the previous period is for a first review" });
     }
   });
+});
+
+const Workload = marketingSection({
+  rows: marketingTable(MarketingOpsLoadRow, { min: 1 }),
+  nextFourWeeks: marketingSection({
+    overrunRatio: z.number().min(0),
+    source: marketingProse(400),
+  }),
+}).superRefine((s, ctx) => {
+  s.rows.forEach((r, i) => {
+    if (r.load.value > 80 && r.decision.trim().toLowerCase() === "hold") {
+      ctx.addIssue({ code: "custom", path: ["rows", i, "decision"],
+        message: "a load above 80 percent has a decision other than hold" });
+    }
+  });
+});
+
+const QualityAndCost = marketingSection({
+  errors: marketingTable(MarketingOpsErrorRow),
+  escapeRate: MarketingMeasure,
+  spend: marketingTable(MarketingOpsSpendRow),
+  marginPerClient: marketingKnown(marketingTable(z.strictObject({
+    client: text(1, 120),
+    margin: MarketingMeasure,
+  }), { min: 1 })),
+  priceListDate: marketingOrNotApplicable(IsoDate),
+  drivers: marketingProse(800),
+  levers: marketingProse(800),
 });
 
 /** The body of the operations review, one key per template section. */
@@ -65,27 +104,16 @@ export const MarketingOpsReviewBody = z.strictObject({
     quality: marketingProse(400),
     cost: marketingProse(400),
     risk: marketingProse(400),
-    decisionNeeded: marketingProse(400),
+    decisionNeeded: marketingProse(500),
   }),
   logAndMethod: LogAndMethod,
-  metrics: marketingTable(MarketingOpsMetricRow, { min: 1 }),
+  metrics: Metrics,
   whereWorkWaits: marketingSection({
-    stages: marketingTable(MarketingOpsStageRow, { min: 1 }),
-    constraint: marketingProse(600),
-    evidence: marketingProse(1200),
+    spans: marketingTable(MarketingOpsSpanRow, { min: 3, max: 3 }),
+    constraint: marketingProse(1500),
   }),
   workloadAndCapacity: Workload,
-  qualityAndCost: marketingSection({
-    errors: marketingTable(MarketingOpsErrorRow),
-    escapeRate: MarketingMeasure,
-    spend: marketingTable(MarketingOpsSpendRow),
-    margins: marketingTable(z.strictObject({
-      client: text(1, 120),
-      margin: marketingKnown(MarketingMeasure),
-    })),
-    priceListDate: marketingKnown(IsoDate),
-    driversAndLevers: marketingProse(800),
-  }),
+  qualityAndCost: QualityAndCost,
   changesReviewed: marketingOptionalSection({
     changes: marketingTable(MarketingOpsChangeRow, { min: 1 }),
   }),

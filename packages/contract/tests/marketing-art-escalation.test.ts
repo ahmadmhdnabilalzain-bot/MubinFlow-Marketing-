@@ -14,8 +14,10 @@ describe("escalation", () => {
   it.each([
     ["no severity", "body.issue.severity", undefined],
     ["a severity outside the two", "body.issue.severity", "black"],
+    ["a renewal risk outside the three", "body.impact.renewalRisk.level",
+      "severe"],
     ["a cost that is a number", "body.options.0.cost", 2950],
-    ["a timeline time that is words", "body.timeline.events.0.at", "noon"],
+    ["a timeline time that is words", "body.timeline.0.when", "noon"],
     ["a recommendation not among the options", "body.recommendation.option",
       "z"],
     ["one option only", "body.options",

@@ -3,17 +3,22 @@ import { IsoDate, Money, text } from "./primitives";
 import {
   MarketingLooseMeasure,
   MarketingMeasure,
-  MarketingOwner,
   MarketingPeriod,
-  marketingKnown,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
+import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
 import {
   MarketingScorecardAccounts,
+  MarketingScorecardCoverage,
+  MarketingScorecardForecastRow,
+  MarketingScorecardIncident,
   MarketingScorecardMetric,
+  MarketingScorecardResultRow,
+  MarketingScorecardStageRow,
+  MarketingScorecardStatus,
 } from "./marketing-art-agency-scorecard-rows";
 
 const Cell = z.union([Money, MarketingMeasure, MarketingLooseMeasure]);
@@ -25,8 +30,8 @@ const Headline = marketingTable(z.strictObject({
   prior: Cell,
   twelveMonthAverage: Cell,
   limit: Cell,
-  status: z.enum(["g", "a", "r"]),
-  owner: MarketingOwner,
+  status: MarketingScorecardStatus,
+  owner: MarketingAgentId,
 }), { min: 8, max: 8 }).superRefine((rows, ctx) => {
   const seen = new Set<string>();
   rows.forEach((r, i) => {
@@ -38,27 +43,26 @@ const Headline = marketingTable(z.strictObject({
   });
 });
 
-const Money_ = marketingSection({
-  revenue: marketingSection({
-    fees: marketingKnown(Money),
-    project: marketingKnown(Money),
-    passThrough: marketingKnown(Money),
-  }),
-  deliveryMargin: marketingSection({
-    month: Pct, yearToDate: marketingKnown(Pct),
-  }),
+const Revenue = marketingSection({
+  fees: Money, project: Money, passThrough: Money,
+});
+
+const Cash = marketingSection({
+  invoiced: Money,
+  collected: Money,
+  overdueOver30: Money,
+  overdueOver60: Money,
+  daysSalesOutstanding: MarketingMeasure,
+  monthsOfFixedCost: MarketingMeasure,
+});
+
+const MoneySection = marketingSection({
+  revenue: Revenue,
+  deliveryMargin: marketingSection({ month: Pct, yearToDate: Pct }),
   netMargin: marketingSection({ month: Pct, yearToDate: Pct }),
-  cash: marketingSection({
-    invoiced: marketingKnown(Money),
-    collected: marketingKnown(Money),
-    overdueOver30: marketingKnown(Money),
-    overdueOver60: marketingKnown(Money),
-    daysSalesOutstanding: marketingKnown(MarketingLooseMeasure),
-    monthsOfFixedCost: MarketingLooseMeasure,
-  }),
-  forecast: marketingSection({
-    committed: Money, likely: Money, possible: Money,
-  }),
+  cash: Cash,
+  forecast: marketingTable(MarketingScorecardForecastRow,
+    { min: 3, max: 3 }),
 });
 
 const Delivery = marketingSection({
@@ -67,10 +71,8 @@ const Delivery = marketingSection({
   clientReportedErrors: z.number().int().min(0),
   escalationsOpened: z.number().int().min(0),
   escalationsClosed: z.number().int().min(0),
-  resultsPerAccount: marketingTable(z.strictObject({
-    client: text(1, 120),
-    result: text(1, 300),
-  })),
+  resultsPerAccount: marketingTable(MarketingScorecardResultRow,
+    { min: 1 }),
 });
 
 const People = marketingSection({
@@ -90,17 +92,13 @@ const People = marketingSection({
 });
 
 const Pipeline = marketingSection({
-  opportunities: marketingTable(z.strictObject({
-    stage: text(1, 80),
-    value: Money,
-    probability: marketingKnown(Pct),
-  })),
-  coverage: MarketingLooseMeasure,
+  byStage: marketingTable(MarketingScorecardStageRow, { min: 1 }),
+  coverage: MarketingScorecardCoverage,
   winsAndLosses: marketingTable(z.strictObject({
     outcome: z.enum(["win", "loss"]),
     reason: text(1, 300),
   })),
-  pitchHours: z.number().min(0),
+  pitchHours: MarketingMeasure,
 });
 
 /** The body of the agency scorecard, one key per template section. */
@@ -111,17 +109,12 @@ export const MarketingAgencyScorecardBody = z.strictObject({
     sources: marketingProse(800),
   }),
   headline: Headline,
-  money: Money_,
+  money: MoneySection,
   accounts: MarketingScorecardAccounts,
   delivery: Delivery,
   peopleAndCapacity: People,
   pipeline: Pipeline,
-  incidents: marketingTable(z.strictObject({
-    date: marketingKnown(IsoDate),
-    account: text(1, 120),
-    effect: text(1, 300),
-    owner: marketingKnown(MarketingOwner),
-  })),
+  incidents: marketingTable(MarketingScorecardIncident),
 });
 export type MarketingAgencyScorecardBody =
   z.infer<typeof MarketingAgencyScorecardBody>;
