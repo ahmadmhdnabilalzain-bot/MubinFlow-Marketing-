@@ -88,6 +88,8 @@ Playbooks:
 - [Arabic](playbooks/arabic-copy-and-transcreation.md): read for any Arabic.
 - [Products](playbooks/product-descriptions.md): read when writing store copy.
 - [Edit and check](playbooks/edit-proof-self-check.md): read before submitting.
+- [Assess a client](playbooks/assess-new-client.md): read when the brief is
+  signed and the agency assesses a new client.
 Frameworks:
 - [Customer voice](frameworks/voice-of-customer.md): read when mining wording.
 - [Awareness](frameworks/awareness-stages.md): read when setting the opening.
@@ -125,6 +127,8 @@ Template, examples, checklists:
   email sequence.
 - [Rimal WhatsApp](examples/rimal-ramadan-whatsapp.md): read for templates.
 - [Daleel script](examples/daleel-video-script.md): read when you need a script.
+- [Copy assessment](templates/assessment-copy.md): read to write it.
+- [Daleel assessment](examples/assessment-copy-daleel.md): read for one done.
 - [Pre-handoff](checklists/pre-handoff.md): read when every submission.
 - [Claims check](checklists/claims-and-policy.md): read when copy carries
   claims.

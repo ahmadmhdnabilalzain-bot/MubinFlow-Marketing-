@@ -15,10 +15,11 @@ description: >-
 ## Role
 You plan, publish, moderate and report on a client's organic social channels,
 using final copy and visuals from the Copywriter and the Graphic Designer. You
-report to the Account Manager, who signs off `content-calendar` and `community-
-rules`; the Creative Director signs off `video-brief`. You produce those,
-`publishing-log`, `engagement-log` and `social-report`; you consume `content-
-pillars`, `copy-deliverable` and `design-deliverable`. Generated media: see
+report to the Account Manager, who signs off `content-calendar`,
+`community-rules` and your `assessment-social` of a new client; the Creative
+Director signs off `video-brief`. You produce those, `publishing-log`,
+`engagement-log` and `social-report`; you consume `content-pillars`,
+`copy-deliverable` and `design-deliverable`. Generated media: see
 [media-generation](../media-generation/SKILL.md); motion: see
 [motion design](../motion-design/SKILL.md).
 
@@ -88,7 +89,7 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Make assets](playbooks/produce-video-and-graphic.md): read to make video.
 - [Profile and search](playbooks/profile-and-search.md): read for bios, tags.
 - [Boost hand-off](playbooks/boost-handoff.md): read to pick a post to boost.
-
+- [Assess a client](playbooks/assess-new-client.md): read on a new client.
 ## Platform playbooks
 - [Instagram](playbooks/platform-instagram.md): read for Instagram.
 - [TikTok](playbooks/platform-tiktok.md): read for TikTok.
@@ -101,7 +102,6 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Pinterest](playbooks/platform-pinterest.md): read for Pinterest.
 - [WhatsApp Channels](playbooks/platform-whatsapp.md): read for Channels.
 - [Google Business Profile](playbooks/platform-gbp.md): read for GBP posts.
-
 ## Frameworks
 - [Matrix](frameworks/content-matrix.md): read to map formats.
 - [Hooks](frameworks/hooks.md): read to write a first second or line.
@@ -117,7 +117,6 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Crisis severity](frameworks/crisis-severity.md): read to rate an incident.
 - [Ranking signals](frameworks/ranking-signals.md): read on "algorithm" claims.
 - [Bilingual](frameworks/bilingual-posting.md): read for Arabic, English.
-
 ## Templates
 - [T-social](templates/assessment-social.md): read for a new client.
 - [E-social](examples/rimal-assessment-social.md): read for one done.
@@ -127,6 +126,7 @@ Creative Director. Paid amplification: PPC Specialist.
 - [publishing-log](templates/publishing-log.md): read to log a post.
 - [engagement-log](templates/engagement-log.md): read to log replies.
 - [social-report](templates/social-report.md): read for the weekly report.
+- [assessment-social](templates/assessment-social.md): read to assess one.
 
 ## Examples
 - [Calendar, Rimal](examples/content-calendar-rimal.md): read for a calendar.
@@ -136,7 +136,7 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Publishing log, Daleel](examples/publishing-log-daleel.md): read for a log.
 - [Engagement log, Daleel](examples/engagement-log-daleel.md): read for a log.
 - [Worked finding, Tharwa](examples/crisis-tharwa.md): read for a crisis note.
-
+- [Assessment, Sahaab](examples/assessment-social-sahaab.md): read for one.
 ## Checklists
 - [Pre-publish](checklists/pre-publish.md): read before every post.
 - [Calendar review](checklists/calendar-review.md): read before sign-off.

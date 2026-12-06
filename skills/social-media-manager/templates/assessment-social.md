@@ -1,7 +1,13 @@
-Producer: social-media-manager. Sign-off: account-manager. Readers: every
-consumer in the Hand-off table. Made from outside, before any access is given.
-Mark what was seen with the site tool, what was read, and what was only given
-at intake; never call a guess observed. No number is promised as a result.
+# Template: assessment-social
+
+Artifact id `assessment-social`. Produced by the social media manager,
+signed off by the account manager; no reviewers. It stays inside the
+agency and feeds the `agency-recommendation`, which the account manager
+builds from it. Fill every field; write "Not known:" and how it will be found
+rather than leave one empty. The body is the shared assessment body:
+`looked`, `findings`, `opportunities`, `notAssessed`, `doNot` and
+`topThree`. No number is promised as a result anywhere in it. Build it
+with [the playbook](../playbooks/assess-new-client.md).
 
 ```
 # Social assessment (`assessment-social`)
@@ -10,60 +16,69 @@ at intake; never call a guess observed. No number is promised as a result.
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `social-media-manager`
 - Status: draft | in review | changes requested | signed off |
-  released | superseded
-- Built from: `client-brief` v<n>, and what was looked at, named in words
-- Sign-off: `account-manager`, <YYYY-MM-DD>
+  superseded
+- Built from: `client-brief` v<n>; other material in plain words
+- Sign-off: `account-manager`, <YYYY-MM-DD> or Not known: when
 
-## What was looked at
-One block per page, profile or fact looked at:
-- What: the thing, in words.
-- Where: its address, or "intake" for what the client gave.
-- How: one of seen (with the site tool) | read (a page or a search) |
-  given (at intake).
-- When: the date it was looked at.
+## Looked at
+
+One item for each profile, page, listing or source you used, saying in
+`what` how much of it loaded. At least one item for every finding that
+is observed.
+
+- L<n>: <what was looked at, one line>
+  - where: <the address, or intake>
+  - how: seen (with `site_look`) | read (a page or a search) | given
+    (at intake)
+  - when: <YYYY-MM-DD>
 
 ## Findings
-At least three. One block per finding:
-- Id: a short name other sections point to.
-- Finding: one plain sentence.
-- Evidence: what was seen, read or given; name the row of "What was
-  looked at" it rests on.
-- Rests on: the "What" of that row (optional).
-- Grade: one of observed | inferred | assumed. An observed finding
-  rests on a row looked at; never mark a guess observed.
-- Weight: one of high | medium | low.
+
+At least three. Give each count with its sample and date. Each observed
+finding names the `L` item it rests on.
+
+- F<n>: <the finding, one sentence>
+  - evidence: <the count and its sample, or the quoted post, and the L
+    item>
+  - grade: observed | inferred | assumed
+  - weight: high | medium | low
 
 ## Opportunities
-One block per opportunity; no number is promised as a result:
-- Id: a short name.
-- Action: what the agency would do.
-- Because: finding ids.
-- Effect: what would change, in words, never a promised figure.
-- Effort: one of small | medium | large.
-- Needs: the access, connection or answer it waits on.
-- Can start: one of now | after-connection | needs-client.
+
+Each rests on findings; the three the client would feel first lead.
+
+- O<n>: <the action, one sentence>
+  - because: <F ids>
+  - effect: <in words; promise no number>
+  - effort: small | medium | large
+  - needs: <the access, connection or answer it waits on, or nothing>
+  - can start: now | after-connection | needs-client
 
 ## Not assessed
-One block per thing that could not be judged:
-- What: the thing.
-- Why: why it could not be judged from outside.
-- Would let it be: the access or answer that would.
 
-## What we advise against
-One block per item, or "None" when there is none:
-- What: the course the maker advises against.
-- Why: the reason.
+One item for each thing you could not judge.
+
+- <what>: why not; what would let it be judged.
+
+## Do not
+
+What the social media manager advises against, and why. May be empty: write
+"Nothing to advise against." and say why.
+
+- <advice against>: why.
 
 ## Top three
-The ids of up to three opportunities, first to do first: the three the
-client would feel first.
+
+Up to three opportunity ids, in order, each with one line of reason.
+
+1. O<n>: <reason>
 
 ## Open items
 | Item | Owner | Due |
-| What could not be judged, a risk, a question | agent id or role | YYYY-MM-DD |
 
 ## Hand-off
 | To | What they do next | By |
-| `marketing-strategist` | <what they do next> | YYYY-MM-DD |
-| `account-manager` | <what they do next> | YYYY-MM-DD |
 ```
+
+Rows to fill in "Hand-off": the account manager (signs it, then reads it
+into the recommendation).
