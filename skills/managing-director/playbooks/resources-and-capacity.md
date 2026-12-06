@@ -4,6 +4,7 @@ Trigger: a proposal that needs capacity, utilisation outside the band for
 two months, a vacancy, or a request for a freelancer or a new tool.
 
 Inputs: `ops-review` and resource plan from the Operations Manager,
+`proposal` hours,
 hours plan from the proposal, time-tracking data, pipeline forecast.
 
 ## Steps

@@ -4,7 +4,7 @@ Trigger: the monthly review, a renewal 90 days away, a client above the
 concentration cap, a client below the margin floor, or a client who
 misbehaves.
 
-Inputs: `agency-scorecard`, per-client margin and hours, account plans,
+Inputs: `agency-scorecard`, per-client margin and hours, `account-plan`,
 contract end dates, pipeline.
 
 ## Steps

@@ -3,9 +3,9 @@
 Trigger: the fifth working day of each month, after the monthly client
 reports have gone out.
 
-Inputs: finance close, time-tracking export, CRM pipeline, client
-reports and `ops-review` from the Operations Manager, risk register,
-last month's `agency-scorecard`.
+Inputs: finance close, time-tracking export, CRM pipeline, `client-report`
+per account, `ops-review`, `account-plan`, risk register, last month's
+`agency-scorecard`.
 
 ## Steps
 
