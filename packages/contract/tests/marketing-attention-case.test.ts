@@ -114,5 +114,8 @@ describe("the review gives a verdict on each field", () => {
     expect(MarketingReviewDecision.safeParse(ok).success).toBe(true);
     expect(firstIssuePath(MarketingReviewDecision,
       withPath(good, p, undefined))).toBe(p);
+    expect(firstIssuePath(MarketingReviewDecision,
+      withPath(good, p, { notApplicable: "no piece" })))
+      .not.toBe("");
   });
 });

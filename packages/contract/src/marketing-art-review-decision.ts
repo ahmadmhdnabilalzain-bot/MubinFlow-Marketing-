@@ -56,7 +56,7 @@ const Viewer = z.union([
   z.strictObject({ notAsked: text(1, 300) }),
 ]);
 
-const AttentionReview = marketingOptionalSection({
+const AttentionReview = marketingSection({
   platformExpertRead: marketingProse(600),
   fields: marketingTable(FieldVerdict, { min: 6, max: 6 }),
   viewerAnswers: Viewer,
@@ -79,9 +79,8 @@ function checkAttention(
     issues: unknown },
   ctx: z.RefinementCtx,
 ) {
-  const a = b.attentionReview as { fields?: { field: string;
+  const a = b.attentionReview as { fields: { field: string;
     verdict: string }[] };
-  if (!a.fields) return;
   const names = a.fields.map((f) => f.field);
   for (const n of MARKETING_ATTENTION_FIELDS) {
     if (names.filter((x) => x === n).length !== 1) {

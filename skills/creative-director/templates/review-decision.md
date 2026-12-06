@@ -32,9 +32,8 @@ wanted: the outcome. Check: how you will confirm it.
 
 ## Attention review
 
-Required for a piece. A piece whose case fails any field is not signed
-off; it goes back with the field that failed. Where no piece is
-reviewed, "Not applicable: <why>".
+Required: every decision is on an asset. A piece whose case fails any
+field is not signed off; it goes back with the field that failed.
 
 - Platform expert read (`social-media-manager`, date): the read of the
   case as the platform expert.
