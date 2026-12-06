@@ -44,22 +44,33 @@ started.
   `node tools/validate-pack.mjs --all`, `node tools/check-org.mjs`,
   `node tools/check-lines.mjs`, 209 tool tests.
 - A final cross-pack check of the finished tree found a last set of
-  small disagreements and one larger gap: worked examples that do not
-  follow their own templates. The standard (version 4) now makes a
+  small disagreements and one larger gap: worked examples that did not
+  follow their own templates. The standard (now version 6) makes a
   template and its examples one contract, and the checker enforces
-  it. Each pack's writer is making its pack pass. Until those merges
-  land, `node tools/validate-pack.mjs --all` fails for the role packs
-  on the `frame` and `examples` checks: that is the to-do list, not a
-  regression.
+  the structure. Every pack's writer made its pack pass: all 25 packs
+  are merged and `npm run check` passes.
 - Stage 2 (agents and workflow) is planned in
   `docs/superpowers/plans/2026-12-06-plan-2-agents-and-workflow.md`.
-  Merged so far: unit A (the contract package, the shared frame, a
-  registry, three pilot schemas) and unit D (order of work in
-  `org/lifecycle/`, release rules in `org/release-policy/`). Running:
-  unit A2 (`docs/briefs/s2-a2-pattern-hardening.md`) on
-  `claude/s2-a-foundation`.
-- Not started: the runtime and its link to MubinFlow (stage 3),
-  evaluation runs and an end-to-end dry run (stage 4).
+  Merged: unit A and A2 (the contract package: the shared frame, a
+  registry, field kinds, tests that tie a schema to its template and
+  example), unit C (the release policy and the order of work as
+  generated constants, the inputs of the seven tools, the record of a
+  standing release) and units D and D2 (`org/lifecycle/`,
+  `org/release-policy/`).
+- Running: ten schema units (`docs/briefs/s2-b-artifact-schemas.md`,
+  branches `claude/s2-b1` to `claude/s2-b7b`), unit A3 (the three
+  pilot schemas rewritten to their fixed templates,
+  `claude/s2-a-foundation`) and unit E (the workflow rules,
+  `claude/s2-e`).
+- The schema units read each example field by field and found fields
+  the examples leave out. A unit records each one in
+  `packages/contract/tests/fixtures/marketing/<id>.patches.json`; the
+  pack's writer then fills the example. The aim is that every patches
+  file ends up empty.
+- Not started: unit F (the shared protocol and the 17 agent files),
+  unit G (the walk-through proof), the runtime and its link to
+  MubinFlow (stage 3), evaluation runs and an end-to-end dry run
+  (stage 4).
 
 Pack status is in the unit list of plan 1; stage 2 units are in
 plan 2.
@@ -74,7 +85,9 @@ node --test tools/*.test.mjs
 npm run check
 ```
 
-Node 22 or later. Nothing to install.
+Node 22 or later and pnpm 10.28.0; `pnpm install --frozen-lockfile`
+before the TypeScript checks. `npm run gen` rebuilds the generated
+files of `packages/contract/src/` from `org/`.
 
 ## Where things are
 
@@ -87,7 +100,11 @@ Node 22 or later. Nothing to install.
   rules, and the fixture clients.
 - `docs/briefs/`: one brief per pack, and how to start a sub-session.
 - `docs/verification/`: one note per finished pack.
-- `tools/`: the checkers and their tests.
+- `org/lifecycle/`, `org/release-policy/`: the order of work and who
+  may do what at each release level.
+- `packages/contract/`: a schema for each hand-off document, the
+  shared frame, the tool inputs; generated constants from `org/`.
+- `tools/`: the checkers, the generators and their tests.
 
 ## How to start or resume a sub-session
 
@@ -112,9 +129,10 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
-1. Merge each pack's final round (`<pack>: final <sha>` from its
-   writer) once `node tools/validate-pack.mjs skills/<pack>` passes.
-2. Merge unit A2, then tighten the three pilot schemas to their
-   templates and start units B1 to B7 and C from the pattern; then
-   units E, F and G. Briefs go in `docs/briefs/` as
-   `s2-<unit>-<name>.md`.
+1. Merge each schema unit (`s2-<unit>: pushed <sha>`): check its
+   scope, run `npm run check`, read each schema against its template,
+   join the stage files two units share, run `npm run gen`.
+2. Merge each pack's example fixes (`<pack>: examples <sha>`), then
+   have the unit that owns the artifact empty its patches file.
+3. Merge unit E after an independent review. Write the brief for
+   unit F and start it; then unit G.
