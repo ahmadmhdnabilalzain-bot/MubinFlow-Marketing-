@@ -1,0 +1,110 @@
+// The action worker: the only code that carries an outward action
+// out on a platform. It takes the ports it needs and the worker
+// capability, asks the engine, and acts on the answer. Every method
+// parses its input at the door and answers `ok` or a refusal.
+import { z } from "zod";
+import { Id, MarketingClientId } from "@payroll/contract";
+import {
+  marketingHolds, marketingOk, marketingParse, marketingRefuse,
+  type MarketingAnswer, type MarketingWorkerCapability,
+} from "../ports";
+import {
+  marketingWorkerOne, marketingWorkerOrder, marketingWorkerShared,
+  marketingWorkerToday,
+} from "./worker-clients";
+import type { MarketingWorkerResult } from "./worker-finish";
+import { marketingWorkerConfirm } from "./worker-confirm";
+import type { MarketingWorkerDeps } from "./worker-tell";
+
+export type { MarketingWorkerDeps } from "./worker-tell";
+export type {
+  MarketingWorkerOutcome, MarketingWorkerResult,
+} from "./worker-finish";
+export { marketingPayloadHash } from "./worker-payload";
+
+/** Why a worker method refused. */
+export type MarketingWorkerCode =
+  | "invalid-input" | "not-permitted" | "unavailable"
+  | "not-found" | "not-waiting";
+
+/** What a caller may set. */
+export type MarketingWorkerOptions = {
+  /** Minutes to wait before each retry after a platform error; its
+   * length is the number of retries. */
+  // contract: missing. The operator's settings give no schedule.
+  retryMinutes?: readonly number[];
+};
+
+type R<T extends object> = Promise<MarketingAnswer<T, MarketingWorkerCode>>;
+
+/** The action worker's methods. */
+export interface MarketingWorker {
+  /** Runs what is due for every client, the least recently served first. */
+  runDue(input: Record<string, never>):
+  R<{ results: MarketingWorkerResult[] }>;
+  /** Runs what is due for one client. */
+  runClient(input: { client: string }):
+  R<{ results: MarketingWorkerResult[] }>;
+  /** Confirms a post its holder had to confirm, when the platform
+   * says it is public. */
+  confirmHolder(input: { client: string; action: string }):
+  R<{ confirmed: boolean }>;
+}
+
+const RETRY = [5, 30, 120] as const;
+const Run = z.strictObject({});
+const Client = z.strictObject({ client: MarketingClientId });
+const Confirm = z.strictObject({ client: MarketingClientId, action: Id });
+const no = (code: MarketingWorkerCode, message: string) =>
+  marketingRefuse(code, message);
+
+/** Makes the worker. Only the host passes it the capability. */
+export function marketingWorker(
+  deps: MarketingWorkerDeps, cap: MarketingWorkerCapability,
+  options: MarketingWorkerOptions = {},
+): MarketingWorker {
+  const retryMinutes = options.retryMinutes ?? RETRY;
+  const may = () => marketingHolds(cap, "worker");
+  const view = async () => {
+    const [c, all] = await Promise.all([
+      marketingWorkerToday(deps, retryMinutes),
+      deps.store.operatorViewClientIds()]);
+    return c && all.ok ? { c, clients: all.clients } : undefined;
+  };
+  return {
+    runDue: async (input) => {
+      const p = marketingParse(Run, input, "invalid-input");
+      if (!p.ok) return p;
+      if (!may()) return no("not-permitted", "no worker capability");
+      const v = await view();
+      if (!v) return no("unavailable", "no clock or clients");
+      const appDone = await marketingWorkerShared(deps, v.clients,
+        v.c.today);
+      const results: MarketingWorkerResult[] = [];
+      for (const client of await marketingWorkerOrder(deps, v.clients)) {
+        results.push(...await marketingWorkerOne(v.c, cap, client,
+          appDone));
+      }
+      return marketingOk({ results });
+    },
+    runClient: async (input) => {
+      const p = marketingParse(Client, input, "invalid-input");
+      if (!p.ok) return p;
+      if (!may()) return no("not-permitted", "no worker capability");
+      const v = await view();
+      if (!v) return no("unavailable", "no clock or clients");
+      const appDone = await marketingWorkerShared(deps, v.clients,
+        v.c.today);
+      return marketingOk({ results: await marketingWorkerOne(v.c, cap,
+        p.value.client, appDone) });
+    },
+    confirmHolder: async (input) => {
+      const p = marketingParse(Confirm, input, "invalid-input");
+      if (!p.ok) return p;
+      if (!may()) return no("not-permitted", "no worker capability");
+      const c = await marketingWorkerToday(deps, retryMinutes);
+      if (!c) return no("unavailable", "no clock");
+      return marketingWorkerConfirm(c, p.value.client, p.value.action);
+    },
+  };
+}

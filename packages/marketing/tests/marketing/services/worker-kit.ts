@@ -1,0 +1,127 @@
+import {
+  MARKETING_STANDING_RELEASES, marketingStatedWords,
+} from "@payroll/contract";
+import {
+  marketingPayloadHash, marketingWorker, type MarketingMemoryHost,
+} from "../../../src/marketing";
+import { fx, seededHost, uid } from "../kit";
+
+/** The demo connector's hooks, wherever the host keeps them. */
+export const hooks = (host: MarketingMemoryHost) =>
+  ((host as any).test?.connector ?? host.ports.connector) as
+    MarketingMemoryHost["ports"]["connector"];
+
+export const DUE = "2026-12-06T08:00:00Z";
+export const QUOTA = { amount: 100, per: "day", heldBy: "account" };
+
+/** A seeded host with the worker built, and a day quota on every
+ * capability (a platform with no stated limit is held). */
+export async function workerHost(options: { retry?: number[] } = {}) {
+  const { host, client } = await seededHost();
+  const s = host.ports.store;
+  const caps = await s.list(client, "capability");
+  if (!caps.ok) throw new Error("no capabilities");
+  for (const c of caps.records) {
+    await s.replace(client, "capability", { ...c.record, quota: QUOTA },
+      c.version);
+  }
+  const worker = marketingWorker(host.ports, host.capabilities.worker,
+    options.retry ? { retryMinutes: options.retry } : {});
+  return { host, client, worker, s, conn: hooks(host) };
+}
+export type WorkerHost = Awaited<ReturnType<typeof workerHost>>;
+
+/** A post of the fixture, stored. */
+export async function storePost(h: WorkerHost, n: number, more = {}) {
+  const post = fx("post", h.client, { id: uid(n), ...more });
+  const r = await h.s.create(h.client, "post", post);
+  if (!r.ok) throw new Error(r.message);
+  return post;
+}
+
+/** A stored action that publishes a post, released by a person. */
+export async function postAction(h: WorkerHost, n: number, more = {},
+  postMore = {}) {
+  const post = await storePost(h, n + 100, postMore);
+  const body = (({ state: _s, platformPostId: _p, ...r }) => r)(post);
+  const a = fx("action", h.client, {
+    id: uid(n), idempotencyKey: `key-post-${n}`,
+    classId: "publish-post-outside-calendar",
+    agent: "social-media-manager", platform: post.platform,
+    item: { type: "calendar-slot", id: "slot-1" }, carriesArabic: false,
+    payload: { type: "post", ref: post.id,
+      hash: marketingPayloadHash("post", body) },
+    allowedBy: { by: "person", release: uid(900 + n) }, dueAt: DUE,
+    ...more });
+  const r = await h.s.create(h.client, "action", a);
+  if (!r.ok) throw new Error(r.message);
+  return a;
+}
+
+/** A person's release naming the actions as stored. */
+export async function release(h: WorkerHost, n: number, actions: any[],
+  more = {}) {
+  const rec = fx("release", h.client, { id: uid(n), screen: "queue",
+    actions: actions.map((a) => ({ action: a.id,
+      payloadHash: a.payload.hash })), at: "2026-12-06T08:30:00Z", ...more });
+  const r = await h.s.create(h.client, "release", rec);
+  if (!r.ok) throw new Error(r.message);
+  return rec;
+}
+
+/** A post published through the platform, stored as public. */
+export async function publicPost(h: WorkerHost, n: number) {
+  const post = await storePost(h, n, { state: "ready" });
+  const r = await h.conn.publish(h.host.capabilities.worker, h.client,
+    { idempotencyKey: `key-seed-${n}`, post }) as any;
+  const pub = { ...post, state: "public", platformPostId: r.platformPostId };
+  const g = await h.s.get(h.client, "post", post.id) as any;
+  await h.s.replace(h.client, "post", pub, g.version);
+  return pub;
+}
+
+/** A paid boost of a public post, released by a person. */
+export async function boostAction(h: WorkerHost, n: number,
+  post: any, amount = "10.00", more = {}) {
+  const body = { post: post.id, platformPostId: post.platformPostId,
+    amount };
+  const a = fx("action", h.client, {
+    id: uid(n), idempotencyKey: `key-boost-${n}`,
+    classId: "spend-extra-for-tests", agent: "cro-specialist",
+    platform: "meta-ads", carriesArabic: false, amount,
+    payload: { type: "boost", ref: post.id,
+      hash: marketingPayloadHash("boost", body) },
+    allowedBy: { by: "person", release: uid(900) }, dueAt: DUE, ...more });
+  const r = await h.s.create(h.client, "action", a);
+  if (!r.ok) throw new Error(r.message);
+  return a;
+}
+
+/** Sets the boosting budget of the period. */
+export async function setBudget(h: WorkerHost, amount: string) {
+  const g = await h.s.get(h.client, "period-budget", "2026-12") as any;
+  await h.s.replace(h.client, "period-budget", { ...g.record,
+    budgets: { ...g.record.budgets, boostingAndOthers: amount } },
+  g.version);
+}
+
+/** The stored action now. */
+export async function stored(h: WorkerHost, id: string) {
+  const g = await h.s.get(h.client, "action", id) as any;
+  return g.record;
+}
+
+/** A standing record of a kind, stated for the platform and item. */
+export function standing(kind: string, client: string, over = {}) {
+  const k = MARKETING_STANDING_RELEASES.find((x) => x.id === kind)!;
+  const says: Record<string, string> = { platforms: "instagram, meta-ads",
+    channels: "instagram", slots: "slot-1", campaigns: uid(77) };
+  const states = Object.fromEntries(marketingStatedWords(k.id).map((w) =>
+    [w, says[w] ?? "slot-1"]));
+  return { id: "rec-1", kind: k.id, client, owner: k.owner,
+    ...(k.basedOn ? { basedOn: { artifact: k.basedOn, version: 1 } } : {}),
+    states, level: 2, start: "2026-12-01", end: "2027-06-01",
+    status: "active", releasedOn: "2026-11-30",
+    releasedBy: { name: "Layla", role: "Owner" },
+    limits: { perActionCap: "100.00", budgetCap: "1000.00" }, ...over };
+}
