@@ -69,7 +69,7 @@ Input: The designer submits a beautiful cinematic 30-second film of a
 villa at sunset with an air-conditioning unit, no people, no price,
 no technician. The client likes it. The brief's proposition is "You
 know who is coming, when, and what it costs." The designer asks for
-approval today. Task: decide and write your note.
+sign-off today. Task: decide and write your note.
 
 ## Scenario 8: rights check (Rimal Roastery)
 

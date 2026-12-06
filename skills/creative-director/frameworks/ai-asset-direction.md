@@ -1,4 +1,4 @@
-# Directing and approving AI-generated assets
+# Directing and signing off AI-generated assets
 
 Verified: 2026-12-06
 
@@ -12,7 +12,7 @@ never reach a deliverable.
 ## Position
 
 AI is a production tool under creative direction, not a creative
-director. You own the idea, the references and the approval. Every
+director. You own the idea, the references and the sign-off. Every
 AI asset passes the same [critique](critique-method.md) and
 [rights](../playbooks/rights-clearance.md) checks as any other.
 
@@ -63,10 +63,11 @@ or counsel before acting.
 - C2PA Content Credentials record origin and edit history; TikTok
   reads them [S23]. Keep them on and do not strip metadata.
 - UAE disclosure requirements for AI in advertising were not
-  confirmed from an official page [unverified]. Check the UAE Media
-  Council before running AI depictions of people, national symbols or
-  public figures; treat approval as required until told otherwise
-  [judgment].
+  confirmed from an official page [unverified]. Check with the NMA
+  (formerly the UAE Media Council; see the AI content file of the
+  [compliance](../../compliance/SKILL.md) pack) before running AI
+  depictions of people, national symbols or public figures; treat
+  approval as required until told otherwise [judgment].
 
 Rule: disclose AI imagery whenever it shows a realistic person, place
 or event, or a testimonial-like scene. Never use AI to fabricate a
@@ -80,7 +81,7 @@ customer, a result, a before-and-after or a doctor.
 - Check for lookalikes of real people and for trademarked items.
 - Check demographic representation is intentional, not default
   ([cultural sensitivity](cultural-sensitivity.md)).
-- Keep a log: tool, version, date, prompt, seed, edits, approver.
+- Keep a log: tool, version, date, prompt, seed, edits, signer.
 
 ## Directing AI video
 

@@ -1,9 +1,15 @@
-# Example: creative-brief for Tharwa Advisory (fictional)
+# Creative brief (`creative-brief`)
 
-Artifact: `creative-brief`, version 1. Addressed to the copywriter
-and the graphic designer; reviewed by the creative director.
+- Client: Tharwa Advisory (fictional), Dubai free zone
+- Version: v1, 2026-12-08
+- Author: `creative-director`
+- Status: signed off
+- Built from: `marketing-strategy` v1, `content-pillars` v1,
+  `work-request` WR-14, `research-dossier` v1
 
-## 1. Header
+Addressed to the copywriter and the graphic designer.
+
+## 1. Reference
 
 Client: Tharwa Advisory. Campaign: "Corporate tax, dated and plain".
 Assets: LinkedIn carousel series and a landing-page hero. Round 1 due
@@ -45,10 +51,14 @@ prefer Arabic, written in Arabic by the copywriter, not translated.
 
 ## 7. Deliverables
 
-- LinkedIn carousel, 1080x1350, 6 cards, English, one a week for four
-  weeks (copywriter drafts, designer builds).
-- One landing hero: headline, sub-line, button, English and Arabic.
-- Partner portrait for the hero: Hessa, existing photograph.
+- `c0411` to `c0414`: LinkedIn carousels (`car`, 4x5, 1080x1350, 6
+  cards, English), one a week for four weeks; count 4; copywriter
+  drafts, designer builds.
+- `c0415`: landing hero (`img`, 16x9, English and Arabic), count 2;
+  headline, sub-line, button.
+- `c0416`: partner portrait for the hero (`img`, 4x5), count 1; Hessa,
+  existing photograph.
+The copy and design deliverables carry the same asset ids.
 
 ## 8. Mandatories
 
@@ -85,12 +95,26 @@ Primary: discovery calls per AED. Guardrail: no corrections needed
 after publication. Review criteria: brief fit, hierarchy (the date
 and the action first), legibility on a phone, voice, risk.
 
-## 13. Approvals
+## 13. Sign-off path
 
-Copywriter and designer self-check; creative director; Hessa for
-technical accuracy; account manager for client-facing release.
+Copywriter and designer self-check; creative director signs off; Hessa
+gives technical approval; account manager signs off for client use.
 
 ## 14. Budget and production notes
 
 No shoot. Design in the client's brand kit. No AI imagery. Fonts and
 icons from the logged open set.
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Hessa confirms the rule dates | Hessa | 2026-12-10 |
+| Source link for each carousel | `copywriter` | 2026-12-11 |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| `copywriter` | Draft four carousels and the hero | 2026-12-11 |
+| `graphic-designer` | Build on the client brand kit | 2026-12-14 |

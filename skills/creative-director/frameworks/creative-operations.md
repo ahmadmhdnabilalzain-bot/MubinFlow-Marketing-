@@ -22,33 +22,37 @@ when review cycles overrun. Skip it for a single quick asset.
 
 ## Version control
 
-- File name: `client_asset_placement_language_v##_status`, for example
-  `rimal_launch-reel_9x16_ar_v03_approved`. Lowercase, hyphens inside
-  parts, two-digit versions.
-- Statuses: draft, review, approved, released, archived.
-- Only `approved` files may be exported to `released`.
-- Keep a version for each round; never overwrite. Archive on release.
+- File names follow the creative file name rule in the measurement
+  pack (naming conventions file): the asset id is the creative id, so
+  spend reports join to the asset. The same asset id sits in the
+  creative brief, the copy deliverable and the design deliverable.
+- Status goes in the artifact header, not the file name: draft, in
+  review, changes requested, signed off, released, superseded.
+- Only signed-off files go forward; a person makes the release.
+- Keep a version for each round; never overwrite. Mark old versions
+  superseded.
 
 ## Sign-off record
 
-Every approval is a `review-decision` with: asset and version,
-decision, criteria, rights line, cultural line, date, approver, and
-for client-facing work the account manager's countersignature. Store
+Every sign-off is a `review-decision` with: asset id and version,
+decision, criteria, rights line, cultural line, date and signer; for
+client-facing work the account manager signs it off in turn. Store it
 beside the file.
 
 ## Approval path
 
-1. Maker self-checks with the pre-handoff list.
-2. Creative director reviews
+1. Maker self-checks with the pre-handoff checklist.
+2. Creative director signs off or returns the asset
    ([review decision](../playbooks/review-decision.md)).
-3. Account manager signs off direction and guidelines.
-4. Client approves in writing (email or approval tool).
-5. Release.
+3. Account manager signs off direction and guidelines and prepares
+   them for release to the client.
+4. Client approval, in writing: who, when, where the proof is. A call
+   is a verbal note until written.
+5. Release, by a person (or inside a standing release).
 
-Client approval must be written; a call is a verbal note until
-written. Medical, financial and other regulated assets also need the
-client's technical sign-off (a doctor, a licensed adviser) and any
-regulator approval before release ([compliance](../../compliance/SKILL.md)).
+Regulated assets also need the client's expert and any regulator
+approval on record before release
+([compliance](../../compliance/SKILL.md)).
 
 ## Capacity and flow
 
@@ -70,5 +74,5 @@ regulator approval before release ([compliance](../../compliance/SKILL.md)).
 
 - Version confusion: two files named "final". Detect: no status
   suffix.
-- Verbal approvals. Detect: no written approval in the folder.
+- Verbal client approvals. Detect: no written approval in the folder.
 - Round creep. Detect: average rounds above three; fix the brief.

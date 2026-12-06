@@ -1,7 +1,18 @@
-# Template: creative-direction
+# Template: creative direction (`creative-direction`)
 
-The campaign concept document. It goes to the account manager for
-sign-off and then to the client. Length: six to ten pages or screens.
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `creative-director`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `creative-brief` v<n>, `marketing-strategy` v<n>,
+  `content-pillars` v<n>, `research-dossier` v<n>
+- Sign-off: `account-manager`, <date>
+- Client approval: <name and role>, <date>, <where the proof is>
+- Release: <who>, <date>, level <n> | standing release <name>
+
+The concept document. It goes to the account manager for sign-off, then
+to the client. Length: six to ten pages or screens.
 
 ## Structure
 
@@ -18,8 +29,9 @@ sign-off and then to the client. Length: six to ten pages or screens.
    distinctive (the swap test result), what stays fixed.
 5. **The story.** The lead film or sequence in beats
    ([story structures](../frameworks/story-structures.md)).
-6. **Executions by channel.** Table or list: channel, format, language,
-   hook, message, call to action, owner. Three hero executions plus the
+6. **Executions by channel.** Table or list: asset id (as in the
+   brief), channel, format, language, hook, message, call to action,
+   owner. Three hero executions plus the
    content system
    ([platform-native](../frameworks/platform-native-creative.md)).
 7. **Arabic and English.** How each language is written; where Arabic
@@ -34,5 +46,18 @@ sign-off and then to the client. Length: six to ten pages or screens.
     scopes.
 12. **Testing plan.** The hypothesis and variables with the performance
     team ([creative testing](../playbooks/creative-testing.md)).
-13. **Risks.** What could go wrong and the mitigation.
-14. **Decision wanted.** Approve, choose, or notes by a date.
+
+Risks and the decision wanted from the client (approve, choose, or
+notes by a date) are rows of Open items.
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Question, dependency or risk | `agent` | date |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| `agent` | action | date |

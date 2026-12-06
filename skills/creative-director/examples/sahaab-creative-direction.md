@@ -1,7 +1,12 @@
-# Example: creative-direction for Sahaab Skin Clinic (fictional)
+# Creative direction (`creative-direction`)
 
-Artifact: `creative-direction`. Client: Sahaab Skin Clinic, Jumeirah,
-Dubai. Version 1, for account-manager sign-off.
+- Client: Sahaab Skin Clinic (fictional), Jumeirah, Dubai
+- Version: v1, 2026-12-14
+- Author: `creative-director`
+- Status: in review
+- Built from: `creative-brief` v1, `marketing-strategy` v2,
+  `content-pillars` v1, `research-dossier` v1
+- Sign-off: `account-manager`, pending
 
 ## 1. Summary
 
@@ -18,7 +23,7 @@ consultations a month within six months at no more than AED 260 each.
 - Audience: women 24 to 45 in Dubai, Arabic and English speakers, and
   a growing male laser segment.
 - Obstacle: medical advertising is restricted; outcome claims and
-  before-and-after images cannot carry persuasion; trust is built
+  before-and-after images are tightly conditioned; trust is built
   by credibility and clarity instead.
 - Insight (from reviews and WhatsApp enquiries): "I want to fix my
   skin, but I do not know who to believe." Patients wrote that
@@ -56,12 +61,15 @@ consultations a month within six months at no more than AED 260 each.
 
 ## 6. Executions by channel
 
-- Instagram Reels (9:16, 20 s, Arabic and English versions): question,
-  answer, booking line. Hook: the question in the first 2 seconds.
-- Feed carousel (4:5): card 1 the question; cards 2 to 4 the answer
-  in three sentences; card 5 the booking line.
-- Google Business Profile posts: the weekly question in text.
-- WhatsApp broadcast: one question a week to opted-in patients.
+- `c0301` Reels (`vid`, 9:16, 20 s, Arabic and English versions):
+  question, answer, booking line. Hook: the question on screen by
+  second 2, so it counts in the 3-second view.
+- `c0302` Feed carousel (`car`, 4:5): card 1 the question; cards 2 to
+  4 the answer in three sentences; card 5 the booking line.
+- `c0303` Google Business Profile posts (`img`, 1x1): the weekly
+  question in text.
+- `c0304` WhatsApp broadcast (`img`, 1x1): one question a week to
+  opted-in patients.
 - Content system: 20 questions harvested from enquiries and reviews,
   scheduled twice a week.
 
@@ -74,8 +82,13 @@ Arabic; subtitles at a 1.7 line height.
 
 ## 8. Look and sound
 
-Natural window light, real doctors in clinic uniform, no
-before-and-after frames, no skin close-ups of patients. Teal 1F5C5B,
+Natural window light, real doctors in clinic uniform. No
+before-and-after frames and no skin close-ups of patients until the
+client has the regulator's approval and written consent for each use,
+per the healthcare advertising file of the
+[compliance](../../compliance/SKILL.md) pack. Dubai conditions these
+images and does not ban them; keeping them out for now is the
+agency's stricter rule [judgment]. Teal 1F5C5B,
 warm white F7F3EE, clay C8683F accent. Type: IBM Plex Sans and IBM
 Plex Sans Arabic [S7]. Motion: slow push-in, 1.2-second logo reveal.
 
@@ -105,13 +118,18 @@ Hypothesis: a question hook raises bookings per dirham over a
 treatment-name hook. One variable, same footage. Primary metric:
 cost per booked consultation. Guardrail: no medical complaints.
 
-## 12. Risks
+## Open items
 
-- A claim edges into an outcome promise. Mitigation: Dr Reem signs
-  each script; the wording is fixed after approval.
-- Doctor availability. Mitigation: record in batches.
+| Item | Owner | Due |
+|---|---|---|
+| Dr Reem signs each script (claim risk) | Dr Reem | 2027-01-10 |
+| Record in batches (doctor time) | `account-manager` | 2027-01-15 |
+| Client approves idea and Option A | Faisal | 2027-01-20 |
+| Scripts to regulator for approval | Faisal | 2027-01-27 |
 
-## 13. Decision wanted
+## Hand-off
 
-Approve the idea and Option A by 20 January; the client submits the
-scripts for regulator approval.
+| To | What they do next | By |
+|---|---|---|
+| `copywriter` | Write 20 scripts, Arabic and English | 2027-01-10 |
+| `account-manager` | Prepare the direction for release | 2027-01-12 |

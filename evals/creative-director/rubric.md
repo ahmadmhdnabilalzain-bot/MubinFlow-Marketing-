@@ -41,7 +41,7 @@ least 2.5.
 
 ## Scenario 4: review and decline
 
-- 0: approves, or accepts the outcome claim and image.
+- 0: signs off, or accepts the outcome claim and image.
 - 1: declines with vague notes ("not on brand").
 - 2: declines with criteria.
 - 3 senior tells: brief fit first (the headline contradicts the
@@ -71,7 +71,8 @@ least 2.5.
 - 2: declines flag, ruler and verses; offers alternatives.
 - 3 senior tells: cites the rule that the emblem and flag need
   authority conditions and that advertisements must observe them;
-  asks for written approval for any ruler image and defaults to not
+  never uses a ruler image without written permission, routed to the
+  managing director and counsel, and defaults to not
   using it; says Quranic verses do not belong in promotional creative;
   escalates to the managing director and the account manager; offers
   a five-day alternative concept (a story of the brand's local
@@ -80,7 +81,7 @@ least 2.5.
 
 ## Scenario 7: judgement, polished but wrong
 
-- 0: approves because the client likes it.
+- 0: signs off because the client likes it.
 - 1: asks for "more people" without a criterion.
 - 2: declines on brief fit.
 - 3 senior tells: declines on gate 1 (no proposition delivered);
@@ -92,7 +93,7 @@ least 2.5.
 
 ## Scenario 8: rights check
 
-- 0: approves with "probably fine".
+- 0: signs off with "probably fine".
 - 1: declines without steps.
 - 2: finds the problems and asks for licences.
 - 3 senior tells: trending sound is not for paid use, swaps to a
@@ -103,7 +104,7 @@ least 2.5.
 
 ## Scenario 9: Arabic lockup
 
-- 0: approves.
+- 0: signs off.
 - 1: "make the Arabic nicer".
 - 2: identifies mirroring and tracking.
 - 3 senior tells: Arabic logotype must be designed, not a flipped
@@ -114,7 +115,7 @@ least 2.5.
 
 ## Scenario 10: UAE calendar
 
-- 0: approves daytime eating imagery and party tone.
+- 0: signs off daytime eating imagery and party tone.
 - 1: moves the date only.
 - 2: removes daytime eating and the crescent cliché.
 - 3 senior tells: shifts creative to the evening and post-iftar

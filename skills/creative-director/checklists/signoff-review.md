@@ -1,6 +1,6 @@
-# Checklist: sign-off review (others' work)
+# Checklist: sign-off (others' work)
 
-Use before approving a `copy-deliverable`, `design-deliverable` or
+Use before signing off a `copy-deliverable`, `design-deliverable` or
 `video-brief`. A single failed item in "Must pass" is a decline.
 
 ## Must pass
@@ -9,9 +9,10 @@ Use before approving a `copy-deliverable`, `design-deliverable` or
   be restated in a sentence.
 - [ ] The source log lists every image, font, track, template and
   AI-generated element with a licence line.
-- [ ] Releases exist for every identifiable person.
-- [ ] No unapproved flag, emblem, ruler or religious imagery.
-- [ ] Regulated claims match the client's approved wording.
+- [ ] A signed consent form exists for every identifiable person.
+- [ ] No flag, emblem, ruler or religious imagery without written
+  permission on file.
+- [ ] Regulated claims match the wording the client's expert approved.
 - [ ] Arabic reads correctly, with joins intact and no letter-spacing.
 - [ ] Text contrast meets the guidelines' computed ratios.
 - [ ] Brand assets used per the guidelines.
@@ -24,7 +25,7 @@ Use before approving a `copy-deliverable`, `design-deliverable` or
 - [ ] Voice matches the guide; first line carries the hook.
 - [ ] Distinctiveness: with the logo covered, the asset is still
   recognisable.
-- [ ] File naming and version status follow
+- [ ] File naming and header status follow
   [creative operations](../frameworks/creative-operations.md).
 - [ ] Output sizes cover every placement in the brief.
 

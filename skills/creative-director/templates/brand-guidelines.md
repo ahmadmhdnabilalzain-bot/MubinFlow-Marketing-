@@ -1,7 +1,20 @@
-# Template: brand-guidelines
+# Template: brand guidelines (`brand-guidelines`)
+
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `creative-director`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `marketing-strategy` v<n>, `research-dossier` v<n>,
+  `copy-deliverable` v<n> (verbal identity section)
+- Sign-off: `account-manager`, <date>
+- Client approval: <name and role>, <date>, <where the proof is>
+- Release: <who>, <date>, level <n> | standing release <name>
 
 A small-business set runs 12 to 25 pages. Every rule is checkable and
-has a misuse example. Both scripts are specified throughout.
+has a misuse example. Both scripts are specified throughout. The
+copywriter drafts the verbal identity section (voice guide and
+messaging framework); the creative director owns and signs the whole.
 
 ## Structure
 
@@ -35,6 +48,18 @@ has a misuse example. Both scripts are specified throughout.
     or a page.
 12. **Rights.** Font licences, stock policy, music source, release
     rules, who holds the files.
-13. **Governance.** Who approves what, turnaround, version rules,
+13. **Governance.** Who signs off what, turnaround, version rules,
     contact, change log
     ([consistency](../playbooks/consistency-governance.md)).
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Question, dependency or risk | `agent` | date |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| `agent` | action | date |

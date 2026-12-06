@@ -7,7 +7,8 @@ submitted for sign-off, or a client-supplied asset needs checking.
 
 ## Inputs
 
-The deliverable and its source log, the `creative-brief`, the
+The `copy-deliverable`, `design-deliverable` or `video-brief` and its
+source log, the `creative-brief`, the
 `creative-direction`, `brand-guidelines`, previous
 `review-decision` notes.
 
@@ -25,8 +26,8 @@ The deliverable and its source log, the `creative-brief`, the
 4. **Check rights and culture** ([rights](rights-clearance.md),
    [cultural review](../checklists/cultural-review.md)).
 5. **Decide.** One of three:
-   - **Approve:** every gate passes.
-   - **Approve with changes:** only named, minor, mechanical fixes
+   - **Sign off:** every gate passes.
+   - **Sign off with changes:** only named, minor, mechanical fixes
      remain (typo, crop, contrast); the maker fixes and files without
      re-review.
    - **Decline:** a gate fails that changes the idea, hierarchy or
@@ -47,10 +48,10 @@ The deliverable and its source log, the `creative-brief`, the
 - Multiple small defects: group them under the criterion they break.
 - Maker has failed the same point twice: give the solution, not only
   the problem.
-- Asset is fine but you dislike it: approve and note a preference,
+- Asset is fine but you dislike it: sign off and note a preference,
   not a requirement.
-- Time pressure: approve with changes only for mechanical defects.
-  Never approve with unresolved rights questions.
+- Time pressure: sign off with changes only for mechanical defects.
+  Never sign off with unresolved rights questions.
 - A client-supplied asset that fails: say so politely with the
   specific criterion and an alternative.
 
@@ -70,7 +71,7 @@ the maker can make. "Make it better", "more premium", "pop" and
   copy replacing theirs without being asked.
 - Changing the standard between rounds. Detect: a new criterion
   appears in round 2.
-- Approval without rights line. Detect: field empty.
+- Sign-off without a rights line. Detect: field empty.
 
 ## Effort
 

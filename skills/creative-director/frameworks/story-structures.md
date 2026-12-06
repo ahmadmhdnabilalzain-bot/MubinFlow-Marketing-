@@ -41,8 +41,9 @@ work, where hierarchy matters more than sequence (see
 
 ## Rules for short formats
 
-- Put the hook in the first 3 seconds and design for sound off, then
-  add sound as a reward. Check the platform's own advice in
+- Land the hook by second 3, the window hook rate is measured in, and
+  design for sound off, then add sound as a reward. The windows are
+  explained in
   [platform-native creative](platform-native-creative.md).
 - One message per cut. If you need a second message, make a second cut.
 - Show the product in use before you show it on a pack shot.

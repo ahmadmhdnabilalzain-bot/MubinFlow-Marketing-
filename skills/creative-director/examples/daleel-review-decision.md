@@ -1,13 +1,14 @@
-# Example: review-decision for Daleel Home Care (fictional)
+# Review decision (`review-decision`)
 
-```
-REVIEW DECISION
-Client: Daleel Home Care   Asset: "Summer AC service" Reels ad
-Version: v02   Placement: Instagram Reels 9:16   Language: Arabic
-Date: 14 April   Reviewer: Creative Director
-Brief: "The technician has a name" (creative-brief, AC season)
-Decision: DECLINE
-```
+- Client: Daleel Home Care (fictional)
+- Version: v1, 2027-04-14
+- Author: `creative-director`
+- Status: changes requested
+- Built from: `design-deliverable` c0207 v02 (Reels 9x16, Arabic),
+  `creative-brief` "The technician has a name"
+
+Decision: DECLINE. Asset id c0207, placement Instagram Reels 9:16,
+language Arabic.
 
 ## What works
 
@@ -61,7 +62,16 @@ Arabic read by the Arabic copy lead on 14 April; no concerns. The
 "50% off" claim is an offer for the client to confirm; the account
 manager checks it with Khalid before release.
 
-## Next step
+## Open items
 
-Maker resubmits v03 by 16 April. Re-review limited to issues 1 to 5.
-Account manager informed; client-facing after v03 approval.
+| Item | Owner | Due |
+|---|---|---|
+| Fix issues 1 to 5, resubmit v03 | `graphic-designer` | 2027-04-16 |
+| Confirm the offer with Khalid | `account-manager` | 2027-04-15 |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| `graphic-designer` | Resubmit; limited re-review | 2027-04-16 |
+| `account-manager` | Informed; client-facing after v03 | 2027-04-16 |

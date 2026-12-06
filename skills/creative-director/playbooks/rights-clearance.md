@@ -7,7 +7,7 @@ Verified: 2026-12-06
 Any asset that contains stock, fonts, music, AI output, a recognisable
 person, a third-party mark, an embedded work of art or a commissioned
 element. Run before client presentation of finished work, and again
-before release.
+before it goes to the account manager for release.
 
 ## Inputs
 
@@ -40,9 +40,9 @@ asset's source log; client contracts.
    withdrawable [S32]. The cybercrime law's privacy offence covers
    photographing third parties when done with the intention of
    invading private or family life without consent [S33]. Our working
-   rule goes further: a signed release for everyone identifiable
+   rule goes further: a signed consent form for everyone identifiable
    [judgment].
-   Done when a signed release states purpose, media, duration, region
+   Done when a signed consent form states purpose, media, duration, region
    and withdrawal route.
 6. **Commissioned work.** Rights transfers must be in writing and
    specify right, purpose, duration and place; authors keep moral
@@ -68,7 +68,7 @@ asset's source log; client contracts.
 
 ## Quality gate
 
-No asset is approved without a complete source log. A missing line is
+No asset is signed off without a complete source log. A missing line is
 a decline.
 
 ## Output
@@ -82,7 +82,7 @@ and an updated source log kept with the files.
   log shows a use not named in the licence.
 - Template elements from a design tool with their own terms. Detect:
   the template's licence is not in the log.
-- Model release without withdrawal clause. Detect: read the clause.
+- Consent form without a withdrawal clause. Detect: read the clause.
 
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.

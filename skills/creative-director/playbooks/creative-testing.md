@@ -33,12 +33,12 @@ lead.
 5. **Set the design.** Same budget per variant [S16]; 2 to 5 variants;
    run for at least a full cycle of the buying week, with test spend
    capped at about a fifth of the budget [S44]. Confirm the
-   platform's current test tool limits in its help centre. Check
-   duration and sample with
-   [measurement](../../measurement/SKILL.md). Working rule: do not
-   call a test before 7 days and before each variant has at least 50
-   conversions on the primary metric [judgment]; with fewer, report
-   "no difference" and rerun longer.
+   platform's current test tool limits in its help centre. Fix the
+   sample size and the stop date in the test plan with the sample-size
+   method in the test statistics file of the
+   [measurement](../../measurement/SKILL.md) pack, and do not call the
+   test before that date. A test that cannot reach the size is
+   reported as "no difference", never as a winner.
 6. **Pre-agree the decision rule:** the winner needs a stated margin on
    the primary metric and no loss on the guardrails: purchase quality
    (for a store, the cash-on-delivery or prepaid share and refusal

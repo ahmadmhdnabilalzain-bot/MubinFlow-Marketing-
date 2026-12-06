@@ -42,7 +42,7 @@ assets, competitor set, languages and markets.
     English.
 12. **Test:** hand the guidelines to a maker who has not seen the
     brand and ask for three assets. Done when at least two of three
-    pass the sign-off list.
+    pass the sign-off checklist.
 13. **Deliver** a short PDF or web page, plus the asset library.
 
 ## What a small business needs, and what is theatre

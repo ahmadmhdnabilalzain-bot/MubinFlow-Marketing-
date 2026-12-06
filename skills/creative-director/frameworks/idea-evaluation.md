@@ -4,7 +4,7 @@
 
 Use it when choosing between two or more concepts, or when a client
 asks "why this one?". Skip it for execution decisions inside an
-approved idea; use the [critique method](critique-method.md).
+signed-off idea; use the [critique method](critique-method.md).
 
 ## The four gates
 

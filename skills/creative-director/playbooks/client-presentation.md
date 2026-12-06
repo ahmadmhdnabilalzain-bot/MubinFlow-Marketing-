@@ -22,14 +22,15 @@ idea serves, the rights and cultural records, the budget.
 4. **Present two options at most,** with a recommendation and the
    reason from the strategy
    ([idea evaluation](../frameworks/idea-evaluation.md)).
-5. **State the decision wanted:** approve, choose, or give notes by a
-   date. Done when the client knows what "yes" commits them to.
+5. **State the decision wanted:** client approval, a choice, or notes
+   by a date. Done when the client knows what "yes" commits them to.
 6. **Take feedback in a structure:** capture each comment, ask "what
    problem does that solve?", and sort it into: strategy, craft,
    taste, risk.
 7. **Respond within a day** in writing: what changes, what stays and
    why, what is out of scope.
-8. **Record** the approval in writing; update `review-decision`.
+8. **Record** the client approval in writing (who, when, where the
+   proof is); update `review-decision`.
 
 ## Handling subjective feedback
 
@@ -67,7 +68,7 @@ recommendation; the response note matches the discussion.
 
 ## Output
 
-An approval or note record attached to the `review-decision` file.
+A client approval or note record attached to the `review-decision` file.
 
 ## Failure modes
 
