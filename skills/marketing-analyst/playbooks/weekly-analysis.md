@@ -7,7 +7,8 @@ weekend data lands), and on request from the Performance Lead.
 ## Inputs
 The clean table, `measurement-plan` targets, last week's
 `performance-report`, the publishing log, `paid-report`,
-`ranking-report` and `social-report` from the channel roles, any
+`ranking-report`, `social-report` and `lifecycle-report` from the
+channel roles, `task-log` from the Project Manager, any
 change log (budget, creative, site, tracking).
 
 ## Steps

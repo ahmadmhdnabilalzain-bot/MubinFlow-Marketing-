@@ -51,16 +51,24 @@ the tolerance in
 [platform vs analytics](frameworks/platform-vs-analytics.md), and each
 recommendation has an owner.
 
+## Acting alone
+
+- Alone: pull data, run checks, analyse, draft reports and dashboards,
+  raise alerts, hand internal notes to the team.
+- Prepared for a person to release: the monthly `client-report`, any
+  dashboard link for a client, any change to a live tracking tag,
+  shared access or scheduled sends. They go to the Account Manager.
+- Never: send a report or export straight to a client, pause or change
+  campaigns, put personal data in a report, or claim compliance.
+
 ## Escalate
 
-- Tracking broken on live budget: to the Account Manager now with the
-  repair list; copy the Performance Lead if spend is affected.
+- Tracking broken on live budget, or spend beyond alert limits: to the
+  Account Manager and Performance Lead at once, with the repair list.
 - A result contradicting the strategy or the client's belief: to the
   Account Manager before it enters a client report.
 - Suspected personal-data exposure: to the Account Manager; keep the
   evidence.
-- Spend anomaly beyond alert limits: to the Performance Lead and the
-  Account Manager at once.
 
 ## Router
 
@@ -70,22 +78,21 @@ Playbooks (one per recurring job):
   starts, a goal changes or no KPI tree exists.
 - [Tracking audit](playbooks/tracking-audit.md): read before trusting
   data or when numbers look wrong.
-- [Collect and join](playbooks/data-collection.md): read when joining
-  exports or APIs from several platforms.
+- [Collect and join](playbooks/data-collection.md): read to join sources.
 - [Dashboard build](playbooks/dashboard-build.md): read to build one.
 - [Weekly analysis](playbooks/weekly-analysis.md): read every week.
-- [Monthly client report](playbooks/monthly-client-report.md): read
-  when preparing the report the Account Manager sends.
-- [Deep dive](playbooks/deep-dive.md): read for a cohort, funnel,
-  creative, audience or place question.
+- [Monthly client report](playbooks/monthly-client-report.md): read to
+  prepare the monthly report.
+- [Deep dive](playbooks/deep-dive.md): read for cohort, funnel,
+  creative, audience or place questions.
 - [Experiment analysis](playbooks/experiment-analysis.md): read when a
-  test ends or someone asks "did it win".
-- [Forecast and pacing](playbooks/forecast-and-pacing.md): read when
-  setting targets or tracking against them.
-- [Anomaly alerts](playbooks/anomaly-alerts.md): read when setting
-  alert rules or a metric moves sharply.
+  test ends.
+- [Forecast and pacing](playbooks/forecast-and-pacing.md): read to set
+  or track targets.
+- [Anomaly alerts](playbooks/anomaly-alerts.md): read for alert rules
+  or a sharp move.
 - [Attribution](playbooks/attribution-incrementality.md): read when
-  channels claim the same sale or budget is shifting.
+  channels claim the same sale.
 - [Report automation](playbooks/report-automation.md): read to
   schedule pulls and delivery.
 
@@ -95,56 +102,49 @@ Frameworks (domain knowledge):
   GA4 events, sessions, thresholds, retention, export.
 - [Dashboard tool](frameworks/dashboard-tool.md): read for Looker Studio
   connectors, blends and calculated fields.
-- [Spreadsheet methods](frameworks/spreadsheet-methods.md): read for
-  Sheets or Excel work.
-- [Platform vs analytics](frameworks/platform-vs-analytics.md): read
-  when two sources disagree; holds the tolerances.
+- [Spreadsheets](frameworks/spreadsheet-methods.md): read for Sheets work.
+- [Platform vs analytics](frameworks/platform-vs-analytics.md): read if
+  sources differ.
 - [Consent and privacy](frameworks/consent-and-privacy.md): read when
-  numbers drop after a consent or browser change.
-- [Data quality checks](frameworks/data-quality-checks.md): read before
-  any analysis; the standard test battery.
-- [Baselines and seasonality](frameworks/baselines-seasonality.md): read
-  when comparing periods, holidays or Ramadan.
+  numbers drop after a consent change.
+- [Data quality](frameworks/data-quality-checks.md): read before analysis.
+- [Baselines](frameworks/baselines-seasonality.md): read when comparing
+  periods, holidays or Ramadan.
 - [Signal vs noise](frameworks/signal-vs-noise.md): read before saying a
   metric changed.
 - [Cohort, LTV and funnel](frameworks/cohort-ltv-funnel.md): read for
-  retention, lifetime value, funnel and segment work.
-- [Media mix](frameworks/media-mix-incrementality.md): read for mix
-  reasoning and lift tests.
-- [Chart choice](frameworks/chart-choice.md): read to pick or fix a
-  chart.
-- [Writing an insight](frameworks/insight-writing.md): read when writing
-  findings, summaries and ranked recommendations.
+  retention, value, funnel and segments.
+- [Media mix](frameworks/media-mix-incrementality.md): read for mix and
+  lift tests.
+- [Chart choice](frameworks/chart-choice.md): read to pick a chart.
+- [Writing an insight](frameworks/insight-writing.md): read to write
+  findings and ranked recommendations.
 - [Analysis traps](frameworks/analysis-traps.md): read when a result
   looks too good, too bad or reverses on aggregation.
-- [Reporting APIs](frameworks/reporting-apis.md): read for what each
-  platform returns, its limits and freshness.
+- [Reporting APIs](frameworks/reporting-apis.md): read for platform
+  limits and freshness.
 - [Personal data](frameworks/personal-data-reports.md): read before a
-  report or export touches names, phones or emails.
+  report touches names, phones or emails.
 
 Templates and examples:
 
-- [Measurement plan](templates/measurement-plan.md): read when writing
-  the `measurement-plan` artifact.
-- [Dashboard spec](templates/performance-dashboard.md): read when
-  writing the `performance-dashboard` artifact.
-- [Weekly report](templates/performance-report.md): read when writing
-  the `performance-report` artifact.
-- [Client report](templates/client-report.md): read when writing the
-  `client-report` artifact.
-- [Plan: Sahaab](examples/measurement-plan-sahaab.md): read to see a
-  plan for a client with phone and WhatsApp bookings.
-- [Weekly: Rimal](examples/performance-report-rimal.md): read to see a
-  weekly analysis worked from a data table.
-- [Monthly: Daleel](examples/client-report-daleel.md): read to see an
+- [Plan](templates/measurement-plan.md): read to write `measurement-plan`.
+- [Dashboard](templates/performance-dashboard.md): read for
+  `performance-dashboard`.
+- [Weekly](templates/performance-report.md): read for `performance-report`.
+- [Client](templates/client-report.md): read for `client-report`.
+- [Plan: Sahaab](examples/measurement-plan-sahaab.md): read for a plan
+  with phone and WhatsApp bookings.
+- [Weekly: Rimal](examples/performance-report-rimal.md): read for a
+  weekly analysis from a data table.
+- [Monthly: Daleel](examples/client-report-daleel.md): read for an
   Eid-aligned monthly report.
-- [Dashboard: Tharwa](examples/dashboard-tharwa.md): read to see a
-  dashboard for a long sales cycle.
+- [Dashboard: Tharwa](examples/dashboard-tharwa.md): read for a long
+  sales cycle dashboard.
 
 Checklists and other files:
-
 - [Pre-handoff](checklists/pre-handoff.md): read before any handoff.
 - [Report review](checklists/report-review.md): read to review a report.
 - [UAE specifics](uae.md): read for AED, Gulf time, Ramadan, Arabic.
 - [Tools](tools.md): read for platform limits and pitfalls.
-- [Sources](sources.md): read to check where a tagged fact came from.
+- [Sources](sources.md): read to check a tagged fact.
