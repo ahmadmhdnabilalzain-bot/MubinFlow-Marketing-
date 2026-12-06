@@ -4,7 +4,8 @@ import {
   MarketingConnection, MarketingPlatformId, MarketingWayIn, marketingData,
 } from "@payroll/contract";
 import {
-  marketingHolds, marketingOk, marketingRefuse, type MarketingConnector,
+  marketingHolds, marketingIsPlainText, marketingOk, marketingRefuse,
+  type MarketingConnector,
 } from "../ports";
 import type { MarketingConnectorCtx } from "./connector-ctx";
 
@@ -36,7 +37,8 @@ export function marketingLinks(ctx: MarketingConnectorCtx): Links {
   };
   const ops: Links = {
     link: async (_cap, client, i) => {
-      const label = marketingData(200).safeParse(i?.accountLabelData);
+      const label = marketingData(200).refine(marketingIsPlainText)
+        .safeParse(i?.accountLabelData);
       const four = String(i?.credential).replace(/[^A-Za-z0-9]/g, "").slice(-4);
       if (!MarketingPlatformId.safeParse(i?.platform).success
         || !MarketingWayIn.safeParse(i?.wayIn).success || !label.success

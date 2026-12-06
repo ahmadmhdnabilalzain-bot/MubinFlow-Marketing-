@@ -11,7 +11,8 @@ import {
   marketingFilsToMoney, marketingMoneyToFils,
 } from "@payroll/engine/marketing";
 import {
-  marketingCopy, marketingGuard, marketingHolds, marketingOk,
+  marketingCopy, marketingGuard, marketingHolds, marketingIsKey,
+  marketingIsRef, marketingLooksLikeCardNumber, marketingOk,
   marketingRefuse, type MarketingClock, type MarketingPayments,
   type MarketingPaymentsCode,
 } from "../ports";
@@ -34,25 +35,14 @@ type Memo = { code?: MarketingPaymentsCode; charge?: Charge;
   keep: boolean; timedOut?: boolean };
 type Slot = { shape: string; done: Promise<Memo> };
 
-const digits = (s: string) => (s.match(/\d/g) ?? []).length;
-/** Text that could be a card number: eleven digits or more, however
- * they are spaced. */
-const cardLike = (s: string) => digits(s) >= 11;
-const REF = /^[A-Za-z0-9_-]{4,80}$/;
 const text = (v: unknown): v is string => typeof v === "string";
 
-function check(...inputs: unknown[]) {
-  if (!inputs.every(text)) {
-    return marketingRefuse("invalid-input", "text was expected");
-  }
-  if ((inputs as string[]).some(cardLike)) {
-    return marketingRefuse("card-number-refused",
-      "only the provider's reference is kept, never a card number");
-  }
-  return null;
+/** Ids and keys are checked by shape, and a card number has none. */
+function shapes(keys: unknown[], refs: unknown[]) {
+  return keys.every(marketingIsKey) && refs.every(marketingIsRef)
+    ? null : marketingRefuse("invalid-input", "a key or a reference "
+      + "is not in its shape");
 }
-
-const keyOk = (k: unknown) => text(k) && k.length >= 8 && k.length <= 120;
 const bad = (m: string) => marketingRefuse("invalid-input", m);
 
 /** Makes a demo provider; `test` holds its hands. */
@@ -118,9 +108,13 @@ export function marketingDemoPayments(clock: MarketingClock):
       });
   const port: MarketingPayments = {
     saveCard: async (client, input) => {
-      const x = check(input?.providerRef);
+      if (text(input?.providerRef)
+        && marketingLooksLikeCardNumber(input.providerRef)) {
+        return marketingRefuse("card-number-refused",
+          "only the provider's reference is kept, never a card number");
+      }
+      const x = shapes([], [input?.providerRef]);
       if (x) return x;
-      if (!REF.test(input.providerRef)) return bad("not a provider reference");
       const cardRef = `card_${(++n).toString(36)}`;
       cards.set(cardRef, client);
       return marketingOk({ cardRef });
@@ -129,11 +123,10 @@ export function marketingDemoPayments(clock: MarketingClock):
       if (!marketingHolds(cap, "billing")) {
         return marketingRefuse("not-permitted", "billing alone charges");
       }
-      const x = check(i?.idempotencyKey, i?.cardRef);
+      const x = shapes([i?.idempotencyKey], [i?.cardRef]);
       if (x) return x;
-      if (!keyOk(i.idempotencyKey)
-        || !MarketingPositiveMoney.safeParse(i.amount).success) {
-        return bad("key or amount");
+      if (!MarketingPositiveMoney.safeParse(i.amount).success) {
+        return bad("amount");
       }
       if (cards.get(i.cardRef) !== client) {
         return marketingRefuse("not-found", "no such card for this client");
@@ -144,11 +137,10 @@ export function marketingDemoPayments(clock: MarketingClock):
       if (!marketingHolds(cap, "billing")) {
         return marketingRefuse("not-permitted", "billing alone refunds");
       }
-      const x = check(i?.idempotencyKey, i?.providerRef);
+      const x = shapes([i?.idempotencyKey], [i?.providerRef]);
       if (x) return x;
-      if (!keyOk(i.idempotencyKey)
-        || !MarketingPositiveMoney.safeParse(i.amount).success) {
-        return bad("key or amount");
+      if (!MarketingPositiveMoney.safeParse(i.amount).success) {
+        return bad("amount");
       }
       const ch = charges.get(i.providerRef);
       if (!ch) return marketingRefuse("not-found", "no such charge");
@@ -158,7 +150,7 @@ export function marketingDemoPayments(clock: MarketingClock):
       return refund(client, ch, i);
     },
     readCharge: async (client, ref) => {
-      const x = check(ref);
+      const x = shapes([], [ref]);
       if (x) return x;
       const ch = charges.get(ref);
       if (!ch) return marketingRefuse("not-found", "no such charge");
