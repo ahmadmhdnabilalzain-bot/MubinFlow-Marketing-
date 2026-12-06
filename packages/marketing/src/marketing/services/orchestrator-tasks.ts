@@ -1,0 +1,91 @@
+// The task of a step: made once, run once, and never run again when
+// the step stayed open after its run.
+import type { MarketingAgentId, MarketingTask } from "@payroll/contract";
+import {
+  marketingLifecycleRow, type MarketingStep,
+} from "@payroll/engine/marketing";
+import {
+  marketingOk, marketingRefuse, type MarketingAnswer, type MarketingStore,
+} from "../ports";
+import type { MarketingView } from "./orchestrator-facts";
+import { marketingTaskId, marketingTodoOf } from "./orchestrator-todo";
+
+/** What became of a step's task. */
+export type MarketingTaskOutcome =
+  | { kind: "run"; task: MarketingTask }
+  | { kind: "stopped"; task: string; why: string; first: boolean };
+
+type Out = MarketingAnswer<{ outcome: MarketingTaskOutcome },
+  "store-failed">;
+type Step = MarketingAnswer<{ outcome: MarketingTaskOutcome }, string>;
+const say = (outcome: MarketingTaskOutcome): Step => marketingOk({ outcome });
+
+function builtFrom(s: MarketingStep, v: MarketingView) {
+  if (s.kind !== "start") return [{ artifact: s.artifact,
+    version: s.version }];
+  const needs = marketingLifecycleRow(s.artifact)?.needs ?? [];
+  return needs.flatMap((n) => v.have.filter((h) => h.artifact
+    === n.artifact).sort((a, b) => b.version - a.version).slice(0, 1)
+    .map((h) => ({ artifact: h.artifact, version: h.version })));
+}
+
+function openItems(s: MarketingStep, v: MarketingView): string[] {
+  if (s.kind !== "submit") return [];
+  const d = v.docs.find((x) => x.envelope.artifact === s.artifact
+    && x.envelope.version === s.version);
+  return (d?.envelope.openItems ?? []).slice(0, 8)
+    .map((o) => o.item.slice(0, 200));
+}
+
+/** Makes the step's task if it is not there, in one transaction, and
+ * says whether to run it. A task that ran and left its step open is
+ * stopped, once. */
+export async function marketingEnsureTask(store: MarketingStore,
+  client: string, s: MarketingStep, v: MarketingView, now: string):
+  Promise<Out> {
+  const agent = s.by as MarketingAgentId;
+  const id = marketingTaskId(client, s);
+  const r = await store.transaction(client, async (tx): Promise<Step> => {
+    const got = await tx.get(client, "task", id);
+    if (got.ok) return decide(tx, client, got.record, got.version);
+    const task: MarketingTask = { id, client, agent, artifact: s.artifact,
+      todo: marketingTodoOf(s, openItems(s, v)),
+      builtFrom: builtFrom(s, v), period: s.period ?? v.period,
+      state: "queued", createdAt: now };
+    const w = await tx.create(client, "task", task);
+    return w.ok ? say({ kind: "run", task })
+      : marketingRefuse("store-failed", w.message);
+  });
+  return r.ok ? r : marketingRefuse("store-failed", r.message);
+}
+
+async function decide(tx: Parameters<Parameters<
+  MarketingStore["transaction"]>[1]>[0], client: string,
+task: MarketingTask, version: number): Promise<Step> {
+  if (task.state === "queued" || task.state === "running") {
+    return say({ kind: "run", task });
+  }
+  if (task.state === "done") {
+    const w = await tx.replace(client, "task",
+      { ...task, state: "waiting-for-person" }, version);
+    if (!w.ok) return marketingRefuse("store-failed", w.message);
+    return say({ kind: "stopped", task: task.id, first: true,
+      why: "it ran and the step is still open" });
+  }
+  return say({ kind: "stopped", task: task.id, first: false,
+    why: task.state === "failed" ? "its run failed" : "it waits" });
+}
+
+/** Sets a task's state; the version read is the one replaced. */
+export async function marketingSetTask(store: MarketingStore,
+  client: string, id: string, state: MarketingTask["state"]):
+  Promise<MarketingAnswer<object, "store-failed">> {
+  const r = await store.transaction(client, async (tx) => {
+    const t = await tx.get(client, "task", id);
+    if (!t.ok) return marketingRefuse("store-failed", t.message);
+    const w = await tx.replace(client, "task", { ...t.record, state },
+      t.version);
+    return w.ok ? marketingOk() : marketingRefuse("store-failed", w.message);
+  });
+  return r.ok ? marketingOk() : marketingRefuse("store-failed", r.message);
+}

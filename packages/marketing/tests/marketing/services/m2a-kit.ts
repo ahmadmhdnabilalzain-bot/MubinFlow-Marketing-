@@ -1,0 +1,162 @@
+// What the tool host and orchestrator tests share: a host whose agents
+// are scripted, a client with a signed-off brief and no plan, and the
+// documents the scripts submit, made from the contract's fixtures.
+import {
+  MARKETING_ACTION_CLASSES, MARKETING_ARTIFACTS, MarketingOperatorSettings,
+  type MarketingTask,
+} from "@payroll/contract";
+import {
+  loadFixture,
+} from "../../../../contract/tests/marketing-fixture";
+import { marketingApplyMove } from "@payroll/engine/marketing";
+import {
+  marketingFixture, marketingFlagger, marketingMemoryHost, marketingMeter,
+  marketingReadView,
+  marketingOrchestrator, marketingScriptedClassifier, marketingSeedClient,
+  marketingToolHost, type MarketingOrchestratorOptions,
+  type MarketingScript,
+} from "../../../src/marketing";
+
+export const DATE = "2026-12-06";
+export const PERIOD = "2026-12";
+export const CLIENT = "demo-bakery";
+/** A stand-in for the engine's Arabic rule, which is not merged yet. */
+export const carriesArabic = (b: unknown): boolean =>
+  /[؀-ۿ]/.test(JSON.stringify(b ?? ""));
+
+type Fixture = { envelope: Record<string, unknown>; body: unknown };
+const read = (a: string): Fixture => loadFixture(a) as Fixture;
+
+/** A document of the fixtures as an agent would submit it. */
+export function submission(artifact: string, version: number, as:
+  "draft" | "for-review", client = CLIENT) {
+  const f = read(artifact);
+  const { signOff: _s, approval: _a, clientApproval: _c, release: _r,
+    ...rest } = f.envelope;
+  const row = MARKETING_ARTIFACTS.find((a) => a.id === artifact);
+  return { document: { envelope: { ...rest, client, version, date: DATE,
+    author: row?.producer, reviews: [],
+    status: as === "draft" ? "draft" : "in-review" }, body: f.body }, as };
+}
+
+type Todo = { step: string; artifact: string; version: number;
+  key?: string; period?: string };
+
+function callsFor(t: MarketingTask, todo: Todo) {
+  const row = MARKETING_ARTIFACTS.find((a) => a.id === todo.artifact);
+  const ref = { artifact: todo.artifact, version: todo.version };
+  const client = t.client;
+  switch (todo.step) {
+    case "start": return [{ tool: "artifact_submit" as const, input:
+      submission(todo.artifact, todo.version, row?.signOff === null
+        ? "draft" : "for-review") }];
+    case "submit": return [{ tool: "artifact_submit" as const, input:
+      submission(todo.artifact, todo.version + 1, "for-review") }];
+    case "review": return [{ tool: "review_record" as const,
+      input: { client, ref, verdict: "agree" } }];
+    case "sign-off": case "approve": return [{ tool: "signoff_decide" as
+      const, input: { client, ref, decision: "pass", openItems: [],
+      kind: todo.step === "approve" ? "approval" : "sign-off" } }];
+    case "show": {
+      const c = MARKETING_ACTION_CLASSES.find((k) => k.owner === row?.producer
+        && k.kind === "shown-to-client" && k.inProduct);
+      return [{ tool: "release_request" as const, input: { client,
+        action: c?.id, summary: "Show it", ref } }];
+    }
+    default: return [];
+  }
+}
+
+/** The script of an agent on a task: what the step asks, done once. */
+export function scriptOf(t: MarketingTask): MarketingScript {
+  const todo = JSON.parse(t.todo) as Todo;
+  return { calls: callsFor(t, todo) as MarketingScript["calls"],
+    usage: { inputTokens: 100, outputTokens: 50, cachedTokens: 0 },
+    actualCost: 1000 };
+}
+
+/** A host with a client that has a signed-off brief and no plan. */
+export async function m2aRig(more: {
+  script?: (t: MarketingTask) => MarketingScript | undefined;
+  orchestrator?: MarketingOrchestratorOptions;
+  store?: (s: any) => any;
+} = {}) {
+  const host = marketingMemoryHost({ scriptFor: (t) =>
+    (more.script ?? scriptOf)(t) });
+  await marketingSeedClient(host);
+  const { store } = host.ports;
+  const sw = await store.get(CLIENT, "switch", CLIENT);
+  if (!sw.ok) throw new Error(sw.message);
+  await store.replace(CLIENT, "switch", { ...sw.record, planApproved: false,
+    pauses: [], level: 0 }, sw.version);
+  const brief = read("client-brief");
+  const { release: _r, ...env } = brief.envelope;
+  const put = await store.create(CLIENT, "document", { client: CLIENT,
+    body: brief.body, envelope: { ...env, client: CLIENT, version: 1,
+      status: "signed-off", date: DATE,
+      signOff: { by: "account-manager", date: DATE },
+      clientApproval: { name: "Faisal", role: "Operations manager",
+        date: DATE, proof: "Email" } } });
+  if (!put.ok) throw new Error(put.message);
+  const ports = host.ports;
+  const settings = MarketingOperatorSettings.parse(
+    marketingFixture("operator-settings"));
+  const meter = marketingMeter(ports, async () => settings);
+  const flagger = marketingFlagger({ ...ports,
+    classifier: marketingScriptedClassifier(() => undefined) });
+  const tools = marketingToolHost(ports, flagger, { carriesArabic });
+  const make = (o: MarketingOrchestratorOptions = {}) =>
+    marketingOrchestrator(ports, { worker: host.capabilities.worker, tools,
+      meter, carriesArabic }, { ...more.orchestrator, ...o });
+  return { host, ports, meter, flagger, tools, make, client: CLIENT };
+}
+export type M2aRig = Awaited<ReturnType<typeof m2aRig>>;
+
+/** The documents of the client, as `artifact@version status`. */
+export async function stateOf(r: M2aRig): Promise<string[]> {
+  const l = await r.ports.store.list(CLIENT, "document");
+  if (!l.ok) throw new Error(l.message);
+  return l.records.map((x) => `${x.record.envelope.artifact}@`
+    + `${x.record.envelope.version} ${x.record.envelope.status}`).sort();
+}
+
+/** The client's approval of the documents named, by the engine's own
+ * move: what M2b's release queue will do, here done directly. */
+export async function approveAsClient(r: M2aRig,
+  steps: readonly { artifact: string; version: number }[]) {
+  const v = await marketingReadView(r.ports, r.ports.store, CLIENT, PERIOD);
+  if (!v.ok) throw new Error(v.message);
+  for (const s of steps) {
+    const key = `${s.artifact}/${s.version}`;
+    const g = await r.ports.store.get(CLIENT, "document", key);
+    if (!g.ok) throw new Error(g.message);
+    const m = marketingApplyMove(g.record.envelope, { kind:
+      "client-approve", name: "Faisal", role: "Operations manager",
+      date: DATE, proof: "The strategy screen" }, { today: DATE,
+      major: v.view.major, newerSignedOff: false });
+    if (!m.ok) throw new Error(m.message);
+    const w = await r.ports.store.replace(CLIENT, "document", {
+      ...g.record, envelope: m.envelope }, g.version);
+    if (!w.ok) throw new Error(w.message);
+  }
+}
+
+/** The requests that call for every triggered document of the closure. */
+export const REQUESTS = ["work-request", "creative-brief",
+  "creative-direction"].map((artifact) => ({ id: "req-1", artifact }));
+
+/** Walks, lets the client approve what waits for its approval, and
+ * walks again, until nothing more is made. */
+export async function walkAll(r: M2aRig,
+  o: MarketingOrchestratorOptions = {}) {
+  const orch = r.make({ requests: async () => REQUESTS, ...o });
+  let last: Awaited<ReturnType<typeof orch.runClient>> | undefined;
+  for (let i = 0; i < 40; i += 1) {
+    last = await orch.runClient({ client: CLIENT, period: PERIOD });
+    if (!last.ok) break;
+    const ask = last.walk.waiting.filter((s) => s.kind === "client-approve");
+    if (ask.length === 0 && last.walk.ran.length === 0) break;
+    if (ask.length > 0) await approveAsClient(r, ask);
+  }
+  return last;
+}
