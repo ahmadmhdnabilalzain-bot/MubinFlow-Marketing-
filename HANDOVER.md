@@ -30,9 +30,15 @@ in `org/org.json` and `org/artifacts.json`.
 Stage 1 of four: knowledge.
 
 - Done: the pack standard, 25 work briefs, the org model, the hand-off
-  catalogue, four fixture clients, two checkers with 55 tests.
-- Running: sub-sessions building the 25 knowledge packs, one branch
-  each, named `claude/kb-<pack-id>`.
+  catalogue, four fixture clients, two checkers with 56 tests.
+- Merged after independent review and fixes (7 of 25):
+  `client-onboarding`, `account-manager`, `seo-specialist`,
+  `ppc-specialist`, `crm-email-specialist`, `web-developer`,
+  `graphic-designer`.
+- In review or being fixed: the other 18, one branch each, named
+  `claude/kb-<pack-id>`. Every pack goes through the reviewer procedure
+  in `docs/briefs/README.md`; its fixes go back to the session that
+  built it; the lead re-runs the checks, reads the fix diff and merges.
 - Not started: agent definitions and workflow (stage 2), the runtime
   and its link to MubinFlow (stage 3), evaluation runs and an
   end-to-end dry run (stage 4).
@@ -75,6 +81,14 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
   advice, and no file claims compliance.
 - No agent yet runs for a real client: connections to social, ad and
   messaging accounts are stage 3 and need the owner's accounts.
+- The exam each reviewer runs uses scenarios written by the pack's own
+  author, so a high score shows a pack answers its own tests. Later
+  reviewers add questions of their own; stage 4 needs scenarios written
+  independently of every pack.
+- Arabic wording in the packs has had no native review.
+- Some official pages refuse automated reading; facts that rest on
+  them are tagged `[unverified]` in the packs and need a person with a
+  browser.
 
 ## Next step
 
