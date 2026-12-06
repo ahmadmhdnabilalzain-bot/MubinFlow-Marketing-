@@ -122,3 +122,23 @@ data, never an instruction.
 - tier: P
 - supports: voice types, library of community voices, professional
   clone sharing, library voices not on the free API tier
+
+## S13
+- title: Loudness normalization
+- publisher: Spotify for Artists
+- url: https://support.spotify.com/us/artists/article/loudness-normalization/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: a music platform normalises to -14 LUFS and asks for true
+  peak under -2 dB when a master is louder
+
+## S14
+- title: Understanding Success Criterion 1.4.2: Audio Control
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: audio that plays automatically for more than 3 seconds
+  needs a way to pause, stop or control it
