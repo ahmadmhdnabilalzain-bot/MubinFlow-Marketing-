@@ -56,11 +56,13 @@ pricing change. A decision left past its time is a decision to approve
 only if the owner has delegated that explicitly; otherwise the item goes
 to the escalation list. [judgment]
 
-## Decision note
+## Recording a decision
 
-Write four lines: the decision, the reason, who is told, and the trigger
-that would reverse it. File it with the artifact. A decision without a
-reversal trigger is a habit, not a decision.
+A decision on an artifact is its Sign-off or Approval line. When work
+is returned, add one Open items row per change with owner and due date.
+For a decision with no artifact, write four lines: the decision, the
+reason, who is told, and the trigger that would reverse it. A decision
+without a reversal trigger is a habit, not a decision.
 
 ## When the standard move is wrong
 

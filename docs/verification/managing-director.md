@@ -19,7 +19,7 @@ ids; items not confirmed on an opened page carry `[unverified]`.
   frameworks/pricing-models.md
 - New business, qualification, no free strategy:
   playbooks/win-new-business.md, frameworks/pitch-qualification.md
-- Strategy sign-off: playbooks/strategy-signoff.md,
+- Strategy approval: playbooks/strategy-approval.md,
   frameworks/quality-governance.md
 - Monthly review and scorecard: playbooks/monthly-agency-review.md,
   templates/agency-scorecard.md
@@ -56,6 +56,19 @@ ids; items not confirmed on an opened page carry `[unverified]`.
 - Second pass: VAT thresholds, filing period, Small Business Relief,
   e-invoicing dates, Google Partner requirements, federal supplier
   documents and the Promethean margins were re-opened and match.
+
+## Alignment pass
+
+- Strategy: reviews by the Creative Director and Performance Lead,
+  sign-off by the Account Manager, approval by the Managing Director
+  when major (the five conditions in `org/org.json`), then client
+  approval. Sending to the client is a release by a person.
+- `## Acting alone` uses the four columns; release levels 0 to 2
+  replace the earlier autonomy levels.
+- Templates carry the shared header, Open items and Hand-off; examples
+  are filled in. A change-order sign-off gate and the client-report
+  review rule (top five by revenue or above 15%) were added.
+- Law, dates and permits link to `compliance` and `uae-market`.
 
 ## What remains
 

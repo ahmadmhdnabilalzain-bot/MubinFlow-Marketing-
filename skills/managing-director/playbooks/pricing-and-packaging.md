@@ -4,7 +4,8 @@ Trigger: a new catalogue item, a proposal that needs a price, an annual
 price review, or a client asking for a discount.
 
 Inputs: rate card, hours plan from the Operations Manager, client brief
-and baseline, margin floor, `proposal` draft.
+and baseline, margin floor, `proposal` draft; `change-order` when the
+Account Manager asks you to sign off a change to scope, price or dates.
 
 Models and failure modes: [pricing models](
 ../frameworks/pricing-models.md). Floors: [agency economics](
@@ -21,7 +22,7 @@ Models and failure modes: [pricing models](
 3. **Estimate client value.** What a booked job, patient or qualified
    lead is worth (from the brief) times the expected volume. Done when
    the fee is shown as a share of expected value; above 25% of
-   incremental gross profit, expect resistance. [judgment]
+   incremental contribution, expect resistance. [judgment]
 4. **Choose the model.** Use the table in [pricing models](
    ../frameworks/pricing-models.md); default to a retainer with a
    three-month minimum.
@@ -32,7 +33,7 @@ Models and failure modes: [pricing models](
    for projects under AED 60,000; milestones above. [judgment]
 7. **Add the review clause.** Annual increase at the greater of an
    agreed index or 5%, with 60 days' notice. [judgment]
-8. **Approve.** You sign below-floor or non-standard terms; all else the
+8. **Sign off.** You sign below-floor or non-standard terms; all else the
    Account Manager issues from the catalogue.
 
 ## Decision points
@@ -46,6 +47,16 @@ Models and failure modes: [pricing models](
 - Competitor undercut: do not match; restate scope difference. Walk away
   if the client will not discuss scope.
 
+## Sign off a change-order
+
+Run the gate in [quality governance](../frameworks/quality-governance.md):
+floor price at revised hours, no matching of a competitor, extra work
+counted and priced at the rate card, media kept off the fee and with the
+client, dates and capacity confirmed, liability and terms unchanged. Your
+Sign-off line goes on the `change-order`; each defect is an Open items
+row. The Account Manager then prepares it for release to the client; a
+price or contract term is never automatic.
+
 ## Quality gate
 
 Floor cleared; media shown separately; every deliverable counted; VAT
@@ -54,7 +65,8 @@ than the author checked arithmetic.
 
 ## Output
 
-Priced `proposal` (fee section), updated rate card.
+Priced `proposal` (fee section), updated rate card; Sign-off on any
+`change-order`.
 
 ## Failure modes
 

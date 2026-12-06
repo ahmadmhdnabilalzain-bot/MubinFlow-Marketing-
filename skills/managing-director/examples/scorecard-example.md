@@ -1,6 +1,13 @@
-# Example: agency-scorecard, one month (fictional)
+# Agency scorecard (`agency-scorecard`)
 
-Month: a fictional agency of 11 staff and AI agents; fixture clients.
+- Client: none (agency-wide; a fictional agency of 11 staff and AI
+  agents, with the fixture clients as accounts)
+- Version: v1, 2026-11-06 (month of October 2026)
+- Author: `managing-director`
+- Status: draft
+- Built from: finance close, time export, CRM export, `client-report`
+  per top-five account, `ops-review` v3
+
 Data cut-off: fifth working day. Status: G green, A amber, R red.
 
 ## Headline
@@ -43,15 +50,21 @@ Coverage 104% of next quarter's target; two proposals out (AED 14,000
 and 9,500 a month). Top risk: concentration (priority 6). Second:
 reviewer bottleneck on Arabic copy (priority 6).
 
-## 5. Decisions and actions
+## Open items
 
-| Red or amber | Action | Owner | Date |
-|---|---|---|---|
-| Delivery margin | Reprice Daleel package; cap revisions at 2 | MD | 15th |
-| Overdue | Call Sahaab signer; written notice if unpaid | AM | 10th |
-| Utilisation | Stop new sales for paid media; hire freelancer | OM | 12th |
-| Concentration | Win two proposals; Daleel under 25% | MD | 90 days |
-| Arabic approval | Add native reviewer step before submission | CD | 20th |
+| Item | Owner | Due |
+|---|---|---|
+| Margin red: reprice Daleel package, cap revisions | managing-director | 15th |
+| Overdue red: call Sahaab signer; notice if unpaid | account-manager | 10th |
+| Utilisation red: hold paid media sales | operations-manager | 12th |
+| Concentration red: Daleel under 25% by two wins | managing-director | 90d |
+| Arabic: native reviewer step before submission | creative-director | 20th |
+| Items for the human owner: none this month | managing-director | none |
 
-Items for the human owner: none this month; the Daleel price change goes
-to the client with the Account Manager.
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| `operations-manager` | act on utilisation and freelancer rows | 12th |
+| `account-manager` | chase Sahaab invoice; take Daleel price change up | 10th |
+| `creative-director` | add the Arabic reviewer step | 20th |

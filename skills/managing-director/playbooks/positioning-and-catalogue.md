@@ -54,7 +54,9 @@ client in two sentences.
 ## Output
 
 Updated catalogue and rate card (feeds the `proposal` template) and a
-one-paragraph positioning statement. File with the decision note.
+one-paragraph positioning statement. Record the decision as a row
+under Open items of the next
+`agency-scorecard`.
 
 ## Failure modes
 

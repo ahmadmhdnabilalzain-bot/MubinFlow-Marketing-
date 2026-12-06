@@ -29,7 +29,7 @@ named human accountable; the practices below apply to both.
    keep and one to change.
 6. **Act on a gap**: first a written expectation and support for 30
    days; then a decision to move, reduce scope or part. For an AI
-   agent: change its instructions, tools or autonomy level, and test
+   agent: change its instructions, tools or release level, and test
    (see [AI-operated agency](../frameworks/ai-operated-agency.md)).
 7. **Hold a monthly leadership meeting** on the scorecard: 60 minutes,
    decisions, actions with owners.
@@ -46,7 +46,7 @@ numbers. [judgment]
   engagements up to 90 days; beyond it, you.
 - Performance Lead: move up to 20% of a channel's monthly budget inside
   the approved plan; new channels or a higher total, you.
-- Creative Director: approve assets; one extra revision round per
+- Creative Director: sign off assets; one extra revision round per
   asset; claims in regulated sectors also need their reviewer.
 
 ## Worked cases: underperformance
@@ -58,7 +58,7 @@ numbers. [judgment]
   review. Met: stop. Missed: reduce scope to fewer accounts, then
   decide on the role at day 60.
 - AI agent: the copy agent's output fails review at 38%, mostly Arabic
-  tone. Pull it to autonomy level 0 for that client, sample 20 items,
+  tone. Pull it to release level 0 for that client, sample 20 items,
   name the failure pattern, change its instructions and add a native
   reviewer step, re-test on a fixed set of 10 briefs. Move up a level
   only after 60 days at 85% or better. The accountable human, the

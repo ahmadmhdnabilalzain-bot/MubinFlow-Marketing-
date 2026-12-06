@@ -1,8 +1,16 @@
-# Example: proposal for Tharwa Advisory (fictional)
+# Proposal (`proposal`)
 
-Fixture client 4. Version 1, issued, valid 30 days. Prepared by the
-Managing Director after a discovery call with Hessa (managing partner)
-and Arjun (business development).
+- Client: Tharwa Advisory (fictional fixture client 4), Dubai free zone
+- Version: v1, 2026-11-18
+- Author: `managing-director`
+- Status: released
+- Built from: discovery call notes with Hessa (managing partner) and
+  Arjun (business development)
+- Client approval: Hessa, managing partner, 2026-11-27, signed copy in
+  the client folder
+- Release: the agency owner, 2026-11-18, level 1
+
+Valid 30 days. A person sent it after the managing director prepared it.
 
 ## 1. Situation
 
@@ -20,6 +28,12 @@ and Arjun (business development).
   ceiling, so the rest must come from email to the existing CRM and
   from the managing partner's LinkedIn presence. Month-six target is
   stated as a range: 18 to 25.
+- Value check on contribution (method: [measurement](
+  ../../measurement/SKILL.md)): 17 extra qualified leads at 22% become
+  about 3.7 clients a month. At AED 30,000 a year and a 52% margin on
+  fees (no returns or fees to deduct), each adds about AED 15,600 of
+  year-one contribution: about AED 58,000 for each month's intake,
+  against AED 30,500 of fee and media a month.
 
 ## 2. Approach
 
@@ -88,8 +102,8 @@ Account Manager is the daily contact. Monthly report on the fifth
 working day. Escalation to the Managing Director after two missed
 deadlines. First drafts of posts, emails and reports are produced by AI
 agents; a named human reviews every item before it is published, and
-Hessa approves every tax statement. Autonomy level: drafts only; nothing
-is published without an approval record.
+Hessa approves every tax statement. Release level 0 for the first 30 days:
+drafts only; nothing goes out without a person's release on record.
 
 ## 10. Terms
 
@@ -108,3 +122,19 @@ month. Delivery margin at the AED 18,500 fee: 49.7%, above the floor.
 Concentration after win: 6%. Gate scores: fit pass, budget doubt,
 authority pass, timing pass, process pass, risk pass, economics pass,
 capacity pass. Pitch hours: 9.
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Counsel confirms governing law and forum | managing-director | 2026-11-25 |
+| Case notes need written client consent | account-manager | day 60 |
+| Search test: decide on month-3 lead cost | performance-lead | day 90 |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| `client-onboarding` | prepare contract pack for release | 2026-11-28 |
+| `account-manager` | confirm kickoff date and named approvers | 2026-11-28 |
+
