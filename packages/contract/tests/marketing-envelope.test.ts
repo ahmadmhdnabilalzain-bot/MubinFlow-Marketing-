@@ -4,6 +4,9 @@ import {
   MarketingEnvelope,
   marketingArtifact,
 } from "../src/marketing-envelope";
+import { MARKETING_ARTIFACTS } from "../src/marketing-org";
+import { MARKETING_ARABIC_REVIEWER }
+  from "../src/marketing-product-review";
 
 const Body = z.object({ x: z.string() });
 const Strategy = marketingArtifact("marketing-strategy", Body);
@@ -108,6 +111,28 @@ describe("marketingArtifact: the catalogue rules", () => {
   it("rejects a review by an agent who is not a reviewer", () => {
     const i = issues(Strategy, doc({ reviews: [{ by: "copywriter",
       verdict: "agree", date: "2026-12-07" }] }));
+    expect(i.map((x) => x.path.join("."))).toContain(
+      "envelope.reviews.0.by");
+  });
+  it("accepts the Arabic editor as reviewer of a row that lacks it", () => {
+    const row = (MARKETING_ARTIFACTS as readonly any[]).find(
+      (a) => a.id === "marketing-strategy");
+    expect(row.reviewers).not.toContain(MARKETING_ARABIC_REVIEWER);
+    expect(issues(Strategy, doc({ reviews: [{ by: MARKETING_ARABIC_REVIEWER,
+      verdict: "agree", date: "2026-12-07" }] }))).toEqual([]);
+  });
+  it("still refuses another unlisted reviewer beside the editor", () => {
+    const i = issues(Strategy, doc({ reviews: [
+      { by: MARKETING_ARABIC_REVIEWER, verdict: "agree",
+        date: "2026-12-07" },
+      { by: "copywriter", verdict: "agree", date: "2026-12-07" }] }));
+    expect(i.map((x) => x.path.join("."))).toEqual([
+      "envelope.reviews.1.by"]);
+  });
+  it("refuses the editor as both author and reviewer", () => {
+    const i = issues(Strategy, doc({ author: MARKETING_ARABIC_REVIEWER,
+      reviews: [{ by: MARKETING_ARABIC_REVIEWER, verdict: "agree",
+        date: "2026-12-07" }] }));
     expect(i.map((x) => x.path.join("."))).toContain(
       "envelope.reviews.0.by");
   });

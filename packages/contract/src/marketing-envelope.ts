@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import { MarketingOwner, MarketingRef } from "./marketing-fields";
+import { MARKETING_ARABIC_REVIEWER } from "./marketing-product-review";
 import {
   MARKETING_ARTIFACTS,
   MarketingAgentId,
@@ -111,7 +112,13 @@ function checkRest(env: MarketingEnvelope, e: Entry, ctx: Ctx) {
   }
   const reviewers: readonly string[] = e.reviewers;
   env.reviews.forEach((r, i) => {
-    if (!reviewers.includes(r.by)) {
+    if (r.by === MARKETING_ARABIC_REVIEWER) {
+      // The Arabic editor reviews any document that carries Arabic.
+      if (env.author === r.by) {
+        fail(ctx, ["reviews", i, "by"],
+          `${r.by} does not review a document it wrote`);
+      }
+    } else if (!reviewers.includes(r.by)) {
       fail(ctx, ["reviews", i, "by"], `${r.by} is not a reviewer of ${e.id}`);
     }
   });
