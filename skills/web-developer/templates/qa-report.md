@@ -51,7 +51,8 @@ will be found. The automated UX check report is the last section.
 
 ## Speed
 - Method (throttled mobile profile), date (YYYY-MM-DD).
-- LCP in ms, CLS, requests (a count).
+- LCP in ms, and the LCP target in ms.
+- CLS and requests (a count).
 - Interaction: INP or total blocking time, in ms.
 - Weight and budget, each in KB.
 - Main cause and proposed fix, or "Not applicable:".
@@ -67,8 +68,10 @@ will be found. The automated UX check report is the last section.
   mixed-direction text: each a result.
 
 ## Search basics
-- Title, description, canonical, robots, hreflang, schema, redirects,
-  sitemap: each a result.
+- Title: a result.
+- Description: a result.
+- Canonical, robots, hreflang, schema, redirects, sitemap: each a
+  result.
 
 ## Security and privacy
 - HTTPS and mixed content; headers; cookies after reject; scripts
@@ -83,6 +86,7 @@ will be found. The automated UX check report is the last section.
 - Rollback steps.
 - Rollback time in minutes.
 - Tested: yes or no.
+- Tested where: staging or live.
 
 ## Defects
 | Id | Severity | Where | Evidence | Owner | Status |
