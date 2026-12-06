@@ -4,7 +4,7 @@
 
 - `skills/copywriter/`: 39 Markdown files: `SKILL.md` (router), 10
   playbooks, 15 frameworks, 1 template (`copy-deliverable`), 6 worked
-  examples on three fixture clients plus Tharwa, 3 checklists,
+  examples across all four fixture clients, 3 checklists,
   `uae.md`, `tools.md` and `sources.md` (37 sources).
 - `evals/copywriter/`: `scenarios.md` and `scenarios-2.md` (11
   scenarios) and `rubric.md`.
