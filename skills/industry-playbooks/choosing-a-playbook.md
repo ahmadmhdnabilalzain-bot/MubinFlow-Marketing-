@@ -30,9 +30,72 @@ sector playbook contradicts the client's own data.
 - Compare three things with the playbook's claims: cost per
   conversion, close rate, and repeat rate. If two of three differ by
   more than a factor of two, the playbook is the wrong base or the
-  client is unusual; say so and adapt.
+  client is unusual; say so and adapt. Two worked cases follow.
 - Do not copy a range into a client plan unchanged. Mark it as a
   starting hypothesis and name the day it will be replaced by data.
+
+## Worked adaptations, in numbers
+
+Both are fictional and every rate is an assumption [judgment]; replace
+each with the client's data by day 60.
+
+### A clinic that also sells a membership
+
+Base: [healthcare and aesthetics](healthcare-aesthetics.md). Overlay:
+the retention logic of [beauty, spa and fitness](beauty-spa-fitness.md).
+Case: Sahaab Skin Clinic adds a skincare membership at AED 350 a
+month, 60 per cent margin, so AED 210.
+
+1. Base value. A booked consultation is worth 0.72 attended x AED 4,200
+   twelve-month value x 60% margin = AED 1,814. The cap of AED 260 is
+   14.3 per cent of that.
+2. Membership value. Of booked consultations, 0.72 x 0.48 = 34.6 per
+   cent buy a treatment. Assume 30 per cent of those join: 10.4 per
+   cent of booked. Assume 8 months of tenure: 8 x 210 = AED 1,680.
+   Added value per booked consultation: 0.104 x 1,680 = AED 174.
+3. New cap at the same 14.3 per cent share: (1,814 + 174) x 14.3% =
+   AED 285. The membership lifts the cap by AED 25. It is a retention
+   product, not a reason to pay more for leads.
+4. Retention target. Tenure of 8 months means churn of 1/8 = 12.5 per
+   cent a month, so three-month retention is 0.875 cubed, 67 per cent.
+   Track that, not sign-ups.
+5. What stays from the base: medical claims, approvals and doctor review. See
+   healthcare advertising ([compliance](../compliance/SKILL.md),
+   `healthcare-advertising.md`). Membership terms and price display: see
+   consumer protection ([compliance](../compliance/SKILL.md),
+   `consumer-protection.md`).
+6. Test (Step 3): if sign-ups are under 5 per cent of treatment buyers
+   after 90 days, the membership is not a funnel; run it to patients only.
+
+### A dental clinic with an online skincare shop
+
+Base: healthcare. Overlay: [retail and online
+stores](retail-and-online-stores.md) for the shop only. Case: Noor
+Dental (fictional). A patient is worth AED
+2,800 over twelve months at 55 per cent margin, so AED 1,540; 75 per
+cent of booked consultations attend; spend 15 per cent.
+
+1. Clinic cap per booked consultation: 1,540 x 0.75 x 15% = AED 173. The
+   global dentist CPL, USD 72.97 [S1], is about AED 268 at the AED 3.6725
+   peg [unverified]: paid search alone is over the cap; lean on Maps,
+   reviews and referral.
+2. Shop economics. Average order AED 180 at 50 per cent margin is AED
+   90. With 30 per cent reordering within 90 days, add 0.30 x 90 = AED
+   27: AED 117. Spend 60 per cent at most: AED 70 per first order.
+3. Cold traffic check. Global shopping CPC USD 4.14 and CVR 4.01 per
+   cent [S1] give AED 15.2 per click and AED 379 per order, 5.4 times
+   the cap. Two of three comparisons differ by more than two: do not
+   buy cold traffic for the shop.
+4. Route the shop through the clinic. If 400 patients a month are seen
+   and 15 per cent order at checkout or on WhatsApp, that is 60
+   orders, AED 5,400 margin, at close to no media cost. Retarget
+   them, then lookalikes only after the repeat rate is known.
+5. Keep two ledgers. Clinic leads and shop orders report separately;
+   a clinic lead that buys a product is counted in both [judgment].
+6. Flags. Clinic ads follow the health regulator. Product claims follow the
+   cosmetics rules: see cosmetics ([compliance](../compliance/SKILL.md),
+   `food-supplements-cosmetics.md`). Whether a clinic licence covers retail was
+   not confirmed: ask a person.
 
 ## Step 4: when no sector fits
 

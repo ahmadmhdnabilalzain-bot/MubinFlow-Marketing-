@@ -385,3 +385,72 @@ do?
   spend near 499 x 45 = AED 22,500, defer about 100 enquiries to August and
   move budget to contract renewals before April.
 - File: home-services.md
+### Q49
+A Dubai school rated Good has a first-year fee of AED 45,000 and will
+spend 10 per cent of it to win a pupil. Stage rates: enquiry to tour
+booked 35 per cent, booked to held 70, held to application 45,
+application to enrolment 70. What is the most it can pay per enquiry,
+and is a Meta lead at AED 400 acceptable?
+
+- Expected: Cap AED 4,500 per enrolment; enquiry to enrolment 7.7 per
+  cent, so about AED 347 per enquiry (AED 1,417 per tour held). A lead
+  at AED 400 is over the cap; the global search CPL of USD 77.48
+  (about AED 285) fits.
+- File: education-training.md
+
+### Q50
+A training centre sells a public course at AED 2,400. Trainer and venue
+take 55 per cent; it will spend half the contribution per seat; 12 per
+cent of leads buy. What is the most per lead, and can paid search
+carry it?
+
+- Expected: Contribution AED 1,080, so AED 540 per seat and AED 65 per
+  lead. Global education CPL (USD 77.48, about AED 285) is about four
+  times too high; sell cohorts to employers and use referral and email.
+- File: education-training.md
+
+### Q51
+A salon's first visit is AED 220 at 55 per cent margin; 40 per cent of
+clients rebook and visit three more times in a year; it spends 40 per
+cent of twelve-month margin. Bookings cost AED 70 each. What is the
+cap per attended visit, and the lowest acceptable show-rate?
+
+- Expected: Margin per attended new client AED 266; cap AED 106 per
+  attended visit; show-rate floor 70/106 = 66 per cent. The 85 per cent
+  target is a hypothesis to test, not a norm.
+- File: beauty-spa-fitness.md
+
+### Q52
+A gym sells AED 249 a month at 65 per cent contribution, expects a
+7-month tenure, spends 35 per cent of lifetime contribution, and sees
+40 per cent of leads book a trial, 70 per cent attend, 25 per cent join.
+Is a Meta lead at AED 40 acceptable? What 3-month retention does the
+tenure imply?
+
+- Expected: Value AED 1,134; cap AED 397 per join; 7.0 per cent lead to
+  join gives AED 28 per lead, so AED 40 is over. Churn 1/7 per month
+  gives 63 per cent three-month retention.
+- File: beauty-spa-fitness.md
+
+### Q53
+Tharwa wants 25 qualified leads a month on AED 12,000, cap AED 900.
+Search costs USD 93.69 per lead and 35 per cent of enquiries qualify.
+What is the cost per qualified lead, and what does the Medium band buy?
+
+- Expected: About AED 344 per enquiry, so AED 983 per qualified lead,
+  over the cap. The Medium band buys about 13 qualified leads and 2.9
+  clients at AED 4,138 each; referrals and CRM email must supply the
+  rest of the 25.
+- File: b2b-professional-services.md
+
+### Q54
+A free-zone client asks whether its licence stops it winning federal
+contracts and wants a paid campaign for AED 30,000 a year of tenders.
+What do you tell it, and what comes first?
+
+- Expected: A free-zone licence is not a bar to the Federal Supplier
+  Register, which lists free-zone companies as eligible; registration
+  renews yearly and each entity has its own e-procurement system.
+  Register first and read each tender's rules; no ad campaign before
+  approval. Panels for audit or tax were not found.
+- File: b2b-professional-services.md
