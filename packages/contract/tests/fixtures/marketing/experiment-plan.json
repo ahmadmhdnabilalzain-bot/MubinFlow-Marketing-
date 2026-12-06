@@ -1,5 +1,6 @@
 {
-  "_from": "skills/cro-specialist/examples/experiment-plan-rimal-roastery.md",
+  "_from":
+  "skills/cro-specialist/examples/experiment-plan-rimal-roastery.md",
   "envelope": {
     "artifact": "experiment-plan",
     "client": "Rimal Roastery (fictional)",
@@ -36,8 +37,8 @@
       "date": "2026-12-08",
       "proof": {
         "$lines": [
-          "written approval of the delivery wording filed in the",
-          "client folder"
+          "written approval of the delivery wording filed",
+          "in the client folder"
         ]
       }
     },
@@ -48,16 +49,16 @@
     },
     "openItems": [
       {
-        "item": "No Eid or sale in the window; sends held equal",
+        "item": "No Eid or sale in the window",
         "owner": {
-          "person": "Layla"
+          "person": "Layla (founder)"
         },
         "due": "2027-01-08"
       },
       {
-        "item": "Confirm delivery times: 1-3 days Dubai, Abu Dhabi",
+        "item": "Confirm delivery times in the copy",
         "owner": {
-          "person": "Omar"
+          "person": "Omar (operations)"
         },
         "due": "2027-01-08"
       },
@@ -100,23 +101,30 @@
       "linkedFinding": {
         "id": "F3",
         "grade": "B",
-        "evidence": "41 of 60 survey answers ask when the beans arrive"
+        "evidence": {
+          "$lines": [
+            "41 of 60 survey answers ask when the beans",
+            "arrive"
+          ]
+        }
       }
     },
     "hypothesis": {
       "statement": {
         "evidence": {
           "$lines": [
-            "41 of 60 survey answers on the product page ask when the",
-            "beans will arrive and recordings show scrolling to the",
-            "footer for delivery terms"
+            "41 of 60 survey answers on the product page",
+            "ask when the beans will arrive and",
+            "recordings show scrolling to the footer for",
+            "delivery terms"
           ]
         },
         "change": {
           "$lines": [
-            "showing \"Roasted to order, delivered in 1 to 3 days in",
-            "Dubai and Abu Dhabi, 2 to 4 elsewhere; free delivery",
-            "over AED 150\" under the price"
+            "showing \"Roasted to order, delivered in 1 to",
+            "3 days in Dubai and Abu Dhabi, 2 to 4",
+            "elsewhere; free delivery over AED 150\" under",
+            "the price"
           ]
         },
         "segment": "all visitors",
@@ -124,26 +132,29 @@
         "expectedChangePercent": 25,
         "mechanism": {
           "$lines": [
-            "it removes the delivery-time doubt at the point of",
-            "decision. Delivery cost surprises are the leading stated",
-            "reason for abandonment in Baymard's survey [S6]."
+            "it removes the delivery-time doubt at the",
+            "point of decision. Delivery cost surprises",
+            "are the leading stated reason for",
+            "abandonment in Baymard's survey [S6]."
           ]
         }
       },
       "whySize": {
         "$lines": [
-          "the finding is large and the change is visible; a smaller",
-          "effect would not be detectable at this traffic."
+          "the finding is large and the change is",
+          "visible; a smaller effect would not be",
+          "detectable at this traffic."
         ]
       },
       "worth": {
         "perWeek": "3500.00",
         "basis": {
           "$lines": [
-            "each extra purchase adds AED 53.59 of contribution",
-            "before advertising. A rise from 2.4% to 3.0% on 11,000",
-            "sessions a week is 66 more orders, about AED 3,500 a",
-            "week of contribution."
+            "each extra purchase adds AED 53.59 of",
+            "contribution before advertising. A rise from",
+            "2.4% to 3.0% on 11,000 sessions a week is 66",
+            "more orders, about AED 3,500 a week of",
+            "contribution."
           ]
         }
       }
@@ -151,28 +162,37 @@
     "design": {
       "variants": {
         "$lines": [
-          "control is the current product page; the variant adds a",
-          "delivery line under the price and a one-line returns link."
+          "control is the current product page; the",
+          "variant adds a delivery line under the price",
+          "and a one-line returns link; mock-up in the",
+          "client folder."
         ]
       },
       "unchanged": {
         "$lines": [
-          "Price, images, button, reviews and their position do not",
-          "change."
+          "price, images, button, reviews and their",
+          "position."
         ]
       },
-      "randomisation": {
-        "unit": "visitor",
-        "why": "cookie; the same visitor sees the same variant."
+      "unit": "visitor",
+      "whyThisUnit": {
+        "$lines": [
+          "a visitor may return before buying, and must",
+          "see the same variant each time (cookie)."
+        ]
       },
-      "traffic": {
-        "included": {
-          "$lines": [
-            "all visitors to the five best-selling product pages,",
-            "English and Arabic, all devices"
-          ]
-        },
-        "excluded": "staff, bots, visitors with a subscription in the basket"
+      "trafficIncluded": {
+        "$lines": [
+          "all visitors to the five best-selling product",
+          "pages, English and Arabic, all devices, all",
+          "sources."
+        ]
+      },
+      "trafficExcluded": {
+        "$lines": [
+          "staff, bots, visitors with a subscription in",
+          "the basket."
+        ]
       },
       "split": {
         "percents": [
@@ -184,8 +204,9 @@
         "method": "client-side",
         "detail": {
           "$lines": [
-            "client-side change with a no-flicker snippet; tool",
-            "chosen with the client (see [tools](../tools.md))."
+            "client-side change with a no-flicker",
+            "snippet; tool chosen with the client (see",
+            "[tools](../tools.md))."
           ]
         }
       },
@@ -194,19 +215,24 @@
           "agent": "ppc-specialist",
           "hold": {
             "$lines": [
-              "keeps campaign targeting and budgets on the five pages",
-              "unchanged from 2027-01-11 to 2027-02-01"
+              "keeps campaign targeting and budgets on",
+              "the five pages unchanged"
             ]
-          }
+          },
+          "from": "2027-01-11",
+          "to": "2027-02-01"
         },
         {
           "agent": "crm-email-specialist",
           "hold": {
             "$lines": [
-              "keeps Klaviyo sends equal across arms (sends are",
-              "random by recipient, not by arm)"
+              "keeps Klaviyo sends equal across arms",
+              "(sends are random by recipient, not by",
+              "arm)"
             ]
-          }
+          },
+          "from": "2027-01-11",
+          "to": "2027-02-01"
         }
       ]
     },
@@ -214,8 +240,8 @@
       "primary": {
         "metric": {
           "$lines": [
-            "purchases per product page session, attributed to the",
-            "landing session"
+            "purchases per product page session,",
+            "attributed to the landing session"
           ]
         },
         "event": "purchase",
@@ -255,7 +281,12 @@
       "minimumDetectableEffect": {
         "relativePercent": 25,
         "targetRatePercent": 3.0,
-        "why": "the smallest change worth the work at this traffic."
+        "why": {
+          "$lines": [
+            "the smallest change worth the work at this",
+            "traffic."
+          ]
+        }
       },
       "significance": {
         "levelPercent": 5,
@@ -266,9 +297,10 @@
         "count": 11452,
         "arithmetic": {
           "$lines": [
-            "(1.96 + 0.8416)^2 x [0.024 x 0.976 + 0.030 x 0.970] /",
-            "0.006^2 = 7.849 x 0.05252 / 0.000036 = about 11,452",
-            "sessions per variant."
+            "(1.96 + 0.8416)^2 x [0.024 x 0.976 + 0.030 x",
+            "0.970] / 0.006^2 = 7.849 x 0.05252 /",
+            "0.000036 = about 11,452 sessions per",
+            "variant."
           ]
         }
       },
@@ -277,11 +309,12 @@
         "weeks": 3,
         "arithmetic": {
           "$lines": [
-            "11,000 sessions a week on the five pages, 5,500 per",
-            "variant; 11,452 / 5,500 = 2.1, rounded up to 3 whole",
-            "weeks (at least two full weekly cycles). For comparison,",
-            "+15% needs about 30,440 per variant (5.5 weeks) and +10%",
-            "about 66,900: not possible."
+            "11,000 sessions a week on the five pages,",
+            "5,500 per variant; 11,452 / 5,500 = 2.1,",
+            "rounded up to 3 whole weeks (at least two",
+            "full weekly cycles). For comparison, +15%",
+            "needs about 30,440 per variant (5.5 weeks)",
+            "and +10% about 66,900: not possible."
           ]
         }
       },
@@ -289,8 +322,9 @@
         "route": "run",
         "note": {
           "$lines": [
-            "with the 25% MDE; smaller effects will be missed and a",
-            "flat result means \"no effect of 25% or more\"."
+            "with the 25% MDE; smaller effects will be",
+            "missed and a flat result means \"no effect of",
+            "25% or more\"."
           ]
         }
       }
@@ -298,57 +332,68 @@
     "decisionRules": {
       "stoppingRule": {
         "$lines": [
-          "stop after 3 whole weeks and at least 11,452 sessions per",
-          "variant; one read at the end; early stop only for",
-          "guardrail harm."
+          "stop after 3 whole weeks and at least 11,452",
+          "sessions per variant; one read at the end;",
+          "early stop only for guardrail harm."
         ]
       },
       "noPeeking": {
         "$lines": [
-          "the result is not read before 2027-02-01; the day 3 and",
-          "day 10 checks cover sample ratio and guardrails only."
+          "the result is not read before 2027-02-01; the",
+          "day 3 and day 10 checks cover sample ratio and",
+          "guardrails only."
         ]
       },
       "sampleRatioCheck": {
         "by": "marketing-analyst",
         "rule": {
           "$lines": [
-            "chi-square on variant sizes, by the measurement pack's",
-            "rule: p below 0.001, do not read the result; 0.001 to",
-            "0.01, flag it, find the cause, recheck and read only as",
+            "chi-square on variant sizes, by the",
+            "measurement pack's rule: p below 0.001, do",
+            "not read the result; 0.001 to 0.01, flag it,",
+            "find the cause, recheck and read only as",
             "provisional; 0.01 or above, carry on [S21]."
           ]
         }
       },
       "outcomes": {
         "$lines": [
-          "a win is a primary lift with the interval lower bound",
-          "above zero and all guardrails fine, shipped to all pages;",
-          "lose or flat keeps the control and logs the learning;",
-          "inconclusive with a positive trend is not shipped on",
-          "trend, and runs three more weeks only if guardrails are",
-          "healthy."
+          "a win is a primary lift with the interval",
+          "lower bound above zero and all guardrails",
+          "fine, shipped to all pages; lose or flat keeps",
+          "the control and logs the learning;",
+          "inconclusive with a positive trend is not",
+          "shipped on trend, and runs three more weeks",
+          "only if guardrails are healthy."
         ]
       },
       "segmentsRead": {
         "$lines": [
-          "Arabic against English and mobile against desktop are read",
-          "as leads, not results."
+          "Arabic against English and mobile against",
+          "desktop are read as leads, not results."
+        ]
+      },
+      "calendar": {
+        "$lines": [
+          "Ramadan starts about 2027-02-08 [judgment, an",
+          "estimate]; the window ends before it."
         ]
       }
     },
     "qualityAssurance": {
       "variantChecked": {
         "$lines": [
-          "Variant checked on iPhone and Android in both languages,",
-          "with the delivery line right-aligned in Arabic."
+          "Variant checked on iPhone and Android in both",
+          "languages, with the delivery line",
+          "right-aligned in Arabic."
         ]
       },
-      "events": {
+      "eventsFire": "`purchase` checked on a test order in each.",
+      "consent": {
         "$lines": [
-          "`purchase` fires in both variants. Cash on delivery orders",
-          "count as purchases; refusals at the door are tracked in",
-          "the 14-day return guardrail."
+          "events fire only after consent, as in",
+          "`measurement-plan` v2; checked with consent",
+          "refused (no event) and accepted (event)."
         ]
       }
     },
@@ -356,24 +401,24 @@
       "result": {
         "notKnown": {
           "$lines": [
-            "counts, interval and sample-ratio outcome; found at the",
-            "end date, 2027-02-01."
+            "counts, interval and sample-ratio outcome;",
+            "found at the end date, 2027-02-01."
           ]
         }
       },
       "decision": {
         "notKnown": {
           "$lines": [
-            "decision and ship date; set at the read-out review by",
-            "performance-lead on 2027-02-02."
+            "decision and ship date; set at the read-out",
+            "review by performance-lead on 2027-02-02."
           ]
         }
       },
       "learning": {
         "notKnown": {
           "$lines": [
-            "the one-sentence learning; filed in the learning log",
-            "after the decision."
+            "the one-sentence learning; filed in the",
+            "learning log after the decision."
           ]
         }
       }
