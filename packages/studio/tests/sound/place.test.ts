@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { peakFrame } from '../../src/sound/cues';
 import { placeCues } from '../../src/sound/place';
+import { renderTrack } from '../../src/sound/track';
 
 describe('placement', () => {
   it('a whoosh peaks at the middle of its join', () => {
@@ -13,7 +14,9 @@ describe('placement', () => {
 
   it('a hit starts one to two frames before the picture', () => {
     for (const lead of [undefined, 0, 1, 2, 5]) {
-      const { cues } = placeCues([{ kind: 'hit', at: 60, lead }], 30);
+      const ev = { kind: 'hit' as const, at: 60,
+        ...(lead === undefined ? {} : { lead }) };
+      const { cues } = placeCues([ev], 30);
       const early = 60 - cues[0]!.frame;
       expect(early).toBeGreaterThanOrEqual(1);
       expect(early).toBeLessThanOrEqual(2);
@@ -47,5 +50,24 @@ describe('placement', () => {
     const calm = placeCues([{ kind: 'hit', at: 30 },
       { kind: 'badge', at: 150 }], 30);
     expect(calm.warnings).toEqual([]);
+  });
+});
+
+describe('track', () => {
+  it('puts each cue at its frame, quieter ones below the loudest', () => {
+    const { cues } = placeCues([{ kind: 'hit', at: 30 },
+      { kind: 'tap', at: 120 }], 30);
+    const t = renderTrack(cues, 30, 180);
+    expect(t.left.length).toBe(48000 * 6);
+    const peak = (a: number, b: number) => {
+      let p = 0;
+      for (let i = a; i < b; i++) p = Math.max(p, Math.abs(t.left[i] ?? 0));
+      return p;
+    };
+    const hit = peak(0, 48000 * 2);
+    const tap = peak(48000 * 3.8, 48000 * 4.3);
+    expect(hit).toBeGreaterThan(0.5);
+    expect(20 * Math.log10(tap / hit)).toBeCloseTo(-10, 0);
+    expect(peak(48000 * 2.2, 48000 * 3.7)).toBeLessThan(1e-4);
   });
 });
