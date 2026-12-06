@@ -2,17 +2,17 @@
 // gesture on each performs, and the settings. It names only known rows.
 import { OUTWARD } from './release.mjs';
 
-export const SCREEN_IDS = ['intake', 'setup', 'terms', 'strategy', 'plan',
-  'batch', 'campaign', 'queue', 'grant', 'change', 'library', 'flagged',
-  'link', 'top-up', 'switch'];
+export const SCREEN_IDS = ['intake', 'recommendation', 'setup', 'terms',
+  'strategy', 'plan', 'batch', 'campaign', 'queue', 'grant', 'change',
+  'library', 'flagged', 'link', 'top-up', 'switch'];
 // A read-only screen shows things; it asks for and creates nothing.
 const ACTS = ['documents', 'actions', 'standing', 'grants', 'verb',
   'charges', 'persons'];
 export const WHENS = ['always', 'in-scope', 'new-or-major',
   'first-or-changed', 'new-campaign'];
 export const VERBS = ['confirm', 'approve', 'release'];
-const DOC_SCREENS = ['intake', 'setup', 'strategy', 'plan', 'batch',
-  'campaign', 'change'];
+const DOC_SCREENS = ['intake', 'recommendation', 'setup', 'strategy', 'plan',
+  'batch', 'campaign', 'change'];
 const WHO = { flagged: 'named-on-item', queue: 'named-on-class',
   grant: 'named-on-grant' };
 const LIVE = ['public', 'paid', 'sent-to-people', 'live-change'];

@@ -59,7 +59,8 @@ function callsFor(t: MarketingTask, todo: Todo) {
     case "submit": return [{ tool: "artifact_submit" as const, input:
       submission(todo.artifact, todo.version + 1, "for-review") }];
     case "review": return [{ tool: "review_record" as const,
-      input: { client, ref, verdict: "agree" } }];
+      input: { client, ref, verdict: "agree",
+        note: "Department position: agreed." } }];
     case "sign-off": case "approve": return [{ tool: "signoff_decide" as
       const, input: { client, ref, decision: "pass", openItems: [],
       kind: todo.step === "approve" ? "approval" : "sign-off" } }];

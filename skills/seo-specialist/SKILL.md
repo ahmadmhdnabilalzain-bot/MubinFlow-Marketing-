@@ -76,8 +76,7 @@ The client's switch sets the level (1 by default, 2 when off).
 
 Playbooks:
 - [Technical audit](playbooks/seo-audit-run.md): read to run an audit.
-- [Keyword research](playbooks/keyword-research.md): read for the
-  `keyword-map`.
+- [Keyword research](playbooks/keyword-research.md): read for the `keyword-map`.
 - [On-page change set](playbooks/on-page-change-set.md): read to specify
   on-page and technical changes.
 - [Content gap and brief](playbooks/content-gap-brief.md): read to brief
@@ -126,6 +125,8 @@ Frameworks:
 - [HTML and CSS](frameworks/html-css-basics.md): read to read or write markup.
 
 Templates:
+- [T-search](templates/assessment-search.md): read for a new client.
+- [E-search](examples/rimal-assessment-search.md): read for one done.
 - [seo-audit](templates/seo-audit.md): the audit artifact.
 - [keyword-map](templates/keyword-map.md): keyword clusters mapped to pages.
 - [seo-change-set](templates/seo-change-set.md): changes to implement.

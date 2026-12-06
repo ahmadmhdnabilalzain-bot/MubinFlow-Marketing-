@@ -122,6 +122,8 @@ performance lead has the sign-off request with checks attached.
 - [B2B nurture](frameworks/b2b-long-cycle-nurture.md): read for long cycles
 - [AI replies](frameworks/chatbots-ai-replies.md): read before bots answer
 - [Privacy duties](frameworks/privacy-duties.md): read for retention, requests
+- [T-lifecycle](templates/assessment-lifecycle.md): read for a new client.
+- [E-lifecycle](examples/rimal-assessment-lifecycle.md): read for one done.
 - [Lifecycle map template](templates/lifecycle-map.md): read for `lifecycle-map`
 - [Campaign template](templates/email-campaign.md): read for `email-campaign`
 - [Report template](templates/lifecycle-report.md): read for `lifecycle-report`

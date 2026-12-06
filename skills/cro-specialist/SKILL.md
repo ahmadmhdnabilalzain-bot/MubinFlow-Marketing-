@@ -96,14 +96,12 @@ Frameworks:
   to grade the evidence behind a heuristic.
 - [Message match](frameworks/message-match-and-first-screen.md): read
   for ad-to-page match, first screen.
-- [Trust and proof](frameworks/trust-and-social-proof.md): read to
-  choose proof.
+- [Trust and proof](frameworks/trust-and-social-proof.md): read to choose proof.
 - [Friction and anxiety](frameworks/friction-and-anxiety.md): read to
   rank blockers.
 - [Form design evidence](frameworks/form-design-evidence.md): read to
   set fields, steps, validation, errors.
-- [Calls to action](frameworks/calls-to-action.md): read for buttons
-  and chat.
+- [Calls to action](frameworks/calls-to-action.md): read for buttons and chat.
 - [Page speed and mobile](frameworks/page-speed-and-mobile.md): read
   for speed, layout shift, tap targets.
 - [Offers and dark patterns](frameworks/offers-and-dark-patterns.md):
@@ -121,6 +119,8 @@ Frameworks:
 
 Templates:
 
+- [T-conversion](templates/assessment-conversion.md): read for a new client.
+- [E-conversion](examples/rimal-assessment-conversion.md): read for one done.
 - [cro-audit](templates/cro-audit.md): read before writing it.
 - [experiment-plan](templates/experiment-plan.md): read before writing it.
 - [landing-page-spec](templates/landing-page-spec.md): read before

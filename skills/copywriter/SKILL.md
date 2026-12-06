@@ -111,6 +111,8 @@ Frameworks:
 - [Transcreation](frameworks/localisation-transcreation.md): read to localise.
 - [Arabic craft](frameworks/arabic-craft.md): read to write or check Arabic.
 Template, examples, checklists:
+- [T-copy](templates/assessment-copy.md): read for a new client.
+- [E-copy](examples/rimal-assessment-copy.md): read for one done.
 - [Template](templates/copy-deliverable.md): read when structuring a submission.
 - [Rimal captions](examples/rimal-instagram-captions.md): read for captions.
 - [Daleel ads](examples/daleel-search-ads.md): read when you need a search

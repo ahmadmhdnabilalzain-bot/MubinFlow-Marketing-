@@ -1806,8 +1806,7 @@ supplies with the customer's permission; never generate one.
 
 ### Artifacts you produce
 
-- `assessment-lifecycle`: Email and lifecycle assessment of a new client, from
-  outside
+- `assessment-lifecycle`: Email and lifecycle assessment of a new client
   - stage onboarding; cadence once
   - reviewed by: none
   - signed off by: `performance-lead`
@@ -1854,10 +1853,10 @@ supplies with the customer's permission; never generate one.
 
 ### What else you handle
 
-- You consume: `access-checklist`, `arabic-brand-sheet`, `marketing-strategy`,
-  `measurement-plan`, `budget-allocation`, `project-plan`, `copy-deliverable`,
-  `design-deliverable`, `video-deliverable`, `experiment-plan`,
-  `optimisation-plan`, `sop`.
+- You consume: `client-brief`, `access-checklist`, `arabic-brand-sheet`,
+  `marketing-strategy`, `measurement-plan`, `budget-allocation`, `project-plan`,
+  `copy-deliverable`, `design-deliverable`, `video-deliverable`,
+  `experiment-plan`, `optimisation-plan`, `sop`.
 - You review: `copy-deliverable`.
 - You sign off: none.
 - You approve: none.

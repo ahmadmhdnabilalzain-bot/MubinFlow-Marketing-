@@ -1808,7 +1808,7 @@ supplies with the customer's permission; never generate one.
 
 ### Artifacts you produce
 
-- `agency-recommendation`: The agency's recommendation to a new client
+- `agency-recommendation`: The agency's recommendation
   - stage onboarding; cadence once
   - reviewed by: `marketing-strategist`, `marketing-analyst`, `project-manager`,
     `creative-director`, `performance-lead`, `operations-manager`
@@ -1824,7 +1824,7 @@ supplies with the customer's permission; never generate one.
     `project-manager`, `marketing-analyst`, `creative-director`,
     `performance-lead`, `operations-manager` (one Hand-off row for each)
   - feeds: none
-  - released: no, this kind of document is never released
+  - released: yes, a person releases this kind of document
 - `work-request`: Client request turned into an internal brief
   - stage planning; cadence on-event
   - reviewed by: none

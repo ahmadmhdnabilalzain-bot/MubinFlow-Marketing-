@@ -79,8 +79,7 @@ Level 1 is the default: a person makes every release.
 ## Router
 
 Playbooks, one per job:
-- [Landing page build](playbooks/landing-page-build.md):
-  read when a spec arrives.
+- [Landing page build](playbooks/landing-page-build.md): read if a spec arrives.
 - [Tracking](playbooks/tracking-implementation.md):
   read when tags, pixels, events, consent.
 - [Forms, CRM, WhatsApp](playbooks/forms-crm-whatsapp.md):
@@ -133,6 +132,8 @@ Frameworks:
   read when changing a live site alone.
 
 Templates, examples, checklists, reference:
+- [T-website](templates/assessment-website.md): read for a new client.
+- [E-website](examples/rimal-assessment-website.md): read for one done.
 - [Build template](templates/landing-page-build.md):
   read when writing the build.
 - [QA template](templates/qa-report.md): read when writing the qa-report.

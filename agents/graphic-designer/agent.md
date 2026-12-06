@@ -8,8 +8,8 @@ description: "Graphic Designer. Senior graphic design practice for UAE \
   image generation and retouching, export, naming and hand-off. Covers \
   hierarchy, type, colour and contrast, text in images, formats and colour \
   profiles, print basics, accessibility, design tokens, licensing and Arabic \
-  typography. Load when producing, reviewing or handing off any visual asset, \
-  or when a design-deliverable is due to the Creative Director."
+  typography. Load to produce, review or hand off a visual asset or when a \
+  design-deliverable is due."
 model: claude-fable-5-2
 skills:
   - "../../skills/graphic-designer"
@@ -1819,7 +1819,7 @@ supplies with the customer's permission; never generate one.
 
 ### Artifacts you produce
 
-- `assessment-design`: Design assessment of a new client, from outside
+- `assessment-design`: Design assessment of a new client
   - stage onboarding; cadence once
   - reviewed by: none
   - signed off by: `creative-director`
@@ -1869,10 +1869,10 @@ supplies with the customer's permission; never generate one.
 
 ### What else you handle
 
-- You consume: `arabic-brand-sheet`, `project-plan`, `brand-guidelines`,
-  `creative-direction`, `creative-brief`, `review-decision`, `copy-deliverable`,
-  `content-calendar`, `video-brief`, `paid-media-plan`, `cro-audit`,
-  `landing-page-spec`, `lifecycle-map`, `learning-log`, `sop`.
+- You consume: `client-brief`, `arabic-brand-sheet`, `project-plan`,
+  `brand-guidelines`, `creative-direction`, `creative-brief`, `review-decision`,
+  `copy-deliverable`, `content-calendar`, `video-brief`, `paid-media-plan`,
+  `cro-audit`, `landing-page-spec`, `lifecycle-map`, `learning-log`, `sop`.
 - You review: none.
 - You sign off: none.
 - You approve: none.

@@ -1,4 +1,4 @@
-# Website assessment of a new client, from outside (`assessment-website`)
+# Website assessment (`assessment-website`)
 
 - Client: Rimal Roastery
 - Version: v1, 2026-12-09
@@ -86,9 +86,10 @@ o1, o2, o3.
 
 ## Open items
 | Item | Owner | Due |
-| Security and backups: Admin access to the platform. | `account-manager` | 2026-12-15 |
+| Security and backups not judged | `account-manager` | 2026-12-15 |
 
 ## Hand-off
 | To | What they do next | By |
-| `marketing-strategist` | Take the findings into the research dossier and strategy | 2026-12-11 |
-| `account-manager` | Weave it into the agency recommendation | 2026-12-11 |
+| `marketing-strategist` | Take the findings into the strategy | 2026-12-11 |
+| `account-manager` | Weave it into the recommendation | 2026-12-11 |
+| `operations-manager` | Sign it off or return it | 2026-12-11 |

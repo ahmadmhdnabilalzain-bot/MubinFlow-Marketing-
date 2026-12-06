@@ -20,9 +20,7 @@
     },
     "openItems": [
       {
-        "item": { "$lines": [
-            "Security and backups: Admin access to the platform."
-          ] },
+        "item": "Security and backups not judged",
         "owner": "account-manager",
         "due": "2026-12-15"
       }
@@ -30,15 +28,17 @@
     "handOff": [
       {
         "to": "marketing-strategist",
-        "next": { "$lines": [
-            "Take the findings into the research dossier and",
-            "strategy"
-          ] },
+        "next": "Take the findings into the strategy",
         "by": "2026-12-11"
       },
       {
         "to": "account-manager",
-        "next": "Weave it into the agency recommendation",
+        "next": "Weave it into the recommendation",
+        "by": "2026-12-11"
+      },
+      {
+        "to": "operations-manager",
+        "next": "Sign it off or return it",
         "by": "2026-12-11"
       }
     ]

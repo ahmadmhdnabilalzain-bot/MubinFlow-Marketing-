@@ -138,6 +138,12 @@ Gesture: confirm.
 Confirm the brief the agents drafted.
 Documents: client-brief.
 
+#### `recommendation`
+Performed by: the client.
+Gesture: approve.
+Read the agency's recommendation and choose a tier.
+Documents: agency-recommendation.
+
 #### `setup`
 Performed by: the client.
 Gesture: confirm.
@@ -281,7 +287,3 @@ Documents: lifecycle-map, email-campaign, lifecycle-report.
 #### `conversion`
 Conversion: not available yet.
 Documents: cro-audit, experiment-plan, landing-page-spec.
-
-#### `website`
-Website: not available yet.
-Documents: landing-page-build, qa-report.

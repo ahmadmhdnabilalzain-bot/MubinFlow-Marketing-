@@ -1812,7 +1812,7 @@ supplies with the customer's permission; never generate one.
 
 ### Artifacts you produce
 
-- `assessment-copy`: Copy assessment of a new client, from outside
+- `assessment-copy`: Copy assessment of a new client
   - stage onboarding; cadence once
   - reviewed by: none
   - signed off by: `creative-director`
@@ -1840,11 +1840,12 @@ supplies with the customer's permission; never generate one.
 
 ### What else you handle
 
-- You consume: `arabic-brand-sheet`, `research-dossier`, `competitor-watch`,
-  `content-pillars`, `project-plan`, `brand-guidelines`, `creative-direction`,
-  `creative-brief`, `review-decision`, `content-calendar`, `video-brief`,
-  `seo-audit`, `keyword-map`, `seo-change-set`, `paid-media-plan`, `cro-audit`,
-  `landing-page-spec`, `lifecycle-map`, `learning-log`, `sop`.
+- You consume: `client-brief`, `arabic-brand-sheet`, `research-dossier`,
+  `competitor-watch`, `content-pillars`, `project-plan`, `brand-guidelines`,
+  `creative-direction`, `creative-brief`, `review-decision`, `content-calendar`,
+  `video-brief`, `seo-audit`, `keyword-map`, `seo-change-set`,
+  `paid-media-plan`, `cro-audit`, `landing-page-spec`, `lifecycle-map`,
+  `learning-log`, `sop`.
 - You review: none.
 - You sign off: none.
 - You approve: none.

@@ -1,10 +1,11 @@
-# The agency's recommendation to a new client (`agency-recommendation`)
+# The agency's recommendation (`agency-recommendation`)
 
 - Client: Rimal Roastery
 - Version: v1, 2026-12-11
 - Author: `account-manager`
 - Status: signed off
-- Built from: `client-brief` v1, `research-dossier` v1 and the nine signed assessments, all v1
+- Built from: `client-brief` v1, `research-dossier` v1 and the nine signed
+  assessments, all v1
 - Sign-off: `managing-director`, 2026-12-12
 
 All names are fictional.
@@ -23,7 +24,8 @@ Arabic pages come before any paid push; content can start at once.
 - Because: arabic:f1, arabic:f2
 - Discipline: arabic
 
-- Thing: The home page does not say why this coffee, so search and ads have little to work with.
+- Thing: The home page does not say why this coffee, so search and ads have
+  little to work with.
 - Because: copy:f1, search:f1
 - Discipline: copy
 
@@ -196,4 +198,10 @@ link first.
 
 ## Hand-off
 | To | What they do next | By |
-| `project-manager` | Plan the first 30 days once the client chooses | 2026-12-19 |
+| `managing-director` | Sign it off or return it | 2026-12-12 |
+| `marketing-strategist` | Review; give your position | 2026-12-12 |
+| `marketing-analyst` | Review; give your position | 2026-12-12 |
+| `project-manager` | Review; give your position | 2026-12-12 |
+| `creative-director` | Review; give your position | 2026-12-12 |
+| `performance-lead` | Review; give your position | 2026-12-12 |
+| `operations-manager` | Review; give your position | 2026-12-12 |

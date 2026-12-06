@@ -122,9 +122,39 @@
     ],
     "handOff": [
       {
+        "to": "managing-director",
+        "next": "Sign it off or return it",
+        "by": "2026-12-12"
+      },
+      {
+        "to": "marketing-strategist",
+        "next": "Review; give your position",
+        "by": "2026-12-12"
+      },
+      {
+        "to": "marketing-analyst",
+        "next": "Review; give your position",
+        "by": "2026-12-12"
+      },
+      {
         "to": "project-manager",
-        "next": "Plan the first 30 days once the client chooses",
-        "by": "2026-12-19"
+        "next": "Review; give your position",
+        "by": "2026-12-12"
+      },
+      {
+        "to": "creative-director",
+        "next": "Review; give your position",
+        "by": "2026-12-12"
+      },
+      {
+        "to": "performance-lead",
+        "next": "Review; give your position",
+        "by": "2026-12-12"
+      },
+      {
+        "to": "operations-manager",
+        "next": "Review; give your position",
+        "by": "2026-12-12"
       }
     ]
   },

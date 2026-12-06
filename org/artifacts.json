@@ -28,7 +28,14 @@
         "seo-specialist",
         "operations-manager",
         "managing-director",
-        "arabic-editor"
+        "arabic-editor",
+        "copywriter",
+        "graphic-designer",
+        "social-media-manager",
+        "ppc-specialist",
+        "cro-specialist",
+        "crm-email-specialist",
+        "web-developer"
       ],
       "signOff": "account-manager"
     },
@@ -94,7 +101,7 @@
     },
     {
       "id": "assessment-social",
-      "name": "Social assessment of a new client, from outside",
+      "name": "Social assessment of a new client",
       "stage": "onboarding",
       "inProduct": true,
       "producer": "social-media-manager",
@@ -107,7 +114,7 @@
     },
     {
       "id": "assessment-copy",
-      "name": "Copy assessment of a new client, from outside",
+      "name": "Copy assessment of a new client",
       "stage": "onboarding",
       "inProduct": true,
       "producer": "copywriter",
@@ -121,7 +128,7 @@
     },
     {
       "id": "assessment-design",
-      "name": "Design assessment of a new client, from outside",
+      "name": "Design assessment of a new client",
       "stage": "onboarding",
       "inProduct": true,
       "producer": "graphic-designer",
@@ -135,7 +142,7 @@
     },
     {
       "id": "assessment-arabic",
-      "name": "Arabic assessment of a new client, from outside",
+      "name": "Arabic assessment of a new client",
       "stage": "onboarding",
       "inProduct": true,
       "producer": "arabic-editor",
@@ -149,7 +156,7 @@
     },
     {
       "id": "assessment-search",
-      "name": "Search assessment of a new client, from outside",
+      "name": "Search assessment of a new client",
       "stage": "onboarding",
       "inProduct": true,
       "producer": "seo-specialist",
@@ -163,7 +170,7 @@
     },
     {
       "id": "assessment-paid",
-      "name": "Paid media assessment of a new client, from outside",
+      "name": "Paid media assessment of a new client",
       "stage": "onboarding",
       "inProduct": true,
       "producer": "ppc-specialist",
@@ -177,7 +184,7 @@
     },
     {
       "id": "assessment-conversion",
-      "name": "Conversion assessment of a new client, from outside",
+      "name": "Conversion assessment of a new client",
       "stage": "onboarding",
       "inProduct": true,
       "producer": "cro-specialist",
@@ -191,7 +198,7 @@
     },
     {
       "id": "assessment-lifecycle",
-      "name": "Email and lifecycle assessment of a new client, from outside",
+      "name": "Email and lifecycle assessment of a new client",
       "stage": "onboarding",
       "inProduct": true,
       "producer": "crm-email-specialist",
@@ -205,7 +212,7 @@
     },
     {
       "id": "assessment-website",
-      "name": "Website assessment of a new client, from outside",
+      "name": "Website assessment of a new client",
       "stage": "onboarding",
       "inProduct": true,
       "producer": "web-developer",
@@ -219,7 +226,7 @@
     },
     {
       "id": "agency-recommendation",
-      "name": "The agency's recommendation to a new client",
+      "name": "The agency's recommendation",
       "stage": "onboarding",
       "inProduct": true,
       "producer": "account-manager",

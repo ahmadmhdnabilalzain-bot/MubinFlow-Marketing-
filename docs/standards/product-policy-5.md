@@ -2,6 +2,10 @@
 
 Part 5 of 6.
 
+#### `website`
+Website: not available yet.
+Documents: landing-page-build, qa-report.
+
 #### `agency-only`
 The agency's own work: not available yet.
 Documents: proposal, resource-confirmation, ops-review, agency-scorecard,
@@ -211,8 +215,8 @@ Needs: client-brief.
 
 #### `agency-recommendation`
 Service: always. Cadence: once.
-Client approval: always. Release: no.
-Screen: none.
+Client approval: always. Release: yes, by person.
+Screen: recommendation.
 Needs: client-brief, research-dossier, assessment-social, assessment-copy,
 assessment-design, assessment-arabic, assessment-search, assessment-paid,
 assessment-conversion, assessment-lifecycle, assessment-website.

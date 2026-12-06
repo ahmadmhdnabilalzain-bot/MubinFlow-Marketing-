@@ -89,10 +89,8 @@ Playbooks:
   read when reviewing captions, adverts.
 - [Bilingual](playbooks/review-bilingual-equivalence.md):
   read when two languages must match.
-- [Titles](playbooks/review-titles-and-graphics.md):
-  read when Arabic is on screen.
-- [Voice script](playbooks/review-voice-script.md):
-  read when before speech is made.
+- [Titles](playbooks/review-titles-and-graphics.md): read Arabic is on screen.
+- [Voice script](playbooks/review-voice-script.md): read before speech is made.
 - [Generated speech](playbooks/review-generated-speech.md):
   read when a transcript arrives.
 - [Replies](playbooks/review-replies-and-community.md):
@@ -122,6 +120,8 @@ Frameworks:
 - [Ear](frameworks/writing-for-the-ear.md): read when text will be spoken.
 - [Severity](frameworks/severity-ranking.md): read when writing a finding.
 Template and examples:
+- [T-arabic](templates/assessment-arabic.md): read for a new client.
+- [E-arabic](examples/rimal-assessment-arabic.md): read for one done.
 - [Template](templates/arabic-brand-sheet.md): read when structuring the sheet.
 - [Rimal](examples/rimal-arabic-brand-sheet.md):
   read when you need a finished sheet.

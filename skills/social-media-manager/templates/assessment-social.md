@@ -1,11 +1,10 @@
-Producer: social-media-manager. Sign-off: account-manager. Readers: every consumer in the Hand-off
-table. Made from outside, before any access is given. Mark what was
-seen with the site tool, what was read, and what was only given at
-intake; never call a guess observed. No number is promised as a
-result.
+Producer: social-media-manager. Sign-off: account-manager. Readers: every
+consumer in the Hand-off table. Made from outside, before any access is given.
+Mark what was seen with the site tool, what was read, and what was only given
+at intake; never call a guess observed. No number is promised as a result.
 
 ```
-# Social assessment of a new client, from outside (`assessment-social`)
+# Social assessment (`assessment-social`)
 
 - Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>

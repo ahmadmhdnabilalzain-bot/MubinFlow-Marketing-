@@ -1818,7 +1818,7 @@ supplies with the customer's permission; never generate one.
     `account-manager` (one Hand-off row for each)
   - feeds: none
   - released: yes, a person releases this kind of document
-- `assessment-arabic`: Arabic assessment of a new client, from outside
+- `assessment-arabic`: Arabic assessment of a new client
   - stage onboarding; cadence once
   - reviewed by: none
   - signed off by: `creative-director`

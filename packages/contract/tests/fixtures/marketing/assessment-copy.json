@@ -20,10 +20,7 @@
     },
     "openItems": [
       {
-        "item": { "$lines": [
-            "Email and ad copy: Sample emails and ad accounts",
-            "shared by the client."
-          ] },
+        "item": "Email and ad copy not judged",
         "owner": "account-manager",
         "due": "2026-12-15"
       }
@@ -31,15 +28,17 @@
     "handOff": [
       {
         "to": "marketing-strategist",
-        "next": { "$lines": [
-            "Take the findings into the research dossier and",
-            "strategy"
-          ] },
+        "next": "Take the findings into the strategy",
         "by": "2026-12-11"
       },
       {
         "to": "account-manager",
-        "next": "Weave it into the agency recommendation",
+        "next": "Weave it into the recommendation",
+        "by": "2026-12-11"
+      },
+      {
+        "to": "creative-director",
+        "next": "Sign it off or return it",
         "by": "2026-12-11"
       }
     ]

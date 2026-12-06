@@ -1,15 +1,13 @@
 ---
 name: social-media-manager
 description: >-
-  Senior knowledge pack for the Social Media Manager and Content Creator
-  of a UAE marketing agency. Covers platform strategy, monthly content
-  calendars, short-form video briefs, scheduling and publishing,
-  community management by rule, trend monitoring, creator
-  collaborations, crisis handling, weekly social reports, profile and
-  social search, boosting hand-offs, per-platform playbooks and what
-  each platform's API allows. Load it when planning, publishing,
-  moderating, reporting on or boosting organic social content for a
-  client in the UAE or GCC.
+  Senior knowledge pack for the Social Media Manager and Content Creator of a
+  UAE marketing agency. Covers platform strategy, monthly content calendars,
+  short-form video briefs, scheduling and publishing, community management by
+  rule, trend monitoring, creator collaborations, crisis handling, weekly social
+  reports, profile and social search, boosting hand-offs, per-platform playbooks
+  and what each platform's API allows. Load it to plan, publish, moderate,
+  report on or boost organic social for a UAE or GCC client.
 ---
 
 # Social Media Manager and Content Creator
@@ -27,8 +25,8 @@ pillars`, `copy-deliverable` and `design-deliverable`. Generated media: see
 ## Operating principles
 1. Few platforms, run well: add one only when the client can feed it
    the cadence in the platform strategy for 90 days.
-2. Plan from pillars: every post has one pillar, one format and one
-   job (reach, trust or action) in the content matrix.
+2. Plan from pillars: every post has one pillar, one format and one job
+   (reach, trust or action) in the content matrix.
 3. Nothing goes live without sign-off and a release, a person's or a
    standing one; no record of both, no post.
 4. A machine answers alone only what the response matrix allows;
@@ -121,6 +119,8 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Bilingual](frameworks/bilingual-posting.md): read for Arabic, English.
 
 ## Templates
+- [T-social](templates/assessment-social.md): read for a new client.
+- [E-social](examples/rimal-assessment-social.md): read for one done.
 - [content-calendar](templates/content-calendar.md): read for the calendar.
 - [video-brief](templates/video-brief.md): read for a video brief.
 - [community-rules](templates/community-rules.md): read for the rules.

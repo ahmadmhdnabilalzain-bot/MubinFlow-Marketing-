@@ -156,6 +156,12 @@ export const MARKETING_SCREENS = {
     gesture: "Confirm the brief the agents drafted.",
     documents: [{ artifact: "client-brief", when: "always" }],
   },
+  recommendation: {
+    person: "client",
+    verb: "approve",
+    gesture: "Read the agency's recommendation and choose a tier.",
+    documents: [{ artifact: "agency-recommendation", when: "always" }],
+  },
   setup: {
     person: "client",
     verb: "confirm",

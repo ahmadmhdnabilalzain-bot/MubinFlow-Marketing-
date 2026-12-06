@@ -1806,7 +1806,7 @@ supplies with the customer's permission; never generate one.
 
 ### Artifacts you produce
 
-- `assessment-website`: Website assessment of a new client, from outside
+- `assessment-website`: Website assessment of a new client
   - stage onboarding; cadence once
   - reviewed by: none
   - signed off by: `operations-manager`
@@ -1842,8 +1842,8 @@ supplies with the customer's permission; never generate one.
 
 ### What else you handle
 
-- You consume: `access-checklist`, `measurement-plan`, `project-plan`,
-  `brand-guidelines`, `copy-deliverable`, `design-deliverable`,
+- You consume: `client-brief`, `access-checklist`, `measurement-plan`,
+  `project-plan`, `brand-guidelines`, `copy-deliverable`, `design-deliverable`,
   `video-deliverable`, `seo-audit`, `seo-change-set`, `cro-audit`,
   `experiment-plan`, `landing-page-spec`, `optimisation-plan`, `sop`.
 - You review: none.

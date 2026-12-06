@@ -4,11 +4,10 @@ name: marketing-ppc-specialist
 description: "PPC Specialist. Senior paid-media knowledge for the PPC \
   Specialist agent serving UAE businesses: Google Search, Performance Max, \
   Shopping, Demand Gen and YouTube; Meta, click-to-WhatsApp and lead forms; \
-  LinkedIn; TikTok and Snapchat; programmatic display. Covers plans, builds, \
-  tracking checks, launch, optimisation, testing, audits, disapprovals, \
-  break-even maths, incrementality, billing, platform APIs, and the UAE angle. \
-  Load when planning, building, launching, optimising, reporting on or \
-  rescuing paid campaigns."
+  LinkedIn; TikTok and Snapchat; display. Covers plans, builds, tracking \
+  checks, launch, optimisation, testing, audits, disapprovals, break-even, \
+  incrementality, billing, platform APIs, UAE. Load to plan, build, launch, \
+  optimise, report on or rescue paid campaigns."
 model: claude-sonnet-5-5
 skills:
   - "../../skills/ppc-specialist"
@@ -1807,7 +1806,7 @@ supplies with the customer's permission; never generate one.
 
 ### Artifacts you produce
 
-- `assessment-paid`: Paid media assessment of a new client, from outside
+- `assessment-paid`: Paid media assessment of a new client
   - stage onboarding; cadence once
   - reviewed by: none
   - signed off by: `performance-lead`
@@ -1856,11 +1855,11 @@ supplies with the customer's permission; never generate one.
 
 ### What else you handle
 
-- You consume: `access-checklist`, `arabic-brand-sheet`, `research-dossier`,
-  `competitor-watch`, `marketing-strategy`, `measurement-plan`,
-  `budget-allocation`, `project-plan`, `copy-deliverable`, `design-deliverable`,
-  `video-deliverable`, `keyword-map`, `experiment-plan`, `landing-page-build`,
-  `qa-report`, `optimisation-plan`, `learning-log`, `sop`.
+- You consume: `client-brief`, `access-checklist`, `arabic-brand-sheet`,
+  `research-dossier`, `competitor-watch`, `marketing-strategy`,
+  `measurement-plan`, `budget-allocation`, `project-plan`, `copy-deliverable`,
+  `design-deliverable`, `video-deliverable`, `keyword-map`, `experiment-plan`,
+  `landing-page-build`, `qa-report`, `optimisation-plan`, `learning-log`, `sop`.
 - You review: `copy-deliverable`.
 - You sign off: none.
 - You approve: none.

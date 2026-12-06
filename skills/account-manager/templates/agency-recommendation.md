@@ -1,18 +1,21 @@
-Producer: account-manager. Sign-off: managing-director. Reviewers: marketing-strategist,
-marketing-analyst, project-manager, creative-director,
+Producer: account-manager. Sign-off: managing-director. Reviewers:
+marketing-strategist, marketing-analyst, project-manager, creative-director,
 performance-lead, operations-manager; each states its own department's
 position in its review note. The client reads it and chooses.
 
 ```
-# The agency's recommendation to a new client (`agency-recommendation`)
+# The agency's recommendation (`agency-recommendation`)
 
 - Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `account-manager`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
-- Built from: `client-brief` v<n>, `research-dossier` v<n> and the nine signed assessments, each with its version
+- Built from: `client-brief` v<n>, `research-dossier` v<n> and the nine
+  signed assessments, each with its version
 - Sign-off: `managing-director`, <YYYY-MM-DD>
+- Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
+- Release: <person>, <YYYY-MM-DD>, level <n> | standing release <name>
 
 ## Summary
 Two or three sentences: what was found and what to do first. No result
@@ -74,5 +77,11 @@ The one choice put to the client.
 
 ## Hand-off
 | To | What they do next | By |
+| `managing-director` | <what they do next> | YYYY-MM-DD |
+| `marketing-strategist` | <what they do next> | YYYY-MM-DD |
+| `marketing-analyst` | <what they do next> | YYYY-MM-DD |
 | `project-manager` | <what they do next> | YYYY-MM-DD |
+| `creative-director` | <what they do next> | YYYY-MM-DD |
+| `performance-lead` | <what they do next> | YYYY-MM-DD |
+| `operations-manager` | <what they do next> | YYYY-MM-DD |
 ```

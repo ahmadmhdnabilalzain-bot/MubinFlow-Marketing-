@@ -407,7 +407,8 @@ export const MARKETING_LIFECYCLE = {
     ],
     cadence: "once",
     clientApproval: "always",
-    release: false,
+    release: true,
+    releasedBy: "person",
     feeds: [],
   },
   escalation: {

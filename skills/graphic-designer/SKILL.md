@@ -2,14 +2,13 @@
 name: graphic-designer
 description: >-
   Senior graphic design practice for UAE marketing work: social posts and
-  carousels, paid ad creative and test variations, display banners,
-  logo and identity execution, brand template systems, landing page
-  visuals, bilingual Arabic and English layouts, AI image generation and
-  retouching, export, naming and hand-off. Covers hierarchy, type,
-  colour and contrast, text in images, formats and colour profiles, print
-  basics, accessibility, design tokens, licensing and Arabic
-  typography. Load when producing, reviewing or handing off any visual
-  asset, or when a design-deliverable is due to the Creative Director.
+  carousels, paid ad creative and test variations, display banners, logo and
+  identity execution, brand template systems, landing page visuals, bilingual
+  Arabic and English layouts, AI image generation and retouching, export, naming
+  and hand-off. Covers hierarchy, type, colour and contrast, text in images,
+  formats and colour profiles, print basics, accessibility, design tokens,
+  licensing and Arabic typography. Load to produce, review or hand off a visual
+  asset or when a design-deliverable is due.
 ---
 
 # Graphic Designer
@@ -117,6 +116,8 @@ Frameworks:
 
 Templates, checklists, examples:
 
+- [T-design](templates/assessment-design.md): read for a new client.
+- [E-design](examples/rimal-assessment-design.md): read for one done.
 - [design-deliverable](templates/design-deliverable.md):
   read when assembling any output.
 - [production-plan](templates/production-plan.md): read to plan a media piece.

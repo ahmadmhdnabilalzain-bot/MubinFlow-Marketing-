@@ -1,4 +1,4 @@
-# Arabic assessment of a new client, from outside (`assessment-arabic`)
+# Arabic assessment (`assessment-arabic`)
 
 - Client: Rimal Roastery
 - Version: v1, 2026-12-09
@@ -87,9 +87,10 @@ o1, o2, o3.
 
 ## Open items
 | Item | Owner | Due |
-| Spoken Arabic: A voice sample. | `account-manager` | 2026-12-15 |
+| Spoken Arabic not judged | `account-manager` | 2026-12-15 |
 
 ## Hand-off
 | To | What they do next | By |
-| `marketing-strategist` | Take the findings into the research dossier and strategy | 2026-12-11 |
-| `account-manager` | Weave it into the agency recommendation | 2026-12-11 |
+| `marketing-strategist` | Take the findings into the strategy | 2026-12-11 |
+| `account-manager` | Weave it into the recommendation | 2026-12-11 |
+| `creative-director` | Sign it off or return it | 2026-12-11 |

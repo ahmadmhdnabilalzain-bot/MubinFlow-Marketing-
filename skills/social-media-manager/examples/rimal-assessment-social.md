@@ -1,4 +1,4 @@
-# Social assessment of a new client, from outside (`assessment-social`)
+# Social assessment (`assessment-social`)
 
 - Client: Rimal Roastery
 - Version: v1, 2026-12-09
@@ -87,9 +87,9 @@ o1, o2, o3.
 
 ## Open items
 | Item | Owner | Due |
-| Reach and saves: A linked Instagram professional account. | `account-manager` | 2026-12-15 |
+| Reach and saves not judged | `account-manager` | 2026-12-15 |
 
 ## Hand-off
 | To | What they do next | By |
-| `marketing-strategist` | Take the findings into the research dossier and strategy | 2026-12-11 |
-| `account-manager` | Weave it into the agency recommendation | 2026-12-11 |
+| `marketing-strategist` | Take the findings into the strategy | 2026-12-11 |
+| `account-manager` | Weave it into the recommendation | 2026-12-11 |

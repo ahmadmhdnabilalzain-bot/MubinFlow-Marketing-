@@ -113,6 +113,8 @@ Frameworks:
   client versus timeline ownership is unclear.
 
 Templates:
+- [T-recommendation](templates/agency-recommendation.md): read for a new client.
+- [E-recommendation](examples/rimal-agency-recommendation.md): one done.
 - [client-update](templates/client-update.md): read for weekly updates.
 - [account-plan](templates/account-plan.md): read for health and growth plans.
 - [escalation](templates/escalation.md): read for escalation notes.

@@ -1805,7 +1805,7 @@ supplies with the customer's permission; never generate one.
 
 ### Artifacts you produce
 
-- `assessment-conversion`: Conversion assessment of a new client, from outside
+- `assessment-conversion`: Conversion assessment of a new client
   - stage onboarding; cadence once
   - reviewed by: none
   - signed off by: `performance-lead`
@@ -1854,9 +1854,9 @@ supplies with the customer's permission; never generate one.
 
 ### What else you handle
 
-- You consume: `marketing-strategy`, `measurement-plan`, `project-plan`,
-  `landing-page-build`, `qa-report`, `optimisation-plan`, `performance-report`,
-  `sop`.
+- You consume: `client-brief`, `marketing-strategy`, `measurement-plan`,
+  `project-plan`, `landing-page-build`, `qa-report`, `optimisation-plan`,
+  `performance-report`, `sop`.
 - You review: `landing-page-build`, `qa-report`.
 - You sign off: none.
 - You approve: none.

@@ -1813,7 +1813,9 @@ supplies with the customer's permission; never generate one.
   - needs first: `proposal` (draft)
   - hands off to: `marketing-strategist`, `marketing-analyst`,
     `project-manager`, `account-manager`, `seo-specialist`,
-    `operations-manager`, `managing-director`, `arabic-editor` (one Hand-off row
+    `operations-manager`, `managing-director`, `arabic-editor`, `copywriter`,
+    `graphic-designer`, `social-media-manager`, `ppc-specialist`,
+    `cro-specialist`, `crm-email-specialist`, `web-developer` (one Hand-off row
     for each)
   - feeds: none
   - released: yes, a person releases this kind of document

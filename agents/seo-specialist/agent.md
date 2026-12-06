@@ -1805,7 +1805,7 @@ supplies with the customer's permission; never generate one.
 
 ### Artifacts you produce
 
-- `assessment-search`: Search assessment of a new client, from outside
+- `assessment-search`: Search assessment of a new client
   - stage onboarding; cadence once
   - reviewed by: none
   - signed off by: `performance-lead`

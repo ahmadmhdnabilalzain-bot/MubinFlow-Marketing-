@@ -1,11 +1,10 @@
-Producer: cro-specialist. Sign-off: performance-lead. Readers: every consumer in the Hand-off
-table. Made from outside, before any access is given. Mark what was
-seen with the site tool, what was read, and what was only given at
-intake; never call a guess observed. No number is promised as a
-result.
+Producer: cro-specialist. Sign-off: performance-lead. Readers: every consumer
+in the Hand-off table. Made from outside, before any access is given. Mark
+what was seen with the site tool, what was read, and what was only given at
+intake; never call a guess observed. No number is promised as a result.
 
 ```
-# Conversion assessment of a new client, from outside (`assessment-conversion`)
+# Conversion assessment (`assessment-conversion`)
 
 - Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
@@ -67,4 +66,5 @@ client would feel first.
 | To | What they do next | By |
 | `marketing-strategist` | <what they do next> | YYYY-MM-DD |
 | `account-manager` | <what they do next> | YYYY-MM-DD |
+| `performance-lead` | <what they do next> | YYYY-MM-DD |
 ```

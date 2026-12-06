@@ -291,6 +291,13 @@ export const MARKETING_ARTIFACTS = [
       "operations-manager",
       "managing-director",
       "arabic-editor",
+      "copywriter",
+      "graphic-designer",
+      "social-media-manager",
+      "ppc-specialist",
+      "cro-specialist",
+      "crm-email-specialist",
+      "web-developer",
     ],
     reviewers: [],
     signOff: "account-manager",
@@ -358,7 +365,7 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "assessment-social",
-    name: "Social assessment of a new client, from outside",
+    name: "Social assessment of a new client",
     stage: "onboarding",
     producer: "social-media-manager",
     inProduct: true,
@@ -369,7 +376,7 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "assessment-copy",
-    name: "Copy assessment of a new client, from outside",
+    name: "Copy assessment of a new client",
     stage: "onboarding",
     producer: "copywriter",
     inProduct: true,
@@ -380,7 +387,7 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "assessment-design",
-    name: "Design assessment of a new client, from outside",
+    name: "Design assessment of a new client",
     stage: "onboarding",
     producer: "graphic-designer",
     inProduct: true,
@@ -391,7 +398,7 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "assessment-arabic",
-    name: "Arabic assessment of a new client, from outside",
+    name: "Arabic assessment of a new client",
     stage: "onboarding",
     producer: "arabic-editor",
     inProduct: true,
@@ -402,7 +409,7 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "assessment-search",
-    name: "Search assessment of a new client, from outside",
+    name: "Search assessment of a new client",
     stage: "onboarding",
     producer: "seo-specialist",
     inProduct: true,
@@ -413,7 +420,7 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "assessment-paid",
-    name: "Paid media assessment of a new client, from outside",
+    name: "Paid media assessment of a new client",
     stage: "onboarding",
     producer: "ppc-specialist",
     inProduct: true,
@@ -424,7 +431,7 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "assessment-conversion",
-    name: "Conversion assessment of a new client, from outside",
+    name: "Conversion assessment of a new client",
     stage: "onboarding",
     producer: "cro-specialist",
     inProduct: true,
@@ -435,7 +442,7 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "assessment-lifecycle",
-    name: "Email and lifecycle assessment of a new client, from outside",
+    name: "Email and lifecycle assessment of a new client",
     stage: "onboarding",
     producer: "crm-email-specialist",
     inProduct: true,
@@ -446,7 +453,7 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "assessment-website",
-    name: "Website assessment of a new client, from outside",
+    name: "Website assessment of a new client",
     stage: "onboarding",
     producer: "web-developer",
     inProduct: true,
@@ -461,7 +468,7 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "agency-recommendation",
-    name: "The agency's recommendation to a new client",
+    name: "The agency's recommendation",
     stage: "onboarding",
     producer: "account-manager",
     inProduct: true,

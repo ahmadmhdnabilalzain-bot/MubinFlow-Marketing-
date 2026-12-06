@@ -2,13 +2,11 @@
 name: ppc-specialist
 description: >-
   Senior paid-media knowledge for the PPC Specialist agent serving UAE
-  businesses: Google Search, Performance Max, Shopping, Demand Gen and
-  YouTube; Meta, click-to-WhatsApp and lead forms; LinkedIn; TikTok and
-  Snapchat; programmatic display. Covers plans, builds, tracking checks,
-  launch, optimisation, testing, audits, disapprovals, break-even maths,
-  incrementality, billing, platform APIs, and the UAE angle. Load when
-  planning, building, launching, optimising, reporting on or rescuing
-  paid campaigns.
+  businesses: Google Search, Performance Max, Shopping, Demand Gen and YouTube;
+  Meta, click-to-WhatsApp and lead forms; LinkedIn; TikTok and Snapchat;
+  display. Covers plans, builds, tracking checks, launch, optimisation, testing,
+  audits, disapprovals, break-even, incrementality, billing, platform APIs, UAE.
+  Load to plan, build, launch, optimise, report on or rescue paid campaigns.
 ---
 
 # PPC Specialist
@@ -126,6 +124,8 @@ Frameworks:
 
 Templates, examples, checklists:
 
+- [T-paid](templates/assessment-paid.md): read for a new client.
+- [E-paid](examples/rimal-assessment-paid.md): read for one done.
 - [Paid media plan template](templates/paid-media-plan.md): read for a plan
 - [Campaign build template](templates/campaign-build.md): read for a build
 - [Paid report template](templates/paid-report.md): read for a report
