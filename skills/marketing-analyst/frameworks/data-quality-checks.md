@@ -1,0 +1,61 @@
+# Framework: data quality checks before analysis
+
+## When to use
+Before every analysis, report or dashboard publish. The daily subset
+(tests 1 to 6) runs on every pull; the full set runs at audit and
+monthly close.
+
+## The battery
+Each test: what to check, pass rule, what a fail means.
+
+1. **Completeness.** Every expected date and source present. Pass: zero
+   missing days. Fail: connector or permission fault.
+2. **Freshness.** Latest row age against the source's delay
+   ([reporting APIs](reporting-apis.md)). Pass: within the delay plus a
+   margin. Mark provisional days.
+3. **Spend reconciliation.** Table spend against the platform's UI for
+   the same dates and currency. Pass: within 0.5% `[judgment]`.
+4. **Volume plausibility.** Sessions or clicks not zero when spend is
+   positive; zero spend with clicks suggests a mapping fault.
+5. **Duplicates.** Same key twice; same transaction id twice. Pass:
+   none.
+6. **Range and sign.** No negative cost, rate above 100%, CTR above
+   about 30% `[judgment]`, conversion value of zero on purchases.
+7. **Mapping coverage.** Unmapped spend under 2% `[judgment]`.
+8. **Event firing.** Each key event once per action; purchase events
+   share a unique transaction id. Fail: value inflation after refresh.
+9. **Value and currency.** Event value in AED, currency parameter set,
+   tax treatment consistent.
+10. **Traffic cleanliness.** Internal traffic excluded, bots checked
+    (spikes of one-second sessions from one country or city),
+    referral spam and payment-gateway referrals listed
+    ([data model](analytics-data-model.md)).
+11. **Source of truth match.** Analytics outcomes against orders or
+    CRM within the tolerance in
+    [platform vs analytics](platform-vs-analytics.md).
+12. **(not set) share.** Share of sessions with source or campaign
+    "(not set)" under 5% `[judgment]`; above it, tagging breaks.
+13. **Thresholding or sampling flags** present in the analytics
+    interface for the query used; if so, state it
+    ([data model](analytics-data-model.md)).
+14. **Change log reviewed.** Any tag, site, consent or budget change in
+    the window noted.
+
+## Reading results
+- Any fail in tests 1, 3, 5, 8 or 11 blocks outcome-based claims.
+  Report the fault, the affected metric and the repair owner.
+- Other fails become caveats on the affected tile or finding.
+- Log the test results with the date; a pattern of the same failure is
+  itself a finding for the Account Manager.
+
+## Worked mini-example
+Rimal, Monday pull. Test 3: Meta table AED 8,214 against Ads Manager
+AED 8,260 (0.6%): within a rounding of the limit; cause found, one
+ad set paused mid-day and its last hour not yet synced. Test 5: 7
+duplicate purchase rows; same transaction ids with a refresh;
+de-duplicated, revenue falls AED 966. Test 12: (not set) at 11%:
+a new campaign went live without UTMs; fix link register and annotate.
+
+## Failure modes
+- Running checks on the cleaned table only. Test the raw file too.
+- Treating a pass as proof; checks catch faults, not strategy errors.
