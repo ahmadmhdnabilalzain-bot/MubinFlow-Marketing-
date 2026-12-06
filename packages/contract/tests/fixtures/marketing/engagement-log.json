@@ -16,7 +16,12 @@
     "reviews": [],
     "openItems": [
       {
-        "item": "Add \"technician late\" to the complaint patterns",
+        "item": "Add \"technician late\" to patterns",
+        "owner": "social-media-manager",
+        "due": "2027-04-19"
+      },
+      {
+        "item": "Holding line: phone number first",
         "owner": "social-media-manager",
         "due": "2027-04-19"
       }
@@ -48,7 +53,14 @@
         "received": "2027-04-15 08:05",
         "platform": "instagram",
         "type": "emergency",
-        "handler": "client-contact"
+        "handler": "client"
+      },
+      {
+        "logId": "eng_dal_202704_097",
+        "received": "2027-04-17 13:40",
+        "platform": "instagram",
+        "type": "emergency",
+        "handler": "client"
       }
     ],
     "actionsAndResponses": [
@@ -80,32 +92,107 @@
           "value": 15,
           "unit": "minutes"
         }
+      },
+      {
+        "logId": "eng_dal_202704_097",
+        "action": [
+          "escalated"
+        ],
+        "firstResponse": {
+          "value": 4,
+          "unit": "minutes"
+        },
+        "window": {
+          "value": 15,
+          "unit": "minutes"
+        }
       }
     ],
     "escalations": [
       {
         "logId": "eng_dal_202704_088",
         "to": {
-          "person": "Mariam"
+          "person": "Mariam, dispatcher"
         },
         "route": "phone",
         "time": "19:45",
-        "outcome": "visit 04-15 09:00"
+        "outcome": "visit booked"
       },
       {
         "logId": "eng_dal_202704_091",
         "to": {
-          "person": "Mariam"
+          "person": "Mariam, dispatcher"
         },
         "route": "alert, phone",
         "time": "08:09",
         "outcome": "call made"
+      },
+      {
+        "logId": "eng_dal_202704_097",
+        "to": {
+          "person": "Mariam, dispatcher"
+        },
+        "route": "alert, phone",
+        "time": "13:44",
+        "outcome": "call made"
       }
     ],
     "weeklySummary": {
-      "perType": {
-        "notKnown": "The example gives no counts per type"
+      "total": {
+        "value": 94,
+        "unit": "count"
       },
+      "perType": [
+        {
+          "type": "praise",
+          "count": {
+            "value": 31,
+            "unit": "count"
+          }
+        },
+        {
+          "type": "hours or location",
+          "count": {
+            "value": 22,
+            "unit": "count"
+          }
+        },
+        {
+          "type": "booking request",
+          "count": {
+            "value": 14,
+            "unit": "count"
+          }
+        },
+        {
+          "type": "price question",
+          "count": {
+            "value": 9,
+            "unit": "count"
+          }
+        },
+        {
+          "type": "complaint",
+          "count": {
+            "value": 7,
+            "unit": "count"
+          }
+        },
+        {
+          "type": "emergency",
+          "count": {
+            "value": 3,
+            "unit": "count"
+          }
+        },
+        {
+          "type": "other",
+          "count": {
+            "value": 8,
+            "unit": "count"
+          }
+        }
+      ],
       "perHandler": [
         {
           "handler": "machine",
@@ -122,7 +209,7 @@
           }
         },
         {
-          "handler": "client-contact",
+          "handler": "client",
           "count": {
             "value": 9,
             "unit": "count"
@@ -153,7 +240,7 @@
           3
         ],
         "averageResolution": {
-          "value": 20,
+          "value": 7,
           "unit": "hours"
         }
       }

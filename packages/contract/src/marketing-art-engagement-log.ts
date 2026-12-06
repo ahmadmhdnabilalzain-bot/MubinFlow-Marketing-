@@ -3,25 +3,26 @@ import { text } from "./primitives";
 import {
   MarketingClock,
   MarketingCount,
-  MarketingLooseMeasure,
+  MarketingGulfTime,
   MarketingMeasure,
   MarketingOwner,
-  marketingKnown,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
 import {
-  MarketingGstTime,
+  MarketingEngagementHandler,
   MarketingLogId,
-  MarketingReplyHandler,
 } from "./marketing-fields-b5";
 import { marketingArtifact } from "./marketing-envelope";
 
-const Handler = MarketingReplyHandler.exclude(["machine-drafts-and-i-send"]);
+const Handler = MarketingEngagementHandler;
+
+const Minutes = MarketingMeasure.refine((m) => m.unit === "minutes",
+  { message: "a time in minutes", path: ["unit"] });
 
 const Item = z.strictObject({
   logId: MarketingLogId,
-  received: MarketingGstTime,
+  received: MarketingGulfTime,
   platform: text(1, 40),
   type: text(1, 80),
   handler: Handler,
@@ -36,8 +37,8 @@ const Response = z.strictObject({
   logId: MarketingLogId,
   action: z.array(Action).min(1),
   ignoredReason: text(1, 200).optional(),
-  firstResponse: MarketingLooseMeasure,
-  window: MarketingLooseMeasure,
+  firstResponse: Minutes,
+  window: Minutes,
 }).superRefine((row, ctx) => {
   if (row.action.includes("ignored") && row.ignoredReason === undefined) {
     ctx.addIssue({ code: "custom", path: ["ignoredReason"],
@@ -54,23 +55,24 @@ const Escalation = z.strictObject({
 });
 
 const Summary = marketingSection({
-  perType: marketingKnown(marketingTable(z.strictObject({
+  total: MarketingCount,
+  perType: marketingTable(z.strictObject({
     type: text(1, 80),
     count: MarketingCount,
-  }))),
+  }), { min: 1 }),
   perHandler: marketingTable(z.strictObject({
     handler: Handler,
     count: MarketingCount,
   }), { min: 1 }),
   shareInsideWindow: MarketingMeasure,
   firstResponseMinutes: z.strictObject({
-    median: MarketingLooseMeasure,
-    p90: MarketingLooseMeasure,
+    median: Minutes,
+    p90: Minutes,
   }),
   escalations: z.strictObject({
     number: MarketingCount,
     levels: z.array(z.number().int().min(1).max(4)),
-    averageResolution: MarketingLooseMeasure,
+    averageResolution: MarketingMeasure,
   }),
 });
 

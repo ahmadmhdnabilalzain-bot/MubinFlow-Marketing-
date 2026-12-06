@@ -30,33 +30,33 @@
       {
         "item": "Regulator approval for claim pages",
         "owner": {
-          "person": "Faisal"
+          "person": "Faisal, operations manager"
         },
         "due": "2026-12-20"
       },
       {
         "item": "Arabic brand spelling confirmed",
         "owner": {
-          "person": "Faisal"
+          "person": "Faisal, operations manager"
         },
         "due": "2026-12-15"
       },
       {
         "item": "Doctor check of every page",
         "owner": {
-          "person": "Dr Reem"
+          "person": "Dr Reem, medical director"
         }
       }
     ],
     "handOff": [
       {
         "to": "copywriter",
-        "next": "Briefs B-01 to B-04: C2, C4, two C5 guides",
+        "next": "Briefs B-01 to B-05: C2, C4, C5, C6, C7",
         "by": "2026-12-20"
       },
       {
         "to": "ppc-specialist",
-        "next": "Skip C6 bids; compare C1, C2 ads with rank",
+        "next": "Skip C8 bids; compare C1, C2 ads with rank",
         "by": "2026-12-22"
       },
       {
@@ -75,26 +75,35 @@
       ],
       "dataSources": [
         {
-          "tool": "keyword tool (volumes illustrative, not from a live export)",
-          "exportDate": "2026-12-03"
+          "tool": "keyword tool",
+          "exportDate": "2026-12-03",
+          "note": "volumes illustrative",
+          "files": [
+            "kw-en-2026-12-03.csv",
+            "kw-ar-2026-12-03.csv"
+          ]
         },
         {
-          "tool": "Search Console queries",
-          "exportDate": "2026-11-30"
+          "tool": "Search Console",
+          "exportDate": "2026-11-30",
+          "note": "queries to date",
+          "files": []
         }
       ],
-      "clusteringRule": {
-        "sharedTopTenUrls": 4
-      },
+      "sharedTopTenUrls": 4,
       "excluded": [
         {
-          "term": "injectables brand terms and outcome phrases",
+          "term": "injectables brand terms",
           "reason": {
             "$lines": [
-              "need the regulator's approval before any claim page; routed",
+              "need the regulator's approval before any claim page, routed",
               "to Dr Reem"
             ]
           }
+        },
+        {
+          "term": "outcome phrases",
+          "reason": "restricted claims under healthcare advertising rules"
         }
       ]
     },
@@ -146,12 +155,32 @@
           "language": "english",
           "intent": "informational",
           "volume": {
-            "value": 3900,
+            "value": 1500,
             "unit": "count"
           }
         },
         {
           "id": "C6",
+          "headTerm": "causes of pigmentation",
+          "language": "english",
+          "intent": "informational",
+          "volume": {
+            "value": 1200,
+            "unit": "count"
+          }
+        },
+        {
+          "id": "C7",
+          "headTerm": "does laser hair removal hurt",
+          "language": "english",
+          "intent": "informational",
+          "volume": {
+            "value": 1200,
+            "unit": "count"
+          }
+        },
+        {
+          "id": "C8",
           "headTerm": "sahaab clinic",
           "language": "both",
           "intent": "navigational",
@@ -206,10 +235,10 @@
           "id": "C5",
           "variants": [
             {
-              "term": "causes of pigmentation"
+              "term": "laser hair removal sessions needed"
             },
             {
-              "term": "does laser hair removal hurt"
+              "term": "how long laser takes"
             }
           ]
         },
@@ -217,70 +246,125 @@
           "id": "C6",
           "variants": [
             {
+              "term": "why pigmentation happens"
+            },
+            {
+              "term": "dark spots causes"
+            }
+          ]
+        },
+        {
+          "id": "C7",
+          "variants": [
+            {
+              "term": "laser hair removal pain"
+            },
+            {
+              "term": "is laser painful"
+            }
+          ]
+        },
+        {
+          "id": "C8",
+          "variants": [
+            {
               "term": "سحاب",
-              "gloss": "the brand name in Arabic script"
+              "gloss": "Sahaab, the clinic's name in Arabic script"
             }
           ]
         }
       ],
-      "mapping": [
+      "difficulty": [
         {
           "id": "C1",
           "value": 5,
-          "difficulty": {
-            "signal": "tool score",
-            "value": 38
-          },
+          "signal": "tool score",
+          "score": 38
+        },
+        {
+          "id": "C2",
+          "value": 5,
+          "signal": "tool score",
+          "score": 24
+        },
+        {
+          "id": "C3",
+          "value": 4,
+          "signal": "tool score",
+          "score": 41
+        },
+        {
+          "id": "C4",
+          "value": 4,
+          "signal": "tool score",
+          "score": 35
+        },
+        {
+          "id": "C5",
+          "value": 2,
+          "signal": "tool score",
+          "score": 30
+        },
+        {
+          "id": "C6",
+          "value": 2,
+          "signal": "tool score",
+          "score": 33
+        },
+        {
+          "id": "C7",
+          "value": 2,
+          "signal": "tool score",
+          "score": 28
+        },
+        {
+          "id": "C8",
+          "value": 3,
+          "signal": "none",
+          "score": {
+            "notApplicable": "brand term"
+          }
+        }
+      ],
+      "targets": [
+        {
+          "id": "C1",
           "targetUrl": "/en/laser-hair-removal/",
           "action": "optimise"
         },
         {
           "id": "C2",
-          "value": 5,
-          "difficulty": {
-            "signal": "tool score",
-            "value": 24
-          },
           "targetUrl": "/ar/laser-hair-removal/",
           "action": "create"
         },
         {
           "id": "C3",
-          "value": 4,
-          "difficulty": {
-            "signal": "tool score",
-            "value": 41
-          },
           "targetUrl": "/en/acne-treatment/",
           "action": "optimise"
         },
         {
           "id": "C4",
-          "value": 4,
-          "difficulty": {
-            "signal": "tool score",
-            "value": 35
-          },
           "targetUrl": "/en/pigmentation/",
           "action": "create"
         },
         {
           "id": "C5",
-          "value": 2,
-          "difficulty": {
-            "signal": "tool score",
-            "value": 30
-          },
-          "targetUrl": "three guides",
+          "targetUrl": "/en/guides/laser-sessions-needed/",
           "action": "create"
         },
         {
           "id": "C6",
-          "value": 3,
-          "difficulty": {
-            "notApplicable": "not applicable"
-          },
-          "targetUrl": "home page",
+          "targetUrl": "/en/guides/causes-of-pigmentation/",
+          "action": "create"
+        },
+        {
+          "id": "C7",
+          "targetUrl": "/en/guides/does-laser-hurt/",
+          "action": "create"
+        },
+        {
+          "id": "C8",
+          "targetUrl": "/",
           "action": "leave"
         }
       ],
@@ -317,6 +401,18 @@
         },
         {
           "id": "C6",
+          "resultsPage": "guides, an answer box",
+          "positionNow": "none",
+          "trend": "flat"
+        },
+        {
+          "id": "C7",
+          "resultsPage": "guides, forum threads",
+          "positionNow": "none",
+          "trend": "flat"
+        },
+        {
+          "id": "C8",
           "resultsPage": "brand results",
           "positionNow": 1,
           "trend": "up"
@@ -327,8 +423,8 @@
       {
         "urlA": "/en/services/",
         "urlB": "/en/laser-hair-removal/",
-        "winner": "the service page",
-        "action": "Retitle hub"
+        "winner": "URL B",
+        "action": "Retitle URL A"
       }
     ],
     "notPursued": [

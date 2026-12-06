@@ -2,6 +2,7 @@ import { z } from "zod";
 import { IsoDate, Lang, text } from "./primitives";
 import {
   MarketingMeasure,
+  marketingOrNotApplicable,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
@@ -30,16 +31,16 @@ const Cluster = z.strictObject({
   volume: MarketingMeasure,
 });
 
-const Difficulty = z.union([
-  z.strictObject({ signal: text(1, 80), value: z.number() }),
-  z.strictObject({ notApplicable: text(1, 200) }),
-]);
-
-const Mapping = z.strictObject({
+const Difficulty = z.strictObject({
   id: ClusterId,
   value: z.number().int().min(1).max(5),
-  difficulty: Difficulty,
-  targetUrl: text(1, 200),
+  signal: text(1, 80),
+  score: marketingOrNotApplicable(z.number()),
+});
+
+const Target = z.strictObject({
+  id: ClusterId,
+  targetUrl: z.string().regex(/^(https?:\/\/\S+|\/\S*)$/),
   action: z.enum(["optimise", "create", "merge", "leave"]),
 });
 
@@ -54,12 +55,12 @@ const Scope = marketingSection({
   market: text(1, 120),
   languages: z.array(Lang).min(1),
   dataSources: marketingTable(z.strictObject({
-    tool: text(1, 200),
+    tool: text(1, 120),
     exportDate: IsoDate,
+    note: text(1, 200),
+    files: z.array(text(1, 120)),
   }), { min: 1 }),
-  clusteringRule: z.strictObject({
-    sharedTopTenUrls: z.number().int().min(1).max(10),
-  }),
+  sharedTopTenUrls: z.number().int().min(1).max(10),
   excluded: marketingTable(z.strictObject({
     term: text(1, 200),
     reason: text(1, 300),
@@ -72,7 +73,8 @@ const Clusters = marketingSection({
     id: ClusterId,
     variants: z.array(Variant).min(1),
   }), { min: 1 }),
-  mapping: marketingTable(Mapping, { min: 1 }),
+  difficulty: marketingTable(Difficulty, { min: 1 }),
+  targets: marketingTable(Target, { min: 1 }),
   results: marketingTable(Ranking, { min: 1 }),
 });
 
@@ -109,7 +111,7 @@ export const MarketingKeywordMap = marketingArtifact(
     ctx.addIssue({ code: "custom", path: ["body", "clusters", "clusters"],
       message: "each cluster id appears once" });
   }
-  const same = (key: "variants" | "mapping" | "results") => {
+  const same = (key: "variants" | "difficulty" | "targets" | "results") => {
     const got = doc.body.clusters[key].map((r) => r.id).sort().join();
     if (got !== [...ids].sort().join()) {
       ctx.addIssue({ code: "custom", path: ["body", "clusters", key],
@@ -117,7 +119,8 @@ export const MarketingKeywordMap = marketingArtifact(
     }
   };
   same("variants");
-  same("mapping");
+  same("difficulty");
+  same("targets");
   same("results");
 });
 export type MarketingKeywordMap = z.infer<typeof MarketingKeywordMap>;

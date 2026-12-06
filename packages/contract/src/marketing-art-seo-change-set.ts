@@ -3,6 +3,7 @@ import { IsoDate, text } from "./primitives";
 import { MarketingAgentId } from "./marketing-org";
 import {
   MarketingMeasure,
+  MarketingOwner,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -43,29 +44,24 @@ const Field = z.strictObject({
 
 const Scope = marketingSection({
   changeSetId: z.string().regex(/^CS-\d{2}$/),
+  site: text(1, 200),
   classes: z.array(z.enum([
-    "content", "template", "redirect", "robots", "structured-data", "speed",
+    "content", "template", "redirect", "robots", "indexing",
+    "structured-data", "speed",
   ])).min(1),
   answers: z.strictObject({
     findings: z.array(z.string().regex(/^F-\d{2}$/)),
     clusters: z.array(z.string().regex(/^[A-Z]-?\d+$/)),
   }),
-  plannedLaunch: z.strictObject({
-    date: IsoDate,
-    appliedBy: MarketingAgentId,
-  }),
+  plannedLaunch: IsoDate,
+  appliedBy: MarketingAgentId,
   testOrRollout: z.enum(["test", "rollout-with-monitoring"]),
 });
 
 const Rules = marketingSection({
-  patterns: marketingTable(z.strictObject({
-    pattern: text(1, 300),
-    drawsOn: z.array(text(1, 80)).min(1),
-    samples: z.union([
-      z.array(text(1, 200)).length(5),
-      z.strictObject({ notKnown: text(1, 300) }),
-    ]),
-  }), { min: 1 }),
+  pattern: z.array(text(1, 300)).min(1),
+  fieldsDrawnOn: z.array(text(1, 80)).min(1),
+  samples: z.array(text(1, 200)).length(5),
   edgeCases: z.array(text(1, 300)).min(1),
 });
 
@@ -77,14 +73,16 @@ const Redirect = z.strictObject({
 });
 
 const Checks = marketingSection({
-  checks: z.strictObject({
-    how: text(1, 300),
-    runBy: z.array(MarketingAgentId).min(1),
-  }),
-  rollback: z.strictObject({
-    how: marketingProse(500),
-    decidedBy: MarketingAgentId,
-  }),
+  checks: text(1, 300),
+  checksRunBy: MarketingAgentId,
+  rollback: text(1, 300),
+  rollbackDecidedBy: MarketingOwner,
+});
+
+const Excluded = z.strictObject({
+  from: IsoDate,
+  to: IsoDate,
+  note: text(1, 200).optional(),
 });
 
 const Measurement = marketingSection({
@@ -92,10 +90,11 @@ const Measurement = marketingSection({
   comparisonSet: text(1, 200),
   windowStart: IsoDate,
   windowEnd: IsoDate,
-  decisionRule: z.strictObject({
-    keep: marketingProse(400),
-    reverse: marketingProse(400),
-  }),
+  excludedDates: z.union([z.literal("none"), marketingTable(Excluded, {
+    min: 1 })]),
+  keepIf: marketingProse(400),
+  reverseIf: marketingProse(400),
+  ifInconclusive: marketingProse(300),
 }).superRefine((m, ctx) => {
   if (m.windowEnd < m.windowStart) {
     ctx.addIssue({ code: "custom", path: ["windowEnd"],

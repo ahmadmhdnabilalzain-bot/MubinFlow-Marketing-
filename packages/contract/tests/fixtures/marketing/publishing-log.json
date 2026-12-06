@@ -24,9 +24,9 @@
     "reviews": [],
     "openItems": [
       {
-        "item": "Edit after publication: approval of the Urdu line recorded",
+        "item": "Record the Urdu line approval",
         "owner": "social-media-manager",
-        "due": "2027-04-17"
+        "due": "2027-04-19"
       }
     ],
     "handOff": [
@@ -44,14 +44,16 @@
         "calendarId": "dal_202704_014",
         "platform": "instagram",
         "planned": "2027-04-14 19:00",
-        "published": "2027-04-14 19:02"
+        "published": "2027-04-14 19:02",
+        "method": "native scheduler"
       },
       {
         "logId": "pub_dal_202704_034",
         "calendarId": "dal_202704_016",
         "platform": "instagram",
         "planned": "2027-04-16 12:30",
-        "published": "2027-04-16 13:10"
+        "published": "2027-04-16 13:10",
+        "method": "by hand, after the scheduler timed out once"
       }
     ],
     "contentAsPublished": [
@@ -75,7 +77,7 @@
           "format": "carousel",
           "length": {
             "value": 5,
-            "unit": "slides"
+            "unit": "count"
           }
         },
         "assets": [
@@ -87,6 +89,7 @@
     "tracking": [
       {
         "logId": "pub_dal_202704_031",
+        "link": "daleelhome.example/ac-drip",
         "utm": {
           "source": "instagram",
           "medium": "social",
@@ -97,7 +100,7 @@
       },
       {
         "logId": "pub_dal_202704_034",
-        "notApplicable": "no link; the call to action is a DM"
+        "notApplicable": "no link; the call to action is a DM."
       }
     ],
     "signOffAndRelease": [
@@ -108,12 +111,14 @@
           "date": "2027-04-12"
         },
         "clientApproval": {
-          "role": "Mariam",
+          "name": "Mariam",
+          "role": "dispatcher",
           "date": "2027-04-12",
           "proof": "message saved"
         },
         "release": {
-          "standingRelease": "dal_cal_202704"
+          "level": 2,
+          "standingRelease": "released-content-calendar"
         }
       },
       {
@@ -123,12 +128,14 @@
           "date": "2027-04-14"
         },
         "clientApproval": {
-          "role": "Mariam",
+          "name": "Mariam",
+          "role": "dispatcher",
           "date": "2027-04-16",
-          "proof": "Urdu line approved by phone and confirmed in text at 13:40"
+          "proof": "text message"
         },
         "release": {
-          "standingRelease": "dal_cal_202704"
+          "level": 2,
+          "standingRelease": "released-content-calendar"
         }
       }
     ],
@@ -144,13 +151,17 @@
         "logId": "pub_dal_202704_034",
         "thirtyMinuteCheck": {
           "result": "fail",
-          "fixed": "Urdu line added; the edit went live at 13:25"
+          "fixed": "the Urdu line was missing, added at 13:25"
         },
         "deviations": [
           {
-            "what": "Urdu line missing",
+            "what": {
+              "$lines": [
+                "the Urdu line was approved by phone and confirmed at 13:40"
+              ]
+            },
             "agreedBy": {
-              "person": "Mariam"
+              "person": "Mariam, dispatcher"
             }
           }
         ]

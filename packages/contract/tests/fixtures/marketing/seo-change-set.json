@@ -62,10 +62,12 @@
   "body": {
     "scopeAndPurpose": {
       "changeSetId": "CS-02",
+      "site": "rimalroastery.example",
       "classes": [
         "content",
         "template",
-        "robots"
+        "robots",
+        "indexing"
       ],
       "answers": {
         "findings": [
@@ -77,10 +79,8 @@
           "K-05"
         ]
       },
-      "plannedLaunch": {
-        "date": "2026-12-14",
-        "appliedBy": "web-developer"
-      },
+      "plannedLaunch": "2026-12-14",
+      "appliedBy": "web-developer",
       "testOrRollout": "test"
     },
     "changes": [
@@ -131,7 +131,7 @@
         "field": "title",
         "current": "Whole Bean Coffee – Rimal Roastery",
         "new": "Fresh Roasted Whole Bean Coffee UAE | Rimal Roastery",
-        "reason": "K-02"
+        "reason": "cluster K-02"
       },
       {
         "changeId": "CR-01",
@@ -145,15 +145,15 @@
         "field": "body",
         "current": "none",
         "new": "a 150-word intro linking to the brewing guide",
-        "reason": "F-05"
+        "reason": "finding F-05"
       },
       {
         "changeId": "CR-01",
         "field": "title",
-        "current": "English text",
+        "current": "Whole Bean Coffee – Rimal Roastery",
         "new": "حبوب قهوة كاملة محمصة طازجة في الإمارات | رمال",
         "reason": "K-02",
-        "pairedUrl": "the paired page of /collections/whole-bean-coffee",
+        "pairedUrl": "/ar/collections/whole-bean-coffee",
         "gloss": "freshly roasted whole bean coffee in the UAE | Rimal"
       },
       {
@@ -175,56 +175,37 @@
         "field": "title",
         "current": "{Product}",
         "new": "{Product} {Roast} Coffee {Weight} | Rimal",
-        "reason": "F-03"
+        "reason": "finding F-03"
       },
       {
         "changeId": "CR-04",
         "field": "robots",
         "current": "allows filters",
         "new": "disallow sort_by, filter. and q=",
-        "reason": "F-03"
+        "reason": "finding F-03"
       }
     ],
     "templateRules": {
-      "patterns": [
-        {
-          "pattern": "Product title: product, roast, weight, brand",
-          "drawsOn": [
-            "product",
-            "roast",
-            "weight",
-            "brand"
-          ],
-          "samples": {
-            "notKnown": {
-              "$lines": [
-                "five rendered samples reviewed; not listed in the example"
-              ]
-            }
-          }
-        },
-        {
-          "pattern": {
-            "$lines": [
-              "Product markup, no star rating until real reviews display"
-            ]
-          },
-          "drawsOn": [
-            "name",
-            "images",
-            "brand",
-            "Offer with price in AED and stock status",
-            "shipping"
-          ],
-          "samples": {
-            "notKnown": "not listed in the example"
-          }
-        }
+      "pattern": [
+        "product title is product, roast, weight, brand"
+      ],
+      "fieldsDrawnOn": [
+        "product name",
+        "roast level",
+        "weight",
+        "brand field"
+      ],
+      "samples": [
+        "Ethiopia Guji Light Roast Coffee 250g | Rimal",
+        "Colombia Huila Medium Roast Coffee 1kg | Rimal",
+        "Brazil Santos Dark Roast Coffee 250g | Rimal",
+        "Rimal House Blend Medium Roast Coffee 500g | Rimal",
+        "Kenya AA Light Roast Coffee 250g | Rimal"
       ],
       "edgeCases": [
         "a name over 70 characters drops the weight first",
-        "missing roast field uses the origin",
-        "Arabic products use the Arabic name and the paired English URL"
+        "a missing roast field uses the origin",
+        "Arabic products use the Arabic name and the paired URL"
       ]
     },
     "redirects": [
@@ -243,46 +224,40 @@
     ],
     "checksAndRollback": {
       "checks": {
-        "how": {
-          "$lines": [
-            "change-set review checklist, on staging and again within an",
-            "hour of launch"
-          ]
-        },
-        "runBy": [
-          "seo-specialist"
+        "$lines": [
+          "change-set review checklist, on staging and within an hour of",
+          "launch."
         ]
       },
-      "rollback": {
-        "how": {
-          "$lines": [
-            "restore the theme file within an hour; revert titles if",
-            "non-brand clicks fall 15 per cent below forecast for two weeks",
-            "with no external cause."
-          ]
-        },
-        "decidedBy": "web-developer"
-      }
+      "checksRunBy": "seo-specialist",
+      "rollback": "restore the theme file within an hour.",
+      "rollbackDecidedBy": "performance-lead"
     },
     "measurement": {
       "metric": "non-brand clicks to 70 changed product pages",
-      "comparisonSet": "70 matched controls",
+      "comparisonSet": "70 matched control pages",
       "windowStart": "2026-12-14",
       "windowEnd": "2027-01-25",
-      "decisionRule": {
-        "keep": {
-          "$lines": [
-            "keep if the variant is above forecast and the interval",
-            "excludes zero"
-          ]
-        },
-        "reverse": {
-          "$lines": [
-            "non-brand clicks fall 15 per cent below forecast for two weeks",
-            "with no external cause"
-          ]
+      "excludedDates": [
+        {
+          "from": "2026-12-21",
+          "to": "2026-12-27",
+          "note": "the gifting peak week"
         }
-      }
+      ],
+      "keepIf": {
+        "$lines": [
+          "variant clicks are above forecast and the interval excludes",
+          "zero."
+        ]
+      },
+      "reverseIf": {
+        "$lines": [
+          "non-brand clicks fall 15 per cent below forecast for two weeks",
+          "with no external cause."
+        ]
+      },
+      "ifInconclusive": "extend the window by four weeks."
     }
   }
 }
