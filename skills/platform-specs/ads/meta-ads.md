@@ -113,5 +113,7 @@ upload a native version for each placement that matters [S6].
 - Putting the offer in the footer on an Awareness video fails: the
   footer is hidden on mobile Feed [S13].
 
+Law and platform ad policy: see the
+[compliance pack](../../compliance/SKILL.md).
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.

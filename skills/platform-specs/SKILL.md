@@ -39,6 +39,17 @@ diacritics and longer words, so test Arabic copy in the preview at
 the limit minus about 10 percent [judgment]. Each file says which
 limits are characters and which are pixels.
 
+## Home of other facts
+- Law, consent and platform ad policy: [compliance](../compliance/SKILL.md).
+- Dates and the calendar: [uae-market](../uae-market/SKILL.md).
+- KPI names, UTM values and file naming: [measurement](../measurement/SKILL.md).
+- Page weight budgets: the web-developer pack.
+
+## Not covered
+Limits no platform page showed on 2026-12-06: LinkedIn Lead Gen Form
+field count; Facebook cover upload cap; Outlook dark mode; WhatsApp
+Status and Channels. Do not assume them; test in the live tool.
+
 ## Router
 
 Organic formats

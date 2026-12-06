@@ -12,7 +12,8 @@ the file that holds the source.
 - Feed image or video: 1080 x 1350, 4:5 [S11][S14][judgment].
   Meta's own recommendation is 1440 x 1800 [S11][S14].
 - Square: 1080 x 1080 for LinkedIn, carousels and email tiles [S5].
-- Wide: 1200 x 628 (1.91:1) for Google, LinkedIn link cards [S16][S5].
+- Wide 1.91:1: 1200 x 628 for Google assets and LinkedIn single image
+  ads [S16][S5]; 1200 x 627 for a LinkedIn Page link preview [S23].
 - Pin: 1000 x 1500, 2:3 [S34].
 - Thumbnail: 3840 x 2160 (16:9); Short 2160 x 3840 [S2].
 

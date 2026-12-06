@@ -39,5 +39,7 @@ Verified: 2026-12-06
   passes; set the date range on every Offer [S4].
 - A product-claim post for a regulated item is rejected [S4].
 
+Law and platform ad policy: see the
+[compliance pack](../../compliance/SKILL.md).
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.

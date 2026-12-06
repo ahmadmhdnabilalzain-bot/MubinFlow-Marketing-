@@ -32,15 +32,17 @@ placement rejects an asset or a preview crops differently.
   [S44], Shorts [S45].
 - Snapchat: ad specs [S37]; organic pages need a first read.
 - Pinterest: Pin specs [S33]. Threads: developer page [S36].
-- WhatsApp: templates [S46]; media [S47].
+- WhatsApp: templates [S46]; media [S47]; limits [S58][S59];
+  session messages [S60][S61].
 - Google Business Profile: photos [S3]; posts [S4].
 - Meta ads: Ads Guide pages [S9]-[S14]; carousel [S10]; safe zone
   [S15]; aspect ratios [S6].
 - Google ads: RSA [S1]; PMax [S16]; Demand Gen [S17]; display [S18];
   YouTube formats [S19]; uploaded display [S20].
-- LinkedIn ads: single image [S5]; video [S26]; document [S27].
-- Display banners: uploaded display ads [S20].
-- Email: Gmail CSS [S48]; clipping [S49][S50]; Outlook [S51];
+- LinkedIn ads: single image [S5]; video [S26]; document [S27];
+  conversation [S56]; carousel [S57].
+- Display banners: uploaded display ads [S20]; IAB weights [S55].
+- Email: Gmail sender rules [S62]; Gmail CSS [S48]; clipping [S49][S50]; Outlook [S51];
   Apple dark mode [S52].
 
 ## Signs a figure is stale

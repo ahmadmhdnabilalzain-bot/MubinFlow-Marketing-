@@ -35,6 +35,22 @@ the IAB sizes below but publish their own weights, so check each.
 - AMPHTML ads: ZIP with one HTML file and up to 39 media files, 600
   KB total; clicks cannot use custom exits [S20].
 
+## Industry initial-load weights [S55]
+Gzipped, for first display, with a 10-request limit on initial load.
+- Smartphone banner 300x50 or 320x50: 50 KB (subload 100).
+- Leaderboard 728x90: 150 KB (subload 300).
+- Medium rectangle 300x250, skyscraper 160x600: 150 KB.
+- Super leaderboard 970x90: 200 KB. Billboard 970x250 and portrait
+  300x1050: 250 KB. Interstitial: 300 KB.
+- Static images follow the initial figure; on 3G or slower, 30%
+  lower [S55].
+- These are the industry guidance; the Google upload cap is 150 KB for
+  images and 600 KB for the HTML5 ZIP [S20]. Use the lower for the
+  placement you buy.
+- A ZIP may hold no more than 40 files [S20].
+- Page weight budgets belong to the web-developer pack; file naming
+  codes to the measurement pack.
+
 ## Choosing between them
 
 - New accounts: use responsive display ads (see Google ads) rather

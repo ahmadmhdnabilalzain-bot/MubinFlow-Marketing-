@@ -476,3 +476,75 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Spotlight web submission steps
+
+## S55
+- title: Fixed Size Ad Specifications (IAB New Ad Portfolio)
+- publisher: IAB Tech Lab
+- url: https://www.iab.com/wp-content/uploads/2019/04/IABNewAdPortfolio_LW_FixedSizeSpec.pdf
+- published: 2017
+- retrieved: 2026-12-06
+- tier: P
+- supports: industry initial-load and subload weights by banner size
+
+## S56
+- title: Conversation ads advertising specifications
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a426057
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: conversation ad limits
+
+## S57
+- title: Carousel Ads advertising specifications
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a427022
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: carousel ad card limits
+
+## S58
+- title: Messaging Limits
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits
+- published: 2026-05-21
+- retrieved: 2026-12-06
+- tier: P
+- supports: WhatsApp messaging tiers
+
+## S59
+- title: Throughput
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/throughput/
+- published: 2026-06-17
+- retrieved: 2026-12-06
+- tier: P
+- supports: WhatsApp messages per second
+
+## S60
+- title: Interactive reply buttons messages
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-reply-buttons-messages
+- published: 2026-11-04
+- retrieved: 2026-12-06
+- tier: P
+- supports: WhatsApp reply button limits
+
+## S61
+- title: Interactive list messages
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-list-messages
+- published: 2026-11-04
+- retrieved: 2026-12-06
+- tier: P
+- supports: WhatsApp list message limits
+
+## S62
+- title: Email sender guidelines
+- publisher: Gmail Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Gmail 5,000-a-day sender threshold and spam rate

@@ -43,6 +43,28 @@ Verified: 2026-12-06
 - Introductory text 150 characters; headline 70 (pre-filled with
   the file name, so rename it) [S27].
 
+## Conversation ads [S56]
+- Subject up to 60 characters (optional; macros count; may be cut).
+- Intro message up to 8,000 characters, up to 10 emojis; LinkedIn
+  suggests under 500; rich text counts towards the limit.
+- CTA button text 25 characters; 5 buttons per message, 50 per
+  conversation; a Not Interested button is added and counts.
+- Banner 300 x 250 max, desktop only, JPG or PNG, 2 MB; image
+  250 x 250, 5 MB; footer and terms up to 20,000 characters.
+- Response message 8,000 characters per layer.
+
+## Carousel ads [S57]
+- 2 to 10 cards; JPG, PNG or non-animated GIF; 10 MB each; 1080 x 1080
+  (1:1) recommended, scaled to 312 x 312.
+- Introductory text 150 characters (255 maximum); card headline two
+  lines; 45 characters for the destination link variant [S57].
+- Cards cannot be edited after saving; a Lead Gen Form CTA links the
+  same form for all cards.
+
+## Not covered
+- Lead Gen Form field count: not read on LinkedIn's help page; do not
+  assume 12 [unverified].
+
 ## When the standard move is wrong
 - A 1.91:1 landscape image for a mobile-first B2B audience wastes
   feed space; LinkedIn recommends vertical for single image ads, at
@@ -50,5 +72,7 @@ Verified: 2026-12-06
 - Uploading a long headline at the 200 maximum: it truncates near
   70 characters on most devices [S5][S26].
 
+Law and platform ad policy: see the
+[compliance pack](../../compliance/SKILL.md).
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.
