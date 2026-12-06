@@ -22,8 +22,8 @@ Store personal details in the client's system, not here.
 |---|---|---|---|---|
 
 Received as YYYY-MM-DD HH:MM Gulf Standard Time. Type from the
-community rules. Handler from: machine, me, client contact, account
-manager. Author handle only, in the row notes if needed.
+community rules. Handler from: machine, me, client, account-manager.
+No author names or handles are kept here.
 
 ## Actions and responses
 
@@ -31,7 +31,7 @@ manager. Author handle only, in the row notes if needed.
 |---|---|---|---|
 
 Action from: replied, hidden, deleted, blocked, reported, escalated,
-ignored with reason. Reply text is kept with the log id.
+ignored with reason.
 
 ## Escalations
 
@@ -42,7 +42,8 @@ Rows only for items sent to a person: role, how, time, result.
 
 ## Weekly summary
 
-- Counts per type and per handler; share inside window.
+- Total items; counts per type; counts per handler; share inside
+  window.
 - Median and 90th percentile first-response time, in minutes.
 - Escalations: number, level, average time to resolution.
 

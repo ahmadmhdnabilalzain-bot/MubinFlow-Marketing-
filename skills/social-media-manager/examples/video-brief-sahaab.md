@@ -10,8 +10,8 @@
 
 ## Brief summary
 
-- Brief id and calendar id: vb_sah_202702_03; calendar row
-  sah_202702_006.
+- Brief id: vb_sah_202702_03.
+- Calendar id: sah_202702_006.
 - Platform and placement: Instagram reel; cut-downs for TikTok
   (organic education only) and a story set.
 - Objective: 600 saves and 25 enquiries by DM in 14 days. At 72%
@@ -27,17 +27,22 @@
 ## Delivery specification
 
 - Master ratio: 9x16.
-- Length: 24 seconds; TikTok cut 15 seconds.
+- Length: 24 seconds; cut-down for TikTok, 15 seconds; story set, 3
+  frames of 5 seconds.
 - Language: ar voice with en subtitles; second master en voice with
   ar subtitles.
 - Resolution and frame rate: 1080 x 1920 pixels, 24 fps.
 - Deliverables: master, TikTok cut, three story frames, cover frame,
   caption in each language, alt text.
-- Dates: shoot 2027-02-03, first cut 2027-02-05, doctor review
-  2027-02-08, Creative Director 2027-02-09, publication 2027-02-11
-  19:30.
+- Dates: shoot 2027-02-03, first cut 2027-02-05, review (Dr Reem)
+  2027-02-08, publication 2027-02-11 19:30.
 
 ## Script
+
+- Hook: "You use SPF every day and your pigmentation still returns."
+  It states a common situation and promises nothing.
+- Call to action: "Book a skin consultation", WhatsApp link in bio; no
+  price, no discount.
 
 | beat | time | picture | voice | on-screen text |
 |---|---|---|---|---|
@@ -46,11 +51,6 @@
 | 3 | 7-13 | UV card by window | none | no figures |
 | 4 | 13-20 | Dr Reem | reasons two, three | one line each |
 | 5 | 20-24 | end card | none | name, licence, CTA |
-
-Hook: "You use SPF every day and your pigmentation still returns."
-It states a common situation and promises nothing. Reason one: one
-application does not last the day. Call to action: "Book a skin
-consultation", WhatsApp link in bio; no price, no discount.
 
 ## Shot list
 
@@ -62,12 +62,13 @@ consultation", WhatsApp link in bio; no price, no discount.
 | S4 | medium | Dr Reem speaks | corridor | Dr Reem | 7 |
 | S5 | end card | clinic name | graphic | none | 4 |
 
-Captions sit clear of the interface; no brand visible in S1.
+- Caption safe area: captions sit clear of the interface; no brand
+  is visible in S1.
 
 ## Captions
 
-- Caption text: the Arabic caption and the English caption are written
-  by the Copywriter from the script; hashtags last, five at most.
+- Caption text: Not known: the Copywriter writes the Arabic and
+  English captions from this script by 2027-02-05; hashtags last.
 - Alt text: "Doctor explaining sunscreen reapplication", in both
   languages.
 - Burned-in subtitles: both languages stacked, Arabic aligned right.
@@ -78,13 +79,13 @@ Captions sit clear of the interface; no brand visible in S1.
 
 ## Claims and rights
 
-- Claims: "SPF must be reapplied", Dr Reem, general advice, approved
-  by Dr Reem as the client's claim approver. No outcome claim, no
-  "treatment", no result image.
-- The Dubai Health Authority standard requires the facility's
-  advertisement licence number on the account and medical director
-  approval of content that names the facility, and bans absolute
-  wording such as "best". [S120]
+- Claims: "SPF must be reapplied", general advice; approver Dr Reem,
+  medical director; limits: no outcome claim, no "treatment", no
+  result image.
+- Sector rule: the Dubai Health Authority standard requires the
+  facility's advertisement licence number on the account and medical
+  director approval of content that names the facility, and bans
+  absolute wording such as "best". [S120]
 - Talent: Dr Reem signed the release; no patient on screen, so no
   consent form is needed; no minors; creator permit Not applicable:
   not a paid creator.
@@ -96,12 +97,12 @@ Captions sit clear of the interface; no brand visible in S1.
 
 | Item | Owner | Due |
 |---|---|---|
-| Dr Reem's approval of the final cut | Faisal | 2027-02-08 |
-| Facility licence number visible on the account | Faisal | 2027-02-05 |
+| Dr Reem approves the final cut | Faisal, operations | 2027-02-08 |
+| Licence number visible on the account | Faisal, operations | 2027-02-05 |
 
 ## Hand-off
 
 | To | What they do next | By |
 |---|---|---|
-| Graphic Designer | Cover frame and three story frames | 2027-02-05 |
-| Copywriter | Arabic and English captions | 2027-02-05 |
+| `graphic-designer` | Cover frame and three story frames | 2027-02-05 |
+| `copywriter` | Arabic and English captions | 2027-02-05 |

@@ -20,7 +20,8 @@ reads Script and Captions.
 
 ## Brief summary
 
-- Brief id and calendar id: the id from the calendar row.
+- Brief id: the id of this brief.
+- Calendar id: the id of the calendar row.
 - Platform and placement: one primary, cut-downs listed.
 - Objective: one measurable aim with the window.
 - Audience: one sentence on who, and what they already believe.
@@ -30,13 +31,17 @@ reads Script and Captions.
 ## Delivery specification
 
 - Master ratio: one of 9x16, 1x1, 4x5, 16x9.
-- Length: seconds, within the platform limit.
+- Length: seconds of the master, within the platform limit; each
+  cut-down on its own line with its seconds.
 - Language: ar, en or both; voice language and subtitle language.
 - Resolution and frame rate: pixels and fps.
 - Deliverables: master, cut-downs, cover frame, caption files.
-- Dates: shoot, first cut, review, publication (YYYY-MM-DD).
+- Dates: shoot, first cut, review, publication (YYYY-MM-DD HH:MM).
 
 ## Script
+
+- Hook: the first line, in full.
+- Call to action: one action and where it points.
 
 | beat | time | picture | voice | on-screen text |
 |---|---|---|---|---|
@@ -48,7 +53,9 @@ Beat 1 is the hook. One idea per beat. Time as start-end in seconds.
 | shot | framing | action | location | talent | seconds |
 |---|---|---|---|---|---|
 
-One row per shot. Note the vertical safe area for captions.
+One row per shot.
+
+- Caption safe area: where captions sit clear of the interface.
 
 ## Captions
 
@@ -64,7 +71,9 @@ One row per shot. Note the vertical safe area for captions.
 ## Claims and rights
 
 - Claims made on screen or in speech, each with the client's named
-  approver for it.
+  approver and the limits on it (what may not be said).
+- Sector rule: the regulator's rule that applies, with its source tag,
+  or "Not applicable:" and why.
 - Talent: names, release status, minors, creator permit if paid.
 - Disclosure: paid-partnership label, AI-generated content label.
 - Sensitive content checked: religion, nationality, dress, alcohol,

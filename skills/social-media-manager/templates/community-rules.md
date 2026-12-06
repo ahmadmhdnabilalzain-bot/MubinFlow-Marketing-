@@ -18,11 +18,13 @@ and the [response matrix](../frameworks/response-matrix.md).
 - Built from: `brand-guidelines` v<n>, `marketing-strategy` v<n>
 - Sign-off: `account-manager`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
-- Release: <who>, <YYYY-MM-DD>, level <n> | standing release <name>
+- Release: <person's name and role>, <YYYY-MM-DD>, level <0|1|2>,
+  standing release `reply-rules` when one covers it
 
 ## Scope and voice
 
-- Channels and languages covered.
+- Channels and languages covered, and what happens to any other
+  language.
 - Duty hours in Gulf Standard Time, cover, public holidays.
 - Brand voice: tone, three words to use, three to avoid, Arabic
   register.
@@ -34,13 +36,14 @@ and the [response matrix](../frameworks/response-matrix.md).
 
 Type from the response matrix framework. Handler from: machine,
 machine drafts and I send, me, client contact, account manager.
-Window: minutes or hours, with the hours it counts in.
+Window: a number with its unit (min or h) and "duty hours" or "any
+hour".
 
 ## Moderation rules
 
 - Hide, delete, block, report: criteria and who may act.
-- Keyword filter list: Arabic, English and transliterated terms, with
-  the review date (YYYY-MM-DD).
+- Keyword filter list: Arabic, English and transliterated terms.
+- Keyword review date: YYYY-MM-DD.
 
 ## Escalation paths
 
@@ -52,11 +55,15 @@ a phone route and a deadline each; the out-of-hours rule.
 
 ## Machine boundaries
 
-- Reply classes the machine may send alone (level 2 only), each with
-  its limits, owner and end date (YYYY-MM-DD).
+- Reply classes the machine may send alone (level 2 only): one line
+  per class with its limits, owner (agent id or named person with
+  role) and end date (YYYY-MM-DD).
 - What it never does: argue, give medical, legal, tax or financial
   advice, promise outcomes, answer a complaint with a template.
-- Safe stop: who may switch automation off and how it is logged.
+- Automation disclosure: how an automated reply says a person
+  follows up, and the platform's window rule.
+- Safe stop, who may stop: the agent that owns the channel.
+- Safe stop, how it is logged: where, and who is told.
 
 ## Open items
 
@@ -64,7 +71,7 @@ a phone route and a deadline each; the out-of-hours rule.
 |---|---|---|
 
 Rows: each reply class not yet agreed, each keyword list review, the
-quarterly review date, each early-review trigger.
+quarterly review date.
 
 ## Hand-off
 

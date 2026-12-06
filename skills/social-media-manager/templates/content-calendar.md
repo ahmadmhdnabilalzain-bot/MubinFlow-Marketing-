@@ -20,18 +20,24 @@ Post slots and Post assets.
   last month's `social-report` v<n>
 - Sign-off: `account-manager`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
-- Release: <person's role>, <YYYY-MM-DD>, level <0|1|2>; posts covered
-  | standing release <name>, limits, owner, end <YYYY-MM-DD>
+- Release: <person's name and role>, <YYYY-MM-DD>, level <0|1|2>,
+  standing release `released-content-calendar` when one covers it
 
 ## Calendar header
 
 - Month: YYYY-MM.
 - Goal of the month: one sentence from the strategy KPI it serves.
-- Platforms and cadence: one line per platform, posts per week.
+- Platforms and cadence: one line per platform: posts per week and
+  the usual slot times in Gulf Standard Time (HH:MM).
 - Pillar mix target: percentage per pillar; they sum to 100.
-- Calendar moments: each dated moment in the month with the action
-  (post, adapt, stay silent) and why; moving dates say "estimate".
-- Capacity: assets the Graphic Designer and Copywriter can deliver.
+- Calendar moments: one bullet per dated moment: the moment, its date
+  (moving dates say "estimate"), the action (post, adapt, stay silent)
+  and why, with source tags.
+- Capacity: assets the Graphic Designer and Copywriter can deliver,
+  and the shoot days (dates).
+- Standing release limits: what the released posts may not do, the
+  owner (agent id or named person with role) and end date
+  (YYYY-MM-DD); platforms and slots are in the tables below.
 
 ## Post slots
 
@@ -57,17 +63,18 @@ trust or action. Series: series name or one-off.
 - One bullet per post, in the same order as the slots: `id`: hook (first
   line or first second, in full); message (the one takeaway); language
   (one of ar, en, both); call to action (one action and where it
-  points, with the UTM values from the measurement pack's UTM file).
+  points, with the UTM values from the measurement pack's UTM file, or
+  "UTM: Not applicable: no link").
 
 ## Post assets and approvals
 
-| id | asset ids | publish status | owner | client approval |
-|---|---|---|---|---|
+| id | asset ids | publish status | client approval |
+|---|---|---|---|
 
 Asset ids: file names by the measurement pack's naming file. Publish
 status from: planned, brief sent, in design, in copy, final,
-scheduled, published, pulled. Owner: agent id. Client approval: the
-approver's role, or "none needed".
+scheduled, published, pulled. Client approval: the approver's name and
+role, or "none needed".
 
 ## Reserve posts
 
