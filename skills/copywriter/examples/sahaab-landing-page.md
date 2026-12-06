@@ -180,6 +180,14 @@
 | Licence | fact | Not known: Open items | needs document | Dr Reem, director |
 | 15 min | fact | Not known: Open items | needs document | Faisal, operations |
 
+### Claim checks
+- Doctor: none held; licence listing not yet seen; 2026-12-06; uncertain; ask
+  for approval.
+- Licence: none held; number not yet supplied; 2026-12-06; uncertain; ask for
+  approval.
+- 15 min: none held; clinic timing not yet asked; 2026-12-06; uncertain; ask
+  for approval.
+
 ## Policy and compliance
 - Platform rules: ads sending traffic here keep to the personal
   attribute and health rules [S12][S13][S9]. Language versions sit on

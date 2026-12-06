@@ -21,22 +21,33 @@ known:" and how it will be found where a fact is missing.
 Name: the campaign or asset name.
 Assets: what is being made, in one line.
 Makers: the agents addressed.
+Business owner: the client's person who owns the goal, name and role.
+Approver: the client's person who approves the work, name and role.
 Round dates: due date per round, YYYY-MM-DD.
 
 ## Objective
 Metric: the business metric from the strategy.
 Target: a number with its unit, not an adjective.
 Brief goal: what this brief must deliver, as a number.
+Viewer action: the one thing a viewer does next, as a verb phrase.
 
 ## Audience
 One paragraph: situation, language, platform habits; one real customer
 quote.
+Awareness: unaware | problem | solution | product | most aware, then the
+evidence for the call, marked as seen or assumed.
 
 ## Tension and insight
 "I want X, but Y", then the human truth under it.
 
 ## Proposition
 One sentence of at most 20 words, then the single proof.
+
+## Supporting messages and proof points
+| Message | Proof |
+|---|---|
+One row per message that supports the proposition, at most four. Proof: the
+document, figure or demonstration that backs it, with its date.
 
 ## Tone and voice
 Traits: three, each as "is, is not".
@@ -45,11 +56,30 @@ Language: one of Arabic, English, both.
 Language mix: how the languages split, if both.
 
 ## Deliverables
-| Asset id | Type | Placement | Ratio | Language | Count | Owner | Due |
-|---|---|---|---|---|---|---|---|
-One row per asset. Asset id: the creative id from the measurement
-naming rule. Type: one of img, vid, car, doc. Ratio: 1x1, 4x5, 9x16
-or 16x9. Count: a number. Owner: an agent id. Due: YYYY-MM-DD.
+Each asset is one row of two tables that share the asset id.
+| Asset id | Type | Platform | Placement | Ratio | Seconds |
+|---|---|---|---|---|---|
+| Asset id | Language | Count | Owner | Due |
+|---|---|---|---|---|
+Asset id: the creative id from the measurement naming rule. Type: one
+of img, vid, car, doc. Platform and placement: where it runs, sizes from
+`platform-specs`. Ratio: 1x1, 4x5, 9x16 or 16x9. Seconds: the shortest
+and longest length, as "15 to 30"; a still has "none". Count: a number.
+Owner: an agent id. Due: YYYY-MM-DD.
+
+## Required people, products, locations and footage
+| Kind | Item | Who holds it |
+|---|---|---|
+Kind: person, product, location or footage. Item: exactly what is
+needed. Who holds it: the client, the agency, or "to be found" with the
+date it must be found by. Consent and licence are the rights record's.
+
+## Claim sources and legal limits
+| Claim | Source | Limit |
+|---|---|---|
+One row per claim the work will make. Source: the document and its date.
+Limit: the legal or policy rule, the qualifier it needs, and who
+approves; the copywriter's claims log picks each row up.
 
 ## Mandatories
 Logo version, legal lines, disclaimers, approval lines, each with the

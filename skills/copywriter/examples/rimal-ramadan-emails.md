@@ -228,6 +228,18 @@
 | Smooth, low bitterness | fact | roaster | supported | Layla, founder |
 | Cut-off | offer | Not known: Open items | needs document | Omar, operations |
 
+### Claim checks
+- Same week: none held; operations not yet asked; 2026-12-06; uncertain; ask
+  for approval.
+- Five days: none held; operations not yet asked; 2026-12-06; uncertain; ask
+  for approval.
+- Subscribers save 10%: offer sheet, valid dates on page 1; 2026-12-06;
+  confirmed; use.
+- Smooth, low bitterness: roaster's tasting note; taste is opinion;
+  2026-12-06; qualified; qualify; qualifier: our roaster's tasting note.
+- Cut-off: none held; operations not yet asked; 2026-12-06; uncertain; ask for
+  approval.
+
 ## Policy and compliance
 - Platform rules: an unsubscribe link in every email; Gmail and Yahoo
   bulk-sender rules require one-click unsubscribe and low complaint

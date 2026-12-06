@@ -75,6 +75,14 @@ A person makes every release.
 |---|---|---|---|---|
 | words as written | fact | document, date | supported | person, role |
 
+### Claim checks
+- One line per claim, in the order of the table above, in this form:
+  `<claim>: <evidence>; <YYYY-MM-DD>; <confidence>; <decision>`.
+  Evidence: the passage, figure or demonstration, with where it is.
+  Date: the day you read it. Confidence: confirmed | qualified |
+  uncertain | unsupported. Decision: use | qualify | remove | ask for
+  approval. On qualify, end with `; qualifier: <the words>`.
+
 ## Policy and compliance
 - Platform rules: touched, and how the wording stays inside them.
 - Sector rules: touched, with the compliance pack entry used; or Not
@@ -111,6 +119,7 @@ A person makes every release.
 - The single action: a deliverable with two is returned.
 - The variable: "different wording" is not a variable.
 - The claims log: an empty log on copy that contains any number fails
-  review.
+  review. Every row has a claim check; "uncertain" or "unsupported" with
+  the decision "use" fails review.
 - Designer notes (counts, line breaks, bilingual order) and channel
   notes (field placement, tracking, window) go in Hand-off rows.

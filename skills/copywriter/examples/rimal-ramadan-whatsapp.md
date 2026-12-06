@@ -121,6 +121,12 @@
 | Roast date shown | fact | order record | supported | Omar, operations |
 | Three boxes from AED {{2}} | price | price list | supported | Layla, founder |
 
+### Claim checks
+- Roast date shown: order record shows the roast date field; 2026-12-06;
+  confirmed; use.
+- Three boxes from AED {{2}}: price list, current sheet; 2026-12-06;
+  confirmed; use.
+
 ## Policy and compliance
 - Platform rules: marketing and utility templates are categorised by
   content; utility judged to be marketing is approved as marketing
