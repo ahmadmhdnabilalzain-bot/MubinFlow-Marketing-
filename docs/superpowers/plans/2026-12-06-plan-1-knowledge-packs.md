@@ -69,7 +69,7 @@ Role packs:
 - `marketing-strategist`: running
 - `project-manager`: running
 - `operations-manager`: running
-- `creative-director`: running
+- `creative-director`: merged (reviewed at 6bbb149, fixed at 7490dfc)
 - `copywriter`: running
 - `graphic-designer`: merged (reviewed at 4142242, fixed at fda6847)
 - `social-media-manager`: running
