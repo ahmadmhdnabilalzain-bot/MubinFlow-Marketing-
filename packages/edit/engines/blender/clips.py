@@ -20,7 +20,10 @@ def _retime(m, c):
     """Moves retiming keys so content runs at the planned speed."""
     ks = m.retiming_keys
     left = m.left_handle
-    pairs = c["retime"]
+    pairs = list(c["retime"])
+    if len(pairs) == 2:  # the first key added makes the end keys too
+        cf, rf = pairs[1]
+        pairs.insert(1, (cf // 2, round(rf * (cf // 2) / cf)))
     for cf, _ in pairs[1:-1]:
         ks.add(timeline_frame=left + cf)
     want = [left + rf for _, rf in pairs]

@@ -81,7 +81,7 @@ function clipJob(i: JobIn, p: ReturnType<typeof layout>[number]) {
   if (!src) throw new Error(`no picture in "${c.source}"`);
   const fps = i.t.canvas.fps;
   const lo = Math.min(src.frames - 2, Math.round(c.in * src.fps));
-  const hi = c.hold !== undefined ? lo + 2
+  const hi = c.hold !== undefined ? Math.min(src.frames, lo + p.frames)
     : Math.min(src.frames, Math.max(lo + 1, Math.round(c.out * src.fps)));
   const retime = retimeKeys(p, src.fps, fps);
   return { id: c.id, file: i.files.get(c.source), start: p.start + 1,
