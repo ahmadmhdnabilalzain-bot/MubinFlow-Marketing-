@@ -1,0 +1,68 @@
+# Playbook: research users for conversion
+
+Trigger: the funnel shows where, and you need why; or no data exists.
+Output: a research note with themes and hypotheses, graded B.
+Effort: 1 to 3 days depending on method.
+
+Methods and when to use each: pick the cheapest that can answer the
+question.
+
+## Method selection
+
+- Heatmaps (click, scroll, area): where attention and taps go on a
+  page with at least about 1,000 views per device in the window
+  [judgment]. Use for layout and dead-click questions. Read mobile
+  and desktop separately.
+- Session recordings: why one step fails. Watch 20 sessions that
+  dropped at the target step, per device, and note what happens.
+  Stop when new recordings show nothing new.
+- On-site and post-purchase surveys: reasons and objections
+  ([survey design](../frameworks/survey-design.md)).
+- User tests: five to six target users doing a task, thinking aloud;
+  finds most usability issues for one user group [S74][S75].
+- Sales, chat and call transcripts: the best source of the customer's
+  own words and objections. Read 30 conversations; tag the first
+  question, objection and the reason of loss. No names go in the pack
+  or the report.
+- Review mining: competitor and client reviews for what customers
+  value and fear.
+
+## Steps
+
+1. Write the research question and the decision it will inform. Done
+   when a possible answer would change what you ship.
+2. Choose methods; check tools and consent ([tools](../tools.md)).
+   Recording and heatmap tools need consent in regions that require it;
+   Clarity's own FAQ says full replays are unavailable without cookie
+   consent in consent-required regions [S33]. Done when consent
+   handling is confirmed.
+3. Collect. Targets: 20 recordings per segment; 50 survey answers on
+   one page; 5 to 6 test users per audience group; 30 transcripts
+   [judgment].
+4. Code and theme: the same procedure as survey analysis. Done when
+   each theme has counts and three verbatim examples.
+5. Triangulate: a finding stands when two sources agree (recording
+   plus survey, or transcript plus funnel).
+6. Output hypotheses with grade B, route to
+   [hypotheses and backlog](hypotheses-and-backlog.md).
+
+## Decision points
+
+- Few visitors: use user tests and transcripts, not heatmaps.
+- Arabic and English audiences differ: test both; never assume
+  findings carry over.
+- If a theme only appears in one source, mark it a lead, not a
+  finding.
+
+## Failure modes
+
+- Watching recordings with a fixed answer in mind.
+- Reading a heatmap from 200 views.
+- Recruiting colleagues instead of target customers.
+- Sharing personal details from recordings or transcripts outside the
+  team.
+
+## What to check first
+
+Whether the tool is installed on every page and language version, and
+whether it masks form fields.
