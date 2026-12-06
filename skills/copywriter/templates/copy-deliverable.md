@@ -12,62 +12,79 @@ A person makes every release.
 # Copy deliverable (`copy-deliverable`)
 
 - Client: <client name>
-- Version: v<n>, <YYYY-MM-DD>; version up on every revision
+- Version: v<n>, <YYYY-MM-DD>; whole number, up on every revision
 - Author: `copywriter`
 - Status: draft | in review | changes requested | signed off | released
 - Built from: `creative-brief` v<n>, `creative-direction` v<n>; also
-  useful: `content-calendar`, `keyword-map`, `landing-page-spec`,
-  `lifecycle-map`, `research-dossier`, `content-pillars`,
-  `brand-guidelines`, `video-brief`, `paid-media-plan`
+  useful, each with its version: `content-calendar`, `keyword-map`,
+  `landing-page-spec`, `lifecycle-map`, `research-dossier`,
+  `content-pillars`, `brand-guidelines`, `video-brief`,
+  `paid-media-plan`; other material in plain words after the ids
 - Reviews: <agent-id>: agree | change | object, <YYYY-MM-DD>; only
   `seo-specialist`, `ppc-specialist`, `crm-email-specialist` or
   `social-media-manager`, whoever owns the placement
-- Sign-off: `creative-director`, <YYYY-MM-DD>
-- Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
-- Release: <who>, <YYYY-MM-DD>, level <n> | standing release <name>
+- Sign-off: `creative-director`, <YYYY-MM-DD> or Not known: how found
+- Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>;
+  or Not known: how it will be found
+- Release: <who>, <YYYY-MM-DD>, level <n> | standing release <name>;
+  or Not known: how it will be found
 
 ## Brief
 - Job: one of the ten playbooks, by name.
 - Reader: one sentence: who, where, doing what.
-- Awareness stage: unaware | problem | solution | product | most aware,
-  and the evidence for the call.
-- Single action: the one verb phrase a tracker can count.
+- Awareness stage: one of unaware | problem | solution | product |
+  most aware; the evidence for the call follows on the same line.
+- Single action: one verb phrase a tracker can count; no reasoning.
 - Language and address: English | Arabic (MSA or Khaleeji) | both; the
   Arabic form of address from the voice guide and why.
-- Tracking: UTM values and names per the measurement pack.
+- UTM: utm_source, utm_medium, utm_campaign, utm_content values per the
+  measurement pack; Not applicable: if the asset has no link.
+- Names: campaign, ad group or flow, and file names per the measurement
+  pack.
 
 ## Voice of customer
-- Phrases used: verbatim phrases, each with source and date.
+- Phrases used: verbatim phrases, each with source and date
+  (YYYY-MM-DD) or Not known: how the date will be found.
 - Gaps: what you could not find and how it limits the draft.
 
 ## Assets
 - One block per asset, under a `### ` heading, in platform order.
 - Asset id: creative id from the brief's deliverables table, in the
   measurement pack's file pattern; the language is its own field.
-- Placement: platform, format and field names; limits source and counts.
+- Placement: platform, format and field names; limits source, counts
+  achieved and any pinning rule.
 - Language: en | ar | both.
 - Headline: the final words, with count against the limit.
 - Body: the final words exactly as pasted; Arabic with an English gloss.
+- Arabic register, digits and route: MSA | Khaleeji; Western | Eastern
+  digits; translated | localised | transcreated | original; or Not
+  applicable: English.
 - Call to action: label and destination, matching the landing page.
 - Form text: labels, helper text, errors, confirmation; or Not applicable.
 - Title and description: for video and articles; or Not applicable.
-- Variant: id, the one variable changed, or "control".
+- Variant: the creative id of the variant, and the one variable it changes
+  from the control, or "control".
 
 ## Claims log
+- One row per claim. Type: fact | number | comparison | superlative |
+  offer | outcome | testimonial | price | health | finance | tax.
+  Status: supported | needs document | softened | removed.
+  Every cell has a value; "Not known:" and how found where none.
 | Claim | Type | Proof held | Status | Approver |
 |---|---|---|---|---|
-| words as written | fact, offer, health | document, date | supported | person |
+| words as written | fact | document, date | supported | person, role |
 
 ## Policy and compliance
-- Platform rules touched and how the wording stays inside them.
-- Sector rules touched, with the compliance pack entry used.
-- What the client must hold before release, such as an advertising
-  licence number.
+- Platform rules: touched, and how the wording stays inside them.
+- Sector rules: touched, with the compliance pack entry used; or Not
+  applicable: why.
+- Client must hold: what must exist before release, such as an
+  advertising licence number; or Not applicable: why.
 
 ## Test plan
 - Hypothesis: "If we change X, Y will move because Z."
-- Metric and source: from the measurement pack; minimum run. "No test:
-  single placement" is valid.
+- Metric and source: from the measurement pack; minimum run and how
+  readings are used. "Not applicable: single placement" is valid.
 
 ## Self-check
 - Pre-handoff checklist result: each failed item and its fix.
