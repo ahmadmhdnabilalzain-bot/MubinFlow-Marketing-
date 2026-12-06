@@ -210,11 +210,21 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   - S1, the studio pilot, `packages/studio`
     (`docs/briefs/s3-s1-studio-pilot.md`): round 1 is MERGED
     (compositions as data, 12 tested components, a renderer on a
-    headless browser and FFmpeg, a generated catalogue). Its
-    pictures are not good enough yet: round 2 was sent
-    (`claude/s3-s1`).
-  - S2, 3D and physics with Blender and Three.js (`claude/s3-s2`):
-    running at handover, no frames yet.
+    headless browser and FFmpeg, a generated catalogue). Round 2
+    is MERGED too: each text clip draws its own soft plate, measured
+    on rendered frames over real photographs; a fact list; preroll;
+    an eased picture move; a clearance rule. Next for it: an end
+    card laid on a grid, depth in the picture move, a faster render
+    (about 2 s a frame now), real sound.
+  - S2, 3D and physics, is MERGED: `packages/studio/three-d`, a
+    package of its own (`docs/research/s3-three-d.md`, its
+    `GUIDE.md`, frames in `docs/research/s3-three-d-frames/`). A
+    shot is data; Blender (Cycles, a separate program) and Three.js
+    render it; Rapier gives both the same motion. Next for it: a
+    set and a styled surface, a heap with depth, framing by safe
+    zone, full-size sequences, liquids, and its output read by the
+    studio as footage. The outer studio test run leaves `three-d`
+    out (`packages/studio/vitest.config.ts`).
   - T1, the toolbox proved by renders, is MERGED: `toolbox.md` and
     the `tool-*.md` files of `motion-design` (HyperFrames with
     anime.js, Remotion, canvas frameworks, Canvas, SVG, WebGL and

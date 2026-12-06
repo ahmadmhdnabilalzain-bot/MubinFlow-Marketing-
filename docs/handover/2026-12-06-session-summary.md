@@ -85,15 +85,16 @@ worker from the brief where a branch has not moved.
 
 | Unit | Branch | State at handover |
 |---|---|---|
-| S1 studio | `claude/s3-s1` | round 1 merged; round 2 was sent |
-| S2 3D and physics | `claude/s3-s2` | running; no frames pushed yet |
+| S1 studio | `claude/s3-s1` | MERGED (round 2, 5340a07) |
+| S2 3D and physics | `claude/s3-s2` | MERGED (5e7928a) |
 | T1 toolbox | `claude/s3-t1` | MERGED (round 2, 1e5745a) |
 | Samples V0, V1 | `claude/s3-v0`, `-v1` | never to be merged |
 
-Then, in this order: accept S1 round 2 by rendering its pieces and
-LOOKING at frames; start one worker per family of
+S1 round 2 and S2 were accepted by the lead: both rendered or
+viewed frame by frame, full check exit 0. The next round for each
+is in `HANDOVER.md`. Then, in this order: start one worker per family of
 `docs/research/s3-studio-effects.md` (core motion and sound first);
-accept S2 by looking at its frames as a harsh critic; correct
+correct
 `docs/standards/quality-bar.md`, the `media-generation` route table
 and the `motion-design` opening to `LEDGER.md` 4ae; write into the
 packs the knowledge an audit found missing (exact FFmpeg commands,
