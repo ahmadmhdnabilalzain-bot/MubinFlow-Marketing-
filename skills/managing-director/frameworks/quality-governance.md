@@ -90,7 +90,7 @@ unclear briefs before it points to weak producers. [judgment]
 
 ## Failure modes
 
-- Rubber-stamping: you approve in under five minutes. Detect by logging
+- Rubber-stamping: you sign off in under five minutes. Detect by logging
   the time and the count of changes you asked for; zero changes across
   ten reviews is a signal.
 - Gate shopping: a team routes work to the lenient signer. Detect by

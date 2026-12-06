@@ -47,6 +47,14 @@ Models and failure modes: [pricing models](
 - Competitor undercut: do not match; restate scope difference. Walk away
   if the client will not discuss scope.
 
+## Internal sheet
+
+Keep the margin working in a separate note, never in the proposal: hours
+by role, loaded cost, delivery margin against the floor, concentration
+after the win, capacity check, gate scores, pitch hours. Example for the
+fictional Tharwa proposal: 86 hours a month, loaded cost AED 9,300,
+fee AED 18,500, delivery margin 49.7%, concentration 6%.
+
 ## Sign off a change-order
 
 Run the gate in [quality governance](../frameworks/quality-governance.md):

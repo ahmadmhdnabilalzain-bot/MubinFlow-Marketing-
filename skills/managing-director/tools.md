@@ -64,5 +64,5 @@ vendor's page before relying on one.
 ## Access rules
 
 You hold read access to finance, CRM and time data; the Operations
-Manager holds write access to time and resource plans; only humans
-release payments and sign contracts. Review access monthly.
+Manager holds write access to time and resource plans; only a person
+releases payments and signs contracts. Review access monthly.

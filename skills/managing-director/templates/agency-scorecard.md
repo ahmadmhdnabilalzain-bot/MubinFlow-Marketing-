@@ -1,79 +1,74 @@
+# Template: agency-scorecard
+
+Artifact `agency-scorecard`. Producer: Managing Director, monthly, by the
+fifth working day. No sign-off step and it stays inside the agency.
+Method: [monthly agency review](../playbooks/monthly-agency-review.md).
+Thresholds are fixed in the first scorecard of the year and changed only
+at the annual review; defaults are in [agency economics](
+../frameworks/agency-economics.md).
+
+```
 # Agency scorecard (`agency-scorecard`)
 
 - Client: none (agency-wide; accounts are rows)
-- Version: v<n>, month and date issued
+- Version: v<n>, <YYYY-MM-DD> issued
 - Author: `managing-director`
 - Status: draft | superseded
-- Built from: finance close, time export, CRM export, `client-report`
-  per account, `ops-review` v<n>
-
-Producer: Managing Director, monthly, by the fifth working day. No
-sign-off step and it stays inside the agency. Method: [monthly agency
-review](../playbooks/monthly-agency-review.md).
-
-Layout: one page of headline numbers, then one block per section. Each
-metric row is: value, prior month, 12-month average, threshold, status
-(green, amber, red), owner.
+- Built from: `client-report` v<n> per top-five account, `ops-review`
+  v<n>, `account-plan` v<n>; finance close, time and CRM exports
 
 ## Cut-off and sources
+Month, data cut-off <YYYY-MM-DD>, source of each section.
 
-- Month, data cut-off date, source of each section.
+## Headline
+Table, one row per metric: metric, now, prior month, 12-month average,
+limit, status (G | A | R), owner. Rows: revenue in AED, delivery
+margin %, net margin %, cash in months of cost, overdue above 45 days in
+AED, utilisation %, largest client share %, first-time approval %.
 
-## 1. Money
+## Money
+Revenue in AED: fees, project, pass-through shown apart.
+Delivery margin and net margin: month and year to date, in %.
+Cash: invoiced, collected, overdue over 30 and 60 days in AED, days
+sales outstanding, cash in months of fixed cost.
+Forecast: next three months in AED by committed, likely, possible.
 
-- Revenue: fees, project, pass-through (media shown separately).
-- Delivery margin and net margin, month and year to date.
-- Cash: invoices issued, collected, overdue over 30 and 60 days, days
-  sales outstanding, cash in the bank in months of fixed cost.
-- Forecast: next three months by committed, likely, possible.
+## Accounts
+Top five clients by revenue as % of total; largest share; clients above
+the cap.
+Per account: health (G | A | R), reason, next action.
+Renewals due in 90 days; notices received.
 
-## 2. Accounts
+## Delivery
+On-time delivery %; first-time approval %; client-reported errors;
+escalations opened and closed; result against target per account.
 
-- Top five clients by revenue, as a share of total.
-- Largest client share; clients above the cap; trend.
-- Per account: health (green, amber, red), reason, next action.
-- Renewals due in 90 days; notices received.
+## People and capacity
+Utilisation % by role, humans and AI agents apart; hours over plan by
+account; unplanned work %; freelancer spend in AED; vacancies and
+key-person dependencies.
 
-## 3. Delivery
+## Pipeline
+Open opportunities by stage, value in AED, probability; coverage % of
+next quarter's target; wins and losses with reasons; pitch hours.
 
-- On-time delivery rate; first-time approval rate; client-reported
-  errors; escalations opened and closed.
-- Result against target per account in the client's own measure.
-
-## 4. People and capacity
-
-- Utilisation by role (human and AI agent capacity separately).
-- Hours over plan by account; unplanned work share; freelancer spend.
-- Vacancies, leavers, key-person dependencies.
-
-## 5. Pipeline
-
-- Open opportunities by stage, value, probability; coverage against
-  next quarter's target; wins and losses with the reason.
-- Pitch hours spent and unbilled.
-
-## 6. Incidents
-
-- Platform account bans, data incidents, complaints, policy rejections,
-  legal notices: date, account, effect, owner.
-
-## Thresholds
-
-State them in the first scorecard of the year and change them only at
-the annual review. Defaults are in
-[agency economics](../frameworks/agency-economics.md).
+## Incidents
+Platform bans, data incidents, complaints, policy rejections, legal
+notices: date, account, effect, owner. "None" if none.
 
 ## Open items
-
 | Item | Owner | Due |
 |---|---|---|
-| Each red metric: action and expected effect | role | date |
-| Top five risks, from the risk register | role | date |
-| Decisions taken this month, with reversal trigger | you | date |
-| Items for the human owner, with your recommendation | you | date |
+| red metric: action and expected effect | agent id | date |
+| top five risks and change since last month | agent id | date |
+| decisions taken, with reversal trigger | agent id | date |
+| items for the human owner, with recommendation | agent id | date |
 
 ## Hand-off
-
 | To | What they do next | By |
 |---|---|---|
-| the four managers | act on the rows assigned to them | date |
+| `operations-manager` | act on capacity and process rows | date |
+| `account-manager` | act on account rows | date |
+| `creative-director` | act on quality rows | date |
+| `performance-lead` | act on channel rows | date |
+```

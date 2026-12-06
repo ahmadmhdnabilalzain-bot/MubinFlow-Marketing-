@@ -48,7 +48,8 @@ consumer.
 
 ## Other sign-offs
 
-For `budget-allocation`, `sop`, `ops-review`, `account-plan` and
+For `budget-allocation`, `sop` and `ops-review` use the [sign-off
+checks](../checklists/sign-off-checks.md); for `account-plan` and
 `change-order` use the gates in [quality governance](
 ../frameworks/quality-governance.md) and the
 [pricing playbook](pricing-and-packaging.md): 20 minutes each, three
@@ -56,8 +57,9 @@ working days. The result is the Sign-off line plus Open items rows.
 
 ## Decision points
 
-- Spend: you approve the plan and the stop-loss; the Performance Lead
-  operates within it.
+- Spend: you sign off the `budget-allocation` and the stop-loss; a
+  person releases the spend; the Performance Lead operates within the
+  limits of that release.
 - A strategy that needs the client to change price, product or stock:
   the Account Manager raises it with the client first.
 - Conflict between the Creative Director and Performance Lead: decide

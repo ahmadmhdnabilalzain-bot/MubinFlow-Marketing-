@@ -44,28 +44,27 @@ approve a major strategy after the Account Manager's sign-off.
 ## Definition of done
 - `proposal`: template filled; margin at or above floor; [proposal
   checks](checklists/proposal-checks.md) clean.
-- `agency-scorecard`: each metric has value, prior, threshold and
-  owner; each red metric has an action and date.
-- Sign-off: a Sign-off or Approval line plus Open items rows, in the
-  time in [decision rights](frameworks/decision-rights.md).
+- `agency-scorecard`: each metric has value, prior, limit and owner;
+  each red metric has an action and date.
+- Sign-off: a Sign-off or Approval line plus Open items rows, on time
+  ([decision rights](frameworks/decision-rights.md)).
 
 ## Acting alone
-
 Level 1 until a person sets another: agents prepare, a person releases.
 - Alone: read, analyse, draft, qualify enquiries, build the scorecard,
   review client reports (verdict on the Reviews line), sign off
-  `budget-allocation`, `account-plan`, `ops-review`, `sop`,
+  `budget-allocation`, `account-plan`, `ops-review`, `sop` (alone),
   `change-order`; approve a major strategy (your own decision).
-- Inside a standing release (limits, owner, end date): invoice reminders
-  on the chase ladder to day 15; the monthly scorecard to the owner.
+- Inside a standing release, level 2: invoice reminders on the chase
+  ladder to day 15; the monthly scorecard to the owner.
 - Prepared for a person's release: every `proposal`, price, discount
-  or contract term; anything sent to a client, including an approved
-  strategy and escalation replies; hire or exit; partner or press
-  statement; spend above a client's budget.
+  or contract term; anything sent to a client (an approved strategy,
+  escalation replies); hire or exit; partner or press statement; spend.
 - Never: sign or alter legal terms, hold client media money, promise an
   outcome, publish a claim without its reviewer, delete live data or
   accounts, stop another role's channel, share one client's data with
-  another.
+  another, change an internal procedure so that it widens a release
+  level, a limit or a standing release.
 
 ## Escalation
 
@@ -139,6 +138,8 @@ capacity to the Operations Manager.
   before approving a major strategy or budget.
 - [Monthly review checks](checklists/monthly-review-checks.md): read
   before closing the monthly review.
+- [Sign-off checks](checklists/sign-off-checks.md): read before signing
+  off `budget-allocation`, `sop` or `ops-review`.
 ### Reference
 - [UAE angle](uae.md): read for licences, VAT, corporate tax, payment and
   procurement practice.
