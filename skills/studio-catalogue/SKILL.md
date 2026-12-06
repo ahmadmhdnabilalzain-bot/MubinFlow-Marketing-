@@ -209,6 +209,11 @@ steps, by family. Open the file of the family you need.
   where it is light, through a threshold that rises across the window. The
   mattes are made here from a seed (cloud, grain, streaks), so no stock matte
   and no licence is involved.
+- [shape-match](joins-2.md#shape-match-join): A match cut with an assist: a
+  shape in the old picture (a lid, a ring, a door, a screen) and a similar one
+  in the new are lined up on the cut, so the cut is invisible, and the new
+  picture then settles to its own place over the window, which hides the small
+  mismatch. The cut falls on the second frame of the window.
 
 ### Camera and depth
 
