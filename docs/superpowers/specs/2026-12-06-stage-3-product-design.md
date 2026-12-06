@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 18; a later file
+owner's words in `docs/direction/` (files 2 to 20; a later file
 overrides an earlier one). The rules and the parts of the core are in
 the companion, `2026-12-06-stage-3-core-design.md`. Facts about
 outside services come from `docs/research/`; a fact not verified
@@ -314,7 +314,11 @@ send or charge before it is merged.
 6. A provider's job costs more than estimated, or its price
    changes. Control: a ceiling per job; the meter reads actual cost;
    the estimate table is data with a date.
-7. Arabic not reviewed by a native speaker. Open, as before.
+7. Arabic with no reviewer at the operator. Control: the renderer
+   sets all lettering; a brand sheet the client confirms once; an
+   independent machine check; the client's own look, on by default
+   (`LEDGER.md` 4r). It reduces errors; it is not a guarantee, and
+   the client's terms say so.
 
 ## Open, the owner's
 
