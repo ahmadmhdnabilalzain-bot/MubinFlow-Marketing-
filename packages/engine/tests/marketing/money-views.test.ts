@@ -80,6 +80,16 @@ describe("month position", () => {
         expect(fils(p.owed)).toBe(sum(dropped));
       }));
   });
+  it("leaves left as it is whatever is owed", () => {
+    const m = fc.integer({ min: 0, max: 5_000_000 }).map(money);
+    fc.assert(fc.property(fc.array(m, { maxLength: 6 }),
+      fc.array(m, { maxLength: 6 }), m, (dropped, open, c) => {
+        const at = (d: string[]) => (marketingMonthPosition({
+          charges: [charge(c)], delivered: [], open, dropped: d }) as any)
+          .left;
+        expect(at(dropped)).toBe(at([]));
+      }));
+  });
 });
 
 describe("ready to settle", () => {

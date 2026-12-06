@@ -15,7 +15,8 @@ import {
 } from "../ports";
 import type { MarketingClassifier } from "./flagger-classifier";
 import {
-  marketingFlagAuditKey, marketingReadFlags, marketingStoreFlag,
+  marketingFlagAuditKey, marketingFlagKey, marketingReadFlags,
+  marketingStoreFlag,
   type MarketingStoredFlag, type MarketingSubject,
 } from "./flagger-store";
 
@@ -51,27 +52,10 @@ export async function marketingSureness(
     : "high";
 }
 
-/** Runs one thing at a time for each key. */
-export type MarketingSerial = <T>(key: string, fn: () => Promise<T>) =>
-Promise<T>;
-
 /** Everything a flagger call works with. */
 export type MarketingFlaggerEnv = {
   ports: MarketingFlaggerPorts; options: MarketingFlaggerOptions;
-  serial: MarketingSerial;
 };
-
-/** Makes a lock per key: calls on one key run in turn. */
-export function marketingSerial(): MarketingSerial {
-  const tails = new Map<string, Promise<unknown>>();
-  return (key, fn) => {
-    const run = (tails.get(key) ?? Promise.resolve()).then(fn, fn);
-    const tail = run.catch(() => undefined);
-    tails.set(key, tail);
-    void tail.then(() => { if (tails.get(key) === tail) tails.delete(key); });
-    return run;
-  };
-}
 
 /** Waits for a promise at most `ms`; a late answer is dropped. */
 export function marketingWithin<T>(ms: number, p: Promise<T>): Promise<T> {
@@ -113,41 +97,34 @@ export async function marketingRecipient(
   return { kind: "operator" };
 }
 
-/** Puts an item in an inbox unless one for these ids is already there;
- * says whether the person has been told. One at a time per item, so
- * calls at once tell once. // contract: missing: Notify.put takes no
- * idempotent key, so this holds within one process only. */
+/** Puts an item in an inbox once: the key is made from the client, the
+ * person, the kind and what it refers to, so a second put, from this
+ * process or another, answers the first item. Says whether the person
+ * has been told. */
 export async function marketingTellOnce(
   env: MarketingFlaggerEnv, client: string, to: MarketingRecipient,
   kind: MarketingInboxKind, refersTo: string[],
 ): Promise<boolean> {
-  const { notify } = env.ports;
-  return env.serial(`tell|${client}|${refersTo.join("|")}`, async () => {
-    const have = await notify.list(client, to);
-    if (!have.ok) return false;
-    const there = have.items.some((i) => i.kind === kind
-      && refersTo.every((r) => i.refersTo.includes(r)));
-    return there || (await notify.put(client, { to, kind, refersTo })).ok;
-  });
+  const idempotencyKey = marketingFlagKey(client, "tell",
+    JSON.stringify(to), kind, ...refersTo);
+  const put = await env.ports.notify.put(client, { to, kind, refersTo,
+    idempotencyKey });
+  return put.ok;
 }
 
-async function audit(
+/** An audit entry written once whoever asks: the trail answers the
+ * first entry to a second, from this process or another. */
+export async function marketingAuditOnce(
   ports: MarketingFlaggerPorts, client: string, who: Who, at: string,
-  refersTo: string[],
+  kind: MarketingAuditEntry["kind"], refersTo: string[], key: string,
 ): Promise<Refusal | null> {
-  const a = await ports.audit.append(client, { who, at, kind: "action",
-    refersTo });
+  const a = await ports.audit.append(client, { who, at, kind, refersTo,
+    idempotencyKey: key });
   return a.ok ? null : marketingRefuse("audit-failed", a.message);
 }
 
-async function audited(ports: MarketingFlaggerPorts, client: string,
-  item: string): Promise<boolean> {
-  const r = await ports.audit.list(client);
-  return r.ok && r.entries.some((e) => e.refersTo.includes(item));
-}
-
 /** Stores and audits each raise; a flag already held is left as it was,
- * and its missing audit entry is written once. */
+ * and its audit entry is written once, by whoever gets there first. */
 export async function marketingRaiseAll(
   env: MarketingFlaggerEnv, client: string, subject: MarketingSubject,
   raises: readonly MarketingRaise[], who: Who,
@@ -167,10 +144,8 @@ export async function marketingRaiseAll(
         : "store-failed", s.message);
     }
     const key = marketingFlagAuditKey(client, s.flag.item);
-    const done = !s.created && await audited(ports, client, key);
-    const bad = done ? null : await env.serial(`audit|${key}`,
-      async () => await audited(ports, client, key) ? null
-        : audit(ports, client, who, now.instant, [subject.id, key]));
+    const bad = await marketingAuditOnce(ports, client, who, now.instant,
+      "action", [subject.id, key], marketingFlagKey(client, "audit", key));
     if (bad) return bad;
   }
   return { ok: true };

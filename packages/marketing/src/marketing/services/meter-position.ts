@@ -1,7 +1,8 @@
 // The month's position for a client, and the advice on what each
 // provider's balance must hold. Both are read-only advice.
 import {
-  marketingFundingNeed, marketingMonthPosition, marketingSumMoney,
+  marketingFundingNeed, marketingMonthPosition, marketingPieceClass,
+  marketingSumMoney,
 } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingRefusal,
@@ -21,9 +22,6 @@ export type MarketingPosition = {
   period: string; charged: string; spent: string; reserved: string;
   owed: string; left: string; costToDate: string;
 };
-
-const OPEN = ["reserved", "in-production", "ready", "approved",
-  "scheduled", "published"];
 
 /** Budget charged less refunds, spent, reserved, owed to the client
  * for dropped pieces, and left, for a month. */
@@ -66,11 +64,9 @@ function classify(pieces: P[], settled: Set<string>, accepted: Set<string>) {
   const out = { delivered: [] as string[], open: [] as string[],
     dropped: [] as string[] };
   for (const x of pieces) {
-    const gone = x.state === "dropped"
-      || (settled.has(x.id) && !accepted.has(x.id));
-    if (gone) out.dropped.push(x.price);
-    else if (settled.has(x.id)) out.delivered.push(x.price);
-    else if (OPEN.includes(x.state)) out.open.push(x.price);
+    const k = marketingPieceClass({ state: x.state,
+      settled: settled.has(x.id), accepted: accepted.has(x.id) });
+    if (k !== "none") out[k].push(x.price);
   }
   return out;
 }

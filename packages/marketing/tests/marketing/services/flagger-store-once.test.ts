@@ -20,13 +20,13 @@ describe("a flag and a classification are made once", () => {
     const r = await k.host.ports.store.replace(k.client, "flag" as never,
       { ...(rec.record as object), raisedAt: "2027-01-01T00:00:00.000Z" },
       rec.version);
-    expect(r).toMatchObject({ ok: false, code: "immutable" });
+    expect(r).toMatchObject({ ok: false, code: "create-only" });
   });
   it("refuses a remove of a flag", async () => {
     const { k, rec } = await flagged();
     const r = await k.host.ports.store.remove(k.client, "flag" as never,
       (rec.record as { id: string }).id, rec.version);
-    expect(r).toMatchObject({ ok: false, code: "immutable" });
+    expect(r).toMatchObject({ ok: false, code: "create-only" });
     const again = await k.host.ports.store.get(k.client, "flag" as never,
       (rec.record as { id: string }).id);
     expect(again.ok).toBe(true);
@@ -39,7 +39,7 @@ describe("a flag and a classification are made once", () => {
       return a.ok ? a : { ok: false as const, code: a.code,
         message: a.message };
     });
-    expect(r).toMatchObject({ ok: false, code: "immutable" });
+    expect(r).toMatchObject({ ok: false, code: "create-only" });
   });
   it("refuses a second create of the same flag", async () => {
     const { k, rec } = await flagged();
@@ -58,9 +58,9 @@ describe("a flag and a classification are made once", () => {
         .toMatchObject({ ok: false, code: "exists" });
       expect(await s.replace(k.client, "classification" as never,
         cls(k.client, uid(70), { status: "failed" }), 1))
-        .toMatchObject({ ok: false, code: "immutable" });
+        .toMatchObject({ ok: false, code: "create-only" });
       expect(await s.remove(k.client, "classification" as never, uid(70), 1))
-        .toMatchObject({ ok: false, code: "immutable" });
+        .toMatchObject({ ok: false, code: "create-only" });
     });
   it("refuses a classification that is not whole", async () => {
     const k = await flaggerKit();
@@ -102,4 +102,52 @@ describe("a classification that failed", () => {
       expect(again.ok && again.items.filter((i) =>
         i.kind === "failure-notice")).toHaveLength(1);
     });
+});
+
+describe("two processes over one host", () => {
+  async function two() {
+    const k = await flaggerKit();
+    const { store, audit, notify, clock } = k.host.ports;
+    const { marketingFlagger } = await import("../../../src/marketing");
+    const other = marketingFlagger({ store, audit, notify, clock,
+      classifier: k.classifier });
+    return { k, other };
+  }
+  const owner = async (k: Awaited<ReturnType<typeof flaggerKit>>) => {
+    const sw = await k.host.ports.store.get(k.client, "switch", k.client);
+    return { kind: "user" as const, role: "client-owner" as const,
+      userId: sw.ok ? sw.record.changedBy.userId : "" };
+  };
+  it("make one flag, one audit entry and one inbox item", async () => {
+    const { k, other } = await two();
+    const call = (f: typeof k.flagger) => f.flagFromHost({
+      client: k.client, subject: uid(5), subjectType: "action",
+      agent: "copywriter", flag: "edit-a-live-site-itself" });
+    await Promise.all([call(k.flagger), call(other), call(k.flagger),
+      call(other)]);
+    const flags = await k.host.ports.store.list(k.client, "flag" as never);
+    expect(flags.ok && flags.records).toHaveLength(1);
+    const trail = await k.host.ports.audit.list(k.client);
+    expect(trail.ok && trail.entries.filter((e) =>
+      e.refersTo.includes(uid(5)))).toHaveLength(1);
+    const inbox = await k.host.ports.notify.list(k.client, await owner(k));
+    expect(inbox.ok && inbox.items).toHaveLength(1);
+  });
+  it("make one classification and one audit marker", async () => {
+    const { k, other } = await two();
+    const ev = (await import("./flagger-kit")).comment(k.client, uid(70),
+      "my lawyer will hear of this");
+    await Promise.all([k.flagger.flagText({ event: ev }),
+      other.flagText({ event: ev }), k.flagger.flagText({ event: ev })]);
+    const cl = await k.host.ports.store.list(k.client,
+      "classification" as never);
+    expect(cl.ok && cl.records).toHaveLength(1);
+    const trail = await k.host.ports.audit.list(k.client);
+    expect(trail.ok && trail.entries.filter((e) => e.kind === "move"
+      && e.refersTo[0] === uid(70))).toHaveLength(1);
+    const flags = await k.host.ports.store.list(k.client, "flag" as never);
+    expect(flags.ok && flags.records).toHaveLength(1);
+    const inbox = await k.host.ports.notify.list(k.client, await owner(k));
+    expect(inbox.ok && inbox.items).toHaveLength(1);
+  });
 });

@@ -65,8 +65,9 @@ export function marketingMemoryHost(
 ): MarketingMemoryHost {
   const ids = marketingIds();
   const clock = marketingTestClock(options.start);
-  const store = marketingMemoryStore(options.transactionMs === undefined
-    ? {} : { transactionMs: options.transactionMs });
+  const store = marketingMemoryStore({ clock: clock.port,
+    ...(options.transactionMs === undefined ? {}
+      : { transactionMs: options.transactionMs }) });
   const secrets = marketingMemorySecrets();
   const minted = marketingMintCapabilities({}, ["platform-token"]);
   if (!minted.ok) throw new Error("host: capabilities were minted");

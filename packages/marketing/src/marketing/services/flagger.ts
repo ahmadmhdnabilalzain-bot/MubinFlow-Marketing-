@@ -20,7 +20,7 @@ import {
   marketingActionRaises, marketingGuardOf, marketingRaisesOf,
 } from "./flagger-facts";
 import {
-  marketingRaiseAll, marketingSerial, marketingSettle,
+  marketingRaiseAll, marketingSettle,
   type MarketingFlaggerEnv, type MarketingFlaggerOptions,
   type MarketingFlaggerPorts,
 } from "./flagger-raise";
@@ -64,8 +64,7 @@ function copy(raw: unknown): { v: unknown } | null {
 export function marketingFlagger(
   ports: MarketingFlaggerPorts, options: MarketingFlaggerOptions = {},
 ) {
-  const env: MarketingFlaggerEnv = { ports, options,
-    serial: marketingSerial() };
+  const env: MarketingFlaggerEnv = { ports, options };
   const door = <T>(method: (input: unknown) => Promise<T>) =>
     async (raw: unknown) => {
       const c = copy(raw);

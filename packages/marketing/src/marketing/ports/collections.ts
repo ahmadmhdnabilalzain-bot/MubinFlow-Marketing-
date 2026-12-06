@@ -27,9 +27,9 @@ import {
 } from "@payroll/contract";
 
 function def<S extends z.ZodType>(
-  schema: S, key: (r: z.infer<S>) => string,
+  schema: S, key: (r: z.infer<S>) => string, createOnly = false,
 ) {
-  return { schema, key };
+  return { schema, key, createOnly };
 }
 
 // contract: missing. What was concluded when a comment or message was
@@ -45,17 +45,13 @@ const MarketingClassification = z.strictObject({
 export type MarketingClassification =
   z.infer<typeof MarketingClassification>;
 
-/** Collections whose records are made once: a replace or a remove, from
- * any caller, is refused. */
-export const MARKETING_CREATE_ONLY = ["flag", "classification"] as const;
-
 /** Each collection: its schema and its key. */
 export const MARKETING_COLLECTIONS = {
   profile: def(MarketingClientProfile, (r) => r.client),
   intake: def(MarketingClientIntake, (r) => r.client),
   "brand-sheet": def(MarketingBrandSheet, (r) => String(r.version)),
   settings: def(MarketingClientSettings, (r) => r.client),
-  terms: def(MarketingTermsAcceptance, (r) => r.termsVersion),
+  terms: def(MarketingTermsAcceptance, (r) => r.termsVersion, true),
   "content-choice": def(MarketingContentChoice, (r) => r.client),
   scope: def(MarketingScope, (r) => r.period),
   switch: def(MarketingSwitch, (r) => r.client),
@@ -66,17 +62,17 @@ export const MARKETING_COLLECTIONS = {
   "plan-approval": def(MarketingPlanApproval, (r) => r.id),
   "top-up": def(MarketingTopUp, (r) => r.id),
   charge: def(MarketingCharge, (r) => r.id),
-  "processed-event": def(MarketingProcessedEvent, (r) => r.id),
+  "processed-event": def(MarketingProcessedEvent, (r) => r.id, true),
   "provider-funding": def(MarketingProviderFunding, (r) => r.period),
   piece: def(MarketingPiece, (r) => r.id),
   "piece-reservation": def(MarketingPieceReservation, (r) => r.piece),
   "piece-settlement": def(MarketingPieceSettlement, (r) => r.piece),
-  "attempt-decision": def(MarketingAttemptDecision, (r) => r.id),
+  "attempt-decision": def(MarketingAttemptDecision, (r) => r.id, true),
   task: def(MarketingTask, (r) => r.id),
   "agent-run": def(MarketingAgentRun, (r) => r.id),
   "queue-item": def(MarketingQueueItem, (r) => r.id),
-  flag: def(MarketingFlag, (r) => r.id),
-  classification: def(MarketingClassification, (r) => r.event),
+  flag: def(MarketingFlag, (r) => r.id, true),
+  classification: def(MarketingClassification, (r) => r.event, true),
   release: def(MarketingRelease, (r) => r.id),
   batch: def(MarketingBatch, (r) => r.id),
   "standing-release": def(MarketingStandingRelease, (r) => r.id),
@@ -94,12 +90,12 @@ export const MARKETING_COLLECTIONS = {
   "audience-spec": def(MarketingAudienceSpec, (r) => r.id),
   "media-job": def(MarketingMediaJob, (r) => r.id),
   "media-asset": def(MarketingMediaAsset, (r) => r.id),
-  "cost-entry": def(MarketingCostEntry, (r) => r.id),
+  "cost-entry": def(MarketingCostEntry, (r) => r.id, true),
   "spend-entry": def(MarketingSpendEntry, (r) =>
     `${r.platform}/${r.campaign}/${r.day}`),
   "customer-material": def(MarketingCustomerMaterial, (r) => r.id),
   analysis: def(MarketingAnalysis, (r) => r.id),
-  "arabic-check": def(MarketingArabicCheck, (r) => r.id),
+  "arabic-check": def(MarketingArabicCheck, (r) => r.id, true),
   "operator-settings": def(MarketingOperatorSettingsRecord,
     (r) => String(r.version)),
   inbox: def(MarketingInboxItem, (r) => r.id),
@@ -107,7 +103,7 @@ export const MARKETING_COLLECTIONS = {
   "customer-consent": def(MarketingCustomerConsent,
     (r) => `${r.customer}/${r.consent}`),
   "provider-charge": def(MarketingProviderCharge, (r) => r.providerRef),
-  "callback-event": def(MarketingCallbackEvent, (r) => r.id),
+  "callback-event": def(MarketingCallbackEvent, (r) => r.id, true),
   document: def(MarketingStoredDocument, (r) =>
     `${r.envelope.artifact}/${r.envelope.version}`),
 } as const;
@@ -118,6 +114,15 @@ export type MarketingCollection = keyof typeof MARKETING_COLLECTIONS;
 /** The record a collection holds. */
 export type MarketingRecordOf<C extends MarketingCollection> =
   z.infer<(typeof MARKETING_COLLECTIONS)[C]["schema"]>;
+
+/** Whether a collection is create-only: a record is written once, and
+ * replace and remove are refused for every caller. */
+export function marketingIsCreateOnly(collection: unknown): boolean {
+  return typeof collection === "string"
+    && Object.hasOwn(MARKETING_COLLECTIONS, collection)
+    && MARKETING_COLLECTIONS[collection as MarketingCollection]
+      .createOnly;
+}
 
 /** The names of every collection. */
 export const MARKETING_COLLECTION_NAMES = Object.keys(

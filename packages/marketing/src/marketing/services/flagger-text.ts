@@ -13,7 +13,7 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingRefuse, type MarketingRefusal } from "../ports";
 import {
-  marketingRaiseAll, marketingReplyOwner, marketingSettle,
+  marketingAuditOnce, marketingRaiseAll, marketingReplyOwner, marketingSettle,
   marketingTellOnce, marketingRecipient, marketingSureness,
   marketingWithin,
   type MarketingFlaggerCode, type MarketingFlaggerEnv,
@@ -103,11 +103,13 @@ async function firstSight(env: MarketingFlaggerEnv,
   const w = await marketingWriteMarker(env.ports.store, e.client, e.id, mine,
     now.instant);
   if (w === "failed") return marketingRefuse("store-failed", "no record");
-  if (w === "exists") return reread(env, e);
-  const a = await env.ports.audit.append(e.client, { who, at: now.instant,
-    kind: "move", refersTo: [e.id, textKey] });
-  return a.ok ? { kind: "ok", ...mine }
-    : marketingRefuse("audit-failed", a.message);
+  const known = w === "exists" ? await reread(env, e)
+    : { kind: "ok" as const, ...mine };
+  if (known.kind !== "ok") return known;
+  const a = await marketingAuditOnce(env.ports, e.client, who, now.instant,
+    "move", [e.id, known.textKey], marketingFlagKey(e.client, "audit-text",
+      e.id));
+  return a ?? known;
 }
 
 type Refusal = MarketingRefusal<MarketingFlaggerCode>;
@@ -145,12 +147,10 @@ export async function marketingFlagText(
   if (!p.success) return marketingRefuse("invalid-input" as const,
     "the event is not valid");
   const e = p.data;
-  return env.serial(`text|${e.client}|${e.id}`, async () => {
-    const r = await run(env, e);
-    if ("ok" in r) return r;
-    const s = await marketingSettle(env, e.client, [incoming(e)], "to-read");
-    return s.ok ? finish(env, e, r.known, r.textKey, s) : s;
-  });
+  const r = await run(env, e);
+  if ("ok" in r) return r;
+  const s = await marketingSettle(env, e.client, [incoming(e)], "to-read");
+  return s.ok ? finish(env, e, r.known, r.textKey, s) : s;
 }
 
 async function finish(env: MarketingFlaggerEnv, e: MarketingCallbackEvent,

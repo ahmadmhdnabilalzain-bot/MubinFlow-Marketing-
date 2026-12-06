@@ -2,6 +2,9 @@
 // client. Nothing lists across clients except the operator view,
 // which says so in its name.
 import type { MarketingAction } from "@payroll/contract";
+import type {
+  MarketingBillingCapability, MarketingWorkerCapability,
+} from "./capability";
 import type { MarketingAnswer } from "./common";
 import type {
   MarketingCollection,
@@ -17,11 +20,13 @@ export type MarketingStoreCode =
   | "version-mismatch" // the caller's version is not the current one
   | "duplicate-key" // a unique key is already held by another record
   | "lease-lost" // the lease was returned, expired or retaken
-  | "immutable" // a flag or a classification is made once, never changed
   | "transaction-failed" // the step threw; nothing was kept
   | "transaction-timeout" // the step ran too long; nothing was kept
   | "transaction-closed" // a handle used after its transaction ended
-  | "reentrant"; // a step called the outer store from inside itself
+  | "reentrant" // a step called the outer store from inside itself
+  | "create-only" // replace or remove on a collection written once
+  | "not-permitted" // the capability the operation needs is not held
+  | "lease-held"; // another owner holds the run lease
 
 /** A record with the version a caller must match to change it. */
 export type MarketingVersioned<C extends MarketingCollection> = {
@@ -68,6 +73,19 @@ export interface MarketingStoreOps {
   expireLeases(client: string, now: string): R<{ expired: string[] }>;
 }
 
+/** The run lease of one client: who runs it, and until when. */
+export type MarketingRunLease = {
+  client: string; owner: string; expiresAt: string;
+};
+
+// contract: missing
+/** An invoice number issued to a charge: unique by issuer, year and
+ * number across all clients. */
+export type MarketingInvoiceNumber = {
+  issuer: string; year: number; number: number; charge: string;
+  client: string; issuedAt: string;
+};
+
 /** The Store: its operations, transactions and the operator view. */
 export interface MarketingStore extends MarketingStoreOps {
   /** Runs `step` on one client's records; all or nothing. A refusal
@@ -77,6 +95,23 @@ export interface MarketingStore extends MarketingStoreOps {
     step: (tx: MarketingStoreOps) => Promise<
       MarketingAnswer<T, string>>,
   ): Promise<MarketingAnswer<T, string>>;
+  /** Takes the run lease of a client for `owner` for `ttlSeconds` of
+   * the Clock's time. Refused while another owner's lease is live;
+   * the same owner taking it again renews it. */
+  acquireRunLease(cap: MarketingWorkerCapability, client: string, input: {
+    owner: string; ttlSeconds: number }): R<{ lease: MarketingRunLease }>;
+  /** Extends a live lease for its owner. */
+  renewRunLease(cap: MarketingWorkerCapability, client: string, input: {
+    owner: string; ttlSeconds: number }): R<{ lease: MarketingRunLease }>;
+  /** Gives a lease up; only its owner may. */
+  releaseRunLease(cap: MarketingWorkerCapability, client: string, input: {
+    owner: string }): R<object>;
+  /** Issues the next invoice number for an issuer and a year, to a
+   * charge, across all clients; a charge has one number, and a second
+   * call for it answers the first (`created: false`). */
+  issueInvoiceNumber(cap: MarketingBillingCapability, input: {
+    issuer: string; year: number; client: string; charge: string;
+  }): R<{ invoiceNumber: MarketingInvoiceNumber; created: boolean }>;
   /** The operator's view across clients: the ids that hold records. */
   operatorViewClientIds(): R<{ clients: string[] }>;
 }

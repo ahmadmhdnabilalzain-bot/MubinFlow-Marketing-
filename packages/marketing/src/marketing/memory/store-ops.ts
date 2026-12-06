@@ -4,8 +4,7 @@ import {
   MarketingClientId, Timestamp, type MarketingAction,
 } from "@payroll/contract";
 import {
-  MARKETING_COLLECTIONS, MARKETING_CREATE_ONLY, marketingCopy, marketingOk,
-  marketingRefuse,
+  MARKETING_COLLECTIONS, marketingCopy, marketingOk, marketingRefuse,
   type MarketingCollection, type MarketingStoreCode,
   type MarketingStoreOps,
 } from "../ports";
@@ -16,7 +15,7 @@ export type MarketingStoreEntry = { version: number; record: unknown };
 export type MarketingClientData = Map<string, Map<string, MarketingStoreEntry>>;
 
 type Def = { schema: { safeParse(v: unknown): any };
-  key(r: any): string };
+  key(r: any): string; createOnly: boolean };
 const defOf = (c: unknown): Def | undefined =>
   typeof c === "string" && Object.hasOwn(MARKETING_COLLECTIONS, c)
     ? MARKETING_COLLECTIONS[c as MarketingCollection] : undefined;
@@ -24,9 +23,6 @@ const instant = (v: unknown): number =>
   typeof v === "string" && Timestamp.safeParse(v).success
     ? Date.parse(v) : Number.NaN;
 const no = (c: MarketingStoreCode, m: string) => marketingRefuse(c, m);
-const NEVER_CHANGED = "this record is made once and never changed";
-const created = (c: string) =>
-  (MARKETING_CREATE_ONLY as readonly string[]).includes(c);
 
 function table(data: MarketingClientData, c: string) {
   let t = data.get(c);
@@ -82,10 +78,12 @@ export function marketingStoreOps(
   const put = (client: string, c: MarketingCollection, value: unknown,
     version: number | null) => {
     const bad = guard(client); if (bad) return bad;
+    if (version !== null && defOf(c)?.createOnly) {
+      return no("create-only", "this collection is written once");
+    }
     if (version !== null && !Number.isInteger(version)) {
       return no("version-mismatch", "a version is a whole number");
     }
-    if (version !== null && created(c)) return no("immutable", NEVER_CHANGED);
     const k = check(client, c, value); if ("ok" in k) return k;
     const d = data(client), t = table(d, c), at = t.get(k.key);
     if (version === null && at) return no("exists", "the key is taken");
@@ -126,7 +124,9 @@ export function marketingStoreOps(
     remove: async (client, c, key, v) => {
       const bad = guard(client); if (bad) return bad;
       if (!defOf(c)) return no("invalid-record", "no such collection");
-      if (created(c)) return no("immutable", NEVER_CHANGED);
+      if (defOf(c)?.createOnly) {
+        return no("create-only", "this collection is written once");
+      }
       const t = data(client).get(c), e = t?.get(key);
       if (!t || !e) return no("not-found", "no such record");
       if (e.version !== v) return no("version-mismatch", "has changed");
