@@ -72,7 +72,7 @@ Role packs:
 - `creative-director`: merged (reviewed at 6bbb149, aligned at a436896)
 - `copywriter`: merged (reviewed at b9306af, aligned at 5da1566)
 - `graphic-designer`: merged (reviewed at 4142242, aligned at db856e0)
-- `social-media-manager`: merged (reviewed at 529f656, aligned at 8d1914a)
+- `social-media-manager`: merged (reviewed at 529f656, aligned at 5f7864b)
 - `performance-lead`: merged (reviewed at 35344a1, aligned at 5c2854a)
 - `ppc-specialist`: merged (reviewed at 8f7c150, aligned at 625c168)
 - `cro-specialist`: merged (reviewed at 3a9f1b5, aligned at aebf66a)
