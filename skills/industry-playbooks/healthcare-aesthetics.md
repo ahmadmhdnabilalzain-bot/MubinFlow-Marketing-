@@ -31,12 +31,9 @@ single-branch dermatology and aesthetics clinic in Jumeirah, Dubai.
 - Google Search and Google Business Profile: the decision surface for
   "treatment plus area" searches; the review count is read before the
   booking [judgment].
-- Directories and booking sites seen in search results: Doctify (UAE
-  aesthetic clinics with reviews and online booking), Selfologi
-  (cosmetic bookings; it reportedly earns a commission per referral) and
-  Bookimed (medical tourists). Pages not opened; commission and
-  listing fees unknown [unverified]. Get the contract before counting
-  them as free reach.
+- Directories and booking marketplaces: none was opened today, so none
+  is named; ask the clinic which it pays, and for the contract, before
+  counting them as free reach [unverified].
 - Instagram and short video: where results and the doctor are judged;
   any post that uses the facility name needs the medical director's
   approval [S3].
@@ -93,43 +90,60 @@ single-branch dermatology and aesthetics clinic in Jumeirah, Dubai.
 - Global search benchmark (country and sample not stated by the source):
   physicians and surgeons CPC USD 4.76, CVR 12.43 per cent, CPL USD
   40.04; dentists CPC USD 8.00, CVR 10.67 per cent, CPL USD 72.97 [S1].
-  Country and sample not stated by the source; not aesthetics-specific.
-  No UAE clinic benchmark with a stated sample was found; use the
-  client's own data by day 45.
+  Not aesthetics-specific.
+- One UAE agency publishes CPC from its own UAE campaigns, sample not
+  stated [S164]: health care USD 19.10 (AED 70 at the peg in the
+  `uae-market` pack, file `money.md`) and health and wellness USD 3.53
+  (AED 13). The first is four times the global figure; the second is
+  lower. See [uae-market](../uae-market/SKILL.md).
+- Reconciling with the AED 260 cap [judgment]: at AED 70 a click the cap
+  allows 3.7 clicks per booking, a 27 per cent click-to-booking rate;
+  at AED 13 it allows 20 clicks, 5 per cent. Aesthetic terms sit
+  between the two labels, so take the clinic's own Keyword Planner
+  prices and account history by day 45, and use the global CVR only
+  as a sanity check.
+- Money figures in the worked examples are the fixture's and are taken
+  as net of VAT [judgment]; check the clinic's invoices.
 
 ## Seasonality
 
 - Laser demand rises in cooler months (October to April) and before
   summer [judgment]: sell packages from September so the series
   completes before the heat, and shift budget to laser from October.
-- Ramadan 2027 is expected to begin on 8 February [S6]: skin and
+- Ramadan 2027 is forecast to begin about 8 February [S6]; dates come
+  from the [uae-market](../uae-market/SKILL.md) pack, file
+  `calendar-moving.md`, and move with the moon sighting: skin and
   wellness enquiries shift to evenings, so move booking-line hours and
   reminders to after iftar [judgment].
 - Pre-event offers: run a "before Eid" prep plan three to four weeks
-  ahead; Eid Al Fitr 2027 is expected on 9 or 10 March [S6].
+  ahead; Eid Al Fitr 2027 is forecast for 9 or 10 March [S6].
 - Summer travel lowers consultations in July and August; use it for
   reviews, recall of past patients and content approvals [judgment].
 
 ## Regulatory flags
 
-- Dubai (Dubai Health Authority): the medical director must approve
-  content; absolute or exaggerated words are barred, among them "the
-  best", "100%", "safest", "the only" and "has no side effects" [S3][S4];
-  consent from any person or patient shown must be documented, and
-  written consent obtained and documented for pictures, images and
-  videos [S3]. The facility's official account must show the
-  federal advertisement licence number [S3]. See
+- Dubai (Dubai Health Authority): a clinic needs two things: the
+  federal health ministry's advertisement licence number on the
+  facility's official account [S3], and the medical director's
+  documented approval of each post [S3]. Absolute or exaggerated words
+  are barred, among them "the best", "100%", "safest", "the only" and
+  "has no side effects" [S3][S4]; consent from any person or patient
+  shown must be documented, and written consent obtained and documented
+  for pictures, images and videos [S3]. See
   [compliance](../compliance/SKILL.md), file `healthcare-advertising.md`.
 - Abu Dhabi (Department of Health): a media and advertising system
   with a training programme for facilities was announced in circular
-  26/2023; I could not open the circular [unverified]. See
-  [compliance](../compliance/SKILL.md), file `healthcare-advertising.md`.
-- Federal route (Ministry of Health and Prevention): health
-  advertisements are licensed under Cabinet Resolution 7 of 2007, which
-  bars claims of no side effects and puffery such as "unique" [S36];
-  it serves facilities outside Dubai and Abu Dhabi and non-medical
-  companies [unverified]. See
-  [compliance](../compliance/SKILL.md), file `healthcare-advertising.md`.
+  26/2023; I could not open the circular [unverified]. Same
+  compliance file.
+- Federal route: health advertisements are licensed by the Ministry
+  of Health and Prevention under Cabinet Resolution 7 of 2007, which
+  bars claims of no side effects and puffery such as "unique" [S36].
+  Which facilities it covers, by emirate and free zone, is set out in
+  the compliance file above; this pack does not restate it.
+- Advertiser permit for creators and doctors who post for pay: see
+  [compliance](../compliance/SKILL.md), file
+  `advertiser-and-creator-permits.md` (National Media Authority, who
+  needs it, the own-account exemption).
 - Medical products (botulinum toxin, fillers): approval sits with the
   federal drug body, not the facility; advertise the consultation, not
   the brand [judgment]. See

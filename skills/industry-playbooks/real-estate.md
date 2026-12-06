@@ -52,8 +52,9 @@ if the client is both broker and developer: the two buy differently.
   Oqood, the Land Department's off-plan register; the title deed comes
   at transfer [S31]. Oqood certificate and escrow account number are
   proof points to put in the reservation message [S31].
-- The escrow agent retains 5 per cent of the account value, released
-  one year after units are registered to buyers [S32]. Handover
+- Once the developer obtains the completion certificate, the escrow
+  agent retains 5 per cent of the account value, released one year
+  after units are registered to buyers [S32]. Handover
   claims should quote certified progress, not brochure dates [S31].
 - Marketing meaning: no registration and escrow, no campaign. A
   "register your interest with a deposit" ad before registration is
@@ -97,7 +98,10 @@ if the client is both broker and developer: the two buy differently.
   contact database; developer co-op budgets [judgment].
 - Waste: broad brand awareness video with no lead path; Meta lead forms
   with no phone verification (junk numbers inflate volume); boosting
-  posts to a general audience; influencer posts with no permit.
+  posts to a general audience; influencer posts with no permit. A
+  creator paid to post needs the advertiser permit: see
+  [compliance](../compliance/SKILL.md), file
+  `advertiser-and-creator-permits.md`.
 - Every paid or printed property advertisement needs the regulator's
   permit; see the flags below.
 
@@ -148,9 +152,17 @@ All figures are judgement, to be replaced by the client's own data by day 45.
   the commission and close-rate logic, not from a survey.
 - Global search benchmark for real estate: CPC USD 3.22, conversion
   rate 3.70 per cent, cost per lead USD 102.51 [S1]; country and
-  sample not stated by the source. At about AED 3.67 per
-  dollar that is about AED 376 a lead, over ten times Marsa's ceiling:
-  a broker cannot buy search leads at that price [judgment].
+  sample not stated by the source. At AED 3.6725 to the dollar (see
+  [uae-market](../uae-market/SKILL.md), file `money.md`) that is about
+  AED 376 a lead, over ten times Marsa's ceiling: a broker cannot buy
+  search leads at that price [judgment].
+- One UAE agency lists real estate search CPC at USD 4.19, about AED 15,
+  from its own UAE campaigns, sample not stated [S164]; at the global
+  3.70 per cent conversion that is about AED 416 a lead, so the
+  conclusion holds.
+- Money figures in this file are net of VAT: commission and price are
+  treated as ex-VAT amounts, and media costs are quoted before VAT
+  [judgment]. Confirm with the client's invoices.
 - The KPI that matters is cost per viewing held, then cost per deal.
   Cost per raw lead flatters weak campaigns.
 
@@ -177,8 +189,10 @@ break-even rule, not forecasts; cost per lead rises as spend scales.
 - Launch calendars drive spikes: ask the developer for the launch
   schedule before building the plan; shift budget to the 10 days
   around each launch and cut portal boosts between launches [judgment].
-- Ramadan 2027 is expected to start on 8 February 2027, subject to moon
-  sighting [S6]; expect evening-only calls and fewer viewings in the
+- Ramadan 2027 is forecast to start about 8 February 2027, subject to
+  moon sighting [S6]; dates are held in the
+  [uae-market](../uae-market/SKILL.md) pack, file `calendar-moving.md`; expect
+  evening-only calls and fewer viewings in the
   first week; move calls and viewing slots to after iftar [judgment].
 - Mid-summer is quieter for end-users who travel; overseas and
   investor demand does not follow the same dip, so move budget from
@@ -191,21 +205,26 @@ break-even rule, not forecasts; cost per lead rises as spend scales.
 - Dubai: the Dubai Land Department and its regulator RERA require a
   permit, applied for through Trakheesi, before any property
   advertisement; permit types run from newspapers to social campaigns
-  and events [S2]. See [compliance](../compliance/SKILL.md), file
+  and events [S2]. The permit page lists AED 5,000 for a project launch
+  event and AED 1,000 for other permits, plus AED 20 [S2]. See
+  [compliance](../compliance/SKILL.md), file
   `real-estate-advertising.md`.
 - Abu Dhabi onshore: ADREC's Madhmoun permit through the DARI portal,
   mandatory for online property adverts from 7 July 2025 [S34][S33];
   ownership is verified against the register, and one listing may
   have at most three brokers [S34]. See
   [compliance](../compliance/SKILL.md), file `real-estate-advertising.md`.
-- Abu Dhabi Global Market (Al Maryah and Reem islands) has its own
-  permit service, linked to Madhmoun [S34]. Same compliance link.
+- Abu Dhabi Global Market (Al Maryah and Reem islands) is outside
+  Madhmoun and has its own permit platform; the two cross-verify
+  listings [S34]. Same compliance file.
 - Abu Dhabi permit fees reported in 2025: sales AED 125 to 250 plus
   VAT, rentals AED 50 to 115 plus VAT [S33]. Confirm on DARI.
-- Sharjah and the northern emirates: not verified in this pack; ask the
-  client for written proof of what the local registry requires
-  [unverified]. See [compliance](../compliance/SKILL.md), file
-  `real-estate-advertising.md`.
+- Ras Al Khaimah: its own permit from the municipality's real estate
+  regulatory administration; fees and validity are in the compliance
+  file, not restated here. Sharjah, Umm Al Quwain, Fujairah and Ajman:
+  not confirmed there either; get written proof of what the local
+  registry requires [unverified]. See [compliance](../compliance/SKILL.md),
+  file `real-estate-advertising.md`.
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 

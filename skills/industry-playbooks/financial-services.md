@@ -29,12 +29,15 @@ regulated sector in the pack: read the flags before the channels.
 - Search and bank pages: product terms ("credit card", "personal
   loan") reach buyers at intent; eligibility filters make most clicks
   unprofitable, which is why unit economics below matter [judgment].
-- Comparison sites and affiliates: a search summary of a law-firm
-  note says insurance comparison sites must be registered and may
-  contact customers only through a broker; I did not open the rule, so
-  check the Central Bank rulebook before contracting [unverified].
-  Fees are usually per lead or per sale [judgment]; no public rate
-  card was found.
+- Comparison sites and affiliates: YallaCompare compares quotes from
+  35+ insurers, says the Central Bank regulates it, and shows motor
+  third-party cover from AED 600 plus VAT [S40]; the site's fee to
+  insurers or brokers is not published, so get it in writing
+  [unverified]. A search summary of a law-firm note says comparison
+  sites must be registered and may contact customers only through a
+  broker; the rule was not opened [unverified]. Other comparison sites
+  were not reachable and are not named. Fees are usually per lead or
+  per sale [judgment].
 - App stores and in-app messages: ID capture and first funding happen
   in the app, so app-store listing and onboarding copy are marketing
   [judgment].
@@ -84,7 +87,9 @@ regulated sector in the pack: read the flags before the channels.
   90-day activity, cost per policy bound, loss ratio feedback. Cost
   per application misleads when approval is low [judgment].
 - Worked unit economics, a fictional fee-free credit card (assumptions
-  stated; replace with the issuer's data) [judgment]:
+  stated; replace with the issuer's data) [judgment]. Money figures are
+  contribution after servicing and credit cost, so VAT is not in them
+  [judgment]:
   - Contribution per active card AED 900 a year; two years kept, AED
     1,800; spend up to 25 per cent on acquisition: AED 450 per
     activated card.
@@ -94,7 +99,8 @@ regulated sector in the pack: read the flags before the channels.
     activated.
   - Most the card can pay per click: AED 450 x 14 / 1,000, about
     AED 6.2. The global search CPC of USD 3.39 [S1] is about AED 12.4 at
-    the peg of about 3.67; the card loses money on that traffic.
+    AED 3.6725 to the dollar (see [uae-market](../uae-market/SKILL.md),
+    file `money.md`); the card loses money on that traffic.
   - Levers: raising approval from 45 to 60 per cent lifts the ceiling
     to about AED 8.3; a pre-qualifier before the click is worth more
     than a lower bid.
@@ -123,9 +129,10 @@ cost per activated card rises past the AED 450 ceiling when spend grows.
 
 - Salary-cycle peaks around month end: shift bids and email to the 25th
   to 5th and cut mid-month [judgment].
-- Remittance peaks before Eid; Ramadan 2027 is expected from 8
-  February and Eid Al Fitr on 9 or 10 March [S6]: front-load transfer
-  offers in the fortnight before.
+- Remittance peaks before Eid; Ramadan 2027 is forecast from about 8
+  February and Eid Al Fitr for 9 or 10 March [S6], dates held in the
+  [uae-market](../uae-market/SKILL.md) pack, file `calendar-moving.md`:
+  front-load transfer offers in the fortnight before.
 - Insurance renewals follow the year: run motor and health reminders
   30 to 45 days ahead of each customer's renewal date [judgment].
 - January savings campaigns and Ramadan giving content [judgment].
@@ -145,10 +152,13 @@ cost per activated card rises past the AED 450 ceiling when spend grows.
   Finfluencers must register with the CMA before giving recommendations
   [S38]. See [compliance](../compliance/SKILL.md), file
   `financial-promotion.md`.
-- Virtual assets: marketing must be by, or approved by, a VARA-licensed
-  provider [S16], with a prominent risk disclaimer that assets may
-  lose value in full or in part [S25]. See
-  [compliance](../compliance/SKILL.md), file `financial-promotion-regimes.md`.
+- Virtual assets: the regulator depends on where the firm sits: the
+  Dubai virtual-assets regulator for Dubai outside the financial free
+  zone [S16], the federal Capital Market Authority for the rest of the
+  country, and each financial free zone's own regulator inside it.
+  A prominent risk disclaimer that assets may lose value in full or in
+  part applies in Dubai [S25]. See [compliance](../compliance/SKILL.md),
+  file `financial-promotion-regimes.md`.
 - Dubai International Financial Centre: the Dubai Financial Services
   Authority runs its own promotion regime [S38]; Abu Dhabi Global
   Market: the Financial Services Regulatory Authority runs another,
@@ -160,8 +170,9 @@ cost per activated card rises past the AED 450 ceiling when spend grows.
   advertising for electronic insurance operations [S37]; whether it
   still applies as worded is unconfirmed [unverified]. See
   [compliance](../compliance/SKILL.md), file `financial-promotion.md`.
-- Platforms and creators are drawn in; see
-  [compliance](../compliance/SKILL.md), file `financial-promotion.md`.
+- Platforms and creators are drawn in; a creator also needs the
+  advertiser permit: see [compliance](../compliance/SKILL.md), file
+  `advertiser-and-creator-permits.md`, and the finfluencer rule above.
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 
