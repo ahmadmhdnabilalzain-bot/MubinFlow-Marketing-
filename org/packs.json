@@ -242,6 +242,12 @@
       "minSources": 25,
       "minQuestions": 20
     },
+    "media-generation": {
+      "kind": "shared",
+      "minTopicFiles": 12,
+      "minSources": 30,
+      "minQuestions": 24
+    },
     "industry-playbooks": {
       "kind": "shared",
       "minTopicFiles": 11,

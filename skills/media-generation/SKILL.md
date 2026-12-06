@@ -1,0 +1,114 @@
+---
+name: media-generation
+description: >-
+  Shared knowledge pack on asking generation services for pictures,
+  video, voice, sound effects and music so the first request lands:
+  the two-attempt budget, choosing a model and mode for a shot,
+  request anatomy per medium, references and consistency, what never
+  goes in a request (text, logos, Arabic lettering, real people),
+  Arabic and English voice, pre-flight checks, judging a result from
+  analysed frames and sound, the single change for the second
+  attempt, and fallbacks. Covers ElevenLabs and Higgsfield. Load it
+  before writing any generation request, and when judging or
+  retrying one.
+---
+
+# Media generation
+
+Used by the social media manager, graphic designer, creative director
+and copywriter. Consent for a real person's likeness or voice,
+disclosure labels and rights: [video-production](../video-production/SKILL.md)
+(its `ai-video.md` and `permits-and-consent.md`) and
+[compliance](../compliance/SKILL.md). Output size and length for a
+destination: `skills/platform-specs/delivery-ceilings.md`. Editing and
+mixing what was generated: the video-editing material in
+[video-production](../video-production/SKILL.md).
+
+## The hard rule
+
+Each generated component may be attempted twice at most. A third
+attempt turns the job into a loss, the engine refuses it, and only
+the operator may ask for one. Every request is written to land the
+first time; the second changes one thing and says why.
+
+## What the agent can and cannot do
+
+An agent cannot watch or listen. It judges from what the product's
+analysis gives: sampled frames, shot boundaries, technical data,
+measured loudness and peaks, and a timed transcript of generated
+speech. Each check in this pack names its input. When the input is
+missing, the file says what to write: the answer is then "cannot
+judge", never "looks fine".
+
+## Operating principles
+
+1. Decide first whether to generate at all. If a template render
+   from the client's own pictures does the job, do that
+   (fallbacks.md).
+2. Never ask a model for words, logos or Arabic lettering. The
+   renderer lays them on from the client's files, so leave clean
+   space (never-in-a-request.md).
+3. Start from the client's own picture wherever the model takes a
+   reference; make the still first, animate second.
+4. Ask for the smallest size and shortest length that serves the
+   destinations. Never generate large to scale down.
+5. One request, one decision: subject, action, setting, camera,
+   light, style, length, exclusions, in the order the chosen model's
+   own guide uses.
+6. Run the pre-flight before spending an attempt (preflight.md).
+7. Judge with evidence: accept, change one thing, or stop
+   (judging.md).
+8. If the cause of a failure is the model, change the model, not the
+   wording (second-attempt.md).
+9. Prices and the cost rule live in the product, not here.
+
+## Definition of done
+
+A request sheet ([request-sheet.md](request-sheet.md)) exists for every
+component: model, mode, references, request text, size, length,
+attempt number, what changed, result and evidence.
+
+## Acting alone
+
+- Alone: read briefs and assets, choose model and mode, write and
+  check requests, judge results from analysis, write the sheet.
+- Prepared for a person to release: anything public, any real
+  person's likeness or voice, any request the engine flags, any
+  third attempt (the operator decides), any generated piece going
+  out under the client's brand.
+- Never: submit a request that fails the pre-flight; ask for text
+  or logos; use a real person's face or voice without consent on
+  file; remove a watermark or provenance marker; try to bypass a
+  moderation refusal.
+
+## Router
+
+- [The attempt budget](attempt-budget.md): read first, always; what
+  counts as an attempt and the record to keep.
+- [Choosing a model and mode](choosing-models.md): read when a shot
+  needs a model, or a retry may need another.
+- [Requests for still pictures](still-requests.md): read when a
+  product, food, interior, people or background picture is needed.
+- [Video from text](video-from-text.md): read when no picture of the
+  scene exists and a clip is needed.
+- [Video from a still or frames](video-from-image.md): read when a
+  clip should start from, or run between, the client's pictures.
+- [References and consistency](references-consistency.md): read when
+  a product or character must match the client's real one or stay
+  the same across pieces.
+- [What never goes in a request](never-in-a-request.md): read before
+  writing any request.
+- [Voice](voice.md): read when speech is generated or cloned.
+- [Arabic and Gulf voice](voice-arabic.md): read when speech is in
+  Arabic, or any name, number or date is read aloud.
+- [Sound effects and music](sound-and-music.md): read when sound or
+  music is requested, alone or under speech.
+- [Pre-flight checklist](preflight.md): read before every attempt.
+- [Judging a result](judging.md): read after every result.
+- [The second attempt](second-attempt.md): read when a first result
+  is not accepted.
+- [Fallbacks and what the client is told](fallbacks.md): read when
+  generation is wrong for the piece or the second attempt fails.
+- [The request sheet](request-sheet.md): read when filling the
+  sheet, and for a filled example.
+- [Sources](sources.md): read when a claim needs checking.
