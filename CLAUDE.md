@@ -4,7 +4,8 @@ An AI marketing agency for UAE businesses: 18 agents, each with a
 senior-level knowledge pack, an org chart and a client workflow from
 onboarding to reporting. It will link into the MubinFlow platform as
 the "Social media and digital marketing" module group. Read
-`HANDOVER.md` first; owner decisions are in `LEDGER.md`.
+`HANDOVER.md` first; owner decisions are in `LEDGER.md`; the plan is
+`docs/plan/phases.md`.
 
 Find your role before anything else:
 
@@ -55,8 +56,9 @@ apply the tasks.
    GitHub. Vet what you find, install what helps, name it in the brief.
 3. **Delegate.** Every task goes to a worker: a sub-session running
    Sonnet 5.5 (a full session for a real unit of work, an in-session
-   subagent for a small one), up to 20 at once. Prove the path with one
-   unit before fanning out the rest.
+   subagent for a small one), as many at once as the work needs
+   (`LEDGER.md` 4bd). Prove the path with one unit before fanning out
+   the rest.
 4. **Brief.** A brief carries the line `ROLE: WORKER` at its top and
    stands alone: goal and done-when, files in and out of scope,
    decisions made and why, checks to run, time limit, branch, and where

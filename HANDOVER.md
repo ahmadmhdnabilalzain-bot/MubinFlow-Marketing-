@@ -166,6 +166,31 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
+**Read this block first (2026-12-06, late).** The owner restated
+the whole plan in six phases (`LEDGER.md` 4bd, 4be;
+`docs/direction/2026-12-06-owner-direction-49.md`). The plan and
+the order of work are `docs/plan/phases.md`. In short: real
+connections, real generation, a finishing engine and the client's
+app come before more depth in rules, and each phase ends with a
+proof on the owner's own company.
+
+- Phase 1 is in hand first. Joined and passing the lead's check,
+  waiting for its last round: the assessment stage with a client
+  who has entered no budget (`claude/s4-as1`;
+  `docs/briefs/s4-nb-a-client-with-no-budget-yet.md`). Reported
+  done and waiting for the lead's join: `claude/s4-rd` (a client's
+  papers), `claude/s4-wa` (a viewer that watches and hears),
+  `claude/s4-fl` (the field library), `claude/s4-ed` (the edit
+  suite), `claude/s3-join-fam` (families and render speed).
+- The owner has been asked for: a Meta app and token for his own
+  account, a Google key and a Gemini key, a data provider's token,
+  a Higgsfield key, an ElevenLabs key, a GPU account with a
+  DaVinci Resolve Studio licence, and a key for the model
+  provider's metered interface. Keys come only through the secure
+  form.
+- The lines below are the state before that restatement; they
+  stay as the record of what is merged.
+
 Stage 3, part 3A (the core, with no network) is on this branch and
 `npm run check` exits 0: contract 2592 tests, engine 1484, marketing
 1004, engine 1545 and marketing 1104 since W1 and T9; studio 633,

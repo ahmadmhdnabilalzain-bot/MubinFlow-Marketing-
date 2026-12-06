@@ -2,8 +2,9 @@
 
 The owner's direction (`LEDGER.md` 4ap): eventually this product
 is to be stronger than any marketing agency in Dubai, and the plan
-is built for that. This page is the plan. `HANDOVER.md` says what
-is running today.
+is built for that. The order of work is now `phases.md` (the
+owner's six phases, `LEDGER.md` 4bd); this page's measures still
+hold. `HANDOVER.md` says what is running today.
 
 ## What "stronger" is measured by
 

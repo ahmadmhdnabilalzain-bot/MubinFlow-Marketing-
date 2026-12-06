@@ -1906,3 +1906,78 @@ The owner's words are in
   the choice widen, one step at a time to the nearest kinds, and
   the record says so and puts the same kind first. A grade is
   read from signals that can be shown, or left "not known".
+
+### 4bd. Six phases, a proof at each, the best tools (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-49.md`.
+
+- **The product** is a fully automated marketing agency for every
+  service (logos, websites, search, content and the rest), built
+  and finished in six phases. The phases as he wrote them are the
+  plan (`docs/plan/phases.md`).
+- **The measure of the agency** is a large, visible improvement in
+  the client's own figures (his example: profile visits) for what
+  the client spends. The client watches it daily on a dashboard;
+  an agency that cannot show it loses the client.
+- **Phase 1 needs proof**: the client's data and access, the study
+  of the brand and of the rivals with their strength, the client's
+  own figures read through the access, and targets set before any
+  content is made. He has seen no proof of this yet.
+- **Generation** goes through Higgsfield for pictures and film.
+  The agent that generates is expert in prompts, in the models
+  (which for what) and in settings; files are made to each
+  platform's standard so that the platform does not compress them.
+  The first shot is right in about nine cases of ten; in bulk, 10
+  to 20 percent redone is accepted.
+- **Editing** is done as professionals edit: not FFmpeg alone, not
+  consumer applications; a rented GPU or any service is accepted.
+- **Review and the client**: a reviewer checks what was generated
+  against the plan, another checks the edit, and only then the
+  client sees a preview in his app. He approves, or says no with a
+  comment that is put right; silence counts as approval.
+- **Tools and cost**: the best model and tool for everything;
+  quality decides, not cost. The lead says which interfaces and
+  accounts it needs and the owner provides them. "It is not
+  possible" is not an answer.
+- **Capacity**: as many sub-sessions as the work needs; usage is
+  not to hold the work back.
+- **Scale**: 50 new clients a day is the aim; the Emirates first.
+
+### 4be. The lead's calls on 4bd (lead, 2026-12-06)
+
+- **Order of building.** Connections to real accounts, real
+  generation, the finishing engine and the client's app come
+  before more depth in rules. Each phase ends with a proof on the
+  owner's own company, kept outside the repository; work with a
+  long lead time in later phases starts at once.
+- **Targets.** Every client has targets: the baseline, the target
+  at 30, 60 and 90 days, what it rests on and how it is read, paid
+  reach apart from unpaid growth. A number with its basis, stated
+  as a target, is now required; a guarantee of a result is still
+  never written. This replaces "no number" in earlier briefs.
+- **Silence as approval** is a client setting, 24 hours by default
+  until the owner names another window. The rule that a person
+  releases a regulated client's public pieces stands until the
+  owner says otherwise.
+- **Generation.** A Higgsfield adapter joins the adapters behind
+  the Media port; the model for a job is chosen by the product's
+  own blind tests; voice, sound effects and music stay with
+  ElevenLabs. A seventh new agent, the generation specialist,
+  joins the six of 4av.
+- **Finishing.** DaVinci Resolve Studio on a rented GPU machine,
+  driven through its scripting interface, with Blender as the
+  second engine; FFmpeg for drafts and transcodes only. The owner's
+  word in 4bd is taken as leave to buy; the letter to the vendor
+  about use on a server is still sent.
+- **Rivals' public figures.** Instagram through the client's own
+  grant; elsewhere a data provider, as an adapter that stays off
+  until the owner provides its token, which is his decision.
+- **The client's app** is a web application in this repository
+  with a database, deployed privately on the owner's hosting
+  accounts, to be linked into the main platform later.
+- **The agents' models.** The highest model for every role until
+  the product's own tests show a role does as well on another
+  (4ar stands).
+- **Workers.** As many at once as the work needs (4bd); the
+  earlier limit of twenty is lifted.
