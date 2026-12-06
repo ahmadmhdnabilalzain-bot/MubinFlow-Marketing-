@@ -1,0 +1,112 @@
+[
+  {
+    "path": "body.partAWelcomeMessage.greeting.title",
+    "example": "Hello Layla.",
+    "fixture": "founder",
+    "why": "title absent; Part B names Layla as founder"
+  },
+  {
+    "path": "body.partAWelcomeMessage.message",
+    "example": "one Body line of three sentences",
+    "fixture": "next, need and by split",
+    "why": "joined fields"
+  },
+  {
+    "path": "body.partAWelcomeMessage.message (thanks)",
+    "example": "thank you for choosing us.",
+    "fixture": null,
+    "why": "template has no field for it"
+  },
+  {
+    "path": "body.partAWelcomeMessage.kickoff.link",
+    "example": "video call",
+    "fixture": {
+      "notKnown": "no link given"
+    },
+    "why": "template asks for a link; none is given"
+  },
+  {
+    "path": "body.partAWelcomeMessage.kickoff (bring Omar)",
+    "example": "Please bring Omar.",
+    "fixture": null,
+    "why": "template has no field for it"
+  },
+  {
+    "path": "body.partAWelcomeMessage.contacts",
+    "example": "roles only, no names",
+    "fixture": "what each contact is for",
+    "why": "template: named contacts; no names are given"
+  },
+  {
+    "path": "body.partAWelcomeMessage.wontAsk",
+    "example": "one sentence",
+    "fixture": "three items",
+    "why": "joined fields"
+  },
+  {
+    "path": "body.partBKickoffAgenda.attendees",
+    "example": "one line of names, roles for some",
+    "fixture": "rows; the role repeats the label where none is given",
+    "why": "joined fields"
+  },
+  {
+    "path": "body.partBKickoffAgenda.attendees (item 4)",
+    "example": "marketing analyst for item 4",
+    "fixture": null,
+    "why": "template has no field for it"
+  },
+  {
+    "path": "body.partBKickoffAgenda.items.6 and 7",
+    "example": "no \"Ends with\" for risks and recap",
+    "fixture": "risks listed; decisions and actions recorded",
+    "why": "template: the decision each item ends with"
+  },
+  {
+    "path": "body.partCProjectSetup.workspaceName",
+    "example": "one line of name, folders, naming",
+    "fixture": "three fields",
+    "why": "joined fields"
+  },
+  {
+    "path": "body.partCProjectSetup.approvalRules",
+    "example": "one line",
+    "fixture": "approvers, turnaround 2 days, silence rule",
+    "why": "joined fields"
+  },
+  {
+    "path": "body.partDAgreedResponseTimes.agencyToClient.*.channel",
+    "example": "absent",
+    "fixture": "any channel",
+    "why": "template: by channel and urgency"
+  },
+  {
+    "path": "body.partDAgreedResponseTimes (source tag)",
+    "example": "(S, Layla)",
+    "fixture": null,
+    "why": "template has no field for it"
+  },
+  {
+    "path": "body.partEOnboardingTimeline.*.fixed",
+    "example": "\"(fixed)\" in the milestone text",
+    "fixture": "true for two rows, false for the rest",
+    "why": "template: dates that cannot move are marked fixed"
+  },
+  {
+    "path": "body.partFFirst14Days.days.*.owner",
+    "example": "absent",
+    "fixture": "client-onboarding",
+    "why": "template: owner of each; the author runs set-up"
+  },
+  {
+    "path": "body.partFFirst14Days.firstVisibleValue",
+    "example": "inside the days 11 to 14 line",
+    "fixture": "the same words as that row",
+    "why": "joined fields"
+  },
+  {
+    "path": "body.partFFirst14Days (learning phase note)",
+    "example": "Learning-phase volumes are in the ppc-specialist pack",
+    "fixture": null,
+    "why": "template has no field for it"
+  }
+]

@@ -1,0 +1,88 @@
+[
+  {
+    "path": "body.platformAccess.*.platformAndAsset",
+    "example": "platform name, asset in brackets or absent",
+    "fixture": "the example's heading line",
+    "why": "template: one line, platform and asset"
+  },
+  {
+    "path": "body.platformAccess.*.method",
+    "example": "free text with steps",
+    "fixture": "the template's method word",
+    "why": "template lists the methods; the steps have no field"
+  },
+  {
+    "path": "body.platformAccess.*.method (steps)",
+    "example": "who sends the link, who accepts, extra notes and [S..] tags",
+    "fixture": null,
+    "why": "template has no field for them"
+  },
+  {
+    "path": "body.platformAccess.*.level",
+    "example": "level and reason in separate sentences or absent",
+    "fixture": "level with its reason in one line",
+    "why": "template: level requested and why, one line"
+  },
+  {
+    "path": "body.platformAccess.*.owner",
+    "example": "absent in five blocks",
+    "fixture": "client",
+    "why": "template: owner of record; the client entity"
+  },
+  {
+    "path": "body.platformAccess.*.identifier",
+    "example": "absent in six blocks",
+    "fixture": "agency email, agency portfolio ID or notKnown",
+    "why": "template: agency identifier; named by the method where stated"
+  },
+  {
+    "path": "body.platformAccess.*.status",
+    "example": "absent for WordPress and Domain",
+    "fixture": {
+      "state": "not-asked"
+    },
+    "why": "template: status; nothing in the text says asked"
+  },
+  {
+    "path": "body.platformAccess.*.verifiedBy",
+    "example": "absent in six blocks",
+    "fixture": "not yet",
+    "why": "no grant is recorded, so nothing was verified"
+  },
+  {
+    "path": "body.platformAccess.2.level",
+    "example": "absent reason",
+    "fixture": "full user",
+    "why": "the reason is not stated"
+  },
+  {
+    "path": "body.rulesForThisClient.assetOwner",
+    "example": "Khalid owns every account",
+    "fixture": "Khalid",
+    "why": "joined line"
+  },
+  {
+    "path": "body.assets.*.format and qualityNote",
+    "example": "absent",
+    "fixture": "vector or notKnown",
+    "why": "template: status, format, quality note, owner"
+  },
+  {
+    "path": "body.assets.2.owner",
+    "example": "absent",
+    "fixture": "client",
+    "why": "invoices are the client's"
+  },
+  {
+    "path": "body.notAvailable",
+    "example": "analyst proposes a number by 2026-12-15",
+    "fixture": "item, createdBy, ownedBy",
+    "why": "joined fields; the date stays in the item"
+  },
+  {
+    "path": "body.assets.1.status (date)",
+    "example": "by 2026-12-10",
+    "fixture": "kept in the status text",
+    "why": "template has no date column"
+  }
+]

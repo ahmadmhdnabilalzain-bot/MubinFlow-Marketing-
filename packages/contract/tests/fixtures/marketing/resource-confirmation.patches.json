@@ -1,0 +1,96 @@
+[
+  {
+    "path": "envelope.release",
+    "example": "Status: released, no Release line",
+    "fixture": "operations-manager, 2026-12-06, level 0",
+    "why": "the envelope needs a release for status released"
+  },
+  {
+    "path": "body.people.3 (hours and load)",
+    "example": "-",
+    "fixture": "0 hours, 0 percent",
+    "why": "an agent has no weekly hours; the fields are numbers"
+  },
+  {
+    "path": "body.people.*.decidedBy",
+    "example": "named in prose below the table",
+    "fixture": "creative-director on the copy reviewer only",
+    "why": "template: who decides, for each above 80 per cent"
+  },
+  {
+    "path": "body.people (copy reviewer text)",
+    "example": "queues grow faster than load above that line",
+    "fixture": null,
+    "why": "template has no field for it"
+  },
+  {
+    "path": "body.people.5.who",
+    "example": "medical reviewer, Dr Reem, client",
+    "fixture": "name and client in the who column",
+    "why": "joined fields"
+  },
+  {
+    "path": "body.hours.scopeSummary",
+    "example": "paragraph with the overrun sentence",
+    "fixture": "the same words",
+    "why": "joined fields"
+  },
+  {
+    "path": "body.hours.costToServe",
+    "example": "months 1 and 3 only",
+    "fixture": "two rows",
+    "why": "month 2 is not given"
+  },
+  {
+    "path": "body.tools.tools.2.owner",
+    "example": "-",
+    "fixture": "operations-manager",
+    "why": "owner is required; the author owns the exclusion"
+  },
+  {
+    "path": "body.tools.tools.2.renews",
+    "example": "-",
+    "fixture": {
+      "notKnown": "excluded; no seat"
+    },
+    "why": "no seat, so no renewal date"
+  },
+  {
+    "path": "body.tools.tools.*.dataClassesAndRegion",
+    "example": "region only",
+    "fixture": "the region",
+    "why": "data classes are not given"
+  },
+  {
+    "path": "body.tools (exclusion reason)",
+    "example": "patient names may appear in briefs",
+    "fixture": null,
+    "why": "template has no field for it"
+  },
+  {
+    "path": "body.tools.access.*.grantDate",
+    "example": "absent",
+    "fixture": {
+      "notKnown": "not stated"
+    },
+    "why": "template: grant date"
+  },
+  {
+    "path": "body.tools.access.3",
+    "example": "gets the shared folder only",
+    "fixture": "owner client; second admin account-manager",
+    "why": "owner and second admin are not stated for the folder"
+  },
+  {
+    "path": "body.startDate",
+    "example": "start date, earliest all-true date, approval time",
+    "fixture": "date 2027-01-04, approval 2 days, reason",
+    "why": "joined fields"
+  },
+  {
+    "path": "body.startDate (2026-12-21)",
+    "example": "earliest date People, Hours and Tools are true",
+    "fixture": null,
+    "why": "template has one date field"
+  }
+]

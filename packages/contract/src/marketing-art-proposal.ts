@@ -1,0 +1,181 @@
+import { z } from "zod";
+import { IsoDate, Money, text } from "./primitives";
+import {
+  marketingKnown,
+  marketingOptionalSection,
+  marketingProse,
+  marketingSection,
+  marketingTable,
+} from "./marketing-fields";
+import { marketingArtifact } from "./marketing-envelope";
+
+const Situation = marketingSection({
+  goal: marketingProse(500),
+  baseline: marketingKnown(marketingProse(700)),
+  constraints: marketingProse(400),
+  valueCheck: marketingProse(1200),
+});
+
+const Approach = marketingOptionalSection({
+  moves: marketingTable(z.strictObject({
+    move: text(1, 300),
+    measure: text(1, 120),
+  }), { min: 3, max: 5 }),
+  whyThis: text(1, 300),
+});
+
+const Deliverable = z.strictObject({
+  deliverable: text(1, 200),
+  count: z.number().int().min(1),
+  frequency: text(1, 80),
+  format: text(1, 80),
+});
+
+const Diagnostic = z.union([
+  z.strictObject({ scope: text(1, 300), fee: Money }),
+  z.strictObject({ notApplicable: text(1, 300) }),
+]);
+
+const ScopeOfWork = marketingSection({
+  deliverables: marketingTable(Deliverable, { min: 1 }),
+  diagnostic: Diagnostic,
+  serviceLevels: z.strictObject({
+    replyBusinessDays: z.number().int().min(1),
+    reportDate: text(1, 80),
+    callRhythm: text(1, 120),
+  }),
+  languages: z.strictObject({
+    spoken: z.array(text(1, 80)).min(1),
+    arabicChecker: marketingKnown(text(1, 200)),
+  }),
+});
+
+const Assumptions = marketingOptionalSection({
+  accessAndAssets: z.strictObject({
+    what: text(1, 300),
+    withinDays: z.number().int().min(1),
+  }),
+  approvals: z.strictObject({
+    approver: text(1, 120),
+    turnaroundDays: z.number().int().min(1),
+    feedbackRounds: z.number().int().min(1),
+  }),
+  thirdParties: marketingProse(500),
+});
+
+const Timeline = marketingOptionalSection({
+  startTrigger: text(1, 200),
+  firstDeliverable: IsoDate,
+  firstReport: IsoDate,
+  reviewDay: z.number().int().min(1),
+});
+
+const FeeLine = z.strictObject({
+  label: text(1, 120),
+  amount: Money,
+  per: text(1, 40),
+});
+
+const Performance = z.union([
+  z.strictObject({
+    base: Money,
+    bonus: Money,
+    trigger: text(1, 300),
+    cap: Money,
+    dataSource: text(1, 200),
+  }),
+  z.strictObject({ notApplicable: text(1, 300) }),
+]);
+
+const FeesAndBilling = marketingSection({
+  feeModel: z.enum(["retainer", "project", "performance", "hybrid"]),
+  fees: marketingTable(FeeLine, { min: 1 }),
+  vat: text(1, 200),
+  deposit: z.strictObject({ amount: Money, invoiced: text(1, 200) }),
+  billing: z.strictObject({
+    date: text(1, 200),
+    paymentTermDays: z.number().int().min(0),
+    method: text(1, 120),
+  }),
+  media: z.strictObject({ monthly: Money, paidBy: text(1, 200) }),
+  performanceElement: Performance,
+  priceReview: z.strictObject({
+    frequency: text(1, 80),
+    noticeDays: z.number().int().min(0),
+    limit: text(1, 200),
+  }),
+  validUntil: IsoDate,
+});
+
+const ChangeControl = marketingOptionalSection({
+  process: marketingProse(600),
+  ratePerHour: Money,
+  ratePerDay: Money,
+  approver: text(1, 120),
+});
+
+const Governance = marketingOptionalSection({
+  contacts: marketingProse(400),
+  meetingRhythm: text(1, 200),
+  reportDate: text(1, 120),
+  escalationRoute: marketingProse(400),
+  aiUse: z.strictObject({
+    work: marketingProse(400),
+    reviewer: marketingProse(400),
+    releaseLevel: text(1, 200),
+    humanOnlyRoute: text(1, 200),
+  }),
+});
+
+const Terms = marketingSection({
+  term: text(1, 200),
+  renewal: text(1, 200),
+  noticeDays: z.number().int().min(0),
+  termination: text(1, 300),
+  exitHandoverDays: z.number().int().min(0),
+  ownership: marketingProse(500),
+  toolLicence: text(1, 300),
+  confidentiality: text(1, 300),
+  dataProtection: text(1, 400),
+  liabilityLimit: text(1, 300),
+  governingLawAndForum: marketingKnown(text(1, 300)),
+});
+
+/** The body of a proposal, one key per template section. */
+export const MarketingProposalBody = z.strictObject({
+  situation: Situation,
+  approach: Approach,
+  scopeOfWork: ScopeOfWork,
+  assumptions: Assumptions,
+  exclusions: marketingSection({
+    items: z.array(text(1, 200)).min(1),
+  }),
+  timeline: Timeline,
+  feesAndBilling: FeesAndBilling,
+  changeControl: ChangeControl,
+  governanceAndAiUse: Governance,
+  terms: Terms,
+});
+export type MarketingProposalBody = z.infer<typeof MarketingProposalBody>;
+
+/** The whole proposal: frame and body. */
+export const MarketingProposal =
+  marketingArtifact("proposal", MarketingProposalBody);
+export type MarketingProposal = z.infer<typeof MarketingProposal>;
+
+/** Template heading -> body key. */
+export const MARKETING_PROPOSAL_SECTIONS = {
+  "Situation": "situation",
+  "Approach": "approach",
+  "Scope of work": "scopeOfWork",
+  "Assumptions": "assumptions",
+  "Exclusions": "exclusions",
+  "Timeline": "timeline",
+  "Fees and billing": "feesAndBilling",
+  "Change control": "changeControl",
+  "Governance and AI use": "governanceAndAiUse",
+  "Terms": "terms",
+} as const;
+
+/** Body keys that hold header facts and have no `## ` heading. */
+export const MARKETING_PROPOSAL_HEADER = [] as const;
