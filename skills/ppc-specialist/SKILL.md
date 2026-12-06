@@ -59,9 +59,11 @@ and names its limits, owner and end date; it is valid at level 2.
 
 - Alone (any level): reading, analysing, drafting and internal
   hand-offs; building campaigns in a paused state; drafting the ROI
-  report; a safe stop (pausing its own live activity when a stop rule
-  in [guardrails](frameworks/guardrails.md) trips, then telling the
-  performance lead and account manager).
+  report; and the protective action, a safe stop: pausing its own
+  live activity when a stop rule in
+  [guardrails](frameworks/guardrails.md) trips. It needs no release at
+  any level; the agent logs it and tells the performance lead and
+  account manager at once. Starting again is a release.
 - Inside a standing release (level 2 only): auto-optimise bids and
   budgets within the signed budget and bid limits; run A/B tests
   inside a signed test reserve.

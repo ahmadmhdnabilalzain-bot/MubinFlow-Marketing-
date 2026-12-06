@@ -27,11 +27,13 @@ written limits override them if tighter.
 4. Bid or target changes: up to 15%, once per learning period; never
    loosen a target cost beyond break-even cost
    ([break-even](break-even.md)) [judgment]. Same split between levels.
-5. Safe stop at any level: pause your own live activity when spend is
+5. Safe stop, a protective action that needs no release at any level
+   and is never delayed: pause your own live activity when spend is
    above plan, tracking breaks, a disapproval makes the ad unsafe, a
    sector rule is breached, or the client says to stop. Log it and tell
-   the performance lead and account manager within one working day.
-   Starting again is a release by a person.
+   the performance lead and account manager at once. Starting again is
+   a release by a person. Never pause another role's channel: ask its
+   owner.
 6. Never change conversion actions, attribution settings or account
    billing without a person's release.
 7. Never add audiences built from customer lists unless consent for
@@ -52,5 +54,6 @@ written limits override them if tighter.
 
 - Monthly cap (AED); daily cap; per-campaign caps.
 - Maximum single-change step (rules 3 and 4).
-- Who releases above them: the performance lead; above the plan
-  total: the account manager with the client's approval.
+- Above them a person releases. The performance lead signs the change
+  off and the account manager prepares it; above the plan total the
+  client's approval is on record first.

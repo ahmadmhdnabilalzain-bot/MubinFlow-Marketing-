@@ -69,10 +69,11 @@ sheet has the lead states; consent line present.
 ## Failure modes
 
 - Chats counted as results; no one tracks bookings.
-- Messaging a person outside the 9am to 6pm rule or beyond the
-  number of attempts allowed. UAE telemarketing rules limit call times
-  and repeats and cover marketing messages [S98]; the DNCR
-  applies. Follow the client's counsel.
+- Calling or messaging outside the window. The 9am to 6pm window is
+  the law for telemarketing calls; for SMS and WhatsApp it is the
+  agency's working rule [judgment] (electronic marketing file of the
+  [compliance pack](../../compliance/SKILL.md)). The DNCR applies
+  [S98].
 - Personal data uploaded without consent [S97].
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

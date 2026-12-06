@@ -39,9 +39,10 @@ different numbers. Definitions of models live in the
 3. Compare each platform's count with the record. Compute
    gap = platform / record - 1.
 4. Spend against the invoice follows the data-quality checklist in the
-   [measurement pack](../../measurement/SKILL.md). For conversions, a
-   gap under 25% [judgment]: report both and use the record for decisions.
-   Gap over 25% [judgment]: find the cause (duplicates, spam, windows)
+   [measurement pack](../../measurement/SKILL.md). For conversions, the
+   tolerance table in the same file applies (platform claims against orders, and
+   analytics against orders): within it, report both and use the record
+   for decisions; above it, find the cause (duplicates, spam, windows)
    before reporting.
 5. Use blended efficiency (revenue over total marketing) as the
    top-level control, and platform ROAS as a relative guide

@@ -44,6 +44,16 @@ Built 2026-12-06 on branch `claude/kb-ppc-specialist`.
 - Acting alone and guardrails use the standing-release wording.
 - Templates carry the standard header and closing sections.
 
+## Final round 2026-12-06
+
+- Templates hold their whole structure in one fenced block; the four
+  examples carry the same headings in the same order.
+- Plan template gained named places for sizes, placements and offer
+  (Creative and offer) and for sector rules (Policy and approvals).
+- Telemarketing window stated as the law for calls and as the agency's
+  working rule for SMS and WhatsApp; reconciliation tolerances link
+  the measurement pack.
+
 ## What remains
 
 - All 110 sources read are now in `sources.md`; that file exceeds the

@@ -37,7 +37,7 @@ client's granted role (never a shared login), test device.
    [S35].
 9. Reconcile five test conversions with the client's record (sheet,
    CRM). Done when the counts match.
-10. Write the result in the build sheet, section 7.
+10. Write the result in the build sheet, "Tracking verification".
 
 ## Decision points
 

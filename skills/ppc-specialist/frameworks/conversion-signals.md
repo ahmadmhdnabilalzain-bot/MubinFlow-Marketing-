@@ -77,8 +77,8 @@ deepest event that still happens often enough for the volumes in
 2. For calls: use call tracking numbers with duration threshold (for
    example 60 seconds) as the conversion, and import the closed
    outcome later [judgment].
-3. Done when the platform's conversion count is within 25% of the
-   client's own count over four weeks.
+3. Done when the platform's conversion count is inside the tolerance
+   in the measurement pack's data-quality checklist, over four weeks.
 
 ## Failure modes
 

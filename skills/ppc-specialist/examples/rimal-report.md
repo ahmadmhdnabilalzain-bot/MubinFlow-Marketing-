@@ -4,12 +4,13 @@
 - Version: v1, 2027-04-02 (monthly report for March 2027)
 - Author: `ppc-specialist`
 - Status: signed off
-- Built from: Shopify and platform exports, `measurement-plan` v2
+- Built from: `paid-media-plan` v1, `measurement-plan` v2, Shopify and
+  platform exports
 - Reviews: `marketing-analyst`: agree, 2027-04-01
 - Sign-off: `performance-lead`, 2027-04-02
 - Release: account manager, 2027-04-03, level 1
 
-## 1. Headline
+## Headline
 
 Blended efficiency (all revenue over all marketing spend) was 4.40
 against the 4.0 target, but Meta prospecting lost money on first
@@ -17,7 +18,7 @@ orders: its return of 2.0 is below the break-even of 2.58. We cut Meta
 prospecting by 25% from April, moved AED 3,000 to Search, and paused
 TikTok. Decision needed from Layla: approve a funded subscription test.
 
-## 2. Scorecard
+## Scorecard
 
 - Media spend AED 35,000: Meta 21,000, Google 11,000, TikTok 3,000.
   Total marketing spend AED 41,500 with tools.
@@ -34,15 +35,16 @@ TikTok. Decision needed from Layla: approve a funded subscription test.
   customer is AED 71.8. Meta's first-order cost is above even that, so
   repeat does not rescue it.
 
-## 3. Reconciliation
+## Reconciliation
 
 - Platform-attributed revenue AED 89,800 (651 orders); Shopify orders
-  from paid sources 585. Gap 11%, under the 25% trigger [judgment];
+  from paid sources 585. Platforms claim 1.11 times the orders, under
+  the 1.3 limit in the measurement pack's data-quality tolerances;
   cause: view-through on Meta and Google brand overlap.
 - Delivered orders, not placed orders, are imported weekly: 14% of
   cash-on-delivery orders are refused at the door.
 
-## 4. What changed
+## What changed
 
 - 3 March: Meta prospecting moved to Advantage+ audience (learning
   reset noted).
@@ -50,7 +52,7 @@ TikTok. Decision needed from Layla: approve a funded subscription test.
   5 a week.
 - 17 March: brand exclusions added to Performance Max.
 
-## 5. What we learned
+## What we learned
 
 - Gifting bundle creative beat single-origin on cost per purchase by
   22% over 14 days with over 50 results a cell
@@ -59,13 +61,13 @@ TikTok. Decision needed from Layla: approve a funded subscription test.
 - Retargeting frequency 9 to 5: click rate 0.9% to 1.4%; cost per
   purchase down 18%.
 
-## 6. Diagnosis
+## Diagnosis
 
 - Wasted: Meta prospecting AED 4,690 below break-even; TikTok AED
   1,952, mostly learning limited.
 - Recovered: brand exclusions moved AED 1,400 off brand searches.
 
-## 7. Next period
+## Next period
 
 - April media AED 35,000: Meta 15,750 (prospecting down 25%), Google
   18,250 including AED 3,000 moved to brewing-gear Search, TikTok 0
@@ -80,7 +82,7 @@ TikTok. Decision needed from Layla: approve a funded subscription test.
   spend; the AED 35,000 budget supports about AED 140,000. Raised with
   the performance lead.
 
-## 8. Appendix
+## Appendix
 
 - Windows: Google 30-day click; Meta 7-day click, 1-day view.
 - Definitions in the measurement pack.

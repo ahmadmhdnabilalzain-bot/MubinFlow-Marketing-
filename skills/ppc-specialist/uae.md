@@ -52,8 +52,11 @@ in paid campaigns.
   message. Count them ([signals](frameworks/conversion-signals.md)) and
   build the reply process into the plan
   ([WhatsApp](playbooks/whatsapp-lead-forms.md)).
-- Telemarketing rules limit hours (9am to 6pm), repeat calls, and
-  marketing messages; follow the client's counsel [S98].
+- Calls: 9am to 6pm is the law for telemarketing calls (Cabinet
+  Resolution 56/2024). For SMS and WhatsApp the same window is the
+  agency's working rule [judgment], not the law; the electronic
+  marketing file of the [compliance pack](../compliance/SKILL.md) sets
+  out the sources [S98].
 - Consent: UAE personal data law prohibits processing without consent
   apart from narrow exceptions [S97].
 
@@ -90,8 +93,9 @@ in paid campaigns.
   every claim. Get the written advertising approval before launch.
 - Property: Dubai needs a Trakheesi permit number for advertising,
   with fees stated by the Land Department [S96]. Abu Dhabi has its
-  own permit process [unverified]. Put the number in every ad and page
-  where required.
+  own permit (Madhmoun), described in the real-estate advertising file
+  of the [compliance pack](../compliance/SKILL.md). Put the number in
+  every ad and page where required.
 - Alcohol: not allowed on Meta in the UAE [S101].
 - Gaming: licensed operators only on Google [S102]; it stays a
   compliance stop whatever the platform allows.
