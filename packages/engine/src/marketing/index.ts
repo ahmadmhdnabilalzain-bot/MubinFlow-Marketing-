@@ -17,5 +17,7 @@ export * from "./level";
 export * from "./scope";
 export * from "./conditions";
 export * from "./flags";
+export * from "./arabic";
+export * from "./regulated";
 export * from "./money-views";
 export * from "./billing-rules";
