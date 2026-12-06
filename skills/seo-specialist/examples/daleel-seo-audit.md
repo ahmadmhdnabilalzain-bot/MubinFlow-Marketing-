@@ -39,7 +39,7 @@
 | Impressions | 310,000 | 1,050,000 | Search Console |
 | Non-brand share | 33% | 31% | Search Console |
 | Indexed pages | 410 | 410 | Page indexing |
-| Conversions | Not known: add call tracking | Not known: same | GA4 |
+| Organic conversions | Not known: add call tracking | Not known: same | GA4 |
 
 ## Findings
 | Id | Finding | URLs affected | Share of site | Priority |

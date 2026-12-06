@@ -25,16 +25,10 @@
 |-----|------------|------------|-----------|--------|
 | Non-brand clicks | 410 | 331 | 255 | 450 |
 | Impressions | 21,300 | 16,300 | 11,900 | 24,000 |
-| Conversions | 11 | 8 | Not known: ask agency | 12 |
+| Organic conversions | 11 | 8 | Not known: ask agency by 2026-12-20 | 12 |
 | Indexed pages | 41 | 40 | 28 | 44 |
-| Vitals pass | 100% | 100% | Not known: use GSC | 100% |
-| Domains won | 2 | 1 | Not known: link tool | 2 |
-
-- Last-year conversions: the 2025 tracking is not in the export; Arjun,
-  business development, asks the previous agency by 2026-12-20.
-- Last-year vitals: Search Console history before 2026-02 is not in the
-  export; the 16-month window is exported monthly from now.
-- Last-year referring domains: pull from the link tool by 2026-12-20.
+| Vitals pass rate | 100% | 100% | Not known: GSC from 2026-02 | 100% |
+| Referring domains won | 2 | 1 | Not known: link tool 2026-12-20 | 2 |
 
 ## What changed and why
 - Clicks rose 24 per cent: the new guide (130 clicks) and title changes
@@ -50,11 +44,8 @@
 ## Work shipped
 | Change set | Date made live | What changed | First read |
 |------------|----------------|--------------|------------|
-| CS-01 | 2026-10-12 | Titles, three service pages | +18% vs forecast |
-| CS-02 | 2026-11-03 | New dated tax guide | 130 clicks |
-
-CS-01 is positive but not yet conclusive: the control group is four
-pages. CS-02 is too early to read beyond its first month.
+| CS-01 | 2026-10-12 | Titles, 3 service pages | +18% vs forecast, unproven |
+| CS-02 | 2026-11-03 | New dated tax guide | 130 clicks; first month only |
 
 ## Rankings
 | Cluster | Terms tracked | In top 3 | In top 10 | Change |
