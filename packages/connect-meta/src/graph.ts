@@ -6,8 +6,12 @@ import {
   marketingOk, marketingRefuse, type MarketingAnswer,
   type MarketingConnectorCode,
 } from "@payroll/marketing/marketing";
-import type { MetaCtx } from "./ctx";
-import type { HttpResponse } from "./http";
+import {
+  APP_KEY, SLOW_ABOVE, SLOW_GAP_MS, type MetaCtx,
+} from "./ctx";
+import { DEFAULT_MAX_BYTES, type HttpResponse } from "./http";
+
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 export type Who = { client: string; platform: string };
 export type Code = MarketingConnectorCode;
@@ -46,9 +50,23 @@ function waitMinutes(res: HttpResponse): number {
   return best > 0 ? best : WINDOW_MIN;
 }
 
-async function nowMs(ctx: MetaCtx): Promise<number> {
+async function nowMs(ctx: MetaCtx): Promise<number | undefined> {
   const t = await ctx.o.clock.now();
-  return t.ok ? Date.parse(t.instant) : 0;
+  const ms = t.ok ? Date.parse(t.instant) : NaN;
+  return Number.isNaN(ms) ? undefined : ms;
+}
+
+const noClock = () => marketingRefuse("platform-error",
+  "the clock gave no time, so no call was made");
+
+/** The highest usage percentage the headers of an answer show. */
+function usage(res: HttpResponse): number {
+  const app = header(res, "x-app-usage") ?? {};
+  const buc = Object.values(header(res, "x-business-use-case-usage")
+    ?? {}).flat() as Json[];
+  const all = [app, ...buc].flatMap((u) => [u?.call_count,
+    u?.total_time, u?.total_cputime]).map(Number);
+  return Math.max(0, ...all.filter((n) => !Number.isNaN(n)));
 }
 
 function words(res: HttpResponse, secrets: string[]): string {
@@ -68,8 +86,12 @@ async function refuseFor(ctx: MetaCtx, w: Who, res: HttpResponse,
   const said = `Meta said: ${words(res, secrets)}`;
   if (THROTTLE.has(e.code) || res.status === 429) {
     const mins = waitMinutes(res);
-    const until = (await nowMs(ctx)) + mins * 60_000;
-    ctx.blocked.set(key(w), until);
+    const now = await nowMs(ctx);
+    if (now === undefined) return noClock();
+    const until = now + mins * 60_000;
+    // Codes 4 and 17 are the whole application's: hold every call.
+    ctx.blocked.set(e.code === 4 || e.code === 17 ? APP_KEY : key(w),
+      until);
     return marketingRefuse("rate-limited", `${said}. Come back after `
       + `${new Date(until).toISOString()} (about ${mins} minutes).`);
   }
@@ -79,17 +101,24 @@ async function refuseFor(ctx: MetaCtx, w: Who, res: HttpResponse,
   return marketingRefuse("platform-error", said);
 }
 
-/** Refuses at once while a platform's "come back" time has not come. */
+/** Refuses at once while a platform's "come back" time has not come,
+ * for this client and platform or for the whole application. */
 async function waiting(ctx: MetaCtx, w: Who): Ans<object> {
-  const until = ctx.blocked.get(key(w));
-  if (until === undefined) return marketingOk();
-  if ((await nowMs(ctx)) >= until) {
-    ctx.blocked.delete(key(w));
-    return marketingOk();
+  const now = await nowMs(ctx);
+  if (now === undefined) return noClock();
+  for (const k of [key(w), APP_KEY]) {
+    const until = ctx.blocked.get(k);
+    if (until === undefined) continue;
+    if (now >= until) { ctx.blocked.delete(k); continue; }
+    return marketingRefuse("rate-limited", "Meta asked us to wait; come "
+      + `back after ${new Date(until).toISOString()}.`);
   }
-  return marketingRefuse("rate-limited", "Meta asked us to wait; come "
-    + `back after ${new Date(until).toISOString()}.`);
+  return marketingOk();
 }
+
+/** Encodes each part of a path. */
+const safePath = (p: string) =>
+  p.split("/").map(encodeURIComponent).join("/");
 
 /** GET `path` with `query`, the token in a header. `also` lists other
  * secrets to keep out of any message. */
@@ -98,19 +127,24 @@ export async function graph(ctx: MetaCtx, w: Who, token: string,
   also: string[] = []): Ans<{ json: Json }> {
   const wait = await waiting(ctx, w);
   if (!wait.ok) return wait;
-  const secrets = [token, ...also];
+  ctx.known.add(token);
+  also.forEach((t) => ctx.known.add(t));
+  const secrets = [...ctx.known];
   const qs = new URLSearchParams(
     Object.entries(query).map(([k, v]) => [k, String(v)]));
   const url = `https://graph.facebook.com/`
-    + `${ctx.version}/${path}${qs.size ? `?${qs}` : ""}`;
+    + `${ctx.version}/${safePath(path)}${qs.size ? `?${qs}` : ""}`;
   let res: HttpResponse;
   try {
-    res = await ctx.http({ method: "GET", url, headers: {
+    if (ctx.slow) await (ctx.o.sleep ?? sleep)(SLOW_GAP_MS);
+    res = await ctx.http({ method: "GET", url, maxBytes:
+      ctx.o.maxBytes ?? DEFAULT_MAX_BYTES, headers: {
       authorization: `Bearer ${token}`, accept: "application/json" } });
   } catch (e) {
     return marketingRefuse("platform-error", scrub(
       `Meta gave no answer: ${(e as Error).message}`, secrets));
   }
+  ctx.slow = usage(res) > SLOW_ABOVE;
   if (res.status >= 400) return refuseFor(ctx, w, res, secrets);
   try {
     return marketingOk({ json: JSON.parse(dec(res.body)) as Json });
@@ -118,3 +152,10 @@ export async function graph(ctx: MetaCtx, w: Who, token: string,
     return marketingRefuse("platform-error", "Meta's answer was not JSON");
   }
 }
+
+/** Ids Meta gives are digits only; a cursor is a short strict string.
+ * Anything else from an answer is never put in a request. */
+export const isId = (v: unknown): v is string =>
+  typeof v === "string" && /^\d{1,40}$/.test(v);
+export const isCursor = (v: unknown): v is string =>
+  typeof v === "string" && /^[A-Za-z0-9_=-]{1,400}$/.test(v);

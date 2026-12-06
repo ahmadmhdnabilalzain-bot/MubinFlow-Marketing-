@@ -19,7 +19,7 @@ describe("link", () => {
         "instagram");
       expect(c.ok).toBe(true);
       expect(JSON.stringify(c.record)).not.toContain(r.token);
-      expect(JSON.stringify(c.record)).not.toContain("ig1");
+      expect(JSON.stringify(c.record)).not.toContain("2001");
     });
   it("sends the token in the Authorization header, never in an address",
     async () => {
@@ -46,20 +46,20 @@ describe("link", () => {
     expect(s.state).toMatchObject({ restricted: true });
   });
   it("asks which Page when two fit, and takes pageId", async () => {
-    const two = { data: [...PAGES.data, { ...PAGES.data[0]!, id: "p2",
-      name: "Second", instagram_business_account: { id: "ig2",
+    const two = { data: [...PAGES.data, { ...PAGES.data[0]!, id: "1002",
+      name: "Second", instagram_business_account: { id: "2002",
         username: "second" } }] };
     const r = rig([on("me/permissions", () => json(200,
       { data: [] })), on("me/accounts", () => json(200, two))]);
     const a = await link(r);
     expect(a).toMatchObject({ ok: false, code: "invalid-input" });
     expect(a.message).toContain("pageId");
-    const b = await link(r, "instagram", { pageId: "p2" });
+    const b = await link(r, "instagram", { pageId: "1002" });
     expect(b.ok).toBe(true);
     expect(b.connection.accountLabelData).toContain("@second");
   });
   it("says so when no Instagram account is behind the Page", async () => {
-    const bare = { data: [{ id: "p1", name: "Demo Bakery",
+    const bare = { data: [{ id: "1001", name: "Demo Bakery",
       access_token: "x" }] };
     const r = rig([on("me/permissions", () => json(200,
       { data: [] })), on("me/accounts", () => json(200, bare))]);

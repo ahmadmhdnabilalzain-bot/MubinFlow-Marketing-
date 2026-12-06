@@ -4,8 +4,8 @@
 // user token), MARKETING_META_HANDLE (a public professional account)
 // and MARKETING_META_OUT (a directory outside the repository, where
 // the answers are written). Nothing is read from a file.
-import { mkdirSync, writeFileSync } from "node:fs";
-import { relative, resolve } from "node:path";
+import { mkdirSync, realpathSync, writeFileSync } from "node:fs";
+import { isAbsolute, relative, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingMemoryHost } from "../../marketing/src/marketing";
 import { createMetaConnector } from "../src";
@@ -18,19 +18,24 @@ d("live: Meta", () => {
   it("links, reads 28 days, reads one account", async () => {
     const token = process.env.MARKETING_META_TOKEN ?? "";
     const handle = process.env.MARKETING_META_HANDLE ?? "";
-    const out = resolve(process.env.MARKETING_META_OUT ?? "");
-    const repo = resolve(__dirname, "../../..");
+    const given = resolve(process.env.MARKETING_META_OUT ?? "");
+    const repo = realpathSync(resolve(__dirname, "../../.."));
     expect(token).not.toBe("");
     expect(handle).not.toBe("");
     expect(process.env.MARKETING_META_OUT).toBeTruthy();
-    expect(relative(repo, out).startsWith("..")).toBe(true);
-    mkdirSync(out, { recursive: true });
+    mkdirSync(given, { recursive: true });
+    // The real path, so a link into the repository is seen as inside.
+    const out = realpathSync(given);
+    const rel = relative(repo, out);
+    expect(rel === ".." || rel.startsWith("../")
+      || isAbsolute(rel)).toBe(true);
     const host = marketingMemoryHost();
     const { connector, publicFigures } = createMetaConnector({
       store: host.ports.store, secrets: host.ports.secrets,
       adapter: host.capabilities.adapter, clock: host.ports.clock });
     const save = (n: string, v: unknown) =>
-      writeFileSync(resolve(out, n), JSON.stringify(v, null, 2));
+      writeFileSync(resolve(out, n), JSON.stringify(v, null, 2),
+        { mode: 0o600 });
     const l: any = await connector.link(host.capabilities.link, CLIENT, {
       platform: "instagram", wayIn: "operator-app", credential: token,
       accountLabelData: "live proof", consents: [] });

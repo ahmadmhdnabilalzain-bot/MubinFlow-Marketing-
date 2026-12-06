@@ -26,19 +26,19 @@ function insights(u: URL) {
       ? 0 : d * 10 } })) });
 }
 
-const media = on("ig1/media", () => json(200, { data: [
-  { id: "m1", media_type: "VIDEO", media_product_type: "REELS",
+const media = on("2001/media", () => json(200, { data: [
+  { id: "3001", media_type: "VIDEO", media_product_type: "REELS",
     timestamp: "2026-12-02T10:00:00+0000", permalink: "https://x/m1",
     like_count: 5, comments_count: 1 },
-  { id: "m2", media_type: "IMAGE", media_product_type: "FEED",
+  { id: "3002", media_type: "IMAGE", media_product_type: "FEED",
     timestamp: "2026-12-01T10:00:00+0000", permalink: "https://x/m2",
     comments_count: 2 }] }));
-const post = on(/^m\d\/insights$/, (u) => json(200, { data:
+const post = on(/^300\d\/insights$/, (u) => json(200, { data:
   q(u, "metric").split(",").filter((n) => n !== "saved")
     .map((name) => ({ name, period: "lifetime", values: [{ value: 3 }] })) }));
 
 describe("Instagram results", () => {
-  const routes = () => [...healthy(), on("ig1/insights", insights), media,
+  const routes = () => [...healthy(), on("2001/insights", insights), media,
     post];
   it("gives each day's figures under the platform's current names",
     async () => {
@@ -72,7 +72,7 @@ describe("Instagram results", () => {
     expect(d.audience.age).toEqual([{ key: "25-34", value: 7 }]);
     expect(d.audience.onlineFollowers).toEqual({ "9": 12, "20": 40 });
     expect(d.posts).toHaveLength(2);
-    expect(d.posts[0]).toMatchObject({ id: "m1", kind: "reel",
+    expect(d.posts[0]).toMatchObject({ id: "3001", kind: "reel",
       address: "https://x/m1" });
     expect(d.posts[0].figures.ig_reels_avg_watch_time).toBe(3);
     expect(d.posts[1].kind).toBe("image");
@@ -80,7 +80,7 @@ describe("Instagram results", () => {
     expect(d.posts[1].figures.comments).toBe(3);
   });
   it("names a metric Meta refuses, and reads the rest", async () => {
-    const r = rig([...healthy(), on("ig1/insights", (u) =>
+    const r = rig([...healthy(), on("2001/insights", (u) =>
       q(u, "metric").includes("accounts_engaged")
         ? json(400, { error: { code: 100,
           message: "(#100) metric is not valid" } }) : insights(u)),
@@ -138,7 +138,7 @@ describe("Instagram results", () => {
 describe("Facebook results", () => {
   it("reads the Page's days with the Page token, old names beside",
     async () => {
-      const r = rig([...healthy(), on("p1/insights", (u, req) => {
+      const r = rig([...healthy(), on("1001/insights", (u, req) => {
         expect(req.headers.authorization).toMatch(/^Bearer PAGE-/);
         return json(200, { data: q(u, "metric").split(",").map((name) =>
           ({ name, period: "day", values: [
