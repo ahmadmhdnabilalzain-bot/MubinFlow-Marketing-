@@ -4,13 +4,17 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { marketingScreenOf, type MarketingStep }
-  from "@payroll/engine/marketing";
+import { MARKETING_ARTIFACTS } from "@payroll/contract";
+import {
+  marketingIsPieceDocument, marketingScreenOf, type MarketingStep,
+} from "@payroll/engine/marketing";
 import type { Decision, Decisions } from "./decisions";
 import type { Pilot } from "./host";
 import { noteEntered, readEntered, type Entered } from "./ledger";
 
-type Out = { ok: true; result: string } | { ok: false; message: string };
+/** `early`: not a fault, the decision waits for what it answers. */
+type Out = { ok: true; result: string }
+  | { ok: false; message: string; early?: boolean };
 const fail = (message: string): Out => ({ ok: false, message });
 const said = (a: { ok: boolean; message?: unknown; code?: unknown }) =>
   `${String(a.code ?? "refused")}: ${String(a.message ?? "")}`;
@@ -87,6 +91,7 @@ async function plan(p: Pilot, d: Decisions, x: Decision & {
     { providerRef: x.card });
   if (!card.ok) return fail(said(card));
   const docs = x.documents ?? await planDocuments(p, d.client);
+  if (docs.length === 0) return waitsForPlanDocuments(x.id);
   const a = await p.plan.approve({ session: s, client: d.client,
     id: uuidOf(x.id), period: d.period, cardRef: card.cardRef,
     documents: docs });
@@ -96,9 +101,22 @@ async function plan(p: Pilot, d: Decisions, x: Decision & {
       { client: d.client, period: d.period });
     settled = again.ok ? "done" : `${again.code}: ${again.message}`;
   }
+  if (!a.ok && String(a.code) === "documents-missing") {
+    return { ok: false, early: true, message: "it waits for the "
+      + `documents it approves, which are still to come: ${a.message}` };
+  }
   return a.ok ? { ok: true, result: `plan approved with ${docs.length} `
     + `documents; the plan is ${settled === "done" ? "in force"
       : `not yet in force (${settled})`}` } : fail(said(a));
+}
+
+/** The plan's documents are not there yet: the decision waits for
+ * them, and the message says which they are. */
+function waitsForPlanDocuments(id: string): Out {
+  const names = MARKETING_ARTIFACTS.filter((a) =>
+    marketingScreenOf(a.id as never) === "plan").map((a) => a.id);
+  return { ok: false, early: true, message: `it waits for the documents `
+    + `it approves, which are not signed off yet (${names.join(", ")})` };
 }
 
 async function planDocuments(p: Pilot, client: string) {
@@ -114,6 +132,15 @@ async function planDocuments(p: Pilot, client: string) {
     }
   }
   return [...best].map(([artifact, version]) => ({ artifact, version }));
+}
+
+async function expert(p: Pilot, d: Decisions, x: Decision & {
+  kind: "expert-decides" }, s: string): Promise<Out> {
+  const a = await p.switches.chooseExpert({ session: s, client: d.client,
+    end: x.end });
+  return a.ok ? { ok: true, result: `the client lets the expert decide `
+    + `until ${x.end}${(a as { already?: boolean }).already
+      ? " (it was already so)" : ""}` } : fail(said(a));
 }
 
 async function change(p: Pilot, d: Decisions, x: Decision, s: string):
@@ -135,19 +162,24 @@ export async function enterOne(p: Pilot, d: Decisions, x: Decision,
       return document(p, d, x, s, waiting);
     case "release": return release(p, d, x, s);
     case "plan": return plan(p, d, x, s);
+    case "expert-decides": return expert(p, d, x, s);
     default: return change(p, d, x, s);
   }
 }
 
 /** The approvals the standing choice covers, for what waits now: each
  * a dated decision of the person who made the choice. Plan documents
- * go in with the plan decision, never here. */
+ * go in with the plan decision, never here. With "let the expert
+ * decide" on file the product's own rule decides the pieces, so a
+ * piece document is left to it. */
 function covered(d: Decisions, waiting: readonly MarketingStep[]):
   Decision[] {
   const st = d.standing;
   if (!st) return [];
   const out: Decision[] = [];
+  const rule = d.decisions.some((x) => x.kind === "expert-decides");
   for (const s of waiting) {
+    if (rule && marketingIsPieceDocument(s.artifact)) continue;
     const kind = s.kind === "client-approve" ? "approve-document"
       : s.kind === "release" ? "release-document" : undefined;
     if (!kind || !st.covers.includes(kind) || s.screen === "plan") continue;
@@ -165,7 +197,7 @@ export async function enterDecisions(p: Pilot, d: Decisions,
   sessionOf: SessionOf, waiting: readonly MarketingStep[]) {
   const done = new Set(readEntered(p.folder).map((e) => e.id));
   const entered: Entered[] = [];
-  const pending: { id: string; message: string }[] = [];
+  const pending: { id: string; message: string; early?: boolean }[] = [];
   let laneOpen = true;
   for (const x of [...d.decisions, ...covered(d, waiting)]) {
     const lane = x.kind === "review" || x.kind === "pause"
@@ -189,7 +221,8 @@ export async function enterDecisions(p: Pilot, d: Decisions,
       noteEntered(p.folder, n);
       entered.push(n);
     } else {
-      pending.push({ id: x.id, message: r.message });
+      pending.push({ id: x.id, message: r.message,
+        ...(r.early ? { early: true } : {}) });
       if (lane) laneOpen = false;
     }
   }
@@ -230,6 +263,12 @@ export async function enterIntake(p: Pilot, d: Decisions,
     const a = await p.intake.saveDetails({ session: s, client: d.client,
       ...keep });
     if (!a.ok) return fail(said(a));
+    if (i.notes) {
+      const sorted = await p.intake.sortNotes({ session: s,
+        client: d.client });
+      if (!sorted.ok) return fail(`the notes were not sorted: ${said(
+        sorted)}`);
+    }
   }
   noteEntered(p.folder, { id: "intake", kind: "intake", by: i.by,
     person: d.people[i.by]?.name ?? i.by, givenAt: i.at,

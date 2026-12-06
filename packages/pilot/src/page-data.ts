@@ -20,6 +20,10 @@ export type RunData = {
   docs: { key: string; at: string; record: Rec }[];
   tasks: { task: Rec; run: Rec[]; attempts: Attempt[] }[];
   media: { jobs: Rec[]; assets: Rec[]; analyses: Rec[] };
+  /** What the client wrote at intake, with the notes sorted. */
+  intake: Rec | undefined;
+  /** Each use of "let the expert decide", as the product kept it. */
+  expertUses: Rec[];
   entered: Entered[]; walks: WalkNote[];
   audit: Rec[]; files: Map<string, Uint8Array>;
 };
@@ -54,6 +58,8 @@ export async function gather(folder: string): Promise<
     const media = { jobs: await all(store, client, "media-job"),
       assets: await all(store, client, "media-asset"),
       analyses: await all(store, client, "analysis") };
+    const intake = (await all(store, client, "intake"))[0];
+    const expertUses = await all(store, client, "expert-use");
     const kept = new Map<string, Uint8Array>();
     for (const a of media.analyses) {
       for (const f of a.parts?.frames?.frames ?? []) {
@@ -68,7 +74,8 @@ export async function gather(folder: string): Promise<
       .localeCompare(String(y.createdAt))).map((task) => ({ task,
       run: runs.filter((x) => x.task === task.id),
       attempts: readRuns(folder, task.id) })),
-    media, entered: readEntered(folder), walks: readWalks(folder),
+    media, intake, expertUses, entered: readEntered(folder),
+    walks: readWalks(folder),
     audit: (a as any).entries ?? [], files: kept } };
   } finally { await r.host.close(); }
 }

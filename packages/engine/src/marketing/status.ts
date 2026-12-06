@@ -77,6 +77,11 @@ function signOff(c: Ctx, m: Move<"sign-off">): Out {
   if (!c.required.every((r) => have.includes(r as MarketingAgentId))) {
     return no("reviews-missing", "A required review is still missing.");
   }
+  const asked = c.env.reviews.find((r) => r.verdict !== "agree");
+  if (asked) {
+    return no("reviews-ask-change", `${asked.by} asks for a change `
+      + "on this version, so it cannot be signed off.");
+  }
   return done(c.env, {
     status: "signed-off",
     signOff: { by: m.by, date: m.date },

@@ -671,3 +671,48 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: P
 - supports: the UAE observes 30 November as Commemoration Day
+
+## S80
+- title: Dubai Marathon 2027
+- publisher: Dubai Marathon (organiser)
+- url: https://www.dubaimarathon.org
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Dubai Marathon on Sunday 17 January 2027; registration open
+
+## S81
+- title: Formula 1 2027 race calendar
+- publisher: Formula 1
+- url: https://www.formula1.com/en/racing/2027
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Abu Dhabi Grand Prix 2027, round 24, 10 to 12 December
+
+## S82
+- title: Calendar and date of Easter and other variable dates
+- publisher: Church of England, Common Worship
+- url: https://www.churchofengland.org/liturgy/common-worship/calendar-and-date-easter-and-other-variable-dates
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Western Easter Day 2027 is 28 March
+
+## S83
+- title: Lenten and Paschal cycle
+- publisher: Orthodox Church in America
+- url: https://www.oca.org/fs/paschal-cycle
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Pascha 2027 is 2 May; table matches Western Easter 28 March
+
+## S84
+- title: Dubai World Cup and Dubai Racing Carnival
+- publisher: Dubai Racing Club (organiser)
+- url: https://www.dubairacingclub.com
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: page showed only the 2026 Dubai World Cup, Sat 28 March 2026
