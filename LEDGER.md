@@ -1341,3 +1341,47 @@ protect its type that way. The pieces are not shown to the owner.
 - **The existing lower third and end card** are redrawn by the
   brand family: the first is a flat black box today, the second a
   block that sits high in an empty frame.
+
+### 4aj. The agents hold the skills; the module proves it (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-33.md`. He gave the
+client's address again (kept outside the repository), said he had
+seen no generated piece, sent six public links to skills and tools
+for motion graphics, and asked two things.
+
+- **What he shares is for the agents, not for the lead's session.**
+  A skill or a tool counts only when the product's own agents have
+  it (4ad). The path is in the product: a shared repository is
+  vetted for its licence and its safety; what passes is brought in
+  at a fixed version with its notice and attached by data to the
+  agents that should hold it, and their files are generated from
+  that data; a program it needs goes into the render service behind
+  a tool; a test runs the agent with only the product's files and
+  shows the skill in use.
+- **The client's piece is made by the module, and comes with its
+  record.** Not by the lead and not by a worker beside the product.
+  Each agent runs from its own file with only the product's
+  knowledge and tools. The record shows, agent by agent, what it
+  was given, what it made, what it returned or refused, who signed,
+  every tool it used, the time and the cost, down to the exact
+  file. The lead writes, edits and repairs none of it: a piece
+  touched by hand is no longer proof.
+- **The lead's reading of where this leaves the plan.** No agent of
+  the module had been run against a model: the runner was a later
+  unit. It comes first now (R2, `docs/briefs/s3-r2-runner.md`),
+  then the media adapter on the studio, a viewer on sampled frames,
+  a store that survives a restart, a driver that enters only the
+  decisions a person has made, and the page that shows a run. The
+  bringing-in of shared skills follows P1, which changes the same
+  generator.
+- **Expectation stated to the owner.** The first run proves the
+  chain; its film will be as good as the studio is on that day. The
+  record says plainly where the module falls short, its own quality
+  gate included.
+- **Where the agents run for now.** On the headless Claude Code
+  already on the machine, signed in, with nothing of the session
+  loaded. The hosted platform (R1) and a key through the secure
+  form follow when the owner chooses.
+- **The run's data** (the client's material, the documents, the
+  piece, the record) stays outside the repository.

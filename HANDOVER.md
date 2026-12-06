@@ -186,6 +186,13 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   - Q2 is MERGED: the route rule corrected to 4ae in the quality
     bar, the `motion-design` and `media-generation` packs and their
     tests (`docs/briefs/s3-q2-route-rule.md`).
+  - R2, `claude/s3-r2`: the real runner, each agent run from its
+    own file with only the product's packs and tools
+    (`docs/briefs/s3-r2-runner.md`). The owner asked for proof of
+    the module's own work (`LEDGER.md` 4aj): after R2 come the
+    media adapter on the studio, a viewer, a lasting store, a
+    driver and the page that shows a run. The client's piece is
+    made by the module, never by the lead.
   After P1 and F7a: the six other families, one worker each; a
   faster render with a measuring pass for text; core and sound
   wired into the composition. The soft plate behind text is
@@ -195,9 +202,9 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   fetched the fonts and test pictures; with them, 299 studio tests
   pass. The 3D package's Blender tests skip until
   `packages/studio/three-d/scripts/install-blender.sh` has run.
-- Owner's words: `docs/direction/` files 2 to 32. Rulings and the
-  lead's reading: `LEDGER.md` 4 to 4ai. Later sections override
-  earlier ones; 4ab to 4ai (the media bar, the studio, the public
+- Owner's words: `docs/direction/` files 2 to 33. Rulings and the
+  lead's reading: `LEDGER.md` 4 to 4aj. Later sections override
+  earlier ones; 4ab to 4aj (the media bar, the studio, the public
   repository, the new lead) are the newest.
 - Design: `docs/superpowers/specs/` (product, core, studio). Plan:
   `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Briefs:
