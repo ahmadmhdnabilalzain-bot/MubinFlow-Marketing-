@@ -11,9 +11,12 @@
 ## Baseline and tracking audit
 - Baseline: 55 new-patient consultations a month; source: the clinic's
   booking log; window 2026-10-01 to 2026-12-31 (monthly mean).
-- Audit result: tracking counts page views only; no conversion event on
-  the site; no call tracking; no source on any booking. Severity: blocks
-  decisions on cost per booking.
+- Audit result: only page views are counted today. Faults, each with its
+  severity:
+  - No conversion event on the site; severity: blocks decisions.
+  - No call tracking; severity: blocks decisions.
+  - No source on any booking; severity: blocks decisions.
+  - Mobile pages are slow and may drop tags; severity: biases decisions.
 - Reporting currency AED; time zone Gulf Standard Time; week starts
   Monday.
 
@@ -25,8 +28,8 @@ Each: decision; owner; cadence (weekly, monthly or quarterly).
 - Decide on a no-show reminder flow; `crm-email-specialist`; quarterly.
 
 ## KPI map
-Each KPI of `marketing-strategy` v1: events; data source; target (unit);
-basis. Definitions are in the shared measurement pack.
+Each KPI of `marketing-strategy` v1: events or source; data source;
+target (unit); basis. Definitions are in the shared measurement pack.
 - Booked new-patient consultations (outcome): `booking_confirmed`;
   booking log; 95 a month; basis: client goal.
 - Cost per booked consultation (outcome): `booking_confirmed` and spend;
@@ -34,8 +37,8 @@ basis. Definitions are in the shared measurement pack.
 - Leads (driver): `generate_lead`, `click_whatsapp`, `click_to_call`; GA4
   and call tracking; target Not known: set from four weeks of data on
   2027-02-09; basis: history.
-- Show rate (driver): booking log attendance; booking log; 72% (fixture
-  figure); basis: history.
+- Show rate (driver): source: attendance column of the booking log;
+  booking log; 72%; basis: history (the client's own record).
 - Landing page conversion (diagnostic): `generate_lead`; GA4; target Not
   known: baseline read on 2027-01-26; basis: history.
 
@@ -56,8 +59,8 @@ Each event: trigger; parameters; key event; value (AED); builder; test.
   `marketing-analyst`; test: a test booking row appears in the event
   list on 2027-01-19.
 - Offline: calls and WhatsApp are captured with numbers per channel and a
-  prefilled message code (SK-IG, SK-GA). Web events probably capture 40
-  to 60% of bookings `[judgment]`; four weeks of the log give the ratio.
+  prefilled message code (SK-IG, SK-GA). Expected undercount of web events:
+  50% of bookings `[judgment]`; four weeks of the log replace the figure.
 
 ## UTM rules
 - Allowed values: source `meta`, `google`, `tiktok`, `email`; medium
@@ -69,16 +72,20 @@ Each event: trigger; parameters; key event; value (AED); builder; test.
   sheet.
 
 ## Data sources and joins
-Each source: account id; route; refresh; lag; owner.
-- Meta Ads: account id Not known: Faisal (operations manager) sends it
-  on 2027-01-09; scheduled pull; daily; about 1 day; `marketing-analyst`.
-- Google Ads: account id Not known: same date; scheduled pull; daily;
-  about 1 day; `marketing-analyst`.
-- GA4: property id Not known: same date; Data API; daily; 1 day;
-  `marketing-analyst`.
-- Booking log: Faisal's sheet, id Not known: same date; weekly export;
-  weekly; 7 days; Faisal (operations manager).
-- Join on date and campaign key; money in AED; accounts set to Dubai time.
+Each source: account id; route (export or API); method; refresh; lag;
+owner.
+- Meta Ads: account id Not known: Faisal (operations manager) sends it on
+  2027-01-09; route API; method scheduled pull; refresh daily; lag about 1
+  day; owner `marketing-analyst`.
+- Google Ads: account id Not known: same date; route API; method scheduled
+  pull; refresh daily; lag about 1 day; owner `marketing-analyst`.
+- GA4: property id Not known: same date; route API; method Data API;
+  refresh daily; lag 1 day; owner `marketing-analyst`.
+- Booking log: Faisal's sheet, id Not known: same date; route export;
+  method weekly file; refresh weekly; lag 7 days; owner Faisal (operations
+  manager).
+- Join on date and campaign key; money in AED; time zone Gulf Standard
+  Time on every account.
 
 ## Attribution stance
 - Outcome question: the booking log. Channel question: GA4 first touch
@@ -89,8 +96,9 @@ Each source: account id; route; refresh; lag; owner.
 ## Consent, privacy and retention
 - Banner with granular choices; consent mode on every page; modelling
   expected: no, at this volume. Retention 14 months.
-- No patient detail in any report; advertising content goes through the
-  clinic's medical review and the regulator's process outside this plan.
+- Personal-data rule: no patient detail in any report.
+- Content review: Dr Reem (medical director) reviews advertising content
+  before it runs; the regulator's process sits outside this plan.
 
 ## Reporting rhythm
 - Weekly `performance-report` on Monday; monthly `client-report` on day 4.
@@ -98,15 +106,15 @@ Each source: account id; route; refresh; lag; owner.
 - Recipients: `account-manager` and `performance-lead`.
 
 ## Build list
-Each task: owner; due; verified by.
-- Four events built; `web-developer`; 2027-01-12; `marketing-analyst`,
-  debug view.
+Each task: owner; due; verified by; how verified.
+- Four events built; `web-developer`; 2027-01-12; verified by
+  `marketing-analyst`; how: debug view.
 - Call tracking numbers live; Faisal (operations manager); 2027-01-12;
-  `marketing-analyst`, test call.
+  verified by `marketing-analyst`; how: test call.
 - Booking log source and attendance columns; Faisal (operations manager);
-  2027-01-12; `marketing-analyst`, sample rows.
+  2027-01-12; verified by `marketing-analyst`; how: sample rows.
 - Measurement Protocol sender for `booking_confirmed`; `marketing-analyst`;
-  2027-01-19; `account-manager`, test booking.
+  2027-01-19; verified by `account-manager`; how: test booking.
 
 ## Open items
 | Item | Owner | Due |
