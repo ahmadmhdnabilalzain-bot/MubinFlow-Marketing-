@@ -72,28 +72,50 @@ describe("charge (rule 9)", () => {
     ["an invoice on a failed charge", "state", "failed", "invoice"],
     ["an invoice for another amount", "invoice.gross", "1400.00",
       "invoice.gross"],
-    ["a refunded charge with no refund", "state", "refunded", "refund"],
-    ["a refund on a charge not refunded", "refund",
-      { amount: "10.00", at: "2026-12-07T09:00:00Z", by: OP, reason: "x",
-        creditNote: "CN-1" }, "refund"],
+    ["a refunded charge with no refund", "state", "refunded", "refunds"],
+    ["a partial refund on a charge marked refunded", "state", "refunded",
+      "refunds"],
   ]);
-  const refunded = () => withPath(withPath(product("charge"), "state",
-    "refunded"), "refund", { amount: "1500.00",
+  const refund = (amount: string, more = {}) => ({ amount,
     at: "2026-12-07T09:00:00Z", by: OP, reason: "Service ended",
-    creditNote: "CN-2026-1" });
-  it("accepts a refunded charge that carries its refund", () => {
-    expect(issuePath(MarketingCharge, refunded())).toBe(null);
+    creditNote: "CN-2026-1", ...more });
+  const withRefunds = (state: string, ...rs: object[]) =>
+    withPath(withPath(product("charge"), "state", state), "refunds", rs);
+  it("accepts a partial refund on a paid charge", () => {
+    expect(issuePath(MarketingCharge,
+      withRefunds("succeeded", refund("100.00")))).toBe(null);
+  });
+  it("accepts refunds that add up to the charge, marked refunded", () => {
+    expect(issuePath(MarketingCharge, withRefunds("refunded",
+      refund("1000.00"), refund("500.00")))).toBe(null);
+  });
+  it("rejects refunds that add up to the charge but are not marked", () => {
+    expect(issuePath(MarketingCharge, withRefunds("succeeded",
+      refund("1000.00"), refund("500.00")))).toBe("refunds");
+  });
+  it("rejects refunds that together pass the charge", () => {
+    expect(issuePath(MarketingCharge, withRefunds("succeeded",
+      refund("1000.00"), refund("500.01")))).toBe("refunds");
   });
   it.each([
-    ["a refund by the client owner", "refund.by.role", "client-owner"],
-    ["a refund above the charge", "refund.amount", "1500.01"],
-    ["a refund of zero", "refund.amount", "0.00"],
-    ["a refund with no credit note", "refund.creditNote", undefined],
-    ["a refund with no reason", "refund.reason", undefined],
-    ["a refund with no time", "refund.at", undefined],
-  ])("rejects %s", (_n, path, value) => {
-    expect(issuePath(MarketingCharge, withPath(refunded(), path, value)))
-      .toBe(path);
+    ["a refund by the client owner", { by: { ...OP, role: "client-owner" } },
+      "refunds.0.by.role"],
+    ["a refund above the charge", { amount: "1500.01" }, "refunds"],
+    ["a refund of zero", { amount: "0.00" }, "refunds.0.amount"],
+    ["a refund with no credit note", { creditNote: undefined },
+      "refunds.0.creditNote"],
+    ["a refund with no reason", { reason: undefined },
+      "refunds.0.reason"],
+    ["a refund with a card number in its reason",
+      { reason: "card 4111 1111 1111 1111" }, "refunds.0.reason"],
+    ["a refund with no time", { at: undefined }, "refunds.0.at"],
+  ])("rejects %s", (_n, more, at) => {
+    expect(issuePath(MarketingCharge,
+      withRefunds("succeeded", refund("100.00", more)))).toBe(at);
+  });
+  it("rejects a refund on a pending charge", () => {
+    expect(issuePath(MarketingCharge, withPath(withRefunds("pending",
+      refund("100.00")), "invoice", undefined))).toBe("state");
   });
 });
 describe("top-up", () => {

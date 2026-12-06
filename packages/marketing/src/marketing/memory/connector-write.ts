@@ -11,7 +11,8 @@ import {
   marketingFilsToMoney, marketingMoneyToFils,
 } from "@payroll/engine/marketing";
 import {
-  marketingHolds, marketingOk, marketingParse, marketingRefuse,
+  marketingHolds, marketingIsKey, marketingIsPlainText, marketingOk,
+  marketingParse, marketingRefuse,
   type MarketingConnector,
 } from "../ports";
 import {
@@ -35,8 +36,7 @@ const FAMILY: Record<string, string[]> = {
 const bad = (m: string) => marketingRefuse("invalid-input", m);
 const other = () => marketingRefuse("client-mismatch", "another client's");
 const missing = () => marketingRefuse("not-found", "no such thing here");
-const KEYED = (k: unknown) => typeof k === "string"
-  && k.length >= 8 && k.length <= 120;
+const KEYED = marketingIsKey;
 const fils = (m: string) => marketingMoneyToFils(m) ?? 0;
 
 async function now(ctx: MarketingConnectorCtx): Promise<string> {
@@ -78,6 +78,9 @@ export function marketingWrites(ctx: MarketingConnectorCtx): Writes {
       const p = marketingParse(MarketingPost, i?.post, "invalid-input");
       if (!p.ok) return p;
       if (p.value.client !== client) return other();
+      if (p.value.words !== undefined && !marketingIsPlainText(p.value.words)) {
+        return bad("words that could hold a card number");
+      }
       return run(client, p.value.platform, "publish", cap, i, async () => {
         const holds = (await marketingOffered(ctx, { client,
           platform: p.value.platform, op: "publish", kind: p.value.kind }))
@@ -106,6 +109,7 @@ export function marketingWrites(ctx: MarketingConnectorCtx): Writes {
         "invalid-input");
       if (!p.ok) return p;
       if (p.value.client !== client) return other();
+      if (!marketingIsPlainText(p.value.name)) return bad("name");
       return run(client, p.value.platform, "createAudience", cap, i,
         async () => {
           const id = `${p.value.platform}-aud-${ctx.ids()}`;
@@ -237,7 +241,8 @@ async function talk(ctx: MarketingConnectorCtx, op: "reply" | "moderate",
   if (!c) return missing();
   if (c.client !== client || c.platform !== i.platform) return other();
   if (op === "reply" && !(typeof i.words === "string"
-    && i.words.trim().length > 0 && i.words.length <= 2000)) {
+    && i.words.trim().length > 0 && i.words.length <= 2000
+    && marketingIsPlainText(i.words))) {
     return bad("words");
   }
   if (!KEYED(i.idempotencyKey)) return bad("idempotency key");

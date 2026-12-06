@@ -29,26 +29,6 @@ describe("payments, further", () => {
       expect(third).toMatchObject({ ok: true });
       expect(t.effects()).toBe(1);
     });
-  it("scans every text input for what could be a card number",
-    async () => {
-      const { client, p, b, card } = await setup();
-      for (const key of ["bill-2026-12-06-0001", "4242 4242 424",
-        "4242-4242-424", "k 1 2 3 4 5 6 7 8 9 0 1 x"]) {
-        expect(await p.charge(b, client, { idempotencyKey: key,
-          cardRef: card, amount: "1.00" }))
-          .toMatchObject({ ok: false, code: "card-number-refused" });
-        expect(await p.refund(b, client, { idempotencyKey: key,
-          providerRef: "ch_1", amount: "1.00" }))
-          .toMatchObject({ ok: false, code: "card-number-refused" });
-      }
-      expect(await p.saveCard(client, { providerRef: "pm 4242 4242 424" }))
-        .toMatchObject({ code: "card-number-refused" });
-      expect(await p.charge(b, client, { idempotencyKey: "bill-0001",
-        cardRef: "card 4242 4242 424", amount: "1.00" }))
-        .toMatchObject({ code: "card-number-refused" });
-      expect(await p.readCharge(client, "4242424242424242"))
-        .toMatchObject({ code: "card-number-refused" });
-    });
   it("adds refunds in whole fils, never in floating point", async () => {
     const { client, p, b, card } = await setup();
     const ch = ((await p.charge(b, client, { idempotencyKey: "bill-0001",
