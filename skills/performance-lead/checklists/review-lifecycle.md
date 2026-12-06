@@ -46,7 +46,7 @@ pass.
 
 - [ ] (M) Reports revenue or qualified outcomes per recipient, not
   only opens (open rates are unreliable where mail apps preload
-  images).
+  images [judgment]).
 - [ ] Attribution uses the same window across email and other
   channels; email conversions are checked for overlap with ads.
 - [ ] Next actions have owner, date and metric.

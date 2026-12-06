@@ -10,7 +10,7 @@ change on your side.
   8 February 2027 and last 29 or 30 days; the start depends on moon
   sighting [S18]. Buying shifts to the evening and late night;
   restaurant, gifting, grocery and charity advertisers compete
-  harder; many service searches fall in daytime hours.
+  harder; many service searches fall in daytime hours [judgment].
 - **Eid al-Fitr** follows Ramadan, expected around 8 to 10 March 2027
   [S18]; gifting, travel and fashion peak just before it.
 - **Dubai Shopping Festival** runs 4 December 2026 to 17 January
@@ -20,7 +20,7 @@ change on your side.
   every retail advertiser raises bids at once.
 - **Summer (June to September):** residents travel and
   air-conditioning demand peaks; spend by travel and cooling
-  advertisers swings the other way.
+  advertisers swings the other way [judgment].
 
 Re-check dates each year; they move.
 

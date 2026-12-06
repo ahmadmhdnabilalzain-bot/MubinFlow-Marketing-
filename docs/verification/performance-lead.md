@@ -1,0 +1,61 @@
+# Verification note: performance-lead
+
+Built on branch `claude/kb-performance-lead`. Verified facts were
+checked on 2026-12-06.
+
+## What was built
+
+- `skills/performance-lead/`: router (`SKILL.md`), 12 playbooks, 12
+  frameworks, 2 templates, 4 worked examples, 5 checklists, `uae.md`,
+  `tools.md` and `sources.md` with 24 sources.
+- `evals/performance-lead/`: 9 scenarios and a rubric.
+
+## Coverage map
+
+- Review the channel strategy: `playbooks/strategy-review.md`,
+  `examples/tharwa-strategy-review.md`.
+- Allocate budget and pacing: `playbooks/budget-allocation.md`,
+  `frameworks/allocation-and-pacing.md`, `templates/budget-allocation.md`,
+  `examples/rimal-budget-allocation.md`.
+- KPIs and guardrails: `playbooks/kpis-and-guardrails.md`.
+- Sign off specialist plans: `playbooks/plan-signoff.md`, four
+  `checklists/review-*.md`.
+- Weekly review and `optimisation-plan`: `playbooks/weekly-review.md`,
+  `templates/optimisation-plan.md`, `examples/daleel-optimisation-plan.md`.
+- Diagnose underperformance: `playbooks/underperformance-diagnosis.md`,
+  `examples/sahaab-diagnosis.md`.
+- Launch-readiness gate: `playbooks/launch-readiness-gate.md`,
+  `checklists/launch-readiness.md`.
+- Scale up or down: `playbooks/scale-decision.md`,
+  `frameworks/marginal-returns.md`.
+- Measurement governance: `playbooks/measurement-governance.md`.
+- Performance story: `playbooks/performance-story.md`.
+- Unit economics: `frameworks/unit-economics.md`.
+- Blended against platform return: `frameworks/blended-vs-platform.md`.
+- Demand creation and capture, brand cannibalisation:
+  `frameworks/demand-creation-capture.md`.
+- Creative as the lever: `frameworks/creative-lever.md`.
+- Testing roadmap: `frameworks/testing-roadmap.md`.
+- Lead quality and follow-up speed: `playbooks/lead-quality-loop.md`.
+- Seasonality and auctions: `frameworks/seasonality-auction.md`,
+  `playbooks/peak-season-plan.md`.
+- Risk controls: `frameworks/risk-controls.md`.
+- Governing platform automation: `frameworks/automation-governance.md`.
+- Platform representative advice: `frameworks/platform-rep-advice.md`.
+- Forecasting with ranges: `frameworks/forecasting-ranges.md`.
+- UAE angle: `uae.md`. Tools: `tools.md`.
+
+## Checks
+
+- `node tools/validate-pack.mjs skills/performance-lead`: pass.
+- `node tools/check-lines.mjs`: pass.
+- Links to the shared packs `measurement`, `uae-market` and
+  `compliance` are deferred by the checker until those packs merge.
+
+## What remains
+
+- Client figures in the worked examples are fictional assumptions,
+  labelled in each file.
+- Source pages were read through search excerpts and page text; the
+  independent reviewer should open each cited page.
+- Ramadan 2027 dates depend on moon sighting and are marked expected.

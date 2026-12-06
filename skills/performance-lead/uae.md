@@ -26,8 +26,8 @@ bidder of the real signal.
 
 ## Lead spam and junk
 
-Form-fill and call spam is common on service and finance terms:
-competitors, job seekers and bots. Controls: qualifying questions,
+Form-fill and call spam is common on service and finance terms
+[judgment]: competitors, job seekers and bots. Controls: qualifying questions,
 reCAPTCHA and phone verification [S9]; invalid click monitoring and
 credits [S10]; marking spam in the lead log and excluding it from
 uploads. Watch the spam rate weekly; above 10 per cent is a
@@ -89,8 +89,8 @@ returns, so:
 
 ## Buying behaviour that changes decisions
 
-- Evening and late-night activity is high, especially in Ramadan;
-  schedule WhatsApp staff accordingly.
+- Evening and late-night activity is high, especially in Ramadan
+  [judgment]; schedule WhatsApp staff accordingly.
 - Reviews and the map listing carry weight for local services;
   ratings differences between cities (Daleel's Abu Dhabi against Al
   Ain) explain conversion gaps before ad changes do.
