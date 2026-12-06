@@ -20,8 +20,8 @@ Click events (cheap, always do):
 - Ask for an event on every WhatsApp link click (`click_whatsapp`) and
   every `tel:` link tap (`click_to_call`), named as in the measurement
   pack's event taxonomy file, with the page and button location as
-  parameters. In GA4, mark the event as a key event; it applies from that date forward and
-  does not change history [S36].
+  parameters. In GA4, mark the event as a key event; it applies from
+  that date forward and does not change history [S36].
 - Use the recommended event name `generate_lead` for a completed lead
   action where the event fits, with value and currency parameters
   when you assign a value [S38].
