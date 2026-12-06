@@ -259,6 +259,12 @@
       "minSources": 30,
       "minQuestions": 24
     },
+    "motion-design": {
+      "kind": "shared",
+      "minTopicFiles": 14,
+      "minSources": 30,
+      "minQuestions": 28
+    },
     "video-editing": {
       "kind": "shared",
       "minTopicFiles": 12,
