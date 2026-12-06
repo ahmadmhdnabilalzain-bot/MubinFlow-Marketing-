@@ -1,0 +1,46 @@
+# Checklist: Arabic review
+
+Run before submitting anything with Arabic, preferably with a native
+Gulf reader.
+
+## Language
+
+- [ ] The route for each item is labelled: translated, localised,
+      transcreated or original.
+- [ ] The register (MSA, light Khaleeji, Khaleeji) matches the voice
+      guide and the channel.
+- [ ] A reader who has not seen the English finds each line natural.
+- [ ] No calques or word-for-word idioms.
+- [ ] Spelling, hamza and ta marbuta forms are standard and consistent.
+- [ ] Address form (masculine, feminine, plural or neutral) is chosen
+      on purpose and matches the audience.
+- [ ] Arabic punctuation (، ؛ ؟) used inside Arabic text.
+
+## Numbers, names and direction
+
+- [ ] One digit family used consistently inside a piece.
+- [ ] Prices and phone numbers read left to right and are not
+      reversed.
+- [ ] Latin brand names sit correctly; no trailing punctuation or
+      number is on the wrong side in the preview.
+- [ ] Page, block and caption language and direction are set for the
+      placement.
+
+## Fit
+
+- [ ] Text fits the placement with the longer Arabic text.
+- [ ] Bilingual layout order follows the brief; blocks are not
+      interleaved sentence by sentence.
+- [ ] Arabic hashtags written in Arabic script with underscores, no
+      spaces.
+- [ ] Alt text exists in Arabic where the post is Arabic.
+
+## Content
+
+- [ ] Facts, prices and dates match the English version.
+- [ ] Greeting matches the occasion and the season (see `uae.md`).
+- [ ] Nothing offends religious or national sensitivities; native
+      reviewer confirmed.
+- [ ] English gloss attached for each Arabic field.
+- [ ] Reviewer name, role and date recorded, or "not reviewed" with the
+      risk.
