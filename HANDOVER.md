@@ -161,7 +161,7 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 Stage 3 is designed and planned; part 3A has begun.
 
 - Owner's words: `docs/direction/` files 2 to 27; rulings and the
-  lead's reading: `LEDGER.md` sections 4 to 4x.
+  lead's reading: `LEDGER.md` sections 4 to 4aa.
 - Design: `docs/superpowers/specs/2026-12-06-stage-3-product-design.md`
   and `2026-12-06-stage-3-core-design.md`. Plan:
   `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Facts:
@@ -209,23 +209,29 @@ Stage 3 is designed and planned; part 3A has begun.
   platforms and campaigns); C4 (records the ports needed; a machine
   form for digits in the Arabic brand sheet); M1, the core's ports
   and an in-memory host (`packages/marketing`, the third package).
-- In a fix round after an independent security review: M1
-  (`claude/s3-m1`): the same idempotency key used at the same instant
-  acted more than once (a triple charge on the demo payments), the
-  audit accepted an entry for another client, enforced totals were
-  not enforced on an update or a boost, and linking, unlinking and
-  forgetting a secret needed no capability.
-- In a fix round after its independent review, not merged: M5, the
-  meter and billing (`claude/s3-m5`, brief `s3-m5-meter-billing.md`).
-- Running: E4, scope, periods, level and next steps
-  (`claude/s3-e4`; independent review before merge); V1, the second
-  finished piece (`claude/s3-v1`).
-- Running since: M3, the flagger (`claude/s3-m3`), and M4, the
-  action worker (`claude/s3-m4`), both from `s3-m3-m4.md`, both to
-  be read by an independent reviewer before merging. M5 is in its
-  second round after its review (`LEDGER.md` 4z holds the rulings).
+- Merged since: M1's fix rounds (to round 4: one card-number rule,
+  the contract's) and M5, the meter and billing, rounds 1 and 2
+  (`LEDGER.md` 4z). Lead head after them: check exit 0; tools 381
+  tests, contract 1949, engine 692, marketing 265.
+- Reviewed by an independent reader and back with their workers for
+  a fix round, none merged yet (rulings: `LEDGER.md` 4aa): E4, scope,
+  periods, level and next steps (`claude/s3-e4`, round 2); E7, the
+  Arabic comparison, the ready gate and the regulated flag
+  (`claude/s3-e6`, round 2); M3, the flagger (`claude/s3-m3`, round
+  2); M4, the action worker (`claude/s3-m4`, round 2); M5 round 3
+  (`claude/s3-m5`). Each is merged only after the lead has re-run
+  its checks on a merge trial.
+- Running: C5 on `claude/s3-c1` (the flag record, the payload hash
+  and payload types, the conversation record, operator settings
+  fields, a platform's kind and which paid service an ad platform
+  serves, which payloads a class may carry, an action's latest
+  time); V1, the second finished piece (`claude/s3-v1`).
+- When C5 is merged: tell the M3, M4, E4 and E7 workers, whose
+  files mark what they wait for with `// contract: missing`.
 - Then: M2 (tool host, orchestrator, release queue, plan approval,
-  batches) after E4 and M1's fix round; M6 (sync);
+  batches) after E4; it derives each document's trigger from the
+  released plan and creates a standing record's usage row with the
+  record; M6 (sync);
   M7 (intake) and M8 (the Arabic check), which need a
   small engine unit first (Arabic detection and the comparison of a
   transcript with its script; the regulated flag from a licence's
