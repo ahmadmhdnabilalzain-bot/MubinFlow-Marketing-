@@ -11,19 +11,40 @@ import {
   marketingData,
 } from "./marketing-product-ids";
 
-/** One thing an agent is asked to make, built from named versions. */
+/** One thing an agent is asked to make, built from named versions:
+ * its step, artifact, period, key and version are fields. */
 export const MarketingTask = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
   agent: MarketingAgentId,
   artifact: MarketingArtifactId,
+  step: z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/),
   todo: marketingProse(2000),
   builtFrom: z.array(MarketingRef),
   period: MarketingPeriod,
+  key: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/).optional(),
+  version: z.number().int().min(1),
   state: z.enum([
-    "queued", "running", "waiting-for-person", "done", "failed",
+    "queued", "running", "waiting-for-person", "blocked", "done",
+    "failed",
   ]),
+  blockedReason: z.enum([
+    "no-progress", "budget", "run-bound", "facts-unreadable", "failed-run",
+  ]).optional(),
+  blockedAt: Timestamp.optional(),
   createdAt: Timestamp,
+}).superRefine((t, ctx) => {
+  const blocked = t.state === "blocked";
+  for (const f of ["blockedReason", "blockedAt"] as const) {
+    if (blocked && t[f] === undefined) {
+      ctx.addIssue({ code: "custom", path: [f],
+        message: "a blocked task says why and when" });
+    }
+    if (!blocked && t[f] !== undefined) {
+      ctx.addIssue({ code: "custom", path: [f],
+        message: "only a blocked task has it" });
+    }
+  }
 });
 export type MarketingTask = z.infer<typeof MarketingTask>;
 

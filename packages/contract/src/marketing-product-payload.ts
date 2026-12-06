@@ -62,6 +62,15 @@ export const MarketingReplyPayload = z.strictObject({
   replyClass: MarketingReplyClass,
 });
 
+/** Pause a campaign or a schedule, by id. */
+export const MarketingPausePayload = z.strictObject({
+  type: z.literal("pause"),
+  target: z.discriminatedUnion("kind", [
+    z.strictObject({ kind: z.literal("campaign"), id: MarketingId }),
+    z.strictObject({ kind: z.literal("schedule"), id: MarketingId }),
+  ]),
+});
+
 /** The payload bodies this record adds, by their `type`. */
 export const MarketingPayloadBody = z.discriminatedUnion("type", [
   MarketingRemovePostPayload,
@@ -69,6 +78,7 @@ export const MarketingPayloadBody = z.discriminatedUnion("type", [
   MarketingUpdateCampaignPayload,
   MarketingRaiseTotalPayload,
   MarketingReplyPayload,
+  MarketingPausePayload,
 ]);
 export type MarketingPayloadBody = z.infer<typeof MarketingPayloadBody>;
 
