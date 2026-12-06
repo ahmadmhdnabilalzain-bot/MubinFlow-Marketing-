@@ -139,7 +139,7 @@ describe("agreement with status.ts", () => {
     switch (s.kind) {
       case "client-approve":
         return { kind: s.kind, name: "F", role: "R", date, proof: "P" };
-      case "show":
+      case "show": return { kind: "show", by, date, level: 1 };
       case "release": return release(date);
       case "submit": return { kind: s.kind, by };
       case "review": return { kind: s.kind, by, verdict: "agree", date };

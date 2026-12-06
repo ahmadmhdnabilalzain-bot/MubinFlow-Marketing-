@@ -8,6 +8,7 @@ import {
 import {
   marketingCatalogueEntry,
   marketingLifecycleRow,
+  marketingParse,
   marketingServiceOf,
 } from "./common";
 import type { MarketingNeed } from "./common";
@@ -31,6 +32,9 @@ export type MarketingHave = {
   status: MarketingStatus;
   clientApproved: boolean;
   period?: string | undefined;
+  /** What names the document among those of its period: the week of a
+   * weekly document, the slot, campaign or event of a triggered one. */
+  key?: string | undefined;
 };
 
 /** What a start is judged against: the scope, the period, the
@@ -40,6 +44,9 @@ export type MarketingStartOptions = {
   period: string;
   conditions: readonly string[];
   version?: 1 | 2;
+  /** The ISO week of the client's local date: a weekly document's
+   * need is met by a version of that week. */
+  week?: string;
 };
 
 /** A need that is not met, and what is there instead. */
@@ -67,12 +74,14 @@ const HaveShape = z.object({
   status: MarketingStatus,
   clientApproved: z.boolean(),
   period: MarketingPeriod.optional(),
+  key: z.string().min(1).max(80).optional(),
 });
 const OptionsShape = z.object({
   scope: z.array(MarketingServiceId),
   period: MarketingPeriod,
   conditions: z.array(z.string()),
   version: z.union([z.literal(1), z.literal(2)]).optional(),
+  week: z.string().regex(/^\d{4}-W\d{2}$/).optional(),
 });
 
 const DONE: readonly MarketingStatus[] = ["signed-off", "released"];
@@ -112,57 +121,85 @@ function missingOf(n: MarketingNeed, h: MarketingHave | undefined) {
   return m;
 }
 
+/** Settles two versions of one number, whatever the order given. */
+const tie = (h: MarketingHave): string =>
+  `${h.period ?? ""}/${h.key ?? ""}/${h.status}/${h.clientApproved}`;
+
 const newer = (a: MarketingHave, b: MarketingHave,
   periodic: boolean): boolean => periodic
   ? months(a.period ?? "0000-00") > months(b.period ?? "0000-00")
-    || (a.period === b.period && a.version > b.version)
-  : a.version > b.version;
+    || (a.period === b.period && (a.version > b.version
+      || (a.version === b.version && tie(a) > tie(b))))
+  : a.version > b.version || (a.version === b.version && tie(a) > tie(b));
+
+/** What makes a document one of its kind: the artifact alone for one
+ * that is made once, else the artifact, its period and its key. */
+export function marketingIdentity(h: {
+  artifact: string; period?: string | undefined; key?: string | undefined;
+}): string {
+  try {
+    const once = marketingLifecycleRow(h.artifact as MarketingArtifactId)
+      ?.cadence === "once";
+    return once ? h.artifact
+      : `${h.artifact}/${h.period ?? ""}/${h.key ?? ""}`;
+  } catch {
+    return "";
+  }
+}
 
 /**
- * The current document of each artifact for each period it keeps one
- * for: the latest version that is not superseded, whatever the order of
- * `have`. A cadence-free artifact has one current document in all.
+ * The current document of each identity: the latest version that is not
+ * superseded, whatever the order of `have`.
  */
 export function marketingCurrent<T extends MarketingHave>(
   have: readonly T[],
 ): T[] {
-  if (!Array.isArray(have)) return [];
-  const best = new Map<string, T>();
-  for (const h of have) {
-    if (typeof h !== "object" || h === null) continue;
-    const key = marketingIsPeriodic(h.artifact)
-      ? `${h.artifact}/${h.period ?? ""}` : h.artifact;
-    const top = best.get(key);
-    if (h.status !== "superseded" && (!top || h.version > top.version)) {
-      best.set(key, h);
+  try {
+    if (!Array.isArray(have)) return [];
+    const best = new Map<string, T>();
+    for (const h of have) {
+      const key = marketingIdentity(h);
+      const top = best.get(key);
+      if (h.status !== "superseded" && (!top || h.version > top.version
+        || (h.version === top.version && tie(h) > tie(top)))) {
+        best.set(key, h);
+      }
     }
+    return [...best.values()];
+  } catch {
+    return [];
   }
-  return [...best.values()];
 }
 
+type Ask = { period: string; week?: string | undefined;
+  consumer: string | undefined };
+
 /** The versions of a needed artifact that its cadence lets count for
- * the period, best first: weekly and monthly by the period itself,
+ * the period, best first: monthly by the period itself, weekly by the
+ * consumer's own week when it is weekly and else by the period,
  * quarterly by one at most two periods old, the rest by any. */
 function counting(n: MarketingNeed, live: readonly MarketingHave[],
-  period: string): MarketingHave[] {
+  a: Ask): MarketingHave[] {
   const own = live.filter((h) => h.artifact === n.artifact
     && h.status !== "superseded");
   const word = marketingLifecycleRow(n.artifact)?.cadence;
+  const sameWeek = word === "weekly" && a.consumer === "weekly"
+    && a.week !== undefined;
   const inside = own.filter((h) => {
-    if (word === "weekly" || word === "monthly") return h.period === period;
+    if (sameWeek) return h.key === a.week;
+    if (word === "weekly" || word === "monthly") return h.period === a.period;
     if (word !== "quarterly") return true;
     const age = h.period === undefined ? -1
-      : months(period) - months(h.period);
+      : months(a.period) - months(h.period);
     return age >= 0 && age <= 2;
   });
   const p = PERIODIC.includes(word ?? "");
-  return inside.sort((a, b) => (newer(a, b, p) ? -1 : newer(b, a, p) ? 1
+  return inside.sort((x, y) => (newer(x, y, p) ? -1 : newer(y, x, p) ? 1
     : 0));
 }
 
-function unmet(n: MarketingNeed, live: readonly MarketingHave[],
-  period: string) {
-  const list = counting(n, live, period);
+function unmet(n: MarketingNeed, live: readonly MarketingHave[], a: Ask) {
+  const list = counting(n, live, a);
   const weekly = marketingLifecycleRow(n.artifact)?.cadence === "weekly";
   const ok = weekly ? list.some((h) => met(n, h)) : met(n, list[0]);
   return ok ? null : missingOf(n, list[0]);
@@ -181,9 +218,9 @@ export function marketingCanStart(
   have: readonly MarketingHave[],
   options: MarketingStartOptions,
 ): MarketingStartResult {
-  const h = z.array(HaveShape).safeParse(have);
-  const o = OptionsShape.safeParse(options);
-  if (!h.success || !o.success || typeof artifact !== "string") {
+  const h = marketingParse(z.array(HaveShape), have);
+  const o = marketingParse(OptionsShape, options);
+  if (!h.ok || !o.ok || typeof artifact !== "string") {
     return refuse("invalid-input", "The start input is not valid.");
   }
   const row = marketingLifecycleRow(artifact);
@@ -191,7 +228,7 @@ export function marketingCanStart(
   if (!row || !entry) {
     return refuse("unknown-artifact", "The artifact has no lifecycle row.");
   }
-  const { scope, period, conditions, version } = o.data;
+  const { scope, period, conditions, version, week } = o.data;
   const inScope = (id: MarketingArtifactId) => {
     const s = marketingServiceOf(id);
     return s !== undefined && scope.includes(s);
@@ -203,14 +240,13 @@ export function marketingCanStart(
     return refuse("not-in-product", "The product does not make this.");
   }
   return judge(row, h.data as MarketingHave[], { period, conditions,
-    version }, inScope);
+    version, week, consumer: row.cadence }, inScope);
 }
 
 function judge(
   row: NonNullable<ReturnType<typeof marketingLifecycleRow>>,
   have: readonly MarketingHave[],
-  o: { period: string; conditions: readonly string[];
-    version?: 1 | 2 | undefined },
+  o: Ask & { conditions: readonly string[]; version?: 1 | 2 | undefined },
   inScope: (id: MarketingArtifactId) => boolean,
 ): MarketingStartResult {
   const live = have.filter((x) => x.status !== "superseded");
@@ -223,7 +259,7 @@ function judge(
     ...when.filter(held),
   ].filter((n) => inScope(n.artifact));
   const advice = when.filter((n) => !held(n));
-  const missing = gates.flatMap((n) => unmet(n, live, o.period) ?? []);
+  const missing = gates.flatMap((n) => unmet(n, live, o) ?? []);
   if (missing.length === 0) return { ok: true, missing, advice };
   return { ok: false, code: "needs-missing", missing, advice,
     message: `${missing.length} need(s) are not met yet.` };

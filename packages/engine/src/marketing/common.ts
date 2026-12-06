@@ -74,8 +74,45 @@ export function marketingApprovalRequired(
   entry: MarketingCatalogueEntry,
   major: boolean,
 ): boolean {
-  return typeof entry === "object" && entry !== null
-    && entry.approval !== null && major === true;
+  try {
+    return typeof entry === "object" && entry !== null
+      && entry.approval !== null && major === true;
+  } catch {
+    return false;
+  }
+}
+
+/** Parses a value at the door: `ok: false` for anything that does not
+ * fit, and for a hostile object (a getter that throws, a Proxy). */
+export function marketingParse<T>(
+  schema: { safeParse(v: unknown): { success: true; data: T }
+    | { success: false } },
+  value: unknown,
+): { ok: true; data: T } | { ok: false } {
+  try {
+    const r = schema.safeParse(value);
+    return r.success ? { ok: true, data: r.data } : { ok: false };
+  } catch {
+    return { ok: false };
+  }
+}
+
+/** The ISO week (`YYYY-Www`) of a calendar date, or null when the
+ * text is not a real date. Pure: no clock is read. */
+export function marketingIsoWeek(date: unknown): string | null {
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return null;
+  }
+  const t = Date.parse(`${date}T00:00:00Z`);
+  const d = new Date(t);
+  if (Number.isNaN(t) || d.toISOString().slice(0, 10) !== date) return null;
+  const day = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - day + 3);
+  const year = d.getUTCFullYear();
+  const first = new Date(Date.UTC(year, 0, 4));
+  const week = 1 + Math.round(((d.getTime() - first.getTime()) / 86_400_000
+    - 3 + ((first.getUTCDay() + 6) % 7)) / 7);
+  return `${year}-W${String(week).padStart(2, "0")}`;
 }
 
 /** The service an artifact belongs to, or undefined when none lists it. */

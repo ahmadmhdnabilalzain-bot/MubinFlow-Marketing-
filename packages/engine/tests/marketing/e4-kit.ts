@@ -27,6 +27,11 @@ export const facts = (over: Partial<MarketingNextFacts> = {}):
   MarketingNextFacts => ({ client: CLIENT, period: PERIOD, today: TODAY,
   level: 1, scope: FULL, major: false, conditions: [], ...over });
 
+/** The same, held at level 0 for the reason given. */
+export const heldFacts = (hold: "no-plan" | "paused",
+  over: Partial<MarketingNextFacts> = {}): MarketingNextFacts =>
+  facts({ level: 0, hold, ...over });
+
 /** The next steps, failing the test when they are refused. */
 export function stepsOf(have: readonly MarketingHaveDoc[],
   over: Partial<MarketingNextFacts> = {}): MarketingStep[] {
@@ -45,13 +50,14 @@ export const docOf = (artifact: string, over: Partial<MarketingHaveDoc> = {}):
 export function take(have: readonly MarketingHaveDoc[], s: MarketingStep):
   MarketingHaveDoc[] {
   const same = (d: MarketingHaveDoc) => d.artifact === s.artifact
-    && d.version === s.version && d.period === s.period;
+    && d.version === s.version && d.period === s.period
+    && d.key === s.key;
   const set = (patch: Partial<MarketingHaveDoc>) => have.map((d) =>
     (same(d) ? { ...d, ...patch } : d));
   const mine = have.find(same);
   switch (s.kind) {
     case "start": return [...have, docOf(s.artifact,
-      { version: s.version, period: s.period })];
+      { version: s.version, period: s.period, key: s.key })];
     case "submit": return set({ status: "in-review", reviewedBy: [] });
     case "review": return set({ reviewedBy: [...(mine?.reviewedBy ?? []),
       s.by as never] });
@@ -77,8 +83,7 @@ export function scopeInput(over: Partial<MarketingScopeInput> = {}):
     capabilities: [{ platform: "instagram", contentKind: "image",
       offered: true }],
     choice: { client: CLIENT, mode: "experts" },
-    adServes: [{ platform: "meta-ads", service: "paid-social" },
-      { platform: "google-ads", service: "paid-search" }], ...over };
+    ...over };
 }
 
 /** The services a scope input puts in scope. */

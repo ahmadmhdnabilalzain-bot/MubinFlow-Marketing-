@@ -1,7 +1,6 @@
 import { z } from "zod";
 import {
   IsoDate,
-  MARKETING_ACTION_CLASSES,
   MARKETING_ORDER,
   MarketingAgentId,
   MarketingArtifactId,
@@ -11,24 +10,27 @@ import {
   MarketingStatus,
 } from "@payroll/contract";
 import {
-  marketingApprovalRequired,
   marketingCatalogueEntry,
+  marketingIsoWeek,
   marketingLifecycleRow,
+  marketingParse,
   marketingRefuse,
-  marketingScreenOf,
   marketingServiceOf,
 } from "./common";
-import type {
-  MarketingCatalogueEntry,
-  MarketingLifecycleRow,
-  MarketingRefusal,
-  MarketingScreenId,
-} from "./common";
-import { marketingCanStart, marketingCurrent, marketingIsPeriodic }
+import type { MarketingRefusal } from "./common";
+import { marketingCanStart, marketingCurrent, marketingIdentity }
   from "./gates";
 import type { MarketingHave } from "./gates";
-import { marketingStandingCovers } from "./standing-cover";
-import type { MarketingMove } from "./status";
+import { marketingMovesFor } from "./lifecycle-moves";
+import type { MarketingBlocked, MarketingStep }
+  from "./lifecycle-moves";
+import {
+  MARKETING_EVENT_KINDS,
+  MARKETING_TRIGGERED,
+  MarketingTrigger,
+} from "./triggers";
+
+export type { MarketingBlocked, MarketingStep } from "./lifecycle-moves";
 
 /** Every reason the next steps are refused. */
 export const MARKETING_NEXT_CODES = ["invalid-input"] as const;
@@ -47,6 +49,7 @@ const Doc = z.object({
   status: MarketingStatus,
   clientApproved: z.boolean(),
   period: MarketingPeriod.optional(),
+  key: z.string().min(1).max(80).optional(),
   reviewedBy: z.array(MarketingAgentId).optional(),
   approved: z.boolean().optional(),
 });
@@ -55,158 +58,68 @@ const Facts = z.object({
   period: MarketingPeriod,
   today: IsoDate,
   level: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+  hold: z.enum(["no-plan", "paused"]).optional(),
   scope: z.array(MarketingServiceId),
   major: z.boolean(),
   conditions: z.array(z.string()),
   requiredReviewers: z.array(MarketingAgentId).optional(),
   standing: z.array(z.unknown()).optional(),
+  triggers: z.array(MarketingTrigger).optional(),
 });
 
-/** What holds for the client now: the period, the level, the scope, the
- * conditions, the client's local date and its standing releases. */
+/** What holds for the client now: the period, the level and, at 0, why
+ * (`hold`), the scope, the conditions, the client's local date, its
+ * standing releases, and the triggers that call for work. */
 export type MarketingNextFacts = z.input<typeof Facts>;
-
-/** One next step: a move or a start, and who makes it. An agent takes
- * its own steps; a person acts on a screen, and `person` says which
- * kind of person. */
-export type MarketingStep = {
-  kind: MarketingMove["kind"] | "start" | "show";
-  artifact: MarketingArtifactId;
-  version: number;
-  /** The period of the document the step is on or starts. */
-  period?: string;
-  by: MarketingAgentId | "person" | "client";
-  person?: "client";
-  screen?: MarketingScreenId;
-  standing?: string;
-};
-
-/** A document that cannot move, and why. */
-export type MarketingBlocked = {
-  artifact: MarketingArtifactId;
-  version: number;
-  period?: string;
-  why: string;
-};
 
 /** The answer: every step open now, and what cannot move. */
 export type MarketingNextAnswer =
   | { ok: true; steps: MarketingStep[]; blocked: MarketingBlocked[] }
   | MarketingRefusal<MarketingNextCode>;
 
-type Entry = MarketingCatalogueEntry;
-type Row = MarketingLifecycleRow;
 type F = z.output<typeof Facts>;
 type D = z.output<typeof Doc>;
-type Out = { steps: MarketingStep[]; blocked: MarketingBlocked[] };
-
-const step = (kind: MarketingStep["kind"], artifact: MarketingArtifactId,
-  by: MarketingStep["by"], version = 1, period?: string): MarketingStep =>
-  ({ kind, artifact, version, ...(period === undefined ? {} : { period }),
-    by });
-const of = (d: D, kind: MarketingStep["kind"], by: MarketingStep["by"]) =>
-  step(kind, d.artifact, by, d.version, d.period);
-const byPerson = (kind: "release" | "client-approve",
-  d: D, standing?: string): MarketingStep => ({
-  ...of(d, kind, kind === "release" ? "person" : "client"),
-  person: "client", screen: marketingScreenOf(d.artifact),
-  ...(standing === undefined ? {} : { standing }) });
-const one = (s: MarketingStep): Out => ({ steps: [s], blocked: [] });
-const none: Out = { steps: [], blocked: [] };
-
-function inReview(d: D, e: Entry, f: F): Out {
-  const done: readonly string[] = d.reviewedBy ?? [];
-  const asked: readonly string[] = f.requiredReviewers ?? e.reviewers;
-  const pending = e.reviewers.filter((r) => asked.includes(r)
-    && !done.includes(r));
-  const s = (kind: MarketingStep["kind"], by: MarketingStep["by"]) =>
-    of(d, kind, by);
-  if (pending.length > 0) {
-    return { steps: pending.map((r) => s("review", r)), blocked: [] };
-  }
-  return e.signOff === null ? none : one(s("sign-off", e.signOff));
-}
-
-/** The agent that shows a document to the client: its producer, when
- * the producer owns a shown-to-client class that is in the product. */
-function show(d: D, e: Entry): Out {
-  const mine = MARKETING_ACTION_CLASSES.filter((c) =>
-    c.owner === e.producer && c.kind === "shown-to-client");
-  if (mine.some((c) => c.inProduct)) {
-    return one(of(d, "show", e.producer));
-  }
-  const why = mine.length === 0
-    ? "No class lets the producer show this document."
-    : "The class that shows this document is outside the product.";
-  return { steps: [], blocked: [{ artifact: d.artifact,
-    version: d.version, ...(d.period === undefined ? {}
-      : { period: d.period }), why }] };
-}
-
-/** The client's approval, a standing release that waives it, or the
- * release itself: what a signed-off document needs next from people. */
-function release(d: D, e: Entry, r: Row, f: F): Out {
-  if (r.releasedBy === "show") return show(d, e);
-  if (r.clientApproval === "none" || d.clientApproved) {
-    return one(byPerson("release", d));
-  }
-  const cover = r.clientApproval === "unless-standing"
-    ? marketingStandingCovers({ artifact: d.artifact, client: f.client,
-      level: f.level, today: f.today, records: (f.standing ?? []) as never[],
-      waivedBy: r.waivedBy }) : null;
-  return cover?.ok === true ? one(byPerson("release", d, cover.record))
-    : one(byPerson("client-approve", d));
-}
-
-function signedOff(d: D, e: Entry, r: Row, f: F): Out {
-  if (marketingApprovalRequired(e, f.major) && !d.approved && e.approval) {
-    return one(of(d, "approve", e.approval.by));
-  }
-  return r.release ? release(d, e, r, f) : none;
-}
-
-function nextMove(d: D, f: F): Out {
-  const e = marketingCatalogueEntry(d.artifact);
-  const r = marketingLifecycleRow(d.artifact);
-  if (!e || !r) return none;
-  switch (d.status) {
-    case "draft":
-    case "changes-requested":
-      if (e.signOff !== null) {
-        return one(of(d, "submit", e.producer));
-      }
-      return d.status === "draft" && r.release ? release(d, e, r, f) : none;
-    case "in-review": return inReview(d, e, f);
-    case "signed-off": return signedOff(d, e, r, f);
-    default: return none;
-  }
-}
 
 const ORDER = Object.values(MARKETING_ORDER).flat() as MarketingArtifactId[];
 const place = (id: MarketingArtifactId) => {
   const i = ORDER.indexOf(id);
   return i < 0 ? ORDER.length : i;
 };
+const text = (a?: string) => a ?? "";
+const compare = (a: { artifact: MarketingArtifactId; period?: string;
+  key?: string; version?: number }, b: typeof a): number =>
+  place(a.artifact) - place(b.artifact)
+  || text(a.period).localeCompare(text(b.period))
+  || text(a.key).localeCompare(text(b.key))
+  || (a.version ?? 0) - (b.version ?? 0);
+
 const months = (p: string) => Number(p.slice(0, 4)) * 12
   + Number(p.slice(5, 7));
 
-/** The live document that counts as this artifact's own for the period. */
-function existing(id: MarketingArtifactId, live: readonly D[], period: string):
-  D | undefined {
+/** The live document that is this identity's own, for the period. */
+function existing(id: MarketingArtifactId, live: readonly D[], f: F,
+  week: string | null): D | undefined {
   const own = live.filter((h) => h.artifact === id);
-  if (!marketingIsPeriodic(id)) return own[0];
-  const quarterly = marketingLifecycleRow(id)?.cadence === "quarterly";
-  return own.find((h) => h.period !== undefined && (quarterly
-    ? months(period) - months(h.period) >= 0
-      && months(period) - months(h.period) <= 2
-    : h.period === period));
+  const word = marketingLifecycleRow(id)?.cadence;
+  if (word === "once") return own[0];
+  if (word === "weekly") {
+    return own.find((h) => h.period === f.period && h.key === week);
+  }
+  if (word === "monthly") return own.find((h) => h.period === f.period);
+  return own.find((h) => h.period !== undefined
+    && months(f.period) - months(h.period) >= 0
+    && months(f.period) - months(h.period) <= 2);
 }
 
+const WEEKLY = (id: MarketingArtifactId) =>
+  marketingLifecycleRow(id)?.cadence === "weekly";
+
 /** The version this artifact may start now, or null. */
-function startable(id: MarketingArtifactId, live: readonly D[], f: F):
-  1 | 2 | null {
-  const o = { scope: f.scope, period: f.period, conditions: f.conditions };
-  const cur = existing(id, live, f.period);
+function startable(id: MarketingArtifactId, live: readonly D[], f: F,
+  week: string | null): 1 | 2 | null {
+  const o = { scope: f.scope, period: f.period, conditions: f.conditions,
+    ...(week === null ? {} : { week }) };
+  const cur = existing(id, live, f, week);
   if (!cur) return marketingCanStart(id, live, o).ok ? 1 : null;
   const first = cur.version === 1
     && (cur.status === "signed-off" || cur.status === "released");
@@ -214,44 +127,116 @@ function startable(id: MarketingArtifactId, live: readonly D[], f: F):
   return marketingCanStart(id, live, { ...o, version: 2 }).ok ? 2 : null;
 }
 
-function work(d: { artifact: MarketingArtifactId }, f: F): boolean {
-  const s = marketingServiceOf(d.artifact);
-  return s !== undefined && f.scope.includes(s)
-    && marketingCatalogueEntry(d.artifact)?.inProduct === true;
-}
-
-function starts(live: readonly D[], f: F): MarketingStep[] {
-  if (f.level === 0) return [];
-  return ORDER.filter((id) => work({ artifact: id }, f)).flatMap((id) => {
-    const version = startable(id, live, f);
+function selfStarts(live: readonly D[], f: F): MarketingStep[] {
+  const week = marketingIsoWeek(f.today);
+  return ORDER.flatMap((id) => {
     const e = marketingCatalogueEntry(id);
-    return version === null || !e ? []
-      : [step("start", id, e.producer, version,
-        marketingIsPeriodic(id) ? f.period : undefined)];
+    const word = marketingLifecycleRow(id)?.cadence ?? "";
+    const service = marketingServiceOf(id);
+    if (!e?.inProduct || service === undefined || !f.scope.includes(service)
+      || MARKETING_TRIGGERED.includes(word as never)) return [];
+    if (WEEKLY(id) && week === null) return [];
+    const version = startable(id, live, f, week);
+    if (version === null) return [];
+    const at = word === "once" ? {} : { period: f.period,
+      ...(WEEKLY(id) ? { key: week as string } : {}) };
+    return [{ kind: "start" as const, artifact: id, version, ...at,
+      by: e.producer }];
   });
 }
 
+/** One start for each trigger that calls for a document that is in
+ * scope, in the product, and not made yet, whose gate is open; and a
+ * reason for each that cannot be answered. */
+function triggered(have: readonly D[], live: readonly D[], f: F):
+  { steps: MarketingStep[]; blocked: MarketingBlocked[] } {
+  const steps: MarketingStep[] = [];
+  const blocked: MarketingBlocked[] = [];
+  const seen = new Set<string>();
+  for (const t of f.triggers ?? []) {
+    const id = `${t.artifact}/${t.period}/${t.key}`;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const why = trouble(t, have, f);
+    const e = marketingCatalogueEntry(t.artifact as MarketingArtifactId);
+    if (why !== null || !e) {
+      blocked.push({ artifact: t.artifact as MarketingArtifactId,
+        period: t.period, key: t.key, why: why ?? "No such document." });
+      continue;
+    }
+    const doc = { artifact: t.artifact as MarketingArtifactId,
+      period: t.period, key: t.key };
+    const made = have.some((h) => marketingIdentity(h)
+      === marketingIdentity(doc));
+    const open = marketingCanStart(doc.artifact, live, { scope: f.scope,
+      period: t.period, conditions: f.conditions }).ok;
+    if (!made && open && f.level !== 0) {
+      steps.push({ kind: "start", ...doc, version: 1, by: e.producer });
+    }
+  }
+  return { steps, blocked };
+}
+
+function trouble(t: z.output<typeof MarketingTrigger>,
+  have: readonly D[], f: F): string | null {
+  const parsed = MarketingArtifactId.safeParse(t.artifact);
+  if (!parsed.success) return "No such document.";
+  const id = parsed.data;
+  const word = marketingLifecycleRow(id)?.cadence ?? "";
+  if (!MARKETING_TRIGGERED.includes(word as never)) {
+    return "This document starts by itself, not from a trigger.";
+  }
+  const service = marketingServiceOf(id);
+  if (service === undefined || !f.scope.includes(service)) {
+    return "The document is out of scope.";
+  }
+  if (marketingCatalogueEntry(id)?.inProduct !== true) {
+    return "The document is outside the product.";
+  }
+  const from = t.from;
+  if ("event" in from) {
+    return MARKETING_EVENT_KINDS.includes(from.event) ? null
+      : "The event is not a known kind.";
+  }
+  const named = from.document;
+  return have.some((h) => h.artifact === named.artifact
+    && h.version === named.version && h.status === "released") ? null
+    : "The document it names is not released.";
+}
+
 /** What comes next for a client: every step open now, with who takes
- * it, and the documents that cannot move and why. It starts only what
- * is in scope, in the product and gated open, never at level 0; a
- * signed-off document is client-approved, released by a standing
- * release that covers it (`marketingStandingCovers`), or shown by its
- * producer when its row says `releasedBy: "show"`. */
+ * it, and the documents that cannot move and why. A document that
+ * starts by itself (once, monthly, weekly, quarterly) starts when its
+ * gate opens; every other starts only from a trigger. Nothing starts
+ * at level 0 or out of scope. A signed-off document is client-approved,
+ * released under a standing release that covers it, or shown by its
+ * producer. The same documents in any order give the same list. */
 export function marketingNextSteps(
   have: readonly MarketingHaveDoc[],
   facts: MarketingNextFacts,
 ): MarketingNextAnswer {
-  const h = z.array(Doc).safeParse(have);
-  const f = Facts.safeParse(facts);
-  if (!h.success || !f.success) {
+  const h = marketingParse(z.array(Doc), have);
+  const f = marketingParse(Facts, facts);
+  if (!h.ok || !f.ok) {
     return marketingRefuse("invalid-input", "The next-steps input is not "
       + "valid.");
   }
-  const live = marketingCurrent(h.data);
-  const moves = live.filter((d) => work(d, f.data))
-    .sort((a, b) => place(a.artifact) - place(b.artifact))
-    .map((d) => nextMove(d, f.data));
+  try {
+    return assemble(h.data, f.data);
+  } catch {
+    return marketingRefuse("invalid-input", "The next-steps input is not "
+      + "valid.");
+  }
+}
+
+function assemble(have: D[], f: F): MarketingNextAnswer {
+  const live = marketingCurrent(have);
+  const moves = live.map((d) => marketingMovesFor(d, f));
+  const t = triggered(have, live, f);
+  const starts = f.level === 0 ? [] : selfStarts(live, f);
   return { ok: true,
-    steps: [...moves.flatMap((m) => m.steps), ...starts(live, f.data)],
-    blocked: moves.flatMap((m) => m.blocked) };
+    steps: [...moves.flatMap((m) => m.steps).sort(compare),
+      ...[...starts, ...t.steps].sort(compare)],
+    blocked: [...moves.flatMap((m) => m.blocked), ...t.blocked]
+      .sort(compare) };
 }

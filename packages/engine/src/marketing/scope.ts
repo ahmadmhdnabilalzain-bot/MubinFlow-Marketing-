@@ -11,7 +11,7 @@ import {
   MarketingScope,
   MarketingServiceId,
 } from "@payroll/contract";
-import { marketingRefuse } from "./common";
+import { marketingParse, marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 import { marketingFilsOf } from "./spend";
 
@@ -34,9 +34,15 @@ const Input = z.object({
     platform: MarketingPlatformId, state: z.string() })),
   capabilities: z.array(Capability),
   choice: MarketingContentChoice,
-  /** Which paid service each advertising platform serves. */
-  adServes: z.array(z.object({
-    platform: MarketingAdPlatformId, service: MarketingServiceId })),
+}).superRefine((f, ctx) => {
+  const seen = new Set<string>();
+  f.connections.forEach((c, i) => {
+    if (seen.has(c.platform)) {
+      ctx.addIssue({ code: "custom", path: ["connections", i],
+        message: "one connection for each platform" });
+    }
+    seen.add(c.platform);
+  });
 });
 /** What the scope is read from. */
 export type MarketingScopeInput = z.input<typeof Input>;
@@ -45,6 +51,27 @@ export type MarketingScopeInput = z.input<typeof Input>;
 export type MarketingScopeAnswer =
   | { ok: true; scope: MarketingScope }
   | MarketingRefusal<MarketingScopeCode>;
+
+// contract: missing. A platform's kind, and the paid service each
+// advertising platform serves, belong in the contract. Until they are
+// there they are written here, in one place, typed over the contract's
+// own platform lists so a new platform fails the build.
+const PLATFORM_KIND: Record<MarketingPlatformId,
+  "publishing" | "advertising" | "measurement"> = {
+  instagram: "publishing", facebook: "publishing", tiktok: "publishing",
+  x: "publishing", youtube: "publishing", linkedin: "publishing",
+  snapchat: "publishing", "google-business-profile": "publishing",
+  "meta-ads": "advertising", "tiktok-ads": "advertising",
+  "google-ads": "advertising", "linkedin-ads": "advertising",
+  "snapchat-ads": "advertising", "x-ads": "advertising",
+  "google-analytics": "measurement", "search-console": "measurement",
+  "tag-manager": "measurement",
+};
+const AD_SERVES: Record<MarketingAdPlatformId, MarketingServiceId> = {
+  "meta-ads": "paid-social", "tiktok-ads": "paid-social",
+  "google-ads": "paid-search", "linkedin-ads": "paid-social",
+  "snapchat-ads": "paid-social", "x-ads": "paid-social",
+};
 
 type Service = {
   id: MarketingServiceId;
@@ -56,7 +83,6 @@ type Service = {
 type Facts = z.output<typeof Input>;
 
 const SERVICES = MARKETING_SERVICES as unknown as readonly Service[];
-const ADS: readonly string[] = MarketingAdPlatformId.options;
 
 function linked(f: Facts): Set<string> {
   const ticked = new Set<string>(f.ticked);
@@ -64,13 +90,15 @@ function linked(f: Facts): Set<string> {
     && ticked.has(c.platform)).map((c) => c.platform));
 }
 
-/** True when a linked platform that is not an advertising one offers a
- * kind of content the client's choice allows. */
+/** True when a linked publishing platform offers a kind of content the
+ * client's choice allows: advertising and measurement accounts carry
+ * none. */
 function carries(f: Facts): boolean {
   const on = linked(f);
   const kinds = f.choice.mode === "boxes" ? f.choice.kinds : null;
   return f.capabilities.some((c) => c.offered && on.has(c.platform)
-    && !ADS.includes(c.platform) && c.contentKind !== undefined
+    && PLATFORM_KIND[c.platform] === "publishing"
+    && c.contentKind !== undefined
     && (kinds === null || (kinds as string[]).includes(c.contentKind)));
 }
 
@@ -88,7 +116,8 @@ function paidWhy(s: Service, f: Facts): string | null {
     return "The boosting budget is zero.";
   }
   const on = linked(f);
-  const hit = f.adServes.some((a) => a.service === s.id && on.has(a.platform));
+  const hit = MarketingAdPlatformId.options.some((p) =>
+    AD_SERVES[p] === s.id && on.has(p));
   return hit ? null : "No linked advertising platform serves it.";
 }
 
@@ -131,8 +160,8 @@ function rank(s: Service): number {
  * and a linked advertising platform that serves it. */
 export function marketingScope(input: MarketingScopeInput):
   MarketingScopeAnswer {
-  const r = Input.safeParse(input);
-  if (!r.success) {
+  const r = marketingParse(Input, input);
+  if (!r.ok) {
     return marketingRefuse("invalid-input", "The scope input is not valid.");
   }
   const f = r.data;

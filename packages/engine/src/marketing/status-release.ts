@@ -1,4 +1,8 @@
-import { MARKETING_LIFECYCLE, MarketingAgentId } from "@payroll/contract";
+import {
+  MARKETING_ACTION_CLASSES,
+  MARKETING_LIFECYCLE,
+  MarketingAgentId,
+} from "@payroll/contract";
 import { marketingApprovalRequired } from "./common";
 import { marketingStandingCovers } from "./standing-cover";
 import { badDate, done, no, wrongStatus } from "./status-core";
@@ -12,6 +16,10 @@ const asRefusal = (): Out => no("invalid-move", "The move is not valid.");
 
 /** True when the context and the move are objects of the right kind. */
 function readable(c: unknown, m: unknown): boolean {
+  try { return looksReadable(c, m); } catch { return false; }
+}
+
+function looksReadable(c: unknown, m: unknown): boolean {
   const k = c as Partial<Ctx> | null;
   return typeof k === "object" && k !== null && typeof k.env === "object"
     && k.env !== null && typeof k.row === "object" && k.row !== null
@@ -133,4 +141,38 @@ function release(c: Ctx, m: Release): Out {
     release: r };
   if (clientApproval !== undefined) patch.clientApproval = clientApproval;
   return done(c.env, patch);
+}
+
+type Show = Extract<MarketingMove, { kind: "show" }>;
+
+/** Shows a document to the client, which releases it: the producer's
+ * act, for a document whose row says `releasedBy: "show"`, and only by
+ * an agent that owns a shown-to-client class in the product. */
+export function marketingShow(c: Ctx, m: Show): Out {
+  if (!readable(c, m)) return asRefusal();
+  try { return show(c, m); } catch { return asRefusal(); }
+}
+
+function show(c: Ctx, m: Show): Out {
+  if (c.row.releasedBy !== "show" || !c.row.release) {
+    return no("not-shown", "This document is not released by being shown.");
+  }
+  if (m.by !== c.entry.producer) {
+    return no("wrong-actor", "Only the producer shows the document.");
+  }
+  const owns = MARKETING_ACTION_CLASSES.some((k) => k.owner === m.by
+    && k.kind === "shown-to-client" && k.inProduct);
+  if (!owns) {
+    return no("no-showing-class", "No class in the product lets this agent "
+      + "show a document to the client.");
+  }
+  const fromDraft = c.env.status === "draft" && c.entry.signOff === null;
+  if (c.env.status !== "signed-off" && !fromDraft) {
+    return wrongStatus(c, "be shown");
+  }
+  if (marketingApprovalRequired(c.entry, c.facts.major) && !c.env.approval) {
+    return no("approval-missing", "The approval is not there.");
+  }
+  return badDate(c, m.date) ?? done(c.env, { status: "released",
+    release: { by: m.by, date: m.date, level: m.level } });
 }

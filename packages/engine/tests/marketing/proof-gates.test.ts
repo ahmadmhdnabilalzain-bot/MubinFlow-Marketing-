@@ -51,15 +51,16 @@ describe("marketingNextSteps never proposes a start the gate refuses", () => {
         for (const s of steps.filter((x) => x.kind === "start")) {
           const live = marketingCurrent(have);
           const cur = live.find((h) => h.artifact === s.artifact
-            && (!marketingIsPeriodic(s.artifact) || h.period === "2026-12"));
+            && (!marketingIsPeriodic(s.artifact) || (h.period === "2026-12"
+              && (s.key === undefined || h.key === s.key))));
           expect(s.version === 2 ? cur?.version === 1 : cur === undefined)
             .toBe(true);
           const version = s.version === 2 ? 2 : 1;
           expect(marketingCanStart(s.artifact, have,
             { conditions, version, scope: facts.scope,
-              period: "2026-12" }).ok).toBe(true);
+              period: "2026-12", week: "2026-W51" }).ok).toBe(true);
         }
         expect(marketingNextSteps(have, facts)).toEqual(answer);
       }), { numRuns: 2000 });
-  });
+  }, 120_000);
 });

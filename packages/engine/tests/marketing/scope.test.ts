@@ -89,6 +89,30 @@ describe("marketingScope", () => {
     expect(s.inScope).not.toContain("search-keywords");
     expect(reason(s, "search-keywords")).toBeDefined();
   });
+  it("a measurement or advertising account carries no organic content",
+    () => {
+      const s = run({ ticked: ["google-analytics", "search-console",
+        "tag-manager", "meta-ads"], connections: ["google-analytics",
+        "search-console", "tag-manager", "meta-ads"].map((platform) => ({
+        platform: platform as never, state: "linked" })),
+      capabilities: ["google-analytics", "search-console", "tag-manager",
+        "meta-ads"].map((platform) => ({ platform: platform as never,
+        contentKind: "image", offered: true })) });
+      expect(s.inScope).not.toContain("organic-social");
+      expect(reason(s, "organic-social")).toMatch(/platform/);
+    });
+  it("the host cannot put a paid service in scope by saying so", () => {
+    const s = marketingScope({ ...scopeInput({ ticked: [],
+      connections: [] }), adServes: [{ platform: "meta-ads",
+      service: "paid-social" }] } as never);
+    expect(s.ok && s.scope.inScope).not.toContain("paid-social");
+  });
+  it("two connections for one platform are refused", () => {
+    const c = scopeInput().connections;
+    expect(marketingScope(scopeInput({ connections: [...c, { platform:
+      "instagram", state: "revoked" }] }))).toMatchObject({ ok: false,
+      code: "invalid-input" });
+  });
   it("a platform ticked but not linked counts for nothing", () => {
     const s = run({ connections: [{ platform: "instagram",
       state: "lapsed" }, { platform: "meta-ads", state: "restricted" }] });

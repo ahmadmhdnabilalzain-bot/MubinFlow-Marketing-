@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { MARKETING_LIFECYCLE, MarketingServiceId } from "@payroll/contract";
-import { marketingRefuse } from "./common";
+import { marketingParse, marketingRefuse } from "./common";
 import type { MarketingNeed, MarketingRefusal } from "./common";
 
 /** Every reason the conditions are refused. */
@@ -38,8 +38,8 @@ export type MarketingConditionsAnswer =
  * names, and a row whose rule is not known never holds. */
 export function marketingConditions(input: MarketingConditionsInput):
   MarketingConditionsAnswer {
-  const r = Input.safeParse(input);
-  if (!r.success) {
+  const r = marketingParse(Input, input);
+  if (!r.ok) {
     return marketingRefuse("invalid-input",
       "The conditions input is not valid.");
   }

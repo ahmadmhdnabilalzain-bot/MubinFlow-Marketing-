@@ -96,6 +96,15 @@ function signed(c: Ctx, doc: Doc): Doc {
   return d;
 }
 
+/** The move that sends a document out: a show, or a person's release. */
+function outward(e: ReturnType<typeof catalogue> & object,
+  r: NonNullable<ReturnType<typeof lifecycle>>, date: string,
+  level: 0 | 1 | 2): Parameters<typeof applyOrStop>[1] {
+  return r.releasedBy === "show"
+    ? { kind: "show", by: e.producer, date, level }
+    : releaseMove(e, r, date, level);
+}
+
 function finish(c: Ctx, start: Doc): Doc {
   const id = start.envelope.artifact;
   const e = catalogue(id);
@@ -103,7 +112,7 @@ function finish(c: Ctx, start: Doc): Doc {
   if (!e || !r) throw new WalkRefusal(id, "finish", "unknown-artifact");
   if (e.signOff === null) assertSubmit(start, "draft");
   let d = signed(c, start);
-  if (r.release) d = move(c, d, releaseMove(e, r, at(c), c.s.level));
+  if (r.release) d = move(c, d, outward(e, r, at(c), c.s.level));
   return d;
 }
 

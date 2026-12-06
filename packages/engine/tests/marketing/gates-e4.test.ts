@@ -139,6 +139,41 @@ describe("cadence in the gates", () => {
   });
 });
 
+describe("weekly needs", () => {
+  const rule = (consumer: Id, need: Id) => {
+    const n = row(consumer).needs.find((x) => x.artifact === need)!;
+    const others = row(consumer).needs.filter((x) => x.artifact !== need)
+      .map((x) => have(x, { key: "2026-W51" }));
+    return { n, others };
+  };
+  const go = (consumer: Id, others: MarketingHave[], mine: MarketingHave[],
+    week = "2026-W51") => marketingCanStart(consumer,
+    [...others, ...mine], { scope: FULL, period: PERIOD, conditions: [],
+      week });
+  it("a weekly document's need is met by a version of its own week", () => {
+    const { n, others } = rule("performance-report" as Id, "paid-report" as Id);
+    const same = have(n, { key: "2026-W51" });
+    const other = have(n, { key: "2026-W50" });
+    expect(go("performance-report" as Id, others, [same]).ok).toBe(true);
+    expect(go("performance-report" as Id, others, [other]).ok).toBe(false);
+  });
+  it("any version of the week counts, not only the newest", () => {
+    const { n, others } = rule("performance-report" as Id, "paid-report" as Id);
+    const good = have(n, { key: "2026-W51", version: 1 });
+    const newest = have(n, { key: "2026-W51", version: 2, status: "draft" });
+    expect(go("performance-report" as Id, others, [good, newest]).ok)
+      .toBe(true);
+  });
+  it("a monthly document takes any week of the period", () => {
+    const { n, others } = rule("learning-log" as Id, "paid-report" as Id);
+    const early = have(n, { key: "2026-W49", version: 1 });
+    const late = have(n, { key: "2026-W51", version: 2, status: "draft" });
+    expect(go("learning-log" as Id, others, [early, late]).ok).toBe(true);
+    expect(go("learning-log" as Id, others, [have(n, { period: "2026-11",
+      key: "2026-W49" })]).ok).toBe(false);
+  });
+});
+
 describe("the door", () => {
   it("refuses what is not valid, and never throws", () => {
     const o = { scope: FULL, period: PERIOD, conditions: [] };

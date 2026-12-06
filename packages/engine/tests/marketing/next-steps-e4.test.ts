@@ -11,7 +11,7 @@ import {
 } from "../../src/marketing/common";
 import { marketingNextSteps } from "../../src/marketing/lifecycle";
 import { recordOf } from "./outward-kit";
-import { CLIENT, docOf, entries, FULL, PERIOD, stepsOf, TODAY }
+import { CLIENT, docOf, entries, facts, FULL, PERIOD, stepsOf, TODAY }
   from "./e4-kit";
 
 const rows = (pred: (id: MarketingArtifactId) => boolean) => entries
@@ -87,9 +87,15 @@ describe("a standing release waives the client's approval", () => {
       today: "2026-12-21" }).find((x) => x.artifact === id)!;
     expect(next.kind).toBe("client-approve");
   });
-  it("a level above the record's, or level 0, does not", () => {
+  it("a level above the record's does not", () => {
     expect(stepFor([rec({ level: 2 })], 1).kind).toBe("client-approve");
-    expect(stepFor([rec()], 0).kind).toBe("client-approve");
+  });
+  it("level 0 proposes no release, and says what it waits for", () => {
+    const r = marketingNextSteps([signed(id)], facts({ level: 0,
+      hold: "paused", standing: [rec()] }));
+    expect(r.ok && r.steps).toEqual([]);
+    expect(r.ok && r.blocked).toMatchObject([{ artifact: id,
+      why: expect.stringContaining("paused") }]);
   });
   it("no records: the client approves, as for any `always` document", () => {
     expect(stepFor([])).toMatchObject({ kind: "client-approve" });
@@ -132,8 +138,8 @@ describe("level 0", () => {
     expect(stepsOf(have, { level: 0 }).some((s) => s.kind === "start"))
       .toBe(false);
   });
-  it("a document shown for approval can still be approved", () => {
-    const s = stepsOf(have, { level: 0 }).filter((x) =>
+  it("a plan document shown for approval can still be approved", () => {
+    const s = stepsOf(have, { level: 0, hold: "no-plan" }).filter((x) =>
       x.artifact === "budget-allocation");
     expect(s).toMatchObject([{ kind: "client-approve" }]);
   });
