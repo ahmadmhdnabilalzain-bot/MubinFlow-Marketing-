@@ -369,7 +369,8 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - published: 2025-08-08
 - retrieved: 2026-12-06
 - tier: S
-- supports: UAE rule to advertise taxable supplies VAT-inclusive, with exceptions
+- supports: UAE rule to advertise taxable supplies VAT-inclusive, with
+  exceptions
 
 ## S42
 - title: UAE consumer protection regime revamped
@@ -498,7 +499,8 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - supports: catalogue of dark pattern types incl. fake timers and drip pricing
 
 ## S56
-- title: Manipulative online practices found on 148 out of 399 online shops screened
+- title: Manipulative online practices found on 148 out of 399 online shops
+  screened
 - publisher: European Commission
 - url: https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_23_418/IP_23_418_EN.pdf
 - published: 2023-01-30

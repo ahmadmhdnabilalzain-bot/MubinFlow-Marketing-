@@ -19,8 +19,7 @@ test and monitor.
 Inputs: baseline conversion rate of the primary metric on the exact
 traffic to be tested, the smallest relative change worth detecting
 (minimum detectable effect, MDE), significance 5% two-sided, power 80%
-[judgment: the usual defaults; GrowthBook documents 80% power and
-5% alpha as its defaults [S22]].
+[judgment: the usual defaults].
 
 Per-variant sample size for a two-sided test:
 
