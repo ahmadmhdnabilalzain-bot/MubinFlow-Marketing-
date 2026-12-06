@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
+  MarketingCount,
   MarketingMeasure,
   MarketingPeriod,
   marketingKnown,
@@ -9,10 +10,7 @@ import {
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import {
-  MarketingCount,
-  marketingOrNotApplicable,
-} from "./marketing-fields-b7a";
+import { marketingOrNotApplicableB7a } from "./marketing-fields-b7a";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Source = z.strictObject({ source: text(1, 80), added: MarketingCount });
@@ -75,7 +73,7 @@ export const MarketingLifecycleReportBody = z.strictObject({
   }),
   flows: marketingSection({
     rows: marketingTable(Flow, { min: 1 }),
-    holdout: marketingOrNotApplicable(marketingProse(500)),
+    holdout: marketingOrNotApplicableB7a(marketingProse(500)),
   }),
   campaigns: marketingSection({
     rows: marketingTable(Send, { min: 1 }),
@@ -91,7 +89,7 @@ export const MarketingLifecycleReportBody = z.strictObject({
     messagingTier: MarketingCount,
     spend: Money,
     rateCardRead: IsoDate,
-    sms: marketingOrNotApplicable(marketingProse(300)),
+    sms: marketingOrNotApplicableB7a(marketingProse(300)),
   }),
   crmAndPipeline: marketingSection({
     leadStage: marketingOptionalSection({

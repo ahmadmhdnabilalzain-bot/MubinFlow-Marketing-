@@ -8,16 +8,13 @@ import {
   MarketingOwner,
   MarketingPeriod,
   MarketingQuantity,
+  MarketingWeekday,
   marketingKnown,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import {
-  MarketingRange,
-  MarketingWeekday,
-  marketingTextList,
-} from "./marketing-fields-b2";
+import { MarketingRange, marketingTextList } from "./marketing-fields-b2";
 import { marketingArtifact } from "./marketing-envelope";
 
 const EventName = z.string().regex(/^[a-z][a-z0-9_]*$/);

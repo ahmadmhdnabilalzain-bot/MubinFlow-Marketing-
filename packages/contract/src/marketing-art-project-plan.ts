@@ -5,11 +5,11 @@ import {
   MarketingMeasure,
   MarketingOwner,
   MarketingPercent,
+  MarketingWeekday,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import { MarketingWeekday } from "./marketing-fields-b3";
 import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
 import {

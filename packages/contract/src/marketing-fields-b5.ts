@@ -7,11 +7,6 @@ import { MarketingMeasure } from "./marketing-fields";
 export const MarketingGstTime = z.string().regex(new RegExp(
   "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01]) ([01]\\d|2[0-3]):[0-5]\\d$"));
 
-/** A whole, non-negative count: `{ value, unit: "count" }`. */
-export const MarketingCount = MarketingMeasure.refine(
-  (m) => m.unit === "count" && Number.isInteger(m.value) && m.value >= 0,
-  { message: "a count is a whole number from 0", path: ["value"] });
-
 /** Who answers a message: the handler words of the response matrix. */
 export const MarketingReplyHandler = z.enum([
   "machine",

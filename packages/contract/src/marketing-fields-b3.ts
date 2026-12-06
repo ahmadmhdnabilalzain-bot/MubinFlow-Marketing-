@@ -19,11 +19,5 @@ export type MarketingTaskState = z.infer<typeof MarketingTaskState>;
 export const MarketingStamp = z.string()
   .regex(/^\d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d$/);
 
-/** A day of the working week, lower case. */
-export const MarketingWeekday = z.enum([
-  "monday", "tuesday", "wednesday", "thursday", "friday",
-  "saturday", "sunday",
-]);
-
 /** A traffic-light colour of the status rules. */
 export const MarketingColour = z.enum(["green", "amber", "red"]);

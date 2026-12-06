@@ -2,15 +2,12 @@ import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import { MarketingAgentId } from "./marketing-org";
 import {
+  MarketingCount,
   MarketingLooseMeasure,
   MarketingOwner,
   marketingTable,
 } from "./marketing-fields";
-import {
-  MarketingCount,
-  MarketingGstTime,
-  MarketingLogId,
-} from "./marketing-fields-b5";
+import { MarketingGstTime, MarketingLogId } from "./marketing-fields-b5";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Post = z.strictObject({

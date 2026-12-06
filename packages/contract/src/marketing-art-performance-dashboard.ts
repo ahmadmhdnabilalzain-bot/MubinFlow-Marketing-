@@ -1,12 +1,12 @@
 import { z } from "zod";
 import { text } from "./primitives";
 import {
+  MarketingCount,
   MarketingOwner,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import { MarketingCount } from "./marketing-fields-b7a";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Reader = z.strictObject({ who: MarketingOwner, role: text(1, 120) });

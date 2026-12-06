@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { IsoDate, Lang, Money, text } from "./primitives";
 import {
+  MarketingLooseMeasure,
   MarketingMeasure,
   MarketingPerson,
   MarketingQuantity,
@@ -10,11 +11,7 @@ import {
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import {
-  MarketingLooseMeasure,
-  MarketingRange,
-  marketingTextList,
-} from "./marketing-fields-b2";
+import { MarketingRange, marketingTextList } from "./marketing-fields-b2";
 import { marketingArtifact } from "./marketing-envelope";
 
 /** How firm a number is: the dossier's four grades. */

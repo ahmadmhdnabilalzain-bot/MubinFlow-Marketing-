@@ -3,12 +3,13 @@ import { IsoDate, Money, text } from "./primitives";
 import {
   MarketingMeasure,
   MarketingOwner,
+  MarketingWeekday,
   marketingKnown,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import { MarketingWeekday, marketingTextList } from "./marketing-fields-b2";
+import { marketingTextList } from "./marketing-fields-b2";
 import { marketingArtifact } from "./marketing-envelope";
 
 const MilestoneId = z.string().regex(/^M[1-9]\d*$/);

@@ -35,6 +35,7 @@ import {
   MARKETING_SOP_SECTIONS,
   MarketingSop,
 } from "./marketing-art-sop";
+import {
   MARKETING_OPTIMISATION_PLAN_HEADER,
   MARKETING_OPTIMISATION_PLAN_SECTIONS,
   MarketingOptimisationPlan,
@@ -111,6 +112,7 @@ export const MARKETING_STAGE_RESULTS = {
     schema: MarketingAgencyScorecard,
     sections: MARKETING_AGENCY_SCORECARD_SECTIONS,
     header: MARKETING_AGENCY_SCORECARD_HEADER,
+  },
   "optimisation-plan": {
     schema: MarketingOptimisationPlan,
     sections: MARKETING_OPTIMISATION_PLAN_SECTIONS,

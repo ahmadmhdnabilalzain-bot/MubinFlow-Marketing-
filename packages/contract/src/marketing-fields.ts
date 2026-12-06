@@ -47,6 +47,20 @@ export const MarketingLooseMeasure = z.strictObject({
 });
 export type MarketingLooseMeasure = z.infer<typeof MarketingLooseMeasure>;
 
+/** A whole, non-negative count: `{ value, unit: "count" }`. */
+export const MarketingCount = z.strictObject({
+  value: z.number().int().min(0),
+  unit: z.literal("count"),
+});
+export type MarketingCount = z.infer<typeof MarketingCount>;
+
+/** A day of the week, lower case. */
+export const MarketingWeekday = z.enum([
+  "monday", "tuesday", "wednesday", "thursday", "friday", "saturday",
+  "sunday",
+]);
+export type MarketingWeekday = z.infer<typeof MarketingWeekday>;
+
 /** Dirhams as the `Money` string, or any other measured value. */
 export const MarketingQuantity = z.union([Money, MarketingMeasure]);
 export type MarketingQuantity = z.infer<typeof MarketingQuantity>;

@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { z } from "zod";
 import { MARKETING_ACTION_CLASSES } from "../src/marketing-policy";
-import { MARKETING_SCHEMA_PENDING } from "../src/marketing-registry";
+import {
+  MARKETING_SCHEMA_PENDING,
+  marketingSchemaFor,
+} from "../src/marketing-registry";
+import { MarketingArtifactId } from "../src/marketing-org";
 import {
   MARKETING_TOOLS,
   MarketingArtifactReadInput,
@@ -100,6 +104,12 @@ describe("artifact_submit", () => {
       `document.${key}`);
   });
   it("says so when no schema exists yet, at the artifact", () => {
+    if (MARKETING_SCHEMA_PENDING.length === 0) {
+      for (const id of MarketingArtifactId.options) {
+        expect(marketingSchemaFor(id), id).toBeDefined();
+      }
+      return;
+    }
     const pending = MARKETING_SCHEMA_PENDING[0] as string;
     const d = withPath(clean(draft), "envelope.artifact", pending);
     const got = issues(MarketingArtifactSubmitInput, submit(d, "draft"));

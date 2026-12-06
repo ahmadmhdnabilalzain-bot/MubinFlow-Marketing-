@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
+  MarketingCount,
+  MarketingLooseMeasure,
   MarketingMeasure,
   MarketingOwner,
   marketingKnown,
@@ -9,11 +11,9 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import {
-  MarketingCount,
   MarketingLayer,
   MarketingLight,
-  MarketingLooseMeasure,
-  marketingOrNotApplicable,
+  marketingOrNotApplicableB7a,
 } from "./marketing-fields-b7a";
 import { marketingArtifact } from "./marketing-envelope";
 
@@ -28,7 +28,7 @@ const Status = z.strictObject({
   light: MarketingLight,
   spend: Money,
   costPerQualifiedResult: marketingKnown(Money),
-  deflatedReturn: marketingOrNotApplicable(MarketingMeasure),
+  deflatedReturn: marketingOrNotApplicableB7a(MarketingMeasure),
   marginalReturn: MarketingMeasure.optional(),
   learningState: marketingKnown(text(1, 120)),
   lastEditDate: marketingKnown(IsoDate),
@@ -88,7 +88,7 @@ const Body = z.strictObject({
       tolerance: MarketingMeasure,
       cause: marketingProse(500),
     }),
-    deflatedReturnByChannel: marketingOrNotApplicable(
+    deflatedReturnByChannel: marketingOrNotApplicableB7a(
       marketingTable(z.strictObject({
         channel: text(1, 80), value: MarketingMeasure,
       }), { min: 1 })),

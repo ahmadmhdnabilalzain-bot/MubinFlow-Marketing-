@@ -1,16 +1,14 @@
 import { z } from "zod";
 import { IsoDate, Lang, text } from "./primitives";
 import {
+  MarketingLooseMeasure,
   MarketingPercent,
   marketingKnown,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import {
-  MarketingLooseMeasure,
-  marketingTextList,
-} from "./marketing-fields-b2";
+import { marketingTextList } from "./marketing-fields-b2";
 import { marketingArtifact } from "./marketing-envelope";
 
 /** The four stages a content mix is split by. */
