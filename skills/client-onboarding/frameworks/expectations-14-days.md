@@ -45,9 +45,9 @@ Say each as "first read" and "decision point", never "results".
 Goal: one visible win by day 14 that the client can see without a
 report. The win must come from the baseline, not from guessing.
 
-Day 0 to 2: contract and deposit confirmed; welcome sent; access
-requests sent with a dated chase list.
-Day 3 to 5: kickoff held; goals, baseline method, approver and
+Day 0 to 2: terms accepted; welcome sent; access items on the set-up
+screen with dated reminders.
+Day 3 to 5: set-up screen done; goals, baseline method, approver and
 approval route agreed. Baseline snapshot taken (see playbook).
 Day 5 to 7: access verified; tracking fixed or a repair plan dated;
 retention set to 14 months where analytics exists [S6].
@@ -61,7 +61,7 @@ call-tracking number, a clean dashboard with the baseline).
 Choose the quick win by this rule: highest evidence of waste or gap,
 lowest approval needed, no dependence on strategy [judgment].
 
-## Decision points to schedule at kickoff
+## Decision points to date in the set-up
 
 - Day 14: is tracking trusted? If no, hold spend increases.
 - Day 30: first performance read; keep, change or stop each test.
@@ -76,7 +76,8 @@ lowest approval needed, no dependence on strategy [judgment].
   dates; do not argue.
 - Optimising during learning and restarting it (see the ppc pack).
   Freeze edits for a week unless something is broken.
-- Kickoff slips and access arrives late; the 14 days start from the
-  date access is verified, not the contract date. Say so in writing.
+- Set-up slips and access arrives late; the 14 days start from the
+  date access is verified, not the date the terms were accepted. Say
+  so in writing.
 - Reporting a vanity win (followers) as first value. Choose a win tied
   to the goal tree.

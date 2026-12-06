@@ -138,6 +138,15 @@
 | Window | fact | Not known: Open items | needs document | Mariam, dispatcher |
 | Price agreed first | fact | quote form | supported | Khalid, owner |
 
+### Claim checks
+- Cold again: shoot of a real job, seen on camera; 2026-12-06;
+  confirmed; use.
+- Call first: none held; dispatcher not yet asked; 2026-12-06; uncertain; ask
+  for approval.
+- Window: none held; dispatcher not yet asked; 2026-12-06; uncertain; ask for
+  approval.
+- Price agreed first: quote form, step 3; 2026-12-06; confirmed; use.
+
 ## Policy and compliance
 - Platform rules: the shoot shows a real completed job; no timing
   promise beyond the arrival window, so no outcome claim is made.

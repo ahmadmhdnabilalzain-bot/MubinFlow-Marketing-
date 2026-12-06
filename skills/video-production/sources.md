@@ -341,3 +341,75 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: ultra wide 13 mm; main 24 mm; 2x telephoto 48 mm
+
+## S39
+- title: About Apple ProRes on iPhone
+- publisher: Apple Support
+- url: https://support.apple.com/en-us/109041
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ProRes recording in HDR, SDR or Log on supported iPhones
+
+## S40
+- title: Record ProRes video with your iPhone camera
+- publisher: Apple Support, iPhone User Guide
+- url: https://support.apple.com/guide/iphone/record-prores-video-iphde02c478d/ios
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ProRes larger files; not in Cinematic or Slo-Mo; HEVC default
+
+## S41
+- title: About Apple ProRes
+- publisher: Apple Support
+- url: https://support.apple.com/en-us/102207
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ProRes 422 family: 4:2:2 sources at 10-bit
+
+## S42
+- title: Lavalier mounting: best practices
+- publisher: RODE
+- url: https://rode.com/en-us/about/news-info/lavalier-mounting-best-practices
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: lavalier on sternum, upside down for plosives
+
+## S43
+- title: How to make your podcast sound professional
+- publisher: RODE
+- url: https://rode.com/en-us/about/news-info/how-to-make-your-podcast-sound-professional
+- published: 2024-02
+- retrieved: 2026-12-06
+- tier: S
+- supports: 4 to 6 inches dynamic, 6 to 8 inches condenser; off-axis; pop filter
+
+## S44
+- title: How to control exposure
+- publisher: Canon Europe
+- url: https://www.canon-europe.com/get-inspired/tips-and-techniques/how-to-control-exposure
+- published: 2019-04
+- retrieved: 2026-12-06
+- tier: S
+- supports: exposure triangle; aperture and depth of field; ISO and noise
+
+## S45
+- title: Understanding Exposure, Part 1: The Exposure Triangle
+- publisher: B&H Explora
+- url: https://www.bhphotovideo.com/explora/photography/tips-and-solutions/the-exposure-triangle
+- published: 2018-05-24
+- retrieved: 2026-12-06
+- tier: S
+- supports: aperture, shutter speed, ISO and their side effects
+
+## S46
+- title: What Is Crop Factor And How Do You Calculate It?
+- publisher: Adorama (42West)
+- url: https://www.adorama.com/alc/what-is-crop-factor/
+- published: 2022-10-03
+- retrieved: 2026-12-06
+- tier: S
+- supports: full frame 1x; 1.5 to 1.6x crop sensors; Micro Four Thirds 2x

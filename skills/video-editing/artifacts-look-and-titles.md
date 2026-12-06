@@ -102,30 +102,32 @@ control points (motion-numbers.md); `safe zone` result.
 
 ```
 Title sheet  Rimal Roastery  canvas 1080 x 1920, 24 fps
+arabic size ratio and line heights: from the brand's guidelines (here
+  Arabic about 6 per cent larger; line height Latin 1.4, Arabic 1.7)
 safe zone: the destination's margins from platform-specs (here the
   vertical-ad margins of 14 per cent top, 35 bottom, 6 sides, which on
   this canvas leave x 65-1015, y 269-1248); numerals Western
 T01 name card  in 00:00:04:00  out 00:00:08:00 (4.0 s)
-  box x72 y940 w936 h288, padding 24 px
-  l1 "ليلى الراشد"  ar rtl  align right  Noto Sans Arabic Bold 55 px
-     line height 1.4
-  l2 "المؤسِّسة"  ar rtl  align right  Noto Sans Arabic Regular 41 px
-     line height 1.4
+  box x72 y920 w936 h320, padding 24 px
+  l1 "ليلى الراشد"  ar rtl  align right  Noto Sans Arabic Bold 51 px
+     line height 1.7
+  l2 "المؤسِّسة"  ar rtl  align right  Noto Sans Arabic Regular 38 px
+     line height 1.7
   l3 "Layla Al Rashid"  en ltr  align left  Noto Sans Bold 48 px
-     line height 1.25
+     line height 1.4
   l4 "Founder"  en ltr  align left  Noto Sans Regular 36 px
-     line height 1.25
+     line height 1.4
   colour #FFFFFF on #1B1B1B at 70 per cent opacity
   motion in: x +60 to 0 px, 8 frames, cubic-bezier(0, 0, 0.2, 1),
     opacity 0 to 1, 6 frames, linear
   motion out: opacity 1 to 0, 6 frames, cubic-bezier(0.4, 0, 1, 1)
-  safe zone: box inside (x 72-1008, y 940-1228)
+  safe zone: box inside (x 72-1008, y 920-1240)
 ```
 
 (Gloss: Layla Al Rashid, the founder.) Line heights times sizes plus
-padding give the box height: 77 + 57 + 60 + 45 + 48 = 287, set to 288.
-Arabic is 14 to 15 per cent larger than its Latin partner (55 against
-48, 41 against 36).
+padding give the box height: 87 + 65 + 67 + 50 + 48 = 317, set to 320.
+The Arabic sizes follow the guidelines' ratio (this pack does not set
+one; see arabic-titles.md). Bilingual files take the language token `bi`.
 
 ## Failure modes
 

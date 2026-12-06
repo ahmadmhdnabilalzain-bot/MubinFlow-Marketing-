@@ -43,12 +43,21 @@ data, platform audience reports, sales or front-desk conversations.
    fit with what the client does best. Pick one primary and at most
    one secondary segment. Done when the choice and the rejected
    segments are written with reasons.
-7. **Write personas as decision briefs.** One page per target segment:
+7. **Map what the segment knows.** Using
+   [audience knowledge](../frameworks/audience-knowledge.md), mark each
+   fact needed to act as knows, partly, does not know or unknown, with
+   its evidence label (measured, observed, inferred, assumed). Done
+   when the persona's "explain" and "skip" lists exist and every
+   assumed row has a test or a reason to wait.
+8. **Write personas as decision briefs.** One page per target segment:
    situation, job, trigger, alternatives, anxieties, deciding factors,
-   where they look, what proof they accept, language. No stock photo
+   where they look, what proof they accept, language, what they know
+   and what needs explaining. Which motive leads, emotional or
+   rational ([motivation](../frameworks/motivation-and-message.md)). No
+   stock photo
    names or invented hobbies. Done when a copywriter could write for
    this person using only the page.
-8. **Size the target** with [market sizing](../frameworks/market-sizing.md)
+9. **Size the target** with [market sizing](../frameworks/market-sizing.md)
    and mark reachable audience by channel. Done when the reachable
    number per channel is stated with its source.
 

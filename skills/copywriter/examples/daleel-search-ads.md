@@ -113,6 +113,24 @@
 | 60 technicians | number | HR headcount | supported | Khalid, owner |
 | Shoe covers | fact | Not known: Open items | needs document | Khalid, owner |
 
+### Claim checks
+- Same-day slots question: a question, not a promise; no slot asserted;
+  2026-12-06; confirmed; use.
+- Call first: none held; dispatcher not yet asked; 2026-12-06; uncertain; ask
+  for approval.
+- Window: none held; dispatcher not yet asked; 2026-12-06; uncertain; ask for
+  approval.
+- Typical job AED 290: invoice export, mean of the last quarter; 2026-12-06;
+  confirmed; use.
+- 4.6 stars, 540 reviews: profile page read today, Abu Dhabi; 2026-12-06;
+  confirmed; use; qualifier: as of 2026-12-06.
+- Price agreed first: quote form, step 3, shown to the customer; 2026-12-06;
+  confirmed; use.
+- 60 technicians: HR headcount sheet, current month; 2026-12-06; confirmed;
+  use.
+- Shoe covers: none held; owner has not confirmed practice; 2026-12-06;
+  uncertain; ask for approval.
+
 ## Policy and compliance
 - Platform rules: no personal-attribute wording; the problem line
   speaks about the AC, not the reader [S12]. No gimmicky repetition or

@@ -499,3 +499,63 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: responsive display image and logo sizes
+## S64
+- title: App Store product page: screenshots
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/product-page/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: screenshots from the app's own UI, up to 10, first one to
+  three shown in search results, Dark Mode screenshot suggestion
+## S65
+- title: Apple Design Resources: product bezels
+- publisher: Apple Developer
+- url: https://developer.apple.com/design/resources/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Apple publishes product bezels with its design resources
+## S66
+- title: Add preview assets to showcase your app
+- publisher: Google Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/9866151
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Play listing feature graphic, screenshots, videos; Google
+  licence to use listing assets for promotion
+## S67
+- title: TIFF, Revision 6.0: format description
+- publisher: Library of Congress, Digital Formats
+- url: https://www.loc.gov/preservation/digital/formats/fdd/fdd000022.shtml
+- published: 2024-05-06
+- retrieved: 2026-12-06
+- tier: S
+- supports: TIFF as a wrapper for raster encodings; 4 GB size limit
+## S68
+- title: Thumbnail and title tips
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/12340300
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: viewers see thumbnail and title first; titles must be
+  accurate; thumbnail audience guidance
+## S69
+- title: Responsive images
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: art direction against resolution switching with picture,
+  srcset and sizes
+## S70
+- title: font-family
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-family
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: include a generic family in every font stack

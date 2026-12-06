@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   MarketingCustomerMaterial,
   MarketingMediaJob,
+  marketingJobCharged,
 } from "../src/marketing-product-media";
 import { MarketingOutputProfile }
   from "../src/marketing-product-media-profile";
@@ -36,8 +37,17 @@ describe("output profile", () => {
 describe("media job (rules 2 and 3)", () => {
   checkRecord("media-job", MarketingMediaJob, [
     ["an attempt of zero", "attempt", 0],
-    ["a third attempt with no operator release", "attempt", 3],
-    ["a fifth attempt with no operator release", "attempt", 5],
+    ["a third attempt with no release or decision", "attempt", 3, "via"],
+    ["a fifth attempt with no release or decision", "attempt", 5, "via"],
+    ["a step not declared with no release or decision", "beyondRules",
+      ["undeclared-step"], "via"],
+    ["a cost past the ceiling with no release or decision", "beyondRules",
+      ["past-ceiling"], "via"],
+    ["a via with neither a release nor a decision", "via", {}, "via"],
+    ["a via decision that is not an id", "via", { decision: "yes" },
+      "via.decision"],
+    ["a reason beyond the rules that is unknown", "beyondRules",
+      ["boredom"], "beyondRules.0"],
     ["a width above the right size", "asked.width", 1081,
       "asked.width"],
     ["a height above the right size", "asked.height", 2000,
@@ -48,7 +58,8 @@ describe("media job (rules 2 and 3)", () => {
       "asked.lengthSeconds"],
     ["sound where the right size has none", "asked.sound",
       { channels: 2, sampleRateHz: 48000 }, "asked.sound"],
-    ["a bare id as the operator release", "operatorRelease", REL],
+    ["a bare id as the operator release", "via",
+      { release: REL }, "via.release"],
     ["a step that is not a paid call", "step", "browse"],
     ["no frame rate where the right size states one", "asked.frameRate",
       undefined, "asked.frameRate"],
@@ -62,7 +73,8 @@ describe("media job (rules 2 and 3)", () => {
     ["a cost that is a float", "estimate", 0.5],
     ["a job that succeeded with no result", "state", "succeeded",
       "result"],
-    ["a refused job state", "state", "refused"],
+    ["a state that is unknown", "state", "paid"],
+    ["a charged job with no cost", "state", "failed-charged", "actualCost"],
     ["an accepted job with no asset", "state", "accepted", "result"],
     ["a queued job that names an asset", "asset", REL, "asset"],
     ["a web address as the request sheet", "requestSheet",
@@ -99,19 +111,34 @@ describe("media job (rules 2 and 3)", () => {
     j.asked.format = "mov";
     expect(issuePath(MarketingMediaJob, j)).toBe(null);
   });
+  const third = (via: unknown) => withPath(withPath(
+    product("media-job"), "attempt", 3), "via", via);
   it("accepts a third attempt with an operator release", () => {
-    const j = withPath(withPath(product("media-job"), "attempt", 3),
-      "operatorRelease", OPREL);
-    expect(issuePath(MarketingMediaJob, j)).toBe(null);
+    expect(issuePath(MarketingMediaJob, third({ release: OPREL })))
+      .toBe(null);
+  });
+  it("accepts a third attempt with an attempt decision by id", () => {
+    expect(issuePath(MarketingMediaJob, third({ decision: REL })))
+      .toBe(null);
+  });
+  it("accepts a release and a decision together", () => {
+    expect(issuePath(MarketingMediaJob,
+      third({ release: OPREL, decision: REL }))).toBe(null);
+  });
+  it("accepts an undeclared step or a cost past the ceiling with via", () => {
+    for (const why of ["undeclared-step", "past-ceiling"]) {
+      const j = { ...product("media-job"), beyondRules: [why],
+        via: { decision: REL } };
+      expect(issuePath(MarketingMediaJob, j)).toBe(null);
+    }
   });
   it.each([
     ["a release signed by the client owner",
-      "operatorRelease.signedBy.role", "client-owner"],
-    ["a release for another piece", "operatorRelease.piece", REL],
-    ["a release for another step", "operatorRelease.step", "edit-1"],
+      "via.release.signedBy.role", "client-owner"],
+    ["a release for another piece", "via.release.piece", REL],
+    ["a release for another step", "via.release.step", "edit-1"],
   ])("rejects %s", (_n, path, value) => {
-    const j = withPath(withPath(product("media-job"), "attempt", 3),
-      "operatorRelease", OPREL);
+    const j = third({ release: OPREL });
     expect(issuePath(MarketingMediaJob, withPath(j, path, value)))
       .toBe(path);
   });
@@ -124,6 +151,32 @@ describe("media job (rules 2 and 3)", () => {
     expect(issuePath(MarketingMediaJob, { ...j, actualCost: 800000 }))
       .toBe(null);
   });
+  it("tells a charged outcome from one that was not charged", () => {
+    for (const s of ["succeeded", "accepted", "rejected", "failed-charged"]) {
+      expect(marketingJobCharged(s)).toBe(true);
+    }
+    for (const s of ["queued", "running", "failed", "refused", "cancelled"]) {
+      expect(marketingJobCharged(s)).toBe(false);
+    }
+  });
+  it.each(["failed", "refused", "cancelled"])(
+    "accepts a %s job that cost nothing", (state) => {
+      const j = { ...product("media-job"), state };
+      expect(issuePath(MarketingMediaJob, j)).toBe(null);
+      expect(issuePath(MarketingMediaJob, { ...j, actualCost: 0 }))
+        .toBe(null);
+    });
+  it.each(["failed", "refused", "cancelled"])(
+    "rejects a %s job that has a cost", (state) => {
+      const j = { ...product("media-job"), state, actualCost: 5 };
+      expect(issuePath(MarketingMediaJob, j)).toBe("actualCost");
+    });
+  it("accepts a failed-charged job with its cost, and not without", () => {
+    const j = { ...product("media-job"), state: "failed-charged" };
+    expect(issuePath(MarketingMediaJob, j)).toBe("actualCost");
+    expect(issuePath(MarketingMediaJob, { ...j, actualCost: 300000 }))
+      .toBe(null);
+  });
   it("accepts an accepted job with its asset, and a rejected one", () => {
     const base = { ...product("media-job"), result: "r/1.mp4",
       actualCost: 800000 };
@@ -133,6 +186,8 @@ describe("media job (rules 2 and 3)", () => {
     expect(issuePath(MarketingMediaJob, rej)).toBe(null);
     expect(issuePath(MarketingMediaJob, { ...rej, asset: REL }))
       .toBe("asset");
+    const noCost = { ...rej, actualCost: undefined };
+    expect(issuePath(MarketingMediaJob, noCost)).toBe("actualCost");
   });
   it("accepts a profile equal to the right size", () => {
     const j = product("media-job");

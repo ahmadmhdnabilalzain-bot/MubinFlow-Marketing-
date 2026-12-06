@@ -2,7 +2,11 @@
 
 Read before any edit goes to sign-off. Output: a check report
 (artifacts-sound-and-delivery.md). Every item is `pass`, `fail`,
-`not checked: <missing input>` or `viewer-or-person`, with evidence.
+`not checked: <missing input>`, `viewer-or-person` or `not applicable:
+<reason>`, with evidence. An item is `not applicable` only when its reason
+is stated and checked from an input (for example "no audio stream",
+input 6 channel layout); an applicable item with no input is `not
+checked`. See "Which items apply" below.
 An item with no input is never `pass`. Inputs 1 to 14 are in
 [inputs.md](inputs.md). Done when no item is blank. Thresholds are
 starting points [judgment] unless a source is cited.
@@ -10,14 +14,16 @@ starting points [judgment] unless a source is cited.
 ## Order by cost
 
 1. **Automated, from numbers** (cheapest, run first): 7, 9, 12, 11, 14,
-   13, 10, 15, 16, 17, 18, 27, 28, 19 (string compare), 2, 3, 8, 24, 23, 30.
+   13, 10, 15, 16, 17, 18, 27, 28, 19 (string compare), 2, 3, 8, 24, 23,
+   30, 31, 33.
 2. **From sampled frames** (the agent looks at stills): 1, 4, 5, 6, 20,
-   21, 25.
+   21, 25, 32.
 3. **Needs the viewer or a person** (ears, moving picture,
    `viewer-or-person`): 29, the sync of 25, the final file in 24, and any
    such item above. Always a person (`person to confirm`): the Arabic
    lettering in 21, the sense of 22 and 26 (law, through the creative
-   director), and a paid broadcast spot's final listen.
+   director), and a paid broadcast spot's final listen. After all items,
+   the ten questions of the final review.
 Fix in that order too: re-run the failed items after every fix, plus
 every item the fix could touch.
 
@@ -36,9 +42,15 @@ never delivered.
    format uses them on purpose. Evidence: timecodes. [judgment]
 2. **Flash frames**: any shot under N frames (input 10, N 3 by default
    [judgment]). Evidence: the count and the timecodes.
-3. **Black or frozen frames**: runs of identical frames, or black, over
-   2 frames inside the programme (planned end black excluded).
-   Evidence: timecodes. [judgment]
+3. **Black or frozen frames**: an undeclared run of identical frames, or
+   black, over 2 frames inside the programme (planned end black excluded)
+   fails. A hold that the edit list declares (the `hold` field in
+   artifacts-picture.md) is allowed while no more than half a second of
+   it (12 frames at 24 fps, scaled to the frame rate) is fully static,
+   read as zero difference between consecutive frames (input 10); a
+   declared hold needs ambient motion beyond that (slow continuous
+   movement; the motion craft belongs to the `motion-design` pack).
+   Evidence: timecodes and the declared hold. [judgment]
 4. **Pace**: no stretch with no change longer than the format allows
    (rhythm-by-format.md). Evidence: input 3 and 11 against the table.
 5. **Continuity**: wardrobe, props, light, set across a scene (frames
@@ -51,7 +63,8 @@ never delivered.
 
 8. **Pops and clicks**: clicks (sample discontinuities, input 5) at or
    near edits; list positions. Fix with a 2 to 6 ms crossfade.
-   [judgment]
+   [judgment] A discontinuity within a frame of an onset on the cue list is
+   a designed onset, not a fault (music-led-and-synthesised-sound.md).
 9. **Clipping**: no run of 4 or more full-scale samples (input 5).
    [judgment]
 10. **Sync**: input 9 within 1 frame of the project frame rate (40 ms
@@ -115,6 +128,99 @@ never delivered.
 28. **Name** follows the creative file pattern (media-management.md).
 29. **Plays** on a phone, a laptop and a TV: `viewer-or-person`.
 30. **Clean version** exported if the repurposing plan needs one.
+
+## Release safeguards
+
+31. **The product is shown as it is.** Colour: the product's sampled
+    colour (input 7) against its reference (the brand's hex values or the
+    reference frame) within 5 degrees of hue and 10 per cent saturation;
+    features, interface labels and figures: the text on screen and in
+    frames (inputs 2, 1) compared as strings with the product facts in
+    the brief. Evidence: reference frame ids, the hue and saturation
+    difference, the strings compared.
+32. **Nothing private or confidential is on screen.** Frames of screens,
+    documents, notices and faces (input 2) are listed with what each shows;
+    each identifiable face has a consent id on the delivery sheet (item
+    23); small text in a frame is read by `viewer-or-person`. Evidence:
+    frame ids and what is visible, with consent ids.
+33. **The claims in words and on screen match the claims log of the
+    copy.** Every claim in the transcript (input 1), the title sheet and
+    the captions is compared as strings with the claims log (the
+    copywriter's `copy-deliverable`); a claim not in the log fails.
+    Evidence: the matched claim ids and any unmatched strings.
+
+## Which items apply to which kind of piece
+
+Decide the kind of piece from the brief and file data, write it at the top
+of the check report, and set each item to `not applicable: <reason>` only
+where the reason holds and an input shows it.
+- **Filmed piece with speech**: every item applies.
+- **Silent piece** (no voice and no recorded sound; input 6 shows no audio
+  stream, or a silent track by design): items 8 to 14 are `not
+  applicable: no audio stream`; item 10 sync is replaced by cue frames
+  against the edit list (below); item 25 applies only if captions exist.
+  If the piece has music or effects only, items 8, 9, 11 and 14 apply, 12
+  applies to head and tail, and item 13 becomes the accent-to-bed gap
+  (music-led-and-synthesised-sound.md).
+- **Drawn or designed piece** (illustration, type, motion graphics, no
+  camera): items 5 (wardrobe and set continuity), 15 (shot match) and 16
+  (skin) are `not applicable: no camera footage` (or no people); item 1
+  (jump cuts) is `not applicable: hard cuts by design`, replaced by cue
+  frames. Item 3 follows the hold rule. Items 2, 4, 6, 7, 17 to 24 and 26
+  to 33 apply. Replacements that mean something here:
+  - **Palette values at a pixel**: sample the exported frame (input 7 or
+    a pixel read on a lossless frame) at the listed positions and compare
+    with the brand hex values; difference per channel within 3 codes on
+    flat areas (item 18).
+  - **Glyph and layout checks**: every text box inside its safe zone, no
+    two boxes overlapping, no glyph clipped at a box edge, Arabic rows
+    right-to-left, every string equal to the approved copy (items 6, 19,
+    21).
+  - **Cue frames against the edit list**: each cue timecode in the edit
+    list (a title in, a hit, a hold start) shows the intended frame in the
+    export: the frame at that timecode matches the master render's frame
+    (difference score near zero, input 10) and carries the expected text
+    or shape (input 2).
+- **Generated piece** (AI-made footage, stills or voice): every filmed item
+  applies, and these matter more: item 5 (the character, product and place
+  stay the same across shots), 16 (skin), 31 (the product shown as it is: a
+  generated product drifts), 23 (no real person's likeness or voice
+  without written consent) and 26 (disclosure). Artefacts (hands, garbled
+  text or logos, impossible objects) are `viewer-or-person`; generated text
+  on screen is compared as strings (item 19).
+
+## The final review
+
+The last step, after every item above has a result: ask the ten questions
+of a human-style review. The agent does not say it watched or heard the
+piece; each question rests on an input, the viewer's report (input 14),
+or a person. Record the answer and its basis in the check report.
+1. Would the intended viewer understand the message without the brief?
+   Inputs 1 and 2 (the mute test in variants-and-sound-off.md) and the
+   viewer's report; `viewer-or-person`.
+2. Is there a compelling reason to keep watching? The hook line of the
+   scoring sheet (inputs 1, 2, 3); `viewer-or-person`.
+3. Does every shot earn its place? Input 3 against the roles in the
+   selects log: every shot has a `use`; a shot with none is listed.
+4. Does the content deliver what the opening promises? The opening
+   words and frames (inputs 1, 2) against the later content; a person
+   confirms the promise was kept.
+5. Is the product or service represented honestly? Item 31, and item 33
+   for the claims.
+6. Does it feel like the intended brand? Grade notes, input 7 and the
+   brand file; the feel is `viewer-or-person`.
+7. Is any part awkward, generic, artificial, confusing or unnecessary?
+   The viewer's report (input 14); `viewer-or-person`.
+8. Would it still work on an ordinary mobile device? Items 7, 14 and 29,
+   inputs 6 and 12; `viewer-or-person` for the phone itself.
+9. Is the call to action obvious and achievable? Input 1 and the frames
+   for its text, hold and place; that the link, offer or number works is
+   checked by the account manager.
+10. Would the company be comfortable having this publicly associated with
+    its name? Held for a person: the creative director and the client's
+    sign-off. This is the last question and no input answers it.
+Any answer that is not a clear yes returns the cut with notes
+(feedback-notes.md).
 
 ## Evidence rules
 

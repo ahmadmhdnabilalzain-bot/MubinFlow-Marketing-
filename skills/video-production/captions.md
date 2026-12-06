@@ -50,6 +50,41 @@ Verified: 2026-12-06
 6. Place outside the platform's interface zones (platform-specs).
 7. Export burned-in and sidecar versions; test on a phone.
 
+## Speaker labels and sound descriptions
+
+WCAG captions carry more than dialogue: they identify who is speaking
+and include meaningful non-speech sound [S4]. [judgment] for the
+conventions below.
+
+- Label a speaker when the speaker is off screen, several people
+  talk, or a voice could be mistaken: `HESSA:` or `Hessa:` in the
+  first line of a turn, then no label until the speaker changes. The
+  label is the person's name or role as the client wants them shown;
+  an anonymous guest is `GUEST` or `CLIENT`, never a name. Speaker
+  identification starts from the timed transcript with speaker labels
+  from the transcription step; a person confirms names.
+- Do not label a speaker whose face is on screen and speaking alone;
+  it adds clutter.
+- Describe a sound only when it carries meaning the viewer would
+  miss: `[phone rings]`, `[door closes]`, `[applause]`, `[laughs]`,
+  `[music]` where the music sets a mood, `[silence]` when it is the
+  point. Use square brackets, lower case, present tense, 1 to 3
+  words. Skip decoration: no `[background noise]`.
+- Describe how a line is said only when meaning depends on it:
+  `[whispering]`, `[in Arabic]` where a language switch would
+  otherwise be lost.
+- Arabic: the same conventions; the descriptions are in the caption
+  language: `[يرنّ الهاتف]` ("[the phone rings]"), `[تصفيق]`
+  ("[applause]"). A person who reads Arabic checks them.
+- Keep labels and descriptions inside the line limits and the reading
+  speed above; they take time to read. A sound description may sit on
+  its own line at a pause.
+- Place a label before the speech it belongs to; a description at the
+  moment of the sound. Whether the timing fits the sound is
+  `viewer-or-person`.
+- Sidecar files (SRT, VTT) can carry labels in the text; burned-in
+  captions show them as designed. Check the same words in both.
+
 ## Arabic and English together
 
 - Match the caption language to the spoken language; add a second

@@ -40,4 +40,28 @@ describe("copy-deliverable", () => {
       { notApplicable: "single placement" });
     expect(MarketingCopyDeliverable.safeParse(ok).success).toBe(true);
   });
+  describe("the optional claim-check fields", () => {
+    const row = "body.claimsLog.0";
+    it("accepts each field present and each absent", () => {
+      for (const f of ["evidence", "dateChecked", "confidence",
+        "usageDecision", "qualifier"]) {
+        const r = MarketingCopyDeliverable.safeParse(
+          withPath(good, `${row}.${f}`, undefined));
+        expect(r.success, f).toBe(true);
+      }
+    });
+    it("holds the fields in the pack's example", () => {
+      const c = good.body.claimsLog[0];
+      expect(c.evidence).toBeTruthy();
+      expect(c.confidence).toBeTruthy();
+      expect(c.usageDecision).toBeTruthy();
+    });
+    it.each([
+      ["a confidence outside the list", `${row}.confidence`, "sure"],
+      ["a decision outside the list", `${row}.usageDecision`, "keep"],
+      ["a date in words", `${row}.dateChecked`, "Monday"],
+    ])("rejects %s, at its path", (_n, p, value) => {
+      expect(path(p, value)).toBe(p);
+    });
+  });
 });

@@ -560,3 +560,21 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: definition and use of transcreation
+## S82
+- title: Code of Principles: the commitments
+- publisher: International Fact-Checking Network (Poynter Institute)
+- url: https://ifcncodeofprinciples.poynter.org/know-more/the-commitments-of-the-code-of-principles
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: primary sources first, two sources for key elements,
+  sources' interests, evidence for and against
+## S83
+- title: Tips for video descriptions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/12948449
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: first description lines seen first, main words in title
+  and description, unique description, chapters

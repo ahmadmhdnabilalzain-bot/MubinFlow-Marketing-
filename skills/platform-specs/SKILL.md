@@ -89,6 +89,9 @@ Delivery ceilings
 - [Delivery ceilings](delivery-ceilings.md): read first when choosing
   the size, frame rate, bit rate and length of an output for one or
   more destinations, or when generating an image or clip.
+- [Encoding settings](encoding-settings.md): read when setting bit
+  rate, keyframe interval or frame rate for an export, including a
+  piece drawn in code.
 - [Organic ceilings](organic/ceilings-organic.md): read when you need
   what an organic placement delivers.
 - [Paid ceilings](ads/ceilings-ads.md): read when you need what a

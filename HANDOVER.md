@@ -178,36 +178,52 @@ Stage 3 is designed and planned; part 3A has begun.
   the generated role text, the link document); `video-editing`
   rounds 4 and 5; A3 (the `library` screen, the `arabicCheck`
   setting, the project plan out of the product: fifteen screens).
-- In a fix round after independent review: C1, the product's records
-  (`claude/s3-c1`).
-- Running, each on its own branch: A4, the Arabic language editor
-  (`claude/s3-a4`); A5, onboarding as the product does it
-  (`claude/s3-a5`); the quality bar Q1 (`claude/s3-q1`); the applied
-  sample V0 (`claude/s3-v0`); and the units that close gaps against
-  the owner's blueprint: a new shared pack `motion-design`
-  (`claude/kb-motion-design`), rounds on `video-production`,
-  `media-generation` and `video-editing`, and G1 to G4 (strategy,
-  creative and copy, design, privacy and rights; brief
-  `docs/briefs/blueprint-gaps.md`, branches `claude/kb-gap-*`).
-- Briefed and waiting: the engine units E5 and E6, then E4
-  (`docs/briefs/s3-e-engine.md`), after C1 merges. E5 must give the
-  `arabicCheck` setting its meaning (hold an Arabic piece for the
-  client at level 2 while it is on).
-- When merging these units: each regenerates `agents/` and
+- Merged since: unit C1, the product's records (every record the
+  product keeps, typed and tested); unit A5, onboarding as the
+  product does it; unit Q1, `docs/standards/quality-bar.md`; rounds
+  on `video-editing` (to round 6), `video-production` (round 3),
+  `media-generation` (round 4) and `platform-specs` (encoding
+  settings); and G1 to G3 of the gap units (strategy, creative and
+  copy, design).
+- In a fix round: E6, content money and media in the engine
+  (`claude/s3-e6`), after an independent review (the attempt limits
+  held; the format of a master for several destinations did not);
+  G4, privacy and rights (`claude/kb-gap-compliance`: how long a
+  master is kept must defer to the operator's setting).
+- Running: E5, outward actions in the engine (`claude/s3-e5`; it
+  needs an independent review before merging); C2 on `claude/s3-c1`
+  (four fields the engine found missing, and the set-up walk-through
+  in place of a kick-off in the onboarding document); A4, the Arabic
+  language editor (`claude/s3-a4`); the shared pack `motion-design`
+  (`claude/kb-motion-design`).
+- Then: E4 after E5; a pass that gives the Arabic and bilingual rules
+  one home (the files that disagree are listed in the lead's notes;
+  homes: `video-editing/arabic-titles.md` for one frame or two files,
+  `creative-director/frameworks/typography-arabic-latin.md` for the
+  size ratio); the media documents past `video-brief` in the
+  catalogue with a learning log.
+- The applied sample V0 (`claude/s3-v0`) is finished and NOT
+  accepted: correct in measurement and in its Arabic lettering, weak
+  in picture (composition, depth, type scale, no product shown). It
+  stays on its branch. Its lessons went into the packs; a second
+  piece is made once `motion-design` is merged, and then the six
+  tests of the quality bar.
+- When merging units: each regenerates `agents/` and
   `skills/document-shapes/`; on a conflict there, take either side
-  and run `npm run gen`. Run `node tools/validate-pack.mjs --all`
-  after each merge: a router can pass its length limit only once
-  two units' lines meet.
+  and run `npm run gen`. A router (`SKILL.md`) can conflict or pass
+  its length limit when two units' lines meet: `npm run check` shows
+  it.
 - The owner's blueprint for a media creator
   (`docs/direction/2026-12-06-owner-direction-27-blueprint.md`,
   `LEDGER.md` 4x) is the acceptance list for the media work: each
   requirement is being checked against the packs, and each gap
-  becomes a unit. The check is done (585 requirements read). Still
-  to brief: the media documents past `video-brief` in the catalogue
-  with a learning log (after A4 merges). Its six practical tests are
-  owed as finished pieces.
+  becomes a unit. The check is done (585 requirements read) and the
+  units above close what it found thin or absent.
 - Owner's part: accounts in the company's name (payment provider,
   ElevenLabs, Higgsfield, a developer account per platform), the
   words of the client's terms, the product's name and domain. On the
   Higgsfield account, switch on "Exclude data from training" before
   any client material is sent.
+  The renderer chosen for motion pieces (Remotion) needs a paid
+  company licence above a small team size: check its terms before
+  the first paying client.

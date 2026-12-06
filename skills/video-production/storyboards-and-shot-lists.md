@@ -29,12 +29,19 @@ One block per frame, every field filled; write "none" rather than
 leaving a field blank.
 
 ```
-Frame: S01   Beat: hook   Length: 2.0 s
+Scene: 1 (of 3)   Frame: S01   Beat: hook   Length: 2.0 s
+Purpose: stop the scroll; show the claim's proof
 Size: CU     Angle: eye level   Move: locked
 Action: steam rises off a cup; a hand slides it into frame
+Place/props: packing table; cup, bag   Wardrobe/product: dark apron;
+  bag sealed, label front
+Light/colour: window left, soft, warm-neutral; no grade note
 Sound: ambient, one cup clink; no music yet
 On screen: text, language, position (see the template below)
-Notes: caption zone clear below the cup; subject centred
+In/out: cut in on the sound; cut out on the hand's arrival
+Source: shot (id S01) | supplied still (file) | generated (request id)
+Notes: caption zone clear below the cup; continuity: see sheet S01;
+  depends on: roast date true on the day
 ```
 
 Fields and what a senior writes:
@@ -53,8 +60,22 @@ Fields and what a senior writes:
   [music-and-sound.md](music-and-sound.md)); "silence" when silence
   is the point.
 - On screen: the exact words, the language, the position.
-- Notes: continuity, safe zone, props, consent form number, a
-  reference still.
+- Scene and purpose: the scene number and its job in the story
+  ([story-craft.md](story-craft.md)).
+- Place, props, wardrobe and product state: what is in frame and in
+  what state ([production-design.md](production-design.md)).
+- Light and colour: the light plan in a few words and any look note
+  for the edit ([light.md](light.md)); grading is the `video-editing`
+  pack's.
+- In and out: the transition into and out of the frame (cut, dissolve,
+  match cut, sound bridge); a cut is the default.
+- Source: where the pictures come from: a shot id, a supplied asset
+  (file name and rights), or a generation request id
+  (`media-generation`). A generated frame names what is left out of
+  the request (label, lettering).
+- Notes: safe zone, consent form number, a reference still, the
+  continuity sheet row ([continuity.md](continuity.md)) and
+  dependencies (a permit, a person, a prop).
 
 When the client needs to approve the look, add one generated or
 photographed still per key frame; the words stay the source of truth.

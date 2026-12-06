@@ -143,11 +143,13 @@ line. [S26][judgment]
 File: `arabic-titles.md`
 
 ### Q18
-ARABIC: What size relation and line height does the pack give for
-Arabic against Latin on one title?
+ARABIC: Where does the Arabic to Latin size ratio and line height for a
+title come from?
 
-Expected answer: Arabic about 10 to 15 per cent larger; line height 1.3
-to 1.5 times the size. [judgment]
+Expected answer: From the creative director's typography framework
+(typography-arabic-latin.md), measured per font pair by overlaying
+x-heights and recorded in the brand guidelines; this pack states no ratio
+and the title sheet header carries the one used. [judgment]
 File: `arabic-titles.md`
 
 ### Q19
