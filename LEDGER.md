@@ -1608,3 +1608,22 @@ is to run on its own. The lead's call:
 - **Schedules** (a daily trend note, a weekly rival note, reading
   results) are jobs of the host platform, entered through the
   product's own services.
+
+### 4ar. The model for made media is chosen on quality (lead, 2026-12-06)
+
+The owner asked whether the best model of each kind had been
+chosen. It had not: the first choices in the scout's note weighed
+price and terms with quality. The lead's call, for the owner's aim
+(4ap):
+
+- **Quality first.** Price only breaks a tie. A model's terms can
+  rule it out (training on a client's material, no right to use
+  the output in adverts, no use for many clients).
+- **Chosen by test, and chosen again.** The public rankings do
+  not test Arabic, a brand kept true or a product kept true, and
+  they change month by month. The choice for each kind is made
+  by a blind test on our own briefs with native Gulf readers, and
+  re-made on a schedule. In the product the model is a setting;
+  every call records the provider, the model and its version.
+- **What the rankings said on this date** is in
+  `docs/research/s4-sb.md` and its follow-up note on the leaders.
