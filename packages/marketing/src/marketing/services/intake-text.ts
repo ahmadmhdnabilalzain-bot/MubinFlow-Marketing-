@@ -1,33 +1,26 @@
 // Text from a file, made safe to store as data: control characters
-// out, card numbers out (the passage, never a part of it), cut to size.
+// out, the digits of card numbers out (the words around them stay),
+// cut to size. The verdict on a licence is never made on this text.
 import { marketingLooksLikeCardNumber } from "@payroll/contract";
+import {
+  marketingCardNumberRemove, marketingCardNumberSpans,
+} from "./intake-card";
 
-/** Text ready to store, and what was done to it. */
+/** What stands where a card number was. */
+export const MARKETING_INTAKE_CARD_MARK = "[card number removed]";
+
+/** Text ready to store, and what was done to it. `refuse` is true
+ * when nothing but a card number was there, or one is still readable. */
 export type MarketingIntakeText = {
-  text: string; leftOut: number; cut: boolean;
+  text: string; leftOut: number; cut: boolean; refuse: boolean;
 };
 
 const CONTROL = new RegExp("[\\u0000-\\u0008\\u000b-\\u001f"
   + "\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]", "g");
 
-/** Sentence- and line-sized passages of a text. */
-function passages(raw: string): string[] {
-  return raw.replace(/\r/g, "").replace(CONTROL, " ").split("\n")
-    .flatMap((l) => l.split(/(?<=[.!?؟۔;؛])\s+/))
-    .map((p) => p.trim()).filter((p) => p !== "");
-}
-
-/** Which passages hold a card number, alone or with a neighbour. */
-function flagged(ps: string[]): boolean[] {
-  const bad = ps.map((p) => marketingLooksLikeCardNumber(p));
-  for (let i = 0; i + 1 < ps.length; i++) {
-    if (!bad[i] && !bad[i + 1]
-      && marketingLooksLikeCardNumber(`${ps[i]} ${ps[i + 1]}`)) {
-      bad[i] = true; bad[i + 1] = true;
-    }
-  }
-  return bad;
-}
+/** The text with line breaks kept and control characters out. */
+export const marketingIntakeClean = (raw: string): string =>
+  raw.replace(/\r/g, "").replace(CONTROL, " ");
 
 /** Cuts to at most `max` characters, never inside a surrogate pair. */
 function cutTo(s: string, max: number): string {
@@ -37,16 +30,20 @@ function cutTo(s: string, max: number): string {
     .trim();
 }
 
-/** Cleans extracted text, leaves out passages that could be a card
- * number, and cuts what is left to `max` characters. */
+/** Cleans the whole text, takes out the digits of card numbers, and
+ * cuts what is left to `max` characters. */
 export function marketingIntakeText(raw: string, max: number):
 MarketingIntakeText {
-  const ps = passages(raw);
-  const bad = flagged(ps);
-  const kept = ps.filter((_, i) => !bad[i]).join("\n");
+  const clean = marketingIntakeClean(raw);
+  const spans = marketingCardNumberSpans(clean, { mode: "document" });
+  const kept = marketingCardNumberRemove(clean, spans,
+    MARKETING_INTAKE_CARD_MARK).split("\n").map((l) => l.trim())
+    .filter((l) => l !== "").join("\n");
+  const words = kept.split(MARKETING_INTAKE_CARD_MARK).join("");
+  const still = marketingLooksLikeCardNumber(kept);
   const text = cutTo(kept, max);
-  return { text, leftOut: bad.filter(Boolean).length,
-    cut: text.length < kept.length };
+  return { text, leftOut: spans.length, cut: text.length < kept.length,
+    refuse: still || (spans.length > 0 && !/[\p{L}\p{N}]/u.test(words)) };
 }
 
 /** The activities of a licence: its lines and its semicolon parts. */

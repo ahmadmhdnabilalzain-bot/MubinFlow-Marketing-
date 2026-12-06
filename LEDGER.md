@@ -1210,3 +1210,30 @@ The owner's words are in
 - **The aim is to lead the market**, so the content must be well
   ahead of what an agency's agents produce today.
 
+### 4ae. The craft of the render itself (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-31.md`. They correct the
+lead's reading in 4ab and 4ac.
+
+- **The fault was the rendering, not the absence of footage.** The
+  owner did not ask for filmed coffee beans. The samples were cheap
+  in how things moved and how they were drawn: objects that fall
+  without weight, flat shapes with no light or material, no motion
+  blur, no depth, stiff timing. A piece made wholly by code can be
+  at the level of the leaders, and is expected to be.
+- **So the rule of 4ab and 4ac is withdrawn where it says a
+  product must come from real or photoreal picture material.** The
+  route is the agent's choice for the job; what is judged is the
+  result beside the references.
+- **The tools the agents must have and master**, in the product:
+  HTML5 Canvas, SVG and Three.js; Remotion and HyperFrames; Claude
+  Motion; Blender; WebGL and GLSL shaders. Generating services are
+  one route among these, not the answer to everything.
+- **What "quality of the render" means here**, to be built into the
+  studio and tested: movement that obeys weight and physics (real
+  simulation where things fall, collide, pour or settle); light,
+  shadow and materials; depth of field; motion blur; smooth frame
+  pacing and easing; clean edges (anti-aliasing, enough samples);
+  colour and finish.
+

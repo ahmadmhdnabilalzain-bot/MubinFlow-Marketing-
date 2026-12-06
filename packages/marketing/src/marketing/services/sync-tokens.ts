@@ -7,6 +7,7 @@ import { randomUUID } from "node:crypto";
 import type { MarketingConnection } from "@payroll/contract";
 import {
   marketingOk, marketingRefuse, type MarketingLinkCapability,
+  type MarketingRunCapability,
 } from "../ports";
 import { marketingKeyedId } from "./common";
 import {
@@ -25,8 +26,11 @@ export type MarketingRefreshOutcome =
 export type MarketingRefreshReport = {
   platform: string; outcome: MarketingRefreshOutcome }[];
 
-/** The one capability Sync is given: linking, to refresh a token. */
-export type MarketingSyncCaps = { link: MarketingLinkCapability };
+/** The capabilities Sync is given: linking, to refresh a token, and
+ * the run lease. */
+export type MarketingSyncCaps = {
+  link: MarketingLinkCapability; run: MarketingRunCapability;
+};
 
 const TRANSIENT = ["rate-limited", "platform-error"];
 const DAY = 86_400_000;
@@ -86,8 +90,8 @@ export async function syncRefresh(
   const all = await p.store.list(i.client, "connection");
   if (!all.ok) return marketingRefuse("port-failed", "no connections");
   const owner = `sync-${randomUUID()}`;
-  const lease = await o.lease.acquire(i.client,
-    { owner, ttlSeconds: o.leaseSeconds ?? 120 });
+  const lease = await p.store.acquireRunLease(caps.run, i.client,
+    { owner, ttlSeconds: o.leaseSeconds ?? 120, purpose: "sync" });
   if (!lease.ok) return marketingRefuse("busy", "another run holds it");
   try {
     const report: MarketingRefreshReport = [];
@@ -97,6 +101,7 @@ export async function syncRefresh(
     }
     return marketingOk({ report });
   } finally {
-    await o.lease.release(i.client, { owner });
+    await p.store.releaseRunLease(caps.run, i.client,
+      { owner, purpose: "sync" });
   }
 }

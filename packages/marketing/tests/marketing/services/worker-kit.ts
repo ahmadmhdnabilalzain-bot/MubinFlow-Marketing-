@@ -133,3 +133,37 @@ export async function levelTwo(h: WorkerHost) {
   await h.s.replace(h.client, "switch", { ...g.record, review: "off",
     level: 2 }, g.version);
 }
+
+/** A campaign made through the worker by a released create action. */
+export async function madeCampaign(h: WorkerHost, n = 30, total = "400.00") {
+  const spec = fx("campaign-spec", h.client, { id: uid(n) });
+  spec.common.total = total;
+  await h.s.create(h.client, "campaign-spec", spec);
+  const make = fx("action", h.client, { id: uid(n + 1),
+    idempotencyKey: `key-make-${n}`, classId: "auto-create-ads-or-targeting",
+    agent: "ppc-specialist", platform: "meta-ads", carriesArabic: false,
+    amount: total, payload: { type: "campaign", ref: spec.id,
+      hash: marketingPayloadHash("campaign", spec) },
+    allowedBy: { by: "person", release: uid(900) }, dueAt: DUE });
+  await h.s.create(h.client, "action", make);
+  await release(h, 880 + n, [make]);
+  await h.worker.runClient({ client: h.client });
+  const camps = await h.s.list(h.client, "platform-campaign") as any;
+  return { spec, make, campaign: camps.records.at(-1).record };
+}
+
+/** A stored activation of a campaign, released by a person. */
+export async function activation(h: WorkerHost, campaign: any, n: number,
+  more = {}) {
+  const body = (({ state: _s, totalEnforced: _e, ...r }) => r)(campaign);
+  const a = fx("action", h.client, { id: uid(n),
+    idempotencyKey: `key-go-${n}`, classId: "launch-or-unpause-campaign",
+    agent: "ppc-specialist", platform: "meta-ads", carriesArabic: false,
+    amount: campaign.total, item: { type: "campaign", id: campaign.id },
+    payload: { type: "activate", ref: campaign.id,
+      hash: marketingPayloadHash("activate", body) },
+    allowedBy: { by: "person", release: uid(900) }, dueAt: DUE, ...more });
+  await h.s.create(h.client, "action", a);
+  await release(h, 800 + n, [a]);
+  return a;
+}

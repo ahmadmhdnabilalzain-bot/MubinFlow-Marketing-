@@ -5,6 +5,8 @@ export * from "./billing-refund";
 export * from "./billing-renewal";
 export * from "./settings";
 export * from "./sync";
+export * from "./arabic";
+export * from "./arabic-records";
 export * from "./toolhost";
 export * from "./orchestrator";
 export * from "./orchestrator-facts";

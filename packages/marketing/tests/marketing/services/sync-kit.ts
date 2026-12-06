@@ -39,16 +39,11 @@ export async function syncRig(more: Partial<MarketingSyncOptions> = {},
   const { client } = await marketingSeedClient(host,
     { totalEnforced: false, ...seed });
   const w = watched(host);
-  const w_ = host.capabilities.worker;
-  const store = host.ports.store;
-  const lease = {
-    acquire: (c: string, i: any) => store.acquireRunLease(w_, c, i),
-    renew: (c: string, i: any) => store.renewRunLease(w_, c, i),
-    release: (c: string, i: any) => store.releaseRunLease(w_, c, i) };
   const options: MarketingSyncOptions = { ...OPTIONS,
-    settings: async () => STORED, lease, ...more };
+    settings: async () => STORED, ...more };
   const ports = { ...host.ports, connector: w.connector };
-  const caps = { link: host.capabilities.link };
+  const caps = { link: host.capabilities.link,
+    run: host.capabilities.run };
   const make = (o = options) => marketingSync(ports, caps, o);
   const sync = make();
   const owner = { userId: "u-owner-1", role: "client-owner" as const };

@@ -1,29 +1,28 @@
 // Keeping what was read: customer material (the text, as data) and
 // the client's intake record, in one transaction under the client's
-// lock. The same file for the same client is one material.
+// lock. The same file for the same client is one material, and a file
+// has one purpose.
 import {
   MarketingClientIntake, MarketingCustomerMaterial,
 } from "@payroll/contract";
 import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
-
-type Tx = MarketingStoreOps;
-import {
-  marketingKeyedId, marketingNow,
-} from "./common";
+import { marketingKeyedId, marketingNow } from "./common";
 import {
   MARKETING_INTAKE_MESSAGES, type MarketingIntakeRead,
 } from "./intake-file";
 import type {
   MarketingIntakeFileReason, MarketingIntakeFileResult,
-  MarketingIntakePorts,
-  MarketingIntakeSettings,
+  MarketingIntakePorts, MarketingIntakeSettings,
 } from "./intake-types";
 
-/** One file kept, and the text kept for it (empty for a logo). */
+type Tx = MarketingStoreOps;
+
+/** One file kept: the text kept for it (empty for a logo) and the
+ * whole text a verdict may rest on (null when there is none). */
 export type MarketingIntakeKept = MarketingIntakeFileResult & {
-  text: string;
+  text: string; whole: string | null;
 };
 
 /** The id of the material for a client's file: the same file, the
@@ -32,11 +31,21 @@ export const marketingIntakeMaterialId = (client: string, ref: string) =>
   marketingKeyedId("intake-material", client, ref);
 
 const refused = (
-  ref: string, reason: MarketingIntakeFileReason,
+  ref: string, reason: MarketingIntakeFileReason, leftOut = 0,
 ): MarketingIntakeKept => ({
   ref, status: "refused", reason, message: MARKETING_INTAKE_MESSAGES[reason],
-  leftOut: 0, cut: false, text: "" });
+  leftOut, cut: false, text: "", whole: null });
 
+/** What the client is told of a file that was kept, truthfully. */
+function said(already: boolean, leftOut: number, cut: boolean): string {
+  const base = already ? "Already kept" : "Kept";
+  const bits = [
+    ...(leftOut > 0 ? [`${leftOut} card number${leftOut > 1 ? "s were"
+      : " was"} left out`] : []),
+    ...(cut ? ["the text was cut to the length we keep"] : []),
+  ];
+  return bits.length === 0 ? `${base}.` : `${base}; ${bits.join("; ")}.`;
+}
 
 /** Keeps every file that was read, within the limits, in one
  * transaction; answers what became of each, in the order given. */
@@ -73,16 +82,19 @@ async function keepOne(
   r: MarketingIntakeRead, files: { purpose: string; ref: string }[],
   at: string,
 ): Promise<MarketingIntakeKept> {
-  if (!r.ok) return refused(r.ref, r.reason);
+  if (!r.ok) return refused(r.ref, r.reason, r.leftOut);
   const id = marketingIntakeMaterialId(client, r.ref);
-  const have = files.some((f) => f.ref === r.ref);
-  if (!have && files.length >= s.maxFiles) return refused(r.ref, "too-many");
+  const held = files.find((f) => f.ref === r.ref);
+  if (held && held.purpose !== r.purpose) {
+    return refused(r.ref, "purpose-conflict");
+  }
+  if (!held && files.length >= s.maxFiles) return refused(r.ref, "too-many");
+  const message = said(held !== undefined, r.leftOut, r.cut);
   const base = { ref: r.ref, material: r.purpose === "logo" ? undefined : id,
-    leftOut: r.leftOut, cut: r.cut, text: r.text };
-  if (!have) files.push({ purpose: r.purpose, ref: r.ref });
+    leftOut: r.leftOut, cut: r.cut, text: r.text, whole: r.whole, message };
+  if (!held) files.push({ purpose: r.purpose, ref: r.ref });
   if (r.purpose === "logo") {
-    return { ...base, status: have ? "already-stored" : "stored",
-      message: "Kept." };
+    return { ...base, status: held ? "already-stored" : "stored" };
   }
   const m = MarketingCustomerMaterial.safeParse({ id, client,
     kind: "customer-content", file: r.ref, textData: r.text,
@@ -90,23 +102,5 @@ async function keepOne(
   if (!m.success) return refused(r.ref, "empty");
   const w = await tx.create(client, "customer-material", m.data);
   if (!w.ok && w.code !== "exists") return refused(r.ref, "unreadable");
-  return { ...base, status: w.ok && !have ? "stored" : "already-stored",
-    message: "Kept." };
-}
-
-/** Tells a client's user, once, that passages were left out. */
-export async function marketingIntakeTellLeftOut(
-  ports: MarketingIntakePorts, client: string,
-  who: { userId: string; role: string }, kept: MarketingIntakeKept[],
-): Promise<void> {
-  for (const k of kept) {
-    if (k.leftOut === 0 || !k.material) continue;
-    if (who.role !== "client-owner" && who.role !== "client-member") {
-      continue;
-    }
-    await ports.notify.put(client, {
-      to: { kind: "user", userId: who.userId, role: who.role },
-      kind: "failure-notice", refersTo: ["passage-left-out", k.material],
-      idempotencyKey: `left-out:${k.material}` });
-  }
+  return { ...base, status: w.ok && !held ? "stored" : "already-stored" };
 }

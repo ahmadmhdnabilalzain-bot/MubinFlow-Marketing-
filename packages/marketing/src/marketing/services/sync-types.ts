@@ -2,7 +2,7 @@
 // the ports it is built over. Sync holds no rule: the engine decides
 // what is over budget, what is due and what a level is.
 import type {
-  MarketingAnswer, MarketingConnector, MarketingPorts, MarketingStore,
+  MarketingAnswer, MarketingConnector, MarketingPorts,
 } from "../ports";
 import type { MarketingSettingsReader } from "./meter-types";
 
@@ -41,20 +41,6 @@ export const MARKETING_SYNC_CONNECTOR_METHODS = [
   "readInvoices",
 ] as const;
 
-// ports: missing. The Store's run lease asks for the worker's
-// capability, which Sync must never see: the host gives Sync the
-// three lease calls instead, with the capability already in hand.
-/** The run lease of a client, as the Store gives it, without a
- * capability in the signature. */
-export type MarketingSyncLease = {
-  acquire: (client: string, input: { owner: string; ttlSeconds: number })
-  => ReturnType<MarketingStore["acquireRunLease"]>;
-  renew: (client: string, input: { owner: string; ttlSeconds: number })
-  => ReturnType<MarketingStore["renewRunLease"]>;
-  release: (client: string, input: { owner: string })
-  => ReturnType<MarketingStore["releaseRunLease"]>;
-};
-
 /** What the host chooses; Sync holds no default of its own. */
 export type MarketingSyncOptions = {
   /** Days before a token lapses at which it is refreshed. */
@@ -66,8 +52,6 @@ export type MarketingSyncOptions = {
   clientLeftDays: number;
   /** The operator's settings (the master's retention period is theirs). */
   settings: MarketingSettingsReader;
-  /** The run lease of a client. */
-  lease: MarketingSyncLease;
   /** Seconds a run lease is held for a refresh. */
   leaseSeconds?: number;
 };

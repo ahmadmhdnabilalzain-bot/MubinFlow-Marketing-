@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { marketingPayloadHash } from "@payroll/contract";
 import { fx, uid } from "../kit";
 import {
-  DUE, publicPost, release, setBudget, standing, stored, workerHost,
+  DUE, madeCampaign, publicPost, release, setBudget, standing, stored,
+  workerHost,
   type WorkerHost,
 } from "./worker-kit";
 
@@ -26,15 +27,9 @@ async function put(h: WorkerHost, n: number, type: string, body: any,
   return a;
 }
 
-/** A campaign the platform made, stored with its spec. */
+/** A campaign the worker made from a released create action. */
 async function campaign(h: WorkerHost) {
-  const spec = fx("campaign-spec", h.client, { id: uid(30) });
-  await h.s.create(h.client, "campaign-spec", spec);
-  const made = await h.host.ports.connector.createCampaign(
-    h.host.capabilities.worker, h.client,
-    { idempotencyKey: "key-seed-camp", spec }) as any;
-  await h.s.create(h.client, "platform-campaign", made.campaign);
-  return made.campaign;
+  return (await madeCampaign(h)).campaign;
 }
 
 async function conversation(h: WorkerHost) {
@@ -81,6 +76,9 @@ describe("take a post down", () => {
 describe("reply and moderate", () => {
   const reply = async (h: WorkerHost, more = {}, words = "Thank you!") => {
     const conv = await conversation(h);
+    const g = await h.s.get(h.client, "settings", h.client) as any;
+    await h.s.replace(h.client, "settings", { ...g.record,
+      replies: "agents" }, g.version);
     const body = { type: "reply", conversation: conv.id, words,
       replyClass: "faq" };
     const a = await put(h, 1, "reply", body, {

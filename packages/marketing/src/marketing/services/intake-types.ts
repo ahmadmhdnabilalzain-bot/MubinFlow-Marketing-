@@ -22,7 +22,7 @@ export type MarketingReaderReason =
 /** Turns a file's bytes into text. */
 export type MarketingIntakeReader = (input: {
   bytes: Uint8Array; extension: string; purpose: MarketingIntakePurpose;
-}) => Promise<{ ok: true; text: string }
+}) => Promise<{ ok: true; text: string; truncated?: boolean }
   | { ok: false; reason: MarketingReaderReason }>;
 
 // ports: missing. The regulated-sector table has a contract record
@@ -43,6 +43,12 @@ export type MarketingIntakeOptions = {
   maxText?: number;
   /** Extensions allowed, lower case. */
   allowedExtensions?: readonly string[];
+  /** Longest text the verdict on a licence will read. Default 100000. */
+  maxJudgeChars?: number;
+  /** Milliseconds the reader may take for one file. Default 30000. */
+  readerTimeoutMs?: number;
+  /** Milliseconds the table read may take. Default 30000. */
+  tableTimeoutMs?: number;
 };
 
 /** The options with their defaults filled in. */
@@ -53,7 +59,7 @@ export type MarketingIntakeSettings = Required<
 /** Why a file was not kept; the client is shown the reason. */
 export type MarketingIntakeFileReason =
   | "not-found" | "too-large" | "kind-not-allowed" | "unreadable"
-  | "empty" | "too-many";
+  | "empty" | "too-many" | "card-number" | "purpose-conflict";
 
 /** What became of one file. */
 export type MarketingIntakeFileResult = {
@@ -70,7 +76,8 @@ export type MarketingIntakeFileResult = {
 export type MarketingIntakeCode =
   | "bad-input" | "card-number-refused" | "not-signed-in"
   | "not-this-client" | "wrong-role" | "agent-not-signer" | "no-clock"
-  | "no-profile" | "file-not-found" | "store-failed" | "internal-error";
+  | "no-profile" | "file-not-found" | "purpose-conflict"
+  | "audit-failed" | "store-failed" | "internal-error";
 
 /** An intake answer: success with its data, or a refusal. */
 export type MarketingIntakeAnswer<T extends object> =
