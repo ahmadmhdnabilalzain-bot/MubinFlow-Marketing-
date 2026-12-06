@@ -3,139 +3,267 @@
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2026-12-06
 - Author: `marketing-strategist`
-- Status: in review
-- Built from: `client-brief` v1, `measurement-plan` v1, `research-dossier` v1
-- Reviews: `creative-director`: pending; `performance-lead`: pending
-- Sign-off: `account-manager`, pending
+- Status: signed off
+- Built from: `client-brief` v1, `measurement-plan` v1,
+  `research-dossier` v1
+- Reviews: `creative-director`: agree, 2026-12-08;
+  `performance-lead`: agree, 2026-12-08
+- Sign-off: `account-manager`, 2026-12-09
+- Client approval: Layla, founder, 2026-12-10, signed PDF in the client
+  folder
 
 E-commerce. Follows the [template](../templates/marketing-strategy.md).
 Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 (unit economics file): contribution, not gross margin.
 
-## Page one
+## Page one: the strategy on a page
+- Situation: AED 210,000 a month; goal AED 400,000 within nine months
+  with marketing efficiency of at least 4; media AED 35,000. Contribution
+  before advertising is AED 53.59 an order (38.8%), so break-even return
+  on ad spend is 2.58 (138 / 53.59) [fixture].
+- Diagnosis: the efficiency target allows AED 100,000 of total marketing
+  spend at AED 400,000, so money is not the constraint; growth is. The
+  email list of 9,400 (6,100 with consent on record) gets one welcome
+  email, subscriptions are 18% of revenue with no pause or skip, the
+  Arabic site is partial, and cash orders (28%, 14% refused) cost AED
+  5.45 an order placed.
+- Guiding policy: grow through customers we already have first
+  (subscriptions, email flows), buy new customers only where the cost is
+  recovered from contribution within 90 days, and win the gifting peaks.
+  No marketplace expansion or discount-led acquisition this quarter.
+- Actions table:
 
-- **Situation**: AED 210,000 a month; goal AED 400,000 within nine
-  months with blended marketing efficiency (revenue over all marketing
-  spend) of at least 4; media AED 35,000. Contribution before
-  advertising is AED 53.59 an order (38.8%), so break-even return on ad
-  spend is 2.58 (138 / 53.59) [fixture].
-- **Diagnosis**: the efficiency target allows up to AED 100,000 of total
-  marketing spend at AED 400,000 revenue, so money is not the
-  constraint; growth is. The email list of 9,400 (6,100 with consent on
-  record) gets one welcome email, subscriptions are 18% of revenue with
-  no pause or skip, the Arabic site is partial, and cash on delivery
-  (28% of orders, 14% of them refused) costs AED 5.45 an order placed.
-- **Guiding policy**: grow through customers we already have first
-  (subscriptions, email flows), buy new customers only where the cost
-  is recovered from contribution within 90 days, and win the gifting
-  peaks. No marketplace expansion or discount-led acquisition this
-  quarter.
-- **Actions**: Klaviyo flows (abandon, post-purchase, replenish,
-  win-back) to consented contacts by day 30; subscription pause and skip
-  and a 10% bundle by day 45; Arabic product pages for the top 10
-  products; gift-box landing page before the December peak; Meta
-  prospecting with creator content; WhatsApp confirmation of cash orders.
-- **Targets**: month 9 revenue floor 332,000, target 400,000, stretch
-  455,000 (the three scenarios below); efficiency at least 4;
-  subscriptions 25% of revenue (AED 100,000 of 400,000, from 37,800).
+| Action | Owner | Date |
+| --- | --- | --- |
+| Klaviyo flows to consented contacts | `crm-email-specialist` | 2027-01-08 |
+| Subscription pause, skip, 10% bundle | Layla | 2027-01-22 |
+| Arabic pages for the top 10 products | `web-developer` | 2027-01-29 |
+| Gift-box landing page | `cro-specialist` | 2027-02-05 |
+| Meta prospecting with creator content | `ppc-specialist` | 2027-01-15 |
+| WhatsApp confirmation of cash orders | Omar | 2027-01-15 |
 
-## 1. Objectives and KPI tree
+- Total monthly budget: AED 35,000 media. First 30 days: flows,
+  tracking, consent check, creator briefs.
 
-Goal: AED 400,000 a month within nine months, efficiency at least 4.
-- Revenue = new-customer orders + repeat orders + subscriptions + gifting
-  and organic. Leaves: new customers a month, cost per new customer,
-  90-day reorder rate (34% today, fixture), subscription share.
-- Guardrails: cash-on-delivery refusal rate (14% today); new-customer
-  cost at or below AED 71.80 (the 90-day recovery limit, below).
-- KPI names follow the measurement pack; the Marketing Analyst maps them
-  to events in `measurement-plan` v2 (see Hand-off).
+## Objectives and KPI tree
+- Business goal: AED 400,000 revenue a month by 2027-09-06 with
+  efficiency of at least 4 (client brief).
+- Objectives table:
 
-## 2. Revenue bridge (month 9), AED a month
+| Objective | Stage | Direction and size | Date |
+| --- | --- | --- | --- |
+| Acquire | New customers | 533 a month at AED 60 | 2027-09-06 |
+| Retain | Subscription | 18% to 25% of revenue | 2027-09-06 |
+| Convert | Cash orders | refusals 14% to 8% | 2027-06-30 |
 
-Today 210,000, of which subscriptions 18% = 37,800. Acquisition spend
-AED 32,000 of the AED 35,000 media; AED 3,000 funds retargeting.
-Refusals: 28% of orders are cash and 14% of those are refused, so 3.9%
-of placed orders bring no revenue.
+- KPI tree table:
 
-- Base, target 400,000: new customers at AED 60 = 533 customers, 533 x
-  138 less 3.9% = +70,700; reorders by those customers (34% x 533 x
-  138) = 25,000 plus win-back flows 10,000 = +35,000; subscriptions
-  +62,200 (to 100,000); gifting and organic +22,100. Check: 70,700 +
-  35,000 + 62,200 + 22,100 = 190,000; 210,000 + 190,000 = 400,000.
-- Pessimistic, floor 332,000: new customers at AED 90 = 356, +47,100;
-  reorders 16,700 plus win-back 3,300 = +20,000; subscriptions +40,000;
-  gifting and organic +15,000. Check: 47,100 + 20,000 + 40,000 + 15,000
-  = 122,100; 210,000 + 122,100 = 332,100, shown as 332,000.
-- Optimistic, stretch 455,000: new customers at AED 50 = 640, +84,900;
-  reorders 30,000 plus win-back 15,000 = +45,000; subscriptions
-  +75,000; gifting and organic +40,000. Check: 84,900 + 45,000 +
-  75,000 + 40,000 = 244,900; 210,000 + 244,900 = 454,900.
+| KPI | Parent | Kind | Unit | Baseline | Measure name |
+| --- | --- | --- | --- | --- | --- |
+| Revenue | goal | lagging | AED/mo | 210,000 | revenue |
+| Marketing efficiency | goal | lagging | ratio | Not known | MER |
+| New customers | Revenue | leading | count | Not known | new customers |
+| Cost per new customer | MER | leading | AED | Not known | CAC |
+| 90-day reorder rate | Revenue | lagging | % | 34 | 90-day reorder |
+| Subscription revenue | Revenue | lagging | AED/mo | 37,800 | revenue |
+| Cash refusal rate | Revenue | lagging | % | 14 | refund and return |
 
-## 3. Unit economics and payback (on contribution)
+  Not known baselines come from `measurement-plan` v2 by 2027-01-15; the
+  media-only efficiency today is 6.0 (210,000 / 35,000).
+- Targets table:
 
-- First order: contribution AED 53.59 against a new-customer cost of
-  AED 60 loses AED 6.41 on the first order.
-- 90-day contribution per customer: 1.34 x 53.59 = AED 71.80 (34%
-  reorder within 90 days, fixture); monthly = 71.80 / 3 = AED 23.93.
-- CAC payback = cost per customer / monthly contribution per customer
-  (measurement formula): AED 60 gives 2.5 months; AED 50 gives 2.1; AED
-  90 gives 3.8, beyond the 90-day limit, so a new-customer cost above
-  AED 71.80 triggers the stop rule in the roadmap.
-- Efficiency: total marketing AED 45,000 (media 35,000; non-media 10,000:
-  email platform 2,500, creator fees and product seeding 5,000, content
-  2,500). Base 400,000 / 45,000 = 8.9; pessimistic 332,100 / 45,000 =
-  7.4; both far above the floor of 4 and the break-even of 2.58.
-- Contribution after marketing at the base case: 400,000 x 38.8% =
-  155,200, less 45,000 = AED 110,200 a month.
+| KPI | Floor | Target | Stretch | Date |
+| --- | --- | --- | --- | --- |
+| Revenue, AED | 332,000 | 400,000 | 455,000 | 2027-09-06 |
+| Marketing efficiency | 7.4 | 8.9 | 10.1 | 2027-09-06 |
+| Cost per new customer | 71.80 | 60 | 50 | 2027-09-06 |
+| Subscription revenue, AED | 77,800 | 100,000 | 112,800 | 2027-09-06 |
 
-## 4. Channel plan
+  Basis: bridges below; the client's own minimum efficiency is 4. For cost
+  per customer the floor is the worst acceptable value.
+- Guardrails table:
 
-Media AED 35,000: Meta 18,000 (15,000 prospecting, 3,000 retargeting),
-TikTok 5,000, Search and Shopping 8,000, creator-content boosts 4,000.
-Prospecting, TikTok, search and boosts total AED 32,000.
+| Guardrail | Limit | Why |
+| --- | --- | --- |
+| Marketing efficiency | at least 4 | client goal |
+| Cost per new customer | AED 71.80 | 90-day recovery |
+| Cash refusal rate | at most 14% | margin |
 
-## 5. Calendar
+## Audience and positioning
+- Target segments: home brewers 25 to 44 upgrading (primary); gifters
+  (seasonal secondary). Excluded: small offices this half-year (repeat
+  value, high support), and marketplace shoppers (price-led).
+- Positioning statement: for home brewers who want better coffee at
+  home, Rimal is the Dubai roaster that delivers freshly roasted
+  speciality coffee within five days, proved by the roast date on every
+  bag, tasting notes and reviews.
+- Message hierarchy table:
 
-- Islamic dates are the uae-market pack's estimates: Ramadan about
-  Monday 8 February 2027, Eid al-Fitr Tuesday 9 or Wednesday 10 March
-  ([uae-market](../../uae-market/SKILL.md), moving calendar file);
-  evening buying in Ramadan; plan delivery cut-offs and tone.
-- Gifting peaks before Eid and in December; Dubai Shopping Festival
-  runs 4 December 2026 to 17 January 2027 (same pack, fixed calendar).
+| Level | Message | Proof |
+| --- | --- | --- |
+| Promise | Roasted fresh, at your door | Roast date on bag |
+| Reason 1 | Five days roast to door | Dispatch log |
+| Reason 2 | Tasting notes you can trust | Roaster's notes |
+| Reason 3 | Pause or skip any time | Subscription page |
+| CTA, discover | See this week's roast | Landing page |
+| CTA, return | Reorder in one tap | Email flow |
 
-## 6. Audience and positioning
+- Language approach: English first with full Arabic product pages and
+  Arabic gifting copy; Arabic is written for Arabic readers. Arabic line
+  with gloss: "قهوة مختصة محمصة طازجة" ("freshly roasted speciality
+  coffee"). Layla owns the brand voice.
+- Claims register table:
 
-- Primary: home brewers 25 to 44 upgrading; secondary: gifters
-  (seasonal), small offices (repeat).
-- Positioning: freshly roasted speciality coffee, roasted in Al Quoz,
-  at your door within five days. Proof: roast date on every bag,
-  tasting notes, reviews.
-- Arabic line (with gloss): "قهوة مختصة محمصة طازجة" ("freshly roasted
-  speciality coffee"); Layla owns the brand voice.
+| Claim | Proof | Signed off by |
+| --- | --- | --- |
+| Roasted within five days of delivery | Dispatch log | Omar |
+| Pause or skip any time | Product flow | Layla |
 
-## 7. Tests
+## Journey and channel plan
+- Journey map table:
 
-- Gift page versus product page (see the
-  [test and learn framework](../frameworks/test-and-learn.md)).
-- Subscription offer: 10% bundle versus a free grinder sample.
-- Arabic product pages versus English only on Arabic-speaking traffic.
+| Step | Days | Drop % | Evidence grade |
+| --- | --- | --- | --- |
+| Discover to site visit | 0 | 97 | assumed |
+| Visit to first order | 3 | 97 | assumed |
+| First to second order | 90 | 66 | measured |
+| Second order to subscription | 30 | 90 | inferred |
+
+- Weakest step: first to second order; 34% reorder within 90 days is the
+  base the flows and the subscription pause and skip must lift.
+- Channel table:
+
+| Channel | Job | Segment | Message | KPI | AED/mo | Owner |
+| --- | --- | --- | --- | --- | --- | --- |
+|Meta prospecting|Reach|Brewers|Promise|CAC|15,000|`ppc-specialist`|
+|Meta retargeting|Convert|Visitors|Reason 3|CAC|3,000|`ppc-specialist`|
+| TikTok | Reach | Brewers | Reason 2 | CAC | 5,000 | `ppc-specialist` |
+|Search, Shopping|Capture|Brewers|Promise|CAC|8,000|`ppc-specialist`|
+|Creator boosts|Reach|Gifters|Reason 1|CAC|4,000|`social-media-manager`|
+|Email, WhatsApp|Retain|Customers|CTA, return|Reorder|0|`crm-email-specialist`|
+
+  Rows sum to AED 35,000 a month, the total monthly budget (email
+  platform AED 2,500 is non-media).
+- Rejected channels table:
+
+| Channel | Rule it failed | Reason |
+| --- | --- | --- |
+| Marketplace growth | Tracking credit | Margin and data lost |
+| Discount-led acquisition | Payback | Cost above AED 71.80 |
+
+## Brand and activation balance
+- Split: about 69% reach (prospecting, TikTok and creator boosts, AED
+  24,000) and 31% conversion (search and retargeting, AED 11,000).
+- Evidence grade: assumed. The 60:40 finding is UK award data and does
+  not decide this case [S29].
+
+## Budget and forecast
+- Funnel table:
+
+| Stage | Rate | Source | Grade |
+| --- | --- | --- | --- |
+| New customer cost | AED 60 | planning | assumed |
+| Cash orders refused | 14% of 28% | fixture | measured |
+| 90-day reorder | 34% | fixture | measured |
+| Email consent on record | 6,100 of 9,400 | fixture | measured |
+
+- Unit economics on contribution: contribution per order AED 53.59;
+  break-even return on ad spend 2.58; first-order loss at AED 60 is AED
+  6.41. 90-day contribution per customer is 1.34 x 53.59 = AED 71.80
+  (monthly AED 23.93), the ceiling for cost per new customer. Payback
+  (measurement formula: cost over monthly contribution): AED 60 gives
+  2.5 months, AED 50 gives 2.1, AED 90 gives 3.8, beyond 90 days.
+- Revenue bridge, AED a month, from today's 210,000 (subscriptions
+  37,800). Refusals: 3.9% of placed orders bring no revenue. Acquisition
+  spend is AED 32,000 of the AED 35,000 media; AED 3,000 retargets.
+
+| Scenario | Line | AED |
+| --- | --- | --- |
+| Base | New customers, 533 at AED 60 | 70,700 |
+| Base | Reorders 25,000 plus win-back 10,000 | 35,000 |
+| Base | Subscriptions, to 100,000 | 62,200 |
+| Base | Gifting and organic | 22,100 |
+| Base | Total added; revenue 400,000 | 190,000 |
+| Pessimistic | New customers, 356 at AED 90 | 47,100 |
+| Pessimistic | Reorders 16,700 plus win-back 3,300 | 20,000 |
+| Pessimistic | Subscriptions | 40,000 |
+| Pessimistic | Gifting and organic | 15,000 |
+| Pessimistic | Total added; revenue 332,100 | 122,100 |
+| Optimistic | New customers, 640 at AED 50 | 84,900 |
+| Optimistic | Reorders 30,000 plus win-back 15,000 | 45,000 |
+| Optimistic | Subscriptions | 75,000 |
+| Optimistic | Gifting and organic | 40,000 |
+| Optimistic | Total added; revenue 454,900 | 244,900 |
+
+- Efficiency: total marketing AED 45,000 (media 35,000; email platform
+  2,500, creator fees and seeding 5,000, content 2,500). Base 400,000 /
+  45,000 = 8.9; pessimistic 7.4; optimistic 10.1, all above 4 and the
+  break-even of 2.58. Base contribution after marketing: 400,000 / 138 x
+  53.59 = 155,333, less 45,000 = AED 110,333 a month.
+- Binding constraint: demand quality and site conversion, not budget;
+  the plan spends on flows and pages first.
+- Decision triggers table:
+
+| Trigger | Number | Action |
+| --- | --- | --- |
+| Cost per new customer, 2 weeks | under AED 60 | scale 20% |
+| Cost per new customer, 2 weeks | AED 60-71.80 | hold |
+| Cost per new customer, 2 weeks | over AED 71.80 | stop prospecting |
+
+## Offer and pricing
+- Subscription bundle at 10% off. Cost: a 10% discount (AED 13.80)
+  takes contribution from 53.59 to 39.79 and raises break-even return on
+  ad spend from 2.58 to 3.12; test it on subscription take-up, not on
+  one-off orders. Discounts capped at three events a year.
+
+## Test-and-learn agenda
+- Assumptions table:
+
+| Assumption | Grade | Impact | Uncertainty |
+| --- | --- | --- | --- |
+| New customer cost AED 60 | assumed | 5 | 4 |
+| Gift page lifts conversion | assumed | 4 | 4 |
+| Pause and skip lifts take-up | inferred | 4 | 3 |
+| Arabic pages lift Arabic orders | assumed | 3 | 4 |
+| Flows lift reorder to 40% | assumed | 5 | 3 |
+
+- First five tests table:
+
+| Test | Hypothesis | Metric | Stop date |
+| --- | --- | --- | --- |
+|Gift page vs product page|Gift page converts higher|conv. rate|2027-02-05|
+| Bundle vs free sample | Bundle lifts subscribing | take-up | 2027-02-26 |
+| Arabic vs English page | Arabic lifts orders | conv. rate | 2027-03-05 |
+| WhatsApp cash confirmation | Fewer refusals | refusal rate | 2027-02-26 |
+| Replenish flow timing | Day 21 beats day 28 | reorder | 2027-03-12 |
+
+  The gift-page test is directional: the measurement pack's formula needs
+  about 16,800 visitors per arm for a 20% relative lift on a 2.5%
+  baseline, which this budget will not buy.
+
+## Reporting rhythm
+- Weekly check Monday; client update every second Thursday with Layla;
+  day-45 review 2027-02-05 and day-90 review 2027-03-26, decided by the
+  Account Manager with Layla.
 
 ## Open items
-
 | Item | Owner | Due |
 | --- | --- | --- |
-| Reconcile platform sales to Shopify | `marketing-analyst` | Weekly |
+| Reconcile platform sales to Shopify | `marketing-analyst` | 2027-01-15 |
 | Test fulfilment above 12,000 orders | Omar | 2027-01-15 |
-| Cap promotions at three a year | Layla | 2027-01-15 |
 | Confirm consent for 6,100 addresses | `crm-email-specialist` | 2026-12-20 |
-| Stop rule: cost above AED 71.80 | `performance-lead` | Standing |
+| Stop rule: cost above AED 71.80 | `performance-lead` | 2027-01-15 |
+| Cap promotions at three a year | Layla | 2027-01-15 |
 
 ## Hand-off
-
 | To | What they do next | By |
 | --- | --- | --- |
-| `creative-director` | Review brand direction (6) | 2026-12-10 |
-| `performance-lead` | Review channels and forecast | 2026-12-10 |
-| `marketing-analyst` | KPI tree to events: plan v2 | 2026-12-14 |
-| `performance-lead` | Build `budget-allocation` | 2026-12-14 |
-| `crm-email-specialist` | Build the four flows | 2026-12-20 |
+| `creative-director` | Concepts from Audience and positioning | 2026-12-18 |
+| `performance-lead` | `budget-allocation` from the channel table | 2026-12-14 |
+| `marketing-analyst` | KPI tree to events: `measurement-plan` v2 | 2026-12-14 |
+| `project-manager` | Plan from `roadmap-90d` | 2026-12-21 |
+| `social-media-manager` | Calendar from `content-pillars` | 2026-12-21 |
+| `seo-specialist` | Arabic and English product pages | 2026-12-21 |
+| `ppc-specialist` | Meta, TikTok and search structure | 2026-12-21 |
+| `cro-specialist` | Gift-box landing page | 2026-12-21 |
+| `crm-email-specialist` | Four flows to consented contacts | 2026-12-21 |

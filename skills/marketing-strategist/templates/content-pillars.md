@@ -1,61 +1,57 @@
+# Template: content-pillars
+
+Built by the [pillars playbook](../playbooks/content-pillars-campaigns.md).
+The whole structure sits in the block below. Each section is a `##`
+heading; under it, one line per field says what a senior fills in. The
+Social Media Manager builds the `content-calendar` from the pillar and
+campaign rows; the Creative Director turns ideas into concepts; the
+Copywriter drafts from the topics and constraints.
+
+```
 # Content pillars (`content-pillars`)
 
-- Client: <client>
-- Version: v<n>, <YYYY-MM-DD>
+- Client: client name
+- Version: v<n>, YYYY-MM-DD
 - Author: `marketing-strategist`
 - Status: draft | in review | changes requested | signed off | superseded
 - Built from: `marketing-strategy` v<n>, `research-dossier` v<n>
-- Sign-off: `account-manager`, <date>
+- Sign-off: `account-manager`, YYYY-MM-DD
 
-Built by the [pillars playbook](../playbooks/content-pillars-campaigns.md).
-It feeds the Social Media Manager's `content-calendar`, the Creative
-Director's concepts and the Copywriter's drafts.
+## Purpose and mix
+- The strategy objective the content serves, in one line.
+- Stage split table: Stage | Share % | Reason (reach, consideration,
+  conversion, retention; the shares sum to 100%).
+- Platforms table: Platform | Job | Languages.
 
-## 1. Purpose and mix
-- The strategy objective the content serves; the stage split (reach,
-  consideration, conversion, retention) with reasoning.
-- Languages and platforms with the job for each.
+## Pillars
+- Pillar table: Pillar | Segment | Entry points | Stage | KPI | Target.
+  Three to five rows; each name is a customer situation.
+- Per pillar: purpose, proof sources, formats, ten topics, constraints
+  (claims, sign-offs, consent, language).
 
-## 2. Pillars (three to five)
-For each pillar, one block:
-- Name (a customer situation) and one-line purpose.
-- Target segment and category entry points owned.
-- Funnel stage and channels.
-- Proof sources: who can speak, what data, which customers.
-- Formats that suit it; topics list of ten.
-- Constraints: claims, sign-offs, consent, language.
-- KPI and what success looks like.
+## Campaign ideas
+- Idea table: Idea | Organising idea | Entry point | Window (dates) |
+  Channels | KPI and baseline.
+- Score table: Idea | Reach | Fit | Proof | Effort | Sign-off risk, each
+  scored 1 to 5.
 
-## 3. Campaign ideas (next three quarters)
-For each idea, a block:
-- Name and organising idea in one sentence.
-- Entry point, audience, mechanism (story, offer, event, proof).
-- Calendar window and channels; effort; sign-off risk.
-- KPI and baseline; test it carries.
-- Score: reach potential, positioning fit, proof, effort, sign-off risk.
+## Test slate
+- Table: Hypothesis | Metric | Stop rule.
 
-## 4. Test slate
-- Hypotheses on hook, format, offer or language, with metric and stop
-  rule.
-
-## 5. Voice notes for the Creative Director
+## Voice notes
 - Tone, words to use and avoid, Arabic approach, mandatory elements.
 
-## 6. What we will not make
-- Formats or topics ruled out and why.
+## Not making
+- Formats or topics ruled out, each with the reason.
 
 ## Open items
-
 | Item | Owner | Due |
-| --- | --- | --- |
-| Claims register items awaiting sign-off | | |
-| Consent or permit checks before any campaign | | |
-| Risks to ideas (capacity, approvals) | | |
+Claims awaiting sign-off; consent or permit checks before any campaign;
+risks to ideas (capacity, approvals). One row each, each with a date.
 
 ## Hand-off
-
 | To | What they do next | By |
-| --- | --- | --- |
-| `social-media-manager` | Build the `content-calendar` | |
-| `creative-director` | Turn campaign ideas into concepts | |
-| `copywriter` | Draft pillar posts and long pieces | |
+`social-media-manager`: build the `content-calendar`.
+`creative-director`: concepts from the campaign ideas.
+`copywriter`: draft from the topics and constraints.
+```

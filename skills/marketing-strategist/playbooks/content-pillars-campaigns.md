@@ -9,7 +9,8 @@ Strategy and positioning are agreed; before the first content calendar.
 
 ## Inputs
 
-Artifacts consumed: `research-dossier`, `marketing-strategy`.
+Artifacts consumed: `research-dossier`, `marketing-strategy`,
+`keyword-map` (clusters with demand, for topic lists).
 
 Positioning and message hierarchy, segments and entry points, search
 demand, competitor content themes, the client's real expertise and

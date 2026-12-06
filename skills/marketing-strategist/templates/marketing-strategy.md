@@ -1,78 +1,96 @@
+# Template: marketing-strategy
+
+Built by the [strategy document playbook](../playbooks/strategy-document.md).
+The strategy owns the KPI tree; `measurement-plan` v2 maps it to events.
+The whole structure sits in the block below. Each section is a `##`
+heading; under it, one line per field says what a senior fills in, and
+tables are written with their column names. Other agents read these
+fields as data, so keep them as rows, not prose: the total monthly
+budget and each channel's budget in AED, the KPI tree, the targets, the
+message hierarchy, the claims register, the funnel table and the revenue
+bridge per scenario. At most three objectives.
+
+```
 # Marketing strategy (`marketing-strategy`)
 
-- Client: <client>
-- Version: v<n>, <YYYY-MM-DD>
+- Client: client name
+- Version: v<n>, YYYY-MM-DD
 - Author: `marketing-strategist`
 - Status: draft | in review | changes requested | signed off | released
 - Built from: `client-brief` v<n>, `measurement-plan` v1,
   `research-dossier` v<n>
-- Reviews: `creative-director`: agree | change | object, <date>;
-  `performance-lead`: agree | change | object, <date>;
-  `managing-director`: <verdict>, <date> (only when the strategy is major)
-- Sign-off: `account-manager`, <date>
-- Client approval: <name and role>, <date>, <where the proof is>
-- Release: <who>, <date>, level <n> | standing release <name>
-
-Built by the [strategy document playbook](../playbooks/strategy-document.md).
-The strategy owns the KPI tree; `measurement-plan` v2 maps it to events.
+- Reviews: `creative-director`: agree | change | object, YYYY-MM-DD;
+  `performance-lead`: agree | change | object, YYYY-MM-DD
+- Sign-off: `account-manager`, YYYY-MM-DD
+- Approval: `managing-director`, YYYY-MM-DD
+- Client approval: name and role, YYYY-MM-DD, where the proof is
+- Release: who, YYYY-MM-DD, level <n> | standing release name
 
 ## Page one: the strategy on a page
 - Situation: two sentences and the key number.
 - Diagnosis: the obstacle and its cause.
 - Guiding policy: what we will do and what we will not do.
-- Actions: three to five, in sequence, each with an owner.
-- Targets: floor, target, stretch, with dates.
-- Budget and the first 30 days.
+- Actions table: Action | Owner | Date; three to five rows, in order.
+- Total monthly budget: amount in AED, media only, and the first 30 days.
 
-## 1. Objectives and KPI tree
-- Business goal in money and date; marketing objectives (at most 3).
-- The tree to channel KPIs with baseline, floor, target, stretch and
-  basis beside each number; leading and lagging pairs; guardrails.
-  Names and formulas come from the measurement pack.
+## Objectives and KPI tree
+- Business goal: amount, unit, date and source, in the client's terms.
+- Objectives table: Objective | Stage | Direction and size | Date. At
+  most three rows.
+- KPI tree table: KPI | Parent | Leading or lagging | Unit | Baseline |
+  Measure name. One row per node; the name is the measurement pack's.
+- Targets table: KPI | Floor | Target | Stretch | Date, each with basis.
+- Guardrails table: Guardrail | Limit | Why.
 
-## 2. Audience and positioning
-- Target and excluded segments with reasons.
-- Positioning statement; message hierarchy: promise, three reasons,
-  proof, calls to action per stage; language approach (Arabic, English).
-- Claims register: claims needing regulator or doctor sign-off.
+## Audience and positioning
+- Target segments and excluded segments, each excluded one with a reason.
+- Positioning statement: target, frame, benefit and proof in one line.
+- Message hierarchy table: Level | Message | Proof. Levels: promise,
+  reason 1 to 3, call to action per journey stage.
+- Language approach: Arabic, English and others, per segment.
+- Claims register table: Claim | Proof | Signed off by.
 
-## 3. Journey and channel plan
-- Journey map with durations and drop rates; the weakest step.
-- Table: channel, job, segment, message, KPI, budget, owner.
-- Channels considered and rejected, with the rule that rejected them.
+## Journey and channel plan
+- Journey map table: Step | Days | Drop % | Evidence grade.
+- The weakest step in one line, with the lost volume.
+- Channel table: Channel | Job | Segment | Message | KPI | AED a month |
+  Owner. The rows sum to the total monthly budget.
+- Rejected channels table: Channel | Rule it failed | Reason.
 
-## 4. Brand and activation balance
-- The split with its reasoning and the evidence grade
-  ([framework](../frameworks/brand-and-activation.md)).
+## Brand and activation balance
+- Split: reach % and conversion %, with the reasoning.
+- Evidence grade of the split: measured, benchmarked, inferred or assumed.
 
-## 5. Budget and forecast
-- Funnel table and three scenarios, each with its revenue bridge; cost per
-  customer; break-even and payback on contribution; binding constraint;
-  decision triggers for scale, hold and stop.
+## Budget and forecast
+- Funnel table: Stage | Rate | Source | Grade.
+- Unit economics on contribution: contribution per sale AED, break-even
+  return on ad spend, target cost per customer AED, payback months.
+- Revenue bridge table, one block per scenario (pessimistic, base,
+  optimistic): Scenario | Line | AED a month, ending with the total.
+- Binding constraint: what limits results, with the number.
+- Decision triggers table: Trigger | Number | Action (scale, hold, stop).
 
-## 6. Offer and pricing
-- Offer changes proposed and tests; cost in the forecast.
+## Offer and pricing
+- Offer change proposed, its cost in the forecast, and the test.
 
-## 7. Test-and-learn agenda
-- Assumption list with grade, impact, uncertainty; first five tests.
+## Test-and-learn agenda
+- Assumptions table: Assumption | Grade | Impact 1-5 | Uncertainty 1-5.
+- First five tests table: Test | Hypothesis | Metric | Stop date.
 
-## 8. Reporting rhythm
-- Weekly operating check, fortnightly client update, day-45 and day-90
-  reviews, and who decides what.
+## Reporting rhythm
+- Weekly check day, fortnightly client update, day-45 and day-90
+  review dates, and who decides what.
 
 ## Open items
-
 | Item | Owner | Due |
-| --- | --- | --- |
-| Risk: risk, early signal, response | | |
-| Decision the client must take, with date | | |
-| Dependency: what blocks what | | |
+Risks with early signal and response; decisions the client must take;
+dependencies. One row each, each with a date.
 
 ## Hand-off
-
 | To | What they do next | By |
-| --- | --- | --- |
-| `creative-director` | Review brand direction (sections 2, 4) | |
-| `performance-lead` | Review channel plan (3, 5); `budget-allocation` | |
-| `marketing-analyst` | Map the KPI tree to events: `measurement-plan` v2 | |
-| `marketing-strategist` | Write `roadmap-90d`, `content-pillars` | |
+`creative-director` and `performance-lead`: review (sections named).
+`marketing-analyst`: KPI tree to events, `measurement-plan` v2.
+`project-manager`: roadmap and plan. `social-media-manager`: calendar.
+`seo-specialist`, `ppc-specialist`, `cro-specialist` and
+`crm-email-specialist`: channel sections for their own plans.
+```

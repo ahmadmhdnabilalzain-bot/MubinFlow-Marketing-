@@ -9,7 +9,8 @@ New account, a positioning change, or a competitor move reported in the
 
 ## Inputs
 
-Artifacts consumed: `client-brief`; `research-dossier` (in progress).
+Artifacts consumed: `client-brief`; `research-dossier` (in progress);
+`keyword-map` (rival and client rankings, when it exists).
 
 `client-brief` (the client's named rivals), search data, ad libraries,
 review pages, rivals' sites and price lists. Tools: see [tools](../tools.md).

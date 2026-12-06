@@ -67,6 +67,14 @@ measurement pack; dates and permits link to uae-market and compliance;
 learning-phase volumes point to the ppc-specialist pack. Sources that
 became links to a home were removed.
 
+## Final round (2026-12-06)
+
+Templates hold their whole structure in one fenced block. Examples carry
+their template's headings in the same order; a fifth example, a research
+dossier for Daleel Home Care, was written so every artifact has one.
+The strategy template gained rows for the KPI tree, targets, message
+hierarchy, claims register, channel budgets, funnel and revenue bridges.
+
 ## What remains
 
 - Several facts rest on pages that could not be fully read and are
