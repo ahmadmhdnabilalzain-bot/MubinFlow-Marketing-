@@ -1,63 +1,76 @@
-# Template: creative direction (`creative-direction`)
+# Template: creative-direction
 
-- Client: <client>
-- Version: v<n>, <YYYY-MM-DD>
+The campaign concept document. The account manager signs it off, then
+prepares it for the client; client approval and release follow. Length:
+six to ten pages or screens. Each field line says what a senior fills
+in; write "Not known:" and how it will be found where a fact is
+missing, or "Not applicable:" and why.
+
+```
+# Creative direction (`creative-direction`)
+
+- Client: client name
+- Version: v<n>, YYYY-MM-DD
 - Author: `creative-director`
-- Status: draft | in review | changes requested | signed off |
-  released | superseded
+- Status: draft | in review | changes requested | signed off | released |
+  superseded
 - Built from: `creative-brief` v<n>, `marketing-strategy` v<n>,
   `content-pillars` v<n>, `research-dossier` v<n>
-- Sign-off: `account-manager`, <date>
-- Client approval: <name and role>, <date>, <where the proof is>
-- Release: <who>, <date>, level <n> | standing release <name>
+- Sign-off: `account-manager`, YYYY-MM-DD
+- Client approval: name and role, YYYY-MM-DD, where the proof is
+- Release: who, YYYY-MM-DD, level <n> | standing release name
 
-The concept document. It goes to the account manager for sign-off, then
-to the client. Length: six to ten pages or screens.
+## Summary
+The idea in three lines: territory, idea, what the audience will do.
 
-## Structure
+## The problem
+Objective, audience, obstacle and insight, citing the strategy lines.
 
-1. **Summary.** The idea in three lines: territory, idea, what the
-   audience will do. A senior fills in the line they would say aloud
-   in the lift.
-2. **The problem.** Objective, audience, obstacle, the insight, with
-   the strategy lines cited by name.
-3. **Territories explored.** Three, each with a name, a one-line truth,
-   a tone, a score on each gate
-   ([idea evaluation](../frameworks/idea-evaluation.md)) and why it
-   was kept or dropped.
-4. **The idea.** Headline, the device that repeats, why it is
-   distinctive (the swap test result), what stays fixed.
-5. **The story.** The lead film or sequence in beats
-   ([story structures](../frameworks/story-structures.md)).
-6. **Executions by channel.** Table or list: asset id (as in the
-   brief), channel, format, language, hook, message, call to action,
-   owner. Three hero executions plus the
-   content system
-   ([platform-native](../frameworks/platform-native-creative.md)).
-7. **Arabic and English.** How each language is written; where Arabic
-   leads; the lockups used.
-8. **Look and sound.** Imagery, colour use, typography, motion, music
-   or sonic device ([imagery and motion](../frameworks/imagery-motion.md)).
-9. **Fixed and flexible.** What may never change; what each team may
-   adapt.
-10. **Rights and cultural record.** Each asset type with licence
-    status; each cultural check with reviewer and date.
-11. **Production and budget.** Plan, outputs, estimate, options at two
-    scopes.
-12. **Testing plan.** The hypothesis and variables with the performance
-    team ([creative testing](../playbooks/creative-testing.md)).
+## Territories explored
+Three territories, each with a name, a one-line truth, a tone, a score
+of 0 to 3 on each gate, and why it was kept or dropped.
 
-Risks and the decision wanted from the client (approve, choose, or
-notes by a date) are rows of Open items.
+## The idea
+Headline, the repeating device, the swap-test result, what stays fixed.
+
+## The story
+The lead film or sequence in beats, with seconds per beat.
+
+## Executions by channel
+| Asset id | Channel | Type | Ratio | Language | Hook | Call to action |
+|---|---|---|---|---|---|---|
+One row per execution. Asset id: the creative id; type: img, vid, car or
+doc; ratio: 1x1, 4x5, 9x16 or 16x9; hook: the line or image in the
+first 3 seconds or the first frame.
+
+## Arabic and English
+How each language is written, where Arabic leads, the lockups used.
+
+## Look and sound
+Imagery, colour use, typography, motion, music or sonic device.
+
+## Fixed and flexible
+What may never change, and what each team may adapt.
+
+## Rights and cultural record
+Each asset type with licence status; each cultural check with the
+reviewer and YYYY-MM-DD.
+
+## Production and budget
+Plan, outputs, estimate in AED, options at two scopes.
+
+## Testing plan
+The hypothesis, the one variable, the primary metric and the stop date.
 
 ## Open items
-
 | Item | Owner | Due |
 |---|---|---|
-| Question, dependency or risk | `agent` | date |
+Risks, decisions still wanted from the client, dependencies; owner an
+agent id or a named person's role; due YYYY-MM-DD.
 
 ## Hand-off
-
 | To | What they do next | By |
 |---|---|---|
-| `agent` | action | date |
+`copywriter`, `graphic-designer`, `social-media-manager`: what each
+does next; YYYY-MM-DD.
+```

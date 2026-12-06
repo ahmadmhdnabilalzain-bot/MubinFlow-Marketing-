@@ -37,7 +37,8 @@ asset's source log; client contracts.
    swapped for a licensed one. Never use a trending sound in an ad.
 5. **People.** Photographing or filming identifiable people needs
    consent; an image is personal data and consent must be provable and
-   withdrawable [S32]. The cybercrime law's privacy offence covers
+   withdrawable [S32]. The cybercrime law's privacy offence (online
+   content file of the [compliance](../../compliance/SKILL.md) pack) covers
    photographing third parties when done with the intention of
    invading private or family life without consent [S33]. Our working
    rule goes further: a signed consent form for everyone identifiable

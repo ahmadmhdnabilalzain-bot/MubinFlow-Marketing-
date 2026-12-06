@@ -4,10 +4,12 @@
 - Version: v1, 2027-04-14
 - Author: `creative-director`
 - Status: changes requested
-- Built from: `design-deliverable` c0207 v02 (Reels 9x16, Arabic),
-  `creative-brief` "The technician has a name"
+- Built from: `design-deliverable` v02 (asset c0207) and
+  `creative-brief` v1 ("The technician has a name")
 
-Decision: DECLINE. Asset id c0207, placement Instagram Reels 9:16,
+## Decision
+
+Decline. Asset id c0207, version v02, placement Instagram Reels,
 language Arabic.
 
 ## What works
@@ -15,7 +17,7 @@ language Arabic.
 The opening shot of the technician Yusuf at the door, smiling, with
 his name on screen in the first second. It carries the idea; keep it.
 
-## Issues, ranked
+## Issues
 
 1. **Brief fit.** The brief's proposition is "you know who is coming,
    when, and what it costs". The ad's closing line is "أفضل خدمة تكييف
@@ -74,4 +76,6 @@ manager checks it with Khalid before release.
 | To | What they do next | By |
 |---|---|---|
 | `graphic-designer` | Resubmit; limited re-review | 2027-04-16 |
+| `copywriter` | Re-check the Arabic line in v03 | 2027-04-16 |
+| `social-media-manager` | Hold the slot until v03 is signed off | 2027-04-16 |
 | `account-manager` | Informed; client-facing after v03 | 2027-04-16 |

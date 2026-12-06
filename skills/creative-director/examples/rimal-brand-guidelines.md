@@ -3,16 +3,16 @@
 - Client: Rimal Roastery (fictional), Al Quoz, Dubai
 - Version: v1, 2026-12-10
 - Author: `creative-director`
-- Status: in review
+- Status: signed off
 - Built from: `marketing-strategy` v1, `research-dossier` v1,
   `copy-deliverable` v1 (verbal identity section)
-- Sign-off: `account-manager`, pending
+- Sign-off: `account-manager`, 2026-12-17
 
 This is the working summary set; the full file carries the logo files
-and templates. The copywriter drafted section 9; the creative director
-owns and signs the whole.
+and templates. The copywriter drafted the Voice and messaging
+section; the creative director owns and signs the whole.
 
-## 1. Purpose and personality
+## Purpose and personality
 
 - Purpose: make fresh speciality coffee an ordinary pleasure in the
   UAE.
@@ -20,7 +20,7 @@ owns and signs the whole.
 - Personality: knowledgeable, not snobbish; warm, not chatty;
   precise, not fussy.
 
-## 2. Logo system
+## Logo system
 
 - Versions: horizontal wordmark (primary), stacked, compact mark (an
   "R" inside a roast-date stamp ring), wordmark only.
@@ -36,7 +36,7 @@ owns and signs the whole.
   scrim.
 - Files: SVG, PDF, PNG; positive, reversed, one-colour.
 
-## 3. Distinctive assets
+## Distinctive assets
 
 1. The roast-date stamp (lead asset): appears on every bag, ad and
    post. Rule: always shows the real roast date.
@@ -46,7 +46,7 @@ Proxy test on five recent assets: stamp recognised 4 of 5, colour
 3 of 5, wordmark 1 of 5
 ([distinctive assets](../frameworks/distinctive-assets.md)).
 
-## 4. Colour
+## Colour
 
 - Core: burnt orange C8682F. Neutral: roast black 1B1613 and cream
   F5EEE3. Accent: leaf green 3C6E47, used on subscription items only.
@@ -57,7 +57,7 @@ Proxy test on five recent assets: stamp recognised 4 of 5, colour
 - Banned: orange text under 24 px; green and orange adjacent without
   a neutral between them (colour-blind merge) [S9].
 
-## 5. Typography
+## Typography
 
 - Latin: IBM Plex Sans (headings 700, body 400). Arabic: IBM Plex Sans
   Arabic with matching weights; both under the SIL OFL, which permits
@@ -69,14 +69,14 @@ Proxy test on five recent assets: stamp recognised 4 of 5, colour
 - No letter-spacing on Arabic [S3]. Western numerals in prices and
   phone numbers.
 
-## 6. Layout
+## Layout
 
 Eight-column grid, 64 px margins, left aligned for English and right
 aligned for Arabic; paragraphs of three lines or more align to their
 own language [S5]. Reels and Stories: keep text inside the platform's
 own safe-zone template; check in the platform preview.
 
-## 7. Imagery
+## Imagery
 
 - Subjects: hands, beans, steam, real customers at home, real
   roasters at work; never staged "coffee lifestyle" with models.
@@ -86,14 +86,14 @@ own safe-zone template; check in the platform preview.
   stock flat-lays with laptop and croissant.
 - Rule: every product image shows the roast date stamp.
 
-## 8. Motion and sound
+## Motion and sound
 
 Principle: "quick, confident, no bounce". Logo reveal 1.2 seconds,
 ends on a static frame for a second. Sonic asset: a two-note crack
 sound at the roast-date reveal. Subtitles on every video in Arabic
 and English.
 
-## 9. Voice and messaging
+## Voice and messaging
 
 - Traits: knowledgeable, not snobbish; warm, not chatty; precise, not
   fussy.
@@ -106,13 +106,20 @@ and English.
 - Words to use: roasted, fresh, delivered; avoid: premium, artisan,
   best, world-class.
 
-## 10. Rights
+## Templates and applications
+
+Locked Canva templates for five assets, each in Arabic and English:
+Instagram post (4x5), Story (9x16), paid ad (1x1), email header (600 px
+wide) and a one-page price list (A4). Mock-ups show the compact mark on
+a bag, the stamp on a box and the post on a phone.
+
+## Rights
 
 Fonts under the SIL OFL; stock not used; music from the platform's
 commercial library [S20]; photographers sign a written assignment
 naming the right, purpose, duration and place [S35].
 
-## 11. Governance
+## Governance
 
 Spot check ten assets a month; the founder, Layla, gives client
 approval to new campaign directions; locked Canva templates for five
@@ -132,3 +139,5 @@ assets; change log kept with the file.
 |---|---|---|
 | `graphic-designer` | Build five locked templates | 2026-12-22 |
 | `copywriter` | Write to the voice section | 2026-12-17 |
+| `social-media-manager` | Use the locked templates | 2026-12-22 |
+| `web-developer` | Apply colour, type and logo to the site | 2026-12-23 |
