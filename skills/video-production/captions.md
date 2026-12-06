@@ -1,0 +1,88 @@
+# Captions and subtitles in Arabic and English
+
+Read when producing captions, translating speech or choosing between
+burned-in text and a caption file. The agent produces transcripts,
+timed caption files and burned-in versions; a native speaker checks
+Arabic before release.
+
+Verified: 2026-12-06
+
+## Terms
+
+- **Captions** show speech and key sounds in the same language as the
+  audio. **Subtitles** translate speech into another language.
+- **Burned-in (open)** text is part of the picture; it cannot be
+  switched off. **Sidecar (closed)** files (SRT or WebVTT) are loaded
+  by the platform or player and can be switched on or off.
+
+## Which to use
+
+- Short vertical video on Reels, TikTok and Shorts: burn in, styled
+  and placed by the editor, because the in-app caption styles differ
+  and many viewers watch muted. TikTok advises captions or on-screen text so the story
+  lands without sound [S33].
+- Videos on YouTube or a website: upload a sidecar file so the text
+  is searchable, translatable and can be switched off. YouTube takes
+  uploaded files, typed transcripts that auto-sync, and automatic
+  captions [S31].
+- Both: burn in for the vertical cut, sidecar for the long cut.
+- Accessibility: WCAG asks for captions for prerecorded video with
+  audio (Level A) [S8] and captions for live video at Level AA [S11];
+  burned-in text alone does not let users resize or recolour it, so
+  also provide a sidecar file or transcript where the platform
+  allows.
+
+## Workflow
+
+1. Transcribe the final audio; machine transcripts are a draft. Done
+   when every word matches the speech.
+2. Correct names, numbers, brands and Arabic diacritic-sensitive
+   words; read the whole file against the audio. Done when a
+   native speaker has checked the Arabic.
+3. Time the lines: no more than 2 lines, about 37 to 42 characters
+   per line, and a reading speed under about 17 characters a second
+   [judgment]. The BBC guideline suggests 160 to 180 words a minute
+   and at least about 0.3 seconds per word [S29].
+4. Break lines at phrases, not mid-phrase; keep a name or a number on
+   one line.
+5. Style: sans-serif font with Arabic support, white text with a
+   dark outline or a solid bar; check contrast.
+6. Place outside the platform's interface zones (platform-specs).
+7. Export burned-in and sidecar versions; test on a phone.
+
+## Arabic and English together
+
+- Match the caption language to the spoken language; add a second
+  language only when the audience needs it. Two full lines of text on
+  a vertical frame cover the picture; use one language burned in and
+  the other as a sidecar track when possible.
+- Arabic text runs right to left; punctuation, numerals and Latin
+  words inside Arabic lines can flip order. Check every line visually
+  after rendering because some editors shape Arabic incorrectly
+  (letters disconnected or reversed). [judgment]
+- Use Arabic-capable fonts; confirm the font has the glyphs and the
+  correct joining. Do not use all caps equivalents or letter spacing
+  on Arabic; spacing breaks connected letters. [judgment]
+- Gulf audiences mix Arabic and English; caption the speech as
+  spoken (code-switching included) rather than translating the
+  Arabic into English. [judgment]
+- Numbers: follow the client style for Arabic-Indic or Western
+  digits and keep one style per video. [judgment]
+- Gloss any transliterated brand names; keep the brand in the form
+  on the packaging.
+
+## Tools
+
+Remotion treats captions as a typed object, can import .srt and
+.vtt files, transcribe audio, display captions in a video and export
+subtitles as burned-in text or as .srt [S22]. For speech to text,
+use a model with Arabic support and confirm on a sample before
+committing.
+
+## Failure modes
+
+- Captions cover the product or a face: move or reduce.
+- Captions auto-generated with errors in names and dialect: always
+  review.
+- Timing drift after the edit changed: regenerate after the final cut.
+- Sidecar file with the wrong language tag: set the language code.

@@ -1,0 +1,104 @@
+# AI-generated video, voice and avatars
+
+Read when generating or cloning video, voice or presenters, or
+when a client asks for AI content. The agent can generate drafts and
+final clips with approved tools; a person approves likeness, rights
+and release.
+
+Verified: 2026-12-06
+
+## When AI helps and when it does not
+
+Helps: concept visuals and animatics, B-roll of generic scenes,
+backgrounds, product-in-scene mockups clearly labelled, translation
+and dubbing of the client's own speech, Arabic and English voice-over
+of an approved script, captions, clean-up (noise, upscaling).
+
+Does badly (check every output): hands, text and logos, Arabic
+lettering, accurate product details, real places, real UAE dress and
+cultural detail, consistent faces across shots, long continuous
+shots, physical cause and effect, small crowds with identical
+faces. Failure rate is high enough that the agent generates several
+takes and selects. [judgment]
+
+## Workflow
+
+1. **Decide the use.** Is a real person or the real product needed?
+   If yes, film it; AI cannot show the true product, treatment or
+   result (see [compliance](../compliance/SKILL.md)).
+2. **Write the prompt** as subject, action, setting, camera, light,
+   style, duration, and the negatives (no text, no logos). Done when
+   the prompt names each.
+3. **Generate three to five takes per shot**; keep the best and log
+   tool, model, date, prompt and seed. Done when the log is saved.
+4. **Quality check** frame by frame at full size: faces, hands, text,
+   products, continuity, impossible physics, cultural errors, clothing
+   and gender norms. Reject anything that would embarrass the client.
+5. **Rights check**: tool terms allow commercial use; no real person's
+   face or voice used without written consent; no brand marks of
+   others; the output is not a copy of existing work.
+6. **Disclose** as required (below).
+7. **Hand to a person** for release.
+
+## Disclosure and labels
+
+- **YouTube** requires creators to disclose content that is
+  realistic and made or meaningfully altered with AI, such as
+  generated footage of a real place or people saying things they did
+  not say; beauty filters, colour, caption creation, script help and
+  cloning one's own voice for dubs do not need it. AI-generated music
+  does [S6]. The setting is "AI use" in YouTube Studio [S6].
+- **Meta** adds "AI info" labels when it detects industry signals or
+  when people disclose AI use [S14]. From 2 December 2026, unlabelled
+  realistic AI content, and in some cases profiles that post it,
+  becomes ineligible for recommendations, and creators are notified
+  when reach is limited [S14]. Instagram's publishing API has an
+  `is_ai_generated` flag to self-disclose [S12].
+- **TikTok** requires labels on AI-generated content that shows
+  realistic scenes or people, offers a labelling tool, auto-labels
+  content made with its own AI effects, and reads Content Credentials
+  (C2PA) from other tools [S27]. TikTok also does not allow AI
+  content with the likeness of people under 18, or of adult private
+  figures without permission [S27].
+- **Watermarks**: some tools embed invisible watermarks; Google
+  SynthID, for example, marks AI-generated images, video, audio and
+  text and is meant to survive cropping, filters and compression
+  [S28]. Do not remove watermarks or metadata.
+- House rule: label any realistic AI video, voice or person on every
+  platform in the caption and with the platform tool. State "made with
+  AI" in a plain line when a viewer could mistake it for real. [judgment]
+- The UAE media regulator's content standards also apply to AI content;
+  see [compliance](../compliance/SKILL.md).
+
+## Voice and avatars
+
+- Clone a voice only with a signed consent from the speaker covering
+  scope, languages, length and ads. ElevenLabs lets people report
+  voices used without consent and enforces its prohibited-use
+  policy [S30].
+- Avatar presenters: label them as AI; never present an AI avatar as
+  a doctor, adviser or customer. Healthcare and tax clients: no
+  AI person gives advice or a testimonial. [judgment]
+- Arabic voices: test dialect, stress and number reading with a
+  native speaker before release.
+
+## Rights
+
+- Output ownership and commercial use come from the tool's terms;
+  save the terms version with the log. Free tiers often bar
+  commercial use. [judgment]
+- Training data and similarity: do not prompt with an artist's or a
+  brand's name; do not use another creator's face.
+- UAE law: do not generate a real person's likeness without consent;
+  privacy rules apply to images (see
+  [permits-and-releases.md](permits-and-releases.md)).
+
+## Failure modes
+
+- Unlabelled realistic AI: limited reach on Meta [S14] and removal
+  risk elsewhere.
+- Product shown in AI that does not match the real item: complaints and
+  returns.
+- Voice that sounds like a famous person: remove.
+- Looping, warped Arabic text in a frame: remove or cover with real
+  text added in the edit.
