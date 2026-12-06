@@ -7,8 +7,8 @@ trace of a poor file, a variant set, or identity guidelines.
 
 ## Inputs
 
-`creative-direction` (concept), existing marks and files,
-`brand-guidelines` if any, usage list (where the logo appears).
+`creative-direction` (concept), existing marks and files, `brand-guidelines`
+if any, `creative-brief`, usage list (where the logo appears).
 
 ## Steps
 

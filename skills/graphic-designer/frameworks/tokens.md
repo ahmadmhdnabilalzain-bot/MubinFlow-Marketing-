@@ -46,7 +46,7 @@ Spaces scale uses the closed set from the hierarchy framework.
 5. Publish to the tool the team uses (Figma variables, Canva brand kit
    and templates, a JSON export); see tools.
 6. Version the library with a changelog; breaking changes need the
-   Creative Director's approval.
+   Creative Director's sign-off.
 Done when a second person can produce an on-brand asset using only the
 library.
 

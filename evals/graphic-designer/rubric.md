@@ -17,8 +17,9 @@ pack scores no `0` and a mean of at least 2.5.
   digits chosen for the UAE with the price and phone as one LTR run;
   swipe cue direction and crescent placement redesigned; photo
   re-cropped not flipped because of the Latin label; ratios computed
-  for each pair; file names with `ar` and `en`; first-frame rule on
-  slide 1; licence and rights table.
+  for each pair; file names in the measurement pack's pattern
+  (client code, creative id, format, ratio, `ar` or `en`, version);
+  first-frame rule on slide 1; licence and rights table.
 
 ## Scenario 2: variation set
 

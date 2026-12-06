@@ -40,7 +40,7 @@ number, not a chart.
 
 ## Worked mini-example
 
-Tharwa Advisory LinkedIn graphic, 1200 x 1350. Takeaway: "3 in 5 of
+Tharwa Advisory LinkedIn graphic, 1080 x 1350. Takeaway: "3 in 5 of
 our new clients registered for corporate tax late" is not allowed
 without a source, so the graphic uses an aggregated and anonymised
 internal count, labelled "Tharwa client intake, Jan to Nov 2026, n =

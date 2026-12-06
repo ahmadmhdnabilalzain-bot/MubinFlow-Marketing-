@@ -35,7 +35,7 @@ x-height impression at the sizes you set.
    English [S29]: a good neutral choice when the client has no brand
    face and wants a federal-feeling register [judgment].
 4. Brand-supplied Arabic faces win. If the brand has none, propose an
-   Arabic companion to the Latin face and record it for approval.
+   Arabic companion to the Latin face and record it for sign-off.
 
 ## Setting rules
 

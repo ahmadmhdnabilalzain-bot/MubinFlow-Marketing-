@@ -7,9 +7,10 @@ story, reel cover or carousel in a `content-calendar` slot.
 
 ## Inputs
 
-`creative-brief`, `creative-direction`, `brand-guidelines`,
-`copy-deliverable` (final copy, both languages), `video-brief` for
-covers. Placement list and safe zones from `platform-specs`.
+`creative-brief`, `creative-direction`, `brand-guidelines`, `copy-deliverable`
+(final copy, both languages), `video-brief` for covers, `content-calendar`
+(slot and date), `review-decision`. Placement list and safe zones from
+`platform-specs`.
 
 ## Steps
 
@@ -49,7 +50,7 @@ covers. Placement list and safe zones from `platform-specs`.
 ## Quality gate
 
 Squint test, 360 px preview, contrast ratios recorded, safe zones
-clear, same grid across slides, copy exactly as approved (a changed
+clear, same grid across slides, copy exactly as signed off (a changed
 word goes back to the Copywriter via the Creative Director).
 
 ## Output

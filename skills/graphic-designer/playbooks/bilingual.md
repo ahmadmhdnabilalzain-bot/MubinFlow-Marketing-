@@ -6,8 +6,8 @@ Any asset where Arabic appears, alone or beside English.
 
 ## Inputs
 
-`copy-deliverable` with Arabic and English written by the Copywriter
-(not machine translated in the design file), `brand-guidelines`,
+`copy-deliverable` with Arabic and English written by the Copywriter (not
+machine translated in the design file), `brand-guidelines`, `creative-brief`,
 `platform-specs`.
 
 ## Principle
