@@ -81,3 +81,8 @@
   carry its headings; assets are named in an Assets section.
 - Creative ids follow the measurement pack pattern and share one id per
   concept across languages.
+
+- Second examples pass: six examples now give one block per asset id and
+  language with the template's fields; claims logs are tables; owners and
+  dates follow standard version 6; the Ramadan example is split into an
+  email deliverable and a WhatsApp deliverable.
