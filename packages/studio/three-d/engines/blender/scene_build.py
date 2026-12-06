@@ -90,8 +90,8 @@ def variation_nodes(nt, bsdf, mat, base_rgb, rough):
         n = nt.nodes.new("ShaderNodeTexNoise")
         n.inputs["Scale"].default_value = 1.0 / vs
         n.inputs["Detail"].default_value = 5
-        n.inputs["W"].default_value = 3.7
         n.noise_dimensions = "4D"
+        n.inputs["W"].default_value = 3.7
         mx = nt.nodes.new("ShaderNodeMix")
         mx.data_type = "RGBA"
         mx.blend_type = "MULTIPLY"

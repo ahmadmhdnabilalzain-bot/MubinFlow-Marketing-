@@ -50,8 +50,11 @@ def add_camera(job, fps):
         key_path(focus, job["cameraFocus"], 0)
         cam.dof.use_dof = True
         cam.dof.focus_object = focus
-        # Lens radius r (cm) -> f-number: N = focal / (2 r), same units.
-        cam.dof.aperture_fstop = cam.lens / (2 * d["aperture"] * 10)
+        # Lens radius r (cm) -> f-number N = focal / (2 r). Cycles takes
+        # the focal length in mm as metres * 1e-3 of a Blender unit and
+        # ignores the scene's unit scale, so one unit (here 1 cm) is
+        # right when N = lens * 1e-3 / (2 r); measured on an edge.
+        cam.dof.aperture_fstop = cam.lens * 1e-3 / (2 * d["aperture"])
     return ob
 
 

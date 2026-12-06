@@ -44,7 +44,8 @@ export async function simulateRapier(c: Compiled): Promise<Tracks> {
     const [qx, qy, qz, qw] = ins.quaternion;
     const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic()
       .setTranslation(...ins.position).setRotation({ x: qx, y: qy, z: qz,
-        w: qw }).setLinearDamping(0.1).setAngularDamping(0.8)
+        w: qw }).setLinearDamping(o.physics.linearDamping)
+      .setAngularDamping(o.physics.angularDamping)
       .setCcdEnabled(true).setLinvel(...ins.velocity)
       .setAngvel({ x: ins.angular[0], y: ins.angular[1], z: ins.angular[2] }));
     const pts = Float32Array.from(c.meshes[ins.object]!.hull

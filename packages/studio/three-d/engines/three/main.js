@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { build } from "/engine/scene.js";
 import { finish } from "/engine/post.js";
 import { sampler, disc } from "/engine/sampling.js";
+import { hookAO, makeAO } from "/engine/ao.js";
 
 let S = null;
 
@@ -49,6 +50,15 @@ async function load(job, tracks, texBase, tracksIn) {
   const acc = new THREE.WebGLRenderTarget(W, H, { ...opts,
     depthBuffer: false });
   const world = await build(job, renderer, texBase);
+  const cs = job.shot.render.contactShadow;
+  const ao = cs ? makeAO(W, H, cs) : null;
+  if (ao) {
+    world.scene.traverse((o) => {
+      for (const m of [].concat(o.material ?? [])) {
+        if (m.isMeshPhysicalMaterial) hookAO(m, ao.hook);
+      }
+    });
+  }
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2),
     new THREE.ShaderMaterial({
       uniforms: { map: { value: rt.texture }, w: { value: 1 } },
@@ -62,7 +72,7 @@ async function load(job, tracks, texBase, tracksIn) {
     }));
   const cam = new THREE.PerspectiveCamera(job.shot.camera.fov, W / H, 1, 3000);
   S = { job, tracks: { ...tracks, ...job.kinematic }, renderer, rt, acc,
-    world, quad, cam, qscene: new THREE.Scene(), W, H,
+    world, ao, quad, cam, qscene: new THREE.Scene(), W, H,
     ortho: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), tracksIn };
   S.qscene.add(quad);
   const gl2 = renderer.getContext();
@@ -156,6 +166,12 @@ function frame(n, minPasses) {
     for (const it of world.items) place(it, S.tracks, f);
     lensCamera(f, u, shot);
     lightsAt(f, u);
+    if (S.ao) S.ao.hook.k.value = 0;
+    world.mirror?.update(renderer, world.scene, S.cam);
+    if (S.ao) {
+      S.ao.hook.k.value = 1;
+      S.ao.run(renderer, world.scene, S.cam, u[0] + s);
+    }
     renderer.setRenderTarget(rt);
     renderer.setClearColor(0x000000, 0);
     renderer.clear();

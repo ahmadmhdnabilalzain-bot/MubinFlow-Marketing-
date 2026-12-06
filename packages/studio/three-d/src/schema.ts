@@ -26,6 +26,9 @@ export const materialSchema = z.object({
   roughnessVariation: unit.default(0),
   colorVariation: unit.default(0),
   variationScale: pos.default(6),
+  /** Three.js: how strongly a flat floor reflects what stands on it
+   * (Blender gets its reflections from the glossy surface). */
+  mirror: unit.default(0),
   texture: z.string().min(1).optional(),
 }).strict();
 
@@ -76,6 +79,9 @@ const objectSchema = z.object({
     density: pos.default(0.7),
     friction: unit.default(0.6),
     restitution: unit.default(0.3),
+    /** Rolling resistance: beans on a slope stop instead of rolling on. */
+    linearDamping: z.number().min(0).default(0.1),
+    angularDamping: z.number().min(0).default(0.8),
   }).strict(),
 }).strict();
 

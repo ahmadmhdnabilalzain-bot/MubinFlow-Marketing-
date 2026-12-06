@@ -41,7 +41,6 @@ export function panelMesh(m: PanelModel): Mesh {
     prof.push([b - b * Math.sin(a), -z + b - b * Math.cos(a), Math.sin(a),
       -Math.cos(a), 1]);
   }
-  prof.push([b, -z, 0, -1, 1]);
   // Centre of the front face for a fan.
   mesh.positions.push(0, 0, z);
   mesh.normals.push(0, 0, 1);
@@ -88,7 +87,7 @@ export function panelMesh(m: PanelModel): Mesh {
 /** Material presets: body (rim and back) and the picture face. */
 export function panelParts(m: PanelModel, base: Material): {
   material: Material; texture?: string; glow?: number }[] {
-  const z = { colorJitter: 0,
+  const z = { colorJitter: 0, mirror: 0,
     clearcoat: 0, clearcoatRoughness: 0.1, bumpStrength: 0,
     bumpScale: 0.15, roughnessVariation: 0, colorVariation: 0,
     variationScale: 6, metallic: 0, roughness: 0.5, baseColor: "#101216" };

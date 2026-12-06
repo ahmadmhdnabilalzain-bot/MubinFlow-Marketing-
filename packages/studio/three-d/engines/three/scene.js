@@ -1,6 +1,7 @@
 // Builds the Three.js scene from a compiled shot (src/compile.ts).
 import * as THREE from "three";
 import { material, noiseTexture, partMaterial } from "/engine/materials.js";
+import { makeMirror } from "/engine/mirror.js";
 
 const col = (hex) => new THREE.Color(hex);
 
@@ -67,8 +68,9 @@ function addLight(l, scene) {
   }
   L.castShadow = l.castShadow;
   L.shadow.mapSize.set(2048, 2048);
-  L.shadow.camera.near = 5;
-  L.shadow.camera.far = 600;
+  // A tight depth range keeps the shadow exact where objects touch.
+  L.shadow.camera.near = Math.max(2, d * 0.25);
+  L.shadow.camera.far = d * 4;
   L.shadow.bias = -0.0004;
   L.shadow.normalBias = 0.03;
   L.target.position.set(...l.target);
@@ -76,10 +78,24 @@ function addLight(l, scene) {
   return L;
 }
 
+/** Light bounced up from the floor: a dim panel of the floor's colour. */
+function withBounce(job) {
+  const s = job.shot.surface, b = job.backdrop;
+  const base = b && !b.unlit ? b.mesh.colors.slice(0, 3).map((v) =>
+    Math.round(v * 255).toString(16).padStart(2, "0")).join("")
+    : s?.material.baseColor.slice(1);
+  if (!base || (b && b.unlit)) return job.environment;
+  const total = job.shot.lights.reduce((a, l) => a + l.intensity, 0);
+  const radiance = 0.3 * total * (1 - (s?.material.metallic ?? 0));
+  return { ...job.environment, panels: [...job.environment.panels,
+    { position: [0, -150, 0], size: [500, 500], radiance,
+      color: "#" + base }] };
+}
+
 export async function build(job, renderer, texBase) {
   const shot = job.shot;
   const scene = new THREE.Scene();
-  const env = environment(renderer, job.environment);
+  const env = environment(renderer, withBounce(job));
   scene.environment = env.texture;
   scene.background = shot.render.transparent ? null : env.ambient;
   const noise = noiseTexture(shot.seed);
@@ -118,7 +134,7 @@ export async function build(job, renderer, texBase) {
     items.push({ mesh, mine: mine(o.id) });
   }
   const s = shot.surface;
-  let ground = null;
+  let ground = null, mirror = null;
   const seamless = job.backdrop && !job.backdrop.unlit;
   if (job.backdrop) addBackdrop(job, scene, noise);
   if (s && !seamless) {
@@ -132,7 +148,11 @@ export async function build(job, renderer, texBase) {
     ground.position.y = s.y;
     ground.receiveShadow = true;
     scene.add(ground);
+    if (s.material.mirror > 0 && !shot.render.transparent) {
+      mirror = makeMirror(ground, s.material, shot.canvas.width,
+        shot.canvas.height);
+    }
   }
   const lights = shot.lights.map((l) => addLight(l, scene));
-  return { scene, items, lights, ground };
+  return { scene, items, lights, ground, mirror };
 }

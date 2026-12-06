@@ -35,7 +35,7 @@ export function curvedBackdrop(o: {
   const total = prof.length;
   const stops = o.stops.map(([at, c]) => ({ at, c: hexRgb(c) }));
   const colour = (y: number) => {
-    const t = (y - o.y) / (o.radius + o.height);
+    const t = ((y - o.y) / (o.radius + o.height)) ** 0.55;
     let i = 0;
     while (i < stops.length - 2 && t > stops[i + 1]!.at) i++;
     const a = stops[i]!, b = stops[i + 1]!;
@@ -63,16 +63,18 @@ const PRESETS: Record<string, Material> = {
   paper: { colorJitter: 0,
     baseColor: "#d9d4c8", roughness: 0.9, metallic: 0, clearcoat: 0,
     clearcoatRoughness: 0.1, bumpStrength: 0.22, bumpScale: 0.12,
-    roughnessVariation: 0.12, colorVariation: 0.07, variationScale: 14 },
+    roughnessVariation: 0.05, colorVariation: 0.05, variationScale: 14,
+    mirror: 0 },
   stone: { colorJitter: 0,
     baseColor: "#8d8a85", roughness: 0.55, metallic: 0, clearcoat: 0.1,
     clearcoatRoughness: 0.4, bumpStrength: 0.3, bumpScale: 0.25,
-    roughnessVariation: 0.3, colorVariation: 0.16, variationScale: 9 },
+    roughnessVariation: 0.3, colorVariation: 0.16, variationScale: 9,
+    mirror: 0 },
   darkGloss: { colorJitter: 0,
     baseColor: "#0d0e11", roughness: 0.13, metallic: 0,
     clearcoat: 0.3, clearcoatRoughness: 0.08, bumpStrength: 0.05,
     bumpScale: 0.1, roughnessVariation: 0.07, colorVariation: 0.03,
-    variationScale: 18 },
+    variationScale: 18, mirror: 0.9 },
 };
 
 export function backdropFor(s: SetInput | undefined, floorY: number):
@@ -89,8 +91,8 @@ Backdrop | undefined {
   }
   return { unlit: true, material: base, mesh: curvedBackdrop({ y: s.y,
     radius: 90, back: s.backDistance, height: 400, width: 1800, floor: false,
-    stops: [[0, s.floor], [s.horizonHeight / 490 * 0.6, s.horizon],
-      [s.horizonHeight / 490 * 2, s.floor], [1, "#020203"]] }) };
+    stops: [[0, s.floor], [(s.horizonHeight / 490) ** 0.55, s.horizon],
+      [(6 * s.horizonHeight / 490) ** 0.55, "#050608"], [1, "#020203"]] }) };
 }
 
 /** The tabletop (and the floor of a set) as a surface material. */

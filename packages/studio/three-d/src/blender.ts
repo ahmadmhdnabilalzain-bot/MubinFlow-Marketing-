@@ -8,6 +8,7 @@ import { compileShot } from "./compile";
 import { framePath, type RenderOptions, type RenderResult,
   type ShotRenderer } from "./renderer";
 import type { ShotInput } from "./schema";
+import { simulateRapier } from "./sim-rapier";
 import { validateShot } from "./validate";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -50,9 +51,12 @@ export const blenderRenderer: ShotRenderer = {
     const args = [jobFile, o.outDir, "--frames",
       `${o.from ?? 1}:${o.to ?? c.frames}`, "--step", String(o.step ?? 1)];
     if (o.samples) args.push("--samples", String(o.samples));
-    if (o.tracks) {
+    // A pour is simulated once, in Rapier, and Blender draws the result.
+    const poured = c.instances.some((i) => i.spawn !== undefined);
+    const given = o.tracks ?? (poured ? await simulateRapier(c) : undefined);
+    if (given) {
       const tf = path.join(o.outDir, "tracks-in.json");
-      writeFileSync(tf, JSON.stringify(o.tracks));
+      writeFileSync(tf, JSON.stringify(given));
       args.push("--tracks", tf);
     }
     const t0 = Date.now();

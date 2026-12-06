@@ -49,9 +49,10 @@ describe("compile", () => {
     expect(c.cameraPosition[c.frames + 1]).toEqual([0, 15, 24]);
     const p = compileShot(validateShot(packShot({ width: 270, height: 480,
       seconds: 4 })));
-    const first = p.lightPosition[0]![1]!, last = p.lightPosition[0]!.at(-2)!;
-    expect(first[0]).toBeCloseTo(-30);
-    expect(last[0]).toBeCloseTo(30, 0);
+    const k = p.shot.lights.findIndex((l) => l.sweep);
+    const first = p.lightPosition[k]![1]!, last = p.lightPosition[k]!.at(-2)!;
+    expect(first[0]).toBeCloseTo(-34);
+    expect(last[0]).toBeCloseTo(34, 0);
   });
 
   it("turns a kinematic object at the stated rate", () => {

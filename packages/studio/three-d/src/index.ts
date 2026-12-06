@@ -3,6 +3,7 @@ export * from "./validate";
 export * from "./compile";
 export * from "./shapes";
 export * from "./shots";
+export * from "./shots2";
 export * from "./renderer";
 export * from "./studio-lights";
 export * from "./frames";

@@ -191,7 +191,8 @@ export function compileShot(input: Shot): Compiled {
   const cam = cameraPath(shot, frames);
   const instances = scatter(shot, r, 5);
   const set = input.set;
-  const backdrop = backdropFor(set, set && "y" in set ? set.y : 0);
+  const backdrop = shot.render.transparent ? undefined
+    : backdropFor(set, set && "y" in set ? set.y : 0);
   return { shot, frames, meshes, instances, parts,
     kinematic: kinematic(shot, instances, frames),
     environment: environmentFor(input), ...(backdrop ? { backdrop } : {}),
