@@ -58,10 +58,12 @@ moving. Measure displacement `d = distance in px / frames`.
 - Above 10 per cent of the frame width per frame, even blurred
   motion reads as a smear. Cut the distance, lengthen the
   duration, or cut instead of moving. [judgment]
-- Peak speed is `D x s / N` where `D` is the distance, `N` the
-  frames and `s` the steepest slope of the curve (easing file
-  gives `s` per curve). A 600 px move in 9 frames on a curve with
-  `s = 4` peaks at 267 px per frame: a strobe. Check every move.
+- The largest single-frame step is `D x m`, where `D` is the distance
+  and `m` the biggest share of the move the curve covers in one frame
+  (the easing file gives `m` per curve at 12 frames). A 600 px move in
+  12 frames on the standard curve has `m = 0.31`: a 184 px step, over
+  four times the unblurred limit. Check every move; cut `D`, lengthen
+  the move, or add blur.
 
 ## The principles, one by one
 

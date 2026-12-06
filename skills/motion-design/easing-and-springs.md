@@ -23,29 +23,32 @@ cheat sheet, useful for naming a curve in a hand-off [S45].
 
 ## The curve library
 
-Output `e` at progress 0.1, 0.25, 0.5 and 0.75, and the steepest
-slope `s` (computed from the control points). Peak speed in pixels
-per frame is `D x s / N`. [judgment on the choices]
+Output `e` at progress 0.1, 0.25, 0.5 and 0.75, and `m`: the largest
+share of the move covered in a single frame when the move lasts 12
+frames (computed from the control points). The largest step in pixels
+is `D x m`; keep it at 4 per cent of the frame width, or 10 per cent
+with motion blur ([principles-as-numbers.md](principles-as-numbers.md)).
+[judgment on the choices]
 
-- Standard `(0.2, 0, 0, 1)`: 0.16, 0.61, 0.88, 0.98; s 4.0.
+- Standard `(0.2, 0, 0, 1)`: 0.16, 0.61, 0.88, 0.98; m 0.31.
   Moves between two resting places. Material 3 token
   `easing-standard` [S19].
-- Standard decelerate `(0, 0, 0, 1)`: 0.45, 0.69, 0.89, 0.98; s 18.
+- Standard decelerate `(0, 0, 0, 1)`: 0.45, 0.69, 0.89, 0.98; m 0.41.
   Entrances from off screen. Very fast start: use at 12 frames or
   more, or the first frame jumps. Material token [S19].
-- Standard accelerate `(0.3, 0, 1, 1)`: 0.03, 0.13, 0.37, 0.67; s 1.4.
+- Standard accelerate `(0.3, 0, 1, 1)`: 0.03, 0.13, 0.37, 0.67; m 0.12.
   Exits. Material token [S19].
 - Emphasized decelerate `(0.05, 0.7, 0.1, 1)`: 0.62, 0.83, 0.95, 0.99;
-  s 13.9. Hero entrances. 52 per cent of the travel happens in the
-  first tenth: needs 15 frames or more [S19].
+  m 0.58. Hero entrances. 62 per cent of the travel is done at a
+  tenth of the time: needs 15 frames or more, and short distances [S19].
 - Emphasized accelerate `(0.3, 0, 0.8, 0.15)`: 0.01, 0.04, 0.15, 0.41;
-  s 4.2. Hero exits that leave late and fast [S19].
+  m 0.27. Hero exits that leave late and fast [S19].
 - Linear `(0, 0, 1, 1)`: for fades, scrolls, conveyors and
   progress bars only [S19].
-- Exponential out `(0.16, 1, 0.3, 1)`: 0.49, 0.83, 0.97, 1.00; s 6.2.
+- Exponential out `(0.16, 1, 0.3, 1)`: 0.49, 0.83, 0.97, 1.00; m 0.43.
   A quiet, expensive-looking settle for type and cards.
 - Back-out overshoot `(0.34, 1.56, 0.64, 1)`: peaks at about 1.09
-  near p 0.55, then returns; s 4.6. Playful only.
+  near p 0.55, then returns; m 0.34. Playful only.
 
 12-frame move on the standard curve, progress per frame 1 to 12:
 0.10 0.41 0.61 0.73 0.82 0.88 0.92 0.95 0.98 0.99 1.00 1.00. The
