@@ -89,14 +89,6 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Gulfood 2027 dates
-## S19
-- title: ATM 2026 confirms revised September dates
-- publisher: RX Global
-- url: https://www.wtm.com/portfolio/en-gb/blog/press-releases/atm-2026-confirms-revised-september-dates.html
-- published: 2026-05-21
-- retrieved: 2026-12-06
-- tier: P
-- supports: Arabian Travel Market 2026 moved to September
 ## S22
 - title: Digital 2027: The United Arab Emirates
 - publisher: DataReportal (Kepios)
@@ -297,3 +289,11 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: P
 - supports: languages, peg, communities, working days, dialling codes
+## S59
+- title: Dubai Municipality launches Makani board for units
+- publisher: Dubai Municipality
+- url: https://www.dm.gov.ae/dubai-municipality-launches-makani-board-to-address-the-smartest-units-in-the-world/
+- published: 2020-10-17
+- retrieved: 2026-12-06
+- tier: P
+- supports: Makani address system extended to units

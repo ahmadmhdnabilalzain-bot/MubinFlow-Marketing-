@@ -16,7 +16,7 @@ are estimates until announced [S7][S8][S9]; see
   (estimate) [S8]; Gulfood 15 to 18 Mar [S18].
 - April: spring break 5 to 11 Apr [S15]; Dubai Esports and Games
   Festival 9 to 25 Apr [S17].
-- May: Arabian Travel Market from 3 May [S19]; Arafat Day and Eid
+- May: Arabian Travel Market from 3 May [unverified]; Arafat Day and Eid
   Al Adha about 15 to 18 May (estimate) [S9]; Eid events 13 to 23 May
   [S17].
 - June: Hijri New Year about Sun 6 Jun (estimate, one source) [S9];

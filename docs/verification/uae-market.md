@@ -21,7 +21,7 @@ their facts re-tagged unverified.
 - Media: media-platforms.md
 - Buying: buying-behaviour.md
 - Business: business-landscape.md
-- Geography: geography.md (unsourced)
+- Geography: geography.md (dialling, Makani sourced; names not)
 - Money: money.md
 - Tone: tone-imagery.md
 - Neighbours: neighbouring-markets.md
