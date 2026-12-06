@@ -41,11 +41,14 @@ large share of consumer lists.
 
 ## Worked mini-example
 
-Rimal Roastery: 9,400 contacts, 62 per cent on Apple Mail. Welcome
-email shows a 58 per cent open rate and 2.1 per cent click rate. The
-non-Apple open rate is 31 per cent. Report: "31 per cent real-open
-estimate, 2.1 per cent click, AED 3.40 revenue per recipient". The
-last figure decides whether the flow is working.
+Rimal Roastery: 6,100 contacts with consent on record; 62 per cent of
+opens come from Apple Mail. The welcome email shows a 58 per cent open
+rate and a 2.1 per cent click rate. Of every 100 recipients, 58 "open"
+and 36 of those opens are Apple's, so at most 22 per 100 are opens the
+platform can trust, and that is a floor because Apple users open too.
+Report: "22 per cent opens outside Apple (a floor), 2.1 per cent click,
+AED 3.40 revenue per recipient". The last figure decides whether the
+flow is working.
 
 ## Failure modes
 

@@ -48,8 +48,10 @@ fulfilled, delivered), approved copy, consent state.
 
 ## Decision points
 
-- Margin under 40 per cent: no discount in basket message 1; lead with
-  reminder and reassurance; discount only message 3. [judgment]
+- Contribution per order under 40 per cent of revenue (Rimal is 38.8):
+  no discount in basket message 1; lead with reminder and reassurance;
+  discount only message 3. Contribution method: the measurement pack,
+  unit economics file. [judgment]
 - Under 10,000 sends a month: skip browse abandonment; the volume cannot
   support learning.
 - Subscription customers: separate post-purchase path; exclude from

@@ -37,7 +37,7 @@ list at once. Diagnose and give the recovery plan.
 ## Scenario 5: the obvious answer is wrong (opens)
 
 Layla asks to send the "no opens in 90 days" group a final win-back and
-then delete them. 62 per cent of the list uses Apple Mail. Decide.
+then delete them. 62 per cent of opens come from Apple Mail. Decide.
 
 ## Scenario 6: the obvious answer is wrong (discounting)
 

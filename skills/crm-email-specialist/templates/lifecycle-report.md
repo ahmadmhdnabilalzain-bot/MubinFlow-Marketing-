@@ -1,13 +1,21 @@
-# Template: lifecycle-report
+# Lifecycle report (`lifecycle-report`)
 
-Artifact `lifecycle-report`: the monthly email, CRM and WhatsApp
-performance report. Signed off by the performance lead; read by the
-marketing analyst. One page of findings, then tables. Definitions
-follow [metrics after MPP](../frameworks/metrics-after-mpp.md).
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `crm-email-specialist`
+- Status: draft | in review | changes requested | signed off |
+  superseded
+- Built from: `lifecycle-map` v<n>, `email-campaign` v<n>,
+  `optimisation-plan` <week>
+- Sign-off: `performance-lead`, <date>
 
-## 1. Header
+The monthly email, CRM and WhatsApp performance report, read by the
+marketing analyst. One page of findings, then tables. Definitions follow
+[metrics after MPP](../frameworks/metrics-after-mpp.md).
 
-- Client, month, author, data cut-off date, version.
+## 1. Period
+
+- Month, data cut-off date.
 
 ## 2. Headline (three lines)
 
@@ -45,12 +53,17 @@ follow [metrics after MPP](../frameworks/metrics-after-mpp.md).
 
 - Each test: hypothesis, sample, result, decision.
 
-## 9. Risks and next month
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Each risk with its signal | <name> | <date> |
+| Inputs needed from other roles, by artifact id | <name> | <date> |
 
-- Risks with signals; planned flows and sends; inputs needed from other
-  roles by artifact id.
+Checks: every figure has a definition; no open-rate claim without the
+Apple caveat.
 
-## 10. Sign-off
-
-- Checks: every figure has a definition; no open-rate claim without the
-  Apple caveat; performance lead decision and date.
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `marketing-analyst` | Fold into the monthly report | <date> |
+| `performance-lead` | Decide the one request in the headline | <date> |

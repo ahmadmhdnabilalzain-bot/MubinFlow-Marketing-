@@ -1,18 +1,29 @@
-# Example: lifecycle-map for Rimal Roastery
+# Lifecycle map (`lifecycle-map`)
 
-Artifact `lifecycle-map`, version 1, for Layla (founder). Fictional
-client. Platform: Klaviyo on Shopify. Date of count: first working day
-of the engagement.
+- Client: Rimal Roastery (fictional)
+- Version: v1, 2027-01-12
+- Author: `crm-email-specialist`
+- Status: signed off
+- Built from: `marketing-strategy` v2, `measurement-plan` v2,
+  `access-checklist` v1
+- Sign-off: `performance-lead`, 2027-01-14
+- Release: Layla (founder), 2027-01-15, level 1; standing release for
+  flows F1 to F6, ending 2027-04-15
 
-## 1. Header
+Example for Layla. Platform: Klaviyo on Shopify. Date of count: first
+working day of the engagement.
+
+## 1. Scope
 
 - Model: e-commerce with subscription. Reason: orders happen on site;
   coffee is consumed in about 3 weeks, so the second order is the
   money.
 - Goal: AED 400,000 a month in nine months at blended efficiency of at
   least 4 (from `marketing-strategy`). This map serves repeat revenue.
-- Today: 9,400 contacts, one welcome email; 18 per cent of revenue from
-  subscriptions; 28 per cent of orders are cash on delivery.
+- Today: 9,400 addresses, one welcome email; 18 per cent of revenue
+  from subscriptions; 28 per cent of orders are cash on delivery, of
+  which 14 per cent are refused at the door; 34 per cent of customers
+  reorder within 90 days.
 
 ## 2. Sendable list
 
@@ -43,8 +54,9 @@ proof: held out of marketing, kept for order messages. Sendable now:
 | F7 COD confirm | COD order paid pending | WhatsApp, then call | accept |
 
 - F2 message 3 carries AED 15 off over AED 120, expiring 48 hours
-  after it is sent. No code in message 1 (gross margin 58 per cent
-  leaves room, but a blanket code trains waiting).
+  after it is sent. No code in message 1: on the average order
+  AED 15 off takes contribution from AED 53.59 to about AED 38.60 (the
+  measurement pack's method), and a blanket code trains waiting.
 - F4 skipped for subscribers (their own cadence).
 - F7: 14 per cent of COD orders are refused at the door, so a confirmation
   before dispatch is worth more than a basket email. WhatsApp utility
@@ -76,20 +88,26 @@ proof: held out of marketing, kept for order messages. Sendable now:
 ## 7. Data and tracking
 
 - Fields: consent per channel, first-touch source, median gap, last
-  order date, grind, language. UTM `utm_source=email`,
-  `utm_medium=flow`, campaign id per flow.
+  order date, grind, language. UTM per the measurement pack: source
+  `klaviyo`, medium `email`, campaign such as `rim_flow_welcome`,
+  content the message position (`e2-cta`).
 - Events from Shopify: checkout started, order paid, fulfilled,
   delivered, subscription skipped.
 
-## 8. Risks
-
-- COD returns: costed; F7 reduces them. Detection: weekly return rate.
-- Ramadan evening buying: pause F1 to F6 sends between 15:00 and
-  18:00 in Ramadan; shift to 21:00 to 23:00. [judgment]
-- Unknown 3,300 contacts: Layla to decide whether to re-permission
-  (two messages) or keep them transactional only.
-
-## 9. Sign-off
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| COD refusals (14 per cent): F7 confirms; read weekly | Omar | weekly |
+| Ramadan forecast about 8 Feb 2027: evening sends | Layla | 2027-01-25 |
+| 3,300 unproven: re-permission or transactional? | Layla | 2027-01-20 |
+| Review the map | `crm-email-specialist` | 2027-04-15 |
 
 Go-live checklist run on F1 and F2 first; others follow at weekly
-intervals. Review date: 90 days.
+intervals.
+
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `copywriter` | Write F1 to F6 messages in English and Arabic | 2027-01-22 |
+| `graphic-designer` | Design the email shell and dark-mode logo | 2027-01-22 |
+| `marketing-analyst` | Wire Shopify events and the KPI map | 2027-01-20 |

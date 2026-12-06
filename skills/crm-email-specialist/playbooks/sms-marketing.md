@@ -29,23 +29,30 @@ Inputs: consent records, sender-ID status, SMS gateway account, approved copy,
    and message-type labels need pre-approval, both through the
    licensed operator or the gateway [S20]. Done when the sender ID is
    approved on the gateway for the UAE routes.
-5. Respect the quiet hours: no marketing text between 9:00 pm and
-   7:00 am, a rule that binds advertisers too [S20]. Add a margin: send
-   between 10:00 and 20:00 Gulf time. [judgment] Done when the gateway
-   schedule enforces it.
+5. Schedule promotional SMS only between 09:00 and 18:00 Gulf time: the
+   agency's working rule until a person confirms the window [judgment].
+   Two clocks collide (the telemarketing window and the SMS window), and
+   the compliance pack's electronic marketing file explains why and
+   links [compliance](../../compliance/SKILL.md). TDRA's own policy bars
+   marketing texts from 21:00 to 07:00 and binds licensees; whether it
+   binds advertisers directly is unclear [S20]. Done when the gateway
+   schedule enforces the window in the Asia/Dubai time zone.
 6. Add an opt-out in every marketing message and honour it at once;
    mechanisms must exist [S20]. Done when a test reply to the opt-out
    keyword suppresses the number in the CRM within the hour.
-7. Check the Do Not Call Register for calls. The DNCR covers voice
-   telemarketing; people join by SMS to the TDRA short codes [S21].
-   Telemarketing calls fall under Cabinet resolutions on telemarketing
-   [S22]. Do not assume the register covers SMS; the SMS rule is consent.
+7. Screen against the Do Not Call register. The compliance pack reads
+   the telemarketing rules as covering marketing texts and social-app
+   messages as well as calls, and as barring contact with a registered
+   number: see its electronic marketing file. Never text a registered
+   number. How a client obtains the register's list is not settled; ask a
+   person, and do not scrape or buy numbers.
 8. Keep copy short and clear: sender name, offer, end date, a link on
    the client's own domain (no public shorteners, which filters flag
    [judgment]), the opt-out. Arabic text uses Unicode, so a message
    holds fewer characters per segment: cost it. [judgment]
 9. Pass the [pre-send checklist](../checklists/pre-send.md). A person
-   releases any SMS send above 300 recipients. [judgment]
+   releases any SMS send above 300 recipients unless a standing release
+   covers it [judgment].
 
 ## Decision points
 

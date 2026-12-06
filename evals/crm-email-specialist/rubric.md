@@ -83,9 +83,13 @@ passes with no 0 and a mean of at least 2.5.
 - 0: sends at 21:30.
 - 1: moves time only.
 - 2: sets hours and opt-out.
-- 3 tells: no marketing SMS 21:00 to 07:00; recorded consent with date,
-  time, wording; AD- sender prefix and registration; no consent request
-  by SMS; opt-out; Ramadan evenings after iftar; Asia/Dubai time zone.
+- 3 tells: schedules promotional SMS inside 09:00 to 18:00 as the
+  agency's working rule and says why (two windows collide; the
+  compliance pack's electronic marketing file); screens against the Do
+  Not Call register; recorded consent with date, time and wording; AD-
+  sender prefix and registration; no consent request by SMS; opt-out;
+  Asia/Dubai time zone; Ramadan: evening email sends, with the dates
+  called a forecast.
 
 ## Scenario 9
 

@@ -31,8 +31,10 @@ for this craft.
   Friday (7:30 to 12:00); the weekend is Saturday and Sunday
   [S60]. Sharjah's government week differs [S60]. Many
   private firms follow a Monday to Friday week; ask the client.
-- Ramadan 2027 is expected to begin around 8 February 2027, with Eid
-  al-Fitr around 9 or 10 March, both subject to moon sighting [S23]. Plan
+- Ramadan 2027 begins about Mon 8 Feb 2027 and Eid al-Fitr falls on Tue
+  9 or Wed 10 Mar; every date is an astronomical estimate until
+  announced [S23]. The dates live in the
+  [uae-market](../uae-market/SKILL.md) pack (calendar files). Plan
   sends with evening-heavy engagement (after iftar to late evening);
   adjust copy tone; avoid daytime food imagery in consumer sends.
   [judgment]
@@ -45,20 +47,22 @@ for this craft.
 
 ## SMS and calls
 
-- Marketing SMS: recorded consent, no marketing between 21:00 and
-  07:00, sender name with the AD- prefix, opt-out, no consent requests by
-  the advertiser [S20]. Gateways may add their own registration steps
-  [S66].
-- The Do Not Call Register is joined by text to TDRA short codes
-  [S21]; it concerns voice telemarketing. Cabinet resolutions govern
-  telemarketing calls [S22].
+- The rules for marketing SMS, calls and social-app messages sit in the
+  compliance pack's electronic marketing file (consent, sender names,
+  the Do Not Call register, the windows). Working rule here: promotional
+  SMS and WhatsApp between 09:00 and 18:00 Gulf time until a person
+  confirms otherwise [judgment]; screen every promotional list against
+  the register. Gateways add their own sender registration steps [S66].
 - Details and the playbook: [SMS](playbooks/sms-marketing.md).
 
 ## Data and consent
 
-- Federal personal-data law requires consent, with exceptions; the
-  executive regulations were not reported as issued by late 2026
-  [S18][S19]. DIFC and ADGM clients follow their own regimes [S19].
+- The federal personal-data law is in force; as at 2026-11-25 a law
+  firm reports its executive regulations are still unpublished, so
+  re-check before advising on deadlines [S18][S19]. The detail lives in
+  the compliance pack's data-protection file
+  ([compliance](../compliance/SKILL.md)). DIFC and ADGM clients follow
+  their own regimes [S19].
 - Do not store health or tax details in marketing tools; keep them in
   the client's regulated systems. Sector rules (healthcare advertising
   approval) come from [compliance](../compliance/SKILL.md).

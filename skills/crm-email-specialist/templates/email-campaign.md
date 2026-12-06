@@ -1,14 +1,25 @@
-# Template: email-campaign
+# Email or WhatsApp campaign build sheet (`email-campaign`)
 
-Artifact id `email-campaign`. A build sheet for one email, WhatsApp or
-mixed campaign. Signed off by the performance lead before anything is
-scheduled. For automated flows use the flow block in the lifecycle map
-and attach this sheet for each message in the flow.
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `crm-email-specialist`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `marketing-strategy` v<n>, `copy-deliverable` v<n>,
+  `design-deliverable` v<n>, `measurement-plan` v<n>
+- Sign-off: `performance-lead`, <date>
+- Client approval: <name and role>, <date>, <where the proof is>
+- Release: <who>, <date>, level <n> | standing release <name>
 
-## 1. Header
+A build sheet for one email, WhatsApp, SMS or mixed campaign. For
+automated flows use the flow block in the lifecycle map and attach this
+sheet for each message in the flow. Client approval applies where the
+client owns a claim or an offer (for example a clinic's medical copy).
 
-- Campaign id, client, channel(s), owner, planned send date and time in
-  Gulf Standard Time, version.
+## 1. Campaign
+
+- Campaign id, channel(s), owner, planned send date and time in Gulf
+  Standard Time.
 - Objective: one measurable outcome, and the decision the result feeds.
 
 ## 2. Inputs received
@@ -45,15 +56,28 @@ and attach this sheet for each message in the flow.
 
 - Schedule, throttling, time-zone logic, frequency-cap check.
 - Release gate: list size above which a person releases the send, and
-  the named releaser. Holdout size if used.
-- Stop rules: complaint, bounce or error thresholds that pause the send.
+  the named releaser (or the standing release that covers it).
+  Holdout size if used.
+- Stop rules: complaint, bounce or error thresholds that stop the send.
+  Safe stop: log it and tell the performance lead; restarting is a
+  release.
 
 ## 7. Measurement
 
 - Primary metric, guardrail metrics, attribution window, read date.
 - Report destination and the person who receives it.
 
-## 8. Sign-off
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Any input missing, with the request sent and to whom | <name> | <date> |
+| Pre-send checklist items still failing | <name> | <date> |
 
-- [Pre-send](../checklists/pre-send.md) result with evidence links.
-- Performance lead decision, date, and conditions if any.
+Checks attached: [pre-send](../checklists/pre-send.md) result with
+evidence links.
+
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `marketing-analyst` | Read results on the read date | <date> |
+| <releaser> | Release the send under the gate | <date> |
