@@ -82,22 +82,27 @@ specific to conversion craft.
 
 ## Prices and VAT
 
-- Consumer prices for taxable supplies should be shown VAT-inclusive
-  unless an exception applies (for example, exports and supplies to
-  VAT-registered businesses may be shown exclusive if clearly
-  stated), per a law-firm analysis of the VAT Law and its executive
-  regulation [S41]. Show "AED 290 incl. VAT". The Federal Tax
-  Authority's consumer page did not state the display rule when
-  opened, so the tag rests on a secondary source.
+- Working rule of the agency [judgment]: show consumers the final
+  payable price, with VAT included ("AED 290 incl. VAT"). The
+  [compliance pack](../compliance/SKILL.md) (consumer protection file)
+  says the consumer protection law as read does not set VAT-inclusive
+  display and gives the law's own position. One law-firm analysis of
+  the VAT Law says taxable supplies must be advertised VAT-inclusive,
+  with exceptions for exports and supplies to VAT-registered
+  businesses [S41]; the Federal Tax Authority's consumer page did not
+  state it when opened.
 - Business-to-business services (Tharwa) may show prices exclusive of
   VAT where the audience is VAT-registered; label it plainly.
-- Advertising a discount requires the competent authority's consent
-  and e-commerce suppliers must provide Arabic content, per a
-  law-firm analysis of the 2023 consumer protection regulations
-  [S42]. Do not invent "was" prices.
+- Discounts and Arabic content: a law-firm analysis of the 2023
+  consumer protection regulations reports that advertising a discount
+  needs the competent authority's consent and that e-commerce
+  suppliers must provide Arabic content [S42]; the law's position is
+  in the [compliance pack](../compliance/SKILL.md) (consumer protection
+  file). Do not invent "was" prices.
 - Consumers may choose whether to receive marketing by phone, email
   or social media, under a 2023 federal law on modern technology-based
-  trade [S44]; keep opt-in clear in forms.
+  trade [S44]; not in the compliance pack, kept here with its source;
+  keep opt-in clear in forms.
 - Personal data: the PDPL prohibits processing without consent except
   in listed cases [S43]. Status, as the
   [compliance pack](../compliance/SKILL.md) (data protection file)

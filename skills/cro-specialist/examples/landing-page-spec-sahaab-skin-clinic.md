@@ -4,34 +4,32 @@
 - Version: v1, 2026-12-06
 - Author: `cro-specialist`
 - Status: signed off
-- Built from: `marketing-strategy` v1, `optimisation-plan` v1,
-  `measurement-plan` v2
+- Built from: `marketing-strategy` v1, `measurement-plan` v2,
+  `performance-report` v2, `optimisation-plan` v1
 - Sign-off: `performance-lead`, 2026-12-06
 - Client approval: Dr Reem (medical director), 2026-12-07, written
   approval filed in the client folder
 
-Laser hair removal consultation page, English and Arabic. Follows the
-[landing-page-spec template](../templates/landing-page-spec.md).
+## Purpose
 
-## 1. Purpose
+- Offer and audience: a doctor's consultation for laser hair removal,
+  English and Arabic page; women 24 to 45 in Dubai plus a growing male
+  segment, mostly on phones.
+- Main action: "Book on WhatsApp" (Arabic "احجزي عبر واتساب"), type
+  whatsapp; secondary actions call and form.
+- Traffic source: Google search ad groups "laser hair removal Jumeirah"
+  in English and Arabic, and Meta lead ads.
+- Success measure: a booked consultation; clinic goal 95 a month at no more
+  than AED 260 each (`marketing-strategy`); booked consultations per 100
+  landing sessions, target rate Not known: tracking counts page views only
+  today, so the baseline is set in the first 4 weeks; lead-quality gate: at
+  least 72% of booked consultations attended, the clinic's current show rate;
+  48% of attendees buy a treatment, so attendance drives revenue.
 
-- Offer: a consultation with a doctor for laser hair removal, booked
-  by form, WhatsApp or call.
-- Audience: women 24 to 45 in Dubai, plus a growing male segment;
-  Arabic and English speakers; mostly on phones.
-- Conversion: a booked consultation. Clinic goal: 95 a month at no
-  more than AED 260 each (`marketing-strategy`).
-- Success measure: booked consultations per 100 landing sessions,
-  baseline set in the first 4 weeks (tracking counts page views only
-  today, so no baseline exists); lead-quality gate: at least 72% of
-  booked consultations attended, the clinic's current show rate; 48%
-  of attendees buy a treatment, so attendance drives revenue.
-
-## 2. Message match
-
-- Ad (English, search): "Laser Hair Removal in Jumeirah, Dubai. Book a
-  doctor consultation." Page headline: "Laser hair removal in Jumeirah,
-  with a doctor's consultation first".
+## Message match
+- Ad promises copied exactly. English search ad: "Laser Hair Removal in
+  Jumeirah, Dubai. Book a doctor consultation." Page headline: "Laser hair
+  removal in Jumeirah, with a doctor's consultation first".
 - Ad (Arabic, search): "إزالة الشعر بالليزر في جميرا – احجزي استشارتك"
   (Laser hair removal in Jumeirah: book your consultation). Page
   headline: "إزالة الشعر بالليزر في جميرا، تبدأ باستشارة الطبيب"
@@ -40,8 +38,7 @@ Laser hair removal consultation page, English and Arabic. Follows the
 - Separate Arabic and English pages, each linked from its own ads.
   Male-targeted ads link to the same page with a different hero line.
 
-## 3. Page structure
-
+## Page structure
 1. First screen: headline, one line of support, call to action
    buttons, rating, licence line. Owner: copywriter.
 2. What happens at the consultation: three steps with the time each
@@ -62,8 +59,7 @@ page; healthcare advertising requires the regulator's approval before
 it runs, and outcome claims are restricted (see the client's
 constraints and the [compliance pack](../../compliance/SKILL.md)).
 
-## 4. First screen (360 by 640 px, then desktop)
-
+## First screen
 - Headline of 8 words or fewer, support line of 15 words or fewer.
 - Primary action: "Book on WhatsApp" (Arabic: "احجزي عبر واتساب").
   Secondary: "Call" and "Request a call back". Buttons 48 px high.
@@ -73,8 +69,7 @@ constraints and the [compliance pack](../../compliance/SKILL.md)).
 - Visible without scrolling: headline, support line, WhatsApp button,
   rating.
 
-## 5. Proof and trust plan
-
+## Proof and trust
 - Facility licence line: "Licensed healthcare facility, Jumeirah,
   Dubai" with the licensing authority and number as given by the
   clinic (source: Faisal). Doctors' qualifications: client approval
@@ -84,8 +79,7 @@ constraints and the [compliance pack](../../compliance/SKILL.md)).
 - Address, phone and WhatsApp numbers in the footer and on every
   section break; opening hours.
 
-## 6. Form and contact route
-
+## Form and contact route
 - Fields: full name; mobile number; preferred day and time (select);
   treatment area (select). Four fields.
 - Phone: accepts `05x`, `+971`, `00971`; validated by a phone library
@@ -102,8 +96,7 @@ constraints and the [compliance pack](../../compliance/SKILL.md)).
 - Consent line under the form: how the number is used and a link to
   the privacy notice.
 
-## 7. Bilingual and RTL
-
+## Bilingual and RTL
 - Arabic page is built, not translated by a widget: `dir="rtl"`
   `lang="ar"`, logical spacing, mirrored icons with direction (arrows,
   progress), numbers and Latin terms isolated [S52].
@@ -114,9 +107,8 @@ constraints and the [compliance pack](../../compliance/SKILL.md)).
 - Arabic copy: Modern Standard Arabic, feminine address for the main
   audience, reviewed by a native reader.
 
-## 8. Technical requirements
-
-- Speed budget, copied from the web-developer pack's performance
+## Technical requirements
+- Page weight budget, copied from the web-developer pack's performance
   budget file (landing page column): hero image 100 KB, fonts 60 KB,
   at most 5 third-party requests, total transfer 500 KB. Today the
   booking page weighs about 2.6 MB with a 1.9 MB hero, a lab LCP of
@@ -130,36 +122,39 @@ constraints and the [compliance pack](../../compliance/SKILL.md)).
   checked.
 - No pop-ups on first load.
 
-## 9. Compliance and client approval
-
+## Compliance and client approval
 - Dr Reem gives client approval for every claim and the doctor
   profiles; it is recorded with date and place of proof.
 - Regulator approval of the advertising, if the ads require it, is
   obtained before launch; the page does not go live without the
   clinic confirming it.
-- Fee shown incl. VAT as the clinic's accountant confirms [S41].
+- Fee shown as the final payable price, VAT treatment as the clinic's
+  accountant confirms (the agency's working rule [judgment]).
+- Law and regulator: see the compliance pack, healthcare advertising
+  file.
 
-## 10. Launch and test plan
-
-- QA on iOS and Android, both languages, a test booking arriving
-  at Faisal's phone. Launch is prepared for a person's release.
+## Launch and test plan
+- QA on iOS and Android, both languages, a test booking arriving at
+  Faisal's phone. Launch date 2027-01-05; the release is made by
+  Faisal (client operations manager) at level 1.
 - Rollback: if form submits fall by half in the first 3 days against
   the plan, revert to the old page and investigate.
-- First test: not before 8 weeks of baseline; at the clinic's traffic
-  the likely route is the low-traffic playbook.
+- First test: none queued. The page cannot be tested in the first 8
+  weeks (no baseline); at the clinic's traffic the route is the
+  low-traffic playbook.
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Regulator permission for the ads, if required | Faisal | before launch |
+| Regulator permission for the ads, if required | Faisal | 2027-01-04 |
 | Licence number and authority line | Faisal | 2026-12-09 |
 | Three named reviews with written permission | Faisal | 2026-12-10 |
-| Build the events (page views only today) | `web-developer` | launch |
+| Build the events (page views only today) | `web-developer` | 2027-01-05 |
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `web-developer` | builds `landing-page-build` to budget | 2026-12-14 |
+| `web-developer` | builds `landing-page-build` to budget | 2026-12-21 |
 | `copywriter` | writes the sections in both languages | 2026-12-11 |
 | `graphic-designer` | produces the reception hero under 100 KB | 2026-12-11 |
-| `ppc-specialist` | points the ad groups to the page once live | launch |
+| `ppc-specialist` | points ad groups to the page once live | 2027-01-05 |

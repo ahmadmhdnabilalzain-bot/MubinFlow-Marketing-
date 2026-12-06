@@ -17,7 +17,10 @@ whenever a requester asks for a tactic that feels manipulative.
   meta-analysis of 131 studies [S69], but that is lab intention and
   only holds when it is true.
 - Transparent price framing: show the total, state what is included,
-  show VAT-inclusive prices (see [uae.md](../uae.md)).
+  and show the final payable price including VAT, the agency's working
+  rule [judgment]; the law's own position is in the
+  [compliance pack](../../compliance/SKILL.md) (consumer protection
+  file) and [uae.md](../uae.md).
 
 ## What this agent does not do
 

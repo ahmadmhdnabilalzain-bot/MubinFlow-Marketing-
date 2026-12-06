@@ -1,91 +1,88 @@
+# Template: experiment-plan
+
+Artifact id `experiment-plan`. Producer: `cro-specialist`. Sign-off:
+`performance-lead`. Read the
+[experiment playbook](../playbooks/experiment-plan.md) first. Launching
+a test is prepared for a person's release, and the plan names who makes
+it. When a test changes price, a claim or legal wording, add a header
+line `- Client approval: name and role, YYYY-MM-DD, where the proof is`.
+Once launched, add `- Release: who, YYYY-MM-DD, level <n> | standing
+release name`. A field with nothing to say reads "Not known:" and how
+it will be found, or "Not applicable:" and why.
+
+```
 # Test plan (`experiment-plan`)
 
-- Client: <client>
-- Version: v<n>, <YYYY-MM-DD>
+- Client: client name
+- Version: v<n>, YYYY-MM-DD
 - Author: `cro-specialist`
-- Status: draft | in review | changes requested | signed off |
-  superseded
-- Built from: `cro-audit` v<n>, `optimisation-plan` v<n>
-- Sign-off: `performance-lead`, <date>
+- Status: draft | in review | changes requested | signed off | superseded
+- Built from: `cro-audit` v<n>, `optimisation-plan` v<n>,
+  `measurement-plan` v<n>, `performance-report` v<n>
+- Sign-off: `performance-lead`, YYYY-MM-DD
 
-Read the [experiment playbook](../playbooks/experiment-plan.md) first.
-Launching a test is prepared for a person's release; the plan names who
-makes it. The client approval line applies when the test changes price,
-a claim or legal wording: add `- Client approval: <name and role>,
-<date>, <where the proof is>`; add `- Release: <who>, <date>, level
-<n> | standing release <name>` once launched.
+## Test
+- Test id and name: short, unique.
+- Owner: agent id; planned start and end, YYYY-MM-DD.
+- Linked finding: id in the `cro-audit` and its evidence grade.
 
-## 1. Identity
+## Hypothesis
+- Statement: because (evidence), changing (element) for (segment) will
+  change (primary metric) by about (percentage), because (mechanism).
+- Why this size: where the expected effect comes from.
+- Worth: contribution in AED a week if it holds.
 
-- Test id and name: short, unique, dated.
-- Owner, planned start and end dates.
-- Linked finding or backlog item and its evidence.
-
-## 2. Hypothesis
-
-- Because (evidence), changing (element) for (segment) will change
-  (primary metric) by about (size), because (mechanism).
-- Why this size: where the expected effect comes from, honestly graded.
-
-## 3. Design
-
-- Variants: control and each variant, with screenshots or a spec link.
-- What changes and what must not change.
-- Unit of randomisation: visitor, session or user; why.
+## Design
+- Variants: control and each variant, with a link or screenshot.
+- Changes and what must not change.
+- Unit of randomisation: visitor | session | user, and why.
 - Traffic included and excluded: sources, devices, languages.
-- Split: share to each variant; reason for any uneven split.
-- Tool and method: client-side, server-side, redirect; flicker plan.
+- Split: percentage to each variant; reason for any uneven split.
+- Tool and method: client-side | server-side | redirect; flicker plan.
+- Holds: campaign changes for `ppc-specialist`, sends for
+  `crm-email-specialist`, with dates.
 
-## 4. Metrics
+## Metrics
+- Primary metric: one, with its event name from `measurement-plan`.
+- Guardrails: at least two, each with a harm threshold.
+- Secondary metrics: diagnostic only.
 
-- Primary metric: one, with exact definition and event.
-- Guardrail metrics: at least two (lead quality, revenue per visitor,
-  speed, refunds), each with a harm threshold.
-- Secondary metrics: diagnostic only; not used to declare a winner.
-
-## 5. Sample and duration
-
-- Baseline rate and its source and window.
-- Minimum detectable effect and why it is worth detecting.
+## Sample and duration
+- Baseline rate, its window and source.
+- Minimum detectable effect: percentage, relative, and why it is worth
+  detecting.
 - Significance level, power, one- or two-sided.
-- Sample size per variant: the arithmetic shown.
-- Eligible traffic per week and the weeks needed, rounded up to whole
-  weeks and at least two full weekly cycles.
-- Feasibility verdict: run, redesign as a bigger change, or hand to
-  the low-traffic playbook.
+- Sample per variant: the arithmetic shown, with the measurement
+  pack's formula.
+- Eligible traffic a week and weeks needed, rounded up, at least two.
+- Feasibility: run | redesign as a bigger change | low-traffic route.
 
-## 6. Decision rules
+## Decision rules
+- Stopping rule: fixed end date or sample, written before launch.
+- No peeking, or the sequential method used.
+- Sample-ratio check: who runs it and the thresholds.
+- Win, lose, inconclusive: what ships in each case.
+- Segments read afterwards, and the caution on them.
 
-- Stopping rule: fixed horizon date or sample, written before launch.
-- No peeking rule or the sequential method used.
-- Sample-ratio check: threshold and who runs it.
-- Win, lose and inconclusive: what we ship in each case.
-- Segments to inspect afterwards and the caution on subgroups.
+## Quality assurance
+- Variant checked on phone and desktop, in Arabic and English.
+- Events fire in both arms; consent respected.
 
-## 7. Quality assurance
-
-- Pre-launch checks done: variants render on phone, Arabic and
-  English; events fire; consent respected.
-- Calendar, campaign and claim risks go to Open items below.
-
-## 8. Read-out (filled after the test)
-
-- Result: numbers, interval, SRM check outcome.
-- Decision taken and date; who ships it.
+## Read-out
+- Result: counts, interval, sample-ratio outcome (after the test).
+- Decision and date; who ships it.
 - Learning in one sentence, filed in the learning log.
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Risks: novelty, seasonality, campaign overlaps (Ramadan, Eid,
-sales) | | |
-| Legal or claim changes needing client approval | | |
-| Decisions still open | | |
+| risk, calendar conflict or decision | agent id or role | date |
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `web-developer` | builds and checks the variant, split and events | |
-| `ppc-specialist` | holds ad and budget changes on the tested pages | |
-| `marketing-analyst` | confirms events and checks the sample ratio | |
-| `crm-email-specialist` | holds sends that touch the test traffic | |
+| `web-developer` | builds and checks variant, split, events | date |
+| `ppc-specialist` | holds ad and budget changes on tested pages | date |
+| `crm-email-specialist` | holds sends that touch the test | date |
+| `marketing-analyst` | confirms events; runs sample-ratio check | date |
+```

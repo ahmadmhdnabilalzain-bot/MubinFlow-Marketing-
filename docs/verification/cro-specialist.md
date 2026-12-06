@@ -94,3 +94,13 @@ and Tharwa fixture clients; 2 checklists; `uae.md`; `tools.md`;
   the measurement pack's names; data protection status and moving dates
   follow the compliance and UAE market packs.
 - Value of a conversion uses contribution and the fixture figures.
+
+## Final round (2026-12-06)
+
+- Each template holds its whole structure in one fenced block; the
+  three artifact examples carry the same title line, header and `## `
+  headings, with "Not known:" where a value is found later.
+- The landing page spec names its main action in the Purpose section;
+  events are copied from the measurement plan by its names.
+- VAT display is written as the agency's working rule with a link to the
+  compliance pack's consumer protection file.

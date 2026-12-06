@@ -1,88 +1,80 @@
+# Template: cro-audit
+
+Artifact id `cro-audit`. Producer: `cro-specialist`. Sign-off:
+`performance-lead`. Read the [audit playbook](../playbooks/cro-audit.md)
+first. Fill every field; a field with nothing to say reads "Not known:"
+and how it will be found, or "Not applicable:" and why. The audit stays
+inside the agency, so there is no client approval or release line.
+
+```
 # Conversion audit (`cro-audit`)
 
-- Client: <client>
-- Version: v<n>, <YYYY-MM-DD>
+- Client: client name
+- Version: v<n>, YYYY-MM-DD
 - Author: `cro-specialist`
-- Status: draft | in review | changes requested | signed off |
-  superseded
-- Built from: `marketing-strategy` v<n>, `performance-report` v<n>
-- Sign-off: `performance-lead`, <date>
+- Status: draft | in review | changes requested | signed off | superseded
+- Built from: `marketing-strategy` v<n>, `performance-report` v<n>,
+  `optimisation-plan` v<n>, `landing-page-build` v<n>, `qa-report` v<n>
+  (those that exist)
+- Sign-off: `performance-lead`, YYYY-MM-DD
 
-Read the [audit playbook](../playbooks/cro-audit.md) first. Fill every
-field. A field with nothing to say is written as "none found, checked
-by: <method>", never left empty. The client approval and release lines
-do not apply: the audit stays inside the agency.
+## Scope
+- Business: one line; model: lead, e-commerce or booking.
+- Page or funnel: URL or the steps, in order.
+- Macro conversion: the outcome the business is paid for, with its value
+  in AED.
+- Data window: two dates, YYYY-MM-DD to YYYY-MM-DD.
+- Inputs used: artifact ids, tools and access actually available.
 
-## 1. Scope
+## Verdict
+- Diagnosis: one sentence on where most value leaks and why.
+- Top three changes: each with an owner (agent id).
+- Cannot judge yet: what is missing and how it will be found.
+- Test feasible: yes | no, with the sample-size arithmetic in one line.
+- Cost of doing nothing: conversions or AED a month.
 
-- The business, in one line.
-- Page or funnel audited: URL or the steps, in order.
-- Business model: lead, e-commerce or booking; the macro conversion.
-- Data window: dates the data covers.
-- Inputs used: `marketing-strategy`, `performance-report`, tracking
-  state, tools and access actually available.
+## Measurement state
+- Tracked: events counted today, by name.
+- Not tracked: calls, chats, offline closes; fix and owner for each.
+- Data quality checks run: duplicates, bots, consent loss, outcome.
 
-## 2. Verdict in five lines
+## Funnel numbers
+- Steps and counts: Markdown table with columns Step, Visitors,
+  Step rate, Device, Source.
+- Biggest drop: the step and the segment that drives it.
+- Reliability: any rate on under 100 events is marked directional.
 
-- The one-sentence diagnosis: where most value leaks and why.
-- The three changes expected to matter most, each with an owner.
-- What cannot be judged yet and what is needed to judge it.
-- Whether a test is feasible (yes/no, from the sample-size check).
-- Risk if nothing changes: in conversions or AED per month.
+## Findings
+- One block per finding, ranked, each with these lines: Id; Problem
+  (one line); Evidence with grade A client data, B repeated qualitative,
+  C published study or heuristic; Recommendation; Impact, confidence and
+  cost each 1 to 5 with the reason; Owner (agent id) and the artifact
+  handed over.
 
-## 3. Measurement state
+## What works
+- Elements to protect from change, each with the evidence it works.
 
-- Macro and micro conversions tracked: list, with the event names.
-- Gaps: calls, chats, offline closes; each with the fix and owner.
-- Data quality checks run: duplicates, bot traffic, consent loss.
+## UAE and bilingual checks
+- Arabic version, right-to-left layout, language switch, phone formats,
+  WhatsApp, payment methods, VAT display, local trust signals: pass or
+  fail for each, with a reason.
 
-## 4. Funnel numbers
-
-- Table or list of step, visitors, step rate, by device and source.
-- Biggest drop and the segment that drives it.
-- Sample sizes for every rate quoted; rates on under 100 events are
-  flagged as unreliable.
-
-## 5. Findings
-
-One block per finding, ranked:
-
-- Id, page area, one-line statement of the problem.
-- Evidence: data, recording, survey quote or heuristic, with its tag.
-- Evidence grade: A (client data), B (qualitative, repeated),
-  C (heuristic or published study only).
-- Effect on visitors: the behaviour this causes.
-- Recommendation: the specific change.
-- Impact, confidence, cost: scores with reasons, per the backlog
-  playbook.
-- Owner and artifact: web-developer, copywriter, graphic-designer or
-  ppc-specialist, and the hand-off artifact.
-
-## 6. Things that are working
-
-- What to protect from change, with the evidence it works.
-
-## 7. UAE and bilingual checks
-
-- Arabic version, RTL, language switch, phone formats, WhatsApp,
-  payment methods, VAT display, local trust signals: pass or fail each.
-
-## 8. Plan
-
-- Quick fixes (ship without test): list, with why safe.
-- Tests: ids passed to `experiment-plan`.
-- Research still needed: method, sample, effort.
-- Order of work over the next 30 days.
+## Plan
+- Fix now, without a test: list, with why it is safe.
+- Tests: the experiment ids handed to `experiment-plan`.
+- Research still needed: method, sample, effort in days.
+- Next 30 days: order of work by week.
+- Measure: metrics, window, control, stop condition.
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Questions for the performance-lead, risks, decisions open | | |
-| Pre-handoff checklist result (link) | `cro-specialist` | |
+| risk, decision or dependency | agent id or role | date |
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `web-developer` | builds the fixes marked for build; fixes tracking | |
-| `graphic-designer` | produces the visual changes in the plan | |
-| `copywriter` | writes the copy changes in the plan | |
+| `web-developer` | builds fixes marked for build; fixes tracking | date |
+| `graphic-designer` | produces the visual changes in the plan | date |
+| `copywriter` | writes the copy changes in the plan | date |
+```
