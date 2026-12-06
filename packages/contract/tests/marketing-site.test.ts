@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   MARKETING_SITE_LIMITS, MARKETING_TOOLS, MarketingSiteLookInput,
   MarketingSiteOutput, marketingSiteAddressCheck, marketingSiteIpPrivate,
-  marketingSiteOwn,
+  marketingSiteIsSocial, marketingSiteOwn,
 } from "../src";
 
 describe("marketingSiteIpPrivate", () => {
