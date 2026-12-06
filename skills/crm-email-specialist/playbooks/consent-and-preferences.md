@@ -35,8 +35,8 @@ suppression lists, `lifecycle-map`.
    (compliance pack, electronic marketing file,
    [compliance](../../compliance/SKILL.md)). Sync across tools, including
    the WhatsApp provider and SMS gateway. Processing one is a protective
-   action, never delayed. Done when an unsubscribe in one tool suppresses the contact
-   in the other two within one hour.
+   action, never delayed. Done when an unsubscribe in one tool
+   suppresses the contact in the other two within one hour.
 6. Run a suppression master: a single list of opt-outs, complaints,
    hard bounces and erasure requests, imported into every tool before
    every send. Never delete a suppressed address; keep the hashed
