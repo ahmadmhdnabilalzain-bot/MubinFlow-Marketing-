@@ -12,7 +12,8 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingRefuse, type MarketingPorts } from "../ports";
 import {
-  marketingDoor, marketingKeyedId, marketingNow, marketingSafely,
+  MARKETING_METER_ACTOR, marketingAuditNow, marketingDoor,
+  marketingKeyedId, marketingNow, marketingSafely,
 } from "./common";
 import {
   marketingArabicFacts, type MarketingArabicFacts,
@@ -101,6 +102,15 @@ export function marketingArabic(
       kind: "operator-advice", refersTo: [p, ...codes.slice(0, 5)],
       idempotencyKey: key }).catch(() => undefined);
   };
+  // Each distinct answer is entered once in the client's trail.
+  const trail = async (c: string, p: string, r: {
+    ready: boolean; problems: unknown[]; fileHash?: string }) => {
+    const key = marketingKeyedId("arabic-check-trail", c, p,
+      r.fileHash ?? "", String(r.ready),
+      ...(r.problems as MarketingArabicProblem[]).map((x) => x.what).sort());
+    await marketingAuditNow(ports, c, MARKETING_METER_ACTOR,
+      "arabic-check", [p], key).catch(() => undefined);
+  };
   const run = async (c: string, p: string) => {
     const first = await marketingArabicFacts(ports.store, c, p);
     const speech = marketingCarriesArabic(first.texts?.speechScriptData);
@@ -124,8 +134,9 @@ export function marketingArabic(
       if (!d.ok) return d;
       const r = await run(d.value.client, d.value.piece);
       if (!r.ok) return marketingRefuse("store-failed" as const, r.message);
-      await advise(d.value.client, d.value.piece, r.problems as
-        MarketingArabicProblem[]);
+      const ps = r.problems as MarketingArabicProblem[];
+      await advise(d.value.client, d.value.piece, ps);
+      if (r.carriesArabic) await trail(d.value.client, d.value.piece, r);
       return r;
     }),
     /** The client's own user confirms the current file. */

@@ -5,7 +5,9 @@
 import { z } from "zod";
 import { MarketingClientId, MarketingId } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingPorts } from "../ports";
-import { marketingAuditNow, marketingDoor, marketingNow } from "./common";
+import {
+  marketingAuditNow, marketingDoor, marketingKeyedId, marketingNow,
+} from "./common";
 import { marketingArabicFacts } from "./arabic-facts";
 
 const Confirm = z.strictObject({ session: z.string().min(1).max(200),
@@ -39,8 +41,8 @@ export async function marketingArabicConfirm(ports: Ports, raw: unknown) {
   }
   if (made.ok) {
     await marketingAuditNow(ports, client, { kind: "signer",
-      signer: who.signer }, "move", [piece],
-    `arabic-confirm/${piece}/${f.file.hash}`);
+      signer: who.signer }, "arabic-confirmation", [piece],
+    marketingKeyedId("arabic-confirm", client, piece, f.file.hash));
   }
   return marketingOk({ fileHash: f.file.hash, duplicate: !made.ok });
 }

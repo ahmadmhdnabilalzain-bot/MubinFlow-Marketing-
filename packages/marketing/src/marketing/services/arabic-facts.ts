@@ -3,10 +3,10 @@
 // engine holds the piece for it. Words are data and go nowhere else.
 import {
   MarketingArabicBrandSheetBody, type MarketingAnalysis,
-  type MarketingArabicConfirmation, type MarketingArabicReview,
+  type MarketingArabicConfirmation, type MarketingArabicLettering,
+  type MarketingArabicReview,
   type MarketingPieceTexts,
 } from "@payroll/contract";
-import type { MarketingArabicLettering } from "./arabic-records";
 import type { MarketingStoreOps } from "../ports";
 
 /** Every stored fact the check rests on. */
