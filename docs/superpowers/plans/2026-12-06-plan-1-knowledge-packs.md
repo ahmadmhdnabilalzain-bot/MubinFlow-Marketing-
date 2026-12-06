@@ -65,7 +65,7 @@ Role packs:
 - `seo-specialist`: running (first unit, started 06:27 UTC)
 - `managing-director`: running
 - `account-manager`: running
-- `client-onboarding`: running
+- `client-onboarding`: merged (reviewed at 1ecebae, fixed at 67f34be)
 - `marketing-strategist`: running
 - `project-manager`: running
 - `operations-manager`: running
