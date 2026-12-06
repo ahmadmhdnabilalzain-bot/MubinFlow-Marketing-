@@ -347,7 +347,8 @@
 - tier: P
 - supports: 23 labs, N 2,141, ego-depletion effect d 0.04, interval spans zero
 ## S44
-- title: Investigating variation in replicability: A Many Labs replication project
+- title: Investigating variation in replicability: A Many Labs
+  replication project
 - publisher: Social Psychology (Klein and others)
 - url: https://research.tilburguniversity.edu/en/publications/investigating-variation-in-replicability-a-many-labs-replication-/
 - published: 2014
