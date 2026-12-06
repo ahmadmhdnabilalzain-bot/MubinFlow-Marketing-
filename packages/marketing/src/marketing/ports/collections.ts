@@ -23,7 +23,7 @@ import {
   MarketingRelease,
   MarketingScope, MarketingSpendEntry, MarketingStandingRelease,
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
-  MarketingTermsAcceptance, MarketingTopUp,
+  MarketingSigner, MarketingTermsAcceptance, MarketingTopUp, marketingData,
 } from "@payroll/contract";
 
 function def<S extends z.ZodType>(
@@ -44,6 +44,20 @@ const MarketingClassification = z.strictObject({
 });
 export type MarketingClassification =
   z.infer<typeof MarketingClassification>;
+
+// contract: missing. A request the client makes in the app, kept for
+// the orchestrator to turn into a trigger. The contract's call-back
+// event has a platform and a verified signature, which a request has
+// not. Fields: the client, an id the app made, the kind (always
+// `client-request`), who asked (a client user), their words (data) and
+// when. Key: the id. Written once.
+const MarketingClientRequest = z.strictObject({
+  id: Id, client: MarketingClientId, kind: z.literal("client-request"),
+  by: MarketingSigner.refine((s) => s.role !== "operator",
+    { message: "a client's user asks" }),
+  wordsData: marketingData(2000), at: Timestamp,
+});
+export type MarketingClientRequest = z.infer<typeof MarketingClientRequest>;
 
 /** Each collection: its schema and its key. */
 export const MARKETING_COLLECTIONS = {
@@ -73,6 +87,7 @@ export const MARKETING_COLLECTIONS = {
   "queue-item": def(MarketingQueueItem, (r) => r.id),
   flag: def(MarketingFlag, (r) => r.id, true),
   classification: def(MarketingClassification, (r) => r.event, true),
+  "client-request": def(MarketingClientRequest, (r) => r.id, true),
   release: def(MarketingRelease, (r) => r.id),
   batch: def(MarketingBatch, (r) => r.id),
   "standing-release": def(MarketingStandingRelease, (r) => r.id),
