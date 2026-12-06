@@ -46,8 +46,9 @@ const ARGS = ['--no-sandbox', '--font-render-hinting=none',
   '--allow-file-access-from-files'];
 
 export interface OpenOptions {
-  /** Draft: pictures at this share of the size (0.25 to 1), no
-   * sub-frame blur, no finish chain. Not for delivery. */
+  /** Draft: no sub-frame blur, no finish chain, captured at the
+   * canvas size; `draft` is the share the encoder shrinks it to
+   * (0.25 to 1). Not for delivery. */
   draft?: number;
   /** Capture with Playwright's own screenshot (the reference path). */
   reference?: boolean;
@@ -164,7 +165,9 @@ export async function openRenderer(
     pageHtml(pre, await bundleRuntime()));
   const browser = await chromium.launch({ executablePath: exe, args: ARGS });
   const url = `file://${path.resolve(stage, 'index.html')}`;
-  const scale = opts.draft ?? pre.composition.render.scale;
+  // A draft is captured at full size and shrunk by the encoder: a
+  // fractional capture scale is not bit-stable under load.
+  const scale = opts.draft === undefined ? pre.composition.render.scale : 1;
   const pages = await Promise.all(Array.from({ length: workers },
     () => openPage(browser, pre, url, scale)));
   const shooters = await Promise.all(pages.map((p) => (opts.reference

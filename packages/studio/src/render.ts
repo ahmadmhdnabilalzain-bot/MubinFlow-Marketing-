@@ -33,11 +33,13 @@ export function readComposition(file: string): Composition {
 
 /** The final's arguments are fixed: the file hash must not move. A
  * draft trades quality for speed. */
-function encoder(fps: number, out: string, draft: boolean) {
-  const q = draft ? ['-preset', 'veryfast', '-crf', '30']
+function encoder(fps: number, out: string, draft: number | null) {
+  const shrink = draft === null ? [] : ['-vf', `scale=trunc(iw*${draft}/2)*2:`
+    + `trunc(ih*${draft}/2)*2:flags=area`];
+  const q = draft !== null ? ['-preset', 'veryfast', '-crf', '30']
     : ['-preset', 'medium', '-crf', '16'];
   return spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe',
-    '-framerate', String(fps), '-i', '-', '-c:v', 'libx264', ...q,
+    '-framerate', String(fps), '-i', '-', ...shrink, '-c:v', 'libx264', ...q,
     '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out],
   { stdio: ['pipe', 'inherit', 'inherit'] });
 }
@@ -56,7 +58,8 @@ export interface RenderOptions {
 }
 
 async function encodeVideo(
-  c: Composition, r: MarketingStudioRenderer, out: string, draft: boolean,
+  c: Composition, r: MarketingStudioRenderer, out: string,
+  draft: number | null,
 ): Promise<void> {
   const enc = encoder(c.canvas.fps, out, draft);
   const done = new Promise<void>((res, rej) => enc.on('close', (code) => (
@@ -108,7 +111,7 @@ export async function renderFile(
   const r = await openRenderer(pre, stage, workers,
     o.draft === undefined ? {} : { draft: o.draft });
   lap('pageStart', t);
-  const draft = o.draft !== undefined;
+  const draft = o.draft ?? null;
   const silent = `${out}.video.mp4`;
   try {
     t = Date.now();
