@@ -22,6 +22,7 @@ const Decision = z.strictObject({
 const Milestone = z.strictObject({
   milestone: text(1, 200),
   status: z.enum(["done", "on-track", "at-risk", "late"]),
+  date: IsoDate,
 });
 
 const Deliverable = z.strictObject({

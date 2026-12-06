@@ -1,14 +1,1 @@
-[
-  {
-    "path": "body.timeAndServiceLevel.longestWait",
-    "example": "within 30 minutes during working hours (08:00 to 17:00,",
-    "fixture": "30 minutes",
-    "why": "Expected effort per run, and the longest wait; no hours field"
-  },
-  {
-    "path": "envelope.builtFrom",
-    "example": "and three past capacity days in the dispatch spreadsheet",
-    "fixture": null,
-    "why": "Built from: artifact ids and versions; plain words have none"
-  }
-]
+[]

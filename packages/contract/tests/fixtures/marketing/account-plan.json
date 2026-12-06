@@ -117,8 +117,9 @@
         "baseline": {
           "notKnown": {
             "$lines": [
-              "calls were untracked at the start, so the brief's",
-              "baseline is set after a month of call tracking"
+              "calls were untracked at the start, so the baseline",
+              "is set after a month of call tracking, by",
+              "marketing-analyst on 2026-06-30"
             ]
           }
         },
@@ -252,6 +253,12 @@
           "trigger": "31 percent repeat rate against a 120 contract goal",
           "goalMetricCase": "40 extra contracts",
           "contribution": "31900.00",
+          "working": {
+            "$lines": [
+              "40 contracts x AED 1,450 = AED 58,000 revenue; x 55",
+              "per cent contract margin = AED 31,900."
+            ]
+          },
           "cost": "6000.00",
           "probability": "medium",
           "raiseOn": "2026-05-12"
@@ -273,6 +280,9 @@
               ]
             }
           },
+          "working": {
+            "notKnown": "it follows that measurement"
+          },
           "cost": "7500.00",
           "probability": "medium",
           "raiseOn": "2026-05-12"
@@ -288,6 +298,9 @@
                 "marketing-analyst by 2026-06-30"
               ]
             }
+          },
+          "working": {
+            "notKnown": "it follows that tracking"
           },
           "cost": "3800.00",
           "probability": "low",

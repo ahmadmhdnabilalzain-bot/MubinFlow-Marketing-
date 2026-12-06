@@ -17,6 +17,7 @@ import {
   MarketingOpsErrorRow,
   MarketingOpsLoadRow,
   MarketingOpsLogRow,
+  MarketingOpsMetricName,
   MarketingOpsMetricRow,
   MarketingOpsSpanRow,
   MarketingOpsSpendRow,
@@ -38,10 +39,14 @@ const LogAndMethod = marketingSection({
   workingDays: z.number().int().min(1),
   itemCount: z.number().int().min(0),
   missingLogDays: z.array(text(1, 40)),
+  otherMaterialUsed: marketingProse(400),
   log: marketingTable(MarketingOpsLogRow),
   formulas: marketingProse(1500),
   workings: marketingSection({
-    metricLines: z.array(marketingProse(500)).min(1),
+    metricLines: marketingTable(z.strictObject({
+      metric: MarketingOpsMetricName,
+      arithmetic: marketingKnown(marketingProse(500)),
+    }), { min: 9, max: 9 }),
     littlesLaw: marketingSection({
       itemsInSystem: z.number(),
       throughputTimesLeadTime: z.number(),
@@ -49,6 +54,15 @@ const LogAndMethod = marketingSection({
     }),
   }),
 }).superRefine((s, ctx) => {
+  const seen = new Set<string>();
+  s.workings.metricLines.forEach((l, i) => {
+    if (seen.has(l.metric)) {
+      ctx.addIssue({ code: "custom",
+        path: ["workings", "metricLines", i, "metric"],
+        message: "one working line for each metric" });
+    }
+    seen.add(l.metric);
+  });
   if (s.periodEnd < s.periodStart) {
     ctx.addIssue({ code: "custom", path: ["periodEnd"],
       message: "the period ends after it starts" });
