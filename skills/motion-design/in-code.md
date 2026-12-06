@@ -1,10 +1,15 @@
 # In code: carrying the specification out in a code renderer
 
-Read when the piece is rendered by a code renderer of the Remotion
-kind (a frame number in, an image out, then FFmpeg for encoding).
-Every other file in this pack is tool-neutral; this one says how each
-idea is carried out there. It cites Remotion's own documentation as
-it is today; names and options change, so check the installed version
+Read when the piece is rendered by a code renderer: a frame number or a
+time goes in, a picture comes out, and FFmpeg encodes. The tool is
+chosen in [toolbox.md](toolbox.md); this file carries the pack's ideas
+out in Remotion's terms and holds the determinism rules that every
+tool shares. Each tool's proved skeleton, commands and failures are in
+its own file ([HyperFrames](tool-hyperframes.md),
+[Remotion](tool-remotion.md),
+[Revideo and Motion Canvas](tool-canvas-frameworks.md),
+[FFmpeg and editly](tool-ffmpeg-assembly.md)). The rest of the pack is
+tool-neutral. Names and options change, so check the installed version
 before relying on an option.
 
 Verified: 2026-12-06
@@ -33,6 +38,33 @@ frame [S7]:
 If a piece flickers or chops in the render, it is one of these, or
 an asset that was not waited for [S7]. A render at concurrency 1 hides
 the fault by coincidence of timing; it does not fix it [S7].
+
+## The same rules in the other tools
+
+- HyperFrames: one paused GSAP timeline per scene, seeked to each frame;
+  the value at time `t` depends on `t` alone; no clock, no unseeded
+  random, no timers, no `repeat: -1`; a library that animates by itself
+  breaks the rule [S52].
+- Revideo and Motion Canvas: a generator advances the scene by awaited
+  durations; values are set from the tween's progress, never from a
+  signal read outside the scene [S55][S56].
+- FFmpeg: the picture is an expression of `t` or `n` in a filter.
+- Raw Canvas 2D, SVG and WebGL pages: the same function of `t`, seeded
+  random only, fonts loaded before canvas text is drawn
+  ([tool-canvas-svg-webgl.md](tool-canvas-svg-webgl.md)).
+- Proof for all of them is the same: render twice, compare bytes. Ten of
+  the eleven pipelines tried were identical across runs; Revideo's
+  in-browser exporter was not [S65].
+
+## What makes a render look expensive
+
+A piece made wholly by code can be finished work (LEDGER 4ae); what the
+owner called cheap was weightless movement, flat shapes, no blur, no
+depth, stiff timing. Frame-pure code is where those are fixed: eased
+curves from the numbers in [easing-and-springs.md](easing-and-springs.md),
+light and shadow, sub-frame motion blur, clean edges, tagged colour and
+exact frame pacing. Each tool file closes with the setting or code for
+each and what was seen with it on and off ([toolbox.md](toolbox.md)).
 
 ## Waiting for what the picture needs
 
