@@ -165,7 +165,8 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 Stage 3, part 3A (the core, with no network) is on this branch and
 `npm run check` exits 0: contract 2592 tests, engine 1484, marketing
-1004, studio 633, runner 30, host-file 45, 3D 30, tools 411, 29 packs.
+1004, engine 1545 and marketing 1104 since W1 and T9; studio 633,
+runner 30, host-file 45, 3D 30, tools 422, 29 packs.
 
 - **In hand under the new lead (since 2026-12-06, `LEDGER.md` 4ag
   and 4ah).** Five units, each a Sonnet sub-session or agent on its
@@ -213,11 +214,16 @@ Stage 3, part 3A (the core, with no network) is on this branch and
     media adapter on the studio, a viewer, a lasting store, a
     driver and the page that shows a run. The client's piece is
     made by the module, never by the lead.
-  - The path of one piece (`LEDGER.md` 4al): W1, `claude/s3-w1`,
-    the per-piece documents started by a calendar slot
-    (`docs/briefs/s3-w1-per-piece-path.md`); T9, `claude/s3-t9`,
-    the tools `intake_read` and `media_render` and the media step
-    (`docs/briefs/s3-t9-tools-and-media-step.md`). A2 is
+  - The path of one piece (`LEDGER.md` 4al). W1 is MERGED: a
+    calendar slot starts the documents its kind needs; a slot that
+    does not read starts nothing
+    (`docs/briefs/s3-w1-per-piece-path.md`). T9 is MERGED: ten
+    tools, with `intake_read` and `media_render`, the cite check,
+    the hold when the viewer did not answer
+    (`docs/briefs/s3-t9-tools-and-media-step.md`). Each was read
+    by an independent session and its findings fixed. Open: no
+    classifier screens the meaning of intake text; the product has
+    no "let the expert decide" choice for a client's approvals. A2 is
     MERGED: store, files and audit on disk, `packages/host-file`
     (`docs/briefs/s3-a2-host-on-disk.md`). W1 and T9 are read by
     an independent session before they are merged. XA, XB and
