@@ -6,9 +6,10 @@ Factual questions an agent must answer from the `video-editing` pack.
 What programme loudness target does EBU R 128 set, and what tolerances
 apply?
 
-Expected answer: -23.0 LUFS; +-0.5 LU normally, +-1.0 LU where the
-target cannot practically be reached (live); +-0.2 LU allowed in
-quality control for measurement error. [S1]
+Expected answer: -23.0 LUFS; +-1.0 LU where the target cannot
+practically be reached (live); +-0.2 LU allowed in quality control for
+measurement error [S1]; the ITU report's table gives +-0.5 LU for R 128
+programmes. [S10]
 File: `loudness-standards.md`
 
 ### Q2
@@ -108,10 +109,9 @@ Expected answer: 8 Mbps (12 Mbps for high frame rates); stereo audio
 File: `export-and-delivery.md`
 
 ### Q14
-How much of a 16:9 broadcast frame is the graphics safe area?
+How far inside a 16:9 broadcast frame must graphics sit?
 
-Expected answer: Graphics inside 5 per cent from the edges; action
-safe area 3.5 per cent. [S7]
+Expected answer: Graphics inside 5 per cent from the edges. [S7]
 File: `motion-and-titles.md`
 
 ### Q15
@@ -149,11 +149,14 @@ to 1.5 times the size. [judgment]
 File: `arabic-titles.md`
 
 ### Q19
-What are the readiness inputs an agent needs to judge footage?
+Name the twelve inputs an agent needs, and what a frame can and cannot
+tell it.
 
-Expected answer: Timed transcript with speakers, sampled frames, shot
-boundaries, loudness per clip (LUFS, dBTP, LU), clipping and silence
-detection, technical data; scopes for colour. [judgment]
+Expected answer: Timed transcript, frames, shot boundaries, loudness,
+clipping and silence, file data, scopes, mono-sum loudness, sound
+offset, cut difference scores, speech rate and pauses, stem levels. A
+frame shows framing, exposure, focus and text presence, not motion,
+sound, lip sync or Arabic shaping. [judgment]
 File: `inputs.md`
 
 ### Q20
@@ -213,8 +216,9 @@ File: `colour-correction.md`
 ### Q27
 What is the mono check for phone playback?
 
-Expected answer: Sum to mono; a drop of more than 3 LU compared with
-stereo signals phase trouble. [judgment]
+Expected answer: Compare the mono-sum loudness (input 8) with the
+stereo loudness; a drop of more than 3 LU signals phase trouble; with
+no input 8 the item is `not checked`. [judgment]
 File: `mixing-and-loudness.md`
 
 ### Q28

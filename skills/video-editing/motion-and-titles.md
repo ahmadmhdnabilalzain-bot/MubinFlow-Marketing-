@@ -74,8 +74,9 @@ and names. Proof-read by a person who reads the language.
 - A title that names a thing appears 0.1 to 0.2 s before the word or
   on it, never after. A title that states a claim appears on the
   word.
-- Lock to the transcript times: `in = word start - 3 frames`;
-  `out = word end + hold`.
+- Lock to the transcript times: a name card or label `in = word start
+  - 3 frames`; a claim appears on the word's frame; `out = word end +
+  hold`, and never later than the frame before the next cut.
 - Animate on the beat of speech phrases, not music, when speech
   carries the content.
 

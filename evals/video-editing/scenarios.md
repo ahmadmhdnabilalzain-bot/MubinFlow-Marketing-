@@ -7,29 +7,33 @@ fictional.
 ## Scenario 1: Choose between takes
 
 Rimal Roastery, 24 fps. Line needed: "We roast on Monday and ship on
-Tuesday." Inputs for three takes, with speaker Layla:
+Tuesday." Inputs for three takes, with speaker Layla (input 11 is
+speech rate and pauses over 0.5 s; there is no audio to hear):
 ```
-R014 00:12:08-00:19:20  conf 0.97  voice -19.5 LUFS  clipping 0
-  frames: eyes in focus, steady. Delivery measured, no smile.
-R015 00:31:00-00:35:10  conf 0.94  breath before "Tuesday" at
-  00:33:02, hum at 100 Hz, SNR 24 dB  clipping 0
-  frames: eyes in focus; she smiles at "Tuesday".
-R016 00:44:00-00:49:02  conf 0.62  "ship" stumbled at 00:46:10,
-  voice -12 LUFS, clipping 41 samples at 00:46:12
-  frames: eyes soft.
+R014 00:00:12:08-00:00:19:20  conf 0.97  voice -19.5 LUFS
+  clipping 0  2.1 words/s, 3 pauses over 0.5 s (0.6, 0.7, 0.8 s)
+  frames: eyes in focus, steady, mouth closed between phrases
+R015 00:00:31:00-00:00:35:10  conf 0.94  SNR 24 dB, hum at 100 Hz,
+  breath before "Tuesday" at 00:00:33:02, clipping 0
+  2.8 words/s, 1 pause over 0.5 s (0.5 s)
+  frames: eyes in focus; mouth wide at "Tuesday"
+R016 00:00:44:00-00:00:49:02  conf 0.62  "ship" stumbled at
+  00:00:46:10, voice -12 LUFS, clipping 41 samples at 00:00:46:12
+  frames: eyes soft
 ```
-Task: write the selects log lines (grade and why) and say what
-cleanup R015 needs.
+Task: write the selects log lines (grade and why), say what R015
+needs, and say what you cannot decide from these inputs.
 
 ## Scenario 2: Loudness for a TV advert and social
 
 Daleel Home Care: 30-second advert for a local TV channel plus a
 vertical social cut. The channel has not sent a specification. The
 exported 30 s file measures: integrated -17.8 LUFS, true peak -0.2
-dBTP, maximum short-term -12.4 LUFS, loudness range 3 LU. Music
-bed is 6 dB under the voice at the end swell.
+dBTP, maximum short-term -12.4 LUFS (at the end swell), loudness range
+3 LU. Stems are available and unlimited.
 Task: say what you deliver for each destination, what you fix and how,
-what you ask the client, and what you write in the mix sheet.
+with the arithmetic, what you ask the client, and what the mix sheet
+records.
 
 ## Scenario 3: Arabic and bilingual name card, with a claim
 
@@ -51,8 +55,9 @@ revised plan.
 ## Scenario 5: Flawed audio
 
 Daleel Home Care, a street interview with a customer, 40 s. Detection:
-speech peaks -22 dBFS, noise floor -34 dBFS and changing (traffic,
-a passing bus at 00:19 to 00:26); 3.1 per cent of voice samples are at
-full scale; transcript confidence under 0.6 for 11 of 96 words. The
-customer's line "they came in two hours" is the hook. Task: decide
-and write what you tell the creative director.
+speech level (average) -24 dBFS; noise floor -34 dBFS rising to -26
+dBFS during a passing bus at 00:00:19 to 00:00:26; 3.1 per cent of
+voice samples at full scale (the customer shouted at 00:00:08 and
+00:00:31); transcript confidence under 0.6 for 11 of 96 words. The
+customer's line "they came in two hours" is the hook (00:00:08 to
+00:00:10). Task: decide and write what you tell the creative director.

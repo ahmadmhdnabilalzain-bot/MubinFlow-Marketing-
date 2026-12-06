@@ -55,7 +55,8 @@ confirms every Arabic row (`person to confirm`).
   Example: `اشترِ Rimal Roastery اليوم` ("Buy Rimal Roastery today").
 - Punctuation sits wrong when the direction is guessed: a full stop
   at the end of an Arabic sentence belongs on the left end of the
-  line. Check every mixed line by eye on a frame. [S25]
+  line. A person checks every mixed line on a frame
+  (`person to confirm`). [S25]
 - A phone number, date or percentage inside Arabic keeps its digits
   left to right: `٥٠٪` or `50%` stays in reading order.
 - Use direction isolates (or separate text boxes) around each run

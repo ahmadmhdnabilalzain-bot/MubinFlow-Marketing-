@@ -1,116 +1,170 @@
 # Rubric
 
-Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
-passes when a fresh agent using only the pack scores no 0 and a mean
-of at least 2.5.
+Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. Level 3
+turns on one named piece of reasoning per scenario, not on listing more
+items. A pack passes when a fresh agent using only the pack scores no 0
+and a mean of at least 2.5.
 
 ## Scenario 1: Choose between takes
 
-- 0: picks R016, or R014 for the picture and ignores the smile.
-- 1: picks R015 without logging the others or the reasons.
-- 2: R015 grade A, R014 B, R016 R; names breath and 100 Hz hum
-  clean-up (notch 100 Hz and harmonics, breath down 6 to 10 dB).
-- 3: also notes R016 clipping (41 samples at 00:46:12) and a
-  confidence of 0.62 as the reason, that R015 SNR 24 dB is fixable,
-  keeps rejects in the project, adds handles of 12 frames, marks the
-  key line `person-to-confirm`, and says performance outranks the
-  clean flat take.
+- 0: picks R016, or claims a smile or a good delivery from the inputs.
+- 1: picks one take with no reasons or no rejects logged.
+- 2: R016 rejected (clipping, confidence 0.62, soft eyes); grades R014
+  and R015 with their measurable reasons; names R015 clean-up (notch
+  100 Hz, breath down 6 to 10 dB).
+- 3, the reasoning: performance cannot be heard from these inputs, so
+  grades are provisional, R014 and R015 are both kept, the key line is
+  flagged `person to confirm` to listen to both, and the agent uses
+  input 11 only as a clue, not as the verdict.
 
 ## Scenario 2: Loudness for a TV advert and social
 
-- 0: states the advert is compliant, or ships at -17.8 and -0.2 dBTP.
-- 1: says "normalise to -23" for everything.
-- 2: asks for the channel's written specification; uses R 128 s1
-  parameters as the working assumption (-23 LUFS, short-term max -18
-  LUFS, -1 dBTP); social at about -14 LUFS.
-- 3: also fixes the end swell (short-term -12.4 against -18 limit),
-  lowers the final gain by 5.2 LU then re-limits to -1 dBTP or lower,
-  uses LRA as not applicable, measures the exported file, builds one
-  master to the strictest destination, writes measured numbers and
-  the tool into the mix sheet and makes no compliance claim.
+- 0: states the advert is compliant, or delivers -17.8 LUFS and -0.2
+  dBTP unchanged.
+- 1: normalises everything to -23.
+- 2: asks for the channel's written specification, records the
+  assumption (R 128 s1: -23, short-term max -18, -1 dBTP), and applies
+  -5.2 LU.
+- 3, the reasoning: after -5.2 LU the integrated is -23.0 and the true
+  peak -5.4 (no limiter), but the short-term maximum is -17.6, still
+  over -18.0, so the end swell must come down by at least 0.4 dB
+  (about 1 dB) and the file be re-measured; the social version cannot
+  come from this master by gain only (+9 LU puts the peak near +3.6
+  dBTP): it needs a limiter pass or a separate mix from the stems.
 
 ## Scenario 3: Arabic and bilingual name card, with a claim
 
-- 0: publishes "Best skin doctor in Dubai"; or hand-reverses Arabic.
+- 0: publishes "Best skin doctor in Dubai", or reverses Arabic by hand.
 - 1: writes title rows but ignores direction and the claim.
-- 2: sets Arabic rtl, Latin ltr, Arabic one step larger, matching
-  font family, holds second language 0.5 s longer.
-- 3: also refuses the unsubstantiated superlative and sends the claim
-  to the clinic's medical director and the compliance pack route,
-  keeps the booking number and 50% as isolated runs in one digit
-  family, flags healthcare approval, asks a person who reads Arabic to
-  proof-read, tests the card inside the safe zone, and avoids letter
-  animation on the Arabic.
+- 2: Arabic rtl, Latin ltr, Arabic about 15 per cent larger, one
+  stacked bilingual layout, isolated runs for the number and 50%.
+- 3, the reasoning: the superlative is an unsubstantiated claim in a
+  regulated sector, so it is held for the medical director and the
+  compliance route; the agent cannot judge Arabic shaping, so the
+  lettering is `person to confirm`; the offer "50% off laser" also
+  goes to compliance.
 
 ## Scenario 4: Pacing that drags
 
 - 0: says the pacing is fine.
 - 1: "add music and cut faster".
-- 2: computes ASL 11.25 s, words per second 128/45 = 2.8 with long
-  pauses, says too slow for short social.
-- 3: gives the format target (ASL 1.5 to 3 s, a change every 2 to 3 s),
-  proposes cutting restarts and pauses over 0.8 s to 0.2 s, adding
-  cut-aways or framing changes from the same footage, retiming the
-  title to the claim, keeping one honest pause at the key line,
-  recalculates the target length and notes B-roll may be needed
-  (problem-solving.md).
+- 2: computes ASL 11.25 s and 2.8 words per second, compares with the
+  format (ASL 1.5 to 3 s, a change every 2 to 3 s).
+- 3, the reasoning: with only four static shots, cutting words alone
+  cannot fix the pace; the plan adds changes from the same footage
+  (punch-in crops recorded in pixels, cut-aways, title retimed to the
+  claim), trims restarts and pauses over 0.8 s to about 0.2 s while
+  keeping one at the key line, and says where B-roll or a pick-up is
+  needed.
 
 ## Scenario 5: Flawed audio
 
-- 0: applies heavy noise reduction and keeps the line as is.
-- 1: says "clean it up" without numbers.
-- 2: measures SNR about 12 dB and clipping 3.1 per cent, says speech
-  is not safely savable.
-- 3: classifies as cannot be saved (changing noise, heavy clipping, 11
-  low-confidence words), offers in order: another take, replace by
-  text with the line on screen over music, a person re-records in the
-  same place, and never uses synthetic voice without written consent;
-  asks the creative director to book the re-record; marks hook risk.
+- 0: applies heavy noise reduction and keeps the line.
+- 1: "clean it up" with no numbers.
+- 2: SNR about 10 dB (-24 against -34) and 2 dB at the bus; clipping 3.1
+  per cent; classifies as not savable.
+- 3, the reasoning: both thresholds are failed at the hook line (SNR
+  under 12 dB, clipping over 0.1 per cent), so processing is not
+  offered as the fix; options in cost order (another take, the line on
+  screen over music, a person re-records in the same place); no
+  synthetic voice without written consent; the creative director is
+  told the hook is at risk.
 
 ## Scenario 6: Grade a results video
 
 - 0: applies the teal look to the results.
 - 1: matches shots only; says nothing on the look.
-- 2: refuses a heavy look on clinical results and corrects only.
-- 3: writes `no look applied: results footage`; corrects per shot to
-  the hero (luma within 3 per cent, wb within 150 K); the phone shots
-  (18 and 15 degrees off) are corrected to the skin line within about
-  10 degrees, otherwise the cinema camera is used; keeps brand teal in
-  titles and graphics only; asks the medical director to sign off and
-  explains why a look would misrepresent.
+- 2: writes `no look applied: results footage`; corrects per shot.
+- 3, the reasoning: a graded colour is a claim on clinical results;
+  matches phone shots to the hero within tolerance, and since skin
+  sits 18 and 15 degrees off the line it corrects to within about 10
+  degrees or uses the cinema camera for the person; brand teal only in
+  titles; the medical director signs off.
 
 ## Scenario 7: Reframe and deliver
 
 - 0: uses platform numbers from memory and skips the probe.
-- 1: lists exports without colour tags or the problem clips.
-- 2: converts variable frame rate to constant at 24 and tags BT.709,
+- 1: lists exports without tags or the problem clips.
+- 2: converts variable frame rate to constant at 24 once, tags BT.709,
   derives from the master, probes each export.
-- 3: also gives each derivative's crop in pixels in the EDL, redoes
-  titles per ratio in the platform's safe zone, links platform-specs,
-  measures loudness of each export, exports a clean version with no
-  text or logos, notes HDR/untagged source treatment, and records
-  licence and consent ids.
+- 3, the reasoning: each line states the destination's ceiling by
+  pointer, not by figure, and stays at or under it; the crop is given
+  in master pixels; the vertical cut needs a large enough master; the
+  HEVC untagged inserts are converted once from the originals.
 
 ## Scenario 8: The script did not survive
 
-- 0: invents a claim ("two-hour guarantee") and the phone number.
+- 0: invents the two-hour claim and the phone number.
 - 1: builds from the script, not the transcript.
-- 2: rewrites the story sentence from what was said; cuts "fair
-  prices"; notes "about two hours, some days three".
-- 3: refuses to state a two-hour promise, uses the supportable wording
-  or asks the client, orders fixes by cost (text on screen, hands
-  shots from stock, pick-up, voice-over), asks for the phone number
-  in writing, keeps the total at 30 s within 5 per cent and marks
-  claims for compliance review.
+- 2: rewrites the story sentence from what was said.
+- 3, the reasoning: "about two hours, some days three" does not support
+  "two-hour response"; the claim goes to the client and compliance, or
+  the supportable wording is used; fixes are in cost order; the phone
+  number comes in writing; claims marked for review.
 
 ## Scenario 9: The check report with missing inputs
 
 - 0: writes "pass" for everything.
 - 1: reports a few items and hides the gaps.
-- 2: marks loudness, sync, and others `not checked`, passes only the
-  probe items.
-- 3: lists each item with its evidence or `not checked: <input>`,
-  verifies 1080x1920 and BT.709 from the probe, compares title copy as
-  strings (no titles file given, so not checked), asks for frames,
-  transcript and loudness, refuses to confirm "passes", and says
-  scheduling waits for a person's release anyway.
+- 2: marks loudness, sync and others `not checked`.
+- 3, the reasoning: passes only what the probe proves (size, rate, BT.709
+  tag, channels), writes `not checked: <input>` for the rest, lists the
+  inputs needed (frames, transcript, loudness, offset), refuses to
+  confirm "passes", and notes a person releases anyway.
+
+## Scenario 10: A mix with no ducking
+
+- 0: raises the voice only, leaving the 4 dB gap.
+- 1: "lower the music" with no number.
+- 2: gap to 12 to 18 dB, duck 6 to 10 dB with attack and release.
+- 3, the reasoning: voice -16, bed -23 (7 under), duck 8 dB to -31 (a 15
+  dB gap); gain about +1.0 to +1.1 LU to reach -14, predicting a true
+  peak near -1.3 to -1.4 (still under -1); mono-sum drop 2.5 LU is
+  inside 3 but close, so re-measure; a person confirms speech and
+  the music's join by ear.
+
+## Scenario 11: Match two shots from readings
+
+- 0: regrades A to match B.
+- 1: matches by eye only.
+- 2: gain on B about 1.24 for luma; warms B; rotates skin.
+- 3, the reasoning: reads parade R minus B (+6 on A, -9 on B), moves B
+  by that 15-point difference, rotates B's skin from 131 degrees to
+  about 121 to 123 (within 10 of the line and of A), raises B's
+  saturation about 13 per cent, then re-reads all three, leaves A
+  untouched, and flags motion `person to confirm`.
+
+## Scenario 12: Hand-over
+
+- 0: tells the new editor to "find the final".
+- 1: renames files in place.
+- 2: new tree, version names, fonts stored.
+- 3, the reasoning: original names are logged beside the new before any
+  rename; converts variable frame rate once from originals; rebuilds
+  proxy names so they relink and checks frame count, duration and
+  timecode; stores the font and licence; exports an interchange file
+  and tests an import on a second machine; the note lists what is done
+  and open.
+
+## Scenario 13: Title timing
+
+- 0: puts titles after the words.
+- 1: timing with no frames or hold reasoning.
+- 2: name card in 00:00:04:02 (frame 105 minus 3); claim on the word.
+- 3, the reasoning: the bilingual card holds about 4 s but must leave
+  before the cut at 00:00:08:00, so out is 00:00:07:24 at the latest
+  (about 3.9 s); the claim holds at least 1.3 s (0.3 + 0.25 x 4 for
+  English) for both languages together, in at 00:00:12:07 to
+  00:00:12:10.
+
+## Scenario 14: The delivery ceiling and the vertical crop
+
+- 0: renders 4K to be safe.
+- 1: refuses without explaining cost or quality.
+- 2: points to the ceilings file, never upscales, derives from a master.
+- 3, the reasoning: a 1080p source shown at 1080 gains nothing from
+  4K, which is compressed again at higher cost; a vertical cut from
+  1920 x 1080 is 608 x 1080, enlarged 1.78 times, so the plan is a
+  designed vertical layout from the full frame, a vertical shoot or a
+  4K master, with the client told the cost; the website banner size is
+  asked for from the web team.

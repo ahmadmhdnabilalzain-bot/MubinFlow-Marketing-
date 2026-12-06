@@ -1,7 +1,7 @@
 # Verification note: video-editing
 
 What was built: the shared pack `skills/video-editing/` (router,
-nineteen topic files, sources) and `evals/video-editing/` (questions,
+twenty-six topic files, sources) and `evals/video-editing/` (questions,
 scenarios, rubric). The shoot-facing file
 `skills/video-production/editing.md` was cut down and now links here.
 
@@ -20,7 +20,11 @@ scenarios, rubric). The shoot-facing file
 - Creative problem-solving: problem-solving.md.
 - Attention to detail: final-check.md.
 - Inputs and artifacts: inputs.md, artifacts-picture.md,
-  artifacts-sound-and-delivery.md.
+  artifacts-look-and-titles.md, artifacts-sound-and-delivery.md.
+- Added in round 2: cutting-craft.md, music-editing.md,
+  sync-and-multicam.md, sound-finishing.md,
+  colour-scopes-and-transforms.md, motion-numbers.md,
+  conform-and-interchange.md.
 
 ## Checks
 
