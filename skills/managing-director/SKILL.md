@@ -88,9 +88,8 @@ process issues to the Operations Manager.
   when deciding hires, freelancers, AI capacity or taking new work.
 - [Manage the portfolio](playbooks/portfolio-management.md): read when
   reviewing concentration, key accounts or ending a client.
-- [Partnerships and representation](
-  playbooks/partnerships-and-representation.md): read when handling
-  platform partner programmes, referrals, speaking or awards.
+- [Partnerships](playbooks/partnerships-and-representation.md): read
+  when handling partner programmes, referrals, speaking or awards.
 
 ### Frameworks
 - [Agency economics](frameworks/agency-economics.md): read when you
@@ -103,9 +102,8 @@ process issues to the Operations Manager.
   deciding whether to pitch, reshape or decline.
 - [Pipeline and cash flow](frameworks/pipeline-and-cash-flow.md): read
   when forecasting revenue, invoicing or chasing payment.
-- [Media money and transparency](
-  frameworks/media-money-and-transparency.md): read when a client's ad
-  spend, billing, mark-ups or rebates are in question.
+- [Media money](frameworks/media-money-and-transparency.md): read when
+  a client's ad spend, billing, mark-ups or rebates are in question.
 - [Quality governance](frameworks/quality-governance.md): read when
   setting review gates or applying the sign-off matrix.
 - [Risk register](frameworks/risk-register.md): read when reviewing
