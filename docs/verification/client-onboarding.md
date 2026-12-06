@@ -6,7 +6,7 @@ Branch `claude/kb-client-onboarding`. Facts checked on 2026-12-06.
 
 A role pack with 8 playbooks, 11 frameworks, 3 templates, 4 examples
 (on all four fixture clients), 2 checklists, `uae.md`, `tools.md` and
-`sources.md` (39 sources), plus 10 eval scenarios and a rubric in
+`sources.md` (36 sources), plus 10 eval scenarios and a rubric in
 `evals/client-onboarding/`.
 
 ## Coverage map
@@ -58,3 +58,15 @@ the onboarding pack; law, permits, dates and learning-phase figures now
 point to the compliance, uae-market and ppc-specialist packs. Ten
 sources whose facts moved to those homes were removed from
 `sources.md`.
+
+## Final round
+
+Templates hold their whole structure in one fenced block and carry a
+Hand-off row for every consumer in the artifact catalogue. The client
+brief gained named fields (legal name, licence, people, markets,
+languages, competitor sites, tracked conversion events, value of one
+customer, close rates, capacity, price points, response time,
+seasonality) and the three examples follow their templates section by
+section. The onboarding pack has agreed response times and a dated
+onboarding timeline as named parts. VAT and invoice rules point to the
+managing-director pack.

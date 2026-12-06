@@ -1,5 +1,3 @@
-# Template: access-checklist
-
 Producer: client-onboarding. Sign-off: account-manager. Readers:
 web-developer, marketing-analyst, ppc-specialist, seo-specialist,
 social-media-manager, crm-email-specialist. One row per platform or
@@ -9,7 +7,7 @@ Blockers and risks are rows of Open items.
 ```
 # Access checklist (`access-checklist`)
 
-- Client: <client>
+- Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `client-onboarding`
 - Status: draft | in review | changes requested | signed off |
@@ -20,8 +18,8 @@ Blockers and risks are rows of Open items.
 
 ## Rules for this client
 Who grants access (name, role, backup). Who owns each asset. Whether
-the owner logins use multi-factor sign-in. Date by which all access
-must be in place for the plan to hold.
+the owner logins use multi-factor sign-in. Date (YYYY-MM-DD) by which all
+access must be in place for the plan to hold.
 
 ## Platform access
 One block per platform:
@@ -53,9 +51,15 @@ How and by whom each grant is removed at the end of the contract.
 
 ## Open items
 | Item | Owner | Due |
-| <blocker or missing asset> | <name or agent> | <date> |
+| Blocker or missing asset | agent id or role | YYYY-MM-DD |
 
 ## Hand-off
 | To | What they do next | By |
-| <role that consumes the access> | <first task using it> | <date> |
+| `web-developer` | Site and domain access: first task | YYYY-MM-DD |
+| `marketing-analyst` | Analytics and tag access: first task | YYYY-MM-DD |
+| `ppc-specialist` | Ad account access: audit | YYYY-MM-DD |
+| `seo-specialist` | Search Console and site access: audit | YYYY-MM-DD |
+| `social-media-manager` | Page and profile access: first post | YYYY-MM-DD |
+| `crm-email-specialist` | List, CRM and email platform access | YYYY-MM-DD |
+| `operations-manager` | Seats, tools and capacity for the access | YYYY-MM-DD |
 ```

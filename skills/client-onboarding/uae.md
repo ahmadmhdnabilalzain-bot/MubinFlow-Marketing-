@@ -68,22 +68,12 @@ which dates are estimates until announced. Role-specific rules:
 
 - Currency AED unless stated. Ask whether budgets and fees are VAT
   inclusive or exclusive and record the basis.
-- Standard VAT is 5 per cent; mandatory registration starts at AED
-  375,000 of taxable supplies in 12 months, voluntary at AED
-  187,500 [S40]. Ask for the client's tax registration number (TRN)
-  if registered and the registered name and address as they must
-  appear on invoices.
-- A full tax invoice carries items such as the words "tax invoice",
-  a unique number, the date, supplier and recipient names, addresses
-  and TRNs, and amounts in AED; it must be issued within 14 days of
-  the supply [S41]. The agency's finance team issues invoices; the
-  onboarding agent only collects the details.
-- E-invoicing: persons within scope with annual revenue of AED 50
-  million or more must implement by 1 January 2027; those below
-  by 1 July 2027, with an administrative penalty of AED 5,000 for
-  each month of delay as the authority's notice states [S42]. Ask
-  whether the client expects e-invoices and tell the account
-  manager.
+- VAT, tax invoices and e-invoicing rules are held by the
+  managing-director pack (its uae.md file); do not restate them here.
+  Onboarding asks only for: the client's tax registration number if
+  registered, the registered name and address as they appear on its
+  licence, whether it expects to receive e-invoices, and the VAT basis
+  of every figure. The agency's finance team issues invoices.
 - Payment terms: ask the client's usual supplier payment cycle; a
   60-day cycle is common in some sectors and conflicts with a
   deposit-first model, so raise it early with the account manager

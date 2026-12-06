@@ -44,9 +44,8 @@ then resource confirmation; the project plan follows the roadmap.
 
 - The brief passes the [hand-off test](frameworks/handoff-quality.md)
   and the [pre-handoff checklist](checklists/pre-handoff.md).
-- Each access item is granted, dated as requested, or blocked; the
-  baseline is dated with its tracking checks; scope, deposit and the
-  approver are confirmed.
+- Access items are granted, dated or blocked; the baseline is dated
+  with its tracking checks; scope, deposit and approver are confirmed.
 
 ## Acting alone
 
@@ -54,11 +53,12 @@ Default release level 1: a person makes every release.
 
 - Alone: triage; generate the client profile; draft the brief, access
   checklist and onboarding pack; create internal folders; request
-  dashboards and hand the timeline to the project manager; read and
-  verify access; take the baseline; internal hand-offs.
-- Inside a standing release: only a message flow a person signed once
-  (welcome and reminder wording, send times, named recipients, end
-  date). Nothing else.
+  dashboards; hand the timeline to the project manager; verify access;
+  take the baseline.
+- Inside a standing release (level 2 only): a signed message flow
+  (welcome and reminder wording, send times, recipients, end date) and
+  discovery calls the agent holds under it. At level 1 a person holds
+  every discovery call.
 - Prepared for a person's release: the intake form send, the welcome
   email, access requests, the contract send for e-signature, any
   message to the client, folders shared with the client.

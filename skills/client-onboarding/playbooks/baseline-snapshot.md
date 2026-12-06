@@ -2,7 +2,7 @@
 
 Verified: 2026-12-06. Trigger: any read access is verified, before
 any change to accounts, tracking or content. Inputs: access
-checklist, goal and lead definition. Output: section 10 of the
+checklist, goal and lead definition. Output: section 11 of the
 `client-brief` plus a
 dated export folder.
 

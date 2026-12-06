@@ -1,15 +1,14 @@
-# Template: onboarding-pack
-
 Producer: client-onboarding. Sign-off: account-manager. Readers:
-account-manager, project-manager. Four parts, sent in this order. The
-onboarding timeline is part of this pack (Part C); the project plan
-comes later, after the roadmap. Risks and dependencies are rows of
-Open items.
+account-manager, project-manager, operations-manager. Six parts, sent
+in this order. The onboarding timeline is part of this pack (Part E);
+the project plan comes later, after the roadmap. Risks and dependencies
+are rows of Open items. A field with no value says "Not known:" and how
+it will be found.
 
 ```
 # Onboarding pack (`onboarding-pack`)
 
-- Client: <client>
+- Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `client-onboarding`
 - Status: draft | in review | changes requested | signed off |
@@ -19,39 +18,49 @@ Open items.
 - Release: <person>, <YYYY-MM-DD>, level <n> | standing release <name>
 
 ## Part A. Welcome message
-Language(s) the client prefers (Arabic text with an English gloss when
-the contact reads Arabic). Subject line. Greeting by name and title.
-Three sentences: what happens next, what we need from them, by when.
-The kickoff date and time in Gulf time, with the meeting link.
-The access request list link and the one-line reason for each item.
-Named contacts: account manager, onboarding agent, escalation.
-What we will not ask for (passwords, card numbers, customer data
-before an NDA).
+- Language(s) the client prefers (Arabic text with an English gloss
+  when the contact reads Arabic).
+- Subject line; greeting by name and title.
+- Three sentences: what happens next, what we need, by when.
+- Kickoff date and time in Gulf time (YYYY-MM-DD, HH:MM), and link.
+- Access request list link, with the one-line reason for each item.
+- Named contacts: account manager, onboarding agent, escalation.
+- What we will not ask for: passwords, card numbers, customer data
+  before an NDA.
 
 ## Part B. Kickoff agenda
-Duration and attendees with role. Numbered items with minutes and
-the decision each must end with: goals and baseline confirmed,
-budget and approver confirmed, access status, approval route and
-turnaround, reporting rhythm, first 14 days, risks. Pre-reads sent
-48 hours ahead. Items parked, with owner.
+- Duration (minutes) and attendees with role.
+- Numbered items with minutes and the decision each must end with.
+- Pre-reads and the date they are sent (YYYY-MM-DD).
+- Items parked, with owner.
 
-## Part C. Project setup and onboarding timeline
-Workspace name and folder tree (naming convention applied), dashboard
-requests with owner and date, communication channels, approval rules.
-Agreed response times: client to agency and agency to client, by
-channel and urgency, in working hours (state the client's hours).
-The onboarding timeline for the project manager: milestones,
-dependencies on the client, dates that cannot move.
+## Part C. Project setup
+- Workspace name and folder tree, naming convention applied.
+- Dashboard requests: dashboard, owner (agent id), date.
+- Communication channels and who may use them.
+- Approval rules: who approves what, in working days, and what
+  silence means.
 
-## Part D. First 14 days
-Day-by-day outputs, who owns each, and the first visible value.
+## Part D. Agreed response times
+- Agency to client by channel and urgency, in working hours.
+- Client to agency on approvals, in working days.
+- The client's working days and hours, and Friday hours.
+
+## Part E. Onboarding timeline
+| Milestone | Owner | Depends on | Date |
+Milestone, owner (agent id or client role), dependency, and date
+(YYYY-MM-DD). Dates that cannot move are marked fixed.
+
+## Part F. First 14 days
+Day-by-day outputs, owner of each, and the first visible value.
 
 ## Open items
 | Item | Owner | Due |
-| <risk, dependency or open decision> | <name or agent> | <date> |
+| Risk, dependency or open decision | agent id or role | YYYY-MM-DD |
 
 ## Hand-off
 | To | What they do next | By |
-| project-manager | <build the plan from the timeline> | <date> |
-| account-manager | <kickoff chair and follow-up> | <date> |
+| `account-manager` | Chair kickoff, follow-up note | YYYY-MM-DD |
+| `project-manager` | Build the project plan from Part E | YYYY-MM-DD |
+| `operations-manager` | Confirm resources for Parts C to F | YYYY-MM-DD |
 ```
