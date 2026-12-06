@@ -75,7 +75,7 @@ event names, UTM values and tolerances live in the shared
 | `ppc-specialist` | <use the UTM rules and conversions> | <YYYY-MM-DD> |
 | `seo-specialist` | <use the UTM rules and events> | <YYYY-MM-DD> |
 | `crm-email-specialist` | <use the events and UTM rules> | <YYYY-MM-DD> |
-| `marketing-strategist` | <read the KPI map against the strategy> | <YYYY-MM-DD> |
+| `marketing-strategist` | <check the KPI map> | <YYYY-MM-DD> |
 | `performance-lead` | <use targets and rhythm> | <YYYY-MM-DD> |
 | `cro-specialist` | <use the events for test metrics> | <YYYY-MM-DD> |
 | `social-media-manager` | <use the UTM rules and events> | <YYYY-MM-DD> |
