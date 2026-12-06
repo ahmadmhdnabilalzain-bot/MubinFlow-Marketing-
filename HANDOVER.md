@@ -221,7 +221,21 @@ runner 30, host-file 45, 3D 30, tools 422, 29 packs.
     part `sizing`, a calendar over size refused at submit, "not
     set" in the proposal, an intake sorter with a model-backed
     form in the runner).
-  - Reported and waiting for the lead's joined check: EX
+  - MERGED after the lead's joined tests (every package passes):
+    RV (a returned document is revised as the next version, with
+    the reviewers' words in the task; two timing tests made
+    steady), EX ("let the expert decide" as the product's own
+    rule), PW (the driver passes the sorter, the sizing with the
+    days asked, the expert's choice and a 60 second lease).
+  - The owner's test (`LEDGER.md` 4at) is being built: units
+    AS1, AS2, AS3a-c (`docs/briefs/
+    s4-as-the-agency-recommends.md`). No content is generated
+    before it; the client run stops when the plan waits.
+  - Also RUNNING: ED (an editor's bench; `LEDGER.md` 4au, 4av),
+    scout SF (editing software an agent can drive), GM's
+    additions, EV. To brief once the roster's data is quiet: six
+    new agents (4av), a tool for paid generation (GM's report).
+  - Earlier line, kept for the record: EX
     (`claude/s3-y-ex`), the finish and camera families.
   - The first run for a named client (kept outside the repository)
     reached a signed client brief, access checklist and research

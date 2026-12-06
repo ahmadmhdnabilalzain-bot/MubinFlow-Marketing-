@@ -9,7 +9,7 @@ import { newWatch, slowly } from "./par-kit";
 const [folder, killAt] = process.argv.slice(2) as [string, string];
 let n = 0;
 const inner = slowly(newWatch(), 200);
-const o = await openPilot({ folder, root: ROOT, parallel: 4,
+const o = await openPilot({ folder, root: ROOT, parallel: 4, leaseSeconds: 5,
   session: (t) => {
     n += 1;
     const here = n;

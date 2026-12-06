@@ -30,6 +30,7 @@ import {
   MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
   MarketingClassification, MarketingConversation, MarketingStoredPayload,
   MarketingClientRequest, marketingDocumentStorageKey,
+  MarketingExpertChoice, MarketingExpertUse,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -115,6 +116,8 @@ export const MARKETING_COLLECTIONS = {
   conversation: def(MarketingConversation, (r) => r.id),
   "site-look": def(MarketingSiteLook, (r) => `${r.task}/${r.n}`, true),
   document: def(MarketingStoredDocument, marketingDocumentStorageKey),
+  "expert-choice": def(MarketingExpertChoice, (r) => r.id),
+  "expert-use": def(MarketingExpertUse, (r) => r.id, true),
 } as const;
 
 /** The name of a collection. */

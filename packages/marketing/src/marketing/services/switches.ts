@@ -16,6 +16,7 @@ import {
   MarketingPauseIn, MarketingResumeIn, MarketingReviewIn,
 } from "./switches-input";
 import { marketingSettingsApi } from "./switches-settings";
+import { marketingExpertApi } from "./switches-expert";
 import { marketingAuditSigner, marketingSeat, marketingTx,
 } from "./queue-seat";
 import {
@@ -42,6 +43,7 @@ export function marketingSwitches(ports: Ports,
     /** Ends the pauses of the signed-in kind of person. */
     resume: guard((i) => resume(ports, options, i)),
     ...marketingSettingsApi(ports, options, guard),
+    ...marketingExpertApi(ports, guard),
   };
 }
 

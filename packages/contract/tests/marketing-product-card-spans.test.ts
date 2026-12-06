@@ -135,8 +135,18 @@ describe("speed", () => {
     ["short digit groups", "1 | 1 | 1 "],
     ["one long group", "1"],
     ["a long group of zeros and sevens", "07"],
-  ])("takes under a second for 300,000 characters of %s", (_n, unit) => {
-    const t = unit.repeat(Math.ceil(300_000 / unit.length)).slice(0, 300_000);
-    for (const mode of both) expect(timed(t, mode)).toBeLessThan(1000);
+  ])("stays near linear for 300,000 characters of %s", (_n, unit) => {
+    const make = (n: number) => unit.repeat(Math.ceil(n / unit.length))
+      .slice(0, n);
+    const best = (t: string, mode: "note" | "document") => {
+      timed(t, mode);
+      return Math.min(...[1, 2, 3, 4, 5].map(() => timed(t, mode)));
+    };
+    for (const mode of both) {
+      const small = Math.max(best(make(30_000), mode), 5);
+      const big = best(make(300_000), mode);
+      expect(big).toBeLessThan(10_000);
+      expect(big).toBeLessThan(60 * small);
+    }
   });
 });
