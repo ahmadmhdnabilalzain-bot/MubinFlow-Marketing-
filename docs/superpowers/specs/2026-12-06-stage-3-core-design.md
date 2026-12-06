@@ -225,7 +225,9 @@ versions (the stage 2 envelope); release-queue item and release;
 standing release and its usage; connection, its way in (operator's
 application, scheduling platform or the client's own credentials),
 its capabilities, tokens and keys (sealed, write-only) and consents;
-post; action; media job; cost entry; charge and invoice; spend
+post; action; media job; media asset (the stored master, a file per
+destination, a light preview, where it is used); cost entry; charge
+and invoice; spend
 entry; customer material and its permission; agent run.
 
 ## 6. Connector
@@ -255,7 +257,8 @@ Migrations in a reserved range; a Postgres Store; routes under one
 `marketing` area (the seven tools; plan approval; release by a
 person; the switch; link and unlink; call-backs; next steps); the
 screens (intake, set-up, platforms, content box, budgets and plan,
-inbox and batches, calendar, results, operator console) in English
+inbox and batches, calendar, the library of approved media with
+previews, results, operator console) in English
 and Arabic; jobs for the worker, Sync and the orchestrator; the
 approval and notice kinds; the removal group `marketing`; and a
 tested copy with only that group left in. `docs/link/mubinflow.md`

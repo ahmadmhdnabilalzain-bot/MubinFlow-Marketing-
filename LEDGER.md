@@ -932,3 +932,28 @@ that one task where it is the one that can.
   under that name, what it accepts, what it costs, whether a UAE
   company can use it, and where a client's files would be processed
   and kept. The choice is made on those facts.
+
+### 4v. A preview of every approved piece (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-24.md`. Every piece of
+media the module has approved can be seen and played inside the app.
+
+- **A library screen.** Pictures, videos, voice-overs and music that
+  passed sign-off, each with a preview that plays in the app, what
+  it is for, where and when it is scheduled or was published, and
+  its place in the month's plan. The client can look through it by
+  month, platform and kind of content.
+- **Approved means signed off inside the module.** Attempts that
+  were rejected are not shown to the client; the operator can see
+  them, with their cost, in the console.
+- **The module keeps its own copy.** A provider's link to a
+  generated file lapses within days, so every approved file is saved
+  in the product's own store the moment it is accepted, together
+  with a light preview version made for fast loading in the app. The
+  full file is what goes to the platforms.
+- **Kept only as long as it may be.** How long a file stays follows
+  the client's account and each platform's rule on keeping its data;
+  when a client leaves, the files are removed after a stated period.
+- The same screen is where the client finds a piece again to ask for
+  a change or a top-up.
