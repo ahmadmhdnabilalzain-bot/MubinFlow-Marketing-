@@ -1627,3 +1627,33 @@ price and terms with quality. The lead's call, for the owner's aim
   every call records the provider, the model and its version.
 - **What the rankings said on this date** is in
   `docs/research/s4-sb.md` and its follow-up note on the leaders.
+
+### 4as. The bar for film is a studio's trailer (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-38.md`.
+
+- **The bar.** The owner's standards are "extremely high": the
+  product should be able to make a trailer of the quality a
+  Hollywood studio releases for a superhero film. The film is
+  named as a measure of craft. A known character, a studio's
+  property or a real person's face or voice is never made for a
+  client without the right to it.
+- **What the lead told the owner, and holds to.** The lead is not
+  sure that the models first named are the strongest: one public
+  ranking was read, it leaves well-known makers out, and it does
+  not test what matters most here. No service the lead can
+  verify makes a studio trailer from one request. The best made
+  films are built shot by shot through a pipeline of design,
+  many takes, choice, enlargement, repair, the cut, sound and
+  grade. How close that gets is to be established from sources,
+  never promised.
+- **What follows.** Scout SE
+  (`docs/briefs/s4-scout-se-cinematic.md`) brings back the
+  rankings cross-checked, how the best made films were built,
+  what a studio trailer has that they lack, what may not be
+  made, and a costed pipeline. The plan gains a film unit in
+  its making phase once that is read.
+- **Decisions this will put to the owner:** a tier of film with
+  many takes a shot and its own budget (the two-attempt rule of
+  4k would not hold there), and which services are paid for it.
