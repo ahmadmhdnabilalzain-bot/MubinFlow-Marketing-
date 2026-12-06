@@ -82,14 +82,18 @@ Pattern: `<client>_<creative-id>_<format>_<ratio>_<language>_<version>`
 
 ## Email and message names
 
-Pattern: `<client>_<type>_<flow-or-send>_<yyyymmdd>_<language>`
+Pattern: `<client>_<type>_<name>_<position-or-date>_<language>`
 
 - `type`: `camp` one-off campaign, `flow` automation, `trans`
   transactional.
-- Flow emails carry their position: `rim_flow_welcome-e2_ar`.
-- Campaign sends carry the send date: `rim_camp_eid-gift_20270305_en`.
-- The email's `utm_campaign` is the name without language and date, and
-  `utm_content` holds the position or variant (see UTM convention).
+- `position-or-date`: a flow email's position (`e2`) or a campaign
+  send's date (`20270305`).
+- Examples: `rim_flow_welcome_e2_ar` (welcome flow, email 2, Arabic);
+  `rim_camp_eid-gift_20270305_en` (campaign send).
+- One rule for tracking: `utm_campaign` = the first three fields
+  (`rim_flow_welcome`, `rim_camp_eid-gift`); `utm_content` = the
+  position or date, a hyphen and the link name (`e2-cta`,
+  `20270305-hero`). Language and date stay out of `utm_campaign`.
 
 ## What breaks reports
 
@@ -110,4 +114,5 @@ Pattern: `<client>_<type>_<flow-or-send>_<yyyymmdd>_<language>`
 - Every live object parses against the pattern with a script: split on
   underscore, count fields, check each against its list.
 - No two live campaigns share a name.
-- The name in the platform equals the UTM value used in its links.
+- The name in the platform equals the UTM value used in its links,
+  except emails, which follow the email rule above.

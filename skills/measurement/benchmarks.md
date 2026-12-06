@@ -97,11 +97,10 @@ readers to check each partner's method [S51].
 3. Where seasonality matters (Ramadan, Eid, summer, Dubai Shopping
    Festival, National Day), compare with the same season the previous
    year, aligned by days relative to the event (see
-   [reporting cadence](reporting-cadence.md) and the calendar in
-   [UAE market](../uae-market/SKILL.md)). The Dubai 2027 retail calendar
-   lists the festival periods for planning [S52]; Ramadan 2027 is
-   expected to start on 8 February 2027 by astronomical calculation and
-   depends on moon sighting [S53].
+   [reporting cadence](reporting-cadence.md)). Dates come from the UAE
+   market pack's moving-calendar, fixed-calendar and 2027 planner
+   files ([UAE market](../uae-market/SKILL.md)); the Islamic dates
+   there are forecasts until announced.
 4. With less than 13 weeks, use the first weeks as the baseline, label the
    result "provisional", and attach a wide range.
 5. Set the target as an improvement on the baseline justified by the

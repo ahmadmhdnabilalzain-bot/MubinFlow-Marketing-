@@ -50,24 +50,42 @@ reports.
 ## Controlled values
 
 `utm_source` (the platform or sender, lowercase, one word):
-`google`, `bing`, `meta`, `tiktok`, `linkedin`, `youtube`, `snapchat`,
-`x`, `klaviyo` (or the ESP name), `whatsapp`, `sms`, `newsletter`,
-`qr`, `gbp` (Google Business Profile), `partner-<name>`.
+`google`, `bing`, `facebook`, `instagram`, `tiktok`, `linkedin`,
+`youtube`, `snapchat`, `x`, `klaviyo` (or the ESP name), `whatsapp`,
+`sms`, `newsletter`, `qr`, `gbp` (Google Business Profile),
+`partner-<name>`. Use the site's own name for Meta traffic (`facebook`
+or `instagram`): Google's page names Facebook as a social site; whether
+`meta` is on its list of social sites was not confirmed, so do not use
+it [unverified].
 
-`utm_medium` (the type of channel):
-- `cpc` paid search and shopping clicks.
-- `paid-social` paid social; `display`; `video` paid video.
-- `email`; `sms`; `whatsapp`.
-- `organic-social` unpaid posts; `bio` link-in-bio.
-- `referral` partners; `affiliate`; `influencer`.
-- `qr` printed codes; `offline` other offline.
-- `gbp` Google Business Profile link; `listing` directories.
+`utm_medium` (the type of channel), checked on 2026-12-06 against the
+analytics default channel group rules, which are not case sensitive
+[S66]:
+- `cpc` paid search and shopping clicks: Paid Search needs a search
+  site as source and a medium matching `cp`, `ppc`, `retargeting` or
+  starting `paid` [S66].
+- `paid-social`: Paid Social needs a social site as source and a
+  medium matching the same pattern; `paid-social` starts with `paid`,
+  so it groups; `paid_social` also groups [S66]. Keep the hyphen.
+- `paid-video` for paid video: a source on the video-site list (YouTube,
+  TikTok) with a paid-pattern medium is Paid Video [S66]. Do not use the
+  bare medium `video`: any medium containing "video" is Organic Video
+  [S66].
+- `display` (also `banner`, `cpm`) is Display [S66].
+- `email` is Email; `sms` is SMS; `affiliate` is Affiliates;
+  `referral` is Referral; `organic` is Organic Search [S66].
+- `social` for unpaid posts and link-in-bio: Organic Social takes a
+  social-site source or one of the media `social`, `social-network`,
+  `social-media`, `sm` [S66]. The medium `organic-social` is not on
+  that list, so do not use it; with a social source such as
+  `instagram` it would group only through the source.
+- No rule matches `whatsapp`, `qr`, `offline`, `gbp`, `listing` or
+  `influencer`: such sessions show as Unassigned [S66]. Create a custom
+  channel group that maps them (the default group cannot be edited
+  [S66]), for example Messaging, Offline and Listings.
 
-Why these names: the analytics channel rules read source and medium. A
-paid search click needs medium `cpc` (or similar) to be grouped as Paid
-Search; other channel rules were not confirmed on an opened page [S66]
-[unverified]. After tagging a new medium, check that sessions land in
-the intended channel group and add a custom channel if not.
+After tagging any new medium, check in the realtime report that the
+session lands in the intended channel.
 
 `utm_campaign`: the campaign name from the naming convention, for
 example `rim_uae_sal_meta_eid-gifting_202703`.
@@ -86,7 +104,7 @@ is not already supplying it.
 Meta ad for Rimal Roastery, Ramadan gifting:
 ```
 https://rimalroastery.example/collections/gifts
-?utm_source=meta
+?utm_source=facebook
 &utm_medium=paid-social
 &utm_campaign=rim_uae_sal_meta_eid-gifting_202703
 &utm_content=c0142_vid_proof_shop_v2
@@ -138,12 +156,13 @@ https://sahaab.example/book
 Instagram bio link:
 ```
 https://sahaab.example/book
-?utm_source=meta&utm_medium=bio
+?utm_source=instagram&utm_medium=social
 &utm_campaign=sah_dxb_eng_meta_always-on_always
 ```
 
-TikTok and YouTube follow the Meta pattern: source `tiktok` or
-`youtube`, medium `paid-social` or `video`.
+TikTok and YouTube ads: source `tiktok` or `youtube`, medium
+`paid-video`, which groups as Paid Video [S66]. Paid TikTok ads
+therefore do not appear under Paid Social in the default groups.
 
 ## Platform tagging mechanics
 

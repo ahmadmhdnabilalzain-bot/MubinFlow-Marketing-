@@ -60,6 +60,19 @@ lifted the rate by 20 percent relative, to 4.8 percent. delta = 0.008.
    change on evidence from larger studies; or judge by a before-and-after
    with caveats. State the choice and the reason.
 
+### House figure for sample size
+
+The house figure is this formula at two-sided 5 percent significance,
+80 percent power and unpooled variances. Worked case: 10.2 to 13.2
+percent (a 3-point lift): n = 7.849 x (0.102 x 0.898 + 0.132 x 0.868) /
+0.03^2 = 1,798 per variation. Quote 1,798; do not also quote a
+calculator's number. A calculator can differ because it is set to
+one-sided (about 1,416 here), to 90 percent power (about 2,407), uses
+pooled variance (about 1,802) or adds a continuity correction (about
+1,864), or reads the lift as relative rather than absolute. Rerun it at
+the house settings before comparing; if it still differs, say which
+setting differs and keep 1,798.
+
 Other values: baseline 10 percent with a 20 percent lift needs about
 3,838 per group; baseline 2 percent with a 20 percent lift needs about
 21,106 per group (both computed with the formula). Lower baselines need

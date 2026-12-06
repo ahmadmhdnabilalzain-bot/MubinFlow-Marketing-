@@ -89,17 +89,21 @@ Decision rules [judgment]:
 
 ### Worked example: holdout for Rimal's email list
 
-List 9,400; hold out 10 percent = 940; treatment 8,460. Assume the
-purchase rate in the window is about 2.5 percent for both groups.
+The list holds 9,400 addresses but only 6,100 have consent on record
+(fixture); the mailable base is 6,100, so size the test on that. Hold
+out 10 percent = 610; treatment 5,490. Assume the purchase rate in the
+window is about 2.5 percent for both groups.
 - To detect a rise from 2.0 percent to 3.0 percent with 80 percent
   power at the 5 percent level, equal groups need about 3,822 each (7.849
   x (0.0196 + 0.0291) / 0.0001, see [test statistics](test-statistics.md)).
-- With 940 against 8,460 the smallest detectable absolute difference
-  is about 1.5 percentage points (2.8 x sqrt(0.025 x 0.975 x (1/940 +
-  1/8460))): a 60 percent relative lift.
+- With 610 against 5,490 the smallest detectable absolute difference
+  is about 1.9 percentage points (2.8 x sqrt(0.025 x 0.975 x (1/610 +
+  1/5490))): a 75 percent relative lift.
 - Reading: a 10 percent holdout on this list cannot show a lift smaller
-  than about 1.5 points. Either run the test across several sends and
+  than about 1.9 points. Either run the test across several sends and
   pool them, enlarge the holdout, or accept a directional answer.
+  Measure the holdout on orders, not opens: 62 percent of the list's
+  opens come from Apple Mail (fixture), so opens are inflated.
 
 ## Designing any test (checklist)
 

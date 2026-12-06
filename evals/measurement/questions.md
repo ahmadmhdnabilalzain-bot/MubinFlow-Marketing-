@@ -48,18 +48,20 @@ Why should open rate not be used for email targets?
 - File: kpi-cost-revenue-retention.md
 
 ### Q7
-Rimal Roastery: order value AED 138, gross margin 58 percent, delivery
-and packaging AED 18, payment fees 2.5 percent. Give contribution per
-order, contribution margin and break-even ROAS.
-- Answer: product cost 57.96; fees 3.45; contribution 138 - 57.96 - 18 -
-  3.45 = AED 58.59; margin 42.5 percent; break-even ROAS 138 / 58.59 =
-  2.36.
+Rimal Roastery (fixture costs): order AED 138; goods 57.96; card fee 2.9
+percent plus AED 1; delivery 12; packaging 4; a refused cash-on-delivery
+order costs AED 138.96, with 28 percent of orders on cash and 14 percent
+of those refused. Give contribution per order, margin and break-even
+ROAS.
+- Answer: before refusals 138 - 57.96 - 5.00 - 12 - 4 = 59.04; refusal
+  cost 0.28 x 0.14 x 138.96 = 5.45; contribution AED 53.59; margin 38.8
+  percent; break-even ROAS 138 / 53.59 = 2.58.
 - File: unit-economics.md
 
 ### Q8
 A client wants 10 percent of revenue as profit after ads, with the
-contribution margin at 42.5 percent. What is the target ROAS?
-- Answer: 1 / (0.425 - 0.10) = about 3.08.
+contribution margin at 38.8 percent. What is the target ROAS?
+- Answer: 1 / (0.3883 - 0.10) = about 3.47.
 - File: unit-economics.md
 
 ### Q9
@@ -69,12 +71,6 @@ years at 52 percent gross margin. Give media CAC, LTV, LTV/CAC and
 payback.
 - Answer: CAC 900 / 0.22 = AED 4,091; LTV AED 53,040; LTV/CAC 13.0;
   monthly contribution AED 1,300; payback 3.1 months.
-- File: unit-economics.md
-
-### Q10
-What is blended efficiency (MER) and why can no platform inflate it?
-- Answer: total revenue divided by total marketing spend across all
-  channels; it uses no attribution model.
 - File: unit-economics.md
 
 ### Q11
@@ -182,11 +178,6 @@ positive, and the Bonferroni threshold?
 - Answer: 1 - 0.95^20 = 64 percent; Bonferroni 0.05 / 20 = 0.0025.
 - File: test-statistics.md
 
-### Q26
-Zero leads from 1,500 clicks. What upper limit applies?
-- Answer: rule of three: about 3 / 1,500 = 0.2 percent.
-- File: test-statistics.md
-
 ### Q27
 What are the minimums for Google's user-based Conversion Lift?
 - Answer: campaign budget of at least USD 5,000, at least 1,000 observed
@@ -195,10 +186,13 @@ What are the minimums for Google's user-based Conversion Lift?
 - File: incrementality.md
 
 ### Q28
-A 10 percent holdout (940 people) of a 9,400-person email list: what is
-the smallest lift it can detect?
-- Answer: about 1.5 percentage points absolute (about 60 percent
-  relative at 2.5 percent baseline): underpowered for small lifts.
+Rimal's email list has 9,400 addresses, 6,100 with consent on record. A
+10 percent holdout of the mailable base: what is the smallest lift it
+can detect?
+- Answer: the mailable base is 6,100 (consent on record), not 9,400;
+  a 10 percent holdout is 610; the smallest detectable lift is about 1.9
+  percentage points (about 75 percent relative at 2.5 percent baseline):
+  underpowered for small lifts.
 - File: incrementality.md
 
 ### Q29
@@ -249,13 +243,11 @@ What is the Gmail spam-rate guidance for bulk senders?
 - File: kpi-cost-revenue-retention.md
 
 ### Q36
-Rimal Roastery: 28 percent of orders are cash on delivery and 14
-percent of those are refused at the door; a refused order loses the sale
-and costs AED 24; contribution per delivered order is AED 58.59 on AED
-138. What is the break-even ROAS on placed orders?
-- Answer: 3.9 percent of orders fail; contribution per placed order
-  0.961 x 58.59 - 0.039 x 24 = AED 55.36; break-even ROAS 138 / 55.36 =
-  2.49.
+Which figure do you use to set break-even ROAS: gross margin or
+contribution, and why?
+- Answer: contribution, never gross margin; contribution removes
+  payment fees, delivery, packaging and the expected cost of refused
+  orders (Rimal: 53.59 against a 58 percent gross margin of 80.04).
 - File: unit-economics.md
 
 ### Q37
@@ -267,3 +259,34 @@ contribution per booked consultation?
   contribution per booking 0.3456 x 2,520 = AED 871 (3.4 times the AED
   260 cost).
 - File: unit-economics.md
+
+### Q38
+A calculator says 2,545 per variation for 10.2 percent to 13.2 percent;
+what is the house figure and why might a calculator differ?
+- Answer: 1,798 per variation (two-sided 5 percent, 80 percent power,
+  unpooled variances); differences come from one-sided testing, 90
+  percent power (about 2,407), pooled variance, continuity correction or
+  a relative-lift reading; rerun at house settings and quote 1,798.
+- File: test-statistics.md
+
+### Q39
+Which medium value groups as Paid Social in the analytics default
+channel group, and which medium does not group as Organic Social?
+- Answer: `paid-social` groups (a paid-pattern medium with a social
+  source); `organic-social` is not on the Organic Social medium list
+  (use `social`).
+- File: utm-convention.md
+
+### Q40
+Spend differs from the invoice by 3 percent. What does the pack say?
+- Answer: tolerance is 2 percent; wider gaps are expected from tax,
+  currency, credits and billing timing; collect missing invoices and
+  credit notes; above 5 percent tell the account manager.
+- File: data-quality-checklist.md
+
+### Q41
+What are `utm_campaign` and `utm_content` for email 2 of the Rimal
+welcome flow?
+- Answer: `utm_campaign` = `rim_flow_welcome`; `utm_content` =
+  `e2-cta` (position, hyphen, link name).
+- File: naming-conventions.md

@@ -79,8 +79,10 @@ Pitfalls:
 
 - **Video view rate** = views / impressions, with the platform's view
   threshold named (2s, 3s, 6s, 15s, 30s).
-- **Hook rate** = 3-second (or 2-second) views / impressions: does the
-  opening stop the scroll [judgment: practitioner convention].
+- **Hook rate** = 3-second views / impressions: does the opening stop
+  the scroll. Default threshold 3 seconds; where a platform reports only
+  another shortest threshold (TikTok ads: 2 seconds), use it and name it
+  [judgment: practitioner convention].
 - **Hold rate** = views at 15 seconds (or ThruPlay) / 3-second views
   [judgment].
 - **Average watch time** and **completion rate** (views at 100 percent /

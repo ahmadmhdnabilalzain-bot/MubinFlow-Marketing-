@@ -56,6 +56,21 @@ restate them elsewhere, link to them.
 8. Write the decision rule before the test starts: metric, minimum
    effect, sample, stop date. Change none of it after looking.
 
+## Defaults (one per metric; other packs link here)
+
+- Engagement rate: by reach for organic posts; by impressions for paid
+  ads; by followers only to compare accounts (kpi-reach-engagement).
+- Hook rate: 3-second views / impressions (kpi-reach-engagement).
+- GA4 "engagement rate" is called engaged-session rate here.
+- Conversion rate: session conversion rate for site and landing pages
+  (kpi-traffic-conversion).
+- LTV, payback, break-even, target cost: on contribution, never gross
+  margin; CAC reported as media CAC with fully loaded CAC beside it
+  (unit-economics).
+- Sample size: the house figure at two-sided 5 percent, 80 percent
+  power, unpooled variances (test-statistics).
+- Tolerances for reconciling figures: data-quality-checklist.
+
 ## Definition of done for a number
 
 A number leaves the agency only with its metric name, formula or link to
