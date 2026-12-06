@@ -11,17 +11,17 @@
 
 ## Reference
 
-Campaign: "Corporate tax, dated and plain". Assets: a LinkedIn
-carousel series and a landing-page hero. Makers addressed: `copywriter`
-and `graphic-designer`. Round 1 due 2026-12-14; round 2 due
-2026-12-17.
+- Name: "Corporate tax, dated and plain".
+- Assets: a LinkedIn carousel series and a landing-page hero.
+- Makers: `copywriter` and `graphic-designer`.
+- Round dates: round 1 due 2026-12-14; round 2 due 2026-12-17.
 
 ## Objective
 
-Raise qualified leads from 8 to 25 a month at no more than AED 900
-each (strategy goal). This brief serves the first four weeks:
-generate 40 discovery-call requests from founders and finance
-managers, at no more than AED 900 each.
+- Metric: qualified leads a month.
+- Target: 25 a month (from 8), at no more than AED 900 each.
+- Brief goal: 40 discovery-call requests from founders and finance
+  managers in the first four weeks, at no more than AED 900 each.
 
 ## Audience
 
@@ -45,10 +45,13 @@ official rule, and the partner Hessa signs it.
 
 ## Tone and voice
 
-Direct, calm, exact. "Expert, not academic; firm, not alarmist."
-Sample line: "From 1 July, check this one thing before you file."
-English first; an Arabic version of the landing hero for owners who
-prefer Arabic, written in Arabic by the copywriter, not translated.
+- Traits: direct, calm, exact ("expert, not academic; firm, not
+  alarmist").
+- Sample line: "From 1 July, check this one thing before you file."
+- Language: both.
+- Language mix: English first; an Arabic version of the landing hero
+  for owners who prefer Arabic, written in Arabic by the copywriter,
+  not translated.
 
 ## Deliverables
 
@@ -60,9 +63,6 @@ prefer Arabic, written in Arabic by the copywriter, not translated.
 | c0414 | car | Carousel wk 4 | 4x5 | en | 1 | `copywriter` | 2027-01-05 |
 | c0415 | img | Hero page | 16x9 | en+ar | 2 | `graphic-designer` | 2026-12-16 |
 | c0416 | img | Portrait | 4x5 | en | 1 | `graphic-designer` | 2026-12-14 |
-
-Carousels are 1080x1350 px, six cards. The copy and design deliverables
-carry the same asset ids. Hessa's portrait is the existing photograph.
 
 ## Mandatories
 
@@ -88,19 +88,22 @@ pack, as estimates). Client approval due 2026-12-10; shoot: none.
 
 ## References
 
-- On brief: a dated regulatory bulletin with one big number per card;
-  a clean newsletter masthead; a partner-signed note.
-- Anti-reference: a tax-season "countdown" with red alarms; a stock
-  icon grid of coins.
-- Reason: calm and exact builds trust; alarm sells fear and breaks the
-  voice.
+- On brief:
+  - A dated regulatory bulletin with one big number per card: it
+    shows the date and the rule first.
+  - A clean newsletter masthead: it keeps the layout calm.
+  - A partner-signed note: it carries personal accountability.
+- Anti-references:
+  - A tax-season "countdown" with red alarms: it sells fear and
+    breaks the voice.
+  - A stock icon grid of coins: it is generic and says nothing.
 
 ## Success
 
-Primary: discovery calls per AED; target 40 calls at AED 900 or less
-each by 2027-01-12. Guardrail: no corrections needed after
-publication. Review criteria: brief fit, hierarchy (the date
-and the action first), legibility on a phone, voice, risk.
+- Primary metric: discovery calls per AED; target 40 calls at AED 900
+  or less each by 2027-01-12.
+- Guardrail: no corrections needed after publication.
+- Review criteria: brief fit, hierarchy, legibility, voice, risk.
 
 ## Sign-off path
 

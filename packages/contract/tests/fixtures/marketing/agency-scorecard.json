@@ -57,10 +57,6 @@
         "item": "Risks: concentration 6, Arabic review 6",
         "owner": "managing-director",
         "due": "2026-12-04"
-      },
-      {
-        "item": "For the human owner: none this month",
-        "owner": "managing-director"
       }
     ],
     "handOff": [
@@ -81,7 +77,7 @@
       },
       {
         "to": "performance-lead",
-        "next": "none this month; read channel rows",
+        "next": "read only: channel rows need no action",
         "by": "2026-11-12"
       }
     ]
@@ -101,10 +97,22 @@
     "headline": [
       {
         "metric": "revenue",
-        "now": "262000.00",
-        "prior": "248000.00",
-        "twelveMonthAverage": "251000.00",
-        "limit": "250000.00",
+        "now": {
+          "value": 262,
+          "unit": "AED thousand"
+        },
+        "prior": {
+          "value": 248,
+          "unit": "AED thousand"
+        },
+        "twelveMonthAverage": {
+          "value": 251,
+          "unit": "AED thousand"
+        },
+        "limit": {
+          "value": 250,
+          "unit": "AED thousand"
+        },
         "status": "g",
         "owner": "managing-director"
       },
@@ -173,10 +181,22 @@
       },
       {
         "metric": "overdue-over-45-days",
-        "now": "41000.00",
-        "prior": "12000.00",
-        "twelveMonthAverage": "15000.00",
-        "limit": "20000.00",
+        "now": {
+          "value": 41,
+          "unit": "AED thousand"
+        },
+        "prior": {
+          "value": 12,
+          "unit": "AED thousand"
+        },
+        "twelveMonthAverage": {
+          "value": 15,
+          "unit": "AED thousand"
+        },
+        "limit": {
+          "value": 20,
+          "unit": "AED thousand"
+        },
         "status": "r",
         "owner": "account-manager"
       },
@@ -246,15 +266,9 @@
     ],
     "money": {
       "revenue": {
-        "fees": {
-          "notKnown": "Not stated in the example"
-        },
-        "project": {
-          "notKnown": "Not stated in the example"
-        },
-        "passThrough": {
-          "notKnown": "Not stated in the example"
-        }
+        "fees": "214000.00",
+        "project": "48000.00",
+        "passThrough": "0.00"
       },
       "deliveryMargin": {
         "month": {
@@ -262,7 +276,8 @@
           "unit": "percent"
         },
         "yearToDate": {
-          "notKnown": "Not stated in the example"
+          "value": 47,
+          "unit": "percent"
         }
       },
       "netMargin": {
@@ -276,66 +291,74 @@
         }
       },
       "cash": {
-        "invoiced": {
-          "notKnown": "Not stated in the example"
-        },
-        "collected": {
-          "notKnown": "Not stated in the example"
-        },
-        "overdueOver30": {
-          "notKnown": "Not stated in the example"
-        },
-        "overdueOver60": {
-          "notKnown": "Not stated in the example"
-        },
+        "invoiced": "270000.00",
+        "collected": "241000.00",
+        "overdueOver30": "63000.00",
+        "overdueOver60": "0.00",
         "daysSalesOutstanding": {
-          "notKnown": "Not stated in the example"
+          "value": 41,
+          "unit": "days"
         },
         "monthsOfFixedCost": {
           "value": 2.4,
           "unit": "months"
         }
       },
-      "forecast": {
-        "committed": "240000.00",
-        "likely": "40000.00",
-        "possible": "30000.00"
-      }
+      "forecast": [
+        {
+          "month": "2026-11",
+          "committed": "238000.00",
+          "likely": "18000.00",
+          "possible": "12000.00"
+        },
+        {
+          "month": "2026-12",
+          "committed": "236000.00",
+          "likely": "28000.00",
+          "possible": "16000.00"
+        },
+        {
+          "month": "2027-01",
+          "committed": "230000.00",
+          "likely": "38000.00",
+          "possible": "24000.00"
+        }
+      ]
     },
     "accounts": {
       "topFive": [
         {
-          "client": "Daleel",
+          "client": "Daleel Home Care",
           "share": {
             "value": 27,
             "unit": "percent"
           }
         },
         {
-          "client": "Rimal",
+          "client": "Rimal Roastery",
           "share": {
             "value": 19,
             "unit": "percent"
           }
         },
         {
-          "client": "Sahaab",
+          "client": "Sahaab Skin Clinic",
           "share": {
             "value": 17,
             "unit": "percent"
           }
         },
         {
-          "client": "Tharwa",
+          "client": "Tharwa Advisory",
           "share": {
             "value": 11,
             "unit": "percent"
           }
         },
         {
-          "client": "others",
+          "client": "a fifth client",
           "share": {
-            "value": 26,
+            "value": 7,
             "unit": "percent"
           }
         }
@@ -345,26 +368,38 @@
         "unit": "percent"
       },
       "aboveCap": [
-        "Daleel"
+        "Daleel Home Care"
       ],
       "health": [
         {
-          "client": "Tharwa",
-          "health": "green",
-          "reason": "Not stated in the example",
-          "nextAction": "Not stated in the example"
+          "client": "Daleel Home Care",
+          "health": "r",
+          "reason": "27% share; hours over plan",
+          "nextAction": "reprice package"
         },
         {
-          "client": "Sahaab",
-          "health": "amber",
-          "reason": "late invoice, claims review delay",
-          "nextAction": "Not stated in the example"
+          "client": "Rimal Roastery",
+          "health": "a",
+          "reason": "extra revision rounds",
+          "nextAction": "cap rounds at 2"
         },
         {
-          "client": "Rimal",
-          "health": "amber",
-          "reason": "revision rounds",
-          "nextAction": "Not stated in the example"
+          "client": "Sahaab Skin Clinic",
+          "health": "a",
+          "reason": "late invoice; claims review",
+          "nextAction": "call the signer"
+        },
+        {
+          "client": "Tharwa Advisory",
+          "health": "g",
+          "reason": "on plan",
+          "nextAction": "none"
+        },
+        {
+          "client": "Fifth client",
+          "health": "g",
+          "reason": "on plan",
+          "nextAction": "none"
         }
       ],
       "renewalsIn90Days": [],
@@ -382,7 +417,50 @@
       "clientReportedErrors": 0,
       "escalationsOpened": 1,
       "escalationsClosed": 1,
-      "resultsPerAccount": []
+      "resultsPerAccount": [
+        {
+          "client": "Daleel Home Care",
+          "measure": "booked jobs",
+          "result": {
+            "value": 455,
+            "unit": "count"
+          },
+          "target": {
+            "value": 450,
+            "unit": "count"
+          }
+        },
+        {
+          "client": "Rimal Roastery",
+          "measure": "store revenue",
+          "result": "236000.00",
+          "target": "240000.00"
+        },
+        {
+          "client": "Sahaab Skin Clinic",
+          "measure": "booked consultations",
+          "result": {
+            "value": 71,
+            "unit": "count"
+          },
+          "target": {
+            "value": 70,
+            "unit": "count"
+          }
+        },
+        {
+          "client": "Tharwa Advisory",
+          "measure": "qualified leads",
+          "result": {
+            "value": 11,
+            "unit": "count"
+          },
+          "target": {
+            "value": 12,
+            "unit": "count"
+          }
+        }
+      ]
     },
     "peopleAndCapacity": {
       "utilisation": [
@@ -428,49 +506,52 @@
       ]
     },
     "pipeline": {
-      "opportunities": [
+      "byStage": [
         {
-          "stage": "proposal out",
-          "value": "14000.00",
+          "stage": "Proposal sent",
+          "count": 2,
+          "valuePerMonth": "23500.00",
           "probability": {
-            "notKnown": "Not stated in the example"
+            "value": 35,
+            "unit": "percent"
           }
         },
         {
-          "stage": "proposal out",
-          "value": "9500.00",
+          "stage": "Verbal yes",
+          "count": 1,
+          "valuePerMonth": "9000.00",
           "probability": {
-            "notKnown": "Not stated in the example"
+            "value": 70,
+            "unit": "percent"
           }
         }
       ],
       "coverage": {
         "value": 104,
-        "unit": "percent of next quarter target"
+        "unit": "percent"
       },
       "winsAndLosses": [
         {
           "outcome": "loss",
-          "reason": "price-only tender, declined at the gate"
+          "reason": "one price-only tender, declined at the gate"
         }
       ],
-      "pitchHours": 22
+      "pitchHours": {
+        "value": 22,
+        "unit": "hours"
+      }
     },
     "incidents": [
       {
-        "date": {
-          "notKnown": "Not stated in the example"
-        },
+        "date": "2026-10-21",
         "account": "Rimal Roastery",
         "effect": {
           "$lines": [
-            "Meta ad rejection for a gifting creative, fixed in a",
-            "day"
+            "one Meta ad rejection on a gifting creative; fixed",
+            "within a day"
           ]
         },
-        "owner": {
-          "notKnown": "Not stated in the example"
-        }
+        "owner": "social-media-manager"
       }
     ]
   }

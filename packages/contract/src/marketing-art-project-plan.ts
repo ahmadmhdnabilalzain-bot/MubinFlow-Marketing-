@@ -16,9 +16,24 @@ import {
   MarketingPlanCapacity,
   MarketingPlanDates,
   MarketingPlanDeliverable,
+  MarketingPlanDeliverableParty,
   MarketingPlanRaci,
   MarketingPlanTask,
 } from "./marketing-art-project-plan-rows";
+
+function sameIds(ctx: z.RefinementCtx, at: (string | number)[],
+  one: string[], two: string[]) {
+  two.forEach((id, i) => {
+    if (one[i] !== id) {
+      ctx.addIssue({ code: "custom", path: [...at, i, "id"],
+        message: "both tables list the same ids, in the same order" });
+    }
+  });
+  if (two.length !== one.length) {
+    ctx.addIssue({ code: "custom", path: at,
+      message: "both tables have the same rows" });
+  }
+}
 
 const Objective = marketingSection({
   objective: z.strictObject({
@@ -42,6 +57,11 @@ const Objective = marketingSection({
 });
 
 const TaskIds = z.array(text(1, 20));
+
+const Deliverables = marketingSection({
+  list: marketingTable(MarketingPlanDeliverable, { min: 1 }),
+  parties: marketingTable(MarketingPlanDeliverableParty, { min: 1 }),
+});
 
 const Schedule = marketingSection({
   tasks: marketingTable(MarketingPlanTask, { min: 1 }),
@@ -68,7 +88,7 @@ const CriticalPath = marketingSection({
 const Holiday = z.strictObject({
   holiday: text(1, 120),
   status: z.enum(["announced", "estimate"]),
-  dates: text(1, 200),
+  dates: z.array(IsoDate).min(1),
 });
 
 const Calendar = marketingSection({
@@ -105,7 +125,7 @@ const Cadence = marketingSection({
 /** The body of a project plan, one key per template section. */
 export const MarketingProjectPlanBody = z.strictObject({
   objectiveAndCommitments: Objective,
-  deliverables: marketingTable(MarketingPlanDeliverable, { min: 1 }),
+  deliverables: Deliverables,
   taskSchedule: Schedule,
   criticalPathAndBuffers: CriticalPath,
   calendar: Calendar,
@@ -114,13 +134,14 @@ export const MarketingProjectPlanBody = z.strictObject({
   cadenceAndEscalation: Cadence,
 }).superRefine((b, ctx) => {
   const { tasks, dates } = b.taskSchedule;
+  sameIds(ctx, ["deliverables", "parties"],
+    b.deliverables.list.map((d) => d.id),
+    b.deliverables.parties.map((d) => d.id));
+  sameIds(ctx, ["taskSchedule", "dates"], tasks.map((t) => t.id),
+    dates.map((d) => d.id));
   const ids = new Set(tasks.map((t) => t.id));
   dates.forEach((d, i) => {
     const at = (k: string) => ["taskSchedule", "dates", i, k];
-    if (!ids.has(d.id)) {
-      ctx.addIssue({ code: "custom", path: at("id"),
-        message: "a dated task is in the first table" });
-    }
     if (d.end < d.start) {
       ctx.addIssue({ code: "custom", path: at("end"),
         message: "a task ends after it starts" });

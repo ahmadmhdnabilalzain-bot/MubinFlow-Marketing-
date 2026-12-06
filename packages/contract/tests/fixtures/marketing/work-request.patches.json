@@ -1,101 +1,75 @@
 [
   {
-    "path": "envelope.version",
-    "example": "v1",
-    "fixture": 1,
-    "why": "the version is an integer"
+    "path": "body.request.date",
+    "example": "2026-10-21, 21:40",
+    "fixture": "2026-10-21",
+    "why": {
+      "$lines": [
+        "Request: sender, date (YYYY-MM-DD) and channel - no",
+        "field for the time"
+      ]
+    }
   },
   {
     "path": "body.request",
-    "example": "Layla, WhatsApp voice note, Wednesday 2026-10-21 at 21:40 (...",
-    "fixture": "sender, date, channel and words split; the time 21:40 and t...",
-    "why": "one line joins the fields; the template has no field for the time"
-  },
-  {
-    "path": "body.purpose.wants, body.purpose.soThat",
-    "example": "wants the lot to sell out ..., so that subscription sign-up...",
-    "fixture": "two strings",
-    "why": "one sentence joins two fields"
-  },
-  {
-    "path": "body.purpose.target, body.purpose.baseline",
-    "example": "Target and baseline: Not known: asked of Layla on 2026-10-22",
-    "fixture": "both notKnown with the same text",
-    "why": "one line joins two fields"
-  },
-  {
-    "path": "body.purpose.judge",
-    "example": "Layla, founder, judges success",
-    "fixture": {
-      "name": "Layla",
-      "role": "founder"
+    "example": {
+      "$lines": [
+        "This brief covers the launch content only; the",
+        "challenge, influencers and gift box idea wait for",
+        "Layla's choice."
+      ]
     },
-    "why": "a person has a name and a role"
-  },
-  {
-    "path": "body.ask.deliverables.*.size, .0.quantity",
-    "example": "(no size; no quantity for the post set)",
-    "fixture": "notKnown: not stated in the request",
-    "why": "the template names size and quantity; the example gives none"
-  },
-  {
-    "path": "body.ask.deliverables.*.language",
-    "example": "English first with Arabic captions",
-    "fixture": "English with Arabic captions",
-    "why": "language sits in the audience line of the example"
-  },
-  {
-    "path": "body.ask.mandatories",
-    "example": "(absent)",
-    "fixture": [],
-    "why": "the example names none"
-  },
-  {
-    "path": "body.ask.exclusions",
-    "example": "Out of scope: a TikTok challenge, influencer outreach and t...",
-    "fixture": "three strings; \"priced option to follow\" dropped",
-    "why": "a list; the follow-up has no field"
-  },
-  {
-    "path": "body.scopeCheck",
-    "example": "In scope: ...inside the signed 12 posts and 4 reels a month...",
-    "fixture": "value in-scope, scopeLine \"inside the signed 12 posts and...",
-    "why": "the template says one value; the example gives two and no chang..."
-  },
-  {
-    "path": "body.constraints.deliveryDate, reviewDate, liveDate",
-    "example": "(absent; \"The lot lands 2026-10-30 ... first roast is 2026...",
-    "fixture": "notKnown: asked of Layla on 2026-10-22",
-    "why": "the template names the three dates; the open items ask Layla fo..."
-  },
-  {
-    "path": "body.constraints.budget",
-    "example": "Media budget AED 35,000 a month, none for influencers",
-    "fixture": "35000.00",
-    "why": "a money value; the rest is dropped"
-  },
-  {
-    "path": "body.constraints.assetsSupplied",
-    "example": "(absent)",
-    "fixture": [],
-    "why": "the example names none supplied"
-  },
-  {
-    "path": "body.constraints.approver, delegate",
-    "example": "Layla is the approver; delegate Omar",
-    "fixture": "Layla, founder; Omar, role \"delegate\"",
-    "why": "a person needs a role; Omar's is not stated"
-  },
-  {
-    "path": "body.constraints (lot lands 2026-10-30; roast-to-door within f...",
-    "example": "the lot lands 2026-10-30 ...",
     "fixture": null,
-    "why": "the template has no field for it"
+    "why": {
+      "$lines": [
+        "The client's words, verbatim - the sentence is the",
+        "agent's, with no field"
+      ]
+    }
   },
   {
-    "path": "body.assumptions",
-    "example": "Launch ready for the first roast: not confirmed, asked of L...",
-    "fixture": "assumption, state and how split",
-    "why": "one line joins three fields"
+    "path": "body.purpose.wants",
+    "example": {
+      "$lines": [
+        "The client wants the Ethiopian lot to sell out in its",
+        "first four weeks so that subscription sign-ups rise."
+      ]
+    },
+    "fixture": "wants and soThat split",
+    "why": "one sentence holds two fields"
+  },
+  {
+    "path": "body.ask.deliverables.1.name",
+    "example": "Launch reels: ... one features the roaster",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "Per deliverable: format, size, language, quantity - no",
+        "field for the remark"
+      ]
+    }
+  },
+  {
+    "path": "body.scopeCheck.scopeLine",
+    "example": "(proposal, Scope of work); this work uses 4 posts and 2 reels",
+    "fixture": null,
+    "why": "the scope line quoted - no field for the source and the use"
+  },
+  {
+    "path": "body.constraints.mediaBudget",
+    "example": "a month, none for influencers",
+    "fixture": null,
+    "why": "media budget (AED) - no field for the remark"
+  },
+  {
+    "path": "body.constraints.assetsMissing",
+    "example": "by 2026-10-22",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "assets supplied and assets missing with who brings them",
+        "- no field for the date"
+      ]
+    }
   }
 ]

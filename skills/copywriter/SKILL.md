@@ -64,7 +64,6 @@ person makes every release; standing releases are the person's.
   add or restore a person's consent, change contract terms or prices;
   edit a live site. Safe stop: none, the copywriter owns no live
   channel.
-
 ## Escalate
 
 - **Creative Director**: brief and direction conflict; the voice cannot
@@ -131,8 +130,9 @@ Template, examples, checklists:
   limit page copy.
 - [Tharwa article](examples/tharwa-article.md): read when you need dated tax
   content.
-- [Rimal Ramadan](examples/rimal-ramadan-email-whatsapp.md): read when you need
-  sequences.
+- [Rimal emails](examples/rimal-ramadan-emails.md): read when you need an
+  email sequence.
+- [Rimal WhatsApp](examples/rimal-ramadan-whatsapp.md): read for templates.
 - [Daleel script](examples/daleel-video-script.md): read when you need a script.
 - [Pre-handoff](checklists/pre-handoff.md): read when every submission.
 - [Claims check](checklists/claims-and-policy.md): read when copy carries

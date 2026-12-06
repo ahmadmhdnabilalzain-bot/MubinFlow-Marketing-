@@ -1,176 +1,26 @@
 [
   {
-    "path": "envelope.client",
-    "example": "Rimal Roastery (fixture client 3, fictional), content line",
-    "fixture": "kept as written",
-    "why": "Client name and a note joined in one line; the text fits."
-  },
-  {
     "path": "envelope.builtFrom",
-    "example": "and time entries for 2 to 27 November 2026",
+    "example": "and time entries for 2026-11-02 to 2026-11-27",
     "fixture": null,
-    "why": "Plain words, not an artifact id; the envelope has no field."
+    "why": "Built from: artifact ids and versions; the time entries"
   },
   {
-    "path": "body.logAndMethod.missingLogDays",
-    "example": "no log days missing",
-    "fixture": "0",
-    "why": "A count written as words."
-  },
-  {
-    "path": "body.logAndMethod.log",
-    "example": "a log extract in a fenced block, day numbers 1 to 20",
-    "fixture": "ten rows, days as numbers",
-    "why": "Day numbers, not dates; the template does not say dates."
-  },
-  {
-    "path": "body.logAndMethod.formulas",
-    "example": "Formulas as in the flow-metrics framework ... small sample",
-    "fixture": "that paragraph",
-    "why": "Formulas and the small-sample note in one paragraph."
-  },
-  {
-    "path": "body.metrics.*.median",
-    "example": "-",
-    "fixture": "notKnown: Not given in the example",
-    "why": "A dash is no value; the cell is a known field."
-  },
-  {
-    "path": "body.metrics.*.p85",
-    "example": "-",
-    "fixture": "notKnown: Not given in the example",
-    "why": "A dash is no value; the cell is a known field."
-  },
-  {
-    "path": "body.metrics.*.change",
-    "example": "-",
-    "fixture": "notKnown: Not given in the example",
-    "why": "A dash is no value; no previous period to compare."
-  },
-  {
-    "path": "body.metrics.*.previous",
-    "example": "Not known (first review of the line)",
-    "fixture": "notKnown with that reason",
-    "why": "The reason is in the paragraph after the table."
-  },
-  {
-    "path": "body.metrics.3.target",
-    "example": "3 max",
-    "fixture": "max 3 items",
-    "why": "A cap, not a target; the schema has a max form."
-  },
-  {
-    "path": "body.metrics.8",
-    "example": "agent run success: Not known: run log has no pass flag",
-    "fixture": "metric with notKnown only",
-    "why": "A whole row is not known."
-  },
-  {
-    "path": "body.metrics.2.unit",
-    "example": "throughput /wk",
-    "fixture": "items a week",
-    "why": "The unit is missing from MarketingUnit; the loose measure."
-  },
-  {
-    "path": "body.metrics (workings)",
-    "example": "Lead time d - c: 4, 9, 6 ...; Little's Law check",
+    "path": "body.metrics.firstReview",
+    "example": "Targets are the agency's working numbers [judgment].",
     "fixture": null,
-    "why": "The template has no field for the workings."
+    "why": "Metrics table and the First review line; no field for a note"
   },
   {
-    "path": "body.whereWorkWaits.stages.*.queueItems",
-    "example": "Queue sizes: Not known; the log has no daily counts",
-    "fixture": "notKnown with that reason",
-    "why": "The reason is in the paragraph after the table."
-  },
-  {
-    "path": "body.whereWorkWaits.stages.0.cycleDays",
-    "example": "-",
-    "fixture": "notKnown",
-    "why": "A dash is no value."
-  },
-  {
-    "path": "body.whereWorkWaits.constraint",
-    "example": "the constraint paragraph and the evidence paragraph",
-    "fixture": "constraint and evidence apart",
-    "why": "The template names both in one line."
-  },
-  {
-    "path": "body.workloadAndCapacity.rows.*.demand",
-    "example": "column demand at the 1.25 overrun ratio",
-    "fixture": "plannedHours",
-    "why": "The template says planned hours."
-  },
-  {
-    "path": "body.workloadAndCapacity (intro and note)",
-    "example": "Next four weeks ... overrun ratio ...; Above 80 per cent a",
+    "path": "body.workloadAndCapacity",
+    "example": "Decisions: move 6 hours ...; Above 80 per cent a queue",
     "fixture": null,
-    "why": "The template has no field for the method or the note."
+    "why": "Table, then next four weeks with the overrun ratio; no note"
   },
   {
-    "path": "body.workloadAndCapacity.decidedBy",
-    "example": "Decisions go to the Managing Director's person for release.",
-    "fixture": "the Managing Director's person, for release",
-    "why": "The template asks who decides."
-  },
-  {
-    "path": "body.qualityAndCost.errors",
-    "example": "4 returned items, severity 2: 3 on brand voice, 1 on an old",
-    "fixture": "two rows, 3 and 1",
-    "why": "Several values joined in one line."
-  },
-  {
-    "path": "body.qualityAndCost.spend",
-    "example": "AED 214 over 38 agent runs, AED 21.4 per accepted item",
-    "fixture": "one row, AED 214; budget notKnown; client from the header",
-    "why": "No budget or client given; per-item figure has no field."
-  },
-  {
-    "path": "body.qualityAndCost.margins",
-    "example": "margin per client: Not known until they arrive",
-    "fixture": "one row for the header client, notKnown",
-    "why": "The client is taken from the header."
-  },
-  {
-    "path": "body.qualityAndCost.priceListDate",
-    "example": "price lists: Not applicable, spend was read from run logs",
-    "fixture": "notKnown with that reason",
-    "why": "A date field the example marks not applicable."
-  },
-  {
-    "path": "body.qualityAndCost.driversAndLevers",
-    "example": "no drivers and levers",
-    "fixture": "Not stated in the example",
-    "why": "The template asks for them."
-  },
-  {
-    "path": "body.changesReviewed",
-    "example": "Not applicable: no change-log line was due ... Baselines ...",
-    "fixture": "notApplicable with that text",
-    "why": "Optional section stated not applicable."
-  },
-  {
-    "path": "body.actions.0.metric",
-    "example": "Metric: median wait to start from 3.4 to under 2 days",
-    "fixture": "metric to under 2 days; baseline 3.4 days",
-    "why": "Metric and baseline joined in one line; the aim has no field."
-  },
-  {
-    "path": "body.actions.1.metric",
-    "example": "first-pass yield from 60 to 80 per cent over the next 10 items",
-    "fixture": "metric to 80 per cent; baseline 60 percent",
-    "why": "Metric and baseline joined in one line; the aim has no field."
-  },
-  {
-    "path": "body.actions.2",
-    "example": "no metric, baseline or date",
-    "fixture": "notKnown for each",
-    "why": "The template asks for them."
-  },
-  {
-    "path": "envelope.openItems.3.owner",
-    "example": "person at the agency",
-    "fixture": "person object",
-    "why": "A named role of the person kind."
+    "path": "body.actions",
+    "example": "Metric detail: wait is mean days waiting to start; ...",
+    "fixture": null,
+    "why": "Action, owner, metric, baseline, target, date, rung; no detail"
   }
 ]

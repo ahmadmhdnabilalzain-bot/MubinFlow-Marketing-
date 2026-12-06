@@ -18,11 +18,15 @@ known:" and how it will be found where a fact is missing.
   `work-request` v<n>, `research-dossier` v<n>
 
 ## Reference
-Campaign or asset name; the makers addressed; due date per round.
+Name: the campaign or asset name.
+Assets: what is being made, in one line.
+Makers: the agents addressed.
+Round dates: due date per round, YYYY-MM-DD.
 
 ## Objective
-The business objective and metric from the strategy, with the target
-as a number, not an adjective.
+Metric: the business metric from the strategy.
+Target: a number with its unit, not an adjective.
+Brief goal: what this brief must deliver, as a number.
 
 ## Audience
 One paragraph: situation, language, platform habits; one real customer
@@ -35,7 +39,10 @@ quote.
 One sentence of at most 20 words, then the single proof.
 
 ## Tone and voice
-Three traits, one sample line, the language mix (Arabic, English, both).
+Traits: three.
+Sample line: one line in the voice.
+Language: one of Arabic, English, both.
+Language mix: how the languages split, if both.
 
 ## Deliverables
 | Asset id | Type | Placement | Ratio | Language | Count | Owner | Due |
@@ -56,11 +63,14 @@ Launch date, Ramadan or National Day overlaps (dates from the
 uae-market pack), approval and shoot dates, all YYYY-MM-DD.
 
 ## References
-Three on-brief and two anti-references, one line of reason each.
+On brief: three bullets, each with a one-line reason.
+Anti-references: two bullets, each with a one-line reason.
 
 ## Success
-The primary metric and target; the review criteria from the critique
-order.
+Primary metric: the metric and target.
+Guardrail: the metric that must not worsen.
+Review criteria: from brief fit, hierarchy, legibility, craft, voice,
+distinctiveness, risk.
 
 ## Sign-off path
 Who signs off in what order; where client approval is needed (who, by

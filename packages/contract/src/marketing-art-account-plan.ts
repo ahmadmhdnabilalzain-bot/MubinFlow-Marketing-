@@ -9,6 +9,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { MarketingRag } from "./marketing-fields-b7b";
+import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Goal = z.strictObject({
@@ -39,7 +40,10 @@ const Health = marketingSection({
   }),
   total: z.number().int().min(0).max(100),
   band: MarketingRag,
-  lastTotals: z.array(z.number().int().min(0).max(100)).max(3),
+  lastTotals: marketingTable(z.strictObject({
+    total: z.number().int().min(0).max(100),
+    date: IsoDate,
+  }), { min: 3, max: 3 }),
   weakest: Dimension,
   churnSignals: marketingTable(z.strictObject({
     signal: text(1, 200),
@@ -70,22 +74,22 @@ const Gap = z.strictObject({
 const Opportunity = z.strictObject({
   name: text(1, 120),
   trigger: marketingProse(400),
-  businessCase: marketingProse(800),
+  goalMetricCase: marketingProse(400),
   contribution: marketingKnown(Money),
-  cost: marketingKnown(Money),
-  probability: marketingKnown(z.enum(["low", "medium", "high"])),
+  cost: Money,
+  probability: z.enum(["low", "medium", "high"]),
   raiseOn: IsoDate,
 });
 
 const AccountSummary = marketingSection({
   sector: text(1, 200),
   services: z.array(text(1, 120)).min(1),
-  startDate: marketingKnown(IsoDate),
+  startDate: IsoDate,
   termMonths: z.number().int().min(1),
   fee: Money,
   mediaBudget: Money,
   renewalDate: IsoDate,
-  team: z.array(text(1, 120)).min(1),
+  team: z.array(MarketingAgentId).min(1),
   clientQuote: marketingProse(300),
 });
 
@@ -108,8 +112,8 @@ export const MarketingAccountPlanBody = z.strictObject({
     gaps: z.array(marketingProse(300)),
   }),
   commercialPosition: marketingSection({
-    invoiced: marketingKnown(Money),
-    paid: marketingKnown(Money),
+    invoiced: Money,
+    paid: Money,
     overdueDays: z.number().int().min(0),
     effectiveHourlyRate: Gap,
     absorbedHours: z.number().min(0),
@@ -122,11 +126,11 @@ export const MarketingAccountPlanBody = z.strictObject({
   }),
   nextQuarter: NextQuarter,
 }).superRefine((b, ctx) => {
-  const review = b.nextQuarter.reviewDate;
-  const renewal = b.accountSummary.renewalDate;
-  if (review >= renewal) {
+  const renewal = Date.parse(b.accountSummary.renewalDate);
+  const want = new Date(renewal - 120 * 86400000).toISOString().slice(0, 10);
+  if (b.nextQuarter.reviewDate !== want) {
     ctx.addIssue({ code: "custom", path: ["nextQuarter", "reviewDate"],
-      message: "the review comes before the renewal date" });
+      message: `the review is 120 days before renewal (${want})` });
   }
 });
 export type MarketingAccountPlanBody =

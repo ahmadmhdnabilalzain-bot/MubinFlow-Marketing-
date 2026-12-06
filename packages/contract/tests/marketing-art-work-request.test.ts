@@ -17,7 +17,7 @@ describe("work-request", () => {
     ["a missing request channel", "body.request.channel", undefined],
     ["a request date in words", "body.request.date", "Wednesday"],
     ["a scope value outside the three", "body.scopeCheck.value", "maybe"],
-    ["a budget that is a number", "body.constraints.budget", 35000],
+    ["a budget that is a number", "body.constraints.mediaBudget", 35000],
     ["an assumption state outside the two",
       "body.assumptions.0.state", "unknown"],
     ["a status the author cannot give", "envelope.status", "released"],
@@ -25,8 +25,17 @@ describe("work-request", () => {
     const want = p === "envelope.status" ? "envelope.release" : p;
     expect(path(p, value)).toBe(want);
   });
-  it("rejects out of scope without a change-order id, at its path", () => {
+  it("rejects out of scope with change-order none, at its path", () => {
     expect(path("body.scopeCheck.value", "out-of-scope"))
-      .toBe("body.scopeCheck.changeOrderId");
+      .toBe("body.scopeCheck.changeOrder");
+  });
+  it("rejects in scope that names a change-order, at its path", () => {
+    expect(path("body.scopeCheck.changeOrder", "CO-4"))
+      .toBe("body.scopeCheck.changeOrder");
+  });
+  it("rejects a quantity that is not a count, at its path", () => {
+    const q = { value: 2, unit: "days" };
+    expect(path("body.ask.deliverables.1.quantity", q))
+      .toBe("body.ask.deliverables.1.quantity.unit");
   });
 });

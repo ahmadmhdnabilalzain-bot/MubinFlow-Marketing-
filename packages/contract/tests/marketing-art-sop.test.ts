@@ -20,6 +20,10 @@ describe("sop", () => {
       Array.from({ length: 16 }, () => good.body.steps[0])],
     ["a step with no done condition", "body.steps.0.doneWhen", undefined],
     ["a signer that is not an agent", "body.changeLog.0.signer", "a person"],
+    ["a version that is not v and a number", "body.changeLog.0.version",
+      "v1.0"],
+    ["a retention that is words", "body.outputsAndRecords.retentionMonths",
+      "a year"],
     ["a test date that is words", "body.testRecord.date", "today"],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
