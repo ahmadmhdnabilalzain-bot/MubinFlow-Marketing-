@@ -34,6 +34,8 @@ const Snapshot = marketingSection({
   customerLanguageShare: marketingKnown(text(1, 120)),
   serviceLines: z.array(text(1, 120)).min(1),
   contractStart: IsoDate,
+  businessModel: text(1, 300).optional(),
+  revenueDrivers: z.array(text(1, 200)).min(1).optional(),
 });
 
 const People = marketingSection({
@@ -122,6 +124,13 @@ const OfferAndSalesProcess = marketingSection({
     range: text(1, 200),
   }),
   enquiryToSale: marketingProse(600),
+  offerTerms: z.strictObject({
+    eligibility: text(1, 300),
+    limits: text(1, 300),
+    commercialTerms: text(1, 300),
+  }).optional(),
+  competitivePosition: marketingProse(600).optional(),
+  categoryConventions: marketingProse(600).optional(),
 });
 
 const BrandAndAssets = marketingSection({
@@ -132,6 +141,9 @@ const BrandAndAssets = marketingSection({
   }), { min: 1 }),
   toneOfVoiceObserved: text(1, 300),
   approvalRoute: text(1, 300),
+  reputation: text(1, 300).optional(),
+  strategicPriorities: z.array(text(1, 200)).min(1).optional(),
+  forbiddenClaims: z.array(text(1, 300)).optional(),
 });
 
 const ChannelsAndHistory = marketingSection({

@@ -15,7 +15,7 @@ Take or store a password or card
 Person: no-one (the product never does it, whoever asks).
 
 #### `start-work-before-signed-scope`
-Start work before signed scope, deposit and approver
+Start work before terms are accepted and the plan is approved
 Person: client.
 
 #### `pm-contact-the-client`

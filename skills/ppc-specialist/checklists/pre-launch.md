@@ -41,7 +41,8 @@ attach the evidence to the `campaign-build`. One fail means no launch.
 
 ## Control
 
-- [ ] Campaigns are uploaded paused; a person's release and the
-      unpause time are recorded.
+- [ ] Campaigns are uploaded paused; the client's release on the
+      campaign screen (at level 2, the released paid plan that names
+      the campaign) and the unpause time are recorded.
 - [ ] Alert or daily check is scheduled for hours 4, 24 and 72.
 - [ ] Rollback is written: what to pause first, and who is told.

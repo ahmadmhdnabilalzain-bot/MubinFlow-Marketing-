@@ -115,8 +115,8 @@ Domain and DNS
    platform instead."
 2. Send the exact steps and our identifier (portfolio ID, manager
    ID, agency email) from the `access-checklist`.
-3. Offer a screen-share where the client clicks through while we
-   watch, if they are not confident.
+3. Where they are not confident, send the click path again with the
+   platform's own screenshots, in the language they prefer.
 4. If a platform has no delegated route (a small registrar, a legacy
    system), escalate to the account manager. The fallback is a
    named user the client creates under their own account with

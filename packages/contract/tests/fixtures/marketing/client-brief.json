@@ -132,7 +132,18 @@
         "Content",
         "Site fixes"
       ],
-      "contractStart": "2027-01-04"
+      "contractStart": "2027-01-04",
+      "businessModel": {
+        "$lines": [
+          "Fees per consultation and per treatment programme;",
+          "no memberships"
+        ]
+      },
+      "revenueDrivers": [
+        "First consultations that become programmes",
+        "Repeat laser sessions",
+        "Injectables on a doctor's advice"
+      ]
     },
     "people": {
       "decisionMaker": {
@@ -347,7 +358,36 @@
           ]
         }
       },
-      "enquiryToSale": "No CRM: bookings are written in a sheet."
+      "enquiryToSale": "No CRM: bookings are written in a sheet.",
+      "offerTerms": {
+        "eligibility": {
+          "$lines": [
+            "Adults only; a doctor decides whether a treatment",
+            "suits"
+          ]
+        },
+        "limits": "A programme expires after 12 months",
+        "commercialTerms": {
+          "$lines": [
+            "Paid per session; the first visit is a paid",
+            "consultation; no refund once a session is done"
+          ]
+        }
+      },
+      "competitivePosition": {
+        "$lines": [
+          "Doctor-led and mid-priced; Glow Jumeirah is",
+          "cheaper, Lumen Dermatology ranks higher in search",
+          "(observed)"
+        ]
+      },
+      "categoryConventions": {
+        "$lines": [
+          "Clinics show a doctor's name and licence, and use",
+          "before-and-after images, which the clinic may not",
+          "use yet"
+        ]
+      }
     },
     "brandAndAssets": {
       "inventoryResultPerAsset": [
@@ -378,7 +418,23 @@
           "Faisal checks facts, then Dr Reem approves every medical claim and",
           "image"
         ]
-      }
+      },
+      "reputation": {
+        "$lines": [
+          "4.3 from 212 reviews; praise for the doctors, a",
+          "few complaints about waiting time (observed,",
+          "Business Profile)"
+        ]
+      },
+      "strategicPriorities": [
+        "Fill weekday slots",
+        "Build the laser line"
+      ],
+      "forbiddenClaims": [
+        "No cure or guaranteed result",
+        "No naming a patient",
+        "No price comparison with another clinic"
+      ]
     },
     "channelsAndHistory": {
       "accounts": [

@@ -1,6 +1,6 @@
 # Onboarding risk flags
 
-Use at triage, after discovery and before kickoff. A flag is a fact
+Use at triage, after the intake is read and before work starts. A flag is a fact
 that raises the chance the onboarding fails or the work harms the
 client. Score each as clear, raised or unknown; "unknown" is a flag
 with a task.
@@ -30,10 +30,11 @@ with a task.
    admin, the domain held by a staff member. Action: second admin,
    removal, domain transfer plan.
 8. Conflicting stakeholders. Two goals, two approvers. Action: one
-   alignment call and a single named approver.
+   alignment question to the account manager and a single named
+   approver.
 9. Asset gaps. No logo master, poor photos, no licences. Action:
    production plan before launch.
-10. Payment friction. Terms far from the agency's deposit rule;
+10. Payment friction. Terms far from the agency's payment rule;
     unpaid prior agency; disputed invoices. Action: account manager.
 11. Data risk. A client wants to hand over customer lists with no
     consent record. Action: data protection framework.
@@ -42,10 +43,10 @@ with a task.
 
 ## Scoring and action
 
-- Any red flag on 1, 2, 4 or 11 blocks kickoff until resolved or
+- Any red flag on 1, 2, 4 or 11 blocks the start of work until resolved or
   accepted in writing by the account manager.
 - Three or more raised flags: escalate to the account manager with a
-  mitigation plan before the contract starts [judgment].
+  mitigation plan before work starts [judgment].
 - Record each flag with owner and date in Open items of the brief.
 
 ## Failure modes

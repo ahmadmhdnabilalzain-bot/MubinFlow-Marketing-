@@ -1820,7 +1820,7 @@ export const MARKETING_NEVER = [
   },
   {
     id: "start-work-before-signed-scope",
-    what: "Start work before signed scope, deposit and approver",
+    what: "Start work before terms are accepted and the plan is approved",
     person: "client",
   },
   {

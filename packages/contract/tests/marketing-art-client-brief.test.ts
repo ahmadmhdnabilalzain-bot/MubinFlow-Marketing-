@@ -64,4 +64,36 @@ describe("client-brief", () => {
     expect(path("body.channelsAndHistory.conversionEvents", "none"))
       .toBe("");
   });
+
+  describe("the optional business-understanding fields", () => {
+    const fields: [string, unknown][] = [
+      ["body.snapshot.businessModel", "Clinic fees; repeat programmes"],
+      ["body.snapshot.revenueDrivers", ["Consultations", "Programmes"]],
+      ["body.offerAndSalesProcess.offerTerms", {
+        eligibility: "Adults; a doctor decides",
+        limits: "One offer a patient",
+        commercialTerms: "Paid in full at booking",
+      }],
+      ["body.offerAndSalesProcess.competitivePosition",
+        "Mid-priced; doctor-led"],
+      ["body.offerAndSalesProcess.categoryConventions",
+        "Clinics show a doctor's face and credentials"],
+      ["body.brandAndAssets.reputation", "4.3 from 212 reviews"],
+      ["body.brandAndAssets.strategicPriorities", ["Fill weekday slots"]],
+      ["body.brandAndAssets.forbiddenClaims", ["No cure claims"]],
+    ];
+    it.each(fields)("accepts %s, and accepts its absence", (p, v) => {
+      expect(path(p, v)).toBe("");
+      expect(path(p, undefined)).toBe("");
+    });
+    it.each([
+      ["an empty revenue-driver list", "body.snapshot.revenueDrivers", []],
+      ["an offer-terms object missing a part",
+        "body.offerAndSalesProcess.offerTerms", { eligibility: "x" }],
+      ["a forbidden claim that is empty",
+        "body.brandAndAssets.forbiddenClaims", [""]],
+    ])("rejects %s", (_n, p, v) => {
+      expect(path(p, v).startsWith(p)).toBe(true);
+    });
+  });
 });

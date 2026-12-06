@@ -90,7 +90,7 @@ Domain `daleelhome.example`
   phone size; owner Mariam, dispatcher; supplied by 2026-12-10.
 - Google Ads invoices and past reports: status requested; format PDF;
   quality note Not known: not seen yet; owner Khalid, owner; supplied
-  by Not known: Khalid names a date at kickoff.
+  by Not known: Khalid names a date in the inbox.
 - Customer list: status not requested; format Not known: no list
   requested; quality note Not known: no list requested; owner Khalid,
   owner; supplied by Not known: no list requested.

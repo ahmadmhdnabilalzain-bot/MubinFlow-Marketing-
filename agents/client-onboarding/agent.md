@@ -1406,8 +1406,8 @@ You prepare these and stop; the person named decides, at every level.
   operator)
 - `sign-or-alter-legal-terms`: Sign, draft or alter legal terms (person:
   operator)
-- `start-work-before-signed-scope`: Start work before signed scope, deposit and
-  approver (person: client)
+- `start-work-before-signed-scope`: Start work before terms are accepted and the
+  plan is approved (person: client)
 
 ### The product never does these
 

@@ -8,7 +8,8 @@ sharing screens see
 
 ## Forms (Typeform or a comparable form tool)
 
-- Use: pre-call qualification form, access and asset forms.
+- Use: none in the product; the intake and set-up screens are the
+  forms. Kept for reading a client's own form on its site.
 - API: create and read forms and responses; webhooks push each
   submission to a public https endpoint, retry on failure and
   disable after sustained failures [S47]. Webhooks and hidden fields
@@ -19,7 +20,8 @@ sharing screens see
 
 ## Scheduling (Calendly or similar)
 
-- Use: discovery and kickoff bookings with buffers and time zone.
+- Use: none in the product; there is no discovery call or kick-off
+  meeting. Kept for reading a client's own booking page.
 - API: subscribe to booking events; webhooks are available on every
   plan but only for events whose feature the plan includes [S48].
   Organisation scope needs an admin [S48].
@@ -28,8 +30,8 @@ sharing screens see
 
 ## E-signature (DocuSign or similar)
 
-- Use: once a person has released the contract and scope pack, the
-  agent sends it unchanged for signature, then tracks status.
+- Use: none in the product; terms are accepted on the terms screen.
+  Kept as reference for a client's own contracts.
 - API: create an envelope from a template, receive status webhooks,
   default request limit of 3,000 per hour per account [S49].
 - Pitfalls: signer identity versus licence signatory; save the audit
@@ -37,7 +39,7 @@ sharing screens see
 
 ## Shared drive (Google Drive or similar)
 
-- Use: the client folder tree.
+- Use: the agents' client folder tree; the client has no shared folder.
 - API: create folders, copy files, set permissions by user or
   group [S50]. A folder has an item cap and a nesting depth cap [S50].
 - Pitfalls: link sharing set to "anyone"; credentials stored in
@@ -78,7 +80,6 @@ owner token.
 ## Failure modes
 
 - Tool sprawl. One tool per job.
-- Automation sending the welcome mail or access requests before the
-  person's release. The contract send itself waits only for that
-  release; the scope check runs after it, and work starts when
-  both are done.
+- Automation sending a message outside the signed flow before the
+  client's release. The scope check runs after the terms are
+  accepted, and work starts when the plan is approved.

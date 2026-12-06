@@ -1,6 +1,6 @@
 # Example: triage note for Tharwa Advisory (fictional)
 
-Date 6 December 2026. Source: form submission and a booked call.
+Date 6 December 2026. Source: the intake screen and its notes.
 Decision: qualify with conditions.
 
 ## What they asked
@@ -51,5 +51,5 @@ contacts before any email goes out.
 
 Qualified with conditions: (1) no guarantee, replaced by a 90-day
 decision plan; (2) CRM consent check; (3) partner time for two articles
-a month, dated and reviewed; (4) tracking check in week one. Call booked
-with Hessa and Arjun.
+a month, dated and reviewed; (4) tracking check in week one. Sent
+to Hessa and Arjun through the inbox.

@@ -27,6 +27,10 @@ All names are fictional.
   counts from the booking log by 2026-12-11.
 - Service lines: paid search, paid social, content, site fixes.
   Contract start 2027-01-04, subject to access.
+- Business model: fees per consultation and per treatment
+  programme; no memberships.
+- Revenue drivers: first consultations that become programmes;
+  repeat laser sessions; injectables on a doctor's advice.
 
 ## 2. People
 - Decision-maker: Dr Reem, medical director; prefers English.
@@ -101,6 +105,14 @@ trusts.
 - Response time to an enquiry: 2 hours (median of the last five
   WhatsApp enquiries); replies took from 25 minutes to 5 hours.
 - No CRM: bookings are written in a sheet.
+- Offer terms: the first visit is a paid consultation, adults only;
+  a doctor decides whether a treatment suits; a programme is paid
+  per session and expires after 12 months; no refund once a session
+  is done.
+- Competitive position: doctor-led and mid-priced; Glow Jumeirah
+  is cheaper, Lumen Dermatology ranks higher in search (observed).
+- Category conventions: clinics show a doctor's name and licence, and
+  use before-and-after images, which the clinic may not use yet.
 
 ## 9. Brand and assets
 - Logo: poor (raster only, no vector master).
@@ -110,6 +122,11 @@ trusts.
 - Tone of voice observed: consistent and clean on Instagram posts.
 - Approval route: Faisal checks facts, then Dr Reem approves every
   medical claim and image.
+- Reputation: 4.3 from 212 reviews; praise for the doctors, a few
+  complaints about waiting time (observed, Business Profile).
+- Strategic priorities: fill weekday slots; build the laser line.
+- Claims the client forbids: no cure or guaranteed result; no
+  naming a patient; no price comparison with another clinic.
 
 ## 10. Channels and history
 - Instagram 8,100 followers, two posts a week. Google Business
