@@ -1,30 +1,57 @@
-import type {
+import { z } from "zod";
+import {
   MarketingArtifactId,
+  MarketingPeriod,
+  MarketingServiceId,
   MarketingStatus,
 } from "@payroll/contract";
-import { marketingLifecycleRow } from "./common";
+import {
+  marketingCatalogueEntry,
+  marketingLifecycleRow,
+  marketingParse,
+  marketingServiceOf,
+} from "./common";
 import type { MarketingNeed } from "./common";
+import { MARKETING_TRIGGERED } from "./triggers";
 
 /** Every reason a start is refused. */
 export const MARKETING_GATE_CODES = [
+  "invalid-input",
   "unknown-artifact",
+  "out-of-scope",
+  "not-in-product",
   "needs-missing",
 ] as const;
 /** A reason a start is refused. */
 export type MarketingGateCode = (typeof MARKETING_GATE_CODES)[number];
 
-/** An artifact that exists for the client: its latest live version. */
+/** An artifact that exists for the client: a live version, and the
+ * period it belongs to when its cadence has one. */
 export type MarketingHave = {
   artifact: MarketingArtifactId;
   version: number;
   status: MarketingStatus;
   clientApproved: boolean;
+  period?: string | undefined;
+  /** What names the document among those of its period: the week of a
+   * weekly document, the slot, campaign or event of a triggered one. */
+  key?: string | undefined;
 };
 
-/** Which version of the artifact is to start, and which conditions hold. */
+/** What a start is judged against: the scope, the period, the
+ * conditions that hold (`whenId`s), and which version is to start. */
 export type MarketingStartOptions = {
+  scope: readonly MarketingServiceId[];
+  period: string;
+  conditions: readonly string[];
   version?: 1 | 2;
-  conditions?: readonly string[];
+  /** The ISO week of the client's local date: a weekly document's
+   * need is met by a version of that week. */
+  week?: string;
+  /** The key of the document that starts (its slot, campaign or
+   * event): a need of the same triggered cadence is met only by a
+   * version carrying it. */
+  key?: string;
 };
 
 /** A need that is not met, and what is there instead. */
@@ -46,7 +73,35 @@ export type MarketingStartResult = {
   advice: MarketingNeed[];
 };
 
+const HaveShape = z.object({
+  artifact: MarketingArtifactId,
+  version: z.number().int().min(1),
+  status: MarketingStatus,
+  clientApproved: z.boolean(),
+  period: MarketingPeriod.optional(),
+  key: z.string().min(1).max(80).optional(),
+});
+const OptionsShape = z.object({
+  scope: z.array(MarketingServiceId),
+  period: MarketingPeriod,
+  conditions: z.array(z.string()),
+  version: z.union([z.literal(1), z.literal(2)]).optional(),
+  week: z.string().regex(/^\d{4}-W\d{2}$/).optional(),
+  key: z.string().min(1).max(80).optional(),
+});
+
 const DONE: readonly MarketingStatus[] = ["signed-off", "released"];
+const PERIODIC = ["weekly", "monthly", "quarterly"];
+const TRIGGERED: readonly string[] = MARKETING_TRIGGERED;
+
+const months = (p: string) => Number(p.slice(0, 4)) * 12
+  + Number(p.slice(5, 7));
+
+/** True when this cadence keeps one current version for each period. */
+export function marketingIsPeriodic(artifact: MarketingArtifactId):
+  boolean {
+  return PERIODIC.includes(marketingLifecycleRow(artifact)?.cadence ?? "");
+}
 
 function wantedVersion(n: MarketingNeed): number {
   return n.version === undefined ? 1 : Number(n.version.replace(/^v/, ""));
@@ -73,48 +128,148 @@ function missingOf(n: MarketingNeed, h: MarketingHave | undefined) {
   return m;
 }
 
+/** Settles two versions of one number, whatever the order given. */
+const tie = (h: MarketingHave): string =>
+  `${h.period ?? ""}/${h.key ?? ""}/${h.status}/${h.clientApproved}`;
+
+const newer = (a: MarketingHave, b: MarketingHave,
+  periodic: boolean): boolean => periodic
+  ? months(a.period ?? "0000-00") > months(b.period ?? "0000-00")
+    || (a.period === b.period && (a.version > b.version
+      || (a.version === b.version && tie(a) > tie(b))))
+  : a.version > b.version || (a.version === b.version && tie(a) > tie(b));
+
+/** What makes a document one of its kind: the artifact alone for one
+ * that is made once, else the artifact, its period and its key. */
+export function marketingIdentity(h: {
+  artifact: string; period?: string | undefined; key?: string | undefined;
+}): string {
+  try {
+    const once = marketingLifecycleRow(h.artifact as MarketingArtifactId)
+      ?.cadence === "once";
+    return once ? h.artifact
+      : `${h.artifact}/${h.period ?? ""}/${h.key ?? ""}`;
+  } catch {
+    return "";
+  }
+}
+
 /**
- * The current document of each artifact: the latest version that is not
+ * The current document of each identity: the latest version that is not
  * superseded, whatever the order of `have`.
  */
 export function marketingCurrent<T extends MarketingHave>(
   have: readonly T[],
 ): T[] {
-  const best = new Map<string, T>();
-  for (const h of have) {
-    const top = best.get(h.artifact);
-    if (h.status !== "superseded" && (!top || h.version > top.version)) {
-      best.set(h.artifact, h);
+  try {
+    if (!Array.isArray(have)) return [];
+    const best = new Map<string, T>();
+    for (const h of have) {
+      const key = marketingIdentity(h);
+      const top = best.get(key);
+      if (h.status !== "superseded" && (!top || h.version > top.version
+        || (h.version === top.version && tie(h) > tie(top)))) {
+        best.set(key, h);
+      }
     }
+    return [...best.values()];
+  } catch {
+    return [];
   }
-  return [...best.values()];
 }
 
-/** Says whether an artifact may start, given what exists. */
+type Ask = { period: string; week?: string | undefined;
+  consumer: string | undefined; key?: string | undefined };
+
+/** The versions of a needed artifact that its cadence lets count for
+ * the period, best first: monthly by the period itself, weekly by the
+ * consumer's own week when it is weekly and else by the period,
+ * quarterly by one at most two periods old, the rest by any. */
+function counting(n: MarketingNeed, live: readonly MarketingHave[],
+  a: Ask): MarketingHave[] {
+  const own = live.filter((h) => h.artifact === n.artifact
+    && h.status !== "superseded");
+  const word = marketingLifecycleRow(n.artifact)?.cadence;
+  const sameWeek = word === "weekly" && a.consumer === "weekly"
+    && a.week !== undefined;
+  const sameKey = a.key !== undefined && word === a.consumer
+    && TRIGGERED.includes(word ?? "");
+  const inside = own.filter((h) => {
+    if (sameKey) return h.key === a.key;
+    if (sameWeek) return h.key === a.week;
+    if (word === "weekly" || word === "monthly") return h.period === a.period;
+    if (word !== "quarterly") return true;
+    const age = h.period === undefined ? -1
+      : months(a.period) - months(h.period);
+    return age >= 0 && age <= 2;
+  });
+  const p = PERIODIC.includes(word ?? "");
+  return inside.sort((x, y) => (newer(x, y, p) ? -1 : newer(y, x, p) ? 1
+    : 0));
+}
+
+function unmet(n: MarketingNeed, live: readonly MarketingHave[], a: Ask) {
+  const list = counting(n, live, a);
+  const weekly = marketingLifecycleRow(n.artifact)?.cadence === "weekly";
+  const ok = weekly ? list.some((h) => met(n, h)) : met(n, list[0]);
+  return ok ? null : missingOf(n, list[0]);
+}
+
+const refuse = (code: MarketingGateCode, message: string):
+  MarketingStartResult => ({ ok: false, code, message, missing: [],
+  advice: [] });
+
+/** Says whether an artifact may start, given what exists, the scope,
+ * the period and the conditions that hold. A document out of scope
+ * cannot start; a need on one is no gate; a conditional need is a gate
+ * only when its `whenId` holds. */
 export function marketingCanStart(
   artifact: MarketingArtifactId,
   have: readonly MarketingHave[],
-  options: MarketingStartOptions = {},
+  options: MarketingStartOptions,
 ): MarketingStartResult {
-  const row = marketingLifecycleRow(artifact);
-  if (!row) {
-    return { ok: false, code: "unknown-artifact", missing: [], advice: [],
-      message: "The artifact has no lifecycle row." };
+  const h = marketingParse(z.array(HaveShape), have);
+  const o = marketingParse(OptionsShape, options);
+  if (!h.ok || !o.ok || typeof artifact !== "string") {
+    return refuse("invalid-input", "The start input is not valid.");
   }
-  const live = marketingCurrent(have);
-  const held = options.conditions ?? [];
-  const when = row.needsWhen ?? [];
+  const row = marketingLifecycleRow(artifact);
+  const entry = marketingCatalogueEntry(artifact);
+  if (!row || !entry) {
+    return refuse("unknown-artifact", "The artifact has no lifecycle row.");
+  }
+  const { scope, period, conditions, version, week, key } = o.data;
+  const inScope = (id: MarketingArtifactId) => {
+    const s = marketingServiceOf(id);
+    return s !== undefined && scope.includes(s);
+  };
+  if (!inScope(artifact)) {
+    return refuse("out-of-scope", "The artifact's service is out of scope.");
+  }
+  if (!entry.inProduct) {
+    return refuse("not-in-product", "The product does not make this.");
+  }
+  return judge(row, h.data as MarketingHave[], { period, conditions,
+    version, week, key, consumer: row.cadence }, inScope);
+}
+
+function judge(
+  row: NonNullable<ReturnType<typeof marketingLifecycleRow>>,
+  have: readonly MarketingHave[],
+  o: Ask & { conditions: readonly string[]; version?: 1 | 2 | undefined },
+  inScope: (id: MarketingArtifactId) => boolean,
+): MarketingStartResult {
+  const live = have.filter((x) => x.status !== "superseded");
+  const when = (row.needsWhen ?? []).filter((n) => inScope(n.artifact));
+  const held = (n: MarketingNeed) => n.whenId !== undefined
+    && o.conditions.includes(n.whenId);
   const gates = [
     ...row.needs,
-    ...(options.version === 2 ? (row.needsV2 ?? []) : []),
-    ...when.filter((n) => n.when !== undefined && held.includes(n.when)),
-  ];
-  const advice = when.filter((n) => n.when === undefined
-    || !held.includes(n.when));
-  const missing = gates
-    .map((n) => ({ n, h: live.find((x) => x.artifact === n.artifact) }))
-    .filter(({ n, h }) => !met(n, h))
-    .map(({ n, h }) => missingOf(n, h));
+    ...(o.version === 2 ? (row.needsV2 ?? []) : []),
+    ...when.filter(held),
+  ].filter((n) => inScope(n.artifact));
+  const advice = when.filter((n) => !held(n));
+  const missing = gates.flatMap((n) => unmet(n, live, o) ?? []);
   if (missing.length === 0) return { ok: true, missing, advice };
   return { ok: false, code: "needs-missing", missing, advice,
     message: `${missing.length} need(s) are not met yet.` };

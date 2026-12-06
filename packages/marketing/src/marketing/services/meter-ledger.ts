@@ -138,7 +138,9 @@ async function sums(ops: MarketingStoreOps, client: string, piece: string) {
 }
 
 /** Settles a piece whose last job is accepted, or that is dropped and
- * has no job running; the piece moves to settled. */
+ * has no job running; the piece moves to settled. All of it is read and
+ * written inside one transaction, so a cost that arrives at the same
+ * moment is either in the settlement or settles it again. */
 export async function marketingSettlePiece(
   p: MarketingMeterPorts, input: unknown,
 ): Promise<MarketingMeterAnswer<{ settlement: object;
@@ -146,64 +148,78 @@ export async function marketingSettlePiece(
   const d = marketingDoor(MarketingSettleIn, input);
   if (!d.ok) return d;
   const { client, piece } = d.value;
-  const done = await p.store.get(client, "piece-settlement", piece);
-  if (done.ok) return marketingOk({ settlement: done.record, already: true });
-  const s = await sums(p.store, client, piece);
-  if (!s.ok) return s;
-  const ready = marketingReadyToSettle({ state: s.piece.record.state,
-    jobs: s.jobs });
-  if (!ready.ok || !ready.ready) {
-    return marketingRefuse("not-settleable",
-      "the piece has a job running or is not at its end");
+  const now = await marketingNow(p);
+  if (!now.ok) return now;
+  let out: { settlement: object; already: boolean; dropped: boolean } | null
+    = null;
+  let why: MarketingMeterAnswer<object> | null = null;
+  const tx = await p.store.transaction(client, async (ops) => {
+    const done = await ops.get(client, "piece-settlement", piece);
+    if (done.ok) {
+      out = { settlement: done.record, already: true, dropped: false };
+      return marketingOk();
+    }
+    const s = await sums(ops, client, piece);
+    if (!s.ok) { why = s; return s; }
+    const ready = marketingReadyToSettle({ state: s.piece.record.state,
+      jobs: s.jobs });
+    if (!ready.ok || !ready.ready) {
+      why = marketingRefuse("not-settleable",
+        "the piece has a job running or is not at its end");
+      return why;
+    }
+    const record = { ...s.settlement, client,
+      period: s.piece.record.period, settledAt: now.instant };
+    const c = await ops.create(client, "piece-settlement", record);
+    if (!c.ok) return c;
+    const w = await ops.replace(client, "piece",
+      { ...s.piece.record, state: "settled" }, s.piece.version);
+    out = { settlement: record, already: false,
+      dropped: s.piece.record.state === "dropped" };
+    return w;
+  });
+  if (why) return why;
+  if (!tx.ok || !out) {
+    return marketingRefuse("store-failed", tx.ok ? "not settled"
+      : tx.message);
   }
-  const k = await keep(p, client, s.piece, s.settlement);
-  if (k.ok && s.piece.record.state === "dropped") {
+  const o = out as { settlement: object; already: boolean;
+    dropped: boolean };
+  if (o.already) return marketingOk({ settlement: o.settlement,
+    already: true });
+  const a = await marketingAuditNow(p, client, MARKETING_METER_ACTOR,
+    "move", [piece]);
+  if (a) return a;
+  if (o.dropped) {
     await marketingTellOperator(p, client, ["piece-dropped", piece]);
   }
-  return k;
+  return marketingOk({ settlement: o.settlement, already: false });
 }
 
-async function keep(
-  p: MarketingMeterPorts, client: string,
-  piece: { record: { period: string; id: string } }, settlement: object,
-): Promise<MarketingMeterAnswer<{ settlement: object; already: boolean }>> {
-  const now = await marketingNow(p);
-  if (!now.ok) return now;
-  const record = { ...settlement, client, period: piece.record.period,
-    settledAt: now.instant };
-  const r = await p.store.transaction(client, async (tx) => {
-    const c = await tx.create(client, "piece-settlement", record);
-    if (!c.ok) return c;
-    const cur = await tx.get(client, "piece", piece.record.id);
-    if (!cur.ok) return cur;
-    return tx.replace(client, "piece",
-      { ...cur.record, state: "settled" }, cur.version);
-  });
-  if (!r.ok) return marketingRefuse("store-failed", r.message);
-  const a = await marketingAuditNow(p, client, MARKETING_METER_ACTOR,
-    "move", [piece.record.id]);
-  return a ?? marketingOk({ settlement: record, already: false });
-}
-
-/** Stores a cost for a piece already settled together with the
- * settlement made again from all its entries, in one transaction: if
- * either write fails, neither is kept. */
-export async function marketingStoreLateCost(
-  p: MarketingMeterPorts, client: string, piece: string, entry: object,
-): Promise<MarketingMeterAnswer<{ stored: boolean }>> {
-  const now = await marketingNow(p);
-  if (!now.ok) return now;
+/** Stores a cost, and, if its piece is settled at that moment, the
+ * settlement made again from all its entries: one transaction, so that
+ * either both are kept or neither. Whether the piece is settled is read
+ * inside it. */
+export async function marketingStoreCostEntry(
+  p: MarketingMeterPorts, client: string, piece: string | undefined,
+  entry: { id: string; recordedAt: string },
+): Promise<MarketingMeterAnswer<{ stored: boolean; late: boolean }>> {
+  let late = false;
   const r = await p.store.transaction(client, async (tx) => {
     const made = await tx.create(client, "cost-entry", entry);
     if (!made.ok) return made;
+    if (piece === undefined) return made;
+    const pc = await tx.get(client, "piece", piece);
+    if (!pc.ok || pc.record.state !== "settled") return pc.ok ? made : pc;
     const old = await tx.get(client, "piece-settlement", piece);
     const s = await sums(tx, client, piece);
     if (!old.ok) return old;
     if (!s.ok) return s;
+    late = true;
     return tx.replace(client, "piece-settlement", { ...old.record,
-      ...s.settlement, settledAt: now.instant }, old.version);
+      ...s.settlement, settledAt: entry.recordedAt }, old.version);
   });
-  if (r.ok) return marketingOk({ stored: true });
-  return r.code === "exists" ? marketingOk({ stored: false })
+  if (r.ok) return marketingOk({ stored: true, late });
+  return r.code === "exists" ? marketingOk({ stored: false, late: false })
     : marketingRefuse("store-failed", r.message);
 }

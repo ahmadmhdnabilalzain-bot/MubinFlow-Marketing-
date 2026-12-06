@@ -119,8 +119,8 @@ async function carryOne(r: MarketingWorkerRun, l: Lease,
   // the run not yet carried out are left out of what is committed.
   const pending = r.all.filter((a) => !r.carried.has(a.id));
   const a = l.action;
-  const fresh = await marketingWorkerFacts(r.c.deps.store, a.client,
-    r.f.today);
+  const fresh = await marketingWorkerFacts(r.c.deps, a.client,
+    r.f.today, r.c.now, [a]);
   if (!fresh.ok) {
     await r.c.deps.store.returnLease(a.client, a.id, l.version);
     return { client: a.client, action: a.id, outcome: "put-back" as const,
@@ -238,7 +238,8 @@ export async function marketingWorkerRunLeased(
   c: MarketingWorkerCtx, cap: MarketingWorkerCapability, client: string,
   today: string, leased: Lease[], appDone: Record<string, string[]>,
 ): Promise<MarketingWorkerResult[]> {
-  const f = await marketingWorkerFacts(c.deps.store, client, today);
+  const f = await marketingWorkerFacts(c.deps, client, today, c.now,
+    leased.map((l) => l.action));
   if (!f.ok) {
     const out: MarketingWorkerResult[] = [];
     for (const l of leased) {

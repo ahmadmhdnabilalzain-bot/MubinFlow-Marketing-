@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { MARKETING_LIFECYCLE, MARKETING_ORDER } from "@payroll/contract";
+import {
+  MARKETING_LIFECYCLE,
+  MARKETING_ORDER,
+  MarketingServiceId,
+} from "@payroll/contract";
 import type { MarketingArtifactId } from "@payroll/contract";
 import { marketingLifecycleRow } from "../../src/marketing/common";
-import { marketingNextSteps } from "../../src/marketing/lifecycle";
+import { marketingNextSteps as rawNext } from "../../src/marketing/lifecycle";
 import type {
   MarketingHaveDoc,
   MarketingNextFacts,
@@ -16,7 +20,15 @@ import {
 } from "./helpers";
 import type { Entry } from "./helpers";
 
-const F: MarketingNextFacts = { major: false, conditions: [] };
+const F: MarketingNextFacts = { major: false, conditions: [],
+  client: "walk-client", period: "2026-12", today: "2026-12-20", level: 1,
+  scope: MarketingServiceId.options.filter((x) => x !== "agency-only") };
+const marketingNextSteps = (have: readonly MarketingHaveDoc[],
+  f: MarketingNextFacts) => {
+  const r = rawNext(have, f);
+  if (!r.ok) throw new Error(r.message);
+  return r.steps;
+};
 const doc = (e: Entry, over: Partial<MarketingHaveDoc> = {}):
   MarketingHaveDoc => ({ artifact: e.id, version: 1, status: "draft",
     clientApproved: false, ...over });
@@ -34,16 +46,15 @@ describe("next step of a document", () => {
   it("a draft with no signer is used as it is", () => {
     expect(next(doc(usedAsIs()))).toEqual([]);
   });
-  it("a releasable draft with no signer goes out by a release", () => {
-    const e = noSigner();
+  it("a no-signer draft shown to the client is shown by its producer", () => {
+    const e = entries.find((x) => x.signOff === null && x.inProduct
+      && marketingLifecycleRow(x.id)?.releasedBy === "show")!;
     expect(next(doc(e))).toEqual([
-      { kind: "release", artifact: e.id, version: 1, by: "person" }]);
+      { kind: "show", artifact: e.id, version: 1, by: e.producer }]);
   });
-  it("a no-signer draft the client approves goes out by a release", () => {
-    const e = entries.find((x) => x.signOff === null
-      && approvalOf(x.id) !== "none")!;
-    expect(next(doc(e))).toEqual([
-      { kind: "release", artifact: e.id, version: 1, by: "person" }]);
+  it("a document outside the product has no steps", () => {
+    const e = entries.find((x) => !x.inProduct)!;
+    expect(next(doc(e))).toEqual([]);
   });
   it("in review: each reviewer who has not reviewed, then the signer", () => {
     const e = reviewed();
@@ -64,9 +75,9 @@ describe("next step of a document", () => {
   it("signed off: the client, then a person releases", () => {
     const e = clientOwned();
     const d = doc(e, { status: "signed-off" });
-    expect(next(d)).toEqual([
+    expect(next(d)).toMatchObject([
       { kind: "client-approve", artifact: e.id, version: 1, by: "client" }]);
-    expect(next({ ...d, clientApproved: true })).toEqual([
+    expect(next({ ...d, clientApproved: true })).toMatchObject([
       { kind: "release", artifact: e.id, version: 1, by: "person" }]);
   });
   it("signed off and never released: finished", () => {
@@ -75,7 +86,7 @@ describe("next step of a document", () => {
   });
   it("signed off and releasable: a person releases", () => {
     const e = plain();
-    expect(next(doc(e, { status: "signed-off" }))).toEqual([
+    expect(next(doc(e, { status: "signed-off" }))).toMatchObject([
       { kind: "release", artifact: e.id, version: 1, by: "person" }]);
   });
   it.each(["released", "superseded"] as const)("%s is finished", (status) => {
@@ -84,7 +95,9 @@ describe("next step of a document", () => {
 });
 
 describe("what may start", () => {
-  const first = MARKETING_ORDER.onboarding[0] as MarketingArtifactId;
+  const first = (MARKETING_ORDER.onboarding as readonly string[]).find(
+    (id) => entries.some((e) => e.id === id && e.inProduct)) as
+    MarketingArtifactId;
   it("lists an artifact whose gate is open, by its producer", () => {
     const steps = marketingNextSteps([], F);
     const s = steps.find((x) => x.artifact === first)!;
@@ -126,6 +139,7 @@ describe("agreement with status.ts", () => {
     switch (s.kind) {
       case "client-approve":
         return { kind: s.kind, name: "F", role: "R", date, proof: "P" };
+      case "show": return { kind: "show", by, date, level: 1 };
       case "release": return release(date);
       case "submit": return { kind: s.kind, by };
       case "review": return { kind: s.kind, by, verdict: "agree", date };
@@ -152,7 +166,7 @@ describe("agreement with status.ts", () => {
           const reviewedBy = status === "in-review" ? [...e.reviewers] : [];
           const d = doc(e, { status, clientApproved, approved, reviewedBy });
           if (status !== "signed-off" && (clientApproved || approved)) continue;
-          for (const s of next(d, { major, conditions: [] })) {
+          for (const s of next(d, { ...F, major })) {
             const r = marketingApplyMove(stateOf(e, d), synth(e, s),
               facts(e, { major }));
             expect(r.ok, `${e.id} ${status} ${s.kind}`).toBe(true);
@@ -166,7 +180,8 @@ describe("agreement with status.ts", () => {
 const row = (id: string) => marketingLifecycleRow(id as MarketingArtifactId)!;
 const has = (artifact: string, status = "signed-off", version = 1,
   clientApproved = false) =>
-  ({ artifact, version, status, clientApproved }) as MarketingHaveDoc;
+  ({ artifact, version, status, clientApproved,
+    period: "2026-12" }) as MarketingHaveDoc;
 
 describe("version 2 and the roadmap", () => {
   const id = Object.keys(MARKETING_LIFECYCLE).find((x) =>

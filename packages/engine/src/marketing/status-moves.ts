@@ -33,6 +33,8 @@ const MOVES = [
     level: z.union([z.literal(0), z.literal(1), z.literal(2)]),
     standingRelease: text(1, 120).optional(),
     clientApproval: ClientApproval.optional() }),
+  z.strictObject({ kind: z.literal("show"), by, date,
+    level: z.union([z.literal(0), z.literal(1), z.literal(2)]) }),
   z.strictObject({ kind: z.literal("supersede") }),
 ] as const;
 

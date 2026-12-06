@@ -16,6 +16,8 @@ import type { Class } from "./outward-kit";
  * paid, sent-to-people, live-change or sent-to-client is allowed
  * without a fitting record or a matching person's release". Its own
  * small idea of "fitting", sharing no rule code with the engine. */
+const DECISION_FLOOR = 100;
+const PERSON_FLOOR = 1000;
 const KINDS = ["public", "paid", "sent-to-people", "live-change",
   "sent-to-client"];
 const live = classes.filter((c) => c.inProduct && KINDS.includes(c.kind));
@@ -120,7 +122,7 @@ function fitting(rec: ReturnType<typeof record>, c: Class, level: number,
 describe("nothing outward is allowed without a record or a person", () => {
   it("holds for random actions, records, flags, Arabic and releases", () => {
     const seen = { decision: 0, person: 0 };
-    fc.assert(fc.property(arb, (k) => {
+    const prop = fc.property(arb, (k) => {
       const { c, flags, rec, facts, rels, own, amount } = build(k);
       const out = marketingMayCarryOut({ action: action(c, own), facts, flags:
         flags.map((id) => ({ id, raisedAt: FLAG_AT })), releases: rels });
@@ -152,8 +154,14 @@ describe("nothing outward is allowed without a record or a person", () => {
           expect(rels.some((r) => valid(r, "client", flags))).toBe(true);
         }
       }
-    }), { numRuns: 30000 });
-    expect(seen.decision).toBeGreaterThan(20);
-    expect(seen.person).toBeGreaterThan(200);
+    });
+    // Random draws explore; one fixed draw makes the coverage counts
+    // below the same on every run, whatever the clock or the machine.
+    fc.assert(prop, { numRuns: 10000 });
+    seen.decision = 0;
+    seen.person = 0;
+    fc.assert(prop, { seed: 20261206, numRuns: 30000 });
+    expect(seen.decision).toBeGreaterThan(DECISION_FLOOR);
+    expect(seen.person).toBeGreaterThan(PERSON_FLOOR);
   });
 });

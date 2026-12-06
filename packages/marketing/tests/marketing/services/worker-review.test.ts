@@ -174,15 +174,18 @@ describe("review focus: a campaign starts paused", () => {
         id: campaign.id });
       expect(made.record.state).toBe("done");
     });
-  // Waiting for the spend rule: it counts an activation's amount on top
-  // of the enforced total of the campaign it starts, so a 400.00
+  // Still waiting: the engine's due (due.ts budgetBlock) and carry-out
+  // (spendRefusal) pass the activation's whole amount to the spend check
+  // as new money, on top of the campaign's enforced total, so a 400.00
   // campaign cannot start inside a 600.00 budget. The budget stays real.
   it.skip("starts a 400.00 campaign inside a 600.00 budget", async () => {
     const { h, campaign } = await created();
     await setBudget(h, "600.00");
-    await h.s.create(h.client, "action", activate(h, campaign, 40));
-    await release(h, 902, [activate(h, campaign, 40)]);
+    const go = activate(h, campaign, 40);
+    await h.s.create(h.client, "action", go);
+    await release(h, 902, [go]);
     expect(out(await run(h))).toEqual(["done"]);
+    expect(h.conn.campaignState(campaign.id)).toBe("active");
   });
   it("refuses an activation that names another campaign", async () => {
     const { h, campaign } = await created();

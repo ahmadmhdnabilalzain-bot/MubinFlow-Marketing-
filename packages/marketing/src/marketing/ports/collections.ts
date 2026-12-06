@@ -4,12 +4,14 @@
 import { z } from "zod";
 import {
   MarketingAccountState, MarketingAction, MarketingAgentRun,
+  Timestamp,
   MarketingAnalysis, MarketingArabicCheck, MarketingAttemptDecision,
   MarketingAudienceSpec, MarketingBatch, MarketingBrandSheet,
   MarketingCampaignSpec, MarketingCapability, MarketingCharge,
   MarketingClientIntake, MarketingClientProfile, MarketingClientSettings,
   MarketingConnection, MarketingContentChoice, MarketingCostEntry,
   MarketingCostTable, MarketingCustomerMaterial, MarketingDefaultMix,
+  MarketingFlag,
   MarketingCustomer, MarketingCustomerConsent, MarketingInboxItem,
   MarketingOperatorSettingsRecord, MarketingStoredDocument,
   MarketingProviderCharge, MarketingCallbackEvent,
@@ -37,6 +39,19 @@ export const MarketingStoredPayload = z.strictObject({
   client: MarketingClientId, ref: Id, body: MarketingPayloadBody,
 });
 
+// contract: missing. What was concluded when a comment or message was
+// first classified, kept so a replay is known. Fields it needs: the
+// client, the incoming event's id, whether the classification worked
+// (`ok`) or failed, the reply class (a slug), a derived key of the words
+// (never the words) and when. Key: the event.
+const MarketingClassification = z.strictObject({
+  client: MarketingClientId, event: Id, status: z.enum(["ok", "failed"]),
+  replyClass: z.string().regex(/^[a-z][a-z-]{0,39}$/),
+  textKey: z.uuid(), at: Timestamp,
+});
+export type MarketingClassification =
+  z.infer<typeof MarketingClassification>;
+
 /** Each collection: its schema and its key. */
 export const MARKETING_COLLECTIONS = {
   profile: def(MarketingClientProfile, (r) => r.client),
@@ -63,6 +78,8 @@ export const MARKETING_COLLECTIONS = {
   task: def(MarketingTask, (r) => r.id),
   "agent-run": def(MarketingAgentRun, (r) => r.id),
   "queue-item": def(MarketingQueueItem, (r) => r.id),
+  flag: def(MarketingFlag, (r) => r.id, true),
+  classification: def(MarketingClassification, (r) => r.event, true),
   release: def(MarketingRelease, (r) => r.id),
   batch: def(MarketingBatch, (r) => r.id),
   "standing-release": def(MarketingStandingRelease, (r) => r.id),

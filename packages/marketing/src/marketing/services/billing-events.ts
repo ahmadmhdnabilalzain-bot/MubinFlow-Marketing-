@@ -105,7 +105,8 @@ async function apply(e: Env, f: Found, id: string, kind: string,
     const invoice = p.next === "succeeded" ? marketingInvoiceFor({
       numbers: [...known, ...(mine.ok ? mine.records.flatMap(
         (x) => x.record.invoice?.number ?? []) : [])],
-      gross: cur.record.amount, date: day.date, tax: s.tax }) : null;
+      gross: cur.record.amount, date: day.date, tax: s.tax,
+      issuer: s.operatorClient }) : null;
     const next = MarketingCharge.parse({ ...cur.record, state: p.next,
       ...(invoice ? { invoice } : {}) });
     const w = await st.replace(client, "charge", next, cur.version);

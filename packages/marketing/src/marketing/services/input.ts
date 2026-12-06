@@ -1,89 +1,98 @@
 // The shapes of what each method takes. Nothing is read from an input
-// before it has passed its schema.
+// before it has passed its schema. There are two kinds of string. One
+// has a shape of its own in the contract (an id, a slug, a reference, a
+// member of a closed list, a timestamp, a decimal): it is checked by
+// that shape and by nothing else. Every other string is free text, and
+// gets the whole card rule (`free`).
 import {
-  MarketingClientId, MarketingCostSource, MarketingMediaKind,
-  MarketingMediaStep, MarketingStepId,
-  MarketingUsdMicros, marketingLooksLikeCardNumber,
+  MarketingArtifactId, MarketingClientId, MarketingCostSource,
+  MarketingFileRef, MarketingMediaKind, MarketingMediaStep,
+  MarketingStandingReleaseRecordId, MarketingStepId, MarketingUsdMicros,
+  marketingLooksLikeCardNumber,
 } from "@payroll/contract";
 import { z } from "zod";
 
-/** The message of an issue raised because a value could be a card. */
+/** The message of an issue raised because text could hold a card. */
 export const MARKETING_CARD_ISSUE = "card-number-refused";
 
-const wholeCard = (v: string) => /^\d{13,19}$/.test(v)
-  && marketingLooksLikeCardNumber(v);
-/** An id, a reference or a name: checked by its shape, and refused when
- * the whole value is a card number. */
-const text = (max: number) => z.string().min(1).max(max)
-  .refine((v) => !wholeCard(v), { message: MARKETING_CARD_ISSUE });
-/** Free text: refused when it holds a card number anywhere. */
+// Free text: any string without a shape of its own.
 const free = (max: number) => z.string().min(1).max(max)
   .refine((v) => !marketingLooksLikeCardNumber(v),
     { message: MARKETING_CARD_ISSUE });
-const id = z.uuid().refine((v) => !wholeCard(v),
-  { message: MARKETING_CARD_ISSUE });
-const client = MarketingClientId.refine((v) => !wholeCard(v),
-  { message: MARKETING_CARD_ISSUE });
+
+// Shapes. Ids: the contract's UUID. Slugs, references, tokens: ASCII.
+const id = z.uuid();
+const client = MarketingClientId;
 const period = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
 const money = z.string().regex(/^\d{1,9}\.\d{2}$/);
+const slug = z.string().regex(/^[a-z][a-z0-9-]{0,59}$/);
+const token = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$/);
+const userId = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.@:-]{0,79}$/);
+const cardRef = z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{3,79}$/);
+const modelId = z.string().regex(/^[A-Za-z][A-Za-z0-9._-]{0,79}$/);
+const when = z.iso.datetime();
 
-/** A cost to record. */
+/** A cost to record. Free: none. */
 export const MarketingCostIn = z.object({
-  client, provider: free(60), cost: MarketingUsdMicros,
+  client, provider: slug, cost: MarketingUsdMicros,
   source: z.object({ type: MarketingCostSource, id }),
   piece: id.optional(),
 });
-/** A request to attempt a step. */
+/** A request to attempt a step. Free: none. */
 export const MarketingAttemptIn = z.object({
   client, piece: id, step: MarketingStepId,
   callEstimate: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
-  releaseId: z.string().max(80).optional(),
+  releaseId: id.optional(),
 });
-/** A piece to settle. */
+/** A piece to settle. Free: none. */
 export const MarketingSettleIn = z.object({ client, piece: id });
-/** A month to report. */
+/** A month to report. Free: none. */
 export const MarketingPositionIn = z.object({ client, period });
-/** Balances to advise against. */
+/** Balances to advise against. Free: none. */
 export const MarketingFundingIn = z.object({ client, period,
-  balances: z.array(z.object({ provider: free(60),
+  balances: z.array(z.object({ provider: slug,
     balance: MarketingUsdMicros })).max(200) });
 
-/** A plan approval. */
+/** A plan approval. Free: none. */
 export const MarketingPlanIn = z.object({
-  session: text(120), client, id, period, cardRef: text(120),
-  documents: z.array(z.object({ artifact: text(60),
+  session: token, client, id, period, cardRef,
+  documents: z.array(z.object({ artifact: MarketingArtifactId,
     version: z.number().int().min(1) })).max(50),
-  standingReleases: z.array(text(120)).max(50),
+  standingReleases: z.array(MarketingStandingReleaseRecordId).max(50),
 });
-/** A top-up. */
+/** A top-up. Free: reason. */
 export const MarketingTopUpIn = z.object({
-  session: text(120), client, id, period, cardRef: text(120),
-  reason: free(300), pieces: z.array(z.object({ id: text(80),
+  session: token, client, id, period, cardRef,
+  reason: free(300), pieces: z.array(z.object({ id,
     estimate: MarketingUsdMicros })).min(1).max(200),
 });
-/** A refund. */
+/** A refund. Free: reason, creditNote. */
 export const MarketingRefundIn = z.object({
-  session: text(120), client, charge: id, amount: money,
+  session: token, client, charge: id, amount: money,
   reason: free(300), creditNote: free(40),
 });
-/** A provider event. */
+/** A provider event: the payload is the provider's own signed text,
+ * passed to the port and never kept; it is not free text. */
 export const MarketingEventIn = z.object({
-  payload: text(20_000), signature: text(500),
+  payload: z.string().min(1).max(20_000),
+  signature: z.string().regex(/^[A-Za-z0-9+/=_-]{1,500}$/),
 });
-/** A renewal notice. */
+/** A renewal notice. Free: none. */
 export const MarketingRenewalIn = z.object({
   client, period, daysBefore: z.number().int().min(0).max(365),
-  ownerUserId: text(80).optional(),
+  ownerUserId: userId.optional(),
 });
-/** A plan to look up. */
+/** A plan to look up. Free: none. */
 export const MarketingPlanStateIn = z.object({ client, period });
-/** A step to start: the check and the job in one write. */
+
+/** A step to start: the check and the job in one write. Free:
+ * job.component. */
 export const MarketingStartIn = z.object({
-  client, piece: id, step: MarketingStepId,
-  releaseId: z.string().max(80).optional(),
+  client, piece: id, step: MarketingStepId, releaseId: id.optional(),
   job: z.object({ id, step: MarketingMediaStep, component: free(80),
-    kind: MarketingMediaKind, provider: free(60), model: text(80),
-    requestSheet: text(300), asked: z.record(z.string(), z.unknown()),
+    kind: MarketingMediaKind, provider: slug, model: modelId,
+    requestSheet: MarketingFileRef,
+    asked: z.record(z.string(), z.unknown()),
     rightSize: z.record(z.string(), z.unknown()),
-    estimate: MarketingUsdMicros, createdAt: text(40) }),
+    estimate: MarketingUsdMicros, createdAt: when }),
 });

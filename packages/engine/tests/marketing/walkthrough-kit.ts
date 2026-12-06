@@ -6,6 +6,7 @@ import {
   MARKETING_SUPPORT_STAGES,
   MARKETING_TOOLS,
   marketingSchemaFor,
+  MarketingServiceId,
 } from "@payroll/contract";
 import type {
   MarketingAgentId,
@@ -14,6 +15,7 @@ import type {
 } from "@payroll/contract";
 import { marketingCatalogueEntry, marketingLifecycleRow }
   from "../../src/marketing/common";
+import { MARKETING_CONDITIONS } from "../../src/marketing/conditions";
 import type { MarketingHaveDoc } from "../../src/marketing/lifecycle";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
 
@@ -63,16 +65,22 @@ export const dayOf = (n: number) =>
   new Date(Date.parse(START) + n * DAY).toISOString().slice(0, 10);
 
 /** Every condition any lifecycle row declares: all are said to hold. */
-export const CONDITIONS: string[] = Object.values(MARKETING_LIFECYCLE)
-  .flatMap((r) => ((r as { needsWhen?: { when?: string }[] }).needsWhen ?? [])
-    .map((n) => n.when))
-  .filter((w): w is string => typeof w === "string");
+export const CONDITIONS: string[] = [...MARKETING_CONDITIONS.keys()];
+
+/** Every service in scope. */
+export const FULL_SCOPE = MarketingServiceId.options.filter((id) =>
+  id !== "agency-only");
+
+/** The period every walk is made in. */
+export const PERIOD = "2026-12";
 
 /** The items in the order of work, then the second versions. */
 export function orderedItems(): Item[] {
   const order = MARKETING_ORDER as Record<string, readonly Id[]>;
   const stages = [...MARKETING_STAGES, ...MARKETING_SUPPORT_STAGES];
   const first = stages.flatMap((s) => order[s.id] ?? [])
+    .filter((id) => MARKETING_ARTIFACTS.some((a) => a.id === id
+      && a.inProduct))
     .map((id): Item => ({ id, version: 1 }));
   const second = first.filter((i) => marketingLifecycleRow(i.id)?.needsV2)
     .map((i): Item => ({ id: i.id, version: 2 }));
@@ -151,6 +159,7 @@ export function haveOf(docs: readonly Doc[]): MarketingHaveDoc[] {
     version: d.envelope.version,
     status: d.envelope.status,
     clientApproved: d.envelope.clientApproval !== undefined,
+    period: PERIOD,
     reviewedBy: d.envelope.reviews.map((r) => r.by),
     approved: d.envelope.approval !== undefined,
   }));

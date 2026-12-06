@@ -101,14 +101,16 @@ async function confirm(deps: Deps, retry: readonly number[], lock: Lock,
     : no("unavailable", "no clock");
 }
 
+const retryFor = (deps: Deps, o: MarketingWorkerOptions) =>
+  marketingWorkerRetry(deps, o.operatorHolder ?? "marketing-operator",
+    o.retryMinutes ?? RETRY);
+
 /** Makes the worker. Only the host passes it the capability. */
 export function marketingWorker(
   deps: MarketingWorkerDeps, cap: MarketingWorkerCapability,
   options: MarketingWorkerOptions = {},
 ): MarketingWorker {
-  const retryOf = () => marketingWorkerRetry(deps,
-    options.operatorHolder ?? "marketing-operator",
-    options.retryMinutes ?? RETRY);
+  const retryOf = () => retryFor(deps, options);
   const lock = { owner: `worker-${randomUUID()}`,
     ttlSeconds: options.leaseSeconds ?? 120 };
   const may = () => marketingHolds(cap, "worker");

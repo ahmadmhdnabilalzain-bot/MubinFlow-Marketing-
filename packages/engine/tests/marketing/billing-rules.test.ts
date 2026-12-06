@@ -2,7 +2,8 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_OPEN_PIECE_STATES, marketingChargeCounts,
-  marketingClaimVerdict, marketingEventEffect, marketingNextInvoiceSeq,
+  marketingClaimMark, marketingClaimVerdict, marketingEventEffect,
+  marketingNextInvoiceSeq,
   marketingNextPeriod,
   marketingPieceClass, marketingPlanInForce, marketingRenewalDue,
 } from "../../src/marketing";
@@ -130,20 +131,33 @@ describe("next period and renewal", () => {
 });
 
 describe("next invoice number", () => {
-  it("is one above the highest of the year", () => {
-    const f = (numbers: string[], year = "2026") =>
-      marketingNextInvoiceSeq({ numbers, year });
+  const f = (shown: string[], year = 2026, issuer = "operator-own") =>
+    marketingNextInvoiceSeq({ shown, issuer, year });
+  it("is one above the highest of the issuer and year", () => {
     expect(f([])).toBe(1);
-    expect(f(["INV-2026-0001", "INV-2026-0007", "INV-2026-0003"])).toBe(8);
-    expect(f(["INV-2025-0099", "junk", "INV-2026-x"])).toBe(1);
-    expect(f(["INV-2026-0001"], "2027")).toBe(1);
+    expect(f(["INV-operator-own-2026-00001", "INV-operator-own-2026-00007",
+      "INV-operator-own-2026-00003"])).toBe(8);
+    expect(f(["INV-operator-own-2025-00099", "junk",
+      "INV-other-2026-00050", "INV-operator-own-2026-x"])).toBe(1);
+    expect(f(["INV-operator-own-2026-00001"], 2027)).toBe(1);
   });
   it("never repeats a number given", () => {
     fc.assert(fc.property(fc.array(fc.integer({ min: 1, max: 99999 }),
       { maxLength: 8 }), (ns) => {
-      const numbers = ns.map((n) => `INV-2026-${String(n).padStart(4, "0")}`);
-      const next = marketingNextInvoiceSeq({ numbers, year: "2026" });
-      expect(ns.includes(next)).toBe(false);
+      const shown = ns.map((n) => `INV-operator-own-2026-${String(n)
+        .padStart(5, "0")}`);
+      expect(ns.includes(f(shown))).toBe(false);
     }));
+  });
+});
+
+describe("claim mark", () => {
+  it("reads a claim's provider reference", () => {
+    const m = (providerRef: string) => marketingClaimMark({
+      chargeId: "c1", providerRef });
+    expect(m("c1")).toBe("running");
+    expect(m("timeout-c1")).toBe("resumable");
+    expect(m("ch_9")).toBe("answered");
+    expect(m("timeout-c2")).toBe("answered");
   });
 });

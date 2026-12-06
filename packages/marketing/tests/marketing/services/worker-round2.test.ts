@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { marketingPayloadHash } from "@payroll/contract";
 import { marketingSeedClient, marketingWorker } from "../../../src/marketing";
 import { fx, uid } from "../kit";
+import { marketingStoreFlag }
+  from "../../../src/marketing/services/flagger-store";
 import {
   boostAction, DUE, postAction, publicPost, release, setBudget, standing,
   stored, workerHost, levelTwo,
@@ -431,4 +433,36 @@ describe("the audit entry of a turn is written once", () => {
       expect(trail.entries).toHaveLength(1);
       expect((await stored(h, a.id)).answerData.auditOwed).toBeUndefined();
     });
+});
+
+describe("flags stand against an action", () => {
+  const flag = (h: any, a: any, at: string) => marketingStoreFlag(
+    h.host.ports.store, h.client, { type: "action", id: a.id },
+    { id: "spend-above-a-limit", evidence: "over-budget-cap" }, "rule", at);
+  it("needs a release made after the flag", async () => {
+    const h = await workerHost();
+    const a = await postAction(h, 1);
+    await release(h, 901, [a]); // at 08:30
+    const f = await flag(h, a, "2026-12-06T08:45:00Z");
+    expect(f.ok).toBe(true);
+    expect(out(await run(h))).toEqual(["held:release-before-flag"]);
+    expect(h.conn.callLog()).toEqual([]);
+    await release(h, 902, [a], { at: "2026-12-06T08:50:00Z" });
+    h.host.test.clock.advance(MIN);
+    expect(out(await run(h))).toEqual(["done"]);
+  });
+  it("counts a flag that cannot be read as a flag", async () => {
+    const h = await workerHost();
+    const a = await postAction(h, 1);
+    await release(h, 901, [a]);
+    const real = h.host.ports.store;
+    const store = { ...real, get: (c: string, col: string, ...x: [any]) =>
+      col === "flag" ? Promise.resolve({ ok: false,
+        code: "transaction-failed", message: "x" })
+        : (real.get as any)(c, col, ...x) };
+    const w = marketingWorker({ ...h.host.ports, store } as never,
+      h.host.capabilities.worker);
+    expect(out(await run(h, w))[0]).toMatch(/^held:release-before-flag/);
+    expect(h.conn.callLog()).toEqual([]);
+  });
 });

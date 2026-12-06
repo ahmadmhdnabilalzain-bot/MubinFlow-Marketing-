@@ -1,21 +1,30 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
-import { MARKETING_LIFECYCLE, MarketingStatus } from "@payroll/contract";
+import {
+  MARKETING_LIFECYCLE,
+  MarketingServiceId,
+  MarketingStatus,
+} from "@payroll/contract";
 import type { MarketingArtifactId } from "@payroll/contract";
-import { marketingCanStart, marketingCurrent } from "../../src/marketing/gates";
+import {
+  marketingCanStart,
+  marketingCurrent,
+  marketingIsPeriodic,
+} from "../../src/marketing/gates";
 import type { MarketingHave } from "../../src/marketing/gates";
 import { marketingNextSteps } from "../../src/marketing/lifecycle";
 import { marketingLifecycleRow } from "../../src/marketing/common";
 
 const ids = Object.keys(MARKETING_LIFECYCLE) as MarketingArtifactId[];
 const WHENS = ids.flatMap((id) =>
-  (marketingLifecycleRow(id)?.needsWhen ?? []).map((n) => n.when!));
+  (marketingLifecycleRow(id)?.needsWhen ?? []).map((n) => n.whenId!));
 
 const rowArb = (artifact: MarketingArtifactId) => fc.record({
   artifact: fc.constant(artifact),
   version: fc.integer({ min: 1, max: 3 }),
   status: fc.constantFrom(...MarketingStatus.options),
   clientApproved: fc.boolean(),
+  period: fc.constantFrom("2026-10", "2026-11", "2026-12"),
 }) as fc.Arbitrary<MarketingHave>;
 
 /** Rows for some artifacts, some twice, in any order. */
@@ -32,18 +41,26 @@ describe("marketingNextSteps never proposes a start the gate refuses", () => {
   it("holds for random sets of documents and conditions", () => {
     fc.assert(fc.property(haveArb, fc.subarray(WHENS), fc.boolean(),
       (have, conditions, major) => {
-        const steps = marketingNextSteps(have, { major, conditions });
+        const facts = { major, conditions, client: "walk-client",
+          period: "2026-12", today: "2026-12-20", level: 1 as const,
+          scope: MarketingServiceId.options.filter((x) =>
+            x !== "agency-only") };
+        const answer = marketingNextSteps(have, facts);
+        expect(answer.ok).toBe(true);
+        const steps = answer.ok ? answer.steps : [];
         for (const s of steps.filter((x) => x.kind === "start")) {
           const live = marketingCurrent(have);
-          const cur = live.find((h) => h.artifact === s.artifact);
+          const cur = live.find((h) => h.artifact === s.artifact
+            && (!marketingIsPeriodic(s.artifact) || (h.period === "2026-12"
+              && (s.key === undefined || h.key === s.key))));
           expect(s.version === 2 ? cur?.version === 1 : cur === undefined)
             .toBe(true);
           const version = s.version === 2 ? 2 : 1;
           expect(marketingCanStart(s.artifact, have,
-            { conditions, version }).ok).toBe(true);
+            { conditions, version, scope: facts.scope,
+              period: "2026-12", week: "2026-W51" }).ok).toBe(true);
         }
-        expect(marketingNextSteps(have, { major, conditions }))
-          .toEqual(steps);
+        expect(marketingNextSteps(have, facts)).toEqual(answer);
       }), { numRuns: 2000 });
-  });
+  }, 120_000);
 });

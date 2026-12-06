@@ -20,6 +20,9 @@ export function marketingWorkerSpend(f: MarketingWorkerFacts) {
     && (a.state !== "done"
       || marketingGulfDate(doneAt(a)).slice(0, 7) === f.period))
     .map((a) => ({ id: a.id, amount: a.amount!, state: a.state,
+      payload: { type: a.payload.type },
+      ...(a.platform ? { platform: a.platform } : {}),
+      ...(f.newTotals[a.id] ? { newTotal: f.newTotals[a.id]! } : {}),
       ...(a.item ? { item: a.item } : {}) }));
   return { budget: f.budget, period: f.period, actions,
     campaigns: f.campaigns.map((c) => ({ id: c.id, total: c.total,
