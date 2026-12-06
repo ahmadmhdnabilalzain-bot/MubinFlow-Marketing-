@@ -24,10 +24,29 @@ none [S31]. Check for an Oman rate update before quoting [unverified].
 
 ## Calendar
 
-Saudi Founding Day, 22 Feb, is a holiday for private and non-profit
-employees [S39]. Weekends, national days and pegs for each neighbour
-were not confirmed on an official page [unverified]; check before a
-regional launch.
+Saudi Arabia: the weekend is Friday and Saturday, set by royal
+decision from 23 June 2013 [S69]. The UAE week differs (see
+[working week](working-week.md)), so a UAE Friday is a Saudi weekend
+day and a Sunday is a Saudi working day: plan sends and call times
+per market [judgment].
+
+- National Day, 23 September, fixed by royal order in 2004; it follows
+  the Gregorian calendar [S69].
+- Founding Day, 22 February, set by royal order in January 2022; it is
+  a holiday for private and non-profit employees [S69][S39].
+- Eid holidays run four to five working days under the January 2024
+  Council of Ministers decision for entities that follow the Labor Law
+  [S69]. UAE Eid breaks are announced separately: do not copy dates [judgment].
+- Midday outdoor work is banned in the private sector from 12:00 to
+  15:00 between 15 June and 15 September (2025 dates); the UAE ban has
+  its own dates [S70].
+- Other neighbours' weekends, national days and pegs were not
+  confirmed on an official page [unverified]; check before a regional
+  launch.
+
+Where UAE advice stops: dates, copy dialect, platform mix (Snapchat),
+and VAT rate. Anything legal, such as influencer licensing in Saudi
+Arabia, goes to `compliance`.
 
 ## Rules of thumb [judgment]
 

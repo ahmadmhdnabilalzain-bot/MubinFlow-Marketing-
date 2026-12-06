@@ -24,8 +24,8 @@ active users [S22].
 - Snapchat is flat (5.13m in 2025) and covers about 45% of the
   population, a mid-tier channel here [S23][S22]. It is much stronger in
   Saudi Arabia: see [neighbouring markets](neighbouring-markets.md).
-- WhatsApp and Telegram publish no ad reach, and no primary UAE share
-  was found [unverified]. A 2024 survey commissioned by an e-commerce
+- WhatsApp and Telegram publish no ad reach; the regulator factsheet
+  below gives a 2023 share [S68]. A 2024 survey commissioned by an e-commerce
   vendor (1,000 UAE residents, run by YouGov) found 85% would prefer to
   contact businesses on WhatsApp, 65% had used it for an enquiry in the
   past year, against 55% for call centres and 48% for email, and 87%
@@ -35,6 +35,29 @@ active users [S22].
 Decision rule: pick TikTok and Instagram for reach to under-35
 residents, LinkedIn for B2B, Google for intent, and test Snapchat only
 where a Saudi or Emirati youth audience is the target [judgment].
+
+## Regulator factsheet: share of users, 2023
+
+The telecom regulator's Digital UAE 2023 factsheet (August 2023) gives
+monthly use by platform, the only government-published platform
+ranking found. Its data come from GWI and other vendors; the survey
+period and sample are not stated, so treat it as three years old and
+survey-based, not a count [S68].
+
+- Monthly use among social users: WhatsApp 79.6%, Facebook 78.7%,
+  Instagram 74.4%, TikTok 67.4%, Facebook Messenger 63.2%, X 55%,
+  LinkedIn 48.1%, Telegram 44.5%, Snapchat 41.2%, Pinterest 31.9%
+  [S68].
+- Accounts ran at 105.5% of population, with 2 hours 50 minutes a day
+  on social media and 8.2 platforms used a month [S68].
+- Top reasons for use: family and friends 46.8%, finding inspiring
+  things to buy or stimulate 30.4%, buying products 26.9%, following
+  influencers 23.1% [S68].
+- The same factsheet lists Botim among the most-used apps and Instagram
+  among the most downloaded [S68]. Botim carries calls: see the
+  calls note below.
+- Rule [judgment]: use S68 only for rank order and reasons; take reach
+  from S22 and re-check against the client's own analytics.
 
 ## Search
 
