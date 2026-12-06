@@ -57,7 +57,7 @@ const Words = z.strictObject({
 });
 
 const First = marketingSection({
-  headline: Words,
+  headline: z.strictObject({ english: Words, arabic: Words }),
   supportLine: Words,
   mainAction: marketingProse(500),
   proofElement: text(1, 300),
@@ -145,8 +145,10 @@ const Compliance = marketingSection({
 const Launch = marketingSection({
   qaSteps: marketingProse(600),
   launchDate: IsoDate,
-  releaseMadeBy: text(1, 160),
-  releaseLevel: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+  pageRelease: z.strictObject({
+    by: text(1, 160),
+    level: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+  }),
   rollbackCondition: marketingProse(600),
   firstTest: marketingProse(800),
 });

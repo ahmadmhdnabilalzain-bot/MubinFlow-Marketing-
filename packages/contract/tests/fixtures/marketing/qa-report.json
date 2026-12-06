@@ -300,6 +300,10 @@
         "value": 2900,
         "unit": "milliseconds"
       },
+      "lcpTarget": {
+        "value": 2500,
+        "unit": "milliseconds"
+      },
       "cls": 0.04,
       "requests": {
         "value": 61,
@@ -413,7 +417,8 @@
         "value": 3,
         "unit": "minutes"
       },
-      "tested": true
+      "tested": true,
+      "testedWhere": "staging"
     },
     "defects": [
       {
