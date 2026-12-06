@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { MarketingStudioRenderer } from '../src/renderer';
 import { CASES, WINDOW } from './cases';
 import {
-  ROOT, insideSafe, open, regionContrast, sameBytes, signature, similarity,
+  ROOT, inkContrast, insideSafe, open, sameBytes, signature, similarity,
   skipReason,
 } from './rendered-kit';
 
@@ -32,7 +32,7 @@ function fixture(): unknown {
       path: 'assets/standin/scene.webm' }],
     tracks: [{ id: 'under', clips: [{ id: 'under', component: 'picture',
       from: 0, to: frames - 1, layer: 0,
-      props: { source: 'scene', zone: 'full', push: 1.06 } }] },
+      props: { source: 'scene', push: 1.06 } }] },
     { id: 'cases', clips }],
     cues: [],
   };
@@ -66,16 +66,35 @@ describe.skipIf(reason !== null)('every component, rendered', () => {
         }
       }, 60_000);
 
-      it('keeps measured contrast of 4.5 or more behind its text', async () => {
-        if (c.noInk || c.filled) return;
-        const bg = await r.background(at(c.rest));
-        const boxes = (await r.ink(at(c.rest))).filter(
-          (b) => b.clip === `case-${i}` && b.color !== 'rgba(0, 0, 0, 0)');
-        for (const b of boxes) {
-          const ratio = await regionContrast(bg, b);
-          expect(ratio, `${b.key} ${b.color}`).toBeGreaterThanOrEqual(4.5);
-        }
-      }, 60_000);
+      it('keeps contrast of 4.5 behind its ink, in and at rest',
+        async () => {
+          if (c.noInk || c.filled) return;
+          for (const f of [Math.floor(c.rest * 0.2), Math.floor(c.rest * 0.5),
+            c.rest]) {
+            const [png] = await r.capture([at(f)]);
+            const bg = await r.background(at(f));
+            const boxes = (await r.ink(at(f))).filter(
+              (b) => b.clip === `case-${i}`
+                && b.color !== 'rgba(0, 0, 0, 0)');
+            for (const b of boxes) {
+              const m = await inkContrast(png as Buffer, bg, b);
+              if (m.pixels < 40) continue;
+              expect(m.ratio, `${b.key} frame ${f} ${b.color}`)
+                .toBeGreaterThanOrEqual(4.5);
+            }
+          }
+        }, 120_000);
+
+      it('is centred on the safe zone when it is laid out centred',
+        async () => {
+          if (c.noInk || c.filled || c.start) return;
+          const boxes = (await r.ink(at(c.rest))).filter(
+            (b) => b.clip === `case-${i}`);
+          const x0 = Math.min(...boxes.map((b) => b.x));
+          const x1 = Math.max(...boxes.map((b) => b.x + b.w));
+          expect(Math.abs((x0 + x1) / 2 - 540), `${x0}..${x1}`)
+            .toBeLessThan(20);
+        }, 60_000);
 
       it('renders the same frame twice identically', async () => {
         for (const f of [Math.floor(c.rest / 2), c.rest]) {
@@ -96,8 +115,10 @@ describe.skipIf(reason !== null)('every component, rendered', () => {
 
 function pieceFixture(): unknown {
   const raw = fs.readFileSync(path.join(ROOT, 'compositions',
-    'test-piece.json'), 'utf8').replaceAll('../assets/media/',
-    'assets/standin/').replaceAll('../assets/', 'assets/');
+    'test-piece.json'), 'utf8')
+    .replaceAll('../assets/media/skyline.jpg', 'tests/fixtures/dark.jpg')
+    .replaceAll('../assets/media/', 'assets/standin/')
+    .replaceAll('../assets/', 'assets/');
   return JSON.parse(raw);
 }
 

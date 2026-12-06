@@ -132,3 +132,13 @@ export function clampY(ctx: Ctx, y: number, h: number): number {
   const half = (h * INK_SLACK) / 2 / room;
   return Math.min(1 - half, Math.max(half, y));
 }
+
+/** clampY for code that has the composition's geometry and no Ctx. */
+export function clampYEnv(
+  env: { canvas: { height: number }; safe: { top: number; bottom: number } },
+  y: number, h: number,
+): number {
+  const room = env.canvas.height - env.safe.top - env.safe.bottom;
+  const half = (h * INK_SLACK) / 2 / room;
+  return Math.min(1 - half, Math.max(half, y));
+}

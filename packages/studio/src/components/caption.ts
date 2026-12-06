@@ -2,7 +2,11 @@ import { defineComponent } from '../component';
 import { ease, progress } from '../easing';
 import type { Ctx, StudioNode } from '../node';
 import { p } from '../props';
-import { exitFade, safeBox, safeWidth, textStyle } from '../textkit';
+import { SCRIM_PROPS, bandOf, plateFor } from '../scrim';
+import { exitFade, safeBox, safeWidth, textStyle, widest } from '../textkit';
+
+const widestOf = (ctx: Ctx, text: string, lang: 'en' | 'ar', size: number) =>
+  widest(ctx, { text, lang }, size);
 
 interface Word {
   text: string;
@@ -20,6 +24,8 @@ interface Props {
   activeColor: string;
   dim: number;
   exitFrames: number;
+  scrim: 'auto' | 'none';
+  contrast: number;
 }
 
 /** The page of words on screen at frame f: each page stays until the
@@ -47,12 +53,22 @@ function wordNode(w: Word, i: number, pr: Props, ctx: Ctx): StudioNode {
 }
 
 function render(pr: Props, ctx: Ctx): StudioNode[] {
-  const page = pageAt(pr.words, pr.perPage, ctx.frame);
+  // Which word is lit changes on whole frames only.
+  const f = Math.round(ctx.frame);
+  const page = pageAt(pr.words, pr.perPage, f);
   if (!page) return [];
   const lang = page[0]?.lang ?? 'en';
   const base = pr.words.indexOf(page[0] as Word);
-  const kids = page.map((w, i) => wordNode(w, base + i, pr, ctx));
-  return [{ key: 'cap', tag: 'div', ink: true, children: kids, lang,
+  const kids = page.map((w, i) => wordNode(w, base + i, pr,
+    { ...ctx, frame: f }));
+  const fade = exitFade(ctx, pr.exitFrames);
+  const text = page.map((w) => w.text).join(' ');
+  const wide = Math.min(safeWidth(ctx), widestOf(ctx, text, lang, pr.size));
+  const h = pr.size * (lang === 'ar' ? 1.3 : 1.08)
+    * Math.ceil(widestOf(ctx, text, lang, pr.size) / safeWidth(ctx));
+  return [...plateFor(ctx, pr, { y: pr.y, w: wide, h, size: pr.size,
+    lang }, fade),
+  { key: 'cap', tag: 'div', ink: true, children: kids, lang,
     dir: lang === 'ar' ? 'rtl' : 'ltr',
     style: { ...safeBox(ctx, pr.y, { display: 'flex',
       flexWrap: 'wrap', justifyContent: 'center', columnGap: '0.3em',
@@ -96,8 +112,10 @@ export const caption = defineComponent<Props>({
       { def: 0.45, min: 0.2, max: 1 }),
     p.int('exitFrames', 'Frames of fade at the clip end.',
       { def: 0, min: 0, max: 60 }),
+    ...SCRIM_PROPS,
   ],
   render,
+  band: (pr, env) => bandOf(env, pr.y, pr.size * 2.6, pr.size),
   check: (pr, env) => {
     const out: string[] = [];
     const lang = pr.words[0]?.lang;

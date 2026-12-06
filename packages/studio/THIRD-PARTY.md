@@ -58,6 +58,15 @@ not committed)
 - FFmpeg `drawtext` lost an Arabic letter in the survey: no Arabic is
   set with it. All text is set by the browser, which shapes Arabic.
 
+## Test photographs (committed, small)
+
+`tests/fixtures/bright.jpg`, `dark.jpg`, `busy.jpg` are 1800 px
+JPEG reductions of three CC0 photographs from Wikimedia Commons:
+"Villa-goth-exterior-huvudfasad-b60628.jpg" (a brick house under
+cloud, bright and textured), "Dubai skyline unsplash.jpg" (dark with
+lights) and "Downtown, Dubai (36714617205).jpg" (a busy night view). The
+asset script fetches the same files (width 2400) for the compositions.
+
 ## Considered and not added
 
 - HyperFrames (Apache-2.0): see `ADDING-A-FAMILY.md`, "Why the page

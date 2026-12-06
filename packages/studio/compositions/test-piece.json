@@ -1,68 +1,247 @@
 {
   "title": "Studio test piece",
-  "canvas": { "width": 1080, "height": 1920, "fps": 30, "frames": 240 },
-  "render": { "blurSamples": 4, "shutter": 0.5 },
-  "safe": { "top": 269, "bottom": 672, "left": 65, "right": 65 },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 240
+  },
+  "render": {
+    "blurSamples": 4,
+    "shutter": 0.5
+  },
+  "safe": {
+    "top": 269,
+    "bottom": 672,
+    "left": 65,
+    "right": 65
+  },
   "fonts": [
-    { "id": "plex", "lang": "en", "weight": 400,
-      "file": "../assets/fonts/IBMPlexSans-Regular.woff2" },
-    { "id": "plex", "lang": "en", "weight": 700,
-      "file": "../assets/fonts/IBMPlexSans-Bold.woff2" },
-    { "id": "plex-ar", "lang": "ar", "weight": 400,
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 400,
+      "file": "../assets/fonts/IBMPlexSans-Regular.woff2"
+    },
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 700,
+      "file": "../assets/fonts/IBMPlexSans-Bold.woff2"
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 400,
       "file": "../assets/fonts/IBMPlexSansArabic-Regular.woff2",
-      "scale": 1.17 },
-    { "id": "plex-ar", "lang": "ar", "weight": 700,
+      "scale": 1.17
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 700,
       "file": "../assets/fonts/IBMPlexSansArabic-Bold.woff2",
-      "scale": 1.17 }
+      "scale": 1.17
+    }
   ],
   "sources": [
-    { "id": "scene", "kind": "footage", "path": "../assets/media/scene.webm" },
-    { "id": "bed", "kind": "sound", "path": "../assets/media/bed.wav" },
-    { "id": "whoosh", "kind": "sound", "path": "../assets/media/whoosh.wav" },
-    { "id": "hit", "kind": "sound", "path": "../assets/media/hit.wav" }
+    {
+      "id": "scene",
+      "kind": "photograph",
+      "path": "../assets/media/skyline.jpg"
+    },
+    {
+      "id": "bed",
+      "kind": "sound",
+      "path": "../assets/media/bed.wav"
+    },
+    {
+      "id": "whoosh",
+      "kind": "sound",
+      "path": "../assets/media/whoosh.wav"
+    },
+    {
+      "id": "hit",
+      "kind": "sound",
+      "path": "../assets/media/hit.wav"
+    }
   ],
   "tracks": [
-    { "id": "picture", "clips": [
-      { "id": "scene-picture", "component": "picture", "from": 0, "to": 239,
-        "props": { "source": "scene", "push": 1.08, "zone": "middle",
-          "gamma": 1.05, "saturation": 0.92 } }
-    ] },
-    { "id": "type", "clips": [
-      { "id": "hook-en", "component": "headline", "from": 0, "to": 51,
-        "props": { "text": { "text": "Made\nslowly.", "lang": "en" },
-          "size": 190, "build": "word", "y": 0.3, "exitFrames": 8 } },
-      { "id": "hook-ar", "component": "headline", "from": 52, "to": 107,
-        "props": { "text": { "text": "صُنعت\nببطء.", "lang": "ar" },
-          "size": 190, "build": "word", "y": 0.3, "exitFrames": 8 } },
-      { "id": "trust", "component": "highlight", "from": 108, "to": 145,
-        "props": { "text": { "text": "Trusted by thousands", "lang": "en" },
-          "word": 2, "style": "bar", "size": 100, "y": 0.28, "delay": 6,
-          "markColor": "#e0a526", "color": "#ffffff" } },
-      { "id": "count", "component": "counter", "from": 108, "to": 145,
-        "props": { "from": 0, "to": 2400, "size": 220, "y": 0.52,
-          "delay": 4, "duration": 24,
-          "suffix": { "text": "cups", "lang": "en" } } }
-    ] },
-    { "id": "brand", "clips": [
-      { "id": "host", "component": "lower-third", "from": 66, "to": 125,
-        "props": { "name": { "text": "سارة الحداد", "lang": "ar" },
-          "role": { "text": "رئيسة التحميص", "lang": "ar" }, "y": 0.9 } },
-      { "id": "card", "component": "end-card", "from": 146, "to": 239,
-        "layer": 9,
-        "props": { "groundOpacity": 0.86,
-          "mark": [{ "text": "Oakfield", "lang": "en" }],
-          "action": [{ "text": "Book your visit", "lang": "en" },
-            { "text": "احجز زيارتك", "lang": "ar" }],
-          "address": { "text": "oakfield.example", "lang": "en" },
-          "terms": [{ "text": "Terms apply.", "lang": "en" }] } }
-    ] }
+    {
+      "id": "picture",
+      "clips": [
+        {
+          "id": "scene-picture",
+          "component": "picture",
+          "from": 0,
+          "to": 239,
+          "props": {
+            "source": "scene",
+            "push": 1.12,
+            "driftX": -60,
+            "focusX": 0.55
+          }
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "clips": [
+        {
+          "id": "hook-en",
+          "component": "headline",
+          "from": 0,
+          "to": 51,
+          "props": {
+            "text": {
+              "text": "Made\nslowly.",
+              "lang": "en"
+            },
+            "size": 190,
+            "build": "word",
+            "y": 0.3,
+            "exitFrames": 8
+          },
+          "preroll": 16
+        },
+        {
+          "id": "hook-ar",
+          "component": "headline",
+          "from": 52,
+          "to": 107,
+          "props": {
+            "text": {
+              "text": "صُنعت\nببطء.",
+              "lang": "ar"
+            },
+            "size": 190,
+            "build": "word",
+            "y": 0.27,
+            "exitFrames": 8
+          }
+        },
+        {
+          "id": "trust",
+          "component": "highlight",
+          "from": 108,
+          "to": 145,
+          "props": {
+            "text": {
+              "text": "Trusted by thousands",
+              "lang": "en"
+            },
+            "word": 2,
+            "style": "bar",
+            "size": 100,
+            "y": 0.2,
+            "delay": 6,
+            "markColor": "#e0a526",
+            "color": "#ffffff"
+          }
+        },
+        {
+          "id": "count",
+          "component": "counter",
+          "from": 108,
+          "to": 145,
+          "props": {
+            "from": 0,
+            "to": 2400,
+            "size": 220,
+            "y": 0.48,
+            "delay": 4,
+            "duration": 24,
+            "suffix": {
+              "text": "cups",
+              "lang": "en"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "brand",
+      "clips": [
+        {
+          "id": "host",
+          "component": "lower-third",
+          "from": 66,
+          "to": 125,
+          "props": {
+            "name": {
+              "text": "سارة الحداد",
+              "lang": "ar"
+            },
+            "role": {
+              "text": "رئيسة التحميص",
+              "lang": "ar"
+            },
+            "y": 0.95
+          }
+        },
+        {
+          "id": "card",
+          "component": "end-card",
+          "from": 146,
+          "to": 239,
+          "layer": 9,
+          "props": {
+            "groundOpacity": 0.86,
+            "mark": [
+              {
+                "text": "Oakfield",
+                "lang": "en"
+              }
+            ],
+            "action": [
+              {
+                "text": "Book your visit",
+                "lang": "en"
+              },
+              {
+                "text": "احجز زيارتك",
+                "lang": "ar"
+              }
+            ],
+            "address": {
+              "text": "oakfield.example",
+              "lang": "en"
+            },
+            "terms": [
+              {
+                "text": "Terms apply.",
+                "lang": "en"
+              }
+            ]
+          }
+        }
+      ]
+    }
   ],
   "cues": [
-    { "id": "bed", "source": "bed", "role": "bed", "at": 0, "to": 239,
-      "gainDb": -6, "fadeInFrames": 15, "fadeOutFrames": 30 },
-    { "id": "swish", "source": "whoosh", "role": "effect", "at": 50,
-      "gainDb": -4 },
-    { "id": "thud", "source": "hit", "role": "effect", "at": 146,
-      "gainDb": -2 }
+    {
+      "id": "bed",
+      "source": "bed",
+      "role": "bed",
+      "at": 0,
+      "to": 239,
+      "gainDb": -6,
+      "fadeInFrames": 15,
+      "fadeOutFrames": 30
+    },
+    {
+      "id": "swish",
+      "source": "whoosh",
+      "role": "effect",
+      "at": 50,
+      "gainDb": -4
+    },
+    {
+      "id": "thud",
+      "source": "hit",
+      "role": "effect",
+      "at": 146,
+      "gainDb": -2
+    }
   ]
 }

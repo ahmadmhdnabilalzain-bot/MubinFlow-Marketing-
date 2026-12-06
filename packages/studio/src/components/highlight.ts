@@ -2,8 +2,9 @@ import { defineComponent } from '../component';
 import { ease, progress } from '../easing';
 import type { Ctx, StudioNode } from '../node';
 import { p, type TextValue } from '../props';
+import { SCRIM_PROPS, bandOf, plateFor } from '../scrim';
 import {
-  exitFade, fitPx, safeBox, safeWidth, textStyle, wordsOf,
+  exitFade, fitPx, safeBox, safeWidth, textStyle, widest, wordsOf,
 } from '../textkit';
 
 interface Props {
@@ -18,6 +19,8 @@ interface Props {
   markColor: string;
   markText: string;
   wipeColor: string;
+  scrim: 'auto' | 'none';
+  contrast: number;
   exitFrames: number;
 }
 
@@ -62,7 +65,11 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
         { key: 'sp', tag: 'span', text: sp, style: { whiteSpace: 'pre' } },
       ] : undefined } as StudioNode;
   });
-  return [{ key: 'line', tag: 'div', ink: true, children: kids,
+  const fade = exitFade(ctx, pr.exitFrames);
+  const h = size * (pr.text.lang === 'ar' ? 1.3 : 1.08);
+  return [...plateFor(ctx, pr, { y: pr.y, w: widest(ctx, pr.text, size), h,
+    size, lang: pr.text.lang }, fade),
+  { key: 'line', tag: 'div', ink: true, children: kids,
     lang: pr.text.lang, dir: pr.text.lang === 'ar' ? 'rtl' : 'ltr',
     style: { ...safeBox(ctx, pr.y, { textAlign: 'center',
       opacity: exitFade(ctx, pr.exitFrames) }),
@@ -107,8 +114,11 @@ export const highlight = defineComponent<Props>({
       { def: '#e0a526' }),
     p.int('exitFrames', 'Frames of fade at the clip end.',
       { def: 0, min: 0, max: 60 }),
+    ...SCRIM_PROPS,
   ],
   render,
+  band: (pr, env) => bandOf(env, pr.y,
+    pr.size * (pr.text.lang === 'ar' ? 1.3 : 1.08), pr.size),
   check: (pr, env) => {
     const n = wordsOf(pr.text.text).length;
     const out: string[] = [];

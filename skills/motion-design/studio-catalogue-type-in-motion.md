@@ -35,6 +35,11 @@ Properties:
 - `color` (colour #rrggbb, default "#ffffff"): Text colour.
 - `exitFrames` (whole number, 0 to 60, default 0): Frames of fade at the clip
   end; 0 for a cut.
+- `scrim` (one of auto | none, default "auto"): auto puts a soft plate behind
+  the text, darkened by what the picture under it measured; none leaves the
+  picture alone (for type on a plain ground).
+- `contrast` (number, 3 to 12, default 7): Contrast ratio the plate must reach
+  behind the text. 7 holds on textured pictures; 4.5 is the floor.
 
 Worked example (frames 0 to 89):
 
@@ -84,6 +89,11 @@ Properties:
 - `color` (colour #rrggbb, default "#ffffff"): Text colour.
 - `exitFrames` (whole number, 0 to 60, default 0): Frames of fade at the clip
   end.
+- `scrim` (one of auto | none, default "auto"): auto puts a soft plate behind
+  the text, darkened by what the picture under it measured; none leaves the
+  picture alone (for type on a plain ground).
+- `contrast` (number, 3 to 12, default 7): Contrast ratio the plate must reach
+  behind the text. 7 holds on textured pictures; 4.5 is the floor.
 
 Worked example (frames 0 to 59):
 
@@ -133,6 +143,11 @@ Properties:
   wipe.
 - `exitFrames` (whole number, 0 to 60, default 0): Frames of fade at the clip
   end.
+- `scrim` (one of auto | none, default "auto"): auto puts a soft plate behind
+  the text, darkened by what the picture under it measured; none leaves the
+  picture alone (for type on a plain ground).
+- `contrast` (number, 3 to 12, default 7): Contrast ratio the plate must reach
+  behind the text. 7 holds on textured pictures; 4.5 is the floor.
 
 Worked example (frames 0 to 59):
 
@@ -185,6 +200,11 @@ Properties:
 - `color` (colour #rrggbb, default "#ffffff"): Text colour.
 - `exitFrames` (whole number, 0 to 60, default 0): Frames of fade at the clip
   end.
+- `scrim` (one of auto | none, default "auto"): auto puts a soft plate behind
+  the text, darkened by what the picture under it measured; none leaves the
+  picture alone (for type on a plain ground).
+- `contrast` (number, 3 to 12, default 7): Contrast ratio the plate must reach
+  behind the text. 7 holds on textured pictures; 4.5 is the floor.
 
 Worked example (frames 0 to 74):
 
@@ -205,51 +225,6 @@ Worked example (frames 0 to 74):
       "text": "orders",
       "lang": "en"
     }
-  }
-}
-```
-
-## bilingual-pair
-
-Use for: The same line in English and Arabic stacked in one frame, one box and
-one size, the leader first and the second 6 frames later.
-Never for: More than 7 words a language or 4 lines in the frame (make two
-files); Arabic sized by a copied percentage (the size comes from the font
-entry measured scale).
-Languages: en and ar.
-
-Properties:
-
-- `en` (text, required): The English line.
-- `ar` (text, required): The Arabic line.
-- `leader` (one of en | ar, default "ar"): Which language arrives first (the
-  voice or the first audience).
-- `size` (number, 40 to 300, default 120): Pixels at the Latin scale; Arabic
-  follows the font entry scale.
-- `y` (number, 0 to 1, default 0.5): Vertical centre in the safe zone, 0 to 1.
-- `gap` (number, 0 to 2, default 0.25): Space between the lines, in em.
-- `lag` (whole number, 0 to 30, default 6): Frames between the leader and the
-  second.
-- `align` (one of start | centre, default "centre"): start puts each at its
-  own reading start.
-- `color` (colour #rrggbb, default "#ffffff"): Text colour.
-- `exitFrames` (whole number, 0 to 60, default 0): Frames of fade at the clip
-  end.
-
-Worked example (frames 0 to 74):
-
-```json
-{
-  "id": "example",
-  "component": "bilingual-pair",
-  "from": 0,
-  "to": 74,
-  "props": {
-    "en": "Open every day",
-    "ar": "مفتوح كل يوم",
-    "leader": "ar",
-    "size": 120,
-    "y": 0.5
   }
 }
 ```

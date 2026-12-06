@@ -178,7 +178,10 @@ A JSON file with these parts:
 - \`tracks\`: each \`id\` and \`clips\`; a clip is \`id\`,
   \`component\`, \`from\` and \`to\` (first and last frame, inclusive),
   optional \`layer\` (higher is in front; default is the track's
-  position), and \`props\`.
+  position), optional \`preroll\` (frames of the clip's own timeline
+  already played at its first frame: \`preroll\` 20 makes a clip that
+  starts settled, so the first frame of the piece, its thumbnail, is
+  composed), and \`props\`.
 - \`cues\`: sound, each \`id\`, \`source\`, \`role\` (\`bed\` or
   \`effect\`), \`at\` (frame), \`to\` (bed end), \`gainDb\`,
   \`fadeInFrames\`, \`fadeOutFrames\`.
@@ -200,9 +203,21 @@ mixed from the cues to -14 LUFS with a true peak under -1 dBTP.
   height. Text components do not know about each other: keep their
   \`y\` values apart, allowing a line's height as its size times 1.1
   (Arabic 1.3, and Arabic sizes are multiplied by the font scale).
-- Frame numbers in properties count from the clip's first frame. Type
-  arrives from invisible at that frame; start the clip early if the
-  first frame of the piece must already be composed.
+- Frame numbers in properties count from the clip's first frame, plus
+  its \`preroll\`. Type arrives from invisible at the start of its own
+  timeline: give the first clip a \`preroll\` at least as long as its
+  build if the first frame of the piece must already be composed.
+- Text over a picture: every text clip carries \`scrim: auto\`, a soft
+  plate sized to its block and darkened by what the picture under it
+  measured (bright, textured pictures get more, dark ones none), to a
+  \`contrast\` of 7. Put text clips on a higher layer than the picture
+  they sit on. Turn it off only on a plain ground.
+- Clearance: two text clips on screen together must have 48 px (2.5 per
+  cent of the height) between their text, or the composition is
+  refused with the pair named; move one with \`y\`.
+- Changing text (a count, a caption word) changes on whole frames and
+  is never blurred by averaging values; motion blur applies to
+  position, scale and opacity only.
 - Reading time: about 0.3 s plus 0.25 s a word in English and 0.3 s a
   word in Arabic, plus 0.5 s when both languages share a frame
   (end-cards.md has the arithmetic). Moving text must be at rest

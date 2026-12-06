@@ -40,8 +40,9 @@ export function sceneAt(
     if (frame < clip.from || frame > clip.to) return;
     const def = COMPONENTS[clip.component];
     if (!def) throw new Error(`unknown component "${clip.component}"`);
-    const ctx: Ctx = { clipId: clip.id, frame: frame - clip.from,
-      length: clip.to - clip.from + 1, fps: c.canvas.fps,
+    const ctx: Ctx = { clipId: clip.id,
+      frame: frame - clip.from + clip.preroll,
+      length: clip.to - clip.from + 1 + clip.preroll, fps: c.canvas.fps,
       canvas: c.canvas, safe: c.safe, fonts, sources: pre.sources,
       derived: pre.derived, measure };
     const props = resolveProps(def, clip.props);

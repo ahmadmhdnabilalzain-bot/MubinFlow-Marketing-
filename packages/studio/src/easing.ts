@@ -12,6 +12,7 @@ export const EASE_PRESETS = {
   emphasised: [0.05, 0.7, 0.1, 1],
   emphasisedOut: [0.3, 0, 0.8, 0.15],
   expoOut: [0.16, 1, 0.3, 1],
+  sineInOut: [0.37, 0, 0.63, 1],
   backOut: [0.34, 1.56, 0.64, 1],
 } as const satisfies Record<string, Bezier>;
 
@@ -101,3 +102,16 @@ export function springOvershoot(s: Spring): number {
   if (z >= 1) return 0;
   return Math.exp((-Math.PI * z) / Math.sqrt(1 - z * z));
 }
+
+/** Eased progress of item `index` in a staggered group: item i starts
+ * `step` frames after item i - 1 and takes `length` frames. */
+export function staggered(
+  frame: number, index: number, step: number, length: number,
+  name: EaseName = 'expoOut',
+): number {
+  return ease(name, progress(frame, index * step, length));
+}
+
+/** Frames until the last of `count` staggered items is at rest. */
+export const staggerSpan = (count: number, step: number, length: number)
+  : number => (Math.max(0, count - 1)) * step + length;

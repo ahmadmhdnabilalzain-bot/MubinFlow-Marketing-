@@ -256,23 +256,13 @@ describe('picture', () => {
     expect(Number(img(0)?.style?.height)).toBeGreaterThanOrEqual(1920);
   });
 
-  it('computes the scrim from what the picture measured', () => {
-    const pre = build(mk({}));
-    const alpha = (gray: number) => {
-      pre.derived['p.gray'] = gray;
-      const scrim = sceneAt(pre, 10, fakeMeasure)[0]?.nodes[0]?.children
-        ?.find((c) => c.key === 'scrim');
-      return /rgba\(0,0,0,([\d.]+)\) 15%/.exec(
-        String(scrim?.style?.background))?.[1];
-    };
-    expect(Number(alpha(0.1))).toBe(0);
-    expect(Number(alpha(0.9))).toBeGreaterThan(0.3);
-  });
-
-  it('assumes the worst when nothing was measured', () => {
-    const scrim = frames(mk({}), 10)[0]?.nodes[0]?.children
+  it('draws no flat band unless asked', () => {
+    const none = frames(mk({}), 10)[0]?.nodes[0]?.children
       ?.find((c) => c.key === 'scrim');
-    expect(scrim).toBeDefined();
+    expect(none).toBeUndefined();
+    const band = frames(mk({ scrim: 'band' }), 10)[0]?.nodes[0]?.children
+      ?.find((c) => c.key === 'scrim');
+    expect(band).toBeDefined();
   });
 
   it('reads the footage frame for the time, and holds the last', () => {
@@ -290,6 +280,107 @@ describe('picture', () => {
       saturation: 0.8 }), 5)[0]?.nodes[0]?.children?.[0]?.grade;
     expect(g).toEqual({ lift: 0.02, gamma: 1.1, gain: 0.95,
       saturation: 0.8 });
+  });
+});
+
+describe('the soft plate behind text', () => {
+  const mk = (p: object = {}) => composition([{ id: 'h',
+    component: 'headline', from: 0, to: 89,
+    props: { text: EN('Just listed'), ...p } }]);
+  const plate = (pre: ReturnType<typeof build>, f = 30) =>
+    sceneAt(pre, f, fakeMeasure)[0]?.nodes.find((n) => n.key === 'plate');
+
+  it('is absent when nothing was measured behind the text', () => {
+    expect(plate(build(mk()))).toBeUndefined();
+  });
+
+  it('is absent over a dark picture and present over a bright one', () => {
+    const dark = build(mk());
+    dark.derived['h.gray'] = 0.1;
+    expect(plate(dark)).toBeUndefined();
+    const bright = build(mk());
+    bright.derived['h.gray'] = 0.95;
+    const n = plate(bright);
+    expect(n).toBeDefined();
+    expect(String(n?.style?.background)).toMatch(/^rgba\(0,0,0,0\.[1-9]/);
+  });
+
+  it('is soft: a feathered mask and a blur, never a flat band', () => {
+    const pre = build(mk());
+    pre.derived['h.gray'] = 0.9;
+    const s = plate(pre)?.style ?? {};
+    expect(String(s.maskImage)).toContain('transparent');
+    expect(String(s.backdropFilter)).toContain('blur(');
+  });
+
+  it('is sized to the text block and holds the whole block inside', () => {
+    const pre = build(mk());
+    pre.derived['h.gray'] = 0.9;
+    const n = plate(pre);
+    const text = fakeMeasure('Just listed', '', 700, 150);
+    expect(Number(n?.style?.width)).toBeGreaterThan(text);
+    expect(Number(n?.style?.width)).toBeLessThan(text + 400);
+  });
+
+  it('can be turned off', () => {
+    const pre = build(mk({ scrim: 'none' }));
+    pre.derived['h.gray'] = 0.95;
+    expect(plate(pre)).toBeUndefined();
+  });
+
+  it('is there at full strength before the first word is readable', () => {
+    const pre = build(mk());
+    pre.derived['h.gray'] = 0.95;
+    expect(Number(plate(pre, 3)?.style?.opacity)).toBe(1);
+  });
+});
+
+describe('preroll, settled first frames', () => {
+  it('starts a clip part-way through its own timeline', () => {
+    const mk = (preroll: number) => composition([{ id: 'h',
+      component: 'headline', from: 0, to: 89, preroll,
+      props: { text: EN('one two three'), build: 'word' } }]);
+    const op = (raw: unknown) => (frames(raw, 0)[0]?.nodes[0]?.children ?? [])
+      .flatMap((l) => l.children ?? []).map((w) => Number(w.style?.opacity));
+    expect(op(mk(0))).toEqual([0, 0, 0]);
+    expect(op(mk(60))).toEqual([1, 1, 1]);
+    const mid = op(mk(8));
+    expect(mid[0]).toBeGreaterThan(0);
+    expect(mid[2]).toBeLessThan(mid[0] as number);
+  });
+});
+
+describe('counter and caption never average values', () => {
+  it('uses the whole frame for the value, whatever the shutter', () => {
+    const raw = composition([{ id: 'n', component: 'counter', from: 0,
+      to: 119, props: { to: 2400, duration: 40, scrim: 'none' } }]);
+    const text = (f: number) => frames(raw, f)[0]?.nodes[0]?.children
+      ?.find((c) => c.key === 'num')?.children?.map((s) => s.text).join('');
+    for (const f of [10, 20, 30]) {
+      expect(text(f + 0.2)).toBe(text(f));
+      expect(text(f - 0.45)).toBe(text(f));
+      expect(text(f + 0.45)).toBe(text(f));
+    }
+  });
+});
+
+describe('picture move', () => {
+  it('eases: per-frame displacement changes smoothly, never jumps', () => {
+    const raw = composition([{ id: 'p', component: 'picture', from: 0,
+      to: 119, props: { source: 'scene', push: 1.12, driftX: -80 } }]);
+    const pos: number[] = [];
+    for (let f = 0; f < 120; f++) {
+      const t = String(frames(raw, f)[0]?.nodes[0]?.children?.[0]
+        ?.style?.transform);
+      pos.push(Number(/translate\(([-\d.e]+)px/.exec(t)?.[1]));
+    }
+    const v = pos.slice(1).map((x, i) => x - (pos[i] as number));
+    // Speed starts and ends near zero, and its change per frame is tiny.
+    expect(Math.abs(v[0] as number)).toBeLessThan(0.1);
+    expect(Math.abs(v[v.length - 1] as number)).toBeLessThan(0.1);
+    const jerk = v.slice(1).map((x, i) => Math.abs(x - (v[i] as number)));
+    expect(Math.max(...jerk)).toBeLessThan(0.15);
+    expect(Math.max(...v.map(Math.abs))).toBeGreaterThan(1);
   });
 });
 

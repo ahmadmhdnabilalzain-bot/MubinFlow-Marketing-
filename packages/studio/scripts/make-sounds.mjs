@@ -38,6 +38,10 @@ export function makeStandIns(dir) {
   ff(dir, 'scene.webm', [...grad(8, '1920x1080'), '-vf', 'noise=alls=6:'
     + 'allf=t,vignette=PI/5', '-c:v', 'libvpx-vp9', '-b:v', '2M',
   '-r', '30', '-an']);
+  ff(dir, 'skyline.jpg', [...grad(1, '2400x1600'), '-vf', 'hue=h=-30,'
+    + 'noise=alls=6,vignette=PI/5', '-frames:v', '1', '-q:v', '2']);
+  ff(dir, 'busy.jpg', [...grad(1, '2400x1600'), '-vf', 'hue=h=90,'
+    + 'noise=alls=6,vignette=PI/5', '-frames:v', '1', '-q:v', '2']);
   ff(dir, 'villa.jpg', [...grad(1, '2400x1600'), '-vf', 'hue=h=40,'
     + 'noise=alls=6,vignette=PI/5', '-frames:v', '1', '-q:v', '2']);
 }

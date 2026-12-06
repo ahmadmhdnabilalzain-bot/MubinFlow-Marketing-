@@ -20,7 +20,7 @@ export const SOURCES = [
 
 export function composition(
   clips: { id: string; component: string; from: number; to: number;
-    props: Record<string, unknown>; layer?: number }[],
+    props: Record<string, unknown>; layer?: number; preroll?: number }[],
   extra: Record<string, unknown> = {},
 ): unknown {
   return {
