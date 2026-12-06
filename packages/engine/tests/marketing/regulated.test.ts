@@ -95,7 +95,7 @@ describe("marketingRegulatedFromLicence", () => {
     expect(verdict(["بنكهة"])).toBe("unsure");
     expect(verdict(["عقار"])).toBe("regulated");
     expect(verdict(["العقار"])).toBe("regulated");
-    expect(verdict(["وبنك"])).toBe("unsure");
+    expect(verdict(["وبنك"])).toBe("regulated");
     expect(verdict(["والبنك"])).toBe("regulated");
     expect(verdict(["سلاحف"])).toBe("unsure");
   });
@@ -139,7 +139,7 @@ describe("one ordinary term never clears a whole activity", () => {
   });
   it("is regulated when a regulated term is anywhere in it", () => {
     expect(verdict(["restaurant and bank"], T)).toBe("regulated");
-    expect(verdict(["مطعم وبنك"], T)).toBe("unsure");
+    expect(verdict(["مطعم وبنك"], T)).toBe("regulated");
     expect(verdict(["مطعم و بنك"], T)).toBe("regulated");
   });
   it("is not-regulated when every word is covered or a filler", () => {
@@ -161,6 +161,29 @@ describe("one ordinary term never clears a whole activity", () => {
   it("strips attached particles only to test for a filler", () => {
     expect(verdict(["مطعم ولمقهى"], T)).toBe("unsure");
     expect(verdict(["مطعم وللمقهى"], T)).toBe("unsure");
+  });
+});
+
+describe("attached particles on regulated terms", () => {
+  const T = { ...TABLE, sectors: [...TABLE.sectors, { id: "gold",
+    advertising: "regulated", termsEn: ["gold"], termsAr: ["ذهب"] }] };
+  it.each(["مطعم وبنك", "تجارة بالذهب", "وللذهب", "فبنك", "ولبنك",
+    "للعقار", "والصيدلية", "بالدواء"])("%s is regulated", (a) => {
+    expect(verdict([a], T)).toBe("regulated");
+  });
+  it("still matches whole words only", () => {
+    for (const a of ["بنكهة", "وعقارب", "سلاحف", "بالسلاحف", "ذهبية"]) {
+      expect([a, verdict([a], T)]).toEqual([a, "unsure"]);
+    }
+  });
+  it("strips only wa and fa to test for a filler", () => {
+    const r = (a: string) => marketingRegulatedFromLicence({
+      activities: [a], table: T, fillers: ["عن"] });
+    expect(r("مطعم لعن مقهى")).toMatchObject({ overall: "unsure" });
+    expect(r("مطعم عن مقهى")).toMatchObject({ overall: "not-regulated" });
+    expect(r("مطعم وعن مقهى")).toMatchObject({ overall: "not-regulated" });
+    expect(r("مطعم فعن مقهى")).toMatchObject({ overall: "not-regulated" });
+    expect(r("مطعم بعن مقهى")).toMatchObject({ overall: "unsure" });
   });
 });
 

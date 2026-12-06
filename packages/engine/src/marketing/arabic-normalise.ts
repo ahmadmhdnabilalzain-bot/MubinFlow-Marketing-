@@ -13,13 +13,16 @@
  * comparison. Hamza on waw and on ya are NOT unified.
  */
 
-const ARABIC_LETTER = /(?=\p{Script=Arabic})\p{L}/u;
+const ARABIC_BLOCKS = new RegExp("[\\u0600-\\u06FF\\u0750-\\u077F" +
+  "\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]");
 
-/** True when the text holds an Arabic letter in any Arabic block,
- * presentation forms included. Digits, punctuation, marks and spaces
- * alone do not count; anything that is not text is false. */
+/** True when the text holds any character of the Arabic blocks (U+0600
+ * to 06FF, 0750 to 077F, 08A0 to 08FF, FB50 to FDFF, FE70 to FEFF):
+ * letters, but also digits, the percent and rial signs, marks and the
+ * tatweel, since a piece with only these still shows Arabic. Anything
+ * that is not text is false. */
 export function marketingCarriesArabic(text: unknown): boolean {
-  return typeof text === "string" && ARABIC_LETTER.test(text);
+  return typeof text === "string" && ARABIC_BLOCKS.test(text);
 }
 
 const re = (source: string, flags = "g") => new RegExp(source, flags);
@@ -34,8 +37,11 @@ const YAS = re("[\\u0649\\u06CC]");
 const HAS = re("[\\u0629\\u06C1\\u06BE]");
 const APOSTROPHES = re("['\\u2018\\u2019\\u02BC`]");
 const PERCENTS = re("[%\\u066A]");
-const THOUSANDS = re("(?<=\\d)[,\\u066C\\u060C.](?=\\d{3}(?!\\d))");
-const MINUS = re("(?<![\\p{L}\\p{N}])[-\\u2212](?=\\d)", "gu");
+const THOUSANDS = re("(?<=\\d)[,\\u066C\\u060C](?=\\d{3}(?!\\d))");
+const DASH = "[-\\u2010-\\u2015\\u2212]";
+const RANGE = re(`(?<=\\d)${DASH}(?=\\d)`);
+const MINUS = re(`(?<![\\p{L}\\p{N}])${DASH}(?=\\d)`, "gu");
+const HYPHEN_DIGIT = re(`(?<=\\p{L})${DASH}(?=\\d)`, "gu");
 const DIGIT = (c: string) => String.fromCharCode(
   c.charCodeAt(0) - (c < "۰" ? 0x660 : 0x6F0) + 48);
 const ALIF = "ا"; // bare alif
@@ -43,14 +49,6 @@ const YA = "ي"; // ya
 const HA = "ه"; // ha
 const KAF = "ك"; // Arabic kaf
 const COMMAS = ",،٬";
-
-/** A separator between digits stays (one comma or point) unless exactly
- * three digits follow and no digit after them: then it is a thousands
- * mark and goes, except a point after a lone zero ("0.125"). */
-function thousands(sep: string, at: number, text: string): string {
-  const run = /\d+$/.exec(text.slice(0, at))?.[0] ?? "";
-  return sep === "." && run === "0" ? sep : "";
-}
 
 function punctuation(m: string, i: number, s: string): string {
   if (m === "%" || m === "\u2030") return m;
@@ -63,9 +61,10 @@ function oneRound(input: string): string {
   return input.normalize("NFKC").replace(INVISIBLE, "").replace(MARKS, "")
     .replace(INDIC_DIGITS, DIGIT).replace(ALIFS, ALIF).replace(YAS, YA)
     .replace(HAS, HA).replace(re("\\u06A9"), KAF)
-    .replace(APOSTROPHES, "").replace(THOUSANDS, thousands)
+    .replace(APOSTROPHES, "").replace(THOUSANDS, "")
     .replace(PERCENTS, " % ").replace(/‰/g, " ‰ ")
-    .replace(/\p{Sc}/gu, " $& ").replace(MINUS, " \u2212 ")
+    .replace(/\p{Sc}/gu, " $& ").replace(RANGE, " ~ ")
+    .replace(MINUS, " \u2212 ").replace(HYPHEN_DIGIT, " \u2212 ")
     .replace(/\p{P}/gu, punctuation)
     .replace(/\p{Cc}/gu, " ").toLowerCase().replace(/\s+/g, " ").trim();
 }

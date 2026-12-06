@@ -1,8 +1,13 @@
-import { MarketingAgentId } from "@payroll/contract";
+import {
+  MarketingAgentId,
+  MarketingHash,
+  Timestamp,
+} from "@payroll/contract";
 import { z } from "zod";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 import { marketingCompareTranscript } from "./arabic-compare";
+import type { MarketingArabicDifference } from "./arabic-compare";
 import {
   marketingCarriesArabic,
   marketingNameKey,
@@ -14,6 +19,8 @@ export type MarketingArabicReadyCode =
   (typeof MARKETING_ARABIC_READY_CODES)[number];
 type Refused = MarketingRefusal<MarketingArabicReadyCode>;
 
+// contract: missing (nothing names the Arabic reviewer; this is its id)
+const ARABIC_EDITOR = "arabic-editor";
 const Who = ["arabic-editor", "maker", "client", "operator"] as const;
 const Text = z.string().max(200_000);
 const unit = z.number().min(0).max(1);
@@ -34,12 +41,15 @@ const Viewer = z.discriminatedUnion("result", [
 const Compare = z.strictObject({
   transcriptThresholds: z.strictObject({ pass: z.number(),
     fail: z.number() }),
-  maxDiffer: z.number(),
-  protectedTerms: z.array(z.string().max(300)).max(500),
+  maxDiffer: z.number().optional(),
+  protectedTerms: z.array(z.string().max(300)).min(1).max(500),
   neverDiffer: z.array(z.string().max(100)).max(2000).optional() });
 const Speech = z.strictObject({
   transcript: Text.optional(), compare: Compare,
-  minViewerConfidence: unit, viewer: Viewer.optional() });
+  minViewerConfidence: unit, viewer: Viewer.optional(),
+  fileHash: MarketingHash,
+  clientConfirmed: z.strictObject({ fileHash: MarketingHash,
+    at: Timestamp }).optional() });
 const ReadyInput = z.strictObject({
   carriesArabic: z.boolean().optional(),
   texts: z.strictObject({ caption: Text.optional(),
@@ -56,9 +66,10 @@ type Input = z.infer<typeof ReadyInput>;
 
 /** One thing missing or failed, and who must act. */
 export type MarketingArabicProblem = {
-  what: string; who: (typeof Who)[number]; message: string };
-type Add = (what: string, who: MarketingArabicProblem["who"], m: string)
-  => void;
+  what: string; who: (typeof Who)[number]; message: string;
+  differences?: MarketingArabicDifference[] };
+type Add = (what: string, who: MarketingArabicProblem["who"], m: string,
+  differences?: MarketingArabicDifference[]) => void;
 
 /** An agent id as the contract gives it, after trim, Unicode
  * compatibility form, lower case and removal of Arabic marks. */
@@ -84,6 +95,9 @@ function checkWords(i: Input, add: Add): boolean {
   if (author === reviewer) {
     add("review-by-author", "arabic-editor",
       "The words were reviewed by their own author.");
+  } else if (reviewer !== ARABIC_EDITOR) {
+    add("review-not-by-arabic-editor", "arabic-editor",
+      "The review was not made by the Arabic language editor.");
   } else if (r.verdict === "unsure") {
     add("review-unsure", "client", "The Arabic editor is unsure of the words.");
   } else if (r.verdict === "failed") {
@@ -106,10 +120,14 @@ function checkTranscript(script: string, s: NonNullable<Input["speech"]>,
     add(none ? "transcript-missing" : "transcript-not-compared", "operator",
       none ? "The transcript has no words." : r.message);
   } else if (r.result === "unsure") {
-    add("transcript-unsure", "client", "The transcript comparison is unsure.");
+    const c = s.clientConfirmed;
+    if (c && c.fileHash === s.fileHash) return;
+    add("transcript-unsure", "client",
+      "The transcript differs from the script; the client must confirm " +
+      "this file.", r.differences);
   } else if (r.result === "failed") {
     add("transcript-failed", "maker",
-      "The transcript differs from the script.");
+      "The transcript differs from the script.", r.differences);
   }
 }
 
@@ -166,8 +184,9 @@ function ready(input: unknown) {
       says: "The piece carries no Arabic, so this rule does not hold it." };
   }
   const problems: MarketingArabicProblem[] = [];
-  const add: Add = (what, who, message) =>
-    problems.push({ what, who, message });
+  const add: Add = (what, who, message, differences) =>
+    problems.push({ what, who, message,
+      ...(differences ? { differences } : {}) });
   if (!checkWords(i, add)) return bad("The review is not valid.");
   if (speech) {
     if (i.speech) {
@@ -197,10 +216,14 @@ function ready(input: unknown) {
  * brand sheet confirmed and the Arabic editor's review (the contract's
  * MarketingArabicReview: author and reviewer are agent ids, compared
  * after trim, Unicode compatibility form, lower case and removal of
- * Arabic marks, and must differ) passed. Arabic in the
+ * Arabic marks, and must differ; the reviewer must be the Arabic
+ * language editor) passed. Arabic in the
  * speech script makes the speech check required: it runs the transcript
- * comparison itself, with the operator's `transcriptThresholds` and
- * `minViewerConfidence` passed in, and needs the viewer's answer on
+ * comparison itself (`failed` is never ready; `unsure` is ready only
+ * with `clientConfirmed: {fileHash, at}` whose hash equals the `fileHash`
+ * of the file; `transcriptThresholds.pass` and `maxDiffer` are not read),
+ * with the operator's `transcriptThresholds` and `minViewerConfidence`
+ * passed in, protected terms required, and needs the viewer's answer on
  * names-and-prices-said, enough confidence and no `problemFound`.
  * Arabic on screen makes the lettering check required:
  * lettering set by the renderer and confirmed by a person on the frames.

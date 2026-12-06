@@ -32,29 +32,24 @@ describe("marketingCompareTranscript", () => {
     "indigo juliet";
   const typo = (n: number) => TEN.split(" ").map((w, i) => (i < n ? w + "s"
     : w)).join(" ");
-  it("gives the share of words that differ by a letter", () => {
+  it("gives the share of words that differ", () => {
     const r = cmp(TEN, typo(1), { passAt: 0.2, failAt: 0.5 });
-    expect(r).toMatchObject({ ok: true, share: 0.1, harmless: 1,
-      result: "passed" });
+    expect(r).toMatchObject({ ok: true, share: 0.1, result: "unsure" });
   });
-  it("passes at passAt, fails at failAt, is unsure between", () => {
-    const o = { passAt: 0.2, failAt: 0.5, maxDiffer: 9 };
-    expect(result(cmp(TEN, typo(2), o))).toBe("passed");
-    expect(result(cmp(TEN, typo(3), o))).toBe("unsure");
-    expect(result(cmp(TEN, typo(5), o))).toBe("failed");
-    expect(result(cmp(TEN, typo(6), o))).toBe("failed");
-  });
-  it("needs both the share and the cap to pass", () => {
-    const o = { passAt: 0.9, failAt: 0.95 };
-    expect(result(cmp(TEN, typo(3), { ...o, maxDiffer: 3 }))).toBe("passed");
-    expect(result(cmp(TEN, typo(3), { ...o, maxDiffer: 2 }))).toBe("unsure");
-    expect(result(cmp(TEN, typo(1), { ...o, maxDiffer: 0 }))).toBe("unsure");
-  });
-  it("takes the thresholds from its arguments", () => {
+  it("fails at failAt and is unsure below it, never passes a difference",
+    () => {
+      const o = { passAt: 0.2, failAt: 0.5 };
+      expect(result(cmp(TEN, typo(0), o))).toBe("passed");
+      expect(result(cmp(TEN, typo(2), o))).toBe("unsure");
+      expect(result(cmp(TEN, typo(4), o))).toBe("unsure");
+      expect(result(cmp(TEN, typo(5), o))).toBe("failed");
+      expect(result(cmp(TEN, typo(6), o))).toBe("failed");
+    });
+  it("takes failAt from its arguments", () => {
     expect(result(cmp(TEN, typo(1), { passAt: 0.05, failAt: 0.09 })))
       .toBe("failed");
     expect(result(cmp(TEN, typo(1), { passAt: 0.1, failAt: 0.9 })))
-      .toBe("passed");
+      .toBe("unsure");
   });
   it("fails any change to a protected term", () => {
     const terms = ["نور"];

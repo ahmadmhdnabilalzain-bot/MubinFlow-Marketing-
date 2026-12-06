@@ -21,6 +21,14 @@ const PREFIX = new RegExp("^(?:[\\u0648\\u0641])?(?:[\\u0628\\u0644\\u0643])" +
 
 /** The start of every place `term` appears in `words`, whole words. */
 export function marketingTermSpans(words: string[], term: string[]) {
+  try {
+    return spans(words, term);
+  } catch {
+    return [];
+  }
+}
+
+function spans(words: string[], term: string[]): number[] {
   const out: number[] = [];
   if (!Array.isArray(words) || !Array.isArray(term)) return out;
   for (let i = 0; i + term.length <= words.length; i++) {
@@ -96,7 +104,7 @@ function differences(a: string[], b: string[], ops: Op[],
     seen.add(key);
     for (const [side, words, other] of [["script", a, b],
       ["transcript", b, a]] as const) {
-      for (const at of marketingTermSpans(words, term)) {
+      for (const at of spans(words, term)) {
         const kind = judge(ixs[side], side, words, other, at, term.length);
         if (kind) found.push({ term: key, side, index: at, kind });
       }

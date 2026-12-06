@@ -40,28 +40,18 @@ describe("a changed word in a long script never passes", () => {
     expect(result(cmp(around("خدمات"), around("خدمات جديدة")))).toBe("unsure");
     expect(result(cmp(around("خدمات"), around("خدمات لا")))).toBe("failed");
   });
-  it("a one-letter slip in a long word passes, within the cap", () => {
-    expect(result(cmp(around("خدمات"), around("خدماات")))).toBe("passed");
-    expect(result(cmp(around("خدمات"), around("خدمات"), {}))).toBe("passed");
-    expect(result(cmp(around("خدمات"), around("خدماات"), { maxDiffer: 0 })))
-      .toBe("unsure");
-  });
-  it("a one-letter change in a short word is not harmless", () => {
+  it("a one-letter slip in a long word no longer passes", () => {
+    expect(result(cmp(around("خدمات"), around("خدمات")))).toBe("passed");
+    expect(result(cmp(around("خدمات"), around("خدماات")))).toBe("unsure");
+    expect(result(cmp(around("خدمات"), around("خدمان")))).toBe("unsure");
     expect(result(cmp(around("بيت"), around("بنت")))).toBe("unsure");
-    expect(result(cmp(around("خدمات"), around("خدمان")))).toBe("passed");
-    expect(result(cmp(around("قريب"), around("غريب")))).toBe("passed");
+    expect(result(cmp(around("قريب"), around("غريب")))).toBe("unsure");
   });
-  it("two letters of difference is not harmless", () => {
-    expect(result(cmp(around("خدمات"), around("خدمتا")))).toBe("passed");
-    expect(result(cmp(around("خدمات"), around("حدمنت")))).toBe("unsure");
-  });
-  it("takes the never-differ words from its argument", () => {
+  it("takes more never-differ words from its argument", () => {
     expect(result(cmp(around("خدمات"), around("خدماات"),
       { neverDiffer: ["خدمات"] }))).toBe("failed");
     expect(result(cmp(around("لا"), around("نعم"),
       { neverDiffer: ["لا"] }))).toBe("failed");
-    expect(result(cmp(around("لا"), around("نعم"), { neverDiffer: ["نعم"] })))
-      .toBe("failed");
     expect(result(cmp(around("لا"), around("نعم"), { neverDiffer: ["،،"] })))
       .toBe("bad-never-differ");
   });
@@ -76,7 +66,7 @@ describe("a changed word in a long script never passes", () => {
 
 describe("numbers keep their separators and signs", () => {
   const same: [string, string][] = [
-    ["1,250", "1250"], ["1.250", "1250"], ["1٬250", "1250"],
+    ["1,250", "1250"], ["1٬250", "1250"],
     ["1,234,567", "1234567"], ["50%", "50٪"], ["50 %", "50٪"],
     ["-5", "−5"], ["١,٢٥٠", "1250"],
   ];

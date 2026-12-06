@@ -12,10 +12,15 @@ describe("marketingCarriesArabic", () => {
       expect(marketingCarriesArabic(t)).toBe(true);
     }
   });
-  it("is false for digits, punctuation and spaces alone", () => {
-    for (const t of ["", "  ", "123", "١٢٣", "۱۲۳", "،؛؟ !?.", "«»",
-      "ـ", "ًّ", "Hello world", "‏"]) {
+  it("is false for Latin digits, punctuation and spaces alone", () => {
+    for (const t of ["", "  ", "123", "!?.", "«»", "Hello world",
+      "\u200F", "-+%"]) {
       expect(marketingCarriesArabic(t)).toBe(false);
+    }
+  });
+  it("is true for Arabic digits, punctuation, marks and tatweel alone", () => {
+    for (const t of ["١٢٣", "۱۲۳", "،؛؟", "ـ", "\u064B\u0651"]) {
+      expect(marketingCarriesArabic(t)).toBe(true);
     }
   });
   it("is false for what is not text, and never throws", () => {

@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import { marketingArabicReady } from "../../src/marketing/arabic";
 
+const HASH = "a".repeat(64);
+const OTHER = "b".repeat(64);
+const AT = "2026-12-06T10:00:00Z";
 const SCRIPT = "اشتر الان من متجر نور واحصل على خصم خاص";
 const GOOD = {
   texts: { caption: "عرض خاص هذا الاسبوع", speechScript: SCRIPT,
@@ -11,8 +14,8 @@ const GOOD = {
     verdict: "passed", findings: [] },
   speech: { transcript: SCRIPT,
     compare: { transcriptThresholds: { pass: 0.1, fail: 0.4 },
-      maxDiffer: 3, protectedTerms: ["نور"] },
-    minViewerConfidence: 0.8,
+      protectedTerms: ["نور"] },
+    minViewerConfidence: 0.8, fileHash: HASH,
     viewer: { question: "names-and-prices-said", result: "answered",
       confidence: 0.9, problemFound: false } },
   lettering: { setByRenderer: true, confirmedOnFrames: true },
@@ -82,6 +85,43 @@ describe("marketingArabicReady", () => {
     expect(p(SCRIPT.replace("خاص", "جديد"))).toEqual(
       ["transcript-unsure:client"]);
   });
+  it("lists the differences when the transcript is unsure", () => {
+    const r = ready({ speech: speech({ transcript: SCRIPT + " شكرا" }) });
+    const d = r.ok && !r.ready ? r.problems[0]!.differences : [];
+    expect(d).toMatchObject([{ kind: "added", transcriptWord: "شكرا" }]);
+  });
+  it("accepts an unsure transcript only with the client's confirmation of " +
+    "this file", () => {
+    const base = { transcript: SCRIPT + " شكرا لكم" };
+    const run = (over: object) => ready({ speech: speech({ ...base,
+      ...over }) });
+    expect(run({ clientConfirmed: { fileHash: HASH, at: AT } }))
+      .toMatchObject({ ok: true, ready: true });
+    expect(problems(run({ clientConfirmed: { fileHash: OTHER, at: AT } })))
+      .toEqual(["transcript-unsure:client"]);
+    expect(problems(run({ fileHash: OTHER,
+      clientConfirmed: { fileHash: HASH, at: AT } })))
+      .toEqual(["transcript-unsure:client"]);
+    expect(run({ clientConfirmed: { fileHash: "xyz", at: AT } }))
+      .toMatchObject({ ok: false, code: "invalid-input" });
+    expect(run({ clientConfirmed: { fileHash: HASH } }))
+      .toMatchObject({ ok: false });
+  });
+  it("never accepts a failed transcript, whatever is confirmed", () => {
+    const r = ready({ speech: speech({
+      transcript: SCRIPT.replace("نور", "نار"),
+      clientConfirmed: { fileHash: HASH, at: AT } }) });
+    expect(problems(r)).toEqual(["transcript-failed:maker"]);
+  });
+  it("needs protected terms and the Arabic editor as reviewer", () => {
+    const noTerms = speech({ compare: { ...GOOD.speech.compare,
+      protectedTerms: [] } });
+    expect(ready({ speech: noTerms })).toMatchObject(
+      { ok: false, code: "invalid-input" });
+    expect(problems(ready({ review: { author: "copywriter",
+      reviewer: "social-media-manager", verdict: "passed", findings: [] } })))
+      .toEqual(["review-not-by-arabic-editor:arabic-editor"]);
+  });
   it("does not accept a verdict string for the comparison", () => {
     expect(ready({ speech: speech({ comparison: "passed" }) }))
       .toMatchObject({ ok: false, code: "invalid-input" });
@@ -111,6 +151,11 @@ describe("marketingArabicReady", () => {
     transcript: SCRIPT.replace("الان", "الانا") });
     expect(problems(ready({ speech: strict }))).toEqual(
       ["transcript-failed:maker"]);
+    const loose = speech({ compare: { ...GOOD.speech.compare,
+      transcriptThresholds: { pass: 0.98, fail: 0.99 } },
+    transcript: SCRIPT.replace("الان", "الانا") });
+    expect(problems(ready({ speech: loose }))).toEqual(
+      ["transcript-unsure:client"]);
   });
   it("needs the speech check when the script has Arabic", () => {
     const r = ready({ speech: undefined });
@@ -177,7 +222,7 @@ describe("marketingArabicReady", () => {
           review: present ? { author: "copywriter", reviewer: by,
             verdict: rv, findings: ["p#1"] } : undefined,
           speech: { transcript, compare: GOOD.speech.compare,
-            minViewerConfidence: 0.8,
+            minViewerConfidence: 0.8, fileHash: HASH,
             viewer: res === "answered" ? { question: "names-and-prices-said",
               result: res, confidence: conf, problemFound: prob }
               : { question: "names-and-prices-said", result: res } },
