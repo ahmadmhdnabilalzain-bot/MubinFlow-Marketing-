@@ -59,8 +59,9 @@ the sizes and windows below were read today.
 
 ## Worked mini-example: Rimal Roastery
 
-Prospecting ad set: Advantage+ audience, customer list of 9,400 as a
-signal. Retargeting: product viewers 14 days, cart abandoners 7 days.
+Prospecting ad set: Advantage+ audience, customer list as a signal
+(only the 6,100 addresses with consent on record, not all 9,400).
+Retargeting: product viewers 14 days, cart abandoners 7 days.
 Exclusions: purchasers 30 days, subscribers (separate upsell set).
 Reason: 28% cash on delivery means many buyers are less loyal; the
 exclusion stops paying twice for the same person.

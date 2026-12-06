@@ -1,78 +1,86 @@
+# Template: paid-media-plan
+
+Use with the [plan playbook](../playbooks/paid-media-plan.md). The plan
+stays inside the agency; the performance lead signs it off. Fill every
+field: a value, or "Not known:" and how it will be found, or "Not
+applicable:" and why. The structure is the fenced block.
+
+```
 # Paid media plan (`paid-media-plan`)
 
-- Client: <client>
-- Version: v<n>, <YYYY-MM-DD>
+- Client: client name
+- Version: v<n>, YYYY-MM-DD
 - Author: `ppc-specialist`
-- Status: draft | in review | changes requested | signed off | released
+- Status: draft | in review | changes requested | signed off
 - Built from: `budget-allocation` v<n>, `marketing-strategy` v<n>,
-  `measurement-plan` v<n>, `keyword-map` v<n>, `research-dossier` v<n>
-- Sign-off: `performance-lead`, <date>
+  `measurement-plan` v<n>, `keyword-map` v<n>, `research-dossier` v<n>,
+  `access-checklist` v<n>
+- Sign-off: `performance-lead`, YYYY-MM-DD
 
-Steps are in the [plan playbook](../playbooks/paid-media-plan.md).
+## Objective and break-even
+- Goal: the number, the date and the stage the client pays for.
+- Contribution: AED per order or per lead, and the source of the costs.
+- Break-even: cost (AED) and return, on contribution (measurement pack).
+- Targets: cost (AED) per stage and target return, above break-even.
+- Goal against budget: results needed, spend needed (AED), verdict.
 
-## 1. Objective and break-even
+## Platform choice
+- One line per platform: role, share of budget (%), reason.
+- Platforms left out: one line each with the reason.
 
-- Business goal in the client's words, with the number and date.
-- Break-even cost and return, on contribution, with the arithmetic
-  ([break-even](../frameworks/break-even.md)); the basis chosen and why.
-- Target CPA per stage (lead, booked, attended or purchase).
+## Structure
+- One line per campaign: name, objective, bid strategy, language,
+  location, daily budget (AED), expected conversions a month against
+  the learning volume in the bidding framework.
 
-## 2. Platform choice
+## Audiences
+- Prospecting audiences per platform, with size where the platform says.
+- Retargeting windows in days; exclusions.
+- Customer lists: count with consent on record, and the consent basis.
 
-- One row per platform: role in the funnel, why, why not others.
-  A senior fills in the reason a platform was left out as well.
+## Creative and offer
+- Offer and call to action per campaign; language of each ad.
+- Sizes: formats and sizes needed per platform (platform-specs pack).
+- Placements: automatic, or the list, per campaign.
+- Claims that need the client's approval, and who gives it.
 
-## 3. Structure
+## Budget and pacing
+- Monthly, weekly and daily budget (AED) by platform and funnel stage.
+- Seasonal shape: Ramadan, summer, sales events, with dates.
+- Test reserve: % and AED.
 
-- Campaign list with objective, bid strategy, language, location,
-  daily budget and the data volume expected against the minimum the
-  strategy needs.
-- Naming convention applied (from the measurement pack).
+## Forecast
+- Low, base and high: spend, clicks, leads or orders, cost, return.
+- Assumptions and the basis of each.
 
-## 4. Audiences
+## Tracking and attribution
+- Events counted, primary actions, windows, offline import, server-side.
+- Owner and test date (YYYY-MM-DD) for each tracking item.
 
-- Per platform: prospecting, retargeting with windows, exclusions,
-  customer lists and the consent basis for each.
+## Policy and approvals
+- Sector rules that apply, permits or licence numbers needed, who holds
+  them, and what stops launch.
 
-## 5. Budget and pacing
+## Guardrails
+- Monthly cap, daily cap and per-campaign caps (AED).
+- Largest single change for budget and bid (%), and whose release is
+  needed above them.
 
-- Monthly, weekly and daily budgets; split by platform and funnel;
-  seasonal shape (Ramadan, summer, sales events); reserve for tests
-  (10 to 15% [judgment]).
+## Test plan
+- Hypotheses in priority order, each with its `experiment-plan` id.
 
-## 6. Forecast
-
-- Low, base, high: impressions, clicks, leads, bookings, cost, return.
-  State the assumptions and their sources. A single number fails.
-
-## 7. Tracking and attribution
-
-- Events, conversion actions marked primary, windows, offline import,
-  server-side set-up, owner and test date.
-
-## 8. Guardrails
-
-- Spend caps and change steps from [guardrails](../frameworks/guardrails.md).
-
-## 9. Test plan
-
-- Hypotheses in priority order, each linked to an `experiment-plan`.
-
-## 10. Reporting rhythm
-
-- What goes to the client when; the report template.
+## Reporting rhythm
+- What goes to whom, and when; the report template used.
 
 ## Open items
-
 | Item | Owner | Due |
 | --- | --- | --- |
-| Risks, sector rules, approvals, dependencies, launch blockers | | |
+| risk, decision or dependency | agent id or role | YYYY-MM-DD |
 
 ## Hand-off
-
 | To | What they do next | By |
 | --- | --- | --- |
-| `performance-lead` | Sign off the plan; prepare it for release | <date> |
-| `graphic-designer` | Brief from the audiences and tests | <date> |
-| `copywriter` | Brief from the audiences and tests | <date> |
-| `marketing-analyst` | Build tracking named in section 7 | <date> |
+| `graphic-designer` | read Sizes, Placements and Offer | YYYY-MM-DD |
+| `copywriter` | read Offer and languages | YYYY-MM-DD |
+| `marketing-analyst` | build the tracking items | YYYY-MM-DD |
+```

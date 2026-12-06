@@ -58,7 +58,8 @@ agent never asks for a login ([guardrails](guardrails.md)).
 2. Every write is logged with date, object, old value, new value and
    reason, in a change log kept with the build sheet.
 3. Dry run first: produce the list of intended changes and have the
-   performance lead approve in bulk before the first live run.
+   performance lead sign off the list in bulk before a person releases
+   the first live run.
 4. Budget and bid writes need a ceiling in code: never above the
    cap; never more than the step in the guardrails.
 5. Use pause as the safe default on error: stop and report.
