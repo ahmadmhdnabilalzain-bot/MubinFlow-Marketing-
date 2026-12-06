@@ -7,8 +7,9 @@ decision. Fail any item and the result is not accepted.
 
 - [ ] The plan was written before launch and the test followed it:
       same metric, split, end rule.
-- [ ] Sample-ratio check done with a chi-square test and the
-      threshold from the plan; passed.
+- [ ] Sample-ratio check done with a chi-square test; p is 0.01 or
+      above, or flagged and rechecked (0.001 to 0.01, provisional);
+      never read below 0.001.
 - [ ] No peeking-driven stop: the end date or sample was reached, or
       the stop was for guardrail harm and is logged.
 - [ ] Ran at least two full weekly cycles.

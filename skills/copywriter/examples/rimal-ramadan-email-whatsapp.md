@@ -10,9 +10,9 @@ Example: Ramadan email and WhatsApp, Rimal Roastery (fictional)
   `creative-brief` v1,
   `creative-direction` v1
 - Reviews: `crm-email-specialist`: agree, 2026-12-06
-- Asset ids: `rim_flow_ramadan-e1_en`, `rim_flow_ramadan-e2_en`,
-  `rim_camp_eid-gift_en` (each with an `_ar` twin); WhatsApp
-  `rim_flow_ramadan-wa1_en` and `rim_camp_eid-gift-wa_en`
+- Asset ids: `rim_flow_ramadan_e1_en`, `rim_flow_ramadan_e2_en`,
+  `rim_flow_ramadan_e3_en` (each with an `_ar` twin); WhatsApp
+  `rim_flow_ramadan_wa1_en` and `rim_flow_ramadan_wa2_en`
 - Sign-off: `creative-director`, pending
 - Client approval: pending, from the client's named approver
 
@@ -40,9 +40,9 @@ are set after the announcement [S75].
   WhatsApp goes to customers who gave their number and agreed to
   messages [S15]. Layla confirms the records before any send.
 - **Tracking**: links carry `utm_source=klaviyo`, `utm_medium=email`,
-  `utm_campaign=rim_flow_ramadan` (flow) or `rim_camp_eid-gift`
-  (campaign) and `utm_content` with the position (`hero`, `e2-cta`),
-  per the measurement pack's UTM convention; WhatsApp links use
+  `utm_campaign=rim_flow_ramadan` (the first three fields of the
+  email name) and `utm_content` as position, hyphen, link (`e1-hero`,
+  `e2-cta`), per the measurement pack's UTM convention; WhatsApp links use
   `utm_source=whatsapp`, `utm_medium=whatsapp`.
 
 ## Voice-of-customer evidence

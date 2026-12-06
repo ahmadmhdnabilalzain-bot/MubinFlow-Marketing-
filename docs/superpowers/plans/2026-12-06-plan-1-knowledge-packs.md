@@ -70,12 +70,12 @@ Role packs:
 - `project-manager`: merged (reviewed at 432dcad, aligned at 97d8dbc)
 - `operations-manager`: merged (reviewed at 1e0c790, aligned at 79b885d)
 - `creative-director`: merged (reviewed at 6bbb149, aligned at 48fada7)
-- `copywriter`: merged (reviewed at b9306af, aligned at 9eea26b)
+- `copywriter`: merged (reviewed at b9306af, aligned at e51dc88)
 - `graphic-designer`: merged (reviewed at 4142242, aligned at 558dbd4)
-- `social-media-manager`: merged (reviewed at 529f656, aligned at 136577e)
+- `social-media-manager`: merged (reviewed at 529f656, aligned at 1406267)
 - `performance-lead`: merged (reviewed at 35344a1, aligned at d2e4fdd)
 - `ppc-specialist`: merged (reviewed at 8f7c150, aligned at 6d0b695)
-- `cro-specialist`: merged (reviewed at 3a9f1b5, aligned at 12dbca2)
+- `cro-specialist`: merged (reviewed at 3a9f1b5, aligned at 336d1ff)
 - `crm-email-specialist`: merged (reviewed at 17a9718, aligned at 030bba3)
 - `web-developer`: merged (reviewed at c0cd2fc, aligned at 44feda9)
 - `marketing-analyst`: merged (reviewed at 49634cb, aligned at 8a7c6af)
@@ -92,15 +92,16 @@ Shared packs:
   depth standard, reviewed again at d111447, fixed at 48fdd41)
 - `ai-search`: merged (reviewed at 8b484b3, aligned at 575ae18)
 
-Twenty sub-sessions run at once, the owner's limit. Queued units start
-as slots free.
+All 25 packs are merged and aligned to `docs/standards/hand-offs.md`.
+"aligned at" is the commit of the pack's alignment pass.
 
 ## After the packs are merged
 
-- Cross-pack check: every shared-pack link resolves; no KPI, spec or
-  legal statement is restated in a role pack; artifact ids match
-  `org/artifacts.json` everywhere.
-- One commit records the stage in `HANDOVER.md` and `LEDGER.md`.
+- Cross-pack check (done once, re-run on the finished tree): law and
+  permits, numbers and definitions, hand-offs and release rules. Its
+  rulings are in `docs/standards/hand-offs.md` and `LEDGER.md` 3m.
+- The checkers enforce the template frame, the release wording and the
+  catalogue (`tools/validate-pack.mjs`, `tools/check-org.mjs`).
 
 ## The stages that follow (one plan each, written when it starts)
 

@@ -10,6 +10,22 @@
     "validate": "node tools/validate-pack.mjs --all",
     "test": "node --test tools/*.test.mjs",
     "org": "node tools/check-org.mjs",
-    "check": "npm run lines && npm run org && npm test && npm run validate"
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test:ts": "pnpm -r --if-present test",
+    "gen": "node tools/gen-org.mjs",
+    "gen:check": "node tools/gen-org.mjs --check",
+    "check:a": "npm run lines && npm run org",
+    "check:b": "npm test && npm run validate",
+    "check:ts": "npm run gen:check && npm run typecheck && npm run test:ts",
+    "check": "npm run check:a && npm run check:b && npm run check:ts"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "fast-check": "4.11.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
   }
 }

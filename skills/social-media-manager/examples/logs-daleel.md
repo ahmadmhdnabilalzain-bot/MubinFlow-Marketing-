@@ -17,11 +17,13 @@ Entry pub_dal_202704_031
 - Format: reel, 27 seconds, vertical, captions in Arabic and English.
 - Caption: as approved, Arabic first paragraph then English; tags:
   #AbuDhabi #ACcare #daleelhome.
-- Link: `daleelhome.example/ac-drip` with `utm_source=meta`,
-  `utm_medium=organic-social`,
+- Link: `daleelhome.example/ac-drip` with `utm_source=instagram`,
+  `utm_medium=social`,
   `utm_campaign=dal_auh_eng_meta_ac-drip_202704` and
-  `utm_content=reel-ac-drip`; link-in-bio slot 2 uses medium `bio`.
-- Assets: `dal_c0061_vid_9x16_ar_v1.mp4` master; cover frame 2; alt text yes.
+  `utm_content=reel-ac-drip`; link-in-bio slot 2 uses the same source
+  and medium.
+- Assets: `dal_c0061_vid_9x16_ar_v1.mp4` master; cover frame 2; alt
+  text yes.
 - Disclosures: none; no AI content.
 - Sign-off and approval: client approval of the copy by Mariam 12
   April 10:41 (message saved); design signed off by the Creative

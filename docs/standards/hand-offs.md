@@ -1,6 +1,6 @@
 # Standard: hand-offs, sign-off and release
 
-Version 1, 2026-12-06. It adds to `docs/standards/knowledge-pack.md`
+Version 3, 2026-12-06. It adds to `docs/standards/knowledge-pack.md`
 and wins where the two differ. It exists because 25 packs were written
 apart and must now read as one agency. The agent files, the artifact
 schemas and the workflow of stage 2 are built from these rules.
@@ -35,12 +35,15 @@ Two consequences:
   agent signs off; then the work is *prepared for release*. Write "the
   account manager signs it off and prepares it for release", never "the
   account manager releases it".
-- **Safe stop**: the agent that owns a live channel may pause its own
-  live activity at any level when a stop rule in its pack trips (a
-  spend limit passed, a broken page, a failing automation, a policy
-  problem). It logs the stop and tells its manager and the account
-  manager at once. Starting again is a release. An agent never pauses
-  another role's channel: it asks the owner of that channel.
+- **Protective action**: an action that only reduces what goes out.
+  It needs no release at any level and is never delayed: honouring an
+  unsubscribe or a do-not-contact request at once; taking down a
+  broken page or form; a **safe stop**, where the agent that owns a
+  live channel pauses its own live activity because a stop rule in
+  its pack tripped (a spend limit passed, a failing automation, a
+  policy problem). The agent logs it and tells its manager and the
+  account manager at once. Starting again is a release. An agent never
+  pauses another role's channel: it asks the owner of that channel.
 
 ## 2. Release levels
 
@@ -56,8 +59,23 @@ Set per client by a person; the default is level 1.
 
 Never automatic at any level: spend above a limit; a reply to a
 complaint, or to a medical, legal or financial question; an advert in a
-regulated sector without the client's approval on record; a change to
-consent records; a contract term or a price.
+regulated sector without the client's approval on record; adding or
+restoring a person's consent; a contract term or a price; a change of
+an internal procedure that widens a release level, a limit or a
+standing release.
+
+Three rulings where packs differed:
+
+- The client hears from the agency through the account manager only.
+  A routine status update or report goes out under a standing release
+  the account manager holds (level 2), or by a person's release.
+- A released content calendar covers the posts whose final content
+  the person saw when releasing it (level 1 and up). Posts whose
+  content is made afterwards and signed off inside the agency are
+  covered only at level 2.
+- Moving work to a freelancer spends money: it is covered at level 2
+  by a standing release that names the freelancers, the rate, the
+  monthly hour limit and the end date; otherwise a person releases it.
 
 A pack's `## Acting alone` section places every action in one of four
 columns: alone; inside a standing release; prepared for a person's
@@ -100,6 +118,27 @@ It ends with these two sections, with exactly these names:
 Risks, decisions still open and dependencies are rows of Open items.
 Notes for the next role are rows of Hand-off. A template keeps no
 other section for either.
+
+A template and its examples are one contract:
+
+- The template's whole structure (header, its own sections, the two
+  closing sections) sits in one fenced block. Each section is a `## `
+  heading followed by what a senior fills in.
+- An example that is a finished artifact starts with the same title
+  line, carries the template's `## ` headings with the same names in
+  the same order, adds none and omits none. A section that does not
+  apply to the client says "Not applicable:" and why.
+- Every field the template names is filled in the example, with a
+  value, or with "Not known:" and how it will be found. A date is a
+  date, an amount is an amount with its currency, a named owner is an
+  agent id or a named person's role.
+- The body's sections hold the artifact's content only. The frame's
+  lines (status, reviews, sign-off, client approval, release) are in
+  the header and nowhere else.
+
+The schemas of stage 2 are written from the templates and tested
+against the examples, so an example that departs from its template
+fails a test.
 
 A decision by a signer is the `Sign-off` line plus a note in Open
 items when work is returned. Only the creative director's

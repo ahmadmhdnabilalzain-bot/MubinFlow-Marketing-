@@ -6,7 +6,10 @@ import { fileURLToPath } from 'node:url';
 
 export const MAX = 80;
 export const ROOTS = ['skills', 'evals', 'org', 'tools', 'agents',
-  'packages', 'scripts'];
+  'packages', 'scripts', 'docs', 'protocol'];
+// The owner's words are kept verbatim: never reflowed, never checked.
+export const SKIP_PATHS = ['docs/direction'];
+const ROOT_EXTS = new Set(['.md', '.json']);
 const EXTS = new Set(['.ts', '.tsx', '.css', '.html', '.json', '.mjs',
   '.md', '.sql']);
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'test-results',
@@ -19,15 +22,25 @@ export function isChecked(name) {
   return EXTS.has(path.extname(base)) && !SKIP_FILES.has(base);
 }
 
-export function listFiles(dir) {
+export function listFiles(dir, skip = () => false) {
   const out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const abs = path.join(dir, e.name);
     if (e.isDirectory()) {
-      if (!SKIP_DIRS.has(e.name)) out.push(...listFiles(abs));
+      if (!SKIP_DIRS.has(e.name) && !skip(abs)) {
+        out.push(...listFiles(abs, skip));
+      }
     } else if (isChecked(e.name)) out.push(abs);
   }
   return out.sort();
+}
+
+// The Markdown and JSON files that sit directly in the repository root.
+export function rootFiles(root) {
+  return fs.readdirSync(root, { withFileTypes: true })
+    .filter((e) => e.isFile() && isChecked(e.name)
+      && ROOT_EXTS.has(path.extname(e.name)))
+    .map((e) => path.join(root, e.name)).sort();
 }
 
 // Returns [{ line, length }] for every line over max.
@@ -54,16 +67,20 @@ function parseRoot(argv) {
 export function main(argv) {
   const root = parseRoot(argv);
   let bad = 0;
+  const skipped = new Set(SKIP_PATHS.map((p) => path.join(root, p)));
+  const files = [...rootFiles(root)];
   for (const dir of ROOTS) {
     const abs = path.join(root, dir);
-    if (!fs.existsSync(abs)) continue;
-    for (const file of listFiles(abs)) {
-      const text = fs.readFileSync(file, 'utf8');
-      for (const h of findLongLines(text, MAX, file)) {
-        const rel = path.relative(root, file).split(path.sep).join('/');
-        console.error(`${rel}:${h.line} exceeds ${MAX} characters`);
-        bad += 1;
-      }
+    if (fs.existsSync(abs)) {
+      files.push(...listFiles(abs, (d) => skipped.has(d)));
+    }
+  }
+  for (const file of files) {
+    const text = fs.readFileSync(file, 'utf8');
+    for (const h of findLongLines(text, MAX, file)) {
+      const rel = path.relative(root, file).split(path.sep).join('/');
+      console.error(`${rel}:${h.line} exceeds ${MAX} characters`);
+      bad += 1;
     }
   }
   if (bad === 0) console.log(`line length ok (max ${MAX})`);

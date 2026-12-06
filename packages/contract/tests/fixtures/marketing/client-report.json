@@ -1,0 +1,287 @@
+{
+  "_from": "skills/marketing-analyst/examples/client-report-daleel.md",
+  "envelope": {
+    "artifact": "client-report",
+    "client": "Daleel Home Care",
+    "version": 1,
+    "date": "2026-04-04",
+    "author": "marketing-analyst",
+    "status": "in-review",
+    "builtFrom": [
+      {
+        "artifact": "performance-report",
+        "version": 1
+      },
+      {
+        "artifact": "performance-report",
+        "version": 2
+      },
+      {
+        "artifact": "performance-report",
+        "version": 3
+      },
+      {
+        "artifact": "performance-report",
+        "version": 4
+      },
+      {
+        "artifact": "paid-report",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Client decision: AED 1,500 a month to Al Ain reviews",
+        "owner": "Khalid",
+        "due": "2026-04-14"
+      },
+      {
+        "item": "Answer likely question: why paid CPA is AED 82.2",
+        "owner": "Analyst",
+        "due": "2026-04-06"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "managing-director",
+        "next": "Review before release",
+        "by": "2026-04-06"
+      },
+      {
+        "to": "account-manager",
+        "next": "Sign off and prepare for release",
+        "by": "2026-04-07"
+      }
+    ]
+  },
+  "body": {
+    "period": "2026-03",
+    "executiveSummary": [
+      {
+        "$join": [
+          "March delivered 452 booked jobs against the goal of 600 by the end ",
+          "of summer: 75% of the way, with six months to go."
+        ]
+      },
+      {
+        "$join": [
+          "Blended cost per booked job was AED 38.9, inside the AED 45 limit; ",
+          "paid-only cost was AED 82.2 because organic Maps and repeat jobs ca",
+          "rry 53% of volume."
+        ]
+      },
+      {
+        "$join": [
+          "Abu Dhabi runs at AED 35.9 per job; Al Ain at AED 58.1 on weaker re",
+          "views. Eid al-Fitr started on 20 March, which shaped the month."
+        ]
+      },
+      {
+        "$join": [
+          "Decision requested: client approval to move AED 1,500 a month from ",
+          "Al Ain ads to a review programme there."
+        ]
+      },
+      "April focus: peak season prep and emergency response times."
+    ],
+    "resultsAgainstGoal": {
+      "measures": [
+        {
+          "name": "Booked jobs",
+          "unit": "count",
+          "actual": 452,
+          "previous": 410,
+          "goal": 600
+        },
+        {
+          "name": "Media spend (AED)",
+          "unit": "aed",
+          "actual": 17600,
+          "previous": 17200,
+          "goal": 18000
+        },
+        {
+          "name": "Blended cost per booked job (AED)",
+          "unit": "aed",
+          "actual": 38.9,
+          "previous": 42.0,
+          "goal": 45
+        }
+      ],
+      "comparisonBasis": {
+        "$join": [
+          "Raw March 2026 against March 2025 shows +16.5% (452 against 388), b",
+          "ut the calendars differ: in 2026 Ramadan covered 1 to 19 March and ",
+          "Eid al-Fitr began on 20 March [S51]; in 2025 Ramadan covered most o",
+          "f the month [unverified]. Dispatcher log by window:\n- 2026: Ramada",
+          "n days 1 to 19 March, 19 days, 280 jobs (14.7 a day); Eid days 20 t",
+          "o 22, 3 days, 36 jobs (12.0 a day); post-Eid days 23 to 31, 9 days,",
+          " 136 jobs (15.1 a day). Sum 280 + 36 + 136 = 452.\n- 2025 (client l",
+          "og): Ramadan days 1 to 29 March, 29 days, 350 jobs (12.1 a day); th",
+          "e last 2 days, 38 jobs. Sum 388.\nRamadan day against Ramadan day: ",
+          "14.7 against 12.1 a day, +22%. The aligned growth is above the raw ",
+          "+16.5%, so the calendar hid some of the improvement."
+        ]
+      },
+      "notes": {
+        "$join": [
+          "Month: March 2026. Not for the client until signed off and prepared",
+          " for release by the Account Manager. Source of truth for outcomes: ",
+          "the dispatcher's job log. Data locked on 4 April 2026. Jobs by sour",
+          "ce: Google Ads 214; Google Maps and profile 128; direct and repeat ",
+          "74; referral 36 (sum 452). Google Ads reports 301 conversions (call",
+          "s and forms) against 214 jobs in the log: ratio 1.41, normal for ca",
+          "lls that do not book."
+        ]
+      }
+    },
+    "story": [
+      {
+        "headline": "Maps and repeat customers carry the month",
+        "detail": {
+          "$join": [
+            "Organic, repeat and referral jobs are 53% of volume; 31% of first",
+            "-time customers book again within twelve months. Paid CPA of AED ",
+            "82.2 is the figure to improve. Now: tighten the keyword list and ",
+            "add negatives (PPC lead, April week 1); expect paid CPA below AED",
+            " 70 [judgment]."
+          ]
+        }
+      },
+      {
+        "headline": "Al Ain underperforms",
+        "detail": {
+          "$join": [
+            "Abu Dhabi: AED 14,000 spend, 390 jobs, AED 35.9 per job. Al Ain: ",
+            "AED 3,600, 62 jobs, AED 58.1. Al Ain's profile shows 4.1 stars fr",
+            "om 73 reviews against 4.6 from 540. Cause: probable (weaker trust",
+            " signals). Now: review programme before more spend; judge by Al A",
+            "in jobs per AED in 8 weeks."
+          ]
+        }
+      },
+      {
+        "headline": "Tracking now sees calls",
+        "detail": {
+          "$join": [
+            "Call tracking went live on 6 March; figures before that date are ",
+            "estimates and excluded from rates."
+          ]
+        }
+      }
+    ],
+    "channelPerformance": [
+      {
+        "channel": "Google Ads",
+        "reportedBy": "log",
+        "spend": 17600,
+        "outcome": 214,
+        "costPerOutcome": 82.2
+      },
+      {
+        "channel": "Google Ads (platform-reported conversions)",
+        "reportedBy": "platform",
+        "spend": 17600,
+        "outcome": 301,
+        "costPerOutcome": null,
+        "note": {
+          "$join": [
+            "Calls and forms; ratio 1.41 to the 214 jobs in the log, normal fo",
+            "r calls that do not book"
+          ]
+        }
+      },
+      {
+        "channel": "Google Maps and profile",
+        "reportedBy": "log",
+        "spend": null,
+        "outcome": 128,
+        "costPerOutcome": null
+      },
+      {
+        "channel": "Direct and repeat",
+        "reportedBy": "log",
+        "spend": null,
+        "outcome": 74,
+        "costPerOutcome": null
+      },
+      {
+        "channel": "Referral",
+        "reportedBy": "log",
+        "spend": null,
+        "outcome": 36,
+        "costPerOutcome": null
+      }
+    ],
+    "recommendations": [
+      {
+        "rank": 1,
+        "action": {
+          "$join": [
+            "Move AED 1,500 a month from Al Ain ads to review requests. The pr",
+            "ogramme must add more than the ad-driven jobs it replaces in Al A",
+            "in jobs to pay back. Judge at 8 weeks."
+          ]
+        },
+        "cost": "About 26 ad-driven jobs a month (1,500 / 58.1)",
+        "needsClientDecision": true
+      },
+      {
+        "rank": 2,
+        "action": {
+          "$join": [
+            "Add a response-time dashboard tile for emergency calls; target an",
+            "swer within minutes."
+          ]
+        },
+        "owner": "Mariam with the Analyst"
+      },
+      {
+        "rank": 3,
+        "action": {
+          "$join": [
+            "Prepare April to September capacity plan with Khalid; marketing m",
+            "ust be able to slow down if technicians are full."
+          ]
+        }
+      }
+    ],
+    "nextMonth": {
+      "$join": [
+        "Peak season starts in April. Watch cost per job week by week; alert i",
+        "f paid CPA exceeds AED 90 two days in a row."
+      ]
+    },
+    "appendix": {
+      "definitions": [
+        {
+          "term": "Booked job",
+          "definition": "Job entered in the dispatcher log with a date"
+        },
+        {
+          "term": "Blended CPA",
+          "definition": "Total media spend over all booked jobs"
+        }
+      ],
+      "gaps": [
+        "Walk-in and referral source is dispatcher-entered"
+      ],
+      "summary": {
+        "lang": "ar",
+        "text": {
+          "$join": [
+            "ملخص تنفيذي: بلغ عدد الأعمال المحجوزة في مارس 452 عملاً من هدف 60",
+            "0، بتكلفة 38.9 درهماً للعمل الواحد."
+          ]
+        },
+        "gloss": {
+          "$join": [
+            "Executive summary: booked jobs in March were 452 of a goal of 600",
+            ", at AED 38.9 a job."
+          ]
+        }
+      }
+    }
+  }
+}

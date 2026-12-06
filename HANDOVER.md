@@ -27,28 +27,34 @@ in `org/org.json` and `org/artifacts.json`.
 
 ## Current state (2026-12-06)
 
-Stage 1 of four: knowledge.
+Stage 1 of four (knowledge) is built and accepted; stage 2 has
+started.
 
-- Done: the pack standard, 25 work briefs, the org model, the hand-off
-  catalogue, four fixture clients, two checkers with 56 tests.
-- Reviewed, fixed and merged (23 of 25): every pack except the two
-  below. Each was examined by an independent reviewer (exam on a fresh
-  agent, sources opened, coverage against the brief); its fixes went
-  back to the session that built it; the lead re-ran the checks, read
-  the fix and merged.
-- `copywriter`: review done, fixes in progress on its branch.
-- `industry-playbooks`: first review asked for more depth; rewritten by
-  four sub-sessions and merged; a second review is running.
-- Cross-pack check done (law, numbers, hand-offs). Its rulings are in
-  `docs/standards/hand-offs.md` and `LEDGER.md` 3m. Each pack is being
-  aligned to them by the session that built it. Until
-  `account-manager` and `operations-manager` add the three new
-  templates, `node tools/validate-pack.mjs --all` fails for those two.
-- Not started: agent definitions and workflow (stage 2), the runtime
-  and its link to MubinFlow (stage 3), evaluation runs and an
-  end-to-end dry run (stage 4).
+- All 25 knowledge packs are merged: 17 role packs and 8 shared packs,
+  about 900 files. Each was examined by an independent reviewer (an
+  exam taken by a fresh agent holding only the pack, a sample of
+  sources opened, coverage against the brief), fixed by the session
+  that built it, re-checked by the lead and merged. One pack
+  (`industry-playbooks`) was rewritten after its first review and
+  reviewed again.
+- The packs were then aligned to `docs/standards/hand-offs.md`: one
+  meaning for sign-off, review, client approval, release and standing
+  release; one header for every hand-off document; one home for each
+  kind of fact; break-even on contribution. Every check passes:
+  `node tools/validate-pack.mjs --all`, `node tools/check-org.mjs`,
+  `node tools/check-lines.mjs`, 101 tool tests.
+- A final cross-pack check of the finished tree is running (three
+  read-only sub-sessions). Anything it finds goes back to the session
+  that built the pack.
+- Stage 2 (agents and workflow) is planned in
+  `docs/superpowers/plans/2026-12-06-plan-2-agents-and-workflow.md`.
+  Unit A (foundation) is being built on `claude/s2-a-foundation` and
+  unit D (order and release data) on `claude/s2-d-order-release`.
+- Not started: the runtime and its link to MubinFlow (stage 3),
+  evaluation runs and an end-to-end dry run (stage 4).
 
-Pack status is tracked in the plan file's unit table.
+Pack status is in the unit list of plan 1; stage 2 units are in
+plan 2.
 
 ## Run it
 
@@ -98,9 +104,9 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
-Close stage 1: merge each pack's alignment to
-`docs/standards/hand-offs.md`, merge the checker branch
-`claude/tools-template-frame`, act on the second review of
-`industry-playbooks`, and get `node tools/validate-pack.mjs --all` to
-pass. Then start stage 2 with unit A of
-`docs/superpowers/plans/2026-12-06-plan-2-agents-and-workflow.md`.
+1. Act on the final cross-pack check, then mark stage 1 closed in plan
+   1 and the ledger.
+2. Stage 2: review and merge unit A, then start units B1 to B7 and C
+   from its pattern; merge unit D after deciding the rows where packs
+   disagree; then units E, F and G. Briefs go in `docs/briefs/` as
+   `s2-<unit>-<name>.md`.

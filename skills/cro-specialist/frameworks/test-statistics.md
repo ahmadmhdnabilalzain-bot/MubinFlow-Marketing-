@@ -78,8 +78,10 @@ such.
 
 Compare the observed split with the planned split using a chi-square
 test, not the eye; an SRM means the readout is invalid [S21]. The
-measurement pack's default is p below 0.0005, and any value below
-0.001 is a hard stop. GrowthBook warns below 0.001 [S22]; Statsig also
+measurement pack's rule: do not read a result when the sample-ratio
+p-value is below 0.001; between 0.001 and 0.01, flag it, find the
+cause and recheck, reading the result only as provisional; at 0.01 or
+above, carry on. GrowthBook warns below 0.001 [S22]; Statsig also
 uses a chi-squared test [S23]. About 6% of Microsoft's tests had an
 SRM [S21], so expect it.
 
@@ -87,10 +89,11 @@ SRM [S21], so expect it.
   redirect that loses some visitors, bots, a variant that crashes on
   some browsers, targeting changed mid-test.
 - Worked case: 50/50 split, 10,000 visitors, observed 5,150 and 4,850.
-  Chi-square = (150^2 / 5,000) x 2 = 9.0, p about 0.003: above the
-  line, so read on but note it; at 20,000 visitors the same 51.5/48.5
-  split gives chi-square 18.0, p about 0.00002: an alarm. Stop and find
-  the cause before reading any result.
+  Chi-square = (150^2 / 5,000) x 2 = 9.0, p about 0.003: between
+  0.001 and 0.01, so flag it, find the cause, recheck and read the
+  result only as provisional; at 20,000 visitors the same 51.5/48.5
+  split gives chi-square 18.0, p about 0.00002: do not read the result
+  until the cause is found.
 
 ## Step 5: reading the result
 
