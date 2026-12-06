@@ -5,9 +5,10 @@ import {
   problem, unfenced, fencedBlocks, headings,
 } from './util.mjs';
 import { loadArtifacts } from './frame.mjs';
+import {
+  STATUS_WORDS, loadCatalogue, reviewsProblems, builtFromProblems,
+} from './frame-lines.mjs';
 
-export const STATUS_WORDS = ['draft', 'in review', 'changes requested',
-  'signed off', 'released', 'superseded'];
 const KEYS = ['Client', 'Version', 'Author', 'Status', 'Sign-off'];
 
 const isExample = (f) => /^examples\/[^/]+\.md$/.test(f.rel);
@@ -96,6 +97,8 @@ function oneExample(ctx, { f, art }) {
     ...headingProblems(block.lines, ex, bad),
     ...headerProblems(block.lines, ex, bad),
     ...valueProblems(ex, bad),
+    ...reviewsProblems(ex, art, bad),
+    ...builtFromProblems(ex, art, loadCatalogue(ctx.root).arts, bad),
   ];
 }
 
