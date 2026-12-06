@@ -168,6 +168,14 @@ export const MARKETING_VIEWER_HOLD = {
   who: "client", designField: ["summary", "limits"],
 } as const;
 
+/** Whether a deliverable's words carry a hold of the viewer: of a
+ * question it did not answer, or one it found a problem in. The one
+ * place that reads both prefixes. */
+export function marketingHoldWords(words: string): boolean {
+  return words.includes(MARKETING_VIEWER_HOLD.itemPrefix)
+    || words.includes(MARKETING_VIEWER_HOLD.foundPrefix);
+}
+
 /** The questions that need sound. For a file that has a sound track
  * they are held unless answered; `not-applicable` is accepted only
  * for a file with no sound. */
