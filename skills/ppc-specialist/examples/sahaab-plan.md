@@ -10,119 +10,147 @@
 - Sign-off: `performance-lead`, 2026-12-08
 
 ## Objective and break-even
-- Goal: from 55 to 95 new-patient consultations a month by 2027-06-30,
-  at no more than AED 260 per booked consultation. Stage paid for: a
-  booked consultation.
+- Goal: 95 new-patient consultations a month; by 2027-06-30; stage:
+  a booked consultation (55 a month today), at no more than AED 260 each.
 - Contribution: Not known: the clinic's cost per treatment; found by
-  asking Faisal. Until then the 60% treatment margin stands in for the
-  contribution margin (assumption from the measurement pack's method).
-- Break-even: 72% of bookings attend and 48% of those buy a treatment,
-  so cost per new patient at the cap is 260 / (0.72 x 0.48) = AED 752,
-  the per-buyer basis used here. Twelve-month contribution per patient
-  is 4,200 x 0.60 = AED 2,520, so AED 752 is 30% of it: the plan pays
-  back over twelve months, not on the AED 650 first visit.
-- Targets: AED 260 per booked consultation; AED 361 per attended
-  visit (260 / 0.72). Target return: Not applicable: bookings, not
-  online sales, are the result.
-- Goal against budget: AED 25,000 at AED 260 buys 96 bookings a month,
-  so the budget only just covers the goal. Verdict: tight; any miss
+  asking Faisal (operations manager). Until then the 60% treatment
+  margin stands in for the contribution margin (assumption from the
+  measurement pack's method).
+- Break-even cost: AED 752 per new patient (a treatment buyer): 72% of
+  bookings attend and 48% of those buy, so 260 / (0.72 x 0.48) = AED
+  752 at the cap. This per-buyer basis is the one used.
+- Break-even return: Not applicable: bookings, not online sales. The
+  twelve-month contribution per patient is 4,200 x 0.60 = AED 2,520, so
+  AED 752 is 30% of it: the plan pays back over twelve months, not on
+  the AED 650 first visit.
+- Target cost: AED 260 per booked consultation; AED 361 per attended
+  visit (260 / 0.72); AED 752 per treatment buyer.
+- Target return: Not applicable: no online sales to measure.
+- Results needed: 95 booked consultations a month.
+- Spend needed: AED 24,700 a month at AED 260 each.
+- Verdict: tight. AED 25,000 buys 96 bookings at the cap; any miss
   against the forecast means the goal and budget disagree: escalate.
 
 ## Platform choice
-- Google Search: demand that exists (laser hair removal, acne,
-  pigmentation); 60% of budget (AED 15,000).
-- Meta, Instagram first: women 24 to 45, Arabic and English, lead and
-  chat campaigns; 35% (AED 8,750).
-- Reserve for tests 5% (AED 1,250) [judgment].
+- Google Search: role search; 60% of budget; AED 15,000 a month; demand
+  that exists (laser hair removal, acne, pigmentation).
+- Meta (Instagram first): role social; 35%; AED 8,750 a month; women
+  24 to 45 in Dubai, Arabic and English, lead and chat campaigns.
 - Left out: TikTok and LinkedIn (no audience fit at this budget);
   Performance Max (no product feed, tracking too thin).
 
 ## Structure
-- `sah_dxb_lgn_goog_brand_always`: exact brand terms; AED 15 a day;
-  Maximise conversions; English and Arabic; Dubai.
-- `sah_dxb_lgn_goog_laser-hair_202701`: Search, separate English and
-  Arabic campaigns; AED 220 a day each; Dubai; about 30 conversions a
-  month each ([bidding](../frameworks/bidding.md)).
-- `sah_dxb_lgn_goog_acne-pigment_202701`: as above; AED 180 a day.
-- Injectables Search: held until the approval covers them.
-- `sah_dxb_lgn_meta_laser-hair_202701`: Meta leads; two ad sets (Arabic,
-  English) and one retargeting set; each sized to reach the learning
-  volume or merged.
+- `sah_dxb_lgn_goog_brand_always`: objective leads; Maximise
+  conversions; English and Arabic; Dubai; AED 15 a day; expected
+  conversions 10 a month.
+- `sah_dxb_lgn_goog_laser-hair_202701`: leads; Maximise conversions;
+  English; Dubai; AED 220 a day; 25 conversions a month.
+- `sah_dxb_lgn_goog_laser-hair-ar_202701`: leads; Maximise
+  conversions; Arabic; Dubai; AED 220 a day; 25 a month.
+- `sah_dxb_lgn_goog_acne-pigment_202701`: leads; Maximise conversions;
+  English and Arabic; Dubai; AED 180 a day; 15 a month.
+- `sah_dxb_lgn_meta_laser-hair_202701`: leads; lowest cost; English and
+  Arabic ad sets; Dubai; AED 185 a day; 20 a month. Below the learning
+  volume, so ad sets are merged until it is met
+  ([bidding](../frameworks/bidding.md)).
+- Held back: injectables Search, until the regulator's approval covers
+  injectables.
 
 ## Audiences
-- Prospecting: Search by keyword; Meta broad, women 24 to 45 in Dubai,
-  with Arabic and English as separate ad sets.
-- Retargeting: site visitors and Instagram engagers, 30 days.
+- Prospecting: Google Search by keyword, no audience size stated by the
+  platform; Meta broad, women 24 to 45 in Dubai, size stated by Meta
+  when the ad sets are built.
+- Retargeting: Meta, site visitors and Instagram engagers, 30 days.
 - Exclusions: booked patients and staff.
-- Customer lists: Not applicable: no consented list exists; no lists or
-  lookalikes for health categories on Google [S58].
+- Customer lists: Not applicable: no list with consent on record
+  (0 addresses); no lists or lookalikes for health categories on Google
+  [S58].
 
 ## Creative and offer
-- Offer: a doctor-led consultation, booked by phone or WhatsApp; no
-  outcome promises and no price claim until Dr Reem signs it.
+- Offer: a doctor-led consultation, no price claim until Dr Reem signs
+  it.
+- Call to action: book by phone or WhatsApp.
+- Ad languages: English and Arabic on Google and Meta.
 - Sizes: per the platform-specs pack for each Meta placement and Search
   asset; the designer takes them from there.
-- Placements: Meta automatic; Search has none to choose.
+- Placements: Meta automatic; Search: Not applicable: none to choose.
 - Claims needing client approval: every medical claim; Dr Reem approves
-  each one in writing. Before-and-after images: none until approved and
+  each in writing. Before-and-after images: none until approved and
   consented, per the [compliance pack](../../compliance/SKILL.md).
 
 ## Budget and pacing
-- AED 25,000 a month; AED 5,770 a week; AED 820 a day.
-- Seasonal shape: Ramadan about 8 February 2027 (estimate): move
-  schedules to the evening and keep the daily cap; Eid about 9 or 10
-  March; summer travel dip from June.
-- Test reserve: 5%, AED 1,250.
+- Monthly AED 25,000; weekly AED 5,770; daily AED 820.
+- Seasonal shape: Ramadan about 2027-02-08 to 2027-03-09 (estimate):
+  move schedules to the evening, keep the daily cap; Eid al-Fitr about
+  2027-03-09 or 2027-03-10: gifting-style offers not used; June summer
+  travel dip: hold the cap, expect fewer bookings.
+- Test reserve: 5%; AED 1,250 a month.
 
 ## Forecast
-- Low: 70 bookings a month at AED 357 each (30% worse conversion).
-- Base: 95 bookings at AED 263. High: 120 bookings at AED 208.
-- Assumes click-to-booking of 8% on Search and 3% on Meta [judgment].
-  Months 1 and 2 are learning: 50 to 60 bookings. Base sits just over
-  the cap, so the plan asks that the cap hold as an average.
+- Low: spend AED 25,000; clicks 2,800; results 70 bookings; AED 357 per
+  booking; return AED 1.31 of first-visit revenue per AED 1 spent (AED
+  4.1 over twelve months). Assumes 30% worse conversion.
+- Base: spend AED 25,000; clicks 3,170; results 95 bookings; AED 263 per
+  booking; return AED 1.78 first-visit (AED 5.5 over twelve months).
+  Assumes the click costs and booking rate below.
+- High: spend AED 25,000; clicks 3,600; results 120 bookings; AED 208
+  per booking; return AED 2.25 first-visit (AED 7.0 over twelve
+  months). Assumes 30% better conversion.
+- Assumptions: average click cost AED 7.90 and a 3% click-to-booking
+  rate [judgment]; months 1 and 2 are the learning period with 50 to 60
+  bookings.
+- Base against the cap: AED 263 is just over AED 260, so the plan asks
+  that the cap hold as an average, with months 1 and 2 above it.
 
 ## Tracking and attribution
-- Today the site counts page views only. Before launch: booking-form
-  event, call and WhatsApp click events, call tracking at 60 seconds,
-  hashed enhanced conversions, Meta server events with shared event
-  IDs, weekly import of booked and attended outcomes from Faisal's
-  sheet. Owner: `marketing-analyst` with `web-developer`; test by
-  2027-01-10.
+- Current state: the site counts page views only.
+- Primary actions: Google and Meta: booked consultation (form, call of
+  60 seconds or more, WhatsApp chat start); attended is imported.
+- Items: booking-form event, `marketing-analyst`, 2027-01-10; call and
+  WhatsApp click events, `web-developer`, 2027-01-10; call tracking at
+  60 seconds, `marketing-analyst`, 2027-01-10; hashed enhanced
+  conversions and Meta server events with shared event IDs,
+  `web-developer`, 2027-01-10; weekly import of booked and attended
+  outcomes from Faisal's sheet, `marketing-analyst`, 2027-01-10.
 - Attribution: Google data-driven, 30-day click; Meta 7-day click and
   1-day view; recorded in the build.
 
 ## Policy and approvals
-- Healthcare advertising needs the regulator's approval before it
-  runs; the brief shows no approval number. Nothing is built for
-  release until Faisal supplies it and Dr Reem signs the claims.
-- Google disallows some healthcare topics in the UAE, such as fertility
-  and birth control [S56]; injectables copy is checked against
-  the sector rules in the compliance pack.
+- Sector rules: healthcare advertising needs the regulator's approval
+  before it runs; Google disallows fertility and birth-control topics in
+  the UAE [S56]; injectables copy is checked against the sector
+  rules in the compliance pack.
+- Permit or approval needed: healthcare advertising approval; number
+  Not known: Faisal supplies it; held by the clinic (Dr Reem).
+- Stops: no approval number, or any claim Dr Reem has not signed.
 
 ## Guardrails
-- Monthly cap AED 25,000; daily cap AED 820; per campaign: no more than
-  AED 250 a day.
-- Largest single change: budget 20%, bid or target 15%, once per
-  learning period; above that, a person's release
-  ([guardrails](../frameworks/guardrails.md)).
+- Monthly cap AED 25,000; daily cap AED 820; per-campaign cap AED 250 a
+  day.
+- Largest single change: budget 20% and bid or target 15%, once per
+  learning period each.
+- Above them the performance lead signs the change off and a person
+  releases it ([guardrails](../frameworks/guardrails.md)).
 
 ## Test plan
-- 1. Arabic against English message on Search (`experiment-plan` to
-  come from `cro-specialist`).
-- 2. Doctor-led video against clinic-room video on Meta.
-- 3. WhatsApp entry against a short form.
+- Arabic against English message on Search; `experiment-plan` Not known:
+  `cro-specialist` writes it by 2027-01-15.
+- Doctor-led video against clinic-room video on Meta; `experiment-plan`
+  Not known: `cro-specialist` writes it by 2027-02-15.
+- WhatsApp entry against a short form; `experiment-plan` Not known:
+  `cro-specialist` writes it by 2027-03-15.
 
 ## Reporting rhythm
-- Weekly note to the account manager; monthly `paid-report` by the
-  fifth working day.
+- Weekly note to `account-manager`, every Monday.
+- Monthly `paid-report` to `account-manager`, by the fifth working day.
 
 ## Open items
 | Item | Owner | Due |
 | --- | --- | --- |
-| Healthcare ad approval number; claims signed | Faisal | 2027-01-05 |
+| Healthcare ad approval number | Faisal, operations manager | 2027-01-05 |
+| Clinic cost per treatment | Faisal, operations manager | 2027-01-05 |
 | Tracking live and tested | `marketing-analyst` | 2027-01-10 |
-| WhatsApp reply under 5 minutes in hours | Faisal | 2027-01-10 |
-| Clinic cost per treatment | Faisal | 2027-01-05 |
+| WhatsApp reply under 5 minutes | Faisal, operations manager | 2027-01-10 |
 
 ## Hand-off
 | To | What they do next | By |

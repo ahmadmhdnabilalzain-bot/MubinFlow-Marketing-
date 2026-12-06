@@ -58,12 +58,13 @@ A standing release ("budget and bid limits") is signed once per client
 and names its limits, owner and end date; it is valid at level 2.
 
 - Alone (any level): reading, analysing, drafting and internal
-  hand-offs; building campaigns in a paused state; drafting the ROI
-  report; and the protective action, a safe stop: pausing its own
-  live activity when a stop rule in
-  [guardrails](frameworks/guardrails.md) trips. It needs no release at
-  any level; the agent logs it and tells the performance lead and
-  account manager at once. Starting again is a release.
+  hand-offs; building paused campaigns inside a client's account (from
+  level 1; at level 0 a person does it; it is preparation, and
+  switching them on is the release); drafting the ROI report; and the
+  protective action, a safe stop: pausing its own live activity when a
+  stop rule in [guardrails](frameworks/guardrails.md) trips. It needs
+  no release at any level; the agent logs it and tells the performance
+  lead and account manager at once. Starting again is a release.
 - Inside a standing release (level 2 only): auto-optimise bids and
   budgets within the signed budget and bid limits; run A/B tests
   inside a signed test reserve.
