@@ -93,7 +93,7 @@ export const MARKETING_COLLECTIONS = {
     [r.platform, r.operation ?? "-", r.contentKind ?? "-",
       r.placement ?? "-"].join("/")),
   "account-state": def(MarketingAccountState, (r) => r.platform),
-  "campaign-spec": def(MarketingCampaignSpec, (r) => r.id),
+  "campaign-spec": def(MarketingCampaignSpec, (r) => r.id, true),
   "platform-campaign": def(MarketingPlatformCampaign, (r) => r.id),
   "audience-spec": def(MarketingAudienceSpec, (r) => r.id),
   "media-job": def(MarketingMediaJob, (r) => r.id),

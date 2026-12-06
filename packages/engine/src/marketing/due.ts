@@ -11,6 +11,7 @@ import {
   Timestamp,
 } from "@payroll/contract";
 import { marketingRefuse } from "./common";
+import { marketingIsReplying } from "./release";
 import type { MarketingRefusal } from "./common";
 import {
   MarketingSpendFactsShape,
@@ -32,6 +33,7 @@ export const MARKETING_HELD_CODES = [
   "no-limit-known",
   "daily-limit",
   "shared-quota",
+  "replies-not-agents",
   "record-limit",
   "usage-wrong-period",
   "above-budget",
@@ -66,6 +68,10 @@ const Input = z.strictObject({
     platform: MarketingPlatformId,
     remaining: z.number().int().min(0),
   })),
+  replies: z.array(z.strictObject({
+    client: MarketingClientId,
+    replies: z.enum(["client", "agents"]).nullable(),
+  })).optional(),
   lastServed: z.array(z.strictObject({
     client: MarketingClientId,
     at: Timestamp,
@@ -79,6 +85,10 @@ const Input = z.strictObject({
  * `today` is the client's local date (the Gulf date for the product's
  * clients), never the UTC date of `now`: the daily limits and the
  * record usage are of that day. `now` only decides what is due.
+ *
+ * `replies` is each client's setting; a reply or a moderation is held
+ * (`replies-not-agents`) unless it is `agents`, a client with no row
+ * counting as not chosen.
  *
  * `daily` has one row per client and platform: a platform action with
  * no row is held (`no-limit-known`), never unlimited. `lastServed`
@@ -108,6 +118,7 @@ const MESSAGES: Record<MarketingHeldCode, string> = {
   "no-limit-known": "The platform's daily limit is not known.",
   "daily-limit": "The platform's limit for the day is reached.",
   "shared-quota": "The shared quota is used up for now.",
+  "replies-not-agents": "The client handles replies: none is sent.",
   "record-limit": "A limit of the standing release is reached.",
   "usage-wrong-period": "The usage given is of another period.",
   "above-budget": "The boosting budget would be passed.",
@@ -144,6 +155,13 @@ const addsOf = (a: Action, spend: Parsed["spend"]): string | undefined =>
 type Running = { used: Map<string, number>; shared: Map<string, number>;
   usage: Map<string, z.infer<typeof MarketingStandingUsage>>;
   spend?: MarketingSpendFacts };
+
+function replyBlock(p: Parsed, it: Item): MarketingHeldCode | null {
+  const a = it.action;
+  if (!marketingIsReplying(a.classId, a.payload.type)) return null;
+  const set = p.replies?.find((r) => r.client === a.client)?.replies;
+  return set === "agents" ? null : "replies-not-agents";
+}
 
 function platformBlock(p: Parsed, it: Item, run: Running):
   MarketingHeldCode | null {
@@ -247,7 +265,8 @@ export function marketingDue(input: MarketingDueInput): MarketingDueAnswer {
       === "standing" ? p.records?.find((r) => r.id
         === (a.allowedBy as { record: string }).record) : undefined }));
   for (const it of turns(due, p.lastServed)) {
-    const why = platformBlock(p, it, run) ?? recordBlock(it, today, run)
+    const why = replyBlock(p, it) ?? platformBlock(p, it, run)
+      ?? recordBlock(it, today, run)
       ?? budgetBlock(it, run);
     if (why) {
       held.push({ action: it.action.id, code: why, message: MESSAGES[why] });

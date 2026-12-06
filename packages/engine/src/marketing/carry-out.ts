@@ -197,6 +197,7 @@ export function marketingMayCarryOut(
     ...(x.carriesArabic === undefined ? {} : { arabic: x.carriesArabic }),
     ...(adds ? { amount: adds } : {}),
     clientReleasedPiece: pieceReleased(x, d.data.releases),
+    payloadType: x.payload.type,
     action: x.classId, agent: x.agent, client: x.client,
     flags: d.data.flags.map((f) => f.id),
   } as unknown as MarketingActionRequest);
