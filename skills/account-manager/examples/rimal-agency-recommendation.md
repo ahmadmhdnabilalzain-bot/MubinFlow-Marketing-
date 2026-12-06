@@ -156,19 +156,19 @@ Arabic pages come before any paid push; content can start at once.
 ## Tiers
 - Tier: lean
 - Monthly content: AED 3000.00; boosting: AED 500.00
-- Buys: 2 a week of static post; 1 a week of short film
+- Buys: 2 a week of image; 1 a week of short-video
 - Holds: a1, a2, a3
 - Leaves out: Paid test and email reminders
 
 - Tier: standard
 - Monthly content: AED 6000.00; boosting: AED 1500.00
-- Buys: 3 a week of static post; 2 a week of short film
+- Buys: 3 a week of image; 2 a week of short-video
 - Holds: a1, a2, a3, a4, a5
 - Leaves out: Email reminders
 
 - Tier: ambitious
 - Monthly content: AED 10000.00; boosting: AED 3000.00
-- Buys: 4 a week of static post; 3 a week of short film
+- Buys: 4 a week of image; 3 a week of short-video
 - Holds: a1, a2, a3, a4, a5, a6, a7
 - Leaves out: Nothing in this plan
 

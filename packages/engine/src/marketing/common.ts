@@ -182,7 +182,8 @@ export function marketingScreenOf(id: MarketingArtifactId):
 
 
 /** The documents that lead to the first plan: every one the
- * recommendation, strategy and plan screens list, and every one those need, through `needs` and
+ * recommendation, strategy and plan screens list, and every one those
+ * need, through `needs` and
  * through the conditional needs whose condition holds, counting only
  * what is in scope and in the product (a need out of scope is no gate). */
 export function marketingPlanClosure(f: {

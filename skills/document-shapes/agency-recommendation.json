@@ -454,7 +454,23 @@
       "__schema22": {
         "type": "object",
         "properties": {
-          "kind": {"type": "string", "minLength": 1, "maxLength": 60},
+          "kind": {
+            "type": "string",
+            "enum": [
+              "short-video",
+              "carousel",
+              "image",
+              "customer-content",
+              "text",
+              "long-video",
+              "infographic",
+              "interactive",
+              "testimonial",
+              "article",
+              "story",
+              "shoppable"
+            ]
+          },
           "perWeek": {
             "type": "integer",
             "minimum": 0,

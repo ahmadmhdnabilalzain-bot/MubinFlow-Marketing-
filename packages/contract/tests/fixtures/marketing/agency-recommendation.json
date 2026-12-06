@@ -382,11 +382,11 @@
         "monthlyBoosting": "500.00",
         "buys": [
           {
-            "kind": "static post",
+            "kind": "image",
             "perWeek": 2
           },
           {
-            "kind": "short film",
+            "kind": "short-video",
             "perWeek": 1
           }
         ],
@@ -405,11 +405,11 @@
         "monthlyBoosting": "1500.00",
         "buys": [
           {
-            "kind": "static post",
+            "kind": "image",
             "perWeek": 3
           },
           {
-            "kind": "short film",
+            "kind": "short-video",
             "perWeek": 2
           }
         ],
@@ -430,11 +430,11 @@
         "monthlyBoosting": "3000.00",
         "buys": [
           {
-            "kind": "static post",
+            "kind": "image",
             "perWeek": 4
           },
           {
-            "kind": "short film",
+            "kind": "short-video",
             "perWeek": 3
           }
         ],

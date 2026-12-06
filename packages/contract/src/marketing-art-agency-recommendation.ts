@@ -9,6 +9,7 @@ import {
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingAgentId } from "./marketing-org";
 import { marketingNoPromise } from "./marketing-assessment";
+import { MarketingContentKind } from "./marketing-product-ids";
 
 /** The nine disciplines and the agent that assesses each. */
 export const MARKETING_ASSESSMENT_MAKERS = {
@@ -61,7 +62,7 @@ const Action = z.strictObject({
 });
 
 const Buys = z.strictObject({
-  kind: text(1, 60),
+  kind: MarketingContentKind,
   perWeek: z.number().int().min(0),
 });
 
