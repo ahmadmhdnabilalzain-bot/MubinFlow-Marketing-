@@ -16,13 +16,15 @@ Verified: 2026-12-06
    [platform-specs](../platform-specs/SKILL.md).
 3. Photograph the real thing. Google asks that Business Profile
    photos be in focus, well lit, without heavy alteration or filters,
-   and represent reality [S16]. Heavy retouching risks a
-   "not approved" status on the profile [S16][judgment].
-4. Keep originals; deliver JPG or PNG within the target's file
-   limits. Business Profile accepts JPG or PNG between 10 KB and 5 MB,
-   recommends 720 by 720 pixels and sets 250 by 250 as minimum
-   [S16].
-5. Name files with subject and use; add alt text (see
+   and represent reality [S12]. Heavy retouching risks a
+   "not approved" status on the profile [S12][judgment].
+4. Keep originals; deliver files within the target's format and
+   size limits in [platform-specs](../platform-specs/SKILL.md).
+5. Name each still with the creative file pattern in the file
+naming-conventions.md of [measurement](../measurement/SKILL.md): client code,
+creative id,
+   format, ratio, language, version, for example
+   `rim_c0150_img_4x5_en_v1.jpg`. Add alt text (see
    [accessibility.md](accessibility.md)).
 
 ## By subject
@@ -43,13 +45,13 @@ about the item delivered. [judgment]
 **Interiors and venues.** Shoot at eye height to chest height with
 vertical lines straight. Turn lights on, curtains open, tidy
 surfaces. Include a wide of each room plus two details. Venues that
-show staff or guests need releases (see
-[permits-and-releases.md](permits-and-releases.md)).
+show staff or guests need consent forms (see
+[permits-and-consent.md](permits-and-consent.md)).
 
 **People (team, founders, customers).** Natural light on the face,
 eyes toward the camera for portraits and away for candid work. Brief
 the person in advance on clothing (solid colours, no fine stripes)
-and give a release to sign before shooting. In the UAE, offer
+and give a consent form to sign before shooting. In the UAE, offer
 modest-clothing and own-gender-photographer options without
 assumption; ask, do not guess. [judgment]
 
@@ -60,8 +62,8 @@ frame.
 
 **Healthcare and regulated services.** Treatments, patients and
 outcome claims are restricted; route to
-[compliance](../compliance/SKILL.md) and have the doctor approve the
-set. No before-and-after of treatment results without regulator
+[compliance](../compliance/SKILL.md) and get the doctor's client approval of
+the set. No before-and-after of treatment results without regulator
 approval and patient consent.
 
 ## Selection and retouching

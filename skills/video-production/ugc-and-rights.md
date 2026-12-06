@@ -12,14 +12,14 @@ Verified: 2026-12-06
 2. **Customer content**: a customer posted it; the client wants to
    reuse it. Consent and licence apply.
 3. **Employee content**: staff film for the brand. Employer terms and
-   releases apply.
+   consent forms apply.
 
 ## Brief a creator
 
 A creator brief has: objective, one key message, the hook options,
 must-show items, must-not-say list, mandatory disclosure wording,
 deliverables (files, lengths, languages), delivery date, usage
-rights, approvals, payment terms, and the permit status. Done when
+rights, client approval, payment terms, and the permit status. Done when
 the creator can start without a call.
 
 1. **Check the permit first.** Read
@@ -30,7 +30,7 @@ the creator can start without a call.
    permit number, or the reason none is needed, is on file.
 2. **Label it.** Use the platform's paid-partnership label. Instagram's
    API supports a "Paid partnership" label with up to two tagged
-   sponsors [S11]; TikTok has a branded-content setting [unverified]: its policy
+   sponsors [S8]; TikTok has a branded-content setting [unverified]: its policy
    page did not load when opened on 2026-12-06, so confirm it first. Phrases
    such as "in cooperation
    with" are weak; say plainly that it is an advertisement. [judgment]
@@ -43,7 +43,8 @@ the creator can start without a call.
    voice or AI likeness of the creator without written consent. The
    brief carries the line: "The client may edit this footage for the
    agreed uses; the creator consents to those edits." [judgment]
-5. **Approve before posting.** The client approves the draft; the
+5. **Client approval before posting.** The client approves the draft in
+writing; the
    creator posts from their own account at the agreed time.
 6. **Archive** the files, the permit number and the signed brief.
 
@@ -54,7 +55,7 @@ the creator can start without a call.
    "sure" counts only if it is saved with the post link and date.
    [judgment]
 3. Check others in frame: each identifiable person needs consent
-   (see [permits-and-releases.md](permits-and-releases.md)).
+   (see [permits-and-consent.md](permits-and-consent.md)).
 4. Check the music; a customer's trending sound is not cleared for a
    business account (see [music-and-sound.md](music-and-sound.md)).
 5. Credit the person if they asked for it.

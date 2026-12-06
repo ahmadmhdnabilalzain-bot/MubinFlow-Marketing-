@@ -51,10 +51,10 @@ video from the list and the originals alone.
 - Remove hum and noise before adding music; do not rely on loud music
   to cover bad speech.
 - Loudness: broadcast programmes are set at -23 LUFS with a true peak
-  of at most -1 dBTP, and short ads follow EBU R 128 s1 [S17]. Social
+  of at most -1 dBTP, and short ads follow EBU R 128 s1 [S13]. Social
   platforms normalise playback themselves and publish no single
   target, so for phone video aim for about -14 LUFS integrated and
-  keep peaks under -1 dBTP; avoid clipping. [S17][judgment]
+  keep peaks under -1 dBTP; avoid clipping. [S13][judgment]
 - Leave 0.2 seconds of room tone before the first word.
 - Sound effects: use sparingly to mark cuts and reveals; check
   licences (see [music-and-sound.md](music-and-sound.md)).
@@ -76,7 +76,12 @@ video from the list and the originals alone.
   bit rate suited to the platform; sizes and limits are in
   [platform-specs](../platform-specs/SKILL.md).
 - Export a clean version without captions or logos for repurposing.
-- Name files client_campaign_platform_lang_version.
+- Name each finished video with the creative file pattern in the file
+naming-conventions.md of [measurement](../measurement/SKILL.md): client code,
+creative id,
+  format, ratio, language, version, for example
+  `rim_c0142_vid_9x16_ar_v2.mp4`. One id per concept; a new version
+  per edit.
 
 ## Review checklist (internal)
 

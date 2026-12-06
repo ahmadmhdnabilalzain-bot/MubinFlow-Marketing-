@@ -6,7 +6,7 @@ Branch: `claude/kb-video-production`. Shared knowledge pack.
 
 - `skills/video-production/`: `SKILL.md` (router, principles,
   definition of done, acting alone), 17 topic files, `sources.md`
-  (33 sources).
+  (26 sources).
 - `evals/video-production/`: `questions.md` (25 questions),
   `scenarios.md` (10 scenarios), `rubric.md`.
 
@@ -25,7 +25,7 @@ Branch: `claude/kb-video-production`. Shared knowledge pack.
 11. Programmatic video: `programmatic-video.md`
 12. Repurposing: `repurposing.md`
 13. Live video: `live.md`
-14. Releases, permits, drones by emirate: `permits-and-releases.md`
+14. Releases, permits, drones by emirate: `permits-and-consent.md`
 15. Accessibility: `accessibility.md`
 16. Quality checklist: `quality-checklist.md`
 17. Budgets and roles: `budgets-and-roles.md`
@@ -49,3 +49,11 @@ Branch: `claude/kb-video-production`. Shared knowledge pack.
   guide was found.
 - Shared packs linked (platform-specs, uae-market, compliance,
   measurement, ecommerce) are deferred until merged.
+
+## Alignment pass (2026-12-06)
+
+- Permit, drone and filming rules moved to a pointer to the compliance
+  pack; `permits-and-consent.md` keeps the production steps. Seven
+  sources and five questions were replaced with it.
+- Hook window, file naming, platform-specs and measurement links, the
+  words standard and the regulated-sector order were aligned.

@@ -10,9 +10,9 @@ Verified: 2026-12-06
 - **Instagram and Facebook (Meta).** The licensed music library is
   for personal, non-commercial use; certain business accounts and
   certain types of posts cannot use it, and it may be unavailable in
-  some countries [S12]. Meta's Sound Collection offers over 14,000
+  some countries [S9]. Meta's Sound Collection offers over 14,000
   royalty-free songs and sounds that can be used for commercial
-  purposes such as ads [S12]. Sound Collection licence terms may
+  purposes such as ads [S9]. Sound Collection licence terms may
   limit use to Meta's products; use the same track on another
   platform only after reading its terms. [judgment]
 - **TikTok.** Businesses cannot use the general music library for
@@ -24,12 +24,17 @@ Verified: 2026-12-06
   check [S1].
 - **YouTube.** The Audio Library offers music and sound effects;
   tracks under a Creative Commons licence need credit in the
-  description, while "attribution not required" tracks do not [S6].
+  description, while "attribution not required" tracks do not [S3].
   Music from the Audio Library shows a "Music in this video"
-  section [S6].
+  section [S3].
 - **Other music.** Commercial-use licences from a music library, a
   composer or a rights holder, saved with the licence number, scope
   (platform, paid use, length, territory) and date.
+
+Music licensing law (collecting societies, venue music, covers) is
+in the compliance pack, file `ip-and-likeness.md` in
+[compliance](../compliance/SKILL.md). This file keeps the platform
+terms and the production steps.
 
 ## Decision rules
 
@@ -54,7 +59,7 @@ Verified: 2026-12-06
 - Script in the language of the viewer; for Arabic voice-over use a
   native speaker; MSA suits formal and explainer work, Khaleeji
   suits retail and local services; check by audience. [judgment]
-- Always get a signed voice release and fee terms; a recording of a
+- Always get a signed voice consent form and fee terms; a recording of a
   person's voice is personal data.
 
 ## Mixing
@@ -70,7 +75,7 @@ cleared audio in live video (see [live.md](live.md)).
 ## Why bother with sound
 
 Meta reports that Reels campaigns with music or voice-over showed up
-to 13 per cent higher incremental conversions [S31]. A cleared track
+to 13 per cent higher incremental conversions [S24]. A cleared track
 is therefore worth finding rather than dropping.
 
 ## Failure modes

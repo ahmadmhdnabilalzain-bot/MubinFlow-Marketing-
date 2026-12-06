@@ -18,7 +18,7 @@ talk into shorts, or turning one shoot into many posts.
    framings; check the face stays in the safe zone (platform-specs).
 5. **Caption** and style (see [captions.md](captions.md)).
 6. **Check context**: a cut that changes meaning is a misquote.
-   Reviews for experts: the speaker approves the cuts.
+   Expert speakers give client approval of the cuts.
 7. **Package** one clip per post with its own title and cover; vary
    hook and cover across versions rather than posting the same clip
    twice.
@@ -32,22 +32,23 @@ talk into shorts, or turning one shoot into many posts.
   rescued in clips.
 - Do not post the same clip across platforms with a visible other
   platform's logo or watermark; export clean.
-- Respect rights: music, guest releases, and the venue's permission
+- Respect rights: music, guest consent forms, and the venue's permission
   apply to every clip (see
-  [permits-and-releases.md](permits-and-releases.md)).
+  [permits-and-consent.md](permits-and-consent.md)).
 
 ## Other repurposing
 
 - A shoot's footage becomes: three Reels, one longer video, a set of
-  stills pulled from video, a Business Profile video up to 30 seconds
-  and 75 MB at 720p or higher [S16], and a testimonial quote card.
+  stills pulled from video, a Business Profile video (limits in
+  [platform-specs](../platform-specs/SKILL.md)), and a testimonial quote
+  card.
 - A blog post becomes a script: one point per beat.
 - A customer review becomes a text-over-video clip with permission.
 
 ## Tools
 
 Transcription, clip-finding and caption tools can propose clips; the
-agent reviews each. Automated clip-finders choose loud or emotional
+agent checks each. Automated clip-finders choose loud or emotional
 moments, which may be wrong for the client; check against the brand
 and claims.
 

@@ -18,13 +18,13 @@ must still release anything public, paid or sent to real people (see
 
 - **Code-based rendering.** Remotion makes video from React
   components, has captions features (import SRT or VTT, transcribe,
-  display, style and export) [S21]. It has a licence page covering
+  display, style and export) [S16]. It has a licence page covering
   commercial use, free-licence eligibility and company pricing
-  [S22]; check the licence before a paid client project.
+  [S17]; check the licence before a paid client project.
 - **FFmpeg.** Open-source command-line tool for cutting, joining,
   scaling, mixing and burning in subtitles; licensed under LGPL 2.1 or
   later, with optional parts under GPL that make the whole build GPL
-  if used [S23]. Check the build's licence before shipping it inside
+  if used [S18]. Check the build's licence before shipping it inside
   a product.
 - **Template editors** (Canva and similar): brand templates with
   fields; good for short social formats; check export limits.
@@ -41,14 +41,16 @@ must still release anything public, paid or sent to real people (see
 2. **Template**: a layout with named slots: headline, price, image,
    caption track, logo. Done when every slot has a length limit and an
    overflow rule.
-3. **Render**: one job per aspect ratio and language; fixed frame
+3. **Render**: one job per aspect ratio and language, each file named
+   with the creative file pattern in `naming-conventions.md` of
+   [measurement](../measurement/SKILL.md); fixed frame
    rate; deterministic output. Done when the same inputs give the
    same file.
 4. **Check**: automated checks plus the manual list in
    [quality-checklist.md](quality-checklist.md): duration, audio
    loudness, caption overflow, blank frames, Arabic shaping,
    file size. Done when every automated check passes and a frame
-   grab per language is reviewed.
+   grab per language is checked.
 5. **Publish**: via API (below) into drafts or a schedule; a person
    releases.
 
@@ -57,12 +59,12 @@ must still release anything public, paid or sent to real people (see
 - Instagram: the Graph API publishes images, videos and Reels to
   professional accounts through a media container; the video must be
   on a public server; the limit is 100 API-published posts per 24 hours
-  and containers expire after 24 hours [S11]. Reels can be trial
+  and containers expire after 24 hours [S8]. Reels can be trial
   Reels shown to non-followers, and the call can set a paid
-  partnership label and the AI flag [S11].
+  partnership label and the AI flag [S8].
 - TikTok: the Content Posting API; content from an unaudited client
   is restricted to private viewing until the client passes TikTok's
-  audit [S19]. Plan for an audit before promising automatic public
+  audit [S15]. Plan for an audit before promising automatic public
   posting.
 - Treat access tokens as secrets; keep them out of the repository.
 
@@ -81,8 +83,8 @@ must still release anything public, paid or sent to real people (see
 Weekly "new roast" 15-second video: data file with roast name, notes,
 price in AED, a cleared photo; two languages; two ratios; four renders
 per week from one template. Checks: price format, no text overflow,
-audio at target loudness, captions in both. A person approves the
-batch Monday before scheduling.
+audio at target loudness, captions in both. The batch is signed off on Monday,
+then released by a person or covered by a released content calendar.
 
 ## Failure modes
 
