@@ -73,6 +73,23 @@ function missingOf(n: MarketingNeed, h: MarketingHave | undefined) {
   return m;
 }
 
+/**
+ * The current document of each artifact: the latest version that is not
+ * superseded, whatever the order of `have`.
+ */
+export function marketingCurrent<T extends MarketingHave>(
+  have: readonly T[],
+): T[] {
+  const best = new Map<string, T>();
+  for (const h of have) {
+    const top = best.get(h.artifact);
+    if (h.status !== "superseded" && (!top || h.version > top.version)) {
+      best.set(h.artifact, h);
+    }
+  }
+  return [...best.values()];
+}
+
 /** Says whether an artifact may start, given what exists. */
 export function marketingCanStart(
   artifact: MarketingArtifactId,
@@ -84,6 +101,7 @@ export function marketingCanStart(
     return { ok: false, code: "unknown-artifact", missing: [], advice: [],
       message: "The artifact has no lifecycle row." };
   }
+  const live = marketingCurrent(have);
   const held = options.conditions ?? [];
   const when = row.needsWhen ?? [];
   const gates = [
@@ -94,7 +112,7 @@ export function marketingCanStart(
   const advice = when.filter((n) => n.when === undefined
     || !held.includes(n.when));
   const missing = gates
-    .map((n) => ({ n, h: have.find((x) => x.artifact === n.artifact) }))
+    .map((n) => ({ n, h: live.find((x) => x.artifact === n.artifact) }))
     .filter(({ n, h }) => !met(n, h))
     .map(({ n, h }) => missingOf(n, h));
   if (missing.length === 0) return { ok: true, missing, advice };

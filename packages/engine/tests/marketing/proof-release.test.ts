@@ -140,3 +140,45 @@ describe("every class, every level, every agent", () => {
     expect(d.ok).toBe(false);
   });
 });
+
+describe("the standing basis is reached and holds", () => {
+  type C = (typeof MARKETING_ACTION_CLASSES)[number];
+  const pool: readonly C[] = MARKETING_ACTION_CLASSES.filter(
+    (c) => c.standing !== null && (c.kind as string) !== "protective");
+  const spoils: (object | null)[] = [null, null, null,
+    { status: "ended" }, { end: "2026-12-19" }, { client: "Other" },
+    { owner: "nobody" }];
+  const fit = (c: C, agent: string, over: object | null) => ({
+    id: "r1", kind: c.standing, client: CLIENT, owner: agent, states: {},
+    level: 1, start: "2026-12-01", end: "2027-06-01", status: "active",
+    releasedBy: { name: "L", role: "D" }, releasedOn: "2026-11-30",
+    limits: { perActionCap: "100.00" }, ...over,
+  }) as unknown as MarketingStandingRelease;
+  it("builds fitting records for a share of runs and they pass", () => {
+    let runs = 0;
+    let standing = 0;
+    const cells = pool.flatMap((c) => ([0, 1, 2] as const).filter((l) =>
+      [c.level0, c.level1, c.level2][l] === "standing")
+      .map((l) => [c, l] as const));
+    const small = fc.integer({ min: 0, max: 10_000 }).map((n) =>
+      `${Math.floor(n / 100)}.${String(n % 100).padStart(2, "0")}`);
+    fc.assert(fc.property(fc.constantFrom(...cells),
+      fc.constantFrom(...spoils), small, ([c, level], spoil, amt) => {
+        const agent = (c.owner === "all" ? "copywriter" : c.owner) as
+          MarketingAgentId;
+        const r = { action: c.id, agent, client: CLIENT, level,
+          today: TODAY, flags: [], amount: amt,
+          record: fit(c, agent, spoil) } as MarketingActionRequest;
+        const d = marketingDecideAction(r);
+        runs += 1;
+        if (d.ok && d.basis === "standing") {
+          standing += 1;
+          expect(spoil).toBeNull();
+          expect(level).toBeGreaterThan(0);
+          expect(cents(amt) <= cents("100.00")).toBe(true);
+        }
+      }), { numRuns: 3000 });
+    expect(runs).toBeGreaterThan(0);
+    expect(standing).toBeGreaterThan(runs / 20);
+  });
+});

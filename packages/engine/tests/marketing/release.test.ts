@@ -34,7 +34,7 @@ const record = (c: Class, over: object = {}): MarketingStandingRelease => ({
 }) as MarketingStandingRelease;
 const req = (c: Class, over: Partial<MarketingActionRequest> = {}) => ({
   action: c.id, agent: ag(c), client: CLIENT, level: 2 as const,
-  today: TODAY, flags: [], ...over,
+  today: TODAY, flags: [], amount: "50.00", ...over,
 }) as MarketingActionRequest;
 const code = (r: ReturnType<typeof marketingDecideAction>) =>
   (r.ok ? "ok" : r.code);
@@ -147,17 +147,28 @@ describe("rule 5: the record", () => {
     expect(bad({ start: TODAY })).toBe("ok");
     expect(bad({ end: TODAY })).toBe("ok");
   });
-  it("refuses a record above the client's level", () => {
-    const r = req(s, { level: 1, record: record(s, { level: 2 }) });
-    expect(code(marketingDecideAction(r))).not.toBe("ok");
+  it("refuses a level-2 record used at a level-1 client", () => {
+    const c = cls((x) => x.level1 === "standing");
+    const rec = record(c, { level: 2 });
+    expect(code(marketingDecideAction(req(c, { level: 1, record: rec }))))
+      .toBe("record-level-too-high");
+    expect(code(marketingDecideAction(req(c, { level: 1,
+      record: record(c, { level: 1 }) })))).toBe("ok");
   });
-  it("accepts an amount within the caps and none at all", () => {
+  it("accepts an amount within the caps", () => {
     const rec = record(s);
-    const at = (amount?: string) => code(marketingDecideAction(
-      req(s, amount === undefined ? { record: rec }
-        : { record: rec, amount })));
+    const at = (amount: string) => code(marketingDecideAction(
+      req(s, { record: rec, amount })));
     expect(at("100.00")).toBe("ok");
-    expect(at()).toBe("ok");
+    expect(at("0.00")).toBe("ok");
+  });
+  it("refuses a paid action with no amount when the record has a cap", () => {
+    const { amount: _a, ...bare } = req(s, { record: record(s) });
+    expect(code(marketingDecideAction(bare as MarketingActionRequest)))
+      .toBe("amount-missing");
+    const noCaps = record(s, { limits: undefined });
+    expect(code(marketingDecideAction({ ...bare, record: noCaps } as
+      MarketingActionRequest))).toBe("ok");
   });
   it("refuses an amount above a cap with the spend code", () => {
     const rec = record(s);
@@ -172,6 +183,63 @@ describe("rule 5: the record", () => {
     const rec = record(s, { limits: undefined });
     expect(code(marketingDecideAction(req(s, { record: rec,
       amount: "999999.00" })))).toBe("ok");
+  });
+});
+
+describe("invalid requests", () => {
+  const c = standingClass();
+  const good = () => req(c, { record: record(c) });
+  it.each([
+    ["an amount with no cents", { amount: "1000" }],
+    ["an amount that is text", { amount: "abc" }],
+    ["a negative amount", { amount: "-5.00" }],
+    ["level 3", { level: 3 }],
+    ["level -1", { level: -1 }],
+    ["a level as text", { level: "2" }],
+    ["flags missing", { flags: undefined }],
+    ["flags that are not never-ids", { flags: ["whatever"] }],
+    ["flags as text", { flags: "spend-above-a-limit" }],
+    ["today missing", { today: undefined }],
+    ["today malformed", { today: "20 Dec 2026" }],
+    ["a record with a malformed cap", { record: record(c,
+      { limits: { perActionCap: "1000" } }) }],
+    ["a record with a malformed date", { record: record(c,
+      { end: "soon" }) }],
+    ["an agent that is not one", { agent: "nobody" }],
+    ["no client", { client: "" }],
+  ])("refuses %s and does not throw", (_n, over) => {
+    const r = marketingDecideAction({ ...good(), ...over } as never);
+    expect(code(r)).toBe("invalid-request");
+  });
+  it.each([null, undefined, 5, "x", []])("refuses %s", (v) => {
+    expect(code(marketingDecideAction(v as never))).toBe("invalid-request");
+  });
+});
+
+describe("every class, every level, its owner", () => {
+  it("the decision equals the class's cell", () => {
+    for (const c of classes) {
+      for (const level of [0, 1, 2] as const) {
+        const cell = [c.level0, c.level1, c.level2][level];
+        const fit = record(c, { level: level === 0 ? 1 : level });
+        const withRec = marketingDecideAction(req(c, c.standing === null
+          ? { level } : { level, record: fit }));
+        const bare = marketingDecideAction(req(c, { level }));
+        if (c.kind === "protective") {
+          expect(withRec).toEqual({ ok: true, basis: "protective" });
+        } else if (cell === "alone") {
+          expect(withRec).toEqual({ ok: true, basis: "alone" });
+          expect(bare).toEqual({ ok: true, basis: "alone" });
+        } else if (cell === "person") {
+          expect(code(withRec)).toBe("needs-person");
+          expect(code(bare)).toBe("needs-person");
+        } else {
+          expect(code(bare)).toBe("no-record");
+          expect(code(withRec)).toBe(level === 0 ? "record-level-too-high"
+            : "ok");
+        }
+      }
+    }
   });
 });
 

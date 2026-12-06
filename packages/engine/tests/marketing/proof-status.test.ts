@@ -51,7 +51,24 @@ function moveArb(e: Entry): fc.Arbitrary<MarketingMove> {
         role: fc.constant("R"), date, proof: fc.constant("P") }),
       { nil: undefined }) }).map((m) => stripUndefined(m)),
     fc.constant({ kind: "supersede" } as MarketingMove),
+    { weight: 3, arbitrary: junkArb() },
   );
+}
+
+/** Payloads that look like moves but may break any field's rule. */
+function junkArb(): fc.Arbitrary<MarketingMove> {
+  const word = fc.oneof(fc.constant(""), fc.string({ maxLength: 8 }),
+    fc.constantFrom(...AGENTS), fc.constantFrom(...DATES),
+    fc.constantFrom("yes", "agree", "2026-13-45", "Layla"),
+    fc.integer({ min: -2, max: 6 }), fc.constant(null));
+  return fc.record({
+    kind: fc.constantFrom("submit", "review", "sign-off", "return",
+      "approve", "client-approve", "release", "supersede", "set-status"),
+    by: word, date: word, verdict: word, level: word, name: word,
+    role: word, proof: word, note: word, standingRelease: word,
+    clientApproval: fc.option(fc.record({ name: word, role: word,
+      date: word, proof: word }), { nil: undefined }),
+  }, { requiredKeys: ["kind"] }) as unknown as fc.Arbitrary<MarketingMove>;
 }
 
 function stripUndefined(m: Record<string, unknown>) {

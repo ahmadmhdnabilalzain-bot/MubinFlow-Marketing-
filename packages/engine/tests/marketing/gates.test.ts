@@ -150,3 +150,30 @@ describe("marketingCanStart: unknown artifact", () => {
     expect(r.code).toBe("unknown-artifact");
   });
 });
+
+describe("marketingCanStart: the latest live version", () => {
+  const id = hasNeed((n) => n.version === "v2");
+  const need = row(id).needs.find((n) => n.version === "v2")!;
+  const ok = meeting(row(id).needs);
+  const mine = (over: Partial<MarketingHave>): MarketingHave =>
+    ({ artifact: need.artifact, version: 1, status: "signed-off",
+      clientApproved: true, ...over });
+  const others = ok.filter((h) => h.artifact !== need.artifact);
+  it("takes the highest version whatever the order", () => {
+    const a = mine({ version: 1 });
+    const b = mine({ version: 2 });
+    expect(marketingCanStart(id, [...others, a, b]).ok).toBe(true);
+    expect(marketingCanStart(id, [...others, b, a]).ok).toBe(true);
+  });
+  it("skips a superseded version", () => {
+    const live = mine({ version: 1 });
+    const dead = mine({ version: 2, status: "superseded" });
+    expect(marketingCanStart(id, [...others, live, dead]).ok).toBe(false);
+    expect(marketingCanStart(id, [...others, dead, live]).ok).toBe(false);
+  });
+  it("a draft latest version hides a signed-off earlier one", () => {
+    const r = marketingCanStart(id, [...others, mine({ version: 2 }),
+      mine({ version: 3, status: "draft" })]);
+    expect(r.ok).toBe(false);
+  });
+});

@@ -1,0 +1,102 @@
+import { MarketingAgentId } from "@payroll/contract";
+import { marketingApprovalRequired } from "./common";
+import { badDate, done, no, wrongStatus } from "./status-core";
+import type { MarketingMoveContext as Ctx, Out } from "./status-core";
+import type { MarketingMove } from "./status-moves";
+
+type Release = Extract<MarketingMove, { kind: "release" }>;
+type ClientMove = Extract<MarketingMove, { kind: "client-approve" }>;
+
+/** Records the client's approval of a signed-off document. */
+export function marketingClientApprove(c: Ctx, m: ClientMove): Out {
+  if (c.env.status !== "signed-off") return wrongStatus(c, "be approved");
+  if (c.row.clientApproval === "none") {
+    return no("no-client-approval", "The client approves nothing here.");
+  }
+  if (marketingApprovalRequired(c.entry, c.facts.major) && !c.env.approval) {
+    return no("approval-missing", "The approval comes first.");
+  }
+  if (c.env.clientApproval) {
+    return no("already-client-approved", "The client already approved.");
+  }
+  const bad = badDate(c, m.date);
+  const { kind: _kind, ...rest } = m;
+  return bad ?? done(c.env, { clientApproval: rest });
+}
+
+function needsClient(c: Ctx, m: Release): boolean {
+  const word = c.row.clientApproval;
+  return word === "always"
+    || (word === "unless-standing" && m.standingRelease === undefined);
+}
+
+/** A document with no signer carries its client approval in the release. */
+function carried(c: Ctx, m: Release): Out | null {
+  const own = c.entry.signOff === null && needsClient(c, m);
+  if (!own) {
+    return m.clientApproval === undefined ? null : no(
+      "client-approval-unexpected", "This release takes no client approval.");
+  }
+  if (m.clientApproval === undefined) {
+    return no("client-approval-not-given", "The release must carry the "
+      + "client's name, role, date and proof.");
+  }
+  const bad = badDate(c, m.clientApproval.date);
+  if (bad) return bad;
+  return m.date < m.clientApproval.date ? no("date-too-early",
+    "The release is dated before the client approval it carries.") : null;
+}
+
+/** The standing release a release names must be a live one of the client. */
+function standing(c: Ctx, m: Release): Out | null {
+  if (m.standingRelease === undefined) return null;
+  const rec = c.facts.standingRelease;
+  const bad = (why: string) => no("standing-release-invalid", why);
+  if (!rec) return bad("The standing release named is not given.");
+  if (rec.id !== m.standingRelease) return bad("Another record is named.");
+  if (rec.client !== c.env.client) return bad("It is another client's.");
+  if (rec.status !== "active") return bad(`The record is ${rec.status}.`);
+  if (c.facts.today < rec.start || c.facts.today > rec.end) {
+    return bad("Today is outside the record's dates.");
+  }
+  return rec.level > m.level ? bad("The record is above the level.") : null;
+}
+
+function gate(c: Ctx, m: Release): Out | null {
+  const fromDraft = c.env.status === "draft" && c.entry.signOff === null;
+  if (c.env.status !== "signed-off" && !fromDraft) {
+    return wrongStatus(c, "be released");
+  }
+  if ((MarketingAgentId.options as readonly string[]).includes(m.by)) {
+    return no("not-a-person", "A release is made by a person, not an agent.");
+  }
+  if (m.level === 0 && m.standingRelease !== undefined) {
+    return no("standing-at-level-0", "Level 0 has no standing release.");
+  }
+  return standing(c, m);
+}
+
+function checks(c: Ctx, m: Release): Out | null {
+  if (marketingApprovalRequired(c.entry, c.facts.major) && !c.env.approval) {
+    return no("approval-missing", "The approval is not there.");
+  }
+  const bad = carried(c, m);
+  if (bad) return bad;
+  if (m.clientApproval === undefined && needsClient(c, m)
+    && !c.env.clientApproval) {
+    return no("client-approval-missing", "The client has not approved.");
+  }
+  return badDate(c, m.date);
+}
+
+/** Releases a document: a person's act, with every gate in place. */
+export function marketingRelease(c: Ctx, m: Release): Out {
+  const bad = gate(c, m) ?? checks(c, m);
+  if (bad) return bad;
+  const { kind: _kind, standingRelease, clientApproval, ...rest } = m;
+  const r = standingRelease === undefined ? rest : { ...rest, standingRelease };
+  const patch: Parameters<typeof done>[1] = { status: "released",
+    release: r };
+  if (clientApproval !== undefined) patch.clientApproval = clientApproval;
+  return done(c.env, patch);
+}
