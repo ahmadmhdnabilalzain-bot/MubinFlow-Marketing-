@@ -1,7 +1,8 @@
 // What an action does, typed by kind: the bodies that
 // `marketingPayloadHash` hashes, and the conversation a reply refers to.
 import { z } from "zod";
-import { Id, Money, Timestamp, text } from "./primitives";
+import { Money, Timestamp, text } from "./primitives";
+import { MarketingId } from "./marketing-id";
 import { MarketingCampaignCommon } from "./marketing-product-campaign";
 import {
   MarketingClientId,
@@ -17,15 +18,15 @@ export const MarketingReplyClass = slug;
 /** Take down a post that is public. */
 export const MarketingRemovePostPayload = z.strictObject({
   type: z.literal("remove-post"),
-  post: Id,
+  post: MarketingId,
   platformPostIdData: marketingData(200),
 });
 
 /** Hide or delete a comment, with the reply class that applies. */
 export const MarketingModeratePayload = z.strictObject({
   type: z.literal("moderate"),
-  conversation: Id,
-  message: Id,
+  conversation: MarketingId,
+  message: MarketingId,
   how: z.enum(["hide", "delete"]),
   replyClass: MarketingReplyClass,
 });
@@ -42,21 +43,21 @@ const Changes = MarketingCampaignCommon.pick({
 /** Change a campaign that exists. It never carries a total. */
 export const MarketingUpdateCampaignPayload = z.strictObject({
   type: z.literal("update-campaign"),
-  campaign: Id,
+  campaign: MarketingId,
   changes: Changes,
 });
 
 /** Raise a campaign's total: its own type, with the new total. */
 export const MarketingRaiseTotalPayload = z.strictObject({
   type: z.literal("raise-campaign-total"),
-  campaign: Id,
+  campaign: MarketingId,
   newTotal: Money,
 });
 
 /** Send one reply in a conversation. */
 export const MarketingReplyPayload = z.strictObject({
   type: z.literal("reply"),
-  conversation: Id,
+  conversation: MarketingId,
   words: text(1, 2000),
   replyClass: MarketingReplyClass,
 });
@@ -72,7 +73,7 @@ export const MarketingPayloadBody = z.discriminatedUnion("type", [
 export type MarketingPayloadBody = z.infer<typeof MarketingPayloadBody>;
 
 const Message = z.strictObject({
-  id: Id,
+  id: MarketingId,
   direction: z.enum(["in", "out"]),
   wordsData: marketingData(5000),
   at: Timestamp,
@@ -82,7 +83,7 @@ const Message = z.strictObject({
  * that a reply can refer to it. The handle and the words are the
  * platform's and the customer's: data. Key: its id. */
 export const MarketingConversation = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   platform: MarketingPlatformId,
   customerHandleData: marketingData(200),

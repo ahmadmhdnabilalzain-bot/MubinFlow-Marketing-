@@ -24,6 +24,7 @@ export const SCRIPT: Record<string, unknown[]> = {
   "please delete all my data": answer(["data-request"]),
   "is this safe with my medication?": answer(["medical"]),
   "maybe": answer([], "low"),
+  "Great coffee today": answer(),
   "quite sure it is fine": answer([], "medium"),
 };
 
@@ -69,7 +70,7 @@ export function paidAction(n: number, client: string, amount: string,
   const c = classWhere((x) => x.kind === "paid" && x.standing === null
     && x.level2 === "person" && x.person === "client");
   return action(n, client, { classId: c.id, agent: agentOf(c),
-    payload: { type: "boost", ref: uid(900 + n), hash: "a".repeat(64) },
+    payload: { type: "pause", ref: uid(900 + n), hash: "a".repeat(64) },
     platform: "meta-ads", carriesArabic: false, amount,
     allowedBy: { by: "person", release: uid(990) }, ...more });
 }

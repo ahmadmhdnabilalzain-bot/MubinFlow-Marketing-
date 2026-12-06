@@ -1,7 +1,7 @@
 import { z } from "zod";
 import {
-  IsoDate,
   MARKETING_ORDER,
+  MARKETING_TRIGGER_EVENT_KINDS,
   MarketingAgentId,
   MarketingArtifactId,
   MarketingClientId,
@@ -11,25 +11,30 @@ import {
 } from "@payroll/contract";
 import {
   marketingCatalogueEntry,
+  marketingIsPaidArtifact,
   marketingIsoWeek,
   marketingLifecycleRow,
   marketingParse,
+  marketingPaidReason,
   marketingPlanClosure,
+  marketingReadableDate,
   marketingRefuse,
   marketingServiceOf,
+  marketingWeekPeriod,
 } from "./common";
 import type { MarketingRefusal } from "./common";
-import { marketingCanStart, marketingCurrent, marketingIdentity }
-  from "./gates";
-import type { MarketingHave } from "./gates";
+import {
+  MarketingStartOptionsShape,
+  marketingCurrent,
+  marketingIdentity,
+  marketingStartCheck,
+  marketingStartIndex,
+} from "./gates";
+import type { MarketingHave, MarketingStartIndex } from "./gates";
 import { marketingMovesFor } from "./lifecycle-moves";
 import type { MarketingBlocked, MarketingStep }
   from "./lifecycle-moves";
-import {
-  MARKETING_EVENT_KINDS,
-  MARKETING_TRIGGERED,
-  MarketingTrigger,
-} from "./triggers";
+import { MARKETING_TRIGGERED, MarketingTrigger } from "./triggers";
 
 export type { MarketingBlocked, MarketingStep } from "./lifecycle-moves";
 
@@ -57,20 +62,23 @@ const Doc = z.object({
 const Facts = z.object({
   client: MarketingClientId,
   period: MarketingPeriod,
-  today: IsoDate,
+  today: z.string().refine(marketingReadableDate,
+    { message: "a readable local date" }),
   level: z.union([z.literal(0), z.literal(1), z.literal(2)]),
   hold: z.enum(["no-plan", "paused"]).optional(),
+  paidAdvertising: z.enum(["allowed", "prohibited", "unknown"]).optional(),
   scope: z.array(MarketingServiceId),
   major: z.boolean(),
   conditions: z.array(z.string()),
   requiredReviewers: z.array(MarketingAgentId).optional(),
   standing: z.array(z.unknown()).optional(),
-  triggers: z.array(MarketingTrigger).optional(),
+  triggers: z.array(z.unknown()).optional(),
 });
 
 /** What holds for the client now: the period, the level and, at 0, why
  * (`hold`), the scope, the conditions, the client's local date, its
- * standing releases, and the triggers that call for work. */
+ * standing releases, and the triggers that call for work. A trigger
+ * that does not read is answered in `blocked`, the rest still are. */
 export type MarketingNextFacts = z.input<typeof Facts>;
 
 /** The answer: every step open now, and what cannot move. */
@@ -78,24 +86,34 @@ export type MarketingNextAnswer =
   | { ok: true; steps: MarketingStep[]; blocked: MarketingBlocked[] }
   | MarketingRefusal<MarketingNextCode>;
 
-type F = z.output<typeof Facts>;
+type F = z.output<typeof Facts> & { closure?: ReadonlySet<string> };
 type D = z.output<typeof Doc>;
+type Out = { steps: MarketingStep[]; blocked: MarketingBlocked[] };
+type Options = z.output<typeof MarketingStartOptionsShape>;
 
 const ORDER = Object.values(MARKETING_ORDER).flat() as MarketingArtifactId[];
-const place = (id: MarketingArtifactId) => {
-  const i = ORDER.indexOf(id);
+const place = (id?: MarketingArtifactId) => {
+  const i = id === undefined ? -1 : ORDER.indexOf(id);
   return i < 0 ? ORDER.length : i;
 };
 const text = (a?: string) => a ?? "";
-const compare = (a: { artifact: MarketingArtifactId; period?: string;
-  key?: string; version?: number }, b: typeof a): number =>
+const compare = (a: { artifact?: MarketingArtifactId | undefined;
+  period?: string | undefined; key?: string | undefined;
+  version?: number | undefined; trigger?: number | undefined },
+b: typeof a): number =>
   place(a.artifact) - place(b.artifact)
   || text(a.period).localeCompare(text(b.period))
   || text(a.key).localeCompare(text(b.key))
-  || (a.version ?? 0) - (b.version ?? 0);
+  || (a.version ?? 0) - (b.version ?? 0)
+  || (a.trigger ?? 0) - (b.trigger ?? 0);
 
 const months = (p: string) => Number(p.slice(0, 4)) * 12
   + Number(p.slice(5, 7));
+const before = (p: string) => {
+  const n = months(p) - 1;
+  return `${String(Math.floor((n - 1) / 12)).padStart(4, "0")}-${
+    String(((n - 1) % 12) + 1).padStart(2, "0")}`;
+};
 
 /** The live document that is this identity's own, for the period. */
 function existing(id: MarketingArtifactId, live: readonly D[], f: F,
@@ -103,120 +121,169 @@ function existing(id: MarketingArtifactId, live: readonly D[], f: F,
   const own = live.filter((h) => h.artifact === id);
   const word = marketingLifecycleRow(id)?.cadence;
   if (word === "once") return own[0];
-  if (word === "weekly") {
-    return own.find((h) => h.period === f.period && h.key === week);
-  }
+  if (word === "weekly") return own.find((h) => h.key === week);
   if (word === "monthly") return own.find((h) => h.period === f.period);
   return own.find((h) => h.period !== undefined
     && months(f.period) - months(h.period) >= 0
     && months(f.period) - months(h.period) <= 2);
 }
 
-const WEEKLY = (id: MarketingArtifactId) =>
-  marketingLifecycleRow(id)?.cadence === "weekly";
-
-/** The version this artifact may start now, or null. */
-function startable(id: MarketingArtifactId, live: readonly D[], f: F,
-  week: string | null): 1 | 2 | null {
-  const o = { scope: f.scope, period: f.period, conditions: f.conditions,
-    ...(week === null ? {} : { week }) };
-  const cur = existing(id, live, f, week);
-  if (!cur) return marketingCanStart(id, live, o).ok ? 1 : null;
-  const first = cur.version === 1
-    && (cur.status === "signed-off" || cur.status === "released");
-  if (!first || !marketingLifecycleRow(id)?.needsV2) return null;
-  return marketingCanStart(id, live, { ...o, version: 2 }).ok ? 2 : null;
-}
-
 /** Whether a start may be made now: not while paused, and with no plan
  * only a document that leads to the first plan. */
 function may(id: MarketingArtifactId, f: F): boolean {
   if (f.level !== 0) return true;
-  return f.hold === "no-plan" && marketingPlanClosure(f).has(id);
+  return f.hold === "no-plan" && f.closure?.has(id) === true;
 }
 
-function selfStarts(live: readonly D[], f: F): MarketingStep[] {
+/** A paid document waits for an allowing verdict, whatever the scope. */
+function paidBarred(id: MarketingArtifactId, f: F): boolean {
+  return marketingIsPaidArtifact(id)
+    && marketingPaidReason(f.paidAdvertising) !== null;
+}
+
+function options(f: F, week: string | null, over: Partial<Options> = {}):
+  Options {
+  return { scope: f.scope, period: f.period, conditions: f.conditions,
+    ...(week === null ? {} : { week }), ...over };
+}
+
+/** The version this artifact may start now, or null. */
+function startable(id: MarketingArtifactId, live: readonly D[],
+  index: MarketingStartIndex, f: F, week: string | null): 1 | 2 | null {
+  const o = options(f, week);
+  const cur = existing(id, live, f, week);
+  if (!cur) return marketingStartCheck(id, index, o).ok ? 1 : null;
+  const first = cur.version === 1
+    && (cur.status === "signed-off" || cur.status === "released");
+  if (!first || !marketingLifecycleRow(id)?.needsV2) return null;
+  return marketingStartCheck(id, index, { ...o, version: 2 }).ok ? 2 : null;
+}
+
+/** The documents that start by themselves. A weekly one is made once for
+ * each ISO week, whatever the host's period, and is filed under the
+ * period that holds the week's Thursday (the ISO rule that gives a week
+ * to one year). */
+function selfStarts(live: readonly D[], index: MarketingStartIndex, f: F):
+  MarketingStep[] {
   const week = marketingIsoWeek(f.today);
+  const filed = marketingWeekPeriod(f.today);
   return ORDER.flatMap((id) => {
     const e = marketingCatalogueEntry(id);
     const word = marketingLifecycleRow(id)?.cadence ?? "";
     const service = marketingServiceOf(id);
     if (!e?.inProduct || service === undefined || !f.scope.includes(service)
-      || MARKETING_TRIGGERED.includes(word as never)) return [];
-    if (WEEKLY(id) && week === null) return [];
-    const version = startable(id, live, f, week);
+      || paidBarred(id, f)
+      || (MARKETING_TRIGGERED as readonly string[]).includes(word)
+      || !may(id, f)) return [];
+    const weekly = word === "weekly";
+    if (weekly && (week === null || filed === null)) return [];
+    const version = startable(id, live, index, f, week);
     if (version === null) return [];
-    const at = word === "once" ? {} : { period: f.period,
-      ...(WEEKLY(id) ? { key: week as string } : {}) };
+    const at = word === "once" ? {} : weekly
+      ? { period: filed as string, key: week as string }
+      : { period: f.period };
     return [{ kind: "start" as const, artifact: id, version, ...at,
       by: e.producer }];
   });
 }
 
-/** One start for each trigger that calls for a document that is in
- * scope, in the product, and not made yet, whose gate is open; and a
- * reason for each that cannot be answered. */
-function triggered(have: readonly D[], live: readonly D[], f: F):
-  { steps: MarketingStep[]; blocked: MarketingBlocked[] } {
-  const steps: MarketingStep[] = [];
-  const blocked: MarketingBlocked[] = [];
-  const seen = new Set<string>();
-  for (const t of f.triggers ?? []) {
-    const id = `${t.artifact}/${t.period}/${t.key}`;
-    if (seen.has(id)) continue;
-    seen.add(id);
-    const why = trouble(t, have, f);
-    const e = marketingCatalogueEntry(t.artifact as MarketingArtifactId);
-    if (why !== null || !e) {
-      blocked.push({ artifact: t.artifact as MarketingArtifactId,
-        period: t.period, key: t.key, why: why ?? "No such document." });
-      continue;
-    }
-    const doc = { artifact: t.artifact as MarketingArtifactId,
-      period: t.period, key: t.key };
-    const made = have.some((h) => marketingIdentity(h)
-      === marketingIdentity(doc));
-    const open = marketingCanStart(doc.artifact, live, { scope: f.scope,
-      period: t.period, conditions: f.conditions, key: t.key }).ok;
-    if (!made && open && may(doc.artifact, f)) {
-      steps.push({ kind: "start", ...doc, version: 1, by: e.producer });
-    }
-  }
-  return { steps, blocked };
+type Trigger = z.output<typeof MarketingTrigger>;
+
+/** What the triggers are judged against, read once. */
+type Seen = {
+  made: Set<string>;
+  released: Set<string>;
+  dups: Map<string, number>;
+};
+
+function seenOf(have: readonly D[]): Seen {
+  return { made: new Set(have.map((h) => marketingIdentity(h))),
+    released: new Set(have.filter((h) => h.status === "released").map((h) =>
+      `${h.artifact}/${h.version}/${marketingLifecycleRow(h.artifact)
+        ?.cadence === "once" ? "" : h.period ?? ""}`)), dups: new Map() };
 }
 
-function trouble(t: z.output<typeof MarketingTrigger>,
-  have: readonly D[], f: F): string | null {
+/** Why a trigger cannot be answered, or null. */
+function trouble(t: Trigger, seen: Seen, f: F): string | null {
+  if (t.period !== f.period) return "The trigger is not for this period.";
   const parsed = MarketingArtifactId.safeParse(t.artifact);
   if (!parsed.success) return "No such document.";
   const id = parsed.data;
   const word = marketingLifecycleRow(id)?.cadence ?? "";
-  if (!MARKETING_TRIGGERED.includes(word as never)) {
+  if (!(MARKETING_TRIGGERED as readonly string[]).includes(word)) {
     return "This document starts by itself, not from a trigger.";
   }
   const service = marketingServiceOf(id);
+  if (paidBarred(id, f)) return marketingPaidReason(f.paidAdvertising);
   if (service === undefined || !f.scope.includes(service)) {
     return "The document is out of scope.";
   }
   if (marketingCatalogueEntry(id)?.inProduct !== true) {
     return "The document is outside the product.";
   }
+  return fromTrouble(t, seen);
+}
+
+function fromTrouble(t: Trigger, seen: Seen): string | null {
   const from = t.from;
   if ("event" in from) {
-    return MARKETING_EVENT_KINDS.includes(from.event) ? null
-      : "The event is not a known kind.";
+    return (MARKETING_TRIGGER_EVENT_KINDS as readonly string[])
+      .includes(from.event) ? null : "The event is not a known kind.";
   }
   const named = from.document;
-  return have.some((h) => h.artifact === named.artifact
-    && h.version === named.version && h.status === "released") ? null
-    : "The document it names is not released.";
+  if (named.artifact === t.artifact) {
+    return "A document cannot call for one of its own kind.";
+  }
+  const once = marketingLifecycleRow(named.artifact as MarketingArtifactId)
+    ?.cadence === "once";
+  const periods = once ? [""] : [t.period, before(t.period)];
+  return periods.some((p) => seen.released.has(
+    `${named.artifact}/${named.version}/${p}`)) ? null
+    : "The document it names is not released for this period or the last.";
+}
+
+/** One answer for each trigger, by its place in the list: a start, or
+ * the reason it is not one. */
+function triggered(index: MarketingStartIndex, seen: Seen, f: F): Out {
+  const out: Out = { steps: [], blocked: [] };
+  (f.triggers ?? []).forEach((raw, i) => {
+    const p = marketingParse(MarketingTrigger, raw);
+    const no = (why: string, t?: Trigger) => out.blocked.push({
+      trigger: i, ...(t ? { artifact: t.artifact as MarketingArtifactId,
+        period: t.period, key: t.key } : {}), why });
+    if (!p.ok) return no(`Trigger ${i + 1} does not read.`);
+    const t = p.data;
+    const why = trouble(t, seen, f);
+    if (why !== null) return no(why, t);
+    const doc = { artifact: t.artifact as MarketingArtifactId,
+      period: t.period, key: t.key };
+    const id = marketingIdentity(doc);
+    const first = seen.dups.get(id);
+    if (first !== undefined) {
+      return no(`The same as trigger ${first + 1}.`, t);
+    }
+    seen.dups.set(id, i);
+    if (seen.made.has(id)) return no("Already made.", t);
+    if (!may(doc.artifact, f)) return no(f.hold === "no-plan"
+      ? "No approved plan yet, and this does not lead to one."
+      : "The service is paused.", t);
+    const gate = marketingStartCheck(doc.artifact, index,
+      options(f, null, { period: t.period, key: t.key }));
+    if (!gate.ok) {
+      return no("Not ready: " + gate.missing.map((m) => m.artifact)
+        .join(", ") + ".", t);
+    }
+    const e = marketingCatalogueEntry(doc.artifact)!;
+    out.steps.push({ kind: "start", ...doc, version: 1, by: e.producer });
+  });
+  return out;
 }
 
 /** What comes next for a client: every step open now, with who takes
  * it, and the documents that cannot move and why. A document that
  * starts by itself (once, monthly, weekly, quarterly) starts when its
  * gate opens; every other starts only from a trigger. Nothing starts
- * at level 0 or out of scope. A signed-off document is client-approved,
+ * while paused or out of scope. A signed-off document is client-approved,
  * released under a standing release that covers it, or shown by its
  * producer. The same documents in any order give the same list. */
 export function marketingNextSteps(
@@ -237,11 +304,15 @@ export function marketingNextSteps(
   }
 }
 
-function assemble(have: D[], f: F): MarketingNextAnswer {
+function assemble(have: D[], given: z.output<typeof Facts>):
+  MarketingNextAnswer {
+  const f: F = given.level === 0 && given.hold === "no-plan"
+    ? { ...given, closure: marketingPlanClosure(given) } : given;
   const live = marketingCurrent(have);
+  const index = marketingStartIndex(live);
   const moves = live.map((d) => marketingMovesFor(d, f));
-  const t = triggered(have, live, f);
-  const starts = selfStarts(live, f).filter((s) => may(s.artifact, f));
+  const t = triggered(index, seenOf(have), f);
+  const starts = selfStarts(live, index, f);
   return { ok: true,
     steps: [...moves.flatMap((m) => m.steps).sort(compare),
       ...[...starts, ...t.steps].sort(compare)],

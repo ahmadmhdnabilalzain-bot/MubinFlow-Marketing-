@@ -1,10 +1,19 @@
 # Scoring sheet for a motion specification or a render
 
-Read when scoring a motion piece one to ten per line, with written
-anchors at 2, 5 and 8. The rules are those of video-editing
-`scoring-sheet.md`; this file adds the lines for motion and says which
-area of the quality bar each feeds. A score supports the verdict; it
-does not replace the hard gates. All anchors are [judgment]. Notes that
+**This sheet scores motion work only. It is not a score of the piece.**
+A finished piece is judged against reference pieces from leading brands
+of its category by someone who did not make it
+(`docs/standards/quality-bar.md`); until that comparison is made the
+piece has no score for craft, however high the lines below are. A
+motion line at 8 says the lettering, timing or layout met its measures;
+it never says the piece is good, and the maker's scores are not the
+recorded score.
+
+Read when scoring motion work one to ten per line, with written anchors
+at 2, 5 and 8. The rules are those of video-editing `scoring-sheet.md`;
+this file adds the lines for motion and says which area of the quality
+bar each feeds. A score supports a verdict on the motion work and does
+not replace the hard gates. All anchors are [judgment]. Notes that
 follow a score use [feedback-notes.md](feedback-notes.md).
 
 ## Rules (as in video-editing scoring-sheet.md)
@@ -22,10 +31,11 @@ follow a score use [feedback-notes.md](feedback-notes.md).
    until then). Arabic lettering always needs a person
    (`person to confirm`).
 4. A line at 3 or below returns the piece for that line.
-5. Sign-off share: no hard gate failed, every line at 6 or more, none
-   `not scored` or provisional, and a total of at least 78 per cent of
-   the points scored (the same share as 85 of 110). The quality bar's
-   pass mark replaces this for release (`docs/standards/quality-bar.md`).
+5. The motion work meets its floor when no hard gate failed, every line
+   is at 6 or more, none is `not scored` or provisional, and the total
+   is at least 78 per cent of the points scored (the same share as 85
+   of 110). That is a floor under the comparison with reference pieces,
+   not a pass of the piece.
 
 ## Feeds the quality bar
 
@@ -38,7 +48,7 @@ delivery: lines 8 and 10. The hard gates below are the bar's critical
 failures 2 (product wrong), 4 (private information), 5 (restriction
 broken) and 8 (text changes the meaning), plus the motion-specific ones.
 
-## Hard gates (a fail is not accepted whatever the total)
+## Hard gates (a fail returns the work whatever the total)
 
 1. A secret or personal data readable in any frame.
 2. A product, feature, screen or figure shown wrongly.
@@ -176,6 +186,6 @@ note says so.
 ## Totals
 
 Add the scored lines. A line not scored is removed and the total is read
-as a share of the points of the lines scored. For release the quality
-bar's rules apply (its pass mark, its critical failures, and its rule
-that an area with an unscored feeder is not scored).
+as a share of the points of the lines scored. The total is a measure of
+the motion work. The piece's score is the quality bar's, made by a
+reviewer who did not make it, with the reference comparison.

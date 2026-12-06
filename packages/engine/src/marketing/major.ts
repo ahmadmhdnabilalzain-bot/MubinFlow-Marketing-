@@ -17,9 +17,13 @@ export const MARKETING_MAJOR_REASONS = MARKETING_RULES.majorStrategy.any.length;
 
 /** True when any of the five reasons for a major strategy holds. */
 export function marketingIsMajor(f: MarketingMajorFacts): boolean {
-  return f.firstStrategy
-    || f.changesPositioning
-    || Math.abs(f.budgetChange) >= MARKETING_BUDGET_SHARE
-    || f.regulatedSector
-    || f.largestAccount;
+  try {
+    return f.firstStrategy
+      || f.changesPositioning
+      || Math.abs(f.budgetChange) >= MARKETING_BUDGET_SHARE
+      || f.regulatedSector
+      || f.largestAccount;
+  } catch {
+    return true;
+  }
 }

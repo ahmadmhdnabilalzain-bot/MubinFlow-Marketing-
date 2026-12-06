@@ -48,30 +48,47 @@ area; mark width; text contrast; the crop test. The first moving frames
 (f1 to f12) change something small: the hook is not animating
 in from nothing.
 
-## Drawing a product honestly in code
+## A drawn product is a layout sketch
 
-Best: use the client's own photograph or packshot as the product, cut
-out, and let code supply light, shadow and motion. Draw it only when no
-usable picture can serve (a turn, a pack opening, a reveal in
-parts); then:
+A product film is made from the client's photographs or footage of the
+product, or from photoreal shots generated on the client's own product
+pictures ([media-generation](../media-generation/SKILL.md)), with
+motion design dressing and assembling them. A product drawn in vector is
+a **layout sketch**: it places the product, fixes its scale, timing and
+position in the frame, and stands in until real picture material
+replaces it. It is never the finished product shot, unless illustration
+is the brand's documented style (the guidelines say so in words).
+
+What replaces each drawn part in a finished piece:
+
+- The drawn product (a pack, a cup, a box): the client's photograph cut
+  out, or footage, or a generated shot built on the client's pictures.
+- The drawn floor, light and shadow: the real floor and light of the
+  photograph or footage; code adds only a contact shadow that matches it.
+- Drawn steam, smoke, liquid, hands, a door, a scene: footage, or a
+  generated shot; particles over the client's real photograph only.
+- A stand-in mark: the client's logo file.
+
+Where only the sketch exists, say so on the spec and on the piece (an
+animatic, not a film), and put the missing material on the open list with
+who supplies it. When a sketch must also carry the product's truth until
+then, follow these steps:
 
 1. **Source**: the client's photograph and any packaging artwork. If neither
    exists, stop and ask; do not invent a bag. A stand-in is labelled
    "stand-in" on the open list and never released as final.
 2. **Proportions**: measure width to height, the cap, handle, seams and
-   folds from the photograph; the drawn silhouette matches within 2 per
-   cent.
+   folds from the photograph; the sketch's silhouette matches within 2
+   per cent.
 3. **Colour**: sample the main colours from the photograph (not from
-   memory) and the brand sheet; use them as hex values; tones for light
-   and shadow are derived from them
-   ([depth-and-richness.md](depth-and-richness.md)).
+   memory) and the brand sheet; use them as hex values.
 4. **Label and mark**: placed from the supplied artwork, never redrawn. A
    mark that exists as a file is used as that file. A mark that does not
    exist as a file is a stand-in, labelled, and the open list asks the client
    for the file.
 5. **Features**: every feature drawn exists on the product; none added;
    the count of visible features is the photograph's.
-6. **Overlay test**: render the drawn product at the photograph's size and
+6. **Overlay test**: render the sketch at the photograph's size and
    compare: silhouette overlap (intersection over union) at least 0.92 and
    mean colour difference of the body within 6 per cent per channel.
    [judgment]
@@ -79,19 +96,22 @@ parts); then:
    (`held for a person`).
 A product shown wrongly is a hard gate on the scoring sheet.
 
-## Worked example
+## Worked example (a layout sketch)
 
-Rimal Roastery. Case: bean, drum, box, door; no bag, no cup, drawn
-stand-in marks. Now: frame 0 shows the client's bag photograph cut out,
-520 px wide, 48 per cent of the frame's width and 17 per cent of its
-area, standing on a tan floor, with the hook "Roasted / Monday." at 160 px
-over a ghost bean, and the real mark file top left at 160 px wide.
-Cover sentence: "A coffee roaster says its coffee is roasted
-on Monday." The bean, drum, box and door are kept as supporting shots; the
-box is redrawn from the bag-and-box photograph with the overlay test
-(IoU 0.94, colour within 4 per cent). The mark as a file is not on
-record: the spec's open list asks Rimal for it, and the stand-in is
-labelled.
+Rimal Roastery. The case: a bean, a drum, a box and a door drawn in
+vector; no bag, no cup, drawn stand-in marks. A finished piece would
+show the client's bag. This sketch places it: frame 0 holds a cut-out
+slot for the bag photograph, 520 px wide, 48 per cent of the frame's
+width and 17 per cent of its area, standing on a tan floor; the hook
+"Roasted / Monday." at 160 px; the mark slot top left at 160 px wide.
+Cover sentence: "A coffee roaster says its coffee is roasted on
+Monday." In the finished piece: the bag slot takes the client's bag
+photograph (cut out, lit by the photograph's own light); the tan floor
+takes the photograph's real floor or a generated floor under the bag; the
+drum, box and door shots are replaced by footage or photoreal generated
+shots built on the client's pictures, or cut; the mark slot takes the
+client's logo file. The open list asks Rimal for the bag photographs,
+box photographs and the logo file.
 
 ## Failure modes
 
@@ -100,3 +120,5 @@ labelled.
 - A product drawn from memory with a wrong cap or proportion.
 - A redrawn logo shipped as the real one.
 - Hook words that fade in over a blank first frame.
+- A drawn sketch delivered as a finished product film
+  ([code-or-generation.md](code-or-generation.md), failure modes).

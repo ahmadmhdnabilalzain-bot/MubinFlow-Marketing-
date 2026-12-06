@@ -9,11 +9,14 @@ import * as conditions from "../../src/marketing/conditions";
 import * as moves from "../../src/marketing/lifecycle-moves";
 import * as triggers from "../../src/marketing/triggers";
 import * as statusRelease from "../../src/marketing/status-release";
+import * as status from "../../src/marketing/status";
+import * as major from "../../src/marketing/major";
 
 /** Every export of every file this unit owns, found by iterating the
  * modules, so a new export is fuzzed without anyone adding it here. */
 const modules: Record<string, Record<string, unknown>> = { common, gates,
-  lifecycle, level, scope, conditions, moves, triggers, statusRelease };
+  lifecycle, level, scope, conditions, moves, triggers, statusRelease,
+  status, major };
 
 /** Objects that throw when they are read, in every way one can be. */
 const boom = () => { throw new Error("hostile"); };

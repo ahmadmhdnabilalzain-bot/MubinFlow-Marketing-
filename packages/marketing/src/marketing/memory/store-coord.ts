@@ -3,7 +3,7 @@
 // Each step that decides is one synchronous run after the clock is
 // read, so calls made at the same instant are decided one at a time.
 import {
-  Id, MarketingClientId, MarketingInvoiceNumber as InvoiceNumber,
+  MarketingClientId, MarketingId, MarketingInvoiceNumber as InvoiceNumber,
 } from "@payroll/contract";
 import {
   marketingHolds, marketingOk, marketingRefuse, type MarketingClock,
@@ -74,7 +74,7 @@ function invoices(clock: MarketingClock): Pick<Coord, "issueInvoiceNumber"> {
       if (!marketingHolds(cap, "billing")) return denied();
       const { issuer, year, client, charge } = input ?? {} as never;
       if (!MarketingClientId.safeParse(client).success
-        || !Id.safeParse(charge).success) {
+        || !MarketingId.safeParse(charge).success) {
         return bad("a client and a charge");
       }
       const at = await nowMs(clock);

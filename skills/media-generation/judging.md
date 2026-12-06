@@ -60,7 +60,9 @@ the sheet.
    asked (frames). Portrait video can show subtitles even when not
    asked [S23]. Frames are sampled: a clean sample does not prove the
    frames between; say so.
-3. Product identity in the sampled frames: shape, colour family and
+3. Product identity in the sampled frames (a hard rule: a frame in
+   which the product's shape, label or colour is wrong is a failed
+   attempt, product-fidelity.md): shape, colour family and
    print position match the reference in first, middle and last
    samples. Fidelity in motion is a viewer or person item.
 4. No real person's likeness without consent on file.
@@ -74,6 +76,15 @@ the sheet.
    a gate on a raw generated file: a file that is only too loud or
    too quiet is set in the edit.
 8. Clean space is empty in every sampled frame.
+
+## Layers and craft
+
+- A music bed alone is unfinished: every layer the sheet names
+  (music with a licence, designed effects, room tone, voice where
+  needed) must be present, sound-finish.md.
+- A piece has no craft score until the viewer or a person has made the
+  side-by-side with the named reference pieces (reference-method.md).
+  The checklist is the floor under the question, not the answer.
 
 ## Step 2: checks the samples can show
 

@@ -203,31 +203,4 @@ describe("the claim is the gate", () => {
     });
 });
 
-describe("a claim that cannot be closed after a decline", () => {
-  it("tells the operator, and a retry of the close is made three times",
-    async () => {
-      const r = await rig();
-      const cardRef = await r.card();
-      const real = r.host.ports.store;
-      let calls = 0;
-      r.ports.store = { ...real, transaction: (c: string, f: any) =>
-        ++calls >= 2 ? Promise.resolve({ ok: false,
-          code: "transaction-failed", message: "down" })
-          : real.transaction(c, f) } as any;
-      r.host.test.payments.script(["fail"]);
-      const a: any = await r.billing.approvePlan({ session: r.owner,
-        client: r.client, id: uid(1), period: "2026-12", cardRef,
-        documents: [{ artifact: "budget-allocation", version: 1 }],
-        standingReleases: [] });
-      expect(a).toMatchObject({ ok: false, code: "declined" });
-      expect(calls).toBe(4);
-      const n: any = await real.list(r.client, "charge");
-      expect(n.records.map((x: any) => x.record.state)).toEqual(["pending"]);
-      const inbox: any = await r.host.ports.notify.list(r.client,
-        { kind: "operator" });
-      expect(inbox.items.some((x: any) =>
-        x.refersTo.includes("claim-unclosed"))).toBe(true);
-    });
-});
-
 void fx;

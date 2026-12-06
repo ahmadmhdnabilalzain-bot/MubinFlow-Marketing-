@@ -1,6 +1,7 @@
 // A paid media call, and the customer material the module is given.
 import { z } from "zod";
-import { Id, IsoDate, Timestamp, text } from "./primitives";
+import { IsoDate, Timestamp, text } from "./primitives";
+import { MarketingId } from "./marketing-id";
 import {
   MarketingClientId,
   MarketingFileRef,
@@ -44,7 +45,7 @@ const UNCHARGED = ["failed", "refused", "cancelled"];
  * operator's attempt decision by id; at most one of each. */
 export const MarketingJobVia = z.strictObject({
   release: MarketingOperatorRelease.optional(),
-  decision: Id.optional(),
+  decision: MarketingId.optional(),
 }).refine((v) => v.release !== undefined || v.decision !== undefined,
   { message: "a release or a decision" });
 
@@ -111,9 +112,9 @@ function checkState(j: Job, ctx: Ctx) {
 
 /** One paid call that produces or changes media, with its cost. */
 export const MarketingMediaJob = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
-  piece: Id,
+  piece: MarketingId,
   step: MarketingMediaStep,
   stepId: MarketingStepId,
   component: text(1, 80),
@@ -130,7 +131,7 @@ export const MarketingMediaJob = z.strictObject({
   actualCost: MarketingUsdMicros.optional(),
   state: MarketingMediaJobState,
   result: MarketingFileRef.optional(),
-  asset: Id.optional(),
+  asset: MarketingId.optional(),
   createdAt: Timestamp,
 }).superRefine((j, ctx) => {
   checkAttempt(j, ctx);
@@ -150,7 +151,7 @@ export const MarketingMaterialPermission = z.strictObject({
 
 /** A customer's own material, and whether it may be used. */
 export const MarketingCustomerMaterial = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   kind: z.enum(["testimonial", "customer-content"]),
   file: MarketingFileRef,

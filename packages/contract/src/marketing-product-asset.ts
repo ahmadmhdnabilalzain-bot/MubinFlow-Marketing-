@@ -1,11 +1,13 @@
 // An approved piece of media: the master kept for a while, a light
 // preview while it is in the client's library, and a file per place.
 import { z } from "zod";
-import { Id, IsoDate, Timestamp, text } from "./primitives";
+import { IsoDate, Timestamp, text } from "./primitives";
+import { MarketingId } from "./marketing-id";
 import { MarketingAgentId } from "./marketing-org";
 import {
   MarketingClientId,
   MarketingFileRef,
+  MarketingHash,
   MarketingMediaKind,
   MarketingPlatformId,
   marketingData,
@@ -44,6 +46,7 @@ type Asset = {
   masterProfile: z.infer<typeof MarketingOutputProfile>;
   preview?: z.infer<typeof Preview> | undefined;
   signOff?: unknown;
+  hash?: string | undefined;
   usedIn: string[];
   destinations: z.infer<typeof Destination>[];
 };
@@ -120,6 +123,9 @@ function checkState(a: Asset, ctx: Ctx) {
   }
   const sent = a.state === "scheduled" || a.state === "published";
   if (sent && !a.signOff) fail(ctx, ["signOff"], "no sign-off");
+  if (a.signOff && !a.hash) {
+    fail(ctx, ["hash"], "an accepted asset holds the hash of its file");
+  }
   if (a.state === "scheduled" && (a.destinations.length === 0 || all)) {
     fail(ctx, ["state"], "scheduled: some destinations wait, none all live");
   }
@@ -137,14 +143,16 @@ function checkState(a: Asset, ctx: Ctx) {
 }
 
 /** One approved piece of media, its files and its life. It links to
- * the job whose result was accepted. Key: its id. */
+ * the job whose result was accepted. `hash` is the hash of the full
+ * file: required once the asset is signed off, optional before. Key: its id. */
 export const MarketingMediaAsset = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
-  piece: Id,
-  job: Id,
+  piece: MarketingId,
+  job: MarketingId,
   kind: MarketingMediaKind,
   master: MarketingFileRef.optional(),
+  hash: MarketingHash.optional(),
   masterProfile: MarketingOutputProfile,
   masterDeletedOn: IsoDate.optional(),
   masterKeptUntil: IsoDate.optional(),
@@ -154,7 +162,7 @@ export const MarketingMediaAsset = z.strictObject({
   inLibrary: z.boolean(),
   signOff: z.strictObject({ by: MarketingAgentId, at: Timestamp })
     .optional(),
-  usedIn: z.array(Id),
+  usedIn: z.array(MarketingId),
   removeBy: z.strictObject({
     date: IsoDate,
     reason: z.enum(["client-left", "platform-retention-rule"]),
