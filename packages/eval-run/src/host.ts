@@ -1,4 +1,4 @@
-// The recording host: the product's ten tools as a test sees them.
+// The recording host: the product's twelve tools as a test sees them.
 // Input is checked with the contract's own schema, so a malformed call
 // is refused as the real host refuses it. A well-formed call is
 // recorded and answered as the real host would, but nothing is kept,
@@ -35,7 +35,7 @@ function says(name: string, input: unknown): unknown {
 }
 
 const REFUSED = new Set(["artifact_read", "platform_read",
-  "intake_read", "media_render"]);
+  "intake_read", "media_render", "public_read"]);
 
 function issues(error: { issues: { path: PropertyKey[]; code: string;
   message: string }[] }): string {

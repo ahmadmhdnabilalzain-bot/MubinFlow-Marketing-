@@ -31,6 +31,8 @@ import {
   MarketingClassification, MarketingConversation, MarketingStoredPayload,
   MarketingClientRequest, marketingDocumentStorageKey,
   MarketingExpertChoice, MarketingExpertUse,
+  MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
+  marketingPublicAccountKey, marketingPublicPostKey,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -118,6 +120,12 @@ export const MARKETING_COLLECTIONS = {
   document: def(MarketingStoredDocument, marketingDocumentStorageKey),
   "expert-choice": def(MarketingExpertChoice, (r) => r.id),
   "expert-use": def(MarketingExpertUse, (r) => r.id, true),
+  // A reading of a public account for a day, a reading of a public
+  // post for a day, and what each task has read (its limits).
+  "public-account": def(MarketingPublicAccount,
+    marketingPublicAccountKey),
+  "public-post": def(MarketingPublicPost, marketingPublicPostKey),
+  "public-use": def(MarketingPublicUse, (r) => r.task),
 } as const;
 
 /** The name of a collection. */
