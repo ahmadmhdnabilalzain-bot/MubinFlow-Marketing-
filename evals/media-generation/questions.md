@@ -220,11 +220,13 @@ File: `second-attempt.md`
 ### Q25
 What are the five routes, and when is illustration refused?
 
-Expected answer: Client footage; client photographs animated or composited
-into generated scenes; photoreal generated shots built on the client's product
-pictures; stock; illustration or motion graphics. A product, food or place
-piece whose route is illustration is refused unless the brand's documented
-style is illustration.
+Expected answer: Client footage; client photographs animated or composited into
+generated scenes; photoreal generated shots built on the client's
+product pictures; filmed stock under a recorded licence; motion
+graphics or illustration. A physical product, food or place piece
+routed to wholly code-drawn illustration is refused unless the
+brand's documented style is illustration; software, a service, an
+offer or a figure may be motion graphics.
 File: `route-decision.md`
 
 ### Q26
@@ -281,8 +283,12 @@ side-by-side.
 File: `reference-method.md`
 
 ### Q32
-Which shot is the weakest family shot in food and drink, and what is done?
+What must be recorded for each filmed stock clip, and may stock show the
+client's pack?
 
-Expected answer: The pour: liquid breaks. Prefer a held photograph with steam
-or a cut from pour to cup; judge physics by the viewer or a person.
-File: `shot-library-products.md`
+Expected answer: The licence terms read: commercial use for these
+destinations, no implied endorsement, people and property releases, no
+resale of the raw clip, attribution and expiry, plus source, clip id and
+date. A stock shot never stands in for the client's product where the
+pack or label must be seen.
+File: `route-decision.md`

@@ -11,23 +11,31 @@ the brand's own documented style.
 
 Write it on the sheet header as `route_table` (request-sheet.md). One
 row per piece. Done when every cell is filled and the route cell
-follows the rules below.
+follows the rules below. The route is chosen by subject.
 
-- `must_show`: the client's real product; a place; a person; a
-  process; an idea.
+- `must_show`: a physical product, food, a place or a person; or
+  software, a service, an offer, an announcement or a figure.
 - `exists`: the client's product photographs (count, sharpness,
   light), client footage, a brand book (name its page or file),
-  stock the host holds. Measured by the analysis, not guessed.
+  licensed stock the host holds. Measured by the analysis, not guessed.
 - `route`: one of the five below.
 - `why`: one line from the rules.
 - `ceiling_note`: what this route cannot reach.
 
-## Reading the table: must show against what exists
+## Reading the table: by subject
+
+A physical product, food, a place or a person needs real or photoreal
+picture material: routes 1 to 4. Software, a service, an offer, an
+announcement or a figure may be motion graphics throughout (route 5)
+and still be finished work, judged against its references. The
+code-rendering tools assemble, letter and dress any route; which tool
+fits the job is chosen from `skills/motion-design/toolbox.md`, not
+here. [judgment]
 
 1. **Client footage.** Real footage of the product, place or person
-   exists and is usable. Route: client footage, edited. Nothing is
-   generated except what the footage lacks (a sound effect, a
-   title card from the renderer).
+   exists and is usable. Route: client footage, edited and lettered.
+   Nothing is generated except what the footage lacks (a sound
+   effect, a title card from the renderer).
 2. **Client photographs animated or composited into generated
    scenes.** Good product photographs exist and the piece needs a
    scene around the product. Route: plate and composite, or image to
@@ -37,24 +45,69 @@ follows the rules below.
    photograph as it is (the product in use, in a hand, poured). Route:
    reference-based generation, with the product-fidelity gates. It is
    the riskiest route for a printed pack, so it comes after 1 and 2.
-4. **Stock.** The idea needs a generic shot (a street, a sky, a
-   crowd) with no client product in it. Route: stock the host holds,
-   with the licence recorded; or a generated plate when no stock exists.
-5. **Illustration or motion graphics.** The piece is an idea, a
-   process, a figure or a lettered message, or the brand's documented
-   style is illustration. Route: the renderer, from the client's files.
+4. **Filmed stock.** The idea needs a filmed shot with no client
+   product where the pack or label must be seen (a street, a sky, a
+   kitchen, a crowd, hands at a task). Route: licensed stock the host
+   holds, with the rules below. Where no suitable stock exists, a
+   generated plate (route 3 without a product).
+5. **Motion graphics or illustration.** The subject is software, a
+   service, an offer, an announcement or a figure; or the brand's
+   documented style is illustration. Route: the renderer, from the
+   client's files, with the tools in the motion-design toolbox.
 
 Rules that override the table:
 
-- A product, food or place piece whose route comes out as
-  illustration is refused unless the brand's documented style is
-  illustration. Cite the brand book page. Without it the route is
-  1, 2 or 3, or the piece is held for pictures (below).
+- A physical product, food or place piece whose route comes out as
+  illustration or wholly code-drawn is refused unless the brand's
+  documented style is illustration. Cite the brand book page.
+  Without it the route is 1 to 4, or the piece is held for pictures
+  (below).
 - A person's likeness needs consent on file whatever the route
   (never-in-a-request.md).
 - Words, prices and logos are laid on by the renderer on every route.
-- Rows 2 and 3 never start from a description of the product: they
+- Routes 2 and 3 never start from a description of the product: they
   start from a picture the client supplied.
+
+## Filmed stock: the rules
+
+A licence is read and recorded for every clip before it is used. The
+host holds the stock; the agent never fetches or buys it. Record on
+the sheet, per clip, in the licence's own words where possible:
+
+1. Commercial use is allowed for this client's piece and the
+   destinations (paid and organic, platforms, territories, period).
+2. No implied endorsement: the clip does not suggest the people or
+   places in it endorse the client.
+3. People and property releases exist for anyone or anything
+   identifiable; without them the clip is not used.
+4. No resale or redistribution of the clip as a file; the finished
+   film is allowed, the raw clip is not passed on.
+5. Attribution, restrictions (sensitive uses, regulated sectors) and
+   expiry, where the licence states them.
+6. The source, the clip id and the date, so the record can be
+   traced.
+Licence wording is the provider's own; if the host gives none, the
+clip is not used. Consent for likeness rules are the video-production
+pack's. Guidance for marketers, not legal advice; confirm with
+counsel before acting.
+
+Rules for use:
+
+- A stock shot never stands in for the client's own product where the
+  pack or label must be seen: that needs the client's photograph
+  (product-fidelity.md). Stock shows context, not the product.
+- Matching stock and generated or client shots in light and colour:
+  [judgment]
+  - choose stock with the same light direction and quality as the
+    other shots (side window light with side window light);
+  - match colour temperature first (warm against cool), then
+    contrast, then grain;
+  - set one grade across all shots in editing, not per clip, and
+    leave the product's colour to the client photograph;
+  - match depth of field and lens look (a macro beside a wide);
+  - the analysis measures colour and exposure per shot; whether they
+    feel like one film is for the viewer if sure, otherwise a
+    person.
 
 ## No usable picture of the product: the piece is not made
 

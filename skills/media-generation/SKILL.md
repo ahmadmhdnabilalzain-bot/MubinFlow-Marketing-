@@ -52,13 +52,13 @@ absent report holds the piece (judging.md).
 
 ## Operating principles
 
-1. Fill the route table first (route-decision.md): what the piece
-   must show against what exists. A product, food or place piece is
-   never drawn wholly in code unless illustration is the brand's
-   documented style, and never made from a description: with no
-   usable picture it is held and the client is asked for pictures.
-   If a template render from the client's pictures does the job, do
-   that (fallbacks.md).
+1. Fill the route table first (route-decision.md), by subject: a
+   physical product, food, place or person needs real or photoreal
+   picture material (client footage or photographs, generated shots
+   built on them, or licensed filmed stock), never code drawing alone
+   unless illustration is the brand's style; software, a service, an
+   offer or a figure may be motion graphics. With no usable picture
+   the piece is held and the client asked for pictures.
 2. Never ask a model for words, logos or Arabic lettering. The
    renderer lays them on from the client's files, so leave clean
    space (never-in-a-request.md).
