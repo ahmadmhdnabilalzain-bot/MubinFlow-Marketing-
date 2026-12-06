@@ -1760,3 +1760,30 @@ The owner's words are in
   Official ways come first: a search interface, maps, a rival's
   own website through `site_look`, YouTube's interface, and
   Instagram's business discovery under the client's grant.
+
+### 4ax. Rivals: the five leaders of the field in the city (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-43.md`.
+
+- **The rule.** For every client the agency names the five
+  strongest businesses of the client's field in the client's
+  city, and measures the client's content against them. The bar
+  is set by leaders, whose pages are made with care.
+- **How the lead builds it.** The five are chosen on evidence a
+  reader can check (standing in maps and reviews, in search, in
+  press and awards, the size of their following), each with its
+  source, and the client confirms the list. Two refinements the
+  lead adds and has told the owner: the five are the benchmark
+  for quality; the businesses the client's own customers choose
+  between are listed beside them where they differ, because a
+  plan must also win those customers; and where the field's
+  leaders in the city post weak content, the strongest of the
+  field in the region or the world are named for content alone
+  (4ag: "the top five companies of that field in the world").
+- **Then the agents plan together.** The study goes to the
+  disciplines before the strategy is signed: the assessments and
+  the recommendation of 4at are that sitting. Each idea must say
+  what the leaders post and what this is that they do not (4ao).
+- **How their pages are read** waits on scout SG and the owner's
+  decision on tools the platforms do not allow (4aw).
