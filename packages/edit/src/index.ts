@@ -13,3 +13,12 @@ export { EDIT_TOOLS as MARKETING_EDIT_TOOLS, EDIT_TOOL_LIMITS
   from "./tools";
 export { refuse as marketingEditRefuse, NEEDS as MARKETING_EDIT_NEEDS }
   from "./refuse";
+export { draftEngine as marketingEditDraftEngine } from "./finishing";
+export type { FinishingEngine as MarketingEditEngine } from "./finishing";
+export { fromOtio as marketingEditFromOtio } from "./otio";
+export { toFcpxml as marketingEditToFcpxml, fromFcpxml
+  as marketingEditFromFcpxml } from "./fcpxml";
+export { toEdl as marketingEditToEdl, fromEdl as marketingEditFromEdl }
+  from "./edl";
+export { toCdl as marketingEditToCdl, fromCdl as marketingEditFromCdl }
+  from "./cdl";

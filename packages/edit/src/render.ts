@@ -15,8 +15,11 @@ import { loudnessOf, probeSource, type SourceInfo } from "./probe";
 import { videoTrack, type Refusal, type Timeline } from "./timeline";
 
 export type Mode = "stills" | "draft" | "final";
+export type EngineTag = { id: string; tier: "draft" | "professional";
+  note: string };
 
-export type Rendered = { ok: true; mode: Mode; file: string | null;
+export type Rendered = { ok: true; mode: Mode; engine?: EngineTag;
+  file: string | null;
   frames: { path: string; atMs: number }[]; measures: {
     frames: number; seconds: number; width: number; height: number;
     fps: number; bytes: number | null; loudnessLufs: number | null;

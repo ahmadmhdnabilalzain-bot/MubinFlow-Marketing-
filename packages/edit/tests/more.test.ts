@@ -7,6 +7,7 @@ import { conformClip } from "../src/conform";
 import { layout } from "../src/layout";
 import { lookAt } from "../src/look";
 import { MARKETING_EDIT_NEEDS, marketingEditRefuse } from "../src/index";
+import { draftEngine, type FinishingEngine } from "../src/finishing";
 import { createEditService, type EditFiles } from "../src/service";
 import { ease, speedAt } from "../src/speed";
 import { readTimeline, videoTrack, type Timeline } from "../src/timeline";
@@ -112,7 +113,8 @@ describe("the service behind the tools", () => {
     expect(bad).toMatchObject({ ok: false, kind: "relight" });
     const st = await svc.render({ piece: "p1", timeline: r.timeline,
       mode: "stills", times: [0.5, 1.5] });
-    expect(st).toMatchObject({ ok: true });
+    expect(st).toMatchObject({ ok: true, draft: true,
+      engine: { id: "ffmpeg-draft", tier: "draft" } });
     expect((st as { frames: unknown[] }).frames).toHaveLength(2);
     expect(fs.existsSync(OUT)).toBe(true);
   });
@@ -144,6 +146,25 @@ describe("the service behind the tools", () => {
       why: "better framing of the move" } });
     expect((ch as unknown as { timeline: { decisions: unknown[] } })
       .timeline.decisions).toHaveLength(1);
+  });
+
+  it("takes another engine behind the same interface", async () => {
+    const dir = work("service-engine");
+    const calls: string[] = [];
+    const engine: FinishingEngine = { ...draftEngine, info: { id: "pro",
+      tier: "professional", note: "stand-in for the test" },
+    render: async (t, o) => { calls.push("render");
+      const r = await draftEngine.render(t, o);
+      return r.ok ? { ...r, engine: engine.info } : r; } };
+    const svc = createEditService({ files: port(dir), work: dir, engine });
+    const base = plain(["a1"]);
+    const timeline = { ...base, sources: base.sources.map((s) => ({ ...s,
+      path: `set/${s.id}` })) };
+    const r = await svc.render({ piece: "p3", timeline, mode: "stills",
+      times: [0.5] });
+    expect(r).toMatchObject({ ok: true, draft: false,
+      engine: { id: "pro", tier: "professional" } });
+    expect(calls).toEqual(["render"]);
   });
 
   it("refuses input outside its bounds", async () => {

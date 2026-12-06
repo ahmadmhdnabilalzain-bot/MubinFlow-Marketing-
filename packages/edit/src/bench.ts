@@ -5,11 +5,14 @@ import path from "node:path";
 import { autoExpose, gradeSchema, matchGrade, type GradeIn, type Mask }
   from "./grade";
 import { measureSpan } from "./look";
-import { tryChange, type Change } from "./review";
+import { draftEngine, type Env as BaseEnv, type FinishingEngine }
+  from "./finishing";
+import type { Change } from "./review";
 import { distance } from "./stats";
 import { videoTrack, type Timeline } from "./timeline";
 
-type Env = { base: string; work: string };
+type Env = BaseEnv & { engine?: FinishingEngine };
+const eng = (e: Env): FinishingEngine => e.engine ?? draftEngine;
 
 const clipOf = (t: Timeline, id: string) => {
   const c = (videoTrack(t)?.items ?? []).find((x) => x.id === id);
@@ -22,13 +25,13 @@ const srcFile = (t: Timeline, e: Env, id: string) => path.resolve(e.base,
 
 /** A primary correction for one clip. */
 export const setGrade = (t: Timeline, e: Env, clip: string,
-  grade: GradeIn): Promise<Change> => tryChange(t, e.base, e.work, clip,
+  grade: GradeIn): Promise<Change> => eng(e).change(t, e, clip,
   { grade: gradeSchema.parse(grade) });
 
 /** A look (a table) over the whole film, shown on one clip. */
 export const setLook = (t: Timeline, e: Env, clip: string,
-  look: NonNullable<Timeline["look"]>): Promise<Change> => tryChange(t,
-  e.base, e.work, clip, {}, { ...t, look });
+  look: NonNullable<Timeline["look"]>): Promise<Change> =>
+  eng(e).change(t, e, clip, {}, { ...t, look });
 
 /** Brightens (or darkens) a clip to a target without clipping. */
 export async function expose(t: Timeline, e: Env, clip: string,
@@ -36,7 +39,7 @@ export async function expose(t: Timeline, e: Env, clip: string,
   const c = clipOf(t, clip);
   const m = await measureSpan(srcFile(t, e, clip), c.in, c.out);
   const grade = autoExpose(m, o);
-  return { grade, change: await tryChange(t, e.base, e.work, clip,
+  return { grade, change: await eng(e).change(t, e, clip,
     { grade }) };
 }
 
@@ -50,7 +53,7 @@ export async function match(t: Timeline, e: Env, reference: string,
   const mr = await measureSpan(srcFile(t, e, reference), r.in, r.out);
   const mt = await measureSpan(srcFile(t, e, target), c.in, c.out);
   const grade = matchGrade(mt, mr);
-  const change = await tryChange(t, e.base, e.work, target, { grade });
+  const change = await eng(e).change(t, e, target, { grade });
   return { grade, change, distanceBefore: distance(mt, mr),
     distanceAfter: distance(change.after.measures, mr) };
 }
@@ -58,16 +61,17 @@ export async function match(t: Timeline, e: Env, reference: string,
 /** Steadies a shaky clip (two passes); shake is reported before and
  * after as a share of the frame width. */
 export const steady = (t: Timeline, e: Env, clip: string,
-  smoothing = 12): Promise<Change> => tryChange(t, e.base, e.work, clip,
+  smoothing = 12): Promise<Change> => eng(e).change(t, e, clip,
   { fix: { ...clipOf(t, clip).fix,
     stabilise: { smoothing, zoom: 0 } } });
 
 /** Cleans grain; strength 1 (light) to 10 (heavy). */
 export const denoise = (t: Timeline, e: Env, clip: string,
-  strength = 4): Promise<Change> => tryChange(t, e.base, e.work, clip,
+  strength = 4): Promise<Change> => eng(e).change(t, e, clip,
   { fix: { ...clipOf(t, clip).fix, denoise: { strength } } });
 
 /** A correction inside a soft shape only (a window, a face, a corner). */
 export const localGrade = (t: Timeline, e: Env, clip: string,
-  mask: Mask, grade: GradeIn): Promise<Change> => tryChange(t, e.base,
-  e.work, clip, { local: { mask, grade: gradeSchema.parse(grade) } });
+  mask: Mask, grade: GradeIn): Promise<Change> =>
+  eng(e).change(t, e, clip,
+    { local: { mask, grade: gradeSchema.parse(grade) } });

@@ -1,6 +1,8 @@
 import { defineConfig } from "vitest/config";
 
-/** Renders take a while: tests have their own long timeouts. */
+/** Renders take a while: long timeouts, and one test file at a time so
+ * the machine is not starved for the other packages' tests. */
 export default defineConfig({
-  test: { testTimeout: 300000, hookTimeout: 600000 },
+  test: { testTimeout: 300000, hookTimeout: 600000, fileParallelism: false,
+    maxWorkers: 1 },
 });

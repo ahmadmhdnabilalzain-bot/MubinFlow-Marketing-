@@ -1,11 +1,19 @@
 # @payroll/marketing-edit: an edit suite an agent can work
 
+> **Direction (LEDGER 4av):** FFmpeg is not the editor's engine for
+> the finished cut and grade; professional editing software, driven
+> by a program, is. This package is the editor's eyes and its plan
+> (the timeline, looking, takes, angles, beats), the forms the
+> timeline leaves in (OTIO, FCPXML, EDL), a small finishing-engine
+> interface, and FFmpeg behind it as the **draft engine** only.
+
 A film is often not one clip. This package gives an agent an editor's
 bench as data it can write and results it can look at: a timeline
 document, tools to look at footage before cutting, to choose between
 takes, to cut, to correct colour and light, to repair, and to render
-stills, then a draft, then the final. It runs on FFmpeg (as programs)
-and the studio. Proved on made-up footage the studio rendered itself.
+stills, then a draft, then the final. The draft engine runs on FFmpeg
+(as programs) and the studio. Proved on made-up footage the studio
+rendered itself.
 
 Names exported start `MarketingEdit`, `marketingEdit` or
 `MARKETING_EDIT_`.
@@ -28,7 +36,11 @@ Names exported start `MarketingEdit`, `marketingEdit` or
 - `review.ts`, `bench.ts`: before and after for every change.
 - `refuse.ts`: what needs a model or service, refused plainly.
 - `tools.ts`, `service.ts`: the three proposed tools and their service.
-- `otio.ts`: export to OpenTimelineIO JSON.
+- `otio.ts`, `fcpxml.ts`, `edl.ts`: the timeline written and read in
+  OpenTimelineIO, FCPXML 1.10 and CMX3600 forms.
+- `cdl.ts`, `interchange.ts`: a grade as ASC CDL; the view a round
+  trip must keep.
+- `finishing.ts`: the finishing-engine interface and the draft engine.
 
 ## Decisions
 
@@ -50,6 +62,48 @@ Names exported start `MarketingEdit`, `marketingEdit` or
 - **Frames are the unit.** Every clip is conformed to exactly its
   frames at the canvas size and rate; the same timeline and files
   make the same bytes (proved: equal SHA-256 from two folders).
+
+## Finishing engines
+
+`FinishingEngine` (`finishing.ts`): `conform`, `change` (any change to
+a clip, shown before and after), `grade`, `stabilise`, `render`
+(stills, draft, final). `draftEngine` is FFmpeg's and carries
+`tier: "draft"`; every render answer names the engine and says
+`draft: true`. Its grade, stabilising and denoising are for checking
+the edit and for stills and drafts: they are not offered as finished
+work. An engine for professional software (DaVinci Resolve Studio's
+scripting interface is the likeliest; scout SF decides) is a new file
+that implements the interface and is passed to `createMarketingEdit`
+as `engine`; nothing else changes. It would take the timeline and
+what a conform needs, and give back the same measures and frames.
+
+## Interchange
+
+The timeline leaves in the forms professional software reads:
+
+- **OTIO** (`toOtio`, `fromOtio`): clips with source range and media
+  reference, a time warp for speed, transitions; the whole timeline
+  is also in `metadata.mubinflow`, so it reads back identical. An
+  edit made in other software (a trimmed clip) comes back through the
+  OTIO fields.
+- **FCPXML** (`toFcpxml`, `fromFcpxml`): assets, asset-clips at their
+  offsets, time maps for speed, transitions; grades and the look
+  as metadata (FCPXML has no CDL element). It reads what it writes;
+  other tools' files are read only for their plain parts.
+- **EDL** (`toEdl`, `fromEdl`): CMX3600 events with source and record
+  timecode, the standard pair for a dissolve, `M2` for speed, the
+  clip name and source file as comments, and each grade as `ASC_SOP`
+  and `ASC_SAT`. An EDL has no frame size: the canvas is given.
+- **Grades as ASC CDL** (`toCdl`, `fromCdl`): slope (gain with
+  exposure and white balance folded in), offset (lift), power (inverse
+  gamma), saturation. Contrast about mid-gray is not in the CDL; it
+  travels beside it as its own field and is named as not carried.
+- **The look as a named LUT**: the `.cube` path in OTIO and FCPXML
+  metadata.
+
+`viewOf` is what a round trip must keep: each clip's source, in and
+out in frames, speed, the join named with its length, the grade as CDL,
+and the look. Tests write, read back and compare for all three.
 
 ## The timeline
 
@@ -90,7 +144,8 @@ and `at` (a position; omitted, it follows the last clip).
 - **Speed**: constant percent, or a ramp eased with the studio's
   curves (copied: the studio does not export `ease`), with hold and
   reverse. A clip with a ramp, a hold or a reverse has no sound.
-- **Colour**: exposure (stops), temperature, tint, contrast,
+- **Colour** (measured here; the draft engine applies it for checking
+  only): exposure (stops), temperature, tint, contrast,
   saturation, lift, gamma, gain, per clip and for the whole; `match`
   brings one shot to another by the mean and spread of each channel;
   `expose` brings the median to a target without passing a ceiling on
@@ -98,7 +153,8 @@ and `at` (a position; omitted, it follows the last clip).
   with `writeCube`, or supplied), applied with skin-coloured pixels
   kept as they were; a local correction is an ellipse or rectangle
   with a feather, inside or outside.
-- **Repair**: `steady` (two-pass), `denoise` (`hqdn3d`).
+- **Repair** (draft engine): `steady` (two-pass), `denoise`
+  (`hqdn3d`).
 - **Before and after**: every change returns a sheet (before above,
   after below) and both sets of measures.
 
@@ -124,7 +180,8 @@ its task (`render` also once the production plan is signed).
   sets of measures.
 - `edit_render`: piece; timeline; mode (`stills`, `draft`, `final`);
   times. Answers a file ref, frame refs, measures (frames, seconds,
-  bytes, loudness, SHA-256) and the plan of clips.
+  bytes, loudness, SHA-256), the plan of clips, and the engine that
+  made it with `draft: true` for the FFmpeg engine.
 
 `op` is one of `grade`, `expose`, `match`, `steady`, `denoise`,
 `local`, `look`, `takes`, `choose`, `split`, `trim`, `order`,

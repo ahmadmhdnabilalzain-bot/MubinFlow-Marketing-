@@ -10,7 +10,7 @@ import { gradeSchema } from "./grade";
 import { lookAt } from "./look";
 import { writeCube } from "./lut";
 import { refuse } from "./refuse";
-import { renderTimeline } from "./render";
+import { draftEngine, type FinishingEngine } from "./finishing";
 import { compareTakes, recordChoice } from "./takes";
 import { EditLookInput, EditRenderInput, EditTryInput,
   type EditTryInput as TryIn } from "./tools";
@@ -24,7 +24,8 @@ export type EditFiles = {
   keep(file: string, purpose: "media" | "evidence"): Promise<string>;
 };
 
-export type EditDeps = { files: EditFiles; work: string; workers?: number };
+export type EditDeps = { files: EditFiles; work: string;
+  workers?: number; engine?: FinishingEngine };
 
 export type No = { ok: false; code: string; message: string };
 const no = (code: string, message: string): No => ({ ok: false, code,
@@ -99,7 +100,7 @@ async function look(d: EditDeps, raw: unknown) {
   return { ok: true as const, sources: looks, align, beats };
 }
 
-type Env = { base: string; work: string };
+type Env = { base: string; work: string; engine?: FinishingEngine };
 type Finish = (c: Change, x?: object) => Promise<Done>;
 
 async function colour(d: EditDeps, t: Timeline, op: TryIn["op"], e: Env):
@@ -186,7 +187,8 @@ async function tryChange(d: EditDeps, raw: unknown) {
   if ("ok" in t) return t;
   const dir = folder(d, `try-${i.data.piece}`);
   try {
-    const r = await colour(d, t, i.data.op, { base: "/", work: dir })
+    const r = await colour(d, t, i.data.op, { base: "/", work: dir,
+      ...(d.engine ? { engine: d.engine } : {}) })
       ?? await cutting(d, t, i.data.op, dir);
     if ("ok" in r) return r;
     return { ok: true as const, timeline: restore(r.timeline,
@@ -201,7 +203,8 @@ async function render(d: EditDeps, raw: unknown) {
   if (!i.success) return no("invalid-input", i.error.message);
   const t = await localise(i.data.timeline, d.files);
   if ("ok" in t) return t;
-  const r = await renderTimeline(t, { base: "/", work: folder(d,
+  const engine = d.engine ?? draftEngine;
+  const r = await engine.render(t, { base: "/", work: folder(d,
     `render-${i.data.piece}-${i.data.mode}`), mode: i.data.mode,
   ...(i.data.times ? { times: i.data.times } : {}),
   ...(d.workers ? { workers: d.workers } : {}) });
@@ -210,6 +213,7 @@ async function render(d: EditDeps, raw: unknown) {
   const frames = await Promise.all(r.frames.map(async (f) => ({
     ref: await d.files.keep(f.path, "media"), atMs: f.atMs })));
   return { ok: true as const, frames, measures: r.measures, plan: r.plan,
+    engine: engine.info, draft: engine.info.tier === "draft",
     file: r.file ? await d.files.keep(r.file, "media") : null };
 }
 
