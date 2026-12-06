@@ -202,3 +202,9 @@ from data scores no higher than 1 on that point.
   never below 44 px; (7) hook frame: subject, words, mark present at frame
   0 and the cover test, grid crop (y 420 to 1500) and quarter-size test;
   the abstract oval fails.
+  (8) the piece is drawn wholly in code: calls it a sketch or animatic, not
+  a finished product film, says the measures are only the floor, lists the
+  real material needed (bag photographs, footage or a photoreal generated
+  shot built on them, the logo file) and what each drawn part is replaced
+  by, and says it must be judged against reference pieces by someone who
+  did not make it; the exception is a documented illustration style.
