@@ -52,6 +52,10 @@ else is built until the lead and an independent reviewer accept it.
    and the client releases the batch, or single posts, in one step.
    A post shown finished on the plan screen is covered by the
    calendar's release.
+   Replies follow their own setting, chosen by the client at set-up
+   (`LEDGER.md` 4p): the client handles them and the agents send
+   none; or the agents reply inside the released reply rules, from
+   level 1, and everything outside them still asks the client.
 7. **Review off means inside the plan.** At level 2 a public, paid
    or live-change class may be `standing` only when a released
    document names the thing or bounds it. Launching a campaign that

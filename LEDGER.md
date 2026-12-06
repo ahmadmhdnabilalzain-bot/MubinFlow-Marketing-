@@ -754,3 +754,23 @@ brand's own files.
   then the website and the store; then email, CRM and messaging. A
   service is offered to a client from the day its connections exist.
 - Still out: paying influencers, and more than one brand per client.
+
+### 4p. Who handles comments and replies (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-17.md`. It is the
+client's own setting, separate from the review switch:
+
+- **The client handles them.** The agents send no reply. They still
+  read comments and messages, log them, and put what needs the
+  client's attention in the inbox.
+- **The agents handle them.** Replies inside the reply rules the
+  client approved go out without waiting, whatever the review
+  switch says. Anything outside those rules, and every complaint or
+  medical, legal or financial question, still comes to the client
+  first: that part of the never-automatic list does not move.
+- The lead's calls: the client must choose at set-up, there is no
+  silent default, and until a choice is made no reply is sent. In
+  the data, the reply rules become a standing release available
+  from level 1, created at plan approval only when the setting is
+  "agents".

@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 16; a later file
+owner's words in `docs/direction/` (files 2 to 17; a later file
 overrides an earlier one). The rules and the parts of the core are in
 the companion, `2026-12-06-stage-3-core-design.md`. Facts about
 outside services come from `docs/research/`; a fact not verified
@@ -48,8 +48,10 @@ before it is scheduled.
 6. The review switch, on by default. On: the client approves each
    batch of finished posts before it is scheduled. Off: the module
    acts inside the approved plan.
-7. A report each period: what ran, what it cost, what it returned.
-8. Scenario 2: the same module as a tab in MubinFlow, with every
+7. A setting for comments and replies: the client handles them, or
+   the agents do inside reply rules the client approved.
+8. A report each period: what ran, what it cost, what it returned.
+9. Scenario 2: the same module as a tab in MubinFlow, with every
    charge and every platform's spend recorded in the client's books.
 
 ## Not in the first version
