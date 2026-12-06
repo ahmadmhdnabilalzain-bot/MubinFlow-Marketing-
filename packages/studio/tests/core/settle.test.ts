@@ -86,7 +86,6 @@ describe('bounce', () => {
       fc.double({ min: 0, max: 1, noNaN: true }),
       fc.integer({ min: 1, max: 6 }),
       fc.double({ min: 0, max: 1, noNaN: true }),
-      fc.double({ min: 0, max: 1, noNaN: true }),
       (p, bounces, strength) => {
         const k = { strength, bounces };
         return bounceHeight(k, p) >= 0 && bounceValue(k, p) <= 1;
