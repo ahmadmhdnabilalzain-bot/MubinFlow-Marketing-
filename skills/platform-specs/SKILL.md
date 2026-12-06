@@ -85,6 +85,15 @@ Paid formats
 - [Display banners](ads/display-banners.md): read when building
   standard banner sizes or HTML5 ads.
 
+Delivery ceilings
+- [Delivery ceilings](delivery-ceilings.md): read first when choosing
+  the size, frame rate, bit rate and length of an output for one or
+  more destinations, or when generating an image or clip.
+- [Organic ceilings](organic/ceilings-organic.md): read when you need
+  what an organic placement delivers.
+- [Paid ceilings](ads/ceilings-ads.md): read when you need what a
+  paid placement delivers.
+
 Other
 - [Email](email.md): read when building an email template or checking
   rendering, image weight or dark mode.

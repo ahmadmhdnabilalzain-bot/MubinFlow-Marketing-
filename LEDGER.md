@@ -491,3 +491,177 @@ video editor that the content agents must hold.
   frames, measured loudness and peaks, the file's technical data) and
   that it never reports a check it had no means to make. Stage 3's
   media port therefore analyses footage as well as rendering it.
+
+### 4f. Content pricing and providers (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-7.md`.
+
+- **Content costs the client twice what it cost to make.** There is
+  no price list. Every outside interface used to make a client's
+  content is metered for that client at its actual cost, and twice
+  that is taken from the content creating budget. The multiplier is
+  the operator's setting. The lead reads "the api actual cost" as
+  every such interface, the agents' model usage included; this is
+  the one reading that keeps running cost inside the client's budget
+  (4d).
+- **The operator's own provider accounts make the content.**
+  ElevenLabs for voice and sound, Higgsfield for generated pictures
+  and video, and whatever else the craft needs, each an adapter of
+  the media port with the operator's key. A client never holds or
+  sees a key.
+- **The content money goes to the operator's company bank account**,
+  through the payment provider, when the client approves a plan.
+- This replaces two earlier lines: generated footage is in the first
+  version, not later; and the question about a price list and a
+  share for running the agents is closed.
+- Before a piece is made the engine estimates its cost; it does not
+  start what the remaining budget cannot pay for at twice that
+  estimate. A generation that fails is not charged to the client.
+
+### 4g. Boosting money and the margin (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-8.md`.
+
+- **Boosting money leaves the client's own account directly.** This
+  confirms the reading in 4d: each advertising platform charges the
+  client and invoices the client. The module never holds it.
+- **The set-up is done for the client, once.** Linking each
+  platform, opening an advertising account where the client has
+  none, and putting the payment method on it are one guided set-up
+  at the start, with a person at the operator helping where the
+  client wants. The client signs in and types the card on the
+  platform's own page; the operator and the module never receive a
+  card number or a platform password.
+- **The multiplier is three, by the lead's call.** The owner left
+  the choice between two and three to the lead. At two, half of what
+  the client pays is margin, and from it come the card fees, the
+  exchange between dollar costs and dirham charges, generations that
+  fail or are unusable and are not charged, and the providers' fixed
+  monthly fees, which with few clients can take all of it. At three
+  those are covered with room. It stays a setting; the meter reports
+  the real margin per client each month, so it can come down on
+  evidence.
+
+### 4h. What the client is shown to expect (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-9.md`.
+
+- **Ticked boxes give an expectation at once.** When the client has
+  ticked content kinds and entered the content creating budget, the
+  screen shows what a month is expected to hold: how many pieces of
+  each ticked kind and, for video and voice, how long each is. It is
+  an estimate and is labelled as one; the plan the client approves
+  states the final numbers.
+- **"Let the experts decide" gives the best plan for the budget.**
+  The agents choose the kinds, the mix and the platforms, and the
+  plan says why in plain words.
+- The estimate is a pure rule, not an agent: it reads a table of
+  what one piece of each kind typically costs to make (by length,
+  with the date of the figures), the multiplier, the ticked kinds
+  and what the ticked platforms can carry. The table starts from the
+  providers' published prices and is corrected by what jobs really
+  cost.
+- The split across ticked kinds follows a default mix held as data,
+  so the same boxes and budget always give the same expectation.
+
+### 4i. The right output for each platform (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-10.md`. A piece is made
+at the size its destinations will really show, never above: a larger
+render costs more to make and is squeezed by the platform anyway.
+
+- **Knowledge.** The `platform-specs` pack gains, for every platform
+  and placement, the output that loses nothing after the platform
+  has processed it (pixels, frame rate, bit rate, codec, sound,
+  weight) and the rule for choosing it: `delivery-ceilings.md`. The
+  `video-editing` pack's delivery file applies it to video: one
+  master at the highest size any destination needs, each
+  destination's file cut from it.
+- **A rule in the product, not only advice.** Each platform adapter
+  carries the same ceilings as data. Before any render or generation
+  the engine works out the smallest output that serves the piece's
+  destinations, and a job asking for more is refused. Money is the
+  reason it is a rule: the cost of generated video rises with size
+  and length, and the client pays three times that cost.
+
+### 4j. Charging, VAT and the pilot (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-11.md`.
+
+- **The content creating budget is taken in full, at once, when the
+  client approves the plan.** It is not charged in parts and nothing
+  is carried into the next month. This closes the question of
+  charging at approval or afterwards.
+- What follows, by the lead's reading: a period's content is a fixed
+  price for a stated plan. The plan is sized so that its estimated
+  cost times the multiplier equals the budget, and the pieces the
+  client approved are delivered even where a job costs more than its
+  estimate; the margin carries that difference, inside a ceiling per
+  job. One round of changes per piece is inside the price. More
+  content or more changes in the same month is a top-up, charged the
+  same way. The terms the client accepts must say plainly that the
+  month's budget does not carry over; those words are the owner's.
+- **No value added tax for now.** The operating company is below the
+  registration threshold. The invoice carries no tax line; a tax
+  number and a rate are settings for the day that changes.
+- **The pilot is the owner's own company.** It tests the quality of
+  the work and the workflow, on accounts the company owns, which
+  work before any platform has approved the application.
+
+### 4k. Buy at cost, and two attempts at most (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-12.md`.
+
+- **Provider balances are funded for actual cost only.** The module
+  never spends a client's payment on credits. It tells the operator
+  what each provider's balance must hold for the plans approved (the
+  estimated cost, with room for one second attempt), and the rest of
+  what the client paid stays with the operator.
+- **Two attempts at most.** A generated component (a picture, a
+  clip, a voice line, a piece of music) may be generated twice, no
+  more, and a piece's actual cost may not pass twice its estimate.
+  This is a rule of the engine, not advice: a third attempt is
+  refused. What then happens is the operator's choice, as a person:
+  allow one more, make the piece another way (a template render from
+  the client's own pictures), or drop it and tell the client why.
+- This narrows a line of 4j: a change the client asks for on a
+  generated piece uses the second attempt when it is still unused;
+  otherwise it is a top-up. Changes to words and to template
+  renders stay inside the price, one round a piece.
+- **The agents must make the first request count.** A new shared
+  pack, `media-generation`, holds the craft: choosing the model for
+  the shot, writing the request, using the client's own pictures as
+  references, never asking a model for text, logos or Arabic
+  lettering (those are laid on by the template renderer), the checks
+  before an attempt is spent, judging the result from analysed
+  frames and sound, and changing one thing only for the second
+  attempt.
+
+### 4l. A scheduling platform where needed (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-13.md`. Each platform's
+own interface stays the first route (4b). A scheduling platform, a
+service that already holds the platforms' approvals and offers one
+interface to many of them, becomes a second route wherever the
+product needs it:
+
+- before a platform has approved the operator's own application, so
+  that outside clients can link accounts from the first day;
+- where a platform's own interface cannot carry something the
+  service can;
+- never for boosting unless the same three guards on spend hold
+  through it.
+
+The route is a setting per platform, changed without touching
+anything else, because both routes sit behind the same connector
+interface. What the service charges for a client is an outside cost
+like any other: metered for that client. Which service, and when to
+subscribe, is the owner's decision because it is a subscription; the
+lead brings the facts and a recommendation.

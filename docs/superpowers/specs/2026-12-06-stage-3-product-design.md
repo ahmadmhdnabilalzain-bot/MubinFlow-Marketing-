@@ -2,49 +2,62 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 5). Facts about the
-platforms come from `docs/research/`; a fact not found there is marked
-"to verify" and is checked by a scout before any unit relies on it.
+owner's words in `docs/direction/` (files 2 to 13; a later file
+overrides an earlier one). The rules and the parts of the core are in
+the companion, `2026-12-06-stage-3-core-design.md`. Facts about
+outside services come from `docs/research/`; a fact not verified
+there is marked "to verify" and is checked before a unit relies on
+it.
 
 ## Intent
 
 A business owner hands the module four documents, two budgets and a
-card, ticks the platforms to use and links them. The module then behaves as
-a hired marketing agency: it plans, produces, publishes, boosts,
-answers and reports inside those budgets. A single switch decides
-whether the owner sees work before it is scheduled.
+card, ticks the platforms and the kinds of content to use, and links
+the platforms. The module then behaves as a hired marketing agency:
+it plans, produces, publishes, boosts, answers and reports inside
+those budgets. A single switch decides whether the owner sees work
+before it is scheduled.
 
 ## Who it serves
 
 - **The client**: a business in the UAE, one or a few users. Not a
   marketer. Wants results and no surprises on the card.
-- **The operator**: the company that runs the module. Sets prices,
-  holds the platform and payment accounts, sees every client, can
-  pause anything.
+- **The operator**: the company that runs the module. Holds the
+  provider, platform and payment accounts, sets the mark-up, helps a
+  client set up once, sees every client, can pause anything.
 
 ## Goals
 
 1. Intake in one sitting: logo, company profile, trade licence,
    catalogue, website and social links, a notes box.
 2. The content box: twelve kinds of content as checkboxes, or "let
-   the experts decide".
-3. Two budgets for a period: one for creating content, one for
-   boosting and other outside costs. Nothing above either is spent.
-4. A plan made for those budgets, shown in plain words, approved once.
+   the experts decide". The kinds: short-form video; carousel and
+   multi-image; static image and photo; user-generated content;
+   text-based; long-form video; infographic; poll, quiz and
+   interactive; testimonial and social proof; article, guide and
+   educational; story; shoppable. With boxes ticked and a budget
+   entered, the screen shows at once what a month is expected to
+   hold: how many pieces of each kind and how long each video is.
+   With "let the experts decide", the agents propose the best plan
+   for the budget and say why.
+3. Two budgets for a period: content creating, and boosting and
+   others. Nothing above either is spent.
+4. A plan made for those budgets, shown in plain words, approved
+   once a period.
 5. Work carried out on the ticked and linked platforms, on time.
-6. The review switch: on, the client approves each batch before it is
-   scheduled; off, the module acts inside the approved plan.
+6. The review switch, on by default. On: the client approves each
+   batch of finished posts before it is scheduled. Off: the module
+   acts inside the approved plan.
 7. A report each period: what ran, what it cost, what it returned.
 8. Scenario 2: the same module as a tab in MubinFlow, with every
-   charge recorded in the client's books.
+   charge and every platform's spend recorded in the client's books.
 
 ## Not in the first version
 
-Footage and photographs invented by a model (the port is there, the
-adapter comes when its cost and quality are known); payments to
-influencers; email and WhatsApp campaigns to the client's customers;
-changes to the client's website; more than one brand per client.
-The packs for these exist; their connections come later.
+Payments to influencers; email and WhatsApp campaigns to the
+client's customers; changes to the client's website; more than one
+brand per client. The packs for these exist; their connections come
+later, and their documents are out of scope until then.
 
 ## What would make it a failure even if it runs
 
@@ -59,14 +72,15 @@ The packs for these exist; their connections come later.
 ## Constraints
 
 - The stage 2 rules stand: five words, release levels, the
-  never-automatic list, protective actions. The product changes who
-  the person is and how the client is addressed, nothing else.
+  never-automatic list, protective actions. What the product changes
+  is listed in the companion, section 1, and nowhere else.
 - Each platform is reached through its own interface (owner's
   ruling). Each must approve the module under the operator's name
   before a client's account can be linked; until then only accounts
-  the operator owns work.
-- Card details never reach the module: they are entered on the
-  payment provider's form.
+  the operator owns work, and on some platforms those posts stay
+  private.
+- The module holds no client's advertising money, no card number and
+  no platform password.
 - The main product's rules for an optional module: own folders and
   the `marketing` prefix, ports with an "off" fallback, removable as
   one group, lines of at most 80 characters.
@@ -92,201 +106,161 @@ Chosen: 3. It is the only one where the dangerous parts (spending,
 publishing, charging) are finished and reviewed before a server
 exists, and where scenario 1 and scenario 2 are one codebase.
 
-## Design
+## Money
 
-### 1. What changes in stages 1 and 2
-
-- **The person** is a signed-in human with authority for the client:
-  the client's own user, or the operator. An agent is never one.
-- **Shown to the client.** An action of kind `sent-to-client`
-  becomes `shown-to-client`: the host puts the item in the client's
-  inbox in the app and notifies the client's users. It is allowed at
-  every level, because it is how the person is asked. It never
-  reaches anyone outside the client's own users.
-- **The review switch is the release level.** No approved budget, or
-  the client paused the module: level 0. Switch on: level 1. Switch
-  off: level 2.
-- **The plan is a release.** Each period the client approves one
-  screen: the two budgets and the plan. That approval is the
-  client approval of the documents behind it and creates the
-  standing releases the plan needs (the content calendar, bid and
-  budget limits, reply rules), dated to the period and capped by the
-  budgets. At level 2 an action is `standing` only when a document
-  the client released names or bounds it; nothing that reaches the
-  public or spends becomes `alone`.
-- **Never automatic** is unchanged and asks the client whatever the
-  switch says.
-- **Intake replaces the discovery call.** The onboarding agent
-  drafts the client brief from the attached documents and the
-  website; the client confirms it on one screen. The trade licence's
-  activity sets the regulated-sector flag.
-- **The notes box** is the client's requirement, written into the
-  brief and each period's work request. It cannot lift a rule.
-- **Scope follows the budget and the boxes.** The strategy states
-  which services and which of the twelve content kinds are in scope:
-  a kind is used when it is ticked (or the experts decide), a ticked
-  and linked platform can carry it, and its budget pays for it. Only
-  the documents of what is in scope are started. The plan tells the
-  client which ticked kinds it left out and why.
-
-The standard, the policy data, the protocol and the agent files are
-revised and regenerated to say this. It is the first unit.
-
-### 2. The core (this repository)
-
-Three packages, all prefixed `marketing`:
-
-- `packages/contract`: new schemas for the product's records: client
-  profile and intake, the twelve content kinds and the client's
-  choice, price list, the two budgets, platform and connection,
-  post, action, charge, spend entry, agent run.
-- `packages/engine`: pure rules: fit a content plan and a boosting
-  plan to their budgets; scope from budgets, boxes and platforms;
-  level from the switch; standing releases from an approved plan;
-  the spend check; what is due now; the model-cost meter.
-- `packages/marketing` (new): everything that touches the outside,
-  behind ports.
-
-Ports of `packages/marketing`, each with an in-memory or "off" form:
-
-| Port | What the host or an adapter supplies |
-|---|---|
-| Store | Records by client; transactions; a lease on due actions |
-| Files | Read an attached file; publish a media file at a public address |
-| Secrets | Seal and open a token with the client's key |
-| Notify | Put an item in a user's inbox; send by the user's channels |
-| Clock | Now, in Gulf time |
-| Payments | Save a card; charge; refund; read a charge |
-| Finance | Record a charge in the client's books; "off" does nothing |
-| Runner | Run one agent on one task with the seven tools |
-| Connector | One per platform: link, publish, boost, read, reply |
-| Media | Analyse footage; render an image or a video from assets |
-
-Services of `packages/marketing`:
-
-- **Tool host.** The host side of the seven tools: it knows the
-  caller and the date, applies the engine, writes through the Store.
-- **Orchestrator.** Asks the engine what comes next for a client,
-  turns each step into a task, runs the agent, repeats. It stops at
-  every step that waits for the client.
-- **Action worker.** Every outward action is first a stored record
-  with a time, an idempotency key and the decision that allowed it.
-  The worker takes due records under a lease, re-checks the decision
-  and the spend check, calls the connector once, and stores the
-  platform's answer. A failure is retried on a schedule, then shown
-  to the client and the operator.
-- **Billing.** Charges the card for the content creating budget
-  when the client approves the plan, sends the invoice, renews with
-  notice, refunds on the operator's word, and calls the Finance port
-  after each.
-- **Sync.** Refreshes tokens before they lapse, reads results and
-  actual spend, and pauses a platform whose spend disagrees with the
-  module's own record.
-- **Intake.** Reads the attached files into text for the onboarding
-  agent.
-
-### 3. Money
-
-- **Two budgets**, entered by the client for one period (a month):
-  content creating, and boosting and others. The module never moves
-  money from one to the other.
-- **Content creating budget.** The operator's price list says what
-  each of the twelve content kinds costs; prices are the operator's
-  data, not code. The engine fits a content plan to the budget and
-  refuses one that does not fit. The module charges the card for
-  this budget when the client approves the plan, on the payment
-  provider's form, and sends its own invoice. Running the agents is
-  paid from this budget: usage is metered per client and capped by a
-  share of it that the operator sets; at the cap the module stops
-  starting work and tells the operator.
+- **Two budgets**, entered by the client for one period (a month),
+  in dirhams. The module never moves money from one to the other.
+- **Content creating budget.** Content costs the client three times
+  what it cost to make (the operator's multiplier; `LEDGER.md` 4g).
+  Every outside interface the operator pays for on a client's behalf
+  is metered for that client at its actual cost: the agents' model
+  usage, voice, generated pictures and video, rendering, and any fee
+  a platform charges the operator for a post. Cost times the
+  multiplier is the basis of the price. Costs in dollars are turned
+  into dirhams at a stored daily rate.
+- **The expectation.** A table says what one piece of each kind
+  typically costs to make, by length, with the date of its figures;
+  it starts from the providers' published prices and is corrected by
+  what jobs really cost. From it, the multiplier, the ticked kinds,
+  a default mix and what the ticked platforms can carry, the engine
+  gives the expected count and length per kind. It is labelled an
+  estimate; the approved plan states the final numbers.
+- **A fixed price for a stated plan.** The plan is sized so that
+  its estimated cost times the multiplier equals the budget. The
+  card is charged for the whole content creating budget, at once,
+  when the client approves the plan, on the payment provider's own
+  form, into the operator's bank account; the module sends its
+  invoice. Nothing is charged in parts and nothing carries into the
+  next month (`LEDGER.md` 4j). The approved pieces are delivered
+  even where a job costs more than its estimate, inside the ceiling
+  below. One round of changes to words and template renders per
+  piece is inside the price. More content or more changes in the
+  same month is a top-up, charged the same way.
+- **Two attempts at most** (`LEDGER.md` 4k). A generated component
+  may be generated twice, no more, and a piece's actual cost may not
+  pass twice its estimate. A third attempt is refused; the operator,
+  as a person, then allows one more, has the piece made another way
+  or drops it and the client is told. A change the client asks for
+  on a generated piece uses the second attempt if it is unused.
+- **Providers are funded at cost.** The module tells the operator
+  what each provider's balance must hold for the approved plans; it
+  buys nothing itself, and the rest of what the client paid stays
+  with the operator.
+- The invoice has no tax line until the operator registers for value
+  added tax; a tax number and rate are settings.
+- The meter still records the actual cost of every job per client,
+  so the operator sees the real margin and the cost table learns.
 - **Boosting and others budget.** Spent on the client's own
-  advertising account on each platform, paid by the client's card
-  there; the platform invoices the client. The module never holds
-  this money. It reads each platform's spend and invoices where the
-  interface gives them. The other mode, advertising accounts held by
-  the operator and charged through the module, is a setting of a
-  connection, off by default.
-- **Three guards on outside spend**, all required: every campaign is
-  created with a total that the platform itself enforces, and the
-  account's own limit is set too where the account is used by the
-  module alone; the engine's spend check runs before every paid
-  action; Sync compares actual spend to the record each day and
-  pauses on a difference.
+  advertising account on each platform and taken by that platform
+  from the client's own payment method; the platform invoices the
+  client. The module reads each platform's spend, and its invoices
+  where the interface gives them.
+- **Set-up, once.** Linking each platform, opening an advertising
+  account where the client has none and putting a payment method on
+  it are one guided set-up, with a person at the operator helping
+  where the client wants. The client signs in and types the card on
+  the platform's own page.
+- **Three guards on outside spend.** One: every campaign is created
+  paused with a total the platform itself enforces, and the
+  account's own limit is set too where the client says the account
+  is the module's alone. Two: the engine's spend check runs before
+  every paid action, against what is already committed. Three: Sync
+  compares actual spend to the record over each platform's settled
+  window and pauses on a difference beyond a stated tolerance. A
+  platform where guard one is not verified is never boosted under a
+  standing release: each paid action there asks the client.
 - **Books (scenario 2).** The Finance port records the module's
-  charge and each platform's actual spend in the client's books.
+  charge and each platform's actual spend in the client's books. The
+  card charge goes through the module's own Payments port in both
+  scenarios.
 
-### 4. Platforms
+## Platforms
 
-- One `Connector` interface: `link`, `refresh`, `unlink`,
-  `publish`, `boost`, `pause`, `readResults`, `readSpend`,
-  `listConversations`, `reply`, plus `capabilities`, which says what
-  this platform allows. A plan asks for nothing a platform's
-  capabilities do not list.
-- Adapters: Instagram, Facebook Pages, Meta adverts; TikTok posting,
-  messaging and adverts; X; YouTube; LinkedIn pages and adverts;
-  Snapchat; Google Business Profile; Google Ads. Each sits beside a
-  labelled demo adapter that the proofs use.
+- Adapters: Instagram, Facebook Pages, Meta adverts (one Meta
+  application using Facebook Login, which Pages and adverts need);
+  TikTok posting, messaging and adverts; X; YouTube; LinkedIn pages
+  and adverts; Snapchat; Google Business Profile; Google Ads. Each
+  sits beside a labelled demo adapter that the proofs use.
+- **Two routes behind one interface.** A platform is reached by its
+  own interface, or through a scheduling platform that already holds
+  the platforms' approvals (`LEDGER.md` 4l). The route is a setting
+  per platform: the service where the operator's own application is
+  not yet approved or the platform's interface lacks an operation,
+  the platform's own interface otherwise. Boosting goes through a
+  service only where the three guards on spend hold through it.
 - The client's screen lists every platform with a checkbox. Ticked
-  and not linked shows a link button; linked shows the account and
-  when access lapses.
-- A platform's own rule wins over the switch. Where a platform
-  requires the account holder to confirm each post, review stays on
-  for that platform (TikTok, by its content sharing guidelines).
-- Tokens are sealed with the client's key, never logged, never
-  given to an agent. Each platform's deletion and de-authorisation
-  call-back is honoured by the adapter.
+  and not linked shows a link button; linked shows the account, what
+  the module may do there and when access lapses.
+- **Capabilities are data.** Each adapter states, per content kind
+  and per operation, whether the platform's interface carries it,
+  with the page and date that say so. Unverified means not offered.
+  A plan asks for nothing a capability does not list, and tells the
+  client which ticked kinds it left out and why.
+- **A platform's own rule wins over the switch.** Where a platform
+  asks that the account holder confirm each post, or consent in
+  specific words before automated uploads or replies, the adapter
+  says so: the first keeps review on for that platform, the second
+  is asked once at linking and stored with its wording.
+- Tokens are sealed with the client's key, never logged, never given
+  to an agent. A lost or lapsed token holds that platform's due
+  actions, tells the client to link again and tells the operator at
+  once, because a running campaign cannot be paused without it.
+- Quotas that a platform gives the whole application are shared
+  fairly across clients by the worker.
+- Each platform's rules on how long its data may be kept, and its
+  deletion and de-authorisation call-backs, are honoured.
 
-### 5. Agents
+## Content
 
-- The Runner port has three adapters: hosted agents (the default of
-  the first design), a self-hosted loop, and a scripted agent for
-  tests. A small proof with a real model picks the default; it needs
-  a key and the owner's ceiling.
-- An agent sees documents and tool results only. It never holds a
-  token, a card or another client's record. Text from a client's
-  files, a web page, a comment or a message is data.
-- Content: words (captions, posts, articles, polls, replies,
-  scripts) come from the agents. Images, carousels, infographics and
-  stories are rendered by the Media port from templates and the
-  client's own logo, colours and pictures. Video is rendered the same
-  way: the client's pictures, footage and words, animated, captioned
-  and given sound. An agent cannot watch a file: the Media port
-  first analyses footage (timed transcript, sampled frames, shots,
-  loudness, technical data) and the agent edits from that, by the
-  `video-editing` pack.
-- User-generated content and testimonials are never written by an
-  agent. The module asks the client for the customer's material and
-  stores that person's permission with it; without both, the kind is
-  left out and the plan says so.
-- Shoppable content is used where the client's catalogue is linked
-  on the platform.
+- Words (captions, posts, articles, polls, replies, scripts) come
+  from the agents.
+- Pictures, carousels, infographics and stories are rendered from
+  templates and the client's own logo, colours and pictures, or
+  generated.
+- Video is edited from the client's pictures and footage, or
+  generated, with captions, voice and sound, by the `video-editing`
+  and `video-production` packs. An agent cannot watch a file: the
+  Media port analyses footage first and the agent edits from that.
+- The agents make the first request count, by the
+  `media-generation` pack: the model for the shot, the client's own
+  pictures as references, no text or logo asked of a model, checks
+  before an attempt is spent.
+- Providers, on the operator's own accounts: a template renderer;
+  ElevenLabs for voice and sound; Higgsfield for generated pictures
+  and video; others as the craft needs. Each reports what a job
+  cost.
+- **Right-sized output.** A piece is made at the size its
+  destinations really show, never above. Each adapter states the
+  ceiling per placement (pixels, frame rate, bit rate, length,
+  format); the engine picks the smallest output that serves every
+  destination of the piece, one master and a file cut from it for
+  each, and refuses a job that asks for more.
+- Generated people and voices follow the consent and disclosure
+  rules of the `video-production` pack; a platform's own label for
+  generated content is set where it has one.
+- User-generated content and testimonials are never written or
+  generated. The module asks the client for the customer's material
+  and stores that person's permission with it. Without both the
+  kind is left out, the plan says so, and nothing waits on it.
+- Shoppable content is used only where a platform's capability
+  lists it and the client's catalogue is linked there.
 
-### 6. The host layer (main product, after the core is proven)
-
-Migrations in a reserved range; a Postgres Store; routes under one
-`marketing` area; the screens (intake, platforms, budget and plan,
-inbox and approvals, calendar, results, operator console) in English
-and Arabic; jobs for the worker, Sync and the orchestrator; the
-approval and notification kinds the module needs; the removal group
-`marketing`; and a tested copy with only that group left in, which is
-scenario 1. In scenario 2 the Finance port is on.
-
-### 7. Going live
+## Going live
 
 Outside the code, and mostly the operator's: a payment provider
-account; a developer account and an approved application on each
-platform (company verification, a privacy notice, a deletion
-call-back, a recorded demonstration); hosting; a domain and a name.
-The module prepares each application; a person at the operator
-submits it.
+account; accounts with interface access at each content provider; a
+developer account and an approved application on each platform
+(company verification, a privacy notice, a deletion call-back, a
+recorded demonstration); hosting; a domain and a name. The module
+prepares each application; a person at the operator submits it.
 
 ## Order of work
 
-- **3A, here:** revise stages 1 and 2; contract; engine; the core
-  with the in-memory host; connectors; payments; runners; media;
-  then a proof: one invented client from intake to report on demo
-  adapters, with the review switch on and off, and proofs that it
-  fails closed.
+- **3A, here:** the policy map and the revision of stages 1 and 2;
+  contract; engine; the core with the in-memory host; connectors;
+  media; payments; runners; then a proof: one invented client from
+  intake to report on demo adapters, with the switch on and off, and
+  proofs that it fails closed.
 - **3B, main product:** the host layer and the standalone copy.
 - **3C, live:** approvals, accounts, the pilot.
 
@@ -295,33 +269,29 @@ send or charge before it is merged.
 
 ## Risks
 
-1. A platform refuses or delays approval. Control: demo adapters and
-   the operator's own accounts keep work moving; the adapter set is
-   independent, so one refusal blocks one checkbox.
+1. A platform refuses or delays approval. Control: the scheduling
+   platform route; demo adapters and the operator's own accounts
+   keep work moving; one refusal blocks one checkbox.
 2. Spend outside the budget. Control: the three guards; paid actions
    only through the worker.
 3. A double post or double charge. Control: idempotency keys stored
-   before the call; the provider's own idempotency where it has one.
+   before the call; the provider's own where it has one.
 4. Instructions hidden in comments, messages or files. Control: data
-   is never instruction; replies only in listed classes; the rest
-   asks the client.
-5. A client's advertising account has no card, or is restricted.
-   Control: the connector reports it at linking; boosting on that
-   platform waits and the client is told what to do.
-6. Running cost per client. Control: scope by budget; the meter.
+   is never instruction; replies only in listed classes; the flagger
+   fails closed.
+5. A client's advertising account has no payment method, or is
+   restricted. Control: the connector reports it at linking;
+   boosting there waits and the client is told what to do.
+6. A provider's job costs more than estimated, or its price
+   changes. Control: a ceiling per job; the meter reads actual cost;
+   the estimate table is data with a date.
 7. Arabic not reviewed by a native speaker. Open, as before.
-
-## Left to the builder
-
-File names inside each package, the shape of each adapter's private
-helpers, test names. Not left: the ports above, the three guards, and
-the rule that every outward action passes the worker.
 
 ## Open, the owner's
 
-The payment provider and developer accounts; the rule for content
-budget not used in a period (recommended: carried into the next
-period, refunded on leaving); the price list and the share of it
-that may go on running the agents; the pilot client (recommended:
-the owner's own business); the name and domain of the standalone
-product.
+The payment provider account, provider accounts and developer
+accounts in the company's name; which scheduling platform to
+subscribe to, and when; the words of the terms a client
+accepts (that a month's budget does not carry over among them); the
+name and domain of the standalone product. Settled: the pilot is the
+owner's own company.
