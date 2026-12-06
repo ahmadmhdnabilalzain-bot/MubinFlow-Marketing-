@@ -1,0 +1,144 @@
+[
+  {
+    "path": "body.weekAndVerdict.excludedDays",
+    "example": "days 20 and 21",
+    "fixture": "2026-08-20, 2026-08-21",
+    "why": "days of the month as dates"
+  },
+  {
+    "path": "body.weekAndVerdict",
+    "example": {
+      "$lines": [
+        "the dispatcher's confirmation lags by one to two",
+        "days; \"with a capacity risk\""
+      ]
+    },
+    "fixture": null,
+    "why": "no field for the reason or the risk"
+  },
+  {
+    "path": {
+      "$lines": [
+        "body.reconciledPosition.businessResult.lastWeek"
+      ]
+    },
+    "example": "(absent)",
+    "fixture": {
+      "notKnown": {
+        "$lines": [
+          "Not given in the example; read the dispatcher sheet"
+        ]
+      }
+    },
+    "why": "the template asks for last week"
+  },
+  {
+    "path": "body.reconciledPosition.pacing",
+    "example": {
+      "$lines": [
+        "planned AED 580.65 a day, AED 12,194 to day 21;",
+        "actual AED 12,150; run rate 574 jobs"
+      ]
+    },
+    "fixture": null,
+    "why": "working figures, no field"
+  },
+  {
+    "path": "body.reconciledPosition.pacing.0.channel",
+    "example": "(one overall ratio)",
+    "fixture": "All paid channels",
+    "why": {
+      "$lines": [
+        "the template asks for a ratio per channel; the",
+        "example gives one"
+      ]
+    }
+  },
+  {
+    "path": "body.channelStatus.*.spend",
+    "example": "AED 450 a day; AED 130 a day; No media",
+    "fixture": "450.00; 130.00; 0.00",
+    "why": {
+      "$lines": [
+        "the example gives a daily amount; the template asks",
+        "for spend"
+      ]
+    }
+  },
+  {
+    "path": "body.channelStatus.0.lastEditDate",
+    "example": "edited 5 days ago",
+    "fixture": "2026-08-16",
+    "why": "the date, from the plan date"
+  },
+  {
+    "path": "body.channelStatus.*.deflatedReturn",
+    "example": "(absent per channel)",
+    "fixture": "not applicable, from the position section",
+    "why": "the same reason holds for every channel"
+  },
+  {
+    "path": "body.channelStatus.1.learningState",
+    "example": "(absent)",
+    "fixture": {
+      "notKnown": "Not stated in the example"
+    },
+    "why": "the template asks for the state"
+  },
+  {
+    "path": "body.channelStatus",
+    "example": {
+      "$lines": [
+        "Search quality: 14 per cent of clicks last week came",
+        "from irrelevant queries ..."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "not a channel; the decisions section carries it"
+      ]
+    }
+  },
+  {
+    "path": "body.diagnoses.2.test",
+    "example": "(absent)",
+    "fixture": "None: a clean-up, not a fault.",
+    "why": "the template asks for a test"
+  },
+  {
+    "path": "body.diagnoses.0.channel",
+    "example": "Abu Dhabi",
+    "fixture": "Abu Dhabi search",
+    "why": "the channel name used in the status section"
+  },
+  {
+    "path": "body.decisionsThisWeek.1.owner",
+    "example": "`ppc-specialist` with Mariam",
+    "fixture": "ppc-specialist",
+    "why": "one owner"
+  },
+  {
+    "path": "body.decisionsThisWeek.1.readDate",
+    "example": "by 2026-08-31",
+    "fixture": "2026-08-31",
+    "why": "the date"
+  },
+  {
+    "path": "body.actionsBySpecialist.*",
+    "example": "Prose blocks",
+    "fixture": "do, do not touch, report back, dependencies",
+    "why": {
+      "$lines": [
+        "the blocks split into the template's four parts;",
+        "empty parts are empty or say nothing to report"
+      ]
+    }
+  },
+  {
+    "path": "body.messageForTheAccountManager",
+    "example": "one quoted message of three sentences",
+    "fixture": "verdict, changing, need",
+    "why": "the template names the three lines"
+  }
+]
