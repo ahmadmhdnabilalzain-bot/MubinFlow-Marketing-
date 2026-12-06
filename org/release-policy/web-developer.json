@@ -11,6 +11,8 @@
       "level1": "alone",
       "level2": "alone",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/web-developer/SKILL.md"]
     },
     {
@@ -22,6 +24,8 @@
       "level1": "alone",
       "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": ["skills/web-developer/SKILL.md"]
     },
     {
@@ -33,6 +37,8 @@
       "level1": "person",
       "level2": "standing",
       "standing": "maintenance-mandate",
+      "person": "client",
+      "inProduct": true,
       "from": [
         "skills/web-developer/SKILL.md",
         "skills/seo-specialist/SKILL.md"
@@ -47,6 +53,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": [
         "skills/web-developer/SKILL.md",
         "skills/operations-manager/SKILL.md"
@@ -61,6 +69,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": [
         "skills/web-developer/SKILL.md",
         "skills/marketing-analyst/SKILL.md"
@@ -75,6 +85,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/web-developer/SKILL.md"]
     },
     {
@@ -86,6 +98,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/web-developer/SKILL.md"]
     },
     {
@@ -97,6 +111,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/web-developer/SKILL.md"]
     },
     {
@@ -108,6 +124,8 @@
       "level1": "alone",
       "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": ["skills/web-developer/SKILL.md", "docs/standards/hand-offs.md"]
     }
   ]

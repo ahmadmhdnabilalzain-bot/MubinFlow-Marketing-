@@ -4,12 +4,14 @@ import {
   MARKETING_LIFECYCLE,
   MARKETING_ORDER,
 } from "../src/marketing-lifecycle";
+import { MARKETING_SERVICES } from "../src/marketing-product";
 import {
   MARKETING_ACTION_CLASSES,
   MARKETING_NEVER,
   MARKETING_STANDING_RELEASES,
   MarketingActionClassId,
   MarketingActionKind,
+  MarketingReleasePerson,
 } from "../src/marketing-policy";
 
 const agents: string[] = MARKETING_AGENTS.map((a) => a.id);
@@ -43,6 +45,74 @@ describe("generated policy", () => {
   });
 });
 
+const OUTWARD = ["public", "paid", "sent-to-people", "live-change",
+  "sent-to-client"];
+const cells = (c: { level0: string; level1: string; level2: string }) =>
+  [c.level0, c.level1, c.level2];
+
+describe("generated policy: people and the product", () => {
+  it("names a person exactly when a cell is not alone", () => {
+    for (const c of MARKETING_ACTION_CLASSES) {
+      const alone = cells(c).every((v) => v === "alone");
+      if (alone) expect(c.person).toBeNull();
+      else expect(MarketingReleasePerson.options).toContain(c.person);
+      expect(typeof c.inProduct).toBe("boolean");
+    }
+  });
+  it("shown-to-client is alone, has no person and is not outward", () => {
+    const shown = MARKETING_ACTION_CLASSES.filter(
+      (c) => c.kind === "shown-to-client");
+    expect(shown.length).toBeGreaterThan(0);
+    for (const c of shown) {
+      expect(cells(c)).toEqual(["alone", "alone", "alone"]);
+      expect(c.person).toBeNull();
+      expect(c.standing).toBeNull();
+    }
+    expect(OUTWARD).not.toContain("shown-to-client");
+  });
+  it("nothing outward is alone at any level", () => {
+    for (const c of MARKETING_ACTION_CLASSES) {
+      if (OUTWARD.includes(c.kind)) expect(cells(c)).not.toContain("alone");
+    }
+  });
+  it("a class in the product names a standing release in it", () => {
+    for (const c of MARKETING_ACTION_CLASSES) {
+      const s = MARKETING_STANDING_RELEASES.find((x) => x.id === c.standing);
+      if (c.inProduct && s) expect(s.inProduct).toBe(true);
+    }
+  });
+  it("every standing release in the product is named by a class", () => {
+    const named = MARKETING_ACTION_CLASSES.map((c) => c.standing);
+    for (const s of MARKETING_STANDING_RELEASES) {
+      if (s.inProduct) expect(named).toContain(s.id);
+      expect(typeof s.inProduct).toBe("boolean");
+    }
+  });
+  it("level 2 paid plans are standing from the paid media plan", () => {
+    const find = (id: string) =>
+      MARKETING_ACTION_CLASSES.find((c) => c.id === id)!;
+    const wanted: [string, string][] = [
+      ["launch-or-unpause-campaign", "released-paid-plan"],
+      ["run-creative-in-paid", "released-paid-creative"],
+      ["send-boost-brief", "released-boost-plan"],
+    ];
+    for (const [id, st] of wanted) {
+      const c = find(id);
+      expect(cells(c)).toEqual(["person", "person", "standing"]);
+      expect(c.standing).toBe(st);
+      const s = MARKETING_STANDING_RELEASES.find((x) => x.id === st)!;
+      expect(s.basedOn).toBe("paid-media-plan");
+      expect(s.fromLevel).toBe(2);
+      expect(s.owner).toBe(c.owner);
+    }
+  });
+  it("every never-automatic item names a person", () => {
+    for (const n of MARKETING_NEVER) {
+      expect(MarketingReleasePerson.options).toContain(n.person);
+    }
+  });
+});
+
 describe("generated lifecycle", () => {
   it("rows and order name catalogued artifacts only", () => {
     for (const [id, row] of Object.entries(MARKETING_LIFECYCLE)) {
@@ -52,6 +122,21 @@ describe("generated lifecycle", () => {
     for (const ids of Object.values(MARKETING_ORDER)) {
       for (const id of ids) expect(artifacts).toContain(id);
     }
+  });
+  it("each conditional need has a unique id and a valid condition", () => {
+    const ids: string[] = [];
+    const services: string[] = MARKETING_SERVICES.map((x) => x.id);
+    for (const row of Object.values(MARKETING_LIFECYCLE)) {
+      const rows = "needsWhen" in row ? row.needsWhen : [];
+      for (const n of rows) {
+        ids.push(n.whenId);
+        if (n.holdsWhen !== "agent") {
+          for (const x of n.holdsWhen) expect(services).toContain(x);
+        }
+      }
+    }
+    expect(ids.length).toBeGreaterThan(0);
+    expect(unique(ids)).toBe(true);
   });
   it("each row's stage lists the row in its order", () => {
     const order = MARKETING_ORDER as Record<string, readonly string[]>;

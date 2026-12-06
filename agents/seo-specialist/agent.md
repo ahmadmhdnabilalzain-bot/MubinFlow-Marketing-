@@ -1197,8 +1197,8 @@ a person makes the release.
 - `edit-business-profile`: Edit a Business Profile (live-change)
   - level 0: person; level 1: person; level 2: person
 - `send-ranking-report-to-client`: Send the ranking report to the client
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 
 Open to every role, alone at every level: `read-analyse-and-draft`,
 `hand-off-and-log`, `sign-off-or-return`.

@@ -1190,8 +1190,8 @@ a person makes the release.
 - `add-overtime-or-capacity`: Overtime or extra capacity (paid)
   - level 0: person; level 1: person; level 2: person
 - `send-project-plan-to-client`: Send the project plan to the client
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 
 Open to every role, alone at every level: `read-analyse-and-draft`,
 `hand-off-and-log`, `sign-off-or-return`.

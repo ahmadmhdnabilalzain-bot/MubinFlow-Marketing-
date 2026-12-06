@@ -1,0 +1,51 @@
+{
+  "note": "The client's screens; one gesture on each performs what is listed.",
+  "screens": {
+    "plan": {
+      "period": "once a period",
+      "gesture": "Approve and release each document; create each release.",
+      "documents": [
+        { "artifact": "client-brief", "when": "always" },
+        { "artifact": "access-checklist", "when": "always" },
+        { "artifact": "onboarding-pack", "when": "always" },
+        { "artifact": "marketing-strategy", "when": "new-or-major" },
+        { "artifact": "brand-guidelines", "when": "always" },
+        { "artifact": "budget-allocation", "when": "always" },
+        { "artifact": "content-calendar", "when": "always" },
+        { "artifact": "community-rules", "when": "always" },
+        { "artifact": "lifecycle-map", "when": "always" },
+        { "artifact": "paid-media-plan", "when": "always" }
+      ],
+      "standing": [
+        "released-content-calendar",
+        "approved-message-flow",
+        "reply-rules",
+        "budget-and-bid-limits",
+        "budget-move-limits",
+        "released-paid-plan",
+        "released-paid-creative",
+        "released-boost-plan"
+      ]
+    },
+    "batch": {
+      "review": "on",
+      "gesture": "Release each post's copy, design and publish action.",
+      "documents": ["copy-deliverable", "design-deliverable"],
+      "actions": ["publish-post-made-after-calendar-release"]
+    },
+    "flagged": {
+      "gesture": "Release or refuse one held item, as the named person.",
+      "holds": ["never-automatic", "platform-rule"]
+    },
+    "link": {
+      "gesture": "Link a platform; stores the consents the platform asks.",
+      "stores": "platform-consents"
+    },
+    "switch": {
+      "on": 1,
+      "off": 2,
+      "default": "on",
+      "level0": "No approved plan, or paused by the client or the operator."
+    }
+  }
+}

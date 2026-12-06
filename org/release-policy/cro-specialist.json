@@ -11,6 +11,8 @@
       "level1": "alone",
       "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": ["skills/cro-specialist/SKILL.md"]
     },
     {
@@ -22,6 +24,8 @@
       "level1": "person",
       "level2": "standing",
       "standing": "test-programme",
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/cro-specialist/SKILL.md"]
     },
     {
@@ -33,6 +37,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/cro-specialist/SKILL.md"]
     },
     {
@@ -44,6 +50,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/cro-specialist/SKILL.md"]
     },
     {
@@ -55,6 +63,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/cro-specialist/SKILL.md"]
     },
     {
@@ -66,6 +76,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/cro-specialist/SKILL.md"]
     },
     {
@@ -77,6 +89,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/cro-specialist/SKILL.md"]
     }
   ]

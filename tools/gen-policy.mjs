@@ -5,52 +5,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { WIDTH, constant, zodEnum } from './lib/render.mjs';
+import { generateProduct, PRODUCT_PATH } from './lib/gen-product.mjs';
+import { build as buildDocs, staleFiles, DIR } from './gen-product-policy.mjs';
 
 export const POLICY_PATH = 'packages/contract/src/marketing-policy.ts';
 export const LIFECYCLE_PATH = 'packages/contract/src/marketing-lifecycle.ts';
-const WIDTH = 80;
-const IDENT = /^[A-Za-z_][A-Za-z0-9_]*$/;
-
-// Same rendering as tools/gen-org.mjs (not exported there): JSON as
-// TypeScript, wrapped at 80 columns. `force` breaks the first level.
-function render(v, indent, used, tail, force = false) {
-  if (v === null || typeof v !== 'object') return JSON.stringify(v);
-  const arr = Array.isArray(v);
-  const entries = arr ? v.map((x) => [null, x]) : Object.entries(v);
-  if (entries.length === 0) return arr ? '[]' : '{}';
-  const parts = entries.map(([k, x]) => item(k, x, 0, 0, ''));
-  const flat = arr ? `[${parts.join(', ')}]` : `{ ${parts.join(', ')} }`;
-  if (!force && used + flat.length + tail.length <= WIDTH) return flat;
-  const pad = ' '.repeat(indent + 2);
-  const body = entries.map(([k, x]) =>
-    pad + item(k, x, indent + 2, indent + 2, ',') + ',');
-  const end = ' '.repeat(indent) + (arr ? ']' : '}');
-  return `${arr ? '[' : '{'}\n${body.join('\n')}\n${end}`;
-}
-
-function item(key, x, indent, used, tail) {
-  const name = key === null ? ''
-    : `${IDENT.test(key) ? key : JSON.stringify(key)}: `;
-  return name + render(x, indent, used + name.length, tail);
-}
-
-function constant(name, rows) {
-  return `export const ${name} = ${render(rows, 0, 0, ' as const;', true)}`
-    + ' as const;\n';
-}
-
-function zodType(name) {
-  const line = `export type ${name} = z.infer<typeof ${name}>;`;
-  return line.length <= WIDTH ? line + '\n'
-    : `export type ${name} =\n  z.infer<typeof ${name}>;\n`;
-}
-
-function zodEnum(name, ids, doc) {
-  const head = `/** ${doc} */\nexport const ${name} = `;
-  if (ids.length === 0) return `${head}z.never();\n${zodType(name)}`;
-  const lines = ids.map((id) => `  ${JSON.stringify(id)},`).join('\n');
-  return `${head}z.enum([\n${lines}\n]);\n${zodType(name)}`;
-}
 
 function need(ok, what) {
   if (!ok) throw new Error(`policy data: ${what}`);
@@ -69,16 +29,16 @@ const list = (v) => (Array.isArray(v) ? v : []);
 function classRow(c) {
   return { id: c.id, what: c.what, owner: c.owner, kind: c.kind,
     level0: c.level0, level1: c.level1, level2: c.level2,
-    standing: c.standing ?? null };
+    standing: c.standing ?? null, person: c.person, inProduct: c.inProduct };
 }
 
 function standingRow(s) {
   return { id: s.id, name: s.name, owner: s.owner,
     basedOn: s.basedOn ?? null, mustState: list(s.mustState),
-    fromLevel: s.fromLevel };
+    fromLevel: s.fromLevel, inProduct: s.inProduct };
 }
 
-const neverRow = (n) => ({ id: n.id, what: n.what });
+const neverRow = (n) => ({ id: n.id, what: n.what, person: n.person });
 
 function policyHeader(from) {
   return [
@@ -109,6 +69,16 @@ export function generatePolicy(org, files) {
   unique('standing release', standing.map((s) => s.id));
   unique('never', never.map((n) => n.id));
   const who = (o) => o === 'all' || agents.has(o);
+  for (const c of classes) {
+    need(c.person === null || ['client', 'operator'].includes(c.person),
+      `class ${c.id}: person is not client, operator or null`);
+    need(typeof c.inProduct === 'boolean', `class ${c.id}: inProduct is `
+      + 'not true or false');
+  }
+  for (const s of standing) need(typeof s.inProduct === 'boolean',
+    `standing release ${s.id}: inProduct is not true or false`);
+  for (const n of never) need(['client', 'operator'].includes(n.person),
+    `never ${n.id}: person is not client or operator`);
   for (const c of classes) need(who(c.owner), `class ${c.id}: owner `
     + `"${c.owner}" is not an agent`);
   for (const s of standing) need(agents.has(s.owner), `standing release `
@@ -121,7 +91,9 @@ export function generatePolicy(org, files) {
     zodEnum('MarketingActionClassId', classes.map((c) => c.id),
       'The id of one class of outward or inward action.'),
     zodEnum('MarketingActionKind', kinds,
-      'What an action class does: public, paid, internal, protective.'),
+      'What an action class does: public, paid, shown, internal, ...'),
+    zodEnum('MarketingReleasePerson', ['client', 'operator'],
+      'The kind of person who releases: the client\'s user or the operator.'),
     '/** Each action class: its owner and what each level allows. */',
     constant('MARKETING_ACTION_CLASSES', classes),
     zodEnum('MarketingStandingReleaseId', standing.map((s) => s.id),
@@ -130,7 +102,7 @@ export function generatePolicy(org, files) {
     constant('MARKETING_STANDING_RELEASES', standing),
     zodEnum('MarketingNeverId', never.map((n) => n.id),
       'The id of one thing that is never automatic.'),
-    '/** What is never automatic at any level. */',
+    '/** What is never automatic at any level, and whose person decides. */',
     constant('MARKETING_NEVER', never),
   ].join('\n');
   assertWidth(text);
@@ -164,6 +136,10 @@ export function generateLifecycle(catalogue, stages) {
       for (const n of ROW_KEYS.flatMap((k) => list(a[k]))) {
         need(known.has(n.artifact), `lifecycle ${id}: needs `
           + `${n.artifact}, which is not an artifact`);
+      }
+      for (const n of list(a.needsWhen)) {
+        need(n.whenId && n.holdsWhen, `lifecycle ${id}: needsWhen `
+          + `${n.artifact} has no whenId or holdsWhen`);
       }
       rows[id] = lifecycleRow(s.stage, a, id);
     }
@@ -203,6 +179,11 @@ function build(root) {
     [POLICY_PATH]: generatePolicy(org, readDir(root, 'release-policy')),
     [LIFECYCLE_PATH]: generateLifecycle(read('artifacts.json'),
       readDir(root, 'lifecycle')),
+    [PRODUCT_PATH]: generateProduct(read('services.json'),
+      read('product.json'),
+      new Set(read('artifacts.json').artifacts.map((a) => a.id))),
+    ...Object.fromEntries(buildDocs(root).map(([n, t]) =>
+      [`${DIR}/${n}`, t])),
   };
 }
 
@@ -217,6 +198,14 @@ export function main(argv) {
   }
   const check = argv.includes('--check');
   let stale = 0;
+  const left = staleFiles(root, Object.keys(outputs)
+    .map((r) => path.basename(r)));
+  for (const f of left) {
+    if (check) {
+      console.error(`${DIR}/${f} is left over: run pnpm gen`);
+      stale = 1;
+    } else fs.rmSync(path.join(root, DIR, f));
+  }
   for (const [rel, text] of Object.entries(outputs)) {
     const out = path.join(root, rel);
     if (check) {

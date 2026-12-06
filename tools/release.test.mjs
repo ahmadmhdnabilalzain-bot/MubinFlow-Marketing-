@@ -10,6 +10,7 @@ const ARTS = new Set(['plan']);
 const cls = (o = {}) => ({
   id: 'draft-work', what: 'draft', owner: 'worker', kind: 'internal',
   level0: 'alone', level1: 'alone', level2: 'alone', standing: null,
+  person: null, inProduct: true,
   from: ['x.md'], ...o,
 });
 const good = () => ({
@@ -17,8 +18,9 @@ const good = () => ({
   classes: [cls()],
   standingReleases: [{ id: 'calendar', name: 'Calendar', owner: 'worker',
     basedOn: 'plan', mustState: ['limits', 'owner', 'end date'],
-    fromLevel: 1 }],
-  never: [{ id: 'no-price', what: 'a price', from: ['x.md'] }],
+    fromLevel: 1, inProduct: false }],
+  never: [{ id: 'no-price', what: 'a price', person: 'operator',
+    from: ['x.md'] }],
 });
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'rel-'));
 fs.writeFileSync(path.join(root, 'x.md'), 'x\n');
@@ -30,7 +32,8 @@ const run = (fn) => {
 const has = (out, needle) =>
   assert.ok(out.some((p) => p.includes(needle)), `${needle} in ${out}`);
 const outward = (o) => cls({ id: 'post', kind: 'public',
-  level0: 'person', level1: 'person', level2: 'person', ...o });
+  level0: 'person', level1: 'person', level2: 'person',
+  person: 'client', ...o });
 
 test('a consistent policy passes', () => {
   assert.deepEqual(run(() => {}), []);
@@ -141,7 +144,8 @@ test('a standing level before the release starts fails', () => {
 
 test('a protective class must be alone at every level', () => {
   has(run((r) => {
-    r.classes = [cls({ id: 'stop', kind: 'protective', level1: 'person' })];
+    r.classes = [cls({ id: 'stop', kind: 'protective', level1: 'person',
+      person: 'client' })];
   }), 'protective is level1 "person"');
   assert.deepEqual(run((r) => {
     r.classes = [cls({ id: 'stop', kind: 'protective' })];
@@ -154,4 +158,107 @@ test('owner "all" is accepted', () => {
 
 test('the default level must be 0, 1 or 2', () => {
   has(run((r) => { r.default = 5; }), 'default level');
+});
+
+const shown = (o) => cls({ id: 'tell', kind: 'shown-to-client', ...o });
+
+test('shown-to-client alone at every level passes', () => {
+  assert.deepEqual(run((r) => { r.classes = [shown()]; }), []);
+});
+
+test('shown-to-client is not an outward kind', () => {
+  assert.deepEqual(run((r) => {
+    r.classes = [shown({ level0: 'alone' })];
+  }), []);
+});
+
+test('shown-to-client asking a person fails', () => {
+  has(run((r) => { r.classes = [shown({ level1: 'person',
+    person: 'client' })]; }), 'shown-to-client is not alone');
+});
+
+test('shown-to-client with a person fails', () => {
+  has(run((r) => { r.classes = [shown({ person: 'client' })]; }),
+    'all cells are alone but person is "client"');
+});
+
+test('shown-to-client naming a standing release fails', () => {
+  has(run((r) => {
+    r.classes = [shown({ standing: 'calendar' })];
+  }), 'shown-to-client names a standing release');
+});
+
+test('sent-to-client alone at a level still fails', () => {
+  has(run((r) => {
+    r.classes = [outward({ kind: 'sent-to-client', level2: 'alone' })];
+  }), 'sent-to-client is level2 "alone"');
+});
+
+test('person is required, and must be client, operator or null', () => {
+  has(run((r) => { delete r.classes[0].person; }), 'person "undefined"');
+  has(run((r) => { r.classes = [outward({ person: 'boss' })]; }),
+    'person "boss"');
+});
+
+test('a class that asks a person needs one named', () => {
+  has(run((r) => { r.classes = [outward({ person: null })]; }),
+    'person is null');
+});
+
+test('a class that is alone everywhere names no person', () => {
+  has(run((r) => { r.classes[0].person = 'client'; }),
+    'all cells are alone but person');
+});
+
+test('inProduct must be true or false on a class', () => {
+  has(run((r) => { delete r.classes[0].inProduct; }), 'inProduct');
+});
+
+test('inProduct must be true or false on a standing release', () => {
+  has(run((r) => { delete r.standingReleases[0].inProduct; }),
+    'standing release calendar: inProduct');
+});
+
+test('a never item needs a person', () => {
+  has(run((r) => { r.never[0].person = null; }), 'never no-price: person');
+  has(run((r) => { delete r.never[0].person; }), 'never no-price: person');
+});
+
+const named = (o) => outward({ id: 'launch', level2: 'standing',
+  standing: 'calendar', ...o });
+
+test('a standing release a class names must have its owner', () => {
+  has(run((r) => {
+    r.standingReleases[0].fromLevel = 2;
+    r.standingReleases[0].owner = 'boss';
+    r.classes = [named()];
+  }), 'is held by boss, not worker');
+});
+
+test('a class in the product needs a standing release in it', () => {
+  has(run((r) => {
+    r.standingReleases[0].fromLevel = 2;
+    r.classes = [named()];
+  }), 'in product but standing release "calendar" is not');
+  assert.deepEqual(run((r) => {
+    r.standingReleases[0].fromLevel = 2;
+    r.standingReleases[0].inProduct = true;
+    r.classes = [named()];
+  }), []);
+});
+
+test('a class outside the product may name any standing release', () => {
+  assert.deepEqual(run((r) => {
+    r.standingReleases[0].fromLevel = 2;
+    r.classes = [named({ inProduct: false })];
+  }), []);
+});
+
+test('a standing release in the product must be used', () => {
+  has(run((r) => { r.standingReleases[0].inProduct = true; }),
+    'no class names it');
+});
+
+test('a standing release outside the product may be unused', () => {
+  assert.deepEqual(run(() => {}), []);
 });

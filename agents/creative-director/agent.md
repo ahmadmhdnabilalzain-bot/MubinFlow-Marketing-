@@ -1200,14 +1200,15 @@ a person makes the release.
   - level 0: person; level 1: person; level 2: standing
   - standing release: `released-content-calendar`
 - `send-creative-to-client`: Send a concept, identity or guideline
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
-- `send-decline-to-client`: Send a decline to the client (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
+- `send-decline-to-client`: Send a decline to the client (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `publish-copy-or-creative`: Publish copy or creative (public)
   - level 0: person; level 1: person; level 2: person
 - `run-creative-in-paid`: Load copy or creative into paid media (paid)
-  - level 0: person; level 1: person; level 2: person
+  - level 0: person; level 1: person; level 2: standing
+  - standing release: `released-paid-creative`
 - `send-creative-to-people`: Send copy or creative to real people
   (sent-to-people)
   - level 0: person; level 1: person; level 2: person
@@ -1220,6 +1221,9 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 - `released-content-calendar`: Released content calendar
   - based on `content-calendar`; from level 1
   - it must state: platforms, slots, limits, owner, end date
+- `released-paid-creative`: Released paid creative
+  - based on `paid-media-plan`; from level 2
+  - it must state: platforms, campaigns, limits, owner, end date
 
 ### Never, for your role
 

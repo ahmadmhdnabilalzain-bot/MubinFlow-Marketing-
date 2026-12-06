@@ -74,7 +74,9 @@
         {
           "artifact": "copy-deliverable",
           "status": "draft",
-          "when": "the asset carries copy"
+          "when": "the asset carries copy",
+          "whenId": "asset-carries-copy",
+          "holdsWhen": "agent"
         }
       ],
       "cadence": "per-campaign",

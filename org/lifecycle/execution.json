@@ -97,12 +97,16 @@
         {
           "artifact": "design-deliverable",
           "status": "signed-off",
-          "when": "the campaign uses image or video assets"
+          "when": "the campaign uses image or video assets",
+          "whenId": "campaign-uses-media",
+          "holdsWhen": "agent"
         },
         {
           "artifact": "keyword-map",
           "status": "signed-off",
-          "when": "the campaign is a search campaign"
+          "when": "the campaign is a search campaign",
+          "whenId": "campaign-is-search",
+          "holdsWhen": ["paid-search"]
         }
       ],
       "cadence": "per-campaign",
@@ -136,12 +140,16 @@
         {
           "artifact": "optimisation-plan",
           "status": "draft",
-          "when": "the page comes from an optimisation decision"
+          "when": "the page comes from an optimisation decision",
+          "whenId": "page-from-optimisation",
+          "holdsWhen": "agent"
         },
         {
           "artifact": "cro-audit",
           "status": "signed-off",
-          "when": "the page replaces or changes an existing page"
+          "when": "the page replaces or changes an existing page",
+          "whenId": "page-changes-existing",
+          "holdsWhen": "agent"
         }
       ],
       "cadence": "per-campaign",
@@ -190,7 +198,9 @@
         {
           "artifact": "design-deliverable",
           "status": "signed-off",
-          "when": "the email carries designed assets"
+          "when": "the email carries designed assets",
+          "whenId": "email-carries-designs",
+          "holdsWhen": "agent"
         }
       ],
       "cadence": "per-campaign",

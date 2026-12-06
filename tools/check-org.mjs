@@ -8,6 +8,8 @@ import {
 } from './lib/org.mjs';
 import { checkLifecycle } from './lib/lifecycle.mjs';
 import { checkRelease } from './lib/release.mjs';
+import { checkServices } from './lib/services.mjs';
+import { checkProduct } from './lib/product.mjs';
 import { checkReleaseFlag } from './lib/release-flag.mjs';
 import { loadLifecycle, loadRelease } from './lib/split.mjs';
 import { checkArtifactFiles, checkAgentFiles } from './lib/completeness.mjs';
@@ -35,6 +37,8 @@ export function problems(root, opts = {}) {
   const life = loadLifecycle(root, org);
   const rel = loadRelease(root, agents);
   const runtime = readJson(root, 'runtime.json');
+  const services = readJson(root, 'services.json').services;
+  const product = readJson(root, 'product.json');
   return [
     ...checkArtifacts(arts, org),
     ...checkTemplates(arts, org, packs),
@@ -45,6 +49,9 @@ export function problems(root, opts = {}) {
     ...checkReleaseFlag(root, arts, life.data),
     ...rel.problems,
     ...checkRelease(rel.data, agents, artIds, root),
+    ...checkServices(services, arts, life.data),
+    ...checkProduct(product, arts, rel.data.standingReleases,
+      rel.data.classes),
     ...checkArtifactFiles(root, arts),
     ...checkAgentFiles(root, org.agents, runtime),
     ...checkReservedNames(root),

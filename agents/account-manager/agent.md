@@ -1223,26 +1223,24 @@ a person makes the release.
   (sent-to-client)
   - level 0: person; level 1: person; level 2: person
 - `send-client-update`: Send a routine client update or status report
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: standing
-  - standing release: `routine-client-updates`
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `send-report-cover-note`: Send a report cover note to the client
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
-- `reply-to-client-feedback`: Reply to client feedback (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
+- `reply-to-client-feedback`: Reply to client feedback (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `send-change-order-to-client`: Send a change order to the client
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
-- `present-to-client`: Present to the client (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
+- `present-to-client`: Present to the client (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `send-strategy-to-client`: Send the signed-off strategy or content plan to the
-  client (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  client (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `send-reminder-or-invitation-from-signed-template`: Approver reminder or
-  meeting invitation from a template (sent-to-client)
-  - level 0: person; level 1: person; level 2: standing
-  - standing release: `client-reminder-templates`
+  meeting invitation from a template (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `release-offer-or-claim`: Release an offer or a claim (public)
   - level 0: person; level 1: person; level 2: person
 

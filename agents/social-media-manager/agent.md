@@ -1236,12 +1236,13 @@ a person makes the release.
 - `send-reply-outside-listed-classes`: Send a reply outside the classes (public)
   - level 0: person; level 1: person; level 2: person
 - `send-boost-brief`: Hand off a boost for paid release (paid)
-  - level 0: person; level 1: person; level 2: person
+  - level 0: person; level 1: person; level 2: standing
+  - standing release: `released-boost-plan`
 - `send-creator-brief`: Send a creator brief (sent-to-people)
   - level 0: person; level 1: person; level 2: person
 - `send-social-report-to-client`: Send the social report to the client
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `restart-social-after-stop`: Restart posts or replies after a stop (public)
   - level 0: person; level 1: person; level 2: person
 
@@ -1256,6 +1257,9 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 - `reply-rules`: Reply rules
   - based on `community-rules`; from level 2
   - it must state: reply classes, platforms, limits, owner, end date
+- `released-boost-plan`: Released boost plan
+  - based on `paid-media-plan`; from level 2
+  - it must state: platforms, campaigns, limits, owner, end date
 
 ### Never, for your role
 

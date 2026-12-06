@@ -1,0 +1,113 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { render, wrap, PAGE } from './lib/policy-doc.mjs';
+
+const SCRIPT = fileURLToPath(
+  new URL('./gen-product-policy.mjs', import.meta.url));
+const cls = (id, o = {}) => ({ id, what: `Does ${id}`, owner: 'aide',
+  kind: 'internal', level0: 'alone', level1: 'alone', level2: 'alone',
+  standing: null, person: null, inProduct: true, ...o });
+const data = (classes = [cls('draft')]) => ({
+  agents: ['aide'], classes,
+  standing: [{ id: 'cal', name: 'Calendar', owner: 'aide', basedOn: 'plan',
+    mustState: ['slots', 'owner'], fromLevel: 2, inProduct: false }],
+  never: [{ id: 'overspend', what: 'Spend above a limit',
+    person: 'client' }],
+  product: { screens: {
+    plan: { gesture: 'Approve.', documents: [
+      { artifact: 'plan', when: 'new-or-major' }], standing: ['cal'] },
+    batch: { gesture: 'Release.', documents: ['copy'], actions: ['post'] },
+    flagged: { gesture: 'Decide.', holds: ['platform-rule'] },
+    link: { gesture: 'Link.' },
+    switch: { on: 1, off: 2, default: 'on', level0: 'No plan.' } } },
+  services: [{ id: 'always', name: 'Always', available: true,
+    artifacts: ['plan'] }],
+  life: { artifacts: { plan: { needsWhen: [{ artifact: 'copy',
+    status: 'draft', when: 'it has copy', whenId: 'has-copy',
+    holdsWhen: 'agent' }] } } },
+});
+
+test('wrap keeps lines within 80 characters', () => {
+  const lines = wrap('word '.repeat(60), 'A: ', '   ');
+  assert.ok(lines.length > 1);
+  for (const l of lines) assert.ok(l.length <= 80, l);
+  assert.equal(wrap('short')[0], 'short');
+});
+
+test('every part of the table says each row and stays within 80', () => {
+  const files = render(data([cls('draft'), cls('post', { kind: 'public',
+    level0: 'person', level1: 'person', level2: 'standing',
+    standing: 'cal', person: 'client' })]));
+  const text = files.map(([, t]) => t).join('\n');
+  for (const l of text.split('\n')) assert.ok(l.length <= 80, l);
+  for (const need of ['#### `post`', 'Kind: public', 'Person: client',
+    'level 2 standing', 'Standing release: cal', 'In product: no',
+    '#### `overspend`', '#### `has-copy`', 'the producing agent only',
+    'plan (new-or-major)', 'Documents: copy']) {
+    assert.ok(text.includes(need), need);
+  }
+});
+
+test('a long listing is split into numbered parts, in order', () => {
+  const many = Array.from({ length: 120 }, (_, i) => cls(`row-${i}`));
+  const files = render(data(many));
+  assert.ok(files.length > 1);
+  assert.equal(files[0][0], 'product-policy.md');
+  assert.equal(files[1][0], 'product-policy-2.md');
+  for (const [, t] of files) {
+    assert.ok(t.split('\n').length <= PAGE + 15);
+  }
+  assert.deepEqual(render(data(many)), files);
+});
+
+function tempRoot() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-'));
+  const d = data();
+  const put = (rel, v) => {
+    fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+    fs.writeFileSync(path.join(root, rel), JSON.stringify(v));
+  };
+  put('org/org.json', { agents: [{ id: 'aide' }] });
+  put('org/product.json', d.product);
+  put('org/services.json', { services: d.services });
+  put('org/release-policy/aide.json', { classes: d.classes });
+  put('org/release-policy/standing.json', { standingReleases: d.standing });
+  put('org/release-policy/never.json', { never: d.never });
+  put('org/lifecycle/execution.json', { artifacts: d.life.artifacts });
+  return root;
+}
+const run = (root, ...a) => spawnSync(process.execPath,
+  [SCRIPT, '--root', root, ...a], { encoding: 'utf8' });
+
+test('write, --check passes, drift and a left-over part fail', () => {
+  const root = tempRoot();
+  try {
+    assert.equal(run(root, '--check').status, 1);
+    assert.equal(run(root).status, 0);
+    const file = path.join(root, 'docs/standards/product-policy.md');
+    assert.ok(fs.existsSync(file));
+    assert.equal(run(root, '--check').status, 0);
+    fs.appendFileSync(file, 'drift\n');
+    assert.match(run(root, '--check').stderr, /out of date/);
+    run(root);
+    fs.writeFileSync(path.join(root, 'docs/standards/product-policy-9.md'),
+      'old\n');
+    assert.match(run(root, '--check').stderr, /left over/);
+    run(root);
+    assert.ok(!fs.existsSync(path.join(root,
+      'docs/standards/product-policy-9.md')));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('the real data is up to date', () => {
+  const real = path.resolve(path.dirname(SCRIPT), '..');
+  const out = run(real, '--check');
+  assert.equal(out.status, 0, out.stderr);
+});

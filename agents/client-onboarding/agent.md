@@ -1183,12 +1183,11 @@ a person makes the release.
   access checks (internal)
   - level 0: alone; level 1: alone; level 2: alone
 - `send-onboarding-message-in-signed-flow`: Send welcome and reminder messages
-  of a signed flow (sent-to-client)
-  - level 0: person; level 1: standing; level 2: standing
-  - standing release: `onboarding-message-flow`
+  of a signed flow (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `send-onboarding-message-outside-flow`: Intake form, welcome email, access
-  request or other message (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  request or other message (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `send-contract-for-e-signature`: Send the contract for e-signature
   (sent-to-client)
   - level 0: person; level 1: person; level 2: person

@@ -11,6 +11,8 @@
       "level1": "alone",
       "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": ["skills/social-media-manager/SKILL.md"]
     },
     {
@@ -22,6 +24,8 @@
       "level1": "standing",
       "level2": "standing",
       "standing": "released-content-calendar",
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/social-media-manager/SKILL.md"]
     },
     {
@@ -33,6 +37,8 @@
       "level1": "person",
       "level2": "standing",
       "standing": "released-content-calendar",
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/social-media-manager/SKILL.md"]
     },
     {
@@ -44,6 +50,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/social-media-manager/SKILL.md"]
     },
     {
@@ -55,6 +63,8 @@
       "level1": "person",
       "level2": "standing",
       "standing": "reply-rules",
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/social-media-manager/SKILL.md"]
     },
     {
@@ -66,6 +76,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/social-media-manager/SKILL.md"]
     },
     {
@@ -75,8 +87,10 @@
       "kind": "paid",
       "level0": "person",
       "level1": "person",
-      "level2": "person",
-      "standing": null,
+      "level2": "standing",
+      "standing": "released-boost-plan",
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/social-media-manager/SKILL.md"]
     },
     {
@@ -88,17 +102,21 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/social-media-manager/SKILL.md"]
     },
     {
       "id": "send-social-report-to-client",
       "what": "Send the social report to the client",
       "owner": "social-media-manager",
-      "kind": "sent-to-client",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
+      "kind": "shown-to-client",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": ["skills/social-media-manager/SKILL.md"]
     },
     {
@@ -110,6 +128,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/social-media-manager/SKILL.md"]
     }
   ]

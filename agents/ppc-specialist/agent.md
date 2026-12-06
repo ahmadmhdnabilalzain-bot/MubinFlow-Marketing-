@@ -1198,14 +1198,15 @@ a person makes the release.
   - level 0: person; level 1: person; level 2: standing
   - standing release: `budget-and-bid-limits`
 - `launch-or-unpause-campaign`: Launch or unpause a campaign (paid)
-  - level 0: person; level 1: person; level 2: person
+  - level 0: person; level 1: person; level 2: standing
+  - standing release: `released-paid-plan`
 - `auto-create-ads-or-targeting`: Auto-created ads and auto-set targeting (paid)
   - level 0: person; level 1: person; level 2: person
 - `change-above-ppc-limits`: Any change above the signed limits (paid)
   - level 0: person; level 1: person; level 2: person
 - `send-roi-report-to-client`: Send the ROI report to the client
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 
 Open to every role, alone at every level: `read-analyse-and-draft`,
 `hand-off-and-log`, `sign-off-or-return`.
@@ -1216,6 +1217,9 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
   - based on `budget-allocation`; from level 2
   - it must state: budget limits, bid limits, test reserve, platforms, owner,
     end date
+- `released-paid-plan`: Released paid plan
+  - based on `paid-media-plan`; from level 2
+  - it must state: platforms, campaigns, limits, owner, end date
 
 ### Never, for your role
 
