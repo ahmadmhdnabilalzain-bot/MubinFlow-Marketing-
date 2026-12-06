@@ -10,6 +10,7 @@
     "validate": "node tools/validate-pack.mjs --all",
     "test": "node --test tools/*.test.mjs",
     "org": "node tools/check-org.mjs",
+    "ext": "node tools/check-external-skills.mjs",
     "typecheck": "pnpm -r --if-present typecheck",
     "test:ts": "pnpm -r --if-present test",
     "gen:org": "node tools/gen-org.mjs",
@@ -22,7 +23,7 @@
     "gen:chks": "npm run gen:studio -- --check",
     "gen:chka": "npm run gen:agents -- --check",
     "gen:check": "npm run gen:chk && npm run gen:chks && npm run gen:chka",
-    "check:a": "npm run lines && npm run org",
+    "check:a": "npm run lines && npm run org && npm run ext",
     "check:b": "npm test && npm run validate",
     "check:ts": "npm run gen:check && npm run typecheck && npm run test:ts",
     "check": "npm run check:a && npm run check:b && npm run check:ts"
