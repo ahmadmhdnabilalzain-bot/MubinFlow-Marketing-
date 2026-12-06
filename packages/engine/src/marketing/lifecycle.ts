@@ -14,6 +14,7 @@ import {
   marketingIsoWeek,
   marketingLifecycleRow,
   marketingParse,
+  marketingPlanClosure,
   marketingRefuse,
   marketingServiceOf,
 } from "./common";
@@ -127,6 +128,13 @@ function startable(id: MarketingArtifactId, live: readonly D[], f: F,
   return marketingCanStart(id, live, { ...o, version: 2 }).ok ? 2 : null;
 }
 
+/** Whether a start may be made now: not while paused, and with no plan
+ * only a document that leads to the first plan. */
+function may(id: MarketingArtifactId, f: F): boolean {
+  if (f.level !== 0) return true;
+  return f.hold === "no-plan" && marketingPlanClosure(f).has(id);
+}
+
 function selfStarts(live: readonly D[], f: F): MarketingStep[] {
   const week = marketingIsoWeek(f.today);
   return ORDER.flatMap((id) => {
@@ -169,8 +177,8 @@ function triggered(have: readonly D[], live: readonly D[], f: F):
     const made = have.some((h) => marketingIdentity(h)
       === marketingIdentity(doc));
     const open = marketingCanStart(doc.artifact, live, { scope: f.scope,
-      period: t.period, conditions: f.conditions }).ok;
-    if (!made && open && f.level !== 0) {
+      period: t.period, conditions: f.conditions, key: t.key }).ok;
+    if (!made && open && may(doc.artifact, f)) {
       steps.push({ kind: "start", ...doc, version: 1, by: e.producer });
     }
   }
@@ -233,7 +241,7 @@ function assemble(have: D[], f: F): MarketingNextAnswer {
   const live = marketingCurrent(have);
   const moves = live.map((d) => marketingMovesFor(d, f));
   const t = triggered(have, live, f);
-  const starts = f.level === 0 ? [] : selfStarts(live, f);
+  const starts = selfStarts(live, f).filter((s) => may(s.artifact, f));
   return { ok: true,
     steps: [...moves.flatMap((m) => m.steps).sort(compare),
       ...[...starts, ...t.steps].sort(compare)],

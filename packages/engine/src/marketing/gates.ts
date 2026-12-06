@@ -12,6 +12,7 @@ import {
   marketingServiceOf,
 } from "./common";
 import type { MarketingNeed } from "./common";
+import { MARKETING_TRIGGERED } from "./triggers";
 
 /** Every reason a start is refused. */
 export const MARKETING_GATE_CODES = [
@@ -47,6 +48,10 @@ export type MarketingStartOptions = {
   /** The ISO week of the client's local date: a weekly document's
    * need is met by a version of that week. */
   week?: string;
+  /** The key of the document that starts (its slot, campaign or
+   * event): a need of the same triggered cadence is met only by a
+   * version carrying it. */
+  key?: string;
 };
 
 /** A need that is not met, and what is there instead. */
@@ -82,10 +87,12 @@ const OptionsShape = z.object({
   conditions: z.array(z.string()),
   version: z.union([z.literal(1), z.literal(2)]).optional(),
   week: z.string().regex(/^\d{4}-W\d{2}$/).optional(),
+  key: z.string().min(1).max(80).optional(),
 });
 
 const DONE: readonly MarketingStatus[] = ["signed-off", "released"];
 const PERIODIC = ["weekly", "monthly", "quarterly"];
+const TRIGGERED: readonly string[] = MARKETING_TRIGGERED;
 
 const months = (p: string) => Number(p.slice(0, 4)) * 12
   + Number(p.slice(5, 7));
@@ -172,7 +179,7 @@ export function marketingCurrent<T extends MarketingHave>(
 }
 
 type Ask = { period: string; week?: string | undefined;
-  consumer: string | undefined };
+  consumer: string | undefined; key?: string | undefined };
 
 /** The versions of a needed artifact that its cadence lets count for
  * the period, best first: monthly by the period itself, weekly by the
@@ -185,7 +192,10 @@ function counting(n: MarketingNeed, live: readonly MarketingHave[],
   const word = marketingLifecycleRow(n.artifact)?.cadence;
   const sameWeek = word === "weekly" && a.consumer === "weekly"
     && a.week !== undefined;
+  const sameKey = a.key !== undefined && word === a.consumer
+    && TRIGGERED.includes(word ?? "");
   const inside = own.filter((h) => {
+    if (sameKey) return h.key === a.key;
     if (sameWeek) return h.key === a.week;
     if (word === "weekly" || word === "monthly") return h.period === a.period;
     if (word !== "quarterly") return true;
@@ -228,7 +238,7 @@ export function marketingCanStart(
   if (!row || !entry) {
     return refuse("unknown-artifact", "The artifact has no lifecycle row.");
   }
-  const { scope, period, conditions, version, week } = o.data;
+  const { scope, period, conditions, version, week, key } = o.data;
   const inScope = (id: MarketingArtifactId) => {
     const s = marketingServiceOf(id);
     return s !== undefined && scope.includes(s);
@@ -240,7 +250,7 @@ export function marketingCanStart(
     return refuse("not-in-product", "The product does not make this.");
   }
   return judge(row, h.data as MarketingHave[], { period, conditions,
-    version, week, consumer: row.cadence }, inScope);
+    version, week, key, consumer: row.cadence }, inScope);
 }
 
 function judge(

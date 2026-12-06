@@ -139,3 +139,44 @@ export function marketingScreenOf(id: MarketingArtifactId):
     screens[k]?.documents?.some((d) => d.artifact === (id as unknown)));
   return (hit ?? "queue") as MarketingScreenId;
 }
+
+/** The documents that lead to the first plan: every one the strategy
+ * and plan screens list, and every one those need, through `needs` and
+ * through the conditional needs whose condition holds, counting only
+ * what is in scope and in the product (a need out of scope is no gate). */
+export function marketingPlanClosure(f: {
+  scope: readonly string[]; conditions: readonly string[];
+}): ReadonlySet<MarketingArtifactId> {
+  try {
+    return closureOf(f);
+  } catch {
+    return new Set();
+  }
+}
+
+function closureOf(f: {
+  scope: readonly string[]; conditions: readonly string[];
+}): ReadonlySet<MarketingArtifactId> {
+  const screens = MARKETING_SCREENS as unknown as Record<string,
+    { documents?: readonly { artifact: string }[] }>;
+  const todo = ["strategy", "plan"].flatMap((k) =>
+    (screens[k]?.documents ?? []).map((d) => d.artifact)) as
+    MarketingArtifactId[];
+  const seen = new Set<MarketingArtifactId>();
+  const usable = (id: MarketingArtifactId) => {
+    const s = marketingServiceOf(id);
+    return s !== undefined && f.scope.includes(s)
+      && marketingCatalogueEntry(id)?.inProduct === true;
+  };
+  while (todo.length > 0) {
+    const id = todo.pop()!;
+    if (seen.has(id) || !usable(id)) continue;
+    seen.add(id);
+    const row = marketingLifecycleRow(id);
+    for (const n of [...(row?.needs ?? []), ...(row?.needsWhen ?? []).filter(
+      (w) => w.whenId !== undefined && f.conditions.includes(w.whenId))]) {
+      todo.push(n.artifact);
+    }
+  }
+  return seen;
+}

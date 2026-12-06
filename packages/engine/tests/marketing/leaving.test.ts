@@ -83,8 +83,8 @@ describe("level 0 holds back, and says what", () => {
   });
   it("no plan: the opening documents can be approved and released", () => {
     const signed = reasons("no-plan", "signed-off");
-    expect(signed.ok && signed.steps.map((s) => s.kind))
-      .toEqual(["client-approve"]);
+    expect(signed.ok && signed.steps.filter((s) => s.kind !== "start")
+      .map((s) => s.kind)).toEqual(["client-approve"]);
   });
   it("no plan: a document no opening screen lists still waits", () => {
     const other = MARKETING_ARTIFACTS.find((a) => a.inProduct
@@ -92,7 +92,7 @@ describe("level 0 holds back, and says what", () => {
       && rowOf(a.id)!.clientApproval === "always")!.id;
     const r = marketingNextSteps([docOf(other, { status: "signed-off" })],
       facts({ level: 0, hold: "no-plan" }));
-    expect(r.ok && r.steps).toEqual([]);
+    expect(r.ok && r.steps.filter((s) => s.kind !== "start")).toEqual([]);
     expect(r.ok && r.blocked[0]?.why).toMatch(/no approved plan/);
   });
   it("with no reason given, level 0 is treated as paused", () => {

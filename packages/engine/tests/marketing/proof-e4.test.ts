@@ -21,6 +21,7 @@ import type {
   MarketingNextFacts,
   MarketingStep,
 } from "../../src/marketing/lifecycle";
+import { marketingPlanClosure } from "../../src/marketing/common";
 import { MARKETING_TRIGGERED } from "../../src/marketing/triggers";
 import { MARKETING_CONDITIONS } from "../../src/marketing/conditions";
 import {
@@ -83,7 +84,10 @@ function valid(have: readonly MarketingHaveDoc[], f: MarketingNextFacts):
     const inScope = service !== undefined && f.scope.includes(service);
     expect(product.get(s.artifact)).toBe(true);
     if (!inScope) expect(CLIENT_SIDE).toContain(s.kind);
-    if (f.level === 0) {
+    if (f.level === 0 && s.kind === "start") {
+      expect(f.hold === "no-plan" && marketingPlanClosure(f)
+        .has(s.artifact)).toBe(true);
+    } else if (f.level === 0) {
       const ok = DRAFTING.includes(s.kind) || (f.hold === "no-plan"
         && opening(s.artifact));
       expect(ok, `${s.kind} ${s.artifact}`).toBe(true);
@@ -101,7 +105,7 @@ function valid(have: readonly MarketingHaveDoc[], f: MarketingNextFacts):
 function starts(steps: MarketingStep[], have: readonly MarketingHaveDoc[],
   f: MarketingNextFacts) {
   const begun = steps.filter((s) => s.kind === "start");
-  if (f.level === 0) expect(begun).toEqual([]);
+  if (f.level === 0 && f.hold !== "no-plan") expect(begun).toEqual([]);
   for (const s of begun) {
     const trig = MARKETING_TRIGGERED.includes(marketingLifecycleRow(
       s.artifact)!.cadence as never);
@@ -220,17 +224,18 @@ describe("every scope the data allows can be walked to the end", () => {
 });
 
 describe("level 0", () => {
-  it("starts nothing new, whatever exists", () => {
+  it("paused, or with no reason, starts nothing new", () => {
     fc.assert(fc.property(haveArb, factsArb, (have, f) => {
-      const steps = stepsOf(have, { ...f, level: 0 });
+      const steps = stepsOf(have, { ...f, level: 0, hold: "paused" });
       expect(steps.some((s) => s.kind === "start")).toBe(false);
     }), { numRuns: 500 });
   }, SLOW);
   it("a plan screen document is approved there only with no plan", () => {
     const have = [docOf("budget-allocation", { status: "signed-off" })];
-    expect(stepsOf(have, { level: 0, hold: "no-plan" })).toMatchObject([
-      { kind: "client-approve" }]);
-    expect(stepsOf(have, { level: 0, hold: "paused" })).toEqual([]);
+    const non = (hold: "no-plan" | "paused") => stepsOf(have,
+      { level: 0, hold }).filter((s) => s.kind !== "start");
+    expect(non("no-plan")).toMatchObject([{ kind: "client-approve" }]);
+    expect(non("paused")).toEqual([]);
   });
   it("the strategy and plan screens list some documents", () => {
     const s = MARKETING_SCREENS as unknown as Record<string,
