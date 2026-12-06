@@ -7,6 +7,7 @@ import {
   MarketingPlatformId, MarketingPositiveMoney, MarketingPost, Money,
   type MarketingOperation,
 } from "@payroll/contract";
+import { marketingLowerIdsOnly } from "@payroll/contract";
 import {
   marketingFilsToMoney, marketingMoneyToFils,
 } from "@payroll/engine/marketing";
@@ -37,6 +38,8 @@ const bad = (m: string) => marketingRefuse("invalid-input", m);
 const other = () => marketingRefuse("client-mismatch", "another client's");
 const missing = () => marketingRefuse("not-found", "no such thing here");
 const KEYED = marketingIsKey;
+const lowerId = (v: unknown) => typeof v !== "string"
+  || marketingLowerIdsOnly(v);
 const fils = (m: string) => marketingMoneyToFils(m) ?? 0;
 
 async function now(ctx: MarketingConnectorCtx): Promise<string> {
@@ -58,6 +61,7 @@ export function marketingWrites(ctx: MarketingConnectorCtx): Writes {
       key: i.idempotencyKey, shape: marketingShape(i), ...more }, act);
   };
   const campaign = (client: string, id: unknown) => {
+    if (!lowerId(id)) return undefined;
     const c = typeof id === "string" ? s.campaigns.get(id) : undefined;
     return c && c.client === client ? c : undefined;
   };
@@ -94,6 +98,7 @@ export function marketingWrites(ctx: MarketingConnectorCtx): Writes {
       }, { kind: p.value.kind });
     },
     removePost: async (cap, client, i) => {
+      if (!lowerId(i?.platformPostId)) return bad("an id is lower case");
       const x = typeof i?.platformPostId === "string"
         ? s.posts.get(i.platformPostId) : undefined;
       if (!x) return missing();
@@ -206,6 +211,7 @@ function campaigns(
 
 async function boost(ctx: MarketingConnectorCtx, run: Run, cap: unknown,
   client: string, i: any): Promise<any> {
+  if (!lowerId(i?.platformPostId)) return bad("an id is lower case");
   const x = typeof i?.platformPostId === "string"
     ? ctx.state.posts.get(i.platformPostId) : undefined;
   if (!MarketingPositiveMoney.safeParse(i?.amount).success
@@ -236,6 +242,7 @@ async function boost(ctx: MarketingConnectorCtx, run: Run, cap: unknown,
 async function talk(ctx: MarketingConnectorCtx, op: "reply" | "moderate",
   cap: unknown, client: string, i: any): Promise<any> {
   const id = op === "reply" ? i?.conversationId : i?.commentId;
+  if (!lowerId(id)) return bad("an id is lower case");
   const c = typeof id === "string" ? ctx.state.conversations.get(id)
     : undefined;
   if (!c) return missing();

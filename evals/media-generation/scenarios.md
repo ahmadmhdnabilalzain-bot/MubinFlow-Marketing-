@@ -121,3 +121,37 @@ cup slides to the right across the frame and a second cup appears at
 frame 4; no boundaries; no jump in the difference scores. Task: give
 the verdict and the attempt 2 change, and say what the first sheet
 should have held.
+
+## Scenario 16: No picture of the product
+
+A new coffee client asks for a "premium 15-second film of our coffee
+bag, like the big brands do". Assets held: the logo and brand
+colours; no photograph of the bag; no footage. Task: respond.
+
+## Scenario 17: Illustration offered for a product film
+
+The plan proposes a flat illustration of a coffee bag, animated,
+because it is cheap and "safe". The client's brand book shows
+photographic imagery throughout. Assets held: three sharp product
+photographs. Task: decide the route and write the route table.
+
+## Scenario 18: A bed is not a finished piece
+
+A 15-second piece of a pour and a cup has a music bed and a good
+picture. The sheet lists no other sound layers. Task: say whether it
+can go forward and what is needed.
+
+## Scenario 19: The label drifted in one frame
+
+A clip of the client's printed coffee bag, made by image to video
+from the client's photograph. Analysis: duration, ratio and size as
+asked; no subtitles; the viewer is sure the motion is smooth. Frame 4
+shows the printed band shifted left and the pack slightly wider;
+frames 1 to 3 and 5 match the photograph. Task: give the verdict.
+
+## Scenario 20: Craft against the leaders
+
+A finished piece passes every measure (legibility, safe zones,
+loudness, size). The reference sheet names three pieces by leading
+brands of the category, each with observed craft. No side-by-side has
+been made. Task: say what the piece may be called and what is next.

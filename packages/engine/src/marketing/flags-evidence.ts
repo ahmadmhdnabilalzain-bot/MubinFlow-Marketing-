@@ -1,6 +1,8 @@
 // Evidence: a few words of a fixed list and at most one id, never free
 // text; and the small helpers every rule answers with.
-import { MARKETING_NEVER } from "@payroll/contract";
+import {
+  MARKETING_ACTION_CLASSES, MARKETING_NEVER, MarketingActionPayloadType,
+} from "@payroll/contract";
 import type { MarketingNeverId } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
@@ -11,6 +13,9 @@ import type { MarketingFlagCode, MarketingRaise } from "./flags-routes";
 
 const UUID = new RegExp("^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-"
   + "[89ab][0-9a-f]{3}-[0-9a-f]{12}$");
+/** A class id as one evidence word: the first 40 characters. */
+export const marketingFlagWord = (id: string) =>
+  typeof id === "string" ? id.slice(0, 40) : "";
 const VERDICTS = ["yes", "no", "unclear"];
 const WORDS = new Set<string>([
   "spend-facts-unreadable", "over-period-budget", "over-per-action",
@@ -26,6 +31,9 @@ const WORDS = new Set<string>([
   "account-limit-payload", "raise-total-payload",
   "sender-authentication", "site-prices-legal",
   "billing-cap", "safeguard", "release-widening", "contract-price",
+  "answer-unusable", "payload-not-allowed",
+  ...MarketingActionPayloadType.options,
+  ...MARKETING_ACTION_CLASSES.map((c) => marketingFlagWord(c.id)),
   ...MARKETING_NEVER.map((n) => n.id),
   ...MARKETING_FLAG_QUESTIONS.flatMap((q) =>
     VERDICTS.map((v) => `${q}-${v}`)),

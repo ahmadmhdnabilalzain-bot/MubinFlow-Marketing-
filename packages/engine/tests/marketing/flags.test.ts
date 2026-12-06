@@ -268,8 +268,8 @@ describe("round 2: the stored action decides some flags itself", () => {
   });
   it("flags a payload that charges or sets an account limit", () => {
     for (const t of ["charge", "account-limit", "raise-campaign-total"]) {
-      expect(act({ payloadType: t })).toMatchObject({ ok: true,
-        raises: [{ id: "change-billing-or-raise-a-cap" }] });
+      expect(ids(act({ payloadType: t })), t).toContain(
+        "change-billing-or-raise-a-cap");
     }
     expect(ids(act({ payloadType: "post" }))).toEqual([]);
   });
@@ -313,5 +313,40 @@ describe("round 2: evidence, answers, routes", () => {
     expect(MARKETING_FLAG_ROUTES["add-or-restore-consent"].by)
       .toBe("host-fed");
     expect(MARKETING_FLAG_ROUTES["spend-above-a-limit"].by).toBe("rule");
+  });
+});
+
+describe("round 5: the signer and the class's payloads", () => {
+  const kind = (k: string) => classOf((c) => c.kind === k);
+  const by = (userId: string, name = "Sam Owner") => ({ by: { userId,
+    name, role: "client-owner" } });
+  it("flags a signer who is any agent, however it is written", () => {
+    for (const s of ["Copywriter", "COPYWRITER", " copywriter ",
+      "agent:copywriter", "Agent: Marketing-Strategist", "ｃｏｐｙｗｒｉｔｅｒ",
+      "project-manager"]) {
+      expect(ids(act({ releases: [by(s)] })), s).toHaveLength(1);
+      expect(ids(act({ releases: [by("u-1", s)] })), s).toHaveLength(1);
+    }
+    expect(ids(act({ releases: [by("u-1")] }))).toEqual([]);
+  });
+  it("flags a money payload its class does not carry", () => {
+    const r = act({ payloadType: "boost", classId: kind("public") });
+    expect(r).toMatchObject({ ok: true });
+    expect(ids(r)).toContain("spend-above-a-limit");
+    const ev = (r as any).raises[0].evidence as string;
+    expect(ev).toContain("boost");
+    expect(marketingFlagEvidenceOk(ev)).toBe(true);
+  });
+  it("does not flag a money payload its class carries", () => {
+    const c = MARKETING_ACTION_CLASSES.find((x) =>
+      x.id === "send-boost-brief")!;
+    expect(ids(act({ payloadType: "boost", classId: c.id,
+      agent: c.owner }))).toEqual([]);
+  });
+  it("keeps long class ids to a word of 40 characters", () => {
+    for (const c of MARKETING_ACTION_CLASSES) {
+      const r = act({ payloadType: "boost", classId: c.id });
+      expect(r.ok, c.id).toBe(true);
+    }
   });
 });

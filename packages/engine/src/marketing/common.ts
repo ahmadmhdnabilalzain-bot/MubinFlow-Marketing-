@@ -221,3 +221,30 @@ function closureOf(f: {
   }
   return seen;
 }
+
+/** The verdict on advertising for a client's sector: the host derives it
+ * from the client's profile. Until there is one, it is `unknown`. */
+export type MarketingPaidAdvertising = "allowed" | "prohibited" | "unknown";
+
+/** The services of paid media: the parts and what they are part of. */
+function paidServices(): ReadonlySet<string> {
+  const list = MARKETING_SERVICES as unknown as readonly {
+    id: string; partOf?: string }[];
+  return new Set(list.flatMap((s) => (s.partOf === undefined ? []
+    : [s.id, s.partOf])));
+}
+const PAID = paidServices();
+
+/** True when the document belongs to a paid service. */
+export function marketingIsPaidArtifact(id: MarketingArtifactId): boolean {
+  const s = marketingServiceOf(id);
+  return s !== undefined && PAID.has(s);
+}
+
+/** Why paid services wait or are barred, or null when they may go on. */
+export function marketingPaidReason(v: unknown): string | null {
+  if (v === "allowed") return null;
+  return v === "prohibited"
+    ? "advertising is prohibited for this client's sector"
+    : "the client's sector is not yet known";
+}

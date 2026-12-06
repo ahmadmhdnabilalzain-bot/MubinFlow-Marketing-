@@ -47,16 +47,19 @@ describe("a one-letter change is never harmless", () => {
       expect(result(cmp(around(a!), around(b!)))).toBe("passed");
     }
   });
-  it("does not read passAt or maxDiffer, but reads failAt", () => {
+  it("accepts only failAt as a threshold", () => {
     const base = { script: around("خدمات"), transcript: around("خدماات"),
       protectedTerms: [] as string[] };
-    const a = marketingCompareTranscript({ ...base, passAt: 0.99,
-      failAt: 0.995, maxDiffer: 1000 });
+    const a = marketingCompareTranscript({ ...base, failAt: 0.995 });
     expect(a.ok && a.result).toBe("unsure");
     const b = marketingCompareTranscript({ ...base, failAt: 0.001 });
     expect(b.ok && b.result).toBe("failed");
     expect(marketingCompareTranscript({ ...base, failAt: 2 })).toMatchObject(
       { ok: false, code: "bad-thresholds" });
+    for (const extra of [{ passAt: 0.1 }, { maxDiffer: 5 }]) {
+      expect(marketingCompareTranscript({ ...base, failAt: 0.5, ...extra }))
+        .toMatchObject({ ok: false, code: "invalid-input" });
+    }
   });
   it("lists the differences by position and normalised word", () => {
     const r = cmp(around("خدمات"), around("خدماات"));

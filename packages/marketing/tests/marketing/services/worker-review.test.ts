@@ -174,11 +174,7 @@ describe("review focus: a campaign starts paused", () => {
         id: campaign.id });
       expect(made.record.state).toBe("done");
     });
-  // Still waiting: the engine's due (due.ts budgetBlock) and carry-out
-  // (spendRefusal) pass the activation's whole amount to the spend check
-  // as new money, on top of the campaign's enforced total, so a 400.00
-  // campaign cannot start inside a 600.00 budget. The budget stays real.
-  it.skip("starts a 400.00 campaign inside a 600.00 budget", async () => {
+  it("starts a 400.00 campaign inside a 600.00 budget", async () => {
     const { h, campaign } = await created();
     await setBudget(h, "600.00");
     const go = activate(h, campaign, 40);

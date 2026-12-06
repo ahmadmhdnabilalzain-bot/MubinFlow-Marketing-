@@ -203,7 +203,31 @@ describe("customer material (rule 8)", () => {
     ["a permission with no date", "permission.at", undefined],
     ["a permission by an unknown way", "permission.how", "wink"],
     ["a kind that is generated", "kind", "generated"],
+    ["a purpose on a testimonial", "purpose", "licence"],
   ]);
+  describe("a client document", () => {
+    const doc = (o: object) => ({ ...withPath(withPath(product(
+      "customer-material"), "permission", undefined), "usable", false),
+      kind: "client-document", purpose: "price-list", ...o });
+    it("is accepted, not usable, with a purpose", () => {
+      expect(MarketingCustomerMaterial.safeParse(doc({})).success)
+        .toBe(true);
+    });
+    it.each([["no purpose", { purpose: undefined }, "purpose"],
+      ["an unknown purpose", { purpose: "selfie" }, "purpose"],
+      ["usable", { usable: true }, "usable"],
+      ["given by a customer", { givenBy: "customer" }, "givenBy"],
+    ])("refuses %s", (_l, o, at) => {
+      expect(issuePath(MarketingCustomerMaterial, doc(o))).toBe(at);
+    });
+    it("accepts every purpose of the list", () => {
+      for (const purpose of ["profile", "price-list", "brand-book",
+        "licence", "catalogue"]) {
+        expect(MarketingCustomerMaterial.safeParse(doc({ purpose }))
+          .success).toBe(true);
+      }
+    });
+  });
   it("accepts material with no permission that is not usable", () => {
     const m = withPath(withPath(product("customer-material"),
       "permission", undefined), "usable", false);
@@ -301,6 +325,11 @@ describe("arabic check", () => {
     ["a check that is not on the list", "check", "vibes"],
     ["no evidence", "evidenceData", undefined],
   ]);
+  it.each(["lettering", "client-confirmation"])("accepts the check %s",
+    (check) => {
+      expect(MarketingArabicCheck.safeParse(
+        { ...product("arabic-check"), check }).success).toBe(true);
+    });
 });
 describe("task", () => {
   checkRecord("task", MarketingTask, [

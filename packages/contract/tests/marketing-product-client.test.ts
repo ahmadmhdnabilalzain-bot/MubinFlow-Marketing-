@@ -8,6 +8,12 @@ import {
   MarketingScope,
   MarketingTermsAcceptance,
 } from "../src/marketing-product-client";
+import {
+  MarketingRegulatedAnswer, marketingMayAdvertise,
+  marketingMustReleasePublic,
+} from "../src/marketing-product-regulated";
+import { MarketingArabicLettering }
+  from "../src/marketing-product-lettering";
 import { MarketingPause, MarketingSwitch }
   from "../src/marketing-product-switch";
 import { checkRecord, issuePath, product }
@@ -20,6 +26,17 @@ describe("client profile", () => {
     ["no language", "languages", []],
     ["a repeated language", "languages", ["en", "en"], "languages"],
     ["a regulated flag with no source", "regulated.source", "guess"],
+    ["no verdict", "regulated.verdict", undefined],
+    ["a verdict nobody knows", "regulated.verdict", "maybe"],
+    ["a licence verdict with no table version", "regulated.tableVersion",
+      undefined, "regulated.tableVersion"],
+    ["an old flag that disagrees", "regulated.value", true,
+      "regulated.value"],
+    ["a sector id with capitals", "regulated.sectors", ["Food"],
+      "regulated.sectors.0"],
+    ["no decision time", "regulated.decidedAt", undefined],
+    ["a lowered verdict with no confirmer", "regulated.earlier", "unsure",
+      "regulated.confirmedBy"],
     ["a link that is not a web address", "links.0.url", "ftp://x"],
     ["a client id with capitals", "client", "Sample Cafe"],
     ["a client id with a space", "client", "sample cafe"],
@@ -123,4 +140,44 @@ describe("client settings defaults", () => {
         withPath(s, "replies", r))).toBe(null);
     }
   });
+});
+
+describe("regulated answer", () => {
+  const ok = (r: object) => MarketingRegulatedAnswer.safeParse(
+    { ...product("client-profile").regulated, ...r }).success;
+  const op = { userId: "u1", name: "Op", role: "operator" };
+  it("accepts a lowering confirmed by the operator", () => {
+    expect(ok({ earlier: "regulated", confirmedBy: op })).toBe(true);
+  });
+  it("refuses a confirmer who is not the operator", () => {
+    expect(ok({ earlier: "regulated",
+      confirmedBy: { ...op, role: "client-owner" } })).toBe(false);
+  });
+  it("needs no confirmer for a first verdict or a raise", () => {
+    expect(ok({})).toBe(true);
+    expect(ok({ verdict: "regulated", value: true,
+      earlier: "not-regulated" })).toBe(true);
+  });
+  it("answers whether to release and whether to advertise", () => {
+    const p = (verdict?: string) => (verdict
+      ? { regulated: { verdict } } : {}) as any;
+    for (const [v, release, ads] of [["regulated", true, true],
+      ["prohibited", true, false], ["unsure", true, true],
+      ["not-regulated", false, true], [undefined, true, true]] as const) {
+      expect(marketingMustReleasePublic(p(v))).toBe(release);
+      expect(marketingMayAdvertise(p(v))).toBe(ads);
+    }
+    expect(marketingMustReleasePublic(undefined)).toBe(true);
+    expect(marketingMayAdvertise(null)).toBe(true);
+  });
+});
+describe("arabic lettering", () => {
+  checkRecord("arabic-lettering", MarketingArabicLettering, [
+    ["no asset", "asset", undefined],
+    ["an asset id in capitals", "asset",
+      "00000000-0000-4000-8000-00000000002A"],
+    ["no flag for the renderer", "setByRenderer", undefined],
+    ["no time", "at", undefined],
+    ["a key that is not known", "by", "x", ""],
+  ]);
 });

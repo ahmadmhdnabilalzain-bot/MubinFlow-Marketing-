@@ -40,6 +40,10 @@ export type MarketingScriptedClassifier = MarketingClassifier & {
   fault: MarketingClassifierFault;
   /** How many times it was asked. */
   asked: number;
+  /** What it says of a text; a test may change it. */
+  script: MarketingClassifierScript;
+  /** How long it takes to answer, in milliseconds. */
+  delayMs: number;
 };
 
 /** Makes a classifier that answers as its script says. */
@@ -47,13 +51,14 @@ export function marketingScriptedClassifier(
   script: MarketingClassifierScript = () => undefined,
 ): MarketingScriptedClassifier {
   const c: MarketingScriptedClassifier = {
-    down: false, fault: "none", asked: 0,
+    down: false, fault: "none", asked: 0, delayMs: 0, script,
     async classify(_client, input) {
       c.asked += 1;
       if (c.fault === "throw") throw new Error("the classifier broke");
+      if (c.delayMs > 0) await new Promise((r) => setTimeout(r, c.delayMs));
       if (c.fault === "hang") return new Promise<never>(() => undefined);
       if (c.down) return marketingRefuse("unavailable", "it is down");
-      const answers = script(input.textData);
+      const answers = c.script(input.textData);
       if (answers === undefined) {
         return marketingRefuse("unavailable", "no answer");
       }

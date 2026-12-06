@@ -1,0 +1,75 @@
+// The orchestrator: for one client and period it reads the facts, asks
+// the engine for the open steps, makes one task for each step an agent
+// takes and runs the agent through the Runner with the tool host. It
+// stops at every step that waits for a person. It holds no rule.
+import { MarketingClientId, MarketingPeriod } from "@payroll/contract";
+import type { MarketingStep } from "@payroll/engine/marketing";
+import { z } from "zod";
+import type { MarketingPorts, MarketingStore } from "../ports";
+import {
+  marketingDoor, marketingRefuseInternal, marketingSafely,
+} from "./common";
+import type { MarketingMeter } from "./meter";
+import type { MarketingTriggerSources } from "./orchestrator-steps";
+import { marketingWalk, type MarketingWalkEnv } from "./orchestrator-walk";
+import type { MarketingToolHostFactory } from "./toolhost";
+
+/** Why the orchestrator refused. */
+export type MarketingOrchestratorCode =
+  | "bad-input" | "card-number-refused" | "facts-unreadable"
+  | "store-failed" | "internal-error";
+
+/** The ports the orchestrator is built over, and nothing else. */
+export type MarketingOrchestratorPorts = Pick<MarketingPorts,
+  "store" | "clock" | "audit" | "notify" | "runner">;
+
+/** What it is given besides ports. */
+export type MarketingOrchestratorDeps = {
+  worker: Parameters<MarketingStore["acquireRunLease"]>[0];
+  tools: MarketingToolHostFactory;
+  meter: Pick<MarketingMeter, "mayAttempt" | "recordCost">;
+};
+
+/** Its own choices. */
+export type MarketingOrchestratorOptions = MarketingTriggerSources & {
+  /** Who holds the run lease; a fresh id if unset. */
+  owner?: string;
+  /** Most runs for one client and period; 100 if unset. */
+  maxRuns?: number; leaseSeconds?: number;
+  /** Which of the steps open now to take first; the first if unset. */
+  order?: (steps: readonly MarketingStep[]) => MarketingStep[];
+};
+
+/** What one walk did. */
+export type MarketingWalk = {
+  skipped: boolean;
+  ran: { task: string; step: string; artifact: string; agent: string;
+    state: string }[];
+  stopped: { task: string; why: string }[];
+  waiting: MarketingStep[]; boundReached: boolean;
+};
+
+const In = z.object({ client: MarketingClientId, period: MarketingPeriod });
+
+/** Makes the orchestrator over the ports it needs. */
+export function marketingOrchestrator(ports: MarketingOrchestratorPorts,
+  deps: MarketingOrchestratorDeps,
+  options: MarketingOrchestratorOptions = {}) {
+  const env: MarketingWalkEnv = { ports, deps, options,
+    owner: options.owner ?? crypto.randomUUID() };
+  return {
+    /** Walks one client and period until every step open waits for a
+     * person, or is stopped; a client another orchestrator holds is
+     * skipped. */
+    runClient: async (input: unknown) => {
+      const p = marketingDoor(In, input);
+      if (!p.ok) return p;
+      return marketingSafely(() => marketingWalk(env, p.value.client,
+        p.value.period), marketingRefuseInternal);
+    },
+  };
+}
+
+/** The orchestrator as made. */
+export type MarketingOrchestrator =
+  ReturnType<typeof marketingOrchestrator>;

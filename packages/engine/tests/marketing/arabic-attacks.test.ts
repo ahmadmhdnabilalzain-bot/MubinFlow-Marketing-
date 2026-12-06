@@ -12,7 +12,7 @@ const FILLER = Array.from({ length: 100 }, (_, i) => {
 });
 const around = (middle: string, tail = "") =>
   [...FILLER.slice(0, 50), middle, ...FILLER.slice(50), tail].join(" ");
-const RULE = { passAt: 0.05, failAt: 0.5, maxDiffer: 5, protectedTerms: [] };
+const RULE = { failAt: 0.5, protectedTerms: [] };
 const cmp = (script: string, transcript: string, over: object = {}) =>
   marketingCompareTranscript({ ...RULE, script, transcript, ...over });
 const result = (r: ReturnType<typeof cmp>) => (r.ok ? r.result : r.code);
@@ -92,8 +92,7 @@ describe("numbers keep their separators and signs", () => {
 describe("protected terms", () => {
   const terms = { protectedTerms: ["نوفا"] };
   const run = (script: string, transcript: string) =>
-    cmp(script, transcript, { ...terms, passAt: 0.9, failAt: 0.99,
-      maxDiffer: 50 });
+    cmp(script, transcript, { ...terms, failAt: 0.99 });
   it.each([
     ["اشتر نوفا الان", "اشتر نوفا بلس الان"],
     ["اشتر نوفا الان", "اشتر سوبر نوفا الان"],
@@ -121,7 +120,7 @@ describe("protected terms", () => {
     const protectedTerms = Array.from({ length: 500 }, (_, k) =>
       words.slice(k, k + 10).join(" "));
     const start = Date.now();
-    const r = cmp(text, text, { protectedTerms, passAt: 0.1, failAt: 0.5 });
+    const r = cmp(text, text, { protectedTerms, failAt: 0.5 });
     expect(r.ok && r.result).toBe("passed");
     expect(Date.now() - start).toBeLessThan(3000);
   });

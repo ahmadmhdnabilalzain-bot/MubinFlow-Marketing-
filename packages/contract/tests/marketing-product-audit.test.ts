@@ -13,6 +13,12 @@ describe("audit entry", () => {
     ["an extra field", "extra", true, ""],
     ["a bad client", "client", "Bad Client"],
   ]);
+  it.each(["arabic-confirmation", "arabic-check"])(
+    "accepts the kind %s, not as a move", (kind) => {
+      const v = withPath(product("audit-entry"), "kind", kind);
+      expect(issuePath(MarketingAuditEntry, v)).toBeNull();
+      expect(kind).not.toBe("move");
+    });
   it("accepts an agent as who", () => {
     const v = withPath(product("audit-entry"), "who",
       { kind: "agent", agent: "account-manager" });

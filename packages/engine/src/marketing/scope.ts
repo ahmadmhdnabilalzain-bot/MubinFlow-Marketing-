@@ -13,7 +13,8 @@ import {
   MarketingScope,
   MarketingServiceId,
 } from "@payroll/contract";
-import { marketingParse, marketingRefuse } from "./common";
+import { marketingPaidReason, marketingParse, marketingRefuse }
+  from "./common";
 import type { MarketingRefusal } from "./common";
 import { marketingFilsOf } from "./spend";
 
@@ -36,6 +37,10 @@ const Input = z.object({
     platform: MarketingPlatformId, state: z.string() })),
   capabilities: z.array(Capability),
   choice: MarketingContentChoice,
+  /** The sector's verdict on advertising, derived by the host from the
+   * client's profile. Missing is unknown. */
+  paidAdvertising: z.enum(["allowed", "prohibited", "unknown"])
+    .default("unknown"),
 }).superRefine((f, ctx) => {
   const seen = new Set<string>();
   f.connections.forEach((c, i) => {
@@ -93,6 +98,8 @@ function agencyOnly(s: Service): boolean {
 }
 
 function paidWhy(s: Service, f: Facts): string | null {
+  const verdict = marketingPaidReason(f.paidAdvertising);
+  if (verdict !== null) return verdict;
   if (marketingFilsOf(f.budgets.boostingAndOthers) <= 0) {
     return "The boosting budget is zero.";
   }
@@ -117,7 +124,8 @@ function why(s: Service, f: Facts, held: ReadonlySet<string>): string | null {
   const parts = SERVICES.filter((x) => x.partOf === s.id);
   if (parts.length > 0) {
     return parts.some((p) => held.has(p.id)) ? null
-      : "No part of this service is in scope.";
+      : marketingPaidReason(f.paidAdvertising)
+        ?? "No part of this service is in scope.";
   }
   if (s.partOf !== undefined) return paidWhy(s, f);
   if (s.inScopeWhenAny !== undefined) {
@@ -163,8 +171,8 @@ export function marketingScope(input: MarketingScopeInput):
 
 /** Every reason a boost is refused. */
 export const MARKETING_BOOST_CODES = [
-  "invalid-input", "ad-platform-not-linked", "post-platform-not-linked",
-  "cannot-boost",
+  "invalid-input", "advertising-prohibited", "sector-not-known",
+  "ad-platform-not-linked", "post-platform-not-linked", "cannot-boost",
 ] as const;
 /** A reason a boost is refused. */
 export type MarketingBoostCode = (typeof MARKETING_BOOST_CODES)[number];
@@ -173,22 +181,33 @@ const BoostDoor = z.object({
   linked: z.array(MarketingPlatformId),
   ad: MarketingAdPlatformId,
   post: MarketingPlatformId,
+  verdict: z.enum(["allowed", "prohibited", "unknown"]).default("unknown"),
 });
 
 /** Whether one boost of a post is possible: the advertising platform
  * and the publishing platform the post is on are both linked, and the
- * first boosts posts of the second. It is not a scope question. */
+ * first boosts posts of the second, and the sector allows advertising.
+ * It is not a scope question. */
 export function marketingCanBoost(
   linked: readonly string[],
   adPlatform: string,
   publishingPlatform: string,
+  paidAdvertising?: string,
 ): { ok: true } | MarketingRefusal<MarketingBoostCode> {
   const r = marketingParse(BoostDoor, { linked, ad: adPlatform,
-    post: publishingPlatform });
+    post: publishingPlatform, verdict: paidAdvertising });
   if (!r.ok) {
     return marketingRefuse("invalid-input", "The boost input is not valid.");
   }
-  const { linked: on, ad, post } = r.data;
+  const { linked: on, ad, post, verdict } = r.data;
+  if (verdict === "prohibited") {
+    return marketingRefuse("advertising-prohibited",
+      "Advertising is prohibited for this client's sector.");
+  }
+  if (verdict === "unknown") {
+    return marketingRefuse("sector-not-known",
+      "The client's sector is not yet known.");
+  }
   if (!on.includes(ad)) {
     return marketingRefuse("ad-platform-not-linked",
       "The advertising platform is not linked.");

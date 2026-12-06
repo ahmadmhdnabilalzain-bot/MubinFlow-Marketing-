@@ -6,8 +6,12 @@
   },
   "sector": "Food and beverage",
   "regulated": {
+    "verdict": "not-regulated",
     "value": false,
-    "source": "licence-activity"
+    "source": "licence-activity",
+    "tableVersion": 1,
+    "sectors": [],
+    "decidedAt": "2026-12-06T09:00:00Z"
   },
   "languages": [
     "en",

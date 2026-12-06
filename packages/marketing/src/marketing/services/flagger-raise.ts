@@ -57,7 +57,9 @@ export type MarketingFlaggerEnv = {
   ports: MarketingFlaggerPorts; options: MarketingFlaggerOptions;
 };
 
-/** Waits for a promise at most `ms`; a late answer is dropped. */
+/** Waits for a promise at most `ms`, exclusive of scheduling jitter: an
+ * answer a few milliseconds either side of the limit may fall either
+ * way, and a late answer is dropped. */
 export function marketingWithin<T>(ms: number, p: Promise<T>): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<never>((_, no) => {
