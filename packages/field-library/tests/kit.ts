@@ -14,7 +14,7 @@ export const GADGETS: Leaf = { ...WIDGETS, id: "made-up-gadgets",
   en: "Gadget shop", activities: ["gadget"] };
 
 export function place(
-  id: string, rating: number, reviews: number, o: Partial<Place> = {},
+  id: string, rating: number, reviews: number | null, o: Partial<Place> = {},
 ): Place {
   return { id, name: `Shop ${id}`, chain: false, operating: true, rating,
     reviews, seenIn: ["maps"], licenceChecked: false, followers: null,
