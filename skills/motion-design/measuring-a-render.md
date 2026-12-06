@@ -93,6 +93,10 @@ read position, size and opacity.
 
 - Safe zone: the element's bounding box against the destination's
   zone (platform-specs).
+- Tone bins: the luminance histogram of input 7 in 16 bins, counting
+  bins with at least 1 per cent of the pixels, over the frame (9 or
+  more), or over the lit area for a dark scene (7 or more); the rule and
+  the reason are in [depth-and-richness.md](depth-and-richness.md).
 - Contrast: text colour against the sampled background behind it at
   start, middle and end (4.5 to 1, video-editing `motion-numbers.md`).
 - Size: text height in px against the minimums.

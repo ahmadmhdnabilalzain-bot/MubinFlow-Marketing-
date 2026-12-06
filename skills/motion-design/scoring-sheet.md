@@ -142,7 +142,8 @@ Input: sampled frames, the luminance histogram (input 7), the
 empty-band shares ([vertical-composition.md](vertical-composition.md),
 [depth-and-richness.md](depth-and-richness.md)).
 - 2: the lower half of the frames is empty; the hero is under 5 per cent
-  of the area; 4 to 6 tone bins; flat edges.
+  of the area; 4 to 6 tone bins (on the lit area for a dark scene);
+  flat edges.
 - 5: no two adjacent empty bands; hero 8 to 14 per cent of the area;
   7 or 8 bins; one light direction; no texture.
 - 8: no empty band; hero 15 per cent or more; 9 or more bins; shadows,
