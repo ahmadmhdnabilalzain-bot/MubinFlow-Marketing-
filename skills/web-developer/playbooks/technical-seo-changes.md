@@ -5,14 +5,16 @@ Verified: 2026-12-06
 **Trigger**: a `seo-change-set` from the seo-specialist, signed off by
 the performance-lead.
 **Inputs**: `seo-change-set` (list of changes with page, change,
-reason, priority), current crawl, access to staging.
-**Output**: changes released, a diff list with before and after
-evidence, and a `qa-report` section; the seo-specialist confirms.
+reason, priority), `seo-audit` (the evidence behind it), current
+crawl, access to staging.
+**Output**: changes prepared on staging and, once a person releases
+them, live; a diff list with before and after evidence and a
+`qa-report` section; the seo-specialist confirms.
 
 ## Steps
 
-1. **Triage the list.** Sort items into Tier 1 (fix alone), Tier 2
-   (stage and propose) and Tier 3 (client) using
+1. **Triage the list.** Sort items into Tier 1 (inside a
+   maintenance mandate), Tier 2 (prepare on staging) and Tier 3 (client) using
    [auto-fix limits](../frameworks/auto-fix-limits.md). Anything that
    changes titles, canonicals, robots, schema or links is Tier 2 at
    least. Done when each item has a tier and an owner.
@@ -41,7 +43,8 @@ evidence, and a `qa-report` section; the seo-specialist confirms.
      Results Test. [S134][S36]
    - JavaScript pages: key content in rendered HTML; real links. [S141]
    - Mobile parity: same content and markup on mobile. [S142]
-6. **Release** by [staging and rollback](../frameworks/staging-and-rollback.md),
+6. **Prepare for release** by
+   [staging and rollback](../frameworks/staging-and-rollback.md),
    out of hours, with the restore point.
 7. **Post-release crawl.** Repeat the baseline crawl on live; diff
    against staging; check Search Console's crawl stats and coverage a

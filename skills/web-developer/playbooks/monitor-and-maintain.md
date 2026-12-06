@@ -57,7 +57,8 @@ and any alert.
 
 ## Decision points
 
-- Expired certificate: renew immediately (Tier 1) and fix the
+- Expired certificate: renew at once (Tier 1, inside a mandate; else
+  prepare it and tell the operations-manager) and fix the
   automation.
 - Hacked site: take it offline (503), preserve logs, restore from a
   clean backup made before the intrusion, rotate every password and key,

@@ -37,7 +37,8 @@ Recheck on the day you work.
    launch, analytics through the tag manager.
 6. **Build pages** per the spec; keep custom code in a child theme
    or a small plugin in version control, never edited in the dashboard.
-7. **Test and release**: [staging](../frameworks/staging-and-rollback.md),
+7. **Test and prepare for release**:
+   [staging](../frameworks/staging-and-rollback.md),
    [QA](pre-launch-qa.md).
 
 ## Updates and maintenance
@@ -49,9 +50,10 @@ Recheck on the day you work.
   or through the `auto_update_plugin` filter in a must-use plugin; use
   it only for plugins that passed staging before. [S23]
 - Weekly: check updates; apply security and minor ones on staging, test
-  forms and tracking, then live (Tier 1 in
+  forms and tracking, then live (Tier 1 inside a mandate, see
   [auto-fix limits](../frameworks/auto-fix-limits.md) if staged).
-- Monthly: major updates on staging, full QA, release out of hours.
+- Monthly: major updates on staging, full QA, prepared for a person's
+  release out of hours.
 - Quarterly: remove unused plugins, audit users, restore test.
 
 Command line, where the host allows it:

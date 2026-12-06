@@ -40,11 +40,12 @@ What changes in this role in the UAE. General market facts live in the
 - Show prices in AED. The standard VAT rate is 5% [S104]; the mandatory
   registration threshold is AED 375,000 of taxable supplies in 12
   months and the voluntary one AED 187,500. [S103]
-- Consumer prices are normally shown including VAT in the UAE, and
-  the tax invoice has required contents; I could not confirm the
-  exact rule on an official page, so set stores to show tax-inclusive
-  prices and ask the client's accountant to confirm. [unverified]
-  Rimal Roastery and any store: use
+- Price tax treatment: the compliance pack (its consumer-protection
+  file) reads Law 15 of 2020 as not setting VAT-inclusive or exclusive
+  display. Advise consumer prices that show the final payable amount,
+  as agency practice, and "excl. VAT" for business buyers; the client's
+  accountant confirms invoice contents. [judgment] See
+  [compliance](../compliance/SKILL.md) and
   [Gulf commerce](frameworks/gulf-commerce.md) settings.
 - The consumer protection law is Federal Law 15 of 2020 with executive
   regulation Cabinet Decision 66 of 2023, which the Ministry of Economy
@@ -92,10 +93,11 @@ client's brand says otherwise; see
 See [Gulf commerce](frameworks/gulf-commerce.md): cards, Apple Pay,
 pay later (Tabby, Tamara), cash on delivery, couriers.
 
-## Calendar effects on releases
+## Calendar effects on release timing
 
-- Ramadan shifts traffic to evenings and late night; release changes
-  in the morning after iftar peaks, not before. [judgment]
+- Ramadan shifts traffic to evenings and late night; time releases for
+  the morning after the iftar peak. Dates come from the uae-market
+  pack's calendar files and are forecasts, not fixed. [judgment]
 - Freeze non-security changes for stores in the week before Eid,
   White Friday and December gifting; see Rimal Roastery's pattern.
 - Friday is the half working day in many UAE businesses; do not leave a

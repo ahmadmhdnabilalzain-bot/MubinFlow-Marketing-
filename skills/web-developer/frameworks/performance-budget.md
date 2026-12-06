@@ -66,11 +66,16 @@ If a table row is cut off by your reader, read each row as
 
 ## Worked mini-example
 
-Sahaab Skin Clinic landing page: hero image 420 KB JPEG, two font
-families at 180 KB, chat widget 160 KB. Budget breach: 720 KB over.
-Actions: hero to 480-wide AVIF with JPEG fallback (about 60 KB), one
-subset font family (about 45 KB), chat widget replaced with a WhatsApp
-button. Result: page weight about 380 KB, inside the 500 KB budget.
+Sahaab Skin Clinic booking page on a phone (fixture figures): about
+2.6 MB, of which a 1.9 MB hero photo, 180 KB of fonts and a 160 KB chat
+widget, so 360 KB of everything else; largest paint 4.6 s and layout
+shift 0.18 in the lab. Against the 500 KB budget it is about 2,100 KB
+over. Actions: hero to a 480-wide AVIF with JPEG fallback (about 60 KB),
+one subset font pair at two weights (about 54 KB), chat widget replaced
+with a WhatsApp link (about 1 KB), image dimensions set to stop the
+shift. Result: 360 + 60 + 54 + 1 = 475 KB, inside the budget;
+confirm largest paint and layout shift by measuring, as the targets are
+2.5 s and 0.1. The reduced sizes are estimates. [judgment]
 
 ## Failure modes
 

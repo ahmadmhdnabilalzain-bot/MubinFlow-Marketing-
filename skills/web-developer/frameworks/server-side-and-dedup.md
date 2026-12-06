@@ -3,7 +3,7 @@
 Use when the measurement plan asks for server events, when browser
 tracking loses data, or when platforms report more conversions than the
 CRM holds. Skip server-side for a small campaign where the browser
-events already match the CRM within about 10%. [judgment]
+events already match the CRM inside the measurement pack's tolerance.
 
 Verified: 2026-12-06
 
@@ -80,8 +80,10 @@ in Node 20+; run in a secure context only.
 3. Check dedup: send both and verify the platform's count is one. Done
    when a test conversion adds 1, not 2. For Meta read the dedup view
    in Events Manager. [judgment on screen names; they change]
-4. Compare 7 days of counts against the CRM. Done when platform and CRM
-   differ by under 15% and the gap is explained. [judgment]
+4. Compare 7 days of counts against the order system or CRM. Done
+   when the gap is inside the tolerance of the
+   [measurement](../../measurement/SKILL.md) pack (its server-side and
+   de-duplication file) and any excess is explained.
 
 ## When the standard move is wrong
 

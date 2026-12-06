@@ -1,28 +1,39 @@
 # Auto-fix limits
 
-Use before changing anything on a client's live site without a person
-looking first. The owner wants broken links and errors fixed
+Use before changing anything on a client's live site. Changing a live
+site is a release, and a person makes releases unless a standing
+release covers them. The owner wants broken links and errors fixed
 automatically; this file says how far "automatic" goes.
 
 ## The rule
 
-Change alone only what is reversible in under five minutes, touches no
-text a client has approved, no money, no tracking logic and no personal
-data. Log every change. Everything else: propose and wait.
-[judgment]
+Tier 1 below is the content of a **maintenance mandate**: a standing
+release that a person signs once per client. It names the allowed
+fixes, its limits, its owner and its end date. Inside it, change alone
+only what is reversible in under five minutes and touches no text a
+client has approved, no money, no tracking logic and no personal data.
+Log every change. Without a signed mandate, Tier 1 fixes are prepared
+for a person's release like any other change. Everything outside the
+mandate: prepare it and wait. [judgment]
+
+**Safe stop.** When a page or form is broken and losing leads or
+sales, you may take that page or form down (a maintenance page with
+status 503, or the form switched off), because you own the page. Log
+it and tell the operations-manager and the account-manager at once;
+putting it back is a release.
 
 ## Tiers
 
 | Tier | You may | Needs |
 |------|---------|-------|
 | 0 Observe | Read, crawl, test, screenshot | Nothing |
-| 1 Fix alone | Items in the list below | Log entry |
-| 2 Propose | Prepare the fix on staging | Operations manager |
+| 1 Mandate | Items below, inside a signed mandate | Log entry |
+| 2 Prepare | Build and test on staging | A person's release |
 | 3 Client | Anything the public reads as a claim | Client approval |
 
 (If a table row will not fit your reader, treat it as a list.)
 
-### Tier 1: fix alone, then log
+### Tier 1: inside a maintenance mandate, then log
 
 - Repoint an internal link to a page that moved, when a 301 or the
   new URL is certain and the anchor text still fits.
@@ -37,7 +48,7 @@ data. Log every change. Everything else: propose and wait.
   [judgment]
 - Re-run a failed form delivery to the CRM from the stored submission.
 
-### Tier 2: propose with a diff and a rollback
+### Tier 2: prepare with a diff and a rollback
 
 - Major version updates of core, themes or plugins.
 - New redirects beyond a single moved page, and any redirect of a
@@ -55,7 +66,7 @@ data. Log every change. Everything else: propose and wait.
 - Domain, email or payment-provider changes; spend of any kind.
 - Deleting data or accounts.
 
-## Procedure for a Tier 1 fix
+## Procedure for a Tier 1 fix (inside a mandate)
 
 1. Take a restore point (host snapshot or file copy). Done when you can
    name its time and location.
@@ -65,6 +76,8 @@ data. Log every change. Everything else: propose and wait.
 4. Log: time, URL, what, why, how to undo. Done when the entry exists
    in the site's change log.
 5. If anything else changed, undo and move the fix to Tier 2.
+6. Stay inside the mandate's end date; after it, Tier 1 reverts to
+   prepared for release until a person signs a new mandate.
 
 ## When the standard move is wrong
 

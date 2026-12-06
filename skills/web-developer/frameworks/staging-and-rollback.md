@@ -13,9 +13,10 @@ only on a staging copy that nobody can reach.
 3. **Restore point**: backup of files and database, taken less than
    an hour before release. Done when you have restored it once on staging
    at least for this site, and recorded how long it took.
-4. **Release**: out of hours for the audience (UAE evenings after 22:00
+4. **Release** (by a person, or an action inside a maintenance
+   mandate): out of hours for the audience (UAE evenings after 22:00
    for B2C stores; Friday afternoon for B2B is fine, Monday morning is
-   not). Done when the release step ends and the live URL answers 200.
+   not). Done when the step ends and the live URL answers 200.
    [judgment]
 5. **Smoke test on live**: home page, the changed page, one form
    submission, one test order or lead, tag preview. Done when each passes.

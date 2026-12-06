@@ -4,19 +4,30 @@ Fictional client from the fixture list. Numbers are invented for the
 example.
 
 ```
-# Landing page build: Sahaab Skin Clinic, laser hair removal, en + ar
+# Landing page build (`landing-page-build`)
+
+- Client: Sahaab Skin Clinic (fictional)
+- Version: v1, 2026-12-04
+- Author: `web-developer`
+- Status: in review
+- Built from: `landing-page-spec` v2, `copy-deliverable` v3,
+  `design-deliverable` v2, `measurement-plan` v1
+- Reviews: `cro-specialist`: agree, 2026-12-04
+- Sign-off: pending, `operations-manager`
+- Client approval: Dr Reem, medical director, 2026-12-03, in the
+  copy-deliverable thread (copy only; gallery not approved)
+- Release: pending; level 1, a person releases
 
 ## 1. Summary
 - Page URL: staging https://staging.sahaab.example/laser/ (auth,
-  noindex); live https://sahaab.example/laser/ (not yet released).
+  noindex); live https://sahaab.example/laser/ (not yet live).
 - Spec: landing-page-spec v2, 2026-12-01; copy-deliverable v3 (en, ar,
   approved by Dr Reem 2026-12-03); design-deliverable v2.
 - Build: 2026-12-04, web-developer, commit a41c9e0.
-- Status: in QA.
 
 ## 2. Inputs used
-- measurement-plan v1 (events: laser_view, generate_lead,
-  whatsapp_click, call_click).
+- measurement-plan v1 (events: view_service,
+  generate_lead, click_whatsapp, click_to_call).
 - Gaps found: no Arabic form error text (copywriter supplied
   2026-12-03); design had a before-and-after strip, removed because
   the claim approval is pending with the regulator; Faisal confirmed.
@@ -59,29 +70,43 @@ example.
 
 ## 7. Tracking
 - Consent: banner en/ar; analytics and ad tags wait for choice.
-- Events: laser_view (page view, tested once), generate_lead (once),
-  whatsapp_click (once), call_click (once), all tested on iPhone,
-  Android, desktop, both languages; log in the qa-report.
+- Events, keyed by the measurement-plan name; trigger; system that
+  records it; test method; result:
+  - view_service: service page load; analytics; preview and debug
+    view; once.
+  - generate_lead: server accepts the form; analytics and Google Ads;
+    test lead on staging; once, no repeat on reload.
+  - click_whatsapp: tap on the chat link; analytics; preview; once.
+  - click_to_call: tap on the tel link; analytics; preview; once.
+  All tested on iPhone, Android, desktop, both languages; log in the
+  qa-report.
 - Server-side: not used; browser events only; revisit after 4 weeks.
 - Container GTM version "laser-lp v7 2026-12-04".
 
 ## 8. Search basics
 - noindex while ads run; canonical to itself; sitemap excludes it.
 
-## 9. Release and rollback
+## 9. Restore point and rollback
 - Restore point: host snapshot 2026-12-04 21:10, plus theme copy.
-- Release: 2026-12-05 22:30 Dubai by web-developer; rollback: unpublish
-  the page and restore the snapshot; 10 minutes.
+- Rollback: unpublish the page and restore the snapshot; 10 minutes.
+- Proposed release slot: 2026-12-05 22:30 Dubai, made by a person.
 
-## 10. Hand-over
+## 10. Maintenance
 - Notes linked (en); owners: domain (clinic, registrar account), hosting
   (clinic), tags and analytics (agency, client admin access).
 - Domain renews 2027-03-02; certificate auto-renews.
+- No maintenance mandate yet; Tier 1 fixes are prepared for release.
 
-## 11. Open items
-- Before-and-after strip held until approval. Owner: Dr Reem.
-- CRM absent. Owner: account-manager to propose.
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Before-and-after strip held until approval | Dr Reem | open |
+| No CRM: leads depend on one mailbox (risk) | account-manager | 12-12 |
+| Operations-manager sign-off after QA | operations-manager | 12-05 |
 
-## 12. Sign-off
-- QA report linked; operations-manager decision pending.
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| operations-manager | sign off the build and QA report | 12-05 |
+| ppc-specialist | point ads at the URL once a person releases | 12-05 |
 ```

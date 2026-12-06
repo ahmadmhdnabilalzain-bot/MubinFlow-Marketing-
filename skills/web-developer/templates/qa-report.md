@@ -2,10 +2,21 @@
 
 Artifact id `qa-report`. Produced by the web developer, signed off by
 the operations-manager. Each line needs evidence: a screenshot, a tool
-output, a log or a URL. A line without evidence is "not tested".
+output, a log or a URL. A line without evidence is "not tested". The
+automated UX check report is a section of this artifact.
 
 ```
-# QA report: <client> <page or site> <build version>
+# QA report (`qa-report`)
+
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `web-developer`
+- Status: draft | in review | changes requested | signed off |
+  superseded
+- Built from: `landing-page-build` v<n>, `landing-page-spec` v<n>,
+  `measurement-plan` v<n>
+- Reviews: <agent-id>: agree | change | object, <date>
+- Sign-off: `operations-manager`, <date>
 
 ## 1. Scope
 - URLs tested and environment (staging / live); date; tester.
@@ -26,9 +37,8 @@ output, a log or a URL. A line without evidence is "not tested".
 - Per case: result, CRM record seen, notification time.
 
 ## 6. Tracking
-- Per event: preview result (count), debug view result, platform
-  helper result, consent denied result, reload result.
-- Tools and versions used; test traffic excluded.
+- Per plan event: preview count, debug view, platform helper,
+  consent denied, reload; tools and versions; test traffic excluded.
 
 ## 7. Speed
 - Method (throttled mobile), LCP, INP or blocking time, CLS, weight,
@@ -54,9 +64,17 @@ output, a log or a URL. A line without evidence is "not tested".
 - Restore point, rollback steps, time estimate; tested yes or no.
 
 ## 14. Defects
-- Table-style list: id, severity, where, evidence, owner, status.
+- id, severity, where, evidence, owner, status.
 
-## 15. Decision
-- Release recommendation; conditions; operations-manager decision,
-  date.
+## 15. Automated UX checks
+- Latest run date and the report in the format of the playbook.
+
+## Open items
+| Item | Owner | Due |
+| Accepted defects, risks, decisions still open | | |
+
+## Hand-off
+| To | What they do next | By |
+| Operations-manager: sign-off | | |
+| ppc, cro, seo, analyst: use the result | | |
 ```

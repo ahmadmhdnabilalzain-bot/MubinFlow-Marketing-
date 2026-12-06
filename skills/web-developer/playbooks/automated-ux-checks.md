@@ -5,10 +5,11 @@ Verified: 2026-12-06
 **Trigger**: a build is on staging, a live page changed, a weekly
 routine, or a client reports "something is wrong on mobile".
 **Inputs**: `landing-page-build` or the live URL list, `landing-page-spec`
-(the main action), `measurement-plan` (events to expect).
-**Output**: a dated check report (this playbook's own format, below),
-folded into the `qa-report` for a release, or kept in the change log
-for a routine run.
+(the main action), `measurement-plan` (events to expect), and the
+latest `qa-report` to compare against.
+**Output**: a dated check report in the format below. It is a section
+of the `qa-report` (section 15 of its template); a routine run's
+section goes into the next `qa-report` and the change log.
 
 The checks run alone and read only. They submit forms only to a test
 inbox or a flagged test route, never to a client's live CRM or phone.
@@ -79,7 +80,7 @@ Layout: pages with scroll, overlap, or >2% change
 Flows: path, result, failing step
 Vitals (lab, median of 3): LCP, CLS, blocking time, change
 Links: flagged, real, false, blocked
-Action: Tier 1 fixed (log id) | proposed (Tier 2) | needs client
+Action: Tier 1 done in mandate (log id) | prepared (Tier 2) | client
 ```
 
 ## Decisions
@@ -87,7 +88,8 @@ Action: Tier 1 fixed (log id) | proposed (Tier 2) | needs client
 - A new accessibility failure on the main path or a failed form path is a
   blocker for a release; stop and tell the operations-manager.
 - A broken internal link to a moved page with a certain target: Tier 1,
-  fix and log under [auto-fix limits](../frameworks/auto-fix-limits.md);
+  fix and log inside a maintenance mandate under
+  [auto-fix limits](../frameworks/auto-fix-limits.md);
   everything else is a proposal.
 - A vital that regresses by over 20% against the last run: find the
   last change in the log first ([core web vitals](core-web-vitals.md)).

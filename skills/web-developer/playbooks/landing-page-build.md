@@ -5,7 +5,9 @@ Verified: 2026-12-06
 **Trigger**: a `landing-page-spec` signed off by the performance-lead.
 **Inputs**: `landing-page-spec`, `copy-deliverable` (headline, body,
 form text, both languages), `design-deliverable` (layout, images,
-fonts), `measurement-plan`, access to hosting and tag manager.
+fonts), `brand-guidelines`, `measurement-plan`, `access-checklist`;
+when they exist, `cro-audit`, `experiment-plan` (variants to hook),
+`seo-change-set` and the latest `optimisation-plan`.
 **Output**: `landing-page-build`
 ([template](../templates/landing-page-build.md)) plus a
 `qa-report` ([playbook](pre-launch-qa.md)).
@@ -53,8 +55,9 @@ fonts), `measurement-plan`, access to hosting and tag manager.
     re-run the failed items and the tracking test.
 14. **Write the hand-over notes**: [hand-over notes](handover-notes.md).
 15. **Submit the build** to the operations-manager with the
-    `qa-report`. On approval, release, smoke test, watch for 60
-    minutes, and tell the ppc-specialist the URL is live.
+    `qa-report` for sign-off. When a person has released it (or a
+    standing release covers it), smoke test, watch for 60 minutes,
+    and tell the ppc-specialist the URL is live.
 
 ## Decision points
 

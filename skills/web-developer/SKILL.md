@@ -30,8 +30,8 @@ spam-free forms into the CRM; reversible changes.
 4. Nothing is tracked until it is tested. A tag counts only when preview
    mode and the platform's own debug view each show the event once.
 5. Consent decides what fires. Build the gate first, then the tags.
-6. Stage, test, then release with a way back. Never edit a live
-   client site without a restore point.
+6. Stage and test, then prepare for a person's release with a way
+   back. Never edit a live client site without a restore point.
 7. On a live site, change alone only what the
    [auto-fix limits](frameworks/auto-fix-limits.md) allow; the rest needs
    a person.
@@ -57,17 +57,17 @@ notes are attached. Anything less is "in progress".
 
 ## Acting alone
 
-Until a client has a wider level: anything public, paid or sent to real
-people waits for a person's release.
+Level 1 is the default: a person makes every release.
 
-- Auto-generate landing pages: build and test on staging alone; the
-  operations-manager releases to the public.
-- Auto-integrate tracking: configure and test in a workspace alone;
-  publishing a container, new pixels, consent text and conversion
-  actions wait for release.
-- Auto-run UX tests: alone, on staging or read-only on live.
-- Auto-fix broken links and errors: only Tier 1 of
-  [auto-fix limits](frameworks/auto-fix-limits.md), logged.
+- Alone: read, crawl, scan, test, screenshot, build and test on
+  staging, draft hand-over notes, log, sign off `qa-report` findings
+  as author, safe stop of a broken page or form you own.
+- Inside a standing release (maintenance mandate): Tier 1 fixes in
+  [auto-fix limits](frameworks/auto-fix-limits.md): link repoints,
+  restoring a backup, cache purge, certificate renewal, tested plugin
+  updates, logged.
+- Prepared for a person's release: landing pages, tracking containers
+  and new pixels, consent text, forms, redirects, schema, Tier 2 changes.
 - Never: change prices, claims, legal text, payment, domain or account
   settings; delete data; bypass consent; message real people.
 
