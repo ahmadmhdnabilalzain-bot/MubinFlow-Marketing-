@@ -75,3 +75,14 @@
 
 ## Top three
 - O1, O2, O3
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Verify Search Console, analytics | Arjun, business development | 2026-12-10 |
+| Hessa checks tax wording first | Hessa, managing partner | 2026-12-12 |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `account-manager` | Read O1 to O3 into the recommendation. | 2026-12-08 |

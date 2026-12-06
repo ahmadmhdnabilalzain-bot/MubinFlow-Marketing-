@@ -69,3 +69,14 @@
 
 ## Top three
 - O1, O3, O2
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Export of consent records from the platform | Layla, founder | 2026-12-10 |
+| Approve consent wording in both languages | Layla, founder | 2026-12-10 |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `account-manager` | Read O1 to O3 into the recommendation. | 2026-12-08 |

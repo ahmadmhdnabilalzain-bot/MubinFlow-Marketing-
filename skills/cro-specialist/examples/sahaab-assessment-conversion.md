@@ -71,3 +71,14 @@
 
 ## Top three
 - O1, O2, O3
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Analytics with a booking event | Faisal, operations manager | 2026-12-12 |
+| Doctor reviews laser page wording | Dr Reem, medical director | 2026-12-12 |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `account-manager` | Read O1 to O3 into the recommendation. | 2026-12-08 |

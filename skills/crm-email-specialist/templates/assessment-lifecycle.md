@@ -58,6 +58,18 @@ What you advise against, and why. May be empty: write "None".
 ## Top three
 - Up to three opportunity ids, in order, the ones the client would feel
   first.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+Risks, client decisions and dependencies, one per row; owner an agent id
+or a named person and role; due a date or a dash.
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+One row for `account-manager`: reads the findings and opportunities into
+the `agency-recommendation`; by a date.
 ```
 
 ## Notes for the author

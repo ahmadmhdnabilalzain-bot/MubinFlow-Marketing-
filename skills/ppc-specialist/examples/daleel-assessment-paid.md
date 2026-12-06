@@ -72,3 +72,14 @@
 
 ## Top three
 - O1, O3, O2
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Read access to the inherited ad account | Khalid, owner | 2026-12-10 |
+| Agree the three quote fields | Mariam, dispatcher | 2026-12-10 |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `account-manager` | Read O1 to O3 into the recommendation. | 2026-12-08 |
