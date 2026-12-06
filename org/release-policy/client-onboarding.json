@@ -32,12 +32,12 @@
       "id": "send-onboarding-message-outside-flow",
       "what": "Intake form, welcome email, access request or other message",
       "owner": "client-onboarding",
-      "kind": "shown-to-client",
-      "level0": "alone",
-      "level1": "alone",
-      "level2": "alone",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
       "standing": null,
-      "person": null,
+      "person": "client",
       "inProduct": true,
       "from": ["skills/client-onboarding/SKILL.md"]
     },
@@ -64,7 +64,7 @@
       "level2": "person",
       "standing": null,
       "person": "client",
-      "inProduct": true,
+      "inProduct": false,
       "from": ["skills/client-onboarding/SKILL.md"]
     }
   ]

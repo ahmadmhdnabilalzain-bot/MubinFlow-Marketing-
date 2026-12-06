@@ -17,17 +17,24 @@ const data = (classes = [cls('draft')]) => ({
   standing: [{ id: 'cal', name: 'Calendar', owner: 'aide', basedOn: 'plan',
     mustState: ['slots', 'owner'], fromLevel: 2, inProduct: false }],
   never: [{ id: 'overspend', what: 'Spend above a limit',
-    person: 'client' }],
-  product: { screens: {
-    intake: { person: 'client', gesture: 'Confirm.',
+    person: 'client' }, { id: 'password', what: 'Take a password',
+    person: 'no-one' }],
+  product: { settings: { replies: { options: ['client', 'agents'],
+    default: null, creates: 'cal', when: 'agents', note: 'None yet.' } },
+  screens: {
+    intake: { person: 'client', verb: 'confirm', gesture: 'Confirm.',
       documents: [{ artifact: 'brief', when: 'always' }] },
-    setup: { person: 'client', gesture: 'Link.',
-      documents: [{ artifact: 'access', when: 'always' }] },
-    plan: { person: 'client', gesture: 'Approve.', documents: [
-      { artifact: 'plan', when: 'new-or-major' }], standing: ['cal'] },
-    batch: { person: 'client', gesture: 'Release.',
+    plan: { person: 'client', verb: 'approve', gesture: 'Approve.',
+      period: 'x', renews: true, note: 'Renews.', charges: 'c',
+      documents: [{ artifact: 'plan', when: 'new-or-major' }],
+      standing: ['cal'] },
+    batch: { person: 'client', verb: 'release', gesture: 'Release.',
       documents: [{ artifact: 'copy', when: 'always' }],
       actions: ['post'] },
+    queue: { person: 'named-on-class', gesture: 'Queue.',
+      persons: ['client', 'operator'] },
+    grant: { person: 'named-on-grant', gesture: 'Grant.',
+      grants: [{ standing: 'cal', person: 'client' }] },
     flagged: { person: 'named-on-item', gesture: 'Decide.',
       holds: ['platform-rule'] },
     link: { person: 'client', gesture: 'Link.' },
@@ -39,7 +46,8 @@ const data = (classes = [cls('draft')]) => ({
     artifacts: [] }],
   life: { artifacts: { plan: { needsWhen: [{ artifact: 'copy',
     status: 'draft', when: 'it has copy', whenId: 'has-copy',
-    holdsWhen: 'agent' }] } } },
+    holdsWhen: 'agent' }], cadence: 'monthly', clientApproval: 'always',
+    release: true, releasedBy: 'person' } } },
 });
 
 test('wrap keeps lines within 80 characters', () => {
@@ -60,7 +68,12 @@ test('every part of the table says each row and stays within 80', () => {
     '#### `overspend`', '#### `has-copy`', 'the producing agent only',
     'plan (new-or-major)', 'Documents: copy', 'Part of: always.',
     'In scope when any part is: part.', 'Performed by: the client.',
-    'the person the held item names', 'own grant, never by the plan']) {
+    'the person the held item names', 'own grant, never by the plan',
+    '#### `replies`', 'Creates cal on the plan screen',
+    '#### `queue`', 'Grants: cal (client)', 'Gesture: confirm.',
+    'Client approval: always. Release: yes, by person.',
+    'Needs: copy (has-copy).', 'Service: always. Cadence: monthly.',
+    'Screen: plan.', 'no-one (the product never does it']) {
     assert.ok(text.includes(need), need);
   }
 });

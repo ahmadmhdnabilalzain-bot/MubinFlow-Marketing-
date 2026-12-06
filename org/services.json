@@ -78,10 +78,16 @@
       "available": false,
       "artifacts": [
         "seo-audit",
-        "keyword-map",
         "seo-change-set",
         "ranking-report"
       ]
+    },
+    {
+      "id": "search-keywords",
+      "name": "Search keywords",
+      "available": true,
+      "inScopeWhenAny": ["search-optimisation", "paid-search"],
+      "artifacts": ["keyword-map"]
     },
     {
       "id": "email-and-messaging",

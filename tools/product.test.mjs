@@ -7,28 +7,50 @@ const ARTS = [{ id: 'calendar', inProduct: true },
   { id: 'price', inProduct: false }];
 const STANDING = [
   { id: 'cal-release', basedOn: 'calendar', inProduct: true },
+  { id: 'mandate', basedOn: null, inProduct: true },
   { id: 'old', basedOn: 'price', inProduct: false }];
-const CLASSES = [{ id: 'publish', inProduct: true },
-  { id: 'invoice', inProduct: false }];
+const cls = (id, o = {}) => ({ id, kind: 'public', inProduct: true,
+  level0: 'person', level1: 'person', level2: 'person', standing: null,
+  person: 'client', ...o });
+const CLASSES = [cls('publish'), cls('invoice', { inProduct: false }),
+  cls('fix', { kind: 'live-change', level1: 'standing',
+    level2: 'standing', standing: 'mandate' }),
+  cls('send', { level1: 'standing', standing: 'cal-release' })];
 const SERVICES = [{ id: 'always', artifacts: ['post', 'brief', 'price'] },
   { id: 'social', artifacts: ['calendar'] }];
+const LIFE = { artifacts: {
+  calendar: { release: true, clientApproval: 'always' },
+  post: { release: true, clientApproval: 'always' },
+  brief: { release: true, clientApproval: 'none' },
+  price: { release: false, clientApproval: 'none' } } };
 const doc = (artifact, when = 'always') => ({ artifact, when });
-const good = () => ({ screens: {
-  intake: { person: 'client', documents: [doc('brief')] },
-  setup: { person: 'client', documents: [doc('brief')] },
-  plan: { person: 'client',
-    documents: [doc('calendar', 'in-scope')], standing: ['cal-release'] },
-  batch: { person: 'client', documents: [doc('post')],
-    actions: ['publish'] },
-  flagged: { person: 'named-on-item', holds: ['never-automatic'] },
-  link: { person: 'client', stores: 'platform-consents' },
-  switch: { person: 'client', on: 1, off: 2, default: 'on',
-    level0: 'no approved plan' },
-} });
+const scr = (o = {}) => ({ person: 'client', verb: 'release',
+  documents: [doc('brief')], ...o });
+const good = () => ({
+  settings: { replies: { options: ['client', 'agents'], default: null,
+    creates: 'cal-release', when: 'agents' } },
+  screens: {
+    intake: scr(), setup: scr(), terms: { person: 'client' },
+    strategy: scr({ verb: 'approve', documents: [doc('post')] }),
+    plan: scr({ verb: 'approve', documents: [doc('calendar', 'in-scope')],
+      standing: ['cal-release'], charges: 'content-creating-budget',
+      renews: true }),
+    batch: scr({ documents: [doc('post')], actions: ['publish'] }),
+    campaign: scr({ actions: ['publish'] }),
+    queue: { person: 'named-on-class', persons: ['client'] },
+    grant: { person: 'named-on-grant',
+      grants: [{ standing: 'mandate', person: 'client' }] },
+    change: scr({ verb: 'approve', documents: [doc('post')] }),
+    flagged: { person: 'named-on-item', holds: ['never-automatic'] },
+    link: { person: 'client' },
+    'top-up': { person: 'client', charges: 'top-up' },
+    switch: { person: 'client', on: 1, off: 2, default: 'on',
+      level0: 'no approved plan' },
+  } });
 const run = (fn = () => {}) => {
   const p = good();
-  fn(p.screens);
-  return checkProduct(p, ARTS, STANDING, CLASSES, SERVICES);
+  fn(p.screens, p);
+  return checkProduct(p, ARTS, STANDING, CLASSES, SERVICES, LIFE);
 };
 const has = (out, needle) =>
   assert.ok(out.some((p) => p.includes(needle)), `${needle} in ${out}`);
@@ -38,19 +60,23 @@ test('a consistent file passes', () => {
 });
 
 test('a missing or unknown screen fails', () => {
-  has(run((s) => { delete s.link; }), 'screen link: missing');
-  has(run((s) => { delete s.intake; }), 'screen intake: missing');
+  for (const id of ['link', 'intake', 'campaign', 'queue', 'grant',
+    'change', 'strategy', 'terms', 'top-up']) {
+    has(run((s) => { delete s[id]; }), `screen ${id}: missing`);
+  }
   has(run((s) => { s.extra = {}; }), 'screen extra: not a known');
 });
 
 test('each screen names the person who performs it', () => {
   has(run((s) => { s.plan.person = 'operator'; }),
     'screen plan: person is not client');
-  has(run((s) => { s.flagged.person = 'client'; }),
-    'screen flagged: person is not named-on-item');
+  has(run((s) => { s.queue.person = 'client'; }),
+    'screen queue: person is not named-on-class');
+  has(run((s) => { s.grant.person = 'client'; }),
+    'screen grant: person is not named-on-grant');
 });
 
-test('a document on a screen is known, in the product, with a when', () => {
+test('a document is known, in the product, released, with a when', () => {
   has(run((s) => { s.intake.documents[0].artifact = 'ghost'; }),
     'intake: "ghost" is not an artifact');
   has(run((s) => { s.setup.documents = [doc('price')]; }),
@@ -58,6 +84,15 @@ test('a document on a screen is known, in the product, with a when', () => {
   has(run((s) => { s.batch.documents[0].when = 'sometimes'; }),
     'when "sometimes"');
   has(run((s) => { s.plan.documents = []; }), 'plan: no documents');
+  has(run((s) => { s.intake.verb = 'sign'; }), 'verb "sign"');
+});
+
+test('an approve gesture needs a document that is approved', () => {
+  has(run((s) => { s.change.documents = [doc('brief')]; }),
+    'is approved on the screen but needs no approval');
+  has(run((s) => {
+    s.change.documents = [doc('price')];
+  }), 'is not released');
 });
 
 test('in-scope fits a service other than always, and only then', () => {
@@ -66,30 +101,70 @@ test('in-scope fits a service other than always, and only then', () => {
   has(run((s) => { s.intake.documents[0].when = 'in-scope'; }),
     'does not fit service always');
   assert.deepEqual(run((s) => {
-    s.intake.documents[0].when = 'new-or-major';
+    s.intake.documents[0].when = 'new-campaign';
     s.setup.documents[0].when = 'first-or-changed';
   }), []);
 });
 
-test('the plan names known standing releases in the product', () => {
+test('the plan names known releases, charges and renews', () => {
   has(run((s) => { s.plan.standing = ['ghost']; }),
     '"ghost" is not a standing release');
   has(run((s) => { s.plan.standing = ['old']; }), '"old" is not in the');
   has(run((s) => { s.plan.documents = [doc('post')]; }),
     'based on a document not on the plan');
-});
-
-test('a standing release based on a plan document is listed', () => {
   has(run((s) => { s.plan.standing = []; }),
     'standing release "cal-release" is missing');
+  has(run((s) => { s.plan.charges = 'x'; }), 'plan: charges');
+  has(run((s) => { s.plan.renews = false; }), 'plan: renews');
+  has(run((s) => { s['top-up'].charges = 'x'; }), 'top-up: charges');
 });
 
-test('the batch names known classes in the product', () => {
+test('batch and campaign name person cells of known classes', () => {
   has(run((s) => { s.batch.actions = ['ghost']; }),
-    '"ghost" is not an action class');
-  has(run((s) => { s.batch.actions = ['invoice']; }),
-    '"invoice" is not in the product');
-  has(run((s) => { s.batch.actions = []; }), 'no actions');
+    'batch: "ghost" is not an action class');
+  has(run((s) => { s.campaign.actions = ['invoice']; }),
+    'campaign: "invoice" is not in the product');
+  has(run((s) => { s.campaign.actions = ['send']; }),
+    'campaign: "send" is not a person cell at level 1');
+  has(run((s) => { s.batch.actions = []; }), 'batch: no actions');
+});
+
+test('a grant names a release the plan does not create', () => {
+  has(run((s) => { s.grant.grants[0].standing = 'ghost'; }),
+    'grant: "ghost" is not a standing release');
+  has(run((s) => { s.grant.grants[0].standing = 'cal-release'; }),
+    'is created by the plan');
+  has(run((s) => { s.grant.grants[0].person = 'operator'; }),
+    'made by operator but class fix names client');
+});
+
+test('every release in the product has a way to be created', () => {
+  has(run((s) => { s.grant.grants = []; }),
+    'standing release mandate: no screen creates it');
+});
+
+test('a live standing cell rests on a release the client made', () => {
+  has(run((s) => { s.grant.grants[0].person = 'operator'; }),
+    'class fix: standing "mandate" is not made by the client');
+});
+
+test('a person cell of an outward class has a screen', () => {
+  has(run((s) => { s.queue.persons = ['operator']; }),
+    'class send: no screen for its person cell');
+  has(run((s) => { s.queue.persons = []; }), 'class fix: no screen');
+  assert.deepEqual(run((s) => { s.queue.persons = ['client']; }), []);
+});
+
+test('the replies setting is chosen by the client, with no default', () => {
+  has(run((s, p) => { delete p.settings; }), 'replies is missing');
+  has(run((s, p) => { p.settings.replies.default = 'agents'; }),
+    'default is not null');
+  has(run((s, p) => { p.settings.replies.creates = 'mandate'; }),
+    'not on the plan');
+  has(run((s, p) => { p.settings.replies.when = 'x'; }),
+    'is not an option');
+  has(run((s, p) => { p.settings.replies.options = ['client']; }),
+    'options are not');
 });
 
 test('the switch is on for level 1, off for level 2, default on', () => {

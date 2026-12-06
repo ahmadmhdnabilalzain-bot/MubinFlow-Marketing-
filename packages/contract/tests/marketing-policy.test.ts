@@ -11,6 +11,7 @@ import {
   MARKETING_STANDING_RELEASES,
   MarketingActionClassId,
   MarketingActionKind,
+  MarketingNeverPerson,
   MarketingReleasePerson,
 } from "../src/marketing-policy";
 
@@ -107,8 +108,11 @@ describe("generated policy: people and the product", () => {
   });
   it("every never-automatic item names a person", () => {
     for (const n of MARKETING_NEVER) {
-      expect(MarketingReleasePerson.options).toContain(n.person);
+      expect([...MarketingReleasePerson.options, "no-one"])
+        .toContain(n.person);
+      expect(MarketingNeverPerson.options).toContain(n.person);
     }
+    expect(MARKETING_NEVER.some((n) => n.person === "no-one")).toBe(true);
   });
 });
 
@@ -122,20 +126,23 @@ describe("generated lifecycle", () => {
       for (const id of ids) expect(artifacts).toContain(id);
     }
   });
-  it("each conditional need has a unique id and a valid condition", () => {
+  it("each conditional need has an id and a valid condition", () => {
     const ids: string[] = [];
+    const seen = new Map<string, string>();
     const services: string[] = MARKETING_SERVICES.map((x) => x.id);
     for (const row of Object.values(MARKETING_LIFECYCLE)) {
       const rows = "needsWhen" in row ? row.needsWhen : [];
       for (const n of rows) {
         ids.push(n.whenId);
-        if (n.holdsWhen !== "agent") {
+        const cond = JSON.stringify([n.when, n.holdsWhen]);
+        expect(seen.get(n.whenId) ?? cond).toBe(cond);
+        seen.set(n.whenId, cond);
+        if (n.holdsWhen !== "agent" && n.holdsWhen !== "plan") {
           for (const x of n.holdsWhen) expect(services).toContain(x);
         }
       }
     }
     expect(ids.length).toBeGreaterThan(0);
-    expect(unique(ids)).toBe(true);
   });
   it("each row's stage lists the row in its order", () => {
     const order = MARKETING_ORDER as Record<string, readonly string[]>;

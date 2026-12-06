@@ -14,12 +14,14 @@ function serviceRow(s) {
   need(Array.isArray(s.artifacts), `service ${s.id}: no artifacts list`);
   const row = { id: s.id, name: s.name, available: s.available };
   if (s.partOf !== undefined) row.partOf = s.partOf;
+  if (s.inScopeWhenAny !== undefined) row.inScopeWhenAny = s.inScopeWhenAny;
   return { ...row, artifacts: s.artifacts };
 }
 
 function screensRow(p) {
   const s = p.screens ?? {};
-  for (const k of ['intake', 'setup', 'plan', 'batch', 'flagged', 'link',
+  for (const k of ['intake', 'setup', 'terms', 'strategy', 'plan', 'batch',
+    'campaign', 'queue', 'grant', 'change', 'flagged', 'link', 'top-up',
     'switch']) {
     need(s[k] !== undefined, `screen ${k} is missing`);
   }
@@ -48,6 +50,8 @@ export function generateProduct(services, product, artifactIds) {
     constant('MARKETING_SERVICES', rows),
     '/** The client\'s screens and what one gesture on each performs. */',
     constant('MARKETING_SCREENS', screensRow(product)),
+    '/** Settings the client chooses; replies has no default. */',
+    constant('MARKETING_SETTINGS', product.settings ?? {}),
   ].join('\n');
   for (const l of text.split('\n')) {
     need(l.length <= WIDTH, `output line over ${WIDTH} characters: ${l}`);

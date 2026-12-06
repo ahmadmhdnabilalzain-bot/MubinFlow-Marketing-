@@ -9,6 +9,8 @@ export const KINDS = ['public', 'paid', 'sent-to-people', 'live-change',
 export const OUTWARD = KINDS.filter((k) => !['internal', 'protective',
   'shown-to-client'].includes(k));
 export const PERSONS = ['client', 'operator'];
+// A never item may also be done by no-one: the product never does it.
+export const NEVER_PERSONS = [...PERSONS, 'no-one'];
 const LEVELS = {
   level0: ['alone', 'person'],
   level1: ['alone', 'standing', 'person'],
@@ -87,6 +89,9 @@ function standingNameProblems(c, standing) {
   const at = `class ${c.id}`;
   if (!s) return [];
   const out = [];
+  if (!['level0', 'level1', 'level2'].some((k) => c[k] === 'standing')) {
+    out.push(`${at}: names a standing release but no cell is standing`);
+  }
   if (c.inProduct === true && s.inProduct !== true) {
     out.push(`${at}: in product but standing release "${s.id}" is not`);
   }
@@ -137,8 +142,9 @@ function standingProblems(s, agents, arts) {
 
 function neverProblems(n, root) {
   const out = fromProblems(`never ${n.id}`, n.from, root);
-  if (!PERSONS.includes(n.person)) {
-    out.push(`never ${n.id}: person "${n.person}" is not client or operator`);
+  if (!NEVER_PERSONS.includes(n.person)) {
+    out.push(`never ${n.id}: person "${n.person}" is not client, operator `
+      + 'or no-one');
   }
   return out;
 }

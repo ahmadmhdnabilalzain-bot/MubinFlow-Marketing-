@@ -10,6 +10,7 @@ import { checkLifecycle } from './lib/lifecycle.mjs';
 import { checkRelease } from './lib/release.mjs';
 import { checkServices } from './lib/services.mjs';
 import { checkProduct } from './lib/product.mjs';
+import { checkReleasedBy } from './lib/released-by.mjs';
 import { checkReleaseFlag } from './lib/release-flag.mjs';
 import { loadLifecycle, loadRelease } from './lib/split.mjs';
 import { checkArtifactFiles, checkAgentFiles } from './lib/completeness.mjs';
@@ -51,7 +52,8 @@ export function problems(root, opts = {}) {
     ...checkRelease(rel.data, agents, artIds, root),
     ...checkServices(services, arts, life.data),
     ...checkProduct(product, arts, rel.data.standingReleases,
-      rel.data.classes, services),
+      rel.data.classes, services, life.data),
+    ...checkReleasedBy(life.data, arts, rel.data.classes),
     ...checkArtifactFiles(root, arts),
     ...checkAgentFiles(root, org.agents, runtime),
     ...checkReservedNames(root),

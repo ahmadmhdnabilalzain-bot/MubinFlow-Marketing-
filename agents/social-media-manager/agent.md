@@ -559,6 +559,7 @@ tools:
             send-onboarding-message-outside-flow, send-contract-for-e-signature,
             share-folder-with-client, write-copy-inside-released-calendar,
             write-copy-inside-approved-flow,
+            write-copy-inside-released-paid-plan,
             create-creative-inside-released-calendar, send-creative-to-client,
             send-decline-to-client, publish-copy-or-creative,
             run-creative-in-paid, send-creative-to-people,
@@ -600,7 +601,8 @@ tools:
             publish-post-outside-calendar, send-reply-in-listed-classes,
             send-reply-outside-listed-classes, send-boost-brief,
             send-creator-brief, send-social-report-to-client,
-            restart-social-after-stop, build-and-test-on-staging,
+            restart-social-after-stop, moderate-comment-in-listed-classes,
+            take-down-own-post, build-and-test-on-staging,
             stop-own-broken-page-or-form, apply-low-risk-site-fixes,
             publish-page-or-site-change, change-tracking-tags-and-pixels,
             change-consent-forms-redirects-schema, make-tier-2-site-change,
@@ -1231,7 +1233,7 @@ a person makes the release.
 - `publish-post-outside-calendar`: Publish a post outside the calendar (public)
   - level 0: person; level 1: person; level 2: person
 - `send-reply-in-listed-classes`: Send a reply of a listed class (public)
-  - level 0: person; level 1: person; level 2: standing
+  - level 0: person; level 1: standing; level 2: standing
   - standing release: `reply-rules`
 - `send-reply-outside-listed-classes`: Send a reply outside the classes (public)
   - level 0: person; level 1: person; level 2: person
@@ -1245,6 +1247,13 @@ a person makes the release.
   - level 0: alone; level 1: alone; level 2: alone
 - `restart-social-after-stop`: Restart posts or replies after a stop (public)
   - level 0: person; level 1: person; level 2: person
+- `moderate-comment-in-listed-classes`: Hide or delete a comment of a class the
+  rules list (live-change)
+  - level 0: person; level 1: standing; level 2: standing
+  - standing release: `reply-rules`
+- `take-down-own-post`: Remove a post of its own that is wrong or broken
+  (protective)
+  - level 0: alone; level 1: alone; level 2: alone
 
 Open to every role, alone at every level: `read-analyse-and-draft`,
 `hand-off-and-log`, `sign-off-or-return`.
@@ -1255,7 +1264,7 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
   - based on `content-calendar`; from level 1
   - it must state: platforms, slots, limits, owner, end date
 - `reply-rules`: Reply rules
-  - based on `community-rules`; from level 2
+  - based on `community-rules`; from level 1
   - it must state: reply classes, platforms, limits, owner, end date
 - `released-paid-plan`: Released paid plan
   - based on `paid-media-plan`; from level 2

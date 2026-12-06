@@ -3,7 +3,7 @@
 import { KEBAB } from './util.mjs';
 
 export const SERVICE_IDS = ['always', 'organic-social', 'paid',
-  'paid-social', 'paid-search', 'search-optimisation',
+  'paid-social', 'paid-search', 'search-optimisation', 'search-keywords',
   'email-and-messaging', 'conversion', 'website', 'agency-only'];
 export const AGENCY_ONLY = 'agency-only';
 
@@ -38,6 +38,15 @@ function partProblems(services) {
   const out = [];
   for (const s of services) {
     const at = `service ${s.id}`;
+    const known = new Set(services.map((x) => x.id));
+    for (const x of list(s.inScopeWhenAny)) {
+      if (!known.has(x) || x === AGENCY_ONLY || x === s.id) {
+        out.push(`${at}: inScopeWhenAny "${x}" is not another service`);
+      }
+    }
+    if (s.inScopeWhenAny !== undefined && list(s.inScopeWhenAny).length === 0) {
+      out.push(`${at}: inScopeWhenAny is empty`);
+    }
     if (s.partOf !== undefined && !withDocs.has(s.partOf)) {
       out.push(`${at}: partOf "${s.partOf}" is not a service with documents`);
     } else if (s.partOf !== undefined && withDocs.has(s.id)) {
@@ -83,27 +92,31 @@ function coverProblems(services, arts) {
 
 function holdsProblems(at, n, known) {
   const h = n.holdsWhen;
-  if (h === 'agent') return [];
+  if (h === 'agent' || h === 'plan') return [];
   if (!Array.isArray(h) || h.length === 0) {
-    return [`${at}: holdsWhen must be "agent" or a list of services`];
+    return [`${at}: holdsWhen must be "agent", "plan" or a list of services`];
   }
   return h.filter((x) => !known.has(x) || x === AGENCY_ONLY)
     .map((x) => `${at}: holdsWhen "${x}" is not a service in scope`);
 }
 
+// One id names one condition: the same words and the same facts.
+const condition = (n) => JSON.stringify([n.when, n.holdsWhen]);
+
 export function checkWhens(lifecycle, services) {
   const known = new Set(services.map((s) => s.id));
-  const seen = new Set();
+  const seen = new Map();
   const out = [];
   for (const [id, row] of Object.entries(lifecycle.artifacts ?? {})) {
     for (const n of list(row.needsWhen)) {
       const at = `artifact ${id} needsWhen "${n.artifact}"`;
       if (!KEBAB.test(n.whenId ?? '')) {
         out.push(`${at}: whenId "${n.whenId}" is not kebab-case`);
-      } else if (seen.has(n.whenId)) {
-        out.push(`${at}: whenId "${n.whenId}" is not unique`);
+      } else if (seen.has(n.whenId)
+        && seen.get(n.whenId) !== condition(n)) {
+        out.push(`${at}: whenId "${n.whenId}" is used for another condition`);
       }
-      seen.add(n.whenId);
+      seen.set(n.whenId, condition(n));
       out.push(...holdsProblems(at, n, known));
     }
   }

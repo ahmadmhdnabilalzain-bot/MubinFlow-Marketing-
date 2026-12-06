@@ -12,6 +12,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "quarterly",
     clientApproval: "always",
     release: true,
+    releasedBy: "person",
     feeds: [],
   },
   "engagement-log": {
@@ -66,6 +67,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "monthly",
     clientApproval: "none",
     release: true,
+    releasedBy: "person",
     feeds: [],
   },
   "paid-media-plan": {
@@ -74,12 +76,21 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "budget-allocation", status: "signed-off" },
       { artifact: "marketing-strategy", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off" },
-      { artifact: "keyword-map", status: "signed-off" },
       { artifact: "research-dossier", status: "signed-off" },
+    ],
+    needsWhen: [
+      {
+        artifact: "keyword-map",
+        status: "signed-off",
+        when: "the campaign is a search campaign",
+        whenId: "campaign-is-search",
+        holdsWhen: ["paid-search"],
+      },
     ],
     cadence: "quarterly",
     clientApproval: "always",
     release: true,
+    releasedBy: "person",
     feeds: [],
   },
   "campaign-build": {
@@ -94,7 +105,7 @@ export const MARKETING_LIFECYCLE = {
         status: "signed-off",
         when: "the campaign uses image or video assets",
         whenId: "campaign-uses-media",
-        holdsWhen: "agent",
+        holdsWhen: "plan",
       },
       {
         artifact: "keyword-map",
@@ -107,6 +118,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "per-campaign",
     clientApproval: "none",
     release: true,
+    releasedBy: "person",
     feeds: [],
   },
   "cro-audit": {
@@ -156,6 +168,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "per-campaign",
     clientApproval: "always",
     release: true,
+    releasedBy: "person",
     feeds: [],
   },
   "landing-page-build": {
@@ -169,6 +182,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "per-campaign",
     clientApproval: "always",
     release: true,
+    releasedBy: "person",
     feeds: [],
   },
   "qa-report": {
@@ -191,8 +205,9 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "access-checklist", status: "signed-off" },
     ],
     cadence: "quarterly",
-    clientApproval: "none",
+    clientApproval: "always",
     release: true,
+    releasedBy: "person",
     feeds: [],
   },
   "email-campaign": {
@@ -215,6 +230,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "per-campaign",
     clientApproval: "unless-standing",
     release: true,
+    releasedBy: "person",
     feeds: [],
   },
   proposal: {
@@ -223,6 +239,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "once",
     clientApproval: "always",
     release: true,
+    releasedBy: "person",
     feeds: [],
   },
   "client-brief": {
@@ -231,6 +248,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "once",
     clientApproval: "always",
     release: true,
+    releasedBy: "person",
     feeds: [],
   },
   "access-checklist": {
@@ -239,6 +257,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "once",
     clientApproval: "none",
     release: true,
+    releasedBy: "person",
     feeds: [],
   },
   "onboarding-pack": {
@@ -250,6 +269,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "once",
     clientApproval: "none",
     release: true,
+    releasedBy: "person",
     feeds: [],
   },
   "resource-confirmation": {
@@ -419,6 +439,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "on-event",
     clientApproval: "always",
     release: true,
+    releasedBy: "person",
     feeds: [],
   },
   "brand-guidelines": {
@@ -430,6 +451,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "once",
     clientApproval: "always",
     release: true,
+    releasedBy: "person",
     feeds: ["copy-deliverable"],
   },
   "creative-brief": {
@@ -456,6 +478,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "per-campaign",
     clientApproval: "always",
     release: true,
+    releasedBy: "person",
     feeds: [],
   },
   "copy-deliverable": {
@@ -467,6 +490,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "per-campaign",
     clientApproval: "unless-standing",
     release: true,
+    releasedBy: "person",
     feeds: [
       "content-calendar",
       "keyword-map",
@@ -498,6 +522,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "per-campaign",
     clientApproval: "unless-standing",
     release: true,
+    releasedBy: "person",
     feeds: ["video-brief"],
   },
   "review-decision": {
@@ -517,6 +542,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "monthly",
     clientApproval: "always",
     release: true,
+    releasedBy: "person",
     feeds: ["social-report"],
   },
   "video-brief": {
@@ -537,6 +563,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "weekly",
     clientApproval: "none",
     release: true,
+    releasedBy: "show",
     feeds: [],
   },
   "social-report": {
@@ -559,6 +586,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "monthly",
     clientApproval: "none",
     release: true,
+    releasedBy: "show",
     feeds: ["optimisation-plan"],
   },
   "lifecycle-report": {
@@ -582,6 +610,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "monthly",
     clientApproval: "none",
     release: true,
+    releasedBy: "show",
     feeds: [],
   },
   "client-update": {
@@ -593,6 +622,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "weekly",
     clientApproval: "none",
     release: true,
+    releasedBy: "show",
     feeds: ["client-update"],
   },
   "account-plan": {
@@ -644,6 +674,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "once",
     clientApproval: "always",
     release: true,
+    releasedBy: "person",
     feeds: [],
   },
   "budget-allocation": {
@@ -658,6 +689,7 @@ export const MARKETING_LIFECYCLE = {
     cadence: "monthly",
     clientApproval: "always",
     release: true,
+    releasedBy: "person",
     feeds: ["performance-report"],
   },
   "roadmap-90d": {

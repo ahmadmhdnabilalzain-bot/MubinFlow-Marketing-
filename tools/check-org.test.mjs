@@ -22,7 +22,8 @@ const art = (o = {}) => ({
 });
 const LIFE = {
   onboarding: { order: ['plan'], artifacts: { plan: { needs: [],
-    cadence: 'once', clientApproval: 'none', release: true } } },
+    cadence: 'once', clientApproval: 'none', release: true,
+    releasedBy: 'person' } } },
   planning: { order: [], artifacts: {} },
 };
 const POLICY = {
@@ -30,29 +31,50 @@ const POLICY = {
   worker: { agent: 'worker', classes: [{ id: 'draft', what: 'draft',
     owner: 'worker', kind: 'internal', level0: 'alone', level1: 'alone',
     level2: 'alone', standing: null, person: null, inProduct: true,
+    from: ['skills/x/SKILL.md'] },
+  { id: 'launch', what: 'launch', owner: 'worker', kind: 'paid',
+    level0: 'person', level1: 'person', level2: 'person', standing: null,
+    person: 'client', inProduct: true, from: ['skills/x/SKILL.md'] },
+  { id: 'post', what: 'post', owner: 'worker', kind: 'public',
+    level0: 'person', level1: 'standing', level2: 'standing',
+    standing: 'reply-rules', person: 'client', inProduct: true,
     from: ['skills/x/SKILL.md'] }] },
   all: { agent: 'all', classes: [] },
-  standing: { default: 1, standingReleases: [] },
+  standing: { default: 1, standingReleases: [{ id: 'reply-rules',
+    name: 'Reply rules', owner: 'worker', basedOn: 'plan',
+    mustState: ['limits', 'owner', 'end date'], fromLevel: 1,
+    inProduct: true }] },
   never: { never: [{ id: 'no-price', what: 'a price', person: 'operator',
     from: ['skills/x/SKILL.md'] }] },
 };
 const SERVICES = { services: ['always', 'organic-social', 'paid',
-  'paid-social', 'paid-search', 'search-optimisation',
+  'paid-social', 'paid-search', 'search-optimisation', 'search-keywords',
   'email-and-messaging', 'conversion', 'website', 'agency-only'].map(
   (id) => ({ id, available: id !== 'agency-only',
     ...(id === 'always' ? { artifacts: ['plan'] }
       : { artifacts: [], partOf: 'always' }) })) };
 const doc = { artifact: 'plan', when: 'always' };
-const PRODUCT = { screens: {
-  intake: { person: 'client', documents: [doc] },
-  setup: { person: 'client', documents: [doc] },
-  plan: { person: 'client', documents: [doc], standing: [] },
-  batch: { person: 'client', documents: [doc], actions: ['draft'] },
-  flagged: { person: 'named-on-item', holds: ['never-automatic'] },
-  link: { person: 'client', stores: 'platform-consents' },
-  switch: { person: 'client', on: 1, off: 2, default: 'on',
-    level0: 'no approved plan' },
-} };
+const shot = (o = {}) => ({ person: 'client', verb: 'release',
+  gesture: 'Do.', documents: [doc], ...o });
+const SIMPLE = { person: 'client', gesture: 'Do.' };
+const PRODUCT = {
+  settings: { replies: { options: ['client', 'agents'], default: null,
+    creates: 'reply-rules', when: 'agents', note: 'None until chosen.' } },
+  screens: {
+    intake: shot(), setup: shot(), terms: SIMPLE, strategy: shot(),
+    plan: shot({ charges: 'content-creating-budget', renews: true,
+      standing: ['reply-rules'] }),
+    batch: shot({ actions: ['launch'] }),
+    campaign: shot({ actions: ['launch'] }),
+    queue: { person: 'named-on-class', gesture: 'Do.',
+      persons: ['client', 'operator'] },
+    grant: { person: 'named-on-grant', gesture: 'Do.', grants: [] },
+    change: shot(),
+    flagged: { person: 'named-on-item', holds: ['never-automatic'] },
+    link: SIMPLE, 'top-up': { ...SIMPLE, charges: 'top-up' },
+    switch: { person: 'client', on: 1, off: 2, default: 'on',
+      level0: 'no approved plan' },
+  } };
 const PACKS = { worker: { templates: ['plan'] }, boss: { templates: [] } };
 
 // Writes a fixture, lets `fn` change it, runs the CLI.

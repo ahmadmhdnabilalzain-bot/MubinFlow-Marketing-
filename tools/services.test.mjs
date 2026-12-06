@@ -82,15 +82,35 @@ test('an artifact needs inProduct, true outside agency-only', () => {
     'inProduct true but service is agency-only');
 });
 
-test('a whenId must be kebab-case and unique', () => {
+test('a whenId is kebab-case and names one condition', () => {
   has(run((s) => { delete s.life.artifacts.plan.needsWhen[0].whenId; }),
     'whenId "undefined"');
   has(run((s) => {
     s.life.artifacts.plan.needsWhen[1].whenId = 'plan-is-new';
-  }), 'is not unique');
+  }), 'used for another condition');
+  assert.deepEqual(run((s) => {
+    const w = s.life.artifacts.plan.needsWhen;
+    w[1] = { ...w[0], artifact: 'plan' };
+  }), []);
 });
 
-test('holdsWhen is the word agent or known services only', () => {
+test('inScopeWhenAny names other known services', () => {
+  const sk = (s) => { s.services[1].inScopeWhenAny = ['paid-social']; };
+  assert.deepEqual(run(sk), []);
+  has(run((s) => { s.services[1].inScopeWhenAny = ['ghost']; }),
+    'inScopeWhenAny "ghost"');
+  has(run((s) => { s.services[1].inScopeWhenAny = ['agency-only']; }),
+    'inScopeWhenAny "agency-only"');
+  has(run((s) => { s.services[1].inScopeWhenAny = []; }), 'is empty');
+});
+
+test('holdsWhen may be plan', () => {
+  assert.deepEqual(run((s) => {
+    s.life.artifacts.plan.needsWhen[1].holdsWhen = 'plan';
+  }), []);
+});
+
+test('holdsWhen is agent, plan or known services only', () => {
   const w = (s) => s.life.artifacts.plan.needsWhen[1];
   has(run((s) => { w(s).holdsWhen = ['nowhere']; }), 'holdsWhen "nowhere"');
   has(run((s) => { w(s).holdsWhen = ['agency-only']; }), 'agency-only');

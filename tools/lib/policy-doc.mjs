@@ -39,8 +39,11 @@ function standingBlock(s) {
     ...wrap(`Must state: ${s.mustState.join(', ')}.`)];
 }
 
+const NO_ONE = 'no-one (the product never does it, whoever asks)';
+
 function neverBlock(n) {
-  return [`#### ${code(n.id)}`, ...wrap(n.what), `Person: ${n.person}.`];
+  return [`#### ${code(n.id)}`, ...wrap(n.what),
+    `Person: ${n.person === 'no-one' ? NO_ONE : n.person}.`];
 }
 
 function whenBlocks(life) {
@@ -48,7 +51,8 @@ function whenBlocks(life) {
   for (const [id, row] of Object.entries(life.artifacts)) {
     for (const n of row.needsWhen ?? []) {
       const h = n.holdsWhen === 'agent' ? 'the producing agent only'
-        : n.holdsWhen.join(', ');
+        : n.holdsWhen === 'plan' ? 'the released plan says so'
+          : n.holdsWhen.join(', ');
       out.push([`#### ${code(n.whenId)}`,
         `Row: ${id} needs ${n.artifact} (${n.status}).`,
         ...wrap(`When: ${n.when}.`), ...wrap(`Holds when in scope: ${h}.`)]);
@@ -65,45 +69,96 @@ function serviceBlock(s, all) {
     ...(s.partOf ? [`Part of: ${s.partOf}.`] : []),
     ...(parts.length ? wrap(`In scope when any part is: ${parts.join(', ')}.`)
       : []),
+    ...(s.inScopeWhenAny ? wrap('In scope when any of: '
+      + `${s.inScopeWhenAny.join(', ')}.`) : []),
     ...wrap(`Documents: ${names}.`)];
 }
 
-const WHO = { client: 'the client', 'named-on-item': 'the person the held '
-  + 'item names' };
+const WHO = { client: 'the client', operator: 'the operator',
+  'named-on-item': 'the person the held item names',
+  'named-on-class': 'the person the class names',
+  'named-on-grant': 'the person who makes the grant' };
 
 function docs(list) {
   return list.map((d) => (d.when === 'always' ? d.artifact
     : `${d.artifact} (${d.when})`)).join(', ');
 }
 
-function docScreen(id, s, lead = '') {
-  return [`#### ${code(id)}`, `Performed by: ${WHO[s.person]}.`,
-    ...wrap(`${lead}${s.gesture}`),
-    ...wrap(`Documents: ${docs(s.documents)}.`)];
+// One screen: each field it has, in a fixed order.
+function screenBlock(id, s) {
+  const lines = [`#### ${code(id)}`, `Performed by: ${WHO[s.person]}.`];
+  if (s.verb) lines.push(`Gesture: ${s.verb}.`);
+  lines.push(...wrap(`${s.period ? 'Once a period. ' : ''}${s.gesture}`));
+  const add = (label, v) => v && lines.push(...wrap(`${label}: ${v}.`));
+  add('Documents', s.documents && docs(s.documents));
+  add('Actions', s.actions?.join(', '));
+  add('Standing releases', s.standing?.join(', '));
+  add('Grants', s.grants?.map((g) => `${g.standing} (${g.person})`)
+    .join(', '));
+  add('People', s.persons?.join(', '));
+  add('Held by', s.holds?.join(', '));
+  add('Charges', s.charges);
+  add('Review', s.review);
+  if (s.renews) lines.push(...wrap(`Renews: ${s.note}`));
+  if (s.on !== undefined) {
+    lines.push(`On is level ${s.on}, off is level ${s.off}; `
+      + `default ${s.default}.`, ...wrap(`Level 0: ${s.level0}`));
+  }
+  if (id === 'plan') {
+    lines.push(...wrap('A release is created only when its base document '
+      + 'is on the screen for that client.'));
+  }
+  return lines;
 }
 
-function screenBlocks(p) {
-  const s = p.screens;
-  const who = (id) => `Performed by: ${WHO[s[id].person]}.`;
-  return [docScreen('intake', s.intake), docScreen('setup', s.setup),
-    [...docScreen('plan', s.plan, 'Once a period. '),
-      ...wrap(`Standing releases: ${s.plan.standing.join(', ')}.`),
-      ...wrap('A release is created only when its base document is on the '
-        + 'screen for that client.')],
-    [...docScreen('batch', s.batch, 'Review on. '),
-      ...wrap(`Actions: ${s.batch.actions.join(', ')}.`)],
-    [`#### ${code('flagged')}`, who('flagged'), ...wrap(s.flagged.gesture),
-      ...wrap(`Held by: ${s.flagged.holds.join(', ')}.`)],
-    [`#### ${code('link')}`, who('link'), ...wrap(s.link.gesture)],
-    [`#### ${code('switch')}`, who('switch'),
-      `On is level ${s.switch.on}, off is level ${s.switch.off}; `
-      + `default ${s.switch.default}.`,
-    ...wrap(`Level 0: ${s.switch.level0}`)]];
+function settingBlocks(settings) {
+  return Object.entries(settings).map(([id, r]) => [`#### ${code(id)}`,
+    ...wrap(`Options: ${r.options.join(', ')}. Default: none chosen. `
+      + `${r.note}`),
+    ...wrap(`Creates ${r.creates} on the plan screen only when the setting `
+      + `is "${r.when}".`)]);
 }
 
 const STANDING_NOTE = wrap('A standing release with no base document is '
   + 'created only by the named person\'s own grant, never by the plan '
   + 'screen.');
+
+function screensOf(id, screens) {
+  return Object.entries(screens).filter(([, s]) =>
+    (s.documents ?? []).some((x) => x.artifact === id)).map(([k]) => k);
+}
+
+function whereBlock(id, row, d, svc) {
+  if (svc === 'agency-only') return 'not in the product';
+  const on = screensOf(id, d.product.screens);
+  if (on.length) return on.join(', ');
+  if (row.releasedBy === 'show') return 'shown to the client';
+  return row.release ? 'queue, with the action it feeds' : 'none';
+}
+
+function needsLine(row) {
+  const plain = (row.needs ?? []).map((n) => n.artifact);
+  const cond = (row.needsWhen ?? []).map((n) =>
+    `${n.artifact} (${n.whenId})`);
+  return [...plain, ...cond].join(', ') || 'none';
+}
+
+function lifeBlocks(d) {
+  const out = [];
+  for (const s of d.services) {
+    for (const id of s.artifacts) {
+      const row = d.life.artifacts[id];
+      if (!row) continue;
+      out.push([`#### ${code(id)}`,
+        `Service: ${s.id}. Cadence: ${row.cadence}.`,
+        `Client approval: ${row.clientApproval}. Release: `
+        + `${row.release ? `yes, by ${row.releasedBy}` : 'no'}.`,
+        ...wrap(`Screen: ${whereBlock(id, row, d, s.id)}.`),
+        ...wrap(`Needs: ${needsLine(row)}.`)]);
+    }
+  }
+  return out;
+}
 
 const INTRO = [
   '# The product policy map', '',
@@ -125,10 +180,13 @@ export function sections(d) {
     ['## Standing releases', [['', [STANDING_NOTE,
       ...d.standing.map(standingBlock)]]]],
     ['## Never automatic', [['', d.never.map(neverBlock)]]],
-    ['## Screens', [['', screenBlocks(d.product)]]],
+    ['## Settings', [['', settingBlocks(d.product.settings ?? {})]]],
+    ['## Screens', [['', Object.entries(d.product.screens)
+      .map(([id, x]) => screenBlock(id, x))]]],
     ['## Services', [['', d.services.map((s) =>
       serviceBlock(s, d.services))]]],
-    ['## Conditional needs', [['', whenBlocks(d.life)]]]];
+    ['## Conditional needs', [['', whenBlocks(d.life)]]],
+    ['## Lifecycle', [['', lifeBlocks(d)]]]];
 }
 
 export function chunks(d) {

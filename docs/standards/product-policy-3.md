@@ -1,6 +1,24 @@
 # The product policy map, part 3
 
-Part 3 of 4.
+Part 3 of 6.
+
+#### `pause-own-sends`
+Pause own live sends on any channel when a stop rule trips
+Agent: crm-email-specialist. Kind: protective. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `process-unsubscribes-and-suppression`
+Honour an unsubscribe or do-not-contact request at once
+Agent: crm-email-specialist. Kind: protective. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `send-in-approved-flow`
+Send inside an approved flow: email, WhatsApp or SMS
+Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: approved-message-flow. Person: client.
 
 #### `send-one-off-campaign`
 Send a one-off campaign: email, WhatsApp or SMS
@@ -141,19 +159,19 @@ Must state: wording, send times, named recipients, owner, limits, end date.
 #### `reply-rules`
 Reply rules.
 Agent: social-media-manager. In product: yes.
-Based on: community-rules. From level 2.
+Based on: community-rules. From level 1.
 Must state: reply classes, platforms, limits, owner, end date.
 
 #### `budget-and-bid-limits`
 Budget and bid limits.
 Agent: ppc-specialist. In product: yes.
-Based on: budget-allocation. From level 2.
+Based on: budget-allocation. From level 1.
 Must state: budget limits, bid limits, test reserve, platforms, owner, end date.
 
 #### `budget-move-limits`
 Budget move limits.
 Agent: performance-lead. In product: yes.
-Based on: budget-allocation. From level 2.
+Based on: budget-allocation. From level 1.
 Must state: channels, step size, envelope, owner, end date.
 
 #### `released-paid-plan`
@@ -242,7 +260,7 @@ Person: client.
 
 #### `widen-a-release-by-procedure`
 Change a procedure to widen a level, limit or standing release
-Person: operator.
+Person: client.
 
 #### `change-contract-term-or-price`
 Change a contract term or a price
@@ -254,11 +272,11 @@ Person: operator.
 
 #### `promise-a-result`
 Promise or guarantee a result, uplift or rank
-Person: operator.
+Person: no-one (the product never does it, whoever asks).
 
 #### `publish-claim-without-proof`
 Publish or run a claim without its reviewer or proof
-Person: client.
+Person: no-one (the product never does it, whoever asks).
 
 #### `delete-live-data-or-accounts`
 Delete live data, accounts, backups or logs
@@ -266,24 +284,4 @@ Person: client.
 
 #### `pause-another-roles-channel`
 Pause another role's channel
-Person: operator.
-
-#### `share-one-clients-data-with-another`
-Share one client's data with another
-Person: operator.
-
-#### `hold-client-media-money`
-Hold client media money
-Person: client.
-
-#### `take-or-store-a-password`
-Take or store a password or card
-Person: client.
-
-#### `start-work-before-signed-scope`
-Start work before signed scope, deposit and approver
-Person: client.
-
-#### `pm-contact-the-client`
-The project manager contacts the client
 Person: operator.

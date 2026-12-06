@@ -6,6 +6,7 @@ import {
 } from "../src/marketing-policy";
 import {
   MARKETING_SCREENS,
+  MARKETING_SETTINGS,
   MARKETING_SERVICES,
   MarketingServiceId,
 } from "../src/marketing-product";
@@ -37,17 +38,28 @@ describe("generated services", () => {
 describe("generated screens", () => {
   const classes: string[] = MARKETING_ACTION_CLASSES.map((c) => c.id);
   const standing: string[] = MARKETING_STANDING_RELEASES.map((s) => s.id);
-  it("has the seven screens, each with its person", () => {
+  it("has the fourteen screens, each with its person", () => {
     expect(Object.keys(MARKETING_SCREENS).sort()).toEqual(
-      ["batch", "flagged", "intake", "link", "plan", "setup", "switch"]);
+      ["batch", "campaign", "change", "flagged", "grant", "intake", "link",
+        "plan", "queue", "setup", "strategy", "switch", "terms", "top-up"]);
+    const named: Record<string, string> = { flagged: "named-on-item",
+      queue: "named-on-class", grant: "named-on-grant" };
     for (const [id, s] of Object.entries(MARKETING_SCREENS)) {
-      expect(s.person).toBe(id === "flagged" ? "named-on-item" : "client");
+      expect(s.person).toBe(named[id] ?? "client");
     }
   });
+  it("replies has no default and creates a plan release", () => {
+    const r = MARKETING_SETTINGS.replies;
+    expect(r.default).toBeNull();
+    expect(MARKETING_SCREENS.plan.standing).toContain(r.creates);
+  });
   it("every listed document names a known artifact and a when", () => {
-    const whens = ["always", "in-scope", "new-or-major", "first-or-changed"];
+    const whens = ["always", "in-scope", "new-or-major", "first-or-changed",
+      "new-campaign"];
     const screens = [MARKETING_SCREENS.intake, MARKETING_SCREENS.setup,
-      MARKETING_SCREENS.plan, MARKETING_SCREENS.batch];
+      MARKETING_SCREENS.strategy, MARKETING_SCREENS.plan,
+      MARKETING_SCREENS.batch, MARKETING_SCREENS.campaign,
+      MARKETING_SCREENS.change];
     for (const sc of screens) {
       for (const d of sc.documents) {
         expect(artifactIds).toContain(d.artifact);

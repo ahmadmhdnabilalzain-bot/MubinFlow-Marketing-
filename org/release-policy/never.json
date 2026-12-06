@@ -50,7 +50,7 @@
     {
       "id": "widen-a-release-by-procedure",
       "what": "Change a procedure to widen a level, limit or standing release",
-      "person": "operator",
+      "person": "client",
       "from": [
         "docs/standards/hand-offs.md",
         "skills/operations-manager/SKILL.md",
@@ -81,7 +81,7 @@
     {
       "id": "promise-a-result",
       "what": "Promise or guarantee a result, uplift or rank",
-      "person": "operator",
+      "person": "no-one",
       "from": [
         "skills/managing-director/SKILL.md",
         "skills/account-manager/SKILL.md",
@@ -93,7 +93,7 @@
     {
       "id": "publish-claim-without-proof",
       "what": "Publish or run a claim without its reviewer or proof",
-      "person": "client",
+      "person": "no-one",
       "from": [
         "skills/managing-director/SKILL.md",
         "skills/copywriter/SKILL.md"
@@ -126,19 +126,19 @@
     {
       "id": "share-one-clients-data-with-another",
       "what": "Share one client's data with another",
-      "person": "operator",
+      "person": "no-one",
       "from": ["skills/managing-director/SKILL.md"]
     },
     {
       "id": "hold-client-media-money",
       "what": "Hold client media money",
-      "person": "client",
+      "person": "no-one",
       "from": ["skills/managing-director/SKILL.md"]
     },
     {
       "id": "take-or-store-a-password",
       "what": "Take or store a password or card",
-      "person": "client",
+      "person": "no-one",
       "from": [
         "skills/client-onboarding/SKILL.md",
         "skills/ppc-specialist/SKILL.md"
@@ -159,19 +159,19 @@
     {
       "id": "skip-the-gate",
       "what": "Skip the gate or change a signed-off plan",
-      "person": "client",
+      "person": "no-one",
       "from": ["skills/project-manager/SKILL.md"]
     },
     {
       "id": "sign-off-own-work",
       "what": "Sign off own work",
-      "person": "operator",
+      "person": "no-one",
       "from": ["skills/marketing-strategist/SKILL.md"]
     },
     {
       "id": "claim-a-plan-is-compliant",
       "what": "Say a plan is compliant",
-      "person": "operator",
+      "person": "no-one",
       "from": [
         "skills/marketing-strategist/SKILL.md",
         "skills/marketing-analyst/SKILL.md"
@@ -244,7 +244,7 @@
     {
       "id": "buy-or-trade-links-or-reviews",
       "what": "Buy or trade links, solicit reviews",
-      "person": "client",
+      "person": "no-one",
       "from": ["skills/seo-specialist/SKILL.md"]
     },
     {
@@ -256,7 +256,7 @@
     {
       "id": "use-customer-list-without-consent",
       "what": "Use a customer list without consent on record, or buy lists",
-      "person": "client",
+      "person": "no-one",
       "from": [
         "skills/ppc-specialist/SKILL.md",
         "skills/crm-email-specialist/SKILL.md"
@@ -283,7 +283,7 @@
     {
       "id": "contact-anyone-who-opted-out",
       "what": "Contact anyone who opted out",
-      "person": "client",
+      "person": "no-one",
       "from": ["skills/crm-email-specialist/SKILL.md"]
     },
     {
@@ -295,7 +295,7 @@
     {
       "id": "bypass-consent",
       "what": "Bypass consent",
-      "person": "client",
+      "person": "no-one",
       "from": [
         "skills/web-developer/SKILL.md",
         "skills/cro-specialist/SKILL.md"
@@ -304,13 +304,13 @@
     {
       "id": "contact-client-or-regulator-by-ops",
       "what": "Contact a client or regulator",
-      "person": "operator",
+      "person": "client",
       "from": ["skills/operations-manager/SKILL.md"]
     },
     {
       "id": "switch-off-a-safeguard",
       "what": "Switch off a safeguard",
-      "person": "operator",
+      "person": "no-one",
       "from": ["skills/operations-manager/SKILL.md"]
     },
     {

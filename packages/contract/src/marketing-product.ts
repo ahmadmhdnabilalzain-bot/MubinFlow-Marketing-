@@ -11,6 +11,7 @@ export const MarketingServiceId = z.enum([
   "paid-social",
   "paid-search",
   "search-optimisation",
+  "search-keywords",
   "email-and-messaging",
   "conversion",
   "website",
@@ -91,7 +92,14 @@ export const MARKETING_SERVICES = [
     id: "search-optimisation",
     name: "Search optimisation",
     available: false,
-    artifacts: ["seo-audit", "keyword-map", "seo-change-set", "ranking-report"],
+    artifacts: ["seo-audit", "seo-change-set", "ranking-report"],
+  },
+  {
+    id: "search-keywords",
+    name: "Search keywords",
+    available: true,
+    inScopeWhenAny: ["search-optimisation", "paid-search"],
+    artifacts: ["keyword-map"],
   },
   {
     id: "email-and-messaging",
@@ -129,25 +137,40 @@ export const MARKETING_SERVICES = [
 export const MARKETING_SCREENS = {
   intake: {
     person: "client",
+    verb: "confirm",
     gesture: "Confirm the brief the agents drafted.",
     documents: [{ artifact: "client-brief", when: "always" }],
   },
   setup: {
     person: "client",
+    verb: "confirm",
     gesture: "Link accounts and confirm access.",
     documents: [
       { artifact: "access-checklist", when: "always" },
       { artifact: "onboarding-pack", when: "always" },
     ],
   },
-  plan: {
+  terms: { person: "client", gesture: "Accept the terms of service." },
+  strategy: {
     person: "client",
-    period: "once a period",
-    gesture: "Approve and release each document; create each release.",
+    verb: "approve",
+    gesture: "Approve the strategy, first time or on a major change.",
     documents: [
       { artifact: "marketing-strategy", when: "new-or-major" },
       { artifact: "brand-guidelines", when: "first-or-changed" },
+    ],
+  },
+  plan: {
+    person: "client",
+    verb: "approve",
+    period: "once a period",
+    charges: "content-creating-budget",
+    renews: true,
+    note: "A released, unchanged document continues; its release renews.",
+    gesture: "Approve and release each document; create each release.",
+    documents: [
       { artifact: "budget-allocation", when: "always" },
+      { artifact: "creative-direction", when: "new-campaign" },
       { artifact: "content-calendar", when: "in-scope" },
       { artifact: "community-rules", when: "in-scope" },
       { artifact: "lifecycle-map", when: "in-scope" },
@@ -164,6 +187,7 @@ export const MARKETING_SCREENS = {
   },
   batch: {
     person: "client",
+    verb: "release",
     review: "on",
     gesture: "Release each post's copy, design and publish action.",
     documents: [
@@ -171,6 +195,40 @@ export const MARKETING_SCREENS = {
       { artifact: "design-deliverable", when: "always" },
     ],
     actions: ["publish-post-made-after-calendar-release"],
+  },
+  campaign: {
+    person: "client",
+    verb: "release",
+    review: "on",
+    gesture: "Release one campaign: build, launch, creative, boost.",
+    documents: [{ artifact: "campaign-build", when: "in-scope" }],
+    actions: [
+      "launch-or-unpause-campaign",
+      "run-creative-in-paid",
+      "send-boost-brief",
+    ],
+  },
+  queue: {
+    person: "named-on-class",
+    gesture: "Release or refuse prepared actions, one by one or all.",
+    persons: ["client", "operator"],
+  },
+  grant: {
+    person: "named-on-grant",
+    gesture: "Make a standing release no plan document creates.",
+    grants: [
+      { standing: "maintenance-mandate", person: "client" },
+      { standing: "test-programme", person: "client" },
+      { standing: "research-pull-rules", person: "client" },
+      { standing: "template-reexport-rules", person: "client" },
+      { standing: "ops-queue-rules", person: "operator" },
+    ],
+  },
+  change: {
+    person: "client",
+    verb: "approve",
+    gesture: "Approve a change to scope, price or dates.",
+    documents: [{ artifact: "change-order", when: "always" }],
   },
   flagged: {
     person: "named-on-item",
@@ -182,11 +240,27 @@ export const MARKETING_SCREENS = {
     gesture: "Link a platform; stores the consents the platform asks.",
     stores: "platform-consents",
   },
+  "top-up": {
+    person: "client",
+    charges: "top-up",
+    gesture: "Add to the content creating budget; the card is charged.",
+  },
   switch: {
     person: "client",
     on: 1,
     off: 2,
     default: "on",
     level0: "No approved plan, or paused by the client or the operator.",
+  },
+} as const;
+
+/** Settings the client chooses; replies has no default. */
+export const MARKETING_SETTINGS = {
+  replies: {
+    options: ["client", "agents"],
+    default: null,
+    creates: "reply-rules",
+    when: "agents",
+    note: "Until chosen at set-up, no reply is sent.",
   },
 } as const;

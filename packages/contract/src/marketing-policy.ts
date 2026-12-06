@@ -24,6 +24,7 @@ export const MarketingActionClassId = z.enum([
   "share-folder-with-client",
   "write-copy-inside-released-calendar",
   "write-copy-inside-approved-flow",
+  "write-copy-inside-released-paid-plan",
   "create-creative-inside-released-calendar",
   "send-creative-to-client",
   "send-decline-to-client",
@@ -103,6 +104,8 @@ export const MarketingActionClassId = z.enum([
   "send-creator-brief",
   "send-social-report-to-client",
   "restart-social-after-stop",
+  "moderate-comment-in-listed-classes",
+  "take-down-own-post",
   "build-and-test-on-staging",
   "stop-own-broken-page-or-form",
   "apply-low-risk-site-fixes",
@@ -309,12 +312,12 @@ export const MARKETING_ACTION_CLASSES = [
     id: "send-onboarding-message-outside-flow",
     what: "Intake form, welcome email, access request or other message",
     owner: "client-onboarding",
-    kind: "shown-to-client",
-    level0: "alone",
-    level1: "alone",
-    level2: "alone",
+    kind: "sent-to-client",
+    level0: "person",
+    level1: "person",
+    level2: "person",
     standing: null,
-    person: null,
+    person: "client",
     inProduct: true,
   },
   {
@@ -339,7 +342,7 @@ export const MARKETING_ACTION_CLASSES = [
     level2: "person",
     standing: null,
     person: "client",
-    inProduct: true,
+    inProduct: false,
   },
   {
     id: "write-copy-inside-released-calendar",
@@ -362,6 +365,18 @@ export const MARKETING_ACTION_CLASSES = [
     level1: "person",
     level2: "standing",
     standing: "approved-message-flow",
+    person: "client",
+    inProduct: true,
+  },
+  {
+    id: "write-copy-inside-released-paid-plan",
+    what: "Release finished advert copy that the released plan names",
+    owner: "copywriter",
+    kind: "internal",
+    level0: "person",
+    level1: "person",
+    level2: "standing",
+    standing: "released-paid-plan",
     person: "client",
     inProduct: true,
   },
@@ -995,7 +1010,7 @@ export const MARKETING_ACTION_CLASSES = [
     owner: "performance-lead",
     kind: "paid",
     level0: "person",
-    level1: "person",
+    level1: "standing",
     level2: "standing",
     standing: "budget-move-limits",
     person: "client",
@@ -1055,7 +1070,7 @@ export const MARKETING_ACTION_CLASSES = [
     owner: "ppc-specialist",
     kind: "paid",
     level0: "person",
-    level1: "person",
+    level1: "standing",
     level2: "standing",
     standing: "budget-and-bid-limits",
     person: "client",
@@ -1067,7 +1082,7 @@ export const MARKETING_ACTION_CLASSES = [
     owner: "ppc-specialist",
     kind: "paid",
     level0: "person",
-    level1: "person",
+    level1: "standing",
     level2: "standing",
     standing: "budget-and-bid-limits",
     person: "client",
@@ -1247,7 +1262,7 @@ export const MARKETING_ACTION_CLASSES = [
     owner: "social-media-manager",
     kind: "public",
     level0: "person",
-    level1: "person",
+    level1: "standing",
     level2: "standing",
     standing: "reply-rules",
     person: "client",
@@ -1311,6 +1326,30 @@ export const MARKETING_ACTION_CLASSES = [
     level2: "person",
     standing: null,
     person: "client",
+    inProduct: true,
+  },
+  {
+    id: "moderate-comment-in-listed-classes",
+    what: "Hide or delete a comment of a class the rules list",
+    owner: "social-media-manager",
+    kind: "live-change",
+    level0: "person",
+    level1: "standing",
+    level2: "standing",
+    standing: "reply-rules",
+    person: "client",
+    inProduct: true,
+  },
+  {
+    id: "take-down-own-post",
+    what: "Remove a post of its own that is wrong or broken",
+    owner: "social-media-manager",
+    kind: "protective",
+    level0: "alone",
+    level1: "alone",
+    level2: "alone",
+    standing: null,
+    person: null,
     inProduct: true,
   },
   {
@@ -1496,7 +1535,7 @@ export const MARKETING_STANDING_RELEASES = [
     owner: "social-media-manager",
     basedOn: "community-rules",
     mustState: ["reply classes", "platforms", "limits", "owner", "end date"],
-    fromLevel: 2,
+    fromLevel: 1,
     inProduct: true,
   },
   {
@@ -1512,7 +1551,7 @@ export const MARKETING_STANDING_RELEASES = [
       "owner",
       "end date",
     ],
-    fromLevel: 2,
+    fromLevel: 1,
     inProduct: true,
   },
   {
@@ -1521,7 +1560,7 @@ export const MARKETING_STANDING_RELEASES = [
     owner: "performance-lead",
     basedOn: "budget-allocation",
     mustState: ["channels", "step size", "envelope", "owner", "end date"],
-    fromLevel: 2,
+    fromLevel: 1,
     inProduct: true,
   },
   {
@@ -1658,6 +1697,14 @@ export const MARKETING_STANDING_RELEASES = [
   },
 ] as const;
 
+/** Who may release a never-automatic item; no-one: never done. */
+export const MarketingNeverPerson = z.enum([
+  "client",
+  "operator",
+  "no-one",
+]);
+export type MarketingNeverPerson = z.infer<typeof MarketingNeverPerson>;
+
 /** The id of one thing that is never automatic. */
 export const MarketingNeverId = z.enum([
   "spend-above-a-limit",
@@ -1724,7 +1771,7 @@ export const MARKETING_NEVER = [
   {
     id: "widen-a-release-by-procedure",
     what: "Change a procedure to widen a level, limit or standing release",
-    person: "operator",
+    person: "client",
   },
   {
     id: "change-contract-term-or-price",
@@ -1739,12 +1786,12 @@ export const MARKETING_NEVER = [
   {
     id: "promise-a-result",
     what: "Promise or guarantee a result, uplift or rank",
-    person: "operator",
+    person: "no-one",
   },
   {
     id: "publish-claim-without-proof",
     what: "Publish or run a claim without its reviewer or proof",
-    person: "client",
+    person: "no-one",
   },
   {
     id: "delete-live-data-or-accounts",
@@ -1759,17 +1806,17 @@ export const MARKETING_NEVER = [
   {
     id: "share-one-clients-data-with-another",
     what: "Share one client's data with another",
-    person: "operator",
+    person: "no-one",
   },
   {
     id: "hold-client-media-money",
     what: "Hold client media money",
-    person: "client",
+    person: "no-one",
   },
   {
     id: "take-or-store-a-password",
     what: "Take or store a password or card",
-    person: "client",
+    person: "no-one",
   },
   {
     id: "start-work-before-signed-scope",
@@ -1784,13 +1831,13 @@ export const MARKETING_NEVER = [
   {
     id: "skip-the-gate",
     what: "Skip the gate or change a signed-off plan",
-    person: "client",
+    person: "no-one",
   },
-  { id: "sign-off-own-work", what: "Sign off own work", person: "operator" },
+  { id: "sign-off-own-work", what: "Sign off own work", person: "no-one" },
   {
     id: "claim-a-plan-is-compliant",
     what: "Say a plan is compliant",
-    person: "operator",
+    person: "no-one",
   },
   {
     id: "launch-edit-or-publish-by-strategist",
@@ -1840,7 +1887,7 @@ export const MARKETING_NEVER = [
   {
     id: "buy-or-trade-links-or-reviews",
     what: "Buy or trade links, solicit reviews",
-    person: "client",
+    person: "no-one",
   },
   {
     id: "change-billing-or-raise-a-cap",
@@ -1850,7 +1897,7 @@ export const MARKETING_NEVER = [
   {
     id: "use-customer-list-without-consent",
     what: "Use a customer list without consent on record, or buy lists",
-    person: "client",
+    person: "no-one",
   },
   {
     id: "open-or-appeal-ad-accounts",
@@ -1870,23 +1917,23 @@ export const MARKETING_NEVER = [
   {
     id: "contact-anyone-who-opted-out",
     what: "Contact anyone who opted out",
-    person: "client",
+    person: "no-one",
   },
   {
     id: "change-site-prices-legal-or-settings",
     what: "Change prices, claims, legal text, payment or domain settings",
     person: "client",
   },
-  { id: "bypass-consent", what: "Bypass consent", person: "client" },
+  { id: "bypass-consent", what: "Bypass consent", person: "no-one" },
   {
     id: "contact-client-or-regulator-by-ops",
     what: "Contact a client or regulator",
-    person: "operator",
+    person: "client",
   },
   {
     id: "switch-off-a-safeguard",
     what: "Switch off a safeguard",
-    person: "operator",
+    person: "no-one",
   },
   {
     id: "send-report-or-export-without-release",

@@ -7,7 +7,7 @@ Each action class says who may carry it out at each level: `alone`,
 `In product: no` is the agency's own sales, staffing, tooling and
 billing, which the product does not do.
 
-Part 1 of 4.
+Part 1 of 6.
 
 ## Action classes
 
@@ -147,9 +147,9 @@ Standing release: none. Person: none.
 
 #### `send-onboarding-message-outside-flow`
 Intake form, welcome email, access request or other message
-Agent: client-onboarding. Kind: shown-to-client. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Agent: client-onboarding. Kind: sent-to-client. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none. Person: client.
 
 #### `send-contract-for-e-signature`
 Send the contract for e-signature
@@ -159,7 +159,7 @@ Standing release: none. Person: operator.
 
 #### `share-folder-with-client`
 Share a folder with the client
-Agent: client-onboarding. Kind: sent-to-client. In product: yes.
+Agent: client-onboarding. Kind: sent-to-client. In product: no.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: client.
 

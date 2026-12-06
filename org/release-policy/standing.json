@@ -56,7 +56,7 @@
         "owner",
         "end date"
       ],
-      "fromLevel": 2,
+      "fromLevel": 1,
       "inProduct": true
     },
     {
@@ -72,7 +72,7 @@
         "owner",
         "end date"
       ],
-      "fromLevel": 2,
+      "fromLevel": 1,
       "inProduct": true
     },
     {
@@ -81,7 +81,7 @@
       "owner": "performance-lead",
       "basedOn": "budget-allocation",
       "mustState": ["channels", "step size", "envelope", "owner", "end date"],
-      "fromLevel": 2,
+      "fromLevel": 1,
       "inProduct": true
     },
     {

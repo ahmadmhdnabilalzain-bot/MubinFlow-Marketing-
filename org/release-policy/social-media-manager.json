@@ -60,7 +60,7 @@
       "owner": "social-media-manager",
       "kind": "public",
       "level0": "person",
-      "level1": "person",
+      "level1": "standing",
       "level2": "standing",
       "standing": "reply-rules",
       "person": "client",
@@ -129,6 +129,32 @@
       "level2": "person",
       "standing": null,
       "person": "client",
+      "inProduct": true,
+      "from": ["skills/social-media-manager/SKILL.md"]
+    },
+    {
+      "id": "moderate-comment-in-listed-classes",
+      "what": "Hide or delete a comment of a class the rules list",
+      "owner": "social-media-manager",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "standing",
+      "level2": "standing",
+      "standing": "reply-rules",
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/social-media-manager/SKILL.md"]
+    },
+    {
+      "id": "take-down-own-post",
+      "what": "Remove a post of its own that is wrong or broken",
+      "owner": "social-media-manager",
+      "kind": "protective",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": null,
       "inProduct": true,
       "from": ["skills/social-media-manager/SKILL.md"]
     }

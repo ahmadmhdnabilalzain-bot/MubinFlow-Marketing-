@@ -24,7 +24,7 @@
       "owner": "performance-lead",
       "kind": "paid",
       "level0": "person",
-      "level1": "person",
+      "level1": "standing",
       "level2": "standing",
       "standing": "budget-move-limits",
       "person": "client",

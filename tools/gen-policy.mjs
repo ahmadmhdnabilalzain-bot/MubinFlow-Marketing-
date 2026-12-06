@@ -7,7 +7,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WIDTH, constant, zodEnum } from './lib/render.mjs';
 import { generateProduct, PRODUCT_PATH } from './lib/gen-product.mjs';
+
 import { build as buildDocs, staleFiles, DIR } from './gen-product-policy.mjs';
+
+const NEVER_PERSONS = ['client', 'operator', 'no-one'];
 
 export const POLICY_PATH = 'packages/contract/src/marketing-policy.ts';
 export const LIFECYCLE_PATH = 'packages/contract/src/marketing-lifecycle.ts';
@@ -77,8 +80,8 @@ export function generatePolicy(org, files) {
   }
   for (const s of standing) need(typeof s.inProduct === 'boolean',
     `standing release ${s.id}: inProduct is not true or false`);
-  for (const n of never) need(['client', 'operator'].includes(n.person),
-    `never ${n.id}: person is not client or operator`);
+  for (const n of never) need(NEVER_PERSONS.includes(n.person),
+    `never ${n.id}: person is not client, operator or no-one`);
   for (const c of classes) need(who(c.owner), `class ${c.id}: owner `
     + `"${c.owner}" is not an agent`);
   for (const s of standing) need(agents.has(s.owner), `standing release `
@@ -100,6 +103,8 @@ export function generatePolicy(org, files) {
       'The id of one kind of standing release.'),
     '/** The kinds of standing release: owner, base, what it must state. */',
     constant('MARKETING_STANDING_RELEASES', standing),
+    zodEnum('MarketingNeverPerson', NEVER_PERSONS,
+      'Who may release a never-automatic item; no-one: never done.'),
     zodEnum('MarketingNeverId', never.map((n) => n.id),
       'The id of one thing that is never automatic.'),
     '/** What is never automatic at any level, and whose person decides. */',
@@ -119,6 +124,7 @@ function lifecycleRow(stage, a, id) {
   row.cadence = a.cadence;
   row.clientApproval = a.clientApproval;
   row.release = a.release;
+  if (a.releasedBy !== undefined) row.releasedBy = a.releasedBy;
   row.feeds = list(a.feeds);
   return row;
 }

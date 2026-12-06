@@ -208,15 +208,24 @@ const SERVICES = { services: [
   { id: 'web-part', name: 'Web part', available: false, partOf: 'website',
     artifacts: [] }] };
 const doc = { artifact: 'plan', when: 'always' };
-const shot = (extra) => ({ person: 'client', gesture: 'Do.',
-  documents: [doc], ...extra });
-const PRODUCT = { screens: {
-  intake: shot(), setup: shot(),
-  plan: shot({ standing: [] }),
-  batch: shot({ actions: ['post'] }),
+const shot = (extra) => ({ person: 'client', verb: 'release',
+  gesture: 'Do.', documents: [doc], ...extra });
+const simple = { person: 'client', gesture: 'Do.' };
+const SCREENS = ['intake', 'setup', 'strategy', 'plan', 'batch',
+  'campaign', 'change'];
+const PRODUCT = { settings: { replies: { options: ['client', 'agents'],
+  default: null, creates: 'cal', when: 'agents', note: 'None yet.' } },
+screens: {
+  ...Object.fromEntries(SCREENS.map((k) => [k, shot(
+    k === 'plan' ? { standing: [], period: 'x', renews: true,
+      note: 'Renews.', charges: 'content-creating-budget' }
+      : k === 'batch' || k === 'campaign' ? { actions: ['post'] } : {})])),
+  terms: simple, link: simple, 'top-up': { ...simple, charges: 'top-up' },
+  queue: { person: 'named-on-class', gesture: 'Do.',
+    persons: ['client'] },
+  grant: { person: 'named-on-grant', gesture: 'Do.', grants: [] },
   flagged: { person: 'named-on-item', gesture: 'Decide.',
     holds: ['platform-rule'] },
-  link: { person: 'client', gesture: 'Link.' },
   switch: { person: 'client', on: 1, off: 2, default: 'on',
     level0: 'none' } } };
 
@@ -227,6 +236,7 @@ test('product: services and screens become typed constants', () => {
   assert.match(t, /export const MARKETING_SCREENS = \{/);
   assert.match(t, /available: false/);
   assert.match(t, /partOf: "website"/);
+  assert.match(t, /export const MARKETING_SETTINGS = \{/);
   for (const l of t.split('\n')) assert.ok(l.length <= 80, l);
 });
 

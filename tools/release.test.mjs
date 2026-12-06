@@ -263,3 +263,14 @@ test('a standing release in the product must be used', () => {
 test('a standing release outside the product may be unused', () => {
   assert.deepEqual(run(() => {}), []);
 });
+
+test('a never item may be done by no-one', () => {
+  assert.deepEqual(run((r) => { r.never[0].person = 'no-one'; }), []);
+  has(run((r) => { r.never[0].person = 'boss'; }), 'client, operator or');
+});
+
+test('a class naming a standing release has a standing cell', () => {
+  has(run((r) => {
+    r.classes = [outward({ standing: 'calendar' })];
+  }), 'no cell is standing');
+});

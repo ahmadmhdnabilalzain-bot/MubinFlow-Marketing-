@@ -26,7 +26,8 @@
       ],
       "cadence": "quarterly",
       "clientApproval": "always",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "engagement-log": {
       "needs": [{ "artifact": "community-rules", "status": "signed-off" }],
@@ -74,19 +75,29 @@
       ],
       "cadence": "monthly",
       "clientApproval": "none",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "paid-media-plan": {
       "needs": [
         { "artifact": "budget-allocation", "status": "signed-off" },
         { "artifact": "marketing-strategy", "status": "signed-off" },
         { "artifact": "measurement-plan", "status": "signed-off" },
-        { "artifact": "keyword-map", "status": "signed-off" },
         { "artifact": "research-dossier", "status": "signed-off" }
+      ],
+      "needsWhen": [
+        {
+          "artifact": "keyword-map",
+          "status": "signed-off",
+          "when": "the campaign is a search campaign",
+          "whenId": "campaign-is-search",
+          "holdsWhen": ["paid-search"]
+        }
       ],
       "cadence": "quarterly",
       "clientApproval": "always",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "campaign-build": {
       "needs": [
@@ -99,7 +110,7 @@
           "status": "signed-off",
           "when": "the campaign uses image or video assets",
           "whenId": "campaign-uses-media",
-          "holdsWhen": "agent"
+          "holdsWhen": "plan"
         },
         {
           "artifact": "keyword-map",
@@ -111,7 +122,8 @@
       ],
       "cadence": "per-campaign",
       "clientApproval": "none",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "cro-audit": {
       "needs": [
@@ -154,7 +166,8 @@
       ],
       "cadence": "per-campaign",
       "clientApproval": "always",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "landing-page-build": {
       "needs": [
@@ -165,7 +178,8 @@
       ],
       "cadence": "per-campaign",
       "clientApproval": "always",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "qa-report": {
       "needs": [
@@ -184,8 +198,9 @@
         { "artifact": "access-checklist", "status": "signed-off" }
       ],
       "cadence": "quarterly",
-      "clientApproval": "none",
-      "release": true
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person"
     },
     "email-campaign": {
       "needs": [
@@ -205,7 +220,8 @@
       ],
       "cadence": "per-campaign",
       "clientApproval": "unless-standing",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     }
   }
 }

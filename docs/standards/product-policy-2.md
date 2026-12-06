@@ -1,6 +1,6 @@
 # The product policy map, part 2
 
-Part 2 of 4.
+Part 2 of 6.
 
 #### `send-creative-to-client`
 Send a concept, identity or guideline
@@ -46,6 +46,12 @@ Agent: copywriter. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 person, level 2 standing.
 Standing release: approved-message-flow. Person: client.
 
+#### `write-copy-inside-released-paid-plan`
+Release finished advert copy that the released plan names
+Agent: copywriter. Kind: internal. In product: yes.
+Cells: level 0 person, level 1 person, level 2 standing.
+Standing release: released-paid-plan. Person: client.
+
 ### graphic-designer
 
 #### `re-export-signed-off-asset`
@@ -83,7 +89,7 @@ Standing release: none. Person: client.
 #### `send-reply-in-listed-classes`
 Send a reply of a listed class
 Agent: social-media-manager. Kind: public. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
+Cells: level 0 person, level 1 standing, level 2 standing.
 Standing release: reply-rules. Person: client.
 
 #### `send-reply-outside-listed-classes`
@@ -116,6 +122,18 @@ Agent: social-media-manager. Kind: public. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: client.
 
+#### `moderate-comment-in-listed-classes`
+Hide or delete a comment of a class the rules list
+Agent: social-media-manager. Kind: live-change. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: reply-rules. Person: client.
+
+#### `take-down-own-post`
+Remove a post of its own that is wrong or broken
+Agent: social-media-manager. Kind: protective. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
 ### performance-lead
 
 #### `order-safe-stop`
@@ -127,7 +145,7 @@ Standing release: none. Person: none.
 #### `move-budget-between-channels`
 Move budget between channels
 Agent: performance-lead. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
+Cells: level 0 person, level 1 standing, level 2 standing.
 Standing release: budget-move-limits. Person: client.
 
 #### `spend-above-envelope-or-add-channel`
@@ -185,13 +203,13 @@ Standing release: none. Person: none.
 #### `optimise-bids-and-budgets`
 Auto-optimise bids and budgets in limits
 Agent: ppc-specialist. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
+Cells: level 0 person, level 1 standing, level 2 standing.
 Standing release: budget-and-bid-limits. Person: client.
 
 #### `run-ab-tests-in-test-reserve`
 Run A/B tests inside the test reserve
 Agent: ppc-specialist. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
+Cells: level 0 person, level 1 standing, level 2 standing.
 Standing release: budget-and-bid-limits. Person: client.
 
 #### `launch-or-unpause-campaign`
@@ -269,21 +287,3 @@ Build and test sequences and segments, score and route leads
 Agent: crm-email-specialist. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 alone, level 2 alone.
 Standing release: none. Person: client.
-
-#### `pause-own-sends`
-Pause own live sends on any channel when a stop rule trips
-Agent: crm-email-specialist. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
-#### `process-unsubscribes-and-suppression`
-Honour an unsubscribe or do-not-contact request at once
-Agent: crm-email-specialist. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
-#### `send-in-approved-flow`
-Send inside an approved flow: email, WhatsApp or SMS
-Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: approved-message-flow. Person: client.

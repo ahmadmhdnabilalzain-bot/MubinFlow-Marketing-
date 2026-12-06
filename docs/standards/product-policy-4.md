@@ -1,18 +1,38 @@
 # The product policy map, part 4
 
-Part 4 of 4.
+Part 4 of 6.
+
+#### `share-one-clients-data-with-another`
+Share one client's data with another
+Person: no-one (the product never does it, whoever asks).
+
+#### `hold-client-media-money`
+Hold client media money
+Person: no-one (the product never does it, whoever asks).
+
+#### `take-or-store-a-password`
+Take or store a password or card
+Person: no-one (the product never does it, whoever asks).
+
+#### `start-work-before-signed-scope`
+Start work before signed scope, deposit and approver
+Person: client.
+
+#### `pm-contact-the-client`
+The project manager contacts the client
+Person: operator.
 
 #### `skip-the-gate`
 Skip the gate or change a signed-off plan
-Person: client.
+Person: no-one (the product never does it, whoever asks).
 
 #### `sign-off-own-work`
 Sign off own work
-Person: operator.
+Person: no-one (the product never does it, whoever asks).
 
 #### `claim-a-plan-is-compliant`
 Say a plan is compliant
-Person: operator.
+Person: no-one (the product never does it, whoever asks).
 
 #### `launch-edit-or-publish-by-strategist`
 Launch or edit campaigns, spend or publish (strategy role)
@@ -52,7 +72,7 @@ Person: client.
 
 #### `buy-or-trade-links-or-reviews`
 Buy or trade links, solicit reviews
-Person: client.
+Person: no-one (the product never does it, whoever asks).
 
 #### `change-billing-or-raise-a-cap`
 Change billing or raise a cap
@@ -60,7 +80,7 @@ Person: client.
 
 #### `use-customer-list-without-consent`
 Use a customer list without consent on record, or buy lists
-Person: client.
+Person: no-one (the product never does it, whoever asks).
 
 #### `open-or-appeal-ad-accounts`
 Appeal for or open ad accounts
@@ -76,7 +96,7 @@ Person: client.
 
 #### `contact-anyone-who-opted-out`
 Contact anyone who opted out
-Person: client.
+Person: no-one (the product never does it, whoever asks).
 
 #### `change-site-prices-legal-or-settings`
 Change prices, claims, legal text, payment or domain settings
@@ -84,49 +104,99 @@ Person: client.
 
 #### `bypass-consent`
 Bypass consent
-Person: client.
+Person: no-one (the product never does it, whoever asks).
 
 #### `contact-client-or-regulator-by-ops`
 Contact a client or regulator
-Person: operator.
+Person: client.
 
 #### `switch-off-a-safeguard`
 Switch off a safeguard
-Person: operator.
+Person: no-one (the product never does it, whoever asks).
 
 #### `send-report-or-export-without-release`
 Report or export to anyone but the client's users, unreleased
 Person: client.
 
+## Settings
+
+#### `replies`
+Options: client, agents. Default: none chosen. Until chosen at set-up, no reply
+is sent.
+Creates reply-rules on the plan screen only when the setting is "agents".
+
 ## Screens
 
 #### `intake`
 Performed by: the client.
+Gesture: confirm.
 Confirm the brief the agents drafted.
 Documents: client-brief.
 
 #### `setup`
 Performed by: the client.
+Gesture: confirm.
 Link accounts and confirm access.
 Documents: access-checklist, onboarding-pack.
 
+#### `terms`
+Performed by: the client.
+Accept the terms of service.
+
+#### `strategy`
+Performed by: the client.
+Gesture: approve.
+Approve the strategy, first time or on a major change.
+Documents: marketing-strategy (new-or-major), brand-guidelines
+(first-or-changed).
+
 #### `plan`
 Performed by: the client.
+Gesture: approve.
 Once a period. Approve and release each document; create each release.
-Documents: marketing-strategy (new-or-major), brand-guidelines
-(first-or-changed), budget-allocation, content-calendar (in-scope),
-community-rules (in-scope), lifecycle-map (in-scope), paid-media-plan
-(in-scope).
+Documents: budget-allocation, creative-direction (new-campaign),
+content-calendar (in-scope), community-rules (in-scope), lifecycle-map
+(in-scope), paid-media-plan (in-scope).
 Standing releases: released-content-calendar, approved-message-flow,
 reply-rules, budget-and-bid-limits, budget-move-limits, released-paid-plan.
+Charges: content-creating-budget.
+Renews: A released, unchanged document continues; its release renews.
 A release is created only when its base document is on the screen for that
 client.
 
 #### `batch`
 Performed by: the client.
-Review on. Release each post's copy, design and publish action.
+Gesture: release.
+Release each post's copy, design and publish action.
 Documents: copy-deliverable, design-deliverable.
 Actions: publish-post-made-after-calendar-release.
+Review: on.
+
+#### `campaign`
+Performed by: the client.
+Gesture: release.
+Release one campaign: build, launch, creative, boost.
+Documents: campaign-build (in-scope).
+Actions: launch-or-unpause-campaign, run-creative-in-paid, send-boost-brief.
+Review: on.
+
+#### `queue`
+Performed by: the person the class names.
+Release or refuse prepared actions, one by one or all.
+People: client, operator.
+
+#### `grant`
+Performed by: the person who makes the grant.
+Make a standing release no plan document creates.
+Grants: maintenance-mandate (client), test-programme (client),
+research-pull-rules (client), template-reexport-rules (client), ops-queue-rules
+(operator).
+
+#### `change`
+Performed by: the client.
+Gesture: approve.
+Approve a change to scope, price or dates.
+Documents: change-order.
 
 #### `flagged`
 Performed by: the person the held item names.
@@ -137,8 +207,14 @@ Held by: never-automatic, platform-rule.
 Performed by: the client.
 Link a platform; stores the consents the platform asks.
 
+#### `top-up`
+Performed by: the client.
+Add to the content creating budget; the card is charged.
+Charges: top-up.
+
 #### `switch`
 Performed by: the client.
+undefined
 On is level 1, off is level 2; default on.
 Level 0: No approved plan, or paused by the client or the operator.
 
@@ -176,7 +252,12 @@ Documents: none.
 
 #### `search-optimisation`
 Search optimisation: not available yet.
-Documents: seo-audit, keyword-map, seo-change-set, ranking-report.
+Documents: seo-audit, seo-change-set, ranking-report.
+
+#### `search-keywords`
+Search keywords: available.
+In scope when any of: search-optimisation, paid-search.
+Documents: keyword-map.
 
 #### `email-and-messaging`
 Email and messaging: not available yet.
@@ -197,47 +278,12 @@ account-plan.
 
 ## Conditional needs
 
-#### `campaign-uses-media`
-Row: campaign-build needs design-deliverable (signed-off).
-When: the campaign uses image or video assets.
-Holds when in scope: the producing agent only.
-
 #### `campaign-is-search`
-Row: campaign-build needs keyword-map (signed-off).
+Row: paid-media-plan needs keyword-map (signed-off).
 When: the campaign is a search campaign.
 Holds when in scope: paid-search.
 
-#### `page-from-optimisation`
-Row: landing-page-spec needs optimisation-plan (draft).
-When: the page comes from an optimisation decision.
-Holds when in scope: the producing agent only.
-
-#### `page-changes-existing`
-Row: landing-page-spec needs cro-audit (signed-off).
-When: the page replaces or changes an existing page.
-Holds when in scope: the producing agent only.
-
-#### `email-carries-designs`
-Row: email-campaign needs design-deliverable (signed-off).
-When: the email carries designed assets.
-Holds when in scope: the producing agent only.
-
-#### `channel-runs-lifecycle`
-Row: optimisation-plan needs lifecycle-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: email-and-messaging.
-
-#### `channel-runs-paid`
-Row: optimisation-plan needs paid-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: paid-social, paid-search.
-
-#### `channel-runs-organic-search`
-Row: optimisation-plan needs ranking-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: search-optimisation.
-
-#### `asset-carries-copy`
-Row: design-deliverable needs copy-deliverable (draft).
-When: the asset carries copy.
-Holds when in scope: the producing agent only.
+#### `campaign-uses-media`
+Row: campaign-build needs design-deliverable (signed-off).
+When: the campaign uses image or video assets.
+Holds when in scope: the released plan says so.
