@@ -4,8 +4,9 @@
 campaign peak (Ramadan, Eid, December gifting, summer peak); the
 load report shows a person above 80 per cent.
 
-**Inputs:** `project-plan` per client, `task-log`, time entries, calendar and
-leave, run logs, resource list with roles and rates, UAE calendar.
+**Inputs:** `project-plan` per client, `task-log`, `change-order`, time
+entries, calendar and leave, run logs, resource list with roles and
+rates, UAE calendar.
 
 **Output:** a capacity table for the next four to eight weeks in the
 `ops-review`, and an allocation note to the project manager.
@@ -47,7 +48,7 @@ start date. Do not accept the account and hope.
 ## Decision points
 
 - Agent capacity is elastic but its output waits for human review:
-  count approver hours as demand.
+  count releaser hours as demand.
 - A person's load looks low but their queue is long: investigate
   batching or interruptions.
 - Leave: approved leave is never reassigned work "just this once".

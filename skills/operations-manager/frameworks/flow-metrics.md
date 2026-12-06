@@ -78,5 +78,5 @@ about two thirds of the time; faster working cannot fix it.
   Report per type, or per size band.
 - Averages across clients hide the one that is late. Cut by client
   when n allows.
-- AI-agent tasks finish in minutes; the wait is in the approval queue.
+- AI-agent tasks finish in minutes; the wait is in the release queue.
   Measure agent time and human wait separately.

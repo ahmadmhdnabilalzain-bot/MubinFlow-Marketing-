@@ -14,7 +14,7 @@ freelancer or an AI agent. Do not use it to decide a client's staffing.
   and offboarding each take time. See vendors-freelancers playbook.
 - **AI agent:** high-volume, rule-bound, repeatable work: first drafts,
   variants, resizing, reporting, monitoring, log reading, QA
-  pre-checks. Elastic capacity; near-zero wait; needs human approval
+  pre-checks. Elastic capacity; near-zero wait; needs a person's release
   for external output; fails in new situations and at facts.
 
 ## Cost and review load per accepted item [judgment]
@@ -30,11 +30,11 @@ numbers from time entries and invoices after one quarter.
   the brief, one revision round).
 - **AI agent:** AED 2 to 15 of model cost per accepted item for
   drafting and resizing tasks, less on cached or batched work (see
-  cost-control). Review added: 0.25 to 0.5 hours per item for the human
-  approval and a fact check, until it earns L2.
+  cost-control). Review added: 0.25 to 0.5 hours per item for the a person's
+  release and a fact check, until it works at level 2.
 
 The agent's review hours are the real cost: price them at the
-approver's rate, and watch the approval queue (see AI agents).
+approver's rate, and watch the release queue (see AI agents).
 
 ## Choosing
 

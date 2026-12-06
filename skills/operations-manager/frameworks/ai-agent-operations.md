@@ -3,7 +3,7 @@
 Verified: 2026-12-06
 
 Use to run the agency's AI agents as a managed workforce: logs,
-budgets, retries, approvals, autonomy and audit. Not for choosing
+budgets, retries, release queue, release levels and audit. Not for choosing
 what an agent should do (see the resource-models framework).
 
 ## Run log: one record per agent run
@@ -11,7 +11,7 @@ what an agent should do (see the resource-models framework).
 Required fields: run id, agent, client, task or artifact id, trigger,
 start and end time, model, input, output and cache tokens, cost in
 AED, tool calls (name, target, result), retries, outcome (done,
-failed, escalated, cancelled), approval state, approver, output link.
+failed, escalated, cancelled), release state, releaser, output link.
 Keep the run id on the artifact so a published item traces to its run.
 
 The model provider returns a request id on errors; store it, because
@@ -56,41 +56,49 @@ development status, so pin the version you use [S50].
 - A step with side effects (post, email, spend) is never retried
   without first checking whether the first attempt happened.
 
-## Human approval queue
+## Release queue
 
 Every agent output that leaves the agency or touches a client system
 waits in one queue with: item, client, risk class, submitted time,
-approver, deadline.
+releaser, deadline.
 
 - Service levels [judgment]: urgent client-facing, 1 working hour;
   standard, 1 working day; internal, 2 working days.
-- Track queue age and approval turnaround as flow metrics (see
+- Track queue age and release turnaround as flow metrics (see
   flow-metrics). An aged queue is the usual real bottleneck of an AI
   workflow.
-- Approvers get the evidence: the brief, the output, the checks run.
-  An approval with no evidence is rubber-stamping.
-- At breach, escalate to the approver's manager; never auto-approve.
+- Releasers get the evidence: the brief, the output, the checks run.
+  A release with no evidence is rubber-stamping.
+- At breach, escalate to the releaser's manager; never auto-release.
 
-## Autonomy levels
+## Release levels
 
-- **L0 draft only:** output to a person; nothing leaves.
-- **L1 act with approval:** agent prepares, a person approves each
-  external action. Default for anything client-facing.
-- **L2 act then notify:** reversible internal actions, logged.
-- **L3 act within budget and scope:** only for narrow, tested jobs
-  with caps and a kill switch; Managing Director approves.
+A person sets the level per client; the default is level 1.
 
-Promotion needs 30 consecutive runs, or four weeks, with no
+- **Level 0:** agents draft only; nothing leaves the agency.
+- **Level 1:** agents prepare; a person makes every release.
+  Standing releases are allowed for flows a person signed.
+- **Level 2:** agents act alone inside standing releases with
+  limits (budget, rates, templates, a maintenance mandate). Needs a
+  written scope, caps, a kill switch and the Managing Director's
+  signature.
+
+Never automatic at any level: spend above a limit; a reply to a
+complaint or to a medical, legal or financial question; an advert in
+a regulated sector without client approval on record; a change to
+consent records; a contract term or a price.
+
+Moving up a level needs 30 consecutive runs, or four weeks, with no
 material error, a written scope and a rollback [judgment]. Any
 material error demotes one level until reviewed. Excessive agency
 comes from too many functions, too many permissions or too much
 autonomy [S17]; keep tools narrow, permissions least-privilege,
-approvals human for high-impact actions, and enforce authorisation
+releases by a person for high-impact actions, and enforce authorisation
 in the downstream system, not in the model [S17].
 
 ## Audit trail
 
-Keep for each external action: who or what acted, approver, time,
+Keep for each external action: who or what acted, releaser, time,
 evidence, result. Logs are append-only and readable by the Managing
 Director. Retention follows the client contract and data law (see
 uae.md); store references to client data, not copies, where you can.
@@ -108,5 +116,5 @@ recovery [S18].
   error code and the provider's status before touching the agent.
 - Stale instructions: output drifts after a brand or policy change.
   Re-run the agent's test scenarios after every pack update.
-- Approver overload: queue age rises while agent output is steady.
-  Reduce volume or add an approver; do not loosen the gate.
+- Releaser overload: queue age rises while agent output is steady.
+  Reduce volume or add a releaser; do not loosen the gate.

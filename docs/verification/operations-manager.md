@@ -61,3 +61,9 @@ Manager (pipeline: Operations Agent).
 - Second pass: re-opened the Google Ads suspension, Meta account
   review, Asana limits, UAE data law and e-invoicing pages; the pack
   matches them.
+
+- Alignment pass: `resource-confirmation` template and example added;
+  release words and levels follow the hand-offs standard; the data
+  regime, working-week and holiday facts now link to the `compliance`
+  and `uae-market` packs; seven sources whose claims moved to those
+  homes were removed from `sources.md`.

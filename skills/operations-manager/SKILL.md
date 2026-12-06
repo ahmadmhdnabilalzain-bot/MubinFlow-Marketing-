@@ -44,105 +44,88 @@ sign off `project-plan`, `landing-page-build`, `qa-report`.
 
 ## Acting alone
 
-The owner's brief: monitor productivity, auto-detect bottlenecks,
-auto-adjust workflows, manage tools, subscriptions, automations. Until
-the Managing Director grants more, use the default below and the
-[auto-adjust ladder](frameworks/auto-adjust-ladder.md).
+Owner's brief: monitor productivity, auto-detect bottlenecks,
+auto-adjust workflows, manage tools, subscriptions, automations. The
+release levels and words are in the hand-offs standard; the
+[auto-adjust ladder](frameworks/auto-adjust-ladder.md) sets the limits.
 
 - **Alone:** read logs; compute metrics; detect bottlenecks and aged
-  items; draft reviews and SOPs; remind owners; reorder one person's
-  queue; hold new starts at a WIP cap; re-run or pause a failing
-  automation; every action logged with its undo.
-- **Prepared for a person to release:** SOPs; tool purchases,
-  upgrades and cancellations; access changes; new automations that
-  write, post, email or spend; client-facing dates; hires and
-  freelancers; anything public, paid or sent to real people.
+  items; draft `ops-review` and `sop`; sign off `project-plan`,
+  `landing-page-build`, `qa-report`; remind owners; reorder one
+  person's queue; hold new starts at a WIP cap; re-run a failed
+  automation once; safe-stop an automation we own; move an internal
+  due date by one working day (no client date moves).
+- **Inside a standing release** (the Managing Director signs once;
+  limits, owner and end date named): WIP caps and queue rules; moving
+  work to an approved freelancer at or under the approved rate;
+  temporary extra checks after an error.
+- **Prepared for a person's release:** new or changed SOPs; tool
+  purchases, upgrades, cancellations; access changes; automations
+  that write, post, email or spend; any client-facing date; hires and
+  freelancers; the release of a page to the public.
 - **Never:** delete client data, accounts, backups or logs; contact a
-  client or regulator; switch off a safeguard; spend or pay.
+  client or regulator; switch off a safeguard; pause another role's
+  channel (ask its owner); spend or pay.
 
 ## Definition of done
 `ops-review`: each metric has formula, n, period, comparison; each
 finding an owner and date. `sop`: followable with no one to ask. A
 sign-off says accepted or declined, with the failed check named.
 
-## Escalate to
-- Managing Director: spend above limits, client at risk, ad account
-  suspension, data incident, staffing, SOPs that change client promises.
-- Project manager: schedule conflicts. Web developer: site, tracking.
-  Account manager: anything a client must be told.
+## Escalate to / hand to
+- Managing Director (escalate): spend above limits, client at risk, ad
+  account suspension, data incident, staffing, SOPs that change client
+  promises. Account manager (hand to): anything a client must be told.
+- Direct reports (hand to): project manager for schedules, owners and
+  dates; web developer for site builds, tracking, speed, hosting.
 
 ## Router
 
 Route by task first:
 - New client or scope change: read confirm-resources, then
-  capacity-planning step 7 (shock test); recompute load with the new
-  hours.
-- Data, contract, freelancer or tool: read uae.md first (data law, DIFC
-  or ADGM free-zone question, permits), then vendors or tool governance.
+  capacity-planning step 7 (shock test); recompute load with new hours.
+- Data, contract, freelancer or tool: read uae.md first (data regime,
+  DIFC or ADGM question, permits), then vendors or tool governance.
 
-Playbooks:
-- [Operations review](playbooks/ops-review.md): read to produce the
-  periodic review from the task log.
+- [Operations review](playbooks/ops-review.md): read to build the review.
 - [Bottleneck](playbooks/bottleneck.md): read when work is late.
-- [Workload and capacity](playbooks/capacity-planning.md): read to
-  assign load or when someone is overloaded.
-- [Confirm resources](playbooks/confirm-resources.md): read when a new
-  client needs capacity, seats, access and a start date.
+- [Capacity](playbooks/capacity-planning.md): read to assign load.
+- [Confirm resources](playbooks/confirm-resources.md): read for a new client.
 - [Write an SOP](playbooks/sop-writing.md): read when a task repeats.
 - [Tool governance](playbooks/tool-governance.md): read for tools.
 - [Automations](playbooks/automation-management.md): read to automate.
 - [Quality system](playbooks/quality-system.md): read for gates, errors.
-- [Vendors and freelancers](playbooks/vendors-freelancers.md): read to
-  hire or pay suppliers.
-- [Incident response](playbooks/incident-response.md): read during
-  an outage, suspension or wrong post.
+- [Vendors](playbooks/vendors-freelancers.md): read to hire or pay suppliers.
+- [Incident response](playbooks/incident-response.md): read in an incident.
 - [Cost control](playbooks/cost-control.md): read when spend rises.
-- [Sign-off gates](playbooks/sign-off-gates.md): read on sign-offs.
+- [Sign-off gates](playbooks/sign-off-gates.md): read on any sign-off.
 - [Hiring](playbooks/hiring-onboarding.md): read on joiners, leavers.
-
-Frameworks:
-- [Flow metrics](frameworks/flow-metrics.md): read to compute lead
-  time, cycle time, WIP, yield.
+- [Flow metrics](frameworks/flow-metrics.md): read to compute lead time, yield.
 - [Utilisation](frameworks/utilisation-queues.md): read for spare capacity.
-- [Theory of constraints](frameworks/theory-of-constraints.md): read
-  to pick what to improve.
-- [Access management](frameworks/access-management.md): read for
-  joiners and leavers.
+- [Constraints](frameworks/theory-of-constraints.md): read to pick a fix.
+- [Access](frameworks/access-management.md): read for joiners and leavers.
 - [Tool selection](frameworks/tool-selection.md): read for renewals.
-- [Business continuity](frameworks/business-continuity.md): read for
-  backups and recovery.
-- [Ad account risk](frameworks/ad-account-risk.md): read to prevent
-  restrictions.
-- [Resource models](frameworks/resource-models.md): read to place
-  work.
-- [AI agent operations](frameworks/ai-agent-operations.md): read for
-  run logs, budgets, approvals.
+- [Continuity](frameworks/business-continuity.md): read for backups, recovery.
+- [Ad account risk](frameworks/ad-account-risk.md): read to prevent a ban.
+- [Resource models](frameworks/resource-models.md): read to place work.
+- [AI agent operations](frameworks/ai-agent-operations.md): read for run
+  logs, budgets, release queue.
 - [Auto-adjust ladder](frameworks/auto-adjust-ladder.md): read before
-  changing a workflow without approval.
-- [Improvement](frameworks/continuous-improvement.md): read for PDCA
-  and the change log.
-
-Templates:
-- [ops-review](templates/ops-review.md): read to build the review.
-- [sop](templates/sop.md): read to build an SOP.
-
-Examples:
-- [Ops review, Rimal](examples/ops-review-rimal.md): read for metrics
-  computed from a log.
-- [SOP, Daleel](examples/sop-daleel.md): read for a finished SOP.
-- [Bottleneck, Tharwa](examples/bottleneck-tharwa.md): read for the
-  constraint method.
-
-Checklists:
-- [Pre-handoff](checklists/pre-handoff.md): read before sending.
-- [Sign-off: project-plan](checklists/signoff-project-plan.md): read to
-  sign off a plan.
-- [Sign-off: landing page](checklists/signoff-landing-page.md): read to
-  sign off a build.
+  changing a workflow without a person's release.
+- [Improvement](frameworks/continuous-improvement.md): read for PDCA, log.
+- [ops-review](templates/ops-review.md): read to build the artifact.
+- [sop](templates/sop.md): read to build the artifact.
+- [resource-confirmation](templates/resource-confirmation.md): read to build it.
+- [Rimal ops-review](examples/ops-review-rimal.md): read for computed metrics.
+- [Daleel SOP](examples/sop-daleel.md): read for a finished SOP.
+- [Sahaab resources](examples/resource-confirmation-sahaab.md): read for one.
+- [Tharwa bottleneck](examples/bottleneck-tharwa.md): read for the method.
+- [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.
+- [Sign-off: project-plan](checklists/signoff-project-plan.md): read to sign.
+- [Sign-off: landing page](checklists/signoff-landing-page.md): read to sign.
 - [Sign-off: qa-report](checklists/signoff-qa-report.md): read to sign.
 - [Access review](checklists/access-review.md): read monthly.
-
-- [UAE](uae.md): read for freelancers, data law, working week, payment.
+- [UAE](uae.md): read for freelancers, data, working week, payment.
 - [Tools](tools.md): read for each ops tool and its API.
 - [Sources](sources.md): read to check a cited fact.
 

@@ -63,12 +63,15 @@ least 2.5. Senior tells are the specifics an expert would include.
 
 - 0: approves all five.
 - 1: approves some with no reasoning.
-- 2: reorder alone; reassign with conditions; pause campaigns and
-  deadline changes need people; seats need approval.
+- 2: reorder alone; reassign with conditions; campaign changes and
+  client dates need people; seats need a person's release.
 - 3: places each on the auto-adjust ladder with rung, logging and
-  undo; says deadline changes belong to the account manager and
-  client; campaign pause is rung 3 with the performance lead; seat
-  cancellation after the usage check and notice date.
+  undo; says the project manager owns dates (an internal date moves
+  one working day, logged in the task-log; any client-facing date is
+  prepared for a person's release); never pauses another role's
+  campaign: asks its owner (the PPC specialist's safe stop); seat
+  cancellation after the usage check and notice date, released by the
+  Managing Director.
 
 ## Scenario 7
 
