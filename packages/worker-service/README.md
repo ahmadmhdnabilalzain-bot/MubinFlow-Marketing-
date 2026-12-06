@@ -76,7 +76,10 @@ written whole then renamed.
 
 - `JobPorts` (`src/types.ts`): platform readers and the store of daily
   figures. `unjoinedJobs()` answers "not connected" until then.
-- `client-rules/<client>` records `{ silenceHours, timeZone }` (the
+- The window is read from the client settings field
+  `silenceApprovesAfterHours` (1 to 720, null never, absent 24) once the
+  contract holds it; until then `client-rules/<client>` `{ silenceHours,
+  timeZone }` stands in (and gives the time zone). The
   application's settings) and `shown/<client>/<artifact>/<version>/
   <key>` records `{ at }` when a preview is shown.
 - A host over the application's store instead of the folder host

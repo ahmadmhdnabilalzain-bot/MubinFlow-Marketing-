@@ -27,7 +27,24 @@ type Seen = { at: string };
 const PIECE_STEPS = ["client-approve", "release"];
 
 /** The client's rules, as the application keeps them. */
-export async function rulesOf(records: ServiceRecords, client: string):
+export async function rulesOf(records: ServiceRecords, client: string,
+  ports?: ServicePorts): Promise<ClientRules> {
+  const rules = await rulesFromRecords(records, client);
+  const st = ports ? await ports.store.get(client, "settings", client)
+    : undefined;
+  const rec = st?.ok ? st.record as unknown as Record<string, unknown>
+    : undefined;
+  // the client's own setting, once the contract holds it: whole hours
+  // from 1 to 720, null for never, absent for the default
+  if (rec && Object.hasOwn(rec, "silenceApprovesAfterHours")) {
+    const v = rec["silenceApprovesAfterHours"];
+    if (v === null) return { ...rules, silenceHours: "never" };
+    if (typeof v === "number") return { ...rules, silenceHours: v };
+  }
+  return rules;
+}
+
+async function rulesFromRecords(records: ServiceRecords, client: string):
   Promise<ClientRules> {
   const own = await records.get<Partial<ClientRules>>("client-rules",
     client);
@@ -105,7 +122,7 @@ async function tell(ports: ServicePorts, w: ClientWork, s: MarketingStep,
 export async function approveBySilence(ports: ServicePorts,
   records: ServiceRecords, w: ClientWork, now: string):
   Promise<SilenceDone[]> {
-  const rules = await rulesOf(records, w.client);
+  const rules = await rulesOf(records, w.client, ports);
   const done: SilenceDone[] = [];
   const docs = await ports.store.list(w.client, "document");
   for (const s of w.waiting.filter((x) => PIECE_STEPS.includes(x.kind)
