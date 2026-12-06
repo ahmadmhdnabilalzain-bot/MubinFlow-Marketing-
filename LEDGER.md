@@ -167,3 +167,47 @@ lines, so packs could list only 37 sources. Sub-sessions cut verified
 sources and marked their facts unverified. The limit no longer applies
 to `sources.md`; every sub-session was told to restore what it cut.
 The 300-line rule stands for every other file.
+
+### 3m. One agency, not 25 packs: rules after the cross-pack check (2026-12-06)
+
+Three fresh sub-sessions compared the packs with each other and with
+the roster: law and permits, numbers and definitions, hand-offs and
+release rules. The packs agreed on most facts and disagreed on words
+and ownership. The lead's rulings, in
+`docs/standards/hand-offs.md`:
+
+- five words with one meaning each: sign-off, review, client approval,
+  release, standing release; and the safe stop (an agent may pause its
+  own live channel when its stop rule trips; starting again is a
+  release);
+- no agent releases anything to a client or the public: agents sign
+  off and prepare; a person releases, or a standing release a person
+  signed covers it (this makes 3h exact; it replaces nothing);
+- every hand-off document carries the same header and the same two
+  closing sections;
+- the KPI tree belongs to the marketing strategy; the measurement plan
+  is written twice (before and after the strategy); the budget
+  allocation comes before the paid media plan;
+- the account manager signs off a strategy; the managing director
+  approves it when it is major, as the owner's direction says ("signs
+  off major strategies"); "major" is defined in `org/org.json`;
+- one home for each kind of fact, and break-even always on
+  contribution, never on gross margin;
+- three hand-off documents added to the catalogue:
+  `resource-confirmation`, `work-request`, `change-order`.
+
+### 3n. Fixture clients carry their cost assumptions (2026-12-06)
+
+Two packs had each invented delivery, fee and refusal costs for the
+coffee roaster and reached different break-even figures. The costs are
+now in `docs/standards/fixture-clients.md` and every pack computes from
+them. The clinic's page weights are there too, for the same reason.
+
+### 3o. A pack judged too shallow is rewritten, not patched (2026-12-06)
+
+The reviewer of `industry-playbooks` found its facts sound and its
+depth a graduate's. The brief gained a depth standard and four
+sub-sessions rewrote three sectors each; a second review follows. One
+other change of method: the lead now renders pages in a browser to
+settle a fact when a reviewer and a writer disagree about what a page
+says.

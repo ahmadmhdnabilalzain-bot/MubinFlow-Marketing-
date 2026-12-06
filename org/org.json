@@ -198,18 +198,22 @@
       "steps": [
         "account-manager collects requirements with client-onboarding",
         "marketing-strategist and marketing-analyst review the data",
-        "project-manager creates the timeline",
+        "project-manager sets the onboarding timeline",
         "operations-manager confirms resources"
       ]
     },
     {
       "id": "strategy",
       "steps": [
+        "marketing-analyst records what can be measured and the baseline",
         "marketing-strategist builds the plan",
         "creative-director reviews brand direction",
         "performance-lead reviews channel strategy",
-        "account-manager signs off and presents to the client",
-        "managing-director signs off major strategies"
+        "account-manager signs off",
+        "managing-director approves major strategies",
+        "account-manager presents to the client",
+        "performance-lead allocates the budget",
+        "project-manager creates the project plan"
       ]
     },
     {
@@ -248,5 +252,31 @@
         "managing-director reviews high-value accounts"
       ]
     }
-  ]
+  ],
+  "supportStages": [
+    {
+      "id": "planning",
+      "note": "delivery management, runs through every stage"
+    },
+    {
+      "id": "operations",
+      "note": "how the agency itself runs"
+    }
+  ],
+  "rules": {
+    "majorStrategy": {
+      "note": "A strategy is major when any of these holds.",
+      "any": [
+        "the client's first strategy",
+        "it changes positioning",
+        "it changes the monthly budget by a quarter or more",
+        "the client is in a regulated sector",
+        "the account is among the agency's largest"
+      ]
+    },
+    "releaseLevels": {
+      "default": 1,
+      "standard": "docs/standards/hand-offs.md"
+    }
+  }
 }

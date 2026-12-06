@@ -22,6 +22,9 @@ an example needs more. Web addresses use the reserved `.example` domain.
   Business Profile rated 4.3 from 212 reviews; WordPress site
   (`sahaab.example`), English only, slow on mobile; bookings by phone
   and WhatsApp; no CRM; conversion tracking counts page views only.
+- The booking page on a phone: about 2.6 MB, of which a 1.9 MB hero
+  photo, 180 KB of fonts and a 160 KB chat widget; in a lab test the
+  largest element paints at 4.6 seconds and layout shift is 0.18.
 - People: Dr Reem (medical director, signs off every claim), Faisal
   (operations manager, day-to-day contact).
 - Audience: women 24 to 45 in Dubai, Arabic and English speakers;
@@ -66,6 +69,17 @@ an example needs more. Web addresses use the reserved `.example` domain.
   Monthly revenue AED 210,000; subscriptions are 18 per cent of it.
   Fourteen per cent of cash-on-delivery orders are refused at the door.
   Thirty-four per cent of customers reorder within 90 days.
+- Costs per order (use these, do not invent others): goods AED 57.96;
+  card fee 2.9 per cent plus AED 1 (AED 5.00 on the average order);
+  delivery AED 12; packaging AED 4. A refused cash-on-delivery order
+  costs AED 138.96: delivery out and back AED 28 each, handling AED 10,
+  wasted advertising AED 15 and the coffee itself AED 57.96. With 28
+  per cent of orders on cash and 14 per cent of those refused, that is
+  AED 5.45 an order placed. Contribution before advertising: AED 53.59
+  an order (38.8 per cent); break-even return on ad spend 2.58
+  (138 / 53.59).
+- Email: of the 9,400 addresses, 6,100 have consent on record; 62 per
+  cent of opens come from Apple Mail.
 - Goal: AED 400,000 a month within nine months with blended marketing
   efficiency (revenue divided by all marketing spend) of at least 4.
 - Budget: AED 35,000 a month in media.

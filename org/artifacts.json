@@ -1,5 +1,5 @@
 {
-  "note": "signOff null: no sign-off step. consumers all: every agent.",
+  "note": "signOff null: none. consumers all: every agent. approval: org.json.",
   "artifacts": [
     {
       "id": "proposal",
@@ -52,6 +52,18 @@
       "signOff": "account-manager"
     },
     {
+      "id": "resource-confirmation",
+      "name": "Resources confirmed for a client: people, hours, tools",
+      "stage": "onboarding",
+      "producer": "operations-manager",
+      "consumers": [
+        "project-manager",
+        "account-manager",
+        "managing-director"
+      ],
+      "signOff": null
+    },
+    {
       "id": "research-dossier",
       "name": "Market, competitor, audience and keyword research",
       "stage": "strategy",
@@ -83,10 +95,13 @@
       ],
       "reviewers": [
         "creative-director",
-        "performance-lead",
-        "managing-director"
+        "performance-lead"
       ],
-      "signOff": "account-manager"
+      "signOff": "account-manager",
+      "approval": {
+        "by": "managing-director",
+        "when": "major"
+      }
     },
     {
       "id": "roadmap-90d",
@@ -170,6 +185,30 @@
         "marketing-analyst"
       ],
       "signOff": null
+    },
+    {
+      "id": "work-request",
+      "name": "Client request turned into an internal brief",
+      "stage": "planning",
+      "producer": "account-manager",
+      "consumers": [
+        "project-manager",
+        "creative-director",
+        "performance-lead"
+      ],
+      "signOff": null
+    },
+    {
+      "id": "change-order",
+      "name": "Change to scope, price or dates, for approval",
+      "stage": "planning",
+      "producer": "account-manager",
+      "consumers": [
+        "project-manager",
+        "operations-manager",
+        "managing-director"
+      ],
+      "signOff": "managing-director"
     },
     {
       "id": "brand-guidelines",
@@ -416,7 +455,8 @@
       "consumers": [
         "ppc-specialist",
         "cro-specialist",
-        "marketing-analyst"
+        "marketing-analyst",
+        "seo-specialist"
       ],
       "signOff": "operations-manager"
     },
@@ -452,7 +492,9 @@
         "ppc-specialist",
         "cro-specialist",
         "crm-email-specialist",
-        "account-manager"
+        "account-manager",
+        "project-manager",
+        "web-developer"
       ],
       "signOff": null
     },

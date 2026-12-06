@@ -31,14 +31,19 @@ Stage 1 of four: knowledge.
 
 - Done: the pack standard, 25 work briefs, the org model, the hand-off
   catalogue, four fixture clients, two checkers with 56 tests.
-- Merged after independent review and fixes (7 of 25):
-  `client-onboarding`, `account-manager`, `seo-specialist`,
-  `ppc-specialist`, `crm-email-specialist`, `web-developer`,
-  `graphic-designer`.
-- In review or being fixed: the other 18, one branch each, named
-  `claude/kb-<pack-id>`. Every pack goes through the reviewer procedure
-  in `docs/briefs/README.md`; its fixes go back to the session that
-  built it; the lead re-runs the checks, reads the fix diff and merges.
+- Reviewed, fixed and merged (23 of 25): every pack except the two
+  below. Each was examined by an independent reviewer (exam on a fresh
+  agent, sources opened, coverage against the brief); its fixes went
+  back to the session that built it; the lead re-ran the checks, read
+  the fix and merged.
+- `copywriter`: review done, fixes in progress on its branch.
+- `industry-playbooks`: first review asked for more depth; rewritten by
+  four sub-sessions and merged; a second review is running.
+- Cross-pack check done (law, numbers, hand-offs). Its rulings are in
+  `docs/standards/hand-offs.md` and `LEDGER.md` 3m. Each pack is being
+  aligned to them by the session that built it. Until
+  `account-manager` and `operations-manager` add the three new
+  templates, `node tools/validate-pack.mjs --all` fails for those two.
 - Not started: agent definitions and workflow (stage 2), the runtime
   and its link to MubinFlow (stage 3), evaluation runs and an
   end-to-end dry run (stage 4).
@@ -64,7 +69,8 @@ Node 22 or later. Nothing to install.
 - `org/org.json`: roster, reporting lines, pipeline order, stages.
 - `org/artifacts.json`: every hand-off document, its maker and signer.
 - `org/packs.json`: what each pack must contain; the checker reads it.
-- `docs/standards/`: the pack standard and the fixture clients.
+- `docs/standards/`: the pack standard, the hand-off and release
+  rules, and the fixture clients.
 - `docs/briefs/`: one brief per pack, and how to start a sub-session.
 - `docs/verification/`: one note per finished pack.
 - `tools/`: the checkers and their tests.

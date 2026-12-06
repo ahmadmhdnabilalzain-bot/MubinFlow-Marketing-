@@ -1,0 +1,169 @@
+# Standard: hand-offs, sign-off and release
+
+Version 1, 2026-12-06. It adds to `docs/standards/knowledge-pack.md`
+and wins where the two differ. It exists because 25 packs were written
+apart and must now read as one agency. The agent files, the artifact
+schemas and the workflow of stage 2 are built from these rules.
+
+## 1. Five words, one meaning each
+
+Use these words only in these senses, in every pack.
+
+- **Sign-off**: the quality gate inside the agency. The agent named in
+  `signOff` for the artifact in `org/artifacts.json` passes or returns
+  the work. It is an agent's decision and needs no person.
+- **Review**: an agent named in `reviewers` reads the artifact and
+  records a verdict (agree, change, object) before sign-off. A review
+  does not pass or block the work on its own.
+- **Client approval**: the client's named approver says yes to
+  something the client must own (a strategy, a budget, a design, a
+  claim). It is recorded with who, when and where the proof is.
+- **Release**: the act that makes something public, spends money,
+  sends a message to real people, changes a live site or a live
+  account, or sends a document to the client. A release is made by a
+  person, unless a standing release covers it.
+- **Standing release**: a person releases a rule set once, and actions
+  inside it need no further release: a signed-off content calendar, an
+  approved message flow, reply rules, budget and bid limits, a
+  maintenance mandate for a site. Anything outside the rule set goes to
+  a person. A standing release names its limits, its owner and its end
+  date.
+
+Two consequences:
+
+- No agent "releases to the client" or "releases to the public". An
+  agent signs off; then the work is *prepared for release*. Write "the
+  account manager signs it off and prepares it for release", never "the
+  account manager releases it".
+- **Safe stop**: the agent that owns a live channel may pause its own
+  live activity at any level when a stop rule in its pack trips (a
+  spend limit passed, a broken page, a failing automation, a policy
+  problem). It logs the stop and tells its manager and the account
+  manager at once. Starting again is a release. An agent never pauses
+  another role's channel: it asks the owner of that channel.
+
+## 2. Release levels
+
+Set per client by a person; the default is level 1.
+
+- **Level 0**: agents draft only. Nothing leaves the agency without a
+  person doing it.
+- **Level 1**: agents prepare; a person makes every release. Standing
+  releases are allowed for message flows and calendars a person signed.
+- **Level 2**: agents act alone inside standing releases with limits
+  (budget and bid limits, signed-off templates, reply rules,
+  maintenance mandate).
+
+Never automatic at any level: spend above a limit; a reply to a
+complaint, or to a medical, legal or financial question; an advert in a
+regulated sector without the client's approval on record; a change to
+consent records; a contract term or a price.
+
+A pack's `## Acting alone` section places every action in one of four
+columns: alone; inside a standing release; prepared for a person's
+release; never.
+
+## 3. Every template has the same frame
+
+A template in `templates/<artifact-id>.md` starts with this header,
+before its own sections, and the examples carry it filled in:
+
+```
+# <Artifact name> (`<artifact-id>`)
+
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `<agent-id>`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `<artifact-id>` v<n>, ...
+- Reviews: `<agent-id>`: agree | change | object, <date>
+- Sign-off: `<agent-id>`, <date>
+- Client approval: <name and role>, <date>, <where the proof is>
+- Release: <who>, <date>, level <n> | standing release <name>
+```
+
+Lines that do not apply to an artifact are left out, not left blank:
+no `Sign-off` line when `signOff` is null, no `Client approval` or
+`Release` line for an artifact that stays inside the agency.
+
+It ends with these two sections, with exactly these names:
+
+```
+## Open items
+| Item | Owner | Due |
+
+## Hand-off
+| To | What they do next | By |
+```
+
+Risks, decisions still open and dependencies are rows of Open items.
+Notes for the next role are rows of Hand-off. A template keeps no
+other section for either.
+
+A decision by a signer is the `Sign-off` line plus a note in Open
+items when work is returned. Only the creative director's
+`review-decision` is a separate artifact, because it carries the
+detailed feedback.
+
+## 4. Order of work
+
+Who makes what first, where packs disagreed:
+
+1. Onboarding: `client-brief`, `access-checklist`, `onboarding-pack`,
+   then `resource-confirmation`. The onboarding timeline is part of
+   the onboarding pack. The `project-plan` comes after the roadmap.
+2. Strategy: `research-dossier` and `measurement-plan` v1 (what can be
+   measured today and the baseline) from the client brief; then
+   `marketing-strategy`; its reviews (creative director for brand,
+   performance lead for channels); sign-off by the account manager;
+   approval by the managing director when the strategy is major; client
+   approval; then `budget-allocation`, `measurement-plan` v2,
+   `roadmap-90d`, `content-pillars`, `project-plan`.
+3. The **KPI tree** has one owner: `marketing-strategy`. The client
+   brief records the client's goal, target, ceiling and lead
+   definition in the client's terms. The measurement plan maps each
+   KPI of the strategy to events and data sources (its "KPI map").
+4. Paid media: `budget-allocation` comes before `paid-media-plan`.
+5. A strategy is **major** when it is a client's first, when it changes
+   positioning or the monthly budget by a quarter or more, when the
+   client is in a regulated sector, or when the account is among the
+   agency's largest. The rule is data in `org/org.json`.
+
+## 5. One home for each kind of fact
+
+A pack links to the home and uses its values. It does not define the
+thing again, and it does not carry a different number.
+
+- Law, regulators, permits, consent, sender rules: `compliance`.
+- Dates (Ramadan, the Eids, holidays, festivals, the school year):
+  `uae-market`.
+- KPI names, definitions and formulas: `measurement`.
+- Unit economics method (contribution margin, break-even, payback,
+  lifetime value): `measurement`.
+- Sample size, significance and test rules: `measurement`.
+- Event names, UTM values, campaign and file naming: `measurement`.
+- Reconciliation tolerances: `measurement`.
+- Sizes, lengths, weights, character limits, API limits:
+  `platform-specs`.
+- Marketplace fees, payments, delivery, returns: `ecommerce`.
+- Learning-phase volumes and bidding behaviour of the ad platforms:
+  the `ppc-specialist` pack.
+- Web page weight budgets: the `web-developer` pack.
+- Figures of the four fixture clients:
+  `docs/standards/fixture-clients.md`.
+
+Where the home is a role pack, other packs name the pack and the file
+in words; they do not link into it.
+
+A working rule that is stricter than the law is allowed. It is written
+as the agency's rule and tagged `[judgment]`, with the law's own
+position linked, never as the law.
+
+## 6. Break-even is on contribution
+
+Profit per order or per customer is the **contribution**: revenue less
+cost of goods, payment fees, delivery, packaging and the expected cost
+of refused or returned orders. Break-even return on ad spend is
+revenue divided by contribution. Gross margin is not used for
+break-even, target cost or payback in any pack.

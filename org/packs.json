@@ -20,7 +20,9 @@
       "templates": [
         "client-update",
         "account-plan",
-        "escalation"
+        "escalation",
+        "work-request",
+        "change-order"
       ]
     },
     "client-onboarding": {
@@ -68,7 +70,8 @@
       "minSources": 15,
       "templates": [
         "ops-review",
-        "sop"
+        "sop",
+        "resource-confirmation"
       ]
     },
     "creative-director": {
