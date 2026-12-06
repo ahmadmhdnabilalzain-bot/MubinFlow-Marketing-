@@ -1,6 +1,11 @@
 import type { MarketingEntry } from "./marketing-entry";
 import type { MarketingArtifactId } from "./marketing-org";
 import {
+  MARKETING_RESEARCH_DOSSIER_HEADER,
+  MARKETING_RESEARCH_DOSSIER_SECTIONS,
+  MarketingResearchDossier,
+} from "./marketing-art-research-dossier";
+import {
   MARKETING_STRATEGY_SECTIONS,
   MarketingStrategy,
 } from "./marketing-art-marketing-strategy";
@@ -10,6 +15,11 @@ import {
 // measurement-plan, budget-allocation.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_STRATEGY = {
+  "research-dossier": {
+    schema: MarketingResearchDossier,
+    sections: MARKETING_RESEARCH_DOSSIER_SECTIONS,
+    header: MARKETING_RESEARCH_DOSSIER_HEADER,
+  },
   "marketing-strategy": {
     schema: MarketingStrategy,
     sections: MARKETING_STRATEGY_SECTIONS,
