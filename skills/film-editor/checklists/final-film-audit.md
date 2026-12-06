@@ -9,7 +9,8 @@ person, person to confirm, not applicable. A pass needs evidence.
 1. A1 Opening. The first two seconds read as a cover, muted and with
    sound. Evidence: three stills and the muted draft.
 2. A2 Faults. No fault of the catalogue shows at phone size or at speed in
-   any file. Evidence: stills of every join and the draft.
+   any file, and no second holds more than three flashes [S6]. Evidence:
+   stills of every join and the draft.
 3. A3 Hidden faults. Each fault noted in the `rough-cut` is unseen in the
    export. Evidence: the frames named in the notes.
 4. A4 Product. The product is shown as it is: shape, colour, label read

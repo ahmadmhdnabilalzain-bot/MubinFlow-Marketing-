@@ -72,3 +72,12 @@ earned. A film is as long as its idea.
 - Pace set by the music alone: speech and picture decide, music nudges.
 - A 22-second film with 4 seconds of static text over a loop: change
   something every 2 to 3 seconds, or shorten.
+
+## What to check first when a film is skipped
+
+1. Read where viewers leave: before frame 48 is the opening, not the pace.
+2. Between frame 48 and the turn: count changes per 10 seconds; under 4 is
+   too still, over 9 is noise. [judgment]
+3. After the turn: the end is late. Cut the end to 36 frames of hold.
+4. Compare with the five leaders' ASL before changing anything: do not
+   speed a film whose leaders are slower.

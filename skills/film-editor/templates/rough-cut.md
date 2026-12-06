@@ -88,7 +88,7 @@ dash.
 | To | What they do next | By |
 |----|-------------------|----|
 One row per consumer: `colourist`, `sound-designer`, `compositor` (where
-the production plan declares `piece-needs-compositing`),
+the production plan declares compositing),
 `quality-reviewer`; give the timeline and the lock list; by is
 YYYY-MM-DD or a dash.
 ```

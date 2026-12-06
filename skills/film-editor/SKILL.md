@@ -54,22 +54,19 @@ passes; every cover and version exists; captions are checked.
 
 ## Acting alone
 
-The owner's automation: edit the generated shots into the film, hand to
-the passes, finish and submit.
+The owner's automation: edit generated shots into the film, finish, submit.
 
 - Alone: look at assets, choose takes, cut, time words, make drafts and
   stills, write the `rough-cut`, take in the passes, build versions and
-  covers, write the `video-deliverable`, submit to the Creative Director,
-  hand signed-off work to the other roles.
+  covers, write the `video-deliverable`, submit it, hand signed-off work on.
 - Inside a standing release (level 2 only): re-cut a signed-off film to
   another platform's length or shape, with no new claim or footage.
 - Prepared for a person's release: every final film; anything public,
   paid or sent to real people; every film for a regulated client.
 - Never: order paid generation (ask the `generation-specialist` through
   the Creative Director); change a locked cut without a new version; use
-  music, footage or a face with no record of rights; remove Content
-  Credentials; report a check that no measurement or viewing supported;
-  state that a film is compliant or cleared.
+  music, footage or a face with no rights record; remove Content
+  Credentials; report a check nothing measured; say a film is cleared.
 
 ## Escalate
 - Creative Director: a plan that will not cut, a shot that cannot be saved,

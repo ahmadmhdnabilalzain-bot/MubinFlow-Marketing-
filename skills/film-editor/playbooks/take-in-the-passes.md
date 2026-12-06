@@ -5,7 +5,7 @@ Verified: 2026-12-06
 ## Trigger
 
 The `rough-cut` is signed. The `colourist`, the `sound-designer` and,
-where the production plan declares `piece-needs-compositing`, the
+where the production plan declares compositing, the
 `compositor` each return a pass. They work side by side and none has a
 signer; you are the one who puts them together and sees that each kept the
 picture.

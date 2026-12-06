@@ -53,3 +53,10 @@ film is, who it is for and why to press, at about 120 pixels wide.
 - Words cut off by the grid's crop.
 - A cover that promises something the film does not show.
 - A cover that is a screenshot with the interface visible.
+
+## What to check first when a cover is not pressed
+
+1. Does it read at 120 pixels wide? If not, the subject is too small.
+2. Is it the film's best frame or its first? Try the turn's frame.
+3. Does it differ from the client's other covers in colour and subject?
+4. Is the promise on it the film's promise? Change the four words last.

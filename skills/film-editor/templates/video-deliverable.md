@@ -19,7 +19,7 @@ this block heading for heading.
   released | superseded
 - Built from: `rough-cut` v<n> (required, signed off); `grade-pass`
   v<n>; `sound-pass` v<n>; `composite-pass` v<n> (where the production
-  plan declares `piece-needs-compositing`); `production-plan` v<n>;
+  plan declares compositing); `production-plan` v<n>;
   `copy-deliverable` v<n> (required when the piece carries copy);
   `arabic-brand-sheet` v<n> (required when the piece carries Arabic)
 - Reviews: `quality-reviewer`: agree | change | object, YYYY-MM-DD;
