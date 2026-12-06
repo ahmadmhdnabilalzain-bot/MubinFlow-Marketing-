@@ -30,8 +30,10 @@ largest client share %, first-time approval %.
 ## Money
 Revenue in AED: fees, project, pass-through, each shown apart.
 Delivery margin and net margin: month and year to date, in %.
+Reason for the margin change: one or two causes, with the account.
 Cash: invoiced, collected, overdue over 30 and 60 days in AED, days
 sales outstanding, cash in months of fixed cost.
+Largest overdue invoice: client, AED, days overdue.
 Forecast: for each of the next three months, AED committed, likely,
 possible.
 
@@ -43,7 +45,8 @@ Renewals due in 90 days; notices received.
 
 ## Delivery
 On-time delivery %; first-time approval %; client-reported errors;
-escalations opened and closed.
+escalations opened and closed (counts).
+Cause of approval misses: the main cause, in one line.
 Result against target per account: client | measure | result | target.
 
 ## People and capacity
@@ -53,12 +56,14 @@ key-person dependencies.
 
 ## Pipeline
 By stage: stage | count | value in AED a month | probability %.
-Coverage % of next quarter's target; wins and losses with reasons;
-pitch hours.
+Coverage: a ratio of pipeline to next quarter's target (1.00 means
+equal; it can exceed 1); wins and losses with reasons.
+Pitch hours: hours, and as % of delivery hours.
 
 ## Incidents
 Platform bans, data incidents, complaints, policy rejections, legal
-notices: date, account, effect, owner. "None" if none.
+notices, as a table: date | account | effect | owner, one row each. If
+there are none, one line: "None in the month."
 
 ## Open items
 | Item | Owner | Due |

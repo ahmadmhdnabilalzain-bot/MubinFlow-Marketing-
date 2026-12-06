@@ -4,13 +4,12 @@ import {
   MarketingCount,
   MarketingMeasure,
   MarketingPeriod,
-  marketingKnown,
   marketingOptionalSection,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import { marketingOrNotApplicableB7a } from "./marketing-fields-b7a";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Source = z.strictObject({ source: text(1, 80), added: MarketingCount });
@@ -36,23 +35,34 @@ const BestWorst = z.strictObject({
   reason: marketingProse(400),
 });
 
+const Messaging = z.strictObject({
+  delivered: MarketingCount,
+  replies: MarketingCount,
+  ordersOrBookings: MarketingCount,
+  optOuts: MarketingCount,
+  qualityRating: text(1, 40),
+  messagingTier: MarketingCount,
+  spend: Money,
+  rateCardDate: IsoDate,
+});
+
 const Win = z.strictObject({
   source: text(1, 80),
   leads: MarketingCount,
-  winRate: marketingKnown(MarketingMeasure),
+  winRate: MarketingMeasure,
 });
 
 const Gap = z.strictObject({
   source: text(1, 120),
-  attributed: Money,
-  recorded: Money,
+  platform: Money,
+  storeOrCrm: Money,
   gap: MarketingMeasure,
   usualGap: MarketingMeasure,
 });
 
 const Test = z.strictObject({
   hypothesis: marketingProse(300),
-  sample: marketingKnown(text(1, 200)),
+  sample: text(1, 200),
   result: marketingProse(500),
   decision: marketingProse(300),
 });
@@ -62,18 +72,28 @@ export const MarketingLifecycleReportBody = z.strictObject({
   period: marketingSection({ month: MarketingPeriod, dataCutOff: IsoDate }),
   headline: marketingTable(marketingProse(500), { min: 3, max: 3 }),
   listHealth: marketingSection({
-    sendableList: MarketingCount,
-    listChange: MarketingMeasure,
-    growthBySource: marketingTable(Source),
-    unsubscribeRate: MarketingMeasure,
-    complaintRate: MarketingMeasure,
-    bounceRate: MarketingMeasure,
-    spamRate: MarketingMeasure,
-    reputation: text(1, 80),
+    sendableList: marketingSection({
+      size: MarketingCount,
+      change: MarketingMeasure,
+    }),
+    growth: marketingTable(Source, { min: 1 }),
+    heldOut: marketingSection({
+      contacts: MarketingCount,
+      why: text(1, 200),
+    }),
+    rates: marketingSection({
+      unsubscribe: MarketingMeasure,
+      complaint: MarketingMeasure,
+      bounce: MarketingMeasure,
+    }),
+    spamRate: marketingSection({
+      highestDaily: MarketingMeasure,
+      reputation: text(1, 80),
+    }),
   }),
   flows: marketingSection({
     rows: marketingTable(Flow, { min: 1 }),
-    holdout: marketingOrNotApplicableB7a(marketingProse(500)),
+    holdout: marketingOrNotApplicable(marketingProse(500)),
   }),
   campaigns: marketingSection({
     rows: marketingTable(Send, { min: 1 }),
@@ -81,19 +101,12 @@ export const MarketingLifecycleReportBody = z.strictObject({
     worst: BestWorst,
   }),
   whatsappAndSms: marketingSection({
-    delivered: MarketingCount,
-    replies: MarketingCount,
-    ordersOrBookings: marketingProse(300),
-    optOuts: MarketingCount,
-    qualityRating: text(1, 40),
-    messagingTier: MarketingCount,
-    spend: Money,
-    rateCardRead: IsoDate,
-    sms: marketingOrNotApplicableB7a(marketingProse(300)),
+    whatsapp: Messaging,
+    sms: marketingOrNotApplicable(Messaging),
   }),
   crmAndPipeline: marketingSection({
     leadStage: marketingOptionalSection({
-      leadsBySource: marketingTable(Win),
+      leadsBySource: marketingTable(Win, { min: 1 }),
       firstTouch: text(1, 200),
       qualifiedRate: MarketingMeasure,
       staleDeals: MarketingCount,
@@ -101,6 +114,7 @@ export const MarketingLifecycleReportBody = z.strictObject({
     duplicateRate: MarketingMeasure,
     unknownSourceShare: MarketingMeasure,
     reconciliation: marketingTable(Gap, { min: 1 }),
+    flags: marketingProse(500),
   }),
   testsAndLearnings: marketingTable(Test, { min: 1 }),
 });

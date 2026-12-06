@@ -25,7 +25,11 @@
         "due": "2027-04-16"
       },
       {
-        "item": "Confirm the offer with Khalid",
+        "item": {
+          "$lines": [
+            "Confirm the \"50% off\" offer (Khalid)"
+          ]
+        },
         "owner": "account-manager",
         "due": "2027-04-15"
       }
@@ -76,6 +80,15 @@
       {
         "rank": 1,
         "criterion": "brief-fit",
+        "reason": {
+          "$lines": [
+            "the closing line is a category claim any competitor",
+            "can make: \"أفضل خدمة تكييف في أبوظبي\" (The best",
+            "air-conditioning service in Abu Dhabi), and the",
+            "proposition is \"you know who is coming, when, and",
+            "what it costs\"."
+          ]
+        },
         "evidence": {
           "$lines": [
             "no arrival window or price on screen in 14 seconds."
@@ -91,24 +104,30 @@
         },
         "check": {
           "$lines": [
-            "I will restate the ad's one message from the final",
-            "frame."
+            "restate the ad's one message from the final frame."
           ]
         }
       },
       {
         "rank": 2,
         "criterion": "hierarchy",
+        "reason": {
+          "$lines": [
+            "at thumbnail size the eye lands on the orange \"50%",
+            "off\" starburst, not the technician or the promise."
+          ]
+        },
         "evidence": {
           "$lines": [
-            "starburst is 38 per cent of the frame height and",
-            "brightest element; the name is 24 px."
+            "the starburst is 38 per cent of the frame height and",
+            "the brightest element; the name is 24 px."
           ]
         },
         "changeWanted": {
           "$lines": [
             "remove the starburst or reduce it below the name",
-            "size; name at 64 px or larger in the top third."
+            "size; set the name at 64 px or larger in the top",
+            "third."
           ]
         },
         "check": "view at 200 px wide."
@@ -116,6 +135,12 @@
       {
         "rank": 3,
         "criterion": "legibility",
+        "reason": {
+          "$lines": [
+            "white Arabic subtitles over the pale wall fail the",
+            "guideline ratio."
+          ]
+        },
         "evidence": {
           "$lines": [
             "measured contrast against the wall behind the words",
@@ -137,6 +162,12 @@
       {
         "rank": 4,
         "criterion": "craft",
+        "reason": {
+          "$lines": [
+            "letter-spacing on the Arabic subtitle breaks the",
+            "joins in the word \"التكييف\" (air conditioning) [S3]."
+          ]
+        },
         "evidence": {
           "$lines": [
             "gaps between connected letters at 00:06."
@@ -144,7 +175,7 @@
         },
         "changeWanted": {
           "$lines": [
-            "remove tracking from the Arabic layer [S3]."
+            "remove tracking from the Arabic layer."
           ]
         },
         "check": "zoom to 200 per cent on the frame."
@@ -152,6 +183,12 @@
       {
         "rank": 5,
         "criterion": "risk",
+        "reason": {
+          "$lines": [
+            "the music track is a trending sound with no licence",
+            "for paid use."
+          ]
+        },
         "evidence": {
           "$lines": [
             "the source log has no licence line for it."

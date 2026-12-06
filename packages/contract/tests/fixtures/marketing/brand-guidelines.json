@@ -127,18 +127,40 @@
         },
         "wordmark only"
       ],
+      "scripts": {
+        "$lines": [
+          "Latin wordmark in a geometric sans; Arabic logotype",
+          "رمال (Rimal, \"sands\") drawn on a Kufic-based",
+          "skeleton with the same stroke weight; the bilingual",
+          "lockup stacks Arabic above Latin, aligned on the",
+          "centre line."
+        ]
+      },
       "clearSpace": {
         "$lines": [
           "the height of the stamp ring on all sides."
         ]
       },
       "minimumSizes": [
-        "compact mark 24 px high",
         {
-          "$lines": [
-            "full logo 120 px wide digital, 25 mm wide print",
-            "[judgment]"
-          ]
+          "version": "Horizontal wordmark",
+          "digital": "120 px wide",
+          "print": "25 mm wide"
+        },
+        {
+          "version": "Stacked",
+          "digital": "80 px wide",
+          "print": "18 mm wide"
+        },
+        {
+          "version": "Compact mark",
+          "digital": "24 px high",
+          "print": "6 mm high"
+        },
+        {
+          "version": "Wordmark only",
+          "digital": "100 px wide",
+          "print": "20 mm wide"
         }
       ],
       "colourVersions": [
@@ -146,7 +168,12 @@
         "reversed",
         "one-colour"
       ],
-      "misuse": [
+      "fileList": [
+        "SVG",
+        "PDF",
+        "PNG"
+      ],
+      "misuseExamples": [
         "no stretch",
         "no shadow",
         "no recolour outside the palette",
@@ -156,29 +183,24 @@
             "no placement on busy photography without a scrim"
           ]
         }
-      ],
-      "files": [
-        "SVG",
-        "PDF",
-        "PNG"
       ]
     },
     "distinctiveAssets": {
       "assets": [
         {
-          "asset": {
-            "$lines": [
-              "The roast-date stamp (lead asset): appears on every",
-              "bag, ad and post."
-            ]
-          },
-          "rule": "always shows the real roast date."
-        },
-        {
-          "asset": "Burnt-orange C8682F bag colour.",
+          "asset": "The roast-date stamp (lead asset).",
           "rule": {
             "$lines": [
-              "C8682F is the largest colour area on every bag."
+              "it appears on every bag, ad and post and always",
+              "shows the real roast date."
+            ]
+          }
+        },
+        {
+          "asset": "Burnt orange C8682F.",
+          "rule": {
+            "$lines": [
+              "it is the largest colour area on every bag."
             ]
           }
         },
@@ -186,76 +208,72 @@
           "asset": "The five-day promise line.",
           "rule": {
             "$lines": [
-              "appears on every ad and the bag label, in the brand",
-              "voice, unchanged."
+              "it appears on every ad and the bag label, in the",
+              "brand voice, unchanged."
             ]
           }
         }
       ],
       "testResult": {
         "$lines": [
-          "Proxy test on five recent assets: stamp recognised 4",
-          "of 5, colour 3 of 5, wordmark 1 of 5"
+          "on five recent assets, the stamp was recognised 4 of",
+          "5 times, the colour 3 of 5 and the wordmark 1 of 5"
         ]
       }
     },
     "colour": {
       "colours": [
         {
+          "name": "Burnt orange",
           "role": "core",
-          "name": "burnt orange",
           "hex": "C8682F",
           "rgb": "200/104/47",
           "cmyk": "0/48/76/22",
           "pantone": {
             "notKnown": {
               "$lines": [
-                "matched on the printer's proof, due 2026-12-30."
+                "matched on the printer's proof by 2026-12-30."
               ]
             }
+          },
+          "use": {
+            "$lines": [
+              "bag colour, large headlines, graphics."
+            ]
           }
         },
         {
+          "name": "Roast black",
           "role": "neutral",
-          "name": "roast black",
           "hex": "1B1613",
           "rgb": "27/22/19",
           "cmyk": "0/19/30/89",
           "pantone": {
-            "notKnown": {
-              "$lines": [
-                "matched on the printer's proof, due 2026-12-30."
-              ]
-            }
-          }
+            "notKnown": "as above."
+          },
+          "use": "text and dark grounds."
         },
         {
+          "name": "Cream",
           "role": "neutral",
-          "name": "cream",
           "hex": "F5EEE3",
           "rgb": "245/238/227",
           "cmyk": "0/3/7/4",
           "pantone": {
-            "notKnown": {
-              "$lines": [
-                "matched on the printer's proof, due 2026-12-30."
-              ]
-            }
-          }
+            "notKnown": "as above."
+          },
+          "use": "grounds and light text."
         },
         {
+          "name": "Leaf green",
           "role": "accent",
-          "name": "leaf green",
           "hex": "3C6E47",
           "rgb": "60/110/71",
           "cmyk": "45/0/35/57",
           "pantone": {
-            "notKnown": {
-              "$lines": [
-                "matched on the printer's proof, due 2026-12-30."
-              ]
-            }
-          }
+            "notKnown": "as above."
+          },
+          "use": "subscription items only."
         }
       ],
       "proportion": {
@@ -265,29 +283,50 @@
       },
       "contrast": [
         {
-          "pair": "black on cream",
-          "ratio": 15.6
+          "pair": "Black on cream",
+          "ratio": 15.6,
+          "rule": "any size."
         },
         {
-          "pair": "orange on cream",
-          "ratio": 3.3
+          "pair": "White on black",
+          "ratio": 17.9,
+          "rule": "any size."
         },
         {
-          "pair": "cream on orange",
-          "ratio": 3.3
+          "pair": "Orange on cream",
+          "ratio": 3.3,
+          "rule": {
+            "$lines": [
+              "large text 24 px or bigger, graphics."
+            ]
+          }
         },
         {
-          "pair": "white on black",
-          "ratio": 17.9
+          "pair": "Cream on orange",
+          "ratio": 3.3,
+          "rule": {
+            "$lines": [
+              "large text 24 px or bigger, graphics."
+            ]
+          }
         }
       ],
       "bannedPairs": [
-        "orange text under 24 px",
         {
-          "$lines": [
-            "green and orange adjacent without a neutral between",
-            "them (colour-blind merge) [S9]"
-          ]
+          "pair": "orange text under 24 px",
+          "reason": "it fails 4.5:1"
+        },
+        {
+          "pair": {
+            "$lines": [
+              "green beside orange without a neutral between"
+            ]
+          },
+          "reason": {
+            "$lines": [
+              "they merge for colour-blind viewers [S9]."
+            ]
+          }
         }
       ]
     },
@@ -312,27 +351,27 @@
           }
         }
       ],
-      "sizesAndLineHeights": {
-        "$lines": [
-          "Sizes on a 1080 px canvas: headline 72 px, body 32",
-          "px; Arabic is set about 6 per cent larger (17 px on",
-          "16 px) after overlaying x-heights [S4]; re-measure",
-          "if the font changes. Line height: Latin 1.4, Arabic",
-          "1.7."
-        ]
-      },
       "weightPairs": {
         "$lines": [
-          "headings 700, body 400, with matching weights in",
-          "Arabic"
+          "headings 700 and body 400 in Latin; the matching",
+          "weights in Arabic."
         ]
       },
+      "sizes": {
+        "$lines": [
+          "on a 1080 px canvas, headline 72 px, body 32 px;",
+          "Arabic is set about 6 per cent larger (17 px on 16",
+          "px) after overlaying x-heights [S4]; re-measure if",
+          "the font changes."
+        ]
+      },
+      "lineHeights": "Latin 1.4, Arabic 1.7.",
       "digitsRule": {
         "$lines": [
           "Western numerals in prices and phone numbers."
         ]
       },
-      "arabicTracking": "No letter-spacing on Arabic [S3]."
+      "tracking": "none on Arabic [S3]."
     },
     "layout": {
       "grid": "Eight-column grid",
@@ -365,19 +404,7 @@
       "subjects": {
         "$lines": [
           "hands, beans, steam, real customers at home, real",
-          "roasters at work; never staged \"coffee lifestyle\"",
-          "with models."
-        ]
-      },
-      "light": {
-        "$lines": [
-          "window or warm tungsten, soft shadows."
-        ]
-      },
-      "framing": {
-        "$lines": [
-          "close and low, off-centre, product in the centre",
-          "third so 1x1, 4x5 and 9x16 crops all work."
+          "roasters at work."
         ]
       },
       "authenticity": {
@@ -385,50 +412,99 @@
           "never staged \"coffee lifestyle\" with models."
         ]
       },
+      "light": {
+        "$lines": [
+          "window or warm tungsten, soft shadows."
+        ]
+      },
+      "colourGrade": "warm, lifted blacks.",
+      "framing": {
+        "$lines": [
+          "close and low, off-centre, product in the centre",
+          "third so 1x1, 4x5 and 9x16 crops all work."
+        ]
+      },
+      "imageryRule": {
+        "$lines": [
+          "every product image shows the roast date stamp."
+        ]
+      },
       "references": [
         {
-          "$lines": [
-            "the roast pouring from the cooling tray"
-          ]
+          "reference": {
+            "$lines": [
+              "The roast pouring from the cooling tray"
+            ]
+          },
+          "reason": "it shows freshness."
         },
-        "hands on a grinder",
-        "steam over a pour-over",
         {
-          "$lines": [
-            "a bag on a doorstep at morning light"
-          ]
+          "reference": "Hands on a grinder",
+          "reason": "it shows craft without a face."
         },
-        "a roaster reading a sample tray"
+        {
+          "reference": "Steam over a pour-over",
+          "reason": "it shows the cup, not a pose."
+        },
+        {
+          "reference": {
+            "$lines": [
+              "A bag on a doorstep in morning light"
+            ]
+          },
+          "reason": "it shows delivery."
+        },
+        {
+          "reference": "A roaster reading a sample tray",
+          "reason": "it shows expertise."
+        }
       ],
       "antiReferences": [
         {
-          "$lines": [
-            "stock flat-lay with laptop and croissant"
-          ]
+          "reference": {
+            "$lines": [
+              "Stock flat-lay with laptop and croissant"
+            ]
+          },
+          "reason": "it is generic."
         },
-        "neon latte art",
-        "models drinking in white studios",
-        "beans on a map cliché",
-        "heavy vignettes and filters"
+        {
+          "reference": "Neon latte art",
+          "reason": "it is off the palette."
+        },
+        {
+          "reference": "Models drinking in white studios",
+          "reason": "it is not Rimal's customer."
+        },
+        {
+          "reference": "Beans on a map",
+          "reason": "it is a category cliché."
+        },
+        {
+          "reference": "Heavy vignettes and filters",
+          "reason": "they hide the product."
+        }
       ],
-      "consentRules": {
+      "consentForms": {
         "$lines": [
-          "every identifiable person signs one stating purpose,",
-          "media, duration, region and the way to withdraw;",
-          "staff included."
+          "every identifiable person, staff included, signs one",
+          "stating purpose, media, duration, region and the way",
+          "to withdraw."
         ]
       }
     },
     "motionAndSound": {
-      "principle": "\"quick, confident, no bounce\"",
+      "principle": "\"quick, confident, no bounce\".",
       "timings": {
         "$lines": [
-          "1.2 seconds reveal, then a static frame for a second"
+          "text in 300 ms; transitions 200 ms; hold a caption 2",
+          "seconds plus 0.3 seconds per extra word [judgment]."
         ]
       },
       "logoAnimation": {
         "$lines": [
-          "Logo reveal ending on a static frame"
+          "a 1.2-second reveal, then a static frame for one",
+          "second."
         ]
       },
       "sonicAsset": {
@@ -438,7 +514,7 @@
       },
       "subtitleRules": {
         "$lines": [
-          "Subtitles on every video in Arabic and English."
+          "on every video, in Arabic and English."
         ]
       }
     },
@@ -464,12 +540,20 @@
           "brisk."
         ]
       },
-      "messageHierarchy": {
-        "$lines": [
-          "freshness (roast date, five-day delivery), craft",
-          "(origin and roasting notes), ease (subscription)"
-        ]
-      },
+      "messagePillars": [
+        {
+          "pillar": "freshness",
+          "benefit": "roast date, five-day delivery"
+        },
+        {
+          "pillar": "craft",
+          "benefit": "origin and roasting notes"
+        },
+        {
+          "pillar": "ease",
+          "benefit": "subscription"
+        }
+      ],
       "proofBank": [
         "roast date on every bag",
         "five-day roast-to-door promise",
@@ -479,6 +563,19 @@
           ]
         }
       ],
+      "englishSample": "\"Roasted Tuesday. Brewed Friday.\"",
+      "arabicSample": {
+        "arabic": {
+          "$lines": [
+            "محمّصة يوم الثلاثاء، في فنجانك يوم الجمعة"
+          ]
+        },
+        "gloss": {
+          "$lines": [
+            "Roasted on Tuesday, in your cup on Friday"
+          ]
+        }
+      },
       "wordsToUse": [
         "roasted",
         "fresh",
@@ -489,20 +586,6 @@
         "artisan",
         "best",
         "world-class"
-      ],
-      "arabicSamples": [
-        {
-          "arabic": {
-            "$lines": [
-              "محمّصة يوم الثلاثاء، في فنجانك يوم الجمعة"
-            ]
-          },
-          "gloss": {
-            "$lines": [
-              "Roasted on Tuesday, in your cup on Friday"
-            ]
-          }
-        }
       ]
     },
     "templatesAndApplications": {
@@ -543,22 +626,18 @@
       }
     },
     "governance": {
-      "signOffs": {
+      "signOff": {
         "$lines": [
           "the creative director signs off every new asset;",
           "locked templates may be used without review inside",
-          "their rules. Layla, founder, gives client approval",
-          "to new campaign directions."
+          "their rules."
         ]
       },
       "turnaroundDays": 1,
-      "versionRules": "whole numbers, v1, v2",
-      "contact": "`creative-director`",
-      "changeLog": {
-        "$lines": [
-          "the change log is kept with the file."
-        ]
-      }
+      "versionRules": "whole numbers, v1, v2.",
+      "contact": "`creative-director`.",
+      "changeLog": "kept with the file.",
+      "spotCheck": "ten assets a month."
     }
   }
 }

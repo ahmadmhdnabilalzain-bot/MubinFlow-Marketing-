@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { IsoDate, Lang, Money, text } from "./primitives";
 import {
+  MarketingMeasure,
   marketingKnown,
   marketingProse,
   marketingSection,
@@ -42,6 +43,11 @@ const Summary = marketingSection({
   territory: text(1, 200),
   idea: marketingProse(800),
   audienceAction: text(1, 300),
+  goal: z.strictObject({
+    number: MarketingMeasure,
+    period: text(1, 200),
+    ceilingCost: Money,
+  }),
 });
 
 const Problem = marketingSection({
@@ -55,7 +61,7 @@ const Idea = marketingSection({
   headline: text(1, 200),
   repeatingDevice: marketingProse(800),
   swapTest: marketingProse(600),
-  fixed: marketingProse(600),
+  fixedElements: text(1, 200),
 });
 
 const Languages = marketingSection({
@@ -65,11 +71,19 @@ const Languages = marketingSection({
 });
 
 const LookAndSound = marketingSection({
-  imagery: marketingProse(1200),
-  colour: text(1, 300),
+  imagery: marketingProse(600),
+  imageryRules: marketingTable(z.strictObject({
+    rule: marketingProse(600),
+    reason: marketingProse(800),
+  }), { min: 1 }),
+  colourUse: marketingTable(z.strictObject({
+    name: text(1, 60),
+    hex: z.string().regex(/^[0-9A-F]{6}$/),
+    use: text(1, 100),
+  }), { min: 1 }),
   typography: text(1, 300),
   motion: text(1, 300),
-  sound: text(1, 300),
+  musicOrSonicDevice: text(1, 300),
 });
 
 const FixedAndFlexible = marketingSection({
@@ -82,10 +96,16 @@ const Rights = marketingSection({
     assetType: text(1, 120),
     licenceStatus: marketingProse(500),
   }), { min: 1 }),
+  expertReview: z.strictObject({
+    reviewer: text(1, 200),
+    approvalRoute: marketingProse(600),
+    authority: text(1, 300),
+  }),
   culturalChecks: marketingTable(z.strictObject({
     check: text(1, 300),
     reviewer: text(1, 160),
     date: IsoDate,
+    outcome: marketingProse(500),
   }), { min: 1 }),
 });
 
@@ -103,6 +123,7 @@ const Testing = marketingSection({
   hypothesis: marketingProse(500),
   variable: text(1, 300),
   primaryMetric: text(1, 300),
+  guardrail: text(1, 300),
   stopDate: marketingKnown(IsoDate),
 });
 

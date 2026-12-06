@@ -15,24 +15,26 @@ is in [Brief standard](../checklists/brief-standard.md). Process:
 - Built from: `client-brief` v<n>, `proposal` v<n>, `roadmap-90d` v<n>
 
 ## Request
-The client's words, verbatim, with sender, date (YYYY-MM-DD) and channel.
-Voice notes as a transcript; never edited.
+Sender (name and role); date (YYYY-MM-DD); channel; then the client's words,
+verbatim, nothing else. Voice notes as a transcript; never edited.
 
 ## Purpose
-"The client wants X so that Y", Y a business outcome; goal metric, target and
-baseline; who judges success (name and role).
+Wants: what the client asks for. So that: the business outcome. Goal metric;
+target; baseline; judged by (name and role).
 
 ## Ask
-Per deliverable: format, size, language, quantity. Then: audience; the one
-message and call to action; mandatories (what must appear); exclusions.
+Per deliverable: name, format, size, language, quantity. Then: audience; the
+one message; call to action; mandatories (what must appear); exclusions.
 
 ## Scope check
-One value: in scope | in scope over volume | out of scope; the scope line
-quoted; the `change-order` id, or "none" when the value is in scope.
+Result: in scope | in scope over volume | out of scope. Scope line: quoted.
+Source: document and section. Use by this request: the quantity it takes.
+Change order: the `change-order` id, or "none" when the result is in scope.
 
 ## Constraints
-Delivery date, review date and live date (YYYY-MM-DD); hours; media budget
-(AED); assets supplied and assets missing with who brings them; client
+Delivery date, review date, live date (YYYY-MM-DD); hours; media budget (AED
+a month); assets supplied; assets missing, each as asset, who brings it (agent
+id or named person with role) and the date it arrives (YYYY-MM-DD); client
 approver and delegate (name and role); regulated reviews with lead times in
 working days, or "Not applicable:" and why.
 

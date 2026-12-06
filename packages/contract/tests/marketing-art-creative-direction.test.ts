@@ -15,6 +15,8 @@ describe("creative-direction", () => {
   });
   it.each([
     ["a missing insight", "body.theProblem.insight", undefined],
+    ["a goal ceiling that is text", "body.summary.goal.ceilingCost", "260"],
+    ["a missing guardrail", "body.testingPlan.guardrail", undefined],
     ["a score of 4", "body.territoriesExplored.0.scores.fit", 4],
     ["a ratio that is not listed", "body.executionsByChannel.0.ratio",
       "2x3"],

@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
-  MarketingMeasure,
   marketingOrNotApplicable,
   marketingProse,
   marketingSection,
@@ -34,17 +33,18 @@ const Deliverable = z.strictObject({
 
 const Ref = marketingSection({
   name: text(1, 200),
+  assets: text(1, 300),
   makers: z.array(MarketingAgentId).min(1),
-  rounds: marketingTable(z.strictObject({
+  roundDates: marketingTable(z.strictObject({
     round: z.number().int().min(1),
     due: IsoDate,
   }), { min: 1 }),
 });
 
 const Objective = marketingSection({
-  objective: marketingProse(800),
   metric: text(1, 200),
-  target: MarketingMeasure,
+  target: text(1, 300),
+  briefGoal: marketingProse(600),
 });
 
 const Audience = marketingSection({
@@ -67,7 +67,11 @@ const Proposition = marketingSection({
 const Tone = marketingSection({
   traits: z.array(text(1, 60)).length(3),
   sampleLine: text(1, 300),
-  languageMix: z.enum(["arabic", "english", "both"]),
+  language: z.enum(["arabic", "english", "both"]),
+  languageMix: marketingProse(600).optional(),
+}).refine((t) => (t.language === "both") === (t.languageMix !== undefined), {
+  message: "the language mix is given when the language is both, only then",
+  path: ["languageMix"],
 });
 
 const Calendar = marketingSection({
@@ -83,8 +87,8 @@ const References = marketingSection({
 });
 
 const Success = marketingSection({
-  primaryMetric: text(1, 200),
-  target: text(1, 300),
+  primaryMetric: text(1, 300),
+  guardrail: text(1, 300),
   reviewCriteria: z.array(MarketingCriterion).min(1),
 });
 

@@ -8,7 +8,6 @@ import {
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import { MarketingScore } from "./marketing-fields-b6b";
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
 
@@ -20,6 +19,7 @@ const Scope = marketingSection({
     outcome: text(1, 300),
     valueAed: Money,
   }),
+  targetCostPerMacroConversion: Money,
   dataWindow: z.strictObject({ from: IsoDate, to: IsoDate }),
   inputsUsed: marketingProse(800),
 });
@@ -53,7 +53,8 @@ const Funnel = marketingSection({
     step: text(1, 120),
     visitors: z.number().int().min(0),
     stepRate: MarketingMeasure,
-    device: text(1, 120),
+    mobileRate: marketingKnown(MarketingMeasure),
+    desktopRate: marketingKnown(MarketingMeasure),
     source: text(1, 120),
   }), { min: 1 }),
   biggestDrop: z.strictObject({
@@ -63,6 +64,11 @@ const Funnel = marketingSection({
   reliability: marketingProse(800),
 });
 
+const Scored = z.strictObject({
+  score: z.number().int().min(1).max(5),
+  reason: text(1, 300),
+});
+
 const Finding = z.strictObject({
   id: text(1, 20),
   problem: text(1, 300),
@@ -70,11 +76,11 @@ const Finding = z.strictObject({
     grade: z.enum(["A", "B", "C"]),
     detail: marketingProse(600),
   }), { min: 1 }),
+  effect: text(1, 300),
   recommendation: marketingProse(800),
-  impact: MarketingScore,
-  confidence: MarketingScore,
-  cost: MarketingScore,
-  scoreReason: marketingProse(600),
+  impact: Scored,
+  confidence: Scored,
+  cost: Scored,
   owners: z.array(MarketingAgentId).min(1),
   handedOver: MarketingArtifactId,
 });
@@ -90,11 +96,14 @@ const Plan = marketingSection({
     list: marketingProse(600),
     whySafe: marketingProse(600),
   }),
-  tests: z.array(text(1, 20)),
+  tests: z.union([
+    z.array(text(1, 20)).min(1),
+    z.strictObject({ none: marketingProse(500) }),
+  ]),
   researchStillNeeded: marketingTable(z.strictObject({
     method: text(1, 200),
     sample: text(1, 120),
-    effortDays: marketingKnown(z.number().min(0)),
+    effortDays: z.number().min(0),
   })),
   next30Days: marketingTable(z.strictObject({
     fromWeek: z.number().int().min(1).max(5),
@@ -105,6 +114,7 @@ const Plan = marketingSection({
     metrics: text(1, 300),
     window: text(1, 300),
     control: text(1, 300),
+    guardMetric: text(1, 300),
     stopCondition: marketingProse(600),
   }),
 });
@@ -127,6 +137,16 @@ export const MarketingCroAuditBody = z.strictObject({
   }), { min: 1 }),
   plan: Plan,
 }).superRefine((b, ctx) => {
+  const rows = b.uaeAndBilingualChecks.map((r) => r.check);
+  for (const c of Check.options) {
+    if (rows.filter((x) => x === c).length !== 1) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["uaeAndBilingualChecks"],
+        message: `one row for ${c}`,
+      });
+    }
+  }
   const w = b.scope.dataWindow;
   if (w.to < w.from) {
     ctx.addIssue({

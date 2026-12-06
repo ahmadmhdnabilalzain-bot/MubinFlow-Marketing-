@@ -22,6 +22,9 @@ describe("review-decision", () => {
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
   });
+  it("rejects a missing reason, at the issues", () => {
+    expect(path("body.issues.0.reason", undefined)).toBe("body.issues");
+  });
   it("rejects a criterion not listed, at the issues", () => {
     expect(path("body.issues.0.criterion", "taste")).toBe("body.issues");
   });

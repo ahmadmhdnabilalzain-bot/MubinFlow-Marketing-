@@ -13,25 +13,29 @@ describe("lifecycle-report", () => {
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
   it("accepts a client with a lead stage", () => {
-    const stage = { leadsBySource: [], firstTouch: "under 5 minutes",
+    const stage = { leadsBySource: [{ source: "Web",
+      leads: { value: 5, unit: "count" },
+      winRate: { value: 20, unit: "percent" } }], firstTouch: "under 5 minutes",
       qualifiedRate: { value: 40, unit: "percent" },
       staleDeals: { value: 2, unit: "count" } };
     expect(path("body.crmAndPipeline.leadStage", stage)).toBe("");
   });
   it.each([
     ["two headline lines", "body.headline", ["a", "b"]],
+    ["a missing held-out reason", "body.listHealth.heldOut.why", undefined],
+    ["a missing flags line", "body.crmAndPipeline.flags", undefined],
     ["a missing cut-off date", "body.period.dataCutOff", undefined],
     ["a month in words", "body.period.month", "January 2027"],
     ["revenue that is a number", "body.flows.rows.0.revenue", 4002],
     ["entrants that are text", "body.flows.rows.0.entrants", "410"],
-    ["a rate above 100 per cent", "body.listHealth.bounceRate",
+    ["a rate above 100 per cent", "body.listHealth.rates.bounce",
       { value: 120, unit: "percent" }],
     ["a review by the author", "envelope.reviews",
       [{ by: "crm-email-specialist", verdict: "agree",
         date: "2027-02-04" }]],
   ])("rejects %s, at its path", (_n, p, value) => {
     const want = p === "envelope.reviews" ? "envelope.reviews.0.by"
-      : p === "body.listHealth.bounceRate" ? `${p}.value` : p;
+      : p === "body.listHealth.rates.bounce" ? `${p}.value` : p;
     expect(path(p, value)).toBe(want);
   });
 });
