@@ -91,6 +91,30 @@ the next step starts on the result.
 - Keep 0.2 s of room tone before the first word and 0.4 s after the
   last. [judgment]
 
+## Filler words, repeats and pauses without changing meaning
+ Name the fillers from the transcript (input 1 with word times): English "um",
+"uh", "er", "like", "you know", "I mean", a leading "so"; Arabic "يعني" (ya'ni,
+"meaning"), "طيب" (tayyib, "okay"), "هاه" (haa) when they carry no sense.
+Procedure; done when the transcript before and after differs only in the listed
+filler tokens.
+1. List each candidate with its time. Done when each has a word.
+2. Check it is a filler and not meaning. Keep a qualifier ("about",
+   "maybe", "I think", "some days"), a negation, a number, a name, and "so"
+   or "like" when they mean consequence or comparison. Never remove a hedge
+   that makes a claim true (storytelling.md).
+3. Keep hesitation that is the point: in a testimonial a pause before an
+   emotional line is content, not a filler (cutting-craft.md).
+4. Remove at word boundaries with a 2 to 6 ms crossfade and room tone under
+   the join; leave the breath and a pause of 0.1 to 0.2 s so the rhythm
+   survives. Remove a repeated word or restart ("the, the roast") and keep
+   the cleaner one.
+5. Do not remove them all: leave about one in four in conversational
+   speech so it still sounds like a person. [judgment]
+6. Compare the transcript before and after as strings; any difference other
+   than the listed fillers is a `fail`. Cover a visible jump with a
+   cutaway or a punch-in (cutting-craft.md). Whether it sounds natural is
+   `viewer-or-person`.
+
 ## When a line cannot be saved
 
 Classify before spending time:
