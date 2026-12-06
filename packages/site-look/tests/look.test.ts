@@ -126,3 +126,14 @@ d("what a look never does", () => {
     expect(r.code).toBe("failed");
   });
 });
+
+d("the functions run in the page", () => {
+  it("run when a transpiler names them (the helper is set)", async () => {
+    const { port } = mk();
+    const r: any = await ask(port, "/");
+    // `links` and `colours` hold named helpers inside; under `tsx`
+    // they fail without `__name`, which the live proof found.
+    expect(r.looked.facts.links.measured).toBe(true);
+    expect(r.looked.facts.colours.measured).toBe(true);
+  });
+});

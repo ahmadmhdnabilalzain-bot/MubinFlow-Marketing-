@@ -20,8 +20,10 @@ export type Net = {
 
 /** Nothing is sent from a form, by a person or by the page's own
  * script: a submit is stopped in the page, and a send is refused on
- * the wire as well. */
-const NO_SUBMIT = `document.addEventListener("submit", (e) =>
+ * the wire as well. `__name` is a helper some transpilers add to the
+ * functions that are run in the page; the page has none, so it is set. */
+const NO_SUBMIT = `window.__name = window.__name || ((f) => f);
+document.addEventListener("submit", (e) =>
   e.preventDefault(), true);
 HTMLFormElement.prototype.submit = () => undefined;
 HTMLFormElement.prototype.requestSubmit = () => undefined;`;
