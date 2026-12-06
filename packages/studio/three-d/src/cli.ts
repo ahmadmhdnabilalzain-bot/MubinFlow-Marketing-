@@ -1,5 +1,6 @@
 #!/usr/bin/env tsx
-// render-shot <shot.json|coffee|pack> --engine blender|three --out dir
+// render-shot <shot.json|coffee|pack|panel|depth|heap>
+//   --engine blender|three --out dir
 //   [--from n --to n --step n --samples n --width w --height h
 //    --seconds s --beans n --tracks file.json --textures dir
 //    --video out.mp4]
@@ -7,6 +8,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { blenderRenderer } from "./blender";
 import { encode } from "./encode";
 import { coffeeShot, packShot } from "./shots";
+import { heapShot, panelDepthShot, panelTurnShot } from "./shots2";
 import type { ShotInput } from "./schema";
 import { threeRenderer } from "./threejs";
 import { ShotRefused } from "./validate";
@@ -18,7 +20,7 @@ const num = (k: string) => opt(k) === undefined ? undefined : Number(opt(k));
 async function main() {
   const which = a[0];
   if (!which || which.startsWith("--")) {
-    console.error("usage: render-shot <shot.json|coffee|pack> "
+    console.error("usage: render-shot <shot.json|coffee|pack|panel|depth|heap> "
       + "--engine blender|three --out <dir>");
     process.exit(2);
   }
@@ -27,7 +29,10 @@ async function main() {
   const shot: ShotInput = which === "coffee"
     ? coffeeShot(size, num("--beans") ?? 150)
     : which === "pack" ? packShot(size)
-      : JSON.parse(readFileSync(which, "utf8"));
+      : which === "panel" ? panelTurnShot(size)
+        : which === "depth" ? panelDepthShot(size)
+          : which === "heap" ? heapShot(size, num("--beans") ?? 700)
+            : JSON.parse(readFileSync(which, "utf8"));
   const engine = opt("--engine") ?? "blender";
   const r = engine === "three" ? threeRenderer : blenderRenderer;
   const av = await r.available();
