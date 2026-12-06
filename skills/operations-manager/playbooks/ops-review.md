@@ -3,8 +3,9 @@
 **Trigger:** every four weeks; after any incident; before a client
 renewal; when the Managing Director asks.
 
-**Inputs:** workflow logs, run logs, time entries, tool inventory,
-change log, last `ops-review`, `project-plan` for each client.
+**Inputs:** `task-log` (one row per task state change), `status-report`,
+`project-plan` per client, run logs, time entries, tool inventory,
+change log, the last `ops-review`, `agency-scorecard` if issued.
 
 **Output:** `ops-review` ([template](../templates/ops-review.md)),
 signed off by the Managing Director.

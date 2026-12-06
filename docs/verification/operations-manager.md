@@ -5,7 +5,7 @@ Manager (pipeline: Operations Agent).
 
 ## What was built
 
-- `skills/operations-manager/`: SKILL.md router; 12 playbooks; 11
+- `skills/operations-manager/`: SKILL.md router; 13 playbooks; 11
   frameworks; 2 templates (`ops-review`, `sop`); 3 examples; 5
   checklists; `uae.md`, `tools.md`, `sources.md` (37 sources).
 - `evals/operations-manager/`: `scenarios.md` (10 scenarios) and
@@ -18,7 +18,9 @@ Manager (pipeline: Operations Agent).
   `automation-management`, `quality-system`, `vendors-freelancers`,
   `incident-response`, `cost-control`.
 - Added: `sign-off-gates` (project-plan, landing-page-build,
-  qa-report) and `hiring-onboarding`.
+  qa-report), `hiring-onboarding` and `confirm-resources` (new
+  client: capacity, seats, access, start date).
+- Acting alone: `SKILL.md` section and `frameworks/auto-adjust-ladder.md`.
 - Flow metrics: `frameworks/flow-metrics.md`.
 - Utilisation and queueing: `frameworks/utilisation-queues.md`.
 - Theory of constraints: `frameworks/theory-of-constraints.md`.

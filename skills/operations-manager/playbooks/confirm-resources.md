@@ -1,0 +1,65 @@
+# Confirm resources for a new client
+
+**Trigger:** the onboarding stage reaches "operations-manager confirms
+resources", or a client expands scope.
+
+**Inputs:** `proposal` (scope and price), `client-brief`,
+`onboarding-pack`, `project-plan` draft, capacity table, tool
+inventory, `access-checklist`.
+
+**Output:** a resource confirmation note (own format, below) to the
+project manager, account manager and Managing Director.
+
+## Steps
+
+1. Convert the scope into hours by role for months 1 to 3, with the
+   onboarding peak and the overrun ratio (see
+   [capacity planning](capacity-planning.md)). Done when each role has
+   hours per week.
+2. Load against availability. Done when no person, agent or approver
+   passes 80 per cent, or each exception names a fix (freelancer,
+   agent, later start) and an approver.
+3. Tool seats and licences: list tools the client needs (project,
+   reporting, creative, ad accounts); check the inventory for seats;
+   cost the gap. Done when each tool is owned, seated or requested
+   through [tool governance](tool-governance.md).
+4. Access: confirm the `access-checklist` items for each role, with
+   least privilege and a second admin on every client asset (see
+   [access management](../frameworks/access-management.md)). Done
+   when each item has an owner and a date.
+5. Data and compliance fit: personal data the client brings, tool
+   data terms, sector limits (see uae.md). Done when risky tools are
+   excluded or approved.
+6. Start date: the earliest date at which steps 1 to 5 are all true,
+   plus the client's own approval time. Done when it is a date, not
+   "as soon as possible".
+7. Margin check: cost to serve against the retainer, using the
+   client's margin context if given. Done when the Managing Director
+   has seen the number.
+8. Send the note. Done when the project manager confirms it can
+   schedule from it.
+
+## Output format: resource confirmation note
+
+Client; scope summary; hours by role per week for months 1 to 3; load
+per resource (percent); exceptions and decisions; tools and seats
+(owner, cost, date); access list with owners and second admins; start
+date and why; risks; approvals needed with names.
+
+## Decision points
+
+- Load over 80 per cent and no fix: recommend a later start or a
+  smaller first phase; do not confirm.
+- The client needs a tool that fails the data check: propose an
+  alternative before the kickoff, not after.
+- Onboarding hours exceed the proposal: tell the Managing Director
+  before the start, since the price is theirs to renegotiate.
+
+## Failure modes
+
+- Confirming from the proposal's hours alone: they leave out
+  onboarding and rework. Use the measured ratio.
+- Access requested late: it becomes the critical path. Start step 4
+  first.
+
+**Effort:** one to two hours.
