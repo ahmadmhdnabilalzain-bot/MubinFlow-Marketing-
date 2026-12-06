@@ -47,6 +47,7 @@ Proportion: the share of each role.
 Contrast: one bullet per pair, with the pair, the computed ratio and
 the rule that follows from it (for example, large text only).
 Banned pairs: pairs that must not be used, with the reason.
+CMYK basis: how the CMYK values were derived and when they are proofed.
 
 ## Typography
 Families: the Arabic and Latin families, with licences.
@@ -102,6 +103,7 @@ Version rules: how versions are numbered.
 Contact: the agent or person to ask.
 Change log: where it is kept.
 Spot check: the sample size and the frequency.
+Client approval of new directions: the named person and role.
 
 ## Open items
 | Item | Owner | Due |
