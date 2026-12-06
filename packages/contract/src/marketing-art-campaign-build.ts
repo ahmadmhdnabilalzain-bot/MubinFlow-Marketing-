@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
-  MarketingClock,
+  MarketingCount,
+  MarketingGulfTime,
   MarketingOwner,
   MarketingRef,
-  marketingKnown,
   marketingOrNotApplicable,
   marketingProse,
   marketingSection,
@@ -19,26 +19,55 @@ const Account = marketingSection({
   timeZone: text(1, 60),
   trackingTemplate: text(1, 300),
   utmRules: text(1, 300),
-  attribution: text(1, 300),
   conversions: marketingTable(z.strictObject({
     action: text(1, 200),
-    primary: z.boolean(),
+    role: z.enum(["primary", "secondary"]),
   }), { min: 1 }),
+  attribution: z.strictObject({
+    setting: text(1, 120),
+    windowDays: z.number().int().min(1),
+  }),
+  economics: z.strictObject({
+    allowedCost: Money,
+    basis: marketingProse(700),
+  }),
 });
 
 const CampaignRow = z.strictObject({
   name: text(1, 160),
   objective: text(1, 120),
-  statusAtUpload: z.enum(["paused", "enabled"]),
+  statusAtUpload: z.literal("paused"),
   bidStrategy: text(1, 200),
   dailyBudget: Money,
   startDate: IsoDate,
-  endDate: marketingKnown(IsoDate),
-  locations: text(1, 200),
-  locationOption: text(1, 120),
-  languages: z.array(z.enum(["en", "ar"])).min(1),
+  endDate: marketingOrNotApplicable(IsoDate),
+  location: text(1, 120),
+  locationOption: text(1, 200),
+  language: text(1, 80),
   schedule: text(1, 120),
   devices: text(1, 120),
+  expectedConversions: MarketingCount,
+});
+
+const Campaigns = marketingSection({
+  campaigns: marketingTable(CampaignRow, { min: 1 }),
+  budgetCheck: z.strictObject({
+    dailyTotal: Money,
+    monthlyTotal: Money,
+    cap: Money,
+    remaining: Money,
+    note: text(1, 300),
+  }),
+}).superRefine((c, ctx) => {
+  const cents = (m: string) => Math.round(Number(m) * 100);
+  const sum = c.campaigns.reduce((n, r) => n + cents(r.dailyBudget), 0);
+  if (sum !== cents(c.budgetCheck.dailyTotal)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["budgetCheck", "dailyTotal"],
+      message: "the daily budgets add up to the daily total",
+    });
+  }
 });
 
 const AdGroupRow = z.strictObject({
@@ -47,25 +76,31 @@ const AdGroupRow = z.strictObject({
   bidControl: text(1, 200),
   placements: text(1, 200),
   optimisationEvent: text(1, 200),
-  attributionWindow: text(1, 120),
+  attributionWindowDays: z.number().int().min(1),
 });
 
 const Keyword = z.strictObject({
   keyword: text(1, 120),
   matchTypes: z.array(z.enum(["exact", "phrase", "broad"])).min(1),
-  sourceRow: text(1, 160),
+  keywordMapRow: text(1, 160),
+  gloss: text(1, 120).optional(),
 });
 
 const Negative = z.strictObject({
   term: text(1, 80),
+  matchType: z.enum(["exact", "phrase", "broad"]),
   level: z.enum(["account", "campaign", "ad-group"]),
 });
 
 const Targeting = marketingSection({
   keywords: marketingTable(Keyword, { min: 1 }),
   negatives: marketingTable(Negative),
+  broadMatch: z.strictObject({
+    used: z.boolean(),
+    rule: text(1, 300),
+  }),
   audiences: marketingOrNotApplicable(text(1, 300)),
-  exclusions: marketingOrNotApplicable(text(1, 300)),
+  exclusions: text(1, 300),
 });
 
 const Copy = z.strictObject({
@@ -75,28 +110,35 @@ const Copy = z.strictObject({
 
 const Ad = z.strictObject({
   language: z.enum(["en", "ar"]),
-  finalUrl: marketingKnown(z.url()),
+  finalUrl: z.url(),
   headlines: marketingTable(Copy, { min: 1 }),
   descriptions: marketingTable(Copy, { min: 1 }),
-  assets: z.array(text(1, 120)),
-  pins: z.array(text(1, 120)),
+  assets: marketingOrNotApplicable(z.array(MarketingRef).min(1)),
   callToAction: text(1, 120),
   copy: MarketingRef,
+});
+
+const AdsSection = marketingSection({
+  ads: marketingTable(Ad, { min: 1 }),
+  messageMatch: z.strictObject({
+    repeats: marketingProse(500),
+    claimsChecked: marketingProse(300),
+  }),
 });
 
 const Extension = z.strictObject({
   kind: z.enum(
     ["sitelink", "callout", "call", "location", "price", "lead-form"]),
   text: text(1, 200),
-  url: marketingKnown(z.url()),
+  url: marketingOrNotApplicable(z.url()),
 });
 
-const Verification = marketingSection({
-  tag: text(1, 120),
-  event: text(1, 300),
+const Check = z.strictObject({
+  item: text(1, 200),
   testDate: IsoDate,
   tester: MarketingOwner,
-  evidence: marketingProse(700),
+  result: text(1, 300),
+  evidence: text(1, 200),
 });
 
 const Policy = marketingSection({
@@ -106,23 +148,25 @@ const Policy = marketingSection({
 });
 
 const Launch = marketingSection({
-  goLiveDate: IsoDate,
-  goLiveTime: MarketingClock,
-  guardrails: text(1, 300),
-  releaser: MarketingOwner,
+  goLive: MarketingGulfTime,
+  releaseNeeded: MarketingOwner,
   checksAtHours: z.array(z.number().int().min(1)).min(1),
-  stopRule: marketingProse(700),
+  stopRules: marketingTable(z.strictObject({
+    trigger: text(1, 300),
+    safeStop: text(1, 300),
+  }), { min: 1 }),
+  seasonalRule: marketingProse(500),
 });
 
 /** The body of a campaign build sheet, one key per template section. */
 export const MarketingCampaignBuildBody = z.strictObject({
   accountSettings: Account,
-  campaignTable: marketingTable(CampaignRow, { min: 1 }),
+  campaignTable: Campaigns,
   adGroupOrAdSetTable: marketingTable(AdGroupRow, { min: 1 }),
   targetingDetail: Targeting,
-  ads: marketingTable(Ad, { min: 1 }),
+  ads: AdsSection,
   extensionsAndAssets: marketingTable(Extension, { min: 1 }),
-  trackingVerification: Verification,
+  trackingVerification: marketingTable(Check, { min: 1 }),
   policyReview: Policy,
   launchConditions: Launch,
 });

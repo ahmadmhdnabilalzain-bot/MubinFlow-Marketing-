@@ -1,12 +1,12 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
+  MarketingCount,
   MarketingGulfTime,
   MarketingMeasure,
   MarketingOwner,
   MarketingPercent,
   MarketingRef,
-  marketingKnown,
   marketingOrNotApplicable,
   marketingProse,
   marketingSection,
@@ -19,22 +19,26 @@ const Campaign = marketingSection({
   id: text(1, 40),
   name: text(1, 200),
   channel: z.enum(["email", "whatsapp", "sms", "mixed"]),
-  sendAt: MarketingGulfTime,
-  objective: z.strictObject({
-    outcome: marketingProse(500),
-    decision: marketingProse(500),
+  send: z.strictObject({
+    at: MarketingGulfTime,
+    batching: text(1, 200).optional(),
   }),
+  objective: marketingProse(500),
+  decision: marketingProse(500),
+  funnel: marketingProse(700),
 });
 
 const MissingInput = z.strictObject({
   item: text(1, 200),
-  request: text(1, 300),
-  owner: MarketingOwner,
+  requestedFrom: MarketingOwner,
+  date: IsoDate,
 });
 
 const Inputs = marketingSection({
   artifacts: marketingTable(MarketingRef, { min: 1 }),
-  missing: marketingTable(MissingInput),
+  notes: marketingProse(700),
+  missing: marketingOrNotApplicable(
+    marketingTable(MissingInput, { min: 1 })),
 });
 
 const Exclusion = z.strictObject({
@@ -50,10 +54,8 @@ const Audience = marketingSection({
   }),
   exclusions: marketingTable(Exclusion),
   finalCount: z.number().int().min(0),
-  consent: z.strictObject({
-    basis: marketingProse(500),
-    proof: text(1, 300),
-  }),
+  consentBasis: marketingProse(500),
+  consentProof: marketingProse(500),
   seedList: marketingTable(z.strictObject({
     recipient: text(1, 120),
     device: text(1, 120),
@@ -69,11 +71,18 @@ const Audience = marketingSection({
   }
 });
 
+const Delivery = z.union([
+  z.strictObject({
+    template: text(1, 80),
+    category: z.enum(["marketing", "utility", "authentication"]),
+    variables: z.array(text(1, 80)),
+  }),
+  z.strictObject({ subject: text(1, 200), preview: text(1, 200) }),
+]);
+
 const Version = z.strictObject({
   language: z.enum(["en", "ar"]),
-  template: text(1, 80),
-  category: z.enum(["marketing", "utility", "authentication"]),
-  variables: z.array(text(1, 40)),
+  delivery: Delivery,
   text: marketingProse(900),
 });
 
@@ -86,25 +95,30 @@ const Message = marketingSection({
   versions: marketingTable(Version, { min: 1 }),
   body: z.strictObject({
     callToAction: text(1, 120),
-    url: marketingKnown(z.url()),
-    utm: z.strictObject({
-      source: text(1, 60),
-      medium: text(1, 60),
-      campaign: text(1, 60),
-    }),
+    url: z.url(),
   }),
+  utm: z.strictObject({
+    source: text(1, 60),
+    medium: text(1, 60),
+    campaign: text(1, 80),
+  }),
+  buttons: marketingTable(z.strictObject({
+    button: text(1, 80),
+    action: text(1, 200),
+  })),
   languageAndDirection: z.strictObject({
     languages: z.array(z.enum(["en", "ar"])).min(1),
     arabicRightToLeft: z.boolean(),
+    variant: text(1, 200).optional(),
   }),
 });
 
 const SendPlan = marketingSection({
-  schedule: marketingProse(500),
+  schedule: text(1, 300),
   timeZone: text(1, 60),
   frequencyCap: text(1, 200),
   releaseGate: z.strictObject({
-    threshold: MarketingMeasure,
+    threshold: MarketingCount,
     releaser: MarketingOwner,
   }),
   stopRules: z.strictObject({
@@ -113,6 +127,11 @@ const SendPlan = marketingSection({
   }),
   holdout: marketingOrNotApplicable(
     z.strictObject({ percent: MarketingPercent })),
+  handOver: z.strictObject({
+    goesTo: text(1, 200),
+    responseTime: MarketingMeasure,
+    handedToPerson: text(1, 200),
+  }),
 });
 
 const Measurement = marketingSection({
@@ -121,6 +140,10 @@ const Measurement = marketingSection({
   windowDays: z.number().int().min(1),
   readDate: IsoDate,
   reportTo: MarketingAgentId,
+  sourceField: z.strictObject({
+    source: text(1, 60),
+    campaign: text(1, 80),
+  }),
 });
 
 /** The body of an email or WhatsApp campaign build sheet. */
@@ -129,7 +152,10 @@ export const MarketingEmailCampaignBody = z.strictObject({
   inputs: Inputs,
   audience: Audience,
   message: Message,
-  buildChecks: marketingTable(text(1, 300), { min: 1 }),
+  buildChecks: marketingTable(z.strictObject({
+    check: text(1, 80),
+    detail: text(1, 300),
+  }), { min: 1 }),
   sendPlan: SendPlan,
   measurement: Measurement,
 });

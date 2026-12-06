@@ -12,14 +12,17 @@ describe("email-campaign", () => {
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
   it.each([
-    ["a missing objective", "body.campaign.objective", undefined],
-    ["a send time that is words", "body.campaign.sendAt", "17 December"],
+    ["a missing decision", "body.campaign.decision", undefined],
+    ["a send time that is words", "body.campaign.send.at", "17 December"],
     ["an unknown channel", "body.campaign.channel", "post"],
     ["an exclusion count that is text", "body.audience.exclusions.0.count",
       "36"],
     ["a threshold that is text", "body.sendPlan.releaseGate.threshold",
       "250"],
     ["a missing sender address", "body.message.sender.address", undefined],
+    ["a response time that is text", "body.sendPlan.handOver.responseTime",
+      "10 minutes"],
+    ["a URL that is words", "body.message.body.url", "the booking page"],
     ["a final count that does not add up", "body.audience.finalCount", 900],
     ["a holdout that is a number", "body.sendPlan.holdout", 10],
     ["a read date that is words", "body.measurement.readDate", "1 Jan"],

@@ -66,7 +66,6 @@ export * from "./marketing-fields-b3";
 export * from "./marketing-fields-b4a";
 export * from "./marketing-fields-b4b";
 export * from "./marketing-fields-b5";
-export * from "./marketing-fields-b6a";
 export * from "./marketing-fields-b6b";
 export * from "./marketing-fields-b7a";
 export * from "./marketing-fields-b7b";
