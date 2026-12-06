@@ -499,13 +499,16 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - supports: WhatsApp preference for contacting businesses, 1,000 UAE residents
 
 ## S63
-- title: UAE: a methodology for estimating the Emirati and non-Emirati populations (2010-2022)
-- publisher: Gulf Labour Markets, Migration and Population Programme (GLMM), Gulf Research Center
+- title: UAE: a methodology for estimating the Emirati and non-Emirati
+  populations (2010-2022)
+- publisher: Gulf Labour Markets, Migration and Population Programme (GLMM),
+  Gulf Research Center
 - url: https://gulfmigration.grc.net/uae-a-methodology-for-estimating-the-emirati-and-non-emirati-populations-2010-2022/
 - published: 2025-02
 - retrieved: 2026-12-06
 - tier: S
-- supports: no official nationality split is published; Emirati counts are derived from a 2010 base plus births minus deaths; mid-2022 estimate
+- supports: no official nationality split is published; Emirati counts are
+  derived from a 2010 base plus births minus deaths; mid-2022 estimate
 
 ## S64
 - title: Abu Dhabi population 2024: 4.14 million residents
@@ -514,7 +517,8 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - published: 2024
 - retrieved: 2026-12-06
 - tier: P
-- supports: Abu Dhabi emirate population, regions, districts, median age, gender split, administrative-register method
+- supports: Abu Dhabi emirate population, regions, districts, median age, gender
+  split, administrative-register method
 
 ## S65
 - title: Dubai population hit 4.58 million in 2025
@@ -545,12 +549,14 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 
 ## S68
 - title: Digital UAE 2023 Factsheet
-- publisher: Telecommunications and Digital Government Regulatory Authority (TDRA), hosted on u.ae
+- publisher: Telecommunications and Digital Government Regulatory Authority
+  (TDRA), hosted on u.ae
 - url: https://assets.u.ae/api/public/content/2fd5b78d54c4479aad93ecee909b3428
 - published: 2023-08
 - retrieved: 2026-12-06
 - tier: P
-- supports: monthly platform use shares, time spent, social ad reach; underlying data from GWI and others, collection period not stated
+- supports: monthly platform use shares, time spent, social ad reach; underlying
+  data from GWI and others, collection period not stated
 
 ## S69
 - title: Official Holidays in Saudi Arabia
@@ -559,7 +565,8 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - published: 2020-12
 - retrieved: 2026-12-06
 - tier: S
-- supports: Saudi weekend Friday and Saturday since 2013; National Day 23 September; Founding Day 22 February; Eid holiday length rule of 2024
+- supports: Saudi weekend Friday and Saturday since 2013; National Day 23
+  September; Founding Day 22 February; Eid holiday length rule of 2024
 
 ## S70
 - title: Ban on working under direct sunlight effective 15 June 2025
@@ -568,13 +575,18 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - published: 2025-06
 - retrieved: 2026-12-06
 - tier: P
-- supports: Saudi private-sector midday work ban 12:00 to 15:00, 15 June to 15 September 2025
+- supports: Saudi private-sector midday work ban 12:00 to 15:00, 15 June to 15
+  September 2025
 
 ## S71
-- title: Ramadan 2026: UAE announces reduced working hours for public sector employees
-- publisher: Khaleej Times (reporting the Federal Authority for Government Human Resources circular of 11 Feb 2026)
+- title: Ramadan 2026: UAE announces reduced working hours for public sector
+  employees
+- publisher: Khaleej Times (reporting the Federal Authority for Government Human
+  Resources circular of 11 Feb 2026)
 - url: https://www.khaleejtimes.com/ramadan/ramadan-2026-uae-reduced-working-hours-public-sector
 - published: 2026-02
 - retrieved: 2026-12-06
 - tier: S
-- supports: federal Ramadan 2026 hours; usual federal week of eight hours Monday to Thursday and 4.5 on Friday; Saturday and Sunday weekend since January 2022; up to 70% remote on Fridays
+- supports: federal Ramadan 2026 hours; usual federal week of eight hours Monday
+  to Thursday and 4.5 on Friday; Saturday and Sunday weekend since January 2022;
+  up to 70% remote on Fridays

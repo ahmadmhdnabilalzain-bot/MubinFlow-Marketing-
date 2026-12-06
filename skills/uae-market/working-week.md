@@ -7,7 +7,8 @@ when Ramadan hours matter.
 
 ## The week
 
-- Federal government: offices work Monday to Friday [S58]. Usual federal hours are eight a day
+- Federal government: offices work Monday to Friday [S58].
+  Usual federal hours are eight a day
   Monday to Thursday and four and a half on Friday; Saturday and
   Sunday became the federal weekend in January 2022 [S71].
 - Government offices work Monday to Friday; Sharjah government works
