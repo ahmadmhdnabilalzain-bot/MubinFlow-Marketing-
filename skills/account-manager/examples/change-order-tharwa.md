@@ -11,11 +11,11 @@
 
 ## Request
 
-Hessa, managing partner, on WhatsApp on 2026-10-11: "Can we do a short video
-series on the new corporate tax changes for our clients? Five videos. Need them
-before the filing deadline. Also add Arabic subtitles." The scope line it falls
-outside: "two LinkedIn posts a week, one monthly newsletter and lead-generation
-ads" (proposal, Scope of work).
+Sender: Hessa, managing partner. Date: 2026-10-11. Channel: WhatsApp. Words:
+"Can we do a short video series on the new corporate tax changes for our
+clients? Five videos. Need them before the filing deadline. Also add Arabic
+subtitles." Scope line it falls outside: "two LinkedIn posts a week, one monthly
+newsletter and lead-generation ads". Scope line source: proposal, Scope of work.
 
 ## Change
 
@@ -29,17 +29,16 @@ the rate card of AED 320 an hour that is AED 12,000. Hessa reviews each script
 - Schedule: four weeks of video work; the newsletter moves from 2026-11-05 to
   2026-11-12.
 - Resources: 37.5 hours, about 40 percent of monthly capacity.
-- Results or budget: AED 0; no change to the AED 12,000 media budget.
+- Results or budget: AED 0.
 - Account margin: Not known: `operations-manager` computes it by 2026-10-14 from
   the hours and the rate card.
 
 ## Options
 
-1. We can do five videos with Arabic subtitles if you decide by 2026-10-14 and
-   review each script: AED 10,500 (a first series discount signed off by
-   `managing-director`), delivered 2026-11-28.
-2. We can do three videos without subtitles if we skip four LinkedIn posts in
-   November and December: AED 0, delivered 2026-11-21.
+1. Offer: we can do five videos with Arabic subtitles if you decide by
+   2026-10-14 and review each script. Price: AED 10,500. Date: 2026-11-28.
+2. Offer: we can do three videos without subtitles if we skip four LinkedIn
+   posts in November and December. Price: AED 0. Date: 2026-11-21.
 
 ## Recommendation
 
@@ -66,9 +65,3 @@ dates."
 | `project-manager` | Re-plan the November calendar | 2026-10-15 |
 | `operations-manager` | Confirm video capacity | 2026-10-15 |
 | `managing-director` | Sign off the AED 1,200 follow-on | 2026-10-31 |
-
----
-
-Outcome: Hessa chose option 2 and later asked for subtitles on one video, a
-small change order of AED 1,200. Yes to the goal, a path for the scope, and the
-client chooses; the price comes from hours and the rate card.

@@ -28,15 +28,17 @@ Known: what is confirmed, with evidence. Unknown: each unknown with who will
 find out (agent id or named person with role) and by when (YYYY-MM-DD).
 
 ## Told to the client
-The exact words, who said them, when, which channel. If nothing yet, the
-planned time.
+The exact words; who said them; when (YYYY-MM-DD HH:MM); channel; written
+recap: when sent (YYYY-MM-DD HH:MM) and channel. If nothing yet, the planned
+time.
 
 ## Options
 Two to four, each naming: cost (AED); risk; effect on the client; effect on the
 team. Include "do nothing" if it is a real option.
 
 ## Recommendation
-The option you choose, in one sentence, and what you would say to the client.
+The option you choose, in one sentence; what you would say to the client;
+prevention started: what was started so it does not recur.
 
 ## Timeline
 | When | What happened | Evidence |

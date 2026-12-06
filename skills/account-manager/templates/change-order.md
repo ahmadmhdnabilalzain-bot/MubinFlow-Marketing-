@@ -19,8 +19,9 @@ client. Work starts only after client approval is on record. Process:
 - Release: who, YYYY-MM-DD, level <n>
 
 ## Request
-What the client asked, quoted, with date (YYYY-MM-DD) and channel; the scope
-line it falls outside, quoted.
+Sender (name and role); date (YYYY-MM-DD); channel; the client's words,
+quoted. Scope line it falls outside, quoted; scope line source: document and
+section.
 
 ## Change
 What is added, removed or moved: deliverables; hours; price (AED); dates
@@ -28,12 +29,12 @@ What is added, removed or moved: deliverables; hours; price (AED); dates
 
 ## Effect
 Four labelled lines: schedule (dates moved); resources (hours, people);
-results or budget (AED); account margin (percentage points). Each a value,
-or "Not known:" and who will find out by when.
+results or budget (AED); account margin (percentage points). Each only a
+value, or "Not known:" and who will find out by when.
 
 ## Options
-Two or three for the client, each worded "we can do X if you do Y", naming
-price (AED) and date (YYYY-MM-DD).
+Two or three for the client. Each: offer worded "we can do X if you do Y";
+price (AED); date (YYYY-MM-DD).
 
 ## Recommendation
 The option recommended and why, in the client's terms.

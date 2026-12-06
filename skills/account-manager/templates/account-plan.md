@@ -42,9 +42,10 @@ points); pending `change-order` ids, or "none".
 
 ## Growth
 Each opportunity naming: trigger; business case in the client's goal metric;
-contribution (AED a year); cost (AED); probability (low | medium | high);
-date to raise (YYYY-MM-DD). Apply the stop rule: none while the primary goal
-is under 90 percent of target or health is under 60.
+contribution (AED a year); working (the arithmetic behind it); cost (AED);
+probability (low | medium | high); date to raise (YYYY-MM-DD). Apply the
+stop rule: none while the primary goal is under 90 percent of target or
+health is under 60.
 
 ## Next quarter
 What we stop, start and continue; the renewal proof pack; the review date
