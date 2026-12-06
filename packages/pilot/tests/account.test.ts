@@ -36,6 +36,7 @@ describe("the owner's account, and the standing choice", () => {
       "entered from the owner's standing choice",
       "Time and cost", 'href="#doc-client-brief-v1"',
       'href="#run-']) expect(html, part).toContain(part);
-      expect(html.match(/<li>[^<]*<a[^>]*>[^<]*<\/a>: <b class=bad>[^<]*/g) ?? []).toEqual([]);
+      const bad = /<li>[^<]*<a[^>]*>[^<]*<\/a>: <b class=bad>[^<]*/g;
+      expect(html.match(bad) ?? []).toEqual([]);
     }, 120_000);
 });

@@ -34,6 +34,8 @@ export async function buildPage(folder: string):
   for (const p of used) {
     if (existsSync(p)) copyFileSync(p, path.join(dir, path.basename(p)));
   }
+  const account = accountSection(d, { who: whoDidWhat(d),
+    study: competitorStudy(d), pieces: pieces(d) });
   const html = `<!doctype html><html lang="en-GB"><head><meta charset=`
     + `"utf-8"><meta name="viewport" content="width=device-width,`
     + `initial-scale=1"><title>Run page</title><style>${STYLE}</style>`
@@ -41,10 +43,10 @@ export async function buildPage(folder: string):
     + `<p class=intro>Built from the run folder. Nothing here is `
     + `rewritten or tidied: what an agent wrote is shown as it wrote `
     + `it. Technical detail is folded away under each step.</p>`
-    + `<nav><a href="#account">In plain words</a><a href="#stops">Stops</a><a href="#documents">Documents</a>`
+    + `<nav><a href="#account">In plain words</a>`
+    + `<a href="#stops">Stops</a><a href="#documents">Documents</a>`
     + `<a href="#runs">Agent runs</a><a href="#renders">Renders</a>`
-    + `<a href="#totals">Totals</a></nav>${accountSection(d, { who: whoDidWhat(d),
-      study: competitorStudy(d), pieces: pieces(d) })}${stopsSection(d)}`
+    + `<a href="#totals">Totals</a></nav>${account}${stopsSection(d)}`
     + `${documentsSection(d)}${runs}${rendersSection(d, frames)}`
     + `${totalsSection(d)}</main></body></html>`;
   const file = path.join(out, "index.html");

@@ -59,4 +59,5 @@ dd{margin:0 0 .3rem 1rem}ol{margin:0;padding-left:1.2rem}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:3px;
 padding:0 .4rem;font-size:.8rem;margin-right:.3rem}
 .bad{color:#b3261e}img{max-width:100%;height:auto;border:1px solid var(--line)}
-nav a{margin-right:1rem}table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:.2rem .6rem;text-align:left}`;
+nav a{margin-right:1rem}table{border-collapse:collapse}
+td,th{border:1px solid var(--line);padding:.2rem .6rem;text-align:left}`;
