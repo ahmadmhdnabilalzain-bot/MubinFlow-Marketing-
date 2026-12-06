@@ -1,0 +1,113 @@
+{
+  "_from": "skills/account-manager/examples/change-order-tharwa.md",
+  "envelope": {
+    "artifact": "change-order",
+    "client": "Tharwa Advisory",
+    "version": 2,
+    "date": "2026-10-13",
+    "author": "account-manager",
+    "status": "released",
+    "builtFrom": [
+      { "artifact": "proposal", "version": 1 },
+      { "artifact": "roadmap-90d", "version": 3 },
+      { "artifact": "work-request", "version": 4 }
+    ],
+    "reviews": [],
+    "signOff": { "by": "managing-director", "date": "2026-10-13" },
+    "clientApproval": {
+      "name": "Hessa",
+      "role": "managing partner",
+      "date": "2026-10-14",
+      "proof": "email in the ticket"
+    },
+    "release": { "by": "person on duty", "date": "2026-10-13", "level": 1 },
+    "openItems": [
+      { "item": "Record the client decision in the ticket",
+        "owner": { "person": "Account Manager" }, "due": "2026-10-15" },
+      { "item": "Review three scripts (45 minutes each)",
+        "owner": { "person": "Hessa" }, "due": "2026-10-28" },
+      { "item": "Add AED 1,200 subtitle line to the invoice",
+        "owner": { "person": "Finance" }, "due": "2026-10-31" }
+    ],
+    "handOff": [
+      { "to": "project-manager",
+        "next": "Re-plan the November calendar", "by": "2026-10-15" },
+      { "to": "operations-manager",
+        "next": "Confirm video capacity for three videos",
+        "by": "2026-10-15" },
+      { "to": "managing-director",
+        "next": "Sign off the AED 1,200 follow-on", "by": "2026-10-31" }
+    ]
+  },
+  "body": {
+    "request": {
+      "quote": { "$lines": [
+        "Can we do a short video series on the new corporate tax changes for",
+        "our clients? Five videos. Need them before the filing deadline.",
+        "Also add Arabic subtitles."
+      ] },
+      "date": "2026-10-11",
+      "channel": "WhatsApp",
+      "scopeLine": { "$lines": [
+        "two LinkedIn posts a week, one newsletter and ads; video and",
+        "subtitles are outside it"
+      ] }
+    },
+    "change": {
+      "deliverables": "Five videos with Arabic subtitles",
+      "deliveryDate": "2026-11-28",
+      "hours": { "value": 37.5, "unit": "hours" },
+      "arithmetic": { "$lines": [
+        "6 for each video and 1.5 for each subtitle file, 37.5 in all"
+      ] },
+      "rate": "320.00",
+      "price": "12000.00",
+      "removedOrMoved": { "$lines": [
+        "Hessa reviews each script (45 minutes). The November newsletter",
+        "moves one week."
+      ] }
+    },
+    "effect": {
+      "schedule": "four weeks of video work",
+      "resources": {
+        "$lines": [
+          "about 40 percent of monthly capacity; confirm with the",
+          "Operations Manager"
+        ]
+      },
+      "results": "no effect on ad budget",
+      "margin": { "$lines": [
+        "the account already absorbs 9 hours a month of extras; without a",
+        "change the effective hourly rate falls well under target"
+      ] }
+    },
+    "options": [
+      {
+        "offer": { "$lines": [
+          "Five videos with Arabic subtitles (a first series discount signed",
+          "off by the Managing Director)"
+        ] },
+        "price": "10500.00",
+        "date": "2026-11-28"
+      },
+      {
+        "offer": { "$lines": [
+          "Three videos without subtitles, at no extra cost, if four",
+          "LinkedIn posts are skipped in November and December"
+        ] },
+        "price": "0.00",
+        "date": "2026-11-21"
+      }
+    ],
+    "recommendation": { "$lines": [
+      "Offer both. Reply to Hessa on 2026-10-12 at 08:45: \"Good morning",
+      "Hessa. Yes, we can do the corporate tax series. It sits outside the",
+      "current scope, so here are two ways: five videos with Arabic",
+      "subtitles by 28 November for AED 10,500, or three videos without",
+      "subtitles by 21 November at no extra cost if we skip four LinkedIn",
+      "posts. Which suits you better? I need your decision by Wednesday to",
+      "hold the production dates.\" Outcome: Hessa chose option 2 and later",
+      "asked for subtitles on one video, a small change order of AED 1,200."
+    ] }
+  }
+}
