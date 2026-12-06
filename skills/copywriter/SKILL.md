@@ -143,8 +143,8 @@ Reference:
 - [Tools](tools.md): read for checkers and platform copy fields.
 - [Sources](sources.md): read to trace any tagged fact.
 Facts not restated here: [UAE market](../uae-market/SKILL.md),
-[compliance](../compliance/SKILL.md), [platform specs](../platform-
-specs/SKILL.md), [measurement](../measurement/SKILL.md), [industry
-playbooks](../industry-playbooks/SKILL.md), [AI search](../ai-search/SKILL.md),
-[video editing](../video-editing/SKILL.md), [media generation](../media-
-generation/SKILL.md).
+[compliance](../compliance/SKILL.md), [measurement](../measurement/SKILL.md),
+[platform specs](../platform-specs/SKILL.md),
+[industry playbooks](../industry-playbooks/SKILL.md),
+[AI search](../ai-search/SKILL.md), [video editing](../video-editing/SKILL.md),
+[media generation](../media-generation/SKILL.md).
