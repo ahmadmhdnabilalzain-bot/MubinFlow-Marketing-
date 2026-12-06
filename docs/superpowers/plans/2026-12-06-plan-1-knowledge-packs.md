@@ -62,7 +62,7 @@ merged.
 
 Role packs:
 
-- `seo-specialist`: merged (reviewed at 7d6569c, fixed at 4981bde)
+- `seo-specialist`: merged (reviewed at 7d6569c, aligned at 4c5c4a5)
 - `managing-director`: merged (reviewed at 10954f8, fixed at f0369a5)
 - `account-manager`: merged (reviewed at f5ac1aa, fixed at b84dbc3)
 - `client-onboarding`: merged (reviewed at 1ecebae, aligned at f4fbaae)
