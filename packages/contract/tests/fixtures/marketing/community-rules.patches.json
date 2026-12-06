@@ -1,0 +1,96 @@
+[
+  {
+    "path": "envelope.clientApproval",
+    "example": {
+      "$lines": [
+        "Faisal, operations manager, and Dr Reem, medical director,",
+        "2027-02-04, email \"Sahaab reply rules\""
+      ]
+    },
+    "fixture": {
+      "$lines": [
+        "name \"Faisal and Dr Reem\", role \"operations manager and medical",
+        "director\""
+      ]
+    },
+    "why": "the envelope holds one name and one role"
+  },
+  {
+    "path": "envelope.release",
+    "example": {
+      "$lines": [
+        "account lead, 2027-02-05, level 2; standing release",
+        "sah_rules_2027q1 ... owner account lead, ends 2027-03-31"
+      ]
+    },
+    "fixture": {
+      "$lines": [
+        "by, date, level and standingRelease; owner and end date stay under",
+        "Machine boundaries"
+      ]
+    },
+    "why": "joins two fields in one line"
+  },
+  {
+    "path": "envelope.openItems.1.due",
+    "example": "on the day",
+    "fixture": null,
+    "why": "not a date; the due date is optional"
+  },
+  {
+    "path": "body.scopeAndVoice.channelsAndLanguages",
+    "example": "Other languages get an English reply and a move to phone.",
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.responseMatrix",
+    "example": {
+      "$lines": [
+        "A medical question gets the public line ... written consent.",
+        "[S120]"
+      ]
+    },
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.responseMatrix.*.window",
+    "example": "24 h; 2 h duty; 1 h; same day; at once",
+    "fixture": "value, unit, counts or a word",
+    "why": "a window is typed: minutes or hours with the hours it counts in"
+  },
+  {
+    "path": "body.moderationRules.keywordFilterList",
+    "example": "reviewed on the first of each month, next 2027-03-01",
+    "fixture": "terms and reviewDate 2027-03-01",
+    "why": "joins the terms and the review date in one line"
+  },
+  {
+    "path": "body.machineBoundaries.sendAlone",
+    "example": {
+      "$lines": [
+        "one line for three classes with shared limits, owner and end date"
+      ]
+    },
+    "fixture": "one row per class, the shared limits repeated",
+    "why": "the template asks each class for limits, owner and end date"
+  },
+  {
+    "path": "body.machineBoundaries.never",
+    "example": {
+      "$lines": [
+        "Auto-replies say that a person follows up and respect the",
+        "platform's window rules. [S55]"
+      ]
+    },
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.machineBoundaries.safeStop",
+    "example": "I stop my own replies ...; starting again is a release.",
+    "fixture": "who: social-media-manager; howLogged: the rest",
+    "why": "the template splits who may stop it from how it is logged"
+  }
+]

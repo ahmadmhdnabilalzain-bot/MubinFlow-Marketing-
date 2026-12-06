@@ -1,0 +1,55 @@
+[
+  {
+    "path": "body.*.logId",
+    "example": "eng_088, eng_091",
+    "fixture": "eng_dal_202704_088, eng_dal_202704_091",
+    "why": "the example states the full ids and uses them in the other tables"
+  },
+  {
+    "path": "body.itemsHandled",
+    "example": {
+      "$lines": [
+        "The first is a reel comment from @khaled_m, Arabic, negative; the",
+        "second is a DM."
+      ]
+    },
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.actionsAndResponses",
+    "example": "First reply, kept with its log id: ...",
+    "fixture": null,
+    "why": "the template keeps reply text outside the log"
+  },
+  {
+    "path": "body.escalations",
+    "example": "The complaint closed on 15 April at 11:30. Learning: ...",
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.weeklySummary.perType",
+    "example": "Counts per type is not given",
+    "fixture": "notKnown",
+    "why": "the template names counts per type; the example has none"
+  },
+  {
+    "path": "body.weeklySummary.perHandler.2",
+    "example": "Mariam 9",
+    "fixture": "handler client-contact, count 9",
+    "why": "Mariam is the client contact; the handler is an enumerated word"
+  },
+  {
+    "path": "body.weeklySummary",
+    "example": "94 items",
+    "fixture": null,
+    "why": "the template has no field for the total"
+  },
+  {
+    "path": "body.weeklySummary.escalations.averageResolution",
+    "example": "under 20 hours",
+    "fixture": "20 hours",
+    "why": "the field is a measure; the bound \"under\" is lost"
+  }
+]

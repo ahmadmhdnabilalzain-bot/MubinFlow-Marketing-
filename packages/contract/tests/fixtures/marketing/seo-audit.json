@@ -1,0 +1,391 @@
+{
+  "_from": "skills/seo-specialist/examples/daleel-seo-audit.md",
+  "envelope": {
+    "artifact": "seo-audit",
+    "client": "Daleel Home Care",
+    "version": 1,
+    "date": "2026-12-06",
+    "author": "seo-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      },
+      {
+        "artifact": "access-checklist",
+        "version": 1
+      },
+      {
+        "artifact": "measurement-plan",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "performance-lead",
+      "date": "2026-12-08"
+    },
+    "openItems": [
+      {
+        "item": "Canonicals before robots disallow",
+        "owner": "web-developer",
+        "due": "2026-12-20"
+      },
+      {
+        "item": "One Al Ain profile or two",
+        "owner": {
+          "person": "Khalid"
+        },
+        "due": "2026-12-15"
+      },
+      {
+        "item": "Server logs not yet shared",
+        "owner": "operations-manager",
+        "due": "2026-12-15"
+      },
+      {
+        "item": "Re-audit",
+        "owner": "seo-specialist",
+        "due": "2027-03-06"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "web-developer",
+        "next": "Apply CS-01 (F-01, F-02)",
+        "by": "2026-12-22"
+      },
+      {
+        "to": "copywriter",
+        "next": "City pages and Arabic copy, briefs B-01 to B-03",
+        "by": "2027-01-15"
+      }
+    ]
+  },
+  "body": {
+    "scopeAndContext": {
+      "siteAndHosts": {
+        "hosts": [
+          "daleelhome.example"
+        ],
+        "languages": [
+          "English",
+          "Arabic, partial"
+        ],
+        "sections": [
+          "Abu Dhabi",
+          "Al Ain"
+        ]
+      },
+      "dataUsed": [
+        {
+          "tool": "Search Console",
+          "from": "2025-08-01",
+          "to": "2026-11-30"
+        },
+        {
+          "tool": "GA4",
+          "from": "2025-12-01",
+          "to": "2026-11-30"
+        },
+        {
+          "tool": "Crawl, raw and rendered",
+          "from": "2026-12-03",
+          "to": "2026-12-03"
+        }
+      ],
+      "notSeen": [
+        {
+          "what": "server logs and staging",
+          "why": "the host has not shared them yet"
+        }
+      ]
+    },
+    "verdict": {
+      "indexing": {
+        "rating": "amber",
+        "reason": {
+          "$lines": [
+            "1,180 crawled URLs, 640 in the sitemap, 410 indexed; 310 URLs",
+            "are parameter duplicates."
+          ]
+        }
+      },
+      "renderingAndSpeed": {
+        "rating": "amber",
+        "reason": "Service pages LCP 3.4 s at the 75th percentile on mobile."
+      },
+      "architecture": {
+        "rating": "red",
+        "reason": "The AC servicing page has 4 inlinks, 3 clicks deep."
+      },
+      "contentAndIntent": {
+        "rating": "amber",
+        "reason": {
+          "$lines": [
+            "Pages match intent but run about 200 words; Arabic pages copy",
+            "the English text."
+          ]
+        }
+      },
+      "linksAndTrust": {
+        "rating": "green",
+        "reason": {
+          "$lines": [
+            "96 referring domains, no manual action; reviews 4.6 (540) in",
+            "Abu Dhabi, 4.1 (73) in Al Ain."
+          ]
+        }
+      },
+      "biggestConstraint": {
+        "$lines": [
+          "money pages starved of internal links, not a lack of authority."
+        ]
+      }
+    },
+    "baseline": [
+      {
+        "measure": "organic-clicks",
+        "last3Months": {
+          "value": 6400,
+          "unit": "count"
+        },
+        "last12Months": {
+          "value": 21300,
+          "unit": "count"
+        },
+        "sourceReport": "Search Console"
+      },
+      {
+        "measure": "impressions",
+        "last3Months": {
+          "value": 310000,
+          "unit": "count"
+        },
+        "last12Months": {
+          "value": 1050000,
+          "unit": "count"
+        },
+        "sourceReport": "Search Console"
+      },
+      {
+        "measure": "non-brand-share",
+        "last3Months": {
+          "value": 33,
+          "unit": "percent"
+        },
+        "last12Months": {
+          "value": 31,
+          "unit": "percent"
+        },
+        "sourceReport": "Search Console"
+      },
+      {
+        "measure": "indexed-pages",
+        "last3Months": {
+          "value": 410,
+          "unit": "count"
+        },
+        "last12Months": {
+          "value": 410,
+          "unit": "count"
+        },
+        "sourceReport": "Page indexing"
+      },
+      {
+        "measure": "organic-conversions",
+        "last3Months": {
+          "notKnown": "calls untracked"
+        },
+        "last12Months": {
+          "notKnown": "calls untracked"
+        },
+        "sourceReport": "GA4"
+      }
+    ],
+    "findings": {
+      "findings": [
+        {
+          "id": "F-01",
+          "finding": "Parameter URLs indexed",
+          "urlsAffected": {
+            "value": 310,
+            "unit": "count"
+          },
+          "shareOfSite": {
+            "value": 26,
+            "unit": "percent"
+          },
+          "priority": {
+            "value": 9,
+            "unit": "ratio"
+          }
+        },
+        {
+          "id": "F-02",
+          "finding": "Money pages lack inlinks",
+          "urlsAffected": {
+            "value": 12,
+            "unit": "count"
+          },
+          "shareOfSite": {
+            "value": 1,
+            "unit": "percent"
+          },
+          "priority": {
+            "value": 8,
+            "unit": "ratio"
+          }
+        },
+        {
+          "id": "F-03",
+          "finding": "City pages are near clones",
+          "urlsAffected": {
+            "value": 2,
+            "unit": "count"
+          },
+          "shareOfSite": {
+            "value": 0.2,
+            "unit": "percent"
+          },
+          "priority": {
+            "value": 5,
+            "unit": "ratio"
+          }
+        },
+        {
+          "id": "F-04",
+          "finding": "Arabic pages copy English",
+          "urlsAffected": {
+            "value": 38,
+            "unit": "count"
+          },
+          "shareOfSite": {
+            "value": 3,
+            "unit": "percent"
+          },
+          "priority": {
+            "value": 4,
+            "unit": "ratio"
+          }
+        }
+      ],
+      "fixes": [
+        {
+          "id": "F-01",
+          "fix": "Canonicals, disallow",
+          "owner": "web-developer",
+          "effort": {
+            "value": 8,
+            "unit": "hours"
+          },
+          "effect": "Index, 4-8 wk",
+          "confidence": {
+            "level": "high"
+          }
+        },
+        {
+          "id": "F-02",
+          "fix": "Menu entry, 14 links",
+          "owner": "web-developer",
+          "effort": {
+            "value": 4,
+            "unit": "hours"
+          },
+          "effect": "Reach, 6-10 wk",
+          "confidence": {
+            "level": "medium"
+          }
+        },
+        {
+          "id": "F-03",
+          "fix": "One real page per city",
+          "owner": "copywriter",
+          "effort": {
+            "value": 16,
+            "unit": "hours"
+          },
+          "effect": "Not claimed",
+          "confidence": {
+            "level": "medium"
+          }
+        },
+        {
+          "id": "F-04",
+          "fix": "Native Arabic copy",
+          "owner": "copywriter",
+          "effort": {
+            "value": 40,
+            "unit": "hours"
+          },
+          "effect": "Clicks, 3-6 mo",
+          "confidence": {
+            "level": "medium"
+          }
+        }
+      ]
+    },
+    "quickWins": [
+      {
+        "page": "AC servicing",
+        "exactEdit": "New title and H1 per keyword map",
+        "effort": {
+          "value": 0.5,
+          "unit": "hours"
+        }
+      },
+      {
+        "page": "Robots file",
+        "exactEdit": "Add the sitemap line",
+        "effort": {
+          "value": 0.1,
+          "unit": "hours"
+        }
+      },
+      {
+        "page": "Al Ain profile",
+        "exactEdit": "Reply to 11 unanswered reviews",
+        "effort": {
+          "value": 1,
+          "unit": "hours"
+        }
+      }
+    ],
+    "notAnIssue": [
+      {
+        "itemFlagged": "Missing meta keywords tag",
+        "checkedHow": "Crawl field",
+        "whyRejected": "Not used by Google [unverified]"
+      },
+      {
+        "itemFlagged": "Multiple H1 on 3 templates",
+        "checkedHow": "Rendered DOM",
+        "whyRejected": "Only one is visible"
+      }
+    ],
+    "appendix": {
+      "crawlSettings": {
+        "userAgent": "Googlebot smartphone agent",
+        "renderingMode": "raw and rendered",
+        "limits": "depth 10"
+      },
+      "exportsSaved": [
+        {
+          "file": "daleel-raw.csv",
+          "date": "2026-12-03"
+        },
+        {
+          "file": "daleel-js.csv",
+          "date": "2026-12-03"
+        }
+      ],
+      "sourcesCited": [
+        "S10",
+        "S26",
+        "S38",
+        "S40"
+      ]
+    }
+  }
+}

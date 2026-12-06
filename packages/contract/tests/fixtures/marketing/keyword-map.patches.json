@@ -1,0 +1,77 @@
+[
+  {
+    "path": "envelope.builtFrom",
+    "example": "then exports kw-en-2026-12-03.csv, kw-ar-2026-12-03.csv",
+    "fixture": null,
+    "why": "a built-from entry is an artifact and a version"
+  },
+  {
+    "path": "envelope.openItems.2.due",
+    "example": "before publishing",
+    "fixture": null,
+    "why": "not a date; the due date is optional"
+  },
+  {
+    "path": "body.scopeAndMethod.dataSources.0",
+    "example": {
+      "$lines": [
+        "keyword tool export 2026-12-03 (volumes illustrative, not from a",
+        "live export)"
+      ]
+    },
+    "fixture": "tool with the note kept, exportDate 2026-12-03",
+    "why": "joins the tool and the date"
+  },
+  {
+    "path": "body.scopeAndMethod.clusteringRule",
+    "example": "at least 4 of the top 10 results match",
+    "fixture": "sharedTopTenUrls 4",
+    "why": "typed as the number of shared URLs"
+  },
+  {
+    "path": "body.scopeAndMethod.excluded",
+    "example": {
+      "$lines": [
+        "injectables brand terms and outcome phrases, which need the",
+        "regulator's approval ..."
+      ]
+    },
+    "fixture": "term and reason",
+    "why": "joins two fields in one line"
+  },
+  {
+    "path": "body.clusters.mapping.*.difficulty",
+    "example": "tool score 38",
+    "fixture": "signal \"tool score\", value 38",
+    "why": "joins the signal and its value"
+  },
+  {
+    "path": "body.clusters.mapping.5.difficulty",
+    "example": "not applicable",
+    "fixture": "notApplicable: not applicable",
+    "why": "the example gives no reason"
+  },
+  {
+    "path": "body.clusters.mapping.4.targetUrl",
+    "example": "three guides",
+    "fixture": "three guides",
+    "why": {
+      "$lines": [
+        "the template asks one target URL per cluster; the example names",
+        "three guides, no URL"
+      ]
+    }
+  },
+  {
+    "path": "body.clusters.variants.5.variants.0.gloss",
+    "example": "the brand name in Arabic script, with its gloss",
+    "fixture": "the brand name in Arabic script",
+    "why": "the example's note is a placeholder, not a gloss"
+  },
+  {
+    "path": "body.clusters.results.*.positionNow",
+    "example": "14; none",
+    "fixture": "number or \"none\"",
+    "why": "typed"
+  }
+]

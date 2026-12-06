@@ -1,0 +1,166 @@
+import { z } from "zod";
+import { IsoDate, text } from "./primitives";
+import { MarketingAgentId } from "./marketing-org";
+import {
+  MarketingMeasure,
+  marketingProse,
+  marketingSection,
+  marketingTable,
+} from "./marketing-fields";
+import { marketingHasArabic } from "./marketing-fields-b5";
+import { marketingArtifact } from "./marketing-envelope";
+
+const ChangeId = z.string().regex(/^CR-\d{2}$/);
+
+const Change = z.strictObject({
+  id: ChangeId,
+  page: text(1, 200),
+  change: text(1, 200),
+  priority: z.number().int().min(1),
+  effort: MarketingMeasure,
+});
+
+const Field = z.strictObject({
+  changeId: ChangeId,
+  field: z.enum([
+    "title", "description", "h1", "body", "canonical", "robots",
+    "internal-links", "structured-data", "alt-text",
+  ]),
+  current: text(1, 300),
+  new: text(1, 300),
+  reason: text(1, 300).regex(/[A-Z]{1,2}-?\d/),
+  pairedUrl: text(1, 300).optional(),
+  gloss: text(1, 300).optional(),
+}).superRefine((f, ctx) => {
+  if (!marketingHasArabic(f.new)) return;
+  for (const key of ["pairedUrl", "gloss"] as const) {
+    if (f[key] === undefined) {
+      ctx.addIssue({ code: "custom", path: [key],
+        message: "an Arabic change names the paired URL and its gloss" });
+    }
+  }
+});
+
+const Scope = marketingSection({
+  changeSetId: z.string().regex(/^CS-\d{2}$/),
+  classes: z.array(z.enum([
+    "content", "template", "redirect", "robots", "structured-data", "speed",
+  ])).min(1),
+  answers: z.strictObject({
+    findings: z.array(z.string().regex(/^F-\d{2}$/)),
+    clusters: z.array(z.string().regex(/^[A-Z]-?\d+$/)),
+  }),
+  plannedLaunch: z.strictObject({
+    date: IsoDate,
+    appliedBy: MarketingAgentId,
+  }),
+  testOrRollout: z.enum(["test", "rollout-with-monitoring"]),
+});
+
+const Rules = marketingSection({
+  patterns: marketingTable(z.strictObject({
+    pattern: text(1, 300),
+    drawsOn: z.array(text(1, 80)).min(1),
+    samples: z.union([
+      z.array(text(1, 200)).length(5),
+      z.strictObject({ notKnown: text(1, 300) }),
+    ]),
+  }), { min: 1 }),
+  edgeCases: z.array(text(1, 300)).min(1),
+});
+
+const Redirect = z.strictObject({
+  oldUrl: text(1, 200),
+  newUrl: text(1, 200),
+  status: z.union([z.literal(301), z.literal(308)]),
+  reason: text(1, 200),
+});
+
+const Checks = marketingSection({
+  checks: z.strictObject({
+    how: text(1, 300),
+    runBy: z.array(MarketingAgentId).min(1),
+  }),
+  rollback: z.strictObject({
+    how: marketingProse(500),
+    decidedBy: MarketingAgentId,
+  }),
+});
+
+const Measurement = marketingSection({
+  metric: text(1, 200),
+  comparisonSet: text(1, 200),
+  windowStart: IsoDate,
+  windowEnd: IsoDate,
+  decisionRule: z.strictObject({
+    keep: marketingProse(400),
+    reverse: marketingProse(400),
+  }),
+}).superRefine((m, ctx) => {
+  if (m.windowEnd < m.windowStart) {
+    ctx.addIssue({ code: "custom", path: ["windowEnd"],
+      message: "the window ends on or after its start" });
+  }
+});
+
+/** The body of the SEO change set, one key per template section. */
+export const MarketingSeoChangeSetBody = z.strictObject({
+  scopeAndPurpose: Scope,
+  changes: marketingTable(Change, { min: 1 }),
+  fieldChanges: marketingTable(Field, { min: 1 }),
+  templateRules: Rules,
+  redirects: z.union([
+    marketingTable(Redirect, { min: 1 }),
+    z.strictObject({ notApplicable: text(1, 300) }),
+  ]),
+  doNotTouch: marketingTable(z.strictObject({
+    page: text(1, 200),
+    why: text(1, 300),
+  })),
+  checksAndRollback: Checks,
+  measurement: Measurement,
+});
+export type MarketingSeoChangeSetBody =
+  z.infer<typeof MarketingSeoChangeSetBody>;
+
+/** The whole SEO change set: frame and body. */
+export const MarketingSeoChangeSet = marketingArtifact(
+  "seo-change-set", MarketingSeoChangeSetBody,
+).superRefine((doc, ctx) => {
+  const { changes, fieldChanges, redirects } = doc.body;
+  const ids = changes.map((c) => c.id);
+  if (new Set(ids).size !== ids.length) {
+    ctx.addIssue({ code: "custom", path: ["body", "changes"],
+      message: "each change id appears once" });
+  }
+  fieldChanges.forEach((f, i) => {
+    if (!ids.includes(f.changeId)) {
+      ctx.addIssue({ code: "custom", message: "a change of the list",
+        path: ["body", "fieldChanges", i, "changeId"] });
+    }
+  });
+  if (!Array.isArray(redirects)) return;
+  const olds = new Set(redirects.map((r) => r.oldUrl));
+  redirects.forEach((r, i) => {
+    if (olds.has(r.newUrl)) {
+      ctx.addIssue({ code: "custom", message: "one hop only",
+        path: ["body", "redirects", i, "newUrl"] });
+    }
+  });
+});
+export type MarketingSeoChangeSet = z.infer<typeof MarketingSeoChangeSet>;
+
+/** Template heading -> body key (the header block is the frame). */
+export const MARKETING_SEO_CHANGE_SET_SECTIONS = {
+  "Scope and purpose": "scopeAndPurpose",
+  "Changes": "changes",
+  "Field changes": "fieldChanges",
+  "Template rules": "templateRules",
+  "Redirects": "redirects",
+  "Do not touch": "doNotTouch",
+  "Checks and rollback": "checksAndRollback",
+  "Measurement": "measurement",
+} as const;
+
+/** Body keys that hold header facts and have no `## ` heading. */
+export const MARKETING_SEO_CHANGE_SET_HEADER = [] as const;
