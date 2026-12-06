@@ -57,6 +57,11 @@ export const COMPONENTS = { ...real.COMPONENTS, 'svg-probe': probe };
 export const JOINS = real.JOINS;
 export const MOVES = real.MOVES;
 export const FINISHES = real.FINISHES;
+export const joinOf = real.joinOf;
+export const moveOf = real.moveOf;
+export const finishOf = real.finishOf;
+export const componentOf = (id) =>
+  (Object.hasOwn(COMPONENTS, id) ? COMPONENTS[id] : undefined);
 export const COMPONENT_LIST = real.COMPONENT_LIST;
 `);
   const r = await build({ entryPoints: [path.join(SRC, 'runtime.ts')],

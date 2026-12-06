@@ -26,3 +26,16 @@ export const COMPONENTS = byId(COMPONENT_LIST);
 export const JOINS = byId(JOIN_LIST);
 export const MOVES = byId(MOVE_LIST);
 export const FINISHES = byId(FINISH_LIST);
+
+/** A kind by an id that comes from a composition: undefined for any id
+ * that is not one of its own keys, so "toString" and the like are
+ * unknown instead of resolving to an inherited member. */
+const own = <T>(table: Readonly<Record<string, T>>, id: string) =>
+  (Object.hasOwn(table, id) ? table[id] : undefined);
+
+export const componentOf = (id: string): ComponentDef | undefined =>
+  own(COMPONENTS, id);
+export const joinOf = (id: string): JoinDef | undefined => own(JOINS, id);
+export const moveOf = (id: string): MoveDef | undefined => own(MOVES, id);
+export const finishOf = (id: string): FinishDef | undefined =>
+  own(FINISHES, id);

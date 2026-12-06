@@ -7,6 +7,7 @@ import { cameraBox, combineStates } from '../src/camera';
 import { cameraAt, joinsAt, windowProgress } from '../src/scenefx';
 import { sceneAt } from '../src/scene';
 import { validateComposition, format } from '../src/validate';
+import { finishOf, joinOf, moveOf } from '../src/registry';
 import { composition, fakeMeasure, prepared } from './helpers';
 
 const glow = (id: string, from: number, to: number) =>
@@ -191,5 +192,29 @@ describe('refusals that say what to change', () => {
       .toContain('must differ from every clip id');
     expect(refuse(raw({ joins: [cross, cross] })))
       .toContain('join ids must be unique');
+  });
+});
+
+describe('ids that are not own keys are unknown, not a crash', () => {
+  const ids = ['toString', 'constructor', '__proto__', 'hasOwnProperty',
+    'valueOf'];
+
+  it.each(ids)('%s as a join, a move or a finish kind', (id) => {
+    const j = refuse(raw({ joins: [{ ...cross, kind: id }] }));
+    expect(j).toContain(`unknown join kind "${id}"`);
+    const m = refuse(raw({ camera: { moves: [{ id: 'm', kind: id,
+      from: 0, to: 9, props: {} }] } }));
+    expect(m).toContain(`unknown move kind "${id}"`);
+    const f = refuse(raw({ finish: [{ id: 'f', kind: id, props: {} }] }));
+    expect(f).toContain(`unknown finish kind "${id}"`);
+  });
+
+  it('the lookups return undefined for them', () => {
+    for (const id of ids) {
+      expect(joinOf(id)).toBeUndefined();
+      expect(moveOf(id)).toBeUndefined();
+      expect(finishOf(id)).toBeUndefined();
+    }
+    expect(joinOf('dissolve')?.meta.id).toBe('dissolve');
   });
 });

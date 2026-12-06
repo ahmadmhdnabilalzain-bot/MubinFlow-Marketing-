@@ -1,34 +1,41 @@
 # Code or generation: how a shot is made
 
-Read when a shot could be drawn in code or asked of a generation
-service. The rule: where code can draw it, code draws it. A paid
-generation call is never the default. Requests, models, the attempt
-rule and fallbacks are in [media-generation](../media-generation/SKILL.md);
-this file decides whether to go there at all.
+Read when a shot could be drawn in code, filmed or asked of a
+generation service. The route is the agent's choice for the job. Code
+(the studio, HTML5 Canvas, SVG, Three.js, WebGL and GLSL, HyperFrames,
+Blender), filmed or photographed material and generation are routes
+among each other: none is the answer to everything and none is a
+sketch by nature. A paid generation call is never the default.
+Requests, models, the attempt rule and fallbacks are in
+[media-generation](../media-generation/SKILL.md); this file decides
+whether to go there at all.
 
-## What a piece is made of, by subject
+## What is judged, and what makes a render cheap
 
-- **Software, a service, an offer, an announcement, a figure**: motion
-  graphics (type, graphics, data, interface, transitions) can be the
-  whole finished piece, drawn in code or any tool, and held to
-  reference pieces from leading brands of its category.
-- **A physical product, food, a place or a person**: the subject comes
-  from the client's photographs or footage, or from photoreal shots
-  generated on the client's own pictures
-  ([media-generation](../media-generation/SKILL.md)), with designed
-  sound. Code draws lettering, titles, graphics, data, transitions and
-  end cards, and assembles and dresses that material.
-- **The failure** is a drawn stand-in for a subject that must be seen
-  for real, and craft below the references. Such a piece drawn wholly in
-  code is a sketch of the idea; it is finished work only where
-  illustration is the brand's documented style.
+- **The result beside its references**: would the five leading
+  companies of the client's field in the world put it on their own
+  page (`docs/standards/quality-bar.md`). Correct measures (legibility,
+  safe zones, loudness) are the floor under that question, never the
+  answer.
+- **Cheap or finished, whatever the route**: movement that obeys
+  weight and physics; light, shadow and material; depth of field;
+  motion blur; pacing and easing; clean edges; colour and finish. A
+  piece that lacks these is not finished, however clean its measures.
+- Until a viewer or a person has laid the piece beside its
+  references, it has no score for craft.
+- A client's own product, place, person or result is shown as it is:
+  from the client's files and pictures, whatever the route
+  ([product-and-hook-frame.md](product-and-hook-frame.md), media-generation
+  `product-fidelity.md`, [compliance](../compliance/SKILL.md)).
 
 ## The ladder, cheapest first
 
-1. **Code draws it from the client's files.** Type, shapes, charts,
-   screens, device frames, logos, patterns, gradients, procedural
-   texture, particles with a seed, a camera move over a supplied
-   still. Not the product.
+Cost and risk order the routes; it never says one is lesser work.
+
+1. **Code draws it.** Type, shapes, charts, screens, device frames,
+   logos, patterns, gradients, procedural texture, particles with a
+   seed, simulated physics, lit and shaded three-dimensional scenes, a
+   camera move over a supplied still.
 2. **A photograph with motion.** The client's real photo, with a
    slow zoom, pan or a 2.5D parallax
    ([three-d-literacy.md](three-d-literacy.md)).
@@ -36,12 +43,13 @@ this file decides whether to go there at all.
    use it** (video-production `ugc-and-rights.md`), edited and
    graded.
 4. **A new shoot**, when a person or real place is the point.
-5. **Generation**, only when none of the above can make the shot and
+5. **Generation**, when none of the above can make the shot well and
    the shot is not one of the "never" list below.
 
 Write the choice on the sheet: "code: <why>" or "photo with motion:
-<why>", beside media-generation's "template render: <why>". Delivering
-without a generation is a success. [judgment]
+<why>", beside media-generation's "template render: <why>". The why is
+a reason of the job. Delivering without a generation is a success.
+[judgment]
 
 ## What code draws well
 
@@ -55,16 +63,20 @@ without a generation is a success. [judgment]
   every render is the same [S8].
 - Backgrounds: gradients, mesh shapes, patterns, subtle motion
   textures drawn from noise functions.
-- Layout sketches and animatics: simple shapes that place and time
-  picture material before the real material exists
-  ([product-and-hook-frame.md](product-and-hook-frame.md)).
+- Lit, shaded, physically simulated scenes (Three.js, Blender,
+  WebGL and GLSL): falling, pouring, colliding and settling things,
+  with depth of field and motion blur.
+- Layout animatics: simple shapes that place and time a piece before
+  the final render ([product-and-hook-frame.md](product-and-hook-frame.md)).
 - Illustration, where the brand's documented style is illustration.
 
-## What code cannot draw
+## What code finds hard
 
-Photoreal human motion, hands pouring or holding, fluid and smoke with
-natural behaviour, faces, animals, landscapes, fabric in wind, a
-believable crowd. Choose footage, a photo, or generation.
+Natural human motion, hands pouring or holding, faces, animals,
+landscapes, fabric in wind, a believable crowd. Code reaches these
+only with a real simulation or rig and the time to light and finish
+it; otherwise choose footage, a photo or generation, for that reason
+of the job, written on the sheet.
 
 ## What generation must never be asked for
 
@@ -116,22 +128,20 @@ a reference and a fallback to the still.
 
 ## Failure modes
 
-- **A piece drawn in code delivered as a finished product film.**
-  Recognise it: flat fills where texture is expected, no depth of
-  field, no real light or shadow falling on a surface, a drawn pack,
-  cup, dish or door, hard vector edges on everything, and a clean
-  set of measures with no one able to say what category film it
-  resembles. Correct legibility, safe zones and loudness are the floor
-  and do not make it publishable. Instead: call it a sketch or
-  animatic, list the real material it needs (photographs, footage, a
-  generated shot, the logo file), build the finished piece from that
-  material with motion design dressing and assembling it, and have it
-  judged against reference pieces by someone who did not make it
-  (`docs/standards/quality-bar.md`). The exception is a brand whose
-  documented style is illustration.
+- **A render delivered with cheap craft, on any route.** Recognise it:
+  objects that fall without weight, flat fills where light and
+  material are expected, no depth of field, no motion blur, stiff
+  timing, hard aliased edges, and a clean set of measures with no one
+  able to say which reference piece it stands beside. Correct
+  legibility, safe zones and loudness are the floor and do not make it
+  finished. Instead: name which of the craft items above is missing,
+  fix it on the route chosen (a physics step, a light and a shadow, a
+  blur, an easing curve) or change the route for a reason of the job,
+  and have the piece laid beside its references by someone who did not
+  make it (`docs/standards/quality-bar.md`).
 - Generating a background that a gradient would serve.
 - Generating a shot that includes a logo or the product's label.
 - Spending the second attempt on wording when the model cannot do the
   action.
 - A generated clip left at its own grade next to client footage.
-- Deciding by taste rather than by the ladder.
+- Deciding by taste rather than by the job.

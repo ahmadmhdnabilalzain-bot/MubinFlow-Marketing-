@@ -1,7 +1,9 @@
 // Refusals for the scene-level kinds: joins, camera moves and finish
 // steps. Each says which entry, which property and what to change.
 import type { z } from 'zod';
-import { FINISHES, JOINS, MOVES } from './registry';
+import {
+  FINISHES, JOINS, MOVES, finishOf, joinOf, moveOf,
+} from './registry';
 import { propsSchema, withDefaults, type PropSpec } from './props';
 import type { Composition } from './schema';
 import type { Refusal } from './validate';
@@ -38,7 +40,7 @@ function ends(c: Composition, id: string) {
 
 function checkJoin(c: Composition, j: Composition['joins'][0]): Refusal[] {
   const where = `join "${j.id}" (${j.kind})`;
-  const def = JOINS[j.kind];
+  const def = joinOf(j.kind);
   if (!def) {
     return [{ where, message: `unknown join kind "${j.kind}"; known: `
       + `${known(JOINS) || 'none'}` }];
@@ -83,7 +85,7 @@ function checkMove(
   c: Composition, m: Composition['camera']['moves'][0],
 ): Refusal[] {
   const where = `camera move "${m.id}" (${m.kind})`;
-  const def = MOVES[m.kind];
+  const def = moveOf(m.kind);
   if (!def) {
     return [{ where, message: `unknown move kind "${m.kind}"; known: `
       + `${known(MOVES) || 'none'}` }];
@@ -105,7 +107,7 @@ function checkStep(
   c: Composition, f: Composition['finish'][0],
 ): Refusal[] {
   const where = `finish "${f.id}" (${f.kind})`;
-  const def = FINISHES[f.kind];
+  const def = finishOf(f.kind);
   if (!def) {
     return [{ where, message: `unknown finish kind "${f.kind}"; known: `
       + `${known(FINISHES) || 'none'}` }];

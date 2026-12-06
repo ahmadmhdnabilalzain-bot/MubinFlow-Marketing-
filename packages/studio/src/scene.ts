@@ -1,6 +1,6 @@
 // The frame function: composition and frame number in, nodes out.
 // Used by the page and by tests that need no browser.
-import { COMPONENTS } from './registry';
+import { componentOf } from './registry';
 import { resolveProps } from './component';
 import type { Composition } from './schema';
 import type { Ctx, FontRef, SourceInfo, StudioNode } from './node';
@@ -46,7 +46,7 @@ export function sceneAt(
   const boxes = boxesAt(c, frame);
   orderedClips(c).forEach((clip, z) => {
     if (frame < clip.from || frame > clip.to) return;
-    const def = COMPONENTS[clip.component];
+    const def = componentOf(clip.component);
     if (!def) throw new Error(`unknown component "${clip.component}"`);
     const ctx: Ctx = { clipId: clip.id,
       frame: frame - clip.from + clip.preroll,

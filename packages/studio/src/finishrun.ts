@@ -1,5 +1,5 @@
 // Runs a composition's finish steps on one output frame (a PNG).
-import { FINISHES } from './registry';
+import { finishOf } from './registry';
 import { resolveFinishProps, seedOf } from './finish';
 import { decodePng, encodePng, fromLinear, toLinear } from './pngcodec';
 import type { Composition } from './schema';
@@ -18,7 +18,7 @@ export function finishFrame(c: Composition, frame: number, png: Buffer)
   if (steps.length === 0) return png;
   let img = toLinear(decodePng(png));
   for (const s of steps) {
-    const def = FINISHES[s.kind];
+    const def = finishOf(s.kind);
     if (!def) throw new Error(`unknown finish kind "${s.kind}"`);
     img = def.apply(img, resolveFinishProps(def, s.props), {
       frame, canvas: c.canvas, fps: c.canvas.fps, seed: seedOf(s.id) });

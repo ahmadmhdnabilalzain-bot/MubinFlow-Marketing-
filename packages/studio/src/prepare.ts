@@ -3,7 +3,7 @@
 // asked to know (the picture behind their text).
 import fs from 'node:fs';
 import path from 'node:path';
-import { COMPONENTS } from './registry';
+import { COMPONENTS, componentOf } from './registry';
 import { orderedClips } from './scene';
 import { resolveProps } from './component';
 import { grayBytes, probe, run } from './media';
@@ -137,7 +137,7 @@ async function analyse(
   const all = orderedClips(c);
   const env = { canvas: c.canvas, safe: c.safe };
   for (const clip of all) {
-    const def = COMPONENTS[clip.component];
+    const def = componentOf(clip.component);
     if (!def) continue;
     const props = resolveProps(def, clip.props);
     const own = def.analyse?.(props);

@@ -7,8 +7,9 @@ Paths are under `skills/` unless they start `docs/`.
 
 ## 1. What the bar is for
 
-A piece passes only if a brand that leads its category could publish it
-beside its own work (`LEDGER.md` 4ab; owner direction 28). Everything
+A piece passes only if the five leading companies of the client's field
+in the world would put it on their own page (`LEDGER.md` 4ab, 4ad;
+owner directions 28 and 30). Everything
 measured below (legibility, safe zones, loudness, file format, reading
 time) is the floor under that question, never the answer to it. The
 standard also sits above the leading Dubai agencies (direction 21) and
@@ -119,12 +120,12 @@ from it, none above its ceiling, none upscaled), `encoding-settings.md`;
 Any one refuses the piece whatever its total (blueprint 24.1). A check
 that cannot be run holds the piece.
 
-1. **The piece is not publishable by the category's leader.** Found by:
-   a reference sheet made before the piece is planned: three to five
-   named pieces by leading brands of the client's category and of the
-   UAE market, each with what was seen in it (how the product is shown,
-   real or drawn; light; texture; movement; people; pace; sound;
-   lettering); after the render, a side-by-side of frames of the piece
+1. **The piece would not go on the page of the field's top five.** Found
+   by: a reference sheet made before the piece is planned: three to five
+   named pieces by the leading companies of the client's field and of the
+   UAE market, each with what was seen in it (how the product is shown;
+   light; texture; movement; people; pace; sound; lettering); after the
+   render, a side-by-side of frames of the piece
    and of each reference at the same moments (first frame, product
    moment, end card). A viewer or a person who did not make the piece
    answers one question per axis (product reality, light and texture,
@@ -158,15 +159,18 @@ that cannot be run holds the piece.
 9. **Subtitles or on-screen text change the meaning.** Found by: `fc`
    items 19, 25; Arabic: the checker's back-translation.
 
-**The route follows the subject, not the tool.** A piece about a
-product, food, a place or a person is built on real or photoreal
-picture material (footage, photographs, or generated shots on the
-client's own pictures) with designed sound; code-rendering tools
-(HyperFrames, Remotion and the like) dress and assemble it. A piece
-about software, a service, an offer, an announcement or a figure may be
-motion graphics throughout and be finished work, held to the same
-reference test. A drawn stand-in for a subject that must be seen for
-real is refused, as is craft below the references, whatever the tool.
+**The route is the agent's choice for the job** (`LEDGER.md` 4ae).
+Code (the studio, HTML5 Canvas, SVG, Three.js, WebGL and GLSL,
+HyperFrames, Blender), filmed or photographed material, and generating
+services are routes among each other: none is the answer to
+everything and none is a sketch by nature. What is judged is the
+result beside its references, whatever the route. A piece is cheap or
+finished by its craft: movement that obeys weight and physics; light,
+shadow and material; depth of field; motion blur; pacing and easing;
+clean edges; colour and finish. A piece that lacks these is not
+finished, and until a viewer or a person has laid it beside its
+references it has no score for craft. A client's own product, place or
+person is shown as it is (compliance; `product-fidelity.md`).
 
 Always with a person (`person to confirm`, `inputs.md`): Arabic
 lettering on screen (`fc` item 21), the final listen of a paid broadcast

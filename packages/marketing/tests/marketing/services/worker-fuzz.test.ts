@@ -1,6 +1,10 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { workerHost } from "./worker-kit";
+import { INHERITED } from "./inherited";
+
+const inheritedValues = () => INHERITED.flatMap((s) => [s, { client: s,
+  action: s, artifact: s, platform: s, piece: s, id: s, kind: s, type: s }]);
 
 const CODES = ["invalid-input", "not-permitted", "unavailable", "not-found",
   "not-waiting"];
@@ -24,6 +28,13 @@ describe("every method, with anything", () => {
           expect(typeof r.ok, name).toBe("boolean");
           if (!r.ok) expect(CODES).toContain(r.code);
         }), { numRuns: 150 });
+      }
+      for (const [name, method] of methods) {
+        for (const input of inheritedValues()) {
+          const r = await method(input);
+          expect(typeof r.ok, name).toBe("boolean");
+          if (!r.ok) expect(CODES).toContain(r.code);
+        }
       }
       expect(h.conn.callLog()).toEqual([]);
     });

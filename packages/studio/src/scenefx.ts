@@ -1,6 +1,6 @@
 // The scene-level kinds at a frame: the camera and the joins turned
 // into box effects per clip, and the nodes a join draws over both.
-import { JOINS, MOVES } from './registry';
+import { joinOf, moveOf } from './registry';
 import { resolveJoinProps, type JoinEnv } from './join';
 import {
   cameraBox, combineStates, resolveMoveProps, type CameraState,
@@ -17,7 +17,7 @@ export const windowProgress = (f: number, at: number, frames: number)
 /** The camera at a frame: every move whose window holds it, combined. */
 export function cameraAt(c: Composition, frame: number): CameraState {
   const states = c.camera.moves.flatMap((m) => {
-    const def = MOVES[m.kind];
+    const def = moveOf(m.kind);
     if (!def || frame < m.from || frame > m.to) return [];
     const frames = m.to - m.from + 1;
     const env = { fps: c.canvas.fps, canvas: c.canvas, safe: c.safe,
@@ -42,7 +42,7 @@ export function joinsAt(c: Composition, frame: number): JoinFrame {
   const add = (id: string, b: BoxEffect) =>
     boxes.set(id, [...(boxes.get(id) ?? []), b]);
   for (const j of c.joins) {
-    const def = JOINS[j.kind];
+    const def = joinOf(j.kind);
     if (!def) continue;
     const env: JoinEnv = { fps: c.canvas.fps, canvas: c.canvas,
       safe: c.safe, frames: j.frames };

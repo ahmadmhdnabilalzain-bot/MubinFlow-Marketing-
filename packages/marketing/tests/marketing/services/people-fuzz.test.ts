@@ -4,6 +4,7 @@ import {
   marketingPlan, marketingQueue, marketingSwitches,
 } from "../../../src/marketing";
 import { plannedRig, storePost } from "./people-kit";
+import { INHERITED } from "./inherited";
 
 const walk = (o: object) => Object.entries(o)
   .filter(([, v]) => typeof v === "function") as
@@ -27,6 +28,8 @@ function services(r: any) {
     ...walk(marketingSwitches(ports))];
 }
 
+const inheritedValues = () => INHERITED.flatMap((s) => [s, { client: s,
+  action: s, artifact: s, platform: s, piece: s, id: s, kind: s, type: s }]);
 const hostile = () => {
   const bomb = { get client(): string { throw new Error("x"); },
     get session(): string { throw new Error("x"); } };
@@ -47,7 +50,8 @@ describe("no method throws, whatever it is given", () => {
           expect(typeof a?.ok, name).toBe("boolean");
           if (!a.ok) expect(typeof a.code, name).toBe("string");
         }), { numRuns: 40 });
-        for (const v of [...hostile(), null, undefined, 0, "x", [], {}]) {
+        for (const v of [...hostile(), null, undefined, 0, "x", [], {},
+          ...inheritedValues()]) {
           expect(typeof (await f(v)).ok, name).toBe("boolean");
         }
       }

@@ -1,7 +1,7 @@
 // Validation: a composition is refused with reasons a writer can act
 // on: which clip, which property, what is allowed.
 import type { z } from 'zod';
-import { COMPONENTS } from './registry';
+import { COMPONENTS, componentOf } from './registry';
 import { resolveProps, schemaOf, type ComponentDef } from './component';
 import { compositionSchema, type Composition } from './schema';
 import { checkScene } from './validate-scene';
@@ -96,7 +96,7 @@ function checkClips(c: Composition): Refusal[] {
       out.push({ where, message: `frames ${clip.from} to ${clip.to}: `
         + `"to" must be at least "from" and under ${c.canvas.frames}` });
     }
-    const def = COMPONENTS[clip.component];
+    const def = componentOf(clip.component);
     if (!def) {
       out.push({ where, message: `unknown component "${clip.component}"; `
         + `known: ${Object.keys(COMPONENTS).join(', ')}` });
@@ -124,7 +124,7 @@ const HANDOVER = 6;
 type AnyClip = Composition['tracks'][0]['clips'][0];
 
 function bandOfClip(c: Composition, clip: AnyClip) {
-  const def = COMPONENTS[clip.component];
+  const def = componentOf(clip.component);
   if (!def?.band) return null;
   const props = resolveProps(def, clip.props);
   try {

@@ -52,6 +52,10 @@ A family is a folder, `src/families/<id>/`, and nothing else:
   family live in its folder.
 - tests in `tests/families/<id>/`.
 
+Look kinds up by an id that comes from a composition only with
+`componentOf`, `joinOf`, `moveOf` and `finishOf` (own keys only, so
+"toString" is unknown, not a crash).
+
 Never touch: `src/families/index.ts`, `src/registry.ts`,
 `src/runtime.ts`, `src/schema.ts`, `src/validate.ts`,
 `src/validate-scene.ts`, `src/scene.ts`, `src/scenefx.ts`,
@@ -190,11 +194,12 @@ return SVG nodes (below).
 - Every family worker looks at full-size frames of real pictures
   before reporting: crop a frame at full size, read it, and say what is
   cheap. A contact sheet hides exactly the faults that matter.
-- A component that sits on a picture carries its own protection (the
-  soft plate of `src/scrim.ts`, via `plateFor`), sized to its own
-  block, so the protection follows the text. Provide `band(props,
-  env)` so the renderer can measure the picture behind it and the
-  validator can keep clips clear of each other (48 px).
+- A component no longer lays its own plate on a picture (`LEDGER.md`
+  4ai withdraws the floating plate of round 2): read 4ai for what
+  protects type instead, and do not add a plate or a local blur.
+  Provide `band(props, env)` so the renderer can measure the picture
+  behind the text and the validator can keep clips clear of each other
+  (48 px).
 - Anything that changes on whole frames (a number, a word, a page)
   must use `Math.round(ctx.frame)`, never the fractional frame: motion
   blur samples fractional frames and would average two values.

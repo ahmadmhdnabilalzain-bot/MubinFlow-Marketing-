@@ -23,6 +23,18 @@ export function demoConnectorTests() {
       expect(h.callLog().map((l) => l.outcome)).toEqual(["acted",
         "replayed"]);
     });
+    it.each(["toString", "constructor", "__proto__", "hasOwnProperty",
+      "valueOf"])("refuses a boost on the platform named %s", async (name) => {
+      const { host, client } = await seededHost();
+      const c = host.ports.connector, w = host.capabilities.worker;
+      const p = (await c.publish(w, client, { idempotencyKey: K(1),
+        post: post(client) })) as any;
+      const boost = (platform: string) => c.boost(w, client, {
+        idempotencyKey: K(2), platform, total: "50.00",
+        platformPostId: p.platformPostId, amount: "10.00" } as any);
+      const unknown = await boost("no-such-platform");
+      await expect(boost(name)).resolves.toEqual(unknown);
+    });
     it("makes no call at all when the capability is not offered",
       async () => {
         const { host, client } = await seededHost();
