@@ -18,7 +18,8 @@ Copywriter drafts from the topics and constraints.
 - Sign-off: `account-manager`, YYYY-MM-DD
 
 ## Purpose and mix
-- The strategy objective the content serves, in one line.
+- The strategy objective the content serves, in one line, with its
+  number and date.
 - Stage split table: Stage | Share % | Reason (reach, consideration,
   conversion, retention; the shares sum to 100%).
 - Platforms table: Platform | Job | Languages.
@@ -41,10 +42,11 @@ Copywriter drafts from the topics and constraints.
 - Table: Hypothesis | Metric | Stop rule.
 
 ## Voice notes
-- Tone, words to use and avoid, Arabic approach, mandatory elements.
+- Tone; words to use; words to avoid; Arabic approach; mandatory
+  elements. One line each.
 
 ## Not making
-- Formats or topics ruled out, each with the reason.
+- One line per format or topic ruled out, each with its reason.
 
 ## Open items
 | Item | Owner | Due |

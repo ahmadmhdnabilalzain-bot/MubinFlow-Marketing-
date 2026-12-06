@@ -15,11 +15,7 @@ client names stay confidential, so cases are anonymised.
 ## Purpose and mix
 - Objective: 25 qualified leads a month (turnover at least AED 3 million,
   discovery call booked) at no more than AED 900 each on AED 12,000 of
-  media, from 8 today. Economics on contribution
-  ([measurement](../../measurement/SKILL.md) pack, unit economics file):
-  22% of qualified leads become clients, so AED 900 per lead is AED 4,091
-  per client against lifetime contribution of 30,000 x 3.4 x 52% = AED
-  53,040; 25 leads mean about 5.5 clients a month.
+  media, from 8 today.
 - Stage split table:
 
 | Stage | Share % | Reason |
@@ -87,8 +83,7 @@ client names stay confidential, so cases are anonymised.
 
 ### Pillar D, "How we work"
 - Purpose: put faces and standards to the firm, with an Arabic summary for
-  owners who prefer it. Example headline (with gloss): "ضريبة الشركات: ما
-  الذي يتغير على شركتك؟" ("Corporate tax: what changes for your company?").
+  owners who prefer it.
 - Proof sources: client tenure of 3.4 years on average, team profiles,
   reply-time record.
 - Formats: team profile posts, a short video from the managing partner,
@@ -129,12 +124,20 @@ client names stay confidential, so cases are anonymised.
 | Carousel beats single image | qualified replies | 4 weeks |
 
 ## Voice notes
-- Plain, precise, dated; Hessa is the voice. No fear tactics about
+- Tone: plain, precise, dated; Hessa is the voice.
+- Words to use: plain, precise, dated. Words to avoid: fear tactics about
   penalties; never state a penalty figure unless the source does.
+- Arabic approach: an Arabic summary for owners who prefer it (from
+  pillar D).
+- Mandatory elements: "checked on" with a date and a source link (from
+  pillar A).
 
 ## Not making
-- Tax advice for specific cases in public posts; client logos;
-  "guaranteed savings" claims; trend memes.
+- Tax advice for specific cases in public posts: it needs a full brief
+  and a partner's sign-off.
+- Client logos: client names stay confidential.
+- "Guaranteed savings" claims: no promise of a tax outcome.
+- Trend memes: they do not fit the plain, precise voice.
 
 ## Open items
 | Item | Owner | Due |
