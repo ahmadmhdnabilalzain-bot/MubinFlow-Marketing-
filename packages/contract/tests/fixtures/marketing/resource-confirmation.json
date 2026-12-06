@@ -32,7 +32,7 @@
     "reviews": [],
     "openItems": [
       {
-        "item": "Second copy reviewer named",
+        "item": "Second reviewer for copy named",
         "owner": "creative-director",
         "due": "2026-12-18"
       },
@@ -104,10 +104,8 @@
         "decidedBy": "project-manager"
       },
       {
-        "who": {
-          "person": "copy reviewer"
-        },
-        "role": "review",
+        "who": "creative-director",
+        "role": "copy",
         "availableHours": {
           "value": 10,
           "unit": "hours"
@@ -120,12 +118,14 @@
           "value": 90,
           "unit": "percent"
         },
-        "decision": "add reviewer",
-        "decidedBy": "creative-director"
+        "decision": "add one",
+        "decidedBy": {
+          "person": "Samira Haddad, director"
+        }
       },
       {
         "who": "web-developer",
-        "role": "booking page",
+        "role": "page",
         "availableHours": {
           "value": 28,
           "unit": "hours"
@@ -143,7 +143,7 @@
       },
       {
         "who": "ppc-specialist",
-        "role": "paid media",
+        "role": "paid",
         "availableHours": {
           "value": 8,
           "unit": "hours"
@@ -161,7 +161,7 @@
       },
       {
         "who": {
-          "person": "Dr Reem (client)"
+          "person": "Dr Reem, medical director"
         },
         "role": "claims",
         "availableHours": {
@@ -176,7 +176,7 @@
           "value": 75,
           "unit": "percent"
         },
-        "decision": "fix slots",
+        "decision": "slots",
         "decidedBy": "account-manager"
       }
     ],
@@ -220,9 +220,7 @@
           }
         },
         {
-          "role": {
-            "person": "copy reviewer"
-          },
+          "role": "creative-director",
           "month1": {
             "value": 6,
             "unit": "hours"
@@ -268,7 +266,7 @@
         },
         {
           "role": {
-            "person": "Dr Reem (client)"
+            "person": "Dr Reem, medical director"
           },
           "month1": {
             "value": 3,
@@ -380,7 +378,7 @@
           "secondAdmin": "account-manager"
         },
         {
-          "asset": "shared folder",
+          "asset": "folder",
           "owner": "operations-manager",
           "secondAdmin": "account-manager"
         }
@@ -393,7 +391,8 @@
           "granted": "2026-12-21",
           "expiry": {
             "notApplicable": "-"
-          }
+          },
+          "holder": "agent"
         },
         {
           "asset": "Business Profile",
@@ -402,7 +401,8 @@
           "granted": "2026-12-21",
           "expiry": {
             "notApplicable": "-"
-          }
+          },
+          "holder": "agent"
         },
         {
           "asset": "Google Ads",
@@ -411,16 +411,18 @@
           "granted": "2026-12-21",
           "expiry": {
             "notApplicable": "-"
-          }
+          },
+          "holder": "agent"
         },
         {
-          "asset": "shared folder",
+          "asset": "folder",
           "who": {
-            "person": "freelance videographer"
+            "person": "Hana Qureshi, editor"
           },
-          "role": "reader",
+          "role": "view",
           "granted": "2026-12-21",
-          "expiry": "2027-02-28"
+          "expiry": "2027-02-28",
+          "holder": "freelancer"
         }
       ]
     },

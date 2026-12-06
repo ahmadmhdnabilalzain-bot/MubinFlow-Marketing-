@@ -52,15 +52,17 @@ const PlatformBlock = z.strictObject({
 const Asset = z.strictObject({
   asset: text(1, 120),
   status: text(1, 200),
-  format: text(1, 120),
+  format: marketingKnown(text(1, 120)),
   qualityNote: marketingKnown(text(1, 300)),
   owner: MarketingOwner,
+  suppliedBy: marketingKnown(IsoDate),
 });
 
 const Missing = z.strictObject({
   item: text(1, 300),
   createdBy: MarketingOwner,
   ownedBy: text(1, 120),
+  by: IsoDate,
 });
 
 const Exception = z.strictObject({

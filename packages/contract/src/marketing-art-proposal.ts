@@ -71,6 +71,10 @@ const Timeline = marketingOptionalSection({
   firstDeliverable: z.strictObject({ what: text(1, 200), date: IsoDate }),
   firstReport: IsoDate,
   reviewPoint: IsoDate,
+  reviewDecision: z.strictObject({
+    decision: text(1, 200),
+    measure: text(1, 200),
+  }),
 });
 
 const FeeLine = z.strictObject({
@@ -135,7 +139,7 @@ const Governance = marketingOptionalSection({
     client: marketingTable(MarketingPerson, { min: 1 }),
   }),
   meetingRhythm: z.strictObject({
-    who: text(1, 200),
+    who: z.array(MarketingOwner).min(2),
     length: MarketingMeasure,
     often: text(1, 120),
   }),
@@ -154,7 +158,7 @@ const Terms = marketingSection({
   renewal: text(1, 200),
   noticeDays: z.number().int().min(0),
   termination: text(1, 300),
-  exitHandoverDays: z.number().int().min(0),
+  exitHandoverWorkingDays: z.number().int().min(0),
   ownership: marketingProse(500),
   toolLicence: text(1, 300),
   confidentiality: text(1, 300),
