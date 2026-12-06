@@ -1,0 +1,104 @@
+# Motion graphics and titles
+
+Read when building lower thirds, name cards, on-screen text, simple
+animation or logo stings. Arabic and bilingual rules are in
+[arabic-titles.md](arabic-titles.md). Safe zones per platform are in
+[platform-specs](../platform-specs/SKILL.md). Output: a title sheet
+([artifacts-sound-and-delivery.md](artifacts-sound-and-delivery.md)).
+After Effects is one example of a tool that holds these controls;
+every rule here can be written as numbers for any editor or a
+code-driven renderer.
+
+## Title sheet first
+
+Write the sheet row for every piece of text before animating. A row
+is done when text, language, timing, box and style are all numbers
+and names. Proof-read by a person who reads the language.
+
+## Lower thirds and name cards
+
+- Show the first time a person speaks, for 3 to 4 seconds; 4 to 5 for
+  a long name or a bilingual card. Re-show only if the person returns
+  after 60 s or more. [judgment]
+- Two lines: name (larger) and role (smaller), 8 words or fewer
+  total; the role is the one that matters to this viewer.
+- Place it in the lower third of the frame inside the platform's safe
+  zone, clear of captions. Broadcast safe areas set the base: graphics
+  inside 5 per cent from every edge of the 16:9 frame. [S7] Platform
+  rules for vertical formats are in platform-specs.
+- Start the card 0.3 s after the person's first word, end it before
+  the next cut or 0.3 s after the last word.
+- No emoji or decorations in a name card for a regulated sector.
+
+## On-screen text
+
+- Support the audio; do not repeat it word for word (captions are the
+  exception; see video-production captions.md).
+- Hold time: 0.3 s plus 0.25 s a word in English, 0.3 s plus 0.3 s a
+  word in Arabic, minimum 1 s. [judgment]
+- Size: for a 1080-pixel-wide frame, body text no smaller than 44
+  pixels; hooks 64 to 96 pixels. [judgment]
+- Contrast: white on a 60 to 80 per cent dark bar, or a thin outline;
+  check against accessibility.md in video-production. Do not place
+  text over a busy moving area.
+- Lines: 2 lines at most, 28 to 32 characters a line for vertical
+  video. [judgment]
+- Numbers, prices and legal lines are copied from the approved copy
+  and checked word for word at the end (final-check.md).
+
+## Simple animation and easing
+
+- Animate in 6 to 12 frames and out in 4 to 8 frames at 24 to 30
+  fps. [judgment] The out is shorter than the in.
+- Motion should accelerate out of rest and slow into rest. Use
+  ease-out for entrances and ease-in for exits; linear looks
+  mechanical.
+- Slide distance 40 to 120 pixels; scale from 92 to 100 per cent; a
+  fade of 6 frames alone is enough.
+- Overshoot (a small bounce) only for playful brands, 5 per cent at
+  most.
+- One kind of motion per video; keep one easing curve across the
+  series.
+- No more than 2 simultaneous animated items.
+- Flashing: avoid more than 3 flashes in any one second and large
+  high-contrast flashing areas; broadcast guidance on seizures exists
+  (ITU-R BT.1702). [S17] A person checks the finished file.
+
+## Timing to speech
+
+- A title that names a thing appears 0.1 to 0.2 s before the word or
+  on it, never after. A title that states a claim appears on the
+  word.
+- Lock to the transcript times: `in = word start - 3 frames`;
+  `out = word end + hold`.
+- Animate on the beat of speech phrases, not music, when speech
+  carries the content.
+
+## Logo stings and end cards
+
+- Logo on screen by the end of the first value moment; sting no
+  longer than 1 s in adverts and 2 s in long videos. [judgment]
+- A final end card holds 1 to 1.5 s for a call to action (structure.md).
+- Use the logo files as supplied; do not redraw or recolour. A
+  brand file holds the clear space and the minimum size; if none
+  exists, ask the client.
+
+## Templates
+
+- Build a template with named, editable fields (text, colour hex, in
+  and out frames, language). One template per kind: name card,
+  headline, price, call to action, end card.
+- Store templates in the client's project template folder
+  (media-management.md) with a version.
+- A template carries its fonts and licences: a font needs a licence
+  for video and for each client; confirm before use.
+- Test every template with the longest name in the client's staff
+  list and with an Arabic line.
+
+## Failure modes
+
+- A long name wraps to three lines: set shrink-to-fit with a floor of
+  36 pixels, then shorten.
+- A title behind the platform's interface (buttons, caption bar).
+- A template that breaks with Arabic: test before delivery.
+- Over-animation: more motion than words; cut it.

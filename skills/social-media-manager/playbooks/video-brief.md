@@ -4,8 +4,9 @@
 
 A calendar slot needs a reel, TikTok or Short. Output: `video-brief`,
 signed off by the Creative Director. Production craft is in the
-[video production pack](../../video-production/SKILL.md); this file is
-the briefing job.
+[video production pack](../../video-production/SKILL.md); editing craft
+is in the [video editing pack](../../video-editing/SKILL.md); this file
+is the briefing job.
 
 ## Inputs
 

@@ -16,7 +16,10 @@ description: >-
 # Video production
 
 Used by the social media manager, creative director, graphic designer
-and copywriter. Sizes, lengths and safe zones are not here: see
+and copywriter. The craft of editing (takes, rhythm, sound, colour,
+titles, export, final check) is in
+[video-editing](../video-editing/SKILL.md). Sizes, lengths and safe
+zones are not here: see
 [platform-specs](../platform-specs/SKILL.md). UAE culture and calendar:
 [uae-market](../uae-market/SKILL.md). Advertising law and platform ad
 policy: [compliance](../compliance/SKILL.md). Measurement of video
@@ -106,8 +109,9 @@ paid or sent to real people waits for a person's release.
   client or an expert speaks to camera.
 - [Creator and customer content](ugc-and-rights.md): read when briefing
   a creator or reusing a customer's video.
-- [Editing](editing.md): read when writing edit instructions or
-  reviewing a cut.
+- [Editing for the shoot](editing.md): read when planning what a shoot
+  must hand to the edit; the editing craft is in
+  [video-editing](../video-editing/SKILL.md).
 - [Captions and subtitles](captions.md): read when producing Arabic or
   English captions or subtitle files.
 - [Music and sound](music-and-sound.md): read when choosing music,

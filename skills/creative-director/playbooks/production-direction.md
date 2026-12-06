@@ -9,7 +9,8 @@ illustration, a set, or generated assets.
 
 `creative-direction`, `video-brief`, shot list, budget, talent and
 location plans. For technique, see
-[video-production](../../video-production/SKILL.md).
+[video-production](../../video-production/SKILL.md); for editing and
+the final check, [video-editing](../../video-editing/SKILL.md).
 
 ## Steps
 

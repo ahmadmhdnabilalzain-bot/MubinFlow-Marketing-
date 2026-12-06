@@ -1,0 +1,226 @@
+# Questions
+
+Factual questions an agent must answer from the `video-editing` pack.
+
+### Q1
+What programme loudness target does EBU R 128 set, and what tolerances
+apply?
+
+Expected answer: -23.0 LUFS; +-0.5 LU normally, +-1.0 LU where the
+target cannot practically be reached (live); +-0.2 LU allowed in
+quality control for measurement error. [S1]
+File: `loudness-standards.md`
+
+### Q2
+What are the EBU parameters for adverts and promos?
+
+Expected answer: Programme loudness -23.0 LUFS, maximum short-term
+loudness -18.0 LUFS (+5 LU), true peak at most -1 dBTP; loudness range
+is not applicable. [S2]
+File: `loudness-standards.md`
+
+### Q3
+What true-peak ceiling does R 128 set for production, with what
+tolerance?
+
+Expected answer: -1 dBTP, measurement tolerance +-0.3 dB; distribution
+systems may need lower. [S1]
+File: `loudness-standards.md`
+
+### Q4
+How does a BS.1770 integrated loudness measurement gate the signal?
+
+Expected answer: Absolute gate at -70 LUFS, relative gate 10 LU below
+the level that passes the first gate, on 400 ms blocks overlapping 75
+per cent. [S4]
+File: `loudness-standards.md`
+
+### Q5
+What are momentary and short-term loudness windows?
+
+Expected answer: Momentary 400 ms, short-term 3 s, both ungated.
+[S4]
+File: `loudness-standards.md`
+
+### Q6
+Does any social platform publish one loudness target, and what should
+the agent aim at?
+
+Expected answer: None is confirmed in the sources; deliver about -14
+LUFS integrated with true peak at -1 dBTP or lower, as judgement; use
+platform-specs if a figure exists there. [judgment]
+File: `loudness-standards.md`
+
+### Q7
+What did the ITU report list for North American broadcast loudness,
+and what must the agent do about it?
+
+Expected answer: A/85 at -24 LKFS with a tolerance of 2 and -2 dB true
+peak; A/85 was revised in July 2026, so read the current text before
+delivery. [S10][S11]
+File: `loudness-standards.md`
+
+### Q8
+What range does the AES recommend for streaming and file playback?
+
+Expected answer: Between -16 and -20 LKFS. [S10]
+File: `loudness-standards.md`
+
+### Q9
+A client's broadcaster gives a delivery specification and it differs
+from the recommendation. Which wins?
+
+Expected answer: The broadcaster's own specification; one published
+file spec makes programme loudness and maximum true peak mandatory and
+other values guidance. [S23]
+File: `loudness-standards.md`
+
+### Q10
+Which colour space is recommended for SDR uploads to a major video
+platform, and what happens if a tag is missing?
+
+Expected answer: BT.709; a missing or wrong tag makes players guess and
+colour shifts (washed out or neon). [S20]
+File: `export-and-delivery.md`
+
+### Q11
+Give the container, video codec, audio codec and sample rate in one
+platform's recommended upload settings.
+
+Expected answer: MP4, H.264 (High profile, progressive, 4:2:0), AAC-LC,
+48 kHz, moov atom at the front, no edit lists. [S20]
+File: `export-and-delivery.md`
+
+### Q12
+At what frame rate should a video be exported?
+
+Expected answer: The frame rate it was recorded and edited at; do not
+convert 24 to 30 for a platform; deinterlace interlaced content for
+progressive platforms. [S20]
+File: `export-and-delivery.md`
+
+### Q13
+What is the recommended video bit rate for 1080p SDR at standard frame
+rates in that platform guidance?
+
+Expected answer: 8 Mbps (12 Mbps for high frame rates); stereo audio
+384 kbps. [S20]
+File: `export-and-delivery.md`
+
+### Q14
+How much of a 16:9 broadcast frame is the graphics safe area?
+
+Expected answer: Graphics inside 5 per cent from the edges; action
+safe area 3.5 per cent. [S7]
+File: `motion-and-titles.md`
+
+### Q15
+Which three things must be true before a video's loudness is reported
+as passed?
+
+Expected answer: It was measured on the exported file, with a named
+meter and its setting, and the integrated, true-peak and (for adverts)
+short-term numbers are written down against the target. [S4]
+File: `final-check.md`
+
+### Q16
+ARABIC: In a mixed Arabic and Latin line, how should a brand name or
+number be handled and how is the line direction set?
+
+Expected answer: Set direction explicitly per line (rtl); the Latin run
+is an isolated left-to-right run (bidi isolates or its own box); do not
+reverse letters by hand. [S25]
+File: `arabic-titles.md`
+
+### Q17
+ARABIC: Which text treatments break Arabic titles?
+
+Expected answer: Letter-spacing, letter-by-letter animation, italics
+or faux bold, and unmatched Arabic and Latin fonts; animate by word or
+line. [S26][judgment]
+File: `arabic-titles.md`
+
+### Q18
+ARABIC: What size relation and line height does the pack give for
+Arabic against Latin on one title?
+
+Expected answer: Arabic about 10 to 15 per cent larger; line height 1.3
+to 1.5 times the size. [judgment]
+File: `arabic-titles.md`
+
+### Q19
+What are the readiness inputs an agent needs to judge footage?
+
+Expected answer: Timed transcript with speakers, sampled frames, shot
+boundaries, loudness per clip (LUFS, dBTP, LU), clipping and silence
+detection, technical data; scopes for colour. [judgment]
+File: `inputs.md`
+
+### Q20
+A shot is only a proxy. Which judgements may be made on it?
+
+Expected answer: Story, rhythm, titles and sound; not colour, noise or
+focus, which need the originals. [S29]
+File: `media-management.md`
+
+### Q21
+How must files be copied at ingest?
+
+Expected answer: With a checksummed copy tool, not drag and drop, and
+three copies before the card is cleared. [S29][judgment]
+File: `media-management.md`
+
+### Q22
+JUDGEMENT: Two takes of a key line: one flat and clean, one with a
+smile and a fixable breath noise. Which and why?
+
+Expected answer: The smiling take; performance outranks fixable
+flaws; log both with reasons. [judgment]
+File: `choosing-takes.md`
+
+### Q23
+When is a line "cannot be saved" and what next?
+
+Expected answer: Speech under about 12 dB above a changing noise,
+heavy clipping, heavy echo or overlapping voices; a person re-records or
+the line is replaced by text. [judgment]
+File: `dialogue-cleanup.md`
+
+### Q24
+What spacing does the pack give for music under speech?
+
+Expected answer: Music 12 to 18 dB below the voice (20 dB for a calm
+wordy piece), ducked 6 to 10 dB with attack 50 to 100 ms and release
+300 to 600 ms. [judgment]
+File: `mixing-and-loudness.md`
+
+### Q25
+When must the agent not apply a look to footage?
+
+Expected answer: Products whose colour matters, before-and-after or
+clinical results, unmatched footage, or heavily re-encoded
+destinations; write `no look applied: <reason>`. [judgment]
+File: `colour-grading.md`
+
+### Q26
+How are skin tones judged on a vector scope?
+
+Expected answer: Skin of all tones lines up on the skin line near 123
+degrees; keep the average within about 10 degrees; no one preset for
+every person. [judgment]
+File: `colour-correction.md`
+
+### Q27
+What is the mono check for phone playback?
+
+Expected answer: Sum to mono; a drop of more than 3 LU compared with
+stereo signals phase trouble. [judgment]
+File: `mixing-and-loudness.md`
+
+### Q28
+When should the final check report "not checked"?
+
+Expected answer: Whenever the input needed was not supplied (for
+example, no loudness measurement or no frames); never "pass".
+[judgment]
+File: `final-check.md`
