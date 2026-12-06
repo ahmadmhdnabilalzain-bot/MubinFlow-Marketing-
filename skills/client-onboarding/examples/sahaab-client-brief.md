@@ -8,7 +8,7 @@
 - Sign-off: `account-manager`, 2026-12-07
 - Client approval: Faisal, operations manager, 2026-12-08, email
   thread "Brief v1: facts"
-- Release: agency account lead, 2026-12-07, level 1
+- Release: the agency's account lead, 2026-12-07, level 1
 
 Labels: S stated, O observed, A assumed. All names are fictional.
 
@@ -31,11 +31,13 @@ Labels: S stated, O observed, A assumed. All names are fictional.
 
 ## 2. People
 - Decision-maker: Dr Reem, medical director; prefers English (S).
-- Approver of content and ads: Dr Reem, 2 working days (S).
-- Day-to-day contact: Faisal, operations manager; English and Arabic;
-  reachable 10:00 to 18:00 (S).
-- Brand voice owner: Dr Reem (S).
-- Who can veto: Dr Reem, on any medical claim or image (S).
+- Approver of content and ads: Dr Reem, medical director; 2 working
+  days (S).
+- Day-to-day contact: Faisal, operations manager; speaks English and
+  Arabic; reachable 10:00 to 18:00 (S).
+- Brand voice owner: Dr Reem, medical director (S).
+- Who can veto: Dr Reem, medical director, on any medical claim or
+  image (S).
 
 ## 3. Business goal
 "We want the clinic full of the right new patients, and we want
@@ -61,28 +63,36 @@ trusts (S, Dr Reem).
   by 2026-12-11.
 
 ## 5. Budget
-- Media AED 25,000 a month; VAT basis Not known: Faisal confirms by
-  2026-12-09 (S).
-- Agency fee: per the proposal, AED 12,000 a month (S).
-- Platforms paid by the client's card on the client's accounts (S).
-- At the ceiling media buys about 96 booked consultations (25,000 /
-  260); 40 more are needed to reach 95.
-- Coverage 2.4 if all 55 current bookings are organic; below 1 if more
-  than 40 of them are already paid.
-- Verdict today: tight. The condition is the source split (Open items).
+- Media budget per month: AED 25,000 (S).
+- VAT basis: Not known: Faisal confirms by 2026-12-09.
+- Agency fee per month: AED 12,000, per the proposal (S).
+- Who pays the platforms: client card, on the client's accounts (S).
+- Results the media buys at the ceiling: 25,000 / 260 = 96 booked
+  consultations a month.
+- Extra results needed: 95 - 55 = 40 a month.
+- Coverage: 96 / 40 = 2.4, assuming all 55 current bookings are
+  organic (no paid history is known).
+- Verdict today: workable. The condition is that the 55 are organic;
+  if more than 40 of them came from paid, coverage falls below 1
+  (Open items).
 
 ## 6. Customers
-Women 24 to 45 in Dubai, Arabic and English speakers (S). Trigger: a
-skin concern after a social post or a friend's recommendation (S).
-Objection: fear of results and cost (S). A growing male segment for
-laser (S). Buyer and user are the same person (A).
+- Ideal customer: women aged 24 to 45 (S).
+- Where: Dubai (S).
+- Language: Arabic and English (S).
+- Trigger to buy: a skin concern after a social post or a friend's
+  recommendation (S, Dr Reem).
+- Main objection: fear of results and cost (S).
+- Second segment: men, a growing segment for laser (S).
+- Buyer versus user: the same person (A, to check at kickoff).
+- Source of these claims: stated, by Dr Reem and Faisal.
 
 ## 7. Competitors
 | Name | Site address | Kind | Why listed | Evidence |
-| Glow Jumeirah | glowjumeirah.example | Direct | Named by Faisal | O |
-| Lumen Dermatology | lumenderm.example | Direct | Ranks above Sahaab | O |
-| Pharmacy skincare | Not known: no single site | Indirect | Alternative | A |
-| Riyadh clinic | Not known: Dr Reem to name | Aspirational | Tone | S |
+| Glow Jumeirah | glowjumeirah.example | Direct | Named by Faisal | Search |
+| Lumen Dermatology | lumenderm.example | Direct | Ranks higher | Search |
+| Pharmacies | Not applicable: a category | Indirect | Substitute | Told |
+| Riyadh clinic | Not known: Dr Reem names it | Aspirational | Tone | Stated |
 
 ## 8. Offer and sales process
 - Price points: first visit AED 650 (S); treatment prices Not known:
@@ -90,15 +100,20 @@ laser (S). Buyer and user are the same person (A).
   on treatments (S).
 - Enquiries by phone and WhatsApp; two staff answer; opening hours
   assumed 10:00 to 21:00, Saturday to Thursday (A, to confirm).
-- Response time to an enquiry: from 25 minutes to 5 hours across the
-  last five WhatsApp enquiries (O).
+- Response time to an enquiry: 2 hours (the median of the last five
+  WhatsApp enquiries, observed); replies took from 25 minutes to 5
+  hours.
 - No CRM: bookings are written in a sheet (S).
 
 ## 9. Brand and assets
-Logo: raster only, no vector master (O). Photography: 40 images, 12 of
-usable size, no model releases on file (O). No brand guide; Instagram
-posts show a consistent clean tone (O). Content goes to Dr Reem for
-approval. Missing: before-and-after consent forms.
+- Logo: poor (raster only, no vector master) (O).
+- Photography: poor (40 images, 12 of usable size, no model releases)
+  (O).
+- Brand guide: missing (O). Consent forms for before-and-after
+  images: missing (S).
+- Tone of voice observed: consistent and clean on Instagram posts (O).
+- Approval route: Faisal checks facts, then Dr Reem approves every
+  medical claim and image (S).
 
 ## 10. Channels and history
 - Instagram 8,100 followers, two posts a week (O). Google Business
@@ -111,11 +126,14 @@ approval. Missing: before-and-after consent forms.
   event exists.
 
 ## 11. Baseline
-Taken 2026-12-06. Bookings 55 a month, booking sheet, August to
-October 2026 (trusted by hand count). Instagram 8,100 followers
-(trusted). Google Business Profile 4.3 stars, 212 reviews, six months
-of metrics exported. Search Console connected, 16 months exported. GA4
-event retention set to 14 months. Tracking class for bookings: broken.
+- Date taken: 2026-12-06.
+| Number | Value | Source and window | Tracking class |
+| Bookings | 55 a month | Booking sheet, 2026-08 to 2026-10 | trusted |
+| Instagram followers | 8,100 | Profile, 2026-12-06 | trusted |
+| Google reviews | 4.3 stars, 212 | Business Profile, 2026-12-06 | trusted |
+| Search clicks | Not known: from export | Search Console, 16 mo | partial |
+| Site visits | none: GA4 starts now | GA4 from 2026-12-06 | broken |
+| Booking events | 0 | GA4, page views only | broken |
 
 ## 12. Constraints and permits
 - Healthcare advertising rules are in the compliance pack (file
@@ -125,16 +143,18 @@ event retention set to 14 months. Tracking class for bookings: broken.
 - A doctor reviews all medical content (S).
 - Seasonality: laser demand peaks October to March (A, to check in
   the booking log).
-- Capacity limits: Not known: see section 4.
+- Capacity limits: Not known: doctor hours; Faisal gives them by
+  2026-12-11.
 - Blackout dates: Not known: Faisal lists clinic closures by
   2026-12-11.
 
 ## Open items
 | Item | Owner | Due |
-| Source split of 55 bookings (verdict tight) | Faisal | 2026-12-11 |
+| Split of the 55 bookings | Faisal, operations manager | 2026-12-11 |
 | Booking tracking broken | `marketing-analyst` | 2026-12-18 |
-| Ad licence number pending; no paid ads | Faisal | 2026-12-11 |
-| Slow lead reply; aim under 30 minutes | Faisal | 2026-12-11 |
+| Ad licence number; no ads before | Faisal, operations manager | 2026-12-11 |
+| Slow replies; aim under 30 min | Faisal, operations manager | 2026-12-11 |
+| VAT basis of the budget | Faisal, operations manager | 2026-12-09 |
 
 ## Hand-off
 | To | What they do next | By |
