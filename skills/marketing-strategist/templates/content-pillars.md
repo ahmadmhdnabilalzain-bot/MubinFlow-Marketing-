@@ -25,13 +25,15 @@ Copywriter drafts from the topics and constraints.
 
 ## Pillars
 - Pillar table: Pillar | Segment | Entry points | Stage | KPI | Target.
-  Three to five rows; each name is a customer situation.
-- Per pillar: purpose, proof sources, formats, ten topics, constraints
-  (claims, sign-offs, consent, language).
+  Three to five rows; each name is a customer situation. Stage is one
+  of reach, consideration, conversion, retention.
+- Per pillar, each present for every pillar: purpose, proof sources,
+  formats, ten topics, constraints (claims, sign-offs, consent,
+  language).
 
 ## Campaign ideas
-- Idea table: Idea | Organising idea | Entry point | Window (dates) |
-  Channels | KPI and baseline.
+- Idea table: Idea | Organising idea | Entry point | Start | End |
+  Channels | KPI and baseline. Start and end are dates (YYYY-MM-DD).
 - Score table: Idea | Reach | Fit | Proof | Effort | Sign-off risk, each
   scored 1 to 5.
 

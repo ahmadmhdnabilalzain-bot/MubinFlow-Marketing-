@@ -31,14 +31,17 @@ has a named section (see Hand-off).
 - Strengths proved today and weaknesses stated plainly.
 
 ## Funnel baseline
-- Stage table: stage, volume a month, rate %, source, grade, date.
+- Stage table: stage, volume a month, rate %, source, grade, date
+  (YYYY-MM-DD) of the figure.
 - How the baseline was rebuilt where tracking is absent, error margin.
 - Owned channels with last 90 days of numbers.
 
 ## Market and demand
 - Served market in one sentence; top-down and bottom-up size, as a range.
-- Search demand table: head term, language, monthly volume range, source.
-- Seasonality: monthly index for 12 months and the peak months.
+- Search demand table: head term, language, monthly volume low, high,
+  source; or "Not known:" and how it will be found.
+- Seasonality: monthly index for the 12 months, January to December,
+  each a number with 1.0 the average, and the peak months.
 - Category trend: growing, flat or shrinking, and why.
 
 ## Audience
@@ -70,8 +73,9 @@ has a named section (see Hand-off).
 ## Claims limits
 - Claims the client may make, each with the proof it needs.
 - Claims barred or restricted, with the rule's source.
-- Approval route, regulator and lead time in days.
-- Who signs off each claim (a person's role) and the compliance owner.
+- Approval route: name the regulator, and the lead time in days.
+- Who signs off each claim (a named person with their role) and the
+  compliance owner (a named person with their role).
 
 ## Method and limits
 - Methods used, sample sizes, date range, tools and their limits.

@@ -11,12 +11,12 @@
 - Sign-off: `account-manager`, 2026-12-09
 - Approval: `managing-director`, 2026-12-10
 - Client approval: Faisal, operations manager, 2026-12-11, signed PDF in
-  the client folder (Dr Reem signed the claims register)
+  the client folder (Dr Reem, medical director, signed the claims register)
 
 Appointment-based, regulated. Follows the
 [template](../templates/marketing-strategy.md). Unit economics follow the
-[measurement](../../measurement/SKILL.md) pack.
-Figures marked `[judgment]` are planning ranges, replaced by day-60 data.
+[measurement](../../measurement/SKILL.md) pack. Figures marked
+`[judgment]` are planning ranges, replaced by day-60 data.
 
 ## Page one: the strategy on a page
 - Situation: 55 consultations a month; goal 95 within six months at no
@@ -37,8 +37,8 @@ Figures marked `[judgment]` are planning ranges, replaced by day-60 data.
 | --- | --- | --- |
 | Booking and call tracking live | `marketing-analyst` | 2027-01-22 |
 | Mobile speed fix, Arabic pages | `web-developer` | 2027-02-05 |
-| Reply within 5 minutes rule | Faisal | 2027-01-15 |
-| Review drive, 212 to 350 | Faisal | 2027-04-05 |
+| Reply within 5 minutes rule | Faisal, operations manager | 2027-01-15 |
+| Review drive, 212 to 350 | Faisal, operations manager | 2027-04-05 |
 | Search live, then Meta lead ads | `performance-lead` | 2027-02-01 |
 
 - Total monthly budget: AED 25,000 media. First 30 days: tracking, pages,
@@ -52,43 +52,43 @@ Figures marked `[judgment]` are planning ranges, replaced by day-60 data.
 | Objective | Stage | Direction and size | Date |
 | --- | --- | --- | --- |
 | Acquire | Book | 55 to 95 bookings a month | 2027-06-30 |
-| Convert | Attend | show rate 72% to 80% | 2027-06-30 |
+| Convert | Attend | show rate 72 to 80 percent | 2027-06-30 |
 
 - KPI tree table:
 
 | KPI | Parent | Kind | Unit | Baseline | Measure name |
 | --- | --- | --- | --- | --- | --- |
-| Booked consultations | goal | lagging | count | 55 | bookings |
-| Cost per booking | goal | lagging | AED | Not known | cost per booked |
-|Qualified enquiries|Booked|leading|count/wk|Not known|CPL, qual. rate|
-| Enquiry-to-booking | Booked | leading | % | Not known | lead-to-cust. |
-| Show rate | Patients | lagging | % | 72 | show rate |
-| Treatment buyers | goal | lagging | count | 19 | patients |
+| Bookings a month | goal | lagging | count | 55 | bookings |
+|Cost per booking|goal|lagging|AED|Not known: calls|cost per booked|
+|Qualified leads a week|Bookings|leading|count|Not known: calls|qualified lead|
+|Lead-to-booking rate|Bookings|leading|percent|Not known: calls|booking rate|
+| Show rate | Patients | lagging | percent | 72 | show rate |
+| Treatment buyers a month | goal | lagging | count | 19 | patients |
 
-  Not known baselines come from tracking by 2027-01-22 (`measurement-plan` v2).
+  Not-known baselines (calls) are found by the call and booking tracking
+  live on 2027-01-22 (`measurement-plan` v2).
 - Targets table:
 
-| KPI | Floor | Target | Stretch | Date |
-| --- | --- | --- | --- | --- |
-| Booked consultations | 70 | 95 | 110 | 2027-06-30 |
-| Cost per booking, AED | 320 | 263 | 223 | 2027-06-30 |
-| Show rate, % | 74 | 80 | 85 | 2027-06-30 |
+| KPI | Floor | Target | Stretch | Date | Basis |
+| --- | --- | --- | --- | --- | --- |
+| Bookings a month | 70 | 95 | 110 | 2027-06-30 | bridge below |
+| Cost per booking, AED | 320 | 263 | 223 | 2027-06-30 | 25,000 / bookings |
+| Show rate, percent | 74 | 80 | 85 | 2027-06-30 | 72 today, reminders |
 
-  Basis: the ceiling is blended, all media over all bookings, paid and
-  non-paid. 25,000 / 260 = 96.2, so 97 bookings meet it; the base case
-  reaches 95 at AED 263 and misses by AED 3. The response-speed test is
-  how the plan closes the gap.
+  The ceiling is blended: all media over all bookings, paid and non-paid.
+  25,000 / 260 = 96.2, so 97 bookings meet it; the base case reaches 95 at
+  AED 263 and misses by AED 3. The response-speed test closes the gap.
 - Guardrails table:
 
 | Guardrail | Limit | Why |
 | --- | --- | --- |
-| Cost per booking, months 1-3 | AED 320 | calibration |
-| Claims rejected by Dr Reem | 0 | regulator |
+| Cost per booking, months 1 to 3 | AED 320 | calibration |
+| Claims rejected by the medical director | 0 | regulator |
 
 ## Audience and positioning
 - Target segments: women 24 to 45 in Dubai with a dated trigger (event,
   season change, persistent acne). Excluded: men for laser (a test, not a
-  target, until day 90: small volume); tourists (no repeat value).
+  target, until 2027-03-31: small volume); tourists (no repeat value).
 - Positioning statement: for women who want visible skin results without
   gimmicks, Sahaab is the doctor-led clinic in Jumeirah where Dr Reem's
   team plans treatment with a clear timeline and price, proved by doctor
@@ -111,9 +111,9 @@ Figures marked `[judgment]` are planning ranges, replaced by day-60 data.
 
 | Claim | Proof | Signed off by |
 | --- | --- | --- |
-| Doctor-led clinic | Licences | Dr Reem |
-| Treatment plan with timeline | Process page | Dr Reem |
-| No outcome promises, no superlatives | Rule | Dr Reem |
+| Doctor-led clinic | Licences | Dr Reem, medical director |
+| Treatment plan with timeline | Process page | Dr Reem, medical director |
+| No outcome promises or superlatives | Rule | Dr Reem, medical director |
 
   Before-and-after images: none until approved and consented, per the
   [compliance](../../compliance/SKILL.md) pack (healthcare advertising
@@ -127,7 +127,7 @@ Figures marked `[judgment]` are planning ranges, replaced by day-60 data.
 
 | Step | Days | Drop % | Evidence grade |
 | --- | --- | --- | --- |
-| Trigger to search | 0 | n/a | inferred |
+| Trigger to search | 0 | 0 | inferred |
 | Shortlist, check reviews | 3 | 50 | assumed |
 | Enquiry to booking | 1 | 55 | assumed |
 | Booking to attendance | 4 | 28 | measured |
@@ -138,14 +138,15 @@ Figures marked `[judgment]` are planning ranges, replaced by day-60 data.
 
 | Channel | Job | Segment | Message | KPI | AED/mo | Owner |
 | --- | --- | --- | --- | --- | --- | --- |
-|Search|Capture|Women 24-45|Reason 1-2|CPL|12,500|`ppc-specialist`|
-|Meta lead ads|Convert|Women 24-45|Reason 2-3|CPL|5,500|`ppc-specialist`|
-|Educational reach|Reach|Women 24-45|Promise|Reach|3,500|`social-media-manager`|
+| Search | Capture | Women | Reason 1-2 | CPL | 12,500 | `ppc-specialist` |
+|Meta lead ads|Convert|Women|Reason 2-3|CPL|5,500|`ppc-specialist`|
+|Educational reach|Reach|Women|Promise|Reach|3,500|`social-media-manager`|
 |WhatsApp recall|Retain|Patients|CTA|Rebook|1,500|`crm-email-specialist`|
 | Tests | Learn | Mixed | Varies | Lift | 2,000 | `performance-lead` |
-| Business Profile | Trust | Local | Reason 3 | Reviews | 0 | Faisal |
+|Business Profile|Trust|Local|Reason 3|Reviews|0|Faisal, operations manager|
 
-  Rows sum to AED 25,000 a month, the total monthly budget.
+  Rows sum to AED 25,000 a month, the total monthly budget. Segment
+  "Women" is women 24 to 45 in Dubai.
 - Rejected channels table:
 
 | Channel | Rule it failed | Reason |
@@ -154,11 +155,11 @@ Figures marked `[judgment]` are planning ranges, replaced by day-60 data.
 | Display | Learning volume | Too few conversions |
 
 ## Brand and activation balance
-- Split: about 70% conversion and 30% reach and trust (the reach lines
-  are 14% media plus reviews and doctor content); search demand exists
-  and the geography is tight.
-- Evidence grade: assumed. The general 60:40 finding is UK award data
-  and does not decide this case [S29].
+- Split: about 70 percent conversion and 30 percent reach and trust (the
+  reach lines are 14 percent of media plus reviews and doctor content);
+  search demand exists and the geography is tight.
+- Evidence grade: assumed. The general 60:40 finding is UK award data and
+  does not decide this case [S29].
 
 ## Budget and forecast
 - Funnel table:
@@ -170,47 +171,49 @@ Figures marked `[judgment]` are planning ranges, replaced by day-60 data.
 | Booked to attended | 72% | fixture | measured |
 | Attended to treatment | 48% | fixture | measured |
 
-- Unit economics on contribution (method: the
-  [measurement](../../measurement/SKILL.md) pack, unit economics file): booked
-  to patient is 0.72 x 0.48 = 34.6%.
-  At AED 263 per booking the cost per new patient is AED 761 (AED 752 at
-  the AED 260 ceiling). Twelve-month contribution per patient is 4,200 x
-  60% = AED 2,520, using treatment margin as contribution [assumption],
-  3.3 times the cost. "Pays for itself" is per attended consultation:
-  media AED 365 (263 / 0.72) against first-visit contribution of AED
-  390 (650 x 60%), also on treatment margin; per patient the cost is
-  recovered over the twelve months. Payback: AED 761 / (2,520 / 12 =
-  AED 210 a month) = 3.6 months.
-- Revenue bridge (bookings, not AED; month 6):
+- Contribution per sale: AED 2,520 per patient over twelve months (4,200
+  x 60 percent treatment margin, used as contribution [assumption]); per
+  attended first visit AED 390 (650 x 60 percent).
+- Break-even return on ad spend: 1.67 (1 / 0.60), on twelve-month patient
+  value.
+- Target cost per customer: AED 761 per new patient at AED 263 per booking
+  (263 / 0.3456, booked to patient 0.72 x 0.48); AED 752 at the AED 260
+  ceiling (measurement pack, unit economics file).
+- Payback months: 3.6 (761 / 210 contribution a month, 2,520 / 12). "Pays
+  for itself" per attended consultation: media AED 365 (263 / 0.72)
+  against AED 390 first-visit contribution.
+- Revenue bridge table (bookings a month, month 6):
 
-| Scenario | Line | Bookings |
-| --- | --- | --- |
-| Base | Search 12,500 / 7 = 1,790 clicks | 56 |
-| Base | Meta 5,500 / 70 = 79 leads, 22% | 17 |
-| Base | WhatsApp recall | 8 |
-| Base | Reviews, referrals, direct | 14 |
-| Base | Total, AED 263 each | 95 |
-| Pessimistic | CPC 10: 1,250 clicks, 88 enq, 38% | 33 |
-| Pessimistic | Meta 17, recall 8, other 14; AED 347 | 72 |
-| Optimistic | CPC 6: 2,083 clicks, 146 enq, 50% | 73 |
-| Optimistic | Meta 17, recall 8, other 14; AED 223 | 112 |
+| Scenario | Line | Unit | Amount |
+| --- | --- | --- | --- |
+| Base | Search 12,500 / 7 = 1,790 clicks, 7%, 45% | bookings | 56 |
+| Base | Meta 5,500 / 70 = 79 leads, 22% | bookings | 17 |
+| Base | WhatsApp recall | bookings | 8 |
+| Base | Reviews, referrals, direct | bookings | 14 |
+| Base | Total, AED 263 each | bookings | 95 |
+| Pessimistic | Search CPC 10: 1,250 clicks, 38% | bookings | 33 |
+| Pessimistic | Meta 17, recall 8, other 14 | bookings | 39 |
+| Pessimistic | Total, AED 347 each | bookings | 72 |
+| Optimistic | Search CPC 6: 2,083 clicks, 50% | bookings | 73 |
+| Optimistic | Meta 17, recall 8, other 14 | bookings | 39 |
+| Optimistic | Total, AED 223 each | bookings | 112 |
 
 - Binding constraint: enquiry-to-booking rate and response speed; five
   points on it across 125 search enquiries and 79 Meta leads adds 10
-  bookings. Lifting show rate to 80% adds 8 attendees and 4 treatment
-  buyers at no media cost.
+  bookings. Lifting show rate to 80 percent adds 8 attendees and 4
+  treatment buyers at no media cost.
 - Decision triggers table:
 
 | Trigger | Number | Action |
 | --- | --- | --- |
 | Cost per booking, 2 weeks | under AED 240 | scale 20% |
-| Cost per booking, 2 weeks | AED 240-320 | hold |
+| Cost per booking, 2 weeks | AED 240 to 320 | hold |
 | Cost per booking, 4 weeks | over AED 320 | stop, review |
 
 ## Offer and pricing
-- Entry consultation with a transparent price and a programme plan, not
-  a discount on injectables (regulated claims). Cost: none beyond
-  doctor time; test against the standard consultation.
+- Entry consultation with a transparent price and a programme plan, not a
+  discount on injectables (regulated claims). Cost: none beyond doctor
+  time; test against the standard consultation.
 
 ## Test-and-learn agenda
 - Assumptions table:
@@ -234,16 +237,16 @@ Figures marked `[judgment]` are planning ranges, replaced by day-60 data.
 | Men for laser | Small segment converts | CPL | 2027-04-15 |
 
 ## Reporting rhythm
-- Weekly check Monday; client update every second Thursday with Faisal;
-  day-45 review 2027-02-15 and day-90 review 2027-04-30, decided by the
-  Account Manager with Faisal and Dr Reem.
+- Weekly check on Mondays; client update every second Thursday with
+  Faisal; day-45 review 2027-02-15 and day-90 review 2027-04-30, decided
+  by `account-manager` with Faisal and Dr Reem.
 
 ## Open items
 | Item | Owner | Due |
 | --- | --- | --- |
-| Lodge regulator approval for ads | Faisal | 2027-01-08 |
+| Lodge regulator approval for ads | Faisal, operations manager | 2027-01-08 |
 | Meta lead ads wait for approval | `performance-lead` | 2027-02-01 |
-| Doctor time for content | Dr Reem | 2027-01-15 |
+| Doctor time for content | Dr Reem, medical director | 2027-01-15 |
 | Tracking live before any spend | `marketing-analyst` | 2027-01-22 |
 | Base misses ceiling by AED 3 | `account-manager` | 2027-02-15 |
 

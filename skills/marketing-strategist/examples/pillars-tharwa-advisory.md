@@ -16,18 +16,18 @@ client names stay confidential, so cases are anonymised.
 - Objective: 25 qualified leads a month (turnover at least AED 3 million,
   discovery call booked) at no more than AED 900 each on AED 12,000 of
   media, from 8 today. Economics on contribution
-  ([measurement](../../measurement/SKILL.md)
-  pack, unit economics file): 22% of qualified leads become clients, so
-  AED 900 per lead is AED 4,091 per client against lifetime contribution of
-  30,000 x 3.4 x 52% = AED 53,040; 25 leads mean about 5.5 clients a month.
+  ([measurement](../../measurement/SKILL.md) pack, unit economics file):
+  22% of qualified leads become clients, so AED 900 per lead is AED 4,091
+  per client against lifetime contribution of 30,000 x 3.4 x 52% = AED
+  53,040; 25 leads mean about 5.5 clients a month.
 - Stage split table:
 
 | Stage | Share % | Reason |
 | --- | --- | --- |
-| Reach and trust | 45 | most buyers not in market |
-| Education and proof | 30 | 30 to 60 day cycle |
+| Reach | 45 | most buyers not in market |
+| Consideration | 30 | 30 to 60 day cycle |
 | Conversion | 15 | capture rule-change searches |
-| Client retention | 10 | clients stay 3.4 years |
+| Retention | 10 | clients stay 3.4 years |
 
   The shares are `[judgment]`; the B2B reach lean follows [S31].
 - Platforms table:
@@ -44,53 +44,83 @@ client names stay confidential, so cases are anonymised.
 
 | Pillar | Segment | Entry points | Stage | KPI | Target |
 | --- | --- | --- | --- | --- | --- |
-| A Rule changes | Finance managers | new deadline | Capture | replies | 12/mo |
-| B Month-end close | Founders | switching provider | Proof | calls | 3/mo |
-|C Founder money|Founders|first free-zone year|Educate|downloads|30/mo|
-| D How we work | Owners | who will I deal with | Trust | CRM source | 40% |
+|A Rule changes|Finance managers|new deadline|conversion|replies|12 a month|
+|B Month-end close|Founders|switching provider|consideration|calls|3 a month|
+|C Founder money|Founders|first free-zone year|reach|downloads|30 a month|
+|D How we work|Owners|who will I deal with|retention|CRM source|40 percent|
 
-- Pillar A, "What changed and what you must do". Purpose: win the moment
-  a rule or deadline makes owners search. Proof: federal tax authority
-  pages and the partner's reading; example facts, dated at publication:
-  corporate tax is 0% up to AED 375,000 of taxable income and 9% above
-  [S18]; the mandatory VAT registration threshold is AED 375,000 [S19].
-  Formats: LinkedIn posts, two-minute explainers, a monthly email.
-  Topics: new deadlines, registration tests, filing steps, penalties
-  avoided by timing (no figures unless the source states them).
-  Constraints: every post shows "checked on" with a date and a source
+### Pillar A, "What changed and what you must do"
+- Purpose: win the moment a rule or deadline makes owners search.
+- Proof sources: federal tax authority pages and the partner's reading;
+  example facts, dated at publication: corporate tax is 0% up to AED
+  375,000 of taxable income and 9% above [S18]; the mandatory VAT
+  registration threshold is AED 375,000 [S19].
+- Formats: LinkedIn posts, two-minute explainers, a monthly email.
+- Ten topics: new filing deadlines; who must register for corporate tax;
+  who must register for VAT; what the AED 375,000 thresholds mean; filing
+  steps; records to keep; free-zone company treatment; late-registration
+  risk (no figure unless the source states it); what changed this month;
+  questions to ask an adviser.
+- Constraints: every post shows "checked on" with a date and a source
   link; stale posts retire after 90 days; no promise of a tax outcome.
-- Pillar B, "Inside a month-end close". Purpose: show the competence behind
-  the bookkeeping promise. Proof: anonymised case, checklists, turnaround
-  times. Formats: carousels, short video by the senior accountant.
-  Constraints: client names confidential; cases cleared by the client.
-- Pillar C, "Founder money questions". Purpose: own entry points such as
-  "first year of a free zone company" and "cash flow before tax".
-  Formats: guides, short Q&A, partner webinars. Constraints: dated facts.
-- Pillar D, "How we work". Purpose: put faces and standards to the firm,
-  with an Arabic summary for owners who prefer it. Example headline (with
-  gloss): "ضريبة الشركات: ما الذي يتغير على شركتك؟" ("Corporate tax: what
-  changes for your company?").
+
+### Pillar B, "Inside a month-end close"
+- Purpose: show the competence behind the bookkeeping promise.
+- Proof sources: anonymised case, checklists, turnaround times.
+- Formats: carousels, short video by the senior accountant.
+- Ten topics: the close checklist; bank reconciliation; accruals;
+  receivables ageing; VAT return preparation; payroll cut-off; fixed-asset
+  register; closing-day timeline; common errors found; reports a founder
+  should see.
+- Constraints: client names confidential; cases cleared by the client.
+
+### Pillar C, "Founder money questions"
+- Purpose: own entry points such as "first year of a free zone company"
+  and "cash flow before tax".
+- Proof sources: partner experience and dated authority pages.
+- Formats: guides, short Q&A, partner webinars.
+- Ten topics: first-year accounts; cash flow before tax; paying yourself;
+  when to register for VAT; separating personal and business money;
+  budgeting; invoicing terms; what to keep for an audit; hiring an
+  accountant; year-end checklist.
+- Constraints: dated facts; no advice for a specific case in public.
+
+### Pillar D, "How we work"
+- Purpose: put faces and standards to the firm, with an Arabic summary for
+  owners who prefer it. Example headline (with gloss): "ضريبة الشركات: ما
+  الذي يتغير على شركتك؟" ("Corporate tax: what changes for your company?").
+- Proof sources: client tenure of 3.4 years on average, team profiles,
+  reply-time record.
+- Formats: team profile posts, a short video from the managing partner,
+  an Arabic summary page.
+- Ten topics: who answers your call; how onboarding works; the monthly
+  rhythm; reply times; partner profile; team credentials; how we price;
+  how we handle a deadline; what clients say (anonymised); how we leave a
+  client well.
+- Constraints: no client names or logos; no guaranteed outcomes.
 
 ## Campaign ideas
 - Idea table:
 
-| Idea | Organising idea | Entry point | Window | Channels | KPI |
-| --- | --- | --- | --- | --- | --- |
-|Tax-ready|Checklist, call|new deadline|01-11 to 02-12|LinkedIn, CRM|20 calls|
-|Partners|Partner pack|introductions|04-01 to 06-30|meetings|5 intros|
-|Wake-up|Four emails|rule changes|12-14 to 01-15|CRM|40 replies|
+|Idea|Organising idea|Entry point|Start|End|Channels|KPI, baseline|
+| --- | --- | --- | --- | --- | --- | --- |
+|Tax-ready|Checklist|deadline|2027-01-11|2027-02-12|LinkedIn|20 calls, 8|
+|Partners|Partner pack|introduction|2027-04-01|2027-06-30|meetings|5 intros, 0|
+|Wake-up|Four emails|rule change|2026-12-14|2027-01-15|CRM|40 replies, 0|
 
-  Windows are in 2027 unless the wake-up (2026-12-14 to 2027-01-15) and
-  the first idea (2027-01-11 to 2027-02-12) are read in full. Baseline:
-  8 qualified leads a month. The wake-up needs consent
-  confirmed first (see [compliance](../../compliance/SKILL.md)).
+  Organising ideas: a checklist plus a 20-minute call for firms with AED 3
+  million or more turnover; a partner pack for banks and lawyers; a
+  four-email sequence to the CRM. Baselines: 8 qualified leads a month, 0
+  introductions and 0 replies tracked so far.
+  The wake-up needs consent confirmed first (see
+  [compliance](../../compliance/SKILL.md)).
 - Score table:
 
 | Idea | Reach | Fit | Proof | Effort | Sign-off risk |
 | --- | --- | --- | --- | --- | --- |
-| Tax-ready in 30 days | 4 | 5 | 4 | 3 | 2 |
-| Referral partners | 3 | 4 | 4 | 3 | 1 |
-| Dormant contacts | 3 | 4 | 3 | 2 | 3 |
+| Tax-ready | 4 | 5 | 4 | 3 | 2 |
+| Partners | 3 | 4 | 4 | 3 | 1 |
+| Wake-up | 3 | 4 | 3 | 2 | 3 |
 
 ## Test slate
 | Hypothesis | Metric | Stop rule |
@@ -109,9 +139,9 @@ client names stay confidential, so cases are anonymised.
 ## Open items
 | Item | Owner | Due |
 | --- | --- | --- |
-| Partner checks every tax post | Hessa | 2027-01-11 |
-| Consent check on the CRM contacts | Arjun | 2026-12-14 |
-| Anonymised cases cleared by clients | Arjun | 2027-01-08 |
+| Partner checks every tax post | Hessa, managing partner | 2027-01-11 |
+| Consent check on the CRM contacts | Arjun, business development | 2026-12-14 |
+|Anonymised cases cleared by clients|Arjun, business development|2027-01-08|
 | Retire tax posts after 90 days | `social-media-manager` | 2027-04-11 |
 
 ## Hand-off

@@ -36,11 +36,11 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | Action | Owner | Date |
 | --- | --- | --- |
 | Klaviyo flows to consented contacts | `crm-email-specialist` | 2027-01-08 |
-| Subscription pause, skip, 10% bundle | Layla | 2027-01-22 |
+| Subscription pause, skip, 10% bundle | Layla, founder | 2027-01-22 |
 | Arabic pages for the top 10 products | `web-developer` | 2027-01-29 |
 | Gift-box landing page | `cro-specialist` | 2027-02-05 |
 | Meta prospecting with creator content | `ppc-specialist` | 2027-01-15 |
-| WhatsApp confirmation of cash orders | Omar | 2027-01-15 |
+| WhatsApp confirmation of cash orders | Omar, operations | 2027-01-15 |
 
 - Total monthly budget: AED 35,000 media. First 30 days: flows,
   tracking, consent check, creator briefs.
@@ -60,27 +60,28 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 
 | KPI | Parent | Kind | Unit | Baseline | Measure name |
 | --- | --- | --- | --- | --- | --- |
-| Revenue | goal | lagging | AED/mo | 210,000 | revenue |
-| Marketing efficiency | goal | lagging | ratio | Not known | MER |
-| New customers | Revenue | leading | count | Not known | new customers |
-| Cost per new customer | MER | leading | AED | Not known | CAC |
-| 90-day reorder rate | Revenue | lagging | % | 34 | 90-day reorder |
-| Subscription revenue | Revenue | lagging | AED/mo | 37,800 | revenue |
-| Cash refusal rate | Revenue | lagging | % | 14 | refund and return |
+| Revenue a month | goal | lagging | AED | 210,000 | revenue |
+| Marketing efficiency | goal | lagging | ratio | Not known: spend | MER |
+|New customers a month|Revenue|leading|count|Not known: Shopify|new customers|
+| Cost per new customer | MER | leading | AED | Not known: Meta | CAC |
+| 90-day reorder rate | Revenue | lagging | percent | 34 | 90-day reorder |
+| Subscription revenue a month | Revenue | lagging | AED | 37,800 | revenue |
+| Cash refusal rate | Revenue | lagging | percent | 14 | refund and return |
 
-  Not known baselines come from `measurement-plan` v2 by 2027-01-15; the
-  media-only efficiency today is 6.0 (210,000 / 35,000).
+  Not-known baselines are found by 2027-01-15: total marketing spend from
+  the books (media-only efficiency today is 6.0, 210,000 / 35,000), new
+  customers from Shopify, and cost per customer from the Meta account.
 - Targets table:
 
-| KPI | Floor | Target | Stretch | Date |
-| --- | --- | --- | --- | --- |
-| Revenue, AED | 332,000 | 400,000 | 455,000 | 2027-09-06 |
-| Marketing efficiency | 7.4 | 8.9 | 10.1 | 2027-09-06 |
-| Cost per new customer | 71.80 | 60 | 50 | 2027-09-06 |
-| Subscription revenue, AED | 77,800 | 100,000 | 112,800 | 2027-09-06 |
+| KPI | Floor | Target | Stretch | Date | Basis |
+| --- | --- | --- | --- | --- | --- |
+|Revenue a month, AED|332,000|400,000|455,000|2027-09-06|bridges below|
+| Marketing efficiency | 7.4 | 8.9 | 10.1 | 2027-09-06 | revenue / 45,000 |
+| Cost per new customer, AED | 71.80 | 60 | 50 | 2027-09-06 | 90-day recovery |
+|Subscription revenue, AED|77,800|100,000|112,800|2027-09-06|bridges below|
 
-  Basis: bridges below; the client's own minimum efficiency is 4. For cost
-  per customer the floor is the worst acceptable value.
+  The client's own minimum efficiency is 4. For cost per customer the
+  floor is the worst acceptable value.
 - Guardrails table:
 
 | Guardrail | Limit | Why |
@@ -116,15 +117,15 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 
 | Claim | Proof | Signed off by |
 | --- | --- | --- |
-| Roasted within five days of delivery | Dispatch log | Omar |
-| Pause or skip any time | Product flow | Layla |
+| Roasted within five days of delivery | Dispatch log | Omar, operations |
+| Pause or skip any time | Product flow | Layla, founder |
 
 ## Journey and channel plan
 - Journey map table:
 
 | Step | Days | Drop % | Evidence grade |
 | --- | --- | --- | --- |
-| Discover to site visit | 0 | 97 | assumed |
+| Discover to site visit | 0 | 0 | assumed |
 | Visit to first order | 3 | 97 | assumed |
 | First to second order | 90 | 66 | measured |
 | Second order to subscription | 30 | 90 | inferred |
@@ -167,33 +168,37 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | 90-day reorder | 34% | fixture | measured |
 | Email consent on record | 6,100 of 9,400 | fixture | measured |
 
-- Unit economics on contribution: contribution per order AED 53.59;
-  break-even return on ad spend 2.58; first-order loss at AED 60 is AED
-  6.41. 90-day contribution per customer is 1.34 x 53.59 = AED 71.80
-  (monthly AED 23.93), the ceiling for cost per new customer. Payback
-  (measurement formula: cost over monthly contribution): AED 60 gives
-  2.5 months, AED 50 gives 2.1, AED 90 gives 3.8, beyond 90 days.
+- Contribution per sale: AED 53.59 per order (38.8 percent of AED 138),
+  after goods, card fee, delivery, packaging and the expected refusal cost
+  of AED 5.45 [fixture].
+- Break-even return on ad spend: 2.58 (138 / 53.59).
+- Target cost per customer: AED 60; the ceiling is AED 71.80, the 90-day
+  contribution per customer (1.34 x 53.59, with 34 percent reordering in
+  90 days). The first-order loss at AED 60 is AED 6.41.
+- Payback months: cost over monthly contribution per customer (AED 23.93,
+  71.80 / 3): AED 60 gives 2.5, AED 50 gives 2.1, AED 90 gives 3.8, beyond
+  90 days (measurement pack, unit economics file).
 - Revenue bridge, AED a month, from today's 210,000 (subscriptions
   37,800). Refusals: 3.9% of placed orders bring no revenue. Acquisition
   spend is AED 32,000 of the AED 35,000 media; AED 3,000 retargets.
 
-| Scenario | Line | AED |
-| --- | --- | --- |
-| Base | New customers, 533 at AED 60 | 70,700 |
-| Base | Reorders 25,000 plus win-back 10,000 | 35,000 |
-| Base | Subscriptions, to 100,000 | 62,200 |
-| Base | Gifting and organic | 22,100 |
-| Base | Total added; revenue 400,000 | 190,000 |
-| Pessimistic | New customers, 356 at AED 90 | 47,100 |
-| Pessimistic | Reorders 16,700 plus win-back 3,300 | 20,000 |
-| Pessimistic | Subscriptions | 40,000 |
-| Pessimistic | Gifting and organic | 15,000 |
-| Pessimistic | Total added; revenue 332,100 | 122,100 |
-| Optimistic | New customers, 640 at AED 50 | 84,900 |
-| Optimistic | Reorders 30,000 plus win-back 15,000 | 45,000 |
-| Optimistic | Subscriptions | 75,000 |
-| Optimistic | Gifting and organic | 40,000 |
-| Optimistic | Total added; revenue 454,900 | 244,900 |
+| Scenario | Line | Unit | Amount |
+| --- | --- | --- | --- |
+| Base | New customers, 533 at AED 60 | AED | 70,700 |
+| Base | Reorders 25,000 plus win-back 10,000 | AED | 35,000 |
+| Base | Subscriptions, to 100,000 | AED | 62,200 |
+| Base | Gifting and organic | AED | 22,100 |
+| Base | Total added; revenue 400,000 | AED | 190,000 |
+| Pessimistic | New customers, 356 at AED 90 | AED | 47,100 |
+| Pessimistic | Reorders 16,700 plus win-back 3,300 | AED | 20,000 |
+| Pessimistic | Subscriptions | AED | 40,000 |
+| Pessimistic | Gifting and organic | AED | 15,000 |
+| Pessimistic | Total added; revenue 332,100 | AED | 122,100 |
+| Optimistic | New customers, 640 at AED 50 | AED | 84,900 |
+| Optimistic | Reorders 30,000 plus win-back 15,000 | AED | 45,000 |
+| Optimistic | Subscriptions | AED | 75,000 |
+| Optimistic | Gifting and organic | AED | 40,000 |
+| Optimistic | Total added; revenue 454,900 | AED | 244,900 |
 
 - Efficiency: total marketing AED 45,000 (media 35,000; email platform
   2,500, creator fees and seeding 5,000, content 2,500). Base 400,000 /
@@ -250,10 +255,10 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | Item | Owner | Due |
 | --- | --- | --- |
 | Reconcile platform sales to Shopify | `marketing-analyst` | 2027-01-15 |
-| Test fulfilment above 12,000 orders | Omar | 2027-01-15 |
+| Test fulfilment above 12,000 orders | Omar, operations | 2027-01-15 |
 | Confirm consent for 6,100 addresses | `crm-email-specialist` | 2026-12-20 |
 | Stop rule: cost above AED 71.80 | `performance-lead` | 2027-01-15 |
-| Cap promotions at three a year | Layla | 2027-01-15 |
+| Cap promotions at three a year | Layla, founder | 2027-01-15 |
 
 ## Hand-off
 | To | What they do next | By |
