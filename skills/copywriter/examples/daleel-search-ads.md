@@ -19,7 +19,9 @@ and must be re-read in `platform-specs` before loading [S11].
   searching on a phone in the afternoon heat.
 - **Stage**: solution to product aware (they search a service and a
   city). Evidence: query contains a service and a place.
-- **Single action**: send the WhatsApp booking message.
+- **Single action**: send the WhatsApp booking message. Only 46 per
+  cent of leads become booked jobs, so the ad must pull people who
+  can be booked: area and window are named in the copy.
 - **Language**: English ad group and Arabic ad group, each its own ad.
 
 ## Voice-of-customer evidence

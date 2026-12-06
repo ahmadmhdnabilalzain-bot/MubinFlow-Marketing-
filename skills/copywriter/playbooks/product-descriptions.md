@@ -16,8 +16,9 @@ voice guide, the platform's field limits.
    client, never invented. Done when each product has a fact block.
 2. **Find the reader's question.** For each product, the top three
    questions from reviews, chats and returns reasons. Returns are a
-   copy signal: a cash-on-delivery return often means the product
-   did not match what was expected. Done when each question has an
+   copy signal: at Rimal, 14 per cent of cash-on-delivery orders are
+   refused at the door, so state size, strength, roast date and the
+   delivery call in the copy to cut mismatch. Done when each question has an
    answer in the text.
 3. **Write the first line as the benefit and a differentiator**, not
    the product name again. Done when it would not fit another product.

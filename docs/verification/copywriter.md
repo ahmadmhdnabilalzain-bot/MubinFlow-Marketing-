@@ -5,7 +5,7 @@
 - `skills/copywriter/`: 39 Markdown files: `SKILL.md` (router), 10
   playbooks, 15 frameworks, 1 template (`copy-deliverable`), 6 worked
   examples across all four fixture clients, 3 checklists,
-  `uae.md`, `tools.md` and `sources.md` (37 sources).
+  `uae.md`, `tools.md` and `sources.md` (81 sources).
 - `evals/copywriter/`: `scenarios.md` and `scenarios-2.md` (11
   scenarios) and `rubric.md`.
 
@@ -39,7 +39,8 @@
 
 ## Checks
 
-- `node tools/validate-pack.mjs skills/copywriter`: PASS.
+- `node tools/validate-pack.mjs skills/copywriter`: PASS except the
+  accepted `sources.md` length failure.
 - `node tools/check-lines.mjs`: PASS.
 
 ## What remains
@@ -52,8 +53,12 @@
   convention, Arabic spelling variants and hashtag conventions, flag
   commercial-use wording, sale-permit procedure, telemarketing and SMS
   details, and the status of dialect rules in advertising.
-- The sources file holds 37 entries, the most the file limit allows;
-  further sources read during research are not included.
+- `sources.md` holds all 81 verified sources, so it exceeds the old
+  300-line file limit; the checker reports that one length failure.
+- Second pass: key figures re-read on opened pages (Dubai medical
+  advertising standard, Gmail and Yahoo sender rules, WhatsApp template
+  categories, responsive search ad limits, UAE consumer protection and
+  public holidays pages); `SKILL.md` gained `## Acting alone`.
 - Arabic text in examples has not been reviewed by a native speaker.
 - No Arabic readability check exists in the pack; the English formula
   does not apply.

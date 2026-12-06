@@ -81,10 +81,10 @@ from the brief, and the claims the client can prove.
   write "Laser hair removal in Jumeirah", not "Tired of your
   embarrassing hair?" [S12].
 - **Arabic ads**: write natively, not from the English
-  ([Arabic copy](arabic-copy-and-transcreation.md)). Note that
-  double-width languages count differently in some search fields; read
-  the current rule in `platform-specs` rather than assume that
-  Arabic counts one per character [S11].
+  ([Arabic copy](arabic-copy-and-transcreation.md)). The help page says
+  characters in double-width languages (Korean, Japanese, Chinese)
+  count as 2 and does not list Arabic [S11]; read the current counting
+  rule for Arabic in `platform-specs` and check in the ad preview.
 
 ## Quality gate
 

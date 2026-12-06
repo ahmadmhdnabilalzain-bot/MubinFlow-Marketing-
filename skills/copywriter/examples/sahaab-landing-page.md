@@ -125,6 +125,17 @@ and matched by targeting [unverified as a convention]. Where the male
 laser segment is addressed, a separate masculine version is needed.
 Route: original Arabic, all fields, not translated.
 
+## Reminder template (WhatsApp, utility)
+
+Only 72 per cent of booked consultations attend, so the confirmation
+page promises a reminder. Template, utility category, sent after a
+booking the patient made: "Hello {{1}}, your Sahaab consultation is
+booked for {{2}} at {{3}}. Reply 1 to confirm or 2 to change the time."
+Arabic: "أهلاً {{1}}، تم حجز استشارتك في عيادة سحاب يوم {{2}} الساعة
+{{3}}. أرسلي 1 للتأكيد أو 2 لتغيير الموعد." It contains no promotion,
+so it stays utility [S16]. Gloss: your consultation is booked for date
+and time; reply 1 to confirm or 2 to change.
+
 ## Claims log
 
 - "Doctor-led", "under the doctor's supervision": Dr Reem confirms the
