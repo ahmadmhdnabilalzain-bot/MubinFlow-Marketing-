@@ -30,22 +30,31 @@ export async function rig(more: object = {}) {
   const finance = { record: async (_c: string, e: unknown) => {
     books.push(e); return marketingOk({ kept: true, note: "kept" });
   } };
-  const ports = { ...host.ports, finance };
+  const say: { charge?: object; read?: object } = {};
+  const real = host.ports.payments;
+  const bend = (x: any, o?: object) => (x.ok && o
+    ? { ...x, charge: { ...x.charge, ...o } } : x);
+  const payments = { ...real,
+    charge: async (...a: Parameters<typeof real.charge>) =>
+      bend(await real.charge(...a), say.charge),
+    readCharge: async (...a: Parameters<typeof real.readCharge>) =>
+      bend(await real.readCharge(...a), say.read) };
+  const ports = { ...host.ports, finance, payments };
   const settings = settingsWith(more);
   const meter = marketingMeter(ports, settings);
   const billing = marketingBilling(ports, host.capabilities.billing,
     settings);
   const sign = (who: object, c: string | null = client) =>
     (host.ports.identity.signIn(who, c) as any).session as string;
-  const cards = new Map<string, string>();
-  const card = async (c = client) => {
-    if (cards.has(c)) return cards.get(c) as string;
-    const s: any = await host.ports.payments.saveCard(c,
-      { providerRef: "pm_demo_a1" });
-    cards.set(c, s.cardRef);
-    return s.cardRef as string;
+  const cards = new Map<string, Promise<string>>();
+  const card = (c = client) => {
+    if (!cards.has(c)) {
+      cards.set(c, host.ports.payments.saveCard(c,
+        { providerRef: "pm_demo_a1" }).then((s: any) => s.cardRef));
+    }
+    return cards.get(c) as Promise<string>;
   };
-  return { host, client, books, ports, meter, billing, sign, card,
+  return { host, client, books, ports, say, meter, billing, sign, card,
     owner: sign(OWNER), member: sign(MEMBER), operator: sign(OPERATOR, null),
     settings };
 }

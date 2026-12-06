@@ -5,10 +5,13 @@ import {
   MarketingPlanApproval, MarketingTopUp, type MarketingOperatorSettings,
   type MarketingSigner,
 } from "@payroll/contract";
-import { marketingTopUpPrice } from "@payroll/engine/marketing";
-import { marketingOk } from "../ports";
-import type { MarketingBillingCapability } from "../ports";
-import { marketingKeyedId, marketingNow } from "./common";
+import { marketingMoneyToFils, marketingTopUpPrice }
+  from "@payroll/engine/marketing";
+import { marketingOk, type MarketingBillingCapability } from "../ports";
+import {
+  marketingAuditNow, marketingDoor, marketingKeyedId, marketingNow,
+  marketingRefuseInternal, marketingSafely,
+} from "./common";
 import { marketingTake } from "./billing-charge";
 import { marketingHandleEvent } from "./billing-events";
 import { marketingRefundCharge } from "./billing-refund";
@@ -17,96 +20,171 @@ import {
   marketingBillingRefuse, type MarketingBillingAnswer,
   type MarketingBillingEnv, type MarketingBillingPorts,
 } from "./billing-types";
+import {
+  MarketingPlanIn, MarketingPlanStateIn, MarketingTopUpIn,
+} from "./input";
 
 export * from "./billing-types";
 
-/** A plan approval by the client owner. */
-export type MarketingPlanInput = {
-  session: string; client: string; id: string; period: string;
-  cardRef: string;
-  documents: { artifact: string; version: number }[];
-  standingReleases: string[];
-};
-
-/** A top-up the client owner asks for. */
-export type MarketingTopUpInput = {
-  session: string; client: string; id: string; period: string;
-  cardRef: string; reason: string;
-  pieces: { id: string; estimate: number }[];
-};
-
 type Who = { signer: MarketingSigner; now: string };
+type Env = MarketingBillingEnv;
+type PlanIn = ReturnType<typeof MarketingPlanIn.parse>;
+type TopIn = ReturnType<typeof MarketingTopUpIn.parse>;
 
 /** Makes billing; only this factory takes the billing capability. */
 export function marketingBilling(
   ports: MarketingBillingPorts, cap: MarketingBillingCapability,
   settings: () => Promise<MarketingOperatorSettings>,
 ) {
-  const env = { ports, cap, settings };
-  const owner = async (session: string, client: string):
-    Promise<MarketingBillingAnswer<Who>> => {
-    const r = await ports.identity.require(session, client,
-      ["client-owner"]);
-    if (!r.ok) return marketingBillingRefuse(r.code, r.message);
-    const now = await marketingNow(ports);
-    return now.ok ? marketingOk({ signer: r.signer, now: now.instant })
-      : marketingBillingRefuse("no-clock", now.message);
-  };
+  const env: Env = { ports, cap, settings };
+  const guard = <R extends { ok: boolean }>(f: (i: unknown) => Promise<R>) =>
+    (i: unknown) => marketingSafely(() => f(i), marketingRefuseInternal);
   return {
     /** At a plan approval: one charge of the content budget, in full. */
-    async approvePlan(i: MarketingPlanInput) {
-      const who = await owner(i.session, i.client);
-      if (!who.ok) return who;
-      const held = await ports.store.get(i.client, "plan-approval", i.id);
-      const old = held.ok ? await ports.store.get(i.client, "charge",
-        held.record.charge) : null;
-      if (held.ok && old?.ok) {
-        return marketingOk({ charge: old.record, already: true });
-      }
-      return plan(env, i, who);
-    },
+    approvePlan: guard((i) => approvePlan(env, i)),
     /** A top-up: priced by the engine, charged the same way. */
-    async topUp(i: MarketingTopUpInput) {
-      const who = await owner(i.session, i.client);
-      return who.ok ? topUp(env, i, who) : who;
-    },
-    /** A refund by the operator, never above the charge. */
-    refund: (i: Parameters<typeof marketingRefundCharge>[1]) =>
-      marketingRefundCharge(env, i),
+    topUp: guard((i) => topUp(env, i)),
+    /** A refund by the operator, never above what is left of the charge. */
+    refund: guard((i) => marketingRefundCharge(env, i)),
     /** A signed event from the provider, applied once. */
-    event: (i: { payload: string; signature: string }) =>
-      marketingHandleEvent(env, i),
+    event: guard((i) => marketingHandleEvent(env, i)),
     /** Tells the client the next plan awaits approval. */
-    renewal: (i: Parameters<typeof marketingRenewalNotice>[1]) =>
-      marketingRenewalNotice(env, i),
+    renewal: guard((i) => marketingRenewalNotice(env, i)),
+    /** Whether a period's plan is in force: approved and paid. */
+    planInForce: guard((i) => planInForce(env, i)),
   };
 }
 
-type Env = MarketingBillingEnv;
+async function owner(e: Env, session: string, client: string):
+  Promise<MarketingBillingAnswer<Who>> {
+  const r = await e.ports.identity.require(session, client,
+    ["client-owner"]);
+  if (!r.ok) return marketingBillingRefuse(r.code, r.message);
+  const now = await marketingNow(e.ports);
+  return now.ok ? marketingOk({ signer: r.signer, now: now.instant })
+    : marketingBillingRefuse("no-clock", now.message);
+}
 
-async function plan(e: Env, i: MarketingPlanInput, w: Who) {
-  const budget = await e.ports.store.get(i.client, "period-budget", i.period);
+async function planInForce(e: Env, input: unknown):
+  Promise<MarketingBillingAnswer<{ inForce: boolean;
+    approval?: string }>> {
+  const d = marketingDoor(MarketingPlanStateIn, input);
+  if (!d.ok) return d;
+  const { client, period } = d.value;
+  const plans = await e.ports.store.list(client, "plan-approval",
+    (p) => p.period === period);
+  const charges = await e.ports.store.list(client, "charge");
+  if (!plans.ok || !charges.ok) {
+    return marketingBillingRefuse("store-failed", "cannot read");
+  }
+  const paid = new Set(charges.records.map((c) => c.record)
+    .filter((c) => c.state === "succeeded").map((c) => c.id));
+  const hit = plans.records.find((p) => paid.has(p.record.charge));
+  return marketingOk({ inForce: !!hit,
+    ...(hit ? { approval: hit.record.id } : {}) });
+}
+
+async function approvePlan(e: Env, input: unknown):
+  Promise<MarketingBillingAnswer<{ charge?: object; already?: boolean;
+    charged: boolean }>> {
+  const d = marketingDoor(MarketingPlanIn, input);
+  if (!d.ok) return d;
+  const i = d.value;
+  const who = await owner(e, i.session, i.client);
+  if (!who.ok) return who;
+  const budget = await e.ports.store.get(i.client, "period-budget",
+    i.period);
   if (!budget.ok) {
     return marketingBillingRefuse("no-budget", "no budget for the period");
   }
   const amount = budget.record.budgets.contentCreating;
+  const rule = await onePerPeriod(e, i);
+  if (rule) return rule;
+  if (marketingMoneyToFils(amount) === 0) {
+    await marketingAuditNow(e.ports, i.client,
+      { kind: "signer", signer: who.signer }, "charge", [i.id]);
+    return marketingOk({ charged: false });
+  }
+  const r = await plan(e, i, who, budget.record.budgets, amount);
+  return r.ok ? marketingOk({ ...r, charged: true }) : r;
+}
+
+/** Sends back the earlier answer for the same approval, or refuses a
+ * second approval in a period that has been charged. */
+async function onePerPeriod(e: Env, i: PlanIn):
+  Promise<MarketingBillingAnswer<{ charge?: object; already?: boolean;
+    charged: boolean }> | null> {
+  const plans = await e.ports.store.list(i.client, "plan-approval",
+    (p) => p.period === i.period);
+  const charges = await e.ports.store.list(i.client, "charge");
+  if (!plans.ok || !charges.ok) {
+    return marketingBillingRefuse("store-failed", "cannot read");
+  }
+  for (const { record: p } of plans.records) {
+    const c = charges.records.find((x) => x.record.id === p.charge)?.record;
+    if (!c || c.state === "failed") continue;
+    if (p.id === i.id && c.state !== "pending") {
+      return marketingOk({ charge: c, already: true, charged: true });
+    }
+    if (p.id !== i.id) {
+      return marketingBillingRefuse("period-already-charged",
+        "this period's plan is already charged; ask for a top-up");
+    }
+  }
+  return null;
+}
+
+async function plan(e: Env, i: PlanIn, w: Who,
+  budgets: { contentCreating: string; boostingAndOthers: string },
+  amount: string) {
   const multiplier = String((await e.settings()).multiplier);
-  const record = (charge: string) => ({ id: i.id, client: i.client,
-    period: i.period, approvedBy: w.signer, approvedAt: w.now,
-    budgets: budget.record.budgets, multiplier,
-    documents: i.documents, standingReleases: i.standingReleases, charge });
-  const chargeId = marketingKeyedId(i.client, "charge", i.id);
-  const ok = MarketingPlanApproval.safeParse(record(chargeId));
+  const chargeId = marketingKeyedId(i.client, "plan-charge", i.period,
+    i.cardRef);
+  const record = { id: i.id, client: i.client, period: i.period,
+    approvedBy: w.signer, approvedAt: w.now, budgets, multiplier,
+    documents: i.documents, standingReleases: i.standingReleases,
+    charge: chargeId };
+  const ok = MarketingPlanApproval.safeParse(record);
   if (!ok.success) {
     return marketingBillingRefuse("bad-input", "the approval is not whole");
   }
   return marketingTake(e, { client: i.client, signer: w.signer,
-    cardRef: i.cardRef, id: i.id, collection: "plan-approval", amount,
+    cardRef: i.cardRef, id: i.id, chargeId, amount,
+    key: `plan-${i.client}-${i.period}-${i.cardRef}`,
     part: { kind: "plan", planApproval: i.id,
-      contentCreatingBudget: amount }, record });
+      contentCreatingBudget: amount },
+    bind: (tx) => tx.create(i.client, "plan-approval", ok.data),
+    otherwise: async () => {
+      const mine = await e.ports.store.get(i.client, "plan-approval", i.id);
+      return mine.ok ? null : marketingBillingRefuse(
+        "period-already-charged",
+        "this period's plan is already charged; ask for a top-up");
+    } });
 }
 
-async function topUp(e: Env, i: MarketingTopUpInput, w: Who) {
+async function topUp(e: Env, input: unknown) {
+  const d = marketingDoor(MarketingTopUpIn, input);
+  if (!d.ok) return d;
+  const i = d.value;
+  const w = await owner(e, i.session, i.client);
+  if (!w.ok) return w;
+  const stored = await e.ports.store.get(i.client, "top-up", i.id);
+  const chargeId = marketingKeyedId(i.client, "top-up-charge", i.id,
+    i.cardRef);
+  if (stored.ok) {
+    const held = await e.ports.store.get(i.client, "charge", chargeId);
+    if (held.ok && held.record.state === "succeeded") {
+      return marketingOk({ charge: held.record, already: true });
+    }
+  }
+  const rec = stored.ok ? stored : await ask(e, i, w);
+  if (!rec.ok) return rec;
+  return charge(e, i, w, rec.record.amount, chargeId);
+}
+
+/** Prices a new top-up with the engine and stores it unpaid, so the
+ * price stays what it was when first asked. */
+async function ask(e: Env, i: TopIn, w: Who) {
   const day = await e.ports.clock.localDate();
   const rate = day.ok ? await e.ports.rates.rateOn(day.date) : null;
   if (!rate?.ok) return marketingBillingRefuse("no-rate", "no rate today");
@@ -115,18 +193,29 @@ async function topUp(e: Env, i: MarketingTopUpInput, w: Who) {
   if (!price.ok || price.priceFils === 0) {
     return marketingBillingRefuse("bad-amount", "nothing to charge");
   }
-  const record = (charge: string) => ({ id: i.id, client: i.client,
+  const rec = MarketingTopUp.safeParse({ id: i.id, client: i.client,
     period: i.period, amount: price.price, requestedBy: w.signer,
-    reason: i.reason, charge, requestedAt: w.now });
-  const ok = MarketingTopUp.safeParse(record(marketingKeyedId(i.client,
-    "charge", i.id)));
-  if (!ok.success) {
+    reason: i.reason, requestedAt: w.now });
+  if (!rec.success) {
     return marketingBillingRefuse("bad-input", "the top-up is not whole");
   }
+  const made = await e.ports.store.create(i.client, "top-up", rec.data);
+  if (!made.ok) return marketingBillingRefuse("store-failed", made.message);
+  return marketingOk({ record: rec.data, version: made.version });
+}
+
+async function charge(e: Env, i: TopIn, w: Who, amount: string,
+  chargeId: string) {
   return marketingTake(e, { client: i.client, signer: w.signer,
-    cardRef: i.cardRef, id: i.id, collection: "top-up",
-    amount: price.price, part: { kind: "top-up", topUp: i.id,
-      topUpAmount: price.price }, record });
+    cardRef: i.cardRef, id: i.id, chargeId, amount,
+    key: `top-up-${i.id}-${i.cardRef}`,
+    part: { kind: "top-up", topUp: i.id, topUpAmount: amount },
+    bind: async (tx) => {
+      const cur = await tx.get(i.client, "top-up", i.id);
+      if (!cur.ok) return cur;
+      return tx.replace(i.client, "top-up",
+        { ...cur.record, charge: chargeId }, cur.version);
+    } });
 }
 
 /** Billing. */

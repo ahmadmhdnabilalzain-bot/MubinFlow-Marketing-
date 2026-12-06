@@ -41,3 +41,22 @@ export const MarketingPaymentEvent = z.strictObject({
   verified: z.literal(true),
 });
 export type MarketingPaymentEvent = z.infer<typeof MarketingPaymentEvent>;
+
+/** Whether free text holds a run of 11 or more digits, with or without
+ * spaces and dashes: it could be a card number, so it is never kept. */
+export function marketingHoldsCardNumber(text: string): boolean {
+  return /(?:\d[ -]?){11,}/.test(text);
+}
+
+/** What was done for one provider event, kept so that it acts once.
+ * Key: the event's own id. */
+export const MarketingProcessedEvent = z.strictObject({
+  id: text(1, 120),
+  client: MarketingClientId,
+  providerRef: REF,
+  kind: MarketingPaymentEventKind,
+  effect: z.enum(["none", "succeeded", "failed", "noticed", "mismatch"]),
+  processedAt: Timestamp,
+});
+export type MarketingProcessedEvent =
+  z.infer<typeof MarketingProcessedEvent>;

@@ -53,7 +53,7 @@ describe("meter: cost entries", () => {
       .toMatchObject({ ok: false, code: "bad-input" });
     expect(await r.meter.recordCost(cost(r,
       { source: { type: "viewer", id: "x" } })))
-      .toMatchObject({ ok: false, code: "bad-source" });
+      .toMatchObject({ ok: false, code: "bad-input" });
   });
   it("takes a platform fee with no piece", async () => {
     const r = await rig();
@@ -133,7 +133,8 @@ describe("meter: position and funding", () => {
       const inbox: any = await r.host.ports.notify.list(r.client,
         { kind: "operator" });
       expect(inbox.items.map((x: any) => x.kind))
-        .toContain("funding-advice");
+        .toEqual(["operator-advice"]);
+      expect(inbox.items[0].refersTo).toContain("funding-advice");
       expect(r.host.ports.payments.effects()).toBe(0);
       const f: any = await r.host.ports.store.get(r.client,
         "provider-funding", "2026-12");

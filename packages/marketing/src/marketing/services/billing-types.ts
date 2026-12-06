@@ -11,14 +11,17 @@ import { marketingRefuse } from "../ports";
 export type MarketingBillingCode =
   | MarketingIdentityCode // not signed in, not this client, wrong role
   | "bad-input" // a field is not in its shape
+  | "card-number-refused" // free text could hold a card number
   | "no-budget" // the period has no content creating budget to charge
+  | "period-already-charged" // one plan charge for a client and period
   | "no-rate" | "bad-amount" | "no-clock"
   | "declined" | "timeout" | "payment-failed"
   | "charge-pending" // the provider has not said yes: not in force
   | "amount-mismatch" // the provider's amount is not the one asked
   | "not-found" | "not-refundable" | "above-charge"
+  | "half-recorded" // a refund the provider made is not yet recorded
   | "bad-signature" | "bad-event" | "unknown-charge"
-  | "no-owner" | "audit-failed" | "store-failed";
+  | "no-owner" | "audit-failed" | "store-failed" | "internal-error";
 
 /** An answer of billing. */
 export type MarketingBillingAnswer<T extends object> =
@@ -41,10 +44,3 @@ export const marketingBillingRefuse = (
   code: MarketingBillingCode, message: string,
 ): MarketingRefusal<MarketingBillingCode> =>
   marketingRefuse(code, message);
-
-/** Tells the operator, in their inbox; the result is not needed. */
-export async function marketingTellOperator(
-  p: MarketingBillingPorts, client: string, kind: string, refersTo: string[],
-): Promise<void> {
-  await p.notify.put(client, { to: { kind: "operator" }, kind, refersTo });
-}

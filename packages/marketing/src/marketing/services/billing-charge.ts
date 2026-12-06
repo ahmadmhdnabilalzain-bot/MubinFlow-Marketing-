@@ -1,116 +1,152 @@
 // The one path that takes money from a card: a plan approval and a
-// top-up both go through it. The record that puts money in force is
-// stored only after the provider says yes.
+// top-up both go through it. The plan or top-up is in force only once
+// the provider has said yes.
 import {
   MarketingCharge, type MarketingSigner,
 } from "@payroll/contract";
 import { marketingMoneyToFils } from "@payroll/engine/marketing";
-import { marketingOk } from "../ports";
-import { marketingAuditNow, marketingKeyedId } from "./common";
-import { marketingInvoiceAmounts } from "./billing-invoice";
+import { marketingOk, type MarketingAnswer, type MarketingStoreOps }
+  from "../ports";
 import {
-  marketingBillingRefuse, marketingTellOperator,
-  type MarketingBillingAnswer, type MarketingBillingEnv,
+  marketingAuditNow, marketingTellOperator, marketingTellUser,
+} from "./common";
+import { marketingInvoiceFor } from "./billing-invoice";
+import {
+  marketingBillingRefuse, type MarketingBillingAnswer,
+  type MarketingBillingEnv,
 } from "./billing-types";
 
-/** What one charge is for, and the record that rides with it. */
+/** What one charge is for, and what goes in force with it. */
 export type MarketingTake = {
   client: string; signer: MarketingSigner; cardRef: string;
-  /** The id of the approval or top-up; the key is made from it. */
-  id: string; collection: "plan-approval" | "top-up";
-  amount: string; part: object;
-  /** The record that goes in force with the charge, given its id. */
-  record: (chargeId: string) => object;
+  /** Names the thing charged for: the approval or the top-up. */
+  id: string; chargeId: string; key: string; amount: string;
+  part: object;
+  /** Puts the plan or top-up in force beside its charge. */
+  bind: (tx: MarketingStoreOps) =>
+  Promise<MarketingAnswer<object, string>>;
+  /** What to say if the charge is already there under another approval. */
+  otherwise?: () => Promise<MarketingBillingAnswer<{
+    charge: MarketingCharge; already: boolean }> | null>;
 };
 
 type Env = MarketingBillingEnv;
+type Taken = MarketingBillingAnswer<{ charge: MarketingCharge;
+  already: boolean }>;
 
-async function ask(e: Env, t: MarketingTake, chargeId: string) {
-  const r = await e.ports.payments.charge(e.cap, t.client, {
-    idempotencyKey: `${t.collection}-${t.id}`, cardRef: t.cardRef,
-    amount: t.amount });
-  if (r.ok) return r;
-  await e.ports.notify.put(t.client, { to: { kind: "user",
-    userId: t.signer.userId }, kind: "charge-failed", refersTo: [t.id] });
-  const code = r.code === "declined" || r.code === "timeout"
-    ? r.code : "payment-failed";
-  await marketingAuditNow(e.ports, t.client,
-    { kind: "signer", signer: t.signer }, "charge", [chargeId, t.id]);
-  return marketingBillingRefuse(code, r.message);
+const who = (t: MarketingTake) =>
+  ({ kind: "signer", signer: t.signer }) as const;
+
+async function failed(e: Env, t: MarketingTake, code: "declined" |
+  "timeout" | "payment-failed", message: string): Promise<Taken> {
+  await marketingTellUser(e.ports, t.client, t.signer, "failure-notice",
+    ["charge-failed", t.id]);
+  await marketingAuditNow(e.ports, t.client, who(t), "charge",
+    [t.chargeId, t.id]);
+  return marketingBillingRefuse(code, message);
 }
 
-async function invoiceFor(e: Env, client: string, amount: string) {
-  const [day, list, s] = await Promise.all([e.ports.clock.localDate(),
-    e.ports.store.list(client, "charge"), e.settings()]);
-  if (!day.ok || !list.ok) return null;
-  const amounts = marketingInvoiceAmounts(amount, s.tax);
-  if (!amounts) return null;
-  const seq = String(list.records.length + 1).padStart(4, "0");
-  return { number: `INV-${day.date.slice(0, 4)}-${seq}`,
-    issuedOn: day.date, ...amounts };
-}
-
-/** Charges once for an id and puts the record in force; says whether
+/** Charges once for a key and puts the record in force; says whether
  * it was already so. */
 export async function marketingTake(e: Env, t: MarketingTake):
-  Promise<MarketingBillingAnswer<{ charge: MarketingCharge;
-    already: boolean }>> {
-  const chargeId = marketingKeyedId(t.client, "charge", t.id);
-  const held = await e.ports.store.get(t.client, "charge", chargeId);
-  if (held.ok) return marketingOk({ charge: held.record, already: true });
-  const got = await ask(e, t, chargeId);
-  if (!got.ok) return got;
-  const pc = got.charge;
-  if (pc.state !== "succeeded") {
-    return marketingBillingRefuse("charge-pending", "not yet paid");
+  Promise<Taken> {
+  const held = await e.ports.store.get(t.client, "charge", t.chargeId);
+  if (held.ok) return already(held.record);
+  const r = await e.ports.payments.charge(e.cap, t.client, {
+    idempotencyKey: t.key, cardRef: t.cardRef, amount: t.amount });
+  if (!r.ok) {
+    const code = r.code === "declined" || r.code === "timeout"
+      ? r.code : "payment-failed";
+    return failed(e, t, code, r.message);
   }
+  const pc = r.charge;
   if (marketingMoneyToFils(pc.amount) !== marketingMoneyToFils(t.amount)) {
-    await marketingTellOperator(e.ports, t.client, "amount-mismatch",
-      [chargeId]);
+    await marketingTellOperator(e.ports, t.client,
+      ["amount-mismatch", t.chargeId]);
     return marketingBillingRefuse("amount-mismatch",
       "the provider took another amount");
   }
-  return settle(e, t, chargeId, pc);
+  if (pc.state === "pending") return pending(e, t, pc);
+  if (pc.state !== "succeeded") {
+    return failed(e, t, "declined", "the provider did not take it");
+  }
+  return settle(e, t, pc);
 }
 
-async function settle(e: Env, t: MarketingTake, chargeId: string,
-  pc: { providerRef: string; at: string }) {
-  const invoice = await invoiceFor(e, t.client, t.amount);
-  const parsed = MarketingCharge.safeParse({ id: chargeId,
+function already(c: MarketingCharge): Taken {
+  if (c.state === "pending") {
+    return marketingBillingRefuse("charge-pending",
+      "the payment is being confirmed");
+  }
+  if (c.state === "failed") {
+    return marketingBillingRefuse("declined",
+      "that card was not accepted; try another");
+  }
+  return marketingOk({ charge: c, already: true });
+}
+
+type PC = { providerRef: string; at: string };
+
+async function record(e: Env, t: MarketingTake, pc: PC, state: string) {
+  const [day, s] = await Promise.all([e.ports.clock.localDate(),
+    e.settings()]);
+  const invoice = state === "succeeded" && day.ok
+    ? marketingInvoiceFor({ chargeId: t.chargeId, gross: t.amount,
+      date: day.date, tax: s.tax }) : null;
+  const parsed = MarketingCharge.safeParse({ id: t.chargeId,
     client: t.client, providerRef: pc.providerRef, amount: t.amount,
-    state: "succeeded", for: t.part, invoice, chargedAt: pc.at });
-  if (!invoice || !parsed.success) {
-    await marketingTellOperator(e.ports, t.client, "charge-unrecorded",
-      [chargeId]);
+    state, for: t.part, ...(invoice ? { invoice } : {}),
+    chargedAt: pc.at });
+  return state === "succeeded" && !invoice ? null
+    : parsed.success ? parsed.data : null;
+}
+
+async function commit(e: Env, t: MarketingTake, c: MarketingCharge) {
+  const tx = await e.ports.store.transaction(t.client, async (s) => {
+    const a = await t.bind(s);
+    if (!a.ok) return a;
+    return s.create(t.client, "charge", c);
+  });
+  if (tx.ok) return null;
+  const held = await e.ports.store.get(t.client, "charge", t.chargeId);
+  if (held.ok) {
+    const other = t.otherwise ? await t.otherwise() : null;
+    return other ?? already(held.record);
+  }
+  await marketingTellOperator(e.ports, t.client,
+    ["charge-unrecorded", t.chargeId]);
+  return marketingBillingRefuse("store-failed", tx.message);
+}
+
+async function pending(e: Env, t: MarketingTake, pc: PC): Promise<Taken> {
+  const c = await record(e, t, pc, "pending");
+  if (!c) return marketingBillingRefuse("store-failed", "cannot record it");
+  const bad = await commit(e, t, c);
+  if (bad) return bad;
+  await marketingTellUser(e.ports, t.client, t.signer, "to-read",
+    ["charge-confirming", t.chargeId]);
+  return marketingBillingRefuse("charge-pending",
+    "the payment is being confirmed; nothing is in force yet");
+}
+
+async function settle(e: Env, t: MarketingTake, pc: PC): Promise<Taken> {
+  const c = await record(e, t, pc, "succeeded");
+  if (!c) {
+    await marketingTellOperator(e.ports, t.client,
+      ["charge-unrecorded", t.chargeId]);
     return marketingBillingRefuse("store-failed", "cannot record it");
   }
-  const tx = await e.ports.store.transaction(t.client, async (s) => {
-    const a = await s.create(t.client, t.collection, t.record(chargeId));
-    if (!a.ok) return a;
-    return s.create(t.client, "charge", parsed.data);
-  });
-  if (!tx.ok) return afterRefused(e, t, tx, chargeId);
+  const bad = await commit(e, t, c);
+  if (bad) return bad;
   const fin = await e.ports.finance.record(t.client,
-    { kind: "charge", charge: parsed.data });
+    { kind: "charge", charge: c });
   if (!fin.ok) {
-    await marketingTellOperator(e.ports, t.client, "finance-failed",
-      [chargeId]);
+    await marketingTellOperator(e.ports, t.client,
+      ["finance-failed", t.chargeId]);
   }
-  await marketingAuditNow(e.ports, t.client,
-    { kind: "signer", signer: t.signer }, "charge", [chargeId, t.id]);
-  await e.ports.notify.put(t.client, { to: { kind: "user",
-    userId: t.signer.userId }, kind: `${t.collection}-charged`,
-  refersTo: [chargeId] });
-  return marketingOk({ charge: parsed.data, already: false });
-}
-
-async function afterRefused(e: Env, t: MarketingTake,
-  tx: { code: string; message: string }, chargeId: string) {
-  if (tx.code === "exists") {
-    const held = await e.ports.store.get(t.client, "charge", chargeId);
-    if (held.ok) return marketingOk({ charge: held.record, already: true });
-  }
-  await marketingTellOperator(e.ports, t.client, "charge-unrecorded",
-    [chargeId]);
-  return marketingBillingRefuse("store-failed", tx.message);
+  await marketingAuditNow(e.ports, t.client, who(t), "charge",
+    [t.chargeId, t.id]);
+  await marketingTellUser(e.ports, t.client, t.signer, "to-read",
+    ["charged", t.chargeId]);
+  return marketingOk({ charge: c, already: false });
 }

@@ -11,6 +11,7 @@ import {
 import {
   marketingAdviseFunding, marketingPositionOf, type MarketingBalance,
 } from "./meter-position";
+import { marketingSafely, marketingRefuseInternal } from "./common";
 import type {
   MarketingMeterPorts, MarketingSettingsReader,
 } from "./meter-types";
@@ -24,22 +25,20 @@ export type {
 export function marketingMeter(
   ports: MarketingMeterPorts, settings: MarketingSettingsReader,
 ) {
+  const guard = <I, R extends { ok: boolean }>(f: (i: I) => Promise<R>) =>
+    (i: I) => marketingSafely(() => f(i), marketingRefuseInternal);
   return {
     /** Records a cost for a client: once for each source. */
-    recordCost: (i: MarketingCostInput) => marketingRecordCost(ports, i),
+    recordCost: guard((i: unknown) => marketingRecordCost(ports, i)),
     /** Says whether a step may be attempted; stores no job. */
-    mayAttempt: (i: MarketingAttemptInput) =>
-      marketingMayStep(ports, settings, i),
+    mayAttempt: guard((i: unknown) => marketingMayStep(ports, settings, i)),
     /** Settles a piece whose last job is accepted, or that is dropped. */
-    settle: (i: { client: string; piece: string }) =>
-      marketingSettlePiece(ports, i),
-    /** The month's budget charged, spent, reserved and left. */
-    position: (i: { client: string; period: string }) =>
-      marketingPositionOf(ports, i),
+    settle: guard((i: unknown) => marketingSettlePiece(ports, i)),
+    /** The month's budget charged, spent, reserved, owed and left. */
+    position: guard((i: unknown) => marketingPositionOf(ports, i)),
     /** Advice on what each provider's balance must hold. */
-    adviseFunding: (i: { client: string; period: string;
-      balances: MarketingBalance[] }) =>
-      marketingAdviseFunding(ports, settings, i),
+    adviseFunding: guard((i: unknown) =>
+      marketingAdviseFunding(ports, settings, i)),
   };
 }
 

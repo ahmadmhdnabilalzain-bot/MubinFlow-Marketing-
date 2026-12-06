@@ -2,14 +2,14 @@
 import {
   marketingRateScaled, marketingUsdToFils, marketingFilsToMoney,
 } from "@payroll/engine/marketing";
-import {
-  Id, MarketingCostEntry, MarketingCostSource, MarketingUsdMicros,
-} from "@payroll/contract";
+import { MarketingCostEntry } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "../ports";
 import {
-  MARKETING_METER_ACTOR, marketingAuditNow, marketingKeyedId,
-  marketingNow,
+  MARKETING_METER_ACTOR, marketingAuditNow, marketingDoor,
+  marketingKeyedId, marketingNow, marketingTellOperator,
 } from "./common";
+import { MarketingCostIn } from "./input";
+import { marketingResettle } from "./meter-ledger";
 import type {
   MarketingMeterAnswer, MarketingMeterPorts,
 } from "./meter-types";
@@ -24,11 +24,15 @@ export type MarketingCostInput = {
   piece?: string;
 };
 
-type Found = { piece: string | undefined; period: string | null };
+type In = ReturnType<typeof MarketingCostIn.parse>;
+type Found = { piece: string | undefined; period: string | null;
+  settled: boolean };
 
-async function owner(p: MarketingMeterPorts, i: MarketingCostInput):
+async function owner(p: MarketingMeterPorts, i: In):
   Promise<MarketingMeterAnswer<Found>> {
   const { store } = p;
+  const known = await store.get(i.client, "profile", i.client);
+  if (!known.ok) return marketingRefuse("not-owned", "no such client");
   let piece = i.piece;
   if (i.source.type === "job") {
     const j = await store.get(i.client, "media-job", i.source.id);
@@ -42,52 +46,64 @@ async function owner(p: MarketingMeterPorts, i: MarketingCostInput):
     const r = await store.get(i.client, "agent-run", i.source.id);
     if (!r.ok) return marketingRefuse("not-owned", "not this client's run");
   }
-  if (piece === undefined) return marketingOk({ piece, period: null });
+  if (piece === undefined) {
+    return marketingOk({ piece, period: null, settled: false });
+  }
   const pc = await store.get(i.client, "piece", piece);
   if (!pc.ok) return marketingRefuse("not-owned", "not this client's piece");
-  return marketingOk({ piece, period: pc.record.period });
-}
-
-function check(i: MarketingCostInput): MarketingMeterAnswer<object> {
-  const type = MarketingCostSource.safeParse(i.source?.type);
-  const micros = MarketingUsdMicros.safeParse(i.cost);
-  if (!type.success || !micros.success || typeof i.provider !== "string"
-    || i.provider.length < 1 || i.provider.length > 60) {
-    return marketingRefuse("bad-input", "source, provider or cost");
-  }
-  if (!Id.safeParse(i.source.id).success) {
-    return marketingRefuse("bad-source", "a source names its own id");
-  }
-  return marketingOk();
+  return marketingOk({ piece, period: pc.record.period,
+    settled: pc.record.state === "settled" });
 }
 
 /** Stores one cost entry for a source; the same source stores once. */
 export async function marketingRecordCost(
-  p: MarketingMeterPorts, i: MarketingCostInput,
+  p: MarketingMeterPorts, input: unknown,
 ): Promise<MarketingMeterAnswer<{ entry: MarketingCostEntry;
   already: boolean }>> {
-  const bad = check(i);
-  if (!bad.ok) return bad;
-  const id = marketingKeyedId(i.client, i.source.type, i.source.id);
-  const old = await p.store.get(i.client, "cost-entry", id);
-  if (old.ok) return marketingOk({ entry: old.record, already: true });
+  const d = marketingDoor(MarketingCostIn, input);
+  if (!d.ok) return d;
+  const i = d.value;
   const found = await owner(p, i);
   if (!found.ok) return found;
+  const id = marketingKeyedId(i.client, i.source.type, i.source.id);
   const entry = await build(p, i, id, found);
   if (!entry.ok) return entry;
+  const old = await p.store.get(i.client, "cost-entry", id);
+  if (old.ok) return replay(old.record, entry.value);
   const made = await p.store.create(i.client, "cost-entry", entry.value);
   if (!made.ok) {
-    return made.code === "exists"
-      ? marketingOk({ entry: entry.value, already: true })
+    if (made.code !== "exists") {
+      return marketingRefuse("store-failed", made.message);
+    }
+    const again = await p.store.get(i.client, "cost-entry", id);
+    return again.ok ? replay(again.record, entry.value)
       : marketingRefuse("store-failed", made.message);
   }
-  const a = await marketingAuditNow(p, i.client,
-    MARKETING_METER_ACTOR, "move", [id]);
-  return a ?? marketingOk({ entry: entry.value, already: false });
+  const a = await marketingAuditNow(p, i.client, MARKETING_METER_ACTOR,
+    "move", [id]);
+  if (a) return a;
+  if (found.settled && found.piece) await late(p, i.client, found.piece, id);
+  return marketingOk({ entry: entry.value, already: false });
+}
+
+function replay(old: MarketingCostEntry, now: MarketingCostEntry):
+  MarketingMeterAnswer<{ entry: MarketingCostEntry; already: boolean }> {
+  const same = old.cost === now.cost && old.provider === now.provider
+    && old.piece === now.piece;
+  return same ? marketingOk({ entry: old, already: true })
+    : marketingRefuse("conflict", "that source was recorded otherwise");
+}
+
+/** A cost for a piece already settled: settle again, tell the operator. */
+async function late(p: MarketingMeterPorts, client: string,
+  piece: string, entry: string) {
+  await marketingResettle(p, client, piece);
+  await marketingTellOperator(p, client, ["cost-after-settlement",
+    piece, entry]);
 }
 
 async function build(
-  p: MarketingMeterPorts, i: MarketingCostInput, id: string, f: Found,
+  p: MarketingMeterPorts, i: In, id: string, f: Found,
 ): Promise<MarketingMeterAnswer<{ value: MarketingCostEntry }>> {
   const day = await p.clock.localDate();
   const now = await marketingNow(p);

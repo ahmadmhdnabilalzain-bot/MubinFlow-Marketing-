@@ -1,68 +1,90 @@
-// A refund: the operator's alone, never above the charge.
+// A refund: the operator's alone, never above what is left of the
+// charge. A charge keeps a list of refunds; it is refunded only when
+// they add up to it.
 import {
-  MarketingCharge, MarketingPositiveMoney, type MarketingSigner,
+  MarketingCharge, type MarketingSigner,
 } from "@payroll/contract";
-import { marketingMoneyToFils } from "@payroll/engine/marketing";
+import { marketingRefundRoom } from "@payroll/engine/marketing";
 import { marketingOk } from "../ports";
-import { marketingAuditNow, marketingNow } from "./common";
+import { marketingAuditNow, marketingDoor, marketingNow,
+  marketingTellOperator } from "./common";
+import { MarketingRefundIn } from "./input";
 import {
-  marketingBillingRefuse, marketingTellOperator,
-  type MarketingBillingAnswer, type MarketingBillingEnv,
+  marketingBillingRefuse, type MarketingBillingAnswer,
+  type MarketingBillingEnv,
 } from "./billing-types";
 
-/** What the operator asks to give back. */
-export type MarketingRefundInput = {
-  session: string; client: string; charge: string; amount: string;
-  reason: string; creditNote: string;
-};
+type In = ReturnType<typeof MarketingRefundIn.parse>;
+type Env = MarketingBillingEnv;
+type Out = MarketingBillingAnswer<{ charge: MarketingCharge }>;
 
-/** Refunds a charge once, for the operator, with a credit note. */
-export async function marketingRefundCharge(
-  e: MarketingBillingEnv, i: MarketingRefundInput,
-): Promise<MarketingBillingAnswer<{ charge: MarketingCharge }>> {
-  const { ports } = e;
-  const who = await ports.identity.require(i.session, i.client,
+/** Refunds a charge, for the operator, with a reason and a credit note. */
+export async function marketingRefundCharge(e: Env, input: unknown):
+  Promise<Out> {
+  const d = marketingDoor(MarketingRefundIn, input);
+  if (!d.ok) return d;
+  const i = d.value;
+  const who = await e.ports.identity.require(i.session, i.client,
     ["operator"]);
   if (!who.ok) return marketingBillingRefuse(who.code, who.message);
-  if (!MarketingPositiveMoney.safeParse(i.amount).success) {
-    return marketingBillingRefuse("bad-input", "an amount above zero");
-  }
-  const held = await ports.store.get(i.client, "charge", i.charge);
+  const held = await e.ports.store.get(i.client, "charge", i.charge);
   if (!held.ok) return marketingBillingRefuse("not-found", "no such charge");
   const ch = held.record;
   if (ch.state !== "succeeded") {
     return marketingBillingRefuse("not-refundable", "not a paid charge");
   }
-  if ((marketingMoneyToFils(i.amount) ?? 0)
-    > (marketingMoneyToFils(ch.amount) ?? 0)) {
-    return marketingBillingRefuse("above-charge", "above the charge");
+  const seen = await e.ports.payments.readCharge(i.client, ch.providerRef);
+  const room = marketingRefundRoom({ amount: ch.amount,
+    refunds: ch.refunds.map((r) => r.amount), ask: i.amount,
+    ...(seen.ok ? { providerRefunded: seen.charge.refundedAmount } : {}) });
+  if (!room.ok) {
+    return marketingBillingRefuse("not-refundable", room.message);
   }
-  const now = await marketingNow(ports);
+  const gap = room.unrecorded !== "0.00";
+  if (gap && room.unrecorded !== i.amount) {
+    return marketingBillingRefuse("half-recorded", "a refund of "
+      + `${room.unrecorded} was made at the provider and is not yet `
+      + "recorded; ask for that amount to complete it");
+  }
+  if (!room.fits) {
+    return marketingBillingRefuse("above-charge",
+      "above what is left of the charge");
+  }
+  return refundAndKeep(e, i, held, room.full, gap, who.signer);
+}
+
+async function refundAndKeep(
+  e: Env, i: In, held: { record: MarketingCharge; version: number },
+  full: boolean, gap: boolean, signer: MarketingSigner,
+): Promise<Out> {
+  const now = await marketingNow(e.ports);
   if (!now.ok) return marketingBillingRefuse("no-clock", now.message);
-  const next = MarketingCharge.safeParse({ ...ch, state: "refunded",
-    refund: { amount: i.amount, at: now.instant, by: who.signer,
-      reason: i.reason, creditNote: i.creditNote } });
+  const ch = held.record;
+  const next = MarketingCharge.safeParse({ ...ch,
+    state: full ? "refunded" : "succeeded",
+    refunds: [...ch.refunds, { amount: i.amount, at: now.instant,
+      by: signer, reason: i.reason, creditNote: i.creditNote }] });
   if (!next.success) {
     return marketingBillingRefuse("bad-input", "reason or credit note");
   }
-  const r = await ports.payments.refund(e.cap, i.client, {
-    idempotencyKey: `refund-${ch.id}`, providerRef: ch.providerRef,
-    amount: i.amount });
-  if (!r.ok) {
-    const code = r.code === "timeout" ? "timeout" : "payment-failed";
-    return marketingBillingRefuse(code, r.message);
+  if (!gap) {
+    const r = await e.ports.payments.refund(e.cap, i.client, {
+      idempotencyKey: `refund-${ch.id}-${ch.refunds.length}-${i.amount}`,
+      providerRef: ch.providerRef, amount: i.amount });
+    if (!r.ok) {
+      const code = r.code === "timeout" ? "timeout" : "payment-failed";
+      return marketingBillingRefuse(code, r.message);
+    }
   }
-  return keep(e, i, held.version, next.data, who.signer);
+  return keep(e, i, held.version, next.data, signer);
 }
 
-async function keep(
-  e: MarketingBillingEnv, i: MarketingRefundInput, version: number,
-  next: MarketingCharge, signer: MarketingSigner,
-): Promise<MarketingBillingAnswer<{ charge: MarketingCharge }>> {
+async function keep(e: Env, i: In, version: number, next: MarketingCharge,
+  signer: MarketingSigner): Promise<Out> {
   const w = await e.ports.store.replace(i.client, "charge", next, version);
   if (!w.ok) {
-    await marketingTellOperator(e.ports, i.client, "refund-unrecorded",
-      [i.charge]);
+    await marketingTellOperator(e.ports, i.client,
+      ["refund-unrecorded", i.charge]);
     return marketingBillingRefuse("store-failed", w.message);
   }
   await e.ports.finance.record(i.client, { kind: "charge", charge: next });

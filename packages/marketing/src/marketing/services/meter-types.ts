@@ -10,6 +10,9 @@ import type {
 export type MarketingMeterCode =
   | MarketingAttemptCode
   | "bad-input" // a field is not in its shape
+  | "card-number-refused" // free text could hold a card number
+  | "conflict" // a replay says something other than what is stored
+  | "internal-error" // something failed inside; nothing was kept
   | "not-owned" // the piece or job is not this client's
   | "bad-source" // the cost's source is missing or does not fit
   | "no-rate" // no exchange rate for the day

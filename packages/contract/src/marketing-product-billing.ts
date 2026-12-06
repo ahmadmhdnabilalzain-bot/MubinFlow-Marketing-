@@ -5,6 +5,7 @@ import { Id, IsoDate, Money, Timestamp, text } from "./primitives";
 import { MarketingPeriod, MarketingRef } from "./marketing-fields";
 import { MarketingStandingReleaseRecordId }
   from "./marketing-standing-release";
+import { marketingHoldsCardNumber } from "./marketing-product-payments";
 import { MarketingBudgets } from "./marketing-product-money";
 import {
   MarketingClientId,
@@ -86,13 +87,15 @@ const ChargeFor = z.discriminatedUnion("kind", [
   }),
 ]);
 
-/** What the operator gave back, and the credit note that says so. */
+/** What the operator gave back once, and the credit note for it. */
 const Refund = z.strictObject({
   amount: MarketingPositiveMoney,
   at: Timestamp,
   by: MarketingSigner,
-  reason: text(1, 300),
-  creditNote: text(1, 40),
+  reason: text(1, 300).refine((v) => !marketingHoldsCardNumber(v),
+    { message: "no card number in a reason" }),
+  creditNote: text(1, 40).refine((v) => !marketingHoldsCardNumber(v),
+    { message: "no card number in a credit note" }),
 });
 
 /** One card charge, its invoice and any refund. Its amount equals the
@@ -107,7 +110,7 @@ export const MarketingCharge = z.strictObject({
   state: z.enum(["pending", "succeeded", "failed", "refunded"]),
   for: ChargeFor,
   invoice: MarketingInvoice.optional(),
-  refund: Refund.optional(),
+  refunds: z.array(Refund).default([]),
   chargedAt: Timestamp,
 }).superRefine((c, ctx) => {
   const due = c.for.kind === "plan"
@@ -123,14 +126,23 @@ export const MarketingCharge = z.strictObject({
   if (c.invoice && !marketingSameMoney(c.invoice.gross, c.amount)) {
     fail(ctx, ["invoice", "gross"], "the invoice is for the charge");
   }
-  if ((c.state === "refunded") !== (c.refund !== undefined)) {
-    fail(ctx, ["refund"], "a refunded charge carries its refund");
+  const back = c.refunds.reduce((a, r) => a + cents(Number(r.amount)), 0);
+  c.refunds.forEach((r, i) => {
+    if (r.by.role !== "operator") {
+      fail(ctx, ["refunds", i, "by", "role"], "the operator refunds");
+    }
+  });
+  if (back > cents(Number(c.amount))) {
+    fail(ctx, ["refunds"], "the refunds are not above the charge");
   }
-  if (c.refund && c.refund.by.role !== "operator") {
-    fail(ctx, ["refund", "by", "role"], "the operator refunds");
+  if ((c.state === "refunded") !== (c.refunds.length > 0
+    && back === cents(Number(c.amount)))) {
+    fail(ctx, ["refunds"],
+      "a charge is refunded only when its refunds equal it");
   }
-  if (c.refund && Number(c.refund.amount) > Number(c.amount)) {
-    fail(ctx, ["refund", "amount"], "a refund is not above the charge");
+  if (c.refunds.length > 0 && c.state !== "succeeded"
+    && c.state !== "refunded") {
+    fail(ctx, ["state"], "only a paid charge carries refunds");
   }
 });
 export type MarketingCharge = z.infer<typeof MarketingCharge>;
@@ -143,7 +155,8 @@ export const MarketingTopUp = z.strictObject({
   period: MarketingPeriod,
   amount: MarketingPositiveMoney,
   requestedBy: MarketingSigner,
-  reason: text(1, 300),
+  reason: text(1, 300).refine((v) => !marketingHoldsCardNumber(v),
+    { message: "no card number in a reason" }),
   charge: Id.optional(),
   requestedAt: Timestamp,
 }).refine((t) => t.requestedBy.role === "client-owner",
