@@ -3,6 +3,7 @@ export {
   marketingHolds, marketingMayOpen,
   type MarketingAdapterCapability, type MarketingBillingCapability,
   type MarketingCapabilities, type MarketingLinkCapability,
+  type MarketingRunCapability,
   type MarketingWorkerCapability,
 } from "./capability";
 export * from "./collections";
