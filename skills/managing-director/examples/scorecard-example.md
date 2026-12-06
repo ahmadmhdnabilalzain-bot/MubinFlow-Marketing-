@@ -84,7 +84,7 @@ declined at the gate. Pitch hours: 22, 6% of delivery hours.
 ## Incidents
 | Date | Account | Effect | Owner |
 |---|---|---|---|
-| 2026-10-21 | Rimal Roastery | Meta ad rejected; fixed in a day | `social-media-manager` |
+| 2026-10-21 | Rimal Roastery | Meta ad rejected; fixed | `social-media-manager` |
 
 ## Open items
 | Item | Owner | Due |
