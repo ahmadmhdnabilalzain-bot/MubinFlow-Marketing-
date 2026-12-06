@@ -22,7 +22,36 @@ describe("plan approval (rule 10)", () => {
     ["approval by a client member", "approvedBy.role", "client-member"],
     ["approval by the operator", "approvedBy.role", "operator"],
     ["no charge", "charge", undefined],
+    ["a charge that is not an id", "charge", "c1"],
+    ["a content budget that is negative", "budgets.contentCreating",
+      "-1.00"],
   ]);
+  checkRecord("plan-approval-boost-only", MarketingPlanApproval, [
+    ["a charge on a plan with no content budget", "charge",
+      "00000000-0000-4000-8000-000000000002"],
+    ["a content budget above zero and no charge", "budgets.contentCreating",
+      "1.00", "charge"],
+    ["no documents", "documents", []],
+    ["no budget allocation among them", "documents",
+      [{ artifact: "content-calendar", version: 2 }], "documents"],
+    ["approval by a client member", "approvedBy.role", "client-member"],
+  ]);
+  it("accepts a plan with a zero content budget and no charge", () => {
+    const p = product("plan-approval-boost-only");
+    expect(p.charge).toBeUndefined();
+    expect(p.budgets.contentCreating).toBe("0.00");
+    expect(issuePath(MarketingPlanApproval, p)).toBe(null);
+  });
+  it("accepts a plan with a content budget and its charge", () => {
+    const p = product("plan-approval");
+    expect(Number(p.budgets.contentCreating)).toBeGreaterThan(0);
+    expect(issuePath(MarketingPlanApproval, p)).toBe(null);
+  });
+  it("accepts a zero boosting budget when the content budget is paid", () => {
+    const p = withPath(product("plan-approval"),
+      "budgets.boostingAndOthers", "0.00");
+    expect(issuePath(MarketingPlanApproval, p)).toBe(null);
+  });
 });
 describe("invoice (rule 9)", () => {
   checkRecord("invoice", MarketingInvoice, [
