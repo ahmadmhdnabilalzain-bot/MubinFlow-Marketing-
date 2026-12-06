@@ -2,7 +2,7 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_OPEN_PIECE_STATES, marketingChargeCounts,
-  marketingClaimMark, marketingClaimVerdict, marketingEventEffect,
+  marketingClaimAbandoned, marketingClaimVerdict, marketingEventEffect,
   marketingNextPeriod,
   marketingPieceClass, marketingPlanInForce, marketingRenewalDue,
 } from "../../src/marketing";
@@ -129,13 +129,17 @@ describe("next period and renewal", () => {
   });
 });
 
-describe("claim mark", () => {
-  it("reads a claim's provider reference", () => {
-    const m = (providerRef: string) => marketingClaimMark({
-      chargeId: "c1", providerRef });
-    expect(m("c1")).toBe("running");
-    expect(m("timeout-c1")).toBe("resumable");
-    expect(m("ch_9")).toBe("answered");
-    expect(m("timeout-c2")).toBe("answered");
+describe("claim abandoned", () => {
+  const f = (now: string, minutes = 5) => marketingClaimAbandoned({
+    claimedAt: "2026-12-06T09:00:00.000Z", now, minutes });
+  it("is old enough at the stated age, not before", () => {
+    expect(f("2026-12-06T09:04:59.999Z")).toBe(false);
+    expect(f("2026-12-06T09:05:00.000Z")).toBe(true);
+    expect(f("2026-12-06T10:00:00.000Z")).toBe(true);
+    expect(f("2026-12-06T08:59:00.000Z")).toBe(false);
+  });
+  it("refuses what is not a time or a number of minutes", () => {
+    expect(f("soon")).toBe(false);
+    expect(f("2026-12-06T10:00:00.000Z", Number.NaN)).toBe(false);
   });
 });

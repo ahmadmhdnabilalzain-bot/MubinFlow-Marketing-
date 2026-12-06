@@ -51,7 +51,6 @@ describe("a pending charge", () => {
     const card = await r.card();
     const a: any = await r.billing.approvePlan(input(r, card));
     expect(a).toMatchObject({ ok: false, code: "charge-pending" });
-    delete r.say.charge;
     return { r, card, charge: (await list(r, "charge"))[0] };
   }
   it("is stored as pending, with no plan in force, and the client told",
@@ -115,6 +114,7 @@ describe("a pending charge", () => {
       expect(await inForce(r)).toBe(false);
       expect((await inbox(r)).map((x: any) => x.kind))
         .toContain("failure-notice");
+      delete r.say.charge;
       const other: any = await r.host.ports.payments.saveCard(r.client,
         { providerRef: "pm_demo_b2" });
       const b: any = await r.billing.approvePlan(
