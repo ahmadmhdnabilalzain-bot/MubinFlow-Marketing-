@@ -4,6 +4,7 @@ import type { z } from 'zod';
 import { COMPONENTS, componentOf } from './registry';
 import { resolveProps, schemaOf, type ComponentDef } from './component';
 import { compositionSchema, type Composition } from './schema';
+import { checkScene } from './validate-scene';
 
 export interface Refusal {
   where: string;
@@ -184,7 +185,7 @@ function checkRest(c: Composition): Refusal[] {
 export function validateComposition(raw: unknown): Validation {
   const top = topLevel(raw);
   if (Array.isArray(top)) return { ok: false, refusals: top };
-  const refusals = [...checkClips(top), ...checkRest(top)];
+  const refusals = [...checkClips(top), ...checkRest(top), ...checkScene(top)];
   if (refusals.length === 0) refusals.push(...checkClearance(top));
   return refusals.length
     ? { ok: false, refusals } : { ok: true, composition: top };

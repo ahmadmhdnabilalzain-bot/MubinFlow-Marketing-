@@ -165,7 +165,7 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 Stage 3, part 3A (the core, with no network) is on this branch and
 `npm run check` exits 0: contract 2592 tests, engine 1484, marketing
-1004, studio 542, 3D 30, tools 383, 29 packs.
+1004, studio 633, runner 30, host-file 45, 3D 30, tools 411, 29 packs.
 
 - **In hand under the new lead (since 2026-12-06, `LEDGER.md` 4ag
   and 4ah).** Five units, each a Sonnet sub-session or agent on its
@@ -175,9 +175,17 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   - E7 is MERGED: the full check could fail with the random seed
     of one engine property test; lookups by a document's own keys,
     and a fixed list of names in every fuzz test.
-  - P1, `claude/s3-p1`: families as folders; joins, camera and
-    finish as scene-level kinds; SVG nodes; the catalogue as its
-    own generated skill (`docs/briefs/s3-p1-studio-plumbing.md`).
+  - P1 is MERGED: families as folders
+    (`packages/studio/src/families`); joins, camera moves and
+    finish steps as scene-level kinds; SVG nodes; the catalogue as
+    its own generated skill, `skills/studio-catalogue`
+    (`docs/briefs/s3-p1-studio-plumbing.md`; the guide is
+    `packages/studio/ADDING-A-FAMILY.md`).
+  - I1 is MERGED: six shared skills and a bridge of our own under
+    `skills/external`, attached to the media agents by
+    `org/external-skills.json`, checked by `npm run ext`
+    (`docs/briefs/s3-i1-shared-skills.md`,
+    `docs/standards/external-skills.md`).
   - F7a is MERGED: the motion core in `packages/studio/src/core`
     (curves, exact springs, stagger, settle, timeline, level
     guard), not yet wired into components. F7b is MERGED: the
@@ -185,8 +193,9 @@ Stage 3, part 3A (the core, with no network) is on this branch and
     placement, a mix plan with ducking, beat grid and finder, a
     bed), measured and not yet heard by anyone, not yet wired
     (`docs/briefs/s3-f7-core-and-sound.md`).
-  - SC1, `claude/s3-sc1`: a scene route beside the component
-    route, for a page an agent wrote
+  - SC1 is MERGED: a scene route beside the component route, for
+    a page an agent wrote, in `packages/studio/src/scenes`, with
+    the kit in `packages/studio/kit`
     (`docs/briefs/s3-sc1-scene-route.md`, `LEDGER.md` 4ak).
   - S2b, `claude/s3-s2b`: framing, sets, light rigs, a panel for
     screens, contact shadow, a heap
@@ -194,9 +203,12 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   - Q2 is MERGED: the route rule corrected to 4ae in the quality
     bar, the `motion-design` and `media-generation` packs and their
     tests (`docs/briefs/s3-q2-route-rule.md`).
-  - R2, `claude/s3-r2`: the real runner, each agent run from its
-    own file with only the product's packs and tools
-    (`docs/briefs/s3-r2-runner.md`). The owner asked for proof of
+  - R2 is MERGED: the real runner, `packages/runner`, each agent
+    run from its own file with only the product's packs and tools
+    (`docs/briefs/s3-r2-runner.md`); three live runs on a fixture
+    client were reported by its worker. Known: one engine property
+    test (`proof-e4`, two keyed production plans) fails on a rare
+    seed; the seed is with W1. The owner asked for proof of
     the module's own work (`LEDGER.md` 4aj): after R2 come the
     media adapter on the studio, a viewer, a lasting store, a
     driver and the page that shows a run. The client's piece is
@@ -205,13 +217,16 @@ Stage 3, part 3A (the core, with no network) is on this branch and
     the per-piece documents started by a calendar slot
     (`docs/briefs/s3-w1-per-piece-path.md`); T9, `claude/s3-t9`,
     the tools `intake_read` and `media_render` and the media step
-    (`docs/briefs/s3-t9-tools-and-media-step.md`); A2,
-    `claude/s3-a2`, store, files and audit on disk
+    (`docs/briefs/s3-t9-tools-and-media-step.md`). A2 is
+    MERGED: store, files and audit on disk, `packages/host-file`
     (`docs/briefs/s3-a2-host-on-disk.md`). W1 and T9 are read by
-    an independent session before they are merged. Still to
-    brief: media on the studio, the viewer, the intake reader,
-    the driver, the page that shows a run, the bringing-in of
-    shared skills.
+    an independent session before they are merged. XA, XB and
+    XC (`claude/s3-xa`, `-xb`, `-xc`): media on the studio, a
+    viewer that sees frames, the driver and the page that shows
+    a run (`docs/briefs/s3-x-adapters-and-driver.md`). Still to
+    brief: the reader of intake files. The branch
+    `claude/s3-a2` once held an older unit of the same code,
+    merged long ago; it now carries the host on disk.
   After P1 and F7a: the six other families, one worker each; a
   faster render with a measuring pass for text; core and sound
   wired into the composition. The soft plate behind text is
@@ -221,9 +236,9 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   fetched the fonts and test pictures; with them, 299 studio tests
   pass. The 3D package's Blender tests skip until
   `packages/studio/three-d/scripts/install-blender.sh` has run.
-- Owner's words: `docs/direction/` files 2 to 33. Rulings and the
-  lead's reading: `LEDGER.md` 4 to 4al. Later sections override
-  earlier ones; 4ab to 4al (the media bar, the studio, the public
+- Owner's words: `docs/direction/` files 2 to 35. Rulings and the
+  lead's reading: `LEDGER.md` 4 to 4an. Later sections override
+  earlier ones; 4ab to 4an (the media bar, the studio, the public
   repository, the new lead) are the newest.
 - Design: `docs/superpowers/specs/` (product, core, studio). Plan:
   `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Briefs:

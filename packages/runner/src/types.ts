@@ -1,0 +1,66 @@
+// The seam: what a model session is asked, what it may report, and
+// what the caller's sink receives. Nothing here names a vendor.
+
+/** One thing the sink is told, in order. Nothing carries a secret. */
+export type RunEvent =
+  | { kind: "start"; at: string; system: string; task: string;
+    model: string; tools: string[]; skills: string[];
+    limits: RunLimits }
+  | { kind: "message"; at: string; role: "assistant" | "system";
+    text: string }
+  | { kind: "tool"; at: string; id: number; name: string; input: unknown;
+    answer: string; accepted: boolean; refusal?: string; ms: number;
+    images: string[]; packFile?: string }
+  | { kind: "end"; at: string; state: "done" | "failed" | "cancelled";
+    reason: string; turns: number; usage: RunUsage; costMicros: number;
+    packFilesRead: string[]; seconds: number };
+
+/** Where a run is recorded. The runner writes no file itself. */
+export type RunSink = { event(e: RunEvent): void | Promise<void> };
+
+/** The caller's limits for one run; a run past one ends as failed. */
+export type RunLimits = {
+  maxTurns: number; maxSeconds: number; maxCostMicros: number;
+};
+
+export type RunUsage = {
+  inputTokens: number; outputTokens: number; cachedTokens: number;
+};
+
+/** One tool the model may call: its name, words and input schema. */
+export type SessionTool = {
+  name: string; description: string; inputSchema: Record<string, unknown>;
+};
+
+/** What a tool answers to the model: text, and pictures by path. */
+export type ToolReply = {
+  text: string; images: { path: string; mediaType: string }[];
+};
+
+/** What the session reports as it goes. */
+export type SessionEvent =
+  | { kind: "message"; text: string }
+  | { kind: "turn"; turns: number; usage: RunUsage; costMicros: number }
+  | { kind: "init"; text: string }
+  | { kind: "unreached"; name: string; input: unknown; answer: string }
+  | { kind: "native"; name: "web_search" | "web_fetch"; input: unknown;
+    answer: string };
+
+/** What the runner gives a session. `dispatch` is the only way a
+ * model's tool call reaches anything: it refuses what is not listed. */
+export type SessionRequest = {
+  system: string; first: string; model: string;
+  tools: SessionTool[]; native: ("web_search" | "web_fetch")[];
+  limits: RunLimits; signal: AbortSignal;
+  dispatch(name: string, input: unknown): Promise<ToolReply>;
+  emit(e: SessionEvent): void;
+};
+
+/** How a session ended. */
+export type SessionEnd = {
+  reason: "finished" | "max-turns" | "max-cost" | "aborted" | "error";
+  turns: number; usage: RunUsage; costMicros: number; error?: string;
+};
+
+/** The model session, behind one small interface. */
+export type ModelSession = { run(r: SessionRequest): Promise<SessionEnd> };

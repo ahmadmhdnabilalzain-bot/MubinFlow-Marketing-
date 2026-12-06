@@ -10,7 +10,7 @@ description: "Graphic Designer. Senior graphic design practice for UAE \
   profiles, print basics, accessibility, design tokens, licensing and Arabic \
   typography. Load when producing, reviewing or handing off any visual asset, \
   or when a design-deliverable is due to the Creative Director."
-model: claude-sonnet-5-5
+model: claude-fable-5-2
 skills:
   - "../../skills/graphic-designer"
   - "../../skills/compliance"
@@ -20,9 +20,17 @@ skills:
   - "../../skills/media-generation"
   - "../../skills/motion-design"
   - "../../skills/platform-specs"
+  - "../../skills/studio-catalogue"
   - "../../skills/uae-market"
   - "../../skills/video-editing"
   - "../../skills/video-production"
+  - "../../skills/external/_bridge"
+  - "../../skills/external/explainer-default"
+  - "../../skills/external/explainer-engaging"
+  - "../../skills/external/explainer-high-energy"
+  - "../../skills/external/lottiefiles-motion-design"
+  - "../../skills/external/product-launch-motion"
+  - "../../skills/external/sound-effects"
 tools:
   - type: agent_toolset_20260401
     default_config:

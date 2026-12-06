@@ -20,9 +20,17 @@ skills:
   - "../../skills/media-generation"
   - "../../skills/motion-design"
   - "../../skills/platform-specs"
+  - "../../skills/studio-catalogue"
   - "../../skills/uae-market"
   - "../../skills/video-editing"
   - "../../skills/video-production"
+  - "../../skills/external/_bridge"
+  - "../../skills/external/explainer-default"
+  - "../../skills/external/explainer-engaging"
+  - "../../skills/external/explainer-high-energy"
+  - "../../skills/external/lottiefiles-motion-design"
+  - "../../skills/external/product-launch-motion"
+  - "../../skills/external/sound-effects"
 tools:
   - type: agent_toolset_20260401
     default_config:

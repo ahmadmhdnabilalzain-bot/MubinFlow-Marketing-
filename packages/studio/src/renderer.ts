@@ -8,6 +8,7 @@ import { bundleRuntime, pageHtml } from './page';
 import type { Prepared } from './scene';
 import { averagePngs, blurTimes } from './media';
 import type { InkBox, Ratio } from './runtime';
+import { finishFrame } from './finishrun';
 
 export type { InkBox, Ratio };
 
@@ -66,9 +67,13 @@ class PageRenderer implements MarketingStudioRenderer {
     }
   }
 
-  /** An output frame: sub-frames averaged for blur, then resized from
-   * the internal scale. With both off it is the plain screenshot. */
+  /** An output frame: the blurred, downscaled picture, then the finish
+   * chain (nothing is decoded when no step is active). */
   private async frame(page: Page, f: number): Promise<Buffer> {
+    return finishFrame(this.pre.composition, f, await this.blurred(page, f));
+  }
+
+  private async blurred(page: Page, f: number): Promise<Buffer> {
     const r = this.pre.composition.render;
     const { width, height } = this.pre.composition.canvas;
     const times = blurTimes(f, r.blurSamples, r.shutter);
