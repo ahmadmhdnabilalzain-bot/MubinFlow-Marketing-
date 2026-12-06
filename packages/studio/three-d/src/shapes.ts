@@ -1,11 +1,14 @@
 // Procedural models as plain mesh data, shared by both engines.
 import type { Model } from "./schema";
+import { panelMesh } from "./panel";
 
 export interface Mesh {
   positions: number[];
   normals: number[];
   uvs: number[];
   indices: number[];
+  /** Optional per-vertex sRGB colour, 0..1. */
+  colors?: number[];
   groups: { start: number; count: number; part: number }[];
 }
 
@@ -173,6 +176,7 @@ export function meshFor(model: Model): Mesh {
     case "sphere": return sphereMesh(model.radius);
     case "box": return boxMesh(model.size);
     case "can": return canMesh(model.radius, model.height, model.bevel);
+    case "panel": return panelMesh(model);
   }
 }
 
@@ -210,6 +214,13 @@ export function hullPoints(model: Model): number[] {
     case "box": {
       const [x, y, z] = model.size.map((v) => v / 2) as
         [number, number, number];
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+        for (const sz of [-1, 1]) out.push(sx * x, sy * y, sz * z);
+      }
+      return out;
+    }
+    case "panel": {
+      const [x, y, z] = [model.width / 2, model.height / 2, model.depth / 2];
       for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
         for (const sz of [-1, 1]) out.push(sx * x, sy * y, sz * z);
       }
