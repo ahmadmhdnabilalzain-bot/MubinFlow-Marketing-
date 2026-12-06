@@ -25,6 +25,7 @@ import {
   MarketingScope, MarketingSpendEntry, MarketingStandingRelease,
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
   MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
+  MarketingClassification,
   MarketingConversation, MarketingPayloadBody, Id,
 } from "@payroll/contract";
 
@@ -39,19 +40,6 @@ function def<S extends z.ZodType>(
 export const MarketingStoredPayload = z.strictObject({
   client: MarketingClientId, ref: Id, body: MarketingPayloadBody,
 });
-
-// contract: missing. What was concluded when a comment or message was
-// first classified, kept so a replay is known. Fields it needs: the
-// client, the incoming event's id, whether the classification worked
-// (`ok`) or failed, the reply class (a slug), a derived key of the words
-// (never the words) and when. Key: the event.
-const MarketingClassification = z.strictObject({
-  client: MarketingClientId, event: Id, status: z.enum(["ok", "failed"]),
-  replyClass: z.string().regex(/^[a-z][a-z-]{0,39}$/),
-  textKey: z.uuid(), at: Timestamp,
-});
-export type MarketingClassification =
-  z.infer<typeof MarketingClassification>;
 
 /** Each collection: its schema and its key. */
 export const MARKETING_COLLECTIONS = {
