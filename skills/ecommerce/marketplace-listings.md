@@ -1,0 +1,72 @@
+# Product listings on marketplaces
+
+Verified: 2026-12-06. Covers Amazon.ae and noon. Fees change; the
+fee pages are the authority.
+
+## Cost model first
+
+- **Amazon.ae**: referral fee per category, mostly 4.5 to 15 per cent,
+  minimum AED 1 on most categories; for example Grocery is 5 per cent
+  up to AED 50 and 11 per cent above, Beauty is 8 per cent up to AED 50
+  and 15 per cent above. Fees exclude VAT. [S3]
+  Fulfilment routes: Easy Ship (from AED 14 a shipment), self-ship,
+  or FBA (from AED 7.5 a unit plus storage; stock held 365 days or
+  more incurs a long-term storage fee). [S3][S29]
+- **noon**: referral fees as a percentage of the sale price, minimum
+  AED 1; Food and Beverages 9 per cent, Fashion apparel and footwear
+  27 per cent, in the structure applying from 10 September 2026.
+  FBN outbound fees start at AED 5.5 a unit (small envelope, items at
+  or under AED 25) and rise with size, weight and price; monthly storage AED 1.75 per cubic foot from
+  1 October 2026; a return administration fee applies for returns
+  caused by seller-controllable reasons (lesser of AED 15 or 20 per
+  cent of the referral fee). [S7][S8]
+- Compute the margin per unit after referral, fulfilment, storage,
+  returns and ads before listing ([unit economics](unit-economics.md)).
+
+## Listing anatomy
+
+1. **Title**: brand, product type, key attribute, size or count, in
+   that order, in plain words. Do not stuff keywords or add promotions;
+   marketplaces suppress or reject titles that break their style rules.
+   [judgment] Check the category style guide in Seller Central.
+2. **Images**: white-background main image filling most of the frame,
+   then lifestyle, scale, pack and infographic. Use the largest size
+   the marketplace allows.
+3. **Attributes**: fill every attribute the category offers; empty
+   attributes remove a listing from filters and search facets.
+4. **Bullets and description**: benefits first, then specifications;
+   keep Arabic and English versions where supported.
+5. **Enhanced content** (brand registry, A+ style modules): use for
+   brand-owned products after the basics are right.
+6. **Barcodes**: use real GTINs; they are required for catalogue
+   matching and feeds. [S9]
+
+## Ranking signals
+
+Marketplaces publish little about ranking. Practitioners treat sales
+velocity, conversion, price competitiveness, availability, delivery
+promise, review score and advertising as the drivers. [judgment] The
+only lever with a published mechanism is paid placement: see
+[marketplace advertising](marketplace-advertising.md).
+
+## Procedure
+
+1. Check the category is open to the seller and the brand is
+   registered where required.
+2. Match to an existing catalogue page when the product already
+   exists; create a new page only when it does not.
+3. Complete the listing; set price, stock and fulfilment route.
+4. Review after seven days: impressions, page views, conversion, buy
+   box or featured offer share, return reason codes.
+5. Done when the listing is live, error-free and has a tracked baseline.
+
+## Failure modes
+
+- Losing the featured offer to another seller on the same product:
+  check price, stock and delivery speed before raising ad spend.
+- Stranded or aged stock: set a monthly removal or discount rule
+  before the long-term fee date. [S7]
+- Price mismatch with the own store: shoppers screenshot both.
+
+Guidance for marketers, not legal advice; confirm with the regulator
+or counsel before acting.
