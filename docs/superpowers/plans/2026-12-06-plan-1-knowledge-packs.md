@@ -1,0 +1,119 @@
+# Plan 1: knowledge packs (stage 1 of 4)
+
+**Goal:** give each of the 17 agents the knowledge of a senior
+practitioner, in 25 packs that pass the checker, a review and the
+evals.
+
+**Approach:** one Sonnet 5.5 sub-session per pack, each on its own
+branch, built to one standard from one brief; the lead monitors every
+five minutes, reviews, sends fixes back and merges into the integration
+branch.
+
+**Spec:**
+`docs/superpowers/specs/2026-12-06-marketing-agency-module-design.md`.
+**Standard:** `docs/standards/knowledge-pack.md`.
+**Briefs:** `docs/briefs/<pack-id>.md`.
+
+## Global constraints
+
+- Every line at most 80 characters; no file over 300 lines.
+- Every changeable fact cited to a page opened that day, or tagged
+  `[judgment]` or `[unverified]`.
+- Fictional clients only; no secrets; British spelling.
+- No claim of compliance, certification or regulator acceptance.
+- Sub-sessions push only to `claude/kb-<pack-id>`; no pull requests.
+
+## Review focus
+
+The failures most likely to reach a client, and the gate that owns
+each:
+
+1. A confident wrong fact about a law or a platform limit. Independent
+   review opens a sample of sources per pack; all of `compliance`.
+2. Generic advice that passes the checker. The lead reads against the
+   senior test; the evals grade it.
+3. An automated action with no release rule. Each brief names the
+   stop; review confirms every "auto" task has one.
+4. Packs that disagree with each other (a KPI defined two ways).
+   Cross-pack check after merge: role packs link to shared packs
+   instead of restating.
+5. Arabic that reads as translated. Flagged for native review before
+   client use.
+
+## Gates for every pack
+
+1. `node tools/validate-pack.mjs skills/<pack-id>` and
+   `node tools/check-lines.mjs` pass on the lead's machine.
+2. The lead reads `SKILL.md`, two playbooks, one example and the
+   sources, and samples the rest.
+3. An independent reviewer (fresh session) checks facts against sources
+   and coverage against the brief. Its notes stay out of the
+   repository.
+4. A fresh agent holding only the pack takes the evals; a grader scores
+   them. Pass: no zero, mean at least 2.5.
+5. Fixes go back to the sub-session that built the pack.
+6. Merge into `claude/zen-fermi-i987q2`; update the table below and
+   `HANDOVER.md` in the same commit.
+
+## Units
+
+Status values: queued, running, reported, in review, fixing, accepted,
+merged.
+
+Role packs:
+
+- `seo-specialist`: running (first unit, started 06:27 UTC)
+- `managing-director`: running
+- `account-manager`: running
+- `client-onboarding`: running
+- `marketing-strategist`: running
+- `project-manager`: running
+- `operations-manager`: running
+- `creative-director`: running
+- `copywriter`: running
+- `graphic-designer`: running
+- `social-media-manager`: running
+- `performance-lead`: running
+- `ppc-specialist`: running
+- `cro-specialist`: running
+- `crm-email-specialist`: running
+- `web-developer`: running
+- `marketing-analyst`: running
+
+Shared packs:
+
+- `uae-market`: running
+- `compliance`: running
+- `measurement`: running
+- `platform-specs`: queued
+- `ecommerce`: queued
+- `video-production`: queued
+- `industry-playbooks`: queued
+- `ai-search`: queued
+
+Twenty sub-sessions run at once, the owner's limit. Queued units start
+as slots free.
+
+## After the packs are merged
+
+- Cross-pack check: every shared-pack link resolves; no KPI, spec or
+  legal statement is restated in a role pack; artifact ids match
+  `org/artifacts.json` everywhere.
+- One commit records the stage in `HANDOVER.md` and `LEDGER.md`.
+
+## The stages that follow (one plan each, written when it starts)
+
+**Plan 2: agents and workflow.** Seventeen agent definitions from one
+shared protocol plus each pack's role section; a zod schema per
+artifact; the lifecycle state machine; the release-level policy; a
+checker that proves the org data, schemas and agent files agree.
+
+**Plan 3: runtime and link.** A walking skeleton first: one fixture
+client from intake to a signed-off strategy, two agents, real model
+calls, tasks and sign-offs stored, every step audited. Then one slice
+per connection, each behind a provider interface with a demo provider.
+Then the MubinFlow module files.
+
+**Plan 4: proof.** Evals for every agent on the runtime, the full
+lifecycle on the four fixture clients, a cost per client, and the
+refresh schedule for ageing packs.
