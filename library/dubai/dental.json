@@ -1,0 +1,266 @@
+{
+  "leafId": "dental",
+  "cityId": "dubai",
+  "label": "leaders on these signals, as read on 2026-12-06; to be read again by 2027-03-06",
+  "readOn": "2026-12-06",
+  "readAgainBy": "2027-03-06",
+  "grades": [
+    {
+      "grade": "not known",
+      "leaders": [
+        {
+          "rank": 1,
+          "placeId": "d1",
+          "name": "Dr. Michael's Dental Clinic",
+          "chain": false,
+          "score": 0.818,
+          "evidence": [
+            {
+              "kind": "rating",
+              "value": "4.9 from 1261 reviews",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "query",
+              "value": "web search: best dental clinics in Dubai (Google ratings quoted by a third-party guide and a business listing)",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "seen-in",
+              "value": "search, maps",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "place",
+              "value": "address not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "licence",
+              "value": "not checked",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "following",
+              "value": "no official way gave it",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "signals",
+              "value": "{\"adjusted\":0.979,\"standing\":0.667,\"following\":0}",
+              "readOn": "2026-12-06"
+            }
+          ],
+          "tier": "same kind and grade",
+          "grade": "not known",
+          "gradeBasis": "no price level, published price or classification shown",
+          "study": null
+        },
+        {
+          "rank": 2,
+          "placeId": "d2",
+          "name": "Dr. Joy Dental Clinic",
+          "chain": false,
+          "score": 0.727,
+          "evidence": [
+            {
+              "kind": "rating",
+              "value": "4.9, review count not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "query",
+              "value": "web search: best dental clinics in Dubai (Google ratings quoted by a third-party guide and a business listing)",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "seen-in",
+              "value": "search",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "place",
+              "value": "address not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "licence",
+              "value": "not checked",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "following",
+              "value": "no official way gave it",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "signals",
+              "value": "{\"adjusted\":0.943,\"standing\":0.333,\"following\":0}",
+              "readOn": "2026-12-06"
+            }
+          ],
+          "tier": "same kind and grade",
+          "grade": "not known",
+          "gradeBasis": "no price level, published price or classification shown",
+          "study": null
+        },
+        {
+          "rank": 3,
+          "placeId": "d3",
+          "name": "Best Dentist",
+          "chain": false,
+          "score": 0.727,
+          "evidence": [
+            {
+              "kind": "rating",
+              "value": "4.8, review count not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "query",
+              "value": "web search: best dental clinics in Dubai (Google ratings quoted by a third-party guide and a business listing)",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "seen-in",
+              "value": "search",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "place",
+              "value": "address not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "licence",
+              "value": "not checked",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "following",
+              "value": "no official way gave it",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "signals",
+              "value": "{\"adjusted\":0.943,\"standing\":0.333,\"following\":0}",
+              "readOn": "2026-12-06"
+            }
+          ],
+          "tier": "same kind and grade",
+          "grade": "not known",
+          "gradeBasis": "no price level, published price or classification shown",
+          "study": null
+        },
+        {
+          "rank": 4,
+          "placeId": "d4",
+          "name": "Dental Lounge",
+          "chain": false,
+          "score": 0.727,
+          "evidence": [
+            {
+              "kind": "rating",
+              "value": "4.7, review count not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "query",
+              "value": "web search: best dental clinics in Dubai (Google ratings quoted by a third-party guide and a business listing)",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "seen-in",
+              "value": "search",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "place",
+              "value": "address not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "licence",
+              "value": "not checked",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "following",
+              "value": "no official way gave it",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "signals",
+              "value": "{\"adjusted\":0.943,\"standing\":0.333,\"following\":0}",
+              "readOn": "2026-12-06"
+            }
+          ],
+          "tier": "same kind and grade",
+          "grade": "not known",
+          "gradeBasis": "no price level, published price or classification shown",
+          "study": null
+        },
+        {
+          "rank": 5,
+          "placeId": "d5",
+          "name": "Aster Dental Clinic",
+          "chain": true,
+          "score": 0.727,
+          "evidence": [
+            {
+              "kind": "rating",
+              "value": "4.6, review count not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "query",
+              "value": "web search: best dental clinics in Dubai (Google ratings quoted by a third-party guide and a business listing)",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "seen-in",
+              "value": "search",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "place",
+              "value": "address not shown",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "licence",
+              "value": "not checked",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "following",
+              "value": "no official way gave it",
+              "readOn": "2026-12-06"
+            },
+            {
+              "kind": "signals",
+              "value": "{\"adjusted\":0.943,\"standing\":0.333,\"following\":0}",
+              "readOn": "2026-12-06"
+            }
+          ],
+          "tier": "same kind and grade",
+          "grade": "not known",
+          "gradeBasis": "no price level, published price or classification shown",
+          "study": null
+        }
+      ],
+      "independents": 4,
+      "chains": 1,
+      "independentsBeside": [],
+      "short": false,
+      "shortNote": "",
+      "widened": [],
+      "field": null
+    }
+  ],
+  "sourceNotes": [
+    "maps source (file)",
+    "review count unknown: kept, rating fully shrunk",
+    "some of the five tie on score: their order is not meaningful"
+  ]
+}
