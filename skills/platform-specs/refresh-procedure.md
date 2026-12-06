@@ -42,7 +42,8 @@ placement rejects an asset or a preview crops differently.
 - LinkedIn ads: single image [S5]; video [S26]; document [S27];
   conversation [S56]; carousel [S57].
 - Display banners: uploaded display ads [S20]; IAB weights [S55].
-- Email: Gmail sender rules [S62]; Gmail CSS [S48]; clipping [S49][S50]; Outlook [S51];
+- Email: Gmail sender rules [S62];
+  Gmail CSS [S48]; clipping [S49][S50]; Outlook [S51];
   Apple dark mode [S52].
 
 ## Signs a figure is stale
