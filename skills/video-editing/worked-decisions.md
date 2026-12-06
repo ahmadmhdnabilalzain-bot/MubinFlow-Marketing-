@@ -16,7 +16,7 @@ Numbers are starting points. [judgment]
   (c) grade provisionally and ask for the transcript and a listen.
 - Senior: (c). Grade on what is measured: reject any take with clipping
   over 0.1 per cent or soft eyes at the key line, keep the rest as
-  provisional `A`, flag `person-to-confirm` for words and delivery, and
+  provisional `A`, flag `viewer-or-person` for words and delivery, and
   ask for a transcript. Why: the line's words and delivery are the choice,
   and neither is measured (choosing-takes.md).
 - Junior: picks the loudest, cleanest take and logs "best".

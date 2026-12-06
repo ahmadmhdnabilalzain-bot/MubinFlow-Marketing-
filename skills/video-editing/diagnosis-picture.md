@@ -2,8 +2,10 @@
 
 Read when a picture looks wrong in the editor, after export, or after
 upload. Each fault goes symptom, likely cause, test (the input of the
-thirteen in inputs.md, or `person to confirm`), fix. Test the causes in
-the order given: cheapest first. Sound faults are in
+fourteen in inputs.md, or `viewer-or-person`), fix. Test the causes in
+the order given: cheapest first. `viewer-or-person` means the viewer's
+report (input 14) when one is given and sure, otherwise a person; a
+measurement beats the viewer. Sound faults are in
 diagnosis-sound.md. Numbers are starting points. [judgment]
 
 ## Blockiness, banding and smearing after upload
@@ -24,7 +26,7 @@ diagnosis-sound.md. Numbers are starting points. [judgment]
 - Fix: export from the master (never a derivative) near, not above, the
   ceiling; add 1 to 2 per cent grain over gradients; lighten the grade;
   denoise before export. Whether the picture looks blocky in motion is
-  `person to confirm`.
+  `viewer-or-person`.
 
 ## Colour or gamma shift: editor, export, platform
 
@@ -46,7 +48,7 @@ diagnosis-sound.md. Numbers are starting points. [judgment]
      viewer shows its own transform. Premiere's help lists "exports look
      washed out" as a known troubleshooting topic. [S31] Test: compare the
      export's tags with the editor's sequence setting (input 6); the
-     player's own handling is outside the file: `person to confirm` on
+     player's own handling is outside the file: `viewer-or-person` on
      the platform's playback.
   5. Double transform (a transform applied twice, or a tone-map missing).
      Test: input 7 luma average of the same frame before and after export;
@@ -74,7 +76,7 @@ diagnosis-sound.md. Numbers are starting points. [judgment]
   13 luminance series swinging at a steady period (a period near the
   supply frequency points to lights); input 6 scan type and frame rate.
 - Fix: de-flicker pass; deinterlace; lock exposure on re-shoot; cut to
-  another take. Whether flicker remains in motion is `person to confirm`.
+  another take. Whether flicker remains in motion is `viewer-or-person`.
 
 ## Judder and stutter
 
@@ -89,7 +91,7 @@ diagnosis-sound.md. Numbers are starting points. [judgment]
      export, not the preview.
 - Fix: convert once to constant rate at conform
   (conform-and-interchange.md); export at the project rate. Whether it
-  judders when played is `person to confirm`.
+  judders when played is `viewer-or-person`.
 
 ## Soft picture after reframing
 
@@ -132,4 +134,4 @@ diagnosis-sound.md. Numbers are starting points. [judgment]
 - Judging colour from the editor's viewer instead of the export's
   scopes.
 - Treating "looks fine on my screen" as a test: an uncalibrated screen
-  is `person to confirm`.
+  is `viewer-or-person`.

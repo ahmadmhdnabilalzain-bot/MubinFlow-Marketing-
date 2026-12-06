@@ -2,7 +2,7 @@
 
 Read before any edit goes to sign-off. Output: a check report
 (artifacts-sound-and-delivery.md). Every item is `pass`, `fail`,
-`not checked: <missing input>` or `person to confirm`, with evidence.
+`not checked: <missing input>` or `viewer-or-person`, with evidence.
 An item with no input is never `pass`. Inputs 1 to 12 are in
 [inputs.md](inputs.md). Done when no item is blank. Thresholds are
 starting points [judgment] unless a source is cited.
@@ -40,7 +40,7 @@ never delivered.
 4. **Pace**: no stretch with no change longer than the format allows
    (rhythm-by-format.md). Evidence: input 3 and 11 against the table.
 5. **Continuity**: wardrobe, props, light, set across a scene (frames
-   at joins). `person to confirm` where doubtful.
+   at joins). `viewer-or-person` where doubtful.
 6. **Safe zones**: titles inside the destination's safe zone (platform-
    specs); broadcast graphics inside 5 per cent. [S7]
 7. **Frame size and rate** match the delivery sheet (input 6).
@@ -54,7 +54,7 @@ never delivered.
    [judgment]
 10. **Sync**: input 9 within 1 frame of the project frame rate (40 ms
     at 25 fps, 42 ms at 24 fps); over that is a fail. [judgment] Lip
-    sync by eye is `person to confirm`.
+    sync by eye is `viewer-or-person`.
 11. **Loudness**: measured on the exported file against the target
     (loudness-standards.md): integrated, true peak, and for adverts
     short-term maximum (input 4). Evidence: numbers and tool.
@@ -73,7 +73,7 @@ never delivered.
 15. **Shot match**: luma within 3 per cent, white balance within 150 K,
     saturation within 5 per cent between shots of one scene (input 7,
     colour-correction.md). [judgment] A visible jump when flipping two
-    frames is `person to confirm`.
+    frames is `viewer-or-person`.
 16. **Skin**: average hue within about 10 degrees of the skin line
     (input 7); no one grey or orange. [judgment]
 17. **Tags** on the export match the sheet (input 6); BT.709 for SDR.
@@ -90,7 +90,7 @@ never delivered.
     reading-time formula (rhythm-by-format.md).
 21. **Direction**: Arabic rows `rtl` in the title sheet; the frames show
     the text present and where; whether the letters join and read
-    correctly is `person to confirm`.
+    correctly is `viewer-or-person`.
 22. **Legal lines**: the lines the compliance pack requires are on
     screen for the time needed, and no claim exceeds the approved copy;
     a regulator's approval, where required, is on file.
@@ -101,9 +101,9 @@ never delivered.
     cover over 25 per cent of the screen. [S17] Use input 13 (flashes
     per second and the share of frame that changes). Without input 13:
     `not checked`; sampled frames cannot count flashes. Confirm the
-    finished file with a person (`person to confirm`).
+    finished file with a person (`viewer-or-person`).
 25. **Captions** match the audio and sit inside safe zones
-    (video-production captions.md); sync by a person.
+    (video-production captions.md); sync `viewer-or-person`.
 26. **Disclosure**: AI-made or altered content is labelled as the
     platform and law require (video-production ai-video.md).
 
@@ -121,6 +121,13 @@ never delivered.
 - Count `not checked` items in the report summary; a report with none
   and no inputs 8 to 12 is suspect.
 - A fail states the fix and the owner (agent or person).
+- Items that need ears or moving picture (marked `viewer-or-person`) are
+  confirmed by the viewer's report (input 14) when one is given and sure;
+  cite its item, range and sureness; otherwise a person. Arabic
+  lettering and the final listen before a paid broadcast delivery are
+  always a person's (`person to confirm`).
+- Where a measured input and the viewer disagree, the measurement wins
+  and the disagreement is written in the check report.
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 

@@ -88,7 +88,7 @@ is framed and shot as such.
 
 Definition: the record of the final check, one line per item with the
 result and the evidence. Done when no item is blank. Results are
-`pass`, `fail`, `not checked: <missing input>` or `person to confirm`.
+`pass`, `fail`, `not checked: <missing input>` or `viewer-or-person`.
 Item numbers are those of [final-check.md](final-check.md).
 
 Fields: `item` (its number there), `input used`, `result`, `evidence`

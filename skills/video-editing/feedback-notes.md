@@ -13,13 +13,13 @@ A feedback note set is a numbered list of notes for one version of a cut.
 Done when every note can be actioned by someone who has not seen the cut:
 it gives the timecode range, the evidence, the reason, the exact change
 and the priority; and every note that rests on hearing or moving picture
-says `person to confirm`.
+says `viewer-or-person`.
 
 Fields per note:
 - `n`: note number.
 - `range`: `HH:MM:SS:FF to HH:MM:SS:FF` at the cut's frame rate.
 - `observed`: what was seen, with the input it came from (one of the
-  thirteen in inputs.md, or `person to confirm`) and a value.
+  fourteen in inputs.md, or `viewer-or-person`) and a value.
 - `why`: what it does to the viewer (loses attention, misreads a claim,
   cannot read the text, trusts less).
 - `change`: the specific edit as numbers and names (cut which shot to what,
@@ -31,7 +31,11 @@ Fields per note:
 Rules: one note, one change; cite the input; no taste words without a
 measure ("slow" needs the shot length); never say "fix the sound" without
 a value; end with the score sheet outcome
-(scoring-sheet.md).
+(scoring-sheet.md). A note that rests on motion, sound or feel cites the
+viewer's report (input 14) with its range and sureness, or says
+`viewer-or-person`; where a measurement and the viewer disagree the
+measurement wins and the note says so. Arabic lettering notes always say
+`person to confirm`.
 
 ## Filled example (header)
 
@@ -113,7 +117,7 @@ Decision: return with notes. P1: 4  P2: 5  P3: 3
 
 ## Quality gate
 
-- Every note has a range, an input or `person to confirm`, a reason for
+- Every note has a range, an input or `viewer-or-person`, a reason for
   the viewer, a change with numbers and a priority.
 - The notes are sorted by priority, then by timecode.
 - No note asks the editor to guess ("make it punchier" is not a note).

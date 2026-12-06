@@ -1,10 +1,10 @@
 # Diagnosis: sound faults
-
-Read when sound is noisy, distorted, thin, boomy, pumping, mono-weak,
-too loud or quiet after upload, or out of sync. Same form as
-diagnosis-picture.md: symptom, cause, test (an input or `person to
-confirm`), fix, causes cheapest first. Numbers are starting points.
-[judgment]
+ Read when sound is noisy, distorted, thin, boomy, pumping, mono-weak, too loud
+or quiet after upload, or out of sync. Same form as diagnosis-picture.md:
+symptom, cause, test (an input or `viewer-or-person`), fix, causes cheapest
+first. Numbers are starting points. `viewer-or-person` means the viewer's report
+(input 14) when one is given and sure, otherwise a person; a measurement beats
+the viewer. [judgment]
 
 ## Noise (hiss, room, traffic)
 
@@ -13,7 +13,7 @@ confirm`), fix, causes cheapest first. Numbers are starting points.
   stretch; signal-to-noise (loudest speech minus floor, dialogue-
   cleanup.md). Under 12 dB: not savable.
 - Fix: reduce 6 to 12 dB on the voice track only; high-pass; another
-  take; re-record. Whether artefacts are audible is `person to confirm`.
+  take; re-record. Whether artefacts are audible is `viewer-or-person`.
 
 ## Hum and buzz
 
@@ -22,7 +22,7 @@ confirm`), fix, causes cheapest first. Numbers are starting points.
   steady multiples of one frequency.
 - Fix: narrow notches at those frequencies, 12 to 24 dB, high-pass
   (dialogue-cleanup.md). Whether the voice sounds hollow afterwards is
-  `person to confirm`.
+  `viewer-or-person`.
 
 ## Clipping and distortion
 
@@ -43,7 +43,7 @@ confirm`), fix, causes cheapest first. Numbers are starting points.
   (mixing-and-loudness.md).
 - Fix: slow the release (80 to 150 ms voice, 300 to 600 ms ducking);
   lower the ratio; stop at 6 dB of reduction; join duck gaps under 0.6 s.
-  Whether pumping is audible is `person to confirm`.
+  Whether pumping is audible is `viewer-or-person`.
 
 ## Thin or boomy speech
 
@@ -54,7 +54,7 @@ confirm`), fix, causes cheapest first. Numbers are starting points.
   (boomy).
 - Fix: thin: lower the high-pass to 80 Hz, add 2 to 3 dB at 120 to 200
   Hz, remove a cut at 200 to 400 Hz; boomy: cut 3 dB at 200 to 400 Hz.
-  How speech sounds is `person to confirm` on a phone speaker and
+  How speech sounds is `viewer-or-person` on a phone speaker and
   earphones.
 
 ## A mix that collapses in mono
@@ -77,7 +77,7 @@ confirm`), fix, causes cheapest first. Numbers are starting points.
   [S21]); a mix far from the platform level; peaks near the ceiling that
   the encoder clipped. Test: input 4 and input 8 of the file as sent
   against the target (loudness-standards.md); the platform's playback is
-  outside the file: `person to confirm`.
+  outside the file: `viewer-or-person`.
 - Fix: deliver near the target with true peak at or under -1 dBTP; do not
   chase loudness above the platform level.
 
@@ -91,7 +91,7 @@ confirm`), fix, causes cheapest first. Numbers are starting points.
   rate and start offsets.
 - Fix: convert variable frame rate once; convert sample rate once; re-sync
   in pieces or stretch by the measured ratio
-  (sync-and-multicam.md). Lip sync by eye is `person to confirm`.
+  (sync-and-multicam.md). Lip sync by eye is `viewer-or-person`.
 
 ## Failure modes
 

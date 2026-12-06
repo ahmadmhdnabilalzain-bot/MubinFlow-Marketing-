@@ -5,7 +5,7 @@ or deciding what a colour should say. The numbers that carry a look out
 (operations, units) are in artifacts-look-and-titles.md; correction and
 matching are in colour-correction.md; keeping a look is in
 colour-grading.md. Inputs: frames, scopes (input 7), the brand colours
-as numbers. How a look feels is `person to confirm`. Numbers are starting
+as numbers. How a look feels is `viewer-or-person`. Numbers are starting
 points. [judgment]
 
 ## Hue, saturation, value
@@ -109,7 +109,7 @@ define the look as numbers and skin and product pass the checks.
    within 10 per cent of the reference. A product that looks better than
    it is, is a claim.
 7. Record every number in the grade notes
-   (artifacts-look-and-titles.md). `person to confirm` the look on a
+   (artifacts-look-and-titles.md). `viewer-or-person` the look on a
    calibrated screen and on a phone.
 
 ## When colour meaning is over-read

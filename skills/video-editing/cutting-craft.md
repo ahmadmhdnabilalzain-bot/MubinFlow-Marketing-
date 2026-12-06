@@ -3,7 +3,7 @@
 Read when choosing a cut, a dissolve, a J or L cut, or joining
 interview answers. Inputs: shot boundaries, cut difference scores
 (input 10), frames at each cut, transcript times. The agent decides and
-writes the cut as numbers; how a cut feels is `person to confirm`.
+writes the cut as numbers; how a cut feels is `viewer-or-person`.
 Every number is a starting point. [judgment]
 
 ## Choose the cut
@@ -11,7 +11,7 @@ Every number is a starting point. [judgment]
 - **Cut on action**: cut during a movement, 2 to 4 frames after it
   starts, so the motion carries the eye across. Direction of movement
   is read from the frames either side of the cut; whether speed and
-  rhythm match is `person to confirm`.
+  rhythm match is `viewer-or-person`.
 - **Match cut**: the next shot repeats a shape, a position or a motion
   from the last (the pour, then the cup at the same screen position).
   Place the shared element at the same coordinates in both frames
@@ -59,12 +59,12 @@ Every number is a starting point. [judgment]
   interchange.md).
 - Ethics: never reorder words to change the meaning; never join answers
   to different questions into one; never remove a qualifier ("often",
-  "in some cases") that makes a claim true. `person to confirm` any
+  "in some cases") that makes a claim true. `viewer-or-person` any
   join of more than one answer for a regulated-sector client, and send
   the edited lines to the speaker or the client for approval.
 - Keep the speaker's breath and pause pattern at the join: a gap
   under 0.1 s between the two answers in the transcript (input 11)
-  is a splice risk; whether it sounds spliced is `person to confirm`.
+  is a splice risk; whether it sounds spliced is `viewer-or-person`.
 
 ## Detecting problems with the inputs
 

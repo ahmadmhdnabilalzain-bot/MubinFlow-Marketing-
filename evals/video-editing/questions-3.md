@@ -101,7 +101,7 @@ File: `tool-map.md`
 You must choose between takes and have no transcript. What do you do?
 
 Expected answer: Reject by measurable faults (clipping, soft eyes), grade
-the rest provisional with `person-to-confirm`, and ask for the transcript;
+the rest provisional with `viewer-or-person`, and ask for the transcript;
 do not choose on loudness. [judgment]
 File: `worked-decisions.md`
 
@@ -111,3 +111,22 @@ Name three ways to fix frequency masking between effects and speech.
 Expected answer: Complementary EQ (cut one, lift the other slightly),
 side-chain ducking, and panning. [S41]
 File: `sound-design.md`
+
+### Q57
+Who confirms a judgement that needs ears or moving picture, and what
+always stays with a person?
+
+Expected answer: The viewer's report (input 14) when one is given and
+sure about that item; otherwise a person (`viewer-or-person`). Arabic
+lettering (shaped and spelt) and the final listen on real speakers before
+a paid broadcast delivery always stay with a person. [judgment]
+File: `inputs.md`
+
+### Q58
+The loudness meter says the mix is on target and the viewer's report
+says the voice is hard to hear at 00:00:12 to 00:00:15. What do you do?
+
+Expected answer: The measurement wins and the disagreement is written in
+the check report; the item is still held for a person to listen, because
+the viewer is not a measurement and can be wrong. [judgment]
+File: `final-check.md`

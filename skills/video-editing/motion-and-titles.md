@@ -63,13 +63,12 @@ and names. Proof-read by a person who reads the language.
 - One kind of motion per video; keep one easing curve across the
   series.
 - No more than 2 simultaneous animated items.
-- Flashing: the ITU guidance treats a sequence of flashes as harmful
-  when more than three occur in any one second and the flashing areas
-  together cover more than 25 per cent of the screen; fast cuts that
-  make areas flash count the same. [S17] Sampled frames cannot count
-  flashes: use input 13 (flashes per second and share of frame
-  changed); without it the item is `not checked`; a person confirms the
-  finished file (`person to confirm`).
+- Flashing: the ITU guidance treats a sequence of flashes as harmful when more
+  than three occur in any one second and the flashing areas together cover more
+  than 25 per cent of the screen; fast cuts that make areas flash count the
+  same. [S17] Sampled frames cannot count flashes: use input 13 (flashes per
+  second and share of frame changed); without it the item is `not checked`; the
+  viewer's report or a person confirms the finished file (`viewer-or-person`).
 
 ## Timing to speech
 

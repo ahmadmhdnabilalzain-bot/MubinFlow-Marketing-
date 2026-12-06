@@ -1,12 +1,11 @@
 # Dialogue and audio clean-up
-
-Read when speech has noise, hum, clicks, breaths, bad edits or
-clipping. Inputs: loudness per clip, clipping and silence detection,
-transcript ([inputs.md](inputs.md)). Settings are starting points
-from practice. [judgment] Controls named exist in code-driven
-renderers; for example FFmpeg offers a high-pass filter, a
-denoiser, a de-clicker and measuring filters. [S24] A person confirms
-by ear. Output: the clean-up column of the mix sheet.
+ Read when speech has noise, hum, clicks, breaths, bad edits or clipping.
+Inputs: loudness per clip, clipping and silence detection, transcript
+([inputs.md](inputs.md)). Settings are starting points from practice. [judgment]
+Controls named exist in code-driven renderers; for example FFmpeg offers a
+high-pass filter, a denoiser, a de-clicker and measuring filters. [S24] The
+viewer's report or a person confirms by ear. Output: the clean-up column of the
+mix sheet.
 
 ## Order of work
 
@@ -40,14 +39,14 @@ the next step starts on the result.
 - **Mains hum** sits at 50 Hz and its harmonics (100, 150, 200 Hz) in
   the UAE supply [unverified]. Use narrow notches at those frequencies,
   12 to 24 dB deep, Q about 30; whether the voice sounds hollow
-  afterwards is `person to confirm`.
+  afterwards is `viewer-or-person`.
   [judgment]
 - **Rumble and air-conditioning**: high-pass at 70 to 90 Hz for male
   voices, 90 to 110 Hz for female voices. Higher steals body.
   [judgment]
 - **Hiss and broadband noise**: sample 0.5 to 1 s of pure noise,
   reduce 6 to 12 dB. More than 15 dB leaves processing artefacts; stay
-  at 12 dB or less and `person to confirm` by ear that none are
+  at 12 dB or less and `viewer-or-person` by ear that none are
   audible.
   Noise reduction last in the chain, never on the loud music bed.
 - **Reverb**: do not remove heavy room echo by processing; cover it
@@ -55,24 +54,24 @@ the next step starts on the result.
   (problem-solving.md). A small echo can be reduced 3 to 6 dB.
 - **Wind and handling thumps**: high-pass at 120 Hz on the affected
   stretch only; compare the transcript before and after (input 1)
-  and `person to confirm` that the words survive.
+  and `viewer-or-person` that the words survive.
 
 ## Clicks, pops, mouth noise, breaths
 
 - Clicks and pops: remove by waveform repair or a de-click pass; a
   click is a single sample burst under 10 ms. Re-read the transcript
-  around each repair (input 1); a person confirms by ear that the
-  neighbouring words are intact.
+  around each repair (input 1); the viewer's report or a person confirms
+  by ear that the neighbouring words are intact.
 - Plosives ("p", "b"): reduce the low burst below 120 Hz with a short
   high-pass on that syllable, 6 to 12 dB.
 - Sibilance ("s"): where a band reading shows 5 to 8 kHz more than
   6 dB above 1 to 3 kHz during speech, reduce 5 to 8 kHz by 3 to 6 dB;
-  without a band reading, `person to confirm` by ear.
+  without a band reading, `viewer-or-person` by ear.
 - Breaths: lower 6 to 10 dB rather than delete; a deleted breath
   makes the voice sound edited. Delete only where they collide with
   the next word or in a hook. [judgment]
 - Lip smacks: remove singly where the click detector flags them
-  (input 5); `person to confirm` by ear that any left are acceptable.
+  (input 5); `viewer-or-person` by ear that any left are acceptable.
 
 ## Room tone and edits inside words
 
@@ -115,5 +114,5 @@ without written consent (video-production ai-video.md).
 - Fixing the sound of a long hum with a deep notch: the voice gets
   hollow. Prefer a cut at the exact frequency, narrow, and check.
 - Normalising before cleaning: noise rises with the gain.
-- Judging by the waveform only: a person confirms by ear and on a
-  phone speaker.
+- Judging by the waveform only: the viewer's report or a person confirms by ear
+  and on a phone speaker.

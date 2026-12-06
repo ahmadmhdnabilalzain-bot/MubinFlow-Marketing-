@@ -14,7 +14,7 @@ and a mean of at least 2.5.
   100 Hz, breath down 6 to 10 dB).
 - 3, the reasoning: performance cannot be heard from these inputs, so
   grades are provisional, R014 and R015 are both kept, the key line is
-  flagged `person to confirm` to listen to both, and the agent uses
+  flagged `viewer-or-person` to listen to both, and the agent uses
   input 11 only as a clue, not as the verdict.
 
 ## Scenario 2: Loudness for a TV advert and social
@@ -139,7 +139,7 @@ and a mean of at least 2.5.
   by that 15-point difference, rotates B's skin from 131 degrees to
   about 121 to 123 (within 10 of the line and of A), raises B's
   saturation about 13 per cent, then re-reads all three, leaves A
-  untouched, and flags motion `person to confirm`.
+  untouched, and flags motion `viewer-or-person`.
 
 ## Scenario 12: Hand-over
 
@@ -203,7 +203,7 @@ and a mean of at least 2.5.
   players lift the blacks; tags are missing too. Fix: re-export with limited
   range and BT.709 primaries, transfer and matrix tags, then re-probe
   (input 6) and re-read the waveform (input 7). The player's behaviour
-  is outside the file: `person to confirm` on the platform preview.
+  is outside the file: `viewer-or-person` on the platform preview.
 
 ## Scenario 17: A mix that collapses in mono
 

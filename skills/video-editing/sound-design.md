@@ -6,7 +6,7 @@ the pointers below); music editing is in music-editing.md; licences for
 effects are a home in video-production `music-and-sound.md`. Inputs:
 transcript (1), loudness and stem levels (4, 12), clipping (5). Whether a
 sound cheapens a piece, whether a sub drop translates, and whether silence
-feels intentional are `person to confirm`. Numbers are starting points.
+feels intentional are `viewer-or-person`. Numbers are starting points.
 [judgment]
 
 ## Ambience and room tone as a bed
@@ -63,7 +63,7 @@ feels intentional are `person to confirm`. Numbers are starting points.
 - Effects louder than speech anywhere.
 - A sound that does not match the picture (a metal whoosh on a soft
   fade).
-The test is `person to confirm`: remove all transition sounds and add
+The test is `viewer-or-person`: remove all transition sounds and add
 back only those the piece misses.
 
 ## Designing silence
@@ -100,7 +100,7 @@ the low end and the mid-range. [S41] Give each layer a slot:
 Fix masking by complementary EQ (cut one, lift the other slightly),
 side-chain ducking, or panning. [S41] Dialogue stays the priority:
 broadcasters complain of unclear speech under music and effects. [S23]
-Measure by stem gaps (input 12), then a person listens.
+Measure by stem gaps (input 12), then the viewer's report or a person listens.
 
 ## What the agent specifies on the mix sheet
 
@@ -108,16 +108,16 @@ Add rows to the mix sheet (artifacts-sound-and-delivery.md): `effect id`,
 `track`, `in` timecode (the frame the peak falls on), `length` in frames,
 `high-pass` frequency, `level` by pointer ("accent level per
 mixing-and-loudness.md"), `duck source` (voice), `layers`. The agent never
-writes "sounds good": it lists what a person must hear.
+writes "sounds good": it lists what must be heard.
 
-## What a person must hear
+## What must be heard
 
 - Does any transition sound cheapen the piece?
 - Does the sub drop translate on a phone speaker and earphones?
 - Do the silences feel intentional?
 - Is every effect in sync by ear?
 - Is speech clear on a phone speaker over the effects?
-Mark each `person to confirm`.
+Mark each `viewer-or-person`.
 
 ## Failure modes
 

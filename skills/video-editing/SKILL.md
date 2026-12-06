@@ -7,7 +7,8 @@ description: >-
   titles and Arabic titles, media management, export and delivery,
   problem-solving and the final check. Load it when editing, reviewing,
   briefing or checking any video; it says what the agent can judge from
-  the data it holds and what a person must hear or see.
+  the data it holds and what the viewer's report or a person must
+  hear or see.
 ---
 
 # Video editing
@@ -30,13 +31,16 @@ given and never reports a check it had no means to make.
 
 - It can look at a sampled frame as a still: framing, exposure, focus,
   what is in shot, whether text is present and where. It cannot judge
-  motion, sound, tone of voice, lip sync, or whether Arabic lettering is
-  shaped correctly; a person confirms those, written `person to confirm`
-  at the step itself.
-- Thirteen inputs feed its decisions: timed transcript, frames, shot
+  motion, sound, tone of voice or lip sync: those are confirmed by the
+  viewer's report (input 14) when one is given and sure, otherwise by a
+  person, written `viewer-or-person` at the step. Arabic lettering and
+  the final listen before a paid broadcast stay with a person
+  (`person to confirm`).
+- Fourteen inputs feed its decisions: timed transcript, frames, shot
   boundaries, loudness, clipping and silence, file data, scopes, mono
   loudness, sound-to-picture offset, cut difference scores, speech rate
-  and pauses, stem levels, per-frame luminance. [inputs.md](inputs.md)
+  and pauses, stem levels, per-frame luminance, the viewer's report.
+  [inputs.md](inputs.md)
   says which decision needs which and what to do when one is missing.
 - It produces, each exact enough for a renderer or a human editor:
   selects log, paper edit and edit decision list
@@ -93,7 +97,7 @@ sent to real people waits for a person's release.
 
 ## Router
 
-- [Inputs](inputs.md): read first; the thirteen inputs and gaps.
+- [Inputs](inputs.md): read first; the fourteen inputs and gaps.
 - [Picture artifacts](artifacts-picture.md): read for selects, paper edit, EDL.
 - [Look and title artifacts](artifacts-look-and-titles.md): read for grade
   notes and the title sheet.

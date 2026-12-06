@@ -11,17 +11,24 @@ tied to this pack's other files. [judgment]
 
 1. Score each line from 1 to 10 using the anchors at 2, 5 and 8; scores
    between anchors are allowed.
-2. Each line names the inputs that support it (the thirteen in
+2. Each line names the inputs that support it (the fourteen in
    inputs.md). A score cites the value it rests on.
 3. A line whose supporting input is missing is `not scored`. Never
    guess or carry a score from another line.
 4. A line that needs ears or moving picture is `provisional`: score what
-   the measured inputs support, write `person to confirm`, and the line
-   stays provisional until a person confirms.
+   the measured inputs support, write `viewer-or-person`, and the line
+   stays provisional until confirmed under rule 7.
 5. Total: the sum of the eleven lines, 110 at most.
 6. Go to sign-off only when: the total is at least 85; no line is
    below 6; no line is `not scored`; no line is still provisional.
    Otherwise return the cut with notes. [judgment]
+7. Confirmation: a provisional line is confirmed by the viewer's report
+   (input 14) when one is given and sure about it; cite it as evidence
+   ("viewer report, item 7, 00:00:12:00 to 00:00:15:00, sure"); otherwise
+   by a person. A line that needs Arabic lettering confirmed, and any
+   paid broadcast delivery's final listen, always needs a person
+   (`person to confirm`). Where a measured input and the viewer disagree,
+   the measurement wins and the disagreement is written on the line.
 
 ## The lines
 
@@ -32,7 +39,7 @@ tied to this pack's other files. [judgment]
 - 8: the most surprising or valuable frame within 1 s, a reason to
   continue stated or shown, first change by 2 to 3 s.
 - Inputs: 1 (first words and times), 2 (frame at 0, 1, 2 s), 3 (first
-  cut time). Whether it grabs is `person to confirm`.
+  cut time). Whether it grabs is `viewer-or-person`.
 
 ### 2. Story
 - 2: the piece cannot be summarised in one sentence; beats out of order.
@@ -80,7 +87,7 @@ tied to this pack's other files. [judgment]
   music under 12 dB in places.
 - 8: loudness and peak on target; gap 12 dB or more; no clipping; mono
   within 3 LU.
-- Inputs: 4, 5, 8, 12; sound quality by ear is `person to confirm`.
+- Inputs: 4, 5, 8, 12; sound quality by ear is `viewer-or-person`.
 
 ### 8. Titles and captions
 - 2: typos, wrong names, text out of the safe zone, Arabic direction
@@ -115,8 +122,8 @@ tied to this pack's other files. [judgment]
 ## Recording
 
 A score line reads: `line, score or not scored, inputs used, value,
-person to confirm?`. Example: `Sound 7, inputs 4 5 8 12, -14.2 LUFS
--1.4 dBTP gap 13 dB mono -0.7 LU, person to confirm: voice on phone`.
+viewer-or-person?`. Example: `Sound 7, inputs 4 5 8 12, -14.2 LUFS
+-1.4 dBTP gap 13 dB mono -0.7 LU, viewer-or-person: voice on phone`.
 
 ## Failure modes
 

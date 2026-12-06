@@ -84,7 +84,7 @@ row has its value and its target.
 - Cut after the end of a phrase: a pause of 0.2 s or more in the
   transcript (input 11) marks it. Keep 2 frames of tail after the last
   word so the final sound is not clipped. Whether the line sounds
-  abrupt is `person to confirm`.
+  abrupt is `viewer-or-person`.
 - Gulf speakers often mix Arabic and English mid-sentence; do not cut
   between the two halves of a code-switched phrase.
 - In a bilingual cut, hold read-only text for the longer of the two
