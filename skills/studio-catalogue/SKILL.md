@@ -186,6 +186,13 @@ steps, by family. Open the file of the family you need.
 - [dissolve](joins.md#dissolve-join): An eased cross-fade from one clip to the
   next: the quiet join for a change of scene or of thought, with no motion of
   its own.
+- [whip-blur-push](joins.md#whip-blur-push-join): A fast push: the old picture
+  is dragged out of the frame on a directional blur and the next arrives on
+  the same blur, settles, and comes to rest slightly larger than it finishes.
+- [shape-wipe](joins.md#shape-wipe-join): A geometric edge sweeps the frame
+  and the next picture arrives behind it: a circle opening from a point, an
+  iris closing on one, a rectangle, a clock sweep, a diagonal or slices. Set
+  the origin on the product or the mark so the wipe has a reason.
 
 ### Camera and depth
 
