@@ -159,9 +159,20 @@ Abu Dhabi, 5,000 capacity, average ticket AED 250. Assumptions
 - Giveaways of tickets need a promotion permit. See
   [compliance](../compliance/SKILL.md), file
   `promotions-and-competitions.md`.
-- Alcohol at an event needs a special permit in Abu Dhabi where the
-  venue lacks a licence [S77]. See
+- Alcohol at an event: in Abu Dhabi a special permit is needed where the
+  venue lacks its own licence, and an undertaking to DCT guidelines goes
+  with the application [S77]. Read 2026-12-06 in press coverage of DCT
+  guidance, not on DCT's page [unverified]. For alcohol advertising see
   [compliance](../compliance/SKILL.md), file `restricted-categories.md`.
+- Presale lists and WhatsApp messages need recorded consent; refund
+  terms and ticket claims follow consumer rules. See
+  [compliance](../compliance/SKILL.md), files `electronic-marketing.md`
+  and `consumer-protection.md`.
+- Event permits, ticket adverts and the alcohol permit are not covered
+  in the compliance pack; this file is their home. Sources read
+  2026-12-06: DCT circulars [S75][S76] on DCT's own site; Dubai [S86]
+  [S87] and Abu Dhabi fees [S77] on vendor or press pages, so those
+  statements are [unverified] against the issuer.
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 
