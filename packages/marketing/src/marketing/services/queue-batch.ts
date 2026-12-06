@@ -12,6 +12,7 @@ import {
 
 // contract: missing. The most actions in one batch, until an operator
 // setting gives it.
+/** The most actions one batch holds. */
 export const MARKETING_BATCH_MAX = 50;
 type Ports = Pick<MarketingActPorts, "clock">;
 const OPEN = ["stored", "held"];

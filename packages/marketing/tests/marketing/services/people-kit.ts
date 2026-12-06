@@ -42,7 +42,10 @@ export function document(name: string, client: string, more = {}) {
     signOff: env.signOff && { ...env.signOff, date: day },
     approval: undefined, ...more };
   if (envelope.approval === undefined) delete envelope.approval;
-  return { client, envelope, body: d.body };
+  const body: any = d.body;
+  // the fixture's rules send alone, which only a level 2 release may
+  if (name === "community-rules") body.machineBoundaries.sendAlone = [];
+  return { client, envelope, body };
 }
 
 /** Stores the plan screen's documents, signed off. */
@@ -94,3 +97,17 @@ export async function peopleRig(more: object = {}, stated?: any) {
   return { ...r, queue, plan, switches, other };
 }
 export type PeopleRig = Awaited<ReturnType<typeof peopleRig>>;
+
+/** A client whose plan is approved, paid and settled, at level 1. */
+export async function plannedRig(more: object = {}, stated?: any) {
+  const r = await peopleRig(more, stated);
+  await setSwitch(r, { planApproved: false });
+  await storePlanDocs(r);
+  const a: any = await r.plan.approve({ session: r.owner, client: r.client,
+    id: uid(1), period: "2026-12", cardRef: await r.card(),
+    documents: PLAN_DOCS.map((artifact) => ({ artifact, version: 1 })) });
+  if (!a.ok) throw new Error(a.message);
+  const s: any = await r.plan.settle({ client: r.client, period: "2026-12" });
+  if (!s.ok) throw new Error(s.message);
+  return r;
+}

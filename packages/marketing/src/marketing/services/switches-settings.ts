@@ -74,34 +74,41 @@ async function end(s: MarketingStoreOps, client: string,
   return marketingOk({ already: recs.length === 0 });
 }
 
-async function settle(p: Ports, o: MarketingPlanOptions, input: unknown,
-  which: "replies" | "arabic"):
+type In = { session: string; client: string;
+  replies?: "client" | "agents"; arabicCheck?: boolean };
+
+async function settingsStep(s: MarketingStoreOps, o: MarketingPlanOptions,
+  i: In, which: "replies" | "arabic", now: string, today: string):
   Promise<Said> {
+  const got = await s.get(i.client, "settings", i.client);
+  const cur: MarketingClientSettings = got.ok ? got.record
+    : { client: i.client, ...START, changedAt: now };
+  const next = { ...cur, changedAt: now, ...(which === "replies"
+    ? { replies: i.replies! } : { arabicCheck: i.arabicCheck! }) };
+  if (got.ok && next.replies === cur.replies
+    && next.arabicCheck === cur.arabicCheck) {
+    return marketingOk({ already: true });
+  }
+  const w = got.ok ? await s.replace(i.client, "settings", next,
+    got.version) : await s.create(i.client, "settings", next);
+  if (!w.ok) return marketingActRefuse("store-failed", w.message);
+  if (which !== "replies") return marketingOk({ already: false });
+  const rules = await replyRules(s, o, i.client, today, i.replies!);
+  return rules.ok ? marketingOk({ already: false }) : rules;
+}
+
+async function settle(p: Ports, o: MarketingPlanOptions, input: unknown,
+  which: "replies" | "arabic"): Promise<Said> {
   const d = marketingDoor(which === "replies" ? MarketingRepliesIn
     : MarketingArabicIn, input);
   if (!d.ok) return d;
-  const i = d.value as { session: string; client: string;
-    replies?: "client" | "agents"; arabicCheck?: boolean };
+  const i = d.value as In;
   const seat = await marketingSeat(p, i.session, i.client, ["client-owner"]);
   const day = await p.clock.localDate();
   if (!seat.ok) return seat;
   if (!day.ok) return marketingActRefuse("no-clock", day.message);
-  const tx = await p.store.transaction(i.client, async (s) => {
-    const got = await s.get(i.client, "settings", i.client);
-    const cur: MarketingClientSettings = got.ok ? got.record
-      : { client: i.client, ...START, changedAt: seat.now };
-    const next = { ...cur, changedAt: seat.now, ...(which === "replies"
-      ? { replies: i.replies! } : { arabicCheck: i.arabicCheck! }) };
-    const same = got.ok && next.replies === cur.replies
-      && next.arabicCheck === cur.arabicCheck;
-    if (same) return marketingOk({ already: true });
-    const w = got.ok ? await s.replace(i.client, "settings", next,
-      got.version) : await s.create(i.client, "settings", next);
-    if (!w.ok) return marketingActRefuse("store-failed", w.message);
-    return which === "replies" ? replyRules(s, o, i.client, day.date,
-      i.replies!).then((r) => (r.ok ? marketingOk({ already: false }) : r))
-      : marketingOk({ already: false });
-  });
+  const tx = await p.store.transaction(i.client, (s) =>
+    settingsStep(s, o, i, which, seat.now, day.date));
   if (!tx.ok) return tx as never;
   const already = (tx as unknown as { already: boolean }).already;
   if (already) return marketingOk({ already });

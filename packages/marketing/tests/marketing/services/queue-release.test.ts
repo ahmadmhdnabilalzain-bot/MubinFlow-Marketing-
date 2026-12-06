@@ -119,7 +119,8 @@ describe("a release of the exact action", () => {
   it("takes the signer from the session, never the input", async () => {
     const r = await peopleRig();
     const a = await storePost(r, 1);
-    const bad = await r.queue.release({ ...own(r, a), by: { role: "operator" } });
+    const bad = await r.queue.release({ ...own(r, a),
+      by: { role: "operator" } });
     expect(bad).toMatchObject({ ok: false, code: "bad-input" });
   });
   it("needs both persons when a flag names the operator too", async () => {

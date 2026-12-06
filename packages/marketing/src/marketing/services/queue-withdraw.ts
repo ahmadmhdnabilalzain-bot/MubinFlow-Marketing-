@@ -2,7 +2,7 @@
 // carried out.
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import {
-  marketingActRefuse, marketingPersonKind, type MarketingActAnswer,
+  marketingActRefuse, type MarketingActAnswer,
 } from "./queue-types";
 
 const OPEN = ["stored", "held", "awaiting-holder"];
@@ -40,6 +40,3 @@ export async function marketingWithdrawStep(
   return w.ok ? marketingOk({ release: r.id })
     : marketingActRefuse("store-failed", w.message);
 }
-
-/** The kind of person of a signer, for withdrawing. */
-export const marketingKindOf = marketingPersonKind;

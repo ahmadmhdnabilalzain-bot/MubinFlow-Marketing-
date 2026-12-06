@@ -97,6 +97,17 @@ async function enough(s: MarketingStoreOps,
   return marketingOk();
 }
 
+async function keepAll(s: MarketingStoreOps, client: string,
+  made: MarketingRelease[]): Promise<MarketingActAnswer<object>> {
+  for (const r of made) {
+    const w = await s.create(client, "release", r);
+    if (!w.ok && w.code !== "exists") {
+      return marketingActRefuse("store-failed", w.message);
+    }
+  }
+  return marketingOk();
+}
+
 /** Stores a release for each action, all or none. Runs inside the
  * caller's transaction. */
 export async function marketingReleaseStep(
@@ -116,12 +127,8 @@ export async function marketingReleaseStep(
   const now = made.filter((m) => m.fresh).map((m) => m.record);
   const ok = await enough(s, ports, a, loaded.actions, [...live, ...now]);
   if (!ok.ok) return ok;
-  for (const r of now) {
-    const w = await s.create(a.client, "release", r);
-    if (!w.ok && w.code !== "exists") {
-      return marketingActRefuse("store-failed", w.message);
-    }
-  }
+  const kept = await keepAll(s, a.client, now);
+  if (!kept.ok) return kept;
   return marketingOk({ releases: made.map((m) => m.record),
     fresh: now.map((r) => r.id) });
 }

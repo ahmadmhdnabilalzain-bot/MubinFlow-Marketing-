@@ -95,11 +95,13 @@ async function settings(r: Reads, client: string) {
     arabicCheck: s.ok ? s.record.arabicCheck : true };
 }
 
-/** Reads what the engine needs to judge these actions, or says why not. */
-export async function marketingGatherFacts(
-  r: Reads, clock: Pick<MarketingClock, "localDate">, client: string,
-  actions: readonly MarketingAction[],
-): Promise<MarketingActAnswer<{ facts: MarketingFacts }>> {
+type Base = { today: string; period: string; level: 0 | 1 | 2;
+  all: MarketingStandingRelease[]; usages: MarketingStandingUsage[];
+  base: Omit<Judged, "usage" | "spend">; spend?: MarketingSpendFacts };
+
+async function readBase(r: Reads, clock: Pick<MarketingClock, "localDate">,
+  client: string, actions: readonly MarketingAction[]):
+  Promise<MarketingActAnswer<{ b: Base }>> {
   const day = await clock.localDate();
   const sw = await r.get(client, "switch", client);
   if (!day.ok || !sw.ok) {
@@ -118,16 +120,28 @@ export async function marketingGatherFacts(
   }
   const base = { level: sw.record.level, today: day.date,
     ...(await settings(r, client)), holds: hold };
-  const usages = use.records.map((u) => u.record);
-  const all = rec.records.map((x) => x.record);
+  return marketingOk({ b: { today: day.date, period, level: base.level,
+    all: rec.records.map((x) => x.record), base,
+    usages: use.records.map((u) => u.record),
+    ...(spend ? { spend } : {}) } });
+}
+
+/** Reads what the engine needs to judge these actions, or says why not. */
+export async function marketingGatherFacts(
+  r: Reads, clock: Pick<MarketingClock, "localDate">, client: string,
+  actions: readonly MarketingAction[],
+): Promise<MarketingActAnswer<{ facts: MarketingFacts }>> {
+  const read = await readBase(r, clock, client, actions);
+  if (!read.ok) return read;
+  const { b } = read;
   const items = new Map<string, MarketingItemFacts>();
   for (const a of actions) {
-    const one = await oneItem(r, client, a, base, all, usages);
+    const one = await oneItem(r, client, a, b.base, b.all, b.usages);
     if (!one) {
       return marketingActRefuse("facts-missing", "flags cannot be read");
     }
     items.set(a.id, one);
   }
-  return marketingOk({ facts: { today: day.date, items, usage: usages,
-    ...(spend ? { spend } : {}) } });
+  return marketingOk({ facts: { today: b.today, items, usage: b.usages,
+    ...(b.spend ? { spend: b.spend } : {}) } });
 }
