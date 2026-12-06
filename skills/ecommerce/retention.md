@@ -1,0 +1,61 @@
+# Retention for stores
+
+Flows (welcome, post-purchase, win-back) are built in the CRM role
+pack. This file sets the commercial case and the numbers to aim at.
+
+## Know the baseline
+
+- Rimal Roastery: 34 per cent of customers reorder within 90 days;
+  subscriptions are 18 per cent of AED 210,000 monthly revenue
+  (about AED 37,800).
+- Compute repeat rate by first-order cohort and by product; the first
+  product bought predicts who returns. Definitions:
+  [measurement](../measurement/SKILL.md).
+
+## Levers in order of effort
+
+1. **Replenishment reminder**: time it to product life (a 250 g bag of
+   coffee lasts about 14 to 21 days for one drinker) and send at
+   about 70 per cent of that. [judgment]
+2. **Subscriptions**: offer after the second order, with a saving of
+   5 to 10 per cent, skip and pause buttons and a cancel path that is
+   easy to find. [judgment] A cancel path hidden or slow draws
+   complaints and chargebacks.
+3. **Loyalty**: points or tiers only when order frequency is naturally
+   high; otherwise a repeat-purchase coupon is cheaper. [judgment]
+4. **Post-purchase content**: brew guides, usage tips.
+5. **Referral**: give both sides a credit; cap the credit at the first
+   order margin.
+
+## The arithmetic
+
+- Value of one more repeat order = margin per order minus the cost to
+  trigger it. At AED 138 and a 58 per cent margin it is AED 80 gross.
+- Raising 90-day repeat from 34 to 40 per cent on 1,500 new customers a
+  month adds 90 orders, about AED 7,200 of gross margin a month, for
+  messages that cost a few dirhams each (WhatsApp is priced per
+  message; see [customer service](customer-service.md)). [S13]
+- Subscription test: monthly churn above 10 per cent on a monthly
+  plan means the offer or the product fit is wrong. [judgment]
+
+## When the standard move is wrong
+
+- Do not push subscriptions on products with irregular use (brewing
+  gear); sell accessories to subscribers instead.
+- A discount to a shopper who would have reordered anyway is a cost,
+  not retention: hold out a control group of 10 per cent. [judgment]
+
+## Failure modes
+
+- Messaging without consent. See [compliance](../compliance/SKILL.md).
+- Counting subscription revenue as new revenue in the monthly report.
+- Skipped shipments that go unnoticed and then churn.
+
+## Checks
+
+- A cohort table exists and is read monthly.
+- Every flow has a holdout and a margin per recipient.
+- Done when repeat rate and subscription churn are reported by cohort.
+
+Guidance for marketers, not legal advice; confirm with the regulator
+or counsel before acting.
