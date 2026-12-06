@@ -32,10 +32,11 @@ client's own data by day 60.
   first service; read it on the current price page [unverified].
   Software is billed per bookable team member per month, shown in USD
   (USD 14.95 on the team plan) [S158].
-- Wellhub (employee wellness pass): joining is free for a partner
-  [S159]; payment is per member visit at a rate learned after applying
-  [unverified]. It fills quiet hours but sets the price of a visit; ask
-  the rate before agreeing [judgment].
+- Wellhub (employee wellness pass): the partner page read was its US
+  page, which says partners join for free [S159]; the UAE terms were not
+  read. Payment per member visit is also unconfirmed [unverified]. It
+  fills quiet hours but sets the price of a visit; ask the UAE rate
+  before agreeing [judgment].
 - Instagram and TikTok carry portfolio and reels; WhatsApp Business
   carries booking, reminders and the rebooking nudge [judgment].
 - Group-buy and daily-deal sites train buyers to wait for a discount
@@ -81,13 +82,16 @@ client's own data by day 60.
 - Salon: enquiry, booking, attended, rebooked within 6 weeks. Gym:
   enquiry, trial booked, trial attended, join, retained at 3 months.
 - Each target below is derived from stated assumptions; every one is a
-  hypothesis to test, not a norm.
+  hypothesis to test, not a norm. Money is net of VAT [judgment].
+  Contribution is revenue less the direct cost of the visit or the
+  month (staff time, products, payment fee); method in
+  [measurement](../measurement/SKILL.md), unit economics.
 
 Worked case, salon [judgment]. First visit AED 220 at 55 per cent
-margin is AED 121. Hypothesis: 40 per cent rebook, three more visits
-a year: 0.40 x 3 x 121 = AED 145. A new attended client is worth AED
-266 in margin over twelve months. Spend at most 40 per cent: AED 106
-per attended first visit.
+contribution is AED 121. Hypothesis: 40 per cent rebook, three more
+visits a year: 0.40 x 3 x 121 = AED 145. A new attended client is worth
+AED 266 in contribution over twelve months. Spend at most 40 per cent:
+AED 106 per attended first visit.
 
 - Show-rate floor = cost per booking / AED 106. At AED 70 a booking
   the floor is 66 per cent. Hypothesis to test: 85 per cent with a
@@ -95,8 +99,8 @@ per attended first visit.
   without one.
 - Cap per booking at an 80 per cent show-rate: AED 85.
 - Rebook hypothesis 40 per cent within 6 weeks; the cap above moves
-  with it: at 70 per cent the 12-month margin is AED 375 and the cap
-  per attended visit AED 150.
+  with it: at 70 per cent the 12-month contribution is AED 375 and the
+  cap per attended visit AED 150.
 
 Worked case, gym [judgment]. Membership AED 249 a month at 65 per
 cent contribution is AED 162. Hypothesis: average tenure 7 months, so
@@ -114,30 +118,47 @@ value AED 1,134; spend at most 35 per cent, AED 397 per join.
 
 - Gym joins rise after Ramadan and in autumn and January [judgment];
   the Dubai Fitness Challenge month, November, is the launch window
-  for annual offers [S151]. Ramadan 2027 is expected to begin on 8
-  February [S6]; evening and women's spa demand shifts, and Eid, 9 or
-  10 March, and wedding season lift hair and beauty.
+  for annual offers [S151]. Ramadan 2027 is forecast to begin about 8
+  February, with Eid al-Fitr on 9 or 10 March (dates in
+  [uae-market](../uae-market/SKILL.md), `calendar-moving.md`) [S6];
+  evening and women's spa demand shifts, and Eid and wedding season
+  lift hair and beauty.
+- Summer lull: July to the third week of August. Ministry-calendar
+  schools finish on 2 July 2027 and families travel; the August
+  back-to-school weeks bring households back (see
+  [uae-market](../uae-market/SKILL.md), `calendar-fixed.md`). Run
+  retention offers and pause options in July and early August, and
+  restart joins in the last week of August [judgment].
 - Hours [judgment]: salon bookings peak in the evening and at weekends;
   during Ramadan run offers after iftar; gym leads convert best when
   called within the hour.
-- Summer travel empties neighbourhood studios; run retention offers
-  and sell pause options rather than new joins [judgment].
 
 ## Regulatory flags
 
-- Dubai clinic-style claims: the Dubai Health Authority; Abu Dhabi: the
-  Department of Health; northern emirates: the Ministry of Health and
-  Prevention. See healthcare advertising ([compliance](../compliance/SKILL.md),
-  `healthcare-advertising.md`).
-- Cosmetic products and supplements sold or claimed: Dubai Municipality in
-  Dubai. See cosmetics and supplements ([compliance](../compliance/SKILL.md),
-  `food-supplements-cosmetics.md`).
-- Influencer and ambassador posts need the advertiser permit [S7]; see permits
-  ([compliance](../compliance/SKILL.md), `advertiser-and-creator-permits.md`).
-- Giveaways and membership prize draws: see promotions
-  ([compliance](../compliance/SKILL.md), `promotions-and-competitions.md`).
-- Membership terms, cancellation and price display: see consumer protection
-  ([compliance](../compliance/SKILL.md), `consumer-protection.md`).
+- Laser hair removal, IPL, microneedling and injectables are clinic
+  services, not salon services. The Dubai Health Authority's standard
+  for non-surgical cosmetic procedures lets a beauty therapist do a
+  limited list in a salon without a healthcare professional's
+  supervision, except laser hair removal and IPL and microneedling;
+  botulinum toxin injections are done by named licensed professionals
+  [S165]. A salon trade licence is not a healthcare-facility licence.
+  Facility licensing and ad rules: see
+  [compliance](../compliance/SKILL.md), file `healthcare-advertising.md`.
+- A salon client asks to advertise laser or injectables: stop. Ask for
+  the health authority's facility licence and the number. With none,
+  do not draft the ad; offer non-clinical services in its place, or a
+  tie-up with a licensed clinic whose own approved ads name the
+  service [judgment]. Abu Dhabi: Department of Health; northern
+  emirates: Ministry of Health and Prevention (same compliance file).
+- Cosmetic products and supplements sold or claimed: Dubai Municipality
+  in Dubai. See [compliance](../compliance/SKILL.md), file
+  `food-supplements-cosmetics.md`.
+- Influencer and ambassador posts need the advertiser permit [S7]; see
+  [compliance](../compliance/SKILL.md), file
+  `advertiser-and-creator-permits.md`.
+- Giveaways, membership prize draws, terms and price display: files
+  `promotions-and-competitions.md` and `consumer-protection.md` in the
+  same pack.
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 
@@ -180,9 +201,10 @@ Gym, using AED 28 per lead and 7.0 per cent lead to join:
 - Global search: beauty and personal care CPC USD 4.62, CVR 10.35
   per cent, CPL USD 39.25; health and fitness CPC USD 6.17, CVR 6.94
   per cent, CPL USD 67.36 [S1]. Country and sample not stated by the
-  source. At about AED 3.6725 to the dollar [unverified] these are
-  about AED 144 and AED 247: above both caps, so paid search leads do
-  not pay for a one-visit service or a monthly membership; they can for
+  source. At AED 3.6725 to the dollar
+  ([uae-market](../uae-market/SKILL.md), `money.md`) these are about
+  AED 144 and AED 247: above both caps, so paid search leads do not
+  pay for a one-visit service or a monthly membership; they can for
   high-ticket packages.
 
 ## How it goes wrong

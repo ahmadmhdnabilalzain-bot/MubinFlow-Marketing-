@@ -190,36 +190,38 @@ do?
   before April.
 - File: home-services.md
 ### Q49
-A Dubai school rated Good has a first-year fee of AED 45,000 and will
-spend 10 per cent of it to win a pupil. Stage rates: enquiry to tour
-booked 35 per cent, booked to held 70, held to application 45,
-application to enrolment 70. What is the most it can pay per enquiry,
-and is a Meta lead at AED 400 acceptable?
+A Dubai school rated Good has a first-year fee of AED 45,000, a seat
+contribution of 40 per cent, and spends at most 25 per cent of that
+contribution to win a pupil. Stage rates: enquiry to tour booked 35 per
+cent, booked to held 70, held to application 45, application to
+enrolment 70. What is the most it can pay per enquiry, and is a Meta
+lead at AED 400 acceptable?
 
-- Expected: Cap AED 4,500 per enrolment; enquiry to enrolment 7.7 per
-  cent, so about AED 347 per enquiry (AED 1,417 per tour held). A lead
-  at AED 400 is over the cap; the global search CPL of USD 77.48
-  (about AED 285) fits.
+- Expected: Contribution AED 18,000, cap AED 4,500 per enrolment;
+  enquiry to enrolment 7.7 per cent, so about AED 347 per enquiry (AED
+  1,417 per tour held). A lead at AED 400 is over the cap; the global
+  search CPL of USD 77.48 (about AED 285) fits.
 - File: education-training.md
 
 ### Q50
 A training centre sells a public course at AED 2,400. Trainer and venue
-take 55 per cent; it will spend half the contribution per seat; 12 per
-cent of leads buy. What is the most per lead, and can paid search
-carry it?
+take 55 per cent; it spends at most 25 per cent of contribution per
+seat; 12 per cent of leads buy. What is the most per lead, and can paid
+search carry it?
 
-- Expected: Contribution AED 1,080, so AED 540 per seat and AED 65 per
-  lead. Global education CPL (USD 77.48, about AED 285) is about four
-  times too high; sell cohorts to employers and use referral and email.
+- Expected: Contribution AED 1,080, so AED 270 per seat and AED 32 per
+  lead. The global education CPL (USD 77.48, about AED 285) is about
+  nine times too high; sell cohorts to employers (about AED 432 per
+  employer lead) and use referral and email.
 - File: education-training.md
 
 ### Q51
-A salon's first visit is AED 220 at 55 per cent margin; 40 per cent of
-clients rebook and visit three more times in a year; it spends 40 per
-cent of twelve-month margin. Bookings cost AED 70 each. What is the
+A salon's first visit is AED 220 at 55 per cent contribution; 40 per
+cent of clients rebook and visit three more times in a year; it spends
+40 per cent of twelve-month contribution. Bookings cost AED 70 each. What is the
 cap per attended visit, and the lowest acceptable show-rate?
 
-- Expected: Margin per attended new client AED 266; cap AED 106 per
+- Expected: Contribution per attended new client AED 266; cap AED 106 per
   attended visit; show-rate floor 70/106 = 66 per cent. The 85 per cent
   target is a hypothesis to test, not a norm.
 - File: beauty-spa-fitness.md
@@ -252,9 +254,10 @@ A free-zone client asks whether its licence stops it winning federal
 contracts and wants a paid campaign for AED 30,000 a year of tenders.
 What do you tell it, and what comes first?
 
-- Expected: A free-zone licence is not a bar to the Federal Supplier
-  Register, which lists free-zone companies as eligible; registration
-  renews yearly and each entity has its own e-procurement system.
+- Expected: A licence type is not by itself a bar: the Federal Supplier
+  Register lists free-zone companies as eligible; registration renews
+  yearly, each entity has its own e-procurement system and may set its
+  own conditions.
   Register first and read each tender's rules; no ad campaign before
   approval. Panels for audit or tax were not found.
 - File: b2b-professional-services.md

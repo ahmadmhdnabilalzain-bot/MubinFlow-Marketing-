@@ -32,8 +32,9 @@ stated assumptions. Schools and training centres are separate halves.
   accurate; it is the page every sceptical parent opens [judgment].
 - WhatsApp: the admissions desk's real front door. Parent community
   groups and referral are the cheapest, slowest source [judgment].
-- Employer buyers use LinkedIn and email; B2C course buyers use search,
-  Instagram and course aggregators [judgment].
+- Employer buyers use LinkedIn and email; B2C course buyers use search
+  and Instagram [judgment]. For a language-test course the test owners'
+  centre directory is also a player: see the training-centre section.
 
 ## The journey
 
@@ -69,11 +70,17 @@ stated assumptions. Schools and training centres are separate halves.
 ## Ratings: the terms, and what an advertiser may say
 
 - Dubai (KHDA, inspected by the Dubai School Inspection Bureau): five
-  bands, Outstanding, Very Good, Good, Acceptable, Weak. Good is "the
-  expected level for every school"; Acceptable is the minimum [S155].
+  bands, Outstanding, Very Good, Good, Acceptable, Weak. On KHDA's
+  scale Good is "the expected level of quality for every school" and
+  Acceptable is "the minimum level of acceptability required" [S155].
 - Abu Dhabi (ADEK, Irtiqa'a): six bands, the five above plus Very
-  Weak; inspections run every two years. Latest published spread: 13
-  Outstanding, 51 Very Good, 93 Good, 42 Acceptable, 5 Weak [S154].
+  Weak; inspections run every two years. ADEK states that Good is the
+  minimum standard for every school in the UAE, in line with national
+  expectations, and schools rated Acceptable or lower faced limits on
+  capacity growth [S154]. So two scopes: Acceptable is the Dubai
+  scale's stated floor [S155]; Good is the national and ADEK standard. Latest
+  published ADEK spread: 13 Outstanding, 51 Very Good, 93 Good, 42
+  Acceptable, 5 Weak [S154].
 - Dubai's last full spread: 23 Outstanding, 48 Very Good, 85 Good,
   51 Acceptable, 2 Weak, from 209 schools inspected [S155]. For
   2026-27 KHDA moves to a comprehensive inspection with a rating or a
@@ -87,11 +94,12 @@ stated assumptions. Schools and training centres are separate halves.
 
 ## The funnel by stage, with the school-year dates
 
-- Dates: September-calendar schools open on 31 August 2026; the age
+- Dates: the school-year dates live in
+  [uae-market](../uae-market/SKILL.md), file `calendar-fixed.md`:
+  31 August 2026 to 2 July 2027 for ministry-calendar schools. The age
   cut-off for new pupils is 31 December, and 31 March for April-start
-  schools [S152]. Mid-term is 12 to 18 October; winter break 14
-  December 2026 to 3 January 2027 [S152]. The UAE calendar is fixed for
-  2026-27 to 2028-29; Sharjah and some curricula keep their own [S152].
+  schools [S152]. The calendar is fixed for 2026-27 to 2028-29; Sharjah
+  and some curricula keep their own [S152].
 - Stage 1, October to January: open days and tours for the next
   September. Budget goes to search, Maps and tour bookings [judgment].
 - Stage 2, January to March: applications, assessments, offers.
@@ -109,27 +117,37 @@ stated assumptions. Schools and training centres are separate halves.
 
 ## Worked case: cost per enrolment against a first-year fee
 
+One rule for every case in this file [judgment]: spend at most 25 per
+cent of the first-year contribution of the seat. Contribution is fee
+less the extra cost of serving that pupil (see
+[measurement](../measurement/SKILL.md), unit economics). All money
+figures here are net of VAT; whether VAT applies to a school fee or a
+course is for the client's tax adviser [judgment].
+
 Assumptions [judgment]: a Good-rated Dubai school, first-year fee AED
-45,000; the school will spend 10 per cent of the first-year fee to win
-a pupil, so AED 4,500 per enrolment. Stage rates: enquiry to tour
-booked 35 per cent; booked to held 70; held to application 45;
-application to enrolment 70.
+45,000, a seat in a class with room, so contribution 40 per cent: AED
+18,000. Cap: 25% of 18,000 = AED 4,500 per enrolment. Stage rates:
+enquiry to tour booked 35 per cent; booked to held 70; held to
+application 45; application to enrolment 70.
 
 - Enquiry to enrolment: 0.35 x 0.70 x 0.45 x 0.70 = 7.7 per cent.
 - Tour held to enrolment: 0.45 x 0.70 = 31.5 per cent.
 - Most the school can pay per enquiry: 4,500 x 7.7% = AED 347.
 - Most per tour held: 4,500 x 31.5% = AED 1,417.
-- Check against the global search figure: CPL USD 77.48 [S1], about
-  AED 285 at the AED 3.6725 peg [unverified], fits under AED 347; a
-  Meta lead at AED 400 does not.
-- Replace the four rates with the school's own after the first term.
+- Check against the global search figure: CPL USD 77.48 [S1] is about
+  AED 285 at AED 3.6725 to the dollar
+  ([uae-market](../uae-market/SKILL.md), `money.md`). It fits under
+  AED 347; a Meta lead at AED 400 does not.
+- Replace the four rates and the 40 per cent with the school's own
+  after the first term.
 
 ## Seasonality
 
 - Admissions open months before the academic year; campaigns peak in
   the first quarter and again before September [judgment].
-- Ramadan 2027 is expected to start on 8 February [S6]: shorter school
-  days; run evening open days and online tours.
+- Ramadan 2027 is forecast to begin about 8 February (dates in
+  [uae-market](../uae-market/SKILL.md), `calendar-moving.md`) [S6]:
+  shorter school days; run evening open days and online tours.
 - Hours: tour and open-day bookings come in the evening after 20:00
   and at weekends [judgment]; staff WhatsApp then, or the lead cools.
 - Professional courses peak in January and September; summer is the
@@ -145,6 +163,9 @@ application to enrolment 70.
   Education or local body, not confirmed. Sharjah keeps its own calendar [S152];
   its advertising rules are not confirmed. See education advertising
   ([compliance](../compliance/SKILL.md), `education-advertising.md`).
+- Creators, ambassadors and paid parent voices need the advertiser
+  permit: see [compliance](../compliance/SKILL.md), file
+  `advertiser-and-creator-permits.md`.
 - Photos of pupils need consent: see
   data protection ([compliance](../compliance/SKILL.md), `data-protection.md`).
 - Guidance for marketers, not legal advice; confirm with the regulator
@@ -165,22 +186,42 @@ enquiry rises as spend widens.
 
 ## Training centres, separately from schools
 
-- Different buyer, shorter decision, no inspection rating; the regulator's gate
-  is the permit. Dubai training institutes sit under KHDA [unverified]; the page
-  was not opened. A company running occasional paid courses may count as one:
-  ask a person first. See education advertising
-  ([compliance](../compliance/SKILL.md), `education-advertising.md`).
-- Worked case [judgment]: a paid public course, AED 2,400; trainer and
-  venue take 55 per cent, so contribution AED 1,080. Spend half of it,
-  AED 540, per seat. At 12 per cent lead to seat, the most per lead
-  is AED 65. The global search CPL, about AED 285, is four times too
-  high; the course cannot live on paid search.
-- So: sell cohorts, not seats. An employer booking 8 seats is AED
-  19,200; with contribution AED 8,640 and a 20 per cent close, a
-  10 per cent spend allows AED 173 per employer lead. Use LinkedIn,
-  alumni referral and email to past learners first [judgment].
-- Health or beauty training may need the health regulator as well
-  [unverified].
+- Regulator, Dubai: KHDA regulates training institutes. An institute
+  needs a licence from its licensing authority (mainland or free zone)
+  and an authorisation from KHDA; KHDA approves the content of its
+  promotional material, and an advert may not mislead or contradict
+  the authorisation [S166]. The resolution lists a fee of AED 100 to
+  request approval of an advertisement; the text read is the 2015
+  version, so confirm the current fee [S166]. Other emirates: not
+  confirmed. Health or beauty training may need the health regulator
+  as well [unverified]. See [compliance](../compliance/SKILL.md), file
+  `education-advertising.md`. A company running occasional paid
+  courses may count as one: ask a person first.
+- Test centre against preparation institute. For a language test owned
+  by others, such as IELTS (jointly owned by the British Council, IDP
+  and Cambridge University Press and Assessment [S167]), the test
+  centre is the owners' listed venue that runs the exam. A preparation
+  institute teaches the course and is independent of the owner. A
+  preparation institute may not present itself as the official test
+  or as an official centre unless it is listed as one; it names the
+  test only to say what the course prepares for [judgment].
+- Claims. "Accredited" needs the accreditor, the programme and the
+  date; "guaranteed score" is not a claim a course can prove, so use
+  "average score gain, cohort size, dates" instead [judgment]; the
+  rule on proving claims is in the compliance file named above.
+- Creators and ambassadors promoting a course need the advertiser
+  permit: see [compliance](../compliance/SKILL.md), file
+  `advertiser-and-creator-permits.md`.
+- Worked case [judgment], rule as above: a paid public course, AED
+  2,400. Trainer and venue take 55 per cent, so contribution AED 1,080;
+  25 per cent is AED 270 per seat. At 12 per cent lead to seat, the
+  most per lead is AED 32. The global CPL, about AED 285, is nine
+  times too high; the course cannot live on paid search.
+- So sell cohorts, not seats. An employer booking 8 seats is AED
+  19,200; contribution 45 per cent, AED 8,640; 25 per cent is AED
+  2,160; at a 20 per cent close the most per employer lead is AED 432,
+  which a global-style CPL can reach. Use LinkedIn, alumni referral and
+  email to past learners first [judgment].
 
 ## The first 90 days
 
