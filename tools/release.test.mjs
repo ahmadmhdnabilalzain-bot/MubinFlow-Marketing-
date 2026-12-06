@@ -17,7 +17,7 @@ const good = () => ({
   default: 1,
   classes: [cls()],
   standingReleases: [{ id: 'calendar', name: 'Calendar', owner: 'worker',
-    basedOn: 'plan', mustState: ['limits', 'owner', 'end date'],
+    basedOn: 'plan', mustState: ['platforms', 'slots', 'owner', 'end date'],
     fromLevel: 1, inProduct: false }],
   never: [{ id: 'no-price', what: 'a price', person: 'operator',
     from: ['x.md'] }],
@@ -273,4 +273,33 @@ test('a class naming a standing release has a standing cell', () => {
   has(run((r) => {
     r.classes = [outward({ standing: 'calendar' })];
   }), 'no cell is standing');
+});
+
+const scoped = (kind, o = {}) => (r) => {
+  r.standingReleases[0].fromLevel = 2;
+  r.standingReleases[0].inProduct = true;
+  r.standingReleases[0].mustState = ['platforms', 'slots', 'owner',
+    'end date'];
+  Object.assign(r.standingReleases[0], o);
+  r.classes = [named({ kind })];
+};
+
+test('a public or paid release states platforms and an item', () => {
+  for (const kind of ['public', 'paid']) {
+    assert.deepEqual(run(scoped(kind)), []);
+    has(run(scoped(kind, { mustState: ['slots', 'owner', 'end date'] })),
+      'states no platform');
+    has(run(scoped(kind, { mustState: ['platforms', 'owner', 'end date'] })),
+      'states no item');
+  }
+});
+
+test('other kinds, and classes outside the product, are not held to it', () => {
+  const bare = { mustState: ['owner', 'end date'] };
+  assert.deepEqual(run(scoped('live-change', bare)), []);
+  assert.deepEqual(run(scoped('sent-to-people', bare)), []);
+  assert.deepEqual(run((r) => {
+    scoped('paid', bare)(r);
+    r.classes[0].inProduct = false;
+  }), []);
 });

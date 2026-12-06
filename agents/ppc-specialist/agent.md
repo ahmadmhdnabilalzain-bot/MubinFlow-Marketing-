@@ -1430,8 +1430,8 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 - `budget-and-bid-limits`: Budget and bid limits
   - based on `budget-allocation`; from level 1
-  - it must state: budget limits, bid limits, test reserve, platforms, owner,
-    end date
+  - it must state: budget limits, bid limits, test reserve, platforms,
+    campaigns, owner, end date
 - `released-paid-plan`: Released paid plan
   - based on `paid-media-plan`; from level 2
   - it must state: platforms, campaigns, limits, owner, end date
