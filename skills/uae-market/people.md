@@ -64,13 +64,28 @@ Europeans and Africans [S58]. No percentages are given there.
   [S64]. Both skew male: Dubai 66.4% of under-35s [S60], Abu Dhabi 67%
   overall [S64].
 
-## Not sourced
+## Working figures by group (estimates)
 
-Nationality percentages by country (Indian, Pakistani, and so on),
-income bands and the other emirates' shares were not found on any
-official page. FCSC and Dubai Statistics Center portals refused
-automated access today. Do not quote a figure for them. Ask the client
-for its own customer data [judgment].
+No UAE body publishes population by nationality, so these are working
+numbers for planning only. Do not quote them to a client.
+
+- Emiratis: about 13% (about 1.33m, mid-2022), derived from FCSC totals
+  by GLMM [S63].
+- Indians: about 35% and over 4.5m, the estimate of the Indian
+  embassy in Abu Dhabi, method not stated; about 15% of them live in
+  Abu Dhabi emirate [S74]. A foreign government's own count of its
+  nationals.
+- Everyone else: about 52% by subtraction (100 less 13 less 35).
+  Pakistanis, Bangladeshis, Filipinos, Egyptians, other Arabs, Europeans
+  and others share it; no sourced split was found [S58][judgment].
+- Method for the subtraction: the S63 and S74 shares come from
+  different years and sources, so the remainder carries an error of
+  several points [judgment].
+- Income bands: no official or sourced figure was found.
+
+Ask the client for its own customer data by area, language and
+nationality group (a CRM export, delivery postcodes, WhatsApp language
+split) and plan from that, not from this table [judgment].
 
 ## Rules [judgment]
 

@@ -590,3 +590,35 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - supports: federal Ramadan 2026 hours; usual federal week of eight hours Monday
   to Thursday and 4.5 on Friday; Saturday and Sunday weekend since January 2022;
   up to 70% remote on Fridays
+
+## S72
+- title: Dubai Airshow 2027
+- publisher: Informa Markets (organiser)
+- url: https://www.dubaiairshow.aero/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Dubai Airshow 2027 dates and venue (15-19 November 2027,
+  DWC)
+
+## S73
+- title: Art Dubai Fair 2027
+- publisher: Art Dubai (organiser)
+- url: https://www.artdubai.ae/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Art Dubai Fair 2027 dates and venue (7-11 April 2027,
+  Madinat Jumeirah)
+
+## S74
+- title: Indian Community in UAE
+- publisher: Embassy of India, Abu Dhabi
+- url: https://www.indembassyuae.gov.in/page/indian-community-in-uae/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: Indian nationals estimated at roughly 35% of the UAE
+  population and over 4.5 million; about 15% in Abu Dhabi emirate;
+  about 10% are dependants. A foreign government's estimate, method
+  not stated.

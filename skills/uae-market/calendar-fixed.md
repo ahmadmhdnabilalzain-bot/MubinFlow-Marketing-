@@ -64,9 +64,11 @@ break and Eid breaks drive family travel and leisure offers.
 
 Trade shows: Gulfood 2027, 15 to 18 Mar [S18]. Arabian Travel Market
 2027, 3 May start [S19]; its 2026 edition moved to
-14 to 17 Sep, so confirm each year [S19]. GITEX, Dubai Airshow and
-Art Dubai 2027 dates were not confirmed on an official page
-[unverified].
+14 to 17 Sep, so confirm each year [S19]. Dubai Airshow 2027 is
+15 to 19 Nov [S72];
+Art Dubai Fair 2027 is 7 to 11 Apr [S73]. GITEX 2027 dates were not
+confirmed (its site shows only 7 to 11 Dec 2026) [unverified]; do not
+quote them.
 
 Not confirmed: White Friday, 11.11, Valentine's, Mother's Day 21 Mar
 timing [unverified]. Retail experience says Mother's Day is observed on

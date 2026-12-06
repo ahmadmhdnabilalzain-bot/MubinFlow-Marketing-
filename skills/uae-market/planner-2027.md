@@ -12,10 +12,11 @@ are estimates until announced [S7][S8][S9]; see
   [S1].
 - February: Chinese New Year 29 Jan to 7 Feb [S17]; Ramadan begins
   about Mon 8 Feb (estimate) [S7].
-- March: Ramadan to about 9 or 10 Mar; Eid al-Fitr about Wed 10 Mar
-  (estimate) [S8]; Gulfood 15 to 18 Mar [S18].
+- March: Ramadan to about 9 or 10 Mar; Eid al-Fitr about Tue 9 or Wed 10
+  Mar by month length (estimate) [S8]; S7 gives only 10 Mar [S7];
+  Gulfood 15 to 18 Mar [S18].
 - April: spring break 5 to 11 Apr [S15]; Dubai Esports and Games
-  Festival 9 to 25 Apr [S17].
+  Festival 9 to 25 Apr [S17]; Art Dubai Fair 7 to 11 Apr [S73].
 - May: Arabian Travel Market from 3 May [S19]; Arafat Day and Eid
   Al Adha about 15 to 18 May (estimate) [S9]; Eid events 13 to 23 May
   [S17].
@@ -30,9 +31,10 @@ are estimates until announced [S7][S8][S9]; see
 - October: mid-term break 11 to 17 Oct [S15]; Home Festival 7 to 24
   Oct and Festival of Lights 21 to 31 Oct [S17].
 - November: Fitness Challenge to 28 Nov [S17]; Flag Day 3 Nov [S21];
-  Eid Al Etihad events from 29 Nov [S17].
+  Eid Al Etihad events from 29 Nov [S17]; Dubai Airshow 15 to 19
+  Nov [S72].
 - December: National Day 2 and 3 Dec [S1]; winter break from 13 Dec
-  [S15]; Dubai Airshow 15 to 19 Nov [unverified].
+  [S15].
 
 Planning rule: lock fixed items; for every estimate, hold a flexible
 slot of three days either side [judgment].

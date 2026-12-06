@@ -18,6 +18,9 @@ briefs. The reasons are in [culture and values](culture.md).
   Arabic written for the Gulf reader, set right-to-left, checked by a
   native speaker [judgment]. See [languages](languages.md).
 - Wrong: ruler portrait as a sales hook. Right: a generic skyline.
+  Reason: official portraits and the flag carry guidelines against
+  commercial use [S52]; the rule is in
+  [compliance](../compliance/SKILL.md).
 - Wrong: alcohol or tobacco in any shot [S51]. Right: a mocktail.
 
 ## Tone dials [judgment]

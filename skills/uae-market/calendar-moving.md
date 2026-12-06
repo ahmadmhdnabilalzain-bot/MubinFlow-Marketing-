@@ -54,8 +54,8 @@ Say "estimate" on every one of these in client documents.
 - The Cabinet may move other holidays to the start or end of the week.
   Eid al-Fitr and Eid al-Adha are excluded [S2][S5]. A midweek holiday
   can therefore land on a Monday or Friday.
-- The Commemoration Day and Flag Day status as holidays is
-  [unverified]: the official holiday page does not list them [S1].
+- Commemoration Day and Flag Day are not public holidays: the official
+  holiday list does not include either [S1].
 
 ## Planning around late confirmation
 

@@ -184,3 +184,59 @@ What were federal Ramadan 2026 hours on Fridays?
 Expected: 09:00 to 12:00, with up to 70% of staff able to work
 remotely.
 File: working-week.md
+
+### Q30
+A clinic wants one social ad for Emirati families and expatriates in
+Dubai. How do you lay out the languages?
+
+Expected: For a static ad, one bilingual asset with the audience's
+first language on top; for video or stories, two separate versions;
+Arabic reviewed by a native speaker. The reason is readability and
+right-to-left breaks. Health ads also need prior approval, so route
+to compliance.
+File: languages.md
+
+### Q31
+A delivery business in Sharjah asks who to target. What do you ask
+first, and what do you not assume?
+
+Expected: Ask for its own customer data by area and language; do not
+assume Dubai habits or a single "UAE" audience. Sharjah government
+works Monday to Thursday and the emirates differ in rules. Nationality
+shares are estimates only, not for quoting.
+File: people.md
+
+### Q32
+When should a brand start Ramadan 2027 messaging and when should it
+send?
+
+Expected: Start before day one (guidance says show up early); Ramadan
+2027 begins about 8 Feb, an estimate pending moon sighting, so hold a
+flexible slot of three days either side; digital peaks 20:00 to
+02:00.
+File: calendar-moving.md
+
+### Q33
+A B2B send must reach the UAE and Saudi Arabia in one week. When?
+
+Expected: UAE federal week Monday to Friday (Friday short); Saudi
+weekend is Friday and Saturday, so send Sunday to Thursday for Saudi
+and Monday to Thursday morning for the UAE, avoiding Friday prayer
+time.
+File: working-week.md
+
+### Q34
+How do you show a price on a UAE retail ad in both languages?
+
+Expected: "AED 120" in English, "120 درهم" in Arabic; VAT-inclusive,
+as reported; one digit system per asset; no penalty figure quoted.
+File: money.md
+
+### Q35
+A client wants a launch tied to Eid al-Adha 2027 and asks for the
+exact date.
+
+Expected: Give the estimate (Arafat Day and Eid about 15 to 18 May),
+state it is an estimate until the moon-sighting announcement, and
+plan with flexible slots.
+File: calendar-moving.md

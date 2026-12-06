@@ -33,7 +33,8 @@ and why. Every rule below carries its reason.
   to [compliance](../compliance/SKILL.md) before drafting.
 - Paid posts: label them clearly and early (for example "#ad"); thanks
   to the advertiser or "in cooperation with" is not enough [S51].
-- Alcohol and tobacco advertising are not permitted in any form [S51].
+- Alcohol, narcotics and tobacco advertising are not permitted in any
+  form, directly or indirectly [S51].
   Reason: the guide says so. Check the current regulator before any
   hospitality client runs alcohol-adjacent content [S51].
 - Serious media-law breaches can carry large fines, reported up to

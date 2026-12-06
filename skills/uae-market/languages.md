@@ -31,4 +31,26 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
 - Translate meaning, not words: machine output often fails on tone and
   punctuation.
 
+## Bilingual layout and order [judgment]
+
+- Arabic first when the audience is Emirati or Arab and the
+  product is a service of trust (bank, government-linked, family).
+  Reason: it signals the brand speaks to them first.
+- English first for mixed expatriate audiences, tech and B2B. Reason:
+  English is the shared language across communities.
+- One bilingual asset (both languages stacked) for static ads, shop
+  signs and print; two separate assets for video, stories and
+  voiceover. Reason: stacked text on a vertical story is unreadable and
+  voiceover cannot run in two languages at once.
+- Captions: put the language of the audience first; place the second
+  language below a line break, not in a long single block. Reason:
+  mixed right-to-left and left-to-right runs break in many apps.
+- Stories and reels: separate Arabic and English versions, each with
+  matching text overlay. Reason: viewers skip, they do not read both.
+- Voiceover: Gulf dialect or MSA by audience (see above); never
+  auto-translated.
+- WhatsApp: reply in the language the customer used; offer the other
+  with a one-line switch. Reason: replies in the wrong language lose
+  trust fast.
+
 Escalate to a native-speaking reviewer before publishing Arabic.

@@ -16,8 +16,10 @@ when Ramadan hours matter.
   others on both Saturday and Sunday [S58].
 - Private firms choose their own pattern. Ask the client which days its
   customers and buyers are reachable [judgment].
-- Friday prayer is around 13:15 in reports [unverified]; avoid sending
-  time-critical B2B messages or calls around it [judgment].
+- The Friday congregational prayer time moves through the year with
+  the sun. Treat roughly 12:30 to 14:00 as a no-send window for
+  time-critical B2B messages and calls, and check the client's own
+  area [judgment].
 
 Rule: schedule B2B outreach Monday to Thursday morning. Consumer posts
 follow the audience's habit in the data, not a Western "best time"

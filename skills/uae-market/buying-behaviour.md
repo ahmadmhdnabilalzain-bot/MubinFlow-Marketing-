@@ -38,9 +38,9 @@ promise or review strategy.
   [fixed calendar](calendar-fixed.md) shape when people wait to buy.
 - Reviews and social proof matter; collect in Arabic and English.
 
-Marketplaces (Noon, Amazon.ae, Talabat, Careem, Dubizzle, Bayut,
-Property Finder), loyalty schemes and returns norms are practitioner
-knowledge here and not sourced [unverified]; verify before quoting.
+Marketplaces, loyalty schemes and returns norms are covered, with
+sources, in the [ecommerce](../ecommerce/SKILL.md) pack; do not
+restate them here.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
