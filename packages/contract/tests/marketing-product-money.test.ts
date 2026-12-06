@@ -7,8 +7,8 @@ import {
 } from "../src/marketing-product-money";
 import { checkRecord } from "./marketing-product-fixture";
 
-const ROW = { kind: "image", per: "piece", typicalCost: 1,
-  asOf: "2026-12-01", source: "x" };
+const ROW = { kind: "image", per: "piece", defaultLength: 1,
+  typicalCost: 1, asOf: "2026-12-01", source: "x" };
 
 describe("period budget (rule 1)", () => {
   checkRecord("period-budget", MarketingPeriodBudget, [
@@ -24,6 +24,11 @@ describe("cost table", () => {
     ["a cost with a decimal", "rows.0.typicalCost", 1.5],
     ["a negative cost", "rows.0.typicalCost", -1],
     ["a row with no date", "rows.0.asOf", undefined],
+    ["a row with no default length", "rows.0.defaultLength", undefined],
+    ["a default length of zero", "rows.0.defaultLength", 0],
+    ["a default length with a decimal", "rows.0.defaultLength", 7.5],
+    ["a negative default length", "rows.0.defaultLength", -15],
+    ["a default length in words", "rows.0.defaultLength", "fifteen"],
     ["a row with no source", "rows.0.source", undefined],
     ["two rows for one kind and unit", "rows", [ROW, ROW], "rows.1.kind"],
   ]);

@@ -11,6 +11,8 @@ import {
   MarketingUsdMicros,
   marketingData,
 } from "./marketing-product-ids";
+import { MarketingRefusal } from "./marketing-product-piece";
+
 import {
   MarketingOutputProfile,
   marketingFormatAllowed,
@@ -20,13 +22,37 @@ import {
 
 /** Where a media job stands. */
 export const MarketingMediaJobState = z.enum([
-  "queued", "running", "succeeded", "accepted", "rejected", "failed",
-  "cancelled",
+  "queued", "running", "succeeded", "accepted", "rejected",
+  "failed-charged", "failed", "refused", "cancelled",
 ]);
+
+/** The states of a job whose provider charged the operator. A job in
+ * `failed`, `refused` or `cancelled` was not charged. */
+export const MARKETING_CHARGED_JOB_STATES = [
+  "succeeded", "accepted", "rejected", "failed-charged",
+] as const;
+
+/** Whether a job in this state was charged. */
+export function marketingJobCharged(state: string): boolean {
+  return (MARKETING_CHARGED_JOB_STATES as readonly string[])
+    .includes(state);
+}
+
+const UNCHARGED = ["failed", "refused", "cancelled"];
+
+/** What allowed a job beyond the rules: the operator's release, or the
+ * operator's attempt decision by id; at most one of each. */
+export const MarketingJobVia = z.strictObject({
+  release: MarketingOperatorRelease.optional(),
+  decision: Id.optional(),
+}).refine((v) => v.release !== undefined || v.decision !== undefined,
+  { message: "a release or a decision" });
 
 type Job = {
   attempt: number; piece: string; stepId: string; state: string;
-  operatorRelease?: { piece: string; step: string } | undefined;
+  via?: { release?: { piece: string; step: string } | undefined;
+    decision?: string | undefined } | undefined;
+  beyondRules?: string[] | undefined;
   asked: MarketingOutputProfile; rightSize: MarketingOutputProfile;
   result?: string | undefined; asset?: string | undefined;
   actualCost?: number | undefined;
@@ -36,15 +62,17 @@ const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
   ctx.addIssue({ code: "custom", path, message });
 
 function checkAttempt(j: Job, ctx: Ctx) {
-  if (j.attempt >= 3 && !j.operatorRelease) {
-    fail(ctx, ["attempt"], "a third attempt needs the operator's release");
+  const needs = j.attempt >= 3 || (j.beyondRules ?? []).length > 0;
+  if (needs && !j.via) {
+    fail(ctx, ["via"],
+      "a job beyond the rules carries the operator's release or decision");
   }
-  const r = j.operatorRelease;
+  const r = j.via?.release;
   if (r && r.piece !== j.piece) {
-    fail(ctx, ["operatorRelease", "piece"], "the release names this piece");
+    fail(ctx, ["via", "release", "piece"], "the release names this piece");
   }
   if (r && r.step !== j.stepId) {
-    fail(ctx, ["operatorRelease", "step"], "the release names this step");
+    fail(ctx, ["via", "release", "step"], "the release names this step");
   }
 }
 
@@ -63,12 +91,17 @@ function checkProfile(j: Job, ctx: Ctx) {
 }
 
 function checkState(j: Job, ctx: Ctx) {
-  const charged = j.state === "succeeded" || j.state === "accepted";
-  if (charged && !j.result) {
-    fail(ctx, ["result"], "a job that succeeded names its result");
+  const charged = marketingJobCharged(j.state);
+  const delivered = ["succeeded", "accepted", "rejected"]
+    .includes(j.state);
+  if (delivered && !j.result) {
+    fail(ctx, ["result"], "a job that delivered names its result");
   }
   if (charged && j.actualCost === undefined) {
-    fail(ctx, ["actualCost"], "a job that succeeded states its cost");
+    fail(ctx, ["actualCost"], "a charged job states its cost");
+  }
+  if (UNCHARGED.includes(j.state) && (j.actualCost ?? 0) > 0) {
+    fail(ctx, ["actualCost"], "a job that was not charged costs nothing");
   }
   if ((j.state === "accepted") !== (j.asset !== undefined)) {
     fail(ctx, ["asset"],
@@ -91,7 +124,8 @@ export const MarketingMediaJob = z.strictObject({
   asked: MarketingOutputProfile,
   rightSize: MarketingOutputProfile,
   attempt: z.number().int().min(1),
-  operatorRelease: MarketingOperatorRelease.optional(),
+  via: MarketingJobVia.optional(),
+  beyondRules: z.array(MarketingRefusal).optional(),
   estimate: MarketingUsdMicros,
   actualCost: MarketingUsdMicros.optional(),
   state: MarketingMediaJobState,

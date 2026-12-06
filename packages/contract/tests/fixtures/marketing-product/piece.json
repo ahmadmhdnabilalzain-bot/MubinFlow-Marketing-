@@ -8,12 +8,14 @@
     {
       "id": "shot-1-gen",
       "kind": "generate",
-      "estimate": 900000
+      "estimate": 900000,
+      "provider": "higgsfield"
     },
     {
       "id": "edit-1",
       "kind": "edit",
-      "estimate": 300000
+      "estimate": 300000,
+      "provider": "renderer"
     }
   ],
   "jobs": [

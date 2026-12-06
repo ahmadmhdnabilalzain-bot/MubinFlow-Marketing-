@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   MarketingAttemptDecision,
   MarketingPiece,
+  MarketingPieceSettlement,
   MarketingPieceReservation,
 } from "../src/marketing-product-piece";
 import {
@@ -24,6 +25,9 @@ describe("piece", () => {
     ["a state that is unknown", "state", "lost"],
     ["no declared steps with a job", "steps", []],
     ["a step with an unknown kind", "steps.0.kind", "magic"],
+    ["a step with no provider", "steps.0.provider", undefined],
+    ["a step with an empty provider", "steps.0.provider", ""],
+    ["a step with a provider that is a number", "steps.0.provider", 7],
     ["a step with a float estimate", "steps.0.estimate", 1.5],
     ["a step declared twice", "steps.1.id", "shot-1-gen", "steps"],
     ["an actual cost past twice the estimate", "actualCost", 3600001],
@@ -120,5 +124,26 @@ describe("spend entry", () => {
     const s = { ...product("spend-entry"),
       reported: { value: "36.73", currency: "AED" } };
     expect(issuePath(MarketingSpendEntry, s)).toBe(null);
+  });
+});
+describe("piece settlement", () => {
+  checkRecord("piece-settlement", MarketingPieceSettlement, [
+    ["a margin that is not price less cost", "margin", "10.00"],
+    ["a margin that is a number", "margin", 13.84],
+    ["a margin with a plus sign", "margin", "+13.84"],
+    ["a margin of minus zero", "margin", "-0.00"],
+    ["a negative actual cost", "actualCost", "-6.00"],
+    ["a negative price", "price", "-19.84"],
+    ["no margin", "margin", undefined],
+  ]);
+  it("accepts a negative margin when the cost passes the price", () => {
+    const s = { ...product("piece-settlement"), actualCost: "25.00",
+      margin: "-5.16" };
+    expect(issuePath(MarketingPieceSettlement, s)).toBe(null);
+  });
+  it("accepts a margin of zero", () => {
+    const s = { ...product("piece-settlement"), actualCost: "19.84",
+      margin: "0.00" };
+    expect(issuePath(MarketingPieceSettlement, s)).toBe(null);
   });
 });

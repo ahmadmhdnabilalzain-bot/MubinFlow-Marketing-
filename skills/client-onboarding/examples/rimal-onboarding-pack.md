@@ -39,7 +39,7 @@ and set up. We need the access list, your logo files and brand colours,
 and a note on how orders and returns are tracked. Please send them
 before 14 December 2026.
 
-## Part B. Kickoff agenda
+## Part B. Set-up walk-through
 - 65 minutes of set-up in all. Takes part: Layla, founder; Omar,
   operations; `account-manager` and `client-onboarding` answer in the
   inbox.

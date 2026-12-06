@@ -2,8 +2,8 @@ Producer: client-onboarding. Sign-off: account-manager. Readers:
 account-manager, project-manager, operations-manager. Six parts, sent
 in this order. The product has no kick-off meeting: Part B is the
 set-up walk-through, the client's path through the intake, terms, set-up
-and link screens, and the Kickoff fields of Part A name the set-up
-date and the set-up screen. The part titles keep their names so the
+and link screens, and the set-up walk-through fields of Part A name
+the set-up date and the screen link. The part titles keep their names so the
 schema stays one. The onboarding timeline is part of this pack (Part E);
 the project plan comes later, after the roadmap. Risks and dependencies
 are rows of Open items. A field with no value says "Not known:" and how
@@ -37,7 +37,7 @@ it will be found.
 - What we will not ask for: passwords, card numbers, customer data
   before its purpose is recorded.
 
-## Part B. Kickoff agenda
+## Part B. Set-up walk-through
 - Duration (minutes) of the whole set-up, and who takes part, each an
   agent id or a named person with role.
 - Numbered steps, one per screen action: minutes it takes, and "Ends

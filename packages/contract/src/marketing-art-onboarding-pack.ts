@@ -22,10 +22,10 @@ const Welcome = marketingSection({
     whatWeNeed: marketingProse(500),
     by: IsoDate,
   }),
-  kickoff: z.strictObject({
+  setupWalkThrough: z.strictObject({
     date: IsoDate,
     time: MarketingClock,
-    link: text(1, 300),
+    screenLink: text(1, 300),
   }),
   accessRequestList: z.strictObject({
     link: text(1, 300),
@@ -118,7 +118,7 @@ const FirstDays = z.strictObject({
 /** The body of an onboarding pack, one key per template part. */
 export const MarketingOnboardingPackBody = z.strictObject({
   partAWelcomeMessage: Welcome,
-  partBKickoffAgenda: Agenda,
+  partBSetupWalkThrough: Agenda,
   partCProjectSetup: Setup,
   partDAgreedResponseTimes: ResponseTimes,
   partEOnboardingTimeline: marketingTable(Milestone, { min: 1 }),
@@ -136,7 +136,7 @@ export type MarketingOnboardingPack =
 /** Template heading -> body key. */
 export const MARKETING_ONBOARDING_PACK_SECTIONS = {
   "Part A. Welcome message": "partAWelcomeMessage",
-  "Part B. Kickoff agenda": "partBKickoffAgenda",
+  "Part B. Set-up walk-through": "partBSetupWalkThrough",
   "Part C. Project setup": "partCProjectSetup",
   "Part D. Agreed response times": "partDAgreedResponseTimes",
   "Part E. Onboarding timeline": "partEOnboardingTimeline",
