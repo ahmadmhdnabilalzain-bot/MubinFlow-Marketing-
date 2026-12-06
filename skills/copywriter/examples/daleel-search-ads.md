@@ -1,21 +1,16 @@
 # Copy deliverable (`copy-deliverable`)
 
-Example: search ads, Daleel Home Care (fictional)
-
 - Client: Daleel Home Care (fictional)
 - Version: v2, 2026-12-06
 - Author: `copywriter`
 - Status: in review
-- Built from: `creative-brief` v1,
-  `creative-direction` v1,
-  `paid-media-plan` v1,
-  `keyword-map` v2,
-  `landing-page-spec` v1
+- Built from: `creative-brief` v1, `creative-direction` v1; also useful:
+  `paid-media-plan` v1, `keyword-map` v2, `landing-page-spec` v1
 - Reviews: `ppc-specialist`: agree, 2026-12-06
-- Asset ids: `c0412_rsa_mechanism_wa_v1` (English),
-  `c0413_rsa_mechanism_wa_v1` (Arabic)
-- Sign-off: `creative-director`, pending
-- Client approval: pending, from the client's named approver
+- Sign-off: `creative-director`, Not known: date, after review
+- Client approval: Not known: Khalid (owner), requested with this deliverable
+- Release: Not known: a person releases after sign-off, at level 1
+
 
 Verified: 2026-12-06
 
@@ -45,7 +40,7 @@ and must be re-read in `platform-specs` before loading [S11].
   the measurement pack's naming convention, and the final URL carries
   `utm_source=google`, `utm_medium=cpc` and the campaign name.
 
-## Voice-of-customer evidence
+## Voice of customer
 
 - "He called before coming and wore shoe covers" (Google review, 7
   reviews mention a call before arrival).
@@ -55,7 +50,24 @@ and must be re-read in `platform-specs` before loading [S11].
   the English themes and should be checked against Al Ain Arabic
   reviews when Mariam sends them.
 
-## Copy: English, control and challengers
+## Assets
+
+### Asset register
+- Asset id: `dal_c0412_rsa_en_v1` (control, English) and
+  `dal_c0412_rsa_ar_v1` (the same concept in Arabic); the challenger is
+  `dal_c0413_rsa_en_v1` with its Arabic twin. Text ads have no ratio.
+- Placement: Google responsive search ad, ad group
+  `kw-phrase_search_en_auh` (Arabic: `kw-phrase_search_ar_auh`).
+- Language: en and ar, one ad each.
+- Headline: 12 English and 6 Arabic headlines, listed below with counts.
+- Body: 4 English and 2 Arabic descriptions, listed below.
+- Call to action: Book on WhatsApp; final URL is the WhatsApp-first
+  quote page.
+- Form text: Not applicable: a search ad has no form.
+- Title and description: Not applicable: not a video.
+- Variant: control leads with mechanism, challenger with proof.
+
+### Copy: English, control and challengers
 
 Fields: 12 headlines (30 characters each at most) and 4 descriptions
 (90 at most); the platform minimums are 3 headlines and 2
@@ -93,13 +105,10 @@ Pinning: none. Headline 1 carries the keyword and the rest are safe in
 any position, so the platform can test combinations, which its
 guidance prefers over heavy pinning [S11].
 
-Test plan: the variable is the opening angle. Control set leads with
-mechanism (2, 3, 4); challenger set leads with proof (7, 6, 11). Same
-keywords, budget and hours. The PPC Specialist reads asset ratings as
-hints, and the decision metric is booked jobs per AED, per the
-`measurement` pack.
+The control set leads with mechanism (2, 3, 4); the challenger set leads
+with proof (7, 6, 11).
 
-## Copy: Arabic
+### Copy: Arabic
 
 Written in Arabic from the brief and review themes, not translated from
 the English headlines. Address: masculine singular imperative ("احجز")
@@ -152,7 +161,7 @@ before it loads.
   occasional (it appears in 7 reviews).
 - No superlatives ("best", "No.1"), no competitor comparison.
 
-## Policy and compliance notes
+## Policy and compliance
 
 - No personal-attribute wording; the problem line speaks about the AC,
   not the reader [S12].
@@ -161,7 +170,15 @@ before it loads.
 - The Arabic ad group must be checked against the same limits and the
   platform's counting rules.
 
-## Self-check result
+## Test plan
+- Hypothesis: if the ad leads with proof (rating, price agreed first)
+  instead of mechanism (call first, window), booked jobs per AED rise
+  because reviews cite the waiting worry less than trust.
+- Metric and source: booked jobs per AED, from the measurement pack;
+  one variable, the opening angle; same keywords, budget and hours.
+- The PPC Specialist reads asset ratings as hints only.
+
+## Self-check
 
 Pre-handoff checklist passed except: Arabic native review pending;
 claims 1 and 2 await client documents. Do not load until they arrive.

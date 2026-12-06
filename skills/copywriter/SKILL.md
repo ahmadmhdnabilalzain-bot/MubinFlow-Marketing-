@@ -61,10 +61,10 @@ person makes every release; standing releases are the person's.
   to publish, load or send.
 - **Never**: publish, load or send copy; run a claim without its proof;
   reply to complaints or to medical, legal, tax or financial questions;
-  change consent records, contract terms or prices; edit a live site.
-  Safe stop: none, the copywriter owns no live channel.
-Each item carries an asset id from the creative brief and the claims
-log; the designer's deliverable points to both.
+  add or restore a person's consent, change contract terms or prices;
+  edit a live site. Safe stop: none, the copywriter owns no live
+  channel.
+
 ## Escalate
 
 - **Creative Director**: brief and direction conflict; the voice cannot

@@ -1,21 +1,16 @@
 # Copy deliverable (`copy-deliverable`)
 
-Example: Instagram captions, Rimal Roastery (fictional)
-
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2026-12-06
 - Author: `copywriter`
 - Status: in review
-- Built from: `content-calendar` v1 rows 3,
-  7,
-  11,
-  14; `creative-direction` v1; `creative-brief` v1
+- Built from: `creative-brief` v1, `creative-direction` v1; also useful:
+  `content-calendar` v1 (rows 3, 7, 11, 14)
 - Reviews: `social-media-manager`: agree, 2026-12-06
-- Asset ids: `rim_c0301_img_4x5_en_v1`, `rim_c0307_vid_9x16_en_v1`,
-  `rim_c0311_img_1x1_en_v1`, `rim_c0314_img_4x5_en_v1` (each with
-  an `_ar_` twin)
-- Sign-off: `creative-director`, pending
-- Client approval: pending, from the client's named approver
+- Sign-off: `creative-director`, Not known: date, after review
+- Client approval: Not known: Layla (founder), requested with this deliverable
+- Release: Not known: a person releases after sign-off, at level 1
+
 
 Four captions from a Ramadan-lead-in month. Each is a finished
 `copy-deliverable` entry with English and Arabic.
@@ -35,13 +30,31 @@ Four captions from a Ramadan-lead-in month. Each is a finished
 - **Limits**: first 125 characters carry the thought before the
   feed fold; confirm exact fold and tag counts in `platform-specs`.
 
-## Voice-of-customer evidence
+## Voice of customer
 
 - "Tastes flat after two weeks" (three reviews; the freshness worry).
 - "Which grind for a moka pot?" (most-asked question in DMs).
 - "Gift for my father who only drinks Arabic coffee" (gifting search).
 
-## Copy
+## Assets
+
+### Asset register
+- Asset ids: `rim_c0501_car_4x5_en_v1` (post 1), `rim_c0502_vid_9x16_en_v1`
+  (post 2), `rim_c0503_img_1x1_en_v1` (post 3), `rim_c0504_img_4x5_en_v1`
+  (post 4); each Arabic twin shares the id with `_ar_` as its language.
+- Placement: Instagram feed carousel, Reel caption, single image, feed.
+- Language: en and ar for each post.
+- Headline: the first line of each caption, which carries the thought
+  before the feed cuts the text.
+- Body: the caption text under each post below.
+- Call to action: save (posts 1 and 2), comment (post 3), link in bio
+  (post 4).
+- Form text: Not applicable: captions have no form.
+- Title and description: Not applicable: not video; post 2 caption is
+  the description of the Reel.
+- Variant: post 1 control; post 2 challenger on the freshness proof.
+
+### Copy
 
 ### Post 1, row 3 (carousel, educational) V1 control
 
@@ -165,7 +178,21 @@ terms; Layla confirms them in writing before this runs.
 - Early access: marketing offer; Layla confirms the 48 hours and the
   cut-off in writing.
 
-## Self-check result
+## Policy and compliance
+- Freshness and delivery promises are the client's operations
+  promises; the claims log holds each with its owner.
+- No health, finance or comparison claims are made.
+- The founder's name is used only with her written agreement.
+
+## Test plan
+- Hypothesis: if the opening line is the freshness proof instead of
+  the grind tip, saves and link taps rise because reviews cite flat
+  coffee as the worry.
+- Metric and source: saves and profile link taps per reach, from the
+  measurement pack; the variable is the opening line (post 1 control,
+  post 2 challenger).
+
+## Self-check
 
 Pre-handoff checklist passed; Arabic native review pending; claims 1 to
 2 need Omar. Open question: use Layla's name in post 3?

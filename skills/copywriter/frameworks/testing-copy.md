@@ -69,13 +69,17 @@ media), traffic is limited: test big differences, not small ones.
 
 ## Worked mini-example
 
-Rimal Roastery list of 9,400. Control subject: "Your March roast is
-here". Challenger: "Roasted Monday, at your door by Thursday". The
-variable is the proof of freshness. The metric is click-to-order rate,
-with the test run at the same hour on a random 50/50 split. With
-roughly 4,700 per arm, a difference of one or two orders is noise;
-read the click rate and carry the angle forward rather than declaring
-a winner on the first send.
+Rimal Roastery: 9,400 addresses, 6,100 with consent on record, so a
+random 50/50 split gives 3,050 per arm. Control subject: "Your March
+roast is here". Challenger: "Roasted Monday, at your door by Thursday".
+The variable is the proof of freshness; the metric is the click rate,
+run at the same hour. With the measurement pack's formula
+(`test-statistics` file: n = (z_alpha/2 + z_power)^2 x [p1(1-p1) +
+p2(1-p2)] / (p1 - p2)^2, 80 per cent power), and an assumed baseline
+click rate of 3.0 per cent, 3,050 per arm detects a rise to about 4.4
+per cent, a lift of nearly half. A smaller difference is noise: carry
+the angle forward as direction rather than declaring a winner on the
+first send.
 
 ## When results are bad
 

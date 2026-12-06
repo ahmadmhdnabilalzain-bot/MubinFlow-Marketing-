@@ -1,18 +1,17 @@
 # Copy deliverable (`copy-deliverable`)
 
-Example: bilingual landing page, Sahaab Skin Clinic (fictional)
-
 - Client: Sahaab Skin Clinic (fictional)
 - Version: v1, 2026-12-06
 - Author: `copywriter`
 - Status: in review
-- Built from: `landing-page-spec` v1,
-  `creative-brief` v1,
-  `keyword-map` v1
+- Built from: `creative-brief` v1, `creative-direction` v1; also useful:
+  `landing-page-spec` v1, `keyword-map` v1
 - Reviews: `seo-specialist`: agree, 2026-12-06
-- Asset ids: `sah_laser-hair_lp_en_v1` and `sah_laser-hair_lp_ar_v1`
-- Sign-off: `creative-director`, pending
-- Client approval: pending, from the client's named approver
+- Sign-off: `creative-director`, Not known: date, after review
+- Client approval: Not known: Dr Reem (medical director), requested with this
+  deliverable
+- Release: Not known: a person releases after sign-off, at level 1
+
 
 Verified: 2026-12-06
 
@@ -35,13 +34,31 @@ before it runs [S67].
 - **Single action**: book a consultation on WhatsApp or the form.
 - **Language**: English page and Arabic page, separate URLs.
 
-## Voice-of-customer evidence
+## Voice of customer
 
 - "Is it safe for my skin tone?" (top DM question).
 - "I don't want a surprise bill" (reviews and calls).
 - "Who is actually doing it, a doctor or a technician?" (recurring).
 
-## Copy: English
+## Assets
+
+### Asset register
+- Asset id: `sah_c0305_doc_en_v1` (English page) and
+  `sah_c0305_doc_ar_v1` (the Arabic of the same concept); a page has no
+  ratio.
+- Placement: landing page, own URL per language.
+- Language: en and ar.
+- Headline: H1 in each language, below.
+- Body: sections below; step 3 and the FAQ are part of the body.
+- Call to action: Book a consultation (Arabic: حجز استشارة); secondary
+  WhatsApp.
+- Form text: the booking form and the WhatsApp reminder template are
+  below.
+- Title and description: title tag and meta description in each
+  language, below.
+- Variant: Not applicable: a single version, no test.
+
+### Copy: English
 
 Wording rule for the page: one claim about the doctor, "planned by a
 doctor", meaning a doctor assesses the patient and sets the plan. Who
@@ -93,7 +110,7 @@ Licence number shown in the footer.
 
 **Final CTA**: Book your consultation. A doctor's plan, a clear price.
 
-## Copy: Arabic
+### Copy: Arabic
 
 Address rule for Sahaab, chosen once: gender-neutral Arabic, built on
 nouns and impersonal forms ("حجز استشارة", "موعدك"), because the
@@ -143,7 +160,7 @@ Register: MSA with light Gulf warmth. Route: original Arabic, all
 fields, not translated. Arabic needs a native reviewer before client
 use.
 
-## Reminder template (WhatsApp, utility)
+### Reminder template (WhatsApp, utility)
 
 Only 72 per cent of booked consultations attend, so the confirmation
 page promises a reminder. Template, utility category, sent after a
@@ -171,7 +188,7 @@ and time; reply 1 to confirm or 2 to change.
   absolute terms covers [S67].
 - No before-and-after images on this page.
 
-## Policy and compliance notes
+## Policy and compliance
 
 - Meta and Google ads sending traffic here must also keep within
   personal-attribute and health rules [S12][S13][S9].
@@ -183,7 +200,12 @@ and time; reply 1 to confirm or 2 to change.
 - Disclaimers: "Results and suitability vary; a doctor decides after
   assessment" appear under the how-it-works block.
 
-## Self-check result
+## Test plan
+- No test: a single page for a single placement. Not applicable: a
+  test needs traffic the clinic's budget cannot reach on one page; the
+  CRO Specialist plans page tests from the `landing-page-spec`.
+
+## Self-check
 
 Checklist passed except: licence number and doctor names to insert
 from the client; native Arabic review pending. Open question: does the
