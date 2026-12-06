@@ -33,6 +33,10 @@ describe("project-plan", () => {
       "body.taskSchedule.dates.1.end", "2027-01-10"],
     ["a predecessor that is no task", "body.taskSchedule.dates.2.after",
       ["T99"]],
+    ["a planning window that ends before it starts",
+      "body.objectiveAndCommitments.planningWindow.end", "2027-01-01"],
+    ["a report time that is words", "body.cadenceAndEscalation.weekly"
+      + ".reportTime", "noon"],
     ["a dated task that is not scheduled", "body.taskSchedule.dates.0.id",
       "T99"],
   ])("rejects %s, at its path", (_n, p, value) => {

@@ -40,37 +40,37 @@
     },
     "openItems": [
       {
-        "item": "client input T02: access, number, prices",
-        "owner": "account-manager",
+        "item": "client input T02; stop rule 5 days",
+        "owner": "client",
         "due": "2027-01-13"
       },
       {
-        "item": "client input T13, T19: answers in 4 days",
-        "owner": "account-manager",
+        "item": "client input T13, T19; stop rule 5 days",
+        "owner": "client",
         "due": "2027-02-04"
       },
       {
-        "item": "risk R1 ad account access late (6)",
+        "item": "risk R1 (6): access late; trigger T02 open",
         "owner": "account-manager",
         "due": "2027-01-14"
       },
       {
-        "item": "risk R2 Urdu reviewer away (4)",
+        "item": "risk R2 (4): Urdu reviewer; trigger none",
         "owner": "creative-director",
         "due": "2027-01-20"
       },
       {
-        "item": "risk R3 booking widget limits form (6)",
+        "item": "risk R3 (6): widget; trigger spike fails",
         "owner": "web-developer",
         "due": "2027-01-14"
       },
       {
-        "item": "risk R4 Ramadan hours slow answers (6)",
+        "item": "risk R4 (6): Ramadan; trigger answer late",
         "owner": "account-manager",
         "due": "2027-02-05"
       },
       {
-        "item": "risk R5 dispatcher cannot absorb leads (6)",
+        "item": "risk R5 (6): lead load; trigger caps hit",
         "owner": "account-manager",
         "due": "2027-02-05"
       }
@@ -99,8 +99,8 @@
         "goal": {
           "$lines": [
             "from 380 to 600 booked jobs a month by the end of the",
-            "summer peak at no more than AED 45 per booked job; 120 new",
-            "annual contracts in the year."
+            "summer peak at no more than AED 45 per booked job; 120",
+            "new annual contracts in the year."
           ]
         },
         "kpi": {
@@ -119,7 +119,11 @@
       "whatChanged": {
         "notApplicable": "first version"
       },
-      "monthlyMediaBudget": "18000.00"
+      "monthlyMediaBudget": "18000.00",
+      "planningWindow": {
+        "start": "2027-01-11",
+        "end": "2027-02-12"
+      }
     },
     "deliverables": {
       "list": [
@@ -184,6 +188,24 @@
           "id": "D5",
           "owner": "crm-email-specialist",
           "signer": "performance-lead"
+        }
+      ],
+      "laterPhases": [
+        {
+          "phase": "phase 2",
+          "window": {
+            "start": "2027-02-16",
+            "end": "2027-03-12"
+          },
+          "content": "optimisation and Al Ain reviews"
+        },
+        {
+          "phase": "phase 3",
+          "window": {
+            "start": "2027-03-15",
+            "end": "2027-04-09"
+          },
+          "content": "summer-capacity throttle and the annual-contract push"
         }
       ]
     },
@@ -610,10 +632,10 @@
       ],
       "estimateMethod": {
         "$lines": [
-          "three-point for T16 and T11, the norm range for the rest.",
-          "T13 and T19 are 4 days, not 3, because they fall before the",
-          "estimated start of",
-          "Ramadan [judgment]."
+          "three-point for T16 and T11, the norm range for the",
+          "rest; T13 and T19 are planned at 4 days, above the",
+          "norm of 3, because they fall before the estimated",
+          "start of Ramadan [judgment]."
         ]
       }
     },
@@ -628,7 +650,8 @@
           "T11",
           "T12",
           "T20",
-          "T21"
+          "T21",
+          "T22"
         ],
         [
           "T02",
@@ -636,7 +659,8 @@
           "T15",
           "T16",
           "T17",
-          "T19"
+          "T19",
+          "T22"
         ]
       ],
       "totalWorkingDays": 20,
@@ -650,18 +674,23 @@
       "projectBuffer": {
         "days": 5,
         "percentOfPath": 25,
-        "reason": "first work with this client"
+        "reason": "first work with this client",
+        "window": {
+          "start": "2027-02-08",
+          "end": "2027-02-12"
+        }
       },
       "otherBuffers": {
         "$lines": [
-          "none in phase 1; two working days before Eid",
-          "al-Fitr are held from phase 2."
+          "none in phase 1; two working days before Eid al-Fitr",
+          "are held from phase 2."
         ]
       },
       "forecastDate": "2027-02-08",
       "committedDate": "2027-02-15",
       "gapWorkingDays": 5,
-      "p85Date": "2027-02-12"
+      "p85Date": "2027-02-12",
+      "endDate": "2027-02-05"
     },
     "calendar": {
       "clientWeek": {
@@ -689,8 +718,7 @@
       },
       "leaveAndSummer": {
         "$lines": [
-          "no leave known; ask in May for July and",
-          "August."
+          "no leave known; ask in May for July and August."
         ]
       },
       "daysRemoved": [
@@ -698,6 +726,10 @@
         "2027-03-10",
         "2027-03-11",
         "2027-03-12"
+      ],
+      "weekendRule": [
+        "saturday",
+        "sunday"
       ]
     },
     "responsibilityMatrix": [
@@ -801,7 +833,8 @@
         "recipients": [
           "account-manager",
           "operations-manager"
-        ]
+        ],
+        "reportTime": "12:00"
       },
       "limits": "3 items in progress per agent; 5 in review per signer.",
       "escalationLadder": [
@@ -819,7 +852,8 @@
         "$lines": [
           "work-request and change-order through account-manager"
         ]
-      }
+      },
+      "digestTime": "09:30"
     }
   }
 }
