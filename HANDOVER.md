@@ -217,9 +217,11 @@ Stage 3, part 3A (the core, with no network) is on this branch and
     (`docs/briefs/s3-t9-tools-and-media-step.md`). A2 is
     MERGED: store, files and audit on disk, `packages/host-file`
     (`docs/briefs/s3-a2-host-on-disk.md`). W1 and T9 are read by
-    an independent session before they are merged. Still to
-    brief: media on the studio, the viewer, the intake reader,
-    the driver, the page that shows a run. The branch
+    an independent session before they are merged. XA, XB and
+    XC (`claude/s3-xa`, `-xb`, `-xc`): media on the studio, a
+    viewer that sees frames, the driver and the page that shows
+    a run (`docs/briefs/s3-x-adapters-and-driver.md`). Still to
+    brief: the reader of intake files. The branch
     `claude/s3-a2` once held an older unit of the same code,
     merged long ago; it now carries the host on disk.
   After P1 and F7a: the six other families, one worker each; a
