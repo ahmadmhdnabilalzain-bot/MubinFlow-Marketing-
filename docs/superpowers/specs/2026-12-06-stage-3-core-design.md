@@ -108,6 +108,10 @@ Pure rules, added to `packages/engine/src/marketing/`:
 - **Scope** from budgets, platforms, content kinds and capability
   data; **next steps** and **gates** take scope and period.
 - **Standing releases from an approved plan.**
+- **Content expectation.** From the content budget, the multiplier,
+  the ticked kinds, the default mix, the cost table and platform
+  capabilities: the expected count and length per kind, and what is
+  left over. The same inputs always give the same answer.
 - **Content budget.** Estimate, reserve, settle: cost times the
   multiplier against what remains; never below zero.
 - **Spend check** for a paid action against the boosting budget,
@@ -190,7 +194,8 @@ Services:
 ## 5. Records
 
 Client profile and intake; switch, level and pauses; scope; content
-choice; budgets by period; plan approval; task; document and its
+choice; the cost table and default mix; budgets by period; plan
+approval; task; document and its
 versions (the stage 2 envelope); release-queue item and release;
 standing release and its usage; connection, its capabilities, tokens
 (sealed) and consents; post; action; media job; cost entry; charge

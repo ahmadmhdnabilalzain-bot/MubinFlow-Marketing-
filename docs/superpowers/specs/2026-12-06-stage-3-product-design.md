@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 8; a later file
+owner's words in `docs/direction/` (files 2 to 9; a later file
 overrides an earlier one). The rules and the parts of the core are in
 the companion, `2026-12-06-stage-3-core-design.md`. Facts about
 outside services come from `docs/research/`; a fact not verified
@@ -35,7 +35,11 @@ before it is scheduled.
    multi-image; static image and photo; user-generated content;
    text-based; long-form video; infographic; poll, quiz and
    interactive; testimonial and social proof; article, guide and
-   educational; story; shoppable.
+   educational; story; shoppable. With boxes ticked and a budget
+   entered, the screen shows at once what a month is expected to
+   hold: how many pieces of each kind and how long each video is.
+   With "let the experts decide", the agents propose the best plan
+   for the budget and say why.
 3. Two budgets for a period: content creating, and boosting and
    others. Nothing above either is spent.
 4. A plan made for those budgets, shown in plain words, approved
@@ -114,6 +118,13 @@ exists, and where scenario 1 and scenario 2 are one codebase.
   a platform charges the operator for a post. Cost times the
   multiplier is taken from this budget. Costs in dollars are turned
   into dirhams at a stored daily rate.
+- **The expectation.** A table says what one piece of each kind
+  typically costs to make, by length, with the date of its figures;
+  it starts from the providers' published prices and is corrected by
+  what jobs really cost. From it, the multiplier, the ticked kinds,
+  a default mix and what the ticked platforms can carry, the engine
+  gives the expected count and length per kind. It is labelled an
+  estimate; the approved plan states the final numbers.
 - Before a piece is made the engine estimates its cost and does not
   start what the remaining budget cannot pay for. A job that fails
   is not charged. At the budget the module makes nothing new,

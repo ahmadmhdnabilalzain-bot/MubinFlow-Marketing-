@@ -543,3 +543,26 @@ The owner's words are in
   those are covered with room. It stays a setting; the meter reports
   the real margin per client each month, so it can come down on
   evidence.
+
+### 4h. What the client is shown to expect (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-9.md`.
+
+- **Ticked boxes give an expectation at once.** When the client has
+  ticked content kinds and entered the content creating budget, the
+  screen shows what a month is expected to hold: how many pieces of
+  each ticked kind and, for video and voice, how long each is. It is
+  an estimate and is labelled as one; the plan the client approves
+  states the final numbers.
+- **"Let the experts decide" gives the best plan for the budget.**
+  The agents choose the kinds, the mix and the platforms, and the
+  plan says why in plain words.
+- The estimate is a pure rule, not an agent: it reads a table of
+  what one piece of each kind typically costs to make (by length,
+  with the date of the figures), the multiplier, the ticked kinds
+  and what the ticked platforms can carry. The table starts from the
+  providers' published prices and is corrected by what jobs really
+  cost.
+- The split across ticked kinds follows a default mix held as data,
+  so the same boxes and budget always give the same expectation.
