@@ -359,3 +359,57 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Facebook Reels specs
+
+## S42
+- title: Manage your channel branding
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/10456525
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: profile picture and banner specs
+
+## S43
+- title: Upload videos longer than 15 minutes
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/71673
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: upload length and file limits
+
+## S44
+- title: YouTube recommended upload encoding settings
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/1722171
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: encoding settings and bitrates
+
+## S45
+- title: Upload YouTube Shorts
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/10059070
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Shorts length and resolution
+
+## S46
+- title: Template components
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: WhatsApp template limits
+
+## S47
+- title: Media
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/media
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: WhatsApp media types and size limits
