@@ -1,0 +1,84 @@
+---
+name: platform-specs
+description: >-
+  Dated, sourced sheet of organic and paid format specifications for
+  social, search, video, display, messaging and email: aspect ratios,
+  pixel sizes, file weights, video lengths, character limits, safe
+  zones and truncation points, plus the procedure for refreshing them.
+  Load when exporting creative, fitting copy to a placement, building
+  an ad, checking whether an asset will be accepted, or deciding how
+  often a spec must be re-checked.
+---
+
+# Platform specs
+
+One place for sizes and limits, so no role pack repeats them. Every
+file starts with `Verified: YYYY-MM-DD`, the day the figures were read
+on the platform's own page. Sources are tagged `[S#]` and listed in
+`sources.md`.
+
+## How to use this pack
+
+1. Start with the quick reference for the common sizes.
+2. Open the platform file for the full block: ratio, pixels, weight,
+   length, text limits, safe zones, file types.
+3. Check the `Verified:` date. When it is older than the interval in
+   the refresh procedure, re-check the page before you export or buy.
+4. A figure tagged `[judgment]` is an observed value, not a published
+   one. Test it on the live placement before relying on it.
+5. A figure tagged `[unverified]` is not confirmed on a page. Confirm
+   it in the platform's own tool before use.
+
+## Character limits versus pixels
+
+Limits are of two kinds. A character limit counts glyphs and is the
+same in English and Arabic. A pixel limit (a headline that is cut
+when it overflows its box) depends on the glyphs. Arabic letters
+change width with their joined form, and many placements add
+diacritics and longer words, so test Arabic copy in the preview at
+the limit minus about 10 percent [judgment]. Each file says which
+limits are characters and which are pixels.
+
+## Router
+
+Organic formats
+- [Instagram](organic/instagram.md): read when sizing or writing a
+  feed post, carousel, Reel, Story or profile on Instagram.
+- [Facebook](organic/facebook.md): read when sizing or writing a
+  Facebook feed post, Reel, Story, cover or event.
+- [TikTok](organic/tiktok.md): read when preparing TikTok video,
+  photo mode or profile assets.
+- [LinkedIn](organic/linkedin.md): read when preparing a LinkedIn
+  post, document, video, article or company page.
+- [X](organic/x.md): read when preparing an X post, media or profile.
+- [YouTube](organic/youtube.md): read when preparing a YouTube video,
+  Short, thumbnail or channel art.
+- [Snapchat](organic/snapchat.md): read when preparing a Snap,
+  Spotlight clip or public profile.
+- [Pinterest and Threads](organic/pinterest-threads.md): read when
+  preparing a Pin or a Threads post.
+- [WhatsApp](organic/whatsapp.md): read when preparing Status,
+  Channels updates or business message templates and media.
+- [Google Business Profile](organic/google-business-profile.md): read
+  when preparing profile photos, video or posts for Google Maps.
+
+Paid formats
+- [Meta ads](ads/meta-ads.md): read when building any Facebook or
+  Instagram ad placement.
+- [Google ads](ads/google-ads.md): read when writing search ads or
+  building Performance Max, Demand Gen, YouTube or display assets.
+- [LinkedIn ads](ads/linkedin-ads.md): read when building LinkedIn
+  sponsored content, message or text ads.
+- [TikTok and Snapchat ads](ads/tiktok-snap-ads.md): read when
+  building paid creative on either platform.
+- [Display banners](ads/display-banners.md): read when building
+  standard banner sizes or HTML5 ads.
+
+Other
+- [Email](email.md): read when building an email template or checking
+  rendering, image weight or dark mode.
+- [Quick reference](quick-reference.md): read first, for the handful
+  of sizes that cover most work.
+- [Refresh procedure](refresh-procedure.md): read when a figure is
+  older than its interval, or when a placement rejects an asset.
+- [Sources](sources.md): read when you need the page behind a tag.

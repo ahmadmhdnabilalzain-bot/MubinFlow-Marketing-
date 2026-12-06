@@ -1,0 +1,55 @@
+# Refresh procedure
+
+Specs change without notice. Re-check on the schedule below, and at once when a
+placement rejects an asset or a preview crops differently.
+
+## Intervals [judgment]
+- Paid placements and ad text limits: every 90 days.
+- Organic formats and API limits: every 180 days.
+- Email client behaviour: every 180 days, and after any Gmail or
+  Outlook announcement.
+- Before any launch, and before any campaign above a spend trigger:
+  re-check the paid file for that platform first. The agency sets
+  the trigger per client; AED 50,000 is a default [judgment].
+
+## Procedure per file
+1. Open the page listed below; read the figures on the page itself.
+2. Compare with the file; for each figure that differs, update the
+   figure, the tag and the `Verified:` date in the same commit.
+3. Where a page will not load, say so and tag the figure
+   `[unverified]` rather than keep the old tag.
+4. Add the retrieval date to the source block in `sources.md`.
+5. Done when every figure in the file carries a tag and the date at
+   the top is today's.
+
+## Pages by file
+- Instagram: Instagram Help reel sizes [S7]; Graph API media [S38].
+- Facebook: Page picture and cover [S40]; Reels API [S41].
+- TikTok: media transfer guide [S39]; ad specs [S35].
+- LinkedIn: photo [S22], video [S21], documents [S24], Pages [S23].
+- X: photos [S28], video [S29], profile [S31], posting [S32].
+- YouTube: thumbnails [S2], branding [S42], upload [S43], encoding
+  [S44], Shorts [S45].
+- Snapchat: ad specs [S37]; organic pages need a first read.
+- Pinterest: Pin specs [S33]. Threads: developer page [S36].
+- WhatsApp: templates [S46]; media [S47].
+- Google Business Profile: photos [S3]; posts [S4].
+- Meta ads: Ads Guide pages [S9]-[S14]; carousel [S10]; safe zone
+  [S15]; aspect ratios [S6].
+- Google ads: RSA [S1]; PMax [S16]; Demand Gen [S17]; display [S18];
+  YouTube formats [S19]; uploaded display [S20].
+- LinkedIn ads: single image [S5]; video [S26]; document [S27].
+- Display banners: uploaded display ads [S20].
+- Email: Gmail CSS [S48]; clipping [S49][S50]; Outlook [S51];
+  Apple dark mode [S52].
+
+## Signs a figure is stale
+- A preview crops where the file says it will not.
+- A tool returns an error naming a size, length or codec.
+- The Ads Guide page and the Help Center page disagree: the Ads Guide
+  page for the placement wins [S9].
+
+## Log
+- Record each refresh as a dated line below; keep the last five.
+- 2026-12-06: first full build; Snapchat organic, Facebook organic
+  feed, TikTok organic app limits and LinkedIn articles not read.

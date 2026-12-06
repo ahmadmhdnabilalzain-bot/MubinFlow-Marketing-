@@ -1,0 +1,96 @@
+# Google ads: search, Performance Max, Demand Gen, YouTube
+
+Verified: 2026-12-06
+
+Text limits count characters, not pixels, except where the page says
+the ad may be shortened to fit. In Korean, Japanese and Chinese each
+character counts as 2; Arabic and English count 1 each [S16].
+
+## Responsive search ads (RSA)
+
+- Headlines: up to 15, minimum 3; 30 characters each [S1].
+- Descriptions: up to 4, minimum 2; 90 characters each [S1].
+- Display path fields: 15 characters each [S1].
+- Only Headline 1 and Description 1 are shown in full every time;
+  others show when predicted to perform or when space allows [S1].
+- Google may shorten text with an ellipsis; a Call asset can take
+  the place of part of the text [S1].
+- Wide letters can make a 30-character headline wider than the space
+  on some browsers. For Arabic, preview at full limit [S1][judgment].
+- Mandatory text (a legal line) must sit in Headline 1, Headline 2
+  or Description 1, pinned to that slot [S1].
+- Pin two or three variants per slot, not one: a single pin limits
+  testing and can lower Ad Strength [S1].
+- Keep a keyword whole inside one headline; if it exceeds 30
+  characters, put it in a 90-character description [S1].
+- On the Display Network Headline 2 may not show in some formats [S1].
+
+## Performance Max asset group
+
+Text [S16]:
+- Headlines: 30 characters; 3 to 15; 11 or more recommended; at
+  least one at 15 characters or fewer.
+- Long headlines: 90 characters; 1 to 5.
+- Descriptions: 90 characters; 2 to 5; at least 4 recommended.
+- Business name: 25 characters; must match the domain or the
+  verified legal name; no extra symbols or promotional text.
+- Call to action: one.
+
+Images (JPG or PNG, 5 MB or 5120 KB maximum, up to 20) [S16]:
+- Landscape 1.91:1: 1200 x 628; minimum 600 x 314.
+- Square 1:1: 1200 x 1200; minimum 300 x 300.
+- Portrait 4:5: 960 x 1200; minimum 480 x 600.
+- Square logo 1:1: 1200 x 1200; minimum 128 x 128; up to 5.
+- Wide logo 4:1: 1200 x 300; minimum 512 x 128.
+- Transparent logos may sit on white, so avoid a mostly white mark.
+
+Video [S16]:
+- Horizontal, vertical and square, each 10 seconds or more; up to
+  15 videos; supply one of each orientation.
+- With no video Google may auto-generate one. To reach Excellent Ad
+  Strength and avoid generated video, upload all three [S16].
+
+## Demand Gen
+
+Text [S17]:
+- Headlines: 40 characters; 1 to 5; at least one must be 30 or
+  fewer so the ad can serve on Display.
+- Descriptions: 90 characters; 1 to 5.
+- Business name: 25 characters.
+
+Images [S17]:
+- Landscape 1200 x 628; minimum 600 x 314; 1 to 20.
+- Square 1200 x 1200; minimum 300 x 300; 1 to 20.
+- Portrait 4:5 960 x 1200; minimum 480 x 600; 1 to 20.
+- Logo 1:1 1200 x 1200; minimum 144 x 144; 1 to 5.
+
+Video: 10 to 60 seconds recommended, three per ratio [S17].
+
+## Responsive display ads
+
+- Headlines: 30 characters, 1 to 5; long headline 90, one;
+  descriptions 90, 1 to 5; business name 25 [S18].
+- Images 1 to 15: landscape 1200 x 628 (min 600 x 314); square 600 x
+  600 (min 300 x 300) [S18].
+- Logos: square 1200 x 1200 (min 128); wide 1200 x 300 (min 512 x
+  128) [S18].
+- Video: preferred 30 seconds, 1 to 5 [S18].
+
+## YouTube video ad formats [S19]
+
+- Skippable in-stream: viewer can skip after 5 seconds; no maximum
+  length, under 3 minutes recommended.
+- Non-skippable in-stream: 60 seconds or shorter.
+- Bumper: non-skippable, 5 to 6 seconds.
+- Charges: skippable in-stream under CPV counts a view at 30
+  seconds, or the full video if shorter, or an interaction.
+- Non-skippable and bumper buy on Target CPM.
+
+## When the standard move is wrong
+
+- Pinning every headline "for brand control" collapses an RSA into a
+  fixed ad; pin only mandatory text [S1].
+- Skipping the vertical video in Performance Max invites generated
+  video under your brand name [S16].
+- Arabic headlines at exactly 30 characters often wrap; keep 10
+  percent spare and check the preview [judgment].

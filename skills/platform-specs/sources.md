@@ -1,0 +1,478 @@
+# Sources
+
+## S1
+- title: About responsive search ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7684791
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: RSA headline, description and path limits; counts; pinning
+
+## S2
+- title: Add custom thumbnails on YouTube
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/72431
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: thumbnail pixels, ratios, file limits
+
+## S3
+- title: Manage your Business Profile photos and videos
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/6103862
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Business Profile photo and video specifications
+
+## S4
+- title: Create and manage posts on your Business Profile
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/7662907
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Business Profile post types and archiving
+
+## S5
+- title: Single image ads advertising specifications
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a426534
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: LinkedIn single image ad limits
+
+## S6
+- title: Best practices for aspect ratios in Meta ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/103816146375741
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: aspect ratios by placement; crops
+
+## S7
+- title: Reel size and aspect ratios on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1038071743007909
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: organic Reel ratio, frame rate, cover size
+
+## S8
+- title: Design requirements for Instagram Stories ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2222978001316177
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Stories ad pixels, weights, codecs
+
+## S9
+- title: Awareness video ad specs on Instagram Feed
+- publisher: Meta Ads Guide
+- url: https://www.facebook.com/business/ads-guide/update/video/instagram-feed
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Instagram Feed video ad specs
+
+## S10
+- title: Design specifications for carousel ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1114358518575630
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: carousel ad specs and copy limits
+
+## S11
+- title: Awareness image ad specs on Facebook Feed
+- publisher: Meta Ads Guide
+- url: https://www.facebook.com/business/ads-guide/update/image/facebook-feed
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Facebook Feed image ad specs
+
+## S12
+- title: Awareness video ad specs on Instagram Reels
+- publisher: Meta Ads Guide
+- url: https://www.facebook.com/business/ads-guide/update/video/instagram-reels
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Reels ad specs and safe margins
+
+## S13
+- title: Awareness video ad specs on Facebook Feed
+- publisher: Meta Ads Guide
+- url: https://www.facebook.com/business/ads-guide/update/video/facebook-feed
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Facebook Feed video ad specs
+
+## S14
+- title: Awareness image ad specs on Instagram Feed
+- publisher: Meta Ads Guide
+- url: https://www.facebook.com/business/ads-guide/update/image/instagram-feed
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Instagram Feed image ad specs
+
+## S15
+- title: About text overlays and the safe zone for ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/980593475366490
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: safe zone guidance
+
+## S16
+- title: Performance Max campaigns specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17091269
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: PMax asset limits
+
+## S17
+- title: Demand Gen campaigns specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17091672
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Demand Gen asset limits
+
+## S18
+- title: Responsive display ads specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17090561
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: responsive display ad limits
+
+## S19
+- title: About YouTube video ad formats
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375464
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: YouTube ad format lengths
+
+## S20
+- title: Uploaded display ads specifications
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722096
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: display sizes, weights, HTML5 rules
+
+## S21
+- title: Video specifications for your LinkedIn Pages and Career Pages
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a1311816
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Page video specs
+
+## S22
+- title: Share photos on LinkedIn
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a527229
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: photo post specs
+
+## S23
+- title: Image specifications for your LinkedIn Pages and Career Pages
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a563309
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Page logo and cover sizes
+
+## S24
+- title: Upload and share documents on LinkedIn
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a518909
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: document post limits
+
+## S26
+- title: Video ads advertising specifications
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a424737
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: LinkedIn video ad specs
+
+## S27
+- title: Document ads advertising specifications
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a493903
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: LinkedIn document ad specs
+
+## S28
+- title: How to post photos or GIFs on X
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/posting-gifs-and-pictures
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: X photo and GIF limits
+
+## S29
+- title: How to share and watch videos on X
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/x-videos
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: X video limits
+
+## S30
+- title: Longer videos for X Premium subscribers
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/premium-longer-videos
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: X Premium video limits
+
+## S31
+- title: Help with uploading a profile photo
+- publisher: X Help Center
+- url: https://help.x.com/en/managing-your-account/common-issues-when-uploading-profile-photo
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: X profile and header sizes
+
+## S32
+- title: How to Post
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/how-to-post
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: X post character limits
+
+## S33
+- title: Review Pin specs
+- publisher: Pinterest Help
+- url: https://help.pinterest.com/en/article/review-pin-specs
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: organic Pin specs
+
+## S34
+- title: Review ad specs
+- publisher: Pinterest Help
+- url: https://help.pinterest.com/en/business/article/pinterest-product-specs
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Pinterest ad specs
+
+## S35
+- title: TikTok Auction In-Feed Ads
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/video-ads-specifications
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: TikTok in-feed ad specs
+
+## S36
+- title: Threads posts
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/threads/posts/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Threads limits and media specs
+
+## S37
+- title: Snapchat ad formats and specs
+- publisher: Snapchat for Business
+- url: https://forbusiness.snapchat.com/en-US/resources/advertising-guides/ad-specs
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Snapchat ad specs
+
+## S38
+- title: IG User Media
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Instagram publishing specs
+
+## S39
+- title: Media Transfer Guide
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: TikTok video and photo restrictions
+
+## S40
+- title: Facebook Page profile picture and cover photo dimensions
+- publisher: Facebook Help Center
+- url: https://www.facebook.com/help/125379114252045
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Page picture and cover sizes
+
+## S41
+- title: Reels Publishing API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/video-api/guides/reels-publishing
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Facebook Reels specs
+
+## S42
+- title: Manage your channel branding
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/10456525
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: profile picture and banner specs
+
+## S43
+- title: Upload videos longer than 15 minutes
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/71673
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: upload length and file limits
+
+## S44
+- title: YouTube recommended upload encoding settings
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/1722171
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: encoding settings and bitrates
+
+## S45
+- title: Upload YouTube Shorts
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/10059070
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Shorts length and resolution
+
+## S46
+- title: Template components
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: WhatsApp template limits
+
+## S47
+- title: Media
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/media
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: WhatsApp media types and size limits
+
+## S48
+- title: CSS support in HTML emails
+- publisher: Google for Developers (Gmail)
+- url: https://developers.google.com/workspace/gmail/design/css
+- published: 2026-11-24
+- retrieved: 2026-12-06
+- tier: P
+- supports: Gmail CSS limits, style block cap, dark theme handling
+
+## S49
+- title: Why is my email being clipped?
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/115000591251
+- published: 2026-10-27
+- retrieved: 2026-12-06
+- tier: X
+- supports: Gmail clipping thresholds
+
+## S50
+- title: Review and decrease the size of marketing emails
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/marketing-email/review-and-decrease-the-size-of-marketing-emails
+- published: 2026-11-10
+- retrieved: 2026-12-06
+- tier: X
+- supports: 102 KB clipping figure and size reduction
+
+## S51
+- title: Word 2007 HTML and CSS Rendering Capabilities in Outlook 2007
+- publisher: Microsoft Learn (archived)
+- url: https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)
+- published: 2006-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: Outlook Word rendering engine limits
+
+## S52
+- title: Dark Mode Support in WebKit
+- publisher: WebKit
+- url: https://webkit.org/blog/8840/dark-mode-support-in-webkit/
+- published: 2019-05-07
+- retrieved: 2026-12-06
+- tier: P
+- supports: Apple Mail dark mode and color-scheme behaviour
+
+## S53
+- title: How to Post a Snap to My Story from the Web
+- publisher: Snapchat Support
+- url: https://help.snapchat.com/hc/en-us/articles/7012310003348
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Snapchat web upload length and minimum resolution
+
+## S54
+- title: How do I submit a Snap to Spotlight from the web?
+- publisher: Snapchat Support
+- url: https://help.snapchat.com/hc/en-us/articles/7012293789972
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Spotlight web submission steps

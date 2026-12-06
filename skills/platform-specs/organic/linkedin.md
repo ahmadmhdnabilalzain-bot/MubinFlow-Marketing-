@@ -1,0 +1,56 @@
+# LinkedIn: posts, documents, video, articles, company page
+
+Verified: 2026-12-06
+
+## Photo posts [S22]
+- JPG or PNG up to 5 MB per image; up to 20 images in a post.
+- Minimum 552 x 276 px; 1080 px wide is recommended.
+- Ratio range 3:1 to 4:5; wider images are centred and cropped.
+- Multi-photo posts render at a maximum 4:5; the first image sets the
+  layout and gets the emphasis.
+- A post carries a link or an image, not both; a link makes a
+  preview image from the page.
+- Photos cannot be resized or edited after posting.
+- Page posts with a link preview: use 1.91:1 (1200 x 627) and an
+  image over 200 px wide; narrower images show as a thumbnail [S23].
+
+## Video posts [S21]
+- Page and Career Page video: max 5 GB, min 75 KB; 3 seconds to 10
+  minutes; 256x144 to 4096x2304; ratio 1:2.4 to 2.4:1; 10 to 60 FPS.
+- Formats include MP4, MKV and WebM. AVI, QuickTime and MOV are no
+  longer supported [S21].
+- Personal-profile video limits are not on this page; the page dates
+  from years ago. Test the upload before promising a length
+  [unverified].
+
+## Document (carousel) posts [S24]
+- PDF, PPT, PPTX, DOC or DOCX; up to 100 MB and 300 pages.
+- One document per post; the file cannot be edited after posting.
+- Viewers can download it as a PDF, so do not put private data in it.
+- Craft rule: keep the deck short and square or 4:5 so each page
+  fills a phone screen [judgment].
+
+## Articles
+- No size or length figure was found on a LinkedIn page this
+  session. Treat article limits as [unverified] and test.
+
+## Company page images [S23]
+- Logo: 268 x 268 minimum, 400 x 400 recommended.
+- Cover: 1512 x 256 (minimum and recommended).
+- Life tab main image 1128 x 376; custom modules 502 x 282; photos
+  264 x 176 minimum, 900 x 600 recommended.
+- PNG or JPEG, 3 MB maximum each.
+- Keep key details away from the cover edges, especially the
+  lower-right corner; the cover is trimmed on some screens [S23].
+- The logo shows on light and dark backgrounds; a transparent logo
+  is placed on white [S23].
+- Many guides still quote an older 1128 x 191 cover; the page above
+  supersedes it [S23].
+
+## Text limits
+- Post character limit: not on a page read [unverified]. Test method:
+  paste 3,500 characters into the composer, note where it stops
+  accepting text, and where "see more" folds on desktop and phone.
+- Arabic posts fold by rendered lines, not characters, and shorter
+  lines wrap more often: put the hook in the first line and the
+  fold point in the test [judgment].
