@@ -1,6 +1,9 @@
 // Words from outside: classified before any agent sees a task for
 // them. The text is data. It goes to the classifier and nowhere else,
-// and what comes back is a closed class and flags, never words.
+// and what comes back is a closed class and flags, never words. The
+// first sight of an event is recorded (a hash, never the words); a
+// later sight of the same id with other words is itself flagged.
+import { createHash } from "node:crypto";
 import {
   MarketingCallbackEvent, type MarketingNeverId,
 } from "@payroll/contract";
@@ -8,11 +11,17 @@ import {
   marketingFlagFromAnswers, MARKETING_FLAG_QUESTIONS,
   type MarketingRaise, type MarketingReplyClass,
 } from "@payroll/engine/marketing";
-import { marketingRefuse } from "../ports";
+import { marketingRefuse, type MarketingRefusal } from "../ports";
 import {
-  marketingRaiseAll, marketingReplyOwner, type MarketingFlaggerOptions,
-  type MarketingFlaggerPorts, type MarketingRaisedFlag,
+  marketingRaiseAll, marketingReplyOwner, marketingSettle,
+  marketingTellOnce, marketingRecipient, marketingWithin,
+  type MarketingFlaggerCode, type MarketingFlaggerEnv,
+  type MarketingRaisedFlag,
 } from "./flagger-raise";
+import {
+  marketingFlagKey, marketingReadMarker, marketingWriteMarker,
+  type MarketingMarker,
+} from "./flagger-store";
 
 /** What became of a comment or a message. No outside words in it. */
 export type MarketingTextOutcome = {
@@ -24,94 +33,140 @@ export type MarketingTextOutcome = {
   /** Whether the client is the one to handle it. */
   clientHandles: boolean;
   flags: MarketingRaisedFlag[];
+  /** Whether every person a flag names has been told. */
+  told: boolean;
 };
-
-async function classes(
-  ports: MarketingFlaggerPorts, o: MarketingFlaggerOptions,
-  client: string, textData: string,
-) {
-  const r = await ports.classifier.classify(client, { textData,
-    questions: MARKETING_FLAG_QUESTIONS });
-  return marketingFlagFromAnswers({ answers: r.ok ? r.answers : undefined,
-    minSure: o.minSure ?? "high" });
-}
 
 const DELETION: MarketingNeverId = "delete-live-data-or-accounts";
 const REPLY: MarketingNeverId = "reply-to-complaint-or-regulated-question";
+const sha = (t: string) => createHash("sha256").update(t).digest("hex");
 
-type Plan = { replyClass: MarketingReplyClass | null;
-  raises: MarketingRaise[] };
+type Plan = { replyClass: MarketingReplyClass; raises: MarketingRaise[];
+  failed: boolean };
 
-async function planOf(
-  ports: MarketingFlaggerPorts, o: MarketingFlaggerOptions,
-  e: MarketingCallbackEvent,
-): Promise<Plan | null> {
-  if (e.kind === "data-deletion") {
-    return { replyClass: null,
-      raises: [{ id: DELETION, evidence: "data-deletion-event" }] };
+/** Asks the classifier; a throw, a silence, a refusal, an answer for
+ * another text or with keys the schema does not know: no answer. */
+async function ask(env: MarketingFlaggerEnv, client: string,
+  textData: string): Promise<unknown[] | undefined> {
+  const textHash = sha(textData);
+  try {
+    const r = await marketingWithin(
+      env.options.classifierTimeoutMs ?? 20_000,
+      env.ports.classifier.classify(client, { textData, textHash,
+        questions: MARKETING_FLAG_QUESTIONS }));
+    const keys = Object.keys(r ?? {}).sort().join();
+    return r.ok && keys === "answers,ok,textHash" && r.textHash === textHash
+      && Array.isArray(r.answers) ? r.answers : undefined;
+  } catch {
+    return undefined;
   }
-  if (e.textData === undefined) return { replyClass: null, raises: [] };
-  const c = await classes(ports, o, e.client, e.textData);
-  return c.ok ? { replyClass: c.replyClass, raises: c.raises } : null;
 }
 
-/** Whether a comment or message was classified: its marker is audited. */
-export async function marketingTextMarked(
-  ports: MarketingFlaggerPorts, client: string, event: string,
-): Promise<boolean | null> {
-  const r = await ports.audit.list(client);
-  if (!r.ok) return null;
-  return r.entries.some((x) => x.kind === "move"
-    && x.refersTo.length === 1 && x.refersTo[0] === event);
+async function planOf(env: MarketingFlaggerEnv,
+  e: MarketingCallbackEvent): Promise<Plan> {
+  if (e.kind === "data-deletion") {
+    return { replyClass: "routine", failed: false,
+      raises: [{ id: DELETION, evidence: "data-deletion-event" }] };
+  }
+  if (e.textData === undefined) {
+    return { replyClass: "routine", raises: [], failed: false };
+  }
+  const answers = await ask(env, e.client, e.textData);
+  const c = marketingFlagFromAnswers({ answers,
+    minSure: env.options.minSure ?? "high" });
+  if (!c.ok) return { replyClass: "unclear", failed: true,
+    raises: [{ id: REPLY, evidence: "not-classified" }] };
+  const failed = answers === undefined;
+  return { replyClass: c.replyClass, failed, raises: failed
+    ? c.raises.map((r) => ({ ...r,
+      evidence: `${r.evidence} classifier-unavailable` })) : c.raises };
+}
+
+type Known = Extract<MarketingMarker, { kind: "ok" }> | { kind: "bad" };
+
+/** The first sight: classify, raise the flags, then record it, so a
+ * record on file means its flags are on file too. */
+async function firstSight(env: MarketingFlaggerEnv,
+  e: MarketingCallbackEvent, textKey: string): Promise<Known | Refusal> {
+  const plan = await planOf(env, e);
+  const who = marketingReplyOwner();
+  const made = await marketingRaiseAll(env, e.client, e.id, plan.raises, who);
+  if (!made.ok) return made;
+  const now = await env.ports.clock.now();
+  if (!now.ok) return marketingRefuse("no-clock", "the clock is down");
+  const mine = { status: plan.failed ? "failed" as const : "ok" as const,
+    replyClass: plan.replyClass, textKey };
+  const w = await marketingWriteMarker(env.ports.store, e.client, e.id, mine,
+    now.instant);
+  if (w === "failed") return marketingRefuse("store-failed", "no record");
+  if (w === "exists") return reread(env, e);
+  const a = await env.ports.audit.append(e.client, { who, at: now.instant,
+    kind: "move", refersTo: [e.id, textKey] });
+  return a.ok ? { kind: "ok", ...mine }
+    : marketingRefuse("audit-failed", a.message);
+}
+
+type Refusal = MarketingRefusal<MarketingFlaggerCode>;
+
+async function reread(env: MarketingFlaggerEnv,
+  e: MarketingCallbackEvent): Promise<Known> {
+  const m = await marketingReadMarker(env.ports.store, e.client, e.id);
+  return m.kind === "ok" ? m : { kind: "bad" };
+}
+
+async function run(env: MarketingFlaggerEnv, e: MarketingCallbackEvent) {
+  const textKey = marketingFlagKey(e.client, "text-hash", e.id,
+    e.textData ?? "");
+  const seen = await marketingReadMarker(env.ports.store, e.client, e.id);
+  const known = seen.kind === "none" ? await firstSight(env, e, textKey)
+    : seen;
+  if ("ok" in known) return known;
+  const extra: MarketingRaise[] = known.kind === "bad"
+    ? [{ id: REPLY, evidence: "classification-unreadable" }]
+    : known.textKey === textKey ? []
+      : [{ id: REPLY, evidence: "event-changed" }];
+  const more = await marketingRaiseAll(env, e.client, e.id, extra,
+    marketingReplyOwner());
+  return more.ok ? { known, textKey } : more;
 }
 
 /** Classifies a comment or message, raises its flags, tells the client
- * when the client handles it, and says whether an agent gets a task. */
+ * when the client handles it, and says whether an agent gets a task.
+ * The answer rests on every flag standing on the event. */
 export async function marketingFlagText(
-  ports: MarketingFlaggerPorts, o: MarketingFlaggerOptions, input: unknown,
+  env: MarketingFlaggerEnv, input: unknown,
 ) {
   const p = MarketingCallbackEvent.safeParse(
     (input as { event?: unknown } | null)?.event);
-  if (!p.success) return marketingRefuse("invalid-input",
+  if (!p.success) return marketingRefuse("invalid-input" as const,
     "the event is not valid");
   const e = p.data;
-  const plan = await planOf(ports, o, e);
-  const raises = plan?.raises
-    ?? [{ id: REPLY, evidence: "not-classified" }];
-  const made = await marketingRaiseAll(ports, e.client, e.id, raises,
-    marketingReplyOwner(), "to-read");
-  if (!made.ok) return made;
-  const was = await marketingTextMarked(ports, e.client, e.id);
-  if (was === null) return marketingRefuse("audit-failed", "unreadable");
-  if (!was) {
-    const now = await ports.clock.now();
-    if (!now.ok) return marketingRefuse("no-clock", "the clock is down");
-    const a = await ports.audit.append(e.client, { who: marketingReplyOwner(),
-      at: now.instant, kind: "move", refersTo: [e.id] });
-    if (!a.ok) return marketingRefuse("audit-failed", a.message);
-  }
-  return finish(ports, e, plan, made.flags, !was);
+  return env.serial(`text|${e.client}|${e.id}`, async () => {
+    const r = await run(env, e);
+    if ("ok" in r) return r;
+    const s = await marketingSettle(env, e.client, [e.id], "to-read");
+    return s.ok ? finish(env, e, r.known, r.textKey, s) : s;
+  });
 }
 
-async function finish(
-  ports: MarketingFlaggerPorts, e: MarketingCallbackEvent,
-  plan: Plan | null, flags: MarketingRaisedFlag[], first: boolean,
-): Promise<MarketingTextOutcome> {
-  const s = await ports.store.get(e.client, "settings", e.client);
-  const agents = s.ok && s.record.replies === "agents";
+async function finish(env: MarketingFlaggerEnv, e: MarketingCallbackEvent,
+  known: Known, textKey: string,
+  s: { flags: MarketingRaisedFlag[]; told: boolean }):
+  Promise<MarketingTextOutcome> {
+  const st = await env.ports.store.get(e.client, "settings", e.client);
+  const agents = st.ok && st.record.replies === "agents";
   const talks = e.kind === "comment" || e.kind === "message";
-  const replyTask = talks && agents && plan?.replyClass === "routine"
-    && flags.length === 0;
+  const sound = known.kind === "ok" && known.status === "ok"
+    && known.textKey === textKey;
+  const cls = known.kind === "ok" ? known.replyClass : "unclear";
+  const replyTask = talks && agents && sound && cls === "routine"
+    && s.flags.length === 0;
   const clientHandles = talks && !agents;
-  if (clientHandles && first && flags.length === 0) {
-    const sw = await ports.store.get(e.client, "switch", e.client);
-    // contract: missing. The client's users are not listed.
-    const to = sw.ok ? { kind: "user" as const,
-      userId: sw.record.changedBy.userId,
-      role: "client-owner" as const } : { kind: "operator" as const };
-    await ports.notify.put(e.client, { to, kind: "to-read",
-      refersTo: [e.id] });
+  let told = s.told;
+  if (clientHandles && s.flags.length === 0) {
+    const to = await marketingRecipient(env.ports, e.client, "client");
+    told = await marketingTellOnce(env, e.client, to, "to-read", [e.id]);
   }
-  return { ok: true, replyClass: plan?.replyClass ?? null, replyTask,
-    clientHandles, flags };
+  return { ok: true, replyClass: talks ? cls : null, replyTask,
+    clientHandles, flags: s.flags, told };
 }

@@ -35,13 +35,16 @@ export type Kit = {
 
 /** A seeded host, a scripted classifier and a flagger over them. */
 export async function flaggerKit(
-  options: { minSure?: "medium" | "high" } = {},
+  options: { minSure?: "medium" | "high"; classifierTimeoutMs?: number;
+    notify?: (real: MarketingMemoryHost["ports"]["notify"]) =>
+      MarketingMemoryHost["ports"]["notify"] } = {},
 ): Promise<Kit> {
   const { host, client } = await seededHost();
   const classifier = marketingScriptedClassifier((t) => SCRIPT[t]);
   const { store, audit, notify, clock } = host.ports;
-  const flagger = marketingFlagger(
-    { store, audit, notify, clock, classifier }, options);
+  const { notify: own, ...opts } = options;
+  const flagger = marketingFlagger({ store, audit, clock, classifier,
+    notify: own ? own(notify) : notify }, opts);
   return { host, client, classifier, flagger };
 }
 

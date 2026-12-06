@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
-import { MARKETING_NEVER } from "@payroll/contract";
+import { MARKETING_ACTION_CLASSES, MARKETING_NEVER } from "@payroll/contract";
 import { MARKETING_FLAG_ROUTES } from "@payroll/engine/marketing";
 import { uid } from "../kit";
 import { comment, flaggerKit } from "./flagger-kit";
@@ -13,7 +13,17 @@ const neverIds: string[] = NEVER_JSON.never.map((n: { id: string }) => n.id);
 
 /** Facts that make each rule raise the item; a rule or classification
  * route with no case here fails the walk. */
+const kindId = (k: string) =>
+  MARKETING_ACTION_CLASSES.find((c) => c.kind === k)!.id;
 const FACTS: Record<string, [string, unknown]> = {
+  "launch-edit-or-publish-by-strategist": ["action", { agent:
+    "marketing-strategist", classId: kindId("public"), payloadType: "post",
+    releases: [] }],
+  "pm-contact-the-client": ["action", { agent: "project-manager",
+    classId: kindId("shown-to-client"), payloadType: "report",
+    releases: [] }],
+  "sign-off-own-work": ["action", { agent: "copywriter",
+    classId: kindId("public"), payloadType: "post", releases: [{}] }],
   "spend-above-a-limit": ["spend", { amount: "2.00", perActionCap: "1.00",
     remaining: "9.00" }],
   "regulated-advert-without-approval": ["regulated-advert",
@@ -78,7 +88,7 @@ describe("every never item has a route, and every route a test", () => {
       const k = await flaggerKit();
       const r = await k.flagger.flagFromHost({ client: k.client,
         subject: uid(5), agent: "copywriter", flag: id,
-        evidence: "a named fact" }) as any;
+        ref: uid(6) }) as any;
       expect(r.flags.map((f: any) => f.id)).toEqual([id]);
     });
   it.each(Object.keys({ ...FACTS, ...TEXT }))(
@@ -86,7 +96,7 @@ describe("every never item has a route, and every route a test", () => {
       const k = await flaggerKit();
       expect(await k.flagger.flagFromHost({ client: k.client,
         subject: uid(5), agent: "copywriter", flag: id,
-        evidence: "a named fact" })).toMatchObject({ ok: false,
+        ref: uid(6) })).toMatchObject({ ok: false,
         code: "not-a-host-route" });
     });
   it("raises the guarded item when a rule cannot judge its facts",
@@ -118,7 +128,8 @@ describe("the flagger never throws and answers from a closed list", () => {
       typeof v === "function") as [string, (x: unknown) => Promise<any>][];
     expect(methods.length).toBeGreaterThanOrEqual(5);
     const codes = ["invalid-input", "not-found", "store-failed",
-      "audit-failed", "no-clock", "not-a-host-route"];
+      "audit-failed", "no-clock", "not-a-host-route", "flags-unreadable",
+      "port-failed"];
     for (const [, fn] of methods) {
       await fc.assert(fc.asyncProperty(fc.anything(), async (x) => {
         const r = await fn(x);
@@ -131,7 +142,7 @@ describe("the flagger never throws and answers from a closed list", () => {
     const shaped = fc.record({ client: fc.constantFrom(k.client, "x"),
       action: fc.constantFrom(uid(1), "no"), subject: fc.constant(uid(5)),
       agent: fc.constantFrom("copywriter", "nobody"),
-      rule: fc.string(), flag: fc.string(), evidence: fc.string(),
+      rule: fc.string(), flag: fc.string(), ref: fc.string(),
       facts: fc.anything(), event: fc.anything() }, { requiredKeys: [] });
     for (const [, fn] of Object.entries(k.flagger)) {
       await fc.assert(fc.asyncProperty(shaped, async (x) => {

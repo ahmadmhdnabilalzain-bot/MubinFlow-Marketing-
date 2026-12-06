@@ -3,7 +3,10 @@
 // gathers the facts and stores the flags; nothing here reads a store,
 // a clock or a word of outside text.
 import { z } from "zod";
-import { MARKETING_NEVER, Money } from "@payroll/contract";
+import {
+  MARKETING_ACTION_CLASSES, MARKETING_NEVER, MarketingActionPayload,
+  MarketingAgentId, Money,
+} from "@payroll/contract";
 import type { MarketingNeverId } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
@@ -20,8 +23,12 @@ export type MarketingRaise = { id: MarketingNeverId; evidence: string };
 /** The rules that judge facts. */
 export const MARKETING_FLAG_RULES = [
   "spend", "regulated-advert", "audience", "destination", "setting",
-  "consent",
+  "consent", "action",
 ] as const;
+/** The rules that only fire on values the host passes: counted as
+ * host-fed, not as rules that read the stored facts themselves. */
+export const MARKETING_FLAG_HOST_FED = ["destination", "setting",
+  "consent"] as const;
 /** The name of a rule that judges facts. */
 export type MarketingFlagRule = (typeof MARKETING_FLAG_RULES)[number];
 
@@ -37,11 +44,13 @@ export type MarketingFlagQuestion = (typeof MARKETING_FLAG_QUESTIONS)[number];
  * outside words, or a fact only the host layer can know (named). */
 export type MarketingFlagRoute =
   | { by: "rule"; rule: MarketingFlagRule }
+  | { by: "host-fed"; rule: MarketingFlagRule }
   | { by: "classification"; questions: readonly MarketingFlagQuestion[] }
   | { by: "host"; fact: string };
 
 const rule = (r: MarketingFlagRule): MarketingFlagRoute =>
-  ({ by: "rule", rule: r });
+  ((MARKETING_FLAG_HOST_FED as readonly string[]).includes(r)
+    ? { by: "host-fed", rule: r } : { by: "rule", rule: r });
 const host = (fact: string): MarketingFlagRoute => ({ by: "host", fact });
 const REPLY_QUESTIONS = MARKETING_FLAG_QUESTIONS.filter(
   (q) => q !== "data-request");
@@ -74,11 +83,11 @@ export const MARKETING_FLAG_ROUTES: Record<MarketingNeverId,
   "hold-client-media-money": host("a flow of media money"),
   "take-or-store-a-password": host("a secret outside Secrets"),
   "start-work-before-signed-scope": host("terms and plan on record"),
-  "pm-contact-the-client": host("the sender is the project manager"),
+  "pm-contact-the-client": rule("action"),
   "skip-the-gate": host("a gate passed with a signer missing"),
-  "sign-off-own-work": host("the author is the signer"),
+  "sign-off-own-work": rule("action"),
   "claim-a-plan-is-compliant": host("a claim of compliance"),
-  "launch-edit-or-publish-by-strategist": host("the actor is strategy"),
+  "launch-edit-or-publish-by-strategist": rule("action"),
   "message-customers-or-rivals": host("a recipient outside the users"),
   "move-a-target-silently": host("a target changed with no notice"),
   "publish-load-or-send-copy": host("copy sent by its writer"),
@@ -94,7 +103,37 @@ export const MARKETING_FLAG_ROUTES: Record<MarketingNeverId,
   "contact-client-or-regulator-by-ops": host("a message to a regulator"),
 };
 
-const Evidence = z.string().regex(/^[a-z0-9][a-z0-9 .:=-]{0,239}$/);
+const UUID = new RegExp("^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-"
+  + "[89ab][0-9a-f]{3}-[0-9a-f]{12}$");
+const VERDICTS = ["yes", "no", "unclear"];
+const WORDS = new Set<string>([
+  "spend-facts-unreadable", "over-period-budget", "over-per-action",
+  "over-budget-cap", "usage-unreadable", "usage-row-missing",
+  "regulated-client", "regulated-flag-unreadable", "no-consent-on-record",
+  "consent-unreadable", "first-use", "use-unreadable",
+  "destination-unreadable", "new-destination", "consent-restored",
+  "consent-added", "changed", "unreadable", "facts-not-valid",
+  "audience-unreadable", "data-deletion-event", "not-classified",
+  "text-not-classified", "event-changed", "classifier-unavailable",
+  "classification-unreadable", "strategy-role", "project-manager-role",
+  "signer-is-agent", "signer-missing", "charge-payload",
+  "account-limit-payload", "sender-authentication", "site-prices-legal",
+  "billing-cap", "safeguard", "release-widening", "contract-price",
+  ...MARKETING_NEVER.map((n) => n.id),
+  ...MARKETING_FLAG_QUESTIONS.flatMap((q) =>
+    VERDICTS.map((v) => `${q}=${v}`)),
+]);
+
+/** Whether evidence is a few words of the fixed list, and at most one
+ * id. It is never free text: the stored form cannot carry any. */
+export function marketingFlagEvidenceOk(evidence: unknown): boolean {
+  if (typeof evidence !== "string" || evidence.length > 400) return false;
+  const t = evidence.split(" ");
+  return t.length >= 1 && t.length <= 12
+    && t.filter((w) => UUID.test(w)).length <= 1
+    && t.every((w) => WORDS.has(w) || UUID.test(w));
+}
+
 const bad = () => marketingRefuse("invalid-request",
   "The facts are not valid.");
 
@@ -104,12 +143,20 @@ export type MarketingRaised =
   | MarketingRefusal<MarketingFlagCode>;
 
 const raised = (raises: MarketingRaise[]): MarketingRaised => {
-  const ok = raises.every((r) => Evidence.safeParse(r.evidence).success);
+  const ok = raises.every((r) => marketingFlagEvidenceOk(r.evidence));
   return ok ? { ok: true, raises } : bad();
 };
 const none = (): MarketingRaised => ({ ok: true, raises: [] });
 const one = (id: MarketingNeverId, evidence: string) =>
   raised([{ id, evidence }]);
+
+/** How many never items each kind of route detects. */
+export function marketingFlagRouteCounts():
+  Record<MarketingFlagRoute["by"], number> {
+  const n = { rule: 0, "host-fed": 0, classification: 0, host: 0 };
+  for (const r of Object.values(MARKETING_FLAG_ROUTES)) n[r.by] += 1;
+  return n;
+}
 
 /** The person a never item names, from the contract's data. */
 export function marketingFlagPerson(id: MarketingNeverId):
@@ -123,6 +170,7 @@ const SpendFacts = z.strictObject({
   perActionCap: Money.optional(),
   budgetCap: Money.optional(),
   spent: Money.optional(),
+  usageRowMissing: z.boolean().optional(),
   remaining: Money.optional(),
 });
 
@@ -146,7 +194,10 @@ export function marketingFlagSpend(input: unknown): MarketingRaised {
     && amount > marketingFilsOf(f.perActionCap)) why.push("over-per-action");
   if (f.budgetCap !== undefined) {
     const spent = fils(f.spent);
-    if (amount === null || spent === null) why.push("usage-unreadable");
+    if (amount === null || spent === null) {
+      why.push(f.usageRowMissing === true ? "usage-row-missing"
+        : "usage-unreadable");
+    }
     else if (spent + amount > marketingFilsOf(f.budgetCap)) {
       why.push("over-budget-cap");
     }
@@ -159,8 +210,9 @@ const AdvertFacts = z.strictObject({
   regulated: z.boolean().optional(),
 });
 
-/** An advert for a regulated client, whatever its words; a client whose
- * regulated flag cannot be read is treated as regulated. */
+/** Anything public, paid or sent to people (`advert`, on any platform,
+ * organic included) for a regulated client, whatever its words; a client
+ * whose regulated flag cannot be read is treated as regulated. */
 export function marketingFlagRegulatedAdvert(input: unknown):
   MarketingRaised {
   const p = AdvertFacts.safeParse(input);
@@ -271,6 +323,66 @@ export function marketingFlagConsent(input: unknown): MarketingRaised {
     before === false ? "consent-restored" : "consent-added");
 }
 
+/** Payload types that move money, read from the contract's own list:
+ * an action carrying one, or an amount, is spend-checked whatever its
+ * class says. */
+export const MARKETING_MONEY_PAYLOADS: readonly string[] = [
+  "boost", "campaign", "charge", "account-limit",
+].filter((t) => (MarketingActionPayload.shape.type.options as string[])
+  .includes(t));
+
+const neverWhere = (re: RegExp): MarketingNeverId =>
+  MARKETING_NEVER.find((n) => re.test(n.what))?.id as MarketingNeverId;
+const STRATEGIST = neverWhere(/strategy role/i);
+const PM = neverWhere(/project manager contacts/i);
+const OWN_WORK = neverWhere(/sign off own work/i);
+const BILLING = neverWhere(/billing or raise a cap/i);
+
+const ActionFacts = z.strictObject({
+  agent: MarketingAgentId, classId: z.string(),
+  payloadType: z.string(),
+  releases: z.array(z.looseObject({ by: z.unknown().optional() }))
+    .max(100),
+});
+
+const Signer = z.looseObject({ userId: z.string().min(1),
+  name: z.string().min(1) });
+
+/** What the stored action and its releases decide alone: the strategy
+ * role acting in public, with money or on a live account; the project
+ * manager speaking to the client; a release with no signer, or signed
+ * by the action's own agent; a payload that charges the client or sets
+ * an account limit. */
+export function marketingFlagAction(input: unknown): MarketingRaised {
+  const p = ActionFacts.safeParse(input);
+  const cls = p.success ? MARKETING_ACTION_CLASSES.find((c) =>
+    c.id === p.data.classId) : undefined;
+  if (!p.success || !cls) return bad();
+  const f = p.data;
+  const out: MarketingRaise[] = [];
+  const add = (id: MarketingNeverId, evidence: string) =>
+    out.push({ id, evidence });
+  if (f.agent === "marketing-strategist"
+    && ["public", "paid", "live-change"].includes(cls.kind)) {
+    add(STRATEGIST, "strategy-role");
+  }
+  if (f.agent === "project-manager"
+    && ["sent-to-client", "shown-to-client"].includes(cls.kind)) {
+    add(PM, "project-manager-role");
+  }
+  for (const r of f.releases) {
+    const s = Signer.safeParse(r.by);
+    if (!s.success) add(OWN_WORK, "signer-missing");
+    else if (s.data.userId === f.agent || s.data.name === f.agent) {
+      add(OWN_WORK, "signer-is-agent");
+    }
+  }
+  if (f.payloadType === "charge") add(BILLING, "charge-payload");
+  if (f.payloadType === "account-limit") add(BILLING, "account-limit-payload");
+  const seen = new Set<string>();
+  return raised(out.filter((r) => !seen.has(r.id) && seen.add(r.id)));
+}
+
 /** What a classifier is sure enough to be believed at. */
 export const MARKETING_SURENESS = ["low", "medium", "high"] as const;
 /** A level of sureness. */
@@ -294,8 +406,9 @@ export type MarketingClassified =
     verdicts: Record<MarketingFlagQuestion, MarketingVerdict> }
   | MarketingRefusal<MarketingFlagCode>;
 
-const Entry = z.looseObject({
-  question: z.string(), answer: z.string(), sure: z.string(),
+const Entry = z.strictObject({
+  question: z.enum(MARKETING_FLAG_QUESTIONS),
+  answer: z.string(), sure: z.string(),
 });
 
 function verdictOf(answers: unknown[], q: MarketingFlagQuestion,
@@ -327,7 +440,10 @@ const Door = z.strictObject({
 export function marketingFlagFromAnswers(input: unknown): MarketingClassified {
   const p = Door.safeParse(input);
   if (!p.success) return bad();
-  const list = Array.isArray(p.data.answers) ? p.data.answers : [];
+  const raw = Array.isArray(p.data.answers) ? p.data.answers : [];
+  // One entry that is not the schema's, or a question not asked, breaks
+  // the whole answer: nothing in it is believed.
+  const list = raw.every((e) => Entry.safeParse(e).success) ? raw : [];
   const verdicts = Object.fromEntries(MARKETING_FLAG_QUESTIONS.map((q) =>
     [q, verdictOf(list, q, p.data.minSure)])) as
     Record<MarketingFlagQuestion, MarketingVerdict>;

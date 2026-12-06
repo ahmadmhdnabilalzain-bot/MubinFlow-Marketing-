@@ -2,19 +2,26 @@
 // Store. A fact that cannot be read is left out, and the rule treats
 // it as the worst case; nothing here judges.
 import {
-  MARKETING_ACTION_CLASSES, MarketingAdPlatformId,
-  type MarketingAction,
+  MARKETING_ACTION_CLASSES, type MarketingAction,
 } from "@payroll/contract";
 import {
-  marketingFlagAudience, marketingFlagDestination,
-  marketingFilsOf, marketingFlagRegulatedAdvert, marketingFlagSpend,
-  marketingMoneyFrom, marketingSpendCheck,
-  type MarketingRaise, type MarketingRaised,
+  MARKETING_FLAG_ROUTES, MARKETING_MONEY_PAYLOADS, marketingFilsOf,
+  marketingFlagAction, marketingFlagAudience, marketingFlagDestination,
+  marketingFlagRegulatedAdvert, marketingFlagSpend, marketingMoneyFrom,
+  marketingSpendCheck, type MarketingRaise, type MarketingRaised,
 } from "@payroll/engine/marketing";
 import type { MarketingNeverId } from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
 
 type Store = Pick<MarketingStoreOps, "get" | "list">;
+
+/** The first never item a rule guards: raised when the rule cannot
+ * judge its facts. */
+export function marketingGuardOf(rule: string): MarketingNeverId {
+  const hit = Object.entries(MARKETING_FLAG_ROUTES).find(([, r]) =>
+    (r.by === "rule" || r.by === "host-fed") && r.rule === rule);
+  return (hit?.[0] ?? "spend-above-a-limit") as MarketingNeverId;
+}
 
 /** Turns a rule's answer into raises; a rule that refuses to judge
  * raises the item it guards, so nothing passes by being unreadable. */
@@ -65,25 +72,32 @@ async function spendRaises(
   const use = await store.get(client, "standing-usage",
     `${a.allowedBy.record}/${period}`);
   const limits = rec.ok ? rec.record.limits : undefined;
-  const unread = !rec.ok;
   return marketingRaisesOf(marketingFlagSpend({ ...base,
     perActionCap: limits?.perActionCap, budgetCap: limits?.budgetCap,
     spent: use.ok ? use.record.amountSpent : undefined,
+    usageRowMissing: !use.ok && use.code === "not-found",
     // A record that cannot be read has limits that cannot be read.
-    ...(unread ? { perActionCap: "0.00" } : {}) }), "spend-above-a-limit");
+    ...(rec.ok ? {} : { perActionCap: "0.00" }) }), "spend-above-a-limit");
 }
 
 async function advertRaises(
-  store: Store, client: string, a: MarketingAction,
+  store: Store, client: string,
 ): Promise<MarketingRaise[]> {
-  const kind = MARKETING_ACTION_CLASSES.find((c) => c.id === a.classId)
-    ?.kind;
-  const advert = kind === "paid"
-    || MarketingAdPlatformId.safeParse(a.platform).success;
   const profile = await store.get(client, "profile", client);
-  return marketingRaisesOf(marketingFlagRegulatedAdvert({ advert,
+  return marketingRaisesOf(marketingFlagRegulatedAdvert({ advert: true,
     regulated: profile.ok ? profile.record.regulated.value : undefined }),
   "regulated-advert-without-approval");
+}
+
+async function actionRuleRaises(
+  store: Store, client: string, a: MarketingAction,
+): Promise<MarketingRaise[]> {
+  const l = await store.list(client, "release",
+    (r) => r.actions.some((x) => x.action === a.id));
+  return marketingRaisesOf(marketingFlagAction({ agent: a.agent,
+    classId: a.classId, payloadType: a.payload.type,
+    releases: l.ok ? l.records.map((x) => ({ by: x.record.by }))
+      : undefined }), marketingGuardOf("action"));
 }
 
 async function audienceUsed(
@@ -135,19 +149,25 @@ async function audienceRaises(
   return out;
 }
 
-/** Every raise the facts of a stored action call for. */
+const PEOPLE = ["public", "paid", "sent-to-people"];
+
+/** Every raise the facts of a stored action call for. Spend is judged
+ * by what the action carries, not by the class an agent chose. */
 export async function marketingActionRaises(
   store: Store, client: string, a: MarketingAction, today: string,
 ): Promise<MarketingRaise[]> {
   const kind = MARKETING_ACTION_CLASSES.find((c) => c.id === a.classId)
-    ?.kind;
+    ?.kind as string | undefined;
   const out: MarketingRaise[] = [];
-  if (kind === "paid") out.push(...await spendRaises(store, client, a, today));
-  if (kind === "paid" || kind === "public" || kind === "live-change"
-    || kind === "sent-to-people") {
-    out.push(...await advertRaises(store, client, a));
+  if (kind === "paid" || a.amount !== undefined
+    || MARKETING_MONEY_PAYLOADS.includes(a.payload.type)) {
+    out.push(...await spendRaises(store, client, a, today));
+  }
+  if (kind === undefined || PEOPLE.includes(kind)) {
+    out.push(...await advertRaises(store, client));
   }
   out.push(...await audienceRaises(store, client, a));
+  out.push(...await actionRuleRaises(store, client, a));
   if (a.payload.type === "report") {
     // contract: missing. An action names no destination for a report.
     out.push(...marketingRaisesOf(marketingFlagDestination({
