@@ -52,10 +52,17 @@ describe.skipIf(reason !== null)('the measuring pass', () => {
   it('refuses a weak ground, naming the box and the words',
     async () => {
       const { found } = await measure({
-        photo: 'tests/fixtures/bright.jpg', scrim: 'none' });
+        photo: 'tests/fixtures/bright.jpg', panel: 'none' });
       expect(found.length).toBeGreaterThan(0);
       expect(found[0]?.where).toContain('"Open every day"');
       expect(found[0]?.message).toContain('to 1');
+    }, 120_000);
+
+  it('reads a solid panel as the ground when the text has one',
+    async () => {
+      const { found } = await measure({
+        photo: 'tests/fixtures/bright.jpg', panel: 'solid' });
+      expect(found).toEqual([]);
     }, 120_000);
 
   it('refuses type under the smallest size, Arabic too', async () => {
@@ -73,7 +80,7 @@ describe.skipIf(reason !== null)('the measuring pass', () => {
   it('stops a render before any frame when text is refused', async () => {
     const out = path.join(tmp(), 'x.mp4');
     const f = write(piece({ photo: 'tests/fixtures/bright.jpg',
-      scrim: 'none' }));
+      panel: 'none' }));
     await expect(renderFile(f, out, { workers: 1 }))
       .rejects.toThrow('text refused before render');
     expect(fs.existsSync(out)).toBe(false);
