@@ -1,14 +1,21 @@
 # Confirm resources for a new client
 
 **Trigger:** the onboarding stage reaches "operations-manager confirms
-resources", or a client expands scope.
+resources", or a client's scope changes (`change-order`).
+
+**Order of work:** `client-brief`, `access-checklist`,
+`onboarding-pack`, then `resource-confirmation`. The `project-plan`
+comes later, after the roadmap, and is built from this confirmation.
 
 **Inputs:** `proposal` (scope and price), `client-brief`,
-`onboarding-pack`, `project-plan` draft, capacity table, tool
-inventory, `access-checklist`.
+`onboarding-pack`, `access-checklist`, `change-order` when scope
+changes, capacity table, tool inventory.
 
-**Output:** a resource confirmation note (own format, below) to the
-project manager, account manager and Managing Director.
+**Output:** `resource-confirmation`
+([template](../templates/resource-confirmation.md);
+[example](../examples/resource-confirmation-sahaab.md)) to the project
+manager, account manager and Managing Director. No sign-off step: the
+Operations Manager confirms; the project manager schedules from it.
 
 ## Steps
 
@@ -16,7 +23,7 @@ project manager, account manager and Managing Director.
    onboarding peak and the overrun ratio (see
    [capacity planning](capacity-planning.md)). Done when each role has
    hours per week.
-2. Load against availability. Done when no person, agent or approver
+2. Load against availability. Done when no person, agent or releaser
    passes 80 per cent, or each exception names a fix (freelancer,
    agent, later start) and an approver.
 3. Tool seats and licences: list tools the client needs (project,
@@ -36,15 +43,8 @@ project manager, account manager and Managing Director.
 7. Margin check: cost to serve against the retainer, using the
    client's margin context if given. Done when the Managing Director
    has seen the number.
-8. Send the note. Done when the project manager confirms it can
+8. Issue the confirmation. Done when the project manager confirms it can
    schedule from it.
-
-## Output format: resource confirmation note
-
-Client; scope summary; hours by role per week for months 1 to 3; load
-per resource (percent); exceptions and decisions; tools and seats
-(owner, cost, date); access list with owners and second admins; start
-date and why; risks; approvals needed with names.
 
 ## Decision points
 

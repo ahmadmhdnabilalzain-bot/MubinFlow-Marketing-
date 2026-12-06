@@ -30,9 +30,10 @@ for acknowledgement [S19].
 
 1. Declare and assign the commander. Done when the incident record
    exists with time and severity.
-2. Contain: stop the damage. Pause the automation; unpublish or hide
-   the post; revoke the token; remove the user; stop the spend. Done
-   when the harm stops growing.
+2. Contain: stop the damage. Safe-stop an automation we own; unpublish
+   or hide a post we own, or ask the channel's owner to; revoke the
+   token; remove the user; stop the spend. Done when the harm stops
+   growing.
 3. Preserve evidence: screenshots, logs, timestamps. Do not delete.
 4. Notify: S1 to the Managing Director immediately; the account
    manager decides what the client hears and when. Operations never
@@ -45,7 +46,7 @@ for acknowledgement [S19].
 
 **Outage:** check the platform status page and the vendor's
 announcements; confirm it is not our account, network or token. If
-vendor-wide, pause dependent automations, move work that does not
+vendor-wide, safe-stop the dependent automations we own, move work that does not
 need it, and record the expected return. Do not retry in a loop;
 use backoff with jitter (see [AI agents](../frameworks/ai-agent-operations.md)).
 
@@ -65,7 +66,7 @@ automations.
 the queue for repeats; capture the post; the account manager decides
 on a public correction; trace which gate failed (see
 [quality system](quality-system.md)); freeze the publishing agent at
-L0 until reviewed.
+level 0 until reviewed.
 
 ## Blameless review
 

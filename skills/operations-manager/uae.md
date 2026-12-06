@@ -8,28 +8,23 @@ for advertising law see [compliance](../compliance/SKILL.md).
 
 ## Working week and calendar
 
-- Federal government works Monday to Thursday 07:30 to 15:30 and
-  Friday 07:30 to 12:00, with Saturday and Sunday off, since 1 January
-  2022 [S31]. Dubai and Abu Dhabi governments follow a similar week
-  [S31]. Plan client approvals that need a government or
-  government-linked reviewer for those hours.
-- Private-sector hours are set by contract within the law: 8 hours a
-  day or 48 a week [S32]. The private weekend is not fixed by the
-  law page [S32]; record each client's and each freelancer's real days
-  in the project plan. Many clients keep Saturday trading (clinics,
-  retail, cafes); Friday afternoon is often unavailable.
-- Daily hours fall by 2 during Ramadan [S32]. Plan capacity at the
-  reduced hours and shift reviews to mornings; the shared market pack
-  covers buying behaviour.
-- Private-sector employees get paid leave on public holidays
-  observed nationally [S63]; the ministry announces private sector
-  dates, for example the Eid Al Fitr paid holiday announced in
-  February 2026 [S64]. Moon-sighting dates move by a day; build one
-  working day of float around Eid and never fix a launch on the first
-  day.
-- Midday outdoor work is banned from 15 June to 15 September for
-  site work [S32]; it can affect clients such as Daleel Home Care's
-  technicians and any shoot schedule.
+The federal and government week, private-sector hours, the Ramadan
+cut and holiday dates are in the
+[uae-market](../uae-market/SKILL.md) pack (its working-week file and
+its moving and fixed calendar files). Use its dates and wording; they
+are forecasts until announced. What changes for operations:
+
+- Plan capacity at the reduced Ramadan hours and shift reviews to
+  mornings; build one working day of float around each Eid and never
+  fix a launch or a client approval on its first day [judgment].
+- Record each client's and each freelancer's real working days in the
+  `project-plan`; clients that need a government or government-linked
+  reviewer follow the government week.
+- Private-sector hours are 8 a day or 48 a week by law [S32], so
+  overtime for a person or a freelancer is a cost, not free float.
+- Midday outdoor work is banned from 15 June to 15 September for site
+  work [S32]; it can affect Daleel Home Care's technicians and any
+  shoot schedule.
 
 ## Freelancers and contractors
 
@@ -90,20 +85,13 @@ for advertising law see [compliance](../compliance/SKILL.md).
 
 ## Data protection and tool choice
 
-- The federal personal data law (Federal Decree-Law 45 of 2021) came
-  into force on 2 January 2022 and applies to processing inside or
-  outside the UAE, with consent as the main basis and rights to
-  correct, restrict or stop processing [S28]. The page names the UAE
-  Data Office as regulator and says cross-border transfers have
-  requirements without listing them [S28]. Secondary reporting says
-  the implementing regulations had not been issued by June 2026, and
-  that a federal authority for AI and data was announced to take on
-  the Data Office's role [S29]. Treat the regulations as unsettled and
-  design conservatively.
-- DIFC has its own law (Law No. 5 of 2020) overseen by its
-  Commissioner [S30]; ADGM has its own Data Protection Regulations
-  2021 [S59]. A client in a free zone may fall under those rules, not
-  the federal law; ask the account manager to confirm which applies.
+- Which regime binds a client (federal, DIFC, ADGM) and the status of
+  the federal law's executive regulations are set out, with the date
+  checked, in the [compliance](../compliance/SKILL.md) pack (its
+  personal-data file). Use that wording; do not restate it. In short
+  for operations: treat the regulations as unsettled, design
+  conservatively, and ask the account manager which regime the client
+  is under before any client personal data enters a tool.
 - Consequences for tools [judgment]:
   1. Keep client personal data (patient names, customer lists) out of
      general-purpose AI tools unless the tool's contract says it does
@@ -111,10 +99,9 @@ for advertising law see [compliance](../compliance/SKILL.md).
   2. Prefer tools with a data processing agreement and a documented
      storage region; record the region in the tool inventory.
   3. Collect the minimum: use IDs, not names, in automations.
-  4. For healthcare clients, assume stricter sector rules apply: a
-     federal law covers ICT use in health fields [S28]. Ask the
-     compliance pack and the client before any patient data enters a
-     tool.
+  4. For healthcare clients, assume stricter sector rules apply (the
+     compliance pack names the health ICT law). Ask the client before
+     any patient data enters a tool.
   5. Set retention per data class and delete on schedule.
 - Data incident: escalate to the Managing Director at once; do not
   decide on notification yourself (see incident-response).

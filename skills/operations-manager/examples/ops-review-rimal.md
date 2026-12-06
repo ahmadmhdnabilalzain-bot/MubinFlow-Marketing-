@@ -1,9 +1,12 @@
-# Example: ops-review for Rimal Roastery content line (fictional)
+# Operations review (`ops-review`)
 
-Client: Rimal Roastery (fixture client 3). Period: Monday 2 November
-to Friday 27 November 2026, 20 working days, numbered 1 to 20. Source:
-the task log below, exported from the project tool, and time entries.
-Author: Operations Manager. Reviewer: Managing Director.
+- Client: Rimal Roastery (fixture client 3, fictional), content line
+- Version: v1, 2026-11-30
+- Author: `operations-manager`
+- Status: in review
+- Built from: `task-log` v1 (2 to 27 November 2026, 20 working days
+  numbered 1 to 20), `status-report` v1, time entries
+- Sign-off: pending, `managing-director`
 
 ## 1. Summary
 
@@ -12,8 +15,8 @@ Author: Operations Manager. Reviewer: Managing Director.
 - Quality: first-pass yield 60 per cent; three of the four rework
   items failed on brand voice.
 - Load: the designer is planned at 90 per cent for December.
-- Decision needed: approve a work-in-progress cap and a second brand
-  voice reviewer (see actions).
+- Decision needed: a work-in-progress cap and a second brand voice
+  reviewer (see actions and open items).
 
 ## 2. The log
 
@@ -124,8 +127,8 @@ Read: above 80 per cent a queue grows faster than load (see
    director. Metric: first-pass yield from 60 to 80 per cent over the
    next 10 items. Rung 2.
 3. Train a second brand voice reviewer and add a second admin to the
-   Meta asset. Owner: account manager. Rung 3: Managing Director
-   approves.
+   Meta asset. Owner: account manager. Rung 3: prepared for
+   the Managing Director's decision.
 
 ## 8. Changes reviewed
 
@@ -137,3 +140,16 @@ above.
 Definitions as in the flow-metrics framework. Small sample (n = 10):
 the percentages are indicative; treat a change of less than 10 points
 as noise until 20 items exist [judgment].
+
+## Open items
+| Item | Owner | Due |
+| Second brand voice reviewer trained | account manager | 14 Dec |
+| Second admin on the Meta asset | account manager | 7 Dec |
+| Freelancer invoices for November, to compute margin | ops | 4 Dec |
+| Decide the WIP cap of 3 (rung 3 if it moves a client date) | MD | 7 Dec |
+
+## Hand-off
+| To | What they do next | By |
+| `project-manager` | Apply the WIP cap; use the load table | 7 Dec |
+| `creative-director` | Write Arabic phrasing rules; add the check | 11 Dec |
+| `managing-director` | Sign off the review; decide the open items | 7 Dec |

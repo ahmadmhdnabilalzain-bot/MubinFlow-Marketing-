@@ -1,11 +1,19 @@
-# Template: sop
+# Standard operating procedure (`sop`)
 
-Artifact id `sop`. Producer: Operations Manager. Signed off by the
-Managing Director. Each line says what a senior fills in.
+- Client: <client the SOP serves, or agency-wide>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `operations-manager`
+- Status: draft | in review | changes requested | signed off |
+  superseded
+- Built from: <observed runs, error log, change log>
+- Sign-off: `managing-director`, <date>
 
-## Header
-- Title: verb and object ("Publish an approved post").
-- SOP id, version, date, owner, backup owner, review date.
+Producer: Operations Manager. Each line below says what a senior
+fills in.
+
+## Identity
+- Title: verb and object ("Prepare a post for release").
+- SOP id, owner, backup owner, review date.
 - Applies to: roles, clients, agents. Does not apply to: what is out.
 
 ## Purpose
@@ -16,7 +24,7 @@ Managing Director. Each line says what a senior fills in.
   before step 1.
 
 ## Roles
-- Who does, who approves, who is told. Name roles, not people.
+- Who does, who signs off, who releases, who is told. Name roles.
 
 ## Tools and access
 - Each tool, the account type, the permission level used.
@@ -47,7 +55,16 @@ Managing Director. Each line says what a senior fills in.
 - Expected effort and the maximum wait at each hand-off.
 
 ## Change log
-- Date, version, change, reason, approver.
+- Date, version, change, reason, signer.
 
 ## Test record
 - Who tested, when, what they asked, what was fixed.
+
+## Open items
+| Item | Owner | Due |
+- Risks, decisions still open and dependencies (tools, access, other
+  SOPs) the reader must know before step 1.
+
+## Hand-off
+| To | What they do next | By |
+- Roles that follow the SOP, and who trains them.

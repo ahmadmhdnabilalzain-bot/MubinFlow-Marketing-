@@ -25,7 +25,7 @@ approval step (rung 3 or 4 on the
 1. Write the request: task, trigger, inputs, outputs, volume, risk,
    owner, backup. Done when the risk class is set.
 2. Design guardrails: scoped service account; least privilege; a
-   spending or volume cap; an approval step for any external action;
+   spending or volume cap; a release step for any external action;
    an idempotency key so retries do not duplicate; a kill switch.
    Done when each is in the record.
 3. Build with an error path: failures notify a person and write to the
@@ -38,7 +38,7 @@ approval step (rung 3 or 4 on the
    Done when agreement with the person is at least 95 per cent
    [judgment].
 6. Go live with monitoring: runs, failures, duration, spend, queue age
-   of its approvals. Alert on first failure; page on three in a row.
+   of its release queue. Alert on first failure; page on three in a row.
 7. Review monthly: still needed, still correct, any near misses.
 8. Roll back: switch off, undo effects where possible, return to the
    SOP. Keep the previous version exported so rollback takes minutes.
@@ -48,7 +48,8 @@ approval step (rung 3 or 4 on the
 - Failure rate above 2 per cent in a week: investigate.
 - Duration above twice the median: investigate.
 - Zero runs when runs are expected (silent failure): alert daily.
-- Volume above 3 times normal: pause and check for a loop.
+- Volume above 3 times normal: safe-stop it (if we own it) and check
+  for a loop.
 - Platform limit use above 70 per cent: plan a change (see tools.md).
 
 ## Decision points
@@ -57,7 +58,7 @@ approval step (rung 3 or 4 on the
   reduce.
 - Webhooks can lose events: add scheduled reconciliation [judgment].
 - An automation that edits client systems moves to rung 3: the
-  Managing Director approves in writing.
+  Managing Director signs the release in writing.
 
 ## Failure modes
 

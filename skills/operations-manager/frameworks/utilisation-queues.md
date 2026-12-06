@@ -34,7 +34,7 @@ not a forecast.
   per cent of "billable" time is often at 120 per cent of real time.
 - Spare capacity is not idle. It absorbs variability and is the
   reason a Tuesday urgent request does not slip Friday's launch.
-- A single shared resource (one designer, one approver, the founder)
+- A single shared resource (one designer, one releaser, the founder)
   is a queue for every client at once. Measure its queue age weekly.
 
 ## Applying it

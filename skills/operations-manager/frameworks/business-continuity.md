@@ -4,7 +4,7 @@ Verified: 2026-12-06
 
 Use to decide what is backed up, who can recover what and how fast.
 Do not use to design client disaster recovery for their own
-systems; escalate that to the account manager.
+systems; hand that to the account manager.
 
 ## Terms
 
@@ -67,8 +67,10 @@ is unreachable for a week?
 - Two admins, same phone for two-factor: one lost phone locks both.
   Detect by listing the second factor per admin.
 - Client owns the asset but the only admin is a former employee:
-  escalate to the account manager and use the platform's own recovery
-  route; never guess passwords.
+  hand it to the account manager, who owns the client relationship and
+  the contact with the client's owner (a peer, not a report; the
+  Operations Manager never contacts a client), and use the platform's
+  own recovery route; never guess passwords.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

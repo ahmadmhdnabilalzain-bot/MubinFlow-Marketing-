@@ -1,12 +1,19 @@
-# Template: ops-review
+# Operations review (`ops-review`)
 
-Artifact id `ops-review`. Producer: Operations Manager. Signed off by
-the Managing Director. Each line says what a senior fills in.
+- Client: <agency-wide, or the client the review covers>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `operations-manager`
+- Status: draft | in review | changes requested | signed off
+- Built from: `task-log` v<n>, `status-report` v<n>, `change-order`,
+  `agency-scorecard`
+- Sign-off: `managing-director`, <date>
 
-## 1. Header
-- Period, date issued, author, version: dates are inclusive; say
-  which logs were used and any missing days.
-- Scope: clients, teams and agents covered.
+Producer: Operations Manager. Each line below says what a senior
+fills in.
+
+## 1. Period and scope
+- Period: dates are inclusive; say which logs were used and any
+  missing days. Scope: clients, teams and agents covered.
 
 ## 2. Summary (five lines at most)
 - One line each: flow, load, quality, cost, risk. Each with its
@@ -20,7 +27,7 @@ change, target if any.
 - WIP and oldest item age.
 - Flow efficiency (touch time over lead time).
 - First-pass yield and rework rate, by cause.
-- Approval queue age and turnaround (humans) and agent run success.
+- Release queue age and turnaround (humans) and agent run success.
 - Definitions block: formulas and any change since last period.
 
 ## 4. Where work waits
@@ -39,20 +46,22 @@ change, target if any.
 - Spend by category and by client against budget; margin line per
   client; drivers; levers chosen; date of the price lists used.
 
-## 8. Risk and hygiene
-- Single-admin assets, access review result, renewals due in 90
-  days, open incidents, automations with failures.
-
-## 9. Changes reviewed
+## 8. Changes reviewed
 - For each change-log line due: change, metric before and after,
   verdict (kept, adapted, undone).
 
-## 10. Actions (three at most)
+## 9. Actions (three at most)
 - Action, owner, metric and baseline, date, rung on the
   auto-adjust ladder, approver if rung 3.
 
-## 11. Decisions needed from the Managing Director
-- Each with your recommendation and the cost of waiting.
+## Open items
+| Item | Owner | Due |
+- Risks (single-admin assets, renewals due in 90 days, open incidents,
+  failing automations), decisions needed from the Managing Director with
+  your recommendation and the cost of waiting, and the appendix: change
+  log excerpt, raw log extract or its location, method notes.
 
-## 12. Appendix
-- Change log excerpt; raw log extract or its location; method notes.
+## Hand-off
+| To | What they do next | By |
+- `managing-director`: signs off, decides the items above.
+- `project-manager`: acts on the load and queue findings.

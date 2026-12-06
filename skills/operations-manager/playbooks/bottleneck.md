@@ -5,7 +5,7 @@ cycle time; someone says "we are waiting for X"; the ops-review shows
 a stage with rising queue age.
 
 **Inputs:** workflow log with stage timestamps, `project-plan`, load
-per person, approval queue log.
+per person, release queue log.
 
 **Output:** a one-page finding and a change-log entry; summarised in
 the next `ops-review`.
@@ -19,7 +19,7 @@ the next `ops-review`.
    the lowest weekly output [S3]. Done when downstream stages show
    idle time to confirm it.
 3. Ask why the queue exists, in order: policy (batch review, one
-   approver, missing brief), capacity (load above 80 per cent), skill
+   releaser, missing brief), capacity (load above 80 per cent), skill
    (rework), tooling, dependency on the client. Policy constraints
    are the most common [S3]. Done when one cause is supported by data.
 4. Apply exploit, then subordinate, then elevate [S3], in that order.
@@ -27,7 +27,7 @@ the next `ops-review`.
    Done when each step taken is logged with its metric.
 5. Choose the rung for each change on the
    [auto-adjust ladder](../frameworks/auto-adjust-ladder.md). Done when
-   rung 3 items are with the right approver.
+   rung 3 items are with the right person to release.
 6. Set the measure and review date (two weeks). Done when the baseline
    is recorded.
 7. At review, recompute. If the queue shrank and a different stage now
@@ -43,7 +43,7 @@ the next `ops-review`.
   work faster.
 - Queue age falls but throughput does not: the work moved, it did not
   flow. Check the next stage.
-- Capacity looks fine yet the queue stays: batch or approval policy.
+- Capacity looks fine yet the queue stays: batch or release policy.
   Change the policy.
 
 ## Quality gate

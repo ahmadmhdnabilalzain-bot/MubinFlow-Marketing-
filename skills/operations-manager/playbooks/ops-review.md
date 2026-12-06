@@ -4,8 +4,9 @@
 renewal; when the Managing Director asks.
 
 **Inputs:** `task-log` (one row per task state change), `status-report`,
-`project-plan` per client, run logs, time entries, tool inventory,
-change log, the last `ops-review`, `agency-scorecard` if issued.
+`project-plan` per client, `change-order` (scope changes in the
+period), `agency-scorecard`, run logs, time entries, tool inventory,
+change log, the last `ops-review`.
 
 **Output:** `ops-review` ([template](../templates/ops-review.md)),
 signed off by the Managing Director.
