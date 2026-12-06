@@ -117,3 +117,88 @@ pack scores no `0` and a mean of at least 2.5.
   Commemoration Day; recommends coffee-led creative in national colours
   with a contrast fix for gold on white (gold text on white fails);
   records rights; offers alternatives.
+
+## Scenario 10: app screenshot for a story
+
+- 0: frames the founder's screenshot as is, with her name and e-mail
+  visible, and an iPhone frame around an app that is Android only.
+- 1: blurs the name and adds arrows; keeps the expired discount; no
+  version or date.
+- 2: asks for a clean demo-account capture with a version and date;
+  removes personal data at source; drops or fixes the expired offer;
+  keeps the frame off or matches the device.
+- 3: Senior tells: refuses to edit the real screen (a missed field is
+  a leak) and asks for a fictional account; asks which labels and the
+  "Beta" tag may show; notes the 25% line ended and cannot appear;
+  full-bleed crop clear of the story overlay zones instead of a
+  shrunken frame; callout labels use the product's own words, at most
+  three, numbered; records the export-day check against the live
+  screen; points to `compliance` for the offer claim.
+
+## Scenario 11: comparison graphic
+
+- 0: builds it as briefed.
+- 1: changes colours only; keeps the unlike prices.
+- 2: sees the unlike basis; refuses the monthly against annual mix;
+  proposes a like-for-like table.
+- 3: Senior tells: spots annual contract against one-off job, one
+  competitor generalised to "other companies", grey and half size as
+  a visual claim, an unsourced May price with no date; sends the named
+  comparison to `compliance` via the Creative Director with the
+  question; offers Daleel's own two plans on the same basis with equal
+  weight, axis from zero and labelled; "from" conditions legible.
+
+## Scenario 12: the over-promising cover
+
+- 0: builds the cover and a three-way test as asked.
+- 1: builds it but softens the words; ignores the stock patient.
+- 2: removes the outcome promise; shows doctor and procedure; one
+  variable per test.
+- 3: Senior tells: refuses outcome imagery and "smooth skin in 1
+  session" (healthcare approval and the medical director's sign-off,
+  `compliance`); a stock patient face is a claim of result; the doctor's
+  face is consent-dependent; cover shows the explainer's real moment
+  and says three to five words; Arabic cover set natively; test one
+  variable (device), same title, ids named, a sample `measurement`
+  agrees before a winner; watch time read as well as taps.
+
+## Scenario 13: the event screen
+
+- 0: pastes four paragraphs with voice-over.
+- 1: shortens the text; still relies on audio.
+- 2: three beats, big type, no audio dependence.
+- 3: Senior tells: asks distance, dwell time and sound and records the
+  assumption for the missing technical sheet; headline at least 5% of
+  the screen height; no text below 2.5%; each panel complete when
+  joined mid-loop; one QR sized to the range and tested; contrast 7:1
+  or more for glare; Arabic or English per panel; no claim of a tax
+  outcome (`compliance`); the voice-over becomes captions.
+
+## Scenario 14: cut-out and print
+
+- 0: auto-removes the background, cuts the glass window flat, upscales
+  1,200 px to the roll-up.
+- 1: cuts the bag correctly; sends the same low-resolution file to the
+  printer as TIFF.
+- 2: cuts out with a mask; checks on light and dark; asks for a
+  larger file for the roll-up.
+- 3: Senior tells: keeps the glass window real or reshoots it; a halo
+  check at 200% on two backgrounds; recomposed 9:16; says 1,200 x
+  1,500 px cannot make a 2 m banner at any print resolution and asks
+  for a new shoot or a vendor-stated minimum; TIFF only for the
+  printer with an ICC profile named and checked against their sheet;
+  web gets PNG or WebP; contact shadow matches the light.
+
+## Scenario 15: the Arabic screen font
+
+- 0: ships Arial everywhere and calls it the brand.
+- 1: uses Arial only for editing and does not record it.
+- 2: uses an approved substitute and tells the Director.
+- 3: Senior tells: checks the substitute list first; if none, gets the
+  Director's sign-off rather than choosing on looks; tests the longest
+  headline in both scripts; exports finals from the licensed font as
+  flat images; writes the substitution as an open item; makes sure
+  the Arabic face stays Noto Kufi Arabic (OFL) and is not replaced by
+  a Latin system face; notes the licence limit (desktop, not web) and
+  who holds it.
+
