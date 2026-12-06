@@ -226,10 +226,11 @@ runner 30, host-file 45, 3D 30, tools 422, 29 packs.
     no "let the expert decide" choice for a client's approvals. A2 is
     MERGED: store, files and audit on disk, `packages/host-file`
     (`docs/briefs/s3-a2-host-on-disk.md`). W1 and T9 are read by
-    an independent session before they are merged. XA, XB and
-    XC (`claude/s3-xa`, `-xb`, `-xc`): media on the studio, a
-    viewer that sees frames, the driver and the page that shows
-    a run (`docs/briefs/s3-x-adapters-and-driver.md`). Still to
+    an independent session before they are merged. XB is
+    MERGED: a viewer that sees frames and cannot hear,
+    `packages/viewer-frames`. XA and XC (`claude/s3-xa`, `-xc`):
+    media on the studio, the driver and the page that shows a run
+    (`docs/briefs/s3-x-adapters-and-driver.md`). Still to
     brief: the reader of intake files. The branch
     `claude/s3-a2` once held an older unit of the same code,
     merged long ago; it now carries the host on disk.
