@@ -49,3 +49,13 @@ creative and social, reporting, brief standard), `uae.md`, `tools.md`,
 - Several sources were read through a summarising fetch tool; wording
   should be re-checked by the independent reviewer.
 - Not yet taken: the fresh-agent eval run.
+
+## Alignment pass (hand-offs standard)
+
+- Added templates and a producing playbook for `work-request` and
+  `change-order`; all templates carry the standard header, Open items and
+  Hand-off sections; examples fill the header.
+- Sign-off is recorded on the artifact (Sign-off line and Open items rows),
+  not in a separate note. The Acting alone section uses the four columns.
+- Dates, the working week, data-protection status and learning-phase figures
+  now defer to their home packs (UAE market, compliance, ppc-specialist).

@@ -1,54 +1,70 @@
-# Template: account-plan
+# Account health and growth plan (`account-plan`)
 
-Artifact id `account-plan`: account health and growth plan. Produced by the
-Account Manager, signed off by the Managing Director. Refreshed quarterly and on
-any red status. Two pages. Process:
-[Account health and growth](../playbooks/account-health.md).
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `account-manager`
+- Status: draft | in review | changes requested | signed off | superseded
+- Built from: `client-report` v<n>, `engagement-log` v<n>, `agency-scorecard`
+  v<n>, `account-plan` v<n-1>
+- Sign-off: `managing-director`, <date>
 
-## Structure
+Refreshed quarterly and on any red status. Two pages. The plan stays inside the
+agency. Process: [Account health and growth](../playbooks/account-health.md).
 
-```
-1. Account summary
-2. Goals and results to date
-3. Health score and trend
-4. Stakeholder map
-5. Risks and churn signals
-6. Commercial position
-7. Growth opportunities
-8. Plan for the next quarter
-9. Renewal plan
-10. Decisions needed
-```
+## Account summary
 
-## Fields
+Client, sector, services, start date, term, fee, media budget, renewal date,
+team. Two lines on what the client buys from us, in their own words.
 
-1. **Account summary**: client, sector, services, start date, term, fee, media
-   budget, renewal date, team. Two lines on what the client buys from us in
-   their own words.
-2. **Goals and results to date**: each goal with target, baseline, actual,
-   status. Use the `client-brief` baseline. Say what is on track and what is
-   not.
-3. **Health score and trend**: the five scores with evidence, total, band and
-   the last three months' totals. Name the weakest dimension.
-4. **Stakeholder map**: economic buyer, day-to-day contact, approver, blocker;
-   attitude; last contact date; gaps (single thread?).
-5. **Risks and churn signals**: each signal present with date, impact and owner
-   of the save action.
-6. **Commercial position**: invoiced, paid, overdue (days), effective hourly
-   rate, absorbed scope hours, margin against target, any change orders pending.
-7. **Growth opportunities**: each with the trigger, the business case in the
-   client's metric, the cost, the probability (judgment) and the date to raise
-   it. Only when current results are on track.
-8. **Plan for the next quarter**: top three actions with owners and dates; what
-   we will stop, start and continue.
-9. **Renewal plan**: renewal date, the review date (120 days before), proof pack
-   contents, negotiation posture (what we trade).
-10. **Decisions needed**: from the Managing Director (fee, scope, compensation)
-    and from the client.
+## Goals and results to date
+
+Each goal with target, baseline (from `client-brief`), actual and status. Say
+what is on track and what is not.
+
+## Health score and trend
+
+The five scores with evidence, the total and band, and the last three months'
+totals. Name the weakest dimension and any churn signal present, with its date.
+
+## Stakeholder map
+
+Economic buyer, day-to-day contact, approver, blocker; attitude; last contact
+date; gaps (a single thread?).
+
+## Commercial position
+
+Invoiced, paid, overdue (days), effective hourly rate, absorbed scope hours,
+margin against target, change orders pending.
+
+## Growth opportunities
+
+Each with its trigger, the business case in the client's metric, the cost, the
+probability [judgment] and the date to raise it. Only when results are on track;
+apply the upsell stop rule in the playbook.
+
+## Plan for the next quarter
+
+What we stop, start and continue; the proof pack for renewal; the review date
+(120 days before renewal) and what we trade in negotiation.
 
 ## Rules
 
-- Every score and claim has evidence (a date, a document, a number).
-- Red accounts are flagged to the Managing Director in one working day.
-- No client names, figures or personal data in public documents; use fixture or
-  fictional clients in examples.
+- Every score and claim has evidence: a date, a document, a number.
+- A red account is flagged to the Managing Director within one working day.
+- Examples use fictional clients only.
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+
+Fill with: risks and save actions for each churn signal; the decisions needed
+from the Managing Director (fee, scope, compensation) and from the client; the
+top three actions of the quarter.
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+
+Fill with: the Managing Director (sign-off and any high-value review).

@@ -71,7 +71,7 @@ Post-dated cheques are a normal UAE way to secure payment.
    writing.
 4. Day 21: call the economic buyer with the Managing Director; offer a payment
    plan; flag the health score.
-5. Day 30: pause discretionary work in writing, keep work that drives results;
+5. Day 30: hold discretionary work, in writing, keep work that drives results;
    agree the restart on payment date.
 6. Day 60: Managing Director decides: formal demand, legal route, or stopping
    service.
@@ -103,5 +103,6 @@ Friday.
 
 - Chasing by the wrong person (a specialist). Fix: only Finance and the Account
   Manager chase.
-- Starting new work for a client 45 days overdue without approval.
+- Starting new work for a client 45 days overdue without the Managing Director's
+  sign-off.
 - Invoicing without checking the client's approval of the month's deliverables.

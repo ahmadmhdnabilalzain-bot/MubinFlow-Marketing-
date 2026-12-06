@@ -63,9 +63,9 @@ tells are what only an expert includes.
 - 3: totals 42 hours (AED 13,440 a month at AED 320) against a AED 9,500
   retainer; spots the three months of absorbed hours (9 hours) as a pattern;
   offers options (swap, priced add-on, phased); recommends a re-pricing at the
-  next review with data; internal note asks the Managing Director for pricing
-  authority; message leads with yes to the goal; gets approval in writing before
-  work.
+  next review with data; writes a `change-order` that the Managing Director
+  signs off before it is prepared for release; message leads with yes to the
+  goal; work starts only after client approval in writing.
 
 ## Scenario 6: the report
 

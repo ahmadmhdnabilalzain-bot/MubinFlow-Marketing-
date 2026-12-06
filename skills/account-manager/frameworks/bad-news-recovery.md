@@ -63,7 +63,7 @@ Recovery ladder:
 1. Acknowledge within the hour.
 2. Contain and fix; show the fix.
 3. Make the client whole in kind (redo, re-run, correct, extend).
-4. Offer compensation only with Managing Director approval [judgment].
+4. Offer compensation only with the Managing Director's sign-off [judgment].
 5. Follow up 7 days later and 30 days later with proof.
 
 ## Worked mini-example
@@ -82,5 +82,5 @@ hours before the Social Media Manager caught it.
 
 - Hiding behind detail. Detect: the client asks "so what happened?".
 - Blame in writing. Detect: a colleague's name in the email.
-- Overcompensating from panic. Detect: credit with no approval.
+- Overcompensating from panic. Detect: credit with no sign-off.
 - No prevention step. Detect: the same error in 60 days.

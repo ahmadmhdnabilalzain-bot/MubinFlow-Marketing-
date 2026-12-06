@@ -21,8 +21,9 @@ client has already been told.
 1. **Establish the facts in under an hour.** What happened, when, who knew, what
    is the impact in AED, hours, reach or days. Done when you can state the issue
    in three sentences with evidence and mark what you do not yet know.
-2. **Contain.** Stop the harm first (pause the ad, take the post down, hold the
-   send). Done when no further damage can occur and the action is logged.
+2. **Contain.** Stop the harm first. Ask the owner of the channel to pause the
+   ad or take the post down (you never pause another role's channel), and hold
+   any send. Done when no further damage can occur and the action is logged.
 3. **Apply the escalation rule.** Escalate to the Managing Director the same
    working day when: a client mentions leaving, cancelling or a lawyer; impact
    exceeds AED 5,000 or 10 percent of a monthly fee [judgment]; a legal, medical
@@ -53,8 +54,8 @@ client has already been told.
   for the impact. Own it if it was ours; state facts without blame if it was
   theirs or a platform's.
 - Compensation: offer a remedy that matches the harm and the margin (extra work,
-  credit, a free audit) only with Managing Director approval; never offer cash
-  discounts unprompted [judgment].
+  credit, a free audit) only with the Managing Director's sign-off; never offer
+  cash discounts unprompted [judgment].
 - Client demands someone's removal: listen, do not promise; the Managing
   Director decides. Offer extra senior attention.
 - Client is angry in a group chat: move to a call within the hour; do not argue

@@ -68,9 +68,11 @@ see what changed and why; the round count is recorded.
 
 ## Output
 
-Not a catalogued artifact. A numbered list, one row per item: sender, original
-words, class, direction, owner, date. Then a dated reply to the client and an
-approval or next-round note, all in the project tool.
+Not a catalogued artifact. The feedback list becomes rows in the Open items of
+the artifact the feedback is about (item with sender and original words, class,
+direction, owner, due). The reply to the client is prepared for release by a
+person; the approval or next-round note goes on the artifact's header.
+
 
 ## Failure modes
 
