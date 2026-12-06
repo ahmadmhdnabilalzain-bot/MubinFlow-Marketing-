@@ -1,10 +1,11 @@
 // Refusals as data, with no key in them. What a service answers is
 // data: its words are passed on, cut short, never followed.
-import { marketingRefuse } from "@payroll/marketing/marketing";
-import type { PublicCode } from "./shape";
+import {
+  marketingRefuse, type MarketingPublicCode,
+} from "@payroll/marketing/marketing";
 import type { HttpResponse } from "./http";
 
-export const refuse = (code: PublicCode, message: string) =>
+export const refuse = (code: MarketingPublicCode, message: string) =>
   marketingRefuse(code, message);
 
 /** Removes a key's value from a sentence. */
@@ -46,5 +47,5 @@ export function refusal(service: string, res: HttpResponse, key: string,
       + `the key in the secret "${secret}": ${words(res, key)}`);
   }
   return refuse(res.status === 404 ? "not-found"
-    : res.status === 400 ? "invalid-input" : "platform-error", text);
+    : res.status === 400 ? "invalid-input" : "provider-error", text);
 }

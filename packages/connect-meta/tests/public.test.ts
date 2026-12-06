@@ -1,6 +1,6 @@
 // Public figures through the client's own grant: business discovery.
 import { describe, expect, it } from "vitest";
-import { MarketingPublicAccount, MarketingPublicPost } from "../src";
+import { MarketingPublicAccount, MarketingPublicPost } from "@payroll/contract";
 import { CLIENT, healthy, json, link, on, rig } from "./kit";
 
 const fields = (u: URL) => u.searchParams.get("fields") ?? "";
@@ -36,7 +36,7 @@ describe("public figures through business discovery", () => {
     expect(() => MarketingPublicAccount.parse(a.account)).not.toThrow();
     expect(a.account).toMatchObject({ handle: "rivalbakery",
       followers: 1200, following: 80, postCount: 300,
-      source: "instagram-business-discovery",
+      source: { kind: "instagram-business-discovery" },
       address: "https://www.instagram.com/rivalbakery/" });
     expect(a.account.verified).toBeUndefined();
     expect(a.account.notRead[0].what).toBe("verified");
@@ -103,7 +103,7 @@ describe("public figures through business discovery", () => {
       await link(r);
       const a: any = await r.publicFigures.account(CLIENT,
         { platform: "instagram", handle: "nobody" });
-      expect(a).toMatchObject({ ok: false, code: "platform-error" });
+      expect(a).toMatchObject({ ok: false, code: "provider-error" });
       expect(a.message).toContain("Invalid user id");
     });
 });

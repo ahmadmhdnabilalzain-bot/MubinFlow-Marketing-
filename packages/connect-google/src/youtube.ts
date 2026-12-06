@@ -6,16 +6,20 @@
 // playlistItems.list for the ids, videos.list for the figures. The
 // pages show the key only as `key=`, so this adapter refuses unless
 // the host sets `headerRead.youtube` after the live proof.
-import { marketingOk } from "@payroll/marketing/marketing";
-import type { MarketingPublicFigures, MarketingPublicPost,
-  NotRead } from "./shape";
+import {
+  marketingPublicHandleOf, type MarketingNotRead as NotRead,
+  type MarketingPublicPost,
+} from "@payroll/contract";
+import {
+  marketingOk, type MarketingPublicFigures,
+} from "@payroll/marketing/marketing";
 import { refuse } from "./answer";
 import { createDoor, type GoogleOptions } from "./call";
 import { seconds, count } from "./yt-read";
 
 const API = "https://youtube.googleapis.com/youtube/v3";
 const HANDLE = /^[A-Za-z0-9._-]{3,30}$/;
-const PROVIDER = "YouTube Data API v3";
+const SOURCE = { kind: "youtube-data" } as const;
 const q = encodeURIComponent;
 
 const SIG: NotRead = { what: "exact followers", why: "YouTube rounds "
@@ -54,7 +58,7 @@ export function youtubeFigures(o: GoogleOptions & {
 
 function account(ch: any, handle: string, readAt: string) {
   const s = ch.statistics ?? {};
-  const h = handle.replace(/^@/, "");
+  const h = marketingPublicHandleOf(handle);
   const notRead: NotRead[] = [{ what: "following", why: "the channels "
     + "resource gives no figure for it" }, { what: "verified", why:
     "the channels resource gives no figure for it" }];
@@ -71,8 +75,7 @@ function account(ch: any, handle: string, readAt: string) {
     ...(ch.snippet?.title ? { nameData: String(ch.snippet.title) } : {}),
     ...(followers === undefined ? {} : { followers }),
     ...(posts === undefined ? {} : { postCount: posts }),
-    readAt, source: "youtube-data" as const, providerName: PROVIDER,
-    notRead };
+    readAt, source: SOURCE, notRead };
 }
 
 type Read = (u: string) => Promise<any>;
@@ -110,7 +113,8 @@ async function films(read: Read, list: string, a: Span, readAt: string) {
       if (p && p.postedAt >= a.since) posts.push(p);
     }
   }
-  return marketingOk({ posts, complete: !up.more });
+  return marketingOk({ posts, complete: !up.more, notRead: [{
+    what: "shares, saves", why: "the videos resource gives neither" }] });
 }
 
 function post(v: any, handle: string, readAt: string):
@@ -121,7 +125,7 @@ MarketingPublicPost | null {
   const comments = count(st.commentCount);
   const views = count(st.viewCount);
   const secs = seconds(v.contentDetails?.duration);
-  return { platform: "youtube", handle: handle.replace(/^@/, ""),
+  return { platform: "youtube", handle: marketingPublicHandleOf(handle),
     id: String(v.id), address: `https://www.youtube.com/watch?v=${v.id}`,
     postedAt: String(v.snippet.publishedAt), kind: "video",
     ...(likes === undefined ? {} : { likes }),
@@ -129,5 +133,5 @@ MarketingPublicPost | null {
     ...(views === undefined ? {} : { views }),
     ...(secs === undefined ? {} : { seconds: secs }),
     ...(v.snippet.title ? { captionData: String(v.snippet.title) } : {}),
-    readAt, source: "youtube-data", providerName: PROVIDER };
+    readAt, source: SOURCE };
 }

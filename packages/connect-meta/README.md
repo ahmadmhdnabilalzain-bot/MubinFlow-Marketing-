@@ -6,8 +6,10 @@ the public figures adapter for Instagram (business discovery).
 `createMetaConnector(options)` gives `{ connector, publicFigures }`.
 `connector` is a `MarketingConnector`; every writing operation (and
 `readSpend`, `readInvoices`, `listConversations`, `handleCallback`)
-refuses `operation-not-offered`. `publicFigures` is the port of
-`src/shape.ts` (a stand-in for the product's own until the join).
+refuses `operation-not-offered`. `publicFigures` is the product's own port
+(`MarketingPublicFigures`) and answers its two records. A lapsed
+grant answers `provider-error` and says to link again; a client with
+no Instagram grant answers `not-offered`, so a host goes on.
 
 ## What it does
 

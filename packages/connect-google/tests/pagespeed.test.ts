@@ -82,6 +82,6 @@ describe("pagespeed", () => {
       headerRead: { pagespeed: true },
       http: async () => { throw new Error("socket closed"); } });
     expect(await p.run("c", A)).toMatchObject({ ok: false,
-      code: "platform-error" });
+      code: "provider-error" });
   });
 });

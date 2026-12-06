@@ -14,7 +14,4 @@ export type { Http, HttpRequest, HttpResponse } from "./http";
 export type { KeyConfig, KeySlot, Service } from "./keys";
 export { HEADER_READ, PLACES_LIMITS, YOUTUBE_LIMITS, PAGESPEED_LIMITS,
   estimatePlaces } from "./limits";
-export type {
-  MarketingPublicAccount, MarketingPublicFigures, MarketingPublicPost,
-  NotRead, PublicCode,
-} from "./shape";
+

@@ -1,3 +1,6 @@
+import {
+  MarketingPublicAccount, MarketingPublicPost,
+} from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { youtubeFigures } from "../src";
 import { seconds, count } from "../src/yt-read";
@@ -47,7 +50,8 @@ describe("youtube figures", () => {
       handle: "@madeup" });
     expect(a.account).toMatchObject({ platform: "youtube",
       handle: "madeup", followers: 12300, postCount: 40,
-      nameData: "Made Up", source: "youtube-data", readAt: NOW });
+      nameData: "Made Up", source: { kind: "youtube-data" }, readAt: NOW });
+    expect(MarketingPublicAccount.safeParse(a.account).success).toBe(true);
     expect(a.account.following).toBeUndefined();
     expect(a.account.notRead.map((n: any) => n.what)).toEqual(
       ["following", "verified", "exact followers"]);
@@ -71,6 +75,9 @@ describe("youtube figures", () => {
       handle: "madeup", since: "2026-10-01T00:00:00Z", max: 10 });
     expect(p.complete).toBe(true);
     expect(p.posts).toHaveLength(2);
+    for (const x of p.posts) {
+      expect(MarketingPublicPost.safeParse(x).success).toBe(true);
+    }
     expect(p.posts[0]).toMatchObject({ id: "v1", views: 900, likes: 50,
       comments: 4, seconds: 65, kind: "video" });
     expect("likes" in p.posts[1]).toBe(false);

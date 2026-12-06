@@ -75,7 +75,7 @@ export function createDoor(o: GoogleOptions): Door {
 
 function answer(service: string, res: Awaited<ReturnType<Http>> | string,
   key: string, secret: string) {
-  if (typeof res === "string") return refuse("platform-error",
+  if (typeof res === "string") return refuse("provider-error",
     `google ${service}: the call went out and no answer came (${res})`);
   if (res.status < 200 || res.status > 299) {
     return refusal(service, res, key, secret);
@@ -84,7 +84,7 @@ function answer(service: string, res: Awaited<ReturnType<Http>> | string,
     return marketingOk({ json: JSON.parse(
       new TextDecoder().decode(res.body)) as any });
   } catch {
-    return refuse("platform-error", `google ${service}: the answer was `
+    return refuse("provider-error", `google ${service}: the answer was `
       + "not JSON");
   }
 }

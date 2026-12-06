@@ -8,7 +8,7 @@
 // sets `headerRead.pagespeed`, or asks for `keyless` (the page says
 // the API works without a key; calls are then limited more).
 import { marketingOk } from "@payroll/marketing/marketing";
-import type { NotRead } from "./shape";
+import type { MarketingNotRead as NotRead } from "@payroll/contract";
 import { refuse } from "./answer";
 import { createDoor, type GoogleOptions } from "./call";
 

@@ -7,13 +7,15 @@ import { fetchHttp } from "./http";
 import { openToken } from "./keys";
 import { addressOf, itemError, mapAccount, mapPost } from "./map";
 import { DEFAULTS, execute, plan, type Plan } from "./run";
-import type {
-  AccountQuery, MarketingPublicFigures, MarketingPublicPost, PostsQuery,
-  PublicRefusal,
-} from "./shape";
+import {
+  MarketingPublicAccount, MarketingPublicPost,
+  marketingPublicHandleOf, type MarketingPlatform,
+} from "@payroll/contract";
+import type { MarketingPublicFigures } from "@payroll/marketing/marketing";
+import type { PublicRefusal } from "./run";
 import type { PublicProviderOptions } from "./types";
 
-export type * from "./shape";
+export type { PublicRefusal } from "./run";
 export type { PublicProviderOptions, Bounds, Http, HttpRequest,
   HttpResponse, KeyConfig }
   from "./types";
@@ -24,11 +26,12 @@ const SERVED = new Set<string>(["tiktok", "instagram", "facebook"]);
 const HANDLE = /^[A-Za-z0-9._-]{1,80}$/;
 const bad = (code: PublicRefusal["code"], message: string):
 PublicRefusal => ({ ok: false, code, message });
+type Who = { platform: MarketingPlatform; handle: string };
 
-function check(q: AccountQuery) {
+function check(q: Who) {
   if (!SERVED.has(q.platform)) return bad("not-offered",
     `${q.platform} is not offered by this provider`);
-  const handle = String(q.handle ?? "").replace(/^@/, "");
+  const handle = marketingPublicHandleOf(q.handle);
   if (!HANDLE.test(handle)) return bad("invalid-input",
     "the handle must be 1 to 80 letters, digits, dots, dashes or "
     + "underscores");
@@ -51,8 +54,15 @@ function inputs(p: Served, h: string, role: "account" | "posts",
       ...(since ? { onlyPostsNewerThan: since } : {}) };
 }
 
+/** The port, and what its runs may have cost so far. */
+export type PublicProvider = MarketingPublicFigures & {
+  /** Micro-dollars the runs so far could have cost, by the price
+   * table (a bound, not an invoice). */
+  spentMicros(): number;
+};
+
 export function createPublicProvider(o: PublicProviderOptions):
-MarketingPublicFigures {
+PublicProvider {
   const http = o.http ?? fetchHttp;
   const b = o.bounds ?? {};
   let spent = 0;
@@ -61,7 +71,7 @@ MarketingPublicFigures {
   async function go(p: Served, role: "account" | "posts", input: object,
     n: number) {
     const t = await o.clock.now();
-    if (!t.ok) return bad("refused", "the clock did not answer");
+    if (!t.ok) return bad("provider-error", "the clock did not answer");
     const pl = plan(p, role, input, n, b, t.instant,
       o.maxPriceAgeDays ?? 45, spent);
     if (!("actor" in pl)) return pl;
@@ -73,21 +83,24 @@ MarketingPublicFigures {
     const e = itemError(p, r.items as object[]);
     return e ? bad(e.code, e.message)
       : { ok: true as const, items: r.items as object[],
-        readAt: t.instant, micros: pl.micros };
+        readAt: t.instant };
   }
-  const spend = (micros: number) =>
-    ({ boundMicros: micros, basis: "price table" as const });
 
   return {
+    spentMicros: () => spent,
     async account(_client, q) {
       const c = check(q);
       if ("ok" in c) return c;
       const r = await go(c.platform, "account",
         inputs(c.platform, c.handle, "account", 1), 1);
       if (!("items" in r)) return r;
-      const account = mapAccount({ ...c, readAt: r.readAt }, r.items);
-      return account ? { ok: true, account, spend: spend(r.micros) }
-        : bad("not-found", `${c.platform} gave no account for the handle`);
+      const a = mapAccount({ ...c, readAt: r.readAt }, r.items);
+      if (!a) return bad("not-found",
+        `${c.platform} gave no account for the handle`);
+      const ok = MarketingPublicAccount.safeParse(a);
+      return ok.success ? { ok: true, account: ok.data }
+        : bad("provider-error", "the account did not fit the record; "
+          + "kept nothing");
     },
     async posts(_client, q) {
       const c = check(q);
@@ -99,11 +112,17 @@ MarketingPublicFigures {
         "posts", q.max, day(new Date(since).toISOString())), q.max);
       if (!("items" in r)) return r;
       const ctx = { ...c, readAt: r.readAt };
-      const posts = r.items.map((i) => mapPost(ctx, i)).filter(
+      const mapped = r.items.map((i) => mapPost(ctx, i)).filter(
         (x): x is MarketingPublicPost => x !== undefined
           && Date.parse(x.postedAt) >= since);
+      const posts = mapped.flatMap((x) => {
+        const v = MarketingPublicPost.safeParse(x);
+        return v.success ? [v.data] : [];
+      });
+      const lost = mapped.length - posts.length;
       return { ok: true, posts, complete: r.items.length < q.max,
-        spend: spend(r.micros) };
+        notRead: lost === 0 ? [] : [{ what: `${lost} posts`,
+          why: "did not fit the post record (an id or an address)" }] };
     },
   };
 }

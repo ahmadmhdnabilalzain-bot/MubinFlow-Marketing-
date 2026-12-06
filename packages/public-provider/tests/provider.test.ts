@@ -1,3 +1,4 @@
+import { MarketingPublicAccount } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { actor, bakeryTikTok, json, NOW, rig } from "./kit";
 
@@ -46,7 +47,7 @@ describe("the token", () => {
       message: `limit ${(q.headers.authorization ?? "").slice(7)}` } })] });
     const a: any = await r.provider.account("c", { platform: "tiktok",
       handle: "demo.bakery" });
-    expect(a).toMatchObject({ ok: false, code: "refused" });
+    expect(a).toMatchObject({ ok: false, code: "provider-error" });
     expect(a.message).toContain("not-enough-usage");
     expect(JSON.stringify(a)).not.toContain(r.token);
   });
@@ -60,9 +61,10 @@ describe("TikTok", () => {
     expect(a.account).toMatchObject({ followers: 1200, following: 30,
       postCount: 88, verified: false, nameData: "Demo Bakery",
       address: "https://www.tiktok.com/@demo.bakery", notRead: [],
-      readAt: NOW, source: { kind: "provider", provider: "Apify",
-        actor: "clockworks/tiktok-profile-scraper" } });
-    expect(a.spend.boundMicros).toBe(5000);
+      readAt: NOW, source: { kind: "provider", providerData:
+        "Apify: clockworks/tiktok-profile-scraper" } });
+    expect(MarketingPublicAccount.safeParse(a.account).success).toBe(true);
+    expect(r.provider.spentMicros()).toBe(5000);
   });
   it("maps posts, filters by since, passes caption as data", async () => {
     const items = bakeryTikTok(3);
@@ -179,15 +181,18 @@ describe("bounds", () => {
     const r = await rig({ routes: [actor(TT, [])] });
     const a: any = await r.provider.posts("c", { platform: "tiktok",
       handle: "demo.bakery", since, max: 31 });
-    expect(a).toMatchObject({ ok: false, code: "over-bound" });
+    expect(a).toMatchObject({ ok: false, code: "provider-error" });
+    expect(a.message).toMatch(/^over-bound:/);
     expect(r.seen).toHaveLength(0);
+    expect(r.provider.spentMicros()).toBe(0);
   });
   it("refuses a run whose price bound passes the cost bound", async () => {
     const r = await rig({ bounds: { maxPosts: 100,
       maxRunMicros: 100_000 }, routes: [actor(FBP, [])] });
     const a: any = await r.provider.posts("c", { platform: "facebook",
       handle: "demosalon", since, max: 21 });
-    expect(a.code).toBe("over-bound");
+    expect(a.code).toBe("provider-error");
+    expect(a.message).toMatch(/^over-bound:/);
     expect(r.seen).toHaveLength(0);
   });
   it("refuses once the lifetime spend would pass", async () => {
@@ -195,8 +200,9 @@ describe("bounds", () => {
       routes: [actor(FBA, [{ title: "x", followers: 1 }])] });
     const q = { platform: "facebook", handle: "demosalon" } as const;
     expect((await r.provider.account("c", q)).ok).toBe(true);
-    expect(await r.provider.account("c", q)).toMatchObject({
-      ok: false, code: "over-bound" });
+    const again: any = await r.provider.account("c", q);
+    expect(again).toMatchObject({ ok: false, code: "provider-error" });
+    expect(again.message).toMatch(/^over-bound:/);
     expect(r.seen).toHaveLength(1);
   });
   it("refuses with a stale price table", async () => {
@@ -204,7 +210,8 @@ describe("bounds", () => {
       routes: [actor(TT, bakeryTikTok(1))] });
     const a: any = await r.provider.account("c", { platform: "tiktok",
       handle: "demo.bakery" });
-    expect(a.code).toBe("price-stale");
+    expect(a.code).toBe("provider-error");
+    expect(a.message).toMatch(/^price-stale:/);
     expect(r.seen).toHaveLength(0);
   });
 });
@@ -228,15 +235,16 @@ describe("other refusals", () => {
     const r = await rig({ routes: [() => json(429, { error: {
       type: "rate-limit-exceeded", message: "slow down" } },
     { "retry-after": "30" })] });
-    expect(await r.provider.account("c", { platform: "tiktok",
-      handle: "demo.bakery" })).toMatchObject({ code: "rate-limited",
-      retryAfterSeconds: 30 });
+    const a: any = await r.provider.account("c", { platform: "tiktok",
+      handle: "demo.bakery" });
+    expect(a.code).toBe("rate-limited");
+    expect(a.message).toContain("come back after 30 seconds");
   });
   it("a call with no answer says money may have been taken", async () => {
     const r = await rig({ routes: [() => { throw new Error("reset"); }] });
     const a: any = await r.provider.account("c", { platform: "tiktok",
       handle: "demo.bakery" });
-    expect(a).toMatchObject({ ok: false, code: "refused" });
+    expect(a).toMatchObject({ ok: false, code: "provider-error" });
     expect(a.message).toContain("may have charged");
   });
 });

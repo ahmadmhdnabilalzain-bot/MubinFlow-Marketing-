@@ -3,6 +3,7 @@
 // grant. Every writing operation is refused `operation-not-offered`.
 import {
   marketingGuard, marketingHolds, marketingRefuse,
+  type MarketingPublicFigures,
   MARKETING_WRITING_METHODS, type MarketingConnector,
 } from "@payroll/marketing/marketing";
 import {
@@ -12,12 +13,10 @@ import { fetchHttp, withTimeout } from "./http";
 import { metaLinks } from "./link";
 import { metaPublicFigures } from "./public";
 import { metaReads } from "./read";
-import type { MarketingPublicFigures } from "./shape";
 
 export type { MetaOptions } from "./ctx";
 export type { Http, HttpRequest, HttpResponse } from "./http";
 export { fetchHttp } from "./http";
-export * from "./shape";
 
 const NOT_OFFERED = "this connector reads only, in this release";
 

@@ -1,11 +1,11 @@
 // Each actor's items, mapped to the two records. A figure the item
 // does not give (absent, null, negative) is left out and, for an
 // account, named in `notRead`; it is never 0.
-import type { MarketingPlatform } from "@payroll/contract";
-import { compact, isoOf, link, num, words } from "./clean";
 import type {
-  MarketingPublicAccount, MarketingPublicPost, NotRead, PostKind,
-} from "./shape";
+  MarketingNotRead as NotRead, MarketingPlatform, MarketingPublicAccount,
+  MarketingPublicPost, MarketingPublicPostKind as PostKind,
+} from "@payroll/contract";
+import { compact, isoOf, link, num, words } from "./clean";
 import { ACTORS, type Served } from "./actors";
 
 type Item = Record<string, any>;
@@ -18,18 +18,20 @@ const ADDRESS: Record<Served, (h: string) => string> = {
 };
 export const addressOf = (p: Served, h: string) => ADDRESS[p](h);
 
+/** The provider and the actor, named beside the source. */
 const source = (p: Served, role: "account" | "posts") =>
-  ({ kind: "provider" as const, provider: "Apify",
-    actor: ACTORS[p][role].id.replace("~", "/") });
+  ({ kind: "provider" as const, providerData:
+    `Apify: ${ACTORS[p][role].id.replace("~", "/")}`.slice(0, 100) });
 
 /** An item the actor sent in place of data: its own words. */
 export function itemError(p: Served, items: Item[]):
-{ code: "not-found" | "refused"; message: string } | undefined {
+{ code: "not-found" | "provider-error"; message: string } | undefined {
   const e = items.find((i) => i && typeof i.errorCode === "string");
   if (!e || items.some((i) => i && !i.errorCode)) return undefined;
   const text = words(e.error, 300) ?? words(e.errorCode, 80) ?? "error";
-  return { code: /NOT_FOUND/.test(String(e.errorCode))
-    ? "not-found" : "refused", message: `${p} actor: ${text}` };
+  const code = /NOT_FOUND/.test(String(e.errorCode))
+    ? "not-found" : "provider-error";
+  return { code, message: `${p} actor: ${text}` };
 }
 
 type Fig = [string, unknown, (v: unknown) => unknown];

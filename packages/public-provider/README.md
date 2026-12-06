@@ -15,7 +15,10 @@ refused `not-connected` and names the secret.
 - A run is bounded (`maxPosts` 30, `maxRunMicros` 100000,
   `timeoutMs` 120000, `maxTotalMicros` 2000000) and refused before
   it starts when it would pass one; the same cost cap is sent to the
-  provider as `maxTotalChargeUsd`.
+  provider as `maxTotalChargeUsd`. The product's port has no codes
+  for these, so a refused bound or a stale price table answers
+  `provider-error` and the message begins `over-bound:` or
+  `price-stale:`. `spentMicros()` says what the runs could have cost.
 - A figure the actor does not give is absent and named in `notRead`.
   `mediaAddress` is passed on where given; nothing is downloaded.
 - Live proof: `MARKETING_PROVIDER_LIVE=1` with `APIFY_TOKEN` and
