@@ -144,6 +144,7 @@ Checklists and reference:
 
 - [Pre-handoff](checklists/pre-handoff.md): read before any hand-off.
 - [Review checks](checklists/review-checks.md): read before reviews.
+- [Recommendation review](checklists/review-recommendation.md): read to review.
 - [UAE](uae.md): read for segments, calendar, platforms, benchmarks.
 - [Tools](tools.md): read to choose research or forecasting tools.
 - [Sources](sources.md): read to check where a fact came from.

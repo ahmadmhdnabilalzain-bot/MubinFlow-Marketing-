@@ -1,70 +1,58 @@
-Producer: web-developer. Sign-off: operations-manager. Readers: every consumer
-in the Hand-off table. Made from outside, before any access is given. Mark
-what was seen with the site tool, what was read, and what was only given at
-intake; never call a guess observed. No number is promised as a result.
+# Template: assessment-website
+
+Artifact id `assessment-website`. Produced by the web developer, signed
+by the operations-manager; no reviewers. Needs only the signed
+`client-brief`. Written from outside: no access, no login. Body shape
+`MarketingAssessmentBody`. No number is promised as a result.
 
 ```
-# Website assessment (`assessment-website`)
+# The client's website, assessed from outside (`assessment-website`)
 
 - Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `web-developer`
 - Status: draft | in review | changes requested | signed off |
-  released | superseded
-- Built from: `client-brief` v<n>, and what was looked at, named in words
+  superseded
+- Built from: `client-brief` v<n>
 - Sign-off: `operations-manager`, <YYYY-MM-DD>
 
-## What was looked at
-One block per page, profile or fact looked at:
-- What: the thing, in words.
-- Where: its address, or "intake" for what the client gave.
-- How: one of seen (with the site tool) | read (a page or a search) |
-  given (at intake).
-- When: the date it was looked at.
+## Looked at
+- <What, in words>. Where: <address or "intake">. How: seen | read |
+  given. When: <YYYY-MM-DD HH:MM>.
+
+How: `seen` with `site_look` (say desktop or mobile); `read` from a
+page or a search; `given` at intake. One line for each look, so the
+two views of one page are two lines.
 
 ## Findings
-At least three. One block per finding:
-- Id: a short name other sections point to.
-- Finding: one plain sentence.
-- Evidence: what was seen, read or given; name the row of "What was
-  looked at" it rests on.
-- Rests on: the "What" of that row (optional).
-- Grade: one of observed | inferred | assumed. An observed finding
-  rests on a row looked at; never mark a guess observed.
-- Weight: one of high | medium | low.
+- F1 (observed, high): <one plain sentence>. Evidence: <the looked
+  line, the fact, the number>.
+
+At least three. Grade: observed (rests on a looked line), inferred
+(state the rule), assumed (few, never high alone). Weight: high,
+medium, low.
 
 ## Opportunities
-One block per opportunity; no number is promised as a result:
-- Id: a short name.
-- Action: what the agency would do.
-- Because: finding ids.
-- Effect: what would change, in words, never a promised figure.
-- Effort: one of small | medium | large.
-- Needs: the access, connection or answer it waits on.
-- Can start: one of now | after-connection | needs-client.
+- O1 (small, now): <what would be done>. Because: F1, F3. Effect: <in
+  words, no figure>. Needs: <the access or answer>.
+
+Effort: small, medium, large. Can start: now, after-connection,
+needs-client.
 
 ## Not assessed
-One block per thing that could not be judged:
-- What: the thing.
-- Why: why it could not be judged from outside.
-- Would let it be: the access or answer that would.
+- What could not be judged; why; what would let it be judged.
 
-## What we advise against
-One block per item, or "None" when there is none:
-- What: the course the maker advises against.
-- Why: the reason.
+## Do not
+- What you advise against, and why; or "None:" and the reason.
 
 ## Top three
-The ids of up to three opportunities, first to do first: the three the
-client would feel first.
+- The opportunity ids, in order, at most three: the ones the client
+  would feel first.
 
 ## Open items
-| Item | Owner | Due |
-| What could not be judged, a risk, a question | agent id or role | YYYY-MM-DD |
+- <What is unresolved>. Owner: <agent id>. Due: <YYYY-MM-DD or ->.
 
 ## Hand-off
-| To | What they do next | By |
-| `marketing-strategist` | <what they do next> | YYYY-MM-DD |
-| `account-manager` | <what they do next> | YYYY-MM-DD |
-| `operations-manager` | <what they do next> | YYYY-MM-DD |
+- `operations-manager`: sign, or return with reasons, by <YYYY-MM-DD>.
+- `account-manager`: take it into the recommendation, by <YYYY-MM-DD>.
 ```

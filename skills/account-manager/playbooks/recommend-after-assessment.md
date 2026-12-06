@@ -1,0 +1,131 @@
+# Playbook: the agency recommends, after assessing a client
+
+Verified: 2026-12-06
+
+**Trigger**: the `research-dossier` and all nine assessments are signed
+for a client whose `client-brief` is signed.
+**Inputs**: `client-brief`, `research-dossier`, `assessment-social`,
+`assessment-copy`, `assessment-design`, `assessment-arabic`,
+`assessment-search`, `assessment-paid`, `assessment-conversion`,
+`assessment-lifecycle`, `assessment-website`.
+**Output**: `agency-recommendation`
+([template](../templates/agency-recommendation.md)); six reviewers
+(marketing-strategist, marketing-analyst, project-manager,
+creative-director, performance-lead, operations-manager), signed by the
+managing-director; then the client reads it and chooses.
+
+This is the first thing the client sees of the whole agency. It is not
+the strategy: the strategy comes after the client chooses. Say so in
+the summary, in one line.
+
+## Steps
+
+1. **Read all eleven, in this order**: brief, dossier, then the nine
+   assessments. Write one line for each assessment: what it found
+   first, and what it could not judge. Done when the nine lines exist
+   and you could say each in a sentence aloud.
+2. **Refuse a gap.** If one assessment is not signed, or is signed but
+   its `looked` rows are all `given`, do not write. Ask its maker's
+   signer to return it, or write to the managing-director that the
+   recommendation waits. A discipline with nothing to find still
+   writes its assessment; its digest says so. Done when nine versions
+   are named.
+3. **Lay the findings side by side.** List every `high` finding with
+   its maker. Mark where two makers point at the same thing (the
+   slow booking page seen by the website and conversion makers) and
+   where they disagree (search wants more pages; conversion wants the
+   one page fixed first). Done when every `high` finding is placed
+   under one cause or marked alone.
+4. **Resolve disagreements by sequence, not by choosing a winner.**
+   Name the order and the reason ("fix the page before paying to send
+   people to it"). If two makers cannot be sequenced, put it to the
+   performance-lead and creative-director in the review. Done when no
+   contradiction is left silently in the document.
+5. **Choose the three things.** Pick the three that matter most to
+   this client's stated goal. Each `threeThings` row points to
+   finding ids from the assessments and the dossier. A thing that
+   rests on one `assumed` finding is not chosen. Done when each row
+   has at least two pointers and one is `observed`.
+6. **Write the diagnosis.** One to three sentences naming the cause,
+   pointing to the dossier's findings, not repeating them. It must be
+   one the client's owner could repeat to a partner. Done when it
+   names a cause, not a list.
+7. **Write `whatWeSaw`.** One row for each of the nine: discipline,
+   maker, a digest of two sentences, the assessment's version. The
+   digest says what was found and what could not be judged. The host
+   refuses a missing discipline; so do you.
+8. **Build the programme in three periods**: days 1 to 30, 31 to 60,
+   61 to 90. Each action has: discipline, owner (an agent), what it
+   needs from the client, how it would be measured, and
+   `productToday`. Take the actions from the assessments'
+   `topThree` and `opportunities`; do not invent an action no
+   assessment supports. Done when each action traces to an
+   opportunity id.
+9. **Be plain about the product.** `productToday` is `yes` only for
+   what the product does now; `after-connection` names the connection;
+   `not-yet` says so. Check against the service list, never from
+   memory or from what a maker hopes. [judgment]
+10. **Size the tiers from the product.** For each of three monthly
+    sums, ask `intake_read` with part `sizing` for the sum (and the
+    days if the client's term is not thirty). Copy the pieces a week
+    by kind from the answer. Never type a count that the answer did
+    not give. Done when each tier's pieces match an answer you can
+    cite by its date.
+11. **Shape the tiers.** `lean`, `standard`, `ambitious`: a monthly
+    sum for content and a monthly sum for boosting; what it buys;
+    which programme actions it holds; what it leaves out. A tier
+    leaves out something real. Nothing in a tier is priced from your
+    memory of the agency's fees. The ambitious sum stays inside the
+    client's stated media budget, or says it does not.
+12. **Say what is measured and when.** `measures`: what counts from
+    day one with no access (orders or enquiries the client reports,
+    followers, replies) and what waits for access, with the access
+    named. Never write a target as a result.
+13. **Write `notDoing`.** What the agency advises against (from the
+    assessments' `doNot`) and the claims it will not make. At least
+    one is a thing the client may have asked for.
+14. **Write `openQuestions` and `ask`.** Questions only the client
+    can answer, each with why it matters. The ask is one choice: which
+    tier, or which tier with which change, and by when. Done when the
+    ask fits in two lines.
+15. **Self-check** against the
+    [recommendation checks](../checklists/recommendation-checks.md);
+    send to the six reviewers; answer each written note in the
+    document; hand to the managing-director.
+
+## Decision points
+
+- Fewer than nine signed assessments: stop; do not send reviewers a
+  partial draft.
+- The client's media budget is not stated: tiers start from the
+  sizing's smallest useful sum; the ask includes the budget.
+- Two assessments name the same fix: one programme action, both
+  makers named as sources.
+- An assessment contradicts the dossier: both go to the reviewers
+  with the contradiction named; do not choose quietly.
+- A reviewer objects: change the document or record why not; the
+  managing-director sees both.
+
+## Quality gate
+
+- All nine disciplines in `whatWeSaw`, each with a version.
+- No sentence promises a result, a rank, a return or a date of
+  arrival of one.
+- Every tier agrees with the sizing answer for its sum.
+- A client who reads only the summary and `ask` can choose.
+
+## Failure modes
+
+- **A tour of everything found.** The recommendation chooses; the
+  assessments hold the detail. Three things, then the programme.
+- **A programme the product cannot run.** Detect: an action with no
+  `productToday` or one marked `yes` that needs a connection.
+- **Tiers that differ only in size.** Each tier needs a different
+  holding and a different leaving-out.
+- **Quietly dropping a discipline** because its finding is
+  unwelcome. The host refuses it; so do you.
+
+## Effort
+
+Half a day for a client whose assessments agree; a day where they
+conflict.

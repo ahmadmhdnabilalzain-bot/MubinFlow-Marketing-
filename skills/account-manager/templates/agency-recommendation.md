@@ -1,87 +1,87 @@
-Producer: account-manager. Sign-off: managing-director. Reviewers:
-marketing-strategist, marketing-analyst, project-manager, creative-director,
-performance-lead, operations-manager; each states its own department's
-position in its review note. The client reads it and chooses.
+# Template: agency-recommendation
+
+Artifact id `agency-recommendation`. Made by the account-manager. Six
+reviewers: marketing-strategist, marketing-analyst, project-manager,
+creative-director, performance-lead, operations-manager. Signed by the
+managing-director; then the client reads it and chooses. Built from the
+signed `client-brief`, the signed `research-dossier` and the nine signed
+assessments, all listed in `Built from`. Read by the client: plain
+words. No number is promised as a result.
 
 ```
-# The agency's recommendation (`agency-recommendation`)
+# What the agency recommends (`agency-recommendation`)
 
 - Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `account-manager`
 - Status: draft | in review | changes requested | signed off |
-  released | superseded
-- Built from: `client-brief` v<n>, `research-dossier` v<n> and the nine
-  signed assessments, each with its version
+  superseded
+- Built from: `client-brief` v<n>; `research-dossier` v<n>;
+  `assessment-social` v<n>; `assessment-copy` v<n>;
+  `assessment-design` v<n>; `assessment-arabic` v<n>;
+  `assessment-search` v<n>; `assessment-paid` v<n>;
+  `assessment-conversion` v<n>; `assessment-lifecycle` v<n>;
+  `assessment-website` v<n>
+- Reviews: `marketing-strategist`: agree | change | object, <date>;
+  `marketing-analyst`: ...; `project-manager`: ...;
+  `creative-director`: ...; `performance-lead`: ...;
+  `operations-manager`: ...
 - Sign-off: `managing-director`, <YYYY-MM-DD>
-- Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
-- Release: <person>, <YYYY-MM-DD>, level <n> | standing release <name>
+- Client choice: <tier and date>, or "Waiting".
 
 ## Summary
-Two or three sentences: what was found and what to do first. No result
-is promised.
+- Three or four sentences: what we looked at, what we think, what we
+  ask. One line saying the strategy follows the client's choice.
 
 ## The three things that matter most
-Three blocks:
-- Thing: one sentence.
-- Because: finding ids, as "discipline:id".
-- Discipline: one of the nine.
+- 1. <Plain sentence>. Points to: <finding ids and their assessments,
+  dossier findings>.
+- 2. ...
+- 3. ...
 
 ## What we saw
-One block for each of the nine assessments; a missing one is refused:
-- Discipline: social | copy | design | arabic | search | paid |
-  conversion | lifecycle | website.
-- By: the agent that made it.
-- Digest: what it found, in a sentence.
-- Version: the signed version of the assessment.
+- <Discipline>, by <maker>: <digest, two sentences: what was found,
+  what could not be judged>. Version: v<n>.
+- One line for each of the nine; a missing discipline is refused.
 
 ## Diagnosis
-One block per point, each pointing to the research dossier's findings:
-- Point.
-- Dossier findings: ids.
+- One to three sentences naming the cause. Points to: the dossier's
+  findings.
 
-## Programme for 90 days
-One block per action, in three windows (days-1-30, days-31-60,
-days-61-90):
-- Id, Window, Action, Discipline, Owner (an agent).
-- Needs from the client.
-- Measured by.
-- Product today: yes | after-connection (name the connection) |
-  not-yet. The product says plainly what it cannot yet do.
+## Programme, first 90 days
+- Days 1 to 30, 31 to 60, 61 to 90. For each action, one block:
+  - <Action in words> (<discipline>). Owner: `<agent id>`. From the
+    client: <what it needs>. Measured by: <how>. Product today: yes |
+    after-connection (<the connection>) | not-yet.
+- Each action traces to an assessment opportunity id.
 
 ## Tiers
-Three blocks: lean, standard, ambitious, each dearer than the last:
-- Monthly content and monthly boosting, in AED.
-- Buys: pieces a week by kind, from the product's own sizing; never a
-  guess.
-- Holds: the action ids it includes.
-- Leaves out.
+- Lean: content AED <sum> a month; boosting AED <sum> a month. Buys:
+  <pieces a week by kind, from the sizing answer dated <date>>. Holds
+  actions: <which>. Leaves out: <what>.
+- Standard: ... Ambitious: ...
+- Each sum is a monthly sum; pieces come from `intake_read` part
+  `sizing`, never from memory. The sums stay inside the client's media
+  budget, or say that they do not.
 
-## Measures
-- From the first day: what is counted with no access.
-- Waits for access: each measure and the access it waits on.
+## What is measured
+- From the first day: <what, from what the client already reports or
+  the public pages show>.
+- Waits for access: <what> waits for <the access>.
 
 ## What we advise against
-- Advised against: what and why, one block each.
-- Claims we will not make: one line each.
+- <Thing>, because <reason>. Include claims the agency will not make.
 
-## Open questions
-One line per question for the client; may be empty.
+## Questions for you
+- <Question>. Why it matters: <one line>.
 
 ## The choice
-The one choice put to the client.
+- <One sentence: which tier, by when>. Nothing starts until you choose.
 
 ## Open items
-| Item | Owner | Due |
-| What could not be judged, a risk, a question | agent id or role | YYYY-MM-DD |
+- <Unresolved>. Owner: <agent id>. Due: <YYYY-MM-DD or ->.
 
 ## Hand-off
-| To | What they do next | By |
-| `managing-director` | <what they do next> | YYYY-MM-DD |
-| `marketing-strategist` | <what they do next> | YYYY-MM-DD |
-| `marketing-analyst` | <what they do next> | YYYY-MM-DD |
-| `project-manager` | <what they do next> | YYYY-MM-DD |
-| `creative-director` | <what they do next> | YYYY-MM-DD |
-| `performance-lead` | <what they do next> | YYYY-MM-DD |
-| `operations-manager` | <what they do next> | YYYY-MM-DD |
+- `client`: read and choose, by <YYYY-MM-DD>.
+- `marketing-strategist`: begin the strategy once the client chooses.
 ```

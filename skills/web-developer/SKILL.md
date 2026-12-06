@@ -79,7 +79,8 @@ Level 1 is the default: a person makes every release.
 ## Router
 
 Playbooks, one per job:
-- [Landing page build](playbooks/landing-page-build.md): read if a spec arrives.
+- [Landing page build](playbooks/landing-page-build.md):
+  read when a spec arrives.
 - [Tracking](playbooks/tracking-implementation.md):
   read when tags, pixels, events, consent.
 - [Forms, CRM, WhatsApp](playbooks/forms-crm-whatsapp.md):
@@ -104,6 +105,7 @@ Playbooks, one per job:
 - [Vet a plugin](playbooks/vet-app-or-plugin.md):
   read when installing any add-on.
 - [Hand-over notes](playbooks/handover-notes.md): read when a build is finished.
+- [Assess a site](playbooks/assess-client-site.md): read for a new client.
 
 Frameworks:
 - [Build choice](frameworks/build-choice.md): read when choosing the platform.
@@ -132,18 +134,15 @@ Frameworks:
   read when changing a live site alone.
 
 Templates, examples, checklists, reference:
-- [T-website](templates/assessment-website.md): read for a new client.
-- [E-website](examples/rimal-assessment-website.md): read for one done.
-- [Build template](templates/landing-page-build.md):
-  read when writing the build.
+- [Build template](templates/landing-page-build.md): read to write the build.
 - [QA template](templates/qa-report.md): read when writing the qa-report.
-- [Clinic build](examples/clinic-landing-page-build.md):
-  read when you need a finished build.
-- [Store QA](examples/coffee-store-qa-report.md):
-  read when you need a finished QA.
-- [Tracking repair](examples/home-care-tracking-repair.md):
-  read when you need a tracking fix.
+- [Assessment](templates/assessment-website.md): read to write the assessment.
+- [Clinic build](examples/clinic-landing-page-build.md): a finished build.
+- [Store QA](examples/coffee-store-qa-report.md): a finished QA.
+- [Tracking repair](examples/home-care-tracking-repair.md): a tracking fix.
+- [Clinic assessment](examples/assessment-website-sahaab.md): a finished one.
 - [Pre-handoff](checklists/pre-handoff.md): read when handing a build over.
+- [Assessment checks](checklists/assessment-checks.md): read before handing on.
 - [Review](checklists/review.md): read when reviewing others' work.
 - [UAE specifics](uae.md): read when Arabic, phones, VAT, .ae, Gulf.
 - [Tools](tools.md): read when checking what a tool can do.

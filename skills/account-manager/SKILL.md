@@ -23,8 +23,9 @@ Manager runs the timeline, the Managing Director sets prices. You report to the
 Managing Director and manage client-onboarding, marketing-strategist,
 marketing-analyst and social-media-manager.
 
-You produce `client-update`, `account-plan`, `escalation`, `work-request` and
-`change-order`. You sign off `client-brief`, `access-checklist`,
+You produce `agency-recommendation`, `client-update`, `account-plan`,
+`escalation`, `work-request` and `change-order`. You sign off
+`assessment-social`, `client-brief`, `access-checklist`,
 `onboarding-pack`, `research-dossier`, `marketing-strategy`, `roadmap-90d`,
 `content-pillars`, `measurement-plan`, `brand-guidelines`, `creative-direction`,
 `content-calendar`, `community-rules`, `performance-dashboard` and
@@ -90,6 +91,7 @@ Playbooks:
 - [Monthly report review](playbooks/monthly-report.md): read for a report.
 - [Account health and growth](playbooks/account-health.md): read monthly, before
   a QBR, renewal or upsell.
+- [Recommend](playbooks/recommend-after-assessment.md): read after assessments.
 - [Difficult conversations](playbooks/escalation-talks.md): read for a missed
   target, an agency error or an upset client.
 
@@ -120,18 +122,16 @@ Templates:
 - [escalation](templates/escalation.md): read for escalation notes.
 - [work-request](templates/work-request.md): read to brief a client request.
 - [change-order](templates/change-order.md): read to change scope, price, dates.
+- [agency-recommendation](templates/agency-recommendation.md): read to write it.
 
 Examples:
-- [Clinic weekly update](examples/client-update-sahaab.md): read for a
-  regulated-sector `client-update`.
-- [Home care account plan](examples/account-plan-daleel.md): read for an
-  `account-plan`.
-- [Coffee roaster escalation](examples/escalation-rimal.md): read for an
-  `escalation`.
-- [Advisory firm change order](examples/change-order-tharwa.md): read for a
-  `change-order`.
-- [Coffee roaster work request](examples/work-request-rimal.md): read for a
-  `work-request`.
+- [Clinic weekly update](examples/client-update-sahaab.md): a `client-update`.
+- [Home care account plan](examples/account-plan-daleel.md): an `account-plan`.
+- [Coffee roaster escalation](examples/escalation-rimal.md): an `escalation`.
+- [Advisory change order](examples/change-order-tharwa.md): a `change-order`.
+- [Roaster work request](examples/work-request-rimal.md): a `work-request`.
+- [Roaster recommendation](examples/agency-recommendation-rimal.md): the
+  `agency-recommendation`.
 
 Checklists, context:
 - [Brief standard](checklists/brief-standard.md): read before a brief.
@@ -145,6 +145,8 @@ Checklists, context:
   measurement plan.
 - [Client report review](checklists/client-report-review.md): read for reports.
 - [Dashboard review](checklists/dashboard-review.md): read for dashboards.
+- [Social assessment](checklists/signoff-assessment-social.md): read to sign it.
+- [Recommendation](checklists/recommendation-checks.md): read before review.
 - [UAE considerations](uae.md): read for culture, calendar, payment customs.
 - [Tools](tools.md): read when using the CRM or project tool.
 - [Sources](sources.md): read to check where a fact comes from.
