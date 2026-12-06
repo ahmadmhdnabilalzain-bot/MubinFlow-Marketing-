@@ -43,9 +43,13 @@ const Names = marketingTable(Entry, { min: 1 }).superRefine((rows, ctx) => {
 const FORMAT_KINDS =
   ["date", "time", "price", "phone", "percentage", "unit"] as const;
 
+/** One format. `written` keeps one digit family; `machineForm` is the
+ * tappable or machine-read form (a phone link, a price on a button, a
+ * code), always in Western digits. */
 const Format = z.strictObject({
   kind: z.enum(FORMAT_KINDS),
   written: text(1, 120),
+  machineForm: text(1, 120).optional(),
   readAloud: text(1, 200),
 });
 
@@ -65,6 +69,10 @@ const Numbers = marketingSection({
         message: `${f.kind} is written once` });
     }
     seen.add(f.kind);
+    if (f.machineForm !== undefined && ARABIC_INDIC.test(f.machineForm)) {
+      ctx.addIssue({ code: "custom", path: ["formats", i, "machineForm"],
+        message: `a ${f.kind} machine form uses Western digits only` });
+    }
     const wrong = n.digits === "western" ? ARABIC_INDIC : WESTERN;
     if (wrong.test(f.written)) {
       ctx.addIssue({ code: "custom", path: ["formats", i, "written"],

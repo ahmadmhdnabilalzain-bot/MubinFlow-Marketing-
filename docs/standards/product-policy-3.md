@@ -166,13 +166,15 @@ Must state: reply classes, platforms, limits, owner, end date.
 Budget and bid limits.
 Agent: ppc-specialist. In product: yes.
 Based on: budget-allocation. From level 1.
-Must state: budget limits, bid limits, test reserve, platforms, owner, end date.
+Must state: budget limits, bid limits, test reserve, platforms, campaigns,
+owner, end date.
 
 #### `budget-move-limits`
 Budget move limits.
 Agent: performance-lead. In product: yes.
 Based on: budget-allocation. From level 1.
-Must state: channels, step size, envelope, owner, end date.
+Must state: channels, platforms, campaigns, step size, envelope, owner, end
+date.
 
 #### `released-paid-plan`
 Released paid plan.

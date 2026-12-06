@@ -11,6 +11,12 @@ export const OUTWARD = KINDS.filter((k) => !['internal', 'protective',
 export const PERSONS = ['client', 'operator'];
 // A never item may also be done by no-one: the product never does it.
 export const NEVER_PERSONS = [...PERSONS, 'no-one'];
+// What a record of a release on the public or paid side must state: where
+// it applies (platform words) and what it covers (item words).
+export const PLATFORM_WORDS = ['platforms'];
+export const ITEM_WORDS = ['slots', 'campaigns', 'reply classes'];
+const SCOPED = ['public', 'paid'];
+
 const LEVELS = {
   level0: ['alone', 'person'],
   level1: ['alone', 'standing', 'person'],
@@ -149,6 +155,27 @@ function neverProblems(n, root) {
   return out;
 }
 
+// A release named by a public or paid class in the product says where
+// and what it covers.
+function scopeProblems(sr, classes) {
+  const named = new Set(classes.filter((c) => c.inProduct === true
+    && SCOPED.includes(c.kind) && c.standing).map((c) => c.standing));
+  const out = [];
+  for (const s of sr.filter((x) => named.has(x.id))) {
+    const words = list(s.mustState);
+    const at = `standing release ${s.id}`;
+    if (!PLATFORM_WORDS.some((w) => words.includes(w))) {
+      out.push(`${at}: named by a public or paid class but states no `
+        + `platform (${PLATFORM_WORDS.join(', ')})`);
+    }
+    if (!ITEM_WORDS.some((w) => words.includes(w))) {
+      out.push(`${at}: named by a public or paid class but states no `
+        + `item (${ITEM_WORDS.join(', ')})`);
+    }
+  }
+  return out;
+}
+
 // A standing release that is in the product must be used by a class.
 function unusedProblems(sr, classes) {
   const used = new Set(classes.map((c) => c.standing));
@@ -174,6 +201,6 @@ export function checkRelease(rp, agents, arts, root) {
   }
   for (const s of sr) out.push(...standingProblems(s, agents, arts));
   for (const n of never) out.push(...neverProblems(n, root));
-  out.push(...unusedProblems(sr, classes));
+  out.push(...unusedProblems(sr, classes), ...scopeProblems(sr, classes));
   return out;
 }

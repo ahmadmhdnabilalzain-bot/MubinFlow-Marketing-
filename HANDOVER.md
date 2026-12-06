@@ -194,30 +194,30 @@ Stage 3 is designed and planned; part 3A has begun.
   independent review and a fix round); C3 (platform, item and amount
   on an action; the campaign as created; one client-id type); the
   shared pack `motion-design` (29 packs now).
-- In a fix round after independent review: E5, outward actions in
-  the engine (`claude/s3-e5`: the reviewer's three faults are fixed;
-  a last push is owed: local dates, and the `waivedBy` argument).
-- Running: D1, the media documents and the learning log
-  (`claude/s3-d1`, brief `s3-m-docs.md`); V1, the second finished
-  piece (`claude/s3-v1`, brief `s3-v1-applied-sample-2.md`); a join
-  step on `claude/s3-q1` (the quality bar against the new packs, and
-  the link to `motion-design` from three role packs and the two
-  video packs).
-- Merged since: the Arabic editor's second round (its Arabic
-  corrected after an independent review; one home for each Arabic
-  and bilingual rule); the join step (the quality bar against the
-  new packs; `motion-design` linked from three role packs and the
-  two video packs).
-- Also running: M1, the core's ports and an in-memory host
-  (`claude/s3-m1`, brief `s3-m1-ports.md`): the first unit of
-  `packages/marketing`. M2 to M8 build on it (plan 3).
-- Then: E4 after E5 and D1 (it needs the `waivedBy` field D1 adds to
-  the lifecycle rows); a small sweep of leftovers listed in the
-  lead's notes (a fixture name in two editing files, old size
-  ratios in four design files, the Arabic brand sheet's contract
-  fixture); a native Gulf Arabic reader's pass over the
-  `arabic-editor` pack before a real client (the owner's to
-  arrange).
+- Merged since: D1, the media documents and the learning log (the
+  catalogue holds 58 documents: `production-plan`,
+  `video-deliverable` and `learning-log` are new, and the review
+  decision carries the release scorecard); `waivedBy` on the
+  lifecycle rows (`LEDGER.md` 4y; a video deliverable needs the
+  client's approval always, until the owner rules otherwise); the
+  Arabic editor's second and third rounds; the join step.
+- In its third and last fix round: E5, outward actions in the engine
+  (`claude/s3-e5`). Two independent reviews: the first broke three
+  things, all fixed; the second found a paid action carried out
+  with no spend check when the spend facts were empty and not
+  absent, functions that throw on bad input, and spent money
+  forgotten across two level switches. Before merging, the lead
+  runs those attacks itself (the list is in the lead's notes).
+- Running: A6 on `claude/s3-a0` (the budget standing releases must
+  state their platforms and campaigns; the checker enforces it); V1,
+  the second finished piece (`claude/s3-v1`); M1, the core's ports
+  and an in-memory host (`claude/s3-m1`, brief `s3-m1-ports.md`):
+  the first unit of `packages/marketing`, on which M2 to M8 build.
+- Then: E4 after E5; a field for tappable digits in the Arabic brand
+  sheet's schema (a phone link and a button price are in Western
+  digits whatever the sheet's digit style); a native Gulf Arabic
+  reader's pass over the `arabic-editor` pack before a real client
+  (the owner's to arrange).
 - The applied sample V0 (`claude/s3-v0`) is finished and NOT
   accepted: correct in measurement and in its Arabic lettering, weak
   in picture (composition, depth, type scale, no product shown). It

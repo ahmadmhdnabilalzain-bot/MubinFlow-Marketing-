@@ -53,6 +53,25 @@ importers:
         specifier: 4.11.0
         version: 4.11.0
 
+  packages/marketing:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/engine':
+        specifier: workspace:*
+        version: link:../engine
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      fast-check:
+        specifier: 4.11.0
+        version: 4.11.0
+
 packages:
 
   '@esbuild/aix-ppc64@0.28.2':
