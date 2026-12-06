@@ -1,0 +1,257 @@
+# Cookies, pixels and tracking consent
+
+Verified: 2026-12-06
+
+Read this before installing, changing or auditing any tag, pixel,
+server-side container, conversion API feed or consent banner. Lead
+data and consent records are in `data-protection.md`.
+
+## 1. What the UAE law actually says
+
+Honest summary first: I found no UAE rule that mentions cookies by
+name outside the DIFC. Do not tell a client "the UAE has a cookie law"
+or "the UAE has no cookie rules". Say what is below.
+
+Client wording [judgment]: "We found no UAE-wide rule that names
+cookies. The federal data law still requires a valid basis and clear
+consent for personal data, so we build one consent banner to the
+stricter DIFC standard. It costs a little conversion on consented
+tracking and removes the risk of re-doing the setup if a cookie rule
+arrives. Visitors from the EU and UK are covered by their own laws."
+Say it plainly; do not describe it as legal advice.
+
+Onshore UAE (PDPL, Federal Decree-Law 45 of 2021):
+- No cookie-specific article in the text. [S21]
+- The definition of personal data lists the "electronic identifier"
+  and geographical location. A cookie ID, advertising ID or device ID
+  that singles out a person is therefore personal data
+  [S21][judgment]; the Data Office has not issued guidance I could
+  find to say otherwise.
+- Processing personal data needs consent unless a listed exception
+  applies (Art 4), and there is no general legitimate-interests basis.
+  [S21][S29] Analytics and advertising tags have no listed exception
+  that fits. Reading: consent is the only safe basis for them
+  [judgment].
+- Valid consent: provable, clear, simple, unambiguous, easy to
+  withdraw (Art 6), given by "a clear positive statement or action"
+  (Art 1). [S21] A banner that loads tags on arrival, or treats
+  scrolling as agreement, fails that wording [judgment].
+- The executive regulations, which may add detail, were unpublished at
+  2026-11-25. [S29] Recheck before every client audit.
+
+DIFC (Data Protection Regulations, Regulation 9): the only primary
+text I found that names these tools. [S24]
+- "Behavioural advertising" includes use of cookies for personalisation,
+  analytics or advertising profile development, and pixel tracking,
+  in-app tracking and cross-app tracking for targeted marketing
+  (Reg 9.1.1). [S24]
+- Notice at the time of collection, concise and in plain language
+  (9.2.1); an opportunity to refuse or opt out the first time data is
+  collected (9.2.2). [S24]
+- Privacy settings default to the minimum data needed; the choice
+  buttons must be colour-neutral and must not push either option
+  (9.2.3(a)); explain the choices; keep a link or dashboard to change
+  them later (9.2.3(b)-(c)). [S24]
+- Consent: a clear affirmative act; an unticked box or equivalent
+  method; wording that states the reasons and purposes; a link to the
+  privacy notice including how to withdraw (9.3.1-9.3.2). Pre-ticked
+  boxes, silence and inactivity are not acceptable (9.3.3). [S24]
+- This regulation binds DIFC controllers. For a client outside the DIFC
+  it is the nearest official statement of good practice, not law
+  [judgment].
+
+ADGM: I opened the Office of Data Protection guidance index and Part 2
+only; neither addresses cookies. [S27][S26] I found no ADGM cookie
+rule. Apply the ADGM consent standard (clear affirmative act) as a
+floor and flag the gap. [unverified]
+
+Enforcement: no visible onshore enforcement as of 2026-11-25. [S29]
+That is not a reason to skip consent: tags that fire without consent
+are also a platform-policy risk (section 4).
+
+## 2. Which standard to build to
+
+Decide once per client, in the tracking plan, and write it down.
+
+Rule 1. Find the visitors. Pull 90 days of country data. Note the
+share of visitors from the EEA and UK. [judgment]
+
+Rule 2. Pick the banner standard:
+- Client in DIFC: opt-in for analytics and advertising tags, built to
+  Regulation 9. [S24]
+- Client onshore or in another free zone, UAE-only audience: opt-in
+  for advertising and analytics tags, as the PDPL consent definition
+  needs [S21][judgment]. Strictly necessary storage (basket, login,
+  security, the consent record itself) needs no consent
+  [judgment].
+- Any meaningful EEA traffic (a share you set; 5 per cent of sessions
+  is a sensible trigger [judgment]): consent mode v2 signals are
+  needed for Google ads measurement and personalisation (section 4).
+  [S30]
+- UK visitors: the Google page I opened covers the EEA only. UK
+  treatment [unverified]; treat UK like the EEA until counsel says
+  otherwise [judgment].
+
+Rule 3. One banner for everyone beats geo-switching unless the client
+has the engineering to test the switch. A geo-switch that fails open
+(no consent asked in the wrong country) is the common failure
+[judgment]. If you do geo-switch, default to the strict banner when the
+country lookup fails.
+
+When the standard move is wrong: a pure opt-in banner on a UAE-only
+lead-gen site can cut measured conversions sharply. Do not fix this by
+weakening the banner or hiding the reject button. Fix it by improving
+the banner (section 5), using modelled conversions where the platform
+supports consent mode, and measuring on first-party form data that the
+person submitted knowingly [judgment].
+
+## 3. Pixels, conversion APIs and server-side tagging
+
+- Server-side tagging changes where data is sent from, not whether
+  consent is needed. The person's data still goes to the ad platform
+  [judgment]. Gate the server container on the same consent state.
+- Hashed email or phone sent to a conversion API is pseudonymised, not
+  anonymised: the PDPL separates the two terms, and pseudonymised data
+  stays personal data. [S21][judgment]
+- Send the consent state with each event and drop the event if
+  consent is denied. Exact parameter names differ by platform:
+  [unverified]; read the platform documentation in the measurement
+  pack before building.
+- The PDPL treats sending to a platform abroad as cross-border
+  processing. Record each platform as a recipient and country
+  (data-protection file, section 5). [S21]
+- Event names are data. Never put sensitive facts in event names,
+  URLs or custom parameters: treatment, condition or religion-linked
+  terms. [S21][judgment] Use generic events such as `lead_submit`.
+- Form fields: do not pass free-text form content to any tag.
+  Strip query strings that carry names or emails before they reach the
+  tag manager. [judgment]
+
+## 4. Consent Mode v2 and the EU user consent policy
+
+- Google's EU user consent policy applies to advertisers using tags or
+  SDKs that send data to Google, for end users in the EEA. Consent for
+  ad personalisation and measurement must be collected and the signals
+  shared with Google. [S30]
+- Consent mode v2 added two parameters: `ad_user_data` (sending user
+  data to Google for advertising) and `ad_personalization`
+  (personalised advertising). [S30]
+- If you use a Google-certified consent management platform, enable
+  consent mode in its settings; with your own banner, implement
+  consent mode v2. [S30]
+- Blocking Google tags until the user interacts means Google cannot
+  verify consent choices and data may be lost. [S30]
+- Relevance to UAE visitors: the page scopes the policy to the EEA. It
+  does not require consent mode for UAE visitors. [S30] Using consent
+  mode for everyone is still useful: it gives one consent record and
+  one banner, and models conversions when consent is denied
+  [judgment].
+- Failure mode: the banner records consent but the tags never read it.
+  Test by denying consent and checking that no `ad_storage` cookies
+  appear in the browser and the tag's consent state shows denied.
+  Repeat after every container publish. [judgment]
+
+## 5. Banner design: decision rules
+
+Build to these, which satisfy DIFC Regulation 9 and the PDPL wording
+without further conflict [S24][S21][judgment]:
+
+1. Reject and accept have equal size, colour and position. The DIFC
+   text requires colour-neutral choices. [S24]
+2. No pre-ticked boxes; no consent by scrolling or continued use.
+   [S24][S21]
+3. Categories at first layer: necessary (fixed on), analytics,
+   advertising. Each off by default. [S24]
+4. First layer states purposes in plain words in Arabic and English on
+   bilingual sites, with the same visual weight for each language.
+5. One link to the privacy notice and one to change the choice later.
+   A persistent footer link or icon opens settings. [S24]
+6. Withdrawal is one action, as easy as the accept. [S21][S23]
+7. Store: choice, time, banner text version, country. This is your
+   proof. [S21] Art 6(1)(a)
+8. Re-ask when purposes or vendors change, and at least every 12
+   months [judgment]. DIFC requires an ongoing check that the person
+   would still expect the processing and treats no reply as
+   withdrawal. [S23]
+
+If acceptance on a UAE site is low, check in order: (a) banner
+covering the main call to action on mobile; (b) text only in English
+on an Arabic-heavy audience; (c) purpose text vague; (d) reject button
+hidden, which invites complaints. Fix (a) to (c) first [judgment].
+
+## 6. Retention
+
+- PDPL Art 5(7): do not keep personal data after its purpose ends,
+  unless anonymised. [S21]
+- No number is given. Working defaults [judgment]: advertising and
+  analytics cookies at most 13 months; analytics event data 14 months
+  or the platform minimum; marketing audiences refreshed from the
+  consented list monthly, with removals applied within 24 hours of a
+  withdrawal.
+- Check platform retention settings: many default to the maximum
+  rather than the minimum. [unverified]
+- Keep the consent log longer than the cookie, since it is your
+  evidence. Set the period with the client; DIFC says the controller
+  must show it manages recording and withdrawal of consent (Art
+  12(9)). [S23]
+
+## 7. Children
+
+- I read the full PDPL text and searched the DIFC law text: neither
+  contains a child-specific article or age threshold. [S21][S23]
+- A child digital safety law was reported in 2025 under federal
+  legislation. I did not open it: [unverified].
+- Rule [judgment]: do not set tracking pixels on sites or pages
+  aimed at under-18s, do not build retargeting or lookalike audiences
+  from under-18s, and exclude under-18s from interest targeting where
+  the platform allows. If the client sells to families (a toy shop, a
+  school), stop and ask a person before any tracking plan.
+
+## 8. Audit order when tracking is "broken" or "risky"
+
+1. Open the site in a clean browser. List cookies set before any click.
+   Anything beyond necessary is a finding.
+2. Deny consent; reload. Confirm ad and analytics tags do not fire.
+3. Accept; confirm they fire once and carry the consent state.
+4. Search the tag container for custom events and parameters holding
+   sensitive words, form text or email in the URL.
+5. List every vendor and country. Compare with the privacy notice.
+6. Check the privacy notice names cookies, purposes, retention, vendors
+   and the withdrawal route. [S24][S21]
+7. Write findings for the client's decision-maker. Do not change live
+   tags on a client site without written approval.
+
+## 9. Worked mini-examples (fictional clients)
+
+Rimal Roastery (Shopify, UAE-wide, gifting traffic from the UK and EU
+each December): audience pulled for 90 days shows 8 per cent of
+sessions from the EEA and UK, over the 5 per cent trigger. Install a
+certified consent platform with consent mode v2, one banner worldwide,
+equal-weight buttons. [S30][judgment] Expect modelled conversions to
+fill part of the gap in Meta and Google reports; do not compare week
+on week across the banner launch.
+
+Sahaab Clinic (WordPress, mainland Dubai): the booking form page title
+is "Pigmentation consultation". The pixel sends page title as an
+event parameter. Reasoning: the title reveals a health interest tied
+to a person, so it is sensitive data. [S21] Change the parameter to a
+generic `booking_start`, remove title and URL from the payload, and
+tell Faisal and Dr Reem. Stop and ask on whether retargeting on
+treatment pages is acceptable at all. [judgment]
+
+Daleel Home Care (Abu Dhabi, calls not tracked): call tracking
+numbers capture a caller's number. That is personal data; add a short
+spoken or printed notice and record the purpose. [S21][judgment]
+
+## 10. Stop and ask a person
+
+- The client is in DIFC, ADGM or another free zone and you cannot
+  confirm which regime applies.
+- A tag, event or audience touches health, biometric, religious or
+  children's data.
+- A client wants to run tags before consent "for performance".
+- A visitor or regulator complains about tracking.
+- The platform or consent tool is changing how consent signals work.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.
