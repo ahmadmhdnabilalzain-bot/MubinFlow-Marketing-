@@ -199,3 +199,12 @@ describe('refuses with a reason a writer can act on', () => {
     expect(refusals(null).length).toBeGreaterThan(0);
   });
 });
+
+describe('treats an inherited name as an unknown component', () => {
+  it.each(['toString', 'constructor', '__proto__', 'hasOwnProperty',
+    'valueOf'])('%s', (name) => {
+    const r = refusals(head({}, { component: name }));
+    expect(r).toHaveLength(1);
+    expect(r[0]).toContain(`unknown component "${name}"`);
+  });
+});

@@ -218,15 +218,17 @@ sheet.
 File: `second-attempt.md`
 
 ### Q25
-What are the five routes, and when is illustration refused?
+What are the five routes, and who chooses one?
 
 Expected answer: Client footage; client photographs animated or composited into
-generated scenes; photoreal generated shots built on the client's
-product pictures; filmed stock under a recorded licence; motion
-graphics or illustration. A physical product, food or place piece
-routed to wholly code-drawn illustration is refused unless the
-brand's documented style is illustration; software, a service, an
-offer or a figure may be motion graphics.
+generated scenes; generated shots built on the client's product pictures;
+filmed stock under a recorded licence; code (the studio, Canvas, SVG,
+Three.js, WebGL and GLSL, HyperFrames, Blender). Every route is open for every
+subject; the agent chooses by what the piece must show, with a reason of the
+job, and none is a sketch by nature. Flat illustration is finished work where
+the brand's documented style is illustration; any route is judged on the craft
+list (weight and physics, light, shadow and material, depth of field, motion
+blur, pacing and easing, clean edges, colour and finish).
 File: `route-decision.md`
 
 ### Q26
@@ -268,18 +270,18 @@ File: `sound-finish.md`
 What must exist before the first request, and what after the render?
 
 Expected answer: Before: a reference sheet of three to five named pieces by
-leading brands, with observed craft. After: a side-by-side of matching frames
-and sound with them, made by the viewer or a person. Until then, craft is not
-scored.
+the leading companies of the field, with observed craft. After: a
+side-by-side of matching frames and sound with them, made by the viewer or a
+person. Until then, craft is not scored.
 File: `reference-method.md`
 
 ### Q31
 DECISION: A piece passes every legibility, loudness and format check. May it
 be called publishable?
 
-Expected answer: No. Those checks are the floor. It passes only if a brand
-that leads its category could publish it beside its own work, shown by the
-side-by-side.
+Expected answer: No. Those checks are the floor. It passes only if the five
+leading companies of the client's field in the world would put it on their own
+page, shown by the side-by-side.
 File: `reference-method.md`
 
 ### Q32

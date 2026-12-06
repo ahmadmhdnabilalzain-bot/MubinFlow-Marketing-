@@ -20,6 +20,7 @@ export * from "./flags";
 export * from "./arabic";
 export * from "./regulated";
 export * from "./money-views";
+export * from "./viewer-hold";
 export * from "./worker-rules";
 export * from "./billing-rules";
 export * from "./plan-triggers";

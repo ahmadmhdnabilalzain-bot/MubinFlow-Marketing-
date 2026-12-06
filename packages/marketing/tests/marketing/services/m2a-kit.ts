@@ -215,10 +215,11 @@ function identity(artifact: string) {
 /** Stores a document directly, as the Store would hold it. */
 export async function storeDoc(r: M2aRig, artifact: string, version: number,
   status: string, more: Record<string, unknown> = {}, client = CLIENT,
-  latin = false) {
+  latin = false, edit?: (body: any) => unknown) {
   const s = submission(artifact, version, "draft", client, true);
-  const body = latin ? JSON.parse(JSON.stringify(s.document.body).replace(
+  const plain = latin ? JSON.parse(JSON.stringify(s.document.body).replace(
     /[\u0600-\u06FF]/g, "a")) : s.document.body;
+  const body = edit ? edit(plain) : plain;
   const w = await r.ports.store.create(client, "document", { client, body,
     ...identity(artifact), envelope: { ...s.document.envelope, status,
       ...more } });

@@ -31,13 +31,16 @@ const at = (s: { safeParse(v: unknown): any }, v: unknown) =>
   firstIssuePath(s, v);
 
 describe("MARKETING_TOOLS", () => {
-  it("names the eight tools, each with an input and a description", () => {
+  it("names the ten tools, each with an input and a description", () => {
     expect(Object.keys(MARKETING_TOOLS).sort()).toEqual([
-      "artifact_read", "artifact_submit", "escalate", "platform_read",
-      "release_request", "review_record", "signoff_decide", "task_update"]);
-    for (const t of Object.values(MARKETING_TOOLS) as ToolRow[]) {
+      "artifact_read", "artifact_submit", "escalate", "intake_read",
+      "media_render", "platform_read", "release_request", "review_record",
+      "signoff_decide", "task_update"]);
+    for (const [name, t] of Object.entries(MARKETING_TOOLS) as
+      [string, ToolRow][]) {
       expect(t.description.length).toBeGreaterThan(10);
-      expect(t.input.safeParse({}).success).toBe(false);
+      // `intake_read` has one optional part and nothing else.
+      expect(t.input.safeParse({}).success).toBe(name === "intake_read");
     }
   });
   it("no input names the caller or a time of the call", () => {

@@ -250,7 +250,7 @@ test('the files in the repository are up to date with the data', () => {
   assert.match(run.stdout, /up to date/);
 });
 
-test('the real files carry the eight tools and no shell', () => {
+test('the real files carry the ten tools and no shell', () => {
   const dir = path.join(ROOT, 'agents');
   const ids = fs.readdirSync(dir);
   assert.equal(ids.length, 18);
@@ -258,8 +258,9 @@ test('the real files carry the eight tools and no shell', () => {
     const text = fs.readFileSync(path.join(dir, id, 'agent.md'), 'utf8');
     const names = [...text.matchAll(/^ {4}name: (\w+)$/gm)].map((m) => m[1]);
     assert.deepEqual(names.sort(), ['artifact_read', 'artifact_submit',
-      'escalate', 'platform_read', 'release_request', 'review_record',
-      'signoff_decide', 'task_update']);
+      'escalate', 'intake_read', 'media_render', 'platform_read',
+      'release_request', 'review_record', 'signoff_decide',
+      'task_update']);
     assert.ok(!/name: bash|name: write|name: edit/.test(text));
   }
 });
@@ -408,4 +409,70 @@ test('the shapes SKILL.md says what a shape does not carry', () => {
   const text = generate(fixture(), CTX)['skills/document-shapes/SKILL.md'];
   assert.match(text, /rules across fields/);
   assert.match(text, /names them in its refusal/);
+});
+
+test('an agent that holds motion-design also gets studio-catalogue', () => {
+  const root = fixture();
+  put(root, 'org/packs.json', { packs: { ...PACKS.packs,
+    'motion-design': { kind: 'shared' } } });
+  put(root, 'skills/motion-design/SKILL.md', skill('motion-design', 'Motion.',
+    '[studio](../studio-catalogue/SKILL.md).'));
+  put(root, 'skills/aide/more.md', '[m](../motion-design/SKILL.md)');
+  const files = generate(root, CTX);
+  const item = '  - "../../skills/studio-catalogue"\n';
+  assert.ok(files['agents/aide/agent.md'].includes(item));
+  assert.ok(files['agents/aide/agent.md'].includes(
+    '  - "../../skills/motion-design"\n'));
+  assert.ok(!files['agents/boss/agent.md'].includes(item));
+});
+
+test('the real agents that hold motion-design get studio-catalogue', () => {
+  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+    const text = fs.readFileSync(
+      path.join(ROOT, 'agents', id, 'agent.md'), 'utf8');
+    const motion = text.includes('  - "../../skills/motion-design"\n');
+    assert.equal(
+      text.includes('  - "../../skills/studio-catalogue"\n'), motion, id);
+  }
+});
+
+test('skills brought in from outside are attached by data, ours first', () => {
+  const root = fixture();
+  const file = (name) => ({ name, files: [{ path: 'SKILL.md',
+    sha256: 'a'.repeat(64) }], agents: ['aide'] });
+  put(root, 'org/external-skills.json', { skills: [
+    file('zeta'), file('alpha'), file('_bridge'),
+    { ...file('boss-only'), agents: ['boss'] }] });
+  const files = generate(root, CTX);
+  const tail = files['agents/aide/agent.md'].split('skills:\n')[1]
+    .split('tools:')[0].trim().split('\n').map((l) => l.trim());
+  assert.deepEqual(tail.slice(-3), ['- "../../skills/external/_bridge"',
+    '- "../../skills/external/alpha"', '- "../../skills/external/zeta"']);
+  assert.ok(files['agents/boss/agent.md']
+    .includes('  - "../../skills/external/boss-only"\n'));
+  assert.ok(!files['agents/boss/agent.md'].includes('external/zeta'));
+});
+
+test('with no external skills data the skills lists are as before', () => {
+  const files = generate(fixture(), CTX);
+  assert.ok(!files['agents/aide/agent.md'].includes('external'));
+});
+
+test('the real agents that hold motion-design hold the shared skills', () => {
+  const held = ['_bridge', 'explainer-default', 'explainer-engaging',
+    'explainer-high-energy', 'lottiefiles-motion-design',
+    'product-launch-motion', 'sound-effects'];
+  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+    const text = fs.readFileSync(
+      path.join(ROOT, 'agents', id, 'agent.md'), 'utf8');
+    const motion = text.includes('  - "../../skills/motion-design"\n');
+    for (const n of held) {
+      assert.equal(
+        text.includes(`  - "../../skills/external/${n}"\n`), motion, id + n);
+    }
+    if (motion) {
+      assert.ok(text.indexOf('external/_bridge')
+        < text.indexOf('external/explainer-default'), id);
+    }
+  }
 });

@@ -15,19 +15,19 @@ description: >-
 ## What motion design is for
 
 Used by the graphic designer, the creative director and the social
-media manager. What it makes depends on the subject:
+media manager. The route and the bar:
 
-- **Software, a service, an offer, an announcement, a figure**: motion
-  graphics can be the whole finished piece, held to category references.
-- **A physical product, food, a place or a person**: the subject comes
-  from real or photoreal picture material (the client's photographs or
-  footage, or [media-generation](../media-generation/SKILL.md)), and
-  motion design dresses and assembles it.
-- **The failure**: a drawn stand-in for a subject that must be seen for
-  real, and craft below the references; such a piece drawn in code is a
-  sketch, unless illustration is the brand's documented style. Correct
-  measures are the floor, never the answer to "would the category's
-  leader publish this" (code-or-generation.md).
+- **The route is the agent's choice for the job**: code (the studio,
+  Canvas, SVG, Three.js, WebGL and GLSL, HyperFrames, Blender), filmed
+  or photographed material and [generation](../media-generation/SKILL.md)
+  are routes among each other. None is a sketch by nature; a client's
+  own product, place or person is shown as it is (compliance).
+- **What is judged**: the result beside its references. Would the five
+  leading companies of the client's field put it on their own page
+  (code-or-generation.md)? Correct measures are the floor.
+- **Cheap or finished, on any route**: weight and physics, light,
+  shadow, material, depth of field, motion blur, pacing, easing, edges,
+  colour, finish. No craft score without a viewer or a person.
 
 Pointed to, never restated: title timing and Arabic lettering
 ([video-editing](../video-editing/SKILL.md) `motion-and-titles.md`,
@@ -122,12 +122,8 @@ only a person can confirm is marked. A reviewed render has a fault list
   movement, 3D, filtered 2D and charts in a page.
 - [FFmpeg and editly](tool-ffmpeg-assembly.md): read when cutting,
   grading, mixing, compositing or exporting.
-- [Studio catalogue](studio-catalogue.md): read when composing a piece
-  from the product's own studio components; family files:
-  [type in motion](studio-catalogue-type-in-motion.md),
-  [type in motion, part 2](studio-catalogue-type-in-motion-2.md),
-  [picture](studio-catalogue-picture.md),
-  [brand](studio-catalogue-brand.md).
+- [Studio catalogue](../studio-catalogue/SKILL.md): read when composing a
+  piece from the product's own studio: components, joins, camera, finish.
 - [The motion specification](motion-specification.md): read when
   writing the document that carries out a script and brand sheet.
 - [Measuring a render](measuring-a-render.md): read before judging

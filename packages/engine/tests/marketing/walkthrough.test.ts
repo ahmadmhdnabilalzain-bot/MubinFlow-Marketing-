@@ -14,6 +14,8 @@ import type { Alter, Id, Settings } from "./walkthrough-kit";
 import { walk } from "./walkthrough-run";
 import type { Walk } from "./walkthrough-run";
 import { classOf, decide, recordOf } from "./walkthrough-standing";
+import { PICTURE, VIDEO, walkPieces } from "./walkthrough-piece";
+import { marketingCarriesArabic } from "../../src/marketing/arabic";
 
 const major = (regulated: boolean) => marketingIsMajor({ firstStrategy: true,
   changesPositioning: false, budgetChange: 0, regulatedSector: regulated,
@@ -197,3 +199,97 @@ describe("the walk fails when one step is altered", () => {
       .toMatchObject({ artifact: reviewed, code: "not-reviewer" });
   });
 });
+
+describe("walk: a released calendar with a video slot and a picture slot",
+  () => {
+    const VIDEO_CHAIN = ["creative-brief", "copy-deliverable", "video-brief",
+      "production-plan", "video-deliverable"];
+    const PICTURE_CHAIN = ["creative-brief", "copy-deliverable",
+      "design-deliverable"];
+    const keyed = (w: ReturnType<typeof walkPieces>, key: string) =>
+      w.docs.filter((_d, i) => w.keys[i] === key);
+    const startsOf = (w: ReturnType<typeof walkPieces>, key: string) =>
+      w.starts.filter((x) => x.endsWith(`/${key}`))
+        .map((x) => x.split("/")[0]);
+    const both = once(() => walkPieces({ language: "both" }));
+
+    it("starts the video's five documents in order of work", () => {
+      expect(startsOf(both(), VIDEO)).toEqual(VIDEO_CHAIN);
+      expect(startsOf(both(), PICTURE).sort())
+        .toEqual([...PICTURE_CHAIN].sort());
+    });
+    it("gives each document its reviewers and its signer", () => {
+      for (const d of both().docs) {
+        const e = MARKETING_ARTIFACTS.find((a) =>
+          a.id === d.envelope.artifact);
+        const by = d.envelope.reviews.map((r) => r.by);
+        const arabic = marketingCarriesArabic(JSON.stringify(d.body));
+        for (const r of e?.reviewers ?? []) {
+          if (r !== "arabic-editor" || arabic) {
+            expect(by, d.envelope.artifact).toContain(r);
+          }
+        }
+        if (arabic) expect(by, d.envelope.artifact).toContain("arabic-editor");
+        expect(d.envelope.signOff?.by ?? null, d.envelope.artifact)
+          .toBe(e?.signOff);
+      }
+    });
+    it("ends waiting for the client's approval of the video", () => {
+      const w = both();
+      expect(w.waiting.map((x) => `${x.kind} ${x.artifact} ${x.key}`))
+        .toContain(`client-approve video-deliverable ${VIDEO}`);
+      expect(w.waiting.every((x) => x.by === "client"
+        || x.by === "person")).toBe(true);
+      expect(w.docs.some((d) => d.envelope.status === "released"))
+        .toBe(false);
+      const v = keyed(w, VIDEO).find((d) =>
+        d.envelope.artifact === "video-deliverable");
+      expect(v?.envelope.status).toBe("signed-off");
+      expect(v?.envelope.clientApproval).toBeUndefined();
+    });
+    it("starts no video document for the picture, nor a design for it",
+      () => {
+        const none = startsOf(both(), PICTURE);
+        for (const a of ["video-brief", "production-plan",
+          "video-deliverable"]) expect(none).not.toContain(a);
+        expect(startsOf(both(), VIDEO)).not.toContain("design-deliverable");
+      });
+    const stuck = (alter: Parameters<typeof walkPieces>[0]["alter"],
+      language: "both" | "en" = "both") =>
+      startsOf(walkPieces({ language, alter }), VIDEO);
+    it("starts no plan when the video brief's signer is skipped", () => {
+      expect(stuck({ skipSignOff: "video-brief" })).toEqual(
+        ["creative-brief", "copy-deliverable", "video-brief"]);
+    });
+    it("starts no deliverable when the plan's signer is skipped", () => {
+      expect(stuck({ skipSignOff: "production-plan" }))
+        .not.toContain("video-deliverable");
+    });
+    it("starts no deliverable when the plan's reviewer is skipped", () => {
+      expect(stuck({ skipReview: { artifact: "production-plan",
+        by: "social-media-manager" } })).not.toContain("video-deliverable");
+    });
+    it("asks the client for nothing before the video is signed", () => {
+      const w = walkPieces({ language: "both",
+        alter: { skipSignOff: "video-deliverable" } });
+      expect(w.waiting.map((x) => `${x.kind} ${x.artifact}`))
+        .not.toContain("client-approve video-deliverable");
+    });
+    it("holds the Arabic video for the sheet, not the English one", () => {
+      expect(stuck({ without: ["arabic-brand-sheet"] }))
+        .toEqual(["creative-brief"]);
+      expect(stuck({ without: ["arabic-brand-sheet"] }, "en"))
+        .toEqual(VIDEO_CHAIN);
+      const w = walkPieces({ language: "both",
+        alter: { without: ["arabic-brand-sheet"] } });
+      expect(w.blocked.some((b) => b.key === VIDEO
+        && b.why.includes("arabic-brand-sheet"))).toBe(true);
+      expect(startsOf(w, PICTURE).sort()).toEqual([...PICTURE_CHAIN].sort());
+    });
+    it("starts no copy, design or video without the direction", () => {
+      const w = walkPieces({ language: "en",
+        alter: { without: ["creative-direction"] } });
+      expect(w.starts.map((x) => x.split("/")[0]).sort())
+        .toEqual(["creative-brief", "creative-brief"]);
+    });
+  });

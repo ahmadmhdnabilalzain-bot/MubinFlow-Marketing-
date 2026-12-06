@@ -150,6 +150,25 @@ export function filesContract(make: () => Promise<{
         expect(MarketingFileRef.safeParse(r.ref).success).toBe(true);
         expect(await files.read(A, r.ref)).toEqual({ ok: true, bytes });
       });
+    it("limits a file by its purpose: 8 MiB, and 256 MiB for media",
+      async () => {
+        const { files } = await make();
+        const MiB = 1024 * 1024;
+        const big = (n: number) => new Uint8Array(n);
+        const put = (purpose: string, n: number) => files.put(A,
+          { purpose: purpose as never, bytes: big(n) });
+        expect((await put("logo", 8 * MiB)).ok).toBe(true);
+        expect(await put("logo", 8 * MiB + 1))
+          .toMatchObject({ code: "invalid-input" });
+        expect(await put("master", 8 * MiB + 1))
+          .toMatchObject({ code: "invalid-input" });
+        const m = (await put("media", 256 * MiB)) as any;
+        expect(m.ok).toBe(true);
+        expect(((await files.read(A, m.ref)) as any).bytes.length)
+          .toBe(256 * MiB);
+        expect(await put("media", 256 * MiB + 1))
+          .toMatchObject({ code: "invalid-input" });
+      }, 120_000);
     it("refuses a purpose or a type it does not know", async () => {
       const { files } = await make();
       expect(await files.put(A, { purpose: "nonsense" as never, bytes }))

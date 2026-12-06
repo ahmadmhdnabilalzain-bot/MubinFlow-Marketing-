@@ -4,6 +4,12 @@ import type { Lang } from './props';
 
 export type StyleValue = string | number;
 
+/** SVG elements, built in the SVG namespace by the page. */
+export const SVG_TAGS = ['svg', 'g', 'path', 'rect', 'circle', 'line',
+  'defs', 'linearGradient', 'radialGradient', 'stop', 'mask',
+  'clipPath'] as const;
+export type SvgTag = typeof SVG_TAGS[number];
+
 export interface Grade {
   lift: number;
   gamma: number;
@@ -14,12 +20,14 @@ export interface Grade {
 export interface StudioNode {
   /** Unique within the clip: the page matches elements by it. */
   key: string;
-  tag: 'div' | 'span' | 'img' | 'canvas';
+  tag: 'div' | 'span' | 'img' | 'canvas' | SvgTag;
   style?: Record<string, StyleValue>;
   text?: string;
   lang?: Lang;
   dir?: 'ltr' | 'rtl';
   src?: string;
+  /** SVG nodes: attributes, e.g. d, viewBox, fill, offset. */
+  attrs?: Record<string, string | number>;
   /** Text that is read: kept inside the safe zone and measured. */
   ink?: boolean;
   grade?: Grade;

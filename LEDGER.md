@@ -1307,3 +1307,213 @@ Technical rulings; the owner can overrule any of them.
 - **No pull request** is opened unless the owner says "open the
   pull request" (section 2, 3d), whatever a session's own defaults
   say.
+
+### 4ai. Text over a picture: the floating plate is withdrawn (lead, 2026-12-06)
+
+The lead rendered the studio's two sample pieces and read full-size
+frames. The lettering is clean in both scripts and the measured
+contrast passes. The eye sees a grey, feathered box laid on the
+photograph behind each text block, and a local blur that smears part
+of a building and leaves the rest sharp. A leading brand does not
+protect its type that way. The pieces are not shown to the owner.
+
+- **A component no longer lays its own plate on a picture.** The
+  soft plate of round 2 stops being the default and is then
+  removed. Measured contrast behind the ink stays as the floor, on
+  the rendered frame.
+- **What protects type instead, least first:** placing the block
+  where the picture is calm; a pull of the whole picture's exposure
+  while the text is on; a ramp anchored to a frame edge, long, with
+  no visible end, in the picture's own dark tone; the whole picture
+  thrown out of focus by the camera; a card that is a designed
+  object (radius, padding from the type scale, a brand colour, a
+  soft shadow). Never a feathered box floating in a picture, never
+  a local blur.
+- **Who decides:** the writer of the composition picks the
+  treatment; the renderer measures the rest frame of every text
+  clip before a render and refuses a piece under the floor, naming
+  the treatments that would lift it.
+- **Where it is built:** the ramp and the pull in the picture
+  family, the defocus in the camera family, the card in the brand
+  family, the removal of the plate in each family that owns a
+  component using it, the measuring pass with the renderer's speed
+  unit.
+- **The existing lower third and end card** are redrawn by the
+  brand family: the first is a flat black box today, the second a
+  block that sits high in an empty frame.
+
+### 4aj. The agents hold the skills; the module proves it (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-33.md`. He gave the
+client's address again (kept outside the repository), said he had
+seen no generated piece, sent six public links to skills and tools
+for motion graphics, and asked two things.
+
+- **What he shares is for the agents, not for the lead's session.**
+  A skill or a tool counts only when the product's own agents have
+  it (4ad). The path is in the product: a shared repository is
+  vetted for its licence and its safety; what passes is brought in
+  at a fixed version with its notice and attached by data to the
+  agents that should hold it, and their files are generated from
+  that data; a program it needs goes into the render service behind
+  a tool; a test runs the agent with only the product's files and
+  shows the skill in use.
+- **The client's piece is made by the module, and comes with its
+  record.** Not by the lead and not by a worker beside the product.
+  Each agent runs from its own file with only the product's
+  knowledge and tools. The record shows, agent by agent, what it
+  was given, what it made, what it returned or refused, who signed,
+  every tool it used, the time and the cost, down to the exact
+  file. The lead writes, edits and repairs none of it: a piece
+  touched by hand is no longer proof.
+- **The lead's reading of where this leaves the plan.** No agent of
+  the module had been run against a model: the runner was a later
+  unit. It comes first now (R2, `docs/briefs/s3-r2-runner.md`),
+  then the media adapter on the studio, a viewer on sampled frames,
+  a store that survives a restart, a driver that enters only the
+  decisions a person has made, and the page that shows a run. The
+  bringing-in of shared skills follows P1, which changes the same
+  generator.
+- **Expectation stated to the owner.** The first run proves the
+  chain; its film will be as good as the studio is on that day. The
+  record says plainly where the module falls short, its own quality
+  gate included.
+- **Where the agents run for now.** On the headless Claude Code
+  already on the machine, signed in, with nothing of the session
+  loaded. The hosted platform (R1) and a key through the secure
+  form follow when the owner chooses.
+- **The run's data** (the client's material, the documents, the
+  piece, the record) stays outside the repository.
+
+### 4ak. The shared skills, read; a scene route; GSAP (lead, 2026-12-06)
+
+A worker read the six links of direction 33 and the twelve
+repositories they lead to: each licence file, the skills' own text
+and their scripts, nothing installed or run. The lead's rulings:
+
+- **They help, and they agree with each other.** The strong ones
+  work one way: the agent writes one page per piece that can show
+  any moment of the film when asked; a headless browser captures
+  it with sub-frames averaged for motion blur; springs are solved
+  exactly; the camera's zoom moves in its logarithm; the agent
+  looks at stills and a draft before the final; sound is measured.
+  The studio already captures, blurs and encodes the same way.
+- **A scene route joins the component route** (unit SC1,
+  `docs/briefs/s3-sc1-scene-route.md`). The render service takes a
+  page an agent wrote, under the page contract those skills teach,
+  with the studio's motion core offered inside the page. This
+  takes back one line of the studio design, which had refused
+  animation written per piece: the owner's list in 4ae (Canvas,
+  SVG, Three.js, WebGL and GLSL, renderers of the HyperFrames
+  kind) is that way of working, and the product's agents are to
+  have it. Parts of a scene that prove themselves become
+  components.
+- **What comes into the product for the agents**, each at a fixed
+  version with its notice, attached by data to the media agents
+  (4aj): the skills under the MIT licence that teach the rebuilt
+  interface filmed up close, the launch-film rules (one shape that
+  is never cut, edges on different springs, a driven cursor, a
+  check per beat), the measured sound pass with its sounds under
+  CC0, and the timing tables. Their text is kept; a short note of
+  our own says which product tool stands for each command they
+  name.
+- **What stays out, and why:** a line that sends a usage note to a
+  vendor; advice to download clips or faces from the web; an
+  instruction to rewrite a project's rule file; an instruction to
+  read a client's database; sounds and music whose terms forbid
+  bundling; hosted services of vendors; anything not read to the
+  end. Remotion stays out (a company licence; the owner's
+  decision, recommended against).
+- **GSAP, corrected.** Its licence today allows commercial use at
+  no charge and has no clause about fees or servers; the old
+  reading in this ledger and the packs is out of date. What it
+  forbids is use inside a tool that lets users build animations
+  without code in competition with its owner. A service that takes
+  a brief and returns a film is little exposed; a doubt remains if
+  clients ever edit animations in our screens. It stays out of the
+  renderer, because the product's own core does the work and the
+  doubt then never arises; the packs' wording is corrected to say
+  why.
+- **Not covered by any of them:** real light, soft shadow, depth
+  of field and grade. Those remain the 3D renderer's and the
+  finish family's work.
+
+### 4al. The path of one piece through the module (lead, 2026-12-06)
+
+A worker traced, read-only, how one video for one client would
+travel from intake to the client's approval. The core as it stood
+could not carry it, with or without a runner. The lead's rulings,
+each a technical call the owner can overrule:
+
+- **Three gaps, found by reading.** No rule starts the documents of
+  a video: a released content calendar starts the creative brief,
+  the copy and the design of each slot, and the comment in the
+  code says the per-piece data is missing. No agent can hand a
+  film to a renderer: the tools carry short text. No agent is
+  given what the client supplied at intake, nor what a render
+  looks like.
+- **A piece starts where the calendar says.** The order-of-work
+  data gains the per-piece documents, by the kind of content a
+  slot holds. A video slot calls for the creative brief, the copy,
+  the video brief, the production plan and the video deliverable.
+  The list in code is generated from that data. The conditions
+  "the piece is a video", "the piece carries Arabic" and "the
+  asset carries copy" are read from the released calendar's slot,
+  so the needs that hang on them hold (unit W1).
+- **Two more tools, ten in all** (unit T9). `intake_read` gives the
+  onboarding agent and the account manager what the client entered
+  and attached, as data; every other agent learns the client from
+  the signed brief, as before. `media_render` lets the maker of a
+  piece send a scene, a studio composition or a 3D shot to the
+  render service for stills, a draft or the final, and returns the
+  measures and the frames; the final is analysed and put to the
+  viewer by the host, and the deliverable may cite only a file the
+  host rendered for that piece. Renders are counted and bounded as
+  data; a paid generation keeps the two-attempt rule of 4k.
+- **The viewer for now is a model that sees frames and does not
+  hear.** It answers the questions about sound as not answered,
+  and the rules then hold the piece for the client, which is what
+  should happen.
+- **Arabic on screen** is set by the renderer only, needs the
+  Arabic brand sheet and the editor's review, and waits for a
+  person's look at the frames; no spoken Arabic in the first
+  piece.
+- **The adapters** live in folders of their own: the runner (R2),
+  the scene route (SC1), media on the studio, the viewer, a store,
+  files and audit on disk, a reader for intake files, a driver
+  that enters only decisions a named person made, and the page
+  that shows a run.
+- **Each unit that decides something for a client** (W1, T9) is
+  read by an independent session before it is merged.
+
+### 4am. The media maker runs on Fable 5.2, as a test (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-34.md`. The agent that
+makes the media, the graphic designer, is set to `claude-fable-5-2`
+in `org/runtime.json` for the test run; its file is generated from
+that. Every other agent keeps its model. The run record names the
+model that served each step, so the test can be compared with a
+run on the earlier setting.
+
+### 4an. The first run: expert decides, one week, the why (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-35.md`.
+
+- **Approvals.** For this run the client has chosen "let the
+  expert decide": the client's approvals are given in advance, and
+  the decisions file records each as given by the owner on this
+  date under that choice. Nothing is published; the connectors
+  stay demo.
+- **One week, not a month.** The plan is made as the product makes
+  it, and the content shown to the owner is one week's worth.
+- **What the record must answer, in plain words:** whether it
+  reads as an agency running on its own; how each decision was
+  reached; what the competitor study found and who found it; where
+  the idea of each piece came from; who approved it; who wrote the
+  copy, and on what basis. Every answer is drawn from the
+  documents and the agents' own records, never written for them.
+- **The lead examines every part** of the run and says where it
+  falls short.

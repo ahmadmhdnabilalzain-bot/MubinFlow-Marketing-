@@ -29,7 +29,7 @@ export function marketingMoveFacts(env: MarketingToolEnv, v: MarketingView,
   const e = marketingCatalogueEntry(d.envelope.artifact);
   const arabic = marketingCarriesArabic(JSON.stringify(d.body));
   return { today: v.today, major, newerSignedOff: false,
-    requiredReviewers: marketingRequiredReviewers(
+    carriesArabic: arabic, requiredReviewers: marketingRequiredReviewers(
       (e?.reviewers ?? []) as MarketingAgentId[], v.scope, arabic) };
 }
 
@@ -76,13 +76,13 @@ export async function marketingFindDoc(ops: MarketingStoreOps,
     .localeCompare(a.record.period ?? ""))[0]) ?? null;
 }
 
-// engine: missing. Until the status machine takes the Arabic editor as
-// a reviewer of any document that carries Arabic, the host refuses the
-// sign-off of one the editor has not reviewed. (contract: missing: the
-// envelope refuses a review by an agent its row does not list, so the
-// editor's review cannot be stored for such a document yet.)
+// The host names the refusal of a sign-off the Arabic editor has not
+// reviewed, ahead of the engine's own "reviews missing".
+// What the editor made is its own reading: no review by it is asked.
 function arabicUnreviewed(env: MarketingToolEnv, d: Doc): boolean {
-  return marketingCarriesArabic(JSON.stringify(d.body))
+  return marketingCatalogueEntry(d.envelope.artifact)?.producer
+    !== MARKETING_ARABIC_EDITOR
+    && marketingCarriesArabic(JSON.stringify(d.body))
     && !d.envelope.reviews.some((r) => r.by === MARKETING_ARABIC_EDITOR);
 }
 

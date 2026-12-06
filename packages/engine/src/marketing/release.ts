@@ -153,8 +153,10 @@ export const MARKETING_REPLY_CLASS_IDS: readonly string[] = [
   "moderate-comment-in-listed-classes",
 ];
 const REPLYING: readonly string[] = ["reply", "moderate"];
+const OPERATIONS = MARKETING_PAYLOAD_OPERATION as Record<string,
+  string | null>;
 const replyingType = (t: string) => REPLYING.includes(
-  (MARKETING_PAYLOAD_OPERATION as Record<string, string | null>)[t] ?? "");
+  Object.hasOwn(OPERATIONS, t) ? OPERATIONS[t] ?? "" : "");
 
 /** True when an action replies or moderates: its payload type maps to
  * that operation; or its class is one of `MARKETING_REPLY_CLASS_IDS`;
@@ -169,8 +171,9 @@ export function marketingIsReplying(classId: string,
   }
   if (payloadType !== undefined && replyingType(payloadType)) return true;
   if (MARKETING_REPLY_CLASS_IDS.includes(classId)) return true;
-  const map = (MARKETING_CLASS_PAYLOADS as Record<string,
-    readonly { payload: string }[] | undefined>)[classId] ?? [];
+  const own = MARKETING_CLASS_PAYLOADS as Record<string,
+    readonly { payload: string }[] | undefined>;
+  const map = Object.hasOwn(own, classId) ? own[classId] ?? [] : [];
   return payloadType === undefined
     && map.some((x) => replyingType(x.payload));
 }

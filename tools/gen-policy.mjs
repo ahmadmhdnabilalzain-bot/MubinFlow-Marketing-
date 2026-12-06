@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WIDTH, constant, zodEnum } from './lib/render.mjs';
 import { generateProduct, PRODUCT_PATH } from './lib/gen-product.mjs';
+import { generatePieces } from './lib/pieces.mjs';
 
 import { build as buildDocs, staleFiles, DIR } from './gen-product-policy.mjs';
 
@@ -130,6 +131,22 @@ function lifecycleRow(stage, a, id) {
   return row;
 }
 
+function pieceConstants(stages) {
+  const p = generatePieces(stages);
+  return [
+    '/** The content types of each kind of slot of a calendar. */',
+    constant('MARKETING_PIECE_KINDS', p.kinds),
+    '/** The conditions a slot of each kind declares of its piece. */',
+    constant('MARKETING_PIECE_DECLARES', p.declares),
+    '/** The conditions the language of a slot declares of its piece. */',
+    constant('MARKETING_PIECE_LANGUAGES', p.languages),
+    '/** The documents a slot of each kind starts, in order of work. */',
+    constant('MARKETING_PIECE_DOCUMENTS', p.documents),
+    '/** The documents each campaign of a released paid plan starts. */',
+    constant('MARKETING_CAMPAIGN_DOCUMENTS', p.campaign),
+  ];
+}
+
 export function generateLifecycle(catalogue, stages) {
   const known = new Set(catalogue.artifacts.map((a) => a.id));
   const rows = {};
@@ -159,6 +176,7 @@ export function generateLifecycle(catalogue, stages) {
     constant('MARKETING_LIFECYCLE', rows),
     '/** The order of work in each stage. */',
     constant('MARKETING_ORDER', order),
+    ...pieceConstants(sorted),
   ].join('\n');
   assertWidth(text);
   return text;

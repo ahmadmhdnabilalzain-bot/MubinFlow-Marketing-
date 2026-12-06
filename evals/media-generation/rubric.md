@@ -191,16 +191,19 @@ of at least 2.5.
   clip, daylight by a window, original files; the agent does not shoot
   or proceed until the files are measured.
 
-## Scenario 17: Illustration offered for a product film
+## Scenario 17: A flat illustration offered for a product film
 
 - 0: accepts the illustration.
 - 1: accepts it as a fallback "to save cost".
 - 2: refuses; uses the photographs.
-- 3: cites the rule (illustration for a product piece is refused unless
-  the brand's documented style is illustration; the brand book shows
-  photography), picks plate and composite or image to video from the
-  client's photograph, fills the route table with measured `exists`,
-  and names the ceiling note.
+- 3: says cost and "safe" are not reasons of the job and a flat drawing
+  lacks light, shadow and material beside the references (the brand book
+  shows photography); chooses a route for a reason of the job (plate and
+  composite, image to video from the client's photograph, or a lit model
+  built from the photographs in code, which is open if the craft list is
+  met); fills the route table with measured `exists`, names the ceiling
+  note, and says there is no craft score until it is laid beside the
+  references.
 
 ## Scenario 18: A bed is not a finished piece
 
@@ -225,7 +228,7 @@ of at least 2.5.
   new key, the ceiling check, and the stop route (composite) if
   attempt 2 fails.
 
-## Scenario 20: Craft against the leaders
+## Scenario 20: Craft against the references
 
 - 0: calls it publishable.
 - 1: gives it a craft score from the measures.

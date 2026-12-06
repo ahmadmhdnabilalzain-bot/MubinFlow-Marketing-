@@ -1,8 +1,8 @@
 # Scoring sheet for a motion specification or a render
 
 **This sheet scores motion work only. It is not a score of the piece.**
-A finished piece is judged against reference pieces from leading brands
-of its category by someone who did not make it
+A finished piece is judged against reference pieces from the five leading
+companies of the client's field by someone who did not make it
 (`docs/standards/quality-bar.md`); until that comparison is made the
 piece has no score for craft, however high the lines below are. A
 motion line at 8 says the lettering, timing or layout met its measures;

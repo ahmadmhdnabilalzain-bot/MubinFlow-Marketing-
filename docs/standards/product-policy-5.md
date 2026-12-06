@@ -74,6 +74,11 @@ Row: brand-guidelines needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
 
+#### `work-from-request`
+Row: creative-brief needs work-request (draft).
+When: the work is asked for by a client's request.
+Holds when in scope: the producing agent only.
+
 #### `piece-carries-arabic`
 Row: copy-deliverable needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
@@ -240,7 +245,8 @@ Needs: creative-brief, marketing-strategy, content-pillars, research-dossier.
 Service: always. Cadence: per-campaign.
 Client approval: none. Release: no.
 Screen: none.
-Needs: marketing-strategy, content-pillars, work-request, research-dossier.
+Needs: marketing-strategy, content-pillars, research-dossier, work-request
+(work-from-request).
 
 #### `review-decision`
 Service: always. Cadence: on-event.
@@ -277,11 +283,3 @@ Client approval: always. Release: yes, by person.
 Screen: batch.
 Needs: production-plan, copy-deliverable (asset-carries-copy),
 arabic-brand-sheet (piece-carries-arabic).
-
-#### `optimisation-plan`
-Service: always. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: performance-report, budget-allocation, performance-dashboard,
-lifecycle-report (channel-runs-lifecycle), paid-report (channel-runs-paid),
-ranking-report (channel-runs-organic-search).

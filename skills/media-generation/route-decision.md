@@ -1,67 +1,69 @@
 # The route decision, before anything is generated
 
 Read before the first request of any piece. The bar is not a checklist:
-a piece passes only if a brand that leads its category could publish it
-beside its own work (`docs/standards/quality-bar.md`). How a piece is
-made decides its ceiling. A product film drawn wholly in code is a
-sketch of the idea, never the finished work, unless illustration is
-the brand's own documented style.
+a piece passes only if the five leading companies of the client's field
+in the world would put it on their own page (`docs/standards/quality-bar.md`).
+The route is the agent's choice for the job, and no route is a sketch
+by nature. What is judged is the result beside its references; how it
+is made decides its ceiling only through its craft: movement that obeys
+weight and physics; light, shadow and material; depth of field; motion
+blur; pacing and easing; clean edges; colour and finish. A piece that
+lacks these is not finished, on any route. Until a viewer or a person
+has laid it beside its references it has no score for craft.
 
 ## The table the agent fills and keeps with the piece
 
 Write it on the sheet header as `route_table` (request-sheet.md). One
-row per piece. Done when every cell is filled and the route cell
-follows the rules below. The route is chosen by subject.
+row per piece. Done when every cell is filled and the route cell gives
+a reason of the job.
 
-- `must_show`: a physical product, food, a place or a person; or
-  software, a service, an offer, an announcement or a figure.
+- `must_show`: what the piece must show (a product, food, a place, a
+  person, software, a service, an offer, an announcement, a figure).
 - `exists`: the client's product photographs (count, sharpness,
   light), client footage, a brand book (name its page or file),
   licensed stock the host holds. Measured by the analysis, not guessed.
 - `route`: one of the five below.
-- `why`: one line from the rules.
+- `why`: one line, a reason of the job.
 - `ceiling_note`: what this route cannot reach.
 
-## Reading the table: by subject
+## Reading the table: every route open for every subject
 
-A physical product, food, a place or a person needs real or photoreal
-picture material: routes 1 to 4. Software, a service, an offer, an
-announcement or a figure may be motion graphics throughout (route 5)
-and still be finished work, judged against its references. The
-code-rendering tools assemble, letter and dress any route; which tool
-fits the job is chosen from `skills/motion-design/toolbox.md`, not
-here. [judgment]
+The subject does not decide the route; what the piece must show, and
+what it needs, does. The code tools (the studio, HTML5 Canvas, SVG,
+Three.js, WebGL and GLSL, HyperFrames, Blender) also assemble, letter
+and dress any route; which tool fits is chosen from
+`skills/motion-design/toolbox.md`, not here. [judgment]
 
-1. **Client footage.** Real footage of the product, place or person
-   exists and is usable. Route: client footage, edited and lettered.
-   Nothing is generated except what the footage lacks (a sound
-   effect, a title card from the renderer).
-2. **Client photographs animated or composited into generated
-   scenes.** Good product photographs exist and the piece needs a
-   scene around the product. Route: plate and composite, or image to
-   video from the client's own photograph (product-fidelity.md).
-3. **Photoreal generated shots built on the client's product pictures
-   as references.** Photographs exist but the shot cannot hold the
-   photograph as it is (the product in use, in a hand, poured). Route:
-   reference-based generation, with the product-fidelity gates. It is
-   the riskiest route for a printed pack, so it comes after 1 and 2.
-4. **Filmed stock.** The idea needs a filmed shot with no client
-   product where the pack or label must be seen (a street, a sky, a
-   kitchen, a crowd, hands at a task). Route: licensed stock the host
-   holds, with the rules below. Where no suitable stock exists, a
-   generated plate (route 3 without a product).
-5. **Motion graphics or illustration.** The subject is software, a
-   service, an offer, an announcement or a figure; or the brand's
-   documented style is illustration. Route: the renderer, from the
-   client's files, with the tools in the motion-design toolbox.
+1. **Client footage.** Good at: the real product, place or person in
+   motion, with real light. Poor at: a shot nobody filmed. Edited and
+   lettered; nothing is generated except what the footage lacks.
+2. **Client photographs animated or composited.** Good at: the
+   product exactly as it is, with a scene built around it. Poor at:
+   the product in use, in a hand, poured. Plate and composite, or
+   image to video from the client's own photograph
+   (product-fidelity.md).
+3. **Generated shots built on the client's pictures as references.**
+   Good at: shots no one filmed, in the product's likeness. Poor at:
+   a printed pack or label, text, exact repeats. It is the riskiest
+   route for a printed pack, so it comes after 1 and 2 there.
+4. **Filmed stock.** Good at: context with no client product (a
+   street, a sky, a kitchen, a crowd, hands at a task). Poor at:
+   the client's own pack or label. Licensed stock the host holds,
+   with the rules below; a generated plate where none suits.
+5. **Code.** The studio, Canvas, SVG, Three.js, WebGL and GLSL,
+   HyperFrames, Blender, from the client's files. Good at: exact
+   things (words, prices, figures, logos), software, offers,
+   lit and shaded three-dimensional scenes, physics simulation (things
+   that fall, pour, collide, settle), repeats in many sizes. Poor at:
+   natural human motion, faces, animals, anything with no simulation
+   or rig built for it. At the level of the references when the craft
+   list above is met, and expected to be.
 
-Rules that override the table:
+Rules that apply to the table:
 
-- A physical product, food or place piece whose route comes out as
-  illustration or wholly code-drawn is refused unless the brand's
-  documented style is illustration. Cite the brand book page.
-  Without it the route is 1 to 4, or the piece is held for pictures
-  (below).
+- A piece whose route is illustration or flat drawing is finished work
+  only where the brand's documented style is illustration (cite the
+  brand book page); otherwise it is judged on the craft list.
 - A person's likeness needs consent on file whatever the route
   (never-in-a-request.md).
 - Words, prices and logos are laid on by the renderer on every route.
@@ -109,9 +111,11 @@ Rules for use:
     feel like one film is for the viewer if sure, otherwise a
     person.
 
-## No usable picture of the product: the piece is not made
+## No usable picture of the client's product: the piece is not made
 
-Do not make a product, food or place piece from a description. Stop,
+The client's own product, food or place is shown as it is, so on any
+route (code, generation, composite) its look comes from the client's
+pictures and files, never from a description. Stop,
 hold the piece, and send the gap to the client as a request for
 pictures. The account manager sends it (the agent drafts):
 
@@ -140,15 +144,17 @@ pictures of the product. Here is exactly what to take on a phone."
 
 - Choosing models comes after this table, never before
   (choosing-models.md).
-- A route of illustration for a real product that was chosen "to be
-  safe" is the failure this file exists to prevent: the owner scored
-  such a sample 2 out of 10.
+- The fault of the first samples was the craft of the render (things
+  that fell without weight, flat shapes with no light or material, no
+  motion blur or depth, stiff timing), not the route. A cheap render is
+  the failure this file exists to prevent, on any route.
 - A route in the table never changes after a failure to rescue a
   piece with a cheaper one; a fallback follows fallbacks.md.
 
 ## Failure modes
 
 - Filling `exists` from the brief's words instead of measured files.
-- Choosing illustration because no picture exists.
+- Choosing a route to avoid asking the client for pictures.
+- Delivering a render that lacks the craft list, whatever its route.
 - Generating a product from a description "to start".
 - Treating stock as a route for the client's own product.

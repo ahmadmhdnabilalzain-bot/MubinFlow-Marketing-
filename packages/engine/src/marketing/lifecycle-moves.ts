@@ -100,8 +100,11 @@ function inReview(d: D, e: Entry, f: F): Out {
   const done: readonly string[] = d.reviewedBy ?? [];
   const asked: readonly string[] = d.requiredReviewers ?? f.requiredReviewers
     ?? e.reviewers;
-  const row = e.reviewers.filter((r) => asked.includes(r));
-  const wanted = d.carriesArabic === true && !row.includes(ED as never)
+  // What the editor wrote needs no review of its Arabic by the editor.
+  const own = e.producer === ED;
+  const row = e.reviewers.filter((r) => asked.includes(r)
+    && !(own && r === ED));
+  const wanted = d.carriesArabic === true && !own && !row.includes(ED as never)
     ? [...row, ED] : row;
   const pending = wanted.filter((r) => !done.includes(r));
   if (pending.length > 0) return pending.map((r) => step(d, "review", r));
@@ -179,13 +182,6 @@ function unshown(d: D): string | null {
     : "The class that shows this document is outside the product.";
 }
 
-/** True when the document is one the Arabic editor writes and is still
- * being written or reviewed. */
-function editorIsAuthor(d: D): boolean {
-  return marketingCatalogueEntry(d.artifact)?.producer === ED
-    && ["draft", "changes-requested", "in-review"].includes(d.status);
-}
-
 function waiting(steps: readonly MarketingStep[]): string {
   return steps.map((s) => `${s.kind} by ${s.by}`).join(", ");
 }
@@ -211,11 +207,6 @@ function movesFor(d: D, f: F):
   const service = marketingServiceOf(d.artifact);
   const inScope = service !== undefined && f.scope.includes(service);
   const blocked: MarketingBlocked[] = [];
-  const writer = d.carriesArabic === true && editorIsAuthor(d);
-  if (writer) {
-    return { steps: [], blocked: [{ ...id, why: "The Arabic editor is the "
-      + "author, so cannot review the Arabic it carries." }] };
-  }
   const barred = marketingIsPaidArtifact(d.artifact)
     ? marketingPaidReason(f.paidAdvertising) : null;
   if (barred !== null) {

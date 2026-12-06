@@ -164,37 +164,100 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 ## Next step
 
 Stage 3, part 3A (the core, with no network) is on this branch and
-`npm run check` exits 0: contract 2592 tests, engine 1474, marketing
-999, tools 381, 29 packs.
+`npm run check` exits 0: contract 2592 tests, engine 1484, marketing
+1004, engine 1545 and marketing 1104 since W1 and T9; studio 633,
+runner 30, host-file 45, 3D 30, tools 422, 29 packs.
 
 - **In hand under the new lead (since 2026-12-06, `LEDGER.md` 4ag
   and 4ah).** Five units, each a Sonnet sub-session or agent on its
   own branch and its own files; a unit is merged here only after
   the lead has read its diff, re-run its checks and, for media,
   looked at its frames:
-  - E7, `claude/s3-e7-own-keys`: the full check could fail with the
-    random seed of one engine property test; the fix and a fixed
-    list in the fuzz tests.
-  - P1, `claude/s3-p1`: families as folders; joins, camera and
-    finish as scene-level kinds; SVG nodes; the catalogue as its
-    own generated skill (`docs/briefs/s3-p1-studio-plumbing.md`).
-  - F7a, `claude/s3-f7a`, the motion core, and F7b, `claude/s3-f7b`,
-    the sound engine (`docs/briefs/s3-f7-core-and-sound.md`).
+  - E7 is MERGED: the full check could fail with the random seed
+    of one engine property test; lookups by a document's own keys,
+    and a fixed list of names in every fuzz test.
+  - P1 is MERGED: families as folders
+    (`packages/studio/src/families`); joins, camera moves and
+    finish steps as scene-level kinds; SVG nodes; the catalogue as
+    its own generated skill, `skills/studio-catalogue`
+    (`docs/briefs/s3-p1-studio-plumbing.md`; the guide is
+    `packages/studio/ADDING-A-FAMILY.md`).
+  - I1 is MERGED: six shared skills and a bridge of our own under
+    `skills/external`, attached to the media agents by
+    `org/external-skills.json`, checked by `npm run ext`
+    (`docs/briefs/s3-i1-shared-skills.md`,
+    `docs/standards/external-skills.md`).
+  - F7a is MERGED: the motion core in `packages/studio/src/core`
+    (curves, exact springs, stagger, settle, timeline, level
+    guard), not yet wired into components. F7b is MERGED: the
+    sound engine in `packages/studio/src/sound` (cues made here,
+    placement, a mix plan with ducking, beat grid and finder, a
+    bed), measured and not yet heard by anyone, not yet wired
+    (`docs/briefs/s3-f7-core-and-sound.md`).
+  - SC1 is MERGED: a scene route beside the component route, for
+    a page an agent wrote, in `packages/studio/src/scenes`, with
+    the kit in `packages/studio/kit`
+    (`docs/briefs/s3-sc1-scene-route.md`, `LEDGER.md` 4ak).
   - S2b, `claude/s3-s2b`: framing, sets, light rigs, a panel for
     screens, contact shadow, a heap
     (`docs/briefs/s3-s2b-three-d-look.md`).
-  - Q2, `claude/s3-q2`: the route rule corrected to 4ae
-    (`docs/briefs/s3-q2-route-rule.md`).
+  - Q2 is MERGED: the route rule corrected to 4ae in the quality
+    bar, the `motion-design` and `media-generation` packs and their
+    tests (`docs/briefs/s3-q2-route-rule.md`).
+  - R2 is MERGED: the real runner, `packages/runner`, each agent
+    run from its own file with only the product's packs and tools
+    (`docs/briefs/s3-r2-runner.md`); three live runs on a fixture
+    client were reported by its worker. Known: one engine property
+    test (`proof-e4`, two keyed production plans) fails on a rare
+    seed; the seed is with W1. The owner asked for proof of
+    the module's own work (`LEDGER.md` 4aj): after R2 come the
+    media adapter on the studio, a viewer, a lasting store, a
+    driver and the page that shows a run. The client's piece is
+    made by the module, never by the lead.
+  - The path of one piece (`LEDGER.md` 4al). W1 is MERGED: a
+    calendar slot starts the documents its kind needs; a slot that
+    does not read starts nothing
+    (`docs/briefs/s3-w1-per-piece-path.md`). T9 is MERGED: ten
+    tools, with `intake_read` and `media_render`, the cite check,
+    the hold when the viewer did not answer
+    (`docs/briefs/s3-t9-tools-and-media-step.md`). Each was read
+    by an independent session and its findings fixed. Open: no
+    classifier screens the meaning of intake text; the product has
+    no "let the expert decide" choice for a client's approvals. A2 is
+    MERGED: store, files and audit on disk, `packages/host-file`
+    (`docs/briefs/s3-a2-host-on-disk.md`). W1 and T9 are read by
+    an independent session before they are merged. XB is
+    MERGED: a viewer that sees frames and cannot hear,
+    `packages/viewer-frames`. XA is MERGED: media on the studio,
+    `packages/media-studio`. XC is MERGED: the driver and the
+    page that shows a run, `packages/pilot` (`pilot run|page
+    <folder>`, decisions in `decisions.json` in the run folder)
+    (`docs/briefs/s3-x-adapters-and-driver.md`). AR1 is
+    MERGED after an independent read: the Arabic editor is offered
+    and can do a review on any document that carries Arabic; the
+    detector covers the rarer Arabic blocks; media files up to
+    256 MiB (`docs/briefs/s3-ar1-arabic-step-and-file-size.md`).
+    Open for a ruling: a signer may still sign off after a
+    reviewer, the Arabic editor included, asked for a change. Found by its live
+    proof: a document that carries Arabic is refused at sign-off
+    until the Arabic editor has reviewed it, yet no step is offered
+    to the editor unless the document lists that reviewer; and the
+    Files port's limit of 8 MiB is below a finished video. Still to
+    brief: the reader of intake files. The branch
+    `claude/s3-a2` once held an older unit of the same code,
+    merged long ago; it now carries the host on disk.
   After P1 and F7a: the six other families, one worker each; a
-  faster render; core and sound wired into the composition.
+  faster render with a measuring pass for text; core and sound
+  wired into the composition. The soft plate behind text is
+  withdrawn (`LEDGER.md` 4ai): the families replace it.
 - In a fresh container the studio's rendered tests skip themselves
   until `pnpm --filter @payroll/marketing-studio assets` has
   fetched the fonts and test pictures; with them, 299 studio tests
   pass. The 3D package's Blender tests skip until
   `packages/studio/three-d/scripts/install-blender.sh` has run.
-- Owner's words: `docs/direction/` files 2 to 32. Rulings and the
-  lead's reading: `LEDGER.md` 4 to 4ah. Later sections override
-  earlier ones; 4ab to 4ah (the media bar, the studio, the public
+- Owner's words: `docs/direction/` files 2 to 35. Rulings and the
+  lead's reading: `LEDGER.md` 4 to 4an. Later sections override
+  earlier ones; 4ab to 4an (the media bar, the studio, the public
   repository, the new lead) are the newest.
 - Design: `docs/superpowers/specs/` (product, core, studio). Plan:
   `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Briefs:

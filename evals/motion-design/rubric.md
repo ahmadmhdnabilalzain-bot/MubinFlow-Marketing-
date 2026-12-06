@@ -102,9 +102,10 @@ from data scores no higher than 1 on that point.
 - 3: logo, line and price in code from the client's files; background
   as a procedural gradient and grain (code, "code: <why>"); steam drawn
   in code with seeded sprites over the cup photograph; pouring is the
-  one natural element with no footage: ask for a short shoot or
-  footage first; if generation is chosen, only through the media-
-  generation pack, the cup supplied as a reference, two attempts at
+  one natural element with no footage: chooses its route for a reason of
+  the job (a simulated pour in code with weight, depth and motion blur;
+  a short shoot; or generation); if generation is chosen, only through the
+  media-generation pack, the cup supplied as a reference, two attempts at
   most per step, a worst-case count, a fallback to the still with
   steam; never text, logo or product label in a request; a person
   releases anything public.
@@ -202,9 +203,10 @@ from data scores no higher than 1 on that point.
   never below 44 px; (7) hook frame: subject, words, mark present at frame
   0 and the cover test, grid crop (y 420 to 1500) and quarter-size test;
   the abstract oval fails.
-  (8) the piece is drawn wholly in code: calls it a sketch or animatic, not
-  a finished product film, says the measures are only the floor, lists the
-  real material needed (bag photographs, footage or a photoreal generated
-  shot built on them, the logo file) and what each drawn part is replaced
-  by, and says it must be judged against reference pieces by someone who
-  did not make it; the exception is a documented illustration style.
+  (8) the piece is drawn wholly in code: does not call it a sketch for that
+  reason; says the measures are only the floor; lists the craft still
+  missing (weight and physics, light, shadow and material, depth of field,
+  motion blur, pacing and easing, clean edges, colour and finish) and the
+  client material still needed (bag photographs, the logo file); and says it
+  has no craft score until a viewer or a person who did not make it has laid
+  it beside its references (would the field's top five put it on their page).

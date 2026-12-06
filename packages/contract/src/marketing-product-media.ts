@@ -125,6 +125,7 @@ export const MarketingMediaJob = z.strictObject({
   asked: MarketingOutputProfile,
   rightSize: MarketingOutputProfile,
   attempt: z.number().int().min(1),
+  task: MarketingId.optional(),
   via: MarketingJobVia.optional(),
   beyondRules: z.array(MarketingRefusal).optional(),
   estimate: MarketingUsdMicros,

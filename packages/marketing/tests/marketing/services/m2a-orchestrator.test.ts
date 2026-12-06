@@ -5,6 +5,7 @@ import {
 } from "../../../src/marketing/services/orchestrator-steps";
 import { marketingReadView } from "../../../src/marketing";
 import { fx, job, uid } from "../kit";
+import { calendarBody, putVersion } from "./w1-kit";
 import {
   CLIENT, PERIOD, askAsClient, m2aRig, scriptOf, stateOf, storeDoc, walkAll,
   getDoc,
@@ -163,8 +164,8 @@ describe("orchestrator: work starts from a plan, never by itself", () => {
       const r = await m2aRig();
       const by = MARKETING_ARTIFACTS.find((a) =>
         a.id === "content-calendar")?.signOff;
-      await storeDoc(r, "content-calendar", 1, "signed-off", {
-        signOff: { by, date: "2026-12-06" } });
+      await putVersion(r, 1, "signed-off", { body: calendarBody(),
+        envelope: { signOff: { by, date: "2026-12-06" } } });
       const v = await marketingReadView(r.ports, r.ports.store, CLIENT,
         PERIOD);
       if (!v.ok) throw new Error(v.message);

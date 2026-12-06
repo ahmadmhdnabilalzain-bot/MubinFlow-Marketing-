@@ -1,4 +1,4 @@
-// The host side of the eight tools. It knows the calling agent, the
+// The host side of the ten tools. It knows the calling agent, the
 // client and the task from the run, never from the input; it parses
 // the input at the door, asks the engine and writes through the Store.
 import {
@@ -16,7 +16,9 @@ import {
 import {
   marketingToolEscalate, marketingToolPlatform, marketingToolTask,
 } from "./toolhost-misc";
+import { marketingToolIntake } from "./toolhost-intake";
 import { marketingToolRelease } from "./toolhost-release";
+import { marketingToolRender } from "./toolhost-render";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
   type MarketingToolOptions, type MarketingToolPorts,
@@ -36,6 +38,7 @@ const TOOLS: Record<MarketingToolName,
   review_record: marketingToolReview, signoff_decide: marketingToolDecide,
   release_request: marketingToolRelease, task_update: marketingToolTask,
   escalate: marketingToolEscalate, platform_read: marketingToolPlatform,
+  intake_read: marketingToolIntake, media_render: marketingToolRender,
 };
 
 /** True when any string anywhere in the value could be a card number. */
@@ -48,6 +51,32 @@ function holdsCard(v: unknown, depth = 0): boolean {
       || holdsCard(x, depth + 1));
   }
   return false;
+}
+
+const MAX_ISSUES = 8;
+const MAX_ISSUE_CHARS = 160;
+
+/** What one issue says. A list of unknown keys is only counted, never
+ * named, so a key cannot carry a value back. Any text that could be a
+ * card number is withheld. */
+function issueText(i: z.core.$ZodIssue): string {
+  const path = i.path.map(String).join(".") || "(input)";
+  const said = i.code === "unrecognized_keys"
+    ? `unknown keys: ${i.keys.length}` : i.message;
+  const line = `${path}: ${said}`.replace(/[^\x20-\x7e]/g, "?");
+  return (marketingLooksLikeCardNumber(line) ? "(an issue withheld)"
+    : line).slice(0, MAX_ISSUE_CHARS);
+}
+
+/** What failed, by path and what each field expects: the first eight
+ * issues, each cut. Only paths and the schema's own words, never the
+ * input's values. */
+function shapeOf(error: z.ZodError): string {
+  const all = error.issues;
+  const lines = all.slice(0, MAX_ISSUES).map(issueText);
+  const more = all.length > MAX_ISSUES
+    ? `; and ${all.length - MAX_ISSUES} more` : "";
+  return `${lines.join("; ")}${more}`;
 }
 
 async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
@@ -64,7 +93,8 @@ async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
   const p = MARKETING_TOOLS[tool].input.safeParse(copy);
   if (!p.success || holdsCard(p.data)) {
     return marketingToolNo("bad-input", p.success
-      ? "a value could be a card number" : "the input is not in its shape",
+      ? "a value could be a card number"
+      : `the input is not in its shape: ${shapeOf(p.error)}`,
     "invalid-input");
   }
   return TOOLS[tool](env, p.data as never);

@@ -3,7 +3,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { MarketingFileRef } from "@payroll/contract";
 import {
-  MARKETING_FILE_MAX_BYTES, MARKETING_FILE_PURPOSES,
+  MARKETING_FILE_PURPOSES, marketingFileLimit,
   MARKETING_PUBLIC_PURPOSES, marketingGuard, marketingOk, marketingRefuse,
   type MarketingClock, type MarketingFiles,
 } from "../ports";
@@ -21,7 +21,7 @@ MarketingFiles {
       const ext = extension ?? "bin";
       if (!MARKETING_FILE_PURPOSES.includes(purpose) || !EXT.test(ext)
         || !(bytes instanceof Uint8Array)
-        || bytes.length > MARKETING_FILE_MAX_BYTES) {
+        || bytes.length > marketingFileLimit(purpose)) {
         return marketingRefuse("invalid-input", "purpose, type or size");
       }
       const h = createHash("sha256").update(bytes).digest("hex").slice(0, 24);

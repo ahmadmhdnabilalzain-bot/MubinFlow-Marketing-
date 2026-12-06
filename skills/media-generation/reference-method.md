@@ -1,11 +1,11 @@
-# Studying leaders: the reference sheet and the side-by-side
+# Studying the top five: the reference sheet and the side-by-side
 
-The bar is the category's leader, not a checklist. A finished piece
-is laid beside named pieces from leading brands of the same category
-and judged against them. The method is kept in
+The bar is the five leading companies of the client's field in the
+world, not a checklist. A finished piece is laid beside named pieces
+from them and judged against them. The method is kept in
 `docs/standards/quality-bar.md` (the reference sheet before the first
 request and the side-by-side of frames after the render; section 5 of
-that file records what leaders' public work shows). This file says what
+that file records what the leaders' public work shows). This file says what
 the generating agent contributes to each part. References are studied
 for craft, never reproduced.
 
@@ -19,7 +19,7 @@ person); the agent never writes what a film contains from memory. [unverified]
 Owner: the host or a scout supplies the pieces; the agent builds the
 sheet from what it is given and does not guess.
 
-- Three to five named pieces by leading brands of the category (a
+- Three to five named pieces by the leading companies of the field (a
   coffee brand's film for a coffee piece), each with its source link.
 - What was observed in each, in craft terms: the shot list, shot
   length, lens and depth, light direction and quality, camera and
@@ -65,5 +65,5 @@ and sends the side-by-side request with the frame positions.
 ## Failure modes
 
 - A reference sheet written from memory.
-- Judging craft against the previous sample instead of the leaders.
+- Judging craft against the previous sample instead of the references.
 - A side-by-side of the whole piece rather than matching frames.

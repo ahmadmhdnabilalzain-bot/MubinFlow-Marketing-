@@ -14,15 +14,18 @@
  */
 
 const ARABIC_BLOCKS = new RegExp("[\\u0600-\\u06FF\\u0750-\\u077F" +
-  "\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]");
+  "\\u0870-\\u089F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF" +
+  "\\u{10EC0}-\\u{10EFF}\\u{1EE00}-\\u{1EEFF}]", "u");
 
 /** True when the text holds any character of the Arabic blocks (U+0600
- * to 06FF, 0750 to 077F, 08A0 to 08FF, FB50 to FDFF, FE70 to FEFF):
- * letters, but also digits, the percent and rial signs, marks and the
- * tatweel, since a piece with only these still shows Arabic. Anything
- * that is not text is false. */
+ * to 06FF, 0750 to 077F, 0870 to 089F, 08A0 to 08FF, FB50 to FDFF,
+ * FE70 to FEFF, 10EC0 to 10EFF, 1EE00 to 1EEFF), as written or after
+ * NFKC (so a compatibility form counts): letters, but also digits, the
+ * percent and rial signs, marks and the tatweel, since a piece with
+ * only these still shows Arabic. Anything that is not text is false. */
 export function marketingCarriesArabic(text: unknown): boolean {
-  return typeof text === "string" && ARABIC_BLOCKS.test(text);
+  return typeof text === "string" && (ARABIC_BLOCKS.test(text)
+    || ARABIC_BLOCKS.test(text.normalize("NFKC")));
 }
 
 const re = (source: string, flags = "g") => new RegExp(source, flags);

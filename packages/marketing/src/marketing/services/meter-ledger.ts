@@ -161,8 +161,11 @@ export async function marketingSettlePiece(
     }
     const s = await sums(ops, client, piece);
     if (!s.ok) { why = s; return s; }
+    const kinds = new Map(s.piece.record.steps.map((x) =>
+      [x.id, x.kind as string]));
     const ready = marketingReadyToSettle({ state: s.piece.record.state,
-      jobs: s.jobs });
+      jobs: s.jobs.map((j) => ({ state: j.state, createdAt: j.createdAt,
+        stepKind: kinds.get(j.stepId) })) });
     if (!ready.ok || !ready.ready) {
       why = marketingRefuse("not-settleable",
         "the piece has a job running or is not at its end");

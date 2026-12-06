@@ -63,6 +63,32 @@ export const clipSchema = z.strictObject({
 export const trackSchema = z.strictObject({
   id,
   clips: z.array(clipSchema),
+  /** Camera depth: larger is farther, so the camera moves it less. */
+  depth: z.number().min(0.25).max(20).default(1),
+  /** A fixed track is never moved by the camera (text that stays). */
+  fixed: z.boolean().default(false),
+});
+
+const kind = z.string().min(1);
+const params = z.record(z.string(), z.unknown()).default({});
+
+/** A transition between two clips over a window of frames. */
+export const joinSchema = z.strictObject({
+  id, kind, out: id, in: id, at: frame,
+  frames: z.number().int().min(2).max(600), props: params,
+});
+
+export const moveSchema = z.strictObject({
+  id, kind, from: frame, to: frame, props: params,
+});
+
+export const cameraSchema = z.strictObject({
+  moves: z.array(moveSchema).default([]),
+}).default({ moves: [] });
+
+/** A step on every output frame (from and to bound it, optionally). */
+export const finishStepSchema = z.strictObject({
+  id, kind, from: frame.optional(), to: frame.optional(), props: params,
 });
 
 export const cueSchema = z.strictObject({
@@ -85,11 +111,17 @@ export const compositionSchema = z.strictObject({
   sources: z.array(sourceSchema).default([]),
   tracks: z.array(trackSchema).min(1),
   cues: z.array(cueSchema).default([]),
+  joins: z.array(joinSchema).default([]),
+  camera: cameraSchema,
+  finish: z.array(finishStepSchema).default([]),
   render: renderSchema,
 });
 
 export type Composition = z.infer<typeof compositionSchema>;
 export type Clip = z.infer<typeof clipSchema>;
+export type Join = z.infer<typeof joinSchema>;
+export type Move = z.infer<typeof moveSchema>;
+export type FinishStep = z.infer<typeof finishStepSchema>;
 export type Cue = z.infer<typeof cueSchema>;
 export type Source = z.infer<typeof sourceSchema>;
 export type RenderSettings = z.infer<typeof renderSchema>;

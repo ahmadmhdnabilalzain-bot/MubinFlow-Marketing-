@@ -1,0 +1,63 @@
+// The render tool's rig: a client with a signed-off production plan
+// for the piece `k1`, and the tool host over a fake renderer.
+import { marketingFlagger, marketingScriptedClassifier, marketingToolHost,
+  marketingTaskId, marketingTodoOf } from "../../../src/marketing";
+import type { MarketingStep } from "@payroll/engine/marketing";
+import {
+  fakeMedia, fakeViewer, type FakeMediaOptions, type FakeViewerOptions,
+} from "../media-fake";
+import { CLIENT, PERIOD, m2aRig, storeDoc } from "./m2a-kit";
+
+export const PIECE = "k1";
+export const ask = (a: unknown) => a as { ok: boolean; message: string;
+  output?: any };
+
+export type T9Options = { media?: FakeMediaOptions;
+  viewer?: FakeViewerOptions; plan?: "signed-off" | "in-review" | "none";
+  renders?: { stills: number; draft: number; final: number };
+  failedRenders?: number };
+
+/** A rig with the fakes wired in and the plan as asked. */
+export async function t9Rig(o: T9Options = {}) {
+  const r = await m2aRig();
+  const plan = o.plan ?? "signed-off";
+  if (plan !== "none") {
+    await storeDoc(r, "production-plan", 1, plan, plan === "signed-off"
+      ? { signOff: { by: "creative-director", date: "2026-12-06" } } : {});
+  }
+  const m = fakeMedia(r.ports.files, o.media);
+  const ports = { ...r.ports, media: m.media,
+    viewer: fakeViewer(o.viewer) };
+  const flagger = marketingFlagger({ ...ports,
+    classifier: marketingScriptedClassifier(() => undefined) });
+  const tools = marketingToolHost(ports, flagger, {
+    ...(o.renders ? { renders: o.renders } : {}),
+    ...(o.failedRenders ? { failedRenders: o.failedRenders } : {}) });
+  /** The host of a run of `agent` on `artifact` for `key`. */
+  async function run(agent: string, artifact: string,
+    key: string | null = PIECE, kind = "start", version = 1) {
+    const step = { kind, artifact, version, period: PERIOD, by: agent,
+      ...(key === null ? {} : { key }) } as MarketingStep;
+    const now = await ports.clock.now();
+    const task = { id: marketingTaskId(CLIENT, step), client: CLIENT,
+      agent: agent as never, artifact: artifact as never, step: kind,
+      version, ...(key === null ? {} : { key }),
+      todo: marketingTodoOf(step), builtFrom: [], period: PERIOD,
+      state: "running" as const,
+      createdAt: now.ok ? now.instant : "2026-12-06T09:00:00.000Z" };
+    await ports.store.create(CLIENT, "task", task);
+    return { host: tools.forRun({ client: CLIENT, agent: agent as never,
+      task, step }), task, step };
+  }
+  return { ...r, ports, tools, media: m, run, client: CLIENT };
+}
+export type T9Rig = Awaited<ReturnType<typeof t9Rig>>;
+
+/** A scene as an agent would send it. */
+export const scene = (extra: Record<string, unknown> = {}) => ({
+  piece: PIECE, route: "scene", source: "<html>seek</html>",
+  mode: "stills", times: [0, 1], ...extra });
+
+/** The maker of the video deliverable, on its start step. */
+export const maker = (r: T9Rig, key: string | null = PIECE) =>
+  r.run("graphic-designer", "video-deliverable", key);
