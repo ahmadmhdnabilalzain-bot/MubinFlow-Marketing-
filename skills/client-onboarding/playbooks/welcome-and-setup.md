@@ -2,7 +2,7 @@
 
 Trigger: the terms are accepted and the scope and approver are
 checked (see [terms and scope check](contract-scope-handoff.md)).
-There is no kick-off meeting, no call and no deposit step. The
+There is no meeting, no call and no deposit step. The
 client's first sitting is the set-up screen, and this playbook is the
 guide to it. Inputs: `proposal` when one exists, the client brief
 draft, the access checklist. Output: Parts A, B and D of the

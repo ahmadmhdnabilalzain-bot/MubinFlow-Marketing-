@@ -122,6 +122,8 @@ Templates, examples, checklists:
 - [Rimal guidelines](examples/rimal-brand-guidelines.md): read for a
   bilingual system.
 - [Daleel decision](examples/daleel-review-decision.md): read for a decline.
+- [Rimal decision](examples/rimal-review-decision.md): read for a scored
+  sign-off with the release record.
 - [Tharwa brief](examples/tharwa-creative-brief.md): read for a B2B brief.
 - [Pre-handoff](checklists/pre-handoff.md): read before sending an
   artifact you produce.

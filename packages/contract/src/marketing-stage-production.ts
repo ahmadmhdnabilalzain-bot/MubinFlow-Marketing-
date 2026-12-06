@@ -40,10 +40,21 @@ import {
   MARKETING_VIDEO_BRIEF_SECTIONS,
   MarketingVideoBrief,
 } from "./marketing-art-video-brief";
+import {
+  MARKETING_PRODUCTION_PLAN_HEADER,
+  MARKETING_PRODUCTION_PLAN_SECTIONS,
+  MarketingProductionPlan,
+} from "./marketing-art-production-plan";
+import {
+  MARKETING_VIDEO_DELIVERABLE_HEADER,
+  MARKETING_VIDEO_DELIVERABLE_SECTIONS,
+  MarketingVideoDeliverable,
+} from "./marketing-art-video-deliverable";
 
 // Artifact ids that belong in this map:
 // brand-guidelines, creative-direction, creative-brief, review-decision,
-// copy-deliverable, design-deliverable, content-calendar, video-brief.
+// copy-deliverable, design-deliverable, content-calendar, video-brief,
+// production-plan, video-deliverable.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_PRODUCTION = {
   "brand-guidelines": {
@@ -85,5 +96,15 @@ export const MARKETING_STAGE_PRODUCTION = {
     schema: MarketingVideoBrief,
     sections: MARKETING_VIDEO_BRIEF_SECTIONS,
     header: MARKETING_VIDEO_BRIEF_HEADER,
+  },
+  "production-plan": {
+    schema: MarketingProductionPlan,
+    sections: MARKETING_PRODUCTION_PLAN_SECTIONS,
+    header: MARKETING_PRODUCTION_PLAN_HEADER,
+  },
+  "video-deliverable": {
+    schema: MarketingVideoDeliverable,
+    sections: MARKETING_VIDEO_DELIVERABLE_SECTIONS,
+    header: MARKETING_VIDEO_DELIVERABLE_HEADER,
   },
 } as const satisfies Partial<Record<MarketingArtifactId, MarketingEntry>>;

@@ -90,8 +90,8 @@ Playbooks:
   capturing starting numbers and checking tracking before work starts.
 - [Project setup](playbooks/project-setup.md): read when creating the
   workspace, folders, dashboard requests and the timeline hand-off.
-- [Welcome](playbooks/welcome-and-kickoff.md): read when sending the
-  welcome and the set-up walk-through; no kick-off meeting.
+- [Welcome](playbooks/welcome-and-setup.md): read when sending the
+  welcome and the set-up walk-through; no meeting.
 - [Scope check](playbooks/contract-scope-handoff.md): read when
   checking terms, budgets and approver; no deposit step.
 

@@ -6,7 +6,7 @@
 - Status: signed off
 - Built from: `client-brief` v1, `access-checklist` v1
 - Sign-off: `account-manager`, 2026-12-07
-- Release: agency account lead, 2026-12-07, level 1
+- Release: Layla, founder, 2026-12-07, level 1
 
 ## Part A. Welcome message
 - Languages: English for Layla; Arabic for her co-founder (with an

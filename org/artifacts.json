@@ -27,7 +27,8 @@
         "account-manager",
         "seo-specialist",
         "operations-manager",
-        "managing-director"
+        "managing-director",
+        "arabic-editor"
       ],
       "signOff": "account-manager"
     },
@@ -50,7 +51,7 @@
     },
     {
       "id": "onboarding-pack",
-      "name": "Welcome message, kickoff agenda, project setup",
+      "name": "Welcome message, set-up guide, project setup",
       "stage": "onboarding",
       "inProduct": true,
       "producer": "client-onboarding",
@@ -368,6 +369,40 @@
       ]
     },
     {
+      "id": "production-plan",
+      "name": "Plan for a media piece before money is spent",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "graphic-designer",
+      "consumers": [
+        "social-media-manager",
+        "creative-director",
+        "account-manager"
+      ],
+      "signOff": "creative-director",
+      "reviewers": [
+        "social-media-manager"
+      ]
+    },
+    {
+      "id": "video-deliverable",
+      "name": "Finished video or audio piece with its checks",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "graphic-designer",
+      "consumers": [
+        "social-media-manager",
+        "ppc-specialist",
+        "crm-email-specialist",
+        "web-developer"
+      ],
+      "signOff": "creative-director",
+      "reviewers": [
+        "social-media-manager",
+        "arabic-editor"
+      ]
+    },
+    {
       "id": "content-calendar",
       "name": "Monthly social content calendar",
       "stage": "production",
@@ -621,6 +656,23 @@
         "web-developer"
       ],
       "signOff": null
+    },
+    {
+      "id": "learning-log",
+      "name": "What the agency learned for a client in a period",
+      "stage": "optimisation",
+      "inProduct": true,
+      "producer": "marketing-analyst",
+      "consumers": [
+        "marketing-strategist",
+        "creative-director",
+        "copywriter",
+        "graphic-designer",
+        "social-media-manager",
+        "ppc-specialist",
+        "account-manager"
+      ],
+      "signOff": "performance-lead"
     },
     {
       "id": "performance-dashboard",

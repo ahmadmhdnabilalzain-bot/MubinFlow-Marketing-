@@ -4,11 +4,11 @@
 - Version: v1, 2026-12-06
 - Author: `client-onboarding`
 - Status: released
-- Built from: `proposal` v1
+- Built from: the intake record, with the client's answers
 - Sign-off: `account-manager`, 2026-12-07
 - Client approval: Faisal, operations manager, 2026-12-08, email
   thread "Brief v1: facts"
-- Release: Agency account lead, 2026-12-07, level 1
+- Release: Faisal, operations manager, 2026-12-08, level 1
 
 All names are fictional.
 
@@ -177,3 +177,4 @@ trusts.
 | `seo-specialist` | Goals, Dubai market, two languages | 2026-12-16 |
 | `operations-manager` | Arabic copy, doctor review hours | 2026-12-14 |
 | `managing-director` | Read: regulated sector, first strategy | 2026-12-14 |
+| `arabic-editor` | Build the Arabic sheet; Dr Reem reads it | 2026-12-10 |

@@ -4,7 +4,8 @@
 - Version: v1, 2026-12-08
 - Author: `arabic-editor`
 - Status: signed off
-- Built from: the client's site, packaging and licence wording
+- Built from: `client-brief` v1, the client's site, packaging and licence
+  wording
 - Sign-off: `creative-director`, 2026-12-09
 - Client approval: Faisal, operations manager, 2026-12-10, email
   thread "Arabic sheet v1"

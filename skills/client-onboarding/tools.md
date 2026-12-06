@@ -20,7 +20,7 @@ sharing screens see
 
 ## Scheduling (Calendly or similar)
 
-- Use: none in the product; there is no discovery call or kick-off
+- Use: none in the product; there is no discovery call or set-up
   meeting. Kept for reading a client's own booking page.
 - API: subscribe to booking events; webhooks are available on every
   plan but only for events whose feature the plan includes [S48].

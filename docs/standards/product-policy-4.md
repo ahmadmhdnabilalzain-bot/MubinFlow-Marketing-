@@ -173,7 +173,7 @@ client.
 Performed by: the client.
 Gesture: release.
 Release each post's copy, design and publish action.
-Documents: copy-deliverable, design-deliverable.
+Documents: copy-deliverable, design-deliverable, video-deliverable.
 Actions: publish-post-made-after-calendar-release.
 Review: on.
 
@@ -239,8 +239,9 @@ research-dossier, competitor-watch, marketing-strategy, roadmap-90d,
 content-pillars, measurement-plan, budget-allocation, project-plan,
 status-report, task-log, work-request, change-order, brand-guidelines,
 creative-direction, creative-brief, review-decision, copy-deliverable,
-design-deliverable, optimisation-plan, performance-dashboard,
-performance-report, client-report, client-update, escalation, sop.
+design-deliverable, production-plan, video-deliverable, optimisation-plan,
+learning-log, performance-dashboard, performance-report, client-report,
+client-update, escalation, sop.
 
 #### `organic-social`
 Organic social: available.
@@ -282,8 +283,3 @@ Documents: cro-audit, experiment-plan, landing-page-spec.
 #### `website`
 Website: not available yet.
 Documents: landing-page-build, qa-report.
-
-#### `agency-only`
-The agency's own work: not available yet.
-Documents: proposal, resource-confirmation, ops-review, agency-scorecard,
-account-plan.

@@ -7,6 +7,12 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { MarketingAssetId, MarketingCriterion } from "./marketing-fields-b4a";
+import {
+  MarketingCriticalFailures,
+  MarketingFinalWatch,
+  MarketingReleaseScorecard,
+  checkReleaseRecord,
+} from "./marketing-art-review-decision-release";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Issue = z.strictObject({
@@ -49,7 +55,11 @@ export const MarketingReviewDecisionBody = z.strictObject({
   issues: Issues,
   rightsLine: RightsLine,
   culturalLine: CulturalLine,
+  releaseScorecard: MarketingReleaseScorecard.optional(),
+  criticalFailuresChecked: MarketingCriticalFailures.optional(),
+  finalWatch: MarketingFinalWatch.optional(),
 }).superRefine((b, ctx) => {
+  checkReleaseRecord(b, ctx);
   if (Array.isArray(b.issues)) {
     b.issues.forEach((it, i) => {
       if (it.rank !== i + 1) {
@@ -85,6 +95,9 @@ export const MARKETING_REVIEW_DECISION_SECTIONS = {
   "Issues": "issues",
   "Rights line": "rightsLine",
   "Cultural line": "culturalLine",
+  "Release scorecard": "releaseScorecard",
+  "Critical failures checked": "criticalFailuresChecked",
+  "Final watch": "finalWatch",
 } as const;
 
 /** Body keys that hold header facts and have no `## ` heading. */

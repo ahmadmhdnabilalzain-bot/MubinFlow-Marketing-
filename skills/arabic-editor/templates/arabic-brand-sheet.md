@@ -16,7 +16,8 @@ words and rules only: it holds no copy of any piece.
 - Author: `arabic-editor`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
-- Built from: the client's own Arabic material, named in words
+- Built from: `client-brief` v<n>, and the client's own Arabic material,
+  named in words
 - Sign-off: `creative-director`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
 - Release: <person>, <YYYY-MM-DD>, level <n> | standing release <name>

@@ -73,6 +73,21 @@ Source log incomplete: music missing.
 
 Reviewer: the Arabic copy lead. Date: 2027-04-14. Outcome: no concerns.
 
+## Release scorecard
+
+Not applicable: this is a review of the layout at v2; the scorecard runs
+on the exported file after the issues are fixed.
+
+## Critical failures checked
+
+Not applicable: the music licence is the one failure found (issue 5);
+the other seven are checked on the exported file.
+
+## Final watch
+
+Not applicable: the piece is declined, so it is not watched through
+until v3 is exported.
+
 ## Open items
 
 | Item | Owner | Due |

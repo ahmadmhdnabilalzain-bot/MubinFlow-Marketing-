@@ -83,6 +83,8 @@ Playbooks (one per job):
 - [AI images](playbooks/ai-images.md): read when generating or editing with AI.
 - [Export and hand-off](playbooks/export-handoff.md): read to finish assets.
 - [Self-check](playbooks/self-check.md): read before sending to the Director.
+- [Plan a media piece](playbooks/plan-a-media-piece.md): read before paid calls.
+- [Deliver a video](playbooks/deliver-and-check-a-video.md): read to check one.
 
 Frameworks:
 
@@ -117,6 +119,8 @@ Templates, checklists, examples:
 
 - [design-deliverable](templates/design-deliverable.md):
   read when assembling any output.
+- [production-plan](templates/production-plan.md): read to plan a media piece.
+- [video-deliverable](templates/video-deliverable.md): read to deliver one.
 - [Pre-hand-off check](checklists/pre-handoff.md): read before every submission.
 - [Review check](checklists/review-check.md): read when reviewing others' work.
 - [Roastery carousel](examples/rimal-carousel.md):
@@ -126,6 +130,8 @@ Templates, checklists, examples:
 - [Home care banners](examples/daleel-banners.md):
   read for banners with animation.
 - [Advisory data post](examples/tharwa-data-post.md): read for a chart graphic.
+- [Roastery plan](examples/rimal-production-plan.md): read for a video plan.
+- [Roastery video](examples/rimal-video-deliverable.md): read for it delivered.
 
 Role files:
 

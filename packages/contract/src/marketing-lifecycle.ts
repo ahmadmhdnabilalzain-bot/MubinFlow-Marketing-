@@ -411,6 +411,18 @@ export const MARKETING_LIFECYCLE = {
     release: false,
     feeds: [],
   },
+  "learning-log": {
+    stage: "optimisation",
+    needs: [
+      { artifact: "performance-report", status: "draft" },
+      { artifact: "paid-report", status: "signed-off" },
+      { artifact: "lifecycle-report", status: "signed-off" },
+    ],
+    cadence: "monthly",
+    clientApproval: "none",
+    release: false,
+    feeds: ["creative-brief"],
+  },
   "project-plan": {
     stage: "planning",
     needs: [
@@ -581,6 +593,55 @@ export const MARKETING_LIFECYCLE = {
     release: true,
     releasedBy: "person",
     feeds: ["video-brief"],
+  },
+  "production-plan": {
+    stage: "production",
+    needs: [{ artifact: "creative-brief", status: "draft" }],
+    needsWhen: [
+      {
+        artifact: "video-brief",
+        status: "signed-off",
+        when: "the piece is a video",
+        whenId: "piece-is-video",
+        holdsWhen: "agent",
+      },
+      {
+        artifact: "arabic-brand-sheet",
+        status: "signed-off",
+        when: "the piece carries Arabic",
+        whenId: "piece-carries-arabic",
+        holdsWhen: "plan",
+      },
+    ],
+    cadence: "per-campaign",
+    clientApproval: "none",
+    release: false,
+    feeds: ["video-deliverable"],
+  },
+  "video-deliverable": {
+    stage: "production",
+    needs: [{ artifact: "production-plan", status: "signed-off" }],
+    needsWhen: [
+      {
+        artifact: "copy-deliverable",
+        status: "draft",
+        when: "the asset carries copy",
+        whenId: "asset-carries-copy",
+        holdsWhen: "agent",
+      },
+      {
+        artifact: "arabic-brand-sheet",
+        status: "signed-off",
+        when: "the piece carries Arabic",
+        whenId: "piece-carries-arabic",
+        holdsWhen: "plan",
+      },
+    ],
+    cadence: "per-campaign",
+    clientApproval: "unless-standing",
+    release: true,
+    releasedBy: "person",
+    feeds: ["social-report"],
   },
   "review-decision": {
     stage: "production",
@@ -848,6 +909,7 @@ export const MARKETING_ORDER = {
     "performance-dashboard",
     "performance-report",
     "optimisation-plan",
+    "learning-log",
   ],
   planning: [
     "project-plan",
@@ -862,6 +924,8 @@ export const MARKETING_ORDER = {
     "creative-direction",
     "copy-deliverable",
     "design-deliverable",
+    "production-plan",
+    "video-deliverable",
     "review-decision",
     "content-calendar",
     "video-brief",

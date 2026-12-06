@@ -88,14 +88,14 @@ Playbooks (one per recurring job):
   prepare the monthly report.
 - [Deep dive](playbooks/deep-dive.md): read for cohort, funnel,
   creative, audience or place questions.
-- [Experiment analysis](playbooks/experiment-analysis.md): read when a
-  test ends.
+- [Experiment analysis](playbooks/experiment-analysis.md): read at a test end.
 - [Forecast and pacing](playbooks/forecast-and-pacing.md): read to set
   or track targets.
 - [Anomaly alerts](playbooks/anomaly-alerts.md): read for a sharp move.
 - [Attribution](playbooks/attribution-incrementality.md): read when
   channels claim the same sale.
 - [Report automation](playbooks/report-automation.md): read to schedule.
+- [Learning log](playbooks/monthly-learning-log.md): read each month.
 
 Frameworks (domain knowledge):
 
@@ -135,10 +135,12 @@ Templates and examples:
   `performance-dashboard`.
 - [Weekly](templates/performance-report.md): read for `performance-report`.
 - [Client](templates/client-report.md): read for `client-report`.
+- [Learning](templates/learning-log.md): read for `learning-log`.
 - [Plan: Sahaab](examples/measurement-plan-sahaab.md): read for a plan.
 - [Weekly: Rimal](examples/performance-report-rimal.md): read for a week.
 - [Monthly: Daleel](examples/client-report-daleel.md): read for a month.
 - [Dashboard: Tharwa](examples/dashboard-tharwa.md): read for a dashboard.
+- [Learning: Rimal](examples/learning-log-rimal.md): read for a month.
 
 Checklists and other files:
 - [Pre-handoff](checklists/pre-handoff.md): read before any handoff.

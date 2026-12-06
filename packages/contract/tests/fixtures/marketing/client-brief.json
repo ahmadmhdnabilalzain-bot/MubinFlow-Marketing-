@@ -7,12 +7,7 @@
     "date": "2026-12-06",
     "author": "client-onboarding",
     "status": "released",
-    "builtFrom": [
-      {
-        "artifact": "proposal",
-        "version": 1
-      }
-    ],
+    "builtFrom": [],
     "reviews": [],
     "signOff": {
       "by": "account-manager",
@@ -25,8 +20,8 @@
       "proof": "Email thread \"Brief v1: facts\""
     },
     "release": {
-      "by": "Agency account lead",
-      "date": "2026-12-07",
+      "by": "Faisal, operations manager",
+      "date": "2026-12-08",
       "level": 1
     },
     "openItems": [
@@ -92,6 +87,11 @@
         "to": "managing-director",
         "next": "Read: regulated sector, first strategy",
         "by": "2026-12-14"
+      },
+      {
+        "to": "arabic-editor",
+        "next": "Build the Arabic sheet; Dr Reem reads it",
+        "by": "2026-12-10"
       }
     ]
   },

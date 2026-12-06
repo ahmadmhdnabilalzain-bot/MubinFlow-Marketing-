@@ -213,6 +213,30 @@
       "reviewer": "the Arabic copy lead",
       "date": "2027-04-14",
       "outcome": "no concerns."
+    },
+    "releaseScorecard": {
+      "notApplicable": {
+        "$lines": [
+          "this is a review of the layout at v2; the scorecard",
+          "runs on the exported file after the issues are fixed."
+        ]
+      }
+    },
+    "criticalFailuresChecked": {
+      "notApplicable": {
+        "$lines": [
+          "the music licence is the one failure found (issue 5);",
+          "the other seven are checked on the exported file."
+        ]
+      }
+    },
+    "finalWatch": {
+      "notApplicable": {
+        "$lines": [
+          "the piece is declined, so it is not watched through",
+          "until v3 is exported."
+        ]
+      }
     }
   }
 }
