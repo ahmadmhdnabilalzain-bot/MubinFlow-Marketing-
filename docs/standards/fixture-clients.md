@@ -6,6 +6,14 @@ world. They are invented; any resemblance to a real business is
 coincidence. Keep to the facts below and invent consistent detail where
 an example needs more. Web addresses use the reserved `.example` domain.
 
+## How to compute with these clients
+
+Break-even, target cost and payback are computed on contribution (see
+`docs/standards/hand-offs.md`, section 6). Rimal Roastery states its
+costs per order below. The other three are service businesses whose
+delivery costs are inside the stated margin: for them, use the gross
+margin as the contribution margin and say so. Invent no other cost.
+
 ## 1. Sahaab Skin Clinic
 
 - What: dermatology and aesthetics clinic, one branch, Jumeirah, Dubai.
