@@ -4,7 +4,8 @@ import {
   MarketingClientId, Timestamp, type MarketingAction,
 } from "@payroll/contract";
 import {
-  MARKETING_COLLECTIONS, marketingCopy, marketingOk, marketingRefuse,
+  MARKETING_COLLECTIONS, MARKETING_CREATE_ONLY, marketingCopy, marketingOk,
+  marketingRefuse,
   type MarketingCollection, type MarketingStoreCode,
   type MarketingStoreOps,
 } from "../ports";
@@ -23,6 +24,9 @@ const instant = (v: unknown): number =>
   typeof v === "string" && Timestamp.safeParse(v).success
     ? Date.parse(v) : Number.NaN;
 const no = (c: MarketingStoreCode, m: string) => marketingRefuse(c, m);
+const NEVER_CHANGED = "this record is made once and never changed";
+const created = (c: string) =>
+  (MARKETING_CREATE_ONLY as readonly string[]).includes(c);
 
 function table(data: MarketingClientData, c: string) {
   let t = data.get(c);
@@ -81,6 +85,7 @@ export function marketingStoreOps(
     if (version !== null && !Number.isInteger(version)) {
       return no("version-mismatch", "a version is a whole number");
     }
+    if (version !== null && created(c)) return no("immutable", NEVER_CHANGED);
     const k = check(client, c, value); if ("ok" in k) return k;
     const d = data(client), t = table(d, c), at = t.get(k.key);
     if (version === null && at) return no("exists", "the key is taken");
@@ -121,6 +126,7 @@ export function marketingStoreOps(
     remove: async (client, c, key, v) => {
       const bad = guard(client); if (bad) return bad;
       if (!defOf(c)) return no("invalid-record", "no such collection");
+      if (created(c)) return no("immutable", NEVER_CHANGED);
       const t = data(client).get(c), e = t?.get(key);
       if (!t || !e) return no("not-found", "no such record");
       if (e.version !== v) return no("version-mismatch", "has changed");

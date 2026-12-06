@@ -151,14 +151,15 @@ describe("3. a flag that was tampered with is never read as no flag", () => {
     await refuses(await tampered((r) => ({ ...r,
       subject: { type: "action", id: uid(77) } })));
   });
-  it("refuses when a flag's record was removed", async () => {
-    const k = await flaggerKit();
+  it("refuses when a flag's record has gone from the Store", async () => {
+    let gone = false;
+    const k = await flaggerKit({ store: (real) => ({ ...real,
+      get: async (c: string, col: string, key: string) => gone
+        && col === "flag" ? { ok: false, code: "not-found", message: "" }
+        : real.get(c, col as never, key) }) as typeof real });
     await put(k, "action" as never, paidAction(1, k.client, "900.00"));
     await k.flagger.flagAction({ client: k.client, action: uid(1) });
-    const l = await k.host.ports.store.list(k.client, "flag" as never);
-    const m = l.ok ? l.records[0]! : null;
-    await k.host.ports.store.remove(k.client, "flag" as never,
-      (m!.record as any).id, m!.version);
+    gone = true;
     expect(await k.flagger.flagsOf({ client: k.client, action: uid(1) }))
       .toMatchObject({ ok: false, code: "flags-unreadable" });
   });

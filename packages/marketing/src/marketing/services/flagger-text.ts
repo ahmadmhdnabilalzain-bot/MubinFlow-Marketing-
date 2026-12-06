@@ -167,6 +167,13 @@ async function finish(env: MarketingFlaggerEnv, e: MarketingCallbackEvent,
     && s.flags.length === 0;
   const clientHandles = talks && !agents;
   let told = s.told;
+  if (known.kind === "ok" && known.status === "failed") {
+    // The classifier did not answer: the event needs a person, and the
+    // inbox item says that is why.
+    const to = await marketingRecipient(env.ports, e.client, "client");
+    told = await marketingTellOnce(env, e.client, to, "failure-notice",
+      [e.id, "classification-failed"]) && told;
+  }
   if (clientHandles && s.flags.length === 0) {
     const to = await marketingRecipient(env.ports, e.client, "client");
     told = await marketingTellOnce(env, e.client, to, "to-read", [e.id]);

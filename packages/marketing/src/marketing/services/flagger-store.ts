@@ -3,8 +3,8 @@
 // removes or replaces one. Only a record that parses as a flag, under
 // its own key, is a flag; one that has the key and does not parse is a
 // fault, and a fault is never read as "no flag". The record of a first
-// classification of a comment is kept here too, as an interim queue
-// item (contract: missing).
+// classification of a comment is kept here too (contract: missing, see
+// the Store's collections).
 import { createHash } from "node:crypto";
 import {
   MARKETING_NEVER, MarketingFlag, marketingFlagId,
@@ -133,24 +133,19 @@ export type MarketingMarker =
   | { kind: "ok"; status: "ok" | "failed"; replyClass: MarketingReplyClass;
     textKey: string };
 
-const MARK = /^text: (ok|failed) ([a-z-]+) ([0-9a-f-]{36})$/;
-const markerId = (client: string, event: string) =>
-  marketingFlagKey(client, "text", event);
-
 /** Reads the classification record of a comment or message. */
 export async function marketingReadMarker(
   store: Pick<MarketingStoreOps, "get">, client: string, event: string,
 ): Promise<MarketingMarker> {
-  const r = await store.get(client, "queue-item", markerId(client, event));
+  const r = await store.get(client, "classification", event);
   if (!r.ok) return r.code === "not-found" ? { kind: "none" }
     : { kind: "bad" };
-  const m = MARK.exec(r.record.prepared.summary);
-  const cls = m?.[2] as MarketingReplyClass | undefined;
-  const sound = m && cls && MARKETING_REPLY_CLASSES.includes(cls)
-    && r.record.prepared.actions.length === 1
-    && r.record.prepared.actions[0] === event && r.record.flags.length === 0;
-  return sound ? { kind: "ok", status: m[1] as "ok" | "failed",
-    replyClass: cls, textKey: m[3] as string } : { kind: "bad" };
+  const c = r.record;
+  const cls = c.replyClass as MarketingReplyClass;
+  return c.client === client && c.event === event
+    && MARKETING_REPLY_CLASSES.includes(cls)
+    ? { kind: "ok", status: c.status, replyClass: cls, textKey: c.textKey }
+    : { kind: "bad" };
 }
 
 /** Writes the classification record once; says whether this call did. */
@@ -159,9 +154,8 @@ export async function marketingWriteMarker(
   m: { status: "ok" | "failed"; replyClass: MarketingReplyClass;
     textKey: string }, now: string,
 ): Promise<"created" | "exists" | "failed"> {
-  const r = await store.create(client, "queue-item", {
-    id: markerId(client, event), client, for: "client", state: "withdrawn",
-    prepared: { summary: `text: ${m.status} ${m.replyClass} ${m.textKey}`,
-      documents: [], actions: [event] }, flags: [], createdAt: now });
+  const r = await store.create(client, "classification", { client, event,
+    status: m.status, replyClass: m.replyClass, textKey: m.textKey,
+    at: now });
   return r.ok ? "created" : r.code === "exists" ? "exists" : "failed";
 }

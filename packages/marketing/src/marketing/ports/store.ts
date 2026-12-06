@@ -17,6 +17,7 @@ export type MarketingStoreCode =
   | "version-mismatch" // the caller's version is not the current one
   | "duplicate-key" // a unique key is already held by another record
   | "lease-lost" // the lease was returned, expired or retaken
+  | "immutable" // a flag or a classification is made once, never changed
   | "transaction-failed" // the step threw; nothing was kept
   | "transaction-timeout" // the step ran too long; nothing was kept
   | "transaction-closed" // a handle used after its transaction ended
