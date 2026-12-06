@@ -1,17 +1,20 @@
 # Store KPIs and unit economics
 
-Definitions of KPIs live in [measurement](../measurement/SKILL.md).
-This file builds the order-level profit model that sets spend limits.
+KPI names and definitions, and the method (contribution, break-even,
+payback, lifetime value), live in the unit economics file of the
+[measurement](../measurement/SKILL.md) pack. This file applies the
+method to a store's order and defines nothing again.
 
-## The order waterfall (Rimal Roastery, assumptions marked)
+## The order waterfall (Rimal Roastery, costs from the fixture file)
 
-Average order AED 138 treated as net of VAT; margin 58 per cent.
+Average order AED 138 treated as net of VAT (an assumption); gross
+margin 58 per cent.
 
 - Revenue AED 138.00
 - Product cost AED 57.96 (42 per cent)
 - Gross margin AED 80.04
 - Card fee 2.9 per cent plus AED 1: AED 5.00 [S1]
-- Shipping subsidy AED 12 and packaging AED 4 (assumed)
+- Delivery AED 12 and packaging AED 4
 - Refused COD cost: 28 per cent of orders are COD and 14 per cent of
   those are refused: 3.92 per cent of orders at AED 138.96 each (both
   shipping legs, handling, wasted ad spend and the lost coffee, derived
@@ -22,10 +25,9 @@ Average order AED 138 treated as net of VAT; margin 58 per cent.
 
 ## Break-even and targets
 
-- Break-even return on ad spend = revenue per order divided by
-  contribution before ads: 138 / 53.59 = 2.58. Below it each ad
-  dirham loses money on a first order.
-- Blended marketing efficiency (revenue / all marketing spend): the
+- Break-even return on ad spend, by the method in measurement, is
+  138 / 53.59 = 2.58.
+- Blended marketing efficiency (as defined in measurement): the
   target of 4 means AED 34.50 of marketing per order, leaving AED 19.09
   (13.8 per cent) of contribution after ads.
 - Goal check: AED 400,000 a month is about 2,899 orders; at MER 4 that

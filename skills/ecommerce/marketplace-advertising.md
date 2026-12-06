@@ -22,8 +22,9 @@ ads. Open the platform's own help pages before quoting a setting.
 1. Contribution before ads per unit = price − product cost − referral
    fee − fulfilment − returns allowance.
 2. Break-even ad cost of sale = contribution before ads ÷ price.
-3. Worked example (Rimal, AED 62 bag, FBA assumed): margin AED 35.96
-   (58 per cent); Amazon Grocery referral for items over AED 50 is 11
+3. Worked example (Rimal, AED 62 bag, FBA assumed, no returns
+   allowance): product cost AED 26.04 (42 per cent), leaving AED 35.96
+   before fees; Amazon Grocery referral for items over AED 50 is 11
    per cent, AED 6.82 [S3]; FBA fulfilment starts at AED 7.5 [S3]. Left
    AED 21.64, so break-even ad cost of sale is at most 34.9 per cent
    (real fulfilment fees are higher, so it is lower).
@@ -47,8 +48,9 @@ ads. Open the platform's own help pages before quoting a setting.
 
 - Do not raise ad spend on a listing that has lost the featured offer,
   has stock under two weeks or has a rating under about 4.0. [judgment]
-- Pause products with 20 clicks and no sale after checking price and
-  content. [judgment]
+- Stop spend on products with 20 clicks and no sale after checking
+  price and content. The channel's owner may stop it as a safe stop;
+  starting again is a release. [judgment]
 - noon dynamic up-and-down bidding doubles the bid in busy periods:
   set a ceiling so a sale peak does not blow the budget. [S25]
 

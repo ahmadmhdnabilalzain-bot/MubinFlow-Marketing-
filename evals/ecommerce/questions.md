@@ -31,8 +31,7 @@ File: payments.md.
 
 ### Q7 Why can cash on delivery be more expensive than it looks?
 Refusals add outbound and return shipping, handling, wasted ad spend
-and lost stock; with assumed costs a Rimal refusal costs AED 138.96
-(AED 81 without the lost coffee). File: payments.md.
+and lost stock; a Rimal refusal costs AED 138.96. File: payments.md.
 
 ### Q8 What is the Amazon.ae referral fee for Grocery items above AED 50?
 11 per cent (5 per cent up to AED 50), excluding VAT. File:

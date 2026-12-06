@@ -1,7 +1,10 @@
 # Seasonal playbooks
 
 Verified: 2026-12-06. Dates move: Ramadan follows moon sighting and
-the retail calendar is announced yearly. Re-check before use.
+the retail calendar is announced yearly. The home for dates is the
+[uae-market](../uae-market/SKILL.md) pack (its fixed calendar, moving
+calendar and 2027 planner files); use its ranges and its wording that
+Islamic dates are forecasts. The ranges below match it.
 
 ## The 2026-27 calendar (Dubai, announced 4 December 2026)
 
@@ -30,9 +33,10 @@ delivery capacity at minus 2, brief customer service at minus 1.
 
 - Buying shifts to the evening and late night; schedule ads and
   messages after iftar and until suhoor. [judgment]
-- Eid al-Fitr is forecast to begin on Wednesday 10 March 2027,
-  depending on the Shawwal moon sighting. [S18] Plan to the forecast and
-  re-set the dates once the sighting is announced.
+- Eid al-Fitr is forecast for Tuesday 9 or Wednesday 10 March 2027,
+  depending on the length of Ramadan and the moon sighting; see the
+  moving calendar in [uae-market](../uae-market/SKILL.md). [S18] Plan
+  to the range and re-set the dates once the sighting is announced.
 - Order the stock for gifting and hosting (food, gifts, home) 6 weeks
   ahead; set delivery cut-off dates before Eid and announce them.
 - Cut-off method for a roast-to-door promise of five days: (1) fix the
@@ -41,7 +45,8 @@ delivery capacity at minus 2, brief customer service at minus 1.
   on or the day before collection; (4) the last safe order is the
   working day before that roast, at the batching time. Check roast to
   delivery stays within five days.
-- Rimal example (carrier dates assumed): last delivery Monday 8 March;
+- Rimal example (carrier dates assumed; the latest Eid forecast is
+  Tuesday 9 March): last delivery Monday 8 March;
   transit up to 2 days gives last collection Friday 5 March; roast
   Thursday 4 March; last safe order Wednesday 3 March at 2 pm. Roast to
   door is at most 4 days. Show the date on the product page and in the
