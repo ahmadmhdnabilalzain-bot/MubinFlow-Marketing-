@@ -29,6 +29,9 @@ export interface MarketingPaymentHands {
   signEvent(payload: string): string;
   /** How many charges and refunds really happened. */
   effects(): number;
+  /** Makes the next charge slow: it waits until the returned function
+   * is called, and nothing exists at the provider before. */
+  hold(): () => void;
 }
 
 type Charge = MarketingProviderCharge;
@@ -54,6 +57,8 @@ export function marketingDemoPayments(clock: MarketingClock):
   const cards = new Map<string, string>();
   const charges = new Map<string, Charge>();
   const slots = new Map<string, Slot>();
+  const byKey = new Map<string, string>();
+  const holds: Promise<void>[] = [];
   let effects = 0, n = 0;
   const sign = (p: string) =>
     createHmac("sha256", secret).update(p).digest("hex");
@@ -84,12 +89,15 @@ export function marketingDemoPayments(clock: MarketingClock):
       async (): Promise<Memo> => {
         const out = queue.shift() ?? "succeed";
         if (out === "fail") return { code: "declined", keep: false };
+        const wait = holds.shift();
+        if (wait) await wait;
         effects++;
         const ch = MarketingProviderCharge.parse({ client,
           providerRef: `ch_${(++n).toString(36)}`, amount: i.amount,
           state: "succeeded", refundedAmount: "0.00",
           idempotencyKey: i.idempotencyKey, at: await at() });
         charges.set(ch.providerRef, ch);
+        byKey.set(`${client}|${i.idempotencyKey}`, ch.providerRef);
         return out === "timeout"
           ? { code: "timeout", charge: ch, keep: true, timedOut: true }
           : { charge: ch, keep: true };
@@ -160,6 +168,13 @@ export function marketingDemoPayments(clock: MarketingClock):
       }
       return marketingOk({ charge: marketingCopy(ch) });
     },
+    readByKey: async (client, key) => {
+      if (!marketingIsKey(key)) return bad("a key in its shape");
+      const ref = byKey.get(`${client}|${key}`);
+      const ch = ref === undefined ? undefined : charges.get(ref);
+      return ch ? marketingOk({ charge: marketingCopy(ch) })
+        : marketingRefuse("not-found", "nothing was charged under it");
+    },
     verifyEvent: async (payload, signature) => {
       if (!text(payload) || !text(signature)) return bad("text was expected");
       const want = Buffer.from(sign(payload)), got = Buffer.from(signature);
@@ -177,5 +192,10 @@ export function marketingDemoPayments(clock: MarketingClock):
   };
   return { port: marketingGuard(port, "invalid-input"),
     test: { script: (o) => { queue.push(...o); }, signEvent: sign,
-      effects: () => effects } };
+      effects: () => effects,
+      hold: () => {
+        let release = () => {};
+        holds.push(new Promise<void>((r) => { release = r; }));
+        return release;
+      } } };
 }

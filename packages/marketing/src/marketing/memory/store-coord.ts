@@ -2,7 +2,9 @@
 // the run lease of each client, and the invoice numbers of all of them.
 // Each step that decides is one synchronous run after the clock is
 // read, so calls made at the same instant are decided one at a time.
-import { Id, MarketingClientId } from "@payroll/contract";
+import {
+  Id, MarketingClientId, MarketingInvoiceNumber as InvoiceNumber,
+} from "@payroll/contract";
 import {
   marketingHolds, marketingOk, marketingRefuse, type MarketingClock,
   type MarketingInvoiceNumber, type MarketingRunLease, type MarketingStore,
@@ -12,7 +14,6 @@ type Coord = Pick<MarketingStore, "acquireRunLease" | "renewRunLease"
   | "releaseRunLease" | "issueInvoiceNumber">;
 
 const OWNER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$/;
-const ISSUER = /^[a-z0-9][a-z0-9-]{1,39}$/;
 const denied = () => marketingRefuse("not-permitted",
   "the capability for this is not held");
 const bad = (m: string) => marketingRefuse("invalid-record", m);
@@ -72,11 +73,9 @@ function invoices(clock: MarketingClock): Pick<Coord, "issueInvoiceNumber"> {
     issueInvoiceNumber: async (cap, input) => {
       if (!marketingHolds(cap, "billing")) return denied();
       const { issuer, year, client, charge } = input ?? {} as never;
-      if (typeof issuer !== "string" || !ISSUER.test(issuer)
-        || !Number.isInteger(year) || year < 2000 || year > 2200
-        || !MarketingClientId.safeParse(client).success
+      if (!MarketingClientId.safeParse(client).success
         || !Id.safeParse(charge).success) {
-        return bad("an issuer, a year, a client and a charge");
+        return bad("a client and a charge");
       }
       const at = await nowMs(clock);
       const old = byCharge.get(`${client}|${charge}`);
@@ -85,11 +84,15 @@ function invoices(clock: MarketingClock): Pick<Coord, "issueInvoiceNumber"> {
       }
       const slot = `${issuer}|${year}`;
       const number = (next.get(slot) ?? 0) + 1;
+      const made = InvoiceNumber.safeParse({ issuer, year, number, charge,
+        client, issuedAt: new Date(at).toISOString() });
+      if (!made.success) {
+        return bad("an issuer and a year, the year being this year's");
+      }
       next.set(slot, number);
-      const record = { issuer, year, number, charge, client,
-        issuedAt: new Date(at).toISOString() };
-      byCharge.set(`${client}|${charge}`, record);
-      return marketingOk({ invoiceNumber: { ...record }, created: true });
+      byCharge.set(`${client}|${charge}`, made.data);
+      return marketingOk({ invoiceNumber: { ...made.data },
+        created: true });
     },
   };
 }
