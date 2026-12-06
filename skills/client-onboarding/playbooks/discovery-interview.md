@@ -36,6 +36,11 @@ Inputs: the intake files, links and notes; the triage note; the
 6. Marketing history, assets, tools, access (see the
    [access playbook](collect-access-assets.md)). Done when you hold a
    list of accounts that exist, who owns them, what is missing.
+   An account the client's own site links to is the client's own:
+   record it as "linked from the site" with the confirmation
+   "asked", and put it to the client in the read-back (step 8) to
+   confirm or to say it is not theirs. Done also when no account is
+   treated as confirmed that the client has not confirmed.
 7. Constraints: permits, approvals, claims the client forbids,
    blackout dates, brand red lines, reputation, strategic priorities,
    who approves what. Done when the approver is named and the

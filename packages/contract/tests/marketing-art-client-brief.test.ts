@@ -12,6 +12,15 @@ describe("client-brief", () => {
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
 
+  it("puts an account linked from the site to the client", () => {
+    const row = "body.channelsAndHistory.accounts.0";
+    const at = `${row}.confirmation`;
+    expect(path(at, undefined)).toBe(at);
+    expect(path(`${row}.origin`, undefined)).toBe(at);
+    expect(path(at, "not-the-clients")).toBe("");
+    expect(path(`${row}.origin`, "seen-once")).toBe(`${row}.origin`);
+  });
+
   it.each([
     ["a missing cost ceiling",
       "body.goalTargetCeilingLeadDefinition.costCeiling", undefined],

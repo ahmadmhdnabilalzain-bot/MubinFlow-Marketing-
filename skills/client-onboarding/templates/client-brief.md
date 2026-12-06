@@ -108,7 +108,11 @@ one of: stated | observed | assumed.
 - Optional: claims the client forbids, each with the reason (a list).
 
 ## 10. Channels and history
-- Accounts that exist and who owns them.
+- Accounts that exist and who owns them. A social account that the
+  client's own site links to is the client's own: write it with the
+  origin "linked from the site" and the confirmation "asked"; the
+  client confirms it on the intake screen (confirmed, or "not the
+  client's"). An account the client gave has no origin note.
 - What ran before, results the client claims, what was never tried.
 - Conversion events the client tracks today: name, tool, what fires
   it, last verified (YYYY-MM-DD). List only events that exist;
