@@ -66,10 +66,10 @@ is this document's. Their own returns (a line under 6) also stand.
 
 **2. Concept and originality (10).** creative-director
 `frameworks/idea-evaluation.md`, four gates (each 0 to 3: ten times the
-sum over twelve; a gate at 0 returns the idea) and
-`checklists/cultural-review.md`; video-production `finding-the-idea.md`,
-"Judging two candidate ideas". Blueprint 5.2: two or more directions
-recorded, the choice reasoned, no copying of protected work: 10 or 0.
+sum over twelve; a gate at 0 returns the idea), `cultural-review.md`;
+video-production `finding-the-idea.md`, "Judging two candidate ideas".
+Blueprint 5.2: two or more directions, the choice reasoned, no copying
+of protected work: 10 or 0.
 
 **3. Story and script (10).** `vs` lines 1, 2; `ps` lines 1, 2; `cw`
 `pre-handoff.md`, "Brief and fit", "Language"; timed transcript equals
@@ -158,17 +158,19 @@ that cannot be run holds the piece.
 9. **Subtitles or on-screen text change the meaning.** Found by: `fc`
    items 19, 25; Arabic: the checker's back-translation.
 
-**The production route sets the ceiling.** A product film is made from
-real footage or photographs of the product, or from photoreal generated
-shots built on the client's own product pictures, with designed sound.
-Code-drawn work is for lettering, graphics and assembly. A piece drawn
-wholly in code is an animatic, or finished work only where illustration
-is the brand's documented style. A piece made by a route below its
-brief is refused before scoring.
+**The route follows the subject, not the tool.** A piece about a
+product, food, a place or a person is built on real or photoreal
+picture material (footage, photographs, or generated shots on the
+client's own pictures) with designed sound; code-rendering tools
+(HyperFrames, Remotion and the like) dress and assemble it. A piece
+about software, a service, an offer, an announcement or a figure may be
+motion graphics throughout and be finished work, held to the same
+reference test. A drawn stand-in for a subject that must be seen for
+real is refused, as is craft below the references, whatever the tool.
 
-Always with a person (`person to confirm`, video-editing `inputs.md`):
-Arabic lettering on screen (`fc` item 21) and the final listen of a paid
-broadcast spot. Until then the area is `not scored`.
+Always with a person (`person to confirm`, `inputs.md`): Arabic
+lettering on screen (`fc` item 21), the final listen of a paid broadcast
+spot. Until then the area is `not scored`.
 
 ## 4. Who scores, and when
 
@@ -225,8 +227,7 @@ no ceiling and ranks no one. The ceiling is critical failure 1.
   (`s3-benchmark-1.md` lines 87 to 88). Held: Arabic compositions are
   all Arabic bar the brand's agreed Latin terms, set by the renderer,
   never drawn by a model; a bilingual piece is two compositions when one
-  frame is crowded (`arabic-titles.md`); a layout is redesigned, not
-  merely mirrored.
+  frame is crowded (`arabic-titles.md`); layouts are redesigned.
 - **Figures.** Seen: results as figure tiles and charts, unchecked
   (`s3-benchmark.md` lines 7 to 8; `s3-benchmark-3.md` lines 86, 116,
   147). Held: each figure has a claims-log row (source, owner, date).
@@ -266,8 +267,8 @@ food (A, D), service (E, F), regulated (B tax, C healthcare).
   service brands. One offer in English and Arabic from the client's
   Arabic brand sheet. Deliver: both versions, captions, the Arabic
   editor's review, the viewer's report, a person's check of lettering.
-- **F. Whole package: Daleel Home Care.** Same sheet. The annual offer,
-  brief to delivery: every item of section 7; source project reopens.
+- **F. Whole package: Daleel Home Care.** Same sheet. The annual offer:
+  every item of section 7; source project reopens.
 
 ## 7. The delivery package
 
@@ -293,8 +294,7 @@ and learning log in words; the rest are the packs' own records.
 
 ## 8. The first two samples, and how the bar changes
 
-Both samples were drawn wholly in code, no generating account being
-connected. They proved the measuring and the Arabic lettering; they
-proved nothing about craft, and neither was judged against references.
-Only the lead changes this bar, on the owner's direction or on evidence
-from results, dated here. A recorded score keeps its version.
+Both samples drew their subject in code, with no real picture of the
+product. They proved the measuring and the Arabic lettering, nothing
+about craft; neither was judged against references. Only the lead
+changes this bar, on the owner's direction or on results, dated here.
