@@ -3,7 +3,7 @@ import {
   existsSync, mkdirSync, realpathSync, writeFileSync,
 } from "node:fs";
 import path from "node:path";
-import type { Answered } from "./agent";
+import type { Answered } from "./answer";
 import type { Judging } from "./judge";
 
 export type Settled = { id: string; a: number | "not-shown";

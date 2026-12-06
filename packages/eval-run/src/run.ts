@@ -3,7 +3,7 @@
 import { randomUUID } from "node:crypto";
 import type { ModelSession, RunLimits } from "@payroll/marketing-runner";
 import { readAgentFile } from "@payroll/marketing-runner";
-import { answerScenario, type Answered } from "./agent";
+import { answerScenario, type Answered } from "./answer";
 import { judgeOnce, type Judging } from "./judge";
 import { loadPack, type Scenario } from "./pack";
 import {
