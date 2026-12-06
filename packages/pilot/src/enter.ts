@@ -139,6 +139,26 @@ export async function enterOne(p: Pilot, d: Decisions, x: Decision,
   }
 }
 
+/** The approvals the standing choice covers, for what waits now: each
+ * a dated decision of the person who made the choice. Plan documents
+ * go in with the plan decision, never here. */
+function covered(d: Decisions, waiting: readonly MarketingStep[]):
+  Decision[] {
+  const st = d.standing;
+  if (!st) return [];
+  const out: Decision[] = [];
+  for (const s of waiting) {
+    const kind = s.kind === "client-approve" ? "approve-document"
+      : s.kind === "release" ? "release-document" : undefined;
+    if (!kind || !st.covers.includes(kind) || s.screen === "plan") continue;
+    out.push({ kind, id: `standing-${kind}-${s.artifact}-${s.version}${
+      s.key ? `-${s.key}` : ""}`, by: st.by, at: st.at,
+    authority: st.words, artifact: s.artifact, version: s.version,
+    ...(s.key ? { key: s.key } : {}) });
+  }
+  return out;
+}
+
 /** Enters every decision that can go in now, in the file's order. The
  * switches go in order: a later one waits for the one before it. */
 export async function enterDecisions(p: Pilot, d: Decisions,
@@ -147,7 +167,7 @@ export async function enterDecisions(p: Pilot, d: Decisions,
   const entered: Entered[] = [];
   const pending: { id: string; message: string }[] = [];
   let laneOpen = true;
-  for (const x of d.decisions) {
+  for (const x of [...d.decisions, ...covered(d, waiting)]) {
     const lane = x.kind === "review" || x.kind === "pause"
       || x.kind === "resume";
     if (done.has(x.id)) continue;
@@ -163,7 +183,9 @@ export async function enterDecisions(p: Pilot, d: Decisions,
       const n: Entered = { id: x.id, kind: x.kind, by: x.by,
         person: d.people[x.by]?.name ?? x.by, givenAt: x.at,
         enteredAt: new Date().toISOString(), result: r.result,
-        ...(x.note ? { note: x.note } : {}) };
+        ...(x.note ? { note: x.note } : {}),
+        ...(x.authority ? { authority: x.authority } : {}),
+        ...(x.id.startsWith("standing-") ? { standing: true } : {}) };
       noteEntered(p.folder, n);
       entered.push(n);
     } else {

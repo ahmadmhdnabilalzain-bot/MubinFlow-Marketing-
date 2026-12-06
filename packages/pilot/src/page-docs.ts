@@ -4,6 +4,9 @@ import { esc, fold, kv, section, verbatim } from "./page-html";
 
 type Rec = Record<string, any>;
 
+/** The anchor of a document version, `artifact@version`. */
+export const docId = (key: string) => `doc-${key.replace("@", "-v")}`;
+
 const AGENT = (d: RunData, key: string) => d.tasks.filter((t) =>
   `${t.task.artifact}@${t.task.version}` === key)
   .map((t) => `${t.task.agent} (${t.task.step})`).join(", ");
@@ -31,7 +34,8 @@ function one(d: RunData, x: RunData["docs"][number]): string {
   const by = AGENT(d, x.key);
   const head = `<span class=tag>${esc(e.status)}</span> ${esc(e.artifact)}`
     + ` version ${esc(e.version)}`;
-  return `<div class=card><details><summary>${head}</summary>`
+  return `<div class=card id="${docId(x.key)}"><details>`
+    + `<summary>${head}</summary>`
     + `${by ? `<p>Made in the run of: ${esc(by)}.</p>` : ""}${people(e)}`
     + `${fold("What it says, as written", verbatim(x.record.body))}`
     + `${fold("The envelope, whole", verbatim(e))}</details></div>`;

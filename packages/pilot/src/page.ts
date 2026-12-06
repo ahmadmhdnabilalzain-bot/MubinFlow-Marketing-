@@ -4,6 +4,8 @@ import {
   copyFileSync, existsSync, mkdirSync, writeFileSync,
 } from "node:fs";
 import path from "node:path";
+import { accountSection } from "./page-account2";
+import { competitorStudy, pieces, whoDidWhat } from "./page-account";
 import { documentsSection } from "./page-docs";
 import { gather } from "./page-data";
 import { esc, STYLE } from "./page-html";
@@ -39,9 +41,10 @@ export async function buildPage(folder: string):
     + `<p class=intro>Built from the run folder. Nothing here is `
     + `rewritten or tidied: what an agent wrote is shown as it wrote `
     + `it. Technical detail is folded away under each step.</p>`
-    + `<nav><a href="#stops">Stops</a><a href="#documents">Documents</a>`
+    + `<nav><a href="#account">In plain words</a><a href="#stops">Stops</a><a href="#documents">Documents</a>`
     + `<a href="#runs">Agent runs</a><a href="#renders">Renders</a>`
-    + `<a href="#totals">Totals</a></nav>${stopsSection(d)}`
+    + `<a href="#totals">Totals</a></nav>${accountSection(d, { who: whoDidWhat(d),
+      study: competitorStudy(d), pieces: pieces(d) })}${stopsSection(d)}`
     + `${documentsSection(d)}${runs}${rendersSection(d, frames)}`
     + `${totalsSection(d)}</main></body></html>`;
   const file = path.join(out, "index.html");

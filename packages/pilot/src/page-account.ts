@@ -1,0 +1,112 @@
+// The plain-words account, built only from the run folder: who did
+// what, the competitor study and the road of each piece of content.
+// Each sentence links to the step it comes from; nothing is written
+// on an agent's behalf: quotes are the documents' own words.
+import { sayOf } from "./waiting";
+import type { RunData } from "./page-data";
+import { esc } from "./page-html";
+import {
+  callsOf, chainOf, docLink, docOf, makerOf, packsOf, readsOf, runLink,
+} from "./page-index";
+
+type Rec = Record<string, any>;
+
+const list = (items: string[]) => items.length === 0
+  ? "<p class=n>Nothing of this kind is in the record.</p>"
+  : `<ol>${items.map((i) => `<li>${i}</li>`).join("")}</ol>`;
+
+function checks(d: RunData, e: Rec): string {
+  const rev = (e.reviews ?? []) as Rec[];
+  const said = rev.map((r) => `${esc(r.by)} ${r.verdict === "agree"
+    ? "agreed" : `asked for a change (${esc(r.verdict)})`}${r.note
+    ? `: "${esc(r.note)}"` : ""}`);
+  const sign = e.signOff ? ` Signed off by ${esc(e.signOff.by)} on ${esc(
+    e.signOff.date)}.` : "";
+  return `${said.length ? ` Checked: ${said.join("; ")}.` : " No review "
+    + "is recorded."}${sign}`;
+}
+
+/** 1. Who did what, in order. */
+export function whoDidWhat(d: RunData): string {
+  const items = d.tasks.map(({ task: t }) => {
+    const made = docOf(d, t.artifact, t.version);
+    const doc = made ? ` It produced ${docLink(t.artifact, t.version)}.`
+      + checks(d, made.envelope) : " No document of that version "
+      + "is on record.";
+    const back = made?.envelope.status === "changes-requested"
+      ? " It was sent back for changes." : "";
+    return `${runLink(t, `The ${t.agent}`)} was asked: "${esc(t.todo)}"`
+      + `.${doc}${back}`;
+  });
+  const sentBack = d.docs.flatMap((x) => ((x.record.envelope.reviews
+    ?? []) as Rec[]).filter((r) => r.verdict !== "agree").map((r) =>
+    `Sent back: ${docLink(x.record.envelope.artifact,
+      x.record.envelope.version)}: ${esc(r.by)} said "${esc(r.verdict)}"`
+    + `${r.note ? ` and wrote "${esc(r.note)}"` : ""}.`));
+  return `<h3>Who did what, in order</h3>${list(items)}`
+    + `<h4>Where something was sent back, and why</h4>${list(sentBack)}`;
+}
+
+const STUDY = ["competitor-watch", "research-dossier"];
+
+/** 2. The competitor and market study. */
+export function competitorStudy(d: RunData): string {
+  const items = d.docs.filter((x) => STUDY.includes(
+    x.record.envelope.artifact)).map((x) => {
+    const e = x.record.envelope as Rec;
+    const t = makerOf(d, e.artifact, e.version);
+    const calls = t ? callsOf(d, t.id) : [];
+    const web = calls.filter((c) => /web|platform_read|escalate/
+      .test(c.name)).map((c) => `${esc(c.name)} ${esc(JSON.stringify(
+      c.input).slice(0, 160))}${c.accepted ? "" : " (refused)"}`);
+    const reads = t ? readsOf(d, t.id).map((r) => `${esc(r.artifact)}${
+      r.version ? ` v${r.version}` : ""}`) : [];
+    return `${docLink(e.artifact, e.version)} was made by ${esc(e.author)}`
+      + `${t ? ` (${runLink(t, "its run")})` : ""}. Sources it reached: `
+      + `${web.length ? web.join("; ") : "none by web or platform tool"}`
+      + `. Documents it opened: ${reads.join(", ") || "none"}. What it `
+      + `found, quoted from the document: "${esc(sayOf(x.record.body,
+        900))}"`;
+  });
+  return `<h3>The competitor and market study</h3>${list(items)}`;
+}
+
+const PIECES = /-deliverable$|^video-brief$/;
+
+/** 3. Each piece of content: where it came from. */
+export function pieces(d: RunData): string {
+  const items = d.docs.filter((x) => PIECES.test(
+    x.record.envelope.artifact)).map((x) => {
+    const e = x.record.envelope as Rec;
+    const t = makerOf(d, e.artifact, e.version);
+    const chain = chainOf(d, e.artifact, e.version).map((c) => {
+      const up = docOf(d, c.artifact, c.version);
+      const hand = ((up?.envelope.handOff ?? []) as Rec[]).map((h) =>
+        `"${esc(h.next)}"`).join(" ");
+      return `${docLink(c.artifact, c.version)} by ${esc(
+        up?.envelope.author ?? "an unknown author")}${hand
+        ? `, which handed on: ${hand}` : ""}`;
+    });
+    const arabic = ((e.reviews ?? []) as Rec[]).some((r) =>
+      r.by === "arabic-editor");
+    return `${docLink(e.artifact, e.version)}: written by <b>${esc(
+      e.author)}</b>. It came from: ${chain.join("; ") || "no earlier "
+      + "document is listed"}. In its run the writer opened: ${(t ? readsOf(
+      d, t.id) : []).map((r) => esc(r.artifact)).join(", ") || "no "
+      + "document"} and read pack files: ${(t ? packsOf(d, t.id) : [])
+      .map(esc).join(", ") || "none"}.${checks(d, e)} The Arabic editor ${
+      arabic ? "reviewed it" : "is not among its reviewers"}.`
+      + `${approver(e)}`;
+  });
+  return `<h3>Each piece of content</h3>${list(items)}`;
+}
+
+/** Who approved a document, from its own envelope. */
+export function approver(e: Rec): string {
+  const c = e.clientApproval as Rec | undefined;
+  const r = e.release as Rec | undefined;
+  return `${c ? ` Approved for the client by ${esc(c.name)} (${esc(
+    c.role)}) on ${esc(c.date)}; proof: "${esc(c.proof)}".`
+    : " No client approval is recorded."}${r ? ` Released by ${esc(r.by)}`
+    + ` on ${esc(r.date)} at level ${esc(r.level)}.` : ""}`;
+}

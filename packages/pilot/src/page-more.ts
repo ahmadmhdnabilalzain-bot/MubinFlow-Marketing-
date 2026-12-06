@@ -34,7 +34,7 @@ export function rendersSection(d: RunData, pictures: Map<string, string>):
 
 /** The stops for a person and what was entered at each. */
 export function stopsSection(d: RunData): string {
-  const rows: { at: string; html: string }[] = [];
+  const rows: { at: string; html: string; id?: string }[] = [];
   let last = "";
   for (const w of d.walks) {
     const key = w.waiting.join("|");
@@ -44,13 +44,15 @@ export function stopsSection(d: RunData): string {
       + `for: ${esc(w.waiting.join("; "))}.` });
   }
   for (const e of d.entered) {
-    rows.push({ at: e.enteredAt, html: `<b>${esc(e.person)}</b> `
-      + `(${esc(e.by)}) gave "${esc(e.kind)}" on ${esc(e.givenAt)}; `
+    rows.push({ at: e.enteredAt, id: e.id, html: `<b>${esc(e.person)}</b>`
+      + ` (${esc(e.by)}) gave "${esc(e.kind)}" on ${esc(e.givenAt)}`
+      + `${e.authority ? ` under: "${esc(e.authority)}"` : ""}; `
       + `entered ${esc(e.enteredAt)}: ${esc(e.result)}.`
       + `${e.note ? ` Note: ${esc(e.note)}` : ""}` });
   }
   rows.sort((a, b) => a.at.localeCompare(b.at));
-  const body = rows.map((r) => `<div class=card>${esc(r.at)} ${r.html}`
+  const body = rows.map((r) => `<div class=card${r.id
+    ? ` id="dec-${esc(r.id)}"` : ""}>${esc(r.at)} ${r.html}`
     + "</div>").join("");
   return section("stops", "Stops for a person",
     "Where the work waited for a person, and the decision that was "

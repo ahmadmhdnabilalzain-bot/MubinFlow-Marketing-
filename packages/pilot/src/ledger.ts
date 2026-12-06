@@ -9,6 +9,9 @@ import path from "node:path";
 export type Entered = {
   id: string; kind: string; by: string; person: string; givenAt: string;
   enteredAt: string; result: string; note?: string | undefined;
+  authority?: string | undefined;
+  /** Entered from the standing choice, not as a decision of its own. */
+  standing?: boolean | undefined;
 };
 
 /** One walk of the orchestrator, as the driver saw it. */

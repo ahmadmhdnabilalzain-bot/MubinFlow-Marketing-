@@ -58,8 +58,9 @@ export function runsSection(d: RunData, pictures: string[]): string {
       + `${usd(Number(r.actualCost))}.${r.errorData
         ? ` <span class=bad>${esc(r.errorData)}</span>` : ""}</p>`)
       .join("");
-    return `<div class=card><details><summary><span class=tag>${esc(
-      k.state)}</span> ${esc(head)}</summary><p>${esc(k.todo)}</p>${runs}`
+    return `<div class=card id="run-${esc(k.id)}"><details><summary>`
+      + `<span class=tag>${esc(k.state)}</span> ${esc(head)}</summary>`
+      + `<p>${esc(k.todo)}</p>${runs}`
       + `${t.attempts.map((a, i) => attempt(a, i + 1, pictures))
         .join("")}</details></div>`;
   }).join("");

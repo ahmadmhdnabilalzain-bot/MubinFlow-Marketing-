@@ -7,6 +7,8 @@ import {
   MARKETING_DEMO_PLATFORMS, type MarketingCollection,
 } from "@payroll/marketing/marketing";
 import { randomBytes } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import type { Decisions } from "./decisions";
 import type { Pilot } from "./host";
 
@@ -71,9 +73,35 @@ export async function seedClient(p: Pilot, d: Decisions):
         accountLabelData: "demo-account" });
     if (!l.ok) return fail(platform, l.message);
   }
+  const docs = await beforeRun(p, d);
+  if (!docs.ok) return docs;
   const profile = records(d).find((r) => r[0] === "profile") as
     [MarketingCollection, Rec];
   const w = await store.create(d.client, "profile", profile[1] as never);
   return w.ok || w.code === "exists" ? { ok: true, seeded: true }
     : fail("profile", w.message);
+}
+
+/** Stores the documents the file says existed before the run. */
+async function beforeRun(p: Pilot, d: Decisions):
+  Promise<{ ok: true } | { ok: false; message: string }> {
+  for (const f of d.documents ?? []) {
+    const abs = path.resolve(p.folder, f.path);
+    if (!abs.startsWith(path.resolve(p.folder) + path.sep)) {
+      return { ok: false, message: `${f.path} lies outside the folder` };
+    }
+    let doc: { envelope: Rec; body: unknown };
+    try { doc = JSON.parse(readFileSync(abs, "utf8")); } catch {
+      return { ok: false, message: `${f.path} cannot be read` };
+    }
+    const w = await p.ports.store.create(d.client, "document", {
+      client: d.client, body: doc.body,
+      ...(f.period ? { period: f.period } : {}),
+      ...(f.key ? { key: f.key } : {}),
+      envelope: { ...doc.envelope, client: d.client } } as never);
+    if (!w.ok && w.code !== "exists") {
+      return { ok: false, message: `${f.path}: ${w.message}` };
+    }
+  }
+  return { ok: true };
 }

@@ -15,7 +15,9 @@ const Who = {
   id: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,59}$/),
   by: z.string().min(1).max(60),
   at: z.iso.datetime({ offset: true }),
-  note: z.string().max(300).optional() };
+  note: z.string().max(300).optional(),
+  /** Under what authority it was given, in the giver's words. */
+  authority: z.string().max(300).optional() };
 
 const Doc = { artifact: z.string().min(1).max(80),
   version: z.number().int().min(1).optional(),
@@ -42,6 +44,16 @@ export const Decision = z.discriminatedUnion("kind", [
 ]);
 export type Decision = z.infer<typeof Decision>;
 
+/** A choice made in advance that covers every decision of its kinds:
+ * "the client lets the expert decide". The product has no switch for
+ * it, so the driver enters each covered approval as its own dated
+ * decision of this person, stating this authority. */
+export const Standing = z.strictObject({
+  by: z.string().min(1).max(60), at: Who.at,
+  words: z.string().min(1).max(300),
+  covers: z.array(z.enum(["approve-document", "release-document"]))
+    .min(1) });
+
 /** What the client handed over at set-up. */
 export const IntakeIn = z.strictObject({
   by: z.string().min(1).max(60), at: Who.at,
@@ -59,7 +71,12 @@ export const Decisions = z.strictObject({
   period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
   people: z.record(z.string().min(1).max(60), Person),
   platforms: z.array(z.string().min(1).max(60)).optional(),
-  intake: IntakeIn.optional(),
+  /** Documents that exist before the run, such as the sold proposal:
+   * each a JSON file `{envelope, body}` inside the run folder. */
+  documents: z.array(z.strictObject({ path: z.string().min(1).max(300),
+    period: z.string().optional(), key: z.string().optional() }))
+    .max(20).optional(),
+  intake: IntakeIn.optional(), standing: Standing.optional(),
   choices: z.strictObject({
     profile: z.record(z.string(), z.unknown()).optional(),
     contentChoice: z.record(z.string(), z.unknown()).optional(),
@@ -79,6 +96,7 @@ export const Decisions = z.strictObject({
     seen.add(id);
   };
   if (d.intake) check("", d.intake.by, ["intake", "by"]);
+  if (d.standing) check("", d.standing.by, ["standing", "by"]);
   d.decisions.forEach((x, i) => check(x.id, x.by,
     ["decisions", i, "by"]));
 });
