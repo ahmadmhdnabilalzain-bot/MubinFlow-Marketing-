@@ -22,9 +22,15 @@ export const reader: MarketingIntakeOptions["reader"] = async (i) => {
   return { ok: true, text: t };
 };
 
-export async function rig(more: Partial<MarketingIntakeOptions> = {}) {
+export async function rig(more: Partial<MarketingIntakeOptions> = {},
+  table: object | null = TABLE) {
   const { host, client } = await seededHost();
-  const options = { reader, table: async () => TABLE, ...more };
+  if (table) {
+    const w: any = await host.ports.store.create(client,
+      "regulated-sectors", table);
+    if (!w.ok) throw new Error(w.message);
+  }
+  const options = { reader, ...more };
   const make = () => marketingIntake(host.ports, options);
   const sign = (who: object, c: string | null = client) =>
     (host.test.identity.signIn(who, c) as any).session as string;
@@ -37,7 +43,9 @@ export async function rig(more: Partial<MarketingIntakeOptions> = {}) {
   const setRegulated = async (value: boolean, source = "client-stated") => {
     const p: any = await host.ports.store.get(client, "profile", client);
     await host.ports.store.replace(client, "profile", { ...p.record,
-      regulated: { value, source } }, p.version);
+      regulated: { verdict: value ? "regulated" : "not-regulated", value,
+        source, sectors: [], decidedAt: "2026-12-06T09:00:00Z" } },
+    p.version);
   };
   const profile = async () => {
     const p: any = await host.ports.store.get(client, "profile", client);

@@ -1,8 +1,9 @@
 // What is true of a client now, read from the Store and the Clock:
 // the level and why, the scope, the conditions, the documents that
 // exist. The engine judges these; nothing here is a rule.
-import type {
-  MarketingServiceId, MarketingStoredDocument,
+import {
+  marketingMustReleasePublic, type MarketingServiceId,
+  type MarketingStoredDocument,
 } from "@payroll/contract";
 import {
   marketingConditions, marketingIsoWeek, marketingLevel, marketingScope,
@@ -136,5 +137,5 @@ export async function marketingReadView(ports: MarketingFactsPorts,
     standing: standing.records.map((r) => r.record), docs: stored,
     have: stored.map((d) => haveOf(d, ids)),
     arabicCheck: st.record.arabicCheck, replies: st.record.replies,
-    regulated: pr.record.regulated.value } });
+    regulated: marketingMustReleasePublic(pr.record) } });
 }

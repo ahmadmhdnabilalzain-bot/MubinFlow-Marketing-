@@ -1,10 +1,10 @@
 // Text from a file, made safe to store as data: control characters
 // out, the digits of card numbers out (the words around them stay),
 // cut to size. The verdict on a licence is never made on this text.
-import { marketingLooksLikeCardNumber } from "@payroll/contract";
 import {
-  marketingCardNumberRemove, marketingCardNumberSpans,
-} from "./intake-card";
+  marketingCardNumberSpans, marketingLooksLikeCardNumber,
+  type MarketingCardSpan,
+} from "@payroll/contract";
 
 /** What stands where a card number was. */
 export const MARKETING_INTAKE_CARD_MARK = "[card number removed]";
@@ -17,6 +17,16 @@ export type MarketingIntakeText = {
 
 const CONTROL = new RegExp("[\\u0000-\\u0008\\u000b-\\u001f"
   + "\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]", "g");
+
+/** The text with each span replaced by `mark`. */
+function removeSpans(text: string, spans: MarketingCardSpan[],
+  mark: string): string {
+  let out = text;
+  for (const sp of [...spans].sort((a, b) => b.start - a.start)) {
+    out = out.slice(0, sp.start) + mark + out.slice(sp.end);
+  }
+  return out;
+}
 
 /** The text with line breaks kept and control characters out. */
 export const marketingIntakeClean = (raw: string): string =>
@@ -36,7 +46,7 @@ export function marketingIntakeText(raw: string, max: number):
 MarketingIntakeText {
   const clean = marketingIntakeClean(raw);
   const spans = marketingCardNumberSpans(clean, { mode: "document" });
-  const kept = marketingCardNumberRemove(clean, spans,
+  const kept = removeSpans(clean, spans,
     MARKETING_INTAKE_CARD_MARK).split("\n").map((l) => l.trim())
     .filter((l) => l !== "").join("\n");
   const words = kept.split(MARKETING_INTAKE_CARD_MARK).join("");

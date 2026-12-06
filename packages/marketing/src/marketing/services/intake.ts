@@ -25,8 +25,7 @@ export function marketingIntake(
   ports: MarketingIntakePorts, options: MarketingIntakeOptions,
 ) {
   const s: MarketingIntakeSettings = {
-    reader: options.reader, ...(options.table ? { table: options.table }
-      : {}),
+    reader: options.reader,
     maxFiles: options.maxFiles ?? 10,
     maxBytes: options.maxBytes ?? 2 * 1024 * 1024,
     maxText: Math.min(options.maxText ?? 2000, 2000),
