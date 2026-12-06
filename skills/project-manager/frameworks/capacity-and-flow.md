@@ -54,7 +54,7 @@ item, then pull a new one.
 ## Sprints or flow
 
 A sprint is a fixed-length event of one month or less with a planned
-sprint backlog [S14]. Choose:
+sprint backlog [S15]. Choose:
 
 - **Sprints** for campaign builds with a fixed scope and date (a
   launch, a site build): the two-week rhythm gives a plan, a review

@@ -64,7 +64,7 @@ Rules for use:
   the action wanted and the date it is wanted. Done when a stranger
   could act from the message alone.
 - Rate-limit your own posts: chat tools restrict message rates, such
-  as one message per second per channel [S13]; batch into digests.
+  as one message per second per channel [S14]; batch into digests.
 
 ## Failure modes
 

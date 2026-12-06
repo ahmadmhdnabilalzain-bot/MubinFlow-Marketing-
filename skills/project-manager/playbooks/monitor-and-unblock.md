@@ -45,7 +45,8 @@ Tracker state, the item's brief, the plan, risk register, agent load.
 ## Decision points
 
 - Fix by adding people: only when the task splits cleanly; else a
-  late task gets later ([critical path and buffers](../frameworks/critical-path-and-buffers.md)).
+  late task gets later
+  ([critical path and buffers](../frameworks/critical-path-and-buffers.md)).
 - Fix by cutting scope: propose to the Account Manager with the KPI
   impact; do not cut silently.
 - Fix by working through the weekend: not an option the plan uses; it

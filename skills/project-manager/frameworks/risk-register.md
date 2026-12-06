@@ -40,7 +40,7 @@ client; more means nothing gets read.
 - Regulated claim rejected after production: trigger is regulator
   request for amendment. Response: claim review before production.
 - Holiday dates change: Eid dates confirmed only close to the event
-  [S15][S16]. Response: schedule with the predicted dates plus a
+  [S16][S17]. Response: schedule with the predicted dates plus a
   calendar buffer, and review as soon as the dates are announced.
 - Tracking not working at launch: trigger is a failed test. Response:
   delay spend, not launch of organic.
