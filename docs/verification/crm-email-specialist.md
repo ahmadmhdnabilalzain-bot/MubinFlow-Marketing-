@@ -45,16 +45,20 @@ sources), and evals (10 scenarios and a rubric) under
 `node tools/validate-pack.mjs skills/crm-email-specialist` and
 `node tools/check-lines.mjs` were run; results are in the worker report.
 
+## Second pass
+
+All 72 researched sources are listed in `sources.md`; facts are tagged
+with them. Two `[unverified]` tags remain (Zoho Blueprint, Mailchimp
+pending status). The Gmail FAQ, the TDRA policy text and the WhatsApp
+messaging limits and pricing pages were re-read directly and match the
+pack. `sources.md` exceeds 300 lines by design.
+
 ## What remains
 
-- Several facts are tagged `[unverified]`: the weekend and Friday hours,
-  platform API details for Klaviyo, Mailchimp and Zoho, Gmail clipping,
-  and WhatsApp interactive limits. They were read during research but
-  the pack's source list is capped by the file length rule.
 - No primary text of the personal-data law or of the telemarketing
   resolution was readable; the pack states what the government portal
   and the regulator's policy say, and asks for counsel on the rest.
-- WhatsApp UAE rate values were not read; the playbook tells the agent
-  to open the current rate card.
-- The shared packs `compliance`, `uae-market` and `measurement` were
-  not yet merged; links to them are deferred.
+- WhatsApp UAE rate values sit in downloadable files; the playbook tells
+  the agent to open the current rate card.
+- Shared packs `compliance`, `uae-market` and `measurement` were not yet
+  merged; links to them are deferred.

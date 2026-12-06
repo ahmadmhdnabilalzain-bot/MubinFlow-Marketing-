@@ -10,7 +10,7 @@ as the only signal for any decision.
 Apple's Mail Privacy Protection loads remote content, including tracking
 pixels, whether or not the person engages, and hides the IP address
 [S6]. Gmail serves images through Google's proxy, so counts and timing
-shift [unverified]. Result: opens are inflated and time-stamped wrongly for a
+shift [S38]. Result: opens are inflated and time-stamped wrongly for a
 large share of consumer lists.
 
 ## Metric ladder (strongest first)

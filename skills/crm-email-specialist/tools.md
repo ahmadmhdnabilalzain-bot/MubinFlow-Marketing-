@@ -11,12 +11,12 @@ Verified: 2026-12-06. Vendor limits change; re-read the pages in
   with caps and decay [S31]; workflow enrolment once by default unless
   re-enrolment is set; subscription types, with consent status
   "not specified" blocking sends under privacy settings
-  [unverified].
+  [S63].
 - API: private apps are limited by burst per 10 seconds and a daily
   cap that depends on tier; over-limit calls return 429 [S28]. Batch
   endpoints cut call counts. Contact creation, upsert, associations and
   marketing email stats are available; sales and transactional email
-  are not served by the marketing email API [unverified].
+  are not served by the marketing email API [S68].
 - Pitfalls: scoring rules edited without back-testing; duplicate
   companies by domain; forms not writing first-touch fields.
 
@@ -24,7 +24,7 @@ Verified: 2026-12-06. Vendor limits change; re-read the pages in
 
 - Use: CRM for smaller teams, strong customisation, local data centre.
 - Settings: modules Leads, Contacts, Accounts, Deals; scoring rules
-  scored from -100 to 100 per rule [unverified]; Blueprint for process
+  scored from -100 to 100 per rule [S52]; Blueprint for process
   stages [unverified].
 - API: credit-based daily limits by edition, one credit for most calls
   and one per ten records written [S32]. Use the API domain that matches
@@ -44,16 +44,16 @@ Verified: 2026-12-06. Vendor limits change; re-read the pages in
 ## Klaviyo (store email platform)
 
 - Use: e-commerce flows keyed on store events.
-- API: rate tiers per account with 429 on excess; bulk subscribe up to
-  1,000 profiles per request; events with test or example addresses are
-  dropped; backfilled events do not trigger flows [unverified].
+- API: rate tiers per account with 429 on excess [S61]; bulk subscribe up to
+  1,000 profiles per request [S62]; events with test or example addresses are
+  dropped; backfilled events do not trigger flows [S72].
 - Pitfalls: importing without consent timestamps; flows firing on
   historical imports.
 
 ## Shopify Email and Flow
 
 - Use: light email for very small stores; Flow for store-side
-  automations [unverified]. Switch to a flow-capable platform once
+  automations [S64]. Switch to a flow-capable platform once
   basket and post-purchase flows matter.
 
 ## WhatsApp providers
@@ -61,7 +61,7 @@ Verified: 2026-12-06. Vendor limits change; re-read the pages in
 - Role: a Business Solution Provider or direct Cloud API connects the
   number, templates, inbox and webhooks. Examples include Twilio,
   360dialog, WATI and Respond.io, each with its own inbox, automation
-  and price [unverified].
+  and price [S65][S69][S70][S71].
 - Check: support for the Marketing Messages API, template management by
   API, webhook for status and quality updates, shared inbox, CRM
   connector, billing in AED [S10][S17].
@@ -73,7 +73,7 @@ Verified: 2026-12-06. Vendor limits change; re-read the pages in
 - Use: sender ID registration, scheduling, delivery reports, opt-out
   keywords. Check Asia/Dubai time zone and quiet-hour enforcement
   [S20]. Provider documents say alphanumeric sender IDs must be
-  registered before use [unverified].
+  registered before use [S66].
 
 ## Checkers
 
@@ -84,7 +84,7 @@ Verified: 2026-12-06. Vendor limits change; re-read the pages in
 - DMARC report processors: read aggregate reports; see
   [deliverability](playbooks/deliverability.md).
 - Link and render testers: Litmus-type previews; caniemail for feature
-  support [unverified].
+  support [S40][S41].
 
 ## Choosing between them
 

@@ -17,7 +17,8 @@ approved copy.
    map states why SMS and not another channel.
 2. Hold consent that can be recorded. TDRA's policy accepts any form of
    consent that can be recorded; the record needs date, time, wording
-   and identity and must be kept [S20]. Marketing text needs verified
+   and identity and must be kept for as long as marketing texts go to the
+   person [S20]. Marketing text needs verified
    consent, no block request on file and retained evidence [S20]. Done
    when the export shows these fields.
 3. Do not ask for consent by text yourself. The policy bars an
@@ -68,7 +69,7 @@ Consent proof, sender ID, hour control, opt-out test, release gate.
   zone: set the zone to Asia/Dubai explicitly.
 - Reusing an old event attendee list as consent.
 - Reading the regulator's page for a penalty figure: none is given in
-  the pages used here; state none and refer to counsel.
+  the pages used here; state none and refer to counsel [S47].
 
 ## Effort
 

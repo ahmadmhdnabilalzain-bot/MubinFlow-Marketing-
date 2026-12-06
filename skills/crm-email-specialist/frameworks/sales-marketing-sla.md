@@ -1,9 +1,9 @@
 # Framework: sales and marketing service agreement
 
 Use when leads are disputed. A written agreement beats opinions. The
-numbers come from the team's capacity, not from a copied benchmark. [judgment]
+numbers come from the team's capacity, not from a copied benchmark [S56].
 
-## Contents [judgment]
+## Contents [S56]
 
 1. A written lead definition per stage (marketing-qualified,
    sales-accepted) with the fit and score thresholds.

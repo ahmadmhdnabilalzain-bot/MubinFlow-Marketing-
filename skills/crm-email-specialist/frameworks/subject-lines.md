@@ -1,15 +1,15 @@
 # Framework: subject lines and preview text
 
 Use for any send. Evidence for an optimal length is weak: vendors give
-different numbers, with little data behind them [unverified]. Treat length as a
+different numbers, with little data behind them [S58]. Treat length as a
 test variable, not a rule.
 
 ## What vendors say
 
 - Mailchimp advises no more than 9 words and 60 characters, shorter for
-  mobile [unverified].
+  mobile [S58].
 - Litmus suggests preview text under about 90 characters and key words
-  first, and warns that AI summaries may replace it [unverified].
+  first, and warns that AI summaries may replace it [S59].
 
 ## Rules a senior applies
 

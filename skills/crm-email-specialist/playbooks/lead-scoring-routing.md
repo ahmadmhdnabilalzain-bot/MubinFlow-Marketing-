@@ -25,7 +25,7 @@ form fields, CRM, `lifecycle-map`.
    [judgment]
 4. Add decay: engagement points fall after 30 days of silence
    [judgment]; HubSpot supports decay on scored events [S31]. In Zoho
-   use scoring rules, each between -100 and 100 [unverified].
+   use scoring rules, each between -100 and 100 [S52].
 5. Set thresholds: A to C for fit and 1 to 3 for engagement as HubSpot
    does [S31]. Route A1 and A2 to a person at once; B and C to nurture.
    Done when each cell of the grid has an action.

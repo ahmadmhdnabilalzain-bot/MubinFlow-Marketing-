@@ -290,3 +290,291 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: A/B sample size inputs
+## S37
+- title: RFC 7489: DMARC
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc7489
+- published: 2015-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: DMARC policies; RFC marked obsolete by later RFCs
+## S38
+- title: Open rates didnt die, they entered witness protection
+- publisher: Mailgun
+- url: https://www.mailgun.com/blog/deliverability/open-rates-didnt-die-they-just-entered-witness-protection/
+- published: 2026-10-05
+- retrieved: 2026-12-06
+- tier: S
+- supports: Gmail image proxy effect on open counts
+## S39
+- title: Why is my message clipped in Gmail
+- publisher: AWeber
+- url: https://docs.aweber.com/message-editors/messages/why-is-my-message-clipped-in-gmail
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Gmail 102 KB clipping
+## S40
+- title: CSS max-width in email
+- publisher: Can I email
+- url: https://www.caniemail.com/features/css-max-width/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: max-width support in Outlook
+## S41
+- title: dir attribute in email
+- publisher: Can I email
+- url: https://www.caniemail.com/features/html-dir
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: right-to-left support and bugs in email clients
+## S42
+- title: Set up BIMI
+- publisher: Google Workspace Admin Help
+- url: https://knowledge.workspace.google.com/admin/security/set-up-bimi
+- published: 2026-12-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: BIMI requirements
+## S43
+- title: Interactive reply buttons messages
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-reply-buttons-messages
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: reply button limits
+## S44
+- title: Interactive list messages
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-list-messages
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: list message limits
+## S45
+- title: Throughput
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/throughput
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: default 80 messages per second
+## S46
+- title: Template quality and pausing
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-quality
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: template quality and pausing
+## S47
+- title: Marketing short message service
+- publisher: TDRA
+- url: https://tdra.gov.ae/en/initiatives/marketing-short-message-service
+- published: 2025-10-16
+- retrieved: 2026-12-06
+- tier: P
+- supports: TDRA monitors marketing SMS; no penalty figure given
+## S48
+- title: Cart abandonment rate statistics
+- publisher: Baymard Institute
+- url: https://baymard.com/lists/cart-abandonment-rate
+- published: 2026-10-28
+- retrieved: 2026-12-06
+- tier: S
+- supports: average cart abandonment rate
+## S49
+- title: The abandoned cart benchmarks report 2026
+- publisher: Klaviyo
+- url: https://www.klaviyo.com/blog/abandoned-cart-benchmarks
+- published: 2026-10-02
+- retrieved: 2026-12-06
+- tier: X
+- supports: abandoned-cart click rate and revenue per recipient
+## S50
+- title: 2026 email marketing benchmarks by industry
+- publisher: Klaviyo
+- url: https://www.klaviyo.com/marketing-resources/email-benchmarks-by-industry
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: flows share of sends and revenue
+## S51
+- title: Use contact and company lifecycle stages
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/records/use-lifecycle-stages
+- published: 2026-10-20
+- retrieved: 2026-12-06
+- tier: X
+- supports: HubSpot lifecycle stages and lead status
+## S52
+- title: Create scoring rules: Zoho CRM API v7
+- publisher: Zoho CRM Developer
+- url: https://www.zoho.com/crm/developer/docs/api/v7/create-scoring-rules.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Zoho scoring rules range
+## S53
+- title: Multi DC support: Zoho CRM API v7
+- publisher: Zoho CRM Developer
+- url: https://www.zoho.com/crm/developer/docs/api/v7/multi-dc.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Zoho data centre domains in the API
+## S54
+- title: Conversions API for CRM integration
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: conversion leads requirements
+## S55
+- title: The value of keeping the right customers
+- publisher: Harvard Business Review
+- url: https://hbr.org/2014/10/the-value-of-keeping-the-right-customers
+- published: 2014-10-29
+- retrieved: 2026-12-06
+- tier: S
+- supports: origin of the retention profit claim
+## S56
+- title: Sales and marketing SLA template for lead handoff
+- publisher: Senitix
+- url: https://www.senitix.com/blog/sales-marketing-sla
+- published: 2026-09-23
+- retrieved: 2026-12-06
+- tier: X
+- supports: SLA elements
+## S57
+- title: CRM API contacts v3 guide
+- publisher: HubSpot Developers
+- url: https://developers.hubspot.com/docs/api-reference/crm-contacts-v3/guide
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: HubSpot batch create and upsert
+## S58
+- title: Best practices for email subject lines
+- publisher: Mailchimp
+- url: https://mailchimp.com/help/best-practices-for-email-subject-lines/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: subject line length advice
+## S59
+- title: The ultimate guide to email preview text
+- publisher: Litmus
+- url: https://www.litmus.com/blog/the-ultimate-guide-to-preview-text-support
+- published: 2024-11-08
+- retrieved: 2026-12-06
+- tier: X
+- supports: preview text length advice
+## S60
+- title: Working hours in the public sector
+- publisher: UAE Government portal
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/working-in-uae-government-sector/working-hours-in-the-public-sector
+- published: 2026-08-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: federal weekend and Friday hours
+## S61
+- title: Rate limits, status codes and errors
+- publisher: Klaviyo Developers
+- url: https://developers.klaviyo.com/en/docs/rate_limits_and_error_handling
+- published: 2026-10-13
+- retrieved: 2026-12-06
+- tier: X
+- supports: Klaviyo API rate tiers
+## S62
+- title: Bulk subscribe profiles
+- publisher: Klaviyo Developers
+- url: https://developers.klaviyo.com/en/reference/bulk_subscribe_profiles
+- published: 2026-10-15
+- retrieved: 2026-12-06
+- tier: X
+- supports: Klaviyo bulk consent import
+## S63
+- title: Set up email subscription types
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/marketing-email/set-up-email-subscription-types
+- published: 2026-10-19
+- retrieved: 2026-12-06
+- tier: X
+- supports: HubSpot subscription types
+## S64
+- title: Shopify Flow
+- publisher: Shopify Help Center
+- url: https://help.shopify.com/en/manual/shopify-flow
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Shopify Flow
+## S65
+- title: WhatsApp Business Platform with Twilio
+- publisher: Twilio
+- url: https://www.twilio.com/docs/whatsapp
+- published: 2026-10-07
+- retrieved: 2026-12-06
+- tier: X
+- supports: WhatsApp provider role
+## S66
+- title: United Arab Emirates SMS guidelines
+- publisher: Twilio
+- url: https://www.twilio.com/en-us/guidelines/ae/sms
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: UAE sender ID registration seen by a gateway
+## S67
+- title: Understanding success criterion 1.4.3 contrast minimum
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: 2026-11-16
+- retrieved: 2026-12-06
+- tier: P
+- supports: text contrast ratio
+## S68
+- title: Marketing email API guide
+- publisher: HubSpot Developers
+- url: https://developers.hubspot.com/docs/api-reference/marketing-marketing-emails-v3/guide
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: HubSpot marketing email API scope
+## S69
+- title: Getting started with the Hub
+- publisher: 360dialog
+- url: https://docs.360dialog.com/docs/hub/getting-started.md
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: WhatsApp provider example
+## S70
+- title: Wati AI platform for WhatsApp Business
+- publisher: Wati
+- url: https://www.wati.io/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: WhatsApp provider example
+## S71
+- title: Respond.io conversation platform
+- publisher: Respond.io
+- url: https://respond.io/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: WhatsApp provider example
+## S72
+- title: Events API overview
+- publisher: Klaviyo Developers
+- url: https://developers.klaviyo.com/en/docs/events_api_overview
+- published: 2026-10-15
+- retrieved: 2026-12-06
+- tier: X
+- supports: Klaviyo events and backfill behaviour

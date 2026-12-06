@@ -22,8 +22,8 @@ fulfilled, delivered), approved copy, consent state.
 2. Abandoned basket (trigger: checkout started, no order within 1
    hour). Two or three messages: 1 hour, 24 hours, 72 hours; the last may
    carry an incentive. Cart abandonment averages about 70 per cent across
-   studies [unverified], and a vendor benchmark reports 6.0 per cent click rate
-   [unverified]. Done when exit on order is tested and no discount shows in
+   studies [S48], and a vendor benchmark reports 6.0 per cent click rate
+   [S49]. Done when exit on order is tested and no discount shows in
    message 1.
 3. Browse abandonment (trigger: product viewed twice, no basket) for
    known contacts only: one message at 4 to 6 hours. Cap at 1 a week.
@@ -56,7 +56,7 @@ fulfilled, delivered), approved copy, consent state.
   win-back until cancellation.
 - Flows beat campaigns per recipient: one vendor reports flows making up
   about 5 per cent of sends but about 41 per cent of email revenue
-  [unverified]; use it to justify flow work first, as a vendor figure.
+  [S50]; use it to justify flow work first, as a vendor figure.
 
 ## Quality gate
 

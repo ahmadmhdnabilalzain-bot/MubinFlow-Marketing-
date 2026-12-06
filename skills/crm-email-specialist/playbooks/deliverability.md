@@ -15,7 +15,7 @@ days of send data, Google Postmaster access.
    DKIM [S1]. Done when a test message shows pass for all three in the
    received headers, and DMARC reports (rua) arrive at a mailbox you read.
 2. Meet bulk-sender rules before you reach them. Gmail treats a sender
-   of more than 5,000 messages a day to Gmail as bulk, and the status is
+   of 5,000 or more messages a day to Gmail as bulk, and the status is
    permanent [S1][S2]. Yahoo and Outlook.com ask the same trio of
    SPF, DKIM and DMARC with at least p=none [S3][S4]. Done when the
    domain passes the list in step 3 even though volume is below 5,000.
@@ -45,9 +45,9 @@ days of send data, Google Postmaster access.
    (`mail.`) and marketing from another (`news.`), so a marketing
    problem does not delay receipts. [judgment]
 9. Keep message size under about 102 KB of HTML; Gmail clips beyond
-   that and can hide the unsubscribe and tracking at the end [unverified].
+   that and can hide the unsubscribe and tracking at the end [S39].
 10. Consider BIMI only after DMARC is at quarantine or reject with
-    pct=100 and a logo certificate is in hand [unverified]. It is a trust cue,
+    pct=100 and a logo certificate is in hand [S42]. It is a trust cue,
     not a placement fix.
 
 ## Decision points
@@ -62,7 +62,7 @@ days of send data, Google Postmaster access.
   announced for later [S4]; treat a sudden Outlook drop as an
   authentication fault first.
 - DMARC specification: RFC 7489 is marked obsolete by newer RFCs; read
-  the current ones before quoting details to a client [unverified].
+  the current ones before quoting details to a client [S37].
 
 ## Quality gate
 

@@ -44,10 +44,10 @@ verification status.
    Done when planned daily volume fits the tier, with the ramp written.
 6. Keep quality. Quality is judged on blocks, reports and mutes over
    seven days [S14]; low-rated templates are paused for 3 hours, then
-   6, then disabled [unverified]. Keep marketing frequency to no more than
+   6, then disabled [S46]. Keep marketing frequency to no more than
    one or two a week per contact [judgment] and give a clear stop word.
 7. Use structure where it helps: reply buttons (up to 3, titles up to 20
-   characters) and lists (up to 10 rows) [unverified]. Done when buttons
+   characters) and lists (up to 10 rows) [S43][S44]. Done when buttons
    fit the limits and each has a handled reply.
 8. Hand over to a person. Automation is allowed in the window if a
    prompt escalation route to a human exists [S13]. Set the triggers:
@@ -90,7 +90,7 @@ fit, hand-over test, release gate named.
 - Promotional text in a utility template: recategorised or restricted.
 - A bot that cannot reach a person: breaches the escalation rule [S13].
 - Throughput assumptions: the default is 80 messages per second per
-  number, far above what a small client sends [unverified]; the limit that
+  number, far above what a small client sends [S45]; the limit that
   bites is the 24-hour recipient tier.
 
 ## Effort

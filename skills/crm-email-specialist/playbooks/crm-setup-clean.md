@@ -17,7 +17,7 @@ Inputs: current lists, sales process, forms, access.
    value, lost reason. Done when picklists replace free text.
 3. Import in order: companies, contacts, deals, with association by
    key. Test 50 rows first. HubSpot's contacts API supports batch
-   create of 100 and upsert on email or a unique property [unverified]; Zoho
+   create of 100 and upsert on email or a unique property [S57]; Zoho
    charges 1 credit per 10 records written [S32].
 4. De-duplicate before and after import using the rules in the data
    model; review fuzzy matches by hand.
@@ -33,13 +33,13 @@ Inputs: current lists, sales process, forms, access.
 9. Plan data residency: the Zoho UAE data centre exists (Dubai
    primary) [S33]; check that the CRM region and the API domain match
    (Zoho uses a `location` value from authorisation for its domain)
-   [unverified]. Done when the region is written in the data map.
+   [S53]. Done when the region is written in the data map.
 
 ## Decision points
 
 - Under 500 contacts and one salesperson: a simple pipeline is enough.
 - HubSpot lifecycle stages move forward only unless cleared; plan
-  re-qualification rules [unverified].
+  re-qualification rules [S51].
 - Import unknown-consent contacts as "no marketing" and run
   [consent](consent-and-preferences.md).
 

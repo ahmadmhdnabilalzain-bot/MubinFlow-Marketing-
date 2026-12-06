@@ -13,7 +13,7 @@ home-care contracts) or churn is rising.
    the repeat rate and its cohort.
 2. Do not lean on "5 per cent retention lifts profit 25 to 95 per
    cent": the figure traces to one consultancy claim and is disputed;
-   see how HBR recounts it [unverified]. Build the client's case from its own
+   see how HBR recounts it [S55]. Build the client's case from its own
    margin and repeat data.
 3. Pick mechanics by business type:
    - Replenishment (coffee): subscription with skip and pause; reminder

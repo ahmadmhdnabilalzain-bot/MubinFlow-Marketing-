@@ -28,7 +28,7 @@ algorithm what a good lead is.
   Match Quality in Events Manager [S34].
 - CRM lead optimisation needs Lead Ads, downstream stage events inside
   28 days, uploads at least daily, and about 200 leads a month for
-  useful learning [unverified]. Below that volume, send only the final
+  useful learning [S54]. Below that volume, send only the final
   stage. [judgment]
 
 ## How

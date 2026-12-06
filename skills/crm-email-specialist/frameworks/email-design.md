@@ -11,8 +11,8 @@ an email. Do not use for web pages; email is a hostile renderer.
   [judgment] The width is a convention, not a rule from a client.
 - Table-based structure for older Outlook; `max-width` works on table
   elements in Outlook 2019 and on non-table elements in Outlook 2003
-  [unverified]. Always test.
-- HTML under about 102 KB or Gmail clips the message [unverified].
+  [S40]. Always test.
+- HTML under about 102 KB or Gmail clips the message [S39].
 - Primary call to action is a bulletproof button (text, not an image),
   at least 44 px tall. [judgment]
 - Body text 16 px or larger; line height about 1.5. [judgment]
@@ -39,7 +39,7 @@ an email. Do not use for web pages; email is a hostile renderer.
   `dir="auto"` or `bdi` for mixed or unknown text [S8].
 - Support for the `dir` attribute in email is high, but Gmail can
   apply right-to-left to the whole message if any text is Arabic, and
-  Outlook on Windows misbehaves on links [unverified]. Therefore build
+  Outlook on Windows misbehaves on links [S41]. Therefore build
   separate Arabic and English versions, not mixed paragraphs, and test.
 - Mirror layout: image left, text right, button aligned right. Keep
   Latin numerals in prices and dates consistent with the client style.
@@ -49,7 +49,7 @@ an email. Do not use for web pages; email is a hostile renderer.
 ## Accessibility
 
 - Text contrast at least 4.5:1 (WCAG 2.2 success criterion 1.4.3).
-  [judgment on application to email]
+  [S67][judgment on application to email]
 - Real headings or bold lines, descriptive link text (not "click
   here"), no information carried by colour alone.
 

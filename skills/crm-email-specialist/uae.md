@@ -29,7 +29,7 @@ for this craft.
 
 - The federal working week is Monday to Friday with a half day on
   Friday (7:30 to 12:00); the weekend is Saturday and Sunday
-  [unverified]. Sharjah's government week differs [unverified]. Many
+  [S60]. Sharjah's government week differs [S60]. Many
   private firms follow a Monday to Friday week; ask the client.
 - Ramadan 2027 is expected to begin around 8 February 2027, with Eid
   al-Fitr around 9 or 10 March, both subject to moon sighting [S23]. Plan
@@ -48,7 +48,7 @@ for this craft.
 - Marketing SMS: recorded consent, no marketing between 21:00 and
   07:00, sender name with the AD- prefix, opt-out, no consent requests by
   the advertiser [S20]. Gateways may add their own registration steps
-  [unverified].
+  [S66].
 - The Do Not Call Register is joined by text to TDRA short codes
   [S21]; it concerns voice telemarketing. Cabinet resolutions govern
   telemarketing calls [S22].
