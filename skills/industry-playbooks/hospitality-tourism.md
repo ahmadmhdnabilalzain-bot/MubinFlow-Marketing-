@@ -58,8 +58,8 @@ Verified: 2026-12-06. No fixture client sits here.
   stay, review, repeat.
 - KPIs: direct share of bookings, cost per direct booking against OTA
   commission, ADR and RevPAR, booking-engine completion rate, email
-  repeat rate. Dubai's 2025 average daily rate and revenue per room are
-  in [S30] source-reported data and can serve as a market reference.
+  repeat rate. Market reference: a trade analyst projected 2025 Dubai
+  occupancy near 81 per cent and rates up about 6.5 per cent [S23].
 
 ## Seasonality
 
