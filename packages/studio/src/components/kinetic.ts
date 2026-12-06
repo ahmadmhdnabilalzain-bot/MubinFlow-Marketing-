@@ -5,7 +5,7 @@ import {
 } from '../easing';
 import type { Ctx, StudioNode } from '../node';
 import { p, type TextValue } from '../props';
-import { SCRIM_PROPS, bandOf, plateFor } from '../scrim';
+import { PANEL_PROPS, bandOf, panelFor } from '../scrim';
 import {
   exitFade, fitPx, safeBox, safeWidth, textStyle, widest,
 } from '../textkit';
@@ -21,8 +21,8 @@ interface Props {
   spring: 'house' | 'card';
   fade: EaseName;
   color: string;
-  scrim: 'auto' | 'none';
-  contrast: number;
+  panel: 'none' | 'solid';
+  panelColor: string;
   exitFrames: number;
 }
 
@@ -45,7 +45,7 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
   const opacity = ease(pr.fade, progress(ctx.frame, 0, 8))
     * exitFade(ctx, pr.exitFrames);
   const h = size * Number(textStyle(ctx, pr.text.lang, size).lineHeight);
-  const plateBox = plateFor(ctx, pr, { y: pr.y, w: widest(ctx, pr.text, size)
+  const plateBox = panelFor(ctx, pr, { y: pr.y, w: widest(ctx, pr.text, size)
     * over, h, size, lang: pr.text.lang }, opacity);
   return [...plateBox, {
     key: 'line', tag: 'div', ink: true, text: pr.text.text,
@@ -95,7 +95,7 @@ export const kineticLine = defineComponent<Props>({
     p.color('color', 'Text colour.', { def: '#ffffff' }),
     p.int('exitFrames', 'Frames of fade at the clip end.',
       { def: 0, min: 0, max: 60 }),
-    ...SCRIM_PROPS,
+    ...PANEL_PROPS,
   ],
   render,
   band: (pr, env) => bandOf(env, pr.y,

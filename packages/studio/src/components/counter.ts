@@ -2,7 +2,7 @@ import { defineComponent } from '../component';
 import { ease, type EaseName, lerp, progress } from '../easing';
 import type { Ctx, StudioNode } from '../node';
 import { p, type TextValue } from '../props';
-import { SCRIM_PROPS, bandOf, plateFor } from '../scrim';
+import { PANEL_PROPS, bandOf, panelFor } from '../scrim';
 import {
   cssFamily, exitFade, pickFont, safeBox, safeWidth, textStyle,
 } from '../textkit';
@@ -21,8 +21,8 @@ interface Props {
   suffix?: TextValue;
   color: string;
   exitFrames: number;
-  scrim: 'auto' | 'none';
-  contrast: number;
+  panel: 'none' | 'solid';
+  panelColor: string;
 }
 
 const EASTERN = '٠١٢٣٤٥٦٧٨٩';
@@ -99,7 +99,7 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
       unicodeBidi: 'isolate', fontVariantNumeric: 'tabular-nums' } };
   const fade = exitFade(ctx, pr.exitFrames);
   const h = size * Number(textStyle(ctx, lang, size).lineHeight);
-  return [...plateFor(ctx, pr, { y: pr.y, w: width, h, size, lang }, fade),
+  return [...panelFor(ctx, pr, { y: pr.y, w: width, h, size, lang }, fade),
     { key: 'row', tag: 'div', ink: true, lang,
     dir: 'ltr', children: [...side(pr.prefix, 'pre'), number,
       ...side(pr.suffix, 'suf')],
@@ -150,7 +150,7 @@ export const counter = defineComponent<Props>({
     p.color('color', 'Text colour.', { def: '#ffffff' }),
     p.int('exitFrames', 'Frames of fade at the clip end.',
       { def: 0, min: 0, max: 60 }),
-    ...SCRIM_PROPS,
+    ...PANEL_PROPS,
   ],
   render,
   band: (pr, env) => bandOf(env, pr.y, pr.size * 1.2, pr.size),
