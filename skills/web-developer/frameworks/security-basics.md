@@ -12,11 +12,13 @@ Verified: 2026-12-06
 |--------|----------------|
 | Strict-Transport-Security | `max-age=31536000; includeSubDomains` |
 | Content-Security-Policy | strict, nonce-based; report-only first |
-| X-Content-Type-Options | `nosniff` [unverified] |
-| Referrer-Policy | `strict-origin-when-cross-origin` [unverified] |
-| Permissions-Policy | disable camera, mic, geolocation [unverified] |
+| X-Content-Type-Options | `nosniff` [S151] |
+| Referrer-Policy | `strict-origin-when-cross-origin` [S152] |
+| Permissions-Policy | restrict features you do not use [S153] |
 
-If the table is unreadable, read it as "header: value".
+If the table is unreadable, read it as "header: value". The last
+three values are MDN's documented options; `Referrer-Policy` default is
+the listed one. Which features to restrict is [judgment].
 
 - HSTS: one year is the value the preload list requires, along with
   `includeSubDomains`. Browsers ignore HSTS sent over plain HTTP, and

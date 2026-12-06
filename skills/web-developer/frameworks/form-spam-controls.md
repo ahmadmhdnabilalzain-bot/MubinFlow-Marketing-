@@ -45,16 +45,19 @@ Verified: 2026-12-06
 ## Server check, short
 
 ```js
-// Node 20+, checked against Node 22 syntax.
-const r = await fetch(
-  "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-  { method: "POST", body: new URLSearchParams({
-    secret: process.env.TURNSTILE_SECRET, response: token }) });
-const { success } = await r.json();
+// Node 20+, checked with node --check on Node 22.
+async function verify(token) {
+  const r = await fetch(
+    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+    { method: "POST", body: new URLSearchParams({
+      secret: process.env.TURNSTILE_SECRET, response: token }) });
+  const { success } = await r.json();
+  return success;
+}
 ```
 
-[S129] Reject the submission when `success` is false. A used or expired
-token returns an error code; ask the person to retry.
+[S129] Reject the submission when `verify(token)` returns false. A used
+or expired token returns an error code; ask the person to retry.
 
 ## What spam looks like
 

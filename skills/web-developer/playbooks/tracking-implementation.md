@@ -44,8 +44,9 @@ dataLayer.push({ event: "generate_lead", form_id: "consult",
    `begin_checkout`). [S63] Event names up to 40 characters, 25
    parameters per event, parameter values up to 100 characters.
    [S58] Custom dimensions are limited to 50 event-scoped and 25
-   user-scoped on a standard property; register only the parameters a
-   report needs. [S59]
+   user-scoped on a standard property (read on 2026-12-06; check the
+   live quota page, which renders by script); register only the
+   parameters a report needs. [S59]
 7. **Ad platform tags.** Each platform's page-view base and the lead
    or purchase event. For Meta pass an `eventID` for de-duplication
    when the server also sends the event. [S18] Standard events:

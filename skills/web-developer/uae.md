@@ -37,9 +37,9 @@ What changes in this role in the UAE. General market facts live in the
 
 ## Money and tax
 
-- Show prices in AED. The standard VAT rate is 5%; the mandatory
+- Show prices in AED. The standard VAT rate is 5% [S104]; the mandatory
   registration threshold is AED 375,000 of taxable supplies in 12
-  months and the voluntary one AED 187,500. [S103][S104]
+  months and the voluntary one AED 187,500. [S103]
 - Consumer prices are normally shown including VAT in the UAE, and
   the tax invoice has required contents; I could not confirm the
   exact rule on an official page, so set stores to show tax-inclusive
@@ -82,6 +82,12 @@ What changes in this role in the UAE. General market facts live in the
   networks; measure before choosing. [judgment]
 
 ## Payments and delivery
+
+Checkout in one line: cards and Apple Pay, pay later (Tabby, Tamara),
+cash on delivery with confirmation and a cap, VAT-inclusive AED prices.
+On Arabic pages keep Western digits for prices and phones unless the
+client's brand says otherwise; see
+[bilingual RTL](playbooks/bilingual-rtl-pages.md) for the numeral rule.
 
 See [Gulf commerce](frameworks/gulf-commerce.md): cards, Apple Pay,
 pay later (Tabby, Tamara), cash on delivery, couriers.

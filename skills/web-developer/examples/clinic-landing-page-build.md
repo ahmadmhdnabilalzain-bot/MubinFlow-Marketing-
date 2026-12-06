@@ -31,8 +31,9 @@ example.
 - Budget: HTML 30 KB, CSS 30 KB, JS 100 KB, hero 100 KB, fonts 60 KB,
   third-party requests 5, total 500 KB.
 - Measured (throttled mobile, 2026-12-04): LCP 2.1 s, blocking time
-  low, CLS 0.02, weight 410 KB, 24 requests. Hero 58 KB AVIF with JPEG
-  fallback; one Arabic and Latin font pair, two weights, 92 KB.
+  low, CLS 0.02, weight 372 KB, 24 requests. Hero 58 KB AVIF with JPEG
+  fallback; one Arabic and Latin font pair, two weights, subset to
+  54 KB (inside the 60 KB budget).
 - Field: not yet (new URL).
 
 ## 5. Accessibility and language

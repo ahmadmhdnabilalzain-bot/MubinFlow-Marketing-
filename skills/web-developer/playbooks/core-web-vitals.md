@@ -65,6 +65,20 @@ INP is good at 200 ms or less and poor above 500 ms. [S2]
 - Font swap shifts: size-adjusted fallback or `font-display: optional`
   for non-critical text. [S8]
 
+## Typical gains per step
+
+Ranges seen on marketing pages; measure, do not promise. [judgment]
+- Hero as discoverable, non-lazy, right-sized AVIF: LCP down 0.5 to
+  1.5 s on mobile when the hero was the LCP element.
+- Font cut (two weights, subset, `font-display`): 0.1 to 0.4 s off LCP
+  and most text-swap shift; saves 50 to 150 KB for Arabic pairs.
+- Tag audit (remove or defer unused tags): INP down 50 to 150 ms and
+  0.2 to 0.8 s less blocking time on a page with 10 or more tags.
+- Reserve space for banners and images: CLS from above 0.25 to under
+  0.1 in most cases.
+- Dubai-location CDN and page caching: first byte down 200 to 600 ms
+  for UAE visitors against a distant origin.
+
 ## Decision rules
 
 - Stop when all three are "good" and the business metric (conversion

@@ -825,13 +825,13 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: AED 375,000 and 187,500 thresholds
 ## S104
-- title: VAT registration (taxes section)
-- publisher: UAE Federal Tax Authority
-- url: https://tax.gov.ae/en/taxes/vat/registration.aspx
+- title: Value Added Tax (VAT)
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/en/public-finance/tax/value-added-tax-vat/
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: 5% rate (calculator label only)
+- supports: VAT introduced 2018 at a 5% standard rate
 ## S105
 - title: Data protection laws
 - publisher: UAE Government portal (u.ae)
@@ -1200,3 +1200,27 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-06
 - tier: P
 - supports: plugin vetting
+## S151
+- title: X-Content-Type-Options
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: nosniff stops browsers guessing content types
+## S152
+- title: Referrer-Policy
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: strict-origin-when-cross-origin is the default value
+## S153
+- title: Permissions-Policy
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: features such as geolocation can be restricted

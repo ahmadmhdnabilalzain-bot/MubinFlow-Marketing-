@@ -7,6 +7,10 @@ pack; this file is the configuration view.
 
 Verified: 2026-12-06
 
+Checkout in one line: offer cards plus Apple Pay, add pay later (Tabby,
+Tamara) on product and cart pages, keep cash on delivery with a
+WhatsApp confirmation and a basket cap, and show VAT-inclusive AED.
+
 ## Payment methods the checkout should offer
 
 - **Cards** through a gateway licensed for the UAE. Options confirmed
