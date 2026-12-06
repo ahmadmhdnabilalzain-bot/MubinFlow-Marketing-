@@ -1,6 +1,7 @@
 # Template: creative-brief
 
-One brief per asset or campaign. One page; two for a campaign. There is
+One brief per asset or campaign. One page of prose, two for a
+campaign; the tables are not counted. There is
 no sign-off step; run the
 [pre-handoff checklist](../checklists/pre-handoff.md) before sending.
 The copywriter and graphic designer read it. Each field line says what

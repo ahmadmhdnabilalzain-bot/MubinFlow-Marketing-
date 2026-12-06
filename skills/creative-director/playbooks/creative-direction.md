@@ -19,7 +19,10 @@ calendar.
 2. **Diverge into three territories.** A territory is a space the
    brand can own, not an execution. Each gets a name, a one-line
    truth and a tone. Done when the three differ in tension, not only
-   in wording.
+   in wording. Inside the chosen ones, write routes as cards
+   ([concept routes](../frameworks/concept-routes.md)) and run the
+   cliché tests. Analyse any reference by
+   [reference analysis](../frameworks/reference-analysis.md).
 3. **Test territories** against fit and distinctiveness
    ([idea evaluation](../frameworks/idea-evaluation.md)). Keep one,
    maybe two. Done when the scores and the reasons are written.
@@ -35,7 +38,9 @@ calendar.
 7. **Set the creative rules:** what is fixed (assets, voice, device)
    and what flexes by channel and language. Done when a maker can
    tell which side a choice falls on.
-8. **Check rights and culture** ([rights](rights-clearance.md),
+8. **Check the honest picture, rights and culture**
+   ([honest picture](../frameworks/honest-picture.md),
+   [rights](rights-clearance.md),
    [cultural review](../checklists/cultural-review.md)). Done when
    each is recorded.
 9. **Cost and plan** with the project manager and production budgets
