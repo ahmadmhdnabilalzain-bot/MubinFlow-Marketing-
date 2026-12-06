@@ -22,6 +22,7 @@ export type MarketingWorkerWrites = {
 export type MarketingWorkerNext = {
   state: MarketingAction["state"]; attempts: number; answer: unknown;
   dueAt?: string; awaitingSince?: string;
+  item?: MarketingAction["item"];
 };
 
 /** The usage of a record after one more action of an amount. */
@@ -109,6 +110,7 @@ export async function marketingWorkerSettle(
       ...(next.dueAt ? { dueAt: next.dueAt } : {}),
       ...(next.awaitingSince ? { awaitingSince: next.awaitingSince }
         : {}),
+      ...(next.item ? { item: next.item } : {}),
       answerData: next.answer as never };
     const put = await tx.replace(client, "action", rec, cur.version);
     const back = giving ? await giveBack(tx, client, giving) : true;

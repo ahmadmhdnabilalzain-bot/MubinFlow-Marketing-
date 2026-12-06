@@ -37,6 +37,7 @@ export type MarketingWorkerEnding = {
   writes?: MarketingWorkerWrites; giving?: MarketingWorkerReserve;
   persons?: readonly ("client" | "operator")[]; tell?: boolean;
   from?: MarketingAction["state"];
+  item?: MarketingAction["item"];
 };
 
 const STATE = { done: "done", "awaiting-holder": "awaiting-holder", "put-back":
@@ -66,6 +67,7 @@ export async function marketingWorkerFinish(
     { state: STATE[e.outcome], attempts: e.attempts ?? a.attempts, answer,
       ...(e.dueAt ? { dueAt: e.dueAt } : {}),
       ...(e.outcome === "awaiting-holder" ? { awaitingSince: c.now } : {}),
+      ...(e.item ? { item: e.item } : {}),
     }, e.writes,
     e.from ?? "leased", e.giving);
   if (!stored) return { ...base, outcome: "lost" };

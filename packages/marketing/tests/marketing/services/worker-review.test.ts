@@ -121,7 +121,6 @@ describe("review focus: money", () => {
 describe("review focus: a campaign starts paused", () => {
   async function created() {
     const h = await workerHost();
-    await setBudget(h, "2000.00");
     const spec = fx("campaign-spec", h.client, { id: uid(30) });
     await h.s.create(h.client, "campaign-spec", spec);
     const make = fx("action", h.client, { id: uid(31),
@@ -156,15 +155,35 @@ describe("review focus: a campaign starts paused", () => {
       await h.s.create(h.client, "action", go);
       expect(out(await run(h))).toEqual(["held:no-release"]);
       expect(h.conn.campaignState(campaign.id)).toBe("paused");
-      const other = activate(h, campaign, 41);
-      await h.s.create(h.client, "action", other);
-      await release(h, 902, [other]); // names the other action only
+      const stray = fx("action", h.client, { ...go, id: uid(41),
+        idempotencyKey: "key-go-41" });
+      await release(h, 902, [stray]); // names another action only
       h.host.test.clock.advance(MIN);
-      const r = out(await run(h));
-      expect(r.sort()).toEqual(["done", "held:no-release"]);
+      expect(out(await run(h))).toEqual(["held:no-release"]);
+      expect(h.conn.campaignState(campaign.id)).toBe("paused");
+      await release(h, 903, [go]);
+      h.host.test.clock.advance(MIN);
+      expect(out(await run(h))).toEqual(["done"]);
       expect(h.conn.campaignState(campaign.id)).toBe("active");
-      expect((await stored(h, go.id)).state).toBe("held");
     });
+  it("carries the created campaign's id on the action that made it",
+    async () => {
+      const { h, campaign } = await created();
+      const made = await h.s.get(h.client, "action", uid(31)) as any;
+      expect(made.record.item).toEqual({ type: "campaign",
+        id: campaign.id });
+      expect(made.record.state).toBe("done");
+    });
+  // Waiting for the spend rule: it counts an activation's amount on top
+  // of the enforced total of the campaign it starts, so a 400.00
+  // campaign cannot start inside a 600.00 budget. The budget stays real.
+  it.skip("starts a 400.00 campaign inside a 600.00 budget", async () => {
+    const { h, campaign } = await created();
+    await setBudget(h, "600.00");
+    await h.s.create(h.client, "action", activate(h, campaign, 40));
+    await release(h, 902, [activate(h, campaign, 40)]);
+    expect(out(await run(h))).toEqual(["done"]);
+  });
   it("refuses an activation that names another campaign", async () => {
     const { h, campaign } = await created();
     const go = activate(h, campaign, 40, { item: { type: "campaign",

@@ -141,7 +141,12 @@ export async function marketingWorkerCarry(
   const r = await answered(c, cap, a, p, run.budget ?? a.amount ?? "0.00");
   if (!r.ok) return failed(c, lease, r, run.reserve);
   const awaiting = r.data["status"] === "awaiting-holder-confirmation";
+  const made = p.op === "createCampaign"
+    ? (r.data["campaign"] as { id: string }).id : undefined;
   return marketingWorkerFinish(c, lease, { attempts: a.attempts + 1,
     outcome: awaiting ? "awaiting-holder" : "done", answer: r.data,
-    writes: marketingWorkerWrites(p, r.data) });
+    writes: marketingWorkerWrites(p, r.data),
+    // The done action names the campaign it made, so the spend rule
+    // counts that money once, as the campaign's enforced total.
+    ...(made ? { item: { type: "campaign" as const, id: made } } : {}) });
 }

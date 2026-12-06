@@ -315,3 +315,58 @@ describe("the operator's schedule and an action with no latest time", () => {
     expect(out(await run(h))).toEqual(["held:no-release"]);
   });
 });
+
+describe("what a claim took is given back", () => {
+  type Code = "rate-limited" | "platform-error" | "token-lapsed";
+  async function claimed(code: Code) {
+    const h = await workerHost();
+    const post = await publicPost(h, 5);
+    await levelTwo(h);
+    await h.s.create(h.client, "standing-release",
+      standing("released-paid-plan", h.client, { level: 2 }));
+    await h.s.create(h.client, "standing-usage", { record: "rec-1",
+      client: h.client, period: "2026-12", amountSpent: "0.00",
+      actionsPerDay: [] });
+    const a = await boostAction(h, 1, post, "15.00", {
+      classId: "send-boost-brief", agent: "social-media-manager",
+      item: { type: "campaign", id: uid(77) },
+      allowedBy: { by: "standing", record: "rec-1" } });
+    h.conn.failNext({ platform: "meta-ads", op: "boost", code });
+    return { h, a };
+  }
+  const usage = async (h: any) => ((await h.s.get(h.client,
+    "standing-usage", "rec-1/2026-12")) as any).record;
+  it.each(["rate-limited", "platform-error", "token-lapsed"] as const)(
+    "returns the usage after a %s past the claim", async (code) => {
+      const { h, a } = await claimed(code);
+      expect(out(await run(h))[0]).toMatch(/^(put-back|held)/);
+      expect(await usage(h)).toMatchObject({ amountSpent: "0.00",
+        actionsPerDay: [] });
+      expect((await stored(h, a.id)).state).not.toBe("done");
+    });
+  it("keeps the usage when the action goes out", async () => {
+    const { h } = await claimed("rate-limited");
+    await run(h);
+    h.host.test.clock.advance(16 * MIN);
+    expect(out(await run(h))).toEqual(["done"]);
+    expect(await usage(h)).toMatchObject({ amountSpent: "15.00" });
+  });
+});
+
+describe("one run per client, through the lock", () => {
+  it("lets one of two workers run the client and skips for the other",
+    async () => {
+      const h = await workerHost();
+      const as = [];
+      for (let n = 1; n <= 4; n++) as.push(await postAction(h, n));
+      await release(h, 901, as);
+      const other = marketingWorker(h.host.ports,
+        h.host.capabilities.worker);
+      const [x, y] = await Promise.all([run(h), run(h, other)]) as any[];
+      const sizes = [x.results.length, y.results.length].sort();
+      expect(sizes).toEqual([0, 4]);
+      expect(h.conn.actedCount()).toBe(4);
+      const again = await run(h) as any;
+      expect(again.results).toEqual([]);
+    });
+});

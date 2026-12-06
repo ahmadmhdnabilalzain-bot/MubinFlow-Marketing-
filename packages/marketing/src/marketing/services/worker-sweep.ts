@@ -22,6 +22,8 @@ function late(a: MarketingAction, now: string): boolean {
 }
 
 /** Appends the audit entries earlier runs owed. */
+// contract: missing. The Audit port has no key, so a retry cannot be
+// made idempotent; a crash between append and clear may repeat one entry.
 async function payDebts(c: MarketingWorkerCtx, client: string,
   rows: { record: MarketingAction; version: number }[]) {
   for (const { record: a, version } of rows) {
