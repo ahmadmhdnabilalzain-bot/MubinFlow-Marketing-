@@ -300,6 +300,25 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/viewer-av:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+      '@payroll/marketing-viewer-frames':
+        specifier: workspace:*
+        version: link:../viewer-frames
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/viewer-frames:
     dependencies:
       '@payroll/contract':

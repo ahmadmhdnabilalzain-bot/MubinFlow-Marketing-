@@ -30,6 +30,11 @@ import {
 import { hostDir, noteRead, noteViewer } from "./ledger";
 import { taskSink } from "./sinks";
 
+/** What a viewer that calls a provider needs of the host: the secrets
+ * and the adapter capability to open its key. */
+export type ViewerHost = { secrets: MarketingSecrets;
+  adapter: MarketingAdapterCapability };
+
 /** What the caller chooses. Media and viewer may be absent: the "off"
  * forms are used then. */
 export type PilotOptions = {
@@ -45,7 +50,7 @@ export type PilotOptions = {
    * frame viewer, over this host's files. `false`: the "off" form. */
   media?: MarketingMedia | false | ((f: MarketingFiles) => MarketingMedia);
   viewer?: MarketingViewer | false
-  | ((f: MarketingFiles) => MarketingViewer);
+  | ((f: MarketingFiles, h: ViewerHost) => MarketingViewer);
   /** Wraps the media form chosen above with one that also makes what
    * the studio cannot (`createGeneratingMedia`). Unset: no wrap, and
    * nothing is bought. */
@@ -129,10 +134,13 @@ function build(o: PilotOptions, host: FileHost, clock: MarketingClock) {
       session: o.session ? o.session(input.task)
         : sdkSession(o.claude),
       sink: taskSink(o.folder, input.task.id) }).run(client, input) };
-  const pick = <T>(v: T | false | ((f: MarketingFiles) => T) | undefined,
+  const vh: ViewerHost = { secrets: base.secrets,
+    adapter: host.capabilities.adapter };
+  const pick = <T>(
+    v: T | false | ((f: MarketingFiles, h: ViewerHost) => T) | undefined,
     off: T, def: () => T): T => v === false ? off : v === undefined ? def()
-    : typeof v === "function" ? (v as (f: MarketingFiles) => T)(base.files)
-      : v;
+    : typeof v === "function"
+      ? (v as (f: MarketingFiles, h: ViewerHost) => T)(base.files, vh) : v;
   const chosen = pick(o.media, base.media, () =>
     createStudioMedia({ files: base.files, clock }));
   const media = o.wrapMedia ? o.wrapMedia(chosen, { files: base.files,

@@ -1,0 +1,23 @@
+{
+  "name": "@payroll/marketing-viewer-av",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run --passWithNoTests",
+    "proof": "tsx scripts/proof.ts"
+  },
+  "dependencies": {
+    "@payroll/contract": "workspace:*",
+    "@payroll/marketing": "workspace:*",
+    "@payroll/marketing-viewer-frames": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15"
+  }
+}
