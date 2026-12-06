@@ -158,162 +158,92 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
-Stage 3 is designed and planned; part 3A has begun.
+Stage 3, part 3A (the core, with no network) is on this branch and
+`npm run check` exits 0: contract 2592 tests, engine 1474, marketing
+999, tools 381, 29 packs.
 
-- Owner's words: `docs/direction/` files 2 to 27; rulings and the
-  lead's reading: `LEDGER.md` sections 4 to 4aa.
-- Design: `docs/superpowers/specs/2026-12-06-stage-3-product-design.md`
-  and `2026-12-06-stage-3-core-design.md`. Plan:
-  `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Facts:
-  `docs/research/` (the benchmark study has three parts).
-- Merged since stage 2: delivery ceilings in `platform-specs`; the
-  `video-editing` and `media-generation` packs (27 packs validate);
-  the upgrade of `video-production` (cinematography, storyboards,
-  frameworks, plan scoring, finding the idea); unit A0, the policy
-  map (`docs/standards/product-policy.md` and its parts are generated
-  from `org/`); unit A2, the monthly competitor watch (54 documents
-  in the catalogue; the stage 2 figures above say 53).
-- Merged since: unit A1, the words (the standard at version 8, the
-  protocol, the eighth tool `platform_read`, the packs' statements,
-  the generated role text, the link document); `video-editing`
-  rounds 4 and 5; A3 (the `library` screen, the `arabicCheck`
-  setting, the project plan out of the product: fifteen screens).
-- Counts today: 18 agents (the Arabic language editor was added in
-  stage 3), 28 packs, 55 documents in the catalogue, fifteen client
-  screens, eight tools. The stage 1 and 2 figures above are as they
-  were when those stages closed.
-- Merged in stage 3 so far: A0 to A5 (policy map, words, competitor
-  watch, data rows, the Arabic language editor, onboarding as the
-  product does it); C1 to C2 (the product's records); Q1
-  (`docs/standards/quality-bar.md`); G1 to G4 (strategy, creative and
-  copy, design, privacy and rights against the owner's blueprint);
-  rounds on `video-editing` (to round 6), `video-production` (round
-  3), `media-generation` (round 4), `platform-specs` (encoding
-  settings).
-- Merged since: E6, content money and media in the engine (after an
-  independent review and a fix round); C3 (platform, item and amount
-  on an action; the campaign as created; one client-id type); the
-  shared pack `motion-design` (29 packs now).
-- Merged since: D1, the media documents and the learning log (the
-  catalogue holds 58 documents: `production-plan`,
-  `video-deliverable` and `learning-log` are new, and the review
-  decision carries the release scorecard); `waivedBy` on the
-  lifecycle rows (`LEDGER.md` 4y; a video deliverable needs the
-  client's approval always, until the owner rules otherwise); the
-  Arabic editor's second and third rounds; the join step.
-- Merged since: E5, outward actions in the engine, after three fix
-  rounds, two independent reviews and the lead's own attacks (the
-  last hole, two platform words satisfied by one, was found by the
-  property written from the rule's own sentence once the data
-  changed under it); A6 (the budget standing releases state their
-  platforms and campaigns); C4 (records the ports needed; a machine
-  form for digits in the Arabic brand sheet); M1, the core's ports
-  and an in-memory host (`packages/marketing`, the third package).
-- Merged since: M1's fix rounds (to round 4: one card-number rule,
-  the contract's) and M5, the meter and billing, rounds 1 and 2
-  (`LEDGER.md` 4z). Lead head after them: check exit 0; tools 381
-  tests, contract 1949, engine 692, marketing 265.
-- Merged since: M5 rounds 3 and 4 (one plan charge a period
-  whatever the card; a card-number rule built for an accidental
-  paste in any form; two kinds of string, a contract shape or free
-  text; a cost and a settlement in one write; billing rules in the
-  engine), each after a second independent read; C6 with round 4 (a
-  plan approval that charges nothing, the invoice number record,
-  trigger event kinds); M1 round 5 (a keyed inbox put and audit
-  append, a run lease per client, invoice numbers issued by the
-  store, create-only collections); A1 round 3 (the words for level
-  0, triggers, regulated clients and held actions); `motion-design`
-  round 3 and `video-editing` round 7. Lead head after them: check
-  exit 0; contract 2237, engine 714, marketing 344.
-- Merged since: E4, scope, periods, level, triggers and next steps
-  (after a second independent read; a short fix round follows on
-  `claude/s3-e4`); E5 round 4 (the spend rule counts each dirham
-  once); M3, the flagger (round 4; its second read is in hand).
-  Lead head after them: check exit 0; contract 2237, engine 1012,
-  marketing 481.
-- Running: M2a, the tool host and the orchestrator
-  (`claude/s3-m2a`), and M2b, the release queue, the plan approval
-  and the switches (`claude/s3-m2b`), both from
-  `docs/briefs/s3-m2-run-and-release.md`.
-- Merged since: E7, the Arabic comparison, the ready gate and the
-  regulated flag (round 3, after two independent reads and the
-  lead's own spot check: a transcript passes only when it is the
-  script word for word, and an unsure one needs the client's own
-  confirmation of that file); M4, the action worker (round 4; its
-  second read is in hand); E4 round 4; M5 round 5 (a pending charge
-  settled by asking the provider); M1 round 6. Lead head: check exit
-  0; contract 2237, engine 1319, marketing 575 and one waiting test
-  (an activation inside its campaign's total, for E5 round 5).
-- Running: M2a and M2b (above); M6, sync (`claude/s3-m6`), M7,
-  intake (`claude/s3-m7`) and M8, the Arabic check as a service
-  (`claude/s3-m8`), all three from `docs/briefs/s3-m6-m7-m8.md`.
-- In fix rounds: M3 round 5 (`claude/s3-m3`: an action due in a
-  later period is judged for that period; ids in one letter case);
-  E5 round 5 (`claude/s3-e5`: the judged action counted as the spend
-  rule counts the others); C7 on `claude/s3-c1` (every marketing id
-  a lower-case UUID; the classification, stored payload, piece
-  texts and Arabic confirmation records; the asset's hash).
-- When C7 is merged: M3, M4 and M8 swap their stand-in records
-  (each marked `// contract: missing`) for the contract's.
-- Each unit is merged only after the lead has re-run its checks on
-  a merge trial; the money and consent rules are also attacked by a
-  second reader, and what that reader finds becomes the next round.
-- Merged since: C5, items 1 to 12 (the flag record, the payload
-  hash and the remaining payload types, the conversation record, the
-  `awaiting-holder` state, operator settings fields, a withdrawn
-  operator release, the dropped-piece decision, the Arabic review
-  and the regulated-sector table as records, a client's users, a
-  platform's kind and which paid service an ad platform serves).
-  Items 13 and 14 followed: which payloads an action class may
-  carry (`MARKETING_CLASS_PAYLOADS`) and an action's latest time
-  (`notAfter`). The four workers above were told. Contract tests:
-  2140.
-- V1, the second finished piece (`claude/s3-v1`), is reported and
-  stays on its branch, as V0 does. The lead looked at its frames: a
-  clear step up (the product from the first frame, depth, readable
-  type, an Arabic file of its own). It is in a second round for what
-  the frames showed. Two areas of its scorecard cannot be scored
-  without ears and a client photograph, so it is not a pass. What
-  it taught went to `motion-design` (round 3) and `video-editing`
-  (round 7).
-- Then: M2 (tool host, orchestrator, release queue, plan approval,
-  batches) after E4; it derives each document's trigger from the
-  released plan and creates a standing record's usage row with the
-  record; M6 (sync);
-  M7 (intake) and M8 (the Arabic check), which need a
-  small engine unit first (Arabic detection and the comparison of a
-  transcript with its script; the regulated flag from a licence's
-  activity); the Arabic editor's examples to use the new machine
-  form for digits; a native Gulf Arabic reader's pass over the
-  `arabic-editor` pack before a real client (the owner's to
-  arrange).
-- Waiting for the owner (the cautious form stands meanwhile): a video
-  is always shown to the client before it goes public (`LEDGER.md`
-  4y); a piece dropped after the client has paid is treated as owed
-  to the client, not as spent, until the owner says whether it is
-  replaced or refunded.
-- The applied sample V0 (`claude/s3-v0`) is finished and NOT
-  accepted: correct in measurement and in its Arabic lettering, weak
-  in picture (composition, depth, type scale, no product shown). It
-  stays on its branch. Its lessons went into the packs; the second
-  piece (V1) is being made from them, and then the six tests of the
-  quality bar.
-- When merging units: each regenerates `agents/` and
-  `skills/document-shapes/`; on a conflict there, take either side
-  and run `npm run gen`. A router (`SKILL.md`) can conflict or pass
-  its length limit when two units' lines meet: `npm run check` shows
-  it.
-- The owner's blueprint for a media creator
-  (`docs/direction/2026-12-06-owner-direction-27-blueprint.md`,
-  `LEDGER.md` 4x) is the acceptance list for the media work: each
-  requirement is being checked against the packs, and each gap
-  becomes a unit. The check is done (585 requirements read) and the
-  units above close what it found thin or absent.
-- Owner's part: accounts in the company's name (payment provider,
-  ElevenLabs, Higgsfield, a developer account per platform), the
-  words of the client's terms, the product's name and domain. On the
-  Higgsfield account, switch on "Exclude data from training" before
-  any client material is sent.
-  The renderer chosen for motion pieces (Remotion) needs a paid
-  company licence above a small team size: check its terms before
-  the first paying client.
+- Owner's words: `docs/direction/` files 2 to 31. Rulings and the
+  lead's reading: `LEDGER.md` 4 to 4af. Later sections override
+  earlier ones; 4ab to 4af (the media bar, the studio, the public
+  repository) are the newest.
+- Design: `docs/superpowers/specs/` (product, core, studio). Plan:
+  `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Briefs:
+  `docs/briefs/s3-*.md`. Facts: `docs/research/`.
+- **Merged, each after the lead re-ran its checks; the money and
+  consent rules also after an independent reader attacked them and
+  the findings were fixed:** the contract's records (C1 to C10);
+  the engine (scope, level, triggers, next steps, the status machine
+  with `show` and the Arabic reviewer, outward actions, standing
+  releases, the spend rule, due actions, content money, billing
+  rules, flag rules, worker rules, the Arabic comparison and ready
+  gate, the regulated flag); the ports and the in-memory host (M1);
+  the services: meter and billing (M5), the flagger (M3), the action
+  worker (M4), the tool host and orchestrator (M2a), the release
+  queue, plan approval and switches (M2b), sync (M6), intake (M7),
+  the Arabic check (M8).
+- **Not yet read a second time by an independent reader** (their
+  last rounds were merged on the lead's check alone): M2a round 3,
+  M2b rounds 3 and 4, M6 round 2, M8 rounds 2 and 3, M4 round 7.
+  Do that before part 3B.
+- **Known gaps, marked in the code** (`// contract: missing`,
+  `// engine: missing`, `// ports: missing`): which documents an
+  action class may send (data for `release_request`); what a
+  standing release states, read from the released documents; the
+  `plan` and `agent` conditions derived from a released plan; a
+  client's users as a Store collection (owners are found through
+  the switch record today); counting the tool host's platform
+  reads against a quota; healing a paid plan charge that has no
+  stored approval; platform results and invoices are records with
+  no reader yet.
+- **Media, changed by the owner on 2026-12-06** (`LEDGER.md` 4ab to
+  4ae): the two code-drawn samples were scored 2 out of 10 for the
+  craft of the render itself (weightless movement, flat shapes, no
+  blur, no depth). The bar for any piece: would the five leading
+  companies of the client's field in the world put it on their own
+  page. The tools must be inside the product, not in a developer's
+  session. In hand:
+  - S1, the studio pilot, `packages/studio` (`claude/s3-s1`,
+    `docs/briefs/s3-s1-studio-pilot.md`): compositions as data,
+    tested components, a renderer on a headless browser and FFmpeg.
+  - S2, 3D and physics with Blender and Three.js (`claude/s3-s2`).
+  - T1, the toolbox proved and written into `motion-design`
+    (`claude/s3-t1`).
+  - Done and merged: the open-source survey
+    (`docs/research/s3-studio-open-source*.md`: GSAP may not be
+    used in a paid product; Remotion needs a company licence, the
+    owner's decision), the effects study
+    (`docs/research/s3-studio-effects*.md`: 56 techniques in seven
+    families), two reference studies
+    (`docs/research/s3-reference-*.md`).
+  - After S1 is accepted: one worker per family of the effects
+    study, the core motion and sound family first.
+  - Still to correct to 4ae: `docs/standards/quality-bar.md`, the
+    `media-generation` route table and the `motion-design` opening
+    still say a product must come from real picture material.
+  - A comparison of the lead's installed media skills with the
+    packs found knowledge the packs lack (FFmpeg commands, shot
+    grammar, prompt craft per generating model, captions, sound
+    design): to be written into the packs in our own words.
+- **Client work stays out of this repository** (`LEDGER.md` 4af):
+  it is public until the app is finished. The lead keeps a named
+  client's material and pieces outside it.
+- The samples V0 and V1 stay on their branches (`claude/s3-v0`,
+  `claude/s3-v1`) and are not merged.
+- Then: part 3B (the host layer inside the main product) and the
+  adapters: connectors per platform, payments, media generation,
+  the viewer, the runner. These need the owner's accounts.
+- Waiting for the owner (the cautious form stands meanwhile): with
+  review off, is a finished video still shown to the client first
+  (today yes); a piece dropped after the client paid: replaced,
+  refunded or kept (today owed, the operator chooses); accounts in
+  the company's name (payment provider, ElevenLabs, Higgsfield with
+  "Exclude data from training", a Google AI account for the viewer,
+  a developer account per platform) with keys given only through
+  the secure form; the Remotion licence; the client terms' wording;
+  the product's name and domain; a native Gulf Arabic reader's pass
+  over the `arabic-editor` pack before a real client.
+- When merging units: `ports/collections.ts` and
+  `services/index.ts` are shared by every service; a conflict there
+  is resolved by keeping every unit's lines with one import of each
+  name. `agents/` and `skills/document-shapes/` are generated: on a
+  conflict take either side and run `npm run gen`.
