@@ -1,0 +1,62 @@
+# Verification: marketing-strategist
+
+Branch `claude/kb-marketing-strategist`. Facts checked on 2026-12-06.
+
+## What was built
+
+- `skills/marketing-strategist/`: SKILL.md router; 12 playbooks;
+  14 frameworks; 4 templates; 4 examples on the four fixture clients;
+  2 checklists; `uae.md`; `tools.md`; `sources.md` (37 sources).
+- `evals/marketing-strategist/`: `scenarios.md` (10 scenarios) and
+  `rubric.md`.
+
+## Coverage map
+
+- Situation analysis: playbooks/situation-analysis.md
+- Audience and segmentation: playbooks/audience-segmentation.md,
+  frameworks/jobs-to-be-done.md
+- Competitor analysis: playbooks/competitor-analysis.md
+- Positioning and messaging: playbooks/positioning-messaging.md
+- Objectives and KPI tree: playbooks/objectives-kpi-tree.md,
+  frameworks/kpi-targets.md
+- Journey map and channel plan: playbooks/journey-channel-plan.md
+- Budget and forecast: playbooks/budget-forecast.md
+- 90-day roadmap: playbooks/roadmap-90d.md, templates/roadmap-90d.md
+- Content pillars and campaigns: playbooks/content-pillars-campaigns.md
+- Review and refresh: playbooks/review-refresh.md
+- Diagnosis, policy, actions: frameworks/strategy-kernel.md
+- Segmentation, availability, entry points:
+  frameworks/stp-and-entry-points.md
+- Brand against activation: frameworks/brand-and-activation.md
+- Growth models: frameworks/growth-models.md
+- B2B differences: frameworks/b2b-differences.md
+- Playbook shapes: frameworks/playbook-shapes.md
+- Research methods: frameworks/research-methods.md
+- Market sizing: frameworks/market-sizing.md
+- Media planning and share of search: frameworks/media-planning.md
+- Seasonality: frameworks/seasonality-planning.md
+- Test agenda, assumptions, risks: frameworks/test-and-learn.md
+- Offer and pricing: frameworks/offer-pricing.md
+- Strategy document, one-page first: playbooks/strategy-document.md
+- Briefing creative and performance: playbooks/team-briefing.md
+- UAE angle: uae.md; tools: tools.md
+
+## Checks
+
+Results are recorded in the final commit message and the report to the
+lead: `node tools/validate-pack.mjs skills/marketing-strategist` and
+`node tools/check-lines.mjs`.
+
+## What remains
+
+- Several facts rest on pages that could not be fully read and are
+  marked `[unverified]`: the Media Council advertiser permit detail,
+  expatriate share, cash-on-delivery share, White Friday timing,
+  Gartner buying-group size beyond the 2025 release, reach versus
+  frequency guidance, and the UAE visibility of the Meta Ad Library.
+- The Dubai promotion permit process and the Abu Dhabi health
+  advertising rule were not confirmed on current official pages.
+- Benchmarks for UAE conversion and cost rates are planning ranges
+  marked `[judgment]` and are to be replaced by measured values.
+- No jobs-to-be-done primary source was readable; that framework is
+  written from practice and carries no citation.

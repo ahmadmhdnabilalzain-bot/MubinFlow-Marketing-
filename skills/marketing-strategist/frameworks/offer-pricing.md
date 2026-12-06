@@ -32,7 +32,7 @@ volume than the funnel can give.
    ([test and learn](test-and-learn.md)).
 6. **Cost the offer in the forecast.** Discounts cut margin: a 15%
    discount on a 58% gross margin product leaves about 51%
-   ((0.58 - 0.15) / 0.85) and demands about 24% more units to hold the
+   ((0.58 - 0.15) / 0.85) and demands about 35% more units to hold the
    same gross profit. [arithmetic]
 
 ## UAE notes
