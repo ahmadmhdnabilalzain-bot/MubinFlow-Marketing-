@@ -2,14 +2,12 @@
 
 Verified: 2026-12-06
 
-Read this before touching any lead list, CRM, WhatsApp opt-in record,
-lead form or audience upload. Cookies and tags are in
-`cookies-and-tracking.md`.
+Read before touching any lead list, CRM, WhatsApp opt-in record or
+audience upload. Tags: `cookies-and-tracking.md`.
 
 ## 1. The three regimes and which one binds a client
 
-The UAE has three general data protection regimes. Find the client's
-regime first; every later answer depends on it. [S29]
+The UAE has three general regimes. Find the client's first. [S29]
 
 - Onshore (mainland, and free zones with no data law of their own):
   Federal Decree-Law 45 of 2021, the PDPL. In force from 2 January
@@ -27,7 +25,6 @@ health data and banking and credit data that have their own
 legislation. [S21]
 
 Decision rules:
-
 1. Ask for the client's trade licence and registered address. A
    "Dubai free zone" firm is not automatically DIFC. DIFC and ADGM
    are the two free zones I could confirm have their own data law
@@ -39,21 +36,17 @@ Decision rules:
 3. DIFC law applies to DIFC-incorporated controllers wherever they
    process, and to anyone processing in the DIFC under stable
    arrangements (Art 6(3)). [S23]
-4. A client can sit under two regimes at once: an ADGM clinic is also
-   under the federal health ICT law, which reaches free zones. [S28]
-5. Mixed estate (DIFC entity plus mainland sister company): treat each
-   legal entity separately. DIFC law defines a third country as any
-   jurisdiction other than the DIFC, so DIFC to mainland is a transfer
-   needing safeguards. [S29]
-6. Unclear regime after rule 1: stop and send the question to a
-   person (see section 11).
+4. Two regimes can stack: an ADGM clinic is also under the federal
+   health ICT law, which reaches free zones. [S28]
+5. Mixed estate (DIFC entity plus mainland sister): treat each entity
+   separately; DIFC to mainland is a transfer needing safeguards. [S29]
+6. Still unclear: stop and ask (section 11).
 
 ## 2. Status of the PDPL: what is and is not in force
 
 - The law itself is in force and active on the official portal. [S21]
-- Art 28 told the Cabinet to issue executive regulations within six
-  months of promulgation; Art 29 gives controllers six months from
-  issue of those regulations to regularise. [S21]
+- Art 28 set six months for executive regulations; Art 29 gives
+  controllers six months from their issue to regularise. [S21]
 - As at 2026-11-25 a law firm reports the executive regulations are
   still unpublished and that no authority has shown visible oversight
   of private-sector compliance. [S29]
@@ -63,19 +56,16 @@ Decision rules:
 - Art 26 leaves administrative penalties to a Cabinet decision. I
   found no such decision on the official portal and no penalty figure
   in the PDPL text. [S21] Do not quote a PDPL fine to a client.
-- I could not open the Official Gazette for anything after 2026-11-25.
-  Treat "regulations unpublished" as true to that date and re-check
-  the UAE legislation portal before advising on deadlines.
+- I could not check the Official Gazette after 2026-11-25. Re-check
+  the legislation portal before advising on deadlines.
 
 Consequences for work:
-
-- Do not tell a client "the PDPL is not enforced, so skip it"
-  [judgment]. The duties are law now; the regulations will add
-  deadlines, thresholds and transfer conditions on top. A six-month
-  catch-up window is short for a client with no data map. [S29]
+- Never tell a client "the PDPL is not enforced, so skip it"
+  [judgment]. The duties are law now; the regulations add deadlines
+  and thresholds, and the six-month catch-up is short. [S29]
 - Do tell clients that breach deadlines, DPO thresholds and transfer
   conditions are not yet fixed onshore, so build to the strictest
-  workable standard and record what you did. [judgment]
+  workable standard and record it. [judgment]
 
 ## 3. Federal PDPL: the rules a marketer applies
 
@@ -101,85 +91,66 @@ legitimate-interests basis. [S21][S29]
 
 What that means for marketing [judgment]:
 
-- Cold email, SMS and WhatsApp marketing to people with no prior
-  relationship rests on consent. Do not look for another basis.
-- Marketing to existing customers under Art 4(9) covers service
-  messages about the contract (booking, delivery). A promotion for a
-  new product is a separate purpose; get consent.
+- Cold email, SMS and WhatsApp marketing rests on consent. Do not
+  look for another basis.
+- Art 4(9) covers service messages about a contract (booking,
+  delivery). A promotion is a separate purpose; get consent.
 - "Made public by the subject" (Art 4(2)) tempts teams to scrape
   LinkedIn or Instagram contacts. Do not build lists this way. The
   DIFC Commissioner calls such scraping unfair and unlawful processing
   [S25]; the PDPL requires fair, transparent, purpose-limited
   processing (Art 5). [S21]
 
-Consent conditions (Art 6): [S21]
-
-- The controller must be able to prove consent.
-- It must be clear, simple, unambiguous and easily accessible, in
-  writing or electronic form.
-- It must include the right to withdraw easily. The subject may
-  withdraw at any time; earlier processing stays lawful.
+Consent conditions (Art 6): the controller can prove it; it is
+clear, simple, unambiguous, easily accessible, written or electronic;
+it includes easy withdrawal at any time, and earlier processing stays
+lawful. [S21]
 
 Process rules that follow:
-
-1. One consent per purpose: email marketing, WhatsApp marketing,
-   ad-audience upload and profiling are four purposes [judgment]. A
-   bundled tick box fails "specific".
-2. Tell the person, before processing starts, the purposes, who
-   receives the data inside and outside the UAE, and the protection
-   for cross-border processing (Art 13(2)). [S21]
-3. No pre-ticked boxes, no silence-as-consent. The PDPL definition
-   needs a positive act. [S21]
-4. Withdrawal must be as easy as opting in [S21 Art 6(1)(c)]; honour
-   it in every channel the same day [judgment].
+1. One consent per purpose: email, WhatsApp, ad-audience upload and
+   profiling are four purposes [judgment]. A bundled tick fails
+   "specific".
+2. Before processing, tell the person the purposes, recipients inside
+   and outside the UAE, and cross-border protection (Art 13(2)). [S21]
+3. No pre-ticked boxes or silence: a positive act is needed. [S21]
+4. Honour withdrawal in every channel the same day [judgment].
 
 ## 4. Data subject rights (PDPL Arts 13 to 19)
 
-- Information (Art 13): purposes, categories, recipients, retention
-  logic, cross-border safeguards, complaint route.
-- Portability (Art 14): for consent or contract data processed by
-  automated means; machine-readable.
-- Correction and erasure (Art 15): erasure when data is no longer
-  needed, consent is withdrawn, or the person objects. Exceptions
-  include conflict with other laws and defence of legal claims.
-- Restriction (Art 16) and objection (Art 17).
+- Information (Art 13), portability (Art 14), correction and erasure
+  (Art 15; erasure follows withdrawn consent), restriction (Art 16).
 - Art 17(1): the person may object to processing for direct
   marketing, including profiling for it. Stop. There is no balancing
   test in the text. [S21]
-- Automated decisions (Art 18): right to object and to human review.
-  Lookalike scoring that denies a service is the risk; ad targeting
-  alone rarely is [judgment].
-- Art 19: give clear ways to contact the controller to use rights.
+- Automated decisions (Art 18): objection and human review; scoring
+  that denies a service is the risk [judgment]. Art 19: give clear
+  contact routes. [S21]
 
 The PDPL text sets no response period for requests; the executive
 regulations are expected to. [S21] Work to 30 days [judgment]. ADGM
 guidance sets a maximum of two months, extendable by one. [S26]
 
-Operational rule: a "stop" in any wording, in any channel (a WhatsApp
-reply saying "no more", a call to the dispatcher), is an objection.
-Log it and suppress across email, SMS, WhatsApp and audience uploads
-within one working day [judgment]. ADGM guidance says the person need
-not use the words "exercising the right to object". [S26]
+Operational rule: a "stop" in any wording or channel (a WhatsApp
+"no more", a call to the dispatcher) is an objection. Log it and
+suppress across email, SMS, WhatsApp and audiences within one working
+day [judgment]. ADGM says no magic words are needed. [S26]
 
 ## 5. Cross-border transfer (PDPL Arts 22 and 23)
 
-Marketers transfer data whenever they use a CRM, email platform,
-analytics or ad platform hosted abroad.
+Any CRM, email, analytics or ad platform hosted abroad is a
+transfer.
 
-- Art 22: transfer to a country the Data Office approves as having
-  adequate law, or covered by an agreement the UAE has joined. [S21]
-- Art 23: otherwise, on listed grounds, including a contract binding
-  the recipient to PDPL-level measures, the subject's explicit
-  consent, contract performance for the subject, legal claims,
-  public interest. [S21]
+- Art 22: transfer to a country the Data Office approves as adequate,
+  or covered by an agreement the UAE has joined. [S21]
+- Art 23: otherwise on listed grounds: a contract binding the
+  recipient to PDPL-level measures, explicit consent, contract
+  performance, legal claims, public interest. [S21]
 - No adequacy list or standard clauses had been published, and the
   detailed conditions await the regulations. [S29]
 
-Practice [judgment]: put a processing contract in place with each
-platform vendor (most publish a data processing addendum); record the
-vendor, country and purpose in the client's record of processing
-(PDPL Art 7(4)); for sensitive data do not rely on the vendor's
-standard terms, stop and ask.
+Practice [judgment]: keep a processing contract with each platform
+vendor; record vendor, country and purpose in the client's record of
+processing (Art 7(4)) [S21]; for sensitive data stop and ask.
 
 DIFC and ADGM run adequacy lists and standard contractual clauses;
 onshore UAE is not on either list. [S29][S27]
@@ -195,11 +166,10 @@ onshore UAE is not on either list. [S29][S27]
 - ADGM: a law firm reports 72 hours; I did not confirm this in the
   ADGM text. [S29][unverified]
 
-Agency rule [judgment]: an agency that finds a leak (a misdirected
-audience file, a public lead sheet, a compromised ad account with
-customer lists) tells the client's named contact within 24 hours and
-stops further sharing. The client decides on notifying the regulator.
-Never notify a regulator or a customer yourself.
+Agency rule [judgment]: on finding a leak (a misdirected audience
+file, a public lead sheet, a compromised ad account) tell the client's
+named contact within 24 hours and stop sharing. The client decides on
+notifying; never notify a regulator or customer yourself.
 
 ## 7. Sector data laws that sit on top
 
@@ -216,13 +186,12 @@ Never notify a regulator or a customer yourself.
   patient-level data (bookings, treatments, photos) as health data;
   treat enquiry-form data as sensitive under the PDPL (health status)
   [S21][judgment]. Escalate (section 11).
-- Banking and credit data: excluded from the PDPL where other
-  legislation governs it (Art 2(2)(f)); sector regulators add rules.
-  The financial-promotion file in this pack covers advertising;
-  data handling for licensed firms goes to counsel. [S21]
+- Banking and credit data: outside the PDPL where other legislation
+  governs it (Art 2(2)(f)). Data handling for licensed firms goes to
+  counsel. [S21]
 - Emirate health regulators (Dubai Health Authority, Department of
-  Health Abu Dhabi) issue their own data rules. I could not open them
-  in this check: [unverified]. Ask the client's compliance lead.
+  Health Abu Dhabi) issue their own data rules: [unverified], not
+  opened. Ask the client's compliance lead.
 
 ## 8. How marketing uses data: practice rules
 
@@ -255,15 +224,14 @@ CRM practice [judgment]:
   months; the PDPL bars keeping data after its purpose ends (Art
   5(7)). [S21]
 
-Audience uploads (customer match, custom audiences): upload only
-contacts whose consent covers advertising use; platform transfer is a
-cross-border transfer (section 5). [judgment]
+Audience uploads: upload only contacts whose consent covers
+advertising use; it is also a cross-border transfer (section 5).
+[judgment]
 
-DPO and impact assessment: a DPO is required for high-risk processing
-or large volumes of sensitive data (Art 10); an impact assessment
-before high-risk new-technology processing (Art 21). The numeric
-thresholds await the regulations. [S21] A clinic running retargeting
-on treatment pages should have these conversations now. [judgment]
+DPO (Art 10) and impact assessment (Art 21) apply to high-risk or
+large-scale sensitive processing; numeric thresholds await the
+regulations. [S21] A clinic retargeting on treatment pages should
+raise both now. [judgment]
 
 ## 9. DIFC and ADGM specifics a marketer meets
 
@@ -272,8 +240,8 @@ DIFC:
   separate per purpose, withdrawal as easy as giving, and an ongoing
   check that the person would still expect the processing; if they
   would not, ask again, and no reply means deemed withdrawn. [S23]
-- Legitimate interests are available (the DIFC guidance cites Art
-  10(1)(f) of the 2020 law [S25]); consent is not the only basis.
+- Legitimate interests are available (guidance cites Art 10(1)(f))
+  [S25]; consent is not the only basis.
 - Art 34: the person may object at any time to direct marketing
   including related profiling, and must be told before data is first
   passed to third parties for their marketing. [S23]
@@ -281,34 +249,31 @@ DIFC:
   for Art 34 and USD 50,000 for Art 41. The schedule says it is not
   exhaustive. [S23] A law firm says a further general fine has no
   statutory ceiling. [S29]
-- Regulation 9 covers email, SMS, in-app messages and tracking; see
-  the cookies file. [S24]
+- Regulation 9 covers messages and tracking; see the cookies file.
+  [S24]
 
 ADGM:
 - Direct marketing may rest on legitimate interests, but the right to
   object is absolute, and the person must be able to object at
   collection and in every message. [S26]
-- For health-related services the ADGM guidance says consent may be
-  more appropriate than legitimate interests. [S26]
-- ADGM published Parts 1 to 8 of guidance and standard clauses. [S27]
-  Check Part 1 for lawful bases; I opened Part 2 only.
+- For health-related marketing, ADGM guidance says consent may be
+  more appropriate. [S26]
+- ADGM publishes guidance Parts 1 to 8. [S27] I opened Part 2 only.
 
 ## 10. Worked mini-examples (fictional clients)
 
 Sahaab Clinic (Jumeirah, mainland Dubai, so PDPL plus health law):
 Faisal asks to upload last year's patient list to build a Meta
-lookalike. Reasoning: patient names and visit records are health data
-(S28 Art 13 transfer bar, S21 sensitive data). Do not upload. Offer a
-consented newsletter list of enquirers instead, with a purpose line
+lookalike. Patient names and visit records are health data [S28][S21].
+Do not upload. Offer a consented enquirer list with a purpose line
 "offers on consultations", and ask Dr Reem and counsel whether any
-patient-derived audience is allowed. Hand-off: escalate.
+patient-derived audience is allowed. Escalate.
 
 Rimal Roastery (Shopify, 9,400 on Klaviyo, mainland): Layla wants a
 Ramadan promotion to the whole list. Check consent proof by segment:
-checkout-ticked marketing opt-in with timestamp is usable; welcome
-form with no purpose line is not. Send to the proven segment; offer
-the rest one service-style message asking to opt in, if counsel
-agrees. Expect the usable segment to be smaller than 9,400.
+a checkout marketing opt-in with timestamp is usable; a welcome form
+with no purpose line is not. Send to the proven segment only; the
+usable segment will be smaller than 9,400.
 
 Tharwa Advisory (CRM of 1,900, "Dubai free zone", never emailed):
 Hessa wants a launch email. First question: which free zone? If DIFC
@@ -319,19 +284,17 @@ engagement, a different purpose (Art 5(2)). [S21]
 
 ## 11. Stop and ask a person
 
-Stop the task and send a question to the client's named contact or
-the agency lead when:
+Stop and send the question to the agency lead when:
 
 - the regime is unclear (free zone name, group structure);
 - the data is health, biometric, children's, religion, ethnicity or
   criminal record;
 - a list has no source or consent proof;
 - a regulator, customer or lawyer writes about a breach or complaint;
-- data would go to a country or vendor the client has not approved;
+- data would go to a vendor or country the client has not approved;
 - a client asks for scraping, buying, or "legitimate interests"
   onshore;
-- someone asks to be erased or to see their data (hand to the DPO or
-  data owner; do not decide).
+- someone asks for erasure or access (hand to the data owner).
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

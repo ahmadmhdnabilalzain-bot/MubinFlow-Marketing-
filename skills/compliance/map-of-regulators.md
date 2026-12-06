@@ -26,9 +26,10 @@ zone" as a routing fact, never as an exemption. [judgment]
 - Its mandate includes setting media content standards and monitoring
   printed, published and broadcast media content in the UAE, free zones
   included [S5].
-- Commentary dates the switch to December 2025 [S7]. A start date of
-  1 January 2026 is reported but not confirmed on a page opened for
-  this pack [unverified].
+- The decree-law was issued on 30 September 2025 and is recorded as
+  active, effective 1 January 2026 [S10]. Commentary places the change in
+  December 2025 [S7]. Use 1 January 2026 as the switch
+  date.
 - Older texts still say "the Council" (the media law, its regulation,
   the fines resolution). Read "Council" as the NMA unless a dated
   source shows otherwise. Write the NMA, with "formerly UAE Media
@@ -92,10 +93,11 @@ competent authority specifies [S2].
   [S9]. The guide read is dated June 2018; the rules were later
   consulted on and may have changed, so confirm the current DFSA text
   before relying on it.
-- ADGM (Abu Dhabi): a person must not, in the course of business,
-  communicate an invitation or inducement to engage in investment
-  activity unless an exception applies, for example the person is
-  authorised, or the content is approved by an authorised person [S10].
+- ADGM (Abu Dhabi): section 18 of the ADGM Financial Services and
+  Markets Regulations restricts financial promotion by anyone who is
+  not authorised or exempt, unless the content is approved by an
+  authorised person or an exception applies [unverified]. Route any
+  ADGM financial promotion to a person.
 - Media content in DIFC still falls under the Dubai Media Council as
   competent authority [S6]. DIFC and ADGM have their own data
   protection laws; the personal-data file covers the federal law and
