@@ -5,17 +5,18 @@ Questions for the toolbox files (additions 8 and later). The count in
 
 ### Q44
 A client sells roasted coffee beans and wants a 6-second vertical piece
-with Arabic and English lettering and a sound bed. Which route does the
-pack require, and which tools do which part?
+with Arabic and English lettering and a sound bed. Who chooses the route,
+what is judged, and how are the parts built if footage is used?
 
-Expected answer: The piece is about a physical product, so it is built on
-real or photoreal picture material (filmed footage or the client's own
-photographs), not drawn wholly in code, which would only be a sketch.
-Footage is cut, graded and the sound finished in FFmpeg; lettering and
-graphics are rendered with alpha in HyperFrames or Remotion (WebM or
-ProRes 4444); the two are composited last in FFmpeg with `-c:v libvpx-vp9`
-placed before the WebM input, loudness set with `loudnorm` (measured
--16.1 LUFS in the test), then frames of the final file are checked.
+Expected answer: The route is the agent's choice for the job (LEDGER 4ae):
+filmed footage, photographs, generated shots or a piece made wholly by
+code, which can be finished work; what is judged is the result beside
+its references, and what reads as cheap is weightless movement, flat
+shapes, no blur or depth, stiff timing. With footage: cut, grade and
+finish the sound in FFmpeg; render lettering and graphics with alpha in
+HyperFrames (WebM or ProRes 4444); composite last in FFmpeg with
+`-c:v libvpx-vp9` before the WebM input and `loudnorm` (measured -16.1
+LUFS), then check frames of the final file.
 File: `toolbox.md`
 
 ### Q45
@@ -47,17 +48,61 @@ patch of the output with the source.
 File: `tool-ffmpeg-assembly.md`
 
 ### Q47
-The product's render service will let clients order videos. What does the
-pack say about the licences of Remotion and GSAP for that use, and what
-must a person decide?
+The product's render service will let paying clients order videos. What
+does the pack say about GSAP and Remotion for that use, and what is used
+instead?
 
-Expected answer: Remotion is free for an individual, a for-profit of up to
-3 people or a non-profit; any other company needs a Company licence,
-and code that calls the render commands counts as an automation
-($0.01 a render with a $100 monthly minimum, as read 2026-12-06). GSAP is
-free including commercial use while end users are not charged to use or
-reach the product; if they are, GSAP asks for a paid Business
-membership. Neither is legal advice; the owner decides, and
-HyperFrames (Apache-2.0) with its GSAP use still raises the GSAP
-question for a paid service.
-Files: `tool-remotion.md`, `tool-motion-libraries.md`
+Expected answer: GSAP is not usable in the paid product without a
+decision by the owner and counsel: its summary allows free use only while
+end users are not charged, and the agreement lets the owner revoke it; use
+anime.js (MIT), which HyperFrames drives through `window.__hfAnime` (three
+renders had the same bytes). Remotion is free only for an individual, a
+for-profit of up to 3 people or a non-profit; otherwise a company licence
+($0.01 a render with a $100 monthly minimum for code that calls the render
+commands, as read 2026-12-06), also for `@remotion/transitions`,
+`@remotion/lottie` and `@remotion/media`: the owner's decision before use
+in the product. Not legal advice.
+Files: `toolbox.md`, `tool-motion-libraries.md`, `tool-remotion.md`
+
+### Q48
+What is Claude Motion, and what in the pack is verified and not verified
+about it?
+
+Expected answer: Anthropic's beta feature (8 October 2026) in the Claude
+app on Team and Enterprise plans: an artifact made from the Motion
+template in which Claude writes code that animates text, charts, shapes
+and images, with no video-generation model, editable by word, number or
+timing, exported as MP4, counted against plan usage. Not verified: the
+code format underneath, whether an agent run through the API can produce
+it (the Anthropic pages do not mention the API), resolution and length
+limits, and terms beyond Anthropic's general terms. Nothing in the
+product depends on it until these are checked.
+File: `toolbox.md`
+
+### Q49
+A HyperFrames piece moves a 200 px square 720 px in 12 frames and looks
+cheap. Name three settings that change how it looks, with the measured
+effect of each.
+
+Expected answer: Easing: linear moved a constant 60 px a frame, an
+ease-out (`power3.out`) 212 px at the first step settling in 12 frames.
+Motion blur: `data-motion-blur="on"` with `data-motion-blur-shutter="180"`
+took the fastest-frame edge from 3 px to 148 px (360 gave 271); without
+built-in blur render at 8x the rate and average 4 sub-frames (172 px,
+nearly smooth) because 2 samples show two ghost edges. Colour: only
+HyperFrames tags BT.709 limited range; untagged output decoded as another
+matrix moved a patch by up to 7 levels. Pacing: render at 30; a 24 fps
+render converted to 30 repeats every fifth frame.
+File: `tool-hyperframes.md`, `tool-ffmpeg-assembly.md`
+
+### Q50
+Which route draws Arabic correctly in FFmpeg, and what must never be done
+to Arabic in a page?
+
+Expected answer: libass through the `ass` filter, with a `.ttf` in
+`fontsdir` named by the style; ASS font size is the line height, so 160
+matched a 104 px em. `drawtext` shaped one test line but the survey saw an
+empty box for a letter with another font, so it is not used for Arabic.
+In a page never use one box, texture or tween per letter: joining breaks
+(0.859 similarity against 0.999 for per-word boxes); use words or lines.
+Files: `tool-ffmpeg-assembly.md`, `toolbox.md`

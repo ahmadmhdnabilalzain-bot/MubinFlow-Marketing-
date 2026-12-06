@@ -16,21 +16,41 @@ licence before it ships inside a product or is handed to a client
 
 ## What this build supports
 
-`ffmpeg -buildconf` showed libass, fontconfig, freetype, **fribidi and
-harfbuzz** (what lets `drawtext` shape Arabic), libx264, libvpx, zimg.
-Check these on any other machine before relying on Arabic lettering in
-`drawtext`: `ffmpeg -hide_banner -buildconf | tr ' ' '\n' | grep -E
-'fribidi|harfbuzz'` [S65].
+`ffmpeg -buildconf` showed **libass**, fontconfig, freetype, fribidi,
+harfbuzz, libx264, libvpx, zimg. Arabic goes through libass: it joined
+and ordered a line correctly here and in the survey. `drawtext` also
+shaped my test line (Noto Sans Arabic) but the survey saw one letter as
+an empty box with another font and string, so do not use `drawtext` for
+Arabic [S65][S66]. Check libass on any other machine: `ffmpeg -hide_banner
+-filters | grep ' ass '`.
 
 ## The working skeleton: a whole piece in one command
 
-`build.sh` (rendered in 15 s, 15 MB; identical across runs):
+`build.sh` (rendered in 14 s, 15 MB; identical across runs). English,
+counter and picture are FFmpeg filters; **Arabic goes through libass**
+(the `ass` filter), with `fonts/NotoSansArabic-Bold.ttf` and
+`fonts/Inter-Bold.ttf` beside it, not through `drawtext`:
 
 ```
 #!/bin/sh
+# usage: ./build.sh out.mp4      (1080x1920, 30 fps, 6 s)
 OUT=${1:-out.mp4}
 E='min(1,max(0,(t-1.5)/2))'              # counter progress 0..1
 V="1250*(1-pow(1-$E,2))"                 # eased counter value
+# ar.ass: one Arabic line (libass shapes and orders Arabic correctly)
+{ printf '[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\n'
+  printf 'PlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\n'
+  printf 'Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour,'
+  printf ' BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY,'
+  printf ' Spacing, Angle, BorderStyle, Outline, Shadow, Alignment,'
+  printf ' MarginL, MarginR, MarginV, Encoding\n'
+  printf 'Style: Ar,Noto Sans Arabic,160,&H00FFFFFF,&H00000000,&H00000000,'
+  printf -- '-1,0,0,0,100,100,0,0,1,0,0,8,120,192,0,1\n\n[Events]\n'
+  printf 'Format: Layer, Start, End, Style, Name, MarginL, MarginR,'
+  printf ' MarginV, Effect, Text\n'
+  printf 'Dialogue: 0,0:00:00.60,0:00:06.00,Ar,,0,0,0,,'
+  printf '{\\move(504,640,504,600,0,500)\\fad(500,0)}مصمم لأجل دبي\n'
+} > ar.ass
 FADE() { echo "min(1,max(0,(t-$1)/0.5))"; }
 ffmpeg -y -loglevel error -loop 1 -framerate 30 -t 6 -i photo.jpg \
  -i bed.wav -filter_complex "
@@ -41,9 +61,7 @@ ffmpeg -y -loglevel error -loop 1 -framerate 30 -t 6 -i photo.jpg \
 [bg]drawtext=fontfile=Lat.woff:text='Built for Dubai':fontsize=96
   :fontcolor=white:x=504-text_w/2:y='420+40*(1-$(FADE 0.3))'
   :alpha='$(FADE 0.3)'[a];
-[a]drawtext=fontfile=Ar.woff:text='مصمم لأجل دبي':fontsize=104
-  :fontcolor=white:x=504-text_w/2:y='600+40*(1-$(FADE 0.6))'
-  :alpha='$(FADE 0.6)'[b];
+[a]ass=ar.ass:fontsdir=fonts[b];
 [b]drawtext=fontfile=Lat.woff:fontsize=150:fontcolor=white
   :text='%{eif\:trunc(round($V)/1000)\:d},%{eif\:mod(round($V),1000)\:d\:3}'
   :x=504-text_w/2:y=1000:enable='gte(t,1.5)*gte($V,999.5)'[c];
@@ -62,8 +80,14 @@ Why each part is there:
   (measuring-a-render.md); check the frame-to-frame shift on a render.
 - `colorchannelmixer` in RGB darkens the picture by a fifth for
   legibility without shifting its colour (see failures).
-- Fonts: `.woff` files worked in `drawtext`; the Arabic line needs no
-  option, shaping and direction are automatic with fribidi.
+- Fonts: `.woff` files worked in `drawtext` for the Latin lines. For the
+  `ass` filter the family name in the style (`Noto Sans Arabic`) must be
+  the name inside a `.ttf` in `fontsdir` (`fc-scan` shows it).
+- ASS font size is the line height, not the em: `Noto Sans Arabic` at 160
+  matched the 104 px used in the other tools; 104 drew about half size
+  and 200 wrapped to two lines in the 768 px box.
+- `\move(x1,y1,x2,y2,t1,t2)` and `\fad(in,out)` in the event give the
+  rise and fade; times are milliseconds from the event's start.
 - The counter has two `drawtext` lines because `eif` has no thousands
   separator: one below 1,000, one from 1,000 with a comma and a
   zero-padded remainder.
@@ -186,13 +210,53 @@ overlap [S65].
   the source when a filter touches the whole frame [S65].
 - Two-line Arabic in `drawtext` spaced the lines about 255 px apart at
   120 px (the font's own line height); the second line overlapped the
-  counter. Use one line sized to fit, or position two `drawtext` calls.
+  counter. With libass, size the line to fit; ASS font size is not the em.
 - editly `title` layer (fabric): Arabic shaped and in order, but the
   bottom was cut, the last letter's dots lost. Use the canvas layer.
 - editly audio ran 5.66 s for a 6 s piece (a source of 6 s): pad or
   re-mux with FFmpeg (`apad`, `-t 6`) and check the lengths.
 - `gl` build failure (above); a render without `xvfb-run` has no
   display for WebGL.
+
+## What makes the output look expensive or cheap in this tool
+
+Measured with the rig of [tool-hyperframes.md](tool-hyperframes.md) as
+source [S65].
+
+- **Sub-frame motion blur (any tool).** Render the source at 4x or 8x
+  the delivery rate, average, keep one frame in N:
+  `-vf "tmix=frames=4,select='eq(mod(n\,8)\,3)',setpts=N/(30*TB)" -r 30`
+  (8x source, 4 averaged: a 180 degree shutter). Fastest-frame edge
+  width on a 200 px square moving 212 px a frame: 3 px with none; with 2
+  samples (4x) two hard ghost edges, 116 px; with 4 samples (8x) 172 px
+  and nearly smooth; HyperFrames' own blur gave 148 px, smooth. Cost: a
+  render at 4x took 12.7 s, at 8x 15.2 s, against 7.0 s on the small rig.
+  HyperFrames accepts up to 240 fps, so 8x is its limit at 30.
+- **Supersampling.** `scale=1080:1920:flags=lanczos` from a 2x render
+  (2160 x 3840); useful for WebGL and canvas, little for DOM text.
+- **Colour management.** Convert and tag explicitly:
+  `-vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
+  -colorspace bt709 -color_primaries bt709 -color_trc bt709
+  -color_range tv`. Without that, FFmpeg converts RGB with BT.601 and
+  tags BT.470BG or nothing. Same photograph decoded as BT.709: default
+  conversion gave (37.6, 105.0, 142.9) for a source patch of (44.8,
+  111.1, 141.6) (red 7.2 low); explicit conversion and tags gave (41.9,
+  107.7, 139.0), within 3 levels. Tags found in the other tools' files:
+  HyperFrames BT.709 limited; Remotion default BT.470BG full range
+  (JPEG frames) or none (PNG); Revideo, Motion Canvas, editly, FFmpeg
+  defaults: none [S65].
+- **Easing and overlap.** FFmpeg filters take expressions of `t`; write
+  the curve once, `e = 1 - pow(1 - u, 3)` for an ease-out, and reuse it
+  (the skeleton's counter and fades). Stagger by changing the offset in
+  each expression.
+- **Frame pacing.** `-r 30` with `-vsync cfr` gives a constant rate. A
+  24 fps source converted with `fps=30` repeated every fifth frame
+  (45, 75, 75, 0, 75 px steps for a linear mover): render at 30. Check
+  `nb_frames` against seconds times rate, and audio against video length
+  (editly returned 5.66 s of audio for 6.00 s).
+- **Filters that look cheap.** A whole-frame black `drawbox` desaturates
+  (above); heavy sharpening and `minterpolate` frame blending were not
+  tried here.
 
 ## Checks on the output
 

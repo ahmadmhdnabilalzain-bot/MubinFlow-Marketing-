@@ -83,24 +83,16 @@ only a person can confirm is marked. A reviewed render has a fault list
 
 - [Principles as numbers](principles-as-numbers.md): read first, for
   the principles as frames, pixels and percentages.
-- [Easing and springs](easing-and-springs.md): read when choosing a
-  curve, a spring or a duration.
-- [Choreography](choreography.md): read when more than one thing
-  moves: order, stagger, hierarchy.
-- [Kinetic typography](kinetic-type.md): read when type itself is
-  animated.
-- [Logo reveals and stings](logo-reveals.md): read when a brand mark
-  appears, resolves or closes a piece.
-- [Animated data](animated-data.md): read when a chart, counter,
-  timeline or map moves.
-- [Callouts and highlights](callouts-and-highlights.md): read when
-  pointing at part of a frame or a product feature.
-- [Interface animation](interface-animation.md): read when animating
-  a walkthrough: cursor, taps, zooms, scrolling.
+- [Easing and springs](easing-and-springs.md): read when choosing a curve.
+- [Choreography](choreography.md): read when more than one thing moves.
+- [Kinetic typography](kinetic-type.md): read when type itself moves.
+- [Logo reveals and stings](logo-reveals.md): read when a mark appears.
+- [Animated data](animated-data.md): read when a chart or counter moves.
+- [Callouts](callouts-and-highlights.md): read when pointing at a part.
+- [Interface animation](interface-animation.md): read for walkthroughs.
 - [Device frames and screen replacement](device-frames.md): read when
   a screen sits in a device, in perspective, or replaces a capture.
-- [Composing the vertical frame](vertical-composition.md): read when
-  laying out 9:16 and using the whole frame.
+- [Vertical frame](vertical-composition.md): read when laying out 9:16.
 - [Depth and richness](depth-and-richness.md): read when a drawn piece
   looks flat: layers, light, shadow, grain, parallax, when to stop.
 - [Type-led pieces](type-led-pieces.md): read when words are the hero:
@@ -109,26 +101,34 @@ only a person can confirm is marked. A reviewed render has a fault list
   hold must stay alive and pass a frozen-frame check.
 - [The product and the hook frame](product-and-hook-frame.md): read when
   planning the first seconds or drawing a product in code.
-- [End cards](end-cards.md): read when designing the last card and its
-  reading-time arithmetic.
-- [Transitions](transitions.md): read when joining scenes, and to
-  decide whether a cut is better.
+- [End cards](end-cards.md): read when designing the last card.
+- [Transitions](transitions.md): read when joining scenes.
 - [Compositing basics](compositing-basics.md): read for alpha,
   mattes, blend modes, masks, colour matching and layer order.
-- [Keying and rotoscoping](keying-and-roto.md): read when removing a
-  background or isolating a subject; what a person must do.
-- [Tracking and repair](tracking-and-repair.md): read for tracking,
-  clean plates, stabilising and rolling shutter.
-- [Character and object animation](character-and-rigs.md): read when
-  a mascot, icon or object is animated or rigged.
+- [Keying and roto](keying-and-roto.md): read when removing a background.
+- [Tracking and repair](tracking-and-repair.md): read for tracking, plates.
+- [Character animation](character-and-rigs.md): read when a mascot moves.
 - [Three-dimensional literacy](three-d-literacy.md): read when a
   camera, light, material or product turn is in 3D.
-- [Templates and systems](templates-and-systems.md): read when
-  building reusable motion with fields, ratios and languages.
+- [Templates and systems](templates-and-systems.md): read for fields.
 - [Transparency and delivery](transparency-and-delivery.md): read
   when a motion element must carry alpha or be handed to an editor.
 - [In code](in-code.md): read when the piece is rendered by a code
-  renderer of the Remotion kind.
+  renderer: determinism and Remotion's terms.
+- [Toolbox](toolbox.md): read before choosing a code tool, when two are
+  combined, and for the settings that make a render look expensive.
+- [HyperFrames](tool-hyperframes.md): read when building in HyperFrames.
+- [Remotion](tool-remotion.md): read when building in Remotion.
+- [Canvas, SVG, WebGL](tool-canvas-svg-webgl.md): read for hand-drawn
+  frames, shaders and a capture loop.
+- [Revideo, Motion Canvas](tool-canvas-frameworks.md): read for
+  generator-style canvas scenes.
+- [Lottie and Rive](tool-lottie-rive.md): read when an animation file
+  plays inside a piece.
+- [anime.js, three, Pixi, D3](tool-motion-libraries.md): read for
+  movement, 3D, filtered 2D and charts in a page.
+- [FFmpeg and editly](tool-ffmpeg-assembly.md): read when cutting,
+  grading, mixing, compositing or exporting.
 - [The motion specification](motion-specification.md): read when
   writing the document that carries out a script and brand sheet.
 - [Measuring a render](measuring-a-render.md): read before judging

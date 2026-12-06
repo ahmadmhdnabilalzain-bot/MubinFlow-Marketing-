@@ -49,9 +49,22 @@ the fault by coincidence of timing; it does not fix it [S7].
   durations; values are set from the tween's progress, never from a
   signal read outside the scene [S55][S56].
 - FFmpeg: the picture is an expression of `t` or `n` in a filter.
-- Proof for all of them is the same: render twice, compare bytes. Seven
-  of the eight pipelines tried were identical across runs; Revideo's
+- Raw Canvas 2D, SVG and WebGL pages: the same function of `t`, seeded
+  random only, fonts loaded before canvas text is drawn
+  ([tool-canvas-svg-webgl.md](tool-canvas-svg-webgl.md)).
+- Proof for all of them is the same: render twice, compare bytes. Ten of
+  the eleven pipelines tried were identical across runs; Revideo's
   in-browser exporter was not [S65].
+
+## What makes a render look expensive
+
+A piece made wholly by code can be finished work (LEDGER 4ae); what the
+owner called cheap was weightless movement, flat shapes, no blur, no
+depth, stiff timing. Frame-pure code is where those are fixed: eased
+curves from the numbers in [easing-and-springs.md](easing-and-springs.md),
+light and shadow, sub-frame motion blur, clean edges, tagged colour and
+exact frame pacing. Each tool file closes with the setting or code for
+each and what was seen with it on and off ([toolbox.md](toolbox.md)).
 
 ## Waiting for what the picture needs
 

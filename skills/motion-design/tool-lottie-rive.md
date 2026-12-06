@@ -25,10 +25,15 @@ rendered inside HyperFrames 0.10.15 [S58][S59][S65]
 ## Licence and the file's own terms
 
 Both libraries are MIT [S58][S59]. The animation file has its own
-licence: a file from a marketplace or a community page can forbid
-commercial use or require credit. Record the file's source and licence
-in the brief before a file enters a piece for a client; if neither can
-be named, redraw it.
+licence. LottieFiles animations are share-alike: the Lottie Simple
+License lets files be used commercially but requires that any display
+or distribution carry the same terms, treats modifications as derivative
+works under the same terms, and does not allow compiling files to build a
+competing service [S66][S67]. Do not put LottieFiles files into the
+studio's library or a client piece; draw the animation, or take one
+whose licence is recorded in the brief. Remotion's `@remotion/lottie`
+sits under Remotion's company licence ([tool-remotion.md]
+(tool-remotion.md)). Rive files have their own terms: not read.
 
 ## Putting a library in a HyperFrames page
 
@@ -121,6 +126,30 @@ page text in the composition's own Arabic font ([type-led-pieces.md]
   cost no frames.
 - Rive warnings that the default state machine and `scrub` are being
   changed: pin the version in the project and re-test on upgrade.
+
+## What makes the output look expensive or cheap here
+
+A Lottie or Rive file is only as good as its authoring; the page and host
+decide how it is drawn. Observed and inherited:
+
+- **Easing.** The curves are in the file (the test file used out
+  handle `0.6, 0` and in handle `0.4, 1`: an ease in-out); seeking sets
+  the time, so a file looks right at any frame rate. Do not retime with a
+  different clock: scale
+  the seek time (`t * 0.8`) and keep ease curves unchanged.
+- **Blur.** A file's own blur is a layer effect that may not export;
+  HyperFrames' `data-motion-blur` applies to elements it finds moving,
+  and it softens turns and zooms rather than streaking them [S52]. Not
+  measured on these two libraries.
+- **Sharpness.** SVG-rendered Lottie is vector, so it stays crisp at a
+  2x render; the Rive canvas is raster: set the drawing surface to the
+  display size times the pixel ratio (`resizeDrawingSurfaceToCanvas()`,
+  as in the skeleton) or it looks soft. Not measured against a 1x
+  surface here.
+- **Colour.** Both draw sRGB in the page; the output tags come from the
+  host ([tool-hyperframes.md](tool-hyperframes.md)).
+- **Frame pacing.** Exact, because the host seeks; an animation that
+  plays on its own drifts.
 
 ## Checks on the output
 

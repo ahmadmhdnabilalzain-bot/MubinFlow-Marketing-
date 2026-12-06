@@ -171,11 +171,15 @@ second, so write the file first:
 ```
 
 An agent drives the editor with Playwright while `npx vite --port 9100
---host 127.0.0.1` runs. The script that worked:
+--host 127.0.0.1` runs. The script that worked (it ends when the file
+is complete, not when it stops growing: an early version closed the
+browser during a slow encode and left an unreadable file):
 
 ```
+// node render.cjs  (vite dev server must be running on port 9100)
 const {chromium} = require('playwright');
 const fs = require('fs');
+const {execFileSync} = require('child_process');
 const OUT = 'output/project.mp4';
 const size = () => (fs.existsSync(OUT) ? fs.statSync(OUT).size : 0);
 (async () => {
@@ -184,12 +188,17 @@ const size = () => (fs.existsSync(OUT) ? fs.statSync(OUT).size : 0);
   await p.goto('http://127.0.0.1:9100/', {waitUntil: 'networkidle'});
   await p.waitForTimeout(3000);
   await p.locator('#render').dispatchEvent('click');
+  const readable = () => {            // finished when ffprobe can open it
+    try { execFileSync('ffprobe', ['-v', 'error', OUT]); return true; }
+    catch (e) { return false; }
+  };
   let last = -1, same = 0;
-  for (let i = 0; i < 300 && same < 4; i++) {   // size stable for 4 s
+  for (let i = 0; i < 600; i++) {
     await p.waitForTimeout(1000);
     const s = size();
     same = s > 100000 && s === last ? same + 1 : 0;
     last = s;
+    if (same >= 3 && readable()) break;   // stable, and a complete file
   }
   await b.close();
 })();
@@ -212,6 +221,36 @@ during a fade, so a still taken after the fade does not show it. Avoid
 Font loading was through `@font-face`; set `textAlign: 'center'` or a
 two-line Arabic block aligns to the wrong edge [S65].
 
+## What makes the output look expensive or cheap in these two
+
+[S65]; same rig and method as [tool-hyperframes.md](tool-hyperframes.md).
+
+- **Easing.** Tween functions take a curve: `easeInOutQuad`,
+  `easeOutCubic`, `easeOutBack` (`@revideo/core`, `@motion-canvas/core`);
+  `easeOutCubic` is the cubic ease-out of the HyperFrames numbers (212 px
+  a frame at the first step, at rest in 12). Not measured in these two.
+- **Overlap.** `yield` without the star starts a tween in parallel;
+  `yield* waitFor(0.1)` between starts staggers by three frames; `all()`,
+  `delay()` and `sequence(0.1, ...)` do the same in one call
+  [judgment]; not measured.
+- **Sub-frame motion blur.** None built in. Set the project's frame rate
+  to 4x or 8x, render, and average in FFmpeg
+  ([tool-ffmpeg-assembly.md](tool-ffmpeg-assembly.md)); that recipe was
+  run on HyperFrames output, not on these two.
+- **Anti-aliasing and supersampling.** Both draw on a 2D canvas. A plain
+  canvas drew a 2 px diagonal line with 48 intermediate levels at 1x and
+  114 when drawn at 2x and downscaled (soft against crisp at 4x zoom).
+  Motion Canvas: `"resolutionScale": 2` in `src/project.meta` gave
+  2160 x 3840 frames, but the render ran past 2.5 minutes (55 s at 1x)
+  and I did not wait for it to finish: not completed [S65]. Revideo: set
+  the project size to 2160 x 3840 and scale the scene; not run.
+- **Colour management.** Both wrote `yuv420p` with no colour tags
+  (Revideo's default exporter wrote full-range `yuvj420p`). Re-encode
+  with the BT.709 conversion and tags of the FFmpeg file.
+- **Frame pacing.** Both wrote 181 frames for a 6 s scene (the end
+  frame is included, 6.033 s): trim with `-frames:v 180` when 180 is
+  required. Audio: Revideo's default exporter 5.97 s, Motion Canvas 6.0 s.
+
 ## Failure modes met
 
 - `text={() => signal}` on a node: 70 console errors "The scene is not
@@ -220,7 +259,8 @@ two-line Arabic block aligns to the wrong edge [S65].
 - Render button covered by the preview canvas in a headless page: a
   plain click timed out; `dispatchEvent('click')` on `#render` worked.
 - Waiting for the word "Rendering" never ends: it is a permanent
-  heading. Wait for the output file to stop growing.
+  heading. Wait for the output file to stop growing **and** open with
+  `ffprobe`; size alone stopped early on a slow render.
 - A browser console message `ERR_CERT_AUTHORITY_INVALID` appears (the
   editor fetches something external through the proxy); output was fine.
 

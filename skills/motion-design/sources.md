@@ -625,3 +625,69 @@ pages refused automated access; every Adobe fact is tagged
   fix named in the tool files; the frames were decoded and looked at
   `[unverified]` beyond this container: other machines, GPUs and later
   versions were not tested
+
+## S66
+- title: Studio survey, part 4: proofs, licence traps, gaps, service needs
+- publisher: MubinFlow Marketing, survey unit (this repository)
+- url: https://github.com/ahmadmhdnabilalzain-bot/mubinflow-marketing-/blob/claude/zen-fermi-i987q2/docs/research/s3-studio-open-source-4.md
+- published: 2026-12
+- retrieved: 2026-12-06
+- tier: X
+- supports: GSAP and Remotion licence traps, anime.js rendered through
+  HyperFrames, LottieFiles share-alike, `DO_NOT_TRACK=1`, HyperFrames
+  `share` and `publish` send renders out, per-letter Arabic breaks
+  joining (0.859 against 0.999), libass correct and `drawtext` showing an
+  empty box for one letter, LYGIA not free for commercial use
+
+## S67
+- title: Lottie Simple License
+- publisher: LottieFiles
+- url: https://lottiefiles.com/page/license
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: files usable commercially but display and distribution carry
+  the same terms; the page was opened and its first lines read, the rest
+  is taken from S66 `[unverified]`
+
+## S68
+- title: Get started with Claude Motion
+- publisher: Claude Help Center (Anthropic)
+- url: https://support.claude.com/en/articles/17454997-get-started-with-claude-motion
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: what Claude Motion is, plans and defaults, that it writes code
+  and uses no video generation model, MP4 export, editing, usage limits
+
+## S69
+- title: Claude Dashboards and Claude Motion are now available in beta
+- publisher: Claude changelog (Anthropic)
+- url: https://claude.com/changelog/claude-dashboards-and-motion-beta
+- published: 2026-10-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: beta date, plans, admin setting under Organization settings >
+  Artifacts
+
+## S70
+- title: Build live dashboards and animate explainers with Claude
+- publisher: Claude resources (Anthropic)
+- url: https://claude.com/resources/articles/dashboards-and-motion
+- published: 2026-10-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: Motion built for explaining one's own work, MP4 download,
+  hand-off partners (Adobe, Descript, HeyGen, Higgsfield, invideo, Luma AI,
+  Runway; Canva and Captions coming soon)
+
+## S71
+- title: Canva connector tool "import Claude Motion video from URL"
+- publisher: Canva (connector tool listing seen in the build session)
+- url: https://www.canva.com/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: a design tool imports a Claude Motion MP4 from a short-lived
+  `claudeusercontent.com` URL tied to a project id; the tool listing was
+  read, no Canva page `[unverified]`

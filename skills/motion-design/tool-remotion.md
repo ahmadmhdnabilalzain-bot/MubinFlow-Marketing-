@@ -8,6 +8,16 @@ project, the commands and the failures.
 
 Verified: 2026-12-06 against remotion 4.0.548, rendered here [S48][S65]
 
+## Owner's decision before use in the product
+
+Remotion is built and proved, but it needs a company licence for the
+product, so it is **the owner's decision before use in the product**.
+Until it is made, build with HyperFrames ([tool-hyperframes.md]
+(tool-hyperframes.md)). The same company licence file governs
+`@remotion/transitions`, `@remotion/lottie` and `@remotion/media`
+(npm shows "SEE LICENSE IN LICENSE.md" on each); `@remotion/motion-blur`
+and `@remotion/three` show MIT [S48][S66].
+
 ## Licence rule, in one line
 
 Free for an individual, a for-profit of up to three people, or a
@@ -51,6 +61,7 @@ project/
 import {Config} from '@remotion/cli/config';
 Config.setBrowserExecutable('/usr/bin/google-chrome');
 Config.setVideoImageFormat('png');
+Config.setColorSpace('bt709');
 ```
 
 `src/Root.tsx`:
@@ -122,10 +133,12 @@ composition's default props [S51].
   JPEG frames, 12 MB and 47 s with PNG frames.
 - Four renders were byte-identical, including `--concurrency=1`.
 - The default JPEG frames give a full-range file (`yuvj420p`, range
-  `pc`); `--pixel-format=yuv420p` alone did not change that. PNG frames
-  (`--image-format=png` or `Config.setVideoImageFormat('png')`) gave
-  `yuv420p`. Choose PNG when the file goes to a platform or an editor
-  and check the tag with `ffprobe`.
+  `pc`, matrix `bt470bg`); `--pixel-format=yuv420p` alone did not change
+  that. PNG frames (`Config.setVideoImageFormat('png')`) gave `yuv420p`
+  untagged; adding `--color-space=bt709` (`Config.setColorSpace`) gave
+  `yuv420p`, limited range, BT.709 on all three tags, and the skeleton
+  above rendered that way twice with the same bytes (58 s with PNG
+  frames).
 - Audio ran 6.016 s against 6.000 s of video; trim with `-t 6` when
   the lengths must match.
 - The skill advises Remotion's own bundled browser; the pre-installed
@@ -187,9 +200,43 @@ out. A clip's sound is kept by leaving `muted` off.
 - Full-range tag from JPEG frames (above): looks like a slight contrast
   difference on some players.
 
+## What makes the output look expensive or cheap in this tool
+
+Measured on the rig of [tool-hyperframes.md](tool-hyperframes.md)
+(squares moving 720 px in 12 frames, thin line, text, patch) [S65].
+
+- **Easing.** `Easing.bezier(0.215, 0.61, 0.355, 1)` (the CSS name
+  "ease-out-cubic") moved 167, 148, 117, 88, 64, 46, 33, 24, 16, 10, 5,
+  2 px a frame: a longer tail than GSAP's `power3.out` (212 first step,
+  at rest in 12). Same name, different curve: pick by numbers
+  (easing-and-springs.md). `Easing.linear` moved a constant 60.
+  `spring({frame, fps, config})` gives overshoot with mass and damping
+  (in-code.md). Wrap a start frame in `frame - start`.
+- **Overlap.** Give each element its own `delay` or `Sequence from` three
+  or four frames after the last [judgment]; not measured here.
+- **Sub-frame motion blur.** `npm i @remotion/motion-blur` (MIT), then
+  `<CameraMotionBlur shutterAngle={180} samples={10}>` around the
+  scene. Fastest-frame edge transition: 2 px without, 136 px with
+  (shutter 180, 10 samples); the render does `samples` renders of each
+  frame, so cost rises with samples (render times here were disturbed by
+  other jobs: do not compare them). Static elements stay sharp (they
+  are the same in every sample); the whole wrapped subtree is drawn
+  `samples` times, so wrap only what moves [judgment].
+- **Anti-aliasing and supersampling.** `--scale=2` (or
+  `Config.setScale(2)`) renders at 2160 x 3840; downscaled with lanczos
+  a 2 px line kept 152 intermediate levels (152 at 1x) and text went from
+  191 to 199: no visible gain for DOM shapes, as in HyperFrames. Use it
+  for WebGL and canvas content.
+- **Colour management.** `Config.setColorSpace('bt709')` (above): the
+  default untagged or full-range output is the cheap look on a phone.
+- **Frame pacing.** `durationInFrames` is the frame count (180 out, 180
+  in); audio came out 6.016 s: trim with `-t`. Render at the delivery
+  rate; a 24 fps piece converted to 30 judders (see the HyperFrames file).
+
 ## Checks on the output
 
-1. `ffprobe`: 180 frames, 1080 x 1920, 30 fps, `yuv420p`, audio length.
+1. `ffprobe`: 180 frames, 1080 x 1920, 30 fps, `yuv420p`, `tv` range,
+   BT.709 tags, audio length.
 2. Frames at entrances, holds and the end; Arabic joined and ordered.
 3. Two renders, checksums equal; if not, a clock, a random value or an
    unloaded asset is in the component (in-code.md).

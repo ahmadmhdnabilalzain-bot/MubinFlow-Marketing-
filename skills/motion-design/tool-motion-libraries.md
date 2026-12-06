@@ -1,37 +1,45 @@
-# GSAP, three, PixiJS and D3: movement, depth, 3D and data in a page
+# GSAP, anime.js, three, PixiJS and D3: movement, depth, 3D, data
 
 Read when a HyperFrames (or other page-based) piece needs easing
-timelines, 3D, filtered 2D graphics or a data chart. All four ran
-inside HyperFrames 0.10.15 and rendered here.
+timelines, 3D, filtered 2D graphics or a data chart. All of them ran
+inside HyperFrames 0.10.15 and rendered here. For a paid product do not
+build on GSAP: use anime.js (the licence rule is below).
 
-Verified: 2026-12-06: gsap 3.15.1, three 0.187.0, pixi.js 8.23.0,
-d3 7.9.2 [S53][S60][S61][S62][S65]
+Verified: 2026-12-06: gsap 3.15.1, animejs 5.0.0, three 0.187.0,
+pixi.js 8.23.0, d3 7.9.2 [S53][S60][S61][S62][S65][S66]
 
 ## Licence rules, one line each (no legal advice)
 
-- GSAP: free to use, commercial work included, as long as end users are
-  not charged a fee to use or reach any part of the product; if they
-  are, GSAP asks for a paid Business membership; a one-time fee paid to
-  a maker for a site or product counts as no charge; tools that let
-  users build visual animations without code in competition with
-  Webflow's are excluded [S53]. A paid render service for clients is a
-  question for the owner to put to GSAP before it ships.
+- GSAP: the page's own summary says free use, commercial included, while
+  end users are not charged a fee of any kind to use the product or reach
+  part of it, and a paid Business membership when they are; the agreement
+  itself differs on fees, and lets the owner end the licence at its
+  discretion. Tools that let users build animations without code, in
+  competition with Webflow's, are excluded [S53][S66]. The MubinFlow
+  product is paid, so GSAP is **not usable** in it without a decision by
+  the owner and counsel: use anime.js.
+- anime.js 5.0.0: MIT. HyperFrames drives it through `window.__hfAnime`;
+  the survey and this unit both rendered it, identical bytes across runs
+  [S66][S65].
 - three and PixiJS: MIT [S60][S61]. D3: ISC, also permissive [S62].
 
-## GSAP
+## GSAP (not for the paid product) and anime.js
 
-The timeline engine of HyperFrames; see
-[tool-hyperframes.md](tool-hyperframes.md) for the registered paused
-timeline. Rules that held in the render [S52][S65]:
+GSAP is the timeline engine HyperFrames' own documents assume; anime.js
+is the engine of the pack's skeleton ([tool-hyperframes.md]
+(tool-hyperframes.md)). Rules that held in the render [S52][S65], in
+either engine:
 
-- Place tweens at absolute seconds; use `fromTo`.
-- Finite repeats only, no `repeat: -1`.
+- Place tweens at absolute times; give both ends of every tween
+  (`fromTo` in GSAP, `[from, to]` arrays in anime.js).
+- Finite repeats only, no `repeat: -1` or `loop: true`.
 - A counter is a tweened object with `onUpdate`.
-- A path with `MotionPathPlugin` and absolute points drew the shape at
-  (0, 0) and off its path at some frames; a hand-written bezier driven
-  by a progress tween was exact (the function and `gsap.set` in
-  `onUpdate`; the cubic form `(1-p)^3 P0 + 3(1-p)^2 p P1 + 3(1-p)p^2 P2
-  + p^3 P3`). Use the plugin only after checking frames on the path.
+- A path with GSAP's `MotionPathPlugin` and absolute points drew the
+  shape at (0, 0) and off its path at some frames; a hand-written bezier
+  driven by a progress tween was exact (the cubic `(1-p)^3 P0 + 3(1-p)^2
+  p P1 + 3(1-p)p^2 P2 + p^3 P3`, set in `onUpdate`). The same hand-written
+  bezier works in any engine: check frames on a path before trusting a
+  plugin.
 
 ## three: depth and 3D
 
@@ -119,6 +127,42 @@ file and `direction="rtl"`) rendered in 17 s; the Arabic was shaped and
 the numbers counted. Honesty rules for moving charts (zero baseline, one
 scale, labels that do not move) are in
 [animated-data.md](animated-data.md).
+
+### What makes three look expensive or cheap
+
+Rig: a lit sphere (standard material) crossing the frame, a thin white
+bar, a floor; 1080 x 960, software graphics, 18 frames each (about 52 s a
+render here, so cost counts); method in the research note [S65].
+
+- **Anti-aliasing.** `new THREE.WebGLRenderer({ antialias: true })`; the
+  default is off. Off: stair-stepped edge, 5 intermediate grey levels
+  along the bar; on (multisampling): 29; plus `renderer.setPixelRatio(2)`
+  with the canvas shown at half size: 114 and the cleanest edge at 8x
+  zoom. Render time did not change measurably in software (52, 52, 54 s).
+- **Tone mapping and colour.** `renderer.toneMapping =
+  THREE.ACESFilmicToneMapping` rolled the specular highlight from a
+  clipped 255 to 247 and made the floor darker and bluer (mean (54, 67,
+  83) to (35, 53, 74)): less plastic, more filmic. Output is sRGB by
+  default; keep the output in sRGB and set the file tags afterwards
+  ([tool-ffmpeg-assembly.md](tool-ffmpeg-assembly.md)).
+- **Shadows.** `renderer.shadowMap.enabled = true`, `light.castShadow`,
+  `mesh.castShadow`, `floor.receiveShadow`, `PCFSoftShadowMap`,
+  `shadow.mapSize` 2048. Without it the sphere floated over the floor;
+  with it a soft-edged contact shadow sat under it. Weight is shadow plus
+  motion plus blur, not shine.
+- **Sub-frame motion blur.** Three has none. Render the scene at times
+  spread across the shutter and average into a 2D canvas (the running
+  average with `globalAlpha = 1 / (i + 1)`, in
+  [tool-canvas-svg-webgl.md](tool-canvas-svg-webgl.md)). With 4 samples
+  a fast sphere (over 50 px a frame) showed three ghost edges, not
+  blur: use more samples, at linear cost.
+- **Easing and weight.** Drive position from an eased `u` (the bounce
+  height above was `abs(sin)` of it) and let something react: a landing
+  needs a squash of a few frames and a shadow that tightens; a hard stop
+  at constant speed reads as weightless [judgment] (principles-as-
+  numbers.md).
+- **Frame pacing.** Seek-driven, so exact: the same time gives the same
+  frame; a heavy scene costs time, not pacing.
 
 ## Failure modes met
 

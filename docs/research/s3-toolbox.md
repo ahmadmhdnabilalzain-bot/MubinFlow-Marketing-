@@ -133,6 +133,10 @@ Not committed: node_modules, renders, fonts, the photograph, the sound.
 - **Fonts shipped with each project**, as files: no Arabic font is
   installed on the machine. Noto Sans Arabic (OFL) worked in every tool.
   A renderer that finds no font draws boxes or a fallback face.
+- For libass Arabic: FFmpeg with `libass` and a `.ttf` of the Arabic
+  family in a `fontsdir`; Python `fonttools` converts woff2 to ttf.
+- For the capture loop and Motion Canvas: Playwright, a local HTTP server
+  on a free port, FFmpeg on the path.
 - For editly: `libxi-dev libxext-dev libx11-dev libgl1-mesa-dev
   libglu1-mesa-dev libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev
   librsvg2-dev xvfb pkg-config build-essential`, the `gl` override, and
@@ -148,10 +152,106 @@ Not committed: node_modules, renders, fonts, the photograph, the sound.
   local files. Install time needs npm and, for Remotion's skills,
   GitHub through its own CLI.
 - Licences to settle before clients pay for renders: Remotion (a
-  Company licence by render count for code that calls its render
-  commands), GSAP (paid membership if end users are charged), FFmpeg
-  (GPL parts), and the licence of any Lottie or Rive file a client or a
-  library supplies. Not legal advice.
+  Company licence by render count; the owner's decision before use),
+  GSAP (not usable in a paid product: use anime.js), FFmpeg (GPL parts),
+  LottieFiles files (share-alike), and the licence of any Lottie or Rive
+  file. Run HyperFrames with `DO_NOT_TRACK=1`. Not legal advice.
+
+## Second round: the craft of the render (owner direction 31, LEDGER 4ae)
+
+Added on request after the first push. Same container, same rules.
+
+### New proofs
+
+- **anime.js 5.0.0** (MIT) drove the HyperFrames skeleton through
+  `window.__hfAnime`: the elements entered on cue, three renders had the
+  same bytes. An anime-only page raises lint `missing_timeline_registry`;
+  `data-no-timeline` on the root clears it and changed no pixel.
+- **Canvas 2D, SVG, WebGL with GLSL**: one four-band page (seeded canvas
+  particles and a sine path; an SVG path drawing itself with a blur filter;
+  a domain-warped GLSL background; a GLSL photograph-to-card transition).
+  HyperFrames 19 s for 4 s, same bytes. A 30-line Playwright and FFmpeg
+  capture loop rendered it in 21 s with the same bytes and BT.709 tags.
+- **FFmpeg with libass**: Arabic through the `ass` filter, in the whole
+  piece, 14 s, same bytes; ASS font size 160 matched a 104 px em.
+- **Remotion**: `Config.setColorSpace('bt709')` gave `yuv420p`, limited
+  range, BT.709 on all tags; two renders identical.
+- **Motion Canvas**: the corrected driver finished a 1x render in 64 s.
+
+### Render-quality rig and results
+
+Rig: three squares (200 px) moving 720 px in 12 frames with `power3.out`,
+linear and an overshoot curve; a 2 px diagonal line, a 1 px ring, 24 px
+text, a black-to-white gradient, an (45, 111, 142) patch. Edge position
+and edge transition width were read from decoded frames (scanline
+threshold at 10, 50 and 90 per cent).
+
+- Easing, HyperFrames: `power3.out` 212, 161, 119, 86, 59, 38, 23, 13, 6,
+  2, 1 px a frame; linear 60; `back.out(1.7)` overshot 72 px and returned
+  in 5 frames. Remotion CSS-bezier "ease-out-cubic": 167, 148, 117, 88,
+  64, 46, 33, 24, 16, 10, 5, 2.
+- Blur, fastest frame, edge transition width: none 3 px; HyperFrames
+  `data-motion-blur` shutter 180 148 px, 360 271 px (7.0 s to 7.4 s);
+  Remotion `CameraMotionBlur` 180 degrees, 10 samples: 2 px to 136 px;
+  FFmpeg `tmix` over a 4x render (2 averaged) 116 px with two hard ghost
+  edges, over an 8x render (4 averaged) 172 px, nearly smooth; render
+  times 7.0, 12.7 and 15.2 s. A three.js accumulation of 4 sub-frames on a
+  fast sphere showed ghost copies. HyperFrames caps `--fps` at 240.
+- Edges: HyperFrames at 2160 x 3840 downscaled: line 133 to 145
+  intermediate levels, text 194 to 202 (7.1 s to 12.6 s). Remotion
+  `--scale=2`: line 152 to 152, text 191 to 199. Plain canvas 2D line 48
+  levels at 1x, 114 at 2x downscaled, crisper at 4x zoom. three.js
+  `antialias` off 5, on 29, pixel ratio 2 114 levels on a thin bar, with
+  visible stair-steps only in the first.
+- three.js light: ACES tone mapping rolled a clipped highlight from 255 to
+  247 and made the floor darker and bluer ((54, 67, 83) to (35, 53, 74));
+  PCF soft shadows gave the sphere a contact shadow. Software WebGL took
+  about 52 s for 18 frames at 1080 x 960 whatever the setting.
+- Colour tags on default output: HyperFrames BT.709 limited; Remotion JPEG
+  frames `yuvj420p` full range `bt470bg`, PNG frames untagged; Revideo,
+  Motion Canvas, FFmpeg and editly untagged. Same photograph decoded as
+  BT.709: default FFmpeg conversion (37.6, 105.0, 142.9) against a source
+  (44.8, 111.1, 141.6); explicit BT.709 conversion and tags (41.9, 107.7,
+  139.0).
+- Pacing: 24 fps converted to 30 gave 45, 75, 75, 0, 75 px steps (every
+  fifth frame repeated). Revideo and Motion Canvas wrote 181 frames for
+  6 s; editly audio 5.66 s for 6 s; Remotion audio 6.016 s.
+
+### Claude Motion (first-party)
+
+Read 2026-12-06: the Claude Help Center article "Get started with Claude
+Motion", the changelog entry of 8 October 2026 and the Claude resources
+article on dashboards and motion. A beta in the Claude app on Team and
+Enterprise plans; an animation is an artifact from the Motion template in
+which Claude writes code that animates text, charts, shapes and images
+and uses no video generation model; MP4 export; editable by word, number
+or timing; counts against plan usage; opens in Adobe, Descript, HeyGen,
+Higgsfield, invideo, Luma AI and Runway, Canva and Captions "coming
+soon". A Canva connector tool in the session imports a Claude Motion MP4
+from a short-lived `claudeusercontent.com` link with a Claude Design
+project id. **Not found**: the code format, any API or Claude Platform
+route to produce it (the Artifact tool here lists no Motion type),
+resolution and length limits, terms beyond Anthropic's general terms.
+Firecrawl search was out of credits; web search and direct fetches were
+used instead.
+
+### New failures and fixes
+
+14. A page opened from `file://`: WebGL `Tainted canvases may not be
+    loaded`. Serve over local HTTP.
+15. Canvas text drawn before its font loaded came out in a serif fallback
+    in my own loop (HyperFrames had hidden it). Draw after
+    `document.fonts.load`.
+16. `ass` filter Arabic at font size 104 drew about half size, 200 wrapped:
+    ASS size is line height; 160 fitted.
+17. The Motion Canvas driver closed the browser when the file size stopped
+    changing during a slow encode, leaving an unreadable file; fixed by
+    also requiring `ffprobe` to open the file. A 2x `resolutionScale`
+    render took over 2.5 minutes at 1080 x 1920 x 2 and was not finished.
+18. HyperFrames `--fps 480` is refused (limit 240).
+19. Remotion rig: `Easing.back(2.5)` is an ease-in; use `Easing.out`.
+20. A black `drawbox` at 25 per cent desaturated a photograph; `lutyuv`
+    shifted red; `colorchannelmixer` in RGB was right.
 
 ## Not proved, and why
 
