@@ -1,0 +1,103 @@
+# Marketing dependency chains
+
+## When to use it
+
+Use when drawing the links in a plan. These are the chains that recur
+in agency work. Copy the chain, then delete what the project does not
+need; never invent links from nothing.
+
+Artifact ids are in `org/artifacts.json`; owners are in `org/org.json`.
+
+## 1. Creative chain
+
+`creative-brief` (creative-director) -> `copy-deliverable`
+(copywriter, signed by creative-director) and `design-deliverable`
+(graphic-designer, signed by creative-director) -> Account Manager
+review -> client approval -> trafficking.
+
+- Copy and design start together from one approved brief. Design
+  waits for final copy only where copy sits inside the image; for
+  those, copy is a hard predecessor.
+- Arabic and English versions are separate tasks with the same
+  predecessors. Arabic is not a translation step at the end; it
+  doubles review and layout (right-to-left) work [judgment].
+- Sign-off risk sits on the Creative Director: that agent signs most
+  production artifacts, so check that agent's queue each Monday
+  ([capacity and flow](capacity-and-flow.md)).
+
+## 2. Tracking before spend
+
+`measurement-plan` (marketing-analyst) -> tracking build (web-developer
+or analyst) -> tracking test -> `campaign-build` goes live.
+
+- Rule: no paid spend starts until the tracking test is signed. If the
+  client forces a start, record the data gap in the risk register and
+  the report; the spend before the test cannot be attributed.
+- Tracking tests need real events: schedule the test a day before
+  launch, not on launch day.
+
+## 3. Paid media chain
+
+`paid-media-plan` (ppc-specialist) -> `budget-allocation`
+(performance-lead; signed by managing-director) -> `campaign-build`
+-> platform ad review -> launch -> first optimisation window.
+
+- Ad platform review is outside your control and normally short;
+  plan one working day and keep the two-day calendar buffer
+  ([critical path and buffers](critical-path-and-buffers.md)).
+- Do not schedule the first optimisation before the learning window
+  the specialist names; ask the PPC Specialist for it, do not guess.
+
+## 4. Site and landing-page chain
+
+`cro-audit` -> `landing-page-spec` (cro-specialist) -> copy and design
+for the page -> `landing-page-build` (web-developer) -> `qa-report`
+(web-developer, signed by operations-manager) -> tracking test ->
+client approval -> publish.
+
+- The page cannot go live before ad campaigns point to it; and
+  campaigns cannot launch before the page is live. Resolve by
+  scheduling publish and campaign launch on the same day with the page
+  first.
+
+## 5. Regulated advertising chain
+
+Content -> regulated-sector claim review by the client's authorised
+person (for Sahaab Skin Clinic: Dr Reem) -> permit or licence filing
+-> permit number on the material -> client approval -> trafficking.
+
+- The permit is a hard predecessor to publishing, not to production.
+  Produce while the filing runs, but do not start paid distribution.
+- Filing durations are published by the regulator; take the published
+  figure and add a buffer ([UAE](../uae.md)).
+- Any content change after approval resets the filing step; treat a
+  change as a new filing task.
+
+## 6. Content calendar chain
+
+`content-pillars` -> `content-calendar` (social-media-manager, signed
+by account-manager) -> copy and design -> approvals -> scheduling ->
+`publishing-log`.
+
+- Plan production two weeks ahead of publish dates in normal weeks, and
+  three weeks ahead of Ramadan and Eid periods when approvals slow
+  [judgment].
+
+## 7. Client-supplied inputs
+
+Access, logos, photographs, price lists, medical or legal sign-off:
+each is a task owned by the client, run by the Account Manager, with a
+due date and a stop rule ([client input chasing](../playbooks/client-input-chasing.md)).
+Link every dependent task to it so the plan moves when the input does.
+
+## Worked mini-example
+
+Rimal Roastery Eid gifting campaign, launch Friday 5 March 2027 (date
+for illustration). Chain: brief (2d) -> copy + design in parallel (4d)
+-> sign-offs (1d) -> client approval (3d) -> paid build (3d) -> ad
+review (1d) -> launch. Tracking test needs the new gift-box product
+page, so the page build (6d) feeds both the tracking test and the
+paid build. Critical path = brief 2 + design 4 + sign-off 1 + client 3
++ build 3 + review 1 = 14 working days. Add the 2-day calendar buffer
+before a fixed date: 16 working days. Count back from the launch date,
+skipping weekends and any announced holiday, to find the latest start.
