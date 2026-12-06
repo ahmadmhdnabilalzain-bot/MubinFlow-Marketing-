@@ -1,18 +1,24 @@
-# Template: cro-audit
+# Conversion audit (`cro-audit`)
 
-Artifact id `cro-audit`. Producer: CRO Specialist. Sign-off:
-Performance Marketing Lead. Read the
-[audit playbook](../playbooks/cro-audit.md) first.
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `cro-specialist`
+- Status: draft | in review | changes requested | signed off |
+  superseded
+- Built from: `marketing-strategy` v<n>, `performance-report` v<n>
+- Sign-off: `performance-lead`, <date>
 
-Fill every field. A field with nothing to say is written as "none
-found, checked by: <method>", never left empty.
+Read the [audit playbook](../playbooks/cro-audit.md) first. Fill every
+field. A field with nothing to say is written as "none found, checked
+by: <method>", never left empty. The client approval and release lines
+do not apply: the audit stays inside the agency.
 
-## 1. Header
+## 1. Scope
 
-- Client and fixture or real name: the business, in one line.
+- The business, in one line.
 - Page or funnel audited: URL or the steps, in order.
 - Business model: lead, e-commerce or booking; the macro conversion.
-- Date, auditor, data window: dates the data covers.
+- Data window: dates the data covers.
 - Inputs used: `marketing-strategy`, `performance-report`, tracking
   state, tools and access actually available.
 
@@ -68,7 +74,15 @@ One block per finding, ranked:
 - Research still needed: method, sample, effort.
 - Order of work over the next 30 days.
 
-## 9. Sign-off block
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Questions for the performance-lead, risks, decisions open | | |
+| Pre-handoff checklist result (link) | `cro-specialist` | |
 
-- Checklist run: link result of the pre-handoff checklist.
-- Open questions for the Performance Marketing Lead.
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `web-developer` | builds the fixes marked for build; fixes tracking | |
+| `graphic-designer` | produces the visual changes in the plan | |
+| `copywriter` | writes the copy changes in the plan | |

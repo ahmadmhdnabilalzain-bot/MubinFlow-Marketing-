@@ -70,6 +70,6 @@ Effort: 3 to 6 hours for one page, 1 to 2 days for a funnel.
 
 ## What to check first when conversion fell
 
-Tracking change, a site release, a campaign or budget change, a
+Tracking change, a site change, a campaign or budget change, a
 seasonal shift, a speed regression, an outage, a competitor offer, then
 the page content.

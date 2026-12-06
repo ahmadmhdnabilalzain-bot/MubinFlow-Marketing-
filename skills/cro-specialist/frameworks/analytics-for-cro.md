@@ -8,7 +8,12 @@ definitions of metrics, UTM and attribution are in the
 the marketing-analyst's `measurement-plan`. This file holds what the
 CRO Specialist needs from them.
 
-## Minimum event set for any client
+## Events a CRO needs
+
+Events are defined in the `measurement-plan`, by the names in the
+measurement pack's event taxonomy file (`click_whatsapp`,
+`click_to_call`, `generate_lead`, `booking_confirmed`, the e-commerce
+set). The CRO asks for these, and does not define new ones:
 
 - Page views with language and page type as parameters.
 - Clicks: WhatsApp, phone, email, primary buttons, language switch.
@@ -63,5 +68,5 @@ Name events consistently; do not rename live events mid-test.
 
 ## Check first when results are bad
 
-Did events change? Did a release alter selectors or form IDs? Are test
+Did events change? Did a site change alter selectors or form IDs? Are test
 visits excluded (internal traffic)?

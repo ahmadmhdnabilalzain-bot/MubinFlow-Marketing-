@@ -45,6 +45,7 @@ item passes or fails on evidence; record the evidence beside it.
 - [ ] Each ad group maps to a first-screen promise (match table).
 - [ ] First screen is specified for 360 by 640 px.
 - [ ] Form fields each have a reason; phone handling is specified.
-- [ ] Speed budget and events are stated.
+- [ ] Speed budget is copied from the web-developer budget; events
+      are copied from the `measurement-plan` by its names.
 - [ ] Prices are shown with VAT where consumers see them.
 - [ ] A first test or the reason it cannot be tested is stated.

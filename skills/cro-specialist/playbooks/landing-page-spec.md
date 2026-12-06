@@ -24,7 +24,7 @@ from the ppc-specialist, brand rules, proof assets, legal limits.
    names the question it answers and its owner.
 4. Spec the first screen for 360 by 640 px, then desktop.
 5. Plan proof and trust ([trust](../frameworks/trust-and-social-proof.md));
-   each item has a source and an approver.
+   each item has a source and a client approver.
 6. Spec the form or contact route ([forms playbook](forms-and-lead-flows.md)).
 7. Bilingual and RTL rules: Arabic is its own page, not a
    translation widget; mirror the layout with `dir="rtl"` and logical
@@ -32,9 +32,12 @@ from the ppc-specialist, brand rules, proof assets, legal limits.
    bidirectional markup [S52]; set `lang` on pages and on language
    switch links [S53]. Done when each language has a mirrored
    wireframe note.
-8. Technical requirements: speed budget (LCP 2.5 s, INP 200 ms, CLS
-   0.1 at the 75th percentile [S2]), events, consent, accessibility,
-   no pop-ups on arrival.
+8. Technical requirements: copy the page weight budget from the
+   web-developer pack's performance budget file and state the vitals
+   (LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile [S2]); list
+   the events the page must fire, copied from the `measurement-plan`
+   by the measurement pack's event names (the spec defines none);
+   consent as in the plan; accessibility; no pop-ups on arrival.
 9. Compliance: claims list for the client's signer; prices shown with
    VAT ([uae.md](../uae.md)).
 10. Test plan: the first test the page enables; or the reason the page

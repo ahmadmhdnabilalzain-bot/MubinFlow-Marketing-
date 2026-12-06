@@ -80,3 +80,17 @@ and Tharwa fixture clients; 2 checklists; `uae.md`; `tools.md`;
   two-proportion formula; they are arithmetic, not cited figures.
 - `sources.md` is longer than 300 lines; the standard no longer limits
   it, and the checker on this branch still reports that one failure.
+
+## Alignment pass (2026-12-06)
+
+- Acting alone rewritten in four columns; release, approval, review and
+  pause words aligned to the hand-off standard.
+- Templates carry the standard header and the two closing sections; the
+  three artifact examples have their headers filled.
+- Test rules link to the measurement pack's test statistics file and use
+  its formula, thresholds and sample-ratio default; figures recomputed
+  by script with that formula.
+- Page weight budget is copied from the web-developer pack; events by
+  the measurement pack's names; data protection status and moving dates
+  follow the compliance and UAE market packs.
+- Value of a conversion uses contribution and the fixture figures.

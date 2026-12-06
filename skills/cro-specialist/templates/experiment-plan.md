@@ -1,13 +1,24 @@
-# Template: experiment-plan
+# Test plan (`experiment-plan`)
 
-Artifact id `experiment-plan`. Producer: CRO Specialist. Sign-off:
-Performance Marketing Lead. Read the
-[experiment playbook](../playbooks/experiment-plan.md) first.
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `cro-specialist`
+- Status: draft | in review | changes requested | signed off |
+  superseded
+- Built from: `cro-audit` v<n>, `optimisation-plan` v<n>
+- Sign-off: `performance-lead`, <date>
+
+Read the [experiment playbook](../playbooks/experiment-plan.md) first.
+Launching a test is prepared for a person's release; the plan names who
+makes it. The client approval line applies when the test changes price,
+a claim or legal wording: add `- Client approval: <name and role>,
+<date>, <where the proof is>`; add `- Release: <who>, <date>, level
+<n> | standing release <name>` once launched.
 
 ## 1. Identity
 
 - Test id and name: short, unique, dated.
-- Owner, reviewer, planned start and end dates.
+- Owner, planned start and end dates.
 - Linked finding or backlog item and its evidence.
 
 ## 2. Hypothesis
@@ -51,16 +62,30 @@ Performance Marketing Lead. Read the
 - Win, lose and inconclusive: what we ship in each case.
 - Segments to inspect afterwards and the caution on subgroups.
 
-## 7. Risks and quality assurance
+## 7. Quality assurance
 
 - Pre-launch checks done: variants render on phone, Arabic and
   English; events fire; consent respected.
-- Novelty, seasonality and campaign overlaps in the window
-  (Ramadan, Eid, sales, campaign changes).
-- Legal or claim changes needing sign-off by the client.
+- Calendar, campaign and claim risks go to Open items below.
 
 ## 8. Read-out (filled after the test)
 
 - Result: numbers, interval, SRM check outcome.
 - Decision taken and date; who ships it.
 - Learning in one sentence, filed in the learning log.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Risks: novelty, seasonality, campaign overlaps (Ramadan, Eid,
+sales) | | |
+| Legal or claim changes needing client approval | | |
+| Decisions still open | | |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `web-developer` | builds and checks the variant, split and events | |
+| `ppc-specialist` | holds ad and budget changes on the tested pages | |
+| `marketing-analyst` | confirms events and checks the sample ratio | |
+| `crm-email-specialist` | holds sends that touch the test traffic | |

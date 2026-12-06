@@ -1,8 +1,17 @@
-# Example: landing-page-spec for Sahaab Skin Clinic
+# Landing page requirements (`landing-page-spec`)
 
-Fictional client. Follows the
-[landing-page-spec template](../templates/landing-page-spec.md). Page:
-laser hair removal consultation, English and Arabic.
+- Client: Sahaab Skin Clinic (fictional)
+- Version: v1, 2026-12-06
+- Author: `cro-specialist`
+- Status: signed off
+- Built from: `marketing-strategy` v1, `optimisation-plan` v1,
+  `measurement-plan` v2
+- Sign-off: `performance-lead`, 2026-12-06
+- Client approval: Dr Reem (medical director), 2026-12-07, written
+  approval filed in the client folder
+
+Laser hair removal consultation page, English and Arabic. Follows the
+[landing-page-spec template](../templates/landing-page-spec.md).
 
 ## 1. Purpose
 
@@ -45,7 +54,7 @@ laser hair removal consultation, English and Arabic.
    named reviews (permission held); Arabic reviews beside English.
 6. Questions: comfort, safety, number of sessions, after-care,
    cancellation. Answers written by the copywriter, approved by
-   Dr Reem.
+   Dr Reem as the client's named signer.
 7. Booking: form and WhatsApp; clinic address, map, opening hours.
 
 No before-and-after images and no outcome promises appear on this
@@ -68,7 +77,8 @@ constraints and the [compliance pack](../../compliance/SKILL.md)).
 
 - Facility licence line: "Licensed healthcare facility, Jumeirah,
   Dubai" with the licensing authority and number as given by the
-  clinic (source: Faisal). Doctors' qualifications: Dr Reem approves.
+  clinic (source: Faisal). Doctors' qualifications: client approval
+  from Dr Reem.
 - Rating and reviews: live Google data, refreshed monthly; never
   edited.
 - Address, phone and WhatsApp numbers in the footer and on every
@@ -106,18 +116,24 @@ constraints and the [compliance pack](../../compliance/SKILL.md)).
 
 ## 8. Technical requirements
 
-- Speed budget: LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or
-  less on mobile [S2][S3]; hero image under 150 KB; no sliders.
-- Events: page view with language; `whatsapp_click`, `call_tap`,
-  `form_start`, `form_submit` (as `generate_lead`), `booking_confirmed`
-  (from the clinic's list); consent respected.
+- Speed budget, copied from the web-developer pack's performance
+  budget file (landing page column): hero image 100 KB, fonts 60 KB,
+  at most 5 third-party requests, total transfer 500 KB. Today the
+  booking page weighs about 2.6 MB with a 1.9 MB hero, a lab LCP of
+  4.6 s and a layout shift of 0.18, against LCP 2.5 s, INP 200 ms and
+  CLS 0.1 [S2][S3]. No sliders.
+- Events, copied from `measurement-plan` v2 by the measurement pack's
+  names: `click_whatsapp`, `click_to_call`, `form_start`,
+  `generate_lead`, `booking_confirmed`; each with `language` and
+  `page_type`. This spec defines no events. Consent as in the plan.
 - Accessibility: 48 px targets [S16], visible labels [S10], contrast
   checked.
 - No pop-ups on first load.
 
-## 9. Compliance and approvals
+## 9. Compliance and client approval
 
-- Dr Reem approves every claim and the doctor profiles.
+- Dr Reem gives client approval for every claim and the doctor
+  profiles; it is recorded with date and place of proof.
 - Regulator approval of the advertising, if the ads require it, is
   obtained before launch; the page does not go live without the
   clinic confirming it.
@@ -126,8 +142,24 @@ constraints and the [compliance pack](../../compliance/SKILL.md)).
 ## 10. Launch and test plan
 
 - QA on iOS and Android, both languages, a test booking arriving
-  at Faisal's phone.
+  at Faisal's phone. Launch is prepared for a person's release.
 - Rollback: if form submits fall by half in the first 3 days against
   the plan, revert to the old page and investigate.
 - First test: not before 8 weeks of baseline; at the clinic's traffic
   the likely route is the low-traffic playbook.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Regulator permission for the ads, if required | Faisal | before launch |
+| Licence number and authority line | Faisal | 2026-12-09 |
+| Three named reviews with written permission | Faisal | 2026-12-10 |
+| Build the events (page views only today) | `web-developer` | launch |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `web-developer` | builds `landing-page-build` to budget | 2026-12-14 |
+| `copywriter` | writes the sections in both languages | 2026-12-11 |
+| `graphic-designer` | produces the reception hero under 100 KB | 2026-12-11 |
+| `ppc-specialist` | points the ad groups to the page once live | launch |
