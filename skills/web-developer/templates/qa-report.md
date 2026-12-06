@@ -20,61 +20,83 @@ will be found. The automated UX check report is the last section.
 - Sign-off: `operations-manager`, <YYYY-MM-DD>
 
 ## Scope
-- URLs tested, environment (staging or live), date, tester.
+- Environment tested (staging or live), date (YYYY-MM-DD), tester.
+- Build or theme version tested.
+- URLs tested: a list.
 - Not tested and why.
 
 ## Result
-- One of: pass, pass with accepted defects, fail; counts of blocker,
-  major and minor defects.
+- One of: pass, pass with accepted defects, fail.
+- Counts of blocker, major and minor defects.
 
 ## Devices and browsers
-- Row per device, browser and width: result and evidence.
+- Markdown table, columns Device, Browser, Width (px), Result,
+  Evidence (a file or link).
 
 ## Links and buttons
-- Crawl summary; broken items; manual checks of tel and WhatsApp.
+- Crawl summary: links checked, broken found.
+- Manual checks: tel link, WhatsApp link, each with its result.
 
 ## Forms
-- Cases: valid, invalid, empty, Arabic, long, duplicate, spam.
-- Per case: result, CRM record seen, notification time in seconds.
+- Markdown table, columns Case, Result, Record seen, Seconds. Cases:
+  valid, invalid, empty, Arabic, long, duplicate, spam; for a store
+  add the checkout cases. Seconds is the notification time.
 
 ## Tracking
-- Per plan event: preview count, debug view, platform helper, consent
-  denied, reload; tools and versions; test traffic excluded.
+- Markdown table, one row per plan event, columns Event, Preview,
+  Debug view, Platform helper, Consent denied, Reload.
+- Tools and versions used.
+- Test traffic excluded: how.
+- Server and browser de-duplication result, or "Not applicable:".
 
 ## Speed
-- Method (throttled mobile), LCP in s, INP or blocking time in ms,
-  CLS, weight in KB, requests against the budget; field status.
+- Method (throttled mobile profile), date (YYYY-MM-DD).
+- LCP in ms, CLS, requests (a count).
+- Interaction: INP or total blocking time, in ms.
+- Weight and budget, each in KB.
+- Main cause and proposed fix, or "Not applicable:".
+- Field status: the three vitals, or "Not known:" and when read.
 
 ## Accessibility
-- Automated tool and result; keyboard, 200% zoom, screen reader; the
-  six common failure categories.
+- Automated tool and result.
+- Keyboard, 200% zoom, screen reader (name the reader): each a result.
+- The six common failure categories: found and fixed.
 
 ## Language and direction
-- Arabic and English layout, switch, mixed-direction text.
+- Arabic layout, English layout, language switch,
+  mixed-direction text: each a result.
 
 ## Search basics
-- Title, description, canonical, robots, hreflang, schema, redirects.
+- Title, description, canonical, robots, hreflang, schema, redirects,
+  sitemap: each a result.
 
 ## Security and privacy
-- HTTPS, headers, cookies after reject, scripts register, secrets.
+- HTTPS and mixed content; headers; cookies after reject; scripts
+  register; secrets check: each a result.
 
 ## Content match
-- Price, offer, phone, address and claims against the approved copy.
+- Price, offer, phone, address, claims against the approved copy:
+  each a result.
 
 ## Rollback
-- Restore point, rollback steps, time in minutes, tested yes or no.
+- Restore point location.
+- Rollback steps.
+- Rollback time in minutes.
+- Tested: yes or no.
 
 ## Defects
-- Markdown table, columns Id, Severity (blocker, major, minor), Where,
-  Evidence, Owner, Status.
+| Id | Severity | Where | Evidence | Owner | Status |
+|----|----------|-------|----------|-------|--------|
+| D1 | blocker, major or minor | page | file or link | agent id | open |
 
 ## Automated UX checks
-- Latest run date and the report in the format of the playbook.
+- Latest run date (YYYY-MM-DD) and the report in the format of the
+  automated UX checks playbook.
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Accepted defects, risks, decisions open | agent id | YYYY-MM-DD |
+| Accepted defects, risks, decisions open | agent id | YYYY-MM-DD or - |
 
 ## Hand-off
 | To | What they do next | By |

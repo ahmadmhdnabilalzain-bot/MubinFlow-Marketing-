@@ -36,6 +36,15 @@ only on a staging copy that nobody can reach.
 
 ## Rollback
 
+- Rolling a site back to the last version a person released is a
+  protective action: it only reduces what goes out, needs no release at
+  any level and is never delayed. Log it and tell the
+  operations-manager and the account-manager at once. Putting the
+  change back is a release.
+- Building and testing on staging is preparation, not a release:
+  nothing is public, spent or sent. Agents do it from level 1; at level
+  0 a person does it. Switching it on is the release.
+
 - Know the way back before the change goes live: you deploy to
   staging and prepare the release; a person releases it, or the
   maintenance mandate (level 2) covers the fixes it lists. A rollback is

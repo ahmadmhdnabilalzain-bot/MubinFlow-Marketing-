@@ -20,15 +20,17 @@ than leave a field empty. Event rows answer the rows of the
 - Reviews: `cro-specialist`: agree | change | object, <YYYY-MM-DD>
 - Sign-off: `operations-manager`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
-- Release: <who>, <YYYY-MM-DD>, level <n> | standing release <name>
+- Release: <who>, <YYYY-MM-DD>, level <n>, standing release <name>
 
 ## Summary
-- Staging URL and live URL: addresses; say which is current.
-- Build reference: commit or version name and date (`YYYY-MM-DD`).
+- Staging URL: address.
+- Live URL: address, and whether it is live yet.
+- Build reference: commit or version name, and its date (YYYY-MM-DD).
 - Pages and languages: one line each with `lang` and `dir`.
 
 ## Inputs used
-- Gaps found in the spec, copy or design, who answered, date.
+- Gaps: one line each: the gap, who answered (agent id or a named
+  person with their role), the date (YYYY-MM-DD).
 
 ## Stack and reason
 - Platform and version: for example static HTML, WordPress 7.1.5.
@@ -36,50 +38,65 @@ than leave a field empty. Event rows answer the rows of the
 - Yearly upkeep for the client: amount in AED, or "Not known:".
 
 ## Performance
-- Budget: HTML, CSS, JavaScript, hero, fonts, third-party requests,
-  total, each in KB or a count.
-- Lab result (throttled mobile): LCP in s, INP or blocking time in
-  ms, CLS, weight in KB, requests; method and date.
-- Field data: the three vitals, or "Not known:" until traffic exists.
+- Budget: HTML, CSS, JavaScript, hero, fonts, total, each in KB.
+- Budget: third-party requests, a count.
+- Lab LCP in ms, CLS, weight in KB, requests (a count), method, date.
+- Lab interaction: INP or total blocking time, in ms.
+- Main assets: hero format and size in KB; fonts, files and total KB.
+- Field data: the three vitals, or "Not known:" and when it is read.
 
 ## Accessibility and language
-- Checks run and tools; defects open.
+- Checks run and tools.
+- Defects open: a list, or "none".
 - hreflang pairs; numeral style chosen (Western or Arabic-Indic).
 
 ## Form and leads
-- Fields and the reason for each; hidden fields; phone format; spam
-  controls.
-- Destination (CRM, WhatsApp, email), owner as agent id or role,
-  failure path.
-- Thank-you state and the conversion that fires there.
+- Fields: one line each with the reason for it.
+- Hidden fields: names.
+- Phone format accepted and stored.
+- Spam controls used.
+- Destination (CRM, WhatsApp, mailbox) and its owner (agent id,
+  `client` or a named person with their role).
+- Failure path: what happens when delivery fails.
+- Thank-you state: what the visitor sees.
+- Conversion event: the plan's event name and when it fires.
 
 ## Tracking
 - Consent behaviour: what waits for the visitor's choice.
 - Events: Markdown table, columns Event (the plan's name), Trigger,
   System that records it, Test method, Result.
 - Server-side events and de-duplication IDs, or "Not applicable:".
-- Container ID and published version name.
+- Container ID.
+- Published version name.
 
 ## Experiment hooks
 - Selectors, flags and exposure events built for an `experiment-plan`,
   or "Not applicable:" and why.
 
 ## Search basics
-- Title, description, canonical, robots, sitemap status, schema.
+- Title: the text.
+- Description: the text.
+- Canonical and robots.
+- Sitemap: in or out.
+- Schema: types, or "Not applicable:".
 
 ## Restore point and rollback
-- Restore point: where and when (`YYYY-MM-DD HH:MM`).
+- Restore point location.
+- Restore point time (YYYY-MM-DD HH:MM).
 - Rollback steps and time in minutes.
 
 ## Maintenance
-- Owners of domain, hosting, tags and CRM; renewal dates
-  (`YYYY-MM-DD`); link to the hand-over notes.
+- Owner of the domain, of hosting, of tags and analytics, and of the
+  CRM: each an agent id, `client` or a named person with their role,
+  or "Not known:" and how it will be found.
+- Renewal dates: domain and certificate (YYYY-MM-DD), or "Not known:".
+- Hand-over notes: where they are and in which languages.
 - Standing release (maintenance mandate) in force, or "None".
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Risks, unfinished work, decisions open, dependencies | agent id | YYYY-MM-DD |
+| Risks, unfinished work, decisions open | agent id | YYYY-MM-DD or - |
 
 ## Hand-off
 | To | What they do next | By |
