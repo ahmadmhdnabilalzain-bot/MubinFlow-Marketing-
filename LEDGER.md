@@ -665,3 +665,32 @@ interface. What the service charges for a client is an outside cost
 like any other: metered for that client. Which service, and when to
 subscribe, is the owner's decision because it is a subscription; the
 lead brings the facts and a recommendation.
+
+### 4m. The client's own keys (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-14.md`. Every platform on
+the client's screen has a box where the client can enter the
+credentials of its own developer application for that platform (a
+key, a key and secret, or a token, as the platform issues them),
+instead of linking through the operator's application. It is a third
+way to reach a platform, beside the operator's own application and a
+scheduling platform (4l), behind the same connector interface.
+
+- **Only the client ever handles the key.** The client types it; it
+  is sealed with the client's key at once; it is never shown again,
+  to anyone: not to the client, not to the operator, not to an
+  agent, not in a log. The screen shows that a key is held, its last
+  four characters, when it was saved and whether its last test
+  passed. The client can replace or delete it at any time.
+- The key is tested on saving with a call that changes nothing.
+- The operator's console shows only that the client uses its own
+  key and whether it works.
+- What a platform charges against that key is charged to the client
+  by the platform, as with boosting.
+- A side effect worth having: an application a business owns can
+  usually act on that business's own accounts without the review a
+  platform demands of an application serving others (verified for
+  Meta in `docs/research/s3-meta-1.md`; to verify for the rest), so
+  a client with its own key need not wait for the operator's
+  approvals.

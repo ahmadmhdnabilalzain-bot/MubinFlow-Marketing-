@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 13; a later file
+owner's words in `docs/direction/` (files 2 to 14; a later file
 overrides an earlier one). The rules and the parts of the core are in
 the companion, `2026-12-06-stage-3-core-design.md`. Facts about
 outside services come from `docs/research/`; a fact not verified
@@ -181,13 +181,19 @@ exists, and where scenario 1 and scenario 2 are one codebase.
   TikTok posting, messaging and adverts; X; YouTube; LinkedIn pages
   and adverts; Snapchat; Google Business Profile; Google Ads. Each
   sits beside a labelled demo adapter that the proofs use.
-- **Two routes behind one interface.** A platform is reached by its
-  own interface, or through a scheduling platform that already holds
-  the platforms' approvals (`LEDGER.md` 4l). The route is a setting
-  per platform: the service where the operator's own application is
-  not yet approved or the platform's interface lacks an operation,
-  the platform's own interface otherwise. Boosting goes through a
+- **Three ways in, behind one interface.** A platform is reached
+  through the operator's own application on the platform's
+  interface; or through a scheduling platform that already holds the
+  platforms' approvals (`LEDGER.md` 4l); or with the credentials of
+  the client's own developer application, which the client enters in
+  a box beside that platform (`LEDGER.md` 4m). The way in is a
+  setting per platform and per client. Boosting goes through a
   service only where the three guards on spend hold through it.
+- **The client's own key is the client's alone.** Typed by the
+  client, sealed at once, tested with a call that changes nothing,
+  never shown again to anyone, replaceable and deletable by the
+  client. The operator sees only that one is held and whether it
+  works.
 - The client's screen lists every platform with a checkbox. Ticked
   and not linked shows a link button; linked shows the account, what
   the module may do there and when access lapses.

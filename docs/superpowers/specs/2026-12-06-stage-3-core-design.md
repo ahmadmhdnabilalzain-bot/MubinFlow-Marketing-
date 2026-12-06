@@ -148,7 +148,7 @@ Ports, each with an in-memory or "off" form used by the proofs:
 | Identity | The signed-in user, the client, the role |
 | Audit | One entry per move, release, action and charge; checked keys |
 | Files | Read an attached file; give a media file a public address |
-| Secrets | Seal and open a token with the client's key |
+| Secrets | Seal and open a token or key with the client's key |
 | Notify | Put an item in a user's inbox; send by the user's channels |
 | Clock | Now, in Gulf time |
 | Payments | Save a card; charge; refund; read a charge; signed events |
@@ -205,8 +205,9 @@ Client profile and intake; switch, level and pauses; scope; content
 choice; the cost table and default mix; budgets by period; plan
 approval; task; document and its
 versions (the stage 2 envelope); release-queue item and release;
-standing release and its usage; connection, its capabilities, tokens
-(sealed) and consents; post; action; media job; cost entry; charge
+standing release and its usage; connection, its way in (operator's
+application, scheduling platform or the client's own credentials),
+its capabilities, tokens and keys (sealed, write-only) and consents; post; action; media job; cost entry; charge
 and invoice; spend entry; customer material and its permission;
 agent run.
 
