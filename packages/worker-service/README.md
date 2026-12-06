@@ -79,8 +79,8 @@ written whole then renamed.
 - The window is read from the client settings field
   `silenceApprovesAfterHours` (1 to 720, null never, absent 24) once the
   contract holds it; until then `client-rules/<client>` `{ silenceHours,
-  timeZone }` stands in (and gives the time zone). The
-  application's settings) and `shown/<client>/<artifact>/<version>/
-  <key>` records `{ at }` when a preview is shown.
+  timeZone }` stands in (and gives the time zone).
+- `shown/<client>/<artifact>/<version>/<key>` records `{ at }`, written
+  by the application when a preview is shown.
 - A host over the application's store instead of the folder host
   (`ServiceHost`).
