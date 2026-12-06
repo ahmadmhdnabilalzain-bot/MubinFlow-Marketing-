@@ -61,7 +61,12 @@ function join(a: Place, b: Place): Place {
     licenceChecked: a.licenceChecked || b.licenceChecked,
     operating: a.operating && b.operating,
     followers: a.followers ?? b.followers,
-    reviews: Math.max(a.reviews, b.reviews),
-    rating: a.reviews >= b.reviews ? a.rating : b.rating,
+    reviews: most(a.reviews, b.reviews),
+    rating: (a.reviews ?? -1) >= (b.reviews ?? -1) ? a.rating : b.rating,
   };
+}
+
+function most(a: number | null, b: number | null): number | null {
+  if (a === null) return b;
+  return b === null ? a : Math.max(a, b);
 }

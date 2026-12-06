@@ -69,6 +69,29 @@ describe("scoring", () => {
   });
 });
 
+describe("an unknown review count", () => {
+  it("is kept but shrunk, and says so", async () => {
+    const src = scriptedSource("maps", { "made-up-widgets|dubai": [
+      place("u", 4.9, 0, { reviews: null }), place("k", 4.95, 500)] });
+    const r = await buildRecord(WIDGETS, TOWN, { sources: [src],
+      reader: offReader, today: TODAY });
+    expect(r.leaders.map((l) => l.placeId)).toEqual(["k", "u"]);
+    expect(r.sourceNotes.join()).toMatch(/unknown/);
+    expect(r.leaders[1]!.evidence[0]!.value).toMatch(/not shown/);
+  });
+});
+
+describe("ties", () => {
+  it("are said to be ties", async () => {
+    const src = scriptedSource("maps", { "made-up-widgets|dubai": [
+      place("p", 4.5, null), place("q", 4.5, 40),
+      place("r", 4.5, 40)] });
+    const r = await buildRecord(WIDGETS, TOWN, { sources: [src],
+      reader: offReader, today: TODAY });
+    expect(r.sourceNotes.join()).toMatch(/tie/);
+  });
+});
+
 describe("a made-up field in a made-up city", () => {
   const five = ["a", "b", "c", "d", "e", "f"].map((id, i) =>
     place(id, 4.8 - i * 0.1, 400, { seenIn: ["maps", "search"] }));

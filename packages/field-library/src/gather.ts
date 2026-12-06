@@ -19,7 +19,8 @@ function evidence(s: Scored, today: string): Evidence[] {
   const e = (kind: string, value: string): Evidence =>
     ({ kind, value, readOn: p.readOn || today });
   return [
-    e("rating", `${p.rating} from ${p.reviews} reviews`),
+    e("rating", p.reviews === null ? `${p.rating}, review count not shown` :
+      `${p.rating} from ${p.reviews} reviews`),
     e("query", p.query),
     e("seen-in", p.seenIn.join(", ")),
     e("licence", p.licenceChecked ? "checked in a register" :
@@ -62,7 +63,7 @@ export async function buildRecord(
     independentsBeside: beside, short,
     shortNote: short ? `only ${leaders.length} qualified; not padded` : "",
     field: fieldStudy(leaders, city),
-    sourceNotes: [...found.map((f) => f.note), ...notes],
+    sourceNotes: [...found.map((f) => f.note), ...notes, ...ties(five)],
   };
 }
 
@@ -73,4 +74,10 @@ function pick(five: Scored[], kept: Place[]): Scored[] {
   const ids = new Set(five.map((s) => s.place.id));
   return rank(kept).filter((s) => !s.place.chain &&
     !ids.has(s.place.id)).slice(0, 3);
+}
+
+function ties(five: Scored[]): string[] {
+  const scores = five.map((s) => s.score);
+  return new Set(scores).size < scores.length ?
+    ["some of the five tie on score: their order is not meaningful"] : [];
 }

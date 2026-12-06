@@ -46,7 +46,8 @@ export interface Place {
   /** False when the source shows it closed. */
   operating: boolean;
   rating: number;
-  reviews: number;
+  /** Null where the page read did not show the count. */
+  reviews: number | null;
   /** Sources that list it (maps, search, register). */
   seenIn: string[];
   licenceChecked: boolean;

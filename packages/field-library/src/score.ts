@@ -19,7 +19,7 @@ export function fieldMean(places: Place[]): number {
 const SOURCE_KINDS = 3;
 
 export function scorePlace(p: Place, mean: number): Scored {
-  const adjusted = adjustedRating(p.rating, p.reviews, mean) / 5;
+  const adjusted = adjustedRating(p.rating, p.reviews ?? 0, mean) / 5;
   const standing = Math.min(1, new Set(p.seenIn).size / SOURCE_KINDS);
   const following = p.followers === null ? 0 :
     Math.min(1, Math.log10(p.followers + 1) / 7);
@@ -38,7 +38,9 @@ export function gate(places: Place[]): { kept: Place[]; notes: string[] } {
   const notes: string[] = [];
   const kept = places.filter((p) => {
     if (!p.operating) { notes.push("closed, left out"); return false; }
-    if (p.reviews < MIN_REVIEWS) {
+    if (p.reviews === null) {
+      notes.push("review count unknown: kept, rating fully shrunk");
+    } else if (p.reviews < MIN_REVIEWS) {
       notes.push(`fewer than ${MIN_REVIEWS} reviews, left out`);
       return false;
     }
