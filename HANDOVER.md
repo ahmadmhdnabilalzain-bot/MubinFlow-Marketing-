@@ -198,9 +198,24 @@ runner 30, host-file 45, 3D 30, tools 422, 29 packs.
     a page an agent wrote, in `packages/studio/src/scenes`, with
     the kit in `packages/studio/kit`
     (`docs/briefs/s3-sc1-scene-route.md`, `LEDGER.md` 4ak).
-  - S2b, `claude/s3-s2b`: framing, sets, light rigs, a panel for
+  - S2b is MERGED: framing, sets, light rigs, a panel for
     screens, contact shadow, a heap
-    (`docs/briefs/s3-s2b-three-d-look.md`).
+    (`docs/briefs/s3-s2b-three-d-look.md`). Its frames read as
+    rendered; nothing has judged them against leading brands.
+  - RUNNING since owner direction 36 (`LEDGER.md` 4ao), each a
+    Sonnet sub-session on its own branch: the six effect families
+    (`claude/s3-fam-type`, `-joins`, `-camera`, `-picture`,
+    `-finish`, `-graphics`; `docs/briefs/
+    s3-fam-effect-families.md`); `claude/s3-y-sp` render speed and
+    a text check, `-sd` sound in the film, `-par` several pieces at
+    once, `-ex` "let the expert decide", `-pl` plan sized by budget
+    (`docs/briefs/s3-y-speed-sound-and-decisions.md`);
+    `claude/s3-hk`, the case for attention as a must-pass item
+    (`docs/briefs/s3-hk-attention-gate.md`); `claude/s3-ar2`, the
+    Arabic editor reviews only documents whose row lists it.
+  - The first run for a named client (kept outside the repository)
+    stopped at its second agent on the fault AR2 fixes; it resumes
+    from its folder once AR2 is merged.
   - Q2 is MERGED: the route rule corrected to 4ae in the quality
     bar, the `motion-design` and `media-generation` packs and their
     tests (`docs/briefs/s3-q2-route-rule.md`).
