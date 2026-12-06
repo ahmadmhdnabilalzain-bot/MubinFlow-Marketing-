@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { MarketingProposal } from "../src/marketing-art-proposal";
+import {
+  MarketingProposal, marketingFieldText,
+} from "../src/marketing-art-proposal";
 import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
 
 const good = loadFixture("proposal");
@@ -28,5 +30,27 @@ describe("proposal", () => {
   it("rejects two moves where three to five are asked", () => {
     const moves = (good.body.approach.moves as unknown[]).slice(0, 2);
     expect(path("body.approach.moves", moves)).toContain("body.approach");
+  });
+});
+
+describe("proposal: a field the client did not give", () => {
+  const notSet = { notSet: "not set" };
+  it.each([
+    "body.situation.goal", "body.situation.constraints",
+    "body.assumptions.accessAndAssets", "body.assumptions.approvals",
+    "body.feesAndBilling.media", "body.governanceAndAiUse.contacts.client",
+  ])("takes \"not set\" at %s", (p) => {
+    const r = MarketingProposal.safeParse(withPath(good, p, notSet));
+    expect(r.success ? [] : r.error.issues).toEqual([]);
+  });
+  it("refuses an empty guess in its place", () => {
+    expect(path("body.situation.goal", "")).toBe("body.situation.goal");
+    expect(path("body.situation.goal", { notSet: "unknown" }))
+      .toBe("body.situation.goal");
+  });
+  it("shows \"not set\" on the page, never a blank or a guess", () => {
+    expect(marketingFieldText(notSet)).toBe("not set");
+    expect(marketingFieldText(undefined)).toBe("not set");
+    expect(marketingFieldText("Grow bookings")).toBe("Grow bookings");
   });
 });

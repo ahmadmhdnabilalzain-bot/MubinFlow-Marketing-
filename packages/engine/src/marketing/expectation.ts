@@ -19,7 +19,7 @@ import {
 /** Why an expectation could not be worked out. */
 export const MARKETING_EXPECTATION_CODES = [
   "bad-budget", "bad-multiplier", "bad-rate", "bad-units", "bad-cost",
-  "bad-weight", "too-large",
+  "bad-weight", "too-large", "bad-span",
 ] as const;
 export type MarketingExpectationCode =
   (typeof MARKETING_EXPECTATION_CODES)[number];
@@ -194,4 +194,77 @@ export function marketingExpectation(i: MarketingExpectationInput):
     order.indexOf(x.kind) - order.indexOf(y.kind));
   return { ok: true, perKind, left: marketingFilsToMoney(a.free)!,
     leftFils: a.free, leftOut };
+}
+
+/** Days a month and a week hold when sizing a plan. */
+export const MARKETING_MONTH_DAYS = 30;
+export const MARKETING_WEEK_DAYS = 7;
+
+/** A budget stated for a span of days, and what else the sizing needs. */
+export type MarketingSizingInput = MarketingExpectationInput & {
+  /** The days the stated budget is for: 7 for one week. */
+  spanDays: number;
+};
+
+type Sized = Extract<ReturnType<typeof marketingExpectation>, { ok: true }>;
+
+/** What a plan of one length is expected to hold, with its reasons. */
+export type MarketingSizedPeriod = {
+  days: number; budget: string; perKind: MarketingExpectedKind[];
+  left: string; leftOut: Left[]; reasons: string[];
+};
+
+function scaled(fils: number, days: number, span: number): number {
+  return Number(BigInt(fils) * BigInt(days) / BigInt(span));
+}
+
+function reasonsOf(i: MarketingExpectationInput, r: Sized,
+  budget: string): string[] {
+  const total = i.mix.weights.reduce((a, w) => a + w.weight, 0);
+  const lines = r.perKind.map((k) => {
+    const w = i.mix.weights.find((x) => x.kind === k.kind)?.weight;
+    const share = w === undefined ? "a share of" : `${w}/${total} of`;
+    return `${k.count} x ${k.kind} at AED ${k.price} each: ${share} the `
+      + `AED ${budget} budget, priced from cost table version `
+      + `${i.costTable.version}.`;
+  });
+  return [...lines, ...r.leftOut.map((o) => `${o.kind}: ${o.reason}`)];
+}
+
+function sizeFor(i: MarketingExpectationInput, fils: number, days: number):
+  MarketingSizedPeriod | MarketingRefusal<MarketingExpectationCode> {
+  const budget = marketingFilsToMoney(fils)!;
+  const r = marketingExpectation({ ...i, budget });
+  if (!r.ok) return r;
+  return { days, budget, perKind: r.perKind, left: r.left,
+    leftOut: r.leftOut, reasons: reasonsOf(i, r, budget) };
+}
+
+/** How many pieces of which kind the stated budget holds for the span
+ * the client asked for, and for a week and a month on the same terms,
+ * each with its reason. A client who asks for one week is sized for
+ * one week (`asked`); the month is only a reference. Pure: the same
+ * inputs give the same answer. */
+export function marketingPlanSizing(i: MarketingSizingInput):
+  | { ok: true; asked: MarketingSizedPeriod; perWeek: MarketingSizedPeriod;
+    perMonth: MarketingSizedPeriod }
+  | MarketingRefusal<MarketingExpectationCode> {
+  const fils = marketingMoneyToFils(i.budget);
+  if (fils === null) {
+    return marketingRefuse("bad-budget", "The budget is not an amount.");
+  }
+  if (!Number.isSafeInteger(i.spanDays) || i.spanDays < 1
+    || i.spanDays > 366) {
+    return marketingRefuse("bad-span",
+      "The days asked must be a whole number from 1 to 366.");
+  }
+  const at = (days: number) =>
+    sizeFor(i, scaled(fils, days, i.spanDays), days);
+  const asked = sizeFor(i, fils, i.spanDays);
+  if (!("budget" in asked)) return asked;
+  const perWeek = at(MARKETING_WEEK_DAYS);
+  if (!("budget" in perWeek)) return perWeek;
+  const perMonth = at(MARKETING_MONTH_DAYS);
+  if (!("budget" in perMonth)) return perMonth;
+  return { ok: true, asked, perWeek, perMonth };
 }

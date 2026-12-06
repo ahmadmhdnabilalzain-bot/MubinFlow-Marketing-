@@ -27,23 +27,23 @@ export { marketingPieceIdOf };
  * piece is the piece's next declared step with no accepted job; it may
  * not be attempted, or a fact is unreadable, and the run is refused. */
 async function budgetOk(p: Ports, d: Deps, client: string,
-  s: MarketingStep): Promise<boolean> {
-  if (s.key === undefined) return true;
+  s: MarketingStep): Promise<"free" | "paid" | "no"> {
+  if (s.key === undefined) return "free";
   const id = await marketingPieceIdFor(p.store, client, s.key, s.artifact);
   const piece = await p.store.get(client, "piece", id);
-  if (!piece.ok) return piece.code === "not-found";
+  if (!piece.ok) return piece.code === "not-found" ? "free" : "no";
   const jobs = await p.store.list(client, "media-job",
     (j) => j.piece === id);
-  if (!jobs.ok) return false;
+  if (!jobs.ok) return "no";
   // A render costs nothing and is no paid attempt: it is never the next step.
   const next = piece.record.steps.find((st) =>
     !MARKETING_FREE_STEP_KINDS.includes(st.kind as string)
     && !jobs.records.some((j) => j.record.stepId === st.id
       && j.record.state === "accepted"));
-  if (next === undefined) return true;
+  if (next === undefined) return "free";
   const r = await d.meter.mayAttempt({ client, piece: id,
     step: next.id, callEstimate: Math.max(1, next.estimate) });
-  return r.ok;
+  return r.ok ? "paid" : "no";
 }
 
 /** The runs made for the tasks of a period: the bound counts these. */
@@ -106,11 +106,18 @@ async function run(p: Ports, d: Deps, s: MarketingStep,
   return state;
 }
 
-/** Takes one step if it may be taken: "ran", "stopped" (nothing run), or
- * "bound" when the number of runs for the period has been reached. */
-export async function marketingRunStep(p: Ports, d: Deps, v: MarketingView,
-  s: MarketingStep, w: MarketingWalk, limit: number, retries = 1):
-  Promise<"ran" | "stopped" | "bound"> {
+/** A step that may run now: its task, and whether it may spend. */
+export type MarketingReady = { step: MarketingStep; task: MarketingTask;
+  paid: boolean };
+
+/** Makes the step's task and applies the bound and the budget rule.
+ * `reserved` is the number of runs already promised in this batch; they
+ * count against the bound as if they had run. "stopped" means nothing
+ * will run; "bound" that the bound is reached. */
+export async function marketingPrepareStep(p: Ports, d: Deps,
+  v: MarketingView, s: MarketingStep, w: MarketingWalk, limit: number,
+  retries = 1, reserved = 0):
+  Promise<MarketingReady | "stopped" | "bound"> {
   const now = await p.clock.now();
   if (!now.ok) return "stopped";
   const t = await marketingEnsureTask(p.store, v.client, s, v, now.instant,
@@ -122,14 +129,15 @@ export async function marketingRunStep(p: Ports, d: Deps, v: MarketingView,
     if (o.first) await tellOnce(p, v.client, o.task, "stopped");
     return "stopped";
   }
-  if (await countRuns(p, v.client, v.period) >= limit) {
+  if (await countRuns(p, v.client, v.period) + reserved >= limit) {
     await p.notify.put(v.client, { to: { kind: "operator" },
       kind: "operator-advice", refersTo: [marketingKeyedId("bound",
         v.client, v.period)],
       idempotencyKey: `bound-${v.client}-${v.period}` });
     return "bound";
   }
-  if (!await budgetOk(p, d, v.client, s)) {
+  const money = await budgetOk(p, d, v.client, s);
+  if (money === "no") {
     await marketingSetTask(p.store, v.client, o.task.id, "blocked",
       { reason: "budget", at: now.instant });
     w.stopped.push({ task: o.task.id, why: "the piece is past its "
@@ -137,8 +145,28 @@ export async function marketingRunStep(p: Ports, d: Deps, v: MarketingView,
     await tellOnce(p, v.client, o.task.id, "budget");
     return "stopped";
   }
-  const state = await run(p, d, s, o.task);
-  w.ran.push({ task: o.task.id, step: s.kind, artifact: s.artifact,
-    agent: o.task.agent, state });
+  return { step: s, task: o.task, paid: money === "paid" };
+}
+
+/** Runs a step made ready, and notes it in the walk with its times. */
+export async function marketingExecuteStep(p: Ports, d: Deps,
+  r: MarketingReady, w: MarketingWalk, batch = 1): Promise<void> {
+  const from = await p.clock.now();
+  const state = await run(p, d, r.step, r.task);
+  const to = await p.clock.now();
+  w.ran.push({ task: r.task.id, step: r.step.kind,
+    artifact: r.step.artifact, agent: r.task.agent, state, batch,
+    ...(from.ok ? { startedAt: from.instant } : {}),
+    ...(to.ok ? { endedAt: to.instant } : {}) });
+}
+
+/** Takes one step if it may be taken: "ran", "stopped" (nothing run), or
+ * "bound" when the number of runs for the period has been reached. */
+export async function marketingRunStep(p: Ports, d: Deps, v: MarketingView,
+  s: MarketingStep, w: MarketingWalk, limit: number, retries = 1):
+  Promise<"ran" | "stopped" | "bound"> {
+  const r = await marketingPrepareStep(p, d, v, s, w, limit, retries);
+  if (typeof r === "string") return r;
+  await marketingExecuteStep(p, d, r, w);
   return "ran";
 }

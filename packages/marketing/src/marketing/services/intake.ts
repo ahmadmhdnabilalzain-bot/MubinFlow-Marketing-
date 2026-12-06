@@ -7,11 +7,14 @@ import { marketingSafely } from "./common";
 import { marketingIntakeAttach } from "./intake-attach";
 import { marketingIntakeDetails, marketingIntakeGaps } from "./intake-details";
 import { marketingIntakeLicence } from "./intake-licence";
+import { marketingIntakeSort } from "./intake-sort-run";
 import type {
   MarketingIntakeOptions, MarketingIntakePorts, MarketingIntakeSettings,
 } from "./intake-types";
 
 export * from "./intake-types";
+export * from "./intake-sort";
+export * from "./intake-sort-screen";
 export type { MarketingIntakeLicenceAnswer } from "./intake-licence";
 
 /** The extensions read when none are given. */
@@ -33,7 +36,9 @@ export function marketingIntake(
       ?? MARKETING_INTAKE_EXTENSIONS,
     maxJudgeChars: options.maxJudgeChars ?? 100_000,
     readerTimeoutMs: options.readerTimeoutMs ?? 30_000,
-    tableTimeoutMs: options.tableTimeoutMs ?? 30_000 };
+    tableTimeoutMs: options.tableTimeoutMs ?? 30_000,
+    ...(options.sorter ? { sorter: options.sorter } : {}),
+    ...(options.screen ? { screen: options.screen } : {}) };
   const guard = <R extends { ok: boolean }>(f: (i: unknown) => Promise<R>) =>
     (i: unknown) => marketingSafely(() => f(i), () => marketingRefuse(
       "internal-error", "something went wrong inside; what was kept "
@@ -45,6 +50,8 @@ export function marketingIntake(
     readLicence: guard((i) => marketingIntakeLicence(ports, s, i)),
     /** Keeps the website, social links and notes the client gave. */
     saveDetails: guard((i) => marketingIntakeDetails(ports, i)),
+    /** Sorts the notes into facts, wishes, limits and claims. */
+    sortNotes: guard((i) => marketingIntakeSort(ports, s, i)),
     /** What the onboarding agent still has to ask. */
     gaps: guard((i) => marketingIntakeGaps(ports, i)),
   };

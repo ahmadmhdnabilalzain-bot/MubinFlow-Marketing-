@@ -37,7 +37,7 @@ const flagger = marketingFlagger({ ...ports,
   classifier: marketingScriptedClassifier(() => undefined) });
 const tools = marketingToolHost(ports, flagger, {});
 const orch = marketingOrchestrator(ports, { run: host.capabilities.run,
-  tools, meter }, { owner: "walker",
+  tools, meter }, { owner: "walker", parallel: 1,
   ...(mode === "part" ? { maxRuns: Number(stop) } : {}) });
 for (let i = 0; i < 40; i += 1) {
   const w = await orch.runClient({ client: CLIENT, period: PERIOD });

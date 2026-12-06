@@ -24,6 +24,8 @@ import {
 } from "../ports";
 import { MarketingPlanShown } from "./plan-shown";
 
+export * from "./plan-fields";
+
 /** What `approve` answers with. */
 export type MarketingPlanAnswer<T extends object> = MarketingAnswer<T,
   MarketingActCode | MarketingBillingCode>;

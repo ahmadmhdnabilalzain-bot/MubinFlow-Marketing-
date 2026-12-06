@@ -51,7 +51,8 @@ export type MarketingHaveDoc = MarketingHave & {
    * facts' list, which is only a default. */
   requiredReviewers?: readonly MarketingAgentId[];
   /** True when the document carries Arabic (the caller decides it with
-   * `marketingCarriesArabic`): the Arabic editor is a required reviewer. */
+   * `marketingCarriesArabic`): the Arabic editor reviews it only if its
+   * row lists the editor. */
   carriesArabic?: boolean;
 };
 
