@@ -235,13 +235,18 @@ Stage 3 is designed and planned; part 3A has begun.
   (`claude/s3-m2a`), and M2b, the release queue, the plan approval
   and the switches (`claude/s3-m2b`), both from
   `docs/briefs/s3-m2-run-and-release.md`.
-- In fix rounds, not merged yet (rulings: `LEDGER.md` 4aa): E7, the
-  Arabic comparison, the ready gate and the regulated flag
-  (`claude/s3-e6`, round 3: a transcript passes only when it is the
+- Merged since: E7, the Arabic comparison, the ready gate and the
+  regulated flag (round 3, after two independent reads and the
+  lead's own spot check: a transcript passes only when it is the
   script word for word, and an unsure one needs the client's own
-  confirmation); M4, the action worker (`claude/s3-m4`, round 4);
-  M1 round 6 (`claude/s3-m1`: a payment read by its key); E4 round
-  4.
+  confirmation of that file); M1 round 6 (a payment read by its
+  key); M5's addition (invoice numbers issued by the store). Lead
+  head: check exit 0; contract 2237, engine 1239, marketing 488.
+- In fix rounds, not merged yet (rulings: `LEDGER.md` 4aa): M4, the
+  action worker (`claude/s3-m4`, round 4); E4 round 4; M5 round 5
+  (a half-recorded decline settled by asking the provider).
+- Now possible: M8, the Arabic check as a service (the engine rules
+  it needs are merged); M6 (sync) and M7 (intake).
 - Each unit is merged only after the lead has re-run its checks on
   a merge trial; the money and consent rules are also attacked by a
   second reader, and what that reader finds becomes the next round.
