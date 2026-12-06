@@ -5,7 +5,6 @@ import {
   MarketingMeasure,
   MarketingOwner,
   MarketingQuantity,
-  marketingKnown,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -14,6 +13,7 @@ import { marketingArtifact } from "./marketing-envelope";
 
 const Post = z.strictObject({
   post: text(1, 200),
+  result: text(1, 200),
   reason: marketingProse(300),
 });
 
@@ -26,8 +26,8 @@ const NumberRow = z.strictObject({
   platform: text(1, 40),
   metric: text(1, 80),
   thisWeek: MarketingQuantity,
-  lastWeek: marketingKnown(MarketingQuantity),
-  fourWeekMedian: marketingKnown(MarketingQuantity),
+  lastWeek: MarketingQuantity,
+  fourWeekMedian: MarketingQuantity,
 });
 
 const PathRow = z.strictObject({
@@ -95,6 +95,16 @@ export const MarketingSocialReportBody = Body.superRefine((b, ctx) => {
   if (days(weekStart, weekEnd) !== 6) {
     ctx.addIssue({ code: "custom", path: ["verdict", "weekEnd"],
       message: "the week ends on the Sunday, six days after the Monday" });
+  }
+  const per = new Map<string, number>();
+  b.numbers.rows.forEach((r) =>
+    per.set(r.platform, (per.get(r.platform) ?? 0) + 1));
+  for (const [platform, n] of per) {
+    if (n < 4 || n > 6) {
+      const at = b.numbers.rows.findIndex((r) => r.platform === platform);
+      ctx.addIssue({ code: "custom", path: ["numbers", "rows", at],
+        message: `${platform} has ${n} metrics: four to six per platform` });
+    }
   }
   const { published, planned, misses } = b.whatHappened;
   if (misses.length !== Math.max(planned.value - published.value, 0)) {

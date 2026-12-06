@@ -1,45 +1,36 @@
 [
   {
-    "path": "envelope.builtFrom",
+    "path": "body.whatChangedAndWhy.findings.2.cause",
+    "example": "Cause: confirmed.",
+    "fixture": "Cash on delivery orders confirm late.",
+    "why": {
+      "$lines": [
+        "cause with confidence: the example gives the",
+        "confidence word and no cause"
+      ]
+    }
+  },
+  {
+    "path": "body.recommendations.*.impact",
     "example": {
       "$lines": [
-        "`publishing-log` v1; Shopify net revenue as the",
-        "anchor"
+        "AED 4,000 saved a quarter; AED 9,000 over 90 days;",
+        "AED 0 direct, improves accuracy"
       ]
     },
+    "fixture": "4000.00; 9000.00; 0.00",
+    "why": {
+      "$lines": [
+        "Impact (AED): an amount; the period or the qualifier",
+        "has no place in it"
+      ]
+    }
+  },
+  {
+    "path": "body.recommendations.*",
+    "example": "Score 2,400; Score 1,800; Score 0",
     "fixture": null,
-    "why": {
-      "$lines": [
-        "the anchor is a data source, not a document the",
-        "envelope can reference"
-      ]
-    }
-  },
-  {
-    "path": "body.verdict.comparisonBasis",
-    "example": "(inside the first sentence)",
-    "fixture": {
-      "$lines": [
-        "Mean of the four preceding weeks (W44 to W47, same",
-        "weekdays)"
-      ]
-    },
-    "why": {
-      "$lines": [
-        "the example folds the basis into the sentence; the",
-        "template has its own line"
-      ]
-    }
-  },
-  {
-    "path": "body.scorecard.0.status",
-    "example": "act (positive)",
-    "fixture": "act",
-    "why": {
-      "$lines": [
-        "the status word only; the qualifier has no field"
-      ]
-    }
+    "why": "the template has no field for the score"
   },
   {
     "path": "body.scorecard",
@@ -54,113 +45,6 @@
     "why": {
       "$lines": [
         "the template has no field for working figures"
-      ]
-    }
-  },
-  {
-    "path": "body.whatChangedAndWhy.bridge",
-    "example": {
-      "$lines": [
-        "What: bridge of the AED 8,800 change: traffic",
-        "+6,310, average order +3,284, conversion rate -794",
-        "(sum 8,800)"
-      ]
-    },
-    "fixture": "bridge.total and bridge.drivers",
-    "why": {
-      "$lines": [
-        "the template makes the bridge its own part, summing",
-        "to the total change"
-      ]
-    }
-  },
-  {
-    "path": "body.whatChangedAndWhy.findings.2.cause",
-    "example": "Cause: confirmed.",
-    "fixture": "Cash on delivery orders confirm late.",
-    "why": {
-      "$lines": [
-        "the example gives the confidence word but no cause",
-        "text; filled from the What line"
-      ]
-    }
-  },
-  {
-    "path": "body.recommendations.*",
-    "example": {
-      "$lines": [
-        "Score = impact x confidence / effort; Score 2,400,",
-        "1,800"
-      ]
-    },
-    "fixture": null,
-    "why": "the score is working, with no field"
-  },
-  {
-    "path": "body.recommendations.0.impact",
-    "example": "4,000 saved a quarter",
-    "fixture": "4000.00",
-    "why": "the period qualifier has no field"
-  },
-  {
-    "path": "body.recommendations.1.impact",
-    "example": "9,000 over 90 days",
-    "fixture": "9000.00",
-    "why": "the period qualifier has no field"
-  },
-  {
-    "path": "body.recommendations.2.impact",
-    "example": "AED 0 direct, improves accuracy",
-    "fixture": "0.00",
-    "why": "the qualifier has no field"
-  },
-  {
-    "path": "body.recommendations.*.howWeKnow",
-    "example": "(absent)",
-    "fixture": null,
-    "why": {
-      "$lines": [
-        "the template says each recommendation names how we",
-        "will know it worked; the example gives none and the",
-        "schema has no key for it"
-      ]
-    }
-  },
-  {
-    "path": "body.dataCaveats.0.size",
-    "example": {
-      "$lines": [
-        "size not known: the consent rate is read in week 49"
-      ]
-    },
-    "fixture": {
-      "$lines": [
-        "GA4 purchases are about 61% of Meta-claimed",
-        "purchases"
-      ]
-    },
-    "why": "the one size the example gives"
-  },
-  {
-    "path": "body.dataCaveats.1.size",
-    "example": "(absent)",
-    "fixture": {
-      "notKnown": {
-        "$lines": [
-          "Size not stated in the example; ask the analyst"
-        ]
-      }
-    },
-    "why": "the template asks each caveat for its size"
-  },
-  {
-    "path": "body.scorecard.*.source",
-    "example": "(sources are named in the KPI labels only)",
-    "fixture": null,
-    "why": {
-      "$lines": [
-        "the template says sources are named; it gives no",
-        "column for them"
       ]
     }
   }

@@ -14,7 +14,7 @@
       },
       {
         "artifact": "seo-change-set",
-        "version": 1
+        "version": 2
       }
     ],
     "reviews": [],
@@ -129,7 +129,7 @@
         }
       },
       {
-        "kpi": "Organic conversions",
+        "kpi": "Conversions",
         "thisMonth": {
           "value": 11,
           "unit": "count"
@@ -139,12 +139,7 @@
           "unit": "count"
         },
         "lastYear": {
-          "notKnown": {
-            "$lines": [
-              "The 2025 tracking is not in the export; Arjun will",
-              "ask the previous agency for it by 2026-12-20"
-            ]
-          }
+          "notKnown": "ask agency"
         },
         "target": {
           "value": 12,
@@ -152,7 +147,7 @@
         }
       },
       {
-        "kpi": "Indexed valid pages",
+        "kpi": "Indexed pages",
         "thisMonth": {
           "value": 41,
           "unit": "count"
@@ -171,7 +166,7 @@
         }
       },
       {
-        "kpi": "Vitals pass rate",
+        "kpi": "Vitals pass",
         "thisMonth": {
           "value": 100,
           "unit": "percent"
@@ -181,13 +176,7 @@
           "unit": "percent"
         },
         "lastYear": {
-          "notKnown": {
-            "$lines": [
-              "The Search Console vitals history is not in the",
-              "export; Arjun will ask the previous agency for it by",
-              "2026-12-20"
-            ]
-          }
+          "notKnown": "use GSC"
         },
         "target": {
           "value": 100,
@@ -195,7 +184,7 @@
         }
       },
       {
-        "kpi": "Referring domains won",
+        "kpi": "Domains won",
         "thisMonth": {
           "value": 2,
           "unit": "count"
@@ -205,7 +194,7 @@
           "unit": "count"
         },
         "lastYear": {
-          "notKnown": "Not known"
+          "notKnown": "link tool"
         },
         "target": {
           "value": 2,
@@ -262,14 +251,14 @@
       {
         "changeSet": "CS-01",
         "date": "2026-10-12",
-        "change": "Titles on three service pages",
-        "firstRead": {
-          "$lines": [
-            "Non-brand clicks to the group up 18 per cent against",
-            "a seasonal forecast; positive, not yet conclusive",
-            "because the control group is four pages."
-          ]
-        }
+        "change": "Titles, three service pages",
+        "firstRead": "+18% vs forecast"
+      },
+      {
+        "changeSet": "CS-02",
+        "date": "2026-11-03",
+        "change": "New dated tax guide",
+        "firstRead": "130 clicks"
       }
     ],
     "rankings": [
@@ -324,13 +313,13 @@
     ],
     "localAndLinks": {
       "views": {
-        "notKnown": "Not yet tracked"
+        "notKnown": "tracking set up by 2026-12-10"
       },
       "calls": {
-        "notKnown": "Not yet tracked"
+        "notKnown": "tracking set up by 2026-12-10"
       },
       "directionRequests": {
-        "notKnown": "Not yet tracked"
+        "notKnown": "tracking set up by 2026-12-10"
       },
       "reviewCount": {
         "value": 38,
@@ -341,44 +330,52 @@
         "unit": "stars"
       },
       "replyRate": {
-        "notKnown": {
-          "$lines": [
-            "Not stated in the example; read from the Business",
-            "Profile"
-          ]
-        }
+        "value": 82,
+        "unit": "percent"
       },
       "linksWon": [
         {
-          "link": "A free zone newsletter feature (nofollow)",
-          "pageLifted": {
-            "notKnown": "Not stated in the example"
-          }
+          "link": "Free zone newsletter feature",
+          "followed": false,
+          "pageLifted": "/corporate-tax-registration/"
         },
         {
-          "link": {
-            "$lines": [
-              "A trade association member listing (followed)"
-            ]
-          },
-          "pageLifted": {
-            "notKnown": "Not stated in the example"
-          }
+          "link": "Trade association member listing",
+          "followed": true,
+          "pageLifted": "/about/"
         }
-      ]
+      ],
+      "outreachInProgress": {
+        "$lines": [
+          "A data piece offered to two publications; no reply",
+          "yet; no manual action in Search Console."
+        ]
+      }
     },
     "methodNote": {
-      "dataSources": {
-        "$lines": [
-          "Search Console domain property, final data; GA4 key",
-          "events from the `measurement-plan`."
-        ]
+      "dataSources": [
+        "Search Console domain property, final data",
+        "GA4 key events from the `measurement-plan`"
+      ],
+      "dateRange": {
+        "from": "2026-11-01",
+        "to": "2026-11-30"
       },
-      "dateRanges": "November 2026",
-      "trackerCountry": "UAE",
-      "trackerDevice": "mobile",
-      "trackerCity": "Dubai",
-      "brandTermListVersion": "Unchanged since March"
+      "tracker": {
+        "country": "UAE",
+        "device": "mobile",
+        "city": "Dubai",
+        "language": "English"
+      },
+      "termsTracked": {
+        "value": 40,
+        "unit": "count"
+      },
+      "brandTermList": {
+        "version": "v3",
+        "lastChanged": "2026-03-12"
+      },
+      "collectionChanges": "none"
     }
   }
 }
