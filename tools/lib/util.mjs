@@ -40,3 +40,25 @@ export function tooLong(check, shown, lines, max) {
   const msg = `${lines.length} lines; limit is ${max}`;
   return [problem(check, shown, max + 1, msg)];
 }
+
+// Fenced blocks as { open, lines: [{ n, text }] }; marker lines are left
+// out. An unclosed block runs to the end of the file.
+export function fencedBlocks(lines) {
+  const out = [];
+  let cur = null;
+  lines.forEach((text, i) => {
+    const m = /^\s*(```|~~~)/.exec(text);
+    if (m && !cur) cur = { open: i + 1, mark: m[1], lines: [] };
+    else if (m && cur.mark === m[1]) { out.push(cur); cur = null; }
+    else if (cur) cur.lines.push({ n: i + 1, text });
+  });
+  if (cur) out.push(cur);
+  return out;
+}
+
+// "## " headings among { n, text } lines, as { n, text, key }, where key
+// is the text with spaces collapsed and trimmed.
+export function headings(entries) {
+  return entries.filter((e) => /^## /.test(e.text))
+    .map((e) => ({ ...e, key: e.text.replace(/\s+/g, ' ').trim() }));
+}
