@@ -70,3 +70,22 @@ reach the ad platforms, with the consent and data conditions.
 Layla wants an AI assistant to answer all WhatsApp messages 24 hours a
 day, including refunds and "is this safe for pregnancy" questions on a
 product. Define what it answers alone and what it must hand over.
+
+## Scenario 11: assess a new client from outside (core job)
+
+Client: Rimal Roastery. The brief is signed; no platform access. Given
+at intake: 9,400 addresses on Klaviyo, 6,100 with consent on record,
+a welcome email only. Seen: the footer form has one field and the
+button "Join" with no words of consent; the cart shows an offers box
+ticked by default; the Arabic pages have no sign-up; a WhatsApp button
+shows with no reply time. Layla asks: "Can we send the Eid offer to
+everyone on the list this week?" Write the findings, the three
+opportunities and the reply.
+
+## Scenario 12: the assessment claims what it could not see (judgment)
+
+Client: Tharwa Advisory. A draft `assessment-lifecycle` says: "The CRM
+of 1,900 contacts is worth AED 400,000, the sender reputation is poor,
+open rates are about 20 per cent, and signing up to the newsletter
+showed the welcome email arrives late." Its `looked` rows hold the
+home and contact pages. Rule on the draft as the performance-lead.
