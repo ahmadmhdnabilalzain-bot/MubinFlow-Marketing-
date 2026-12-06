@@ -11,8 +11,8 @@ change on your side.
   sighting [S18]. Buying shifts to the evening and late night;
   restaurant, gifting, grocery and charity advertisers compete
   harder; many service searches fall in daytime hours.
-- **Eid al-Fitr** follows Ramadan, expected in the second week of
-  March 2027 [S18]; gifting, travel and fashion peak just before it.
+- **Eid al-Fitr** follows Ramadan, expected around 8 to 10 March 2027
+  [S18]; gifting, travel and fashion peak just before it.
 - **Dubai Shopping Festival** runs 4 December 2026 to 17 January
   2027 [S17]: retail and tourism competition lifts auction cost in
   Dubai [judgment].
