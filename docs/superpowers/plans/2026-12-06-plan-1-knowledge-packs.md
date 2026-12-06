@@ -74,7 +74,7 @@ Role packs:
 - `graphic-designer`: merged (reviewed at 4142242, aligned at db856e0)
 - `social-media-manager`: merged (reviewed at 529f656, aligned at 5f7864b)
 - `performance-lead`: merged (reviewed at 35344a1, aligned at 7dedf07)
-- `ppc-specialist`: merged (reviewed at 8f7c150, aligned at 625c168)
+- `ppc-specialist`: merged (reviewed at 8f7c150, aligned at c0bea86)
 - `cro-specialist`: merged (reviewed at 3a9f1b5, aligned at aebf66a)
 - `crm-email-specialist`: merged (reviewed at 17a9718, aligned at be16b00)
 - `web-developer`: merged (reviewed at c0cd2fc, aligned at ccc1be2)
