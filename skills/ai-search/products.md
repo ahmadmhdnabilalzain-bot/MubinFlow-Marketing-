@@ -64,9 +64,9 @@ about how it picks sources and what a site owner controls.
   say they used; what do new customers say about how they found you;
   which questions does the sales team hear. Then open analytics:
   Acquisition, traffic by session source, filtered to the AI
-  referrers (chatgpt.com, perplexity.ai and similar) to see each
-  assistant's referrals, and Search Console's Generative AI report
-  for Google [S29][S38][judgment].
+  assistant referrals (the default AI Assistant channel; see the
+  measurement pack, file `utm-convention`), and Search Console's
+  Generative AI report for Google [S29][S38][judgment].
 - For UAE buyers the practical default is Google (AI Overviews, AI
   Mode, Business Profile), ChatGPT and Perplexity tests, then others
   [judgment]. Check each product's own Arabic and country availability
