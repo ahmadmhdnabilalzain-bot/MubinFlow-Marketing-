@@ -5,7 +5,8 @@ import { z } from "zod";
 import {
   MarketingAccountState, MarketingAction, MarketingAgentRun,
   Timestamp,
-  MarketingAnalysis, MarketingArabicCheck, MarketingAttemptDecision,
+  MarketingAnalysis, MarketingArabicCheck, MarketingArabicConfirmation,
+  MarketingArabicReview, MarketingPieceTexts, MarketingAttemptDecision,
   MarketingAudienceSpec, MarketingBatch, MarketingBrandSheet,
   MarketingCampaignSpec, MarketingCapability, MarketingCharge,
   MarketingClientIntake, MarketingClientProfile, MarketingClientSettings,
@@ -28,6 +29,7 @@ import {
   MarketingClassification, MarketingConversation, MarketingStoredPayload,
   MarketingId, MarketingSigner, marketingData,
 } from "@payroll/contract";
+import { MarketingArabicLettering } from "../services/arabic-records";
 
 function def<S extends z.ZodType>(
   schema: S, key: (r: z.infer<S>) => string, createOnly = false,
@@ -102,6 +104,13 @@ export const MARKETING_COLLECTIONS = {
   "customer-material": def(MarketingCustomerMaterial, (r) => r.id),
   analysis: def(MarketingAnalysis, (r) => r.id),
   "arabic-check": def(MarketingArabicCheck, (r) => r.id, true),
+  "arabic-review": def(MarketingArabicReview, (r) => r.id),
+  "piece-texts": def(MarketingPieceTexts,
+    (r) => `${r.piece}/${r.version}`, true),
+  "arabic-confirmation": def(MarketingArabicConfirmation,
+    (r) => `${r.piece}/${r.fileHash}`, true),
+  "arabic-lettering": def(MarketingArabicLettering,
+    (r) => r.asset, true),
   "operator-settings": def(MarketingOperatorSettingsRecord,
     (r) => String(r.version)),
   // The operator's table, like the cost table: no client field, so one
