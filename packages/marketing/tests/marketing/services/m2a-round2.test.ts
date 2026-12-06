@@ -9,6 +9,7 @@ import {
   marketingTriggers,
 } from "../../../src/marketing/services/orchestrator-steps";
 import { fx, job, uid } from "../kit";
+import { calendarBody, putVersion } from "./w1-kit";
 import {
   CLIENT, PERIOD, askAsClient, getDoc, m2aRig, runFor, said, storeDoc,
   submission, walkAll,
@@ -281,9 +282,10 @@ describe("round 2, 10: current releases and let-through events",
     it("stops triggering when a newer version is not released",
       async () => {
         const r = await m2aRig();
-        await storeDoc(r, "content-calendar", 1, "released", releasedBy);
+        const body = calendarBody();
+        await putVersion(r, 1, "released", { body, envelope: releasedBy });
         expect((await at(r)).length).toBeGreaterThan(0);
-        await storeDoc(r, "content-calendar", 2, "signed-off", SIGNED);
+        await putVersion(r, 2, "signed-off", { body, envelope: SIGNED });
         expect(await at(r)).toEqual([]);
       });
     const event = (id: number, kind: string) => fx("callback-event",

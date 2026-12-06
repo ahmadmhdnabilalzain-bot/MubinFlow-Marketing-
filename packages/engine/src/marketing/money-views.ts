@@ -89,11 +89,19 @@ export function marketingMonthPosition(input: {
     owed: marketingFilsToMoney(owed) ?? "0.00", left };
 }
 
-/** A job of a piece, with when it was made. */
-export type MarketingSettleJob = { state: string; createdAt: string };
+/** A job of a piece, with when it was made and, when known, the kind of
+ * the step it ran. */
+export type MarketingSettleJob = { state: string; createdAt: string;
+  stepKind?: string | undefined };
+
+/** The kinds of step that cost nothing and are never paid attempts: a
+ * job of one never decides whether a piece is finished. */
+export const MARKETING_FREE_STEP_KINDS: readonly string[] = ["render"];
 
 /** Whether a piece may be settled: none of its jobs is queued or
- * running, and it is dropped or its last job was accepted. */
+ * running, and it is dropped or its last job was accepted. A job of a
+ * free step (a render) is not counted: it ends `succeeded`, not
+ * `accepted`, and is no attempt that was paid for. */
 export function marketingReadyToSettle(input: {
   state: string; jobs: readonly MarketingSettleJob[];
 }): { ok: true; ready: boolean; reason: "job-running" | "dropped"
@@ -108,7 +116,9 @@ export function marketingReadyToSettle(input: {
   if (input.state === "dropped") {
     return { ok: true, ready: true, reason: "dropped" };
   }
-  const last = [...input.jobs].sort((a, b) =>
+  const paid = input.jobs.filter((j) => j.stepKind === undefined
+    || !MARKETING_FREE_STEP_KINDS.includes(j.stepKind));
+  const last = [...paid].sort((a, b) =>
     a.createdAt.localeCompare(b.createdAt)).pop();
   return last?.state === "accepted"
     ? { ok: true, ready: true, reason: "accepted" }

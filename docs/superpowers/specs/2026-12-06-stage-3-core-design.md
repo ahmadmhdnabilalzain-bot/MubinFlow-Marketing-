@@ -158,7 +158,7 @@ Ports, each with an in-memory or "off" form used by the proofs:
 | Payments | Save a card; charge; refund; read a charge; signed events |
 | Finance | Record a charge or spend in the client's books; or nothing |
 | People | A customer's record and consent; "off" in the first version |
-| Runner | Run one agent on one task with the eight tools; report cost |
+| Runner | Run one agent on one task with the ten tools; report cost |
 | Connector | One per platform (section 6) |
 | Media | Analyse; render; generate; each job reports its cost |
 | Viewer | Watch and listen to a file; answer a fixed list, with confidence |
@@ -170,7 +170,7 @@ the operator person).
 
 Services:
 
-- **Tool host.** The host side of the eight tools, among them
+- **Tool host.** The host side of the ten tools, among them
   `platform_read`, which asks a linked platform a read-only question
   through its connector (structure, audiences, targeting options, an
   audience estimate, results), for the client of the task only,
@@ -256,7 +256,7 @@ capability does not offer is refused before any call.
 ## 7. The host layer (main product)
 
 Migrations in a reserved range; a Postgres Store; routes under one
-`marketing` area (the eight tools; plan approval; release by a
+`marketing` area (the ten tools; plan approval; release by a
 person; the switch; link and unlink; call-backs; next steps); the
 screens (intake, set-up, platforms, content box, budgets and plan,
 inbox and batches, calendar, the library of approved media with

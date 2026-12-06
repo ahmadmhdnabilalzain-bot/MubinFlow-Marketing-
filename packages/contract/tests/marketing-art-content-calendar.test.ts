@@ -36,6 +36,26 @@ describe("content-calendar", () => {
     expect(path("body.postContent.0.id", "rim_202702_099"))
       .toBe("body.postContent.0.id");
   });
+  it("rejects two slots with one id, and a table with a row twice", () => {
+    const b = (good as any).body;
+    const twin = [{ ...b.postSlots[0] }, ...b.postSlots.slice(1)];
+    twin[1] = { ...twin[1], id: twin[0].id };
+    expect(firstIssuePath(MarketingContentCalendar,
+      withPath(good, "body.postSlots", twin))).toBe("body.postSlots");
+    const rows = [...b.postContent];
+    rows[1] = { ...rows[1], id: rows[0].id };
+    expect(firstIssuePath(MarketingContentCalendar,
+      withPath(good, "body.postContent", rows)))
+      .not.toBeUndefined();
+  });
+  it("rejects a post id of another month than the calendar's", () => {
+    const b = (good as any).body;
+    const slots = b.postSlots.map((r: any, i: number) => i === 0
+      ? { ...r, id: r.id.replace("202702", "202703") } : r);
+    expect(firstIssuePath(MarketingContentCalendar,
+      withPath(good, "body.postSlots", slots)))
+      .not.toBeUndefined();
+  });
   it("rejects a table with a post missing", () => {
     const rows = (good as any).body.postMessage.slice(1);
     expect(path("body.postMessage", rows)).toBe("body.postMessage");

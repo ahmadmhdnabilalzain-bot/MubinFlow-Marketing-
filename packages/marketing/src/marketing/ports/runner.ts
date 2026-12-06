@@ -9,7 +9,7 @@ import type { MarketingAnswer } from "./common";
 export type MarketingToolCode =
   | "refused" | "invalid-input" | "unknown-tool" | "unavailable";
 
-/** The host side of the eight tools, as a runner needs it. The host
+/** The host side of the ten tools, as a runner needs it. The host
  * knows the caller and the time; no input names either. */
 export interface MarketingToolHost {
   /** Calls a tool by name with its input; the answer is data. */

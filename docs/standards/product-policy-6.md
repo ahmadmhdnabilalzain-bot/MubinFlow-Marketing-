@@ -2,6 +2,14 @@
 
 Part 6 of 6.
 
+#### `optimisation-plan`
+Service: always. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: performance-report, budget-allocation, performance-dashboard,
+lifecycle-report (channel-runs-lifecycle), paid-report (channel-runs-paid),
+ranking-report (channel-runs-organic-search).
+
 #### `learning-log`
 Service: always. Cadence: monthly.
 Client approval: none. Release: no.
@@ -53,11 +61,11 @@ Needs: content-pillars, marketing-strategy, arabic-brand-sheet
 (piece-carries-arabic).
 
 #### `video-brief`
-Service: organic-social. Cadence: monthly.
+Service: organic-social. Cadence: per-campaign.
 Client approval: none. Release: no.
 Screen: none.
-Needs: content-calendar, content-pillars, brand-guidelines, arabic-brand-sheet
-(piece-carries-arabic).
+Needs: content-calendar, content-pillars, brand-guidelines, creative-brief,
+copy-deliverable, arabic-brand-sheet (piece-carries-arabic).
 
 #### `community-rules`
 Service: organic-social. Cadence: quarterly.

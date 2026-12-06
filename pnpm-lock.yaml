@@ -85,6 +85,31 @@ importers:
         specifier: 4.11.0
         version: 4.11.0
 
+  packages/media-studio:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+      '@payroll/marketing-studio':
+        specifier: workspace:*
+        version: link:../studio
+      '@payroll/marketing-studio-three-d':
+        specifier: workspace:*
+        version: link:../studio/three-d
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/pilot:
     dependencies:
       '@payroll/contract':
@@ -193,6 +218,25 @@ importers:
       playwright-core:
         specifier: 1.63.0
         version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/viewer-frames:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+      '@payroll/marketing-runner':
+        specifier: workspace:*
+        version: link:../runner
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
       tsx:
         specifier: 4.23.15
         version: 4.23.15

@@ -122,6 +122,17 @@ export const MarketingContentCalendarBody = z.strictObject({
       path: ["calendarHeader", "pillarMixTarget"] });
   }
   const ids = b.postSlots.map((r) => r.id);
+  if (new Set(ids).size !== ids.length) {
+    ctx.addIssue({ code: "custom", path: ["postSlots"],
+      message: "a post id names one slot only" });
+  }
+  b.postSlots.forEach((r, i) => {
+    const m = /_(\d{4})(\d{2})_/.exec(r.id);
+    if (m && `${m[1]}-${m[2]}` !== b.calendarHeader.month) {
+      ctx.addIssue({ code: "custom", path: ["postSlots", i, "id"],
+        message: "a post id carries the month of the calendar" });
+    }
+  });
   for (const key of ["postContent", "postMessage",
     "postAssetsAndApprovals"] as const) {
     b[key].forEach((r, i) => {
@@ -130,6 +141,10 @@ export const MarketingContentCalendarBody = z.strictObject({
           message: "every table carries the ids of the post slots" });
       }
     });
+    if (new Set(b[key].map((r) => r.id)).size !== b[key].length) {
+      ctx.addIssue({ code: "custom", path: [key],
+        message: "each post slot has exactly one row in every table" });
+    }
     if (b[key].length !== ids.length) {
       ctx.addIssue({ code: "custom", path: [key],
         message: "one row per post slot, in every table" });

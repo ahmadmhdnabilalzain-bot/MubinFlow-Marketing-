@@ -128,3 +128,4 @@ export * from "./marketing-stage-results";
 export * from "./marketing-stage-strategy";
 export * from "./marketing-standing-release";
 export * from "./marketing-tools";
+export * from "./marketing-tools-media";

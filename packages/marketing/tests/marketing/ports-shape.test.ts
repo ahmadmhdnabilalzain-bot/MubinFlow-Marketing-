@@ -24,7 +24,7 @@ const METHODS: Record<string, string[]> = {
     "raiseTotal", "createAudience", "activate", "pause", "setAccountLimit",
     "boost", "read", "readResults", "readSpend", "readInvoices",
     "listConversations", "reply", "moderate", "handleCallback"],
-  media: ["analyse", "render", "estimate", "generate"],
+  media: ["analyse", "render", "renderPiece", "estimate", "generate"],
   viewer: ["watch", "listen"],
 };
 

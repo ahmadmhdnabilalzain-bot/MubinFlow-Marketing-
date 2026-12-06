@@ -111,7 +111,9 @@ function starts(steps: MarketingStep[], have: readonly MarketingHaveDoc[],
     const week = marketingIsoWeek(f.today) ?? undefined;
     const o = { scope: f.scope, period: s.period ?? f.period,
       conditions: f.conditions, version: (s.version === 2 ? 2 : 1) as 1 | 2,
-      ...(week ? { week } : {}) };
+      ...(week ? { week } : {}),
+      // A triggered start is judged with the key it is made for.
+      ...(trig && s.key !== undefined ? { key: s.key } : {}) };
     expect(marketingCanStart(s.artifact, have, o).ok).toBe(true);
     if (trig) {
       expect(trigsOf(f).filter((t) => t.artifact === s.artifact
@@ -144,6 +146,49 @@ describe("every step proposed can be taken", () => {
       const next = valid(take(have, s), f);
       expect(next.map(key)).not.toContain(key(s));
     }), { numRuns: 1500 });
+  }, SLOW);
+  it("holds for the seed that once found two keys apart", () => {
+    fc.assert(fc.property(haveArb, factsArb, fc.nat(), (have, f, pick) => {
+      const steps = valid(have, f);
+      if (steps.length === 0) return;
+      const s = steps[pick % steps.length]!;
+      expect(valid(take(have, s), f).map(key)).not.toContain(key(s));
+    }), { numRuns: 1500, seed: 1606092119 });
+  }, SLOW);
+  it("holds for fixed cases of two keys of one document", () => {
+    const doc = (artifact: string, status: string, k: string, period =
+      "2026-10") => ({ artifact, version: 1, status, clientApproved: false,
+      period, key: k, approved: false }) as MarketingHaveDoc;
+    const ask = (artifact: string, k: string) => ({ artifact, key: k,
+      period: PERIOD, from: { event: "client-request" } });
+    const cases: [MarketingHaveDoc[], MarketingNextFacts][] = [
+      // the shrunk counterexample of seed 1606092119
+      [[doc("production-plan", "draft", "k2"),
+        doc("production-plan", "signed-off", "k1")],
+      facts({ level: 2, scope: ["always"], hold: "no-plan",
+        triggers: [ask("video-deliverable", "k1")] })],
+      [[doc("production-plan", "signed-off", "k2"),
+        doc("production-plan", "draft", "k1")],
+      facts({ level: 2, scope: ["always"], hold: "no-plan",
+        triggers: [ask("video-deliverable", "k1"),
+          ask("video-deliverable", "k2")] })],
+      [[doc("production-plan", "signed-off", "k1", PERIOD),
+        doc("production-plan", "signed-off", "k2", "2026-11")],
+      facts({ level: 1, conditions: heldFor(["always"]),
+        triggers: [ask("video-deliverable", "k2"),
+          ask("video-deliverable", "k1")] })],
+      [[doc("creative-brief", "draft", "k1"),
+        doc("creative-brief", "draft", "k2", PERIOD)],
+      facts({ level: 2, scope: ["always"], hold: "no-plan",
+        triggers: [ask("copy-deliverable", "k1"),
+          ask("video-brief", "k2")] })],
+    ];
+    for (const [have, f] of cases) {
+      const steps = valid(have, f);
+      for (const s of steps) {
+        expect(valid(take(have, s), f).map(key)).not.toContain(key(s));
+      }
+    }
   }, SLOW);
   it("the same documents in any order give the same list", () => {
     fc.assert(fc.property(haveArb, factsArb, fc.integer(), (have, f, seed) => {
