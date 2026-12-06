@@ -1,0 +1,78 @@
+# Platform-native creative principles
+
+Verified: 2026-12-06
+
+## When to use it
+
+Use it when adapting an idea per placement or judging a resized
+master. Exact specs, sizes and limits live in
+[platform-specs](../../platform-specs/SKILL.md); this file holds the
+creative consequences.
+
+## Principles
+
+1. **Brief per placement.** Each placement gets its own hook, framing
+   and pace. A 16:9 film cropped to 9:16 is a failed adaptation.
+2. **Hook early.** TikTok's guidance: hook in the first 6 seconds
+   and introduce the content proposition in the first 3 [S21]. Design
+   the first frame as a thumbnail.
+3. **Sound on, designed for off.** Use sound or music and design a
+   caption layer that works without it [S21].
+4. **Vertical by default.** For short video, 9:16 at 720p or better
+   [S21]. Keep faces and text inside the placement's overlay-free
+   zone; platform interfaces cover the top and bottom of the frame.
+   Take the exact zone from the platform's own template, not from this
+   pack.
+5. **Brand early and often.** YouTube's ABCD guidance asks for the
+   brand within the opening and repeated, a clear connection and a
+   clear next step [S20]. This sits well with
+   [distinctive assets](distinctive-assets.md).
+6. **Text on screen is short.** TikTok suggests around 5 to 10 words
+   per second of overlay [S21]; treat that as a ceiling.
+7. **Refresh on decline.** Rotate in new creative when performance
+   falls steadily [S21]; build the refresh plan with the performance
+   team ([creative testing](../playbooks/creative-testing.md)).
+
+## What changes per placement
+
+- **Feed static:** one image, one claim; thumb-stop through contrast
+  and a single focal point.
+- **Carousel:** card one is the hook; one claim per card; last card
+  is the action.
+- **Stories and Reels:** full-height, native feel, handheld,
+  face-forward; ad polish can lower trust. Keep key text away from
+  the edges.
+- **Search and display:** brand constraints are tight; headline
+  carries the whole idea.
+- **Out of home and print:** seven words or fewer; read in 3 seconds
+  [judgment]; bilingual signs need an Arabic-first reading order.
+- **Email and landing pages:** the hero image and first line decide
+  the scroll; keep the same asset as the ad so the promise matches.
+
+## When the standard move is wrong
+
+- "Native" does not mean low effort or off-brand. Keep fixed assets
+  (colour, logo, voice, signature device) in every cut.
+- UGC-style creative suits trust and product proof; it fails for
+  regulated claims where wording is fixed (healthcare, tax): use an
+  expert on camera reading approved copy instead.
+- Trend formats age in weeks. If approval takes longer than the trend,
+  skip it.
+
+## Worked mini-example (Daleel Home Care)
+
+Master idea: "The technician has a name." Reels cut: 12 seconds,
+technician to camera in first 2 seconds with name and arrival window
+as text. Feed static: portrait of the technician with the window as
+the headline. Google search ad: headline with name-and-window promise.
+Radio: the technician introduces himself. All four share the idea and
+the same blue-orange van asset.
+
+## Failure modes
+
+- Same video on every platform. Detect: retention drops in the first
+  3 seconds on all of them.
+- Text under platform overlays. Detect: preview in the platform's own
+  safe-zone tool before sign-off.
+- Hook promises what the product cannot deliver. Detect: bounce and
+  complaint rate after clicks.

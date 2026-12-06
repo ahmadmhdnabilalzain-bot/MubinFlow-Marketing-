@@ -1,0 +1,115 @@
+# Typography: Arabic with Latin, and bilingual lockups
+
+Verified: 2026-12-06
+
+## When to use it
+
+Use it when choosing brand typefaces, directing Arabic layouts, building
+a bilingual logo lockup or reviewing any Arabic text. Skip it for
+Latin-only internal documents.
+
+## Arabic is joined: what that changes
+
+- Never add letter-spacing to Arabic. Letters join, and spreading
+  joined letters apart breaks the word; the proper tool is kashida
+  (stretching a joining stroke), and too much gives uneven colour
+  [S4].
+- Do not track Latin and Arabic with one value; set each script on its
+  own.
+- Arabic ascenders and descenders reach further than Latin ones, so
+  Arabic needs more line height than Latin at the same size [S4].
+  Start from 10 to 20 per cent more and check by eye [judgment].
+- Mixed-script lines need the baselines and proportions aligned [S4].
+- Italics and faux-bold distort Arabic; choose a family with real
+  weights, and never slant Arabic to match Latin italic.
+- Justify with care: Arabic justification stretches strokes, not
+  spaces, and software without kashida support leaves rivers.
+
+## Styles, and when to use each
+
+- Naskh: the default for text and body copy [S4].
+- Kufic and its modern geometric descendants: angular; common for
+  logos and headlines. "Kufi" is an umbrella for angular styles [S4].
+- Thuluth: for large decorative use, not body text [S4].
+- Diwani and Ruqah: handwriting-based; Ruqah reads as everyday
+  handwriting [S4]. Both suit personality work, not long text.
+- Calligraphy against modern type: commission calligraphy for a
+  logotype that will live for years; use a modern text face for
+  everything that must be read at small sizes.
+
+## Pairing Arabic with Latin
+
+1. Match the x-height and loop height across scripts [S5]. Done when
+   Arabic and Latin lowercase look the same height side by side.
+2. Match stroke contrast and weight; letter widths should look alike
+   [S5].
+3. Prefer one family designed for both scripts. Two safe, openly
+   licensed starts: Noto Naskh Arabic (SIL OFL) [S7] and the IBM Plex
+   family (SIL OFL) [S8]. Confirm the licence for any other font
+   ([rights clearance](../playbooks/rights-clearance.md)).
+4. When the Arabic and Latin come from different designers, size the
+   Arabic about 10 to 15 per cent larger than the Latin at the same
+   point size until the x-heights match [judgment].
+5. Weights map one to one: Regular with Regular, Bold with Bold.
+
+The Dubai government typeface is a risk for client work: its end
+user licence may limit use to the licensee's own purposes [unverified].
+Read the full licence before client use; default to open fonts.
+
+## Digits
+
+- Arabic text in the Gulf may use Western (0 to 9) or Eastern Arabic
+  numerals; usage varies by country and even within one [S6]. Keep one
+  system per asset and follow the client's existing material.
+- Never reverse the digits inside a number such as a phone number
+  [S6]. Phone numbers, prices and dates need a native-reader check.
+- Default to Western numerals in prices and phone numbers for a
+  mixed-audience UAE brand [judgment].
+
+## Mirroring and layout
+
+- Mirror layout, reading order and directional icons; do not mirror
+  numbers, untranslated text, charts, or icons with no direction [S9].
+- Media controls and progress bars follow the media direction, not the
+  reading direction [S9].
+- Paragraphs of three or more lines align to their own language; one
+  or two lines follow the layout direction [S6].
+- On the web, set `dir="rtl"` on the document element, not with CSS
+  alone; `lang` does not set direction [S10].
+- Logos: do not mirror a Latin wordmark. Provide a separate Arabic
+  lockup rather than flipping the layout [judgment].
+
+## Bilingual logo lockups
+
+1. Design both lockups, Arabic-first and Latin-first, as equals when
+   the audience is mixed. State which leads where in the guidelines.
+2. Align the scripts on a shared baseline or a shared optical centre;
+   state which.
+3. Scale Arabic to match Latin x-height or cap height; test at the
+   minimum size, where Arabic dots and joins fill in first.
+4. Keep clear space equal to the height of the tallest letter.
+5. Provide separate files: Arabic only, Latin only, horizontal and
+   stacked bilingual.
+
+## Review checklist for Arabic text
+
+- Joins unbroken; no letter-spacing; no mixed fonts inside a word.
+- Diacritics only when needed for meaning (a native check).
+- Line breaks do not split a word group awkwardly.
+- Numbers, punctuation and brackets display in the right order.
+- Copy was written in Arabic, not machine-translated.
+
+## Worked mini-example (Rimal Roastery)
+
+Wordmark: Latin in a geometric sans, Arabic as a custom Kufic-based
+logotype with matching stroke weight. Body: IBM Plex Sans Arabic with
+IBM Plex Sans [S8]. Arabic body 17 px with 1.7 line height against
+Latin 16 px at 1.5, and no tracking on Arabic. Phone numbers set in
+Western numerals in both versions.
+
+## Failure modes
+
+- Latin layout flipped by script without redesign. Detect: the
+  headline hierarchy reads backwards.
+- Arabic set in a font that lacks real bold. Detect: smeared strokes.
+- Mixed digit systems in one asset. Detect: scan every number.
