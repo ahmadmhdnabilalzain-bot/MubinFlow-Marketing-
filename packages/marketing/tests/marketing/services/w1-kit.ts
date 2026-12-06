@@ -7,7 +7,16 @@ import {
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { loadFixture } from "../../../../contract/tests/marketing-fixture";
 import {
-  CLIENT, DATE, PERIOD, submission, type M2aRig,
+  MARKETING_VIEWER_HOLD, type MarketingTask,
+} from "@payroll/contract";
+import {
+  marketingFlagger, marketingOrchestrator, marketingScriptedClassifier,
+  marketingToolHost, type MarketingOrchestratorOptions,
+} from "../../../src/marketing";
+import { fakeMedia, fakeViewer, type FakeViewerOptions }
+  from "../media-fake";
+import {
+  CLIENT, DATE, PERIOD, m2aRig, scriptOf, submission, type M2aRig,
 } from "./m2a-kit";
 
 export const VIDEO_KEY = "rim-202612-001";
@@ -91,3 +100,53 @@ export const onlyPieces = (steps: readonly MarketingStep[]) =>
 /** A version of the content calendar of the period. */
 export const putVersion = (r: M2aRig, version: number, status: string,
   more: Row) => put(r, "content-calendar", status, more, undefined, version);
+
+type Host = { call: (name: string, input: any) => Promise<any> };
+
+/** The video deliverable as a real maker sends it: the final is rendered
+ * through `media_render` first, the file's hash is cited, and each
+ * question the viewer did not answer is carried as a hold for the client. */
+async function citing(host: Host, key: string, input: any) {
+  const made = await host.call("media_render", { piece: key,
+    route: "scene", source: "<html>seek</html>", mode: "final" });
+  if (!made.ok) throw new Error(`render: ${made.message}`);
+  const h = MARKETING_VIEWER_HOLD;
+  const body = input.document.body;
+  const held = (made.output.checks.answers as { question: string;
+    result: string }[]).filter((a) => a.result === "not answered");
+  return { ...input, document: { ...input.document, body: { ...body,
+    files: body.files.map((f: object) => ({ ...f,
+      fileHash: made.output.fileHash })),
+    stillToConfirm: [...(body.stillToConfirm ?? []), ...held.map((a) => ({
+      item: h.itemPrefix + a.question, heldFor: h.heldFor,
+      who: h.who }))] } } };
+}
+
+/** The rig of `m2aRig`, with a fake renderer and a viewer that cannot
+ * hear wired in, and a designer that renders before it submits. */
+export async function w1Rig(viewer: FakeViewerOptions = { deaf: true },
+  o: MarketingOrchestratorOptions = {}, cite = true) {
+  const r = await m2aRig({ script: (t: MarketingTask) => scriptOf(t) });
+  const m = fakeMedia(r.ports.files);
+  const ports = { ...r.ports, media: m.media, viewer: fakeViewer(viewer) };
+  const flagger = marketingFlagger({ ...ports,
+    classifier: marketingScriptedClassifier(() => undefined) });
+  const base = marketingToolHost(ports, flagger, {});
+  type Run = Parameters<typeof base.forRun>[0];
+  const tools = { ...base, forRun: (run: Run) => {
+    const host = base.forRun(run) as unknown as Host;
+    const wrapped: Host = { call: async (name, input) => {
+      const mine = cite && name === "artifact_submit"
+        && run.step.artifact === "video-deliverable"
+        && run.step.key !== undefined;
+      return host.call(name, mine ? await citing(host, run.step.key
+        ?? "", input) : input);
+    } };
+    return Object.assign(Object.create(host as object), wrapped);
+  } } as typeof base;
+  const make = (more: MarketingOrchestratorOptions = {}) =>
+    marketingOrchestrator(ports, { run: r.host.capabilities.run, tools,
+      meter: r.meter }, { ...o, ...more });
+  return { ...r, ports, tools, make, media: m };
+}
+export type W1Rig = Awaited<ReturnType<typeof w1Rig>>;

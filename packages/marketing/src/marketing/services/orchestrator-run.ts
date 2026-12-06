@@ -3,6 +3,7 @@ import type { MarketingAgentRun, MarketingTask } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { MARKETING_FREE_STEP_KINDS } from "@payroll/engine/marketing";
 import { marketingKeyedId } from "./common";
+import { marketingPieceIdFor, marketingPieceIdOf } from "./piece-id";
 import type { MarketingView } from "./orchestrator-facts";
 import type {
   MarketingOrchestratorDeps, MarketingOrchestratorPorts, MarketingWalk,
@@ -20,13 +21,7 @@ async function tellOnce(p: Ports, client: string, ref: string, key: string) {
     idempotencyKey: `${key}-${ref}` });
 }
 
-/** The id of the stored piece a step's key names: a step that comes
- * from a client's request uses the request's id as the piece's; a step
- * from a slot or a campaign uses the id the render tool makes. */
-export function marketingPieceIdOf(client: string, key: string,
-  fromRequest: boolean): string {
-  return fromRequest ? key : marketingKeyedId("piece", client, key);
-}
+export { marketingPieceIdOf };
 
 /** Whether the run the step asks for may be made. A step on a stored
  * piece is the piece's next declared step with no accepted job; it may
@@ -34,8 +29,7 @@ export function marketingPieceIdOf(client: string, key: string,
 async function budgetOk(p: Ports, d: Deps, client: string,
   s: MarketingStep): Promise<boolean> {
   if (s.key === undefined) return true;
-  const asked = await p.store.get(client, "client-request", s.key);
-  const id = marketingPieceIdOf(client, s.key, asked.ok);
+  const id = await marketingPieceIdFor(p.store, client, s.key, s.artifact);
   const piece = await p.store.get(client, "piece", id);
   if (!piece.ok) return piece.code === "not-found";
   const jobs = await p.store.list(client, "media-job",

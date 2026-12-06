@@ -9,20 +9,20 @@ import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingPieceIdFor, marketingSlotKindIn } from "./piece-id";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
 type Mode = MarketingRenderMode;
-// The kind of a piece is read from the task's artifact. When unit W1
-// exports the function that gives a slot's kind, use it here instead.
+// The kind of a piece is read from its slot in the released calendar,
+// else from the task's artifact.
 const KIND: Record<string, "short-video" | "image"> = {
   "video-deliverable": "short-video", "design-deliverable": "image" };
 
-/** The id of a piece's record: a key that is a lower-case UUID is used
- * as it is; any other key gives `marketingKeyedId("piece", client,
- * key)`. This is the rule of `marketingPieceIdOf` in unit W1, so the
- * two meet when both are merged; use that function here once it is. */
-export const marketingPieceId = (client: string, key: string) =>
-  marketingIsId(key) ? key : marketingKeyedId("piece", client, key);
+/** The id of a piece's record, by where its work came from: the one
+ * rule of `marketingPieceIdFor`, shared with the orchestrator. */
+const pieceIdOf = (env: MarketingToolEnv, ops: MarketingStoreOps,
+  key: string) => marketingPieceIdFor(ops, env.run.client, key,
+  env.run.task.artifact);
 
 /** The step id of the nth render of a mode. Each render is a step of
  * its own, at attempt one, so 4k's attempts never count it and the
@@ -43,12 +43,12 @@ const FORMAT = { stills: "png", draft: "mp4", final: "mp4" } as const;
 
 /** The job as first written: queued, before the service is asked. */
 function queued(env: MarketingToolEnv, i: MarketingMediaRenderInput,
-  n: number, source: string, at: string) {
+  n: number, source: string, at: string, piece: string) {
   const { run } = env;
   const profile = { format: FORMAT[i.mode] };
   const stepId = marketingRenderStep(i.mode, n);
   return { id: marketingKeyedId("render", run.client, i.piece, stepId),
-  client: run.client, piece: marketingPieceId(run.client, i.piece),
+  client: run.client, piece,
   step: "render" as const, stepId,
   component: i.route, kind: i.mode === "stills" ? "image" as const
     : "video" as const, provider: "studio", model: `studio-${i.route}`,
@@ -64,15 +64,18 @@ const PENDING = (client: string) => `${client}/request-sheet/pending.json`;
  * that carries its estimate and price: when the plan makes it later,
  * it reads this record first and keeps its render steps. */
 async function declare(env: MarketingToolEnv, tx: MarketingStoreOps,
-  id: string, step: string) {
+  id: string, step: string, key: string) {
   const { run } = env;
   const decl = { id: step, kind: "render" as const, provider: "studio",
     estimate: 0 };
   const have = await tx.get(run.client, "piece", id);
   if (!have.ok && have.code !== "not-found") return have;
   if (!have.ok) {
+    const slot = await marketingSlotKindIn(tx, run.client, key);
+    const kind = slot === null ? KIND[run.task.artifact] ?? "image"
+      : slot === "video" ? "short-video" as const : "image" as const;
     return tx.create(run.client, "piece", { id, client: run.client,
-      period: run.task.period, kind: KIND[run.task.artifact] ?? "image",
+      period: run.task.period, kind,
       state: "in-production", steps: [decl], jobs: [], estimate: 0,
       price: "0.00", actualCost: 0 });
   }
@@ -129,7 +132,7 @@ export async function marketingRenderReserve(env: MarketingToolEnv,
     left: MarketingRenderLeft } | ReturnType<typeof marketingToolNo>> {
   const { run, ports } = env;
   await marketingRenderSweep(env, i.piece);
-  const id = marketingPieceId(run.client, i.piece);
+  const id = await pieceIdOf(env, ports.store, i.piece);
   let out: { job: { id: string; n: number };
     left: MarketingRenderLeft } | null = null;
   const r = await ports.store.transaction(run.client, async (tx) => {
@@ -142,8 +145,8 @@ export async function marketingRenderReserve(env: MarketingToolEnv,
         + "deliverable or escalate with reason other; do not ask again.");
     }
     const n = c.counts.next;
-    const job = queued(env, i, n, PENDING(run.client), at);
-    const p = await declare(env, tx, id, job.stepId);
+    const job = queued(env, i, n, PENDING(run.client), at, id);
+    const p = await declare(env, tx, id, job.stepId, i.piece);
     if (!p.ok) return p;
     const w = await tx.create(run.client, "media-job", job);
     if (!w.ok) return w;
@@ -227,7 +230,7 @@ export async function marketingRenderFinish(env: MarketingToolEnv,
 export async function marketingFinalsOf(env: MarketingToolEnv,
   piece: string, ops: MarketingStoreOps = env.ports.store) {
   const { run } = env;
-  const id = marketingPieceId(run.client, piece);
+  const id = await pieceIdOf(env, ops, piece);
   const all = await ops.list(run.client, "media-job", (j) =>
     j.piece === id && isMode(j.stepId, "final"));
   if (!all.ok) return all;
@@ -253,7 +256,7 @@ export async function marketingRenderSweep(env: MarketingToolEnv,
   if (!now.ok) return 0;
   const cut = Date.parse(now.instant)
     - MARKETING_RENDER_STALE_MINUTES * 60_000;
-  const id = marketingPieceId(run.client, piece);
+  const id = await pieceIdOf(env, ports.store, piece);
   const l = await ports.store.list(run.client, "media-job", (j) =>
     j.piece === id && j.step === "render" && j.state === "queued"
     && Date.parse(j.createdAt) < cut);

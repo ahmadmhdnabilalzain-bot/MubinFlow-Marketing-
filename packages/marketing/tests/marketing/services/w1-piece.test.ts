@@ -9,10 +9,11 @@ import { marketingPieceIdOf }
   from "../../../src/marketing/services/orchestrator-run";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import {
-  CLIENT, PERIOD, approveAsClient, docOf, m2aRig, type M2aRig,
+  CLIENT, PERIOD, approveAsClient, askAsClient, docOf, 
 } from "./m2a-kit";
 import {
   PICTURE_KEY, PIECE_IDS, VIDEO_KEY, calendarBody, onlyPieces, planned,
+  w1Rig, type W1Rig,
 } from "./w1-kit";
 
 const VIDEO_CHAIN = ["creative-brief", "copy-deliverable", "video-brief",
@@ -20,7 +21,7 @@ const VIDEO_CHAIN = ["creative-brief", "copy-deliverable", "video-brief",
 const PICTURE_CHAIN = ["creative-brief", "copy-deliverable",
   "design-deliverable"];
 
-async function walkPieces(r: M2aRig, skip: (s: MarketingStep) => boolean =
+async function walkPieces(r: W1Rig, skip: (s: MarketingStep) => boolean =
   () => false) {
   const order = (s: readonly MarketingStep[]) =>
     onlyPieces(s).filter((x) => !skip(x));
@@ -35,7 +36,7 @@ async function walkPieces(r: M2aRig, skip: (s: MarketingStep) => boolean =
   return out;
 }
 
-async function made(r: M2aRig) {
+async function made(r: W1Rig) {
   const l = await r.ports.store.list(CLIENT, "document");
   if (!l.ok) throw new Error(l.message);
   const piece = l.records.map((x) => x.record).filter((d) =>
@@ -50,7 +51,7 @@ const names = (xs: string[]) => xs.map((x) => x.split("@")[0]).sort();
 describe("a released calendar starts the documents of each slot", () => {
   it("calls for five documents of the video, three of the picture",
     async () => {
-      const r = await m2aRig();
+      const r = await w1Rig();
       await planned(r);
       const v = await marketingReadView(r.ports, r.ports.store, CLIENT,
         PERIOD);
@@ -69,7 +70,7 @@ describe("a released calendar starts the documents of each slot", () => {
 
   it("walks the video to the client's approval of the deliverable",
     async () => {
-      const r = await m2aRig();
+      const r = await w1Rig();
       await planned(r);
       const walks = await walkPieces(r);
       const m = await made(r);
@@ -88,7 +89,7 @@ describe("a released calendar starts the documents of each slot", () => {
     }, 60_000);
 
   it("starts each document only after the one before it", async () => {
-    const r = await m2aRig();
+    const r = await w1Rig();
     await planned(r);
     const walks = await walkPieces(r);
     const starts = walks.flatMap((w) => w.ran).filter((x) =>
@@ -101,7 +102,7 @@ describe("a released calendar starts the documents of each slot", () => {
   }, 60_000);
 
   it("keeps the picture as it was: no video document for it", async () => {
-    const r = await m2aRig();
+    const r = await w1Rig();
     await planned(r);
     await walkPieces(r);
     const m = await made(r);
@@ -113,7 +114,7 @@ describe("a released calendar starts the documents of each slot", () => {
 
   it("waits on the person's release after the client approves",
     async () => {
-      const r = await m2aRig();
+      const r = await w1Rig();
       await planned(r);
       await walkPieces(r);
       await approveAsClient(r, [{ artifact: "video-deliverable",
@@ -130,12 +131,12 @@ describe("a released calendar starts the documents of each slot", () => {
 
 describe("nothing starts on a skipped prerequisite, signer or reviewer",
   () => {
-    const startedOf = async (r: M2aRig, key: string) =>
+    const startedOf = async (r: W1Rig, key: string) =>
       names((await made(r)).of(key));
 
     it("holds the video's documents with no Arabic sheet, not the picture's",
       async () => {
-        const r = await m2aRig();
+        const r = await w1Rig();
         await planned(r, calendarBody(), ["arabic-brand-sheet"]);
         await walkPieces(r);
         expect(await startedOf(r, VIDEO_KEY)).toEqual(["creative-brief"]);
@@ -144,7 +145,7 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
       }, 60_000);
 
     it("lets an English video go on with no Arabic sheet", async () => {
-      const r = await m2aRig();
+      const r = await w1Rig();
       const b = calendarBody();
       b["postMessage"] = (b["postMessage"] as { language: string }[])
         .map((m) => ({ ...m, language: "en" }));
@@ -154,7 +155,7 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
     }, 60_000);
 
     it("starts no copy without a signed creative direction", async () => {
-      const r = await m2aRig();
+      const r = await w1Rig();
       await planned(r, calendarBody(), ["creative-direction"]);
       await walkPieces(r);
       for (const k of [VIDEO_KEY, PICTURE_KEY]) {
@@ -163,7 +164,7 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
     }, 60_000);
 
     it("starts a slot's brief with no client request", async () => {
-      const r = await m2aRig();
+      const r = await w1Rig();
       await planned(r, calendarBody(), ["work-request"]);
       await walkPieces(r);
       expect(await startedOf(r, VIDEO_KEY)).toEqual([...VIDEO_CHAIN].sort());
@@ -173,7 +174,7 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
 
     it("starts no production plan until the video brief is signed",
       async () => {
-        const r = await m2aRig();
+        const r = await w1Rig();
         await planned(r);
         await walkPieces(r, (s) => s.artifact === "video-brief"
           && s.kind === "sign-off");
@@ -184,7 +185,7 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
     it("starts no video deliverable until the plan is reviewed and signed",
       async () => {
         for (const kind of ["review", "sign-off"]) {
-          const r = await m2aRig();
+          const r = await w1Rig();
           await planned(r);
           await walkPieces(r, (s) => s.artifact === "production-plan"
             && s.kind === kind);
@@ -195,7 +196,7 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
 
     it("never signs a video deliverable whose review is skipped",
       async () => {
-        const r = await m2aRig();
+        const r = await w1Rig();
         await planned(r);
         await walkPieces(r, (s) => s.artifact === "video-deliverable"
           && s.kind === "review");
@@ -209,7 +210,7 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
 describe("the piece of a slot is the one the render tool makes", () => {
   it("stops a slot's documents when its piece is past its ceiling",
     async () => {
-      const r = await m2aRig();
+      const r = await w1Rig();
       await planned(r);
       const id = marketingKeyedId("piece", CLIENT, VIDEO_KEY);
       const stored = await r.ports.store.create(CLIENT, "piece", fx("piece",
@@ -232,7 +233,7 @@ describe("the piece of a slot is the one the render tool makes", () => {
 
 describe("a slot that does not read is held and said so", () => {
   it("starts nothing for it and lists it as blocked", async () => {
-    const r = await m2aRig();
+    const r = await w1Rig();
     await planned(r);
     const v = await marketingReadView(r.ports, r.ports.store, CLIENT,
       PERIOD);
@@ -257,22 +258,43 @@ describe("a slot that does not read is held and said so", () => {
 });
 
 describe("the id of a piece is decided by where the step came from", () => {
-  it("takes a request's own id, or the one the render tool makes", () => {
+  it("is shared by the orchestrator and the render tool", async () => {
+    const { marketingPieceIdFor, marketingPieceIdOf: of } = await import(
+      "../../../src/marketing/services/piece-id");
+    const r = await w1Rig();
     const key = "00000000-0000-4000-8000-0000000000a1";
-    expect(marketingPieceIdOf(CLIENT, key, true)).toBe(key);
-    const slot = marketingPieceIdOf(CLIENT, key, false);
-    expect(slot).toBe(marketingKeyedId("piece", CLIENT, key));
-    expect(slot).not.toBe(key);
-    expect(marketingPieceIdOf(CLIENT, VIDEO_KEY, false))
-      .toBe(marketingKeyedId("piece", CLIENT, VIDEO_KEY));
+    // no request: a slot, even for a key that looks like an id
+    expect(await marketingPieceIdFor(r.ports.store, CLIENT, key,
+      "video-deliverable")).toBe(of(CLIENT, key, "slot"));
+    expect(await marketingPieceIdFor(r.ports.store, CLIENT, key,
+      "campaign-build")).toBe(of(CLIENT, key, "campaign"));
+    await askAsClient(r, key);
+    expect(await marketingPieceIdFor(r.ports.store, CLIENT, key,
+      "work-request")).toBe(key);
   });
+  it("keeps a slot and a campaign of one key two pieces", () => {
+    expect(marketingPieceIdOf(CLIENT, VIDEO_KEY, "slot")).toBe(
+      marketingKeyedId("piece", CLIENT, VIDEO_KEY));
+    expect(marketingPieceIdOf(CLIENT, VIDEO_KEY, "campaign"))
+      .not.toBe(marketingPieceIdOf(CLIENT, VIDEO_KEY, "slot"));
+  });
+  it("is the piece the render tool made for the slot", async () => {
+    const r = await w1Rig();
+    await planned(r);
+    await walkPieces(r);
+    const l = await r.ports.store.list(CLIENT, "piece");
+    const ids = l.ok ? l.records.map((x) => x.record.id) : [];
+    expect(ids).toEqual([marketingPieceIdOf(CLIENT, VIDEO_KEY, "slot")]);
+    const k = l.ok ? l.records[0]?.record.kind : undefined;
+    expect(k).toBe("short-video");
+  }, 60_000);
 });
 
 describe("a render step is never the next paid step of a piece", () => {
   const render = (n: number) => ({ id: `render-draft-${n}`, kind: "render",
     estimate: 0, provider: "none", requestSheet: "r" });
   async function over(steps: (paid: object[]) => object[], cost: number) {
-    const r = await m2aRig();
+    const r = await w1Rig();
     await planned(r);
     const id = marketingKeyedId("piece", CLIENT, VIDEO_KEY);
     const base = fx("piece", CLIENT, { id, jobs: [], actualCost: 0,
@@ -307,4 +329,16 @@ describe("a render step is never the next paid step of a piece", () => {
     expect(w.ok && w.walk.stopped.some((x) => /ceiling/.test(x.why)))
       .toBe(true);
   }, 60_000);
+});
+
+describe("a video deliverable must cite what the host rendered", () => {
+  it("is not stored when the designer does not render and cite",
+    async () => {
+      const r = await w1Rig({ deaf: true }, {}, false);
+      await planned(r);
+      await walkPieces(r);
+      const m = await made(r);
+      expect(names(m.of(VIDEO_KEY))).not.toContain("video-deliverable");
+      expect(names(m.of(VIDEO_KEY))).toContain("production-plan");
+    }, 60_000);
 });

@@ -151,15 +151,17 @@ describe("media_render: a job left queued", () => {
 });
 
 describe("the id of a piece", () => {
-  it("is a UUID key as it is, and any other key keyed", async () => {
-    const { marketingPieceId } = await import(
-      "../../../src/marketing/services/toolhost-render-ledger");
-    const id = "00000000-0000-4000-8000-0000000000aa";
-    expect(marketingPieceId("demo-bakery", id)).toBe(id);
-    const k = marketingPieceId("demo-bakery", "k1");
-    expect(k).toMatch(/^[0-9a-f-]{36}$/);
-    expect(k).not.toBe(marketingPieceId("other-bakery", "k1"));
-    expect(marketingPieceId("demo-bakery", "00000000-0000-4000-8000-"
-      + "0000000000AA")).not.toBe("00000000-0000-4000-8000-0000000000AA");
-  });
+  it("is a request's own id, or one made from the origin and the key",
+    async () => {
+      const { marketingPieceIdOf } = await import(
+        "../../../src/marketing/services/piece-id");
+      const id = "00000000-0000-4000-8000-0000000000aa";
+      expect(marketingPieceIdOf("demo-bakery", id, "request")).toBe(id);
+      const k = marketingPieceIdOf("demo-bakery", "k1", "slot");
+      expect(k).toMatch(/^[0-9a-f-]{36}$/);
+      expect(k).not.toBe(marketingPieceIdOf("other-bakery", "k1", "slot"));
+      expect(k).not.toBe(marketingPieceIdOf("demo-bakery", "k1",
+        "campaign"));
+      expect(marketingPieceIdOf("demo-bakery", id, "slot")).not.toBe(id);
+    });
 });
