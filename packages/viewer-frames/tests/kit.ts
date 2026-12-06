@@ -52,3 +52,11 @@ export const good = (q: string, extra = {}) => ({ question: q,
 export const SEEN_IDS = ["motion", "artefacts", "product-true",
   "words-on-screen-readable", "about-after-two-seconds",
   "first-frame-stops-a-scroll", "one-thing-remembered"];
+
+/** A made-up still picture: a test pattern, as a JPEG. */
+export function still(): Uint8Array {
+  const out = path.join(mkdtempSync(path.join(tmpdir(), "vf-")), "s.jpg");
+  execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i",
+    "testsrc=size=320x240:rate=1:duration=1", "-frames:v", "1", out]);
+  return readFileSync(out);
+}

@@ -1847,7 +1847,7 @@ supplies with the customer's permission; never generate one.
   `marketing-strategy`, `content-pillars`, `project-plan`, `work-request`,
   `copy-deliverable`, `production-plan`, `learning-log`, `sop`,
   `agency-scorecard`.
-- You review: `marketing-strategy`.
+- You review: `marketing-strategy`, `content-calendar`.
 - You sign off: `arabic-brand-sheet`, `copy-deliverable`, `design-deliverable`,
   `production-plan`, `video-deliverable`, `video-brief`.
 - You approve: none.

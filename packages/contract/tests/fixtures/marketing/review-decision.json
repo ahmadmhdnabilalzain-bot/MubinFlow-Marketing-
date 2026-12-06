@@ -205,12 +205,15 @@
     ],
     "attentionReview": {
       "platformExpertRead": {
-        "$lines": [
-          "The social media manager read the case as the platform expert on",
-          "2027-04-13. A named person at a door in the first second is the",
-          "right stop on a Reel. The case promises a window and a price that",
-          "the 14 seconds never show."
-        ]
+        "by": "social-media-manager",
+        "date": "2027-04-13",
+        "read": {
+          "$lines": [
+            "A named person at a door in the first second is the",
+            "right stop on a Reel. The case promises a window and",
+            "a price that the 14 seconds never show."
+          ]
+        }
       },
       "fields": [
         {
@@ -274,21 +277,34 @@
           }
         }
       ],
-      "viewerAnswers": {
-        "aboutAfterTwoSeconds": "A man at a door with his name on screen.",
-        "firstFrameStops": {
-          "answer": "yes",
-          "why": "A named person at a door is rare in the category."
-        },
-        "rememberedOne": "The name Yusuf; no window and no price."
-      },
       "besideTheCase": {
         "$lines": [
           "The case says the viewer takes away the name, the window and the",
           "price. The viewer remembered the name only, so the why-stay field",
           "fails and the piece goes back with it."
         ]
-      }
+      },
+      "viewer": {
+        "report":
+          "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "onViewer": [
+        {
+          "question": "about-after-two-seconds",
+          "stance": "stands",
+          "reason": "A man at a door, his name on screen: it reads at once."
+        },
+        {
+          "question": "first-frame-stops-a-scroll",
+          "stance": "stands",
+          "reason": "A named person at a door is rare in the category."
+        },
+        {
+          "question": "one-thing-remembered",
+          "stance": "stands",
+          "reason": "The name Yusuf only; no window and no price."
+        }
+      ]
     },
     "rightsLine": {
       "sourceLogComplete": false,

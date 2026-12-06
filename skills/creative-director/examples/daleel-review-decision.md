@@ -67,7 +67,7 @@ his name on screen in the first second. It carries the idea; keep it.
 
 ## Attention review
 
-- Platform expert read (`social-media-manager`, 2027-04-13): a named person
+- Platform expert read (by `social-media-manager`, 2027-04-13): a named person
   at a door in the first second is the right stop on a Reel. The case promises a
   window and a price that the 14 seconds never show.
 - Verdict on each field:
@@ -82,10 +82,15 @@ his name on screen in the first second. It carries the idea; keep it.
     trust, and names what rivals post.
   - pattern-and-asset: pass. Named audience, with Yusuf as the brand asset no
     competitor can copy.
-- Viewer, asked of the finished file without the intent: about after two
-  seconds, a man at a door with his name on screen. Would the first frame
-  stop a scroll: yes, a named person at a door is rare in the category.
-  Remembered: the name Yusuf; no window and no price.
+- Viewer, the hash of the final file:
+  a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1
+- On the viewer:
+  - about-after-two-seconds: stands. A man at a door with his name on
+    screen: it reads at once.
+  - first-frame-stops-a-scroll: stands. A named person at a door is rare in
+    the category.
+  - one-thing-remembered: stands. The name Yusuf only; no window and no
+    price, as the review found.
 - Beside the stated case: the case says the viewer takes away the name, the
   window and the price. The viewer remembered the name only, so the why-stay
   field fails and the piece goes back with it.

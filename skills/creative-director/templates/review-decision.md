@@ -33,16 +33,25 @@ wanted: the outcome. Check: how you will confirm it.
 ## Attention review
 
 Required: every decision is on an asset. A piece whose case fails any
-field is not signed off; it goes back with the field that failed.
+field is declined: it goes back with the field that failed. A fail
+leaves one choice, `decline`; `sign-off-with-changes` is taken only
+when all six fields pass.
 
-- Platform expert read (`social-media-manager`, date): the read of the
-  case as the platform expert.
+- Platform expert read: by `social-media-manager`, or by
+  `creative-director` marked "own read" where the social media manager
+  made the document; the date (YYYY-MM-DD); the read of the case as
+  the platform expert.
 - Verdict on each field, pass or fail, each with its reason:
   hook; who stops; why stay; share, save and comment; origin; pattern
   and brand asset.
-- Viewer, asked of the finished file without the intent: what it is
-  about after two seconds; whether the first frame would stop a scroll,
-  and why; the one thing remembered. Or "not asked: <why>".
+- Viewer: "report: <sha-256 of the final file>" copied from the host,
+  never typed from memory; or "none: <why>", only for a document with
+  no rendered file. The host refuses "none" when a final exists.
+- On the viewer: a row for each of the three attention questions
+  (about after two seconds; first frame stops a scroll; the one thing
+  remembered): "stands" or "overrules", with the reason. Without a
+  viewer report there are no rows. An overrule does not lift the hold
+  a problem found puts on the piece.
 - Beside the stated case: the viewer's answers set against the case.
 
 ## Rights line

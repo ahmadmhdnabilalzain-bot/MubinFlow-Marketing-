@@ -19,11 +19,11 @@
       "whatWorks": {"$ref": "#/$defs/__schema7"},
       "issues": {"$ref": "#/$defs/__schema8"},
       "attentionReview": {"$ref": "#/$defs/__schema10"},
-      "rightsLine": {"$ref": "#/$defs/__schema12"},
-      "culturalLine": {"$ref": "#/$defs/__schema13"},
-      "releaseScorecard": {"$ref": "#/$defs/__schema14"},
-      "criticalFailuresChecked": {"$ref": "#/$defs/__schema15"},
-      "finalWatch": {"$ref": "#/$defs/__schema16"}
+      "rightsLine": {"$ref": "#/$defs/__schema13"},
+      "culturalLine": {"$ref": "#/$defs/__schema14"},
+      "releaseScorecard": {"$ref": "#/$defs/__schema15"},
+      "criticalFailuresChecked": {"$ref": "#/$defs/__schema16"},
+      "finalWatch": {"$ref": "#/$defs/__schema17"}
     },
     "required": [
       "decision",
@@ -361,9 +361,18 @@
         "type": "object",
         "properties": {
           "platformExpertRead": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 600
+            "type": "object",
+            "properties": {
+              "by": {
+                "type": "string",
+                "enum": ["social-media-manager", "creative-director"]
+              },
+              "date": {"$ref": "#/$defs/__schema2"},
+              "read": {"type": "string", "minLength": 1, "maxLength": 600},
+              "ownRead": {"type": "boolean"}
+            },
+            "required": ["by", "date", "read"],
+            "additionalProperties": false
           },
           "fields": {
             "minItems": 6,
@@ -371,65 +380,38 @@
             "type": "array",
             "items": {"$ref": "#/$defs/__schema11"}
           },
-          "viewerAnswers": {
+          "viewer": {
             "anyOf": [
               {
                 "type": "object",
                 "properties": {
-                  "aboutAfterTwoSeconds": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 300
-                  },
-                  "firstFrameStops": {
-                    "type": "object",
-                    "properties": {
-                      "answer": {
-                        "type": "string",
-                        "enum": ["yes", "no", "unsure"]
-                      },
-                      "why": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 300
-                      }
-                    },
-                    "required": ["answer", "why"],
-                    "additionalProperties": false
-                  },
-                  "rememberedOne": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 300
-                  }
+                  "report": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
                 },
-                "required": [
-                  "aboutAfterTwoSeconds",
-                  "firstFrameStops",
-                  "rememberedOne"
-                ],
+                "required": ["report"],
                 "additionalProperties": false
               },
               {
                 "type": "object",
                 "properties": {
-                  "notAsked": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 300
-                  }
+                  "none": {"type": "string", "minLength": 1, "maxLength": 300}
                 },
-                "required": ["notAsked"],
+                "required": ["none"],
                 "additionalProperties": false
               }
             ]
+          },
+          "onViewer": {
+            "maxItems": 3,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema12"}
           },
           "besideTheCase": {"type": "string", "minLength": 1, "maxLength": 600}
         },
         "required": [
           "platformExpertRead",
           "fields",
-          "viewerAnswers",
+          "viewer",
+          "onViewer",
           "besideTheCase"
         ],
         "additionalProperties": false
@@ -455,6 +437,23 @@
         "additionalProperties": false
       },
       "__schema12": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "enum": [
+              "about-after-two-seconds",
+              "first-frame-stops-a-scroll",
+              "one-thing-remembered"
+            ]
+          },
+          "stance": {"type": "string", "enum": ["stands", "overrules"]},
+          "reason": {"type": "string", "minLength": 1, "maxLength": 500}
+        },
+        "required": ["question", "stance", "reason"],
+        "additionalProperties": false
+      },
+      "__schema13": {
         "anyOf": [
           {
             "type": "object",
@@ -482,7 +481,7 @@
           }
         ]
       },
-      "__schema13": {
+      "__schema14": {
         "anyOf": [
           {
             "type": "object",
@@ -508,7 +507,7 @@
           }
         ]
       },
-      "__schema14": {
+      "__schema15": {
         "anyOf": [
           {
             "type": "object",
@@ -589,7 +588,7 @@
           }
         ]
       },
-      "__schema15": {
+      "__schema16": {
         "anyOf": [
           {
             "type": "object",
@@ -642,7 +641,7 @@
           }
         ]
       },
-      "__schema16": {
+      "__schema17": {
         "anyOf": [
           {
             "type": "object",

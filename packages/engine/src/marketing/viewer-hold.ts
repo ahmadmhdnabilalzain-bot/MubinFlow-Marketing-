@@ -27,3 +27,23 @@ export function marketingViewerHolds(
     return !(r === "not-applicable" && !needsSound);
   });
 }
+
+/** The attention questions held by what the viewer said of the latest
+ * final of a piece. Unlike the questions above, `not-applicable` holds
+ * here: a file that shows a first frame has an answer to give. A
+ * problem found, a question not answered and a missing report hold;
+ * only an answer with no problem found is clear. The signer's words
+ * are not read: an overrule lifts nothing, and only a later final
+ * whose report is clear does. */
+export function marketingAttentionHolds(
+  answers: readonly { question: string; result: string;
+    problemFound?: boolean }[] | undefined,
+  ids: readonly string[],
+): string[] {
+  if (answers === undefined) return [...ids];
+  const said = new Map(answers.map((a) => [a.question, a]));
+  return ids.filter((q) => {
+    const a = said.get(q);
+    return !(a?.result === "answered" && a.problemFound === false);
+  });
+}

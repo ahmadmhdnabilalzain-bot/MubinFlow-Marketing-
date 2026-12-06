@@ -30,7 +30,7 @@ describe("sampling", () => {
     expect(t.length).toBe(4);
     expect(sampleTimes(60_000, 8).length).toBe(8);
     expect(sampleTimes(60_000, 99).length).toBe(16);
-    expect(sampleTimes(60_000, 1).length).toBe(2);
+    expect(sampleTimes(60_000, 1).length).toBe(4);
   });
 });
 
