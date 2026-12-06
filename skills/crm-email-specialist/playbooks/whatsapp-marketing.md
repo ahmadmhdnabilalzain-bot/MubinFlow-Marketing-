@@ -67,8 +67,9 @@ status, `budget-allocation` (message spend and pacing).
    a person confirms otherwise [judgment]; see its electronic marketing
    file ([compliance](../../compliance/SKILL.md)).
 10. Pass the [pre-send checklist](../checklists/pre-send.md). A person
-   releases any broadcast above 500 recipients unless a standing
-   release covers it [judgment].
+   releases every one-off broadcast, and any send above 500 recipients
+   [judgment]; only a flow a person approved runs under a standing
+   release.
 
 ## Decision points
 

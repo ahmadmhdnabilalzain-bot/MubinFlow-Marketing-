@@ -51,8 +51,8 @@ Inputs: consent records, sender-ID status, SMS gateway account, approved copy,
    [judgment]), the opt-out. Arabic text uses Unicode, so a message
    holds fewer characters per segment: cost it. [judgment]
 9. Pass the [pre-send checklist](../checklists/pre-send.md). A person
-   releases any SMS send above 300 recipients unless a standing release
-   covers it [judgment].
+   releases every one-off SMS send, and any send above 300 recipients
+   [judgment].
 
 ## Decision points
 
