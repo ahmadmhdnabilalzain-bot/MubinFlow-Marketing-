@@ -85,15 +85,19 @@
 
 ## Rights
 
-- Reception photo: source clinic shoot; licence client-owned; holder
-  Sahaab Skin Clinic; limits own and paid use, empty room; date
-  2026-11-20; proof Not known: Faisal, operations manager, sends the
-  shoot confirmation.
-- Fonts Noto Kufi Arabic, IBM Plex Sans Arabic and Inter: source Google
-  Fonts; licence open licence; holder open to all users; limits none for
-  commercial use [S25]; date 2026-12-06; proof the Google Fonts
-  licence page.
-- Stock and templates: Not applicable: none used.
+- Photos, data and own material: reception photo, source clinic shoot;
+  licence client-owned; holder Sahaab Skin Clinic; limits own and paid
+  use, empty room; date 2026-11-20; proof Not known: Faisal, operations
+  manager, sends the shoot confirmation.
+- Stock images: Not applicable: none used.
+- Fonts: Noto Kufi Arabic, IBM Plex Sans Arabic and Inter, source
+  Google Fonts; licence open licence; holder open to all users; limits
+  none for commercial use [S25]; date 2026-12-06; proof the Google
+  Fonts licence page.
+- Icons and illustrations: Not applicable: the clinic logo is the only
+  mark, supplied by the client.
+- Music and footage: Not applicable: still images only.
+- Templates: Not applicable: no template used.
 - AI output: Not applicable: no AI imagery is used.
 
 ## Checks
