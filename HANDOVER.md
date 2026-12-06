@@ -236,9 +236,9 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   fetched the fonts and test pictures; with them, 299 studio tests
   pass. The 3D package's Blender tests skip until
   `packages/studio/three-d/scripts/install-blender.sh` has run.
-- Owner's words: `docs/direction/` files 2 to 34. Rulings and the
-  lead's reading: `LEDGER.md` 4 to 4am. Later sections override
-  earlier ones; 4ab to 4am (the media bar, the studio, the public
+- Owner's words: `docs/direction/` files 2 to 35. Rulings and the
+  lead's reading: `LEDGER.md` 4 to 4an. Later sections override
+  earlier ones; 4ab to 4an (the media bar, the studio, the public
   repository, the new lead) are the newest.
 - Design: `docs/superpowers/specs/` (product, core, studio). Plan:
   `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Briefs:

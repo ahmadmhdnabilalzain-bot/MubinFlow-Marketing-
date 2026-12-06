@@ -34,7 +34,7 @@ export function marketingArabicViewer(
   return x.result === "answered"
     ? { question: QUESTION, result: "answered" as const,
       problemFound: x.problemFound, confidence: x.confidence }
-    : { question: QUESTION, result: "not-applicable" as const };
+    : { question: QUESTION, result: x.result };
 }
 
 function speechOf(f: MarketingArabicFacts, s: MarketingArabicSettings,

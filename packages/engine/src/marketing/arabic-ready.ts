@@ -37,7 +37,9 @@ const Viewer = z.discriminatedUnion("result", [
     result: z.literal("answered"), problemFound: z.boolean(),
     confidence: unit }),
   z.looseObject({ question: z.literal("names-and-prices-said"),
-    result: z.literal("not-applicable") })]);
+    result: z.literal("not-applicable") }),
+  z.looseObject({ question: z.literal("names-and-prices-said"),
+    result: z.literal("not-answered") })]);
 const Compare = z.strictObject({
   transcriptThresholds: z.strictObject({ fail: z.number() }),
   protectedTerms: z.array(z.string().max(300)).min(1).max(500),
@@ -143,7 +145,7 @@ function checkViewer(s: NonNullable<Input["speech"]>, add: Add) {
   const v = s.viewer;
   if (!v) {
     add("viewer-missing", "operator", "The viewer has not listened.");
-  } else if (v.result === "not-applicable") {
+  } else if (v.result === "not-applicable" || v.result === "not-answered") {
     add("viewer-not-answered", "operator",
       "The viewer did not answer on the speech.");
   } else {

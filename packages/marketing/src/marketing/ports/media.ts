@@ -3,13 +3,15 @@
 // is a later unit; the off form refuses with `not-connected`.
 import type {
   MarketingAnalysis, MarketingMediaKind, MarketingMediaStep,
-  MarketingOutputProfile, MarketingUsdMicros,
+  MarketingOutputProfile, MarketingRenderMode, MarketingRenderOutput,
+  MarketingRenderRoute, MarketingUsdMicros,
 } from "@payroll/contract";
 import type { MarketingAnswer } from "./common";
 
 /** Why Media refused. */
 export type MarketingMediaCode =
-  | "not-connected" | "invalid-input" | "not-found" | "client-mismatch";
+  | "not-connected" | "invalid-input" | "not-found" | "client-mismatch"
+  | "render-refused"; // the render service's own words, as data
 
 /** One paid call, as the engine asks for it. */
 export type MarketingMediaRequest = {
@@ -17,6 +19,13 @@ export type MarketingMediaRequest = {
   component: string; kind: MarketingMediaKind;
   provider: string; model: string;
   requestSheet: string; asked: MarketingOutputProfile;
+};
+
+/** One render by the studio: nothing is bought. `source` is the file
+ * reference of the stored source (the scene, composition or shot). */
+export type MarketingRenderRequest = {
+  piece: string; route: MarketingRenderRoute; source: string;
+  mode: MarketingRenderMode; times?: number[];
 };
 
 type R<T extends object> = Promise<MarketingAnswer<T, MarketingMediaCode>>;
@@ -30,6 +39,11 @@ export interface MarketingMedia {
   render(client: string, input: {
     piece: string; sheet: string; profile: MarketingOutputProfile;
   }): R<{ file: string }>;
+  /** Renders a piece's source on the studio: stills, a draft or the
+   * final. Files come back by reference, with the measures. A refusal
+   * of the service is `render-refused`, in its own words. */
+  renderPiece(client: string, request: MarketingRenderRequest):
+  R<{ rendered: MarketingRenderOutput }>;
   /** What the call would cost, before it is made. */
   estimate(client: string, request: MarketingMediaRequest):
   R<{ estimate: MarketingUsdMicros }>;
