@@ -262,3 +262,28 @@ describe("marketingArtifact: coherence of the frame", () => {
       .toContain("envelope.openItems.0.owner");
   });
 });
+
+describe("handOff.to all", () => {
+  const Plan = marketingArtifact("project-plan", Body);
+  const plan = (handOff: object[]) => doc({ artifact: "project-plan",
+    author: "project-manager", handOff }, { x: "y" });
+  it("is allowed when the catalogue's consumers are all", () => {
+    expect(issues(Plan, plan([{ to: "all", next: "Read the plan" }])))
+      .toEqual([]);
+  });
+  it("is refused when the catalogue lists named consumers", () => {
+    expect(paths(Strategy, doc({ handOff: [
+      { to: "all", next: "Read it" }] })))
+      .toEqual(["envelope.handOff.0.to"]);
+  });
+  it("other agents are still fine beside it, and the author is not", () => {
+    expect(issues(Plan, plan([{ to: "all", next: "Read" },
+      { to: "account-manager", next: "Sign" }]))).toEqual([]);
+    expect(paths(Plan, plan([{ to: "project-manager", next: "Self" }])))
+      .toEqual(["envelope.handOff.0.to"]);
+  });
+  it("a name that is neither an agent nor all is refused", () => {
+    expect(paths(Plan, plan([{ to: "everyone", next: "x" }])))
+      .toContain("envelope.handOff.0.to");
+  });
+});

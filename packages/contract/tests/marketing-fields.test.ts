@@ -8,7 +8,10 @@ import {
   MarketingRef,
   MarketingUnit,
   MarketingWeek,
+  MarketingClock,
+  MarketingGulfTime,
   marketingKnown,
+  marketingOrNotApplicable,
   marketingOptionalSection,
   marketingProse,
   marketingSection,
@@ -58,8 +61,9 @@ describe("MarketingPeriod and MarketingWeek", () => {
 
 describe("MarketingMeasure and MarketingQuantity", () => {
   it("lists the units of the brief", () => {
-    expect(MarketingUnit.options).toEqual(
-      ["count", "percent", "ratio", "days", "hours", "stars", "aed"]);
+    expect(MarketingUnit.options).toEqual(["count", "percent", "ratio",
+      "days", "hours", "stars", "aed", "minutes", "seconds", "milliseconds",
+      "kilobytes", "weeks", "months", "points"]);
   });
   it("percent is 0 to 100", () => {
     expect(ok(MarketingMeasure, { value: 72, unit: "percent" })).toBe(true);
@@ -142,5 +146,50 @@ describe("marketingProse", () => {
     expect(ok(marketingProse(50), "a\n\tb")).toBe(true);
     expect(ok(marketingProse(50), "a\r\nb")).toBe(false);
     expect(ok(marketingProse(50), "a‮b")).toBe(false);
+  });
+});
+
+describe("marketingOrNotApplicable", () => {
+  const N = marketingOrNotApplicable(z.number());
+  it("is the value or a stated reason", () => {
+    expect(ok(N, 4)).toBe(true);
+    expect(ok(N, { notApplicable: "No paid spend on this row" }))
+      .toBe(true);
+  });
+  it("needs the reason, and is not the not-known kind", () => {
+    expect(ok(N, { notApplicable: "" })).toBe(false);
+    expect(ok(N, { notKnown: "later" })).toBe(false);
+    expect(ok(N, null)).toBe(false);
+    expect(ok(N, undefined)).toBe(false);
+  });
+});
+
+describe("MarketingClock and MarketingGulfTime", () => {
+  it("clock is HH:MM, 00:00 to 23:59", () => {
+    for (const good of ["00:00", "09:30", "23:59"]) {
+      expect(ok(MarketingClock, good), good).toBe(true);
+    }
+    for (const bad of ["24:00", "9:30", "12:60", "12:30:00", "noon"]) {
+      expect(ok(MarketingClock, bad), bad).toBe(false);
+    }
+  });
+  it("gulf time is a date and a clock, a space between", () => {
+    expect(ok(MarketingGulfTime, "2026-12-06 09:30")).toBe(true);
+    for (const bad of ["2026-12-06", "2026-12-06T09:30", "2026-13-06 09:30",
+      "2026-02-30 09:30", "2026-12-06 25:00"]) {
+      expect(ok(MarketingGulfTime, bad), bad).toBe(false);
+    }
+  });
+});
+
+describe("new units in a measure", () => {
+  it.each(["minutes", "seconds", "milliseconds", "kilobytes", "points"])(
+    "%s", (unit) => {
+      expect(ok(MarketingMeasure, { value: 3, unit })).toBe(true);
+    });
+  it("points may be negative, percent may not", () => {
+    expect(ok(MarketingMeasure, { value: -2, unit: "points" })).toBe(true);
+    expect(ok(MarketingMeasure, { value: -2, unit: "percent" }))
+      .toBe(false);
   });
 });

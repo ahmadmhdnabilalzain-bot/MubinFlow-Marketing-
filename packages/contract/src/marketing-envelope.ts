@@ -52,7 +52,7 @@ const OpenItem = z.strictObject({
 });
 
 const HandOff = z.strictObject({
-  to: MarketingAgentId,
+  to: z.union([MarketingAgentId, z.literal("all")]),
   next: text(1, 300),
   by: IsoDate.optional(),
 });
@@ -146,7 +146,7 @@ function checkStatus(env: MarketingEnvelope, e: Entry, ctx: Ctx) {
   }
 }
 
-function checkRefs(env: MarketingEnvelope, ctx: Ctx) {
+function checkRefs(env: MarketingEnvelope, e: Entry, ctx: Ctx) {
   const seen = new Set<string>();
   env.builtFrom.forEach((r, i) => {
     const key = `${r.artifact}@${r.version}`;
@@ -167,6 +167,10 @@ function checkRefs(env: MarketingEnvelope, ctx: Ctx) {
   env.handOff.forEach((h, i) => {
     if (h.to === env.author) {
       fail(ctx, ["handOff", i, "to"], "a hand-off goes to someone else");
+    }
+    if (h.to === "all" && e.consumers !== "all") {
+      fail(ctx, ["handOff", i, "to"],
+        `${e.id} has named consumers, so a hand-off cannot go to all`);
     }
   });
 }
@@ -201,7 +205,7 @@ export function marketingArtifact<
       checkRest(doc.envelope, e, ctx);
       checkSignOff(doc.envelope, e, ctx);
       checkStatus(doc.envelope, e, ctx);
-      checkRefs(doc.envelope, ctx);
+      checkRefs(doc.envelope, e, ctx);
       checkDates(doc.envelope, ctx);
     });
 }
