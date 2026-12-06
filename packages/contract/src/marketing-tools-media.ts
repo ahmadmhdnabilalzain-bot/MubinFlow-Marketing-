@@ -161,7 +161,10 @@ export type MarketingRenderOutput = z.infer<typeof MarketingRenderOutput>;
  * A design deliverable has no such table: its `summary.limits` holds
  * the same text. */
 export const MARKETING_VIEWER_HOLD = {
-  itemPrefix: "viewer not answered: ", heldFor: "final-listen",
+  itemPrefix: "viewer not answered: ",
+  /** For a question the viewer answered and found a problem in. */
+  foundPrefix: "the viewer found a problem: ",
+  heldFor: "final-listen",
   who: "client", designField: ["summary", "limits"],
 } as const;
 

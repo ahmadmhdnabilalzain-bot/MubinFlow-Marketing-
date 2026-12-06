@@ -97,6 +97,15 @@ export function marketingHeldQuestions(a: MarketingAnalysis): string[] {
   return [...new Set([...base, ...more])];
 }
 
+/** The held questions the viewer answered and found a problem in: the
+ * rest are held because it did not answer. */
+export function marketingFoundQuestions(a: MarketingAnalysis): string[] {
+  const v = a.parts.viewerReport;
+  const said = v.status === "present" ? v.report.answers : [];
+  return marketingHeldQuestions(a).filter((q) => said.some((x) =>
+    x.question === q && x.result === "answered" && x.problemFound));
+}
+
 /** What an analysis holds, by part and by viewer question. A question
  * the viewer did not answer, or every question when it gave no report,
  * is "not answered" and held for the client. */
