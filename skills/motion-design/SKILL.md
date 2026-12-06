@@ -1,39 +1,39 @@
 ---
 name: motion-design
 description: >-
-  Shared knowledge pack on motion graphics at senior-designer level,
-  as numbers a code renderer or any animation tool can carry out:
-  lettering, titles, graphics, data, callouts, transitions, end cards,
-  compositing, the assembly of footage, vertical composition, holds,
-  the motion specification, diagnosis from frames and scoring of
-  motion work. It never replaces footage or photographs of a product.
-  Load before specifying, building, reviewing or fixing a motion piece.
+  Shared knowledge pack on motion graphics at senior-designer level, as
+  numbers a code renderer or any animation tool can carry out: type,
+  graphics, data, interface, transitions, end cards, compositing,
+  vertical composition, holds, the motion specification, diagnosis from
+  frames, scoring of motion work. Whole pieces for software, offers and
+  figures; dressing and assembly where a product, place or person must
+  be seen. Load before specifying, building or reviewing motion.
 ---
 
 # Motion design
 
-## What motion design is for, and what it is not
+## What motion design is for
 
 Used by the graphic designer, the creative director and the social
-media manager. It is for lettering, titles, graphics, data, callouts,
-transitions, end cards, and the assembly and dressing of footage. It
-never stands in for footage or photographs of a product, a dish, a
-place or a person. A piece whose subject is a real product is not built
-by drawing the product: the product comes from the client's photographs
-or footage, or from the generating route
-([media-generation](../media-generation/SKILL.md)), and motion design
-dresses and assembles it. A piece drawn wholly in code is a sketch of the
-idea, unless illustration is the brand's documented style. Correct
-measures are the floor under a finished piece, never the answer to
-"would the leader of the category publish this" (code-or-generation.md).
+media manager. What it makes depends on the subject:
 
-The pack points to, and never restates: title timing and the title
-sheet (video-editing `motion-and-titles.md`); Arabic lettering
-(`arabic-titles.md`); flashing and reduced motion (video-production
-`accessibility.md`); safe zones and sizes
-([platform-specs](../platform-specs/SKILL.md)); brand motion principles
-(creative director); grade ([video-editing](../video-editing/SKILL.md));
-screen capture ([video-production](../video-production/SKILL.md)).
+- **Software, a service, an offer, an announcement, a figure**: motion
+  graphics can be the whole finished piece, held to category references.
+- **A physical product, food, a place or a person**: the subject comes
+  from real or photoreal picture material (the client's photographs or
+  footage, or [media-generation](../media-generation/SKILL.md)), and
+  motion design dresses and assembles it.
+- **The failure**: a drawn stand-in for a subject that must be seen for
+  real, and craft below the references; such a piece drawn in code is a
+  sketch, unless illustration is the brand's documented style. Correct
+  measures are the floor, never the answer to "would the category's
+  leader publish this" (code-or-generation.md).
+
+Pointed to, never restated: title timing and Arabic lettering
+([video-editing](../video-editing/SKILL.md) `motion-and-titles.md`,
+`arabic-titles.md`); flashing (video-production `accessibility.md`);
+zones and sizes ([platform-specs](../platform-specs/SKILL.md)); screen
+capture ([video-production](../video-production/SKILL.md)).
 
 ## What the agent can and cannot do
 

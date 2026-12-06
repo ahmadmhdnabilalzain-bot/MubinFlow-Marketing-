@@ -101,13 +101,15 @@ speed up.
 File: `end-cards.md`
 
 ### Q44
-What is motion design for, and what must a product film be made from?
+What does motion design make, by subject, and what is the failure?
 
-Expected answer: Lettering, titles, graphics, data, callouts, transitions, end
-cards and the assembly and dressing of footage. A product film is made from the
-client's photographs or footage, or photoreal shots generated on the client's
-product pictures; a product drawn in vector is a layout sketch, never the
-finished shot, unless illustration is the brand's documented style. Measures
-are the floor; the piece is judged against reference pieces by someone who did
-not make it.
+Expected answer: For software, a service, an offer, an announcement or a
+figure, motion graphics can be the whole finished piece, held to category
+references. For a physical product, food, a place or a person, the subject
+comes from real or photoreal picture material (the client's photographs or
+footage, or generated shots built on them) and motion design dresses and
+assembles it. The failure is a drawn stand-in for a subject that must be seen
+for real, and craft below the references; a drawn product is a layout sketch
+unless illustration is the brand's style. Measures are the floor; the piece
+is judged against reference pieces by someone who did not make it.
 File: `SKILL.md`, `code-or-generation.md`

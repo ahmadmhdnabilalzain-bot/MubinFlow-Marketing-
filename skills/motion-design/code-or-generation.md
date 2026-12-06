@@ -6,16 +6,22 @@ generation call is never the default. Requests, models, the attempt
 rule and fallbacks are in [media-generation](../media-generation/SKILL.md);
 this file decides whether to go there at all.
 
-## What a product film is made of
+## What a piece is made of, by subject
 
-A product film is made from the client's photographs or footage of the
-product, or from photoreal shots generated on the client's own product
-pictures ([media-generation](../media-generation/SKILL.md)), with designed
-sound. Code draws lettering, titles, graphics, data, transitions, end
-cards, and assembles and dresses that material. A product, a pack, a
-dish, a place or a person is not drawn in code to stand in for it. A
-piece drawn wholly in code is a sketch of the idea, and the finished work
-only where illustration is the brand's documented style.
+- **Software, a service, an offer, an announcement, a figure**: motion
+  graphics (type, graphics, data, interface, transitions) can be the
+  whole finished piece, drawn in code or any tool, and held to
+  reference pieces from leading brands of its category.
+- **A physical product, food, a place or a person**: the subject comes
+  from the client's photographs or footage, or from photoreal shots
+  generated on the client's own pictures
+  ([media-generation](../media-generation/SKILL.md)), with designed
+  sound. Code draws lettering, titles, graphics, data, transitions and
+  end cards, and assembles and dresses that material.
+- **The failure** is a drawn stand-in for a subject that must be seen
+  for real, and craft below the references. Such a piece drawn wholly in
+  code is a sketch of the idea; it is finished work only where
+  illustration is the brand's documented style.
 
 ## The ladder, cheapest first
 
