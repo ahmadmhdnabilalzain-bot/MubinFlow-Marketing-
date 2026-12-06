@@ -18,10 +18,12 @@ describe("creative-brief", () => {
     ["a due date that is words", "body.deliverables.0.due", "Monday"],
     ["a proposition of 21 words", "body.proposition.proposition",
       Array(21).fill("w").join(" ")],
+    ["a language mix missing for both", "body.toneAndVoice.languageMix",
+      undefined],
     ["two traits", "body.toneAndVoice.traits", ["a", "b"]],
     ["two on-brief references", "body.references.onBrief",
       [{ reference: "a", reason: "b" }, { reference: "c", reason: "d" }]],
-    ["a round due that is words", "body.reference.rounds.0.due", "Monday"],
+    ["a round due that is words", "body.reference.roundDates.0.due", "Monday"],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
   });

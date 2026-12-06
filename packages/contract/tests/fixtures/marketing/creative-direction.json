@@ -103,15 +103,27 @@
   },
   "body": {
     "summary": {
-      "territory": "Skin, understood",
+      "territory": "\"Skin, understood\".",
       "idea": {
         "$lines": [
-          "\"Ask Dr Reem\", a series in which the clinic's",
-          "doctors answer one real question a patient has",
-          "asked, in under 30 seconds, in Arabic or English."
+          "\"Ask Dr Reem\", a series in which a doctor answers",
+          "one real patient question in under 30 seconds, in",
+          "Arabic or English."
         ]
       },
-      "audienceAction": "book a consultation by WhatsApp"
+      "audienceAction": "book a consultation by WhatsApp.",
+      "goal": {
+        "number": {
+          "value": 95,
+          "unit": "count"
+        },
+        "period": {
+          "$lines": [
+            "consultations a month within six months"
+          ]
+        },
+        "ceilingCost": "260.00"
+      }
     },
     "theProblem": {
       "objective": {
@@ -194,7 +206,7 @@
       }
     ],
     "theIdea": {
-      "headline": "Ask Dr Reem",
+      "headline": "\"Ask Dr Reem\".",
       "repeatingDevice": {
         "$lines": [
           "the question on screen in the patient's words, then",
@@ -206,15 +218,11 @@
       "swapTest": {
         "$lines": [
           "passed; no local clinic owns a doctor-led answer",
-          "format; the a competitor without a recognisable",
+          "format, and a competitor without a recognisable",
           "doctor cannot run it."
         ]
       },
-      "fixed": {
-        "$lines": [
-          "What stays fixed is listed under Fixed and flexible."
-        ]
-      }
+      "fixedElements": "see Fixed and flexible."
     },
     "theStory": [
       {
@@ -258,7 +266,7 @@
           "ar",
           "en"
         ],
-        "hook": "Question",
+        "hook": "Question by 2 s",
         "callToAction": "WhatsApp book"
       },
       {
@@ -323,29 +331,57 @@
     "lookAndSound": {
       "imagery": {
         "$lines": [
-          "Natural window light, real doctors in clinic",
-          "uniform. No before-and-after frames and no skin",
-          "close-ups of patients until the client has the",
-          "regulator's approval and written consent for each",
-          "use."
+          "natural window light; real doctors in clinic",
+          "uniform."
         ]
       },
-      "colour": {
-        "$lines": [
-          "Teal 1F5C5B, warm white F7F3EE, clay C8683F accent."
-        ]
-      },
+      "imageryRules": [
+        {
+          "rule": {
+            "$lines": [
+              "No before-and-after frames and no skin close-ups of",
+              "patients until the client has the regulator's",
+              "approval and written consent for each use."
+            ]
+          },
+          "reason": {
+            "$lines": [
+              "Dubai conditions these images and does not ban them",
+              "(healthcare advertising file of the compliance",
+              "pack); keeping them out for now is the agency's",
+              "stricter rule [judgment]."
+            ]
+          }
+        }
+      ],
+      "colourUse": [
+        {
+          "name": "teal",
+          "hex": "1F5C5B",
+          "use": "palette"
+        },
+        {
+          "name": "warm white",
+          "hex": "F7F3EE",
+          "use": "palette"
+        },
+        {
+          "name": "clay",
+          "hex": "C8683F",
+          "use": "accent"
+        }
+      ],
       "typography": {
         "$lines": [
-          "IBM Plex Sans and IBM Plex Sans Arabic [S7]"
+          "IBM Plex Sans and IBM Plex Sans Arabic [S7]."
         ]
       },
       "motion": {
         "$lines": [
-          "slow push-in, 1.2-second logo reveal."
+          "slow push-in; a 1.2-second logo reveal."
         ]
       },
-      "sound": {
+      "musicOrSonicDevice": {
         "$lines": [
           "a track from the platform's commercial library; no",
           "sonic logo."
@@ -374,13 +410,13 @@
       "assetRights": [
         {
           "assetType": "Photographs",
-          "licenceStatus": "clinic photographs only; no stock"
+          "licenceStatus": "clinic photographs only, no stock"
         },
         {
           "assetType": "Music",
           "licenceStatus": {
             "$lines": [
-              "from the platform's commercial library [S20]"
+              "platform's commercial library [S20]"
             ]
           }
         },
@@ -388,21 +424,63 @@
           "assetType": "People",
           "licenceStatus": {
             "$lines": [
-              "Consent forms: signed by every doctor and staff",
+              "consent forms signed by every doctor and staff",
               "member; no patient appears."
             ]
           }
         }
       ],
+      "expertReview": {
+        "reviewer": {
+          "$lines": [
+            "Dr Reem, medical director, reviews each script"
+          ]
+        },
+        "approvalRoute": {
+          "$lines": [
+            "the account manager confirms the route with Faisal,",
+            "operations manager, before production."
+          ]
+        },
+        "authority": {
+          "$lines": [
+            "health advertising needs approval from the relevant",
+            "authority before it runs [S29]"
+          ]
+        }
+      },
       "culturalChecks": [
+        {
+          "check": "Arabic read",
+          "reviewer": "the clinic's Arabic copy lead",
+          "date": "2026-12-16",
+          "outcome": "no concerns."
+        },
+        {
+          "check": "Dress and setting",
+          "reviewer": "`creative-director`",
+          "date": "2026-12-16",
+          "outcome": {
+            "$lines": [
+              "modest uniform, indoor clinic, no concerns."
+            ]
+          }
+        },
         {
           "check": {
             "$lines": [
-              "Arabic read by the clinic's Arabic copy lead"
+              "Ramadan overlap (dates from the uae-market pack, as",
+              "estimates)"
             ]
           },
-          "reviewer": "the clinic's Arabic copy lead",
-          "date": "2026-12-16"
+          "reviewer": "`account-manager`",
+          "date": "2026-12-17",
+          "outcome": {
+            "$lines": [
+              "none in the first wave; if scheduled in Ramadan,",
+              "shoot indoors only."
+            ]
+          }
         }
       ]
     },
@@ -441,13 +519,14 @@
           "treatment-name hook."
         ]
       },
-      "variable": "One variable, same footage.",
+      "variable": "the hook, with the same footage.",
       "primaryMetric": {
         "$lines": [
-          "cost per booked consultation (target AED 260 or",
-          "less)."
+          "cost per booked consultation, target AED 260 or",
+          "less."
         ]
       },
+      "guardrail": "no medical complaints.",
       "stopDate": {
         "notKnown": {
           "$lines": [
