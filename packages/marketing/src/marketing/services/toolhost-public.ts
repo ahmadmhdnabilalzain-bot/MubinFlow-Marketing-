@@ -83,11 +83,11 @@ async function bookkeeping(env: MarketingToolEnv, i:
   const w = prev
     ? await ports.store.replace(run.client, "public-use", next, prev.version)
     : await ports.store.create(run.client, "public-use", next);
+  const ref = marketingKeyedId("public-read", run.task.id, i.what, key,
+    readAt);
   await ports.audit.append(run.client, { who: { kind: "agent",
-    agent: run.agent }, at: readAt, kind: "public-read",
-  refersTo: [marketingKeyedId("public-read", run.task.id, i.what, key,
-    readAt)], idempotencyKey: `public-${run.task.id}-${i.what}-${key}-`
-    + readAt });
+    agent: run.agent }, at: readAt, kind: "public-read", refersTo: [ref],
+  idempotencyKey: ref });
   return { ok: w.ok, accounts: next.accounts.length, posts: next.posts };
 }
 
@@ -182,9 +182,10 @@ async function measures(env: MarketingToolEnv,
   }
   const mine = <T extends { platform: string; handle: string }>(r: T) =>
     r.platform === i.platform && r.handle === i.handle;
+  // An account is read on the day it is read: the readings from the
+  // start of the span on give the followers it had at the latest one.
   const a = await ports.store.list(run.client, "public-account", (r) =>
-    mine(r) && r.readAt.slice(0, 10) >= span.since
-    && r.readAt.slice(0, 10) <= span.until);
+    mine(r) && r.readAt.slice(0, 10) >= span.since);
   const p = await ports.store.list(run.client, "public-post", (r) =>
     mine(r) && r.postedAt.slice(0, 10) >= span.since
     && r.postedAt.slice(0, 10) <= span.until);
@@ -195,6 +196,7 @@ async function measures(env: MarketingToolEnv,
     notice: MARKETING_PUBLIC_NOTICE, what: "measures",
     platform: i.platform, handle: i.handle,
     stored: { accounts: accounts.length, postReadings: posts.length },
+    accountReadOn: accounts.map((x) => x.readAt.slice(0, 10)),
     ...(accounts.length + posts.length === 0 ? { note: "nothing is "
       + "stored for this handle and span: read it first" } : {}),
     measures: marketingMeasuresOf(span, accounts, posts) } });
