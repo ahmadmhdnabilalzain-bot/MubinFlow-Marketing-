@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
+  MarketingMeasure,
   MarketingOwner,
   marketingKnown,
   marketingProse,
@@ -55,6 +56,7 @@ export const MarketingStrategyObjectives = marketingSection({
     date: IsoDate,
     basis: text(1, 160),
   }), { min: 1 }),
+  ceilingCheck: marketingProse(800),
   guardrails: marketingTable(z.strictObject({
     guardrail: text(1, 120),
     limit: text(1, 60),
@@ -81,6 +83,7 @@ export const MarketingStrategyAudience = marketingSection({
     proof: text(1, 200),
     signedOffBy: MarketingOwner,
   }), { min: 1 }),
+  imageAndWordingRules: marketingProse(900),
 });
 
 /** Journey map and channel plan. */
@@ -124,12 +127,15 @@ export const MarketingStrategyForecast = marketingSection({
     source: text(1, 80),
     grade: Grade,
   }), { min: 1 }),
-  unitEconomics: z.strictObject({
-    contributionPerSale: Money,
-    breakEvenReturnOnAdSpend: z.number().positive(),
-    targetCostPerCustomer: Money,
-    paybackMonths: z.number().positive(),
+  contributionPerSale: Money,
+  firstSaleContribution: Money,
+  breakEvenReturnOnAdSpend: z.strictObject({
+    value: MarketingMeasure,
+    basis: text(1, 160),
   }),
+  targetCostPerCustomer: Money,
+  paybackMonths: z.number().positive(),
+  basisOfTheUnitEconomics: marketingProse(1200),
   revenueBridge: marketingTable(z.strictObject({
     scenario: Scenario,
     line: text(1, 200),

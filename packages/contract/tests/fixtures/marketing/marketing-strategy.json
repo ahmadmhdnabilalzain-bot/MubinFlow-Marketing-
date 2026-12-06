@@ -299,6 +299,14 @@
           "basis": "72 today, reminders"
         }
       ],
+      "ceilingCheck": {
+        "$lines": [
+          "The ceiling is blended, all media over all bookings, paid and",
+          "non-paid. 25,000 / 260 = 96.2, so 97 bookings meet it; the base",
+          "case reaches 95 at AED 263 and misses by AED 3. The response-speed",
+          "test closes the gap."
+        ]
+      },
       "guardrails": [
         {
           "guardrail": "Cost per booking, months 1 to 3",
@@ -309,6 +317,11 @@
           "guardrail": "Claims rejected by the medical director",
           "limit": "0",
           "why": "regulator"
+        },
+        {
+          "guardrail": "Cost per new patient at the ceiling",
+          "limit": "AED 752",
+          "why": "260 / 0.3456"
         }
       ]
     },
@@ -400,7 +413,18 @@
             "person": "Dr Reem, medical director"
           }
         }
-      ]
+      ],
+      "imageAndWordingRules": {
+        "$lines": [
+          "Before-and-after images: none until approved and consented, per the",
+          "compliance pack (healthcare advertising file); images are",
+          "conditioned there, not banned, and any stricter rule here is the",
+          "agency's own. Dubai's health regulator's standards require the",
+          "medical director to approve social content that uses the facility",
+          "name and restrict words like \"the best\". Decided by Dr Reem,",
+          "medical director."
+        ]
+      }
     },
     "journeyAndChannelPlan": {
       "journeyMap": [
@@ -513,7 +537,9 @@
         "$lines": [
           "About 70 percent conversion and 30 percent reach and trust (the",
           "reach lines are 14 percent of media plus reviews and doctor",
-          "content); search demand exists and the geography is tight."
+          "content); search demand exists and the geography is tight. The",
+          "general 60:40 finding is UK award data and does not decide this",
+          "case."
         ]
       },
       "evidenceGrade": "assumed"
@@ -545,11 +571,28 @@
           "grade": "measured"
         }
       ],
-      "unitEconomics": {
-        "contributionPerSale": "2520.00",
-        "breakEvenReturnOnAdSpend": 1.67,
-        "targetCostPerCustomer": "761.00",
-        "paybackMonths": 3.6
+      "contributionPerSale": "2520.00",
+      "firstSaleContribution": "390.00",
+      "breakEvenReturnOnAdSpend": {
+        "value": {
+          "value": 1.67,
+          "unit": "ratio"
+        },
+        "basis": "On twelve-month patient value"
+      },
+      "targetCostPerCustomer": "761.00",
+      "paybackMonths": 3.6,
+      "basisOfTheUnitEconomics": {
+        "$lines": [
+          "2,520 is 4,200 x 60 percent, treating treatment margin as",
+          "contribution [assumption: no per-visit variable cost is given]; 390",
+          "is 650 x 60 percent; break-even is 1 / 0.60; booked to patient is",
+          "0.72 x 0.48 = 34.6 percent, so 761 is 263 / 0.3456; payback is 761",
+          "/ 210, with 210 the monthly contribution (2,520 / 12). \"Pays for",
+          "itself\" is per attended consultation: media AED 365 (263 / 0.72)",
+          "against the AED 390 first-sale contribution. Method: the",
+          "measurement pack, unit economics file."
+        ]
       },
       "revenueBridge": [
         {
