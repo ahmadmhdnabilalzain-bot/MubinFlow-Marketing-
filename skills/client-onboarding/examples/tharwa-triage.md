@@ -13,7 +13,8 @@ that?"
 
 Five-page English site (O). Hessa has 5,200 followers, posts monthly;
 company page 640 followers (O). Most business from referrals (S).
-CRM holds 1,900 contacts, never emailed (S). Sales cycle 30 to 60
+CRM holds 1,900 contacts, never emailed (S). 22 per cent of qualified
+leads become clients; gross margin 52 per cent (S). Sales cycle 30 to 60
 days, ending in a proposal (S). Free zone licence, Dubai (S).
 
 ## Fit scorecard

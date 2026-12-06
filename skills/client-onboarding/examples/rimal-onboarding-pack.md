@@ -47,7 +47,8 @@ escalation to the account manager.
    60, 90 reviews booked.
 6. 5 min: reporting rhythm and channel; WhatsApp for quick notes,
    email for decisions [S44].
-7. 5 min: risks: cash on delivery at 28 per cent of orders; freshness
+7. 5 min: risks: cash on delivery at 28 per cent of orders, 14 per
+   cent of them refused at the door; 34 per cent reorder in 90 days; freshness
    promise of five days; Ramadan evening buying.
 8. 5 min: recap.
 

@@ -26,10 +26,12 @@ a number with a marketing owner and a cost ceiling.
 
 - Goal: 55 to 95 new-patient consultations a month in six months at
   no more than AED 260 per booked consultation.
-- Value: first visit AED 650; twelve-month patient AED 4,200. At 260
-  per booking and a show rate near 80 per cent, cost per attended
-  visit is about 325, below first-visit value (judgment on show
-  rate; ask the client).
+- Value: first visit AED 650; twelve-month patient AED 4,200; gross
+  margin 60 per cent. At AED 260 per booking and 72 per cent
+  attending, cost per attended visit is about AED 361, against
+  first-visit gross profit of AED 390: break-even on visit one, so
+  the case rests on the 48 per cent who buy a treatment (twelve-month
+  gross profit about AED 2,520).
 - North star: attended new-patient consultations. Definition: first
   visit with a doctor, booked through any channel, excludes repeat
   patients and staff.

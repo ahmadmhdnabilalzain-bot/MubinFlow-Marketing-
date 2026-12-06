@@ -3,7 +3,8 @@
 Trigger: a form is submitted, a meeting is booked, or a referral
 introduces a prospect. Run within one working day.
 
-Inputs: the form or booking record; the public footprint of the
+Inputs: `proposal` when one exists; the form or booking record; the
+public footprint of the
 prospect (site, profiles, reviews); the agency's service list.
 
 ## Steps

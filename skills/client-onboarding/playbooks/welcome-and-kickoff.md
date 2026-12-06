@@ -1,12 +1,13 @@
 # Playbook: welcome sequence and kickoff meeting
 
-Trigger: scope, deposit and approver confirmed. Inputs: client brief
-draft, access checklist. Output: Parts A and B of the `onboarding-pack`
+Trigger: scope, deposit and approver confirmed. Inputs: `proposal`, client
+brief draft, access checklist. Output: Parts A and B of the `onboarding-pack`
 ([template](../templates/onboarding-pack.md)).
 
 ## The welcome sequence
 
-1. Day 0, within four working hours of confirmation: welcome message
+1. Day 0, within four working hours of confirmation: draft the welcome
+   message; send it once the account manager releases it. It goes
    from the account manager's name with the onboarding agent copied.
    Content: what happens next, the three things we need, the kickoff
    date. Done when it is sent in the client's preferred language(s).

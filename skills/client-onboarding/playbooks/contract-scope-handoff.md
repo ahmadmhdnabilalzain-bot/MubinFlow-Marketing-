@@ -1,11 +1,18 @@
-# Playbook: contract and scope check before work starts
+# Playbook: send the contract and check scope before work starts
 
-Verified: 2026-12-06. Trigger: the client says yes. This playbook checks
-that the paperwork exists; it does not draft or interpret contracts.
-Wording, price and terms belong to the account manager and counsel.
+Verified: 2026-12-06. Trigger: the client says yes. The agent sends the contract
+and scope pack for e-signature only after the account manager releases
+it, and checks that the paperwork exists. It never drafts, alters or
+interprets legal terms; wording, price and terms belong to the account
+manager and counsel.
 
-Inputs: signed proposal and contract from the account manager; scope
+Inputs: `proposal` (consumed from the managing director); the
+contract and scope pack released by the account manager; the scope
 list; the brief draft.
+
+Step 0: when the account manager releases the pack, send it through
+the e-signature tool unchanged, to the licence signatory. Done when
+the envelope shows as sent and the release is logged.
 
 ## Steps
 

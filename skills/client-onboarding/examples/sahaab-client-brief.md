@@ -30,7 +30,8 @@ logs by 11 December (A until then).
 - North star: attended new-patient consultations, defined as a first
   visit with a doctor, any channel, excluding repeat patients.
 - Drivers: booking requests (calls, WhatsApp, form), booking-to-
-  attended rate (S: 80 per cent, A until the log is read), cost per
+  attended rate (S: 72 per cent attend; 48 per cent of those buy a
+  treatment; gross margin 60 per cent), cost per
   booked consultation.
 - Guardrail: no ad claim outside the list approved by Dr Reem.
 
