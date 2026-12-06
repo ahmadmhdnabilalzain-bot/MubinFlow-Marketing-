@@ -12,7 +12,7 @@ import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
 import { marketingReadView } from "./orchestrator-facts";
-import { marketingCiteCheck } from "./toolhost-cite";
+import { marketingCiteCheck, marketingCiteSweep } from "./toolhost-cite";
 import {
   marketingAuditMove, marketingMoveFacts, marketingMoveStored,
   marketingMajorOf,
@@ -100,11 +100,15 @@ function identityOf(env: MarketingToolEnv) {
  * review, through the status machine. */
 export async function marketingToolSubmit(env: MarketingToolEnv,
   i: Submit): Promise<MarketingToolAnswer> {
-  const early = submitDoor(env, i) ?? await marketingCiteCheck(env, i);
+  const early = submitDoor(env, i);
   if (early) return early;
   const { ports, run } = env;
+  await marketingCiteSweep(env);
   const r = await ports.store.transaction(run.client,
     async (tx: MarketingStoreOps) => {
+      const cite = await marketingCiteCheck(env, tx, i);
+      if (cite) return marketingRefuse("not-rendered", cite.message
+        .replace(/^not-rendered: /, ""));
       const view = await marketingReadView(ports, tx, run.client,
         run.task.period);
       if (!view.ok) return marketingRefuse("facts-unreadable",

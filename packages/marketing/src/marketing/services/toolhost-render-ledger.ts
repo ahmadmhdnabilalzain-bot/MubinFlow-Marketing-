@@ -57,24 +57,74 @@ function queued(env: MarketingToolEnv, i: MarketingMediaRenderInput,
   createdAt: at };
 }
 
-async function ensurePiece(env: MarketingToolEnv, tx: MarketingStoreOps,
-  id: string) {
+const PENDING = (client: string) => `${client}/request-sheet/pending.json`;
+
+/** Finds the piece's record and declares the render step on it, or
+ * makes the record. The plan's own record of the piece is the one
+ * that carries its estimate and price: when the plan makes it later,
+ * it reads this record first and keeps its render steps. */
+async function declare(env: MarketingToolEnv, tx: MarketingStoreOps,
+  id: string, step: string) {
   const { run } = env;
+  const decl = { id: step, kind: "render" as const, provider: "studio",
+    estimate: 0 };
   const have = await tx.get(run.client, "piece", id);
-  if (have.ok) return have.record.state === "dropped"
-    || have.record.state === "settled" ? marketingRefuse("not-ready",
-      "the piece is closed") : marketingOk();
-  if (have.code !== "not-found") return have;
-  return tx.create(run.client, "piece", { id, client: run.client,
-    period: run.task.period, kind: KIND[run.task.artifact] ?? "image",
-    state: "in-production", steps: [], jobs: [], estimate: 0,
-    price: "0.00", actualCost: 0 });
+  if (!have.ok && have.code !== "not-found") return have;
+  if (!have.ok) {
+    return tx.create(run.client, "piece", { id, client: run.client,
+      period: run.task.period, kind: KIND[run.task.artifact] ?? "image",
+      state: "in-production", steps: [decl], jobs: [], estimate: 0,
+      price: "0.00", actualCost: 0 });
+  }
+  const r = have.record;
+  if (r.state === "dropped" || r.state === "settled") {
+    return marketingRefuse("not-ready", "the piece is closed");
+  }
+  return tx.replace(run.client, "piece", { ...r,
+    steps: [...r.steps, decl] }, have.version);
 }
 
-/** Checks the task's bound and writes the queued job, in one
- * transaction, so that two calls at once cannot both pass. */
+type Counts = { mine: number; piece: number; failed: number;
+  next: number };
+
+async function countsOf(tx: MarketingStoreOps, env: MarketingToolEnv,
+  id: string, mode: Mode) {
+  const { run } = env;
+  const jobs = await tx.list(run.client, "media-job",
+    (j) => j.piece === id && j.step === "render");
+  if (!jobs.ok) return jobs;
+  const live = jobs.records.map((r) => r.record)
+    .filter((j) => j.state !== "failed");
+  const of = (j: { stepId: string }) => isMode(j.stepId, mode);
+  const out: Counts = { mine: live.filter((j) => of(j)
+    && j.task === run.task.id).length,
+  piece: live.filter(of).length,
+  failed: jobs.records.filter((j) => j.record.state === "failed"
+    && j.record.task === run.task.id).length,
+  next: jobs.records.filter((j) => of(j.record)).length + 1 };
+  return marketingOk({ counts: out, all: live });
+}
+
+function refusedFor(env: MarketingToolEnv, mode: Mode, c: Counts):
+  string | null {
+  const limit = bound(env)[mode];
+  const piece = MARKETING_RENDER_LIMITS.perPiece[mode];
+  const failed = env.opts.failedRenders
+    ?? MARKETING_RENDER_LIMITS.failedPerTask;
+  const why = c.failed >= failed ? `${c.failed} renders of this task `
+    + "failed; escalate with reason other, do not ask again"
+    : c.piece >= piece ? `this piece has had ${c.piece} of ${piece} `
+      + `${mode} renders over all its tasks`
+      : c.mine >= limit ? `this task has made ${c.mine} of ${limit} `
+        + `${mode} renders` : null;
+  return why;
+}
+
+/** Checks the bounds and writes the queued job, declaring its step on
+ * the piece, in one transaction, so that two calls at once cannot
+ * both pass. Nothing is stored through Files until this has passed. */
 export async function marketingRenderReserve(env: MarketingToolEnv,
-  i: MarketingMediaRenderInput, source: string, at: string):
+  i: MarketingMediaRenderInput, at: string):
   Promise<{ ok: true; job: { id: string; n: number };
     left: MarketingRenderLeft } | ReturnType<typeof marketingToolNo>> {
   const { run, ports } = env;
@@ -83,23 +133,21 @@ export async function marketingRenderReserve(env: MarketingToolEnv,
   let out: { job: { id: string; n: number };
     left: MarketingRenderLeft } | null = null;
   const r = await ports.store.transaction(run.client, async (tx) => {
-    const p = await ensurePiece(env, tx, id);
-    if (!p.ok) return p;
-    const jobs = await tx.list(run.client, "media-job",
-      (j) => j.piece === id && isMode(j.stepId, i.mode));
-    if (!jobs.ok) return jobs;
-    const mine = jobs.records.filter((j) => j.record.task === run.task.id
-      && j.record.state !== "failed");
-    const limit = bound(env)[i.mode];
-    if (mine.length >= limit) {
-      return marketingRefuse("over-quota", over(i.mode, limit, mine.length,
-        await left(tx, env, id)));
+    const c = await countsOf(tx, env, id, i.mode);
+    if (!c.ok) return c;
+    const why = refusedFor(env, i.mode, c.counts);
+    if (why) {
+      return marketingRefuse("over-quota", `${why}. Left: ${await text(
+        tx, env, id)}. Judge from the frames you hold, then submit your `
+        + "deliverable or escalate with reason other; do not ask again.");
     }
-    const job = queued(env, i, jobs.records.length + 1, source, at);
+    const n = c.counts.next;
+    const job = queued(env, i, n, PENDING(run.client), at);
+    const p = await declare(env, tx, id, job.stepId);
+    if (!p.ok) return p;
     const w = await tx.create(run.client, "media-job", job);
     if (!w.ok) return w;
-    out = { job: { id: job.id, n: jobs.records.length + 1 },
-      left: await left(tx, env, id) };
+    out = { job: { id: job.id, n }, left: await left(tx, env, id) };
     return marketingOk();
   });
   if (r.ok && out) return marketingOk(out as NonNullable<typeof out>);
@@ -109,28 +157,54 @@ export async function marketingRenderReserve(env: MarketingToolEnv,
       : marketingToolNo("store-failed", r.message);
 }
 
+async function text(tx: MarketingStoreOps, env: MarketingToolEnv,
+  id: string): Promise<string> {
+  const l = await left(tx, env, id);
+  return `${l.stills} stills, ${l.draft} drafts, ${l.final} finals`;
+}
+
 /** What is left of the bound after the jobs written so far. */
 async function left(tx: MarketingStoreOps, env: MarketingToolEnv,
   piece: string): Promise<MarketingRenderLeft> {
   const jobs = await tx.list(env.run.client, "media-job",
-    (j) => j.piece === piece && j.task === env.run.task.id);
-  const used = (m: Mode) => jobs.ok ? jobs.records.filter((j) =>
-    isMode(j.record.stepId, m) && j.record.state !== "failed").length : 0;
+    (j) => j.piece === piece && j.step === "render"
+    && j.state !== "failed");
+  const rows = jobs.ok ? jobs.records.map((r) => r.record) : [];
   const b = bound(env);
-  const n = (m: Mode) => Math.max(0, b[m] - used(m));
+  const n = (m: Mode) => Math.max(0, Math.min(b[m]
+    - rows.filter((j) => isMode(j.stepId, m)
+      && j.task === env.run.task.id).length,
+  MARKETING_RENDER_LIMITS.perPiece[m]
+    - rows.filter((j) => isMode(j.stepId, m)).length));
   return { stills: n("stills"), draft: n("draft"), final: n("final") };
 }
 
-function over(mode: Mode, limit: number, used: number,
-  l: MarketingRenderLeft): string {
-  return `this task has made ${used} of ${limit} ${mode} renders. Left: `
-    + `${l.stills} stills, ${l.draft} drafts, ${l.final} finals. Judge `
-    + "from the frames you hold, then submit your deliverable or escalate "
-    + "with reason other; do not ask again.";
+/** Points the job at the stored source. */
+export async function marketingRenderAttach(env: MarketingToolEnv,
+  job: { id: string }, ref: string) {
+  const { run, ports } = env;
+  return ports.store.transaction(run.client, async (tx) => {
+    const got = await tx.get(run.client, "media-job", job.id);
+    if (!got.ok) return got;
+    return tx.replace(run.client, "media-job",
+      { ...got.record, requestSheet: ref }, got.version);
+  });
 }
 
-/** Writes the end state of a job: succeeded with its result, or
- * refused or failed with none. Costs nothing in every case. */
+/** Removes a stored source that no job uses any longer. */
+export async function marketingRenderDrop(env: MarketingToolEnv,
+  job: { id: string }, ref: string) {
+  const { run, ports } = env;
+  const used = await ports.store.list(run.client, "media-job",
+    (j) => j.requestSheet === ref && j.id !== job.id);
+  if (used.ok && used.records.length === 0) {
+    await ports.files.remove(run.client, ref);
+  }
+}
+
+/** Writes the end state of a job that is still queued: succeeded with
+ * its result, or refused or failed. A job that was cleared as stale in
+ * the meantime is not written back: the late finish is refused. */
 export async function marketingRenderFinish(env: MarketingToolEnv,
   job: { id: string }, state: "succeeded" | "refused" | "failed",
   result?: string) {
@@ -138,25 +212,33 @@ export async function marketingRenderFinish(env: MarketingToolEnv,
   return ports.store.transaction(run.client, async (tx) => {
     const got = await tx.get(run.client, "media-job", job.id);
     if (!got.ok) return got;
+    if (got.record.state !== "queued") {
+      return marketingRefuse("not-ready", "the render was cleared as "
+        + "stale before it finished; render again");
+    }
     const next = { ...got.record, state, ...(state === "succeeded"
-      ? { actualCost: 0, result } : {}) };
+      ? { actualCost: 0 } : {}), ...(result === undefined ? {}
+      : { result }) };
     return tx.replace(run.client, "media-job", next, got.version);
   });
 }
 
 /** The jobs of a piece that rendered a final, latest first. */
 export async function marketingFinalsOf(env: MarketingToolEnv,
-  piece: string) {
-  const { run, ports } = env;
+  piece: string, ops: MarketingStoreOps = env.ports.store) {
+  const { run } = env;
   const id = marketingPieceId(run.client, piece);
-  const l = await ports.store.list(run.client, "media-job", (j) =>
-    j.piece === id && isMode(j.stepId, "final")
-    && j.state === "succeeded");
-  if (!l.ok) return l;
+  const all = await ops.list(run.client, "media-job", (j) =>
+    j.piece === id && isMode(j.stepId, "final"));
+  if (!all.ok) return all;
+  const flying = all.records.some((r) => r.record.state === "queued"
+    || r.record.state === "running");
+  const l = { ok: true as const, records: all.records.filter((r) =>
+    r.record.state === "succeeded") };
   const nth = (x: { stepId: string }) => Number(x.stepId.split("-")[2]);
   const jobs = l.records.map((r) => r.record)
     .sort((a, b) => nth(b) - nth(a));
-  return marketingOk({ jobs });
+  return marketingOk({ jobs, flying });
 }
 
 /** Calls a render job that has stayed queued past the stale time

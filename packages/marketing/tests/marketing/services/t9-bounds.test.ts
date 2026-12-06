@@ -79,8 +79,13 @@ describe("media_render: bounds and records", () => {
     const p = await r.ports.store.list("demo-bakery", "piece");
     expect((p as any).records).toHaveLength(1);
     const piece = (p as any).records[0].record;
-    expect(piece).toMatchObject({ state: "in-production", steps: [],
+    expect(piece).toMatchObject({ state: "in-production",
       actualCost: 0, estimate: 0 });
+    expect(piece.steps).toEqual([
+      { id: "render-stills-1", kind: "render", provider: "studio",
+        estimate: 0 },
+      { id: "render-draft-1", kind: "render", provider: "studio",
+        estimate: 0 }]);
     const l = await r.ports.store.list("demo-bakery", "media-job");
     const jobs = (l as any).records.map((x: any) => x.record);
     expect(jobs).toHaveLength(2);

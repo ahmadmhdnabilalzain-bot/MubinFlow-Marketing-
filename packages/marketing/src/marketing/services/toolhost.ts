@@ -56,15 +56,24 @@ function holdsCard(v: unknown, depth = 0): boolean {
 const MAX_ISSUES = 8;
 const MAX_ISSUE_CHARS = 160;
 
+/** What one issue says. A list of unknown keys is only counted, never
+ * named, so a key cannot carry a value back. Any text that could be a
+ * card number is withheld. */
+function issueText(i: z.core.$ZodIssue): string {
+  const path = i.path.map(String).join(".") || "(input)";
+  const said = i.code === "unrecognized_keys"
+    ? `unknown keys: ${i.keys.length}` : i.message;
+  const line = `${path}: ${said}`.replace(/[^\x20-\x7e]/g, "?");
+  return (marketingLooksLikeCardNumber(line) ? "(an issue withheld)"
+    : line).slice(0, MAX_ISSUE_CHARS);
+}
+
 /** What failed, by path and what each field expects: the first eight
  * issues, each cut. Only paths and the schema's own words, never the
  * input's values. */
 function shapeOf(error: z.ZodError): string {
-  const clean = (t: string) => t.replace(/[^\x20-\x7e]/g, "?")
-    .slice(0, MAX_ISSUE_CHARS);
   const all = error.issues;
-  const lines = all.slice(0, MAX_ISSUES).map((i) => `${clean(
-    i.path.map(String).join(".") || "(input)")}: ${clean(i.message)}`);
+  const lines = all.slice(0, MAX_ISSUES).map(issueText);
   const more = all.length > MAX_ISSUES
     ? `; and ${all.length - MAX_ISSUES} more` : "";
   return `${lines.join("; ")}${more}`;

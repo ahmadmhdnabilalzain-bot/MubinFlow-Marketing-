@@ -2,7 +2,8 @@
 // by the agent, and both are stored. The file's hash is the host's.
 import { createHash } from "node:crypto";
 import {
-  MarketingAnalysis, MarketingViewerQuestionId,
+  MARKETING_VIEWER_SOUND_QUESTIONS, MarketingAnalysis,
+  MarketingViewerQuestionId,
 } from "@payroll/contract";
 import { marketingViewerHolds } from "@payroll/engine/marketing";
 import type { MarketingToolEnv } from "./toolhost-types";
@@ -69,12 +70,21 @@ export async function marketingFinalChecks(env: MarketingToolEnv,
   return findings(made.data);
 }
 
+/** Whether the analysis says the file has a sound track. When the
+ * technical part is missing it is not known, and sound is assumed. */
+function hasSound(a: MarketingAnalysis): boolean {
+  const t = a.parts.technical;
+  return t.status !== "present" || t.audio !== undefined;
+}
+
 /** The questions the viewer did not answer: all when it gave no
- * report. They hold the deliverable for the client; none is passed. */
+ * report. They hold the deliverable for the client; none is passed. A
+ * sound question marked not applicable holds when the file has sound. */
 export function marketingHeldQuestions(a: MarketingAnalysis): string[] {
   const v = a.parts.viewerReport;
   return marketingViewerHolds(v.status === "present" ? v.report.answers
-    : undefined, MarketingViewerQuestionId.options);
+    : undefined, MarketingViewerQuestionId.options,
+  { questions: MARKETING_VIEWER_SOUND_QUESTIONS, hasSound: hasSound(a) });
 }
 
 /** What an analysis holds, by part and by viewer question. A question

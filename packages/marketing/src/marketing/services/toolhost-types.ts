@@ -40,6 +40,8 @@ export type MarketingToolOptions = {
   readBytes?: number;
   /** Renders one task may make, by mode; the contract's if unset. */
   renders?: { stills: number; draft: number; final: number };
+  /** Failed renders one task may have; the contract's if unset. */
+  failedRenders?: number;
 };
 
 /** Everything a tool needs. */
