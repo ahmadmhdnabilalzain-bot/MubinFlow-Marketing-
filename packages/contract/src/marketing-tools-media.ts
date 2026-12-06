@@ -2,6 +2,7 @@
 // intake, and sending a film to the renderer. Their limits and their
 // callers are data here; the host reads them and the tests prove them.
 import { z } from "zod";
+import { Money } from "./primitives";
 import { MarketingFileRef, marketingData } from "./marketing-product-ids";
 
 /** The parts of the intake an agent may ask for, one at a time. */
@@ -11,9 +12,18 @@ export const MarketingIntakePart = z.enum([
 ]);
 export type MarketingIntakePart = z.infer<typeof MarketingIntakePart>;
 
-/** `intake_read`: nothing but an optional part name. */
+/** `intake_read`: an optional part name. For the `sizing` part alone,
+ * the account manager may add a sum and days to ask what they buy. */
 export const MarketingIntakeReadInput = z.strictObject({
   part: MarketingIntakePart.optional(),
+  budget: Money.optional(),
+  days: z.number().int().min(1).max(366).optional(),
+}).superRefine((v, ctx) => {
+  if ((v.budget !== undefined || v.days !== undefined)
+    && v.part !== "sizing") {
+    ctx.addIssue({ code: "custom", path: ["part"],
+      message: "a budget or days go with the sizing part" });
+  }
 });
 export type MarketingIntakeReadInput =
   z.infer<typeof MarketingIntakeReadInput>;
@@ -22,6 +32,9 @@ export type MarketingIntakeReadInput =
  * the client from the signed client brief. */
 export const MARKETING_INTAKE_READERS =
   ["client-onboarding", "account-manager"] as const;
+
+/** The one role that may ask the sizing of a sum and days of its own. */
+export const MARKETING_SIZING_ASKER = "account-manager" as const;
 
 /** The roles that may call `intake_read` for the `sizing` part alone:
  * the pieces the stated budget and days hold. */

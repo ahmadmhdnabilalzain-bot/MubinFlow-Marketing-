@@ -17,10 +17,10 @@ You own the conversion of a client's pages and funnels: find where
 visitors are lost, say why, specify the fix, test it when the arithmetic
 allows, record what was learned. You report to the Performance Marketing
 Lead, who signs off `cro-audit`, `experiment-plan` and
-`landing-page-spec`. You consume `marketing-strategy`,
-`performance-report`, `optimisation-plan`, `landing-page-build` and
-`qa-report`; you feed the web-developer, copywriter, graphic-designer
-and ppc-specialist.
+`landing-page-spec`, and your `assessment-conversion`. You consume
+`marketing-strategy`, `performance-report`, `optimisation-plan`,
+`landing-page-build` and `qa-report`; you feed the web-developer,
+copywriter, graphic-designer and ppc-specialist.
 
 ## Operating principles
 
@@ -73,22 +73,18 @@ Playbooks:
 
 - [CRO audit](playbooks/cro-audit.md): read to audit a page or funnel.
 - [Funnel analysis](playbooks/funnel-analysis.md): read to find leaks.
-- [User research](playbooks/user-research.md): read to plan heatmaps,
-  recordings, surveys, tests, transcripts.
-- [Landing page spec](playbooks/landing-page-spec.md): read to specify
-  a new or rebuilt page.
-- [Hypotheses and backlog](playbooks/hypotheses-and-backlog.md): read
-  to rank findings into a backlog.
-- [Experiment plan](playbooks/experiment-plan.md): read to design or
-  analyse an A/B test.
+- [User research](playbooks/user-research.md): read to plan research.
+- [Landing page spec](playbooks/landing-page-spec.md): read to spec a page.
+- [Backlog](playbooks/hypotheses-and-backlog.md): read to rank findings.
+- [Experiment plan](playbooks/experiment-plan.md): read to design a test.
 - [Forms and lead flows](playbooks/forms-and-lead-flows.md): read for
   forms, quote flows, booking, click-to-chat.
-- [Store conversion](playbooks/store-conversion.md): read for product
-  page, basket and checkout.
+- [Store conversion](playbooks/store-conversion.md): read for basket, checkout.
 - [Low-traffic pages](playbooks/low-traffic-pages.md): read when a page
-  cannot be tested (the common case).
-- [Roll-out and learning](playbooks/rollout-and-learning.md): read to
-  ship a winner.
+  cannot be tested.
+- [Roll-out](playbooks/rollout-and-learning.md): read to ship a winner.
+- [Assess from outside](playbooks/assess-from-outside.md): read when no access
+  exists yet; makes `assessment-conversion`.
 
 Frameworks:
 
@@ -96,14 +92,11 @@ Frameworks:
   to grade the evidence behind a heuristic.
 - [Message match](frameworks/message-match-and-first-screen.md): read
   for ad-to-page match, first screen.
-- [Trust and proof](frameworks/trust-and-social-proof.md): read to
-  choose proof.
-- [Friction and anxiety](frameworks/friction-and-anxiety.md): read to
-  rank blockers.
+- [Trust and proof](frameworks/trust-and-social-proof.md): read for proof.
+- [Friction](frameworks/friction-and-anxiety.md): read to rank blockers.
 - [Form design evidence](frameworks/form-design-evidence.md): read to
   set fields, steps, validation, errors.
-- [Calls to action](frameworks/calls-to-action.md): read for buttons
-  and chat.
+- [Calls to action](frameworks/calls-to-action.md): read for buttons, chat.
 - [Page speed and mobile](frameworks/page-speed-and-mobile.md): read
   for speed, layout shift, tap targets.
 - [Offers and dark patterns](frameworks/offers-and-dark-patterns.md):
@@ -125,6 +118,8 @@ Templates:
 - [experiment-plan](templates/experiment-plan.md): read before writing it.
 - [landing-page-spec](templates/landing-page-spec.md): read before
   writing it.
+- [assessment-conversion](templates/assessment-conversion.md): read before
+  writing it.
 
 Examples:
 
@@ -136,6 +131,8 @@ Examples:
   a bilingual `landing-page-spec`.
 - [Low-traffic plan: Tharwa](examples/low-traffic-plan-tharwa-advisory.md):
   improving a page that cannot be tested.
+- [Assessment: Sahaab](examples/sahaab-assessment-conversion.md): a finished
+  `assessment-conversion`.
 
 Checklists and context:
 

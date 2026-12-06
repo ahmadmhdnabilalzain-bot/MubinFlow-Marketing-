@@ -47,10 +47,11 @@ function pickRecord(all: MarketingStandingRelease[], a: MarketingAction,
 }
 
 async function spendFacts(r: Reads, client: string, period: string):
-  Promise<MarketingSpendFacts | null> {
+  Promise<MarketingSpendFacts | "no-budget" | null> {
   const [b, c, a, e] = await Promise.all([r.get(client, "period-budget",
     period), r.list(client, "platform-campaign"), r.list(client, "action"),
   r.list(client, "spend-entry", (x) => x.period === period)]);
+  if (!b.ok && b.code === "not-found") return "no-budget";
   if (!b.ok || !c.ok || !a.ok || !e.ok) return null;
   return { budget: b.record.budgets.boostingAndOthers, period,
     campaigns: c.records.map((x) => x.record),
@@ -117,6 +118,10 @@ async function readBase(r: Reads, clock: Pick<MarketingClock, "localDate">,
       (u) => u.period === period), holds(r, client)]);
   const paid = actions.some((a) => kindOf(a)?.kind === "paid");
   const spend = paid ? await spendFacts(r, client, period) : undefined;
+  if (spend === "no-budget") {
+    return marketingActRefuse("facts-missing", "no budget is entered "
+      + "yet: nothing that spends can be released");
+  }
   if (!rec.ok || !use.ok || hold === null || spend === null) {
     return marketingActRefuse("facts-missing",
       "a record the decision rests on cannot be read");

@@ -31,7 +31,8 @@ const Capability = z.object({
 const Input = z.object({
   client: MarketingClientId,
   period: MarketingPeriod,
-  budgets: MarketingBudgets,
+  /** Unset: no budget is entered yet, which is not a budget of zero. */
+  budgets: MarketingBudgets.optional(),
   ticked: z.array(MarketingPlatformId),
   connections: z.array(z.object({
     platform: MarketingPlatformId, state: z.string() })),
@@ -97,10 +98,13 @@ function agencyOnly(s: Service): boolean {
     && s.artifacts.every((a) => PRODUCT.get(a) === false);
 }
 
+/** The one reason a service is out while no budget is entered. */
+export const MARKETING_NO_BUDGET = "No budget is entered yet.";
+
 function paidWhy(s: Service, f: Facts): string | null {
   const verdict = marketingPaidReason(f.paidAdvertising);
   if (verdict !== null) return verdict;
-  if (marketingFilsOf(f.budgets.boostingAndOthers) <= 0) {
+  if (marketingFilsOf(f.budgets?.boostingAndOthers ?? "0.00") <= 0) {
     return "The boosting budget is zero.";
   }
   const on = linked(f);
@@ -110,7 +114,7 @@ function paidWhy(s: Service, f: Facts): string | null {
 }
 
 function contentWhy(f: Facts): string | null {
-  if (marketingFilsOf(f.budgets.contentCreating) <= 0) {
+  if (marketingFilsOf(f.budgets?.contentCreating ?? "0.00") <= 0) {
     return "The content creating budget is zero.";
   }
   return carries(f) ? null
@@ -121,6 +125,7 @@ function why(s: Service, f: Facts, held: ReadonlySet<string>): string | null {
   if (s.id === "always") return null;
   if (agencyOnly(s)) return "The agency's own work: no client has it.";
   if (!s.available) return "The product does not offer this service yet.";
+  if (f.budgets === undefined) return MARKETING_NO_BUDGET;
   const parts = SERVICES.filter((x) => x.partOf === s.id);
   if (parts.length > 0) {
     return parts.some((p) => held.has(p.id)) ? null

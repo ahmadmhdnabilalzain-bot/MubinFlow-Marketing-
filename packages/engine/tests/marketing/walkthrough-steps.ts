@@ -13,7 +13,8 @@ export const PERSON = "Walk Person";
 
 /** The client's approval, as a move or a release carries it. */
 export const clientWords = (date: string) => ({
-  name: "walk-client", role: "Owner", date, proof: "Signed note on file",
+  name: "walk-client", role: "Owner", date,
+  proof: "Tier chosen: standard. Signed note on file",
 });
 
 /** Whether the release itself carries the client's approval. */
@@ -41,7 +42,8 @@ export function moveOfStep(
   const by = s.by as MarketingAgentId;
   switch (s.kind) {
     case "submit": return { kind: "submit", by };
-    case "review": return { kind: "review", by, verdict: "agree", date };
+    case "review": return { kind: "review", by, verdict: "agree", date,
+      note: "Department position: agreed." };
     case "sign-off": return { kind: "sign-off", by, date };
     case "approve": return { kind: "approve", by, date };
     case "return": return { kind: "return", by, date };
