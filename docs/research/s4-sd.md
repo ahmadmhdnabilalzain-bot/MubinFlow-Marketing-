@@ -4,6 +4,8 @@ Read on 6 December 2026 (every address below was read that day unless
 a date is given). Research only: public pages, nothing installed or
 entered. Part SD of `docs/briefs/s4-scouts-stronger-than-any-agency.md`.
 
+The twenty pieces are in `docs/research/s4-sd-pieces.md`.
+
 ## The question
 
 What do the leading agencies in Dubai sell and show, which social
@@ -120,143 +122,6 @@ in dirhams (AED) per month unless stated, read 6 December 2026.
 One guide describes the entry tier as 8 to 12 static posts a month on
 one or two platforms. That tier is the price point to meet first.
 
-## 4. Twenty pieces that earned unusual attention
-
-Selection: Emirates audiences or Emirates-based makers, 2024 to 2026,
-fourteen sectors, drawn from press, awards pages and trade reports.
-Counts are as stated by the named source. "Seen" is what a page shows;
-"Reading" is my inference and is marked so. Nothing is copied; each is
-described in my words. Where a page gave no reason for sharing, it says
-"not found".
-
-1. Pistachio-and-knafeh chocolate bar (food retail, 2024). Hook: a
-   giant filled bar that sells out. Seen: press cite a TikTok of over
-   65 million views, a celebrity video of over a million; slots on
-   Instagram chat and a delivery app, one price. Why: look,
-   scarcity, ASMR eating video, home copies. Learn: a physical
-   product that films well, rationed on purpose.
-   [S14]
-   (9 July 2024).
-2. Aramex Ramadan short film (logistics, 6 March 2025). Hook: two
-   neighbours compete over festive lights and turn out to belong to
-   different faiths. Seen: "over 10 million views in five days",
-   Aramex's own figure. Why: not found beyond "emotional response".
-   Learn: unity framing for a season, fiction not product.
-   [S15]
-3. Careem fake CCTV theft (delivery, 11 September 2025). Hook: a
-   staged clip of a masked person loading a statue into a car,
-   revealed a week later as a stunt for large-item delivery. Seen:
-   980,000 views on the creator's post, 1.9 million on a reposting
-   account, brand says about 2 million and its best cost per
-   thousand; comments pointed at the branded car; police were mentioned.
-   Learn: borrow a creator's account, reveal late; mind the law and the
-   public's trust. [S16]
-4. Careem Quik "fresh" series (quick grocery, 8 October 2025). Hook:
-   "fresh" in many odd forms, delivered in 15 minutes. Seen: eight
-   weeks, 22 creators, outdoor, radio, social; no counts; press says it
-   raised eyebrows. Why: not found. Learn: a word played with, not a
-   claim. [S17]
-5. Careem Beach (delivery, Dubai Lynx outdoor Grand Prix 2025). Hook:
-   a beach umbrella is an address you order to. Seen: counts in
-   section 2. Why: it solved a real annoyance and photographed well
-   (reading). Learn: turn a place into a product surface.
-6. Cabin-crew reunion videos (aviation, 2025 to 2026). Hook: a
-   crew member surprises her family. Seen: press say millions of views
-   and 4 million for one; counts vary by outlet. Why, per press:
-   relatable for expats separated from family. Learn: the staff, not
-   the plane, is the story.
-   [S18]
-   (25 September 2026).
-7. Fake "hotel on a tower" video (aviation, 2025). Hook: a made-up
-   clip of a plane-topped tower. Seen: press reports 36 million views;
-   the airline said it was fabricated. Learn: made content spreads as
-   fast as true content; a brand must watch for fakes of itself and
-   label what it makes. [S19] (search
-   result; page not opened).
-8. Fractional-property comedy (real estate, 1 October 2026). Hook: an
-   invented word explains owning a share of property. Seen: hero video
-   "over 6.3 million views" (brand-sourced, in a sponsored section);
-   creators remade it; the song is on streaming. Why: the confusion
-   is the joke. Learn: a made-up word plus a track gives creators
-   something to remake. [S20]
-9. Dubai summer creator push (tourism, 2025). Hook: creators show
-   indoor and water attractions in summer. Seen: over 6,500 pieces and
-   over 19 million video views (press, unsourced). Why: many voices, one
-   tag. Learn: volume across creators under one tag works for a place,
-   not necessarily for a brand.
-   [S21]
-   (10 August 2025).
-10. Puck "Selfless Shelves" (food, 2024). Hook: jars from Lebanese
-    mothers placed on supermarket shelves under the brand. Seen:
-    Cannes Titanium shortlist, D&AD pencil, Effie Grand Prix; media
-    pickup. Why: not found beyond awards. Learn: the brand gives its
-    shelf away. [S13]
-11. KFC "Bribe Bucket" (fast food, 14 January 2025). Hook: inside a war
-    game, players bribe an opponent with a chicken voucher through
-    proximity voice chat. Seen: Dubai Lynx media Grand Prix; creators
-    got briefcases; no counts. Learn: enter a community by its own
-    mechanics. [S22]
-12. "Highlight Your Balls" (men's health charity, April 2024). Hook:
-    football highlight clips cut at the moment a ball looks like
-    something else, then a self-check reminder. Seen: figures in
-    section 2 are agency-reported. Learn: humour wins attention for a
-    grave subject; a person must check any health claim.
-    [S23]
-13. Toyota "Journey into Herstory" (cars, August 2024). Hook: streets
-    named after Emirati women tell their stories in audio inside a
-    maps app. Seen: Dubai Lynx audio Grand Prix 2025, a Smarties
-    silver; no reach counts. Learn: a utility surface, not an ad slot.
-    [S24]
-14. Lost Camel (development bank, COP28, 2023). Hook: a life-size camel
-    built from desert plastic. Seen: staff collected over 40,000 bottles
-    in one afternoon (bank, via press); outdoor Grand Prix claimed by
-    the bank. Learn: a made object that is also a news event.
-    [S25]
-15. Babyshop "Frequencies of Peace" (retail, 2023 to 2024). Hook: a
-    bedtime lullaby for Syrian children, aired nightly on radio and a
-    streaming service. Seen: awards at Dubai Lynx and One Show; no
-    reach counts. Learn: a product-free act of care, carried by media
-    partners. [S26]
-16. Fathers' Endowment (charity, government, February to March 2025).
-    Hook: a ruler's launch to honour fathers, giving by app. Seen: 3.72
-    billion dirhams from over 277,000 contributors by 28 March
-    (Dubai Media Office, via The National). Why: national occasion,
-    named large donors, easy app route. Learn: social proof from named
-    donors and a counter that moves. [S27]
-17. "Drive Like Your Mum Is in the Car" (road safety, government,
-    2025). Hook: a mother's presence as a conscience, in a four-day
-    teaser with signboards, then a film. Seen: a teaser, film, radio,
-    outdoor; no counts. Learn: a family line works across languages.
-    [S28]
-18. Careem "Dirhams for Delays" (delivery, 2024 to 2025). Hook: money
-    back for late orders. Seen: rivals and users pushed back; a rival
-    chief's public disapproval. Counts: not found. Learn: a rival's
-    reaction is attention, and a promise invites a fight.
-    [S29]
-    (read as search result only; the entry page was empty).
-19. Police officer sweeping a road (public service, 2025). Hook: an
-    officer cleans a road unprompted; the clip circulates. Seen: press
-    say it won hearts; counts not found. Learn: unscripted care from
-    an institution, not a campaign. [S30]
-    (search result only; not opened).
-20. Dubai Metro signboard (public transport, 2025). Hook: a resident
-    filmed a dirty sign; the authority fixed it in 24 hours and
-    honoured him. Seen: press coverage; counts not found. Learn: a
-    visible, fast reply to a citizen is itself the content.
-    [S31]
-
-Sectors covered: food retail, logistics, delivery and quick commerce,
-aviation, real estate, tourism, fast food, health charity, automotive,
-banking, retail, government, public transport, FMCG.
-
-What the twenty share (my reading): one retellable sentence; a real
-object or place at the centre; a way to take part (remake, order,
-give, answer); local texture; a quick reply from an institution.
-
-Risks the pieces show: fakes of a brand (item 7), a stunt that brings
-police into the story (item 3), sponsored articles reporting brand
-counts (item 8), health claims (item 12).
-
 ## 5. Score sheet
 
 Each line: what a client compares, what the strongest show, how to
@@ -288,7 +153,8 @@ measures. Every threshold is my proposal, not a published standard.
 8. Rivals and moments. Strongest: weekly watch, season calendar.
    Measure: a dated note exists each week; slots kept free for what is
    rising; share of slots used.
-9. Reply and community. Strongest: institutional speed (items 19, 20).
+9. Reply and community. Strongest: institutional speed (pieces 19, 20 in
+   the pieces note).
    Measure: median minutes to answer a comment in Arabic and English.
 10. Paid media. Strongest: tested creative, a guarded budget. Measure:
     cost per result against the client's past; budget guard never
@@ -332,18 +198,18 @@ each figure is.
 - Any jury statement for any winner.
 - Team size per account and time to deliver at any leading agency.
 - Any leading agency's retainer or day rate.
-- Independent counts for every figure in section 4; the Contagious
+- Independent counts for every figure in the pieces note; the Contagious
   article body, the LBB and GoodFirms pages (403).
 - Whether the Emirates juries weigh results; the Effies do, the Lynx
   entries show both.
-- The legal rules for a stunt like item 3 and for health or finance
+- The legal rules for a stunt like piece 3 and for health or finance
   adverts: a rule asks what it asks; a qualified person must check it
   for each client.
 
 ## Sources
 
-Each address is split at 76 characters; join the lines with no
-space. Read on 6 December 2026 unless dated otherwise.
+Each address is split over lines; join them with no space.
+Read on 6 December 2026 unless dated otherwise.
 
 - S1 https://campaignme.com/agency/tbwaraad/
 - S2 https://campaignme.com/agency/impact-bbdo/?agency-id=16391
@@ -361,40 +227,3 @@ space. Read on 6 December 2026 unless dated otherwise.
 - S11 https://www.contagious.com/iq/article/careem-beach
 - S12 https://www.adsoftheworld.com/campaigns/highlight-your-balls
 - S13 https://www.adsoftheworld.com/campaigns/selfless-shelves
-- S14 https://www.khaleejtimes.com/food/found-only-in-uae-this-viral-pista
-    chio-kunafa-chocolate-is-the-talk-of-the-town
-- S15 https://thebrandberries.com/10-million-views-and-counting-aramex-del
-    ivers-hope-and-harmony-this-ramadan-with-viral-share-the-light-campa
-    ign/
-- S16 https://campaignme.com/masked-individuals-caught-on-cctv-loading-car
-    eem-box-xl-in-marketing-stunt/
-- S17 https://campaignme.com/careem-quik-gets-cheeky-showing-how-fresh-in-
-    many-forms-arrives-in-15-minutes/
-- S18 https://gulfnews.com/uae/10-emirates-crew-moments-that-went-viral-fr
-    om-tearful-reunions-to-surprise-proposals-1.500687365
-- S19 https://aviationa2z.com/?p=112456
-- S20 https://gulfnews.com/gn-focus/company-news/how-prypco-blocks-habba-h
-    abba-is-taking-over-the-internet-on-its-hero-video-1.500732279
-- S21 https://gulfnews.com/uae/dubai-shines-as-top-summer-destination-with
-    -dubaidestinations-campaign-success-1.500228677
-- S22 https://www.adsoftheworld.com/campaigns/bribe-bucket
-- S23 https://www.adweek.com/creativity/the-testicular-cancer-society-hija
-    cks-soccer-highlights-to-encourage-self-exams/
-- S24 https://campaignme.com/emirati-womens-day-al-futtaim-toyota-campaign
-    -reveals-stories-behind-dubais-iconic-streets/
-- S25 https://gulfnews.com/uae/environment/whats-a-camel-doing-at-the-cop2
-    8-technology-and-innovation-hub-1.99885707
-- S26 https://lbb.lbbonline.com/news/world-without-walls-babyshop-sends-un
-    ited-message-to-the-middle-east
-- S27 https://www.thenationalnews.com/news/uae/2025/03/28/sheikh-mohammed-
-    announces-fathers-endowment-campaign-total-of-more-than-dh372-billio
-    n
-- S28 https://gulfnews.com/uae/transport/what-is-drive-like-your-mum-is-in
-    -the-car-campaign-in-dubai-1.500505419
-- S29 https://arabianbusiness.com/industries/transport/careem-goes-to-war-
-    with-talabat-slams-delivery-giant-for-rider-safety-pay-working-condi
-    tions
-- S30 https://www.khaleejtimes.com/uae/rak-police-officer-clean-road-viral
-    -video-wins-hearts
-- S31 https://www.khaleejtimes.com/uae/rta-fixes-dirty-dubai-metro-signboa
-    rd-24-hours-expat-honoured
