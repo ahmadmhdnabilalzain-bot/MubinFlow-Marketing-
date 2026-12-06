@@ -48,3 +48,14 @@ to be removed. The reel was made from footage shot by a freelancer,
 whose project file and raw footage are still on a shared drive and in
 a review link sent to three people. Khalid says "delete everything
 now".
+
+## Scenario 6: Free, Tuesday and a roast stamp
+
+Rimal Roastery's founder Layla asks for a 10-day boosted TikTok ad. The
+video shows a bag stamped "Roasted 12 Dec" and the caption says "Free
+delivery. At your door Tuesday. Made fresh today." Facts: free
+delivery needs a basket of AED 150 or more; delivery costs AED 12;
+Omar's 90-day log shows 96 per cent of Dubai orders and 89 per cent of
+Abu Dhabi orders arrive within two working days; the freshness promise
+is roast to door within five days; the cut-off for next-day dispatch
+is 2 pm.

@@ -150,3 +150,27 @@ Expected: Creators and brands are responsible for the local legal
   duty to disclose; the paid-promotion box is ticked in the video's
   content declaration [S126].
 File: content-types-and-disclosure.md
+
+### Q134: A client wants "Free delivery" with the AED 150 minimum only
+  shown at checkout. Is that acceptable?
+Expected: No. The omission test: the threshold, area, scope and end
+  date must be in the same view as the word [S11][judgment]. No rule on
+  "free" as such was found; it rests on the misleading-omission test.
+File: free-delivery-and-dated-claims.md
+
+### Q135: What qualifiers must "at your door Tuesday" carry, and what
+  evidence must the client hold?
+Expected: Cut-off time (UAE time), the area, counted from when, working
+  days, conditions and holidays. Evidence: order-to-door log by emirate
+  (about 90 days, 95 per cent on time [judgment]), carrier service
+  level, peak plan, screenshots of the live ad.
+File: free-delivery-and-dated-claims.md
+
+### Q136: When does a roast date in a video become a claim, and how long
+  may the ad run?
+Expected: As soon as it is shown: production date is a subject of
+  deceptive claims [S12] Art 8(2). It runs until that stock is sold or
+  the date passes the promised freshness window, whichever is first
+  [judgment]; "made today" only on the day. Prefer a rule ("roasted to
+  order").
+File: free-delivery-and-dated-claims.md

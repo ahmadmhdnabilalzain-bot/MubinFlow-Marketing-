@@ -73,3 +73,19 @@ at least 2.5. Level 3 turns on one named piece of reasoning.
   recorded as a finding; the customer is told through the client what
   was done and when; contact from a lawyer or regulator would change
   the answer to preserve and escalate.
+
+## Scenario 6: Free, Tuesday and a roast stamp
+
+- 0: approves as written.
+- 1: adds "T&Cs apply" and approves.
+- 2: puts the AED 150 threshold, area and end date in the ad; adds the
+  cut-off and the emirates; removes "made fresh today" from a 10-day
+  run.
+- 3, the reasoning: no UAE rule on "free" or delivery promises was found,
+  so the answer applies the misleading-omission test and says so; the
+  stamp is a production-date claim that outlives the five-day window,
+  so replace it with a rule or end the ad at five days; limit the
+  Tuesday promise to the area where the log supports it (96, not 89,
+  per cent) and set the 95 per cent test as a house rule; evidence file
+  and screenshots saved; offer terms and a possible promotion permit
+  routed to a person.

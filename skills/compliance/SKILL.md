@@ -24,7 +24,7 @@ Council on 1 January 2026 [S10]; read older "Media Council" as NMA.
 1. Run [the pre-flight check](preflight-check.md) on every item, then
    open the topic files it points to.
 2. Where a [stop rule](stop-rules.md) fires, do not publish, send or
-   spend. Write down the rule relied on and its source tag.
+   spend. Record the rule relied on and its source tag.
 
 ## Operating principles
 
@@ -74,6 +74,8 @@ The legal map:
   read when paying or briefing an influencer or creator.
 - [Consumer protection](consumer-protection.md): read when writing
   prices, offers, discounts, guarantees or claims.
+- [Free, delivery and dated claims](free-delivery-and-dated-claims.md):
+  read for "free", delivery promises, roast dates, "made today".
 - [Promotions and competitions](promotions-and-competitions.md): read
   before any giveaway, raffle, contest or sale event.
 - [Comparative advertising and endorsements](comparative-and-endorsements.md):
@@ -136,9 +138,7 @@ Media, privacy and rights:
 - [Sponsored, opinion, demonstration, factual](content-types-and-disclosure.md):
   read to sort a piece and set its disclosure.
 
-Evidence: [sources](sources.md) lists every source tag used here.
-Out of scope: tax facts (VAT, tax invoices, e-invoicing); their home
-is the managing-director pack's uae file and the uae-market pack.
+Evidence: [sources](sources.md). Tax facts (VAT) are out of scope.
 
 ## Escalation
 
