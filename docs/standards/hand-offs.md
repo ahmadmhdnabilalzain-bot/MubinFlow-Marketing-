@@ -1,6 +1,6 @@
 # Standard: hand-offs, sign-off and release
 
-Version 5, 2026-12-06. It adds to `docs/standards/knowledge-pack.md`
+Version 6, 2026-12-06. It adds to `docs/standards/knowledge-pack.md`
 and wins where the two differ. It exists because 25 packs were written
 apart and must now read as one agency. The agent files, the artifact
 schemas and the workflow of stage 2 are built from these rules.
@@ -112,7 +112,7 @@ before its own sections, and the examples carry it filled in:
 - Sign-off: `<agent-id>`, <date>
 - Approval: `<agent-id>`, <date>
 - Client approval: <name and role>, <date>, <where the proof is>
-- Release: <who>, <date>, level <n> | standing release <name>
+- Release: <who>, <date>, level <n>, standing release <name>
 ```
 
 Lines that do not apply to an artifact are left out, not left blank:
@@ -120,10 +120,16 @@ no `Sign-off` line when `signOff` is null, no `Client approval` or
 `Release` line for an artifact that stays inside the agency. More
 exactly:
 
+- `Version` is a whole number: v1, v2. A date is YYYY-MM-DD wherever
+  a document gives one, in the header, in tables and in fields; where
+  a template asks for a time it follows the date as HH:MM.
 - `Status` uses only the six words above; a template lists the ones
-  that can apply to it and no other word.
+  that can apply to it and no other word. `released` is listed only
+  when the template has a `Release` line.
+- `Release` always gives the level the client was at; the name of a
+  standing release follows it only when one covers the document.
 - `Built from` names artifacts the author consumes, reviews, signs or
-  wrote itself, by id. Other material (exports, call notes) is named
+  wrote itself, by id, each with its version. Other material (exports, call notes) is named
   in plain words after the ids.
 - `Reviews` appears only when `org/artifacts.json` lists reviewers for
   the artifact, and names only those agents. A reviewer who is not
@@ -150,7 +156,12 @@ It ends with these two sections, with exactly these names:
 
 Risks, decisions still open and dependencies are rows of Open items.
 Notes for the next role are rows of Hand-off. A template keeps no
-other section for either.
+other section for either. In both tables an owner or a receiver is an
+agent id, `client`, or a named person with their role, never an
+abbreviation; `all` is a receiver only when the catalogue's consumers
+are all agents. `Due` and `By` hold a date, or a dash when no date can
+be set yet: a matter that recurs ("weekly") is not an open item and
+belongs in the body.
 
 A template and its examples are one contract:
 
@@ -162,7 +173,10 @@ A template and its examples are one contract:
   the same order, adds none and omits none. A section that does not
   apply to the client says "Not applicable:" and why.
 - Every field the template names is filled in the example, with a
-  value, or with "Not known:" and how it will be found. A date is a
+  value, or with "Not known:" and how it will be found. That holds for
+  every row of a table: each column the template names has a value in
+  each row, and a cell is a dash only where the template says the
+  column may be empty. A date is a
   date, an amount is an amount with its currency, a named owner is an
   agent id or a named person's role.
 - The body's sections hold the artifact's content only. The frame's
