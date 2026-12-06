@@ -1,6 +1,6 @@
 # Standard: hand-offs, sign-off and release
 
-Version 4, 2026-12-06. It adds to `docs/standards/knowledge-pack.md`
+Version 5, 2026-12-06. It adds to `docs/standards/knowledge-pack.md`
 and wins where the two differ. It exists because 25 packs were written
 apart and must now read as one agency. The agent files, the artifact
 schemas and the workflow of stage 2 are built from these rules.
@@ -42,7 +42,8 @@ Two consequences:
 - **Protective action**: an action that only reduces what goes out.
   It needs no release at any level and is never delayed: honouring an
   unsubscribe or a do-not-contact request at once; taking down a
-  broken page or form; a **safe stop**, where the agent that owns a
+  broken page or form; rolling a site back to the last version a
+  person released; a **safe stop**, where the agent that owns a
   live channel pauses its own live activity because a stop rule in
   its pack tripped (a spend limit passed, a failing automation, a
   policy problem). The agent logs it and tells its manager and the
@@ -68,7 +69,7 @@ restoring a person's consent; a contract term or a price; a change of
 an internal procedure that widens a release level, a limit or a
 standing release.
 
-Three rulings where packs differed:
+Five rulings where packs differed:
 
 - The client hears from the agency through the account manager only.
   A routine status update or report goes out under a standing release
@@ -80,6 +81,14 @@ Three rulings where packs differed:
 - Moving work to a freelancer spends money: it is covered at level 2
   by a standing release that names the freelancers, the rate, the
   monthly hour limit and the end date; otherwise a person releases it.
+- Building something inside a client's account in a paused or
+  unpublished state (a paused campaign, a draft post, a staging page)
+  is preparation, not a release: nothing is public, spent or sent.
+  Agents do it from level 1; at level 0 a person does it. Switching it
+  on is the release.
+- A one-off send to a list (email, WhatsApp, SMS) is released by a
+  person at every level. Only a flow a person approved runs under a
+  standing release.
 
 A pack's `## Acting alone` section places every action in one of four
 columns: alone; inside a standing release; prepared for a person's
