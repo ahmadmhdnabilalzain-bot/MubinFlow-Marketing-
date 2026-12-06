@@ -5,11 +5,12 @@ import {
 import { seededHost } from "./kit";
 
 const PORTS = ["audit", "clock", "connector", "files", "finance", "identity",
-  "media", "notify", "payments", "people", "rates", "runner", "secrets",
+  "media", "notify", "payments", "people", "publicFigures", "rates",
+  "runner", "secrets",
   "store", "viewer"];
 
 describe("a whole in-memory host", () => {
-  it("wires all fifteen ports in one call", () => {
+  it("wires all sixteen ports in one call", () => {
     const host = marketingMemoryHost();
     expect(Object.keys(host.ports).sort()).toEqual(PORTS);
     expect(MARKETING_COLLECTION_NAMES.length).toBeGreaterThan(40);
