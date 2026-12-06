@@ -61,8 +61,9 @@ Say "estimate" on every one of these in client documents.
 - Under Article 3 of Cabinet Resolution 27 of 2024, a public holiday
   that falls on a weekend or on another holiday cannot be transferred
   to another day [S1]. The page names no holiday that may be moved;
-  which ones the Cabinet may shift is [unverified], do not quote it. The 2026 moves of the Hijri New Year
-  and the Prophet's Birthday were announced by the Cabinet case by case
+  which ones the Cabinet may shift is [unverified], do not quote
+  it. The 2026 moves of the Hijri New Year and the Prophet's
+  Birthday were announced by the Cabinet case by case
   [S3][S4]: wait for the announcement before planning a moved day
   [judgment]. Press explainers on transfers [S2][S5] may describe
   older practice: where they differ, follow S1 [judgment].
