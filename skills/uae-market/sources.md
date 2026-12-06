@@ -489,3 +489,11 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: S
 - supports: Dubai population 3.825m end 2024; daytime inflow
+## S62
+- title: 85 Percent of UAE Residents Want Businesses to Use WhatsApp
+- publisher: Communicate Online (reporting a Zbooni survey run by YouGov)
+- url: https://communicateonline.me/news/85-percent-of-uae-residents-want-businesses-to-use-whatsapp/
+- published: 2024-02-12
+- retrieved: 2026-12-06
+- tier: X
+- supports: WhatsApp preference for contacting businesses, 1,000 UAE residents

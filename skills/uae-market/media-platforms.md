@@ -24,9 +24,13 @@ active users [S22].
 - Snapchat is flat (5.13m in 2025) and covers about 45% of the
   population, a mid-tier channel here [S23][S22]. It is much stronger in
   Saudi Arabia: see [neighbouring markets](neighbouring-markets.md).
-- WhatsApp and Telegram publish no ad reach; a UAE share on a primary
-  page was not found [unverified]. WhatsApp is still the default
-  messaging channel for enquiries [judgment].
+- WhatsApp and Telegram publish no ad reach, and no primary UAE share
+  was found [unverified]. A 2024 survey commissioned by an e-commerce
+  vendor (1,000 UAE residents, run by YouGov) found 85% would prefer to
+  contact businesses on WhatsApp, 65% had used it for an enquiry in the
+  past year, against 55% for call centres and 48% for email, and 87%
+  want a real person over a chatbot [S62]. Vendor-commissioned and two
+  years old: use it as direction, not as a benchmark.
 
 Decision rule: pick TikTok and Instagram for reach to under-35
 residents, LinkedIn for B2B, Google for intent, and test Snapchat only
