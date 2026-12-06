@@ -89,6 +89,58 @@ daily subset every day (marked D).
 27. The measurement plan is current: events, parameters and owners match
     what is live.
 
+## Tolerances (the one reference for all packs)
+
+Each line: the two figures compared; the tolerance; when a wider gap is
+expected; what to do above the tolerance. All tolerances are [judgment]
+and apply to a full month or a full week, never a single day.
+
+- **Platform export total against the platform's own screen total**:
+  0.5 percent. Wider: the export ran before late conversions or
+  adjustments settled. Above it: re-pull, check date range, time zone
+  and filters; if it persists, report the platform as the source of
+  record and note the gap.
+- **Platform spend against the invoice or card statement**: 2 percent.
+  Wider: tax, currency conversion, credits, billing-threshold timing,
+  invoices that straddle a month end. Above it: collect the missing
+  invoices and credit notes, check currency; above 5 percent, tell the
+  account manager before reporting spend.
+- **Order value in analytics against the order system**: 2 percent.
+  Wider: shipping or tax included in value, discounts, refunds. Above
+  it: check how `value` is built ([event taxonomy](event-taxonomy.md)).
+- **Server events against orders (or confirmed leads)**: 5 percent.
+  Wider: events for unpaid or later-cancelled orders. Above it: find
+  the missing or extra sends in the server log.
+- **De-duplicated platform total against orders**: 5 percent over the
+  order system and up to 1.1 times the larger source (see
+  [server-side events](server-side-and-dedup.md)). Above it: partial
+  failure of de-duplication.
+- **Analytics purchases against orders**: 10 percent under. Wider:
+  consent loss, blockers, cash-on-delivery confirmation flows, failed
+  payment returns. Above it: audit tags and the consent banner; above
+  25 percent treat tracking as broken and make no budget decision from
+  it.
+- **Analytics leads or bookings against the CRM or booking system**: 15
+  percent. Wider: phone and WhatsApp leads with no form, duplicates,
+  spam filtered out in the CRM. Above it: add call and chat tracking;
+  de-duplicate; compare per source.
+- **Platform-claimed conversions against orders (all platforms added)**:
+  up to 1.3 times the orders. Wider: long windows, view-through credit,
+  overlapping channels. Above 1.3: check windows and duplicates; any
+  single platform claiming more than the orders is a fault (see
+  [attribution](attribution.md)).
+- **Sessions against ad clicks (same period, same channel)**: sessions
+  at least 80 percent of clicks. Wider gap: slow landing pages,
+  in-app browsers, redirects, consent-blocked tags, invalid clicks.
+  Below 80 percent: test page speed and redirects; below 70 percent
+  treat as a tracking or page fault.
+- **Link clicks against landing page views (Meta)**: landing page
+  views at least 80 percent of link clicks. Wider: slow pages. Same
+  actions as for sessions.
+- **Daily lead counts against the ad platform's own count**: 10 percent
+  over a week. Above it: check counting method (every or one) and
+  duplicate firing ([KPIs: traffic and conversion](kpi-traffic-conversion.md)).
+
 ## Result
 
 Mark each item pass, fail or not applicable. Any fail on items 1 to 6

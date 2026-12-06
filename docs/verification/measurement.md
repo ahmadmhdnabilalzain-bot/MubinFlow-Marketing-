@@ -5,7 +5,7 @@ Date: 2026-12-06. Branch: `claude/kb-measurement`.
 ## What was built
 
 A shared pack at `skills/measurement/`: an entry file with router, 17
-topic files, `sources.md` (124 sources), and 37 questions with expected
+topic files, `sources.md` (118 sources), and 39 questions with expected
 answers in `evals/measurement/questions.md`.
 
 ## Coverage map
@@ -30,8 +30,7 @@ answers in `evals/measurement/questions.md`.
 ## Checks
 
 - `node tools/validate-pack.mjs skills/measurement`: all checks pass
-  except the `length` check on `sources.md`, a known and accepted
-  exception
+
 - `node tools/check-lines.mjs`: PASS
 
 ## Method

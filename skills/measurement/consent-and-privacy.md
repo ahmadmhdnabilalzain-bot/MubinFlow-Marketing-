@@ -9,40 +9,16 @@ Use when planning tracking, consent banners, hashing of customer data,
 messaging lists, or when numbers fall and consent or browsers may be
 the cause.
 
-## The legal frame in brief (UAE)
+## The law: one home
 
-- The federal personal data protection law (Federal Decree-Law 45 of
-  2021) generally bars processing personal data without the data owner's
-  consent, with listed exceptions such as performing a contract and
-  legal claims. It covers processing by electronic means in or outside
-  the UAE, and took effect on 2 January 2022 [S42][S43].
-- Personal data includes names, voice, images, identity numbers, online
-  identifiers and location [S43]. Treat cookie and device identifiers,
-  email and phone numbers as personal data in the tracking plan
-  [judgment].
-- Rights named include access, correction, restriction, objection
-  (including to direct marketing) and protection from solely automated
-  decisions [S43].
-- The UAE Data Office is named as the federal data regulator [S42].
-  Executive regulations had not been published as of the sources read
-  (a law-firm guide dated January 2025; a later guide reported the same)
-  [S43]; a federal authority for AI and data was announced in June 2026
-  and may absorb the Data Office [unverified: snippet only]. Check the
-  current position with the compliance pack before advising.
-- Free zones keep their own regimes: the DIFC and ADGM have separate data
-  protection laws [S43]. A client in a free zone (Tharwa is in one) may be
-  under that regime for its own processing.
-- Electronic marketing messages: the telecom regulator's policy on
-  unsolicited electronic communications requires opt-in consent unless
-  an annex says otherwise, consent that is clear, transparent and
-  recordable, and an unsubscribe route in every marketing message
-  [S44]. Consent obtained through silence is not valid [S44]. The mobile
-  annex bars marketing text messages between 9 pm and 7 am and expects
-  consent evidence on request [S45]. These policies bind licensees
-  (operators); whether they bind an advertiser sending its own email was
-  not clear from the text [unverified]. Treat them as the standard to
-  meet and confirm with counsel. No regulator text on WhatsApp marketing
-  was found [unverified].
+The law, the regulators and the rules for consent and for marketing
+messages are in the compliance pack, not here: see its data protection
+file and its electronic marketing file through
+[compliance](../compliance/SKILL.md). This pack states no legal position
+and no regulator status. What follows is the measurement consequence.
+
+Treat cookie and device identifiers, email addresses and phone numbers
+as personal data in the tracking plan [judgment].
 
 What this means for measurement:
 1. Record the lawful basis and consent for each identifier collected, and
@@ -144,7 +120,7 @@ counsel before acting.
 
 ## Failure modes
 
-- A banner released without tag testing: all ad conversions vanish for
+- A banner launched without tag testing: all ad conversions vanish for
   the opted-out share; a fall in conversions on the launch day is a
   tracking problem first.
 - Hashing without consent: hashed email is still personal data

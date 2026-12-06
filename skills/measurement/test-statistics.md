@@ -60,6 +60,19 @@ lifted the rate by 20 percent relative, to 4.8 percent. delta = 0.008.
    change on evidence from larger studies; or judge by a before-and-after
    with caveats. State the choice and the reason.
 
+### House figure for sample size
+
+The house figure is this formula at two-sided 5 percent significance,
+80 percent power and unpooled variances. Worked case: 10.2 to 13.2
+percent (a 3-point lift): n = 7.849 x (0.102 x 0.898 + 0.132 x 0.868) /
+0.03^2 = 1,798 per variation. Quote 1,798; do not also quote a
+calculator's number. A calculator can differ because it is set to
+one-sided (about 1,416 here), to 90 percent power (about 2,407), uses
+pooled variance (about 1,802) or adds a continuity correction (about
+1,864), or reads the lift as relative rather than absolute. Rerun it at
+the house settings before comparing; if it still differs, say which
+setting differs and keep 1,798.
+
 Other values: baseline 10 percent with a 20 percent lift needs about
 3,838 per group; baseline 2 percent with a 20 percent lift needs about
 21,106 per group (both computed with the formula). Lower baselines need
@@ -172,11 +185,14 @@ analysis after a flat result is a search for noise.
 If a test is meant to split 50/50 and the observed split differs by more
 than chance allows, the data are broken, and the result cannot be
 trusted. Check with a chi-square goodness-of-fit test [S106][S107].
-Microsoft Research fails an experiment at p below 0.0005, which it calls
-conservative [S106]. Other tools use 0.001 or 0.01 [unverified:
-search results only]; the pack's default is 0.0005, and any value
-below 0.001 is a hard stop. If you cannot open the source, the rule
-still stands: a split that far from plan is not chance.
+Microsoft Research fails an experiment at p below 0.0005, which it
+calls conservative [S106]; other tools use 0.001 or 0.01 [unverified:
+search results only].
+
+**The rule (default, one sentence): do not read a test result when the
+sample-ratio p-value is below 0.001; between 0.001 and 0.01, flag it,
+find the cause and recheck before any decision, reading the result only
+as provisional; at 0.01 or above, carry on.** [judgment]
 
 ### Worked example 4
 
@@ -184,7 +200,8 @@ Planned 50/50; observed 50,000 control and 48,800 variant (98,800).
 - Expected 49,400 each.
 - Chi-square = (50,000 - 49,400)^2 / 49,400 + (48,800 - 49,400)^2 /
   49,400 = 7.29 + 7.29 = 14.57 with 1 degree of freedom.
-- p = 0.00013, below 0.0005: SRM alarm.
+- p = 0.00013, below 0.001: stop. (A p of about 0.003 would be
+  flagged and rechecked, not stopped.)
 Do not read the result. Look for causes: bucketing or identifier faults,
 a redirect in one arm that drops visitors, tag firing differing by arm,
 log joins, filters applied to one arm, uneven ramp-up [S106]. Fix,
