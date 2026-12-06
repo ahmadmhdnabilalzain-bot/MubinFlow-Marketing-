@@ -19,6 +19,7 @@ The block below is the whole structure; an example repeats its headings.
 - Sign-off: `performance-lead`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
 - Release: <who>, <YYYY-MM-DD>, level <n> | standing release <name>
+  (a standing release only for a message inside an approved flow)
 
 ## Campaign
 - Campaign id and name; channel (email, WhatsApp, SMS or mixed).
@@ -51,7 +52,7 @@ The block below is the whole structure; an example repeats its headings.
 ## Send plan
 - Schedule, throttling and time zone (Asia/Dubai); frequency-cap check.
 - Release gate: audience size above which a person releases the send,
-  the named releaser or the standing release that covers it.
+  the named releaser, or the approved flow's standing release.
 - Stop rules: complaint, bounce or error thresholds that stop the send;
   safe stop: log it and tell the performance lead; restart is a release.
 - Holdout: size in per cent, or "Not applicable:" and why.
