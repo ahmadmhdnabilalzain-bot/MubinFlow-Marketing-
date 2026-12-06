@@ -2,16 +2,20 @@
 // port, applied once by its own id (a stored record, written in the
 // same transaction as its effect), and never trusted for an amount.
 // The stored charge is the truth; a disagreement is a notice.
+import { MarketingCharge, MarketingPaymentEventKind }
+  from "@payroll/contract";
 import {
-  MarketingCharge, MarketingPaymentEventKind, type MarketingProcessedEvent,
-} from "@payroll/contract";
-import { marketingMoneyToFils } from "@payroll/engine/marketing";
+  marketingEventEffect, marketingMoneyToFils, type MarketingEventEffect,
+  type MarketingEventKind,
+} from "@payroll/engine/marketing";
 import { marketingOk } from "../ports";
 import {
   marketingAuditNow, marketingDoor, marketingNow, marketingTellOperator,
   marketingTellUser, MARKETING_METER_ACTOR,
 } from "./common";
-import { marketingInvoiceFor } from "./billing-invoice";
+import {
+  marketingInvoiceFor, marketingIssuedNumbers,
+} from "./billing-invoice";
 import { MarketingEventIn } from "./input";
 import {
   marketingBillingRefuse, type MarketingBillingAnswer,
@@ -19,12 +23,9 @@ import {
 } from "./billing-types";
 
 type Env = MarketingBillingEnv;
-type Effect = MarketingProcessedEvent["effect"];
 type Found = { client: string; charge: MarketingCharge; version: number };
 type Out = MarketingBillingAnswer<{ applied: boolean;
   notice: string | null; inForce?: boolean }>;
-type Plan = { effect: Effect; notice: string | null;
-  next?: MarketingCharge; drop?: boolean };
 
 async function locate(e: Env, ref: string): Promise<Found | null> {
   const all = await e.ports.store.operatorViewClientIds();
@@ -61,99 +62,84 @@ export async function marketingHandleEvent(e: Env, input: unknown):
   return judge(e, found, id, kind.data);
 }
 
-function plan(kind: string, c: MarketingCharge, same: boolean,
-  theirs: string | null, invoice: MarketingCharge["invoice"] | null): Plan {
-  if (!same) return { effect: "mismatch", notice: "amount-mismatch" };
-  if (kind === "dispute.opened") {
-    return { effect: "noticed", notice: "charge-disputed" };
-  }
-  if (kind === "dispute.closed") return { effect: "none", notice: null };
-  if (kind === "charge.succeeded") {
-    if (c.state === "pending" && theirs === "succeeded" && invoice) {
-      return { effect: "succeeded", notice: null,
-        next: { ...c, state: "succeeded", invoice } };
-    }
-    return c.state === "succeeded" || c.state === "refunded"
-      ? { effect: "none", notice: null }
-      : { effect: "noticed", notice: "charge-disagrees" };
-  }
-  if (kind === "charge.failed") {
-    return c.state === "pending"
-      ? { effect: "failed", notice: null, drop: true,
-        next: { ...c, state: "failed" } }
-      : c.state === "failed" ? { effect: "none", notice: null }
-        : { effect: "noticed", notice: "charge-disagrees" };
-  }
-  return c.state === "refunded" ? { effect: "none", notice: null }
-    : { effect: "noticed", notice: "refund-outside" };
-}
-
-async function judge(e: Env, f: Found, id: string, kind: string): Promise<Out> {
+async function judge(e: Env, f: Found, id: string, kind: MarketingEventKind):
+  Promise<Out> {
   const seen = await e.ports.payments.readCharge(f.client,
     f.charge.providerRef);
   const same = seen.ok && marketingMoneyToFils(seen.charge.amount)
     === marketingMoneyToFils(f.charge.amount);
-  const [day, s] = await Promise.all([e.ports.clock.localDate(),
-    e.settings()]);
-  const invoice = day.ok ? marketingInvoiceFor({ chargeId: f.charge.id,
-    gross: f.charge.amount, date: day.date, tax: s.tax }) : null;
-  const p = plan(kind, f.charge, same,
-    seen.ok ? seen.charge.state : null, invoice);
+  const p = marketingEventEffect({ kind, stored: f.charge.state,
+    provider: seen.ok ? seen.charge.state : null, sameAmount: same });
   const who = await payer(e, f.client, f.charge.id);
   const done = await apply(e, f, id, kind, p);
   if (!done.ok) return done;
   if (!done.fresh) return marketingOk({ applied: false, notice: null });
-  await after(e, f, p, who);
+  await after(e, f, p, who, done.paid);
   if (p.effect === "mismatch") {
     return marketingBillingRefuse("amount-mismatch",
       "the provider's amount is not the stored one");
   }
   return marketingOk({ applied: true, notice: p.notice,
-    ...(p.next ? { inForce: p.effect === "succeeded" } : {}) });
+    ...(p.next ? { inForce: p.next === "succeeded" } : {}) });
 }
 
-async function apply(e: Env, f: Found, id: string, kind: string, p: Plan):
-  Promise<MarketingBillingAnswer<{ fresh: boolean }>> {
+async function apply(e: Env, f: Found, id: string, kind: string,
+  p: MarketingEventEffect): Promise<MarketingBillingAnswer<{
+  fresh: boolean; paid: MarketingCharge | null }>> {
   const now = await marketingNow(e.ports);
-  if (!now.ok) return marketingBillingRefuse("no-clock", now.message);
+  const [day, s, known] = await Promise.all([e.ports.clock.localDate(),
+    e.settings(), marketingIssuedNumbers(e.ports.store)]);
+  if (!now.ok || !day.ok) {
+    return marketingBillingRefuse("no-clock", "no clock");
+  }
   const { client } = f;
   const mark = { id, client, providerRef: f.charge.providerRef, kind,
     effect: p.effect, processedAt: now.instant };
-  const tx = await e.ports.store.transaction(client, async (s) => {
-    const m = await s.create(client, "processed-event", mark);
-    if (!m.ok) return m;
-    if (!p.next) return marketingOk();
-    const w = await s.replace(client, "charge",
-      MarketingCharge.parse(p.next), f.version);
-    if (!w.ok || !p.drop) return w;
-    const plans = await s.list(client, "plan-approval",
+  let paid: MarketingCharge | null = null;
+  const tx = await e.ports.store.transaction(client, async (st) => {
+    const m = await st.create(client, "processed-event", mark);
+    if (!m.ok || !p.next) return m;
+    const cur = await st.get(client, "charge", f.charge.id);
+    if (!cur.ok || cur.record.state !== "pending") return cur;
+    const mine = await st.list(client, "charge");
+    const invoice = p.next === "succeeded" ? marketingInvoiceFor({
+      numbers: [...known, ...(mine.ok ? mine.records.flatMap(
+        (x) => x.record.invoice?.number ?? []) : [])],
+      gross: cur.record.amount, date: day.date, tax: s.tax,
+      issuer: s.operatorClient }) : null;
+    const next = MarketingCharge.parse({ ...cur.record, state: p.next,
+      ...(invoice ? { invoice } : {}) });
+    const w = await st.replace(client, "charge", next, cur.version);
+    if (!w.ok) return w;
+    paid = next;
+    if (p.next !== "failed") return w;
+    const plans = await st.list(client, "plan-approval",
       (a) => a.charge === f.charge.id);
     for (const a of plans.ok ? plans.records : []) {
-      await s.remove(client, "plan-approval", a.record.id, a.version);
+      await st.remove(client, "plan-approval", a.record.id, a.version);
     }
     return w;
   });
-  if (tx.ok) return marketingOk({ fresh: true });
-  if (tx.code === "exists") return marketingOk({ fresh: false });
+  if (tx.ok) return marketingOk({ fresh: true, paid });
+  if (tx.code === "exists") return marketingOk({ fresh: false, paid: null });
   return marketingBillingRefuse("store-failed", tx.message);
 }
 
-async function after(e: Env, f: Found, p: Plan,
-  who: Awaited<ReturnType<typeof payer>>): Promise<void> {
+async function after(e: Env, f: Found, p: MarketingEventEffect,
+  who: Awaited<ReturnType<typeof payer>>, paid: MarketingCharge | null):
+  Promise<void> {
   const { client, charge } = f;
   if (p.notice) {
     await marketingTellOperator(e.ports, client, [p.notice, charge.id]);
   }
   await marketingAuditNow(e.ports, client, MARKETING_METER_ACTOR, "charge",
     [charge.id]);
-  if (p.effect !== "succeeded" && p.effect !== "failed") return;
-  if (!who) return;
+  if (!p.next || !who) return;
   await marketingTellUser(e.ports, client, who,
-    p.effect === "failed" ? "failure-notice" : "to-read",
-    [p.effect === "failed" ? "charge-failed" : "charged", charge.id]);
-  if (p.effect === "succeeded") {
-    await e.ports.finance.record(client,
-      { kind: "charge", charge: p.next as MarketingCharge });
+    p.next === "failed" ? "failure-notice" : "to-read",
+    [p.next === "failed" ? "charge-failed" : "charged", charge.id]);
+  if (p.next === "succeeded" && paid) {
+    await e.ports.finance.record(client, { kind: "charge", charge: paid });
   }
 }
 

@@ -51,8 +51,10 @@ describe("billing: plan approval", () => {
     async () => {
       const r = await rig();
       const all: any[] = await Promise.all([go(r), go(r), go(r)]);
-      expect(all.every((x) => x.ok)).toBe(true);
-      expect(all.filter((x) => !x.already)).toHaveLength(1);
+      expect(all.filter((x) => x.ok && !x.already)).toHaveLength(1);
+      expect(all.filter((x) => !x.ok).every(
+        (x) => x.code === "charge-pending")).toBe(true);
+      expect(await go(r)).toMatchObject({ ok: true, already: true });
       expect(r.host.test.payments.effects()).toBe(1);
       expect(await count(r, "charge")).toBe(1);
       expect(await count(r, "plan-approval")).toBe(1);
@@ -113,8 +115,11 @@ describe("billing: plan approval", () => {
       const a: any = await go(r, { standingReleases:
         ["released-content-calendar-2026-12"] });
       expect(a).toMatchObject({ ok: false, code: "declined" });
-      for (const c of ["plan-approval", "charge", "standing-release",
+      for (const c of ["plan-approval", "standing-release",
         "standing-usage"]) expect(await count(r, c)).toBe(0);
+      const ch: any = await r.host.ports.store.list(r.client, "charge");
+      expect(ch.records.map((x: any) => x.record.state))
+        .toEqual(["failed"]);
       expect(r.books).toHaveLength(0);
       expect((await inbox(r))[0].refersTo).toContain("charge-failed");
       expect(await r.billing.planInForce({ client: r.client,
@@ -147,7 +152,8 @@ describe("billing: plan approval", () => {
     expect(r.host.test.payments.effects()).toBe(1);
     expect(await count(r, "plan-approval")).toBe(1);
   });
-  it("charges nothing for a zero content budget", async () => {
+  it("stores a zero content budget plan, in force, with no charge",
+    async () => {
     const r = await rig();
     const cur: any = await r.host.ports.store.get(r.client,
       "period-budget", "2026-12");
@@ -159,6 +165,15 @@ describe("billing: plan approval", () => {
     expect(r.host.test.payments.effects()).toBe(0);
     expect(await count(r, "charge")).toBe(0);
     expect(r.books).toHaveLength(0);
+    const p: any = await r.host.ports.store.get(r.client, "plan-approval",
+      uid(1));
+    expect(p.record.charge).toBeUndefined();
+    expect(await r.billing.planInForce({ client: r.client,
+      period: "2026-12" })).toMatchObject({ inForce: true,
+      approval: uid(1) });
+    expect(await go(r)).toMatchObject({ ok: true, already: true });
+    expect(await go(r, { id: uid(2) })).toMatchObject(
+      { ok: false, code: "period-already-charged" });
   });
   it("puts a tax line on the invoice once registered", async () => {
     const r = await rig({ tax: { status: "registered", number: "TRN-1",
@@ -257,11 +272,12 @@ describe("billing: card data", () => {
       const c = await r.meter.recordCost({ client: r.client,
         source: { type: "viewer", id: uid(9) }, provider: "4111-1111-1111-1111",
         cost: 1 });
-      expect(c).toMatchObject({ ok: false, code: "card-number-refused" });
+      expect(c).toMatchObject({ ok: false, code: "bad-input" });
       expect(await count(r, "cost-entry")).toBe(0);
       expect(r.host.test.payments.effects()).toBe(0);
       const p: any = await r.billing.approvePlan(plan(r,
         { cardRef: "4242424242424242" }));
-      expect(p).toMatchObject({ ok: false, code: "card-number-refused" });
+      expect(p).toMatchObject({ ok: false, code: "bad-input" });
+      expect(r.host.test.payments.effects()).toBe(0);
     });
 });

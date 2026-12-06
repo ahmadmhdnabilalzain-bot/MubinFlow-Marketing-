@@ -31,7 +31,11 @@ export const MarketingOperatorSettings = z.strictObject({
   retryMinutes: z.array(z.number().int().min(1)).min(1).max(6),
   minClassifierSureness: z.enum(["high", "medium"]),
   minViewerConfidence: unit,
-  transcriptThresholds: z.strictObject({ pass: unit, fail: unit })
+  transcriptThresholds: z.strictObject({
+    pass: unit,
+    fail: unit,
+    maxDiffer: z.number().int().min(0).max(20),
+  })
     .refine((t) => t.pass < t.fail,
       { message: "pass is below fail", path: ["pass"] }),
   operatorClient: MarketingClientId,

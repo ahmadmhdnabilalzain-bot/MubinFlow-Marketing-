@@ -213,14 +213,29 @@ Stage 3 is designed and planned; part 3A has begun.
   the contract's) and M5, the meter and billing, rounds 1 and 2
   (`LEDGER.md` 4z). Lead head after them: check exit 0; tools 381
   tests, contract 1949, engine 692, marketing 265.
-- Reviewed by an independent reader and back with their workers for
-  a fix round, none merged yet (rulings: `LEDGER.md` 4aa): E4, scope,
-  periods, level and next steps (`claude/s3-e4`, round 2); E7, the
-  Arabic comparison, the ready gate and the regulated flag
-  (`claude/s3-e6`, round 2); M3, the flagger (`claude/s3-m3`, round
-  2); M4, the action worker (`claude/s3-m4`, round 2); M5 round 3
-  (`claude/s3-m5`). Each is merged only after the lead has re-run
-  its checks on a merge trial.
+- Merged since: M5 round 3 (one plan charge a period whatever the
+  card; a late cost and its settlement in one write; billing rules
+  in the engine), after a second independent read; A1 round 3 (the
+  words for level 0, triggers, regulated clients and held actions);
+  `motion-design` round 3 and `video-editing` round 7.
+- In fix rounds, none of these merged yet (rulings: `LEDGER.md`
+  4aa): E4, scope, periods, level and next steps (`claude/s3-e4`,
+  round 3); M3, the flagger (`claude/s3-m3`, round 3); M4, the
+  action worker (`claude/s3-m4`, round 3); M5 round 4
+  (`claude/s3-m5`; it carries unit C6 with it); E5 round 4
+  (`claude/s3-e5`, the spend rule counts an activation once); M1
+  round 5 (`claude/s3-m1`: a keyed inbox put and audit append, a
+  run lease per client, invoice numbers issued by the store).
+- In its second independent read: E7, the Arabic comparison, the
+  ready gate and the regulated flag (`claude/s3-e6`; its checks pass
+  on a merge trial).
+- C6 on `claude/s3-c1` (a plan approval that charges nothing, the
+  invoice number record, trigger event kinds, a cap on transcript
+  differences) is not merged by itself: the billing service must
+  change with it, so it arrives with M5 round 4.
+- Each unit is merged only after the lead has re-run its checks on
+  a merge trial and, for the money and consent rules, after a second
+  reader has attacked the fixes.
 - Merged since: C5, items 1 to 12 (the flag record, the payload
   hash and the remaining payload types, the conversation record, the
   `awaiting-holder` state, operator settings fields, a withdrawn

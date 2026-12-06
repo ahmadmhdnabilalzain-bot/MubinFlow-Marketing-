@@ -5,8 +5,10 @@ import {
   MarketingPlanApproval, MarketingTopUp, type MarketingOperatorSettings,
   type MarketingSigner,
 } from "@payroll/contract";
-import { marketingMoneyToFils, marketingTopUpPrice }
-  from "@payroll/engine/marketing";
+import {
+  marketingChargeCounts, marketingMoneyToFils, marketingPlanInForce,
+  marketingTopUpPrice,
+} from "@payroll/engine/marketing";
 import { marketingOk, type MarketingBillingCapability } from "../ports";
 import {
   marketingAuditNow, marketingDoor, marketingKeyedId, marketingNow,
@@ -77,9 +79,11 @@ async function planInForce(e: Env, input: unknown):
   if (!plans.ok || !charges.ok) {
     return marketingBillingRefuse("store-failed", "cannot read");
   }
-  const paid = new Set(charges.records.map((c) => c.record)
-    .filter((c) => c.state === "succeeded").map((c) => c.id));
-  const hit = plans.records.find((p) => paid.has(p.record.charge));
+  const state = new Map(charges.records.map((c) =>
+    [c.record.id, c.record.state]));
+  const hit = plans.records.find((p) => marketingPlanInForce({
+    approved: true, nothingToCharge: !p.record.charge,
+    chargeState: p.record.charge ? state.get(p.record.charge) : undefined }));
   return marketingOk({ inForce: !!hit,
     ...(hit ? { approval: hit.record.id } : {}) });
 }
@@ -98,68 +102,81 @@ async function approvePlan(e: Env, input: unknown):
     return marketingBillingRefuse("no-budget", "no budget for the period");
   }
   const amount = budget.record.budgets.contentCreating;
-  const rule = await onePerPeriod(e, i);
-  if (rule) return rule;
+  const held = await approved(e, i);
+  if (held) return held;
   if (marketingMoneyToFils(amount) === 0) {
-    await marketingAuditNow(e.ports, i.client,
-      { kind: "signer", signer: who.signer }, "charge", [i.id]);
-    return marketingOk({ charged: false });
+    return boostOnly(e, i, who, budget.record.budgets);
   }
   const r = await plan(e, i, who, budget.record.budgets, amount);
   return r.ok ? marketingOk({ ...r, charged: true }) : r;
 }
 
-/** Sends back the earlier answer for the same approval, or refuses a
- * second approval in a period that has been charged. */
-async function onePerPeriod(e: Env, i: PlanIn):
+/** A plan with nothing to charge: the client's consent to its documents
+ * and standing releases is stored, with no charge, and is in force. One
+ * approval for the period. */
+async function boostOnly(e: Env, i: PlanIn, w: Who,
+  budgets: { contentCreating: string; boostingAndOthers: string }):
+  Promise<MarketingBillingAnswer<{ already?: boolean; charged: boolean }>> {
+  const rec = MarketingPlanApproval.safeParse({ id: i.id,
+    client: i.client, period: i.period, approvedBy: w.signer,
+    approvedAt: w.now, budgets, multiplier: String(
+      (await e.settings()).multiplier), documents: i.documents,
+    standingReleases: i.standingReleases });
+  if (!rec.success) {
+    return marketingBillingRefuse("bad-input", "the approval is not whole");
+  }
+  const tx = await e.ports.store.transaction(i.client, async (s) => {
+    const l = await s.list(i.client, "plan-approval",
+      (p) => p.period === i.period && p.id !== i.id);
+    if (l.ok && l.records.length > 0) {
+      return marketingBillingRefuse("period-already-charged",
+        "this period already has an approved plan");
+    }
+    const made = await s.create(i.client, "plan-approval", rec.data);
+    return made.ok || made.code === "exists" ? marketingOk() : made;
+  });
+  if (!tx.ok) {
+    return marketingBillingRefuse(tx.code === "period-already-charged"
+      ? tx.code : "store-failed", tx.message);
+  }
+  await marketingAuditNow(e.ports, i.client,
+    { kind: "signer", signer: w.signer }, "charge", [i.id]);
+  return marketingOk({ charged: false });
+}
+
+/** The earlier answer for an approval already stored and paid. */
+async function approved(e: Env, i: PlanIn):
   Promise<MarketingBillingAnswer<{ charge?: object; already?: boolean;
     charged: boolean }> | null> {
-  const plans = await e.ports.store.list(i.client, "plan-approval",
-    (p) => p.period === i.period);
-  const charges = await e.ports.store.list(i.client, "charge");
-  if (!plans.ok || !charges.ok) {
-    return marketingBillingRefuse("store-failed", "cannot read");
+  const mine = await e.ports.store.get(i.client, "plan-approval", i.id);
+  if (!mine.ok) return null;
+  if (!mine.record.charge) {
+    return marketingOk({ already: true, charged: false });
   }
-  for (const { record: p } of plans.records) {
-    const c = charges.records.find((x) => x.record.id === p.charge)?.record;
-    if (!c || c.state === "failed") continue;
-    if (p.id === i.id && c.state !== "pending") {
-      return marketingOk({ charge: c, already: true, charged: true });
-    }
-    if (p.id !== i.id) {
-      return marketingBillingRefuse("period-already-charged",
-        "this period's plan is already charged; ask for a top-up");
-    }
-  }
-  return null;
+  const c = await e.ports.store.get(i.client, "charge", mine.record.charge);
+  return c.ok && marketingChargeCounts(c.record.state)
+    ? marketingOk({ charge: c.record, already: true, charged: true }) : null;
 }
 
 async function plan(e: Env, i: PlanIn, w: Who,
   budgets: { contentCreating: string; boostingAndOthers: string },
   amount: string) {
   const multiplier = String((await e.settings()).multiplier);
-  const chargeId = marketingKeyedId(i.client, "plan-charge", i.period,
-    i.cardRef);
-  const record = { id: i.id, client: i.client, period: i.period,
-    approvedBy: w.signer, approvedAt: w.now, budgets, multiplier,
-    documents: i.documents, standingReleases: i.standingReleases,
-    charge: chargeId };
-  const ok = MarketingPlanApproval.safeParse(record);
+  const record = (charge: string) => ({ id: i.id, client: i.client,
+    period: i.period, approvedBy: w.signer, approvedAt: w.now, budgets,
+    multiplier, documents: i.documents,
+    standingReleases: i.standingReleases, charge });
+  const ok = MarketingPlanApproval.safeParse(record(i.id));
   if (!ok.success) {
     return marketingBillingRefuse("bad-input", "the approval is not whole");
   }
   return marketingTake(e, { client: i.client, signer: w.signer,
-    cardRef: i.cardRef, id: i.id, chargeId, amount,
-    key: marketingKeyedId("plan", i.client, i.period, i.cardRef),
+    cardRef: i.cardRef, id: i.id, amount,
+    keyParts: [i.client, "plan", i.period],
     part: { kind: "plan", planApproval: i.id,
       contentCreatingBudget: amount },
-    bind: (tx) => tx.create(i.client, "plan-approval", ok.data),
-    otherwise: async () => {
-      const mine = await e.ports.store.get(i.client, "plan-approval", i.id);
-      return mine.ok ? null : marketingBillingRefuse(
-        "period-already-charged",
-        "this period's plan is already charged; ask for a top-up");
-    } });
+    bind: (tx, chargeId) => tx.create(i.client, "plan-approval",
+      record(chargeId)) });
 }
 
 async function topUp(e: Env, input: unknown) {
@@ -169,17 +186,16 @@ async function topUp(e: Env, input: unknown) {
   const w = await owner(e, i.session, i.client);
   if (!w.ok) return w;
   const stored = await e.ports.store.get(i.client, "top-up", i.id);
-  const chargeId = marketingKeyedId(i.client, "top-up-charge", i.id,
-    i.cardRef);
-  if (stored.ok) {
-    const held = await e.ports.store.get(i.client, "charge", chargeId);
-    if (held.ok && held.record.state === "succeeded") {
+  if (stored.ok && stored.record.charge) {
+    const held = await e.ports.store.get(i.client, "charge",
+      stored.record.charge);
+    if (held.ok && marketingChargeCounts(held.record.state)) {
       return marketingOk({ charge: held.record, already: true });
     }
   }
   const rec = stored.ok ? stored : await ask(e, i, w);
   if (!rec.ok) return rec;
-  return charge(e, i, w, rec.record.amount, chargeId);
+  return charge(e, i, w, rec.record.amount);
 }
 
 /** Prices a new top-up with the engine and stores it unpaid, so the
@@ -204,13 +220,12 @@ async function ask(e: Env, i: TopIn, w: Who) {
   return marketingOk({ record: rec.data, version: made.version });
 }
 
-async function charge(e: Env, i: TopIn, w: Who, amount: string,
-  chargeId: string) {
+async function charge(e: Env, i: TopIn, w: Who, amount: string) {
   return marketingTake(e, { client: i.client, signer: w.signer,
-    cardRef: i.cardRef, id: i.id, chargeId, amount,
-    key: marketingKeyedId("top-up", i.client, i.id, i.cardRef),
+    cardRef: i.cardRef, id: i.id, amount,
+    keyParts: [i.client, "top-up", i.id],
     part: { kind: "top-up", topUp: i.id, topUpAmount: amount },
-    bind: async (tx) => {
+    bind: async (tx, chargeId) => {
       const cur = await tx.get(i.client, "top-up", i.id);
       if (!cur.ok) return cur;
       return tx.replace(i.client, "top-up",

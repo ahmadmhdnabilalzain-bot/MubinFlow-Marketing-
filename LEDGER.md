@@ -1084,6 +1084,10 @@ changes what the owner decided.
   document (once, monthly, weekly, quarterly) starts by the calendar.
   A piece, a campaign or a change starts only from a released
   document or an event that calls for it.
+- **Before the first plan, only the work that leads to it.** A new
+  client has no plan yet; the agents may prepare the documents the
+  strategy and plan screens need, and nothing else. A paused client
+  gets no new work at all.
 - **One plan charge a period, whatever the card.** A second approval
   in a period charges nothing, also when it names another card. A
   failed charge can be tried again.

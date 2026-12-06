@@ -16,3 +16,4 @@ export * from "./funding";
 export * from "./arabic";
 export * from "./regulated";
 export * from "./money-views";
+export * from "./billing-rules";

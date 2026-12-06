@@ -15,7 +15,7 @@ export type MarketingStoreEntry = { version: number; record: unknown };
 export type MarketingClientData = Map<string, Map<string, MarketingStoreEntry>>;
 
 type Def = { schema: { safeParse(v: unknown): any };
-  key(r: any): string };
+  key(r: any): string; createOnly: boolean };
 const defOf = (c: unknown): Def | undefined =>
   typeof c === "string" && Object.hasOwn(MARKETING_COLLECTIONS, c)
     ? MARKETING_COLLECTIONS[c as MarketingCollection] : undefined;
@@ -78,6 +78,9 @@ export function marketingStoreOps(
   const put = (client: string, c: MarketingCollection, value: unknown,
     version: number | null) => {
     const bad = guard(client); if (bad) return bad;
+    if (version !== null && defOf(c)?.createOnly) {
+      return no("create-only", "this collection is written once");
+    }
     if (version !== null && !Number.isInteger(version)) {
       return no("version-mismatch", "a version is a whole number");
     }
@@ -121,6 +124,9 @@ export function marketingStoreOps(
     remove: async (client, c, key, v) => {
       const bad = guard(client); if (bad) return bad;
       if (!defOf(c)) return no("invalid-record", "no such collection");
+      if (defOf(c)?.createOnly) {
+        return no("create-only", "this collection is written once");
+      }
       const t = data(client).get(c), e = t?.get(key);
       if (!t || !e) return no("not-found", "no such record");
       if (e.version !== v) return no("version-mismatch", "has changed");
