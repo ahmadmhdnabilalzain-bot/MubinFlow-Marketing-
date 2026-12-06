@@ -127,6 +127,9 @@ changed, result, evidence and the items a person confirmed.
   generation is wrong for the piece or the second attempt fails.
 - [The request sheet](request-sheet.md): read when filling the
   sheet, and for a filled example.
+- [Other paid steps](transformations.md): read when the plan holds a
+  video-to-video change, an edit or fill, an upscale, a background
+  removal or a transcription step.
 - [Worked decisions](worked-decisions.md): read when a situation is
   unclear, to see ten senior decisions and the junior mistake.
 - [Scoring sheet](scoring-sheet.md): read when scoring a result from

@@ -18,8 +18,10 @@ Does badly (check every output): hands, text and logos, Arabic
 lettering, accurate product details, real places, real UAE dress and
 cultural detail, consistent faces across shots, long continuous
 shots, physical cause and effect, small crowds with identical
-faces. Failure rate is high enough that the agent generates several
-takes and selects. [judgment]
+faces. Failure is common enough that every output is checked; the
+budget is two attempts per step at most, and the first request must
+count ([media-generation](../media-generation/SKILL.md), its
+`attempt-budget.md`). [judgment]
 
 ## Workflow
 
@@ -29,8 +31,11 @@ takes and selects. [judgment]
 2. **Write the prompt** as subject, action, setting, camera, light,
    style, duration, and the negatives (no text, no logos). Done when
    the prompt names each.
-3. **Generate three to five takes per shot**; keep the best and log
-   tool, model, date, prompt and seed. Done when the log is saved.
+3. **Send one request per step**, written to the pre-flight and the
+   request sheet of [media-generation](../media-generation/SKILL.md);
+   at most two attempts, and the second only after its
+   `second-attempt.md` rule. Log tool, model, date, prompt and seed.
+   Done when the log is saved.
 4. **Quality check** frame by frame at full size: faces, hands, text,
    products, continuity, impossible physics, cultural errors, clothing
    and gender norms. Reject anything that would embarrass the client.

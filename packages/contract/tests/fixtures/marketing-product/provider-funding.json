@@ -1,0 +1,13 @@
+{
+  "period": "2026-12",
+  "asOf": "2026-12-06T09:00:00Z",
+  "providers": [
+    {
+      "provider": "higgsfield",
+      "estimated": 4000000,
+      "secondAttemptRoom": 2000000,
+      "mustHold": 6000000
+    }
+  ],
+  "label": "advice"
+}

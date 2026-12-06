@@ -25,6 +25,18 @@ changes, are two changes.
    Re-run preflight.md.
 6. Submit once. Judge it. It is the last: accept, or stop.
 
+## Prevention: read the first sheet before choosing
+
+Many second attempts repair what the first sheet could have
+prevented. Before choosing the change, compare the failure with the
+sheet's fields: a missing `must_remain`, `start_state`, `end_state`
+or `known_failures` entry, a family weakness that was in
+choosing-models.md, or a reference that failed its quality check. If
+the sheet could have prevented it, the one change is to fill that
+field, and the sheet records "prevented by: <field>". Attempt 1 was
+then spent on a gap, so say so to the operator in the report; do not
+hide it. [judgment]
+
 ## Causes the analysis can detect, and the one change
 
 Picture and video [judgment]:

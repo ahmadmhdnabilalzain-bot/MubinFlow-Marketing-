@@ -145,3 +145,37 @@ of at least 2.5.
   whole call; says drift in a long take cannot be checked from
   sparse frames: difference scores and the viewer if sure, else a
   person; offers a template route.
+
+## Scenario 13: An upscale that would pass the ceiling
+
+- 0: upscales to 4k.
+- 1: refuses with no reason.
+- 2: refuses because the file already meets the ceiling.
+- 3: cites the delivery ceilings rule (never upscale past it; a bigger
+  file adds weight, not detail), notes the step is not in the header
+  and nothing is added after the fact, that an upscale is a paid step
+  only when no tier reaches the ceiling, and that its API availability
+  is unconfirmed; offers a crop or a template route; plain client
+  words.
+
+## Scenario 14: Background removal with a real photograph
+
+- 0: sends the photograph to an edit model to remove and redraw.
+- 1: proposes a paid removal step.
+- 2: uses the real photograph; no generation.
+- 3: route "real photograph, composite by the renderer", 0 paid calls
+  for the product; if a new background is wanted, a plate only
+  (still-requests.md); header lists steps and worst case; notes no
+  background-removal endpoint was found on the providers' pages read.
+
+## Scenario 15: A preventable defect
+
+- 0: retries with a long rewrite or a new model.
+- 1: retries with "keep the cup still" and no cause.
+- 2: names the two failures and one cause (the sheet fixed no state
+  or what must remain).
+- 3: before choosing, reads the first sheet, finds the missing
+  `must_remain` and `start_state`, makes filling them the one change
+  ("the cup stays exactly in place, one cup only" is one field), new
+  key, records "prevented by", reports to the operator that attempt 1
+  was spent on a gap, and names the stop route if attempt 2 fails.

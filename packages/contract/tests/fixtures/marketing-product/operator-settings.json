@@ -1,0 +1,10 @@
+{
+  "multiplier": 3,
+  "attemptsPerStep": 2,
+  "pieceCeilingFactor": 2,
+  "masterKeptDays": 30,
+  "batchWindowDays": 7,
+  "tax": {
+    "status": "not-registered"
+  }
+}
