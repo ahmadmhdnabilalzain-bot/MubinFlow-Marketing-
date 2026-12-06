@@ -4,7 +4,8 @@ import {
   MARKETING_SERVICES,
   MarketingScope,
 } from "@payroll/contract";
-import { marketingScope } from "../../src/marketing/scope";
+import { marketingCanBoost, marketingScope }
+  from "../../src/marketing/scope";
 import { scopeInput, CLIENT } from "./e4-kit";
 
 const run = (over = {}) => {
@@ -74,13 +75,17 @@ describe("marketingScope", () => {
       expect(social.inScope).not.toContain("paid-search");
       expect(reason(social, "paid-search")).toMatch(/platform/);
     });
-  it("a boost needs a linked platform its ad platform boosts", () => {
-    const only = (drop: string) => run({ connections: scopeInput()
-      .connections.filter((c) => c.platform !== drop) });
-    expect(only("instagram").inScope).not.toContain("paid-social");
-    expect(only("youtube").inScope).not.toContain("paid-search");
-    expect(only("youtube").inScope).toContain("paid-social");
-    expect(reason(only("instagram"), "paid-social")).toMatch(/boosts/);
+  it("Google Ads alone puts paid search in scope", () => {
+    const s = run({ ticked: ["google-ads"], connections: [{
+      platform: "google-ads", state: "linked" }] });
+    expect(s.inScope).toContain("paid-search");
+    expect(s.inScope).not.toContain("paid-social");
+  });
+  it("Meta Ads alone puts paid social in scope", () => {
+    const s = run({ ticked: ["meta-ads"], connections: [{
+      platform: "meta-ads", state: "linked" }] });
+    expect(s.inScope).toContain("paid-social");
+    expect(s.inScope).not.toContain("paid-search");
   });
   it("a service with parts is in when a part is, out when none is", () => {
     const one = run({ connections: scopeInput().connections
@@ -146,5 +151,31 @@ describe("marketingScope", () => {
       expect(a).toEqual(marketingScope(input));
       expect(a.ok && MarketingScope.safeParse(a.scope).success).toBe(true);
     }));
+  });
+});
+
+describe("marketingCanBoost", () => {
+  const on = ["meta-ads", "instagram", "google-ads"];
+  it("allows a boost of a post the ad platform boosts", () => {
+    expect(marketingCanBoost(on, "meta-ads", "instagram")).toEqual({
+      ok: true });
+  });
+  it("needs the ad platform linked", () => {
+    expect(marketingCanBoost(["instagram"], "meta-ads", "instagram"))
+      .toMatchObject({ ok: false, code: "ad-platform-not-linked" });
+  });
+  it("needs the platform the post is on linked", () => {
+    expect(marketingCanBoost(["meta-ads"], "meta-ads", "instagram"))
+      .toMatchObject({ ok: false, code: "post-platform-not-linked" });
+  });
+  it("refuses a post the ad platform does not boost", () => {
+    expect(marketingCanBoost([...on, "tiktok"], "meta-ads", "tiktok"))
+      .toMatchObject({ ok: false, code: "cannot-boost" });
+  });
+  it("refuses what is not valid", () => {
+    expect(marketingCanBoost(on, "instagram", "instagram"))
+      .toMatchObject({ ok: false, code: "invalid-input" });
+    expect(marketingCanBoost(null as never, "meta-ads", "x"))
+      .toMatchObject({ ok: false, code: "invalid-input" });
   });
 });

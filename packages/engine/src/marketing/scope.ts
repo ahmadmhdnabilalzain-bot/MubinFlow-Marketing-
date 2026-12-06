@@ -98,10 +98,8 @@ function paidWhy(s: Service, f: Facts): string | null {
   }
   const on = linked(f);
   const hit = MarketingAdPlatformId.options.some((p) =>
-    MARKETING_AD_SERVES[p].service === s.id && on.has(p)
-    && MARKETING_AD_SERVES[p].boosts.some((x) => on.has(x)));
-  return hit ? null : "No linked advertising platform, with a linked "
-    + "platform it boosts, serves it.";
+    MARKETING_AD_SERVES[p].service === s.id && on.has(p));
+  return hit ? null : "No linked advertising platform serves it.";
 }
 
 function contentWhy(f: Facts): string | null {
@@ -161,4 +159,45 @@ export function marketingScope(input: MarketingScopeInput):
     period: f.period, inScope, out });
   return scope.success ? { ok: true, scope: scope.data }
     : marketingRefuse("invalid-input", "The scope input is not valid.");
+}
+
+/** Every reason a boost is refused. */
+export const MARKETING_BOOST_CODES = [
+  "invalid-input", "ad-platform-not-linked", "post-platform-not-linked",
+  "cannot-boost",
+] as const;
+/** A reason a boost is refused. */
+export type MarketingBoostCode = (typeof MARKETING_BOOST_CODES)[number];
+
+const BoostDoor = z.object({
+  linked: z.array(MarketingPlatformId),
+  ad: MarketingAdPlatformId,
+  post: MarketingPlatformId,
+});
+
+/** Whether one boost of a post is possible: the advertising platform
+ * and the publishing platform the post is on are both linked, and the
+ * first boosts posts of the second. It is not a scope question. */
+export function marketingCanBoost(
+  linked: readonly string[],
+  adPlatform: string,
+  publishingPlatform: string,
+): { ok: true } | MarketingRefusal<MarketingBoostCode> {
+  const r = marketingParse(BoostDoor, { linked, ad: adPlatform,
+    post: publishingPlatform });
+  if (!r.ok) {
+    return marketingRefuse("invalid-input", "The boost input is not valid.");
+  }
+  const { linked: on, ad, post } = r.data;
+  if (!on.includes(ad)) {
+    return marketingRefuse("ad-platform-not-linked",
+      "The advertising platform is not linked.");
+  }
+  if (!on.includes(post)) {
+    return marketingRefuse("post-platform-not-linked",
+      "The platform the post is on is not linked.");
+  }
+  const boosts: readonly string[] = MARKETING_AD_SERVES[ad].boosts;
+  return boosts.includes(post) ? { ok: true } : marketingRefuse(
+    "cannot-boost", "This advertising platform cannot boost that post.");
 }
