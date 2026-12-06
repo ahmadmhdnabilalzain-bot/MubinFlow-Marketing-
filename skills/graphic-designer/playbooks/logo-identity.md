@@ -1,0 +1,75 @@
+# Playbook: logo and identity execution
+
+## Trigger
+
+A client needs a logo built, cleaned up or applied: new brand, a
+trace of a poor file, a variant set, or identity guidelines.
+
+## Inputs
+
+`creative-direction` (concept), existing marks and files,
+`brand-guidelines` if any, usage list (where the logo appears).
+
+## Steps
+
+1. Audit usage: list every place the logo appears (avatar, favicon,
+   letterhead, signage, video end card, app icon). Done when the list
+   has sizes for each.
+2. Construct in vector on a grid. Build the primary lockup first;
+   check at 16 px (favicon) and 1 m (signage).
+3. Draw required variants: primary, stacked, horizontal, icon only,
+   one-colour (dark), reversed (on dark), greyscale. Each must work
+   without gradients if it will be printed on one colour.
+4. Set clear space: use a unit taken from the mark (for example the
+   height of a letter or the icon x) and set clear space as 1x on all
+   sides; for small sizes 0.5x [judgment]. Write it as a diagram spec
+   with values.
+5. Set minimum sizes: print 20 mm wide, screen 80 px wide for the full
+   lockup, 24 px for the icon [judgment]; test legibility there.
+6. Colour: record palette values in sRGB hex, CMYK values from the
+   print profile and a Pantone match only if the client prints spot
+   colour; measure contrast of each pair (colour framework).
+7. Arabic lockup: design the Arabic wordmark in the same pass, not a
+   Latin mark with Arabic text added (Arabic typography and bilingual
+   playbooks). Arabic marks read right to left; decide lockup
+   stacking and alignment.
+8. Misuse list: stretching, recolouring, effects, busy backgrounds,
+   cropping; show each as a spec, not a picture.
+9. Export: SVG (clean, outlines, under 10 KB), PDF vector, PNG at 1x
+   2x 3x with transparency, favicon set, social avatars sized per
+   `platform-specs`.
+10. Trade mark: the client must check registrability with a
+    professional. The agency makes no registration or uniqueness claim
+    in files, notes or guidelines [judgment].
+11. Compile identity guidelines: logo, colour, type, imagery, layout,
+    do and do not, in the brand template system.
+
+## Decision points
+
+- Redraw vs trace: always redraw from a bitmap; auto-trace leaves
+  wobbles.
+- Gradient logos: provide a flat version at the same time.
+- Wordmark vs symbol: if the name is longer than about 14 characters,
+  provide a compact symbol for small spaces.
+- AI-generated marks: do not use them as the primary logo (licensing
+  framework: copyrightability is uncertain).
+
+## Quality gate
+
+Works at 16 px; works one-colour; works reversed; Arabic and Latin
+versions balanced; files named per convention; rights recorded.
+
+## Output
+
+`design-deliverable` plus the identity guideline sheet.
+
+## Failure modes
+
+- A logo that only works on white.
+- Fonts not outlined in the logo file.
+- Clear space defined in words only.
+
+## Effort
+
+Clean-up and variants: one day; new identity: handled with the
+Creative Director in rounds.

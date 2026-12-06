@@ -1,0 +1,82 @@
+# Playbook: bilingual Arabic and English layouts
+
+## Trigger
+
+Any asset where Arabic appears, alone or beside English.
+
+## Inputs
+
+`copy-deliverable` with Arabic and English written by the Copywriter
+(not machine translated in the design file), `brand-guidelines`,
+`platform-specs`.
+
+## Principle
+
+Arabic is its own layout. Mirroring a Latin layout is the failure to
+avoid. Start both layouts from the same grid and tokens, then design
+each for the reading direction and text length.
+
+## Steps
+
+1. Decide the mode: (a) separate Arabic and English assets (default for
+   ads and posts); (b) one bilingual asset with stacked lines;
+   (c) side by side (rare: print flyers, signage). Done when the mode is
+   written in the deliverable.
+2. Get final copy in both languages. Note the length ratio; Arabic
+   usually takes a similar or slightly smaller width at a larger size
+   [judgment]; set real text, not placeholders.
+3. Choose the Arabic face to match the Latin face (Arabic
+   typography framework) and set the size and line height rules.
+4. Build the Arabic layout: text right-aligned, hierarchy starts at the
+   right; the visual weight moves to the right side; faces and
+   gestures in images look toward the content or the action in the
+   reading direction.
+5. What mirrors: layout order, text alignment, directional icons
+   (arrows, back and forward), progress bars, list bullets, carousel
+   dots order. What does not: numbers and phone numbers, charts and
+   graphs, clocks, media controls, logos, photos, and non-directional
+   icons [S23] [S24].
+6. Numbers: Western digits by default in UAE work [unverified]; keep digit
+   order intact [S24].
+7. Mixed runs: Latin brand names inside Arabic lines get the isolate
+   treatment (Arabic typography framework) [S21] [S22].
+8. Bilingual stacked mode: Arabic first when the audience is
+   Arabic-first, otherwise English first; same width block, aligned to
+   each language's edge; the gap between languages at least 1.5 times
+   line height [judgment].
+9. Review each language by a fluent reader if available; otherwise use
+   the checklist and flag it for the Copywriter's review.
+10. Export separate files with `ar` and `en` tags, or `bi` for stacked.
+
+## Decision points
+
+- One asset with both languages vs two assets: two assets for paid
+  social (language targeting and cleaner reading); one for print.
+- Logo: use the Arabic lockup on Arabic assets if the brand has one;
+  do not mix a Latin wordmark into an Arabic line unless the brand does.
+- Dialect: the Copywriter decides; if the copy is Khaleeji dialect,
+  letterforms stay standard; no phonetic spellings invented by design.
+
+## Quality gate
+
+Arabic reads right to left with correct joins and order; numbers
+correct; punctuation on the correct side; contrast met in both; both
+files named; alt text in both.
+
+## Output
+
+`design-deliverable` with both language sets.
+
+## Failure modes
+
+- Arabic copy overflowing English-sized boxes; or English much longer
+  than Arabic leaving empty space.
+- Punctuation (full stops, brackets, question marks) on the wrong side
+  in exports.
+- Letter-spaced Arabic.
+- English-first imagery logic: a product held in the right hand when the
+  reading flow expects the eye to start from the right.
+
+## Effort
+
+Add 30 to 50% to a single-language job [judgment].

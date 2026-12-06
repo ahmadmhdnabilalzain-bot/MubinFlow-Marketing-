@@ -1,0 +1,98 @@
+# Playbook: AI image generation and retouching
+
+Verified: 2026-12-06
+
+## Trigger
+
+A brief needs imagery that cannot be shot or bought: backgrounds,
+textures, concept visuals, extensions, object removal or variations.
+
+## Inputs
+
+`creative-direction` (look and mood), brand palette and style
+references, licence rules from the client, platform labelling rules.
+
+## Steps
+
+1. Decide if AI is right. Do not use AI for: the logo or core brand
+   asset (copyrightability is uncertain [S37]); photoreal people
+   shown as real customers, doctors or staff; evidence images
+   (results, before and after); news-like scenes. Done when the use is
+   recorded as background, texture, concept or edit.
+2. Choose the tool by terms and need: commercial terms and indemnity
+   (licensing framework), reference-image support, output size,
+   transparency, seed control (see tools).
+3. Write the prompt as a spec: subject, setting, composition and crop
+   (leave a quiet area for text), lens and light, palette in colour
+   words and hex hints, style anchors; negative terms if supported.
+4. Keep consistency: reuse the same prompt skeleton, reference images
+   and, where supported, seeds or custom models [S51]. Gemini
+   accepts up to 14 reference images [S59]; OpenAI's image API accepts
+   reference images in edits and has no seed parameter on its docs page
+   [S58]. Save every prompt, settings and output ID.
+5. Generate 8 to 16 candidates; reject on a checklist: hands, text in
+   the image, brand marks, distorted objects, culturally wrong details
+   (dress, architecture, script), plastic skin.
+6. Retouch generated output as you would a photo (photo framework):
+   fix artefacts, set the colour to the palette, add real text as live
+   text, never rely on generated text.
+7. Rights: record the tool, plan, date, prompt, and the vendor's
+   commercial terms. Keep Content Credentials (the C2PA provenance
+   standard [S30]) intact: Firefly applies them when all pixels are
+   generated [S31], and Adobe's guidelines forbid removing them
+   [S32].
+8. Disclosure: Meta labels ads made with its tools or detected via
+   provenance data, and requires disclosure for political and
+   social-issue ads with realistic AI media [S33]; YouTube requires
+   creators to disclose realistic altered or synthetic content [S34];
+   Google Ads has AI labelling settings, with a rollout from July 2026
+   for some regions [S35]; TikTok labels realistic AI content and reads
+   provenance data [S36]. Platforms update these often: tell the Social
+   Media Manager which assets contain AI so they can apply the current
+   label, and check `compliance` for the UAE position.
+   AI-generated people carry extra disclosure risk for regulated
+   clients (a clinic or adviser): a synthetic patient or doctor can
+   mislead, so escalate to the Director and `compliance` first.
+9. UAE norms: AI images follow the same content standards as any
+   advertising, including respect for religion and national emblems
+   [S42]; no AI likeness of real people or rulers.
+10. Submit with an AI log: prompts, tool, settings, edits, labels.
+
+## Time for the compliant alternative
+
+If AI people are refused, offer a licensed stock photo with a model
+release (half a day), a consented client photo or a studio shoot
+(three to five days with `video-production`), or an illustration or
+typographic design (one to two days) [judgment].
+
+## Decision points
+
+- Generate vs retouch: if the base photo exists, retouch; generative
+  fill for small extensions only.
+- Photoreal people: avoid; where used for a concept, label and
+  record; for a regulated sector refuse and ask the Creative Director.
+- Version drift: if a model update changes your look, freeze on the
+  prior outputs and record the model name and date.
+
+## Quality gate
+
+AI log complete; no text from the model left in; brand colours match;
+human review for culture and anatomy; labels listed.
+
+## Output
+
+`design-deliverable` with AI log and rights table.
+
+## Failure modes
+
+- Generated Arabic script with malformed letters: never use
+  AI-generated Arabic text; set it as live text.
+- A hero image that looks "AI generic": add real elements.
+- Removing credentials or watermarks to hide AI origin.
+
+## Effort
+
+One concept image: one to three hours including selection.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.
