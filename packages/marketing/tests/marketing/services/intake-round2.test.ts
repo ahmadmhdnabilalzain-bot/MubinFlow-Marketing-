@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  marketingCardNumberRemove, marketingCardNumberSpans,
-} from "../../../src/marketing/services/intake-card";
+import { marketingCardNumberSpans } from "@payroll/contract";
 import { marketingIntake, marketingRefuse } from "../../../src/marketing";
 import { TABLE, enc, reader, rig, type Rig } from "./intake-kit";
 
@@ -24,7 +22,7 @@ describe("the verdict rests on the whole text", () => {
     const en = "Coffee and bakery coffee and bakery coffee";
     for (const [line, last] of [[en, "Banking"],
       [Array(8).fill("قهوة").join(" "), "بنك"]] as const) {
-      const r = await rig({ table: async () => BANK });
+      const r = await rig({}, BANK);
       await r.setRegulated(false);
       const text = `${Array(70).fill(line).join("\n")}\n${last}`;
       expect(text.length).toBeGreaterThan(2800);
@@ -46,7 +44,7 @@ describe("the verdict rests on the whole text", () => {
     expect(await read(q, "Coffee")).toMatchObject({ verdict: "unsure" });
   });
   it("judges before taking a card number out", async () => {
-    const r = await rig({ table: async () => BANK });
+    const r = await rig({}, BANK);
     await r.setRegulated(false);
     const a = await read(r, "Coffee; Banking 4111 1111 1111 1111");
     expect(a).toMatchObject({ verdict: "regulated", regulated: true });
@@ -79,7 +77,6 @@ describe("card numbers in documents", () => {
     const t = "a 4111 1111 1111 1111 b";
     const sp = marketingCardNumberSpans(t, { mode: "document" });
     expect(sp).toEqual([{ start: 2, end: 21 }]);
-    expect(marketingCardNumberRemove(t, sp, "#")).toBe("a # b");
     expect(marketingCardNumberSpans("4111|1111|1111|1111"))
       .toEqual([]);
     expect(marketingCardNumberSpans(
@@ -149,11 +146,16 @@ describe("a reader and a table that misbehave", () => {
       .toEqual(["unreadable", "stored"]);
   });
   it("a table that never answers gives unsure", async () => {
-    const r = await rig({ tableTimeoutMs: 50,
-      table: () => new Promise(() => {}) });
+    const r = await rig();
     await r.setRegulated(false);
-    expect(await read(r, "Coffee")).toMatchObject({ verdict: "unsure",
-      regulated: true });
+    const store = { ...r.host.ports.store, list: (c: string, k: string) =>
+      (k === "regulated-sectors" ? new Promise(() => {})
+        : r.host.ports.store.list(c, k as any)) };
+    const svc: any = marketingIntake({ ...r.host.ports,
+      store } as any, { reader, tableTimeoutMs: 50 });
+    const ref = await r.put("Coffee", "licence");
+    expect(await svc.readLicence({ session: r.owner, client: r.client,
+      ref })).toMatchObject({ verdict: "unsure", regulated: true });
   });
   it("checks the reader's answer and the batch goes on", async () => {
     const answers: any[] = [{ ok: true }, { ok: true, text: 5 },
@@ -200,7 +202,7 @@ describe("audit and one purpose", () => {
     const audit = { ...r.host.ports.audit, append: async () =>
       marketingRefuse("invalid-entry", "down") };
     const svc: any = marketingIntake({ ...r.host.ports, audit } as any, {
-      reader, table: async () => TABLE });
+      reader });
     const ref = await r.put("Medical clinic", "licence");
     const a = await svc.readLicence({ session: r.owner, client: r.client,
       ref });

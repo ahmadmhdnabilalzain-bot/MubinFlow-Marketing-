@@ -96,8 +96,12 @@ async function keepOne(
   if (r.purpose === "logo") {
     return { ...base, status: held ? "already-stored" : "stored" };
   }
+  // A file of purpose "other" has no document purpose in the contract
+  // and is kept as customer content.
+  const doc = r.purpose === "other" ? {} : { purpose: r.purpose };
   const m = MarketingCustomerMaterial.safeParse({ id, client,
-    kind: "customer-content", file: r.ref, textData: r.text,
+    kind: r.purpose === "other" ? "customer-content" : "client-document",
+    ...doc, file: r.ref, textData: r.text,
     givenBy: "client", receivedOn: at.slice(0, 10), usable: false });
   if (!m.success) return refused(r.ref, "empty");
   const w = await tx.create(client, "customer-material", m.data);

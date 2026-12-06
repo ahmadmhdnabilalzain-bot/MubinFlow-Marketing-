@@ -181,7 +181,7 @@ export const MarketingArabicCheck = z.strictObject({
   check: z.enum([
     "grammar-and-agreement", "register", "numerals", "mixed-direction",
     "back-translation", "speech-transcript", "viewer-listening",
-    "brand-sheet",
+    "brand-sheet", "lettering", "client-confirmation",
   ]),
   checker: text(1, 80),
   result: z.enum(["passed", "failed", "unsure"]),
