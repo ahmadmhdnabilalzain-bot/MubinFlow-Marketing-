@@ -2,6 +2,11 @@
 
 Part 5 of 6.
 
+#### `agency-only`
+The agency's own work: not available yet.
+Documents: proposal, resource-confirmation, ops-review, agency-scorecard,
+account-plan.
+
 ## Conditional needs
 
 #### `piece-carries-arabic`
@@ -81,6 +86,26 @@ Holds when in scope: the producing agent only.
 
 #### `piece-carries-arabic`
 Row: design-deliverable needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `piece-is-video`
+Row: production-plan needs video-brief (signed-off).
+When: the piece is a video.
+Holds when in scope: the producing agent only.
+
+#### `piece-carries-arabic`
+Row: production-plan needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `asset-carries-copy`
+Row: video-deliverable needs copy-deliverable (draft).
+When: the asset carries copy.
+Holds when in scope: the producing agent only.
+
+#### `piece-carries-arabic`
+Row: video-deliverable needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
 
@@ -237,6 +262,20 @@ Screen: batch.
 Needs: creative-brief, creative-direction, brand-guidelines, copy-deliverable
 (asset-carries-copy), arabic-brand-sheet (piece-carries-arabic).
 
+#### `production-plan`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: creative-brief, video-brief (piece-is-video), arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `video-deliverable`
+Service: always. Cadence: per-campaign.
+Client approval: unless-standing. Release: yes, by person.
+Screen: batch.
+Needs: production-plan, copy-deliverable (asset-carries-copy),
+arabic-brand-sheet (piece-carries-arabic).
+
 #### `optimisation-plan`
 Service: always. Cadence: weekly.
 Client approval: none. Release: no.
@@ -244,40 +283,3 @@ Screen: none.
 Needs: performance-report, budget-allocation, performance-dashboard,
 lifecycle-report (channel-runs-lifecycle), paid-report (channel-runs-paid),
 ranking-report (channel-runs-organic-search).
-
-#### `performance-dashboard`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: measurement-plan.
-
-#### `performance-report`
-Service: always. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: paid-report, social-report, ranking-report, lifecycle-report.
-
-#### `client-report`
-Service: always. Cadence: monthly.
-Client approval: none. Release: yes, by show.
-Screen: shown to the client.
-Needs: performance-report, paid-report, lifecycle-report, arabic-brand-sheet
-(piece-carries-arabic).
-
-#### `client-update`
-Service: always. Cadence: weekly.
-Client approval: none. Release: yes, by show.
-Screen: shown to the client.
-Needs: status-report, performance-report.
-
-#### `escalation`
-Service: always. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: none.
-
-#### `sop`
-Service: always. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: none.

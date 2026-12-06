@@ -9,7 +9,7 @@
 - Sign-off: `creative-director`, 2026-12-08
 - Client approval: Not known: Layla, founder and brand voice owner,
   expected 2026-12-09
-- Release: Not known: a person at the agency after client approval,
+- Release: Not known: the client, after their approval,
   level 1, expected 2026-12-11
 
 ## Summary

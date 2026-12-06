@@ -1,0 +1,265 @@
+{
+  "_from": "skills/marketing-analyst/examples/learning-log-rimal.md",
+  "envelope": {
+    "artifact": "learning-log",
+    "client": "Rimal Roastery (fictional)",
+    "version": 1,
+    "date": "2027-03-04",
+    "author": "marketing-analyst",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "performance-report",
+        "version": 4
+      },
+      {
+        "artifact": "paid-report",
+        "version": 1
+      },
+      {
+        "artifact": "lifecycle-report",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "performance-lead",
+      "date": "2027-03-05"
+    },
+    "openItems": [
+      {
+        "item": "Agree the sample rule for T-0202",
+        "owner": "marketing-analyst",
+        "due": "2027-03-08"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "marketing-strategist",
+        "next": "Read the withdrawn learning",
+        "by": "2027-03-12"
+      },
+      {
+        "to": "creative-director",
+        "next": "Brief the March Reel from finding 2",
+        "by": "2027-03-10"
+      },
+      {
+        "to": "copywriter",
+        "next": "Put the currency first on prices",
+        "by": "2027-03-08"
+      },
+      {
+        "to": "graphic-designer",
+        "next": "Remove tracking from Arabic layers",
+        "by": "2027-03-08"
+      },
+      {
+        "to": "social-media-manager",
+        "next": "Schedule the repeat of T-0202",
+        "by": "2027-03-10"
+      },
+      {
+        "to": "ppc-specialist",
+        "next": "Hold the end-card price claim",
+        "by": "2027-03-10"
+      },
+      {
+        "to": "account-manager",
+        "next": "Not client-facing this month"
+      }
+    ]
+  },
+  "body": {
+    "period": "2027-02",
+    "tests": [
+      {
+        "testId": "T-0201",
+        "hypothesis": {
+          "$lines": [
+            "A subject line that shows the roast date lifts",
+            "clicks over one that shows the offer."
+          ]
+        },
+        "variable": "Subject line",
+        "variants": [
+          "roast date",
+          "offer"
+        ],
+        "audience": "Consented subscribers, 6,100 addresses",
+        "start": "2027-02-08",
+        "end": "2027-02-15",
+        "result": "winner",
+        "sample": {
+          "value": 6100,
+          "unit": "count"
+        },
+        "enough": true,
+        "limits": {
+          "$lines": [
+            "Click rate 3.1% against 2.4%. Opens are not used:",
+            "62% of opens come from Apple Mail, which preloads",
+            "them."
+          ]
+        },
+        "decision": "adopt"
+      },
+      {
+        "testId": "T-0202",
+        "hypothesis": {
+          "$lines": [
+            "Opening the Reel on the pour holds more viewers to",
+            "three seconds than opening on a title."
+          ]
+        },
+        "variable": "First frame",
+        "variants": [
+          "pour",
+          "title card"
+        ],
+        "audience": "Instagram followers in the UAE",
+        "start": "2027-02-14",
+        "end": "2027-02-21",
+        "result": "inconclusive",
+        "sample": {
+          "value": 4200,
+          "unit": "count"
+        },
+        "enough": false,
+        "limits": {
+          "$lines": [
+            "Two posts only, one per variant, on different",
+            "days."
+          ]
+        },
+        "decision": "repeat"
+      }
+    ],
+    "findings": [
+      {
+        "finding": {
+          "$lines": [
+            "The roast date in the subject line draws more",
+            "clicks."
+          ]
+        },
+        "outcome": "worked",
+        "evidence": {
+          "$lines": [
+            "T-0201: click rate 3.1% against 2.4% on 6,100",
+            "sends."
+          ]
+        },
+        "basis": "observed",
+        "sure": "medium"
+      },
+      {
+        "finding": {
+          "$lines": [
+            "The vertical Arabic Reel with the head roaster on",
+            "camera kept viewers longer than the carousels of",
+            "January."
+          ]
+        },
+        "outcome": "worked",
+        "evidence": {
+          "$lines": [
+            "Average watch time 9.4 s against 5.1 s; the posts",
+            "ran on different days."
+          ]
+        },
+        "basis": "observed",
+        "sure": "low"
+      },
+      {
+        "finding": "Posting the Reel at 21:00 did not add reach.",
+        "outcome": "did-not-work",
+        "evidence": "Reach was 8% below the weekday lunchtime post.",
+        "basis": "stated",
+        "sure": "medium"
+      },
+      {
+        "finding": {
+          "$lines": [
+            "The price on the end card may lift subscription",
+            "clicks."
+          ]
+        },
+        "outcome": "worked",
+        "evidence": {
+          "$lines": [
+            "Clicks rose after the end card changed, but the",
+            "offer changed the same week."
+          ]
+        },
+        "basis": "assumed",
+        "sure": "low"
+      }
+    ],
+    "recurringCorrections": [
+      {
+        "fault": {
+          "$lines": [
+            "Letter-spacing on the Arabic title layer breaks",
+            "the joins."
+          ]
+        },
+        "times": 3,
+        "cameBackFrom": [
+          "arabic-editor",
+          "creative-director"
+        ],
+        "fix": "No tracking on any Arabic layer.",
+        "lineToChange": {
+          "$lines": [
+            "graphic-designer, checklists/pre-handoff.md, the",
+            "Arabic line"
+          ]
+        }
+      },
+      {
+        "fault": "A price shown without its currency.",
+        "times": 2,
+        "cameBackFrom": [
+          "client"
+        ],
+        "fix": "Currency first, then the number, on every price.",
+        "lineToChange": {
+          "$lines": [
+            "copywriter, checklists/claims-and-policy.md,",
+            "Prices and offers"
+          ]
+        }
+      }
+    ],
+    "nextPeriod": [
+      {
+        "change": "Roast date in every March subject line",
+        "basedOn": "T-0201",
+        "owner": "crm-email-specialist"
+      },
+      {
+        "change": "Repeat T-0202 on one weekday",
+        "basedOn": "T-0202",
+        "owner": "social-media-manager"
+      },
+      {
+        "change": "Head roaster on camera again",
+        "basedOn": "Finding 2",
+        "owner": "creative-director"
+      }
+    ],
+    "withdrawn": [
+      {
+        "learning": "Carousels bring more first orders than Reels.",
+        "learnedIn": "2027-01",
+        "why": {
+          "$lines": [
+            "It rested on one promotion week, so it cannot be",
+            "told apart from the sale."
+          ]
+        }
+      }
+    ]
+  }
+}

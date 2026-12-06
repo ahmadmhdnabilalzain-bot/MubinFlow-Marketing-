@@ -7,7 +7,12 @@
     "date": "2026-12-08",
     "author": "arabic-editor",
     "status": "released",
-    "builtFrom": [],
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
     "reviews": [],
     "signOff": {
       "by": "creative-director",

@@ -105,7 +105,9 @@
       "minExamples": 3,
       "minSources": 22,
       "templates": [
-        "design-deliverable"
+        "design-deliverable",
+        "production-plan",
+        "video-deliverable"
       ]
     },
     "arabic-editor": {
@@ -214,7 +216,8 @@
         "measurement-plan",
         "performance-dashboard",
         "performance-report",
-        "client-report"
+        "client-report",
+        "learning-log"
       ]
     },
     "uae-market": {

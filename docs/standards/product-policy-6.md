@@ -2,6 +2,49 @@
 
 Part 6 of 6.
 
+#### `learning-log`
+Service: always. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: performance-report, paid-report, lifecycle-report.
+
+#### `performance-dashboard`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: measurement-plan.
+
+#### `performance-report`
+Service: always. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: paid-report, social-report, ranking-report, lifecycle-report.
+
+#### `client-report`
+Service: always. Cadence: monthly.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: performance-report, paid-report, lifecycle-report, arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `client-update`
+Service: always. Cadence: weekly.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: status-report, performance-report.
+
+#### `escalation`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
+#### `sop`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
 #### `content-calendar`
 Service: organic-social. Cadence: monthly.
 Client approval: always. Release: yes, by person.

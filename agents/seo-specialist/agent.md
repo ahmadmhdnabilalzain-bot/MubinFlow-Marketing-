@@ -54,11 +54,12 @@ tools:
             measurement-plan, budget-allocation, project-plan, status-report,
             task-log, work-request, change-order, brand-guidelines,
             creative-direction, creative-brief, review-decision,
-            copy-deliverable, design-deliverable, content-calendar, video-brief,
-            community-rules, publishing-log, engagement-log, seo-audit,
-            keyword-map, seo-change-set, paid-media-plan, campaign-build,
-            cro-audit, experiment-plan, landing-page-spec, landing-page-build,
-            qa-report, lifecycle-map, email-campaign, optimisation-plan,
+            copy-deliverable, design-deliverable, production-plan,
+            video-deliverable, content-calendar, video-brief, community-rules,
+            publishing-log, engagement-log, seo-audit, keyword-map,
+            seo-change-set, paid-media-plan, campaign-build, cro-audit,
+            experiment-plan, landing-page-spec, landing-page-build, qa-report,
+            lifecycle-map, email-campaign, optimisation-plan, learning-log,
             performance-dashboard, performance-report, social-report,
             ranking-report, paid-report, lifecycle-report, client-report,
             client-update, account-plan, escalation, ops-review, sop,
@@ -90,16 +91,17 @@ tools:
                     budget-allocation, project-plan, status-report, task-log,
                     work-request, change-order, brand-guidelines,
                     creative-direction, creative-brief, review-decision,
-                    copy-deliverable, design-deliverable, content-calendar,
-                    video-brief, community-rules, publishing-log,
-                    engagement-log, seo-audit, keyword-map, seo-change-set,
-                    paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                    copy-deliverable, design-deliverable, production-plan,
+                    video-deliverable, content-calendar, video-brief,
+                    community-rules, publishing-log, engagement-log, seo-audit,
+                    keyword-map, seo-change-set, paid-media-plan,
+                    campaign-build, cro-audit, experiment-plan,
                     landing-page-spec, landing-page-build, qa-report,
                     lifecycle-map, email-campaign, optimisation-plan,
-                    performance-dashboard, performance-report, social-report,
-                    ranking-report, paid-report, lifecycle-report,
-                    client-report, client-update, account-plan, escalation,
-                    ops-review, sop, agency-scorecard]
+                    learning-log, performance-dashboard, performance-report,
+                    social-report, ranking-report, paid-report,
+                    lifecycle-report, client-report, client-update,
+                    account-plan, escalation, ops-review, sop, agency-scorecard]
                 client:
                   type: string
                   minLength: 1
@@ -144,13 +146,14 @@ tools:
                           project-plan, status-report, task-log, work-request,
                           change-order, brand-guidelines, creative-direction,
                           creative-brief, review-decision, copy-deliverable,
-                          design-deliverable, content-calendar, video-brief,
+                          design-deliverable, production-plan,
+                          video-deliverable, content-calendar, video-brief,
                           community-rules, publishing-log, engagement-log,
                           seo-audit, keyword-map, seo-change-set,
                           paid-media-plan, campaign-build, cro-audit,
                           experiment-plan, landing-page-spec,
                           landing-page-build, qa-report, lifecycle-map,
-                          email-campaign, optimisation-plan,
+                          email-campaign, optimisation-plan, learning-log,
                           performance-dashboard, performance-report,
                           social-report, ranking-report, paid-report,
                           lifecycle-report, client-report, client-update,
@@ -421,15 +424,16 @@ tools:
                 project-plan, status-report, task-log, work-request,
                 change-order, brand-guidelines, creative-direction,
                 creative-brief, review-decision, copy-deliverable,
-                design-deliverable, content-calendar, video-brief,
-                community-rules, publishing-log, engagement-log, seo-audit,
-                keyword-map, seo-change-set, paid-media-plan, campaign-build,
-                cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, performance-dashboard, performance-report,
-                social-report, ranking-report, paid-report, lifecycle-report,
-                client-report, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                design-deliverable, production-plan, video-deliverable,
+                content-calendar, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, learning-log,
+                performance-dashboard, performance-report, social-report,
+                ranking-report, paid-report, lifecycle-report, client-report,
+                client-update, account-plan, escalation, ops-review, sop,
+                agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -471,15 +475,16 @@ tools:
                 project-plan, status-report, task-log, work-request,
                 change-order, brand-guidelines, creative-direction,
                 creative-brief, review-decision, copy-deliverable,
-                design-deliverable, content-calendar, video-brief,
-                community-rules, publishing-log, engagement-log, seo-audit,
-                keyword-map, seo-change-set, paid-media-plan, campaign-build,
-                cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, performance-dashboard, performance-report,
-                social-report, ranking-report, paid-report, lifecycle-report,
-                client-report, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                design-deliverable, production-plan, video-deliverable,
+                content-calendar, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, learning-log,
+                performance-dashboard, performance-report, social-report,
+                ranking-report, paid-report, lifecycle-report, client-report,
+                client-update, account-plan, escalation, ops-review, sop,
+                agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -627,15 +632,16 @@ tools:
                 project-plan, status-report, task-log, work-request,
                 change-order, brand-guidelines, creative-direction,
                 creative-brief, review-decision, copy-deliverable,
-                design-deliverable, content-calendar, video-brief,
-                community-rules, publishing-log, engagement-log, seo-audit,
-                keyword-map, seo-change-set, paid-media-plan, campaign-build,
-                cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, performance-dashboard, performance-report,
-                social-report, ranking-report, paid-report, lifecycle-report,
-                client-report, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                design-deliverable, production-plan, video-deliverable,
+                content-calendar, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, learning-log,
+                performance-dashboard, performance-report, social-report,
+                ranking-report, paid-report, lifecycle-report, client-report,
+                client-update, account-plan, escalation, ops-review, sop,
+                agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -704,15 +710,16 @@ tools:
                 project-plan, status-report, task-log, work-request,
                 change-order, brand-guidelines, creative-direction,
                 creative-brief, review-decision, copy-deliverable,
-                design-deliverable, content-calendar, video-brief,
-                community-rules, publishing-log, engagement-log, seo-audit,
-                keyword-map, seo-change-set, paid-media-plan, campaign-build,
-                cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, performance-dashboard, performance-report,
-                social-report, ranking-report, paid-report, lifecycle-report,
-                client-report, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                design-deliverable, production-plan, video-deliverable,
+                content-calendar, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, learning-log,
+                performance-dashboard, performance-report, social-report,
+                ranking-report, paid-report, lifecycle-report, client-report,
+                client-update, account-plan, escalation, ops-review, sop,
+                agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -766,15 +773,16 @@ tools:
                 project-plan, status-report, task-log, work-request,
                 change-order, brand-guidelines, creative-direction,
                 creative-brief, review-decision, copy-deliverable,
-                design-deliverable, content-calendar, video-brief,
-                community-rules, publishing-log, engagement-log, seo-audit,
-                keyword-map, seo-change-set, paid-media-plan, campaign-build,
-                cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, performance-dashboard, performance-report,
-                social-report, ranking-report, paid-report, lifecycle-report,
-                client-report, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                design-deliverable, production-plan, video-deliverable,
+                content-calendar, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, learning-log,
+                performance-dashboard, performance-report, social-report,
+                ranking-report, paid-report, lifecycle-report, client-report,
+                client-update, account-plan, escalation, ops-review, sop,
+                agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -848,15 +856,16 @@ tools:
                 project-plan, status-report, task-log, work-request,
                 change-order, brand-guidelines, creative-direction,
                 creative-brief, review-decision, copy-deliverable,
-                design-deliverable, content-calendar, video-brief,
-                community-rules, publishing-log, engagement-log, seo-audit,
-                keyword-map, seo-change-set, paid-media-plan, campaign-build,
-                cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, performance-dashboard, performance-report,
-                social-report, ranking-report, paid-report, lifecycle-report,
-                client-report, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                design-deliverable, production-plan, video-deliverable,
+                content-calendar, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, learning-log,
+                performance-dashboard, performance-report, social-report,
+                ranking-report, paid-report, lifecycle-report, client-report,
+                client-update, account-plan, escalation, ops-review, sop,
+                agency-scorecard]
             version:
               type: integer
               minimum: 1

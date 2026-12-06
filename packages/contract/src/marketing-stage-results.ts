@@ -70,12 +70,17 @@ import {
   MARKETING_LIFECYCLE_REPORT_SECTIONS,
   MarketingLifecycleReport,
 } from "./marketing-art-lifecycle-report";
+import {
+  MARKETING_LEARNING_LOG_HEADER,
+  MARKETING_LEARNING_LOG_SECTIONS,
+  MarketingLearningLog,
+} from "./marketing-art-learning-log";
 
 // Artifact ids that belong in this map:
 // optimisation-plan, performance-dashboard, performance-report,
 // social-report, ranking-report, paid-report, lifecycle-report,
 // client-report, client-update, account-plan, escalation, ops-review,
-// sop, agency-scorecard.
+// sop, agency-scorecard, learning-log.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_RESULTS = {
   "client-report": {
@@ -147,5 +152,10 @@ export const MARKETING_STAGE_RESULTS = {
     schema: MarketingLifecycleReport,
     sections: MARKETING_LIFECYCLE_REPORT_SECTIONS,
     header: MARKETING_LIFECYCLE_REPORT_HEADER,
+  },
+  "learning-log": {
+    schema: MarketingLearningLog,
+    sections: MARKETING_LEARNING_LOG_SECTIONS,
+    header: MARKETING_LEARNING_LOG_HEADER,
   },
 } as const satisfies Partial<Record<MarketingArtifactId, MarketingEntry>>;

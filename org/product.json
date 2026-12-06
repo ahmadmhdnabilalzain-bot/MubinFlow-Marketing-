@@ -77,7 +77,8 @@
       "gesture": "Release each post's copy, design and publish action.",
       "documents": [
         { "artifact": "copy-deliverable", "when": "always" },
-        { "artifact": "design-deliverable", "when": "always" }
+        { "artifact": "design-deliverable", "when": "always" },
+        { "artifact": "video-deliverable", "when": "always" }
       ],
       "actions": ["publish-post-made-after-calendar-release"]
     },
