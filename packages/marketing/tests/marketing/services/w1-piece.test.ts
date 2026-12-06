@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { marketingReadView } from "../../../src/marketing";
+import { marketingOrchestrator, marketingReadView }
+  from "../../../src/marketing";
 import { marketingKeyedId } from "../../../src/marketing/services/common";
 import { fx, job } from "../kit";
 import { marketingStepsOf, marketingTriggers }
@@ -265,4 +266,45 @@ describe("the id of a piece is decided by where the step came from", () => {
     expect(marketingPieceIdOf(CLIENT, VIDEO_KEY, false))
       .toBe(marketingKeyedId("piece", CLIENT, VIDEO_KEY));
   });
+});
+
+describe("a render step is never the next paid step of a piece", () => {
+  const render = (n: number) => ({ id: `render-draft-${n}`, kind: "render",
+    estimate: 0, provider: "none", requestSheet: "r" });
+  async function over(steps: (paid: object[]) => object[], cost: number) {
+    const r = await m2aRig();
+    await planned(r);
+    const id = marketingKeyedId("piece", CLIENT, VIDEO_KEY);
+    const base = fx("piece", CLIENT, { id, jobs: [], actualCost: 0,
+      state: "in-production" }) as { steps: object[] };
+    const piece = { ...base, steps: steps(base.steps) };
+    const made = await r.ports.store.create(CLIENT, "piece", base as never);
+    if (!made.ok) throw new Error(made.message);
+    if (cost > 0) {
+      const spent = await r.ports.store.create(CLIENT, "media-job", job(10,
+        CLIENT, { piece: id, stepId: "shot-1-gen", actualCost: cost,
+          state: "rejected", result: "files/demo-bakery/out.mp4",
+          attempt: 1, createdAt: "2026-12-06T09:10:00Z" }));
+      if (!spent.ok) throw new Error(spent.message);
+    }
+    const real = r.ports.store;
+    const store = new Proxy(real, { get: (t, k) => k === "get"
+      ? async (c: string, coll: string, key: string) => coll === "piece"
+        && key === id ? { ok: true, record: piece, version: 1 }
+        : t.get(c, coll as never, key) : (t as any)[k] });
+    const o = marketingOrchestrator({ ...r.ports, store } as never,
+      { run: r.host.capabilities.run, tools: r.tools, meter: r.meter },
+      { order: onlyPieces });
+    return o.runClient({ client: CLIENT, period: PERIOD });
+  }
+  it("does not stop the documents of a piece with only renders", async () => {
+    const w = await over(() => [render(1), render(2)], 0);
+    expect(w.ok && w.walk.stopped).toEqual([]);
+    expect(w.ok && w.walk.ran.length).toBeGreaterThan(0);
+  }, 60_000);
+  it("still stops a piece whose paid step is over its ceiling", async () => {
+    const w = await over((paid) => [render(1), ...paid], 3_500_000);
+    expect(w.ok && w.walk.stopped.some((x) => /ceiling/.test(x.why)))
+      .toBe(true);
+  }, 60_000);
 });

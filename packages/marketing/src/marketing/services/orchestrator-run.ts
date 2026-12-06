@@ -1,6 +1,7 @@
 // One step: its task, the budget rule, the run, the cost and the stop.
 import type { MarketingAgentRun, MarketingTask } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
+import { MARKETING_FREE_STEP_KINDS } from "@payroll/engine/marketing";
 import { marketingKeyedId } from "./common";
 import type { MarketingView } from "./orchestrator-facts";
 import type {
@@ -40,8 +41,11 @@ async function budgetOk(p: Ports, d: Deps, client: string,
   const jobs = await p.store.list(client, "media-job",
     (j) => j.piece === id);
   if (!jobs.ok) return false;
-  const next = piece.record.steps.find((st) => !jobs.records.some((j) =>
-    j.record.stepId === st.id && j.record.state === "accepted"));
+  // A render costs nothing and is no paid attempt: it is never the next step.
+  const next = piece.record.steps.find((st) =>
+    !MARKETING_FREE_STEP_KINDS.includes(st.kind as string)
+    && !jobs.records.some((j) => j.record.stepId === st.id
+      && j.record.state === "accepted"));
   if (next === undefined) return true;
   const r = await d.meter.mayAttempt({ client, piece: id,
     step: next.id, callEstimate: Math.max(1, next.estimate) });
