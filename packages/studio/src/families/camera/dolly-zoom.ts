@@ -47,7 +47,7 @@ export const dollyZoomMove = defineMove<Props>({
   props: [
     p.num('ratio', 'Final camera distance over the first: above 1 the '
       + 'backdrop swells, below 1 it collapses.',
-    { min: 0.6, max: 2, def: 1.5 }),
+    { min: 0.6, max: 1.6, def: 1.4 }),
     p.num('plane', 'Depth of the backdrop track, in subject distances '
       + '(the subject is at 1).', { min: 1.2, max: 8, def: 2 }),
     p.oneOf('curve', 'Curve of the move.', CURVE_NAMES, 'ease-in-out'),
