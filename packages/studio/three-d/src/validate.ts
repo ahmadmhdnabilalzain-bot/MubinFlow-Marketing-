@@ -15,15 +15,34 @@ function semantic(s: Shot): string[] {
   for (const o of s.objects) {
     if (ids.has(o.id)) out.push(`objects: id "${o.id}" is used twice`);
     ids.add(o.id);
-    if (o.count > 1 && !o.scatter) {
+    if (o.pour) {
+      if (o.physics.mode !== "dynamic") {
+        out.push(`objects.${o.id}: pour needs physics mode dynamic`);
+      }
+      if (o.scatter) out.push(`objects.${o.id}: pour and scatter together`);
+    } else if (o.count > 1 && !o.scatter) {
       out.push(`objects.${o.id}: count ${o.count} needs a scatter box`);
     }
-    if (o.count === 1 && !o.scatter && !o.position) {
+    if (o.count === 1 && !o.scatter && !o.position && !o.pour) {
       out.push(`objects.${o.id}: give a position or a scatter box`);
     }
     if (o.physics.mode === "dynamic" && !s.surface) {
       out.push(`objects.${o.id}: dynamic objects need a surface`);
     }
+  }
+  if (!s.lights.length && !s.lighting) {
+    out.push("lights: give at least one light or a lighting rig");
+  }
+  const named = (id: string, where: string) => {
+    if (!ids.has(id)) out.push(`${where}: no object "${id}"`);
+  };
+  s.camera.frame?.subjects.forEach((id) => named(id, "camera.frame"));
+  s.camera.focusPull?.keys.forEach((k) => {
+    if (typeof k.focus === "string") named(k.focus, "camera.focusPull");
+  });
+  const keys = s.camera.focusPull?.keys.map((k) => k.at) ?? [];
+  if (keys.some((v, i) => i > 0 && v <= keys[i - 1]!)) {
+    out.push("camera.focusPull: key times must increase");
   }
   if (s.canvas.width % 2 || s.canvas.height % 2) {
     out.push("canvas: width and height must be even for video encoding");
