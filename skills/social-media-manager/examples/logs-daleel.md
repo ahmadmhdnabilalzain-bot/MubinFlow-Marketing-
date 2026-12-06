@@ -10,28 +10,30 @@
 Extract, April 2027. Each entry names the sign-off, the client approval
 and the release (the calendar's standing release unless stated).
 
-Entry PUB-DAL-2027-04-031
+Entry pub_dal_202704_031
 
-- Calendar id: DAL-2027-04-014. Platform: Instagram `@daleelhome`.
+- Calendar id: dal_202704_014. Platform: Instagram `@daleelhome`.
 - Planned 14 April 19:00; published 19:02. Method: native scheduler.
 - Format: reel, 27 seconds, vertical, captions in Arabic and English.
 - Caption: as approved, Arabic first paragraph then English; tags:
   #AbuDhabi #ACcare #daleelhome.
-- Link: `daleelhome.example/ac-drip?utm_source=instagram&utm_medium=
-  organic&utm_campaign=ac_drip_apr`; link-in-bio slot 2.
-- Assets: DAL-REEL-061 master; cover frame 2; alt text yes.
+- Link: `daleelhome.example/ac-drip` with `utm_source=meta`,
+  `utm_medium=organic-social`,
+  `utm_campaign=dal_auh_eng_meta_ac-drip_202704` and
+  `utm_content=reel-ac-drip`; link-in-bio slot 2 uses medium `bio`.
+- Assets: `dal_c0061_vid_9x16_ar_v1.mp4` master; cover frame 2; alt text yes.
 - Disclosures: none; no AI content.
 - Sign-off and approval: client approval of the copy by Mariam 12
   April 10:41 (message saved); design signed off by the Creative
-  Director 12 April 15:20. Release: standing release DAL-CAL-2027-04.
+  Director 12 April 15:20. Release: standing release dal_cal_202704.
 - Live URL recorded; 30-minute check: pass (link opens, captions
   readable, comments on).
 - Deviations: none.
 - First 24 hours: reach 14,900, saves 71, comments 18, link taps 33.
 
-Entry PUB-DAL-2027-04-034
+Entry pub_dal_202704_034
 
-- Calendar id: DAL-2027-04-016. Platform: Instagram. Planned 16 April
+- Calendar id: dal_202704_016. Platform: Instagram. Planned 16 April
   12:30; published at 13:10 after the scheduler timed out; manual
   post; first attempt logged as failed (timeout), retried once.
 - Deviation: caption's Urdu line missing: edit applied at 13:25;
@@ -59,7 +61,7 @@ Entry PUB-DAL-2027-04-034
 
 Extract, April 2027.
 
-Entry ENG-DAL-2027-04-088
+Entry eng_dal_202704_088
 
 - Received 14 April 19:20, Instagram, reel comment. Type: complaint.
 - Author handle only: `@khaled_m`. Language Arabic; sentiment negative.
@@ -70,7 +72,7 @@ Entry ENG-DAL-2027-04-088
 - Resolution: visit booked for 15 April 09:00; closed 15 April 11:30.
 - Learning: add "technician late" to the complaint patterns.
 
-Entry ENG-DAL-2027-04-091
+Entry eng_dal_202704_091
 
 - Received 15 April 08:05, Instagram DM. Type: emergency. Handled by
   Mariam within 4 minutes by phone after an alert.

@@ -3,7 +3,8 @@
 Run before sending a `video-brief` to the Creative Director.
 
 - [ ] One message, stated in one sentence.
-- [ ] Hook written out for the first second, picture and words.
+- [ ] Hook written out for the first second, picture and words; it is
+      judged later on 3-second views (hook rate, measurement pack).
 - [ ] Runtime within the platform limit and the target; script timed
       aloud.
 - [ ] Every beat has a purpose; the payoff arrives by the midpoint

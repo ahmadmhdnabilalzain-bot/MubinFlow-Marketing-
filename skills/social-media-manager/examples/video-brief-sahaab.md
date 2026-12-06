@@ -4,18 +4,18 @@
 - Version: v2, 2027-02-06
 - Author: `social-media-manager`
 - Status: signed off
-- Built from: `content-calendar` v1 row SAH-2027-02-006,
+- Built from: `content-calendar` v1 row sah_202702_006,
   `content-pillars` v2, `brand-guidelines` v1
 - Sign-off: `creative-director`, 2027-02-09
 
-Brief VB-SAH-2027-02-03. Dr Reem gives client approval of the script
+Brief vb_sah_202702_03. Dr Reem gives client approval of the script
 before the shoot, as the client's claim approver.
 
 ## Brief header
 
 - Platform: Instagram reel (master 9:16, 1080 x 1920, 24 seconds);
   cut-downs: TikTok 15 seconds (organic education only), Story set.
-- Calendar id: SAH-2027-02-006. Objective: 600 saves and 25 enquiries
+- Calendar id: sah_202702_006. Objective: 600 saves and 25 enquiries
   by DM in 14 days. Value check: at 72% attendance and 48% of
   attendees buying a treatment, 15 of those enquiries booking would
   mean about 11 visits and 5 treatment patients; the cost target is

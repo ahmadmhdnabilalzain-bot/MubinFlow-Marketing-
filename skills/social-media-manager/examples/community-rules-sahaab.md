@@ -9,7 +9,7 @@
 - Client approval: Faisal, operations manager, and Dr Reem, medical
   director, 2027-02-04, email "Sahaab reply rules"
 - Release: account lead, 2027-02-05, level 2; standing release
-  SAH-RULES-2027Q1 (the reply classes under Machine boundaries; ends
+  sah_rules_2027q1 (the reply classes under Machine boundaries; ends
   2027-03-31)
 
 Contacts: Faisal (operations), Dr Reem (medical director).

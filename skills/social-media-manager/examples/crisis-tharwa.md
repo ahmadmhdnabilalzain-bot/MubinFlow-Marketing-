@@ -6,7 +6,7 @@
 - Status: draft
 - Built from: `community-rules` v1
 
-Escalation note CRI-THW-2027-03-001: a level 2 incident on LinkedIn.
+Escalation note cri_thw_202703_001: a level 2 incident on LinkedIn.
 
 ## What happened
 

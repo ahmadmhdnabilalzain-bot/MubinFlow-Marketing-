@@ -34,7 +34,8 @@ calendar per client per month; one row per planned post.
 
 One row per post, as a list of these fields:
 
-- `id`: client code, month, running number (RIM-2027-03-014).
+- `id`: client code from the measurement pack's naming file, month,
+  running number (`rim_202703_014`).
 - `date and time`: local time (Gulf Standard Time) and platform.
 - `pillar`: the single pillar from `content-pillars`.
 - `job`: reach, trust or action; pick one.
@@ -45,7 +46,9 @@ One row per post, as a list of these fields:
 - `language`: Arabic, English or both; the caption plan from the
   [bilingual rules](../frameworks/bilingual-posting.md).
 - `call to action`: one action and where it points.
-- `tracking`: UTM or link-in-bio slot, when a link exists.
+- `tracking`: UTM values from the measurement pack's UTM convention
+  (source, medium `organic-social` or `bio`, campaign in its pattern)
+  or the link-in-bio slot, when a link exists.
 - `asset status`: brief sent, in design, in copy, final, approved.
 - `owner`: who delivers the next step, with a due date.
 - `sign-off needed`: client, doctor, legal, creative director, none.

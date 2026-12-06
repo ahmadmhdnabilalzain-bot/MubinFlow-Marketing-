@@ -22,7 +22,8 @@ that the post matched its approval. Use it with the
 - `format and length`: reel 24 s, carousel 8 slides, static, text.
 - `caption`: final text as published, each language.
 - `tags and mentions`: hashtags, tagged accounts, collaborators.
-- `link and tracking`: destination, UTM string, link-in-bio slot.
+- `link and tracking`: destination, UTM values from the measurement
+  pack's UTM convention, link-in-bio slot.
 - `assets`: file names or design ids; cover frame; alt text yes or no.
 - `disclosures`: paid partnership label, AI label, permit reference.
 - `approvals`: names and dates of each sign-off, pointing to records.
