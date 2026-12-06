@@ -7,7 +7,9 @@ import type {
   MarketingMove,
   MarketingMoveFacts,
 } from "../../src/marketing/status";
-import { approvalOf, DAY0, entries, envelope, TODAY } from "./helpers";
+import {
+  approvalOf, DAY0, entries, envelope, releasable, TODAY,
+} from "./helpers";
 import type { Entry } from "./helpers";
 
 const AGENTS = MarketingAgentId.options;
@@ -114,6 +116,7 @@ function gatesHold(e: Entry, f: MarketingMoveFacts,
       .toBeDefined();
   }
   expect(env.release).toBeDefined();
+  expect(releasable(e)).toBe(true);
 }
 
 describe("the walk to release", () => {
@@ -148,10 +151,11 @@ describe("the walk to release", () => {
     }
     return env.status;
   }
-  it.each(entries.map((e) => [e.id, e] as const))("%s reaches released",
+  it.each(entries.map((e) => [e.id, e] as const))("%s ends as its row says",
   (_id, e) => {
-    expect(walk(e, true)).toBe("released");
-    expect(walk(e, false)).toBe("released");
+    const end = releasable(e) ? "released" : "not-releasable";
+    expect(walk(e, true)).toBe(end);
+    expect(walk(e, false)).toBe(end);
   });
   afterAll(() => {
     expect(reached).toBeGreaterThan(0);

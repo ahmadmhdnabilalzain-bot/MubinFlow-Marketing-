@@ -63,6 +63,9 @@ function standing(c: Ctx, m: Release): Out | null {
 }
 
 function gate(c: Ctx, m: Release): Out | null {
+  if (!c.row.release) {
+    return no("not-releasable", "This kind of document is never released.");
+  }
   const fromDraft = c.env.status === "draft" && c.entry.signOff === null;
   if (c.env.status !== "signed-off" && !fromDraft) {
     return wrongStatus(c, "be released");

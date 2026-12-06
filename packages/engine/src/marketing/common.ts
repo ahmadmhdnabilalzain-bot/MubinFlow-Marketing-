@@ -22,6 +22,7 @@ export type MarketingLifecycleRow = {
   needsV2?: readonly MarketingNeed[];
   needsWhen?: readonly MarketingNeed[];
   clientApproval: "always" | "none" | "unless-standing";
+  release: boolean;
 };
 
 /** A refused move: a code from the file's closed list, one sentence. */

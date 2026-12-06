@@ -25,21 +25,34 @@ export function find(pred: (e: Entry) => boolean): Entry {
   return e;
 }
 
+/** True when the lifecycle row says the document may be released. */
+export const releasable = (e: Entry) =>
+  marketingLifecycleRow(e.id)?.release === true;
+
 export const plain = () =>
   find((e) => e.signOff !== null && e.reviewers.length === 0
-    && e.approval === null && approvalOf(e.id) === "none");
+    && e.approval === null && approvalOf(e.id) === "none" && releasable(e));
+/** A document of a kind that is never released. */
+export const unreleasable = () =>
+  find((e) => e.signOff !== null && !releasable(e)
+    && approvalOf(e.id) === "none");
+/** A document with no signer and no release: used as it is. */
+export const usedAsIs = () =>
+  find((e) => e.signOff === null && !releasable(e));
 export const reviewed = () =>
   find((e) => e.signOff !== null && e.reviewers.length > 0
     && e.approval === null);
 export const withApprover = () =>
-  find((e) => e.signOff !== null && e.approval !== null);
+  find((e) => e.signOff !== null && e.approval !== null && releasable(e));
 export const clientOwned = () =>
   find((e) => e.signOff !== null && e.approval === null
-    && approvalOf(e.id) === "always");
+    && approvalOf(e.id) === "always" && releasable(e));
 export const unlessStanding = () =>
-  find((e) => e.signOff !== null && approvalOf(e.id) === "unless-standing");
+  find((e) => e.signOff !== null && approvalOf(e.id) === "unless-standing"
+    && releasable(e));
 export const noSigner = () =>
-  find((e) => e.signOff === null && approvalOf(e.id) === "none");
+  find((e) => e.signOff === null && approvalOf(e.id) === "none"
+    && releasable(e));
 
 /** A draft envelope for an artifact, with optional changes. */
 export function envelope(

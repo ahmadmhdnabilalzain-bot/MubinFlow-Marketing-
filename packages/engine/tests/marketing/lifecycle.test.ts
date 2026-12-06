@@ -11,7 +11,8 @@ import { marketingApplyMove } from "../../src/marketing/status";
 import type { MarketingMove } from "../../src/marketing/status";
 import {
   approvalOf, approver, clientOwned, DAY0, entries, envelope, facts,
-  noSigner, plain, reviewed, signer, withApprover,
+  noSigner, plain, reviewed, signer, unreleasable, usedAsIs,
+  withApprover,
 } from "./helpers";
 import type { Entry } from "./helpers";
 
@@ -31,7 +32,12 @@ describe("next step of a document", () => {
     }
   });
   it("a draft with no signer is used as it is", () => {
-    expect(next(doc(noSigner()))).toEqual([]);
+    expect(next(doc(usedAsIs()))).toEqual([]);
+  });
+  it("a releasable draft with no signer goes out by a release", () => {
+    const e = noSigner();
+    expect(next(doc(e))).toEqual([
+      { kind: "release", artifact: e.id, version: 1, by: "person" }]);
   });
   it("a no-signer draft the client approves goes out by a release", () => {
     const e = entries.find((x) => x.signOff === null
@@ -63,9 +69,14 @@ describe("next step of a document", () => {
     expect(next({ ...d, clientApproved: true })).toEqual([
       { kind: "release", artifact: e.id, version: 1, by: "person" }]);
   });
-  it("signed off and inside the agency: nothing more", () => {
-    const e = plain();
+  it("signed off and never released: finished", () => {
+    const e = unreleasable();
     expect(next(doc(e, { status: "signed-off" }))).toEqual([]);
+  });
+  it("signed off and releasable: a person releases", () => {
+    const e = plain();
+    expect(next(doc(e, { status: "signed-off" }))).toEqual([
+      { kind: "release", artifact: e.id, version: 1, by: "person" }]);
   });
   it.each(["released", "superseded"] as const)("%s is finished", (status) => {
     expect(next(doc(clientOwned(), { status }))).toEqual([]);

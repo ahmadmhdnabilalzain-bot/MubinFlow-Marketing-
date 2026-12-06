@@ -6,7 +6,8 @@ import {
 import type { MarketingMove } from "../../src/marketing/status";
 import {
   approvalOf, approver, clientOwned, entries, envelope, facts, noSigner,
-  plain, reviewed, signer, unlessStanding, withApprover,
+  plain, reviewed, signer, unlessStanding, unreleasable, usedAsIs,
+  withApprover,
 } from "./helpers";
 import type { Entry } from "./helpers";
 
@@ -191,6 +192,20 @@ describe("naming a standing release", () => {
   it("without a name the client approval is still needed", () => {
     expect(go({ standingRelease: rec() }, rel()))
       .toBe("client-approval-missing");
+  });
+});
+
+describe("a kind of document that is never released", () => {
+  it("is refused whatever its state", () => {
+    const e = unreleasable();
+    expect(code(run(e, "signed-off", rel(), {}, sOff(e))))
+      .toBe("not-releasable");
+    const u = usedAsIs();
+    expect(code(run(u, "draft", rel()))).toBe("not-releasable");
+  });
+  it("a releasable one of the same shape is not refused", () => {
+    const e = plain();
+    expect(code(run(e, "signed-off", rel(), {}, sOff(e)))).toBe("ok");
   });
 });
 

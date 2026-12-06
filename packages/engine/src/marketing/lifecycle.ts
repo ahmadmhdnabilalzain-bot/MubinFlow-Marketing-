@@ -60,15 +60,17 @@ function signedOff(d: MarketingHaveDoc, e: Entry, r: Row, major: boolean): Out {
   if (marketingApprovalRequired(e, major) && !d.approved && e.approval) {
     return [s("approve", e.approval.by)];
   }
-  if (r.clientApproval === "none") return [];
-  return d.clientApproved ? [s("release", "person")]
-    : [s("client-approve", "client")];
+  if (!r.release) return [];
+  if (r.clientApproval !== "none" && !d.clientApproved) {
+    return [s("client-approve", "client")];
+  }
+  return [s("release", "person")];
 }
 
-/** No signer: a client-facing document goes out by a person's release. */
+/** No signer: a releasable document goes out by a person's release. */
 function unsigned(d: MarketingHaveDoc, r: Row): Out {
-  return r.clientApproval === "none" ? []
-    : [step("release", d.artifact, "person", d.version)];
+  return r.release ? [step("release", d.artifact, "person", d.version)]
+    : [];
 }
 
 function nextMove(d: MarketingHaveDoc, f: MarketingNextFacts): Out {
