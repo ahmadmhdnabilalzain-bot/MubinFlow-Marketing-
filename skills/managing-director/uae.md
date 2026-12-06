@@ -25,12 +25,9 @@ are in [compliance](../compliance/SKILL.md).
 - The Media Law, Federal Decree-Law 55 of 2023, regulates media
   activity and sets content standards; breaches may bring fines,
   closure or cancellation of a licence or permit [S36].
-- Advertiser permit: a law-firm note says individuals promoting on UAE
-  social media need a permit [S57]; the National Media Authority page
-  says holders must display the permit number and follow content
-  standards [S27]. Whether a company or agency needs
-  its own permit was not confirmed. Check with the authority before
-  any influencer work is sold. [unverified]
+- Advertiser and creator permits: see the [compliance](
+  ../compliance/SKILL.md) pack, file on advertiser and creator permits.
+  Check them before any influencer work is sold.
 
 ## VAT and pricing
 
@@ -105,10 +102,14 @@ upfront. [judgment] Keep a cash reserve for the slowest payer.
 
 ## Calendar
 
-Ramadan 2026 cut private-sector working hours by two hours a day [S15];
-plan proposals for the weeks before it and decisions after Eid; summer
-slows B2B decisions. [judgment] Awards: Dubai Lynx rules require work
-from a normal paying brief with brand permission [S46].
+Dates of Ramadan, the Eids, public holidays and the summer break come
+from the [UAE market](../uae-market/SKILL.md) pack (moving-calendar and
+2027 planner files); they are forecasts until announced. The Ministry
+of Human Resources cut private-sector hours by two hours a day in
+Ramadan 2026 [S15]. Plan proposals for the weeks before Ramadan and
+decisions after Eid; summer slows B2B decisions. [judgment] Awards:
+Dubai Lynx rules require work from a normal paying brief with brand
+permission [S46].
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

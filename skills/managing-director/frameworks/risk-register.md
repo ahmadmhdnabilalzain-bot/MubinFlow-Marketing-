@@ -23,7 +23,7 @@ owner, an indicator, a trigger and a response.
 - Licensing: the agency's trade licence and any media-related permit
   match the activity; confirm in [UAE angle](../uae.md).
 - Contract gaps: work without a signed contract. Trigger: any billable
-  hour before signature on a new client. Response: pause until signed.
+  hour before signature on a new client. Response: hold the start until signed.
 - Influencer and endorsement disclosure; copyright and music rights.
 
 ## Class 2: platform account risk
@@ -45,8 +45,8 @@ owner, an indicator, a trigger and a response.
   within 90 days.
 - Key-person dependence on the client side (one contact who signs
   everything). Response: second contact at each quarterly review.
-- Payment delay: overdue above 45 days. Response: pause non-contractual
-  work after written notice per contract.
+- Payment delay: overdue above 45 days. Response: Operations holds
+  non-contractual work after written notice per contract.
 
 ## Class 4: data incidents
 

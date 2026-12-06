@@ -44,7 +44,7 @@ evidence; a fail blocks sending.
 - [ ] No claim of certification, compliance, award or partner tier the
       agency cannot show today.
 - [ ] Regulated-sector claims have a named reviewer.
-- [ ] AI-use statement and autonomy level agreed.
+- [ ] AI-use statement and release level agreed.
 - [ ] Spelling British; Arabic text, if any, checked by a native
       reviewer.
 

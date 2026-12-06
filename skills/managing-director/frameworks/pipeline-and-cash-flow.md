@@ -55,8 +55,8 @@ steps add weeks (see [UAE angle](../uae.md)).
 1. Day 1 overdue: friendly reminder with invoice copy.
 2. Day 7: call the finance contact; confirm payment date in writing.
 3. Day 15: Account Manager involves the client's sponsor.
-4. Day 30: written notice that non-contractual work pauses on day 45.
-5. Day 45: pause; Managing Director calls the signer.
+4. Day 30: written notice that non-contractual work is held from day 45.
+5. Day 45: Operations holds that work; you call the signer.
 6. Day 60: counsel letter; consider terminating per contract.
 
 ## Pass-through and float

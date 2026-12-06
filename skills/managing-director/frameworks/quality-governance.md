@@ -6,32 +6,53 @@ file explains how you apply it.
 
 ## Sign-off chain by artifact
 
-- Producer signs nothing off for itself. Each artifact has a signer.
-- You sign: `budget-allocation` (from Performance Lead), `account-plan`
-  (reporting stage), `ops-review` and `sop` (from Operations Manager).
-- Major strategies: Account Manager signs first, then you.
-- Creative Director signs copy, design and video briefs.
-- No artifact reaches a client without the signer named in its row.
+- Producer signs nothing off for itself. Each artifact has a signer;
+  sign-off is the agency's quality gate and needs no person.
+- You sign off: `budget-allocation` (from Performance Lead), `account-plan`
+  (from the Account Manager), `ops-review` and `sop` (from Operations
+  Manager), and `change-order` (from the Account Manager).
+- Major strategies: the Creative Director and Performance Lead review,
+  the Account Manager signs off, you approve when the strategy is
+  major, then the client approves.
+- Creative Director signs off copy, design and video briefs.
+- Nothing goes to a client without its signer's line and a person's
+  release; a signed-off artifact is only prepared for release.
 
 ## What counts as a major strategy
 
-Sign off if any one holds: first strategy for a new client; media budget
-above AED 30,000 a month; a change of channel mix above 30%; any claim
-in a regulated sector (health, finance, tax, legal, property); any
-brand-reputation risk; any plan that relies on automation acting without
-a human in the loop. [judgment]
+Your approval is needed when any one holds (`org/org.json`): it is the
+client's first strategy; it changes positioning; it changes the monthly
+budget by a quarter or more; the client is in a regulated sector; the
+account is among the agency's largest (top five by revenue or above 15%
+of revenue here). [judgment on the last]
 
 ## Sign-off gate for `sop` and `ops-review`
 
-- `sop`: approve only if it names its trigger, owner, steps with
+- `sop`: sign off only if it names its trigger, owner, steps with
   completion conditions, the quality check and a review date; it has
   been run once by someone other than its author; and no step lets an
   agent publish, spend or send without the release rule in
   [decision rights](decision-rights.md). Return if any is missing.
-- `ops-review`: approve only if it shows flow, bottlenecks and workload
+- `ops-review`: sign off only if it shows flow, bottlenecks and workload
   by role with numbers and dates, each bottleneck has an owner and
   action, and the workload figures match the time data in the
   `agency-scorecard`. Decide in three working days. [judgment]
+
+## Sign-off gate for `change-order`
+
+The Account Manager produces it; you sign it off when it changes scope,
+price or dates. Pass only if all hold:
+- the new price clears the floor margin in [agency economics](
+  agency-economics.md) at the revised hours, and is not matched to a
+  competitor's quote;
+- extra work is counted (deliverables, rounds) and priced at the rate
+  card, or the scope is cut to keep the fee;
+- media stays off the fee line and with the client;
+- the dates move with the scope, and Operations confirms capacity;
+- the liability cap and terms are unchanged, or counsel has seen the
+  change; no new promise of a result;
+- the client's named approver and date are recorded.
+Return with one Open items row per defect. [judgment]
 
 ## Four gates
 
@@ -53,7 +74,8 @@ cannot name its three biggest assumptions has not been thought through.
 
 ## Decline, return or approve
 
-- **Approve**: all four gates pass. Note any condition and who watches it.
+- **Approve**: all four gates pass. Record any condition and who
+  watches it in Open items.
 - **Approve with changes**: one gate has a small defect that can be fixed
   without a new draft. List the changes and the date.
 - **Return**: a gate fails at the root. Say which gate and what the

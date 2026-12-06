@@ -52,7 +52,8 @@ share as a guide only [S2][S7]. [judgment]
 ## Value-based
 
 - Anchor to the client's gain, not hours: fee as a share of incremental
-  gross profit (10% to 25% is the range practitioners use). [judgment]
+  contribution (10% to 25% is the range practitioners use). Method for
+  contribution: [measurement](../../measurement/SKILL.md). [judgment]
 - Needs a baseline and an agreed way to measure the increment.
 - A few agencies get most revenue this way; most hybrids start from a
   retainer and add a value bonus after six months of data.

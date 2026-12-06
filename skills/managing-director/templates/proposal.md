@@ -1,8 +1,19 @@
-# Template: proposal
+# Proposal (`proposal`)
 
-Artifact id: `proposal`. Producer: Managing Director. No sign-off step;
-run [proposal checks](../checklists/proposal-checks.md) first. Parts and
-their reasons are in [anatomy](../frameworks/proposal-and-sow-anatomy.md).
+- Client: client legal name and emirate
+- Version: v<n>, date issued
+- Author: `managing-director`
+- Status: draft | in review | signed off | released | superseded
+- Built from: `client-brief` v<n> if one exists, else the discovery
+  call notes
+- Client approval: name and role of the signer, date, where the signed
+  copy is kept
+- Release: who sent it, date, level <n>; a price or contract term is
+  never a standing release
+
+Producer: Managing Director. No sign-off step; run [proposal checks](
+../checklists/proposal-checks.md) first. Parts and their reasons are
+in [anatomy](../frameworks/proposal-and-sow-anatomy.md).
 
 Short form (fee under AED 5,000 or one project): parts 1, 3, 5, 7 and 10
 on two pages. Everything else uses the full form.
@@ -28,7 +39,7 @@ on two pages. Everything else uses the full form.
   measure it moves.
 - Why this and not the obvious alternative: one line the client's
   finance lead would accept.
-- Risks and dependencies: two to four, each with an owner.
+- Dependencies on the client: listed under Assumptions (part 4).
 
 ## 3. Scope of work
 
@@ -73,7 +84,7 @@ on two pages. Everything else uses the full form.
 
 - Contacts, meeting rhythm, reporting, escalation route.
 - Statement of which work is done by AI agents and which human reviews
-  or decides; autonomy level agreed for this client.
+  or decides; release level agreed for this client.
 
 ## 10. Terms
 
@@ -93,3 +104,15 @@ on two pages. Everything else uses the full form.
 - Planned hours by role, cost at loaded rates, delivery margin, floor
   margin check, concentration after win, capacity check, pitch hours
   spent, qualification gate scores, who reviewed the terms.
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Risks, open questions and dependencies, one row each | role | date |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| `account-manager` and `client-onboarding` | start onboarding | date |

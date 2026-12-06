@@ -1,16 +1,23 @@
-# Template: agency-scorecard
+# Agency scorecard (`agency-scorecard`)
 
-Artifact id: `agency-scorecard`. Producer: Managing Director, monthly,
-by the fifth working day. No sign-off step. Method:
-[monthly agency review](../playbooks/monthly-agency-review.md).
+- Client: none (agency-wide; accounts are rows)
+- Version: v<n>, month and date issued
+- Author: `managing-director`
+- Status: draft | superseded
+- Built from: finance close, time export, CRM export, `client-report`
+  per account, `ops-review` v<n>
+
+Producer: Managing Director, monthly, by the fifth working day. No
+sign-off step and it stays inside the agency. Method: [monthly agency
+review](../playbooks/monthly-agency-review.md).
 
 Layout: one page of headline numbers, then one block per section. Each
 metric row is: value, prior month, 12-month average, threshold, status
 (green, amber, red), owner.
 
-## Header
+## Cut-off and sources
 
-- Month, prepared by, data cut-off date, sources of each section.
+- Month, data cut-off date, source of each section.
 
 ## 1. Money
 
@@ -45,21 +52,28 @@ metric row is: value, prior month, 12-month average, threshold, status
   next quarter's target; wins and losses with the reason.
 - Pitch hours spent and unbilled.
 
-## 6. Risk
+## 6. Incidents
 
-- Top five risks from the [risk register](../frameworks/risk-register.md)
-  with change since last month.
-- Incidents: platform account bans, data incidents, complaints, policy
-  rejections, legal notices.
-
-## 7. Decisions and actions
-
-- Decisions taken this month with the reason and reversal trigger.
-- Red metrics: action, owner, date, expected effect.
-- Items escalated to the human owner of the business.
+- Platform account bans, data incidents, complaints, policy rejections,
+  legal notices: date, account, effect, owner.
 
 ## Thresholds
 
 State them in the first scorecard of the year and change them only at
 the annual review. Defaults are in
 [agency economics](../frameworks/agency-economics.md).
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Each red metric: action and expected effect | role | date |
+| Top five risks, from the risk register | role | date |
+| Decisions taken this month, with reversal trigger | you | date |
+| Items for the human owner, with your recommendation | you | date |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| the four managers | act on the rows assigned to them | date |

@@ -1,11 +1,13 @@
 # Playbook: review the monthly client reports of high-value accounts
 
-Trigger: the Account Manager has signed a `client-report` for an
-account in the top five by revenue or above 15% of revenue; reports
-for other accounts are sampled, one in four.
+Trigger: the Marketing Analyst's `client-report` is ready for your
+review. You review every report for an account in the top five by
+revenue or above 15% of revenue (the rule for high-value accounts);
+for other accounts, one report in four. The Account Manager then signs
+it off and a person releases it to the client.
 
-Inputs: `client-report` (from the Marketing Analyst, signed by the
-Account Manager), `account-plan`, `agency-scorecard` line for the
+Inputs: `client-report` (from the Marketing Analyst), `account-plan`,
+`agency-scorecard` line for the
 account, the contract's success measure.
 
 ## Steps
@@ -25,9 +27,10 @@ account, the contract's success measure.
    rebate or mark-up disclosed.
 5. **Check what the client must decide** and whether the report makes
    the decision easy. Done when the ask is on the first page.
-6. **Decide and record**: release as is, release with changes (within
-   one working day), or hold and call the Account Manager. Done when
-   the note is on the account record.
+6. **Record your verdict** on the artifact's Reviews line: agree,
+   change (list the changes as Open items rows, due in one working
+   day) or object (call the Account Manager). Done when the line is
+   filled.
 7. **Feed the scorecard**: account health, any risk, any upsell idea.
 
 ## Decision points
@@ -46,14 +49,14 @@ unapproved AI-written statement of outcome.
 
 ## Output
 
-Review note (release, change, hold) with reasons; format: five lines
-on the account record.
+Your verdict on the `client-report` Reviews line (agree, change,
+object) with Open items rows for each change.
 
 ## Failure modes
 
 - Reading only the summary slide: the error sits in the appendix.
 - Editing prose instead of testing numbers.
-- Reviewing late, after the client has the report.
+- Reviewing late, after the report has gone to the client.
 
 ## Effort
 

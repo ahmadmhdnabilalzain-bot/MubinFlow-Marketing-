@@ -30,10 +30,13 @@ Account Manager and stay behind them. [judgment]
    (for example 310 orders at a AED 100 price error is about AED
    31,000); the contract's liability cap; any insurance. Done when the
    figure and the cap are written next to each other.
-5. **Contain** harm: pull the post, stop the agent, hold the invoice.
-   Ask the client before pausing its spend, unless harm is continuing
-   (a wrong price live, a policy breach). Done when no further harm
-   accrues and consent or the reason is logged.
+5. **Contain** harm. The owner of a live channel may stop its own
+   activity under its stop rule and tells you at once; you do not stop
+   another role's channel, you ask its owner (ads: the Performance
+   Lead). Hold the invoice yourself. Ask the client before a spend stop
+   unless harm is continuing (a wrong price live, a policy breach).
+   Starting again is a release by a person. Done when no further harm
+   accrues and the reason is logged.
 6. **Remedy** per class (table below).
 7. **Close the loop**: tell the client what was fixed, what changes, and
    what they can expect; log it. Done when the client confirms in
@@ -49,8 +52,8 @@ Account Manager and stay behind them. [judgment]
 - Result miss: show the diagnosis, reset the plan with the client,
   extend the review window; credit only if the agency broke its own
   process.
-- Money dispute: stand on the contract; propose a payment plan; pause
-  work only after written notice.
+- Money dispute: stand on the contract; propose a payment plan; ask
+  Operations to hold non-contractual work only after written notice.
 - Conduct or legal: stop, preserve records, involve counsel, tell the
   human owner the same day.
 - Platform incident: appeal through the platform's own route; do not

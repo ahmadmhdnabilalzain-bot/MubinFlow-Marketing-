@@ -207,14 +207,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: accountability and human oversight practices
-## S27
-- title: Advertiser permit
-- publisher: National Media Authority
-- url: https://www.nma.gov.ae/en/who-we-are/initiatives/advertiser-permit
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: permit holders show permit number
 ## S28
 - title: Federal Decree-Law 8 of 2017 on VAT, consolidated
 - publisher: UAE Ministry of Finance
@@ -447,14 +439,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: creator disclosure of realistic AI content
-## S57
-- title: UAE influencer licence deadline looms
-- publisher: Pinsent Masons
-- url: https://www.pinsentmasons.com/out-law/news/uae-influencer-licence-deadline-looms
-- published: 2026
-- retrieved: 2026-12-06
-- tier: S
-- supports: advertiser permit for social media promotion
 ## S58
 - title: Resolution on free zone establishments operating outside zones
 - publisher: Dubai Media Office
