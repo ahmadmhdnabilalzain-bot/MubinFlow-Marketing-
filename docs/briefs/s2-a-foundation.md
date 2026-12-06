@@ -26,7 +26,8 @@ npm run check
 
 `CLAUDE.md`; the plan,
 `docs/superpowers/plans/2026-12-06-plan-2-agents-and-workflow.md`
-(your unit is A; decisions 1 and 2 are yours to implement); `docs/standards/hand-offs.md` (section 3 is the frame);
+(your unit is A; decisions 1 and 2 are yours to implement);
+`docs/standards/hand-offs.md` (section 3 is the frame);
 `org/org.json`, `org/artifacts.json`; the three templates and one
 example of each:
 `skills/client-onboarding/templates/client-brief.md`,
