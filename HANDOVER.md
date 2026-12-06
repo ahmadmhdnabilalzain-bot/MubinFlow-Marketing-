@@ -12,11 +12,14 @@
   `docs/handover/2026-12-06-session-summary.md` (the conversation so
   far, the owner's turn on media, what is in flight);
   `LEDGER.md` (every owner decision; later sections override
-  earlier ones; 4ab to 4af are the newest);
+  earlier ones; 4ao to 4bc are the newest);
   `docs/briefs/s3-media-in-flight.md`.
 - The integration branch is `claude/zen-fermi-i987q2`. `main` holds
-  only the first commit. No pull request is opened unless the owner
-  says "open the pull request".
+  the work: the lead opens a pull request from the integration
+  branch and merges it once its own checks and the pull request's
+  quick check pass (`LEDGER.md` 4bb). Pull request 1 was merged on
+  2026-12-06; after a merge the integration branch is moved forward
+  to `main`.
 - The way of working is in `CLAUDE.md`: a lead session plans, briefs,
   monitors, reviews and merges; Sonnet 5.5 sub-sessions build.
 - A new account cannot reach the old account's sub-sessions: their
@@ -353,10 +356,10 @@ runner 30, host-file 45, 3D 30, tools 422, 29 packs.
   fetched the fonts and test pictures; with them, 299 studio tests
   pass. The 3D package's Blender tests skip until
   `packages/studio/three-d/scripts/install-blender.sh` has run.
-- Owner's words: `docs/direction/` files 2 to 35. Rulings and the
-  lead's reading: `LEDGER.md` 4 to 4an. Later sections override
-  earlier ones; 4ab to 4an (the media bar, the studio, the public
-  repository, the new lead) are the newest.
+- Owner's words: `docs/direction/` files 2 to 48. Rulings and the
+  lead's reading: `LEDGER.md` 4 to 4bc. Later sections override
+  earlier ones; 4ao to 4bc (the aim, the film bar, the edit suite,
+  rivals, the client's set-up, the repository) are the newest.
 - Design: `docs/superpowers/specs/` (product, core, studio). Plan:
   `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Briefs:
   `docs/briefs/s3-*.md`. Facts: `docs/research/`.

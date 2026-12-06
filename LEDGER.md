@@ -1869,3 +1869,40 @@ The owner's words are in
   offer at set-up or when starting the campaign. The lead ties
   this to the rule that a claim needs its proof (4ap): the proof
   of an offer is the client's own entry.
+
+### 4bb. The repository is the lead's to set up properly (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-47.md`.
+
+- **The lead may do what a proper repository needs**, while it
+  stays public until the product is finished and running: the
+  default branch holds the work, a readme, a quick check on
+  every pull request, pull requests opened and merged by the
+  lead once its own checks pass. This replaces the earlier rule
+  that a pull request waits for the owner's word.
+- **What does not change:** no client's name, figures or secrets
+  in any pushed file (4ag). The owner has said he does not mind
+  the library of fields and leaders (4ba) living here; the lead
+  keeps it to what was observed, with its source and date, and
+  out of it any judgement of a named business that a reader
+  could take as a statement of fact about its quality.
+
+### 4bc. A field is a speciality and a grade, never a sector (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-48.md`.
+
+- **The rule.** A client's rivals are the businesses its own
+  customers would choose between: the same speciality (a pizza
+  restaurant against pizza restaurants), the same grade (luxury
+  against luxury, a value brand against value brands), the same
+  form (new cars against new, used against used). A sector such
+  as "food and drink" or "automotive" is never a field.
+- **How the library follows it.** Each leaf of the map is fixed
+  by what is sold, its grade, its form, and the marks particular
+  to its sector. The five leaders are taken from the same leaf
+  and grade in the city. Only where fewer than five exist does
+  the choice widen, one step at a time to the nearest kinds, and
+  the record says so and puts the same kind first. A grade is
+  read from signals that can be shown, or left "not known".
