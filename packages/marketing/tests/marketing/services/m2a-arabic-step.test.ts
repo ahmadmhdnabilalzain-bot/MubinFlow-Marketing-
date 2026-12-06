@@ -4,7 +4,7 @@ import {
   marketingStepsOf, marketingTriggers,
 } from "../../../src/marketing/services/orchestrator-steps";
 import {
-  CLIENT, PERIOD, docOf, m2aRig, runFor, said, type M2aRig,
+  CLIENT, PERIOD, docOf, m2aRig, runFor, said, storeDoc, type M2aRig,
 } from "./m2a-kit";
 
 const REF = { artifact: "client-brief", version: 2 };
@@ -100,5 +100,48 @@ describe("a document that carries Arabic", () => {
         && x.by === "arabic-editor" && x.artifact === "client-brief")
         : [];
       expect(mine.map((x) => x.version)).toEqual([3]);
+    });
+  it("cannot be signed off with its trade name in the extended blocks",
+    async () => {
+      const r = await m2aRig();
+      await briefInReview(r, false);
+      const d = await docOf(r, "client-brief", 2);
+      const body = JSON.parse(JSON.stringify(d!.record.body));
+      body.snapshot.tradeName = "\u{1EE01}\u{1EE02}\u{1EE03}";
+      await r.ports.store.replace(CLIENT, "document", { ...d!.record, body },
+        d!.version);
+      const sg = await runFor(r, "account-manager", "sign-off",
+        "client-brief", 2);
+      const a = await sg.host.call("signoff_decide", { client: CLIENT,
+        ref: REF, kind: "sign-off", decision: "pass", openItems: [] });
+      expect(said(a as never)).toMatch(/^arabic-review-missing/);
+    });
+});
+
+describe("a document the Arabic editor made", () => {
+  const SHEET = { artifact: "arabic-brand-sheet", version: 1 };
+  it("is signed off by its signer without a review by the editor",
+    async () => {
+      const r = await m2aRig();
+      await storeDoc(r, "arabic-brand-sheet", 1, "in-review",
+        { reviews: [] });
+      const g = await docOf(r, "arabic-brand-sheet", 1);
+      expect(JSON.stringify(g!.record.body)).toMatch(/[\u0600-\u06FF]/);
+      expect(g!.record.envelope.author).toBe("arabic-editor");
+      const row = (await import("@payroll/contract")).MARKETING_ARTIFACTS
+        .find((a) => a.id === "arabic-brand-sheet")!;
+      const rows = row.reviewers.filter((x) => x !== "arabic-editor");
+      for (const by of rows) {
+        const x = await runFor(r, by, "review", SHEET.artifact, 1);
+        expect((await x.host.call("review_record", { client: CLIENT,
+          ref: SHEET, verdict: "agree" })).ok).toBe(true);
+      }
+      const sg = await runFor(r, row.signOff!, "sign-off",
+        SHEET.artifact, 1);
+      const a = await sg.host.call("signoff_decide", { client: CLIENT,
+        ref: SHEET, kind: "sign-off", decision: "pass", openItems: [] });
+      expect(said(a as never)).toBe("");
+      const after = await docOf(r, "arabic-brand-sheet", 1);
+      expect(after!.record.envelope.status).toBe("signed-off");
     });
 });

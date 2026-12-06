@@ -22,7 +22,9 @@ export * from "./major";
 type Move<K extends MarketingMove["kind"]> = Extract<MarketingMove, {
   kind: K }>;
 
-/** Refuses a document the Arabic editor wrote when it carries Arabic. */
+/** Refuses the Arabic editor as reviewer of a document it wrote: its
+ * authorship is the expert's reading, so no separate review is asked
+ * of it (see `apply`) and none is taken. */
 function editorWrote(c: Ctx): Out | null {
   return c.facts.carriesArabic === true
     && c.env.author === MARKETING_ARABIC_REVIEWER
@@ -31,8 +33,6 @@ function editorWrote(c: Ctx): Out | null {
 }
 
 function submit(c: Ctx, m: Move<"submit">): Out {
-  const mine = editorWrote(c);
-  if (mine) return mine;
   if (m.by !== c.entry.producer) {
     return no("wrong-actor", "Only the producer submits the document.");
   }
@@ -72,7 +72,7 @@ function decider(c: Ctx, by: MarketingAgentId): Out | null {
 }
 
 function signOff(c: Ctx, m: Move<"sign-off">): Out {
-  const bad = decider(c, m.by) ?? editorWrote(c) ?? badDate(c, m.date);
+  const bad = decider(c, m.by) ?? badDate(c, m.date);
   if (bad) return bad;
   const have = c.env.reviews.map((r) => r.by);
   if (!c.required.every((r) => have.includes(r as MarketingAgentId))) {
@@ -187,8 +187,12 @@ function apply(
     return no("invalid-move", problem ?? "The facts are not valid.");
   }
   const own = facts.requiredReviewers ?? entry.reviewers;
+  // A document the editor wrote needs no review of its Arabic by it.
+  const by = entry.producer === MARKETING_ARABIC_REVIEWER
+    ? own.filter((r) => r !== MARKETING_ARABIC_REVIEWER) : own;
   const required = facts.carriesArabic === true
-    ? [...own, MARKETING_ARABIC_REVIEWER] : own;
+    && entry.producer !== MARKETING_ARABIC_REVIEWER
+    ? [...by, MARKETING_ARABIC_REVIEWER] : by;
   return dispatch({ env: envelope, entry, row, facts, required }, move);
 }
 

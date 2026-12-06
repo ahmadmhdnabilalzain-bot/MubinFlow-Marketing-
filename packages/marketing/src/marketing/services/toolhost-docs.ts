@@ -1,6 +1,7 @@
 // The four tools that read, make and judge a document. Who calls, for
 // which client and on which step is the run's, never the input's.
 import type { MarketingAgentId, MarketingEnvelope } from "@payroll/contract";
+import { MARKETING_ARABIC_EDITOR } from "./orchestrator-reviewers";
 import {
   marketingApplyMove, marketingCatalogueEntry, marketingLifecycleRow,
 } from "@payroll/engine/marketing";
@@ -33,6 +34,29 @@ function mayRead(agent: MarketingAgentId, artifact: string): boolean {
   return who.includes(agent);
 }
 
+/** What the Arabic editor may read for a review it is asked to make: the
+ * version under review, and what that version is built from where the
+ * document's other reviewers may read it. Only inside that task. */
+async function editorMayRead(env: MarketingToolEnv,
+  i: MarketingArtifactReadInput): Promise<"own" | "built" | null> {
+  const { run, ports } = env;
+  const s = run.step;
+  if (run.agent !== MARKETING_ARABIC_EDITOR || s.kind !== "review"
+    || s.by !== run.agent || s.artifact !== run.task.artifact
+    || s.version !== run.task.version) return null;
+  if (i.artifact === s.artifact) {
+    return i.version === undefined || i.version === s.version ? "own" : null;
+  }
+  const row = marketingCatalogueEntry(s.artifact as never);
+  const l = await ports.store.list(run.client, "document", (d) =>
+    d.envelope.artifact === s.artifact
+    && d.envelope.version === s.version);
+  const from = l.ok ? l.records[0]?.record.envelope.builtFrom : undefined;
+  return row !== undefined && (from ?? []).some((b) => b.artifact
+    === i.artifact) && row.reviewers.some((r) => mayRead(r, i.artifact))
+    ? "built" : null;
+}
+
 /** `artifact_read`: a document of the task's client that the caller
  * produces, reviews, signs or consumes. */
 export async function marketingToolRead(env: MarketingToolEnv,
@@ -41,12 +65,15 @@ export async function marketingToolRead(env: MarketingToolEnv,
   if (i.client !== run.client) {
     return marketingToolNo("other-client", "not the task's client");
   }
-  if (!mayRead(run.agent, i.artifact)) {
+  const via = mayRead(run.agent, i.artifact) ? null
+    : await editorMayRead(env, i);
+  if (!mayRead(run.agent, i.artifact) && via === null) {
     return marketingToolNo("not-your-document", "not yours to read");
   }
+  const version = via === "own" ? run.step.version : i.version;
   const l = await ports.store.list(run.client, "document", (d) =>
     d.envelope.artifact === i.artifact
-    && (i.version === undefined || d.envelope.version === i.version));
+    && (version === undefined || d.envelope.version === version));
   if (!l.ok) return marketingToolNo("store-failed", l.message);
   const top = l.records.map((r) => r.record)
     .sort((a, b) => b.envelope.version - a.envelope.version)[0];

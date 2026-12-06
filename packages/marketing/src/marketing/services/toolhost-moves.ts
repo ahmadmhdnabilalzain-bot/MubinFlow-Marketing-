@@ -78,8 +78,11 @@ export async function marketingFindDoc(ops: MarketingStoreOps,
 
 // The host names the refusal of a sign-off the Arabic editor has not
 // reviewed, ahead of the engine's own "reviews missing".
+// What the editor made is its own reading: no review by it is asked.
 function arabicUnreviewed(env: MarketingToolEnv, d: Doc): boolean {
-  return marketingCarriesArabic(JSON.stringify(d.body))
+  return marketingCatalogueEntry(d.envelope.artifact)?.producer
+    !== MARKETING_ARABIC_EDITOR
+    && marketingCarriesArabic(JSON.stringify(d.body))
     && !d.envelope.reviews.some((r) => r.by === MARKETING_ARABIC_EDITOR);
 }
 
