@@ -31,3 +31,13 @@ export const MarketingCallbackEvent = z.strictObject({
   }
 });
 export type MarketingCallbackEvent = z.infer<typeof MarketingCallbackEvent>;
+
+/** The kinds of event that may call for a document that starts on an
+ * event: every call-back kind, and two requests made in the app. */
+export const MARKETING_TRIGGER_EVENT_KINDS = [
+  ...MarketingCallbackKind.options,
+  "client-request",
+  "operator-request",
+] as const;
+export type MarketingTriggerEventKind =
+  (typeof MARKETING_TRIGGER_EVENT_KINDS)[number];

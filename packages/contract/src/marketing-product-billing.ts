@@ -23,7 +23,10 @@ const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
 const cents = (n: number) => Math.round(n * 100);
 
 /** Once a period the client approves the plan; the card is charged.
- * Key: its id. */
+ * A client on a boosting budget alone has a zero content creating
+ * budget: its approval consents to the documents and the standing
+ * releases and charges nothing, so `charge` is absent. With a content
+ * budget above zero the charge is present. Key: its id. */
 export const MarketingPlanApproval = z.strictObject({
   id: Id,
   client: MarketingClientId,
@@ -34,11 +37,19 @@ export const MarketingPlanApproval = z.strictObject({
   multiplier: MarketingDecimal,
   documents: z.array(MarketingRef).min(1),
   standingReleases: z.array(MarketingStandingReleaseRecordId),
-  charge: Id,
+  charge: Id.optional(),
 }).superRefine((p, ctx) => {
   if (!p.documents.some((d) => d.artifact === "budget-allocation")) {
     fail(ctx, ["documents"],
       "an approval names the budget allocation and its version");
+  }
+  const content = Number(p.budgets.contentCreating);
+  if (content > 0 && !p.charge) {
+    fail(ctx, ["charge"],
+      "a content creating budget above zero is charged");
+  }
+  if (content === 0 && p.charge) {
+    fail(ctx, ["charge"], "a plan with no content budget charges nothing");
   }
   if (p.approvedBy.role !== "client-owner") {
     fail(ctx, ["approvedBy", "role"], "the client owner approves a plan");
