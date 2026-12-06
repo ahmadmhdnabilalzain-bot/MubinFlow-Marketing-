@@ -1,0 +1,75 @@
+# Quality system
+
+**Trigger:** an error reaches a client; first-pass yield falls; a new
+workflow starts; the monthly review of the error log.
+
+**Inputs:** error log, review decisions, sign-off declines, workflow
+log, client complaints.
+
+**Output:** review gates in the SOPs; an error-log summary and
+corrective actions in the `ops-review`.
+
+## Review gates
+
+Place a gate where an error costs far more later than now [judgment]:
+
+1. Brief complete (before work starts).
+2. Maker self-check against the checklist.
+3. Peer or creative review (by the role's reviewer).
+4. Claims and compliance check (by the compliance pack's rules, and a
+   client expert for medical, legal or financial claims).
+5. Pre-launch QA of tracking, links, speed, access (see
+   [sign-off gates](sign-off-gates.md)).
+6. Approval to publish (a person for L1; see autonomy levels in
+   [AI agents](../frameworks/ai-agent-operations.md)).
+
+More gates is not better: each adds wait. Add a gate only with an
+error pattern; remove one when its catch rate is under 2 per cent for
+three months [judgment].
+
+## Error log
+
+One row per error: date, client, artifact id, stage found, stage
+caused, type (brief, copy, design, data, build, tracking, publish),
+severity (1 internal, 2 caught before client, 3 reached client, 4
+public or financial harm), cost in hours, root cause, action, owner,
+status. Log near misses too. Done when each error found by a client
+has a cause and an action within two working days.
+
+## Steps for corrective action
+
+1. Contain: stop the bad item, fix or retract; tell the account
+   manager if severity is 3 or 4.
+2. Find the root cause with five whys, stopping where you can act
+   [S7]; test the cause with data before changing the process.
+3. Choose the action type: fix the SOP; add a check; change the tool;
+   train; or accept the risk (with a name).
+4. Set a metric and a date (see
+   [continuous improvement](../frameworks/continuous-improvement.md)).
+5. Verify at the date: the same error type should not recur in the
+   next 20 items [judgment]. Done when logged as closed or reopened.
+
+## Metrics
+
+First-pass yield and rework rate by stage and cause (see
+[flow metrics](../frameworks/flow-metrics.md)); escape rate (errors
+found by client divided by all errors found); time to fix. Target
+escape rate under 10 per cent [judgment].
+
+## Decision points
+
+- Repeated error from one person: coach privately; a process fix will
+  not help.
+- Repeated error from an agent: change its instructions or tests, and
+  demote its autonomy until the test passes.
+- Tight deadline: do not skip a gate; reduce scope or move the date.
+
+## Failure modes
+
+- Blame culture: errors hidden. Use blameless review [S33]: focus on
+  systems, not people.
+- Gate fatigue: reviewers approve without reading. Detect by review
+  time under a minute on complex items.
+- Checklist drift: items nobody checks. Prune quarterly.
+
+**Effort:** thirty minutes per error; one hour monthly review.
