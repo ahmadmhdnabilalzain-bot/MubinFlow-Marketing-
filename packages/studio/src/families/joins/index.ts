@@ -6,6 +6,7 @@ import { zoomThrough } from './zoom-through';
 import { coverRevealSlide } from './cover-reveal';
 import { flashAndLeak } from './flash-leak';
 import { lumaMatteWipe } from './luma-matte';
+import { shapeMatch } from './shape-match';
 
 export const family: Family = {
   id: 'joins',
@@ -13,7 +14,7 @@ export const family: Family = {
   components: [],
   cases: [],
   joins: [dissolve, whipBlurPush, shapeWipe, zoomThrough,
-    coverRevealSlide, flashAndLeak, lumaMatteWipe],
+    coverRevealSlide, flashAndLeak, lumaMatteWipe, shapeMatch],
   moves: [],
   finishes: [],
 };

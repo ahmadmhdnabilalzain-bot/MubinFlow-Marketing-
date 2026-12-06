@@ -24,7 +24,7 @@ export const lumaMatteWipe = defineJoin<Props>({
       + 'the window); a brand that wants calm (use dissolve); a matte '
       + 'that fights the picture (grain over a fine pattern).',
     example: { at: 90, frames: 16, props: { matte: 'cloud', seed: 7,
-      softness: 0.1, scale: 1, mirror: false } },
+      softness: 0.14, scale: 1, mirror: false } },
   },
   props: [
     p.oneOf('matte', 'cloud (soft, organic), grain (fine) or streaks '
@@ -32,7 +32,7 @@ export const lumaMatteWipe = defineJoin<Props>({
     p.int('seed', 'Seed of the matte: the same seed is the same matte.',
       { min: 0, max: 9999, def: 7 }),
     p.num('softness', 'Width of the edge in matte brightness, 0.02 '
-      + 'to 0.2.', { min: 0.02, max: 0.2, def: 0.1 }),
+      + 'to 0.2.', { min: 0.02, max: 0.2, def: 0.14 }),
     p.num('scale', 'Size of the matte against the frame, 0.5 to 2.',
       { min: 0.5, max: 2, def: 1 }),
     p.bool('mirror', 'Mirror the matte across the frame, for an '

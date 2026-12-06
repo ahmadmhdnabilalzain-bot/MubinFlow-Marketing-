@@ -10,7 +10,7 @@ import { validateComposition } from '../../../src/validate';
 
 const env = { fps: 30, frames: 16, safe: { top: 0, bottom: 0, left: 0,
   right: 0 }, canvas: { width: 1080, height: 1920, fps: 30, frames: 240 } };
-const spec = { matte: 'cloud' as const, seed: 7, softness: 0.1,
+const spec = { matte: 'cloud' as const, seed: 7, softness: 0.14,
   scale: 1, mirror: false };
 
 describe('luma-matte-wipe', () => {
