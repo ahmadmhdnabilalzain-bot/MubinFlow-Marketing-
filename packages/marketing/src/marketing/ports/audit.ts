@@ -11,9 +11,12 @@ type R<T extends object> =
   Promise<MarketingAnswer<T, MarketingAuditCode>>;
 
 /** What a caller says; the trail adds the client, the sequence and
- * the hashes. Nothing else is taken from the input. */
+ * the hashes. Nothing else is taken from the input. An idempotency
+ * key, unique for each client, makes a second append with it add
+ * nothing and answer the first entry. */
 export type MarketingAuditInput = Pick<
-  MarketingAuditEntry, "who" | "at" | "kind" | "refersTo">;
+  MarketingAuditEntry, "who" | "at" | "kind" | "refersTo">
+  & { idempotencyKey?: string };
 
 /** The state of a trail: sound, or the first entry that breaks it. */
 export type MarketingAuditVerdict =
@@ -24,7 +27,7 @@ export type MarketingAuditVerdict =
 export interface MarketingAudit {
   /** Appends one entry to a client's trail. */
   append(client: string, input: MarketingAuditInput):
-  R<{ entry: MarketingAuditEntry }>;
+  R<{ entry: MarketingAuditEntry; duplicate: boolean }>;
   /** Reads a client's trail in order. */
   list(client: string): R<{ entries: MarketingAuditEntry[] }>;
   /** Checks every link; says which entry is the first one broken. */

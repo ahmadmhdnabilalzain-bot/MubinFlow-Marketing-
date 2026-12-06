@@ -7,16 +7,26 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { MarketingClientId } from "@payroll/contract";
 import {
-  marketingGuard, marketingOk, marketingRefuse, type MarketingStore,
+  marketingGuard, marketingOk, marketingRefuse, type MarketingClock,
+  type MarketingStore,
 } from "../ports";
 import {
   marketingStoreOps, type MarketingClientData,
 } from "./store-ops";
+import { marketingStoreCoord } from "./store-coord";
 
 /** What a test may choose for the Store. */
 export type MarketingStoreOptions = {
   /** Longest a transaction step may run, in milliseconds. */
   transactionMs?: number;
+  /** The Clock leases and invoice numbers read; the system's if none. */
+  clock?: MarketingClock;
+};
+
+const systemClock: MarketingClock = {
+  now: async () => marketingOk({ instant: new Date().toISOString() }),
+  localDate: async () => marketingOk({
+    date: new Date(Date.now() + 4 * 3_600_000).toISOString().slice(0, 10) }),
 };
 
 const TIMED_OUT = Symbol("timed-out");
@@ -53,6 +63,7 @@ export function marketingMemoryStore(
   )) as unknown as typeof plain;
   return marketingGuard({
     ...wrapped,
+    ...marketingStoreCoord(options.clock ?? systemClock),
     transaction: (client, step) => {
       if (typeof step !== "function"
         || !MarketingClientId.safeParse(client).success) {
