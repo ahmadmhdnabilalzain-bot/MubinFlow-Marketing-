@@ -178,8 +178,13 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   - P1, `claude/s3-p1`: families as folders; joins, camera and
     finish as scene-level kinds; SVG nodes; the catalogue as its
     own generated skill (`docs/briefs/s3-p1-studio-plumbing.md`).
-  - F7a, `claude/s3-f7a`, the motion core, and F7b, `claude/s3-f7b`,
+  - F7a is MERGED: the motion core in `packages/studio/src/core`
+    (curves, exact springs, stagger, settle, timeline, level
+    guard), not yet wired into components. F7b, `claude/s3-f7b`:
     the sound engine (`docs/briefs/s3-f7-core-and-sound.md`).
+  - SC1, `claude/s3-sc1`: a scene route beside the component
+    route, for a page an agent wrote
+    (`docs/briefs/s3-sc1-scene-route.md`, `LEDGER.md` 4ak).
   - S2b, `claude/s3-s2b`: framing, sets, light rigs, a panel for
     screens, contact shadow, a heap
     (`docs/briefs/s3-s2b-three-d-look.md`).
@@ -203,8 +208,8 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   pass. The 3D package's Blender tests skip until
   `packages/studio/three-d/scripts/install-blender.sh` has run.
 - Owner's words: `docs/direction/` files 2 to 33. Rulings and the
-  lead's reading: `LEDGER.md` 4 to 4aj. Later sections override
-  earlier ones; 4ab to 4aj (the media bar, the studio, the public
+  lead's reading: `LEDGER.md` 4 to 4ak. Later sections override
+  earlier ones; 4ab to 4ak (the media bar, the studio, the public
   repository, the new lead) are the newest.
 - Design: `docs/superpowers/specs/` (product, core, studio). Plan:
   `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Briefs:

@@ -1385,3 +1385,56 @@ for motion graphics, and asked two things.
   form follow when the owner chooses.
 - **The run's data** (the client's material, the documents, the
   piece, the record) stays outside the repository.
+
+### 4ak. The shared skills, read; a scene route; GSAP (lead, 2026-12-06)
+
+A worker read the six links of direction 33 and the twelve
+repositories they lead to: each licence file, the skills' own text
+and their scripts, nothing installed or run. The lead's rulings:
+
+- **They help, and they agree with each other.** The strong ones
+  work one way: the agent writes one page per piece that can show
+  any moment of the film when asked; a headless browser captures
+  it with sub-frames averaged for motion blur; springs are solved
+  exactly; the camera's zoom moves in its logarithm; the agent
+  looks at stills and a draft before the final; sound is measured.
+  The studio already captures, blurs and encodes the same way.
+- **A scene route joins the component route** (unit SC1,
+  `docs/briefs/s3-sc1-scene-route.md`). The render service takes a
+  page an agent wrote, under the page contract those skills teach,
+  with the studio's motion core offered inside the page. This
+  takes back one line of the studio design, which had refused
+  animation written per piece: the owner's list in 4ae (Canvas,
+  SVG, Three.js, WebGL and GLSL, renderers of the HyperFrames
+  kind) is that way of working, and the product's agents are to
+  have it. Parts of a scene that prove themselves become
+  components.
+- **What comes into the product for the agents**, each at a fixed
+  version with its notice, attached by data to the media agents
+  (4aj): the skills under the MIT licence that teach the rebuilt
+  interface filmed up close, the launch-film rules (one shape that
+  is never cut, edges on different springs, a driven cursor, a
+  check per beat), the measured sound pass with its sounds under
+  CC0, and the timing tables. Their text is kept; a short note of
+  our own says which product tool stands for each command they
+  name.
+- **What stays out, and why:** a line that sends a usage note to a
+  vendor; advice to download clips or faces from the web; an
+  instruction to rewrite a project's rule file; an instruction to
+  read a client's database; sounds and music whose terms forbid
+  bundling; hosted services of vendors; anything not read to the
+  end. Remotion stays out (a company licence; the owner's
+  decision, recommended against).
+- **GSAP, corrected.** Its licence today allows commercial use at
+  no charge and has no clause about fees or servers; the old
+  reading in this ledger and the packs is out of date. What it
+  forbids is use inside a tool that lets users build animations
+  without code in competition with its owner. A service that takes
+  a brief and returns a film is little exposed; a doubt remains if
+  clients ever edit animations in our screens. It stays out of the
+  renderer, because the product's own core does the work and the
+  doubt then never arises; the packs' wording is corrected to say
+  why.
+- **Not covered by any of them:** real light, soft shadow, depth
+  of field and grade. Those remain the 3D renderer's and the
+  finish family's work.
