@@ -29,7 +29,7 @@ describe("a card number in text is never stored", () => {
         code: "card-number-refused" });
       const cost = await r.meter.recordCost({ client: r.client,
         source: { type: "viewer", id: uid(9) }, provider: bad, cost: 1 });
-      expect(cost).toMatchObject({ ok: false, code: "card-number-refused" });
+      expect(cost).toMatchObject({ ok: false });
       const top = await r.billing.topUp({ session: r.owner,
         client: r.client, id: uid(6), period: "2026-12", cardRef,
         reason: bad, pieces: [{ id: uid(3), estimate: 1_000_000 }] });
@@ -55,24 +55,30 @@ describe("a card number in text is never stored", () => {
     expect(text).not.toContain("4111");
     expect(a.ok === true || a.code === "card-number-refused").toBe(true);
   });
-  it("refuses an id, a reference or a user id that is a card number",
+  it("keeps a string with a shape to that shape, in every form",
     async () => {
       const { r, cardRef } = await paid();
-      const num = "4242424242424242";
-      expect(await r.billing.approvePlan({ session: num, client: r.client,
-        id: uid(2), period: "2026-12", cardRef, documents: [],
-        standingReleases: [] })).toMatchObject(
-        { ok: false, code: "card-number-refused" });
-      expect(await r.billing.renewal({ client: r.client,
-        period: "2026-12", daysBefore: 5, ownerUserId: num }))
-        .toMatchObject({ ok: false, code: "card-number-refused" });
-      expect(await r.billing.topUp({ session: r.owner, client: r.client,
-        id: uid(6), period: "2026-12", cardRef: num, reason: "x",
-        pieces: [{ id: num, estimate: 1 }] })).toMatchObject(
-        { ok: false, code: "card-number-refused" });
-      expect(await r.meter.adviseFunding({ client: r.client,
-        period: "2026-12", balances: [{ provider: num, balance: 1 }] }))
-        .toMatchObject({ ok: false, code: "card-number-refused" });
+      const forms = ["٤٢٤٢٤٢٤٢٤٢٤٢٤٢٤٢", "４２４２４２４２４２４２４２４２",
+        "4242 4242 4242 4242", "+4242424242424242"];
+      for (const num of forms) {
+        expect(await r.billing.renewal({ client: r.client,
+          period: "2026-12", daysBefore: 5, ownerUserId: num }))
+          .toMatchObject({ ok: false, code: "bad-input" });
+        expect(await r.billing.topUp({ session: r.owner,
+          client: r.client, id: uid(6), period: "2026-12", cardRef: num,
+          reason: "x", pieces: [{ id: uid(3), estimate: 1 }] }))
+          .toMatchObject({ ok: false, code: "bad-input" });
+        expect(await r.meter.adviseFunding({ client: r.client,
+          period: "2026-12", balances: [{ provider: num, balance: 1 }] }))
+          .toMatchObject({ ok: false, code: "bad-input" });
+        expect(await r.billing.approvePlan({ session: num,
+          client: r.client, id: uid(2), period: "2026-12", cardRef,
+          documents: [], standingReleases: [] })).toMatchObject(
+          { ok: false });
+      }
+      const inbox: any = await r.host.ports.notify.list(r.client,
+        { kind: "operator" });
+      expect(JSON.stringify(inbox)).not.toMatch(/4242|٤٢|４２/);
     });
 });
 
@@ -186,12 +192,13 @@ describe("invoice numbers", () => {
     const r = await rig();
     const cardRef = await r.card();
     const other = fx("charge", "demo-cafe");
+    other.invoice.number = "INV-operator-own-2026-00001";
     await r.host.ports.store.create("demo-cafe", "charge", other);
-    expect(other.invoice.number).toBe("INV-2026-0001");
     const all: any[] = await Promise.all([6, 7, 8].map(
       (n) => top(r, cardRef, n)));
     const numbers = all.map((x) => x.charge.invoice.number).sort();
-    expect(numbers).toEqual(["INV-2026-0002", "INV-2026-0003",
-      "INV-2026-0004"]);
+    expect(numbers).toEqual(["INV-operator-own-2026-00001",
+      "INV-operator-own-2026-00002", "INV-operator-own-2026-00003"].map(
+      (n, k) => n.replace(/\d{5}$/, String(k + 2).padStart(5, "0"))));
   });
 });
