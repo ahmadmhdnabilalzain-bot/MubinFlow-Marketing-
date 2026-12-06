@@ -1,0 +1,233 @@
+# Sources
+
+Every volatile fact in this pack carries a tag from this list.
+
+## S1
+- title: About overdelivery and your average daily budget
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1704443
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: daily spend up to twice the average daily budget;
+  monthly limit 30.4 times the average daily budget
+
+## S2
+- title: About daily budgets
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/190490051321426
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: daily spend up to 75 per cent over budget (175 per
+  cent cap); weekly cap of 7 times the daily budget; 25 per cent
+  flexibility after a mid-week change
+
+## S3
+- title: About the learning phase for ad sets
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/112167992830700
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: learning phase exit near 50 results in the week
+  after a significant edit
+
+## S4
+- title: About Smart Bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7065882
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Smart Bidding strategies; 30 conversions evaluation guidance
+
+## S5
+- title: About Target ROAS bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6268637
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 15 conversions in 30 days for Search and Shopping
+
+## S6
+- title: About offline conversion imports
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2998031
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: offline imports; enhanced conversions for leads; Data Manager API
+
+## S7
+- title: About attribution models
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6259715
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: data-driven attribution is the default model
+
+## S8
+- title: Answering your top questions about Performance Max
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/14587068
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: brand queries in Performance Max; negative keywords; lead quality
+
+## S9
+- title: Performance Max best practices for lead generation
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13775965
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: qualifying questions and reCAPTCHA against spam leads
+
+## S10
+- title: About invalid traffic
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/11182074
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: invalid clicks filtered before billing; later credits
+
+## S11
+- title: Conversions API for Business Messaging: onboarding guide
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/business-messaging
+- published: 2026-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: click-to-WhatsApp click ID; sending messaging events back to Meta
+
+## S12
+- title: Connect your CRM to Meta using Conversions API for CRM
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/571704773472628
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: sending CRM lead data to optimise lead ads for quality
+
+## S13
+- title: Meta 7-day vs 1-day attribution window
+- publisher: Ads Expert
+- url: https://ads.expert/insights/meta-attribution-window-7-vs-1-day
+- published: 2026-09-27
+- retrieved: 2026-12-06
+- tier: X
+- supports: default 7-day click and 1-day view; view-through inflation
+
+## S14
+- title: The short life of online sales leads
+- publisher: Harvard Business Review
+- url: https://hbr.org/2011/03/the-short-life-of-online-sales-leads
+- published: 2011-03
+- retrieved: 2026-12-06
+- tier: S
+- supports: lead response time and qualification
+
+## S15
+- title: Meridian
+- publisher: Google for Developers
+- url: https://developers.google.com/meridian
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: open-source marketing mix model; calibration with experiments
+
+## S16
+- title: An introduction to Meridian GeoX
+- publisher: Google for Developers
+- url: https://developers.google.com/meridian/geox/intro-to-geox
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: geo experiments: holdback, go-dark, heavy-up designs
+
+## S17
+- title: Dubai Shopping Festival 2027
+- publisher: Visit Dubai
+- url: https://www.visitdubai.com/en/dubai-shopping-festival-2027
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: festival dates 4 December 2026 to 17 January 2027
+
+## S18
+- title: Ramadan 2027 is likely to start on this date in the UAE
+- publisher: Time Out Dubai
+- url: https://www.timeoutdubai.com/news/when-is-ramadan-2027
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: expected start 8 February 2027; subject to moon sighting
+
+## S19
+- title: Guidance on zero-rated and exempt supplies
+- publisher: UAE Government portal
+- url: https://assets.u.ae/api/public/content/83fd7b167a6c4d948c161a6c5307f316?v=bf3ffd55
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: standard VAT rate of 5 per cent
+
+## S20
+- title: Gulf Standard Time (GST) time zone guide
+- publisher: TimeZonar
+- url: https://timezonar.com/timezone/gulf-standard-time
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: UAE time zone is UTC+4 with no daylight saving
+
+## S21
+- title: About Quality Score for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167118
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Quality Score is a diagnostic, not an auction input or KPI
+
+## S22
+- title: Unlock more visibility and control in Performance Max
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/16451273
+- published: 2025-08-07
+- retrieved: 2026-12-06
+- tier: P
+- supports: Performance Max channel performance reporting and controls
+
+## S23
+- title: About attribution reports
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722023
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: assisted conversions and attribution report coverage
+
+## S24
+- title: Conversions API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api
+- published: 2026-09-28
+- retrieved: 2026-12-06
+- tier: P
+- supports: server events used for measurement and optimisation
+
+## S25
+- title: About Optimization score
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9061546
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: optimisation score definition, 0 to 100 per cent scale and
+  per-recommendation score impact

@@ -1,0 +1,63 @@
+# Checklist: review paid work
+
+For `paid-media-plan`, `campaign-build` and `paid-report`. Part of
+[plan sign-off](../playbooks/plan-signoff.md). Each item passes or
+fails on evidence; items marked (M) must pass.
+
+## Fit with the allocation
+
+- [ ] (M) Budget sits inside the channel line of the current
+  `budget-allocation`; totals reconcile to the envelope.
+- [ ] (M) Target CPA or ROAS is at or inside allowable CPA and
+  break-even; the arithmetic is shown.
+- [ ] Channel role in the plan matches the strategy.
+- [ ] The plan names its stop-loss and scale trigger.
+
+## Structure and targeting
+
+- [ ] Campaign structure matches intent and language: one language
+  per campaign where the offer or keywords differ.
+- [ ] Brand and non-brand are separate; Performance Max or broad
+  campaigns have brand exclusions or negatives.
+- [ ] Negative keyword lists and placement exclusions are present
+  from day one.
+- [ ] Geo targets match where the business serves; presence rather
+  than interest where residents are the audience.
+- [ ] Device and schedule choices rest on data, not habit.
+
+## Bidding and budget
+
+- [ ] (M) Bid strategy matches the conversion volume: automated
+  bidding only where the volume rules in
+  [automation governance](../frameworks/automation-governance.md)
+  are met.
+- [ ] Budget per campaign can fund at least 10 times target CPA a day
+  for automated strategies [judgment].
+- [ ] No shared budget across campaigns with different roles.
+- [ ] Learning-phase plan: no scheduled edits for 7 days after
+  launch.
+
+## Measurement
+
+- [ ] (M) Conversion goal is the valued outcome; the
+  [launch-readiness gate](../playbooks/launch-readiness-gate.md)
+  is passed.
+- [ ] Attribution window and model are stated and unchanged.
+- [ ] Outcome upload plan for leads is in place.
+
+## Creative
+
+- [ ] At least three angles; headline and description variety on
+  search assets; Arabic written natively.
+- [ ] Claims and imagery are within sector rules; approvals logged.
+
+## Report quality (for `paid-report`)
+
+- [ ] (M) Business-side result reconciled against the platform; the
+  over-claim ratio is shown.
+- [ ] Cost per qualified result, not only cost per click or lead.
+- [ ] Search-terms or placement waste is reported with action taken.
+- [ ] Diagnosis names a layer and a test, not an opinion.
+- [ ] Next actions have owner, date and metric.
+
+Result: approved / approved with changes / returned. Reviewer and date.

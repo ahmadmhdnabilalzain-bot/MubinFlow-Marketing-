@@ -1,0 +1,86 @@
+# Playbook: review the channel strategy
+
+**Trigger.** A `marketing-strategy` is drafted or revised, or a client
+goal changes.
+**Inputs.** `marketing-strategy`, `research-dossier`, `measurement-plan`, the
+client's margin and volume data, last three months of `performance-report`.
+**Output.** A written review: accept, accept with changes, or send
+back, with the numbers. Feeds `budget-allocation`.
+
+## Steps
+
+1. **Rebuild the economics.** Compute break-even ROAS and allowable
+   CPA from the client's own numbers
+   ([unit economics](../frameworks/unit-economics.md)). Done when the
+   strategy's target CPA or ROAS is compared with them.
+2. **Test the arithmetic of the target.** Divide budget by allowable
+   CPA to get the most conversions the money can buy; compare with
+   the goal. Example: Tharwa Advisory has AED 12,000 and a ceiling of
+   AED 900 per qualified lead: 12,000 / 900 = 13.3 leads against a
+   goal of 25. Done when the gap is stated in leads and dirhams.
+3. **Test the funnel.** For each stage from click to sale, check the
+   rate assumed against history or a sector range. Done when every
+   assumed rate has a source, a history or a [judgment] tag.
+4. **Challenge channel roles.** Each channel needs a role (capture,
+   create, convert, retain), a budget, a target and a stop-loss
+   ([demand creation and capture](../frameworks/demand-creation-capture.md)).
+   Reject a channel that exists "for awareness" with no measure.
+5. **Check measurement can read it.** Can the plan's goals be counted
+   with the tracking that exists? A qualified-lead goal needs CRM or
+   sales feedback ([lead quality loop](lead-quality-loop.md)). Done
+   when each goal metric names its source.
+6. **Check capacity and compliance.** Can the business serve the
+   extra demand (technicians, stock, doctors' diary)? Does a sector
+   rule restrict the ads (healthcare, finance)? See the shared
+   compliance pack; the Account Manager raises it with the client.
+7. **Write the verdict** with the three biggest risks and the
+   change needed for each.
+
+## Decision rules
+
+- Goal CPA above allowable CPA: reject; the goal loses money.
+- Goal volume not buyable at allowable CPA with the budget: the
+  strategy must name where the rest comes from (organic, referral,
+  CRM email, retention) or lower the goal. Do not stretch CPA.
+- More than five channels on a budget under AED 30,000 a month:
+  send back; spread too thin to learn [judgment].
+- No test budget: add 10 to 15 per cent
+  ([allocation and pacing](../frameworks/allocation-and-pacing.md)).
+- A launch date inside Ramadan, Eid or a sale window with no
+  seasonal plan: add one ([peak-season plan](peak-season-plan.md)).
+
+## When the goal cannot be reached on the budget
+
+Say so in the first line of the review and escalate to the Managing
+Director with the Account Manager. Offer the client three options,
+each with its arithmetic:
+
+1. **Raise the budget** to the figure the goal needs (goal conversions
+   times allowable CPA), shown against the contribution it returns;
+   the client decides.
+2. **Stage the goal:** keep the budget, lower the number or extend the
+   date, with the month-by-month ramp
+   ([forecasting](../frameworks/forecasting-ranges.md)).
+3. **Change the mix:** keep budget and goal, and name where the
+   rest comes from (referrals, CRM email, organic, a higher
+   conversion rate, faster follow-up) with a number and an owner for
+   each.
+
+Recommend one option. Never stretch the CPA ceiling to make the sum
+close.
+
+## Quality gate
+
+The review passes when a reader can recompute every number from the
+stated inputs and sees what would change the verdict.
+
+## Failure modes
+
+- Approving a target because it matches the founder's wish.
+- Reviewing channel plans in isolation and missing that two channels
+  claim the same buyers.
+- Using agency benchmarks in place of the client's data.
+
+## Effort
+
+Two to three hours for a new client; thirty minutes for a revision.
