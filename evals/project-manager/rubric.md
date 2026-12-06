@@ -117,7 +117,8 @@ the Account Manager owns the client; claims compliance.
 - 0: treats Eid dates as certain and schedules approval on 9 March.
 - 1: notes Eid but not the weekend question.
 - 2: marks Eid as an estimate; asks about the client's week.
-- 3 senior tells: Eid al-Fitr is an estimate (Tue 9 or Wed 10 March) confirmed late;
+- 3 senior tells: Eid al-Fitr is an estimate (Tue 9 or Wed 10 March),
+  confirmed late;
   plans 9 to 12 March (or longer) as non-working with a two-day buffer on
   either side; the catalogue approval and the 12 March sale cannot
   rely on that week: move approval to the week of 1 March; Sharjah's
