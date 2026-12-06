@@ -8,7 +8,8 @@ Account Manager, or the Operations Manager asks for a re-baseline.
 ## Inputs
 
 `roadmap-90d`, `marketing-strategy`, `client-brief` (budget, people,
-constraints), `access-checklist`, the agent roster in `org/org.json`.
+constraints), `onboarding-pack` (kickoff agenda, set-up, agreed response
+times), `access-checklist`, the roster in `org/org.json`.
 
 ## Steps
 

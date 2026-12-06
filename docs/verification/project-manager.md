@@ -2,8 +2,8 @@
 
 ## What was built
 
-The role pack `skills/project-manager/`: a router, ten playbooks, ten
-frameworks, two templates (`project-plan`, `status-report`), three
+The role pack `skills/project-manager/`: a router, eleven playbooks, ten
+frameworks, three templates (`project-plan`, `status-report`, `task-log`), three
 worked examples (Daleel Home Care, Rimal Roastery, Sahaab Skin
 Clinic), three checklists, UAE scheduling notes, a tools file and 17
 sources. Evals are in `evals/project-manager/`: nine scenarios and a
@@ -35,6 +35,8 @@ rubric.
 - Blocked client inputs: playbooks/client-input-chasing.
 - Documentation: frameworks/documentation-standards.
 - Task state machine: frameworks/task-state-machine.
+- Project dashboard: playbooks/project-dashboard.
+- Acting alone: SKILL.md section.
 - UAE angle: uae.md. Tools and APIs: tools.md.
 
 ## Checks
