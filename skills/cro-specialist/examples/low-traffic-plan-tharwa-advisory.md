@@ -50,7 +50,7 @@ only ones whose effect can be seen on this traffic [S36]:
 - A first screen stating who the service is for (UAE companies at
   or above AED 3 million turnover), the outcome, and "Book a
   30-minute discovery call"; WhatsApp alongside.
-- A fixed-date note on rules (.Rules as at the review date, reviewed
+- A fixed-date note on rules (Rules as at the review date, reviewed
   by Hessa") because the client's tax content must be accurate and
   dated. No promise of a tax outcome.
 - Anonymised case summaries (sector, size, scope, no names).
