@@ -121,6 +121,11 @@ describe("operator settings", () => {
     ["a pass equal to fail", "transcriptThresholds",
       { pass: 0.2, fail: 0.2 }, "transcriptThresholds.pass"],
     ["a fail above one", "transcriptThresholds.fail", 1.5],
+    ["no maxDiffer", "transcriptThresholds.maxDiffer", undefined],
+    ["a maxDiffer below zero", "transcriptThresholds.maxDiffer", -1],
+    ["a maxDiffer above twenty", "transcriptThresholds.maxDiffer", 21],
+    ["a maxDiffer with a decimal", "transcriptThresholds.maxDiffer", 2.5],
+    ["a maxDiffer in words", "transcriptThresholds.maxDiffer", "three"],
     ["no operator client", "operatorClient", undefined],
     ["an operator client that is not a slug", "operatorClient", "Operator"],
     ["a multiplier that is a float", "multiplier", 2.5],
@@ -136,6 +141,10 @@ describe("operator settings", () => {
     ["a registered tax rate above 100", "tax",
       { status: "registered", number: "T1", rate: "101" }, "tax.rate"],
   ]);
+  it.each([0, 1, 20])("accepts a maxDiffer of %i", (n) => {
+    const s = withPath(full, "transcriptThresholds.maxDiffer", n);
+    expect(issuePath(MarketingOperatorSettings, s)).toBe(null);
+  });
   it("defaults to a multiplier of three and two attempts", () => {
     const { multiplier: _m, attemptsPerStep: _a, pieceCeilingFactor: _p,
       masterKeptDays: _k, batchWindowDays: _b, ...rest } = full;
