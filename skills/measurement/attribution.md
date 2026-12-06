@@ -45,8 +45,9 @@ rule allows, so claimed totals normally exceed real totals.
 - **Meta**: the reporting API lists 1-day, 7-day and 28-day click windows,
   a 1-day view window and a 1-day engaged-view window; 7-day and 28-day
   view windows stopped being returned from 12 January 2026 [S4][S5]. Ads
-  Manager's own setting names (for example 7-day click and 1-day view)
-  could not be confirmed on an opened page [unverified].
+  Manager's own setting names could not be confirmed: Meta's help
+  page for attribution settings returned only its title when opened on
+  2026-12-06 [unverified].
 - **TikTok**: click-through 1 or 7 days, engaged view-through 1 or 7
   days, view-through off or 1 day [S12]. Engaged view needs 6 seconds
   watched (or the full video if shorter) [S13].
@@ -89,9 +90,9 @@ change). Use the business record as the anchor for totals.
 
 ### Worked example (Rimal Roastery, fictional month)
 
-Orders in Shopify: 1,310. Meta claims 640 purchases (7-day click, 1-day
-view); Google Ads claims 520 (30-day click, data-driven); TikTok claims
-95; email (Klaviyo) claims 310; GA4 credits 1,090 purchases across
+Orders in Shopify: 1,310. Meta claims 640 purchases (windows assumed
+for the example: 7-day click, 1-day view); Google Ads claims 520
+(30-day click, data-driven attribution); TikTok claims 95; email (Klaviyo) claims 310; GA4 credits 1,090 purchases across
 channels.
 - Sum of platform claims = 640 + 520 + 95 + 310 = 1,565 against 1,310
   real orders: over-claim of 255, or 19.5 percent.

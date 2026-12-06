@@ -135,9 +135,9 @@ counsel before acting.
 - Keep a clean, consented list; record source and time (see the legal
   frame above). Keep suppression lists permanent.
 - Open rate is not a consent-safe or reliable KPI (above). Measure
-  click, conversion, unsubscribe and complaint rates; keep complaints
-  below 0.30 percent of delivered mail and aim for under 0.10 percent
-  [S36].
+  click, conversion, unsubscribe and complaint rates; target a spam
+  rate under 0.10 percent and treat 0.30 percent as the ceiling never
+  to reach [S36].
 - WhatsApp: record opt-in, template category and the free-window rule
   (a 7-day free service window opens after a click-to-WhatsApp ad entry)
   [S37].

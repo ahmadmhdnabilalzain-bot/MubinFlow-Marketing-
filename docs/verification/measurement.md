@@ -5,7 +5,7 @@ Date: 2026-12-06. Branch: `claude/kb-measurement`.
 ## What was built
 
 A shared pack at `skills/measurement/`: an entry file with router, 17
-topic files, `sources.md` (122 sources), and 37 questions with expected
+topic files, `sources.md` (124 sources), and 37 questions with expected
 answers in `evals/measurement/questions.md`.
 
 ## Coverage map

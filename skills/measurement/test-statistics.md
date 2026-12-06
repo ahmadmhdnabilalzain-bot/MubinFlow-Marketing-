@@ -38,8 +38,9 @@ with z_alpha/2 = 1.96 for a two-sided 5 percent test [S101], and z_power
 normal quantiles, computed). The rule of thumb is n = 16 x sigma^2 /
 delta^2 per variant for 95 percent confidence and 80 percent power,
 equal variants; replace 16 by 21 for 90 percent power [S98]. The
-sample-size paper gives the two-group formula with the variance of the
-pooled rate [S97].
+pack's formula sums the two unpooled variances; the sample-size paper
+writes the same design with the variance of the pooled rate [S97], and
+the two give nearly the same n unless the rates are far apart.
 
 ### Worked example 1: landing page (Sahaab Skin Clinic)
 
@@ -88,9 +89,10 @@ clicks, 144 leads (3.6 percent).
    and not "no difference". Catching a 0.8 point difference from a 3.0
    percent base needs about 8,050 per group (use the formula).
 
-The interval formula for a difference in two proportions is the
-standard unpooled normal approximation; the source page for it could not
-be opened [unverified]. For small counts (under 10 events in a group)
+The interval is the usual unpooled normal approximation for a
+difference in two proportions [judgment: standard textbook form]. The
+significance test uses the pooled z statistic, which NIST gives for
+comparing two proportions [S127]. For small counts (under 10 events in a group)
 use exact methods or avoid inference.
 
 ### Zero events: rule of three
@@ -146,7 +148,12 @@ chance of at least one false positive is 1 - 0.95^20 = 64 percent.
   [S104].
 - **Benjamini-Hochberg**: controls the false discovery rate (the expected
   share of rejections that are false); find the largest k with p(k) <=
-  (k/m) x alpha and reject the k smallest [S105].
+  (k/m) x alpha and reject the k smallest [S105]. The procedure comes
+from Benjamini and Hochberg (1995), who proposed controlling the
+expected proportion of false rejections [S126]; Holm's step-down
+procedure dates from 1979 and its original paper was not opened
+[unverified], so the description above rests on the reference entry
+[S104].
 
 ### Worked example 3: five metrics
 
@@ -166,7 +173,10 @@ If a test is meant to split 50/50 and the observed split differs by more
 than chance allows, the data are broken, and the result cannot be
 trusted. Check with a chi-square goodness-of-fit test [S106][S107].
 Microsoft Research fails an experiment at p below 0.0005, which it calls
-conservative [S106]; use that threshold.
+conservative [S106]. Other tools use 0.001 or 0.01 [unverified:
+search results only]; the pack's default is 0.0005, and any value
+below 0.001 is a hard stop. If you cannot open the source, the rule
+still stands: a split that far from plan is not chance.
 
 ### Worked example 4
 

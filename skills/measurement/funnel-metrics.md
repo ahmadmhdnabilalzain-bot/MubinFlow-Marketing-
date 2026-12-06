@@ -19,7 +19,7 @@ Formulas for each metric are in the KPI files:
    Metrics: engagement rate by reach, saves, shares, click-through
    rate, link clicks, cost per click, profile visits, follower growth.
 3. **Visit and intent**: did they arrive and look?
-   Metrics: landing page views, engaged sessions, engagement rate
+   Metrics: landing page views, engaged sessions, engaged-session rate
    (analytics), scroll depth, pages per session, add to cart, view of
    pricing or booking page, WhatsApp click-to-chat starts.
 4. **Conversion**: did they act?

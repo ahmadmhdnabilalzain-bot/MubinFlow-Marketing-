@@ -26,9 +26,11 @@ reports.
 
 ## Agency rules
 
-1. Lowercase everything; letters, digits and hyphens only. No spaces,
-   no underscores inside a value, no Arabic or other non-ASCII text, no
-   percent-encoding [judgment].
+1. Lowercase everything; letters, digits, hyphens and underscores
+   only. Underscores are field separators in `utm_campaign` and
+   `utm_content` values (for example `rim_uae_sal_meta_eid-gifting_202703`);
+   hyphens join words inside a field. No spaces, no Arabic or other
+   non-ASCII text, no percent-encoding [judgment].
 2. Every paid or owned link that the platform does not tag itself gets
    all of source, medium, campaign; paid links also get content, and
    search links get term.

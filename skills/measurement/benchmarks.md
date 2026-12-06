@@ -38,6 +38,18 @@ deciding a budget split, or ranking a client against competitors.
 [judgment: these are practitioner reasons; no authoritative benchmark
 publisher guidance was found.]
 
+## Ranges: what this pack gives
+
+This pack gives no outside range for click-through rate, conversion
+rate, cost per lead, return on ad spend or engagement rate, for any
+channel. The reason is evidence, not omission: the benchmark pages
+found in research on 2026-12-06 either lacked the definition, the
+sample and the date together, or covered global populations. A number
+without all three cannot be cited under the rule below. Until a
+source with metric definition, sample, country and period is opened
+and recorded in the sources list, the rule is the 13-week baseline
+method (below) and the client's own prior year.
+
 ## How to cite a benchmark
 
 Record, every time: the metric and its definition, the publisher, the

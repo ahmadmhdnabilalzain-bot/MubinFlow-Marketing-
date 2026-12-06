@@ -115,11 +115,14 @@ All are engagements / base x 100. They are not interchangeable.
    mostly from non-followers.
 4. **ER by views** = engagements / video views. Common for short video;
    the TikTok-side formula is [unverified] on TikTok's own pages.
-5. **Daily or per-post-average ER** = average of per-post ER by
-   followers over a period. Weights every post equally; a viral post
-   cannot hide a weak average.
-6. **Total ER** = all engagements in the period / followers (or
-   reach) in the period, not an average of posts.
+5. **Per-post-average ER** = mean of per-post ER by reach over a period
+   (sum of each post's engagements / reach, divided by the number of
+   posts). Weights every post equally, so one viral post cannot hide a
+   weak average. Prefer it to total ER when comparing periods with
+   different posting volume or when one post dominates reach.
+6. **Total ER** = all engagements in the period / total reach (or
+   followers) in the period, not an average of posts. It weights posts
+   by reach; prefer it for the account's overall rate.
 
 **Default for agency reporting** [judgment]:
 - Organic posts: ER by reach, engagements = reactions + comments +

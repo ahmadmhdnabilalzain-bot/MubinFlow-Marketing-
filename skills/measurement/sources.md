@@ -976,3 +976,22 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: limit of 30 key events per standard property
+## S126
+- title: Controlling the false discovery rate: a practical and powerful
+  approach to multiple testing (record)
+- publisher: Tel Aviv University research portal (Benjamini and Hochberg, J R
+  Stat Soc B 57(1) 289-300)
+- url: https://cris.tau.ac.il/en/publications/controlling-the-false-discovery-rate-a-practical-and-powerful-app-2/
+- published: 1995
+- retrieved: 2026-12-06
+- tier: S
+- supports: origin of the Benjamini-Hochberg procedure
+## S127
+- title: How can we determine whether two processes produce the same
+  proportion of defectives?
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: pooled z test for two proportions

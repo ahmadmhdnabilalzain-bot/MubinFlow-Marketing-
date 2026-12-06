@@ -18,8 +18,11 @@ conversion-rate variants and lead-quality metrics. Companion files:
   first visit or first open [S57].
 - **Engaged session** = a session that lasts longer than 10 seconds, or
   has a key event, or has two or more page or screen views [S55].
-- **Engagement rate** = engaged sessions / sessions. **Bounce rate** =
-  1 - engagement rate, the inverse [S55]. Do not compare with the old
+- **Engaged-session rate** = engaged sessions / sessions. GA4 labels
+  it "engagement rate"; the dictionary calls it engaged-session rate so
+  it cannot be confused with the social engagement-rate variants (see
+  [reach and engagement](kpi-reach-engagement.md)). **Bounce rate** =
+  1 - engaged-session rate, the inverse [S55]. Do not compare with the old
   Universal Analytics bounce rate, which was single-page sessions.
 - **Key event**: an event marked as important to the business. It is the
   renamed "conversion" inside analytics; "conversion" now means an action
@@ -90,6 +93,12 @@ reports are not sampled.
 
 All divide a count of conversions by a base. Name the base.
 
+**Default for client reports**: session conversion rate for the site
+and landing pages (sessions with the primary conversion / sessions);
+show click conversion rate only beside paid results, labelled as the
+ad platform's rate. Use user conversion rate for long-consideration
+businesses when asked.
+
 1. **Session conversion rate** = sessions with the conversion /
    sessions. The analytics default for site performance.
 2. **User conversion rate** = users who converted / users, over a
@@ -107,7 +116,7 @@ Worked example (Daleel Home Care, fictional month): 5,200 ad clicks;
 form leads; 140 click-to-call taps; 95 WhatsApp starts.
 - Click-to-landing-view = 4,600 / 5,200 = 88.5 percent (11.5 percent
   loss).
-- Engagement rate = 3,400 / 3,900 = 87.2 percent.
+- Engaged-session rate = 3,400 / 3,900 = 87.2 percent.
 - Form conversion rate = 410 / 3,900 sessions = 10.5 percent.
 - All lead actions = 410 + 140 + 95 = 645; per session 16.5 percent.
 - Reporting only the form conversion rate hides 36 percent of leads
@@ -156,5 +165,5 @@ of results.
   look at sessions.
 - A very high click conversion rate (above 25 percent for leads):
   duplicate firing or a thank-you page reloaded [judgment].
-- Engagement rate collapses to near zero: the tag fires on a single
+- Engaged-session rate collapses to near zero: the tag fires on a single
   event; session start or page view is missing [S88].

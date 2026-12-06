@@ -67,8 +67,11 @@ event and to the server payload. Never generate the id twice.
    it. [Meta's separate "deduplication diagnostics" view is unverified.]
 4. Compare counts for 7 days: server events, browser events and the
    merged total in Ads Manager. Merged should be close to the larger of
-   the two, not their sum. If merged is about 1.8 to 2 times the
-   larger one, de-duplication is failing [judgment].
+   the two, not their sum. Rule [judgment]: merged up to 1.1 times the
+   larger source, and within 5 percent of the order system, is healthy;
+   above 1.1 times the larger source, or above the order system by
+   more than 5 percent, is partial failure; about 2 times the larger
+   source (the sum) means no de-duplication at all.
 5. Break test: send the server event with a different id; confirm it
    counts twice, then fix it. This proves that the test can fail.
 
@@ -83,9 +86,12 @@ Browser purchase events 640; server purchase events 905; order system
 - Server 905 / 912 order system = 99.2 percent coverage; browser 640 /
   912 = 70.2 percent: the browser lost 29.8 percent of orders to
   blockers, consent and shortened cookies.
-- If the merged figure had been 1,420: 1,420 / 905 = 1.57, a partial
-  failure (about 515 duplicates, roughly 80 percent of the 640 browser
-  events lacked a matching id); fix the id passing in the checkout script.
+- If the merged figure had been 1,420: 1,420 / 905 = 1.57, above the
+  1.1 limit, and 1,420 / 912 is 56 percent over the order system: a
+  partial failure (about 515 duplicates, roughly 80 percent of the 640
+  browser events lacked a matching id); fix the id passing in the
+  checkout script. A merged figure near 1,545 would be no
+  de-duplication.
 
 ## Customer information and match quality
 

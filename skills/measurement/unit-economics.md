@@ -24,7 +24,9 @@ marked as assumptions.
 - **Customer acquisition cost (CAC)** = acquisition spend / new
   customers won in the same period. Report two versions: media-only CAC
   and fully loaded CAC (media, agency fee, creative, tools, sales time).
-  Say which one a figure is.
+  Default for client reports: show media CAC, labelled "media CAC", and
+  show fully loaded CAC beside it whenever sales or fee cost is known;
+  LTV/CAC and payback use fully loaded CAC. Say which one a figure is.
 - **Lifetime value (LTV)**: use contribution, never revenue.
   - Repeat purchase: average contribution per order x expected orders
     in the horizon (state the horizon: 12 months by default).
@@ -63,8 +65,8 @@ percent (fixture) so product cost AED 57.96; delivery and packaging AED
    55.36; break-even ROAS on placed order value = 138 / 55.36 = 2.49.
    Compute it per payment method before calling a COD-heavy campaign
    profitable.
-7. Repeat buyers: 34 percent of customers reorder within 90 days
-   (fixture). Ninety-day contribution per customer = 1.34 x 55.36 =
+7. Repeat buyers: 34 percent of customers reorder within 90 days (the
+   90-day reorder rate; fixture). Ninety-day contribution per customer = 1.34 x 55.36 =
    AED 74.2. A first-order CPA of AED 80 loses 24.6 on the first order
    and is not recovered inside 90 days; accept it only with measured
    later reorders and the cash to wait.

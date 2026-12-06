@@ -37,7 +37,7 @@ what is the video rule?
 In GA4, what is an engaged session and how is bounce rate defined?
 - Answer: a session longer than 10 seconds, or with a key event, or
   with two or more page or screen views; bounce rate is 1 minus the
-  engagement rate.
+  engaged-session rate (GA4 calls it engagement rate).
 - File: kpi-traffic-conversion.md
 
 ### Q6
@@ -78,9 +78,10 @@ What is blended efficiency (MER) and why can no platform inflate it?
 - File: unit-economics.md
 
 ### Q11
-Are UTM values case sensitive, and what is the agency's casing rule?
+Are UTM values case sensitive, and what is the agency's character rule?
 - Answer: yes, `google` and `Google` are different sources; lowercase
-  everything, letters, digits and hyphens only.
+  letters, digits, hyphens and underscores only; underscores are field
+  separators in campaign and content values, hyphens join words.
 - File: utm-convention.md
 
 ### Q12
@@ -128,9 +129,9 @@ and the window.
 ### Q18
 Meta merged purchases 1,420; server events 905; order system 912. Is
 de-duplication working?
-- Answer: no; 1,420 / 905 = 1.57; about 515 duplicates, so the id is
-  missing or different on much of the browser traffic. Working would be
-  close to the larger source, not the sum.
+- Answer: no; 1,420 / 905 = 1.57, above the 1.1 limit, and 56 percent
+  over the order system (limit 5 percent): partial failure with about
+  515 duplicates. About 2 times the larger source would mean none.
 - File: server-side-and-dedup.md
 
 ### Q19
@@ -243,8 +244,8 @@ What is the first thing to check if conversions drop overnight?
 
 ### Q35
 What is the Gmail spam-rate guidance for bulk senders?
-- Answer: keep it under 0.30 percent in Postmaster Tools and aim for
-  under 0.10 percent.
+- Answer: target under 0.10 percent in Postmaster Tools and treat 0.30
+  percent as the ceiling never to reach.
 - File: kpi-cost-revenue-retention.md
 
 ### Q36

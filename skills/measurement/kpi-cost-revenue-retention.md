@@ -71,9 +71,13 @@ differ by 5 percent.
 
 ## Retention and loyalty
 
-- **Repeat purchase rate** = customers with 2 or more orders in a period
-  / customers with 1 or more orders in that period. Fix the period
-  (12 months for Daleel's 31 percent rebooking figure in the fixtures).
+- **12-month repeat purchase rate** = customers with 2 or more orders
+  in 12 months / customers with 1 or more orders in those 12 months
+  (the basis of Daleel's 31 percent rebooking figure in the fixtures).
+- **90-day reorder rate** = customers who order again within 90 days of
+  the first order / customers with a first order (the basis of Rimal's
+  34 percent in the fixtures). Different base and window from the
+  12-month rate: never swap them.
 - **Retention rate (cohort)** = customers from a start cohort still
   active at month n / cohort size. Always by cohort, never one blended
   number.
@@ -83,9 +87,11 @@ differ by 5 percent.
   Subscriptions: count a pause as active or churned by a written rule.
 - **Time between orders** (median days): sets the timing of replenishment
   email and the retention window.
-- **Customer lifetime value**: in [unit economics](unit-economics.md).
-  Simple churn form: average revenue per account x gross margin /
-  churn [S118][S119].
+- **Customer lifetime value**: defined once, in contribution terms, in
+  [unit economics](unit-economics.md); that definition is the default.
+  The common textbook form (average revenue per account x gross
+  margin / churn [S118][S119]) equals it when the margin used is the
+  contribution margin; say which margin is used.
 - **Net promoter score**: question and bands in [reach and
   engagement](kpi-reach-engagement.md) [S41].
 - **CSAT** = satisfied responses (4 or 5 on a five-point scale) /
@@ -110,8 +116,8 @@ differ by 5 percent.
 - **Click rate** = recipients with at least one click / delivered.
 - **Unsubscribe rate** = unsubscribes / delivered. **Complaint
   (spam) rate** = complaints / delivered; Gmail asks bulk senders to
-  stay under 0.30 percent in Postmaster Tools and aim under 0.10 percent
-  [S36].
+  aim for a spam rate under 0.10 percent in Postmaster Tools and never
+  reach 0.30 percent, which is the ceiling [S36].
 - **WhatsApp**: delivered and read are webhook statuses per message
   [unverified formal definitions]; read depends on the recipient's
   read-receipt setting [unverified]. Pricing is per delivered message,
