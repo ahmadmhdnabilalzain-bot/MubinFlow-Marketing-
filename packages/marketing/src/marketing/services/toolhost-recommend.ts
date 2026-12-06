@@ -48,12 +48,109 @@ async function overSized(env: MarketingToolEnv, tx: MarketingStoreOps,
   return null;
 }
 
+const strings = (v: unknown, out: string[] = []): string[] => {
+  if (typeof v === "string") out.push(v);
+  else if (Array.isArray(v)) v.forEach((x) => strings(x, out));
+  else if (v && typeof v === "object") {
+    Object.values(v).forEach((x) => strings(x, out));
+  }
+  return out;
+};
+
+/** Names of the rivals the agency studied: the research dossier's set
+ * and every `rival` of the competitor watch. */
+async function rivalsOf(tx: MarketingStoreOps, client: string) {
+  const l = await tx.list(client, "document", (d) =>
+    ["research-dossier", "competitor-watch"].includes(d.envelope.artifact));
+  const names = new Set<string>();
+  const walk = (v: unknown, key = "") => {
+    if (Array.isArray(v)) v.forEach((x) => walk(x, key));
+    else if (v && typeof v === "object") {
+      for (const [k, x] of Object.entries(v)) walk(x, k);
+    } else if (typeof v === "string" && key === "rival") names.add(v);
+  };
+  for (const r of l.ok ? l.records : []) {
+    const b: any = r.record.body;
+    if (r.record.envelope.artifact === "research-dossier") {
+      for (const x of b?.competitors?.set ?? []) names.add(String(x.name));
+    } else walk(b);
+  }
+  return [...names].map((n) => n.trim()).filter((n) => n.length >= 3);
+}
+
+/** The first rival named in the text, or null. */
+export const marketingRivalNamed = (text: string,
+  rivals: readonly string[]): string | null => {
+  const low = text.toLowerCase();
+  return rivals.find((n) => low.includes(n.toLowerCase())) ?? null;
+};
+
+// An offer, a price or a deadline: what only the client may say it runs.
+const MONTH = "(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*";
+const OFFER = [/AED\s?\d[\d,.]*/gi, /\b\d+(\.\d+)?\s?%/g,
+  new RegExp(`\\b(until|before|by|ends?)\\s+(\\d{1,2}(st|nd|rd|th)?\\s+)?${
+    MONTH}\\b`, "gi"),
+  /\bcode\s+[A-Z0-9]{4,}\b/g];
+
+/** The first offer, price or deadline in the text that the client's own
+ * entries (the signed brief and the intake notes) do not hold. */
+export const marketingOfferUnheld = (text: string, held: string):
+  string | null => {
+  const low = held.toLowerCase().replace(/,/g, "");
+  for (const r of OFFER) {
+    for (const m of text.match(r) ?? []) {
+      if (!low.includes(m.toLowerCase().replace(/,/g, ""))) return m;
+    }
+  }
+  return null;
+};
+
+async function heldByClient(tx: MarketingStoreOps, client: string) {
+  const b = await tx.list(client, "document", (d) =>
+    d.envelope.artifact === "client-brief");
+  const t = await tx.get(client, "intake", client);
+  return JSON.stringify([...(b.ok ? b.records.map((r) => r.record.body)
+    : []), t.ok ? t.record.notesData : ""]);
+}
+
+/** What the agency proposes, in words: where an offer may not slip in. */
+function proposalsOf(artifact: string, body: any): string[] {
+  if (artifact === "agency-recommendation") {
+    return strings([body.summary, body.threeThings, body.diagnosis,
+      body.programme, body.ask, body.whatWeSaw?.map((w: any) => w.digest)]);
+  }
+  return strings(body.opportunities);
+}
+
+/** The refusal for an assessment or a recommendation that shows the
+ * client a rival, or an offer the client did not enter. */
+async function leaks(env: MarketingToolEnv, tx: MarketingStoreOps,
+  artifact: string, body: unknown): Promise<string | null> {
+  const text = proposalsOf(artifact, body as any).join("\n");
+  const held = await heldByClient(tx, env.run.client);
+  const offer = marketingOfferUnheld(text, held);
+  if (offer) {
+    return `"${offer}" is an offer, price or deadline the client has not `
+      + "entered: name none; ask the client instead";
+  }
+  if (artifact !== "agency-recommendation") return null;
+  const hit = marketingRivalNamed(strings(body).join("\n"),
+    await rivalsOf(tx, env.run.client));
+  return hit === null ? null : `the recommendation names a rival ("${hit}")`
+    + ": the study of rivals is the agency's own and is never shown";
+}
+
 /** The refusal for a recommendation that is not ready, or null. */
 export async function marketingRecommendCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
-  if (i.document.envelope.artifact !== "agency-recommendation") return null;
+  const artifact = i.document.envelope.artifact;
+  if (artifact !== "agency-recommendation"
+    && !artifact.startsWith("assessment-")) return null;
   const body = i.document.body as Body;
-  const why = await unsigned(tx, env.run.client, body.whatWeSaw ?? [])
-    ?? await overSized(env, tx, body.tiers ?? []);
-  return why === null ? null : marketingToolNo("not-ready", why);
+  const why = artifact === "agency-recommendation"
+    ? await unsigned(tx, env.run.client, body.whatWeSaw ?? [])
+      ?? await overSized(env, tx, body.tiers ?? [])
+    : null;
+  const leak = why ?? await leaks(env, tx, artifact, i.document.body);
+  return leak === null ? null : marketingToolNo("not-ready", leak);
 }

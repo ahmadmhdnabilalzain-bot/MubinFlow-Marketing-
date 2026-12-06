@@ -122,6 +122,11 @@ the summary, in one line.
   `productToday` or one marked `yes` that needs a connection.
 - **Tiers that differ only in size.** Each tier needs a different
   holding and a different leaving-out.
+- **A rival's name, or an offer the client did not enter.** The study of
+  rivals is the agency's own and is never shown: write of the client and
+  what the agency will do; cite the dossier by id only. Name no offer,
+  price or deadline as the client's own unless the signed brief or the
+  intake notes hold it (the host refuses the rest).
 - **Quietly dropping a discipline** because its finding is
   unwelcome. The host refuses it; so do you.
 

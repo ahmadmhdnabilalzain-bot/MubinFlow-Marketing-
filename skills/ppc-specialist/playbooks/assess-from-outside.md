@@ -27,10 +27,12 @@ what only an account would show.
    each query has a `read` row: which adverts show, how many above the
    organic results, who is bidding, what the adverts promise, whether
    a map or shopping unit sits above them.
-3. Look at the page each rival advert leads to, and at the client's own
-   page for the same query, with `site_look` (desktop and mobile).
-   Done when each has a `seen` row for the first screen, the words on
-   buttons, the form fields and the phone or chat link.
+3. Look at the client's own page for the same query with `site_look`
+   (desktop and mobile), and read the page each rival advert leads to
+   (`site_look` refuses a rival's site until a signed dossier names it).
+   Done when the client's page has a `seen` row for the first screen,
+   the words on buttons, the form fields and the phone or chat link, and
+   each rival page a `read` row.
 4. Search the public ad libraries for the client's name. Done when a
    row says what was found or "nothing found on <date>"; an empty
    library is not proof there is no account.

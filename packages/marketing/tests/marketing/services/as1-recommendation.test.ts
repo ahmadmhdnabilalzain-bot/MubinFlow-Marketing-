@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  MARKETING_LIFECYCLE,
   MARKETING_ASSESSMENT_MAKERS as MAKERS,
   MARKETING_ARTIFACTS,
 } from "@payroll/contract";
@@ -83,3 +84,12 @@ describe("the agency recommends: the scripted walk of a made-up client",
           s.startsWith("agency-recommendation@1 signed-off"))).toBe(true);
       }, 240_000);
   });
+
+describe("an assessment waits on the signed brief alone", () => {
+  it.each(kinds)("%s: no strategy, no Arabic sheet, no dossier", (k) => {
+    const row = (MARKETING_LIFECYCLE as any)[`assessment-${k}`];
+    expect(row.needs).toEqual([{ artifact: "client-brief",
+      status: "signed-off" }]);
+    expect(row.needsWhen ?? []).toEqual([]);
+  });
+});

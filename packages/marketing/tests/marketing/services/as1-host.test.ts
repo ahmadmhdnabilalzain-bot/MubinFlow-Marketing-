@@ -113,3 +113,40 @@ describe("intake_read sizing with a sum and days", () => {
       { budget: "20000.00" })))).toMatch(/^bad-input/);
   });
 });
+
+describe("the agency's own study and the client's own offers", () => {
+  it("refuses a rival's name in the recommendation", async () => {
+    const r = await rig("50000.00");
+    await signAll(r);
+    await storeDoc(r, "research-dossier", 1, "draft");
+    const host = await r.run("account-manager", "agency-recommendation");
+    const l: any = await r.ports.store.list(CLIENT, "document",
+      (d: any) => d.envelope.artifact === "research-dossier");
+    const name = l.records[0].record.body.competitors.set[0].name;
+    const a = ask(await host.call("artifact_submit", recommendation((b) => {
+      b.summary = `Unlike ${name}, your shop can do this.`;
+      for (const t of b.tiers) { t.buys = [{ kind: "image", perWeek: 1 }];
+        t.monthlyContent = t.tier === "lean" ? "100000.00"
+          : t.tier === "standard" ? "200000.00" : "300000.00"; }
+    })));
+    expect(said(a)).toMatch(/^not-ready: the recommendation names a rival/);
+  });
+  it("refuses an offer, price or deadline the client did not enter",
+    async () => {
+      const r = await rig("50000.00");
+      const host = await r.run("seo-specialist", "assessment-search");
+      const s = submission("assessment-search", 1, "draft");
+      (s.document.body as any).opportunities[0].action =
+        "Run 25% off for the first week, ending by 14 December";
+      expect(said(ask(await host.call("artifact_submit", s))))
+        .toMatch(/^not-ready: "25%" is an offer, price or deadline/);
+    });
+  it("lets a figure the client's own brief holds stand", async () => {
+    const { marketingOfferUnheld } =
+      await import("../../../src/marketing/services/toolhost-recommend");
+    expect(marketingOfferUnheld("Keep the AED 650 first visit",
+      "first visit AED 650")).toBeNull();
+    expect(marketingOfferUnheld("Say AED 99", "first visit AED 650"))
+      .toBe("AED 99");
+  });
+});

@@ -46,6 +46,12 @@ date, and the recommendation is returned to the account manager.
 - [ ] A person's release is named for everything public, paid or sent
       to real people.
 
+## It shows the client only the client's own
+- [ ] No rival is named and nothing says who was studied; the dossier is
+  cited by id only.
+- [ ] No offer, price or deadline appears as something the client is
+  running unless the signed brief or the intake notes hold it.
+
 ## It can be chosen
 - [ ] The summary and the choice, read alone, let the client decide.
 - [ ] The questions are ones only the client can answer.
