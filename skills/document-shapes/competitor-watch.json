@@ -424,7 +424,8 @@
             "type": "string",
             "enum": ["kept", "added", "dropped", "watch-list"]
           },
-          "reason": {"type": "string", "minLength": 1, "maxLength": 200}
+          "reason": {"type": "string", "minLength": 1, "maxLength": 200},
+          "website": {"type": "string", "format": "uri"}
         },
         "required": ["rival", "status", "reason"],
         "additionalProperties": false

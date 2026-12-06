@@ -16,7 +16,7 @@ import { marketingIds } from "./ids";
 import { marketingMemoryNotify } from "./notify";
 import {
   marketingFinanceOff, marketingMediaOff, marketingPeopleOff,
-  marketingViewerOff,
+  marketingSiteOff, marketingViewerOff,
 } from "./off";
 import {
   marketingDemoPayments, type MarketingPaymentHands,
@@ -91,6 +91,7 @@ export function marketingMemoryHost(
     runner: marketingScriptedRunner({ clock: clock.port, ids, scriptFor }),
     connector: connector.port,
     media: marketingMediaOff(), viewer: marketingViewerOff(),
+    site: marketingSiteOff(),
   };
   return { ports, capabilities, ids, test: { clock: clock.test,
     audit: audit.test, identity: identity.test, payments: payments.test,
