@@ -64,7 +64,8 @@ for advertising law see [compliance](../compliance/SKILL.md).
   [S35]. Do not threaten interest in a client email; send it to the
   account manager and the Managing Director.
 - Wages are separate: registered employers pay through the Wage
-  Protection System, with wages due on the first of the month [S62]. Freelancer and vendor invoices are
+  Protection System, with wages due on the first of the month
+  [S62]. Freelancer and vendor invoices are
   not salaries; keep them out of payroll.
 - Cheque and bank transfer remain common; require an IBAN in the
   vendor's legal name and a call-back verification of any change of

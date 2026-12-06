@@ -13,7 +13,7 @@ platform's current policy page before any appeal. Content rules live in the
   the platform also looks at advertiser behaviour, not only single
   ads, and may restrict advertisers for breaching its standards
   [S54]. A disabled account is reviewed through its support route
-  [S23]. Enforcement makes mistakes in both directions [S54]. Special ad categories carry
+  [S23]. Enforcement makes mistakes both ways [S54]. Special ad categories carry
   extra requirements [S54].
 - **Google Ads:** three paths. Egregious violations bring immediate
   suspension with no warning; repeat violations bring strikes (holds
