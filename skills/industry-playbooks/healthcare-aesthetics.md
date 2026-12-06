@@ -136,8 +136,12 @@ single-branch dermatology and aesthetics clinic in Jumeirah, Dubai.
   26/2023; I could not open the circular [unverified]. Same
   compliance file.
 - Federal route: health advertisements are licensed by the Ministry
-  of Health and Prevention under Cabinet Resolution 7 of 2007, which
+  of Health and Prevention under a 2007 Cabinet resolution, which
   bars claims of no side effects and puffery such as "unique" [S36].
+  The law-firm note I opened numbers it 7 of 2007; the compliance
+  pack's guide numbers it 4 of 2007: the two conflict, so cite neither
+  number [unverified]. See [compliance](../compliance/SKILL.md), file
+  `healthcare-advertising.md`.
   Which facilities it covers, by emirate and free zone, is set out in
   the compliance file above; this pack does not restate it.
 - Advertiser permit for creators and doctors who post for pay: see
