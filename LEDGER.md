@@ -1543,3 +1543,48 @@ The owner's words are in
 - **Renderer samples** (a pack, a panel, a heap of beans) are
   tests of the tools with made-up names. They are not content and
   are not shown as content.
+
+### 4ap. Stronger than any agency in Dubai (owner and lead, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-37.md`.
+
+- **The aim.** Eventually the product is to be stronger than any
+  marketing agency in Dubai. The plan built for that is
+  `docs/plan/stronger-than-any-agency.md`: what "stronger" is
+  measured by (speed, blind preference, results, learning,
+  breadth, Arabic, trust, cost; never a promise that a piece will
+  trend), and five phases: proof on one client; the idea; the
+  making; the live loop of publishing, reading and learning;
+  scale and trust.
+- **Scouts.** Four research units bring back the facts the
+  owner's decisions need: the routes to the platforms, the
+  providers of made media and voice, the lawful sources for
+  trends and rivals, and what the leading agencies show
+  (`docs/briefs/s4-scouts-stronger-than-any-agency.md`).
+- **The lead's rulings after an independent read of unit HK**
+  (`docs/briefs/s3-hk2-the-case-written-once.md`):
+  - The case for attention is written once, in the creative
+    brief, with three routes in short form and the full case of
+    the chosen one. Every other document points to it and adds
+    only its own part: the hook as written, the first frame.
+  - Rules a machine can hold are held by the machine: fields
+    that repeat one another, "none" without a reason, all of
+    share, save and comment empty, a finding that points
+    nowhere, a hook that makes a claim without its proof, a
+    promise of reach.
+  - A piece with a failed field can only be declined.
+  - The viewer's words are read from its report, not typed by
+    the signer. Where the viewer finds a problem with the first
+    frame or the first two seconds, the piece is held for a
+    person until a later version clears it; the signer's
+    overrule is shown, and does not lift the hold.
+  - The creative director reviews the calendar's ideas; the
+    social media manager reviews every design. The creative
+    brief stays the creative director's own choice, recorded
+    with its reasons; whether it needs a judged step of its own
+    is decided after a live run.
+- **What stays the owner's:** which providers are paid for and to
+  what limit, the applications each platform must approve under
+  the business's name, when a first piece is published for real,
+  and which sectors come first.

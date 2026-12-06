@@ -230,6 +230,18 @@ runner 30, host-file 45, 3D 30, tools 422, 29 packs.
     the host wants the next. Unit RV (`claude/s3-rv`) fixes it;
     unit PW (`claude/s3-pw`) wires the driver to the sorter, the
     sizing, "let the expert decide" and a longer lease.
+  - The plan for the owner's aim (`LEDGER.md` 4ap) is
+    `docs/plan/stronger-than-any-agency.md`. RUNNING for it: four
+    scouts (`claude/s4-scout-sa`, `-sb`, `-sc`, `-sd`;
+    `docs/briefs/s4-scouts-stronger-than-any-agency.md`).
+  - HK was read by an independent reader and is NOT merged. Its
+    second round runs in two parts
+    (`docs/briefs/s3-hk2-the-case-written-once.md`): part A on
+    `claude/s3-hk`, part B on `claude/s3-hv`; A merges B at the
+    end.
+  - The five families that are done and the speed unit are being
+    joined by the speed worker on `claude/s3-join-fam` (its tests
+    used the withdrawn plate); the picture family is finishing.
   - Still to brief: the Arabic editor added to the rows of
     seo-change-set, landing-page-build and campaign-build; a
     finish pass under the text layer (the finish worker's plan);
