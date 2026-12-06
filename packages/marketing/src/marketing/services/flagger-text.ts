@@ -79,10 +79,14 @@ async function planOf(env: MarketingFlaggerEnv,
     minSure: await marketingSureness(env) });
   if (!c.ok) return { replyClass: "unclear", failed: true,
     raises: [{ id: REPLY, evidence: "not-classified" }] };
-  const failed = answers === undefined;
-  return { replyClass: c.replyClass, failed, raises: failed
-    ? c.raises.map((r) => ({ ...r,
-      evidence: `${r.evidence} classifier-unavailable` })) : c.raises };
+  // Any question without a usable answer makes the whole of it unusable.
+  const unusable = answers === undefined
+    || Object.values(c.verdicts).some((v) => v === "unclear");
+  const why = answers === undefined ? "classifier-unavailable"
+    : "answer-unusable";
+  return { replyClass: c.replyClass, failed: unusable, raises: unusable
+    ? c.raises.map((r) => ({ ...r, evidence: `${r.evidence} ${why}` }))
+    : c.raises };
 }
 
 type Known = Extract<MarketingMarker, { kind: "ok" }> | { kind: "bad" };
@@ -147,6 +151,10 @@ export async function marketingFlagText(
   if (!p.success) return marketingRefuse("invalid-input" as const,
     "the event is not valid");
   const e = p.data;
+  if (e.id !== e.id.toLowerCase()) {
+    return marketingRefuse("invalid-input" as const,
+      "an id is in lower case");
+  }
   const r = await run(env, e);
   if ("ok" in r) return r;
   const s = await marketingSettle(env, e.client, [incoming(e)], "to-read");

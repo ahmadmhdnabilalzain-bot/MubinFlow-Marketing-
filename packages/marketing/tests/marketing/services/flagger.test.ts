@@ -28,8 +28,8 @@ describe("spend", () => {
   });
   it("flags what it cannot read: no budget for the period", async () => {
     const k = await flaggerKit();
-    k.host.test.clock.set("2027-03-02T09:00:00.000Z");
-    await put(k, "action" as never, paidAction(1, k.client, "1.00"));
+    await put(k, "action" as never, paidAction(1, k.client, "1.00",
+      { dueAt: "2027-03-02T09:00:00Z" }));
     const r = await k.flagger.flagAction({ client: k.client, action: uid(1) });
     expect(ids(r)).toContain("spend-above-a-limit");
   });

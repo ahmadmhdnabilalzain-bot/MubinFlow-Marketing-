@@ -3,7 +3,7 @@
 // call answers is decided from every flag standing, never from what
 // this call raised.
 import {
-  MARKETING_ACTION_CLASSES, type MarketingAuditEntry,
+  Id, MARKETING_ACTION_CLASSES, type MarketingAuditEntry,
   type MarketingInboxKind, type MarketingNeverId,
 } from "@payroll/contract";
 import {
@@ -57,7 +57,15 @@ export type MarketingFlaggerEnv = {
   ports: MarketingFlaggerPorts; options: MarketingFlaggerOptions;
 };
 
-/** Waits for a promise at most `ms`; a late answer is dropped. */
+/** An id as the flagger takes it: a UUID in lower case. One check, in
+ * one place, so an id in another letter case is never a second id.
+ * contract: missing (the schema accepts any case). */
+export const MarketingLowerId = Id.refine((v) => v === v.toLowerCase(),
+  { message: "an id is in lower case" });
+
+/** Waits for a promise at most `ms`, exclusive of scheduling jitter: an
+ * answer a few milliseconds either side of the limit may fall either
+ * way, and a late answer is dropped. */
 export function marketingWithin<T>(ms: number, p: Promise<T>): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<never>((_, no) => {
