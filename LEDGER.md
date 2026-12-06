@@ -866,3 +866,30 @@ part lives, and what is added:
   all four are built.
 - The knowledge base an agent retrieves from is the packs themselves:
   each has a router, and an agent opens only the file a task needs.
+
+### 4t. Applied, and better than the best (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-21.md`. Knowledge in a
+pack is not the test. The test is the work: content that stands
+beside what the six agencies the owner named publish, and is better.
+
+- **A bar that can be checked.** A scout reads what those agencies
+  show in public (services, case studies, the work itself) and
+  reports facts, without judging them. From it the lead writes
+  `docs/standards/quality-bar.md`: for each kind of content, what
+  "better" means in terms a reviewer can score.
+- **Made, not described.** A finished sample is produced from the
+  packs alone, start to end: brief, script, storyboard, title sheet,
+  edit list, a rendered video, its measurements, its check report
+  and its score. The lead looks at the frames and the numbers before
+  the owner sees it, and each fault found goes back into the pack
+  that should have prevented it.
+- **Every pack is run, not only read.** A fresh agent holding only a
+  pack does its scenarios, and an independent grader scores the
+  answers against the pack's rubric and the quality bar. A pack that
+  cannot produce senior work is rewritten.
+- **Generated pictures, video and voice need the real services.**
+  Samples of those wait for the operator's ElevenLabs and Higgsfield
+  access and a small spending limit set by the owner.
+- No claim is made about quality until there is work to show.
