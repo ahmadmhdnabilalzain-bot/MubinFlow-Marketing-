@@ -212,6 +212,22 @@ steps, by family. Open the file of the family you need.
 - [vignette](finish.md#vignette-finish): Darkens the corners in linear light,
   smoothly, to hold the eye on the middle of the frame.
 
+### Graphics and data
+
+- [gfx-stroke](graphics.md#gfx-stroke): A line, outline or path drawn from
+  nothing along its length, or a segment that travels along it, with echoes
+  that follow at an offset. Arabic lines draw from the right.
+- [gfx-chart](graphics.md#gfx-chart): Bars or a donut that build mark by mark
+  on a solid designed panel: zero baseline, one scale, no overshoot, the value
+  of each mark in after it settles. Arabic reads right to left; portrait gets
+  rows, not squeezed columns.
+- [gfx-callout](graphics.md#gfx-callout): A mark drawn round or to the thing
+  it points at (a circle, underline, box, bracket, highlight or cross), with a
+  leader line to one short label on a solid pill.
+- [gfx-badge](graphics-2.md#gfx-badge): A circle, burst, ribbon or tag with a
+  price or percentage that pops into place beside the product and then holds
+  still.
+
 ### Brand
 
 - [lower-third](brand.md#lower-third): A name and role plate that wipes in
