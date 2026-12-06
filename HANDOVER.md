@@ -171,7 +171,9 @@ Stage 3 is designed and planned; part 3A has begun.
   validate; `media-generation` is not yet linked from the role
   packs, so no agent file carries it).
 - Merged: unit A0, the policy map (`docs/standards/product-policy.md`
-  and its parts are generated from `org/`).
+  and its parts are generated from `org/`); unit A2, the monthly
+  competitor watch, which makes 54 documents in the catalogue (the
+  stage 2 figures above say 53, as they were when stage 2 closed).
 - Running or waiting for review when this was written: units A1, A2
   and C1; the applied sample V0 (`claude/s3-v0`); scouts for the
   benchmark agencies and for a viewer model; the `media-generation`
