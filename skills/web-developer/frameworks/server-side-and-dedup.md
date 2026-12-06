@@ -1,0 +1,100 @@
+# Server-side tagging and de-duplication
+
+Use when the measurement plan asks for server events, when browser
+tracking loses data, or when platforms report more conversions than the
+CRM holds. Skip server-side for a small campaign where the browser
+events already match the CRM within about 10%. [judgment]
+
+Verified: 2026-12-06
+
+## What server-side is
+
+A server container receives events from the page (or from the CRM) and
+forwards them to analytics and ad platforms. It uses the same tag,
+trigger and variable model as a web container, can run on Google Cloud
+(Cloud Run, App Engine or manual) or elsewhere, and should be mapped
+to a custom domain so the endpoint is first party. [C5]
+
+Costs and duties: a hosting bill, a person who watches it, and the
+data it handles. Raise the cost with the operations-manager before
+building. [judgment]
+
+## Two sources, one event
+
+When the browser and the server both send the same conversion, the
+platform must be told they are the same.
+
+| Platform | Match on | Window |
+|----------|----------|--------|
+| Meta | `event_id` plus event name | 48 hours [C20] |
+| TikTok | event ID plus event name | 48 hours [C23] |
+| Snap | `event_id` = Pixel `client_dedup_id` | 48 hours [C24] |
+
+Read as "platform: key, window".
+
+1. Generate the ID once in the browser when the action happens (a
+   UUID); put it in the data layer and the form payload.
+2. Send the same ID in the browser event (`eventID` as the fourth
+   argument to `fbq('track')`) and in the server event. [C19]
+3. Keep the same event name on both sides, same spelling. [C20]
+4. If no ID exists, Meta can fall back to event name plus `fbp` or
+   `external_id`, which works mainly when the browser event arrives
+   first. Treat as a backup only. [C20]
+5. For Snap purchases the order or transaction ID is used. [C24]
+
+```js
+const id = crypto.randomUUID();
+dataLayer.push({ event: "generate_lead", event_id: id });
+```
+
+Checked: `crypto.randomUUID` exists in current browsers over HTTPS and
+in Node 20+; run in a secure context only.
+
+## Click and browser identifiers
+
+- `fbc` is `fb.<index>.<time>.<fbclid>`; `fbp` is
+  `fb.<index>.<time>.<random>`; `fbclid` is case sensitive and must
+  not be lower-cased. [C21]
+- Store `gclid` with the lead; it is case sensitive and offline import
+  needs auto-tagging on. [C14]
+- Since 15 June 2026 offline conversion uploads and enhanced
+  conversions for leads go through the Data Manager API and are blocked
+  in the Google Ads API; build new imports there. [C14b]
+- Conversions API: a POST to the Graph API `/{PIXEL_ID}/events` with
+  an access token; an `event_time` older than seven days fails the
+  request. Use the test event code while testing and remove it for
+  production. [C22]
+- Analytics Measurement Protocol sends events from a server; the
+  request body is at most 130 kB with 25 events per call, and events can
+  be backdated up to 72 hours. [C10]
+
+## Procedure
+
+1. Choose the flow: page to server container; or CRM to platforms on
+   lead status change (best for lead-quality optimisation).
+2. Build and test in the tag manager's server preview. Done when each
+   forwarded event shows in the platform's test tool with the ID.
+3. Check dedup: send both and verify the platform's count is one. Done
+   when a test conversion adds 1, not 2. For Meta read the dedup view
+   in Events Manager. [judgment on screen names; they change]
+4. Compare 7 days of counts against the CRM. Done when platform and CRM
+   differ by under 15% and the gap is explained. [judgment]
+
+## When the standard move is wrong
+
+- Sending events server-side without consent because "the server is
+  ours": consent applies to the data, not the transport. Forward only
+  events the visitor has allowed.
+- Dedup IDs created on the server for browser events too late to reach
+  the pixel: duplicates in reporting that look like extra sales.
+
+## Failure modes
+
+- Event fires from the browser with ID A and the server with ID B.
+- A client's CRM re-sends old leads after an import, creating fake
+  conversions: reject events older than the platform's window.
+- Hashing done twice (hash of a hash): matching fails silently. Hash
+  once, in one place. [C13]
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.
