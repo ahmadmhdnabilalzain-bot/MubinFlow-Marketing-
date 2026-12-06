@@ -8,6 +8,9 @@ mix sheet (see artifacts-sound-and-delivery.md).
 
 ## Order of work
 
+A piece with no voice (music-led, designed sound, or sound made in code)
+follows music-led-and-synthesised-sound.md for levels and gaps.
+
 1. Clean the voice (dialogue-cleanup.md). Done when the voice track
    alone measures a steady level.
 2. Set the voice: dialogue centred and mono-compatible, with the voice

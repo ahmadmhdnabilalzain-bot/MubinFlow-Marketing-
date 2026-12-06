@@ -179,3 +179,44 @@ Expected answer: Peaks at or below -6 dBFS (headroom, gain raised at the
 end); phones and earphones play two channels or one; surround only when a
 spec asks, with a checked fold-down. [S20][judgment]
 File: `mixing-and-loudness.md`
+
+### Q79
+When does a frame carry two languages and when does the piece become two
+files, and what is the file token?
+
+Expected answer: One frame only if each line has 7 words or fewer, at most
+4 lines, the shared hold (longer reading time plus 0.5 s) fits its slot,
+sizes meet the minimums, the box is in the safe zone and the speech is in
+one language or none; otherwise two files or fewer words, never a shorter
+hold. A file carrying both languages takes the token `bi`. [judgment]
+File: `arabic-titles.md`
+
+### Q80
+A drawn silent advert is checked. Which items are `not applicable`, and what
+replaces them?
+
+Expected answer: Sound items (no audio stream), skin and wardrobe
+continuity and jump-cut items (no camera footage) are `not applicable`
+with their reason; replaced by palette values at sample pixels against the
+brand hex, glyph and layout checks, and cue frames against the edit list.
+[judgment]
+File: `final-check.md`
+
+### Q81
+When is a still hold allowed?
+
+Expected answer: When the edit list declares it and no more than the stated
+number of consecutive frames have zero difference between them (about
+half a second); longer holds need ambient motion; an undeclared run of
+identical frames over 2 frames fails. [judgment]
+File: `final-check.md`
+
+### Q82
+A music-led piece has no voice. What does the stem gap become, and what is
+recorded as a synthesised sound's source?
+
+Expected answer: The voice-to-music gap is not applicable; the lead bed is
+the reference and the check is the accent-to-bed gap; the record holds the
+code and its version, parameters, seed, cue list, render settings and
+"synthesised in code, no third-party samples". [judgment]
+File: `music-led-and-synthesised-sound.md`

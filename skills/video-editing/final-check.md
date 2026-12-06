@@ -2,7 +2,11 @@
 
 Read before any edit goes to sign-off. Output: a check report
 (artifacts-sound-and-delivery.md). Every item is `pass`, `fail`,
-`not checked: <missing input>` or `viewer-or-person`, with evidence.
+`not checked: <missing input>`, `viewer-or-person` or `not applicable:
+<reason>`, with evidence. An item is `not applicable` only when its reason
+is stated and checked from an input (for example "no audio stream",
+input 6 channel layout); an applicable item with no input is `not
+checked`. See "Which items apply" below.
 An item with no input is never `pass`. Inputs 1 to 14 are in
 [inputs.md](inputs.md). Done when no item is blank. Thresholds are
 starting points [judgment] unless a source is cited.
@@ -38,9 +42,15 @@ never delivered.
    format uses them on purpose. Evidence: timecodes. [judgment]
 2. **Flash frames**: any shot under N frames (input 10, N 3 by default
    [judgment]). Evidence: the count and the timecodes.
-3. **Black or frozen frames**: runs of identical frames, or black, over
-   2 frames inside the programme (planned end black excluded).
-   Evidence: timecodes. [judgment]
+3. **Black or frozen frames**: an undeclared run of identical frames, or
+   black, over 2 frames inside the programme (planned end black excluded)
+   fails. A hold that the edit list declares (the `hold` field in
+   artifacts-picture.md) is allowed while no more than half a second of
+   it (12 frames at 24 fps, scaled to the frame rate) is fully static,
+   read as zero difference between consecutive frames (input 10); a
+   declared hold needs ambient motion beyond that (slow continuous
+   movement; the motion craft belongs to the `motion-design` pack).
+   Evidence: timecodes and the declared hold. [judgment]
 4. **Pace**: no stretch with no change longer than the format allows
    (rhythm-by-format.md). Evidence: input 3 and 11 against the table.
 5. **Continuity**: wardrobe, props, light, set across a scene (frames
@@ -53,7 +63,8 @@ never delivered.
 
 8. **Pops and clicks**: clicks (sample discontinuities, input 5) at or
    near edits; list positions. Fix with a 2 to 6 ms crossfade.
-   [judgment]
+   [judgment] A discontinuity within a frame of an onset on the cue list is
+   a designed onset, not a fault (music-led-and-synthesised-sound.md).
 9. **Clipping**: no run of 4 or more full-scale samples (input 5).
    [judgment]
 10. **Sync**: input 9 within 1 frame of the project frame rate (40 ms
@@ -137,6 +148,46 @@ never delivered.
     the captions is compared as strings with the claims log (the
     copywriter's `copy-deliverable`); a claim not in the log fails.
     Evidence: the matched claim ids and any unmatched strings.
+
+## Which items apply to which kind of piece
+
+Decide the kind of piece from the brief and file data, write it at the top
+of the check report, and set each item to `not applicable: <reason>` only
+where the reason holds and an input shows it.
+- **Filmed piece with speech**: every item applies.
+- **Silent piece** (no voice and no recorded sound; input 6 shows no audio
+  stream, or a silent track by design): items 8 to 14 are `not
+  applicable: no audio stream`; item 10 sync is replaced by cue frames
+  against the edit list (below); item 25 applies only if captions exist.
+  If the piece has music or effects only, items 8, 9, 11 and 14 apply, 12
+  applies to head and tail, and item 13 becomes the accent-to-bed gap
+  (music-led-and-synthesised-sound.md).
+- **Drawn or designed piece** (illustration, type, motion graphics, no
+  camera): items 5 (wardrobe and set continuity), 15 (shot match) and 16
+  (skin) are `not applicable: no camera footage` (or no people); item 1
+  (jump cuts) is `not applicable: hard cuts by design`, replaced by cue
+  frames. Item 3 follows the hold rule. Items 2, 4, 6, 7, 17 to 24 and 26
+  to 33 apply. Replacements that mean something here:
+  - **Palette values at a pixel**: sample the exported frame (input 7 or
+    a pixel read on a lossless frame) at the listed positions and compare
+    with the brand hex values; difference per channel within 3 codes on
+    flat areas (item 18).
+  - **Glyph and layout checks**: every text box inside its safe zone, no
+    two boxes overlapping, no glyph clipped at a box edge, Arabic rows
+    right-to-left, every string equal to the approved copy (items 6, 19,
+    21).
+  - **Cue frames against the edit list**: each cue timecode in the edit
+    list (a title in, a hit, a hold start) shows the intended frame in the
+    export: the frame at that timecode matches the master render's frame
+    (difference score near zero, input 10) and carries the expected text
+    or shape (input 2).
+- **Generated piece** (AI-made footage, stills or voice): every filmed item
+  applies, and these matter more: item 5 (the character, product and place
+  stay the same across shots), 16 (skin), 31 (the product shown as it is: a
+  generated product drifts), 23 (no real person's likeness or voice
+  without written consent) and 26 (disclosure). Artefacts (hands, garbled
+  text or logos, impossible objects) are `viewer-or-person`; generated text
+  on screen is compared as strings (item 19).
 
 ## The final review
 

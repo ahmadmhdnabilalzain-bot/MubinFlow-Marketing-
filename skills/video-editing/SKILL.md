@@ -121,6 +121,8 @@ sent to real people waits for a person's release.
 - [Music editing](music-editing.md): read when cutting or ending music.
 - [Sound design](sound-design.md): read for ambience, effects, silence.
 - [Music direction](music-direction.md): read for builds, motifs, sourcing.
+- [Music-led and synthesised](music-led-and-synthesised-sound.md): read
+  when a piece has no voice.
 - [Sound finishing](sound-finishing.md): read for de-essing, ducking, stems.
 - [Mixing](mixing-and-loudness.md): read when balancing speech and music.
 - [Loudness standards](loudness-standards.md): read for loudness targets.
