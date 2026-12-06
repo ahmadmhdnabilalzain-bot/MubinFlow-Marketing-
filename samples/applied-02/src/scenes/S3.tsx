@@ -113,14 +113,15 @@ const Strip: React.FC<{ vx: number; f: number; ar: boolean }> = ({
   );
 };
 
+const [dx, dy, dw, dh] = DOME;
+const domePath = `M${dx} ${dy + dh} Q${dx + dw / 2} ${dy - dh} ${dx + dw} ${dy + dh} Z`;
+
 const Skyline: React.FC = () => (
   <g fill={C.orangeLo} opacity="0.55">
     {SKYLINE.map(([x, y, w, h]) => (
       <rect key={x} x={x} y={y} width={w} height={h} />
     ))}
-    <path
-      d={`M${DOME[0]} ${DOME[1] + DOME[3]} Q${DOME[0] + DOME[2] / 2} ${DOME[1] - DOME[3]} ${DOME[0] + DOME[2]} ${DOME[1] + DOME[3]} Z`}
-    />
+    <path d={domePath} />
     <rect
       x={MINARET[0]}
       y={MINARET[1]}
