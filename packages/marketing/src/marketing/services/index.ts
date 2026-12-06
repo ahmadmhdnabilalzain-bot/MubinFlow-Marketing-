@@ -14,6 +14,7 @@ export * from "./orchestrator-reviewers";
 export * from "./orchestrator-walk";
 export * from "./worker";
 export * from "./intake";
+export * from "./setup";
 export * from "./queue";
 export * from "./queue-types";
 export * from "./queue-view";
