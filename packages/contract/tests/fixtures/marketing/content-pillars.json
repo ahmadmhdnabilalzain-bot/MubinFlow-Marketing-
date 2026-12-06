@@ -518,8 +518,8 @@
     "voiceNotes": {
       "tone": {
         "$lines": [
-          "Plain, precise, dated; Hessa is the",
-          "voice."
+          "plain, precise, dated; Hessa is the",
+          "voice"
         ]
       },
       "wordsToUse": [
@@ -538,15 +538,15 @@
       ],
       "arabicApproach": {
         "$lines": [
-          "An Arabic summary for owners who",
-          "prefer it"
+          "an Arabic summary for owners who",
+          "prefer it (from pillar D)"
         ]
       },
       "mandatoryElements": [
         {
           "$lines": [
             "\"checked on\" with a date and a source",
-            "link"
+            "link (from pillar A)"
           ]
         }
       ]
@@ -559,21 +559,27 @@
             "public posts"
           ]
         },
-        "reason": "No promise of a tax outcome"
+        "reason": {
+          "$lines": [
+            "it needs a full brief and a partner's",
+            "sign-off"
+          ]
+        }
       },
       {
         "item": "Client logos",
-        "reason": "Client names stay confidential"
+        "reason": "client names stay confidential"
       },
       {
         "item": "\"Guaranteed savings\" claims",
-        "reason": "No promise of a tax outcome"
+        "reason": "no promise of a tax outcome"
       },
       {
         "item": "Trend memes",
         "reason": {
           "$lines": [
-            "The voice is plain, precise, dated"
+            "they do not fit the plain, precise",
+            "voice"
           ]
         }
       }

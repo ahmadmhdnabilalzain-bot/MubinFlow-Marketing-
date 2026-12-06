@@ -30,10 +30,13 @@ describe("measurement-plan", () => {
       (_x, i) => good.body.decisions[i % 4]);
     expect(path("body.decisions", rows)).toBe("body.decisions");
   });
-  it("rejects an undercount whose low end is above its high end", () => {
-    const bad = { low: 60, high: 40, unit: "percent" };
-    expect(path("body.events.offline.undercount", bad))
-      .toBe("body.events.offline.undercount.high");
+  it("rejects an undercount over 100 percent", () => {
+    expect(path("body.events.offline.undercount", 150))
+      .toBe("body.events.offline.undercount");
+  });
+  it("rejects a fault severity outside the three", () => {
+    expect(path("body.baselineAudit.faults.0.severity", "minor"))
+      .toBe("body.baselineAudit.faults.0.severity");
   });
   it("rejects a build verified by a person who is not an agent id", () => {
     expect(path("body.buildList.0.verifiedBy", "Analyst"))

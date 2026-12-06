@@ -395,28 +395,20 @@
           "from": "2027-03-09",
           "to": "2027-03-10",
           "status": "estimate",
-          "source": {
-            "$lines": [
-              "uae-market pack, moving calendar file"
-            ]
-          }
+          "source": "uae-market"
         },
         {
-          "event": "Eid al-Adha holiday block",
+          "event": "Eid al-Adha block",
           "from": "2027-05-15",
           "to": "2027-05-18",
           "status": "estimate",
-          "source": {
-            "$lines": [
-              "uae-market pack, moving calendar file"
-            ]
-          }
+          "source": "uae-market"
         }
       ],
       "capacityPeaks": {
         "$lines": [
-          "Air-conditioning demand rises from",
-          "April; capacity peaks June to August."
+          "June to August; air-conditioning",
+          "demand rises from April."
         ]
       },
       "approvalLeadTime": {
@@ -443,24 +435,28 @@
     },
     "reviewRhythm": {
       "weeklyCheckDay": "monday",
-      "day45Review": {
-        "date": "2027-04-28",
-        "decisionRule": {
-          "$lines": [
-            "Keep, change or stop each campaign on",
-            "cost per booked job and capacity"
-          ]
+      "reviews": [
+        {
+          "review": "Day 45",
+          "date": "2027-04-28",
+          "decisionRule": {
+            "$lines": [
+              "Keep, change or stop each campaign on",
+              "cost per job"
+            ]
+          }
+        },
+        {
+          "review": "Day 90",
+          "date": "2027-06-10",
+          "decisionRule": {
+            "$lines": [
+              "Agree the summer plan on cost and",
+              "capacity"
+            ]
+          }
         }
-      },
-      "day90Review": {
-        "date": "2027-06-10",
-        "decisionRule": {
-          "$lines": [
-            "Keep, change or stop each campaign on",
-            "cost per booked job and capacity"
-          ]
-        }
-      }
+      ]
     }
   }
 }

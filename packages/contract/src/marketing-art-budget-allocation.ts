@@ -94,6 +94,11 @@ function checkTotals(a: z.infer<typeof Allocation>, ctx: z.RefinementCtx) {
     ctx.addIssue({ code: "custom", path: ["totalsCheck", "linesTotal"],
       message: "the stated total is the sum of the lines" });
   }
+  const planned = a.testBudget.plan.reduce((s, t) => s + cents(t.amount), 0);
+  if (planned !== cents(a.testBudget.amount)) {
+    ctx.addIssue({ code: "custom", path: ["testBudget", "plan"],
+      message: "the planned tests add to the test budget" });
+  }
   const shares = a.channelLines.reduce((s, l) => s + l.share, 0)
     + a.testBudget.share + a.reserve.share;
   if (Math.abs(shares - 100) > 0.15) {
@@ -127,6 +132,10 @@ const Allocation = marketingSection({
   testBudget: z.strictObject({
     amount: Money,
     share: MarketingPercent,
+    plan: marketingTable(z.strictObject({
+      test: text(1, 200),
+      amount: Money,
+    }), { min: 1 }),
     forecast: Forecast,
     rule: marketingProse(500),
   }),
@@ -152,6 +161,10 @@ const PlatformLimit = z.strictObject({
   overshootRule: text(1, 300),
   weeklyCap: marketingOrNotApplicable(Money),
   monthlyCap: marketingOrNotApplicable(Money),
+  holdRule: marketingOrNotApplicable(z.strictObject({
+    date: IsoDate,
+    action: text(1, 300),
+  })),
   source: text(1, 40),
 });
 
