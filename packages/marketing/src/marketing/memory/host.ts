@@ -1,18 +1,16 @@
 // One call for a whole host: every port wired together over an
 // in-memory store, a clock set by hand, and the capabilities kept
 // apart for the services that will be given them.
+import type { MarketingCapabilities, MarketingPorts } from "../ports";
+import { marketingMintCapabilities } from "../ports/capability";
+import { marketingMemoryAudit, type MarketingAuditHands } from "./audit";
+import { marketingTestClock, type MarketingClockHands } from "./clock";
 import {
-  marketingMintCapabilities, type MarketingCapabilities,
-  type MarketingPorts, type MarketingToolHost,
-} from "../ports";
-import { marketingMemoryAudit, type MarketingMemoryAudit } from "./audit";
-import { marketingTestClock, type MarketingTestClock } from "./clock";
-import {
-  marketingDemoConnector, type MarketingDemoConnector,
+  marketingDemoConnector, type MarketingConnectorHands,
 } from "./connector";
 import { marketingMemoryFiles } from "./files";
 import {
-  marketingMemoryIdentity, type MarketingMemoryIdentity,
+  marketingMemoryIdentity, type MarketingSignHands,
 } from "./identity";
 import { marketingIds } from "./ids";
 import { marketingMemoryNotify } from "./notify";
@@ -21,7 +19,7 @@ import {
   marketingViewerOff,
 } from "./off";
 import {
-  marketingDemoPayments, type MarketingDemoPayments,
+  marketingDemoPayments, type MarketingPaymentHands,
 } from "./payments";
 import { marketingDemoRates } from "./rates";
 import {
@@ -36,18 +34,25 @@ export type MarketingHostOptions = {
   start?: string;
   /** What each task's agent does; none means `no-script`. */
   scriptFor?: Parameters<typeof marketingScriptedRunner>[0]["scriptFor"];
+  /** Longest a store transaction may run, in milliseconds. */
+  transactionMs?: number;
+  /** Oldest call-back the connector takes, in seconds. */
+  callbackMaxAgeSeconds?: number;
 };
 
-/** The ports the host wires, in the forms a test can drive. */
-export type MarketingMemoryPorts = MarketingPorts & {
-  identity: MarketingMemoryIdentity; audit: MarketingMemoryAudit;
-  clock: MarketingTestClock; payments: MarketingDemoPayments;
-  connector: MarketingDemoConnector;
+/** The hands a test has on the forms; no service is given these. */
+export type MarketingHostHands = {
+  clock: MarketingClockHands; audit: MarketingAuditHands;
+  identity: MarketingSignHands; payments: MarketingPaymentHands;
+  connector: MarketingConnectorHands;
 };
 
 /** A whole in-memory host. */
 export type MarketingMemoryHost = {
-  ports: MarketingMemoryPorts;
+  /** Exactly the methods of each port, and nothing else. */
+  ports: MarketingPorts;
+  /** The test hands: tamper, scripts, clock, sign-in. */
+  test: MarketingHostHands;
   /** Kept apart: hand each only to the service named. */
   capabilities: MarketingCapabilities;
   /** The next id, the same in every run. */
@@ -60,25 +65,33 @@ export function marketingMemoryHost(
 ): MarketingMemoryHost {
   const ids = marketingIds();
   const clock = marketingTestClock(options.start);
-  const store = marketingMemoryStore();
+  const store = marketingMemoryStore(options.transactionMs === undefined
+    ? {} : { transactionMs: options.transactionMs });
   const secrets = marketingMemorySecrets();
-  const capabilities = marketingMintCapabilities(["platform-token"]);
+  const minted = marketingMintCapabilities({}, ["platform-token"]);
+  if (!minted.ok) throw new Error("host: capabilities were minted");
+  const { capabilities } = minted;
   const scriptFor = options.scriptFor
     ?? ((): MarketingScript | undefined => undefined);
-  const ports: MarketingMemoryPorts = {
-    store, secrets, clock, rates: marketingDemoRates(),
-    identity: marketingMemoryIdentity(ids),
-    audit: marketingMemoryAudit(),
-    files: marketingMemoryFiles(clock),
-    notify: marketingMemoryNotify(clock, ids),
-    payments: marketingDemoPayments(clock),
+  const audit = marketingMemoryAudit();
+  const identity = marketingMemoryIdentity(ids);
+  const payments = marketingDemoPayments(clock.port);
+  const connector = marketingDemoConnector({ store, secrets,
+    clock: clock.port, ids, adapter: capabilities.adapter,
+    ...(options.callbackMaxAgeSeconds === undefined ? {}
+      : { callbackMaxAgeSeconds: options.callbackMaxAgeSeconds }) });
+  const ports: MarketingPorts = {
+    store, secrets, clock: clock.port, rates: marketingDemoRates(),
+    identity: identity.port, audit: audit.port,
+    files: marketingMemoryFiles(clock.port),
+    notify: marketingMemoryNotify(clock.port, ids),
+    payments: payments.port,
     finance: marketingFinanceOff(), people: marketingPeopleOff(),
-    runner: marketingScriptedRunner({ clock, ids, scriptFor }),
-    connector: marketingDemoConnector({ store, secrets, clock, ids,
-      adapter: capabilities.adapter }),
+    runner: marketingScriptedRunner({ clock: clock.port, ids, scriptFor }),
+    connector: connector.port,
     media: marketingMediaOff(), viewer: marketingViewerOff(),
   };
-  return { ports, capabilities, ids };
+  return { ports, capabilities, ids, test: { clock: clock.test,
+    audit: audit.test, identity: identity.test, payments: payments.test,
+    connector: connector.test } };
 }
-
-export type { MarketingToolHost };

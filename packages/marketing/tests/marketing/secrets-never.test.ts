@@ -20,22 +20,24 @@ async function everything(v: string): Promise<string[]> {
   say(await ports.secrets.open(A, sealed.ref, {} as never));
   say(await ports.secrets.open(A, "secret:none:abcdef", capabilities.adapter));
   say(await ports.secrets.seal(A, { purpose: "BAD", value: v }));
-  say(await ports.secrets.forget(B, sealed.ref));
-  const linked = await ports.connector.link(B, { platform: "instagram",
+  say(await ports.secrets.forget(B, sealed.ref, capabilities.adapter));
+  const linked = await ports.connector.link(capabilities.link, B, {
+    platform: "instagram",
     wayIn: "client-key", credential: v, accountLabelData: "acct",
     consents: [] });
   say(linked);
-  say(await ports.connector.refresh(B, "instagram"));
+  say(await ports.connector.refresh(capabilities.link, B, "instagram"));
   say(await ports.connector.publish(capabilities.worker, B, {
     idempotencyKey: "idem-key-1", post: fx("post", B, { id: uid(50) }) }));
   say(await ports.connector.accountState(B, "instagram"));
-  say(ports.connector.callLog());
+  say(host.test.connector.callLog());
   for (const c of [A, B]) say(await ports.store.list(c, "connection"));
   say(await ports.store.operatorViewClientIds());
   say(await ports.audit.list(B));
   say(await ports.notify.list(B, { kind: "operator" }));
-  say(await ports.connector.unlink(B, "instagram"));
+  say(await ports.connector.unlink(capabilities.link, B, "instagram"));
   say(ports);
+  say(host.test);
   say(host);
   say(capabilities);
   return out;

@@ -1,24 +1,13 @@
 // Notify: an inbox for each user of a client, and one for the
 // operator. A person is told by an item with its kind and what it
-// refers to.
+// refers to. The item is the contract's record.
+import type {
+  MarketingInboxItem, MarketingInboxKind,
+} from "@payroll/contract";
 import type { MarketingAnswer } from "./common";
 
-/** Who an item is for: a client's user, or the operator. */
-export type MarketingRecipient =
-  | { kind: "user"; userId: string }
-  | { kind: "operator" };
-
-// contract: missing
-/** One item in an inbox. */
-export type MarketingInboxItem = {
-  id: string;
-  client: string;
-  to: MarketingRecipient;
-  kind: string;
-  refersTo: string[];
-  at: string;
-  read: boolean;
-};
+/** Who an item is for: a client's user, by role, or the operator. */
+export type MarketingRecipient = MarketingInboxItem["to"];
 
 /** Why Notify refused. */
 export type MarketingNotifyCode =
@@ -28,9 +17,9 @@ type R<T extends object> = Promise<MarketingAnswer<T, MarketingNotifyCode>>;
 
 /** Inboxes. */
 export interface MarketingNotify {
-  /** Puts an item in a person's inbox. `kind` is a short slug. */
+  /** Puts an item in a person's inbox. */
   put(client: string, input: {
-    to: MarketingRecipient; kind: string; refersTo: string[];
+    to: MarketingRecipient; kind: MarketingInboxKind; refersTo: string[];
   }): R<{ item: MarketingInboxItem }>;
   /** A person's items, oldest first. */
   list(client: string, to: MarketingRecipient):

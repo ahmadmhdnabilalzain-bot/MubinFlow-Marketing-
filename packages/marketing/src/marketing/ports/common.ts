@@ -47,6 +47,25 @@ export function marketingParse<S extends z.ZodType, C extends string>(
     `does not match its schema at ${paths.slice(0, 5).join(", ")}`);
 }
 
+/** Wraps every method of a port so that a call that fails inside it
+ * becomes a refusal with `code`, never a throw. Keys are unchanged. */
+export function marketingGuard<P extends object>(
+  port: P, code: string,
+): P {
+  const out: Record<string, unknown> = {};
+  for (const [name, fn] of Object.entries(port)) {
+    out[name] = typeof fn !== "function" ? fn
+      : async (...args: unknown[]) => {
+        try {
+          return await (fn as (...a: unknown[]) => unknown)(...args);
+        } catch {
+          return marketingRefuse(code, `${name} could not take that input`);
+        }
+      };
+  }
+  return out as P;
+}
+
 /** A deep copy through JSON, so a caller cannot reach stored state. */
 export function marketingCopy<T>(v: T): T {
   return structuredClone(v);

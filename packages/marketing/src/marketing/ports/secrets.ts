@@ -24,6 +24,9 @@ export interface MarketingSecrets {
   open(
     client: string, ref: string, cap: MarketingAdapterCapability,
   ): R<{ value: string }>;
-  /** Forgets a secret for good. */
-  forget(client: string, ref: string): R<object>;
+  /** Forgets a secret for good, for an adapter whose capability
+   * covers it. */
+  forget(
+    client: string, ref: string, cap: MarketingAdapterCapability,
+  ): R<object>;
 }
