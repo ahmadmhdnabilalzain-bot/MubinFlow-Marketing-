@@ -1,6 +1,8 @@
 // The Store's operations over one client's data: shared by the plain
 // store and by a transaction, which runs them on a copy.
-import type { MarketingAction } from "@payroll/contract";
+import {
+  MarketingClientId, Timestamp, type MarketingAction,
+} from "@payroll/contract";
 import {
   MARKETING_COLLECTIONS, marketingCopy, marketingOk, marketingRefuse,
   type MarketingCollection, type MarketingStoreCode,
@@ -14,7 +16,12 @@ export type MarketingClientData = Map<string, Map<string, MarketingStoreEntry>>;
 
 type Def = { schema: { safeParse(v: unknown): any };
   key(r: any): string };
-const defOf = (c: MarketingCollection): Def => MARKETING_COLLECTIONS[c];
+const defOf = (c: unknown): Def | undefined =>
+  typeof c === "string" && Object.hasOwn(MARKETING_COLLECTIONS, c)
+    ? MARKETING_COLLECTIONS[c as MarketingCollection] : undefined;
+const instant = (v: unknown): number =>
+  typeof v === "string" && Timestamp.safeParse(v).success
+    ? Date.parse(v) : Number.NaN;
 const no = (c: MarketingStoreCode, m: string) => marketingRefuse(c, m);
 
 function table(data: MarketingClientData, c: string) {
@@ -41,7 +48,7 @@ type Checked = { key: string; record: unknown };
 function check(client: string, c: MarketingCollection, value: unknown):
 Checked | ReturnType<typeof no> {
   const def = defOf(c);
-  if (!def) return no("invalid-record", `no collection ${String(c)}`);
+  if (!def) return no("invalid-record", "no such collection");
   const r = def.schema.safeParse(value);
   if (!r.success) {
     const at = r.error.issues.map((i: any) => i.path.join(".") || "(record)");
@@ -58,12 +65,22 @@ Checked | ReturnType<typeof no> {
  * one client (a transaction). */
 export function marketingStoreOps(
   data: (client: string) => MarketingClientData, only?: string,
+  open: () => boolean = () => true,
 ): MarketingStoreOps {
-  const guard = (client: string) => only !== undefined && only !== client
-    ? no("client-mismatch", "a transaction holds one client") : null;
+  const guard = (client: string) => {
+    if (!open()) return no("transaction-closed", "the transaction ended");
+    if (!MarketingClientId.safeParse(client).success) {
+      return no("client-mismatch", "not a client");
+    }
+    return only !== undefined && only !== client
+      ? no("client-mismatch", "a transaction holds one client") : null;
+  };
   const put = (client: string, c: MarketingCollection, value: unknown,
     version: number | null) => {
     const bad = guard(client); if (bad) return bad;
+    if (version !== null && !Number.isInteger(version)) {
+      return no("version-mismatch", "a version is a whole number");
+    }
     const k = check(client, c, value); if ("ok" in k) return k;
     const d = data(client), t = table(d, c), at = t.get(k.key);
     if (version === null && at) return no("exists", "the key is taken");
@@ -83,12 +100,17 @@ export function marketingStoreOps(
     replace: async (client, c, r, v) => put(client, c, r, v),
     get: async (client, c, key) => {
       const bad = guard(client); if (bad) return bad;
+      if (!defOf(c)) return no("invalid-record", "no such collection");
       const e = data(client).get(c)?.get(key);
       return e ? marketingOk({ record: marketingCopy(e.record) as never,
         version: e.version }) : no("not-found", "no such record");
     },
     list: async (client, c, filter) => {
       const bad = guard(client); if (bad) return bad;
+      if (!defOf(c) || (filter !== undefined
+        && typeof filter !== "function")) {
+        return no("invalid-record", "no such collection or filter");
+      }
       const rows = [...(data(client).get(c) ?? [])]
         .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
         .map(([, e]) => ({ record: marketingCopy(e.record) as never,
@@ -98,6 +120,7 @@ export function marketingStoreOps(
     },
     remove: async (client, c, key, v) => {
       const bad = guard(client); if (bad) return bad;
+      if (!defOf(c)) return no("invalid-record", "no such collection");
       const t = data(client).get(c), e = t?.get(key);
       if (!t || !e) return no("not-found", "no such record");
       if (e.version !== v) return no("version-mismatch", "has changed");
@@ -129,15 +152,20 @@ function leaseOps(
   return {
     leaseDue: async (client, q) => {
       const bad = guard(client); if (bad) return bad;
+      const now = instant(q?.now), until = instant(q?.until);
+      if (Number.isNaN(now) || Number.isNaN(until) || until <= now) {
+        return no("invalid-record", "now and until are timestamps, "
+          + "and until is after now");
+      }
       if (!Number.isInteger(q.limit) || q.limit < 1) {
         return no("invalid-record", "limit is a whole number above zero");
       }
       const due = actions(data(client)).filter((e) => {
         const a = e.record as MarketingAction;
-        return (a.state === "stored" && a.dueAt <= q.now)
-          || (a.state === "leased" && (a.leaseUntil ?? "") <= q.now);
-      }).sort((x, y) => (x.record as MarketingAction).dueAt
-        .localeCompare((y.record as MarketingAction).dueAt))
+        return (a.state === "stored" && instant(a.dueAt) <= now)
+          || (a.state === "leased" && instant(a.leaseUntil) <= now);
+      }).sort((x, y) => instant((x.record as MarketingAction).dueAt)
+        - instant((y.record as MarketingAction).dueAt))
         .slice(0, q.limit);
       const leased = due.map((e) => {
         set(e, { ...(e.record as MarketingAction), state: "leased",
@@ -159,10 +187,13 @@ function leaseOps(
     },
     expireLeases: async (client, now) => {
       const bad = guard(client); if (bad) return bad;
+      if (Number.isNaN(instant(now))) {
+        return no("invalid-record", "now is a timestamp");
+      }
       const gone: string[] = [];
       for (const e of actions(data(client))) {
         const a = e.record as MarketingAction;
-        if (a.state === "leased" && (a.leaseUntil ?? "") <= now) {
+        if (a.state === "leased" && instant(a.leaseUntil) <= instant(now)) {
           set(e, free(a)); gone.push(a.id);
         }
       }

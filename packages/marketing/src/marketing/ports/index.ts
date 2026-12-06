@@ -1,5 +1,10 @@
 export * from "./common";
-export * from "./capability";
+export {
+  marketingHolds, marketingMayOpen,
+  type MarketingAdapterCapability, type MarketingBillingCapability,
+  type MarketingCapabilities, type MarketingLinkCapability,
+  type MarketingWorkerCapability,
+} from "./capability";
 export * from "./collections";
 export * from "./store";
 export * from "./identity";
@@ -17,3 +22,4 @@ export * from "./connector";
 export * from "./media";
 export * from "./viewer";
 export * from "./ports";
+export * from "./card";

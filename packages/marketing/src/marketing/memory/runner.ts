@@ -5,7 +5,8 @@ import {
   MarketingAgentRun, MarketingTask, type MarketingToolName,
 } from "@payroll/contract";
 import {
-  marketingOk, marketingParse, marketingRefuse, type MarketingClock,
+  marketingGuard, marketingOk, marketingParse, marketingRefuse,
+  type MarketingClock,
   type MarketingRunner,
 } from "../ports";
 
@@ -31,7 +32,7 @@ export function marketingScriptedRunner(deps: {
     const t = await deps.clock.now();
     return t.ok ? t.instant : "1970-01-01T00:00:00.000Z";
   };
-  return {
+  const port: MarketingRunner = {
     run: async (client, { task, tools }) => {
       const p = marketingParse(MarketingTask, task, "invalid-input");
       if (!p.ok) return p;
@@ -58,4 +59,5 @@ export function marketingScriptedRunner(deps: {
       return marketingOk({ run });
     },
   };
+  return marketingGuard(port, "invalid-input");
 }

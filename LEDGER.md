@@ -1050,3 +1050,27 @@ A technical ruling, with one default that waits for the owner.
   and recommended yes. Until the owner answers, the cautious form
   stands: a video deliverable needs the client's approval every
   time. The owner can loosen it with one word; it is one field.
+
+### 4z. Charging, as the first review of billing settled it (lead, 2026-12-06)
+
+Technical rulings, with one default that waits for the owner.
+
+- **One plan charge a period.** A client is charged once for a
+  period's content, at the plan approval. More content in the same
+  period is a top-up. A second approval in the period charges
+  nothing.
+- **No content budget, no charge.** A client who buys only the
+  management of its boosting is not charged for content and gets no
+  content invoice.
+- **A refund can be partial.** A charge keeps each refund made
+  against it; what the client has paid is the charge less its
+  refunds.
+- **A charge that is still being confirmed** puts no plan in force.
+  The plan comes into force only when the provider itself confirms
+  the amount.
+- **A dropped piece is owed, not spent.** Asked of the owner: when a
+  piece the client has paid for cannot be made, is it replaced at no
+  charge, refunded, or kept? The lead recommends replacing it and,
+  where that cannot be done, refunding its price on the operator's
+  word. Until the owner answers, the product shows the price as owed
+  to the client and puts the choice in the operator's inbox.
