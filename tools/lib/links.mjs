@@ -34,6 +34,9 @@ function inside(dir, abs) {
   return abs === dir || abs.startsWith(dir + path.sep);
 }
 
+// Generated skills are not packs, yet any pack may link to their entry.
+const GENERATED = ['studio-catalogue'];
+
 // The shared pack id when abs is <skills>/<id>/SKILL.md, else null.
 function sharedEntry(ctx, abs) {
   const packDir = path.dirname(abs);
@@ -41,7 +44,7 @@ function sharedEntry(ctx, abs) {
   const ok = path.basename(abs) === 'SKILL.md'
     && path.dirname(packDir) === path.dirname(ctx.dir)
     && id !== ctx.id
-    && ctx.packs[id]?.kind === 'shared';
+    && (ctx.packs[id]?.kind === 'shared' || GENERATED.includes(id));
   return ok ? id : null;
 }
 

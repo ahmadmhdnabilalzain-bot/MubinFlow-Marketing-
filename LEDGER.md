@@ -1486,3 +1486,13 @@ each a technical call the owner can overrule:
   that shows a run.
 - **Each unit that decides something for a client** (W1, T9) is
   read by an independent session before it is merged.
+
+### 4am. The media maker runs on Fable 5.2, as a test (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-34.md`. The agent that
+makes the media, the graphic designer, is set to `claude-fable-5-2`
+in `org/runtime.json` for the test run; its file is generated from
+that. Every other agent keeps its model. The run record names the
+model that served each step, so the test can be compared with a
+run on the earlier setting.
