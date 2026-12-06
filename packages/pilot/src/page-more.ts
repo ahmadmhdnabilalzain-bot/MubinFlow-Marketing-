@@ -1,5 +1,6 @@
 // The renders, the stops for a person and the totals.
 import type { RunData } from "./page-data";
+import { expertUseCards } from "./page-intake";
 import { esc, fold, kv, section, usd, verbatim } from "./page-html";
 
 type Rec = Record<string, any>;
@@ -85,7 +86,9 @@ export function stopsSection(d: RunData): string {
       + `${e.note ? ` Note: ${esc(e.note)}` : ""}` });
   }
   rows.sort((a, b) => a.at.localeCompare(b.at));
-  const body = rows.map((r) => `<div class=card${r.id
+  const uses = expertUseCards(d);
+  const body = (uses ? "<h3>Approved under \"let the expert decide\"</h3>"
+    + uses : "") + rows.map((r) => `<div class=card${r.id
     ? ` id="dec-${esc(r.id)}"` : ""}>${esc(r.at)} ${r.html}`
     + "</div>").join("");
   return section("stops", "Stops for a person",

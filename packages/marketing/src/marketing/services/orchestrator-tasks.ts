@@ -2,13 +2,15 @@
 // the step stayed open after its run.
 import type { MarketingAgentId, MarketingTask } from "@payroll/contract";
 import {
-  marketingLifecycleRow, type MarketingStep,
+  marketingCatalogueEntry, marketingLifecycleRow, type MarketingStep,
 } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingStore,
 } from "../ports";
 import type { MarketingView } from "./orchestrator-facts";
-import { marketingTaskId, marketingTodoOf } from "./orchestrator-todo";
+import {
+  marketingTaskId, marketingTodoOf, type MarketingReturned,
+} from "./orchestrator-todo";
 
 /** What became of a step's task. */
 export type MarketingTaskOutcome =
@@ -29,12 +31,33 @@ function builtFrom(s: MarketingStep, v: MarketingView) {
     .map((h) => ({ artifact: h.artifact, version: h.version })));
 }
 
+function docOf(s: MarketingStep, v: MarketingView) {
+  return v.docs.find((x) => x.envelope.artifact === s.artifact
+    && x.envelope.version === s.version && x.key === s.key
+    && (s.period === undefined || x.period === undefined
+      || x.period === s.period));
+}
+
 function openItems(s: MarketingStep, v: MarketingView): string[] {
   if (s.kind !== "submit") return [];
-  const d = v.docs.find((x) => x.envelope.artifact === s.artifact
-    && x.envelope.version === s.version);
-  return (d?.envelope.openItems ?? []).slice(0, 8)
+  return (docOf(s, v)?.envelope.openItems ?? []).slice(0, 8)
     .map((o) => o.item.slice(0, 200));
+}
+
+/** What a submit step revises: whether it was returned, by whom it may
+ * have been, and the reviewers who asked for a change or objected. */
+function returned(s: MarketingStep, v: MarketingView):
+  MarketingReturned | undefined {
+  const d = s.kind === "submit" ? docOf(s, v) : undefined;
+  if (!d) return undefined;
+  const row = marketingCatalogueEntry(s.artifact);
+  const by: string[] = [];
+  if (row?.signOff) by.push(row.signOff);
+  if (row?.approval) by.push(row.approval.by);
+  const notes = d.envelope.reviews.filter((r) => r.verdict !== "agree")
+    .slice(0, 6).map((r) => `${r.by} said ${r.verdict}`
+      + (r.note === undefined ? "" : `: ${r.note.slice(0, 200)}`));
+  return { status: d.envelope.status, by, notes };
 }
 
 /** Makes the step's task if it is not there, in one transaction, and
@@ -57,7 +80,8 @@ export async function marketingEnsureTask(store: MarketingStore,
     const task: MarketingTask = { id, client, agent, artifact: s.artifact,
       step: s.kind, version: s.version,
       ...(s.key === undefined ? {} : { key: s.key }),
-      todo: marketingTodoOf(s, openItems(s, v)),
+      todo: marketingTodoOf(s, openItems(s, v),
+        returned(s, v)),
       builtFrom: builtFrom(s, v), period: s.period ?? v.period,
       state: "queued", createdAt: now };
     const w = await tx.create(client, "task", task);

@@ -79,6 +79,7 @@ export * from "./marketing-art-work-request";
 export * from "./marketing-assessment";
 export * from "./marketing-entry";
 export * from "./marketing-envelope";
+export * from "./marketing-expert-decides";
 export * from "./marketing-fields";
 export * from "./marketing-fields-b2";
 export * from "./marketing-fields-b3";

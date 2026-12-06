@@ -105,7 +105,8 @@ function submitDoor(env: MarketingToolEnv, i: Submit):
   const want = run.step.kind === "start" ? run.step.version
     : run.step.version + 1;
   if (e.version !== want) {
-    return marketingToolNo("wrong-version", `version ${want} is next`);
+    return marketingToolNo("wrong-version",
+      `submit it as version ${want}: version ${want} is next`);
   }
   if (e.signOff || e.approval || e.clientApproval || e.release) {
     return marketingToolNo("set-by-agent", "an agent sets no decision");

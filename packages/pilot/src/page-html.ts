@@ -1,6 +1,8 @@
 // The small pieces the page is made of. Every value is escaped; what
 // an agent wrote is shown as it wrote it, never changed or tidied.
 
+import { marketingFieldText } from "@payroll/contract";
+
 /** Escapes text for HTML. */
 export const esc = (v: unknown): string => String(v ?? "")
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -15,12 +17,19 @@ export const fold = (summary: string, inner: string, open = false) =>
 export const verbatim = (v: unknown) => `<pre>${esc(typeof v === "string"
   ? v : JSON.stringify(v, null, 2))}</pre>`;
 
+/** A proposal field the client did not give: `{ notSet: "not set" }`. */
+const isNotSet = (v: unknown): boolean => typeof v === "object"
+  && v !== null && Object.keys(v).length === 1 && "notSet" in v;
+
 /** A record as a list of names and values, nothing left out. */
 export function kv(v: unknown): string {
   if (v === null || v === undefined) return "<span class=n>none</span>";
   if (Array.isArray(v)) {
     return v.length === 0 ? "<span class=n>none</span>"
       : `<ol>${v.map((x) => `<li>${kv(x)}</li>`).join("")}</ol>`;
+  }
+  if (isNotSet(v)) {
+    return `<span class=n>${esc(marketingFieldText(v))}</span>`;
   }
   if (typeof v === "object") {
     return `<dl>${Object.entries(v).map(([k, x]) =>

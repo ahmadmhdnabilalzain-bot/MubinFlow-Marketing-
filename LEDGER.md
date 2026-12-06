@@ -1684,3 +1684,79 @@ The owner's words are in
 - **Content waits.** The client run in hand stops when the plan
   waits for the client; no piece is generated before the owner
   has seen the test.
+
+### 4au. Film is edited, not only generated (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-40.md`.
+
+- **The rule.** A client's film may need several shots, from
+  several angles and sources, combined, trimmed, graded,
+  relit, given effects and finished, as an editor does in an
+  editing program. The agents must be able to do all of it.
+- **What the lead found.** No agent is given to editing alone:
+  the knowledge is a shared pack (`video-editing`) held by the
+  graphic designer, who makes the film. The studio can join,
+  ramp speed, grade and finish clips it is handed, but there is
+  no bench for looking at footage, choosing takes, aligning
+  angles, matching colour or steadying a shot, and nothing for
+  relighting or cutting a subject out.
+- **The lead's call.** An agent cannot work a program's
+  windows, so the powers of one are built as data and results
+  it can look at (`docs/briefs/s4-ed-the-edit-suite.md`), on
+  FFmpeg and the studio; what needs a model or a service
+  (relighting, cut-outs, enlargement) is refused until one is
+  connected, and scout SE prices those.
+- **For the owner to decide:** whether the roster gains a film
+  editor of its own, a nineteenth agent under the creative
+  director; the lead recommends it.
+
+### 4av. More agents, and editing software of the first rank (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-41.md`.
+
+- **The roster is the lead's to extend** for the owner's aim.
+  The lead adds six, each with a senior pack of its own: a film
+  editor, a colourist, a sound designer and mixer, a compositor
+  for effects and clean-up (all under the creative director); a
+  trend and culture analyst (under the account manager); a
+  community manager (under the social media manager's lead).
+  They are briefed once the units now changing the roster's
+  data have merged.
+- **Editing.** FFmpeg alone is not accepted, and no consumer
+  editor. The film editor works through software of the
+  standing of Premiere Pro or DaVinci Resolve, driven by a
+  program. Scout SF
+  (`docs/briefs/s4-scout-sf-editing-software.md`) establishes
+  which can be driven end to end, on what machine, under what
+  licence. The bench of unit ED stays as the editor's eyes and
+  its timeline, and hands that timeline to the chosen software.
+- **For the owner when the scout reports:** the licence and the
+  render machine with a graphics card, both of which cost money.
+
+### 4aw. A client's papers; a study of rivals (owner and lead, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-42.md`.
+
+- **Papers.** The agency understands a client from its company
+  profile, its trade licence and its website before it plans.
+  The product's reader took only plain text; unit RD
+  (`docs/briefs/s4-rd-reading-client-files.md`) reads the papers
+  clients really send, and a licence as a licence.
+- **Rivals.** The owner set out four stages and named tools, and
+  asked not to be agreed with blindly. The lead's position: the
+  four stages are right and the product already has their
+  places (the brief, the research dossier, the competitor watch,
+  the case for attention that must cite them). Three things in
+  the proposal are not taken as they stand: an outside workflow
+  tool to run it (4aq: the engine runs it); a page in another
+  product as the result (the result is the signed competitor
+  watch); and tools that read social platforms against the
+  platforms' own terms, until scout SG
+  (`docs/briefs/s4-scout-sg-rival-study.md`) has set each step
+  beside what each platform allows and a lawyer has seen it.
+  Official ways come first: a search interface, maps, a rival's
+  own website through `site_look`, YouTube's interface, and
+  Instagram's business discovery under the client's grant.

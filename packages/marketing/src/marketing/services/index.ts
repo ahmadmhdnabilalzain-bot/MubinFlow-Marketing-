@@ -19,4 +19,7 @@ export * from "./queue-types";
 export * from "./queue-view";
 export * from "./plan";
 export * from "./switches";
+export {
+  marketingExpertUse, type MarketingExpertAsk,
+} from "./switches-expert";
 export * from "./plan-stated";
