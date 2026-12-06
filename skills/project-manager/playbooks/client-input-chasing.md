@@ -8,8 +8,10 @@ task is within three working days of starting without it.
 
 ## Inputs
 
-The plan, the `access-checklist`, the `client-brief`, the log of past
+The plan, the `client-brief`, the `onboarding-pack`, the log of past
 client response times, the Account Manager's contact preferences.
+
+Tracks the status of (does not read): `access-checklist`.
 
 ## Steps
 

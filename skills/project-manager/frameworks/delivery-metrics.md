@@ -28,7 +28,11 @@ work item age and cycle time [S4]. Add three agency measures.
 ## Targets [judgment]
 
 - On-time rate: 90 per cent or better is healthy; 80 to 90 amber;
-  under 80 red for two weeks running.
+  under 80 red for two weeks running. Why: the buffer is sized to
+  absorb about one late item in ten, so 90 per cent means buffers
+  are holding; below 80, two in ten items slip and the buffers stop
+  covering them. One week under 80 is noise on 10 to 15 items, so
+  require two weeks before red.
 - Rework rate: under 20 per cent healthy; over 30 per cent means
   briefs are weak: check the briefs before the people.
 - 85th percentile cycle time: set as the service level expectation

@@ -7,9 +7,11 @@ working days of going live, or the Account Manager sets a go-live date.
 
 ## Inputs
 
-The `project-plan`, `campaign-build`, `measurement-plan`,
-`budget-allocation`, `landing-page-build` and `qa-report` where they
-apply, the approved creative, the content calendar.
+The `project-plan` and the `task-log`.
+
+Tracks the status of (does not read): `campaign-build`,
+`measurement-plan`, `budget-allocation`, `landing-page-build`,
+`qa-report`, the approved creative and the content calendar.
 
 ## Steps
 

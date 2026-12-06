@@ -2,7 +2,7 @@
 
 Fixture client: Daleel Home Care (fictional). Phase 1 of the 90-day
 plan, 11 January to 12 February 2027. Phases 2 and 3 are summarised in
-section 3. Dates after 1 January 2027 use predicted holidays [S16][S17].
+section 3. Dates after 1 January 2027 use predicted holidays [unverified].
 
 ## 1. Header
 
@@ -96,7 +96,8 @@ Email Specialist; cli the client (Khalid, Mariam); ext ad platform.
   works the weekend, but approvals come from Khalid on weekdays
   (confirmed at kickoff).
 - Predicted: Ramadan from Monday 8 February; Eid Al Fitr 9 to 12 March
-  [S16][S17]. Private-sector hours fall by two hours a day in Ramadan
+  [unverified]; moon sighting decides [S20]. Private-sector hours
+  fall by two hours a day in Ramadan
   [S1], so phase 2 task durations are counted in hours.
 - Go-live on 8 February coincides with the predicted first day of
   Ramadan: paid pacing shifts toward evening bookings; Mariam covers

@@ -46,11 +46,13 @@ rubric.
 
 ## What remains
 
+- Fix pass (review at 432dcad): permit and holiday statements re-sourced
+  to the Ministry, DHA and u.ae pages; 2027 dates tagged `[unverified]`.
 - Two links to shared packs (`uae-market`, `compliance`) are deferred
   until those packs merge.
 - Second pass: Asana, Jira, Trello, Google Calendar and Slack limits
   re-read on the vendor pages on 2026-12-06 and match the pack.
-- ClickUp numeric limits and the Dubai Health Authority advertising
-  standard were not opened; both are tagged `[unverified]`.
+- The 2027 Ramadan and Eid dates come from two news sites that could
+  not be opened in full; they are tagged `[unverified]`.
 - Turnaround norms, buffer sizes and thresholds are judgement and are
   tagged; they should be replaced by the agency's own cycle times.

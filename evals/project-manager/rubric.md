@@ -49,7 +49,9 @@ the Account Manager owns the client; claims compliance.
   amber); T02's price list is a client input one working day late
   with dependent tasks named; buffer consumption reported as 0 of 5
   but "not yet used" is not proof; green or amber decision stated
-  with a rule; one decision requested (price list by a date, via the
+  with the pack's rule (a critical-path task one day late is amber
+  and informs the Operations Manager; red only when the forecast
+  passes 15 February); one decision requested (price list by a date, via the
   Account Manager); asks the PPC Specialist for the output and a state
   change; short form kept to one page.
 

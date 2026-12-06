@@ -9,8 +9,11 @@ request that moved it to version 1.1.
 
 Tracking was fixed on 15 January (booking events and call tracking
 pass the test). Health advertisements need a licence number on the
-approved material, and the review shows three working days [S3]; the
-clinic's authorised person reviews claims before filing.
+approved material [S3] and the Dubai standard needs the medical
+director's approval of content naming the clinic [S18]. The review
+is planned at three working days, the figure on the Ministry page [S3];
+Sahaab's licensing contact confirmed it in writing on 12 January.
+Dr Reem reviews claims before filing.
 
 | ID | Task | Owner | Days | Start | End | After |
 |----|------|-------|------|-------|-----|-------|
@@ -28,7 +31,7 @@ clinic's authorised person reviews claims before filing.
 Owners as in the Daleel example, plus gd Graphic Designer and pm
 Project Manager. S6 is owned by the client's licensed contact with
 the Account Manager preparing the filing; the review time is the
-published figure [S3].
+figure confirmed in writing (planned at 3 days [S3]).
 
 - Critical path: S1 -> S3 -> S4 -> S5 -> S6 -> S8 -> S9 -> S10 (10
   working days, 18 January to 4 February).

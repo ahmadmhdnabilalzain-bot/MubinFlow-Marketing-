@@ -51,7 +51,7 @@ cycle-time log, agent availability, the calendar facts in
   accepting; a single number is a commitment, not an estimate.
 - Predicted holiday not yet confirmed: schedule as non-working and
   note "predicted". When confirmed and shorter, release the days to
-  the buffer, not to scope [S16][S17].
+  the buffer, not to scope; moon sighting decides Islamic holidays [S20].
 - Ramadan: reduced hours cut daily capacity, so convert long tasks to
   working hours, not days (two hours less per day in the private
   sector [S1]).

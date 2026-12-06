@@ -4,7 +4,7 @@ Fixture client: Rimal Roastery (fictional). Report 9, period Monday 22
 to Friday 26 February 2027, issued Monday 1 March 2027 at 12:00 to the
 Account Manager and Operations Manager. Eid gifting campaign. Ramadan
 is predicted to have begun on 8 February and Eid Al Fitr to fall on
-9 to 12 March [S16][S17]; the plan holds those days as non-working.
+9 to 12 March [unverified]; the plan holds those days as non-working.
 
 ## 1. Header
 

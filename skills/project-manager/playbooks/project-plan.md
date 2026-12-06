@@ -9,7 +9,9 @@ Account Manager, or the Operations Manager asks for a re-baseline.
 
 `roadmap-90d`, `marketing-strategy`, `client-brief` (budget, people,
 constraints), `onboarding-pack` (kickoff agenda, set-up, agreed response
-times), `access-checklist`, the roster in `org/org.json`.
+times), the roster in `org/org.json`.
+
+Tracks the status of (does not read): `access-checklist`.
 
 ## Steps
 

@@ -26,8 +26,9 @@
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: health advertisement licence: three working days, licence number on
-  the material, amendments loop
+- supports: health advertisement service for non-medical products:
+  three working days; steps in the rendered page: licence number on
+  the approved material, reviewer may request amendments or reject
 
 ## S4
 - title: The Kanban Guide (May 2025)
@@ -157,3 +158,44 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: expected 2027 holiday list with asterisks for moon-dependent dates
+
+## S18
+- title: Standards for Medical Advertisement Content on Social Media
+  (DHA/HRS/HPSD/ST-21, version 1.1)
+- publisher: Dubai Health Authority, Health Regulation Sector
+- url: https://www.dha.gov.ae/uploads/042022/Standards%20for%20Medical%20Advertisement%20Content%20in%20Social%20Media2022433965.pdf
+- published: 2022
+- retrieved: 2026-12-06
+- tier: P
+- supports: DHA-licensed facilities' social media advertising: the
+  account states the MOHAP advertisement licence number (5.2), the
+  medical director approves content (5.3)
+
+## S19
+- title: Rate Limits (ClickUp API)
+- publisher: ClickUp
+- url: https://developer.clickup.com/docs/rate-limits
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: per-token requests per minute by workspace plan
+
+## S20
+- title: Public holidays
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
+- published: 2026-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: official holiday list for public and private sectors, moon
+  sighting for Islamic holidays, Eid Al Fitr length, no transfer rule
+
+## S21
+- title: Types of leaves (private sector)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/Types-of-leaves
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: at least one paid rest day a week set by contract or work
+  regulations; paid leave on public holidays

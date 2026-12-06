@@ -37,8 +37,11 @@ Rules for use:
 - Task due today, state not "in review" or later: alert owner at 10:00
   Gulf Standard Time.
 - Task late by one working day: amber; owner and Project Manager.
-- Late by two working days, or any critical-path task late by one day:
-  red; Operations Manager informed.
+- Late by two working days: red. A critical-path task late by one day
+  is amber and the Operations Manager is informed; it turns red when
+  the forecast passes the committed date (the colour follows the
+  forecast, so a one-day slip inside the buffer is not a missed
+  commitment).
 - Blocked more than one working day: alert the blocker's owner; more
   than two: red.
 - Item age beyond the 85th percentile cycle time for its class

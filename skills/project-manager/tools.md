@@ -36,8 +36,9 @@ change: read the vendor page again before building a bulk job.
   a per-minute budget [S9]. Add the complexity field to your query to
   see what a call costs [S9].
 - **ClickUp.** The API has a call to add a dependency between tasks
-  [S10]. Limits are per token and vary by workspace plan; read the
-  current numbers before bulk work [unverified].
+  [S10]. Limits are per token and by plan: 100 requests a minute on
+  Free Forever, Unlimited and Business, 1,000 on Business Plus and
+  10,000 on Enterprise [S19].
 - **Trello.** Boards and cards through REST, at most 300 requests
   per 10 seconds per key and 100 per 10 seconds per token [S11].
   Trello has no native dependency chain; do not use it for
@@ -46,9 +47,12 @@ change: read the vendor page again before building a bulk job.
 ## Calendars
 
 Use a calendar for holidays, leave, launches and approval slots. Google
-Calendar's API can insert events programmatically [S13] and has a
-standard-tier daily quota (5,000 requests per day per project at the
-time of checking, stated in the quota page) [S12]. Create one shared
+Calendar's API can insert events programmatically [S13]. Its quota
+page says Standard Tier limits, including 5,000 requests per day per
+project per product for the Workspace MCP servers, apply to all
+projects from 1 April 2027 [S12]. Read the quota page in the project's
+console before a bulk job; one insert per event is far below it.
+Create one shared
 "agency holidays" calendar with predicted holidays tagged "predicted"
 ([UAE](uae.md)).
 
