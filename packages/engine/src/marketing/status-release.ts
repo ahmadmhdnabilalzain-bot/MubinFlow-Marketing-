@@ -8,8 +8,25 @@ import type { MarketingMove } from "./status-moves";
 type Release = Extract<MarketingMove, { kind: "release" }>;
 type ClientMove = Extract<MarketingMove, { kind: "client-approve" }>;
 
+const asRefusal = (): Out => no("invalid-move", "The move is not valid.");
+
+/** True when the context and the move are objects of the right kind. */
+function readable(c: unknown, m: unknown): boolean {
+  const k = c as Partial<Ctx> | null;
+  return typeof k === "object" && k !== null && typeof k.env === "object"
+    && k.env !== null && typeof k.row === "object" && k.row !== null
+    && typeof k.entry === "object" && k.entry !== null
+    && typeof k.facts === "object" && k.facts !== null
+    && typeof m === "object" && m !== null;
+}
+
 /** Records the client's approval of a signed-off document. */
 export function marketingClientApprove(c: Ctx, m: ClientMove): Out {
+  if (!readable(c, m)) return asRefusal();
+  try { return approve(c, m); } catch { return asRefusal(); }
+}
+
+function approve(c: Ctx, m: ClientMove): Out {
   if (c.env.status !== "signed-off") return wrongStatus(c, "be approved");
   if (c.row.clientApproval === "none") {
     return no("no-client-approval", "The client approves nothing here.");
@@ -103,6 +120,11 @@ function checks(c: Ctx, m: Release): Out | null {
 
 /** Releases a document: a person's act, with every gate in place. */
 export function marketingRelease(c: Ctx, m: Release): Out {
+  if (!readable(c, m)) return asRefusal();
+  try { return release(c, m); } catch { return asRefusal(); }
+}
+
+function release(c: Ctx, m: Release): Out {
   const bad = gate(c, m) ?? checks(c, m);
   if (bad) return bad;
   const { kind: _kind, standingRelease, clientApproval, ...rest } = m;

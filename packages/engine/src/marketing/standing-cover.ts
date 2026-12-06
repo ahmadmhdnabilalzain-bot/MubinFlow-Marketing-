@@ -117,7 +117,7 @@ export function marketingKindStates(kind: string | null,
   words: readonly string[]): boolean {
   const k = MARKETING_STANDING_RELEASES.find((s) => s.id === kind);
   const must: readonly string[] = k?.mustState ?? [];
-  return words.some((w) => must.includes(w));
+  return Array.isArray(words) && words.some((w) => must.includes(w));
 }
 
 function stated(i: MarketingFitInput, r: MarketingFitRecord): Fit {

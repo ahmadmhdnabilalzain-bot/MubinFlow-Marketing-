@@ -20,7 +20,8 @@ export type MarketingSpendCode = (typeof MARKETING_SPEND_CODES)[number];
 /** Dirhams as a string to whole fils: "12.34" is 1234. Input already
  * known to be a `Money` string; use `marketingFils` for anything else. */
 export function marketingFilsOf(money: string): number {
-  return Number(money.replace(".", ""));
+  return typeof money === "string" ? Number(money.replace(".", ""))
+    : Number.NaN;
 }
 
 /** Dirhams as a string to whole fils, or null when it is not a `Money`

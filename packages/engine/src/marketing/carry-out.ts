@@ -140,7 +140,11 @@ function spendRefusal(a: MarketingAction,
 }
 
 /** True when a client's release, not withdrawn, names the piece the
- * action's item points to (an action of that id in the release). */
+ * action's item points to. "Names the piece" means a release entry
+ * whose `action` equals the piece id. For a piece the client already
+ * released under another action, the host must pass a release entry
+ * naming that piece; without it the rule asks the client again (fail
+ * closed). */
 function pieceReleased(a: MarketingAction,
   releases: readonly unknown[]): boolean {
   const piece = a.item?.type === "piece" ? a.item.id : undefined;
