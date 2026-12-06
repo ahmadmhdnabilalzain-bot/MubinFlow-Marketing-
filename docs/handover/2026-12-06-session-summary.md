@@ -87,7 +87,7 @@ worker from the brief where a branch has not moved.
 |---|---|---|
 | S1 studio | `claude/s3-s1` | round 1 merged; round 2 was sent |
 | S2 3D and physics | `claude/s3-s2` | running; no frames pushed yet |
-| T1 toolbox | `claude/s3-t1` | MERGED (round 2, 3e05dae) |
+| T1 toolbox | `claude/s3-t1` | MERGED (round 2, 1e5745a) |
 | Samples V0, V1 | `claude/s3-v0`, `-v1` | never to be merged |
 
 Then, in this order: accept S1 round 2 by rendering its pieces and
