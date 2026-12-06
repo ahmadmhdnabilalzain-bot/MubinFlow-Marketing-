@@ -22,34 +22,34 @@ asset's source log; client contracts.
 2. **Stock.** Check the licence tier against the use. One major
    licence caps reproduction at 500,000 copies on the standard tier,
    bars resale products where the asset is the main value, and limits
-   editorial-only files to editorial uses [S25]. Done when tier and
+   editorial-only files to editorial uses [S17]. Done when tier and
    use match, or the extended licence is bought.
 3. **Fonts.** Open licences (SIL OFL) allow use, embedding and bundling
-   with software but not selling the font alone [S26]. Commercial
+   with software but not selling the font alone [S18]. Commercial
    fonts split licences by desktop, web, app, embedded and digital ad
-   [S27]. Done when each font's licence covers each use.
+   use; read the foundry's terms [judgment]. Done when each font's licence covers each use.
 4. **Music.** Meta's Sound Collection is licensed only for use on Meta
-   products [S28]. Commercial use of music generally requires licences
-   [S29]. TikTok bars businesses from the general music library for
+   products [S19]. Commercial use of music generally requires
+   licences [S19]. TikTok bars businesses from the general music library for
    commercial use and points them to the Commercial Music Library
-   [S30]. Done when each track has a licence that covers ads, or is
+   [S20]. Done when each track has a licence that covers ads, or is
    swapped for a licensed one. Never use a trending sound in an ad.
 5. **People.** Photographing or filming identifiable people needs
    consent; an image is personal data and consent must be provable and
-   withdrawable [S46]. Taking photos of third parties without consent
-   in public or private places can attract criminal liability [S47].
+   withdrawable [S32]. Taking photos of third parties without consent
+   in public or private places can attract criminal liability [S33].
    Done when a signed release states purpose, media, duration, region
    and withdrawal route.
 6. **Commissioned work.** Rights transfers must be in writing and
    specify right, purpose, duration and place; authors keep moral
    rights; work made for another can vest in them unless agreed
-   otherwise [S49]. Done when every freelancer, photographer and
+   otherwise [S35]. Done when every freelancer, photographer and
    voice artist has a written assignment or licence.
-7. **Marks.** Search the name and logo in the WIPO database [S38] and
+7. **Marks.** Search the name and logo in the WIPO database [S26] and
    the national register before presenting. Check the Nice class for
    the goods; an existing mark in the same class can block
-   registration [S37]. A mark cannot include state symbols or
-   religious symbols [S50]. Done when a dated search note is on file.
+   registration [S25]. A mark cannot include state symbols or
+   religious symbols [S36]. Done when a dated search note is on file.
 8. **AI assets.** Follow [AI assets](../frameworks/ai-asset-direction.md):
    terms, human authorship, disclosure, log.
 9. **Record.** Add a "Rights" line to the `review-decision`.

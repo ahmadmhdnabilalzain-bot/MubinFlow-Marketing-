@@ -33,17 +33,17 @@ is theatre.
 - Ratios are not rounded: 4.499:1 fails [S1].
 - Interface components and graphics needed to understand content need
   at least 3:1 against neighbours [S2].
-- The enhanced level asks for 7:1 for normal text and 4.5:1 for large
-  [S3]; aim for it on small body text [judgment].
+- The enhanced level (AAA) asks for 7:1 for normal text and 4.5:1 for
+  large [judgment]; aim for it on small body text [judgment].
 - Apply these to every text-on-image placement too: test against the
   lightest and darkest part of the photo under the text.
-- WCAG 3 has not settled its contrast method [S12]. Use the WCAG 2.2
+- WCAG 3 has not settled its contrast method [judgment]. Use the WCAG 2.2
   ratios as the checkable standard and make no compliance claim.
 
 ## Colour vision
 
 About 1 in 12 men have a colour vision deficiency, most often
-red-green [S11]. Never carry meaning by red against green alone; add
+red-green [S9]. Never carry meaning by red against green alone; add
 an icon, label or pattern.
 
 ## Checking

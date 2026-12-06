@@ -14,23 +14,23 @@ creative consequences.
 1. **Brief per placement.** Each placement gets its own hook, framing
    and pace. A 16:9 film cropped to 9:16 is a failed adaptation.
 2. **Hook early.** TikTok's guidance: hook in the first 6 seconds
-   and introduce the content proposition in the first 3 [S21]. Design
+   and introduce the content proposition in the first 3 [S15]. Design
    the first frame as a thumbnail.
 3. **Sound on, designed for off.** Use sound or music and design a
-   caption layer that works without it [S21].
+   caption layer that works without it [S15].
 4. **Vertical by default.** For short video, 9:16 at 720p or better
-   [S21]. Keep faces and text inside the placement's overlay-free
+   [S15]. Keep faces and text inside the placement's overlay-free
    zone; platform interfaces cover the top and bottom of the frame.
    Take the exact zone from the platform's own template, not from this
    pack.
 5. **Brand early and often.** YouTube's ABCD guidance asks for the
    brand within the opening and repeated, a clear connection and a
-   clear next step [S20]. This sits well with
+   clear next step [S14]. This sits well with
    [distinctive assets](distinctive-assets.md).
 6. **Text on screen is short.** TikTok suggests around 5 to 10 words
-   per second of overlay [S21]; treat that as a ceiling.
+   per second of overlay [S15]; treat that as a ceiling.
 7. **Refresh on decline.** Rotate in new creative when performance
-   falls steadily [S21]; build the refresh plan with the performance
+   falls steadily [S15]; build the refresh plan with the performance
    team ([creative testing](../playbooks/creative-testing.md)).
 
 ## What changes per placement

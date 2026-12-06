@@ -39,8 +39,8 @@ description, no sub-brand until it has its own revenue and budget.
    script and in Latin transliteration; transliteration variants split
    search and recall, so fix one official Latin spelling.
 5. **Check availability.** Domain, social handles, trade licence
-   name, trademark (WIPO database [S38]; Nice class and UAE filing
-   [S37]). Done when each finalist has a dated clearance note.
+   name, trademark (WIPO database [S26]; Nice class and UAE filing
+   [S25]). Done when each finalist has a dated clearance note.
 6. **Test.** Five target customers: recall after a day, first
    association, spoken spelling.
 7. **Decide.** Present three, recommend one, show it in the logo and
@@ -52,11 +52,11 @@ description, no sub-brand until it has its own revenue and budget.
 - Avoid a name that fixes the brand to one product it may outgrow.
 - Avoid religious words, divine names or national-symbol terms as
   commercial names; they may fail registration ([cultural
-  sensitivity](cultural-sensitivity.md)) [S50].
+  sensitivity](cultural-sensitivity.md)) [S36].
 - Arabic names: confirm the diacritics-free reading is clear; a
   native speaker signs off the meaning.
 - A name containing a third party's name or nickname cannot be
-  registered without approval [S50].
+  registered without approval [S36].
 
 ## When the standard move is wrong
 

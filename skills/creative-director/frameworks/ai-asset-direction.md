@@ -26,7 +26,7 @@ AI asset passes the same [critique](critique-method.md) and
 2. **Which tool, under which terms?** Pick a tool whose terms allow
    commercial use. A vendor may offer an IP indemnity only under an
    enterprise entitlement with exclusions, such as the customer's own
-   modifications [S32]. Without a contract, treat the indemnity as
+   modifications [S22]. Without a contract, treat the indemnity as
    absent.
 3. **What is the reference?** Write the prompt as a creative brief:
    subject, setting, light, lens, palette (HEX from the guidelines),
@@ -38,7 +38,7 @@ AI asset passes the same [critique](critique-method.md) and
 US Copyright Office analysis: AI output is protected only where a
 human contributed enough expressive work; prompts alone do not
 qualify, but human-authored work perceptible in the output, or human
-selection, arrangement and modification, can be protected [S31].
+selection, arrangement and modification, can be protected [S21].
 Consequences for a client:
 
 - Do not promise a client exclusive ownership of a raw generation.
@@ -52,16 +52,16 @@ or counsel before acting.
 
 ## Disclosure and labels
 
-- Meta labels AI content it detects or that people disclose, and its
-  methods are evolving, so absence of a label proves nothing [S33].
+- Meta labels AI content it detects or that people disclose, so
+  absence of a label proves nothing [judgment].
 - TikTok requires creators to label realistic AI-generated content and
-  reads C2PA Content Credentials [S34].
+  reads C2PA Content Credentials [S23].
 - YouTube asks for disclosure of realistic altered or synthetic
   content, such as a real person appearing to say something they did
   not; minor edits, filters and clearly unrealistic content are
-  exempt [S35].
-- C2PA Content Credentials record origin and edit history [S36]; keep
-  them on and do not strip metadata before delivery.
+  exempt [S24].
+- C2PA Content Credentials record origin and edit history; TikTok
+  reads them [S23]. Keep them on and do not strip metadata.
 - UAE disclosure requirements for AI in advertising were not
   confirmed from an official page [unverified]. Check the UAE Media
   Council before running AI depictions of people, national symbols or

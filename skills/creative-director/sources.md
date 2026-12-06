@@ -1,5 +1,4 @@
 # Sources
-
 ## S1
 - title: Understanding SC 1.4.3: Contrast (Minimum)
 - publisher: W3C WAI
@@ -8,7 +7,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: text contrast ratios, large-text definition, logotype exemption
-
 ## S2
 - title: Understanding SC 1.4.11: Non-text Contrast
 - publisher: W3C WAI
@@ -17,17 +15,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: 3:1 for UI components and graphical objects
-
 ## S3
-- title: Understanding SC 1.4.6: Contrast (Enhanced)
-- publisher: W3C WAI
-- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html
-- published: 2026-11-16
-- retrieved: 2026-12-06
-- tier: P
-- supports: AAA ratios 7:1 and 4.5:1
-
-## S4
 - title: Arabic and Persian Layout Requirements
 - publisher: W3C
 - url: https://www.w3.org/TR/alreq/
@@ -35,8 +23,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: letter-spacing, kashida, digits families, Arabic styles
-
-## S5
+## S4
 - title: Letter proportions in dual-script fonts
 - publisher: Khatt Foundation
 - url: https://www.khtt.net/en/page/1562/letter-proportions-in-dual-script-fonts
@@ -44,8 +31,7 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: x-height matching between Arabic and Latin
-
-## S6
+## S5
 - title: Right to left
 - publisher: Apple Human Interface Guidelines
 - url: https://developer.apple.com/design/human-interface-guidelines/right-to-left
@@ -53,8 +39,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: numerals in Arabic text, not reversing digits, alignment
-
-## S7
+## S6
 - title: Noto Naskh Arabic: licence
 - publisher: Google Fonts
 - url: https://fonts.google.com/noto/specimen/Noto+Naskh+Arabic/license
@@ -62,8 +47,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: SIL Open Font License terms
-
-## S8
+## S7
 - title: IBM Plex licence
 - publisher: IBM, GitHub
 - url: https://github.com/IBM/plex/blob/master/LICENSE.txt
@@ -71,8 +55,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: SIL OFL 1.1 for IBM Plex
-
-## S9
+## S8
 - title: Bidirectionality
 - publisher: Material Design 2
 - url: https://m2.material.io/design/usability/bidirectionality.html
@@ -80,17 +63,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: what to mirror and not mirror in RTL
-
-## S10
-- title: Structural markup and right-to-left text in HTML
-- publisher: W3C Internationalization
-- url: https://www.w3.org/International/questions/qa-html-dir
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: dir attribute for RTL pages
-
-## S11
+## S9
 - title: Color Blindness
 - publisher: National Eye Institute, NIH
 - url: https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness
@@ -98,17 +71,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: about 1 in 12 men have colour vision deficiency
-
-## S12
-- title: WCAG 3.0 Working Draft
-- publisher: W3C
-- url: https://www.w3.org/TR/WCAG3/
-- published: 2026-09-10
-- retrieved: 2026-12-06
-- tier: P
-- supports: contrast algorithm for WCAG 3 not yet decided
-
-## S13
+## S10
 - title: Brands of Distinction
 - publisher: Ehrenberg-Bass Institute (Jenni Romaniuk)
 - url: https://marketingscience.info/news-and-insights/brands-of-distinction
@@ -116,17 +79,7 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: fame and uniqueness grid and its four quadrants
-
-## S14
-- title: How to Manage Distinct Brand Assets
-- publisher: ANA Marketing Knowledge Center
-- url: https://www.ana.net/miccontent/show/id/aa-2025-02-distinctive-brand-assets
-- published: 2025-02-21
-- retrieved: 2026-12-06
-- tier: S
-- supports: prevalence and uniqueness; asset grading
-
-## S15
+## S11
 - title: The long and the short of it: 10 key principles of success
 - publisher: IPA (Les Binet and Peter Field)
 - url: https://ipa.co.uk/media/14463/long_and_short_of_it_presentation_final_030424.pdf
@@ -134,8 +87,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: emotional versus rational effects; fame; databank size
-
-## S16
+## S12
 - title: How do I balance short- and long-term marketing needs?
 - publisher: WARC
 - url: https://www.warc.com/en/article/how-do-i-balance-short--and-long-term-marketing-needs%3F-fd5984b050d945a48ec78ba360ae9ea1
@@ -143,8 +95,7 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: 60:40 brand to activation split
-
-## S17
+## S13
 - title: When it comes to advertising effectiveness, what is key?
 - publisher: Nielsen
 - url: https://www.nielsen.com/insights/2017/when-it-comes-to-advertising-effectiveness-what-is-key/
@@ -152,17 +103,7 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: creative as largest driver of sales lift
-
-## S18
-- title: What drives the sales lift from advertising
-- publisher: Koji, charting Nielsen Catalina Solutions data
-- url: https://www.koji.so/visuals/ad-sales-contribution-by-factor-nielsen
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: X
-- supports: creative 47 per cent of sales lift in about 500 campaigns
-
-## S19
+## S14
 - title: Understanding the ABCDs of effective creative on YouTube
 - publisher: Think with Google
 - url: https://business.google.com/us/think/future-of-marketing/youtube-video-ad-creative/
@@ -170,8 +111,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: ABCD creative framework and Kantar Link lifts
-
-## S20
+## S15
 - title: Creative best practices for performance ads
 - publisher: TikTok for Business Help Center
 - url: https://ads.tiktok.com/help/article/creative-best-practices?lang=en
@@ -179,17 +119,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: hook timing, sound, vertical format, creative counts
-
-## S21
-- title: Methodology
-- publisher: System1 Group
-- url: https://system1group.com/methodology
-- published: 2026
-- retrieved: 2026-12-06
-- tier: X
-- supports: emotion-based ad testing metrics (vendor claims)
-
-## S22
+## S16
 - title: About A/B testing for Meta Ads
 - publisher: Meta Business Help Center
 - url: https://www.facebook.com/business/help/1738164643098669
@@ -197,26 +127,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: why to A/B test; one hypothesis; equal budget
-
-## S23
-- title: Split Testing
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/marketing-api/guides/split-testing
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: one variable per test; longer and larger tests
-
-## S24
-- title: Meta's Creative Testing Tool: Setup, Strategy, and Results
-- publisher: Jon Loomer
-- url: https://www.jonloomer.com/meta-creative-testing/
-- published: 2025-10-13
-- retrieved: 2026-12-06
-- tier: X
-- supports: creative testing tool budget share and duration
-
-## S25
+## S17
 - title: License information and Terms of Use
 - publisher: Adobe Stock
 - url: https://stock.adobe.com/license-terms
@@ -224,8 +135,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: standard licence 500,000 copy cap; editorial-only; resale
-
-## S26
+## S18
 - title: SIL Open Font License official text
 - publisher: SIL International (openfontlicense.org)
 - url: https://openfontlicense.org/open-font-license-official-text/
@@ -233,26 +143,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: what OFL fonts may be used for
-
-## S27
-- title: Font licensing explained for designers and brands
-- publisher: Monotype
-- url: https://www.monotype.com/font-licensing-explained-designers-and-brands
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: S
-- supports: desktop, web, app, embedded and digital-ad font licences differ
-
-## S28
-- title: Sound Collection Terms
-- publisher: Meta
-- url: https://www.facebook.com/sound/collection/terms/
-- published: 2022-03-16
-- retrieved: 2026-12-06
-- tier: P
-- supports: licence to use Sound Collection audio on Meta products only
-
-## S29
+## S19
 - title: Music Guidelines
 - publisher: Meta
 - url: https://www.facebook.com/legal/music_guidelines
@@ -260,8 +151,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: commercial use of music needs licences
-
-## S30
+## S20
 - title: About the Commercial Music Library
 - publisher: TikTok Ads Help
 - url: https://ads.tiktok.com/help/article?aid=10005905
@@ -269,8 +159,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: businesses cannot use the general music library commercially
-
-## S31
+## S21
 - title: Copyright Office Releases Part 2 of Artificial Intelligence Report
 - publisher: US Copyright Office
 - url: https://www.copyright.gov/newsnet/2025/1060.html
@@ -278,8 +167,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: prompts alone do not give authorship of AI output
-
-## S32
+## S22
 - title: Firefly legal FAQs for enterprise customers
 - publisher: Adobe
 - url: https://www.adobe.com/cc-shared/assets/pdf/enterprise/firefly-legal-faqs-enterprise-customers-2024-06-11.pdf
@@ -287,17 +175,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: IP indemnity is conditional on an enterprise entitlement
-
-## S33
-- title: Labeling AI Content
-- publisher: Meta Transparency Center
-- url: https://transparency.meta.com/governance/tracking-impact/labeling-ai-content
-- published: 2025-02-19
-- retrieved: 2026-12-06
-- tier: P
-- supports: Meta AI info labels
-
-## S34
+## S23
 - title: More ways to spot, shape and understand AI-generated content
 - publisher: TikTok Newsroom
 - url: https://newsroom.tiktok.com/more-ways-to-spot-shape-and-understand-ai-generated-content?lang=en-GB
@@ -305,8 +183,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: TikTok requires labelling realistic AI content; reads C2PA
-
-## S35
+## S24
 - title: Disclosing use of GenAI content
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/14328491
@@ -314,17 +191,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: when YouTube requires AI disclosure
-
-## S36
-- title: Content Credentials: C2PA
-- publisher: Coalition for Content Provenance and Authenticity
-- url: https://c2pa.org/
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: open standard for content provenance
-
-## S37
+## S25
 - title: Registering IP: Trademark Guide
 - publisher: Abu Dhabi Intellectual Property Unit
 - url: https://added.gov.ae/en/ipu/create-ip/registration-guidance/register-trademark
@@ -332,8 +199,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: clearance search, Nice class, filing with the Ministry of Economy
-
-## S38
+## S26
 - title: Global Brand Database
 - publisher: WIPO
 - url: https://www.wipo.int/en/web/global-brand-database
@@ -341,8 +207,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: searching marks by text and image similarity
-
-## S39
+## S27
 - title: Federal Law No. 7 of 1972 concerning the logo of the UAE and its official seal
 - publisher: UAE Legislation portal
 - url: https://uaelegislation.gov.ae/en/legislations/1989/download
@@ -350,8 +215,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: emblem not for commercial use or advertisements without permission
-
-## S40
+## S28
 - title: Federal Law No. 2 of 1971 concerning the Union Flag
 - publisher: UAE Legislation portal
 - url: https://uaelegislation.gov.ae/en/legislations/2013/download
@@ -359,8 +223,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: flag specification and conditions of use set by Cabinet resolution
-
-## S41
+## S29
 - title: Cabinet Resolution No. 68 of 2024: Executive Regulation of the Media Law
 - publisher: UAE Legislation portal
 - url: https://uaelegislation.gov.ae/en/legislations/2547/download
@@ -368,17 +231,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: advertising must observe flag and emblem rules; approvals for sectors
-
-## S42
-- title: Advertising Guide
-- publisher: National Media Council via u.ae
-- url: https://assets.u.ae/api/public/content/895e103ca19241ba9cf15cbad70e86de?v=4ee13341
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: older advertising content standards (superseded in part)
-
-## S43
+## S30
 - title: UAE authority warns against AI images of national symbols
 - publisher: Khaleej Times
 - url: https://www.khaleejtimes.com/uae/uae-national-media-authority-warns-against-ai-images-of-national-symbols-rules
@@ -386,8 +239,7 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: approval for AI depictions of national symbols and public figures; kandura
-
-## S44
+## S31
 - title: Media regulation
 - publisher: UAE Government portal (u.ae)
 - url: https://u.ae/en/media/media-in-the-uae/media-regulation
@@ -395,17 +247,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: national media content standards under Decree-Law 55 of 2023
-
-## S45
-- title: UAE launches advertiser permit for social media users and influencers
-- publisher: The National
-- url: https://www.thenationalnews.com/news/uae/2025/07/30/uae-social-media-advertiser-permit
-- published: 2025-07-30
-- retrieved: 2026-12-06
-- tier: S
-- supports: advertiser permit for promotional content on social media
-
-## S46
+## S32
 - title: Federal Decree by Law No. 45 of 2021 on the Protection of Personal Data
 - publisher: UAE Legislation portal
 - url: https://uaelegislation.gov.ae/en/legislations/1972/download
@@ -413,8 +255,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: image as personal data; consent rules
-
-## S47
+## S33
 - title: Federal Decree-Law No. 34 of 2021 on Countering Rumors and Cybercrimes
 - publisher: ADGM, hosting the official text
 - url: https://assets.adgm.com/download/assets/Federal+DecreeLaw+No+34+of+2021+On+Countering+Rumors+and+Cybercrimes.pdf/7b3c845c864f11ef8ccdca0b2c1f6c13
@@ -422,8 +263,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: photographing third parties without consent (Article 44)
-
-## S48
+## S34
 - title: Ramadan
 - publisher: UAE Government portal (u.ae)
 - url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/ramadan
@@ -431,8 +271,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: fasting, greetings, traditions, designated dining areas
-
-## S49
+## S35
 - title: Federal Decree-Law No. 38 of 2021 on Copyright and Neighboring Rights
 - publisher: UAE Legislation portal
 - url: https://uaelegislation.gov.ae/en/legislations/1534/download
@@ -440,8 +279,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: moral rights, written transfers, commissioned work, terms
-
-## S50
+## S36
 - title: Federal Decree-Law No. 36 of 2021 on Trademarks
 - publisher: UAE Legislation portal
 - url: https://uaelegislation.gov.ae/en/legislations/1535/download

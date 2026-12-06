@@ -14,12 +14,12 @@ phrase, pack, layout, photographic style. Two properties matter: the
 asset is unique to the brand, and it is linked to the brand by many
 buyers. The grid built from them has four quadrants: use or lose
 (famous and unique), invest (unique but not yet famous), avoid
-(famous but shared) and test or ignore [S13]. Uniqueness is the
-more important property [S13].
+(famous but shared) and test or ignore [S10]. Uniqueness is the
+more important property [S10].
 
 Measures used in practice are prevalence (how many people link the
 asset to the brand) and uniqueness (how many brands they link it to)
-[S14]. No primary source found gives a pass mark. Use this agency
+[judgment]. No primary source found gives a pass mark. Use this agency
 policy [judgment]:
 
 - Fame: at least 50 per cent of the target audience link it to the
@@ -55,7 +55,7 @@ Done when each asset has a result written beside it.
   (offends or excludes), or technically broken (fails at small sizes).
 - Evolve, do not replace, when fame is high. A change in a famous
   asset can destroy sales; one analysis of a packaging change
-  estimated a very large loss [S13].
+  estimated a very large loss [S10].
 - A rebrand is a business event; present it as one, with a transition
   plan and a date for retiring the old look.
 

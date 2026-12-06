@@ -29,21 +29,20 @@ and craft break ties [judgment].
 
 - Long-run effectiveness analysis finds emotional priming builds
   slowly and lasts; rational messages give a large direct effect that
-  decays fast [S15]. Use rational work to convert demand that exists
+  decays fast [S11]. Use rational work to convert demand that exists
   and emotional work to build it.
 - The same research recommends roughly 60 per cent of budget on brand
   building and 40 per cent on activation, varying with category and
-  life stage [S16]. Treat it as a starting point for the budget talk,
+  life stage [S12]. Treat it as a starting point for the budget talk,
   not a law.
-- Creative is reported as the largest single driver of sales lift in
-  one set of about 500 FMCG campaigns, at 47 per cent [S19], with the
-  original analysis concluding creative matters most [S18]. The data
-  is FMCG and from 2016 to 2017; do not quote it as a UAE figure.
+- A Nielsen analysis of FMCG campaigns ranks creative among the
+  largest drivers of sales lift and context as the smallest [S13]. The
+  data is FMCG and years old; do not quote it as a UAE figure.
 - Platform frameworks give testable craft rules: YouTube's ABCD
   (attention, branding, connection, direction) reports lifts in
-  short-term sales likelihood and long-term brand contribution [S20].
-- Emotion-based testing vendors claim to predict long-term effect
-  [S22]. Vendor claims: use as one input, never as the decision.
+  short-term sales likelihood and long-term brand contribution [S14].
+- Emotion-based testing vendors claim to predict long-term effect.
+  Vendor claims: use as one input, never as the decision.
 
 ## How to run a choice
 

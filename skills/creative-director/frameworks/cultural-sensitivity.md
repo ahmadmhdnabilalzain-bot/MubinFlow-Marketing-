@@ -12,21 +12,21 @@ of a public pull-down in the Gulf [judgment].
 
 - Advertising must respect the culture, identity and values of the
   UAE, observe the age rating system and respect children's rights
-  [S41].
+  [S29].
 - Advertisements must observe the conditions on use of the flag,
-  symbols, emblem and national anthem [S41].
+  symbols, emblem and national anthem [S29].
 - Advertising of alcohol, narcotics, tobacco or smoking is barred,
-  directly or indirectly [S41].
+  directly or indirectly [S29].
 - Content standards include respect for the divine and Islamic beliefs
   and other religions, national symbols and institutions, privacy, and
-  no false or misleading content [S44].
+  no false or misleading content [S31].
 - Prior approval from the relevant authority is needed for sectors
   including real estate, health and medical, financial services,
-  education and food [S41].
+  education and food [S29].
 - Press reports say the National Media Authority treats AI-made images
   of national symbols or public figures without prior approval as a
   breach, and reserves the Emirati kandura in promotional content for
-  Emirati citizens [S43]. Confirm the current rule on the official
+  Emirati citizens [S30]. Confirm the current rule on the official
   page before relying on a press summary.
 
 Guidance for marketers, not legal advice; confirm with the regulator
@@ -35,12 +35,12 @@ or counsel before acting.
 ## National symbols
 
 - The emblem may not be used in advertisements or for commercial
-  purposes without permission from the state president [S39].
+  purposes without permission from the state president [S27].
 - The flag's form and the conditions for printing and using it are set
-  by Cabinet resolution [S40]. We did not locate that resolution; ask
+  by Cabinet resolution [S28]. We did not locate that resolution; ask
   the client or counsel for it before any flag use.
 - A trade mark cannot be registered if it contains state symbols,
-  flags, badges or imitations of them, or a religious symbol [S50].
+  flags, badges or imitations of them, or a religious symbol [S36].
 - Rules: no flag or emblem on product packs, no flag as a texture or
   confetti, no placing the flag on the ground or beneath other items,
   no distorted or recoloured flags [judgment]. Use the year's official
@@ -56,14 +56,14 @@ or counsel before acting.
   nature, get a qualified review.
 - Avoid religious figures, mosques as backdrops for products, and
   prayer-mat props.
-- Greeting formulas: "Ramadan Kareem" or "Ramadan Mubarak" [S48].
+- Greeting formulas: "Ramadan Kareem" or "Ramadan Mubarak" [S34].
   Eid greetings only at Eid; do not mix religions' holidays in one
   post.
 
 ## Ramadan conventions
 
 - Fasting runs from dawn to dusk, and many restaurants adjust their
-  day hours [S48]. Do not show eating or drinking in daytime scenes
+  day hours [S34]. Do not show eating or drinking in daytime scenes
   aimed at a general audience; show preparation, gathering, giving
   and the iftar table at dusk instead. This is custom, not a rule we
   found on an official page [judgment].
@@ -93,7 +93,7 @@ or counsel before acting.
   contexts; check hand gestures with a native reviewer [judgment].
 - Mixed-gender intimacy, alcohol and pork are out for consumer
   creative unless the client's licence and audience clearly allow it,
-  and alcohol advertising is barred anyway [S41].
+  and alcohol advertising is barred anyway [S29].
 
 ## Representation in a multinational market
 
