@@ -224,3 +224,21 @@ Expected answer: Whenever the input needed was not supplied (for
 example, no loudness measurement or no frames); never "pass".
 [judgment]
 File: `final-check.md`
+
+### Q29
+Where does an agent find the largest size a destination really shows,
+and what must the export file restate?
+
+Expected answer: In `skills/platform-specs/delivery-ceilings.md`; the
+delivery sheet restates no figure from it, only the destination and a
+pointer. [judgment]
+File: `export-and-delivery.md`
+
+### Q30
+Why must nothing be rendered above a destination's ceiling, and what
+else is forbidden?
+
+Expected answer: The platform compresses the extra away, so quality
+drops, and render time and money are wasted; cut each file from one
+master made at the highest size needed; never upscale. [judgment]
+File: `export-and-delivery.md`

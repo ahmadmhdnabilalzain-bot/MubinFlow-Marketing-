@@ -23,6 +23,29 @@ holds. Inputs: technical data, measured loudness of the export
 4. Probe each export after rendering. Done when container, codec,
    size, frame rate, colour tags, channels and loudness match the sheet.
 
+## Never render above what a destination shows
+
+Owner's rule: choose the output for each platform so nothing is
+rendered higher than the requirement. Extra size is compressed away by
+the platform, loses quality and costs money. Done when each export line
+shows its ceiling and a reason for any gap.
+
+1. List the destinations for the project.
+2. For each, take its ceiling (largest size and top quality it really
+   shows) from `skills/platform-specs/delivery-ceilings.md`. Restate no
+   figure from that file; write the destination and "ceiling per
+   platform-specs" in the sheet. The path is given as text, not a link,
+   because a link into another pack's inner file fails the validator.
+3. Make one master at the highest size any destination needs.
+4. Cut each destination's file from that master at its own ceiling.
+5. Never upscale: a file larger than its source adds no detail.
+6. If the ceiling file is missing, ask for it; do not guess.
+
+Over-rendering costs: render time, storage, upload time and transfer
+fees, and often quality, because the platform re-encodes the larger
+file to its own limit with a harder squeeze than a file sent near the
+ceiling. [judgment]
+
 ## Codecs and containers in plain terms
 
 - A container (MP4, MOV) is the box; the codecs inside hold picture and
