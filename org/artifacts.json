@@ -8,7 +8,8 @@
       "producer": "managing-director",
       "consumers": [
         "account-manager",
-        "client-onboarding"
+        "client-onboarding",
+        "operations-manager"
       ],
       "signOff": null
     },
@@ -21,7 +22,10 @@
         "marketing-strategist",
         "marketing-analyst",
         "project-manager",
-        "account-manager"
+        "account-manager",
+        "seo-specialist",
+        "operations-manager",
+        "managing-director"
       ],
       "signOff": "account-manager"
     },
@@ -36,7 +40,8 @@
         "ppc-specialist",
         "seo-specialist",
         "social-media-manager",
-        "crm-email-specialist"
+        "crm-email-specialist",
+        "operations-manager"
       ],
       "signOff": "account-manager"
     },
@@ -47,7 +52,8 @@
       "producer": "client-onboarding",
       "consumers": [
         "account-manager",
-        "project-manager"
+        "project-manager",
+        "operations-manager"
       ],
       "signOff": "account-manager"
     },
@@ -109,7 +115,8 @@
       "stage": "strategy",
       "producer": "marketing-strategist",
       "consumers": [
-        "project-manager"
+        "project-manager",
+        "account-manager"
       ],
       "signOff": "account-manager"
     },
@@ -136,7 +143,9 @@
         "seo-specialist",
         "crm-email-specialist",
         "marketing-strategist",
-        "performance-lead"
+        "performance-lead",
+        "cro-specialist",
+        "social-media-manager"
       ],
       "signOff": "account-manager"
     },
@@ -272,6 +281,12 @@
         "seo-specialist",
         "creative-director"
       ],
+      "reviewers": [
+        "seo-specialist",
+        "ppc-specialist",
+        "crm-email-specialist",
+        "social-media-manager"
+      ],
       "signOff": "creative-director"
     },
     {
@@ -395,6 +410,9 @@
       "consumers": [
         "marketing-analyst"
       ],
+      "reviewers": [
+        "marketing-analyst"
+      ],
       "signOff": "performance-lead"
     },
     {
@@ -445,6 +463,10 @@
         "cro-specialist",
         "marketing-analyst"
       ],
+      "reviewers": [
+        "cro-specialist",
+        "seo-specialist"
+      ],
       "signOff": "operations-manager"
     },
     {
@@ -457,6 +479,10 @@
         "cro-specialist",
         "marketing-analyst",
         "seo-specialist"
+      ],
+      "reviewers": [
+        "seo-specialist",
+        "cro-specialist"
       ],
       "signOff": "operations-manager"
     },
@@ -517,7 +543,8 @@
       "consumers": [
         "account-manager",
         "performance-lead",
-        "marketing-strategist"
+        "marketing-strategist",
+        "cro-specialist"
       ],
       "signOff": null
     },
@@ -548,6 +575,9 @@
       "stage": "reporting",
       "producer": "ppc-specialist",
       "consumers": [
+        "marketing-analyst"
+      ],
+      "reviewers": [
         "marketing-analyst"
       ],
       "signOff": "performance-lead"

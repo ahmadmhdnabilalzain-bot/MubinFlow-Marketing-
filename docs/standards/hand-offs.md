@@ -1,6 +1,6 @@
 # Standard: hand-offs, sign-off and release
 
-Version 3, 2026-12-06. It adds to `docs/standards/knowledge-pack.md`
+Version 4, 2026-12-06. It adds to `docs/standards/knowledge-pack.md`
 and wins where the two differ. It exists because 25 packs were written
 apart and must now read as one agency. The agent files, the artifact
 schemas and the workflow of stage 2 are built from these rules.
@@ -18,6 +18,10 @@ Use these words only in these senses, in every pack.
 - **Client approval**: the client's named approver says yes to
   something the client must own (a strategy, a budget, a design, a
   claim). It is recorded with who, when and where the proof is.
+- **A person**: a human at the agency who holds authority for that
+  client. No agent is a person in this sense, the managing director
+  agent included. Where a pack says a person decides, releases or
+  signs a standing release, it means a human.
 - **Release**: the act that makes something public, spends money,
   sends a message to real people, changes a live site or a live
   account, or sends a document to the client. A release is made by a
@@ -97,13 +101,33 @@ before its own sections, and the examples carry it filled in:
 - Built from: `<artifact-id>` v<n>, ...
 - Reviews: `<agent-id>`: agree | change | object, <date>
 - Sign-off: `<agent-id>`, <date>
+- Approval: `<agent-id>`, <date>
 - Client approval: <name and role>, <date>, <where the proof is>
 - Release: <who>, <date>, level <n> | standing release <name>
 ```
 
 Lines that do not apply to an artifact are left out, not left blank:
 no `Sign-off` line when `signOff` is null, no `Client approval` or
-`Release` line for an artifact that stays inside the agency.
+`Release` line for an artifact that stays inside the agency. More
+exactly:
+
+- `Status` uses only the six words above; a template lists the ones
+  that can apply to it and no other word.
+- `Built from` names artifacts the author consumes, reviews, signs or
+  wrote itself, by id. Other material (exports, call notes) is named
+  in plain words after the ids.
+- `Reviews` appears only when `org/artifacts.json` lists reviewers for
+  the artifact, and names only those agents. A reviewer who is not
+  needed for a given document is left off that document.
+- `Approval` appears only when the catalogue has an `approval` for the
+  artifact; it names that agent and is filled in when the rule holds
+  (a major strategy). The approver is not also on the `Reviews` line.
+- The `Hand-off` table of a template has a row for every consumer the
+  catalogue lists for the artifact (one row may name several roles
+  that do the same next thing).
+
+A playbook's Inputs line names the artifact id and, where it names
+what it reads, uses the section names of the producer's template.
 
 It ends with these two sections, with exactly these names:
 
