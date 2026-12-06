@@ -1,0 +1,548 @@
+{
+  "_from": "skills/marketing-analyst/examples/measurement-plan-sahaab.md",
+  "envelope": {
+    "artifact": "measurement-plan",
+    "client": "Sahaab Skin Clinic",
+    "version": 2,
+    "date": "2027-01-05",
+    "author": "marketing-analyst",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      },
+      {
+        "artifact": "access-checklist",
+        "version": 1
+      },
+      {
+        "artifact": "marketing-strategy",
+        "version": 1
+      },
+      {
+        "artifact": "budget-allocation",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2027-01-08"
+    },
+    "openItems": [
+      {
+        "item": {
+          "$lines": [
+            "Walk-ins (about 15%) cannot be",
+            "attributed"
+          ]
+        },
+        "owner": "marketing-analyst",
+        "due": "2027-02-02"
+      },
+      {
+        "item": {
+          "$lines": [
+            "No-show data missing until the log",
+            "carries attendance"
+          ]
+        },
+        "owner": {
+          "person": "Faisal"
+        },
+        "due": "2027-01-19"
+      },
+      {
+        "item": {
+          "$lines": [
+            "Real treatment values replace the AED",
+            "650 placeholder"
+          ]
+        },
+        "owner": {
+          "person": "Faisal"
+        },
+        "due": "2027-02-16"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "web-developer",
+        "next": "Build and test the four events",
+        "by": "2027-01-12"
+      },
+      {
+        "to": "ppc-specialist",
+        "next": {
+          "$lines": [
+            "Use the UTM rules; `generate_lead`",
+            "primary"
+          ]
+        },
+        "by": "2027-01-12"
+      },
+      {
+        "to": "seo-specialist",
+        "next": "Use the UTM rules and events",
+        "by": "2027-01-12"
+      },
+      {
+        "to": "crm-email-specialist",
+        "next": {
+          "$lines": [
+            "Use the events; plan the reminder flow"
+          ]
+        },
+        "by": "2027-01-19"
+      },
+      {
+        "to": "marketing-strategist",
+        "next": "Check the KPI map",
+        "by": "2027-01-12"
+      },
+      {
+        "to": "performance-lead",
+        "next": {
+          "$lines": [
+            "Use targets and the weekly rhythm"
+          ]
+        },
+        "by": "2027-01-12"
+      },
+      {
+        "to": "cro-specialist",
+        "next": {
+          "$lines": [
+            "Use `generate_lead` as the test metric"
+          ]
+        },
+        "by": "2027-01-19"
+      },
+      {
+        "to": "social-media-manager",
+        "next": {
+          "$lines": [
+            "Use UTM rules for bio and story links"
+          ]
+        },
+        "by": "2027-01-12"
+      }
+    ]
+  },
+  "body": {
+    "baselineAudit": {
+      "baseline": [
+        {
+          "figure": {
+            "$lines": [
+              "New-patient consultations a month"
+            ]
+          },
+          "source": "clinic booking log",
+          "window": {
+            "from": "2026-10",
+            "to": "2026-12"
+          },
+          "value": {
+            "value": 55,
+            "unit": "count"
+          }
+        }
+      ],
+      "measurableToday": [
+        "page views"
+      ],
+      "faults": [
+        {
+          "fault": {
+            "$lines": [
+              "Tracking counts page views only"
+            ]
+          },
+          "severity": {
+            "$lines": [
+              "blocks decisions on cost per booking"
+            ]
+          }
+        },
+        {
+          "fault": {
+            "$lines": [
+              "No conversion event on the site"
+            ]
+          },
+          "severity": {
+            "$lines": [
+              "blocks decisions on cost per booking"
+            ]
+          }
+        },
+        {
+          "fault": "No call tracking",
+          "severity": {
+            "$lines": [
+              "blocks decisions on cost per booking"
+            ]
+          }
+        },
+        {
+          "fault": "No source on any booking",
+          "severity": {
+            "$lines": [
+              "blocks decisions on cost per booking"
+            ]
+          }
+        }
+      ],
+      "reporting": {
+        "currency": "AED",
+        "timeZone": "Gulf Standard Time",
+        "weekStart": "monday"
+      }
+    },
+    "decisions": [
+      {
+        "decision": "Scale or cut each channel",
+        "owner": "performance-lead",
+        "cadence": "weekly"
+      },
+      {
+        "decision": {
+          "$lines": [
+            "Move budget between Meta and Google"
+          ]
+        },
+        "owner": "performance-lead",
+        "cadence": "monthly"
+      },
+      {
+        "decision": "Judge landing page changes",
+        "owner": "cro-specialist",
+        "cadence": "monthly"
+      },
+      {
+        "decision": {
+          "$lines": [
+            "Decide on a no-show reminder flow"
+          ]
+        },
+        "owner": "crm-email-specialist",
+        "cadence": "monthly"
+      }
+    ],
+    "kpiMap": [
+      {
+        "kpi": {
+          "$lines": [
+            "Booked new-patient consultations"
+          ]
+        },
+        "kind": "outcome",
+        "events": [
+          "booking_confirmed"
+        ],
+        "dataSource": "booking log",
+        "target": {
+          "value": 95,
+          "unit": "count"
+        },
+        "basis": "client-goal"
+      },
+      {
+        "kpi": "Cost per booked consultation",
+        "kind": "outcome",
+        "events": [
+          "booking_confirmed"
+        ],
+        "dataSource": "ad platforms and booking log",
+        "target": "260.00",
+        "basis": "client-goal"
+      },
+      {
+        "kpi": "Leads",
+        "kind": "driver",
+        "events": [
+          "generate_lead",
+          "click_whatsapp",
+          "click_to_call"
+        ],
+        "dataSource": "GA4 and call tracking",
+        "target": {
+          "notKnown": "set after four weeks of data"
+        },
+        "basis": "history"
+      },
+      {
+        "kpi": "Show rate",
+        "kind": "driver",
+        "events": [],
+        "dataSource": "booking log attendance",
+        "target": {
+          "value": 72,
+          "unit": "percent"
+        },
+        "basis": "history"
+      },
+      {
+        "kpi": "Landing page conversion",
+        "kind": "diagnostic",
+        "events": [],
+        "dataSource": "GA4",
+        "target": {
+          "notKnown": "baseline in week 2"
+        },
+        "basis": "history"
+      }
+    ],
+    "events": {
+      "expected": {
+        "$lines": [
+          "None exist today; all four are built",
+          "in week 1. Names follow the",
+          "measurement pack's event taxonomy."
+        ]
+      },
+      "list": [
+        {
+          "event": "generate_lead",
+          "trigger": "form submitted",
+          "parameters": [
+            "lead_source",
+            "service"
+          ],
+          "keyEvent": true,
+          "builder": "web-developer",
+          "test": {
+            "$lines": [
+              "a test lead shows in the debug view"
+            ]
+          },
+          "valueAed": "0.00"
+        },
+        {
+          "event": "click_whatsapp",
+          "trigger": "tap on the chat link",
+          "parameters": [
+            "service"
+          ],
+          "keyEvent": true,
+          "builder": "web-developer",
+          "test": "debug view",
+          "valueAed": "0.00"
+        },
+        {
+          "event": "click_to_call",
+          "trigger": "tap on the phone link",
+          "parameters": [],
+          "keyEvent": true,
+          "builder": "web-developer",
+          "test": "debug view",
+          "valueAed": "0.00"
+        },
+        {
+          "event": "booking_confirmed",
+          "trigger": {
+            "$lines": [
+              "staff mark a booking in the log, sent",
+              "by Measurement Protocol"
+            ]
+          },
+          "parameters": [],
+          "keyEvent": true,
+          "builder": "marketing-analyst",
+          "test": "test booking",
+          "valueAed": "650.00"
+        }
+      ],
+      "offline": {
+        "captureRoute": {
+          "$lines": [
+            "Calls and WhatsApp are captured with",
+            "numbers per channel and a prefilled",
+            "message code (SK-IG, SK-GA)."
+          ]
+        },
+        "undercount": {
+          "low": 40,
+          "high": 60,
+          "unit": "percent"
+        }
+      }
+    },
+    "utmRules": {
+      "allowedValues": [
+        {
+          "parameter": "medium",
+          "values": [
+            "paid-social",
+            "cpc",
+            "email"
+          ]
+        }
+      ],
+      "caseRule": "lower case",
+      "linksCreatedBy": {
+        "$lines": [
+          "nobody tags by hand; links come from",
+          "the register"
+        ]
+      },
+      "registerLocation": "the plan sheet"
+    },
+    "dataSources": {
+      "sources": [
+        {
+          "source": "Meta Ads",
+          "accountId": {
+            "notKnown": "account held by Faisal"
+          },
+          "route": "api",
+          "refresh": "daily",
+          "lag": {
+            "value": 1,
+            "unit": "days"
+          },
+          "owner": "marketing-analyst"
+        },
+        {
+          "source": "Google Ads",
+          "accountId": {
+            "notKnown": "account held by Faisal"
+          },
+          "route": "api",
+          "refresh": "daily",
+          "lag": {
+            "value": 1,
+            "unit": "days"
+          },
+          "owner": "marketing-analyst"
+        },
+        {
+          "source": "GA4",
+          "accountId": {
+            "notKnown": "property held by Faisal"
+          },
+          "route": "api",
+          "refresh": "daily",
+          "lag": {
+            "value": 1,
+            "unit": "days"
+          },
+          "owner": "marketing-analyst"
+        },
+        {
+          "source": "Booking log",
+          "accountId": {
+            "notKnown": "Faisal's sheet"
+          },
+          "route": "export",
+          "refresh": "weekly",
+          "lag": {
+            "notKnown": "not stated"
+          },
+          "owner": {
+            "person": "Faisal"
+          }
+        }
+      ],
+      "joinKeys": [
+        "date",
+        "campaign key"
+      ],
+      "currency": "AED",
+      "timeZone": "Gulf Standard Time"
+    },
+    "attributionStance": {
+      "outcomeQuestion": "the booking log",
+      "channelQuestion": {
+        "$lines": [
+          "GA4 first touch plus source codes"
+        ]
+      },
+      "campaignQuestion": {
+        "$lines": [
+          "platform data calibrated by the log",
+          "ratio"
+        ]
+      },
+      "tolerances": {
+        "$lines": [
+          "the measurement pack's data-quality",
+          "checklist"
+        ]
+      }
+    },
+    "consentPrivacy": {
+      "banner": {
+        "$lines": [
+          "Banner with granular choices; consent",
+          "mode on every page"
+        ]
+      },
+      "modellingExpected": false,
+      "retentionMonths": 14,
+      "personalDataRule": {
+        "$lines": [
+          "No patient detail in any report"
+        ]
+      }
+    },
+    "reportingRhythm": {
+      "weeklyReportDay": "monday",
+      "monthlyReportDay": 4,
+      "alerts": [
+        "spend over 120% of daily plan",
+        {
+          "$lines": [
+            "zero booking events in 24 hours"
+          ]
+        }
+      ],
+      "recipients": [
+        "account-manager",
+        "performance-lead"
+      ]
+    },
+    "buildList": [
+      {
+        "task": "Four events built",
+        "owner": "web-developer",
+        "due": "2027-01-12",
+        "verifiedBy": "marketing-analyst"
+      },
+      {
+        "task": "Call tracking numbers live",
+        "owner": {
+          "person": "Faisal"
+        },
+        "due": "2027-01-12",
+        "verifiedBy": "marketing-analyst"
+      },
+      {
+        "task": {
+          "$lines": [
+            "Booking log source and attendance",
+            "columns"
+          ]
+        },
+        "owner": {
+          "person": "Faisal"
+        },
+        "due": "2027-01-12",
+        "verifiedBy": "marketing-analyst"
+      },
+      {
+        "task": {
+          "$lines": [
+            "Measurement Protocol sender for",
+            "booking_confirmed"
+          ]
+        },
+        "owner": "marketing-analyst",
+        "due": "2027-01-19",
+        "verifiedBy": "marketing-analyst"
+      }
+    ]
+  }
+}

@@ -1,0 +1,176 @@
+[
+  {
+    "path": "body.summary.findings",
+    "example": "three findings in one line",
+    "fixture": "split into three, evidence added from the text",
+    "why": "template: each finding with its evidence"
+  },
+  {
+    "path": "body.summary.goalArithmetic.goal",
+    "example": "goal and 120 contracts in one",
+    "fixture": "kept in one line",
+    "why": "date moved to its own field"
+  },
+  {
+    "path": "body.companyOffer.products",
+    "example": "122 (42% margin)",
+    "fixture": "122.00",
+    "why": "margin has no field; 797.50 (55%) likewise"
+  },
+  {
+    "path": "body.companyOffer.products.margin",
+    "example": "42% margin, 55% assumed",
+    "fixture": null,
+    "why": "template has no margin field"
+  },
+  {
+    "path": "body.companyOffer.salesProcess.hours",
+    "example": "hours not stated",
+    "fixture": "notKnown: hours not stated",
+    "why": "field is marketingKnown"
+  },
+  {
+    "path": "body.companyOffer.strengths",
+    "example": "two strengths in one line",
+    "fixture": "split",
+    "why": "template: a list"
+  },
+  {
+    "path": "body.funnelBaseline.stages.date",
+    "example": "no date column",
+    "fixture": "2026-12-06 on every row",
+    "why": "template: each stage has a date"
+  },
+  {
+    "path": "body.funnelBaseline.stages.0.rate",
+    "example": "n/a",
+    "fixture": "notKnown: n/a",
+    "why": "first stage has no rate"
+  },
+  {
+    "path": "body.funnelBaseline.ownedChannels",
+    "example": "no numbers for two channels",
+    "fixture": "notKnown: no numbers given",
+    "why": "template: numbers for 90 days"
+  },
+  {
+    "path": "body.marketDemand.size",
+    "example": "Not known",
+    "fixture": "notKnown with its how",
+    "why": "field is marketingKnown"
+  },
+  {
+    "path": "body.marketDemand.searchDemand.volume",
+    "example": "range",
+    "fixture": "notKnown: range to be exported in week 1",
+    "why": "the word range holds no numbers"
+  },
+  {
+    "path": "body.marketDemand.seasonality.monthlyIndex",
+    "example": "three bands for 7 months",
+    "fixture": "five months notKnown",
+    "why": "template: index for 12 months"
+  },
+  {
+    "path": "body.marketDemand.seasonality.peakMonths",
+    "example": "not stated",
+    "fixture": "6, 7, 8",
+    "why": "months at the 1.3 index"
+  },
+  {
+    "path": "body.marketDemand.categoryTrend.direction",
+    "example": "flat to growing",
+    "fixture": "flat",
+    "why": "template: growing, flat or shrinking"
+  },
+  {
+    "path": "body.audience.segments.size",
+    "example": "Not known",
+    "fixture": "notKnown: Not known",
+    "why": "field is marketingKnown"
+  },
+  {
+    "path": "body.audience.segments.valueAed",
+    "example": "290 a job",
+    "fixture": "290.00",
+    "why": "the unit words have no field"
+  },
+  {
+    "path": "body.audience.segments.choice",
+    "example": "primary, secondary, contract",
+    "fixture": "chosen",
+    "why": "template: chosen or excluded"
+  },
+  {
+    "path": "body.audience.jobsToBeDone",
+    "example": "one sentence each",
+    "fixture": "split into situation, motivation, outcome",
+    "why": "template: three parts"
+  },
+  {
+    "path": "body.competitors.positioningMap.whyOpen",
+    "example": "no reason given",
+    "fixture": "no rival offers both",
+    "why": "template: why it is open"
+  },
+  {
+    "path": "body.competitors.themes",
+    "example": "themes not given per rival",
+    "fixture": "same themes on every rival",
+    "why": "template: per rival"
+  },
+  {
+    "path": "body.keywords.terms.volume",
+    "example": "range",
+    "fixture": "notKnown: range to be exported in week 1",
+    "why": "the word range holds no numbers"
+  },
+  {
+    "path": "body.keywords.negatives.reason",
+    "example": "no reasons",
+    "fixture": "not a buying search",
+    "why": "template: negatives with the reason"
+  },
+  {
+    "path": "body.diagnosis.obstacles.evidence",
+    "example": "no evidence cited",
+    "fixture": "evidence taken from other sections",
+    "why": "template: citing evidence"
+  },
+  {
+    "path": "body.claimsLimits.approval.leadTime",
+    "example": "about two weeks",
+    "fixture": "14 days",
+    "why": "typed as days"
+  },
+  {
+    "path": "body.claimsLimits.approval.regulator",
+    "example": "none named",
+    "fixture": "notKnown: the example names no regulator",
+    "why": "field is marketingKnown"
+  },
+  {
+    "path": "body.claimsLimits.complianceOwner",
+    "example": "compliance owner, no name",
+    "fixture": "notKnown",
+    "why": "field is marketingKnown"
+  },
+  {
+    "path": "body.claimsLimits.barred.ruleSource",
+    "example": "none for guarantees",
+    "fixture": "notKnown",
+    "why": "field is marketingKnown"
+  },
+  {
+    "path": "body.methodLimits.dateRange",
+    "example": "last 90 days",
+    "fixture": "2026-09-07 to 2026-12-06",
+    "why": "90 days before the document date"
+  },
+  {
+    "path": "body.methodLimits.toolLimits",
+    "example": "no limits named",
+    "fixture": "notKnown",
+    "why": "field is marketingKnown"
+  }
+]
