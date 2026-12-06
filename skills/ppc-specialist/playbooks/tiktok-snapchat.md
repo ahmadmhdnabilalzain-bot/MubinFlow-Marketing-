@@ -54,7 +54,7 @@ food, retail, events).
 - Monthly media under AED 10,000: do not split across more than two
   social platforms [judgment].
 - DataReportal shows TikTok ad reach of 12.5 million (18+) and Snapchat
-  5.13 million in the UAE [S100]; those figures are
+  5.13 million in the UAE [S99]; those figures are
   platform-reported potential reach, not people.
 
 ## Quality gate

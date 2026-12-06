@@ -18,20 +18,22 @@ handle card numbers ([guardrails](guardrails.md)).
 - Monthly invoicing (terms may vary by country) generally needs a
   business registered at least a year, an account in good standing for
   6 months or more, and spend of at least USD 5,000 a month in three
-  of the last twelve months [S50]. Whether the UAE is eligible was
-  not confirmed [unverified]; ask the Google representative.
+  of the last twelve months; Google reviews credit history and sets
+  payment terms and a credit line [S114]. The page gives no
+  country list, so UAE eligibility is decided on application [S114];
+  ask the Google representative.
 - A failed payment suspends ads. Use two payment methods where the
   platform allows, and a calendar reminder for card expiry.
 
 ## Meta
 
 - Ad accounts bill by threshold or on fixed dates; daily budgets
-  exclude VAT, and receipts sit in Ads Manager billing [S93].
-- In 2019 Meta began charging 5% VAT to UAE advertisers without a
-  valid tax registration number (TRN); advertisers who add a valid
-  15-digit TRN are not charged and self-account instead [S93].
-  The article is old; confirm the current treatment on the account's
-  billing page [unverified].
+  exclude VAT, and receipts sit in Ads Manager billing [unverified].
+- Since August 2019 Meta adds VAT at the applicable local rate when the
+  account's "Sold to" country is the UAE and no tax registration number
+  (TRN) is on the account. Adding the TRN in payment settings stops Meta
+  adding VAT. VAT is added on top of charges, so a charge can exceed the
+  billing threshold [S111]. Meta gives no tax advice [S111].
 - Disabled accounts: unused prepaid funds can be forfeited when an
   account is permanently disabled [S7]. Keep prepaid balances
   small.

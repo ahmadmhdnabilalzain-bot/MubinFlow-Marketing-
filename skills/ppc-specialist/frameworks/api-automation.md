@@ -13,8 +13,7 @@ agent never asks for a login ([guardrails](guardrails.md)).
   (15,000 operations a day), Standard (no daily cap, after a manual
   review of about 10 business days) [S42].
 - Quotas: 10,000 mutate operations per request; 2,000 conversions per
-  upload request; a budget change 12 hours apart per account
-  [S43].
+  upload request [S43].
 - Offline and enhanced-lead uploads for new adopters go through the
   Data Manager API since 15 June 2026 [S34][S43].
 - Scripts: 30 minutes per run (60 for manager scripts), 250 authorised
@@ -26,10 +25,13 @@ agent never asks for a login ([guardrails](guardrails.md)).
 
 ## Meta Marketing API
 
-- Access needs an app with the right permissions and business
-  verification; rate limits are per app and per ad account
-  [unverified]. Check the current limits page before building batch
-  jobs.
+- Rate limits sit at the ad account level and score each call: a read
+  is about 1 point and a write about 3. An app on the development tier
+  has a maximum score of 60 and is blocked for 300 seconds on reaching
+  it; an app with full access has 9,000 and a 60-second block. Create
+  and edit calls are also capped at 100 requests a second per app and
+  ad account; edits to the same object at once are throttled, so wait
+  at least 30 seconds and back off [S112].
 - A program can create and edit campaigns, ad sets and ads, read
   insights, manage audiences, and send server events through the
   Conversions API [S8].
@@ -44,8 +46,11 @@ agent never asks for a login ([guardrails](guardrails.md)).
   2027) [S72][S73].
 - Snapchat Marketing API: about 20 requests a second per app and 10 per
   token [S86].
-- TikTok Marketing API: rate limits were not confirmed on the page read
-  [unverified].
+- TikTok Marketing API: each developer app starts at Basic with 10
+  requests a second, 600 a minute and 864,000 a day; Advanced is 20, 1,200
+  and 1,728,000; Premium 30, 1,800 and 2,592,000; Ultimate 50, 3,000
+  and 4,320,000. Endpoints also have their own limits, and an increase
+  is requested one level at a time [S113].
 
 ## Agent rules for automation
 

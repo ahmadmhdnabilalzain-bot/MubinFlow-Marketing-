@@ -47,6 +47,11 @@ client's margin.
   revenue falls 3.9%; adjusted break-even ROAS is 1.72 / 0.961 = 1.79.
 - First-order target ROAS: 2.2 (about 22% of revenue), because the
   subscription (18% of revenue) repays on later orders.
+- Check the goal against the budget: AED 400,000 a month at blended
+  efficiency 4 allows total marketing spend of AED 100,000, but the
+  media budget is AED 35,000. Spend of AED 35,000 at efficiency 4
+  gives only AED 140,000, so the goal needs a higher efficiency, more
+  budget or a longer path. Escalate this before building.
 
 ## Worked mini-example: Sahaab Skin Clinic
 
@@ -58,6 +63,16 @@ client's margin.
 - Twelve-month gross profit per buyer is 4,200 x 0.60 = AED 2,520, so
   AED 752 is 30% of it: profitable on twelve-month value, not on the
   AED 650 first visit (gross profit AED 390). Say so to the client.
+
+## Worked mini-example: Daleel Home Care
+
+- One-off job AED 290 at 42% margin: AED 122 profit; 46% of leads
+  become booked jobs, so AED 45 per booked job is AED 20.70 per lead.
+- Goal 600 booked jobs a month at AED 45 would cost AED 27,000 if
+  paid media had to carry all 600, against a budget of AED 18,000.
+  Only the 220 extra jobs (AED 9,900 at the cap) fit if the current 380
+  keep arriving without paid spend. Ask the performance lead which
+  reading applies before building.
 
 ## Numbers that matter
 

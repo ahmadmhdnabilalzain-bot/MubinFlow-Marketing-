@@ -21,11 +21,18 @@ The client's funnel runs through WhatsApp, phone or an instant form
    WhatsApp for services where speed wins (home care, clinics);
    instant forms with a review step for B2B or high-value sales;
    website forms when you need richer tracking [judgment].
-3. Click-to-WhatsApp: use a business number on the WhatsApp Business
-   platform, a welcome message with two or three quick replies, and
-   an away message outside hours. Platform rules, template needs and
-   optimisation options change; read the current help page before
-   building [unverified].
+3. Click-to-WhatsApp requirements from Meta's own page: a business
+   account on the WhatsApp Business app or the WhatsApp Business API;
+   the number connected to the Facebook Page (with you as Page admin)
+   or to the business portfolio. The Page chosen in the ad set decides
+   which number the campaign uses. Under the Leads objective the
+   performance goal defaults to maximising conversations; traffic,
+   engagement, sales and awareness can also click to WhatsApp [S110].
+   Every ad needs a message template: "Start conversation" with
+   greeting and suggested prompts, or a form in WhatsApp (not available
+   to every account). Add an away message outside hours yourself
+   [judgment]. Ads and features differ in Europe, Japan and South Korea
+   [S110].
 4. Instant forms: keep fields to name, phone and one qualifying
    question; add a review screen; use a higher-intent form type;
    disclosures and consent text come from the client
@@ -63,9 +70,9 @@ sheet has the lead states; consent line present.
 - Chats counted as results; no one tracks bookings.
 - Messaging a person outside the 9am to 6pm rule or beyond the
   number of attempts allowed. UAE telemarketing rules limit call times
-  and repeats and cover marketing messages [S99]; the DNCR
+  and repeats and cover marketing messages [S98]; the DNCR
   applies. Follow the client's counsel.
-- Personal data uploaded without consent [S98].
+- Personal data uploaded without consent [S97].
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
 

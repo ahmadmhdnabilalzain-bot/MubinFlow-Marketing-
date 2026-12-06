@@ -79,5 +79,5 @@ limits, API, pitfalls.
 ## Lift and test tools
 
 - Google Conversion Lift, Brand Lift and Search Lift; Meta lift
-  studies [S105][S106][S107][S108].
-- Geo test design [S109].
+  studies [S104][S105][S106][S107].
+- Geo test design [S108].

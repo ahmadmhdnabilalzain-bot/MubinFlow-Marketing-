@@ -43,7 +43,10 @@ Built 2026-12-06 on branch `claude/kb-ppc-specialist`.
 - Re-opened on 2026-12-06 and found consistent with the pack: Google
   responsive search ad limits, Target CPA guidance, Meta event
   de-duplication rule.
-- Not confirmed on any opened page: UAE VAT entity for Google and
-  Meta billing, Snapchat help-page minimums, TikTok API rate limits,
-  click-to-WhatsApp specifics, Meta lift-study minimums, official
+- Confirmed in the review fixes: Meta Marketing API limits, TikTok API
+  limits, Meta UAE VAT rule, click-to-WhatsApp requirements, Google
+  monthly invoicing eligibility.
+- Not confirmed on any opened page: UAE VAT entity that invoices
+  Google advertisers, Snapchat help-page minimums, UAE eligibility for
+  Google monthly invoicing, Meta lift-study minimums, official
   Ramadan 2027 dates.

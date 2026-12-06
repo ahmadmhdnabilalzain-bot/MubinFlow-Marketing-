@@ -24,7 +24,7 @@ requirements.
    supply-path risk and reporting work.
 3. Viewability: Google counts a display ad viewable at 50% of pixels
    for 1 second, large ads (242,500 pixels or more) at 30%, and
-   video at 50% for 2 seconds [S87][S104]. Buy on viewable
+   video at 50% for 2 seconds [S87][S103]. Buy on viewable
    impressions; set a floor of 60% viewable [judgment].
 4. Supply path: buy only publishers with `ads.txt` and `sellers.json`
    entries that name the seller; check the file on the publisher's

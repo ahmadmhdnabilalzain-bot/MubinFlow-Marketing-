@@ -51,7 +51,7 @@ the sizes and windows below were read today.
 
 - Use only lists whose consent covers advertising use; record the
   basis in the plan. UAE personal-data law prohibits processing
-  without consent apart from narrow exceptions [S98].
+  without consent apart from narrow exceptions [S97].
 - Hash contact data before upload where the platform asks (SHA-256).
 - Refresh lists monthly; stale lists lower match rates.
 - Healthcare, alcohol and other sensitive categories on Google cannot

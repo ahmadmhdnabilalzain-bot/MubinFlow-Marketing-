@@ -33,7 +33,7 @@ in paid campaigns.
 - The expatriate share is large (about 88 to 89 percent in secondary
   sources; no official nationality split was found) [unverified]. The
   UAE had about 12.06 million residents in 2025 and 64 percent were
-  male in 2024 [S101].
+  male in 2024 [S100].
 
 ## Platform reach
 
@@ -41,10 +41,10 @@ in paid campaigns.
   10 million on LinkedIn, 9.7 million on Facebook, 8.05 million on
   Instagram, 8.37 million on YouTube and 5.13 million on Snapchat; the
   figures are platforms' potential reach, not unique people
-  [S100].
+  [S99].
 - Social identities skew heavily male (about two-thirds) in that
   report, so check audience composition before assuming women 24 to 45
-  (Sahaab) are easy to reach [S100].
+  (Sahaab) are easy to reach [S99].
 
 ## Leads by WhatsApp and phone
 
@@ -53,17 +53,17 @@ in paid campaigns.
   build the reply process into the plan
   ([WhatsApp](playbooks/whatsapp-lead-forms.md)).
 - Telemarketing rules limit hours (9am to 6pm), repeat calls, and
-  marketing messages; follow the client's counsel [S99].
+  marketing messages; follow the client's counsel [S98].
 - Consent: UAE personal data law prohibits processing without consent
-  apart from narrow exceptions [S98].
+  apart from narrow exceptions [S97].
 
 ## Calendar and bidding
 
 - Ramadan 2027 is expected to start on 8 February 2027, with Eid
   al-Fitr on 9 or 10 March 2027, pending moon sighting
-  [S94][S95]. Official dates are set by sighting.
+  [S93][S94]. Official dates are set by sighting.
 - Private-sector working hours were cut by two hours a day in Ramadan
-  2026, with flexible schedules [S96]; expect a similar rule
+  2026, with flexible schedules [S95]; expect a similar rule
   but confirm when announced [unverified].
 - Plan [judgment]:
   - Two weeks before Ramadan: raise budgets for gifting, food,
@@ -87,11 +87,11 @@ in paid campaigns.
   after imagery and outcome claims are restricted. A doctor reviews
   every claim. Get the written advertising approval before launch.
 - Property: Dubai needs a Trakheesi permit number for advertising,
-  with fees stated by the Land Department [S97]. Abu Dhabi has its
+  with fees stated by the Land Department [S96]. Abu Dhabi has its
   own permit process [unverified]. Put the number in every ad and page
   where required.
-- Alcohol: not allowed on Meta in the UAE [S102].
-- Gaming: licensed operators only on Google [S103].
+- Alcohol: not allowed on Meta in the UAE [S101].
+- Gaming: licensed operators only on Google [S102].
 - Tax and finance (Tharwa): no promises of a tax outcome; dated claims.
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
@@ -100,9 +100,9 @@ counsel before acting.
 
 See [billing](frameworks/billing.md): set AED at account creation,
 postpay on Google (prepay is not offered in the UAE) [S50], VAT
-treatment by the client's accountant [S92][S93].
+treatment by the client's accountant [S92][S111].
 
 ## Viewability and reach buys
 
-Standards are global [S104]; there is no UAE-specific standard in
+Standards are global [S103]; there is no UAE-specific standard in
 the sources read.

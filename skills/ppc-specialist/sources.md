@@ -736,14 +736,6 @@
 - tier: X
 - supports: reverse charge on foreign ad platforms
 ## S93
-- title: Now VAT for UAE ads on Facebook
-- publisher: Gulf News
-- url: https://gulfnews.com/technology/now-vat-for-uae-ads-on-facebook-1.1576560764009
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: S
-- supports: Meta VAT and TRN for UAE advertisers (2019)
-## S94
 - title: Ramadan, Eid al Fitr and Eid al Adha 2027 likely dates
 - publisher: Khaleej Times
 - url: https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates
@@ -751,7 +743,7 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: Ramadan 2027 forecast dates
-## S95
+## S94
 - title: When will Ramadan 2027 begin
 - publisher: Gulf News
 - url: https://gulfnews.com/uae/when-will-ramadan-2027-begin-uae-astronomers-share-latest-moon-sighting-forecasts-1.500705567
@@ -759,7 +751,7 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: Ramadan 2027 forecast dates
-## S96
+## S95
 - title: Reduction of working hours for private sector in Ramadan
 - publisher: Ministry of Human Resources and Emiratisation
 - url: https://mohre.gov.ae/en/media-center/news/12/2/2026/reduction-of-working-hours-for-private-sector-employees-by-two-hours-daily-during-the-holy-month-of
@@ -767,7 +759,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Ramadan working hours 2026
-## S97
+## S96
 - title: Real estate permit application
 - publisher: Dubai Land Department
 - url: https://dubailand.gov.ae/en/eservices/real-estate-permit-application/
@@ -775,7 +767,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: property advertising permit in Dubai
-## S98
+## S97
 - title: Data protection laws
 - publisher: UAE Government portal
 - url: https://u.ae/about-the-uae/digital-uae/data/data-protection-laws
@@ -783,7 +775,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: federal personal data law and consent
-## S99
+## S98
 - title: New UAE telemarketing regulations
 - publisher: Gulf News
 - url: https://gulfnews.com/living-in-uae/telephone-internet/new-uae-telemarketing-regulations-effective-from-today--what-you-need-to-know-1.1718026358937
@@ -791,7 +783,7 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: telemarketing call rules
-## S100
+## S99
 - title: Digital 2026: United Arab Emirates
 - publisher: DataReportal
 - url: https://datareportal.com/reports/digital-2026-united-arab-emirates
@@ -799,7 +791,7 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: UAE platform ad reach figures
-## S101
+## S100
 - title: UAE population crosses 12 million
 - publisher: Gulf News
 - url: https://gulfnews.com/uae/uae-population-crosses-12-million-how-many-are-men-and-how-many-women-1.500748187
@@ -807,7 +799,7 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: UAE population size and sex split
-## S102
+## S101
 - title: Alcohol ad standards
 - publisher: Meta Transparency Centre
 - url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/alcohol
@@ -815,7 +807,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: alcohol ads in the UAE
-## S103
+## S102
 - title: Gambling and games policy update
 - publisher: Google Ads policy help
 - url: https://support.google.com/adspolicy/answer/16856189
@@ -823,7 +815,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: licensed gaming advertisers in the UAE
-## S104
+## S103
 - title: Viewable ad impression measurement guideline
 - publisher: IAB and Media Rating Council
 - url: https://www.iab.com/wp-content/uploads/2015/06/MRC-Viewable-Ad-Impression-Measurement-Guideline.pdf
@@ -831,7 +823,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: viewability standard
-## S105
+## S104
 - title: About Conversion Lift
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/12005564
@@ -839,7 +831,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: lift study requirements
-## S106
+## S105
 - title: About Brand Lift
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/9049373?hl=en
@@ -847,7 +839,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: brand lift budgets
-## S107
+## S106
 - title: About Search Lift
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/10014316
@@ -855,7 +847,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: search lift duration
-## S108
+## S107
 - title: Lift studies
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/docs/marketing-api/guides/lift-studies
@@ -863,7 +855,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Meta conversion lift design
-## S109
+## S108
 - title: Implementation of geo testing
 - publisher: Google Meridian
 - url: https://developers.google.com/meridian/geox/implementation-of-geo-testing
@@ -871,7 +863,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: geo test design
-## S110
+## S109
 - title: Measuring ad effectiveness using geo experiments
 - publisher: Google Research
 - url: https://research.google/pubs/measuring-ad-effectiveness-using-geo-experiments/
@@ -879,3 +871,43 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: geo experiment method
+## S110
+- title: Create ads that click to WhatsApp in Ads Manager
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/447934475640650
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: click-to-WhatsApp set-up requirements
+## S111
+- title: About UAE value added tax (VAT)
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/620985695093331
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: UAE VAT on Meta ads and TRN
+## S112
+- title: Marketing API rate limiting
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/overview/rate-limiting/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Marketing API scores and limits
+## S113
+- title: Rate limits overview
+- publisher: TikTok API for Business
+- url: https://business-api.tiktok.com/portal/docs/rate-limits/v1.3
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: TikTok API app-level limits
+## S114
+- title: About monthly invoicing
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375377?hl=en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: monthly invoicing eligibility

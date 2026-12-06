@@ -38,9 +38,9 @@ sector rules, the approvals held.
 - Google does not allow certain healthcare ads in the UAE (such as
   fertility and birth-control services, and prescription-drug
   services) [S56][S57].
-- Alcohol ads are not allowed on Meta in the UAE [S102].
+- Alcohol ads are not allowed on Meta in the UAE [S101].
 - Licensed operators may advertise gaming on Google in the UAE from
-  10 March 2026 [S103].
+  10 March 2026 [S102].
 - Sensitive categories cannot use customer lists or lookalikes on
   Google [S58].
 

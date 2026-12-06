@@ -27,7 +27,7 @@ test AED 1,000.
   Manager before launch.
 - Account list: 1,900 CRM contacts uploaded as a matched list; need
   300 or more matches [S63]. Check consent for advertising use
-  first [S98].
+  first [S97].
 - Exclude existing clients and the firm's own staff.
 
 ## 3. Structure and creative
