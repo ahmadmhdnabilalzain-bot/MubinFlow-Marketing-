@@ -66,7 +66,7 @@ Use this shape: criterion, evidence, change, how you will check.
 
 Rules:
 
-- One decision per note: approve, approve with changes, or decline.
+- One decision per note: sign off, sign off with changes, or decline.
 - At most five changes per round; rank them. More than five means the
   brief or the direction was unclear, so fix that instead
   ([review decision](../playbooks/review-decision.md)).

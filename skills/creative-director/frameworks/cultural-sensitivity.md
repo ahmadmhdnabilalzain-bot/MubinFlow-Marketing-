@@ -69,9 +69,10 @@ or counsel before acting.
   aimed at a general audience; show preparation, gathering, giving
   and the iftar table at dusk instead. This is custom, not a rule we
   found on an official page [judgment].
-- Dates move every year. Fetch Ramadan, Eid and National Day dates
-  from the official announcement each year; gifting peaks in the weeks
-  before Eid and again in December for some clients.
+- Dates come from the [uae-market](../../uae-market/SKILL.md) pack
+  (moving and fixed calendars). Ramadan and Eid dates are forecasts
+  until announced; say "estimate" in client documents. Gifting peaks
+  in the weeks before Eid, and again in December for some clients.
 - Tone: reflective, generous, family and charity; avoid hard-sell
   discounts framed as "Ramadan madness" and avoid party imagery.
 - Timing: evening and post-iftar are the high-attention hours; day
@@ -83,12 +84,12 @@ or counsel before acting.
 - Check shoot dates: filming food in the fasting hours needs a
   discreet set and crew briefing.
 
-## National Day (2 December) and similar
+## National Day (2 and 3 December) and similar
 
 - Use the official guidelines for the year's logo; never alter it.
 - Avoid the flag-in-every-corner approach. Tell a story of belonging
   or contribution that fits the brand.
-- Do not use rulers' images without written approval.
+- Do not use rulers' images without written permission.
 
 ## Dress, gesture and setting
 

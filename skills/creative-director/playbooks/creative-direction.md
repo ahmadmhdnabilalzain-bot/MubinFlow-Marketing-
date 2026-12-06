@@ -2,7 +2,7 @@
 
 ## Trigger
 
-An approved `creative-brief` for a campaign, a launch or a brand
+A signed-off `creative-brief` for a campaign, a launch or a brand
 refresh; or the strategist's `content-pillars` need a creative frame.
 
 ## Inputs
@@ -41,7 +41,8 @@ refresh; or the strategist's `content-pillars` need a creative frame.
    ([budgets](../frameworks/production-budgets.md)). Done when the
    idea fits the money.
 10. **Package** as `creative-direction` for the account manager's
-    sign-off, then the client ([presentation](client-presentation.md)).
+    sign-off and preparation for release, then client approval
+    ([presentation](client-presentation.md)).
 
 ## Decision points
 
@@ -52,7 +53,7 @@ refresh; or the strategist's `content-pillars` need a creative frame.
 - A client-favoured idea fails fit: present the evidence, offer to
   rescue its best part.
 - Client at or near capacity (Daleel's technicians, a roaster's
-  stock): design a slow-down plan. Name what is paused first (offer-led
+  stock): design a slow-down plan. Name what is slowed first (offer-led
   creative, urgency lines), what stays (brand and booking-ahead
   creative) and the trigger. Make no same-day or five-day promise
   unless operations confirm it in writing; if they cannot, change

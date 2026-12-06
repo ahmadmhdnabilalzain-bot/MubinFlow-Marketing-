@@ -23,7 +23,7 @@ reasons. Escalate any "yes" under Escalate to the managing director.
   creative.
 - [ ] Dress, gesture and setting suit a general audience.
 - [ ] Casting reflects the real customer mix; no stereotype roles.
-- [ ] Releases cover every identifiable person.
+- [ ] Signed consent forms cover every identifiable person.
 
 ## Calendar
 

@@ -2,7 +2,7 @@
 
 ## Trigger
 
-An approved `creative-direction` needs original photography, video,
+A signed-off `creative-direction` needs original photography, video,
 illustration, a set, or generated assets.
 
 ## Inputs
@@ -22,10 +22,10 @@ location plans. For technique, see
 3. **Cast.** Brief for real, local, relevant people; seek a mix that
    reflects the audience ([cultural
    sensitivity](../frameworks/cultural-sensitivity.md)). Done when
-   each person has a release plan ([rights](rights-clearance.md)).
+   each person has a consent-form plan ([rights](rights-clearance.md)).
 4. **Style.** Wardrobe, props, make-up fitted to the setting; modest,
    regionally appropriate dress for general audiences. Done when
-   wardrobe is approved in photos.
+   wardrobe is agreed in photos.
 5. **Scout and permit.** Location access, building rules, filming
    permits where required. Done when written access is on file; check
    permit rules with the production partner.
@@ -42,8 +42,8 @@ location plans. For technique, see
    native](../frameworks/platform-native-creative.md)).
 10. **Direct AI assets** by [AI assets](../frameworks/ai-asset-direction.md):
     prompt as brief, human finishing, log.
-11. **Wrap.** Collect releases, licences, source files, version log.
-    Store with the approved files.
+11. **Wrap.** Collect consent forms, licences, source files, version log.
+    Store with the signed-off files.
 
 ## Ramadan and sensitive shoots
 
@@ -62,18 +62,18 @@ consumption in public view in the day.
 
 ## Quality gate
 
-Every output is covered; releases and licences are filed; rushes are
+Every output is covered; consent forms and licences are filed; rushes are
 reviewed before wrap.
 
 ## Output
 
-Approved production assets, filed with a source log, handed to the
+Production assets ready for sign-off, filed with a source log, handed to the
 designer or social team.
 
 ## Failure modes
 
 - Over-shooting one angle. Detect: no safe cutdowns.
-- Missing releases. Detect: log lines empty.
+- Missing consent forms. Detect: log lines empty.
 - Talent unprepared. Detect: stiff takes; run a warm-up.
 
 ## Effort

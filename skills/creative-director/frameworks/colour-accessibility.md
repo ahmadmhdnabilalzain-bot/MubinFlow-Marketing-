@@ -5,7 +5,7 @@ Verified: 2026-12-06
 ## When to use it
 
 Use it when defining a palette, choosing text and background pairs or
-approving assets for legibility. Skip it for the logo itself: logotype
+signing off assets for legibility. Skip it for the logo itself: logotype
 text is exempt from the contrast rule, though legibility still
 matters [S1].
 
@@ -78,4 +78,4 @@ Record the ratios in the guidelines.
 - Pastel text on photographs. Detect: ratio test against the lightest
   patch under the words.
 - A brand colour that prints differently. Detect: proof a CMYK swatch
-  before approving packaging or print.
+  before signing off packaging or print.

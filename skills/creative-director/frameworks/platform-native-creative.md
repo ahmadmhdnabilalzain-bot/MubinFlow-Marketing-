@@ -13,9 +13,16 @@ creative consequences.
 
 1. **Brief per placement.** Each placement gets its own hook, framing
    and pace. A 16:9 film cropped to 9:16 is a failed adaptation.
-2. **Hook early.** TikTok's guidance: hook in the first 6 seconds
-   and introduce the content proposition in the first 3 [S15]. Design
-   the first frame as a thumbnail.
+2. **Hook early, in the measured window.** Three windows appear in
+   this pack and each means something different. Measured: hook rate
+   counts 3-second views over impressions, so the hook must land by
+   second 3
+   ([measurement](../../measurement/SKILL.md), reach and engagement
+   file). Platform advice: TikTok asks for the content proposition in
+   the first 3 seconds and a hook in the first 6 [S15]; the 6 seconds
+   is the outer limit, the 3 seconds is your target. Design: show the
+   hook visibly by second 2, so it is on screen before the 3-second
+   view counts. Design the first frame as a thumbnail.
 3. **Sound on, designed for off.** Use sound or music and design a
    caption layer that works without it [S15].
 4. **Vertical by default.** For short video, 9:16 at 720p or better
@@ -55,14 +62,15 @@ creative consequences.
   (colour, logo, voice, signature device) in every cut.
 - UGC-style creative suits trust and product proof; it fails for
   regulated claims where wording is fixed (healthcare, tax): use an
-  expert on camera reading approved copy instead.
-- Trend formats age in weeks. If approval takes longer than the trend,
+  expert on camera reading copy the client's expert approved instead.
+- Trend formats age in weeks. If sign-off takes longer than the trend,
   skip it.
 
 ## Worked mini-example (Daleel Home Care)
 
 Master idea: "The technician has a name." Reels cut: 12 seconds,
-technician to camera in first 2 seconds with name and arrival window
+technician to camera in the first 2 seconds with name and arrival
+window
 as text. Feed static: portrait of the technician with the window as
 the headline. Google search ad: headline with name-and-window promise.
 Radio: the technician introduces himself. All four share the idea and

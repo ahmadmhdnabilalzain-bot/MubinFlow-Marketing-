@@ -1,18 +1,22 @@
-# Template: review-decision
+# Template: review decision (`review-decision`)
 
-Short, dated and actionable. One decision per asset version.
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `creative-director`
+- Status: signed off | changes requested
+- Built from: `copy-deliverable`, `design-deliverable` or `video-brief`,
+  asset id and version
 
-```
-REVIEW DECISION
-Client / asset / version / placement / language / date / reviewer
-Decision: APPROVE | APPROVE WITH CHANGES | DECLINE
-```
+Short, dated and actionable. One decision per asset version. It stays
+inside the agency; the account manager decides whether and how a
+decline is passed to the client.
 
 ## Fields
 
-1. **Identification.** Client, asset, version, placement, language,
-   date, reviewer, brief reference.
-2. **Decision.** One of three. A senior never writes "revise" alone.
+1. **Identification.** Asset id, version, placement, language, brief
+   reference.
+2. **Decision.** Sign off, sign off with changes, or decline. A senior
+   never writes "revise" alone.
 3. **What works.** One specific element that must survive the next
    round.
 4. **Issues, ranked,** at most five. Each has four parts:
@@ -28,7 +32,17 @@ Decision: APPROVE | APPROVE WITH CHANGES | DECLINE
    named ([rights](../playbooks/rights-clearance.md)).
 6. **Cultural line.** Reviewer, date, outcome
    ([cultural review](../checklists/cultural-review.md)).
-7. **Next step and date.** Who does what by when; whether re-review is
-   full or limited to listed issues.
-8. **Client-facing flag.** Whether the account manager must forward it;
-   countersignature where the artifact requires it.
+7. **Next step.** Whether re-review is full or limited to listed
+   issues (rows of Open items and Hand-off below).
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Question, dependency or risk | `agent` | date |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| `agent` | action | date |

@@ -7,7 +7,8 @@ language or market, or a repositioning.
 
 ## Inputs
 
-Positioning from `marketing-strategy`, customer language (reviews,
+Positioning from `marketing-strategy`, the `copy-deliverable` draft of
+the verbal identity, customer language (reviews,
 calls, messages), competitor copy, existing copy samples. Work with
 the copywriter.
 

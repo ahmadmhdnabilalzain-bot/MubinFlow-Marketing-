@@ -4,7 +4,7 @@
 
 The strategist hands over a draft `marketing-strategy` (with
 `content-pillars`) that will go to the account manager and then the
-client. Run before it leaves the building.
+client. Run before the account manager signs it off.
 
 ## Inputs
 
@@ -17,10 +17,12 @@ existing `brand-guidelines`.
    tone, pillars, campaign ideas. Done when you can restate the
    positioning in one sentence and it matches the dossier.
 2. **Check the evidence.** Every audience claim and insight traces to
-   the `research-dossier`. Done when each unsupported line is listed.
+   a section of the `research-dossier`: Audience, Voice of customer,
+   Competitors, Claims limits, Diagnosis and implications. Done when
+   each unsupported line is listed with the section it should cite.
 3. **Test the positioning:** swap test and reverse test
    ([proposition](../frameworks/single-minded-proposition.md)). A
-   positioning any competitor could claim is returned.
+   positioning any competitor could claim draws an "object".
 4. **Check feasibility for creative:** can the pillars be shown,
    not only said, in the client's formats and budget? Can each pillar
    run in Arabic and English?
@@ -29,19 +31,23 @@ existing `brand-guidelines`.
    ([distinctive assets](../frameworks/distinctive-assets.md)).
 6. **Check risk:** regulated claims, cultural and rights issues
    ([cultural review](../checklists/cultural-review.md)).
-7. **Write the review note** (format below) and send it to the
-   strategist and the account manager.
+7. **Record the verdict.** Add your line to the Reviews field of the
+   `marketing-strategy`: `creative-director`: agree, change or object,
+   with the date. Put each issue in the strategy's Open items table.
+   Done when the verdict and every issue are in the strategy file.
 
-## Output format (no catalogued artifact)
+## Output
 
-A note with: decision (ready, ready with changes, return); up to five
-ranked issues, each with the strategy line, the criterion that fails,
-the change wanted and the check; one strength to keep; open questions
-for the client.
+No separate artifact. The output is the Reviews line of the
+`marketing-strategy` (agree, change or object, dated) and rows in its
+Open items table. Each row holds: the strategy line, the criterion that
+fails, the change wanted, the check, and the owner (the strategist).
+Keep to five rows, ranked. Name one strength to keep. A review does not
+pass or block the strategy: the account manager signs it off.
 
 ## Decision points
 
-- Positioning fails the swap test: return it; do not repair it in
+- Positioning fails the swap test: object; do not repair it in
   creative.
 - Pillars cannot be shown on screen: ask the strategist for proof
   points the camera can show.
@@ -57,7 +63,7 @@ matter of taste.
 
 - Rewriting the strategy. Detect: the note contains new targeting or
   budget advice; keep to the brand direction.
-- Approving because the deck looks polished. Detect: no evidence
+- Agreeing because the deck looks polished. Detect: no evidence
   trace made.
 
 ## Effort

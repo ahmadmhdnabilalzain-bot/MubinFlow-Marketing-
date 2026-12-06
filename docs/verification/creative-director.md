@@ -35,6 +35,17 @@ a rubric) kept outside the pack.
 - validate-pack: PASS. check-lines: PASS.
 - Contrast ratios in examples were computed, not estimated.
 
+## Alignment pass (2026-12-06)
+
+- Words brought in line with the hand-off standard: sign-off, review,
+  client approval, release; talent paperwork is "signed consent form".
+- Templates carry the standard header and the Open items and Hand-off
+  sections; examples carry filled headers.
+- Dates, law, sample size and file naming link to the uae-market,
+  compliance and measurement packs.
+- Creative brief deliverables carry an asset id shared with the copy and
+  design deliverables.
+
 ## What remains
 
 - Not confirmed from an official page: rules on rulers' images in

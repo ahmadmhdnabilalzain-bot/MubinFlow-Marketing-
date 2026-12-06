@@ -1,7 +1,16 @@
-# Example: brand-guidelines for Rimal Roastery (fictional)
+# Brand guidelines (`brand-guidelines`)
 
-Artifact: `brand-guidelines`, version 1. This is the working summary
-set; the full file carries the logo files and templates.
+- Client: Rimal Roastery (fictional), Al Quoz, Dubai
+- Version: v1, 2026-12-10
+- Author: `creative-director`
+- Status: in review
+- Built from: `marketing-strategy` v1, `research-dossier` v1,
+  `copy-deliverable` v1 (verbal identity section)
+- Sign-off: `account-manager`, pending
+
+This is the working summary set; the full file carries the logo files
+and templates. The copywriter drafted section 9; the creative director
+owns and signs the whole.
 
 ## 1. Purpose and personality
 
@@ -105,6 +114,21 @@ naming the right, purpose, duration and place [S35].
 
 ## 11. Governance
 
-Spot check ten assets a month; the founder, Layla, approves new
-campaign directions; locked Canva templates for five assets; change
-log kept with the file.
+Spot check ten assets a month; the founder, Layla, gives client
+approval to new campaign directions; locked Canva templates for five
+assets; change log kept with the file.
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Layla approves the guidelines | Layla | 2026-12-20 |
+| Native review of Arabic samples | `copywriter` | 2026-12-15 |
+| Re-measure Arabic size if font changes | `graphic-designer` | on change |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| `graphic-designer` | Build five locked templates | 2026-12-22 |
+| `copywriter` | Write to the voice section | 2026-12-17 |

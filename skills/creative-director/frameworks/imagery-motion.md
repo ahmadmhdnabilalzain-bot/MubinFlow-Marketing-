@@ -41,7 +41,7 @@ guidelines, with a sentence on why each is in or out.
   smile).
 - Skin tones render accurately across complexions; check on a
   calibrated screen and on a phone.
-- Faces of identifiable people have a release on file
+- Faces of identifiable people have a signed consent form on file
   ([rights clearance](../playbooks/rights-clearance.md)).
 
 ## Motion direction
@@ -74,7 +74,7 @@ formats ([production direction](../playbooks/production-direction.md)).
 
 Imagery: natural window light, 3200 K to 4500 K, real doctors in
 clinic uniform, no before-and-after frames, hands and skin close-ups
-only with signed consent and doctor-approved captions. Motion: slow
+only with signed consent and captions the doctor has approved. Motion: slow
 push-ins of 3 seconds, soft ease-out, no fast cuts; logo reveal 1.2
 seconds; subtitles in Arabic and English on every video.
 

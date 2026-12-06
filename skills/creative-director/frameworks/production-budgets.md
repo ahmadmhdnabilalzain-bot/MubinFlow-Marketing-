@@ -32,7 +32,8 @@ Scope levers that cut cost without cutting quality:
 
 - Shoot once, cut many: plan 6 to 10 outputs from one day.
 - Use the client's real premises instead of a rented space.
-- Casting from the client's real staff and customers (with releases).
+- Casting from the client's real staff and customers (with signed
+  consent forms).
 - One camera and a skilled crew in place of a large unit.
 - Fewer locations, fewer wardrobe changes, one day not two.
 - Remote-edit and keep revision rounds to two.
@@ -66,7 +67,7 @@ Scope levers that cut cost without cutting quality:
 
 Budget goal: eight technician portraits and six 12-second clips.
 Plan: one half-day at the Abu Dhabi depot; real technicians as talent
-with releases; one camera, one sound recordist; shot list ties each
+with signed consent forms; one camera, one sound recordist; shot list ties each
 clip to a service. Spend rises on sound and light, not on set.
 Outputs: 9:16 and 4:5 from one frame set.
 

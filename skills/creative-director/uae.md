@@ -38,10 +38,12 @@ changes in the craft.
   figures need prior official approval [S30]; confirm on the
   official page.
 - Social-media promotional content has needed an advertiser permit,
-  with press-reported dates that conflict [S50]; check the Media
-  Council. An older National Media Council
-  guide also asks for respect for emblems and prior approval in
-  health, education and real estate [S49].
+  with press-reported dates that conflict [S50]; the permits file of
+  the [compliance](../compliance/SKILL.md) pack holds the current
+  position. An older National Media Council guide also asks for
+  respect for emblems and prior approval in health, education and
+  real estate [S49]. The regulator is now the NMA (formerly the UAE
+  Media Council).
 - Photographing identifiable people needs consent; an image is
   personal data [S32]. See
   [rights clearance](playbooks/rights-clearance.md).
@@ -57,15 +59,18 @@ or counsel before acting.
   no general-audience ad [judgment].
 - Gift and charity themes work; discount hysteria jars. Plan the
   windows: the pre-Ramadan lead-in, the nights of Ramadan, the Eid
-  gifting run before the holiday, then Eid itself. The dates move
-  each year: fetch them from the official announcement and put them
-  in the brief, never from memory.
+  gifting run before the holiday, then Eid itself. Take the dates
+  from the `uae-market` pack (moving calendar, fixed calendar and
+  the 2027 planner, [uae-market](../uae-market/SKILL.md)). They are
+  forecasts until announced: say "estimate" in client documents and
+  confirm against the official announcement.
 - Evening is the peak attention window; schedule hero content after
   iftar [judgment].
 - Clichés: crescent and lantern wallpaper, a calligraphic greeting as
   the only idea, identical staged iftar families.
-- National Day (2 December): use only the year's official logo under
-  its guidelines; avoid decorating every asset in the flag.
+- National Day (Eid Al Etihad, 2 and 3 December): use only the
+  year's official logo under its guidelines; avoid decorating every
+  asset in the flag.
 
 ## 4. Audience and representation
 

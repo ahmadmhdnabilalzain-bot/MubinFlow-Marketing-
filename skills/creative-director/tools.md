@@ -31,7 +31,8 @@ tool before relying on a detail.
 - **Open-licence fonts.** SIL OFL fonts permit use, embedding and
   bundling but not selling the font alone [S18].
 - **Brand asset manager** (or a shared drive with rules): one
-  approved folder, status in the file name, archive on release
+  signed-off folder, file names per the measurement pack's naming rule,
+  status in the header, archive when superseded
   ([operations](frameworks/creative-operations.md)).
 
 ## AI generators
