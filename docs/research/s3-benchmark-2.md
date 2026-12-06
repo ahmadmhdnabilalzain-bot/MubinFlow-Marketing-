@@ -6,11 +6,11 @@ Read 2026-12-06. See `s3-benchmark.md` for the rules.
 
 Pages read, all 2026-12-06: `https://digitalorks.com/`,
 `/case-studies/`, `/about-digital-orks/`,
-`/case-studies/al-marwan-developments/`,
-`/case-studies/ajyad-medical-center/`,
-`/case-studies/emirates-perfume-oud/`, plus the home page link
+`/case-studies/<case>/`,
+`/case-studies/<case>/`,
+`/case-studies/<case>/`, plus the home page link
 list. `/social-media-marketing-agency/`, `/branding-agency/` and
-`/case-studies/roomours/` were fetched but not read in detail.
+`/case-studies/<case>/` were fetched but not read in detail.
 
 ### What it says it does
 
