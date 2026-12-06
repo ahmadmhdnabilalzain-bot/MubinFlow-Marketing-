@@ -11,7 +11,7 @@ with a task.
    Skin Clinic today). Detect: baseline tracking sanity check. Action:
    repair plan in days 1 to 14; provisional targets; analyst involved.
 2. No decision-maker. The contact cannot hire, approve or pay.
-   Detect: the three questions in the budget framework. Action: pause
+   Detect: the three questions in the budget framework. Action: hold
    scoping until the decider speaks.
 3. Unrealistic expectations. A guaranteed outcome, a result inside
    two weeks, a budget that covers a fraction of the goal (coverage

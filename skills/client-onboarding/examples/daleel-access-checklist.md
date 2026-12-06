@@ -1,8 +1,19 @@
-# Example: access-checklist for Daleel Home Care (fictional)
+# Example: access checklist for Daleel Home Care (fictional)
 
-Version 1, 6 December 2026. Client contact: Khalid (owner). Grants
-done by Khalid; Mariam (dispatcher) assists. Date by which all access
-must be in place: 15 December 2026.
+```
+# Access checklist (`access-checklist`)
+
+- Client: Daleel Home Care
+- Version: v1, 2026-12-06
+- Author: `client-onboarding`
+- Status: in review
+- Built from: `client-brief` v1
+- Sign-off: `account-manager`, pending
+- Release: pending, level 1
+```
+
+Client contact: Khalid (owner). Grants done by Khalid; Mariam
+(dispatcher) assists. All access needed by 15 December 2026.
 
 ## Rules for this client
 
@@ -72,3 +83,18 @@ Domain
 Khalid removes each agency user from Users or Managers sections at
 contract end; the agency confirms in writing. Google Ads manager link
 removed by the client admin or by us on request [S4].
+
+## Open items
+
+| Item | Owner | Due |
+| Customer ID for the Google Ads link | Mariam | 8 Dec |
+| Registrar account moved to a company email | Khalid | 12 Dec |
+| Two-step sign-in on owner logins | Khalid | 8 Dec |
+| Vector logo from the printer | Khalid | 12 Dec |
+
+## Hand-off
+
+| To | What they do next | By |
+| ppc-specialist | Audit the inherited account once linked | 15 Dec |
+| marketing-analyst | Set GA4 retention; add call tracking | 15 Dec |
+| web-developer | Quote-form fix on a dated admin grant | 17 Dec |

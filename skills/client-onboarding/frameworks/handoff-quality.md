@@ -1,6 +1,6 @@
 # Hand-off quality
 
-Use before releasing the `client-brief` and `onboarding-pack`. The
+Use before handing on the `client-brief` and `onboarding-pack`. The
 three readers need different things; the test below decides if the
 brief is ready.
 
@@ -14,7 +14,7 @@ Marketing strategist:
 - Where the client's belief and the data disagree.
 
 Marketing analyst:
-- KPI definitions in one line each, and the source of truth for each.
+- Metric definitions in one line each, and the source of truth for each.
 - Baseline numbers with window, date and confidence class.
 - Tracking sanity-check results, repair list, access status.
 - Retention settings changed and exports saved.
@@ -31,9 +31,9 @@ Pass all ten:
    with an owner.
 2. Budget verdict shows arithmetic.
 3. One named decision-maker and one named approver with turnaround.
-4. Each KPI has a definition and source.
+4. Each metric has a definition and source.
 5. Baseline numbers carry date, window, source.
-6. Tracking class (trusted, partial, broken) per KPI.
+6. Tracking class (trusted, partial, broken) per metric.
 7. Access status per asset, verified or blocked with owner.
 8. Permits and claims restrictions recorded with numbers or "pending".
 9. Every claim labelled stated, observed or assumed.

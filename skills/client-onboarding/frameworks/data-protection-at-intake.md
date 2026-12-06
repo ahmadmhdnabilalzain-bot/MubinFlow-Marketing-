@@ -4,21 +4,20 @@ Verified: 2026-12-06. Use when a client offers customer data, when you
 design forms, or before you sign an NDA. The compliance pack holds
 the general law; this file covers what intake may collect and do.
 
-## What the law says (summary)
+## What the law says
 
-- The federal personal data law (Federal Decree-Law 45 of 2021) took
-  effect on 2 January 2022 and bars processing personal data
-  without the owner's consent, with exceptions [S36]. It requires
-  holders to secure data and sets rules for sending data out of the
-  UAE [S36].
-- A law-firm summary reports purpose limitation, minimisation
-  (collect only what the purpose needs and do not keep it after) and
-  processor duties, with breach reports to the data office [S37].
-- The executive regulations were reported as not yet issued in June
-  2026 and the federal authority taking over the data office was
-  created that month [S38]. The primary confirmation was not
-  available; ask counsel for the current position [unverified].
-- Free zones have their own data laws (DIFC and ADGM) [S36].
+The compliance pack holds the reading and its date (file
+data-protection, in the [compliance pack](../../compliance/SKILL.md)):
+which regime binds the client, the grounds for processing, the status
+of the executive regulations, and what to stop on. Use its values; do
+not restate them. Intake rules that follow from it:
+
+- Find the client's regime first: ask for the trade licence and
+  registered address (see `uae.md`).
+- Processing needs a lawful ground; do not assume consent is the only
+  one, and do not assume a customer list may be used for ads or email.
+- Never tell a client the law is not enforced; build to the strictest
+  workable standard and record it.
 
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.

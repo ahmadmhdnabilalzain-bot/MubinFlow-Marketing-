@@ -1,28 +1,42 @@
 # Template: client-brief
 
-Artifact id `client-brief`. Producer: client-onboarding. Sign-off:
-account-manager. Readers: marketing-strategist, marketing-analyst,
-project-manager. Each field below says what a senior fills in. Label
-every fact `stated` (client said), `observed` (you saw it) or `assumed`
-(you inferred it; say how to confirm).
+Producer: client-onboarding. Sign-off: account-manager. Readers:
+marketing-strategist, marketing-analyst, project-manager,
+account-manager. Each field below says what a senior fills in. Label
+every fact `stated`, `observed` or `assumed` (say how to confirm).
+Risks, open decisions and dependencies are rows of Open items.
 
 ```
-# Client brief: <client name> (v<n>, <date>)
+# Client brief (`client-brief`)
+
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `client-onboarding`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `proposal` v<n>
+- Sign-off: `account-manager`, <YYYY-MM-DD>
+- Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
+- Release: <person>, <YYYY-MM-DD>, level <n> | standing release <name>
 
 ## 1. Snapshot
 Legal name, trade name, licence authority and number, mainland or
 free zone. One line on what the business sells and to whom.
 Decision-maker, day-to-day contact, named approver, languages each
 prefers. Service lines contracted and the contract start date.
+Markets served (emirates, cities, other countries) and the languages
+the customers use; the strategist and the SEO audit read both.
 
 ## 2. Business goal
 The goal in the client's words, then restated as number, baseline,
 target, date. Revenue or margin link: value of one customer, close
 rate, capacity ceiling. Mark any figure the client could not give.
 
-## 3. Marketing objective and KPI tree
-One objective per goal. North-star KPI, two to four driver KPIs, the
-cost-per-result ceiling, and the lead definition the client accepts.
+## 3. Goal, target, ceiling, lead definition
+The client's goal in their terms: number, baseline, target, date. The
+cost ceiling per result they set and the lead definition they accept
+(what counts, what does not). No KPI tree: the marketing strategy
+owns it and the measurement plan maps it to data.
 
 ## 4. Budget
 Media budget per month, agency fee, currency, who pays platforms.
@@ -47,7 +61,8 @@ route for content and who can veto.
 
 ## 9. Channels and history
 What ran before, results the client claims, accounts that exist,
-what was never tried and why.
+what was never tried and why. Conversion events the client already
+tracks (name, tool, what fires it, last verified); mark "none" if so.
 
 ## 10. Baseline
 Date taken, source and window for each number, tracking sanity-check
@@ -57,11 +72,13 @@ results, gaps that block measurement (see baseline-snapshot).
 Sector permits and approval numbers held or outstanding, claims
 restrictions, seasonality, capacity limits, blackout dates.
 
-## 12. Risks and open items
-Flags from the risk framework with owner and due date. Open
-questions the strategist must not assume away.
+## Open items
+| Item | Owner | Due |
+| <risk flag, open question or dependency> | <name or agent> | <date> |
 
-## 13. Hand-off notes
-What strategist, analyst and project manager each need first, and
-the date work can start.
+## Hand-off
+| To | What they do next | By |
+| marketing-strategist | <first read and open questions> | <date> |
+| marketing-analyst | <baseline, tracking repairs> | <date> |
+| project-manager | <start date, dependencies, fixed dates> | <date> |
 ```

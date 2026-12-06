@@ -31,8 +31,9 @@ conditions": book a call with the decider before scoping [judgment].
    unrealistic as stated [judgment].
 
 If the client gave no cost ceiling, derive one: break-even cost per
-customer = first-year gross profit per customer; target no more than
-a third of it for a lead-to-customer path of weeks, no more than a
+customer = first-year contribution per customer (method and
+definitions in the measurement pack, file unit-economics); target no
+more than a third of it for a lead-to-customer path of weeks, no more than a
 half where repeat purchase is strong [judgment]. Then convert to cost
 per lead by multiplying by the lead-to-customer rate the client
 reports. If the client cannot report that rate, say so in the brief
@@ -49,11 +50,15 @@ and use the sector range only as an assumption, labelled.
   18,000 buys 400 jobs at the ceiling, short of 600. If all 380
   current jobs are organic, increment is 220 and coverage is 1.8.
   If half the 380 are already paid, coverage falls below 1. Ask for
-  the source split before accepting.
+  the source split before accepting. At 46 per cent of leads
+  becoming booked jobs, AED 45 per job is about AED 21 per lead.
 - Rimal Roastery: goal AED 400,000 a month at blended efficiency of
   at least 4. Total marketing spend allowed is AED 100,000; media is
   AED 35,000, so the constraint is the revenue, not the spend.
-  Check conversion rate and capacity of fulfilment before accepting.
+  Contribution before advertising is AED 53.59 an order, so break-even
+  return on ad spend is 2.58 and a blended 4 leaves about AED 55,000
+  a month after marketing at AED 400,000 revenue. Check conversion
+  rate and fulfilment capacity before accepting.
 - Tharwa Advisory: goal 25 qualified leads at no more than AED 900.
   Media AED 12,000 buys 13.3 at the ceiling; baseline is 8, mostly
   referral. 8 plus 13 is 21: short by about 4. Verdict: tight to

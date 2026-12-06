@@ -1,8 +1,20 @@
-# Example: onboarding-pack for Rimal Roastery (fictional)
+# Example: onboarding pack for Rimal Roastery (fictional)
 
-Version 1, 6 December 2026. Contact: Layla (founder, brand voice
-owner), Omar (operations). Kickoff: Wednesday 16 December 2026,
-11:00 Gulf Standard Time, 60 minutes, video call.
+```
+# Onboarding pack (`onboarding-pack`)
+
+- Client: Rimal Roastery
+- Version: v1, 2026-12-06
+- Author: `client-onboarding`
+- Status: in review
+- Built from: `client-brief` v1, `access-checklist` v1
+- Sign-off: `account-manager`, pending
+- Release: pending, level 1
+```
+
+Contact: Layla (founder, brand voice owner), Omar (operations).
+Kickoff: Wednesday 16 December 2026, 11:00 Gulf Standard Time, 60
+minutes, video call.
 
 ## Part A. Welcome message
 
@@ -54,17 +66,19 @@ escalation to the account manager.
 
 Pre-reads: draft brief, access status table (sent 14 December).
 
-## Part C. Project setup
+## Part C. Project setup and onboarding timeline
 
 Workspace `rimal-roastery`; folders `00-contract-and-scope` to
 `08-approvals`. Dashboards requested from the analyst: overview, Meta,
 email, revenue and returns by payment method (due 23 December).
-Communication: shared WhatsApp group, replies within four working
-hours, weekly Thursday note. Approvals: Layla approves creative; Omar
+Communication: shared WhatsApp group, weekly Thursday note. Agreed
+response times: agency replies within 4 working hours (urgent: 1
+hour, 9:00 to 18:00 Sunday to Thursday); client replies on approvals
+within 2 working days. Approvals: Layla approves creative; Omar
 approves offers and stock; silence for two working days triggers a
 call, never auto-approval.
 
-Timeline hand-off for the project manager: Klaviyo flows need
+Onboarding timeline for the project manager: Klaviyo flows need
 access by 18 December; Shopify collaborator request accepted by Omar
 by 18 December [S14]; Arabic page review before Ramadan; gifting
 campaign built for the December peak; fixed date: end-of-year
@@ -77,6 +91,19 @@ kickoff; baseline taken; tracking sanity check on orders and cash on
 delivery. Day 8 to 10: quick win: fix the welcome email flow and
 the missing Arabic checkout text. Day 11 to 14: first visible value:
 a clean dashboard with the baseline and the first email flow live.
-Meta learning needs about 50 events a week per campaign; at the
-current order value the budget supports one conversion campaign
-[S22][judgment].
+Learning-phase volumes and bidding behaviour are in the ppc-specialist
+pack (file bidding); with the current order value the budget supports
+one conversion campaign at first [judgment].
+
+## Open items
+
+| Item | Owner | Due |
+| Klaviyo access for flows | Omar | 18 Dec |
+| Shopify collaborator request approved [S14] | Omar | 18 Dec |
+| Arabic page review before Ramadan | Layla | 15 Jan |
+
+## Hand-off
+
+| To | What they do next | By |
+| project-manager | Build the plan from the timeline | 18 Dec |
+| account-manager | Chair kickoff; follow-up note | 16 Dec |

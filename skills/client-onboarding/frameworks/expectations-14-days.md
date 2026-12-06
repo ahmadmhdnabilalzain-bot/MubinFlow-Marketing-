@@ -7,26 +7,20 @@ which a decision is made.
 
 ## What platforms say about timing
 
-- Google Ads: the "Learning" status never lasts more than seven
-  days [S20]. For Target ROAS, Google says you typically need at
-  least 15 conversions in 30 days, and advises waiting at least two
-  weeks without changes at the start [S21].
-- Meta: delivery stabilises with a minimum of 50 events over a
-  seven-day period [S22]. Edits can restart learning [S22].
-- TikTok: volatility typically starts to fall after about 25
-  results or seven days; do not pause during learning [S23].
-- Search (SEO): Google says some changes take effect in hours, others
-  several months, and to wait a few weeks before judging [S24].
+Learning-phase volumes and bidding behaviour for Google, Meta, TikTok
+and LinkedIn are held by the ppc-specialist pack (file bidding). Use
+its figures when you explain learning to a client; do not quote your
+own. For search, Google says some changes take effect in hours, others
+several months, and to wait a few weeks before judging [S24].
 
 ## Turning that into a promise
 
-Budget feasibility: results needed to leave learning, times the cost
-per result, gives the minimum monthly budget for one campaign.
-Example: 50 events a week at AED 40 each is AED 2,000 a week; times
-4.3 weeks is AED 8,600 a month for one Meta optimisation target
-[judgment]. If
-the budget cannot fund that, say so and consolidate to fewer
-campaigns or a higher-volume event (a lead rather than a sale).
+Budget feasibility: results the platform needs to leave learning,
+from the ppc pack's figures, times the cost per result, gives the
+minimum monthly budget for one campaign. If the budget cannot fund
+that, say so and consolidate to fewer campaigns or a higher-volume
+event (a lead rather than a sale). The planning arithmetic is the
+ppc-specialist's; onboarding only flags the gap.
 
 ## Channel timelines to state (judgment ranges)
 
@@ -69,7 +63,7 @@ lowest approval needed, no dependence on strategy [judgment].
 
 ## Decision points to schedule at kickoff
 
-- Day 14: is tracking trusted? If no, pause spend increases.
+- Day 14: is tracking trusted? If no, hold spend increases.
 - Day 30: first performance read; keep, change or stop each test.
 - Day 60: is the goal still reachable at this budget? Re-run the
   ratio from the budget framework.
@@ -80,8 +74,8 @@ lowest approval needed, no dependence on strategy [judgment].
 - Client expects "results in two weeks" because a competitor said so.
   Reply with the platform's own learning wording and the decision
   dates; do not argue.
-- Optimising during learning and restarting it [S22]. Freeze edits for
-  a week unless something is broken.
+- Optimising during learning and restarting it (see the ppc pack).
+  Freeze edits for a week unless something is broken.
 - Kickoff slips and access arrives late; the 14 days start from the
   date access is verified, not the contract date. Say so in writing.
 - Reporting a vanity win (followers) as first value. Choose a win tied

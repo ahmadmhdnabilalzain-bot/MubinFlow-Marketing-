@@ -1,7 +1,20 @@
-# Example: client-brief for Sahaab Skin Clinic (fictional)
+# Example: client brief for Sahaab Skin Clinic (fictional)
 
-Version 1, 6 December 2026. Prepared by client-onboarding for the
-account manager. Labels: S stated, O observed, A assumed.
+```
+# Client brief (`client-brief`)
+
+- Client: Sahaab Skin Clinic
+- Version: v1, 2026-12-06
+- Author: `client-onboarding`
+- Status: in review
+- Built from: `proposal` v1
+- Sign-off: `account-manager`, pending
+- Client approval: Faisal (operations manager), pending, email
+  thread "brief v1 facts"
+- Release: pending, level 1
+```
+
+Labels: S stated, O observed, A assumed.
 
 ## 1. Snapshot
 
@@ -24,15 +37,20 @@ from the booking sheet for August to October 2026 (O). Split paid vs
 organic: unknown; Faisal to count by source from phone and WhatsApp
 logs by 11 December (A until then).
 
-## 3. Objective and KPI tree
+## 3. Goal, target, ceiling, lead definition
 
-- Objective: build a measurable booking pipeline for new patients.
-- North star: attended new-patient consultations, defined as a first
-  visit with a doctor, any channel, excluding repeat patients.
-- Drivers: booking requests (calls, WhatsApp, form), booking-to-
-  attended rate (S: 72 per cent attend; 48 per cent of those buy a
-  treatment; gross margin 60 per cent), cost per
-  booked consultation.
+- Goal: 95 new-patient consultations a month in six months, from 55
+  (S).
+- Cost ceiling: AED 260 per booked consultation (S).
+- Lead definition the client accepts: a booked consultation is a
+  confirmed slot with a name and a phone number; an attended
+  consultation is a first visit with a doctor; staff and repeat
+  patients do not count (S, Faisal).
+- Of booked consultations 72 per cent attend and 48 per cent of those
+  buy a treatment (fixture figures; the client confirmed them as
+  recent averages (S)). At the ceiling that is AED 361 per attended
+  consultation and AED 752 per treatment buyer; the unit economics
+  are worked in the measurement pack (file unit-economics).
 - Guardrail: no ad claim outside the list approved by Dr Reem.
 
 ## 4. Budget
@@ -92,27 +110,24 @@ slow on mobile (O).
 
 ## 11. Constraints and permits
 
-- Healthcare advertising needs the regulator's approval before it
-  runs; the facility must show the medical advertisement licence
-  number on its official accounts [S31]. Number: pending from Faisal.
-- Before-and-after images need a disclaimer and written patient
-  consent [S31]. No such images until consent forms exist.
+- Healthcare advertising rules are in the compliance pack (file
+  healthcare-advertising). Advertisement licence number: pending from
+  Faisal; no paid ads before it.
+- No before-and-after images until consent forms exist and the
+  compliance rules are checked.
 - A doctor reviews all medical content (S).
 
-## 12. Risks and open items
+## Open items
 
-1. Tracking broken for bookings (flag 1). Owner: marketing-analyst,
-   due 18 December.
-2. Permit number pending (flag 4). Owner: Faisal, due 11 December;
-   no paid ads before it.
-3. Slow lead reply (flag 6). Owner: Faisal; target under 30 minutes in
-   hours.
-4. Source split unknown (budget verdict conditional). Owner: Faisal,
-   11 December.
+| Item | Owner | Due |
+| Tracking broken for bookings (flag 1) | marketing-analyst | 18 Dec |
+| Permit number pending (flag 4); no paid ads before it | Faisal | 11 Dec |
+| Slow lead reply (flag 6); target under 30 minutes | Faisal | 11 Dec |
+| Source split unknown; budget verdict conditional | Faisal | 11 Dec |
 
-## 13. Hand-off notes
+## Hand-off
 
-Strategist: start with the source split and the claims list. Analyst:
-fix booking tracking first; add call and WhatsApp click events.
-Project manager: access dependencies (GBP manager role takes seven
-days to unlock [S9]); permit number gates any ad; first review day 14.
+| To | What they do next | By |
+| marketing-strategist | Start with the source split and claims list | 14 Dec |
+| marketing-analyst | Fix booking tracking; add call events | 18 Dec |
+| project-manager | GBP role waits 7 days [S9]; permit gates ads | 14 Dec |

@@ -34,8 +34,9 @@ days, ending in a proposal (S). Free zone licence, Dubai (S).
 ## Flags
 
 Tracking: unknown. Decision-maker: clear. Expectations: raised, a
-request to "guarantee". Permits: none needed. Data: CRM list never
-emailed; consent record unknown.
+request to "guarantee". Permits: none identified; open question for a
+person (the compliance pack has not researched this sector's rule).
+Data: CRM list never emailed; consent record unknown.
 
 ## Reasoning
 

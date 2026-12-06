@@ -1,16 +1,27 @@
 # Template: access-checklist
 
-Artifact id `access-checklist`. Producer: client-onboarding. Sign-off:
-account-manager. One row per platform or asset. The agency never
-records a password anywhere in this file.
+Producer: client-onboarding. Sign-off: account-manager. Readers:
+web-developer, marketing-analyst, ppc-specialist, seo-specialist,
+social-media-manager, crm-email-specialist. One row per platform or
+asset. The agency never records a password anywhere in this file.
+Blockers and risks are rows of Open items.
 
 ```
-# Access checklist: <client> (v<n>, <date>)
+# Access checklist (`access-checklist`)
+
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `client-onboarding`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `client-brief` v<n>
+- Sign-off: `account-manager`, <YYYY-MM-DD>
+- Release: <person>, <YYYY-MM-DD>, level <n> | standing release <name>
 
 ## Rules for this client
 Who grants access (name, role, backup). Who owns each asset. Whether
-the client has multi-factor sign-in on the owner login. Date by which
-all access must be in place for the plan to hold.
+the owner logins use multi-factor sign-in. Date by which all access
+must be in place for the plan to hold.
 
 ## Platform access
 One block per platform:
@@ -21,7 +32,6 @@ One block per platform:
 - Level requested and why that level is the least that works.
 - Agency identifier supplied to the client (ID, email, request code).
 - Status: not asked, asked on <date>, granted <date>, blocked.
-- Blocker and owner of the blocker.
 - Verified by: what you checked after the grant (can see data, can
   create a draft, cannot see billing).
 
@@ -40,4 +50,12 @@ route used" with the date. Never the credential.
 
 ## Offboarding
 How and by whom each grant is removed at the end of the contract.
+
+## Open items
+| Item | Owner | Due |
+| <blocker or missing asset> | <name or agent> | <date> |
+
+## Hand-off
+| To | What they do next | By |
+| <role that consumes the access> | <first task using it> | <date> |
 ```

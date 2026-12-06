@@ -28,8 +28,8 @@ sharing screens see
 
 ## E-signature (DocuSign or similar)
 
-- Use: after the account manager releases the contract and scope pack,
-  the agent sends it unchanged for signature, then tracks status.
+- Use: once a person has released the contract and scope pack, the
+  agent sends it unchanged for signature, then tracks status.
 - API: create an envelope from a template, receive status webhooks,
   default request limit of 3,000 per hour per account [S49].
 - Pitfalls: signer identity versus licence signatory; save the audit
@@ -79,6 +79,6 @@ owner token.
 
 - Tool sprawl. One tool per job.
 - Automation sending the welcome mail or access requests before the
-  account manager's release. The contract send itself waits only for
-  that release; the scope check runs after it, and work starts when
+  person's release. The contract send itself waits only for that
+  release; the scope check runs after it, and work starts when
   both are done.
