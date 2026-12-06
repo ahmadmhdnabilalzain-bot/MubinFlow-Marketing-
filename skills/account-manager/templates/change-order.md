@@ -16,24 +16,24 @@ client. Work starts only after client approval is on record. Process:
 - Built from: `proposal` v<n>, `roadmap-90d` v<n>, `work-request` v<n>
 - Sign-off: `managing-director`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
-- Release: person and date, level <n>
+- Release: who, YYYY-MM-DD, level <n>
 
 ## Request
-What the client asked, quoted, with date and channel, and the scope line it
-falls outside.
+What the client asked, quoted, with date (YYYY-MM-DD) and channel; the scope
+line it falls outside, quoted.
 
 ## Change
-What is added, removed or moved: deliverables, hours, price (AED), dates
+What is added, removed or moved: deliverables; hours; price (AED); dates
 (YYYY-MM-DD). Hours at the rate card, with the arithmetic.
 
 ## Effect
-On the schedule (the Project Manager), on resources (the Operations Manager),
-on results or budget (the Performance Lead), on account margin (percentage
-points).
+Four labelled lines: schedule (dates moved); resources (hours, people);
+results or budget (AED); account margin (percentage points). Each a value,
+or "Not known:" and who will find out by when.
 
 ## Options
-Two or three for the client, each worded "we can do X if you do Y", with price
-and date.
+Two or three for the client, each worded "we can do X if you do Y", naming
+price (AED) and date (YYYY-MM-DD).
 
 ## Recommendation
 The option recommended and why, in the client's terms.
@@ -42,7 +42,8 @@ The option recommended and why, in the client's terms.
 | Item | Owner | Due |
 |---|---|---|
 One row for the client's decision, per dependency (assets, reviews) and for
-the invoice line to add.
+the invoice line to add. Owner is an agent id, `client` or a named person with
+role. Due is a date (YYYY-MM-DD) or a dash.
 
 ## Hand-off
 | To | What they do next | By |
