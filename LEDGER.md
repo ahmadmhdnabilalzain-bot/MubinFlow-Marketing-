@@ -330,3 +330,45 @@ closing:
 Not decided here, because they are the owner's: who the "person" is
 that releases, which platforms are connected first, where the agents
 run, what model spend is allowed, and which client is the pilot.
+
+## 4. The product concept (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-2.md`. What they settle:
+
+- The module is self-serve. A business attaches its logo, company
+  profile, trade licence and catalogue (with its social links and
+  website), sets one total budget that covers boosting and content
+  creation, may write notes, links its social accounts, and the module
+  plans and carries out its marketing as an agency would.
+- The client may ask to review before anything is scheduled; the
+  review is optional.
+- Two ways to buy it: on its own, or as a tab inside MubinFlow, where
+  what it spends also reaches the finance module.
+
+### 4a. The lead's reading, and what it changes (2026-12-06)
+
+- **Who "a person" is.** Stages 1 and 2 were written for an agency
+  with human staff between the agents and the client. In the product
+  there is no such staff: the person who approves and releases is the
+  client's own authorised user. The rules stay; the person changes.
+- **The review button is the release level.** Review on is level 1:
+  the client sees each plan and each batch of posts before it is
+  scheduled. Review off is level 2: the client has released a budget
+  and a plan once, and the module acts inside them. The total budget
+  is the limit of that standing release.
+- **Some things ask the client whatever the button says**: a reply to
+  a complaint or to a medical, legal or financial question; an advert
+  in a regulated sector; anything above the budget; anything about a
+  person's consent. This is the never-automatic list, unchanged.
+- **Showing work to the client inside the app is not a release.** It
+  is how the person is asked. A release is what reaches the public,
+  spends money, messages the client's customers or changes a live
+  account.
+- **Onboarding reads documents**, not a discovery call: the client
+  brief is drafted from what the client attaches and confirmed by the
+  client on one screen.
+
+Still the owner's to decide, asked once: how the budget is paid and
+by whom, which platforms are connected first and by which route, and
+what content the module may create at first.
