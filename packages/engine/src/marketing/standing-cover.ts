@@ -120,6 +120,9 @@ export function marketingKindStates(kind: string | null,
   return Array.isArray(words) && words.some((w) => must.includes(w));
 }
 
+/** Each platform word the kind lists must name the platform on its own:
+ * a record stating `platforms` and `channels` is matched on both. Any
+ * one of the item words may name the item. */
 function stated(i: MarketingFitInput, r: MarketingFitRecord): Fit {
   const hard = HARD.includes(i.cls.kind);
   const one = (words: string[], value: string | undefined, what: string,
@@ -133,8 +136,11 @@ function stated(i: MarketingFitInput, r: MarketingFitRecord): Fit {
     return list.length > 0 && !hit
       ? no(code, `The record does not name this ${what}.`) : null;
   };
-  return one(PLATFORM_WORDS, i.platform, "platform", "record-wrong-platform")
-    ?? one(ITEM_WORDS, i.item, "item", "record-wrong-item");
+  for (const w of PLATFORM_WORDS) {
+    const bad = one([w], i.platform, "platform", "record-wrong-platform");
+    if (bad) return bad;
+  }
+  return one(ITEM_WORDS, i.item, "item", "record-wrong-item");
 }
 
 function identity(i: MarketingFitInput, r: MarketingFitRecord): Fit {

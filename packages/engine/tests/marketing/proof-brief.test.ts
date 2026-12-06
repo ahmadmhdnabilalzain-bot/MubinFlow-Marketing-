@@ -25,6 +25,7 @@ const FLAG_AT = "2026-12-20T07:00:00Z";
 
 const states = fc.constantFrom({}, {}, {}, {}, { platforms: " , " },
   { platforms: "tiktok" }, { platforms: "instagram" },
+  { channels: "tiktok" }, { channels: " , " },
   { slots: ";" }, { slots: "slot-9" });
 const some = fc.constantFrom(false, false, false, true);
 const spoil = fc.constantFrom(null, null, null, null, null, null, null,
@@ -103,15 +104,15 @@ function fitting(rec: ReturnType<typeof record>, c: Class, level: number,
   amount: string, spent: string | undefined): boolean {
   const kind = MARKETING_STANDING_RELEASES.find((s) => s.id === c.standing)!;
   const must: readonly string[] = kind.mustState;
-  const says = (rec.states.platforms ?? "").split(/[,;]/)
-    .map((x) => x.trim().toLowerCase()).filter((x) => x !== "");
   const cap = rec.limits?.budgetCap;
   const total = Number(amount.replace(".", ""))
     + Number((spent ?? "0.00").replace(".", ""));
   return rec.kind === c.standing && rec.client === CLIENT
     && rec.status === "active" && TODAY >= rec.start && TODAY <= rec.end
     && rec.level <= level
-    && (!must.includes("platforms") || says.includes("instagram"))
+    && ["platforms", "channels"].every((w) => !must.includes(w)
+      || (rec.states[w] ?? "").split(/[,;]/).map((x) => x.trim()
+        .toLowerCase()).includes("instagram"))
     && (c.kind !== "paid" || (cap !== undefined
       && total <= Number(cap.replace(".", ""))));
 }

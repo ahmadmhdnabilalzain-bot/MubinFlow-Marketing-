@@ -171,11 +171,36 @@ describe("6. kinds that state no platform or no item", () => {
         code: "policy-fault" });
     });
   });
-  it("the two budget kinds that state no item are a fault for paid", () => {
-    const k = classBy((c) => c.kind === "paid"
-      && c.standing === "budget-and-bid-limits" && c.level2 === "standing");
-    expect(codeOf(marketingDecideAction(request(k)))).toBe("policy-fault");
+  it("the budget kinds are a fault for paid once stripped of a word", () => {
+    for (const id of ["budget-and-bid-limits", "budget-move-limits"]) {
+      const k = MARKETING_STANDING_RELEASES.find((x) => x.id === id) as
+        unknown as { mustState: string[] };
+      const was = [...k.mustState];
+      k.mustState = was.filter((w) => w !== "campaigns");
+      try {
+        const c = classBy((x) => x.kind === "paid" && x.standing === id
+          && x.level2 === "standing");
+        expect(codeOf(marketingDecideAction(request(c))))
+          .toBe("policy-fault");
+      } finally { k.mustState = was; }
+    }
   });
+  it("with the real data no in-product public or paid class is a fault",
+    () => {
+      for (const c of MARKETING_ACTION_CLASSES) {
+        if (!c.inProduct || (c.kind !== "public" && c.kind !== "paid")) {
+          continue;
+        }
+        for (const level of [0, 1, 2] as const) {
+          const cls = c as unknown as Class;
+          const r = marketingDecideAction(request(cls, { level,
+            ...(c.standing === null ? {} : { record: record(cls, {
+              level: MARKETING_STANDING_RELEASES.find((k) =>
+                k.id === c.standing)!.fromLevel }) }) }));
+          expect(codeOf(r), c.id).not.toBe("policy-fault");
+        }
+      }
+    });
   it("sent-to-people and live-change keep today's behaviour", () => {
     for (const kd of ["sent-to-people", "live-change"]) {
       const c = classBy((x) => x.kind === kd && x.level2 === "standing"
@@ -227,5 +252,43 @@ describe("11. the piece release is derived from the releases", () => {
   it("the host's own flag no longer counts", () => {
     const r = run([], { clientReleasedPiece: true });
     expect(r).toMatchObject({ ok: false });
+  });
+});
+
+describe("3c. a budget release is matched on platform and campaign", () => {
+  const c = classBy((x) => x.kind === "paid"
+    && x.standing === "budget-move-limits" && x.level2 === "standing");
+  const camp = uid(60);
+  const rec = (states: object) => record(c, { states: {
+    ...record(c).states, campaigns: camp, ...states } });
+  const ask = (states: object, own: object = {}) => marketingMayCarryOut(
+    carry(c, { level: 2, record: rec(states) }, { releases: [] },
+      { item: { type: "campaign", id: camp }, ...own }));
+  it("the shrunk counterexample: platforms says tiktok, channels says "
+    + "instagram", () => {
+    const states = { platforms: "tiktok", channels: "instagram" };
+    expect(codeOf(marketingDecideAction(request(c, { level: 2,
+      record: rec(states), item: camp })))).toBe("record-wrong-platform");
+    expect(ask(states)).toMatchObject({ ok: false });
+  });
+  it("is allowed only when platforms, channels and the campaign all name "
+    + "the action's", () => {
+    const good = { platforms: "instagram", channels: "instagram" };
+    expect(ask(good)).toMatchObject({ ok: true, via: "decision" });
+    expect(ask({ ...good, channels: "tiktok" }).ok).toBe(false);
+    expect(ask({ ...good, platforms: "tiktok" }).ok).toBe(false);
+    expect(ask({ ...good, campaigns: uid(61) }).ok).toBe(false);
+  });
+  it("a budget-and-bid-limits record: platform and campaign both", () => {
+    const k = classBy((x) => x.kind === "paid"
+      && x.standing === "budget-and-bid-limits" && x.level2 === "standing");
+    const r = (states: object) => record(k, { states: {
+      ...record(k).states, campaigns: camp, ...states } });
+    const go = (states: object) => marketingMayCarryOut(carry(k,
+      { level: 2, record: r(states) }, { releases: [] },
+      { item: { type: "campaign", id: camp } }));
+    expect(go({ platforms: "instagram" }).ok).toBe(true);
+    expect(go({ platforms: "tiktok" }).ok).toBe(false);
+    expect(go({ campaigns: uid(62) }).ok).toBe(false);
   });
 });
