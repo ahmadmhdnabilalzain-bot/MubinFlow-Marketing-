@@ -40,10 +40,11 @@ export const frame = (id, signOff = 'signer-pack') => [
 ].join('\n');
 
 // A finished example of the `brief` artifact, matching its template.
-export const example = () => [
-  '# Example (`brief`)', '', '- Client: Fixture Co',
+export const example = (id = 'brief', signOff = 'signer-pack') => [
+  `# Example (\`${id}\`)`, '', '- Client: Fixture Co',
   '- Version: v1, 2026-12-06', '- Author: `role-pack`', '- Status: draft',
-  '- Sign-off: `signer-pack`, 2026-12-06', '', '## Summary', 'Text.', '',
+  ...(signOff ? [`- Sign-off: \`${signOff}\`, 2026-12-06`] : []),
+  '', '## Summary', 'Text.', '',
   '## Open items', '| Item | Owner | Due |', '', '## Hand-off',
   '| To | What they do next | By |', '',
 ].join('\n');
@@ -64,7 +65,8 @@ const skill = (id, links) => [
 
 const ROLE_FILES = ['playbooks/one.md', 'playbooks/two.md',
   'frameworks/one.md', 'templates/brief.md', 'examples/one.md',
-  'examples/finding.md', 'checklists/one.md', 'uae.md', 'tools.md',
+  'examples/finding.md', 'templates/plain.md', 'examples/plain.md',
+  'checklists/one.md', 'uae.md', 'tools.md',
   'sources.md'];
 
 function scenarios(n) {
@@ -94,6 +96,8 @@ export function build() {
   role('playbooks/one.md', '# One\n\nA fact. [S1]\n');
   role('templates/brief.md', frame('brief'));
   role('examples/one.md', example());
+  role('templates/plain.md', frame('plain', null));
+  role('examples/plain.md', example('plain', null));
   role('uae.md', '# UAE\n\nA fact. [S2]\n');
   role('sources.md', sources());
   write('evals/role-pack/scenarios.md', scenarios(8));
