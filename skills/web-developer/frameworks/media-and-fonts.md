@@ -66,13 +66,15 @@ agent environment), 2026-12-06.
 ## Arabic fonts
 
 - Arabic font files are larger than Latin ones because of shaping
-  tables and many glyph forms; budget 40 to 120 KB per weight for
-  WOFF2 and measure the real file. [judgment]
+  tables and many glyph forms. The font budget is the one in the
+  [performance budget](performance-budget.md): 60 KB on a landing
+  page and 100 KB on a store page, for the whole Arabic and Latin pair
+  at two weights, as WOFF2. Measure the real files against it.
 - Candidates on Google Fonts include Cairo (Arabic with Latin, variable
   axes), Noto Naskh Arabic, Tajawal and IBM Plex Sans Arabic. [S42]
   Their file sizes were not confirmed; download and measure.
 - Limit to two weights: regular (400) and bold (600 or 700). Every
-  extra weight is another 40 KB or more. [judgment]
+  extra weight spends budget you do not have.
 - Self-host the font files (fewer origins) with long `Cache-Control`
   on hashed filenames: `public, max-age=31536000, immutable`; HTML
   gets `no-cache`. [S40] Self-hosting alone is not faster; pair it
