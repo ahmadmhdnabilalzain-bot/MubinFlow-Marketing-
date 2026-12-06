@@ -22,7 +22,8 @@ strategy free to be made well. You do not rewrite another discipline.
 5. [ ] Where two assessments disagree, the order is given with a reason
        (for example fix the page before sending people to it); no
        contradiction is left in the text.
-6. [ ] The tiers set no target and name no expected return; what each
+6. [ ] Each tier carries its own targets, the engine's rows with their
+       basis, stated as targets; none guarantees a return; what each
        leaves out is a real choice, not an arbitrary cut.
 7. [ ] `notDoing` agrees with the dossier's constraints (for example
        freshness, regulated claims, confidential client names).

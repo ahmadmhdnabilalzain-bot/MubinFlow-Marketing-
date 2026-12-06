@@ -33,6 +33,7 @@ import {
   MarketingExpertChoice, MarketingExpertUse,
   MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
   marketingPublicAccountKey, marketingPublicPostKey,
+  MarketingGrowthTargets, MarketingPublishedFigures,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -126,6 +127,11 @@ export const MARKETING_COLLECTIONS = {
     marketingPublicAccountKey),
   "public-post": def(MarketingPublicPost, marketingPublicPostKey),
   "public-use": def(MarketingPublicUse, (r) => r.task),
+  // The machine's targets for a period: the plan and the tiers show
+  // these rows. Published figures: operator data, like the cost table.
+  targets: def(MarketingGrowthTargets, (r) => r.period),
+  "published-figures": def(MarketingPublishedFigures,
+    (r) => String(r.version)),
 } as const;
 
 /** The name of a collection. */
