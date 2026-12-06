@@ -1,20 +1,22 @@
 import { describe, expect, it } from "vitest";
+import { MarketingRegulatedSectors } from "@payroll/contract";
 import {
-  MarketingRegulatedTable, marketingRegulatedFromLicence,
+  marketingRegulatedFromLicence,
 } from "../../src/marketing/regulated";
 
 const TABLE = {
+  version: 1,
   sectors: [
-    { sector: "pharmacy", advertising: "regulated",
-      terms: { en: ["pharmacy", "medicine"], ar: ["صيدلية", "دواء"] } },
-    { sector: "real-estate", advertising: "regulated",
-      terms: { en: ["real estate", "property"], ar: ["عقار", "عقارات"] } },
-    { sector: "finance", advertising: "regulated",
-      terms: { en: ["bank", "loans"], ar: ["بنك", "قروض"] } },
-    { sector: "weapons", advertising: "prohibited",
-      terms: { en: ["firearms", "weapons"], ar: ["أسلحة", "سلاح"] } },
+    { id: "pharmacy", advertising: "regulated",
+      termsEn: ["pharmacy", "medicine"], termsAr: ["صيدلية", "دواء"] },
+    { id: "real-estate", advertising: "regulated",
+      termsEn: ["real estate", "property"], termsAr: ["عقار", "عقارات"] },
+    { id: "finance", advertising: "regulated",
+      termsEn: ["bank", "loans"], termsAr: ["بنك", "قروض"] },
+    { id: "weapons", advertising: "prohibited",
+      termsEn: ["firearms", "weapons"], termsAr: ["أسلحة", "سلاح"] },
   ],
-  ordinary: { en: ["restaurant", "cafe", "clothing trade"],
+  ordinaryTerms: { en: ["restaurant", "cafe", "clothing trade"],
     ar: ["مطعم", "مقهى", "تجارة الملابس"] },
 };
 const run = (activities: unknown, table: unknown = TABLE) =>
@@ -24,19 +26,21 @@ const verdict = (a: unknown, table?: unknown) => {
   return r.ok ? r.overall : r.code;
 };
 
-describe("MarketingRegulatedTable", () => {
-  it("accepts the test table and refuses a bad one", () => {
-    expect(MarketingRegulatedTable.safeParse(TABLE).success).toBe(true);
+describe("the table is the contract's MarketingRegulatedSectors", () => {
+  it("accepts the test table and refuses others, with a code", () => {
+    expect(MarketingRegulatedSectors.safeParse(TABLE).success).toBe(true);
     const bad = [{ ...TABLE, extra: 1 },
       { ...TABLE, sectors: [{ ...TABLE.sectors[0], advertising: "maybe" }] },
-      { ...TABLE, sectors: [{ ...TABLE.sectors[0],
-        terms: { en: ["x"], ar: [] } }] },
-      { ...TABLE, sectors: [{ ...TABLE.sectors[0],
-        terms: { en: ["x"], ar: ["،،"] } }] },
-      { ...TABLE, sectors: [] }, { ...TABLE, ordinary: undefined }];
+      { ...TABLE, sectors: [{ ...TABLE.sectors[0], termsAr: [] }] },
+      { ...TABLE, sectors: [] }, { ...TABLE, ordinaryTerms: undefined }];
     for (const t of bad) {
-      expect(MarketingRegulatedTable.safeParse(t).success).toBe(false);
+      expect(MarketingRegulatedSectors.safeParse(t).success).toBe(false);
+      expect(verdict(["restaurant"], t)).toBe("invalid-table");
     }
+  });
+  it("answers prohibited as its own result, distinct from regulated", () => {
+    expect(verdict(["firearms dealer"])).toBe("prohibited");
+    expect(verdict(["bank"])).toBe("regulated");
   });
 });
 
@@ -118,8 +122,8 @@ describe("marketingRegulatedFromLicence", () => {
 });
 
 describe("one ordinary term never clears a whole activity", () => {
-  const T = { ...TABLE, ordinary: { en: [...TABLE.ordinary.en,
-    "general trading", "jewellery"], ar: [...TABLE.ordinary.ar] } };
+  const T = { ...TABLE, ordinaryTerms: { en: [...TABLE.ordinaryTerms.en,
+    "general trading", "jewellery"], ar: [...TABLE.ordinaryTerms.ar] } };
   it.each([
     "banking cafe", "restaurant, money lending",
     "general trading of gold bullion and jewellery",

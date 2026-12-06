@@ -14,32 +14,39 @@ export type MarketingArabicReadyCode =
   (typeof MARKETING_ARABIC_READY_CODES)[number];
 type Refused = MarketingRefusal<MarketingArabicReadyCode>;
 
-const Verdict = z.enum(["passed", "failed", "unsure"]);
 const Who = ["arabic-editor", "maker", "client", "operator"] as const;
 const Text = z.string().max(200_000);
-const Review = z.discriminatedUnion("present", [
-  z.strictObject({ present: z.literal(false) }),
-  z.strictObject({ present: z.literal(true), by: z.string().max(80),
-    verdict: Verdict })]);
-const Viewer = z.discriminatedUnion("present", [
-  z.strictObject({ present: z.literal(false) }),
-  z.strictObject({ present: z.literal(true),
-    result: z.enum(["answered", "not-applicable"]),
-    confidence: z.number().min(0).max(1), problemFound: z.boolean() })]);
+const unit = z.number().min(0).max(1);
+/** The fields of the contract's MarketingArabicReview the gate reads;
+ * the ids are checked against the contract's agent ids below, after
+ * normalising, so that two spellings of one id are one person. */
+const Review = z.looseObject({
+  author: z.string().max(80), reviewer: z.string().max(80),
+  verdict: z.enum(["passed", "failed", "unsure"]),
+  findings: z.array(z.string()).max(50) });
+/** The viewer's answer on the speech, as the contract's report gives it. */
+const Viewer = z.discriminatedUnion("result", [
+  z.looseObject({ question: z.literal("names-and-prices-said"),
+    result: z.literal("answered"), problemFound: z.boolean(),
+    confidence: unit }),
+  z.looseObject({ question: z.literal("names-and-prices-said"),
+    result: z.literal("not-applicable") })]);
 const Compare = z.strictObject({
-  passAt: z.number(), failAt: z.number(), maxDiffer: z.number(),
+  transcriptThresholds: z.strictObject({ pass: z.number(),
+    fail: z.number() }),
+  maxDiffer: z.number(),
   protectedTerms: z.array(z.string().max(300)).max(500),
   neverDiffer: z.array(z.string().max(100)).max(2000).optional() });
 const Speech = z.strictObject({
   transcript: Text.optional(), compare: Compare,
-  viewerMinConfidence: z.number().min(0).max(1), viewer: Viewer });
+  minViewerConfidence: unit, viewer: Viewer.optional() });
 const ReadyInput = z.strictObject({
   carriesArabic: z.boolean().optional(),
   texts: z.strictObject({ caption: Text.optional(),
     speechScript: Text.optional(),
     onScreen: z.array(Text).max(100).optional() }),
   brandSheetConfirmed: z.boolean().optional(),
-  author: z.string().max(80).optional(), review: Review.optional(),
+  review: Review.optional(),
   speech: Speech.optional(),
   lettering: z.strictObject({ setByRenderer: z.boolean(),
     confirmedOnFrames: z.boolean() }).optional(),
@@ -66,12 +73,15 @@ function checkWords(i: Input, add: Add): boolean {
       "The client has not confirmed the Arabic brand sheet.");
   }
   const r = i.review;
-  if (!r || !r.present) {
+  if (!r) {
     add("review-missing", "arabic-editor",
       "The Arabic editor has not reviewed.");
-  } else if (agentKey(r.by) === null || agentKey(i.author) === null) {
-    return false;
-  } else if (agentKey(r.by) === agentKey(i.author)) {
+    return true;
+  }
+  const [author, reviewer] = [agentKey(r.author), agentKey(r.reviewer)];
+  if (author === null || reviewer === null) return false;
+  if (r.verdict === "failed" && r.findings.length === 0) return false;
+  if (author === reviewer) {
     add("review-by-author", "arabic-editor",
       "The words were reviewed by their own author.");
   } else if (r.verdict === "unsure") {
@@ -88,8 +98,9 @@ function checkTranscript(script: string, s: NonNullable<Input["speech"]>,
     add("transcript-missing", "operator", "No transcript exists.");
     return;
   }
+  const { transcriptThresholds: t, ...rest } = s.compare;
   const r = marketingCompareTranscript({ script, transcript: s.transcript,
-    ...s.compare });
+    passAt: t.pass, failAt: t.fail, ...rest });
   if (!r.ok) {
     const none = r.code === "empty-transcript";
     add(none ? "transcript-missing" : "transcript-not-compared", "operator",
@@ -104,13 +115,13 @@ function checkTranscript(script: string, s: NonNullable<Input["speech"]>,
 
 function checkViewer(s: NonNullable<Input["speech"]>, add: Add) {
   const v = s.viewer;
-  if (!v.present) {
+  if (!v) {
     add("viewer-missing", "operator", "The viewer has not listened.");
   } else if (v.result === "not-applicable") {
     add("viewer-not-answered", "operator",
       "The viewer did not answer on the speech.");
   } else {
-    if (v.confidence < s.viewerMinConfidence) {
+    if (v.confidence < s.minViewerConfidence) {
       add("viewer-unsure", "client", "The viewer is not sure enough.");
     }
     if (v.problemFound) {
@@ -157,7 +168,7 @@ function ready(input: unknown) {
   const problems: MarketingArabicProblem[] = [];
   const add: Add = (what, who, message) =>
     problems.push({ what, who, message });
-  if (!checkWords(i, add)) return bad("A name is not an agent id.");
+  if (!checkWords(i, add)) return bad("The review is not valid.");
   if (speech) {
     if (i.speech) {
       checkTranscript(t.speechScript!, i.speech, add);
@@ -183,12 +194,15 @@ function ready(input: unknown) {
  * by part (caption, speech script, on-screen lines) and decides itself,
  * with `marketingCarriesArabic`, whether the piece carries Arabic: a
  * claim that says otherwise is refused. A piece with Arabic needs the
- * brand sheet confirmed and the Arabic editor's review (by an agent id
- * other than the author's, compared after trim, Unicode compatibility
- * form, lower case and removal of Arabic marks) passed. Arabic in the
+ * brand sheet confirmed and the Arabic editor's review (the contract's
+ * MarketingArabicReview: author and reviewer are agent ids, compared
+ * after trim, Unicode compatibility form, lower case and removal of
+ * Arabic marks, and must differ) passed. Arabic in the
  * speech script makes the speech check required: it runs the transcript
- * comparison itself and needs the viewer's answer, enough confidence and
- * no problem. Arabic on screen makes the lettering check required:
+ * comparison itself, with the operator's `transcriptThresholds` and
+ * `minViewerConfidence` passed in, and needs the viewer's answer on
+ * names-and-prices-said, enough confidence and no `problemFound`.
+ * Arabic on screen makes the lettering check required:
  * lettering set by the renderer and confirmed by a person on the frames.
  * Unless the client's `arabicCheck` is off, the client must have looked.
  * Anything unsure, failed or missing is not ready; the answer lists every

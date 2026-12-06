@@ -1,3 +1,4 @@
+import { MarketingRegulatedSectors } from "@payroll/contract";
 import { z } from "zod";
 import { marketingArabicNormalise } from "./arabic-normalise";
 import { marketingRefuse } from "./common";
@@ -14,23 +15,7 @@ type Refused = MarketingRefusal<MarketingRegulatedCode>;
 const MAX_ACTIVITIES = 200;
 const words = (s: string) => marketingArabicNormalise(s)
   .split(" ").filter((w) => w !== "");
-const term = z.string().max(200).refine((t) => words(t).length > 0,
-  { message: "a term must hold a word" });
-const terms = (min: number) => z.strictObject({
-  en: z.array(term).min(min).max(500), ar: z.array(term).min(min).max(500) });
-
-/** The table that marks sectors: for each sector, its terms in both
- * languages and whether advertising it is regulated or prohibited; and
- * the activities that are ordinary. Another unit holds the real data. */
-export const MarketingRegulatedTable = z.strictObject({
-  sectors: z.array(z.strictObject({
-    sector: z.string().min(1).max(80),
-    advertising: z.enum(["regulated", "prohibited"]),
-    terms: terms(1),
-  })).min(1).max(200),
-  ordinary: terms(0),
-});
-export type MarketingRegulatedTable = z.infer<typeof MarketingRegulatedTable>;
+type MarketingRegulatedTable = z.infer<typeof MarketingRegulatedSectors>;
 
 /** What one activity of the licence came to. */
 export type MarketingActivityVerdict = {
@@ -77,6 +62,8 @@ function starts(text: string[], t: string): number[] {
 }
 
 const both = (t: { en: string[]; ar: string[] }) => [...t.en, ...t.ar];
+const termsOf = (s: MarketingRegulatedTable["sectors"][number]) =>
+  [...s.termsEn, ...s.termsAr];
 const ATTACHED = ["\u0648", "\u0628", "\u0644", "\u0641", "\u0643"];
 
 /** Whether a word is a filler, alone or with attached particles (wa, ba,
@@ -101,7 +88,7 @@ function allCovered(text: string[], table: MarketingRegulatedTable,
   fillers: Set<string>): { covered: boolean; matched: string[] } {
   const done = new Array<boolean>(text.length).fill(false);
   const matched: string[] = [];
-  for (const t of both(table.ordinary)) {
+  for (const t of both(table.ordinaryTerms)) {
     for (const at of starts(text, t)) {
       const len = words(t).length;
       for (let k = at; k < at + len; k++) done[k] = true;
@@ -120,12 +107,12 @@ function readActivity(raw: unknown, index: number,
   const none = { index, sectors: [] as string[], matched: [] as string[] };
   if (text.length === 0) return { ...none, verdict: "unsure" };
   const hit = table.sectors.map((s) => ({ s,
-    got: both(s.terms).filter((t) => starts(text, t).length > 0) }))
+    got: termsOf(s).filter((t) => starts(text, t).length > 0) }))
     .filter((h) => h.got.length > 0);
   if (hit.length > 0) {
     const bad = hit.some((h) => h.s.advertising === "prohibited");
     return { index, verdict: bad ? "prohibited" : "regulated",
-      sectors: hit.map((h) => h.s.sector).sort(),
+      sectors: hit.map((h) => h.s.id).sort(),
       matched: hit.flatMap((h) => h.got) };
   }
   const c = allCovered(text, table, fillers);
@@ -178,7 +165,7 @@ function read(input: unknown) {
     return marketingRefuse("too-many-activities",
       "The licence lists too many activities to read.");
   }
-  const table = MarketingRegulatedTable.safeParse(p.data.table);
+  const table = MarketingRegulatedSectors.safeParse(p.data.table);
   if (!table.success) {
     return marketingRefuse("invalid-table", "The table is not valid.");
   }

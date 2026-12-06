@@ -6,14 +6,15 @@ const SCRIPT = "اشتر الان من متجر نور واحصل على خصم 
 const GOOD = {
   texts: { caption: "عرض خاص هذا الاسبوع", speechScript: SCRIPT,
     onScreen: ["خصم خاص"] },
-  brandSheetConfirmed: true, author: "copywriter",
-  review: { present: true, by: "arabic-editor", verdict: "passed" },
+  brandSheetConfirmed: true,
+  review: { author: "copywriter", reviewer: "arabic-editor",
+    verdict: "passed", findings: [] },
   speech: { transcript: SCRIPT,
-    compare: { passAt: 0.1, failAt: 0.4, maxDiffer: 3,
-      protectedTerms: ["نور"] },
-    viewerMinConfidence: 0.8,
-    viewer: { present: true, result: "answered", confidence: 0.9,
-      problemFound: false } },
+    compare: { transcriptThresholds: { pass: 0.1, fail: 0.4 },
+      maxDiffer: 3, protectedTerms: ["نور"] },
+    minViewerConfidence: 0.8,
+    viewer: { question: "names-and-prices-said", result: "answered",
+      confidence: 0.9, problemFound: false } },
   lettering: { setByRenderer: true, confirmedOnFrames: true },
   arabicCheck: true, clientHasLooked: true,
 };
@@ -33,7 +34,7 @@ describe("marketingArabicReady", () => {
     expect(r.ok && r.ready && r.says).toMatch(/no Arabic/);
   });
   it("lists everything missing, each with who must act", () => {
-    const r = marketingArabicReady({ texts: GOOD.texts, author: "copywriter",
+    const r = marketingArabicReady({ texts: GOOD.texts,
       lettering: { setByRenderer: false, confirmedOnFrames: false } });
     expect(problems(r).sort()).toEqual([
       "brand-sheet-unconfirmed:client", "client-has-not-looked:client",
@@ -41,26 +42,31 @@ describe("marketingArabicReady", () => {
       "review-missing:arabic-editor", "transcript-missing:operator",
       "viewer-missing:operator"].sort());
   });
+  const review = (author: string, reviewer: string, verdict = "passed",
+    findings: string[] = []) => ({ author, reviewer, verdict, findings });
   it("refuses a review by the author itself, however it is written", () => {
-    for (const by of ["copywriter", "Copywriter", " copywriter ",
+    for (const reviewer of ["copywriter", "Copywriter", " copywriter ",
       "ＣＯＰＹＷＲＩＴＥＲ", "COPYWRITER"]) {
-      expect(problems(ready({ review: { present: true, by,
-        verdict: "passed" } }))).toEqual(["review-by-author:arabic-editor"]);
+      expect(problems(ready({ review: review("copywriter", reviewer) })))
+        .toEqual(["review-by-author:arabic-editor"]);
     }
-    expect(problems(ready({ author: " Arabic-Editor " }))).toEqual(
-      ["review-by-author:arabic-editor"]);
+    expect(problems(ready({ review: review(" Arabic-Editor ",
+      "arabic-editor") }))).toEqual(["review-by-author:arabic-editor"]);
   });
   it("refuses names that are not agent ids, however they compare", () => {
-    for (const [author, by] of [["Maker", "maker"], ["علي", "عَلي"],
+    for (const [author, reviewer] of [["Maker", "maker"], ["علي", "عَلي"],
       ["  ", "arabic-editor"], ["copywriter", ""], ["maker ", "maker"]]) {
-      const r = ready({ author, review: { present: true, by,
-        verdict: "passed" } });
-      expect(r).toMatchObject({ ok: false, code: "invalid-input" });
+      expect(ready({ review: review(author!, reviewer!) }))
+        .toMatchObject({ ok: false, code: "invalid-input" });
     }
   });
+  it("refuses a failed review that names no findings", () => {
+    expect(ready({ review: review("copywriter", "arabic-editor", "failed") }))
+      .toMatchObject({ ok: false, code: "invalid-input" });
+  });
   it("refuses unsure and failed verdicts", () => {
-    const rv = (verdict: string) => problems(ready({ review: {
-      present: true, by: "arabic-editor", verdict } }));
+    const rv = (verdict: string) => problems(ready({ review: review(
+      "copywriter", "arabic-editor", verdict, ["p#1"]) }));
     expect(rv("unsure")).toEqual(["review-unsure:client"]);
     expect(rv("failed")).toEqual(["review-failed:maker"]);
   });
@@ -90,7 +96,22 @@ describe("marketingArabicReady", () => {
         ["viewer-found-problem:maker"]);
       expect(v({ result: "not-applicable" })).toEqual(
         ["viewer-not-answered:operator"]);
+      expect(ready({ speech: speech({ viewer: { question: "motion",
+        result: "answered", confidence: 1, problemFound: false } }) }))
+        .toMatchObject({ ok: false });
+      expect(problems(ready({ speech: speech({ viewer: undefined }) })))
+        .toEqual(["viewer-missing:operator"]);
     });
+  it("takes the operator's settings as arguments", () => {
+    const hi = speech({ minViewerConfidence: 0.95 });
+    expect(problems(ready({ speech: hi }))).toEqual(
+      ["viewer-unsure:client"]);
+    const strict = speech({ compare: { ...GOOD.speech.compare,
+      transcriptThresholds: { pass: 0, fail: 0.01 } },
+    transcript: SCRIPT.replace("الان", "الانا") });
+    expect(problems(ready({ speech: strict }))).toEqual(
+      ["transcript-failed:maker"]);
+  });
   it("needs the speech check when the script has Arabic", () => {
     const r = ready({ speech: undefined });
     expect(problems(r)).toEqual(["transcript-missing:operator",
@@ -130,8 +151,9 @@ describe("marketingArabicReady", () => {
       has() { throw new Error("boom"); },
       ownKeys() { throw new Error("boom"); } });
     for (const bad of [null, undefined, 5, "x", [], {}, thrower, proxy,
-      { ...GOOD, review: { present: true, by: "", verdict: "passed" } },
-      { ...GOOD, speech: speech({ viewerMinConfidence: 2 }) },
+      { ...GOOD, review: { author: "", reviewer: "", verdict: "passed",
+        findings: [] } },
+      { ...GOOD, speech: speech({ minViewerConfidence: 2 }) },
       { ...GOOD, extra: 1 }]) {
       expect(() => marketingArabicReady(bad)).not.toThrow();
       expect(marketingArabicReady(bad)).toMatchObject({ ok: false });
@@ -151,13 +173,14 @@ describe("marketingArabicReady", () => {
         const transcript = { same: SCRIPT, other: "ا ب ت ث ج ح خ د ذ",
           extra: SCRIPT + " شكرا لكم", none: undefined }[t];
         const r = marketingArabicReady({ texts: GOOD.texts,
-          brandSheetConfirmed: sheet, author: "copywriter",
-          review: present ? { present: true, by, verdict: rv }
-            : { present: false },
+          brandSheetConfirmed: sheet,
+          review: present ? { author: "copywriter", reviewer: by,
+            verdict: rv, findings: ["p#1"] } : undefined,
           speech: { transcript, compare: GOOD.speech.compare,
-            viewerMinConfidence: 0.8,
-            viewer: { present: true, result: res, confidence: conf,
-              problemFound: prob } },
+            minViewerConfidence: 0.8,
+            viewer: res === "answered" ? { question: "names-and-prices-said",
+              result: res, confidence: conf, problemFound: prob }
+              : { question: "names-and-prices-said", result: res } },
           lettering: { setByRenderer: onSet, confirmedOnFrames: onConf },
           arabicCheck: check, clientHasLooked: look });
         const good = sheet && onSet && onConf && present
