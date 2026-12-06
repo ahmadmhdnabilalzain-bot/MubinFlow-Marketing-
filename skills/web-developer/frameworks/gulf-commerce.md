@@ -11,23 +11,23 @@ Verified: 2026-12-06
 
 - **Cards** through a gateway licensed for the UAE. Options confirmed
   on their own pages: Telr (says it is regulated by the UAE Central
-  Bank; lists Apple Pay and Samsung Pay) [R53], PayTabs (lists the UAE;
-  Apple Pay, Samsung Pay, Tabby, Tamara) [R54], Stripe (UAE listed
-  among its supported countries) [R55]. Network International and
+  Bank; lists Apple Pay and Samsung Pay) [S89], PayTabs (lists the UAE;
+  Apple Pay, Samsung Pay, Tabby, Tamara) [S90], Stripe (UAE listed
+  among its supported countries) [S91]. Network International and
   Checkout.com UAE availability were not confirmed. [unverified]
 - **Wallets**: Apple Pay is available in the UAE per Apple's country
-  list. [R58] Samsung Pay: listed by Telr and PayTabs as a method. [R53]
-  [R54]
+  list. [S94] Samsung Pay: listed by Telr and PayTabs as a method. [S89]
+  [S90]
 - **Pay later**: Tabby (regulated by the UAE Central Bank; four
-  interest-free payments or monthly plans up to 12) [R56] and Tamara
+  interest-free payments or monthly plans up to 12) [S92] and Tamara
   (available in the UAE and KSA; plugins listed for Shopify and
-  WooCommerce; up to four instalments) [R57]. Show the instalment on the
+  WooCommerce; up to four instalments) [S93]. Show the instalment on the
   product page as well as checkout; shoppers decide there. [judgment]
 - **Cash on delivery (COD)**: Shopify: manual payment method, orders
   stay unpaid until marked paid; multi-currency manual payments need
-  Shopify Payments with international tools. [R44] WooCommerce: enable
+  Shopify Payments with international tools. [S80] WooCommerce: enable
   under offline payments, restrict by shipping method; orders remain
-  Processing until paid. [R52]
+  Processing until paid. [S88]
 
 ## COD controls
 
@@ -46,18 +46,18 @@ Rimal Roastery has COD at 28% of orders with high returns. Controls:
 ## Tax-inclusive prices
 
 - Shopify: Settings > Taxes and duties; choose to include tax in prices
-  and shipping rates; set per market in multi-market stores. [R45]
+  and shipping rates; set per market in multi-market stores. [S81]
 - WooCommerce: "Prices entered with tax" and "Display prices in the
   shop"; keep entry, shop display and cart or checkout display
-  consistent. [R51]
+  consistent. [S87]
 - Check a product page, the cart, checkout and the invoice email show
   the same total. Done when one order is identical in all four.
 
 ## Shipping integrations
 
-- Shipa: e-commerce delivery with COD or prepaid and REST APIs. [R59]
+- Shipa: e-commerce delivery with COD or prepaid and REST APIs. [S95]
 - Quiqup: fulfilment and same or next day delivery in Dubai and the
-  UAE, with tracking and developer docs. [R60]
+  UAE, with tracking and developer docs. [S96]
 - Aramex, SMSA, Emirates Post: could not be confirmed on official
   pages in this research; check each carrier's own plugin or API
   documents live. [unverified]
@@ -71,11 +71,11 @@ Rimal Roastery has COD at 28% of orders with high returns. Controls:
 - Default AED. Multi-currency only when a real second market exists
   (for example SAR), because rounding, refunds and tax rules add work.
   [judgment]
-- Shopify Markets covers local-currency pricing and translations. [R46]
+- Shopify Markets covers local-currency pricing and translations. [S82]
   Whether themes support right-to-left was not confirmed on the pages
   read; test the theme with Arabic. [unverified]
 - Shopify Payments lists the United Arab Emirates among supported
-  countries; supported currencies were not confirmed. [R43]
+  countries; supported currencies were not confirmed. [S79]
 - Keep one currency per order; show the currency code on every price
   (AED 138).
 

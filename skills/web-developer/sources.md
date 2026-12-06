@@ -1,5 +1,5 @@
 # Sources
-Retrieved pages only. Tags [R..] are in reg-1..reg-4.
+Pages opened and read on the retrieval date; n.d. = no date shown.
 ## S1
 - title: Web Vitals
 - publisher: web.dev (Google)
@@ -288,3 +288,915 @@ Retrieved pages only. Tags [R..] are in reg-1..reg-4.
 - retrieved: 2026-12-06
 - tier: P
 - supports: properties
+## S37
+- title: Optimize resource loading with the Fetch Priority API
+- publisher: web.dev
+- url: https://web.dev/articles/fetch-priority
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: fetchpriority and preload
+## S38
+- title: AVIF (Learn Images)
+- publisher: web.dev
+- url: https://web.dev/learn/images/avif
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: AVIF/WebP support
+## S39
+- title: Cloudflare Global Network
+- publisher: Cloudflare
+- url: https://www.cloudflare.com/network/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Dubai location
+## S40
+- title: HTTP caching
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Cache-Control
+## S41
+- title: Performance budgets 101
+- publisher: web.dev
+- url: https://web.dev/articles/performance-budgets-101
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: budget guidance
+## S42
+- title: Cairo specimen
+- publisher: Google Fonts
+- url: https://fonts.google.com/specimen/Cairo
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Cairo Arabic, variable (summary only)
+## S43
+- title: WCAG 2 Overview
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/standards-guidelines/wcag/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 2.2 backwards compatible; lists only 2.0/2.1/2.2
+## S44
+- title: W3C Accessibility Guidelines (WCAG) 3.0
+- publisher: W3C
+- url: https://www.w3.org/TR/wcag-3.0/
+- published: 2026-09-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: WCAG 3 is a draft only
+## S45
+- title: Understanding SC 1.4.3 Contrast (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 4.5:1 and 3:1 text thresholds
+## S46
+- title: Understanding SC 1.4.11 Non-text Contrast
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 3:1 for UI components and graphics
+## S47
+- title: The National Digital Accessibility Policy
+- publisher: UAE Legislation portal (policy by TDRA)
+- url: https://uaelegislation.gov.ae/en/policy/details/the-national-digital-accessibility-policy
+- published: 2024-03-18
+- retrieved: 2026-12-06
+- tier: P
+- supports: UAE policy scope, objectives, issue date
+## S48
+- title: Iconography (UAE Design System guidelines)
+- publisher: TDRA, UAE Design System
+- url: https://designsystem.gov.ae/guidelines/iconography
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: which icons to mirror in RTL
+## S49
+- title: CSS logical properties and values
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values
+- published: 2025-11-18
+- retrieved: 2026-12-06
+- tier: S
+- supports: logical property names and flow-relative values
+## S50
+- title: <bdi> HTML bidirectional isolate element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/bdi
+- published: 2026-08-28
+- retrieved: 2026-12-06
+- tier: S
+- supports: bdi use
+## S51
+- title: Localized Versions of your Pages
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/localized-versions
+- published: 2026-09-21
+- retrieved: 2026-12-06
+- tier: P
+- supports: hreflang, reciprocal links, x-default, code formats
+## S52
+- title: autocomplete HTML attribute
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete
+- published: 2026-08-27
+- retrieved: 2026-12-06
+- tier: S
+- supports: autocomplete tokens, link to WCAG 1.3.5
+## S53
+- title: inputmode HTML global attribute
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode
+- published: 2026-04-17
+- retrieved: 2026-12-06
+- tier: S
+- supports: inputmode values and limits
+## S54
+- title: <input type="tel">
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/tel
+- published: 2026-10-14
+- retrieved: 2026-12-06
+- tier: S
+- supports: tel input behaviour and attributes
+## S55
+- title: Declaring language in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-language-declarations
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: lang on html, per-phrase lang, IANA registry
+## S56
+- title: Numbering Systems
+- publisher: Unicode CLDR
+- url: https://cldr.unicode.org/translation/core-data/numbering-systems
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: arab and latn digit systems exist; no UAE usage statement
+## S57
+- title: RTL Styling 101
+- publisher: Ahmad Shadeed (personal site)
+- url: https://rtlstyling.com/posts/rtl-styling/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: consistent numerals advice, icon flipping
+## S58
+- title: GA4 collection limits
+- publisher: Google
+- url: https://support.google.com/analytics/answer/9267744
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: event/param/user-property limits
+## S59
+- title: GA4 custom dimensions and metrics limits
+- publisher: Google
+- url: https://support.google.com/analytics/answer/10075209
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: quotas
+## S60
+- title: Server-side tagging
+- publisher: Google for Developers
+- url: https://developers.google.com/tag-platform/tag-manager/server-side
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: see title
+## S61
+- title: Preview and debug containers
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/6107056
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: see title
+## S62
+- title: Tag Manager API v2
+- publisher: Google for Developers
+- url: https://developers.google.com/tag-platform/tag-manager/api/v2
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: see title
+## S63
+- title: Recommended events
+- publisher: Analytics Help
+- url: https://support.google.com/analytics/answer/9267735
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: see title
+## S64
+- title: Measurement Protocol reference
+- publisher: Google for Developers
+- url: https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: see title
+## S65
+- title: DebugView
+- publisher: Analytics Help
+- url: https://support.google.com/analytics/answer/7201382
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: see title
+## S66
+- title: Offline conversion import with GCLID
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7012522
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: see title
+## S67
+- title: Google Ads Help article on offline import API change
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2998031
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: offline import moves to Data Manager API from 2026-06-15
+## S68
+- title: Conversion Linker
+- publisher: Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/7549390
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: see title
+## S69
+- title: About gad_* URL parameters
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/16193746
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: see title
+## S70
+- title: EEA consent requirements
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/13695607
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: see title
+## S71
+- title: fbp and fbc parameters
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/fbp-and-fbc
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: see title
+## S72
+- title: TikTok Events API deduplication
+- publisher: TikTok for Business
+- url: https://business-api.tiktok.com/portal/docs?id=1771100865818625
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: see title
+## S73
+- title: Tracking prevention
+- publisher: WebKit
+- url: https://webkit.org/tracking-prevention/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: see title
+## S74
+- title: Click to chat
+- publisher: WhatsApp FAQ
+- url: https://faq.whatsapp.com/5913398998672934
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: see title
+## S75
+- title: WordPress Releases
+- publisher: WordPress.org
+- url: https://wordpress.org/download/releases/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: current version, dates, cadence
+## S76
+- title: Hardening WordPress
+- publisher: developer.wordpress.org
+- url: https://developer.wordpress.org/advanced-administration/security/hardening/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: hardening steps
+## S77
+- title: Application Passwords Integration Guide
+- publisher: Make WordPress Core
+- url: https://make.wordpress.org/core/2020/11/05/application-passwords-integration-guide/
+- published: 2020-11-05
+- retrieved: 2026-12-06
+- tier: P
+- supports: application passwords
+## S78
+- title: Plugin directory
+- publisher: WordPress.org
+- url: https://wordpress.org/plugins/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: listing signals
+## S79
+- title: Shopify Payments supported countries
+- publisher: Shopify Help Center
+- url: https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: UAE listed
+## S80
+- title: Manual payment methods
+- publisher: Shopify Help Center
+- url: https://help.shopify.com/en/manual/payments/manual-payments
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: COD
+## S81
+- title: Including taxes in product prices
+- publisher: Shopify Help Center
+- url: https://help.shopify.com/en/manual/taxes/include-exclude-taxes.md
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: tax-inclusive
+## S82
+- title: Shopify Markets
+- publisher: Shopify Help Center
+- url: https://help.shopify.com/en/manual/international/markets
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: currencies, localisation
+## S83
+- title: Theme architecture
+- publisher: Shopify.dev
+- url: https://shopify.dev/docs/storefronts/themes/architecture
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: OS 2.0 structure
+## S84
+- title: Built for Shopify
+- publisher: Shopify.dev
+- url: https://shopify.dev/docs/apps/launch/built-for-shopify
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: app vetting
+## S85
+- title: WooCommerce releases
+- publisher: developer.woocommerce.com
+- url: https://developer.woocommerce.com/releases/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: version
+## S86
+- title: Update PHP and WordPress
+- publisher: WooCommerce.com
+- url: https://woocommerce.com/document/update-php-wordpress/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: requirements
+## S87
+- title: Setting up taxes
+- publisher: WooCommerce.com
+- url: https://woocommerce.com/document/setting-up-taxes-in-woocommerce/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: tax-inclusive
+## S88
+- title: Cash on delivery
+- publisher: WooCommerce.com
+- url: https://woocommerce.com/document/cash-on-delivery/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: COD
+## S89
+- title: Telr home
+- publisher: Telr
+- url: https://www.telr.com/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: methods, regulation
+## S90
+- title: PayTabs home
+- publisher: PayTabs
+- url: https://paytabs.com/en/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: countries, methods
+## S91
+- title: Stripe global
+- publisher: Stripe
+- url: https://stripe.com/global
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: UAE listed
+## S92
+- title: Tabby UAE
+- publisher: Tabby
+- url: https://www.tabby.ai/en-AE
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: instalments
+## S93
+- title: Tamara UAE
+- publisher: Tamara
+- url: https://tamara.co/en-AE
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: availability, plugins
+## S94
+- title: Apple Pay countries and regions
+- publisher: Apple Support
+- url: https://support.apple.com/en-ae/102775
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: UAE listed
+## S95
+- title: Shipa home
+- publisher: Shipa
+- url: https://shipa.com/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: COD, REST APIs
+## S96
+- title: Quiqup home
+- publisher: Quiqup
+- url: https://www.quiqup.com/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: fulfilment
+## S97
+- title: Bitrix24 local webhooks
+- publisher: Bitrix24
+- url: https://apidocs.bitrix24.com/local-integrations/local-webhooks.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: inbound webhook
+## S98
+- title: ae Domain Name Policy AEDA-POL-007 v1.1 (Domain Name Eligibility)
+- publisher: TDRA / .aeDA
+- url: https://tdra.gov.ae/-/media/aeda/Policies/ae-policies/English/Domain_Name_Policy-EN.ashx
+- published: 2010-09-22
+- retrieved: 2026-12-06
+- tier: P
+- supports: ae, co.ae, net.ae eligibility
+## S99
+- title: FAQ
+- publisher: TDRA (.aeDA)
+- url: https://tdra.gov.ae/en/aeda/faq
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: registrars, resellers, WHOIS query limit
+## S100
+- title: About The National Domain Name (.ae)
+- publisher: TDRA
+- url: https://tdra.gov.ae/en/aeda/about-us/about-ae
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: registry description, 1 to 5 year terms
+## S101
+- title: Accredited Registrars
+- publisher: TDRA (.aeDA)
+- url: https://tdra.gov.ae/en/aeda/accredited-registrars
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: registrar list
+## S102
+- title: ae Domain Delegation Data
+- publisher: IANA
+- url: https://www.iana.org/domains/root/db/ae.html
+- published: 2021-10-19
+- retrieved: 2026-12-06
+- tier: P
+- supports: manager, WHOIS server, DNSSEC status snapshot
+## S103
+- title: VAT registration service
+- publisher: UAE Federal Tax Authority
+- url: https://tax.gov.ae/en/services/vat.registration.aspx
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: AED 375,000 and 187,500 thresholds
+## S104
+- title: VAT registration (taxes section)
+- publisher: UAE Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/vat/registration.aspx
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 5% rate (calculator label only)
+## S105
+- title: Data protection laws
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: PDPL consent, cross-border mention, in-force date
+## S106
+- title: Consumer Protection and Commercial Control Legislations
+- publisher: Ministry of Economy
+- url: https://www.moet.gov.ae/en/consumer-protection-legislations
+- published: 2026-12-04
+- retrieved: 2026-12-06
+- tier: P
+- supports: Law 15/2020, Decision 66/2023, amendments
+## S107
+- title: Porting Numbers
+- publisher: TDRA
+- url: https://tdra.gov.ae/en/consumer-tool-hub/topics/porting-numbers
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: mobile and fixed prefixes
+## S108
+- title: Regulatory Policy, National Numbering Plan v5.3
+- publisher: TDRA
+- url: https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/National-Number-Plan-pdf.ashx
+- published: 2015-06-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: escape digit 0, mobile 05Z format
+## S109
+- title: United Arab Emirates (country code +971), communication of
+- publisher: ITU
+- url: https://www.itu.int/itudoc/itu-t/number/u/are/74497_ww9.doc
+- published: 2006-09-07
+- retrieved: 2026-12-06
+- tier: P
+- supports: +971, 9-digit mobile
+## S110
+- title: The seven emirates
+- publisher: UAE Government portal
+- url: https://u.ae/en/about-the-uae/the-seven-emirates
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: emirates list
+## S111
+- title: Email sender guidelines
+- publisher: Google
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: bulk sender rules
+## S112
+- title: Sender best practices
+- publisher: Yahoo
+- url: https://senders.yahooinc.com/best-practices/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Yahoo requirements
+## S113
+- title: RFC 9989 DMARC and RFC 9990 DMARC Aggregate Reporting
+- publisher: IETF / RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc9989
+- published: 2026-05
+- retrieved: 2026-12-06
+- tier: P
+- supports: DMARC syntax, obsoletes RFC 7489. (RFC 9989 read to character
+## S114
+- title: Understanding the Risk Scale: 6-month SSL/TLS validity starts
+- publisher: Sectigo
+- url: https://www.sectigo.com/blog/200-day-ssl-certificate-expiration-risk
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: SC-081v3 schedule. Also opened: https://cabforum.org/working-
+## S115
+- title: FAQ
+- publisher: Let's Encrypt
+- url: https://letsencrypt.org/docs/faq/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 90-day and six-day certificates
+## S116
+- title: HSTS Preload List
+- publisher: Chromium project (hstspreload.org)
+- url: https://hstspreload.org/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: preload rules
+## S117
+- title: CNAME flattening, and CAA records
+- publisher: Cloudflare
+- url: https://developers.cloudflare.com/dns/cname-flattening/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: CNAME flattening, CAA
+## S118
+- title: TTL (Glossary)
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Glossary/TTL
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: TTL definition. Also
+## S119
+- title: AWS service endpoints
+- publisher: Amazon Web Services
+- url: https://docs.aws.amazon.com/general/latest/gr/rande.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: me-central-1
+## S120
+- title: List of Azure regions
+- publisher: Microsoft
+- url: https://learn.microsoft.com/en-us/azure/reliability/regions-list
+- published: 2026-11-22
+- retrieved: 2026-12-06
+- tier: P
+- supports: UAE North, UAE Central
+## S121
+- title: Manage instance locations (Cloud SQL for MySQL)
+- publisher: Google Cloud
+- url: https://docs.cloud.google.com/sql/docs/mysql/locations
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Doha, Dammam; no UAE region listed there
+## S122
+- title: Cloudflare network
+- publisher: Cloudflare
+- url: https://www.cloudflare.com/network/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Dubai listed
+## S123
+- title: Content Security Policy (CSP)
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: CSP, frame-ancestors
+## S124
+- title: Practical implementation guide: CSP
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/CSP
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: strict CSP, meta limits
+## S125
+- title: Strict-Transport-Security
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: HSTS values
+## S126
+- title: Set-Cookie
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: cookie flags
+## S127
+- title: Subresource Integrity
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: SRI
+## S128
+- title: HTTP Observatory
+- publisher: MDN/Mozilla
+- url: https://developer.mozilla.org/en-US/observatory
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Observatory description
+## S129
+- title: Server-side validation (Turnstile)
+- publisher: Cloudflare
+- url: https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: siteverify
+## S130
+- title: Turnstile plans
+- publisher: Cloudflare
+- url: https://developers.cloudflare.com/turnstile/plans/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: free limits
+## S131
+- title: reCAPTCHA FAQ
+- publisher: Google
+- url: https://developers.google.com/recaptcha/docs/faq
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: quotas
+## S132
+- title: CSRF Prevention Cheat Sheet
+- publisher: OWASP
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: CSRF defences
+## S133
+- title: Google Search Central documentation updates (FAQ rich result)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/updates
+- published: 2026-05-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: FAQ removal
+## S134
+- title: Structured data policies
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: JSON-LD, guidelines
+## S135
+- title: Review snippet
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/review-snippet
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: self-serving reviews
+## S136
+- title: Redirects and Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/301-redirects
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: redirect types
+## S137
+- title: Consolidate duplicate URLs
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: canonical
+## S138
+- title: Robots.txt intro
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/robots/intro
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: robots vs noindex
+## S139
+- title: Build a sitemap
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: limits
+## S140
+- title: Localized versions (hreflang)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/localized-versions
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: hreflang
+## S141
+- title: JavaScript SEO basics
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: JS SEO
+## S142
+- title: Mobile-first indexing
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: mobile parity
+## S143
+- title: Optimize sunset
+- publisher: Google Optimize Help
+- url: https://support.google.com/optimize/answer/12979939
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: sunset date, partners
+## S144
+- title: GrowthBook JavaScript SDK
+- publisher: GrowthBook
+- url: https://docs.growthbook.io/lib/js
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: flicker note
+## S145
+- title: Core Web Vitals report
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9205520
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: CWV report
+## S146
+- title: Crawl Stats report
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9679690
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: crawl stats
+## S147
+- title: 503 Service Unavailable
+- publisher: MDN
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/503
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: maintenance
+## S148
+- title: Deploy overview
+- publisher: Netlify Docs
+- url: https://docs.netlify.com/deploy/deploy-overview/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: atomic deploys
+## S149
+- title: Rollbacks
+- publisher: Cloudflare Pages docs
+- url: https://developers.cloudflare.com/pages/configuration/rollbacks/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: rollback
+## S150
+- title: Detailed plugin guidelines
+- publisher: WordPress.org Plugin Handbook
+- url: https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: plugin vetting

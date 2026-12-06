@@ -66,10 +66,7 @@ The 2026-12-06 corrections added the `Acting alone` section in
 
 ## Source layout
 
-The standard caps `sources.md` at 300 lines, which fits 36 blocks. The
-pack cites 150 pages, so the 36 most cited are in `sources.md` (tags
-`[S..]`) and the other 114 are in `reg-1` to `reg-4` (tags `[R..]`),
-each in a file named `sources.md` in the same block format.
+`sources.md` holds all 150 cited pages as `[S..]` tags.
 
 ## What remains
 

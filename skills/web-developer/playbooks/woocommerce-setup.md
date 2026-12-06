@@ -10,9 +10,9 @@ and payment decisions.
 
 ## Facts
 
-- WooCommerce stable is 11.3.1 (listed 2026-11-19). [R49] The
+- WooCommerce stable is 11.3.1 (listed 2026-11-19). [S85] The
   requirements page recommends PHP 8.3+, MySQL 8.0+ or MariaDB 10.6+;
-  minimums for 11.x were not confirmed. [R50]
+  minimums for 11.x were not confirmed. [S86]
 - High-performance order storage (HPOS) keeps orders in dedicated
   tables, is on by default for new installs, and plugins must declare
   compatibility. [S32]
@@ -27,12 +27,12 @@ and payment decisions.
    store details are correct.
 2. **Taxes.** Set "Prices entered with tax" and "Display prices in the
    shop" consistently for the client's registration status (see
-   [Gulf commerce](../frameworks/gulf-commerce.md)). [R51]
+   [Gulf commerce](../frameworks/gulf-commerce.md)). [S87]
    Done when product, cart and checkout agree.
 3. **Payments.** Gateway plugin from a vetted provider with UAE
    support ([Gulf commerce](../frameworks/gulf-commerce.md)); Cash on
    Delivery under offline payments, limited to chosen shipping
-   methods; COD orders stay Processing until paid. [R52]
+   methods; COD orders stay Processing until paid. [S88]
 4. **Shipping.** Zones by emirate, rates or carrier plugin; delivery
    notes; cut-off times.
 5. **Checkout fields.** Remove postcode as required; add emirate,

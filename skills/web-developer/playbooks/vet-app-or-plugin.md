@@ -16,15 +16,15 @@ kept in the change log.
    and attack surface. [judgment]
 2. **Check source and health.**
    - WordPress: the plugin directory shows active installs as ranges,
-     the "tested with" version, ratings and the author. [R42] The
+     the "tested with" version, ratings and the author. [S78] The
      directory's rules require GPL-compatible code, no tracking without
      consent, no obfuscated code, no remote executable code from other
-     servers and no trialware. [R114] Reject when "tested with" lags the
+     servers and no trialware. [S150] Reject when "tested with" lags the
      current WordPress by more than two majors or the last update is over
      a year old. [judgment]
    - Shopify: the Built for Shopify badge shows the app met criteria on
      safety, performance, ease of use and usefulness, reviewed
-     yearly. [R48] Read reviews from stores in the Gulf for support
+     yearly. [S84] Read reviews from stores in the Gulf for support
      response and Arabic.
 3. **Check data.** What personal data does it collect, where is it
    sent, can it be switched off? Ask the compliance owner via the
@@ -56,7 +56,7 @@ Decline and escalate to the operations-manager when the add-on:
 Keep a register: URL, purpose, owner, date, consent category. A
 fixed-URL library can carry an `integrity` hash and `crossorigin`; the
 browser blocks a changed file. Tag-manager and pixel scripts change
-by design, so they cannot. [R91]
+by design, so they cannot. [S127]
 
 ## Failure modes
 

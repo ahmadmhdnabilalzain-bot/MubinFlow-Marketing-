@@ -141,8 +141,4 @@ Templates, examples, checklists, reference:
 - [Review](checklists/review.md): read when reviewing others' work.
 - [UAE specifics](uae.md): read when Arabic, phones, VAT, .ae, Gulf.
 - [Tools](tools.md): read when checking what a tool can do.
-- [Sources](sources.md): read when tracing a tag [S..].
-- [Register 1](reg-1/sources.md): read when tracing R1 to R29.
-- [Register 2](reg-2/sources.md): read when tracing R30 to R58.
-- [Register 3](reg-3/sources.md): read when tracing R59 to R87.
-- [Register 4](reg-4/sources.md): read when tracing R88 to R114.
+- [Sources](sources.md): read when tracing any tag [S..].

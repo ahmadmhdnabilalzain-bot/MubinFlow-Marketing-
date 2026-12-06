@@ -70,7 +70,7 @@ fonts), `measurement-plan`, access to hosting and tag manager.
   show it in the header on mobile. [judgment]
 - **Social proof, ratings**: only text the client supplied and can
   evidence; never show star markup from the site's own reviews
-  as structured data. [R99]
+  as structured data. [S135]
 - **Time-limited offers**: a countdown must be honest and server-set;
   ask the account-manager to confirm the offer's real end date.
 

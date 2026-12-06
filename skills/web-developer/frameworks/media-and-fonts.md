@@ -16,11 +16,11 @@ Verified: 2026-12-06
    background or injected by script, preload it. [S3]
 4. Add `fetchpriority="high"` to the one LCP image, at most two images
    per page. It is a hint, and preload alone does not raise priority.
-   [S3][R1]
+   [S3][S37]
 5. Serve several widths with `srcset` and `sizes`. A real example:
    a 480-wide file at 63 KB against 128 KB at 800 wide. [S7]
 6. Serve AVIF or WebP with a JPEG fallback via `picture`. AVIF is
-   supported in current Chrome, Firefox and Safari. [R2][S7]
+   supported in current Chrome, Firefox and Safari. [S38][S7]
 
 ```html
 <img src="hero-800.jpg" width="800" height="600" alt="Clinic reception"
@@ -69,13 +69,13 @@ agent environment), 2026-12-06.
   tables and many glyph forms; budget 40 to 120 KB per weight for
   WOFF2 and measure the real file. [judgment]
 - Candidates on Google Fonts include Cairo (Arabic with Latin, variable
-  axes), Noto Naskh Arabic, Tajawal and IBM Plex Sans Arabic. [R6]
+  axes), Noto Naskh Arabic, Tajawal and IBM Plex Sans Arabic. [S42]
   Their file sizes were not confirmed; download and measure.
 - Limit to two weights: regular (400) and bold (600 or 700). Every
   extra weight is another 40 KB or more. [judgment]
 - Self-host the font files (fewer origins) with long `Cache-Control`
   on hashed filenames: `public, max-age=31536000, immutable`; HTML
-  gets `no-cache`. [R4] Self-hosting alone is not faster; pair it
+  gets `no-cache`. [S40] Self-hosting alone is not faster; pair it
   with a CDN and HTTP/2. [S9]
 - Pair the Arabic face with a Latin face of similar x-height so mixed
   lines do not look uneven; ask the graphic-designer for the pair.

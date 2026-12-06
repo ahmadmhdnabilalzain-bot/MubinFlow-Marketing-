@@ -12,7 +12,7 @@ payment decisions from the client, `measurement-plan`.
 
 - Themes use the Online Store 2.0 structure: JSON templates containing
   sections, sections containing blocks, section groups for header and
-  footer, plus snippets. [R47]
+  footer, plus snippets. [S83]
 - Admin API versions are released quarterly (YYYY-MM), each supported
   for at least 12 months; the latest stable is 2026-10. [S28]
 - The old `checkout.liquid` is unsupported for the information,
@@ -28,12 +28,12 @@ payment decisions from the client, `measurement-plan`.
 
 1. **Settings first.** Store currency AED; timezone; tax-inclusive
    prices if the client sells to consumers
-   (Settings > Taxes and duties) [R45]; shipping zones by emirate;
+   (Settings > Taxes and duties) [S81]; shipping zones by emirate;
    policies pages (returns, shipping, privacy) from the client.
    Done when a test cart shows the VAT-inclusive total. See
    [Gulf commerce](../frameworks/gulf-commerce.md).
 2. **Payments**: Shopify Payments lists the United Arab Emirates among
-   supported countries [R43]; add pay-later and COD per Gulf commerce.
+   supported countries [S79]; add pay-later and COD per Gulf commerce.
    Done when each method completes a test order.
 3. **Theme.** Start from a maintained theme; duplicate the live theme
    before editing; work in a development theme via the CLI:
@@ -43,9 +43,9 @@ payment decisions from the client, `measurement-plan`.
 4. **Apps**: each app passes [vet an app](vet-app-or-plugin.md). The
    Built for Shopify badge means the app met published criteria on
    safety, performance, ease of use and usefulness, reviewed yearly; it
-   is a positive signal, not proof. [R48]
+   is a positive signal, not proof. [S84]
 5. **Languages and markets.** Use Markets for local pricing and
-   translated content. [R46] Whether the chosen theme supports right to
+   translated content. [S82] Whether the chosen theme supports right to
    left was not confirmed from documentation; test the theme with
    real Arabic before buying or committing. [unverified]
    Follow [bilingual RTL](bilingual-rtl-pages.md).

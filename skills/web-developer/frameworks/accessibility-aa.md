@@ -10,14 +10,14 @@ Verified: 2026-12-06
 
 - WCAG 2.2 is the W3C Recommendation of 12 December 2024; content
   that meets 2.2 also meets 2.1 and 2.0. WCAG 3.0 is a draft only.
-  [S10][R7][R8]
+  [S10][S43][S44]
 - New AA criteria in 2.2: 2.4.11 focus not obscured, 2.5.7 dragging
   movements, 2.5.8 target size (24 by 24 CSS px), 3.3.8 accessible
   authentication. 3.3.7 redundant entry and 3.2.6 consistent help are
   level A. 4.1.1 parsing was removed. [S10]
 - UAE: TDRA issued the National Digital Accessibility Policy on
   18 March 2024; the policy page covers websites, apps and digital
-  interfaces. [R11] The UAE Design System says the policy needs WCAG 2.1
+  interfaces. [S47] The UAE Design System says the policy needs WCAG 2.1
   AA at least for public services, and that 2.2 AA also meets that;
   how far it binds private marketing sites is not confirmed. [S12]
   Build to 2.2 AA anyway.
@@ -32,9 +32,9 @@ up 96% of detected errors. [S11] Fix them first.
 ## Checks, in order
 
 1. **Language**: `lang` on `<html>` (`en` or `ar`); phrases in
-   another language carry their own `lang`. [R19]
+   another language carry their own `lang`. [S55]
 2. **Contrast**: text 4.5:1, large text 3:1; UI components and icons 3:1
-   against neighbours. [R9][R10] Check brand colours before build; ask
+   against neighbours. [S45][S46] Check brand colours before build; ask
    the graphic-designer for an accessible alternative when a brand colour
    fails, and escalate if the client insists.
 3. **Alt text**: informative images say what matters; decorative images
@@ -43,7 +43,7 @@ up 96% of detected errors. [S11] Fix them first.
    can read; icon buttons need `aria-label`.
 5. **Labels**: every input has a visible `<label for>`; placeholder is
    not a label. Use valid `autocomplete` tokens (`given-name`, `email`,
-   `tel`); they also meet 1.3.5. [R16]
+   `tel`); they also meet 1.3.5. [S52]
 6. **Keyboard**: tab through the whole page. Focus visible, logical
    order, no trap, and focused items not hidden under a sticky header
    or cookie banner (2.4.11). [S10]
@@ -74,7 +74,7 @@ or TalkBack). Record what you used in the `qa-report`.
 ```
 
 Checked: valid HTML5 (`type="tel"`, `autocomplete` token `tel`).
-`inputmode` only hints the keyboard and enforces nothing. [R17][R18]
+`inputmode` only hints the keyboard and enforces nothing. [S53][S54]
 
 ## When the standard move is wrong
 

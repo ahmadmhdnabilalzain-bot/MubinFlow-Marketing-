@@ -30,22 +30,22 @@ evidence, and a `qa-report` section; the seo-specialist confirms.
 5. **Verify each type** with the rules in
    [schema and redirects](../frameworks/structured-data-redirects.md):
    - Redirects: permanent for moved pages (301 or 308); one hop; no
-     loops; the map tested in full. [R100]
+     loops; the map tested in full. [S136]
    - Canonicals: absolute URLs; signals, not commands; not used with
-     robots to dedupe. [R101]
+     robots to dedupe. [S137]
    - Robots: robots.txt blocks crawling, `noindex` blocks indexing;
-     do not disallow a page you need to be de-indexed. [R102]
-   - Sitemap: under 50,000 URLs and 50 MB each. [R103]
-   - hreflang: reciprocal, self-referencing, `x-default`. [R104]
+     do not disallow a page you need to be de-indexed. [S138]
+   - Sitemap: under 50,000 URLs and 50 MB each. [S139]
+   - hreflang: reciprocal, self-referencing, `x-default`. [S140]
    - Schema: JSON-LD matching visible content; valid in the Rich
-     Results Test. [R98][S36]
-   - JavaScript pages: key content in rendered HTML; real links. [R105]
-   - Mobile parity: same content and markup on mobile. [R106]
+     Results Test. [S134][S36]
+   - JavaScript pages: key content in rendered HTML; real links. [S141]
+   - Mobile parity: same content and markup on mobile. [S142]
 6. **Release** by [staging and rollback](../frameworks/staging-and-rollback.md),
    out of hours, with the restore point.
 7. **Post-release crawl.** Repeat the baseline crawl on live; diff
    against staging; check Search Console's crawl stats and coverage a
-   week later. [R110] Done when the live crawl equals the intended
+   week later. [S146] Done when the live crawl equals the intended
    state.
 8. **Report** to the seo-specialist: what changed, URLs affected,
    evidence, anything not done and why.
@@ -58,9 +58,9 @@ evidence, and a `qa-report` section; the seo-specialist confirms.
 - **Large migrations**: separate project; ask the operations-manager.
 - **FAQ markup requested**: FAQ rich results ended on 7 May 2026; tell
   the seo-specialist and offer on-page FAQ content without promising
-  rich results. [R97]
+  rich results. [S133]
 - **Review stars requested for the business's own reviews**: not
-  eligible for LocalBusiness or Organization; decline. [R99]
+  eligible for LocalBusiness or Organization; decline. [S135]
 
 ## Failure modes
 

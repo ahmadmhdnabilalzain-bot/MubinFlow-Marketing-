@@ -18,7 +18,7 @@ controls. Goes into the `landing-page-build` and `qa-report`.
    [judgment] Done when every field has a reason in the field map.
 2. **Use the right controls.** `type="tel"` for the phone, valid
    `autocomplete` tokens, visible labels; `inputmode` only hints the
-   keyboard. [R16][R17][R18]
+   keyboard. [S52][S53][S54]
 3. **Validate phones for the UAE.** Accept `05x xxx xxxx`,
    `+971 5x xxx xxxx` and `00971...`; strip spaces and dashes; store
    E.164 (`+9715xxxxxxxx`). See [UAE specifics](../uae.md). Done
@@ -51,7 +51,7 @@ controls. Goes into the `landing-page-build` and `qa-report`.
 
 - A click-to-chat link has the form `https://wa.me/<number>` with the
   number in full international format and no zeros, brackets, dashes
-  or plus sign; `?text=` carries a URL-encoded first message. [R38]
+  or plus sign; `?text=` carries a URL-encoded first message. [S74]
 - Example: `https://wa.me/971500000000?text=Hello%20Sahaab` (fictional
   number; checked that the format matches the WhatsApp help page).
 - Put campaign context into the pre-filled text in a short code, e.g.
@@ -74,7 +74,7 @@ controls. Goes into the `landing-page-build` and `qa-report`.
 - Zoho CRM: Insert Records API for Leads; up to 100 per call;
   `Last_Name` is required. [S35]
 - Bitrix24: inbound webhook, server side; it runs with the creator's
-  permissions. [R61]
+  permissions. [S97]
 - Other or none: email plus a spreadsheet queue, as a last resort.
 
 - HubSpot's embedded form exposes global form events; `setFieldValue`
@@ -86,7 +86,7 @@ controls. Goes into the `landing-page-build` and `qa-report`.
   email automations you have not agreed with the crm-email-specialist).
   [S35]
 - A Bitrix24 webhook URL contains a secret: keep it on the server,
-  prefer POST. [R61]
+  prefer POST. [S97]
 - Without a CRM (Sahaab Skin Clinic today): send to a shared mailbox
   and a Google Sheet through the server, tell the account-manager that
   the missing CRM is a risk, and keep the field map ready for the

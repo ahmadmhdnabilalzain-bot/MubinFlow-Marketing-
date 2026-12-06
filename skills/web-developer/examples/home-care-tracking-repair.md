@@ -34,7 +34,7 @@ Read each row as "check: result".
 4. Add hidden fields for gclid and UTMs, filled from first-party
    storage; send to the dispatcher's sheet; add the gclid so the
    ppc-specialist can import booked jobs later (offline import uses the
-   click ID and needs auto-tagging). [R30]
+   click ID and needs auto-tagging). [S66]
 5. Short form: name, mobile, service, area (four fields); the long form
    stays as an optional second step.
 6. Consent banner in English and Arabic with equal buttons; analytics

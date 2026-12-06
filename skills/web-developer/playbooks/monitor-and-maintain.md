@@ -16,8 +16,8 @@ and any alert.
 2. **Certificate expiry**: alert at 30 and 14 days. Public certificate
    lifetimes are shrinking: 200 days from 15 March 2026, 100 days from
    2027 and 47 days from 2029, per one secondary report of the
-   industry ballot; automate renewal. [R78] Let's Encrypt issues
-   90-day certificates. [R79]
+   industry ballot; automate renewal. [S114] Let's Encrypt issues
+   90-day certificates. [S115]
 3. **Domain expiry**: alert at 60 and 30 days.
 4. **Errors**: server error log and a front-end error report for
    scripts; alert on a rise.
@@ -27,7 +27,7 @@ and any alert.
 6. **Tracking**: a daily count of key events against the seven-day
    average; alert at a drop over 40%. [judgment]
 7. **Search Console**: crawl stats and Core Web Vitals reports.
-   [R109][R110]
+   [S145][S146]
 
 ## Weekly routine (30 minutes per site)
 
@@ -48,7 +48,7 @@ and any alert.
 3. **Contain**: roll back the last change if there was one in the last
    24 hours ([rollback](../frameworks/staging-and-rollback.md));
    maintenance page with HTTP 503 and `Retry-After` if the site must
-   be offline; send `no-store` so it is not cached. [R111]
+   be offline; send `no-store` so it is not cached. [S147]
 4. **Tell** the operations-manager immediately for revenue paths;
    the account-manager informs the client.
 5. **Fix** within [auto-fix limits](../frameworks/auto-fix-limits.md).

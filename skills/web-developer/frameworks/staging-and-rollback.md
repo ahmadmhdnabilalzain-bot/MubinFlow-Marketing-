@@ -38,7 +38,7 @@ only on a staging copy that nobody can reach.
 - Know the way back before you release. A rollback is a written step
   with a time estimate, not an intention.
 - Static or git-based hosts: redeploy the previous build. Many hosts
-  promote an earlier deployment instantly [R113][R112].
+  promote an earlier deployment instantly [S149][S148].
 - WordPress: restore files from backup and, only if the database
   changed, the database too. Restoring a database loses orders and leads
   made since the backup, so for a shop prefer reverting the code and
@@ -52,7 +52,7 @@ only on a staging copy that nobody can reach.
 ## Maintenance mode
 
 Return HTTP 503 with a `Retry-After` header while a site is down for
-work so search engines keep the pages [R111]. Keep it under a few
+work so search engines keep the pages [S147]. Keep it under a few
 hours; show a plain page with the WhatsApp number.
 
 ## Failure modes

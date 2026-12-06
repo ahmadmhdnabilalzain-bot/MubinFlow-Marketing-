@@ -37,7 +37,7 @@ numbers are starting points for a paid landing page on mobile
 
 The public starting point for the critical path is under 170 KB of
 compressed, minified resources, written for a 3G baseline; treat it as
-a floor to beat, not a target. [R5]
+a floor to beat, not a target. [S41]
 
 If a table row is cut off by your reader, read each row as
 "item: landing page figure, store page figure".

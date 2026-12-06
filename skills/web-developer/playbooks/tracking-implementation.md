@@ -37,15 +37,15 @@ dataLayer.push({ event: "generate_lead", form_id: "consult",
    Checked: ES2015 syntax. Push on the success response of the form,
    not on button click. Done when preview shows the push once.
 5. **Base tags.** Google tag and analytics config on all pages; Conversion
-   Linker if no Google tag is on every page. [R32] Done when page view
+   Linker if no Google tag is on every page. [S68] Done when page view
    fires once per page in preview.
 6. **Event tags.** One analytics event per plan row; recommended
    names where they fit (`generate_lead`, `purchase`,
-   `begin_checkout`). [R27] Event names up to 40 characters, 25
+   `begin_checkout`). [S63] Event names up to 40 characters, 25
    parameters per event, parameter values up to 100 characters.
-   [R22] Custom dimensions are limited to 50 event-scoped and 25
+   [S58] Custom dimensions are limited to 50 event-scoped and 25
    user-scoped on a standard property; register only the parameters a
-   report needs. [R23]
+   report needs. [S59]
 7. **Ad platform tags.** Each platform's page-view base and the lead
    or purchase event. For Meta pass an `eventID` for de-duplication
    when the server also sends the event. [S18] Standard events:
@@ -73,12 +73,12 @@ For each event:
 
 1. Open the tag manager preview (Tag Assistant) on the staging or live
    URL; it shows whether each tag fired and what triggered or blocked
-   it. [R25]
+   it. [S61]
 2. Perform the action once. Done when the event appears once in the
    summary and the tag's status is "fired" once.
 3. Check the analytics debug view with `debug_mode` on for your
    session; it lists the last 60 seconds and 30 minutes of events and
-   shows nothing when analytics consent is denied. [R29]
+   shows nothing when analytics consent is denied. [S65]
 4. Check each ad platform's helper or test-events tool; for Meta use
    the test event code and remove it before production. [S20]
 5. Repeat with consent denied: ad events must not fire.
@@ -105,13 +105,13 @@ For each event:
 
 Browsers and platforms limit cookies: Safari deletes script-set
 cookies after 7 days without interaction, and 24 hours when the visit
-came with link decoration such as a click ID. [R37] So:
+came with link decoration such as a click ID. [S73] So:
 
 1. On the first page view, read `utm_*`, `gclid` and `fbclid` and store
    them in first-party storage.
 2. Write them into hidden form fields at submit time.
 3. Keep redirects from stripping parameters; the Google `gad_*`
-   parameters must also survive redirects. [R33]
+   parameters must also survive redirects. [S69]
 4. Send them to the CRM on submission so the sale can be matched.
 
 ## Failure modes

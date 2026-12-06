@@ -19,7 +19,7 @@ Verified: 2026-12-06
 - With `ad_storage` denied, requests still carry the page URL with
   click parameters unless you set `ads_data_redaction`. [S15]
 - The two newer signals were added in November 2023 and tie to
-  Google's EEA consent requirements. [S15][R34] Whether a UAE site needs
+  Google's EEA consent requirements. [S15][S70] Whether a UAE site needs
   them depends on whether it serves EEA visitors; a UAE-only
   advertiser serves the same default as any other region. Ask the
   compliance owner via the account-manager. [judgment]
@@ -66,7 +66,7 @@ that a banner makes a site compliant.
 4. Provide a link to change the choice from every page's footer.
 5. If Google tags will not load until the banner is answered, Google
    may be unable to verify consent and data can be lost; use consent
-   mode so tags load with denied states. [R34]
+   mode so tags load with denied states. [S70]
 
 ## The data layer
 

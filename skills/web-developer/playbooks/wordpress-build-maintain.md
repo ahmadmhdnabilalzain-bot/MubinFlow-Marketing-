@@ -11,7 +11,7 @@ list of installed plugins.
 ## Versions to know
 
 WordPress stable is 7.1.5 (released 2026-11-18); majors came in May and
-August 2026 with point releases every one to five weeks. [R39] The
+August 2026 with point releases every one to five weeks. [S75] The
 requirements page recommends PHP 8.3 or newer and MariaDB 10.11 or
 MySQL 8.4 or newer, over HTTPS; the old minimums are end of life. [S22]
 Recheck on the day you work.
@@ -29,7 +29,7 @@ Recheck on the day you work.
    per job. Done when each plugin has an owner and a reason.
 4. **Harden.** Set `DISALLOW_FILE_EDIT`, files 644 and directories 755,
    only `wp-content` writable by the web server, delete unused
-   plugins and themes. [R40] Two-factor on all admins; named users, not
+   plugins and themes. [S76] Two-factor on all admins; named users, not
    a shared login.
 5. **Configure marketing basics.** Permalinks to post name (the REST
    API needs pretty permalinks for some integrations [S33]),
@@ -71,7 +71,7 @@ Run `--dry-run` before every search-replace; it handles serialised data.
 
 - The REST API accepts Application Passwords over HTTPS: 24 characters,
   one per app, revocable, via HTTP Basic Auth; not for interactive
-  login. [R41] Use one per integration, named after the tool.
+  login. [S77] Use one per integration, named after the tool.
 - WP-CLI covers updates, database and content tasks. [S24][S27]
 - Choose the narrowest user role for an integration.
 
@@ -88,7 +88,7 @@ Run `--dry-run` before every search-replace; it handles serialised data.
 ## Failure modes
 
 - A "tested up to" label several versions behind: the plugin may
-  be abandoned. [R42]
+  be abandoned. [S78]
 - Cache plugin and optimisation plugin both minifying: breaks scripts.
 - Staging pushed to live with `noindex` still on.
 - Admin email goes to a former employee: updates and alerts lost.

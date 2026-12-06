@@ -45,7 +45,7 @@ Run on staging; repeat the smoke part on live after release.
 9. **Search basics**: one h1, title, description, canonical,
    `noindex` as specified, hreflang pairs reciprocal, sitemap and
    robots unaffected, schema validates if present, redirects tested.
-   [R101][R102][R104]
+   [S137][S138][S140]
 10. **Security and privacy**: HTTPS everywhere, no mixed content,
     headers set as agreed, no secrets in source, consent banner works
     in both languages, cookies after reject match the plan.
