@@ -1,0 +1,29 @@
+import { describe, expect, it } from "vitest";
+import { drive, type Stop } from "../src/driver";
+import { openPilot } from "../src/host";
+import { readEntered } from "../src/ledger";
+import { ROOT, answerAll, decisionsOf, scripted, tempRun } from "./kit";
+
+describe("a long walk", () => {
+  it("goes as far as the decisions on file allow", async () => {
+    const folder = tempRun();
+    const o = await openPilot({ folder, root: ROOT, session: scripted() });
+    if (!o.ok) throw new Error(o.message);
+    let have = decisionsOf().decisions;
+    let stop: Stop | undefined;
+    let rounds = 0;
+    for (; rounds < 12; rounds += 1) {
+      stop = await drive(o.pilot, decisionsOf({ decisions: have }));
+      const more = answerAll(stop.waiting, have);
+      if (more.length === have.length) break;
+      have = more;
+    }
+    await o.pilot.close();
+    expect(rounds).toBeGreaterThan(1);
+    expect(stop?.lines).toEqual(
+      ["Nothing is open: every step has been taken."]);
+    const kinds = readEntered(folder).map((e) => e.kind);
+    expect(kinds).toContain("plan");
+    expect(kinds).toContain("release-document");
+  }, 240_000);
+});
