@@ -1,0 +1,92 @@
+# Playbook: rights clearance
+
+Verified: 2026-12-06
+
+## Trigger
+
+Any asset that contains stock, fonts, music, AI output, a recognisable
+person, a third-party mark, an embedded work of art or a commissioned
+element. Run before client presentation of finished work, and again
+before release.
+
+## Inputs
+
+`design-deliverable`, `copy-deliverable` or `video-brief`; the
+asset's source log; client contracts.
+
+## Steps
+
+1. **List every element.** Image, type, music, voice, icon, template,
+   footage, AI generation. Done when each has a source and a licence
+   line in the asset's source log.
+2. **Stock.** Check the licence tier against the use. One major
+   licence caps reproduction at 500,000 copies on the standard tier,
+   bars resale products where the asset is the main value, and limits
+   editorial-only files to editorial uses [S17]. Done when tier and
+   use match, or the extended licence is bought.
+3. **Fonts.** Open licences (SIL OFL) allow use, embedding and bundling
+   with software but not selling the font alone [S18]. Commercial
+   fonts split licences by desktop, web, app, embedded and digital ad
+   use [S45]; read the foundry's terms. Done when each font's
+   licence covers each use.
+4. **Music.** Meta's Sound Collection is licensed only for use on Meta
+   products [S46]. Commercial use of music generally requires
+   licences [S19]. TikTok bars businesses from the general music
+   library for commercial use and points them to the Commercial Music
+   Library [S20]. Done when each track has a licence that covers ads, or is
+   swapped for a licensed one. Never use a trending sound in an ad.
+5. **People.** Photographing or filming identifiable people needs
+   consent; an image is personal data and consent must be provable and
+   withdrawable [S32]. The cybercrime law's privacy offence covers
+   photographing third parties when done with the intention of
+   invading private or family life without consent [S33]. Our working
+   rule goes further: a signed release for everyone identifiable
+   [judgment].
+   Done when a signed release states purpose, media, duration, region
+   and withdrawal route.
+6. **Commissioned work.** Rights transfers must be in writing and
+   specify right, purpose, duration and place; authors keep moral
+   rights; work made for another can vest in them unless agreed
+   otherwise [S35]. Done when every freelancer, photographer and
+   voice artist has a written assignment or licence.
+7. **Marks.** Search the name and logo in the WIPO database [S26] and
+   the national register before presenting. Check the Nice class for
+   the goods; an existing mark in the same class can block
+   registration [S25]. A mark cannot include state symbols or
+   religious symbols [unverified]. Done when a dated search note is on file.
+8. **AI assets.** Follow [AI assets](../frameworks/ai-asset-direction.md):
+   terms, human authorship, disclosure, log.
+9. **Record.** Add a "Rights" line to the `review-decision`.
+
+## Decision points
+
+- Unknown source: reject the asset; do not "probably fine" it.
+- Licence mismatch cheaper to fix than to defend: buy the right
+  licence or re-shoot.
+- Client-supplied material: get a written warranty from the client
+  that they hold the rights, and flag risk in the decision note.
+
+## Quality gate
+
+No asset is approved without a complete source log. A missing line is
+a decline.
+
+## Output
+
+A rights line inside the [review decision](../templates/review-decision.md)
+and an updated source log kept with the files.
+
+## Failure modes
+
+- Licence for web but used in print or TV. Detect: usage column in the
+  log shows a use not named in the licence.
+- Template elements from a design tool with their own terms. Detect:
+  the template's licence is not in the log.
+- Model release without withdrawal clause. Detect: read the clause.
+
+Guidance for marketers, not legal advice; confirm with the regulator
+or counsel before acting.
+
+## Effort
+
+Thirty minutes for a standard social set; half a day for a shoot.

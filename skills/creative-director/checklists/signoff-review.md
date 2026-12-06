@@ -1,0 +1,41 @@
+# Checklist: sign-off review (others' work)
+
+Use before approving a `copy-deliverable`, `design-deliverable` or
+`video-brief`. A single failed item in "Must pass" is a decline.
+
+## Must pass
+
+- [ ] The asset delivers the brief's proposition; the one message can
+  be restated in a sentence.
+- [ ] The source log lists every image, font, track, template and
+  AI-generated element with a licence line.
+- [ ] Releases exist for every identifiable person.
+- [ ] No unapproved flag, emblem, ruler or religious imagery.
+- [ ] Regulated claims match the client's approved wording.
+- [ ] Arabic reads correctly, with joins intact and no letter-spacing.
+- [ ] Text contrast meets the guidelines' computed ratios.
+- [ ] Brand assets used per the guidelines.
+
+## Should pass
+
+- [ ] Hierarchy holds at thumbnail size.
+- [ ] Safe zones respected in the platform's own preview.
+- [ ] Captions on video in both languages.
+- [ ] Voice matches the guide; first line carries the hook.
+- [ ] Distinctiveness: with the logo covered, the asset is still
+  recognisable.
+- [ ] File naming and version status follow
+  [creative operations](../frameworks/creative-operations.md).
+- [ ] Output sizes cover every placement in the brief.
+
+## Video brief extras
+
+- [ ] Hook inside the first three seconds.
+- [ ] Sound-off version works.
+- [ ] Shot list maps to every cutdown.
+- [ ] Music licence covers paid use.
+- [ ] Talent consent plan stated.
+
+## Record
+
+- [ ] A `review-decision` is filed with the version and date.

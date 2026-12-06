@@ -1,0 +1,67 @@
+# Example: review-decision for Daleel Home Care (fictional)
+
+```
+REVIEW DECISION
+Client: Daleel Home Care   Asset: "Summer AC service" Reels ad
+Version: v02   Placement: Instagram Reels 9:16   Language: Arabic
+Date: 14 April   Reviewer: Creative Director
+Brief: "The technician has a name" (creative-brief, AC season)
+Decision: DECLINE
+```
+
+## What works
+
+The opening shot of the technician Yusuf at the door, smiling, with
+his name on screen in the first second. It carries the idea; keep it.
+
+## Issues, ranked
+
+1. **Brief fit.** The brief's proposition is "you know who is coming,
+   when, and what it costs". The ad's closing line is "أفضل خدمة تكييف
+   في أبوظبي" (The best air-conditioning service in Abu Dhabi), a
+   category claim any competitor can make, and the arrival window and
+   price never appear.
+   - Evidence: no arrival window or price on screen in 14 seconds.
+   - Change wanted: replace the closing line with the name, window and
+     quoted-price promise, for example "يوسف عندك بين ٢ و٤، والسعر
+     قبل الزيارة" (Yusuf is with you between 2 and 4, and the price
+     before the visit).
+   - Check: I will restate the ad's one message from the final frame.
+2. **Hierarchy.** At thumbnail size the eye lands on the orange
+   "50% off" starburst, not the technician or the promise.
+   - Evidence: starburst is 38 per cent of the frame height and
+     brightest element; the name is 24 px.
+   - Change wanted: remove the starburst or reduce it below the name
+     size; name at 64 px or larger in the top third.
+   - Check: view at 200 px wide.
+3. **Legibility.** White Arabic subtitles over the pale wall fail.
+   - Evidence: measured contrast against the wall behind the words is
+     2.1:1; the guidelines require 4.5:1 [S1].
+   - Change wanted: add a 60 per cent dark scrim behind subtitles or
+     move them to the dark lower band.
+   - Check: re-measure the ratio on three frames.
+4. **Craft.** Arabic subtitle has letter-spacing applied, breaking the
+   joins on the word "التكييف" (air conditioning).
+   - Evidence: gaps between connected letters at 00:06.
+   - Change wanted: remove tracking from the Arabic layer [S3].
+   - Check: zoom to 200 per cent on the frame.
+5. **Risk (rights).** The music track is a trending sound.
+   - Evidence: the source log has no licence line for it.
+   - Change wanted: use a track from the platform's commercial music
+     library and log it [S19][S20].
+   - Check: licence line in the source log.
+
+## Rights line
+
+Source log incomplete: music missing. Other elements logged.
+
+## Cultural line
+
+Arabic read by the Arabic copy lead on 14 April; no concerns. The
+"50% off" claim is an offer for the client to confirm; the account
+manager checks it with Khalid before release.
+
+## Next step
+
+Maker resubmits v03 by 16 April. Re-review limited to issues 1 to 5.
+Account manager informed; client-facing after v03 approval.
