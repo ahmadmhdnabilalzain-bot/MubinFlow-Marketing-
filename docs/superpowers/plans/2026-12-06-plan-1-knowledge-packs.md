@@ -86,7 +86,7 @@ Shared packs:
 - `compliance`: merged (reviewed at a64a558, aligned at 92f125a)
 - `measurement`: merged (reviewed at dc1553f, aligned at ab1e777)
 - `platform-specs`: merged (reviewed at dcd5e42, aligned at 61c1800)
-- `ecommerce`: merged (reviewed at ca537b5, aligned at 04f97ad)
+- `ecommerce`: merged (reviewed at ca537b5, aligned at b6981be)
 - `video-production`: merged (reviewed at f236bb6, aligned at 0074584)
 - `industry-playbooks`: merged (reviewed at 8139f07, rewritten to the
   depth standard, reviewed again at d111447, fixed at 48fdd41)
