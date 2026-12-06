@@ -926,3 +926,9 @@ that one task where it is the one that can.
 - It narrows the open question on generated video and voice when
   review is off: a piece the viewer passes with confidence can go
   out; the rest is shown to the client.
+- The owner named a second candidate
+  (`docs/direction/2026-12-06-owner-direction-23.md`). Both named
+  models go to the scout on the same terms: whether the model exists
+  under that name, what it accepts, what it costs, whether a UAE
+  company can use it, and where a client's files would be processed
+  and kept. The choice is made on those facts.
