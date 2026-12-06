@@ -11,8 +11,9 @@ a person (or a generation model) then makes the frame. Light is in
 Sizes and safe zones per platform:
 [platform-specs](../platform-specs/SKILL.md).
 
-Craft in this file is judgement taught by working cinematographers
-and tagged [judgment]. Only phone settings carry a source.
+Verified: 2026-12-06. Craft in this file is judgement taught by working
+cinematographers; every rule below is [judgment] unless a source tag
+says otherwise. Only phone facts carry a source.
 
 ## What the agent does and what a person does
 
@@ -115,26 +116,65 @@ third and give it room to look into.
 
 ## Vertical, horizontal, and framing once for two shapes
 
+Sizes, ratios and safe zones for each placement (9:16, 4:5, 1:1,
+16:9) are in [platform-specs](../platform-specs/SKILL.md); this file
+decides only how to frame.
+
 - Decide the main shape before the shoot and write it in the shot
-  list. Short-form is vertical 9:16; a website, a YouTube video and a
-  presentation are horizontal 16:9; feed placements use 4:5 or 1:1.
-  Exact sizes: [platform-specs](../platform-specs/SKILL.md).
-- Shoot the vertical master first if most views are on phones. Keep
-  everything that matters in the middle 60 per cent of the frame
-  height and the middle 80 per cent of the width, away from the
-  platform's caption, buttons and name. [judgment]
-- Framing once for two shapes: shoot wider than needed, subject
-  centred, and keep the action inside the 4:5 centre. A 16:9 shot
-  with the subject in the central third cuts to 9:16 with the subject
-  intact; a 9:16 shot can feed a 4:5 or 1:1 without loss only if
-  nothing sits on the extreme top and bottom. State "frame once,
-  deliver 9:16 and 16:9" in the brief and mark the central third on
-  the monitor. [judgment]
-- Never shoot a vertical clip by turning a horizontal master and
-  letterboxing it: viewers read it as lazy. Reframe in the edit
-  (the `video-editing` pack) or shoot twice.
+  list. Phones favour vertical; websites, presentations and long
+  video favour horizontal. [judgment]
+- Shoot the vertical master first if most views are on phones; keep
+  everything that matters inside the platform's safe zone. [judgment]
+- Framing once for two shapes: a 9:16 crop of a 16:9 frame keeps
+  about 32 per cent of the picture (its width is 9/16 of the frame
+  height, against the full 16/9 width), so the subject must sit in the
+  centre third and the action must stay inside it. Shoot wide, 4K
+  where available, subject centred, and mark the centre third on the
+  screen. State "frame once, deliver both shapes" in the brief.
+  [judgment]
+- A vertical clip shot for 9:16 and cropped to 16:9 keeps a thin
+  strip of the picture; do not plan it. Shoot the shape you deliver,
+  or two clips.
+- Never letterbox a horizontal master into a vertical edit: reframe or
+  reshoot ([video-editing](../video-editing/SKILL.md) owns the
+  reframe).
 - A person who shoots horizontal on a phone for a vertical output
-  loses half the pixels; tell them to rotate the phone.
+  keeps only about 32 per cent of the pixels; tell them to rotate the
+  phone.
+- Copy space for a banner: when the clip also feeds a wide web banner,
+  put the subject to one side of the 16:9 frame (a third) and leave
+  the other side clear of faces and detail for the headline;
+  for 9:16 keep the subject centred. Tell the person which version
+  leads, and mark "copy side: left (or right)" in the shot row.
+  [judgment]
+
+## Cuts, screen direction and shooting for the edit
+
+- Screen direction: if a subject leaves frame right, the next shot
+  has it entering from the left. Moving the other way reads as turning
+  back. Keep a walk, a delivery or a pour travelling in one direction
+  across a sequence. [judgment]
+- The 180 degree line: keep the camera on one side of the line
+  between two people or a subject's path; crossing it flips the
+  screen direction. Cross only with a neutral shot between.
+  [judgment]
+- Matching action: cut on the movement (a hand reaches in the wide, the
+  hand arrives in the close). Shoot the action twice, from each size,
+  so the position of the hand matches. [judgment]
+- Parallax and foreground: a move past a foreground object (a plant,
+  a door frame, a bottle) shows depth better than a move across a flat
+  wall; with a phone, slide the phone a hand's breadth past a near
+  object. [judgment]
+- Lens compression on faces: a longer lens from further back
+  flattens and slims the face; a wide lens close enlarges the nose
+  and forehead. For people use the 2x camera from about 1.5 metres
+  ([camera-movement-and-lenses.md](camera-movement-and-lenses.md)).
+  [judgment]
+- Shoot for the edit: hold each shot three seconds before and after
+  the action, shoot a wide, a medium and a close of every beat, and a
+  cutaway; leave the end of each take clean. Handles and coverage:
+  [storyboards-and-shot-lists.md](storyboards-and-shot-lists.md).
+  [judgment]
 
 ## Arabic and right-to-left
 

@@ -7,8 +7,10 @@ Factual and decision questions on the craft files. Continues
 What shutter speed gives natural motion blur at 24, 30 and 60 frames
 per second, and what is the rule called?
 
-Expected answer: About double the frame rate: 1/50 at 24p, 1/60 at 30p,
-1/125 at 60p; the 180 degree shutter rule. [S35]
+Expected answer: About double the frame rate (1/50 at 24p, 1/60 at 30p,
+1/125 at 60p) is the 180 degree rule, a convention [S35][judgment]. Under
+50 Hz lamps the exposure must also be a whole multiple of 1/100 second
+(1/100, 1/50, 1/25), so 1/60 and 1/125 band. [S36]
 File: `camera-movement-and-lenses.md`
 
 ### Q27
@@ -57,8 +59,10 @@ File: `formats-and-trends.md`
 Does the Meta Ad Library show spend and impressions for an ordinary
 commercial ad?
 
-Expected answer: No; spend and impression ranges are shown only for ads
-about social issues, elections or politics. [S33]
+Expected answer: No; for ordinary ads it shows the creative, the Page
+and the start date; amount spent and impression ranges are shown for ads
+about social issues, elections or politics (and reach for ads delivered
+to the EU or UK). [S33]
 File: `formats-and-trends.md`
 
 ### Q33
@@ -75,7 +79,7 @@ risk 7. What happens?
 
 Expected answer: Returned: any line at 3 or below fails the gate,
 whatever the average (about 6.7); fix cost first (cheaper tier, fewer
-set-ups). [judgment]
+set-ups); the creative director re-scores. [judgment]
 File: `plan-scoring.md`
 
 ### Q35
@@ -110,3 +114,60 @@ Which camera moves suit a calm, trust-led brand and which suit UGC?
 Expected answer: Locked or slow gimbal for trust (clinic, finance);
 handheld for UGC, events and energy. [judgment]
 File: `camera-movement-and-lenses.md`
+
+### Q39
+What does gate 0 ask, and what can its answer be?
+
+Expected answer: Whether this should be a video at all: the business
+change, what the viewer must see, a cheaper asset, claims the client can
+make, the moment. Verdicts: video; another asset; not now. [judgment]
+File: `finding-the-idea.md`
+
+### Q40
+Name five methods that turn a claim into something a viewer sees.
+
+Expected answer: Any five of: demonstration, visible proof with a date or
+number in frame, comparison, consequence, ritual or process, true
+exaggeration, customer's own words, reversal, the product's own sound.
+[judgment]
+File: `finding-the-idea.md`
+
+### Q41
+Why does a 9:16 crop of a 16:9 frame matter when framing once for two
+shapes?
+
+Expected answer: It keeps about 32 per cent of the picture, so the subject
+and action must sit in the centre third. [judgment]
+File: `framing-composition.md`
+
+### Q42
+Under 50 Hz mains, what does a frame rate of 25 or 50 fix and not fix?
+
+Expected answer: It keeps brightness the same from frame to frame; it
+does not remove bands on a rolling-shutter phone unless the exposure is a
+whole multiple of 1/100 second. [S36][judgment]
+File: `camera-movement-and-lenses.md`
+
+### Q43
+What is the rule for a generated clip from one photograph?
+
+Expected answer: An orbit is invention; keep label, lettering and logo out
+of the request; one request, at most two attempts, the first must count;
+the wording is in media-generation. [judgment]
+File: `storyboards-and-shot-lists.md`
+
+### Q44
+What are the 35 mm equivalents of Apple's ultra wide, main and 2x
+telephoto cameras on current Pro phones?
+
+Expected answer: 13 mm, 24 mm and 48 mm; the main lens can be set to 28 or
+35 mm on supported models. [S37][S38]
+File: `camera-movement-and-lenses.md`
+
+### Q45
+When is a gap hook wrong?
+
+Expected answer: When the viewer is ready to act, when the offer is the
+news, or when the sector forbids teasing outcomes; use a direct, specific
+claim. [judgment]
+File: `decision-frameworks.md`

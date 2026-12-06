@@ -314,3 +314,30 @@
 - retrieved: 2026-12-06
 - tier: X
 - supports: shutter about double frame rate: 1/50 at 24p, 1/125 at 60p
+
+## S36
+- title: Flicker-Free Video Tutorial
+- publisher: RED Digital Cinema, RED 101
+- url: https://www.red.com/red-101/flicker-free-video-tutorial
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 50 Hz mains gives 100 light pulses a second; shutter angle
+
+## S37
+- title: Customize the Main camera lens on iPhone
+- publisher: Apple Support, iPhone User Guide
+- url: https://support.apple.com/guide/iphone/customize-the-main-camera-lens-iph72395b28f/ios
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: main lens 24 mm default; 28 and 35 mm secondary lenses
+
+## S38
+- title: iPhone 17 Pro - Tech Specs
+- publisher: Apple Support
+- url: https://support.apple.com/en-us/125090
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ultra wide 13 mm; main 24 mm; 2x telephoto 48 mm

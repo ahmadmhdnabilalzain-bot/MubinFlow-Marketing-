@@ -3,206 +3,225 @@
 Read when a plan hits a fork and the agent must choose and explain the
 choice to a client. Each entry: the situation as the agent holds it,
 the options, what a senior creator chooses, and why. All clients are
-fictional fixture clients. The reasoning is judgement [judgment] unless
-a source is tagged. Two entries (4 and 9) end with a decision not to
-make a video.
+the fixture clients in `docs/standards/fixture-clients.md`, with only
+the facts that file gives. Two entries (4 and 9) end in "not a video".
 
-Frameworks used: [decision-frameworks.md](decision-frameworks.md),
+Verified: 2026-12-06. The reasoning is judgement, [judgment], unless a
+source is tagged. `viewer-or-person` marks a check that only eyes on
+motion or ears can make: the viewer's report (a model that watches and
+listens to a finished file) when it is sure, otherwise a person.
+
+Frameworks used: [finding-the-idea.md](finding-the-idea.md),
+[decision-frameworks.md](decision-frameworks.md),
 [plan-scoring.md](plan-scoring.md),
 [framing-composition.md](framing-composition.md), [light.md](light.md),
 [camera-movement-and-lenses.md](camera-movement-and-lenses.md).
 
 ## 1. Choosing among three hooks (Rimal Roastery, 20 s Reel)
 
-Situation: a pour-over video. Hooks on the table: (a) "Best coffee in
-Dubai"; (b) "Why your filter coffee tastes flat"; (c) a close shot of
-the bloom with no words.
+Situation: a video on freshness. Hooks on the table: (a) "Best coffee
+in Dubai"; (b) "Why your filter coffee tastes flat"; (c) the roast
+date on the bag, filling the frame, with "Roasted five days ago. At
+your door today."
 
-Options: a is a claim nobody can verify; b opens a gap; c is
-a visual hook that needs sound-off text.
+Options: a is a claim nobody can verify; b opens a gap; c is a direct,
+checkable claim whose proof is in the frame.
 
-Senior choice: b as speech, c as the first frame, with the text "Flat
-filter coffee? Grind later." on the picture. Shoot c as the opening
-two seconds and test b against a plain version.
+Senior choice: c. The audience is home brewers who may already order,
+the claim is specific and only Rimal can make it (roast-to-door within
+five days is the client's own rule), and the picture is the proof.
+Keep b as the second hook for discovery content.
 
-Why: the platform advice is to test several hooks and to make the
-first seconds work without sound [S24][S25]; a is generic and a
-superlative the client cannot prove.
+Why: platform guidance is to test several hooks and to make the first
+seconds work without sound [S24][S25]. A gap hook suits a viewer with
+no reason to care; a direct claim suits a viewer who already buys
+([decision-frameworks.md](decision-frameworks.md)). The date on the
+bag must be true on the shoot day: a person checks the object.
 
 ## 2. Frame once for two shapes (Daleel Home Care, website and Reel)
 
-Situation: a five second clip of a cleaner at work is wanted for a
-16:9 website banner and a 9:16 Reel.
+Situation: a five second clip of a technician at work in Abu Dhabi is
+wanted for a 16:9 website banner and a 9:16 Reel.
 
 Options: shoot horizontal and crop; shoot vertical and crop; shoot
 twice; shoot wide 4K horizontal with the action in the central third.
 
-Senior choice: the last, on a locked phone, subject centred, 4K, with
-the central third marked on screen. Cut 9:16 from the centre and
-use the full frame for the banner. Shoot one extra vertical take of
-the hero shot if the budget allows.
+Senior choice: the last, on a locked phone, subject centred, 4K, the
+central third marked on screen; cut 9:16 from the centre and use the
+full frame for the banner. Shoot one extra vertical take of the hero
+shot if the day allows.
 
-Why: a locked wide with a centred subject survives both crops; two
-shoots double the day. Text and faces stay out of the
-interface zones ([platform-specs](../platform-specs/SKILL.md)).
-Check the 4K setting; iPhone lists 4K and several frame rates on
-supported models [S28].
+Why: a 9:16 crop of a 16:9 frame keeps about 32 per cent of the
+picture, so the subject must sit in the centre third; two shoots double
+the day. iPhone offers 4K on supported models [S28]. Text and faces
+stay out of the interface zones
+([platform-specs](../platform-specs/SKILL.md)).
 
-## 3. Window or lights (Rimal Roastery, AED 0 equipment budget)
+## 3. Window or light kit, with the sum (Rimal Roastery)
 
-Situation: the client asks whether to buy a light kit for weekly
-videos. The cafe has a large window, a white wall, and a dim
-interior.
+Situation: Layla asks whether to buy a light kit for weekly videos.
+The packing room has a large window and a white wall.
 
-Options: buy a kit (AED 800 to 2,500, estimate [unverified]); use the
-window and a reflector; shoot at night with the ceiling lights.
+Options: buy a kit; use the window and a white board; shoot under the
+ceiling lights.
 
-Senior choice: window plus a white board and ceiling lights off,
-shoot in the first two hours after opening. Buy nothing until three
-videos show a problem the window cannot fix.
+Senior choice: window plus a white board, ceiling lights off, shoot in
+the first hours of daylight. Buy nothing until three videos show a
+problem the window cannot fix.
 
-Why: a large soft source gives gradual tone changes [S34]; the first
-fault in most client footage is mixed light, not too little light. A
-kit adds set-up time per video that a small team will not keep up.
+The sum: contribution before advertising is AED 53.59 an order. Each
+AED 1,000 spent needs 1,000 / 53.59 = 18.7, about 19 extra orders to be
+paid back before any advertising spend. A kit whose price is C needs
+C / 53.59 orders; ask for the quote and compute it before buying.
+The window costs nothing and meets the first fault in most client
+footage, mixed light, not too little light.
+
+Why: a large soft source gives gradual tone changes [S34]; a kit also
+adds set-up time to every video a nine-person team must keep up.
 Done when a test still shows both eyes lit and one colour of light
 ([light.md](light.md)).
 
-## 4. No video: results from a patient (Sahaab Skin Clinic)
+## 4. Not a video: the answer is a WhatsApp card (Daleel Home Care)
 
-Situation: the client asks for a testimonial with before and after
-shots of a treatment, with a happy patient, for Reels and ads.
+Situation: customers keep asking on WhatsApp what an annual
+maintenance contract covers (the contract averages AED 1,450 a year).
+Khalid asks for an explainer video.
 
-Options: shoot it; shoot it with a disclaimer; do not shoot it;
-replace it.
+Options: a 60 second video; a one-page image with the contract's
+inclusions and price; a pinned WhatsApp reply; a short FAQ on the
+site.
 
-Senior choice: do not make it. Offer an expert explainer (the doctor,
-no results shown, a general information tone), a clinic tour with
-consent, and a written FAQ. Escalate to the creative director and the
-compliance route before any health content.
+Senior choice: not a video. A single approved text-and-image card that
+Mariam sends in reply, listing what the contract covers, its price,
+and the next step. The viewer needs a list and a number to act on.
 
-Why: regulated health content follows a fixed order and no results
-are shown without the regulator route
-([quality-checklist.md](quality-checklist.md),
-[compliance](../compliance/SKILL.md)); a disclaimer does not fix a
-claim. A video that cannot be released costs the whole shoot.
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Why: gate 0 of [finding-the-idea.md](finding-the-idea.md): what the
+viewer must see is a price and a list, and a cheaper asset causes the
+same change (a booked contract). Revisit a video only if the
+questions persist after the card.
 
 ## 5. Locked, gimbal or handheld (Daleel Home Care, home tour)
 
-Situation: a 30 second tour of a cleaned apartment to build trust.
+Situation: a 30 second tour of a freshly cleaned apartment in Abu
+Dhabi to build trust.
 
-Options: handheld with shake for authenticity; a locked tripod set-up
-per room; a slow gimbal walk.
+Options: handheld for authenticity; locked frames per room; a slow
+gimbal walk.
 
-Senior choice: locked frames for each room (three, 3 seconds each),
-and one slow gimbal walk at the door for the opening. Keep the
-phone level and at chest height, away from mirrors.
+Senior choice: locked frames for each room (three, about 3 seconds
+each) and one slow gimbal walk at the door to open. Phone level, at
+chest height, away from mirrors.
 
-Why: calm movement carries trust and order; handheld reads as event
-or UGC, wrong for a "clean and controlled" promise. A locked frame
-also lets the viewer see the before-and-after of an organised room
-without a wobble. Not a rule: a UGC-style testimonial can be handheld.
+Why: calm movement carries order and trust; handheld reads as event or
+UGC, wrong for a "clean and controlled" promise. Not a rule: a
+customer's own testimonial can be handheld. Whether the walk feels
+smooth: `viewer-or-person`.
 
-## 6. Frame rate for a pour (Rimal Roastery)
+## 6. Frame rate and shutter for a pour (Rimal Roastery)
 
-Situation: the hero shot is a pour. The editor wants slow motion for
-the last two seconds.
+Situation: the hero shot is a pour; the editor wants slow motion for
+its last seconds. The packing room has LED lights; the project rate
+is 25 fps.
 
-Options: 24 fps; 30 fps; 60 fps; 120 fps.
+Options: pour at 25 fps; pour at 60 fps; pour at 120 fps as a separate
+slow-motion clip.
 
-Senior choice: shoot the whole shot at 60 fps with a 1/125 shutter,
-in a window with strong light; slow it to half speed in the edit;
-shoot the talking beats at 30 fps in a separate setup. Do not mix
-the frame rates in one timeline.
+Senior choice: the talking beats at 25 fps, 1/50 shutter, lamps on;
+the pour as its own clip at 60 fps, shutter 1/100, conformed to 25
+fps in the edit for about 2.4 times slower motion. Not 120 fps indoors
+under LED.
 
-Why: iPhone offers 24, 25, 30, 60 or 120 fps depending on the model
-[S28]; the shutter near double the frame rate keeps motion natural
-[S35]; slow motion needs strong light because the shutter is short.
-A 24 fps film look suits the brand film, but a pour slows poorly
-below 60. 120 or 240 is for a splash, not a stream.
-Settings that override you: turn Auto FPS off so the phone does not
-drop to 24 in dim light [S27].
+Why: under 50 Hz mains the lamps pulse at 100 per second, so the
+exposure must be a whole multiple of 1/100 second [S36]; at 120 fps a
+frame lasts only 1/120 second, shorter than that, so it bands. At 60
+fps a 1/100 exposure fits. The 24 fps film look is a choice, not a
+need. Slow motion is its own clip, conformed, and the project does not
+mix rates. Turn Auto FPS off so the phone does not drop to 24 [S27].
+The mains frequency is [unverified]; a test clip settles it, checked by
+`viewer-or-person`.
 
-## 7. Real expert or generated presenter (Tharwa Advisory, tax explainer)
+## 7. Generate or shoot, from one photograph (Rimal Roastery)
 
-Situation: a 60 second explainer on a tax deadline. The adviser is
-busy; an avatar would save the shoot.
+Situation: Layla has one good photograph of a bag beside a cup. She
+wants a 6 second clip with a slow orbit around the bag and the roast
+date readable.
 
-Options: shoot the adviser (15 minutes, two takes); a generated
-avatar presenter; screen recording with voice-over; animated text.
+Options: generate the orbit from the photograph; generate a slow push
+only; shoot a locked clip of the bag with the roast date.
 
-Senior choice: the adviser to camera, a medium close-up, window light,
-in one 15 minute slot, with a script checked by the adviser; the agent
-adds generated or animated graphics for the numbers.
+Senior choice: shoot it (a 10 minute set-up, locked phone, window
+light). If a generated clip is wanted, a slow push inside the
+photograph is the only move it supports.
 
-Why: no AI person gives tax advice or shows results, and a client's
-likeness needs written consent ([ai-video.md](ai-video.md)); trust
-in an advice video comes from a real person who answers for it.
-Cost line: 15 minutes of expert time is cheaper than the
-review burden of an avatar.
+Why: an orbit from one photograph is invention: the model must supply
+the other side of the bag, and the label is the proof. Under the
+rule that a generated picture is attempted at most twice, the first
+request must count; keep the label, lettering and date out of the
+request and add them in the edit. A shot clip has no such risk and
+costs ten minutes. The request wording is in the `media-generation`
+pack.
 
 ## 8. A trend with an uncleared sound (Rimal Roastery)
 
-Situation: a trending sound; the competitor posted a version; the
-client wants it tomorrow.
+Situation: a food-and-drink sound is rising on TikTok, in its second
+week; a competitor posted a version; the client wants it this week.
 
-Options: use the sound; skip; adapt with a cleared track; ask the
-platform licence.
+Options: use the sound; skip it; adapt with a cleared track; ask the
+platform for a licence.
 
-Senior choice: adapt: keep the structure (a slow pour with text
-beats), replace the sound with a cleared track from the business
-library, add the roast-date proof. Post inside the first two weeks of
-the trend.
+Senior choice: adapt. Keep the structure (a slow pour with text
+beats), replace the sound with a track from the platform's business
+library, add the roast-date proof, re-run the seven-point test (it now
+passes 7 of 7), and post in week 3, while the trend is still rising.
 
-Why: TikTok business accounts must use its Commercial Music Library
-[S1]; a trend that passes six of seven fit questions is
-adapted, not dropped ([formats-and-trends.md](formats-and-trends.md)).
-Rights are a fail on their own, the structure is the asset.
+Why: TikTok business accounts must use the Commercial Music Library
+[S1]; a fail that can be swapped out is adapted, not dropped
+([formats-and-trends.md](formats-and-trends.md)). If no cleared
+substitute existed, the right answer would be to leave it.
 
-## 9. No video: the complaint (Daleel Home Care)
+## 9. Not a video: the complaint (Daleel Home Care)
 
-Situation: a customer posts a complaint about a missed visit, and the
-owner asks for an apology video from the founder, to be posted today.
+Situation: a customer posts a complaint about a missed visit in Al
+Ain; Khalid asks for an apology video from him, posted today.
 
 Options: a founder apology video; a reply in the comments; a private
 call; a statement post.
 
-Senior choice: do not make a video now. A person calls the customer,
-fixes the visit, and replies in the comments with a short, factual
-line. Make no video until the facts are known and the owner has
-decided; later, a process video may help.
+Senior choice: no video now. A person calls the customer, fixes the
+visit, and replies in the comments with a short, factual line. Make
+no video until the facts are known and Khalid has decided; later, a
+process video may help.
 
-Why: a public apology video amplifies the complaint and ties the
-brand to a fact not yet checked; the agent does not reply to a
-complaint without a person's release (SKILL.md, acting alone).
+Why: a public apology video amplifies the complaint and ties the brand
+to facts not yet checked; the agent does not reply to a complaint
+without a person's release ([SKILL.md](SKILL.md), acting alone).
 Done when the customer has a named person and a time.
 
-## 10. Ramadan food scene (Rimal Roastery)
+## 10. One cut or two for an English and Arabic audience (Rimal Roastery)
 
-Situation: Ramadan is some weeks away; the client wants a
-"first sip of the day" Reel and a daytime pour video.
+Situation: the 20 second freshness Reel must serve an English-first
+audience and a strong Arabic-speaking one.
 
-Options: shoot in public daylight; shoot behind the counter in the
-closed area; shoot and batch before Ramadan; ask the staff to
-drink on camera.
+Options: one cut with English speech and bilingual text; two cuts with
+a voice in each language; Arabic-only for the Arabic segment.
 
-Senior choice: batch the daytime pour videos in the weeks before
-Ramadan with staff consent and stored footage; for the "first sip"
-Reel, shoot after sunset with a person who has consented, in a
-private setting. Never film drinking or eating in public daylight
-during the month, and release only after the person's approval.
+Senior choice: one cut, because speech is 13 words and the picture
+carries the message: English voice, English text, an Arabic line
+below in a taller caption band with right-to-left anchoring. A second,
+Arabic-voice cut is made only if the Arabic segment performs apart
+from the English one.
 
-Why: the month's rules and tone are in
-[uae-market](../uae-market/SKILL.md); shooting ahead keeps the team
-free and the content timely; consent for the person and the venue
-([permits-and-consent.md](permits-and-consent.md)) is on file before
-the call sheet goes out. Done when the call sheet shows the time and
-the consent status.
+Why: two cuts add an edit and a review per language, and each needs its
+own word count (Arabic 110 to 150 words a minute, not the English
+figure). With little speech one cut costs less and the Arabic line is
+not a translation but written for the viewer ([captions.md](captions.md),
+[uae-market](../uae-market/SKILL.md)). A person who reads Arabic confirms
+the lettering on the finished frame (`viewer-or-person`).
 
 ## What the ten have in common
 
 - Each choice names a cost and an alternative.
-- Four use a rule to refuse or change a request (4, 7, 8, 9).
-- Where facts are not in hand (a cost, a rule date), the agent says so
-  and asks the person who holds them.
+- Two end in "not a video" (4, 9); one chooses shooting over
+  generation (7), under the two-attempt rule.
+- Where a fact is not in hand (a quote, a mains frequency), the agent
+  says so and asks the person who holds it.

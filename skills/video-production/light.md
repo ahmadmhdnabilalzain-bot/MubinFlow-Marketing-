@@ -47,7 +47,8 @@ bounce or a weaker lamp opposite the key), back or hair light
 
 Small-business versions, in order of cost, each with a done-when:
 
-1. **A window and a reflector (AED 0 to 60).** Face the subject to the
+1. **A window and a reflector (AED 0 to 60, an estimate
+   [unverified]).** Face the subject to the
    window at 45 degrees, camera on the shadowed side or in front;
    hang a white sheet or net over the glass if the sun hits directly;
    put a white board, foam core or folded white towel on the dark
@@ -81,9 +82,16 @@ same shot. [judgment]
   exposure until the background clips.
 - White clothing (kandura, white shirt) clips first: if the face is
   right and the clothing is a flat white with no folds, lower
-  exposure by a third and add light to the face. Black clothing
+  exposure by a third of a stop (one click on most phone sliders)
+  and add light to the face; glare off white cloth in midday sun is
+  the usual cause, so move to shade. [judgment] Black clothing
   (abaya, black suit) loses all detail: add a rim light or a lighter
   background.
+- Lighter and darker skin in one frame: expose for the darker face,
+  protect the lighter one with a flag or a step back from the key,
+  and use a white card for the darker. Do not light both equally by
+  one lamp placed centrally; place the key nearer the darker face.
+  [judgment]
 - Keep the light on the face the same across cuts. A person who is
   warm in shot one and green in shot two needs one white balance set
   ([phone-shooting.md](phone-shooting.md) locks it; Apple lists a
@@ -129,7 +137,9 @@ Reflective products show whatever is in front of them.
 - Dark glossy surfaces show dust and fingerprints; wipe with gloves.
 - Screens (phones, laptops): lower the room light and raise the
   screen brightness; with video, the screen flickers if the shutter
-  does not match the refresh rate; change shutter or use 30 fps.
+  does not match the refresh rate: match the screen's refresh with the
+  rule in [camera-movement-and-lenses.md](camera-movement-and-lenses.md)
+  and shoot the screen as its own clip.
 
 ## Night, interiors and the Gulf's light
 
@@ -139,8 +149,10 @@ Reflective products show whatever is in front of them.
   hours, shoot in shade (a building side, an arcade) with the sky as
   a giant softbox, and keep the subject out of dappled sun.
 - Dust or haze, common in the Gulf, diffuses light and flattens the
-  sky; expect a pale sky and add contrast in the grade, or shoot a
-  sky replacement note in the plan. [judgment]
+  sky; expect a pale sky and write a note for the edit (contrast and
+  sky are the `video-editing` pack's colour files). Midday heat haze
+  over tarmac or sand shimmers a long lens; keep shots short and
+  wide, or shoot early. [judgment]
 - Golden hour is short; arrive set up and shoot the hero shot first.
 - Glass buildings and white marble reflect hard light; the light in a
   mall or hotel lobby is mixed (daylight from the atrium plus warm
@@ -153,10 +165,11 @@ Reflective products show whatever is in front of them.
   practical light on the face (a shop window, a lantern, a street
   light) and expose for the face. Phone night modes smear moving
   subjects; ask for a steady hand and a slow movement.
-- LED screens, signs and lights flicker on video. In regions with a
-  50 Hz mains supply, set the shutter to 1/50 or 1/100, or 25 or 50
-  frames per second, to avoid bands. [unverified] If the preview
-  shows rolling bars, change the shutter before shooting.
+- LED screens, signs and lights can flicker on video: the shutter
+  rule is stated once, in
+  [camera-movement-and-lenses.md](camera-movement-and-lenses.md). If
+  the preview shows rolling bars, change the light or the shutter
+  before shooting.
 - Phone auto frame rate can drop to 24 fps in low light and blur
   motion [S27]; turn Auto FPS off for fast action if the light is
   sufficient.
@@ -193,12 +206,36 @@ no shadow bars, and one colour of light.
 - First check when footage looks bad: how many colours of light on
   the face, then where the main light sits.
 
-## Worked mini-example (fictional: Nour Dental, 25 second clinic tour)
+## More tools a senior reaches for
 
-A clinic corridor and one room. Plan: shoot at 10:00 with the
-corridor window as key, ceiling downlights off, two daylight lamps
-in the room bounced off a white wall, a white board opposite for fill.
-The dentist wears a white coat: expose for the face, lower exposure by
-a third. Reception desk glass has a mirror image of the phone: use a
+- Motivated light: every light in the frame appears to come from
+  something in it (a window, a lamp, a screen). Put the key where
+  the story's source is; a face lit from the opposite side of the
+  window looks wrong. [judgment]
+- Negative fill: black cloth or card on the shadow side deepens the
+  shadows for a moodier face or a richer product; the opposite of a
+  reflector. [judgment]
+- Polariser: a circular polarising filter in front of the lens cuts
+  glare off glass, water and glossy packaging; rotate until the
+  reflection drops. Clip-on phone versions exist. [judgment]
+- Ratio in stops: 1:2 is one stop (the key twice the fill), 1:4 is two
+  stops [S34]; a third of a stop is a small change, a full stop is
+  clearly visible.
+- Practical lamps as design: a lamp, a pendant or a neon in the frame
+  is both light and set dressing; keep it dim, warm and out of the
+  face's light, and dim it below the key. [judgment]
+- Backlight for steam, pour and dust: light from behind and slightly
+  above the subject, against a dark background, makes steam, liquid and
+  powder glow; add front fill to keep the face. [judgment]
+
+## Worked mini-example (Sahaab Skin Clinic, a 25 second clinic tour)
+
+A corridor and one treatment room, a doctor to camera; all wording
+and claims signed off by Dr Reem
+([quality-checklist.md](quality-checklist.md)). Plan: shoot at 10:00
+with the corridor window as key, ceiling downlights off, two daylight
+lamps in the room bounced off a white wall, a white board opposite for
+fill. The doctor wears a white coat: expose for the face, lower
+exposure by a third of a stop. Reception glass mirrors the phone: use a
 black cloth. Done when a test still shows both eyes lit, the coat with
-visible folds, and no orange tint.
+visible folds, and one colour of light.

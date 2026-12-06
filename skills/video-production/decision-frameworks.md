@@ -21,17 +21,20 @@ long video's opening minute; use framework 2.
 
 Ask, in this order. Stop at the first "no" and fix it.
 
-1. **Who is the viewer, in one phrase?** Good: "a first-time home
-   buyer in Dubai who fears hidden fees". Bad: "everyone".
+1. **Who is the viewer, in one phrase?** Good: "a villa owner in Abu
+   Dhabi who has not serviced the air conditioning before summer".
+   Bad: "everyone".
 2. **What does this video offer them in the first second?** Good: a
    claim, a problem or a picture that answers it with no context
    ([S24]: text, picture and sound decide in the first few seconds
-   whether people stay). Test: show only frame one and the first
-   line to a stranger; can they say what is offered?
+   whether people stay). Test at plan stage: read only the frame one
+   description and the first line; do they state what is offered?
+   At the cut stage a person shows frame one to someone unfamiliar
+   (`viewer-or-person`).
 3. **Is there a gap?** The hook must open a question the video
    answers: a result without the method, a problem without the fix,
-   a thing that looks wrong. Good: "This villa costs AED 4,000 a
-   month in service charges. Here is why." Bad: a greeting.
+   a thing that looks wrong. Good: "Your filter coffee tastes flat.
+   Here is why." Bad: a greeting. When a gap is wrong: see below.
 4. **Is it specific?** Numbers, named things, and one clear picture
    beat adjectives. "Cut your electricity bill by AED 300" beats
    "save money". [judgment]
@@ -55,22 +58,53 @@ What a good answer looks like: one sentence a viewer would repeat;
 a first frame that already shows the subject; a gap closed by the
 last third.
 
-Worked example (fictional: Al Noor Properties, a 30 second Reel):
+Worked example (Rimal Roastery, a 20 second Reel):
 
-- Weak: "Hi, welcome to Al Noor, today we look at a villa." Fails 2, 3.
-- Better: "This villa has a pool, four bedrooms and AED 0 agent fee."
-  Specific, but a value claim with nothing to wait for, and the fee
-  claim needs checking by the person with the facts.
-- Chosen: frame one is the front door opening on the pool; text:
-  "4 bedrooms. What is the real yearly cost?" Speech: "Four
-  bedrooms in Arabian Ranches. I added up every cost." The gap is the
-  cost; the pay-off is a 3-line list of costs, on screen, dated.
-  The price figure carries a source line to the listing and a date.
+- Weak: "Hi, welcome to Rimal, today we look at our beans." Fails 2, 3.
+- Gap hook: frame one is the bloom in a cup; text "Why your filter
+  coffee tastes flat"; speech "You grind too early." The gap is the
+  reason; the pay-off is the fresh grind side by side with the early
+  one.
+- Direct hook: frame one is the roast date on the bag; text "Roasted
+  five days ago. At your door today." The claim is specific, checkable
+  and the picture is the proof ([finding-the-idea.md](finding-the-idea.md),
+  method 2).
 
-Three hooks for every video: write three, differing in type (value,
-intent, question or visual, see [structure.md](structure.md)); shoot
-the first two seconds of the best two when cost allows; platforms
-advise testing several hooks [S24][S25].
+### When a gap hook is wrong
+
+A gap hook withholds. Use a direct, specific claim instead when:
+[judgment]
+
+- the viewer already knows the problem and is ready to act (a repeat
+  customer, an ad to a warm audience, a service in season);
+- the offer is the news (a new product, a date, a price the client
+  may state);
+- the sector forbids teasing outcomes (health, tax, finance).
+
+A gap hook is right when the viewer has no reason to care yet and the
+reason can be shown in the video's own length. Direct-response ads
+usually want the claim in the first line; discovery content usually
+wants the gap.
+
+### Tie-break between two hooks
+
+Both hooks pass the eight questions. Choose by these in order:
+[judgment]
+
+1. The one whose promise the pay-off shows most plainly on screen.
+2. The one that works with the sound off.
+3. The one that names a number, a place or a product only this
+   client has.
+4. The one that costs less to make correctly the first time; for a
+   generated piece, the hook is chosen before the request, because
+   the first request must count (the `media-generation` pack).
+5. If still tied, take the direct hook for a viewer who knows the
+   client, the gap hook for one who does not.
+
+For a shot piece, shoot the first two seconds of both hooks when the
+day allows ([storyboards-and-shot-lists.md](storyboards-and-shot-lists.md)
+coverage); platforms advise testing several hooks [S24][S25].
+Do not shoot a second hook for a generated piece; choose one.
 
 ## Framework 2: what makes a strong narrative
 
@@ -93,8 +127,9 @@ so use 110 to 150. [judgment]
 - **60 seconds:** about 120 to 140 words. A mini story with a
   middle: set-up (10 s), problem or tension (15 s), method (20 s),
   pay-off (10 s), call to action (5 s). Needs a new fact or picture
-  every 5 to 7 seconds. YouTube Shorts allow up to 3 minutes [S29],
-  so 60 seconds is a choice, not a limit.
+  every 5 to 7 seconds. Platform length limits are in
+  [platform-specs](../platform-specs/SKILL.md); 60 seconds is a
+  choice, not a limit.
 - **Long video (2 to 10 minutes, YouTube, website, a webinar cut):**
   an arc with chapters; open with the promise and a preview of the
   pay-off, then chapters each with their own mini-hook; a recap and
@@ -135,7 +170,7 @@ Worked example (fictional: Rimal Roastery, same idea at two lengths):
   (30 seconds after grinding, 93 degrees, five days), and the cup at
   the end. The 15 s version is a cut of the 60 s for repurposing.
 
-Narrative shapes that work for client videos (pick one):
+Narrative shapes that work for client videos (a lookup by sector):
 
 - Problem, agitation, fix (service, clinic, repair).
 - Before, process, after (renovation, grooming, cleaning).
@@ -144,15 +179,43 @@ Narrative shapes that work for client videos (pick one):
 - Day in the life, place, person (hospitality, brand story).
 - Question, answer, example (founder, expert).
 
+### Choosing between two shapes for one brief
+
+When two shapes both fit the sector, decide by these, in order:
+[judgment]
+
+1. **What proof exists on the day?** A real process or a real
+   before and after supports those shapes; with no visible change,
+   choose question, answer, example.
+2. **Where is the viewer's awareness?** Knows the problem: problem
+   and fix. Does not: myth and truth, or a question.
+3. **Length.** Under 15 seconds supports one beat: choose the shape
+   with the fewest beats.
+4. **Sector rules.** Where results and outcomes are restricted,
+   choose the shape that needs neither.
+5. **Cost.** The shape that needs fewer set-ups.
+
+Example (Daleel Home Care, an air-conditioning service video):
+problem, agitation, fix against before, process, after. Proof on the
+day: a technician servicing a unit (process) but no visible "before"
+that the customer consents to show. Awareness: villa owners know the
+problem in summer. Choice: problem and fix, 20 seconds, one
+location.
+
 When the standard shape is wrong: sensitive moments (a bereavement
 message, a charity case, a regulated claim) need plain narration
 and no tension device; do not manufacture a problem.
 
 ## Framework 3: what keeps a viewer watching
 
-Use on a cut or a plan to find where viewers will leave, and on a
-published video's retention curve ([structure.md](structure.md) has
-the curve table). Retention is earned by beat, not by effects.
+Use on a plan to find where viewers will leave, and on a published
+video's retention curve ([structure.md](structure.md) has the curve
+table). Retention is earned by beat, not by effects. The agent judges
+a plan from its words, frames and timings; what only eyes on motion or
+ears can judge is marked `viewer-or-person`: confirmed by the viewer's
+report (a model that watches and listens to the finished file) when
+it is sure, otherwise by a person. The agent never says it watched or
+heard a cut.
 
 Ask for each 3 to 5 second block:
 
@@ -161,22 +224,28 @@ Ask for each 3 to 5 second block:
 2. **What question is open?** At every moment at least one question is
    unanswered, from the hook to the pay-off; the last one closes at the
    pay-off. [judgment]
-3. **Does the picture change?** A static image for more than 3 to 4
-   seconds needs movement, a cut, text or a new angle. A talking head
-   can hold longer if the words carry. [judgment]
-4. **Is the sound doing work?** Clean voice first; music under, not
-   over; a sound effect on a visual change. Audio problems lose
-   viewers faster than soft focus
-   ([music-and-sound.md](music-and-sound.md)).
-5. **Is the pace set by content, not by a formula?** Cut when the
-   thought finishes. A cut every second does not help a calm product.
+3. **Does the picture change?** On the storyboard, a frame longer than
+   3 to 4 seconds needs a move, a cut, text or a new angle; a talking
+   head can hold longer if the words carry. [judgment] Whether it
+   feels static: `viewer-or-person`.
+4. **Is the sound doing work?** On the plan: voice first, music under
+   it, an effect on a visual change, listed per frame
+   ([music-and-sound.md](music-and-sound.md)). Whether it sounds
+   clean and balanced: `viewer-or-person`, with loudness figures from
+   the `video-editing` pack.
+5. **Is the pace set by content, not by a formula?** On the plan,
+   count cuts per frame length; a cut every second does not help a
+   calm product. Whether the pace feels right: `viewer-or-person`.
 6. **Is the first screen of the next beat promised?** A phrase like
    "and the third one is" opens a loop; use sparingly, and always
    close it.
 7. **Does it loop or end cleanly?** A short that ends where it starts
    gets replays; a cliff after the call to action does not hurt.
 8. **Is anything confusing?** A viewer who must work out what they
-   saw has left. Test with a stranger, no sound.
+   saw has left. At plan stage, check that each frame has one action
+   and the on-screen text restates the claim. At the cut stage, a
+   person or the viewer's report checks it with the sound off
+   (`viewer-or-person`).
 
 A small number of other drivers worth checking: the cover and caption
 promise (reach), the topic (relevance), the length matched to the
@@ -190,11 +259,13 @@ What a good answer looks like: a list of cut and keep decisions, each
 with the beat, the timestamp, the reason and the expected effect on the
 curve; and one change per version.
 
-Worked example (fictional: Nour Dental, 25 s, first curve): drop at
-second 2 and a second dip at second 12. Reading: the hook text sits
-under the interface (check safe zone), and the beat at 12 s is a
-repeat of the mirror shot. Changes: version B moves the hook text up
-and cuts the repeated shot; nothing else changes.
+Worked example (Sahaab Skin Clinic, a 25 s expert explainer, first
+curve from the platform): drop at second 2 and a second dip at
+second 12. Reading: the hook text sits under the interface (check the
+safe zone) and the beat at 12 s repeats the previous frame (storyboard
+frames S03 and S04 show the same insert). Changes: version B moves the
+hook text up and cuts the repeated frame; nothing else changes. Dr
+Reem re-checks the wording before release.
 
 ## When a framework says no
 

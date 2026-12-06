@@ -54,9 +54,24 @@ Pick the format after the idea, not before. [judgment]
   [repurposing.md](repurposing.md).
 - **Live:** [live.md](live.md).
 
-Length per format and platform: YouTube Shorts allow up to 3 minutes
-[S29]; other platforms' limits are in
-[platform-specs](../platform-specs/SKILL.md).
+Lengths and limits per platform: [platform-specs](../platform-specs/SKILL.md).
+
+### Techniques that work across formats
+
+- Pattern interrupt: a change in the first seconds that breaks the
+  scroll (an unexpected picture, a cut to a close object, a
+  line that contradicts the viewer's belief). It must carry the claim,
+  not only surprise; an interrupt that leads nowhere raises early
+  drop-off. [judgment]
+- Open loop: raise a question early and answer it at the end ("the
+  third one is the one most people miss"). Close every loop you open;
+  at most one per 15 seconds. [judgment]
+- Series format with a name and a cadence: a repeatable title, an
+  opening frame and a day ("Roast Day", every Thursday). A series
+  builds the habit a one-off cannot; it needs one set-up that can be
+  batched, a cadence the client can keep for 8 weeks, and a rule for
+  stopping. Plan it as one set of scripts shot in one session
+  ([preproduction.md](preproduction.md)). [judgment]
 
 Choosing a format: one question, "what is the shortest way to show
 the claim?" If the answer is a picture, process or before and after;
@@ -95,13 +110,18 @@ Public places, and what each shows:
    7 days [S30]. Use it to check demand in the UAE for a topic before
    making a video, to choose between two words, and to compare Arabic
    and English terms.
-5. **Instagram and TikTok in-app discovery**, from a clean account
-   that follows the client's sector and region only. Look at Explore,
-   Reels and the search suggestions; note audio marked as trending.
+5. **Instagram and TikTok in-app discovery**, by a person with a
+   clean account that follows the client's sector and region only
+   (`Person: social media manager`). The person looks at Explore,
+   Reels and the search suggestions and notes, with dates, the formats
+   and any audio the app marks as trending; the agent works from the
+   person's notes or from text results only, and never says it
+   scrolled a feed.
    Trending audio licence for business accounts: check
    [music-and-sound.md](music-and-sound.md) before use.
-6. **YouTube Shorts** search suggestions and the channel pages of
-   sector leaders; Shorts allow up to 3 minutes [S29].
+6. **YouTube Shorts**: search suggestions and the channel pages of
+   sector leaders; Shorts are vertical videos made in the app or
+   uploaded [S29].
 7. **The client's own signal:** comments, DMs, WhatsApp questions,
    search terms on the website. A question asked five times is a
    better video than any trend. [judgment]
@@ -118,8 +138,9 @@ The monthly routine, with a done-when each:
 3. Check the Meta Ad Library for five competitors and three similar
    brands outside the UAE. Done when the repeated formats and offers
    are listed.
-4. Scroll the clean account for 20 minutes per platform. Done when
-   five recurring formats or sounds are listed with dates.
+4. A person scrolls the clean account for 20 minutes per platform and
+   sends notes (`Person: social media manager`). Done when five
+   recurring formats or sounds are listed with dates.
 5. Run the fit test on each. Done when each has "join", "adapt" or
    "leave".
 6. Write the trend note and hand it to the social media manager and
@@ -151,15 +172,17 @@ Run all seven; one fail means leave it or adapt it. [judgment]
    not be usable for a business: use the platform's licensed library
    for business accounts or none ([music-and-sound.md](music-and-sound.md)).
 6. **Timing.** Is it rising or already past its peak? A trend seen
-   for four weeks in many sector accounts is saturated. Join in the
-   first two weeks or adapt after.
+   for four weeks in many sector accounts is saturated. Join while it
+   is rising, in its first three weeks; after that adapt or leave.
 7. **Value.** After the trend, what does the viewer learn or do that
    they would not from any other account? If nothing, it is borrowed
    reach, not marketing.
 
-Scores: join (7 of 7), adapt (5 or 6, changing the part that failed,
-for example keep the structure and swap the sound for cleared music),
-leave (4 or fewer, or any fail on 3, 4 or 5).
+Scores: join (7 of 7), adapt (a fail you can swap out: keep the
+structure and replace the sound with cleared music, or move a
+claim to a safe one; then re-run the test and it must pass 7 of 7),
+leave (4 or fewer, or a fail on 3 or 4 that cannot be swapped, or on 5
+when no cleared substitute exists).
 
 ## When to leave a trend alone
 
@@ -199,11 +222,13 @@ leave (4 or fewer, or any fail on 3, 4 or 5).
 
 ## Worked mini-example (fictional: Rimal Roastery, monthly note)
 
-Seen 2026-12-06: a sound rising on TikTok in food and drink; the
-format is a slow pour with text on screen (rising, third week).
-Google Trends: "cold brew" in Arabic and English rising in the UAE
-before the winter season. Meta Ad Library: three cafes repeat a
-"fresh bean date" offer. Fit test: audience yes, voice yes, sector
-yes, culture yes, rights no (sound has no business licence), timing
-adapt, value yes. Verdict: adapt: keep the pour format, use a
-cleared track, add the roast-date proof. Tier 1 (budgets and roles).
+(Illustrative, not an observation.) A sound rising on TikTok in food
+and drink in its second week; the format is a slow pour with text on
+screen. Google Trends: "cold brew" in Arabic and English rising in the
+UAE before the winter season. Meta Ad Library: three competing cafes
+repeat a "fresh bean date" offer. Fit test: audience yes, voice yes,
+sector yes, culture yes, rights no (the sound has no business
+licence), timing yes (rising, week 2), value yes. The rights fail can
+be swapped: keep the pour format, use a cleared track, add the
+roast-date proof; re-run: 7 of 7, so adapt and join in week 3. Tier 1
+([budgets-and-roles.md](budgets-and-roles.md)).

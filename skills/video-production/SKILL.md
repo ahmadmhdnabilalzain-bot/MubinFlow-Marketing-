@@ -135,19 +135,16 @@ paid or sent to real people waits for a person's release.
   choosing a production tier, or when the client has no budget.
 - [Sources](sources.md): read when a fact needs its source or its
   retrieval date.
-- [Framing and composition](framing-composition.md): read when planning
-  shot sizes, headroom, vertical or horizontal frames, subject framing.
-- [Light](light.md): read when planning light, skin-tone exposure,
-  glass and reflective products, or briefing a client with a window.
-- [Camera movement and lenses](camera-movement-and-lenses.md): read
-  when choosing a move, lens, distance, frame rate or shutter.
-- [Storyboards and shot lists](storyboards-and-shot-lists.md): read
-  when writing a storyboard or a shoot-ordered shot list, or coverage.
-- [Decision frameworks](decision-frameworks.md): read when judging a
-  hook, a narrative for its length, or what keeps a viewer watching.
-- [Formats and trends](formats-and-trends.md): read when choosing a
-  format, running the monthly trend watch, or testing a trend's fit.
-- [Scoring a plan](plan-scoring.md): read before a plan is shot or
-  generated; it scores seven lines and returns a weak plan.
-- [Worked decisions](worked-decisions.md): read when a plan hits a
-  fork; ten senior choices, two of which are not to make a video.
+- [Finding the idea](finding-the-idea.md): read before scripting; also gate 0.
+- [Framing](framing-composition.md): read when planning shot sizes and cuts.
+- [Light](light.md): read when planning light, skin-tone exposure, glass.
+- [Camera movement and lenses](camera-movement-and-lenses.md): read for
+  moves, lenses, frame rate, shutter and flicker.
+- [Storyboards and shot lists](storyboards-and-shot-lists.md): read when
+  writing a storyboard, a shot list or a generated piece's frames.
+- [Decision frameworks](decision-frameworks.md): read to judge a hook,
+  narrative or retention.
+- [Formats and trends](formats-and-trends.md): read to choose a format or
+  test a trend.
+- [Scoring a plan](plan-scoring.md): read before a plan is shot or generated.
+- [Worked decisions](worked-decisions.md): read when a plan hits a fork.
