@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 5). Facts about the
+owner's words in `docs/direction/` (files 2 to 7). Facts about the
 platforms come from `docs/research/`; a fact not found there is marked
 "to verify" and is checked by a scout before any unit relies on it.
 
@@ -18,7 +18,8 @@ whether the owner sees work before it is scheduled.
 
 - **The client**: a business in the UAE, one or a few users. Not a
   marketer. Wants results and no surprises on the card.
-- **The operator**: the company that runs the module. Sets prices,
+- **The operator**: the company that runs the module. Sets the
+  mark-up,
   holds the platform and payment accounts, sees every client, can
   pause anything.
 
@@ -40,9 +41,7 @@ whether the owner sees work before it is scheduled.
 
 ## Not in the first version
 
-Footage and photographs invented by a model (the port is there, the
-adapter comes when its cost and quality are known); payments to
-influencers; email and WhatsApp campaigns to the client's customers;
+Payments to influencers; email and WhatsApp campaigns to the client's customers;
 changes to the client's website; more than one brand per client.
 The packs for these exist; their connections come later.
 
@@ -138,8 +137,9 @@ Three packages, all prefixed `marketing`:
 
 - `packages/contract`: new schemas for the product's records: client
   profile and intake, the twelve content kinds and the client's
-  choice, price list, the two budgets, platform and connection,
-  post, action, charge, spend entry, agent run.
+  choice, the cost meter and its multiplier, the two budgets,
+  platform and connection, post, action, charge, spend entry, media
+  job, agent run.
 - `packages/engine`: pure rules: fit a content plan and a boosting
   plan to their budgets; scope from budgets, boxes and platforms;
   level from the switch; standing releases from an approved plan;
@@ -160,7 +160,7 @@ Ports of `packages/marketing`, each with an in-memory or "off" form:
 | Finance | Record a charge in the client's books; "off" does nothing |
 | Runner | Run one agent on one task with the seven tools |
 | Connector | One per platform: link, publish, boost, read, reply |
-| Media | Analyse footage; render an image or a video from assets |
+| Media | Analyse footage; render or generate image, video, voice |
 
 Services of `packages/marketing`:
 
@@ -190,15 +190,18 @@ Services of `packages/marketing`:
 - **Two budgets**, entered by the client for one period (a month):
   content creating, and boosting and others. The module never moves
   money from one to the other.
-- **Content creating budget.** The operator's price list says what
-  each of the twelve content kinds costs; prices are the operator's
-  data, not code. The engine fits a content plan to the budget and
-  refuses one that does not fit. The module charges the card for
-  this budget when the client approves the plan, on the payment
-  provider's form, and sends its own invoice. Running the agents is
-  paid from this budget: usage is metered per client and capped by a
-  share of it that the operator sets; at the cap the module stops
-  starting work and tells the operator.
+- **Content creating budget.** Content costs the client twice what
+  it cost to make. Every outside interface used for a client's
+  content (the agents' model usage, voice, generated pictures and
+  video, rendering) is metered for that client at its actual cost,
+  and that cost times the operator's multiplier (2) is taken from
+  this budget. Before a piece is made the engine estimates its cost
+  and does not start what the remaining budget cannot pay for; a
+  generation that fails is not charged. At the budget the module
+  stops making content and tells the client. The module charges the
+  card for this budget when the client approves the plan, on the
+  payment provider's form, into the operator's bank account, and
+  sends its own invoice with the usage behind it.
 - **Boosting and others budget.** Spent on the client's own
   advertising account on each platform, paid by the client's card
   there; the platform invoices the client. The module never holds
@@ -254,6 +257,12 @@ Services of `packages/marketing`:
   first analyses footage (timed transcript, sampled frames, shots,
   loudness, technical data) and the agent edits from that, by the
   `video-editing` pack.
+- Media adapters, all on the operator's own provider accounts:
+  a template renderer; ElevenLabs for voice and sound; Higgsfield
+  for generated pictures and video. Each reports what a job cost.
+  Generated people and voices follow the consent and disclosure
+  rules of the `video-production` pack, and the platform's own label
+  for generated content is set where the platform has one.
 - User-generated content and testimonials are never written by an
   agent. The module asks the client for the customer's material and
   stores that person's permission with it; without both, the kind is
@@ -308,7 +317,9 @@ send or charge before it is merged.
 5. A client's advertising account has no card, or is restricted.
    Control: the connector reports it at linking; boosting on that
    platform waits and the client is told what to do.
-6. Running cost per client. Control: scope by budget; the meter.
+6. A provider's job costs more than estimated, or its price
+   changes. Control: a ceiling per job; the meter reads actual cost;
+   the estimate table is data with a date.
 7. Arabic not reviewed by a native speaker. Open, as before.
 
 ## Left to the builder
@@ -321,7 +332,7 @@ the rule that every outward action passes the worker.
 
 The payment provider and developer accounts; the rule for content
 budget not used in a period (recommended: carried into the next
-period, refunded on leaving); the price list and the share of it
-that may go on running the agents; the pilot client (recommended:
+period, refunded on leaving); accounts with interface access at
+ElevenLabs and Higgsfield in the company's name; the pilot client (recommended:
 the owner's own business); the name and domain of the standalone
 product.

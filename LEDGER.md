@@ -491,3 +491,30 @@ video editor that the content agents must hold.
   frames, measured loudness and peaks, the file's technical data) and
   that it never reports a check it had no means to make. Stage 3's
   media port therefore analyses footage as well as rendering it.
+
+### 4f. Content pricing and providers (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-7.md`.
+
+- **Content costs the client twice what it cost to make.** There is
+  no price list. Every outside interface used to make a client's
+  content is metered for that client at its actual cost, and twice
+  that is taken from the content creating budget. The multiplier is
+  the operator's setting. The lead reads "the api actual cost" as
+  every such interface, the agents' model usage included; this is
+  the one reading that keeps running cost inside the client's budget
+  (4d).
+- **The operator's own provider accounts make the content.**
+  ElevenLabs for voice and sound, Higgsfield for generated pictures
+  and video, and whatever else the craft needs, each an adapter of
+  the media port with the operator's key. A client never holds or
+  sees a key.
+- **The content money goes to the operator's company bank account**,
+  through the payment provider, when the client approves a plan.
+- This replaces two earlier lines: generated footage is in the first
+  version, not later; and the question about a price list and a
+  share for running the agents is closed.
+- Before a piece is made the engine estimates its cost; it does not
+  start what the remaining budget cannot pay for at twice that
+  estimate. A generation that fails is not charged to the client.
