@@ -1,0 +1,72 @@
+# Playbook: manage the community by rule
+
+## Trigger
+
+Onboarding a channel, a quarterly review, or a new incident type.
+Output: `community-rules`, signed off by the Account Manager, and
+`engagement-log` entries every shift.
+
+## Inputs
+
+`brand-guidelines`, FAQ and price list with dates, escalation contacts,
+service hours, the [response matrix](../frameworks/response-matrix.md).
+
+## Steps
+
+1. Interview the client contact for the ten questions customers ask
+   most and the five complaints that hurt most. Done when each has an
+   approved answer pattern, not a fixed text for complaints.
+2. Write the voice in four lines: tone, three words to use, three to
+   avoid, Arabic register. Done when the Copywriter confirms.
+3. Fill the response matrix: types, handler level, window, pattern.
+   Windows: start from the consumer expectation that about
+   three-quarters want a reply within a day [S13][S14], then set
+   tighter windows for service businesses (see the matrix) because the
+   expectation is a floor [judgment]. Done when every type has a window
+   and an owner.
+4. Write moderation rules: hide, delete, block, report; keyword lists
+   in Arabic, English and transliterated forms; set the platform filters
+   ([S45] for YouTube, [S91] for TikTok ad comments). Done when the
+   filters are on and the list has a review date.
+5. Write escalation paths from the
+   [crisis severity ladder](../frameworks/crisis-severity.md) with named
+   people and phone numbers; test one call. Done when the client has
+   answered a test message.
+6. Set machine boundaries: what may be automated within the
+   [API limits](../frameworks/api-limits.md); the stop switch.
+7. Run the [rules review checklist](../checklists/community-rules-review.md)
+   and send for sign-off.
+8. Run the shifts: check each channel at the set times; answer inside
+   the window; log each handled item; escalate by the matrix.
+9. Weekly: review the log, add questions to the FAQ, retire rules that
+   fire wrongly, tell the content team what people ask.
+
+## Decision points
+
+- Public reply or private: reply publicly once with an acknowledgement
+  and a way to reach you, then move details private; 51% of people
+  who reach out publicly expect a public acknowledgement before moving
+  to DM (Sprout Pulse, Q4 2025). [S14]
+- Review replies on Google: public, short, personal; never reveal
+  customer details; flag policy-breaking reviews. [S52]
+- Praise: reply with one specific line; ask for permission before
+  reposting.
+- Hostile but within rules: reply once with facts, then stop.
+- A hidden comment: log it with the rule number.
+
+## Quality gate
+
+The rules review checklist passes; the escalation test was answered;
+the machine boundary is written.
+
+## Failure modes
+
+- Over-moderation: criticism hidden; detect by complaint about
+  censorship.
+- Under-staffing: median first response beyond window two weeks in a
+  row; cut automation scope or add cover.
+- Template complaints: customers quote them back.
+
+## Effort
+
+Setup one day; running 30 to 60 minutes a day per active client.

@@ -34,7 +34,7 @@ regularly, or that sits in a prohibited paid category (see below).
    account; business accounts see only commercial sounds. [S88]
 5. Switch on the commercial content disclosure for any paid or
    own-brand promotional post: "Your brand" or "Branded content";
-   branded content cannot be private. [S82][S87] TikTok may remove or
+   branded content cannot be private. [S81][S87] TikTok may remove or
    restrict undisclosed posts. [S87]
 6. Label realistic AI content; TikTok auto-labels uploads that carry
    C2PA credentials. [S89][S90]
@@ -53,13 +53,13 @@ the community guidelines and client sign-off.
 ## Automation
 
 - Direct Post API: 6 init requests a minute per user token, 2,200
-  character caption, about 15 posts a day per creator account. [S82][S83]
+  character caption, about 15 posts a day per creator account. [S81][S82]
 - Unaudited apps can only post private (SELF_ONLY) content, to at
-  most 5 users in 24 hours; an audit lifts it. [S83]
+  most 5 users in 24 hours; an audit lifts it. [S81][S83]
 - Video: MP4 recommended, 23 to 60 fps, up to 4 GB; API accepts up to
   10 minutes but the creator's own cap may be 3 minutes. [S84]
 - The posting UI must show the user consent, privacy choice and no
-  default; promotional watermarks are not allowed. [S83]
+  default; promotional watermarks are not allowed. [S81]
 - Automatic messages exist only for advanced-access and verified
   business accounts: welcome message, keyword reply, suggested
   question, prompts. [S92]
