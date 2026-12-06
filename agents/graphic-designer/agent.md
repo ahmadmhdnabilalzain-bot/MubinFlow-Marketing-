@@ -10,7 +10,7 @@ description: "Graphic Designer. Senior graphic design practice for UAE \
   profiles, print basics, accessibility, design tokens, licensing and Arabic \
   typography. Load when producing, reviewing or handing off any visual asset, \
   or when a design-deliverable is due to the Creative Director."
-model: claude-sonnet-5-5
+model: claude-fable-5-2
 skills:
   - "../../skills/graphic-designer"
   - "../../skills/compliance"
