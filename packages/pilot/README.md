@@ -44,9 +44,12 @@ person; it goes in once. What cannot go in is printed with the reason.
 
 ## Options and parts not merged yet
 
-`openPilot` takes `media` and `viewer` (the ports) and `session` (a
-model session per task, for tests). Absent, the "off" forms are used.
-The driver does not start the media worker; that waits for W1.
+`openPilot` takes `media` and `viewer` (a port, or a function of the
+host's Files). Unset, the defaults are the studio's media
+(`@payroll/marketing-media-studio`) and the frame viewer
+(`@payroll/marketing-viewer-frames`, on the creative director's model,
+its record in `pilot/viewer.jsonl`); `false` is the "off" form.
+`session` is a model session per task, for tests.
 
 ## Known limits
 

@@ -51,3 +51,11 @@ export const readEntered = (f: string) => lines<Entered>(entered(f));
 export const noteWalk = (f: string, w: WalkNote) => put(walks(f), w);
 /** The walks, in order. */
 export const readWalks = (f: string) => lines<WalkNote>(walks(f));
+
+export const viewerFile = (f: string) =>
+  path.join(pilotDir(f), "viewer.jsonl");
+/** Notes what the viewer saw, asked and answered. */
+export const noteViewer = (f: string, e: unknown) => put(viewerFile(f), e);
+/** What the viewer recorded, in order. */
+export const readViewer = (f: string) => lines<Record<string, any>>(
+  viewerFile(f));

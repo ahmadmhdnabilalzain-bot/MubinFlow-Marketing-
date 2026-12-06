@@ -124,9 +124,15 @@ importers:
       '@payroll/marketing-host-file':
         specifier: workspace:*
         version: link:../host-file
+      '@payroll/marketing-media-studio':
+        specifier: workspace:*
+        version: link:../media-studio
       '@payroll/marketing-runner':
         specifier: workspace:*
         version: link:../runner
+      '@payroll/marketing-viewer-frames':
+        specifier: workspace:*
+        version: link:../viewer-frames
       zod:
         specifier: 4.6.7
         version: 4.6.7

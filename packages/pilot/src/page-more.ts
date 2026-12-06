@@ -4,6 +4,41 @@ import { esc, fold, kv, section, usd, verbatim } from "./page-html";
 
 type Rec = Record<string, any>;
 
+const MEASURE = ["technical", "loudness", "shotBoundaries",
+  "clippingAndSilence"];
+
+/** What the viewer answered, and what is held for the client. */
+function viewerTable(v: Rec | undefined): string {
+  if (!v || v.status !== "present") {
+    return `<p class=bad>The viewer gave no report: ${esc(v?.why
+      ?? "none was asked")}. Every question is held for the client.</p>`;
+  }
+  const rows = (v.report.answers as Rec[]).map((x) => `<tr><td>${esc(
+    x.question)}</td><td>${esc(x.result)}</td><td>${esc(x.confidence
+    ?? "")}</td><td>${esc(x.problemFound ?? "")}</td><td>${esc(
+    x.reasonData ?? "")}</td></tr>`).join("");
+  const held = (v.report.answers as Rec[]).filter((x) =>
+    x.result !== "answered").map((x) => esc(x.question));
+  return `<table><tr><th>Question</th><th>Result</th><th>Confidence</th>`
+    + `<th>Problem found</th><th>Reason</th></tr>${rows}</table>`
+    + `<p>Held for the client's own look and listen: ${held.join(", ")
+      || "none"}.</p>`;
+}
+
+function analysisCard(a: Rec, pictures: Map<string, string>): string {
+  const frames = (a.parts?.frames?.frames ?? []) as Rec[];
+  const pics = frames.map((f) => pictures.get(f.ref)).filter(Boolean)
+    .map((p) => `<img alt="a sampled frame" src="${esc(p)}">`).join("");
+  const said = MEASURE.map((k) => `<dt>${esc(k)}</dt><dd>${kv(
+    a.parts?.[k])}</dd>`).join("");
+  return `<div class=card id="analysis-${esc(a.id)}"><b>File `
+    + `${esc(a.file)}</b><p>Frames sampled:</p>${pics || "<p class=n>"
+    + "none were kept</p>"}<p>Measured:</p><dl>${said}</dl>`
+    + `<p>What the viewer answered:</p>${viewerTable(
+      a.parts?.viewerReport)}${fold("The analysis, whole", kv(a.parts))}`
+    + "</div>";
+}
+
 /** Renders: each job and file, with frames, measures and answers. */
 export function rendersSection(d: RunData, pictures: Map<string, string>):
   string {
@@ -18,13 +53,12 @@ export function rendersSection(d: RunData, pictures: Map<string, string>):
     parts.push(`<div class=card><span class=tag>${esc(a.state)}</span> `
       + `file ${esc(a.master)}${fold("The file, whole", kv(a))}</div>`);
   }
-  for (const a of m.analyses) {
-    const frames = (a.parts?.frames?.frames ?? []) as Rec[];
-    const pics = frames.map((f) => pictures.get(f.ref)).filter(Boolean)
-      .map((p) => `<img alt="a sampled frame" src="${esc(p)}">`).join("");
-    parts.push(`<div class=card><b>Measures of ${esc(a.file)}</b>`
-      + `${pics}${fold("What was measured and what was seen", kv(
-        a.parts))}</div>`);
+  for (const a of m.analyses) parts.push(analysisCard(a, pictures));
+  for (const x of d.docs.filter((y) =>
+    y.record.envelope.artifact === "video-deliverable")) {
+    const hold = (x.record.body as Rec).stillToConfirm ?? [];
+    parts.push(`<div class=card>${esc(x.key)} carries these holds for the`
+      + ` client: ${kv(hold)}</div>`);
   }
   return section("renders", "Renders",
     "Each picture or video that was made, its sampled frames, what was "

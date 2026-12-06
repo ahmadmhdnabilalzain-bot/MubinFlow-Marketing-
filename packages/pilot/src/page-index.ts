@@ -51,6 +51,21 @@ export function readsOf(d: RunData, taskId: string):
     .filter((i) => typeof i?.artifact === "string");
 }
 
+/** The calendar rows of the slot a piece key names (`rim-202612-001`
+ * is the slot `rim_202612_001`), with the calendar they are in. */
+export function slotOf(d: RunData, key: string | undefined) {
+  if (!key) return undefined;
+  const id = key.replace(/-/g, "_");
+  for (const x of d.docs.filter((y) =>
+    y.record.envelope.artifact === "content-calendar")) {
+    const rows = Object.entries(x.record.body as Rec).flatMap(([k, v]) =>
+      Array.isArray(v) ? v.filter((r: Rec) => r?.id === id)
+        .map((r: Rec) => ({ part: k, row: r })) : []);
+    if (rows.length) return { calendar: x.record.envelope, rows, id };
+  }
+  return undefined;
+}
+
 /** Every document a version was built from, nearest first, once. */
 export function chainOf(d: RunData, artifact: string, version: number,
   seen = new Set<string>()): { artifact: string; version: number }[] {

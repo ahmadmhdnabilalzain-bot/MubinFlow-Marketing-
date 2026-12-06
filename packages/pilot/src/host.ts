@@ -9,6 +9,7 @@ import {
   marketingMeter, marketingOk, marketingOrchestrator, marketingPlan,
   marketingQueue, marketingRefuse, marketingScriptedClassifier,
   marketingSwitches, marketingToolHost, type MarketingClock,
+  type MarketingFiles,
   type MarketingMedia, type MarketingPorts, type MarketingRunner,
   type MarketingViewer,
 } from "@payroll/marketing/marketing";
@@ -16,7 +17,12 @@ import { openFileHost, type FileHost } from "@payroll/marketing-host-file";
 import {
   createRunner, sdkSession, type ModelSession, type RunLimits,
 } from "@payroll/marketing-runner";
+import { createStudioMedia } from "@payroll/marketing-media-studio";
+import {
+  createFrameViewer, defaultViewerModel, type ViewerEvent,
+} from "@payroll/marketing-viewer-frames";
 import { hostDir } from "./ledger";
+import { noteViewer } from "./ledger";
 import { reader } from "./reader";
 import { taskSink } from "./sinks";
 
@@ -31,7 +37,13 @@ export type PilotOptions = {
   /** Path of the model client, if not on the path. */
   claude?: string;
   limits?: RunLimits;
-  media?: MarketingMedia; viewer?: MarketingViewer;
+  /** The media and viewer ports. Unset: the studio's media and the
+   * frame viewer, over this host's files. `false`: the "off" form. */
+  media?: MarketingMedia | false | ((f: MarketingFiles) => MarketingMedia);
+  viewer?: MarketingViewer | false
+  | ((f: MarketingFiles) => MarketingViewer);
+  /** Model session of the viewer; the signed-in client if unset. */
+  viewerSession?: ModelSession;
   clock?: MarketingClock;
   /** Most runs for one client and period in one walk; 100 if unset. */
   maxRuns?: number;
@@ -74,8 +86,18 @@ function build(o: PilotOptions, host: FileHost, clock: MarketingClock) {
       session: o.session ? o.session(input.task)
         : sdkSession(o.claude),
       sink: taskSink(o.folder, input.task.id) }).run(client, input) };
-  const ports: MarketingPorts = { ...base, runner,
-    media: o.media ?? base.media, viewer: o.viewer ?? base.viewer };
+  const pick = <T>(v: T | false | ((f: MarketingFiles) => T) | undefined,
+    off: T, def: () => T): T => v === false ? off : v === undefined ? def()
+    : typeof v === "function" ? (v as (f: MarketingFiles) => T)(base.files)
+      : v;
+  const media = pick(o.media, base.media, () =>
+    createStudioMedia({ files: base.files, clock }));
+  const viewer = pick(o.viewer, base.viewer, () => createFrameViewer({
+    files: base.files, clock,
+      session: o.viewerSession ?? sdkSession(o.claude),
+      model: defaultViewerModel(o.root),
+      sink: { event: (e: ViewerEvent) => noteViewer(o.folder, e) } }));
+  const ports: MarketingPorts = { ...base, runner, media, viewer };
   const settings = MarketingOperatorSettings.parse(
     marketingFixture("operator-settings"));
   const read = async () => settings;

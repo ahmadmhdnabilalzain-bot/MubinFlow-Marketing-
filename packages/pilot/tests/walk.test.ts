@@ -1,4 +1,3 @@
-import { writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { drive } from "../src/driver";
 import { openPilot } from "../src/host";
@@ -11,11 +10,10 @@ describe("the driver", () => {
     if (!o.ok) throw new Error(o.message);
     const stop = await drive(o.pilot, decisionsOf());
     const docs = await o.pilot.ports.store.list(CLIENT, "document");
-    writeFileSync("/tmp/claude-0/s/312910889108/scratchpad/stop.json",
-      JSON.stringify([stop, folder, docs.ok && docs.records.map((r) => `${
-        r.record.envelope.artifact}@${r.record.envelope.version} ${
-        r.record.envelope.status}`)], null, 1));
     await o.pilot.close();
     expect(stop.state).toBe("waiting");
+    expect(stop.waiting.length).toBeGreaterThan(3);
+    expect(stop.lines[0]).toContain("Waiting for the client's owner");
+    expect(docs.ok && docs.records.length).toBeGreaterThan(3);
   }, 120_000);
 });

@@ -7,6 +7,7 @@ import type { RunData } from "./page-data";
 import { esc } from "./page-html";
 import {
   callsOf, chainOf, docLink, docOf, makerOf, packsOf, readsOf, runLink,
+  slotOf,
 } from "./page-index";
 
 type Rec = Record<string, any>;
@@ -104,10 +105,16 @@ export function pieces(d: RunData): string {
         up?.envelope.author ?? "an unknown author")}${hand
         ? `, which handed on: ${hand}` : ""}`;
     });
+    const slot = slotOf(d, x.record.key);
+    const from = slot ? ` It came from calendar slot ${esc(slot.id)} of ${
+      docLink(slot.calendar.artifact, slot.calendar.version)}, which `
+      + `reads: "${esc(sayOf(slot.rows.map((r) => r.row), 500))}".`
+      : " No calendar slot is named for it.";
     const arabic = ((e.reviews ?? []) as Rec[]).some((r) =>
       r.by === "arabic-editor");
     return `${docLink(e.artifact, e.version)}: written by <b>${esc(
-      e.author)}</b>. It came from: ${chain.join("; ") || "no earlier "
+      e.author)}</b>.${from} It also came from: ${chain.join("; ")
+      || "no earlier "
       + "document is listed"}. In its run the writer opened: ${(t ? readsOf(
       d, t.id) : []).map((r) => esc(r.artifact)).join(", ") || "no "
       + "document"} and read pack files: ${(t ? packsOf(d, t.id) : [])

@@ -16,6 +16,8 @@
     "@payroll/engine": "workspace:*",
     "@payroll/marketing": "workspace:*",
     "@payroll/marketing-host-file": "workspace:*",
+    "@payroll/marketing-media-studio": "workspace:*",
+    "@payroll/marketing-viewer-frames": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",
     "zod": "4.6.7"
   },
