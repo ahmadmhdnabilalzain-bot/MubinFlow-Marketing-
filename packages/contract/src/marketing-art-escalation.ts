@@ -9,11 +9,6 @@ import {
 import { MarketingDateTime } from "./marketing-fields-b7b";
 import { marketingArtifact } from "./marketing-envelope";
 
-const Basis = z.strictObject({
-  summary: marketingProse(800),
-  basis: text(1, 300),
-});
-
 const Unknown = z.strictObject({
   what: text(1, 300),
   owner: MarketingOwner,
@@ -30,20 +25,27 @@ const Option = z.strictObject({
 });
 
 const Event = z.strictObject({
-  at: MarketingDateTime,
-  event: text(1, 300),
+  when: MarketingDateTime,
+  whatHappened: text(1, 300),
+  evidence: text(1, 300),
 });
 
 const Impact = marketingSection({
-  money: z.strictObject({ amount: Money, basis: text(1, 300) }),
-  timeDays: Basis,
-  reach: Basis,
+  money: z.strictObject({ amount: Money, basis: marketingProse(700) }),
+  timeDays: z.strictObject({
+    days: z.number().min(0), basis: marketingProse(300),
+  }),
+  reach: z.strictObject({
+    customers: z.number().int().min(0), basis: marketingProse(300),
+  }),
   healthScore: z.strictObject({
     before: z.number().int().min(0).max(100),
     after: z.number().int().min(0).max(100),
     basis: text(1, 300),
   }),
-  renewalRisk: Basis,
+  renewalRisk: z.strictObject({
+    level: z.enum(["low", "medium", "high"]), basis: marketingProse(300),
+  }),
 });
 
 /** The body of the escalation note, one key per template section. */
@@ -59,8 +61,8 @@ export const MarketingEscalationBody = z.strictObject({
   }),
   toldToTheClient: marketingSection({
     words: marketingProse(800),
-    speaker: text(1, 120),
-    when: text(1, 80),
+    speaker: MarketingOwner,
+    when: MarketingDateTime,
     channel: text(1, 80),
   }),
   options: marketingTable(Option, { min: 2, max: 4 }),
@@ -69,10 +71,7 @@ export const MarketingEscalationBody = z.strictObject({
     why: marketingProse(800),
     sayToClient: marketingProse(600),
   }),
-  timeline: marketingSection({
-    events: marketingTable(Event, { min: 1 }),
-    links: z.array(text(1, 300)),
-  }),
+  timeline: marketingTable(Event, { min: 1 }),
 }).superRefine((b, ctx) => {
   const labels = b.options.map((o) => o.label);
   if (!labels.includes(b.recommendation.option)) {

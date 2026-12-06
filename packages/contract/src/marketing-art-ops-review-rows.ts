@@ -1,16 +1,20 @@
 import { z } from "zod";
-import { Money, text } from "./primitives";
+import { IsoDate, Money, text } from "./primitives";
 import {
   MarketingLooseMeasure,
   MarketingMeasure,
+  MarketingOwner,
   marketingKnown,
 } from "./marketing-fields";
 
-const Day = z.number().int().min(1);
-const Loose = MarketingLooseMeasure;
-const Cell = marketingKnown(Loose);
+/** A metric cell: a measure, or a loose one for a count per week. */
+export const MarketingOpsCell = z.union([
+  MarketingMeasure, MarketingLooseMeasure,
+]);
 
-/** One item of the log extract, days numbered within the period. */
+const Day = z.union([z.number().int().min(1), IsoDate]);
+
+/** One item of the log extract: a working-day number or a date. */
 export const MarketingOpsLogRow = z.strictObject({
   id: text(1, 20),
   type: text(1, 40),
@@ -29,37 +33,36 @@ export const MarketingOpsMetricName = z.enum([
   "release-queue-age", "agent-run-success",
 ]);
 
-/** One metric row, or a metric that is not known at all. */
-export const MarketingOpsMetricRow = z.union([
-  z.strictObject({
-    metric: MarketingOpsMetricName,
-    value: Loose,
-    n: z.number().int().min(0),
-    median: Cell,
-    p85: Cell,
-    previous: Cell,
-    change: Cell,
-    target: z.union([Loose, z.strictObject({ max: Loose })]),
-  }),
-  z.strictObject({ metric: MarketingOpsMetricName, notKnown: text(1, 300) }),
-]);
-
-/** One stage of the flow: queue, wait, cycle time and output. */
-export const MarketingOpsStageRow = z.strictObject({
-  stage: text(1, 60),
-  queueItems: marketingKnown(z.number().int().min(0)),
-  medianWaitDays: z.number().min(0),
-  cycleDays: marketingKnown(z.number().min(0)),
-  outputPerWeek: marketingKnown(z.number().min(0)),
+/** One metric row; a dash is `null` where the template allows one. */
+export const MarketingOpsMetricRow = z.strictObject({
+  metric: MarketingOpsMetricName,
+  value: marketingKnown(MarketingOpsCell),
+  n: z.number().int().min(0),
+  median: MarketingOpsCell.nullable(),
+  p85: MarketingOpsCell.nullable(),
+  previous: MarketingOpsCell.nullable(),
+  change: MarketingOpsCell.nullable(),
+  target: MarketingOpsCell,
 });
 
-/** One person or agent: hours, load and the decision above 80 percent. */
+/** One span of lead time: its days, share, median, mean and items. */
+export const MarketingOpsSpanRow = z.strictObject({
+  span: z.enum(["waiting-to-start", "production", "review-and-rework"]),
+  totalDays: z.number().min(0),
+  share: MarketingMeasure,
+  medianDays: z.number().min(0),
+  meanDays: z.number().min(0),
+  itemsAtEnd: z.number().int().min(0),
+});
+
+/** One person or agent: weekly hours, load, decision and who decides. */
 export const MarketingOpsLoadRow = z.strictObject({
   person: text(1, 80),
   availableHours: z.number().min(0),
   plannedHours: z.number().min(0),
   load: MarketingMeasure,
-  decision: text(1, 300).optional(),
+  decision: text(1, 300),
+  decidedBy: MarketingOwner,
 });
 
 /** One error group: severity 1 to 4, its cause and the count. */
@@ -69,19 +72,18 @@ export const MarketingOpsErrorRow = z.strictObject({
   count: z.number().int().min(0),
 });
 
-/** One spend line: category, client, AED and the budget. */
+/** One spend line: category, AED spent, AED budget, share of budget. */
 export const MarketingOpsSpendRow = z.strictObject({
   category: text(1, 120),
-  client: text(1, 120),
   spend: Money,
-  budget: marketingKnown(Money),
+  budget: Money,
+  share: MarketingMeasure,
 });
 
 /** One change reviewed: before and after on its metric, the verdict. */
 export const MarketingOpsChangeRow = z.strictObject({
   change: text(1, 300),
-  metric: text(1, 120),
-  before: Loose,
-  after: Loose,
+  metricBefore: MarketingOpsCell,
+  metricAfter: MarketingOpsCell,
   verdict: z.enum(["kept", "adapted", "undone"]),
 });
