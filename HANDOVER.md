@@ -205,8 +205,17 @@ proof on the owner's own company.
   (`int-b-join-finished-units.md`: the five finished units joined
   on the lead branch). The lead reads each, re-runs its checks and
   merges; live proofs wait for the owner's keys.
-- Still to brief: the generation specialist and the six agents of
-  4av; the agents' tool for a paid generation; the client's app;
+- RUNNING since 23:29 UTC: `claude/p1-setup`
+  (`p1-setup-and-order.md`: a self-serve client needs no
+  proposal, the choice writes the budget, the strategy waits for
+  the choice); `claude/p-roster` and eight pack writers
+  `claude/pack-<agent id>` (`p-roster-eight-agents.md`,
+  `LEDGER.md` 4bf).
+- The first run with real models of the assessment stage, for
+  the owner's company, started 23:25 UTC (outside the
+  repository).
+- Still to brief: the agents' tool for a paid generation and the
+  edit tools in the host; the client's app;
   publishing through Meta; daily figures and the dashboard; the
   documents and packs that rest on readings and the internal "how
   we win" session; the page that shows Phase 1; the site viewer's
