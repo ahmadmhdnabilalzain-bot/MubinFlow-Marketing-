@@ -49,6 +49,8 @@ export type MarketingMoveFacts = {
   requiredReviewers?: readonly MarketingAgentId[];
   newerSignedOff: boolean;
   standingRelease?: MarketingStandingRelease;
+  /** Narrows the row's `waivedBy` list; it never widens it. */
+  waivedBy?: readonly string[];
 };
 
 /** False when the value names a kind of move that does not exist. */

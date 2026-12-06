@@ -1,5 +1,6 @@
-import { MarketingAgentId } from "@payroll/contract";
+import { MARKETING_LIFECYCLE, MarketingAgentId } from "@payroll/contract";
 import { marketingApprovalRequired } from "./common";
+import { marketingStandingCovers } from "./standing-cover";
 import { badDate, done, no, wrongStatus } from "./status-core";
 import type { MarketingMoveContext as Ctx, Out } from "./status-core";
 import type { MarketingMove } from "./status-moves";
@@ -7,8 +8,25 @@ import type { MarketingMove } from "./status-moves";
 type Release = Extract<MarketingMove, { kind: "release" }>;
 type ClientMove = Extract<MarketingMove, { kind: "client-approve" }>;
 
+const asRefusal = (): Out => no("invalid-move", "The move is not valid.");
+
+/** True when the context and the move are objects of the right kind. */
+function readable(c: unknown, m: unknown): boolean {
+  const k = c as Partial<Ctx> | null;
+  return typeof k === "object" && k !== null && typeof k.env === "object"
+    && k.env !== null && typeof k.row === "object" && k.row !== null
+    && typeof k.entry === "object" && k.entry !== null
+    && typeof k.facts === "object" && k.facts !== null
+    && typeof m === "object" && m !== null;
+}
+
 /** Records the client's approval of a signed-off document. */
 export function marketingClientApprove(c: Ctx, m: ClientMove): Out {
+  if (!readable(c, m)) return asRefusal();
+  try { return approve(c, m); } catch { return asRefusal(); }
+}
+
+function approve(c: Ctx, m: ClientMove): Out {
   if (c.env.status !== "signed-off") return wrongStatus(c, "be approved");
   if (c.row.clientApproval === "none") {
     return no("no-client-approval", "The client approves nothing here.");
@@ -47,6 +65,16 @@ function carried(c: Ctx, m: Release): Out | null {
     "The release is dated before the client approval it carries.") : null;
 }
 
+/** The standing kinds that waive this document: the data's own list
+ * from the lifecycle row, narrowed (never widened) by the facts. */
+function waived(c: Ctx): readonly string[] {
+  const rows = MARKETING_LIFECYCLE as unknown as Record<string,
+    { waivedBy?: readonly string[] }>;
+  const own = rows[c.env.artifact]?.waivedBy ?? [];
+  const narrow = c.facts.waivedBy;
+  return narrow === undefined ? own : own.filter((k) => narrow.includes(k));
+}
+
 /** The standing release a release names must be a live one of the client. */
 function standing(c: Ctx, m: Release): Out | null {
   if (m.standingRelease === undefined) return null;
@@ -54,12 +82,10 @@ function standing(c: Ctx, m: Release): Out | null {
   const bad = (why: string) => no("standing-release-invalid", why);
   if (!rec) return bad("The standing release named is not given.");
   if (rec.id !== m.standingRelease) return bad("Another record is named.");
-  if (rec.client !== c.env.client) return bad("It is another client's.");
-  if (rec.status !== "active") return bad(`The record is ${rec.status}.`);
-  if (c.facts.today < rec.start || c.facts.today > rec.end) {
-    return bad("Today is outside the record's dates.");
-  }
-  return rec.level > m.level ? bad("The record is above the level.") : null;
+  const covers = marketingStandingCovers({ artifact: c.env.artifact,
+    client: c.env.client, level: m.level, today: c.facts.today,
+    records: [rec], waivedBy: waived(c) });
+  return covers.ok ? null : bad(covers.message);
 }
 
 function gate(c: Ctx, m: Release): Out | null {
@@ -94,6 +120,11 @@ function checks(c: Ctx, m: Release): Out | null {
 
 /** Releases a document: a person's act, with every gate in place. */
 export function marketingRelease(c: Ctx, m: Release): Out {
+  if (!readable(c, m)) return asRefusal();
+  try { return release(c, m); } catch { return asRefusal(); }
+}
+
+function release(c: Ctx, m: Release): Out {
   const bad = gate(c, m) ?? checks(c, m);
   if (bad) return bad;
   const { kind: _kind, standingRelease, clientApproval, ...rest } = m;

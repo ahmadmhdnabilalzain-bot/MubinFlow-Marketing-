@@ -3,10 +3,11 @@ import { marketingApplyMove } from "../../src/marketing/status";
 import type { MarketingMove } from "../../src/marketing/status";
 import {
   agent, approvalOf, approver, clientOwned, DAY0, entries, envelope, facts,
-  noSigner, otherThan, plain, reviewed, signer, unlessStanding,
+  coveringKind, noSigner, otherThan, plain, reviewed, signer, unlessStanding,
   withApprover,
 } from "./helpers";
 import type { Entry } from "./helpers";
+import { recordOf } from "./outward-kit";
 
 const D1 = "2026-12-02";
 const D2 = "2026-12-03";
@@ -21,11 +22,9 @@ const run = (e: Entry, status: string, move: MarketingMove, f = {},
   patch: object = {}) =>
   marketingApplyMove(envelope(e, { status, ...patch }), move, facts(e, f));
 const code = (r: ReturnType<typeof run>) => (r.ok ? "ok" : r.code);
-const standingRec = (over: object = {}) => ({ id: "Calendar",
-  kind: "released-content-calendar", client: "Test Client", owner: "x",
-  states: {}, level: 1, start: "2026-12-01", end: "2027-06-01",
-  status: "active", releasedBy: { name: "L", role: "D" },
-  releasedOn: "2026-11-30", ...over }) as never;
+const standingRec = (over: object = {}) => recordOf(
+  coveringKind(unlessStanding()), { id: "calendar-1", client: "test-client",
+    ...over }) as never;
 const signed = { signOff: { by: "x", date: D1 } };
 const sOff = (e: Entry) => ({ signOff: { by: signer(e), date: D1 } });
 
@@ -198,16 +197,17 @@ describe("release", () => {
     const e = unlessStanding();
     expect(code(run(e, "signed-off", rel(), {}, sOff(e))))
       .toBe("client-approval-missing");
-    const f = { standingRelease: standingRec() };
-    const r = run(e, "signed-off", rel({ standingRelease: "Calendar" }), f,
-      sOff(e));
-    expect(r.ok && r.envelope.release?.standingRelease).toBe("Calendar");
+    const f = { standingRelease: standingRec(),
+      waivedBy: [coveringKind(e)] };
+    const r = run(e, "signed-off",
+      rel({ standingRelease: "calendar-1", level: 2 }), f, sOff(e));
+    expect(r.ok && r.envelope.release?.standingRelease).toBe("calendar-1");
   });
   it("a level-0 release names no standing release", () => {
     const e = plain();
     const f = { standingRelease: standingRec() };
     expect(code(run(e, "signed-off",
-      rel({ level: 0, standingRelease: "Calendar" }), f, sOff(e))))
+      rel({ level: 0, standingRelease: "calendar-1" }), f, sOff(e))))
       .toBe("standing-at-level-0");
     expect(code(run(e, "signed-off", rel({ level: 0 }), {}, sOff(e))))
       .toBe("ok");

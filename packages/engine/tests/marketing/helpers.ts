@@ -1,4 +1,7 @@
-import { MARKETING_ARTIFACTS } from "@payroll/contract";
+import {
+  MARKETING_ACTION_CLASSES,
+  MARKETING_ARTIFACTS,
+} from "@payroll/contract";
 import type {
   MarketingAgentId,
   MarketingArtifactId,
@@ -60,7 +63,7 @@ export function envelope(
   patch: Record<string, unknown> = {},
 ): MarketingEnvelope {
   return {
-    artifact: e.id, client: "Test Client", version: 1, date: DAY0,
+    artifact: e.id, client: "test-client", version: 1, date: DAY0,
     author: e.producer, status: "draft", builtFrom: [], reviews: [],
     openItems: [], handOff: [], ...patch,
   } as MarketingEnvelope;
@@ -83,3 +86,8 @@ export function otherThan(...ids: readonly string[]): MarketingAgentId {
   const a = entries.map((x) => x.producer).find((p) => !ids.includes(p));
   return a as MarketingAgentId;
 }
+
+/** A standing kind a producer's class holds at level 2, if any. */
+export const coveringKind = (e: Entry) => MARKETING_ACTION_CLASSES.find(
+  (c) => c.owner === e.producer && c.standing !== null
+    && c.level2 === "standing")?.standing ?? null;
