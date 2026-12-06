@@ -13,12 +13,13 @@ events and retail seasons. Islamic dates are in
 - National Day (Eid Al Etihad), 2 to 3 Dec: an official two-day holiday
   [S1]. In 2026 federal staff got Wed 2 to Fri 4 Dec, so the break can
   be longer than the official two days [S6].
-- Flag Day, 3 Nov: an annual national occasion [S21]. Whether it is a
-  day off is [unverified]; the holiday page does not list it [S1].
+- Flag Day, 3 Nov: an annual national occasion [S21]. It is not on
+  the u.ae public holiday list, so it is not a day off [S1].
   Plan it as a content moment, not a closure.
 - Emirati Women's Day, 28 Aug: in 2026 it grew into a month-long
   programme [S20]. Check the year's programme before planning.
-- Commemoration Day, 30 Nov to 1 Dec: holiday status [unverified].
+- Commemoration Day, 30 Nov to 1 Dec: not on the u.ae public holiday
+  list, so plan it as a content moment [S1].
 
 Rule: when a client asks "is X a day off?", answer from the u.ae list
 [S1] and the latest Cabinet announcement, never from last year.

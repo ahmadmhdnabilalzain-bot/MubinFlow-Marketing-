@@ -14,6 +14,25 @@ and why. Every rule below carries its reason.
   Treat the flag and ruler portraits as off-limits in client creative
   unless `compliance` clears them [judgment].
 - Avoid images or words that violate public morality [S51].
+- Respect the cultural heritage and national identity of the state, and
+  avoid content that stirs sectarian, doctrinal or tribal strife [S51].
+  Reason: both are listed content standards. In practice, never use a
+  tribe, sect or nationality as a joke or a comparison [judgment].
+- Avoid content that harms or abuses children, women or any other
+  social group [S51]. Reason: listed standard. Check any "women only"
+  or "kids" claim for stereotyping before it goes to the client
+  [judgment].
+- No advertising for witchcraft, sorcery or astrology [S51]. This
+  removes horoscope and fortune-telling hooks from creative.
+- Do not mislead or spread rumours; no exaggerated claims or claims of
+  exclusivity, and do not disparage competitors [S51]. "Best in the
+  UAE" needs proof [judgment].
+- Some categories need prior approval from the competent authority:
+  health, medicine, energy drinks, promotions and special offers, real
+  estate, universities and nurseries, Hajj and Umrah [S51]. Route them
+  to [compliance](../compliance/SKILL.md) before drafting.
+- Paid posts: label them clearly and early (for example "#ad"); thanks
+  to the advertiser or "in cooperation with" is not enough [S51].
 - Alcohol and tobacco advertising are not permitted in any form [S51].
   Reason: the guide says so. Check the current regulator before any
   hospitality client runs alcohol-adjacent content [S51].
@@ -59,7 +78,9 @@ and why. Every rule below carries its reason.
   religious holidays beyond greetings.
 
 Details such as halal, pork and where alcohol may be shown are not
-sourced here [unverified].
+sourced here [unverified]. The anchor for every point above is the
+National Media Council advertising guide's content standards [S51];
+the law itself sits in `compliance`.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

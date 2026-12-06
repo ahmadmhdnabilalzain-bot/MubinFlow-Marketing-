@@ -7,8 +7,9 @@ when Ramadan hours matter.
 
 ## The week
 
-- Federal government: weekend Saturday and Sunday since 1 Jan 2022,
-  Friday a half day [unverified on a primary page; reported widely].
+- Federal government: offices work Monday to Friday [S58]. Usual federal hours are eight a day
+  Monday to Thursday and four and a half on Friday; Saturday and
+  Sunday became the federal weekend in January 2022 [S71].
 - Government offices work Monday to Friday; Sharjah government works
   Monday to Thursday. Most private companies close only on Sundays,
   others on both Saturday and Sunday [S58].
@@ -29,7 +30,8 @@ chart [judgment].
 - Malls stay open until late at night, and supermarkets open as usual
   [S53]. Restaurants may close by day and open fully at iftar [S53].
 - Federal Ramadan 2026 hours were 09:00 to 14:30 Monday to Thursday and
-  09:00 to 12:00 Friday [unverified].
+  09:00 to 12:00 Friday, with up to 70% of staff allowed to work
+  remotely on Fridays [S71].
 - Mall hours in Ramadan extend late into the night in some centres
   (for example to 01:00 in 2026 forecasts) [unverified]. Evening and
   late-night media peaks follow.

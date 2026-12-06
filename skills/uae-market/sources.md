@@ -569,3 +569,12 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Saudi private-sector midday work ban 12:00 to 15:00, 15 June to 15 September 2025
+
+## S71
+- title: Ramadan 2026: UAE announces reduced working hours for public sector employees
+- publisher: Khaleej Times (reporting the Federal Authority for Government Human Resources circular of 11 Feb 2026)
+- url: https://www.khaleejtimes.com/ramadan/ramadan-2026-uae-reduced-working-hours-public-sector
+- published: 2026-02
+- retrieved: 2026-12-06
+- tier: S
+- supports: federal Ramadan 2026 hours; usual federal week of eight hours Monday to Thursday and 4.5 on Friday; Saturday and Sunday weekend since January 2022; up to 70% remote on Fridays
