@@ -163,7 +163,7 @@ describe("orchestrator: work starts from a plan, never by itself", () => {
       if (!v2.ok) throw new Error(v2.message);
       const t = await marketingTriggers(r.ports.store, v2.view, {});
       expect(t.length).toBeGreaterThan(0);
-      expect(t.every((x) => "document" in x.from)).toBe(true);
+      expect(t.every((x) => "document" in (x.from as object))).toBe(true);
     });
   it("starts no per-piece document from nothing", async () => {
     const r = await m2aRig();

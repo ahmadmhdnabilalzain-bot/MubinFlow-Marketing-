@@ -189,7 +189,8 @@ export async function storeDoc(r: M2aRig, artifact: string, version: number,
   const s = submission(artifact, version, "draft", client);
   const body = latin ? JSON.parse(JSON.stringify(s.document.body).replace(
     /[\u0600-\u06FF]/g, "a")) : s.document.body;
-  const w = await r.ports.store.create(client, "document", { client, body, envelope: { ...s.document.envelope, status,
+  const w = await r.ports.store.create(client, "document", { client, body,
+    envelope: { ...s.document.envelope, status,
       ...more } });
   if (!w.ok) throw new Error(w.message);
 }

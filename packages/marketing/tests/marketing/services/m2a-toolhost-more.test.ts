@@ -178,7 +178,8 @@ describe("tool host: platform_read", () => {
     const r = await m2aRig();
     const { task, step } = await runFor(r, "performance-lead", "start",
       "performance-report");
-    const host = marketingToolHost(r.ports, r.flagger, { readBytes: 12 }).forRun({ client: CLIENT, agent: "performance-lead",
+    const host = marketingToolHost(r.ports, r.flagger, { readBytes: 12 })
+      .forRun({ client: CLIENT, agent: "performance-lead",
       task, step });
     const a = ASK(await host.call("platform_read", q));
     expect(a.ok).toBe(true);

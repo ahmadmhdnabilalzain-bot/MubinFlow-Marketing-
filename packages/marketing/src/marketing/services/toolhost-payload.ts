@@ -40,7 +40,8 @@ async function report(env: MarketingToolEnv, tx: MarketingStoreOps,
   const body = { type: "report", client, artifact: ref.artifact,
     version: ref.version };
   return marketingOk({ built: { type: "report", arabic:
-    marketingCarriesArabic(JSON.stringify(d.record.body)), hash: marketingPayloadHash(
+    marketingCarriesArabic(JSON.stringify(d.record.body)),
+    hash: marketingPayloadHash(
       "report", body), ref: marketingKeyedId("report", client,
       ref.artifact, String(ref.version)) } });
 }

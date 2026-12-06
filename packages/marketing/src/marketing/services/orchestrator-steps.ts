@@ -4,7 +4,8 @@
 // twice and each document takes the answer that suits it.
 import type { MarketingStoredDocument } from "@payroll/contract";
 import {
-  marketingCarriesArabic, marketingNextSteps, marketingPlanTriggers, type MarketingBlocked,
+  marketingCarriesArabic, marketingNextSteps, marketingPlanTriggers,
+  type MarketingBlocked,
   type MarketingNextFacts, type MarketingStep,
 } from "@payroll/engine/marketing";
 import {
