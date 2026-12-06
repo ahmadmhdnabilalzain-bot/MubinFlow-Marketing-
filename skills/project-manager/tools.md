@@ -33,8 +33,8 @@ change: read the vendor page again before building a bulk job.
   a per-minute budget [S9]. Add the complexity field to your query to
   see what a call costs [S9].
 - **ClickUp.** The API has a call to add a dependency between tasks
-  [S10]; limits vary by workspace plan and apply per token [unverified:
-  numbers not read].
+  [S10]. Limits are per token and vary by workspace plan; read the
+  current numbers before bulk work [unverified].
 - **Trello.** Boards and cards through REST, at most 300 requests
   per 10 seconds per key and 100 per 10 seconds per token [S11].
   Trello has no native dependency chain; do not use it for
