@@ -305,6 +305,25 @@ steps, by family. Open the file of the family you need.
 - [glitch](finish-2.md#glitch-finish): A short digital break of 3 to 6 frames:
   bands of the picture slip sideways, red and blue part, then it is clean.
 
+### Graphics and data
+
+- [gfx-stroke](graphics.md#gfx-stroke): A line, outline or path drawn from
+  nothing along its length, or a segment that travels along it, with echoes
+  that follow at an offset. Arabic lines draw from the right.
+- [gfx-chart](graphics.md#gfx-chart): Bars, a line or a donut that build mark
+  by mark on a solid designed panel: zero baseline, one scale, no overshoot,
+  the value of each mark in after it settles. Arabic reads right to left;
+  portrait gets rows, not squeezed columns.
+- [gfx-callout](graphics.md#gfx-callout): A mark drawn round or to the thing
+  it points at (a circle, underline, box, bracket, highlight or cross), with a
+  leader line to one short label on a solid pill.
+- [gfx-badge](graphics-2.md#gfx-badge): A circle, burst, ribbon or tag with a
+  price or percentage that pops into place beside the product and then holds
+  still.
+- [gfx-counter](graphics-2.md#gfx-counter): A figure that rolls to its value,
+  odometer style, on a solid panel with a label, then holds exactly on the
+  final figure. Digits keep one width, so nothing shifts.
+
 ### Brand
 
 - [lower-third](brand.md#lower-third): A name and role plate that wipes in
