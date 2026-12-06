@@ -1760,3 +1760,83 @@ The owner's words are in
   Official ways come first: a search interface, maps, a rival's
   own website through `site_look`, YouTube's interface, and
   Instagram's business discovery under the client's grant.
+
+### 4ax. Rivals: the five leaders of the field in the city (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-43.md`.
+
+- **The rule.** For every client the agency names the five
+  strongest businesses of the client's field in the client's
+  city, and measures the client's content against them. The bar
+  is set by leaders, whose pages are made with care.
+- **How the lead builds it.** The five are chosen on evidence a
+  reader can check (standing in maps and reviews, in search, in
+  press and awards, the size of their following), each with its
+  source, and the client confirms the list. Two refinements the
+  lead adds and has told the owner: the five are the benchmark
+  for quality; the businesses the client's own customers choose
+  between are listed beside them where they differ, because a
+  plan must also win those customers; and where the field's
+  leaders in the city post weak content, the strongest of the
+  field in the region or the world are named for content alone
+  (4ag: "the top five companies of that field in the world").
+- **Then the agents plan together.** The study goes to the
+  disciplines before the strategy is signed: the assessments and
+  the recommendation of 4at are that sitting. Each idea must say
+  what the leaders post and what this is that they do not (4ao).
+- **How their pages are read** waits on scout SG and the owner's
+  decision on tools the platforms do not allow (4aw).
+
+### 4ay. Film is judged by watching and hearing it whole (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-44.md`.
+
+- **The rule.** Whoever studies a rival's film, or judges ours,
+  watches the whole film with its sound, cuts and effects. Still
+  frames are not enough.
+- **What the lead found.** The product's viewer is shown sampled
+  frames and cannot hear; the agents' own model takes pictures,
+  not film or sound. This is why every film is held for a person
+  today and why "nobody has heard" the sound.
+- **The lead's call.** A second viewer is built on a model that
+  takes film with its sound whole, behind the same Viewer port
+  and the same questions (`docs/briefs/
+  s4-wa-a-viewer-that-watches-and-hears.md`), with the model a
+  setting (4ar), and a function to describe a film that is not
+  ours for the study of rivals. The frames viewer stays as a
+  second opinion. Nothing is bought in the unit; using it needs
+  the provider account the owner has been asked about.
+
+### 4az. The client's part is the set-up only; full control (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-45.md`. He restates
+earlier rulings (the checkboxes, the two budgets, the set-up
+screen of 4o) and corrects the lead:
+
+- **The client confirms no list of rivals.** The line in 4ax
+  that the client confirms the five leaders is withdrawn: the
+  agency names them on evidence and stands by them. The client
+  is not asked to check the agency's study.
+- **The client's whole part** is the one-time set-up: the
+  platforms that matter (boxes), the kinds of content (boxes, or
+  "as per the expert"), the two budgets (boosting, content
+  creating), each platform's access, and the setting for whether
+  the agents comment and answer messages.
+- **Full control through each platform's own interface.** Not a
+  scheduling service: those are too limited. The lead's earlier
+  recommendation of such a service as the first route (after
+  scout SA) is withdrawn; the platforms' own interfaces are
+  built first, Meta first, and a scheduling service is at most a
+  stopgap the owner may refuse. Control means publishing,
+  commenting, answering messages where the client's setting
+  allows, and campaigns set up in full as a senior specialist
+  would (objective, destination, offer, audiences, placements,
+  creative, tracking, budget and bids), never a daily budget
+  alone. It does not mean changing an account's name or
+  ownership.
+- **For the recommendation stage (4at):** the client's choice at
+  its end is a choice of what to buy, not a review of the
+  agency's work.
