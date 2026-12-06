@@ -16,3 +16,4 @@ export { JOINS as MARKETING_STUDIO_JOINS, MOVES as MARKETING_STUDIO_MOVES,
   FINISHES as MARKETING_STUDIO_FINISHES } from './registry';
 export { FAMILIES as MARKETING_STUDIO_FAMILIES } from './families';
 export type { Family as MarketingStudioFamily } from './family';
+export { renderScene as marketingStudioRenderScene } from './scenes';
