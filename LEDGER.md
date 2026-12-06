@@ -1684,3 +1684,29 @@ The owner's words are in
 - **Content waits.** The client run in hand stops when the plan
   waits for the client; no piece is generated before the owner
   has seen the test.
+
+### 4au. Film is edited, not only generated (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-40.md`.
+
+- **The rule.** A client's film may need several shots, from
+  several angles and sources, combined, trimmed, graded,
+  relit, given effects and finished, as an editor does in an
+  editing program. The agents must be able to do all of it.
+- **What the lead found.** No agent is given to editing alone:
+  the knowledge is a shared pack (`video-editing`) held by the
+  graphic designer, who makes the film. The studio can join,
+  ramp speed, grade and finish clips it is handed, but there is
+  no bench for looking at footage, choosing takes, aligning
+  angles, matching colour or steadying a shot, and nothing for
+  relighting or cutting a subject out.
+- **The lead's call.** An agent cannot work a program's
+  windows, so the powers of one are built as data and results
+  it can look at (`docs/briefs/s4-ed-the-edit-suite.md`), on
+  FFmpeg and the studio; what needs a model or a service
+  (relighting, cut-outs, enlargement) is refused until one is
+  connected, and scout SE prices those.
+- **For the owner to decide:** whether the roster gains a film
+  editor of its own, a nineteenth agent under the creative
+  director; the lead recommends it.
