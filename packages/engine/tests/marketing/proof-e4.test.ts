@@ -147,6 +147,14 @@ describe("every step proposed can be taken", () => {
       expect(next.map(key)).not.toContain(key(s));
     }), { numRuns: 1500 });
   }, SLOW);
+  it("holds for the seed that once found two keys apart", () => {
+    fc.assert(fc.property(haveArb, factsArb, fc.nat(), (have, f, pick) => {
+      const steps = valid(have, f);
+      if (steps.length === 0) return;
+      const s = steps[pick % steps.length]!;
+      expect(valid(take(have, s), f).map(key)).not.toContain(key(s));
+    }), { numRuns: 1500, seed: 1606092119 });
+  }, SLOW);
   it("holds for fixed cases of two keys of one document", () => {
     const doc = (artifact: string, status: string, k: string, period =
       "2026-10") => ({ artifact, version: 1, status, clientApproved: false,
