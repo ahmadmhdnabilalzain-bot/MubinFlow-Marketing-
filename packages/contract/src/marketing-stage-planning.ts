@@ -1,7 +1,8 @@
+import type { MarketingEntry } from "./marketing-entry";
+import type { MarketingArtifactId } from "./marketing-org";
+
 // Artifact ids that belong in this map:
 // project-plan, status-report, task-log, work-request, change-order.
-/** Artifact id -> whole-document schema, for this stage. */
-export const MARKETING_STAGE_PLANNING = {} as const;
-
-/** Artifact id -> template heading -> body key, for this stage. */
-export const MARKETING_SECTIONS_PLANNING = {} as const;
+/** Artifact id -> its entry (schema, sections, header) for this stage. */
+export const MARKETING_STAGE_PLANNING = {
+} as const satisfies Partial<Record<MarketingArtifactId, MarketingEntry>>;

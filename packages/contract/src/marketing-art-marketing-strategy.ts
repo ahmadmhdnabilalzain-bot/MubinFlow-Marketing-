@@ -2,28 +2,32 @@ import { z } from "zod";
 import { Money, text } from "./primitives";
 import {
   MarketingKpiRow,
+  MarketingMeasure,
+  MarketingOwner,
   MarketingPercent,
   marketingProse,
+  marketingSection,
+  marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Action = z.strictObject({
   what: text(1, 400),
-  owner: text(1, 80).optional(),
+  owner: MarketingOwner.optional(), // TIGHTEN: "each with an owner"
 });
 
-const PageOne = z.strictObject({
+const PageOne = marketingSection({
   situation: marketingProse(1500),
   diagnosis: marketingProse(1500),
   guidingPolicy: marketingProse(1500),
-  actions: z.array(Action).min(3).max(5),
+  actions: marketingTable(Action, { min: 3, max: 5 }),
   targets: marketingProse(800),
   budgetAndFirst30Days: marketingProse(800),
 });
 
-const Objectives = z.strictObject({
+const Objectives = marketingSection({
   businessGoal: marketingProse(800),
-  kpis: z.array(MarketingKpiRow).min(1),
+  kpis: marketingTable(MarketingKpiRow, { min: 1 }),
 });
 
 const Segment = z.strictObject({
@@ -32,9 +36,10 @@ const Segment = z.strictObject({
   reason: text(1, 300).optional(),
 });
 
-const Audience = z.strictObject({
-  segments: z.array(Segment).min(1),
+const Audience = marketingSection({
+  segments: marketingTable(Segment, { min: 1 }),
   positioning: marketingProse(1500),
+  // TIGHTEN: "language approach (Arabic, English)"
   languageApproach: marketingProse(800).optional(),
   claimsRegister: marketingProse(2500),
 });
@@ -43,38 +48,45 @@ const ChannelRow = z.strictObject({
   channel: text(1, 120),
   job: text(1, 200),
   budget: Money.nullable(),
+  // TIGHTEN: "channel, job, segment, message, KPI, budget, owner"
   segment: text(1, 120).optional(),
-  message: text(1, 200).optional(),
-  kpi: text(1, 120).optional(),
-  owner: text(1, 80).optional(),
+  message: text(1, 200).optional(), // TIGHTEN: same line
+  kpi: text(1, 120).optional(), // TIGHTEN: same line
+  owner: MarketingOwner.optional(), // TIGHTEN: same line
 });
 
-const JourneyChannelPlan = z.strictObject({
+const Rejected = z.strictObject({
+  channel: text(1, 120),
+  // TIGHTEN: "rejected, with the rule that rejected them"
+  reason: text(1, 300).optional(),
+});
+
+const JourneyChannelPlan = marketingSection({
+  // TIGHTEN: "Journey map with durations and drop rates"
   journey: marketingProse(1500).optional(),
-  channels: z.array(ChannelRow).min(1),
-  rejected: z.array(z.strictObject({
-    channel: text(1, 120),
-    reason: text(1, 300).optional(),
-  })),
+  channels: marketingTable(ChannelRow, { min: 1 }),
+  rejected: marketingTable(Rejected),
 });
 
-const BrandActivation = z.strictObject({
+const BrandActivation = marketingSection({
   activationPercent: MarketingPercent,
   brandPercent: MarketingPercent,
   reasoning: marketingProse(1500),
+  // TIGHTEN: "the split with its reasoning and the evidence grade"
   evidenceGrade: text(1, 200).optional(),
 });
 
 const Scenario = z.strictObject({
   name: z.enum(["base", "pessimistic", "optimistic"]),
-  result: z.number(),
+  result: MarketingMeasure,
   costPerResult: Money,
 });
 
-const BudgetForecast = z.strictObject({
-  scenarios: z.array(Scenario).length(3),
+const BudgetForecast = marketingSection({
+  scenarios: marketingTable(Scenario, { min: 3, max: 3 }),
   workings: marketingProse(4000),
   bindingConstraint: text(1, 400),
+  // TIGHTEN: "decision triggers for scale, hold and stop"
   decisionTriggers: marketingProse(800).optional(),
 });
 
@@ -92,11 +104,14 @@ export const MarketingStrategyBody = z.strictObject({
   journeyChannelPlan: JourneyChannelPlan,
   brandActivation: BrandActivation,
   budgetForecast: BudgetForecast,
+  // TIGHTEN: "6. Offer and pricing" is a section of the template
   offerPricing: marketingProse(1500).optional(),
-  testAgenda: z.strictObject({
+  testAgenda: marketingSection({
+    // TIGHTEN: "Assumption list with grade, impact, uncertainty"
     assumptions: marketingProse(1500).optional(),
-    tests: z.array(Test).min(1),
+    tests: marketingTable(Test, { min: 1, max: 5 }),
   }),
+  // TIGHTEN: "8. Reporting rhythm" is a section of the template
   reportingRhythm: marketingProse(1200).optional(),
 });
 export type MarketingStrategyBody = z.infer<typeof MarketingStrategyBody>;

@@ -1,6 +1,7 @@
 export * from "./primitives";
 export * from "./marketing-org";
 export * from "./marketing-fields";
+export * from "./marketing-entry";
 export * from "./marketing-envelope";
 export * from "./marketing-art-client-brief";
 export * from "./marketing-art-marketing-strategy";
