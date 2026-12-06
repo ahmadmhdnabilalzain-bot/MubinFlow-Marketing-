@@ -6,7 +6,8 @@ import {
   MarketingAccountState, MarketingAction, MarketingAgentRun,
   Timestamp,
   MarketingAnalysis, MarketingArabicCheck, MarketingArabicConfirmation,
-  MarketingArabicReview, MarketingPieceTexts, MarketingAttemptDecision,
+  MarketingArabicLettering, MarketingArabicReview, MarketingPieceTexts,
+  MarketingAttemptDecision,
   MarketingAudienceSpec, MarketingBatch, MarketingBrandSheet,
   MarketingCampaignSpec, MarketingCapability, MarketingCharge,
   MarketingClientIntake, MarketingClientProfile, MarketingClientSettings,
@@ -29,7 +30,6 @@ import {
   MarketingClassification, MarketingConversation, MarketingStoredPayload,
   MarketingClientRequest, marketingDocumentStorageKey,
 } from "@payroll/contract";
-import { MarketingArabicLettering } from "../services/arabic-records";
 
 function def<S extends z.ZodType>(
   schema: S, key: (r: z.infer<S>) => string, createOnly = false,

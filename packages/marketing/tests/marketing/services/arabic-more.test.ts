@@ -112,9 +112,10 @@ describe("the records", () => {
     const a: any = await ask(t);
     const rs = await all(t);
     expect(rs.map((r: any) => r.check).sort()).toEqual(["brand-sheet",
-      "grammar-and-agreement", "speech-transcript", "viewer-listening"]);
+      "client-confirmation", "grammar-and-agreement", "speech-transcript",
+      "viewer-listening"]);
     expect(rs.every((r: any) => r.result === "passed")).toBe(true);
-    expect(a.recorded).toBe(4);
+    expect(a.recorded).toBe(5);
   });
   it("records a failure as failed with its positions", async () => {
     const t = await arabicRig({ transcript: "اشتر القهوة من" });
@@ -137,6 +138,26 @@ describe("the records", () => {
       piece: t.piece })]);
     expect((await all(t)).length).toBe(4);
   });
+  it("records the lettering and its result", async () => {
+    const t = await arabicRig({ script: null, onScreen: ["رمال ٣"] });
+    await t.host.ports.store.create(t.client, "arabic-lettering", {
+      client: t.client, piece: t.piece, asset: uid(2),
+      setByRenderer: false, at: "2026-12-06T09:31:00Z" });
+    await ask(t);
+    const r = (await all(t)).find((x: any) => x.check === "lettering");
+    expect(r).toMatchObject({ result: "failed" });
+  });
+  it("enters the check and the confirmation in the trail once",
+    async () => {
+      const t = await arabicRig();
+      await sure(t);
+      await Promise.all([ask(t), ask(t), ask(t)]);
+      const e = (await t.host.ports.audit.list(t.client)) as any;
+      const k = e.entries.map((x: any) => x.kind);
+      expect(k.filter((x: string) => x === "arabic-confirmation"))
+        .toHaveLength(1);
+      expect(k.filter((x: string) => x === "arabic-check")).toHaveLength(1);
+    });
   it("cannot be replaced or removed", async () => {
     const t = await arabicRig();
     await ask(t);
