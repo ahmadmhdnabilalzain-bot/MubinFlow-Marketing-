@@ -1,0 +1,215 @@
+{
+  "packs": {
+    "managing-director": {
+      "kind": "role",
+      "minPlaybooks": 8,
+      "minFrameworks": 6,
+      "minExamples": 2,
+      "minSources": 15,
+      "templates": ["proposal", "agency-scorecard"]
+    },
+    "account-manager": {
+      "kind": "role",
+      "minPlaybooks": 9,
+      "minFrameworks": 6,
+      "minExamples": 3,
+      "minSources": 15,
+      "templates": ["client-update", "account-plan", "escalation"]
+    },
+    "client-onboarding": {
+      "kind": "role",
+      "minPlaybooks": 8,
+      "minFrameworks": 5,
+      "minExamples": 3,
+      "minSources": 18,
+      "templates": ["client-brief", "access-checklist", "onboarding-pack"]
+    },
+    "marketing-strategist": {
+      "kind": "role",
+      "minPlaybooks": 10,
+      "minFrameworks": 10,
+      "minExamples": 3,
+      "minSources": 25,
+      "templates": [
+        "research-dossier",
+        "marketing-strategy",
+        "roadmap-90d",
+        "content-pillars"
+      ]
+    },
+    "project-manager": {
+      "kind": "role",
+      "minPlaybooks": 9,
+      "minFrameworks": 6,
+      "minExamples": 2,
+      "minSources": 15,
+      "templates": ["project-plan", "status-report"]
+    },
+    "operations-manager": {
+      "kind": "role",
+      "minPlaybooks": 10,
+      "minFrameworks": 6,
+      "minExamples": 2,
+      "minSources": 15,
+      "templates": ["ops-review", "sop"]
+    },
+    "creative-director": {
+      "kind": "role",
+      "minPlaybooks": 9,
+      "minFrameworks": 9,
+      "minExamples": 3,
+      "minSources": 22,
+      "templates": [
+        "brand-guidelines",
+        "creative-direction",
+        "creative-brief",
+        "review-decision"
+      ]
+    },
+    "copywriter": {
+      "kind": "role",
+      "minPlaybooks": 10,
+      "minFrameworks": 9,
+      "minExamples": 4,
+      "minSources": 22,
+      "templates": ["copy-deliverable"]
+    },
+    "graphic-designer": {
+      "kind": "role",
+      "minPlaybooks": 10,
+      "minFrameworks": 9,
+      "minExamples": 3,
+      "minSources": 22,
+      "templates": ["design-deliverable"]
+    },
+    "social-media-manager": {
+      "kind": "role",
+      "minPlaybooks": 11,
+      "minFrameworks": 10,
+      "minExamples": 3,
+      "minSources": 30,
+      "templates": [
+        "content-calendar",
+        "video-brief",
+        "community-rules",
+        "publishing-log",
+        "engagement-log",
+        "social-report"
+      ]
+    },
+    "performance-lead": {
+      "kind": "role",
+      "minPlaybooks": 10,
+      "minFrameworks": 8,
+      "minExamples": 2,
+      "minSources": 20,
+      "templates": ["budget-allocation", "optimisation-plan"]
+    },
+    "seo-specialist": {
+      "kind": "role",
+      "minPlaybooks": 12,
+      "minFrameworks": 10,
+      "minExamples": 3,
+      "minSources": 30,
+      "templates": [
+        "seo-audit",
+        "keyword-map",
+        "seo-change-set",
+        "ranking-report"
+      ]
+    },
+    "ppc-specialist": {
+      "kind": "role",
+      "minPlaybooks": 14,
+      "minFrameworks": 10,
+      "minExamples": 3,
+      "minSources": 35,
+      "templates": ["paid-media-plan", "campaign-build", "paid-report"]
+    },
+    "cro-specialist": {
+      "kind": "role",
+      "minPlaybooks": 10,
+      "minFrameworks": 8,
+      "minExamples": 3,
+      "minSources": 22,
+      "templates": ["cro-audit", "experiment-plan", "landing-page-spec"]
+    },
+    "crm-email-specialist": {
+      "kind": "role",
+      "minPlaybooks": 12,
+      "minFrameworks": 9,
+      "minExamples": 3,
+      "minSources": 30,
+      "templates": ["lifecycle-map", "email-campaign"]
+    },
+    "web-developer": {
+      "kind": "role",
+      "minPlaybooks": 12,
+      "minFrameworks": 8,
+      "minExamples": 2,
+      "minSources": 30,
+      "templates": ["landing-page-build", "qa-report"]
+    },
+    "marketing-analyst": {
+      "kind": "role",
+      "minPlaybooks": 11,
+      "minFrameworks": 9,
+      "minExamples": 3,
+      "minSources": 25,
+      "templates": [
+        "measurement-plan",
+        "performance-dashboard",
+        "performance-report",
+        "client-report"
+      ]
+    },
+    "uae-market": {
+      "kind": "shared",
+      "minTopicFiles": 11,
+      "minSources": 30,
+      "minQuestions": 20
+    },
+    "compliance": {
+      "kind": "shared",
+      "minTopicFiles": 16,
+      "minSources": 40,
+      "minQuestions": 25
+    },
+    "platform-specs": {
+      "kind": "shared",
+      "minTopicFiles": 14,
+      "minSources": 35,
+      "minQuestions": 25
+    },
+    "measurement": {
+      "kind": "shared",
+      "minTopicFiles": 11,
+      "minSources": 28,
+      "minQuestions": 20
+    },
+    "ecommerce": {
+      "kind": "shared",
+      "minTopicFiles": 12,
+      "minSources": 30,
+      "minQuestions": 20
+    },
+    "video-production": {
+      "kind": "shared",
+      "minTopicFiles": 12,
+      "minSources": 25,
+      "minQuestions": 20
+    },
+    "industry-playbooks": {
+      "kind": "shared",
+      "minTopicFiles": 11,
+      "minSources": 30,
+      "minQuestions": 20
+    },
+    "ai-search": {
+      "kind": "shared",
+      "minTopicFiles": 10,
+      "minSources": 28,
+      "minQuestions": 20
+    }
+  }
+}

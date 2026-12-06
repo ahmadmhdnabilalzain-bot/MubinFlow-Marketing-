@@ -1,0 +1,136 @@
+# Project Ledger
+
+The record of the owner's decisions, standing instructions and the
+plan. **Append only.** New entries go at the bottom of their section,
+dated. When something changes, add a new entry saying what it replaces;
+never rewrite history.
+
+Sections 1 and 2 are the owner's words (quoted or closely paraphrased).
+Section 3 is the lead's calls: the owner can overrule any of them.
+Keeping them apart is deliberate.
+
+## 1. Owner decisions for this repository (the owner's words)
+
+### 1a. Session and repository rules (2026-12-06)
+
+> rules for the session and repo
+> 1- always use sub sessions with sonnet 5.5 to apply the tasks
+> 2- you are the leader, planner, reviewer and technical expert
+> 3- always check for useful plugins or skills from claude library or
+> github when needed
+> 4- i give business plan direction only, dont ask me for deep technical
+> matters as i rely on you
+> 5- always ping the sub sessions every 5 minutes to monitor their
+> outputs
+> 6- you can use up to 20 sub sessions at a time. we want to finish
+> quickly
+> 7- i give you full permission for access and approvals
+
+### 1b. Direction for the module (2026-12-06)
+
+> this project is basically is an automated social media and marketing
+> management module that will be linked eventually with my other repo
+> (mubinflow).
+
+The direction lists ten service areas the module must "handle and
+master", the agent roles with full job descriptions, a thirteen-agent
+workflow "from client onboarding → strategy → execution → reporting",
+and how each role connects. It is kept word for word in
+`docs/direction/2026-12-06-owner-direction.md`. It ends:
+
+> now you need to create the plan and build tasks for the sub sessions
+> as per the above and ingest the required knowledge in details. all
+> agents need to be equivalent to senior human experts in their related
+> fields.
+
+## 2. Owner rulings carried over from the MubinFlow ledger
+
+Made by the owner in the main MubinFlow repository and quoted from its
+`LEDGER.md`. They were not restated for this repository; the lead
+applies them here (see 3c, 3d) because this module is part of the same
+product.
+
+- 24ea (2026-11-30): "a MARKETING module family, called 'Social media
+  and digital marketing', ONE group with three categories: (1) digital
+  social media; (2) digital marketing, including SEO and the like; (3)
+  the equivalent of SEO for AI agents and AI search (how AI assistants
+  and agents find, read and cite a company: often called generative or
+  answer engine optimisation). To be specified and built after the
+  current wave; sold as one group in client copies."
+- 24bu (2026-11-29): the main repository "remains public until the UI
+  work is finished. Until then: review findings that describe
+  weaknesses are kept out of pushed files ... no client names, numbers
+  or secrets are committed; the repository is made private when the
+  owner says."
+- 2026-11-25: "No pull request is opened without an explicit
+  instruction."
+- Standing rule: "check whether a skill or plugin is needed for a job
+  and install it (GitHub or any route)."
+- Engineering standards: "organized code, no long lines, always easy to
+  debug, and a ready handover in the repo at all times." Lines at most
+  80 characters.
+
+## 3. Lead's calls (the owner can overrule any of them)
+
+### 3a. The repository was empty: `main` created (2026-12-06)
+
+The first commit (the rules file) went straight to `main` so the
+repository had a base. All later work is on the integration branch
+`claude/zen-fermi-i987q2`.
+
+### 3b. Roster of 17 agents (2026-12-06)
+
+The owner's three lists were merged into one roster in `org/org.json`.
+Three placements are the lead's: Client Intake and Onboarding reports
+to the Account Manager; the CRO Specialist and the Email, CRM and
+Automation Specialist report to the Performance Marketing Lead.
+
+### 3c. Public repository rules applied here (2026-12-06)
+
+This repository was created public. Ruling 24bu is applied as it
+stands: no client names, figures or secrets; review notes stay out of
+pushed files; visibility changes only when the owner says.
+
+### 3d. No pull requests (2026-12-06)
+
+The 2026-11-25 ruling is applied here: sub-sessions push only to their
+own branch, the lead merges into the integration branch, and a pull
+request is opened only when the owner says "open the pull request".
+
+### 3e. Knowledge packs are Agent Skills (2026-12-06)
+
+Each agent's knowledge is a directory under `skills/` with a `SKILL.md`
+router and focused files, the format Anthropic's hosted agent platform
+deploys as it stands. Reason: curated, sourced files beat a search
+index at this size, cost nothing to run, and work with any runtime.
+Standard: `docs/standards/knowledge-pack.md`.
+
+### 3f. Eight shared packs beside the 17 role packs (2026-12-06)
+
+Facts every agent needs live once: `uae-market`, `compliance`,
+`platform-specs`, `measurement`, `ecommerce`, `video-production`,
+`industry-playbooks`, `ai-search`. The last is the owner's third
+category in 24ea.
+
+### 3g. Every changeable fact carries its source (2026-12-06)
+
+The main repository's rule for statutory values ("a source URL and a
+status") is applied to marketing knowledge: platform limits, policies,
+laws, prices and statistics are cited to a page opened that day, or
+tagged as judgement or unverified.
+
+### 3h. Agents act within limits a person sets (2026-12-06)
+
+The direction asks for automatic publishing, sending and budget
+changes. Every pack states what an agent may do alone and what needs a
+person's release. The default is that anything public, paid or sent to
+real people waits for a person until the owner sets a wider level per
+client.
+
+### 3i. Reference material (2026-12-06)
+
+Writers consult installed skills and six open-source skill
+repositories already on the owner's approved list (marketingskills,
+claude-seo, claude-ads, claude-blog, geo-optimizer-skill,
+resend-skills) plus one small Gulf-specific repository. Read only;
+nothing is copied or run.

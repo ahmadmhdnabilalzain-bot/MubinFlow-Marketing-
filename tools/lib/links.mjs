@@ -1,0 +1,85 @@
+// Checks `router` (SKILL.md links every file) and `links` (resolve).
+import fs from 'node:fs';
+import path from 'node:path';
+import { problem, unfenced } from './util.mjs';
+
+const LINK = /\[[^\]]*\]\(([^)\s]*)(?:\s+"[^"]*")?\)/g;
+
+export function extractLinks(lines) {
+  const out = [];
+  for (const { n, text } of unfenced(lines)) {
+    const plain = text.replace(/`[^`]*`/g, '');
+    for (const m of plain.matchAll(LINK)) out.push({ n, target: m[1] });
+  }
+  return out;
+}
+
+const noFragment = (target) => target.split('#')[0];
+
+export function checkRouter(ctx) {
+  const skill = ctx.md.find((f) => f.rel === 'SKILL.md');
+  if (!skill) return [];
+  const base = path.dirname(skill.abs);
+  const linked = new Set(
+    extractLinks(skill.lines).map((l) =>
+      path.resolve(base, noFragment(l.target))),
+  );
+  return ctx.md
+    .filter((f) => f.rel !== 'SKILL.md' && !linked.has(f.abs))
+    .map((f) => problem('router', ctx.show(f.rel), null,
+      'file is not linked from SKILL.md'));
+}
+
+function inside(dir, abs) {
+  return abs === dir || abs.startsWith(dir + path.sep);
+}
+
+// The shared pack id when abs is <skills>/<id>/SKILL.md, else null.
+function sharedEntry(ctx, abs) {
+  const packDir = path.dirname(abs);
+  const id = path.basename(packDir);
+  const ok = path.basename(abs) === 'SKILL.md'
+    && path.dirname(packDir) === path.dirname(ctx.dir)
+    && id !== ctx.id
+    && ctx.packs[id]?.kind === 'shared';
+  return ok ? id : null;
+}
+
+function relativeLink(ctx, file, link, target, bad) {
+  const abs = path.resolve(path.dirname(file.abs), target);
+  if (inside(ctx.dir, abs)) {
+    const ok = fs.existsSync(abs) && fs.statSync(abs).isFile();
+    return ok ? {} : { problem: bad(`broken link: ${target}`) };
+  }
+  const other = sharedEntry(ctx, abs);
+  if (!other) return { problem: bad(`link leaves the pack: ${target}`) };
+  if (fs.existsSync(abs)) return {};
+  return { deferred: `${ctx.show(file.rel)}:${link.n} -> ${other}` };
+}
+
+function checkLink(ctx, file, link) {
+  const target = noFragment(link.target);
+  if (target === '') return {};
+  const bad = (m) => problem('links', ctx.show(file.rel), link.n, m);
+  if (/^https?:\/\//i.test(target)) {
+    if (file.rel === 'sources.md') return {};
+    return { problem: bad(`cite by source id, not by URL: ${target}`) };
+  }
+  if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('/')) {
+    return { problem: bad(`unsupported link target: ${target}`) };
+  }
+  return relativeLink(ctx, file, link, target, bad);
+}
+
+export function checkLinks(ctx) {
+  const problems = [];
+  const deferred = [];
+  for (const file of ctx.md) {
+    for (const link of extractLinks(file.lines)) {
+      const r = checkLink(ctx, file, link);
+      if (r.problem) problems.push(r.problem);
+      if (r.deferred) deferred.push(r.deferred);
+    }
+  }
+  return { problems, deferred };
+}

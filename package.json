@@ -1,0 +1,14 @@
+{
+  "name": "mubinflow-marketing",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lines": "node tools/check-lines.mjs",
+    "validate": "node tools/validate-pack.mjs --all",
+    "test": "node --test tools/*.test.mjs",
+    "check": "npm run lines && npm test && npm run validate"
+  }
+}

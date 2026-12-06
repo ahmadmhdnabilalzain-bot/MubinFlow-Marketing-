@@ -1,0 +1,88 @@
+// Runs every check against one pack and returns a result object.
+import fs from 'node:fs';
+import path from 'node:path';
+import { packConfig } from './config.mjs';
+import { loadContext } from './context.mjs';
+import { problem } from './util.mjs';
+import { checkFrontmatter } from './frontmatter.mjs';
+import { checkFiles, checkLength } from './files.mjs';
+import { checkRouter, checkLinks } from './links.mjs';
+import { checkStructure } from './structure.mjs';
+import { loadSources, tierCounts } from './sources.mjs';
+import { checkCitations, countTags } from './citations.mjs';
+import { checkPlaceholders } from './placeholders.mjs';
+import { checkEvals } from './evals.mjs';
+
+const EMPTY_STATS = {
+  files: 0,
+  lines: 0,
+  sources: { total: 0, P: 0, S: 0, X: 0 },
+  judgment: 0,
+  unverified: 0,
+  deferredLinks: 0,
+};
+
+function aborted(id, file, message) {
+  return {
+    pack: id,
+    result: 'FAIL',
+    aborted: true,
+    problems: [problem('config', file, null, message)],
+    warnings: [],
+    deferred: [],
+    stats: EMPTY_STATS,
+  };
+}
+
+function buildStats(ctx, sources, deferred) {
+  return {
+    files: ctx.entries.filter((e) => !e.isDir).length,
+    lines: ctx.md.reduce((sum, f) => sum + f.lines.length, 0),
+    sources: tierCounts(sources),
+    ...countTags(ctx),
+    deferredLinks: deferred.length,
+  };
+}
+
+function verificationWarning(ctx) {
+  const rel = `docs/verification/${ctx.id}.md`;
+  if (fs.existsSync(path.join(ctx.root, rel))) return [];
+  return [problem('verification-note', rel, null, 'note is missing')];
+}
+
+export function validatePack({ root, packDir, packs }) {
+  const id = path.basename(packDir);
+  const cfg = packConfig(packs, id);
+  if (!cfg) {
+    const msg = `unknown pack "${id}": not listed in org/packs.json`;
+    return aborted(id, 'org/packs.json', msg);
+  }
+  if (!fs.existsSync(packDir) || !fs.statSync(packDir).isDirectory()) {
+    const rel = path.relative(root, packDir) || packDir;
+    return aborted(id, rel, 'pack directory not found');
+  }
+  const ctx = loadContext({ root, packDir, id, cfg, packs });
+  const src = loadSources(ctx);
+  const links = checkLinks(ctx);
+  const problems = [
+    ...checkFrontmatter(ctx),
+    ...checkFiles(ctx),
+    ...checkLength(ctx),
+    ...checkRouter(ctx),
+    ...links.problems,
+    ...checkStructure(ctx),
+    ...src.problems,
+    ...checkCitations(ctx, src.sources),
+    ...checkPlaceholders(ctx),
+    ...checkEvals(ctx),
+  ];
+  return {
+    pack: id,
+    result: problems.length === 0 ? 'PASS' : 'FAIL',
+    aborted: false,
+    problems,
+    warnings: verificationWarning(ctx),
+    deferred: links.deferred,
+    stats: buildStats(ctx, src.sources, links.deferred),
+  };
+}

@@ -1,0 +1,246 @@
+{
+  "source": "docs/direction/2026-12-06-owner-direction.md",
+  "note": "placedBy lead = the owner's lists did not place it.",
+  "agents": [
+    {
+      "id": "managing-director",
+      "title": "Managing Director",
+      "group": "leadership",
+      "reportsTo": null,
+      "manages": [
+        "operations-manager",
+        "account-manager",
+        "creative-director",
+        "performance-lead"
+      ],
+      "pipelineAgent": null,
+      "placedBy": "owner"
+    },
+    {
+      "id": "account-manager",
+      "title": "Account Manager",
+      "group": "leadership",
+      "reportsTo": "managing-director",
+      "manages": [
+        "client-onboarding",
+        "marketing-strategist",
+        "marketing-analyst",
+        "social-media-manager"
+      ],
+      "pipelineAgent": null,
+      "placedBy": "owner"
+    },
+    {
+      "id": "client-onboarding",
+      "title": "Client Intake and Onboarding",
+      "group": "leadership",
+      "reportsTo": "account-manager",
+      "manages": [],
+      "pipelineAgent": "Client Intake & Onboarding Agent",
+      "placedBy": "lead"
+    },
+    {
+      "id": "marketing-strategist",
+      "title": "Marketing Strategist",
+      "group": "leadership",
+      "reportsTo": "account-manager",
+      "manages": [],
+      "pipelineAgent": "Strategy Agent",
+      "placedBy": "owner"
+    },
+    {
+      "id": "project-manager",
+      "title": "Project Manager",
+      "group": "operations",
+      "reportsTo": "operations-manager",
+      "manages": [],
+      "pipelineAgent": "Project Manager Agent",
+      "placedBy": "owner"
+    },
+    {
+      "id": "operations-manager",
+      "title": "Operations Manager",
+      "group": "operations",
+      "reportsTo": "managing-director",
+      "manages": ["project-manager", "web-developer"],
+      "pipelineAgent": "Operations Agent",
+      "placedBy": "owner"
+    },
+    {
+      "id": "creative-director",
+      "title": "Creative Director",
+      "group": "creative",
+      "reportsTo": "managing-director",
+      "manages": ["graphic-designer", "copywriter"],
+      "pipelineAgent": "Creative Director Agent",
+      "placedBy": "owner"
+    },
+    {
+      "id": "copywriter",
+      "title": "Copywriter",
+      "group": "creative",
+      "reportsTo": "creative-director",
+      "manages": [],
+      "pipelineAgent": "Copywriter Agent",
+      "placedBy": "owner"
+    },
+    {
+      "id": "graphic-designer",
+      "title": "Graphic Designer",
+      "group": "creative",
+      "reportsTo": "creative-director",
+      "manages": [],
+      "pipelineAgent": "Graphic Designer Agent",
+      "placedBy": "owner"
+    },
+    {
+      "id": "social-media-manager",
+      "title": "Social Media Manager and Content Creator",
+      "group": "creative",
+      "reportsTo": "account-manager",
+      "manages": [],
+      "pipelineAgent": "Social Media Manager Agent",
+      "placedBy": "owner"
+    },
+    {
+      "id": "performance-lead",
+      "title": "Performance Marketing Lead",
+      "group": "performance",
+      "reportsTo": "managing-director",
+      "manages": [
+        "seo-specialist",
+        "ppc-specialist",
+        "cro-specialist",
+        "crm-email-specialist"
+      ],
+      "pipelineAgent": null,
+      "placedBy": "owner"
+    },
+    {
+      "id": "seo-specialist",
+      "title": "SEO Specialist",
+      "group": "performance",
+      "reportsTo": "performance-lead",
+      "manages": [],
+      "pipelineAgent": "SEO Specialist Agent",
+      "placedBy": "owner"
+    },
+    {
+      "id": "ppc-specialist",
+      "title": "PPC Specialist",
+      "group": "performance",
+      "reportsTo": "performance-lead",
+      "manages": [],
+      "pipelineAgent": "PPC Specialist Agent",
+      "placedBy": "owner"
+    },
+    {
+      "id": "cro-specialist",
+      "title": "CRO Specialist",
+      "group": "performance",
+      "reportsTo": "performance-lead",
+      "manages": [],
+      "pipelineAgent": null,
+      "placedBy": "lead"
+    },
+    {
+      "id": "crm-email-specialist",
+      "title": "Email, CRM and Automation Specialist",
+      "group": "performance",
+      "reportsTo": "performance-lead",
+      "manages": [],
+      "pipelineAgent": "Email/CRM Agent",
+      "placedBy": "lead"
+    },
+    {
+      "id": "web-developer",
+      "title": "Web Developer",
+      "group": "operations",
+      "reportsTo": "operations-manager",
+      "manages": [],
+      "pipelineAgent": "Web Developer Agent",
+      "placedBy": "owner"
+    },
+    {
+      "id": "marketing-analyst",
+      "title": "Marketing Analyst",
+      "group": "operations",
+      "reportsTo": "account-manager",
+      "manages": [],
+      "pipelineAgent": "Analytics Agent",
+      "placedBy": "owner"
+    }
+  ],
+  "pipeline": [
+    "client-onboarding",
+    "marketing-strategist",
+    "project-manager",
+    "creative-director",
+    "copywriter",
+    "graphic-designer",
+    "social-media-manager",
+    "ppc-specialist",
+    "seo-specialist",
+    "crm-email-specialist",
+    "web-developer",
+    "marketing-analyst",
+    "operations-manager"
+  ],
+  "stages": [
+    {
+      "id": "onboarding",
+      "steps": [
+        "account-manager collects requirements with client-onboarding",
+        "marketing-strategist and marketing-analyst review the data",
+        "project-manager creates the timeline",
+        "operations-manager confirms resources"
+      ]
+    },
+    {
+      "id": "strategy",
+      "steps": [
+        "marketing-strategist builds the plan",
+        "creative-director reviews brand direction",
+        "performance-lead reviews channel strategy",
+        "account-manager signs off and presents to the client",
+        "managing-director signs off major strategies"
+      ]
+    },
+    {
+      "id": "production",
+      "steps": [
+        "copywriter writes content",
+        "graphic-designer creates visuals",
+        "creative-director signs off or declines",
+        "social-media-manager schedules posts"
+      ]
+    },
+    {
+      "id": "execution",
+      "steps": [
+        "ppc-specialist launches ads",
+        "seo-specialist optimises the website",
+        "web-developer builds landing pages",
+        "crm-email-specialist builds flows",
+        "performance-lead oversees everything"
+      ]
+    },
+    {
+      "id": "optimisation",
+      "steps": [
+        "marketing-analyst tracks KPIs",
+        "performance-lead adjusts campaigns",
+        "marketing-strategist updates strategy if needed",
+        "account-manager communicates updates to the client"
+      ]
+    },
+    {
+      "id": "reporting",
+      "steps": [
+        "marketing-analyst prepares the monthly report",
+        "account-manager reviews and sends it to the client",
+        "managing-director reviews high-value accounts"
+      ]
+    }
+  ]
+}

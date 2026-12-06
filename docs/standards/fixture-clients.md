@@ -1,0 +1,101 @@
+# Fixture clients
+
+Four fictional UAE businesses. Every worked example in a knowledge pack
+is written for one of them, so examples across packs describe the same
+world. They are invented; any resemblance to a real business is
+coincidence. Keep to the facts below and invent consistent detail where
+an example needs more. Web addresses use the reserved `.example` domain.
+
+## 1. Sahaab Skin Clinic
+
+- What: dermatology and aesthetics clinic, one branch, Jumeirah, Dubai.
+  Fourteen staff, three doctors. Licensed healthcare facility.
+- Sells: consultations, laser hair removal, acne and pigmentation
+  programmes, injectables. Average first-visit value AED 650; average
+  twelve-month patient value AED 4,200.
+- Goal: from 55 to 95 new-patient consultations a month within six
+  months, at no more than AED 260 per booked consultation.
+- Budget: AED 25,000 a month in media, plus the agency retainer.
+- Today: Instagram 8,100 followers, posting twice a week; Google
+  Business Profile rated 4.3 from 212 reviews; WordPress site
+  (`sahaab.example`), English only, slow on mobile; bookings by phone
+  and WhatsApp; no CRM; conversion tracking counts page views only.
+- People: Dr Reem (medical director, signs off every claim), Faisal
+  (operations manager, day-to-day contact).
+- Audience: women 24 to 45 in Dubai, Arabic and English speakers;
+  growing male segment for laser.
+- Constraints: healthcare advertising needs the regulator's approval
+  before it runs; before-and-after imagery and outcome claims are
+  restricted; a doctor must review medical content.
+
+## 2. Daleel Home Care
+
+- What: home maintenance company in Abu Dhabi and Al Ain. Sixty
+  technicians. Air-conditioning servicing and repair, plumbing,
+  electrical work, deep cleaning; annual maintenance contracts.
+- Sells: one-off jobs (average AED 290) and annual contracts (average
+  AED 1,450 a year). Thirty-one per cent of first-time customers book
+  again within twelve months.
+- Goal: from 380 to 600 booked jobs a month by the end of the summer
+  peak, at no more than AED 45 per booked job; 120 new annual contracts
+  in the year.
+- Budget: AED 18,000 a month in media.
+- Today: an inherited Google Ads account (one campaign, broad keywords,
+  no negative keywords, calls not tracked); Google Business Profile for
+  each city (4.6 from 540 reviews in Abu Dhabi, 4.1 from 73 in Al Ain);
+  WordPress site (`daleelhome.example`) with a long quote form; leads
+  arrive by phone and WhatsApp to one dispatcher; jobs kept in a
+  spreadsheet.
+- People: Khalid (owner), Mariam (dispatcher and customer service).
+- Audience: households in villas and apartments, and small landlords.
+  Customers write in Arabic, English and Urdu or Hindi.
+- Constraints: demand for air-conditioning work peaks from April to
+  September; capacity is limited by technicians, so marketing must be
+  able to slow down; emergency jobs need an answer within minutes.
+
+## 3. Rimal Roastery
+
+- What: direct-to-consumer speciality coffee roaster in Al Quoz, Dubai,
+  delivering across the UAE. Nine staff.
+- Sells: whole beans, capsules, drip bags, brewing gear and a
+  subscription. Average order AED 138. Gross margin 58 per cent.
+  Monthly revenue AED 210,000; subscriptions are 18 per cent of it.
+- Goal: AED 400,000 a month within nine months with blended marketing
+  efficiency (revenue divided by all marketing spend) of at least 4.
+- Budget: AED 35,000 a month in media.
+- Today: Shopify store (`rimalroastery.example`) in English with a
+  partial Arabic version; Instagram 22,400 followers; TikTok 6,300;
+  email list of 9,400 on Klaviyo with only a welcome email; a listing
+  on one marketplace; Meta ads run by the founder; cash on delivery is
+  28 per cent of orders and returns from it are high.
+- People: Layla (founder, brand voice owner), Omar (operations and
+  fulfilment).
+- Audience: coffee enthusiasts 25 to 44, home brewers and small offices;
+  English-first with a strong Arabic-speaking segment.
+- Constraints: freshness (roast-to-door within five days); Ramadan
+  shifts buying to the evening; gifting peaks before Eid and in
+  December.
+
+## 4. Tharwa Advisory
+
+- What: accounting, VAT and corporate tax advisory firm in a Dubai free
+  zone. Twenty-two staff. Serves small and mid-sized companies.
+- Sells: monthly bookkeeping, VAT filing, corporate tax registration and
+  filing, audit support. Average client AED 30,000 a year; clients stay
+  3.4 years on average.
+- Goal: from 8 to 25 qualified leads a month (a qualified lead is a
+  company with at least AED 3 million turnover that has booked a
+  discovery call), at no more than AED 900 per qualified lead.
+- Budget: AED 12,000 a month in media.
+- Today: a five-page website (`tharwaadvisory.example`) in English;
+  the managing partner has 5,200 LinkedIn followers and posts monthly;
+  company page 640 followers; most business comes from referrals; a
+  CRM holds 1,900 contacts, never emailed; a 30 to 60 day sales cycle
+  ending in a proposal.
+- People: Hessa (managing partner, the public voice), Arjun (business
+  development).
+- Audience: founders and finance managers of UAE small and mid-sized
+  companies; English-first, with Arabic needed for some owners.
+- Constraints: tax content must be accurate and dated because rules
+  change; no promise of a tax outcome; client names are confidential, so
+  case studies are anonymised.
