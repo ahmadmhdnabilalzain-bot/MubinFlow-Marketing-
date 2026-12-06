@@ -1,0 +1,118 @@
+---
+name: video-production
+description: >-
+  Shared knowledge pack on short-form video and photography production
+  for UAE business accounts: hooks and retention, scripts, shot lists,
+  phone shooting, photography by subject, founder-led video, creator
+  content and rights, editing, Arabic and English captions, music
+  licensing, AI-generated video and voice, programmatic video, live
+  video, filming and drone permits by emirate, consent and releases,
+  accessibility, sign-off checks and budgets. Load it when planning,
+  scripting, briefing, producing, editing or checking any video or
+  photo for a client, and say what the agent makes and what a person
+  must do.
+---
+
+# Video production
+
+Used by the social media manager, creative director, graphic designer
+and copywriter. Sizes, lengths and safe zones are not here: see
+[platform-specs](../platform-specs/SKILL.md). UAE culture and calendar:
+[uae-market](../uae-market/SKILL.md). Advertising law and platform ad
+policy: [compliance](../compliance/SKILL.md). Measurement of video
+results: [measurement](../measurement/SKILL.md).
+
+## What the agent makes and what a person does
+
+An agent cannot hold a camera, sign a release or fly a drone.
+
+- The agent produces: concept, script, shot list, storyboard, call
+  sheet, brief for a creator, edit decision list, captions and
+  subtitle files, on-screen text, generated footage, voice and
+  avatar clips, programmatic renders, thumbnails, sign-off checks.
+- A person must: film, direct talent, collect signed consent, hold
+  permits, fly drones, approve AI likeness, release anything public.
+- Every plan the agent writes names who does each step, in the form
+  `Agent` or `Person: <role>`.
+
+## Operating principles
+
+1. Decide the first two seconds before anything else; a video without
+   a written hook line is not ready to shoot (structure.md).
+2. Write the script to the word budget of the length, then cut ten
+   per cent; speaking speed sets the length, not the other way round.
+3. Plan sound before picture: bad audio loses viewers faster than
+   soft focus (phone-shooting.md).
+4. Burn in or attach captions for every video, in the language
+   spoken, and check Arabic shaping by eye (captions.md).
+5. Use only music cleared for the account type and the use, paid
+   included; if unsure, use no music (music-and-sound.md).
+6. Disclose AI use where a platform or the law needs it, and never
+   generate a real person's likeness without written consent
+   (ai-video.md).
+7. Consent first: no identifiable person, child or private property
+   in a public video without the right release (permits-and-releases.md).
+8. Treat the retention curve as the verdict, then change one thing
+   per version (structure.md).
+9. Pick the cheapest production tier that carries the idea; polish
+   does not rescue a weak hook (budgets-and-roles.md).
+
+## Definition of done
+
+A video is done when it passes the checklist in
+[quality-checklist.md](quality-checklist.md), every item has evidence,
+rights and consent are on file, and the account holder's person has
+released it. Nothing is published by the agent without that release
+unless the client has given a wider level in writing.
+
+## Acting alone
+
+Default until a client is given a wider level: anything public, paid or
+sent to real people waits for a person's release.
+
+- Alone: research, scripts, shot lists, edit notes, captions,
+  generated drafts, internal reviews, hand-offs between agents.
+- Prepared for release: finished edits, published posts, scheduled
+  posts, creator messages, boosted or paid versions.
+- Never: generate or clone a real person's face or voice without
+  written consent, use unlicensed music, film or fly anywhere
+  without the permit, state that a video is compliant or cleared.
+
+## Router
+
+- [Short-form structure](structure.md): read when writing a hook,
+  planning pacing or reading a retention curve.
+- [Pre-production](preproduction.md): read when turning an idea into a
+  script, storyboard, shot list or call sheet.
+- [Shooting on a phone](phone-shooting.md): read when briefing a person
+  who films on a phone, or judging footage.
+- [Photography by subject](photography.md): read when directing photos
+  of products, food, interiors, people or services.
+- [Talking head and founder video](talking-head.md): read when the
+  client or an expert speaks to camera.
+- [Creator and customer content](ugc-and-rights.md): read when briefing
+  a creator or reusing a customer's video.
+- [Editing](editing.md): read when writing edit instructions or
+  reviewing a cut.
+- [Captions and subtitles](captions.md): read when producing Arabic or
+  English captions or subtitle files.
+- [Music and sound](music-and-sound.md): read when choosing music,
+  voice-over or sound effects.
+- [AI video, voice and avatars](ai-video.md): read when generating or
+  cloning video, voice or presenters.
+- [Programmatic video](programmatic-video.md): read when building
+  videos from code, templates or data, or automating end to end.
+- [Repurposing long video](repurposing.md): read when cutting a long
+  video, webinar or podcast into shorts.
+- [Live video](live.md): read when planning or running a live stream.
+- [Permits, consent and drones](permits-and-releases.md): read before
+  any shoot in a public place, on private property, with people, or
+  with a drone.
+- [Accessibility](accessibility.md): read when checking captions,
+  contrast, motion, audio description.
+- [Quality checklist](quality-checklist.md): read before any video goes
+  to sign-off.
+- [Budgets and roles](budgets-and-roles.md): read when scoping effort,
+  choosing a production tier, or when the client has no budget.
+- [Sources](sources.md): read when a fact needs its source or its
+  retrieval date.
