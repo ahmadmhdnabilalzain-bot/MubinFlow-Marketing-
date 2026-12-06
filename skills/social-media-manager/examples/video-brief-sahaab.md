@@ -4,79 +4,93 @@
 - Version: v2, 2027-02-06
 - Author: `social-media-manager`
 - Status: signed off
-- Built from: `content-calendar` v1 row sah_202702_006,
+- Built from: `content-calendar` v1 (row sah_202702_006),
   `content-pillars` v2, `brand-guidelines` v1
 - Sign-off: `creative-director`, 2027-02-09
 
-Brief vb_sah_202702_03. Dr Reem gives client approval of the script
-before the shoot, as the client's claim approver.
+## Brief summary
 
-## Brief header
-
-- Platform: Instagram reel (master 9:16, 1080 x 1920, 24 seconds);
-  cut-downs: TikTok 15 seconds (organic education only), Story set.
-- Calendar id: sah_202702_006. Objective: 600 saves and 25 enquiries
-  by DM in 14 days. Value check: at 72% attendance and 48% of
-  attendees buying a treatment, 15 of those enquiries booking would
-  mean about 11 visits and 5 treatment patients; the cost target is
-  AED 260 per booked consultation.
+- Brief id and calendar id: vb_sah_202702_03; calendar row
+  sah_202702_006.
+- Platform and placement: Instagram reel; cut-downs for TikTok
+  (organic education only) and a story set.
+- Objective: 600 saves and 25 enquiries by DM in 14 days. At 72%
+  attendance and 48% of attendees buying a treatment, 15 booked
+  consultations would mean about 11 visits and 5 treatment patients;
+  the cost target is AED 260 per booked consultation.
 - Audience: women 24 to 45 in Dubai who say their pigmentation "comes
   back every summer".
-
-## Idea
-
-- Single message: sunscreen is only effective when reapplied, including
+- Single message: sunscreen only works when reapplied, including
   indoors near windows.
-- Why now: February sun is rising and midterm outdoor plans start.
-- Hook: "You use SPF every day and your pigmentation still returns."
-  Doctor-approved wording: states a common situation, no promise.
-- Proof or payoff: Dr Reem names three common reasons in plain
-  language.
-- Call to action: "Book a skin consultation": WhatsApp link in bio.
-  No price, no discount.
+- Why now: February sun is rising and outdoor plans start.
 
-## Script (language: Arabic voice, English subtitles; second master
-English voice, Arabic subtitles)
+## Delivery specification
 
-- 0 to 2 s: close-up of a hand applying SPF; on screen text: the hook.
-- 2 to 7 s: Dr Reem to camera: "Reason one: one application does not
-  last the day."
-- 7 to 13 s: window light demo with a UV card (no claims on numbers).
-- 13 to 20 s: Dr Reem: reasons two and three, one line each.
-- 20 to 24 s: the card with the clinic name, licence number line and
-  the call to action.
+- Master ratio: 9x16.
+- Length: 24 seconds; TikTok cut 15 seconds.
+- Language: ar voice with en subtitles; second master en voice with
+  ar subtitles.
+- Resolution and frame rate: 1080 x 1920 pixels, 24 fps.
+- Deliverables: master, TikTok cut, three story frames, cover frame,
+  caption in each language, alt text.
+- Dates: shoot 2027-02-03, first cut 2027-02-05, doctor review
+  2027-02-08, Creative Director 2027-02-09, publication 2027-02-11
+  19:30.
 
-## Shot list (excerpt)
+## Script
 
-- S1 close, hand and bottle, 2 s, bathroom set, no brand visible.
-- S2 medium, Dr Reem, white coat, clinic corridor, 5 s.
-- S3 over-the-shoulder, window, UV card, 6 s.
-- S4 medium, Dr Reem, 7 s, caption safe area clear of the interface.
-- S5 end card, 4 s.
-- Audio: voice only plus one library track cleared for business use.
-  Captions burned in, both languages stacked, Arabic aligned right.
+| beat | time | picture | voice | on-screen text |
+|---|---|---|---|---|
+| 1 hook | 0-2 | hand applies SPF | none | the hook line |
+| 2 | 2-7 | Dr Reem to camera | reason one | "Reason one" |
+| 3 | 7-13 | UV card by window | none | no figures |
+| 4 | 13-20 | Dr Reem | reasons two, three | one line each |
+| 5 | 20-24 | end card | none | name, licence, CTA |
+
+Hook: "You use SPF every day and your pigmentation still returns."
+It states a common situation and promises nothing. Reason one: one
+application does not last the day. Call to action: "Book a skin
+consultation", WhatsApp link in bio; no price, no discount.
+
+## Shot list
+
+| shot | framing | action | location | talent | seconds |
+|---|---|---|---|---|---|
+| S1 | close | hand and bottle | bathroom set | hand | 2 |
+| S2 | medium | Dr Reem speaks | corridor | Dr Reem | 5 |
+| S3 | over shoulder | UV card | window | Dr Reem | 6 |
+| S4 | medium | Dr Reem speaks | corridor | Dr Reem | 7 |
+| S5 | end card | clinic name | graphic | none | 4 |
+
+Captions sit clear of the interface; no brand visible in S1.
+
+## Captions
+
+- Caption text: the Arabic caption and the English caption are written
+  by the Copywriter from the script; hashtags last, five at most.
+- Alt text: "Doctor explaining sunscreen reapplication", in both
+  languages.
+- Burned-in subtitles: both languages stacked, Arabic aligned right.
+
+## Sound
+
+- Voice only, plus one library track cleared for business use.
 
 ## Claims and rights
 
-- Claims: "SPF must be reapplied" (Dr Reem, general advice). No
-  outcome claim, no "treatment", no result image.
+- Claims: "SPF must be reapplied", Dr Reem, general advice, approved
+  by Dr Reem as the client's claim approver. No outcome claim, no
+  "treatment", no result image.
 - The Dubai Health Authority standard requires the facility's
   advertisement licence number on the account and medical director
   approval of content that names the facility, and bans absolute
   wording such as "best". [S120]
 - Talent: Dr Reem signed the release; no patient on screen, so no
-  consent form needed.
-- Disclosure: none (not paid); no AI imagery.
-- Sensitive check: dress and background reviewed; no before and after.
-
-## Delivery
-
-- Deliverables: master, TikTok cut, three story frames, cover, caption
-  in each language, alt text.
-- Dates: shoot 3 Feb, first cut 5 Feb, doctor review 8 Feb, Creative
-  Director 9 Feb, publish 11 Feb 19:30.
-- Client approval: Dr Reem (script and final), Faisal (schedule).
-  Sign-off of the brief: Creative Director.
+  consent form is needed; no minors; creator permit Not applicable:
+  not a paid creator.
+- Disclosure: Not applicable: not paid, no AI imagery.
+- Sensitive content checked: dress and background reviewed; no before
+  and after image.
 
 ## Open items
 

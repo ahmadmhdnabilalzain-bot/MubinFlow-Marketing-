@@ -18,8 +18,10 @@ Host rules for tools are in [tools](../tools.md).
   read `content_publishing_limit`; containers expire after 24
   hours. [S54]
 - Facebook Pages: schedule from 10 minutes to 30 days (another page says
-  75); API reels 3 to 90 seconds, 30 per Page per 24 hours. [S71][S72]
-- Threads: 250 posts and 1,000 replies per 24 hours; 500 characters. [S69]
+  75). [S71][S72] The 30 API reels per 24 hours are in the
+  platform-specs pack, Facebook file.
+- Threads: 1,000 replies per 24 hours [S69]; the 250 posts per 24 hours
+  are in the platform-specs pack, Pinterest and Threads file.
 - TikTok: Direct Post 6 requests a minute per token, about 15 posts a day
   per creator; unaudited apps post private only; read endpoints allow
   600 requests a minute and limits can be raised on request. [S81][S82]

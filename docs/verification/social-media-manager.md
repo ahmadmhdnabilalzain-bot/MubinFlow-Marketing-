@@ -41,6 +41,16 @@ Facts checked on 2026-12-06.
 - `node tools/check-lines.mjs`: pass.
 - Links to shared packs are deferred until those packs merge.
 
+## Final round
+
+- Templates hold their whole structure in one fenced block; examples
+  carry the template's headings. Logs are split into two examples; the
+  tax-deadline note is a worked finding with no artifact id.
+- Calendar ruling and safe stop worded as the lead asked; the
+  creator-permit and label rules point to the compliance pack.
+- Limits that platform-specs carries (daily reel cap, Threads posts
+  cap) now link there; the rest stay here with source ids.
+
 ## What remains
 
 - Sources: 143 pages, each with its own id. The 300-line cap does not

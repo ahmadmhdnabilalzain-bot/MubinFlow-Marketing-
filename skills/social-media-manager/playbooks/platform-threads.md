@@ -14,9 +14,9 @@ Instagram and one other platform run well [judgment].
 
 - Text posts are up to 500 characters; images JPEG or PNG up to 8 MB;
   video up to 5 minutes and 1 GB; carousels of 2 to 20 items. [S69]
-- The API allows 250 published posts per rolling 24 hours (a carousel
-  counts as one) and 1,000 replies; read the live figure from
-  `threads_publishing_limit`. [S69]
+- The API allows 1,000 replies per rolling 24 hours; read the live
+  figure from `threads_publishing_limit`. [S69] The 250 posts cap is
+  in the platform-specs pack, Pinterest and Threads file.
 - Reply controls: everyone, accounts you follow, mentioned only,
   parent author only, followers only; replies can be hidden through
   the API. [S70]
