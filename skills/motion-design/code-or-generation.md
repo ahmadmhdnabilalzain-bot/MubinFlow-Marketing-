@@ -6,6 +6,17 @@ generation call is never the default. Requests, models, the attempt
 rule and fallbacks are in [media-generation](../media-generation/SKILL.md);
 this file decides whether to go there at all.
 
+## What the piece is about decides how far code goes
+
+A piece about software, a service, an offer or a figure may be motion
+graphics from the first frame to the last, and be finished work at the
+level of its references. A piece about a physical product, food, a
+place or a person is built on real or photoreal picture material
+(rungs 2 to 5 below); code dresses, letters and assembles it, and a
+piece drawn wholly in code is a sketch of the idea, unless
+illustration is the brand's own style. Which tool does what is in
+[toolbox.md](toolbox.md). [judgment]
+
 ## The ladder, cheapest first
 
 1. **Code draws it from the client's files.** Type, shapes, charts,
@@ -39,7 +50,8 @@ without a generation is a success. [judgment]
 - Backgrounds: gradients, mesh shapes, patterns, subtle motion
   textures drawn from noise functions.
 - Simple lit objects: a cup, a box, a bottle drawn from dimensions
-  and the client's artwork.
+  and the client's artwork, as a graphic element or a test, not as the
+  finished film of a physical product (see above).
 
 ## What code cannot draw
 

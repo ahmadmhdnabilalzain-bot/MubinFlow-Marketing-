@@ -445,3 +445,183 @@ pages refused automated access; every Adobe fact is tagged
 - retrieved: 2026-12-06
 - tier: S
 - supports: shutter angle sets how long each frame is exposed
+
+## S48
+- title: Remotion LICENSE.md (file inside the remotion 4.0.548 package)
+- publisher: Remotion
+- url: https://www.npmjs.com/package/remotion
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: free licence for individuals, for-profit organisations of up
+  to 3 employees and non-profits; company licence otherwise; no copying
+  to sell a derivative of Remotion
+
+## S49
+- title: License FAQ
+- publisher: Remotion Docs
+- url: https://www.remotion.dev/docs/license/faq
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Creators seat $25 a month, Automators $0.01 a render with a
+  $100 monthly minimum, the list of render calls that count as an
+  automation, free licence for a SaaS by an eligible entity
+
+## S50
+- title: Agent Skills
+- publisher: Remotion Docs
+- url: https://www.remotion.dev/docs/ai/skills
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: names of the maintained skills, the install commands
+  (`npx remotion skills add`, `npx skills add remotion-dev/skills`)
+
+## S51
+- title: remotion-dev/skills as installed by `npx remotion skills add`
+- publisher: Remotion
+- url: https://www.remotion.dev/docs/ai/skills
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: `arabic-text.md` (base direction, no letter splitting, joiner
+  technique, Noto Sans Arabic has U+200D), render options, licence-key
+  flags, CSS transitions not rendering, Lottie and three packages
+
+## S52
+- title: hyperframes 0.10.15 (package README and bundled skills)
+- publisher: HeyGen
+- url: https://www.npmjs.com/package/hyperframes
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Apache-2.0 licence, composition contract, attributes,
+  seek protocol, runtimes table, fonts rule, safe-zone numbers, commands
+
+## S53
+- title: Standard "No Charge" GSAP License
+- publisher: GSAP (Webflow)
+- url: https://gsap.com/standard-license
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: free use including commercial while end users are not
+  charged; Business membership when they are; prohibited use in
+  competing visual animation builders
+
+## S54
+- title: FFmpeg License and Legal Considerations
+- publisher: FFmpeg
+- url: https://ffmpeg.org/legal.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: LGPL 2.1 or later, GPL for all if GPL parts are used,
+  libx264 is GPL
+
+## S55
+- title: @revideo/create 0.11.0 (templates and examples) and @revideo/*
+- publisher: Revideo
+- url: https://www.npmjs.com/package/@revideo/create
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: MIT licence, renderVideo settings, exporters, template
+  versions, example projects
+
+## S56
+- title: @motion-canvas/core 3.17.2 and @motion-canvas/create templates
+- publisher: Motion Canvas
+- url: https://www.npmjs.com/package/@motion-canvas/core
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: MIT licence, generator scenes, project meta, FFmpeg exporter
+  options, image-sequence exporter
+
+## S57
+- title: editly 0.14.2 README
+- publisher: editly (mifi)
+- url: https://www.npmjs.com/package/editly
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: MIT licence, clips and layers, canvas layer, Ken Burns
+  parameters, transitions, audio file option
+
+## S58
+- title: lottie-web 5.13.0
+- publisher: Airbnb (lottie-web)
+- url: https://www.npmjs.com/package/lottie-web
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: MIT licence, renderer and animation options
+
+## S59
+- title: @rive-app/canvas 2.57.1
+- publisher: Rive
+- url: https://www.npmjs.com/package/@rive-app/canvas
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: MIT licence, wasm runtime file, `scrub` deprecation warning
+
+## S60
+- title: three 0.187.0
+- publisher: three.js
+- url: https://www.npmjs.com/package/three
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: MIT licence, module build with a separate core file
+
+## S61
+- title: pixi.js 8.23.0
+- publisher: PixiJS
+- url: https://www.npmjs.com/package/pixi.js
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: MIT licence, asynchronous application start, global build
+
+## S62
+- title: d3 7.9.2
+- publisher: D3
+- url: https://www.npmjs.com/package/d3
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ISC licence
+
+## S63
+- title: File:Dubai Marina Skyline.jpg
+- publisher: Wikimedia Commons (author Norlando Pobre)
+- url: https://commons.wikimedia.org/wiki/File:Dubai_Marina_Skyline.jpg
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: the test photograph and its licence, CC BY 2.0, credit to the
+  author; used for tests only, not part of the pack
+
+## S64
+- title: @fontsource/noto-sans-arabic 5.3.1 and @fontsource/inter 5.3.1
+- publisher: Fontsource
+- url: https://www.npmjs.com/package/@fontsource/noto-sans-arabic
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: the open-licence font files (SIL OFL 1.1) used in the tests
+
+## S65
+- title: Render tests of the toolbox in the build container
+- publisher: MubinFlow Marketing, unit s3-t1
+- url: https://github.com/ahmadmhdnabilalzain-bot/mubinflow-marketing-/blob/claude/s3-t1/docs/research/s3-toolbox.md
+- published: 2026-12
+- retrieved: 2026-12-06
+- tier: X
+- supports: every render time, file size, checksum comparison, failure and
+  fix named in the tool files; the frames were decoded and looked at
+  `[unverified]` beyond this container: other machines, GPUs and later
+  versions were not tested
