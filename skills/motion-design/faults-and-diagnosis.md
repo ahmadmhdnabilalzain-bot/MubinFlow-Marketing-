@@ -95,6 +95,17 @@ input it could touch. Thresholds are starting points. [judgment]
 - Change: remove the clock; seed the random; wait for assets; move
   the render to one pass or to ProRes with alpha.
 
+## Flash thresholds
+
+A general flash is a pair of opposing changes in relative luminance of
+10 per cent or more of the maximum, where the darker image is below
+0.80. The limit is no more than three flashes in any one second, or
+flashes below the thresholds; the area test is a combined flashing
+area of at most 25 per cent of a 10 degree field of view, which the
+guidance sets as a 341 by 256 pixel block on the reference screen
+[S22]. Run the luminance series and report flashes per second and
+the share of the frame changed. Looking at it is `viewer-or-person`.
+
 ## Banding, softness, shimmer
 
 - Banding: visible steps in a smooth gradient or glow; the sampled
