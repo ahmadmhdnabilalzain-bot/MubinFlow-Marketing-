@@ -84,7 +84,7 @@ Shared packs:
 
 - `uae-market`: merged (reviewed at d183ee1, fixed at 488739f)
 - `compliance`: merged (reviewed at a64a558, fixed at 4d7bdef)
-- `measurement`: merged (reviewed at dc1553f, fixed at b055890)
+- `measurement`: merged (reviewed at dc1553f, aligned at 921e5ad)
 - `platform-specs`: merged (reviewed at dcd5e42, fixed at 707fe5c)
 - `ecommerce`: merged (reviewed at ca537b5, fixed at dfad755)
 - `video-production`: merged (reviewed at f236bb6, fixed at 620f6d4)
