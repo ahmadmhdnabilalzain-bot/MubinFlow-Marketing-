@@ -75,3 +75,7 @@ export function brightBox(f: Frame, threshold: number) {
 
 export const alphaAt = (f: Frame, x: number, y: number) =>
   f.data[(y * f.width + x) * 4 + 3]!;
+
+/** Hash of the decoded RGBA pixels (PNG bytes can differ in metadata). */
+export const hashPixels = (file: string) =>
+  createHash("sha256").update(readFrame(file).data).digest("hex");

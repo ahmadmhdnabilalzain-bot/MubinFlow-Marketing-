@@ -55,7 +55,11 @@ def configure(job, engine):
     cy.denoiser = "OPENIMAGEDENOISE"
     cy.seed = shot["seed"]
     cy.use_animated_seed = False
-    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 6, 3, 4
+    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 4, 2, 3
+    cy.transmission_bounces = cy.volume_bounces = 0
+    cy.use_adaptive_sampling = True
+    cy.adaptive_threshold = 0.02
+    cy.use_light_tree = True
     cy.sample_clamp_indirect = 8.0
     cy.blur_glossy = 0.2
     sc.render.filter_size = 1.5

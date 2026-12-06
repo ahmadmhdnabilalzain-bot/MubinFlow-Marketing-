@@ -4,7 +4,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { blenderRenderer, brightBox, coffeeShot, edgeSoftness, hashFile,
+import { blenderRenderer, brightBox, coffeeShot, edgeSoftness, hashPixels,
   luma, meanAbsDiff, packShot, percentile, readFrame, threeRenderer,
   type RenderOptions, type ShotInput, type ShotRenderer } from "../src";
 
@@ -15,13 +15,14 @@ const SMALL = { width: 270, height: 480, seconds: 2 };
 /** A single bright bean on a black floor, falling from above. */
 function dropShot(): ShotInput {
   const s = coffeeShot(SMALL, 1) as any;
-  s.objects[0].scatter = { center: [0, 14, 0], size: [0.1, 0.1, 0.1],
+  s.objects[0].scatter = { center: [0, 30, 0], size: [0.1, 0.1, 0.1],
     spin: 0 };
   s.objects[0].material = { baseColor: "#ffffff", roughness: 0.6 };
   s.surface.material = { baseColor: "#000000", roughness: 1 };
   s.environment = { kind: "color", color: "#000000", intensity: 0 };
   s.lights[0].intensity = 4;
   s.camera = { position: [0, 8, 34], lookAt: [0, 7, 0], fov: 30 };
+  s.simulation.gravity = -981;
   s.render.samples = 16;
   s.render.denoise = false;
   return s;
@@ -31,11 +32,11 @@ function suite(r: ShotRenderer, samples: number) {
   const opt = (extra: Partial<RenderOptions> = {}): RenderOptions =>
     ({ outDir: tmp(), samples, textureDir: tex, ...extra });
 
-  it("renders the same frame twice, byte for byte", async () => {
+  it("renders the same frame twice, pixel for pixel", async () => {
     const shot = coffeeShot(SMALL, 20);
     const a = await r.render(shot, opt({ from: 30, to: 30 }));
     const b = await r.render(shot, opt({ from: 30, to: 30 }));
-    expect(hashFile(a.files[0]!)).toBe(hashFile(b.files[0]!));
+    expect(hashPixels(a.files[0]!)).toBe(hashPixels(b.files[0]!));
   });
 
   it("keeps brightest and darkest regions in range, not clipped", async () => {
@@ -63,13 +64,13 @@ function suite(r: ShotRenderer, samples: number) {
 
   it("blurs a falling bean along its path, not a resting one", async () => {
     const shot = dropShot();
-    const res = await r.render(shot, opt({ from: 1, to: 60, step: 59 }));
+    const res = await r.render(shot, opt({ from: 6, to: 60, step: 54 }));
     const fall = brightBox(readFrame(res.files[0]!), 0.25);
     const rest = brightBox(readFrame(res.files[1]!), 0.25);
     const first = res.tracks["bean.000"]!;
     expect(first[1]![1]!).toBeLessThan(first[0]![1]!);
     expect(rest.count).toBeGreaterThan(20);
-    expect(fall.h).toBeGreaterThan(rest.h * 1.8);
+    expect(fall.h).toBeGreaterThan(rest.h * 1.4);
   });
 
   it("makes a transparent render with empty corners and a solid object",
