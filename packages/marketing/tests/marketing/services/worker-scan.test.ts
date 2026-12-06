@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
-import { MARKETING_WRITING_OPERATIONS } from "../../../src/marketing";
+import { MARKETING_WRITING_METHODS } from "../../../src/marketing";
 
 const SRC = new URL("../../../src/marketing/", import.meta.url).pathname;
 
@@ -13,7 +13,7 @@ function files(dir: string): string[] {
   });
 }
 
-const CALL = new RegExp(`\\.(${MARKETING_WRITING_OPERATIONS.join("|")})\\(`);
+const CALL = new RegExp(`\\.(${MARKETING_WRITING_METHODS.join("|")})\\(`);
 const ALLOWED = ["services/worker-carry.ts"];
 
 describe("nothing else writes", () => {

@@ -1,6 +1,8 @@
 // Puts the facts in the shapes the engine's due and batch functions
 // take. No rule is decided here: the engine answers.
-import type { MarketingAction } from "@payroll/contract";
+import {
+  MARKETING_PAYLOAD_OPERATION, type MarketingAction,
+} from "@payroll/contract";
 import type {
   MarketingBatchInput, MarketingDueInput,
 } from "@payroll/engine/marketing";
@@ -55,13 +57,9 @@ export function marketingWorkerDueInput(
     usage: f.usage, ...(spend ? { spend } : {}) } as MarketingDueInput;
 }
 
-const OPS: Record<string, string> = { post: "publish", campaign:
-  "createCampaign", audience: "createAudience", boost: "boost",
-pause: "pause", activate: "activate", "account-limit": "setAccountLimit",
-reply: "reply" };
-
 function offered(f: MarketingWorkerFacts, a: MarketingAction) {
-  const op = OPS[a.payload.type];
+  const op = (MARKETING_PAYLOAD_OPERATION as Record<string, unknown>)[
+    a.payload.type];
   return f.capabilities.filter((c) => c.platform === a.platform
     && c.operation === op && c.offered);
 }

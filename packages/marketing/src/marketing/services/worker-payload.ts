@@ -10,6 +10,7 @@ import {
   marketingAmountMatches, marketingClassMayCarry,
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
+import { marketingWorkerMorePayload } from "./worker-payload-more";
 
 /** What the connector is asked to do, once the payload is read. */
 export type MarketingWorkerPayload =
@@ -21,7 +22,17 @@ export type MarketingWorkerPayload =
     body: unknown }
   | { op: "boost"; post: MarketingPost; platformPostId: string;
     amount: string; body: unknown }
-  | { op: "setAccountLimit"; amount: string; body: unknown };
+  | { op: "setAccountLimit"; amount: string; body: unknown }
+  | { op: "removePost"; post: MarketingPost; platformPostId: string;
+    body: unknown }
+  | { op: "reply"; platform: string; conversationId: string; words: string;
+    body: unknown }
+  | { op: "moderate"; platform: string; commentId: string;
+    how: "hide" | "delete"; body: unknown }
+  | { op: "updateCampaign"; campaign: MarketingPlatformCampaign;
+    spec: MarketingCampaignSpec; body: unknown }
+  | { op: "raiseTotal"; campaign: MarketingPlatformCampaign; total: string;
+    diff: string; body: unknown };
 
 /** Why a payload was not read. */
 export type MarketingPayloadCode =
@@ -106,12 +117,8 @@ Promise<Made> {
     const body = { platform: a.platform, amount: a.amount };
     return { payload: { op: "setAccountLimit", amount: a.amount, body } };
   }
-  if (t !== "activate" && t !== "pause") {
-    // contract: missing. A reply's words and conversation have no
-    // stored record, and a charge is Billing's, a report is not a
-    // platform call: the worker carries out none of them.
-    return no("payload-not-carried", `the worker does not carry ${t}`);
-  }
+  if (t !== "activate" && t !== "pause") return marketingWorkerMorePayload(
+    store, a);
   const c = await get(store, a, "platform-campaign") as
     MarketingPlatformCampaign | undefined;
   if (!c) return no("payload-unreadable", "the campaign is not stored");
@@ -125,6 +132,7 @@ Promise<Made> {
  * or the enforced total of the campaign an activation starts. */
 function money(p: MarketingWorkerPayload): string | null | undefined {
   if (p.op === "createCampaign") return p.spec.common.total;
+  if (p.op === "raiseTotal") return p.diff;
   if (p.op === "activate") {
     return p.campaign.totalEnforced ? p.campaign.total : null;
   }
@@ -147,6 +155,10 @@ export function marketingWorkerAlready(p: MarketingWorkerPayload): boolean {
     return p.post.state === "public" || p.post.platformPostId !== undefined;
   }
   if (p.op === "activate") return p.campaign.state === "active";
+  if (p.op === "removePost") return p.post.state === "removed";
+  if (p.op === "raiseTotal") {
+    return Number(p.campaign.total) >= Number(p.total);
+  }
   return p.op === "pause" && p.campaign.state === "paused";
 }
 

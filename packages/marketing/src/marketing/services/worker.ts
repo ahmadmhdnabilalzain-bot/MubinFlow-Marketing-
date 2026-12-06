@@ -95,8 +95,8 @@ export function marketingWorker(
   deps: MarketingWorkerDeps, cap: MarketingWorkerCapability,
   options: MarketingWorkerOptions = {},
 ): MarketingWorker {
-  const holder = options.operatorHolder ?? "marketing-operator";
-  const retryOf = () => marketingWorkerRetry(deps, holder,
+  const retryOf = () => marketingWorkerRetry(deps,
+    options.operatorHolder ?? "marketing-operator",
     options.retryMinutes ?? RETRY);
   const may = () => marketingHolds(cap, "worker");
   return {

@@ -36,11 +36,36 @@ const SHAPE = {
 const Bad = z.looseObject({ ok: z.literal(false),
   code: z.string().min(1).max(60), retryAfterSeconds: z.unknown().optional() });
 
+const CAMPAIGN = ["createCampaign", "activate", "pause", "updateCampaign",
+  "raiseTotal"];
+
 function shapeOf(p: MarketingWorkerPayload) {
   return p.op === "publish" ? SHAPE.publish
     : p.op === "createAudience" ? SHAPE.audience
-      : ["createCampaign", "activate", "pause"].includes(p.op)
-        ? SHAPE.campaign : SHAPE.plain;
+      : CAMPAIGN.includes(p.op) ? SHAPE.campaign : SHAPE.plain;
+}
+
+type Conn = MarketingWorkerCtx["deps"]["connector"];
+
+/** The operations that act on what exists. */
+function callMore(cn: Conn, cap: MarketingWorkerCapability,
+  a: MarketingAction, p: MarketingWorkerPayload) {
+  const k = { idempotencyKey: a.idempotencyKey };
+  switch (p.op) {
+    case "removePost": return cn.removePost(cap, a.client, { ...k,
+      platform: a.platform!, platformPostId: p.platformPostId });
+    case "reply": return cn.reply(cap, a.client, { ...k,
+      platform: p.platform as never, conversationId: p.conversationId,
+      words: p.words });
+    case "moderate": return cn.moderate(cap, a.client, { ...k,
+      platform: p.platform as never, commentId: p.commentId,
+      action: p.how });
+    case "updateCampaign": return cn.updateCampaign(cap, a.client,
+      { ...k, campaignId: p.campaign.id, spec: p.spec });
+    case "raiseTotal": return cn.raiseTotal(cap, a.client,
+      { ...k, campaignId: p.campaign.id, total: p.total });
+    default: return Promise.resolve({ ok: false, code: "invalid-input" });
+  }
 }
 
 async function call(c: MarketingWorkerCtx, cap: MarketingWorkerCapability,
@@ -61,6 +86,7 @@ async function call(c: MarketingWorkerCtx, cap: MarketingWorkerCapability,
       platformPostId: p.platformPostId, amount: p.amount, total });
     case "setAccountLimit": return cn.setAccountLimit(cap, a.client,
       { ...k, platform, amount: p.amount });
+    default: return callMore(cn, cap, a, p);
   }
 }
 
@@ -124,9 +150,12 @@ function marketingWorkerWrites(p: MarketingWorkerPayload,
     return { post: awaiting ? { ...p.post, state: "publishing" as const }
       : { ...p.post, state: "public" as const, platformPostId: pid } };
   }
+  if (p.op === "removePost") {
+    return { post: { ...p.post, state: "removed" as const } };
+  }
   const campaign = data["campaign"];
-  const wants = ["createCampaign", "activate", "pause"].includes(p.op);
-  return wants && campaign ? { campaign: campaign as never } : {};
+  return CAMPAIGN.includes(p.op) && campaign
+    ? { campaign: campaign as never } : {};
 }
 
 /** Calls the connector for a claimed action and ends its turn. The

@@ -21,7 +21,8 @@ import {
   MarketingRelease,
   MarketingScope, MarketingSpendEntry, MarketingStandingRelease,
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
-  MarketingTermsAcceptance, MarketingTopUp,
+  MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
+  MarketingConversation, MarketingPayloadBody, Id,
 } from "@payroll/contract";
 
 function def<S extends z.ZodType>(
@@ -29,6 +30,12 @@ function def<S extends z.ZodType>(
 ) {
   return { schema, key };
 }
+
+// contract: missing. A payload body has no id of its own: it is stored
+// under the `ref` of the action that carries it, never replaced.
+export const MarketingStoredPayload = z.strictObject({
+  client: MarketingClientId, ref: Id, body: MarketingPayloadBody,
+});
 
 /** Each collection: its schema and its key. */
 export const MARKETING_COLLECTIONS = {
@@ -87,6 +94,8 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.customer}/${r.consent}`),
   "provider-charge": def(MarketingProviderCharge, (r) => r.providerRef),
   "callback-event": def(MarketingCallbackEvent, (r) => r.id),
+  payload: def(MarketingStoredPayload, (r) => r.ref),
+  conversation: def(MarketingConversation, (r) => r.id),
   document: def(MarketingStoredDocument, (r) =>
     `${r.envelope.artifact}/${r.envelope.version}`),
 } as const;
