@@ -165,7 +165,7 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 Stage 3, part 3A (the core, with no network) is on this branch and
 `npm run check` exits 0: contract 2592 tests, engine 1484, marketing
-1004, studio 595, 3D 30, tools 388, 29 packs.
+1004, studio 595, host-file 45, 3D 30, tools 388, 29 packs.
 
 - **In hand under the new lead (since 2026-12-06, `LEDGER.md` 4ag
   and 4ah).** Five units, each a Sonnet sub-session or agent on its
@@ -211,8 +211,8 @@ Stage 3, part 3A (the core, with no network) is on this branch and
     the per-piece documents started by a calendar slot
     (`docs/briefs/s3-w1-per-piece-path.md`); T9, `claude/s3-t9`,
     the tools `intake_read` and `media_render` and the media step
-    (`docs/briefs/s3-t9-tools-and-media-step.md`); A2,
-    `claude/s3-a2`, store, files and audit on disk
+    (`docs/briefs/s3-t9-tools-and-media-step.md`). A2 is
+    MERGED: store, files and audit on disk, `packages/host-file`
     (`docs/briefs/s3-a2-host-on-disk.md`). W1 and T9 are read by
     an independent session before they are merged. Still to
     brief: media on the studio, the viewer, the intake reader,
