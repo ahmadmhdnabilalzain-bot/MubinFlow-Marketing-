@@ -11,7 +11,8 @@ learning status, capacity, `budget-allocation`.
 1. Primary KPI at or better than target for two consecutive weekly
    reads on at least 30 conversions each [judgment].
 2. Business-side reconciliation agrees: the deflated return is
-   above break-even ([blended against platform](../frameworks/blended-vs-platform.md)).
+   above break-even
+   ([blended against platform](../frameworks/blended-vs-platform.md)).
 3. Marginal return of the last step is above break-even
    ([marginal returns](../frameworks/marginal-returns.md)).
 4. The channel is not in learning and has not been edited in

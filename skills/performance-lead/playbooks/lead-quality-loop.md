@@ -52,13 +52,12 @@ lowest qualified rate loses to a dearer one that delivers buyers.
 
 ## Worked example: Tharwa Advisory
 
-LinkedIn lead forms: 20 leads at AED 300 = AED 6,000 spend; 2 qualify
-(10 per cent): AED 3,000 per qualified lead against the AED 900
-ceiling. Search: 11 leads at AED 545 = AED 6,000, 5 qualify (45 per cent): AED
-1,200 per qualified lead. Neither meets the ceiling. Actions: add
-two qualifying questions (company turnover band, filing deadline),
-upload the qualified event, and test a lower-volume, higher-intent
-split. Re-read in four weeks.
+LinkedIn lead forms: 20 leads at AED 300 = AED 6,000 spend; 2 qualify (10
+per cent): AED 3,000 per qualified lead against the AED 900 ceiling. Search:
+11 leads at AED 545 = AED 6,000, 5 qualify (45 per cent): AED 1,200 per
+qualified lead. Neither meets the ceiling. Actions: add two qualifying
+questions (company turnover band, filing deadline), upload the qualified
+event, and test a lower-volume, higher-intent split. Re-read in four weeks.
 
 ## When the standard move is wrong
 
