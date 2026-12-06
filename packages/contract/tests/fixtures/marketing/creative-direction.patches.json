@@ -1,0 +1,166 @@
+[
+  {
+    "path": "body.summary.goal",
+    "example": {
+      "$lines": [
+        "Goal: 55 to 95 consultations a month within six",
+        "months at no more than AED 260 each."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "no template field for the goal in the summary"
+      ]
+    }
+  },
+  {
+    "path": "body.territoriesExplored.0.name",
+    "example": "A. Skin, understood.",
+    "fixture": "Skin, understood",
+    "why": "the letter is dropped"
+  },
+  {
+    "path": "body.territoriesExplored.1.tone",
+    "example": "The example gives no value",
+    "fixture": "seasonal",
+    "why": {
+      "$lines": [
+        "template names a tone; the example gives none"
+      ]
+    }
+  },
+  {
+    "path": "body.territoriesExplored.2.tone",
+    "example": "The example gives no value",
+    "fixture": "outcome-promising",
+    "why": {
+      "$lines": [
+        "template names a tone; the example gives none"
+      ]
+    }
+  },
+  {
+    "path": "body.territoriesExplored.0.why",
+    "example": "The example gives no value",
+    "fixture": "Kept.",
+    "why": "plainest value the text supports"
+  },
+  {
+    "path": "body.theIdea.headline",
+    "example": {
+      "$lines": [
+        "Headline device: the question on screen"
+      ]
+    },
+    "fixture": "Ask Dr Reem",
+    "why": "headline taken from the summary"
+  },
+  {
+    "path": "body.theIdea.repeatingDevice",
+    "example": "joined to the headline",
+    "fixture": "the question on screen ...",
+    "why": "headline and device joined"
+  },
+  {
+    "path": "body.theIdea.swapTest",
+    "example": "Why distinct: ...",
+    "fixture": "the swap test line",
+    "why": "restructured"
+  },
+  {
+    "path": "body.theIdea.fixed",
+    "example": "stated in Fixed and flexible",
+    "fixture": "the fixed list as one line",
+    "why": "plainest value the text supports"
+  },
+  {
+    "path": "body.executionsByChannel",
+    "example": {
+      "$lines": [
+        "paragraph after the table: Reels cut is 20 seconds",
+        "..."
+      ]
+    },
+    "fixture": null,
+    "why": "no template field for it"
+  },
+  {
+    "path": "body.arabicAndEnglish.lockups",
+    "example": "The example gives no value",
+    "fixture": {
+      "notKnown": "Not in the example"
+    },
+    "why": "lockups not stated"
+  },
+  {
+    "path": "body.lookAndSound.sound",
+    "example": "The example gives no value",
+    "fixture": {
+      "$lines": [
+        "music from the platform's commercial library [S20]"
+      ]
+    },
+    "why": "taken from the Rights bullet"
+  },
+  {
+    "path": "body.lookAndSound.imagery",
+    "example": {
+      "$lines": [
+        "Dubai conditions these images ... agency's stricter",
+        "rule [judgment]"
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "no template field for the rationale"
+      ]
+    }
+  },
+  {
+    "path": {
+      "$lines": [
+        "body.rightsAndCulturalRecord.assetRights"
+      ]
+    },
+    "example": {
+      "$lines": [
+        "Medical content reviewed by Dr Reem; regulator",
+        "approval [S29]"
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "no template field for medical review"
+      ]
+    }
+  },
+  {
+    "path": {
+      "$lines": [
+        "body.rightsAndCulturalRecord.culturalChecks"
+      ]
+    },
+    "example": {
+      "$lines": [
+        "dress modest; no Ramadan overlap; shoot indoors"
+      ]
+    },
+    "fixture": null,
+    "why": "no template field for these checks"
+  },
+  {
+    "path": "body.productionAndBudget.outputs",
+    "example": "The example gives no value",
+    "fixture": "20 answers",
+    "why": "plainest value the text supports"
+  },
+  {
+    "path": "body.testingPlan.guardrail",
+    "example": "Guardrail: no medical complaints.",
+    "fixture": null,
+    "why": "no template field for a guardrail"
+  }
+]

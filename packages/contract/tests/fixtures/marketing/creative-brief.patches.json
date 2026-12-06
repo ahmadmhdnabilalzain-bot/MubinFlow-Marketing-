@@ -1,0 +1,186 @@
+[
+  {
+    "path": "envelope.builtFrom.2",
+    "example": "`work-request` WR-14",
+    "fixture": {
+      "artifact": "work-request",
+      "version": 1
+    },
+    "why": {
+      "$lines": [
+        "a request id is given, not a version"
+      ]
+    }
+  },
+  {
+    "path": "body.reference.makers",
+    "example": {
+      "$lines": [
+        "Addressed to the copywriter and the graphic designer",
+        "(above the sections)"
+      ]
+    },
+    "fixture": [
+      "copywriter",
+      "graphic-designer"
+    ],
+    "why": "restructured"
+  },
+  {
+    "path": "body.reference.name",
+    "example": {
+      "$lines": [
+        "Assets: LinkedIn carousel series and a landing-page",
+        "hero."
+      ]
+    },
+    "fixture": null,
+    "why": "no template field for the assets"
+  },
+  {
+    "path": "body.reference.rounds.0.due",
+    "example": "Round 1 due Monday",
+    "fixture": {
+      "notKnown": "Monday"
+    },
+    "why": "not a date"
+  },
+  {
+    "path": "body.reference.rounds.1.due",
+    "example": "round 2 due Thursday",
+    "fixture": {
+      "notKnown": "Thursday"
+    },
+    "why": "not a date"
+  },
+  {
+    "path": "body.objective.metric",
+    "example": "no separate metric line",
+    "fixture": "qualified leads a month",
+    "why": "split from the objective sentence"
+  },
+  {
+    "path": "body.objective.target",
+    "example": "from 8 to 25 a month",
+    "fixture": {
+      "value": 25,
+      "unit": "count"
+    },
+    "why": "split from the objective sentence"
+  },
+  {
+    "path": "body.toneAndVoice.traits",
+    "example": "Direct, calm, exact. ...",
+    "fixture": [
+      "Direct",
+      "calm",
+      "exact"
+    ],
+    "why": "restructured"
+  },
+  {
+    "path": "body.toneAndVoice.languageMix",
+    "example": {
+      "$lines": [
+        "English first; an Arabic version of the landing hero"
+      ]
+    },
+    "fixture": "both",
+    "why": "joined in one line"
+  },
+  {
+    "path": "body.deliverables",
+    "example": {
+      "$lines": [
+        "paragraph after the table: Carousels are 1080x1350",
+        "px ..."
+      ]
+    },
+    "fixture": null,
+    "why": "no template field for it"
+  },
+  {
+    "path": "body.calendar.launchDate",
+    "example": {
+      "$lines": [
+        "Launch on a Tuesday, two weeks ahead of the filing",
+        "date"
+      ]
+    },
+    "fixture": {
+      "notKnown": {
+        "$lines": [
+          "Launch on a Tuesday, two weeks ahead of the filing",
+          "date the first post covers."
+        ]
+      }
+    },
+    "why": "not a date"
+  },
+  {
+    "path": "body.calendar.approvalDate",
+    "example": "The example gives no value",
+    "fixture": "2026-12-10",
+    "why": "taken from the sign-off path"
+  },
+  {
+    "path": "body.calendar.shootDate",
+    "example": "The example gives no value",
+    "fixture": {
+      "notKnown": "No shoot"
+    },
+    "why": "taken from the budget section"
+  },
+  {
+    "path": "body.references.reason",
+    "example": "one reason for all references",
+    "fixture": "one line",
+    "why": "template says a reason each"
+  },
+  {
+    "path": "body.success.target",
+    "example": "The example gives no value",
+    "fixture": {
+      "notKnown": "Not in the example"
+    },
+    "why": "the success target is not stated"
+  },
+  {
+    "path": "body.success.guardrail",
+    "example": {
+      "$lines": [
+        "Guardrail: no corrections needed after publication."
+      ]
+    },
+    "fixture": null,
+    "why": "no template field for a guardrail"
+  },
+  {
+    "path": "body.success.reviewCriteria",
+    "example": {
+      "$lines": [
+        "hierarchy (the date and the action first),",
+        "legibility on a phone"
+      ]
+    },
+    "fixture": "the criteria without their notes",
+    "why": "notes dropped"
+  },
+  {
+    "path": "body.signOffPath.clientApproval",
+    "example": "Hessa ... by 2026-12-10",
+    "fixture": {
+      "who": "Hessa",
+      "by": "2026-12-10"
+    },
+    "why": "restructured"
+  },
+  {
+    "path": "body.budgetAndProductionNotes.cap",
+    "example": "The example gives no value",
+    "fixture": {
+      "notKnown": "Not in the example"
+    },
+    "why": "no cap in AED is stated"
+  }
+]

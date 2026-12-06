@@ -1,0 +1,514 @@
+{
+  "_from": "skills/creative-director/examples/rimal-brand-guidelines.md",
+  "envelope": {
+    "artifact": "brand-guidelines",
+    "client": {
+      "$lines": [
+        "Rimal Roastery (fictional), Al Quoz, Dubai"
+      ]
+    },
+    "version": 1,
+    "date": "2026-12-10",
+    "author": "creative-director",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "marketing-strategy",
+        "version": 1
+      },
+      {
+        "artifact": "research-dossier",
+        "version": 1
+      },
+      {
+        "artifact": "copy-deliverable",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2026-12-17"
+    },
+    "openItems": [
+      {
+        "item": "Layla approves the guidelines",
+        "owner": {
+          "person": "Layla"
+        },
+        "due": "2026-12-20"
+      },
+      {
+        "item": "Native review of Arabic samples",
+        "owner": "copywriter",
+        "due": "2026-12-15"
+      },
+      {
+        "item": {
+          "$lines": [
+            "Re-measure Arabic size if font changes"
+          ]
+        },
+        "owner": "graphic-designer"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "graphic-designer",
+        "next": "Build five locked templates",
+        "by": "2026-12-22"
+      },
+      {
+        "to": "copywriter",
+        "next": "Write to the voice section",
+        "by": "2026-12-17"
+      },
+      {
+        "to": "social-media-manager",
+        "next": "Use the locked templates",
+        "by": "2026-12-22"
+      },
+      {
+        "to": "web-developer",
+        "next": {
+          "$lines": [
+            "Apply colour, type and logo to the site"
+          ]
+        },
+        "by": "2026-12-23"
+      }
+    ]
+  },
+  "body": {
+    "purposeAndPersonality": {
+      "purpose": {
+        "$lines": [
+          "make fresh speciality coffee an ordinary pleasure in",
+          "the UAE."
+        ]
+      },
+      "traits": [
+        {
+          "is": "knowledgeable",
+          "not": "snobbish"
+        },
+        {
+          "is": "warm",
+          "not": "chatty"
+        },
+        {
+          "is": "precise",
+          "not": "fussy"
+        }
+      ],
+      "positioningLine": {
+        "$lines": [
+          "Roasted this week. At your door in five days."
+        ]
+      }
+    },
+    "logoSystem": {
+      "versions": [
+        "horizontal wordmark (primary)",
+        "stacked",
+        {
+          "$lines": [
+            "compact mark (an \"R\" inside a roast-date stamp ring)"
+          ]
+        },
+        "wordmark only"
+      ],
+      "clearSpace": {
+        "$lines": [
+          "the height of the stamp ring on all sides."
+        ]
+      },
+      "minimumSizes": [
+        "compact mark 24 px high",
+        {
+          "$lines": [
+            "full logo 120 px wide digital, 25 mm wide print",
+            "[judgment]"
+          ]
+        }
+      ],
+      "colourVersions": [
+        "positive",
+        "reversed",
+        "one-colour"
+      ],
+      "misuse": [
+        "no stretch",
+        "no shadow",
+        "no recolour outside the palette",
+        "no flag-colour combination",
+        {
+          "$lines": [
+            "no placement on busy photography without a scrim"
+          ]
+        }
+      ],
+      "files": [
+        "SVG",
+        "PDF",
+        "PNG"
+      ]
+    },
+    "distinctiveAssets": {
+      "assets": [
+        {
+          "asset": "The roast-date stamp (lead asset)",
+          "rule": "always shows the real roast date."
+        },
+        {
+          "asset": "Burnt-orange C8682F bag colour.",
+          "rule": "Bag colour is burnt orange C8682F"
+        },
+        {
+          "asset": "The five-day promise line.",
+          "rule": "The promise is five days"
+        }
+      ],
+      "testResult": {
+        "$lines": [
+          "Proxy test on five recent assets: stamp recognised 4",
+          "of 5, colour 3 of 5, wordmark 1 of 5"
+        ]
+      }
+    },
+    "colour": {
+      "colours": [
+        {
+          "role": "core",
+          "name": "burnt orange",
+          "hex": "C8682F",
+          "rgb": {
+            "notKnown": "Not in the example"
+          },
+          "cmyk": {
+            "notKnown": "Not in the example"
+          },
+          "pantone": {
+            "notKnown": "Not in the example"
+          }
+        },
+        {
+          "role": "neutral",
+          "name": "roast black",
+          "hex": "1B1613",
+          "rgb": {
+            "notKnown": "Not in the example"
+          },
+          "cmyk": {
+            "notKnown": "Not in the example"
+          },
+          "pantone": {
+            "notKnown": "Not in the example"
+          }
+        },
+        {
+          "role": "neutral",
+          "name": "cream",
+          "hex": "F5EEE3",
+          "rgb": {
+            "notKnown": "Not in the example"
+          },
+          "cmyk": {
+            "notKnown": "Not in the example"
+          },
+          "pantone": {
+            "notKnown": "Not in the example"
+          }
+        },
+        {
+          "role": "accent",
+          "name": "leaf green",
+          "hex": "3C6E47",
+          "rgb": {
+            "notKnown": "Not in the example"
+          },
+          "cmyk": {
+            "notKnown": "Not in the example"
+          },
+          "pantone": {
+            "notKnown": "Not in the example"
+          }
+        }
+      ],
+      "proportion": {
+        "$lines": [
+          "60 cream, 30 black, 10 orange or green."
+        ]
+      },
+      "contrast": [
+        {
+          "pair": "black on cream",
+          "ratio": 15.6
+        },
+        {
+          "pair": "orange on cream",
+          "ratio": 3.3
+        },
+        {
+          "pair": "cream on orange",
+          "ratio": 3.3
+        },
+        {
+          "pair": "white on black",
+          "ratio": 17.9
+        }
+      ],
+      "bannedPairs": [
+        "orange text under 24 px",
+        {
+          "$lines": [
+            "green and orange adjacent without a neutral between",
+            "them (colour-blind merge) [S9]"
+          ]
+        }
+      ]
+    },
+    "typography": {
+      "families": [
+        {
+          "script": "latin",
+          "family": "IBM Plex Sans",
+          "licence": {
+            "$lines": [
+              "SIL OFL, which permits use and embedding [S7][S18]"
+            ]
+          }
+        },
+        {
+          "script": "arabic",
+          "family": "IBM Plex Sans Arabic",
+          "licence": {
+            "$lines": [
+              "SIL OFL, which permits use and embedding [S7][S18]"
+            ]
+          }
+        }
+      ],
+      "sizesAndLineHeights": {
+        "$lines": [
+          "Sizes on a 1080 px canvas: headline 72 px, body 32",
+          "px; Arabic is set about 6 per cent larger (17 px on",
+          "16 px) after overlaying x-heights [S4]; re-measure",
+          "if the font changes. Line height: Latin 1.4, Arabic",
+          "1.7."
+        ]
+      },
+      "weightPairs": {
+        "$lines": [
+          "headings 700, body 400, with matching weights in",
+          "Arabic"
+        ]
+      },
+      "digitsRule": {
+        "$lines": [
+          "Western numerals in prices and phone numbers."
+        ]
+      },
+      "arabicTracking": "No letter-spacing on Arabic [S3]."
+    },
+    "layout": {
+      "grid": "Eight-column grid",
+      "margins": "64 px margins",
+      "alignment": {
+        "$lines": [
+          "left aligned for English and right aligned for",
+          "Arabic"
+        ]
+      },
+      "rtlMirroring": {
+        "$lines": [
+          "paragraphs of three lines or more align to their own",
+          "language [S5]."
+        ]
+      },
+      "safeZones": {
+        "$lines": [
+          "Reels and Stories: keep text inside the platform's",
+          "own safe-zone template; check in the platform",
+          "preview."
+        ]
+      }
+    },
+    "imagery": {
+      "subjects": {
+        "$lines": [
+          "hands, beans, steam, real customers at home, real",
+          "roasters at work; never staged \"coffee lifestyle\"",
+          "with models."
+        ]
+      },
+      "light": {
+        "$lines": [
+          "window or warm tungsten, soft shadows."
+        ]
+      },
+      "framing": {
+        "$lines": [
+          "Close-ups of hands, beans and steam"
+        ]
+      },
+      "authenticity": {
+        "$lines": [
+          "Real customers and roasters; no staged coffee",
+          "lifestyle with models"
+        ]
+      },
+      "references": [
+        {
+          "$lines": [
+            "close-ups of the roast being poured"
+          ]
+        }
+      ],
+      "antiReferences": [
+        {
+          "$lines": [
+            "stock flat-lays with laptop and croissant"
+          ]
+        }
+      ],
+      "consentRules": {
+        "$lines": [
+          "photographers sign a written assignment naming the",
+          "right, purpose, duration and place [S35]"
+        ]
+      }
+    },
+    "motionAndSound": {
+      "principle": "\"quick, confident, no bounce\"",
+      "timings": {
+        "$lines": [
+          "1.2 seconds reveal, then a static frame for a second"
+        ]
+      },
+      "logoAnimation": {
+        "$lines": [
+          "Logo reveal ending on a static frame"
+        ]
+      },
+      "sonicAsset": {
+        "$lines": [
+          "a two-note crack sound at the roast-date reveal."
+        ]
+      },
+      "subtitleRules": {
+        "$lines": [
+          "Subtitles on every video in Arabic and English."
+        ]
+      }
+    },
+    "voiceAndMessaging": {
+      "traits": [
+        {
+          "is": "knowledgeable",
+          "not": "snobbish"
+        },
+        {
+          "is": "warm",
+          "not": "chatty"
+        },
+        {
+          "is": "precise",
+          "not": "fussy"
+        }
+      ],
+      "toneDial": {
+        "$lines": [
+          "knowledgeable, not snobbish; warm, not chatty;",
+          "precise, not fussy"
+        ]
+      },
+      "messageHierarchy": {
+        "$lines": [
+          "freshness (roast date, five-day delivery), craft",
+          "(origin and roasting notes), ease (subscription)"
+        ]
+      },
+      "proofBank": [
+        "roast date",
+        "five-day delivery"
+      ],
+      "wordsToUse": [
+        "roasted",
+        "fresh",
+        "delivered"
+      ],
+      "wordsToAvoid": [
+        "premium",
+        "artisan",
+        "best",
+        "world-class"
+      ],
+      "arabicSamples": [
+        {
+          "arabic": {
+            "$lines": [
+              "محمّصة يوم الثلاثاء، في فنجانك يوم الجمعة"
+            ]
+          },
+          "gloss": {
+            "$lines": [
+              "Roasted on Tuesday, in your cup on Friday"
+            ]
+          }
+        }
+      ]
+    },
+    "templatesAndApplications": {
+      "lockedTemplates": [
+        "Instagram post (4x5)",
+        "Story (9x16)",
+        "paid ad (1x1)",
+        "email header (600 px wide)",
+        "one-page price list (A4)"
+      ],
+      "mockUps": {
+        "$lines": [
+          "Mock-ups show the compact mark on a bag, the stamp",
+          "on a box and the post on a phone."
+        ]
+      }
+    },
+    "rights": {
+      "fontLicences": "Fonts under the SIL OFL",
+      "stockPolicy": "stock not used",
+      "musicSource": {
+        "$lines": [
+          "music from the platform's commercial library [S20]"
+        ]
+      },
+      "consentRules": {
+        "$lines": [
+          "photographers sign a written assignment naming the",
+          "right, purpose, duration and place [S35]."
+        ]
+      },
+      "fileHolder": {
+        "notKnown": "Not in the example"
+      }
+    },
+    "governance": {
+      "signOffs": {
+        "$lines": [
+          "Spot check ten assets a month; the founder, Layla,",
+          "gives client approval to new campaign directions"
+        ]
+      },
+      "turnaroundDays": {
+        "notKnown": "Not in the example"
+      },
+      "versionRules": {
+        "notKnown": "Not in the example"
+      },
+      "contact": {
+        "notKnown": "Not in the example"
+      },
+      "changeLog": "change log kept with the file."
+    }
+  }
+}
