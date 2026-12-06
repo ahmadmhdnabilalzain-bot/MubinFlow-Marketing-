@@ -11,6 +11,7 @@ import type {
 import {
   marketingReadView, type MarketingView,
 } from "./orchestrator-facts";
+import { marketingExpertApprovals } from "./queue-expert";
 import { marketingRunStep } from "./orchestrator-run";
 import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
 
@@ -55,6 +56,10 @@ async function loop(e: MarketingWalkEnv, client: string,
     const s = marketingStepsOf(v.view, trig);
     if (!s.ok) return failClosed(e, client, period, s.message);
     w.waiting = s.steps.filter((x) => !isAgent(x));
+    // the client's own choice to let the expert decide, asked first
+    const ex = await marketingExpertApprovals(ports, v.view, w.waiting);
+    w.held = ex.held;
+    if (ex.approved > 0) continue;
     const todo = (options.order ?? ((x) => [...x]))(s.steps.filter(isAgent));
     if (!await takeOne(e, v.view, todo, w)) return marketingOk({ walk: w });
   }

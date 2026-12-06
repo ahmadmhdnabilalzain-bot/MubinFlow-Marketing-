@@ -135,8 +135,9 @@ async function finish(p: Ports, input: unknown): Promise<Said> {
 export type MarketingExpertAsk = Omit<MarketingExpertInput,
   "choice" | "client" | "today"> & { client: string; ref: MarketingRef };
 
-async function useStep(s: MarketingExpertOps, ask: MarketingExpertAsk,
-  today: string): Promise<MarketingActAnswer<{ use: MarketingExpertUse;
+export async function marketingExpertUseStep(
+  s: MarketingExpertOps, ask: MarketingExpertAsk, today: string,
+): Promise<MarketingActAnswer<{ use: MarketingExpertUse;
     already: boolean }>> {
   const l = await openChoice(s, ask.client);
   const choice = l?.[0]?.record;
@@ -167,7 +168,7 @@ export async function marketingExpertUse(p: Ports, ask: MarketingExpertAsk):
   const at = await marketingNow(p);
   if (!day.ok || !at.ok) return marketingActRefuse("no-clock", "no clock");
   const tx = await marketingTx(p.store, ask.client, (s) =>
-    useStep(ops(s), ask, day.date));
+    marketingExpertUseStep(ops(s), ask, day.date));
   if (!tx.ok) return tx as never;
   const t = tx as unknown as { use: MarketingExpertUse; already: boolean };
   const a = await p.audit.append(ask.client, { who: { kind: "agent",

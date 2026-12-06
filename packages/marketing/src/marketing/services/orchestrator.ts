@@ -50,6 +50,9 @@ export type MarketingWalk = {
     state: string }[];
   stopped: { task: string; why: string }[];
   waiting: MarketingStep[]; boundReached: boolean;
+  /** Pieces the expert could not approve for the client, and why. */
+  held?: { artifact: string; version: number; key?: string | undefined;
+    why: string }[];
 };
 
 const In = z.object({ client: MarketingClientId, period: MarketingPeriod });
