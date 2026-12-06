@@ -53,6 +53,28 @@ importers:
         specifier: 4.11.0
         version: 4.11.0
 
+  packages/eval-run:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+      '@payroll/marketing-runner':
+        specifier: workspace:*
+        version: link:../runner
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/host-file:
     dependencies:
       '@payroll/contract':
