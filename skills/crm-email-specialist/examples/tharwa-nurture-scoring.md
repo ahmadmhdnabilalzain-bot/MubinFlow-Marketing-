@@ -11,6 +11,9 @@ Arjun (business development). Fictional client. CRM: HubSpot.
   AED 3 million turnover that has booked a discovery call) at no more
   than AED 900 each.
 
+Economics: 22 per cent of qualified leads become clients at 52 per cent
+gross margin, so 25 qualified leads a month yield about 5 clients.
+
 ## 2. Starting list
 
 1,900 contacts in the CRM, never emailed. Source mix: referrals and

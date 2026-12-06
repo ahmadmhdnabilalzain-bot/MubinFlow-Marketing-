@@ -4,7 +4,7 @@ Branch `claude/kb-crm-email-specialist`. Written 2026-12-06.
 
 ## What was built
 
-A role pack with a router, 13 playbooks, 15 frameworks, 2 templates,
+A role pack with a router, 14 playbooks, 15 frameworks, 3 templates,
 4 examples (Rimal Roastery, Tharwa Advisory, Sahaab Skin Clinic, Daleel
 Home Care), 3 checklists, `uae.md`, `tools.md`, `sources.md` (36
 sources), and evals (10 scenarios and a rubric) under
@@ -36,6 +36,8 @@ sources), and evals (10 scenarios and a rubric) under
   sunset, opt-in, testing, lead sources, ad-platform feedback, sales
   agreement, B2B nurture, AI replies: the matching files in
   `frameworks/`.
+- Monthly report and acting alone: `playbooks/lifecycle-report.md`,
+  `templates/lifecycle-report.md`, section in `SKILL.md`.
 - Tools and UAE angle: `tools.md`, `uae.md`.
 
 ## Checks

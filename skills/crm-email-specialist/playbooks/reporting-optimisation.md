@@ -6,16 +6,20 @@ Trigger: weekly flow read, monthly report, campaign read, or bad
 results. Read [metrics after MPP](../frameworks/metrics-after-mpp.md)
 before any number goes in a report.
 
+Inputs: `optimisation-plan` (weekly decisions across channels),
+`measurement-plan`, platform and CRM exports.
+
 ## Steps
 
 1. Weekly (15 minutes): deliverability (spam rate, bounces, complaints
    from Postmaster [S9]); flow revenue per recipient; list growth and
    unsubscribes; WhatsApp quality rating and tier. Done when anomalies
    are noted with a cause or "unknown".
-2. Monthly report, one page: sendable list size and change; revenue or
-   pipeline from email, WhatsApp, SMS; flow versus campaign split;
-   the three best and worst messages; one decision requested. Done when
-   every number carries its definition.
+2. Monthly: produce the `lifecycle-report` with
+   [its playbook](lifecycle-report.md). One page: sendable list size
+   and change; revenue or pipeline from email, WhatsApp, SMS; flow
+   versus campaign split; the three best and worst messages; one
+   decision requested. Done when every number carries its definition.
 3. Compare to a baseline: holdout (5 to 10 per cent of a flow's entrants
    see nothing) or prior period of the client's own. Vendor benchmarks
    differ by sample and definition [S25]; use them to sanity-check,
@@ -45,7 +49,7 @@ requested.
 
 ## Output
 
-Monthly report; updates to the `lifecycle-map`.
+`lifecycle-report` (monthly); updates to the `lifecycle-map`.
 
 ## Failure modes
 

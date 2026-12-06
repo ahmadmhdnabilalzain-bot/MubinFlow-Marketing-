@@ -6,7 +6,8 @@ Trigger: a lead-generation or B2B client, a service with annual
 contracts, or an unworked CRM list. For sales cycles over 30 days also
 read [B2B nurture](../frameworks/b2b-long-cycle-nurture.md).
 
-Inputs: lead sources, CRM fields, sales process, approved case material.
+Inputs: `marketing-strategy`, `copy-deliverable`, lead sources, CRM fields,
+sales process, approved case material.
 
 ## Steps
 

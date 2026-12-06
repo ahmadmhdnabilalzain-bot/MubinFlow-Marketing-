@@ -3,8 +3,8 @@
 Trigger: before a flow or campaign needs a different message for
 different people; or when one blast gives flat results.
 
-Inputs: CRM or store export, `lifecycle-map` stages, consent data,
-`measurement-plan` events.
+Inputs: `marketing-strategy`, CRM or store export, `lifecycle-map` stages,
+consent data, `measurement-plan` events.
 
 ## Steps
 

@@ -10,6 +10,10 @@ Reem (medical director, signs off claims) and Faisal (operations).
 - Objective: 40 booked laser consultations in 14 days at no more than
   AED 260 each in agency effort and media; read date: day 15.
 
+Funnel check: 72 per cent of bookings attend and 48 per cent of those buy
+a treatment, so 40 bookings give about 29 visits and 14 treatments at
+60 per cent gross margin; the cost cap is read against that.
+
 ## 2. Inputs
 
 `marketing-strategy` v2; `copy-deliverable` v3 (English, Arabic) cleared

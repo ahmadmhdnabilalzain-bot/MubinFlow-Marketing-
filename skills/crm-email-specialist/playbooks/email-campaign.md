@@ -6,8 +6,9 @@ Trigger: a one-off send: launch, sale, event, newsletter, seasonal
 message. Output is the `email-campaign` build sheet; the same sheet
 covers WhatsApp and SMS sends with the channel playbooks.
 
-Inputs: `marketing-strategy` goal, `copy-deliverable`,
-`design-deliverable`, `measurement-plan`, consent data, calendar.
+Inputs: `optimisation-plan` (weekly decisions), `marketing-strategy` goal,
+`copy-deliverable`, `design-deliverable`, `measurement-plan`, consent data,
+calendar.
 
 ## Steps
 

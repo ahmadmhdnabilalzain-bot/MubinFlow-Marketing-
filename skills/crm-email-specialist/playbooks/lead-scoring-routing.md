@@ -6,7 +6,8 @@ Trigger: more than about 30 leads a month, sales complaining of lead
 quality, or a CRM with no priority. Below that volume, route all leads
 to a person and skip scoring. [judgment]
 
-Inputs: closed-won and closed-lost data, form fields, CRM, `lifecycle-map`.
+Inputs: `optimisation-plan` (weekly decisions), closed-won and closed-lost data,
+form fields, CRM, `lifecycle-map`.
 
 ## Steps
 

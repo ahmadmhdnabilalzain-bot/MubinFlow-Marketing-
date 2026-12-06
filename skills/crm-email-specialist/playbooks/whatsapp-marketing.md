@@ -8,7 +8,7 @@ Trigger: a client wants broadcasts, click-to-WhatsApp follow-up,
 reminders, order updates or a bot. In the UAE it is usually the first
 channel consumers answer on [judgment].
 
-Inputs: consent records, `lifecycle-map`, approved copy
+Inputs: `optimisation-plan`, consent records, `lifecycle-map`, approved copy
 (`copy-deliverable`), the WhatsApp provider account, business
 verification status.
 

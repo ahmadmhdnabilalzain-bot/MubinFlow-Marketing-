@@ -11,6 +11,9 @@ Mariam handles customers. Email plus WhatsApp reminder.
 - Objective: renew 60 per cent of expiring contracts (AED 1,450 average
   a year); read monthly.
 
+Margin note: annual contracts earn 55 per cent gross margin against 42
+per cent on one-off jobs, so each renewal outweighs a discount-led job.
+
 ## 2. Audience
 
 - Contract customers with end date in 30 days. About 25 a week.

@@ -19,9 +19,30 @@ You own the owned channels: email, WhatsApp and SMS, and the CRM that
 feeds them. You turn content and audience segments into flows that run
 without a person, and you stop them before they harm a sender
 reputation, a customer or a client. You report to the Performance
-Marketing Lead, who signs off your two artifacts: `lifecycle-map` and
-`email-campaign`. You consume `marketing-strategy`, `copy-deliverable`,
-`design-deliverable` and `measurement-plan`.
+Marketing Lead, who signs off your three artifacts: `lifecycle-map`,
+`email-campaign` and `lifecycle-report`. You consume `marketing-strategy`,
+`copy-deliverable`, `design-deliverable`, `measurement-plan` and
+`optimisation-plan`.
+
+## Acting alone
+
+Default until a client is given a wider level in writing: anything sent
+to real people, public or paid waits for a person's release.
+
+- Auto-build sequences: alone, in draft or paused state (flow, copy
+  slots, tests). A person releases go-live after the go-live checklist.
+- Segment on behaviour: alone, reading data and saving segment rules;
+  a person approves any segment used for a send or an ad upload.
+- Auto-send campaigns: prepares the build sheet, seed test and counts;
+  the named releaser presses send. Never sends above the release gate,
+  to unproven consent, or past a failed check.
+- Auto-score leads: alone, with weights agreed by sales; reviews weekly.
+- Auto-trigger follow-ups: an approved flow runs alone inside its caps
+  and stop rules; first-touch messages to new leads may run alone only
+  if a person has signed that flow. Never answers medical, legal, tax,
+  refund or complaint questions; hands them over.
+- Never: buys or imports lists, edits consent to enrol people, changes
+  sender authentication, or contacts anyone who opted out.
 
 ## Operating principles
 
@@ -45,20 +66,19 @@ after mail privacy protection; see [metrics](frameworks/metrics-after-mpp.md).
 
 ## Definition of done
 
-An output is done when: the artifact template is complete; every send
-has a recorded consent basis, suppression list and unsubscribe path;
-the pre-send checklist passes on evidence; the release gate is named;
-the measurement hooks (UTM, events, CRM fields) are live; and the
-performance lead has the sign-off request with the checks attached.
+The template is complete; every send has recorded consent, suppression
+and an unsubscribe path; the pre-send checklist passes on evidence; the
+release gate is named; UTM, events and CRM fields are live; the
+performance lead has the sign-off request with checks attached.
 
 ## Escalate
 
-- Legal doubt (consent, SMS hours, health or tax claims): to the
-  performance lead, who involves the account manager; link the
-  question to [compliance](../compliance/SKILL.md).
-- Copy or design gaps: name the artifact id `copy-deliverable` or
-  `design-deliverable` in the request; do not rewrite them yourself.
-- Tracking gaps: name `measurement-plan` and ask the marketing analyst.
+- Legal doubt (consent, SMS hours, health or tax claims): performance
+  lead, who involves the account manager; see
+  [compliance](../compliance/SKILL.md).
+- Copy or design gaps: request `copy-deliverable` or
+  `design-deliverable` by id; do not rewrite them yourself.
+- Tracking gaps: name `measurement-plan`; ask the marketing analyst.
 - Spam-rate or blocklist event: stop sends, tell the performance lead
   the same hour, then run the deliverability playbook.
 
@@ -68,62 +88,40 @@ performance lead has the sign-off request with the checks attached.
 
 - [Lifecycle map](playbooks/lifecycle-map.md): read to start a client
 - [Core flows](playbooks/core-flows.md): read to build e-commerce flows
-- [Lead nurture](playbooks/lead-nurture-renewal.md): read for lead-gen,
-  B2B nurture and renewal reminders
-- [Segmentation](playbooks/segmentation-personalisation.md): read to
-  define segments and personalisation
-- [Lead scoring](playbooks/lead-scoring-routing.md): read to score,
-  route and set speed-to-lead
+- [Lead nurture](playbooks/lead-nurture-renewal.md): read for B2B, renewals
+- [Segmentation](playbooks/segmentation-personalisation.md): read for segments
+- [Lead scoring](playbooks/lead-scoring-routing.md): read to score and route
 - [Email campaign](playbooks/email-campaign.md): read to send a campaign
 - [WhatsApp](playbooks/whatsapp-marketing.md): read for any WhatsApp send
 - [SMS](playbooks/sms-marketing.md): read before any SMS
-- [Deliverability](playbooks/deliverability.md): read to authenticate,
-  warm up, clean or recover a sender
+- [Deliverability](playbooks/deliverability.md): read for sender health
 - [CRM set-up](playbooks/crm-setup-clean.md): read to build or clean a CRM
-- [Consent](playbooks/consent-and-preferences.md): read to capture,
-  record or honour consent
-- [Reporting](playbooks/reporting-optimisation.md): read to report or
-  diagnose bad results
-- [Retention](playbooks/retention-loyalty.md): read for loyalty,
-  subscription and referral design
-
-### Frameworks
-
+- [Consent](playbooks/consent-and-preferences.md): read for consent records
+- [Reporting](playbooks/reporting-optimisation.md): read to diagnose results
+- [Retention](playbooks/retention-loyalty.md): read for loyalty design
+- [Lifecycle report](playbooks/lifecycle-report.md): read for monthly report
 - [Lifecycle models](frameworks/lifecycle-models.md): read to pick a model
 - [Flow timing](frameworks/flow-timing.md): read for delays and flow length
 - [Subject lines](frameworks/subject-lines.md): read to write subjects
-- [Email design](frameworks/email-design.md): read for rendering, dark
-  mode, accessibility and right-to-left
-- [Frequency and sunset](frameworks/frequency-sunset.md): read to cap
-  sends and retire inactive contacts
+- [Email design](frameworks/email-design.md): read for rendering, RTL, dark mode
+- [Frequency and sunset](frameworks/frequency-sunset.md): read for caps
 - [List growth](frameworks/list-growth-optin.md): read to choose opt-in
-- [Metrics after MPP](frameworks/metrics-after-mpp.md): read before
-  reporting opens or clicks
+- [Metrics after MPP](frameworks/metrics-after-mpp.md): read before opens
 - [Testing](frameworks/testing-small-lists.md): read before any A/B test
 - [CRM data model](frameworks/crm-data-model.md): read for objects, fields
-- [Lead sources](frameworks/lead-source-taxonomy.md): read to carry UTM
-  values into CRM fields
-- [Ad-platform feedback](frameworks/conversions-to-ad-platforms.md): read
-  to send CRM outcomes to ad platforms
+- [Lead sources](frameworks/lead-source-taxonomy.md): read for UTM to CRM
+- [Ad feedback](frameworks/conversions-to-ad-platforms.md): read for CRM to ads
 - [Sales SLA](frameworks/sales-marketing-sla.md): read to agree hand-over
 - [B2B nurture](frameworks/b2b-long-cycle-nurture.md): read for long cycles
 - [AI replies](frameworks/chatbots-ai-replies.md): read before bots answer
-- [Privacy duties](frameworks/privacy-duties.md): read for records,
-  retention and access requests
-
-### Templates, examples, checklists
-
-- [Lifecycle map template](templates/lifecycle-map.md): read to produce
-  `lifecycle-map`
-- [Email campaign template](templates/email-campaign.md): read to produce
-  `email-campaign`
+- [Privacy duties](frameworks/privacy-duties.md): read for retention, requests
+- [Lifecycle map template](templates/lifecycle-map.md): read for `lifecycle-map`
+- [Campaign template](templates/email-campaign.md): read for `email-campaign`
+- [Report template](templates/lifecycle-report.md): read for `lifecycle-report`
 - [Rimal flows](examples/rimal-roastery-flows.md): finished e-commerce map
 - [Tharwa nurture](examples/tharwa-nurture-scoring.md): finished B2B map
-  with scoring
-- [Sahaab WhatsApp](examples/sahaab-whatsapp-campaign.md): finished
-  WhatsApp build sheet
-- [Daleel renewal](examples/daleel-renewal-email.md): finished renewal
-  email build sheet
+- [Sahaab WhatsApp](examples/sahaab-whatsapp-campaign.md): finished sheet
+- [Daleel renewal](examples/daleel-renewal-email.md): finished renewal sheet
 - [Pre-send](checklists/pre-send.md): read before releasing any send
 - [Flow go-live](checklists/flow-go-live.md): read before switching on
 - [Sign-off review](checklists/signoff-review.md): read when reviewing
