@@ -81,10 +81,10 @@ page-led meetings reached their goals more often (85 percent against 69 percent)
 ## Worked mini-example
 
 Daleel's owner sends a voice note at 22:40: "Pause the ads in Al Ain, too many
-calls." Reply in text the next morning at 08:30: "Understood. We paused the Al
-Ain campaigns at 08:20 as you asked. Please confirm so I can log it. Capacity
-returns? I will check with Mariam at 12:00." Log the decision and the owner's
-confirmation in the project tool.
+calls." Reply in text the next morning at 08:30: "Understood. I asked the ad
+owner to pause the Al Ain campaigns and it is done as of 08:20. Please confirm
+so I can log it. I will check capacity with Mariam at 12:00." Log the decision
+and the owner's confirmation in the project tool.
 
 ## Failure modes
 

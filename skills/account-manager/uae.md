@@ -50,19 +50,22 @@ move decisions to email or the project tool the same day.
 
 ## Working week, holidays and Ramadan
 
-- The UAE federal government works a four-and-a-half-day week: Monday to
-  Thursday and Friday morning, with Saturday and Sunday off, in force since 2022
-  [S24]. The private sector's weekly day off is set by contract or work rules,
-  and I found no rule that forces the federal week on it [S25]. Ask each client
-  for their week and service hours, and record it in the account record.
-- Islamic public holidays follow moon sighting [S28]. For 2027, published
-  estimates put Ramadan from about 8 February, Eid al-Fitr about 9 or 10 March,
-  and Eid al-Adha about 16 or 17 May; the dates are provisional until announced
-  [S27]. Do not fix client deadlines on these dates; plan the week before and
-  after as uncertain.
-- During Ramadan private-sector working hours are reduced by two hours a day
-  [S25][S26]. Plan the client's decisions earlier in the day; expect approvals
-  to slow and evening activity to rise.
+- Federal government offices work Monday to Friday: eight hours Monday to
+  Thursday and four and a half on Friday, with Saturday and Sunday as the
+  weekend since January 2022 [S24]. Private firms choose their own pattern
+  [S25]. Ask each client for its days and service hours and record them in the
+  account record. The [UAE market](../uae-market/SKILL.md) pack (working week
+  file) holds the detail.
+- Islamic public holidays follow moon sighting [S28]. The estimates for 2027 are
+  in the [UAE market](../uae-market/SKILL.md) pack (moving calendar file):
+  Ramadan about Mon 8 February, Eid al-Fitr Tue 9 or Wed 10 March, Eid al-Adha
+  from Sun 16 or Mon 17 May [S27]. They are forecasts: write "estimate" in
+  client documents, do not fix client deadlines on them, and plan the days
+  around them as uncertain.
+- Private-sector working hours were cut by two hours a day in Ramadan 2026
+  [S26]. Expect the same in 2027 but confirm the MoHRE notice [judgment]. Plan
+  the client's decisions earlier in the day; expect approvals to slow and
+  evening activity to rise.
 - Meetings in Ramadan: shorter (20 to 30 minutes), late morning, no food or
   drink offered or expected unless the client does; plan video shoots and site
   visits around the client's hours.
@@ -107,9 +110,10 @@ move decisions to email or the project tool the same day.
 
 ## Client data
 
-The Personal Data Protection Law (Federal Decree-Law 45 of 2021) has been in
-force since January 2022, but its executive regulations were still not issued at
-the end of November 2026, and consent is the main lawful basis [S33]. Treat
+The Personal Data Protection Law (Federal Decree-Law 45 of 2021) is in force; as
+at 25 November 2026 a law firm reported that its executive regulations were
+still unpublished [S33]. The [compliance](../compliance/SKILL.md) pack (data
+protection file) states the current status, the regulator and the duties. Treat
 client contact lists, call recordings and meeting notes as personal data: keep
 them in approved tools, share only with named people and delete when the
 engagement ends. For the rules on marketing consent see

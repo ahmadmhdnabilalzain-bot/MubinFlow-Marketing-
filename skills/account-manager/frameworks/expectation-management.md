@@ -28,18 +28,16 @@ Promise a range for results and a date for activities.
 Use these when a client asks "when will we see results?". Quote the learning
 period first, then the decision date.
 
-- **Google Ads (smart bidding)**: a learning status lasts at most seven days and
-  ads keep serving [S1]. Wait one to two conversion cycles after a change [S3];
-  judge over at least two weeks [judgment]. Google's measurement guidance cites
-  a conversion volume of 30 on one help page [S2] and 50 in other Google tips
-  [unverified], so treat 50 as the safer bar [judgment]. With 10 conversions a
-  week, judge at about four to five weeks, not day five.
-- **Meta ads**: the learning phase is generally described as about 50
-  optimisation events after the last significant edit [unverified]. Every pause
-  or major edit can restart it, so freeze edits for seven days after launch
-  [judgment].
-- **TikTok ads**: volatility typically declines after roughly 25 results or
-  seven days, and edits can retrigger learning [S4].
+- **Paid platforms (learning phases)**: the ppc-specialist pack (bidding and
+  learning file) holds the figures; use them. In short: Google shows a learning
+  status for at most seven days while ads keep serving [S1], and you wait one to
+  two conversion cycles after a change before judging [S3]; Google's measurement
+  guidance also names a conversion volume (30 on one help page) [S2]. Meta
+  learning ends after about 50 results in the week after the last significant
+  edit, and TikTok volatility falls after about 25 results or seven days [S4].
+  Every significant edit can restart learning, so freeze edits for seven days
+  after launch [judgment]. With 10 conversions a week, judge at about four to
+  five weeks, not day five.
 - **Organic search (SEO)**: Google says changes can take hours or several months
   to show [S5]. One large crawl study found 1.74 percent of new pages reached
   the top ten within a year [S6]. Promise technical fixes in weeks and ranking

@@ -6,7 +6,7 @@ A specialist or the Creative Director hands you a finished deliverable
 (`client-brief`, `access-checklist`, `onboarding-pack`, `research-dossier`,
 `marketing-strategy`, `roadmap-90d`, `content-pillars`, `measurement-plan`,
 `brand-guidelines`, `creative-direction`, `content-calendar`, `community-rules`,
-`performance-dashboard`, `client-report`) for your approval.
+`performance-dashboard`, `client-report`) for your sign-off.
 
 ## Inputs
 
@@ -23,7 +23,7 @@ Director's sign-off on copy and design).
 ## Steps
 
 1. **Confirm upstream sign-off.** A deliverable that needs another role's
-   sign-off (see `org/artifacts.json`) is not yours to approve until that is on
+   sign-off (see `org/artifacts.json`) is not yours to sign off until that is on
    file. Done when the upstream decision note is linked.
 2. **Re-read the brief first, the deliverable second.** Write the brief's
    purpose, audience and success measure in one line. Done when you can state
@@ -37,15 +37,20 @@ Director's sign-off on copy and design).
 5. **Check the facts and claims.** Every number has a source or a system; every
    claim has the evidence the compliance pack requires; names, prices, dates and
    Arabic text are right. Done when each claim is ticked or removed.
-6. **Decide: sign off, sign off with conditions, or decline.** Conditions are
+6. **Decide: sign off, sign off with conditions, or return.** Conditions are
    allowed only for items the specialist can fix without a new review (typos, a
-   swapped image). Done when the decision note is written.
-7. **Write the decision note** (what you checked, decision, reasons, required
-   fixes, a re-submit date you agreed with the owner). Done when the specialist
-   can fix without asking you a question.
-8. **Release.** Send to the client yourself, with the cover message that frames
-   the decision you need from them and by when. Done when the approval request
-   names the approver and the deadline.
+   swapped image). Done when the decision is chosen with a reason for each
+   failed line.
+7. **Record the decision on the artifact.** Passed: fill the Sign-off line of
+   the artifact's header (your id and the date) and set the status to signed
+   off. Returned: set the status to changes requested and add one row to Open
+   items for each required fix (item, owner, due), with the re-submit date you
+   agreed with the owner. Done when the specialist can fix without asking you a
+   question.
+8. **Prepare for release.** Draft the cover message that frames the client
+   approval you need and by when, naming the approver and the deadline. A person
+   (or a standing release) sends it to the client. Done when the message is
+   queued for release with the artifact version attached.
 
 ## Decision points
 
@@ -63,13 +68,15 @@ Director's sign-off on copy and design).
 
 ## Quality gate
 
-Your decision note could be read by the client without embarrassment, and a
-second reviewer would reach the same decision from the evidence.
+Your record on the artifact could be read by the client without embarrassment,
+and a second reviewer would reach the same decision from the evidence.
 
 ## Output
 
-A decision note in the project tool: ticket id, deliverable id, version,
-decision, checklist result, reasons, owner and re-submit date.
+The Sign-off line of the artifact (signed off) or Open items rows (returned),
+plus the cover message prepared for release. No separate decision document: the
+Creative Director's `review-decision` is the only one that exists.
+
 
 ## Failure modes
 

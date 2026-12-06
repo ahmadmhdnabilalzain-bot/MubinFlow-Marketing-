@@ -42,13 +42,14 @@ Artifact ids consumed: `proposal`, `client-brief`, `roadmap-90d`,
 6. **Check feasibility with the owner of the work** before you promise anything:
    the lead specialist confirms effort and earliest date in writing. Done when a
    date you can quote exists with their name on it.
-7. **Write the brief** to the standard. Done when the checklist passes.
+7. **Write the `work-request`** ([template](../templates/work-request.md)). Done
+   when the brief standard passes.
 8. **Brief the team in the project tool, then talk it through** for anything
    above two days of effort. Done when each recipient has acknowledged the brief
    and named any blocker.
-9. **Confirm back to the client** in two lines: what we understood, what we will
-   deliver, by when, and what we need from them. Done when the client replies
-   "yes" or corrects you, and the reply is filed.
+9. **Prepare the confirmation to the client** for release: in two lines: what we
+   understood, what we will deliver, by when, and what we need from them. Done
+   when the client replies "yes" or corrects you, and the reply is filed.
 
 ## Decision points
 
@@ -73,9 +74,9 @@ specialist who did not attend the call could start from it alone.
 
 ## Output
 
-An internal brief in the project tool (not a catalogued artifact) with these
-fields: purpose, success measure, the ask, constraints, context and assumptions,
-as in the brief standard; plus the client confirmation message.
+`work-request` (template linked above), plus the confirmation message to the
+client, prepared for release by a person.
+
 
 ## Failure modes
 

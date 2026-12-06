@@ -2,9 +2,9 @@
 
 ## Trigger
 
-A signed-off (by you) `marketing-strategy`, `roadmap-90d`, `content-pillars`,
-`creative-direction` or `measurement-plan` is ready to go to the client; or a
-quarterly review needs approval for next quarter's work.
+A `marketing-strategy` you have signed off (or a later strategy artifact such as
+`roadmap-90d` or `content-pillars`) is ready for client approval; or a quarterly
+review needs approval for next quarter's work.
 
 ## Inputs
 
@@ -18,33 +18,43 @@ objections from the client.
 
 ## Steps
 
-1. **Pre-wire the approver and the blocker 2 to 5 days ahead**, one to one. Ask
+1. **Check the order.** A `marketing-strategy` is reviewed first by the Creative
+   Director (brand) and the Performance Lead (channels), then signed off by you,
+   then approved by the Managing Director when the strategy is major (a first
+   strategy, a shift of a quarter or more in positioning or monthly budget, a
+   regulated-sector client, or one of the largest accounts), and only then goes
+   to the client for client approval. After client approval come
+   `budget-allocation`, `measurement-plan` v2, `roadmap-90d`, `content-pillars`
+   and the `project-plan`. Done when both reviews are on the artifact, your
+   Sign-off line is filled, and the Managing Director's sign-off is there if the
+   strategy is major.
+2. **Pre-wire the approver and the blocker 2 to 5 days ahead**, one to one. Ask
    for their top worry; do not show slides. Done when you know each person's
    likely objection and their one non-negotiable.
-2. **Build a one-page decision memo.** Goal, recommendation, three reasons in
+3. **Build a one-page decision memo.** Goal, recommendation, three reasons in
    the client's terms (money, time, risk), the cost, the expected result with
    its range, the decision wanted. Done when the memo stands alone and the
    Managing Director has read it for any major strategy.
-3. **Shape the deck around the decision, not the work.** Order: the goal as the
+4. **Shape the deck around the decision, not the work.** Order: the goal as the
    client stated it; what we found; the recommendation; alternatives rejected
    and why; plan and cost; what we need from you; risks. Done when slide one is
    the decision and the headline of each later slide is a sentence that argues.
-4. **Prepare the bilingual layer.** If any attendee prefers Arabic, the decision
+5. **Prepare the bilingual layer.** If any attendee prefers Arabic, the decision
    memo and key slides exist in both languages, checked by a native speaker;
    titles and honorifics are right. Done when both versions carry the same
    numbers.
-5. **Rehearse the three hardest questions** (cost, risk, "why not the cheaper
+6. **Rehearse the three hardest questions** (cost, risk, "why not the cheaper
    option"). Done when each has a 30-second answer with a number in it.
-6. **Present.** Start with the goal and ask the room to confirm it. Present for
+7. **Present.** Start with the goal and ask the room to confirm it. Present for
    at most half the slot, then discuss. Done when each attendee has spoken at
    least once.
-7. **Ask for the decision explicitly**: "Do we have your approval to proceed
+8. **Ask for the decision explicitly**: "Do we have your approval to proceed
    with plan B and the budget of AED X from [date]?" Done when the answer is
    yes, no, or a dated condition.
-8. **Confirm in writing within 4 working hours**: what was approved, by whom,
+9. **Confirm in writing within 4 working hours**: what was approved, by whom,
    the exact scope, date, budget, open conditions. Done when the approver has
    replied "approved" (email or a logged message).
-9. **Handle silence.** No reply in two working days: call, then follow up in
+10. **Handle silence.** No reply in two working days: call, then follow up in
    writing, then involve the economic buyer's delegate.
 
 ## Decision points
@@ -69,8 +79,12 @@ costs. Nothing in the deck cannot be defended with a number.
 
 ## Output
 
-Decision memo, deck (bilingual if needed), written approval filed in the project
-tool with version numbers.
+Decision memo (not a catalogued artifact: one page with goal, recommendation,
+reasons, cost, range and the decision wanted), the deck (bilingual if needed),
+and the client approval recorded on the artifact's header with who, when and
+where the proof is. The deck and any message to the client are prepared for
+release by a person.
+
 
 ## Failure modes
 

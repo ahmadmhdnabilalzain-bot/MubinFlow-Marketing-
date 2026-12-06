@@ -8,8 +8,8 @@ work for a sister company, "while you are at it".
 
 ## Inputs
 
-Artifact ids consumed: `proposal`, `roadmap-90d`, `status-report`,
-`agency-scorecard`, `account-plan`.
+Artifact ids consumed: `work-request`, `proposal`, `roadmap-90d`,
+`status-report`, `agency-scorecard`, `account-plan`.
 
 The signed proposal and scope of work, the retainer hours or deliverable counts
 used to date, the `roadmap-90d`, rate card, the Project Manager's effort
@@ -27,17 +27,18 @@ estimate, the account health score.
    note, (b) swap: add it and drop something equal, (c) change order with price
    and date, (d) defer to the next quarter. Done when you have a recommendation
    and a reason in the client's terms.
-4. **Get internal approval** if the change order exceeds your pricing authority
-   or is more than 10 percent of the monthly fee [judgment]; the Managing
-   Director decides. Done when approval is in writing.
-5. **Tell the client the same day**, in the client's channel, using the formula:
-   "Yes, we can do that. It sits outside the current scope, so here is what it
-   takes: hours, cost, date, and the option to swap with X." Done when the
-   client has options, not a refusal.
-6. **Record the decision.** Change order (what, price, date, approver) or
-   "absorbed once" note. Done when it sits in the project tool and the next
-   invoice or scope document reflects it.
-7. **Brief the work** only after written approval of a paid change (a WhatsApp
+4. **Write the `change-order`** ([template](../templates/change-order.md)) for
+   options (b) to (d). The Managing Director signs off every change order before
+   it goes to the client, and decides whether to approve a goodwill absorption
+   above your authority [judgment]. Done when the Sign-off line is filled.
+5. **Prepare the message to the client the same day** for release, in the
+   client's channel, using the formula: "Yes, we can do that. It sits outside
+   the current scope, so here is what it takes: hours, cost, date, and the
+   option to swap with X." Done when the client has options, not a refusal.
+6. **Record the client approval** on the change order (who, when, where the
+   proof is) or the goodwill note. Done when it sits in the project tool and the
+   next invoice or scope document reflects it.
+7. **Brief the work** only after client approval of a paid change (a WhatsApp
    "ok" from the approver counts if it is saved; see
    [Approvals and decision trail](../frameworks/approvals-trail.md)).
 8. **Review monthly.** Sum absorbed and paid changes against the retainer. Done
@@ -66,9 +67,10 @@ monthly.
 
 ## Output
 
-Not a catalogued artifact. A change order: request, scope line quoted, hours,
-AED, schedule effect, options, approver, date; or a one-line goodwill note. Both
-in the project tool.
+`change-order` (template linked above), signed off by the Managing Director, or
+a one-line goodwill note when the request is absorbed once. Both live in the
+project tool.
+
 
 ## Failure modes
 

@@ -2,7 +2,7 @@
 
 For `client-brief`, `access-checklist` and `onboarding-pack`. Use in
 [Deliverable sign-off](../playbooks/deliverable-signoff.md) before the kickoff
-and before any contract or scope pack is released.
+and before any contract or scope pack is prepared for release.
 
 ## Client brief
 
@@ -31,8 +31,8 @@ and before any contract or scope pack is released.
 - [ ] Approval SLAs, channels, service hours and the escalation route are
   written and sent for agreement.
 - [ ] The project set-up shows owners, dates and client dependencies.
-- [ ] The contract and scope pack is released only by a person; the agent never
-  drafts or changes legal terms.
+- [ ] The contract and scope pack goes to the client only when a person releases
+  it; the agent never drafts or changes legal terms.
 
 Fail rule: any unchecked item under Client brief or Access checklist returns the
 document to the Client Onboarding agent.

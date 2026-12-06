@@ -46,6 +46,9 @@ with the page or cell.
 - [ ] A one-page summary stands alone.
 - [ ] Arabic and English versions agree if both exist.
 - [ ] The decision wanted from the client is on page one.
-- [ ] The Managing Director has seen any major strategy.
+- [ ] For `marketing-strategy`: the Creative Director (brand) and the
+  Performance Lead (channels) have recorded a review; you sign off after them;
+  the Managing Director has signed off when the strategy is major.
+- [ ] Client approval comes after your sign-off, never before.
 
 Fail rule: any item under Fit, Evidence or Risk fails the sign-off.

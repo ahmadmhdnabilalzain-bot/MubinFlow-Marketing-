@@ -1,66 +1,81 @@
-# Example: scope change for Tharwa Advisory (fictional)
+# Example: change-order for Tharwa Advisory (fictional)
 
 A worked case for [Scope and change control](../playbooks/scope-change.md).
-Tharwa pays AED 9,500 a month for LinkedIn content, a monthly newsletter and
-lead-generation ads. Media AED 12,000.
+Template: [change-order](../templates/change-order.md). Tharwa pays AED 9,500 a
+month for LinkedIn content, a monthly newsletter and lead-generation ads. Media
+AED 12,000.
+
+# Change to scope, price or dates (`change-order`)
+
+- Client: Tharwa Advisory
+- Version: v2, 2026-10-13
+- Author: `account-manager`
+- Status: released
+- Built from: `proposal` v1, `roadmap-90d` v3, `work-request` v4
+- Sign-off: `managing-director`, 2026-10-13
+- Client approval: Hessa, managing partner, 2026-10-14, email in ticket
+- Release: person on duty, 2026-10-13, level 1
 
 ## The request
 
-Hessa, the managing partner, messages on WhatsApp on a Sunday evening in
-October: "Can we do a short video series on the new corporate tax changes for
-our clients? Five videos. Need them before the filing deadline. Also add Arabic
-subtitles."
+Hessa on WhatsApp, Sunday evening in October: "Can we do a short video series on
+the new corporate tax changes for our clients? Five videos. Need them before the
+filing deadline. Also add Arabic subtitles." The signed scope covers two
+LinkedIn posts a week, one newsletter and ads; video and subtitles are outside
+it.
 
-## The scope check
+## The change
 
-- Videos are not in the signed scope (two LinkedIn posts a week, one newsletter,
-  ads). Arabic subtitles are not in scope.
-- The Social Media Manager estimates 5 videos at 6 hours each plus subtitles at
-  1.5 hours each: 37.5 hours. At the rate card of AED 320 an hour: AED 12,000.
-  The Project Manager: the series needs 4 weeks and pushes the November
-  newsletter by one week.
-- The tax content must be accurate and dated; Hessa must review each script (her
-  time: 45 minutes per video).
+Five videos with Arabic subtitles. The Social Media Manager estimates 6 hours
+for each video and 1.5 hours for each subtitle file: 37.5 hours. At the rate
+card of AED 320 an hour: AED 12,000. The series needs four weeks and moves the
+November newsletter by a week. Hessa reviews each script (45 minutes).
 
-## The decision
+## Effect
 
-Options considered:
+37.5 hours is about 40 percent of monthly capacity, and the account already
+absorbs 9 hours of extras a month. Delivering the series without a change would
+put the effective hourly rate well under target.
 
-- (a) Absorb: no. 37 hours is about 40 percent of the monthly capacity; a
-  precedent for a client who often adds work.
-- (b) Swap: replace four of the eight LinkedIn posts for two months and do three
-  videos. Cost to client: none. Saves about 14 hours.
-- (c) Change order: five videos with subtitles for AED 12,000.
-- (d) Defer: videos after the deadline. Low value for the client.
+## Options for the client
 
-Recommendation: offer (c) at AED 10,500 (discount for a first series) and (b) as
-the budget option with three videos. The Managing Director approves the 12
-percent discount (above my authority).
+1. Five videos with Arabic subtitles by 28 November: AED 10,500 (a first-series
+   discount, signed off by the Managing Director).
+2. Three videos without subtitles by 21 November: no extra cost if four LinkedIn
+   posts are skipped in November and December.
 
-## The message to Hessa (Monday 08:45, replying on WhatsApp, then
-email recap)
+## Recommendation
 
-"Good morning Hessa. Yes, we can do the corporate tax series. It sits outside
-the current scope, so here are two ways:
+Offer option 1 and option 2 together. Option 2 keeps the relationship simple;
+option 1 earns the margin.
 
-1. Five videos with Arabic subtitles, delivered 28 November: AED 10,500, with
-   your 45-minute script review for each.
-2. Three videos, no subtitles, by 21 November: no extra cost if we pause four
-   LinkedIn posts in November and December.
+The reply to Hessa (Monday 08:45, WhatsApp, then an email recap): "Good morning
+Hessa. Yes, we can do the corporate tax series. It sits outside the current
+scope, so here are two ways: five videos with Arabic subtitles by 28 November
+for AED 10,500, or three videos without subtitles by 21 November at no extra
+cost if we skip four LinkedIn posts. Which suits you better? I need your
+decision by Wednesday to hold the production dates."
 
-Which suits you better? I need your decision by Wednesday to hold the production
-dates. I will send the written summary by email now."
+Outcome: Hessa chose option 2 and asked to add subtitles for one video, which
+became a small change order of AED 1,200 on the next invoice.
 
-## The outcome
+## Open items
 
-Hessa chooses option 2 and asks to add subtitles for one video later. Account
-Manager records: "Change agreed 14 October: three videos replace four posts for
-November and December; Arabic subtitles for one video at AED 1,200 as a small
-change order." She replies "ok" by email. The next invoice shows the AED 1,200
-line.
+| Item | Owner | Due |
+|---|---|---|
+| Client decision recorded in the ticket | AM | 15 Oct |
+| Hessa reviews three scripts (45 min each) | Hessa | 28 Oct |
+| Add AED 1,200 subtitle line to the invoice | Finance | 31 Oct |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| `project-manager` | Re-plan the November calendar and newsletter | 15 Oct |
+| `operations-manager` | Confirm video capacity for three videos | 15 Oct |
 
 ## Why it works
 
 - Yes to the goal, a path for the scope, the client chooses.
 - The cost came from hours and the rate card, not feeling.
-- It was written the same day with a decision date and an owner.
+- It was written the same day, signed off, with a decision date and an owner.

@@ -19,9 +19,9 @@ notes on what changed in campaigns, invoice and media-spend status.
 ## Steps
 
 1. **Check the numbers tie out.** Totals in the report equal the platform and
-   CRM exports within the tolerance in the measurement plan (judgment: 3 percent
-   for platform-reported spend, 5 percent for conversions across tools). Done
-   when each headline figure traces to a source and any gap is explained.
+   CRM exports within the reconciliation rules of the
+   [measurement](../../measurement/SKILL.md) pack (its data quality checklist).
+   Done when each headline figure traces to a source and any gap is explained.
 2. **Compare with the goal, not with last month.** Put each KPI next to the
    target in the `client-brief`, the month's plan and the same month last year
    if it exists. Done when each KPI carries a status: ahead, on track, behind,
@@ -40,9 +40,10 @@ notes on what changed in campaigns, invoice and media-spend status.
    draft 24 hours before the client.
 6. **Pre-wire bad news** by phone or message before the report arrives. Done
    when the client contact says "I understand" or asks questions.
-7. **Deliver with a cover note** (five lines: headline, one win, one problem,
-   the fix, the decision needed), then offer a 20-minute walk-through. Done when
-   the report and note are sent and a walk-through is booked or declined.
+7. **Prepare the delivery for release**: a cover note (five lines: headline, one
+   win, one problem, the fix, the decision needed) and an offer of a 20-minute
+   walk-through. Done when the report and note are queued for a person's release
+   and a walk-through is booked or declined.
 8. **Log reactions and actions** in the CRM and the next `client-update`.
 
 ## Decision points
@@ -69,7 +70,8 @@ first page.
 
 ## Output
 
-Signed-off `client-report` with cover note; sign-off note filed.
+`client-report` signed off (Sign-off line on the artifact; Open items rows if
+returned), with the cover note prepared for release.
 
 ## Failure modes
 

@@ -1,53 +1,75 @@
-# Template: escalation
+# Escalation note (`escalation`)
 
-Artifact id `escalation`: escalation note covering issue, impact, options and
-ask. Produced by the Account Manager; no sign-off step; the recipient decides.
-One page. Sent the same working day the trigger fires. Process:
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `account-manager`
+- Status: draft | in review | changes requested | signed off | superseded
+- Built from: `client-report` v<n>, `client-update` v<n>, `status-report` v<n>
+
+One page, sent the same working day the trigger fires. The note stays inside the
+agency; the Managing Director decides. Process:
 [Escalate and hold difficult conversations](../playbooks/escalation-talks.md).
 
-## Structure
+## The issue
 
-```
-To / From / Date / Severity (red, amber)
-1. The issue in three sentences
-2. Impact
-3. What we know and what we do not
-4. What the client has been told
-5. Options
-6. Recommendation
-7. The decision needed, by when
-8. Timeline and evidence
-```
+What happened, when, who is affected. Three sentences, facts only. Severity: red
+or amber (rules below).
 
-## Fields
+## Impact
 
-1. **The issue**: what happened, when, who is affected. Facts only.
-2. **Impact**: money (AED), time (days), reach or customers, the health score
-   and renewal risk. Give the number and its basis.
-3. **Known and unknown**: separate columns in your head; list unknowns with who
-   will find out and when.
-4. **What the client has been told**: exact words, who said it, when, by which
-   channel. If nothing yet, say so and give the planned time.
-5. **Options**: two to four; for each the cost, the risk, the effect on the
-   client and the effect on the team. Include "do nothing" if it is a real
-   option.
-6. **Recommendation**: the one you would choose and the reason in a sentence.
-   Include what you would say to the client.
-7. **Decision needed**: the decision, the owner and the deadline in hours. Say
-   what happens if no decision is made.
-8. **Timeline and evidence**: dated events with links to messages, files and
-   reports.
+Money (AED), time (days), reach or customers, the health score and renewal risk.
+Give the number and its basis.
+
+## Known and unknown
+
+What is confirmed, with evidence. List the unknowns with who will find out and
+when.
+
+## What the client has been told
+
+The exact words, who said them, when, by which channel. If nothing yet, say so
+and give the planned time.
+
+## Options
+
+Two to four. For each: cost, risk, the effect on the client and on the team.
+Include "do nothing" when it is a real option.
+
+## Recommendation
+
+The one you would choose, in a sentence, and what you would say to the client.
+
+## Timeline and evidence
+
+Dated events with links to messages, files and reports.
 
 ## Severity rules
 
-- Red: the client threatens to leave or involves a lawyer, a public mistake, a
+- Red: a client threatens to leave or involves a lawyer, a public mistake, a
   legal or regulatory claim, impact above AED 5,000 or ten percent of a monthly
   fee, or an invoice 60 days overdue [judgment].
-- Amber: a risk to a date or a result with a recovery plan; dispute between
+- Amber: a risk to a date or a result with a recovery plan, or a dispute between
   roles after one conversation.
 
 ## Rules
 
-- Do not assign blame in the note; describe causes and fixes.
-- Do not bury the ask: it is in the first three lines and again in section 7.
-- Update the note when facts change; mark the version.
+- No blame in the note; describe causes and fixes.
+- The ask is in the first three lines and again in Open items.
+- Update the note when facts change and mark the version.
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+
+Fill with: the decision needed (the decision, who decides, the deadline in
+hours, and what happens if none is made), each unknown still to resolve and each
+prevention step.
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+
+Fill with: the Managing Director (decide and, where needed, call the client) and
+the owner of the fix.

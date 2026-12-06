@@ -32,9 +32,9 @@ invoice status; the `account-plan`.
    Done when you end on time with a recap of actions.
 6. **Recap aloud** in one pass: each decision, each action, owner, date. Done
    when the client confirms or corrects each one.
-7. **Send the `client-update` within one working day** (same day if decisions
-   affect work today). Done when it is in the client's inbox and the actions are
-   in the project tool.
+7. **Prepare the `client-update` for release within one working day** (same day
+   if decisions affect work today). Done when it is queued for release and the
+   actions are in the project tool.
 8. **Update the account record.** Mood, new stakeholders, anything said about
    budget, competitors or leaving. Done when the CRM note exists.
 
