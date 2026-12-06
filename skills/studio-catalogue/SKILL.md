@@ -280,6 +280,29 @@ steps, by family. Open the file of the family you need.
 - [glow](picture.md#glow): A soft pool of light drawn on a canvas, screened
   over the picture: warms a corner, lifts a product, or breathes slowly behind
   type. Also the reference for plugging a canvas drawing in as a component.
+- [mask-reveal](picture.md#mask-reveal): A shape opens to show the picture: a
+  rounded box, a circle or a slit grows from a point, a line or the
+  reading-start edge, and the picture inside settles from a slightly larger
+  scale. An optional line traces the edge as it opens.
+- [split-grid](picture-2.md#split-grid): Two, three, four or six pictures in a
+  grid that fills the frame, revealed tile by tile in reading order; one tile
+  can then expand to the full frame. For ranges, before and after, and walls
+  of customer pictures.
+- [speed-ramp](picture-2.md#speed-ramp): Footage that changes speed inside one
+  clip: it runs at its own pace, eases down into a slow hero moment (with a
+  slight push-in) and eases back out. Rates move on smooth ramps; the frame
+  shown is the exact integral of the rate, so nothing repeats or skips outside
+  the ramp.
+- [text-matte](picture-2.md#text-matte): A heavy word as a window onto the
+  picture: footage or a photograph, slowly drifting and growing, shows only
+  through the letters; around them is a solid panel colour that belongs to the
+  layout. Lines open from the reading-start side, one after the other; Arabic
+  is set whole by the renderer, never split.
+- [cutout-in-scene](picture-2.md#cutout-in-scene): A product cut-out (a
+  transparent image the host supplies) set on a plate photograph so it sits
+  there: a soft contact shadow under its base, a longer cast shadow, a faint
+  fading reflection, a thin rim light and a brightness and saturation match to
+  the plate. It rises into place as it arrives.
 
 ### Finish
 
