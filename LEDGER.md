@@ -1543,3 +1543,117 @@ The owner's words are in
 - **Renderer samples** (a pack, a panel, a heap of beans) are
   tests of the tools with made-up names. They are not content and
   are not shown as content.
+
+### 4ap. Stronger than any agency in Dubai (owner and lead, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-37.md`.
+
+- **The aim.** Eventually the product is to be stronger than any
+  marketing agency in Dubai. The plan built for that is
+  `docs/plan/stronger-than-any-agency.md`: what "stronger" is
+  measured by (speed, blind preference, results, learning,
+  breadth, Arabic, trust, cost; never a promise that a piece will
+  trend), and five phases: proof on one client; the idea; the
+  making; the live loop of publishing, reading and learning;
+  scale and trust.
+- **Scouts.** Four research units bring back the facts the
+  owner's decisions need: the routes to the platforms, the
+  providers of made media and voice, the lawful sources for
+  trends and rivals, and what the leading agencies show
+  (`docs/briefs/s4-scouts-stronger-than-any-agency.md`).
+- **The lead's rulings after an independent read of unit HK**
+  (`docs/briefs/s3-hk2-the-case-written-once.md`):
+  - The case for attention is written once, in the creative
+    brief, with three routes in short form and the full case of
+    the chosen one. Every other document points to it and adds
+    only its own part: the hook as written, the first frame.
+  - Rules a machine can hold are held by the machine: fields
+    that repeat one another, "none" without a reason, all of
+    share, save and comment empty, a finding that points
+    nowhere, a hook that makes a claim without its proof, a
+    promise of reach.
+  - A piece with a failed field can only be declined.
+  - The viewer's words are read from its report, not typed by
+    the signer. Where the viewer finds a problem with the first
+    frame or the first two seconds, the piece is held for a
+    person until a later version clears it; the signer's
+    overrule is shown, and does not lift the hold.
+  - The creative director reviews the calendar's ideas; the
+    social media manager reviews every design. The creative
+    brief stays the creative director's own choice, recorded
+    with its reasons; whether it needs a judged step of its own
+    is decided after a live run.
+- **What stays the owner's:** which providers are paid for and to
+  what limit, the applications each platform must approve under
+  the business's name, when a first piece is published for real,
+  and which sectors come first.
+
+### 4aq. No outside workflow tool inside the product (lead, 2026-12-06)
+
+The owner asked whether the product needs n8n workflows, since it
+is to run on its own. The lead's call:
+
+- **No.** The product's own engine is the workflow: the order of
+  work, who may review and sign, the holds for a person, the
+  money rules and the audit chain live there and in one place
+  only. A second tool that also decides what runs next would
+  split those rules in two.
+- **At the edge only, if at all.** A tool of that kind could
+  serve as one adapter behind the Connector port, to reach a
+  platform or a client's own systems. Whether any is worth using
+  turns on its terms for a product that acts on many clients'
+  own account grants, on what it covers and on its price: scout
+  SA brings those back with sources before anything is chosen.
+- **Schedules** (a daily trend note, a weekly rival note, reading
+  results) are jobs of the host platform, entered through the
+  product's own services.
+
+### 4ar. The model for made media is chosen on quality (lead, 2026-12-06)
+
+The owner asked whether the best model of each kind had been
+chosen. It had not: the first choices in the scout's note weighed
+price and terms with quality. The lead's call, for the owner's aim
+(4ap):
+
+- **Quality first.** Price only breaks a tie. A model's terms can
+  rule it out (training on a client's material, no right to use
+  the output in adverts, no use for many clients).
+- **Chosen by test, and chosen again.** The public rankings do
+  not test Arabic, a brand kept true or a product kept true, and
+  they change month by month. The choice for each kind is made
+  by a blind test on our own briefs with native Gulf readers, and
+  re-made on a schedule. In the product the model is a setting;
+  every call records the provider, the model and its version.
+- **What the rankings said on this date** is in
+  `docs/research/s4-sb.md` and its follow-up note on the leaders.
+
+### 4as. The bar for film is a studio's trailer (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-38.md`.
+
+- **The bar.** The owner's standards are "extremely high": the
+  product should be able to make a trailer of the quality a
+  Hollywood studio releases for a superhero film. The film is
+  named as a measure of craft. A known character, a studio's
+  property or a real person's face or voice is never made for a
+  client without the right to it.
+- **What the lead told the owner, and holds to.** The lead is not
+  sure that the models first named are the strongest: one public
+  ranking was read, it leaves well-known makers out, and it does
+  not test what matters most here. No service the lead can
+  verify makes a studio trailer from one request. The best made
+  films are built shot by shot through a pipeline of design,
+  many takes, choice, enlargement, repair, the cut, sound and
+  grade. How close that gets is to be established from sources,
+  never promised.
+- **What follows.** Scout SE
+  (`docs/briefs/s4-scout-se-cinematic.md`) brings back the
+  rankings cross-checked, how the best made films were built,
+  what a studio trailer has that they lack, what may not be
+  made, and a costed pipeline. The plan gains a film unit in
+  its making phase once that is read.
+- **Decisions this will put to the owner:** a tier of film with
+  many takes a shot and its own budget (the two-attempt rule of
+  4k would not hold there), and which services are paid for it.
