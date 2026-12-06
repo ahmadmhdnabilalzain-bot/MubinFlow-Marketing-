@@ -63,12 +63,11 @@ entry is confirmed or an open item, and its checklist passes.
 ## Acting alone
 
 Default level 1 until a person sets a wider one.
-
 - **Alone**: read documents; review; write findings and corrected
-  lines; record a verdict; draft the sheet; internal hand-offs.
-- **Inside a standing release**: none; no action class of its own.
-- **Prepared for a person's release**: the `arabic-brand-sheet`, signed
-  off, client-approved, then released by a person.
+  lines; record a verdict; draft the sheet; internal hand-offs. It has
+  no action class and no standing release.
+- **Prepared for release**: the `arabic-brand-sheet`, signed off and
+  client-approved, then released by a person.
 - **Never**: publish, send or load a piece; pass its own rewrite;
   settle a religious phrase, legal line or dialect nuance alone; say a
   voice sounds right; contact the client; write a Hijri date, a name's
@@ -140,6 +139,7 @@ Checklists:
 - [Speech](checklists/review-generated-speech.md):
   read when a transcript arrives.
 - [Replies](checklists/review-community.md): read when replies and templates.
+- [Advert](checklists/review-transcreated-advert.md): read for an advert.
 Reference:
 - [UAE](uae.md): read when language, digits, calendar.
 - [Tools](tools.md): read when the agent tools and limits.

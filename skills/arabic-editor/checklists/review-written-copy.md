@@ -4,7 +4,8 @@ Run on any caption, advert, email, page or long text. Each item
 passes or fails on evidence; a failed item is a finding.
 
 - [ ] The sheet version and the piece's channel are named.
-- [ ] The text was read aloud once and every hesitation was resolved.
+- [ ] The text was read silently, tells were counted by kind, and each
+      counted place has a finding or a reason.
 - [ ] Every name, price, date, phone number and unit matches the sheet
       or the English, letter for letter.
 - [ ] One register throughout, matching the sheet's block for the

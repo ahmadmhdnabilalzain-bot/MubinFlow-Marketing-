@@ -4,8 +4,9 @@ Run on reply templates and drafted replies.
 
 - [ ] The customer's message is summarised in one line, and doubtful
       dialect or sarcasm is marked "person to confirm".
-- [ ] The reply uses the customer's language and register and offers
-      the other language in one line.
+- [ ] The reply uses the customer's language, the sheet's register for
+      the channel and the customer's warmth, and offers the other
+      language in one line.
 - [ ] Names, numbers and spelling pass the written-copy checks.
 - [ ] No complaint, medical, legal, tax or financial question is
       answered alone.

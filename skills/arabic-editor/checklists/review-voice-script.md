@@ -3,8 +3,8 @@
 Run before any Arabic speech is generated or recorded.
 
 - [ ] The written-copy review passed for the script's Arabic.
-- [ ] Every sentence passes the read-aloud test and is short enough
-      for one breath.
+- [ ] Every breath group was counted and is within the framework's
+      limit.
 - [ ] One language per sentence; no Latin name at a sentence end.
 - [ ] Every number, date, time, price and phone number is in words, in
       the right case.

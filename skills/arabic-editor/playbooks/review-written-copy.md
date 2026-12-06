@@ -19,16 +19,17 @@ when the piece carries Arabic.
 
 1. **Orient.** Name the piece, its channel, its reader, the sheet
    version. Done when the Register block for that channel is open.
-2. **Read aloud.** Cover any English, read the Arabic once at speaking
-   pace, mark hesitation (machine-and-translated-arabic framework).
-   Done when every marked place has a reason or is dropped.
+2. **Read silently and count.** Cover any English, read the Arabic
+   clause by clause, count tells by kind, sentences over 25 words and
+   connectors per 100 words (machine-and-translated-arabic framework).
+   Done when every counted place has a finding or a reason.
 3. **Check the sheet.** Every name, term, number, price, date and unit
    against its entry. Done when each is ticked or is a finding.
 4. **Check register and address** against the sheet. Done when one
    register and one form of address hold across the piece.
-5. **Proof the language**: spelling, agreement, numbers with nouns,
-   construct, hamza (spelling framework). Done when each line is read
-   for each of the six items.
+5. **Proof the language** (spelling framework): numbers with nouns,
+   agreement, construct, hamza, ta marbuta, alif maqsura and ya, tanwin.
+   Done when each line is read for each of the seven items.
 6. **Proof the marks and direction**: punctuation, digits, lines that
    mix directions. Done when the first and last strong character of
    every line is checked.
