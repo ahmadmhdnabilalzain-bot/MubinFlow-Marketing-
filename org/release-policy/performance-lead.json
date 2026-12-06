@@ -11,6 +11,8 @@
       "level1": "alone",
       "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": [
         "skills/performance-lead/SKILL.md",
         "docs/standards/hand-offs.md"
@@ -22,9 +24,11 @@
       "owner": "performance-lead",
       "kind": "paid",
       "level0": "person",
-      "level1": "person",
+      "level1": "standing",
       "level2": "standing",
       "standing": "budget-move-limits",
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/performance-lead/SKILL.md"]
     },
     {
@@ -36,6 +40,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/performance-lead/SKILL.md"]
     },
     {
@@ -47,6 +53,8 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/performance-lead/SKILL.md"]
     }
   ]

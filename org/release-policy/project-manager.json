@@ -11,17 +11,21 @@
       "level1": "person",
       "level2": "person",
       "standing": null,
+      "person": "operator",
+      "inProduct": false,
       "from": ["skills/project-manager/SKILL.md"]
     },
     {
       "id": "send-project-plan-to-client",
       "what": "Send the project plan to the client",
       "owner": "project-manager",
-      "kind": "sent-to-client",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
+      "kind": "shown-to-client",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
       "standing": null,
+      "person": null,
+      "inProduct": true,
       "from": ["skills/project-manager/SKILL.md"]
     }
   ]

@@ -59,7 +59,8 @@
       ],
       "cadence": "on-event",
       "clientApproval": "always",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     }
   }
 }

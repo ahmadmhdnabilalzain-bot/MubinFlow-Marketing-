@@ -47,7 +47,8 @@
       ],
       "cadence": "once",
       "clientApproval": "always",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "budget-allocation": {
       "needs": [
@@ -60,6 +61,7 @@
       "cadence": "monthly",
       "clientApproval": "always",
       "release": true,
+      "releasedBy": "person",
       "feeds": ["performance-report"]
     },
     "roadmap-90d": {

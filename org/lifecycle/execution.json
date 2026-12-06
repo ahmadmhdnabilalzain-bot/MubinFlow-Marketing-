@@ -26,7 +26,8 @@
       ],
       "cadence": "quarterly",
       "clientApproval": "always",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "engagement-log": {
       "needs": [{ "artifact": "community-rules", "status": "signed-off" }],
@@ -74,19 +75,29 @@
       ],
       "cadence": "monthly",
       "clientApproval": "none",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "paid-media-plan": {
       "needs": [
         { "artifact": "budget-allocation", "status": "signed-off" },
         { "artifact": "marketing-strategy", "status": "signed-off" },
         { "artifact": "measurement-plan", "status": "signed-off" },
-        { "artifact": "keyword-map", "status": "signed-off" },
         { "artifact": "research-dossier", "status": "signed-off" }
       ],
+      "needsWhen": [
+        {
+          "artifact": "keyword-map",
+          "status": "signed-off",
+          "when": "the campaign is a search campaign",
+          "whenId": "campaign-is-search",
+          "holdsWhen": ["paid-search"]
+        }
+      ],
       "cadence": "quarterly",
-      "clientApproval": "none",
-      "release": false
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person"
     },
     "campaign-build": {
       "needs": [
@@ -97,17 +108,22 @@
         {
           "artifact": "design-deliverable",
           "status": "signed-off",
-          "when": "the campaign uses image or video assets"
+          "when": "the campaign uses image or video assets",
+          "whenId": "campaign-uses-media",
+          "holdsWhen": "plan"
         },
         {
           "artifact": "keyword-map",
           "status": "signed-off",
-          "when": "the campaign is a search campaign"
+          "when": "the campaign is a search campaign",
+          "whenId": "campaign-is-search",
+          "holdsWhen": ["paid-search"]
         }
       ],
       "cadence": "per-campaign",
       "clientApproval": "none",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "cro-audit": {
       "needs": [
@@ -136,17 +152,22 @@
         {
           "artifact": "optimisation-plan",
           "status": "draft",
-          "when": "the page comes from an optimisation decision"
+          "when": "the page comes from an optimisation decision",
+          "whenId": "page-from-optimisation",
+          "holdsWhen": "agent"
         },
         {
           "artifact": "cro-audit",
           "status": "signed-off",
-          "when": "the page replaces or changes an existing page"
+          "when": "the page replaces or changes an existing page",
+          "whenId": "page-changes-existing",
+          "holdsWhen": "agent"
         }
       ],
       "cadence": "per-campaign",
       "clientApproval": "always",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "landing-page-build": {
       "needs": [
@@ -157,7 +178,8 @@
       ],
       "cadence": "per-campaign",
       "clientApproval": "always",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "qa-report": {
       "needs": [
@@ -176,8 +198,9 @@
         { "artifact": "access-checklist", "status": "signed-off" }
       ],
       "cadence": "quarterly",
-      "clientApproval": "none",
-      "release": true
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person"
     },
     "email-campaign": {
       "needs": [
@@ -190,12 +213,15 @@
         {
           "artifact": "design-deliverable",
           "status": "signed-off",
-          "when": "the email carries designed assets"
+          "when": "the email carries designed assets",
+          "whenId": "email-carries-designs",
+          "holdsWhen": "agent"
         }
       ],
       "cadence": "per-campaign",
       "clientApproval": "unless-standing",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     }
   }
 }

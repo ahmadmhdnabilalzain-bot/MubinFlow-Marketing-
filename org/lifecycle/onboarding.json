@@ -13,19 +13,22 @@
       "needs": [],
       "cadence": "once",
       "clientApproval": "always",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "client-brief": {
       "needs": [{ "artifact": "proposal", "status": "draft" }],
       "cadence": "once",
       "clientApproval": "always",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "access-checklist": {
       "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
       "cadence": "once",
       "clientApproval": "none",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "onboarding-pack": {
       "needs": [
@@ -34,7 +37,8 @@
       ],
       "cadence": "once",
       "clientApproval": "none",
-      "release": true
+      "release": true,
+      "releasedBy": "person"
     },
     "resource-confirmation": {
       "needs": [
