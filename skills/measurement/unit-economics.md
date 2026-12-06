@@ -66,7 +66,8 @@ percent (fixture) so product cost AED 57.96; delivery and packaging AED
    Compute it per payment method before calling a COD-heavy campaign
    profitable.
 7. Repeat buyers: 34 percent of customers reorder within 90 days (the
-   90-day reorder rate; fixture). Ninety-day contribution per customer = 1.34 x 55.36 =
+   90-day reorder rate; fixture). Ninety-day contribution per
+   customer = 1.34 x 55.36 =
    AED 74.2. A first-order CPA of AED 80 loses 24.6 on the first order
    and is not recovered inside 90 days; accept it only with measured
    later reorders and the cash to wait.

@@ -92,7 +92,8 @@ change). Use the business record as the anchor for totals.
 
 Orders in Shopify: 1,310. Meta claims 640 purchases (windows assumed
 for the example: 7-day click, 1-day view); Google Ads claims 520
-(30-day click, data-driven attribution); TikTok claims 95; email (Klaviyo) claims 310; GA4 credits 1,090 purchases across
+(30-day click, data-driven attribution); TikTok claims 95; email
+(Klaviyo) claims 310; GA4 credits 1,090 purchases across
 channels.
 - Sum of platform claims = 640 + 520 + 95 + 310 = 1,565 against 1,310
   real orders: over-claim of 255, or 19.5 percent.
