@@ -1098,9 +1098,11 @@ changes what the owner decided.
   cannot tell, every public, paid or sent piece waits for the
   client, organic posts included, whatever the review switch says.
 - **Arabic speech passes only when it is the script.** A transcript
-  may differ from its script by spelling noise alone. A changed,
-  missing or added word holds the piece; a changed negation, number,
-  date, price or brand name fails it.
+  passes when it is the script word for word, spelling variants
+  aside. A changed, missing or added word holds the piece until the
+  client, the only Arabic reader, has confirmed that file; a changed
+  negation, number, date, price or brand name fails it and no
+  confirmation lifts that.
 - **A held action is tried again until its time has passed.** A
   pause or a missing release does not cancel what is queued. An
   action whose latest time has passed expires and the client is
