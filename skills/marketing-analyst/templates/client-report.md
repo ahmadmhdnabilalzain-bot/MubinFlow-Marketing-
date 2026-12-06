@@ -56,8 +56,10 @@ Analyst never sends it to the client. Playbook:
 - Risks: a list, each with what we do about it.
 
 ## Appendix
-- Metric definitions (linked), sources with date pulled, known gaps with
-  size, Arabic summary where the client reads Arabic ("Not applicable:"
+- Definitions: each metric used, and where its definition lives (a link).
+- Sources: each with its date pulled (YYYY-MM-DD).
+- Known gaps: each with its size.
+- Arabic summary: where the client reads Arabic ("Not applicable:"
   otherwise).
 
 ## Open items
