@@ -1438,3 +1438,51 @@ and their scripts, nothing installed or run. The lead's rulings:
 - **Not covered by any of them:** real light, soft shadow, depth
   of field and grade. Those remain the 3D renderer's and the
   finish family's work.
+
+### 4al. The path of one piece through the module (lead, 2026-12-06)
+
+A worker traced, read-only, how one video for one client would
+travel from intake to the client's approval. The core as it stood
+could not carry it, with or without a runner. The lead's rulings,
+each a technical call the owner can overrule:
+
+- **Three gaps, found by reading.** No rule starts the documents of
+  a video: a released content calendar starts the creative brief,
+  the copy and the design of each slot, and the comment in the
+  code says the per-piece data is missing. No agent can hand a
+  film to a renderer: the tools carry short text. No agent is
+  given what the client supplied at intake, nor what a render
+  looks like.
+- **A piece starts where the calendar says.** The order-of-work
+  data gains the per-piece documents, by the kind of content a
+  slot holds. A video slot calls for the creative brief, the copy,
+  the video brief, the production plan and the video deliverable.
+  The list in code is generated from that data. The conditions
+  "the piece is a video", "the piece carries Arabic" and "the
+  asset carries copy" are read from the released calendar's slot,
+  so the needs that hang on them hold (unit W1).
+- **Two more tools, ten in all** (unit T9). `intake_read` gives the
+  onboarding agent and the account manager what the client entered
+  and attached, as data; every other agent learns the client from
+  the signed brief, as before. `media_render` lets the maker of a
+  piece send a scene, a studio composition or a 3D shot to the
+  render service for stills, a draft or the final, and returns the
+  measures and the frames; the final is analysed and put to the
+  viewer by the host, and the deliverable may cite only a file the
+  host rendered for that piece. Renders are counted and bounded as
+  data; a paid generation keeps the two-attempt rule of 4k.
+- **The viewer for now is a model that sees frames and does not
+  hear.** It answers the questions about sound as not answered,
+  and the rules then hold the piece for the client, which is what
+  should happen.
+- **Arabic on screen** is set by the renderer only, needs the
+  Arabic brand sheet and the editor's review, and waits for a
+  person's look at the frames; no spoken Arabic in the first
+  piece.
+- **The adapters** live in folders of their own: the runner (R2),
+  the scene route (SC1), media on the studio, the viewer, a store,
+  files and audit on disk, a reader for intake files, a driver
+  that enters only decisions a named person made, and the page
+  that shows a run.
+- **Each unit that decides something for a client** (W1, T9) is
+  read by an independent session before it is merged.

@@ -201,6 +201,17 @@ Stage 3, part 3A (the core, with no network) is on this branch and
     media adapter on the studio, a viewer, a lasting store, a
     driver and the page that shows a run. The client's piece is
     made by the module, never by the lead.
+  - The path of one piece (`LEDGER.md` 4al): W1, `claude/s3-w1`,
+    the per-piece documents started by a calendar slot
+    (`docs/briefs/s3-w1-per-piece-path.md`); T9, `claude/s3-t9`,
+    the tools `intake_read` and `media_render` and the media step
+    (`docs/briefs/s3-t9-tools-and-media-step.md`); A2,
+    `claude/s3-a2`, store, files and audit on disk
+    (`docs/briefs/s3-a2-host-on-disk.md`). W1 and T9 are read by
+    an independent session before they are merged. Still to
+    brief: media on the studio, the viewer, the intake reader,
+    the driver, the page that shows a run, the bringing-in of
+    shared skills.
   After P1 and F7a: the six other families, one worker each; a
   faster render with a measuring pass for text; core and sound
   wired into the composition. The soft plate behind text is
@@ -211,8 +222,8 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   pass. The 3D package's Blender tests skip until
   `packages/studio/three-d/scripts/install-blender.sh` has run.
 - Owner's words: `docs/direction/` files 2 to 33. Rulings and the
-  lead's reading: `LEDGER.md` 4 to 4ak. Later sections override
-  earlier ones; 4ab to 4ak (the media bar, the studio, the public
+  lead's reading: `LEDGER.md` 4 to 4al. Later sections override
+  earlier ones; 4ab to 4al (the media bar, the studio, the public
   repository, the new lead) are the newest.
 - Design: `docs/superpowers/specs/` (product, core, studio). Plan:
   `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Briefs:
