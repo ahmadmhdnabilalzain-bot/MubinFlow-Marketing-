@@ -44,6 +44,95 @@ Short names: O = https://platform.openai.com/docs
 
 - docs.mistral.ai audio page: returned an error page; not read.
 
+### Doubao Seed 2.0 Pro (second named model, added by the lead)
+
+Read 2026-12-06. Short names: BP = https://docs.byteplus.com/en/docs/
+modelark (international), VE = https://www.volcengine.com/docs/82379
+(domestic), SB = https://seed.bytedance.com/en/seed2 (maker's page).
+
+Name and existence (verified):
+- SB writes "Seed2.0 Pro" (with Lite and Mini). VE model list
+  (VE/1330310) writes `doubao-seed-2-0-pro-260215` and tags it
+  "即将下线" (soon to be taken offline). Newer `doubao-seed-2-1-pro-260915`
+  is listed there too.
+- BP model catalogue writes `seed-2-0-pro-260328` (detail link
+  `Id=seed-2-0-pro`). The international console also shows names
+  in the form "Dola-Seed-2.1-turbo".
+
+Inputs:
+- verified, SB: the Seed2.0 series "natively supports unified
+  understanding across video, image, audio, and text".
+- verified, SB: "with its late-April update, Seed2.0 Lite now
+  supports audio input". No such sentence found for Pro.
+- verified, VE list: the audio-understanding section recommends
+  `doubao-seed-2-1-lite`, `doubao-seed-2-0-lite`, `doubao-seed-2-0-mini`
+  and does not list Pro; Pro sits in the visual-understanding list.
+  This shows Pro is not named for audio; it does not prove it refuses
+  audio. The BP catalogue table could not be read cell by cell.
+- Video with its sound track heard together: BP says models that
+  "support audio understanding" extract the audio track of a video;
+  whether Pro does: not found.
+
+Sending video (verified, BP/video-understanding):
+- Files API: up to 512 MB in managed storage, up to 2 GB in the
+  user's TOS bucket; stored 7 days by default (1 to 30).
+- Base64: the page says under 50 MB in one place and under 10 MB in
+  another; request body at most 64 MB. Public URL: at most 50 MB.
+- Sampling: `fps` default 1, range 0.2 to 5; frames are tagged with
+  timestamps ("4.0 second"). "The maximum token usage for a single
+  video is 80K". Longest duration in minutes: not found.
+- Audio files (BP/audio-understanding): up to 512 MB by Files API;
+  a request totals at most 120 minutes; base64 or URL under 25 MB.
+
+Other points:
+- Speech languages, Arabic in particular: not found.
+- Structured output: verified, JSON via `response_format`, marked
+  "beta"; both model lists tag Pro with structured output.
+- Price: BP/model-pricing is in USD per million tokens, with tiers
+  [0,128]K and (128,256]K. The table text came out unaligned; figures
+  beside `seed-2-0-pro-260328` read $3.00, $0.50, $0.10 and $6.00,
+  $1.00, $0.20, but which column is input, output or cached input is
+  not confirmed. Audio input is priced in its own table, not read.
+  Domestic price in yuan: not read.
+- Rate limits (verified, VE list): Pro, max 30,000 requests a minute
+  and 5,000,000 tokens a minute; context 256K, input 224K, output
+  128K. International limits: table unaligned, not confirmed.
+- Countries: BP/availability lists "United Arab Emirates" among
+  countries where BytePlus Model Service is available, "with the
+  exception of Restricted Models". Whether Pro is restricted, and
+  whether a UAE company can open an account, and on which platform
+  (BytePlus or Volcengine): not found. Volcengine sign-up not read.
+- Processing and storage: regions Johor (`ap-southeast-1`) and Dublin
+  (`eu-west-1`); requests are "primarily routed" to the endpoint's
+  region but "some requests may be routed to inference resources in
+  other regions". Files held 7 days by default.
+- Terms (verified, BP/video-understanding tip): processed images and
+  videos "will be deleted from the ModelArk server"; ModelArk "will
+  not retain user data such as images, videos, and text information
+  you submit for model training". The separate data processing page
+  was not located.
+- Stated limits: video formats not all recognised ("cannot guarantee");
+  raise `fps` (to 5) for fast change; lower it for counting people.
+
+### Side by side (v = verified, r = reported, nf = not found)
+
+- Name on maker's page: Argon v `gemini-4-argon`, deprecated;
+  Seed 2.0 Pro v `seed-2-0-pro-260328` / `doubao-seed-2-0-pro-260215`.
+- Video in: Argon v yes; Seed v yes.
+- Audio in: Argon v yes; Seed nf for Pro (Lite yes, v).
+- Sound with picture: Argon v yes; Seed nf for Pro.
+- Video sent by: Argon v file, inline, link; Seed v file, base64, link.
+- Largest file: Argon v 20 GB (File API); Seed v 2 GB.
+- Longest: Argon v 3 h at low resolution; Seed nf (80K token cap).
+- Sampling: Argon v 1 frame/s, up to 24; Seed v 1, range 0.2 to 5.
+- Arabic speech: Argon nf (general); Seed nf.
+- Structured output: Argon v; Seed v (beta).
+- Price: Argon v $4 in/$20 out; Seed nf (columns unaligned).
+- Rate limits: Argon nf per model; Seed v 30,000/min, 5M tokens/min.
+- UAE: Argon v on region list; Seed v on list, Pro status nf.
+- Data not used for training: Argon v on paid tier; Seed v stated.
+- Where processed: Argon nf; Seed v Johor or Dublin, may be rerouted.
+
 ## 4. Narrow tools that measure
 
 - SyncNet (joonson/syncnet_python): measures audio-to-video offset and
