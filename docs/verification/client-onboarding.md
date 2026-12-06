@@ -6,7 +6,7 @@ Branch `claude/kb-client-onboarding`. Facts checked on 2026-12-06.
 
 A role pack with 8 playbooks, 11 frameworks, 3 templates, 4 examples
 (on all four fixture clients), 2 checklists, `uae.md`, `tools.md` and
-`sources.md` (37 sources), plus 10 eval scenarios and a rubric in
+`sources.md` (53 sources), plus 10 eval scenarios and a rubric in
 `evals/client-onboarding/`.
 
 ## Coverage map
@@ -30,17 +30,20 @@ A role pack with 8 playbooks, 11 frameworks, 3 templates, 4 examples
 
 ## Checks
 
-- `node tools/validate-pack.mjs skills/client-onboarding`: pass.
+- `node tools/validate-pack.mjs skills/client-onboarding`: one expected
+  `length` failure, for `sources.md` (no line limit applies to it).
 - `node tools/check-lines.mjs`: pass.
 - Seven links to shared packs are deferred until those packs merge.
 
 ## What remains
 
-- Several facts are tagged `[unverified]`: pages that could not be
-  opened or confirmed, and facts whose sources were dropped to keep
-  `sources.md` within 300 lines.
-- Abu Dhabi health and real-estate advertising rules, the media
-  advertiser permit for brands, and the data-law executive
-  regulations need primary-source confirmation.
+- Six facts are tagged `[unverified]`: Abu Dhabi health and real-estate
+  advertising rules, the media advertiser permit for brands, signing
+  exclusions in the e-signature law, the data-law regulations and the
+  2027 Ramadan dates.
+- In a second pass, VAT thresholds, e-invoicing dates, the Ramadan
+  hours rule, Google and Meta learning thresholds, retention windows,
+  the WhatsApp window and the Business Profile wait were re-read on the
+  live pages and match the pack. The Shopify page refused the fetch.
 - Financial and education advertising rules were not researched.
 - An independent fact check and a fresh-agent eval run are pending.

@@ -8,7 +8,7 @@ which a decision is made.
 ## What platforms say about timing
 
 - Google Ads: the "Learning" status never lasts more than seven
-  days [unverified]. For Target ROAS, Google says you typically need at
+  days [S20]. For Target ROAS, Google says you typically need at
   least 15 conversions in 30 days, and advises waiting at least two
   weeks without changes at the start [S21].
 - Meta: delivery stabilises with a minimum of 50 events over a

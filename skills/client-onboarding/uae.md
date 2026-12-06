@@ -13,7 +13,7 @@ consequences are here.
   client advertises.
 - Mainland licences come from the local economic department of the
   emirate [S39]. A free zone company is treated as outside the
-  mainland and needs a mainland route to sell there [unverified]. Ask which
+  mainland and needs a mainland route to sell there [S53]. Ask which
   applies, because it decides which ad approvals and which
   regulator apply [judgment].
 - Who signs: ask for the authorised signatory named on the licence or
@@ -39,12 +39,12 @@ stops publishing.
 - Real estate: in Dubai the Real Estate Ad Permit service issues
   advertising permits by type, with documents such as the marketing
   contract between broker and owner [S33]. In ADGM, property adverts
-  within its jurisdiction need an advertising permit [unverified]. Ask for
+  within its jurisdiction need an advertising permit [S34]. Ask for
   the permit number before any ad is built. The Abu Dhabi onshore
   route was not confirmed from a primary page [unverified].
 - Paid promotion by individuals: press reports an advertiser permit
   for people posting promotional content on social media, paid or
-  unpaid [unverified]. Whether a brand or agency needs its own, and the
+  unpaid [S35]. Whether a brand or agency needs its own, and the
   current issuing body, were not confirmed [unverified]. Ask any
   creator the client names whether they hold a permit and record the
   number.
@@ -96,10 +96,12 @@ or counsel before acting.
   and TRNs, and amounts in AED; it must be issued within 14 days of
   the supply [S41]. The agency's finance team issues invoices; the
   onboarding agent only collects the details.
-- E-invoicing: the Federal Tax Authority published phase dates for
-  persons within scope (1 January 2027 for the larger group, 1 July
-  2027 for others) [unverified]. Ask whether the client expects e-invoices
-  and tell the account manager.
+- E-invoicing: persons within scope with annual revenue of AED 50
+  million or more must implement by 1 January 2027; those below
+  by 1 July 2027, with an administrative penalty of AED 5,000 for
+  each month of delay as the authority's notice states [S42]. Ask
+  whether the client expects e-invoices and tell the account
+  manager.
 - Payment terms: ask the client's usual supplier payment cycle; a
   60-day cycle is common in some sectors and conflicts with a
   deposit-first model, so raise it early with the account manager

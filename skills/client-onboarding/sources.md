@@ -24,6 +24,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Google Ads access levels and single-admin risk
+## S4
+- title: Unlink a manager account from a client account
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7456531
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: unlink steps, one direct manager per account
 ## S5
 - title: Roles and permissions in Google Analytics
 - publisher: Analytics Help
@@ -112,6 +120,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: WordPress user roles and who can install plugins
+## S16
+- title: Account roles
+- publisher: Cloudflare Docs
+- url: https://developers.cloudflare.com/fundamentals/manage-members/roles/
+- published: 2026-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: DNS-limited member roles
 ## S17
 - title: Share access to your GoDaddy account (delegate access)
 - publisher: GoDaddy Help
@@ -128,6 +144,23 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: delegation instead of sharing accounts, use of MFA
+## S19
+- title: Digital Identity Guidelines: Authentication and
+  Authenticator Management (SP 800-63B)
+- publisher: NIST
+- url: https://pages.nist.gov/800-63-4/sp800-63b.html
+- published: 2025-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: subscribers should not share credentials
+## S20
+- title: Google Ads learning status
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13020501
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: learning status lasts at most seven days
 ## S21
 - title: Target ROAS bid strategy: conversions needed
 - publisher: Google Ads Help
@@ -184,6 +217,30 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Business Profile metrics cover the last six months
+## S28
+- title: Meta Ads Data Advisor
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/meta-pixel/support/meta-ads-data-advisor
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: tool that checks Meta pixel set-up
+## S29
+- title: Troubleshoot conversion actions with Tag Assistant
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10989978
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: verifying Google Ads conversion actions
+## S30
+- title: Default channel group
+- publisher: Analytics Help
+- url: https://support.google.com/analytics/answer/9756891
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: GA4 default channel group definitions
 ## S31
 - title: Standards for Medical Advertisement Content on Social Media
 - publisher: Dubai Health Authority
@@ -208,6 +265,22 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Dubai real estate advertising permit types and documents
+## S34
+- title: ADGM launches real estate advertising permit service
+- publisher: Abu Dhabi Global Market
+- url: https://www.adgm.com/media/announcements/adgm-launches-real-estate-advertising-permit-service-in-collaboration-with-madhmoun
+- published: 2025-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: permit for property adverts within ADGM
+## S35
+- title: UAE social media advertiser permit announced
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2025/07/30/uae-social-media-advertiser-permit
+- published: 2025-07
+- retrieved: 2026-12-06
+- tier: S
+- supports: advertiser permit for promotional content on social media
 ## S36
 - title: Data protection laws
 - publisher: UAE Government portal (u.ae)
@@ -224,6 +297,14 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: PDPL purpose limitation, minimisation, processors, breach
+## S38
+- title: UAE establishes Federal Authority for AI and Data
+- publisher: Morgan Lewis
+- url: https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data
+- published: 2026-06
+- retrieved: 2026-12-06
+- tier: S
+- supports: executive regulations of the PDPL not yet issued
 ## S39
 - title: Steps to start a business on the mainland
 - publisher: UAE Government portal (u.ae)
@@ -248,6 +329,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: tax invoice contents and issue rule
+## S42
+- title: FTA calls on persons subject to e-invoicing to comply with deadlines
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/media.centre/news/federal.tax.authority.calls.on.persons.subject.to.einvoicing.to.comply.wit.the.prescribed.legal.deadlines.and.avoid.administrative.penalties.aspx
+- published: 2026-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: e-invoicing implementation dates
 ## S43
 - title: Reduction of working hours in Ramadan for private sector
 - publisher: Ministry of Human Resources and Emiratisation
@@ -264,6 +353,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: 24-hour window and template rule
+## S45
+- title: Electronic transactions and trust services law
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/regulatory-framework/electronic-transactions-and-trust-services-law
+- published: 2026-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: legal value of electronic signatures
 ## S46
 - title: The changes to the working week system
 - publisher: Dubai Media Office
@@ -288,6 +385,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: booking webhooks and plan limits
+## S49
+- title: DocuSign platform resource limits
+- publisher: Docusign
+- url: https://developers.docusign.com/platform/resource-limits/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: eSignature API request limits
 ## S50
 - title: Google Drive API: create folders
 - publisher: Google for Developers
@@ -296,3 +401,27 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: folder creation, item and depth limits
+## S51
+- title: Asana API: instantiate a project from a template
+- publisher: Asana
+- url: https://developers.asana.com/reference/instantiateproject
+- published: 2026-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: project creation from a template as an async job
+## S52
+- title: Looker Studio Linking API
+- publisher: Google for Developers
+- url: https://developers.google.com/looker-studio/integrate/linking-api
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: report creation by link needs a user click
+## S53
+- title: Running a business in a free zone
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/business/Doing-business/doing-business-in-free-zones/running-a-business-in-a-free-zone-
+- published: 2026-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: free zone companies and mainland trading

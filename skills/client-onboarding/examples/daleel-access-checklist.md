@@ -18,7 +18,7 @@ Google Ads (inherited account)
   by the client admin [S2]. Level: standard [S3]. Reason: edit
   campaigns and fix settings; billing stays with the client.
 - Check first whether another manager is linked; an account has one
-  direct manager [unverified]. Status: asked 6 Dec. Blocker: Khalid does not
+  direct manager [S4]. Status: asked 6 Dec. Blocker: Khalid does not
   know the customer ID; Mariam to read it from the top bar.
 - Verified by: not yet.
 
@@ -71,4 +71,4 @@ Domain
 
 Khalid removes each agency user from Users or Managers sections at
 contract end; the agency confirms in writing. Google Ads manager link
-removed by the client admin or by us on request [unverified].
+removed by the client admin or by us on request [S4].

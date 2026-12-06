@@ -25,7 +25,7 @@ the envelope shows as sent and the release is logged.
    match, or the account manager has accepted the difference.
 3. Confirm the signature method. Electronic signature is recognised
    under the UAE electronic transactions law, which strengthens the
-   legal value of digital signatures [unverified]; some matters may be
+   legal value of digital signatures [S45]; some matters may be
    excluded by other legislation, so the account manager decides for
    unusual documents [unverified]. Done when the audit trail from the
    e-signature tool is saved.

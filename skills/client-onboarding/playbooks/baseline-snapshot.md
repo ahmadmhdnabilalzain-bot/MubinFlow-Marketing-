@@ -33,10 +33,10 @@ nothing can be proven later without a starting number.
    - Does a conversion event fire once per real conversion? Test
      with a real or test submission and compare counts.
    - Google Ads conversions: check status and verify with Tag
-     Assistant [unverified].
+     Assistant [S29].
    - GA4: use DebugView, mark real outcomes as key events.
    - Meta: use the Ads Data Advisor tool and Events Manager tests
-     [unverified].
+     [S28].
    - Calls and WhatsApp clicks: tracked or not.
    - Source field in the CRM or sheet: filled or not.
    - Cross-check platform conversions against the client's own
@@ -45,7 +45,7 @@ nothing can be proven later without a starting number.
 5. Classify tracking: trusted, partial, broken. Done when each KPI has
    a class and the repair owner.
 6. Record the traffic channel mapping used, with GA4's default channel
-   group definitions as the reference [unverified].
+   group definitions as the reference [S30].
 7. Save screenshots of the current state of key assets (profile,
    top pages, current ads). Done when the folder has dated images.
 8. Hand the tracking findings to the marketing-analyst with a repair

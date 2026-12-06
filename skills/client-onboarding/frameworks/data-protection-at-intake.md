@@ -16,7 +16,7 @@ the general law; this file covers what intake may collect and do.
   processor duties, with breach reports to the data office [S37].
 - The executive regulations were reported as not yet issued in June
   2026 and the federal authority taking over the data office was
-  created that month [unverified]. The primary confirmation was not
+  created that month [S38]. The primary confirmation was not
   available; ask counsel for the current position [unverified].
 - Free zones have their own data laws (DIFC and ADGM) [S36].
 

@@ -30,7 +30,7 @@ sharing screens see
 
 - Use: the account manager sends contracts; the agent checks status.
 - API: create an envelope from a template, receive status webhooks,
-  default request limit of 3,000 per hour per account [unverified].
+  default request limit of 3,000 per hour per account [S49].
 - Pitfalls: signer identity versus licence signatory; save the audit
   trail.
 
@@ -46,14 +46,14 @@ sharing screens see
 
 - Use: the timeline and tasks owned by the project manager.
 - API: instantiate a project from a template as an asynchronous job
-  that you poll until done [unverified].
+  that you poll until done [S51].
 - Pitfalls: creating tasks with no owner or date.
 
 ## Dashboards (Looker Studio)
 
 - Use: the analyst builds reports from the dashboard request.
 - API: the Linking API opens a report copy in the browser and the
-  user saves it; it is not a server-side create call [unverified].
+  user saves it; it is not a server-side create call [S52].
 - Pitfall: a dashboard that the client's owner login created, with the
   agency unable to edit; build it in a shared space.
 
