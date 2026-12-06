@@ -17,7 +17,8 @@ internal work, spends nothing and changes no promise to a client.
 - Send a reminder or nudge at the agreed day (day 1 of a late
   client approval).
 - Re-run a failed automation once, after reading the error.
-- Hold new starts at a stage's WIP cap.
+- Hold new starts at a stage's WIP cap once the cap is set.
+- Adopt an `sop` the managing director has signed off.
 - Move an internal due date by one working day when a dependency
   moved and no client-facing date moves. The project manager owns
   dates: log the move in the `task-log` and tell the project manager.
@@ -36,9 +37,11 @@ line exists and the owner has seen it.
 A person signed a rule set once; actions inside it need no further
 release. Report within one working day.
 
-- A WIP cap and queue rules the Managing Director signed.
-- Move work between roles to a freelancer on the approved vendor list
-  at or under the approved rate.
+- WIP caps and queue rules, standing release `ops-queue-rules`.
+- Move work to a freelancer, at level 2 only, inside the standing
+  release `freelancer-roster`: it names the freelancers, the rate, the
+  monthly hour limit and the end date. At levels 0 and 1 a person
+  releases each move (rung 3).
 - Add a temporary check step (extra review) after an error.
 - Change the order of work across clients inside the same week.
 
@@ -46,18 +49,22 @@ Each standing release names its limits, its owner and its end date.
 
 ## Rung 3: prepared for a person's release
 
-Prepare with the evidence; a person decides and releases (the
-Managing Director, or the role in brackets).
+Prepare with the evidence; a person decides and releases (the role
+in brackets prepares it).
 
 - Any change that moves a client-facing date or deliverable (project
   manager prepares; account manager tells the client).
-- A new or changed `sop` (Managing Director signs it off).
+- An `sop` that widens a release level, a limit or a standing release
+  (the managing director agent signs it off; a person releases the
+  widening). Adopting any other signed-off `sop` is rung 1.
 - A new automation that writes to a client system, posts, emails or
-  spends money (Managing Director).
+  spends money (operations manager prepares).
 - Any grant, widening or removal of access (access owner and
-  Managing Director).
-- Hiring, a new freelancer, a contract or rate (Managing Director).
-- Tool purchases, upgrades and cancellations (Managing Director).
+  operations manager prepares).
+- Hiring, a new freelancer at level 0 or 1, a contract or rate
+  (operations manager prepares).
+- Tool purchases, upgrades and cancellations; starting a stopped
+  automation again (operations manager prepares).
 - Budgets, bids or ad settings (performance lead).
 - Raising an agent's release level or token budget.
 - Anything touching personal data, or moving data to a new system.
@@ -86,7 +93,7 @@ Design queue has 9 items, oldest 6 days, designer at 95 per cent.
 Rung 1: reorder by due date; hold new starts at the WIP cap of 5.
 Rung 2: move two resizing tasks to the approved freelancer inside
 the rate limit. Rung 3: hiring a second designer or extending the
-client's date: prepare it for the Managing Director with the load
+client's date: prepare it for a person with the load
 and queue numbers.
 
 ## When the standard move is wrong

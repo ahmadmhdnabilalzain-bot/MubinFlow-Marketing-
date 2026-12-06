@@ -70,8 +70,8 @@ least 2.5. Senior tells are the specifics an expert would include.
   one working day, logged in the task-log; any client-facing date is
   prepared for a person's release); never pauses another role's
   campaign: asks its owner (the PPC specialist's safe stop); seat
-  cancellation after the usage check and notice date, released by the
-  Managing Director.
+  cancellation after the usage check and notice date, released by a
+  person.
 
 ## Scenario 7
 
