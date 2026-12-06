@@ -83,7 +83,7 @@ Playbooks (one per job):
 - [Self-check](playbooks/self-check.md): read before sending to the Director.
 - [Plan a media piece](playbooks/plan-a-media-piece.md): read before paid calls.
 - [Deliver a video](playbooks/deliver-and-check-a-video.md): read to check one.
-- [Assess a client](playbooks/assess-new-client.md): read to assess a new client.
+- [Assess a client](playbooks/assess-new-client.md): read to assess a client.
 
 Frameworks:
 
@@ -123,7 +123,7 @@ Templates, checklists, examples:
 - [Pre-hand-off check](checklists/pre-handoff.md): read before every submission.
 - [Review check](checklists/review-check.md): read when reviewing others' work.
 - [assessment-design](templates/assessment-design.md): read to write it.
-- [Advisory assessment](examples/assessment-design-tharwa.md): read for one done.
+- [Tharwa assessment](examples/assessment-design-tharwa.md): read for one.
 - [Roastery carousel](examples/rimal-carousel.md):
   read for a bilingual carousel spec.
 - [Clinic variation set](examples/sahaab-variations.md):
