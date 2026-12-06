@@ -28,11 +28,11 @@ the marketing strategy owns it.
 - Service lines contracted; contract start date (YYYY-MM-DD).
 
 ## 2. People
-- Decision-maker (name, role, preferred language).
+- Decision-maker: name, role, preferred language.
 - Approver of content and ads: name, role, turnaround in working days.
-- Day-to-day contact (name, role, hours reachable).
-- Brand voice owner.
-- Who can veto, and on what.
+- Day-to-day contact: name, role, languages, hours reachable.
+- Brand voice owner: name, role.
+- Who can veto: name, role, and on what.
 
 ## 3. Business goal
 The goal in the client's own words, quoted, and what success looks
@@ -48,17 +48,27 @@ like to them at day 90.
 - Capacity ceiling: the most the business can serve a month.
 
 ## 5. Budget
-- Media budget per month (AED) and whether VAT is in or out.
+- Media budget per month (AED).
+- VAT basis of the figures: included | excluded.
 - Agency fee per month (AED).
-- Who pays the platforms (client card, agency card, invoiced).
-- Implied cost per result against the ceiling, with the arithmetic.
-- Coverage figure (affordable results / extra results needed).
-- Verdict that holds today: workable | tight | unrealistic. A condition
-  goes to Open items.
+- Who pays the platforms: client card | agency card | invoiced.
+- Results the media buys at the ceiling: media / ceiling, with the
+  arithmetic.
+- Extra results needed: target less baseline, with the arithmetic.
+- Coverage: one value (results bought / extra results needed), and
+  the assumption it rests on.
+- Verdict that holds today: workable | tight | unrealistic. A
+  condition on it goes to Open items.
 
 ## 6. Customers
-Ideal customer (who, where, language, trigger to buy, objection),
-second segment, buyer versus user. Source of each claim.
+- Ideal customer: who (age band, role or household).
+- Ideal customer: where they live or work.
+- Ideal customer: language.
+- Ideal customer: the trigger to buy.
+- Ideal customer: the main objection.
+- Second segment.
+- Buyer versus user: the same person or not.
+- Source of these claims: stated | observed | assumed.
 
 ## 7. Competitors
 | Name | Site address | Kind | Why listed | Evidence |
@@ -67,11 +77,14 @@ One row per competitor: direct, indirect or aspirational.
 ## 8. Offer and sales process
 - Price points (AED) and margin as a percentage.
 - Enquiry channels, who answers, opening hours.
-- Response time to an enquiry (minutes or hours), observed.
+- Response time to an enquiry: one typical figure with its unit
+  (minutes or hours), then the range in words.
 - How an enquiry becomes a sale.
 
 ## 9. Brand and assets
-Inventory result: present, poor, missing. Approval route for content.
+- Inventory result per asset: present | poor | missing.
+- Tone of voice observed on the client's own posts.
+- Approval route for content: who, in what order.
 
 ## 10. Channels and history
 - Accounts that exist and who owns them.
@@ -80,8 +93,10 @@ Inventory result: present, poor, missing. Approval route for content.
   it, last verified (YYYY-MM-DD). "None" if none.
 
 ## 11. Baseline
-Date taken (YYYY-MM-DD); each number with source and window; tracking
-class per number (trusted | partial | broken).
+- Date taken (YYYY-MM-DD).
+| Number | Value | Source and window | Tracking class |
+One row per number: value with unit, source with window, and the
+tracking class: trusted | partial | broken.
 
 ## 12. Constraints and permits
 - Sector permits and numbers held or outstanding; claims restrictions.

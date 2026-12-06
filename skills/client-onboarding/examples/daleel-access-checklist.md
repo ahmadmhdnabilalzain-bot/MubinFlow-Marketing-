@@ -9,67 +9,102 @@
 - Release: agency account lead, 2026-12-07, level 1
 
 ## Rules for this client
-Khalid (owner) grants all access; Mariam (dispatcher) assists and is
-the backup. Khalid owns every account. Two-step sign-in on the owner
-logins is Not known: Khalid switches it on first and confirms by
-2026-12-08. All access is needed by 2026-12-15.
+- Who grants access: Khalid, owner; backup Mariam, dispatcher.
+- Who owns each asset: Daleel Home Care, through Khalid.
+- Multi-factor sign-in on owner logins: Not known: Khalid switches it
+  on first and confirms by 2026-12-08.
+- All access needed by: 2026-12-15.
 
 ## Platform access
-Google Ads (inherited account)
-- Owner of record: Daleel Home Care. Method: manager link request from
-  the agency manager account to the client customer ID, accepted by the
-  client admin. Level: standard (edit campaigns; billing stays with
-  the client) [S2][S3].
-- Another manager may already be linked; an account has one direct
-  manager [S4]. Identifier: customer ID Not known: Mariam reads it
-  from the top bar by 2026-12-08. Status: asked 2026-12-06.
-- Verified by: not yet.
+Google Ads, inherited account
+- Platform and asset: Google Ads, one campaign account.
+- Owner of record: Daleel Home Care.
+- Method: manager link request, accepted by the client admin.
+- Level: standard; edits campaigns, billing stays with the client
+  [S2][S3].
+- Agency identifier: client customer ID, Not known: Mariam reads it
+  from the top bar by 2026-12-08. An account has one direct manager
+  [S4]; check for another agency first.
+- Status: asked on 2026-12-06.
+- Verified by: not yet; will open the campaign list as the manager.
 
 Google Analytics 4
-- Owner: client. Method: user invite by email. Level: Editor for
-  set-up, then Marketer [S5]. Reason: create key events and audiences.
-  Set event retention to 14 months on first login [S6]. Status: not
-  asked.
+- Platform and asset: GA4 property for `daleelhome.example`.
+- Owner of record: Daleel Home Care.
+- Method: user invite by email.
+- Level: Editor for set-up, then Marketer; to create key events and
+  audiences [S5]. Retention to 14 months on first login [S6].
+- Agency identifier: the agency analytics mailbox, invited by Khalid.
+- Status: not asked.
+- Verified by: not yet; will read the retention setting after the grant.
 
 Search Console
-- Method: the owner adds the agency email as a full user [S7].
-  Status: not asked.
+- Platform and asset: Search Console property for the site.
+- Owner of record: Daleel Home Care.
+- Method: the owner adds the agency email as a user [S7].
+- Level: full user; enough to read data and submit sitemaps.
+- Agency identifier: the agency search mailbox.
+- Status: not asked.
+- Verified by: not yet; will open the performance report.
 
-Google Business Profile (Abu Dhabi and Al Ain)
-- Owner: client. Method: invite as manager from People and access
-  [S8]. Reason: edit info, reply to reviews, upload photos; no user
-  changes. A new user waits 7 days for full features, so invite now
-  [S9]. Status: asked 2026-12-06 for both profiles.
+Google Business Profile, Abu Dhabi and Al Ain
+- Platform and asset: two profiles, one per city.
+- Owner of record: Daleel Home Care.
+- Method: invite as manager from People and access [S8].
+- Level: manager; edit info, reviews, photos; no user changes.
+- Agency identifier: the agency profile mailbox. A new user waits 7
+  days for full features [S9].
+- Status: asked on 2026-12-06 for both profiles.
+- Verified by: not yet; will edit a draft post after seven days.
 
-Meta (Facebook page, Instagram, ad account)
-- Method: partner share to the agency portfolio ID by a person with
-  full control [S1]. Level: partial access. Status: Khalid has no
-  portfolio; he creates one under the company name with two-step
-  sign-in.
+Meta, Facebook page, Instagram and ad account
+- Platform and asset: page, Instagram account, ad account.
+- Owner of record: Daleel Home Care, in a new business portfolio.
+- Method: partner share by a person with full control [S1].
+- Level: partial access: content and ads, no billing or users.
+- Agency identifier: the agency portfolio ID, sent by email.
+- Status: blocked: Khalid creates the portfolio first, with two-step
+  sign-in, by 2026-12-10.
+- Verified by: not yet; will create a draft post.
 
-WordPress (`daleelhome.example`)
-- Method: named user invite. Level: Editor [S15]; Administrator for a
-  dated task only (quote-form fix, 2026-12-17), then demoted.
+WordPress, `daleelhome.example`
+- Platform and asset: the site's admin area.
+- Owner of record: Daleel Home Care.
+- Method: named user invite.
+- Level: Editor [S15]; Administrator only for the quote-form fix on
+  2026-12-17, then demoted.
+- Agency identifier: the agency web mailbox.
+- Status: not asked.
+- Verified by: not yet; will edit a draft page.
 
-Domain
-- The registrar login is held by a former web freelancer (O). Khalid
-  moves the account to a company email, then adds the agency as a
-  limited delegate or member [S17].
+Domain `daleelhome.example`
+- Platform and asset: the domain at its registrar.
+- Owner of record: a former web freelancer's account today.
+- Method: Khalid moves the account to a company email, then adds the
+  agency as a limited delegate [S17].
+- Level: DNS records only; no payment or password access.
+- Agency identifier: the agency web mailbox.
+- Status: blocked: the transfer is not started.
+- Verified by: not yet; will list DNS records without editing.
 
 ## Assets
-- Logo vector: missing; Khalid asks the printer by 2026-12-12.
-- Photos: 25 job photos on Mariam's phone; she uploads them to the
-  shared folder by 2026-12-10.
-- Google Ads invoices and past reports: requested 2026-12-06.
-- Customer list policy: no list requested at this stage.
+- Logo vector: missing; format AI or SVG; quality: raster only today;
+  owner Khalid, who asks the printer by 2026-12-12.
+- Photos: present; format JPG; quality: 25 job photos, phone size;
+  owner Mariam, who uploads them by 2026-12-10.
+- Google Ads invoices and past reports: requested on 2026-12-06;
+  format PDF; quality Not known: not seen yet; owner Khalid.
+- Customer-list policy: no list requested at this stage; format none;
+  owner Khalid.
 
 ## Not available
-No call tracking exists; calls are not tracked. The analyst proposes a
-call-tracking number registered to the client by 2026-12-15.
+No call tracking exists, so calls are not tracked. The analyst
+proposes a call-tracking number registered to the client by
+2026-12-15, owned by Daleel Home Care.
 
 ## Exceptions
 2026-12-06: Khalid offered to send the Google Ads login by WhatsApp.
-Offered, declined, platform route used. Sent the link-request steps
+Offered, declined, platform route used. We sent the link-request steps
 and our manager ID. No credential received.
 
 ## Offboarding
@@ -79,10 +114,11 @@ removed by the client admin or by us on request [S4].
 
 ## Open items
 | Item | Owner | Due |
-| Customer ID for the Google Ads link | Mariam | 2026-12-08 |
-| Registrar account moved to company email | Khalid | 2026-12-12 |
-| Two-step sign-in on owner logins | Khalid | 2026-12-08 |
-| Vector logo from the printer | Khalid | 2026-12-12 |
+| Customer ID for the Google Ads link | Mariam, dispatcher | 2026-12-08 |
+| Registrar moved to a company email | Khalid, owner | 2026-12-12 |
+| Two-step sign-in on owner logins | Khalid, owner | 2026-12-08 |
+| Vector logo from the printer | Khalid, owner | 2026-12-12 |
+| Business portfolio created | Khalid, owner | 2026-12-10 |
 
 ## Hand-off
 | To | What they do next | By |
@@ -91,5 +127,5 @@ removed by the client admin or by us on request [S4].
 | `ppc-specialist` | Audit the inherited account once linked | 2026-12-15 |
 | `seo-specialist` | Search Console audit once granted | 2026-12-16 |
 | `social-media-manager` | Page and Instagram: first posts | 2026-12-16 |
-| `crm-email-specialist` | Not applicable yet: no list shared | 2026-12-20 |
+| `crm-email-specialist` | Wait: no customer list shared | 2026-12-20 |
 | `operations-manager` | Tool seats for the three platforms | 2026-12-10 |

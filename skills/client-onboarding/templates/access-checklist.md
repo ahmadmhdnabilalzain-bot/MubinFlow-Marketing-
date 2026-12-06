@@ -35,8 +35,8 @@ One block per platform:
 
 ## Assets
 One line each: logo files, brand guide, fonts, photo library, product
-feed, past reports, customer-list policy (see data protection).
-Status, format, quality note, owner.
+feed, past reports, customer-list policy (see data protection). Each
+line gives status, format, quality note and owner.
 
 ## Not available
 What the client does not have (no analytics, no pixel). Who creates

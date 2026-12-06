@@ -20,9 +20,10 @@ it will be found.
 ## Part A. Welcome message
 - Language(s) the client prefers (Arabic text with an English gloss
   when the contact reads Arabic).
-- Subject line; greeting by name and title.
+- Subject line.
+- Greeting by name and title.
 - Three sentences: what happens next, what we need, by when.
-- Kickoff date and time in Gulf time (YYYY-MM-DD, HH:MM), and link.
+- Kickoff date (YYYY-MM-DD), time in Gulf time (HH:MM), and link.
 - Access request list link, with the one-line reason for each item.
 - Named contacts: account manager, onboarding agent, escalation.
 - What we will not ask for: passwords, card numbers, customer data
@@ -52,7 +53,9 @@ Milestone, owner (agent id or client role), dependency, and date
 (YYYY-MM-DD). Dates that cannot move are marked fixed.
 
 ## Part F. First 14 days
-Day-by-day outputs, owner of each, and the first visible value.
+| Days | Output | Owner |
+One row per span of days: the output and its owner (agent id, `client`
+or a named person with role). The last row is the first visible value.
 
 ## Open items
 | Item | Owner | Due |
