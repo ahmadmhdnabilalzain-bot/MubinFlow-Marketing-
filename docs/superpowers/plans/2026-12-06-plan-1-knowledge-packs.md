@@ -90,7 +90,7 @@ Shared packs:
 - `video-production`: merged (reviewed at f236bb6, aligned at 0074584)
 - `industry-playbooks`: merged (reviewed at 8139f07, rewritten to the
   depth standard, reviewed again at d111447, fixed at 48fdd41)
-- `ai-search`: merged (reviewed at 8b484b3, aligned at 575ae18)
+- `ai-search`: merged (reviewed at 8b484b3, aligned at ca804f1)
 
 All 25 packs are merged and aligned to `docs/standards/hand-offs.md`.
 "aligned at" is the commit of the pack's alignment pass.
