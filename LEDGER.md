@@ -995,3 +995,39 @@ an eighteenth role, the Arabic language editor.
   editor is the second layer made expert, with its own knowledge
   pack built to the same standard as the others, and it runs on the
   most capable model because the work is judgement.
+
+### 4x. The media creator blueprint (owner, 2026-12-06)
+
+The owner attached a thirty-one section specification of a
+professional media content creator and editor agent and asked whether
+we have all of it (`docs/direction/2026-12-06-owner-direction-27.md`,
+with the document beside it). The lead reads it as the bar the media
+work must meet, and decides:
+
+- **It is the acceptance list.** Every requirement in it is checked
+  against the packs, the standards and the product design, one by
+  one. What is thin or absent becomes a unit of work, and a unit is
+  not accepted until the check finds it.
+- **Its roles are ours.** Its eleven stages (brief, research and fact
+  check, creative direction, writing, production, edit, motion and
+  design, sound, finishing, an independent quality and rights
+  review, distribution and analytics) are carried by the agents we
+  have, each with its packs. The maker of a piece is never its only
+  reviewer: sign-off, the reviewers of each document, the viewer and
+  the Arabic editor stay separate from the maker.
+- **Its scorecard is the release scorecard.** One hundred points over
+  its ten areas, a pass mark of 85 for routine pieces and 90 for a
+  campaign's leading piece, and its critical failures (an unsupported
+  claim, a product shown wrongly, a missing right or consent, private
+  data on screen, a broken file, speech that cannot be understood,
+  captions that change the meaning) refuse a piece whatever its
+  total. The packs' scoring sheets feed it.
+- **Its six practical tests are the proof.** A short-form campaign, a
+  product explainer, an interview edit, a generated sequence, an
+  English and Arabic delivery, and a complete delivery package are
+  each made and judged before the media work is called ready.
+  Knowing is not counted as doing.
+- **Our own rules stand where they are stricter.** Two attempts per
+  step, twice the estimate per piece, the right size and no more,
+  nothing public without the client's release or a standing release
+  the client created.

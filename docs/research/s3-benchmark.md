@@ -12,6 +12,8 @@ agency's own claims, not checked by us.
 - Part 1, `s3-benchmark-1.md`: Udjat, NinjaPromo, Kleosa
 - Part 2, `s3-benchmark-2.md`: Digital Orks, Digital Nexa, Chain
   Reaction, then the table of services across the six
+- Part 3, `s3-benchmark-3.md`: the work as seen in a browser
+  (round 2)
 - Not found (below)
 
 ## How to read a line
