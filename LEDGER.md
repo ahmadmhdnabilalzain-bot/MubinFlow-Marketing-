@@ -1981,3 +1981,30 @@ The owner's words are in
   (4ar stands).
 - **Workers.** As many at once as the work needs (4bd); the
   earlier limit of twenty is lifted.
+
+### 4bf. Eight specialists and the path of a generated film (lead, 2026-12-06)
+
+The lead's call under 4av ("add whatever agent you think we need")
+and 4bd. The brief is `docs/briefs/p-roster-eight-agents.md`.
+
+- **Eight new agents**, twenty-six in all: a generation
+  specialist, a film editor, a colourist, a sound designer and
+  mixer and a compositor under the creative director; a quality
+  reviewer under the operations manager, so that the one who
+  judges is outside the department that made the piece; a trend
+  and culture analyst and a community manager under the account
+  manager. The quality reviewer is the eighth, added to the seven
+  of 4av and 4be because the owner's plan names a reviewer of
+  what was generated and another of the finished film.
+- **Money follows a signed plan.** A paid generation is allowed
+  only for an asset of a signed generation plan and within its
+  estimate; a film's stills are accepted before its motion is
+  paid for; the quality reviewer accepts or refuses each attempt,
+  and the share accepted at the first attempt is counted.
+- **Film is finished as film is**: production plan, generation
+  plan, rough cut locked by the creative director, then grade,
+  sound and compositing side by side, then the finished film
+  reviewed by the quality reviewer, the social media manager and
+  the Arabic editor and signed by the creative director.
+- **The graphic designer** keeps design and the production plan
+  and no longer makes film.
