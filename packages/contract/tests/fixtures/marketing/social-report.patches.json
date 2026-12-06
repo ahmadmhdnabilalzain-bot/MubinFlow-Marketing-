@@ -1,0 +1,86 @@
+[
+  {
+    "path": "body.verdict",
+    "example": {
+      "$lines": [
+        "Week: ... Gulf Standard Time; the season's first",
+        "heat."
+      ]
+    },
+    "fixture": "weekStart, weekEnd and the one line",
+    "why": {
+      "$lines": [
+        "the example's note on the season has no field"
+      ]
+    }
+  },
+  {
+    "path": "body.whatHappened.topThree.*.reason",
+    "example": "(figures only)",
+    "fixture": "the figures as the reason",
+    "why": {
+      "$lines": [
+        "the example gives no sentence of reason, only the",
+        "job and the figures"
+      ]
+    }
+  },
+  {
+    "path": "body.numbers.rows",
+    "example": "tiktok 2 metrics, facebook 1 metric",
+    "fixture": "unchanged",
+    "why": {
+      "$lines": [
+        "the template says four to six metrics per platform;",
+        "the example gives fewer, so the schema does not",
+        "enforce it"
+      ]
+    }
+  },
+  {
+    "path": "body.conversionPath",
+    "example": {
+      "$lines": [
+        "Bookings are 48% of DMs, near the 46% of leads that",
+        "become booked jobs."
+      ]
+    },
+    "fixture": null,
+    "why": "working note with no field"
+  },
+  {
+    "path": "body.findings",
+    "example": {
+      "$lines": [
+        "The reel's payoff showed the fix and no offer; last",
+        "month's reel ..."
+      ]
+    },
+    "fixture": null,
+    "why": "working note with no field"
+  },
+  {
+    "path": "body.changesForNextWeek.0.owner",
+    "example": "Designer",
+    "fixture": "graphic-designer",
+    "why": "owner as an agent id"
+  },
+  {
+    "path": "body.changesForNextWeek.1.owner",
+    "example": "me",
+    "fixture": "social-media-manager",
+    "why": "the author, as an agent id"
+  },
+  {
+    "path": "body.changesForNextWeek",
+    "example": {
+      "$lines": [
+        "Boost candidate: the \"Why your AC drips\" reel ...",
+        "Capacity: bookings may pass the technicians' limit",
+        "in May."
+      ]
+    },
+    "fixture": null,
+    "why": "the paragraph after the table has no field"
+  }
+]

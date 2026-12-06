@@ -1,0 +1,200 @@
+[
+  {
+    "path": "envelope.date",
+    "example": {
+      "$lines": [
+        "Version: v1, 2027-04-02 (monthly report for March",
+        "2027)"
+      ]
+    },
+    "fixture": "2027-04-01",
+    "why": {
+      "$lines": [
+        "the review is dated 2027-04-01, so the document",
+        "cannot be dated after it; the example's two dates",
+        "conflict"
+      ]
+    }
+  },
+  {
+    "path": "envelope.builtFrom",
+    "example": "Shopify and platform exports",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "exports are data, not documents the envelope can",
+        "reference"
+      ]
+    }
+  },
+  {
+    "path": "body.scorecard.figures",
+    "example": "Bulleted prose",
+    "fixture": "one row per number",
+    "why": {
+      "$lines": [
+        "the template asks for each number against a source,",
+        "window and attribution setting"
+      ]
+    }
+  },
+  {
+    "path": "body.scorecard.figures.*.basis",
+    "example": "(absent for most numbers)",
+    "fixture": "Platform exports, Shopify or the pack method",
+    "why": {
+      "$lines": [
+        "the plainest source the example's text supports"
+      ]
+    }
+  },
+  {
+    "path": "body.scorecard.figures",
+    "example": {
+      "$lines": [
+        "Loses AED 22 per AED 100 spent; AED 4,690 on the",
+        "month; earns AED 59 per AED 100; Meta's first-order",
+        "cost is above 90-day contribution"
+      ]
+    },
+    "fixture": null,
+    "why": "working notes with no field"
+  },
+  {
+    "path": "body.scorecard.target",
+    "example": "(in the headline)",
+    "fixture": {
+      "$lines": [
+        "Blended efficiency 4.0; break-even return 2.58."
+      ]
+    },
+    "why": "the template asks for the target"
+  },
+  {
+    "path": "body.scorecard.previousPeriod",
+    "example": "(absent)",
+    "fixture": {
+      "notKnown": {
+        "$lines": [
+          "The example gives no previous period; read the",
+          "February report"
+        ]
+      }
+    },
+    "why": "the template asks for the previous period"
+  },
+  {
+    "path": "body.reconciliation.gap",
+    "example": "Platforms claim 1.11 times the orders",
+    "fixture": "ratio 1.11",
+    "why": {
+      "$lines": [
+        "the template says gap (%); the example gives a ratio"
+      ]
+    }
+  },
+  {
+    "path": "body.reconciliation",
+    "example": {
+      "$lines": [
+        "Platform-attributed revenue AED 89,800; delivered",
+        "orders imported weekly; 14% of cash-on-delivery",
+        "orders are refused"
+      ]
+    },
+    "fixture": null,
+    "why": "no field for either"
+  },
+  {
+    "path": "body.whatChanged.*.reason",
+    "example": "(absent)",
+    "fixture": "Reason not recorded in the example",
+    "why": "the template asks for a reason"
+  },
+  {
+    "path": "body.whatChanged.*.date",
+    "example": "3 March, 10 March, 17 March",
+    "fixture": "2027-03-03, 2027-03-10, 2027-03-17",
+    "why": "year from the report month"
+  },
+  {
+    "path": "body.whatChanged.1.effect",
+    "example": "(absent)",
+    "fixture": {
+      "notKnown": {
+        "$lines": [
+          "Not stated; the retargeting result is under What we",
+          "learned"
+        ]
+      }
+    },
+    "why": "the template asks for the effect so far"
+  },
+  {
+    "path": "body.whatWeLearned.0.hypothesis",
+    "example": "(absent)",
+    "fixture": {
+      "$lines": [
+        "Gifting bundle creative beats single-origin creative",
+        "on cost per purchase."
+      ]
+    },
+    "why": "restated from the result"
+  },
+  {
+    "path": "body.whatWeLearned.1.hypothesis",
+    "example": "(absent)",
+    "fixture": {
+      "$lines": [
+        "Capping retargeting frequency at 5 a week lifts",
+        "click rate."
+      ]
+    },
+    "why": "restated from the result"
+  },
+  {
+    "path": "body.whatWeLearned.1.confidence",
+    "example": "(absent)",
+    "fixture": "Not stated in the example",
+    "why": "the template asks for confidence"
+  },
+  {
+    "path": "body.whatWeLearned.1.decision",
+    "example": "(absent)",
+    "fixture": "Keep the cap of 5 a week.",
+    "why": "the cap is the change in What changed"
+  },
+  {
+    "path": "body.nextPeriod.tests",
+    "example": "(absent)",
+    "fixture": "Test reserve inside Google and Meta.",
+    "why": "from the budget bullet"
+  },
+  {
+    "path": "body.nextPeriod",
+    "example": "a funded subscription test",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the decision is in the headline and open items"
+      ]
+    }
+  },
+  {
+    "path": "body.appendix.platformTables",
+    "example": "(absent)",
+    "fixture": {
+      "notKnown": {
+        "$lines": [
+          "Campaign tables are not in the example; export them",
+          "from each platform"
+        ]
+      }
+    },
+    "why": {
+      "$lines": [
+        "the template asks for platform tables by campaign"
+      ]
+    }
+  }
+]

@@ -1,0 +1,303 @@
+{
+  "_from": "skills/marketing-analyst/examples/dashboard-tharwa.md",
+  "envelope": {
+    "artifact": "performance-dashboard",
+    "client": "Tharwa Advisory",
+    "version": 1,
+    "date": "2027-01-12",
+    "author": "marketing-analyst",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "measurement-plan",
+        "version": 2
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2027-01-14"
+    },
+    "openItems": [
+      {
+        "item": "Add a turnover band field to the CRM export",
+        "owner": {
+          "person": "Arjun"
+        },
+        "due": "2027-01-26"
+      },
+      {
+        "item": "Release of a live link to Hessa",
+        "owner": "account-manager",
+        "due": "2027-01-30"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "Decide on client access to the dashboard",
+        "by": "2027-01-30"
+      },
+      {
+        "to": "performance-lead",
+        "next": "Use the source page weekly",
+        "by": "2027-01-21"
+      }
+    ]
+  },
+  "body": {
+    "purposeAndAudience": {
+      "audience": [
+        {
+          "who": {
+            "person": "Hessa"
+          },
+          "role": "managing partner"
+        },
+        {
+          "who": {
+            "person": "Arjun"
+          },
+          "role": "business development"
+        },
+        {
+          "who": "account-manager",
+          "role": "Account Manager"
+        }
+      ],
+      "question": {
+        "$lines": [
+          "Are we on pace for 25 qualified leads a month at no",
+          "more than AED 900 each, and what waits in the 30 to",
+          "60 day pipeline? A qualified lead is a company with",
+          "at least AED 3 million turnover that has booked a",
+          "discovery call."
+        ]
+      },
+      "decision": "Where to put the next AED of media."
+    },
+    "pageMap": [
+      {
+        "page": "1. Outcome",
+        "question": "On pace?",
+        "topNumber": "Qualified leads this month against 25",
+        "visuals": [
+          "Pace line",
+          "Cost per qualified lead (red above AED 900)",
+          "Discovery calls, proposals, won clients",
+          "Weekly line against target"
+        ],
+        "defaultRange": "This month",
+        "filters": [
+          "source"
+        ]
+      },
+      {
+        "page": "2. Source",
+        "question": "Which source earns its spend?",
+        "topNumber": "Blended cost per qualified lead",
+        "visuals": [
+          "Table by source"
+        ],
+        "defaultRange": "Last 90 days",
+        "filters": []
+      },
+      {
+        "page": "3. Cohort",
+        "question": "How long is the cycle?",
+        "topNumber": "Share reaching a proposal in 60 days",
+        "visuals": [
+          {
+            "$lines": [
+              "Lead month by days to call, proposal, signature"
+            ]
+          }
+        ],
+        "defaultRange": "Not stated in the example",
+        "filters": []
+      },
+      {
+        "page": "4. Data health",
+        "question": "Can we trust it?",
+        "topNumber": "Hours since refresh",
+        "visuals": [
+          "Health tiles"
+        ],
+        "defaultRange": "Not stated in the example",
+        "filters": []
+      }
+    ],
+    "metricDictionary": [
+      {
+        "metricEnglish": "Qualified leads",
+        "metricArabic": "عملاء محتملون مؤهلون",
+        "definitionLink": "The measurement pack's lead definitions",
+        "formula": {
+          "$lines": [
+            "CRM stage \"discovery call booked\" with turnover band",
+            "at least AED 3 million; count"
+          ]
+        },
+        "source": "CRM export",
+        "format": "integer"
+      },
+      {
+        "metricEnglish": "Cost per qualified lead",
+        "metricArabic": "تكلفة العميل المؤهل",
+        "definitionLink": "Measurement pack",
+        "formula": {
+          "$lines": [
+            "SUM(spend) / SUM(qualified) by source, blended and",
+            "paid only"
+          ]
+        },
+        "source": "sheet",
+        "format": "AED, no decimals"
+      },
+      {
+        "metricEnglish": "Pace",
+        "metricArabic": "وتيرة الإنجاز",
+        "definitionLink": "Not stated in the example",
+        "formula": {
+          "$lines": [
+            "Qualified to date over days elapsed x days in the",
+            "month, against 25"
+          ]
+        },
+        "source": "sheet",
+        "format": "integer"
+      }
+    ],
+    "dataModel": {
+      "sources": [
+        {
+          "source": "Spend",
+          "connector": "Ad platforms",
+          "refreshRoute": "Scheduled pulls into the sheet",
+          "freshness": "12 hours",
+          "joinKey": "date and source",
+          "owner": "marketing-analyst"
+        },
+        {
+          "source": "Leads",
+          "connector": "CRM weekly export into the leads tab",
+          "refreshRoute": "Weekly export",
+          "freshness": "weekly",
+          "joinKey": "lead id and source",
+          "owner": {
+            "person": "Arjun"
+          }
+        },
+        {
+          "source": "Prepared sheet",
+          "connector": "Looker Studio",
+          "refreshRoute": "Not stated in the example",
+          "freshness": "15 minutes",
+          "joinKey": "one row per date and source",
+          "owner": "marketing-analyst"
+        }
+      ],
+      "extractAndBlends": "No extract; blends avoided."
+    },
+    "visualSpec": {
+      "visuals": [
+        {
+          "visual": "Outcome trend",
+          "type": "line",
+          "metric": "qualified leads",
+          "dimension": "week",
+          "colourRule": "one accent colour",
+          "targetLine": "line at 25 a month"
+        },
+        {
+          "visual": "Source ranking",
+          "type": "sorted bars",
+          "metric": "cost per qualified lead",
+          "dimension": "source",
+          "colourRule": "grey with red above AED 900",
+          "targetLine": "line at 900"
+        },
+        {
+          "visual": "Cohort",
+          "type": "table",
+          "metric": "share reaching each stage",
+          "dimension": "lead month",
+          "colourRule": "one colour scale",
+          "targetLine": "None"
+        }
+      ],
+      "annotationRule": {
+        "$lines": [
+          "No pie charts. Annotations: campaign changes, the",
+          "date the form added a turnover question, Ramadan",
+          "weeks when lead flow slows. Status colours always",
+          "with an icon."
+        ]
+      }
+    },
+    "interactivityAndAccess": {
+      "filters": [
+        "source",
+        "date range"
+      ],
+      "defaults": "this month",
+      "languageToggle": true,
+      "viewers": [
+        {
+          "person": "Hessa"
+        },
+        {
+          "person": "Arjun"
+        },
+        "account-manager"
+      ],
+      "editors": [
+        "marketing-analyst"
+      ],
+      "clientLinkRelease": {
+        "$lines": [
+          "Releasing a live link to Hessa is a person's",
+          "release."
+        ]
+      },
+      "personalDataRule": {
+        "$lines": [
+          "No company names or contact details; client names",
+          "are confidential; cohort cells under 10 are merged."
+        ]
+      },
+      "minimumGroupSize": {
+        "value": 10,
+        "unit": "count"
+      }
+    },
+    "qualityRules": {
+      "reconciliation": {
+        "$lines": [
+          "Spend and unmapped-lead tolerances: the measurement",
+          "pack's data-quality checklist."
+        ]
+      },
+      "healthTiles": [
+        {
+          "tile": "CRM export freshness",
+          "redWhen": "The CRM export is older than 8 days"
+        },
+        {
+          "tile": "Qualified count",
+          "redWhen": "The count does not equal the CRM filter"
+        }
+      ]
+    },
+    "maintenance": {
+      "refreshOwner": "marketing-analyst",
+      "reviewCadence": "Monthly, with the Account Manager",
+      "changeLog": "The sheet's last tab",
+      "retirementRule": {
+        "$lines": [
+          "Retire when the client moves to a warehouse view"
+        ]
+      }
+    }
+  }
+}
