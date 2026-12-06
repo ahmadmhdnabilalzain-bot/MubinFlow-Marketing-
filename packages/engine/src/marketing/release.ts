@@ -159,9 +159,14 @@ const replyingType = (t: string) => REPLYING.includes(
 /** True when an action replies or moderates: its payload type maps to
  * that operation; or its class is one of `MARKETING_REPLY_CLASS_IDS`;
  * or, when no payload type is given, the contract's map lets its class
- * carry one (the cautious answer). */
+ * carry one (the cautious answer). Anything that is not a string is
+ * taken as replying, the cautious answer too. */
 export function marketingIsReplying(classId: string,
   payloadType?: string): boolean {
+  if (typeof classId !== "string"
+    || (payloadType !== undefined && typeof payloadType !== "string")) {
+    return true;
+  }
   if (payloadType !== undefined && replyingType(payloadType)) return true;
   if (MARKETING_REPLY_CLASS_IDS.includes(classId)) return true;
   const map = (MARKETING_CLASS_PAYLOADS as Record<string,
