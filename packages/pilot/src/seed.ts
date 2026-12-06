@@ -20,6 +20,12 @@ function setter(d: Decisions) {
   return d.people[d.intake?.by ?? ""] ?? Object.values(d.people)[0];
 }
 
+/** The days the client asked for, stored on the period budget. */
+function daysOf(d: Decisions): { days?: number } {
+  const days = d.choices?.days ?? d.intake?.days;
+  return days === undefined ? {} : { days };
+}
+
 function records(d: Decisions): [MarketingCollection, Rec][] {
   const c = d.choices ?? {};
   const mine = (name: string, more: Rec | undefined, extra: Rec = {}):
@@ -30,7 +36,7 @@ function records(d: Decisions): [MarketingCollection, Rec][] {
       planApproved: false, pauses: [], level: 0, changedAt:
       new Date().toISOString(), changedBy: setter(d) })],
     ["period-budget", mine("period-budget", c.periodBudget,
-      { period: d.period })],
+      { period: d.period, ...daysOf(d) })],
     ["content-choice", mine("content-choice", c.contentChoice)],
     ["scope", mine("scope", c.scope, { period: d.period })],
     ["settings", mine("client-settings", c.settings)],

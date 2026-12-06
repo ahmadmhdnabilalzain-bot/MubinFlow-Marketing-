@@ -9,7 +9,8 @@ import {
 import type { Pilot } from "./host";
 import { noteWalk } from "./ledger";
 import { seedClient } from "./seed";
-import { describeActions, describeStep } from "./waiting";
+import { describeActions, describeStep, heldLines, type Held }
+  from "./waiting";
 
 /** Where a drive ended. */
 export type Stop = {
@@ -29,6 +30,8 @@ export type DriveOptions = {
    * runs nothing still ends the drive. The counts above are kept as
    * options for when this is unset. */
   untilPerson?: boolean;
+  /** Seconds to wait for a client another walk still holds; 75. */
+  holdWaitSeconds?: number;
   log?: (line: string) => void;
 };
 
@@ -53,7 +56,7 @@ async function pulse(p: Pilot, client: string): Promise<string> {
 }
 
 type Walked = { waiting: MarketingStep[]; bound: boolean;
-  refused?: string };
+  held?: Held[]; refused?: string };
 
 async function walkOnce(p: Pilot, d: Decisions, owner: string,
   o: DriveOptions): Promise<Walked> {
@@ -72,19 +75,23 @@ async function walkOnce(p: Pilot, d: Decisions, owner: string,
         s.version}`), boundReached: w.walk.boundReached,
       skipped: w.walk.skipped });
     if (w.walk.skipped) {
-      // a walk that was cut off still holds the client for a moment
-      if ((skipped += 1) > 8) return { waiting: [], bound: false,
-        refused: "another walk still holds this client" };
+      // a walk that was cut off still holds the client until its
+      // lease runs out (60 seconds unless set)
+      if ((skipped += 1) > (o.holdWaitSeconds ?? 75)) {
+        return { waiting: [], bound: false,
+          refused: "another walk still holds this client" };
+      }
       await new Promise((r) => setTimeout(r, 1000));
       continue;
     }
+    const held = w.walk.held ?? [];
     if (w.walk.boundReached) return { waiting: w.walk.waiting,
-      bound: true };
+      bound: true, held };
     const now = await pulse(p, d.client);
     still = now === last ? still + 1 : 0;
     last = now;
     if (w.walk.ran.length === 0 || still >= idle) {
-      return { waiting: w.walk.waiting, bound: false };
+      return { waiting: w.walk.waiting, bound: false, held };
     }
   }
 }
@@ -102,19 +109,23 @@ export async function drive(p: Pilot, d: Decisions,
     intake.message}`);
   const owner = `pilot-${d.client}`;
   let waiting: MarketingStep[] = [];
+  let held: Held[] = [];
   const rounds = o.untilPerson === true ? Infinity : o.rounds ?? 60;
   for (let round = 0; round < rounds; round += 1) {
     const w = await walkOnce(p, d, owner, o);
     if (w.refused) return refused(w.refused);
     waiting = w.waiting;
+    held = w.held ?? [];
     log(`walk ${round + 1}: ${waiting.length} waiting`);
     if (w.bound) return await stop(p, d, "bound", waiting, sessionOf,
-      ["The walk reached its bound before every open step was taken."]);
+      [...heldLines(held),
+        "The walk reached its bound before every open step was taken."]);
     const e = await enterDecisions(p, d, sessionOf, waiting);
     for (const x of e.entered) log(`entered ${x.id}: ${x.result}`);
     if (e.entered.length === 0) {
-      const notes = e.pending.map((x) => `The decision "${x.id}" on file`
-        + ` cannot go in now: ${x.message}`);
+      const notes = [...heldLines(held), ...e.pending.map((x) => x.early
+        ? `The decision "${x.id}" on file is early: ${x.message}.`
+        : `The decision "${x.id}" on file cannot go in now: ${x.message}`)];
       return await stop(p, d, "waiting", waiting, sessionOf, notes);
     }
   }

@@ -50,8 +50,18 @@ scope, settings), and `decisions`: each has a unique `id`, `by` (a name
 under `people`) and `at` (when they gave it). Kinds: `plan` (with the
 demo card reference), `approve-document`, `release-document`
 (`artifact`, optional `version`, `key`, `proof`), `release` (`action`
-is the action class, optional `item`), `review`, `pause`, `resume`.
-A decision goes in only when what it answers waits, signed in as its
+is the action class, optional `item`), `review`, `pause`, `resume`,
+and `expert-decides` (`end`, a date "YYYY-MM-DD": the client owner
+lets the expert decide up to then; it calls
+`switches.chooseExpert`). With it on file `standing` no longer
+expands for piece documents (the product's own rule decides, and a
+stop it causes says why); `standing` stays for the plan screen and
+documents the rule does not cover. `intake.days` or `choices.days` is
+the number of days the client asked for, kept as `days` on the period
+budget, and the sizing the agents read follows it. A decision that
+waits for what it answers (such as a plan whose documents are not
+signed off yet) is reported as early, not as a fault. A decision
+goes in only when what it answers waits, signed in as its
 person; it goes in once. What cannot go in is printed with the reason.
 
 ## Options and parts not merged yet
@@ -61,7 +71,10 @@ host's Files). Unset, the defaults are the studio's media
 (`@payroll/marketing-media-studio`) and the frame viewer
 (`@payroll/marketing-viewer-frames`, on the creative director's model,
 its record in `pilot/viewer.jsonl`); `false` is the "off" form.
-`session` is a model session per task, for tests.
+`session` is a model session per task, for tests. `sorter`, `classifier`
+and `screen` set the intake sorter (a model's, `modelSorter(sdkAsk())`,
+if unset), the classifier and the intake screen (made from the
+classifier). `leaseSeconds` is 60 unless set.
 
 ## Known limits
 
@@ -70,4 +83,6 @@ its record in `pilot/viewer.jsonl`); `false` is the "off" form.
 - The reader of intake files reads text, Markdown and CSV only.
 - Payments and the connector are the demo forms; their state is not
   kept across a restart (the store's records are).
-- The flagger's classifier is the scripted one with no script.
+- The flagger's classifier, and so the intake screen, is the scripted
+  one with no script unless one is given: the intake notes are then
+  held as claims until a person looks.

@@ -7,6 +7,7 @@ import path from "node:path";
 import { besideSection } from "./page-beside";
 import { accountSection } from "./page-account2";
 import { competitorStudy, pieces, whoDidWhat } from "./page-account";
+import { intakeSection } from "./page-intake";
 import { documentsSection } from "./page-docs";
 import { gather } from "./page-data";
 import { esc, STYLE } from "./page-html";
@@ -45,10 +46,12 @@ export async function buildPage(folder: string):
     + `rewritten or tidied: what an agent wrote is shown as it wrote `
     + `it. Technical detail is folded away under each step.</p>`
     + `<nav><a href="#account">In plain words</a>`
-    + `<a href="#stops">Stops</a><a href="#documents">Documents</a>`
+    + `<a href="#intake">Intake</a><a href="#stops">Stops</a>`
+    + `<a href="#documents">Documents</a>`
     + `<a href="#runs">Agent runs</a><a href="#beside">Side by side</a>`
     + `<a href="#renders">Renders</a>`
-    + `<a href="#totals">Totals</a></nav>${account}${stopsSection(d)}`
+    + `<a href="#totals">Totals</a></nav>${account}${intakeSection(d)}`
+    + `${stopsSection(d)}`
     + `${documentsSection(d)}${runs}${besideSection(d)}`
     + `${rendersSection(d, frames)}`
     + `${totalsSection(d)}</main></body></html>`;

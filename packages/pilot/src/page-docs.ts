@@ -1,4 +1,5 @@
 // The documents, in the order they were made.
+import { marketingFieldText } from "@payroll/contract";
 import type { RunData } from "./page-data";
 import { esc, fold, kv, section, verbatim } from "./page-html";
 
@@ -29,6 +30,17 @@ function people(e: Rec): string {
   return out.join("");
 }
 
+/** The proposal's fields as the client reads them: what is not set
+ * says "not set". */
+function proposalFields(body: Rec): string {
+  const rows = Object.entries(body).flatMap(([sec, v]) =>
+    v && typeof v === "object" && !Array.isArray(v)
+      ? Object.entries(v as Rec).map(([f, x]) =>
+        `<dt>${esc(sec)}: ${esc(f)}</dt><dd>${esc(marketingFieldText(
+          x))}</dd>`) : []);
+  return `<dl>${rows.join("")}</dl>`;
+}
+
 function one(d: RunData, x: RunData["docs"][number]): string {
   const e = x.record.envelope as Rec;
   const by = AGENT(d, x.key);
@@ -37,6 +49,8 @@ function one(d: RunData, x: RunData["docs"][number]): string {
   return `<div class=card id="${docId(x.key)}"><details>`
     + `<summary>${head}</summary>`
     + `${by ? `<p>Made in the run of: ${esc(by)}.</p>` : ""}${people(e)}`
+    + `${e.artifact === "proposal" ? fold("Its fields, as the client "
+      + "reads them", proposalFields(x.record.body)) : ""}`
     + `${fold("What it says, as written", verbatim(x.record.body))}`
     + `${fold("The envelope, whole", verbatim(e))}</details></div>`;
 }
