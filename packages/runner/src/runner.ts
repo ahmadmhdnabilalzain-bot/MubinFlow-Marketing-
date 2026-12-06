@@ -5,7 +5,7 @@ import {
   marketingGuard, marketingOk, marketingParse, marketingRefuse,
   type MarketingClock, type MarketingRunner,
 } from "@payroll/marketing/marketing";
-import { readAgentFile, type AgentFile } from "./agent-file";
+import { readAgentFile, type AgentFile } from "./definition";
 import { PackAccess } from "./packs";
 import { buildSystemPrompt, buildTaskMessage } from "./prompt";
 import { scrub, scrubText } from "./scrub";
@@ -97,6 +97,14 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
         if (e.kind === "message") {
           record({ kind: "message", at: new Date().toISOString(),
             role: "assistant", text: e.text });
+        } else if (e.kind === "init") {
+          record({ kind: "message", at: new Date().toISOString(),
+            role: "system", text: e.text });
+        } else if (e.kind === "unreached") {
+          record({ kind: "tool", at: new Date().toISOString(), id: 0,
+            name: e.name, input: e.input, answer: e.answer,
+            accepted: false, refusal: "refused by the client before the "
+              + "host", ms: 0, images: [] });
         } else if (e.kind === "native") {
           record({ kind: "tool", at: new Date().toISOString(), id: 0,
             name: e.name, input: e.input, answer: e.answer,

@@ -146,6 +146,37 @@ describe("the run", () => {
     expect(r.ok && r.run).toMatchObject({ state: "failed" });
     expect(r.ok && r.run.errorData).toContain("limit:");
   });
+  it("keeps where a picture is, not its bytes", async () => {
+    const s = scripted(async (r) => { await r.dispatch("platform_read",
+      {}); });
+    const { runner, events } = make(s);
+    await runner.run(TASK.client, { task: TASK, tools: fakeHost(() => ({
+      images: [{ path: "/tmp/f1.png", mediaType: "image/png" }] })).host });
+    const t = events.find((e) => e.kind === "tool");
+    expect(t?.kind === "tool" && t.images).toEqual(["/tmp/f1.png"]);
+  });
+  it("stops the session when a turn report passes the limit",
+    async () => {
+      let stopped = false;
+      const s = scripted(async (r) => {
+        r.emit({ kind: "turn", turns: 99, costMicros: 0, usage: END.usage });
+        stopped = r.signal.aborted;
+        return { reason: "aborted" as const, turns: 99 };
+      });
+      const { runner } = make(s);
+      const r = await runner.run(TASK.client, { task: TASK,
+        tools: fakeHost().host });
+      expect(stopped).toBe(true);
+      expect(r.ok && r.run.state).toBe("failed");
+    });
+  it("records what the client started with", async () => {
+    const s = scripted(async (r) => {
+      r.emit({ kind: "init", text: "session started with {}" });
+    });
+    const { runner, events } = make(s);
+    await runner.run(TASK.client, { task: TASK, tools: fakeHost().host });
+    expect(events[1]).toMatchObject({ kind: "message", role: "system" });
+  });
   it("turns a session that throws into a failed run", async () => {
     const { runner } = make({ run: async () => { throw new Error("x"); } });
     const r = await runner.run(TASK.client, { task: TASK,

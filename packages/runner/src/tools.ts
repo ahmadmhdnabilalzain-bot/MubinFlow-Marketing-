@@ -3,7 +3,7 @@
 // custom tool to the tool host, and records each call.
 import type { MarketingToolName } from "@payroll/contract";
 import type { MarketingToolHost } from "@payroll/marketing/marketing";
-import type { AgentFile } from "./agent-file";
+import type { AgentFile } from "./definition";
 import { PackAccess, PackRefusal } from "./packs";
 import { asData } from "./prompt";
 import { scrub, scrubText } from "./scrub";

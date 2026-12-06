@@ -41,6 +41,8 @@ export type ToolReply = {
 export type SessionEvent =
   | { kind: "message"; text: string }
   | { kind: "turn"; turns: number; usage: RunUsage; costMicros: number }
+  | { kind: "init"; text: string }
+  | { kind: "unreached"; name: string; input: unknown; answer: string }
   | { kind: "native"; name: "web_search" | "web_fetch"; input: unknown;
     answer: string };
 

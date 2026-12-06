@@ -5,7 +5,7 @@ import path from "node:path";
 import type { MarketingTask } from "@payroll/contract";
 import { marketingGulfDate } from "@payroll/marketing/marketing";
 import { parse } from "yaml";
-import { splitFront, type AgentFile } from "./agent-file";
+import { splitFront, type AgentFile } from "./definition";
 
 /** The `name` and `description` of a pack's SKILL.md. */
 export function packCard(dir: string): { name: string;

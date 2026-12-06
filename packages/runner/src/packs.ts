@@ -5,7 +5,7 @@ import {
   existsSync, lstatSync, readdirSync, readFileSync, realpathSync,
 } from "node:fs";
 import path from "node:path";
-import type { AgentPack } from "./agent-file";
+import type { AgentPack } from "./definition";
 
 const MAX_BYTES = 200_000;
 const MAX_HITS = 100;
@@ -100,7 +100,7 @@ export class PackAccess {
   /** Lines matching a regular expression, in one pack or all. */
   grep(pattern: string, where?: string): string[] {
     let re: RegExp;
-    try { re = new RegExp(pattern, "i"); } catch {
+    try { re = new RegExp(pattern.replace(/^\(\?i\)/, ""), "i"); } catch {
       throw new PackRefusal("the pattern is not a regular expression");
     }
     const ids = where ? [this.resolve(where).pack] : this.ids();

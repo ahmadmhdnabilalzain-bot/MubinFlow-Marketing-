@@ -38,6 +38,9 @@ describe("packs", () => {
     expect(p.grep("alpha")).toEqual(["a/sub/x.md:1:alpha beta"]);
     expect(p.grep("secret")).toEqual([]);
   });
+  it("takes a leading (?i) flag in a pattern", () => {
+    expect(rig().grep("(?i)ALPHA")).toEqual(["a/sub/x.md:1:alpha beta"]);
+  });
   it("turns globs into expressions", () => {
     expect(globToRegExp("a/*.md").test("a/b/c.md")).toBe(false);
     expect(globToRegExp("a/**/c.md").test("a/b/c.md")).toBe(true);

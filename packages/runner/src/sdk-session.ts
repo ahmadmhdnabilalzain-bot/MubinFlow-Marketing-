@@ -2,29 +2,21 @@
 // given no default prompt, no settings, no memory, no plugins and no
 // built-in tool except the web tools the agent's file enables. Every
 // other tool is an in-process one that calls `dispatch`.
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { query, type Options } from "@anthropic-ai/claude-agent-sdk";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import {
-  createSdkMcpServer, query, tool, type Options,
-} from "@anthropic-ai/claude-agent-sdk";
-import { z } from "zod";
+  CallToolRequestSchema, ListToolsRequestSchema,
+} from "@modelcontextprotocol/sdk/types.js";
+import { cleanEnv } from "./env";
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest, ToolReply,
 } from "./types";
 
 const SERVER = "agent";
 const NATIVE = { web_search: "WebSearch", web_fetch: "WebFetch" } as const;
-
-/** The input schema of a tool as a zod shape, property by property. */
-function shapeOf(schema: Record<string, unknown>): z.ZodRawShape {
-  const props = (schema["properties"] ?? {}) as Record<string, unknown>;
-  const need = new Set((schema["required"] ?? []) as string[]);
-  return Object.fromEntries(Object.entries(props).map(([k, v]) => {
-    const z1 = z.fromJSONSchema(v as never) as z.ZodType;
-    return [k, need.has(k) ? z1 : z1.optional()];
-  }));
-}
 
 function content(r: ToolReply) {
   const out: ({ type: "text"; text: string } | { type: "image";
@@ -44,13 +36,38 @@ function usageOf(u: Record<string, number> | undefined): RunUsage {
     cachedTokens: u?.["cache_read_input_tokens"] ?? 0 };
 }
 
-function options(r: SessionRequest): Options {
-  const server = createSdkMcpServer({ name: SERVER,
-    tools: r.tools.map((t) => tool(t.name, t.description,
-      shapeOf(t.inputSchema), async (input) => {
-        const reply = await r.dispatch(t.name, input);
-        return { content: content(reply) };
-      })) });
+/** An in-process tool server that shows the model each tool's JSON
+ * schema exactly as the agent's file gives it and checks nothing
+ * itself: every call, valid or not, reaches `dispatch` and the host,
+ * so every call is recorded and the host alone judges its shape. */
+function toolServer(r: SessionRequest, seen: string[]): McpServer {
+  const mcp = new McpServer({ name: SERVER, version: "1.0.0" });
+  mcp.server.registerCapabilities({ tools: {} });
+  mcp.server.setRequestHandler(ListToolsRequestSchema, async () => ({
+    tools: r.tools.map((t) => ({ name: t.name,
+      description: t.description,
+      inputSchema: { type: "object" as const, ...t.inputSchema } })) }));
+  mcp.server.setRequestHandler(CallToolRequestSchema, async (req) => {
+    seen.push(keyOf(req.params.name, req.params.arguments));
+    const reply = await r.dispatch(req.params.name, req.params.arguments);
+    return { content: content(reply) };
+  });
+  return mcp;
+}
+
+/** A call's identity, with keys in order, to match a call the model
+ * made with the call the server received. */
+export function keyOf(name: string, input: unknown): string {
+  const sort = (v: unknown): unknown => Array.isArray(v) ? v.map(sort)
+    : v && typeof v === "object" ? Object.fromEntries(Object.entries(v)
+      .sort(([a], [b]) => a < b ? -1 : 1).map(([k, x]) => [k, sort(x)]))
+      : v;
+  return `${name}\u0000${JSON.stringify(sort(input ?? {}))}`;
+}
+
+function options(r: SessionRequest, seen: string[]): Options {
+  const server = { type: "sdk" as const, name: SERVER,
+    instance: toolServer(r, seen) };
   const ctl = new AbortController();
   r.signal.addEventListener("abort", () => ctl.abort());
   const nat = r.native.map((n) => NATIVE[n]);
@@ -59,62 +76,114 @@ function options(r: SessionRequest): Options {
   mcpServers: { [SERVER]: server }, strictMcpConfig: true,
   allowedTools: [...nat, ...r.tools.map((t) => `mcp__${SERVER}__${t.name}`)],
   permissionMode: "dontAsk", settingSources: [], persistSession: false,
+  skills: [], agents: {}, settings: { disableBundledSkills: true },
   maxTurns: r.limits.maxTurns,
   maxBudgetUsd: r.limits.maxCostMicros / 1e6, abortController: ctl };
 }
 
+type Msg = Record<string, any>;
+type Native = "web_search" | "web_fetch";
+
+/** Follows the SDK's messages: what the model said, which calls it
+ * made and which of them never reached the tool server. */
+export class Follow {
+  turns = 0;
+  end: SessionEnd = { reason: "error", turns: 0, costMicros: 0,
+    usage: usageOf(undefined), error: "no result" };
+  private native = new Map<string, { n: Native; input: unknown }>();
+  private mine = new Map<string, { name: string; input: unknown }>();
+
+  constructor(private r: SessionRequest, private seen: string[]) {}
+
+  assistant(msg: Msg): void {
+    this.turns += 1;
+    for (const b of msg["message"].content as Msg[]) {
+      if (b["type"] === "text" && b["text"]) {
+        this.r.emit({ kind: "message", text: b["text"] });
+      } else if (b["type"] === "tool_use") this.call(b);
+    }
+    this.r.emit({ kind: "turn", turns: this.turns, costMicros: 0,
+      usage: usageOf(undefined) });
+  }
+
+  private call(b: Msg): void {
+    const n = Object.entries(NATIVE).find(([, v]) => v === b["name"])?.[0];
+    if (n) this.native.set(b["id"], { n: n as Native, input: b["input"] });
+    const pre = `mcp__${SERVER}__`;
+    if (String(b["name"]).startsWith(pre)) {
+      this.mine.set(b["id"], { name: String(b["name"]).slice(pre.length),
+        input: b["input"] });
+    }
+  }
+
+  user(msg: Msg): void {
+    const parts = msg["message"]?.content;
+    for (const b of Array.isArray(parts) ? parts as Msg[] : []) {
+      if (b["type"] !== "tool_result") continue;
+      const id = b["tool_use_id"];
+      const m = this.mine.get(id);
+      if (m) this.reached(m, b["content"]);
+      const n = this.native.get(id);
+      if (n) this.r.emit({ kind: "native", name: n.n, input: n.input,
+        answer: JSON.stringify(b["content"]).slice(0, 20_000) });
+    }
+  }
+
+  private reached(m: { name: string; input: unknown }, c: unknown): void {
+    const at = this.seen.indexOf(keyOf(m.name, m.input));
+    if (at >= 0) this.seen.splice(at, 1);
+    else this.r.emit({ kind: "unreached", name: m.name, input: m.input,
+      answer: JSON.stringify(c).slice(0, 5000) });
+  }
+
+  /** What the client says it started with: the evidence that no
+   * other tool, skill, plugin or server was there. */
+  init(msg: Msg): void {
+    const keep = ["tools", "mcp_servers", "skills", "plugins", "agents",
+      "slash_commands", "model", "permissionMode", "apiKeySource"];
+    this.r.emit({ kind: "init", text: `session started with ${JSON
+      .stringify(Object.fromEntries(keep.map((k) => [k, msg[k]])))}` });
+  }
+
+  result(msg: Msg): void {
+    const sub = msg["subtype"] as string;
+    const reason = sub === "success" ? "finished"
+      : sub === "error_max_turns" ? "max-turns"
+        : sub === "error_max_budget_usd" ? "max-cost" : "error";
+    this.end = { reason, turns: msg["num_turns"] ?? this.turns,
+      costMicros: Math.round((msg["total_cost_usd"] ?? 0) * 1e6),
+      usage: usageOf(msg["usage"]),
+      ...(sub === "success" ? {} : { error: sub }) };
+  }
+}
+
 /** A model session over the Claude Agent SDK. */
-export function sdkSession(exe?: string): ModelSession {
+export function sdkSession(exe?: string,
+  extraEnv: Record<string, string> = {}): ModelSession {
   return { async run(r: SessionRequest): Promise<SessionEnd> {
-    let turns = 0;
-    const names = new Map<string, "web_search" | "web_fetch">();
-    const open = new Map<string, unknown>();
-    let end: SessionEnd = { reason: "error", turns: 0, costMicros: 0,
-      usage: usageOf(undefined), error: "no result" };
+    const seen: string[] = [];
+    const f = new Follow(r, seen);
+    const home = mkdtempSync(path.join(tmpdir(), "runner-home-"));
+    const env = cleanEnv(process.env, { HOME: home,
+      CLAUDE_CONFIG_DIR: home, ...extraEnv });
     const q = query({ prompt: r.first, options: {
-      ...options(r), ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
+      ...options(r, seen), env,
+      ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
     try {
       for await (const m of q) {
-        const msg = m as Record<string, any>;
-        if (msg["type"] === "assistant") {
-          turns += 1;
-          for (const b of msg["message"].content as any[]) {
-            if (b.type === "text" && b.text) {
-              r.emit({ kind: "message", text: b.text });
-            } else if (b.type === "tool_use") {
-              const n = Object.entries(NATIVE).find(([, v]) =>
-                v === b.name)?.[0] as "web_search" | "web_fetch" | undefined;
-              if (n) { names.set(b.id, n); open.set(b.id, b.input); }
-            }
-          }
-          r.emit({ kind: "turn", turns, costMicros: 0,
-            usage: usageOf(undefined) });
-        } else if (msg["type"] === "user") {
-          const parts = msg["message"]?.content;
-          for (const b of Array.isArray(parts) ? parts : []) {
-            const n = names.get(b.tool_use_id);
-            if (b.type === "tool_result" && n) {
-              r.emit({ kind: "native", name: n, input: open.get(
-                b.tool_use_id), answer: JSON.stringify(b.content)
-                .slice(0, 20_000) });
-            }
-          }
-        } else if (msg["type"] === "result") {
-          const cost = Math.round((msg["total_cost_usd"] ?? 0) * 1e6);
-          const sub = msg["subtype"] as string;
-          end = { turns: msg["num_turns"] ?? turns, costMicros: cost,
-            usage: usageOf(msg["usage"]),
-            reason: sub === "success" ? "finished"
-              : sub === "error_max_turns" ? "max-turns"
-                : sub === "error_max_budget_usd" ? "max-cost" : "error",
-            ...(sub === "success" ? {} : { error: sub }) };
+        const t = (m as Msg)["type"];
+        if (t === "assistant") f.assistant(m as Msg);
+        else if (t === "user") f.user(m as Msg);
+        else if (t === "result") f.result(m as Msg);
+        else if (t === "system" && (m as Msg)["subtype"] === "init") {
+          f.init(m as Msg);
         }
       }
     } catch (e) {
-      if (r.signal.aborted) end = { ...end, reason: "aborted" };
-      else end = { ...end, reason: "error",
+      f.end = { ...f.end, reason: r.signal.aborted ? "aborted" : "error",
         error: e instanceof Error ? e.message : "failed" };
     }
-    return end;
+    rmSync(home, { recursive: true, force: true });
+    return f.end;
   } };
 }
