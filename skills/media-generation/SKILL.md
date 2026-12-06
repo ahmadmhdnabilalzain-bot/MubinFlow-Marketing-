@@ -52,9 +52,13 @@ absent report holds the piece (judging.md).
 
 ## Operating principles
 
-1. Decide first whether to generate at all. If a template render
-   from the client's own pictures does the job, do that
-   (fallbacks.md).
+1. Fill the route table first (route-decision.md): what the piece
+   must show against what exists. A product, food or place piece is
+   never drawn wholly in code unless illustration is the brand's
+   documented style, and never made from a description: with no
+   usable picture it is held and the client is asked for pictures.
+   If a template render from the client's pictures does the job, do
+   that (fallbacks.md).
 2. Never ask a model for words, logos or Arabic lettering. The
    renderer lays them on from the client's files, so leave clean
    space (never-in-a-request.md).
@@ -70,17 +74,13 @@ absent report holds the piece (judging.md).
    (judging.md).
 8. If the cause of a failure is the model, change the model, not the
    wording (second-attempt.md).
-9. Parameters come from the host's list for the model; the dated
-   list in this pack is the fallback, and every costly default is
-   set explicitly (model-parameters.md).
-10. Prices and the cost rule live in the product, not here.
+9. Parameters come from the host's list; set every costly default
+   explicitly (model-parameters.md). Prices are not here.
 
 ## Definition of done
 
 A request sheet ([request-sheet.md](request-sheet.md)) exists for every
-piece: its steps, worst-case calls and estimate, then per attempt the
-model, mode, references, request text, size, length, key, what
-changed, result, evidence and the items a person confirmed.
+piece, with its steps, worst case, route table and evidence.
 
 ## Acting alone
 
@@ -101,6 +101,19 @@ changed, result, evidence and the items a person confirmed.
   steps, what counts, the ceiling, keys and retention.
 - [Model parameters, dated](model-parameters.md): read when filling
   any field of a request, and to see defaults, limits and seeds.
+- [The route decision](route-decision.md): read before anything is
+  generated, to fill the route table and to ask a client for pictures.
+- [Product fidelity](product-fidelity.md): read when a pack, label or
+  logo appears in a generated picture or clip.
+- [Shots by category: food, beauty, fashion](shot-library-products.md):
+  read when planning shots for those categories.
+- [Shots by category: property, service, restaurant](shot-library-places.md):
+  read when planning shots for those categories.
+- [Sound is half the piece](sound-finish.md): read when a piece needs
+  its sound layers, per category.
+- [Studying leaders](reference-method.md): read before the first
+  request and after the render, for the reference sheet and the
+  side-by-side.
 - [Choosing a model and mode](choosing-models.md): read when a shot
   needs a model, or a retry may need another.
 - [Requests for still pictures](still-requests.md): read when a
