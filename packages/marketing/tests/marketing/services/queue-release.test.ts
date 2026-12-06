@@ -165,6 +165,7 @@ describe("withdrawing", () => {
     const out: any = await r.queue.release(own(r, a));
     const g: any = await r.host.ports.store.get(r.client, "action", a.id);
     await r.host.ports.store.replace(r.client, "action", { ...a,
+      allowedBy: { by: "person", release: out.releases[0] },
       state: "leased", leaseUntil: "2026-12-06T09:30:00Z" }, g.version);
     expect(await r.queue.withdraw({ session: r.owner, client: r.client,
       release: out.releases[0], action: a.id }))

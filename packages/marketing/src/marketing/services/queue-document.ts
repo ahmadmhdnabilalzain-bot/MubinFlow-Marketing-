@@ -8,6 +8,7 @@ import {
   type MarketingMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
+import { marketingFindDocument, marketingMajorOf } from "./queue-docs";
 import {
   marketingActRefuse, type MarketingActAnswer,
 } from "./queue-types";
@@ -16,29 +17,29 @@ import {
 export type MarketingDocumentArgs = {
   client: string; signer: MarketingSigner; today: string;
   artifact: string; version: number; proof: string;
+  period?: string | undefined; key?: string | undefined;
 };
-type Key = Pick<MarketingDocumentArgs, "artifact" | "version">;
-const keyOf = (k: Key) => `${k.artifact}/${k.version}`;
 
 type Made = { level: 0 | 1 | 2; records: MarketingStandingRelease[] };
 
 async function applied(s: MarketingStoreOps, a: MarketingDocumentArgs,
   make: (d: Made) => MarketingMove[]):
   Promise<MarketingActAnswer<{ status: string }>> {
-  const doc = await s.get(a.client, "document", keyOf(a));
+  const doc = await marketingFindDocument(s, a.client, a);
   const sw = await s.get(a.client, "switch", a.client);
   const st = await s.list(a.client, "standing-release");
-  if (!doc.ok) return marketingActRefuse("not-found", "no such document");
-  if (!sw.ok || !st.ok) {
+  const all = await s.list(a.client, "document");
+  if (!doc.ok) return doc;
+  if (!sw.ok || !st.ok || !all.ok) {
     return marketingActRefuse("facts-missing", "the switch is unread");
   }
-  let env = doc.record.envelope;
+  const held = doc.found;
+  const major = marketingMajorOf(all.records.map((x) => x.record));
+  let env = held.record.envelope;
   const records = st.records.map((x) => x.record);
   for (const move of make({ level: sw.record.level, records })) {
     const r = marketingApplyMove(env, move, { today: a.today,
-      // contract: missing. Whether a strategy is major is not stored
-      // with it; true asks for the approval, the safe way.
-      major: true, newerSignedOff: false,
+      major, newerSignedOff: false,
       ...standingFor(records, move) });
     if (!r.ok) {
       return marketingActRefuse("rule-refused", `${r.code}: ${r.message}`);
@@ -46,7 +47,7 @@ async function applied(s: MarketingStoreOps, a: MarketingDocumentArgs,
     env = r.envelope;
   }
   const w = await s.replace(a.client, "document",
-    { ...doc.record, envelope: env }, doc.version);
+    { ...held.record, envelope: env }, held.version);
   return w.ok ? marketingOk({ status: env.status })
     : marketingActRefuse("store-failed", w.message);
 }

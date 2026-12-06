@@ -12,6 +12,7 @@ import {
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
+import { marketingFindDocument } from "./queue-docs";
 import {
   marketingApproveDocument, marketingReleaseDocument,
 } from "./queue-document";
@@ -56,7 +57,7 @@ async function lift(s: MarketingStoreOps, a: MarketingPlanApproval,
     fresh: false });
   const sw = { ...got.record, planApproved: true,
     level: marketingLevelOf({ ...got.record, planApproved: true }),
-    changedBy: a.approvedBy, changedAt: now };
+    changedBy: a.approvedBy, changed: "plan" as const, changedAt: now };
   const w = await s.replace(a.client, "switch", sw, got.version);
   return w.ok ? marketingOk({ sw, fresh: true })
     : marketingActRefuse("store-failed", w.message);
@@ -66,13 +67,13 @@ async function documents(s: MarketingStoreOps, a: MarketingPlanApproval,
   today: string): Promise<MarketingActAnswer<{ moved: string[] }>> {
   const moved: string[] = [];
   for (const ref of a.documents) {
-    const doc = await s.get(a.client, "document",
-      `${ref.artifact}/${ref.version}`);
-    if (!doc.ok) return marketingActRefuse("not-found", "a document is gone");
-    const env = doc.record.envelope;
+    const doc = await marketingFindDocument(s, a.client,
+      { ...ref, period: a.period });
+    if (!doc.ok) return doc;
+    const env = doc.found.record.envelope;
     if (env.status === "released" || env.status === "superseded") continue;
     const args = { client: a.client, signer: a.approvedBy, today,
-      artifact: ref.artifact, version: ref.version,
+      artifact: ref.artifact, version: ref.version, period: a.period,
       proof: `plan ${a.id} approved by ${a.approvedBy.userId}` };
     const row = marketingLifecycleRow(ref.artifact);
     if (row?.clientApproval !== "none" && !env.clientApproval

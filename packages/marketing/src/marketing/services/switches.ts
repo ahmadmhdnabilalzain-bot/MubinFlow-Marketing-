@@ -47,15 +47,9 @@ export type MarketingSwitches = ReturnType<typeof marketingSwitches>;
 
 /** What a change of the switch record needs. */
 type Change = { client: string; signer: MarketingSigner; now: string;
-  today: string; edit: (sw: MarketingSwitch) => Partial<MarketingSwitch> |
+  today: string; changed: "review" | "pause" | "resume";
+  edit: (sw: MarketingSwitch) => Partial<MarketingSwitch> |
   null };
-
-// contract: missing. The switch record names only the client owner as
-// the one who changed it, while the operator may pause and resume: an
-// operator's change leaves the owner's name in `changedBy` and is told
-// by the pause itself (`by`) and by the audit entry.
-const changer = (sw: MarketingSwitch, who: MarketingSigner) =>
-  who.role === "client-owner" ? who : sw.changedBy;
 
 async function change(s: MarketingStoreOps, o: MarketingPlanOptions,
   c: Change): Promise<Said> {
@@ -71,7 +65,7 @@ async function change(s: MarketingStoreOps, o: MarketingPlanOptions,
     planApproved: next.planApproved }, o);
   if (!moved.ok) return moved;
   const w = await s.replace(c.client, "switch", { ...next, level,
-    changedBy: changer(got.record, c.signer), changedAt: c.now },
+    changedBy: c.signer, changed: c.changed, changedAt: c.now },
   got.version);
   return w.ok ? marketingOk({ level, already: false })
     : marketingActRefuse("store-failed", w.message);
@@ -86,7 +80,9 @@ async function run(p: Ports, o: MarketingPlanOptions, client: string,
   if (!seat.ok) return seat;
   if (!day.ok) return marketingActRefuse("no-clock", day.message);
   const tx = await p.store.transaction(client, (s) => change(s, o,
-    { client, signer: seat.signer, now: seat.now, today: day.date, edit }));
+    { client, signer: seat.signer, now: seat.now, today: day.date, edit,
+      changed: kind.startsWith("review") ? "review"
+        : kind as "pause" | "resume" }));
   if (!tx.ok) return tx as never;
   const level = (tx as unknown as { level: 0 | 1 | 2 }).level;
   const already = (tx as unknown as { already: boolean }).already;

@@ -10,10 +10,6 @@ import {
   type MarketingActPorts,
 } from "./queue-types";
 
-// contract: missing. The most actions in one batch, until an operator
-// setting gives it.
-/** The most actions one batch holds. */
-export const MARKETING_BATCH_MAX = 50;
 type Ports = Pick<MarketingActPorts, "clock">;
 const OPEN = ["stored", "held"];
 
@@ -23,7 +19,7 @@ const dayOf = (t: string) => t.slice(0, 10);
  * the caller's transaction. */
 export async function marketingBatchOpenStep(
   s: MarketingStoreOps, ports: Ports, a: { client: string; from: string;
-    to: string; now: string },
+    to: string; now: string; max: number },
 ): Promise<MarketingActAnswer<{ batch: MarketingBatch }>> {
   const l = await s.list(a.client, "action", (x) => x.payload.type
     === "post" && OPEN.includes(x.state) && dayOf(x.dueAt) >= a.from
@@ -40,9 +36,9 @@ export async function marketingBatchOpenStep(
   if (waits.length === 0) {
     return marketingActRefuse("not-found", "no post waits for release");
   }
-  if (waits.length > MARKETING_BATCH_MAX) {
+  if (waits.length > a.max) {
     return marketingActRefuse("batch-too-big",
-      `a batch holds at most ${MARKETING_BATCH_MAX} actions`);
+      `a batch holds at most ${a.max} actions`);
   }
   return keep(s, a, waits);
 }
@@ -62,7 +58,7 @@ async function keep(s: MarketingStoreOps, a: { client: string;
 /** Releases every action of a batch as it was shown, or none. */
 export async function marketingBatchReleaseStep(
   s: MarketingStoreOps, ports: Ports, a: { client: string;
-    signer: MarketingSigner; now: string; batch: string;
+    signer: MarketingSigner; now: string; batch: string; max: number;
     shown: readonly { action: string; hash: string }[] },
 ): Promise<MarketingActAnswer<{ releases: string[]; fresh: string[] }>> {
   const b = await s.get(a.client, "batch", a.batch);
@@ -72,7 +68,7 @@ export async function marketingBatchReleaseStep(
   }
   const same = a.shown.length === b.record.items.length
     && a.shown.every((x) => b.record.items.includes(x.action));
-  if (!same || a.shown.length > MARKETING_BATCH_MAX) {
+  if (!same || a.shown.length > a.max) {
     return marketingActRefuse(same ? "batch-too-big" : "batch-changed",
       "the batch is not what was shown");
   }

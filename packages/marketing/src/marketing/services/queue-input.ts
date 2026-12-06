@@ -21,7 +21,7 @@ export const MarketingQueueIn = z.strictObject({
   session, client: client.optional() });
 /** One or more actions released, each as it was shown (by its hash). */
 export const MarketingReleaseIn = z.strictObject({
-  session, client, shown: shown.min(1).max(50) });
+  session, client, shown: shown.min(1).max(200) });
 /** A release withdrawn. */
 export const MarketingWithdrawIn = z.strictObject({
   session, client, release: Id, action: Id });
@@ -35,7 +35,9 @@ export const MarketingBatchReleaseIn = z.strictObject({
 /** A document approved or released by the client. Free: proof. */
 export const MarketingDocumentIn = z.strictObject({
   session, client, artifact: MarketingArtifactId,
-  version: z.number().int().min(1), proof: free(300).optional() });
+  version: z.number().int().min(1), proof: free(300).optional(),
+  period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
+  key: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/).optional() });
 /** A request the client makes in the app. Its words are data. */
 export const MarketingRequestIn = z.strictObject({
   session, client, id: Id, wordsData: marketingData(2000)

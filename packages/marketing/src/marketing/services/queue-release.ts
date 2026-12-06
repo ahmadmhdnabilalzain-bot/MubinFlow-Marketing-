@@ -7,6 +7,7 @@ import {
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingAsked, marketingJudge } from "./queue-judge";
+import { marketingPayloadOf } from "./queue-payload";
 import {
   marketingActRefuse, marketingPersonKind, type MarketingActAnswer,
   type MarketingActPorts,
@@ -31,7 +32,9 @@ async function loadActions(s: MarketingStoreOps, a: MarketingReleaseArgs):
     if (x.client !== a.client) {
       return marketingActRefuse("not-this-client", "another client's");
     }
-    if (x.payload.hash !== p.hash) {
+    const read = await marketingPayloadOf(s, x);
+    if (!read.ok) return read;
+    if (read.carried.hash !== p.hash) {
       return marketingActRefuse("hash-changed",
         "the action changed after it was shown");
     }

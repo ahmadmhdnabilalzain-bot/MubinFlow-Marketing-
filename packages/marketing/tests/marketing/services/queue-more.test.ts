@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingQueue } from "../../../src/marketing";
-import { fx, uid } from "../kit";
+import { marketingPayloadHash } from "@payroll/contract";
+import { action, fx, uid } from "../kit";
 import { peopleRig, plannedRig, storePost } from "./people-kit";
 
 const shown = (a: any) => ({ action: a.id, hash: a.payload.hash });
@@ -18,19 +19,95 @@ describe("the queue shows what was prepared", () => {
       .toBe("Our new date latte is here.");
     expect(q.entries[0].prepared.item).toEqual(a.item);
   });
-  it("shows a task an agent could not finish to the operator", async () => {
+  it("shows a blocked task to the operator, with the reason", async () => {
     const r = await peopleRig();
     const task = { id: uid(70), client: r.client, agent: "copywriter",
-      artifact: "copy-deliverable", todo: "Write the post", builtFrom: [],
-      period: "2026-12", state: "waiting-for-person",
-      createdAt: "2026-12-06T09:00:00Z" };
-    await r.host.ports.store.create(r.client, "task", task);
+      artifact: "copy-deliverable", step: "write", version: 1,
+      todo: "Write the post", builtFrom: [], period: "2026-12",
+      state: "blocked", blockedReason: "no-progress",
+      blockedAt: "2026-12-06T09:30:00Z", createdAt: "2026-12-06T09:00:00Z" };
+    const made = await r.host.ports.store.create(r.client, "task", task);
+    expect(made.ok).toBe(true);
     const op: any = await r.queue.list({ session: r.operator });
-    expect(op.entries.map((e: any) => [e.kind, e.id, e.for, e.canAct]))
-      .toEqual([["blocked-task", task.id, "operator", true]]);
+    expect(op.entries.map((e: any) => [e.kind, e.id, e.for, e.canAct,
+      e.why.code])).toEqual([["blocked-task", task.id, "operator", true,
+      "no-progress"]]);
+    expect(op.entries[0].why.message).toContain("no-progress");
     const mine: any = await r.queue.list({ session: r.owner });
     expect(mine.entries[0].canAct).toBe(false);
   });
+  it("lists only what awaits a person, is held or is flagged", async () => {
+    const r = await peopleRig();
+    const a = await storePost(r, 1, { allowedBy: { by: "standing",
+      record: "demo-bakery-2026-12-released-content-calendar" } });
+    const q: any = await r.queue.list({ session: r.owner });
+    expect(q.entries).toEqual([]);
+    const g: any = await r.host.ports.store.get(r.client, "action", a.id);
+    await r.host.ports.store.replace(r.client, "action",
+      { ...a, state: "held" }, g.version);
+    expect(((await r.queue.list({ session: r.owner })) as any).entries)
+      .toHaveLength(1);
+  });
+});
+
+describe("a payload kept in the payload collection", () => {
+  async function reply(r: any, n: number, keep = true, hash?: string) {
+    const body = { type: "reply", conversation: uid(80 + n),
+      words: "Thank you for asking.", replyClass: "opening-hours" };
+    const h = marketingPayloadHash("reply", body);
+    const ref = { type: "reply", ref: uid(90 + n), hash: hash ?? h };
+    if (keep) {
+      const w = await r.host.ports.store.create(r.client, "payload",
+        { client: r.client, ref: { ...ref, hash: h }, body });
+      if (!w.ok) throw new Error(w.message);
+    }
+    const a = action(n, r.client, { classId: "send-reply-in-listed-classes",
+      agent: "social-media-manager", payload: ref, platform: "instagram",
+      item: { type: "reply-class", id: "opening-hours" },
+      carriesArabic: false, allowedBy: { by: "awaiting", person: "client" } });
+    const w = await r.host.ports.store.create(r.client, "action", a);
+    if (!w.ok) throw new Error(w.message);
+    return { a, body, h };
+  }
+  const setReplies = async (r: any) => {
+    const s: any = await r.host.ports.store.get(r.client, "settings",
+      r.client);
+    await r.host.ports.store.replace(r.client, "settings",
+      { ...s.record, replies: "agents" }, s.version);
+  };
+  it("shows the stored body and releases against its hash", async () => {
+    const r = await peopleRig();
+    await setReplies(r);
+    const { a, body, h } = await reply(r, 5);
+    const q: any = await r.queue.list({ session: r.owner });
+    expect(q.entries[0].prepared.payloadRecord).toEqual(body);
+    const out: any = await r.queue.release({ session: r.owner,
+      client: r.client, shown: [{ action: a.id, hash: h }] });
+    expect(out.ok).toBe(true);
+    const l: any = await r.host.ports.store.list(r.client, "release");
+    expect(l.records[0].record.actions[0].payloadHash).toBe(h);
+    const kept: any = await r.host.ports.store.get(r.client, "action", a.id);
+    expect(kept.record.allowedBy).toEqual({ by: "awaiting",
+      person: "client" });
+  });
+  it("is not judged when the body is not stored", async () => {
+    const r = await peopleRig();
+    await setReplies(r);
+    const { a, h } = await reply(r, 6, false);
+    expect(await r.queue.release({ session: r.owner, client: r.client,
+      shown: [{ action: a.id, hash: h }] }))
+      .toMatchObject({ ok: false, code: "facts-missing" });
+  });
+  it("is refused when the action and the stored body disagree",
+    async () => {
+      const r = await peopleRig();
+      await setReplies(r);
+      const { a } = await reply(r, 7, true, marketingPayloadHash("reply",
+        { other: 1 }));
+      expect(await r.queue.release({ session: r.owner, client: r.client,
+        shown: [{ action: a.id, hash: a.payload.hash }] }))
+        .toMatchObject({ ok: false, code: "hash-changed" });
+    });
 });
 
 describe("failing closed", () => {

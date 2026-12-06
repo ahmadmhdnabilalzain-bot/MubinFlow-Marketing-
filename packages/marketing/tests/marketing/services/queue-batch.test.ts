@@ -60,9 +60,9 @@ describe("batches", () => {
       client: r.client, batch: batch.id, shown: posts.slice(0, 2).map(pair) });
     expect(out).toMatchObject({ ok: false, code: "batch-changed" });
   });
-  it("refuses a batch above the size", async () => {
-    const r = await peopleRig();
-    for (let n = 1; n <= 51; n++) await storePost(r, n);
+  it("refuses a batch above the operator's batch size", async () => {
+    const r = await peopleRig({ batchMax: 2 });
+    for (let n = 1; n <= 3; n++) await storePost(r, n);
     const out = await r.queue.openBatch({ session: r.owner,
       client: r.client, from: "2026-12-06", to: "2026-12-08" });
     expect(out).toMatchObject({ ok: false, code: "batch-too-big" });
@@ -164,8 +164,8 @@ describe("a client's request", () => {
       duplicate: true });
     const l: any = await r.host.ports.store.list(r.client, "client-request");
     expect(l.records).toHaveLength(1);
-    expect(l.records[0].record).toMatchObject({ kind: "client-request",
-      wordsData: "Please add a Ramadan offer" });
+    expect(l.records[0].record).toMatchObject({
+      wordsData: "Please add a Ramadan offer", by: { userId: "u-member-1" } });
   });
   it("is refused to the operator, to a card number and to a taken id",
     async () => {

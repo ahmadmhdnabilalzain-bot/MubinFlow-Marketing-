@@ -3,7 +3,9 @@
 // releases built straight through the Store with the contract's
 // shapes (M2a stores the real ones), and the three services.
 import { readFileSync } from "node:fs";
-import { marketingPayloadHash } from "@payroll/contract";
+import {
+  MARKETING_LIFECYCLE, marketingPayloadHash,
+} from "@payroll/contract";
 import { marketingPlan, marketingQueue, marketingSwitches } from
   "../../../src/marketing";
 import { action, uid } from "../kit";
@@ -42,10 +44,15 @@ export function document(name: string, client: string, more = {}) {
     signOff: env.signOff && { ...env.signOff, date: day },
     approval: undefined, ...more };
   if (envelope.approval === undefined) delete envelope.approval;
+  const cadence = (MARKETING_LIFECYCLE as any)[name]?.cadence;
   const body: any = d.body;
   // the fixture's rules send alone, which only a level 2 release may
   if (name === "community-rules") body.machineBoundaries.sendAlone = [];
-  return { client, envelope, body };
+  return { client, envelope, body,
+    ...(cadence === "once" ? {} : { period: "2026-12" }),
+    ...(cadence === "weekly" ? { key: "2026-W49" } : {}),
+    ...(["on-event", "per-campaign"].includes(cadence)
+      ? { key: "campaign-1" } : {}) };
 }
 
 /** Stores the plan screen's documents, signed off. */
@@ -67,8 +74,7 @@ export async function storePost(r: Rig, n: number, more = {}) {
   platform: "instagram", item: { type: "calendar-slot", id: `slot-${n}` },
   carriesArabic: false, dueAt: "2026-12-08T06:00:00Z",
   notAfter: "2026-12-08T18:00:00Z", idempotencyKey: `key-post-${n}-demo`,
-  allowedBy: { by: "standing",
-    record: "demo-bakery-2026-12-released-content-calendar" }, ...more });
+  allowedBy: { by: "awaiting", person: "client" }, ...more });
   const w = await r.host.ports.store.create(r.client, "action", a);
   if (!w.ok) throw new Error(w.message);
   return a;

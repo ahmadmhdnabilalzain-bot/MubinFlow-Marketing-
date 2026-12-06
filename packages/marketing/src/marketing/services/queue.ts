@@ -51,7 +51,7 @@ export function marketingQueue(
     /** The posts due in a window gathered into one batch. */
     openBatch: guard((i) => openBatch(ports, settings, i)),
     /** A batch released as shown: every action, or none. */
-    releaseBatch: guard((i) => releaseBatch(ports, i)),
+    releaseBatch: guard((i) => releaseBatch(ports, settings, i)),
     /** The client's approval of a signed-off document. */
     approveDocument: guard((i) => document(ports, i, false)),
     /** The client's release of a document. */
@@ -122,21 +122,25 @@ async function openBatch(p: Ports,
   const w = windowOf(day.date, (await settings()).batchWindowDays,
     i.from, i.to);
   if (w.to < w.from) return marketingActRefuse("bad-input", "dates");
+  const max = (await settings()).batchMax;
   const tx = await p.store.transaction(i.client, (s) =>
-    marketingBatchOpenStep(s, p, { client: i.client, now: seat.now, ...w }));
+    marketingBatchOpenStep(s, p, { client: i.client, now: seat.now,
+      max, ...w }));
   return tx.ok ? marketingOk({ batch: (tx as { batch?: object }).batch! })
     : tx as never;
 }
 
-async function releaseBatch(p: Ports, input: unknown):
+async function releaseBatch(p: Ports,
+  settings: () => Promise<MarketingOperatorSettings>, input: unknown):
   Promise<MarketingActAnswer<{ releases: string[]; already: boolean }>> {
   const d = marketingDoor(MarketingBatchReleaseIn, input);
   if (!d.ok) return d;
   const i = d.value;
   const seat = await marketingSeat(p, i.session, i.client, OWNER);
   if (!seat.ok) return seat;
+  const max = (await settings()).batchMax;
   const tx = await p.store.transaction(i.client, (s) =>
-    marketingBatchReleaseStep(s, p, { client: i.client, batch: i.batch,
+    marketingBatchReleaseStep(s, p, { client: i.client, batch: i.batch, max,
       signer: seat.signer, now: seat.now, shown:
       i.shown.map((x) => ({ action: x.action, hash: x.hash })) }));
   if (!tx.ok) return tx as never;
@@ -158,15 +162,18 @@ async function document(p: Ports, input: unknown, releasing: boolean):
   if (!seat.ok) return seat;
   if (!day.ok) return marketingActRefuse("no-clock", day.message);
   const args = { client: i.client, signer: seat.signer, today: day.date,
-    artifact: i.artifact, version: i.version,
+    artifact: i.artifact, version: i.version, period: i.period,
+    key: i.key,
     proof: i.proof ?? `signed in as ${seat.signer.userId}` };
   const tx = await p.store.transaction(i.client, (s) => releasing
     ? marketingReleaseDocument(s, args) : marketingApproveDocument(s, args));
   if (!tx.ok) return tx as never;
   const a = await marketingAuditSigner(p, i.client, seat.signer, seat.now,
     "move", [marketingKeyedId("document", i.client, i.artifact,
-      String(i.version))], marketingKeyedId("audit-document", i.client,
-      i.artifact, String(i.version), releasing ? "release" : "approve"));
+      String(i.version), i.period ?? "-", i.key ?? "-")],
+    marketingKeyedId("audit-document", i.client, i.artifact,
+      String(i.version), i.period ?? "-", i.key ?? "-",
+      releasing ? "release" : "approve"));
   return a.ok ? marketingOk({ status: (tx as { status?: string }).status! })
     : a;
 }
@@ -178,8 +185,8 @@ async function request(p: Ports, input: unknown):
   const i = d.value;
   const seat = await marketingSeat(p, i.session, i.client, USERS);
   if (!seat.ok) return seat;
-  const rec = { id: i.id, client: i.client, kind: "client-request" as const,
-    by: seat.signer, wordsData: i.wordsData, at: seat.now };
+  const rec = { id: i.id, client: i.client, by: seat.signer,
+    wordsData: i.wordsData, at: seat.now };
   const w = await p.store.create(i.client, "client-request", rec);
   if (w.ok) return marketingOk({ id: i.id, duplicate: false });
   if (w.code !== "exists") return fail(w.message);

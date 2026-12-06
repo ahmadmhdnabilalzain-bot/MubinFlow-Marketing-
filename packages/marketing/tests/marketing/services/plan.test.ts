@@ -104,7 +104,8 @@ describe("settling an approved plan", () => {
     expect(use).toHaveLength(recs.length);
     expect(use.every((u: any) => u.amountSpent === "0.00"
       && u.actionsPerDay.length === 0 && u.period === "2026-12")).toBe(true);
-    expect((await sw(r))).toMatchObject({ planApproved: true, level: 1 });
+    expect((await sw(r))).toMatchObject({ planApproved: true, level: 1,
+      changed: "plan" });
     const p: any = (await list(r, "plan-approval"))[0];
     expect(p.standingReleases.slice().sort())
       .toEqual(recs.map((x: any) => x.id).sort());

@@ -67,7 +67,9 @@ export async function marketingPlanCheck(
     return marketingActRefuse("facts-missing",
       "the documents or the scope cannot be read");
   }
-  const all = docs.records.map((d) => d.record);
+  // the plan's own documents: those of its period, and those with none
+  const all = docs.records.map((d) => d.record).filter((d) =>
+    d.period === undefined || d.period === period);
   for (const x of shown) {
     const bad = shownProblem(all, x);
     if (bad) return bad;
