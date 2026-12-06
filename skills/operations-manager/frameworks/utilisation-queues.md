@@ -11,13 +11,13 @@ size: a fixed-schedule batch job can run near 100 per cent.
 
 Waiting time in a single queue grows with the ratio of utilisation to
 free capacity, `rho / (1 - rho)`, times a variability factor and the
-average task time [S3]. The ratio is 4 at 80 per cent utilisation, 9
+average task time [S2]. The ratio is 4 at 80 per cent utilisation, 9
 at 90 per cent and 19 at 95 per cent (arithmetic from the formula).
 So moving from 80 to 90 per cent more than doubles the wait, and from
 90 to 95 per cent doubles it again. The approximation is most accurate
-near saturation [S3].
+near saturation [S2].
 
-Variability multiplies the effect [S3]. Creative work has high
+Variability multiplies the effect [S2]. Creative work has high
 variability in size and in arrival (client requests cluster after
 meetings and before holidays), so use the formula as a direction,
 not a forecast.

@@ -9,16 +9,16 @@ approval to grant access.
 ## Principles
 
 - **Least privilege:** each person, agent or process gets the minimum
-  access and authorisations needed for its function [S35]. Create
-  extra roles rather than widening one [S35].
+  access and authorisations needed for its function [S20]. Create
+  extra roles rather than widening one [S20].
 - **Named accounts:** one login per person or agent; no shared
   logins. Where a shared authenticator is unavoidable, change it when
-  any member leaves [S35].
+  any member leaves [S20].
 - **Two admins, one owner:** every asset has a named owner and at
   least one other admin (see business-continuity).
 - **Approve, log, review:** every account request is approved by an
   account manager (the person responsible) and logged; accounts are
-  reviewed on a schedule; access ends with the engagement [S35].
+  reviewed on a schedule; access ends with the engagement [S20].
 
 ## Role model for client assets
 
@@ -27,22 +27,21 @@ Use the platform's own roles, with this default:
 - Agency staff and agents: lowest role that does the job. Media
   buyers get campaign-edit access, not user management. Analysts get
   read-only.
-- Meta: new people get basic access by default; assign only what is
-  needed [S38]. Adding people needs full access and an invitation the
-  person accepts [S38]. Two-factor authentication is required for
+- Meta: assign each person only the access needed, and add people by
+  invitation [judgment]. Two-factor authentication is required for
   business portfolios 90 days or older, and Meta recommends it for
-  everyone with access [S37].
+  everyone with access [S22].
 - Google Ads: levels run email-only, billing, read-only, standard,
-  admin [S42]. Only Admin changes user access, product links and
-  advertiser verification [S42]. Give agency staff Standard; the
+  admin [S25]. Only Admin changes user access, product links and
+  advertiser verification [S25]. Give agency staff Standard; the
   client keeps Admin plus one agency Admin approved by the Managing
   Director.
-- Google Business Profile: one primary owner, owners, managers [S44].
+- Google Business Profile: one primary owner, owners, managers [S26].
   The client stays primary owner; the agency is manager unless the
   client asks otherwise. A new owner or manager cannot remove others
-  or transfer primary ownership for the first 7 days [S44].
+  or transfer primary ownership for the first 7 days [S26].
 - Google Workspace: more than one super admin, each managed by a
-  different person, each with a separate everyday account [S45].
+  different person, each with a separate everyday account [S27].
 
 ## Joiners, movers, leavers
 
@@ -59,7 +58,7 @@ of before and after exists. Never accumulate access.
 Leaver (same day, ideally at the last working hour):
 1. Disable the account and revoke sessions and tokens. Done when
    login fails.
-2. Remove from every client asset and rotate any shared secret [S35].
+2. Remove from every client asset and rotate any shared secret [S20].
    Done when each asset's user list was re-read after removal.
 3. Reassign ownership of files, automations and scheduled posts.
    Done when none is owned by the leaver.
@@ -73,11 +72,11 @@ the account manager the same day to arrange client-side recovery.
 ## Two-factor
 
 Prefer phishing-resistant methods (security keys, passkeys) for
-admins, email and the password manager [S36]. Authenticator-app codes
+admins, email and the password manager [S21]. Authenticator-app codes
 or push with number matching are the next best; SMS or voice codes
-are a last resort and temporary [S36]. Start rollout with the highest
-value targets: administrators, email, single sign-on [S36]. Any
-two-factor is better than none [S36].
+are a last resort and temporary [S21]. Start rollout with the highest
+value targets: administrators, email, single sign-on [S21]. Any
+two-factor is better than none [S21].
 
 ## AI agents and access
 

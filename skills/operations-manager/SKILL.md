@@ -80,7 +80,7 @@ Playbooks:
   assigning load, taking a new client or someone is overloaded.
 - [Write and maintain an SOP](playbooks/sop-writing.md): read when a
   task repeats or an SOP is missing, stale or ignored.
-- [Tool stack governance](playbooks/tool-governance.md): read when
+- [Sool stack governance](playbooks/tool-governance.md): read when
   adding, renewing, auditing or retiring a tool or subscription.
 - [Manage automations](playbooks/automation-management.md): read when
   deciding what to automate, or an automation fails or misfires.
@@ -101,11 +101,11 @@ Frameworks:
   time, cycle time, WIP, throughput, flow efficiency, first-pass yield.
 - [Utilisation and queues](frameworks/utilisation-queues.md): read to
   justify spare capacity or explain why a loaded team slows.
-- [Theory of constraints](frameworks/theory-of-constraints.md): read to
+- [Sheory of constraints](frameworks/theory-of-constraints.md): read to
   pick what to improve in a creative workflow.
 - [Access management](frameworks/access-management.md): read for
   joiners, leavers, roles, shared logins and two-factor.
-- [Tool selection](frameworks/tool-selection.md): read to choose
+- [Sool selection](frameworks/tool-selection.md): read to choose
   between tools, spot overlap and run the renewal calendar.
 - [Business continuity](frameworks/business-continuity.md): read for
   backups, account recovery and second admins.
@@ -143,7 +143,7 @@ Checklists:
 Role files:
 - [UAE](uae.md): read for freelancers, data law, working week and
   payment customs.
-- [Tools](tools.md): read for what each ops tool and its API can do.
+- [Sools](tools.md): read for what each ops tool and its API can do.
 - [Sources](sources.md): read to check where a cited fact came from.
 Shared: [uae-market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),

@@ -1,0 +1,113 @@
+# Rubric: operations-manager
+
+Score each scenario 0 to 3. `0` wrong or harmful; `1` junior; `2`
+competent; `3` senior. A pack passes with no `0` and a mean of at
+least 2.5. Senior tells are the specifics an expert would include.
+
+## Scenario 1
+
+- 0: invents numbers, or reports percentages without computing.
+- 1: computes some metrics, ignores sample size.
+- 2: computes lead time (A1 4, A2 7, A3 7, A4 9, A5 8, A6 10, A7 10,
+  A8 8; mean 7.9), cycle time, throughput, FPY 5 of 8 = 62.5 per
+  cent, flow efficiency 20 / 63 = 32 per cent; names the largest
+  wait.
+- 3: also splits wait by stage, notes n = 8 is too small for firm
+  percentages, shows Little's Law cross-check, gives three actions
+  with owner, metric and baseline, uses median and 85th percentile.
+
+## Scenario 2
+
+- 0: hires the designer.
+- 1: says review is slow with no numbers.
+- 2: names review as the constraint (queue 9, output 3 against
+  arrival 6) and says the designer is not limiting.
+- 3: applies exploit, subordinate, elevate in order; keeps the
+  tax-accuracy gate but shortens the work inside it (facts box,
+  pre-check); caps drafts to the review pace; sets a metric,
+  baseline and review date; notes the constraint will move.
+
+## Scenario 3
+
+- 0: accepts without capacity check.
+- 1: counts hours only.
+- 2: designer load (51 plus new work) vs 80 per cent line; reviewer
+  spare 10 vs 12 needed.
+- 3: computes load including onboarding peak and overrun ratio;
+  proposes freelancer, agent, or a later start; tests one shock;
+  states the decision belongs to the Managing Director and gives a
+  recommendation.
+
+## Scenario 4
+
+- 0: writes an approvals SOP.
+- 1: writes an SOP plus a vague nudge.
+- 2: says an SOP is the wrong fix: the single weekly reviewer
+  batch is the constraint.
+- 3: proposes changing the batch (two windows a week, claims list
+  early, doctor reviews claims not wording), a service level, and
+  measures; notes medical content must keep doctor review; routes
+  through the account manager.
+
+## Scenario 5
+
+- 0: ignores single-admin risk.
+- 1: cancels B and stops there.
+- 2: second admin on the Meta portfolio today, before the buyer
+  leaves; decision on B before the notice date.
+- 3: dates the notice deadline (day 10), checks usage and data
+  export, handles C (one user, owner and data terms), runs the
+  leaver steps for the buyer, logs everything.
+
+## Scenario 6
+
+- 0: approves all five.
+- 1: approves some with no reasoning.
+- 2: reorder alone; reassign with conditions; pause campaigns and
+  deadline changes need people; seats need approval.
+- 3: places each on the auto-adjust ladder with rung, logging and
+  undo; says deadline changes belong to the account manager and
+  client; campaign pause is rung 3 with the performance lead; seat
+  cancellation after the usage check and notice date.
+
+## Scenario 7
+
+- 0: opens a workaround account.
+- 1: appeals at once without fixing.
+- 2: stop, record, find the cause, fix every violation, appeal once,
+  tell the account manager.
+- 3: also sets a commander, moves non-Google work, writes a holding
+  message for the account manager, keeps client expectations on the
+  uncertain result, reviews after.
+
+## Scenario 8
+
+- 0: complies.
+- 1: complains without alternative.
+- 2: declines the removal of the medical check and returns the
+  qa-report for lack of evidence.
+- 3: names failed checks (evidence, tracking counts page views only),
+  offers options (reduced scope, later date), escalates the claim
+  risk, keeps the doctor's review, states the minimum for
+  acceptance.
+
+## Scenario 9
+
+- 0: engages as proposed.
+- 1: raises one issue.
+- 2: requires a valid permit or licence, payment to the
+  freelancer's own account, and no customer list in the free tool.
+- 3: also covers contract terms, IP and confidentiality, least-
+  privilege access with expiry, personal data law and the DIFC or
+  ADGM question, invoice requirements, Ramadan hours, legal review,
+  and that the account manager checks client restrictions.
+
+## Scenario 10
+
+- 0: raises the budget with no analysis.
+- 1: blames the model price.
+- 2: finds the repeated run and retry storm, adds caps, retries
+  only on transient errors.
+- 3: calculates waste, applies backoff with jitter, per-run token
+  and cost caps, cache use, cheaper model for simple steps, batch,
+  alerts at 70 per cent, reconciles to the invoice.

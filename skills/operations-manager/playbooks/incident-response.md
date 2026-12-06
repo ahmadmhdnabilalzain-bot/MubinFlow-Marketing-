@@ -22,9 +22,9 @@ account manager, and a post-incident review.
 Following incident practice: one commander who holds the state and
 assigns roles; one operator who changes systems; one communicator
 who keeps the record current; one planner who tracks follow-ups
-[S34]. For a small agency one person may hold two roles but the
+[S19]. For a small agency one person may hold two roles but the
 commander never also operates. Hand over by saying so and waiting
-for acknowledgement [S34].
+for acknowledgement [S19].
 
 ## First 30 minutes
 
@@ -71,8 +71,8 @@ L0 until reviewed.
 
 Within five working days for S1 and S2. Cover timeline, cause, what
 helped, what hurt, actions with owners and dates. Focus on systems
-and not on people [S33]. Incidents that need a review include data
-loss, long resolution and any case that needed manual rescue [S33].
+and not on people. Incidents that need a review include data
+loss, long resolution and any case that needed manual rescue.
 
 ## Failure modes
 

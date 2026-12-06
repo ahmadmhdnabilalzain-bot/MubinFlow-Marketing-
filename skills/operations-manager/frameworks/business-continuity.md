@@ -9,11 +9,11 @@ systems; escalate that to the account manager.
 ## Terms
 
 - **Recovery time objective (RTO):** how long a component may stay in
-  recovery before the business suffers [S47].
+  recovery before the business suffers.
 - **Recovery point objective (RPO):** the point in time to which data
-  must be recovered after an outage [S48].
+  must be recovered after an outage.
 - Contingency planning links to incident response and recovery plans
-  [S46]. Set RTO and RPO per asset class and write them down.
+  [judgment]. Set RTO and RPO per asset class and write them down.
 
 ## Asset classes and targets [judgment]
 
@@ -36,16 +36,16 @@ Find them by asking, for every asset: who can recover it if its owner
 is unreachable for a week?
 
 - Google Workspace: more than one super admin, each a different person
-  [S45]. Add recovery phone and email, enrol a spare security key and
+  [S27]. Add recovery phone and email, enrol a spare security key and
   store backup codes; self-recovery for super admin passwords is off
-  by default for most current customers [S45].
+  by default for most current customers [S27].
 - Meta business portfolio: more than one person with full control, so
-  that duties continue if one leaves [S37].
+  that duties continue if one leaves [S22].
 - Google Ads: if the account has one administrator, tags and access
-  can be lost when that user is unavailable [S42].
+  can be lost when that user is unavailable [S25].
 - Google Business Profile: a profile needs another owner or manager
   before primary ownership can move; the primary owner cannot remove
-  themselves until it moves [S44].
+  themselves until it moves [S26].
 - Domain registrar, DNS, payment profile: owned by the client, with
   the agency as delegate; record where the primary contact sits.
 

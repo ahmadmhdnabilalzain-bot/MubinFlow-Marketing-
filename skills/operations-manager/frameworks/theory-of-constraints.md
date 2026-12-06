@@ -9,27 +9,27 @@ marketing, not operations.
 
 ## The five focusing steps
 
-1. **Identify** the constraint [S4]. In a creative line it is the
+1. **Identify** the constraint [S3]. In a creative line it is the
    stage with the largest queue in front of it and the lowest rate of
    finishing, not the stage people complain about most. Done when you
    can show queue age and throughput per stage.
-2. **Exploit** it: get more from what exists [S4]. Keep it working only
+2. **Exploit** it: get more from what exists [S3]. Keep it working only
    on valid work, remove interruptions, never starve it, never let it
    do work a cheaper stage could do. Done when its hands-on share of
    the day is measured and has risen.
-3. **Subordinate** everything else to it [S4]. Upstream stages release
+3. **Subordinate** everything else to it [S3]. Upstream stages release
    work at the constraint's pace; downstream stages clear its output
    first. Done when WIP in front of the constraint is capped.
-4. **Elevate** it: bigger changes or spend [S4]. Add a person, an agent,
+4. **Elevate** it: bigger changes or spend [S3]. Add a person, an agent,
    a freelancer or a tool. Only after steps 2 and 3. Done when the
    spend is approved and throughput is re-measured.
 5. **Repeat** when the constraint moves, and watch for habits that
-   have become the new limit [S4]. Done when the review names the
+   have become the new limit [S3]. Done when the review names the
    current constraint.
 
 Optimising a stage that is not the constraint brings little benefit
-[S4]. Most real constraints in an agency are policies, not machines
-or people [S4]: a rule that every asset needs the founder's approval;
+[S3]. Most real constraints in an agency are policies, not machines
+or people [S3]: a rule that every asset needs the founder's approval;
 a batch review on Thursdays; a sequential hand-off that could run in
 parallel.
 

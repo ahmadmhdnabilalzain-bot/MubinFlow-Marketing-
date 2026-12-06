@@ -29,8 +29,8 @@ approval step (rung 3 or 4 on the
    an idempotency key so retries do not duplicate; a kill switch.
    Done when each is in the record.
 3. Build with an error path: failures notify a person and write to the
-   log. In n8n, use an error workflow [S20]; in Zapier, watch held
-   and failed runs and replay after fixing [S18]. Done when a
+   log. In n8n, use an error workflow [S11]; in Zapier, watch held
+   and failed runs and replay after fixing [S10]. Done when a
    deliberate failure produced an alert.
 4. Test on a copy or sandbox with five normal and three bad inputs.
    Done when results are logged and the owner signed.
@@ -55,7 +55,7 @@ approval step (rung 3 or 4 on the
 
 - Platform plan limits hold tasks (see tools.md): decide upgrade or
   reduce.
-- Webhooks can lose events: add scheduled reconciliation [S11].
+- Webhooks can lose events: add scheduled reconciliation [judgment].
 - An automation that edits client systems moves to rung 3: the
   Managing Director approves in writing.
 

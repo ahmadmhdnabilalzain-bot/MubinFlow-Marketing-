@@ -15,13 +15,13 @@ failed, escalated, cancelled), approval state, approver, output link.
 Keep the run id on the artifact so a published item traces to its run.
 
 The model provider returns a request id on errors; store it, because
-support asks for it [S26]. Where Claude Code runs agents, its
+support asks for it [S15]. Where Claude Code runs agents, its
 OpenTelemetry export gives cost and token metrics by model and agent
-name, and per-request events with token counts and duration [S27].
-Prompts and tool details are redacted unless you opt in [S27]; opt in
+name, and per-request events with token counts and duration [S16].
+Prompts and tool details are redacted unless you opt in [S16]; opt in
 only with a retention rule, because they can hold client data.
-OpenTelemetry's generative-AI token metric names are still in
-development status, so pin the version you use [S31].
+Metric names in the OpenTelemetry generative-AI conventions were
+still in development when checked, so pin the version [unverified].
 
 ## Budgets and caps
 
@@ -29,28 +29,28 @@ development status, so pin the version you use [S31].
    agent per day. Done when each has a number and an owner.
 2. Price runs from the provider's price list, which changes: read
    input, output and cache prices from the live pricing page at each
-   quarterly review [S24]. Prompt-cache reads cost a fraction of base
+   quarterly review [S13]. Prompt-cache reads cost a fraction of base
    input and batch processing is discounted by half for work that can
-   wait [S24]; use them for bulk, non-urgent jobs.
+   wait [S13]; use them for bulk, non-urgent jobs.
 3. Alert at 70 per cent of a budget, hard-stop the run at 100 per
    cent [judgment]. A runaway loop is the usual cause, not demand.
 4. Account-level monthly spend caps exist by provider tier; a breach
-   returns an error that cannot be retried until the next month [S25].
+   returns an error that cannot be retried until the next month [S14].
    Keep headroom and check the tier before a campaign burst.
 5. Unbounded consumption is a named risk: set input size limits, rate
-   limits, timeouts and monitoring [S29].
+   limits, timeouts and monitoring.
 
 ## Timeouts and retries
 
 - Set a wall-clock timeout per run and a maximum number of steps; the
   vendor guidance on agents names stopping conditions such as a
-  maximum number of iterations [S23].
+  maximum number of iterations [S12].
 - Retry only transient failures (timeouts, overload, rate limits) and
   idempotent steps. The provider's SDK retries twice by default with
-  exponential backoff, and honours a retry-after header [S26].
-- Do not retry a limit that will not clear (a spend cap) [S26].
+  exponential backoff, and honours a retry-after header [S15].
+- Do not retry a limit that will not clear (a spend cap) [S15].
 - Add jitter to the delay so many agents do not retry together; it
-  cuts contention substantially [S32].
+  cuts contention substantially.
 - After three failures of one step, stop and escalate with the log;
   never loop silently [judgment].
 - A step with side effects (post, email, spend) is never retried
@@ -84,9 +84,9 @@ Promotion needs 30 consecutive runs, or four weeks, with no
 material error, a written scope and a rollback [judgment]. Any
 material error demotes one level until reviewed. Excessive agency
 comes from too many functions, too many permissions or too much
-autonomy [S28]; keep tools narrow, permissions least-privilege,
+autonomy [S17]; keep tools narrow, permissions least-privilege,
 approvals human for high-impact actions, and enforce authorisation
-in the downstream system, not in the model [S28].
+in the downstream system, not in the model [S17].
 
 ## Audit trail
 
@@ -96,9 +96,9 @@ Director. Retention follows the client contract and data law (see
 uae.md); store references to client data, not copies, where you can.
 
 A governance frame to cite when a client asks: Govern, Map, Measure,
-Manage [S30]. Govern is cross-cutting; Map sets context and a go/no-go;
+Manage [S18]. Govern is cross-cutting; Map sets context and a go/no-go;
 Measure monitors risk; Manage allocates resources and plans
-recovery [S30].
+recovery [S18].
 
 ## Failure modes and detection
 

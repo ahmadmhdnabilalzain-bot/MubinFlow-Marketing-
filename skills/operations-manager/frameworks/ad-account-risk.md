@@ -9,17 +9,16 @@ platform's current policy page before any appeal. Content rules live in the
 
 ## What triggers action
 
-- **Meta:** ad review is mostly automated with some human review;
-  the platform also looks at advertiser behaviour, not only single
-  ads, and may restrict advertisers for breaching advertising or
-  community standards [S40]. Enforcement makes mistakes in both
-  directions [S40]. Special ad categories carry extra requirements
-  [S40].
+- **Meta:** ad review is largely automated; the platform can
+  restrict an account, not only reject single ads, and a disabled
+  account is reviewed through its support route [S23]. Mistakes
+  happen in both directions [judgment]. Special ad categories carry
+  extra requirements [unverified].
 - **Google Ads:** three paths. Egregious violations bring immediate
   suspension with no warning; repeat violations bring strikes (holds
   of 3 and 7 days at strikes 1 and 2, suspension at strike 3, with a
   warning at least 7 days before); other suspensions come from
-  billing, unauthorised activity or age requirements [S41].
+  billing, unauthorised activity or age requirements [S24].
 - Common agency-caused causes [judgment]: new ad account spending
   hard on day one; sudden payment method changes; many people logging
   in from new devices and countries; a landing page that does not
@@ -33,7 +32,7 @@ platform's current policy page before any appeal. Content rules live in the
    steps over the first week [judgment]. Done when the log shows the
    steps.
 2. Keep two admins on every client asset (see business-continuity);
-   a review request needs an admin [S39][S42].
+   a review request needs an admin [S23][S25].
 3. Use named logins with two-factor; avoid logins from many
    locations. Access from the UAE and from the agency's remote staff
    or agents should come through approved devices.
@@ -55,23 +54,23 @@ platform's current policy page before any appeal. Content rules live in the
 3. Tell the account manager and Managing Director within one working
    hour [judgment]; the account manager informs the client.
 4. Find the cause in the platform's notice. Meta: Business Support Home,
-   Account Overview, then "What you can do" [S39]. A review request
-   needs admin rights [S39].
-5. Fix everything: Google asks you to list every violating ad and
-   site, including paused ads, fix them, then submit the appeal form
-   [S43]. Fixing only one ad is the usual reason an appeal fails.
+   Account Overview, then "What you can do" [S23]. A review request
+   needs admin rights [S23].
+5. Fix everything: list every violating ad and site, including
+   paused ads, fix them, then submit the appeal form [S24]. Fixing
+   only one ad is a common reason an appeal fails [judgment].
 6. Submit one appeal at a time per account; too many can go unprocessed
-   and misuse can pause processing for 7 days [S41].
+   and misuse can pause processing for 7 days [S24].
 7. Meta: a disabled ad account that stays ineligible for reinstatement
    for 6 months cannot be reinstated, and unused prepaid balance may be
-   forfeited where law allows [S39]. Do not let a Meta review sit
+   forfeited where law allows [S23]. Do not let a Meta review sit
    unaddressed.
 8. While waiting, move work that does not need the account (organic,
    email, search on other accounts) and plan the client message with
    the account manager. Done when the client has a dated update.
 
 Google reinstates only in compelling circumstances such as a mistake
-[S41][S43]. Say so to the client: set expectation that an appeal may
+[S24]. Say so to the client: set expectation that an appeal may
 fail, and plan the second route (a clean new account only after the
 platform allows it).
 

@@ -16,13 +16,13 @@ the next `ops-review`.
    median queue age, cycle time, output per week. Done when the table
    covers every stage from brief to publish.
 2. Name the candidate constraint: the stage with the oldest queue and
-   the lowest weekly output [S4]. Done when downstream stages show
+   the lowest weekly output [S3]. Done when downstream stages show
    idle time to confirm it.
 3. Ask why the queue exists, in order: policy (batch review, one
    approver, missing brief), capacity (load above 80 per cent), skill
    (rework), tooling, dependency on the client. Policy constraints
-   are the most common [S4]. Done when one cause is supported by data.
-4. Apply exploit, then subordinate, then elevate [S4], in that order.
+   are the most common [S3]. Done when one cause is supported by data.
+4. Apply exploit, then subordinate, then elevate [S3], in that order.
    See [theory of constraints](../frameworks/theory-of-constraints.md).
    Done when each step taken is logged with its metric.
 5. Choose the rung for each change on the
@@ -31,7 +31,7 @@ the next `ops-review`.
 6. Set the measure and review date (two weeks). Done when the baseline
    is recorded.
 7. At review, recompute. If the queue shrank and a different stage now
-   leads, the constraint moved: repeat from step 1 [S4].
+   leads, the constraint moved: repeat from step 1 [S3].
 
 ## Decision points
 

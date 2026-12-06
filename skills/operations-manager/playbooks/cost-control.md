@@ -29,7 +29,7 @@ the agency.
    [AI agents](../frameworks/ai-agent-operations.md)).
 4. Apply levers in order: remove waste (retry loops, duplicate runs);
    use cheaper models for simple steps; cache repeated prompt prefix;
-   batch non-urgent work at the batch discount [S24]; trim context;
+   batch non-urgent work at the batch discount [S13]; trim context;
    only then reduce scope or price.
 5. Subscriptions: seats unused in 60 days, duplicate tools, annual vs
    monthly, renewals (see
@@ -43,9 +43,9 @@ the agency.
 
 Model prices are per million tokens and differ by model, with cache
 reads far cheaper than base input and a 50 per cent batch discount
-[S24]. The price list changes; read it live each month and keep the
-date in the report [S24]. Account tiers have monthly spend caps that
-stop requests until the month turns [S25]; keep headroom. A cheaper
+[S13]. The price list changes; read it live each month and keep the
+date in the report [S13]. Account tiers have monthly spend caps that
+stop requests until the month turns [S14]; keep headroom. A cheaper
 model that fails more often is dearer per accepted item.
 
 ## Decision points

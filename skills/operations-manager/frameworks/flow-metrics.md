@@ -30,18 +30,18 @@ is missing, state which metric it blocks. Count in working days
   early-warning metric: compare each open item's age with the 85th
   percentile of past cycle times.
 - **Flow efficiency:** touch time divided by lead time, as a
-  percentage [S5]. Teams that do not manage flow often sit at 5 to 15
-  per cent; even strong teams rarely pass about 40 per cent [S5].
+  percentage [S4]. Teams that do not manage flow often sit at 5 to 15
+  per cent; even strong teams rarely pass about 40 per cent [S4].
 - **First-pass yield (FPY):** items that pass review with no rework,
-  divided by items entering review [S9]. Rework counts against it
-  [S9].
+  divided by items entering review. Rework counts against it
+ .
 - **Rework rate:** `1 - FPY`. Split by cause (brief, copy, design,
   data, build) so the fix has a target.
 
 ## Little's Law as a cross-check
 
-`WIP = throughput x lead time` for a stable system [S2]. It holds over
-long periods, not short windows with items open at both ends [S2]. Use
+`WIP = throughput x lead time` for a stable system. It holds over
+long periods, not short windows with items open at both ends. Use
 it two ways: check your numbers agree within about 15 per cent
 [judgment]; and plan, since cutting WIP at constant throughput cuts
 lead time in proportion.
