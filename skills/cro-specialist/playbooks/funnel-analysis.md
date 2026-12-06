@@ -17,7 +17,7 @@ event list, the ad-group map, the last 8 weeks of data.
 2. Test each event on a live visit. Done when every step fires once.
 3. Build the funnel in GA4 exploration: open or closed as the
    journey requires, up to 10 steps and four segment comparisons at
-   a time [S37]. Done when step counts reconcile with the raw events
+   a time [S19]. Done when step counts reconcile with the raw events
    to within 5% [judgment].
 4. Compute step rates and absolute losses. Rank steps by visitors
    lost times the value of the next step, not by percentage alone.
@@ -26,7 +26,7 @@ event list, the ad-group map, the last 8 weeks of data.
    returning, time of day. Look for the segment whose rate is far
    below the rest. Done when one or two segments explain the leak,
    or you record that none does.
-6. Check for artefacts: low counts and thresholding [S39],
+6. Check for artefacts: low counts and thresholding [unverified],
    consent loss, cross-domain breaks, bots, duplicate fires. Done when
    each is ruled out or noted.
 7. Attach the question the data cannot answer (why) and route it to

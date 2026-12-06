@@ -32,7 +32,7 @@ throttled connection.
   [S4]. One company, self-reported; grade D.
 - Renault: an observational analysis of more than 10 million visits
   found each second of LCP improvement associated with 14 percentage
-  points lower bounce and 13% more conversions [S5]. It is
+  points lower bounce and 13% more conversions [unverified]. It is
   correlation, not an experiment; grade D.
 - Conclusion: speed matters and costs little to fix, so fix
   big defects without testing. Do not forecast a lift from published
@@ -56,10 +56,10 @@ throttled connection.
 ## Mobile ergonomics checklist
 
 - Tap targets at least 24 CSS px, 48 px for primary actions with
-  spacing [S16][S17].
+  spacing [S11].
 - Primary action reachable by thumb; sticky bar tested.
 - Forms: correct keyboards (`tel`, `email`, `inputmode="numeric"`),
-  autofill attributes, labels visible, no horizontal scroll [S18].
+  autofill attributes, labels visible, no horizontal scroll [S12].
 - No full-screen pop-ups on arrival; no content hidden under fixed
   bars.
 - Text readable without zoom; contrast adequate in sunlight.

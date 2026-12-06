@@ -10,15 +10,15 @@ target, or when volume and quality pull apart.
 - Unbounce: median landing page conversion 6.6% across industries,
   from about 41,000 pages and 464 million visitors, all Unbounce
   customers; the page itself notes that "conversion" differs by page
-  and industry [S58]. Tier X.
+  and industry [S29]. Tier X.
 - LocaliQ: Google Ads average conversion rate 8.18% (leads divided by
   clicks), industries from 2.64% (finance and insurance) to 16.22%
   (animals and pets), USD, sample "thousands" of campaigns with no UAE
-  split [S59]. Tier X.
+  split [unverified]. Tier X.
 - Littledata, 458 Shopify stores, 90 days to late November 2026:
   median 1.4%, mean 2.0%, top 10% above 4.1%; mobile median 1.7%,
   desktop 1.3%; stores had at least 1,000 sessions and 90 purchases
-  [S60]. Tier X, limited to its own customers.
+  [S30]. Tier X, limited to its own customers.
 - The sources disagree with each other because each counts different
   things (leads per click, orders per session, visits per page).
 

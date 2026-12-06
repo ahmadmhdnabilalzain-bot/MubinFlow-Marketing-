@@ -18,16 +18,16 @@ and are measured differently, so classify every finding.
 - Cost anxiety: unseen extra costs, unclear total price, VAT
   surprises. In Baymard's survey, extra costs were the leading reason
   to abandon after removing "just browsing" (40%), and 12% could not
-  see the total up front [S6]; 67% of benchmarked product pages did
-  not show a total cost estimate near the buy button [S72].
+  see the total up front [S5]; 67% of benchmarked product pages did
+  not show a total cost estimate near the buy button [S34].
 - Delivery and return anxiety: 44% of benchmarked sites did not show
   the return policy on the product page, while 60% of surveyed
-  shoppers looked for it there [S72].
-- Security anxiety: distrust of card details, 19% [S6].
+  shoppers looked for it there [S34].
+- Security anxiety: distrust of card details, 19% [S5].
 - Commitment anxiety: "will I be pushed to buy", "will a salesperson
   call me ten times".
 - Privacy anxiety: 68% of surveyed shoppers were reluctant to give a
-  phone number in checkout [S62]. In the UAE the phone number is the
+  phone number in checkout [S31]. In the UAE the phone number is the
   key to follow-up, so explain why you ask and how it is used.
 - Competence anxiety: not knowing which option fits.
 
@@ -51,7 +51,7 @@ and are measured differently, so classify every finding.
 - Remove before you add: a field, a step, a choice.
 - Required fields should be marked as such; Baymard found 32% skipped
   at least one required field when only optional fields were marked
-  [S62].
+  [S31].
 - A phone call or chat is a lower-anxiety route than a form for
   high-consideration purchases in the UAE [judgment]; offer both.
 

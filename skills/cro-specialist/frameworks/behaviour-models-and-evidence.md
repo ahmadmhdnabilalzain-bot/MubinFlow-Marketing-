@@ -19,8 +19,8 @@ is a candidate for a test or user research, not a plain fix.
 ## The models, and how far to trust each
 
 - Fogg Behaviour Model: behaviour happens when motivation, ability and
-  a prompt meet at the same moment [S70]. The site itself offers no
-  replication evidence, and its claims of reach are the author's own.
+  a prompt meet at the same moment [judgment: summary of the
+  published model]. The model's site offers no replication evidence.
   Use: as a diagnostic checklist. If people see the call to action
   (prompt) and want the result (motivation) but do not act, look for
   ability: effort, time, effort to understand, money, fear. Most
@@ -30,7 +30,7 @@ is a candidate for a test or user research, not a plain fix.
   from simple reaction tasks. The wider claim that more options
   reduce purchases is contested: a meta-analysis of 50 experiments
   (63 conditions, 5,036 participants) found the mean choice-overload
-  effect "virtually zero" with large variation [S71]. Use: remove
+  effect near zero with large variation [unverified]. Use: remove
   options that are not needed to decide; never promise a lift from
   cutting choices. Test it where choice is the suspected problem
   (menus with ten plans, a service page listing every service).
@@ -49,11 +49,11 @@ is a candidate for a test or user research, not a plain fix.
   "was" price; see [offers and dark patterns](offers-and-dark-patterns.md).
 - Information scent: people follow cues that signal they are getting
   closer to what they want, and leave when the landing page does not
-  confirm the cue quickly [S65]. This is the basis of
+  confirm the cue quickly [S33]. This is the basis of
   [message match](message-match-and-first-screen.md).
 - Scarcity: a meta-analysis of 131 studies (416 effect sizes) found
   scarcity cues generally raise purchase intention, with the best type
-  depending on the product [S69]. Laboratory intention is not site
+  depending on the product [unverified]. Laboratory intention is not site
   conversion, and fake scarcity is a dark pattern. Use only true
   scarcity (real appointment slots, real stock).
 
@@ -61,7 +61,7 @@ is a candidate for a test or user research, not a plain fix.
 
 Write: "Hypothesis (C): visitors who cannot see the total price
 hesitate; Baymard reports 12% of surveyed abandoners could not see the
-total [S6]". Then say how this client's data would confirm it.
+total [S5]". Then say how this client's data would confirm it.
 
 ## When the standard move is wrong
 

@@ -27,9 +27,9 @@ from the ppc-specialist, brand rules, proof assets, legal limits.
 6. Spec the form or contact route ([forms playbook](forms-and-lead-flows.md)).
 7. Bilingual and RTL rules: Arabic is its own page, not a
    translation widget; mirror the layout with `dir="rtl"` and logical
-   CSS properties [S51]; isolate numbers and Latin terms with
-   bidirectional markup [S52]; set `lang` on pages and on language
-   switch links [S53]. Done when each language has a mirrored
+   CSS properties [S27]; isolate numbers and Latin terms with
+   bidirectional markup [S27]; set `lang` on pages and on language
+   switch links [judgment]. Done when each language has a mirrored
    wireframe note.
 8. Technical requirements: speed budget (LCP 2.5 s, INP 200 ms, CLS
    0.1 at the 75th percentile [S2]), events, consent, accessibility,
@@ -49,7 +49,7 @@ from the ppc-specialist, brand rules, proof assets, legal limits.
   when intent is the same.
 - Navigation: remove for paid landing pages when the page is a single
   action; vendor tests of removal show mixed results and no sample
-  details [S67][S68], so do not promise a lift.
+  details [unverified], so do not promise a lift.
 - Long page against short: long suits high-consideration purchases
   and cold traffic; short suits warm traffic and low price
   [judgment].

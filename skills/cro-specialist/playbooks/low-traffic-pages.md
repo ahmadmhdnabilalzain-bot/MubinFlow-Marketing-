@@ -9,11 +9,10 @@ change plan with a measured before-and-after, in a `cro-audit` or a
 
 At a 3% baseline a +20% change needs about 13,900 visitors per arm;
 +50% about 2,500 (computed with the formula in
-[test statistics](../frameworks/test-statistics.md); method as in
-[S40]). A page with
+[test statistics](../frameworks/test-statistics.md)). A page with
 2,000 visitors a month cannot detect a 20% change in under a year.
 Low significance levels give quicker answers but more false winners
-[S77].
+[S36].
 
 ## Steps
 
@@ -26,21 +25,21 @@ Low significance levels give quicker answers but more false winners
    - competitor and review mining.
 3. Make bigger changes, bundled, grounded in evidence: a rebuilt first
    screen, a shorter form with WhatsApp, price shown. Big changes
-   give larger effects that can be seen [S77].
+   give larger effects that can be seen [S36].
 4. Use a nearer metric where it is linked to revenue: click to
    WhatsApp, form start, call tap. Check the link in the client's own
-   data before relying on it [S77].
+   data before relying on it [S36].
 5. Measure before and after with controls:
    - run the "after" for at least four weeks and two full weekly
      cycles;
    - record campaign, season and price changes in both periods;
    - compare with a control: another page or the same page's
      non-changed traffic source;
-   - state clearly that it is not an experiment [S78].
+   - state clearly that it is not an experiment [judgment].
 6. Use sequential monitoring for harm only: stop and roll back if
    conversions fall far below the baseline range [judgment].
 7. Pool traffic: test site-wide elements (header, footer, sticky bar)
-   so every page contributes visitors [S77].
+   so every page contributes visitors [S36].
 8. Increase traffic to the page only if the economics work and the
    ppc-specialist agrees; buying traffic to reach test sample is
    rarely worth it.

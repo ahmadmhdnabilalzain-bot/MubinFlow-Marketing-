@@ -8,10 +8,10 @@ every audit. Do not use it to argue that one headline is always best.
 Message match is the visitor seeing, within a second or two, the thing
 the ad or link promised, in the words they used. People judge whether
 to continue from the cues on the page, and a page that does not
-confirm the cue quickly loses them [S65]. Google also rates landing
+confirm the cue quickly loses them [S33]. Google also rates landing
 page experience (how relevant and useful the page is to the people who
 click) as a Quality Score component, so poor match costs media money
-as well as conversions [S66].
+as well as conversions [unverified].
 
 Procedure:
 1. Copy each live ad headline, offer, price, language and image. The
@@ -32,8 +32,8 @@ repeats the promise.
 
 Where attention goes: in a study of 120 participants, content above
 the fold received 57% of viewing time, the first two screenfuls 74%
-[S13]. Visitors decide early: many leave within 10 to 20 seconds
-(2010 data) [S14]. So the first screen must carry:
+[S9]. Visitors decide early: many leave within 10 to 20 seconds
+(2010 data) [unverified]. So the first screen must carry:
 
 1. Who it is for and what it is, in a headline of plain words.
 2. The outcome or offer, with the price or "from" price if price is
@@ -49,7 +49,7 @@ common mid-range phone viewport]; if headline and call to action do
 not fit there, the page fails the test.
 
 Reading pattern: unformatted text is scanned in an F shape and the
-pattern is mirrored for right-to-left languages [S12]. So for Arabic
+pattern is mirrored for right-to-left languages [S8]. So for Arabic
 pages, put the key word at the right start of lines and headings.
 
 ## Five-second clarity test

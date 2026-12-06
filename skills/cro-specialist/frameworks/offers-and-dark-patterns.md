@@ -14,7 +14,7 @@ whenever a requester asks for a tactic that feels manipulative.
   refund conditions). Show them where the visitor worries.
 - Genuine scarcity: real appointment slots, real stock, a real end
   date. Scarcity cues raise purchase intention on average in a
-  meta-analysis of 131 studies [S69], but that is lab intention and
+  meta-analysis of 131 studies [unverified], but that is lab intention and
   only holds when it is true.
 - Transparent price framing: show the total, state what is included,
   show VAT-inclusive prices (see [uae.md](../uae.md)).
@@ -25,14 +25,14 @@ The FTC's catalogue of dark patterns includes: false activity messages
 ("24 others viewing"), false low stock, baseless countdown timers,
 false limited-time messages, false discount claims, hidden costs and
 drip pricing, sneak-into-basket (pre-ticked add-ons), confirm shaming,
-forced registration, and obstruction of cancellation [S55]. This
+forced registration, and obstruction of cancellation [S28]. This
 agent does not build any of them. Specifically:
 
 - Countdown timers that reset or are not tied to a real deadline.
 - "Only 2 left" when stock is not low; "was" prices that were never
   charged. In the UAE, advertising a discount needs the competent
   authority's consent, as reported by a law-firm analysis of the 2023
-  consumer protection regulations [S42].
+  consumer protection regulations [S21].
 - Fees that appear only at the last step; pre-ticked paid extras;
   "No thanks, I don't want to save money" buttons.
 - Free trials or services whose obligations are in small print.
@@ -41,7 +41,7 @@ agent does not build any of them. Specifically:
 
 Prevalence is high: an EU sweep found 148 of 399 shops used at least
 one of three dark patterns, including 42 with fake countdown timers
-[S56]; a crawl of 11,000 shopping sites found 1,818 instances [S57].
+[unverified].
 That does not make them safe; regulators target them.
 
 ## When asked to do one

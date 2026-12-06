@@ -8,27 +8,27 @@ any lead, booking or checkout form. Companion to the
 
 - Average checkout has 11.3 form fields, down from 12.7 in 2019; most
   sites need about 8; field count matters more to usability than step
-  count [S8]. Another Baymard page counts 19.9 form elements and says
-  an optimised flow can have 12 [S62]. Name the page when citing: the
+  count [S6]. Another Baymard page counts 19.9 form elements and says
+  an optimised flow can have 12 [S31]. Name the page when citing: the
   counts differ by definition.
 - Evidence that fewer fields always lifts leads is weak. In one
   practitioner roundup, cutting a form from nine to six fields cut
   conversions by 14%, while changing label copy on nine fields raised
-  them by 19.2%; sample sizes were not stated [S61]. Shorter forms
+  them by 19.2%; sample sizes were not stated [unverified]. Shorter forms
   also give less qualifying information. Tier X, so grade D.
 - Eliminate, automate, simplify: remove questions that are not
   essential, fill what you can, then simplify the rest; postpone
-  account creation [S11].
+  account creation [judgment].
 - Placeholders as labels harm usability: they vanish on typing and
-  are easily missed or mistaken for filled data [S10]. Use visible
+  are easily missed or mistaken for filled data [S7]. Use visible
   labels above fields.
 - Inline validation: validating too early (on focus) frustrated
   participants; clear the error as soon as it is fixed; a positive
-  check mark helped [S9].
+  check mark helped [unverified].
 - Use autocomplete attributes, `type="email"`, `type="tel"` and
   `inputmode="numeric"` where fitting; avoid `type="number"` for
-  phone and card numbers [S18].
-- Optional fields made some participants slower by 5 to 30% [S62].
+  phone and card numbers [S12].
+- Optional fields made some participants slower by 5 to 30% [S31].
 
 ## Decision rules
 

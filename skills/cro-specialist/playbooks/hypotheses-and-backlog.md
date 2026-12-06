@@ -47,7 +47,7 @@ because it removes a blocking error."
 - Expected effect: take it from the client's data on similar changes,
   else assume a modest effect. Published uplifts are ideas, not
   forecasts. Most tests do not win: Bing reported fewer than a third of
-  experiments moved the metric they targeted [S27]; plan for about one
+  experiments moved the metric they targeted [S16]; plan for about one
   win in three [judgment].
 - If the sample-size check (see [experiment plan](experiment-plan.md))
   says the test cannot finish in 8 weeks, move the item to Fix or to

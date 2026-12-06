@@ -10,23 +10,23 @@ clutter and, if unverifiable, risk.
   quality, upfront disclosure (contact details, costs, shipping,
   returns), accurate and current content, and links to the wider web
   such as third-party reviews and press. Visitors were sceptical of
-  testimonials on the company's own site [S15]. Small groups, not
+  testimonials on the company's own site [S10]. Small groups, not
   statistical.
 - Reviews: in a Northwestern study, a product with five reviews was
   270% more likely to be bought than one with none; likelihood peaked
   at ratings of 4.0 to 4.7 and fell toward 5.0; verified-buyer badges
   raised purchase odds by 15%; most of the benefit arrives with the
-  first five reviews [S63]. The page gives no sample, so treat the
+  first five reviews [S32]. The page gives no sample, so treat the
   sizes as indicative (grade C).
 - Security seals: in a 2013 Baymard survey of 2,510 US adults, 49%
   had no preference; of those who picked, a few brand names led
-  [S64]. It measures perceived security, not conversion, and is old.
+  [unverified]. It measures perceived security, not conversion, and is old.
   Use: do not buy a seal for conversion; show payment logos the
   customer already knows.
 - Distrust of card details caused 19% of surveyed abandonments
-  (after removing "just browsing") [S6].
+  (after removing "just browsing") [S5].
 - Shopify's own claim of large lifts for its accelerated checkout
-  comes from a commissioned, undisclosed-method study [S79]. Treat as
+  comes from a commissioned, undisclosed-method study [unverified]. Treat as
   grade D.
 
 ## Kinds of proof and when each works
@@ -49,7 +49,7 @@ clutter and, if unverifiable, risk.
 - Process and transparency: price ranges, what happens after you
   enquire, who answers.
 - Live activity ("12 people viewing"): do not use unless truly real;
-  the FTC lists false activity messages as a dark pattern [S55].
+  the FTC lists false activity messages as a dark pattern [S28].
 
 ## Where proof goes
 
@@ -64,7 +64,7 @@ clutter and, if unverifiable, risk.
 
 - Stock-photo testimonials, identical star ratings, or reviews
   without dates look invented.
-- A perfect 5.0 from few reviews reads as curated [S63].
+- A perfect 5.0 from few reviews reads as curated [S32].
 - Proof about the wrong thing: awards unrelated to the buyer's worry.
 - Reviews in English only on an Arabic page; use both and label the
   language.

@@ -20,10 +20,10 @@ Click events (cheap, always do):
 - Fire an event on every WhatsApp link click and on every `tel:`
   link tap, with the page and button location as parameters. In GA4,
   mark the event as a key event; it applies from that date forward and
-  does not change history [S36].
+  does not change history [S18].
 - Use the recommended event name `generate_lead` for a completed lead
   action where the event fits, with value and currency parameters
-  when you assign a value [S38].
+  when you assign a value [unverified].
 - A click is intent, not a lead. Expect click-to-conversation
   conversion well below 100%; measure it by comparing clicks with
   first customer messages over a month.
@@ -31,7 +31,7 @@ Click events (cheap, always do):
 Conversations (what really happened):
 - Give each page or campaign its own prefilled WhatsApp text, such as
   a reference word, so the first message shows its source
-  [S45].
+  [S23].
 - For click-to-WhatsApp ads on Meta, the conversation starts in the
   app; the ads platform reports it as a message, not as a site
   conversion. Reconcile monthly with the WhatsApp Business app or the
