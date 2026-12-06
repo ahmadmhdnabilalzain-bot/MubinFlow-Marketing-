@@ -82,7 +82,7 @@ Role packs:
 
 Shared packs:
 
-- `uae-market`: running
+- `uae-market`: merged (reviewed at d183ee1, fixed at 488739f)
 - `compliance`: merged (reviewed at a64a558, fixed at 4d7bdef)
 - `measurement`: merged (reviewed at dc1553f, fixed at b055890)
 - `platform-specs`: merged (reviewed at dcd5e42, fixed at 707fe5c)
