@@ -24,6 +24,26 @@ regulated sector in the pack: read the flags before the channels.
   media user identities in late 2025 [S19]: digital reach is not the
   constraint; trust and conversion are.
 
+## Named players and what they do to the funnel
+
+- Search and bank pages: product terms ("credit card", "personal
+  loan") reach buyers at intent; eligibility filters make most clicks
+  unprofitable, which is why unit economics below matter [judgment].
+- Comparison sites and affiliates: a search summary of a law-firm
+  note says insurance comparison sites must be registered and may
+  contact customers only through a broker; I did not open the rule, so
+  check the Central Bank rulebook before contracting [unverified].
+  Fees are usually per lead or per sale [judgment]; no public rate
+  card was found.
+- App stores and in-app messages: ID capture and first funding happen
+  in the app, so app-store listing and onboarding copy are marketing
+  [judgment].
+- Wallets and payment methods (Apple Pay, local card schemes, instant
+  account-to-account payments): offer them in the first funding step;
+  none was priced from a page opened today [unverified].
+- Referral and salary-transfer partners: the employer or an existing
+  customer is the trust signal [judgment].
+
 ## Channels that carry the load, and the ones that waste money
 
 - Carry: Google Search on product terms; comparison and affiliate
@@ -33,8 +53,9 @@ regulated sector in the pack: read the flags before the channels.
   approved copy; paying creators without permit and disclosures;
   remarketing to people who declined for eligibility reasons.
 - Global search benchmark: finance and insurance CPC USD 3.39, CVR
-  2.64 per cent, CPL USD 74.44 [S1]. US-centred and low conversion
-  because of eligibility; use customer lifetime value, not CPL.
+  2.64 per cent, CPL USD 74.44 [S1]. Country and sample not stated by
+  the source; US-centred and low conversion because of eligibility; use
+  customer lifetime value, not CPL.
 
 ## Offers that work and the usual mistakes
 
@@ -43,6 +64,10 @@ regulated sector in the pack: read the flags before the channels.
   onboarding promise with a time estimate [judgment].
 - Mistakes: "up to" rates with the top rate hidden; incentives with
   conditions in small print; guaranteed returns; targeting under-18s.
+- Central Bank standards add duties for licensed institutions: a
+  "free" product must be free of all fees, an introductory rate must
+  state its end date and the rate it reverts to, and "rates as low as"
+  needs the conditions beside it [S24].
 
 ## Creative angles and proof buyers want
 
@@ -58,32 +83,86 @@ regulated sector in the pack: read the flags before the channels.
 - KPIs: cost per funded account, activation rate, drop-off by step,
   90-day activity, cost per policy bound, loss ratio feedback. Cost
   per application misleads when approval is low [judgment].
-
-## Seasonality
-
-- Salary-cycle peaks around month end; remittance peaks before Eid;
-  insurance renewals follow the year; January and Ramadan giving
-  campaigns [judgment]. Ramadan 2027 is expected from 8 February [S6].
-
-## Regulatory flags
-
-- Licensed institutions: advertising must be in Arabic and English,
-  identifiable as promotion, show the institution's name and contact
-  details, and present incentives and rate claims accurately [S24].
-- Virtual assets in or targeting the UAE: marketing must be by, or
-  approved by, a VARA-licensed provider [S16], with a prominent risk
-  disclaimer that assets may lose value in full or in part [S25].
-- Platforms and creators are drawn in; see [compliance](../compliance/SKILL.md).
-- Guidance for marketers, not legal advice; confirm with the regulator
-  or counsel before acting.
+- Worked unit economics, a fictional fee-free credit card (assumptions
+  stated; replace with the issuer's data) [judgment]:
+  - Contribution per active card AED 900 a year; two years kept, AED
+    1,800; spend up to 25 per cent on acquisition: AED 450 per
+    activated card.
+  - Rates: application start 8 per cent of clicks; ID verified 70 per
+    cent; approved 45 per cent; activated within 90 days 55 per cent.
+    Per 1,000 clicks: 80 starts, 56 verified, 25 approved, about 14
+    activated.
+  - Most the card can pay per click: AED 450 x 14 / 1,000, about
+    AED 6.2. The global search CPC of USD 3.39 [S1] is about AED 12.4 at
+    the peg of about 3.67; the card loses money on that traffic.
+  - Levers: raising approval from 45 to 60 per cent lifts the ceiling
+    to about AED 8.3; a pre-qualifier before the click is worth more
+    than a lower bid.
+- No UAE benchmark for application-to-activation rates with a stated
+  sample was found; the rates above are a hypothesis to replace by day
+  45.
 
 ## What a monthly budget buys [judgment]
 
-- Small, AED 15,000 to 30,000: search and email on one product.
-- Medium, AED 40,000 to 100,000: search, comparison partners, app
-  campaigns, retargeting of approved audiences.
+Same card and rates as above; CPC is assumed to rise with scale, so the
+cost per activated card rises past the AED 450 ceiling when spend grows.
+
+- Small, AED 30,000: search and email on one product. At AED 6 a
+  click: 5,000 clicks, 400 starts, 126 approved, about 69 activated;
+  AED 433 each, inside the ceiling.
+- Medium, AED 70,000: search, comparison partners, app campaigns,
+  retargeting of approved audiences. At AED 7 a click: 10,000 clicks,
+  252 approved, about 139 activated; AED 505 each, over the ceiling,
+  so the plan needs approval-rate gains or partner leads priced per sale.
 - Larger, AED 150,000 and above: multi-product funnels, partner
-  integrations, brand and trust campaigns, CRM orchestration.
+  integrations, brand and trust campaigns, CRM orchestration. At AED 8
+  a click: 18,750 clicks, about 260 activated; AED 577 each, so this
+  band is justified only by lifetime value above AED 2,300.
+
+## Seasonality
+
+- Salary-cycle peaks around month end: shift bids and email to the 25th
+  to 5th and cut mid-month [judgment].
+- Remittance peaks before Eid; Ramadan 2027 is expected from 8
+  February and Eid Al Fitr on 9 or 10 March [S6]: front-load transfer
+  offers in the fortnight before.
+- Insurance renewals follow the year: run motor and health reminders
+  30 to 45 days ahead of each customer's renewal date [judgment].
+- January savings campaigns and Ramadan giving content [judgment].
+
+## Regulatory flags
+
+- Banks, finance companies, payment firms: the Central Bank of the UAE
+  sets Consumer Protection Standards. Advertisements must be available in
+  Arabic and English, and where an ad targets one linguistic market the
+  institution may tailor it to that language [S24]. Ads must be
+  identifiable as promotion and show the institution's name, logo and
+  contact details [S24]. See
+  [compliance](../compliance/financial-promotion.md).
+- Securities, funds, brokers: the Capital Market Authority, successor to
+  the Securities and Commodities Authority [S38]. The 2017 promotion rule
+  bars promoting financial products unless licensed or exempt [S39].
+  Finfluencers must register with the CMA before giving recommendations
+  [S38]. See [compliance](../compliance/financial-promotion.md).
+- Virtual assets: marketing must be by, or approved by, a VARA-licensed
+  provider [S16], with a prominent risk disclaimer that assets may
+  lose value in full or in part [S25]. See
+  [compliance](../compliance/financial-promotion-regimes.md).
+- Dubai International Financial Centre: the Dubai Financial Services
+  Authority runs its own promotion regime [S38]; Abu Dhabi Global
+  Market: the Financial Services Regulatory Authority runs another,
+  rulebook not opened [unverified]. A free-zone firm aiming at mainland
+  residents is not automatically outside UAE rules [S38]. See
+  [compliance](../compliance/financial-promotion-regimes.md).
+- Insurance: the Central Bank rulebook carries the former Insurance
+  Authority's resolution that requires its prior written approval of
+  advertising for electronic insurance operations [S37]; whether it
+  still applies as worded is unconfirmed [unverified]. See
+  [compliance](../compliance/financial-promotion.md).
+- Platforms and creators are drawn in; see
+  [compliance](../compliance/financial-promotion.md).
+- Guidance for marketers, not legal advice; confirm with the regulator
+  or counsel before acting.
 
 ## The first 90 days
 
@@ -98,7 +177,13 @@ regulated sector in the pack: read the flags before the channels.
 ## How it goes wrong
 
 - A campaign runs on unapproved copy: the first complaint pulls the
-  whole programme. Use approval logs per asset.
+  whole programme. Use approval logs per asset. Early signal: a live ad
+  with no approval ID.
 - Volume grows but approvals stay low: targeting attracts ineligible
-  applicants.
-- A creator's post carries a promise the firm cannot make.
+  applicants. Early signal: approval rate under half the plan.
+- A creator's post carries a promise the firm cannot make. Early
+  signal: a post draft with "guaranteed" or a return figure.
+- Spend scales and cost per activated account passes the ceiling.
+  Early signal: CPC up 15 per cent while approval rate is flat.
+- A creator is unregistered or unpermitted: the firm is exposed [S38].
+  Early signal: no registration or permit number in the brief.

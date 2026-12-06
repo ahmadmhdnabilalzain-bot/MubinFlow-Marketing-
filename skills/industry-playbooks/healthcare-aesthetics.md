@@ -26,6 +26,25 @@ single-branch dermatology and aesthetics clinic in Jumeirah, Dubai.
   signals, location and parking, language, gender of practitioner.
 - Booking by WhatsApp or phone is normal; a slow reply loses the slot.
 
+## Named players and what they do to the funnel
+
+- Google Search and Google Business Profile: the decision surface for
+  "treatment plus area" searches; the review count is read before the
+  booking [judgment].
+- Directories and booking sites seen in search results: Doctify (UAE
+  aesthetic clinics with reviews and online booking), Selfologi
+  (cosmetic bookings; it reportedly earns a commission per referral) and
+  Bookimed (medical tourists). Pages not opened; commission and
+  listing fees unknown [unverified]. Get the contract before counting
+  them as free reach.
+- Instagram and short video: where results and the doctor are judged;
+  any post that uses the facility name needs the medical director's
+  approval [S3].
+- WhatsApp and phone: the booking step; Sahaab has no CRM today, so
+  speed of reply cannot be measured until one is added [judgment].
+- Insurance networks matter for general care and dental, less for
+  cosmetic work that patients pay for themselves [judgment].
+
 ## Channels that carry the load, and the ones that waste money
 
 - Carry: Google Search and Google Business Profile for treatment-plus-
@@ -33,9 +52,6 @@ single-branch dermatology and aesthetics clinic in Jumeirah, Dubai.
   presence; WhatsApp for booking; reviews as a continuous programme.
 - Waste: discount-led Meta lead forms (attract no-shows); paid
   influencer posts without approvals; generic "skin care" awareness.
-- Global search benchmark: physicians and surgeons CPC USD 4.76, CVR
-  12.43 per cent, CPL USD 40.04; dentists CPC USD 8.00, CVR 10.67 per
-  cent, CPL USD 72.97 [S1]. US-centred and not aesthetics-specific.
 
 ## Offers that work and the usual mistakes
 
@@ -50,7 +66,7 @@ single-branch dermatology and aesthetics clinic in Jumeirah, Dubai.
 - Angles: the doctor explaining a concern in 30 seconds; a process
   walkthrough; myth versus fact; what recovery looks like.
 - Proof: doctor name and licence, equipment brand with its purpose,
-  review count, and written-consent patient stories only.
+  review count, and patient stories only with documented consent [S3].
 - Before-and-after images must come from the same patient, same lens,
   no editing, and carry the required statement and a disclaimer that
   results vary [S3].
@@ -60,34 +76,83 @@ single-branch dermatology and aesthetics clinic in Jumeirah, Dubai.
 - Chain: click, WhatsApp or call, booked consultation, attended, treated,
   repeat. Sahaab's ratios give cost per treated patient: AED 260 per
   booking divided by 0.72 divided by 0.48 is about AED 752 [judgment].
+- Worked ceiling [judgment]: gross profit per treated patient is
+  AED 4,200 x 0.60 = AED 2,520. A booking is worth 0.72 x 0.48 = 0.346
+  treated patients, so AED 871 of gross profit. Break-even is
+  AED 871 per booked consultation; the brief's cap of AED 260 keeps
+  70 per cent of it as margin for fixed costs.
+- If 35 per cent of WhatsApp and call enquiries book [judgment], the
+  most to pay per enquiry is AED 91 at the cap and AED 305 at break-even.
+- Sensitivity: at AED 310 per booking and a 60 per cent show rate, cost
+  per treated patient is 310 / 0.60 / 0.48 = about AED 1,076, 43 per
+  cent above plan, still under AED 2,520 but over the brief's cap.
 - Targets: cost per booked consultation under the cap; show rate above
   70 per cent; reminder sent 24 hours and 2 hours before.
 - Track phone calls and WhatsApp clicks as conversions; page-view
   conversions mislead.
+- Global search benchmark (country and sample not stated by the source):
+  physicians and surgeons CPC USD 4.76, CVR 12.43 per cent, CPL USD
+  40.04; dentists CPC USD 8.00, CVR 10.67 per cent, CPL USD 72.97 [S1].
+  US-centred and not aesthetics-specific. No UAE clinic benchmark with
+  a stated sample was found; use the client's own data by day 45.
 
 ## Seasonality
 
 - Laser demand rises in cooler months (October to April) and before
-  summer [judgment]. Ramadan 2027 is expected to begin on 8 February
-  [S6]: skin and wellness enquiries shift to evenings.
+  summer [judgment]: sell packages from September so the series
+  completes before the heat, and shift budget to laser from October.
+- Ramadan 2027 is expected to begin on 8 February [S6]: skin and
+  wellness enquiries shift to evenings, so move booking-line hours and
+  reminders to after iftar [judgment].
+- Pre-event offers: run a "before Eid" prep plan three to four weeks
+  ahead; Eid Al Fitr 2027 is expected on 9 or 10 March [S6].
+- Summer travel lowers consultations in July and August; use it for
+  reviews, recall of past patients and content approvals [judgment].
 
 ## Regulatory flags
 
-- Dubai: medical director approval of content; no absolute claims such
-  as "the best" or "100%" [S3][S4]; testimonials need written consent
-  [S3]. The MOHAP licence number must appear on the official account
-  [S3]. See [compliance](../compliance/SKILL.md).
+- Dubai (Dubai Health Authority): the medical director must approve
+  content; absolute or exaggerated words are barred, among them "the
+  best", "100%", "safest", "the only" and "has no side effects" [S3][S4];
+  consent from any person or patient shown must be documented, and
+  written consent obtained and documented for pictures, images and
+  videos [S3]. The facility's official account must show the
+  federal advertisement licence number [S3]. See
+  [compliance](../compliance/healthcare-advertising.md).
+- Abu Dhabi (Department of Health): a media and advertising system
+  with a training programme for facilities was announced in circular
+  26/2023; I could not open the circular [unverified]. See
+  [compliance](../compliance/healthcare-advertising.md).
+- Federal route (Ministry of Health and Prevention): health
+  advertisements are licensed under Cabinet Resolution 7 of 2007, which
+  bars claims of no side effects and puffery such as "unique" [S36];
+  it serves facilities outside Dubai and Abu Dhabi and non-medical
+  companies [unverified]. See
+  [compliance](../compliance/healthcare-advertising.md).
+- Medical products (botulinum toxin, fillers): approval sits with the
+  federal drug body, not the facility; advertise the consultation, not
+  the brand [judgment]. See
+  [compliance](../compliance/healthcare-advertising.md).
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 
 ## What a monthly budget buys [judgment]
 
+Using Sahaab's rates: AED 260 per booking, 72 per cent attend, 48 per
+cent of attenders treated, AED 4,200 twelve-month value per treated
+patient. The cost per booking will rise as spend scales.
+
 - Small, AED 8,000 to 15,000: Google Search on 3 to 5 treatments,
-  Business Profile upkeep, one reel a week.
-- Medium, AED 25,000 (Sahaab): search, Meta click-to-WhatsApp, retargeting,
-  review requests, doctor video, monthly landing-page tests.
+  Business Profile upkeep, one reel a week. At AED 260: 31 to 58
+  bookings, about 11 to 20 treated patients, AED 45,000 to 84,000
+  of twelve-month revenue.
+- Medium, AED 25,000 (Sahaab): search, Meta click-to-WhatsApp,
+  retargeting, review requests, doctor video, monthly landing-page
+  tests. At AED 260: 96 bookings, 69 attend, 33 treated, about
+  AED 139,000 revenue, AED 84,000 gross profit; matches the goal of 95.
 - Larger, AED 60,000 and above: multi-branch geo splits, Arabic and
-  English tracks, CRM with recall flows.
+  English tracks, CRM with recall flows. At AED 350 per booking:
+  171 bookings, 59 treated, about AED 248,000 revenue.
 
 ## The first 90 days
 
@@ -101,6 +166,13 @@ single-branch dermatology and aesthetics clinic in Jumeirah, Dubai.
 ## How it goes wrong
 
 - Content waits weeks for sign-off: agree a 48-hour review window.
+  Early signal: drafts older than three days in the approval queue.
 - Volume rises, show rate falls: discount leads; reduce price emphasis.
+  Early signal: show rate under 65 per cent for two weeks.
 - A negative review goes unanswered: reply within a day with no
-  patient details.
+  patient details. Early signal: unanswered reviews older than 48 hours.
+- A creator's post names the clinic without director sign-off, or a
+  patient is visible in a reel. Early signal: a post live with no
+  approval record in the log.
+- Outcome words slip in from a template: "safest", "no side effects",
+  "the only" [S3]. Early signal: a word-list scan flags a draft.

@@ -274,3 +274,84 @@ practitioner or vendor.
 - tier: S
 - supports: 80.7 per cent average occupancy; 154,264 rooms
 
+
+## S31
+- title: Fundamentals every agent needs to know about off-plan deals
+- publisher: Property Finder Partner Hub
+- url: https://www.propertyfinder.ae/partnerhub/?p=6091
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Oqood, escrow flow, commission 2 to 8 per cent, booking 10 to 20
+
+## S32
+- title: Law No. (8) of 2007 Concerning Escrow Accounts (Dubai)
+- publisher: Dubai Legislation Portal
+- url: https://dlp.dubai.gov.ae/Legislation%20Reference/2007/Law%20No.%20(8)%20of%202007.html
+- published: 2007
+- retrieved: 2026-12-06
+- tier: P
+- supports: escrow per project; Art 5 ad authorisation; Art 14 retention
+
+## S33
+- title: Fake property listings in Abu Dhabi vanish as Madhmoun rolls out
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/business/property/abu-dhabi-property-listings-madhmoun
+- published: 2025-09-11
+- retrieved: 2026-12-06
+- tier: S
+- supports: 75,000 to 20,000 listings; permit fees; off-plan AED 25,000
+
+## S34
+- title: Abu Dhabi real estate: new transparency policies (ADREC, ADGM)
+- publisher: Al Tamimi and Company
+- url: https://www.tamimi.com/news/abu-dhabi-real-estate-new-transparency-policies-introduced-by-adrec-and-adgm/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: Madhmoun via DARI; three brokers; portal sync; ADGM separate permit
+
+## S35
+- title: What is Madhmoun in Abu Dhabi? A complete guide
+- publisher: Modon Properties
+- url: https://www.modon.com/real-estate/blog/what-is-madhmoun-in-abu-dhabi-a-complete-real-estate-guide
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: in force 7 July 2025; off-plan fee about AED 25,000 (matches S33)
+
+## S36
+- title: Healthcare advertising in the UAE
+- publisher: Al Tamimi and Company
+- url: https://www.tamimi.com/law-update-articles/healthcare-advertising-in-the-uae
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: federal approval regime, Cabinet Resolution 7 of 2007; claim bars
+
+## S37
+- title: Advertising and Marketing (insurance section)
+- publisher: Central Bank of the UAE Rulebook
+- url: https://rulebook.centralbank.ae/en/entiresection/1030
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: insurance e-operations advertising needs prior written approval
+
+## S38
+- title: The UAE's finfluencer regime
+- publisher: Clyde and Co
+- url: https://www.clydeco.com/zh/insights/2026/09/the-uae-s-finfluencer-regime
+- published: 2026-09
+- retrieved: 2026-12-06
+- tier: S
+- supports: CMA finfluencer registration; DFSA parallel regime; media permit
+
+## S39
+- title: Promotion and Introduction of Financial Products: New Framework
+- publisher: CMS
+- url: https://cms.law/en/are/legal-updates/promotion-and-introduction-of-financial-products-in-the-uae-the-new-framework
+- published: 2017
+- retrieved: 2026-12-06
+- tier: S
+- supports: SCA Decision 3 of 2017 promotion rule (2017 text; CMA succeeds SCA)

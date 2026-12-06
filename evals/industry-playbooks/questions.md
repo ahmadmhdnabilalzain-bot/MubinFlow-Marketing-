@@ -199,3 +199,65 @@ A client fits two sectors. What do you pick?
   regulatory flags and proof.
 - File: choosing-a-playbook.md
 
+
+### Q31
+A fictional Dubai broker sells a AED 1.8 million resale unit at 2 per cent
+commission and keeps half. It will spend up to 25 per cent of its share on
+media. If 30 per cent of raw leads qualify, 30 per cent of those reach a
+viewing and 8 per cent of viewings close, what is the most it can pay per
+raw lead, and is a AED 15,000 month sensible?
+
+- Expected: Share AED 18,000; ceiling AED 4,500 a deal; about 139 raw leads
+  a deal, so about AED 32 a lead; AED 15,000 buys about 470 leads, 42
+  viewings and 3 deals, a ceiling not a forecast; the rates are hypotheses.
+- File: real-estate.md
+
+### Q32
+A broker wants to advertise two Abu Dhabi off-plan projects for one quarter.
+Commission is 4 per cent on AED 1.4 million units. Roughly how many sales
+cover the permits, and which permit is it?
+
+- Expected: ADREC's Madhmoun permit, about AED 25,000 per project per broker
+  for three months, so AED 50,000; one sale at AED 56,000 commission covers
+  it before any media.
+- File: real-estate.md
+
+### Q33
+A clinic's cost per booked consultation rises to AED 310 and the show rate
+falls to 60 per cent. Other rates as Sahaab (48 per cent treated, AED 4,200
+value, 60 per cent margin). What is cost per treated patient and is it still
+worth running?
+
+- Expected: 310 / 0.60 / 0.48 = about AED 1,076, 43 per cent above plan but
+  below AED 2,520 gross profit per patient: viable, over the brief's cap;
+  fix the show rate before cutting spend.
+- File: healthcare-aesthetics.md
+
+### Q34
+A Dubai clinic draft says "the safest laser, no side effects, the only doctor-
+led clinic in Jumeirah" with a patient's photo. What must change?
+
+- Expected: Remove "safest", "the only" and "has no side effects" (barred
+  words in the Dubai Health Authority standard); the photo needs documented
+  consent; the medical director approves the post.
+- File: healthcare-aesthetics.md
+
+### Q35
+A fictional fee-free card earns AED 900 a year per active card, kept two
+years; acquisition may take 25 per cent. Rates: start 8 per cent of clicks,
+ID verified 70, approved 45, activated 55. What is the highest cost per
+click, and does the global CPC of USD 3.39 fit?
+
+- Expected: AED 450 per activated card; about 14 activated per 1,000 clicks;
+  ceiling about AED 6.2 a click; USD 3.39 is about AED 12.4, so it does not
+  fit.
+- File: financial-services.md
+
+### Q36
+A bank wants an Arabic-only ad for a single Arabic-speaking market. Is that
+allowed, and which authority's standard applies?
+
+- Expected: Central Bank of the UAE Consumer Protection Standards: ads must be
+  available in Arabic and English, but an ad aimed at one linguistic market
+  may be tailored to that language; confirm with compliance.
+- File: financial-services.md
