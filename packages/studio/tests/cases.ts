@@ -16,6 +16,8 @@ export interface Case {
   noInk?: boolean;
   /** Letters filled with the picture: contrast is not defined. */
   filled?: boolean;
+  /** Laid out from the reading start, not centred. */
+  start?: boolean;
 }
 
 export const CASES: Case[] = [
@@ -55,6 +57,7 @@ export const CASES: Case[] = [
     length: 90, props: { en: 'Open every day', ar: 'مفتوح كل يوم',
       leader: 'ar', size: 130 } },
   { name: 'pair en leads', component: 'bilingual-pair', rest: 60,
+    start: true,
     length: 90, props: { en: 'Open every day', ar: 'مفتوح كل يوم',
       leader: 'en', size: 130, align: 'start' } },
   { name: 'caption en', component: 'caption', rest: 40, length: 90,
@@ -64,9 +67,11 @@ export const CASES: Case[] = [
     props: { words: words('ar', ['طازج', 'كل', 'صباح', 'جديد']),
       size: 72, y: 0.5 } },
   { name: 'lower third en', component: 'lower-third', rest: 50, length: 90,
+    start: true,
     props: { name: EN('Sara Haddad'), role: EN('Head roaster'),
       y: 0.9 } },
   { name: 'lower third ar', component: 'lower-third', rest: 50, length: 90,
+    start: true,
     props: { name: AR('سارة الحداد'), role: AR('رئيسة التحميص'),
       y: 0.9 } },
   { name: 'text mask en', component: 'text-mask', rest: 60, length: 90,
@@ -81,6 +86,13 @@ export const CASES: Case[] = [
       action: [EN('Book your visit'), AR('احجز زيارتك')],
       address: EN('oakfield.example'), terms: [EN('Terms apply.'),
         AR('تطبق الشروط.')] } },
+  { name: 'fact list centred', component: 'fact-list', rest: 60,
+    length: 90, props: { items: [EN('5 bedrooms'), EN('Private pool'),
+      EN('Ready to move in')], align: 'centre', marker: 'none',
+    y: 0.5 } },
+  { name: 'fact list ar', component: 'fact-list', rest: 60, length: 90,
+    start: true, props: { items: [AR('خمس غرف نوم'), AR('مسبح خاص'),
+      AR('جاهز للسكن')], y: 0.5 } },
   { name: 'overlay', component: 'overlay', rest: 40, length: 90,
     noInk: true, props: { source: 'scene', width: 0.5, fadeIn: 8 } },
   { name: 'glow', component: 'glow', rest: 40, length: 90, noInk: true,

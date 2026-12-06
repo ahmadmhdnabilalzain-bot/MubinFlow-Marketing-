@@ -41,8 +41,9 @@ export const sourceSchema = z.strictObject({
 export const renderSchema = z.strictObject({
   /** Sub-frames averaged for motion blur; 1 is off. */
   blurSamples: z.number().int().min(1).max(32).default(1),
-  /** Share of the frame interval the shutter is open, 0 to 1. */
-  shutter: z.number().min(0.05).max(1).default(0.5),
+  /** Share of the frame interval the shutter is open, up to 0.9: every
+ * sub-frame then rounds to its own whole frame. */
+  shutter: z.number().min(0.05).max(0.9).default(0.5),
   /** Internal scale: 2 draws at twice the size and downsamples. */
   scale: z.number().int().min(1).max(3).default(1),
 }).default({ blurSamples: 1, shutter: 0.5, scale: 1 });
@@ -53,6 +54,9 @@ export const clipSchema = z.strictObject({
   from: frame,
   to: frame,
   layer: z.number().int().min(0).max(999).optional(),
+  /** Frames of the clip's own timeline already played at its first
+   * frame: the clip starts settled or mid-motion (a hook frame). */
+  preroll: z.number().int().min(0).max(600).default(0),
   props: z.record(z.string(), z.unknown()).default({}),
 });
 

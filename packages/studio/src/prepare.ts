@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { COMPONENTS } from './registry';
+import { orderedClips } from './scene';
 import { resolveProps } from './component';
 import { grayBytes, probe, run } from './media';
 import type { Analysis } from './component';
@@ -92,36 +93,72 @@ function percentile95(bytes: Uint8Array): number {
   return (sorted[Math.floor(sorted.length * 0.95)] ?? 255) / 255;
 }
 
-/** Worst (95th percentile) sRGB gray of the text band of a source. */
+/** Worst (95th percentile) sRGB gray of a vertical band of a source as
+ * the cover fit shows it, at scale 1 and at the end of a push. */
 async function bandGray(
   si: SourceInfo, stage: string, canvas: Composition['canvas'],
-  a: Analysis,
+  a: Analysis, push: number,
 ): Promise<number> {
-  const { y0, y1 } = a;
   const v = visibleCrop(si.width, si.height, canvas.width, canvas.height,
     a.fx, a.fy);
-  const crop = `${Math.floor(v.w)}:${Math.max(1, Math.floor(v.h * (y1 - y0)))}`
-    + `:${Math.floor(v.x)}:${Math.floor(v.y + v.h * y0)}`;
   const files = si.kind === 'footage' || si.kind === 'sequence'
     ? [1, Math.ceil(si.count / 2), si.count].map((i) => path.join(stage,
       si.dir, `${String(i).padStart(5, '0')}.${si.ext}`))
     : [path.join(stage, si.url)];
-  const grays = await Promise.all(files.map(async (f) =>
-    percentile95(await grayBytes(f, crop, 64, 64))));
+  const grays: number[] = [];
+  for (const k of [1, push]) {
+    // A push by k shows the centre 1/k of the cover crop.
+    const w = v.w / k;
+    const h = v.h / k;
+    const x = v.x + (v.w - w) / 2;
+    const y = v.y + (v.h - h) / 2 + h * a.y0;
+    const ch = Math.max(1, Math.floor(h * (a.y1 - a.y0)));
+    const crop = `${Math.floor(w)}:${ch}:${Math.floor(x)}:${Math.floor(y)}`;
+    for (const f of files) {
+      grays.push(percentile95(await grayBytes(f, crop, 320, 160)));
+    }
+  }
   return Math.max(...grays);
+}
+
+type Clips = Composition['tracks'][number]['clips'];
+
+/** The pictures under a clip: overlapping in time, lower in layer. */
+function picturesUnder(all: Clips, clip: Clips[number]): Clips {
+  const z = (c: Clips[number]) => all.indexOf(c);
+  return all.filter((c) => c.component === 'picture' && z(c) < z(clip)
+    && c.from <= clip.to && c.to >= clip.from);
 }
 
 async function analyse(
   c: Composition, sources: Record<string, SourceInfo>, stage: string,
 ): Promise<Record<string, number>> {
   const derived: Record<string, number> = {};
-  for (const clip of c.tracks.flatMap((t) => t.clips)) {
+  const all = orderedClips(c);
+  const env = { canvas: c.canvas, safe: c.safe };
+  for (const clip of all) {
     const def = COMPONENTS[clip.component];
-    const a = def?.analyse?.(resolveProps(def, clip.props));
-    const si = a ? sources[a.source] : undefined;
-    if (a && si) {
-      derived[`${clip.id}.gray`] = await bandGray(si, stage, c.canvas, a);
+    if (!def) continue;
+    const props = resolveProps(def, clip.props);
+    const own = def.analyse?.(props);
+    if (own && sources[own.source]) {
+      derived[`${clip.id}.gray`] = await bandGray(sources[own.source] as
+        SourceInfo, stage, c.canvas, own, 1);
     }
+    const band = def.props.some((s) => s.name === 'scrim') && props.scrim
+      !== 'none' ? def.band?.(props, env) : null;
+    if (!band) continue;
+    const grays: number[] = [];
+    for (const pic of picturesUnder(all, clip)) {
+      const pp = resolveProps(COMPONENTS.picture as typeof def, pic.props);
+      const si = sources[String(pp.source)];
+      if (si) {
+        grays.push(await bandGray(si, stage, c.canvas, { source: si.id,
+          ...band, fx: Number(pp.focusX), fy: Number(pp.focusY) },
+        Number(pp.push)));
+      }
+    }
+    if (grays.length) derived[`${clip.id}.gray`] = Math.max(...grays);
   }
   return derived;
 }

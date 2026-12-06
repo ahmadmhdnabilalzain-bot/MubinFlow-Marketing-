@@ -85,6 +85,32 @@ as `glow` is tested in `tests/features.test.ts`.
 - Fractional frames mean: never index arrays by `ctx.frame` without
   flooring, and never assume it is a whole number.
 
+## What round 2 taught
+
+- An invariant that passes while the frame fails the eye is a wrong
+  invariant. Round 1 measured contrast in a flat band over a gradient
+  and over the text's box, passed, and shipped white text across a
+  brick roofline. Measure behind the text's own ink (the pixels the
+  text changed), on the rendered frame, in its entry and at rest, over
+  a bright, a dark and a busy real photograph (`tests/fixtures`,
+  `tests/contrast.test.ts`). Then look.
+- Every family worker looks at full-size frames of real pictures
+  before reporting: crop a frame at full size, read it, and say what is
+  cheap. A contact sheet hides exactly the faults that matter.
+- A component that sits on a picture carries its own protection (the
+  soft plate of `src/scrim.ts`, via `plateFor`), sized to its own
+  block, so the protection follows the text. Provide `band(props,
+  env)` so the renderer can measure the picture behind it and the
+  validator can keep clips clear of each other (48 px).
+- Anything that changes on whole frames (a number, a word, a page)
+  must use `Math.round(ctx.frame)`, never the fractional frame: motion
+  blur samples fractional frames and would average two values.
+- Do not change a registered component's id or property names: the
+  catalogue, compositions and tests of other families depend on them.
+  Add properties with defaults instead. Do not change `Ctx`, `StudioNode`
+  or `ComponentDef` incompatibly. Do not add a flat band or a
+  full-width bar behind text.
+
 ## Rules that cost the pilot time
 
 - Arabic: never split a word, never add letter-spacing, direction

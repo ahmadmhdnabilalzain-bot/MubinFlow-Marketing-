@@ -18,6 +18,15 @@ interface Props {
   outFrames: number;
 }
 
+/** Height of the plate: name, role, gap and padding, as render lays out. */
+export function lowerThirdHeight(size: number, roleLang: 'en' | 'ar')
+  : number {
+  const role = Math.max(size * 0.7, 44) * LH[roleLang] * 1.18;
+  return size * 1.3 * 1.18 + role + size * 0.1 + 2 * size * 0.35;
+}
+
+const LH = { en: 1.08, ar: 1.3 };
+
 function reveal(pr: Props, ctx: Ctx): number {
   const into = ease('expoOut', progress(ctx.frame, 0, pr.inFrames));
   const left = ctx.length - 1 - ctx.frame;
@@ -87,6 +96,14 @@ export const lowerThird = defineComponent<Props>({
       { def: 10, min: 0, max: 60 }),
   ],
   render,
+  band: (pr, env) => {
+    const h = lowerThirdHeight(pr.size, pr.role.lang);
+    const bottom = env.safe.top + (env.canvas.height - env.safe.top
+      - env.safe.bottom) * pr.y;
+    const top = bottom - h;
+    return { y0: top / env.canvas.height, y1: bottom / env.canvas.height,
+      i0: top / env.canvas.height, i1: bottom / env.canvas.height };
+  },
   check: (pr, env) => (pr.inFrames + pr.outFrames >= env.clipFrames
     ? [`property "inFrames": in ${pr.inFrames} and out ${pr.outFrames} `
       + `frames leave no time to read; the clip is ${env.clipFrames}`] : []),

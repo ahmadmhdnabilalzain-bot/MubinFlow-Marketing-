@@ -2,6 +2,7 @@ import { defineComponent } from '../component';
 import { ease, type EaseName, lerp, progress } from '../easing';
 import type { Ctx, StudioNode } from '../node';
 import { p, type TextValue } from '../props';
+import { SCRIM_PROPS, bandOf, plateFor } from '../scrim';
 import {
   cssFamily, exitFade, pickFont, safeBox, safeWidth, textStyle,
 } from '../textkit';
@@ -20,6 +21,8 @@ interface Props {
   suffix?: TextValue;
   color: string;
   exitFrames: number;
+  scrim: 'auto' | 'none';
+  contrast: number;
 }
 
 const EASTERN = '٠١٢٣٤٥٦٧٨٩';
@@ -39,7 +42,10 @@ function glyph(ch: string, digits: Props['digits']): string {
 }
 
 function value(pr: Props, ctx: Ctx): number {
-  const e = ease(pr.ease, progress(ctx.frame, pr.delay, pr.duration));
+  // The value changes on whole frames only: a numeral is never an
+  // average of two values, whatever the shutter samples.
+  const e = ease(pr.ease, progress(Math.round(ctx.frame), pr.delay,
+    pr.duration));
   const v = lerp(pr.from, pr.to, e);
   const f = 10 ** pr.decimals;
   return Math.round(v * f) / f;
@@ -70,7 +76,9 @@ function side(tv: TextValue | undefined, key: string): StudioNode[] {
 }
 
 /** Size that keeps digits and suffix inside the safe width. */
-function fitSize(pr: Props, ctx: Ctx, lang: 'en' | 'ar'): number {
+function fitSize(
+  pr: Props, ctx: Ctx, lang: 'en' | 'ar',
+): { size: number; width: number } {
   const final = formatNumber(pr.to, pr.decimals);
   const em = [...final].reduce((n, c) => n + (/[,.]/.test(c) ? 0.3 : 0.62),
     0);
@@ -78,17 +86,21 @@ function fitSize(pr: Props, ctx: Ctx, lang: 'en' | 'ar'): number {
     ? ctx.measure(t.text, cssFamily(pickFont(ctx.fonts, t.lang, 700)), 700,
       pr.size * 0.5) + pr.size * 0.3 : 0), 0);
   const width = em * pr.size * pickFont(ctx.fonts, lang, 700).scale + extra;
-  return width <= safeWidth(ctx) ? pr.size : (pr.size * safeWidth(ctx)) / width;
+  const k = width <= safeWidth(ctx) ? 1 : safeWidth(ctx) / width;
+  return { size: pr.size * k, width: width * k };
 }
 
 function render(pr: Props, ctx: Ctx): StudioNode[] {
   const lang = pr.digits === 'eastern' ? 'ar' : 'en';
-  const size = fitSize(pr, ctx, lang);
+  const { size, width } = fitSize(pr, ctx, lang);
   const number: StudioNode = { key: 'num', tag: 'span', dir: 'ltr',
     children: slots(pr, ctx, lang),
     style: { display: 'inline-block', direction: 'ltr',
       unicodeBidi: 'isolate', fontVariantNumeric: 'tabular-nums' } };
-  return [{ key: 'row', tag: 'div', ink: true, lang,
+  const fade = exitFade(ctx, pr.exitFrames);
+  const h = size * Number(textStyle(ctx, lang, size).lineHeight);
+  return [...plateFor(ctx, pr, { y: pr.y, w: width, h, size, lang }, fade),
+    { key: 'row', tag: 'div', ink: true, lang,
     dir: 'ltr', children: [...side(pr.prefix, 'pre'), number,
       ...side(pr.suffix, 'suf')],
     style: { ...safeBox(ctx, pr.y, { textAlign: 'center',
@@ -138,8 +150,10 @@ export const counter = defineComponent<Props>({
     p.color('color', 'Text colour.', { def: '#ffffff' }),
     p.int('exitFrames', 'Frames of fade at the clip end.',
       { def: 0, min: 0, max: 60 }),
+    ...SCRIM_PROPS,
   ],
   render,
+  band: (pr, env) => bandOf(env, pr.y, pr.size * 1.2, pr.size),
   check: (pr, env) => (pr.delay + pr.duration >= env.clipFrames
     ? [`property "duration": the count ends at frame `
       + `${pr.delay + pr.duration}, but the clip is ${env.clipFrames}; `

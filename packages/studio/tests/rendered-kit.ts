@@ -67,29 +67,62 @@ export function similarity(a: readonly number[], b: readonly number[]): number {
   return 1 - d / a.length / 255;
 }
 
-/** Contrast of a text colour (css rgb string) over the region behind
- * it: the 5th percentile of the per-pixel ratios, so a small bright
- * patch under the text is not averaged away. */
-export async function regionContrast(
-  bg: Buffer, box: InkBox,
-): Promise<number> {
+const lum = (r: number, g: number, b: number): number =>
+  0.2126 * srgbToLinear(r / 255) + 0.7152 * srgbToLinear(g / 255)
+  + 0.0722 * srgbToLinear(b / 255);
+
+const cropOf = (box: InkBox): { w: number; h: number; x: number; y: number;
+  s: string } => {
   const x = Math.max(0, Math.floor(box.x));
   const y = Math.max(0, Math.floor(box.y));
   const w = Math.max(2, Math.min(1080 - x, Math.ceil(box.w)));
   const h = Math.max(2, Math.min(1920 - y, Math.ceil(box.h)));
-  const rgb = await rgbBytes(bg, `${w}:${h}:${x}:${y}`);
-  const [r = 0, g = 0, b = 0] = (box.color.match(/\d+/g) ?? []).map(Number);
-  const text = 0.2126 * srgbToLinear(r / 255) + 0.7152 * srgbToLinear(g / 255)
-    + 0.0722 * srgbToLinear(b / 255);
+  return { x, y, w, h, s: `${w}:${h}:${x}:${y}` };
+};
+
+/** Contrast measured on the rendered frame, behind the text's own ink:
+ * the pixels the text changed (frame with text against the frame with
+ * the text hidden), each judged as the text colour against what is
+ * behind it there. Returns the 5th percentile of the ratios (the worst
+ * few pixels count) and how many ink pixels there were. */
+export async function inkContrast(
+  withText: Buffer, background: Buffer, box: InkBox,
+): Promise<{ ratio: number; pixels: number }> {
+  const c = cropOf(box);
+  const a = await rgbBytes(withText, c.s);
+  const b = await rgbBytes(background, c.s);
+  const [r = 0, g = 0, bl = 0] = (box.color.match(/\d+/g) ?? []).map(Number);
+  const text = lum(r, g, bl);
   const ratios: number[] = [];
-  for (let i = 0; i + 2 < rgb.length; i += 3) {
-    const l = 0.2126 * srgbToLinear((rgb[i] ?? 0) / 255)
-      + 0.7152 * srgbToLinear((rgb[i + 1] ?? 0) / 255)
-      + 0.0722 * srgbToLinear((rgb[i + 2] ?? 0) / 255);
-    ratios.push(contrastRatio(text, l));
+  for (let i = 0; i + 2 < a.length; i += 3) {
+    const d = Math.abs((a[i] ?? 0) - (b[i] ?? 0))
+      + Math.abs((a[i + 1] ?? 0) - (b[i + 1] ?? 0))
+      + Math.abs((a[i + 2] ?? 0) - (b[i + 2] ?? 0));
+    if (d < 90) continue;
+    ratios.push(contrastRatio(text, lum(b[i] ?? 0, b[i + 1] ?? 0,
+      b[i + 2] ?? 0)));
   }
   ratios.sort((p, q) => p - q);
-  return ratios[Math.floor(ratios.length * 0.05)] ?? 0;
+  return { ratio: ratios[Math.floor(ratios.length * 0.05)] ?? 0,
+    pixels: ratios.length };
+}
+
+/** Mean horizontal and vertical luminance step behind a box: how busy
+ * the picture is where the text sits. */
+export async function busyness(bg: Buffer, box: InkBox): Promise<number> {
+  const c = cropOf(box);
+  const b = await rgbBytes(bg, c.s);
+  const L = (i: number) => lum(b[i] ?? 0, b[i + 1] ?? 0, b[i + 2] ?? 0);
+  let sum = 0;
+  let n = 0;
+  for (let y = 0; y < c.h - 1; y++) {
+    for (let x = 0; x < c.w - 1; x++) {
+      const i = (y * c.w + x) * 3;
+      sum += Math.abs(L(i) - L(i + 3)) + Math.abs(L(i) - L(i + c.w * 3));
+      n += 2;
+    }
+  }
+  return sum / n;
 }
 
 export const insideSafe = (

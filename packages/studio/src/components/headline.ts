@@ -2,9 +2,11 @@ import { defineComponent } from '../component';
 import { ease, type EaseName, progress } from '../easing';
 import type { Ctx, StudioNode } from '../node';
 import { p, type TextValue } from '../props';
+import { SCRIM_PROPS, bandOf, plateFor } from '../scrim';
 import {
-  clampY, exitFade, fitPx, lettersOf, linesOf, safeBox, safeWidth, textAlign,
-  pickFont, textStyle, wordsOf,
+  clampY, clampYEnv, exitFade, fitPx, lettersOf, linesOf, safeBox,
+  safeWidth, textAlign,
+  pickFont, textStyle, widest, wordsOf,
 } from '../textkit';
 
 interface Props {
@@ -19,6 +21,8 @@ interface Props {
   align: 'start' | 'centre';
   color: string;
   exitFrames: number;
+  scrim: 'auto' | 'none';
+  contrast: number;
 }
 
 // Where a unit is at local frame f: opacity and offset. Arabic enters
@@ -96,7 +100,10 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
       ...textStyle(ctx, pr.text.lang, size, { color: pr.color }),
     },
   } as StudioNode;
-  return [box];
+  const y = clampY(ctx, pr.y, h);
+  const wide = widest(ctx, pr.text, size);
+  return [...plateFor(ctx, pr, { y, w: wide, h, size, lang: pr.text.lang,
+    align: pr.align }, fade), box];
 }
 
 export const headline = defineComponent<Props>({
@@ -135,8 +142,15 @@ export const headline = defineComponent<Props>({
     p.color('color', 'Text colour.', { def: '#ffffff' }),
     p.int('exitFrames', 'Frames of fade at the clip end; 0 for a cut.',
       { def: 0, min: 0, max: 60 }),
+    ...SCRIM_PROPS,
   ],
   render,
+  band: (pr, env) => {
+    const lines = linesOf(pr.text.text).length;
+    const lh = pr.text.lang === 'ar' ? 1.3 : 1.08;
+    const y = clampYEnv(env, pr.y, lines * pr.size * lh);
+    return bandOf(env, y, lines * pr.size * lh, pr.size);
+  },
   check: (pr, env) => {
     const out: string[] = [];
     if (pr.build === 'letter' && pr.text.lang === 'ar') {

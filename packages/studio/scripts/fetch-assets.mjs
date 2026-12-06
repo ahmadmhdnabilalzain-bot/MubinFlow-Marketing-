@@ -25,7 +25,8 @@ const NPM = [
 const COMMONS = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
 const MEDIA = [
   ['scene.webm', 'Scud clouds 22 Aug 2021 Galley Common.webm', ''],
-  ['scene.jpg', 'Dubai skyline unsplash.jpg', '?width=2400'],
+  ['skyline.jpg', 'Dubai skyline unsplash.jpg', '?width=2400'],
+  ['busy.jpg', 'Downtown, Dubai (36714617205).jpg', '?width=2400'],
   ['villa.jpg', 'Villa-goth-exterior-huvudfasad-b60628.jpg', '?width=2400'],
 ];
 

@@ -50,7 +50,7 @@ describe.skipIf(reason !== null)('motion blur', () => {
     const clips = [black, moving];
     const sharp = await open(base([], clips));
     const soft = await open(base([], clips,
-      { render: { blurSamples: 8, shutter: 1 } }));
+      { render: { blurSamples: 8, shutter: 0.9 } }));
     try {
       const [a] = await sharp.capture([2]);
       const [b] = await soft.capture([2]);
@@ -69,6 +69,33 @@ describe.skipIf(reason !== null)('motion blur', () => {
       await soft.close();
     }
   }, 120_000);
+});
+
+describe.skipIf(reason !== null)('a changing numeral under blur', () => {
+  it('shows exactly one value at every frame of a count', async () => {
+    const count = { id: 'n', component: 'counter', from: 0, to: 59,
+      layer: 3, props: { to: 2850, size: 200, y: 0.5, duration: 40,
+        scrim: 'none' } };
+    const sharp = await open(base([], [black, count]));
+    const soft = await open(base([], [black, count],
+      { render: { blurSamples: 4, shutter: 0.9 } }));
+    try {
+      for (let f = 0; f < 50; f++) {
+        const [a] = await sharp.capture([f]);
+        const [b] = await soft.capture([f]);
+        const ra = await rgbBytes(a as Buffer, null);
+        const rb = await rgbBytes(b as Buffer, null);
+        let diff = 0;
+        for (let i = 0; i < ra.length; i++) {
+          diff += Math.abs((ra[i] as number) - (rb[i] as number));
+        }
+        expect(diff / ra.length, `frame ${f}`).toBeLessThan(0.02);
+      }
+    } finally {
+      await sharp.close();
+      await soft.close();
+    }
+  }, 240_000);
 });
 
 describe.skipIf(reason !== null)('supersampling', () => {

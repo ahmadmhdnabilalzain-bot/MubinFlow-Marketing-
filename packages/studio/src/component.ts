@@ -1,5 +1,6 @@
 // A component: metadata beside code. Pure function of props and frame.
 import type { Ctx, StudioNode, Canvas, Safe } from './node';
+import type { Band } from './scrim';
 import {
   type PropSpec, type Lang, propsSchema, withDefaults,
 } from './props';
@@ -44,6 +45,9 @@ export interface ComponentDef<P = Record<string, unknown>> {
   render: (props: P, ctx: Ctx) => StudioNode[];
   /** Region of a source the renderer must measure before rendering. */
   analyse?: (props: P) => Analysis | null;
+  /** Vertical band the clip's text occupies (canvas fractions), used to
+   * measure the picture behind it and to keep clips clear of each other. */
+  band?: (props: P, env: { canvas: Canvas; safe: Safe }) => Band | null;
   /** Extra refusals a writer can act on (reasons as sentences). */
   check?: (props: P, env: CheckEnv) => string[];
 }
