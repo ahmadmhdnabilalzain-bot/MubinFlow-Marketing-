@@ -18,4 +18,10 @@ export const CASES: Case[] = [
   { name: 'mask-reveal slit rtl', component: 'mask-reveal', rest: 50,
     length: 90, noInk: true, props: { source: 'scene', shape: 'rounded',
       grow: 'edge', reading: 'rtl', inset: 40 } },
+  { name: 'split-grid four', component: 'split-grid', rest: 60,
+    length: 90, noInk: true, props: { reveal: 'mask', expand: 2,
+      expandAt: 62, sources: 'scene,scene,scene,scene' } },
+  { name: 'split-grid three rtl', component: 'split-grid', rest: 40,
+    length: 90, noInk: true, props: { reveal: 'slide', reading: 'rtl',
+      sources: 'scene,scene,scene' } },
 ];

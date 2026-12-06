@@ -210,6 +210,10 @@ steps, by family. Open the file of the family you need.
   rounded box, a circle or a slit grows from a point, a line or the
   reading-start edge, and the picture inside settles from a slightly larger
   scale. An optional line traces the edge as it opens.
+- [split-grid](picture-2.md#split-grid): Two, three, four or six pictures in a
+  grid that fills the frame, revealed tile by tile in reading order; one tile
+  can then expand to the full frame. For ranges, before and after, and walls
+  of customer pictures.
 
 ### Finish
 

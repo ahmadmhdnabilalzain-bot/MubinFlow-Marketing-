@@ -3,12 +3,13 @@ import { glow } from '../../components/glow';
 import { overlay } from '../../components/overlay';
 import { picture } from '../../components/picture';
 import { maskReveal } from './mask-reveal';
+import { splitGrid } from './split-grid';
 import { CASES } from './cases';
 
 export const family: Family = {
   id: 'picture',
   title: 'Picture',
-  components: [picture, overlay, glow, maskReveal],
+  components: [picture, overlay, glow, maskReveal, splitGrid],
   cases: CASES,
   joins: [],
   moves: [],
