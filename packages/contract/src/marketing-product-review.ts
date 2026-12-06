@@ -7,7 +7,10 @@ import { MarketingRef } from "./marketing-fields";
 import { MARKETING_AGENTS, MarketingAgentId } from "./marketing-org";
 import {
   MarketingClientId,
+  MarketingHash,
   MarketingRole,
+  MarketingSigner,
+  marketingData,
 } from "./marketing-product-ids";
 
 const ARABIC = /[؀-ۿ]/;
@@ -25,7 +28,8 @@ export const MarketingReviewSubject = z.union([
 ]);
 
 /** The Arabic editor's review. The reviewer is never the author; both
- * are in the record. Key: its id. */
+ * are in the record. A review of a piece names the version of the
+ * piece's texts it read. Key: its id. */
 export const MarketingArabicReview = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
@@ -34,8 +38,13 @@ export const MarketingArabicReview = z.strictObject({
   reviewer: MarketingAgentId,
   verdict: z.enum(["passed", "failed", "unsure"]),
   findings: z.array(MarketingFindingRef).max(50),
+  textsVersion: z.number().int().min(1).optional(),
   at: Timestamp,
 }).superRefine((r, ctx) => {
+  if ("piece" in r.subject && r.textsVersion === undefined) {
+    ctx.addIssue({ code: "custom", path: ["textsVersion"],
+      message: "a review of a piece names the texts version it read" });
+  }
   if (r.author === r.reviewer) {
     ctx.addIssue({ code: "custom", path: ["reviewer"],
       message: "the reviewer is not the author" });
@@ -112,3 +121,37 @@ export const MARKETING_ARABIC_REVIEWER: MarketingAgentId = (() => {
   if (found.length !== 1) throw new Error("one Arabic editor in the roster");
   return (found[0] as { id: MarketingAgentId }).id;
 })();
+
+/** The words of a piece, as they were when it was checked: a caption,
+ * a speech script, the lines on the screen. At least one part is
+ * present. Key: the piece and the version. Never changed after it is
+ * made; a change is a new version. */
+export const MarketingPieceTexts = z.strictObject({
+  client: MarketingClientId,
+  piece: MarketingId,
+  version: z.number().int().min(1),
+  captionData: marketingData(2200).optional(),
+  speechScriptData: marketingData(5000).optional(),
+  onScreenData: z.array(marketingData(300)).max(50),
+  at: Timestamp,
+}).refine((t) => t.captionData !== undefined
+  || t.speechScriptData !== undefined || t.onScreenData.length > 0,
+{ message: "a caption, a speech script or on-screen lines",
+  path: ["captionData"] });
+export type MarketingPieceTexts = z.infer<typeof MarketingPieceTexts>;
+
+/** A client user's confirmation of the Arabic in a file: the hash of
+ * the file confirmed, and who confirmed it: a client owner or a client
+ * member, never the operator. Key: the piece and the file hash. Never
+ * changed after it is made. */
+export const MarketingArabicConfirmation = z.strictObject({
+  client: MarketingClientId,
+  piece: MarketingId,
+  fileHash: MarketingHash,
+  by: MarketingSigner,
+  at: Timestamp,
+}).refine((c) => c.by.role !== "operator",
+  { message: "a client user confirms, not the operator",
+    path: ["by", "role"] });
+export type MarketingArabicConfirmation =
+  z.infer<typeof MarketingArabicConfirmation>;
