@@ -87,7 +87,7 @@ Shared packs:
 - `measurement`: merged (reviewed at dc1553f, aligned at 0d444fe)
 - `platform-specs`: merged (reviewed at dcd5e42, aligned at 61c1800)
 - `ecommerce`: merged (reviewed at ca537b5, aligned at 04f97ad)
-- `video-production`: merged (reviewed at f236bb6, fixed at 620f6d4)
+- `video-production`: merged (reviewed at f236bb6, aligned at 0074584)
 - `industry-playbooks`: in review (second pass merged after the first
   review asked for more depth; second review running)
 - `ai-search`: merged (reviewed at 8b484b3, aligned at 575ae18)
