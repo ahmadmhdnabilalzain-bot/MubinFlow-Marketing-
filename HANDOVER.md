@@ -205,8 +205,28 @@ proof on the owner's own company.
   (`int-b-join-finished-units.md`: the five finished units joined
   on the lead branch). The lead reads each, re-runs its checks and
   merges; live proofs wait for the owner's keys.
-- Still to brief: the generation specialist and the six agents of
-  4av; the agents' tool for a paid generation; the client's app;
+- RUNNING since 23:29 UTC: `claude/p1-setup`
+  (`p1-setup-and-order.md`: a self-serve client needs no
+  proposal, the choice writes the budget, the strategy waits for
+  the choice); `claude/p-roster` and eight pack writers
+  `claude/pack-<agent id>` (`p-roster-eight-agents.md`,
+  `LEDGER.md` 4bf).
+- The first run with real models of the assessment stage, for
+  the owner's company, started 23:25 UTC (outside the
+  repository).
+- RUNNING since 23:32 to 23:45 UTC: `claude/p4-app-operator` and
+  `claude/p4-app-client` (`p4-client-app.md`), `claude/p5-worker`
+  (`p5-worker-service.md`), `claude/p5-meta-write`
+  (`p5-meta-publishing.md`, with a fix round on `claude/p1-meta`
+  first), `claude/p1-join` (`p1-join-and-use.md`, part J; part K
+  follows it). Reported done and waiting for the join: the five
+  parts of Phase 1 (three of them in a short fix round after an
+  independent reading), `claude/p3-higgsfield`,
+  `claude/p3-delivery`, four of the eight packs. What the
+  connections found is in `LEDGER.md` 4bg; the owner's steps for
+  the keys are `docs/owner/keys-for-phase-1.md`.
+- Still to brief: the agents' tool for a paid generation and the
+  edit tools in the host;
   publishing through Meta; daily figures and the dashboard; the
   documents and packs that rest on readings and the internal "how
   we win" session; the page that shows Phase 1; the site viewer's
