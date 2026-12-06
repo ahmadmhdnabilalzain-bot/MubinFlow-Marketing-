@@ -25,9 +25,11 @@ Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
 
 ## Reconciled position
 - Business-side result: this week, last week and month to date, each a
-  count, against the goal.
+  count with its date window, the source of the count, and the goal.
 - Platform-claimed against business-side: the ratio and the measurement
   pack tolerance it is held against.
+- Cause of the gap: what makes the platform count differ from the
+  business count.
 - Deflated return: a number per channel, or "Not applicable:" and why.
 - Month-end forecast: low, base and high, the run rate and the driver.
 - Pacing: one line per channel: planned spend to date in AED, actual in
@@ -36,9 +38,12 @@ Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
 ## Channel status
 - One entry per channel, named as in the diagnoses, with: status
   (green | amber | red), spend month to date in AED, daily budget in
-  AED or "Not applicable:", cost per qualified result in AED, deflated
-  return or "Not applicable:", marginal return or "Not known:", learning
-  state, and the date of the last edit (YYYY-MM-DD) or "Not applicable:".
+  AED or "Not applicable:", cost per qualified result in AED or "Not
+  applicable:" where there is no spend, deflated return or "Not
+  applicable:", marginal return, "Not known:" or "Not applicable:"
+  where there is no spend, learning state, the date of the last edit
+  (YYYY-MM-DD) or "Not applicable:", and a note: one line on the context
+  or cause.
 
 ## Diagnoses
 - One entry per red or persistent amber channel, with: channel (named
@@ -56,8 +61,9 @@ Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
 
 ## Tests and lead quality
 - Tests running: test, metric, status and next read date.
-- Lead quality: median response time in minutes, qualified rate, spam
-  rate and the outcome-upload status.
+- Lead quality: median response time in minutes, the target response
+  time in minutes, qualified rate, spam rate and the outcome-upload
+  status.
 
 ## Actions by specialist
 - One block per specialist (`seo-specialist`, `ppc-specialist`,
