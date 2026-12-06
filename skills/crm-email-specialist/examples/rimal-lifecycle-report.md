@@ -27,7 +27,7 @@
 - Rates: unsubscribe 0.5 per cent a send; complaint 0.04 per cent; hard
   bounce 0.6 per cent.
 - Spam rate: highest daily value 0.07 per cent; Postmaster reputation
-  high; checked every week.
+  high.
 
 ## Flows
 | Flow | Entrants | Orders or leads | Revenue (AED) | Per recipient (AED) |
@@ -48,16 +48,18 @@
   Worst: C2, a guide with no product on the first screen, AED 0.78.
 
 ## WhatsApp and SMS
-- WhatsApp: delivered 372 of 410 COD confirmations; replies 301; orders
-  426 COD orders, of which refusals at the door fell from 14 to 11 per
-  cent; opt-outs 3; quality rating green; messaging tier 250; spend
-  AED 160 against the rate card read on 2027-01-02.
+- WhatsApp: sent 410 COD confirmations, delivered 372, replies 301, orders
+  426 COD orders handled, opt-outs 3, quality rating green, messaging
+  tier 250, spend AED 160, rate card read on 2027-01-02.
+- Refusal rate: 14 per cent of COD orders refused at the door before
+  confirmation, 11 per cent after.
 - SMS: Not applicable: Rimal does not use SMS.
 
 ## CRM and pipeline
-- Not applicable: Rimal sells on site and has no lead stage, so leads,
-  win rate and first-touch time do not apply. Duplicate rate 1.8 per
-  cent; unknown-source share 9 per cent.
+- Data quality: duplicate rate 1.8 per cent; unknown-source share 9 per
+  cent.
+- Lead stage: Not applicable: Rimal sells on site and has no lead stage,
+  so leads, win rate and first-touch time do not apply.
 - Reconciliation, Klaviyo against the store's last click: AED 45,402
   against AED 36,300, a gap of 20.0 per cent against a usual 19 per cent.
 - Flags: none; the gap is inside a quarter of its usual size and the
