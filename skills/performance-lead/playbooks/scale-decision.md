@@ -2,14 +2,16 @@
 
 **Trigger.** A channel is green for two reads, lost impression share
 to budget is high, or a channel is red or the diary is full.
-**Inputs.** Channel guardrails, marginal-return estimates, pacing,
+**Inputs.** `work-request` (a client ask for more or less spend),
+channel guardrails, marginal-return estimates, pacing,
 learning status, capacity, `budget-allocation`.
 **Output.** A dated spend change in the `optimisation-plan`.
 
 ## Scale up: all conditions must hold
 
 1. Primary KPI at or better than target for two consecutive weekly
-   reads on at least 30 conversions each [judgment].
+   reads on at least 30 conversions each (the volume is the PPC
+   specialist pack's bidding-file figure).
 2. Business-side reconciliation agrees: the deflated return is
    above break-even
    ([blended against platform](../frameworks/blended-vs-platform.md)).

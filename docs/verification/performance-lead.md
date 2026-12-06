@@ -75,6 +75,12 @@ checked on 2026-12-06.
   Rimal costs; dates follow the UAE market pack; the channel review of
   a strategy is a playbook output; capacity rule and safe stop unified.
 
+## Final round
+
+- Templates hold their structure in one fenced block; the two examples
+  carry the same headings; owned-channel row added to the allocation;
+  numbers follow the measurement pack tolerances and sample formula.
+
 ## What remains
 
 - Client figures in the worked examples are fictional assumptions,

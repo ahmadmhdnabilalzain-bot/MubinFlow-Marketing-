@@ -48,7 +48,8 @@ feed.
 - No budget change on a campaign edited in the past 7 days or still
   in learning, unless spend is wasteful and clearly so.
 - A metric moves within normal noise if the change is under 15 per
-  cent on fewer than 50 conversions [judgment]; call it noise.
+  cent on fewer than 30 conversions; call it noise (30 is the PPC
+  specialist pack's bidding-file minimum for judging a strategy).
 - Do not read a single-day or weekend-only dip as a trend.
 - If two metrics disagree (platform up, business flat), the business
   number wins and the tracking layer is audited first.
