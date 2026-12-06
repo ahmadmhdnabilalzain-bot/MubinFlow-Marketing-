@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 15; a later file
+owner's words in `docs/direction/` (files 2 to 16; a later file
 overrides an earlier one). The rules and the parts of the core are in
 the companion, `2026-12-06-stage-3-core-design.md`. Facts about
 outside services come from `docs/research/`; a fact not verified
@@ -54,10 +54,14 @@ before it is scheduled.
 
 ## Not in the first version
 
-Payments to influencers; email and WhatsApp campaigns to the
-client's customers; changes to the client's website; more than one
-brand per client. The packs for these exist; their connections come
-later, and their documents are out of scope until then.
+Payments to influencers; more than one brand per client.
+
+Everything else an agency does for a client is in the product
+(`LEDGER.md` 4o), built in three waves because each connection is
+its own work and often its own approval: first social profiles,
+advertising accounts and measurement; then the website and the
+store; then email, CRM and messaging. A service's documents are out
+of a client's scope until its connections exist.
 
 ## What would make it a failure even if it runs
 
@@ -176,11 +180,17 @@ exists, and where scenario 1 and scenario 2 are one codebase.
 
 ## Platforms
 
-- Adapters: Instagram, Facebook Pages, Meta adverts (one Meta
-  application using Facebook Login, which Pages and adverts need);
-  TikTok posting, messaging and adverts; X; YouTube; LinkedIn pages
-  and adverts; Snapchat; Google Business Profile; Google Ads. Each
-  sits beside a labelled demo adapter that the proofs use.
+- **Set-up is the agency's access checklist**: every line of it is
+  something the client can connect, at the level a specialist needs.
+- Adapters, first wave: Instagram, Facebook Pages, Meta adverts (one
+  Meta application using Facebook Login, which Pages and adverts
+  need); TikTok posting, messaging and adverts; X; YouTube; LinkedIn
+  pages and adverts; Snapchat; Google Business Profile; Google Ads;
+  and measurement: analytics, tags, the search console, each
+  platform's pixel and conversion interface. Second wave: the
+  website and the store with its product feed. Third wave: email,
+  CRM and messaging. Each sits beside a labelled demo adapter that
+  the proofs use.
 - **Three ways in, behind one interface.** A platform is reached
   through the operator's own application on the platform's
   interface; or through a scheduling platform that already holds the

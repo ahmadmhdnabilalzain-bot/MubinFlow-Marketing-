@@ -727,3 +727,30 @@ and tracking. Publishing and scheduling alone is not enough.
   schedules. Campaigns go through each platform's own advertising
   interface, by the operator's application or the client's own key,
   because a scheduling platform does not expose that surface.
+
+### 4o. Everything an agency needs from a client (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-16.md`. The measure of
+access is what a marketing agency asks of a client it takes on. The
+packs already hold that list as a document, the access checklist
+(`skills/client-onboarding/templates/access-checklist.md`): pages
+and profiles, advertising accounts, analytics and tags, the search
+console, the website and its domain, the store and product feed, the
+customer list with its email, CRM and messaging platforms, and the
+brand's own files.
+
+- **The set-up screen is that checklist.** Every line of it is a
+  thing the client can connect, by the operator's application, by a
+  scheduling platform where that is enough, or by the client's own
+  key, at the level a specialist needs to do the work and no lower.
+- **Nothing on the list is left out of the product.** This replaces
+  the earlier line that email and messaging, the website and
+  conversion work were "not in the first version". They are built in
+  waves, because each is its own connection and often its own
+  approval: first social profiles, advertising accounts and
+  measurement (analytics, tags, search console, pixels and
+  conversions), since an agency that cannot measure cannot manage;
+  then the website and the store; then email, CRM and messaging. A
+  service is offered to a client from the day its connections exist.
+- Still out: paying influencers, and more than one brand per client.

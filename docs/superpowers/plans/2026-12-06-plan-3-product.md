@@ -136,6 +136,12 @@ fixed the interfaces.
 - **K10**: Google Ads.
 - **K11**: A scheduling platform as a second route for many platforms
   (`LEDGER.md` 4l), once the owner has chosen the service.
+- **K12**: Measurement: analytics and the search console (read), tags,
+  pixels and conversion interfaces. A scout reads their interfaces
+  first.
+- **Second wave** (after the proof X1): the website and the store with
+  its product feed. **Third wave**: email, CRM and messaging. Each wave
+  starts with a scout and a short design note (`LEDGER.md` 4o).
 - **P1**: Payments: Stripe (hosted form, saved card, charge, refund, signed
   events).
 - **V1**: Media: analyse (probe, loudness, shots, frames) and right-size
