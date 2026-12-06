@@ -29,7 +29,8 @@ export const MarketingRegulatedAnswer = z.strictObject({
 }).superRefine((r, ctx) => {
   const fail = (path: string[], message: string) =>
     ctx.addIssue({ code: "custom", path, message });
-  if (r.source === "licence-activity" && r.tableVersion === undefined) {
+  if (r.source === "licence-activity" && r.verdict !== "unsure"
+    && r.tableVersion === undefined) {
     fail(["tableVersion"], "a licence verdict names the table version");
   }
   if (r.value !== undefined && r.value !== (r.verdict !== "not-regulated")) {

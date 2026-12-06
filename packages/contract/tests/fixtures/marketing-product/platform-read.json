@@ -1,0 +1,8 @@
+{
+  "id": "00000000-0000-4000-8000-000000000041",
+  "client": "sample-cafe",
+  "platform": "meta-ads",
+  "operation": "readResults",
+  "at": "2026-12-06T09:00:00Z",
+  "by": "sync"
+}

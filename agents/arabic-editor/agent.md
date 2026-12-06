@@ -897,6 +897,89 @@ tools:
                       additionalProperties: false
               required: [type, target]
               additionalProperties: false
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: campaign
+                spec:
+                  type: string
+                  format: uuid
+                  pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}\
+                    -[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-\
+                    0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                total:
+                  type: string
+                  pattern: "^\\d{1,9}\\.\\d{2}$"
+              required: [type, spec, total]
+              additionalProperties: false
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: audience
+                spec:
+                  type: string
+                  format: uuid
+                  pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}\
+                    -[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-\
+                    0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              required: [type, spec]
+              additionalProperties: false
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: boost
+                post:
+                  type: string
+                  format: uuid
+                  pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}\
+                    -[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-\
+                    0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                platform:
+                  type: string
+                  enum: [meta-ads, tiktok-ads, google-ads, linkedin-ads,
+                    snapchat-ads, x-ads]
+                amount:
+                  type: string
+                  pattern: "^\\d{1,9}\\.\\d{2}$"
+                days:
+                  type: integer
+                  minimum: 1
+                  maximum: 90
+              required: [type, post, platform, amount, days]
+              additionalProperties: false
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: activate
+                campaign:
+                  type: string
+                  format: uuid
+                  pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}\
+                    -[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-\
+                    0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                total:
+                  type: string
+                  pattern: "^\\d{1,9}\\.\\d{2}$"
+              required: [type, campaign, total]
+              additionalProperties: false
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: account-limit
+                platform:
+                  type: string
+                  enum: [meta-ads, tiktok-ads, google-ads, linkedin-ads,
+                    snapchat-ads, x-ads]
+                limit:
+                  type: string
+                  pattern: "^\\d{1,9}\\.\\d{2}$"
+              required: [type, platform, limit]
+              additionalProperties: false
         post:
           type: string
           format: uuid
