@@ -16,7 +16,8 @@ the template says so. People named in a table are an agent id,
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `operations-manager`
 - Status: draft | in review | changes requested | signed off
-- Built from: `task-log` v<n>, `status-report` v<n>, ...
+- Built from: `task-log` v<n>, `status-report` v<n> (ids and versions
+  only)
 - Sign-off: `managing-director`, <YYYY-MM-DD>
 
 ## Summary
@@ -25,12 +26,16 @@ number and direction. Then a sixth line: the one decision needed.
 
 ## Log and method
 Period start and end (YYYY-MM-DD); working days counted; n (items);
-missing log days (a list, or "none"). Log extract as a table: id, type,
+missing log days (a list, or "none"); other material used (time
+entries, exports). Log extract as a table: id, type,
 created, started, review in, done (each a working-day number or a
 date), rework (0 or 1), touch days. Formulas used, and any definition
-changed since last period. Workings: one line per metric giving the
-arithmetic from the log, then the Little's Law check (items in the
-system = throughput x lead time) with the two sides compared.
+changed since last period. Workings: one line for each of the nine metrics
+under Metrics (lead time, cycle time, throughput, WIP, flow efficiency,
+first-pass yield, rework rate, release queue age, agent run success),
+each giving the arithmetic from the log, or "Not known:" and how it will
+be found; then the Little's Law check (items in the system = throughput
+x lead time) with the two sides compared.
 
 ## Metrics
 Table: metric, value, n, median, 85th percentile, previous period,

@@ -4,8 +4,7 @@
 - Version: v1, 2026-11-30
 - Author: `operations-manager`
 - Status: signed off
-- Built from: `task-log` v1, `status-report` v1, and time entries for
-  2026-11-02 to 2026-11-27
+- Built from: `task-log` v1, `status-report` v1
 - Sign-off: `managing-director`, 2026-12-01
 
 ## Summary
@@ -25,6 +24,7 @@
 
 Period 2026-11-02 to 2026-11-27; 20 working days numbered 1 to 20;
 n = 10 items, all finished in the period; missing log days: none.
+Other material used: time entries for the period (touch days).
 `c` created, `s` started, `r` entered review, `d` done (working-day
 numbers), `rw` returned for rework (1 yes), `t` hands-on days from time
 entries. This table is the derived view: the `task-log` holds one row
@@ -48,19 +48,24 @@ the last review (this is the first for this line). Small sample
 (n = 10): percentages are indicative; a change under 10 points is noise
 until 20 items exist [judgment].
 
-Workings:
-- Lead time `d - c`: 4, 9, 6, 9, 7, 10, 8, 9, 10, 8; mean 8.0, median 8.5.
-- Cycle time `d - s`: 3, 7, 3, 6, 3, 6, 4, 5, 6, 3; mean 4.6, median 4.5;
-  ranked 3, 3, 3, 3, 4, 5, 6, 6, 6, 7, so the ninth value, 6, is the
-  85th percentile. Lead time 85th percentile: 10.
+Workings, one line per metric:
+- Lead time `d - c`: 4, 9, 6, 9, 7, 10, 8, 9, 10, 8; mean 8.0, median
+  8.5, 85th percentile 10 (the ninth ranked value).
+- Cycle time `d - s`: 3, 7, 3, 6, 3, 6, 4, 5, 6, 3; mean 4.6, median
+  4.5; ranked 3, 3, 3, 3, 4, 5, 6, 6, 6, 7, so the ninth value, 6, is
+  the 85th percentile.
 - Throughput by week of finishing: 1, 2, 4, 3; 10 items in 4 weeks.
+- WIP: started-but-unfinished item-days 46 over 20 days = 2.3.
 - Flow efficiency: touch days 24 over lead days 80 = 30 per cent [S4].
 - First-pass yield: 6 of 10 passed review without rework = 60 per cent
   [S41]; reworked items T2, T4, T6, T9.
+- Rework rate: 4 of 10 = 40 per cent (1 less the first-pass yield).
+- Release queue age `d - r`: 1, 4, 1, 3, 1, 3, 1, 3, 3, 1; mean 2.1,
+  median 2.0, 85th percentile 3 (the ninth ranked value).
+- Agent run success: Not known; the run log has no pass flag.
 - Little's Law check [S38]: items in the system = 80 lead days over 20
   days = 4.0; throughput 0.5 a day x mean lead time 8 days = 4.0. The
-  two sides agree. Started-but-unfinished items averaged 46 / 20 = 2.3,
-  equal to 0.5 x 4.6 [S1].
+  two sides agree; WIP 2.3 equals 0.5 x cycle time 4.6 [S1].
 
 ## Metrics
 
@@ -73,12 +78,11 @@ Workings:
 | flow efficiency (%) | 30 | 10 | - | - | - | - | 40 |
 | first-pass yield (%) | 60 | 10 | - | - | - | - | 80 |
 | rework rate (%) | 40 | 10 | - | - | - | - | 20 |
-| release queue age (d) | 2.1 | 10 | 2.0 | 4 | - | - | 1 |
+| release queue age (d) | 2.1 | 10 | 2.0 | 3 | - | - | 1 |
 | agent run success (%) | Not known | 38 | - | - | - | - | 95 |
 
 First review: baseline set now. Agent run success: Not known; the run
 log has no pass flag, so `operations-manager` adds one by 2026-12-11.
-Targets are the agency's working numbers [judgment].
 
 ## Where work waits
 
@@ -103,12 +107,7 @@ from November time entries (actual 4.6 days against estimates of 3.7).
 |---|---|---|---|---|---|
 | copywriter | 80 | 68 | 85% | agent drafts | Samira Haddad, agency director |
 | designer | 60 | 54 | 90% | freelancer | Samira Haddad, agency director |
-| Layla, founder (client) | 16 | 9 | 56% | hold | account-manager |
-
-Decisions: move 6 hours of the copywriter's work to agent drafts;
-engage a freelancer for 8 hours of design. Above 80 per cent a queue
-grows faster than load [S2]; the designer
-queue will lengthen in weeks 2 and 3.
+| Layla, founder of Rimal | 16 | 9 | 56% | hold | account-manager |
 
 ## Quality and cost
 
@@ -140,13 +139,9 @@ first review of the line.
 
 | Action | Owner | Metric | Base | Target | Date | Rung |
 |---|---|---|---|---|---|---|
-| cap WIP at 3 | project-manager | mean wait (d) | 3.4 | 2 | 2026-12-14 | 3 |
-| Arabic rules | creative-director | yield (%) | 60 | 80 | 2026-12-11 | 2 |
-| 2nd reviewer | account-manager | admins per asset | 1 | 2 | 2026-12-14 | 3 |
-
-Metric detail: wait is mean days waiting to start; yield is first-pass
-yield over the next 10 items; admins per asset counts people with full
-control of the Meta asset (target 2).
+| cap WIP at 3 | project-manager | start wait (d) | 3.4 | 2 | 2026-12-14 | 3 |
+| Arabic rules | creative-director | first-pass (%) | 60 | 80 | 2026-12-11 | 2 |
+| 2nd reviewer | account-manager | Meta admins | 1 | 2 | 2026-12-14 | 3 |
 
 ## Open items
 | Item | Owner | Due |
