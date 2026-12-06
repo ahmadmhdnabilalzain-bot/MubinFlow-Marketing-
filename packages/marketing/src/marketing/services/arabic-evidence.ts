@@ -13,7 +13,7 @@ type Draft = Pick<Check, "subject" | "check" | "checker" | "result"
   | "evidenceData">;
 
 const UNSURE = new Set(["review-unsure", "transcript-unsure",
-  "viewer-unsure"]);
+  "viewer-unsure", "lettering-unconfirmed"]);
 
 function verdict(ps: MarketingArabicProblem[], prefix: string): Result {
   const mine = ps.filter((p) => p.what.startsWith(prefix));
@@ -57,6 +57,17 @@ export function marketingArabicDrafts(f: MarketingArabicFacts,
     out.push({ subject: "speech", check: "viewer-listening",
       checker: "viewer", result: verdict(ps, "viewer-"),
       evidenceData: evidence(ps, "viewer-", "The viewer found no problem.") });
+  }
+  if (f.lettering) {
+    out.push({ subject: "words", check: "lettering", checker: "renderer",
+      result: verdict(ps, "lettering-"), evidenceData: evidence(ps,
+        "lettering-", "The renderer set the lettering.") });
+  }
+  if (f.confirmation) {
+    out.push({ subject: "words", check: "client-confirmation",
+      checker: f.confirmation.by.role, result: "passed",
+      evidenceData: `The client confirmed the file ${f.confirmation.fileHash}.`
+    });
   }
   return out;
 }
