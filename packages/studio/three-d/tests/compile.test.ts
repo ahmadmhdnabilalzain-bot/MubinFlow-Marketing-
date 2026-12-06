@@ -49,9 +49,10 @@ describe("compile", () => {
     expect(c.cameraPosition[c.frames + 1]).toEqual([0, 15, 24]);
     const p = compileShot(validateShot(packShot({ width: 270, height: 480,
       seconds: 4 })));
-    const first = p.lightPosition[0]![1]!, last = p.lightPosition[0]!.at(-2)!;
-    expect(first[0]).toBeCloseTo(-30);
-    expect(last[0]).toBeCloseTo(30, 0);
+    const k = p.shot.lights.findIndex((l) => l.sweep);
+    const first = p.lightPosition[k]![1]!, last = p.lightPosition[k]!.at(-2)!;
+    expect(first[0]).toBeCloseTo(-34);
+    expect(last[0]).toBeCloseTo(34, 0);
   });
 
   it("turns a kinematic object at the stated rate", () => {
@@ -59,8 +60,9 @@ describe("compile", () => {
       seconds: 4 })));
     const rows = p.kinematic["pack.000"]!;
     expect(rows).toHaveLength(p.frames + 2);
-    // 90 degrees a second: after 30 frames, y rotation of 90 degrees.
-    expect(rows[30]![4]).toBeCloseTo(Math.sin(Math.PI / 4), 5);
+    // Starts turned 18 degrees, 45 a second: after 30 frames the y
+    // rotation is 63 degrees.
+    expect(rows[30]![4]).toBeCloseTo(Math.sin(Math.PI * 63 / 360), 5);
     expect(rows[30]![1]).toBeCloseTo(5.05, 5);
   });
 });

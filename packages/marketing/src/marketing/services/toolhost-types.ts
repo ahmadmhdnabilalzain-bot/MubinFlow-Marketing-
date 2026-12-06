@@ -1,4 +1,5 @@
 // What the tool host is made of, and how it refuses.
+import type { MarketingPricing } from "./plan-sizing";
 import type {
   MarketingAgentId, MarketingTask, MarketingToolName,
 } from "@payroll/contract";
@@ -16,7 +17,7 @@ export const MARKETING_TOOL_REASONS = [
   "move-refused", "action-refused", "no-payload", "not-your-task",
   "no-link", "over-quota", "facts-unreadable", "store-failed",
   "internal", "arabic-unknown", "not-ready", "arabic-review-missing",
-  "render-refused", "not-rendered", "not-connected",
+  "render-refused", "not-rendered", "not-connected", "over-size",
 ] as const;
 /** A reason a tool call is refused. */
 export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];
@@ -42,6 +43,9 @@ export type MarketingToolOptions = {
   renders?: { stills: number; draft: number; final: number };
   /** Failed renders one task may have; the contract's if unset. */
   failedRenders?: number;
+  /** The multiplier and today's rate, for sizing a plan. None: no
+   * sizing, and nothing is enforced by it. */
+  pricing?: MarketingPricing;
 };
 
 /** Everything a tool needs. */

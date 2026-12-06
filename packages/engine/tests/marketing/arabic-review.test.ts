@@ -27,7 +27,7 @@ const review = (by: string) => ({ kind: "review", by, verdict: "agree",
 const signOff = (e: Entry) => ({ kind: "sign-off", by: signer(e),
   date: TODAY });
 
-describe("the Arabic editor is a required reviewer of a document with Arabic",
+describe("Arabic in a document whose row omits the editor asks nothing",
   () => {
     it("there are documents whose row does not list the editor", () => {
       expect(without.length).toBeGreaterThan(10);
@@ -35,32 +35,61 @@ describe("the Arabic editor is a required reviewer of a document with Arabic",
     it.each(without.map((e) => [e.id]))("%s", (id) => {
       const e = entries.find((x) => x.id === id)!;
       const rows = [...e.reviewers] as string[];
-      // without Arabic: the editor does not review, and is not asked
-      expect(code(run(e, inReview(e), review(ED)))).toBe("not-reviewer");
-      expect(code(run(e, inReview(e, rows), signOff(e)))).toBe("ok");
-      // with Arabic: the editor's review is accepted, and is asked for
-      const asked = { carriesArabic: true };
-      expect(code(run(e, inReview(e), review(ED), asked))).toBe("ok");
-      expect(code(run(e, inReview(e, rows), signOff(e), asked)))
+      const arabic = { carriesArabic: true };
+      for (const over of [{}, arabic]) {
+        expect(code(run(e, inReview(e), review(ED), over)))
+          .toBe("not-reviewer");
+        expect(code(run(e, inReview(e, rows), signOff(e), over)))
+          .toBe("ok");
+      }
+    });
+    it("a client brief with Arabic: submit, row reviews, sign-off", () => {
+      const e = entries.find((x) => x.id === "client-brief")!;
+      const arabic = { carriesArabic: true };
+      const rows = [...e.reviewers] as string[];
+      let env = envelope(e);
+      const go = (m: object) => {
+        const r = run(e, env, m, arabic);
+        expect(code(r)).toBe("ok");
+        if (r.ok) env = r.envelope;
+      };
+      go({ kind: "submit", by: e.producer });
+      for (const by of rows) go(review(by));
+      go(signOff(e));
+      expect(env.status).toBe("signed-off");
+      expect(env.reviews.map((x) => x.by)).not.toContain(ED);
+    });
+  });
+
+describe("a document whose row lists the editor, with and without Arabic",
+  () => {
+    const e = entries.find((x) => x.id === "copy-deliverable")!;
+    const rows = [...e.reviewers].filter((r) => r !== ED) as string[];
+    const arabic = { carriesArabic: true };
+    it("the row lists the editor", () => {
+      expect(e.reviewers as readonly string[]).toContain(ED);
+      expect(e.producer).not.toBe(ED);
+    });
+    it("with Arabic it still needs the editor to sign off", () => {
+      expect(code(run(e, inReview(e, rows), signOff(e), arabic)))
         .toBe("reviews-missing");
-      expect(code(run(e, inReview(e, [...rows, ED]), signOff(e), asked)))
+      expect(code(run(e, inReview(e, [...rows, ED]), signOff(e), arabic)))
         .toBe("ok");
     });
-    it("with Arabic, a row reviewer still has to review too", () => {
-      const e = without.find((x) => x.reviewers.length > 0)!;
-      expect(code(run(e, inReview(e, [ED]), signOff(e),
-        { carriesArabic: true }))).toBe("reviews-missing");
+    it("without Arabic it asks nothing of the editor", () => {
+      expect(code(run(e, inReview(e, rows), signOff(e)))).toBe("ok");
+      const d = docOf(e.id, { status: "in-review", reviewedBy: rows as never });
+      const r = marketingNextSteps([d], nextFacts());
+      const own = r.ok ? r.steps.filter((s) => s.artifact === e.id) : [];
+      expect(own.some((s) => s.kind === "review")).toBe(false);
+      expect(own.map((s) => s.kind)).toContain("sign-off");
     });
-    it("the editor cannot review twice", () => {
-      const e = without[0]!;
-      expect(code(run(e, inReview(e, [ED]), review(ED),
-        { carriesArabic: true }))).toBe("already-reviewed");
-    });
-    it("a document whose row lists the editor is unchanged", () => {
-      const e = entries.find((x) => (x.reviewers as readonly string[])
-        .includes(ED) && x.signOff !== null && x.producer !== ED);
-      if (!e) return;
-      expect(code(run(e, inReview(e), review(ED)))).toBe("ok");
+    it("a document of any row never asks the editor without Arabic", () => {
+      for (const x of entries.filter((y) => y.inProduct
+        && y.signOff !== null && y.producer !== ED)) {
+        const rs = [...x.reviewers].filter((r) => r !== ED) as string[];
+        expect(code(run(x, inReview(x, rs), signOff(x)))).toBe("ok");
+      }
     });
   });
 
@@ -107,9 +136,11 @@ describe("the facts say per document", () => {
   });
 });
 
-describe("a document with Arabic never reaches signed-off unreviewed", () => {
+describe("a listed document with Arabic never signs off unreviewed", () => {
   it("property over random sequences of moves", () => {
-    const pool = without.slice(0, 12);
+    const pool = entries.filter((x) => x.inProduct && x.signOff !== null
+      && x.producer !== ED
+      && (x.reviewers as readonly string[]).includes(ED)).slice(0, 12);
     const movesFor = (e: Entry) => [
       { kind: "submit", by: e.producer }, ...e.reviewers.map((by) =>
         review(by)), review(ED), signOff(e),
@@ -131,13 +162,16 @@ describe("a document with Arabic never reaches signed-off unreviewed", () => {
 });
 
 describe("the list asks for the editor's review", () => {
-  const e = without.find((x) => x.reviewers.length > 0)!;
+  const e = entries.find((x) => x.inProduct && x.signOff !== null
+    && x.producer !== ED
+    && (x.reviewers as readonly string[]).includes(ED)
+    && x.reviewers.length > 1)!;
   const ask = (doc: object, over: object = {}) => marketingNextSteps([doc as
     never], nextFacts(over as never));
   const kinds = (r: ReturnType<typeof ask>) => r.ok ? r.steps.filter((s) =>
     s.artifact === e.id).map((s) => `${s.kind}:${s.by}`) : [];
-  const rows = [...e.reviewers] as never[];
-  it("without Arabic, only the row's reviewers", () => {
+  const rows = [...e.reviewers].filter((r) => r !== ED) as never[];
+  it("without Arabic, only the row's other reviewers", () => {
     expect(kinds(ask(docOf(e.id, { status: "in-review" }))))
       .toEqual(rows.map((r) => `review:${r}`));
   });

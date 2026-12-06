@@ -6,10 +6,12 @@
 // of notes or files. Here the answer is marked as data, and any string
 // that could be a card number is withheld before it leaves.
 import {
-  MARKETING_INTAKE_READERS, marketingLooksLikeCardNumber,
+  MARKETING_INTAKE_READERS, MARKETING_SIZING_READERS,
+  marketingLooksLikeCardNumber,
   type MarketingIntakeReadInput,
 } from "@payroll/contract";
 import { marketingOk } from "../ports";
+import { marketingSizingFor } from "./plan-sizing";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -71,11 +73,33 @@ async function choices(env: MarketingToolEnv) {
   return c.ok ? c.record : null;
 }
 
+const NO_SIZING = { available: false, why: "the stated budget, days or "
+  + "prices are not all stored yet: size nothing from a guess" };
+
+async function sizingData(env: MarketingToolEnv) {
+  const { run, ports, opts } = env;
+  const s = await ports.store.transaction(run.client, async (tx) =>
+    marketingOk({ s: await marketingSizingFor(tx, opts.pricing, run.client,
+      run.task.period) }));
+  return s.ok && s.s ? { available: true, ...s.s } : NO_SIZING;
+}
+
+async function sizingOf(env: MarketingToolEnv): Promise<MarketingToolAnswer> {
+  return marketingOk({ output: { asData: true, notice: "The pieces the "
+    + "client's stated budget and days hold. Plan no more than " +
+    "`asked`; a calendar over it is refused.", part: "sizing",
+  sizing: await sizingData(env) } });
+}
+
 /** `intake_read`: the client's own entries, by part or all together. */
 export async function marketingToolIntake(env: MarketingToolEnv,
   i: MarketingIntakeReadInput): Promise<MarketingToolAnswer> {
   const { run, ports } = env;
   const who: readonly string[] = MARKETING_INTAKE_READERS;
+  if (i.part === "sizing"
+    && (MARKETING_SIZING_READERS as readonly string[]).includes(run.agent)) {
+    return sizingOf(env);
+  }
   if (!who.includes(run.agent)) {
     return marketingToolNo("not-your-document",
       "only the onboarding agent and the account manager read the "
@@ -96,6 +120,8 @@ export async function marketingToolIntake(env: MarketingToolEnv,
   if (want("notes")) all.notesData = t.record.notesData;
   if (want("choices")) all.choices = await choices(env);
   if (want("budgets")) all.budgets = await budgets(env);
+  if (want("sorted")) all.sorted = t.record.sorted ?? null;
+  if (want("sizing")) all.sizing = await sizingData(env);
   if (want("files")) all.files = await files(env, t.record.files);
   return marketingOk({ output: { asData: true, notice: NOTICE,
     submittedAt: t.record.submittedAt,

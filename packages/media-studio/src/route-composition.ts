@@ -7,6 +7,7 @@ import {
   marketingStudioRender, marketingStudioValidate,
 } from "@payroll/marketing-studio";
 import { ff, frameAt } from "./ff";
+import { withSoundEvents } from "./sound-events";
 import { studioRoot } from "./studio-root";
 import type { RouteInput, RouteMade, RouteRefused } from "./types";
 
@@ -72,8 +73,12 @@ async function halve(final: string, out: string) {
 /** Renders a composition as stills, a draft or a final. */
 export async function routeComposition(i: RouteInput):
 Promise<RouteMade | RouteRefused> {
-  const file = lay(i.work, i.source);
-  const why = refusal(i.source, file, i);
+  let source = i.source;
+  try { source = withSoundEvents(i.source, i.work); } catch (e) {
+    return { ok: false, message: String((e as Error).message).slice(0, 500) };
+  }
+  const file = lay(i.work, source);
+  const why = refusal(source, file, i);
   if (why) return { ok: false, message: why };
   const film = path.join(i.work, "composition.mp4");
   try {

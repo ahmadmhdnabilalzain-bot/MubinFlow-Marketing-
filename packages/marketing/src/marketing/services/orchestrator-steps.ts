@@ -92,7 +92,7 @@ export function marketingStepsOf(v: MarketingView,
     ...(v.hold === undefined ? {} : { hold: v.hold }), scope: v.scope,
     major: v.major, conditions: v.conditions, standing: v.standing,
     paidAdvertising: v.paidAdvertising, triggers: [...triggers],
-    requiredReviewers: marketingAskedReviewers(v.scope, false) });
+    requiredReviewers: marketingAskedReviewers(v.scope) });
   if (!r.ok) {
     return marketingRefuse("facts-unreadable", "the next steps are refused");
   }

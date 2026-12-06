@@ -36,7 +36,7 @@ describe("a document that leaves scope while in flight", () => {
     expect(blocked(run("changes-requested", signed))).toHaveLength(1);
   });
   it("in review: no review, and it says who is awaited", () => {
-    const r = run("in-review", reviewed);
+    const r = run("in-review", reviewed, { carriesArabic: true });
     expect(kinds(r)).toEqual([]);
     expect(blocked(r)[0]?.why).toMatch(/out of scope.*review by/);
   });
