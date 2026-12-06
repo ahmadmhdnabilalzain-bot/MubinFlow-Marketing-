@@ -55,6 +55,7 @@ Start trigger: what starts the work.
 First deliverable: what it is and <YYYY-MM-DD>.
 First report: <YYYY-MM-DD>.
 Review point: day 90, <YYYY-MM-DD>.
+Decision at the review point: what is decided then, on which measure.
 
 ## Fees and billing
 Fee model: retainer | project | performance | hybrid.
@@ -73,15 +74,17 @@ How extra work is raised, estimated, approved and billed; rate card in
 AED per hour and per day; the client's named approver.
 
 ## Governance and AI use
-Contacts: named person and role on each side.
-Meeting rhythm: who meets, how long, how often.
+Contacts: named person and role on each side, one per line; the role is
+the job (an agent id or a title), never how often they act.
+Meeting rhythm: who meets (agent ids and named people), minutes, and
+how often.
 Report date and escalation route.
 AI use: which work AI agents do, which person reviews it, the release
 level for this client, and the human-only route on request.
 
 ## Terms
-Term in months; renewal; notice in days; termination; exit handover
-in days.
+Term in months; renewal; notice in days; termination; exit handover as
+a number of working days.
 Ownership of accounts, content and data; licence of agency tools.
 Confidentiality; data protection (who processes what, on whose
 instructions); liability limit in AED or months of fees.

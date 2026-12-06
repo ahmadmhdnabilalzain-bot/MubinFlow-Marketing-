@@ -15,9 +15,10 @@ describe("landing-page-build", () => {
   it.each([
     ["a missing platform", "body.stackAndReason.platform", undefined],
     ["a budget that is text", "body.performance.budget.html", "30 KB"],
+    ["a lab LCP in the wrong shape", "body.performance.lab.lcp", 2.1],
     ["upkeep that is not Money", "body.stackAndReason.yearlyUpkeep", 0],
     ["a restore point that is words",
-      "body.restorePointAndRollback.restorePoint.at", "last night"],
+      "body.restorePointAndRollback.restorePointTime", "last night"],
     ["a page direction that is not listed", "body.summary.pages.0.dir",
       "up"],
   ])("rejects %s, at its path", (_n, p, value) => {

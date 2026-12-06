@@ -24,20 +24,23 @@
     "reviews": [],
     "openItems": [
       {
-        "item": "Urdu copy approved by Tuesday each week",
+        "item": "Urdu copy approved by Tuesday",
         "owner": {
-          "person": "Mariam"
+          "person": "Mariam, dispatcher"
         },
         "due": "2027-04-20"
       },
       {
-        "item": {
-          "$lines": [
-            "Decision: capacity for an April boost of AED 3,000"
-          ]
-        },
+        "item": "Decide capacity for an AED 3,000 boost",
         "owner": {
-          "person": "Khalid"
+          "person": "Khalid, owner"
+        },
+        "due": "2027-04-21"
+      },
+      {
+        "item": "Confirm technician limit for May",
+        "owner": {
+          "person": "Khalid, owner"
         },
         "due": "2027-04-21"
       }
@@ -94,38 +97,48 @@
       ],
       "topThree": [
         {
-          "post": "(1) reel \"Why your AC drips\"",
+          "post": "Reel \"Why your AC drips\"",
+          "result": {
+            "$lines": [
+              "Reach job: 52,300 views, 61% from non-followers"
+            ]
+          },
           "reason": {
             "$lines": [
-              "Reach job, 52,300 views, 61% from non-followers."
+              "It opened on the dripping unit people recognise."
             ]
           }
         },
         {
-          "post": "(2) story set \"Book before 10\"",
-          "reason": "Action job, 9 DMs."
+          "post": "Story set \"Book before 10\"",
+          "result": "Action job: 9 DMs",
+          "reason": {
+            "$lines": [
+              "The deadline gave a reason to write that morning."
+            ]
+          }
         },
         {
-          "post": {
-            "$lines": [
-              "(3) carousel \"Three signs your unit needs gas\""
-            ]
-          },
-          "reason": "Trust job, 310 saves."
+          "post": "Carousel \"Three signs your unit needs gas\"",
+          "result": "Trust job: 310 saves",
+          "reason": "The signs are specific enough to keep."
         }
       ],
       "bottomThree": [
         {
-          "post": "The Facebook photo of a team",
-          "reason": "Reach 410, 60% below its median."
+          "post": "Facebook photo of a team",
+          "result": "Reach 410, 60% below its median",
+          "reason": "A stock-style photo gave no reason to stop."
         },
         {
-          "post": "The Google Business Profile offers post",
-          "reason": "No action tracked."
+          "post": "Google Business Profile offers post",
+          "result": "No action tracked",
+          "reason": "The offer had no link."
         },
         {
-          "post": "The X post",
-          "reason": "No replies."
+          "post": "X post",
+          "result": "No replies",
+          "reason": "The platform is not where customers ask."
         }
       ],
       "community": {
@@ -219,6 +232,22 @@
           }
         },
         {
+          "platform": "instagram",
+          "metric": "shares",
+          "thisWeek": {
+            "value": 330,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 290,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 260,
+            "unit": "count"
+          }
+        },
+        {
           "platform": "tiktok",
           "metric": "views",
           "thisWeek": {
@@ -251,6 +280,54 @@
           }
         },
         {
+          "platform": "tiktok",
+          "metric": "shares",
+          "thisWeek": {
+            "value": 410,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 300,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 240,
+            "unit": "count"
+          }
+        },
+        {
+          "platform": "tiktok",
+          "metric": "3-second view rate",
+          "thisWeek": {
+            "value": 36,
+            "unit": "percent"
+          },
+          "lastWeek": {
+            "value": 33,
+            "unit": "percent"
+          },
+          "fourWeekMedian": {
+            "value": 31,
+            "unit": "percent"
+          }
+        },
+        {
+          "platform": "tiktok",
+          "metric": "profile visits",
+          "thisWeek": {
+            "value": 1120,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 900,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 800,
+            "unit": "count"
+          }
+        },
+        {
           "platform": "facebook",
           "metric": "reach",
           "thisWeek": {
@@ -265,15 +342,57 @@
             "value": 6050,
             "unit": "count"
           }
+        },
+        {
+          "platform": "facebook",
+          "metric": "link clicks",
+          "thisWeek": {
+            "value": 41,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 38,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 36,
+            "unit": "count"
+          }
+        },
+        {
+          "platform": "facebook",
+          "metric": "reactions",
+          "thisWeek": {
+            "value": 190,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 170,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 175,
+            "unit": "count"
+          }
+        },
+        {
+          "platform": "facebook",
+          "metric": "comments",
+          "thisWeek": {
+            "value": 22,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 19,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 20,
+            "unit": "count"
+          }
         }
       ],
       "notes": [
-        {
-          "$lines": [
-            "Small sample on conversion: 10 attributed jobs, so",
-            "low confidence."
-          ]
-        },
         {
           "$lines": [
             "Fewer than 10 posts a week on every platform, so",
@@ -318,7 +437,7 @@
         "observation": "Reel: reach, few DMs",
         "likelyCause": "no offer",
         "confidence": "medium",
-        "evidence": "DMs per 1,000 views 0.17"
+        "evidence": "0.17 vs 0.76 per 1,000 views"
       },
       {
         "observation": "Afternoon DMs",
@@ -355,10 +474,16 @@
       {
         "change": "Hold boosts for headcount",
         "owner": {
-          "person": "Khalid"
+          "person": "Khalid, owner"
         },
         "date": "2027-04-21",
         "signal": "his answer"
+      },
+      {
+        "change": "Boost brief, AC drip reel",
+        "owner": "ppc-specialist",
+        "date": "2027-04-23",
+        "signal": "cost per DM"
       }
     ]
   }

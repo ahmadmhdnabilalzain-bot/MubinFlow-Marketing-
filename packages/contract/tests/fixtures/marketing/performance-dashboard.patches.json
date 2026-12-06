@@ -3,111 +3,32 @@
     "path": "body.purposeAndAudience",
     "example": {
       "$lines": [
+        "A qualified lead is a company with at least AED 3",
+        "million turnover that has booked a discovery call.",
         "Tool: Looker Studio over one prepared Google Sheet."
       ]
     },
     "fixture": null,
-    "why": "no field for the tool"
-  },
-  {
-    "path": "body.purposeAndAudience.audience.2.role",
-    "example": "(absent)",
-    "fixture": "Account Manager",
-    "why": "named only as the role"
-  },
-  {
-    "path": "body.pageMap.1.filters",
-    "example": "(absent)",
-    "fixture": [],
-    "why": "none stated"
-  },
-  {
-    "path": "body.pageMap.2.defaultRange",
-    "example": "(absent)",
-    "fixture": "Not stated in the example",
-    "why": "none stated"
-  },
-  {
-    "path": "body.pageMap.2.filters",
-    "example": "(absent)",
-    "fixture": [],
-    "why": "none stated"
-  },
-  {
-    "path": "body.pageMap.3.visuals",
-    "example": "(absent)",
-    "fixture": [
-      "Health tiles"
-    ],
-    "why": "the quality rules name the health tiles"
-  },
-  {
-    "path": "body.pageMap.3.defaultRange",
-    "example": "(absent)",
-    "fixture": "Not stated in the example",
-    "why": "none stated"
-  },
-  {
-    "path": "body.pageMap.3.filters",
-    "example": "(absent)",
-    "fixture": [],
-    "why": "none stated"
+    "why": {
+      "$lines": [
+        "the template has no field for the lead definition or",
+        "the tool"
+      ]
+    }
   },
   {
     "path": "body.pageMap",
     "example": {
       "$lines": [
-        "Example data for page 2 (October, AED): LinkedIn ads",
-        "spend 6,200, ..."
+        "October example for page 2 (AED): LinkedIn ads spend",
+        "6,200, ..."
       ]
     },
     "fixture": null,
-    "why": "example data, not a field"
-  },
-  {
-    "path": "body.metricDictionary.2.definitionLink",
-    "example": "(absent)",
-    "fixture": "Not stated in the example",
-    "why": "the template asks for a definition link"
-  },
-  {
-    "path": "body.metricDictionary",
-    "example": "comparison basis per metric",
-    "fixture": null,
     "why": {
       "$lines": [
-        "the example gives none and the template has no",
-        "column for it"
-      ]
-    }
-  },
-  {
-    "path": "body.dataModel.sources.2.connector",
-    "example": "(absent)",
-    "fixture": "Looker Studio",
-    "why": "from the Tool line"
-  },
-  {
-    "path": "body.dataModel.sources.2.refreshRoute",
-    "example": "(absent)",
-    "fixture": "Not stated in the example",
-    "why": "none stated"
-  },
-  {
-    "path": "body.visualSpec.visuals.2.targetLine",
-    "example": "(absent)",
-    "fixture": "None",
-    "why": "no target line for a table"
-  },
-  {
-    "path": "body.visualSpec.visuals.*.reason",
-    "example": "(absent)",
-    "fixture": null,
-    "why": {
-      "$lines": [
-        "the template names a reason of five words per chart",
-        "type; the example gives none and the schema has no",
-        "key"
+        "the template has no field for example data in the",
+        "page map"
       ]
     }
   },
@@ -115,18 +36,16 @@
     "path": "body.qualityRules.healthTiles",
     "example": {
       "$lines": [
-        "Tile red if the CRM export is older than 8 days.",
-        "Qualified count must equal the CRM filter; red if",
-        "not."
+        "CRM export older than 8 days turns red; qualified",
+        "count different from the CRM filter turns red"
       ]
     },
-    "fixture": "two rows",
-    "why": "split into a tile and its red rule"
-  },
-  {
-    "path": "body.maintenance",
-    "example": "review monthly with the Account Manager",
-    "fixture": "Monthly, with the Account Manager",
-    "why": "the cadence and the person kept together"
+    "fixture": "two tiles, each with its red rule",
+    "why": {
+      "$lines": [
+        "the template asks the health tiles and what turns",
+        "each red; the example names no tile"
+      ]
+    }
   }
 ]

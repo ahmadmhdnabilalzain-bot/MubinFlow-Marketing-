@@ -35,14 +35,12 @@ Reem: we need your approval of three medical statements by Thursday 2026-06-11,
 
 ## Progress against the plan
 
-- Landing page build: on track; live 2026-06-19.
-- Conversion tracking (booking form and calls): at risk; waiting for the second
-  phone line.
-- Google Business Profile photo update: done.
-- Instagram content, week 24: on track; two posts wait for the regulator
-  wording.
-- Due next week: acne campaign live 2026-06-15 if the claims are approved; call
-  tracking live 2026-06-12; landing page in review 2026-06-17.
+- Landing page build: on track; 2026-06-19.
+- Conversion tracking (booking form and calls): at risk; 2026-06-12.
+- Google Business Profile photo update: done; 2026-06-05.
+- Instagram content, week 24: on track; 2026-06-14.
+- Due next week: call tracking live 2026-06-12; acne campaign live 2026-06-15;
+  landing page in review 2026-06-17.
 
 ## Results this week
 
@@ -50,8 +48,9 @@ Reem: we need your approval of three medical statements by Thursday 2026-06-11,
   Tracking counts only forms and WhatsApp clicks, so the true figure is higher.
 - Cost per booked consultation: value AED 318; target at most AED 260; window
   2026-06-01 to 2026-06-07. Not comparable until calls are counted.
-- Google Business Profile rating: value 4.3 stars from 212 reviews, 6 new this
-  week; target 4.5; window 2026-06-01 to 2026-06-07. Reviews are growing.
+- Google Business Profile rating: value 4.3 stars; target 4.5 stars; window
+  2026-06-01 to 2026-06-07. Meaning: 212 reviews in all, 6 of them new this
+  week.
 
 ## Open items
 
@@ -69,9 +68,3 @@ Reem: we need your approval of three medical statements by Thursday 2026-06-11,
 |---|---|---|
 | `project-manager` | Re-date the acne campaign if claims slip | 2026-06-11 |
 | `marketing-strategist` | Note the male-segment test request | 2026-06-17 |
-
----
-
-A regulated-sector update: the medical director gets lead time, the poor number
-is explained before the client finds it, and each decision shows its cost of
-delay.

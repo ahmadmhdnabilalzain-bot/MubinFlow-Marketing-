@@ -7,10 +7,6 @@
 - Status: draft
 - Built from: `project-plan` v1
 
-Rows from the second week of phase 1. Times are Gulf Standard Time; a
-dash in the reason means a normal forward move. Task ids are those of the
-[Daleel plan](daleel-project-plan.md).
-
 ## Rows
 
 | n | task_id | artifact_id | owner | from | to |
@@ -18,15 +14,15 @@ dash in the reason means a normal forward move. Task ids are those of the
 | 1 | T01 | none | account-manager | queued | in progress |
 | 2 | T01 | none | account-manager | in progress | delivered |
 | 3 | T02 | none | client | queued | in progress |
-| 4 | T02 | none | client | in progress | blocked |
-| 5 | T02 | none | client | blocked | delivered |
-| 6 | T03 | measurement-plan | marketing-analyst | queued | in progress |
-| 7 | T03 | measurement-plan | marketing-analyst | in progress | in review |
-| 8 | T04 | measurement-plan | account-manager | in review | signed off |
-| 9 | T08 | budget-allocation | performance-lead | queued | in progress |
-| 10 | T08 | budget-allocation | performance-lead | in progress | in review |
-| 11 | T08 | budget-allocation | performance-lead | in review | in progress |
-| 12 | T14 | landing-page-spec | cro-specialist | queued | in progress |
+| 4 | T03 | measurement-plan | marketing-analyst | queued | in progress |
+| 5 | T02 | none | client | in progress | blocked |
+| 6 | T02 | none | client | blocked | delivered |
+| 7 | T08 | budget-allocation | performance-lead | queued | in progress |
+| 8 | T14 | landing-page-spec | cro-specialist | queued | in progress |
+| 9 | T03 | measurement-plan | marketing-analyst | in progress | in review |
+| 10 | T04 | measurement-plan | account-manager | in review | signed off |
+| 11 | T08 | budget-allocation | performance-lead | in progress | in review |
+| 12 | T08 | budget-allocation | performance-lead | in review | in progress |
 | 13 | T14 | landing-page-spec | cro-specialist | in progress | in review |
 
 | n | timestamp | reason |
@@ -34,22 +30,16 @@ dash in the reason means a normal forward move. Task ids are those of the
 | 1 | 2027-01-11 09:00 | - |
 | 2 | 2027-01-11 11:30 | - |
 | 3 | 2027-01-11 11:35 | - |
-| 4 | 2027-01-13 16:00 | price list; Mariam, dispatcher; check 2027-01-14 |
-| 5 | 2027-01-14 12:10 | prices received |
-| 6 | 2027-01-12 09:10 | - |
-| 7 | 2027-01-14 15:45 | - |
-| 8 | 2027-01-15 10:20 | - |
-| 9 | 2027-01-14 12:30 | - |
-| 10 | 2027-01-15 17:00 | - |
-| 11 | 2027-01-18 09:40 | daily caps tied to dispatcher capacity |
-| 12 | 2027-01-14 12:30 | - |
+| 4 | 2027-01-12 09:10 | - |
+| 5 | 2027-01-13 16:00 | price list; Mariam, dispatcher; check 2027-01-14 |
+| 6 | 2027-01-14 12:10 | prices received |
+| 7 | 2027-01-14 12:30 | - |
+| 8 | 2027-01-14 12:30 | - |
+| 9 | 2027-01-14 15:45 | - |
+| 10 | 2027-01-15 10:20 | - |
+| 11 | 2027-01-15 17:00 | - |
+| 12 | 2027-01-18 09:40 | daily caps tied to dispatcher capacity |
 | 13 | 2027-01-18 14:15 | - |
-
-- Row 4: T02 blocked on 2027-01-13: the price list from Mariam, next
-  check 2027-01-14; unblocked the next day.
-- Row 11: T08 went backward on 2027-01-18: the sign-off by
-  `managing-director` asked for daily caps tied to the dispatcher's
-  capacity; one rework.
 
 ## Open items
 
