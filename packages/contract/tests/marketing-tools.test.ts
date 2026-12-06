@@ -1,0 +1,249 @@
+import { describe, expect, it } from "vitest";
+import type { z } from "zod";
+import { MARKETING_ACTION_CLASSES } from "../src/marketing-policy";
+import { MARKETING_SCHEMA_PENDING } from "../src/marketing-registry";
+import {
+  MARKETING_TOOLS,
+  MarketingArtifactReadInput,
+  MarketingArtifactSubmitInput,
+  MarketingEscalateInput,
+  MarketingReleaseRequestInput,
+  MarketingReviewRecordInput,
+  MarketingSignoffDecideInput,
+  MarketingTaskUpdateInput,
+} from "../src/marketing-tools";
+import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
+
+type ToolRow = { description: string; input: z.ZodType };
+const ref = { artifact: "client-brief", version: 1 };
+const issues = (s: { safeParse(v: unknown): any }, v: unknown) => {
+  const r = s.safeParse(v);
+  return r.success ? [] : r.error.issues;
+};
+const at = (s: { safeParse(v: unknown): any }, v: unknown) =>
+  firstIssuePath(s, v);
+
+describe("MARKETING_TOOLS", () => {
+  it("names the seven tools, each with an input and a description", () => {
+    expect(Object.keys(MARKETING_TOOLS).sort()).toEqual([
+      "artifact_read", "artifact_submit", "escalate", "release_request",
+      "review_record", "signoff_decide", "task_update"]);
+    for (const t of Object.values(MARKETING_TOOLS) as ToolRow[]) {
+      expect(t.description.length).toBeGreaterThan(10);
+      expect(t.input.safeParse({}).success).toBe(false);
+    }
+  });
+  it("no input names the caller or a time of the call", () => {
+    for (const t of Object.values(MARKETING_TOOLS) as ToolRow[]) {
+      const keys = Object.keys((t.input as any).shape ?? {});
+      for (const k of ["agent", "caller", "by", "at", "timestamp"]) {
+        expect(keys).not.toContain(k);
+      }
+    }
+  });
+});
+
+describe("artifact_read", () => {
+  const good = { client: "Test Clinic", artifact: "client-brief" };
+  it("accepts a latest read and a version read", () => {
+    expect(issues(MarketingArtifactReadInput, good)).toEqual([]);
+    expect(issues(MarketingArtifactReadInput, { ...good, version: 2 }))
+      .toEqual([]);
+  });
+  it.each([
+    ["an unknown artifact", { ...good, artifact: "nope" }, "artifact"],
+    ["version 0", { ...good, version: 0 }, "version"],
+    ["a fractional version", { ...good, version: 1.5 }, "version"],
+    ["an extra key", { ...good, agent: "copywriter" }, ""],
+  ])("rejects %s", (_n, v, p) => {
+    expect(at(MarketingArtifactReadInput, v)).toBe(p);
+  });
+});
+
+describe("artifact_submit", () => {
+  const brief = loadFixture("client-brief");
+  const draft = withPath(brief, "envelope.status", "draft");
+  const inReview = withPath(brief, "envelope.status", "in-review");
+  const clean = (d: any) => {
+    const c = structuredClone(d);
+    for (const k of ["signOff", "approval", "clientApproval", "release"]) {
+      delete c.envelope[k];
+    }
+    return c;
+  };
+  const submit = (document: unknown, as: string) => ({ document, as });
+  it("accepts a draft as draft and a review document for review", () => {
+    expect(issues(MarketingArtifactSubmitInput,
+      submit(clean(draft), "draft"))).toEqual([]);
+    expect(issues(MarketingArtifactSubmitInput,
+      submit(clean(inReview), "for-review"))).toEqual([]);
+  });
+  it("rejects a status that does not match `as`", () => {
+    expect(at(MarketingArtifactSubmitInput,
+      submit(clean(draft), "for-review"))).toBe("document.envelope.status");
+    expect(at(MarketingArtifactSubmitInput,
+      submit(clean(inReview), "draft"))).toBe("document.envelope.status");
+  });
+  it.each(["signed-off", "released"])(
+    "never accepts a %s document, either way", (status) => {
+      const d = withPath(brief, "envelope.status", status);
+      for (const as of ["draft", "for-review"]) {
+        expect(issues(MarketingArtifactSubmitInput, submit(d, as)).length)
+          .toBeGreaterThan(0);
+      }
+    });
+  it("carries the schema's issues under `document`", () => {
+    const bad = withPath(clean(draft), "body.goalAndCeiling.costCeiling",
+      undefined);
+    const got = issues(MarketingArtifactSubmitInput, submit(bad, "draft"));
+    expect(got.map((i: any) => i.path.join("."))).toContain(
+      "document.body.goalAndCeiling.costCeiling");
+  });
+  it("says so when no schema exists yet, at the artifact", () => {
+    const pending = MARKETING_SCHEMA_PENDING[0] as string;
+    const d = withPath(clean(draft), "envelope.artifact", pending);
+    const got = issues(MarketingArtifactSubmitInput, submit(d, "draft"));
+    const hit = got.find((i: any) =>
+      i.path.join(".") === "document.envelope.artifact");
+    expect(hit.message).toMatch(/no schema exists yet/);
+  });
+  it("rejects an unknown `as`, a missing body and an extra key", () => {
+    expect(at(MarketingArtifactSubmitInput,
+      submit(clean(draft), "final"))).toBe("as");
+    expect(issues(MarketingArtifactSubmitInput, submit(
+      { envelope: clean(draft).envelope }, "draft")).length).toBe(1);
+    expect(issues(MarketingArtifactSubmitInput,
+      { ...submit(clean(draft), "draft"), agent: "x" }).length).toBe(1);
+  });
+});
+
+describe("review_record", () => {
+  const good = { client: "Test Clinic", ref, verdict: "agree" };
+  it("accepts agree with no note, and change with one", () => {
+    expect(issues(MarketingReviewRecordInput, good)).toEqual([]);
+    expect(issues(MarketingReviewRecordInput,
+      { ...good, verdict: "change", note: "Tighten the ceiling." }))
+      .toEqual([]);
+  });
+  it.each(["change", "object"])("needs a note for %s, at note", (verdict) => {
+    expect(at(MarketingReviewRecordInput, { ...good, verdict }))
+      .toBe("note");
+  });
+  it("rejects an unknown verdict and a bad ref", () => {
+    expect(at(MarketingReviewRecordInput, { ...good, verdict: "ok" }))
+      .toBe("verdict");
+    expect(at(MarketingReviewRecordInput,
+      { ...good, ref: { artifact: "client-brief", version: 0 } }))
+      .toBe("ref.version");
+  });
+});
+
+describe("signoff_decide", () => {
+  const good = { client: "Test Clinic", ref, kind: "sign-off",
+    decision: "pass", openItems: [] };
+  const item = { item: "Fix the ceiling", owner: "account-manager" };
+  it("accepts a pass with no items and a return with one", () => {
+    expect(issues(MarketingSignoffDecideInput, good)).toEqual([]);
+    expect(issues(MarketingSignoffDecideInput,
+      { ...good, decision: "return", kind: "approval", openItems: [item] }))
+      .toEqual([]);
+  });
+  it("needs an open item for a return, at openItems", () => {
+    expect(at(MarketingSignoffDecideInput,
+      { ...good, decision: "return" })).toBe("openItems");
+  });
+  it("rejects an item that is not the envelope's shape", () => {
+    expect(at(MarketingSignoffDecideInput, { ...good,
+      decision: "return", openItems: [{ item: "x", owner: "Faisal" }] }))
+      .toMatch(/^openItems\.0\.owner/);
+    expect(at(MarketingSignoffDecideInput, { ...good, kind: "release" }))
+      .toBe("kind");
+  });
+});
+
+describe("release_request", () => {
+  const pickClass = (kind: string): string => {
+    const c = MARKETING_ACTION_CLASSES.find(
+      (x: { kind: string }) => x.kind === kind);
+    if (!c) throw new Error(`no ${kind} class in the policy data`);
+    return c.id;
+  };
+  const base = (action: string, extra: object = {}) => ({
+    client: "Test Clinic", action, summary: "Do the thing", ...extra });
+  it("needs the amount when the class is paid, at amount", () => {
+    const paid = pickClass("paid");
+    expect(at(MarketingReleaseRequestInput, base(paid))).toBe("amount");
+    expect(issues(MarketingReleaseRequestInput,
+      base(paid, { amount: "250.00" }))).toEqual([]);
+  });
+  it("needs no amount for another kind", () => {
+    for (const k of ["public", "internal", "protective", "sent-to-client"]) {
+      expect(issues(MarketingReleaseRequestInput, base(pickClass(k))))
+        .toEqual([]);
+    }
+  });
+  it("takes every optional field when well formed", () => {
+    expect(issues(MarketingReleaseRequestInput, base(pickClass("public"), {
+      ref, standingRelease: "clinic-calendar", audience: "All followers",
+      scheduledFor: "2027-01-05T08:00:00Z", amount: "10.00" }))).toEqual([]);
+  });
+  it.each([
+    ["an unknown action", { action: "made-up" }, "action"],
+    ["an amount that is not Money", { amount: "10" }, "amount"],
+    ["a standing release that is not an id", { standingRelease: "A B" },
+      "standingRelease"],
+    ["a time with no zone", { scheduledFor: "2027-01-05T08:00:00" },
+      "scheduledFor"],
+    ["an empty summary", { summary: " " }, "summary"],
+  ])("rejects %s, at its path", (_n, extra, p) => {
+    expect(at(MarketingReleaseRequestInput,
+      base(pickClass("public"), extra))).toBe(p);
+  });
+});
+
+describe("task_update", () => {
+  const good = { client: "Test Clinic", task: "t-1", status: "started" };
+  it("accepts started and done with no note, blocked with one", () => {
+    for (const status of ["started", "done"]) {
+      expect(issues(MarketingTaskUpdateInput, { ...good, status }))
+        .toEqual([]);
+    }
+    expect(issues(MarketingTaskUpdateInput,
+      { ...good, status: "blocked", note: "Waiting for access" }))
+      .toEqual([]);
+  });
+  it("needs a note for blocked, at note", () => {
+    expect(at(MarketingTaskUpdateInput, { ...good, status: "blocked" }))
+      .toBe("note");
+  });
+  it("rejects another status and an optional ref that is bad", () => {
+    expect(at(MarketingTaskUpdateInput, { ...good, status: "paused" }))
+      .toBe("status");
+    expect(at(MarketingTaskUpdateInput,
+      { ...good, ref: { artifact: "nope", version: 1 } }))
+      .toBe("ref.artifact");
+  });
+});
+
+describe("escalate", () => {
+  const good = { client: "Test Clinic", to: "person", reason: "complaint",
+    summary: "The client is unhappy", urgent: true };
+  it("accepts a person and an agent as the target", () => {
+    expect(issues(MarketingEscalateInput, good)).toEqual([]);
+    expect(issues(MarketingEscalateInput,
+      { ...good, to: "account-manager", urgent: false })).toEqual([]);
+  });
+  it.each([
+    ["every reason", "reason", "other", true],
+    ["an unknown reason", "reason", "bored", false],
+    ["a target that is not an agent", "to", "the-client", false],
+    ["a non-boolean urgent", "urgent", "yes", false],
+  ])("handles %s", (_n, key, value, accepted) => {
+    expect(MarketingEscalateInput.safeParse({ ...good, [key]: value })
+      .success).toBe(accepted);
+  });
+  it("needs urgent to be stated", () => {
+    const { urgent: _u, ...rest } = good;
+    expect(at(MarketingEscalateInput, rest)).toBe("urgent");
+  });
+});

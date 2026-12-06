@@ -1,0 +1,171 @@
+// The seven tools an agent may call: its only ways to act. The host
+// knows which agent is calling and when, so no input names either.
+import { z } from "zod";
+import { Money, Timestamp, text } from "./primitives";
+import { MarketingEnvelope } from "./marketing-envelope";
+import { MarketingRef } from "./marketing-fields";
+import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
+import {
+  MARKETING_ACTION_CLASSES,
+  MarketingActionClassId,
+} from "./marketing-policy";
+import { marketingSchemaFor } from "./marketing-registry";
+import { MarketingStandingReleaseRecordId }
+  from "./marketing-standing-release";
+
+type Ctx = z.RefinementCtx;
+type Path = (string | number)[];
+const fail = (ctx: Ctx, path: Path, message: string) =>
+  ctx.addIssue({ code: "custom", path, message });
+const client = text(1, 120);
+const note = text(1, 500);
+const OpenItems = MarketingEnvelope.shape.openItems;
+
+/** The host returns the latest version of a client's artifact, or one. */
+export const MarketingArtifactReadInput = z.strictObject({
+  client,
+  artifact: MarketingArtifactId,
+  version: z.number().int().min(1).optional(),
+});
+export type MarketingArtifactReadInput =
+  z.infer<typeof MarketingArtifactReadInput>;
+
+const SubmitAs = z.enum(["draft", "for-review"]);
+const SUBMIT_STATUS = { draft: "draft", "for-review": "in-review" } as const;
+
+function checkSubmit(
+  v: { document: { envelope: { artifact: string; status: string } };
+    as: z.infer<typeof SubmitAs> },
+  ctx: Ctx,
+) {
+  const schema = marketingSchemaFor(v.document.envelope.artifact);
+  if (!schema) {
+    fail(ctx, ["document", "envelope", "artifact"],
+      `no schema exists yet for ${v.document.envelope.artifact}`);
+    return;
+  }
+  const r = schema.safeParse(v.document);
+  if (!r.success) {
+    for (const i of r.error.issues) {
+      fail(ctx, ["document", ...i.path.map((p) =>
+        typeof p === "symbol" ? String(p) : p)], i.message);
+    }
+  }
+  const want = SUBMIT_STATUS[v.as];
+  if (v.document.envelope.status !== want) {
+    fail(ctx, ["document", "envelope", "status"],
+      `a document submitted ${v.as} has status ${want}`);
+  }
+}
+
+/** The host stores a document as a draft or puts it in review, never more. */
+export const MarketingArtifactSubmitInput = z.strictObject({
+  document: z.strictObject({
+    envelope: MarketingEnvelope,
+    body: z.record(z.string(), z.unknown()),
+  }),
+  as: SubmitAs,
+}).superRefine(checkSubmit);
+export type MarketingArtifactSubmitInput =
+  z.infer<typeof MarketingArtifactSubmitInput>;
+
+/** The host records the calling agent's verdict on a version. */
+export const MarketingReviewRecordInput = z.strictObject({
+  client,
+  ref: MarketingRef,
+  verdict: z.enum(["agree", "change", "object"]),
+  note: note.optional(),
+}).superRefine((v, ctx) => {
+  if (v.verdict !== "agree" && v.note === undefined) {
+    fail(ctx, ["note"], `a review that says ${v.verdict} needs a note`);
+  }
+});
+export type MarketingReviewRecordInput =
+  z.infer<typeof MarketingReviewRecordInput>;
+
+/** The host records the calling agent's pass or return as signer. */
+export const MarketingSignoffDecideInput = z.strictObject({
+  client,
+  ref: MarketingRef,
+  kind: z.enum(["sign-off", "approval"]),
+  decision: z.enum(["pass", "return"]),
+  openItems: OpenItems,
+}).superRefine((v, ctx) => {
+  if (v.decision === "return" && v.openItems.length === 0) {
+    fail(ctx, ["openItems"], "a return lists at least one open item");
+  }
+});
+export type MarketingSignoffDecideInput =
+  z.infer<typeof MarketingSignoffDecideInput>;
+
+/** The host judges the action against the release policy; the door. */
+export const MarketingReleaseRequestInput = z.strictObject({
+  client,
+  action: MarketingActionClassId,
+  summary: note,
+  ref: MarketingRef.optional(),
+  standingRelease: MarketingStandingReleaseRecordId.optional(),
+  amount: Money.optional(),
+  audience: text(1, 300).optional(),
+  scheduledFor: Timestamp.optional(),
+}).superRefine((v, ctx) => {
+  const c = MARKETING_ACTION_CLASSES.find((x) => x.id === v.action);
+  if (c?.kind === "paid" && v.amount === undefined) {
+    fail(ctx, ["amount"], `${v.action} spends money: state the amount`);
+  }
+});
+export type MarketingReleaseRequestInput =
+  z.infer<typeof MarketingReleaseRequestInput>;
+
+/** The host updates the status of one of the calling agent's tasks. */
+export const MarketingTaskUpdateInput = z.strictObject({
+  client,
+  task: text(1, 120),
+  status: z.enum(["started", "blocked", "done"]),
+  note: note.optional(),
+  ref: MarketingRef.optional(),
+}).superRefine((v, ctx) => {
+  if (v.status === "blocked" && v.note === undefined) {
+    fail(ctx, ["note"], "a blocked task says what blocks it");
+  }
+});
+export type MarketingTaskUpdateInput =
+  z.infer<typeof MarketingTaskUpdateInput>;
+
+/** The reasons an agent escalates. */
+export const MarketingEscalateReason = z.enum([
+  "stop-rule", "complaint", "regulated-question", "outside-policy",
+  "conflict", "missing-input", "instruction-in-data", "other",
+]);
+
+/** The host routes the matter to an agent or to a person. */
+export const MarketingEscalateInput = z.strictObject({
+  client,
+  to: z.union([MarketingAgentId, z.literal("person")]),
+  reason: MarketingEscalateReason,
+  summary: note,
+  ref: MarketingRef.optional(),
+  urgent: z.boolean(),
+});
+export type MarketingEscalateInput = z.infer<typeof MarketingEscalateInput>;
+
+/** Tool name -> input schema and the line the agent reads about it. */
+export const MARKETING_TOOLS = {
+  artifact_read: { input: MarketingArtifactReadInput,
+    description: "Read a client's artifact: the latest version, or one." },
+  artifact_submit: { input: MarketingArtifactSubmitInput,
+    description: "Store your document as a draft, or put it in review." },
+  review_record: { input: MarketingReviewRecordInput,
+    description: "Record your verdict on a version you review." },
+  signoff_decide: { input: MarketingSignoffDecideInput,
+    description: "Pass or return a version you sign off or approve." },
+  release_request: { input: MarketingReleaseRequestInput,
+    description: "Ask to act outwardly; the host applies the policy." },
+  task_update: { input: MarketingTaskUpdateInput,
+    description: "Say a task has started, is blocked or is done." },
+  escalate: { input: MarketingEscalateInput,
+    description: "Hand a matter to an agent or a person, with the reason." },
+} as const;
+
+/** The name of one of the seven tools. */
+export type MarketingToolName = keyof typeof MARKETING_TOOLS;
