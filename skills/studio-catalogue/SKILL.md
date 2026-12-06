@@ -214,6 +214,11 @@ steps, by family. Open the file of the family you need.
   grid that fills the frame, revealed tile by tile in reading order; one tile
   can then expand to the full frame. For ranges, before and after, and walls
   of customer pictures.
+- [speed-ramp](picture-2.md#speed-ramp): Footage that changes speed inside one
+  clip: it runs at its own pace, eases down into a slow hero moment (with a
+  slight push-in) and eases back out. Rates move on smooth ramps; the frame
+  shown is the exact integral of the rate, so nothing repeats or skips outside
+  the ramp.
 
 ### Finish
 

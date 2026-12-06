@@ -24,4 +24,7 @@ export const CASES: Case[] = [
   { name: 'split-grid three rtl', component: 'split-grid', rest: 40,
     length: 90, noInk: true, props: { reveal: 'slide', reading: 'rtl',
       sources: 'scene,scene,scene' } },
+  { name: 'speed-ramp', component: 'speed-ramp', rest: 70,
+    length: 90, noInk: true, props: { source: 'scene', rateIn: 1.4,
+      rateSlow: 0.3, lead: 15, slow: 24 } },
 ];

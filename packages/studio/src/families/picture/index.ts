@@ -4,12 +4,14 @@ import { overlay } from '../../components/overlay';
 import { picture } from '../../components/picture';
 import { maskReveal } from './mask-reveal';
 import { splitGrid } from './split-grid';
+import { speedRamp } from './speed-ramp';
 import { CASES } from './cases';
 
 export const family: Family = {
   id: 'picture',
   title: 'Picture',
-  components: [picture, overlay, glow, maskReveal, splitGrid],
+  components: [picture, overlay, glow, maskReveal, splitGrid,
+    speedRamp],
   cases: CASES,
   joins: [],
   moves: [],
