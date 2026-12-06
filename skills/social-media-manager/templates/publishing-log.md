@@ -1,4 +1,12 @@
-# Template: publishing-log
+# Publishing log (`publishing-log`)
+
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `social-media-manager`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `content-calendar` v<n>, `copy-deliverable`,
+  `design-deliverable`
 
 Artifact id `publishing-log`. Produced by you after every publication;
 no sign-off step. One entry per post per platform. It is the evidence
@@ -30,3 +38,19 @@ that the post matched its approval. Use it with the
 - Write the entry within one working day of publication.
 - A failed publish gets an entry too, with cause and the retry time.
 - Edits after publication are logged with time and reason.
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Failed publish: cause and retry time | <owner> | <date> |
+| Edit after publication: time and reason | <owner> | <date> |
+
+Rows to write: risks, decisions still open and dependencies; one row
+each, with a named owner and a date.
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| Marketing Analyst | Read the log for attribution | <date> |

@@ -55,16 +55,20 @@ consequences for a social media manager.
 
 ## 3. Calendar for planning
 
-Dates are expected, not official; moon sighting decides. [S125]
+Dates come from the [UAE market pack](../uae-market/SKILL.md) (its
+moving, fixed and 2027 planner files). Moving dates are estimates until
+announced; say "estimate" in client documents and hold a flexible slot
+of three days either side [judgment]. Moon sighting decides. [S125]
 
 - National Day, 2 and 3 December. [S125] Content: respect, no
   commercial opportunism with symbols; follow the brand's own approved
   tone. Check the content standards before using flags or leaders'
   images. [S109]
-- Ramadan 2027 is expected to begin 8 February 2027 and last 29 or 30
-  days; Eid al-Fitr expected 9 or 10 March 2027. [S126][S127]
-- Eid al-Adha and Arafah Day: a four-day holiday is expected 15 to 18
-  May 2027. [S127]
+- Ramadan begins about Mon 8 Feb 2027 (estimate); Eid al-Fitr is Tue 9
+  or Wed 10 Mar 2027 by month length (estimate). [S126][S127]
+- Arafat Day is Sat 15 or Sun 16 May and Eid al-Adha from Sun 16 or Mon
+  17 May (estimate); a likely holiday block is Sat 15 to Tue 18 May.
+  [S127]
 - Dubai Shopping Festival 2026-27: 4 December 2026 to 17 January 2027;
   Dubai's Ramadan and Eid season 8 February to 14 March 2027. [S128]
 - White Friday is retailer-run, not government-set; one retailer ran
@@ -83,25 +87,18 @@ compliance pack).
 
 ## 4. Influencers, permits and disclosure
 
-- A UAE Media Council advertiser permit is described in press as
-  mandatory from 1 February 2026 for individuals advertising on social
-  media, paid or not, with exemptions for people promoting their own
-  products on personal accounts. [S111][S112] A permit number is to be
-  shown on profiles. [S111][S113]
-- The press disagrees on fees and conditions: free for three years
-  then renewal; visitor permits; older licence fees. [S112][S113][S114]
-  The Media Council page was not reachable today; search listings point
-  to an online application through the Council's services portal and
-  describe a one-year standard permit and a three-month visitor permit,
-  but none was read on an opened official page. Confirm cost, validity
-  and who needs it there before telling a client. [unverified]
-- The 2018 National Media Council guide says an advertisement must be
-  clearly identified, with wording such as "Advertisement" or a clear
-  "#ad", at the start, in the image or video itself, not behind "read
-  more", and that "in cooperation with" is not enough. [S108] It is the
-  legacy text; whether it applies unchanged under the 2025-26 regime is
-  unconfirmed, so follow it as the stricter practice and also use the
-  platform's paid partnership label. [unverified]
+- The advertiser permit, who needs it, its terms and the exemptions are
+  in the [compliance pack](../compliance/SKILL.md) (its advertiser and
+  creator permits file); the regulator is the National Media Authority,
+  which took over the Media Council's functions on 1 January 2026, and
+  this pack states no permit terms. Press coverage before the
+  authority's page was read described the permit and its fees
+  differently; the compliance pack governs. [S111][S112][S113][S114]
+- Label every paid or gifted post as the compliance pack's media
+  content standards file says: "Ad" or the Arabic word first in the
+  caption or on the creative; a hashtag alone fails. Keep the
+  platform's paid-partnership label as well. The 2018 guide is legacy.
+  [S108]
 - The Media Law (Federal Decree-Law 55 of 2023) and its content
   standards cover religion, state symbols, privacy and rumours. [S109]
   [S115]
@@ -141,26 +138,27 @@ counsel before acting.
   January 2022. [S117] Consent must be clear and provable and can be
   withdrawn; people may object to direct marketing; free zones with
   their own law, such as DIFC and ADGM, are carved out. [S118][S119]
-  Whether the executive regulations have been issued was not
-  confirmed. [unverified]
+  The compliance pack's data-protection file gives the current status
+  of the executive regulations and their dates; use it.
 - Practical rules: collect only what a task needs in a DM; do not
   paste patient or customer data into the public thread; store contacts
   in the client's system, not in the engagement log; ask consent
   before adding anyone to a broadcast list. Press commentary says
   consent is needed before marketing messages by social media; the
   decision text was not checked. [S118]
-- Contests: Dubai Economy runs an online raffle platform for
-  promotional campaigns. [S123] No source today confirmed the exact
-  permit needed for a social giveaway in Dubai or Abu Dhabi; ask the
-  client or counsel which permit applies and keep the permit
-  reference in the `publishing-log`. [unverified]
+- Contests: a prior permit from the competent authority is required
+  for a promotion, and a giveaway with a prize is a promotion; see the
+  [compliance pack](../compliance/SKILL.md) (its promotions and
+  competitions file). Dubai runs an online raffle platform. [S123] Keep
+  the permit reference in the `publishing-log`; no permit, no giveaway.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
 
 ## 7. Regulated sectors
 
-- Clinics (Sahaab): the Dubai Health Authority's social media
+- Clinics (Sahaab; the compliance pack's healthcare-advertising file
+  is the home): the Dubai Health Authority's social media
   advertising standard requires the facility's advertisement licence
   number on the account, medical director approval of content naming
   the facility, substantiated outcome claims with risks, written
@@ -183,8 +181,8 @@ counsel before acting.
 
 ## 8. Planning habits that fit the UAE week
 
-- The working week is Monday to Friday with Friday a half day for many
-  employers [unverified]; Sprout's best-time study used a US-style
+- For the working week and Friday, read the UAE market pack (its
+  working-week file). Sprout's best-time study used a US-style
   schedule, so do not copy its times. [S12] Test slots on the
   account's data.
 - Friday midday prayer time: avoid scheduling promotional posts in the

@@ -68,3 +68,8 @@ Facts checked on 2026-12-06.
   X approval wording confirmed on the page, hospitality row added,
   API limits file reordered, WhatsApp Channels API status stated, three
   eval scenarios rewritten with rubric tells for scores 2 and 3.
+- Alignment pass applied: release vocabulary of the hand-offs standard,
+  `## Acting alone` in four columns, template frames with Open items
+  and Hand-off, headers filled in the examples, dates and permit rules
+  linked to the uae-market and compliance packs, asset naming from the
+  measurement pack.

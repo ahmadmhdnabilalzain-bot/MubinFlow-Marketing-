@@ -1,11 +1,23 @@
-# Template: content-calendar
+# Content calendar (`content-calendar`)
 
-Artifact id `content-calendar`. Produced monthly by you; signed off by
-the Account Manager. Build it with the
-[monthly calendar playbook](../playbooks/monthly-calendar.md). One
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `social-media-manager`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `content-pillars` v<n>, `marketing-strategy` v<n>,
+  last month's `social-report`
+- Sign-off: `account-manager`, <date>
+- Client approval: <name and role>, <date>, <where the proof is>
+- Release: <who>, <date>, level <n> | standing release <name>
+
+Produced monthly by you; the Account Manager signs it off and prepares
+it for release, and a person releases it. Once released it is a
+standing release for the posts in it (level 1 and up). Build it with
+the [monthly calendar playbook](../playbooks/monthly-calendar.md). One
 calendar per client per month; one row per planned post.
 
-## Header
+## Calendar header
 
 - Client, month, version, date issued: fill all four.
 - Goal of the month: one sentence from the strategy KPI the calendar
@@ -39,11 +51,29 @@ One row per post, as a list of these fields:
 - `sign-off needed`: client, doctor, legal, creative director, none.
 - `risk flag`: disclosure, claim, permit, sensitive date, none.
 
-## Footer
+## Reserve posts and changes
 
-- Gaps and risks: slots with no final asset five working days before
-  publication, each with a fallback post from the reserve.
-- Reserve posts: at least two evergreen posts, approved, ready to fill
-  a gap or replace a post that must be pulled.
+- Reserve posts: at least two evergreen posts with client approval,
+  ready to fill a gap or replace a post that must be pulled.
 - Changes since last version: list; empty on the first issue.
-- Decisions needed from the client, with a date each is needed by.
+- Standing release: its limits (posts, platforms, slots), owner and end
+  date (the last day of the month).
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Slot with no final asset five days out; fallback | <owner> | <date> |
+| Decision needed from the client, by date | <owner> | <date> |
+| Risk flag: disclosure, claim, permit, sensitive date | <owner> | <date> |
+
+Rows to write: risks, decisions still open and dependencies; one
+row each, with a named owner and a date.
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| Copywriter | Captions for each row, by the due date in the row | <date> |
+| Graphic Designer | Assets for each row, in the ratios named | <date> |
+| Project Manager | Dates of the calendar for the project plan | <date> |

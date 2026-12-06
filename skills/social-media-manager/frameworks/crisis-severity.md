@@ -20,9 +20,9 @@ evidence in the table.
 - Level 3, spreading: complaint reposted by accounts the client does
   not control, negative comments at three times the account's normal
   hourly rate, a wrong or offensive post with sustained criticism, a
-  false rumour, or a creator partner in trouble. Pause the schedule,
-  alert the Account Manager and client contact within 30 minutes,
-  draft a statement for approval.
+  false rumour, or a creator partner in trouble. Safe-stop the
+  schedule, alert the Account Manager and client contact within 30
+  minutes, draft a statement for sign-off and client approval.
 - Level 4, severe: press or regulator involved, a safety incident,
   a legal threat, a data leak, impersonation of the client with
   financial harm, a post that insults religion or the state, or harm
@@ -32,14 +32,15 @@ evidence in the table.
 
 ## First hour, any level of 2 or above
 
-1. Pause scheduled posts and automated replies on every platform.
+1. Safe-stop your scheduled posts and automated replies on every
+   platform, and log the stop.
 2. Screenshot and save the evidence with times.
 3. Check facts with the client contact; mark each claim true, false
    or not yet known.
 4. Choose one voice and one line for all replies.
 5. Reply once publicly where a reply helps; move detail to private.
-6. Resume the schedule only when the Account Manager says so, starting
-   with neutral content.
+6. Starting again is a release by a person; restart with neutral
+   content.
 
 ## What the standard move gets wrong
 
@@ -56,7 +57,7 @@ evidence in the table.
 
 Daleel Home Care: a customer posts a video of a water leak after a
 plumbing job and tags the page; it is reposted by a neighbourhood
-account. Rate: Level 3 (reposted, spreading). Pause the schedule;
+account. Rate: Level 3 (reposted, spreading). Safe-stop the schedule;
 Mariam checks the job record; reply in the comments within 30
 minutes: acknowledgement, a named person, a phone number, a promise
 of a visit today. Pin nothing; do not argue the fault. Resolve by

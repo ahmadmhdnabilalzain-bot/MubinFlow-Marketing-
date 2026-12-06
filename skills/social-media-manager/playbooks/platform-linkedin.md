@@ -40,7 +40,8 @@ of executives who will post, with their consent in writing.
    Done when each voice has a written scope of three topics.
 2. Plan two to three page posts and two executive posts a week for a
    four-week test [judgment]. Done when the calendar shows who
-   posts what and each executive has approved their own posts.
+   posts what and each executive has approved their own posts as the
+   client's approver.
 3. Choose the format by job: document post for teaching (one idea per
    slide, 8 to 12 slides), text post for a view, video of 30 to 90
    seconds for a person speaking, poll only when the answer will be
@@ -56,7 +57,7 @@ of executives who will post, with their consent in writing.
 
 ## Decision points
 
-- Executive will not post: do not ghost-post as them without review
+- Executive will not post: do not ghost-post as them without their approval
   and consent; run a company page plus employee reposts instead.
 - Audience is below 1,000: reach comes from the executives' network
   and comments, not page followers.
@@ -80,7 +81,7 @@ multi-image, poll; it does not scrape links for previews. [S28]
 ## Quality gate
 
 [Pre-publish checklist](../checklists/pre-publish.md); executive
-approval recorded; claims dated.
+client approval recorded; claims dated.
 
 ## Output
 

@@ -3,12 +3,12 @@
 ## Trigger
 
 A campaign needs reach or trust beyond the client's audience. Never
-for a regulated claim without sign-off; never without a permit check.
+for a regulated claim without client approval; never without a permit check.
 
 ## Inputs
 
-Goal and budget, `content-pillars`, product or service, approval
-owners, compliance notes, the [UAE file](../uae.md).
+Goal and budget, `content-pillars`, product or service, the client's
+approvers, compliance notes, the [UAE file](../uae.md).
 
 ## Steps
 
@@ -18,15 +18,15 @@ owners, compliance notes, the [UAE file](../uae.md).
    [creator scoring](../frameworks/creator-scoring.md). Done when each
    score has its evidence.
 3. Check permits: a UAE advertiser permit number on file, or written
-   proof of an exemption; check the press-reported rules against the
-   Media Council page. [S111][S112] Done when the number is in the
-   file. For Abu Dhabi, check the current ADDED requirement. [S124]
+   proof of an exemption, under the compliance pack's rules (its
+   advertiser and creator permits file). Done when the number is in
+   the file. For Abu Dhabi, check the current ADDED requirement. [S124]
 4. Check platform rules: TikTok prohibits branded content in some
    categories [S86]; medical products cannot be promoted by
    influencers per the drug regulator [S122]; clinics need medical
    director approval of content that names the facility. [S120]
 5. Write the brief: message, must-say, must-not-say, deliverables,
-   formats, dates, usage rights, exclusivity, disclosure, approvals,
+   formats, dates, usage rights, exclusivity, disclosure, client approval,
    metrics, payment terms. Do not script the creator's voice.
 6. Contract points: scope; fee and schedule; revisions (two rounds);
    approval before posting; permit number and disclosure duty;
@@ -34,7 +34,9 @@ owners, compliance notes, the [UAE file](../uae.md).
    platforms; morality and brand-safety clause; takedown on request;
    cancellation; no purchased engagement; reporting access (screenshots
    of insights at 24 hours and 7 days). Legal reviews the contract.
-7. Approve drafts against the brief and the claims list; log approvals.
+7. Sign off drafts against the brief and the claims list, get the
+   client's approval, and log both. The creator posts only after a
+   person's release.
 8. Disclose: the platform paid-partnership tool plus a clear word in
    the caption first lines; TikTok commercial content setting. [S87]
    [S44] Disclosure should be clear and close to the claim, in the video
@@ -57,12 +59,12 @@ owners, compliance notes, the [UAE file](../uae.md).
 
 ## Quality gate
 
-Permit on file, contract signed, claims list approved, disclosure
+Permit on file, contract signed, claims list client-approved, disclosure
 planned.
 
 ## Failure modes
 
-- A creator posts without approval: contract remedy; takedown.
+- A creator posts without release: contract remedy; takedown.
 - Audience mismatch discovered after payment: vet first.
 
 ## Effort

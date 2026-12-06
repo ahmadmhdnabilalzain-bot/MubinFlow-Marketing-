@@ -38,16 +38,17 @@ competitors and category terms in Arabic and English.
    content), skip.
 4. Write the suggestion: item, why now, what we post, owner, deadline
    and the risk.
-5. Send to the Account Manager when the post needs client approval; use
-   the fast lane (below) for approved ride types.
+5. Send to the Account Manager for sign-off; a post outside a released
+   calendar also needs a person's release, or the fast lane below.
 6. After posting, log the result against the planned median. Retire
    trend types that did not beat median in three tries.
 
 ## Fast lane
 
-Agree in advance a short list of trend types the client pre-approves
-(format templates, seasonal hooks) so a ride needs only the
-sign-off of the Account Manager.
+The client approves a short list of trend types in advance (format
+templates, seasonal hooks) and a person releases it as a standing
+release with limits, an owner and an end date. A ride inside it needs
+only the Account Manager's sign-off.
 
 ## Decision points
 

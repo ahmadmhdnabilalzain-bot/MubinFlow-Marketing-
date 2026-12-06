@@ -10,15 +10,17 @@ rate it first.
 ## Inputs
 
 `community-rules`, `review-decision` history, the evidence, the client
-contact's facts, approved statement templates for each level.
+contact's facts, statement templates for each level that the client
+has approved.
 
 ## Steps
 
 1. Rate the incident; note time; tell the Account Manager for level 2
    and above. Done when the rating is in the log.
-2. Pause scheduled posts and automated replies. Sprout's crisis guidance
+2. Safe-stop your own scheduled posts and automated replies, log the
+   stop and tell the Account Manager at once. Sprout's crisis guidance
    also advises pausing automated posts at least temporarily. [S17]
-   Done when every platform's queue shows paused.
+   Done when every platform's queue shows stopped.
 3. Capture evidence: links, screenshots with timestamps, the first
    mention, the reach; keep them off public drives.
 4. Establish facts with the client: what happened, what is known, who
@@ -28,15 +30,18 @@ contact's facts, approved statement templates for each level.
    line: acknowledge, state the fact, say the action and the
    next update time, give a private route. No blame, no speculation, no
    argument.
-6. Approval: level 2, Account Manager; level 3, Account Manager and
-   client; level 4, managing director and counsel.
+6. Sign-off and client approval of the line: level 2, the Account
+   Manager signs off; level 3, the Account Manager signs off and the
+   client's named approver approves; level 4, the managing director and
+   counsel decide. A public statement is a release by a person; no
+   standing release covers it.
 7. Reply once publicly; move individuals to private; pin or post one
    clarification where appropriate. Do not answer every comment.
 8. Monitor every 30 minutes for the first four hours, then hourly;
    re-rate.
-9. Resume the schedule when the Account Manager agrees, starting with
-   neutral content; keep the pause on sensitive topics for a further
-   24 hours [judgment].
+9. Starting again is a release: a person releases the schedule, which
+   restarts with neutral content; keep sensitive topics stopped for a
+   further 24 hours [judgment].
 10. Close: write a five-line note (cause, response, outcome, change to
     rules, owner); update `community-rules`. Sprout advises reviewing
     the plan after every crisis and judging recovery by mention volume,
@@ -64,8 +69,8 @@ contact's facts, approved statement templates for each level.
 
 ## Quality gate
 
-Every public statement was approved at its level; evidence is saved;
-the schedule stayed paused until release.
+Every public statement was signed off and released at its level;
+evidence is saved; the schedule stayed stopped until a person's release.
 
 ## Failure modes
 

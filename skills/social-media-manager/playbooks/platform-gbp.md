@@ -23,7 +23,7 @@ rules in `community-rules`.
 - Posts about regulated goods such as pharmaceuticals, alcohol,
   gambling or financial services are not allowed. [S46] A clinic
   posts about services and education, never product promotion that the
-  rule restricts; the doctor reviews wording.
+  rule restricts; the client's doctor approves the wording.
 - Photos: JPG or PNG, 10 KB to 5 MB, 720 x 720 recommended; videos up
   to 30 seconds and 75 MB; media can take 24 to 48 hours to appear.
   [S47]
@@ -61,7 +61,7 @@ and replied to through the API. [S51] There is no sandbox. [S50]
 
 ## Quality gate
 
-Medical or legal claims reviewed; no phone numbers that cannot be
+Medical or legal claims client-approved; no phone numbers that cannot be
 verified in post text [S46]; repeat posts avoided.
 
 ## Failure modes

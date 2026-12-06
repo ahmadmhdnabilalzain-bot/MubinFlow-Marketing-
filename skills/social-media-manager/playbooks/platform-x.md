@@ -55,7 +55,7 @@ spokesperson for sensitive topics.
 - Client wants "auto-reply to anyone mentioning us": decline; use the
   allowed pattern (reply to people who engaged, one reply each) and
   queue the rest for you.
-- Crisis on X: pause the schedule first; X moves faster than any
+- Crisis on X: safe-stop the schedule first; X moves faster than any
   other network [judgment].
 
 ## Quality gate
@@ -65,7 +65,7 @@ what it is about.
 
 ## Failure modes
 
-- A scheduled post lands in an unfolding tragedy: pause schedules on
+- A scheduled post lands in an unfolding tragedy: safe-stop schedules on
   any national or regional incident.
 - Engagement rate on X is low on average (0.12% by followers in one
   2025 benchmark [S11]); do not set targets from other networks.

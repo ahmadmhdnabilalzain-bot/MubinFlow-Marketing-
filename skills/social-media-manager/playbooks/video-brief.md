@@ -11,7 +11,7 @@ the briefing job.
 
 Calendar row, `content-pillars`, `brand-guidelines`, any `creative-
 direction`, `review-decision` notes, product or service facts, talent,
-location, sign-off owner for claims.
+location, client approver for claims.
 
 ## Steps
 
@@ -49,7 +49,8 @@ location, sign-off owner for claims.
   ([creator playbook](creator-collaboration.md)).
 - A trend format: only when the message survives the format; if the
   brand has to bend, skip it.
-- Medical content: the doctor approves the script before the shoot,
+- Medical content: the client's doctor approves the script before the
+  shoot,
   not after.
 
 ## Quality gate

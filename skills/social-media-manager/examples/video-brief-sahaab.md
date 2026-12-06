@@ -1,9 +1,17 @@
-# Example: video-brief, Sahaab Skin Clinic
+# Video brief (`video-brief`)
 
-Fictional client. Brief VB-SAH-2027-02-03, version 2. Sign-off:
-Creative Director. Medical review: Dr Reem before the shoot.
+- Client: Sahaab Skin Clinic (fictional)
+- Version: v2, 2027-02-06
+- Author: `social-media-manager`
+- Status: signed off
+- Built from: `content-calendar` v1 row SAH-2027-02-006,
+  `content-pillars` v2, `brand-guidelines` v1
+- Sign-off: `creative-director`, 2027-02-09
 
-## Header
+Brief VB-SAH-2027-02-03. Dr Reem gives client approval of the script
+before the shoot, as the client's claim approver.
+
+## Brief header
 
 - Platform: Instagram reel (master 9:16, 1080 x 1920, 24 seconds);
   cut-downs: TikTok 15 seconds (organic education only), Story set.
@@ -48,7 +56,7 @@ English voice, Arabic subtitles)
 - Audio: voice only plus one library track cleared for business use.
   Captions burned in, both languages stacked, Arabic aligned right.
 
-## Compliance and risk
+## Claims and rights
 
 - Claims: "SPF must be reapplied" (Dr Reem, general advice). No
   outcome claim, no "treatment", no result image.
@@ -67,5 +75,19 @@ English voice, Arabic subtitles)
   in each language, alt text.
 - Dates: shoot 3 Feb, first cut 5 Feb, doctor review 8 Feb, Creative
   Director 9 Feb, publish 11 Feb 19:30.
-- Approvals: Dr Reem (script and final), Faisal (schedule), Creative
-  Director (brief).
+- Client approval: Dr Reem (script and final), Faisal (schedule).
+  Sign-off of the brief: Creative Director.
+
+## Open items
+
+| Item | Owner | Due |
+|---|---|---|
+| Dr Reem's approval of the final cut | Faisal | 2027-02-08 |
+| Facility licence number visible on the account | Faisal | 2027-02-05 |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| Graphic Designer | Cover frame and three story frames | 2027-02-05 |
+| Copywriter | Arabic and English captions | 2027-02-05 |

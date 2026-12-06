@@ -1,7 +1,18 @@
-# Example: community-rules, Sahaab Skin Clinic
+# Community rules (`community-rules`)
 
-Fictional client. Version 1. Sign-off: Account Manager. Contacts:
-Faisal (operations), Dr Reem (medical director).
+- Client: Sahaab Skin Clinic (fictional)
+- Version: v1, 2027-02-01
+- Author: `social-media-manager`
+- Status: released
+- Built from: `brand-guidelines` v1, `marketing-strategy` v1
+- Sign-off: `account-manager`, 2027-02-03
+- Client approval: Faisal, operations manager, and Dr Reem, medical
+  director, 2027-02-04, email "Sahaab reply rules"
+- Release: account lead, 2027-02-05, level 2; standing release
+  SAH-RULES-2027Q1 (the reply classes under Machine boundaries; ends
+  2027-03-31)
+
+Contacts: Faisal (operations), Dr Reem (medical director).
 
 ## Scope
 
@@ -60,15 +71,25 @@ Faisal (operations), Dr Reem (medical director).
 
 ## Machine boundaries
 
-- Alone: thanks for praise; hours, location and booking link from the
-  dated FAQ; a "we will reply by 10:00" holding line out of hours.
+- Inside the standing release (level 2): thanks for praise; hours,
+  location and booking link from the dated FAQ; a "we will reply by
+  10:00" holding line out of hours.
 - Never: advice on products, dose, risk, suitability, price quotes;
   replying to complaints; any claim of results.
 - Auto-replies state that a person follows up and respect the
   platform's window rules. [S55]
-- Stop switch: Faisal or the Account Manager, by message to me.
+- Safe stop: I stop my own replies when a stop rule trips, log it and
+  tell the Account Manager at once; starting again is a release.
 
-## Review
+## Open items
 
-Quarterly on the first week of the quarter, or after any level 3
-incident.
+| Item | Owner | Due |
+|---|---|---|
+| Quarterly review of rules and keyword list | me | 2027-03-31 |
+| Early review after any level 3 incident | me | on the day |
+
+## Hand-off
+
+| To | What they do next | By |
+|---|---|---|
+| Account Manager | Prepare the rules for release | 2027-02-05 |

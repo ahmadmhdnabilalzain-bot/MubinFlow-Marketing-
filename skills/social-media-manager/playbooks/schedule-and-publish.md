@@ -2,17 +2,18 @@
 
 ## Trigger
 
-An approved post with final copy and visuals. Output: a live post and
-a `publishing-log` entry.
+A signed-off post with final copy and visuals, inside a release.
+Output: a live post and a `publishing-log` entry.
 
 ## Inputs
 
 Calendar row, `copy-deliverable`, `design-deliverable`, `review-decision`,
-approvals, tracking links, the platform playbook.
+the release, tracking links, the platform playbook.
 
 ## Steps
 
-1. Confirm the sign-off record exists
+1. Confirm the sign-off, any client approval and the release: the
+   calendar's standing release or a person's release for this post
    ([sign-off workflow](signoff-workflow.md)). No record, no
    scheduling. Done when the record link is in the calendar row.
 2. Build the post natively on the platform or in the approved tool:
@@ -38,7 +39,7 @@ approvals, tracking links, the platform playbook.
 
 ## Decision points
 
-- A scheduled post when news breaks: pause the queue and check the
+- A scheduled post when news breaks: safe-stop the queue and check the
   news before resuming ([crisis](crisis.md)).
 - A failed publish: retry once, then publish manually, then log.
 - A late asset: swap in a reserve post; do not publish a draft.
