@@ -1,0 +1,110 @@
+[
+  {
+    "path": "envelope.version, body.time, body.reportNumber",
+    "example": "v1, 2027-03-01 12:00, report 9, period ...",
+    "fixture": "1, \"12:00\", 9",
+    "why": "one header line joins four fields; split"
+  },
+  {
+    "path": "body.period",
+    "example": "Monday 22 to Friday 26 February 2027",
+    "fixture": { "from": "2027-02-22", "to": "2027-02-26" },
+    "why": "a period is two dates"
+  },
+  {
+    "path": "envelope.builtFrom.0.version",
+    "example": "`project-plan` v2.1",
+    "fixture": 2,
+    "why": "a referenced version is an integer; the minor part is dropped"
+  },
+  {
+    "path": "body.overall.colour, body.overall.reason",
+    "example": "**AMBER.** Gift campaign forecast ...",
+    "fixture": "amber, and the sentence",
+    "why": "one line joins the colour and its reason; split"
+  },
+  {
+    "path": "body.overall dates",
+    "example": "Monday 1 March, Wednesday 3 March, Thursday 4 March",
+    "fixture": "2027-03-01, 2027-03-03, 2027-03-04",
+    "why": "the template asks for YYYY-MM-DD; the year is from the report"
+  },
+  {
+    "path": "body.overall.gapWorkingDays",
+    "example": "+2 working days",
+    "fixture": 2,
+    "why": "a number"
+  },
+  {
+    "path": "body.overall (Last report: 1 of 4 used; calendar buffer note)",
+    "example": "Last report: 1 of 4 used. Calendar buffer before Eid ...",
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.redAndAmberItems.*.cause",
+    "example": "client input ... 3 working days late; product photos ...; waits for T26",
+    "fixture": "missing-input for all three",
+    "why": "the template says one of the playbook causes; the nearest one"
+  },
+  {
+    "path": "body.redAndAmberItems.1.escalationLevel, .2.escalationLevel",
+    "example": "(no escalation level on the amber items)",
+    "fixture": 0,
+    "why": "the field is required; 0 means none reached"
+  },
+  {
+    "path": "body.redAndAmberItems.*.owner",
+    "example": "Copywriter, Web Developer, PPC Specialist",
+    "fixture": "copywriter, web-developer, ppc-specialist",
+    "why": "the template says owner is an agent id"
+  },
+  {
+    "path": "body.progress.holidaysOrLeave",
+    "example": "(absent from Progress)",
+    "fixture": [],
+    "why": "the example names no holiday or leave in the window"
+  },
+  {
+    "path": "body.progress.capacityAbove90",
+    "example": "Creative Director 19 of 22 hours next week (86 per cent)",
+    "fixture": [],
+    "why": "86 is not above 90, so no agent is listed"
+  },
+  {
+    "path": "body.progress.milestones.*.date",
+    "example": "2 March; 3 March; 3 March",
+    "fixture": "2027-03-02; 2027-03-03; 2027-03-03",
+    "why": "the template asks for YYYY-MM-DD"
+  },
+  {
+    "path": "body.progress.alerts",
+    "example": "one run-on line with three alerts",
+    "fixture": "three strings",
+    "why": "the template says one line each"
+  },
+  {
+    "path": "body.progress (percent figures, 3 of 13, 85th percentile copy)",
+    "example": "Rework 3 of 13; copy cycle 2.0 days, 85th percentile 3.5; amber",
+    "fixture": null,
+    "why": "the template has no field for the counts and cycle figures"
+  },
+  {
+    "path": "envelope.openItems.*.due",
+    "example": "2 Mar, 1 Mar, 3 Mar, 5 Mar, closed",
+    "fixture": "ISO dates; the last row has no due",
+    "why": "Due is YYYY-MM-DD; \"closed\" is no date"
+  },
+  {
+    "path": "envelope.handOff.*.by",
+    "example": "1 Mar, 1 Mar 14:00",
+    "fixture": "2027-03-01",
+    "why": "By is a date; the time 14:00 is dropped"
+  },
+  {
+    "path": "body (intro paragraph, text after Open items)",
+    "example": "Eid gifting campaign ...; Decision 1 consequence ...",
+    "fixture": null,
+    "why": "the template has no field for it"
+  }
+]

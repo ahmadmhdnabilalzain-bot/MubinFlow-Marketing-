@@ -1,0 +1,44 @@
+[
+  {
+    "path": "envelope.version",
+    "example": "v2",
+    "fixture": 2,
+    "why": "the version is an integer"
+  },
+  {
+    "path": "envelope.builtFrom.0.version",
+    "example": "`project-plan` v1.0",
+    "fixture": 1,
+    "why": "a referenced version is an integer"
+  },
+  {
+    "path": "body.rows.*.owner",
+    "example": "am, ana, pl, cro, cli",
+    "fixture": "agent ids, and client for cli",
+    "why": "the template says owner is an agent id; abbreviations expanded"
+  },
+  {
+    "path": "body.rows",
+    "example": "T14 and T08 rows before the T02 and T03 rows of 2027-01-13",
+    "fixture": "the same 13 rows sorted by timestamp",
+    "why": "the template says rows are appended in time order"
+  },
+  {
+    "path": "body.rows.*.from, body.rows.*.to",
+    "example": "in progress, in review, signed off",
+    "fixture": "in-progress, in-review, signed-off",
+    "why": "the state enum is lower case with hyphens"
+  },
+  {
+    "path": "body (intro paragraph)",
+    "example": "Rows from the second week of phase 1 ... agent id legend",
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body (after the table)",
+    "example": "T02 blocked on 2027-01-13 ...; T08 went backward ...",
+    "fixture": null,
+    "why": "the template has no field for these notes"
+  }
+]

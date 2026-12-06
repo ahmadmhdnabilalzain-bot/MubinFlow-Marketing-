@@ -1,0 +1,38 @@
+[
+  {
+    "path": "envelope.version",
+    "example": "v2",
+    "fixture": 2,
+    "why": "the version is an integer"
+  },
+  {
+    "path": "body.request",
+    "example": "Hessa on WhatsApp, Sunday 2026-10-11: \"...\". The signed scope covers ...",
+    "fixture": "quote, date 2026-10-11, channel WhatsApp, scopeLine",
+    "why": "one paragraph joins four fields; split"
+  },
+  {
+    "path": "body.change",
+    "example": "Five videos ... delivered 2026-11-28. Hours: ... AED 12,000. Hessa reviews ...",
+    "fixture": "deliverables, deliveryDate, hours, arithmetic, rate, price, removedOrMoved",
+    "why": "one paragraph joins the template's fields; split"
+  },
+  {
+    "path": "body.options.1.price",
+    "example": "at no extra cost",
+    "fixture": "0.00",
+    "why": "the price field is Money"
+  },
+  {
+    "path": "body.options.*.offer",
+    "example": "numbered option text with price and date inline",
+    "fixture": "offer text, price and date split out",
+    "why": "the template asks for price and date beside each option"
+  },
+  {
+    "path": "body.effect.margin",
+    "example": "the account already absorbs 9 hours a month ...",
+    "fixture": "same text",
+    "why": "the template asks for percentage points; the example gives none, no figure invented"
+  }
+]
