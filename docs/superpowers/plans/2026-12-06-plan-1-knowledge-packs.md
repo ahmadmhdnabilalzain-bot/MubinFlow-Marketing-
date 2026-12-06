@@ -86,7 +86,7 @@ Shared packs:
 - `compliance`: merged (reviewed at a64a558, fixed at 4d7bdef)
 - `measurement`: merged (reviewed at dc1553f, fixed at b055890)
 - `platform-specs`: merged (reviewed at dcd5e42, fixed at 707fe5c)
-- `ecommerce`: queued
+- `ecommerce`: merged (reviewed at ca537b5, fixed at dfad755)
 - `video-production`: queued
 - `industry-playbooks`: queued
 - `ai-search`: merged (reviewed at 8b484b3, fixed at 1f2b793)
