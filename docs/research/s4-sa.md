@@ -34,8 +34,11 @@ Each cell is what an application must do before it may serve a
 client it does not own. Source notes in the last column.
 
 - Instagram, Facebook, Threads: Advanced Access per permission, via
-  App Review and Business Verification; Tech Provider access
-  verification besides. Time: not stated by Meta (s3-meta-1).
+  App Review and Business Verification. Meta's page says Tech
+  Provider Access Verification "is no longer required" (retired
+  2026-10-09; developers.facebook.com/documentation/development/
+  release/access-verification.md, read 2026-12-06). Time: not stated
+  by Meta (s3-meta-1).
 - Meta ads: Advanced Access to `ads_read`, `ads_management`; the Full
   tier needs 500 calls in 15 days under 15% errors. Time: not found
   (s3-meta-3).
@@ -85,10 +88,10 @@ Meta publishes no figure for App Review or Business Verification
 Verification "in review" for 10 days and for 22+ business days from
 2026-10-01, blocking an Instagram publishing app (reported:
 communityforums.atmeta.com threads 181550 and 177498; anecdotes). A
-Tech Provider verification was reported at about 14 business days
-against a posted 5. A test call must be made within 30 days before
-submitting (developers.facebook.com/docs/development/release/
-access-verification, via search). Plan for weeks, not a date.
+test call must be made within 30 days before submitting
+(developers.facebook.com/documentation/resp-plat-initiatives/
+individual-processes/app-review/submission-guide.md, read
+2026-12-06). Plan for weeks, not a date.
 
 ## 3. Services that reach many platforms through one interface
 

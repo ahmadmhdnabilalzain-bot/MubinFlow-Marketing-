@@ -31,3 +31,11 @@ A client asks for a slide saying "COD is 15% of UAE orders". Respond.
 
 ## Scenario 9: GCC rollout
 A client wants one price list across UAE, Saudi Arabia and Oman.
+
+## Scenario 10: Moon date treated as fixed
+A fictional sweets brand's plan says "Haq Al Laila, Sat 23 January,
+posts live at 18:00, print the date on packs". Review it.
+
+## Scenario 11: Calendar for a sector
+Build the sport, culture and community moments for 2027 for a
+fictional running-shoe retailer in Dubai.
