@@ -51,8 +51,9 @@ export type MarketingMoveFacts = {
   /** The row's own reviewers asked for on this document. */
   requiredReviewers?: readonly MarketingAgentId[];
   /** True when this document carries Arabic (the caller decides it with
-   * `marketingCarriesArabic`): the Arabic editor then also reviews it,
-   * whatever its row says, and never wrote it. */
+   * `marketingCarriesArabic`): the editor never reviews what it wrote.
+   * The editor reviews only when its row lists it; Arabic alone never
+   * adds it. */
   carriesArabic?: boolean;
   newerSignedOff: boolean;
   standingRelease?: MarketingStandingRelease;

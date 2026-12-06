@@ -46,6 +46,23 @@ export const MarketingFilePurpose = z.enum([
   "logo", "profile", "licence", "catalogue", "other",
 ]);
 
+/** What a statement in the client's words is: a fact about the
+ * business, a wish, a limit, or a claim that needs proof. */
+export const MarketingIntakeKind =
+  z.enum(["fact", "wish", "limit", "claim"]);
+export type MarketingIntakeKind = z.infer<typeof MarketingIntakeKind>;
+
+/** One statement of the notes, sorted by what it is. `held` is true
+ * when the words could not be cleared or sorted, so it counts as a
+ * claim until a person looks. */
+export const MarketingSortedStatement = z.strictObject({
+  text: marketingData(400),
+  kind: MarketingIntakeKind,
+  held: z.boolean(),
+});
+export type MarketingSortedStatement =
+  z.infer<typeof MarketingSortedStatement>;
+
 /** What the client handed over, and the notes box. Key: the client. */
 export const MarketingClientIntake = z.strictObject({
   client: MarketingClientId,
@@ -59,6 +76,8 @@ export const MarketingClientIntake = z.strictObject({
     url: z.httpUrl(),
   })),
   notesData: marketingData(5000, 0),
+  /** The notes, statement by statement; absent until sorted. */
+  sorted: z.array(MarketingSortedStatement).max(60).optional(),
   submittedAt: Timestamp,
 });
 export type MarketingClientIntake = z.infer<typeof MarketingClientIntake>;

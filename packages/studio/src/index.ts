@@ -17,3 +17,7 @@ export { JOINS as MARKETING_STUDIO_JOINS, MOVES as MARKETING_STUDIO_MOVES,
 export { FAMILIES as MARKETING_STUDIO_FAMILIES } from './families';
 export type { Family as MarketingStudioFamily } from './family';
 export { renderScene as marketingStudioRenderScene } from './scenes';
+export { composeSoundEvents as marketingStudioComposeSoundEvents }
+  from './sound/compose';
+export { registerKitSynth as marketingStudioRegisterKitSynth }
+  from './sound/synth';

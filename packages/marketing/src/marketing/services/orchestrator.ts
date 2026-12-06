@@ -41,13 +41,17 @@ export type MarketingOrchestratorOptions = {
   retries?: number;
   /** Which of the steps open now to take first; the first if unset. */
   order?: (steps: readonly MarketingStep[]) => MarketingStep[];
+  /** Most steps of agents run side by side; 4 if unset, 1 for one at
+   * a time. Steps on one piece never run side by side. */
+  parallel?: number;
 };
 
 /** What one walk did. */
 export type MarketingWalk = {
   skipped: boolean;
   ran: { task: string; step: string; artifact: string; agent: string;
-    state: string }[];
+    state: string; batch?: number; startedAt?: string;
+    endedAt?: string }[];
   stopped: { task: string; why: string }[];
   waiting: MarketingStep[]; boundReached: boolean;
 };

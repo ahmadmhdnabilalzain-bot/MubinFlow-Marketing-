@@ -47,6 +47,8 @@ export type PilotOptions = {
   clock?: MarketingClock;
   /** Most runs for one client and period in one walk; 100 if unset. */
   maxRuns?: number;
+  /** Most agent steps run side by side in one walk; 4 if unset. */
+  parallel?: number;
   /** Seconds a walk holds the client; short, as the folder lock is
    * what keeps two processes apart. 5 if unset. */
   leaseSeconds?: number;
@@ -108,9 +110,11 @@ function build(o: PilotOptions, host: FileHost, clock: MarketingClock) {
   const cap = host.capabilities;
   const billing = marketingBilling(ports, cap.billing, read);
   const rawPlan = marketingPlan(ports, billing, cap.billing);
-  const orchestrator = (owner: string) => marketingOrchestrator(ports,
-    { run: cap.run, tools, meter }, { owner,
-      maxRuns: o.maxRuns ?? 100, leaseSeconds: o.leaseSeconds ?? 5 });
+  const orchestrator = (owner: string, more: { maxRuns?: number } = {}) =>
+    marketingOrchestrator(ports, { run: cap.run, tools, meter }, { owner,
+      maxRuns: o.maxRuns ?? 100, leaseSeconds: o.leaseSeconds ?? 5,
+      ...(o.parallel === undefined ? {} : { parallel: o.parallel }),
+      ...more });
   return { host, ports, folder: o.folder, orchestrator,
     intake: marketingIntake(ports, { reader }),
     plan: rawPlan, queue: marketingQueue(ports, read),

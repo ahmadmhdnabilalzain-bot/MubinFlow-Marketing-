@@ -7,6 +7,7 @@ import { MarketingFileRef, marketingData } from "./marketing-product-ids";
 /** The parts of the intake an agent may ask for, one at a time. */
 export const MarketingIntakePart = z.enum([
   "profile", "links", "notes", "choices", "budgets", "files",
+  "sorted", "sizing",
 ]);
 export type MarketingIntakePart = z.infer<typeof MarketingIntakePart>;
 
@@ -21,6 +22,11 @@ export type MarketingIntakeReadInput =
  * the client from the signed client brief. */
 export const MARKETING_INTAKE_READERS =
   ["client-onboarding", "account-manager"] as const;
+
+/** The roles that may call `intake_read` for the `sizing` part alone:
+ * the pieces the stated budget and days hold. */
+export const MARKETING_SIZING_READERS =
+  ["marketing-strategist", "social-media-manager"] as const;
 
 /** The documents whose maker may call `media_render`. */
 export const MARKETING_RENDER_ARTIFACTS =

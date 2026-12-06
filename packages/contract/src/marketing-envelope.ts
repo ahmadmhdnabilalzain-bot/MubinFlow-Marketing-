@@ -113,7 +113,8 @@ function checkRest(env: MarketingEnvelope, e: Entry, ctx: Ctx) {
   const reviewers: readonly string[] = e.reviewers;
   env.reviews.forEach((r, i) => {
     if (r.by === MARKETING_ARABIC_REVIEWER) {
-      // The Arabic editor reviews any document that carries Arabic.
+      // The schema accepts an editor review of any row; the engine asks it
+      // only where the row lists the editor.
       if (env.author === r.by) {
         fail(ctx, ["reviews", i, "by"],
           `${r.by} does not review a document it wrote`);
