@@ -120,6 +120,7 @@ export * from "./marketing-product-lettering";
 export * from "./marketing-product-media";
 export * from "./marketing-product-media-profile";
 export * from "./marketing-product-money";
+export * from "./marketing-targets";
 export * from "./marketing-product-operator";
 export * from "./marketing-product-payload";
 export * from "./marketing-product-payments";
