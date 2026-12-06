@@ -1,0 +1,142 @@
+import { afterAll, describe, expect, it } from "vitest";
+import fc from "fast-check";
+import { z } from "zod";
+import { MarketingAgentId, marketingArtifact } from "@payroll/contract";
+import { marketingApplyMove } from "../../src/marketing/status";
+import type {
+  MarketingMove,
+  MarketingMoveFacts,
+} from "../../src/marketing/status";
+import { approvalOf, DAY0, entries, envelope, TODAY } from "./helpers";
+import type { Entry } from "./helpers";
+
+const AGENTS = MarketingAgentId.options;
+const DATES = ["2026-11-30", DAY0, "2026-12-02", "2026-12-05", "2026-12-09"];
+let reached = 0;
+
+/** A move: usually by the right agent, sometimes by a random one. */
+function moveArb(e: Entry): fc.Arbitrary<MarketingMove> {
+  const anyone = fc.constantFrom(...AGENTS);
+  const who = (right: fc.Arbitrary<MarketingAgentId> | null) =>
+    right === null ? anyone : fc.oneof(
+      { weight: 6, arbitrary: right }, { weight: 1, arbitrary: anyone });
+  const exact = (id: string | null) =>
+    id === null ? null : fc.constant(id as MarketingAgentId);
+  const date = fc.constantFrom(...DATES);
+  const reviewer = e.reviewers.length > 0
+    ? fc.constantFrom(...(e.reviewers as readonly MarketingAgentId[]))
+    : null;
+  return fc.oneof(
+    who(exact(e.producer)).map((by) =>
+      ({ kind: "submit", by }) as MarketingMove),
+    fc.record({ kind: fc.constant("review" as const),
+      by: who(reviewer), date,
+      verdict: fc.constantFrom("agree" as const, "change" as const,
+        "object" as const) }),
+    fc.record({ kind: fc.constant("sign-off" as const),
+      by: who(exact(e.signOff)), date }),
+    fc.record({ kind: fc.constant("return" as const),
+      by: who(exact(e.signOff)), date }),
+    fc.record({ kind: fc.constant("approve" as const),
+      by: who(exact(e.approval?.by ?? null)), date }),
+    fc.record({ kind: fc.constant("client-approve" as const),
+      name: fc.constant("Faisal"), role: fc.constant("Owner"), date,
+      proof: fc.constant("Email") }),
+    fc.record({ kind: fc.constant("release" as const),
+      by: fc.constant("Layla"), date,
+      level: fc.constantFrom(0 as const, 1 as const, 2 as const),
+      standingRelease: fc.option(fc.constant("Calendar"),
+        { nil: undefined }),
+      clientApproval: fc.option(fc.record({ name: fc.constant("F"),
+        role: fc.constant("R"), date, proof: fc.constant("P") }),
+      { nil: undefined }) }).map((m) => stripUndefined(m)),
+    fc.constant({ kind: "supersede" } as MarketingMove),
+  );
+}
+
+function stripUndefined(m: Record<string, unknown>) {
+  for (const k of Object.keys(m)) if (m[k] === undefined) delete m[k];
+  return m as unknown as MarketingMove;
+}
+
+const factsArb = (e: Entry): fc.Arbitrary<MarketingMoveFacts> => fc.record({
+  today: fc.constant(TODAY), major: fc.boolean(),
+  requiredReviewers: fc.subarray([...e.reviewers]),
+  newerSignedOff: fc.boolean(),
+});
+
+describe.each(entries.map((e) => [e.id, e] as const))("%s", (_id, e) => {
+  const schema = marketingArtifact(e.id, z.unknown());
+  it("never reaches released without every gate, and stays valid", () => {
+    fc.assert(fc.property(factsArb(e), fc.array(moveArb(e), { maxLength: 14 }),
+      (facts, moves) => {
+        let env = envelope(e);
+        for (const m of moves) {
+          const r = marketingApplyMove(env, m, facts);
+          if (!r.ok) continue;
+          env = r.envelope;
+          const doc = { envelope: env, body: null };
+          expect(schema.safeParse(doc).success).toBe(true);
+          if (env.status === "released") reached += 1;
+          if (env.status === "released") gatesHold(e, facts, env);
+        }
+      }), { numRuns: 300 });
+  });
+});
+
+function gatesHold(e: Entry, f: MarketingMoveFacts,
+  env: ReturnType<typeof envelope>) {
+  if (e.signOff !== null) expect(env.signOff?.by).toBe(e.signOff);
+  if (e.approval !== null && f.major) {
+    expect(env.approval?.by).toBe(e.approval.by);
+  }
+  const word = approvalOf(e.id);
+  if (word === "always") expect(env.clientApproval).toBeDefined();
+  if (word === "unless-standing") {
+    expect(env.clientApproval ?? env.release?.standingRelease)
+      .toBeDefined();
+  }
+  expect(env.release).toBeDefined();
+}
+
+describe("the walk to release", () => {
+  const D = "2026-12-05";
+  function walk(e: Entry, major: boolean) {
+    const f: MarketingMoveFacts = { today: TODAY, major,
+      requiredReviewers: [...e.reviewers], newerSignedOff: true };
+    const moves: MarketingMove[] = [];
+    if (e.signOff !== null) {
+      moves.push({ kind: "submit", by: e.producer });
+      for (const by of e.reviewers) {
+        moves.push({ kind: "review", by, verdict: "agree", date: D });
+      }
+      moves.push({ kind: "sign-off", by: e.signOff, date: D });
+    }
+    if (e.approval !== null && major) {
+      moves.push({ kind: "approve", by: e.approval.by, date: D });
+    }
+    if (approvalOf(e.id) !== "none" && e.signOff !== null) {
+      moves.push({ kind: "client-approve", name: "F", role: "R", date: D,
+        proof: "P" });
+    }
+    const own = e.signOff === null && approvalOf(e.id) !== "none";
+    moves.push({ kind: "release", by: "Layla", date: D, level: 1,
+      ...(own ? { clientApproval: { name: "F", role: "R", date: D,
+        proof: "P" } } : {}) });
+    let env = envelope(e);
+    for (const m of moves) {
+      const r = marketingApplyMove(env, m, f);
+      if (!r.ok) return r.code;
+      env = r.envelope;
+    }
+    return env.status;
+  }
+  it.each(entries.map((e) => [e.id, e] as const))("%s reaches released",
+  (_id, e) => {
+    expect(walk(e, true)).toBe("released");
+    expect(walk(e, false)).toBe("released");
+  });
+  afterAll(() => {
+    expect(reached).toBeGreaterThan(0);
+  });
+});

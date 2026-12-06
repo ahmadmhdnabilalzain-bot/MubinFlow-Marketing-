@@ -1,0 +1,72 @@
+import { MARKETING_ARTIFACTS } from "@payroll/contract";
+import type {
+  MarketingAgentId,
+  MarketingArtifactId,
+  MarketingEnvelope,
+} from "@payroll/contract";
+import { marketingLifecycleRow } from "../../src/marketing/common";
+import type { MarketingCatalogueEntry } from "../../src/marketing/common";
+import type { MarketingMoveFacts } from "../../src/marketing/status";
+
+export const TODAY = "2026-12-20";
+export const DAY0 = "2026-12-01";
+
+export type Entry = MarketingCatalogueEntry;
+export const entries: readonly Entry[] = MARKETING_ARTIFACTS;
+
+/** The lifecycle client-approval word of an artifact. */
+export const approvalOf = (id: MarketingArtifactId) =>
+  marketingLifecycleRow(id)?.clientApproval ?? "none";
+
+/** The first catalogue entry that has the given properties. */
+export function find(pred: (e: Entry) => boolean): Entry {
+  const e = entries.find(pred);
+  if (!e) throw new Error("no catalogue entry has these properties");
+  return e;
+}
+
+export const plain = () =>
+  find((e) => e.signOff !== null && e.reviewers.length === 0
+    && e.approval === null && approvalOf(e.id) === "none");
+export const reviewed = () =>
+  find((e) => e.signOff !== null && e.reviewers.length > 0
+    && e.approval === null);
+export const withApprover = () =>
+  find((e) => e.signOff !== null && e.approval !== null);
+export const clientOwned = () =>
+  find((e) => e.signOff !== null && e.approval === null
+    && approvalOf(e.id) === "always");
+export const unlessStanding = () =>
+  find((e) => e.signOff !== null && approvalOf(e.id) === "unless-standing");
+export const noSigner = () =>
+  find((e) => e.signOff === null && approvalOf(e.id) === "none");
+
+/** A draft envelope for an artifact, with optional changes. */
+export function envelope(
+  e: Entry,
+  patch: Record<string, unknown> = {},
+): MarketingEnvelope {
+  return {
+    artifact: e.id, client: "Test Client", version: 1, date: DAY0,
+    author: e.producer, status: "draft", builtFrom: [], reviews: [],
+    openItems: [], handOff: [], ...patch,
+  } as MarketingEnvelope;
+}
+
+export const facts = (
+  e: Entry,
+  patch: Partial<MarketingMoveFacts> = {},
+): MarketingMoveFacts => ({
+  today: TODAY, major: false, requiredReviewers: [...e.reviewers],
+  newerSignedOff: true, ...patch,
+});
+
+export const agent = (id: string) => id as MarketingAgentId;
+export const signer = (e: Entry) => e.signOff as MarketingAgentId;
+export const approver = (e: Entry) => e.approval?.by as MarketingAgentId;
+
+/** An agent that is not in the list. */
+export function otherThan(...ids: readonly string[]): MarketingAgentId {
+  const a = entries.map((x) => x.producer).find((p) => !ids.includes(p));
+  return a as MarketingAgentId;
+}
