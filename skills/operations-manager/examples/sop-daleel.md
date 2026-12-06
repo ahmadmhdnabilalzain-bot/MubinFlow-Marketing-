@@ -4,8 +4,7 @@
 - Version: v1, 2026-12-06
 - Author: `operations-manager`
 - Status: signed off
-- Built from: `task-log` v3, `project-plan` v2, and three past capacity
-  days in the dispatch spreadsheet
+- Built from: `task-log` v3, `project-plan` v2
 - Sign-off: `managing-director`, 2026-12-06
 
 ## Identity
@@ -18,6 +17,7 @@
 - Applies to: Daleel Home Care, Google Ads search campaigns, Abu Dhabi
   and Al Ain.
 - Does not apply to: Google Business Profile, organic work.
+- Evidence: three past capacity days in the dispatch spreadsheet.
 
 ## Purpose
 
@@ -35,13 +35,14 @@ dispatch spreadsheet, the campaign list with daily budgets.
 
 ## Roles
 
-- Mariam, dispatcher (`client`): reports capacity; confirms Green for a
-  restart.
-- `ppc-specialist`: owns the campaigns; changes budgets inside its
-  standing release (the limits in the `paid-media-plan`, signed by a
-  person); safe-stops its own campaigns under this SOP.
-- `operations-manager`: owns this SOP, checks the log.
-- `account-manager`: tells Khalid, owner (`client`), of any stop.
+- Does: `ppc-specialist` changes budgets inside its standing release
+  (the limits in the `paid-media-plan`, signed by a person) and
+  safe-stops its own campaigns under this SOP; Mariam, dispatcher
+  (`client`), reports capacity and confirms Green.
+- Signs off: `operations-manager` signs off the capacity log.
+- Releases: a person releases any budget change outside the standing
+  release; Samira Haddad, agency director.
+- Told: `account-manager` tells Khalid, owner (`client`), of any stop.
 
 ## Tools and access
 
@@ -94,9 +95,12 @@ dispatch spreadsheet (read-only), the capacity log.
 
 ## Quality gate
 
-After each change: budgets in the platform equal the log; no
-campaign is stopped that the plan marks "never stop" (emergency
-brand search); the dispatcher confirmed.
+- Checked: budgets in the platform equal the log; no campaign is
+  stopped that the plan marks "never stop" (emergency brand search).
+- By: `operations-manager` after each change.
+- Evidence: the platform's budget page and the log row, both dated.
+- On fail: restore the budgets in the log and ask Mariam, dispatcher
+  (`client`), to confirm the state.
 
 ## Guardrails
 
@@ -122,8 +126,9 @@ campaigns only, no customer data.
 
 ## Time and service level
 
-Each check takes 10 minutes. Response to a status change: within 30
-minutes during working hours (08:00 to 17:00, Monday to Friday).
+- Effort per run: 10 minutes.
+- Longest wait at a hand-off: 30 minutes.
+- Counted in: 08:00 to 17:00, Monday to Friday.
 
 ## Change log
 

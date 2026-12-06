@@ -19,13 +19,14 @@ a dash only where the template says so. People named are an agent id,
   `access-checklist` v<n>, `onboarding-pack` v<n>
 
 ## People
-Table: person or agent (agent id, freelancer or named person with
-role), role, available hours per week, planned hours per week (average
-of weeks 1 to 4), load (%), decision, who decides (agent id or named
-person with role). For an agent, available hours and load may be a
-dash (elastic capacity); planned hours is then the human review time its
-output needs. Every row above 80 per cent has a decision other than
-"hold".
+Table: person or agent (an agent id, or a named person with their
+role, for example "Dr Reem, medical director"; a person at the client is
+written that way too), role, available hours per week, planned hours
+per week (average of weeks 1 to 4), load (%), decision, who decides
+(agent id or named person with role). For an agent, available hours
+and load may be a dash (elastic capacity); planned hours is then the
+human review time its output needs. Every row above 80 per cent has a
+decision other than "hold".
 
 ## Hours
 Scope summary (one paragraph). Table: role, hours per week in month 1,
@@ -40,9 +41,10 @@ personal or client data enters it), region, renewal date (YYYY-MM-DD).
 Cost and renewal date may be a dash
 only for a tool marked excluded. Then two access tables. Owners: asset,
 owner (`client` or named person with role), second admin. Grants:
-asset, person or agent, role granted, grant date (YYYY-MM-DD), expiry
-(YYYY-MM-DD for freelancers; a dash for staff and agents, whose access
-ends at the leaver steps).
+asset, person or agent, holder type (agent | staff | freelancer |
+client), role granted, grant date (YYYY-MM-DD), expiry (YYYY-MM-DD for
+a freelancer; a dash for any other holder type, whose access ends at
+the leaver steps).
 
 ## Start date
 The date (YYYY-MM-DD); the earliest date at which People, Hours and
