@@ -466,3 +466,26 @@ describe("flags stand against an action", () => {
     expect(h.conn.callLog()).toEqual([]);
   });
 });
+
+describe("an id is lower case", () => {
+  it("refuses an upper-case action id at confirmHolder", async () => {
+    const h = await workerHost();
+    const a = await postAction(h, 1);
+    const up = a.id.toUpperCase();
+    expect(up).not.toBe(a.id);
+    expect(await h.worker.confirmHolder({ client: h.client, action: up }))
+      .toMatchObject({ ok: false, code: "invalid-input" });
+    expect(await h.worker.confirmHolder({ client: h.client, action: a.id }))
+      .toMatchObject({ ok: false, code: "not-waiting" });
+  });
+  it("refuses an upper-case client at every method", async () => {
+    const h = await workerHost();
+    for (const call of [
+      () => h.worker.runClient({ client: "DEMO-BAKERY" }),
+      () => h.worker.confirmHolder({ client: "DEMO-BAKERY",
+        action: uid(1) })]) {
+      expect(await call()).toMatchObject({ ok: false,
+        code: "invalid-input" });
+    }
+  });
+});

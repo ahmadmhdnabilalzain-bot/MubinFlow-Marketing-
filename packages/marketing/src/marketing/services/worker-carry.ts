@@ -25,12 +25,12 @@ const KNOWN = ["invalid-input", "not-permitted", "operation-not-offered",
   "rate-limited", "token-lapsed", "platform-error"];
 
 const Good = z.looseObject({ ok: z.literal(true) });
-const Id = z.string().min(1).max(200);
+const Ref = z.string().min(1).max(200);
 const SHAPE = {
-  publish: Good.extend({ platformPostId: Id,
+  publish: Good.extend({ platformPostId: Ref,
     status: z.enum(["published", "awaiting-holder-confirmation"]) }),
   campaign: Good.extend({ campaign: MarketingPlatformCampaign }),
-  audience: Good.extend({ platformAudienceId: Id }),
+  audience: Good.extend({ platformAudienceId: Ref }),
   plain: Good,
 };
 const Bad = z.looseObject({ ok: z.literal(false),

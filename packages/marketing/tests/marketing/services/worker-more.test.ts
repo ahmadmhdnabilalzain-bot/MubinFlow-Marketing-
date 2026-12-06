@@ -14,12 +14,13 @@ const run = (h: WorkerHost) => h.worker.runClient({ client: h.client });
 async function put(h: WorkerHost, n: number, type: string, body: any,
   action: object, hash?: string) {
   const ref = uid(n + 200);
-  const r = await h.s.create(h.client, "payload",
-    { client: h.client, ref, body });
+  const real = marketingPayloadHash(type, body);
+  const r = await h.s.create(h.client, "payload", { client: h.client,
+    ref: { type, ref, hash: real }, body });
   if (!r.ok) throw new Error(r.message);
   const a = fx("action", h.client, { id: uid(n),
     idempotencyKey: `key-more-${n}`, dueAt: DUE,
-    payload: { type, ref, hash: hash ?? marketingPayloadHash(type, body) },
+    payload: { type, ref, hash: hash ?? real },
     allowedBy: { by: "person", release: uid(900) }, ...action });
   await h.s.create(h.client, "action", a);
   return a;
@@ -162,9 +163,10 @@ describe("change a campaign, never its total", () => {
     const h = await workerHost();
     const c = await campaign(h);
     const ref = uid(201);
+    const body = { type: "update-campaign", campaign: c.id,
+      changes: { total: "9000.00" } };
     const r = await h.s.create(h.client, "payload", { client: h.client,
-      ref, body: { type: "update-campaign", campaign: c.id,
-        changes: { total: "9000.00" } } });
+      ref: { type: "update-campaign", ref, hash: "a".repeat(64) }, body });
     expect(r.ok).toBe(false);
   });
   it("refuses a change that would pass the total", async () => {
