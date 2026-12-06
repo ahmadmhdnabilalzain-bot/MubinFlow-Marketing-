@@ -25,10 +25,25 @@
     "optimisation-plan": {
       "needs": [
         { "artifact": "performance-report", "status": "draft" },
-        { "artifact": "lifecycle-report", "status": "signed-off" },
-        { "artifact": "paid-report", "status": "signed-off" },
-        { "artifact": "ranking-report", "status": "signed-off" },
-        { "artifact": "budget-allocation", "status": "signed-off" }
+        { "artifact": "budget-allocation", "status": "signed-off" },
+        { "artifact": "performance-dashboard", "status": "draft" }
+      ],
+      "needsWhen": [
+        {
+          "artifact": "lifecycle-report",
+          "status": "signed-off",
+          "when": "the client runs that channel"
+        },
+        {
+          "artifact": "paid-report",
+          "status": "signed-off",
+          "when": "the client runs that channel"
+        },
+        {
+          "artifact": "ranking-report",
+          "status": "signed-off",
+          "when": "the client runs that channel"
+        }
       ],
       "cadence": "weekly",
       "clientApproval": "none"

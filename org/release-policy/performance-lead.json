@@ -39,17 +39,6 @@
       "from": ["skills/performance-lead/SKILL.md"]
     },
     {
-      "id": "release-offer-or-claim",
-      "what": "Release an offer or a claim",
-      "owner": "performance-lead",
-      "kind": "public",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
-      "standing": null,
-      "from": ["skills/performance-lead/SKILL.md"]
-    },
-    {
       "id": "send-to-real-people-for-performance",
       "what": "Anything sent to real people",
       "owner": "performance-lead",

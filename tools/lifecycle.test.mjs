@@ -105,3 +105,37 @@ test('clientApproved must be true when present', () => {
     l.artifacts.b.needs = [{ ...need('a'), clientApproved: true }];
   }), []);
 });
+
+const when = (artifact, status = 'draft', w = 'the asset carries it') =>
+  ({ artifact, status, when: w });
+
+test('needsWhen with a known artifact passes', () => {
+  assert.deepEqual(run((l) => {
+    l.artifacts.a.needsWhen = [when('c')];
+  }), []);
+});
+
+test('needsWhen with an unknown artifact fails', () => {
+  has(run((l) => { l.artifacts.a.needsWhen = [when('ghost')]; }),
+    'needsWhen "ghost"');
+});
+
+test('needsWhen with an unknown status fails', () => {
+  has(run((l) => { l.artifacts.a.needsWhen = [when('b', 'done')]; }),
+    'needsWhen status "done"');
+});
+
+test('needsWhen without a when fails', () => {
+  has(run((l) => { l.artifacts.a.needsWhen = [when('b', 'draft', ' ')]; }),
+    'needsWhen "b" has no when');
+});
+
+test('needsWhen is left out of the cycle check', () => {
+  assert.deepEqual(run((l) => { l.artifacts.a.needsWhen = [when('c')]; }),
+    []);
+});
+
+test('needsWhen is left out of the order check', () => {
+  assert.deepEqual(run((l) => { l.artifacts.a.needsWhen = [when('b')]; }),
+    []);
+});

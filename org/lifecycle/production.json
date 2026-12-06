@@ -64,8 +64,14 @@
       "needs": [
         { "artifact": "creative-brief", "status": "draft" },
         { "artifact": "creative-direction", "status": "signed-off" },
-        { "artifact": "brand-guidelines", "status": "signed-off" },
-        { "artifact": "copy-deliverable", "status": "signed-off" }
+        { "artifact": "brand-guidelines", "status": "signed-off" }
+      ],
+      "needsWhen": [
+        {
+          "artifact": "copy-deliverable",
+          "status": "draft",
+          "when": "the asset carries copy"
+        }
       ],
       "cadence": "per-campaign",
       "clientApproval": "unless-standing",

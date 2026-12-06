@@ -104,6 +104,17 @@
       "level2": "standing",
       "standing": "client-reminder-templates",
       "from": ["skills/account-manager/SKILL.md"]
+    },
+    {
+      "id": "release-offer-or-claim",
+      "what": "Release an offer or a claim",
+      "owner": "account-manager",
+      "kind": "public",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/performance-lead/SKILL.md"]
     }
   ]
 }

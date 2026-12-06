@@ -19,7 +19,8 @@
         },
         { "artifact": "client-brief", "status": "signed-off" },
         { "artifact": "onboarding-pack", "status": "signed-off" },
-        { "artifact": "resource-confirmation", "status": "draft" }
+        { "artifact": "resource-confirmation", "status": "draft" },
+        { "artifact": "content-pillars", "status": "signed-off" }
       ],
       "cadence": "once",
       "clientApproval": "none"

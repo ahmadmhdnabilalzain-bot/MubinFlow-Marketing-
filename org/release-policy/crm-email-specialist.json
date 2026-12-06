@@ -7,15 +7,15 @@
       "what": "Build and test sequences and segments, score and route leads",
       "owner": "crm-email-specialist",
       "kind": "internal",
-      "level0": "alone",
+      "level0": "person",
       "level1": "alone",
       "level2": "alone",
       "standing": null,
       "from": ["skills/crm-email-specialist/SKILL.md"]
     },
     {
-      "id": "pause-own-email-sends",
-      "what": "Pause own live sends when a stop rule trips",
+      "id": "pause-own-sends",
+      "what": "Pause own live sends on any channel when a stop rule trips",
       "owner": "crm-email-specialist",
       "kind": "protective",
       "level0": "alone",
@@ -40,7 +40,7 @@
     },
     {
       "id": "send-in-approved-flow",
-      "what": "Send and trigger inside an approved flow",
+      "what": "Send inside an approved flow: email, WhatsApp or SMS",
       "owner": "crm-email-specialist",
       "kind": "sent-to-people",
       "level0": "person",
@@ -51,7 +51,7 @@
     },
     {
       "id": "send-one-off-campaign",
-      "what": "Send a one-off email campaign",
+      "what": "Send a one-off campaign: email, WhatsApp or SMS",
       "owner": "crm-email-specialist",
       "kind": "sent-to-people",
       "level0": "person",
@@ -72,17 +72,6 @@
       "from": ["skills/crm-email-specialist/SKILL.md"]
     },
     {
-      "id": "use-segment-for-send-or-ad-upload",
-      "what": "Use a segment for a send or upload",
-      "owner": "crm-email-specialist",
-      "kind": "sent-to-people",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
-      "standing": null,
-      "from": ["skills/crm-email-specialist/SKILL.md"]
-    },
-    {
       "id": "send-above-release-gate",
       "what": "Any send above the release gate",
       "owner": "crm-email-specialist",
@@ -94,10 +83,32 @@
       "from": ["skills/crm-email-specialist/SKILL.md"]
     },
     {
-      "id": "restart-email-sends",
-      "what": "Restart sends after a stop",
+      "id": "restart-sends-or-flows",
+      "what": "Restart sends or flows after a stop",
       "owner": "crm-email-specialist",
       "kind": "sent-to-people",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/crm-email-specialist/SKILL.md"]
+    },
+    {
+      "id": "use-new-segment-for-send",
+      "what": "Use a new segment for a send",
+      "owner": "crm-email-specialist",
+      "kind": "sent-to-people",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/crm-email-specialist/SKILL.md"]
+    },
+    {
+      "id": "upload-audience-or-outcomes-to-ad-platform",
+      "what": "Upload an audience or outcomes to an ad platform",
+      "owner": "crm-email-specialist",
+      "kind": "live-change",
       "level0": "person",
       "level1": "person",
       "level2": "person",

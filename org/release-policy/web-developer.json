@@ -7,7 +7,7 @@
       "what": "Build and test on staging",
       "owner": "web-developer",
       "kind": "internal",
-      "level0": "alone",
+      "level0": "person",
       "level1": "alone",
       "level2": "alone",
       "standing": null,
@@ -98,6 +98,17 @@
       "level2": "person",
       "standing": null,
       "from": ["skills/web-developer/SKILL.md"]
+    },
+    {
+      "id": "roll-back-to-last-release",
+      "what": "Roll a site back to the last released version",
+      "owner": "web-developer",
+      "kind": "protective",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "from": ["skills/web-developer/SKILL.md", "docs/standards/hand-offs.md"]
     }
   ]
 }
