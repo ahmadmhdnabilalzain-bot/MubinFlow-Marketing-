@@ -29,8 +29,8 @@ Director, not a default.
 4. Paid prospecting to cold audiences usually favours creator-style in
    short video; retargeting and high-intent search favour polished
    proof and offer.
-5. Regulated sectors stay polished and approved: a creator-style
-   clinic video still needs the regulator approval and the doctor's
+5. Regulated sectors stay polished and cleared: a creator-style
+   clinic video still needs the regulator's approval and the doctor's
    review (see `compliance`).
 
 ## How to build creator-style without looking cheap

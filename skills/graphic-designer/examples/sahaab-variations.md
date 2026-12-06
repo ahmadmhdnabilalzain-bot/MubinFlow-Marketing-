@@ -1,4 +1,14 @@
-# Example: Sahaab Skin Clinic, ad variation set (fictional)
+# Hook test, laser consultation (`design-deliverable`)
+
+- Client: Sahaab Skin Clinic (fictional)
+- Version: v1, 2026-12-06
+- Author: `graphic-designer`
+- Status: in review
+- Built from: `creative-brief` v1, `copy-deliverable` v1 (claims log
+  v1), `paid-media-plan` v1
+- Sign-off: `creative-director`, pending
+- Client approval: Dr Reem (medical director), pending; the regulator
+  approval reference is filed with the proof
 
 Job: a hook test for a laser hair removal consultation ad. Client:
 Sahaab Skin Clinic (regulated healthcare). Placements: feed 4:5 and
@@ -70,13 +80,19 @@ an empty room; client confirms. No AI. Fonts open licence [S25].
 
 ## Matrix
 
-- `sahaab_laser-consult_feed_hook-service-a_1080x1350_en_v1.jpg`
-- `sahaab_laser-consult_feed_hook-problem-b_1080x1350_en_v1.jpg`
-- the same for `ar`, and story files at 1080x1920: eight files.
+- `sah_c0310_img_4x5_en_v1.jpg` (control A, hook service)
+- `sah_c0311_img_4x5_en_v1.jpg` (variant B, hook problem)
+- the same for `ar`, and `9x16` story files: eight files.
 
-## Notes to the Director
+## Open items
 
-- Medical content review and regulator approval are open items; do
-  not publish before they close.
-- If `measurement` says the audience is too small for a decisive
-  result, ship A and iterate.
+| Item | Owner | Due |
+|------|-------|-----|
+| Doctor review, regulator approval | Dr Reem | before hand-off |
+| Minimum impressions agreed with measurement | `measurement` | upload |
+
+## Hand-off
+
+| To | What they do next | By |
+|----|-------------------|----|
+| PPC Specialist | Upload once regulator approval is on file | sign-off |

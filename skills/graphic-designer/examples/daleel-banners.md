@@ -1,4 +1,11 @@
-# Example: Daleel Home Care, summer banner set (fictional)
+# Summer banner set (`design-deliverable`)
+
+- Client: Daleel Home Care (fictional)
+- Version: v1, 2026-12-06
+- Author: `graphic-designer`
+- Status: in review
+- Built from: `creative-brief` v1, `paid-media-plan` v1, `copy-deliverable` v1
+- Sign-off: `creative-director`, pending
 
 Job: remarketing display banners for air-conditioning servicing in
 Abu Dhabi and Al Ain; static and animated; Arabic and English. Goal:
@@ -66,15 +73,22 @@ Text height checked at 100%.
 - GIFs encoded with gifski, `--quality 80`, then size-checked against
   150 KB [S57] [S61]. If over, reduce frames or colours.
 - End card also exported as PNG under 100 KB.
-- Names: `daleel_summer-ac_banner_base_300x250_en_v1.gif`.
+- Names: `dal_c0420_img_300x250_en_v1.gif` (Arabic: `..._ar_v1.gif`).
 
 ## Quality gate results
 
 All sizes read at actual pixels; flash count zero; motion ends at 8 s;
 alt text not applicable in the ad tool but supplied in the manifest.
 
-## Notes to the Director
+## Open items
 
-Offer price and "same-week" must match Mariam's dispatch capacity; the
-ad owner should pause the set when capacity is reached. Network specs
-are volatile: check them at upload.
+| Item | Owner | Due |
+|------|-------|-----|
+| Offer and same-week promise fit capacity | Mariam | before upload |
+| Re-read the network spec; log URL, date | `graphic-designer` | upload |
+
+## Hand-off
+
+| To | What they do next | By |
+|----|-------------------|----|
+| PPC Specialist | Upload set; stop under its own rule at capacity | sign-off |

@@ -7,7 +7,7 @@ Verified: 2026-12-06
 Use when building a palette, checking text or UI legibility, or
 choosing a colour space for export. Skip palette invention when the
 client has `brand-guidelines`: use their values and extend only with
-Creative Director approval.
+Creative Director sign-off.
 
 ## Contrast rules
 

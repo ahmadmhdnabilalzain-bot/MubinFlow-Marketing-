@@ -7,8 +7,10 @@ components for a page.
 
 ## Inputs
 
-`creative-brief`, `brand-guidelines`, page goal and the one action,
-copy in both languages, analytics or heatmap notes if any.
+`creative-brief`, `brand-guidelines`, `landing-page-spec` and `cro-audit`
+(goal, structure, findings), `copy-deliverable` in both languages,
+`lifecycle-map` when the visuals are for email or message flows,
+`review-decision`. Page goal and the one action come from the spec.
 
 ## Steps
 
@@ -21,7 +23,8 @@ copy in both languages, analytics or heatmap notes if any.
    analytics.
 4. Hero: headline, one supporting line, one button, one image. The
    hero image carries the message; keep file weight in budget
-   (formats framework: under 200 KB at 1600 px; Largest Contentful
+   (page weight budgets live in the `web-developer` pack: hero 100 KB on
+   a landing page; Largest Contentful
    Paint good at 2.5 s or less [S12]).
 5. Components: buttons, forms, cards, badges, testimonials, accordion,
    sticky mobile call button. Each with states and Arabic variant.

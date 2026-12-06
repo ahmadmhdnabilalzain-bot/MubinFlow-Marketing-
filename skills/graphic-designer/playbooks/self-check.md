@@ -6,8 +6,9 @@ Before every submission to the Creative Director.
 
 ## Inputs
 
-The finished source file and exports; the
-[pre-handoff checklist](../checklists/pre-handoff.md).
+The finished source file and exports; `review-decision` when the Director
+returned earlier work; the [pre-handoff
+checklist](../checklists/pre-handoff.md).
 
 ## Steps
 

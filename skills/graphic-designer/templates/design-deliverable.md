@@ -1,38 +1,42 @@
-# Template: design-deliverable
+# Design deliverable (`design-deliverable`)
 
-One per job. The Creative Director signs it off. Fill every field; write
-"none" rather than leave blank.
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `graphic-designer`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `creative-brief` v<n>, `creative-direction` v<n>,
+  `brand-guidelines` v<n>, `copy-deliverable` v<n>, `video-brief` v<n>
+  where used
+- Sign-off: `creative-director`, <date>
+- Client approval: <name and role>, <date>, <where the proof is>
+  (leave out when the client does not approve designs)
 
-## 1. Header
+One per job. Fill every field; write "none" rather than leave blank.
 
-- Client, campaign, job id: slug and brief reference.
-- Version and date: `v<n>`, today's date.
-- Prepared by: Graphic Designer. Reviewer: Creative Director.
-- Brief inputs used: ids of `creative-brief`, `creative-direction`,
-  `brand-guidelines`, `copy-deliverable`, `video-brief` with versions.
-
-## 2. Summary
+## 1. Summary
 
 - The one message and the one action, in 20 words or fewer.
 - Register and thumb-stop device chosen and why (one line each).
-- What the Director must decide, if anything.
 
-## 3. Assets
+## 2. Assets
 
 One row per file:
-- File name (per naming rule).
-- Placement and size in pixels or millimetres.
+- Asset id: the id from the creative brief's deliverables table.
+- Creative id and file name (naming framework; measurement naming).
+- Media type: image, video, carousel or document.
+- Ratio and pixel size (or millimetres for print); placement.
 - Format, profile, weight in KB.
-- Language, variant tag.
+- Language and variant tag.
 - Alt text (each language).
 
-## 4. Variation matrix (omit if no test)
+## 3. Variation matrix (leave out if no test)
 
 - Hypothesis line.
-- Control and each variant: the single variable and value.
+- Control and each variant: creative id, the single variable, value.
 - Metric to read and who owns the reading.
 
-## 5. Design specification
+## 4. Design specification
 
 Enough for a renderer to rebuild the asset:
 - Canvas and grid: size, margins, columns, gutters.
@@ -43,26 +47,40 @@ Enough for a renderer to rebuild the asset:
 - Motion: frames, duration, easing, loop, end state.
 - Arabic notes: face, size ratio, numerals, mirrored items.
 
-## 6. Rights table
+## 5. Rights
 
 Per image, font, icon, music, template and AI output: source, licence
 type, holder, limits, date, proof, Content Credentials kept (yes/no).
+For AI output also: tool, model, plan, date, prompt, settings, seed or
+reference ids, edits, and the disclosure labels the social or paid
+owner must apply.
 
-## 7. AI log (omit if no AI)
-
-Tool, model, plan, date, prompt, settings, seed or reference ids,
-edits, disclosure labels to apply.
-
-## 8. Checks
+## 6. Checks
 
 - Pre-handoff checklist result with evidence.
-- Compliance flags raised and to whom.
-- Unverified items stated plainly.
+- Claims cleared: point to the claims log of the `copy-deliverable`
+  this design is built from, and list any claim on the design that is
+  not in that log (there should be none).
+- Spec page read: URL and date of each live spec used.
 
-## 9. Changelog
+## 7. Changelog
 
 Version, change, requested by.
 
-## 10. Hand-off notes
+## Open items
 
-Who receives which files; manifest location; next step.
+| Item | Owner | Due |
+|------|-------|-----|
+
+Risks, unverified items, compliance flags and decisions still open go
+here, one row each.
+
+## Hand-off
+
+| To | What they do next | By |
+|----|-------------------|----|
+
+One row per consumer: the Social Media Manager (scheduling and
+placement), PPC Specialist (ad upload), CRM Specialist (email
+build), Web Developer (build from specification); the file manifest
+location goes in the row.

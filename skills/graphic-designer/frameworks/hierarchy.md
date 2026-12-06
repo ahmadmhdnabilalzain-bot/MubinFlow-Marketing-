@@ -4,7 +4,7 @@
 
 Use when composing any layout or critiquing one that "feels off". Do not
 use it to override a client's fixed template: template grids win until
-the Creative Director approves a change.
+the Creative Director signs off a change.
 
 ## The method
 

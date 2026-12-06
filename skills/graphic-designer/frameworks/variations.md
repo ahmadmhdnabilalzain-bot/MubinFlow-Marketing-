@@ -23,8 +23,8 @@ best single concept and iterate [judgment]. Test statistics come from
 4. Size the set to the budget: two to four variants for most clients,
    never more than five; each variant needs enough impressions to
    reach a decision (ask `measurement` for the minimum).
-5. Name every variant by its variable and value (naming framework), and
-   record the diff in the `design-deliverable`.
+5. Give every variant its own creative id (naming framework), and
+   record the variable and value per id in the `design-deliverable`.
 6. Export every variant in every placement. A variant missing from one
    placement contaminates the result.
 7. Hand the paired list to the ad owner with the hypothesis and the
@@ -37,7 +37,7 @@ best single concept and iterate [judgment]. Test statistics come from
 - Hook test: same body, different first frame or first line. Best use
   of a small budget.
 - Offer treatment: "AED 290" vs "from AED 290" vs "20% off". Needs the
-  commercial owner's approval of every offer shown.
+  client's approval on record for every offer shown.
 - Imagery: person vs product vs diagram. Keep the crop and copy
   constant.
 - Style: polished vs creator-style (see that framework).
@@ -51,8 +51,8 @@ in the headline raises booked jobs because the audience is
 price-anxious. Control A: headline "AC service in Abu Dhabi, booked
 today" with price absent. Variant B: identical, headline "AC service
 from AED 190". All else identical: image, crop, button, logo, colours.
-Files: `daleel_ac-service_hook-price-A_1080x1350_en_v1.jpg` and
-`..._hook-price-B_...`. Metric to read: cost per booked job.
+Files: `dal_c0412_img_4x5_en_v1.jpg` (control) and
+`dal_c0413_img_4x5_en_v1.jpg` (variant). Metric to read: cost per booked job.
 
 ## Failure modes
 

@@ -1,7 +1,7 @@
 # Checklist: Creative Director review
 
-For reviewing a `design-deliverable` before sign-off. Pass, fail or
-query each item; failing items go back with the fix named.
+For the Creative Director's sign-off of a `design-deliverable`. Pass,
+fail or query each item; failing items go back with the fix named.
 
 ## Strategy fit
 
@@ -35,4 +35,5 @@ query each item; failing items go back with the fix named.
 - [ ] Alt text present; manifest correct.
 - [ ] Cover note states risks and unverified items.
 
-Decision: approve, approve with changes (list), or reject with reason.
+Decision: sign off, sign off with changes listed, or return with the
+reason, recorded as a `review-decision`.

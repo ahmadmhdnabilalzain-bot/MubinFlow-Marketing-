@@ -17,8 +17,9 @@ Each item passes or fails on evidence. Record the evidence.
       prices (diff done).
 - [ ] Mandatory legal lines from `compliance` are present and legible
       (24 px or more on 1080 px canvas).
-- [ ] Claims have approval; regulated-sector work has the regulator and
-      reviewer sign-off noted.
+- [ ] Claims match the claims log of the `copy-deliverable`;
+      regulated-sector work notes the regulator's approval and the
+      doctor's review.
 
 ## Colour and type
 

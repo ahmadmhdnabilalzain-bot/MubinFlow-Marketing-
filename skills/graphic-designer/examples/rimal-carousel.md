@@ -1,4 +1,12 @@
-# Example: Rimal Roastery, Ramadan carousel (fictional)
+# Ramadan carousel (`design-deliverable`)
+
+- Client: Rimal Roastery (fictional)
+- Version: v1, 2026-12-06
+- Author: `graphic-designer`
+- Status: in review
+- Built from: `creative-brief` v1, `creative-direction` v1,
+  `brand-guidelines` v2, `copy-deliverable` v1
+- Sign-off: `creative-director`, pending
 
 Job: a five-slide bilingual carousel announcing a Ramadan evening
 coffee box. Client: Rimal Roastery. Placement: Instagram feed carousel
@@ -85,12 +93,20 @@ bags and a box of dates." AR: "صندوق قهوة رمضان مفتوح على 
 
 ## Exports
 
-`rimal_ramadan-2027_carousel-01_base_1080x1350_en_v1.jpg` through
-`..._carousel-05_...`, and the same with `_ar_`. JPEG quality 86, sRGB
+`rim_c0201_car01_4x5_en_v1.jpg` through `rim_c0201_car05_4x5_en_v1.jpg`,
+and the same with `_ar_`. Asset id from the creative brief: D1.
+JPEG quality 86, sRGB
 embedded, each under 600 KB. Manifest attached.
 
-## Notes to the Director
+## Open items
 
-Risk: the claim "Roasted 5 days before it reaches you" must match
-operations (Omar). Confirm before publishing. Dates and Eid timing
-come from the calendar owner.
+| Item | Owner | Due |
+|------|-------|-----|
+| Confirm the 5-day roast claim | Omar | before sign-off |
+| Eid dates are forecasts (uae-market) | Social Media Manager | scheduling |
+
+## Hand-off
+
+| To | What they do next | By |
+|----|-------------------|----|
+| Social Media Manager | Schedule at 8:30 pm in the calendar slot | sign-off |

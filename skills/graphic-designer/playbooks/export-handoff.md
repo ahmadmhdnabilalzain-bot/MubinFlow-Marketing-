@@ -8,8 +8,9 @@ Any asset is design-complete and ready for delivery.
 
 ## Inputs
 
-Approved source file, placement list from `platform-specs`, the
-naming framework, the format and compression framework.
+Signed-off source file, `review-decision` where the Director returned work,
+placement list from `platform-specs`, the naming framework, the format and
+compression framework.
 
 ## Steps
 
@@ -26,16 +27,18 @@ naming framework, the format and compression framework.
 5. Compress to the targets in the formats framework; verify with
    a file-size check against the cap. Done when every file is within
    cap and passes a 100% visual check.
-6. Name per the naming framework; verify with a regex check, for
-   example `^[a-z0-9-]+(_[a-z0-9x-]+){5,}_v[0-9]+\.[a-z0-9]+$`.
+6. Name per the naming framework; verify with a script that splits on
+   underscore, counts six fields and checks each against its list.
 7. Write alt text per asset and language; attach to a manifest.
 8. Build the manifest (CSV or JSON): file, placement, size, KB,
-   language, variant, alt text, licence line, version.
+   creative id, media type, language, variant, alt text, licence line,
+   version.
 9. Package: `03-exports/<campaign>/` with the manifest; zip if
-   shared. Only the Creative Director moves to `04-approved`.
+   shared. Only the Creative Director moves to `04-signed-off`.
 10. Deliver: send to the Creative Director with the deliverable and
-    the manifest; after approval send to the owner (Social Media
-    Manager, PPC Specialist, Web Developer).
+    the manifest; after the Director signs off, hand the files to the
+    consumers of `design-deliverable` (Social Media Manager, PPC
+    Specialist, CRM Specialist, Web Developer).
 
 ## Decision points
 

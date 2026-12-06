@@ -64,16 +64,19 @@ changes in the designer's craft.
 
 ## Seasonal visual conventions [judgment]
 
-Dates and detail come from `uae-market`; the design consequences:
+Dates and detail come from [uae-market](../uae-market/SKILL.md)
+(moving dates are forecasts there); the design consequences:
 - Ramadan: lanterns (fanous), crescent, warm dark blues, greens and
   gold; iftar and suhoor scenes; evening-first imagery; calmer
   motion; avoid showing eating and drinking in public daytime scenes.
   Messages shift to generosity, family and reflection.
 - Eid: bright, celebratory, new clothes, gifting; gold and bright
   accents; gift imagery before Eid.
-- National Day (2 December) and Flag Day: the flag colours (red, green,
-  white, black) appear widely; use only within the flag conditions
-  noted above [S42]. Commemoration Day is solemn: no sales creative.
+- National Day (Eid Al Etihad, 2 and 3 December; the break can run
+  longer) and Flag Day (3 November): the flag colours (red, green,
+  white, black) appear widely; use them only within the flag
+  conditions noted above [S42]. Commemoration Day is solemn: no sales
+  creative.
 - Summer: sun-safe, indoor, travel and cooling themes; home services
   peak in the hot months.
 - White Friday and Dubai Shopping Festival: high-energy offers; keep

@@ -9,8 +9,8 @@ textures, concept visuals, extensions, object removal or variations.
 
 ## Inputs
 
-`creative-direction` (look and mood), brand palette and style
-references, licence rules from the client, platform labelling rules.
+`creative-direction` (look and mood), `brand-guidelines`, style references,
+licence rules from the client, platform labelling rules.
 
 ## Steps
 

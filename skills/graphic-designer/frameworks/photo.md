@@ -59,7 +59,7 @@ light, a visible phone number on a van behind. Edits: white balance
 -8 on tint, crop to 4:5, clone out the old phone number (it is not the
 current one), no change to the technician. Edit log: three lines.
 Consent form for the technician saved. Resulting file
-`daleel_summer-ac_photo-tech_base_1080x1350_en_v1.jpg`.
+`dal_c0421_img_4x5_en_v1.jpg`.
 
 ## Failure modes
 

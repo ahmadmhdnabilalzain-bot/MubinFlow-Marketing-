@@ -1,4 +1,11 @@
-# Example: Tharwa Advisory, data post and template (fictional)
+# Data post and stat-card template (`design-deliverable`)
+
+- Client: Tharwa Advisory (fictional)
+- Version: v1, 2026-12-06
+- Author: `graphic-designer`
+- Status: in review
+- Built from: `creative-brief` v1, `copy-deliverable` v1 (claims log v1)
+- Sign-off: `creative-director`, pending
 
 Job: a LinkedIn data graphic and a reusable stat-card template for
 Hessa's monthly post. Language: English, with an Arabic version for
@@ -13,11 +20,12 @@ anonymised intake notes, labelled as such:
 they first called (Tharwa intake, Jan to Nov 2026, n = 40)." This is
 a fictional figure. Hessa (managing partner) and Arjun confirm the
 figures before use; a tax-rule statement in the caption is dated and
-approved by the firm's tax lead through `compliance`.
+checked by the firm's tax lead through `compliance`.
 
 ## Canvas and grid
 
-1200 x 1350 px (LinkedIn feed portrait; confirm in `platform-specs`).
+1080 x 1350 px (LinkedIn portrait photo post; confirm in
+`platform-specs`).
 Margin 80, 6 columns of 160 with 20 gutters.
 
 ## Elements (top to bottom)
@@ -62,8 +70,21 @@ longest Arabic strings. Token names: `colour.brand.navy-900`,
 "Bar showing 24 of 40 new clients, 60 percent, had not registered for
 corporate tax at first contact. Source: Tharwa intake notes."
 
-## Rights and notes
+## Rights
 
 No stock imagery; fonts open licence [S25]; no AI. Disclaimers in
 the caption from `compliance`. Any rule statements dated and checked
 by the tax lead before posting.
+
+## Open items
+
+| Item | Owner | Due |
+|------|-------|-----|
+| Confirm figures | Hessa | before sign-off |
+| Dated, checked tax-rule line for caption | tax lead | hand-off |
+
+## Hand-off
+
+| To | What they do next | By |
+|----|-------------------|----|
+| Social Media Manager | Schedule with caption and disclaimers | sign-off |

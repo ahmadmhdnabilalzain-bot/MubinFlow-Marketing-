@@ -41,6 +41,13 @@ scenarios and a rubric.
 validate-pack: PASS. check-lines: PASS (all lines at most 80). The
 shared-pack links are deferred until those packs merge.
 
+## Alignment pass
+
+File names follow the measurement pack's creative file pattern. The
+template carries the hand-off header and the two closing sections. Page
+weights point to the web-developer pack; sizes to platform-specs; dates
+to uae-market. `## Acting alone` has four columns.
+
 ## Second pass
 
 All 63 researched sources are listed and cited. Four high-impact facts

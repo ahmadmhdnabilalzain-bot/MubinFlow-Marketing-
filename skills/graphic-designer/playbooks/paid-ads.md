@@ -8,8 +8,8 @@ needs ad creative for a campaign, or a test set for one.
 ## Inputs
 
 `creative-brief`, `creative-direction`, `brand-guidelines`,
-`copy-deliverable`, offer terms, targeting and placement list, the
-metric to read, and the compliance note for the sector.
+`copy-deliverable`, `paid-media-plan` (placements, audiences, metric),
+`review-decision`, offer terms, and the compliance note for the sector.
 
 ## Steps
 
@@ -48,7 +48,7 @@ metric to read, and the compliance note for the sector.
 
 The diff of each variant against the control shows one changed
 variable; every placement exists for every variant; claims match the
-approved copy; contrast table complete; rights table complete.
+signed-off copy; contrast table complete; rights table complete.
 
 ## Output
 

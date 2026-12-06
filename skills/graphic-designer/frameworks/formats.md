@@ -52,13 +52,15 @@ Share figures change; recheck the caniuse page at each web hand-off.
 
 Targets are working numbers; hit the platform limit first, then these.
 - Social feed JPEG: quality 82 to 88, chroma 4:2:0, under 1 MB.
-- Web hero JPEG or WebP: under 200 KB at 1600 px wide; below 120 KB for
-  mobile 800 px variants. AVIF 30 to 40% smaller than the WebP at
-  equal visual quality [unverified].
+- Web hero image: the page weight budgets are owned by the
+  `web-developer` pack (its performance budget file): hero 100 KB on a
+  landing page, 150 KB on a store page. Design to those numbers.
+  AVIF 30 to 40% smaller than the WebP at equal visual quality
+  [unverified].
 - Logo and icon SVG: under 10 KB after cleaning.
 - The page's largest image drives Largest Contentful Paint. Good is
   2.5 s or less at the 75th percentile; poor is above 4.0 s [S12]. A hero
-  image over 300 KB on mobile is the first suspect.
+  image over the web-developer pack's budget is the first suspect.
 - Give the hero `width` and `height`, `fetchpriority="high"` and no
   lazy loading; lazy-load everything below the fold [judgment].
 
@@ -72,8 +74,8 @@ Targets are working numbers; hit the platform limit first, then these.
 ## Worked mini-example
 
 Daleel hero, 1600 x 900. Export sRGB PNG master. Derive
-`hero-home-1600.avif` at 112 KB, `hero-home-1600.webp` at 148 KB,
-`hero-home-1600.jpg` at 196 KB, and 800 px variants of each. `<picture>`
+`hero-home-1600.avif` at 62 KB, `hero-home-1600.webp` at 84 KB,
+`hero-home-1600.jpg` at 98 KB, and 800 px variants of each. `<picture>`
 order: avif, webp, jpg. LCP image preloaded.
 
 ## Failure modes
