@@ -14,6 +14,8 @@ describe("lifecycle-map", () => {
   it.each([
     ["a missing goal", "body.scope.goal", undefined],
     ["an unknown business model", "body.scope.businessModel", "retail"],
+    ["a limit that is a float", "body.scope.levelAndLimit.limit", 900],
+    ["a time-out in words", "body.stages.rows.1.timeOut", "90 d"],
     ["a funnel rate above 100", "body.scope.funnel.0.percent", 120],
     ["a stage size that is text", "body.stages.rows.1.size", "1,900"],
     ["a stage without an owner", "body.stages.rows.0.owner", undefined],

@@ -90,6 +90,7 @@ const Negative = z.strictObject({
   term: text(1, 80),
   matchType: z.enum(["exact", "phrase", "broad"]),
   level: z.enum(["account", "campaign", "ad-group"]),
+  gloss: text(1, 120).optional(),
 });
 
 const Targeting = marketingSection({
