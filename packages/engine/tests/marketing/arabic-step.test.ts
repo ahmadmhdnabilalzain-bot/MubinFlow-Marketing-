@@ -12,9 +12,9 @@ const facts = (artifact: string) => ({ client: "demo-bakery",
   scope: [marketingServiceOf(artifact as never)] as never[],
   major: false, conditions: [] as string[],
   paidAdvertising: "allowed" as const,
-  // The host asks for the row's reviewers without the editor.
-  requiredReviewers: MARKETING_ARTIFACTS.flatMap((a) => a.reviewers)
-    .filter((r) => r !== ED) as never[] });
+  // The host asks for every reviewer; the editor only with Arabic.
+  requiredReviewers: MARKETING_ARTIFACTS.flatMap((a) => a.reviewers) as
+    never[] });
 const doc = (artifact: string, o: object) => ({ artifact: artifact as never,
   version: 1, status: "in-review" as const, clientApproved: false, ...o });
 const reviewers = (artifact: string, o: object) => {
@@ -24,9 +24,14 @@ const reviewers = (artifact: string, o: object) => {
 };
 
 describe("the Arabic editor's review step", () => {
-  const row = rows.find((a) => !a.reviewers.includes(ED as never))!;
+  const row = rows.find((a) => a.reviewers.includes(ED as never)
+    && a.producer !== ED)!;
+  const plain = rows.find((a) => !a.reviewers.includes(ED as never))!;
   it("is offered on a version that carries Arabic", () => {
     expect(reviewers(row.id, { carriesArabic: true })).toContain(ED);
+  });
+  it("is never offered where the row does not list the editor", () => {
+    expect(reviewers(plain.id, { carriesArabic: true })).not.toContain(ED);
   });
   it("is not offered when there is no Arabic", () => {
     expect(reviewers(row.id, { carriesArabic: false })).not.toContain(ED);
@@ -38,11 +43,13 @@ describe("the Arabic editor's review step", () => {
     const own = r.ok ? r.steps.filter((s) => s.artifact === row.id) : [];
     expect(own.map((s) => s.kind)).toEqual(["sign-off"]);
   });
-  it("holds for every row, whether or not it lists the editor", () => {
+  it("holds for every row: Arabic and the row's listing, both", () => {
     fc.assert(fc.property(fc.constantFrom(...rows), fc.boolean(),
       (a, arabic) => {
         const by = reviewers(a.id, { carriesArabic: arabic });
-        expect(by.includes(ED as never)).toBe(arabic);
+        const listed = a.reviewers.includes(ED as never)
+          && a.producer !== ED;
+        expect(by.includes(ED as never)).toBe(arabic && listed);
       }));
   });
 });

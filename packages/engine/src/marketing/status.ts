@@ -46,8 +46,7 @@ function submit(c: Ctx, m: Move<"submit">): Out {
 }
 
 function review(c: Ctx, m: Move<"review">): Out {
-  const reviewers: readonly string[] = c.facts.carriesArabic === true
-    ? [...c.entry.reviewers, MARKETING_ARABIC_REVIEWER] : c.entry.reviewers;
+  const reviewers: readonly string[] = c.entry.reviewers;
   if (c.env.status !== "in-review") return wrongStatus(c, "be reviewed");
   const mine = editorWrote(c);
   if (mine) return mine;
@@ -188,12 +187,15 @@ function apply(
   }
   const own = facts.requiredReviewers ?? entry.reviewers;
   // A document the editor wrote needs no review of its Arabic by it.
+  // Nor is it asked unless the document carries Arabic.
   const by = entry.producer === MARKETING_ARABIC_REVIEWER
+    || facts.carriesArabic !== true
     ? own.filter((r) => r !== MARKETING_ARABIC_REVIEWER) : own;
-  const required = facts.carriesArabic === true
-    && entry.producer !== MARKETING_ARABIC_REVIEWER
-    ? [...by, MARKETING_ARABIC_REVIEWER] : by;
-  return dispatch({ env: envelope, entry, row, facts, required }, move);
+  // The editor reviews what its row lists, when that carries Arabic
+  // (the host asks with `requiredReviewers`); Arabic in any other
+  // document, such as a working paper, asks nothing of it.
+  return dispatch({ env: envelope, entry, row, facts, required: by },
+    move);
 }
 
 /** False when the envelope holds an approval but `major` is false. */
