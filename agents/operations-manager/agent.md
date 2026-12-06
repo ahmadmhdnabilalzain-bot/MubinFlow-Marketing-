@@ -1124,7 +1124,7 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 - `freelancer-roster`: Freelancer roster
   - from level 2
-  - it must state: named freelancers, rate, monthly hour limit, end date
+  - it must state: named freelancers, rate, monthly hour limit, owner, end date
 - `ops-queue-rules`: Queue and WIP rules
   - from level 2
   - it must state: WIP caps, queue rules, extra checks, owner, end date

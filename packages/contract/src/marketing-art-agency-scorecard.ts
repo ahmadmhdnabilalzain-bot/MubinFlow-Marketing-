@@ -12,7 +12,6 @@ import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
 import {
   MarketingScorecardAccounts,
-  MarketingScorecardCoverage,
   MarketingScorecardForecastRow,
   MarketingScorecardIncident,
   MarketingScorecardMetric,
@@ -60,7 +59,13 @@ const MoneySection = marketingSection({
   revenue: Revenue,
   deliveryMargin: marketingSection({ month: Pct, yearToDate: Pct }),
   netMargin: marketingSection({ month: Pct, yearToDate: Pct }),
+  reasonForMarginChange: marketingProse(500),
   cash: Cash,
+  largestOverdueInvoice: marketingSection({
+    client: text(1, 120),
+    amount: Money,
+    daysOverdue: z.number().int().min(0),
+  }),
   forecast: marketingTable(MarketingScorecardForecastRow,
     { min: 3, max: 3 }),
 });
@@ -71,6 +76,7 @@ const Delivery = marketingSection({
   clientReportedErrors: z.number().int().min(0),
   escalationsOpened: z.number().int().min(0),
   escalationsClosed: z.number().int().min(0),
+  causeOfApprovalMisses: marketingProse(300),
   resultsPerAccount: marketingTable(MarketingScorecardResultRow,
     { min: 1 }),
 });
@@ -93,12 +99,15 @@ const People = marketingSection({
 
 const Pipeline = marketingSection({
   byStage: marketingTable(MarketingScorecardStageRow, { min: 1 }),
-  coverage: MarketingScorecardCoverage,
+  coverage: MarketingMeasure,
   winsAndLosses: marketingTable(z.strictObject({
     outcome: z.enum(["win", "loss"]),
     reason: text(1, 300),
   })),
-  pitchHours: MarketingMeasure,
+  pitchHours: marketingSection({
+    hours: MarketingMeasure,
+    shareOfDeliveryHours: Pct,
+  }),
 });
 
 /** The body of the agency scorecard, one key per template section. */
@@ -114,7 +123,10 @@ export const MarketingAgencyScorecardBody = z.strictObject({
   delivery: Delivery,
   peopleAndCapacity: People,
   pipeline: Pipeline,
-  incidents: marketingTable(MarketingScorecardIncident),
+  incidents: z.union([
+    marketingTable(MarketingScorecardIncident, { min: 1 }),
+    z.literal("None in the month."),
+  ]),
 });
 export type MarketingAgencyScorecardBody =
   z.infer<typeof MarketingAgencyScorecardBody>;

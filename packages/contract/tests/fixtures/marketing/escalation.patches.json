@@ -1,14 +1,1 @@
-[
-  {
-    "path": "body.toldToTheClient",
-    "example": "Recap sent at 13:45 the same day.",
-    "fixture": null,
-    "why": "The exact words, who, when, channel; no field for a recap"
-  },
-  {
-    "path": "body.recommendation",
-    "example": "Prevention started: a two-person link and price check ...",
-    "fixture": null,
-    "why": "The option, in one sentence, and what to say; no prevention"
-  }
-]
+[]

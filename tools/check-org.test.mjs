@@ -195,7 +195,8 @@ test('a release class with an unknown owner fails', () => {
 test('a standing release based on an unknown artifact fails', () => {
   fails((s) => {
     s.policy.standing.standingReleases.push({ id: 'cal', name: 'Cal',
-      owner: 'worker', basedOn: 'ghost', mustState: ['limits'],
+      owner: 'worker', basedOn: 'ghost',
+      mustState: ['limits', 'owner', 'end date'],
       fromLevel: 1 });
   }, 'basedOn "ghost"');
 });

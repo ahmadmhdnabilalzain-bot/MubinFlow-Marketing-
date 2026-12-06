@@ -6,14 +6,16 @@ import {
 import {
   MarketingMeasure,
   MarketingOwner,
+  MarketingPercent,
   MarketingQuantity,
   MarketingWeekday,
   marketingKnown,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import { MarketingRange, marketingTextList } from "./marketing-fields-b2";
+import { marketingTextList } from "./marketing-fields-b2";
 import { marketingArtifact } from "./marketing-envelope";
 
 const EventName = z.string().regex(/^[a-z][a-z0-9_]*$/);
@@ -27,7 +29,7 @@ const BaselineFigure = z.strictObject({
 
 const Fault = z.strictObject({
   fault: text(1, 300),
-  severity: text(1, 200),
+  severity: z.enum(["blocks-decisions", "biases-decisions", "cosmetic"]),
 });
 
 const BaselineAudit = marketingSection({
@@ -50,10 +52,13 @@ const Decision = z.strictObject({
 const Kpi = z.strictObject({
   kpi: text(1, 160),
   kind: z.enum(["outcome", "driver", "diagnostic"]),
-  events: z.array(EventName),
+  eventsOrSource: marketingTextList(160),
   dataSource: text(1, 200),
   target: marketingKnown(MarketingQuantity),
-  basis: z.enum(["client-goal", "history", "benchmark"]),
+  basis: z.strictObject({
+    kind: z.enum(["client-goal", "history", "benchmark"]),
+    note: text(1, 200).optional(),
+  }),
 });
 
 const TrackedEvent = z.strictObject({
@@ -71,7 +76,7 @@ const Events = marketingSection({
   list: marketingTable(TrackedEvent, { min: 1 }),
   offline: z.strictObject({
     captureRoute: marketingProse(600),
-    undercount: MarketingRange,
+    undercount: MarketingPercent,
   }),
 });
 
@@ -89,6 +94,7 @@ const Source = z.strictObject({
   source: text(1, 120),
   accountId: marketingKnown(text(1, 120)),
   route: z.enum(["export", "api"]),
+  method: text(1, 80),
   refresh: text(1, 60),
   lag: MarketingMeasure,
   owner: MarketingOwner,
@@ -113,6 +119,7 @@ const Consent = marketingSection({
   modellingExpected: z.boolean(),
   retentionMonths: z.number().int().min(1),
   personalDataRule: text(1, 300),
+  contentReview: marketingOrNotApplicable(MarketingOwner),
 });
 
 const Rhythm = marketingSection({
@@ -127,6 +134,7 @@ const BuildTask = z.strictObject({
   owner: MarketingOwner,
   due: IsoDate,
   verifiedBy: MarketingOwner,
+  howVerified: text(1, 120),
 });
 
 /** The body of the measurement plan, one key per template section. */

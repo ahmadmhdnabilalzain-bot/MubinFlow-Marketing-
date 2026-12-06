@@ -14,7 +14,7 @@ import {
 import { marketingArtifact } from "./marketing-envelope";
 
 const Request = marketingSection({
-  sender: text(1, 80),
+  sender: MarketingPerson,
   date: IsoDate,
   channel: text(1, 80),
   words: marketingProse(2000),
@@ -47,16 +47,18 @@ const Ask = marketingSection({
 });
 
 const ScopeCheck = z.strictObject({
-  value: z.enum(["in-scope", "in-scope-over-volume", "out-of-scope"]),
+  result: z.enum(["in-scope", "in-scope-over-volume", "out-of-scope"]),
   scopeLine: marketingProse(500),
+  source: text(1, 200),
+  useByThisRequest: text(1, 200),
   changeOrder: text(1, 80), // an id, or "none" when in scope
 }).superRefine((s, ctx) => {
   const none = s.changeOrder === "none";
-  if (s.value === "out-of-scope" && none) {
+  if (s.result === "out-of-scope" && none) {
     ctx.addIssue({ code: "custom", path: ["changeOrder"],
       message: "an out of scope request names its change-order" });
   }
-  if (s.value === "in-scope" && !none) {
+  if (s.result === "in-scope" && !none) {
     ctx.addIssue({ code: "custom", path: ["changeOrder"],
       message: "an in scope request has change-order none" });
   }
@@ -70,6 +72,7 @@ const Review = z.strictObject({
 const Missing = z.strictObject({
   asset: text(1, 200),
   bringer: MarketingOwner,
+  arrives: IsoDate,
 });
 
 const Constraints = marketingSection({

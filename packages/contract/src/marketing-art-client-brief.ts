@@ -96,6 +96,7 @@ const Customers = marketingSection({
   secondSegment: text(1, 300),
   buyerVersusUser: z.enum(["same-person", "different-people"]),
   sourceOfClaims: MarketingEvidence,
+  statedBy: marketingTable(Who, { min: 1 }),
 });
 
 const Competitor = z.strictObject({

@@ -40,10 +40,12 @@ const Recommendation = z.strictObject({
   action: marketingProse(500),
   owner: MarketingAgentId,
   impact: Money,
+  period: z.number().int().min(0),
+  kind: z.enum(["saving", "revenue", "none"]),
   effort: z.number().positive(),
   confidence: z.number().min(0).max(1),
   due: IsoDate,
-  howWeKnow: text(1, 200),
+  signal: text(1, 200),
 });
 
 const Caveat = z.strictObject({

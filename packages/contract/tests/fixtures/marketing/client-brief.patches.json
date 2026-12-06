@@ -1,13 +1,1 @@
-[
-  {
-    "path": "body.customers.sourceOfClaims",
-    "example": "Source of these claims: stated, by Dr Reem and Faisal",
-    "fixture": "stated",
-    "why": {
-      "$lines": [
-        "the template has one of stated, observed or assumed; the example adds",
-        "who stated it"
-      ]
-    }
-  }
-]
+[]

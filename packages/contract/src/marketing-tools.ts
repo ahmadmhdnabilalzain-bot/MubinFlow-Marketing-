@@ -34,10 +34,14 @@ const SubmitAs = z.enum(["draft", "for-review"]);
 const SUBMIT_STATUS = { draft: "draft", "for-review": "in-review" } as const;
 
 function checkSubmit(
-  v: { document: { envelope: { artifact: string; status: string } };
-    as: z.infer<typeof SubmitAs> },
+  v: { document: { envelope: { artifact: string; status: string;
+    reviews: unknown[] } }; as: z.infer<typeof SubmitAs> },
   ctx: Ctx,
 ) {
+  if (v.document.envelope.reviews.length > 0) {
+    fail(ctx, ["document", "envelope", "reviews"],
+      "reviews are recorded by the reviewers through review_record");
+  }
   const schema = marketingSchemaFor(v.document.envelope.artifact);
   if (!schema) {
     fail(ctx, ["document", "envelope", "artifact"],

@@ -48,6 +48,7 @@ const Summary = marketingSection({
     period: text(1, 200),
     ceilingCost: Money,
   }),
+  today: MarketingMeasure,
 });
 
 const Problem = marketingSection({

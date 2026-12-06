@@ -73,6 +73,7 @@ describe("artifact_submit", () => {
     for (const k of ["signOff", "approval", "clientApproval", "release"]) {
       delete c.envelope[k];
     }
+    c.envelope.reviews = [];
     return c;
   };
   const submit = (document: unknown, as: string) => ({ document, as });
@@ -116,6 +117,22 @@ describe("artifact_submit", () => {
     const hit = got.find((i: any) =>
       i.path.join(".") === "document.envelope.artifact");
     expect(hit.message).toMatch(/no schema exists yet/);
+  });
+  it("refuses a document that already carries reviews", () => {
+    const review = { by: "creative-director", verdict: "agree",
+      date: "2026-12-07" };
+    for (const [d, as] of [[draft, "draft"], [inReview, "for-review"]] as
+      [Record<string, any>, string][]) {
+      const doc = withPath(clean(d), "envelope.reviews", [review]);
+      const got = issues(MarketingArtifactSubmitInput, submit(doc, as));
+      const hit = got.find((i: any) =>
+        i.path.join(".") === "document.envelope.reviews");
+      expect(hit.message).toMatch(/review_record/);
+    }
+  });
+  it("accepts a document with no reviews", () => {
+    expect(at(MarketingArtifactSubmitInput,
+      submit(clean(draft), "draft"))).toBe("");
   });
   it("rejects an unknown `as`, a missing body and an extra key", () => {
     expect(at(MarketingArtifactSubmitInput,

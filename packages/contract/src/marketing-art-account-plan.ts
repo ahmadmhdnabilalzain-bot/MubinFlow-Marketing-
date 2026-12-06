@@ -76,6 +76,7 @@ const Opportunity = z.strictObject({
   trigger: marketingProse(400),
   goalMetricCase: marketingProse(400),
   contribution: marketingKnown(Money),
+  working: marketingKnown(marketingProse(500)),
   cost: Money,
   probability: z.enum(["low", "medium", "high"]),
   raiseOn: IsoDate,

@@ -90,7 +90,12 @@
           "two LinkedIn posts a week, one monthly newsletter and",
           "lead-generation ads"
         ]
-      }
+      },
+      "sender": {
+        "name": "Hessa",
+        "role": "managing partner"
+      },
+      "scopeLineSource": "proposal, Scope of work"
     },
     "change": {
       "deliverables": "five videos with Arabic subtitles",
@@ -136,7 +141,7 @@
       {
         "offer": {
           "$lines": [
-            "We can do five videos with Arabic subtitles if you",
+            "we can do five videos with Arabic subtitles if you",
             "decide by 2026-10-14 and review each script"
           ]
         },
@@ -146,7 +151,7 @@
       {
         "offer": {
           "$lines": [
-            "We can do three videos without subtitles if we skip",
+            "we can do three videos without subtitles if we skip",
             "four LinkedIn posts in November and December"
           ]
         },

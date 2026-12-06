@@ -22,6 +22,7 @@ const Overall = marketingSection({
   buffer: z.strictObject({
     sizeDays: z.number().min(0),
     usedDays: z.number().min(0),
+    usedAtLastReport: z.number().min(0),
     percentConsumed: MarketingPercent,
     percentPathDone: MarketingPercent,
   }),
@@ -37,14 +38,32 @@ const Item = z.strictObject({
   owner: MarketingAgentId,
   colour: z.enum(["amber", "red"]),
   cause: Cause,
-  impact: marketingProse(500),
+  detail: marketingProse(500),
+  impactDays: z.number().min(0),
   action: marketingProse(600),
-  escalationLevel: z.number().int().min(0).max(5),
+  escalationLevel: z.number().int().min(0).max(3),
 });
 
 const Signer = z.strictObject({
   signer: MarketingAgentId,
   count: z.number().int().min(0),
+});
+
+const TooFew = z.literal("too few");
+
+const CycleRow = z.strictObject({
+  class: text(1, 40),
+  items: z.number().int().min(0),
+  medianDays: z.union([z.number().min(0), TooFew]),
+  p85Days: z.union([z.number().min(0), TooFew]),
+}).superRefine((r, ctx) => {
+  const few = r.items < 10;
+  (["medianDays", "p85Days"] as const).forEach((k) => {
+    if ((r[k] === "too few") !== few) {
+      ctx.addIssue({ code: "custom", path: [k], message: few
+        ? "under ten items is too few" : "ten items or more has figures" });
+    }
+  });
 });
 
 const Milestone = z.strictObject({ name: text(1, 120), date: IsoDate });
@@ -61,19 +80,32 @@ const Progress = marketingSection({
   throughput: z.number().int().min(0),
   onTime: z.strictObject({
     percent: MarketingPercent,
-    sample: z.number().int().min(1),
+    onTimeItems: z.number().int().min(0),
+    finishedItems: z.number().int().min(1),
+    colour: MarketingColour,
   }),
-  reworkPercent: MarketingPercent,
-  oldestAgeDays: z.number().min(0),
+  rework: z.strictObject({
+    percent: MarketingPercent,
+    count: z.number().int().min(0),
+    outOf: z.number().int().min(1),
+  }),
+  cycleTimeByClass: marketingTable(CycleRow),
+  oldestInProgress: z.strictObject({
+    id: text(1, 20),
+    ageDays: z.number().min(0),
+  }),
   milestones: marketingTable(Milestone, { min: 3, max: 3 }),
   holidaysOrLeave: marketingTable(z.strictObject({
     what: text(1, 200),
-    date: IsoDate,
+    dates: z.array(IsoDate).min(1),
   })),
-  capacityAbove90: marketingTable(z.strictObject({
-    agent: MarketingAgentId,
-    percent: MarketingPercent,
-  })),
+  capacityAbove90: z.union([
+    marketingTable(z.strictObject({
+      agent: MarketingAgentId,
+      percent: MarketingPercent.min(90),
+    }), { min: 1 }),
+    z.literal("None"),
+  ]),
   alerts: z.array(text(1, 300)),
 });
 

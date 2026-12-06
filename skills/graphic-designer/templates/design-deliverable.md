@@ -67,8 +67,15 @@ Enough for a renderer to rebuild the asset.
 - Arabic: face, size ratio to Latin, numerals used, what mirrors.
 
 ## Rights
-- Each image, font, icon, music, stock item and template, one line:
-  source; licence type; holder; limits; date YYYY-MM-DD; proof.
+One line for each kind below. Under a kind that was used, one row per
+item: source; licence type; holder; limits; date YYYY-MM-DD; proof. A
+kind not used says "Not applicable:" and why.
+- Photos, data and own material: rows, or "Not applicable:" and why.
+- Stock images: rows, or "Not applicable:" and why.
+- Fonts: rows, or "Not applicable:" and why.
+- Icons and illustrations: rows, or "Not applicable:" and why.
+- Music and footage: rows, or "Not applicable:" and why.
+- Templates: rows, or "Not applicable:" and why.
 - AI output: tool, model, plan, date YYYY-MM-DD, prompt, settings, seed
   or reference ids, edits, disclosure labels the posting owner applies,
   Content Credentials kept (yes or no); or "Not applicable:" and why.

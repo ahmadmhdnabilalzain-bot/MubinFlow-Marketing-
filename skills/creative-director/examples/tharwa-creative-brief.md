@@ -45,8 +45,7 @@ official rule, and the partner Hessa signs it.
 
 ## Tone and voice
 
-- Traits: direct, calm, exact ("expert, not academic; firm, not
-  alarmist").
+- Traits: direct, not blunt; calm, not alarmist; exact, not fussy.
 - Sample line: "From 1 July, check this one thing before you file."
 - Language: both.
 - Language mix: English first; an Arabic version of the landing hero

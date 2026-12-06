@@ -65,7 +65,10 @@ const Proposition = marketingSection({
 });
 
 const Tone = marketingSection({
-  traits: z.array(text(1, 60)).length(3),
+  traits: marketingTable(z.strictObject({
+    is: text(1, 60),
+    isNot: text(1, 60),
+  }), { min: 3, max: 3 }),
   sampleLine: text(1, 300),
   language: z.enum(["arabic", "english", "both"]),
   languageMix: marketingProse(600).optional(),

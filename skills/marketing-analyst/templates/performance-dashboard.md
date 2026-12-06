@@ -19,10 +19,15 @@ definitions are linked to the shared
 ## Purpose and audience
 - Audience: names and roles; the question each page answers; the decision
   each supports.
+- Tool: the dashboard tool and the data behind it.
+- Terms: each client-specific definition the audience needs (for example
+  a qualified lead), in one line each.
 
 ## Page map
 | Page | Question | Top number | Visuals in order | Default range | Filters |
 - Page 1 is the outcome page; the data-health page is last.
+- Sample data: a sample period and the figures a page shows for it, so the
+  builder can test the page.
 
 ## Metric dictionary
 | Metric (English / Arabic) | Definition link | Formula | Source | Format |
@@ -43,7 +48,7 @@ definitions are linked to the shared
 
 ## Quality rules
 - Reconciliation to each platform (tolerances linked to the measurement
-  pack); the health tiles and what turns each red.
+  pack); each health tile by name and what turns it red.
 
 ## Maintenance
 - Refresh owner, review cadence (monthly), change log location, retirement

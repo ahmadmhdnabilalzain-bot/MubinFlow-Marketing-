@@ -1,14 +1,1 @@
-[
-  {
-    "path": "body.summary.goal",
-    "example": "(from 55 today)",
-    "fixture": null,
-    "why": {
-      "$lines": [
-        "the template asks for the goal as a number with its",
-        "period and ceiling cost; the starting figure has no",
-        "field"
-      ]
-    }
-  }
-]
+[]

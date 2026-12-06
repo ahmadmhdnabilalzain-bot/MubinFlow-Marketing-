@@ -20,6 +20,8 @@ const Objective = marketingSection({
     date: IsoDate,
     stage: text(1, 120),
   }),
+  today: MarketingCount,
+  ceiling: Money,
   contribution: marketingKnown(z.strictObject({
     amount: Money,
     costSource: text(1, 200),
@@ -64,6 +66,7 @@ const CampaignRow = z.strictObject({
   location: text(1, 120),
   dailyBudget: Money,
   expectedConversions: MarketingCount,
+  learningVolume: text(1, 300),
 });
 
 const Structure = marketingSection({
@@ -128,7 +131,8 @@ const Scenario = z.strictObject({
   clicks: MarketingCount,
   results: MarketingCount,
   costPerResult: Money,
-  return: text(1, 200),
+  firstReturn: MarketingMeasure,
+  longReturn: MarketingMeasure,
   assumes: text(1, 200),
 });
 

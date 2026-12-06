@@ -36,6 +36,7 @@ const BestWorst = z.strictObject({
 });
 
 const Messaging = z.strictObject({
+  sent: MarketingCount,
   delivered: MarketingCount,
   replies: MarketingCount,
   ordersOrBookings: MarketingCount,
@@ -102,17 +103,23 @@ export const MarketingLifecycleReportBody = z.strictObject({
   }),
   whatsappAndSms: marketingSection({
     whatsapp: Messaging,
+    refusalRate: marketingOrNotApplicable(marketingSection({
+      before: MarketingMeasure,
+      after: MarketingMeasure,
+    })),
     sms: marketingOrNotApplicable(Messaging),
   }),
   crmAndPipeline: marketingSection({
+    dataQuality: marketingSection({
+      duplicateRate: MarketingMeasure,
+      unknownSourceShare: MarketingMeasure,
+    }),
     leadStage: marketingOptionalSection({
       leadsBySource: marketingTable(Win, { min: 1 }),
       firstTouch: text(1, 200),
       qualifiedRate: MarketingMeasure,
       staleDeals: MarketingCount,
     }),
-    duplicateRate: MarketingMeasure,
-    unknownSourceShare: MarketingMeasure,
     reconciliation: marketingTable(Gap, { min: 1 }),
     flags: marketingProse(500),
   }),

@@ -3,6 +3,7 @@ import { text } from "./primitives";
 import {
   MarketingCount,
   MarketingOwner,
+  MarketingPeriod,
   marketingOrNotApplicable,
   marketingProse,
   marketingSection,
@@ -29,6 +30,11 @@ const Metric = z.strictObject({
   source: text(1, 120),
   format: text(1, 80),
   comparisonBasis: text(1, 120),
+});
+
+const Term = z.strictObject({
+  term: text(1, 80),
+  definition: text(1, 300),
 });
 
 const PageQuestion = z.strictObject({
@@ -62,8 +68,17 @@ const Body = z.strictObject({
   purposeAndAudience: marketingSection({
     audience: marketingTable(Reader, { min: 1 }),
     questionsAndDecisions: marketingTable(PageQuestion, { min: 1 }),
+    tool: text(1, 200),
+    terms: marketingTable(Term, { min: 1 }),
   }),
-  pageMap: marketingTable(Page, { min: 1 }),
+  pageMap: marketingSection({
+    pages: marketingTable(Page, { min: 1 }),
+    sampleData: marketingSection({
+      page: text(1, 40),
+      period: MarketingPeriod,
+      figures: marketingProse(800),
+    }),
+  }),
   metricDictionary: marketingTable(Metric, { min: 1 }),
   dataModel: marketingSection({
     sources: marketingTable(Source, { min: 1 }),
@@ -85,7 +100,7 @@ const Body = z.strictObject({
   }),
   qualityRules: marketingSection({
     reconciliation: marketingProse(500),
-    healthTiles: marketingTable(Tile, { min: 1 }),
+    healthTiles: marketingTable(Tile, { min: 3, max: 3 }),
   }),
   maintenance: marketingSection({
     refreshOwner: MarketingOwner,
@@ -97,13 +112,14 @@ const Body = z.strictObject({
 
 /** The body of the dashboard specification, one key per section. */
 export const MarketingPerformanceDashboardBody = Body.superRefine((b, ctx) => {
-  const last = b.pageMap.length - 1;
-  if (!/outcome/i.test(b.pageMap[0]?.page ?? "")) {
-    ctx.addIssue({ code: "custom", path: ["pageMap", 0, "page"],
+  const pages = b.pageMap.pages;
+  const last = pages.length - 1;
+  if (!/outcome/i.test(pages[0]?.page ?? "")) {
+    ctx.addIssue({ code: "custom", path: ["pageMap", "pages", 0, "page"],
       message: "page 1 is the outcome page" });
   }
-  if (!/health/i.test(b.pageMap[last]?.page ?? "")) {
-    ctx.addIssue({ code: "custom", path: ["pageMap", last, "page"],
+  if (!/health/i.test(pages[last]?.page ?? "")) {
+    ctx.addIssue({ code: "custom", path: ["pageMap", "pages", last, "page"],
       message: "the data-health page is last" });
   }
 });

@@ -21,16 +21,24 @@ const Pacing = z.strictObject({
   cause: marketingProse(300).optional(),
 });
 
+const Windowed = z.strictObject({
+  count: MarketingCount,
+  from: IsoDate,
+  to: IsoDate,
+});
+
 const Status = z.strictObject({
   channel: text(1, 80),
   light: MarketingLight,
   spendMonthToDate: Money,
   dailyBudget: marketingOrNotApplicable(Money),
-  costPerQualifiedResult: Money,
+  costPerQualifiedResult: marketingOrNotApplicable(Money),
   deflatedReturn: marketingOrNotApplicable(MarketingMeasure),
-  marginalReturn: marketingKnown(MarketingMeasure),
+  marginalReturn: marketingOrNotApplicable(
+    marketingKnown(MarketingMeasure)),
   learningState: text(1, 120),
   lastEditDate: marketingOrNotApplicable(IsoDate),
+  note: text(1, 300),
 });
 
 const Diagnosis = z.strictObject({
@@ -81,15 +89,17 @@ const Body = z.strictObject({
   }),
   reconciledPosition: marketingSection({
     businessResult: marketingSection({
-      thisWeek: MarketingCount,
-      lastWeek: MarketingCount,
-      monthToDate: MarketingCount,
+      thisWeek: Windowed,
+      lastWeek: Windowed,
+      monthToDate: Windowed,
+      source: text(1, 120),
       goal: MarketingCount,
     }),
     platformAgainstBusiness: marketingSection({
       ratio: MarketingMeasure,
       tolerance: MarketingMeasure,
     }),
+    causeOfTheGap: marketingProse(500),
     deflatedReturn: marketingOrNotApplicable(
       marketingTable(z.strictObject({
         channel: text(1, 80), value: MarketingMeasure,
@@ -111,6 +121,7 @@ const Body = z.strictObject({
     testsRunning: marketingTable(Running),
     leadQuality: marketingSection({
       medianResponse: MarketingMeasure,
+      targetResponse: MarketingMeasure,
       qualifiedRate: MarketingMeasure,
       spamRate: MarketingMeasure,
       outcomeUploadStatus: text(1, 200),

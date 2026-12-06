@@ -25,6 +25,7 @@ Territory: the territory chosen.
 Idea: the idea in one line.
 Audience action: what the audience will do.
 Goal: the goal as a number, with its period and ceiling cost in AED.
+Today: the current value of the goal metric.
 
 ## The problem
 Objective, audience, obstacle and insight, citing the strategy lines.

@@ -92,9 +92,7 @@
   roasted for the evenings: smooth, low in bitterness, suited to dates.
   A box of two bags, roasted in the week you order, roast date on each
   bag. Order the Ramadan evening box.
-- Arabic register, digits and route: warm MSA with a Gulf feel; Western digits;
-  plural address as fixed for Rimal; original Arabic. A native reviewer reads it
-  before client use.
+- Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: اطلبوا علبة سهرة رمضان, "Order the Ramadan evening box"
 - Form text: Not applicable: no form; every email carries an unsubscribe line.
 - Title and description: Not applicable: not a video or an article.
@@ -150,9 +148,7 @@
   Gloss: If the first evening box is nearly gone, reorder without
   choosing again; subscribers save 10% and can pause or skip a month; a
   single box is also available.
-- Arabic register, digits and route: warm MSA with a Gulf feel; Western digits;
-  plural address as fixed for Rimal; original Arabic. A native reviewer reads it
-  before client use.
+- Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: أعيدوا طلب صندوقي, "Reorder my box"
 - Form text: Not applicable: no form; every email carries an unsubscribe line.
 - Title and description: Not applicable: not a video or an article.
@@ -216,9 +212,7 @@
   dates), the Gift Box (three single-origin bags with a handwritten
   card). Orders by the 12th arrive before Eid, subject to the delivery
   schedule confirmed daily.
-- Arabic register, digits and route: warm MSA with a Gulf feel; Western digits;
-  plural address as fixed for Rimal; original Arabic. A native reviewer reads it
-  before client use.
+- Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: اختاروا صندوقاً, "Choose a box"
 - Form text: Not applicable: no form; every email carries an unsubscribe line.
 - Title and description: Not applicable: not a video or an article.
@@ -228,11 +222,11 @@
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |
 |---|---|---|---|---|
-| Roasted that week | fact | Not known | needs document | Omar, operations |
-| Door within five days | fact | Not known | needs document | Omar, operations |
+| Same week | fact | Not known: Open items | needs document | Omar, operations |
+| Five days | fact | Not known: Open items | needs document | Omar, operations |
 | Subscribers save 10% | price | offer sheet | supported | Layla, founder |
 | Smooth, low bitterness | fact | roaster | supported | Layla, founder |
-| Eid cut-off the 12th | offer | Not known | needs document | Omar, operations |
+| Cut-off | offer | Not known: Open items | needs document | Omar, operations |
 
 ## Policy and compliance
 - Platform rules: an unsubscribe link in every email; Gmail and Yahoo
@@ -260,8 +254,8 @@
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-| Send to the 6,100 with consent; confirm records | Layla, founder | - |
-| Confirm offer terms, delivery data and Eid cut-off | Omar, operations | - |
+| Send to the 6,100; confirm consent records | Layla, founder | 2026-12-13 |
+| Confirm offer terms, delivery data, cut-off | Omar, operations | 2026-12-13 |
 | Native Arabic review of the six emails | `account-manager` | - |
 
 ## Hand-off

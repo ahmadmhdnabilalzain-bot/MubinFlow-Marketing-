@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
-  MarketingLooseMeasure,
   MarketingMeasure,
   MarketingOwner,
   MarketingPeriod,
@@ -70,6 +69,3 @@ export const MarketingScorecardIncident = z.strictObject({
   effect: text(1, 300),
   owner: MarketingOwner,
 });
-
-/** Coverage can pass 100 percent, so it is a loose measure. */
-export const MarketingScorecardCoverage = MarketingLooseMeasure;

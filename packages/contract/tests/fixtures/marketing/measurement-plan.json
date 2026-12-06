@@ -147,42 +147,27 @@
         {
           "fault": {
             "$lines": [
-              "Tracking counts page views only"
+              "No conversion event on the site"
             ]
           },
-          "severity": {
-            "$lines": [
-              "blocks decisions on cost per booking"
-            ]
-          }
+          "severity": "blocks-decisions"
+        },
+        {
+          "fault": "No call tracking",
+          "severity": "blocks-decisions"
+        },
+        {
+          "fault": "No source on any booking",
+          "severity": "blocks-decisions"
         },
         {
           "fault": {
             "$lines": [
-              "No conversion event on the site"
+              "Mobile pages are slow and may drop",
+              "tags"
             ]
           },
-          "severity": {
-            "$lines": [
-              "blocks decisions on cost per booking"
-            ]
-          }
-        },
-        {
-          "fault": "No call tracking",
-          "severity": {
-            "$lines": [
-              "blocks decisions on cost per booking"
-            ]
-          }
-        },
-        {
-          "fault": "No source on any booking",
-          "severity": {
-            "$lines": [
-              "blocks decisions on cost per booking"
-            ]
-          }
+          "severity": "biases-decisions"
         }
       ],
       "reporting": {
@@ -229,7 +214,7 @@
           ]
         },
         "kind": "outcome",
-        "events": [
+        "eventsOrSource": [
           "booking_confirmed"
         ],
         "dataSource": "booking log",
@@ -237,22 +222,28 @@
           "value": 95,
           "unit": "count"
         },
-        "basis": "client-goal"
+        "basis": {
+          "kind": "client-goal"
+        }
       },
       {
         "kpi": "Cost per booked consultation",
         "kind": "outcome",
-        "events": [
-          "booking_confirmed"
+        "eventsOrSource": [
+          "booking_confirmed",
+          "spend"
         ],
         "dataSource": "ad platforms and booking log",
         "target": "260.00",
-        "basis": "client-goal"
+        "basis": {
+          "kind": "client-goal",
+          "note": "at most AED 260"
+        }
       },
       {
         "kpi": "Leads",
         "kind": "driver",
-        "events": [
+        "eventsOrSource": [
           "generate_lead",
           "click_whatsapp",
           "click_to_call"
@@ -266,30 +257,43 @@
             ]
           }
         },
-        "basis": "history"
+        "basis": {
+          "kind": "history"
+        }
       },
       {
         "kpi": "Show rate",
         "kind": "driver",
-        "events": [],
+        "eventsOrSource": [
+          {
+            "$lines": [
+              "attendance column of the booking log"
+            ]
+          }
+        ],
         "dataSource": "booking log",
         "target": {
           "value": 72,
           "unit": "percent"
         },
-        "basis": "history"
+        "basis": {
+          "kind": "history",
+          "note": "the client's own record"
+        }
       },
       {
         "kpi": "Landing page conversion",
         "kind": "diagnostic",
-        "events": [
+        "eventsOrSource": [
           "generate_lead"
         ],
         "dataSource": "GA4",
         "target": {
           "notKnown": "baseline read on 2027-01-26"
         },
-        "basis": "history"
+        "basis": {
+          "kind": "history"
+        }
       }
     ],
     "events": {
@@ -378,11 +382,7 @@
             "message code (SK-IG, SK-GA)."
           ]
         },
-        "undercount": {
-          "low": 40,
-          "high": 60,
-          "unit": "percent"
-        }
+        "undercount": 50
       }
     },
     "utmRules": {
@@ -450,6 +450,7 @@
             }
           },
           "route": "api",
+          "method": "scheduled pull",
           "refresh": "daily",
           "lag": {
             "value": 1,
@@ -463,6 +464,7 @@
             "notKnown": "same date"
           },
           "route": "api",
+          "method": "scheduled pull",
           "refresh": "daily",
           "lag": {
             "value": 1,
@@ -476,6 +478,7 @@
             "notKnown": "same date"
           },
           "route": "api",
+          "method": "Data API",
           "refresh": "daily",
           "lag": {
             "value": 1,
@@ -489,6 +492,7 @@
             "notKnown": "same date"
           },
           "route": "export",
+          "method": "weekly file",
           "refresh": "weekly",
           "lag": {
             "value": 7,
@@ -537,8 +541,11 @@
       "retentionMonths": 14,
       "personalDataRule": {
         "$lines": [
-          "No patient detail in any report"
+          "no patient detail in any report"
         ]
+      },
+      "contentReview": {
+        "person": "Dr Reem (medical director)"
       }
     },
     "reportingRhythm": {
@@ -562,7 +569,8 @@
         "task": "Four events built",
         "owner": "web-developer",
         "due": "2027-01-12",
-        "verifiedBy": "marketing-analyst"
+        "verifiedBy": "marketing-analyst",
+        "howVerified": "debug view"
       },
       {
         "task": "Call tracking numbers live",
@@ -570,7 +578,8 @@
           "person": "Faisal, operations manager"
         },
         "due": "2027-01-12",
-        "verifiedBy": "marketing-analyst"
+        "verifiedBy": "marketing-analyst",
+        "howVerified": "test call"
       },
       {
         "task": {
@@ -583,7 +592,8 @@
           "person": "Faisal, operations manager"
         },
         "due": "2027-01-12",
-        "verifiedBy": "marketing-analyst"
+        "verifiedBy": "marketing-analyst",
+        "howVerified": "sample rows"
       },
       {
         "task": {
@@ -594,7 +604,8 @@
         },
         "owner": "marketing-analyst",
         "due": "2027-01-19",
-        "verifiedBy": "account-manager"
+        "verifiedBy": "account-manager",
+        "howVerified": "test booking"
       }
     ]
   }

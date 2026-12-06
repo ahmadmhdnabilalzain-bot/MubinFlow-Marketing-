@@ -21,7 +21,7 @@ describe("landing-page-spec", () => {
       "January 5"],
     ["a field flag that is text",
       "body.formAndContactRoute.fields.0.required", "yes"],
-    ["a release level of 3", "body.launchAndTestPlan.releaseLevel", 3],
+    ["a release level of 3", "body.launchAndTestPlan.pageRelease.level", 3],
     ["an owner that is not an agent", "body.pageStructure.0.owner", "robot"],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);

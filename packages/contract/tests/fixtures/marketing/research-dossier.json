@@ -144,9 +144,8 @@
           },
           "evidence": {
             "$lines": [
-              "Calls are not tracked; error margin",
-              "plus or minus 15% on the rebuilt",
-              "baseline"
+              "The dispatcher's spreadsheet holds",
+              "jobs, not call sources"
             ]
           }
         },
@@ -160,9 +159,7 @@
           },
           "evidence": {
             "$lines": [
-              "One campaign in the Google Ads",
-              "account, one inbox for calls and",
-              "messages"
+              "Account review in the client brief"
             ]
           }
         },
@@ -175,8 +172,8 @@
           },
           "evidence": {
             "$lines": [
-              "Business Profile: Abu Dhabi 4.6 (540",
-              "reviews), Al Ain 4.1 (73)"
+              "The Business Profile counts under",
+              "Funnel baseline"
             ]
           }
         }
@@ -235,7 +232,12 @@
           }
         },
         "hours": {
-          "notKnown": "hours not stated"
+          "notKnown": {
+            "$lines": [
+              "hours not stated, asked of Khalid,",
+              "owner, by 2026-12-16"
+            ]
+          }
         }
       },
       "strengths": [
@@ -300,11 +302,11 @@
       "ownedChannels": [
         {
           "channel": "Business Profile Abu Dhabi",
-          "numbers": "4.6 stars, 540 reviews"
+          "numbers": "rating 4.6, 540 reviews"
         },
         {
           "channel": "Business Profile Al Ain",
-          "numbers": "4.1 stars, 73 reviews"
+          "numbers": "rating 4.1, 73 reviews"
         },
         {
           "channel": "Website quote form",
@@ -396,8 +398,8 @@
         "direction": "flat",
         "why": {
           "$lines": [
-            "Flat to growing with population",
-            "[judgment]"
+            "Population growth lifts jobs only",
+            "slowly [judgment]"
           ]
         }
       }
@@ -410,7 +412,7 @@
             "notKnown": "interviews"
           },
           "valueAed": "290.00",
-          "evidence": "calls",
+          "evidence": "calls, a job",
           "choice": "chosen"
         },
         {
@@ -419,7 +421,7 @@
             "notKnown": "interviews"
           },
           "valueAed": "290.00",
-          "evidence": "calls",
+          "evidence": "calls, a job",
           "choice": "chosen"
         },
         {
@@ -428,7 +430,7 @@
             "notKnown": "interviews"
           },
           "valueAed": "1450.00",
-          "evidence": "enquiries",
+          "evidence": "enquiries, a year",
           "choice": "chosen"
         },
         {
@@ -445,15 +447,31 @@
       ],
       "jobsToBeDone": [
         {
+          "segment": "Villa households",
           "situation": {
             "$lines": [
-              "The air conditioning stops in summer"
+              "the air conditioning stops in summer"
             ]
           },
           "motivation": "I want someone here today",
           "outcome": "I can sleep"
         },
         {
+          "segment": "Apartment households",
+          "situation": {
+            "$lines": [
+              "the air conditioning stops in summer"
+            ]
+          },
+          "motivation": "I want a fixed price",
+          "outcome": {
+            "$lines": [
+              "I know the cost before the visit"
+            ]
+          }
+        },
+        {
+          "segment": "Small landlords",
           "situation": "I own several flats",
           "motivation": "I want one contract",
           "outcome": "I do not chase each job"
@@ -509,11 +527,11 @@
       "positioningMap": {
         "xAxis": "speed (same hour to next week)",
         "yAxis": "trust (reviews and contract)",
-        "openSpace": "fast and contract-backed",
+        "openSpace": "Fast and contract-backed",
         "whyOpen": {
           "$lines": [
-            "No rival in the set offers both a",
-            "same-day visit and a contract"
+            "no rival offers both same-day and a",
+            "contract"
           ]
         }
       },
@@ -533,19 +551,20 @@
         },
         {
           "rival": "App marketplaces",
-          "liveAdThemes": "speed and price",
+          "liveAdThemes": "ease and fixed menu",
           "reviewThemes": "punctuality and honest quotes"
         },
         {
           "rival": "Handymen on WhatsApp",
-          "liveAdThemes": "speed and price",
+          "liveAdThemes": "low price",
           "reviewThemes": "punctuality and honest quotes"
         }
       ],
       "searchPresenceGrid": {
         "notKnown": {
           "$lines": [
-            "to be filled from the ad library"
+            "to be filled from the ad library by",
+            "2026-12-16"
           ]
         }
       }
@@ -611,15 +630,15 @@
         },
         {
           "term": "course",
-          "reason": "not a buying search"
+          "reason": "training, not repair"
         },
         {
           "term": "wholesale",
-          "reason": "not a buying search"
+          "reason": "trade buyers"
         },
         {
           "term": "DIY",
-          "reason": "not a buying search"
+          "reason": "will not hire"
         }
       ],
       "localModifiers": [
@@ -685,20 +704,23 @@
           "obstacle": "Capacity ceiling at the goal",
           "evidence": {
             "$lines": [
-              "60 technicians at about 10 jobs each",
-              "is about 600"
+              "60 technicians at about 10 jobs is 600"
             ]
           }
         },
         {
           "obstacle": "Untracked calls",
-          "evidence": "Calls are not tracked"
+          "evidence": {
+            "$lines": [
+              "error margin of 15% on the baseline"
+            ]
+          }
         },
         {
           "obstacle": "One inbox",
           "evidence": {
             "$lines": [
-              "One dispatcher answers phone and",
+              "one dispatcher answers phone and",
               "WhatsApp"
             ]
           }
@@ -738,21 +760,26 @@
         {
           "claim": {
             "$lines": [
-              "guarantees or price promises beyond",
-              "the written quote"
-            ]
-          },
-          "ruleSource": "the written quote"
-        },
-        {
-          "claim": {
-            "$lines": [
               "promotions before a permit is held"
             ]
           },
           "ruleSource": {
             "$lines": [
-              "compliance pack, promotions file"
+              "the compliance pack, promotions file"
+            ]
+          }
+        },
+        {
+          "claim": {
+            "$lines": [
+              "guarantees or price promises beyond",
+              "the written quote"
+            ]
+          },
+          "ruleSource": {
+            "$lines": [
+              "the client's own rule, set by Khalid,",
+              "owner"
             ]
           }
         }
@@ -805,7 +832,25 @@
         "from": "2026-09-07",
         "to": "2026-12-06"
       },
-      "toolLimits": "search tools",
+      "toolLimits": [
+        {
+          "tool": "keyword planner",
+          "limits": {
+            "$lines": [
+              "shows ranges and rounded values [S2]"
+            ]
+          }
+        },
+        {
+          "tool": "review reading",
+          "limits": {
+            "$lines": [
+              "cannot count customers who left no",
+              "review"
+            ]
+          }
+        }
+      ],
       "estimated": [
         "leads",
         "capacity",

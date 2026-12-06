@@ -81,7 +81,6 @@ const Spec = marketingSection({
 });
 
 const RightsRow = z.strictObject({
-  kind: z.enum(["image", "font", "icon", "music", "stock", "template"]),
   item: text(1, 200),
   source: text(1, 200),
   licenceType: text(1, 120),
@@ -104,8 +103,15 @@ const AiLog = z.strictObject({
   contentCredentialsKept: z.boolean(),
 });
 
+const Kind = marketingOrNotApplicable(marketingTable(RightsRow, { min: 1 }));
+
 const Rights = marketingSection({
-  items: marketingTable(RightsRow, { min: 1 }),
+  photosDataAndOwnMaterial: Kind,
+  stockImages: Kind,
+  fonts: Kind,
+  iconsAndIllustrations: Kind,
+  musicAndFootage: Kind,
+  templates: Kind,
   aiOutput: z.union([AiLog, z.strictObject({ notApplicable: text(1, 300) })]),
 });
 

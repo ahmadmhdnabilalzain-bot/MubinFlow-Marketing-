@@ -83,7 +83,14 @@ function standingProblems(s, agents, arts) {
   if (![1, 2].includes(s.fromLevel)) {
     out.push(`${at}: fromLevel ${s.fromLevel} is not 1 or 2`);
   }
-  if (list(s.mustState).length === 0) out.push(`${at}: mustState is empty`);
+  if (list(s.mustState).length === 0) {
+    out.push(`${at}: mustState is empty`);
+  }
+  for (const k of ['owner', 'end date']) {
+    if (!list(s.mustState).includes(k)) {
+      out.push(`${at}: mustState lacks "${k}"`);
+    }
+  }
   return out;
 }
 

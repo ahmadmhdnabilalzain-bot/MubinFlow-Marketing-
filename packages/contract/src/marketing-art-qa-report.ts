@@ -77,6 +77,7 @@ const Speed = marketingSection({
   method: text(1, 200),
   date: IsoDate,
   lcp: MarketingMeasure,
+  lcpTarget: MarketingMeasure,
   cls: z.number().min(0),
   requests: MarketingCount,
   interaction: z.strictObject({
@@ -136,6 +137,7 @@ const Rollback = marketingSection({
   rollbackSteps: marketingProse(500),
   rollbackTime: MarketingMeasure,
   tested: z.boolean(),
+  testedWhere: z.enum(["staging", "live"]),
 });
 
 const Defect = z.strictObject({

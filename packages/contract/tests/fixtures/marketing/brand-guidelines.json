@@ -328,7 +328,13 @@
             ]
           }
         }
-      ]
+      ],
+      "cmykBasis": {
+        "$lines": [
+          "starting values from a plain conversion, to be",
+          "proofed before any print run."
+        ]
+      }
     },
     "typography": {
       "families": [
@@ -637,7 +643,8 @@
       "versionRules": "whole numbers, v1, v2.",
       "contact": "`creative-director`.",
       "changeLog": "kept with the file.",
-      "spotCheck": "ten assets a month."
+      "spotCheck": "ten assets a month.",
+      "clientApprovalOfNewDirections": "Layla, founder."
     }
   }
 }

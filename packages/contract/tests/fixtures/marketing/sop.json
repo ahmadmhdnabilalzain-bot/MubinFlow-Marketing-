@@ -69,7 +69,13 @@
           "Dhabi and Al Ain."
         ]
       },
-      "doesNotApplyTo": "Google Business Profile, organic work."
+      "doesNotApplyTo": "Google Business Profile, organic work.",
+      "evidence": {
+        "$lines": [
+          "three past capacity days in the dispatch",
+          "spreadsheet."
+        ]
+      }
     },
     "purpose": {
       "$lines": [
@@ -94,33 +100,30 @@
         "the campaign list with daily budgets"
       ]
     },
-    "roles": [
-      {
-        "who": {
-          "person": "Mariam, dispatcher"
-        },
-        "responsibility": "reports capacity; confirms Green for a restart."
+    "roles": {
+      "does": {
+        "$lines": [
+          "ppc-specialist changes budgets inside its standing",
+          "release (the limits in the paid-media-plan, signed",
+          "by a person) and safe-stops its own campaigns under",
+          "this SOP; Mariam, dispatcher (client), reports",
+          "capacity and confirms Green."
+        ]
       },
-      {
-        "who": "ppc-specialist",
-        "responsibility": {
-          "$lines": [
-            "owns the campaigns; changes budgets inside its",
-            "standing release (the limits in the paid-media-plan,",
-            "signed by a person); safe-stops its own campaigns",
-            "under this SOP."
-          ]
-        }
+      "signsOff": "operations-manager signs off the capacity log.",
+      "releases": {
+        "$lines": [
+          "a person releases any budget change outside the",
+          "standing release; Samira Haddad, agency director."
+        ]
       },
-      {
-        "who": "operations-manager",
-        "responsibility": "owns this SOP, checks the log."
-      },
-      {
-        "who": "account-manager",
-        "responsibility": "tells Khalid, owner (client), of any stop."
+      "told": {
+        "$lines": [
+          "account-manager tells Khalid, owner (client), of any",
+          "stop."
+        ]
       }
-    ],
+    },
     "toolsAndAccess": {
       "$lines": [
         "Google Ads (standard access for the PPC specialist",
@@ -253,12 +256,26 @@
       }
     ],
     "qualityGate": {
-      "$lines": [
-        "After each change: budgets in the platform equal the",
-        "log; no campaign is stopped that the plan marks",
-        "\"never stop\" (emergency brand search); the",
-        "dispatcher confirmed."
-      ]
+      "checked": {
+        "$lines": [
+          "budgets in the platform equal the log; no campaign",
+          "is stopped that the plan marks \"never stop\"",
+          "(emergency brand search)."
+        ]
+      },
+      "by": "operations-manager after each change.",
+      "evidence": {
+        "$lines": [
+          "the platform's budget page and the log row, both",
+          "dated."
+        ]
+      },
+      "onFail": {
+        "$lines": [
+          "restore the budgets in the log and ask Mariam,",
+          "dispatcher (client), to confirm the state."
+        ]
+      }
     },
     "guardrails": [
       {
@@ -320,6 +337,17 @@
       "longestWait": {
         "value": 30,
         "unit": "minutes"
+      },
+      "countedIn": {
+        "from": "08:00",
+        "to": "17:00",
+        "days": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday"
+        ]
       }
     },
     "changeLog": [

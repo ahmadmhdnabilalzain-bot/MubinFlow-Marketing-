@@ -1088,6 +1088,6 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 - `template-reexport-rules`: Template re-export rules
   - from level 2
-  - it must state: templates, sizes, languages, owner, end date
+  - it must state: templates, sizes, languages, owner, limits, end date
 
 Before any work, open `skills/graphic-designer/SKILL.md`.

@@ -62,23 +62,23 @@ merged.
 
 Role packs:
 
-- `seo-specialist`: merged (reviewed at 7d6569c, aligned at c17d7ef)
+- `seo-specialist`: merged (reviewed at 7d6569c, aligned at f2030c3)
 - `managing-director`: merged (reviewed at 10954f8, aligned at 18db17d)
 - `account-manager`: merged (reviewed at f5ac1aa, aligned at 14b55e2)
-- `client-onboarding`: merged (reviewed at 1ecebae, aligned at 8bf37bb)
+- `client-onboarding`: merged (reviewed at 1ecebae, aligned at 5b962aa)
 - `marketing-strategist`: merged (reviewed at 0119c42, aligned at c2d7a52)
 - `project-manager`: merged (reviewed at 432dcad, aligned at d05df48)
 - `operations-manager`: merged (reviewed at 1e0c790, aligned at f1c5b5d)
-- `creative-director`: merged (reviewed at 6bbb149, aligned at a436896)
-- `copywriter`: merged (reviewed at b9306af, aligned at 5da1566)
-- `graphic-designer`: merged (reviewed at 4142242, aligned at db856e0)
+- `creative-director`: merged (reviewed at 6bbb149, aligned at edc9ba7)
+- `copywriter`: merged (reviewed at b9306af, aligned at f3f8588)
+- `graphic-designer`: merged (reviewed at 4142242, aligned at 1b77480)
 - `social-media-manager`: merged (reviewed at 529f656, aligned at 5f7864b)
-- `performance-lead`: merged (reviewed at 35344a1, aligned at 7dedf07)
+- `performance-lead`: merged (reviewed at 35344a1, aligned at a84da7e)
 - `ppc-specialist`: merged (reviewed at 8f7c150, aligned at c0bea86)
 - `cro-specialist`: merged (reviewed at 3a9f1b5, aligned at aebf66a)
 - `crm-email-specialist`: merged (reviewed at 17a9718, aligned at be16b00)
-- `web-developer`: merged (reviewed at c0cd2fc, aligned at ccc1be2)
-- `marketing-analyst`: merged (reviewed at 49634cb, aligned at 0d74012)
+- `web-developer`: merged (reviewed at c0cd2fc, aligned at 3b81a00)
+- `marketing-analyst`: merged (reviewed at 49634cb, aligned at bf80bf2)
 
 Shared packs:
 

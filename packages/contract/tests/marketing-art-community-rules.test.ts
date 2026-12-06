@@ -13,6 +13,8 @@ describe("community-rules", () => {
   });
   it.each([
     ["a missing duty cover", "body.scopeAndVoice.dutyHours.cover"],
+    ["a missing early review trigger",
+      "body.escalationPaths.earlyReviewTrigger"],
     ["a missing disclosure",
       "body.machineBoundaries.automationDisclosure"],
     ["a missing other-language rule",

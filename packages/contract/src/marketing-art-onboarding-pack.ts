@@ -3,6 +3,7 @@ import { IsoDate, Lang, text } from "./primitives";
 import { MarketingAgentId } from "./marketing-org";
 import {
   MarketingClock,
+  MarketingWeekday,
   MarketingMeasure,
   MarketingOwner,
   marketingProse,
@@ -30,10 +31,11 @@ const Welcome = marketingSection({
     link: text(1, 300),
     reason: text(1, 300),
   }),
+  clientBrings: z.array(MarketingOwner).min(1),
   contacts: z.strictObject({
-    accountManager: MarketingAgentId,
-    onboardingAgent: MarketingAgentId,
-    escalation: MarketingAgentId,
+    accountManager: MarketingOwner,
+    onboardingAgent: MarketingOwner,
+    escalation: MarketingOwner,
   }),
   wontAsk: z.array(text(1, 120)).min(1),
   arabic: z.strictObject({
@@ -77,13 +79,21 @@ const Setup = marketingSection({
   }),
 });
 
+const Row = z.strictObject({
+  direction: z.enum(["agency-to-client", "client-to-agency"]),
+  channel: z.enum(["email", "whatsapp", "phone", "any"]),
+  urgency: z.enum(["normal", "urgent"]),
+  responseTime: MarketingMeasure,
+  coverHours: z.strictObject({
+    firstDay: MarketingWeekday,
+    lastDay: MarketingWeekday,
+    from: MarketingClock,
+    to: MarketingClock,
+  }),
+});
+
 const ResponseTimes = marketingSection({
-  agencyToClient: marketingTable(z.strictObject({
-    channel: text(1, 80),
-    urgency: z.enum(["normal", "urgent"]),
-    withinWorkingHours: MarketingMeasure,
-  }), { min: 1 }),
-  clientToAgencyApprovalWorkingDays: z.number().int().min(1),
+  responses: marketingTable(Row, { min: 1 }),
   clientHours: z.strictObject({
     workingDays: text(1, 120),
     hours: text(1, 120),

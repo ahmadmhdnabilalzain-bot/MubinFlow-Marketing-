@@ -104,6 +104,7 @@
       "workingDays": 20,
       "itemCount": 10,
       "missingLogDays": [],
+      "otherMaterialUsed": "time entries for the period (touch days).",
       "log": [
         {
           "id": "T1",
@@ -218,37 +219,75 @@
       "workings": {
         "metricLines": [
           {
-            "$lines": [
-              "Lead time d - c: 4, 9, 6, 9, 7, 10, 8, 9, 10, 8;",
-              "mean 8.0, median 8.5."
-            ]
+            "metric": "lead-time",
+            "arithmetic": {
+              "$lines": [
+                "d - c: 4, 9, 6, 9, 7, 10, 8, 9, 10, 8; mean 8.0,",
+                "median 8.5, 85th percentile 10 (the ninth ranked",
+                "value)."
+              ]
+            }
           },
           {
-            "$lines": [
-              "Cycle time d - s: 3, 7, 3, 6, 3, 6, 4, 5, 6, 3; mean",
-              "4.6, median 4.5; ranked 3, 3, 3, 3, 4, 5, 6, 6, 6,",
-              "7, so the ninth value, 6, is the 85th percentile.",
-              "Lead time 85th percentile: 10."
-            ]
+            "metric": "cycle-time",
+            "arithmetic": {
+              "$lines": [
+                "d - s: 3, 7, 3, 6, 3, 6, 4, 5, 6, 3; mean 4.6,",
+                "median 4.5; ranked 3, 3, 3, 3, 4, 5, 6, 6, 6, 7, so",
+                "the ninth value, 6, is the 85th percentile."
+              ]
+            }
           },
           {
-            "$lines": [
-              "Throughput by week of finishing: 1, 2, 4, 3; 10",
-              "items in 4 weeks."
-            ]
+            "metric": "throughput-per-week",
+            "arithmetic": {
+              "$lines": [
+                "by week of finishing: 1, 2, 4, 3; 10 items in 4",
+                "weeks."
+              ]
+            }
           },
           {
-            "$lines": [
-              "Flow efficiency: touch days 24 over lead days 80 =",
-              "30 per cent [S4]."
-            ]
+            "metric": "wip",
+            "arithmetic": {
+              "$lines": [
+                "started-but-unfinished item-days 46 over 20 days =",
+                "2.3."
+              ]
+            }
           },
           {
-            "$lines": [
-              "First-pass yield: 6 of 10 passed review without",
-              "rework = 60 per cent [S41]; reworked items T2, T4,",
-              "T6, T9."
-            ]
+            "metric": "flow-efficiency",
+            "arithmetic": "touch days 24 over lead days 80 = 30 per cent [S4]."
+          },
+          {
+            "metric": "first-pass-yield",
+            "arithmetic": {
+              "$lines": [
+                "6 of 10 passed review without rework = 60 per cent",
+                "[S41]; reworked items T2, T4, T6, T9."
+              ]
+            }
+          },
+          {
+            "metric": "rework-rate",
+            "arithmetic": "4 of 10 = 40 per cent (1 less the first-pass yield)."
+          },
+          {
+            "metric": "release-queue-age",
+            "arithmetic": {
+              "$lines": [
+                "d - r: 1, 4, 1, 3, 1, 3, 1, 3, 3, 1; mean 2.1,",
+                "median 2.0, 85th percentile 3 (the ninth ranked",
+                "value)."
+              ]
+            }
+          },
+          {
+            "metric": "agent-run-success",
+            "arithmetic": {
+              "notKnown": "the run log has no pass flag"
+            }
           }
         ],
         "littlesLaw": {
@@ -256,11 +295,10 @@
           "throughputTimesLeadTime": 4.0,
           "comparison": {
             "$lines": [
-              "Little's Law check [S38]: items in the system = 80",
-              "lead days over 20 days = 4.0; throughput 0.5 a day x",
-              "mean lead time 8 days = 4.0. The two sides agree.",
-              "Started-but-unfinished items averaged 46 / 20 = 2.3,",
-              "equal to 0.5 x 4.6 [S1]."
+              "items in the system = 80 lead days over 20 days =",
+              "4.0; throughput 0.5 a day x mean lead time 8 days =",
+              "4.0. The two sides agree; WIP 2.3 equals 0.5 x cycle",
+              "time 4.6 [S1]."
             ]
           }
         }
@@ -404,7 +442,7 @@
             "unit": "days"
           },
           "p85": {
-            "value": 4,
+            "value": 3,
             "unit": "days"
           },
           "previous": null,
@@ -514,7 +552,7 @@
           }
         },
         {
-          "person": "Layla, founder (client)",
+          "person": "Layla, founder of Rimal",
           "availableHours": 16,
           "plannedHours": 9,
           "load": {
@@ -608,7 +646,7 @@
       {
         "action": "cap WIP at 3",
         "owner": "project-manager",
-        "metric": "mean wait (d)",
+        "metric": "start wait (d)",
         "baseline": {
           "value": 3.4,
           "unit": "days"
@@ -623,7 +661,7 @@
       {
         "action": "Arabic rules",
         "owner": "creative-director",
-        "metric": "yield (%)",
+        "metric": "first-pass (%)",
         "baseline": {
           "value": 60,
           "unit": "percent"
@@ -638,7 +676,7 @@
       {
         "action": "2nd reviewer",
         "owner": "account-manager",
-        "metric": "admins per asset",
+        "metric": "Meta admins",
         "baseline": {
           "value": 1,
           "unit": "admins"

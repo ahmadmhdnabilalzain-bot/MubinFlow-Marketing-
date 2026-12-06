@@ -138,6 +138,7 @@ const Segment = z.strictObject({
 const Audience = marketingSection({
   segments: marketingTable(Segment, { min: 1 }),
   jobsToBeDone: marketingTable(z.strictObject({
+    segment: text(1, 120),
     situation: text(1, 300),
     motivation: text(1, 300),
     outcome: text(1, 300),
@@ -254,7 +255,10 @@ const MethodLimits = marketingSection({
   methods: marketingTextList(),
   sampleSize: MarketingCount,
   dateRange: z.strictObject({ from: IsoDate, to: IsoDate }),
-  toolLimits: marketingProse(600),
+  toolLimits: marketingTable(z.strictObject({
+    tool: text(1, 160),
+    limits: text(1, 300),
+  }), { min: 1 }),
   estimated: marketingTextList(),
   wouldChange: marketingTextList(),
 });

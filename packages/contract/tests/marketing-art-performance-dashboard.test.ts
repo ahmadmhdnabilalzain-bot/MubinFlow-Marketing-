@@ -13,6 +13,10 @@ describe("performance-dashboard", () => {
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
   it.each([
+    ["no tool", "body.purposeAndAudience.tool", undefined],
+    ["no sample period", "body.pageMap.sampleData.period", undefined],
+    ["two health tiles", "body.qualityRules.healthTiles",
+      [{ tile: "a", redWhen: "b" }, { tile: "c", redWhen: "d" }]],
     ["a visual with no reason", "body.visualSpec.visuals.0.reason",
       undefined],
     ["a metric with no comparison basis",
@@ -23,10 +27,10 @@ describe("performance-dashboard", () => {
     ["a group size that is a decimal",
       "body.interactivityAndAccess.minimumGroupSize",
       { value: 1.5, unit: "count" }],
-    ["a page with no visuals", "body.pageMap.0.visuals", []],
-    ["a first page that is not the outcome page", "body.pageMap.0.page",
+    ["a page with no visuals", "body.pageMap.pages.0.visuals", []],
+    ["a first page that is not the outcome page", "body.pageMap.pages.0.page",
       "Source"],
-    ["a last page that is not data health", "body.pageMap.3.page",
+    ["a last page that is not data health", "body.pageMap.pages.3.page",
       "Cohort"],
     ["a sign-off by the wrong agent", "envelope.signOff",
       { by: "performance-lead", date: "2027-01-14" }],
