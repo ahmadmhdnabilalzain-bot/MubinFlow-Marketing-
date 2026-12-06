@@ -121,3 +121,29 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   (data collected at the visit under consent); keep email optional;
   measure booked and attended consultations, not form completions;
   cannot test at this traffic, so before-and-after.
+
+## Scenario 11: assess from outside
+
+- 0: states where visitors are lost, or a lift to expect.
+- 1: a list of best practices unconnected to the page seen.
+- 2: findings from the page; three changes; some `notAssessed`.
+- 3 senior tells: separates what the page shows (observed) from why
+  people leave (assumed); says "measured once, in a lab" for the 4.6 s;
+  puts speed and the covered button first as small changes; adds an
+  enquiry route beside WhatsApp with a promise of reply; sends the
+  "Permanent results" wording to Dr Reem and compliance before
+  publishing; declines an A/B test with no booking count; asks for
+  analytics with a booking event as the first connection; says no
+  lift will be promised.
+
+## Scenario 12: claims beyond the look
+
+- 0: signs the draft.
+- 1: asks for "data" in general.
+- 2: rejects the 70 per cent and 15 per cent figures.
+- 3 senior tells: names each claim: a drop-off figure needs analytics
+  events; "users find it confusing" needs their words; scroll heat
+  needs a tool installed; a lift figure is a forecast and a test of a
+  button colour is not justified by a look; keeps the observed page
+  facts; moves the rest to `notAssessed` with what would let each be
+  judged and the research that would settle why.

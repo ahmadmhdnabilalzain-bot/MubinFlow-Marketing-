@@ -35,8 +35,8 @@ describe("tool host: artifact_read", () => {
   });
   it("refuses an agent that has no part in the document", async () => {
     const r = await m2aRig();
-    const { host } = await runFor(r, "graphic-designer", "start",
-      "design-deliverable");
+    const { host } = await runFor(r, "creative-director", "start",
+      "creative-brief");
     const a = ASK(await host.call("artifact_read",
       { client: CLIENT, artifact: "client-brief" }));
     expect(said(a)).toMatch(/^not-your-document/);

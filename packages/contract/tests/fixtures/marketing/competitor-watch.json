@@ -91,12 +91,14 @@
         {
           "rival": "Rayyan Cooling",
           "status": "kept",
-          "reason": "Local AC firm; wins head searches"
+          "reason": "Local AC firm; wins head searches",
+          "website": "https://rayyan.example"
         },
         {
           "rival": "Sanad Jobs",
           "status": "kept",
-          "reason": "App marketplace; compares on ease"
+          "reason": "App marketplace; compares on ease",
+          "website": "https://sanad.example"
         },
         {
           "rival": "Handy Hadi",

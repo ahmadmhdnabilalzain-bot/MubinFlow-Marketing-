@@ -149,3 +149,12 @@ audience language.
 
 Task: analyse the data, recommend at most three changes with
 owners and measures, and say what you would do with the estimates.
+
+## Scenario 10: review the agency's recommendation
+
+A recommendation dated 2026-12-06 gives the programme "days 1 to 30:
+launch the Arabic pages, set up two email flows, boost posts". Access to
+the store and the email platform is not yet given; the clinic's doctor
+must approve medical wording, which takes ten working days. The
+programme falls partly in Ramadan. Task: write your department's
+position.

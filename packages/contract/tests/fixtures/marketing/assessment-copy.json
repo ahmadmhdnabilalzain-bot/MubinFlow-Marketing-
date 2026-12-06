@@ -1,0 +1,168 @@
+{
+  "_from": "skills/copywriter/examples/assessment-copy-daleel.md",
+  "envelope": {
+    "artifact": "assessment-copy",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2026-12-09",
+    "author": "copywriter",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "creative-director",
+      "date": "2026-12-10"
+    },
+    "openItems": [
+      {
+        "item": "Email and ad copy not judged",
+        "owner": "account-manager",
+        "due": "2026-12-15"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "marketing-strategist",
+        "next": "Take the findings into the strategy",
+        "by": "2026-12-11"
+      },
+      {
+        "to": "account-manager",
+        "next": "Weave it into the recommendation",
+        "by": "2026-12-11"
+      },
+      {
+        "to": "creative-director",
+        "next": "Sign it off or return it",
+        "by": "2026-12-11"
+      }
+    ]
+  },
+  "body": {
+    "looked": [
+      {
+        "what": "Home page words, desktop view",
+        "where": "https://rimalroastery.example/",
+        "how": "seen",
+        "when": "2026-12-09"
+      },
+      {
+        "what": "Product page words",
+        "where": { "$lines": [
+            "https://rimalroastery.example/products/ethiopia-natural"
+          ] },
+        "how": "read",
+        "when": "2026-12-09"
+      },
+      {
+        "what": "Voice notes given at intake",
+        "where": "intake",
+        "how": "given",
+        "when": "2026-12-09"
+      }
+    ],
+    "findings": [
+      {
+        "id": "f1",
+        "finding": { "$lines": [
+            "The home headline names the product but not the",
+            "reason to buy."
+          ] },
+        "evidence": { "$lines": [
+            "Seen on Home page words, desktop view: the headline",
+            "reads \"Specialty coffee\"."
+          ] },
+        "restsOn": "Home page words, desktop view",
+        "grade": "observed",
+        "weight": "high"
+      },
+      {
+        "id": "f2",
+        "finding": { "$lines": [
+            "Product copy lists origin facts and omits the roast",
+            "date promise."
+          ] },
+        "evidence": { "$lines": [
+            "Read in Product page words: no roast date or",
+            "delivery claim."
+          ] },
+        "restsOn": "Product page words",
+        "grade": "observed",
+        "weight": "medium"
+      },
+      {
+        "id": "f3",
+        "finding": { "$lines": [
+            "The voice the client describes is warmer than the",
+            "site."
+          ] },
+        "evidence": { "$lines": [
+            "Voice notes given at intake describe plain and warm;",
+            "the site reads formal."
+          ] },
+        "grade": "inferred",
+        "weight": "medium"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "o1",
+        "action": "Rewrite the home headline around fresh roasting",
+        "because": [
+          "f1"
+        ],
+        "effect": "The headline lacks a reason to buy.",
+        "effort": "small",
+        "needs": "the roast facts confirmed by the client",
+        "canStart": "needs-client"
+      },
+      {
+        "id": "o2",
+        "action": "Add a roast date line to each product",
+        "because": [
+          "f2"
+        ],
+        "effect": "Product copy omits it.",
+        "effort": "small",
+        "needs": "roast dates from the client",
+        "canStart": "needs-client"
+      },
+      {
+        "id": "o3",
+        "action": "Write a short voice guide from the intake notes",
+        "because": [
+          "f3"
+        ],
+        "effect": "Voice differs from the site.",
+        "effort": "medium",
+        "needs": "nothing further",
+        "canStart": "now"
+      }
+    ],
+    "notAssessed": [
+      {
+        "what": "Email and ad copy",
+        "why": "Neither was available to read.",
+        "wouldLetItBe": { "$lines": [
+            "Sample emails and ad accounts shared by the client."
+          ] }
+      }
+    ],
+    "doNot": [
+      {
+        "what": "Superlatives such as \"the best coffee\"",
+        "why": "They cannot be proved and platforms ask for proof."
+      }
+    ],
+    "topThree": [
+      "o1",
+      "o2",
+      "o3"
+    ]
+  }
+}

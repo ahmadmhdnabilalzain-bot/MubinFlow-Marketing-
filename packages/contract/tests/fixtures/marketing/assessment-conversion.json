@@ -1,0 +1,160 @@
+{
+  "_from": "skills/cro-specialist/examples/sahaab-assessment-conversion.md",
+  "envelope": {
+    "artifact": "assessment-conversion",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2026-12-09",
+    "author": "cro-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "performance-lead",
+      "date": "2026-12-10"
+    },
+    "openItems": [
+      {
+        "item": "Where visitors leave not judged",
+        "owner": "account-manager",
+        "due": "2026-12-15"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "marketing-strategist",
+        "next": "Take the findings into the strategy",
+        "by": "2026-12-11"
+      },
+      {
+        "to": "account-manager",
+        "next": "Weave it into the recommendation",
+        "by": "2026-12-11"
+      },
+      {
+        "to": "performance-lead",
+        "next": "Sign it off or return it",
+        "by": "2026-12-11"
+      }
+    ]
+  },
+  "body": {
+    "looked": [
+      {
+        "what": "Product page, mobile view",
+        "where": { "$lines": [
+            "https://rimalroastery.example/products/ethiopia-natural"
+          ] },
+        "how": "seen",
+        "when": "2026-12-09"
+      },
+      {
+        "what": "Checkout first step",
+        "where": "https://rimalroastery.example/checkout",
+        "how": "seen",
+        "when": "2026-12-09"
+      },
+      {
+        "what": "Orders told at intake",
+        "where": "intake",
+        "how": "given",
+        "when": "2026-12-09"
+      }
+    ],
+    "findings": [
+      {
+        "id": "f1",
+        "finding": { "$lines": [
+            "The buy button sits below three screens of text on a",
+            "phone."
+          ] },
+        "evidence": { "$lines": [
+            "Seen on Product page, mobile view: the button is on",
+            "the fourth screen."
+          ] },
+        "restsOn": "Product page, mobile view",
+        "grade": "observed",
+        "weight": "high"
+      },
+      {
+        "id": "f2",
+        "finding": "Checkout asks for an account before the order.",
+        "evidence": { "$lines": [
+            "Seen on Checkout first step: a sign-in form appears",
+            "first."
+          ] },
+        "restsOn": "Checkout first step",
+        "grade": "observed",
+        "weight": "high"
+      },
+      {
+        "id": "f3",
+        "finding": "Delivery cost shows only at the last step.",
+        "evidence": { "$lines": [
+            "Inferred from Checkout first step: no cost shown",
+            "earlier."
+          ] },
+        "grade": "inferred",
+        "weight": "medium"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "o1",
+        "action": "Move the buy button up on a phone",
+        "because": [
+          "f1"
+        ],
+        "effect": "It is hidden.",
+        "effort": "small",
+        "needs": "access to the page template",
+        "canStart": "after-connection"
+      },
+      {
+        "id": "o2",
+        "action": "Offer guest checkout",
+        "because": [
+          "f2"
+        ],
+        "effect": "Sign-in blocks orders.",
+        "effort": "medium",
+        "needs": "the shop settings",
+        "canStart": "after-connection"
+      },
+      {
+        "id": "o3",
+        "action": "Show delivery cost on the product page",
+        "because": [
+          "f3"
+        ],
+        "effect": "Cost surprise is a common reason to leave.",
+        "effort": "small",
+        "needs": "delivery terms from the client",
+        "canStart": "needs-client"
+      }
+    ],
+    "notAssessed": [
+      {
+        "what": "Where visitors leave",
+        "why": "No analytics were visible.",
+        "wouldLetItBe": "Read access to the analytics account."
+      }
+    ],
+    "doNot": [
+      {
+        "what": "Pop-ups on first visit",
+        "why": "They hide the button further on a phone."
+      }
+    ],
+    "topThree": [
+      "o1",
+      "o2",
+      "o3"
+    ]
+  }
+}

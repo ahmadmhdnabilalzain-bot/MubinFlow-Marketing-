@@ -59,7 +59,8 @@ function callsFor(t: MarketingTask, todo: Todo) {
     case "submit": return [{ tool: "artifact_submit" as const, input:
       submission(todo.artifact, todo.version + 1, "for-review") }];
     case "review": return [{ tool: "review_record" as const,
-      input: { client, ref, verdict: "agree" } }];
+      input: { client, ref, verdict: "agree",
+        note: "Department position: agreed." } }];
     case "sign-off": case "approve": return [{ tool: "signoff_decide" as
       const, input: { client, ref, decision: "pass", openItems: [],
       kind: todo.step === "approve" ? "approval" : "sign-off" } }];
@@ -138,7 +139,9 @@ export async function approveAsClient(r: M2aRig,
     if (!g) throw new Error("no such document");
     const m = marketingApplyMove(g.record.envelope, { kind:
       "client-approve", name: "Faisal", role: "Operations manager",
-      date: DATE, proof: "The strategy screen" }, { today: DATE,
+      date: DATE, proof: s.artifact === "agency-recommendation"
+        ? "Tier chosen: standard. The recommendation screen"
+        : "The strategy screen" }, { today: DATE,
       major: v.view.major, newerSignedOff: false });
     if (!m.ok) throw new Error(m.message);
     const w = await r.ports.store.replace(CLIENT, "document", {

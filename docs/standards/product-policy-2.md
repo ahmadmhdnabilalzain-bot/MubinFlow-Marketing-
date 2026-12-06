@@ -1,6 +1,6 @@
 # The product policy map, part 2
 
-Part 2 of 6.
+Part 2 of 7.
 
 #### `send-creative-to-client`
 Send a concept, identity or guideline

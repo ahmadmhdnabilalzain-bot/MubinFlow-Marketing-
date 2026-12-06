@@ -17,6 +17,9 @@ export const MarketingWatchRival = z.strictObject({
   rival: text(1, 80),
   status: z.enum(["kept", "added", "dropped", "watch-list"]),
   reason: text(1, 200),
+  /** The rival's own website, if it has one: a public page of it may be
+   * looked at by `site_look` once this document is signed. */
+  website: z.httpUrl().optional(),
 });
 
 /** An entrant noticed this month and where it was seen. */

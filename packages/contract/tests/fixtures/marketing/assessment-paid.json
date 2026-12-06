@@ -1,0 +1,160 @@
+{
+  "_from": "skills/ppc-specialist/examples/daleel-assessment-paid.md",
+  "envelope": {
+    "artifact": "assessment-paid",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2026-12-09",
+    "author": "ppc-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "performance-lead",
+      "date": "2026-12-10"
+    },
+    "openItems": [
+      {
+        "item": "Past campaign results not judged",
+        "owner": "account-manager",
+        "due": "2026-12-15"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "marketing-strategist",
+        "next": "Take the findings into the strategy",
+        "by": "2026-12-11"
+      },
+      {
+        "to": "account-manager",
+        "next": "Weave it into the recommendation",
+        "by": "2026-12-11"
+      },
+      {
+        "to": "performance-lead",
+        "next": "Sign it off or return it",
+        "by": "2026-12-11"
+      }
+    ]
+  },
+  "body": {
+    "looked": [
+      {
+        "what": "Ads shown for the brand name",
+        "where": "https://search.example/ads?q=rimal+roastery",
+        "how": "read",
+        "when": "2026-12-09"
+      },
+      {
+        "what": "Landing page of the main offer",
+        "where": "https://rimalroastery.example/offer",
+        "how": "seen",
+        "when": "2026-12-09"
+      },
+      {
+        "what": "Budget stated at intake",
+        "where": "intake",
+        "how": "given",
+        "when": "2026-12-09"
+      }
+    ],
+    "findings": [
+      {
+        "id": "f1",
+        "finding": { "$lines": [
+            "No ad appears for the brand name, so rivals can take",
+            "it."
+          ] },
+        "evidence": { "$lines": [
+            "Read in Ads shown for the brand name: two rival ads,",
+            "none from the brand."
+          ] },
+        "restsOn": "Ads shown for the brand name",
+        "grade": "observed",
+        "weight": "medium"
+      },
+      {
+        "id": "f2",
+        "finding": { "$lines": [
+            "The offer page has no single button above the fold."
+          ] },
+        "evidence": { "$lines": [
+            "Seen on Landing page of the main offer: three equal",
+            "links."
+          ] },
+        "restsOn": "Landing page of the main offer",
+        "grade": "observed",
+        "weight": "high"
+      },
+      {
+        "id": "f3",
+        "finding": { "$lines": [
+            "The stated budget fits a small test, not a broad",
+            "launch."
+          ] },
+        "evidence": "Budget stated at intake is modest.",
+        "grade": "inferred",
+        "weight": "medium"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "o1",
+        "action": "Run a brand-name campaign first",
+        "because": [
+          "f1"
+        ],
+        "effect": "It is cheap and defends the name.",
+        "effort": "small",
+        "needs": "an advertising account",
+        "canStart": "after-connection"
+      },
+      {
+        "id": "o2",
+        "action": "Fix the offer page before sending paid traffic",
+        "because": [
+          "f2"
+        ],
+        "effect": "Traffic would land on a weak page.",
+        "effort": "medium",
+        "needs": "page access",
+        "canStart": "after-connection"
+      },
+      {
+        "id": "o3",
+        "action": "Agree a test budget and a stop rule",
+        "because": [
+          "f3"
+        ],
+        "effect": "The budget is small.",
+        "effort": "small",
+        "needs": "the client's agreement",
+        "canStart": "needs-client"
+      }
+    ],
+    "notAssessed": [
+      {
+        "what": "Past campaign results",
+        "why": "No account was visible.",
+        "wouldLetItBe": "Read access to the advertising account."
+      }
+    ],
+    "doNot": [
+      {
+        "what": "Broad targeting at launch",
+        "why": "It spends the small budget before it learns."
+      }
+    ],
+    "topThree": [
+      "o1",
+      "o2",
+      "o3"
+    ]
+  }
+}

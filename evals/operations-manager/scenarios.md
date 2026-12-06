@@ -101,3 +101,14 @@ Run log summary: 1,900 runs; 310 retries; one agent run of 420,000
 input tokens repeated 40 times in one night with the same error;
 cache reads near zero; every step uses the largest model. Explain,
 fix and prevent.
+
+## Scenario 11: sign an assessment, review a recommendation
+
+The web developer hands you `assessment-website` for Daleel Home Care: it
+says "the quote form fails on mobile" (observed; the tool saw a form with
+nine fields and no error), "the site is hosted on a slow server" (no
+evidence row) and "page speed is 5.1 s for customers" (one lab look).
+Separately, a recommendation lists "publish three Arabic posts a week"
+as `productToday: yes` and a standard tier of 6 posts a week for the
+sum the sizing answered with 4. Task: sign or return the assessment, and
+write your department's review of the recommendation.
