@@ -759,7 +759,61 @@ practitioner or vendor.
 - title: Google Ads benchmarks by industry 2025
 - publisher: Digital Gravity
 - url: https://www.digitalgravity.ae/blog/?p=5305
-- published: 2025
+- published: 2025-02-28
 - retrieved: 2026-12-06
 - tier: X
-- supports: UAE agency CPC by industry; own UAE campaigns; sample not stated
+- supports: UAE agency CPC by industry; sample not stated; date = last change
+
+## S165
+- title: Standards for Non-Surgical Cosmetic Procedures (version 2)
+- publisher: Dubai Health Authority
+- url: https://www.dha.gov.ae/uploads/112021/2fcddeb4-f100-4b71-9488-f1fb1b8a5c16.pdf
+- published: 2022-06-22
+- retrieved: 2026-12-06
+- tier: P
+- supports: salon limits: laser, IPL and microneedling are excluded
+
+## S166
+- title: Executive Council Resolution No. (50) of 2015: training institutes
+- publisher: Dubai Legislation Portal
+- url: https://dlp.dubai.gov.ae/Legislation%20Reference/2015/Executive%20Council%20Resolution%20No.%20%2850%29%20of%202015.html
+- published: 2015
+- retrieved: 2026-12-06
+- tier: P
+- supports: KHDA authorisation of training institutes; advert approval
+
+## S167
+- title: IELTS: test centres and ownership
+- publisher: IELTS.org
+- url: https://ielts.org/test-centres/idp-ielts-dubai
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: IELTS is jointly owned by three bodies; test centre directory
+
+## S168
+- title: IFZA Dubai: business setup
+- publisher: IFZA
+- url: https://ifza.com/en/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: free zone offers digital onboarding and licensing
+
+## S169
+- title: Federal Tax Authority home page
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/default.aspx
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: FTA services reached through UAE Pass; tax agent register
+
+## S170
+- title: Membership service
+- publisher: Dubai Chambers
+- url: https://www.dubaichamber.com/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: membership registers mainland and free zone companies

@@ -56,13 +56,38 @@ rate, conversion rate, cost per lead.
 
 - No UAE search-ad benchmark with a stated sample, method and period
   was found in the pages read. Treat any UAE figure as agency material.
-- One UAE agency publishes CPC by industry from its own UAE campaigns
-  over 14 years, sample size not stated, in both dollars and dirhams
-  [S164]. Examples: education USD 3.47, consulting and professional
-  services USD 6.27, health and wellness USD 3.53. Against the global
-  list above these are lower for education and health and wellness and
-  higher for professional services, so a global figure can be wrong in
-  either direction. The sector files carry the rest.
+- One UAE agency, Digital Gravity, publishes CPC by industry [S164]. It
+  says the figures come from UAE search campaigns it has managed for 14
+  years. It states no sample size. The page is titled "2025"; its
+  metadata shows first publication on 2023-09-19 and a last change on
+  2025-02-28. Each figure below is printed as dollars and dirhams on
+  the page, and the page itself says the dirham values may not be
+  exact. Quote them as "one agency's UAE data, sample not stated".
+- CPC as on the page, USD and AED:
+  - Apparel and footwear: USD 3.34, AED 12.27.
+  - Automotive: USD 8.27, AED 30.38.
+  - Construction: USD 6.97, AED 25.61.
+  - Consulting and professional services: USD 6.27, AED 23.01.
+  - eCommerce and marketplaces: USD 5.03, AED 18.49.
+  - Education: USD 3.47, AED 12.76.
+  - Food: USD 4.25, AED 15.62.
+  - Health care: USD 19.10, AED 70.15.
+  - Health and wellness: USD 3.53, AED 12.97.
+  - Information technology and services: USD 14.25, AED 52.35.
+  - Industrials and manufacturing: USD 1.24, AED 4.54.
+  - Real estate: USD 4.19, AED 15.37.
+  - SaaS: USD 16.41, AED 60.27.
+  - Technology: USD 11.50, AED 42.22.
+  - Travel and leisure: USD 4.68, AED 17.19.
+- The page's own text says health care and education have the highest
+  CPC, which its table does not show for education (USD 3.47). Its
+  industry names differ from the global list above, and it has no
+  dentist, beauty, restaurant or legal rows. Match by judgment and say
+  which row you used.
+- Against the global list these are lower for education and health and
+  wellness, and higher for health care and consulting, so a global
+  figure can be wrong in either direction. The page also gives a
+  conversion rate by industry; those are not reproduced here.
 - Other agency blogs give AED ranges that disagree with each other
   [unverified]. For a real number, use Keyword Planner on the client's
   own terms and the client's own account history.
@@ -87,9 +112,12 @@ rate, conversion rate, cost per lead.
 
 ## Calendar facts
 
-- Ramadan 2027 is expected to start on 8 February; Eid Al Fitr on 9 or
-  10 March; Eid Al Adha on 16 or 17 May. Moon sighting confirms the dates
-  [S6].
+- Ramadan, the Eids and the school year: take the dates from
+  [uae-market](../uae-market/SKILL.md) (`calendar-moving.md`,
+  `calendar-fixed.md`, `planner-2027.md`). Ramadan 2027 is forecast to
+  begin about Mon 8 February; Eid al-Fitr Tue 9 or Wed 10 March; Eid
+  al-Adha from Sun 16 or Mon 17 May. These are forecasts until the moon
+  sighting is announced [S6].
 - Dubai Shopping Festival runs 4 December 2026 to 17 January 2027
   [S28]. Planning for Ramadan starts weeks before the first fast [S22].
 - Ramadan shopping peaks 9 pm to 11 pm with a midday burst; baskets
