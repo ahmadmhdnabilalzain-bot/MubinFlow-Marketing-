@@ -1,0 +1,49 @@
+// Intake: what a new client attaches becomes text an agent may read as
+// data, and the trade licence sets the regulated flag. It holds no rule
+// of its own: the engine reads the licence, the reader turns files into
+// text, and the operator keeps the table.
+import { marketingSafely, marketingRefuseInternal } from "./common";
+import { marketingIntakeAttach } from "./intake-attach";
+import { marketingIntakeDetails, marketingIntakeGaps } from "./intake-details";
+import { marketingIntakeLicence } from "./intake-licence";
+import type {
+  MarketingIntakeOptions, MarketingIntakePorts, MarketingIntakeSettings,
+} from "./intake-types";
+
+export * from "./intake-types";
+export type { MarketingIntakeLicenceAnswer } from "./intake-licence";
+
+/** The extensions read when none are given. */
+export const MARKETING_INTAKE_EXTENSIONS: readonly string[] = [
+  "pdf", "docx", "doc", "txt", "md", "csv", "xlsx", "png", "jpg",
+  "jpeg", "webp",
+];
+
+/** Makes the intake service over the ports it needs. */
+export function marketingIntake(
+  ports: MarketingIntakePorts, options: MarketingIntakeOptions,
+) {
+  const s: MarketingIntakeSettings = {
+    reader: options.reader, ...(options.table ? { table: options.table }
+      : {}),
+    maxFiles: options.maxFiles ?? 10,
+    maxBytes: options.maxBytes ?? 2 * 1024 * 1024,
+    maxText: Math.min(options.maxText ?? 2000, 2000),
+    allowedExtensions: options.allowedExtensions
+      ?? MARKETING_INTAKE_EXTENSIONS };
+  const guard = <R extends { ok: boolean }>(f: (i: unknown) => Promise<R>) =>
+    (i: unknown) => marketingSafely(() => f(i), marketingRefuseInternal);
+  return {
+    /** Reads attached files into text and keeps it as customer material. */
+    attach: guard((i) => marketingIntakeAttach(ports, s, i)),
+    /** Reads a trade licence and keeps the regulated answer. */
+    readLicence: guard((i) => marketingIntakeLicence(ports, s, i)),
+    /** Keeps the website, social links and notes the client gave. */
+    saveDetails: guard((i) => marketingIntakeDetails(ports, i)),
+    /** What the onboarding agent still has to ask. */
+    gaps: guard((i) => marketingIntakeGaps(ports, i)),
+  };
+}
+
+/** The intake service. */
+export type MarketingIntake = ReturnType<typeof marketingIntake>;
