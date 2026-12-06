@@ -3,7 +3,6 @@ import { IsoDate, Lang, text } from "./primitives";
 import {
   MarketingLooseMeasure,
   MarketingPercent,
-  marketingKnown,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -55,27 +54,36 @@ const PillarRow = z.strictObject({
 const PillarDetail = z.strictObject({
   pillar: text(1, 120),
   purpose: marketingProse(500),
-  proofSources: marketingKnown(marketingTextList(400)),
-  formats: marketingKnown(marketingTextList(200)),
-  topics: marketingKnown(z.array(text(1, 200)).length(10)),
-  constraints: marketingKnown(marketingTextList(300)),
+  proofSources: marketingTextList(400),
+  formats: marketingTextList(200),
+  topics: z.array(text(1, 200)).length(10),
+  constraints: marketingTextList(300),
 });
 
 const Pillars = marketingSection({
   list: marketingTable(PillarRow, { min: 3, max: 5 }),
   details: marketingTable(PillarDetail, { min: 3, max: 5 }),
+}).superRefine((p, ctx) => {
+  if (p.details.length !== p.list.length) {
+    ctx.addIssue({ code: "custom", path: ["details"],
+      message: "every pillar has its details, and no more" });
+  }
 });
 
 const Idea = z.strictObject({
   idea: text(1, 120),
   organisingIdea: text(1, 200),
   entryPoint: text(1, 200),
-  window: z.strictObject({ from: IsoDate, to: IsoDate }).refine(
-    (w) => w.to >= w.from,
-    { message: "the window ends after it starts", path: ["to"] }),
+  start: IsoDate,
+  end: IsoDate,
   channels: marketingTextList(120),
   kpi: text(1, 120),
-  baseline: marketingKnown(MarketingLooseMeasure),
+  baseline: MarketingLooseMeasure,
+}).superRefine((i, ctx) => {
+  if (i.end < i.start) {
+    ctx.addIssue({ code: "custom", path: ["end"],
+      message: "the idea ends after it starts" });
+  }
 });
 
 const IdeaScore = z.strictObject({
@@ -100,7 +108,7 @@ const NotMaking = z.strictObject({
 
 const VoiceNotes = marketingSection({
   tone: marketingProse(600),
-  wordsToUse: marketingKnown(marketingTextList(200)),
+  wordsToUse: marketingTextList(200),
   wordsToAvoid: marketingTextList(200),
   arabicApproach: marketingProse(600),
   mandatoryElements: marketingTextList(300),

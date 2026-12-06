@@ -2,7 +2,9 @@ import { z } from "zod";
 import { IsoDate, Lang, Money, text } from "./primitives";
 import {
   MarketingLooseMeasure,
+  MarketingCount,
   MarketingMeasure,
+  MarketingPercent,
   MarketingPerson,
   MarketingQuantity,
   marketingKnown,
@@ -59,7 +61,7 @@ const CompanyOffer = marketingSection({
   capacityLimits: marketingTable(Capacity, { min: 1 }),
   salesProcess: z.strictObject({
     answeredBy: text(1, 300),
-    responseTime: marketingKnown(MarketingLooseMeasure),
+    responseTime: marketingKnown(MarketingMeasure),
     hours: marketingKnown(text(1, 200)),
   }),
   strengths: marketingTextList(),
@@ -68,8 +70,8 @@ const CompanyOffer = marketingSection({
 
 const Stage = z.strictObject({
   stage: text(1, 120),
-  volume: MarketingLooseMeasure,
-  rate: marketingKnown(MarketingMeasure),
+  volume: z.number().min(0),
+  rate: MarketingPercent,
   source: text(1, 80),
   grade: MarketingGrade,
   date: IsoDate,
@@ -89,12 +91,24 @@ const FunnelBaseline = marketingSection({
   ownedChannels: marketingTable(OwnedChannel, { min: 1 }),
 });
 
+const Volume = marketingKnown(z.number().min(0));
+
+type Bounds = { low: unknown; high: unknown };
+function lowAtMostHigh(r: Bounds, ctx: z.RefinementCtx) {
+  if (typeof r.low === "number" && typeof r.high === "number"
+    && r.low > r.high) {
+    ctx.addIssue({ code: "custom", path: ["high"],
+      message: "the low end is not above the high end" });
+  }
+}
+
 const SearchTerm = z.strictObject({
   term: text(1, 120),
   language: Lang,
-  volume: marketingKnown(MarketingRange),
+  low: Volume,
+  high: Volume,
   source: text(1, 80),
-});
+}).superRefine(lowAtMostHigh);
 
 const MarketDemand = marketingSection({
   servedMarket: text(1, 400),
@@ -104,7 +118,7 @@ const MarketDemand = marketingSection({
   })),
   searchDemand: marketingTable(SearchTerm, { min: 1 }),
   seasonality: z.strictObject({
-    monthlyIndex: z.array(marketingKnown(z.number().min(0))).length(12),
+    monthlyIndex: z.array(z.number().min(0)).length(12),
     peakMonths: z.array(z.number().int().min(1).max(12)).min(1),
   }),
   categoryTrend: z.strictObject({
@@ -171,10 +185,11 @@ const Keyword = z.strictObject({
   term: text(1, 120),
   language: Lang,
   intent: text(1, 60),
-  volume: marketingKnown(MarketingRange),
+  low: Volume,
+  high: Volume,
   rivalPresence: text(1, 60),
   page: text(1, 120),
-});
+}).superRefine(lowAtMostHigh);
 
 const Keywords = marketingSection({
   terms: marketingTable(Keyword, { min: 1 }),
@@ -220,7 +235,7 @@ const AllowedClaim = z.strictObject({
 
 const BarredClaim = z.strictObject({
   claim: text(1, 300),
-  ruleSource: marketingKnown(text(1, 300)),
+  ruleSource: text(1, 300),
 });
 
 const ClaimsLimits = marketingSection({
@@ -228,18 +243,18 @@ const ClaimsLimits = marketingSection({
   barred: marketingTable(BarredClaim, { min: 1 }),
   approval: z.strictObject({
     route: text(1, 300),
-    regulator: marketingKnown(text(1, 200)),
+    regulator: text(1, 300),
     leadTime: MarketingMeasure,
   }),
   claimSignOff: MarketingPerson,
-  complianceOwner: marketingKnown(MarketingPerson),
+  complianceOwner: MarketingPerson,
 });
 
 const MethodLimits = marketingSection({
   methods: marketingTextList(),
-  sampleSize: MarketingMeasure,
+  sampleSize: MarketingCount,
   dateRange: z.strictObject({ from: IsoDate, to: IsoDate }),
-  toolLimits: marketingKnown(marketingProse(600)),
+  toolLimits: marketingProse(600),
   estimated: marketingTextList(),
   wouldChange: marketingTextList(),
 });

@@ -26,7 +26,7 @@
       {
         "item": "Partner checks every tax post",
         "owner": {
-          "person": "Hessa"
+          "person": "Hessa, managing partner"
         },
         "due": "2027-01-11"
       },
@@ -37,7 +37,7 @@
           ]
         },
         "owner": {
-          "person": "Arjun"
+          "person": "Arjun, business development"
         },
         "due": "2026-12-14"
       },
@@ -48,7 +48,7 @@
           ]
         },
         "owner": {
-          "person": "Arjun"
+          "person": "Arjun, business development"
         },
         "due": "2027-01-08"
       },
@@ -82,6 +82,15 @@
         "next": {
           "$lines": [
             "Draft pillar A posts and the guide"
+          ]
+        },
+        "by": "2026-12-21"
+      },
+      {
+        "to": "project-manager",
+        "next": {
+          "$lines": [
+            "Schedule the content work in the plan"
           ]
         },
         "by": "2026-12-21"
@@ -180,7 +189,7 @@
           "pillar": "C Founder money",
           "segment": "Founders",
           "entryPoints": "first free-zone year",
-          "stage": "consideration",
+          "stage": "reach",
           "kpi": "downloads",
           "target": {
             "value": 30,
@@ -191,7 +200,7 @@
           "pillar": "D How we work",
           "segment": "Owners",
           "entryPoints": "who will I deal with",
-          "stage": "reach",
+          "stage": "retention",
           "kpi": "CRM source",
           "target": {
             "value": 40,
@@ -201,7 +210,12 @@
       ],
       "details": [
         {
-          "pillar": "A Rule changes",
+          "pillar": {
+            "$lines": [
+              "Pillar A, \"What changed and what you",
+              "must do\""
+            ]
+          },
           "purpose": {
             "$lines": [
               "Win the moment a rule or deadline",
@@ -233,16 +247,31 @@
             "two-minute explainers",
             "a monthly email"
           ],
-          "topics": {
-            "notKnown": {
+          "topics": [
+            "new filing deadlines",
+            {
               "$lines": [
-                "the example gives topic groups only:",
-                "new deadlines, registration tests,",
-                "filing steps, penalties avoided by",
-                "timing"
+                "who must register for corporate tax"
               ]
-            }
-          },
+            },
+            "who must register for VAT",
+            {
+              "$lines": [
+                "what the AED 375,000 thresholds mean"
+              ]
+            },
+            "filing steps",
+            "records to keep",
+            "free-zone company treatment",
+            {
+              "$lines": [
+                "late-registration risk (no figure",
+                "unless the source states it)"
+              ]
+            },
+            "what changed this month",
+            "questions to ask an adviser"
+          ],
           "constraints": [
             {
               "$lines": [
@@ -259,7 +288,11 @@
           ]
         },
         {
-          "pillar": "B Month-end close",
+          "pillar": {
+            "$lines": [
+              "Pillar B, \"Inside a month-end close\""
+            ]
+          },
           "purpose": {
             "$lines": [
               "Show the competence behind the",
@@ -279,21 +312,29 @@
               ]
             }
           ],
-          "topics": {
-            "notKnown": {
-              "$lines": [
-                "the example gives topic groups only:",
-                "none listed"
-              ]
-            }
-          },
+          "topics": [
+            "the close checklist",
+            "bank reconciliation",
+            "accruals",
+            "receivables ageing",
+            "VAT return preparation",
+            "payroll cut-off",
+            "fixed-asset register",
+            "closing-day timeline",
+            "common errors found",
+            "reports a founder should see"
+          ],
           "constraints": [
             "Client names confidential",
             "Cases cleared by the client"
           ]
         },
         {
-          "pillar": "C Founder money",
+          "pillar": {
+            "$lines": [
+              "Pillar C, \"Founder money questions\""
+            ]
+          },
           "purpose": {
             "$lines": [
               "Own entry points such as \"first year",
@@ -301,28 +342,43 @@
               "before tax\""
             ]
           },
-          "proofSources": {
-            "notKnown": "the example names no proof"
-          },
+          "proofSources": [
+            "partner experience",
+            "dated authority pages"
+          ],
           "formats": [
             "guides",
             "short Q&A",
             "partner webinars"
           ],
-          "topics": {
-            "notKnown": {
+          "topics": [
+            "first-year accounts",
+            "cash flow before tax",
+            "paying yourself",
+            "when to register for VAT",
+            {
               "$lines": [
-                "the example gives topic groups only:",
-                "none listed"
+                "separating personal and business money"
+              ]
+            },
+            "budgeting",
+            "invoicing terms",
+            "what to keep for an audit",
+            "hiring an accountant",
+            "year-end checklist"
+          ],
+          "constraints": [
+            "Dated facts",
+            {
+              "$lines": [
+                "No advice for a specific case in",
+                "public"
               ]
             }
-          },
-          "constraints": [
-            "Dated facts"
           ]
         },
         {
-          "pillar": "D How we work",
+          "pillar": "Pillar D, \"How we work\"",
           "purpose": {
             "$lines": [
               "Put faces and standards to the firm,",
@@ -330,27 +386,41 @@
               "prefer it"
             ]
           },
-          "proofSources": {
-            "notKnown": "the example names no proof"
-          },
-          "formats": {
-            "notKnown": "the example names no formats"
-          },
-          "topics": {
-            "notKnown": {
+          "proofSources": [
+            {
               "$lines": [
-                "the example gives topic groups only:",
-                "none listed"
+                "client tenure of 3.4 years on average"
               ]
-            }
-          },
-          "constraints": {
-            "notKnown": {
+            },
+            "team profiles",
+            "reply-time record"
+          ],
+          "formats": [
+            "team profile posts",
+            {
               "$lines": [
-                "the example names no constraints"
+                "a short video from the managing",
+                "partner"
               ]
-            }
-          }
+            },
+            "an Arabic summary page"
+          ],
+          "topics": [
+            "who answers your call",
+            "how onboarding works",
+            "the monthly rhythm",
+            "reply times",
+            "partner profile",
+            "team credentials",
+            "how we price",
+            "how we handle a deadline",
+            "what clients say (anonymised)",
+            "how we leave a client well"
+          ],
+          "constraints": [
+            "No client names or logos",
+            "No guaranteed outcomes"
+          ]
         }
       ]
     },
@@ -358,15 +428,12 @@
       "ideas": [
         {
           "idea": "Tax-ready",
-          "organisingIdea": "Checklist, call",
-          "entryPoint": "new deadline",
-          "window": {
-            "from": "2027-01-11",
-            "to": "2027-02-12"
-          },
+          "organisingIdea": "Checklist",
+          "entryPoint": "deadline",
+          "start": "2027-01-11",
+          "end": "2027-02-12",
           "channels": [
-            "LinkedIn",
-            "CRM"
+            "LinkedIn"
           ],
           "kpi": "20 calls",
           "baseline": {
@@ -377,41 +444,37 @@
         {
           "idea": "Partners",
           "organisingIdea": "Partner pack",
-          "entryPoint": "introductions",
-          "window": {
-            "from": "2027-04-01",
-            "to": "2027-06-30"
-          },
+          "entryPoint": "introduction",
+          "start": "2027-04-01",
+          "end": "2027-06-30",
           "channels": [
             "meetings"
           ],
           "kpi": "5 intros",
           "baseline": {
-            "value": 8,
-            "unit": "qualified leads a month"
+            "value": 0,
+            "unit": "introductions"
           }
         },
         {
           "idea": "Wake-up",
           "organisingIdea": "Four emails",
-          "entryPoint": "rule changes",
-          "window": {
-            "from": "2026-12-14",
-            "to": "2027-01-15"
-          },
+          "entryPoint": "rule change",
+          "start": "2026-12-14",
+          "end": "2027-01-15",
           "channels": [
             "CRM"
           ],
           "kpi": "40 replies",
           "baseline": {
-            "value": 8,
-            "unit": "qualified leads a month"
+            "value": 0,
+            "unit": "replies"
           }
         }
       ],
       "scores": [
         {
-          "idea": "Tax-ready in 30 days",
+          "idea": "Tax-ready",
           "reach": 4,
           "fit": 5,
           "proof": 4,
@@ -419,7 +482,7 @@
           "signOffRisk": 2
         },
         {
-          "idea": "Referral partners",
+          "idea": "Partners",
           "reach": 3,
           "fit": 4,
           "proof": 4,
@@ -427,7 +490,7 @@
           "signOffRisk": 1
         },
         {
-          "idea": "Dormant contacts",
+          "idea": "Wake-up",
           "reach": 3,
           "fit": 4,
           "proof": 3,
@@ -459,13 +522,11 @@
           "voice."
         ]
       },
-      "wordsToUse": {
-        "notKnown": {
-          "$lines": [
-            "the example names no words to use"
-          ]
-        }
-      },
+      "wordsToUse": [
+        "plain",
+        "precise",
+        "dated"
+      ],
       "wordsToAvoid": [
         "fear tactics about penalties",
         {
@@ -510,7 +571,11 @@
       },
       {
         "item": "Trend memes",
-        "reason": "not stated in the example"
+        "reason": {
+          "$lines": [
+            "The voice is plain, precise, dated"
+          ]
+        }
       }
     ]
   }
