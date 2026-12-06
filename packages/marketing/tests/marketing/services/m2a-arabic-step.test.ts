@@ -31,17 +31,21 @@ const moves = async (r: M2aRig) => {
     by: d?.record.envelope.reviews.map((x) => x.by) ?? [] };
 };
 
-describe("a document that carries Arabic", () => {
-  it("is reviewed by the Arabic editor, then signed off", async () => {
-    const r = await m2aRig();
-    await briefInReview(r, true);
-    for (let i = 0; i < 4; i += 1) {
-      await r.make().runClient({ client: CLIENT, period: PERIOD });
-    }
-    const m = await moves(r);
-    expect(m.by).toContain("arabic-editor");
-    expect(m.status).toBe("signed-off");
-  }, 60_000);
+describe("a working paper that carries Arabic", () => {
+  it("is signed off by its row's reviewers, without the editor",
+    async () => {
+      const r = await m2aRig();
+      await briefInReview(r, true);
+      for (let i = 0; i < 4; i += 1) {
+        await r.make().runClient({ client: CLIENT, period: PERIOD });
+      }
+      const m = await moves(r);
+      expect(m.by).not.toContain("arabic-editor");
+      expect(m.status).toBe("signed-off");
+      const tasks = await r.ports.store.list(CLIENT, "task", (t) =>
+        t.agent === "arabic-editor" && t.artifact === "client-brief");
+      expect(tasks.ok && tasks.records.length).toBe(0);
+    }, 60_000);
   it("gets no editor step when it carries no Arabic", async () => {
     const r = await m2aRig();
     await briefInReview(r, false);
@@ -53,55 +57,32 @@ describe("a document that carries Arabic", () => {
     expect(tasks.ok && tasks.records.length).toBe(0);
     expect((await moves(r)).by).not.toContain("arabic-editor");
   }, 60_000);
-  it("accepts the editor's review only where Arabic is carried",
-    async () => {
-      const no = await m2aRig();
-      await briefInReview(no, false);
-      const bad = await runFor(no, "arabic-editor", "review",
+  it("takes no review from the editor, Arabic or not", async () => {
+    for (const arabic of [false, true]) {
+      const r = await m2aRig();
+      await briefInReview(r, arabic);
+      const bad = await runFor(r, "arabic-editor", "review",
         "client-brief", 2);
       expect(said(await bad.host.call("review_record", { client: CLIENT,
         ref: REF, verdict: "agree" }) as never)).toMatch(/^move-refused/);
-      const yes = await m2aRig();
-      await briefInReview(yes, true);
-      const ok = await runFor(yes, "arabic-editor", "review",
-        "client-brief", 2);
-      expect((await ok.host.call("review_record", { client: CLIENT,
-        ref: REF, verdict: "agree" })).ok).toBe(true);
-    });
-  it("goes back to its maker when the editor asks for a change",
-    async () => {
-      const r = await m2aRig();
-      await briefInReview(r, true);
-      const ed = await runFor(r, "arabic-editor", "review",
-        "client-brief", 2);
-      await ed.host.call("review_record", { client: CLIENT, ref: REF,
-        verdict: "change", note: "The Arabic name is misspelt." });
-      const sg = await runFor(r, "account-manager", "sign-off",
-        "client-brief", 2);
-      const out = await sg.host.call("signoff_decide", { client: CLIENT,
-        ref: REF, kind: "sign-off", decision: "return", openItems: [{
-          item: "Correct the Arabic name.", owner: "account-manager" }] });
-      expect(said(out as never)).toBe("");
-      expect((await moves(r)).status).toBe("changes-requested");
-    });
-  it("needs the editor again on a new version that carries Arabic",
-    async () => {
-      const r = await m2aRig();
-      await briefInReview(r, true);
-      const one = await docOf(r, "client-brief", 2);
-      await r.ports.store.create(CLIENT, "document", { ...one!.record,
-        envelope: { ...one!.record.envelope, version: 3, reviews: [] } });
-      const v = await marketingReadView(r.ports, r.ports.store, CLIENT,
-        PERIOD);
-      if (!v.ok) throw new Error(v.message);
-      const trig = await marketingTriggers(r.ports.store, v.view);
-      const s = marketingStepsOf(v.view, trig);
-      const mine = s.ok ? s.steps.filter((x) => x.kind === "review"
-        && x.by === "arabic-editor" && x.artifact === "client-brief")
-        : [];
-      expect(mine.map((x) => x.version)).toEqual([3]);
-    });
-  it("cannot be signed off with its trade name in the extended blocks",
+    }
+  });
+  it("is offered no editor step on a new version either", async () => {
+    const r = await m2aRig();
+    await briefInReview(r, true);
+    const one = await docOf(r, "client-brief", 2);
+    await r.ports.store.create(CLIENT, "document", { ...one!.record,
+      envelope: { ...one!.record.envelope, version: 3, reviews: [] } });
+    const v = await marketingReadView(r.ports, r.ports.store, CLIENT,
+      PERIOD);
+    if (!v.ok) throw new Error(v.message);
+    const trig = await marketingTriggers(r.ports.store, v.view);
+    const s = marketingStepsOf(v.view, trig);
+    const mine = s.ok ? s.steps.filter((x) => x.kind === "review"
+      && x.by === "arabic-editor" && x.artifact === "client-brief") : [];
+    expect(mine).toEqual([]);
+  });
+  it("is not held at sign-off for the editor, extended blocks too",
     async () => {
       const r = await m2aRig();
       await briefInReview(r, false);
@@ -114,7 +95,7 @@ describe("a document that carries Arabic", () => {
         "client-brief", 2);
       const a = await sg.host.call("signoff_decide", { client: CLIENT,
         ref: REF, kind: "sign-off", decision: "pass", openItems: [] });
-      expect(said(a as never)).toMatch(/^arabic-review-missing/);
+      expect(said(a as never)).not.toMatch(/^arabic-review-missing/);
     });
 });
 
