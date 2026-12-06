@@ -17,7 +17,7 @@ Copywriter via the Creative Director; this file covers their setting.
    policy in `platform-specs` and `compliance` before designing around
    a text share [judgment].
 3. Contrast: body-size text needs at least 4.5:1 against what is behind
-   it; large text 3:1 (see the colour framework) [S2].
+   it; large text 3:1 (see the colour framework) [S1].
 4. Text over photographs needs a stable backing: a solid or gradient
    scrim of 40 to 60% black or the brand dark, a blurred panel, or a
    quiet image zone sampled at multiple points [judgment]. Measure the
