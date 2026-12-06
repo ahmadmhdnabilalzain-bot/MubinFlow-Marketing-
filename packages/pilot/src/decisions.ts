@@ -41,6 +41,9 @@ export const Decision = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("pause"), ...Who,
     reason: z.string().min(1).max(300) }),
   z.strictObject({ kind: z.literal("resume"), ...Who }),
+  /** The client owner lets the expert decide, up to this date. */
+  z.strictObject({ kind: z.literal("expert-decides"), ...Who,
+    end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }),
 ]);
 export type Decision = z.infer<typeof Decision>;
 
@@ -54,9 +57,13 @@ export const Standing = z.strictObject({
   covers: z.array(z.enum(["approve-document", "release-document"]))
     .min(1) });
 
+/** The days the client asked the content to cover: the whole period
+ * if unset. */
+const Days = z.number().int().min(1).max(366);
+
 /** What the client handed over at set-up. */
 export const IntakeIn = z.strictObject({
-  by: z.string().min(1).max(60), at: Who.at,
+  by: z.string().min(1).max(60), at: Who.at, days: Days.optional(),
   website: z.string().max(300).optional(),
   socialLinks: z.array(z.strictObject({ platform: z.string().min(1)
     .max(40), url: z.string().max(300) })).max(20).optional(),
@@ -78,6 +85,8 @@ export const Decisions = z.strictObject({
     .max(20).optional(),
   intake: IntakeIn.optional(), standing: Standing.optional(),
   choices: z.strictObject({
+    /** Days asked for; kept as `days` on the period budget. */
+    days: Days.optional(),
     profile: z.record(z.string(), z.unknown()).optional(),
     contentChoice: z.record(z.string(), z.unknown()).optional(),
     periodBudget: z.record(z.string(), z.unknown()).optional(),

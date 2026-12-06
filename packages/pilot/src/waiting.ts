@@ -52,3 +52,15 @@ export async function describeActions(p: Pilot, d: Decisions,
     + ` (${String(e.prepared["class"] ?? "an action")}), due ${
       String(e.prepared["dueAt"])}. ${e.why.message}`);
 }
+
+/** A piece the expert did not decide for, as the walk reports it. */
+export type Held = { artifact: string; version: number;
+  key?: string | undefined; why: string };
+
+/** Why the rule said no, one line each, in plain words. */
+export function heldLines(held: readonly Held[]): string[] {
+  return held.map((h) => `The client let the expert decide, but the `
+    + `rule did not approve ${h.artifact} version ${h.version}${
+      h.key ? ` (${h.key})` : ""}, so it waits for the client: ${
+      h.why}`);
+}

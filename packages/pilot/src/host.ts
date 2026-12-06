@@ -12,10 +12,13 @@ import {
   type MarketingAdapterCapability, type MarketingFiles,
   type MarketingMedia, type MarketingPorts, type MarketingRunner,
   type MarketingSecrets, type MarketingViewer,
+  marketingScreenFromClassifier, type MarketingClassifier,
+  type MarketingIntakeScreen, type MarketingIntakeSorter,
 } from "@payroll/marketing/marketing";
 import { openFileHost, type FileHost } from "@payroll/marketing-host-file";
 import {
-  createRunner, sdkSession, type ModelSession, type RunLimits,
+  createRunner, modelSorter, sdkAsk, sdkSession, type ModelSession,
+  type RunLimits,
 } from "@payroll/marketing-runner";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
 import {
@@ -56,8 +59,15 @@ export type PilotOptions = {
   maxRuns?: number;
   /** Most agent steps run side by side in one walk; 4 if unset. */
   parallel?: number;
-  /** Seconds a walk holds the client; short, as the folder lock is
-   * what keeps two processes apart. 5 if unset. */
+  /** The intake sorter; a model's (`modelSorter(sdkAsk())`) if unset. */
+  sorter?: MarketingIntakeSorter;
+  /** The classifier the flagger and the intake screen are given; the
+   * scripted "off" one if unset (the pilot has no other). */
+  classifier?: MarketingClassifier;
+  /** The intake screen; made from the classifier if unset. */
+  screen?: MarketingIntakeScreen;
+  /** Seconds a walk holds the client; the walk renews it while it
+   * runs, and a busy machine must not lose it. 60 if unset. */
   leaseSeconds?: number;
   /** Only for tests: lets the folder lie inside the repository. */
   allowInsideRepository?: boolean;
@@ -73,6 +83,20 @@ export function realClock(): MarketingClock {
       instant: new Date().toISOString() }),
     localDate: async () => ({ ok: true as const, date: new Date(
       Date.now() + 4 * 3_600_000).toISOString().slice(0, 10) }),
+  };
+}
+
+/** What the tool host knows of prices: the settings' multiplier and
+ * the rate of the day, from the rates port. */
+function pricingOf(ports: MarketingPorts,
+  read: () => Promise<{ multiplier: number }>,
+  clock: MarketingClock) {
+  return async () => {
+    const day = await clock.localDate();
+    if (!day.ok) return null;
+    const r = await ports.rates.rateOn(day.date);
+    return r.ok ? { multiplier: (await read()).multiplier, rate: r.rate }
+      : null;
   };
 }
 
@@ -114,19 +138,23 @@ function build(o: PilotOptions, host: FileHost, clock: MarketingClock) {
     marketingFixture("operator-settings"));
   const read = async () => settings;
   const meter = marketingMeter(ports, read);
-  const flagger = marketingFlagger({ ...ports,
-    classifier: marketingScriptedClassifier(() => undefined) });
-  const tools = marketingToolHost(ports, flagger, {});
+  const classifier = o.classifier
+    ?? marketingScriptedClassifier(() => undefined);
+  const flagger = marketingFlagger({ ...ports, classifier });
+  const tools = marketingToolHost(ports, flagger,
+    { pricing: pricingOf(ports, read, clock) });
   const cap = host.capabilities;
   const billing = marketingBilling(ports, cap.billing, read);
   const rawPlan = marketingPlan(ports, billing, cap.billing);
   const orchestrator = (owner: string, more: { maxRuns?: number } = {}) =>
     marketingOrchestrator(ports, { run: cap.run, tools, meter }, { owner,
-      maxRuns: o.maxRuns ?? 100, leaseSeconds: o.leaseSeconds ?? 5,
+      maxRuns: o.maxRuns ?? 100, leaseSeconds: o.leaseSeconds ?? 60,
       ...(o.parallel === undefined ? {} : { parallel: o.parallel }),
       ...more });
   return { host, ports, folder: o.folder, orchestrator,
-    intake: marketingIntake(ports, { reader }),
+    intake: marketingIntake(ports, { reader,
+      sorter: o.sorter ?? modelSorter(sdkAsk(undefined, o.claude)),
+      screen: o.screen ?? marketingScreenFromClassifier(classifier) }),
     plan: rawPlan, queue: marketingQueue(ports, read),
     switches: marketingSwitches(ports),
     close: () => host.close() };
