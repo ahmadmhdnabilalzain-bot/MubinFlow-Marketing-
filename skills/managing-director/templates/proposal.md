@@ -35,9 +35,10 @@ Moves: three to five, each a verb phrase ending in the measure it moves.
 Why this: one line the client's finance lead would accept.
 
 ## Scope of work
-Deliverables: a table (deliverable, count, frequency, format).
+Deliverables: a table, one row per deliverable: deliverable | count |
+frequency | format.
 Diagnostic or phase 0: scope and fixed fee in AED, or Not applicable.
-Service levels: reply time in business days, report date, call rhythm.
+Service levels: reply time in business days; report date each month.
 Languages: English, Arabic, others; who checks the Arabic.
 
 ## Assumptions
@@ -50,12 +51,15 @@ Named items that look included but are not: media spend, production,
 licences, translation, events, anything the client asked about.
 
 ## Timeline
-Start trigger, first deliverable <YYYY-MM-DD>, first report
-<YYYY-MM-DD>, review point at day 90.
+Start trigger: what starts the work.
+First deliverable: what it is and <YYYY-MM-DD>.
+First report: <YYYY-MM-DD>.
+Review point: day 90, <YYYY-MM-DD>.
 
 ## Fees and billing
 Fee model: retainer | project | performance | hybrid.
-Fees: amounts in AED excluding VAT; VAT on its own line.
+Fees: amounts in AED excluding VAT.
+VAT: rate and amount in AED on its own line.
 Deposit: set-up or advance in AED, invoiced when.
 Billing date, payment term in days, method.
 Media: budget in AED a month, paid by the client direct to the platform.
@@ -69,15 +73,19 @@ How extra work is raised, estimated, approved and billed; rate card in
 AED per hour and per day; the client's named approver.
 
 ## Governance and AI use
-Contacts, meeting rhythm, report date, escalation route.
+Contacts: named person and role on each side.
+Meeting rhythm: who meets, how long, how often.
+Report date and escalation route.
 AI use: which work AI agents do, which person reviews it, the release
 level for this client, and the human-only route on request.
 
 ## Terms
-Term, renewal, notice, termination and exit handover in days.
+Term in months; renewal; notice in days; termination; exit handover
+in days.
 Ownership of accounts, content and data; licence of agency tools.
-Confidentiality, data protection, liability limit.
-Governing law and forum (counsel confirms).
+Confidentiality; data protection (who processes what, on whose
+instructions); liability limit in AED or months of fees.
+Governing law and forum, or "Not known:" and who confirms by when.
 
 ## Open items
 | Item | Owner | Due |

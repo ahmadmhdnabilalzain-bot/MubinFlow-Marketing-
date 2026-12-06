@@ -7,7 +7,7 @@
 - Built from: discovery call notes with Hessa and Arjun
 - Client approval: Hessa, managing partner, 2026-11-27, signed copy in
   the client folder
-- Release: the agency owner, 2026-11-18, level 1
+- Release: Yusuf Haddad, agency owner, 2026-11-18, level 1
 
 ## Situation
 Goal: 25 qualified leads a month (a company with turnover of at least
@@ -39,14 +39,21 @@ Why this: the sector has few buyers and search keywords are costly, so
 a search test in month three decides whether to add it.
 
 ## Scope of work
-Deliverables: set-up in weeks 1 to 3 (tracking plan, CRM clean-up, lead
-definition, landing page); monthly 8 LinkedIn posts for the managing
-partner, 4 company page posts, 2 emails, 1 ad campaign within the media
-budget, 1 landing page update.
-Diagnostic or phase 0: Not applicable: baseline known.
+Deliverables:
+| Deliverable | Count | Frequency | Format |
+|---|---|---|---|
+| LinkedIn posts, managing partner | 8 | monthly | text and image |
+| Company page posts | 4 | monthly | text and image |
+| Emails to the CRM | 2 | monthly | HTML email |
+| LinkedIn lead-generation campaign | 1 | monthly | managed campaign |
+| Landing page update | 1 | monthly | live page |
+| Report | 1 | monthly | PDF, 5 pages |
+Diagnostic or phase 0: set-up in weeks 1 to 3 for a fixed fee of AED
+12,000: tracking plan, CRM clean-up, lead definition, landing page.
 Service levels: reply in 1 business day; report on the fifth working
-day; one 45-minute call a month.
-Languages: English; Arabic only on request, priced separately.
+day of each month.
+Languages: English; Arabic only on request, priced separately and
+checked by a native Arabic reviewer.
 
 ## Assumptions
 Access and assets: LinkedIn, CRM and website access within five working
@@ -61,14 +68,16 @@ translation; event attendance; any tax advice; any promise of a number
 of leads in a given month.
 
 ## Timeline
-Start on signature. Tracking live 2026-12-18; first email 2026-12-23;
-first ad 2026-12-30; first report 2027-01-07 (fifth working day);
-review at day 90 with a go or stop on the search test.
+Start trigger: signature of the proposal, 2026-11-27.
+First deliverable: tracking plan live, 2026-12-18.
+First report: 2027-01-07.
+Review point: day 90, 2027-02-25, with a go or stop on the search test.
 
 ## Fees and billing
 Fee model: hybrid (retainer plus bonus).
-Fees: set-up AED 12,000; retainer AED 18,500 a month; VAT on its own
-line of each invoice.
+Fees: set-up AED 12,000; retainer AED 18,500 a month, excluding VAT.
+VAT: 5%, AED 600 on the set-up invoice and AED 925 on each retainer
+invoice, on its own line.
 Deposit: the AED 12,000 set-up fee, invoiced on signature.
 Billing date: first working day of each month in advance; payable in 30
 days by bank transfer.
@@ -79,24 +88,33 @@ Price review: annual, 60 days' notice, capped at 5%.
 Valid until: 2026-12-18.
 
 ## Change control
-Extra work is estimated at the rate card (AED 450 an hour, AED 3,200 a
-day) and approved by Arjun before it starts.
+Extra work is raised in writing by `account-manager`, estimated at the
+rate card (AED 450 an hour, AED 3,200 a day), approved by Arjun,
+business development, before it starts and billed on the next monthly
+invoice.
 
 ## Governance and AI use
-Contacts: the account manager daily; escalation to the managing
-director after two missed deadlines; report on the fifth working day.
+Contacts: `account-manager` daily; Hessa, managing partner, and Arjun,
+business development, for the client.
+Meeting rhythm: one 45-minute call a month, after the report.
+Report date and escalation: fifth working day; escalation to
+`managing-director` after two missed deadlines.
 AI use: AI agents draft posts, emails and reports; a named person
 reviews every item before it goes out and Hessa approves every tax
 statement. Release level 0 for 30 days, then 1. Human-only route on
 request.
 
 ## Terms
-Six-month term, then monthly on 30 days' notice; exit handover within
-ten working days. Accounts, audiences and content belong to the client;
-the agency keeps its templates. Confidentiality both ways; client names
-never published without written consent. Liability limited to fees paid
-in the prior three months. Governing law and forum: to be confirmed by
-counsel.
+Term: six months, then monthly; notice 30 days; either side may end it
+after the term; exit handover within ten working days.
+Ownership: accounts, audiences and content belong to the client; the
+agency keeps its templates.
+Confidentiality both ways; client names never published without written
+consent. Data protection: the agency processes the client's contacts
+only on its written instructions under a data-processing term. Liability
+limited to fees paid in the prior three months.
+Governing law and forum: Not known: `managing-director` confirms with
+counsel by 2026-11-25.
 
 ## Open items
 | Item | Owner | Due |
