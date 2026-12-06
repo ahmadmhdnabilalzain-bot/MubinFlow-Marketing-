@@ -548,3 +548,102 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Gmail 5,000-a-day sender threshold and spam rate
+
+## S63
+- title: About your Google Ads account limits
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6372658
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: account and ad group limits
+
+## S64
+- title: Build and Submit a Sitemap
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: sitemap file limits
+
+## S65
+- title: Title [title] and structured title [structured_title]
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/6324415
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: product title length
+
+## S66
+- title: Description [description] and structured description [structured_description]
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/6324468
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: product description length
+
+## S67
+- title: Content Publishing
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/content-publishing
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Instagram API publishing rate limit
+
+## S68
+- title: Direct Post
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-posting-api-reference-direct-post
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: TikTok direct post rate and caption limits
+
+## S69
+- title: Scheduled posts for LinkedIn Pages
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a548192
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: LinkedIn Page scheduling window
+
+## S70
+- title: Pages API posts
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/pages-api/posts
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Facebook Page scheduled post window
+
+## S71
+- title: Marketing API Rate Limiting
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/overview/rate-limiting/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Marketing API rate score
+
+## S72
+- title: Profile Asset Management
+- publisher: Snap Developers
+- url: https://developers.snap.com/marketing-api/Public-Profile-API/ProfileAssetManagement
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Spotlight posting description limit and scheduling
+
+## S73
+- title: Edit video settings
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/57404
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: video title and description limits

@@ -92,4 +92,6 @@ Other
   of sizes that cover most work.
 - [Refresh procedure](refresh-procedure.md): read when a figure is
   older than its interval, or when a placement rejects an asset.
+- [API and scheduling limits](api-limits.md): read when a tool will
+  publish, schedule or upload by API, or for feed and account limits.
 - [Sources](sources.md): read when you need the page behind a tag.
