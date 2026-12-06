@@ -17,8 +17,8 @@ Do not segment finer than the budget can serve.
 - Ehrenberg-Bass research is said to argue that brands grow mainly by reaching
   many category buyers rather than by narrow loyal groups; use that as a
   check against over-narrow targeting for mass categories, and as a
-  reason to keep reach broad for large markets [unverified]. For small local budgets
-  the arithmetic still favours a tight geography and segment.
+  reason to keep reach broad for large markets [unverified]. For small
+  local budgets the arithmetic still favours a tight geography and segment.
   [judgment]
 
 ## Mental availability and category entry points
