@@ -21,57 +21,71 @@ first allocation, so it is named in `Built from` only when one exists.
 - Built from: `marketing-strategy` v<n>, and `performance-report` v<n>
   when one exists
 - Sign-off: `managing-director`, YYYY-MM-DD
-- Client approval: name and role, YYYY-MM-DD, where the proof is (the
-  written approval of the media envelope)
+- Client approval: name, role, YYYY-MM-DD, where the proof is (the
+  written approval of the media envelope; dated after the version)
 
 ## Verdict and ask
 - Summary: where the money goes, the result range expected and the
   biggest risk, in one paragraph.
-- Decision needed from the client: each as a question with our
-  recommendation and a deadline; "Not applicable: none" if none.
+- Decision needed from the client: the question, our recommendation,
+  who decides (named person and role) and the deadline (YYYY-MM-DD);
+  "Not applicable: none" if none.
 
 ## Unit economics
-- Price basis: ex-VAT or inclusive, and the 5 per cent adjustment if
-  inclusive.
+- Price basis: ex-VAT or inclusive, the average order value in AED and
+  the 5 per cent adjustment if inclusive.
 - Contribution per order or lead: AED, with the arithmetic from the
   client's costs.
 - Break-even ROAS: a number to two decimals.
 - Allowable CPA and new-customer ROAS floor: AED and a number, with the
   cushion used.
-- Goal check: goal converted to conversions, the cost ceiling in AED,
-  and whether the budget can buy it.
+- Goal in conversions: the goal converted to a count a month (orders,
+  leads or jobs) with the arithmetic.
+- Cost ceiling: AED per conversion.
+- Can the budget buy it: budget divided by the ceiling, against the
+  count, and where the rest must come from.
 
 ## Allocation
 - Media envelope: AED, excluding VAT and fees.
-- Channel lines: one per channel: role (capture, create, convert,
-  retain), AED, percentage of the envelope, method and evidence, target,
-  floor and ceiling, low-base-high forecast in AED of revenue or
-  leads, stop-loss and owner.
-- Owned channels (email, WhatsApp, SMS): spend in AED and pacing by week
-  for the `crm-email-specialist`, or "Not known:" and how it will be
-  found.
-- Test budget: AED and percentage (10 to 15 per cent), and the rule
-  for moving a test to a main line.
+- Channel lines: one per channel, each with: role (capture, create,
+  convert, retain), AED, percentage of the envelope, method and
+  evidence, one target (a ROAS number or a CPA in AED), floor, ceiling
+  in AED (a capped line's ceiling is its amount), low-base-high
+  forecast in AED of revenue or leads, stop-loss and owner.
+- Owned channels spend: AED of media (email, WhatsApp, SMS).
+- Owned channels pacing: sends by date for the `crm-email-specialist`.
+- Owned channels fees: AED, or "Not known:" and how it will be found.
+- Test budget: AED and percentage (10 to 15 per cent).
+- Test budget forecast: low, base and high in AED of revenue.
+- Test rule: the result that moves a test to a main line.
 - Reserve: AED and percentage (about 5 per cent), and who may move it.
 - Totals check: lines add to the envelope; percentages add to 100.
+- Forecast totals: low, base and high ad-driven revenue in AED, and
+  the base first-order contribution against the AED deployed.
 
 ## Pacing
 - Daily or weekly plan: planned spend with weights for weekends,
   evenings, paydays and any seasonal window.
-- Platform limits that matter: daily overshoot rule and monthly cap
-  for each platform, each with its source tag.
-- Checkpoints: dates and the action at a ratio below 0.85 and above
-  1.10.
+- Platform limits that matter: one per platform with the daily budget
+  in AED, the daily overshoot rule, the weekly cap in AED or "Not
+  applicable:", the monthly cap in AED or "Not applicable:", and the
+  source tag.
+- Checkpoints: each date (YYYY-MM-DD) with the action at a ratio below
+  0.85 and the action above 1.10.
 
 ## Measurement and counting
 - Conversion per channel: what counts, window, lag, and where WhatsApp
   and phone leads are counted.
 - Attribution settings: platform windows and models.
-- Reconciliation: business-side source and the platform-to-orders
-  tolerance from the measurement pack.
+- Reconciliation: business-side source, the platform-to-orders
+  tolerance from the measurement pack, the latest ratio, and the check
+  made when it is above.
 
 ## Seasonal and capacity notes
-- Calendar: dates in the window, each marked forecast or confirmed.
+- Calendar: each window with its start date; a moving date gives the
+  earliest and latest forecast date and is marked forecast.
+- Seasonal lift: percentage, days and the funding in AED, or "Not
+  applicable:".
 - Capacity: the throttle rule for capacity-bound clients, or "Not
   applicable:" and why.
 
