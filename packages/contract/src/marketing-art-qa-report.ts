@@ -1,24 +1,26 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
-  MarketingLooseMeasure,
+  MarketingCount,
+  MarketingMeasure,
   MarketingOwner,
   marketingKnown,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import { MarketingCheckResult } from "./marketing-fields-b6b";
 import { marketingArtifact } from "./marketing-envelope";
 
-const Known = (max: number) => marketingKnown(marketingProse(max));
-const Evidence = marketingKnown(text(1, 300));
+const Line = marketingProse(500);
+const Pass = z.enum(["pass", "fail"]);
 
 const Scope = marketingSection({
-  urls: z.array(text(1, 200)).min(1),
   environment: z.enum(["staging", "live"]),
   date: IsoDate,
   tester: MarketingOwner,
+  buildVersion: text(1, 200),
+  urls: z.array(text(1, 200)).min(1),
   notTested: marketingProse(500),
 });
 
@@ -35,94 +37,104 @@ const Device = z.strictObject({
   device: text(1, 120),
   browser: text(1, 80),
   widthPx: z.number().int().min(200),
-  result: MarketingCheckResult,
-  evidence: Evidence,
+  result: Pass,
+  evidence: text(1, 300),
 });
 
+const Manual = z.strictObject({ what: text(1, 300), result: Pass });
+
 const Links = marketingSection({
-  crawled: Count,
-  broken: marketingProse(500),
-  whatsapp: marketingProse(500),
-  tel: Known(500),
+  linksChecked: MarketingCount,
+  brokenFound: MarketingCount,
+  tel: Manual,
+  whatsapp: Manual,
 });
 
 const FormCase = z.strictObject({
-  case: text(1, 200),
-  result: MarketingCheckResult,
-  crmRecordSeen: marketingKnown(z.boolean()),
-  notificationSeconds: marketingKnown(z.number().min(0)),
+  case: text(1, 120),
+  result: text(1, 60),
+  recordSeen: text(1, 120),
+  seconds: z.number().min(0),
 });
 
 const EventTest = z.strictObject({
   event: text(1, 60),
-  previewCount: Count,
-  debugView: MarketingCheckResult,
-  platformHelper: MarketingCheckResult,
-  consentDenied: MarketingCheckResult,
-  reload: marketingKnown(MarketingCheckResult),
+  preview: text(1, 60),
+  debugView: text(1, 60),
+  platformHelper: text(1, 60),
+  consentDenied: text(1, 60),
+  reload: text(1, 60),
 });
 
 const Tracking = marketingSection({
   events: marketingTable(EventTest, { min: 1 }),
-  tools: Known(300),
-  testTrafficExcluded: Known(300),
+  toolsAndVersions: Line,
+  testTrafficExcluded: Line,
+  deduplication: marketingOrNotApplicable(Line),
 });
 
 const Speed = marketingSection({
   method: text(1, 200),
-  lcp: MarketingLooseMeasure,
-  interaction: marketingKnown(MarketingLooseMeasure),
+  date: IsoDate,
+  lcp: MarketingMeasure,
   cls: z.number().min(0),
-  weight: MarketingLooseMeasure,
-  requests: Count,
-  budget: MarketingLooseMeasure,
-  fieldStatus: Known(300),
+  requests: MarketingCount,
+  interaction: z.strictObject({
+    kind: z.enum(["inp", "total-blocking-time"]),
+    value: MarketingMeasure,
+  }),
+  weight: MarketingMeasure,
+  budget: MarketingMeasure,
+  mainCauseAndFix: marketingOrNotApplicable(Line),
+  fieldStatus: marketingKnown(Line),
 });
 
 const Accessibility = marketingSection({
-  automated: marketingProse(800),
-  keyboard: MarketingCheckResult,
-  zoom200: MarketingCheckResult,
-  screenReader: marketingKnown(MarketingCheckResult),
+  automatedToolAndResult: marketingProse(800),
+  keyboard: Pass,
+  zoom200: Pass,
+  screenReader: z.strictObject({ reader: text(1, 120), result: Pass }),
+  sixCommonCategories: marketingProse(500),
 });
 
 const Language = marketingSection({
-  arabicLayout: Known(500),
-  englishLayout: Known(500),
-  languageSwitch: Known(500),
-  mixedDirection: Known(500),
+  arabicLayout: Line,
+  englishLayout: Line,
+  languageSwitch: Line,
+  mixedDirection: Line,
 });
 
 const Search = marketingSection({
-  title: Known(300),
-  description: Known(300),
-  canonical: Known(300),
-  robots: Known(300),
-  hreflang: Known(300),
-  schema: Known(300),
-  redirects: Known(300),
+  title: Line,
+  description: Line,
+  canonical: Line,
+  robots: Line,
+  hreflang: Line,
+  schema: Line,
+  redirects: marketingOrNotApplicable(Line),
+  sitemap: Line,
 });
 
 const Security = marketingSection({
-  https: Known(300),
-  headers: Known(300),
-  cookiesAfterReject: Known(300),
-  scriptsRegister: Known(300),
-  secrets: Known(300),
+  httpsAndMixedContent: Line,
+  headers: marketingKnown(Line),
+  cookiesAfterReject: Line,
+  scriptsRegister: Line,
+  secretsCheck: Line,
 });
 
 const Content = marketingSection({
-  price: Known(500),
-  offer: Known(500),
-  phone: Known(300),
-  address: Known(300),
-  claims: Known(500),
+  price: Line,
+  offer: Line,
+  phone: Line,
+  address: Line,
+  claims: Line,
 });
 
 const Rollback = marketingSection({
-  restorePoint: marketingProse(300),
-  steps: marketingProse(500),
-  minutes: z.number().min(0),
+  restorePointLocation: text(1, 200),
+  rollbackSteps: marketingProse(500),
+  rollbackTime: MarketingMeasure,
   tested: z.boolean(),
 });
 

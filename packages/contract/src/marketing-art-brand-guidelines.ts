@@ -9,24 +9,21 @@ import {
 import { marketingArtifact } from "./marketing-envelope";
 
 const Trait = z.strictObject({ is: text(1, 80), not: text(1, 80) });
+const Lines = z.array(text(1, 300)).min(1);
+const WithReason = marketingTable(z.strictObject({
+  reference: text(1, 200),
+  reason: text(1, 200),
+}), { min: 5, max: 5 });
 
 const Colour = z.strictObject({
-  role: z.enum(["core", "neutral", "accent"]),
   name: text(1, 60),
+  role: z.enum(["core", "neutral", "accent"]),
   hex: z.string().regex(/^[0-9A-F]{6}$/),
   rgb: text(1, 60),
   cmyk: text(1, 60),
   pantone: marketingKnown(text(1, 60)),
+  use: text(1, 200),
 });
-
-const Family = z.strictObject({
-  script: z.enum(["latin", "arabic"]),
-  family: text(1, 120),
-  licence: marketingProse(300),
-});
-
-const Reference = z.array(text(1, 300)).min(1);
-const Five = z.array(text(1, 300)).length(5);
 
 const PurposeAndPersonality = marketingSection({
   purpose: text(1, 300),
@@ -35,12 +32,17 @@ const PurposeAndPersonality = marketingSection({
 });
 
 const LogoSystem = marketingSection({
-  versions: Reference,
+  versions: Lines,
+  scripts: marketingProse(800),
   clearSpace: text(1, 300),
-  minimumSizes: Reference,
-  colourVersions: Reference,
-  misuse: z.array(text(1, 300)).length(5),
-  files: Reference,
+  minimumSizes: marketingTable(z.strictObject({
+    version: text(1, 80),
+    digital: text(1, 60),
+    print: text(1, 60),
+  }), { min: 1 }),
+  colourVersions: Lines,
+  fileList: Lines,
+  misuseExamples: z.array(text(1, 300)).length(5),
 });
 
 const DistinctiveAssets = marketingSection({
@@ -57,16 +59,25 @@ const Colours = marketingSection({
   contrast: marketingTable(z.strictObject({
     pair: text(1, 120),
     ratio: z.number().min(1).max(21),
+    rule: text(1, 200),
   }), { min: 1 }),
-  bannedPairs: Reference,
+  bannedPairs: marketingTable(z.strictObject({
+    pair: text(1, 200),
+    reason: text(1, 300),
+  })),
 });
 
 const Typography = marketingSection({
-  families: marketingTable(Family, { min: 2 }),
-  sizesAndLineHeights: marketingProse(1000),
+  families: marketingTable(z.strictObject({
+    script: z.enum(["latin", "arabic"]),
+    family: text(1, 120),
+    licence: marketingProse(300),
+  }), { min: 2 }),
   weightPairs: text(1, 300),
+  sizes: marketingProse(1000),
+  lineHeights: text(1, 200),
   digitsRule: text(1, 300),
-  arabicTracking: text(1, 300),
+  tracking: text(1, 300),
 });
 
 const Layout = marketingSection({
@@ -79,17 +90,19 @@ const Layout = marketingSection({
 
 const Imagery = marketingSection({
   subjects: marketingProse(600),
-  light: text(1, 300),
-  framing: text(1, 300),
   authenticity: text(1, 300),
-  references: Five,
-  antiReferences: Five,
-  consentRules: text(1, 400),
+  light: text(1, 300),
+  colourGrade: text(1, 200),
+  framing: text(1, 300),
+  imageryRule: text(1, 300),
+  references: WithReason,
+  antiReferences: WithReason,
+  consentForms: text(1, 400),
 });
 
 const MotionAndSound = marketingSection({
   principle: text(1, 200),
-  timings: text(1, 300),
+  timings: text(1, 400),
   logoAnimation: text(1, 300),
   sonicAsset: text(1, 300),
   subtitleRules: text(1, 300),
@@ -98,18 +111,22 @@ const MotionAndSound = marketingSection({
 const Voice = marketingSection({
   traits: marketingTable(Trait, { min: 3, max: 3 }),
   toneDial: text(1, 300),
-  messageHierarchy: marketingProse(600),
-  proofBank: Reference,
-  wordsToUse: z.array(text(1, 60)).min(1),
-  wordsToAvoid: z.array(text(1, 60)).min(1),
-  arabicSamples: marketingTable(z.strictObject({
+  messagePillars: marketingTable(z.strictObject({
+    pillar: text(1, 80),
+    benefit: text(1, 200),
+  }), { min: 1 }),
+  proofBank: Lines,
+  englishSample: text(1, 300),
+  arabicSample: z.strictObject({
     arabic: text(1, 300),
     gloss: text(1, 300),
-  }), { min: 1 }),
+  }),
+  wordsToUse: z.array(text(1, 60)).min(1),
+  wordsToAvoid: z.array(text(1, 60)).min(1),
 });
 
 const Templates = marketingSection({
-  lockedTemplates: z.array(text(1, 200)).min(1),
+  lockedTemplates: Lines,
   mockUps: marketingProse(600),
 });
 
@@ -122,11 +139,12 @@ const Rights = marketingSection({
 });
 
 const Governance = marketingSection({
-  signOffs: marketingProse(600),
+  signOff: marketingProse(600),
   turnaroundDays: z.number().int().min(1),
   versionRules: text(1, 300),
   contact: text(1, 200),
   changeLog: text(1, 300),
+  spotCheck: text(1, 200),
 });
 
 /** The body of the brand identity guidelines, one key per section. */

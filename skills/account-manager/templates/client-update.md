@@ -31,13 +31,13 @@ One bullet per decision, each naming: what; who decided (name and role);
 file and version; date (YYYY-MM-DD). The written trail; copy what was agreed.
 
 ## Progress against the plan
-Each `roadmap-90d` milestone with status (done | on track | at risk | late)
-from `status-report`; then the three deliverables due next week, each with
-a date (YYYY-MM-DD).
+Each `roadmap-90d` milestone: status (done | on track | at risk | late) from
+`status-report` and its date (YYYY-MM-DD); then the three deliverables due next
+week, each with a date (YYYY-MM-DD).
 
 ## Results this week
-Three to five numbers, each naming: value, target, window (YYYY-MM-DD to
-YYYY-MM-DD), one-line meaning. State data lags.
+Three to five numbers, each naming: value (one number with its unit); target;
+window (YYYY-MM-DD to YYYY-MM-DD); one-line meaning. State data lags.
 
 ## Open items
 | Item | Owner | Due |

@@ -1,132 +1,38 @@
 [
   {
-    "path": "envelope.builtFrom",
+    "path": "body.scorecard",
     "example": {
       "$lines": [
-        "then Search Console and GA4 exports for November",
-        "2026; the optimisation plan is also useful"
+        "Last-year conversions: the 2025 tracking is not in",
+        "the export; Arjun, business development, asks the",
+        "previous agency by 2026-12-20. Last-year vitals:",
+        "Search Console history before 2026-02 is not in the",
+        "export. Last-year referring domains: pull from the",
+        "link tool by 2026-12-20."
       ]
     },
     "fixture": null,
     "why": {
       "$lines": [
-        "exports are data sources, not documents the envelope",
-        "can reference"
+        "the template has no field for notes under the",
+        "scorecard; the cells carry \"Not known:\" and how"
       ]
     }
-  },
-  {
-    "path": "body.scorecard.3.thisMonth",
-    "example": "41 of 44",
-    "fixture": {
-      "value": 41,
-      "unit": "count"
-    },
-    "why": "the 44 is the target"
-  },
-  {
-    "path": "body.scorecard.2.lastYear",
-    "example": "Not known",
-    "fixture": {
-      "notKnown": {
-        "$lines": [
-          "The 2025 tracking is not in the export; Arjun will",
-          "ask the previous agency for it by 2026-12-20"
-        ]
-      }
-    },
-    "why": "the example's note below the table says why"
-  },
-  {
-    "path": "body.scorecard.4.lastYear",
-    "example": "Not known",
-    "fixture": {
-      "notKnown": {
-        "$lines": [
-          "The Search Console vitals history is not in the",
-          "export; Arjun will ask the previous agency for it by",
-          "2026-12-20"
-        ]
-      }
-    },
-    "why": "the example's note below the table says why"
-  },
-  {
-    "path": "body.scorecard.5.lastYear",
-    "example": "Not known",
-    "fixture": {
-      "notKnown": "Not known"
-    },
-    "why": "the example gives no way to find it"
   },
   {
     "path": "body.workShipped",
     "example": {
       "$lines": [
-        "Guide with dated rules and a \"last reviewed 2",
-        "November 2026\" line."
+        "CS-01 is positive but not yet conclusive: the",
+        "control group is four pages. CS-02 is too early to",
+        "read beyond its first month."
       ]
     },
     "fixture": null,
     "why": {
       "$lines": [
-        "no change set id, date or first read, which the",
-        "template asks for each change"
+        "the template has no field for a note after the table"
       ]
     }
-  },
-  {
-    "path": "body.localAndLinks.replyRate",
-    "example": "(absent)",
-    "fixture": {
-      "notKnown": {
-        "$lines": [
-          "Not stated in the example; read from the Business",
-          "Profile"
-        ]
-      }
-    },
-    "why": "the template names a reply rate"
-  },
-  {
-    "path": "body.localAndLinks.linksWon.*.pageLifted",
-    "example": "(absent)",
-    "fixture": {
-      "notKnown": "Not stated in the example"
-    },
-    "why": {
-      "$lines": [
-        "the template says links won with the page lifted"
-      ]
-    }
-  },
-  {
-    "path": "body.localAndLinks",
-    "example": {
-      "$lines": [
-        "one data piece offered to two publications, no reply",
-        "yet; no manual action in Search Console"
-      ]
-    },
-    "fixture": null,
-    "why": "offered, not won; no field for it"
-  },
-  {
-    "path": "body.methodNote.dateRanges",
-    "example": "(absent)",
-    "fixture": "November 2026",
-    "why": "from the Built-from line"
-  },
-  {
-    "path": "body.methodNote",
-    "example": "English (tracker language); 40 terms tracked",
-    "fixture": null,
-    "why": "no field for either"
-  },
-  {
-    "path": "body.methodNote.brandTermListVersion",
-    "example": "brand term list unchanged since March",
-    "fixture": "Unchanged since March",
-    "why": "the example names no version"
   }
 ]

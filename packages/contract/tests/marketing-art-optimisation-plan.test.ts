@@ -16,9 +16,13 @@ describe("optimisation-plan", () => {
     structuredClone(good.body.decisionsThisWeek[0]));
   it.each([
     ["no verdict", "body.weekAndVerdict.verdict", undefined],
+    ["no main risk", "body.weekAndVerdict.mainRisk", undefined],
+    ["no planned spend on a pacing line",
+      "body.reconciledPosition.pacing.0.planned", undefined],
+    ["no daily budget", "body.channelStatus.0.dailyBudget", undefined],
     ["a verdict that is not a word", "body.weekAndVerdict.verdict", "fine"],
     ["a light that is not a colour", "body.channelStatus.0.light", "blue"],
-    ["spend that is a number", "body.channelStatus.0.spend", 450],
+    ["spend that is a number", "body.channelStatus.0.spendMonthToDate", 450],
     ["a layer outside the six", "body.decisionsThisWeek.0.layer", "price"],
     ["four decisions", "body.decisionsThisWeek", dec(4)],
     ["a pacing ratio outside the band with no cause",
@@ -30,7 +34,8 @@ describe("optimisation-plan", () => {
     expect(path(p, value)).toBe(want);
   });
   it("accepts a pacing ratio outside the band with its cause", () => {
-    const pace = [{ channel: "All", ratio: 1.4, cause: "Sale week" }];
+    const pace = [{ channel: "All", planned: "100.00", actual: "140.00",
+      ratio: 1.4, cause: "Sale week" }];
     expect(path("body.reconciledPosition.pacing", pace)).toBe("");
   });
   it("rejects a red channel with no diagnosis", () => {

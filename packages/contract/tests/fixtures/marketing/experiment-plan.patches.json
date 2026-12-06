@@ -1,64 +1,19 @@
 [
   {
-    "path": "body.design.variants, unchanged",
+    "path": "body.qualityAssurance",
     "example": {
       "$lines": [
-        "Variants: control is ...; Price, images, button, reviews and",
-        "their position do not change."
-      ]
-    },
-    "fixture": "two fields",
-    "why": "joined fields: variants and what must not change, split"
-  },
-  {
-    "path": "body.test",
-    "example": {
-      "$lines": [
-        "planned start 2027-01-11 (Monday); (three whole weeks,",
-        "before Ramadan starts about 2027-02-08, an estimate)"
+        "Cash on delivery orders count as purchases;",
+        "refusals at the door are tracked in the 14-day",
+        "return guardrail."
       ]
     },
     "fixture": null,
-    "why": "template has no field for the notes"
-  },
-  {
-    "path": "body.design.randomisation",
-    "example": "visitor (cookie); the same visitor sees the same variant.",
-    "fixture": "unit visitor, why as written",
-    "why": "joined fields: unit and why"
-  },
-  {
-    "path": "body.design.holds",
-    "example": "dates for the sends hold",
-    "fixture": "as written, no dates",
     "why": {
       "$lines": [
-        "template says with dates; the example gives them for",
-        "ppc-specialist only; holds kept as prose"
+        "the template has no Quality assurance line for",
+        "payment on delivery"
       ]
     }
-  },
-  {
-    "path": "body.metrics.secondary",
-    "example": "(diagnostic only)",
-    "fixture": null,
-    "why": "template has no field for it"
-  },
-  {
-    "path": "body.qualityAssurance.events",
-    "example": "no consent line",
-    "fixture": "as written",
-    "why": {
-      "$lines": [
-        "template names consent respected; the example says nothing",
-        "on consent; not patched in the fixture"
-      ]
-    }
-  },
-  {
-    "path": "body.design.traffic.included, excluded",
-    "example": "Traffic: all visitors ...; excluded: ...",
-    "fixture": "two fields",
-    "why": "joined fields: included and excluded, split"
   }
 ]

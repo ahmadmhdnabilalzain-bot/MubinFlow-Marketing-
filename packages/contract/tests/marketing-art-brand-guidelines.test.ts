@@ -14,13 +14,15 @@ describe("brand-guidelines", () => {
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
   it.each([
-    ["a missing file list", "body.logoSystem.files", undefined],
+    ["a missing file list", "body.logoSystem.fileList", undefined],
     ["a ratio that is text", "body.colour.contrast.0.ratio", "15.6"],
     ["a hex that is not a hex", "body.colour.colours.0.hex", "orange"],
-    ["four misuse examples", "body.logoSystem.misuse", ["a", "b", "c", "d"]],
+    ["four misuse examples", "body.logoSystem.misuseExamples",
+      ["a", "b", "c", "d"]],
     ["two personality traits", "body.purposeAndPersonality.traits",
       [{ is: "a", not: "b" }, { is: "c", not: "d" }]],
-    ["four references", "body.imagery.references", ["a", "b", "c", "d"]],
+    ["four references", "body.imagery.references",
+      (good.body as any).imagery.references.slice(0, 4)],
     ["a sign-off by the wrong agent", "envelope.signOff.by", "copywriter"],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
