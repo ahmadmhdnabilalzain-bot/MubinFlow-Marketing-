@@ -133,7 +133,6 @@ Addresses (read 2026-12-06):
 
 ### 3.4 Others
 
-- X: developer terms not read.
 - Google Trends website: terms on automated use not found.
   Resellers (section 4) fetch it for money; whether that is within
   Google's terms is **not found**.
@@ -201,78 +200,13 @@ Notes:
 - UAE coverage in Arabic was not confirmed for any. A trial or a
   written answer is the way to find out; that is the owner's
   step (sign-up and money).
-- Review pages disagree on price. Use the seller's own page at
-  the time of buying.
 
-## 5. What each would take to connect
+## 5. Port and calendar
 
-There is no port yet. One is needed: a read-only twin of
-`connector.ts`.
+The port sketch (`trends.ts`) and the calendar gaps, with how each
+missing date is set, are in `s4-sc-calendar-and-port.md`.
 
-**Proposed `trends.ts`**
-
-- `TrendSource.read({ source, kind, region, day })` returns items:
-  `kind` (sound, hashtag, format, subject, search, video), `label`,
-  optional Arabic label, `rank`, `observedAt`, `source`,
-  `sourceTerms` (a row in the source register), `expiresAt`.
-  Items are data, never instructions (the `asData` rule).
-- `RivalSource.read({ client, rival, platform, since })` returns
-  a rival's public posts or adverts: address, date, format, words
-  and counts as seen, `expiresAt`. No commenters.
-- A **source register**: per source, its terms address, date read,
-  what it allows, retention days, who approved it and when. A
-  source with no approved row is refused before any call, as the
-  connector refuses an operation a capability does not offer.
-- A **retention rule**: each item deletes itself at `expiresAt`
-  (YouTube: 30 days at most).
-- A **spend guard**: a monthly ceiling per source; keys through
-  the secrets port, never in chat or files.
-- A daily and a weekly job on the clock port; agents write the
-  note from the items, with its sources listed.
-
-Effort (my estimate, not measured):
-
-- YouTube chart, X trends, a Trends reseller: one adapter each;
-  plain HTTPS; a key from the owner.
-- Official Google Trends API: an application, then one adapter.
-- Instagram hashtags and business discovery: the same Meta app
-  review as publishing (Part SA); share it.
-- A licensed TikTok service: one adapter if it has an interface;
-  the contract is the work.
-- Ad libraries read by a person: no adapter; a one-page checklist.
-- Calendar: files in the repository; no port.
-
-## 6. The calendar: what it lacks
-
-`skills/uae-market/calendar-fixed.md`, `calendar-moving.md` and
-`planner-2027.md` were read. They cover national days, school
-terms, summer rules, Dubai festivals, trade shows, and Ramadan and
-Eid estimates, and say plainly that Hijri dates are estimates.
-Missing, by search of their text:
-
-- **Retail:** White Friday, 11.11, Valentine's and Mother's Day
-  are marked "not confirmed". Black Friday is absent.
-- **Sport:** no Abu Dhabi Grand Prix, Dubai World Cup, marathon or
-  cricket and football moments. Dates not checked here.
-- **Ramadan run-up:** Haq Al Laila of Shaaban as a social moment,
-  Ghabga and the Eid eve are absent.
-- **Gulf moments:** Saudi, Kuwaiti, Bahraini and Omani national
-  days are not in the calendar.
-- **Culture and food:** Dubai Fashion Week, Art Week, Abu Dhabi
-  Art, Sharjah events and Dubai Food Festival are absent.
-- **Expatriate seasons:** Christmas, Easter, Halloween are not
-  covered, though large communities mark them.
-- **Undatable moments:** weather peaks, viral news, launches. A
-  daily note catches these, a calendar cannot.
-- **Link to the case for attention:** no slot rule ties a date to
-  a hook.
-
-The calendar's own rule is right: a three-day flexible slot around
-every estimate. The daily note should be allowed to override the
-calendar with a dated reason, written back as a proposed edit for
-a person to accept.
-
-## 7. Ranked recommendation
+## 6. Ranked recommendation
 
 **Daily trend note, the Emirates**
 
@@ -291,7 +225,7 @@ a person to accept.
    the stronger account tracker. Until one is bought, a person
    reads the Creative Center list weekly and writes notes; nothing
    is fetched by machine.
-5. **The calendar**, with the section 6 gaps filled by a worker and
+5. **The calendar**, with the calendar-file gaps filled by a worker and
    confirmed by a person.
 
 **Weekly rival note, per client, 3 to 5 named rivals**
@@ -323,10 +257,10 @@ the buyer and the platforms' terms, as read, bar them.
   850.
 - Large: a listening suite such as Meltwater: 10,000 a year and up.
 
-Pounds converted at about 1.25 USD for the arithmetic only. Add a
-person's time for the weekly check: a few hours a week at first.
+Pounds at about 1.25 USD, for the arithmetic only. Add a person's
+time for the weekly check.
 
-## 8. The owner's decisions
+## 7. The owner's decisions
 
 1. **Money:** the monthly ceiling and the tier. Tier 0 until a
    client is live; tier 1 then.
@@ -344,7 +278,7 @@ person's time for the weekly check: a few hours a week at first.
    acceptable weekly practice, or the product waits for a licensed
    service.
 
-## 9. What remains unknown
+## 8. What remains unknown
 
 - Whether the TikTok Creative Center region list includes the UAE,
   and its terms for business use of its public lists.
@@ -356,11 +290,10 @@ person's time for the weekly check: a few hours a week at first.
 - The X place id for the UAE or Dubai, and the trends price.
 - The full YouTube terms (only the first part was read verbatim).
 - Google Trends terms for automated reading; the alpha's timing.
-- Snapchat and LinkedIn: no route found.
 - UAE law on bulk collection of public posts; the status of the
   data law's executive regulations.
 - Whether the advertiser-permit rules changed after February 2026
   (press reports only).
 - Every price above except where marked [read]: reported by
   sellers or review sites on 2026-12-06, not quotes.
-- Dates of the sport, retail and Gulf moments in section 6.
+- Dates of the sport, retail and Gulf moments in the calendar file.
