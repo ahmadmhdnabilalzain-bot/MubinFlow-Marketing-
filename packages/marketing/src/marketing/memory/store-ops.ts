@@ -1,7 +1,8 @@
 // The Store's operations over one client's data: shared by the plain
 // store and by a transaction, which runs them on a copy.
 import {
-  MarketingClientId, Timestamp, type MarketingAction,
+  MarketingClientId, Timestamp, marketingLowerIdsOnly,
+  type MarketingAction,
 } from "@payroll/contract";
 import {
   MARKETING_COLLECTIONS, marketingCopy, marketingOk, marketingRefuse,
@@ -19,6 +20,10 @@ type Def = { schema: { safeParse(v: unknown): any };
 const defOf = (c: unknown): Def | undefined =>
   typeof c === "string" && Object.hasOwn(MARKETING_COLLECTIONS, c)
     ? MARKETING_COLLECTIONS[c as MarketingCollection] : undefined;
+/** Refuses a key with an upper-case id in it: one id has one spelling. */
+const lower = (key: unknown) => typeof key === "string"
+  && !marketingLowerIdsOnly(key)
+  ? no("invalid-record", "an id is a lower-case UUID") : null;
 const instant = (v: unknown): number =>
   typeof v === "string" && Timestamp.safeParse(v).success
     ? Date.parse(v) : Number.NaN;
@@ -102,7 +107,7 @@ export function marketingStoreOps(
     create: async (client, c, r) => put(client, c, r, null),
     replace: async (client, c, r, v) => put(client, c, r, v),
     get: async (client, c, key) => {
-      const bad = guard(client); if (bad) return bad;
+      const bad = guard(client) ?? lower(key); if (bad) return bad;
       if (!defOf(c)) return no("invalid-record", "no such collection");
       const e = data(client).get(c)?.get(key);
       return e ? marketingOk({ record: marketingCopy(e.record) as never,
@@ -122,7 +127,7 @@ export function marketingStoreOps(
       return marketingOk({ records: rows });
     },
     remove: async (client, c, key, v) => {
-      const bad = guard(client); if (bad) return bad;
+      const bad = guard(client) ?? lower(key); if (bad) return bad;
       if (!defOf(c)) return no("invalid-record", "no such collection");
       if (defOf(c)?.createOnly) {
         return no("create-only", "this collection is written once");
@@ -182,7 +187,7 @@ function leaseOps(
       return marketingOk({ leased });
     },
     returnLease: async (client, id, version) => {
-      const bad = guard(client); if (bad) return bad;
+      const bad = guard(client) ?? lower(id); if (bad) return bad;
       const e = data(client).get("action")?.get(id);
       const a = e?.record as MarketingAction | undefined;
       if (!e || !a || a.state !== "leased" || e.version !== version) {
