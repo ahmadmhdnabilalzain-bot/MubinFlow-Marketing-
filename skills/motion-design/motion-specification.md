@@ -30,6 +30,7 @@ timing that the transcript should give.
 piece:   daleel-ac-same-day        client: Daleel Home Care (fixture)
 canvas:  1080x1920  30 fps  360 frames (12.0 s)  lang en  dir ltr
 dest:    vertical short-form feed; safe zone from platform-specs
+level:   2 quiet (restraint.md)  no vocabulary above it
 tokens:  dur.s 6  dur.m 9  dur.l 12  stagger 3  dist.m 24
          ease.enter (0,0,0,1)  ease.exit (0.3,0,1,1)
          ease.move (0.2,0,0,1)  spring.snappy k200 c20
