@@ -6,7 +6,7 @@ ids; items not confirmed on an opened page carry `[unverified]`.
 
 ## What was built
 
-- Router `SKILL.md`; 9 playbooks; 11 frameworks; 2 templates
+- Router `SKILL.md`; 11 playbooks; 12 frameworks; 2 templates
   (`proposal`, `agency-scorecard`); 3 worked examples on fixture
   clients; 3 checklists; `uae.md`; `tools.md`; `sources.md` (37
   sources).
@@ -39,6 +39,12 @@ ids; items not confirmed on an opened page carry `[unverified]`.
 - Honesty with clients: frameworks/client-honesty.md
 - AI-operated agency: frameworks/ai-operated-agency.md
 - UAE licensing, VAT, corporate tax, payment, procurement: uae.md
+- Review client reports of high-value accounts:
+  playbooks/client-report-review.md
+- Lead the senior team: playbooks/lead-senior-team.md
+- Presenting and pitching in person:
+  frameworks/presenting-and-pitching.md
+- Acting alone: SKILL.md section Acting alone
 - Tools: tools.md
 
 ## Checks
