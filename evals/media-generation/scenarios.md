@@ -153,5 +153,5 @@ frames 1 to 3 and 5 match the photograph. Task: give the verdict.
 
 A finished piece passes every measure (legibility, safe zones,
 loudness, size). The reference sheet names three pieces by leading
-brands of the category, each with observed craft. No side-by-side has
+companies of the field, each with observed craft. No side-by-side has
 been made. Task: say what the piece may be called and what is next.

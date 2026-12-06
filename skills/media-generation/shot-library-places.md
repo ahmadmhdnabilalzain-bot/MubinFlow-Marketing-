@@ -1,4 +1,4 @@
-# The shots a leading brand's film is built from: property, service, restaurant
+# The shots a top-five film is built from: property, service, restaurant
 
 All wording and thresholds here are craft practice [judgment]; no page
 states them. No brand's work is copied. Each shot starts from the route

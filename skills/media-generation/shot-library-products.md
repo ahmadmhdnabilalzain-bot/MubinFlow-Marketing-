@@ -1,4 +1,4 @@
-# The shots a leading brand's film is built from: food, beauty, fashion
+# The shots a top-five film is built from: food, beauty, fashion
 
 All wording and thresholds here are craft practice [judgment]; no page
 states them. No brand's work is copied: the shots are studied for
