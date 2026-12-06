@@ -4,8 +4,8 @@ Verified: 2026-12-06
 
 Read when showing prices, VAT or currency.
 
-- Currency: UAE dirham (AED). Its rate to the US dollar is a fixed peg
-  of 3.6725 [unverified on a primary page].
+- Currency: UAE dirham (AED), divided into 100 fils. It has been pegged
+  to the US dollar since February 2002 at 1 USD = AED 3.6725 [S58].
 - VAT is 5% [S29]. Displayed and advertised prices must be VAT
   inclusive [S30]. Do not quote a penalty figure: reported amounts
   conflict [S30].

@@ -17,11 +17,17 @@ Read when sizing an audience or choosing a group.
   shows 11.6m in Oct 2026 [S22], below the FCSC 2025 count: use FCSC
   for population and DataReportal only for platform reach.
 
+## Communities
+
+The expatriate community outnumbers nationals. Indians form the largest
+foreign community, followed by Pakistanis, Bangladeshis, other Asians,
+Europeans and Africans [S58]. No percentages are given there.
+
 ## Not sourced
 
-The official split between Emiratis and expatriates, nationality mix,
-income bands and emirate shares beyond Abu Dhabi and Dubai were not
-confirmed on an opened page [unverified]. Secondary sites put nationals
+The official nationals share, nationality percentages, income bands
+and other emirate shares were not confirmed on an opened page
+[unverified]. Secondary sites put nationals
 near 11 to 12% of residents [unverified]; do not quote it. Ask the
 client for its own customer data.
 

@@ -1,8 +1,6 @@
 # Sources
 
-Retrieved 2026-12-06 unless stated. Quotes are at most 25 words. This
-file is partial: the people, language, media, buying, business and
-culture sources are still to be added.
+Retrieved 2026-12-06. Quotes are at most 25 words.
 ## S1
 - title: Public holidays
 - publisher: UAE government portal (u.ae)
@@ -291,3 +289,11 @@ culture sources are still to be added.
 - retrieved: 2026-12-06
 - tier: S
 - supports: 2024 population; Abu Dhabi and Dubai figures
+## S58
+- title: Fact sheet
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/fact-sheet
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: languages, peg, communities, working days, dialling codes

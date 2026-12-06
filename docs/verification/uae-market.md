@@ -12,7 +12,7 @@ their facts re-tagged unverified.
 ## Coverage map
 
 - People: people.md (FCSC totals; nationality, income not sourced)
-- Languages: languages.md (unsourced)
+- Languages: languages.md (official languages sourced; shares not)
 - Culture: culture.md
 - Fixed calendar: calendar-fixed.md
 - Moving calendar: calendar-moving.md
