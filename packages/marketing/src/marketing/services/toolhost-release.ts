@@ -44,7 +44,8 @@ async function judge(env: MarketingToolEnv, tx: MarketingStoreOps,
   const holds = await heldPlatforms(tx, client, b.platform);
   const attention = await marketingAttentionHoldOf(tx, client, b.item);
   return marketingDecideAction({ holds,
-    ...(attention ? { attentionHold: true } : {}), action: i.action, agent, client,
+    ...(attention ? { attentionHold: true } : {}), action: i.action,
+    agent, client,
     level: v.level, today: v.today, flags: flags as never,
     ...(i.amount === undefined ? {} : { amount: i.amount }),
     ...(rec?.ok ? { record: rec.record } : {}),
