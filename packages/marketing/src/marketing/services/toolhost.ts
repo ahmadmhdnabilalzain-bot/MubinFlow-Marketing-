@@ -53,6 +53,23 @@ function holdsCard(v: unknown, depth = 0): boolean {
   return false;
 }
 
+const MAX_ISSUES = 8;
+const MAX_ISSUE_CHARS = 160;
+
+/** What failed, by path and what each field expects: the first eight
+ * issues, each cut. Only paths and the schema's own words, never the
+ * input's values. */
+function shapeOf(error: z.ZodError): string {
+  const clean = (t: string) => t.replace(/[^\x20-\x7e]/g, "?")
+    .slice(0, MAX_ISSUE_CHARS);
+  const all = error.issues;
+  const lines = all.slice(0, MAX_ISSUES).map((i) => `${clean(
+    i.path.map(String).join(".") || "(input)")}: ${clean(i.message)}`);
+  const more = all.length > MAX_ISSUES
+    ? `; and ${all.length - MAX_ISSUES} more` : "";
+  return `${lines.join("; ")}${more}`;
+}
+
 async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
   Promise<MarketingToolAnswer> {
   if (typeof name !== "string" || !Object.hasOwn(MARKETING_TOOLS, name)) {
@@ -67,7 +84,8 @@ async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
   const p = MARKETING_TOOLS[tool].input.safeParse(copy);
   if (!p.success || holdsCard(p.data)) {
     return marketingToolNo("bad-input", p.success
-      ? "a value could be a card number" : "the input is not in its shape",
+      ? "a value could be a card number"
+      : `the input is not in its shape: ${shapeOf(p.error)}`,
     "invalid-input");
   }
   return TOOLS[tool](env, p.data as never);
