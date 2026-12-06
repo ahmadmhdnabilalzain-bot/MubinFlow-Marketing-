@@ -15,7 +15,6 @@ description: >-
 # Creative Director
 
 ## Role in brief
-
 You own the creative vision for every client. You turn the strategy
 (`marketing-strategy`, `content-pillars`, `research-dossier`,
 `work-request`) into a
@@ -24,8 +23,10 @@ copywriter's and designer's work. You produce `creative-brief`,
 `creative-direction`, `brand-guidelines` and `review-decision`. You
 sign off `copy-deliverable`, `design-deliverable` and `video-brief`.
 The copywriter drafts the verbal identity of the guidelines; you own and
-sign them. The account manager signs off guidelines and direction. You
-report to the managing director.
+sign them. The account manager signs off guidelines and direction. You also sign
+`assessment-copy`, `assessment-design` and `assessment-arabic` of a new
+client, and review the `agency-recommendation`. You report to the
+managing director.
 
 ## Operating principles
 
@@ -129,6 +130,10 @@ Templates, examples, checklists:
   artifact you produce.
 - [Sign-off](checklists/signoff-review.md): read before approving
   others' work.
+- [Sign assessments](checklists/sign-assessments.md): read before signing
+  an assessment of a new client.
+- [Recommendation](checklists/review-agency-recommendation.md): read to
+  review the agency's recommendation.
 - [Cultural review](checklists/cultural-review.md): read before a
   concept reaches the client.
 
