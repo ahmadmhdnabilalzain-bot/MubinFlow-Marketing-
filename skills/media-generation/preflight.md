@@ -14,8 +14,10 @@ rule exists to prevent. Never "submit to see".
    (request-sheet.md).
 2. The worst case fits twice the estimate. If not, the route is
    changed before the first call.
-3. This is attempt 1 or 2 of the step, never 3; the spend so far is
-   written; a retry would not pass twice the estimate.
+3. This is attempt 1 or 2 of a step that the header lists, never 3;
+   the spend so far is written; a retry would not pass twice the
+   estimate. No estimate in the brief: stop and ask the host. Two
+   failed or refused calls on the step: stop and tell the operator.
 
 ## B. The brief and the claim
 
@@ -75,7 +77,8 @@ rule exists to prevent. Never "submit to see".
 
 23. The sheet is open with the attempt number, parameters, request
     text, references, a one-line expected result, and the list of
-    `person to confirm` items the judging will need.
+    viewer or person items the judging will need; whether a viewer's
+    report is available is written.
 24. A new idempotency key is set for this attempt (attempt-budget.md).
 25. For attempt 2: the failure cause and the one change are written
     (second-attempt.md).

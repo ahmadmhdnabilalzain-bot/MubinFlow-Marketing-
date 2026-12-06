@@ -39,10 +39,16 @@ says why.
 
 An agent cannot watch or listen. It judges from what the product's
 analysis gives: sampled frames, shot boundaries, technical data,
-measured loudness and peaks, and a timed transcript of generated
-speech. Each check in this pack names its input. When the input is
-missing, the file says what to write: the answer is then "cannot
-judge", never "looks fine".
+difference scores between frames, measured loudness, true peak and
+clipping, a timed transcript of generated speech and, when the
+product gives one, the viewer's report: a model that has taken the
+finished file, picture and sound, and answers a fixed list of
+questions, each with how sure it is. The agent never says it watched
+or heard anything; it cites the report. Each check names its input.
+Where an input is missing the answer is "cannot judge", never "looks
+fine". What no measure can show is confirmed by the viewer's report
+when one is given and sure, otherwise by a person; an unsure or
+absent report holds the piece (judging.md).
 
 ## Operating principles
 
@@ -121,4 +127,8 @@ changed, result, evidence and the items a person confirmed.
   generation is wrong for the piece or the second attempt fails.
 - [The request sheet](request-sheet.md): read when filling the
   sheet, and for a filled example.
+- [Worked decisions](worked-decisions.md): read when a situation is
+  unclear, to see ten senior decisions and the junior mistake.
+- [Scoring sheet](scoring-sheet.md): read when scoring a result from
+  one to ten per line with written anchors.
 - [Sources](sources.md): read when a claim needs checking.

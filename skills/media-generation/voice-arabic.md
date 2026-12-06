@@ -6,7 +6,8 @@ What the provider states: Eleven v4 and v3 list Arabic (`ar`);
 Multilingual v2 lists "Arabic (Saudi Arabia, UAE)" and Flash v2.5
 carries the same set [S6]. No Gulf-dialect selector for speech was
 found on the pages read. Gulf (Khaleeji) delivery must come from the
-voice itself and a person confirms it. [judgment]
+voice itself, confirmed by a person (dialect is not left to the
+viewer's report). [judgment]
 
 ## Choosing the Arabic register
 
@@ -62,8 +63,10 @@ the host handles it. [judgment]
 Place names to cover on Gulf scripts: Dubai, Abu Dhabi, Sharjah,
 Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain, Al Ain, Jumeirah,
 Deira, Al Barsha, Khalifa. [judgment] The agent cannot hear whether
-a name is right. A person confirms every brand, place and person
-name, and every price, in Arabic before release.
+a name is right. How an Arabic name is said stays with a person even
+when the viewer's report is sure, unless the brand sheet the client
+confirmed covers that exact word. Prices read aloud are a viewer
+question; a person confirms a price the viewer is unsure of.
 
 ## Text normalisation
 
@@ -72,9 +75,9 @@ The setting is `apply_text_normalization`: `auto` (default), `on`,
 numbers, and a smaller model such as Flash v2.5 reads "$1,000,000"
 less well than Multilingual v2 [S1]. Do not leave number reading to
 the model: write numbers as words in the script and set `on`.
-Normalisation works on the text; the transcript you get back
-carries no diacritics, so the transcript cannot confirm that a
-name or a stress was spoken right (judging.md).
+Normalisation works on the text. A transcript shows what the
+transcriber heard, so it cannot confirm that a name or a stress was
+spoken right (judging.md).
 
 ## Numbers, dates, prices and times: Arabic
 
@@ -126,8 +129,10 @@ name or a stress was spoken right (judging.md).
   written even when it was said wrongly, so a transcript with
   priming cannot prove pronunciation.
 - Missing transcript: write "speech not checked" and do not accept.
-- Pronunciation, stress, MSA correctness and dialect: person to
-  confirm.
+- Stress and MSA correctness: the viewer's report if sure,
+  otherwise a person. Arabic names and dialect: a person.
+- A word that differs between transcript and script: do not retry
+  until the sound is confirmed; the transcriber may be wrong.
 
 ## Failure modes
 

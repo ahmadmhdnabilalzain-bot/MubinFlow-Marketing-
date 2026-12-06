@@ -9,11 +9,15 @@ Every row of the table is craft practice, not a provider statement
 
 ## Procedure
 
+One change means one: a model change plus a setting, or two wording
+changes, are two changes.
+
 1. Judge the first result (judging.md). Name every failed check.
 2. Find the single cause that explains the failures. Two independent
    causes: stop.
-3. Check the piece's ceiling: a second attempt that would pass twice
-   the estimate is not made (attempt-budget.md).
+3. Check the header and the ceiling: the step must be in the sheet's
+   header, and a second attempt that would pass twice the estimate is
+   not made. Nothing is added after a failure (attempt-budget.md).
 4. Pick the one change. Write cause, change, why, and what will be
    checked.
 5. Keep everything else identical: model, mode, references, size,
@@ -47,8 +51,6 @@ Picture and video [judgment]:
   Change: one style sentence.
 - Wrong size, ratio or length. Cause: a parameter. Change: that
   parameter only.
-- Face changed between shots. Cause: no reference, or a different
-  model. Change: attach the reference, same model.
 - Provider returns `nsfw`. Not a retry: stop (attempt-budget.md).
 
 Voice [judgment]:
@@ -56,12 +58,14 @@ Voice [judgment]:
 - A number, date or price misread in the transcript. Cause: digits
   or the model's number reading. Change: write the figure as words;
   if already words, change the model to Multilingual v2.
-- A word wrong in the transcript. Cause: script or voice. Change:
-  rewrite that sentence.
+- A word wrong in the transcript, once the sound is confirmed (the
+  transcriber may be the one in error). Cause: script or voice.
+  Change: rewrite that sentence: attempt 2 of the same step, never a
+  new step.
 - Read too long or too short against the slot. Cause: script length;
-  pace cannot be set on v4. Change: cut or lengthen words. If
-  another model's speed setting is in the host's list, a change of
-  model counts as the one change (and speed is then set once).
+  pace cannot be set on v4. Change: cut or lengthen words. A change
+  of model is one change; a speed value on the new model would be a
+  second change, so it is not added.
 - Artefacts after many pauses. Cause: too many break tags. Change:
   halve them [S1].
 - A tag spoken aloud in the transcript. Cause: tag read as text.
@@ -72,16 +76,21 @@ Sound and music [judgment]:
 - Sung words in a bed (transcript or analysis). Change: set
   `force_instrumental` true [S38].
 - Duration wrong. Change: the length field.
-- A peak at the limit or clipping (measure). Cause: dynamics. Change:
-  ask for steadier dynamics and fewer loud hits; level in editing
-  cannot repair a gate fail.
-- An effect not as described. Change: reword to action, setting,
-  atmosphere; raise prompt influence [S3].
+- Clipping or a true peak over the limit (measure). Cause: dynamics.
+  Change: ask for steadier dynamics and fewer loud hits. A file
+  that is only too loud or too quiet is not a cause: it is levelled
+  in the edit.
 
-## Causes reported by a person
+## Causes reported by the viewer or a person
 
-The agent cannot detect these. They arrive as a person's report and
-each maps to one change [judgment]:
+The agent cannot detect these. They arrive in the viewer's report
+(when sure) or from a person, and each maps to one change
+[judgment]:
+
+- Face changed between shots: attach the reference, same model.
+- An effect not as described (nobody on the analysis can hear it):
+  reword to action, setting, atmosphere, or raise prompt influence
+  [S3], one of the two.
 
 - Motion stutters or flickers: shorter length or a simpler move.
 - Steam, liquid or cloth looks wrong: simpler physics, or drop it.

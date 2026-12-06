@@ -17,9 +17,9 @@ gets a fresh budget.
    call is made, so no budget is drawn.
 2. **A simpler shot.** The same piece, with a shot the model can do:
    a still instead of a clip, wider instead of close, one slow move,
-   no hands, no crowd. Any paid call it needs is a step of the same
-   piece and counts against the same ceiling. If the ceiling is
-   already spent, it is not made.
+   no hands, no crowd. It is made only with a step the header already
+   holds and the ceiling allows. A step cannot be added after a
+   failure: otherwise it is not made.
 3. **Drop the piece**, with the words below.
 
 ## When to go straight to a template (no generation)
@@ -46,7 +46,8 @@ generation is a success. [judgment]
    corner with the renderer's overlay). If so, accept with the
    editing instruction. This needs no paid call.
 3. Otherwise take fallback 1 if the client's pictures serve; else
-   fallback 2, if the piece's ceiling allows it; else fallback 3.
+   fallback 2, if the header holds the step and the ceiling allows
+   it; else fallback 3.
 4. A third attempt is the operator's decision only. The request goes
    to the operator with the sheet, the reason and the effect on
    cost; it is never assumed. [judgment]

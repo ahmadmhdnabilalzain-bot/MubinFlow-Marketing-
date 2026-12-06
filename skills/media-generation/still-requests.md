@@ -138,10 +138,10 @@ video-from-image.md.
 - Route: plate and composite (the bag has print).
 - Model and mode: Marketing Studio Image, text to image,
   enhancement off, `quality` medium, `aspect_ratio` 9:16,
-  `resolution` 2k [S22]. Why 2k: the clip master is 1080 x 1920
-  (`delivery-ceilings.md`, row 2), the start image should reach at
-  least that size, and 1k at 9:16 is not stated to do so; 2k is the
-  next tier up, not 4k.
+  `resolution` 2k [S22]. Why 2k: the start image should reach the
+  clip's size (the vertical master in model-parameters.md, sizes);
+  the tier's pixels are not stated on the page, so 1k is not known to
+  reach it, and 2k is the next tier up, not 4k. [judgment]
 - Request: "Photographic still, vertical. A matte terracotta
   tabletop with a white ceramic cup of black coffee on the right,
   a thin wisp of steam rising from the cup. Soft window light from
@@ -154,5 +154,6 @@ video-from-image.md.
   asked for positively; there is no product print to drift.
 - Judge: pixel size and ratio (technical data), the cup and steam
   wisp present, clear left half, plain upper third (frames).
-  Lighting direction and the look of the steam need a person
+  Lighting direction and the look of the steam: the viewer's
+  report if sure, otherwise a person
   (judging.md).

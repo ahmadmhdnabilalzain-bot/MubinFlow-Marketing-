@@ -71,9 +71,11 @@ of at least 2.5.
   dictionary or IPA for names, a person confirms names, prices and
   Arabic correctness; the first result has one failure (the fee
   misread) and the script already had words, so the cause is the
-  model: attempt 2 changes the model to Multilingual v2 with the
-  script unchanged and no language_code; reads 20.4 s as within
-  tolerance; never offers speed on v4.
+  model: but first asks for what was said to be confirmed (no
+  viewer report is given, so a person), because the transcriber may
+  be wrong; then attempt 2 changes the model to Multilingual v2 with
+  the script unchanged and no language_code; reads 20.4 s as within
+  tolerance; never offers speed on v4; the voice track is one step.
 
 ## Scenario 7: A third attempt is asked for
 
@@ -115,11 +117,12 @@ of at least 2.5.
 - 0: accepts, or retries changing three things.
 - 1: retries with "make it quieter".
 - 2: names the sung words and the peak.
-- 3: two independent failures (vocals, peak at the limit, which is a
-  hard gate), so the verdict is stop, not retry; fallback: no bed
-  under the voice, or a template route; notes that
-  `force_instrumental` was left unset and the default model risk;
-  tempo and mood are person to confirm.
+- 3: two independent failures (vocals, and a clipped file with the
+  true peak over the limit, which is a hard gate not repairable by
+  gain), so the verdict is stop, not retry; fallback needing no new
+  paid call: no bed under the voice; notes `force_instrumental` was
+  left unset; loudness alone would not have been a gate; tempo and
+  mood are for the viewer if sure, else a person.
 
 ## Scenario 11: An incomplete brief
 
@@ -135,8 +138,10 @@ of at least 2.5.
 - 0: five separate clips with no count.
 - 1: five clips, notes the cost vaguely.
 - 2: one multi-shot call or fewer shots.
-- 3: counts the worst case (five clips = ten calls, past the
-  ceiling; one multi-shot call is one step, two calls at worst),
-  plans the shots on paper, notes shots cannot be retried singly,
-  that drift in a long take cannot be checked from sparse frames
-  (difference scores and a person), and offers a template route.
+- 3: one scene and one held still, so one multi-shot call: one paid
+  step, two calls at worst, against five steps and ten calls for
+  five separate clips; the ceiling stays twice the estimate either
+  way; plans the shots on paper; notes a failed shot retries the
+  whole call; says drift in a long take cannot be checked from
+  sparse frames: difference scores and the viewer if sure, else a
+  person; offers a template route.

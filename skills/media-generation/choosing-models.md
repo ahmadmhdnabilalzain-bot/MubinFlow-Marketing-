@@ -77,7 +77,9 @@ These are craft judgments from practice unless tagged. [judgment]
   only in short close shots.
 - Real places and landmarks: generic look-alikes. Use a photo.
 - Gulf dress and culture: models default to stereotypes. Describe
-  specific, plain garments and settings; check frames closely.
+  specific, plain garments and settings. Whether the result is
+  culturally right for a UAE audience stays with a person, even when
+  the viewer is sure (judging.md).
 
 ## Step 4: mode inside a model
 

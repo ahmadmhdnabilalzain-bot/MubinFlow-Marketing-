@@ -9,13 +9,18 @@ real voice: `video-production/permits-and-consent.md` and
 [compliance](../compliance/SKILL.md). Parameters:
 model-parameters.md.
 
-## Piece and steps
+## Piece and step
 
-A voice track is one piece. Its steps are lines (or segments) of the
-script, each a paid call. Choose the voice from the free library
-previews; a paid test line counts as an attempt of its step
-(attempt-budget.md). Write the worst case on the sheet before the
-first line: two calls per line.
+A voice track is one piece and one step: one request for the whole
+script, so one voice, one model and one read. Only a script longer
+than the model's character limit is split. Then every part is a
+declared step on the same model, using the continuity fields
+(`previous_text`, `next_text`, `previous_request_ids`) [S9]. A
+rewritten script is attempt 2 of the same step, never a new step; a
+change of model applies to the whole track and is attempt 2
+(attempt-budget.md). Choose the voice from the free library previews;
+a paid test line counts. Write the worst case on the sheet before the
+first call: two calls per step.
 
 ## Choosing the model
 
@@ -45,8 +50,9 @@ first line: two calls per line.
    less well [S1]. Pick a voice that already sounds like the
    delivery.
 3. One voice per piece and per series.
-4. Warmth, emotion, accent and fit to the brand cannot be judged
-   by the agent: a person confirms (judging.md).
+4. Warmth, emotion, accent and fit to the brand cannot be judged by
+   the agent: the viewer's report if sure, otherwise a person
+   (judging.md).
 
 ## Anatomy of a speech request
 
@@ -111,25 +117,25 @@ first line: two calls per line.
   call, not after: pace cannot be set on v4. [judgment]
 - Tolerance: accept a read within about 5 per cent of the slot, and
   trim or pad in editing; outside that, rewrite the script, which
-  is a step. [judgment]
+  is attempt 2 of the same step. [judgment]
 
 ## Cloning
 
-Cloning needs a written consent on file from the speaker for scope,
-languages, length and ads (`video-production/permits-and-consent.md`).
-The provider also bars cloning a living person's voice without
-explicit and informed consent [S8]. Training a clone is a paid step
-and counts.
+Consent for a real voice, and what it must cover, is in
+`video-production/permits-and-consent.md`; the provider's own bar is
+in never-in-a-request.md. Training a clone is a paid step and must be
+in the header.
 
 - Source quality matters: clean audio, one speaking style [S2].
 - Cross-language: v4 speaks the target language fluently and does
   not carry the clone's accent over [S2]. Tell the client.
-- Whether a clone sounds like the person is for a person (the
-  speaker or the client) to confirm.
+- Whether a clone sounds like the person: the viewer if sure,
+  otherwise a person.
 
 ## Judging speech
 
-judging.md: the timed transcript checks words, not sound.
+judging.md: the timed transcript checks which words the transcriber
+heard, not how they sounded.
 
 ## Failure modes
 

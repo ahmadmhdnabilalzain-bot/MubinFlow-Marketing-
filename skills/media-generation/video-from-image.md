@@ -63,13 +63,12 @@ Use a last frame when the piece must end on a given picture.
 
 A clip that loops cleanly ends where it began.
 
-- Video: use the same still as first and last frame, with a gentle,
-  cyclical motion (light drifting and returning, steam in a steady
-  column, a slow sway). Both Seedance 2.0 and Kling 3.0 accept a
-  last frame [S15][S19]. Whether the motion returns exactly is for
-  a person to confirm; the analysis can show the first and last
-  frame difference score near zero but not smoothness of the join.
-  [judgment]
+- Video: use the same still as first and last frame, with a gentle, cyclical
+  motion (light drifting and returning, steam in a steady column, a slow
+  sway). Both Seedance 2.0 and Kling 3.0 accept a last frame [S15][S19].
+  Whether the motion returns exactly is for the viewer's report if sure,
+  otherwise a person; the analysis can show the first and last frame
+  difference score near zero but not smoothness of the join. [judgment]
 - Or loop in the edit: play forward then reverse, or cross-fade the
   last second over the first. This costs no paid call and is
   editing work (video-production pack). [judgment]
@@ -80,11 +79,12 @@ A clip that loops cleanly ends where it began.
 
 Seedance 2.5 offers video edit and extend workflows [S32]; Cinema
 Studio's page says editing and extension use those endpoints [S35].
-Each edit or extend call is a paid step of the same piece and counts
-as an attempt of its own step. Use them only to repair or lengthen
-an accepted clip, and only when the piece's ceiling allows the
-extra call. Extension suits one continuous scene; for turning points
-cut separate clips (segmented stitching) [S23].
+An edit or extend call is a paid step. It is made only if the
+piece's header listed it before the first call, with its two
+attempts in the worst case (attempt-budget.md). It cannot be added
+after a failure to rescue a clip. Extension suits one continuous
+scene; for turning points cut separate clips (segmented stitching)
+[S23].
 
 ## Sequences longer than one shot (the 15-second case)
 
@@ -93,20 +93,27 @@ cut separate clips (segmented stitching) [S23].
 2. Choose the route:
    - One multi-shot call (Kling 3.0: 1 to 6 shots, each 1 to 15
      seconds, prompts of at most 512 characters, durations summed
-     [S18]) when the shots share one scene and one still. It is one
-     step and one attempt, so it is the cheapest worst case. The
-     shots cannot be retried singly: a failed shot fails the call.
-   - Several separate clips when shots differ in scene or still:
-     each is its own step with its own two attempts, and the piece's
+     [S18]) when the shots share one scene and one start image. It is
+     one step and one attempt, so its worst case is two paid calls.
+     The shots cannot be retried singly: a failed shot fails the
+     call, and the whole call is billed for the summed length.
+   - Several separate clips when shots differ in scene or start
+     image: each is its own step with its own two attempts, and the piece's
      ceiling covers the sum.
 3. Count the worst case before the first call (attempt-budget.md):
-   one multi-shot call is two paid calls at worst; five clips are
-   ten, which usually breaks the ceiling. Choose multi-shot or
-   fewer shots, or take a template route (fallbacks.md).
+   two paid calls per step. Five clips each from its own still are
+   ten steps: up to twenty calls. One multi-shot call from one start
+   image is two steps (the still and the call): up to four calls.
+   The ceiling stays twice the piece's estimate either way; what
+   changes is how many calls the header declares and how a failure
+   falls: one bad clip costs one retry of that clip, one bad shot
+   costs a retry of the whole multi-shot call. Choose by that, or
+   take a template route (fallbacks.md).
 4. A long take cannot be checked for drift from sparse frames: the
    analysis samples frames, and a change between samples is
-   invisible. Ask for the difference scores at full frame rate and
-   have a person confirm continuity before accepting (judging.md).
+   invisible. Ask for the difference scores at full frame rate, and
+   accept only when the viewer's report is sure about continuity or
+   a person has confirmed it (judging.md).
 5. Cut and join in editing (video-production pack).
 
 ## Worked piece: the Reel clip (fictional client Rimal Roastery)
@@ -119,23 +126,27 @@ calls. Route: plate and composite (still-requests.md).
 - Step 1: the 9:16 plate still from still-requests.md, accepted.
 - Step 2: Seedance 2.0 image to video; `image_url` the plate;
   `duration` 5; `resolution` 1080p; `generate_audio` false [S15].
-  Why 1080p: the vertical master is 1080 x 1920 in
-  `skills/platform-specs/delivery-ceilings.md`, and 1080p is the
-  smallest tier that reaches it; not 4k.
+  Why 1080p: the tier named for the vertical master
+  (model-parameters.md, sizes); not 4k.
+- Camera: locked. The renderer later lays a static cut-out of the real
+  pack into the clear space, and a camera move under a static overlay
+  would slide the pack against the table. A plate that will take an
+  overlay is shot with a fixed camera; a move is allowed only if the
+  renderer applies the same move to the overlay. [judgment]
 - Request: "The steam above the cup rises slowly in a steady column
-  and curls gently to the left. The camera pushes in very slightly.
-  The cup, the table, the wall and the clear space stay exactly as
-  in the picture. Fixed light. Keep it subtitle-free. Do not
+  and curls gently to the left. Fixed camera. The cup, the table, the
+  wall and the clear space stay exactly as in the picture. Fixed
+  light. Keep it subtitle-free. Do not
   generate a logo. Do not generate a watermark."
 - The request names only the cup and steam, which the still
   contains; no new object.
 - Judge: first, middle and last frames vs the still for cup
   position and clear space (frames); shot boundaries none;
   technical data 5.0 s, 9:16, 1080p, no audio track; no subtitle
-  in any frame. Smoothness and flicker of the steam, and whether
-  the push-in is steady, need a person to confirm (judging.md).
-  The difference scores between consecutive frames at full frame
-  rate show jumps, not whether the motion looks natural.
+  in any frame. Smoothness and flicker of the steam: confirmed by
+  the viewer's report if sure, otherwise a person (judging.md). The
+  difference scores between consecutive frames at full frame rate
+  show jumps, not whether the motion looks natural.
 
 ## Failure modes
 

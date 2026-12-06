@@ -76,8 +76,8 @@ multi-shot is one step (video-from-image.md, sequences).
 
 Brief: a 4-second vertical background for a story, with renderer text
 on top; no people, no product. One piece, one step; worst case two
-paid calls. Size from `skills/platform-specs/delivery-ceilings.md`:
-the vertical master is 1080 x 1920, so tier 1080p.
+paid calls. Size: the vertical master (model-parameters.md, sizes),
+so tier 1080p.
 
 - Model: Seedance 2.0 text to video; `duration` 4; `resolution`
   1080p; `aspect_ratio` 9:16; `generate_audio` false [S16].
@@ -91,7 +91,8 @@ the vertical master is 1080 x 1920, so tier 1080p.
   words, Seedance's own constraint wording, audio off.
 - Judge: shot boundaries (none), technical data (4.0 s, 9:16, 1080p),
   samples for new objects and subtitles. Flicker and smoothness of
-  the light: person to confirm (judging.md).
+  the light: the viewer's report if sure, otherwise a person
+  (judging.md).
 
 ## Failure modes
 

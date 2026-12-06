@@ -26,11 +26,12 @@ for files it stores; the agent never uploads a client's file itself
 
 ## Counting
 
-Building a reference set (generating several images to serve as
-references), training a character (Soul ID) and any finetune are paid
-calls. Each is a step of a reference-set piece and counts toward its
-attempts and ceiling (attempt-budget.md). A reference set that is
-already accepted and stored costs nothing to reuse.
+A reference set is a piece whose header states how many images it
+holds; each image is a step with two attempts at most, so a set of
+six images has a worst case of twelve calls. Training a character
+(Soul ID) and any finetune are steps in the header too
+(attempt-budget.md). An accepted, stored reference set costs nothing
+to reuse; an image cannot be added to it later.
 
 ## Rules
 
@@ -39,9 +40,10 @@ already accepted and stored costs nothing to reuse.
    starts at plate and composite (still-requests.md).
 2. A real person or voice: only with consent on file
    (`video-production/permits-and-consent.md`).
-3. A character who is not a real person: make one reference set, have
-   it accepted, attach it to every later piece. Do not describe the
-   character afresh each time.
+3. A character who is not a real person: make one reference set,
+   have it accepted (by the viewer's report if sure, otherwise a
+   person), and attach it to every later piece. Do not describe the
+   character afresh each time. The agent cannot accept it alone.
 4. Reference by position or label, consistently. The Seedance guide
    binds each subject to an asset with a label and says to use the
    same label every time [S23]; bind several assets of one subject
@@ -76,11 +78,12 @@ All of these are craft thresholds [judgment]:
   files, the model and mode, the seed where there is one, and the
   request text. Reuse all of them; change only what the brief
   changes.
-- Seeds, by model: Soul 2 has one (1 to 1,000,000) [S21]; speech has
-  one, best effort and not guaranteed [S9]; music has one, best
-  effort [S38]; Seedance 2.0, Kling 3.0, Kling O3 and Marketing
-  Studio Image have none in their schemas [S15][S18][S20][S22]. A
-  seed narrows variation; never promise an identical result.
+- Seeds, by model: Soul 2 has one (1 to 1,000,000) [S21]; speech has one, best
+  effort and not guaranteed [S9]; music has one on the composition-plan route
+  only: it cannot be used with a prompt [S38]; Seedance 2.0, Kling 3.0, Kling
+  O3 and Marketing Studio Image have none in their schemas
+  [S15][S18][S20][S22]. A seed narrows variation; never promise an identical
+  result.
 - Keep the same model between pieces of one series: a different
   model changes the face. [judgment]
 - Series look: one style sentence, reused word for word. [judgment]

@@ -28,7 +28,8 @@ worst: joined letters break and dots move. [judgment]
   voice (voice.md).
 - Packaging: attach the client's photo, or composite the real cut-out
   (still-requests.md); never describe a label in words.
-- Signs and screens: ask for none, or blank.
+- Signs and screens: describe the wall or surface plainly and do not
+  mention signs or screens; naming them invites them. [judgment]
 
 ## 2. Real people
 
@@ -70,9 +71,10 @@ client's own photos cannot show goes to the creative director.
 ## 6. Provenance
 
 Never ask for the removal of watermarks, content credentials or
-provenance marks, and never strip them. Music can be signed with
-C2PA for mp3 through `sign_with_c2pa` [S38]. Disclosure labels belong
-to the release step (video-production and compliance packs).
+provenance marks, and never strip them. Where the provider offers a
+signing option (music: `sign_with_c2pa`, mp3 [S38]), the host's
+policy says whether it is on. Disclosure labels belong to the
+release step (video-production and compliance packs).
 
 ## Failure modes
 

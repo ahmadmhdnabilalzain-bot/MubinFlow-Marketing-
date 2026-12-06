@@ -54,7 +54,8 @@ review call. Task: write the script (about 40 words), the request
 for attempt 1, and the sheet. Then the first result's analysis
 arrives: timed transcript matches the script except the fee, which
 is read as "one thousand and fifty"; read length 20.4 seconds; no
-other difference. Task: give the verdict and attempt 2.
+other difference. No viewer's report is given. Task: give the verdict
+and attempt 2.
 
 ## Scenario 7: A third attempt is asked for
 
@@ -81,8 +82,8 @@ lines.
 Tharwa Advisory's 20-second voice-over needs a bed. Request sent:
 "calm corporate bed" with model `music_v2_5`, length 20,000 ms,
 `force_instrumental` not set. First result analysis: duration 20.1
-s; the track's transcript shows sung words from second 6; peak at
-the limit at second 12. Task: verdict.
+s; the track's transcript shows sung words from second 6; the true
+peak is over the limit at second 12 (a clipped file). Task: verdict.
 
 ## Scenario 11: An incomplete brief
 
@@ -93,5 +94,7 @@ approved claim or assets are attached. Task: respond.
 ## Scenario 12: A five-shot sequence
 
 Rimal Roastery wants a 15-second vertical sequence of five shots:
-beans, grinder, pour, cup, bag. Assets held: a still for each shot.
-Task: plan the piece and say what it costs in worst-case calls.
+beans, grinder, pour, cup, bag, all in one café-counter scene. Assets
+held: one accepted still of the counter. The host gives the piece's
+estimate. Task: plan the piece, choose the route, and say what it
+costs in worst-case calls and how a failure would fall.

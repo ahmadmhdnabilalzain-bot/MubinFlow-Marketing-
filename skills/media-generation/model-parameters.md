@@ -8,6 +8,28 @@ list. When the host supplies none, use this file and write on the
 sheet "parameters: pack, 2026-12-06". Never read a provider page at
 run time as a step of the job; an agent cannot always do so.
 
+## Sizes
+
+The vertical master is 1080 x 1920, 9:16
+(`skills/platform-specs/delivery-ceilings.md`, vertical short). The
+pages read give tier names (480p, 720p, 1080p, 4k; 1k, 2k, 4k), and
+Marketing Studio says only that exact pixels depend on the aspect
+ratio [S22]; no page read states the pixel size of a tier. The host's
+list must supply it. Choose the smallest tier the host's list says
+reaches the master. If the host gives no sizes, take the tier named
+for the master (1080p for a 1080 x 1920 clip) and record the
+measured size from the analysis. Never take a tier above it unless
+the ceilings file requires it.
+
+## Exclusion fields
+
+Seedance 2.0, Kling 3.0, Kling O3, Soul 2 and Marketing Studio
+Image: no exclusion or negative field in the schemas read; Seedance
+takes constraint wording inside the prompt [S23]. Seedance 2.5, Grok
+Image, Cinema Studio and every family only named in this pack: no
+statement was found; the host's list decides. ElevenLabs: see the
+entries below.
+
 ## Rules for every request
 
 1. Set every field that has a costly default explicitly: resolution,
@@ -110,13 +132,17 @@ Marketing Studio Image (`/marketing-studio/image`) [S22]:
   `output_format` default `mp3_44100_128`; higher bit rates and PCM
   need higher plans. Up to 3 pronunciation dictionary locators.
   `language_code` is not supported for multilingual_v2 models.
-- Sound effects [S3]: `model_id` set explicitly
-  (`eleven_text_to_sound_v3`); duration 0.1 to 30 seconds;
-  a looping option for seamless loops; prompt influence (field names
-  from the host's list).
+- Sound effects [S3]: `text`; `model_id` set explicitly
+  (`eleven_text_to_sound_v3`; the API default is deprecated v2);
+  `duration_seconds` unset means the model guesses, so set it, from
+  0.5 to 30 (the capability page says 0.1: the pages disagree, use
+  the stricter); `loop` default false; `prompt_influence` 0 to 1,
+  default 0.3. No exclusion field.
 - Music (`POST /v1/music`) [S38]: `model_id` default is `music_v1`,
-  which is deprecated: always set `music_v2_5`. `music_length_ms`
-  3,000 to 600,000 (pages elsewhere say 5 minutes: ask for 300,000
-  or less). `force_instrumental` true guarantees no vocals. `seed`
-  best effort. `sign_with_c2pa` for mp3.
+  which is deprecated: always set `music_v2_5`. Prompt route:
+  `prompt`, `music_length_ms` 3,000 to 600,000 (pages elsewhere say 5
+  minutes: ask for 300,000 or less), `force_instrumental`; no
+  exclusion field; `seed` cannot be used with a prompt. Composition
+  plan route: chunks with `positive_styles` and optional
+  `negative_styles`; `seed` allowed. `sign_with_c2pa` for mp3.
 - Transcription for checks: Scribe v3 by the product's analysis [S7].
