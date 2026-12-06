@@ -1383,6 +1383,7 @@ the release.
 - `send-project-plan-to-client`: Send the project plan to the client
   (shown-to-client)
   - level 0: alone; level 1: alone; level 2: alone
+  - not in the product: do not request it
 
 Open to every role, alone at every level: `read-analyse-and-draft`,
 `hand-off-and-log`, `sign-off-or-return`.

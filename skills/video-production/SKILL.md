@@ -78,12 +78,11 @@ scheduled post inside its limits.
 
 ## Acting alone
 
-At the default level (1; the client's switch sets it), anything public,
-paid or sent to real people waits for the client's release.
+At level 1 (the default; the client's switch sets it), anything
+public, paid or sent to people waits for the client's release.
 
 - Alone: research, scripts, shot lists, call sheets, edit notes,
-  captions, generated drafts, internal reviews and sign-off checks,
-  hand-offs between agents.
+  captions, generated drafts, internal reviews, checks, hand-offs.
 - Inside a standing release: scheduling and posting a signed-off
   video that a released content calendar covers, within its limits,
   owner and end date.
