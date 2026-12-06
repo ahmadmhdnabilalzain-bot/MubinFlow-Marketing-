@@ -20,8 +20,9 @@ Artifact ids are in `org/artifacts.json`; owners are in `org/org.json`.
 `design-deliverable` (graphic-designer, signed by creative-director) ->
 Account Manager review -> client approval -> trafficking.
 
-- The lifecycle data makes design wait for copy. Where the design does
-  not contain the copy, let layout start on the approved outline with a
+- Design waits for copy only when the asset carries copy; an asset
+  without copy (a photograph, a logo) skips that link. Where the design
+  does carry copy, layout may start on the approved outline with a
   stated lag of one day [judgment]; ask the Creative Director.
 - Arabic and English versions are separate tasks with the same
   predecessors. Arabic is not a translation step at the end; it
@@ -47,8 +48,9 @@ and the budget allocation) -> tracking build (web-developer or analyst)
 `marketing-strategy` signed off and client approved ->
 `budget-allocation` (performance-lead; signed off by the managing
 director) -> `paid-media-plan` (ppc-specialist; also needs the
-`keyword-map`) -> `campaign-build` (also needs copy, design and the
-keyword map) -> platform ad review -> launch -> first optimisation window.
+`keyword-map` for a search campaign) -> `campaign-build` (needs copy;
+design only when the campaign uses image or video assets; the keyword
+map only for a search campaign) -> platform ad review -> launch -> first optimisation window.
 
 - The order is fixed: the budget allocation comes before the paid
   media plan, because the plan is built inside the allocation.
@@ -60,7 +62,8 @@ keyword map) -> platform ad review -> launch -> first optimisation window.
 
 ## 4. Site and landing-page chain
 
-`cro-audit` -> `landing-page-spec` (cro-specialist; also needs the
+`cro-audit` (only when the page replaces or changes an existing page)
+-> `landing-page-spec` (cro-specialist; also needs the
 `optimisation-plan`) -> copy and design for the page ->
 `landing-page-build` (web-developer; also needs `measurement-plan`) ->
 `qa-report`
@@ -102,6 +105,13 @@ each is a task owned by the client, run by the Account Manager, with a
 due date and a stop rule
 ([client input chasing](../playbooks/client-input-chasing.md)).
 Link every dependent task to it so the plan moves when the input does.
+
+## 8. Email chain
+
+`lifecycle-map` (crm-email-specialist) -> `copy-deliverable` ->
+`email-campaign`; add `design-deliverable` before the campaign only
+when the email carries designed assets. The campaign needs the
+`measurement-plan` for its tracking.
 
 ## Worked mini-example
 
