@@ -1,0 +1,55 @@
+# Verification note: operations-manager
+
+Branch `claude/kb-operations-manager`. Role pack for the Operations
+Manager (pipeline: Operations Agent).
+
+## What was built
+
+- `skills/operations-manager/`: SKILL.md router; 12 playbooks; 11
+  frameworks; 2 templates (`ops-review`, `sop`); 3 examples; 5
+  checklists; `uae.md`, `tools.md`, `sources.md` (37 sources).
+- `evals/operations-manager/`: `scenarios.md` (10 scenarios) and
+  `rubric.md`.
+
+## Coverage map
+
+- Jobs 1 to 10 of the brief: playbooks `ops-review`, `bottleneck`,
+  `capacity-planning`, `sop-writing`, `tool-governance`,
+  `automation-management`, `quality-system`, `vendors-freelancers`,
+  `incident-response`, `cost-control`.
+- Added: `sign-off-gates` (project-plan, landing-page-build,
+  qa-report) and `hiring-onboarding`.
+- Flow metrics: `frameworks/flow-metrics.md`.
+- Utilisation and queueing: `frameworks/utilisation-queues.md`.
+- Theory of constraints: `frameworks/theory-of-constraints.md`.
+- SOP anatomy, upkeep, when wrong: `playbooks/sop-writing.md`,
+  `templates/sop.md`.
+- Access management: `frameworks/access-management.md`,
+  `checklists/access-review.md`.
+- Tool selection, overlap, renewals: `frameworks/tool-selection.md`.
+- Business continuity: `frameworks/business-continuity.md`.
+- Ad account and page risk: `frameworks/ad-account-risk.md`.
+- Resource models: `frameworks/resource-models.md`.
+- Operating AI agents: `frameworks/ai-agent-operations.md`.
+- Auto-adjust limits: `frameworks/auto-adjust-ladder.md`.
+- Continuous improvement: `frameworks/continuous-improvement.md`.
+- UAE angle: `uae.md`. Tools and APIs: `tools.md`.
+- Worked examples with computed metrics: `examples/`.
+
+## Checks
+
+- `node tools/validate-pack.mjs skills/operations-manager`: pass.
+- `node tools/check-lines.mjs`: pass.
+- Links to shared packs are deferred until those packs merge.
+
+## What remains
+
+- Make (automation platform) API and retention were not verified and
+  are marked as such in `tools.md`.
+- Sixteen statements are tagged `[unverified]`: facts recalled or
+  seen only in search results and not confirmed on an opened page.
+  They need a second pass.
+- Several Wikipedia and vendor-blog sources are secondary; primary
+  versions should replace them where they exist.
+- Shared packs (`uae-market`, `compliance`, `measurement`) were not
+  yet merged when this pack was written.
