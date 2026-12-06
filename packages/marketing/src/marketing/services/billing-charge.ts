@@ -16,9 +16,7 @@ import {
   marketingAuditNow, marketingKeyedId, marketingNow,
   marketingTellOperator, marketingTellUser,
 } from "./common";
-import {
-  marketingInvoiceFor, marketingIssuedNumbers,
-} from "./billing-invoice";
+import { marketingInvoiceFor } from "./billing-invoice";
 import {
   marketingBillingRefuse, type MarketingBillingAnswer,
   type MarketingBillingEnv,
@@ -183,21 +181,25 @@ type PC = { providerRef: string; at: string; state: string };
 
 async function settle(e: Env, t: MarketingTake, chargeId: string,
   pc: PC): Promise<Taken> {
-  const [day, s, known] = await Promise.all([e.ports.clock.localDate(),
-    e.settings(), marketingIssuedNumbers(e.ports.store)]);
+  const [day, s] = await Promise.all([e.ports.clock.localDate(),
+    e.settings()]);
   if (!day.ok) return marketingBillingRefuse("no-clock", day.message);
+  const issued = pc.state === "succeeded"
+    ? await e.ports.store.issueInvoiceNumber(e.cap, { issuer: s.operatorClient,
+      year: Number(day.date.slice(0, 4)), client: t.client,
+      charge: chargeId }) : null;
+  if (issued && !issued.ok) {
+    return marketingBillingRefuse("store-failed", issued.message);
+  }
   let paid: MarketingCharge | null = null;
   let raced = false;
   const tx = await e.ports.store.transaction(t.client, async (st) => {
     const cur = await st.get(t.client, "charge", chargeId);
     if (!cur.ok) return cur;
     if (cur.record.state !== "pending") { raced = true; return marketingOk(); }
-    const mine = await st.list(t.client, "charge");
-    const invoice = pc.state === "succeeded" ? marketingInvoiceFor({
-      numbers: [...known, ...(mine.ok ? mine.records.flatMap(
-        (x) => x.record.invoice?.number ?? []) : [])],
-      gross: t.amount, date: day.date, tax: s.tax,
-      issuer: s.operatorClient }) : null;
+    const invoice = issued ? marketingInvoiceFor({
+      issued: issued.invoiceNumber, gross: t.amount, date: day.date,
+      tax: s.tax }) : null;
     const next = MarketingCharge.safeParse({ ...cur.record,
       providerRef: pc.providerRef, chargedAt: pc.at,
       state: pc.state, ...(invoice ? { invoice } : {}) });
