@@ -41,10 +41,17 @@ scenarios and a rubric.
 validate-pack: PASS. check-lines: PASS (all lines at most 80). The
 shared-pack links are deferred until those packs merge.
 
+## Second pass
+
+All 63 researched sources are listed and cited. Four high-impact facts
+were re-opened directly: the Google Ads uploaded-ad limits (animation
+length, frame rate, ZIP size and file count), the Adobe Stock
+licence tiers, and the web.dev Largest Contentful Paint threshold.
+
 ## What remains
 
-- Several tool and platform facts carry `[unverified]` and need a second
-  reading of the live page.
+- A few tool facts carry `[unverified]` and need a reading of the live
+  page.
 - Shutterstock and Midjourney terms, the UAE position on AI
   disclosure and on imagery of rulers were not confirmed.
 - Printer specs from a second UAE printer were not found.
