@@ -58,9 +58,11 @@ From 31 January 2027. File: product-feeds.md.
 
 ### Q13
 
-What extra volume does a 20 per cent discount need at a 58 per cent margin?
-52.6 per cent more units, since 0.20 / (0.58 − 0.20). File:
-pricing-promotions.md.
+What extra volume does a 20 per cent discount need on Rimal's
+contribution?
+
+106.2 per cent more orders, since 0.20 / (0.3883 − 0.20); 2,062 orders
+replace 1,000. File: pricing-promotions.md.
 
 ### Q14 What is UAE VAT and the mandatory registration threshold?
 5 per cent; AED 375,000 of taxable supplies and imports (voluntary

@@ -1,7 +1,8 @@
 # Pricing and promotions
 
 Read when setting prices, bundles, thresholds or discount depth.
-Rimal Roastery numbers: AED 138 average order, 58 per cent margin.
+Rimal Roastery numbers: AED 138 average order, contribution AED 53.59
+(38.8 per cent, share 0.3883) before advertising.
 
 ## Price basics for the UAE
 
@@ -16,19 +17,20 @@ Rimal Roastery numbers: AED 138 average order, 58 per cent margin.
 - Price points: end in 5 or 9 for impulse lines; round numbers for
   premium gifts. [judgment]
 
-## The margin arithmetic of a discount
+## The contribution arithmetic of a discount
 
-Break-even extra volume = discount / (margin − discount), with both
-as shares of the original price.
+Break-even extra volume = discount / (contribution share − discount),
+with both as shares of the original price. Costs per order are held at
+their fixture values (the card fee would fall a little; ignored).
 
-- At 58 per cent margin: 10 per cent off needs 20.8 per cent more
-  units; 15 per cent needs 34.9; 20 per cent needs 52.6; 30 per cent
-  needs 107.1.
-- Worked case: 1,000 orders at AED 138 and 58 per cent margin earn
-  AED 80,040. A 20 per cent discount gives AED 110.4 revenue and AED
-  52.4 margin per order. To keep AED 80,040 you need 1,527 orders.
-- Add fees: card 2.9 per cent plus AED 1 [S1] and any pay-later fee
-  cut the margin further; recompute with the net margin.
+- On a 38.83 per cent contribution share: 10 per cent off needs 34.7
+  per cent more orders; 15 per cent needs 62.9; 20 per cent needs
+  106.2; 30 per cent needs 339.6.
+- Worked case: 1,000 orders earn AED 53,590 of contribution. At 20 per
+  cent off the price is AED 110.40 and each order leaves AED 25.99, so
+  you need 2,062 orders to earn the same.
+- Add a pay-later fee if the order uses one; it cuts the contribution
+  further, so recompute with it.
 - Rule: promote only when the plan shows the volume uplift beyond
   break-even, or the purpose is paid (new-customer acquisition against
   a lifetime value, [retention](retention.md)). [judgment]

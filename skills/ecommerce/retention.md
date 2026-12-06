@@ -31,19 +31,20 @@ pack. This file sets the commercial case and the numbers to aim at.
 
 ## The arithmetic
 
-- Value of one more repeat order = margin per order minus the cost to
-  trigger it. At AED 138 and a 58 per cent margin it is AED 80 gross.
+- Value of one more repeat order = contribution per order minus the
+  cost to trigger it. At AED 138 it is AED 53.59 before the message
+  cost.
 - Raising 90-day repeat from 34 to 40 per cent on 1,500 new customers a
-  month adds 90 orders, about AED 7,200 of gross margin a month, for
+  month adds 90 orders, about AED 4,823 of contribution a month, for
   messages that cost a few dirhams each (WhatsApp is priced per
   message; see [customer service](customer-service.md)). [S13]
 - Churn case (Rimal, AED 138 average subscription order, assumed):
   AED 37,800 a month is about 274 active subscribers. At 10 per cent
-  monthly churn, 27 leave a month: AED 3,780 of revenue and AED 2,192
-  of margin at 58 per cent, so 27 new subscribers a month only hold the
-  base. At 6 per cent churn 16 leave. Cutting churn by 4 points saves
-  about 11 subscribers, worth about AED 1,510 revenue a month, for
-  each month's cohort and compounding over the year.
+  monthly churn, 27 leave a month: AED 3,780 of revenue and AED 1,468
+  of contribution (3,780 x 0.3883), so 27 new subscribers a month only
+  hold the base. At 6 per cent churn 16 leave. Cutting churn by 4
+  points saves about 11 subscribers, worth about AED 1,510 of revenue
+  and AED 587 of contribution a month, repeating each month.
 - Subscription test: monthly churn above 10 per cent on a monthly
   plan means the offer or the product fit is wrong. [judgment]
 
