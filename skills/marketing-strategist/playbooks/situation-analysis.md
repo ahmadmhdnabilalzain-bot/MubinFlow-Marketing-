@@ -1,0 +1,90 @@
+# Playbook: situation analysis
+
+Produces the `research-dossier` ([template](../templates/research-dossier.md)).
+
+## Trigger
+
+A signed-off `client-brief` arrives, or a quarterly refresh begins
+([review and refresh](review-refresh.md)).
+
+## Inputs
+
+`client-brief` with baseline; `measurement-plan` if it exists; access to
+the client's ad accounts, analytics, Search Console, Business Profile and
+CRM or booking records.
+
+## Steps
+
+1. **Restate the goal as arithmetic.** Write goal, deadline, budget and
+   current run rate on one line, then compute the gap per month. Done
+   when a reader can see what must change and by how much. If the
+   budget cannot plausibly close the gap, record that now; it shapes
+   every later step.
+2. **Audit what the client already has.** List every owned channel with
+   its last 90 days of numbers: traffic, leads, bookings, reviews,
+   followers, email list size. Mark each figure measured, reported by the
+   client, or missing. Done when no channel row is blank.
+3. **Reconstruct the funnel from records.** Take the last 90 days of
+   orders, bookings or enquiries and trace source, conversion and
+   revenue. Where tracking is absent, rebuild from phone logs, WhatsApp
+   counts and CRM exports and label the result an estimate with its
+   error margin. Done when you hold a funnel with a baseline per stage.
+4. **Size the category.** Use [market sizing](../frameworks/market-sizing.md):
+   one top-down and one bottom-up estimate. Done when they land within a
+   factor of 2 or the gap is explained.
+5. **Read demand.** Pull search volumes and trend for the category's
+   head terms and the client's brand, in English and Arabic (see
+   [research methods](../frameworks/research-methods.md)). Done when you
+   know seasonality shape, the Arabic share and the brand-search level.
+6. **Profile the customer.** Run the
+   [audience playbook](audience-segmentation.md). Done when segments,
+   jobs and entry points are written down with their evidence grade.
+7. **Profile competitors.** Run the
+   [competitor playbook](competitor-analysis.md). Done when five to
+   eight rivals are mapped with offers, live ads and share of search.
+8. **Check the company.** Interview the owner or operator for 45
+   minutes on capacity, margin per product, best customers, what they
+   refuse to do and the sales process. Done when you know the unit
+   economics that bound the plan: margin, capacity, payback.
+9. **Write the diagnosis.** Name the one to three obstacles that
+   explain the gap (see [strategy kernel](../frameworks/strategy-kernel.md)).
+   Done when each obstacle cites evidence from steps 1 to 8.
+10. **List unknowns.** For each gap in evidence, record the test or
+    data request that closes it and who owns it. Done when every
+    unknown has an owner and a date.
+
+## Decision points
+
+- Tracking missing or wrong: stop at step 3, raise it with the
+  Marketing Analyst, and plan the first 30 days as measurement first.
+- Fewer than 30 conversions a month on a channel: do not read rates from
+  it; use ranges and mark `[judgment]`.
+- Client numbers contradict platform numbers by more than 25%: trust
+  the client's bank or booking records, report the gap, find the cause.
+  [judgment]
+- Category demand is shrinking or flat: the plan is share gain or new
+  demand; say which, because it changes the channel mix.
+
+## Quality gate
+
+Every number in the dossier has a source tag, a grade (measured,
+benchmarked, inferred, assumed) and a date. The diagnosis could be
+wrong in a stated way. The goal arithmetic appears on page one.
+
+## Failure modes
+
+- Dossier as encyclopedia: forty pages and no diagnosis. Detect: cannot
+  state the obstacle in two sentences. Fix: cut to what changes a
+  decision.
+- Platform-reported results taken as truth. Detect: platform
+  conversions exceed the client's booked jobs. Fix: reconcile first.
+- Competitor envy: copying a rival's channel because it looks busy.
+  Detect: no evidence the rival's spend works. Fix: use share of search
+  and review velocity as outcome proxies.
+- Only English demand read for a bilingual market. Fix: query both.
+
+## Effort
+
+Two to four working days for a new account; one day for a refresh.
+Interviews and data access are the usual delay: request them on day
+one.
