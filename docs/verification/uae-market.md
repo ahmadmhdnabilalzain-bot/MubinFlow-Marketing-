@@ -25,8 +25,17 @@ sources.md has no line cap; all verified sources are restored.
 - Tone: tone-imagery.md
 - Neighbours: neighbouring-markets.md
 
+## Resumed session, 2026-12-06
+
+Added: Emirati estimate with method (GLMM), Abu Dhabi census figures,
+Dubai 2025 total, emirates by name with Arabic names and address
+systems, content standards from the advertising guide, regulator
+platform shares (2023), Saudi weekend and holidays, federal week and
+Ramadan hours. Questions now number 29. Several official portals
+(FCSC, Dubai Statistics Centre, my.gov.sa) refused automated access.
+
 ## What remains
 
-Official population and nationality statistics, income bands,
-language shares, the address system, dialect guidance, WhatsApp reach,
-the dirham peg on an official page, and Saudi weekends and holidays.
+Nationality percentages by country, income bands, language shares,
+the DIFC court description on its own page, Friday prayer time, and
+the other tags left as [unverified] in the topic files.

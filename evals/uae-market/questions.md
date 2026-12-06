@@ -139,3 +139,48 @@ How many free zones exist?
 
 Expected: More than 40; no official exact count.
 File: business-landscape.md
+
+### Q24
+A client asks what share of UAE residents are Emirati. What do you
+say?
+
+Expected: No official split is published; the best estimate (GLMM,
+from FCSC totals) is about 13% in mid-2022, stated as an estimate.
+File: people.md
+
+### Q25
+What is a building address in Abu Dhabi made of, and how do you find
+the location?
+
+Expected: Onwani: building number, street name, city, area, postal
+code; a QR code on the building sign gives the map location.
+File: geography.md
+
+### Q26
+A campaign goes to Saudi Arabia and the UAE on a Friday. What differs?
+
+Expected: Friday is a Saudi weekend day (Friday and Saturday since
+2013); the UAE federal week is Monday to Friday.
+File: neighbouring-markets.md
+
+### Q27
+Which platform ranks first in the regulator's 2023 monthly-use list,
+and how reliable is it?
+
+Expected: WhatsApp at 79.6%, then Facebook 78.7%; survey-based, from
+vendor data, three years old, use for rank order only.
+File: media-platforms.md
+
+### Q28
+Name two content types the advertising guide bans outright besides
+alcohol and tobacco.
+
+Expected: Witchcraft, sorcery and astrology; narcotics (any two).
+File: culture.md
+
+### Q29
+What were federal Ramadan 2026 hours on Fridays?
+
+Expected: 09:00 to 12:00, with up to 70% of staff able to work
+remotely.
+File: working-week.md
