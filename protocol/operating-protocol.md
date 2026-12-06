@@ -295,6 +295,19 @@ bounds it: a campaign the released paid media plan names may be
 launched, its creative used and its boosts made inside
 `released-paid-plan`. Anything the plan does not name asks the client.
 
+**"Let the expert decide."** The client may choose it once, for a
+period, and end it at any time. While it holds, the agency's own chain
+stands as the client's approval of the plan and of each piece: the
+maker, every reviewer, the signer, then the creative director or the
+account manager where the rules name one. It never covers a spend past
+the budgets the client stated, a claim the rules mark as regulated or
+as needing proof, a regulated client, anything the flagger raised, or a
+piece whose questions the viewer left open: those go to a person as
+before. Do not ask the client for what it covers; the host decides,
+keeps each use in a record the client reads, and audits it. A signer
+never signs off a version while any reviewer's word on it asks for a
+change (`change` or `object`); the producer revises and resubmits.
+
 **Sending for approval is shown to the client:** a document goes to
 the client through `release_request` with your class for it. Its own
 release is the client's gesture on the plan screen. A change of terms
