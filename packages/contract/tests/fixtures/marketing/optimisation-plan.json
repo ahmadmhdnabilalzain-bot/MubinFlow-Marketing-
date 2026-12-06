@@ -34,14 +34,14 @@
       {
         "item": "Confirm the Al Ain diary",
         "owner": {
-          "person": "Mariam"
+          "person": "Mariam (dispatcher)"
         },
         "due": "2026-08-27"
       },
       {
         "item": "Confirm a review-request message",
         "owner": {
-          "person": "Khalid"
+          "person": "Khalid (owner)"
         },
         "due": "2026-08-27"
       },
@@ -49,11 +49,6 @@
         "item": "Reverse the cut if the diary is under 80%",
         "owner": "ppc-specialist",
         "due": "2026-08-28"
-      },
-      {
-        "item": "Summer peak: check the diary daily",
-        "owner": "performance-lead",
-        "due": "2026-08-31"
       }
     ],
     "handOff": [
@@ -89,7 +84,7 @@
       },
       {
         "to": "web-developer",
-        "next": "None this week",
+        "next": "Nothing to report: no work this week",
         "by": "2026-08-22"
       }
     ]
@@ -98,31 +93,40 @@
     "weekAndVerdict": {
       "weekStart": "2026-08-15",
       "weekEnd": "2026-08-21",
-      "excludedDays": [
-        "2026-08-20",
-        "2026-08-21"
-      ],
+      "excludedDays": {
+        "dates": [
+          "2026-08-20",
+          "2026-08-21"
+        ],
+        "why": {
+          "$lines": [
+            "The dispatcher's confirmation of booked jobs lags by",
+            "one to two days"
+          ]
+        }
+      },
       "verdict": "on-track",
       "decidingNumber": {
         "$lines": [
-          "389 booked jobs month to date; forecast 535 to 590",
-          "against the goal of 600."
+          "389 booked jobs month to date, forecast 535 to 590",
+          "against the goal of 600"
         ]
-      }
+      },
+      "mainRisk": "Technician capacity in Abu Dhabi, not demand"
     },
     "reconciledPosition": {
       "businessResult": {
-        "result": "Confirmed booked jobs (dispatcher sheet)",
-        "monthToDate": {
-          "value": 389,
+        "thisWeek": {
+          "value": 135,
           "unit": "count"
         },
         "lastWeek": {
-          "notKnown": {
-            "$lines": [
-              "Not given in the example; read the dispatcher sheet"
-            ]
-          }
+          "value": 124,
+          "unit": "count"
+        },
+        "monthToDate": {
+          "value": 389,
+          "unit": "count"
         },
         "goal": {
           "value": 600,
@@ -137,22 +141,15 @@
         "tolerance": {
           "value": 1.3,
           "unit": "ratio"
-        },
-        "cause": {
-          "$lines": [
-            "Calls of any length and form fills count as",
-            "conversions; some callers book through WhatsApp",
-            "afterwards."
-          ]
         }
       },
-      "deflatedReturnByChannel": {
+      "deflatedReturn": {
         "notApplicable": {
           "$lines": [
             "Daleel sells jobs, not online revenue; cost per",
-            "booked job is the measure: AED 12,150 / 389 = AED",
+            "booked job is the measure (AED 12,150 / 389 = AED",
             "31.23 against a target of AED 38 and a ceiling of",
-            "AED 45."
+            "AED 45)."
           ]
         }
       },
@@ -169,12 +166,30 @@
           "value": 590,
           "unit": "count"
         },
-        "driver": "The technician diary."
+        "runRate": {
+          "value": 574,
+          "unit": "count"
+        },
+        "driver": "The technician diary"
       },
       "pacing": [
         {
-          "channel": "All paid channels",
-          "ratio": 0.996
+          "channel": "Abu Dhabi search",
+          "planned": "9450.00",
+          "actual": "9430.00",
+          "ratio": 1.0
+        },
+        {
+          "channel": "Al Ain search",
+          "planned": "2730.00",
+          "actual": "2720.00",
+          "ratio": 1.0
+        },
+        {
+          "channel": "Maps and Business Profile calls",
+          "planned": "0.00",
+          "actual": "0.00",
+          "ratio": 1.0
         }
       ]
     },
@@ -182,65 +197,50 @@
       {
         "channel": "Abu Dhabi search",
         "light": "amber",
-        "spend": "450.00",
+        "spendMonthToDate": "9430.00",
+        "dailyBudget": "450.00",
         "costPerQualifiedResult": "29.00",
         "deflatedReturn": {
-          "notApplicable": {
-            "$lines": [
-              "Daleel sells jobs, not online revenue; cost per",
-              "booked job is the measure: AED 12,150 / 389 = AED",
-              "31.23 against a target of AED 38 and a ceiling of",
-              "AED 45."
-            ]
-          }
+          "notApplicable": "jobs are the measure"
         },
-        "learningState": "None; edited 5 days ago",
+        "marginalReturn": {
+          "notKnown": "no step test yet, read by 2026-08-28"
+        },
+        "learningState": "not in learning",
         "lastEditDate": "2026-08-16"
       },
       {
         "channel": "Al Ain search",
         "light": "green",
-        "spend": "130.00",
+        "spendMonthToDate": "2720.00",
+        "dailyBudget": "130.00",
         "costPerQualifiedResult": "41.00",
         "deflatedReturn": {
-          "notApplicable": {
-            "$lines": [
-              "Daleel sells jobs, not online revenue; cost per",
-              "booked job is the measure: AED 12,150 / 389 = AED",
-              "31.23 against a target of AED 38 and a ceiling of",
-              "AED 45."
-            ]
-          }
+          "notApplicable": "jobs are the measure"
         },
-        "learningState": {
-          "notKnown": "Not stated in the example"
+        "marginalReturn": {
+          "notKnown": "no step test yet, read by 2026-08-28"
         },
-        "lastEditDate": {
-          "notKnown": "Not stated in the example"
-        }
+        "learningState": "not in learning",
+        "lastEditDate": "2026-08-02"
       },
       {
         "channel": "Maps and Business Profile calls",
         "light": "green",
-        "spend": "0.00",
-        "costPerQualifiedResult": {
-          "notKnown": "No media"
+        "spendMonthToDate": "0.00",
+        "dailyBudget": {
+          "notApplicable": "no media"
         },
+        "costPerQualifiedResult": "0.00",
         "deflatedReturn": {
-          "notApplicable": {
-            "$lines": [
-              "Daleel sells jobs, not online revenue; cost per",
-              "booked job is the measure: AED 12,150 / 389 = AED",
-              "31.23 against a target of AED 38 and a ceiling of",
-              "AED 45."
-            ]
-          }
+          "notApplicable": "jobs are the measure"
         },
-        "learningState": {
-          "notKnown": "No media"
+        "marginalReturn": {
+          "notKnown": "no media"
         },
+        "learningState": "Not applicable: no automation",
         "lastEditDate": {
-          "notKnown": "No media"
+          "notApplicable": "no media"
         }
       }
     ],
@@ -250,11 +250,12 @@
         "layer": "follow-up",
         "evidence": {
           "$lines": [
-            "Not a performance problem; a sales-follow-up and",
-            "capacity limit. More leads would not become jobs."
+            "Cost per job is inside target while the diary is 94",
+            "per cent booked, so more leads would not become",
+            "jobs."
           ]
         },
-        "test": "Diary load against booked jobs."
+        "test": "Diary load against booked jobs"
       },
       {
         "channel": "Al Ain search",
@@ -267,20 +268,31 @@
         },
         "test": {
           "$lines": [
-            "Reviews and quote speed compared with Abu Dhabi."
+            "Reviews and quote speed compared with Abu Dhabi"
           ]
         }
       },
       {
-        "channel": "Tracking",
+        "channel": "Abu Dhabi search",
+        "layer": "traffic",
+        "evidence": {
+          "$lines": [
+            "14 per cent of clicks last week came from job-seeker",
+            "and training terms."
+          ]
+        },
+        "test": "The search-terms report"
+      },
+      {
+        "channel": "Abu Dhabi search",
         "layer": "tracking",
         "evidence": {
           "$lines": [
-            "The ratio of 1.16 is inside tolerance, but calls",
-            "under 60 seconds are counted."
+            "Calls under 60 seconds are counted (the 1.16 ratio",
+            "is inside tolerance, so a clean-up, not a fault)."
           ]
         },
-        "test": "None: a clean-up, not a fault."
+        "test": "The call-length report"
       }
     ],
     "decisionsThisWeek": [
@@ -288,33 +300,29 @@
         "change": {
           "$lines": [
             "Cut Abu Dhabi search by 30 per cent for 10 days,",
-            "from AED 450 to AED 315 a day (AED 1,350 saved over",
-            "ten days, returned to the reserve)."
+            "from AED 450 to AED 315 a day (AED 1,350 saved,",
+            "returned to the reserve)."
           ]
         },
-        "why": "Marginal jobs cannot be served (capacity).",
+        "why": "Marginal jobs cannot be served.",
         "layer": "follow-up",
         "owner": "ppc-specialist",
         "due": "2026-08-21",
         "metric": {
           "$lines": [
-            "Booked jobs: about 27 fewer expected, half of which",
-            "the diary could not have served"
+            "Booked jobs a week and diary load; expect about 27",
+            "fewer booked jobs, half of which the diary could not",
+            "have served"
           ]
         },
         "readDate": "2026-08-28",
-        "reversalRule": {
-          "$lines": [
-            "Reverse when the diary falls under 80 per cent."
-          ]
-        }
+        "reversalRule": "When the diary falls under 80 per cent."
       },
       {
         "change": {
           "$lines": [
             "Count calls of 60 seconds or more and upload",
-            "dispatcher-booked jobs each morning so the bidder",
-            "learns from real jobs."
+            "dispatcher-booked jobs each morning."
           ]
         },
         "why": "Tracking hygiene.",
@@ -335,9 +343,9 @@
         "layer": "traffic",
         "owner": "ppc-specialist",
         "due": "2026-08-21",
-        "metric": "Irrelevant-click share under 8 per cent",
+        "metric": "Irrelevant share under 8 per cent",
         "readDate": "2026-08-28",
-        "reversalRule": "Reverse if booked jobs fall."
+        "reversalRule": "If booked jobs fall."
       }
     ],
     "notChanging": [
@@ -353,8 +361,8 @@
         "item": "Bidding strategy",
         "reason": {
           "$lines": [
-            "The target CPA edit was made 5 days ago; held until",
-            "2026-08-28."
+            "The target CPA edit was made on 2026-08-16; held",
+            "until 2026-08-28."
           ]
         }
       }
@@ -366,9 +374,10 @@
           "metric": "Lead-to-booked rate",
           "status": {
             "$lines": [
-              "Directional only: at the house formula a six-point",
-              "lift from 46 per cent needs about 1,086 leads per",
-              "arm, and the account sees about 390 jobs a month."
+              "Running; directional only: at the measurement pack's",
+              "house formula a six-point lift from 46 per cent",
+              "needs about 1,086 leads per arm, and the account",
+              "sees about 390 jobs a month."
             ]
           },
           "nextRead": "2026-08-28"
@@ -392,58 +401,83 @@
     },
     "actionsBySpecialist": {
       "seo-specialist": {
-        "doThisWeek": [],
+        "doThisWeek": [
+          "Nothing to report: no change."
+        ],
         "doNotTouch": [
           {
             "$lines": [
-              "The Abu Dhabi page edit, until the paid cut is read"
+              "The Abu Dhabi page edit until the paid cut is read."
             ]
           }
         ],
-        "reportBack": "Nothing to report this week",
-        "dependencies": []
+        "reportBack": "Nothing to report.",
+        "dependencies": [
+          "Nothing to report."
+        ]
       },
       "ppc-specialist": {
         "doThisWeek": [
-          "Cut Abu Dhabi search to AED 315 a day today",
-          "Add negatives today",
           {
             "$lines": [
-              "Count calls of 60 seconds or more and upload booked",
-              "jobs by 2026-08-24"
+              "Cut Abu Dhabi search to AED 315 a day on 2026-08-21;",
+              "add negatives on 2026-08-21; count calls of 60",
+              "seconds or more and upload booked jobs by",
+              "2026-08-24."
             ]
           }
         ],
         "doNotTouch": [
-          "The target CPA edit"
+          "The target CPA edit before 2026-08-28."
         ],
-        "reportBack": "2026-08-28 with the diary read",
+        "reportBack": {
+          "$lines": [
+            "Booked jobs and diary load, 2026-08-28, in the",
+            "weekly paid report."
+          ]
+        },
         "dependencies": [
-          "Mariam's daily sheet"
+          {
+            "$lines": [
+              "Mariam (dispatcher) keeps the daily booked-jobs",
+              "sheet."
+            ]
+          }
         ]
       },
       "cro-specialist": {
-        "doThisWeek": [],
-        "doNotTouch": [],
-        "reportBack": "The copy test read on 2026-08-28",
+        "doThisWeek": [
+          "Nothing to report: no change."
+        ],
+        "doNotTouch": [
+          {
+            "$lines": [
+              "The Urdu and Arabic copy test until it is read."
+            ]
+          }
+        ],
+        "reportBack": "The copy test read, 2026-08-28, as a note.",
         "dependencies": [
-          "The PPC split being held"
+          "The paid split must hold."
         ]
       },
       "crm-email-specialist": {
         "doThisWeek": [
           {
             "$lines": [
-              "Draft the review-request message for Khalid to",
-              "confirm"
+              "Draft the review-request message for Khalid (owner)",
+              "to confirm by 2026-08-24; send nothing until he",
+              "does."
             ]
           }
         ],
         "doNotTouch": [
-          "Sending anything until Khalid confirms"
+          "The customer list."
         ],
-        "reportBack": "Nothing to report this week",
-        "dependencies": []
+        "reportBack": "The draft, 2026-08-24, in the shared plan.",
+        "dependencies": [
+          "Khalid's confirmation."
+        ]
       }
     },
     "messageForTheAccountManager": {
@@ -461,8 +495,8 @@
       },
       "need": {
         "$lines": [
-          "We need the Al Ain diary and a review message",
-          "confirmed by Thursday."
+          "The Al Ain diary and a review message confirmed by",
+          "2026-08-27."
         ]
       }
     }

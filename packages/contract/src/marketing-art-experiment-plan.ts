@@ -44,19 +44,17 @@ const Hypothesis = marketingSection({
 const Hold = z.strictObject({
   agent: MarketingAgentId,
   hold: marketingProse(600),
+  from: IsoDate,
+  to: IsoDate,
 });
 
 const Design = marketingSection({
   variants: marketingProse(800),
   unchanged: marketingProse(600),
-  randomisation: z.strictObject({
-    unit: z.enum(["visitor", "session", "user"]),
-    why: text(1, 300),
-  }),
-  traffic: z.strictObject({
-    included: marketingProse(600),
-    excluded: marketingProse(600),
-  }),
+  unit: z.enum(["visitor", "session", "user"]),
+  whyThisUnit: text(1, 300),
+  trafficIncluded: marketingProse(600),
+  trafficExcluded: marketingProse(600),
   split: z.strictObject({
     percents: z.array(MarketingPercent).min(2),
     reason: text(1, 300).optional(),
@@ -123,11 +121,13 @@ const Rules = marketingSection({
   }),
   outcomes: marketingProse(1000),
   segmentsRead: marketingProse(400),
+  calendar: marketingProse(400),
 });
 
 const Qa = marketingSection({
   variantChecked: marketingProse(600),
-  events: marketingProse(600),
+  eventsFire: marketingProse(600),
+  consent: marketingProse(600),
 });
 
 const ReadOut = marketingSection({
