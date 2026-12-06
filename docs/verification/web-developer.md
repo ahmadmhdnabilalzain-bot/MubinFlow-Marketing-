@@ -5,7 +5,7 @@ Branch `claude/kb-web-developer`. Built to
 
 ## What was built
 
-- `skills/web-developer/`: router, 14 playbooks, 14 frameworks, 2
+- `skills/web-developer/`: router, 15 playbooks, 14 frameworks, 2
   templates, 3 examples, 2 checklists, `uae.md`, `tools.md`, source
   list.
 - `evals/web-developer/`: 10 scenarios and a rubric.
@@ -36,6 +36,7 @@ Branch `claude/kb-web-developer`. Built to
 | Job 2 tracking | playbooks/tracking-implementation.md |
 | Job 3 CRM and WhatsApp | playbooks/forms-crm-whatsapp.md |
 | Job 4 QA | playbooks/pre-launch-qa.md |
+| Automated UX checks (added by correction) | playbooks/automated-ux-checks.md |
 | Job 5 WordPress | playbooks/wordpress-build-maintain.md |
 | Job 6 Shopify | playbooks/shopify-store-setup.md |
 | Job 7 WooCommerce | playbooks/woocommerce-setup.md |
@@ -57,6 +58,11 @@ Read each row as "topic: file".
 - Code samples: JavaScript blocks pass `node --check` on Node 22; the
   CSS sample and the JSON-LD block were run and parsed in the agent
   environment's Chromium and a JSON parser.
+
+## Corrections applied
+
+The 2026-12-06 corrections added the `Acting alone` section in
+`SKILL.md` and the automated UX checks playbook.
 
 ## Source layout
 
