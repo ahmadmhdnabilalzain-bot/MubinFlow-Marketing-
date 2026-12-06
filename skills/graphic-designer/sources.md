@@ -9,7 +9,8 @@ Every source used in this pack. Tags in the pack are source ids.
 - published: 2024-12-12
 - retrieved: 2026-12-06
 - tier: P
-- supports: contrast ratios, non-text contrast, alt text, pause rule, flashes, text spacing
+- supports: contrast ratios, non-text contrast, alt text, pause rule, flashes,
+  text spacing
 
 ## S2
 - title: WCAG 3.0 Working Draft
