@@ -283,55 +283,29 @@ describe('picture', () => {
   });
 });
 
-describe('the soft plate behind text', () => {
+describe('the panel behind text', () => {
   const mk = (p: object = {}) => composition([{ id: 'h',
     component: 'headline', from: 0, to: 89,
     props: { text: EN('Just listed'), ...p } }]);
-  const plate = (pre: ReturnType<typeof build>, f = 30) =>
-    sceneAt(pre, f, fakeMeasure)[0]?.nodes.find((n) => n.key === 'plate');
+  const panel = (raw: unknown, f = 30) => frames(raw, f)[0]?.nodes
+    .find((n) => n.key === 'panel');
 
-  it('is absent when nothing was measured behind the text', () => {
-    expect(plate(build(mk()))).toBeUndefined();
+  it('is absent unless asked: no plate is laid on a picture', () => {
+    expect(panel(mk())).toBeUndefined();
   });
 
-  it('is absent over a dark picture and present over a bright one', () => {
-    const dark = build(mk());
-    dark.derived['h.gray'] = 0.1;
-    expect(plate(dark)).toBeUndefined();
-    const bright = build(mk());
-    bright.derived['h.gray'] = 0.95;
-    const n = plate(bright);
-    expect(n).toBeDefined();
-    expect(String(n?.style?.background)).toMatch(/^rgba\(0,0,0,0\.[1-9]/);
-  });
-
-  it('is soft: a feathered mask and a blur, never a flat band', () => {
-    const pre = build(mk());
-    pre.derived['h.gray'] = 0.9;
-    const s = plate(pre)?.style ?? {};
-    expect(String(s.maskImage)).toContain('transparent');
-    expect(String(s.backdropFilter)).toContain('blur(');
-  });
-
-  it('is sized to the text block and holds the whole block inside', () => {
-    const pre = build(mk());
-    pre.derived['h.gray'] = 0.9;
-    const n = plate(pre);
-    const text = fakeMeasure('Just listed', '', 700, 150);
-    expect(Number(n?.style?.width)).toBeGreaterThan(text);
-    expect(Number(n?.style?.width)).toBeLessThan(text + 400);
-  });
-
-  it('can be turned off', () => {
-    const pre = build(mk({ scrim: 'none' }));
-    pre.derived['h.gray'] = 0.95;
-    expect(plate(pre)).toBeUndefined();
+  it('is solid, rounded and shadowed when asked, never feathered', () => {
+    const s = panel(mk({ panel: 'solid' }))?.style ?? {};
+    expect(String(s.background)).toBe('#101114');
+    expect(Number(s.borderRadius)).toBeGreaterThan(0);
+    expect(String(s.boxShadow)).toContain('rgba');
+    expect(s.maskImage).toBeUndefined();
+    expect(s.backdropFilter).toBeUndefined();
   });
 
   it('is there at full strength before the first word is readable', () => {
-    const pre = build(mk());
-    pre.derived['h.gray'] = 0.95;
-    expect(Number(plate(pre, 3)?.style?.opacity)).toBe(1);
+    expect(Number(panel(mk({ panel: 'solid' }), 3)?.style?.opacity))
+      .toBe(1);
   });
 });
 
@@ -353,7 +327,7 @@ describe('preroll, settled first frames', () => {
 describe('counter and caption never average values', () => {
   it('uses the whole frame for the value, whatever the shutter', () => {
     const raw = composition([{ id: 'n', component: 'counter', from: 0,
-      to: 119, props: { to: 2400, duration: 40, scrim: 'none' } }]);
+      to: 119, props: { to: 2400, duration: 40 } }]);
     const text = (f: number) => frames(raw, f)[0]?.nodes[0]?.children
       ?.find((c) => c.key === 'num')?.children?.map((s) => s.text).join('');
     for (const f of [10, 20, 30]) {

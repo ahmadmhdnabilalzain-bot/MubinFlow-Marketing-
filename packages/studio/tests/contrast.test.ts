@@ -5,7 +5,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { MarketingStudioRenderer } from '../src/renderer';
 import {
-  busyness, inkContrast, insideSafe, open, skipReason,
+  inkContrast, insideSafe, open, skipReason,
 } from './rendered-kit';
 
 const reason = skipReason();
@@ -49,7 +49,7 @@ const PLACES: Place[] = [0.2, 0.5, 0.8].flatMap((y): Place[] => [
 ]);
 
 const WIN = 60;
-const composition = (picture: string, scrim: string) => ({
+const composition = (picture: string, panel: string) => ({
   canvas: { width: 1080, height: 1920, fps: 30, frames: PLACES.length * WIN },
   safe: SAFE,
   fonts: [font('plex', 'en', 400, 'IBMPlexSans-Regular'),
@@ -63,14 +63,14 @@ const composition = (picture: string, scrim: string) => ({
     props: { source: 'pic', push: 1.1, driftX: -30 } }] },
   { id: 'text', clips: PLACES.map((pl, i) => ({ id: `t${i}`,
     component: pl.component, from: i * WIN, to: i * WIN + WIN - 1,
-    layer: 5, props: { ...pl.props, scrim } })) }],
+    layer: 5, props: { ...pl.props, panel } })) }],
 });
 
 describe.skipIf(reason !== null)('contrast behind the ink', () => {
   for (const picture of ['bright', 'dark', 'busy']) {
     describe(`over the ${picture} photograph`, () => {
       let r: MarketingStudioRenderer;
-      beforeAll(async () => { r = await open(composition(picture, 'auto')); },
+      beforeAll(async () => { r = await open(composition(picture, 'solid')); },
       180_000);
       afterAll(async () => { await r?.close(); });
 
@@ -101,25 +101,4 @@ describe.skipIf(reason !== null)('contrast behind the ink', () => {
       });
     });
   }
-
-  it('the plate calms the texture behind the text', async () => {
-    // Headline en at y 0.2 over the bright photograph, at y 0.8 over
-    // the busy one (its sky is black at the top: nothing to calm).
-    for (const [picture, place] of [['bright', 0], ['busy', 4]] as const) {
-      const on = await open(composition(picture, 'auto'));
-      const off = await open(composition(picture, 'none'));
-      try {
-        const f = place * WIN + 50;
-        const boxes = (await on.ink(f)).filter(
-          (b) => b.clip === `t${place}`);
-        const a = await busyness(await on.background(f), boxes[0] as never);
-        const b = await busyness(await off.background(f), boxes[0] as never);
-        console.log(`${picture}: busyness ${b.toFixed(4)} -> ${a.toFixed(4)}`);
-        expect(a).toBeLessThan(b * 0.7);
-      } finally {
-        await on.close();
-        await off.close();
-      }
-    }
-  }, 180_000);
 });
