@@ -1,0 +1,9 @@
+{
+  "client": "sample-cafe",
+  "id": "cust-0001",
+  "nameData": "A. Customer",
+  "reach": {
+    "channel": "email",
+    "addressData": "a.customer@example.test"
+  }
+}

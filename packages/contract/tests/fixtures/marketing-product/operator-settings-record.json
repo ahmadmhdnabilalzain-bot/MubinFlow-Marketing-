@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "settings": {
+    "multiplier": 3,
+    "attemptsPerStep": 2,
+    "pieceCeilingFactor": 2,
+    "masterKeptDays": 30,
+    "batchWindowDays": 7,
+    "tax": {
+      "status": "not-registered"
+    }
+  },
+  "changedBy": {
+    "userId": "u-op-1",
+    "name": "Olu Operator",
+    "role": "operator"
+  },
+  "changedAt": "2026-12-06T09:00:00Z"
+}

@@ -142,7 +142,7 @@ describe("walk: not regulated, level 2", () => {
   it("refuses a paid class above its cap", () => {
     const w = walked();
     const paid = MARKETING_STANDING_RELEASES.find((k) =>
-      classOf(k, "level2")?.kind === "paid"
+      classOf(k, "level2")?.kind === "paid" && k.id === "released-paid-plan"
       && (k.basedOn === null
         || w.docs.some((d) => d.envelope.artifact === k.basedOn)));
     expect(paid).toBeDefined();
@@ -150,7 +150,7 @@ describe("walk: not regulated, level 2", () => {
     const c = classOf(paid, "level2");
     if (!c) return;
     const rec = recordOf(paid, w.docs, "walk-client", w.day,
-      { limits: { perActionCap: "100.00" } });
+      { limits: { perActionCap: "100.00", budgetCap: "900.00" } });
     const ask = { client: "walk-client", level: 2 as const,
       today: dayOf(w.day + 1) };
     expect(decide(c, ask, { record: rec, amount: "100.00" }).ok).toBe(true);
