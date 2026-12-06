@@ -77,10 +77,13 @@ person is the client, with the review switch. On (the default) is level
 1; off is level 2. Level 0 holds while there is no approved plan, and
 while the client or the operator has paused the service.
 
-- **Level 0**: agents draft only. No new work is started, and nothing
-  public, paid or sent to people goes out. Items shown to the client
-  and protective actions stay allowed: that is how a plan reaches the
-  client for its first approval.
+- **Level 0**: agents draft only, and nothing public, paid or sent to
+  people goes out. While the client or the operator has paused the
+  service, no new work is started. Before the first plan is approved,
+  only the work that leads to that plan is started (the documents the
+  strategy and plan screens list, and what they need), all of it
+  internal or shown to the client. Shown items and protective actions
+  stay allowed: that is how a plan reaches the client for approval.
 - **Level 1**: agents prepare; a person makes every release. Standing
   releases are allowed where the policy data says `standing` at level
   1: message flows, calendars, reply rules, budget and bid limits and
@@ -118,6 +121,20 @@ at a time, while review is on.
 **Arabic.** While the client's Arabic setting is on (the default), a
 piece carrying Arabic is shown to the client before it goes public,
 even with review off.
+
+**Work starts from a plan, never by itself.** A periodic document
+starts by the calendar. A piece, a campaign or a change starts only
+from a released document, or from an event that calls for it (a
+client's request in the app, a platform call-back).
+
+**Regulated or unknown sectors.** A client in a regulated sector, or
+one whose sector the product cannot tell, releases every public, paid
+or sent piece itself, organic posts included, whatever the review
+switch says.
+
+**Held actions.** A queued action that is held (a pause, a missing
+release) is tried again until its latest time has passed; then it
+expires and the client is told. An agent does not submit it again.
 
 **Scope and periods.** A client's scope is the services its budgets,
 ticked platforms and ticked content kinds support
