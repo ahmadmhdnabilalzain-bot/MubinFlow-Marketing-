@@ -1,0 +1,133 @@
+# Example: landing-page-spec for Sahaab Skin Clinic
+
+Fictional client. Follows the
+[landing-page-spec template](../templates/landing-page-spec.md). Page:
+laser hair removal consultation, English and Arabic.
+
+## 1. Purpose
+
+- Offer: a consultation with a doctor for laser hair removal, booked
+  by form, WhatsApp or call.
+- Audience: women 24 to 45 in Dubai, plus a growing male segment;
+  Arabic and English speakers; mostly on phones.
+- Conversion: a booked consultation. Clinic goal: 95 a month at no
+  more than AED 260 each (`marketing-strategy`).
+- Success measure: booked consultations per 100 landing sessions,
+  baseline set in the first 4 weeks (tracking counts page views only
+  today, so no baseline exists); lead-quality gate: at least 70% of
+  booked consultations attended [judgment, to be revised with the
+  clinic's own show rate].
+
+## 2. Message match
+
+- Ad (English, search): "Laser Hair Removal in Jumeirah, Dubai. Book a
+  doctor consultation." Page headline: "Laser hair removal in Jumeirah,
+  with a doctor's consultation first".
+- Ad (Arabic, search): "إزالة الشعر بالليزر في جميرا – احجزي استشارتك"
+  (Laser hair removal in Jumeirah: book your consultation). Page
+  headline: "إزالة الشعر بالليزر في جميرا، تبدأ باستشارة الطبيب"
+  (Laser hair removal in Jumeirah, starting with the doctor's
+  consultation).
+- Separate Arabic and English pages, each linked from its own ads.
+  Male-targeted ads link to the same page with a different hero line.
+
+## 3. Page structure
+
+1. First screen: headline, one line of support, call to action
+   buttons, rating, licence line. Owner: copywriter.
+2. What happens at the consultation: three steps with the time each
+   takes. Question answered: "What will they do to me?"
+3. Who does it: three doctors with photos, qualifications and licence
+   numbers (Dr Reem's team); signer: Dr Reem.
+4. Price clarity: consultation fee incl. VAT as confirmed by Faisal,
+   and a statement that treatment prices follow the consultation.
+5. Reviews: Google rating 4.3 from 212 reviews with link, and three
+   named reviews (permission held); Arabic reviews beside English.
+6. Questions: comfort, safety, number of sessions, after-care,
+   cancellation. Answers written by the copywriter, approved by
+   Dr Reem.
+7. Booking: form and WhatsApp; clinic address, map, opening hours.
+
+No before-and-after images and no outcome promises appear on this
+page; healthcare advertising requires the regulator's approval before
+it runs, and outcome claims are restricted (see the client's
+constraints and the [compliance pack](../../compliance/SKILL.md)).
+
+## 4. First screen (360 by 640 px, then desktop)
+
+- Headline of 8 words or fewer, support line of 15 words or fewer.
+- Primary action: "Book on WhatsApp" (Arabic: "احجزي عبر واتساب").
+  Secondary: "Call" and "Request a call back". Buttons 48 px high.
+- One proof element: "4.3 from 212 Google reviews", linked.
+- Image: the clinic reception or treatment room, no models promising
+  results; alt text in the page language.
+- Visible without scrolling: headline, support line, WhatsApp button,
+  rating.
+
+## 5. Proof and trust plan
+
+- Facility licence line: "Licensed healthcare facility, Jumeirah,
+  Dubai" with the licensing authority and number as given by the
+  clinic (source: Faisal). Doctors' qualifications: Dr Reem approves.
+- Rating and reviews: live Google data, refreshed monthly; never
+  edited.
+- Address, phone and WhatsApp numbers in the footer and on every
+  section break; opening hours.
+
+## 6. Form and contact route
+
+- Fields: full name; mobile number; preferred day and time (select);
+  treatment area (select). Four fields.
+- Phone: accepts `05x`, `+971`, `00971`; validated by a phone library
+  and normalised to E.164 [S24].
+- WhatsApp: `https://wa.me/9715XXXXXXXX?text=` with the Arabic or
+  English prefill below [S23].
+  - English: "Hi, I would like to book a laser hair removal consultation."
+  - Arabic: "مرحباً، أرغب بحجز استشارة لإزالة الشعر بالليزر."
+    (Hello, I would like to book a laser hair removal consultation.)
+- Replies: Faisal's team answers within 15 minutes in opening hours;
+  out of hours, an automatic note gives the next reply time [judgment].
+- Thank-you state: "We will message you on WhatsApp within 15
+  minutes" with the clinic's number to save.
+- Consent line under the form: how the number is used and a link to
+  the privacy notice.
+
+## 7. Bilingual and RTL
+
+- Arabic page is built, not translated by a widget: `dir="rtl"`
+  `lang="ar"`, logical spacing, mirrored icons with direction (arrows,
+  progress), numbers and Latin terms isolated [S27].
+- Language switch: top corner, labelled `العربية` and `English`,
+  keeping the visitor on the equivalent page.
+- Form inputs accept Arabic and Latin text and digits; error text in
+  the page language.
+- Arabic copy: Modern Standard Arabic, feminine address for the main
+  audience, reviewed by a native reader.
+
+## 8. Technical requirements
+
+- Speed budget: LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or
+  less on mobile [S2][S3]; hero image under 150 KB; no sliders.
+- Events: page view with language; `whatsapp_click`, `call_tap`,
+  `form_start`, `form_submit` (as `generate_lead`), `booking_confirmed`
+  (from the clinic's list); consent respected.
+- Accessibility: 48 px targets [S11], visible labels [S7], contrast
+  checked.
+- No pop-ups on first load.
+
+## 9. Compliance and approvals
+
+- Dr Reem approves every claim and the doctor profiles.
+- Regulator approval of the advertising, if the ads require it, is
+  obtained before launch; the page does not go live without the
+  clinic confirming it.
+- Fee shown incl. VAT as the clinic's accountant confirms [S20].
+
+## 10. Launch and test plan
+
+- QA on iOS and Android, both languages, a test booking arriving
+  at Faisal's phone.
+- Rollback: if form submits fall by half in the first 3 days against
+  the plan, revert to the old page and investigate.
+- First test: not before 8 weeks of baseline; at the clinic's traffic
+  the likely route is the low-traffic playbook.

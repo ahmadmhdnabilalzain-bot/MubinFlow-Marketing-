@@ -148,7 +148,3 @@ Checklists and context:
 - [Tools](tools.md): read to choose or operate analytics, heatmap,
   testing and speed tools.
 - [Sources](sources.md): read to open the source behind a tag.
-
-Shared packs: [measurement](../measurement/SKILL.md),
-[compliance](../compliance/SKILL.md), [UAE market](../uae-market/SKILL.md),
-[e-commerce](../ecommerce/SKILL.md).
