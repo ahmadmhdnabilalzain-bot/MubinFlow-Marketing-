@@ -81,7 +81,7 @@ const HaveShape = z.object({
   period: MarketingPeriod.optional(),
   key: z.string().min(1).max(80).optional(),
 });
-const OptionsShape = z.object({
+export const MarketingStartOptionsShape = z.object({
   scope: z.array(MarketingServiceId),
   period: MarketingPeriod,
   conditions: z.array(z.string()),
@@ -140,15 +140,17 @@ const newer = (a: MarketingHave, b: MarketingHave,
   : a.version > b.version || (a.version === b.version && tie(a) > tie(b));
 
 /** What makes a document one of its kind: the artifact alone for one
- * that is made once, else the artifact, its period and its key. */
+ * that is made once, the artifact and its week for a weekly one (whatever
+ * period it is filed under), else the artifact, its period and its key. */
 export function marketingIdentity(h: {
   artifact: string; period?: string | undefined; key?: string | undefined;
 }): string {
   try {
-    const once = marketingLifecycleRow(h.artifact as MarketingArtifactId)
-      ?.cadence === "once";
-    return once ? h.artifact
-      : `${h.artifact}/${h.period ?? ""}/${h.key ?? ""}`;
+    const word = marketingLifecycleRow(h.artifact as MarketingArtifactId)
+      ?.cadence;
+    if (word === "once") return h.artifact;
+    if (word === "weekly") return `${h.artifact}//${h.key ?? ""}`;
+    return `${h.artifact}/${h.period ?? ""}/${h.key ?? ""}`;
   } catch {
     return "";
   }
@@ -178,6 +180,25 @@ export function marketingCurrent<T extends MarketingHave>(
   }
 }
 
+/** The live versions of every artifact, by artifact. */
+export type MarketingStartIndex = Map<string, MarketingHave[]>;
+type StartIndex = MarketingStartIndex;
+
+/** Indexes the documents that exist (superseded ones left out), so a
+ * start is judged without reading them all again. */
+export function marketingStartIndex(have: readonly MarketingHave[]):
+  MarketingStartIndex {
+  const index: MarketingStartIndex = new Map();
+  try {
+    for (const h of have) {
+      if (h.status === "superseded") continue;
+      const list = index.get(h.artifact);
+      if (list) list.push(h); else index.set(h.artifact, [h]);
+    }
+  } catch { /* what cannot be read is not indexed */ }
+  return index;
+}
+
 type Ask = { period: string; week?: string | undefined;
   consumer: string | undefined; key?: string | undefined };
 
@@ -185,10 +206,9 @@ type Ask = { period: string; week?: string | undefined;
  * the period, best first: monthly by the period itself, weekly by the
  * consumer's own week when it is weekly and else by the period,
  * quarterly by one at most two periods old, the rest by any. */
-function counting(n: MarketingNeed, live: readonly MarketingHave[],
+function counting(n: MarketingNeed, live: StartIndex,
   a: Ask): MarketingHave[] {
-  const own = live.filter((h) => h.artifact === n.artifact
-    && h.status !== "superseded");
+  const own = live.get(n.artifact) ?? [];
   const word = marketingLifecycleRow(n.artifact)?.cadence;
   const sameWeek = word === "weekly" && a.consumer === "weekly"
     && a.week !== undefined;
@@ -208,7 +228,7 @@ function counting(n: MarketingNeed, live: readonly MarketingHave[],
     : 0));
 }
 
-function unmet(n: MarketingNeed, live: readonly MarketingHave[], a: Ask) {
+function unmet(n: MarketingNeed, live: StartIndex, a: Ask) {
   const list = counting(n, live, a);
   const weekly = marketingLifecycleRow(n.artifact)?.cadence === "weekly";
   const ok = weekly ? list.some((h) => met(n, h)) : met(n, list[0]);
@@ -229,7 +249,7 @@ export function marketingCanStart(
   options: MarketingStartOptions,
 ): MarketingStartResult {
   const h = marketingParse(z.array(HaveShape), have);
-  const o = marketingParse(OptionsShape, options);
+  const o = marketingParse(MarketingStartOptionsShape, options);
   if (!h.ok || !o.ok || typeof artifact !== "string") {
     return refuse("invalid-input", "The start input is not valid.");
   }
@@ -249,17 +269,49 @@ export function marketingCanStart(
   if (!entry.inProduct) {
     return refuse("not-in-product", "The product does not make this.");
   }
-  return judge(row, h.data as MarketingHave[], { period, conditions,
-    version, week, key, consumer: row.cadence }, inScope);
+  return judge(row, marketingStartIndex(h.data as MarketingHave[]),
+    { period, conditions, version, week, key, consumer: row.cadence },
+    inScope);
+}
+
+/** Judges a start against documents already read and indexed, and
+ * options already parsed: what `marketingCanStart` does after its door,
+ * for a caller that asks again and again. */
+export function marketingStartCheck(
+  artifact: MarketingArtifactId,
+  index: MarketingStartIndex,
+  o: z.output<typeof MarketingStartOptionsShape>,
+): MarketingStartResult {
+  try {
+    const row = marketingLifecycleRow(artifact);
+    const entry = marketingCatalogueEntry(artifact);
+    if (!row || !entry) {
+      return refuse("unknown-artifact", "The artifact has no lifecycle row.");
+    }
+    const inScope = (id: MarketingArtifactId) => {
+      const s = marketingServiceOf(id);
+      return s !== undefined && o.scope.includes(s);
+    };
+    if (!inScope(artifact)) {
+      return refuse("out-of-scope", "The artifact's service is out of scope.");
+    }
+    if (!entry.inProduct) {
+      return refuse("not-in-product", "The product does not make this.");
+    }
+    return judge(row, index, { period: o.period, conditions: o.conditions,
+      version: o.version, week: o.week, key: o.key,
+      consumer: row.cadence }, inScope);
+  } catch {
+    return refuse("invalid-input", "The start input is not valid.");
+  }
 }
 
 function judge(
   row: NonNullable<ReturnType<typeof marketingLifecycleRow>>,
-  have: readonly MarketingHave[],
+  live: StartIndex,
   o: Ask & { conditions: readonly string[]; version?: 1 | 2 | undefined },
   inScope: (id: MarketingArtifactId) => boolean,
 ): MarketingStartResult {
-  const live = have.filter((x) => x.status !== "superseded");
   const when = (row.needsWhen ?? []).filter((n) => inScope(n.artifact));
   const held = (n: MarketingNeed) => n.whenId !== undefined
     && o.conditions.includes(n.whenId);

@@ -57,15 +57,23 @@ export type MarketingMoveFacts = {
 
 /** False when the value names a kind of move that does not exist. */
 export function marketingKnownMove(value: unknown): boolean {
-  const kind = (value as { kind?: unknown } | null)?.kind;
-  if (typeof kind !== "string") return true;
-  return MOVES.some((m) => m.shape.kind.value === kind);
+  try {
+    const kind = (value as { kind?: unknown } | null)?.kind;
+    if (typeof kind !== "string") return true;
+    return MOVES.some((m) => m.shape.kind.value === kind);
+  } catch {
+    return false;
+  }
 }
 
 /** A one-sentence reason a move is not valid, or null when it is. */
 export function marketingMoveProblem(value: unknown): string | null {
-  const r = MarketingMoveSchema.safeParse(value);
-  if (r.success) return null;
-  const at = r.error.issues[0]?.path.join(".") ?? "";
-  return `The move is not valid${at === "" ? "" : ` at ${at}`}.`;
+  try {
+    const r = MarketingMoveSchema.safeParse(value);
+    if (r.success) return null;
+    const at = r.error.issues[0]?.path.join(".") ?? "";
+    return `The move is not valid${at === "" ? "" : ` at ${at}`}.`;
+  } catch {
+    return "The move is not valid.";
+  }
 }

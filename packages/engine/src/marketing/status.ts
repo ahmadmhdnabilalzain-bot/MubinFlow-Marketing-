@@ -130,8 +130,11 @@ function dispatch(c: Ctx, move: MarketingMove): Out {
 }
 
 function invalidFacts(f: MarketingMoveFacts, reviewers: readonly string[]) {
-  const wrong = (f.requiredReviewers ?? []).some((r) => !reviewers.includes(r));
-  return wrong || !/^\d{4}-\d{2}-\d{2}$/.test(f.today);
+  const asked = f.requiredReviewers ?? [];
+  const wrong = !Array.isArray(asked)
+    || asked.some((r) => !reviewers.includes(r));
+  return wrong || typeof f.today !== "string"
+    || !/^\d{4}-\d{2}-\d{2}$/.test(f.today);
 }
 
 /**
@@ -140,6 +143,18 @@ function invalidFacts(f: MarketingMoveFacts, reviewers: readonly string[]) {
  * document and passes the same `major` for every move of it.
  */
 export function marketingApplyMove(
+  envelope: MarketingEnvelope,
+  move: MarketingMove,
+  facts: MarketingMoveFacts,
+): MarketingMoveResult {
+  try {
+    return apply(envelope, move, facts);
+  } catch {
+    return no("invalid-move", "The move cannot be read.");
+  }
+}
+
+function apply(
   envelope: MarketingEnvelope,
   move: MarketingMove,
   facts: MarketingMoveFacts,
@@ -165,5 +180,9 @@ export function marketingFactsAgree(
   envelope: MarketingEnvelope,
   facts: Pick<MarketingMoveFacts, "major">,
 ): boolean {
-  return !(envelope.approval && !facts.major);
+  try {
+    return !(envelope.approval && !facts.major);
+  } catch {
+    return false;
+  }
 }

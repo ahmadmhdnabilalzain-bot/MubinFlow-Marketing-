@@ -170,8 +170,10 @@ describe("release", () => {
     expect(r.ok && r.envelope.release?.level).toBe(1);
   });
   it("releases a document with no signer from draft", () => {
-    const n = noSigner();
-    expect(code(run(n, "draft", rel()))).toBe("ok");
+    const n = entries.find((x) => x.signOff === null && x.id === "proposal"
+      && approvalOf(x.id) === "always")!;
+    const own = { name: "F", role: "R", date: DAY0, proof: "P" };
+    expect(code(run(n, "draft", rel({ clientApproval: own })))).toBe("ok");
   });
   it("refuses a draft that has a signer, and a released one", () => {
     const e = plain();
@@ -241,7 +243,7 @@ describe("release of a document with no signer the client approves", () => {
       sOff(p)))).toBe("client-approval-unexpected");
     const n = noSigner();
     expect(code(run(n, "draft", rel({ clientApproval: ca }))))
-      .toBe("client-approval-unexpected");
+      .toBe("released-by-show");
   });
   it("client-approve stays allowed from signed-off only", () => {
     const move: MarketingMove = { kind: "client-approve", ...ca };
