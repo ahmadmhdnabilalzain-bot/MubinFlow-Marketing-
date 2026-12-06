@@ -17,18 +17,31 @@ const lazy = (t: any) => ({ calls: [] as never[], actualCost: 0,
 describe("orchestrator: one at a time", () => {
   it("skips a client whose lease another owner holds", async () => {
     const r = await m2aRig();
-    const l = await r.ports.store.acquireRunLease(r.host.capabilities.worker,
-      CLIENT, { owner: "someone-else", ttlSeconds: 600 });
+    const l = await r.ports.store.acquireRunLease(r.host.capabilities.run,
+      CLIENT, { owner: "someone-else", ttlSeconds: 600,
+        purpose: "orchestrator" });
     expect(l.ok).toBe(true);
     const w = await go(r);
     expect(w.ok && [w.walk.skipped, w.walk.ran.length]).toEqual([true, 0]);
     expect(await stateOf(r)).toEqual(["client-brief@1 signed-off"]);
   });
+  it("is not blocked by the action worker's lease on the client",
+    async () => {
+      const r = await m2aRig();
+      const l = await r.ports.store.acquireRunLease(
+        r.host.capabilities.worker, CLIENT, { owner: "the-worker",
+          ttlSeconds: 600 });
+      expect(l.ok).toBe(true);
+      const w = await go(r);
+      expect(w.ok && w.walk.skipped).toBe(false);
+      expect(w.ok && w.walk.ran.length).toBeGreaterThan(0);
+    });
   it("hands the lease back when the walk ends", async () => {
     const r = await m2aRig();
     await go(r);
-    const l = await r.ports.store.acquireRunLease(r.host.capabilities.worker,
-      CLIENT, { owner: "next", ttlSeconds: 60 });
+    const l = await r.ports.store.acquireRunLease(r.host.capabilities.run,
+      CLIENT, { owner: "next", ttlSeconds: 60,
+        purpose: "orchestrator" });
     expect(l.ok).toBe(true);
   });
   it("makes each task once with twenty calls at one instant", async () => {
@@ -186,7 +199,7 @@ describe("orchestrator: fail closed", () => {
         : t.get(c, coll as never, key) : (t as any)[k] });
     const o = r.make();
     const o2 = (await import("../../../src/marketing")).marketingOrchestrator(
-      { ...r.ports, store } as never, { worker: r.host.capabilities.worker,
+      { ...r.ports, store } as never, { run: r.host.capabilities.run,
         tools: r.tools, meter: r.meter });
     void o;
     const w = await o2.runClient({ client: CLIENT, period: PERIOD });

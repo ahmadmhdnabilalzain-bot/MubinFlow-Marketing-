@@ -106,7 +106,7 @@ export async function m2aRig(more: {
     classifier: marketingScriptedClassifier(() => undefined) });
   const tools = marketingToolHost(ports, flagger, {});
   const make = (o: MarketingOrchestratorOptions = {}) =>
-    marketingOrchestrator(ports, { worker: host.capabilities.worker, tools,
+    marketingOrchestrator(ports, { run: host.capabilities.run, tools,
       meter }, { ...more.orchestrator, ...o });
   return { host, ports, meter, flagger, tools, make, client: CLIENT };
 }

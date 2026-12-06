@@ -65,8 +65,9 @@ export async function marketingWalk(e: MarketingWalkEnv, client: string,
   // One lease holder for each walk: the same owner renews, so two walks
   // of one orchestrator at once would both be let in.
   const holder = `${e.owner}:${crypto.randomUUID()}`;
-  const lease = await e.ports.store.acquireRunLease(e.deps.worker, client,
-    { owner: holder, ttlSeconds: e.options.leaseSeconds ?? 300 });
+  const lease = await e.ports.store.acquireRunLease(e.deps.run, client,
+    { owner: holder, ttlSeconds: e.options.leaseSeconds ?? 300,
+      purpose: "orchestrator" });
   if (!lease.ok) {
     return lease.code === "lease-held" ? marketingOk({ walk: { skipped:
       true, ran: [], stopped: [], waiting: [], boundReached: false } })
@@ -75,7 +76,7 @@ export async function marketingWalk(e: MarketingWalkEnv, client: string,
   try {
     return await loop(e, client, period);
   } finally {
-    await e.ports.store.releaseRunLease(e.deps.worker, client,
-      { owner: holder });
+    await e.ports.store.releaseRunLease(e.deps.run, client,
+      { owner: holder, purpose: "orchestrator" });
   }
 }
