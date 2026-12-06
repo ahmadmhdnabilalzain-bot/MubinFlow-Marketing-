@@ -1,9 +1,10 @@
-# Playbook: run the weekly client meeting
+# Playbook: write the weekly update
 
 ## Trigger
 
-The standing weekly slot (30 minutes, same day and time) or a client who asks
-for a catch-up. Output is a `client-update`; the format is in
+The standing weekly slot (same day and time) or a client who asks for a
+catch-up. There is no meeting: the update goes to the client's inbox. Output is
+a `client-update`; the format is in
 [client-update](../templates/client-update.md).
 
 ## Inputs

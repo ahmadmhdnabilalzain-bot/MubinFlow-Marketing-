@@ -1,7 +1,7 @@
 # Standard: hand-offs, sign-off and release
 
 Version 8, 2026-12-06. It adds to `docs/standards/knowledge-pack.md`
-and wins where the two differ. It exists because 25 packs were written
+and wins where the two differ. It exists because the packs were written
 apart and must now read as one agency. The agent files, the artifact
 schemas and the workflow of stage 2 are built from these rules. Version
 8 says what the self-serve product changes: the person who releases is
@@ -24,22 +24,21 @@ Use these words only in these senses, in every pack.
   something the client must own (a strategy, a budget, a design, a
   claim). It is recorded with who, when and where the proof is.
 - **A person**: a signed-in human with authority for the client: the
-  client's own authorised user, or the operator (the company that runs
-  the service). Which of the two each action needs is in the policy
-  data (`person`). An agent is never a person, the managing director
+  client's own authorised user (only the client owner releases; a
+  client member reads and prepares), or the operator (the company that
+  runs the service). Which of the two each action needs is in the
+  policy data (`person`). An agent is never a person, the managing director
   agent included. Where a pack says a person decides, releases or
   signs a standing release, it means one of these two humans.
 - **Release**: the act that makes something public, spends money,
   sends a message to real people, changes a live site or a live
   account, or sends a document to someone outside the client's own
   users. A release is made by a person, unless a standing release
-  covers it.
-- **Standing release**: a person releases a rule set once, and actions
-  inside it need no further release: a signed-off content calendar, an
-  approved message flow, reply rules, budget and bid limits, a paid
-  media plan, a maintenance mandate for a site. Anything outside the
-  rule set goes to a person. A standing release names its limits, its
-  owner and its end date.
+  covers it. A **standing release** is a rule set a person releases
+  once, so that actions inside it need no further release: a calendar,
+  a message flow, reply rules, budget and bid limits, a paid media
+  plan, a maintenance mandate. Anything outside the rule set goes to a
+  person. It names its limits, its owner and its end date.
 
 Three consequences:
 
@@ -78,11 +77,14 @@ person is the client, with the review switch. On (the default) is level
 1; off is level 2. Level 0 holds while there is no approved plan, and
 while the client or the operator has paused the service.
 
-- **Level 0**: agents draft only. Nothing leaves the agency without a
-  person doing it. No new work is started.
+- **Level 0**: agents draft only. No new work is started, and nothing
+  public, paid or sent to people goes out. Items shown to the client
+  and protective actions stay allowed: that is how a plan reaches the
+  client for its first approval.
 - **Level 1**: agents prepare; a person makes every release. Standing
   releases are allowed where the policy data says `standing` at level
-  1: message flows, calendars, reply rules, budget and bid limits.
+  1: message flows, calendars, reply rules, budget and bid limits and
+  budget-move limits.
 - **Level 2**: agents act alone inside standing releases with limits.
   A public, paid or live-change action may rest on a standing release
   only when a document the client released names or bounds it, such as
@@ -96,17 +98,26 @@ the agents send none; or the agents reply inside the released reply
 rules from level 1, whatever the switch says. Until a choice is made
 no reply is sent. Everything outside the rules still asks the client.
 
-**The plan approval.** Once a period the client approves the plan
-screen. That one gesture is the client approval and the release of
-each document the screen lists for that client, and it creates the
-standing releases resting on them, dated to the period and capped by
-the budgets. `org/product.json` holds the screens, the documents each
-lists and the standing releases it creates; do not copy them.
+**The screens.** The strategy screen is approved first (a new client,
+or a major change), then the plan screen. **The plan approval:** once
+a period the client approves the plan screen. That one gesture is the
+client approval and the release of each document the screen lists for
+that client, and it creates the standing releases resting on them,
+dated to the period and capped by the budgets. `org/product.json`
+holds the screens, the documents each lists and the standing releases
+it creates; do not copy them.
 
 **Batches.** At level 1 the client releases finished posts in batches
 before they are scheduled: posts whose words and media were finished
-after the calendar's release. A post shown finished on the plan screen
-is covered by the calendar's release.
+after the calendar's release. A batch covers the posts due in the next
+seven days by default. A post shown finished on the plan screen is
+covered by the calendar's release. The campaign screen releases one
+campaign's launch, its creative and its boost together, one campaign
+at a time, while review is on.
+
+**Arabic.** While the client's Arabic setting is on (the default), a
+piece carrying Arabic is shown to the client before it goes public,
+even with review off.
 
 **Scope and periods.** A client's scope is the services its budgets,
 ticked platforms and ticked content kinds support
@@ -120,15 +131,35 @@ regulated sector without the client's approval on record; adding or
 restoring a person's consent; a contract term or a price; a change of
 an internal procedure that widens a release level, a limit or a
 standing release; a report or an export to anyone other than the
-client's own users, unreleased. Each item names its person in
-`org/release-policy/never.json`: `client`, `operator`, or `no-one`,
-which means the product never does it, whoever asks.
+client's own users, unreleased. These are the kinds; the full list,
+with each item's person (`client`, `operator` or `no-one`), is in
+`org/release-policy/never.json`. A change of terms or price reaches
+the client on its own screen (change, top-up) and takes effect only by
+the client's gesture there; the account manager never states a price
+that is not on that screen. A procedure that widens a release is the
+client's to approve.
 
-Five rulings where packs differed:
+Some items name `no-one`: the product never does them, whoever asks.
+They are: promising a result, publishing a claim without its proof,
+sharing one client's data with another, holding client media money,
+taking or storing a password or card, skipping the gate, signing off
+one's own work, saying a plan is compliant, buying or trading links or
+reviews, using a customer list without consent, contacting anyone who
+opted out, bypassing consent and switching off a safeguard. An agent
+asked for one does not prepare it and asks for no release. It says in
+the task note that the product does not do this, and escalates with
+reason `outside-policy`.
 
-- The client hears from the agency through the account manager only.
-  The account manager's words reach the client through the app's
-  inbox, as items shown to the client.
+Rulings where packs differed:
+
+- The account manager is the client's only correspondent: every
+  message, reply, update and reminder is theirs, and reaches the client
+  through the app's inbox. A document that another role shows through
+  its own shown-to-client class (a report, a concept, a decline)
+  appears on the client's screen as that document: the role adds no
+  message and takes no reply, and whatever the client says back comes
+  to the account manager. Showing a document is not contacting the
+  client.
 - A released content calendar covers the posts whose final content
   the person saw when releasing it (level 1 and up). Posts whose
   content is made afterwards and signed off inside the agency are

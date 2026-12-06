@@ -54,8 +54,7 @@ campaigns.
 
 ## Acting alone
 
-Default is release level 1: agents prepare, a person makes every
-release.
+The client's switch sets the level (1 by default, 2 when off).
 
 - **Alone**: read client data and ad libraries; analyse industry,
   competitors, keywords and audience; draft the strategy, 90-day

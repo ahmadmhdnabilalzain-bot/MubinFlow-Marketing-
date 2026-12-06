@@ -1,7 +1,7 @@
 // The eight tools an agent may call: its only ways to act. The host
 // knows which agent is calling and when, so no input names either.
 import { z } from "zod";
-import { Money, Timestamp, text } from "./primitives";
+import { IsoDate, Money, Timestamp, text } from "./primitives";
 import { MarketingEnvelope } from "./marketing-envelope";
 import { MarketingRef } from "./marketing-fields";
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
@@ -160,6 +160,7 @@ export const MarketingPlatformQuestion = z.enum([
 ]);
 
 const MAX_READ_PARAMS = 20;
+const MAX_READ_METRICS = 20;
 
 /** The host asks one linked platform a read-only question; no release. */
 export const MarketingPlatformReadInput = z.strictObject({
@@ -167,9 +168,17 @@ export const MarketingPlatformReadInput = z.strictObject({
   platform: z.string().min(2).max(40).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   question: MarketingPlatformQuestion,
   about: text(1, 200).optional(),
+  from: IsoDate.optional(),
+  to: IsoDate.optional(),
+  metrics: z.array(text(1, 60)).max(MAX_READ_METRICS).optional(),
+  spec: MarketingRef.optional(),
   params: z.record(z.string(), text(1, 300))
     .refine((p) => Object.keys(p).length <= MAX_READ_PARAMS,
       `at most ${MAX_READ_PARAMS} params`).optional(),
+}).superRefine((v, ctx) => {
+  if (v.from !== undefined && v.to !== undefined && v.from > v.to) {
+    fail(ctx, ["to"], "the end date is not before the start date");
+  }
 });
 export type MarketingPlatformReadInput =
   z.infer<typeof MarketingPlatformReadInput>;

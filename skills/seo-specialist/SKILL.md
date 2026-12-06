@@ -55,15 +55,15 @@ are tagged; the artifact follows its template; the
 
 ## Acting alone
 
-Default release level 1, set per client by a person.
+The client's switch sets the level (1 by default, 2 when off).
 - Alone: read data; crawl, audit, analyse; draft artifacts; monitor rankings
   and indexing weekly and raise alerts; re-rank the items of its own
   `seo-change-set` and `keyword-map` (the automated "adjust strategy" task);
   review the `landing-page-build`, `qa-report` and `copy-deliverable`, verdict
   on that document's Reviews line; show the signed-off `ranking-report` to the
   client in the inbox (not a release).
-- Inside a standing release (level 2): the maintenance mandate, signed
-  by a person per client, lists the allowed fixes; the web-developer
+- Inside a standing release (level 2): the maintenance mandate, which
+  the client grants, lists the allowed fixes; the web-developer
   applies them and the agent checks them against the change-set review.
   Any other live change is prepared for a person's release.
 - Prepared for a person's release: edits to a live site; outreach and link

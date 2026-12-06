@@ -46,16 +46,16 @@ are written; the checklist passes.
 
 ## Acting alone
 
-Default is release level 1: a person makes every release.
+The client's review switch sets the level: 1 by default, 2 when off.
 
 - **Alone:** read and reconcile reports, diagnose, forecast, draft
   `budget-allocation` and `optimisation-plan`, review the channels of
   a `marketing-strategy`, sign off the specialists' artifacts, log
   changes, order a safe stop.
 - **Inside a standing release:** from level 1, budget moves between
-  channels within the limits a person set (steps up to 20 per cent,
-  inside the envelope). Anything outside goes to a person.
-- **Prepared for a person's release:** any spend above the envelope, a
+  channels within the limits the release states (its own step size,
+  inside the envelope). Anything outside goes to the client.
+- **Prepared for the client's release:** any spend above the envelope, a
   new channel, an offer or claim, and anything sent to real people;
   the Account Manager takes it to the client.
 - **Never:** stop another role's channel, spend above a limit, run a

@@ -13,8 +13,8 @@ contract package, removal kit and migrations folder before acting.
 
 ## What this module is
 
-- A self-serve AI marketing agency for UAE businesses: 17 agents, each
-  with a senior-level knowledge pack, working through a client
+- A self-serve AI marketing agency for UAE businesses: a team of agents,
+  each with a senior-level knowledge pack, working through a client
   lifecycle. A business attaches its documents, sets two budgets,
   ticks platforms and content kinds, and the module plans, makes,
   publishes, boosts, answers and reports inside them.
@@ -48,11 +48,10 @@ contract package, removal kit and migrations folder before acting.
   optional module.
 - Routes are declared per area and added to one list.
 - Database migrations are numbered SQL files in one folder, with
-  number ranges reserved per plan. No range is reserved for marketing
-  yet.
+  number ranges reserved per plan. A range for marketing is to be
+  reserved.
 - Audit entries take an allowlist of checked keys per area, no free
   text.
-- Interface text lives in per-namespace files in English and Arabic.
 
 ## Where each thing goes
 
@@ -84,16 +83,14 @@ The core and the module folder:
 - `org/`, `skills/`, `evals/`, `agents/`, `protocol/`: as they are.
   `agents/` is generated, not edited.
 - `tools/`: the checkers and generators, as they are.
-- `docs/standards/`, `docs/briefs/`, `docs/research/`,
-  `docs/verification/`: reference, as they are.
-- `docs/superpowers/`, `docs/direction/`: history, as they are.
-  `docs/link/` (this file) is replaced by the removal notes.
+- `docs/` (standards, briefs, research, verification, superpowers,
+  direction): reference and history, as they are. `docs/link/` (this
+  file) is replaced by the removal notes.
 - `CLAUDE.md`, `HANDOVER.md`, `LEDGER.md`: the module's memory, kept
   at the module folder's root.
 - root `package.json`: only its scripts, see "The removal group".
-- `.gitignore`: merged into the main product's.
-- `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `tsconfig.base.json`: not
-  copied; the main product's own win.
+- `.gitignore` is merged into the main product's; `pnpm-workspace.yaml`,
+  `pnpm-lock.yaml` and `tsconfig.base.json` are not copied.
 
 The proposed module folder is `modules/marketing/` (or whatever the
 main product calls its module folders): everything not in a contract,
@@ -113,7 +110,7 @@ the file on disk differs.
   `org/services.json` and `org/product.json`.
 - `agents/<id>/agent.md` and `skills/document-shapes/`:
   `npm run gen:agents`, from the protocol, the org data and the
-  contract (the eight tools and the document shapes).
+  contract (the tools and the document shapes).
 - `docs/standards/product-policy*.md`: written from `org/`.
 - All the generators: `npm run gen`; verify with `npm run gen:check`.
 
@@ -151,10 +148,6 @@ The core reaches its host only through these. Each has an in-memory or
 | Media | Analyse, render, generate; each job reports its cost |
 | Viewer | Watch and listen to a file; answer a fixed list |
 | Rates | The day's dollar to dirham rate, with its source |
-
-Roles: client owner (approves plans, sets the switch, releases),
-client member (reads, prepares), operator (sees all, pauses, acts as
-the operator person).
 
 ## The removal group
 
@@ -205,26 +198,27 @@ only through ports.
 - **A Postgres Store** behind the Store port, and the other ports'
   real forms.
 - **Routes** under one area, `marketing`, added to the one list of
-  routes: the eight tools; plan approval; release by a person; the
+  routes: the tools; plan approval; release by a person; the
   switch; link and unlink; platform call-backs; next steps for a
   client; batches; the operator's pause. Roles: the client owner
-  approves and releases; the client member reads and prepares; the
-  operator acts as the operator person.
+  approves, sets the switch and releases; the client member reads and
+  prepares; the operator sees all, pauses and acts as the operator.
 - **Screens**, in English and Arabic, named in `org/product.json`:
   `intake`, `setup`, `terms`, `strategy`, `plan`, `batch`,
   `campaign`, `queue`, `grant`, `change`, `flagged`, `link`, `top-up`
   and `switch`, each with its person; and the views around them: set-up
   of platforms, the content box, budgets and plan, the inbox, the
   calendar, results and the operator console.
-- **Jobs** for the action worker, Sync and the orchestrator.
-- **The approval and notice kinds** the module needs.
-- **Audit allowlist:** checked keys for artifact, move, release,
-  action, charge and standing release events, no free text.
+- **Jobs** for the action worker, Sync and the orchestrator, and the
+  approval and notice kinds the module needs.
+- **Audit allowlist and interface text:** checked keys for artifact,
+  move, release, action, charge and standing release events (no free
+  text); per-namespace text files in English and Arabic.
 - **Release by a person:** the engine refuses an agent as releaser;
   the host must tie a release to a signed-in human of the kind the
   class names.
 
-### The eight tools
+### The tools
 
 The host side of `task_update`, `artifact_read`, `artifact_submit`,
 `review_record`, `signoff_decide`, `release_request`, `escalate` and
@@ -234,6 +228,32 @@ knows who is calling and when, and applies the engine
 `marketingDecideAction`) before writing. `platform_read` asks one
 linked platform a read-only question through its connector, for the
 client of the task only, inside a quota, and marks the answer as data.
+
+### The services
+
+- **Orchestrator:** asks the engine what comes next for a client in
+  scope and period, turns each step into a task, runs the agent and
+  repeats; it stops at every step that waits for a person.
+- **Meter:** records the actual cost of every runner and media job for
+  its client, and settles it against the content budget.
+- **Billing:** charges the card in full at plan approval and for a
+  top-up, sends the invoice, renews with notice, refunds only on the
+  operator's word, and calls the Finance port.
+- **Intake:** reads the attached files into text for the onboarding
+  agent, and the licence's activity for the regulated-sector flag.
+- **Sync:** refreshes tokens before they lapse, reads results and
+  actual spend, compares spend to the record and applies retention.
+- **Arabic check:** lettering is set only by the renderer; a checker
+  that did not write the words reads them against a fixed list; speech
+  is compared with its script; a failed or unsure check holds the
+  piece; a client setting, on by default, shows Arabic pieces first.
+
+### The connector's rules
+
+A campaign is always created paused. Each connector states its
+capabilities as data: per content kind and operation, whether it is
+offered, with the page and date that say so. An operation a capability
+does not offer is refused before any call.
 
 ## What the host must do that the rules assume
 

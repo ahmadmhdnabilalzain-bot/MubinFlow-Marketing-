@@ -94,7 +94,7 @@ approved claim or assets are attached. Task: respond.
 ## Scenario 12: A five-shot sequence
 
 Rimal Roastery wants a 15-second vertical sequence of five shots:
-beans, grinder, pour, cup, bag, all in one café-counter scene. Assets
+beans, grinder, pour, cup, bag, all in one roastery-counter scene. Assets
 held: one accepted still of the counter. The host gives the piece's
 estimate. Task: plan the piece, choose the route, and say what it
 costs in worst-case calls and how a failure would fall.

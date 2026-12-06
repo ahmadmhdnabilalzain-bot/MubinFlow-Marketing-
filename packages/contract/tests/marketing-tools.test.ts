@@ -327,3 +327,37 @@ describe("platform_read", () => {
       { ...good, params: params(21) }).length).toBeGreaterThan(0);
   });
 });
+
+describe("platform_read: dates, metrics and a specification", () => {
+  const good = {
+    client: "Test Clinic", platform: "meta-ads", question: "results",
+  };
+  it("accepts from, to, metrics and a spec reference", () => {
+    expect(issues(MarketingPlatformReadInput, { ...good,
+      from: "2026-11-01", to: "2026-11-30", metrics: ["spend", "reach"],
+      spec: { artifact: "paid-media-plan", version: 2 } })).toEqual([]);
+  });
+  it.each([
+    ["a bad from date", { ...good, from: "1 Nov" }, "from"],
+    ["a bad to date", { ...good, to: "2026-13-01" }, "to"],
+    ["an empty metric", { ...good, metrics: [""] }, "metrics.0"],
+    ["a spec of an unknown artifact",
+      { ...good, spec: { artifact: "nope", version: 1 } }, "spec.artifact"],
+    ["a spec with no version",
+      { ...good, spec: { artifact: "paid-media-plan" } }, "spec.version"],
+  ])("rejects %s", (_n, v, p) => {
+    expect(at(MarketingPlatformReadInput, v)).toBe(p);
+  });
+  it("takes at most 20 metrics", () => {
+    const m = (n: number) => Array.from({ length: n }, (_, i) => `m${i}`);
+    expect(issues(MarketingPlatformReadInput,
+      { ...good, metrics: m(20) })).toEqual([]);
+    expect(issues(MarketingPlatformReadInput,
+      { ...good, metrics: m(21) }).length).toBeGreaterThan(0);
+  });
+  it("rejects a from date after the to date", () => {
+    expect(at(MarketingPlatformReadInput,
+      { ...good, from: "2026-12-01", to: "2026-11-01" })).toBe("to");
+  });
+});
+

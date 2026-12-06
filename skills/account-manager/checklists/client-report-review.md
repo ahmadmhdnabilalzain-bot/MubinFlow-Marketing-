@@ -35,7 +35,7 @@ with the page or cell.
   decision.
 - [ ] The Managing Director has seen a high-value or red report first.
 - [ ] The client's contact heard any bad news before the report arrived.
-- [ ] The cover note and report are prepared for release; a person (or the
-  standing release `routine-client-updates`) sends them.
+- [ ] The cover note and report are shown to the client in the app's inbox;
+  showing is not a release, and the report is released by being shown.
 
 Fail rule: any item under Numbers or Traps fails the sign-off.

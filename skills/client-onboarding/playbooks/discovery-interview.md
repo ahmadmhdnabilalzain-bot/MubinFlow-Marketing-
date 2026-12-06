@@ -1,8 +1,9 @@
-# Playbook: run the discovery interview
+# Playbook: read the intake and list what it must answer
 
-Trigger: an enquiry is qualified and the account manager confirms the
-call. Duration 60 to 75 minutes, one session, two if the sector needs
-a second voice (a doctor, a finance lead).
+Trigger: the client has submitted the intake (files, links and notes).
+No call is held. The questions below are the questions the intake must
+answer: take each from the client's material, and send the rest to the
+client through the account manager's inbox item.
 
 Inputs: triage note; pre-call form answers; the
 [question design](../frameworks/question-design.md) and

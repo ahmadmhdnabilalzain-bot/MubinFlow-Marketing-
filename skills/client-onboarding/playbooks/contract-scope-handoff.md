@@ -2,13 +2,12 @@
 
 Verified: 2026-12-06.
 
-Trigger: scope, deposit and approver confirmed with the client in
-principle (the same point at which the welcome sequence starts). The
-agent sends the contract and scope pack for e-signature only after the
-person releases it (the account manager signs it off and prepares
-it for release), and then checks that the paperwork
-exists. It never drafts, alters or interprets legal terms; wording,
-price and terms belong to the account manager and counsel.
+Trigger: scope and approver confirmed by the client on the intake
+screen (the point at which the welcome starts). The contract for
+e-signature is not in the product, and there is no deposit step: this
+playbook checks that the scope and the approver are on record. It
+never drafts, alters or interprets legal terms; wording, price and
+terms belong to the account manager and counsel.
 
 Inputs: `proposal` (from the managing director); the contract and
 scope pack released by a person; the scope list; the brief
