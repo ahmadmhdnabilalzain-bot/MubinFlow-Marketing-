@@ -68,6 +68,8 @@ upload a native version for each placement that matters [S6].
 
 - Ratio 4:5, 1440 x 1800 px; MP4, MOV or GIF [S13].
 - Length 1 second to 241 minutes; max 4 GB; min 120 x 120 px [S13].
+  The carousel page says 240 minutes [S10]; both are published, so
+  plan any Feed video under 240 minutes.
 - Same codec settings as Reels ads [S13].
 - With Awareness or reach-type goals, the headline, description and
   button do not show in mobile Feed, so the video must carry the

@@ -42,8 +42,11 @@ carriers or writing a returns policy.
   statutory period passes, or the goods are perishable or listed as
   non-returnable by the Minister. [S27] The three-week period comes
   from a law-firm summary; the law's own text could not be opened, so it
-  is [unverified]. The law reaches businesses selling to UAE consumers
-  from outside the UAE. [S28]
+  is [unverified]. The home for law is the
+  [compliance](../compliance/SKILL.md) pack: see its
+  `consumer-protection` file. The law reaches businesses selling to
+  UAE consumers from outside the UAE. [S28] Any stricter rule here is
+  the agency's own working rule.
 - Whether opened roasted coffee counts as perishable under this rule
   is unsettled. The client's terms must say how opened or unopened
   coffee is treated, and counsel should confirm before launch.
@@ -60,12 +63,14 @@ Cost per returned order = outbound shipping + return shipping +
 handling + refund-processing fee + write-off of unsellable stock,
 less the value of stock resold.
 
-- Worked case (assumed costs): AED 138 order, AED 28 out, AED 28 back,
-  AED 10 handling, perishable so stock lost at AED 58 cost: the loss is
-  about AED 124 on an order that earned AED 80 margin. Perishables
-  cannot absorb returns; fix the cause, not the policy.
+- Worked case (Rimal, fixture costs): AED 28 out, AED 28 back, AED 10
+  handling, AED 15 wasted advertising and AED 57.96 of coffee lost: a
+  refused or returned perishable order costs AED 138.96 against a
+  contribution of AED 53.59 on an order that sells. Perishables cannot
+  absorb returns; fix the cause, not the policy.
 - Rule: if return rate times cost per return exceeds 20 per cent of
-  gross margin, stop acquiring that segment or product until the cause
+  contribution per order (AED 10.72 for Rimal, a 7.7 per cent rate at
+  AED 138.96), stop acquiring that segment or product until the cause
   (fit, description, damage, COD refusal) is fixed. [judgment]
 - Log return reasons as codes and review monthly with the product
   owner.

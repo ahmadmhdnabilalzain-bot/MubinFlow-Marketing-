@@ -222,3 +222,4 @@ Gym, using AED 28 per lead and 7.0 per cent lead to join:
   direct ones; compare the fee with the AED 106 cap [S157].
 - Trials booked but not held. Signal: trial show-rate below 60 per
   cent; add a call the evening before.
+

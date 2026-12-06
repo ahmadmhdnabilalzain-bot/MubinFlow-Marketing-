@@ -115,7 +115,8 @@ only the marketing consequence is stated here.
   Rimal's target is 4 or more), contribution after returns and
   refusals, cash-on-delivery refusal rate, 90-day reorder rate, email
   share of revenue.
-- Track margin after the 14 per cent refusal; a "good" ROAS can lose
+- Track contribution after the 14 per cent refusal (AED 53.59 an order,
+  share 0.3883 of revenue); a "good" ROAS can lose
   money once failed deliveries are counted [judgment].
 
 ## Seasonality
@@ -161,7 +162,8 @@ only the marketing consequence is stated here.
 Inputs for Rimal come from the fixture file and
 [unit economics](../ecommerce/SKILL.md), file `unit-economics.md`:
 contribution before ads AED 53.59 an order, break-even return on ad
-spend 2.58, 34 per cent reorder in 90 days. Contribution is revenue
+spend 2.58, contribution share 0.3883 of revenue, 34 per cent
+reorder in 90 days. Contribution is revenue
 less goods, card fee, delivery, packaging and refused cash-on-delivery
 orders (AED 138.96 each, AED 5.45 an order placed). All AED figures
 here are net of VAT, as in the ecommerce pack.
@@ -186,7 +188,7 @@ here are net of VAT, as in the ecommerce pack.
 - Compare: marketplace organic sale of a AED 138 bag, with a 9 per
   cent referral fee (illustrative; real rate in the ecommerce pack)
   and AED 5.5 fulfilment: 80.04 - 12.42 - 5.5 - 4 packaging = AED
-  58.1 contribution, no ad needed, but no email address. The own
+  58.1 contribution (after fees), no ad needed, but no email address. The own
   store after a AED 50 ad cost keeps 53.59 - 50 = AED 3.59 on the
   first order and earns the rest through reorders.
 - Pay-later check: if the contract rate were 6 per cent plus AED 1

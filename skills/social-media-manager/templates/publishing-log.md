@@ -1,57 +1,79 @@
+# Template: publishing-log
+
+Produced by you after every publication. One row per post per
+platform; it is the evidence that the post matched its sign-off and
+release. Use it with the
+[schedule and publish playbook](../playbooks/schedule-and-publish.md).
+The Marketing Analyst reads Reading and Tracking.
+
+```
 # Publishing log (`publishing-log`)
 
-- Client: <client>
+- Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `social-media-manager`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
-- Built from: `content-calendar` v<n>, `copy-deliverable`,
-  `design-deliverable`
+- Built from: `content-calendar` v<n>, `copy-deliverable` v<n>,
+  `design-deliverable` v<n>
 
-Artifact id `publishing-log`. Produced by you after every publication;
-no sign-off step. One entry per post per platform. It is the evidence
-that the post matched its approval. Use it with the
-[schedule and publish playbook](../playbooks/schedule-and-publish.md).
+## Published posts
 
-## Entry fields
+| log id | calendar id | platform | planned | published |
+|---|---|---|---|---|
 
-- `log id` and `calendar id`: link to the planned post.
-- `platform` and `account`: handle, not the person who posted.
-- `published at`: local time, and `planned at` for comparison.
-- `method`: native scheduler, third-party tool, API, manual.
-- `format and length`: reel 24 s, carousel 8 slides, static, text.
-- `caption`: final text as published, each language.
-- `tags and mentions`: hashtags, tagged accounts, collaborators.
-- `link and tracking`: destination, UTM values from the measurement
-  pack's UTM convention, link-in-bio slot.
-- `assets`: file names or design ids; cover frame; alt text yes or no.
-- `disclosures`: paid partnership label, AI label, permit reference.
-- `approvals`: names and dates of each sign-off, pointing to records.
-- `live URL`: the post address.
-- `30-minute check`: pass or fail, with what was fixed.
-- `deviations`: anything that differs from the approved version, and
-  who agreed.
-- `first-24-hours reading`: reach, views, saves, comments, link clicks
-  at the agreed times; no interpretation here.
+Times as YYYY-MM-DD HH:MM Gulf Standard Time. Log id from the
+measurement pack's naming file. Write the row within one working day.
 
-## Rules for the log
+## Content as published
 
-- Write the entry within one working day of publication.
-- A failed publish gets an entry too, with cause and the retry time.
-- Edits after publication are logged with time and reason.
+| log id | format and length | assets | caption languages |
+|---|---|---|---|
+
+Assets: file names by the naming file. Caption languages: ar, en or
+both; the caption text itself is kept with the asset.
+
+## Tracking
+
+- One bullet per log id: `log id`: UTM values (source, medium,
+  campaign, content) from the measurement pack's UTM file; the
+  link-in-bio slot number.
+
+## Sign-off and release
+
+| log id | sign-off | client approval | release |
+|---|---|---|---|
+
+Sign-off: agent id and date. Client approval: role, date, proof.
+Release: a person's role and date, or the standing release name.
+
+## Checks
+
+| log id | 30-minute check | deviations |
+|---|---|---|
+
+Check: pass or fail, and what was fixed. Deviations from the approved
+version and who agreed.
+
+## Reading
+
+| log id | reach | views | saves | comments | link taps |
+|---|---|---|---|---|---|
+
+First 24 hours, from the platform's insights; no interpretation.
 
 ## Open items
 
 | Item | Owner | Due |
 |---|---|---|
-| Failed publish: cause and retry time | <owner> | <date> |
-| Edit after publication: time and reason | <owner> | <date> |
 
-Rows to write: risks, decisions still open and dependencies; one row
-each, with a named owner and a date.
+Rows: each failed publish with cause and retry time; each edit after
+publication with time and reason.
 
 ## Hand-off
 
 | To | What they do next | By |
 |---|---|---|
-| Marketing Analyst | Read the log for attribution | <date> |
+
+Row: Marketing Analyst (read the log for attribution).
+```

@@ -96,8 +96,10 @@ compliance pack).
   differently; the compliance pack governs. [S111][S112][S113][S114]
 - Label every paid or gifted post as the compliance pack's media
   content standards file says: "Ad" or the Arabic word first in the
-  caption or on the creative; a hashtag alone fails. Keep the
-  platform's paid-partnership label as well. The 2018 guide is legacy.
+  caption or on the creative. The agency's rule [judgment]: "Ad" or the
+  Arabic word first, never a hashtag alone; see the compliance pack's
+  media content standards file.
+  Keep the platform's paid-partnership label as well. The 2018 guide is legacy.
   [S108]
 - The Media Law (Federal Decree-Law 55 of 2023) and its content
   standards cover religion, state symbols, privacy and rumours. [S109]
@@ -108,8 +110,9 @@ compliance pack).
 
 Rules for the agent: no paid creator work without a permit number on
 file or written confirmation of an exemption; label every paid post
-twice (platform label and a clear word in the caption); never let a
-creator post through the client's account.
+twice (platform label and a clear word in the caption) [judgment: the
+agency's rule, see the compliance pack];
+never let a creator post through the client's account.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

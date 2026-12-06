@@ -37,8 +37,9 @@ and a small fee; below 60 decline.
 2. Look at follower growth over the last 12 months on a public
    tracker if available; mark jumps.
 3. Read 100 comments across five posts; count generic ones.
-4. Check the Media Council permit position for the creator: see the
-   [UAE file](../uae.md). No permit evidence, no paid work.
+4. Check the permit position for the creator with the National Media
+   Authority (formerly the Media Council): see the [UAE file](../uae.md).
+   No permit evidence, no paid work.
 5. Check past sponsored posts for disclosure labels.
 6. Ask for two references from past brand clients if the fee is above
    AED 15,000 [judgment].

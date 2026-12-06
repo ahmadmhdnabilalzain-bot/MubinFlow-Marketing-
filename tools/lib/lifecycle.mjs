@@ -24,10 +24,21 @@ function needProblems(at, key, needs, ids) {
   return out;
 }
 
+function whenProblems(at, rows, ids) {
+  const out = needProblems(at, 'needsWhen', rows, ids);
+  for (const n of list(rows)) {
+    if (typeof n.when !== 'string' || n.when.trim() === '') {
+      out.push(`${at} needsWhen "${n.artifact}" has no when`);
+    }
+  }
+  return out;
+}
+
 function entryProblems(id, e, ids) {
   const at = `artifact ${id}`;
   const out = needProblems(at, 'needs', e.needs, ids);
   out.push(...needProblems(at, 'needsV2', e.needsV2, ids));
+  out.push(...whenProblems(at, e.needsWhen, ids));
   if (!CADENCES.includes(e.cadence)) {
     out.push(`${at}: cadence "${e.cadence}" is not allowed`);
   }

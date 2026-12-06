@@ -214,11 +214,12 @@ break-even rule, not forecasts; cost per lead rises as spend scales.
   ownership is verified against the register, and one listing may
   have at most three brokers [S34]. See
   [compliance](../compliance/SKILL.md), file `real-estate-advertising.md`.
-- Abu Dhabi Global Market (Al Maryah and Reem islands) is outside
-  Madhmoun and has its own permit platform; the two cross-verify
-  listings [S34]. Same compliance file.
-- Abu Dhabi permit fees reported in 2025: sales AED 125 to 250 plus
-  VAT, rentals AED 50 to 115 plus VAT [S33]. Confirm on DARI.
+- Abu Dhabi Global Market: it launched its own permit service with
+  ADREC on 21 August 2025 [S33]. That the two systems cross-verify
+  listings rests on one law-firm note [S34] [unverified]. See
+  [compliance](../compliance/SKILL.md), file `real-estate-advertising.md`.
+- Abu Dhabi permit fees (sales, rentals, off-plan) are in the same
+  compliance file; this pack does not restate them.
 - Ras Al Khaimah: its own permit from the municipality's real estate
   regulatory administration; fees and validity are in the compliance
   file, not restated here. Sharjah, Umm Al Quwain, Fujairah and Ajman:

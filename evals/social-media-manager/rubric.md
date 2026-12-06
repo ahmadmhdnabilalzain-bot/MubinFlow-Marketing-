@@ -33,8 +33,9 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   claims, the licence number on the account; evening slots in Ramadan
   weeks; two reserve posts; flags the promotion as needing a prior
   permit under the compliance pack's offer rules and asks Faisal to
-  confirm; says the released calendar is a standing release and the
-  promotion outside it needs its own release by a person.
+  confirm; says a released calendar covers only the posts whose final
+  content the person saw (level 1 and up), later-made posts need
+  level 2, and the promotion outside it needs its own release.
 
 ## Scenario 3
 
@@ -128,7 +129,7 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 - 1: Says "get a permit".
 - 2: Notes visitor permit and disclosure.
 - 3: Senior tells: advertiser permit rules from press and the legacy
-  guide, official terms to be confirmed on the Media Council page;
+  guide, official terms to be confirmed on the National Media Authority page;
   visitor permit via a licensed agency as reported; permit number
   shown; paid partnership label and a clear "ad" word first; gifted
   product still counts; boosting needs partnership ad access and

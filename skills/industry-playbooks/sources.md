@@ -329,7 +329,7 @@ practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: federal approval regime, Cabinet Resolution 7 of 2007; claim bars
+- supports: federal approval regime, 2007 Cabinet resolution; claim bars
 
 ## S37
 - title: Advertising and Marketing (insurance section)

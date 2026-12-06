@@ -1,83 +1,94 @@
+# Template: content-calendar
+
+Produced monthly by you; the Account Manager signs it off and prepares
+it for release, and a person releases it. Build it with the
+[monthly calendar playbook](../playbooks/monthly-calendar.md). One
+calendar per client per month; one row per planned post, with the same
+`id` in every table. Consumers read: the Copywriter and Graphic
+Designer read Post content and Post assets; the Project Manager reads
+Post slots and Post assets.
+
+```
 # Content calendar (`content-calendar`)
 
-- Client: <client>
+- Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `social-media-manager`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
 - Built from: `content-pillars` v<n>, `marketing-strategy` v<n>,
-  last month's `social-report`
-- Sign-off: `account-manager`, <date>
-- Client approval: <name and role>, <date>, <where the proof is>
-- Release: <who>, <date>, level <n> | standing release <name>
-
-Produced monthly by you; the Account Manager signs it off and prepares
-it for release, and a person releases it. Once released it is a
-standing release for the posts in it (level 1 and up). Build it with
-the [monthly calendar playbook](../playbooks/monthly-calendar.md). One
-calendar per client per month; one row per planned post.
+  last month's `social-report` v<n>
+- Sign-off: `account-manager`, <YYYY-MM-DD>
+- Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
+- Release: <person's role>, <YYYY-MM-DD>, level <0|1|2>; posts covered
+  | standing release <name>, limits, owner, end <YYYY-MM-DD>
 
 ## Calendar header
 
-- Client, month, version, date issued: fill all four.
-- Goal of the month: one sentence from the strategy KPI the calendar
-  serves (for example, "35 consultation enquiries via Instagram DMs").
-- Platforms and cadence: one line per platform, posts per week, the
-  figure agreed in the platform strategy.
-- Pillar mix target: percentages per pillar; they sum to 100.
-- Calendar moments: religious, national and retail dates inside the
-  month, each with the action taken or "no action" and why.
-- Capacity note: how many assets the Graphic Designer and Copywriter
-  can deliver this month; the calendar never exceeds it.
+- Month: YYYY-MM.
+- Goal of the month: one sentence from the strategy KPI it serves.
+- Platforms and cadence: one line per platform, posts per week.
+- Pillar mix target: percentage per pillar; they sum to 100.
+- Calendar moments: each dated moment in the month with the action
+  (post, adapt, stay silent) and why; moving dates say "estimate".
+- Capacity: assets the Graphic Designer and Copywriter can deliver.
 
-## Post rows
+## Post slots
 
-One row per post, as a list of these fields:
+| id | slot (YYYY-MM-DD HH:MM) | platform |
+|---|---|---|
 
-- `id`: client code from the measurement pack's naming file, month,
-  running number (`rim_202703_014`).
-- `date and time`: local time (Gulf Standard Time) and platform.
-- `pillar`: the single pillar from `content-pillars`.
-- `job`: reach, trust or action; pick one.
-- `format`: reel, carousel, static, story set, text, live, short.
-- `series`: recurring series name or "one-off".
-- `hook`: the first line or first second, written out in full.
-- `message`: the one thing the viewer should take away.
-- `language`: Arabic, English or both; the caption plan from the
-  [bilingual rules](../frameworks/bilingual-posting.md).
-- `call to action`: one action and where it points.
-- `tracking`: UTM values from the measurement pack's UTM convention
-  (source `instagram` or `facebook` by placement, medium `social`,
-  campaign in its pattern)
-  or the link-in-bio slot, when a link exists.
-- `asset status`: brief sent, in design, in copy, final, approved.
-- `owner`: who delivers the next step, with a due date.
-- `sign-off needed`: client, doctor, legal, creative director, none.
-- `risk flag`: disclosure, claim, permit, sensitive date, none.
+One row per post. id: client code, month, running number, from the
+measurement pack's naming file. Time in Gulf Standard Time. Platform
+from: instagram, tiktok, facebook, linkedin, x, youtube, snapchat,
+threads, pinterest, whatsapp-channel, google-business-profile.
 
-## Reserve posts and changes
+## Post content
 
-- Reserve posts: at least two evergreen posts with client approval,
-  ready to fill a gap or replace a post that must be pulled.
-- Changes since last version: list; empty on the first issue.
-- Standing release: its limits (posts, platforms, slots), owner and end
-  date (the last day of the month).
+| id | content type | pillar | job | series |
+|---|---|---|---|---|
+
+Content type from: reel, carousel, static, story-set, text, video,
+short, live. Pillar: one pillar from `content-pillars`. Job: reach,
+trust or action. Series: series name or one-off.
+
+## Post message
+
+- One bullet per post, in the same order as the slots: `id`: hook (first
+  line or first second, in full); message (the one takeaway); language
+  (one of ar, en, both); call to action (one action and where it
+  points, with the UTM values from the measurement pack's UTM file).
+
+## Post assets and approvals
+
+| id | asset ids | publish status | owner | client approval |
+|---|---|---|---|---|
+
+Asset ids: file names by the measurement pack's naming file. Publish
+status from: planned, brief sent, in design, in copy, final,
+scheduled, published, pulled. Owner: agent id. Client approval: the
+approver's role, or "none needed".
+
+## Reserve posts
+
+- Reserve post ids and one-line descriptions: at least two evergreen
+  posts the client has approved, ready to fill a gap.
+- Changes since last version: list, or "Not applicable: first issue".
 
 ## Open items
 
 | Item | Owner | Due |
 |---|---|---|
-| Slot with no final asset five days out; fallback | <owner> | <date> |
-| Decision needed from the client, by date | <owner> | <date> |
-| Risk flag: disclosure, claim, permit, sensitive date | <owner> | <date> |
 
-Rows to write: risks, decisions still open and dependencies; one
-row each, with a named owner and a date.
+Rows: each slot with no final asset five working days before its
+date, with the fallback; each decision needed from the client, by
+date; each risk flag (disclosure, claim, permit, sensitive date).
 
 ## Hand-off
 
 | To | What they do next | By |
 |---|---|---|
-| Copywriter | Captions for each row, by the due date in the row | <date> |
-| Graphic Designer | Assets for each row, in the ratios named | <date> |
-| Project Manager | Dates of the calendar for the project plan | <date> |
+
+Rows: Copywriter (captions per row), Graphic Designer (assets per
+row, in the ratios named), Project Manager (dates for the plan).
+```

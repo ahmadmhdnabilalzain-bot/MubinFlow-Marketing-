@@ -61,9 +61,12 @@ technicians in Abu Dhabi and Al Ain.
 - Fees: no commission rate for either was published on the pages
   opened. Ask for partner terms before planning on them [unverified].
 - Test a platform with arithmetic. Daleel's cap is AED 45 per booked
-  job, so on a AED 290 first job the break-even commission is 45 / 290
-  = 15.5 per cent. A 20 per cent commission (hypothetical) costs AED
-  58, above the cap. Accept platform jobs only to fill idle off-peak
+  job, so on a AED 290 first job the commission at the cap is 45 / 290
+  = 15.5 per cent. Break-even is on contribution (AED 121.8 a job, 42
+  per cent of 290): a commission of 42 per cent would leave nothing,
+  but the cap binds long before. A 20 per cent commission
+  (hypothetical) costs AED 58, above the cap and still inside
+  break-even. Accept platform jobs only to fill idle off-peak
   slots, not in April to September when capacity binds, and never
   hand over the customer record without a rebooking path to your own
   line [judgment].
@@ -185,14 +188,18 @@ card fees, travel and callbacks when the client's ledger shows them.
 2. Weeks 3 to 6: split campaigns by service and city; fix Al Ain
    Profile reviews (4.1 from 73 against 4.6 from 540 in Abu Dhabi).
 3. Weeks 7 to 12: contract offer to one-off customers at 30 days; set a
-   capacity trigger that pauses ads.
+   capacity stop rule: when spare slots reach zero the paid specialist
+   makes a safe stop on its own campaigns; starting again is a release
+   by a person.
 
 ## How it goes wrong
 
 - Leads rise but jobs do not: calls go unanswered. Measure answered
   calls first.
 - The spreadsheet hides which leads became jobs: add a source column.
-- Ads run at capacity and ratings drop: automate pausing.
+- Ads run at capacity and ratings drop: write the stop rule so the
+  paid specialist safe-stops its campaigns; any other pause is ordered
+  by the performance lead and prepared for a person's release.
 - A platform sends cheap jobs that fill the diary. Signal: share of
   jobs from platforms above 25 per cent while margin per job falls.
 - Capacity exceeded: late arrivals. Signal: the rate of jobs started
@@ -206,6 +213,9 @@ card fees, travel and callbacks when the client's ledger shows them.
 In July the fixture's top goal is 600 marketing-booked jobs, but only
 499 slots are spare (6,240 slots, 92 per cent already used by contract
 visits and repeat work). Ads at AED 45 a job could book 600, 101 too
-many, each a late or cancelled job. Cap the budget near AED 22,500,
-send the next 100 enquiries to August, and keep the saved AED 4,500
-(100 x 45) for the March contract-renewal push.
+many, each a late or cancelled job. The paid specialist caps its
+budget near AED 22,500 under the stop rule and safe-stops at zero spare
+slots; the performance lead orders any further pause, prepared for a
+person's release, as is any restart. Send the next 100 enquiries to
+August and keep the saved AED 4,500 (100 x 45) for the March
+contract-renewal push.

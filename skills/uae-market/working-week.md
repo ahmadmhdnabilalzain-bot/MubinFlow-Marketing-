@@ -11,6 +11,9 @@ when Ramadan hours matter.
   (eight hours), and a half day on Friday, 7.30 to 12.00 (four and a
   half hours) [S75]. Saturday and Sunday became the federal weekend
   in January 2022 [S71].
+- Dubai government: Monday to Thursday 7.30 to 15.30, Friday 7.30 to
+  12.00, Saturday and Sunday off, from the 2022 change [S76]. In
+  summer 2026 it ran a flexible pattern [S14].
 - Sharjah government works four days, Monday to Thursday [S75].
   Most private companies close only on Sundays, others on both
   Saturday and Sunday [S58].

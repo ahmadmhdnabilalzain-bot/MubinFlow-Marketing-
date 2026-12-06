@@ -39,7 +39,7 @@ Verified: 2026-12-06. Read before choosing channels for a seller.
 
 ## Choosing the mix
 
-1. List gross margin per product after VAT, payment fees and returns
+1. List contribution per product after VAT, payment fees and returns
    (see [unit economics](unit-economics.md)).
 2. Give the own store the products with margin to fund paid traffic
    and a reason to reorder; give marketplaces the long tail and the
@@ -60,7 +60,7 @@ Verified: 2026-12-06. Read before choosing channels for a seller.
 
 ## Rimal Roastery (fictional)
 
-AED 210,000 a month, AED 138 average order, 58 per cent margin. One
+AED 210,000 a month, AED 138 average order, contribution 38.8 per cent. One
 marketplace listing exists. Plan: keep subscriptions and gift sets on
 the own store (repeat purchase), use the marketplace for single bags
 as discovery with a bundle only the store offers.

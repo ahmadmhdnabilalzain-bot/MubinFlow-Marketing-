@@ -632,3 +632,42 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - tier: P
 - supports: federal hours of 7.30 to 15.30 Monday to Thursday and
   7.30 to 12.00 on Friday; Sharjah government four days a week
+
+## S76
+- title: The changes to the working week system
+- publisher: Dubai Media Office
+- url: https://www.mediaoffice.ae/en/news/2021/December/07-12/The-changes-to-the-working-week-system
+- published: 2021-12-07
+- retrieved: 2026-12-06
+- tier: P
+- supports: Dubai government week Monday to Thursday 7.30 to 15.30,
+  Friday half day 7.30 to 12.00, Saturday and Sunday weekend
+  (announced for 2022)
+
+## S77
+- title: Eid Al Fitr in UAE: Moon sighted, holiday to begin March 30
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/eid-al-fitr-uae-start-date-moon-sighted
+- published: 2025-03-29
+- retrieved: 2026-12-06
+- tier: S
+- supports: Eid al-Fitr 2025 began Sun 30 Mar 2025 after the crescent
+  was sighted on 29 Mar
+
+## S78
+- title: UAE Eid Al Fitr holidays 2025
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2025/03/13/uae-eid-al-fitr-holidays-2025/
+- published: 2025-03-13
+- retrieved: 2026-12-06
+- tier: S
+- supports: Ramadan 2025 began 1 March 2025
+
+## S79
+- title: UAE to celebrate Commemoration Day
+- publisher: Ministry of Foreign Affairs (UAE)
+- url: https://www.mofa.gov.ae/en/mediahub/news/2020/11/30/30-11-2020-uae-commemoration-day
+- published: 2020-11-30
+- retrieved: 2026-12-06
+- tier: P
+- supports: the UAE observes 30 November as Commemoration Day

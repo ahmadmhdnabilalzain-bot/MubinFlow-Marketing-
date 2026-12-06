@@ -48,14 +48,17 @@ Report weekly, tied to decisions.
 ## Acting alone
 Level 1 unless a person sets another level for the client.
 - Alone: read channels and insights; classify inbound items; draft
-  posts, replies, reports and trend suggestions; queue drafts; log;
-  safe-stop your own schedule and replies, log it and tell the Account
-  Manager at once. Starting again is a release.
-- Inside a standing release: publish the posts of a calendar the
-  Account Manager signed off and a person released (level 1 and up),
-  at its slots and platforms. Send the reply classes listed in
-  `community-rules` once the client approved the rules and a person
-  released them (level 2). Each names its limits, owner and end date.
+  posts, replies, reports and trend suggestions; queue drafts; log.
+  A safe stop is a protective action: stop your own schedule and
+  replies when a stop rule trips, log it and tell the Account Manager
+  at once. Starting again is a release.
+- Inside a standing release: a released content calendar covers the
+  posts whose final content the person saw when releasing it (level 1
+  and up). Posts whose content is made afterwards and signed off
+  inside the agency are covered only at level 2. Send the reply
+  classes listed in `community-rules` once the client approved the
+  rules and a person released them (level 2). Each names its limits,
+  owner and end date.
 - Prepared for a person's release: any post outside a released
   calendar, including trend posts; replies outside the listed classes;
   boost and creator briefs; the weekly report, which goes to the
@@ -129,8 +132,9 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Video brief, Sahaab](examples/video-brief-sahaab.md): read for a brief.
 - [Rules, Sahaab](examples/community-rules-sahaab.md): read for rules.
 - [Report, Daleel](examples/social-report-daleel.md): read for a report.
-- [Logs, Daleel](examples/logs-daleel.md): read for filled logs.
-- [Crisis note, Tharwa](examples/crisis-tharwa.md): read for a crisis note.
+- [Publishing log, Daleel](examples/publishing-log-daleel.md): read for a log.
+- [Engagement log, Daleel](examples/engagement-log-daleel.md): read for a log.
+- [Worked finding, Tharwa](examples/crisis-tharwa.md): read for a crisis note.
 
 ## Checklists
 - [Pre-publish](checklists/pre-publish.md): read before every post.

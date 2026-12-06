@@ -18,7 +18,7 @@ events and retail seasons. Islamic dates are in
   Plan it as a content moment, not a closure.
 - Emirati Women's Day, 28 Aug: in 2026 it grew into a month-long
   programme [S20]. Check the year's programme before planning.
-- Commemoration Day, 30 Nov to 1 Dec: not on the u.ae public holiday
+- Commemoration Day, 30 Nov [S79]: not on the u.ae public holiday
   list, so plan it as a content moment [S1].
 
 Rule: when a client asks "is X a day off?", answer from the u.ae list
