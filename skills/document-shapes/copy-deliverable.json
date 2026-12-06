@@ -619,7 +619,18 @@
               "type": "string",
               "enum": ["supported", "needs-document", "softened", "removed"]
             },
-            "approver": {"type": "string", "minLength": 1, "maxLength": 120}
+            "approver": {"type": "string", "minLength": 1, "maxLength": 120},
+            "evidence": {"type": "string", "minLength": 1, "maxLength": 300},
+            "dateChecked": {"$ref": "#/$defs/__schema2"},
+            "confidence": {
+              "type": "string",
+              "enum": ["confirmed", "qualified", "uncertain", "unsupported"]
+            },
+            "usageDecision": {
+              "type": "string",
+              "enum": ["use", "qualify", "remove", "ask-for-approval"]
+            },
+            "qualifier": {"type": "string", "minLength": 1, "maxLength": 200}
           },
           "required": ["claim", "type", "proofHeld", "status", "approver"],
           "additionalProperties": false
