@@ -33,6 +33,21 @@ asked, what came back and why a second attempt was or was not made.
   the host.
 - `request_text` verbatim; `exclusions` in the family's own way;
   `clean_space`.
+- For any shot: `subject` (defining appearance), `subject_action` and
+  `camera_move` as separate fields (never one movement field), `setting`
+  and props, `composition` (shot size, angle, lens character), `light`,
+  `palette_and_materials`, `intended_use` and `framing`.
+- Where motion matters: `start_state` and `end_state` (what is in
+  frame, where, at the first and last frame), and `must_remain` (what
+  must stay unchanged: product, layout, light, clear space).
+- `known_failures`: the family's known failure modes for this shot
+  (choosing-models.md), each turned into the family's own constraint
+  wording or a positive description; never a list of unwanted objects
+  in a family with no exclusion field.
+- `continuity`: the continuity sheet id, the previous and next shot,
+  and the start state this shot inherits (references-consistency.md).
+- For a transformation, repair, upscale or transcription step: the
+  fields listed for it in transformations.md.
 - `preflight`: items passed.
 - `expected`: one line.
 - `changed` and `cause` (attempt 2 only): one change.
