@@ -14,6 +14,8 @@
 - Name: "Corporate tax, dated and plain".
 - Assets: a LinkedIn carousel series and a landing-page hero.
 - Makers: `copywriter` and `graphic-designer`.
+- Business owner: Hessa, managing partner.
+- Approver: Hessa, managing partner, in writing, for every tax statement.
 - Round dates: round 1 due 2026-12-14; round 2 due 2026-12-17.
 
 ## Objective
@@ -22,6 +24,7 @@
 - Target: 25 a month (from 8), at no more than AED 900 each.
 - Brief goal: 40 discovery-call requests from founders and finance
   managers in the first four weeks, at no more than AED 900 each.
+- Viewer action: request a discovery call.
 
 ## Audience
 
@@ -29,6 +32,10 @@ Founders and finance managers at UAE companies with at least AED 3
 million turnover; English-first, some owners prefer Arabic; they read
 LinkedIn on a phone between meetings. Real customer line (from a
 discovery call, anonymised): "I do not know what I am missing."
+
+- Awareness: problem aware. Seen: the quoted line, and the strategy's
+  note that 1,900 CRM contacts were never emailed. Assumed: finance
+  managers know the rule exists but not its dates; ask Arjun to check.
 
 ## Tension and insight
 
@@ -43,6 +50,14 @@ discovery call, anonymised): "I do not know what I am missing."
 and by when." (15 words). Proof: every post is dated and cites the
 official rule, and the partner Hessa signs it.
 
+## Supporting messages and proof points
+
+| Message | Proof |
+|---|---|
+| Every date is checked | Rule page read the day of drafting |
+| A partner stands behind it | Hessa signs; written consent held |
+| Plain, not alarmist | Reader test, Arjun, due 2026-12-11 |
+
 ## Tone and voice
 
 - Traits: direct, not blunt; calm, not alarmist; exact, not fussy.
@@ -54,14 +69,42 @@ official rule, and the partner Hessa signs it.
 
 ## Deliverables
 
-| Asset id | Type | Placement | Ratio | Language | Count | Owner | Due |
-|---|---|---|---|---|---|---|---|
-| c0411 | car | Carousel wk 1 | 4x5 | en | 1 | `copywriter` | 2026-12-15 |
-| c0412 | car | Carousel wk 2 | 4x5 | en | 1 | `copywriter` | 2026-12-22 |
-| c0413 | car | Carousel wk 3 | 4x5 | en | 1 | `copywriter` | 2026-12-29 |
-| c0414 | car | Carousel wk 4 | 4x5 | en | 1 | `copywriter` | 2027-01-05 |
-| c0415 | img | Hero page | 16x9 | en+ar | 2 | `graphic-designer` | 2026-12-16 |
-| c0416 | img | Portrait | 4x5 | en | 1 | `graphic-designer` | 2026-12-14 |
+| Asset id | Type | Platform | Placement | Ratio | Seconds |
+|---|---|---|---|---|---|
+| c0411 | car | LinkedIn | Carousel wk 1 | 4x5 | none |
+| c0412 | car | LinkedIn | Carousel wk 2 | 4x5 | none |
+| c0413 | car | LinkedIn | Carousel wk 3 | 4x5 | none |
+| c0414 | car | LinkedIn | Carousel wk 4 | 4x5 | none |
+| c0415 | img | Website | Hero page | 16x9 | none |
+| c0416 | img | LinkedIn | Portrait | 4x5 | none |
+| c0417 | vid | LinkedIn | Motion cut wk 1 | 4x5 | 15 to 30 |
+
+| Asset id | Language | Count | Owner | Due |
+|---|---|---|---|---|
+| c0411 | en | 1 | `copywriter` | 2026-12-15 |
+| c0412 | en | 1 | `copywriter` | 2026-12-22 |
+| c0413 | en | 1 | `copywriter` | 2026-12-29 |
+| c0414 | en | 1 | `copywriter` | 2027-01-05 |
+| c0415 | en+ar | 2 | `graphic-designer` | 2026-12-16 |
+| c0416 | en | 1 | `graphic-designer` | 2026-12-14 |
+| c0417 | en | 1 | `graphic-designer` | 2026-12-18 |
+
+## Required people, products, locations and footage
+
+| Kind | Item | Who holds it |
+|---|---|---|
+| person | Hessa, portrait for c0416 | Client; photo by 2026-12-11 |
+| footage | none; c0417 moves the c0411 slides | Agency |
+| product | none; no software or screen shown | Not applicable |
+| location | none; no shoot | Not applicable |
+
+## Claim sources and legal limits
+
+| Claim | Source | Limit |
+|---|---|---|
+| Each rule and date | Official page, read that day | Dated; Hessa OK |
+| Hessa signs each post | Her consent, 2026-12-05 | This series only |
+| Customer line | Call note; client agreed | Anonymous |
 
 ## Mandatories
 

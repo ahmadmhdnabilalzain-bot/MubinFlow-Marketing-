@@ -32,7 +32,8 @@ broadcast spot. `person to confirm` is used for those two only.
   sets for the viewer; below it the item is held. Elsewhere in the pack
   the marker points back here. The check report's statuses are `pass`,
   `fail`, `not checked: <input>`, `viewer confirmed`, `held for a
-  person` and `person to confirm`.
+  person`, `person to confirm` and `not applicable: <reason>` (the reason
+  stated and itself checked from an input, final-check.md).
 - The viewer cannot close an item that is `not checked` for an input
   that could have measured it (flashing, loudness, mono fold-down): the
   measurement must exist.

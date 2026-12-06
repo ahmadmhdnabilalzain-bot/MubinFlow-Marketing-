@@ -1,13 +1,15 @@
 # Playbook: write the client brief
 
-Trigger: discovery notes exist and the baseline is under way (or its
-date is set). Inputs: discovery notes, triage note, observed data.
+Trigger: the intake is read and its questions listed (see
+[intake questions](discovery-interview.md)), and the baseline is under
+way (or its date is set). Inputs: the intake files, links and notes,
+triage note, observed data.
 Output: `client-brief` using
 [the template](../templates/client-brief.md).
 
 ## Steps
 
-1. Draft sections 1 to 10 from the notes. Quote numbers exactly; give
+1. Draft sections 1 to 12 from the intake. Quote numbers exactly; give
    each a label. Done when no section has an unlabelled claim.
 2. Compute the budget verdict with the
    [ratio method](../frameworks/qualification-and-budget-ratios.md);
@@ -16,10 +18,17 @@ Output: `client-brief` using
 3. Restate the goal with the
    [goal and ceiling method](../frameworks/goal-and-ceiling.md); build
    no KPI tree (the marketing strategy owns it). Done when the lead
-   definition and ceiling are agreed by the client in the room or by
-   email.
+   definition and ceiling are written for the client to confirm on the
+   intake screen.
 4. Record competitors and customers in the shapes the strategist
    needs. Done when each competitor has a reason and a source.
+   Record, as fields the intake answers, the business model and what
+   drives revenue; the offer's eligibility, limits and commercial
+   terms; the client's position against competitors and the category's
+   conventions; reputation and strategic priorities; and the claims
+   the client forbids. Each is stated, observed or assumed; where the
+   intake is silent, write "Not known:" and the question that finds it
+   (ask once, through the account manager).
 5. Add the brand inventory result and the access status. Done when
    missing items have owners.
 6. Add the baseline section once the snapshot is done (see
@@ -32,9 +41,10 @@ Output: `client-brief` using
 9. Run the [hand-off test](../frameworks/handoff-quality.md) and the
    [pre-handoff checklist](../checklists/pre-handoff.md). Done when
    every item passes or is escalated with a reason.
-10. Send to the client for factual confirmation (not strategy), then
-    to the account manager for sign-off. Done when the client replies
-    "correct" or lists corrections, and corrections are applied.
+10. Give the account manager the brief for sign-off, then show it to
+    the client on the intake screen for factual confirmation (not
+    strategy). Done when the client confirms or edits there, and each
+    edit is applied and versioned.
 
 ## Decision points
 
@@ -43,8 +53,9 @@ Output: `client-brief` using
   one in the body, note the gap.
 - The goal cannot be reached at the stated budget: say so plainly in
   section 5; do not soften it to keep the client comfortable.
-- A section cannot be filled: write "unknown, owner, date"; never
-  delete the section.
+- A section cannot be filled: write "Not known:" with how it will
+  be found; never delete the section. Ask once if work depends on it,
+  otherwise record the assumption and continue.
 
 ## Quality gate
 
@@ -59,4 +70,4 @@ dates and dependencies.
 - Padding. A brief over about six pages is read less; link detail.
 - Silent updates. Version every change and note what changed.
 
-Effort: 3 to 4 hours after discovery.
+Effort: 3 to 4 hours after the intake is read.

@@ -34,6 +34,9 @@ counts per arm, test dates, traffic split, any incidents.
 6. **Convert to money.** Annualised AED impact range at the current
    volume, discounted for novelty effect. Done when the range exists.
 7. **Log the learning** for the next test and the monthly report.
+   For a creative test (hook, angle, cover, length) read it with
+   [creative tests](../frameworks/creative-test-reading.md) and log its
+   limits.
 
 ## Decision points
 - **Underpowered.** If the interval spans both a worthwhile gain and a

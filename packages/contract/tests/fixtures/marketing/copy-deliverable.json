@@ -398,7 +398,11 @@
         "type": "offer",
         "proofHeld": "none",
         "status": "supported",
-        "approver": "Mariam, dispatcher"
+        "approver": "Mariam, dispatcher",
+        "evidence": "a question, not a promise; no slot asserted",
+        "dateChecked": "2026-12-06",
+        "confidence": "confirmed",
+        "usageDecision": "use"
       },
       {
         "claim": "Call first",
@@ -407,7 +411,11 @@
           "notKnown": "Open items"
         },
         "status": "needs-document",
-        "approver": "Khalid, owner"
+        "approver": "Khalid, owner",
+        "evidence": "none held; dispatcher not yet asked",
+        "dateChecked": "2026-12-06",
+        "confidence": "uncertain",
+        "usageDecision": "ask-for-approval"
       },
       {
         "claim": "Window",
@@ -416,35 +424,56 @@
           "notKnown": "Open items"
         },
         "status": "needs-document",
-        "approver": "Mariam, dispatcher"
+        "approver": "Mariam, dispatcher",
+        "evidence": "none held; dispatcher not yet asked",
+        "dateChecked": "2026-12-06",
+        "confidence": "uncertain",
+        "usageDecision": "ask-for-approval"
       },
       {
         "claim": "Typical job AED 290",
         "type": "number",
         "proofHeld": "invoices",
         "status": "supported",
-        "approver": "Khalid, owner"
+        "approver": "Khalid, owner",
+        "evidence": "invoice export, mean of the last quarter",
+        "dateChecked": "2026-12-06",
+        "confidence": "confirmed",
+        "usageDecision": "use"
       },
       {
         "claim": "4.6 stars, 540 reviews",
         "type": "number",
         "proofHeld": "profile",
         "status": "supported",
-        "approver": "Khalid, owner"
+        "approver": "Khalid, owner",
+        "evidence": "profile page read today, Abu Dhabi",
+        "dateChecked": "2026-12-06",
+        "confidence": "confirmed",
+        "usageDecision": "use",
+        "qualifier": "as of 2026-12-06"
       },
       {
         "claim": "Price agreed first",
         "type": "fact",
         "proofHeld": "quote form",
         "status": "supported",
-        "approver": "Khalid, owner"
+        "approver": "Khalid, owner",
+        "evidence": "quote form, step 3, shown to the customer",
+        "dateChecked": "2026-12-06",
+        "confidence": "confirmed",
+        "usageDecision": "use"
       },
       {
         "claim": "60 technicians",
         "type": "number",
         "proofHeld": "HR headcount",
         "status": "supported",
-        "approver": "Khalid, owner"
+        "approver": "Khalid, owner",
+        "evidence": "HR headcount sheet, current month",
+        "dateChecked": "2026-12-06",
+        "confidence": "confirmed",
+        "usageDecision": "use"
       },
       {
         "claim": "Shoe covers",
@@ -453,7 +482,11 @@
           "notKnown": "Open items"
         },
         "status": "needs-document",
-        "approver": "Khalid, owner"
+        "approver": "Khalid, owner",
+        "evidence": "none held; owner has not confirmed practice",
+        "dateChecked": "2026-12-06",
+        "confidence": "uncertain",
+        "usageDecision": "ask-for-approval"
       }
     ],
     "policyAndCompliance": {

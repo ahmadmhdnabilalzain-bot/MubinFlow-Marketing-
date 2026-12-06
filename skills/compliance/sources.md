@@ -1023,3 +1023,73 @@ Every source used in this pack. Tags such as [S12] point here.
 - retrieved: 2026-12-06
 - tier: S
 - supports: Madhmoun permit fees as reported; ADGM permit service
+
+## S120
+- title: Enterprise privacy at OpenAI
+- publisher: OpenAI
+- url: https://openai.com/enterprise-privacy/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: business products not trained on by default; admin-set
+  retention; deletion within 30 days
+
+## S121
+- title: How your data is used to improve model performance
+- publisher: OpenAI Help Center
+- url: https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: individual plans may be used for training unless the user
+  opts out; business and API data not used unless opted in
+
+## S122
+- title: Is my data used for model training? (commercial products)
+- publisher: Anthropic Privacy Center
+- url: https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
+- published: 2026-08-18
+- retrieved: 2026-12-06
+- tier: P
+- supports: commercial products not trained on by default; feedback
+  exception
+
+## S123
+- title: Is my data used for model training? (consumer products)
+- publisher: Anthropic Privacy Center
+- url: https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
+- published: 2026-03-16
+- retrieved: 2026-12-06
+- tier: P
+- supports: consumer plans use data when the user allows it; feedback
+  stored for up to five years
+
+## S124
+- title: Gemini API Additional Terms of Service
+- publisher: Google AI for Developers
+- url: https://ai.google.dev/gemini-api/terms
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: unpaid services used to improve products with human review;
+  paid services not used; no sensitive data in unpaid services
+
+## S125
+- title: Data controls in the OpenAI platform
+- publisher: OpenAI Platform documentation
+- url: https://platform.openai.com/docs/guides/your-data
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: abuse-monitoring logs kept up to 30 days by default; zero
+  data retention needs prior approval
+
+## S126
+- title: Paid product placements, sponsorships and endorsements
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/154235?hl=en-GB
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: paid promotion box; creator and brand answer for local
+  disclosure law

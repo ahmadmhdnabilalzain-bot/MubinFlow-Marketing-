@@ -25,10 +25,21 @@ evidence.
 - [ ] Mandatories and no-gos each trace to a rule or an instruction.
 - [ ] The success metric belongs to the objective.
 - [ ] Two anti-references are listed.
+- [ ] The audience's awareness stage is named and marked seen or assumed.
+- [ ] Each supporting message has a proof with a date.
+- [ ] One viewer action; it matches the metric and the landing page.
+- [ ] Each video row has a duration range; each row names the platform.
+- [ ] Required people, products, locations and footage each have a holder.
+- [ ] Each claim has a source, a limit and an approver.
+- [ ] The business owner and the approver are named with roles.
+- [ ] Each reference has a principle taken and a signature left.
 
 ## Creative direction
 
 - [ ] Three territories scored and a choice explained.
+- [ ] Routes differ on two levers; each has a card and a cliché test.
+- [ ] Each scene is marked documentary, dramatisation, illustration or
+  simulation ([honest picture](../frameworks/honest-picture.md)).
 - [ ] The idea passes the swap test and runs in 6-second vertical,
   static and line.
 - [ ] Each channel execution names hook and call to action.

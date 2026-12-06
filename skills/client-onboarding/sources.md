@@ -225,14 +225,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: 24-hour window and template rule
-## S45
-- title: Electronic transactions and trust services law
-- publisher: UAE Government portal (u.ae)
-- url: https://u.ae/en/about-the-uae/digital-uae/regulatory-framework/electronic-transactions-and-trust-services-law
-- published: 2026-10
-- retrieved: 2026-12-06
-- tier: P
-- supports: legal value of electronic signatures
 ## S47
 - title: Typeform developer documentation: webhooks
 - publisher: Typeform

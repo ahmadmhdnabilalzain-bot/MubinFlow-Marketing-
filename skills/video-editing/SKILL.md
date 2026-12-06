@@ -110,11 +110,19 @@ sent to real people waits for a person's release.
 - [Sync and multicamera](sync-and-multicam.md): read for sync, slates, cameras.
 - [Structure](structure.md): read for paper edits, openings, endings.
 - [Rhythm by format](rhythm-by-format.md): read when pacing a format.
+- [Long-form](long-form.md): read for a piece of several minutes or more.
+- [Sound-off and variants](variants-and-sound-off.md): read for muted
+  viewing and hook tests.
+- [B-roll and archive](broll-and-archive.md): read when covering words.
 - [Cutting craft](cutting-craft.md): read for cuts, dissolves, J and L cuts.
+- [Cut stages](cut-stages.md): read for lock, trims, nests, montage.
 - [Storytelling judgement](storytelling.md): read when deciding what to cut.
 - [Dialogue clean-up](dialogue-cleanup.md): read for noise, hum, clicks, edits.
 - [Music editing](music-editing.md): read when cutting or ending music.
 - [Sound design](sound-design.md): read for ambience, effects, silence.
+- [Music direction](music-direction.md): read for builds, motifs, sourcing.
+- [Music-led and synthesised](music-led-and-synthesised-sound.md): read
+  when a piece has no voice.
 - [Sound finishing](sound-finishing.md): read for de-essing, ducking, stems.
 - [Mixing](mixing-and-loudness.md): read when balancing speech and music.
 - [Loudness standards](loudness-standards.md): read for loudness targets.

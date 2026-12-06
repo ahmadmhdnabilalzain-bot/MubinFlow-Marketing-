@@ -8,6 +8,7 @@ import {
   MarketingContentKind,
   MarketingMediaStep,
   MarketingOperatorRelease,
+  MarketingSignedMoney,
   MarketingSigner,
   MarketingStepId,
   MarketingUsdMicros,
@@ -21,6 +22,7 @@ const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
 const Step = z.strictObject({
   id: MarketingStepId,
   kind: MarketingMediaStep,
+  provider: text(1, 60),
   estimate: MarketingUsdMicros,
 });
 
@@ -107,3 +109,22 @@ export const MarketingAttemptDecision = z.strictObject({
 export type MarketingAttemptDecision =
   z.infer<typeof MarketingAttemptDecision>;
 
+
+/** What a piece came to when it was settled: the actual cost, the
+ * price and the margin, which may be negative. Key: the piece. */
+export const MarketingPieceSettlement = z.strictObject({
+  piece: Id,
+  client: MarketingClientId,
+  period: MarketingPeriod,
+  actualCost: Money,
+  price: Money,
+  margin: MarketingSignedMoney,
+  settledAt: Timestamp,
+}).superRefine((s, ctx) => {
+  const want = Math.round((Number(s.price) - Number(s.actualCost)) * 100);
+  if (Math.round(Number(s.margin) * 100) !== want) {
+    fail(ctx, ["margin"], "the margin is the price less the actual cost");
+  }
+});
+export type MarketingPieceSettlement =
+  z.infer<typeof MarketingPieceSettlement>;

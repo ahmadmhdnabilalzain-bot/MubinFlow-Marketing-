@@ -1,4 +1,7 @@
-Producer: client-onboarding. Sign-off: account-manager. Readers: every
+Producer: client-onboarding. A line marked Optional is left out when
+the intake does not answer it; the missing answer is then asked once
+through the account manager, or recorded as an assumption in the
+Open items. Sign-off: account-manager. Readers: every
 consumer in the Hand-off table. Each line in the block says what a
 senior fills in. The source of a claim is recorded in the field that
 has one: Evidence in the competitors table and the source line in
@@ -30,6 +33,8 @@ marketing strategy owns it.
 - Markets served: emirates, cities, other countries.
 - Languages of customers, with the share if known.
 - Service lines contracted; contract start date (YYYY-MM-DD).
+- Optional: business model, one line on how the business earns.
+- Optional: revenue drivers, what moves revenue most (a list).
 
 ## 2. People
 - Decision-maker: name, role, preferred language.
@@ -87,11 +92,20 @@ one of: stated | observed | assumed.
 - Response time to an enquiry: one typical figure with its unit
   (minutes or hours), then the range in words.
 - How an enquiry becomes a sale.
+- Optional: offer terms: who is eligible, the limits, the commercial
+  terms (payment, cancellation, validity).
+- Optional: competitive position, where the client stands against the
+  competitors in section 7, and why.
+- Optional: category conventions, what every business in the category
+  does or claims that a customer expects.
 
 ## 9. Brand and assets
 - Inventory result per asset: present | poor | missing.
 - Tone of voice observed on the client's own posts.
 - Approval route for content: who, in what order.
+- Optional: reputation, what customers and reviews say, good and bad.
+- Optional: strategic priorities for the year (a list).
+- Optional: claims the client forbids, each with the reason (a list).
 
 ## 10. Channels and history
 - Accounts that exist and who owns them.

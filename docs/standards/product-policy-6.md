@@ -2,6 +2,65 @@
 
 Part 6 of 6.
 
+#### `content-calendar`
+Service: organic-social. Cadence: monthly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: content-pillars, marketing-strategy, arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `video-brief`
+Service: organic-social. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: content-calendar, content-pillars, brand-guidelines, arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `community-rules`
+Service: organic-social. Cadence: quarterly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: brand-guidelines, marketing-strategy, arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `publishing-log`
+Service: organic-social. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: content-calendar, copy-deliverable, design-deliverable.
+
+#### `engagement-log`
+Service: organic-social. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: community-rules.
+
+#### `social-report`
+Service: organic-social. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: publishing-log, engagement-log, measurement-plan.
+
+#### `paid-media-plan`
+Service: paid. Cadence: quarterly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: budget-allocation, marketing-strategy, measurement-plan,
+research-dossier, keyword-map (campaign-is-search).
+
+#### `campaign-build`
+Service: paid. Cadence: per-campaign.
+Client approval: none. Release: yes, by person.
+Screen: campaign.
+Needs: paid-media-plan, copy-deliverable, design-deliverable
+(campaign-uses-media), keyword-map (campaign-is-search).
+
+#### `paid-report`
+Service: paid. Cadence: weekly.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: measurement-plan.
+
 #### `seo-audit`
 Service: search-optimisation. Cadence: quarterly.
 Client approval: none. Release: no.
@@ -37,7 +96,8 @@ Service: email-and-messaging. Cadence: per-campaign.
 Client approval: unless-standing. Release: yes, by person.
 Screen: queue, with the action it feeds.
 Needs: marketing-strategy, copy-deliverable, measurement-plan, lifecycle-map,
-design-deliverable (email-carries-designs).
+design-deliverable (email-carries-designs), arabic-brand-sheet
+(piece-carries-arabic).
 
 #### `lifecycle-report`
 Service: email-and-messaging. Cadence: monthly.
@@ -62,7 +122,8 @@ Service: conversion. Cadence: per-campaign.
 Client approval: always. Release: yes, by person.
 Screen: queue, with the action it feeds.
 Needs: marketing-strategy, measurement-plan, optimisation-plan
-(page-from-optimisation), cro-audit (page-changes-existing).
+(page-from-optimisation), cro-audit (page-changes-existing), arabic-brand-sheet
+(piece-carries-arabic).
 
 #### `landing-page-build`
 Service: website. Cadence: per-campaign.

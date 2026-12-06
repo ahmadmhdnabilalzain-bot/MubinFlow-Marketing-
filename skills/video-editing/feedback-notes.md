@@ -93,11 +93,10 @@ artifacts-look-and-titles.md).
 ### P2
 
 8. `00:00:08:00 to 00:00:12:00` Titles. Observed (title sheet, input 2): the
-   Arabic name card's box bottom is at y 1268; the vertical-ad margins
-   leave y 1248 as the limit on a 1080 x 1920 canvas. Why: the platform's
-   buttons cover the name. Change: move the box up 40 px to y 940 (title
-   sheet T01, bottom edge 1228). The Arabic lettering and shaping are
-   `person to confirm`. P2.
+   Arabic name card's box bottom is at y 1280; the vertical-ad margins leave y
+   1248 as the limit on a 1080 x 1920 canvas. Why: the platform's buttons cover
+   the name. Change: move the box up to y 920 (title sheet T01, bottom edge
+   1240). The Arabic lettering and shaping are `person to confirm`. P2.
 9. `00:00:10:00 to 00:00:10:08` Sound. Observed (input 5, clicks): a
    click at 00:00:10:02 at the audio edit. Why: a pop at the join is
    likely to be heard on headphones (`viewer-or-person`). Change:

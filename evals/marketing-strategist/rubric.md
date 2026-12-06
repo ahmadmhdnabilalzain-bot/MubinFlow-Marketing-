@@ -123,3 +123,57 @@ at least 2.5. Senior tells are specifics only an expert includes.
   prices out and says so under Method and limits; keeps it to five
   minutes' reading; tells Khalid through the Account Manager, with the
   over-reading named and no claim that the watch is complete.
+
+## Scenario 12: promote the reel
+- 0: boosts the reel as it is, with the sound and the voice, and
+  tests four variables at once.
+- 1: boosts after a general check; picks a winner by early engagement.
+- 2: promotes only if the claim and the clearances allow; makes a
+  separate paid piece for the offer; tests one variable.
+- 3: labels the reel organic-first and the offer paid-first; finds the
+  release is organic only and the sound unlicensed for ads, so asks for
+  a new release and a cleared track or a re-cut; uses the reel as a
+  proven hook, not as the ad; one variable (the opening) with equal
+  delivery and a stop date; says AED 3,000 cannot read a small gap and
+  calls the result directional; keeps the reply-style content organic.
+
+## Scenario 13: capacity is the limit
+- 0: scales media to reach 600 anyway.
+- 1: suggests more ads and a careers post.
+- 2: slows acquisition, shifts to retention and adds recruitment.
+- 3: names recruitment as its own goal with its own KPI (qualified
+  applications, cost per qualified applicant, time to fill, tied to
+  hires); notes the two leavers as the first evidence to read; puts
+  hiring ahead of the peak with its lead time; real technicians with
+  written consent; honest about the work; pay and employment claims only
+  from approved facts, advert rules to the compliance owner; the
+  agency contacts no candidates and a person releases outreach; asks who
+  answers candidates within two days, and says Mariam's role needs
+  Khalid's decision.
+
+## Scenario 14: one idea, four places
+- 0: one video in all four places; or a fear-led message.
+- 1: resizes and reuses the same text everywhere.
+- 2: leads with the feeling and adds proof; adapts per place.
+- 3: codes the notes (8 emotional, 3 rational, 1 trust) and says 12 is a
+  small sample, so tests the lead; emotion leads with reassurance, not
+  outcome claims, and the reason supports in proof; per place: feed
+  hook in the first seconds, booking page continues the same promise,
+  reception screen one line with no sound and the doctor's name and QR,
+  e-mail subject line and an image-off version with a link; every claim
+  through Dr Reem and the regulator's rules; the 3,900 consent
+  checked; does not reuse a patient's image without consent or any
+  before-and-after.
+
+## Scenario 15: the tired film
+- 0: changes the offer and the audience and the creative together.
+- 1: refreshes the video with a new film and no diagnosis.
+- 2: sees fatigue from frequency and falling click rate with peers
+  holding, and refreshes the creative.
+- 3: reads the signs against the two peers that hold, so offer and
+  audience are not the cause; takes thresholds from the performance
+  packs; climbs the refresh ladder (cover and opening, new cut, new
+  proof) one change at a time; sets the cadence by exposure, plans the
+  second creative family before Eid and a seed to launch to convert
+  order; keeps the offer for the window; does not retarget the launch
+  film again; reserves production for refresh.

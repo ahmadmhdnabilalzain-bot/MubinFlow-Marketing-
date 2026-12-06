@@ -86,6 +86,13 @@ const Claim = z.strictObject({
   proofHeld: marketingKnown(text(1, 300)),
   status: z.enum(["supported", "needs-document", "softened", "removed"]),
   approver: text(1, 120),
+  evidence: text(1, 300).optional(),
+  dateChecked: IsoDate.optional(),
+  confidence: z.enum(["confirmed", "qualified", "uncertain",
+    "unsupported"]).optional(),
+  usageDecision: z.enum(["use", "qualify", "remove",
+    "ask-for-approval"]).optional(),
+  qualifier: text(1, 200).optional(),
 });
 
 const Policy = marketingSection({

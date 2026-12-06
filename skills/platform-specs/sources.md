@@ -746,3 +746,12 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: stable volume on by default
+
+## S85
+- title: PAL
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/PAL
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: PAL 625 lines, 50 fields; UAE with DVB-T and DVB-T2

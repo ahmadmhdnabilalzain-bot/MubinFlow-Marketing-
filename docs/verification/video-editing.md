@@ -24,6 +24,8 @@ scenarios, rubric). The shoot-facing file
 - Round 4: colour-theory.md, sound-design.md, diagnosis-picture.md,
   diagnosis-sound.md, tool-map.md, scoring-sheet.md, feedback-notes.md,
   worked-decisions.md, worked-decisions-2.md.
+- Round 6: cut-stages.md, long-form.md, variants-and-sound-off.md,
+  broll-and-archive.md, music-direction.md.
 - Added in round 2: cutting-craft.md, music-editing.md,
   sync-and-multicam.md, sound-finishing.md,
   colour-scopes-and-transforms.md, motion-numbers.md,

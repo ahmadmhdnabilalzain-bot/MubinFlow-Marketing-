@@ -2,7 +2,7 @@
   "artifact": "onboarding-pack",
   "headings": [
     {"heading": "Part A. Welcome message", "key": "partAWelcomeMessage"},
-    {"heading": "Part B. Kickoff agenda", "key": "partBKickoffAgenda"},
+    {"heading": "Part B. Set-up walk-through", "key": "partBSetupWalkThrough"},
     {"heading": "Part C. Project setup", "key": "partCProjectSetup"},
     {
       "heading": "Part D. Agreed response times",
@@ -54,14 +54,18 @@
             "required": ["whatHappensNext", "whatWeNeed", "by"],
             "additionalProperties": false
           },
-          "kickoff": {
+          "setupWalkThrough": {
             "type": "object",
             "properties": {
               "date": {"$ref": "#/$defs/__schema2"},
               "time": {"$ref": "#/$defs/__schema8"},
-              "link": {"type": "string", "minLength": 1, "maxLength": 300}
+              "screenLink": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
             },
-            "required": ["date", "time", "link"],
+            "required": ["date", "time", "screenLink"],
             "additionalProperties": false
           },
           "accessRequestList": {
@@ -108,7 +112,7 @@
           "subject",
           "greeting",
           "message",
-          "kickoff",
+          "setupWalkThrough",
           "accessRequestList",
           "clientBrings",
           "contacts",
@@ -116,7 +120,7 @@
         ],
         "additionalProperties": false
       },
-      "partBKickoffAgenda": {
+      "partBSetupWalkThrough": {
         "type": "object",
         "properties": {
           "duration": {"$ref": "#/$defs/__schema10"},
@@ -263,7 +267,7 @@
     },
     "required": [
       "partAWelcomeMessage",
-      "partBKickoffAgenda",
+      "partBSetupWalkThrough",
       "partCProjectSetup",
       "partDAgreedResponseTimes",
       "partEOnboardingTimeline",
@@ -415,6 +419,7 @@
           "access-checklist",
           "onboarding-pack",
           "resource-confirmation",
+          "arabic-brand-sheet",
           "research-dossier",
           "competitor-watch",
           "marketing-strategy",
@@ -479,6 +484,7 @@
           "creative-director",
           "copywriter",
           "graphic-designer",
+          "arabic-editor",
           "social-media-manager",
           "performance-lead",
           "seo-specialist",

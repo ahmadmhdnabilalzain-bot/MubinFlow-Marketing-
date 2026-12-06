@@ -27,6 +27,13 @@ const Deliverable = z.strictObject({
   ratio: MarketingRatio,
   language: z.enum(["en", "ar", "en+ar"]),
   count: z.number().int().min(1),
+  platform: text(1, 60).optional(),
+  duration: z.strictObject({
+    minSeconds: z.number().int().min(1),
+    maxSeconds: z.number().int().min(1),
+  }).refine((d) => d.maxSeconds >= d.minSeconds, {
+    message: "the longest length is not under the shortest",
+  }).optional(),
   owner: MarketingAgentId,
   due: IsoDate,
 });
@@ -35,6 +42,8 @@ const Ref = marketingSection({
   name: text(1, 200),
   assets: text(1, 300),
   makers: z.array(MarketingAgentId).min(1),
+  businessOwner: text(1, 120).optional(),
+  approver: text(1, 120).optional(),
   roundDates: marketingTable(z.strictObject({
     round: z.number().int().min(1),
     due: IsoDate,
@@ -45,11 +54,17 @@ const Objective = marketingSection({
   metric: text(1, 200),
   target: text(1, 300),
   briefGoal: marketingProse(600),
+  viewerAction: text(1, 200).optional(),
 });
 
 const Audience = marketingSection({
   description: marketingProse(800),
   customerQuote: text(1, 300),
+  awareness: marketingSection({
+    stage: z.enum(["unaware", "problem", "solution", "product",
+      "most-aware"]),
+    evidence: marketingProse(500),
+  }).optional(),
 });
 
 const Tension = marketingSection({
@@ -108,6 +123,23 @@ const Budget = marketingSection({
   cap: Money,
 });
 
+const MessageProof = z.strictObject({
+  message: text(1, 300),
+  proof: text(1, 300),
+});
+
+const RequiredAsset = z.strictObject({
+  kind: z.enum(["person", "product", "location", "footage"]),
+  item: text(1, 200),
+  holder: text(1, 200),
+});
+
+const ClaimSource = z.strictObject({
+  claim: text(1, 300),
+  source: text(1, 300),
+  limit: text(1, 300),
+});
+
 const Lines = z.array(text(1, 300)).min(1);
 
 /** The body of the creative brief, one key per section. */
@@ -117,8 +149,11 @@ export const MarketingCreativeBriefBody = z.strictObject({
   audience: Audience,
   tensionAndInsight: Tension,
   proposition: Proposition,
+  messagesAndProof: marketingTable(MessageProof, { min: 1 }).optional(),
   toneAndVoice: Tone,
   deliverables: marketingTable(Deliverable, { min: 1 }),
+  requiredAssets: marketingTable(RequiredAsset, { min: 1 }).optional(),
+  claimSources: marketingTable(ClaimSource, { min: 1 }).optional(),
   mandatories: Lines,
   noGos: Lines,
   calendar: Calendar,
@@ -142,8 +177,11 @@ export const MARKETING_CREATIVE_BRIEF_SECTIONS = {
   "Audience": "audience",
   "Tension and insight": "tensionAndInsight",
   "Proposition": "proposition",
+  "Supporting messages and proof points": "messagesAndProof",
   "Tone and voice": "toneAndVoice",
   "Deliverables": "deliverables",
+  "Required people, products, locations and footage": "requiredAssets",
+  "Claim sources and legal limits": "claimSources",
   "Mandatories": "mandatories",
   "No-gos": "noGos",
   "Calendar": "calendar",

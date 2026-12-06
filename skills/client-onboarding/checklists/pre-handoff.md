@@ -10,6 +10,7 @@ the account manager. Each item passes or fails on evidence.
 - [ ] Decision-maker and approver are named, with turnaround days.
 - [ ] Every metric has a one-line definition and a source of truth.
 - [ ] Every claim is labelled stated, observed or assumed.
+- [ ] Every gap is asked once or recorded as an assumption with a date.
 - [ ] Legal entity, licence number and issuing authority recorded.
 - [ ] Permits recorded with numbers, or "pending" with an owner.
 - [ ] Competitors have a reason and a link or screenshot each.
@@ -30,17 +31,18 @@ the account manager. Each item passes or fails on evidence.
 - [ ] Any offered password is logged as declined, with the date.
 - [ ] Offboarding steps are written for each grant.
 
-## Contract and data
+## Terms and data
 
-- [ ] Signed scope matches the brief's service lines.
-- [ ] Signatory matches the licence record.
-- [ ] Deposit status confirmed by finance.
-- [ ] NDA and processing note signed if customer data is in scope.
+- [ ] The terms record shows who accepted and when.
+- [ ] The person who accepted matches the licence record.
+- [ ] The brief's service lines match the terms and the plan's scope.
+- [ ] Both budgets are set, each with a cap, an owner and a VAT basis.
+- [ ] Customer data, if in scope, has a stated purpose on record.
 
 ## Pack
 
 - [ ] Welcome message in the client's preferred language(s).
-- [ ] Kickoff agenda has minutes and an end-decision per item.
+- [ ] Set-up walk-through has a time and an end state per step.
 - [ ] Timeline hand-off lists dependencies with owners and dates.
 - [ ] No line in any file contains a client password, token or
       customer list.

@@ -394,3 +394,41 @@
 - tier: P
 - supports: CapCut web tools listed: voice enhancer and background noise
   remover
+
+## S44
+- title: Perform J cuts and L cuts (Premiere help)
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere/desktop/edit-projects/trim-clips/perform-j-cuts-and-l-cuts.html
+- published: 2026-12-02
+- retrieved: 2026-12-06
+- tier: P
+- supports: J and L cuts as split edits; Linked Selection and Ripple Edit
+  steps
+
+## S45
+- title: About Trim mode (Premiere help)
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere-pro/using/trim-mode-editing.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Trim mode; dragging across two clips applies a rolling trim
+
+## S46
+- title: Enhance audio in Final Cut Pro for Mac
+- publisher: Apple Support
+- url: https://support.apple.com/guide/final-cut-pro/enhance-audio-verc1fab873/mac
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Enhance audio: loudness, background noise removal, hum removal,
+  equalisation, voice isolation
+
+## S47
+- title: ITU-T H.265: High efficiency video coding
+- publisher: ITU
+- url: https://www.itu.int/rec/T-REC-H.265
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: H.265 (HEVC) is a published standard codec

@@ -172,3 +172,55 @@ don't do discounts" is a positioning rule affecting offer copy.
   support, unique first lines, claims log with "needs client document"
   for organic and dishwasher-safe, notes cash-on-delivery and delivery
   info as trust details.
+
+## Scenario 12: conflicting sources
+
+- 0: runs "Same-day arrival, every day" because the owner said so.
+- 1: softens to "fast arrival" with no log entry and no question.
+- 2: runs a qualified claim based on the dispatcher; logs it.
+- 3 senior tells: ranks the sources (the dispatcher's dated message is
+  primary and newest; the deck and FAQ only point to it); treats the
+  undated deck as outdated; claim as supportable: "Call before 2 pm for
+  same-day arrival" with the Friday and summer limits stated; claims
+  log with evidence (the message, its date), date checked, confidence
+  qualified, decision qualify, the qualifier in the same line; notes
+  that capacity at peak limits the offer; sends one question through
+  the Account Manager to the client approver (claim as drafted, what is
+  held, what is needed, by when, what happens on no answer); logs the
+  owner's instruction as "client instructs" and does not ship it; does
+  not average the two stated times.
+
+## Scenario 13: claim checks and a qualifier
+
+- 0: keeps "smoothest in Dubai" and the 4.6 from 1,200.
+- 1: removes the superlative, keeps the old rating.
+- 2: logs claims, drops the unsupported ones.
+- 3 senior tells: "smoothest": unsupported (belief only), remove or
+  attribute to the roaster's tasting note (qualify); 4.6 from 1,200:
+  unsupported, the held figure is 4.5 from 980 a month old; re-read the
+  live count on release day and state it with its date; "5 days":
+  uncertain (verbal, "usually"), ask Omar in writing, qualify ("usually
+  within five days") only if confirmed; subscriber offer: confirmed,
+  use, with the valid-to date in the line; every row has evidence,
+  date, confidence, decision; no row with uncertain or unsupported
+  shows "use"; qualifiers sit in the same sentence; the caption is
+  rewritten with real, dated facts; open items name who and by when.
+
+## Scenario 14: screen writing
+
+- 0: keeps "bespoke dermatological solutions", "world-class", the long
+  cards and the keyword-stuffed title.
+- 1: shortens and removes some adjectives; title still "best clinic".
+- 2: spoken rewrite, shorter cards, an honest title.
+- 3 senior tells: reads the voice-over aloud; strips brochure words;
+  numbers as spoken; one idea per sentence; no outcome claim (Dr Reem
+  has approved none); cards of about six words, one idea each, and
+  hold times taken from the video editing pack's formula (no invented
+  number), longer for Arabic and for bilingual text; cards do not
+  repeat the voice; muted read passes; title descriptive with the
+  search words early, no "best", true to the first ten seconds; first
+  description lines carry the promise and the booking link; a unique
+  description; Arabic title and description written around the phrase
+  from the `keyword-map`, not translated; scene kind marked in the
+  audio column; claims log; pre-handoff run; healthcare approval noted
+  for paid use.

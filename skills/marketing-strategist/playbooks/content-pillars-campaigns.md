@@ -31,7 +31,11 @@ assets, approval limits.
    people), consideration (proof and education), conversion (offer),
    retention (use, community). A starting split for a small account is
    40 / 30 / 20 / 10, adjusted by the strategy's brand and activation
-   split. [judgment] Done when the split matches the strategy.
+   split. [judgment] Then plan size and type with
+   [content planning](../frameworks/content-planning.md) and label each
+   piece organic-first, paid-first or organic-only
+   ([organic and paid](../frameworks/organic-and-paid.md)). Done when
+   the split matches the strategy and every piece has a type.
 4. **Assign pillars to channels.** Use each channel's job from the
    [channel plan](journey-channel-plan.md); the same idea changes shape
    per channel. Done when no pillar sits in a channel with no

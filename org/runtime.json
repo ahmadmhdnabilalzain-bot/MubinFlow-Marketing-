@@ -11,6 +11,7 @@
     "operations-manager": "claude-sonnet-5-5",
     "copywriter": "claude-sonnet-5-5",
     "graphic-designer": "claude-sonnet-5-5",
+    "arabic-editor": "claude-opus-5-5",
     "social-media-manager": "claude-sonnet-5-5",
     "seo-specialist": "claude-sonnet-5-5",
     "ppc-specialist": "claude-sonnet-5-5",

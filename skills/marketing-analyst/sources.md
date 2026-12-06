@@ -711,3 +711,13 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Snapchat stats parameters and attribution windows
+
+## S212
+- title: Run A/B tests on your store listing
+- publisher: Play Console Help (Google)
+- url: https://support.google.com/googleplay/android-developer/answer/12053285
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: a result below the minimum detectable effect is a draw;
+  one asset tested at a time

@@ -13,7 +13,9 @@ DR from the DaVinci Resolve 19.1 Reference Manual, February 2025 [S32];
 CC from CapCut's help page of January 2026, its desktop guide of
 November 2026, its speed-curve page and its help centre
 [S33][S34][S42][S43]; FCP from Apple's Final Cut Pro User Guide
-contents (no date shown) [S35]. A name here is a topic or control the
+contents (no date shown) [S35] and its Enhance audio page [S46]; PP also
+from Adobe's J and L cut page (updated 2 December 2026) and Trim mode page
+[S44][S45]. A name here is a topic or control the
 maker's page names. Where a page did not name a control, the line says
 `[unverified]`. Menu paths and key commands change between versions: a
 person checks the live application. Verified: 2026-12-06.
@@ -40,7 +42,8 @@ person checks the live application. Verified: 2026-12-06.
 
 ## J and L cuts (split edits)
 
-- PP: "Perform J cuts and L cuts". [S31]
+- PP: "Perform J cuts and L cuts": turn off Linked Selection, then use
+  the Ripple Edit tool. [S44]
 - DR: split edits are in the manual. [S32]
 - CC: `[unverified]`
 - FCP: "Create split edits". [S35]
@@ -79,10 +82,9 @@ person checks the live application. Verified: 2026-12-06.
 - CC: the desktop Audio tab names a voice changer [S34]; the help
   centre lists a Voice enhancer and a Background noise remover as web
   tools [S43]; desktop equivalents are `[unverified]`.
-- FCP: "Enhance audio", "Match audio", audio effects. [S35] Its
-  options (loudness, noise and hum removal, equalisation, voice
-  isolation) are `[unverified]`: the deep page redirected to the guide's
-  contents when fetched.
+- FCP: "Enhance audio" (Loudness, Background Noise Removal, Hum Removal at
+  50 or 60 Hz, Equalization, Voice Isolation; the last two are switched
+  on manually), "Match audio", audio effects. [S46][S35]
 
 ## EQ and compression
 

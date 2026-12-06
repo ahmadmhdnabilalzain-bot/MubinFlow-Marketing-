@@ -38,7 +38,7 @@ Numbers are starting points. [judgment]
 - Options: shrink the font; shorten the name; wrap to extra lines.
 - Senior: ask the client for the form of the name the person uses
   publicly and use it in both scripts, keep the card at four lines, keep
-  Arabic at about 15 per cent above Latin, never go below the minimum
+  the Arabic size at the guidelines' ratio, never go below the minimum
   sizes, and end the hold before the cut. The Arabic lettering and the
   spelling are `person to confirm`. Why: a shrunk name falls below
   readable size, and extra lines break the four-line limit

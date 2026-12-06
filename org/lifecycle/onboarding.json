@@ -6,6 +6,7 @@
     "client-brief",
     "access-checklist",
     "onboarding-pack",
+    "arabic-brand-sheet",
     "resource-confirmation"
   ],
   "artifacts": {
@@ -37,6 +38,13 @@
       ],
       "cadence": "once",
       "clientApproval": "none",
+      "release": true,
+      "releasedBy": "person"
+    },
+    "arabic-brand-sheet": {
+      "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
+      "cadence": "once",
+      "clientApproval": "always",
       "release": true,
       "releasedBy": "person"
     },
