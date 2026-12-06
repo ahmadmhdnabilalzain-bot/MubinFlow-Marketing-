@@ -90,7 +90,7 @@ export async function boostAction(h: WorkerHost, n: number,
     classId: "spend-extra-for-tests", agent: "cro-specialist",
     platform: "meta-ads", carriesArabic: false, amount,
     payload: { type: "boost", ref: post.id,
-      hash: marketingPayloadHash("boost", body) },
+      hash: marketingPayloadHash("boost", body, amount) },
     allowedBy: { by: "person", release: uid(900) }, dueAt: DUE, ...more });
   const r = await h.s.create(h.client, "action", a);
   if (!r.ok) throw new Error(r.message);

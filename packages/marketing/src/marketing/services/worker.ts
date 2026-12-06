@@ -58,51 +58,63 @@ const Confirm = z.strictObject({ client: MarketingClientId, action: Id });
 const no = (code: MarketingWorkerCode, message: string) =>
   marketingRefuse(code, message);
 
+type Deps = MarketingWorkerDeps;
+type Seen = { c: NonNullable<Awaited<ReturnType<
+  typeof marketingWorkerToday>>>; clients: string[] };
+
+async function view(deps: Deps, retry: readonly number[]):
+Promise<Seen | undefined> {
+  const [c, all] = await Promise.all([marketingWorkerToday(deps, retry),
+    deps.store.operatorViewClientIds()]);
+  return c && all.ok ? { c, clients: all.clients } : undefined;
+}
+
+async function runAll(deps: Deps, cap: MarketingWorkerCapability,
+  retry: readonly number[]) {
+  const v = await view(deps, retry);
+  if (!v) return no("unavailable", "no clock or clients");
+  const appDone = await marketingWorkerShared(deps, v.clients);
+  const results: MarketingWorkerResult[] = [];
+  for (const client of await marketingWorkerOrder(deps, v.clients)) {
+    results.push(...await marketingWorkerOne(v.c, cap, client, appDone));
+  }
+  return marketingOk({ results });
+}
+
+async function runOneClient(deps: Deps, cap: MarketingWorkerCapability,
+  retry: readonly number[], client: string) {
+  const v = await view(deps, retry);
+  if (!v) return no("unavailable", "no clock or clients");
+  const appDone = await marketingWorkerShared(deps, v.clients);
+  return marketingOk({ results: await marketingWorkerOne(v.c, cap,
+    client, appDone) });
+}
+
 /** Makes the worker. Only the host passes it the capability. */
 export function marketingWorker(
   deps: MarketingWorkerDeps, cap: MarketingWorkerCapability,
   options: MarketingWorkerOptions = {},
 ): MarketingWorker {
-  const retryMinutes = options.retryMinutes ?? RETRY;
+  const retry = options.retryMinutes ?? RETRY;
   const may = () => marketingHolds(cap, "worker");
-  const view = async () => {
-    const [c, all] = await Promise.all([
-      marketingWorkerToday(deps, retryMinutes),
-      deps.store.operatorViewClientIds()]);
-    return c && all.ok ? { c, clients: all.clients } : undefined;
-  };
   return {
     runDue: async (input) => {
       const p = marketingParse(Run, input, "invalid-input");
       if (!p.ok) return p;
-      if (!may()) return no("not-permitted", "no worker capability");
-      const v = await view();
-      if (!v) return no("unavailable", "no clock or clients");
-      const appDone = await marketingWorkerShared(deps, v.clients,
-        v.c.today);
-      const results: MarketingWorkerResult[] = [];
-      for (const client of await marketingWorkerOrder(deps, v.clients)) {
-        results.push(...await marketingWorkerOne(v.c, cap, client,
-          appDone));
-      }
-      return marketingOk({ results });
+      return may() ? runAll(deps, cap, retry)
+        : no("not-permitted", "no worker capability");
     },
     runClient: async (input) => {
       const p = marketingParse(Client, input, "invalid-input");
       if (!p.ok) return p;
-      if (!may()) return no("not-permitted", "no worker capability");
-      const v = await view();
-      if (!v) return no("unavailable", "no clock or clients");
-      const appDone = await marketingWorkerShared(deps, v.clients,
-        v.c.today);
-      return marketingOk({ results: await marketingWorkerOne(v.c, cap,
-        p.value.client, appDone) });
+      return may() ? runOneClient(deps, cap, retry, p.value.client)
+        : no("not-permitted", "no worker capability");
     },
     confirmHolder: async (input) => {
       const p = marketingParse(Confirm, input, "invalid-input");
       if (!p.ok) return p;
       if (!may()) return no("not-permitted", "no worker capability");
-      const c = await marketingWorkerToday(deps, retryMinutes);
+      const c = await marketingWorkerToday(deps, retry);
       if (!c) return no("unavailable", "no clock");
       return marketingWorkerConfirm(c, p.value.client, p.value.action);
     },

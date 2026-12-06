@@ -36,7 +36,7 @@ describe("review focus: acting once", () => {
       let failed = 0;
       const store = { ...h.host.ports.store,
         transaction: async (...x: [string, never]) => {
-          if (failed++ === 0) {
+          if (failed++ === 1) {
             return { ok: false, code: "transaction-failed",
               message: "the process died" };
           }
@@ -121,13 +121,14 @@ describe("review focus: money", () => {
 describe("review focus: a campaign starts paused", () => {
   async function created() {
     const h = await workerHost();
+    await setBudget(h, "2000.00");
     const spec = fx("campaign-spec", h.client, { id: uid(30) });
     await h.s.create(h.client, "campaign-spec", spec);
     const make = fx("action", h.client, { id: uid(31),
       idempotencyKey: "key-make-1", classId: "auto-create-ads-or-targeting",
       agent: "ppc-specialist", platform: "meta-ads", carriesArabic: false,
       amount: "400.00", payload: { type: "campaign", ref: spec.id,
-        hash: marketingPayloadHash("campaign", spec) },
+        hash: marketingPayloadHash("campaign", spec, "400.00") },
       allowedBy: { by: "person", release: uid(900) }, dueAt: DUE });
     await h.s.create(h.client, "action", make);
     await release(h, 901, [make]);
@@ -141,9 +142,9 @@ describe("review focus: a campaign starts paused", () => {
     return fx("action", h.client, { id: uid(n),
       idempotencyKey: `key-go-${n}`, classId: "launch-or-unpause-campaign",
       agent: "ppc-specialist", platform: "meta-ads", carriesArabic: false,
-      amount: "0.00", item: { type: "campaign", id: campaign.id },
+      amount: "400.00", item: { type: "campaign", id: campaign.id },
       payload: { type: "activate", ref: campaign.id,
-        hash: marketingPayloadHash("activate", body) },
+        hash: marketingPayloadHash("activate", body, "400.00") },
       allowedBy: { by: "person", release: uid(900) }, dueAt: DUE, ...more });
   };
   it("creates it paused, and starts it only by its own released action",
@@ -160,7 +161,7 @@ describe("review focus: a campaign starts paused", () => {
       await release(h, 902, [other]); // names the other action only
       h.host.test.clock.advance(MIN);
       const r = out(await run(h));
-      expect(r).toEqual(["done"]);
+      expect(r.sort()).toEqual(["done", "held:no-release"]);
       expect(h.conn.campaignState(campaign.id)).toBe("active");
       expect((await stored(h, go.id)).state).toBe("held");
     });
@@ -187,12 +188,12 @@ describe("the other operations", () => {
         allowedBy: { by: "person", release: uid(900) }, ...more });
       const a = mk(51, { classId: "upload-audience-or-outcomes-to-ad-platform",
         payload: { type: "audience", ref: aud.id,
-          hash: marketingPayloadHash("audience", aud) } });
+          hash: marketingPayloadHash("audience", aud, undefined) } });
       const body = { platform: "meta-ads", amount: "100.00" };
       const b = mk(52, { classId: "spend-above-client-budget",
         agent: "managing-director", carriesArabic: false,
         amount: "100.00", payload: { type: "account-limit", ref: uid(53),
-          hash: marketingPayloadHash("account-limit", body) } });
+          hash: marketingPayloadHash("account-limit", body, "100.00") } });
       for (const x of [a, b]) await h.s.create(h.client, "action", x);
       await release(h, 901, [a, b]);
       expect(out(await run(h)).sort()).toEqual(["done", "done"]);
@@ -218,7 +219,7 @@ describe("the other operations", () => {
         agent: "ppc-specialist", platform: "meta-ads", dueAt: DUE,
         item: { type: "campaign", id: c.id },
         payload: { type: "pause", ref: c.id,
-          hash: marketingPayloadHash("pause", body) },
+          hash: marketingPayloadHash("pause", body, undefined) },
         allowedBy: { by: "protective" } });
       await h.s.create(h.client, "action", stop);
       const g = await h.s.get(h.client, "switch", h.client) as any;

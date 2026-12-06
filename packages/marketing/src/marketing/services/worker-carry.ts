@@ -1,104 +1,118 @@
-// Carries one judged action out: the connector is called once with
-// the action's own key and the worker capability, and the answer
-// decides how the turn ends.
+// Carries one judged and claimed action out: the connector is called
+// once with the action's own key and the worker capability, its answer
+// is parsed at the door, and the answer decides how the turn ends.
+import { z } from "zod";
+import { MarketingPlatformCampaign } from "@payroll/contract";
 import type { MarketingAction } from "@payroll/contract";
+import {
+  marketingRateLimitWait, marketingRetryWait,
+} from "@payroll/engine/marketing";
 import type { MarketingWorkerCapability } from "../ports";
 import {
   marketingWorkerFinish, type MarketingWorkerCtx,
   type MarketingWorkerResult,
 } from "./worker-finish";
-import { marketingWorkerBump } from "./worker-store";
+import type { MarketingWorkerReserve } from "./worker-store";
 import type { MarketingWorkerPayload } from "./worker-payload";
 
 type Lease = { action: MarketingAction; version: number };
-type Ans = { ok: true; [k: string]: unknown }
-  | { ok: false; code: string; message?: string; [k: string]: unknown };
+type Fail = { ok: false; code: string; wait?: unknown };
 
 const MINUTE = 60_000;
-const SOON = 15;
 const REFUSED = ["invalid-input", "client-mismatch", "not-found"];
+const KNOWN = ["invalid-input", "not-permitted", "operation-not-offered",
+  "not-linked", "client-mismatch", "not-found", "idempotency-conflict",
+  "rate-limited", "token-lapsed", "platform-error"];
+
+const Good = z.looseObject({ ok: z.literal(true) });
+const Id = z.string().min(1).max(200);
+const SHAPE = {
+  publish: Good.extend({ platformPostId: Id,
+    status: z.enum(["published", "awaiting-holder-confirmation"]) }),
+  campaign: Good.extend({ campaign: MarketingPlatformCampaign }),
+  audience: Good.extend({ platformAudienceId: Id }),
+  plain: Good,
+};
+const Bad = z.looseObject({ ok: z.literal(false),
+  code: z.string().min(1).max(60), retryAfterSeconds: z.unknown().optional() });
+
+function shapeOf(p: MarketingWorkerPayload) {
+  return p.op === "publish" ? SHAPE.publish
+    : p.op === "createAudience" ? SHAPE.audience
+      : ["createCampaign", "activate", "pause"].includes(p.op)
+        ? SHAPE.campaign : SHAPE.plain;
+}
 
 async function call(c: MarketingWorkerCtx, cap: MarketingWorkerCapability,
-  a: MarketingAction, p: MarketingWorkerPayload, total: string):
-Promise<Ans> {
+  a: MarketingAction, p: MarketingWorkerPayload, total: string) {
   const k = { idempotencyKey: a.idempotencyKey }, cn = c.deps.connector;
   const platform = a.platform!;
-  try {
-    switch (p.op) {
-      case "publish": return await cn.publish(cap, a.client,
-        { ...k, post: p.post });
-      case "createCampaign": return await cn.createCampaign(cap, a.client,
-        { ...k, spec: p.spec });
-      case "createAudience": return await cn.createAudience(cap, a.client,
-        { ...k, audience: p.audience });
-      case "activate": return await cn.activate(cap, a.client,
-        { ...k, campaignId: p.campaign.id });
-      case "pause": return await cn.pause(cap, a.client,
-        { ...k, campaignId: p.campaign.id });
-      case "boost": return await cn.boost(cap, a.client, { ...k, platform,
-        platformPostId: p.platformPostId, amount: p.amount,
-        total });
-      case "setAccountLimit": return await cn.setAccountLimit(cap,
-        a.client, { ...k, platform, amount: p.amount });
-    }
-  } catch {
-    return { ok: false, code: "platform-error", message: "the call threw" };
+  switch (p.op) {
+    case "publish": return cn.publish(cap, a.client, { ...k, post: p.post });
+    case "createCampaign": return cn.createCampaign(cap, a.client,
+      { ...k, spec: p.spec });
+    case "createAudience": return cn.createAudience(cap, a.client,
+      { ...k, audience: p.audience });
+    case "activate": return cn.activate(cap, a.client,
+      { ...k, campaignId: p.campaign.id });
+    case "pause": return cn.pause(cap, a.client,
+      { ...k, campaignId: p.campaign.id });
+    case "boost": return cn.boost(cap, a.client, { ...k, platform,
+      platformPostId: p.platformPostId, amount: p.amount, total });
+    case "setAccountLimit": return cn.setAccountLimit(cap, a.client,
+      { ...k, platform, amount: p.amount });
   }
+}
+
+/** The platform's answer, parsed: data of the right shape, or a failure
+ * with a code from a closed list. A throw or rubbish is a platform error. */
+async function answered(c: MarketingWorkerCtx,
+  cap: MarketingWorkerCapability, a: MarketingAction,
+  p: MarketingWorkerPayload, total: string):
+Promise<{ ok: true; data: Record<string, unknown> } | Fail> {
+  let raw: unknown;
+  try {
+    raw = await call(c, cap, a, p, total);
+  } catch {
+    return { ok: false, code: "platform-error" };
+  }
+  const bad = Bad.safeParse(raw);
+  if (bad.success) {
+    const code = KNOWN.includes(bad.data.code) ? bad.data.code
+      : "platform-error";
+    return { ok: false, code, wait: bad.data.retryAfterSeconds };
+  }
+  const good = shapeOf(p).safeParse(raw);
+  if (!good.success) return { ok: false, code: "platform-error" };
+  const { ok: _ok, ...data } = good.data;
+  return { ok: true, data };
 }
 
 function later(c: MarketingWorkerCtx, minutes: number): string {
   return new Date(Date.parse(c.now) + minutes * MINUTE).toISOString();
 }
 
-async function failed(c: MarketingWorkerCtx, lease: Lease,
-  r: Extract<Ans, { ok: false }>): Promise<MarketingWorkerResult> {
+async function failed(c: MarketingWorkerCtx, lease: Lease, r: Fail,
+  giving: MarketingWorkerReserve | undefined):
+Promise<MarketingWorkerResult> {
   const a = lease.action, code = r.code;
+  const g = giving ? { giving } : {};
   if (code === "rate-limited") {
-    // contract: missing. A refusal carries no time to wait.
-    const secs = Number(r["retryAfterSeconds"]);
-    const mins = Number.isFinite(secs) && secs > 0 ? secs / 60 : SOON;
     return marketingWorkerFinish(c, lease, { outcome: "put-back", code,
-      dueAt: later(c, mins) });
+      dueAt: later(c, marketingRateLimitWait(r.wait)), ...g });
   }
   if (code === "platform-error") {
-    const n = a.attempts + 1, wait = c.retryMinutes[n - 1];
-    return wait === undefined
+    const n = a.attempts + 1, wait = marketingRetryWait(n, c.retryMinutes);
+    return wait === null
       ? marketingWorkerFinish(c, lease, { outcome: "held", attempts: n,
-        code: "retries-exhausted", tell: true })
+        code: "retries-exhausted", tell: true, ...g })
       : marketingWorkerFinish(c, lease, { outcome: "put-back", code,
-        attempts: n, dueAt: later(c, wait) });
+        attempts: n, dueAt: later(c, wait), ...g });
   }
   const lapsed = code === "token-lapsed" || code === "not-linked";
-  return marketingWorkerFinish(c, lease, { code, tell: true,
+  return marketingWorkerFinish(c, lease, { code, tell: true, ...g,
     outcome: REFUSED.includes(code) ? "refused" : "held",
     ...(lapsed ? { persons: ["client", "operator"] as const } : {}) });
-}
-
-function usageFor(c: MarketingWorkerCtx, a: MarketingAction,
-  basis: string, u: Parameters<typeof marketingWorkerBump>[0] | undefined,
-  day: string) {
-  return basis === "standing" && u
-    ? { usage: marketingWorkerBump(u, a.amount, day) } : {};
-}
-
-/** Calls the connector for a judged action and ends its turn. */
-export async function marketingWorkerCarry(
-  c: MarketingWorkerCtx, cap: MarketingWorkerCapability, lease: Lease,
-  p: MarketingWorkerPayload, run: { basis: string; today: string;
-    budget: string | undefined;
-    usage: Parameters<typeof marketingWorkerBump>[0] | undefined },
-): Promise<MarketingWorkerResult> {
-  const a = lease.action;
-  // The platform's own ceiling for a boost is the period's budget, which
-  // the engine has already checked the action against.
-  const r = await call(c, cap, a, p, run.budget ?? a.amount ?? "0.00");
-  if (!r.ok) return failed(c, lease, r);
-  const { ok: _ok, ...data } = r;
-  const u = usageFor(c, a, run.basis, run.usage, run.today);
-  const writes = { ...u, ...marketingWorkerWrites(p, data) };
-  const awaiting = data["status"] === "awaiting-holder-confirmation";
-  return marketingWorkerFinish(c, lease, { attempts: a.attempts + 1,
-    outcome: awaiting ? "awaiting-holder" : "done", answer: data, writes });
 }
 
 /** The records a carried-out action changes beside itself. */
@@ -113,4 +127,21 @@ function marketingWorkerWrites(p: MarketingWorkerPayload,
   const campaign = data["campaign"];
   const wants = ["createCampaign", "activate", "pause"].includes(p.op);
   return wants && campaign ? { campaign: campaign as never } : {};
+}
+
+/** Calls the connector for a claimed action and ends its turn. The
+ * platform's own ceiling for a boost is the period's budget, which the
+ * engine has already checked the action against. */
+export async function marketingWorkerCarry(
+  c: MarketingWorkerCtx, cap: MarketingWorkerCapability, lease: Lease,
+  p: MarketingWorkerPayload, run: { budget: string | undefined;
+    reserve: MarketingWorkerReserve | undefined },
+): Promise<MarketingWorkerResult> {
+  const a = lease.action;
+  const r = await answered(c, cap, a, p, run.budget ?? a.amount ?? "0.00");
+  if (!r.ok) return failed(c, lease, r, run.reserve);
+  const awaiting = r.data["status"] === "awaiting-holder-confirmation";
+  return marketingWorkerFinish(c, lease, { attempts: a.attempts + 1,
+    outcome: awaiting ? "awaiting-holder" : "done", answer: r.data,
+    writes: marketingWorkerWrites(p, r.data) });
 }

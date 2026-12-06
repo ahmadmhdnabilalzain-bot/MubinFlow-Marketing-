@@ -26,14 +26,14 @@ export function marketingWorkerSpend(f: MarketingWorkerFacts) {
       totalEnforced: c.totalEnforced })), entries: f.entries };
 }
 
-/** Actions of a platform carried out on the given day, by day done. */
-export function marketingWorkerDoneOn(
+/** The instants the platform's actions were carried out. */
+export function marketingWorkerDoneAt(
   actions: readonly { platform?: string | undefined; state: string;
     answerData?: unknown; dueAt: string }[],
-  platform: string, day: string,
-): number {
+  platform: string,
+): string[] {
   return actions.filter((a) => a.platform === platform
-    && a.state === "done" && marketingGulfDate(doneAt(a)) === day).length;
+    && a.state === "done").map(doneAt);
 }
 
 /** When the client's last action was carried out, or nothing. */

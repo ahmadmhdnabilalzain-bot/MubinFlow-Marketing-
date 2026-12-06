@@ -36,6 +36,34 @@ export function marketingWorkerBump(
     { day, count: was + 1 }] };
 }
 
+/** A claim on usage, to be given back if the action is not carried out. */
+export type MarketingWorkerReserve = {
+  record: string; amount: string | undefined; day: string;
+};
+
+/** The usage of a record with one action's amount and count taken off. */
+export function marketingWorkerUnbump(
+  u: MarketingStandingUsage, amount: string | undefined, day: string,
+): MarketingStandingUsage {
+  const left = Math.max(0, marketingFilsOf(u.amountSpent)
+    - marketingFilsOf(amount ?? "0.00"));
+  const was = u.actionsPerDay.find((d) => d.day === day)?.count ?? 0;
+  const days = u.actionsPerDay.filter((d) => d.day !== day);
+  return { ...u, amountSpent: marketingMoneyFrom(left),
+    actionsPerDay: was > 1 ? [...days, { day, count: was - 1 }] : days };
+}
+
+async function giveBack(tx: MarketingStoreOps, client: string,
+  r: MarketingWorkerReserve): Promise<boolean> {
+  const list = await tx.list(client, "standing-usage",
+    (u) => u.record === r.record && u.actionsPerDay.some((d) =>
+      d.day === r.day));
+  const at = list.ok ? list.records[0] : undefined;
+  if (!at) return true;
+  const back = marketingWorkerUnbump(at.record, r.amount, r.day);
+  return (await tx.replace(client, "standing-usage", back, at.version)).ok;
+}
+
 async function writes(tx: MarketingStoreOps, client: string,
   w: MarketingWorkerWrites): Promise<boolean> {
   const ok: boolean[] = [];
@@ -68,6 +96,7 @@ export async function marketingWorkerSettle(
   lease: { action: MarketingAction; version: number },
   next: MarketingWorkerNext, w: MarketingWorkerWrites = {},
   from: MarketingAction["state"] = "leased",
+  giving?: MarketingWorkerReserve,
 ): Promise<boolean> {
   const r = await deps.store.transaction(client, async (tx) => {
     const cur = await tx.get(client, "action", lease.action.id);
@@ -80,7 +109,8 @@ export async function marketingWorkerSettle(
       ...(next.dueAt ? { dueAt: next.dueAt } : {}),
       answerData: next.answer as never };
     const put = await tx.replace(client, "action", rec, cur.version);
-    if (!put.ok || !await writes(tx, client, w)) {
+    const back = giving ? await giveBack(tx, client, giving) : true;
+    if (!put.ok || !back || !await writes(tx, client, w)) {
       return marketingRefuse("transaction-failed", "a write was refused");
     }
     return marketingOk();

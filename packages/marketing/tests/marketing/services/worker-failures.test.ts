@@ -40,8 +40,8 @@ describe("a platform that says no", () => {
     const op = await h.host.ports.notify.list(h.client,
       { kind: "operator" }) as any;
     expect(op.items.map((i: any) => i.refersTo[1])).toEqual(["token-lapsed"]);
-    h.host.test.clock.advance(60 * MIN);
-    expect((await run(h) as any).results).toEqual([]);
+    h.host.test.clock.advance(60 * MIN); // the link is judged again
+    expect(out(await run(h))).toEqual(["done"]);
   });
   it("retries a platform error on a schedule, then holds it", async () => {
     const { h, a } = await ready([5, 10]);

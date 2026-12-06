@@ -14,7 +14,8 @@ type Kind = "to-release" | "failure-notice" | "to-read" | "operator-advice";
 const CLIENT_AND_OPERATOR = ["connection-not-linked", "token-lapsed",
   "not-linked", "retries-exhausted", "platform-error", "revoked"];
 const CLIENT_ONLY = ["above-budget", "record-limit", "level-zero",
-  "replies-not-agents", "awaiting-holder", "total-not-enforced"];
+  "replies-not-agents", "awaiting-holder", "total-not-enforced",
+  "expired"];
 
 /** Whom to tell of a code, and with what kind of item. */
 export function marketingWorkerWhom(
@@ -27,7 +28,7 @@ export function marketingWorkerWhom(
     return { persons: ["client", "operator"], kind: "failure-notice" };
   }
   if (CLIENT_ONLY.includes(code)) {
-    const kind = code === "awaiting-holder" || code === "level-zero"
+    const kind = ["awaiting-holder", "level-zero", "expired"].includes(code)
       ? "to-read" : "failure-notice";
     return { persons: ["client"], kind };
   }

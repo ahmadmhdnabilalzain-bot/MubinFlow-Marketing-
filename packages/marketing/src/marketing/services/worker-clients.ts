@@ -3,8 +3,9 @@
 import type { MarketingAction } from "@payroll/contract";
 import { marketingWorkerLease, marketingWorkerRunLeased }
   from "./worker-run";
+import { marketingWorkerSweep } from "./worker-sweep";
 import type { MarketingWorkerCtx } from "./worker-finish";
-import { marketingWorkerDoneOn, marketingWorkerLastServed }
+import { marketingWorkerDoneAt, marketingWorkerLastServed }
   from "./worker-spend";
 import type { MarketingWorkerDeps } from "./worker-tell";
 import type { MarketingWorkerCapability } from "../ports";
@@ -14,8 +15,9 @@ export type MarketingWorkerToday = MarketingWorkerCtx & { today: string };
 
 async function actionsOf(deps: MarketingWorkerDeps, client: string):
 Promise<MarketingAction[]> {
-  const r = await deps.store.list(client, "action");
-  return r.ok ? r.records.map((x) => x.record) : [];
+  const r = await deps.store.list(client, "action")
+    .catch(() => undefined);
+  return r?.ok ? r.records.map((x) => x.record) : [];
 }
 
 /** The instant and the Gulf date, or nothing when the clock fails. */
@@ -28,16 +30,15 @@ export async function marketingWorkerToday(
     today: d.date } : undefined;
 }
 
-/** Actions done today for each platform, over all clients. */
+/** When each platform's actions were carried out, over all clients. */
 export async function marketingWorkerShared(
-  deps: MarketingWorkerDeps, clients: string[], today: string,
-): Promise<Record<string, number>> {
-  const done: Record<string, number> = {};
+  deps: MarketingWorkerDeps, clients: string[],
+): Promise<Record<string, string[]>> {
+  const done: Record<string, string[]> = {};
   for (const c of clients) {
-    for (const a of await actionsOf(deps, c)) {
-      if (!a.platform) continue;
-      done[a.platform] = (done[a.platform] ?? 0)
-        + marketingWorkerDoneOn([a], a.platform, today);
+    const all = await actionsOf(deps, c);
+    for (const p of new Set(all.flatMap((a) => a.platform ?? []))) {
+      done[p] = [...done[p] ?? [], ...marketingWorkerDoneAt(all, p)];
     }
   }
   return done;
@@ -53,13 +54,29 @@ export async function marketingWorkerOrder(
     || x[0].localeCompare(y[0])).map((x) => x[0]);
 }
 
-/** Leases and runs one client's due actions. */
+/** The clients being run now, by any worker in this process: one run
+ * per client at a time. */
+// contract: missing. The Store has no lease on a client's run, so this
+// holds only within one process; the claim step guards the rest.
+const RUNNING = new Set<string>();
+
+/** Sweeps, leases and runs one client's due actions. A client another
+ * worker is running is skipped. */
 export async function marketingWorkerOne(
   c: MarketingWorkerToday, cap: MarketingWorkerCapability, client: string,
-  appDone: Record<string, number>,
+  appDone: Record<string, string[]>,
 ) {
-  const l = await marketingWorkerLease(c, client);
-  if (!l.ok || l.leased.length === 0) return [];
-  return marketingWorkerRunLeased(c, cap, client, c.today, l.leased,
-    appDone);
+  if (RUNNING.has(client)) return [];
+  RUNNING.add(client);
+  try {
+    const swept = await marketingWorkerSweep(c, client);
+    const l = await marketingWorkerLease(c, client);
+    if (!l.ok || l.leased.length === 0) return swept;
+    return [...swept, ...await marketingWorkerRunLeased(c, cap, client,
+      c.today, l.leased, appDone)];
+  } catch {
+    return [];
+  } finally {
+    RUNNING.delete(client);
+  }
 }

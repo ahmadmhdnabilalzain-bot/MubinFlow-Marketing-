@@ -1,36 +1,24 @@
 // Puts the facts in the shapes the engine's due and batch functions
 // take. No rule is decided here: the engine answers.
-import {
-  MARKETING_ACTION_CLASSES, type MarketingAction,
-  type MarketingCapability,
-} from "@payroll/contract";
+import type { MarketingAction } from "@payroll/contract";
 import type {
   MarketingBatchInput, MarketingDueInput,
 } from "@payroll/engine/marketing";
+import { marketingQuotaCount } from "@payroll/engine/marketing";
 import {
-  marketingWorkerDoneOn, marketingWorkerLastServed, marketingWorkerSpend,
+  marketingWorkerDoneAt, marketingWorkerLastServed, marketingWorkerSpend,
 } from "./worker-spend";
 import type { MarketingWorkerFacts } from "./worker-facts";
 import { marketingWorkerFlags as flagsOf } from "./worker-facts";
+export { quotaFor as marketingWorkerQuota };
 
-const PER_DAY = { minute: 1440, hour: 24, day: 1, month: 1 } as const;
-
-/** A quota as the most one client may use in a day. */
-// engine: missing. How a per-minute, hour or month quota becomes a
-// daily limit is a rule; the engine has none, so this is the plain
-// reading: minutes and hours scale up, a month's whole stays a day's.
-function perDay(c: MarketingCapability): number | undefined {
-  return c.quota ? c.quota.amount * PER_DAY[c.quota.per] : undefined;
-}
-
-function least(rows: number[]): number | undefined {
-  return rows.length === 0 ? undefined : Math.min(...rows);
-}
-
-function limitFor(f: MarketingWorkerFacts, platform: string,
-  by: "account" | "application"): number | undefined {
-  return least(f.capabilities.filter((c) => c.platform === platform
-    && c.quota?.heldBy === by).map((c) => perDay(c)!));
+/** The tightest quota a platform states, held by the account or by
+ * the application: its limit and the window it is counted over. */
+function quotaFor(f: MarketingWorkerFacts, platform: string,
+  by: "account" | "application") {
+  const rows = f.capabilities.filter((c) => c.platform === platform
+    && c.quota?.heldBy === by).map((c) => c.quota!);
+  return rows.sort((a, b) => a.amount - b.amount)[0];
 }
 
 /** The platforms the actions act on. */
@@ -41,7 +29,7 @@ function platformsOf(actions: readonly MarketingAction[]) {
 /** The input of the engine's due function for one client's leased set. */
 export function marketingWorkerDueInput(
   f: MarketingWorkerFacts, now: string, leased: readonly MarketingAction[],
-  appDone: Readonly<Record<string, number>>,
+  appDone: Readonly<Record<string, string[]>>,
 ): MarketingDueInput {
   const ps = platformsOf(leased);
   const spend = marketingWorkerSpend(f);
@@ -53,14 +41,15 @@ export function marketingWorkerDueInput(
     connections: f.connections.map((c) => ({ client: f.client,
       platform: c.platform, state: c.state })),
     daily: ps.flatMap((p) => {
-      const limit = limitFor(f, p, "account");
-      return limit === undefined ? [] : [{ client: f.client, platform: p,
-        limit, doneToday: marketingWorkerDoneOn(f.actions, p, f.today) }];
+      const q = quotaFor(f, p, "account");
+      return q === undefined ? [] : [{ client: f.client, platform: p,
+        limit: q.amount, doneToday: marketingQuotaCount(q.per, now,
+          marketingWorkerDoneAt(f.actions, p)) }];
     }),
     shared: ps.flatMap((p) => {
-      const limit = limitFor(f, p, "application");
-      return limit === undefined ? [] : [{ platform: p,
-        remaining: Math.max(0, limit - (appDone[p] ?? 0)) }];
+      const q = quotaFor(f, p, "application");
+      return q === undefined ? [] : [{ platform: p, remaining: Math.max(0,
+        q.amount - marketingQuotaCount(q.per, now, appDone[p] ?? [])) }];
     }),
     lastServed: last ? [{ client: f.client, at: last }] : [],
     usage: f.usage, ...(spend ? { spend } : {}) } as MarketingDueInput;
@@ -106,10 +95,3 @@ export function marketingWorkerBatchInput(
           ...(record ? { record } : {}) } };
     }) };
 }
-
-/** True when a class is protective: it may run even at level 0. */
-export function marketingWorkerProtective(a: MarketingAction): boolean {
-  return MARKETING_ACTION_CLASSES.find((c) => c.id === a.classId)?.kind
-    === "protective";
-}
-

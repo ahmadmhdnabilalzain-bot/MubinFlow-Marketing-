@@ -1,28 +1,31 @@
-// One client's run: lease what is due, read the facts afresh, ask
-// the engine what may go, carry out only that, in its order.
+// One client's run: sweep, lease what is due, read the facts afresh,
+// ask the engine what may go, then for each action in the engine's
+// order read the level and link again, claim, call and store. No
+// failure inside one action ends the run.
 import {
   MARKETING_ACTION_CLASSES, type MarketingAction,
 } from "@payroll/contract";
 import {
-  marketingDue, marketingMayCarryOutBatch,
+  marketingDue, marketingLevelStops, marketingMayCarryOutBatch,
 } from "@payroll/engine/marketing";
 import type { MarketingWorkerCapability } from "../ports";
 import { marketingWorkerCarry } from "./worker-carry";
+import { marketingWorkerClaim } from "./worker-claim";
 import {
   marketingWorkerFinish, type MarketingWorkerCtx,
   type MarketingWorkerResult,
 } from "./worker-finish";
 import {
   marketingWorkerBatchInput, marketingWorkerDueInput,
-  marketingWorkerProtective,
 } from "./worker-judge";
 import {
   marketingWorkerFacts, type MarketingWorkerFacts,
 } from "./worker-facts";
-import { marketingWorkerPayload, type MarketingWorkerPayload }
-  from "./worker-payload";
+import {
+  marketingWorkerAlready, marketingWorkerPayload,
+  type MarketingWorkerPayload,
+} from "./worker-payload";
 import { marketingWorkerSpend } from "./worker-spend";
-import { marketingWorkerBump } from "./worker-store";
 
 /** How far a lease runs, and how many actions one run takes. */
 const LEASE_MINUTES = 10;
@@ -33,7 +36,8 @@ type Lease = { action: MarketingAction; version: number };
 const BACK = ["daily-limit", "shared-quota"];
 const REFUSED = ["unknown-class", "not-in-product", "not-owner",
   "never-automatic", "policy-fault", "replies-not-agents",
-  "payload-not-carried", "payload-mismatch", "payload-changed"];
+  "payload-not-carried", "payload-mismatch", "payload-changed",
+  "payload-not-for-class", "amount-mismatch"];
 
 /** How a refusal ends a turn: later, held for a person, or for good. */
 function ending(code: string): "put-back" | "held" | "refused" {
@@ -41,78 +45,126 @@ function ending(code: string): "put-back" | "held" | "refused" {
     : REFUSED.includes(code) ? "refused" : "held";
 }
 
+const kindOf = (a: MarketingAction) => MARKETING_ACTION_CLASSES
+  .find((c) => c.id === a.classId)?.kind ?? "";
 const isPaid = (a: MarketingAction) => a.amount !== undefined
-  || MARKETING_ACTION_CLASSES.find((c) => c.id === a.classId)?.kind
-  === "paid";
+  || kindOf(a) === "paid";
 
 /** What the run holds while it works. */
 export type MarketingWorkerRun = {
   c: MarketingWorkerCtx; cap: MarketingWorkerCapability;
-  f: MarketingWorkerFacts; appDone: Record<string, number>;
+  f: MarketingWorkerFacts; appDone: Record<string, string[]>;
+  /** Every action of this run, and those it has already carried out. */
+  all: MarketingAction[]; carried: Set<string>;
 };
+
+/** Runs a step for one action; if it throws, the lease is given back
+ * and the run goes on. */
+async function safely(r: MarketingWorkerRun, l: Lease,
+  step: () => Promise<MarketingWorkerResult>) {
+  try {
+    return await step();
+  } catch {
+    const a = l.action;
+    await r.c.deps.store.returnLease(a.client, a.id, l.version)
+      .catch(() => undefined);
+    return { client: a.client, action: a.id, outcome: "put-back" as const,
+      code: "worker-fault" };
+  }
+}
+
+const stop = (r: MarketingWorkerRun, l: Lease, code: string,
+  persons?: unknown) => marketingWorkerFinish(r.c, l, {
+  outcome: ending(code), code, tell: !BACK.includes(code),
+  ...(persons ? { persons: persons as never } : {}) });
 
 /** Ends the turn of every leased action that cannot be judged at all. */
 async function screen(r: MarketingWorkerRun, leased: Lease[]) {
   const out: MarketingWorkerResult[] = [], rest: Lease[] = [];
   const payloads = new Map<string, MarketingWorkerPayload>();
-  const stop = async (l: Lease, code: string, tell = true) =>
-    out.push(await marketingWorkerFinish(r.c, l, {
-      outcome: ending(code), code, tell }));
   for (const l of leased) {
-    const a = l.action, p = await marketingWorkerPayload(
-      r.c.deps.store, a);
-    if (!p.ok) await stop(l, p.code);
-    // engine: missing. Level 0 (paused, or no approved plan) stops
-    // every outward action, a released one too; the engine lets a
-    // person's release through, so the worker holds all but the
-    // protective classes.
-    else if (r.f.level === 0 && !marketingWorkerProtective(a)) {
-      await stop(l, "level-zero");
-    } else if (isPaid(a) && !marketingWorkerSpend(r.f)) {
-      await stop(l, "facts-unreadable");
-    } else {
-      payloads.set(a.id, p.payload);
-      rest.push(l);
-    }
+    out.push(...await safelyScreen(r, l, rest, payloads));
   }
   return { out, rest, payloads };
 }
 
-/** Ends the turn of an action the engine would not allow today. */
-function refused(r: MarketingWorkerRun, l: Lease,
-  v: { [k: string]: unknown }) {
-  const code = String(v["code"]);
-  return marketingWorkerFinish(r.c, l, { outcome: ending(code), code,
-    tell: true,
-    ...(v["persons"] ? { persons: v["persons"] as never } : {}) });
+async function safelyScreen(r: MarketingWorkerRun, l: Lease,
+  rest: Lease[], payloads: Map<string, MarketingWorkerPayload>) {
+  const a = l.action;
+  const res = await safely(r, l, async () => {
+    const p = await marketingWorkerPayload(r.c.deps.store, a);
+    if (!p.ok) return stop(r, l, p.code);
+    if (marketingLevelStops(r.f.level, kindOf(a))) {
+      return stop(r, l, "level-zero");
+    }
+    if (isPaid(a) && !marketingWorkerSpend(r.f)) {
+      return stop(r, l, "facts-unreadable");
+    }
+    if (marketingWorkerAlready(p.payload)) {
+      return marketingWorkerFinish(r.c, l, { outcome: "done",
+        code: "already-done", attempts: Math.max(1, a.attempts) });
+    }
+    payloads.set(a.id, p.payload);
+    rest.push(l);
+    return undefined as never;
+  });
+  return res === undefined ? [] : [res];
 }
 
-/** Carries out each allowed action in order, usage kept running. */
+/** Judges the one action again on today's level and link, claims it,
+ * and carries it out. */
+async function carryOne(r: MarketingWorkerRun, l: Lease,
+  payload: MarketingWorkerPayload) {
+  // What this run holds is judged one action at a time: the others of
+  // the run not yet carried out are left out of what is committed.
+  const pending = r.all.filter((a) => !r.carried.has(a.id));
+  const a = l.action;
+  const fresh = await marketingWorkerFacts(r.c.deps.store, a.client,
+    r.f.today);
+  if (!fresh.ok) {
+    await r.c.deps.store.returnLease(a.client, a.id, l.version);
+    return { client: a.client, action: a.id, outcome: "put-back" as const,
+      code: fresh.code };
+  }
+  const f = fresh.facts;
+  const link = f.connections.find((x) => x.platform === a.platform);
+  if (marketingLevelStops(f.level, kindOf(a))) return stop(r, l, "level-zero");
+  if (a.platform && link?.state !== "linked") {
+    return stop(r, l, "connection-not-linked");
+  }
+  const claim = await marketingWorkerClaim(r.c.deps, f, r.c.now, l,
+    pending);
+  if (!claim.ok) {
+    return claim.lost ? { client: a.client, action: a.id,
+      outcome: "lost" as const } : stop(r, l, claim.code, claim.persons);
+  }
+  return marketingWorkerCarry(r.c, r.cap, claim.lease, payload,
+    { budget: f.budget, reserve: claim.reserve });
+}
+
+/** Ends the turn of an action the engine would not allow today. */
+const refused = (r: MarketingWorkerRun, l: Lease,
+  v: { [k: string]: unknown }) => stop(r, l, String(v["code"]),
+  v["persons"]);
+
+/** Carries out each allowed action in order. */
 async function carryAll(r: MarketingWorkerRun, chosen: Lease[],
-  verdicts: { action: string; answer: { ok: boolean; [k: string]:
-  unknown } }[], payloads: Map<string, MarketingWorkerPayload>) {
-  const usage = new Map(r.f.usage.map((u) => [u.record, u]));
+  verdicts: { action: string; answer: { ok: boolean;
+    [k: string]: unknown } }[], payloads: Map<string,
+  MarketingWorkerPayload>) {
   const out: MarketingWorkerResult[] = [];
   for (const l of chosen) {
-    const a = l.action, v = verdicts.find((x) => x.action === a.id)!.answer;
-    if (!v.ok) {
-      out.push(await refused(r, l, v));
-      continue;
+    const v = verdicts.find((x) => x.action === l.action.id)!.answer;
+    const res = await safely(r, l, () => v.ok
+      ? carryOne(r, l, payloads.get(l.action.id)!)
+      : refused(r, l, v));
+    if (res.outcome === "done" || res.outcome === "awaiting-holder") {
+      r.carried.add(l.action.id);
     }
-    const rec = a.allowedBy.by === "standing" ? a.allowedBy.record : "";
-    const basis = String(v["basis"] ?? v["via"]);
-    const res = await marketingWorkerCarry(r.c, r.cap, l,
-      payloads.get(a.id)!, { basis, today: r.f.today, budget: r.f.budget,
-        usage: usage.get(rec) });
     out.push(res);
-    const took = res.outcome === "done" || res.outcome
-      === "awaiting-holder";
-    if (took && basis === "standing" && usage.has(rec)) {
-      usage.set(rec, marketingWorkerBump(usage.get(rec)!, a.amount,
-        r.f.today));
-    }
-    if (took && a.platform) {
-      r.appDone[a.platform] = (r.appDone[a.platform] ?? 0) + 1;
+    if (res.outcome === "done" && l.action.platform) {
+      const p = l.action.platform;
+      r.appDone[p] = [...r.appDone[p] ?? [], r.c.now];
     }
   }
   return out;
@@ -122,8 +174,8 @@ async function carryAll(r: MarketingWorkerRun, chosen: Lease[],
 async function back(r: MarketingWorkerRun, ls: Lease[], code: string) {
   const out: MarketingWorkerResult[] = [];
   for (const l of ls) {
-    out.push(await marketingWorkerFinish(r.c, l,
-      { outcome: "put-back", code }));
+    out.push(await safely(r, l, () => marketingWorkerFinish(r.c, l,
+      { outcome: "put-back", code })));
   }
   return out;
 }
@@ -138,9 +190,7 @@ export async function marketingWorkerJudged(
   if (!due.ok) return [...out, ...await back(r, rest, due.code)];
   for (const h of due.held) {
     const l = rest.find((x) => x.action.id === h.action)!;
-    out.push(await marketingWorkerFinish(r.c, l, {
-      outcome: ending(h.code), code: h.code, tell: !BACK.includes(h.code),
-    }));
+    out.push(await safely(r, l, () => stop(r, l, h.code)));
   }
   const chosen = due.now.map((id) => rest.find((x) => x.action.id === id)!);
   const batch = marketingMayCarryOutBatch(marketingWorkerBatchInput(r.f,
@@ -163,7 +213,7 @@ export async function marketingWorkerLease(
 /** Reads facts afresh for a client and runs its leased set. */
 export async function marketingWorkerRunLeased(
   c: MarketingWorkerCtx, cap: MarketingWorkerCapability, client: string,
-  today: string, leased: Lease[], appDone: Record<string, number>,
+  today: string, leased: Lease[], appDone: Record<string, string[]>,
 ): Promise<MarketingWorkerResult[]> {
   const f = await marketingWorkerFacts(c.deps.store, client, today);
   if (!f.ok) {
@@ -176,6 +226,6 @@ export async function marketingWorkerRunLeased(
     return out;
   }
   const run = { c: { ...c, owner: f.facts.owner }, cap, f: f.facts,
-    appDone };
+    appDone, all: leased.map((l) => l.action), carried: new Set<string>() };
   return marketingWorkerJudged(run, leased);
 }

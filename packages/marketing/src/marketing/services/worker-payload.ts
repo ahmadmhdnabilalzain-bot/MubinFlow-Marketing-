@@ -6,6 +6,9 @@ import type {
   MarketingAction, MarketingAudienceSpec, MarketingCampaignSpec,
   MarketingPlatformCampaign, MarketingPost,
 } from "@payroll/contract";
+import {
+  marketingAmountMatches, marketingClassMayCarry,
+} from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
 
 /** Canonical JSON: keys in order, so one record has one hash. */
@@ -19,11 +22,15 @@ function canonical(v: unknown): string {
   return JSON.stringify(v) ?? "null";
 }
 
-/** The hash of what an action would do: its type and its body. */
+/** The hash of what an action would do: its type, its body and its
+ * amount, so a release covers the money as well as the thing. */
 // contract: missing. The contract says a payload has a hash but not
 // how it is made; this is the form the worker checks.
-export function marketingPayloadHash(type: string, body: unknown): string {
-  return createHash("sha256").update(canonical([type, body])).digest("hex");
+export function marketingPayloadHash(
+  type: string, body: unknown, amount?: string,
+): string {
+  return createHash("sha256").update(canonical([type, body,
+    amount ?? null])).digest("hex");
 }
 
 /** What the connector is asked to do, once the payload is read. */
@@ -41,7 +48,7 @@ export type MarketingWorkerPayload =
 /** Why a payload was not read. */
 export type MarketingPayloadCode =
   | "payload-unreadable" | "payload-changed" | "payload-mismatch"
-  | "payload-not-carried";
+  | "payload-not-carried" | "payload-not-for-class" | "amount-mismatch";
 
 type Read = { ok: true; payload: MarketingWorkerPayload }
   | { ok: false; code: MarketingPayloadCode; message: string };
@@ -136,13 +143,48 @@ Promise<Made> {
   return { payload: { op: t, campaign: c, body: identity(c) } };
 }
 
+/** The money a payload carries, when it carries any: a campaign's total,
+ * or the enforced total of the campaign an activation starts. */
+function money(p: MarketingWorkerPayload): string | null | undefined {
+  if (p.op === "createCampaign") return p.spec.common.total;
+  if (p.op === "activate") {
+    return p.campaign.totalEnforced ? p.campaign.total : null;
+  }
+  return undefined;
+}
+
+/** True when what an action says it spends is what its payload spends. */
+function moneyTied(a: MarketingAction, p: MarketingWorkerPayload): boolean {
+  const m = money(p);
+  if (m === undefined) {
+    return p.op !== "boost" && p.op !== "setAccountLimit"
+      || a.amount !== undefined;
+  }
+  return m !== null && marketingAmountMatches(a.amount, m);
+}
+
+/** True when what the payload would do is already so on the platform. */
+export function marketingWorkerAlready(p: MarketingWorkerPayload): boolean {
+  if (p.op === "publish") {
+    return p.post.state === "public" || p.post.platformPostId !== undefined;
+  }
+  if (p.op === "activate") return p.campaign.state === "active";
+  return p.op === "pause" && p.campaign.state === "paused";
+}
+
 /** Reads what an action points at and checks it against its hash. */
 export async function marketingWorkerPayload(
   store: MarketingStore, a: MarketingAction,
 ): Promise<Read> {
+  const may = marketingClassMayCarry(a.classId, a.payload.type);
+  if (!may.ok) return no("payload-not-for-class", may.message);
   const m = await made(store, a);
   if ("ok" in m) return m;
-  const hash = marketingPayloadHash(a.payload.type, m.payload.body);
-  return hash === a.payload.hash ? { ok: true, payload: m.payload }
-    : no("payload-changed", "the payload is not the one released");
+  const hash = marketingPayloadHash(a.payload.type, m.payload.body,
+    a.amount);
+  if (hash !== a.payload.hash) {
+    return no("payload-changed", "the payload is not the one released");
+  }
+  return moneyTied(a, m.payload) ? { ok: true, payload: m.payload }
+    : no("amount-mismatch", "the amount is not the payload's money");
 }

@@ -1,9 +1,11 @@
 // How an action's turn ends: stored in one step, then audited and the
 // right person told. One path for every ending, so none is forgotten.
+// An ending that cannot be audited says the entry is owed.
 import type { MarketingAction } from "@payroll/contract";
 import { marketingWorkerAnswer } from "./worker-answer";
 import {
-  marketingWorkerSettle, type MarketingWorkerWrites,
+  marketingWorkerSettle, type MarketingWorkerReserve,
+  type MarketingWorkerWrites,
 } from "./worker-store";
 import {
   marketingWorkerAudit, marketingWorkerTell, marketingWorkerWhom,
@@ -13,7 +15,7 @@ import {
 /** How a turn ended. */
 export type MarketingWorkerOutcome =
   | "done" | "awaiting-holder" | "put-back" | "held" | "refused"
-  | "lost";
+  | "expired" | "lost";
 
 /** What one action came to in a run. */
 export type MarketingWorkerResult = {
@@ -28,37 +30,62 @@ export type MarketingWorkerCtx = {
 };
 
 type Lease = { action: MarketingAction; version: number };
-type Ending = {
+/** How an action's turn is to end. */
+export type MarketingWorkerEnding = {
   outcome: Exclude<MarketingWorkerOutcome, "lost">; code?: string;
   attempts?: number; answer?: unknown; dueAt?: string;
-  writes?: MarketingWorkerWrites;
+  writes?: MarketingWorkerWrites; giving?: MarketingWorkerReserve;
   persons?: readonly ("client" | "operator")[]; tell?: boolean;
+  from?: MarketingAction["state"];
 };
 
 const STATE = { done: "done", "awaiting-holder": "held", "put-back":
-  "stored", held: "held", refused: "refused" } as const;
+  "stored", held: "held", refused: "refused", expired: "cancelled",
+} as const;
+const AUDITED = ["done", "awaiting-holder", "held", "refused", "expired"];
 
-/** Ends a turn: store, audit, tell. A lost lease writes nothing. */
+const codeOf = (a: MarketingAction) =>
+  (a.answerData as { code?: unknown } | null)?.code;
+
+/** Ends a turn: store, audit, tell. A lost lease writes nothing. A hold
+ * that repeats its reason is neither audited nor told again. */
 export async function marketingWorkerFinish(
-  c: MarketingWorkerCtx, lease: Lease, e: Ending,
+  c: MarketingWorkerCtx, lease: Lease, e: MarketingWorkerEnding,
 ): Promise<MarketingWorkerResult> {
   const a = lease.action;
   const base = { client: a.client, action: a.id };
+  const again = e.outcome === "held" && e.code !== undefined
+    && codeOf(a) === e.code;
+  const audited = AUDITED.includes(e.outcome) && !again;
   const answer = { at: c.now, outcome: e.outcome,
     ...(e.code ? { code: e.code } : {}),
+    ...(audited ? { auditOwed: true } : {}),
     ...(e.answer === undefined ? {}
       : { answer: marketingWorkerAnswer(e.answer) }) };
   const stored = await marketingWorkerSettle(c.deps, a.client, lease,
     { state: STATE[e.outcome], attempts: e.attempts ?? a.attempts, answer,
-      ...(e.dueAt ? { dueAt: e.dueAt } : {}) }, e.writes);
+      ...(e.dueAt ? { dueAt: e.dueAt } : {}) }, e.writes,
+    e.from ?? "leased", e.giving);
   if (!stored) return { ...base, outcome: "lost" };
-  if (e.outcome !== "put-back") {
-    await marketingWorkerAudit(c.deps, a.client, a, c.now);
-  }
+  if (audited) await marketingWorkerSettleAudit(c, lease, answer);
   const code = e.code ?? e.outcome;
-  if (e.outcome === "awaiting-holder" || e.tell) {
+  if (!again && (e.outcome === "awaiting-holder" || e.tell)) {
     await marketingWorkerTell(c.deps, a.client, c.owner, a, code,
       marketingWorkerWhom(code, e.persons));
   }
   return { ...base, outcome: e.outcome, ...(e.code ? { code: e.code } : {}) };
+}
+
+/** Writes the entry the turn owes and clears the debt; if the entry
+ * cannot be written the debt stays on the action for the next run. */
+async function marketingWorkerSettleAudit(
+  c: MarketingWorkerCtx, lease: Lease, answer: Record<string, unknown>,
+): Promise<void> {
+  const a = lease.action;
+  if (!await marketingWorkerAudit(c.deps, a.client, a, c.now)) return;
+  const g = await c.deps.store.get(a.client, "action", a.id);
+  if (!g.ok) return;
+  const { auditOwed: _o, ...paid } = answer;
+  await c.deps.store.replace(a.client, "action", { ...g.record,
+    answerData: paid as never }, g.version);
 }
