@@ -68,10 +68,12 @@ from professional practice. [judgment]
 
 ## Tanwin
 
-- Fathatan lands on the alif: شكراً, جداً, مجاناً, أبداً.
+- Fathatan lands on the alif: شكراً, جداً, مجاناً, أبداً, صباحاً.
 - Words ending in ة take it on the ta marbuta: سنةً, فرصةً; no extra
   alif.
-- After hamza: ماءً, مساءً, صباحاً (alif needed), جزءاً, هنيئاً.
+- Words ending in hamza: the extra alif is dropped when an alif precedes:
+  ماءً, مساءً, سماءً. Otherwise the alif is written: جزءاً, هنيئاً,
+  شيئاً.
 - Many Gulf sites drop the tanwin dots. Either is acceptable if one
   piece follows one habit; the sheet decides. [judgment]
 

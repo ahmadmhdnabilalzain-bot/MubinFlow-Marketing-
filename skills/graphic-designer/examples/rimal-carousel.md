@@ -9,7 +9,7 @@
 - Sign-off: `creative-director`, 2026-12-08
 - Client approval: Not known: Layla, founder and brand voice owner,
   expected 2026-12-09
-- Release: Not known: a person at the agency after client approval,
+- Release: Not known: the client, after their approval,
   level 1, expected 2026-12-11
 
 ## Summary
@@ -58,7 +58,7 @@ Not applicable: no test; one concept, one control.
 
 - Canvas and grid: 1080 x 1350, margin 72, 6 columns of 112, gutters 24.
 - Type: English Inter 700 and 400. Arabic IBM Plex Sans Arabic 700 and
-  400, set 12% larger than the Latin, headline 108 on 146 line height.
+  400, sized and spaced as the Rimal brand guidelines give.
 - Colour: green #12372A, cream #F7F1E8, ink #1B1B18, amber #F2A33A.
   #F7F1E8 on #12372A = 11.6:1; #F2A33A on #12372A = 6.3:1; #1B1B18 on
   #F7F1E8 = 15.4:1; #6B6B63 on #F7F1E8 = 4.8:1; #1B1B18 on #F2A33A =

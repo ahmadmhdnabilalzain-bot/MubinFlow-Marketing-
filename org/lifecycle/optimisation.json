@@ -4,7 +4,8 @@
   "order": [
     "performance-dashboard",
     "performance-report",
-    "optimisation-plan"
+    "optimisation-plan",
+    "learning-log"
   ],
   "artifacts": {
     "performance-dashboard": {
@@ -56,6 +57,17 @@
       "cadence": "weekly",
       "clientApproval": "none",
       "release": false
+    },
+    "learning-log": {
+      "needs": [
+        { "artifact": "performance-report", "status": "draft" },
+        { "artifact": "paid-report", "status": "signed-off" },
+        { "artifact": "lifecycle-report", "status": "signed-off" }
+      ],
+      "cadence": "monthly",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["creative-brief"]
     }
   }
 }

@@ -16,7 +16,8 @@ words and rules only: it holds no copy of any piece.
 - Author: `arabic-editor`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
-- Built from: the client's own Arabic material, named in words
+- Built from: `client-brief` v<n>, and the client's own Arabic material,
+  named in words
 - Sign-off: `creative-director`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
 - Release: <person>, <YYYY-MM-DD>, level <n> | standing release <name>
@@ -53,8 +54,9 @@ public, each place, and each recurring term:
 ## Numbers and formats
 - Digits: one of western | arabic-indic. The family for this brand.
 - Digits rule: where each family is used and the exceptions (phone
-  numbers, prices, years), so that one piece never mixes them. Every
-  written form below uses this family only.
+  numbers, prices, years), so that one piece never mixes them. Written
+  forms below use this family, except a tappable phone number, a price
+  on a button and any code, which are always Western digits.
 - One line each for Date, Time, Price, Phone, Percentage and Unit:
   "written <form>; read <how it is said aloud>".
 - Calendars: when a Hijri date is used, who confirms it, and how a

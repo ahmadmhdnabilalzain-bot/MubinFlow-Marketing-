@@ -4,11 +4,12 @@
 - Version: v1, 2026-12-08
 - Author: `arabic-editor`
 - Status: released
-- Built from: the client's site, packaging and licence wording
+- Built from: `client-brief` v1, the client's site, packaging and licence
+  wording
 - Sign-off: `creative-director`, 2026-12-09
 - Client approval: Layla, founder, 2026-12-10, email thread "Arabic
   sheet v1: entries"
-- Release: Agency account lead, 2026-12-10, level 1
+- Release: Layla, founder and client owner, 2026-12-10, level 1
 
 All names are fictional.
 
@@ -65,10 +66,12 @@ All names are fictional.
 
 - Kind: product.
 - Latin form: Whole beans.
-- Arabic form: حبوب القهوة المحمصة.
-- Said as: hu-BOOB el-QAH-wa el-mu-HAM-ma-sa; Gulf voices say GAH-wa.
-- In an Arabic line: Plural noun, definite; the adjective agrees as a
-  feminine singular (المحمصة), as for any non-human plural.
+- Arabic form: حبوب كاملة.
+- Said as: hu-BOOB KAA-mi-la; with the drink word, el-QAH-wa (Gulf
+  voices say GAH-wa).
+- In an Arabic line: Plural noun; the adjective agrees as a feminine
+  singular (كاملة), as for any non-human plural. "كاملة" means not
+  ground; "محمصة" alone means roasted, not whole.
 - Confirmation: Layla, founder, 2026-12-10.
 
 - Kind: product.
@@ -92,14 +95,14 @@ All names are fictional.
 - Latin form: Subscription.
 - Arabic form: الاشتراك.
 - Said as: el-ish-ti-RAAK.
-- In an Arabic line: With a possessive: اشتراكك; never "سبسكربشن".
+- In an Arabic line: With a possessive: اشتراكك; never "سبسكريبشن".
 - Confirmation: Layla, founder, 2026-12-10.
 
 - Kind: person.
 - Latin form: Layla Al Rashid.
-- Arabic form: ليلى الراشد.
+- Arabic form: ليلى الرشيد.
 - Said as: LAY-la ar-ra-SHEED; the article joins the name.
-- In an Arabic line: Title after the name: ليلى الراشد، المؤسِّسة. The
+- In an Arabic line: Title after the name: ليلى الرشيد، المؤسِّسة. The
   Latin form follows the passport spelling in English text only.
 - Confirmation: Layla, founder, 2026-12-10.
 

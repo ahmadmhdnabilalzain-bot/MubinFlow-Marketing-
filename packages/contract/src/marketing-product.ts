@@ -48,7 +48,10 @@ export const MARKETING_SERVICES = [
       "review-decision",
       "copy-deliverable",
       "design-deliverable",
+      "production-plan",
+      "video-deliverable",
       "optimisation-plan",
+      "learning-log",
       "performance-dashboard",
       "performance-report",
       "client-report",
@@ -196,6 +199,7 @@ export const MARKETING_SCREENS = {
     documents: [
       { artifact: "copy-deliverable", when: "always" },
       { artifact: "design-deliverable", when: "always" },
+      { artifact: "video-deliverable", when: "always" },
     ],
     actions: ["publish-post-made-after-calendar-release"],
   },

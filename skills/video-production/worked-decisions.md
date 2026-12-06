@@ -205,18 +205,22 @@ audience and a strong Arabic-speaking one.
 Options: one cut with English speech and bilingual text; two cuts with
 a voice in each language; Arabic-only for the Arabic segment.
 
-Senior choice: one cut, because speech is 13 words and the picture
-carries the message: English voice, English text, an Arabic line
-below in a taller caption band with right-to-left anchoring. A second,
-Arabic-voice cut is made only if the Arabic segment performs apart
-from the English one.
+Senior choice: run the test for one frame or two files in
+the video editing pack's `arabic-titles.md`: each line at most
+7 words and 4 lines on screen, the shared hold fits the slot, sizes keep
+the minimums, the box sits in the safe zone, and speech is in one
+language. Speech here is 13 words in English, so if the test passes it
+is one cut: English voice, English text, an Arabic line below with
+right-to-left anchoring. If it fails, it is two files, never a shorter
+hold. A second, Arabic-voice cut is made only if the Arabic segment
+performs apart from the English one.
 
 Why: two cuts add an edit and a review per language, and each needs its
 own word count (Arabic 110 to 150 words a minute, not the English
 figure). With little speech one cut costs less and the Arabic line is
 not a translation but written for the viewer ([captions.md](captions.md),
 [uae-market](../uae-market/SKILL.md)). A person who reads Arabic confirms
-the lettering on the finished frame (`viewer-or-person`).
+the lettering on the finished frame (`person to confirm`).
 
 ## What the ten have in common
 

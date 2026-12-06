@@ -15,14 +15,21 @@ finding says "person to confirm". [judgment]
 
 ## Rules for a script
 
-1. **Short sentences, subject first.** Up to about 12 words for a
-   line spoken fast and 18 for a calm one; one idea each. [judgment]
+1. **Short sentences, the doer named early.** Up to about 12 words for
+   a line spoken fast and 18 for a calm one; one idea each. For a line
+   that is heard, the listener cannot look back, so the sentence names
+   who acts before a long clause and keeps no suspended verb: noun
+   first or verb first, whichever puts the doer within the first three
+   words. A line that is read may follow the written default of verb
+   first (machine-and-translated framework), since the reader can scan
+   back. [judgment]
 2. **One language per sentence.** A Latin name sits in its own phrase,
    not at the sentence end, with the Arabic form where the sheet gives
    one.
 3. **Numbers as words, in the right case.** AED 350 is written "من
    ثلاثمئة وخمسين درهماً" (after a preposition the number is
-   genitive) and "ثلاثمئة وخمسون درهماً" as subject or object.
+   genitive), "ثلاثمئة وخمسون درهماً" as subject and "ثلاثمئة
+   وخمسين درهماً" as object.
    Check the case endings through the number rules in the spelling and
    grammar framework.
 4. **Dates and times as words**: "العاشر من ديسمبر", "الخامسة والنصف
@@ -33,19 +40,22 @@ finding says "person to confirm". [judgment]
    provider holds.
 7. **No visual punctuation**: no bracketed asides, no hashtags, no
    handles, no web address; the screen carries them.
-8. **Commas are pauses**: put ، where a breath belongs; a long clause
-   with no ، is read in one breath.
+8. **Commas mark the breath groups**: put ، where a pause belongs; a
+   group longer than the limit below is a finding.
 9. **Register**: a Gulf voice reading an msa script sounds stiff; a
    Gulf script is only for a voice a native reader has approved
    (registers framework).
 
-## The read-aloud test, for the text
+## The counted test, for the text
 
-1. Read each sentence at speaking pace. Mark where you run out of
-   breath or stumble.
-2. Mark every word that has two readings.
-3. Mark every number, name and Latin word.
-4. A marked place without a fix is a finding.
+The agent cannot hear and must not pretend to; it counts.
+1. Split each sentence into breath groups at ، and at clause breaks.
+   Count the words in each: more than 12 in a fast read, 18 in a calm
+   one, is a finding. [judgment]
+2. List every number, name and Latin word, and write beside each how it
+   will be said (the words, the sheet's "Said as").
+3. List every word with two readings.
+4. A listed item with no fix or no "Said as" is a finding.
 
 ## Worked mini-example
 
@@ -56,8 +66,7 @@ or skip them); numeric date (level 3 risk). Fix: "تبدأ الأسعار من
 
 ## Failure modes
 
-- A script that reads well on the page and cannot be said in one
-  breath.
+- A script whose breath groups run past the counted limit.
 - Passing a script because it is correct Arabic: the ear needs more
   than correctness.
 - Approving how it will sound. Say "person to confirm" instead.

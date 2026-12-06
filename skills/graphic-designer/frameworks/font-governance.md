@@ -75,9 +75,9 @@ designer you:
 
 1. Take the pair the Director signed off for the brand; do not choose
    a new pair on a single asset.
-2. Set each script on its own metrics: Arabic around 10 to 15% larger
-   than Latin at the same visual size, with more line height, never
-   tracked (Arabic typography framework).
+2. Set each script on its own metrics: Arabic sized to the Latin by
+   measured letter heights, with more line height, never tracked
+   (Arabic typography framework, which holds the method).
 3. Test the pair on a mixed line in the final export: brackets,
    digits and the currency form (Arabic typography framework).
 4. If the brand has only a Latin font, propose the Arabic companion

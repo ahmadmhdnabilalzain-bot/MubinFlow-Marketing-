@@ -12,10 +12,14 @@ marked `[unverified]` need a native reviewer's confirmation.
 1. **MSA** (الفصحى المبسطة, plain standard Arabic) is the safe default
    for text that must read to every Arabic speaker in the Gulf and
    beyond: websites, legal and medical copy, articles, email, press.
-2. **Khaleeji (Gulf) Arabic** suits social posts, reels, voice-overs
-   and customer characters aimed at Gulf locals; it feels closer and
-   warmer. Practitioner guidance puts MSA at formal and corporate
-   content and regional dialects at marketing and social [S69].
+2. **Khaleeji (Gulf) Arabic** suits social posts and customer
+   characters aimed at Gulf locals; it feels closer and warmer. The
+   client's `arabic-brand-sheet` decides the register per channel,
+   voice-overs included; until it says otherwise use standard Arabic
+   or the white dialect, and a Gulf line only where the sheet confirms
+   it and the client's reader has agreed. Practitioner guidance puts
+   MSA at formal and corporate content and regional dialects at
+   marketing and social [S69].
 3. **The middle path** for most brands: light MSA with Gulf vocabulary
    and rhythm. Avoid heavy Levantine or Egyptian forms unless the
    audience is those communities; the UAE audience is mixed, so
@@ -27,7 +31,8 @@ marked `[unverified]` need a native reviewer's confirmation.
    national dress in social ads to Emirati citizens; its status was not
  confirmed [S70]. Do not write in Emirati dialect for a non-Emirati
    persona without checking current rules with the Account Manager.
-5. Put the register decision in the voice guide, by channel.
+5. Take the register from the `arabic-brand-sheet`, by channel; the
+   voice guide points to it and does not decide it again.
 
 ## Write it in Arabic
 
@@ -97,8 +102,8 @@ Options, in order of preference [judgment]:
 
 ## Layout for bilingual material
 
-- Arabic runs about a quarter wider than English in practitioner
- reports [S69] and needs more line height [S74]; give designers the
+- Arabic lines run wider than English in practitioner
+ reports [S69] and need more line height [S74]; give designers the
   Arabic text and counts before layout.
 - Mirror the reading order, not the media controls or numerals.
 - Bilingual captions: choose by audience. Arabic first when the account

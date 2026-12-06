@@ -109,7 +109,7 @@ safe zone: the destination's margins from platform-specs (here the
   this canvas leave x 65-1015, y 269-1248); numerals Western
 T01 name card  in 00:00:04:00  out 00:00:08:00 (4.0 s)
   box x72 y920 w936 h320, padding 24 px
-  l1 "ليلى الراشد"  ar rtl  align right  Noto Sans Arabic Bold 51 px
+  l1 "ليلى الرشيد"  ar rtl  align right  Noto Sans Arabic Bold 51 px
      line height 1.7
   l2 "المؤسِّسة"  ar rtl  align right  Noto Sans Arabic Regular 38 px
      line height 1.7

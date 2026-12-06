@@ -20,7 +20,7 @@ marketing strategy owns it.
 - Author: `client-onboarding`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
-- Built from: `proposal` v<n>
+- Built from: the intake record, named in words
 - Sign-off: `account-manager`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
 - Release: <person>, <YYYY-MM-DD>, level <n> | standing release <name>
@@ -140,4 +140,5 @@ and how it will be found.
 | `seo-specialist` | Goals, markets, languages, conversion events | YYYY-MM-DD |
 | `operations-manager` | Resources, languages, capacity needs | YYYY-MM-DD |
 | `managing-director` | Read the account snapshot and risks | YYYY-MM-DD |
+| `arabic-editor` | Build the Arabic brand sheet | YYYY-MM-DD |
 ```

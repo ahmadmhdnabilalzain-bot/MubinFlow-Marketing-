@@ -208,3 +208,30 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-06
 - tier: X
 - supports: Modern Standard against dialect by channel
+
+## S24
+- title: Arabic-Arabic dictionaries (Al-Waseet, Lisan al-Arab)
+- publisher: Maajim
+- url: https://www.maajim.com/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: one place to look a word up in Arabic dictionaries
+
+## S25
+- title: Advertising Standards: personal attributes
+- publisher: Meta Transparency Centre
+- url: https://transparency.meta.com/policies/ad-standards/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: advert wording on personal attributes; text did not open
+
+## S26
+- title: TikTok advertising policies
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/help/article/tiktok-advertising-policies-ad-creatives-landing-page
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: advert wording rules; text did not open

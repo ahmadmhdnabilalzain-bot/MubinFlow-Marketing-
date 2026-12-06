@@ -14,8 +14,10 @@ tagged; the client's reader and the sector's approver settle them.
 - مضمون (guaranteed) and "نتائج فورية" (immediate results) are outcome
   claims. Use "بحسب تقييم الطبيب".
 - "بدون ألم" (painless) is a claim; leave it to the medical director.
-- الجلدية is shorthand: the specialty is الأمراض الجلدية. A
-  clinic's licensed name is written exactly as licensed.
+- الجلدية is the usual shorthand in a clinic's name (عيادة سحاب للجلدية,
+  as the licence writes it) and in "طبيبة الجلدية". To name the
+  specialty in a sentence write الأمراض الجلدية. A licensed name is
+  written exactly as licensed, whatever this list says.
 - استشارة طبية is a medical consultation; "نصيحة" is advice, and
   does not name one.
 
@@ -35,7 +37,7 @@ tagged; the client's reader and the sector's approver settle them.
 
 ## Property
 
-- تمليك حر (freehold) against إيجار (rent), and بيع على الخارطة
+- التملك الحر (freehold) against الإيجار (rent), and بيع على الخارطة
   (off-plan sale) against جاهز (ready): the misread costs a buyer.
   [judgment]
 - Areas: the unit the client's listings use (قدم مربع or متر مربع);

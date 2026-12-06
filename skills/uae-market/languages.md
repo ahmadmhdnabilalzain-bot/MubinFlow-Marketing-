@@ -23,9 +23,10 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
   - Mixed expatriate audiences: English first, Arabic available.
   - South Asian communities: English plus the community language on
     WhatsApp and video, only if the client can support replies in it.
-- Modern Standard Arabic suits formal and written use; Gulf dialect
-  suits voiceover and social copy aimed at nationals. Keep a native
-  reviewer on any Khaleeji line.
+- The register for each channel is decided in the client's
+  `arabic-brand-sheet`. Until it says otherwise, use standard Arabic or
+  the white dialect; a Gulf line only where the sheet confirms it and
+  the client's own Arabic reader has agreed.
 - Arabic is set right to left; numerals, English words and brand names
   inside Arabic text need bidi checks.
 - Translate meaning, not words: machine output often fails on tone and
@@ -39,15 +40,14 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
 - English first for mixed expatriate audiences, tech and B2B. Reason:
   English is the shared language across communities.
 - One bilingual asset (both languages stacked) for static ads, shop
-  signs and print; two separate assets for video, stories and
-  voiceover. Reason: stacked text on a vertical story is unreadable and
-  voiceover cannot run in two languages at once.
+  signs and print. For video, stories and voiceover, one frame or two
+  files is decided by the test in the video editing pack's
+  `arabic-titles.md`.
 - Captions: put the language of the audience first; place the second
   language below a line break, not in a long single block. Reason:
   mixed right-to-left and left-to-right runs break in many apps.
-- Stories and reels: separate Arabic and English versions, each with
-  matching text overlay. Reason: viewers skip, they do not read both.
-- Voiceover: Gulf dialect or MSA by audience (see above); never
+- Stories and reels: the same test decides (see above).
+- Voiceover: the register comes from the `arabic-brand-sheet`; never
   auto-translated.
 - WhatsApp: reply in the language the customer used; offer the other
   with a one-line switch. Reason: replies in the wrong language lose

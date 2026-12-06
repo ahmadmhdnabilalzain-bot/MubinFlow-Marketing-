@@ -313,3 +313,13 @@ test('the real data generates', () => {
   assert.equal(run(path.resolve(path.dirname(SCRIPT), '..'),
     '--check').stderr.includes('policy data'), false);
 });
+
+test('lifecycle carries waivedBy and omits it when absent', () => {
+  const s = structuredClone(STAGES);
+  s[0].artifacts.plan.clientApproval = 'unless-standing';
+  s[0].artifacts.plan.waivedBy = ['released-content-calendar'];
+  const t = generateLifecycle(ARTS, s);
+  assert.match(t, /waivedBy: \["released-content-calendar"\]/);
+  const plain = generateLifecycle(ARTS, structuredClone(STAGES));
+  assert.doesNotMatch(plain, /waivedBy/);
+});

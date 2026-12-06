@@ -4,7 +4,8 @@
 - Version: v1, 2026-12-08
 - Author: `arabic-editor`
 - Status: signed off
-- Built from: the client's site, packaging and licence wording
+- Built from: `client-brief` v1, the client's site, packaging and licence
+  wording
 - Sign-off: `creative-director`, 2026-12-09
 - Client approval: Faisal, operations manager, 2026-12-10, email
   thread "Arabic sheet v1"
@@ -93,14 +94,16 @@ All names are fictional.
 
 ## Numbers and formats
 - Digits: arabic-indic.
-- Digits rule: Arabic-Indic digits (٠ to ٩) in every Arabic piece,
-  prices and the phone number included, which also appears as a
-  tappable link. English pieces use Western digits. The Persian and
-  Urdu forms of four, five and six (۴ ۵ ۶) are never used.
+- Digits rule: Arabic-Indic digits (٠ to ٩) in the running text of
+  Arabic pieces. A tappable phone number, a price on a button and any
+  code (booking or promo) are always Western digits, so they work
+  when tapped or typed. English pieces use Western digits. The Persian
+  and Urdu forms of four, five and six (۴ ۵ ۶) are never used.
 - Date: written ١٠ ديسمبر ٢٠٢٦; read العاشر من ديسمبر.
 - Time: written ٥:٣٠ م; read الخامسة والنصف مساءً.
 - Price: written ٦٥٠ درهم; read ستمئة وخمسون درهماً.
-- Phone: written +٩٧١ ٤ ٠٠٠ ٠٠٠٠; read تسعة سبعة واحد، أربعة، صفر صفر
+- Phone: written +٩٧١ ٤ ٠٠٠ ٠٠٠٠ in text and +971 4 000 0000 as a link;
+  read تسعة سبعة واحد، أربعة، صفر صفر
   صفر، صفر صفر صفر صفر.
 - Percentage: written ٢٠٪ with the Arabic percent sign; read عشرون
   بالمئة.

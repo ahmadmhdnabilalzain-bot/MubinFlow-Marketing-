@@ -5,7 +5,10 @@
     {"heading": "What works", "key": "whatWorks"},
     {"heading": "Issues", "key": "issues"},
     {"heading": "Rights line", "key": "rightsLine"},
-    {"heading": "Cultural line", "key": "culturalLine"}
+    {"heading": "Cultural line", "key": "culturalLine"},
+    {"heading": "Release scorecard", "key": "releaseScorecard"},
+    {"heading": "Critical failures checked", "key": "criticalFailuresChecked"},
+    {"heading": "Final watch", "key": "finalWatch"}
   ],
   "headerKeys": [],
   "body": {
@@ -15,7 +18,10 @@
       "whatWorks": {"$ref": "#/$defs/__schema7"},
       "issues": {"$ref": "#/$defs/__schema8"},
       "rightsLine": {"$ref": "#/$defs/__schema10"},
-      "culturalLine": {"$ref": "#/$defs/__schema11"}
+      "culturalLine": {"$ref": "#/$defs/__schema11"},
+      "releaseScorecard": {"$ref": "#/$defs/__schema12"},
+      "criticalFailuresChecked": {"$ref": "#/$defs/__schema13"},
+      "finalWatch": {"$ref": "#/$defs/__schema14"}
     },
     "required": [
       "decision",
@@ -206,6 +212,8 @@
           "review-decision",
           "copy-deliverable",
           "design-deliverable",
+          "production-plan",
+          "video-deliverable",
           "content-calendar",
           "video-brief",
           "community-rules",
@@ -224,6 +232,7 @@
           "lifecycle-map",
           "email-campaign",
           "optimisation-plan",
+          "learning-log",
           "performance-dashboard",
           "performance-report",
           "social-report",
@@ -383,6 +392,191 @@
               "outcome": {"type": "string", "minLength": 1, "maxLength": 600}
             },
             "required": ["reviewer", "date", "outcome"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "notApplicable": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "required": ["notApplicable"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "__schema12": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "passMark": {
+                "anyOf": [
+                  {"type": "number", "const": 85},
+                  {"type": "number", "const": 90}
+                ]
+              },
+              "areas": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "area": {
+                      "type": "string",
+                      "enum": [
+                        "objective-and-audience-fit",
+                        "concept-and-originality",
+                        "story-and-script",
+                        "visual-quality",
+                        "editing-and-pacing",
+                        "audio-and-sound",
+                        "brand-consistency",
+                        "factual-and-product-accuracy",
+                        "technical-delivery",
+                        "rights-and-safety"
+                      ]
+                    },
+                    "weight": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "points": {
+                      "anyOf": [
+                        {"type": "number", "minimum": 0, "maximum": 15},
+                        {
+                          "type": "object",
+                          "properties": {
+                            "notScored": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 200
+                            }
+                          },
+                          "required": ["notScored"],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "required": ["area", "weight", "points"],
+                  "additionalProperties": false
+                }
+              },
+              "feedersNotScored": {
+                "type": "array",
+                "items": {"type": "string", "minLength": 1, "maxLength": 300}
+              },
+              "total": {"type": "number", "minimum": 0, "maximum": 100}
+            },
+            "required": ["passMark", "areas", "feedersNotScored", "total"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "notApplicable": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "required": ["notApplicable"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "__schema13": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "checks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "failure": {
+                      "type": "string",
+                      "enum": [
+                        "unsupported-claim",
+                        "product-wrong",
+                        "rights-missing",
+                        "private-data",
+                        "restriction-broken",
+                        "file-not-approved",
+                        "audio-unintelligible",
+                        "text-changes-meaning"
+                      ]
+                    },
+                    "checked": {"type": "boolean"},
+                    "found": {"type": "boolean"},
+                    "evidence": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    }
+                  },
+                  "required": ["failure", "checked", "found", "evidence"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["checks"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "notApplicable": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "required": ["notApplicable"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "__schema14": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "answers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "question": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10
+                    },
+                    "answer": {
+                      "type": "string",
+                      "enum": ["yes", "no", "unsure"]
+                    },
+                    "timecode": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    "answeredBy": {
+                      "type": "string",
+                      "enum": ["viewer-report", "person"]
+                    }
+                  },
+                  "required": ["question", "answer", "timecode", "answeredBy"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["answers"],
             "additionalProperties": false
           },
           {

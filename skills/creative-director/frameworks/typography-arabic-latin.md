@@ -22,8 +22,7 @@ Latin-only internal documents.
   family: set a three-line paragraph in each script at its final size,
   raise the Arabic line height until the lowest descender clears the
   next line's highest ascender with a visible gap, and record the
-  result per family in the guidelines. Start at Latin value times 1.2
-  [judgment].
+  result per family in the brand guidelines.
 - Mixed-script lines need the baselines and proportions aligned [S3].
 - Italics and faux-bold distort Arabic; choose a family with real
   weights, and never slant Arabic to match Latin italic.
@@ -52,11 +51,13 @@ Latin-only internal documents.
    licensed starts: Noto Naskh Arabic (SIL OFL) [S6] and the IBM Plex
    family (SIL OFL) [S7]. Confirm the licence for any other font
    ([rights clearance](../playbooks/rights-clearance.md)).
-4. Size by measurement, not by rule of thumb: set both scripts at the
-   same nominal size, overlay the lowercase, and raise the Arabic
-   until x-heights match. For a pair designed together (such as the
-   Plex pair) expect little or no change; for mixed families expect up
-   to about 15 per cent [judgment]. Record the final ratio.
+4. Size by measurement, not by rule of thumb. This is the one home
+   of the Arabic to Latin size method: set both scripts at the same
+   nominal size and match them by measured letter heights for the
+   pair of typefaces in use. A pair designed together (such as the
+   Plex pair) needs little or no change; mixed families need more. The
+   client's brand guidelines fix the value per brand, and every other
+   file points here and to those guidelines. [judgment]
 5. Weights map one to one: Regular with Regular, Bold with Bold.
 
 The Dubai government typeface is a risk for client work: its end
@@ -110,9 +111,9 @@ Read the full licence before client use; default to open fonts.
 
 Wordmark: Latin in a geometric sans, Arabic as a custom Kufic-based
 logotype with matching stroke weight. Body: IBM Plex Sans Arabic with
-IBM Plex Sans [S7]. Arabic body 17 px, 6 per cent above Latin after the
-x-heights were overlaid, with 1.7 line height against Latin 16 px at
-1.5, and no tracking on Arabic. Phone numbers set in
+IBM Plex Sans [S7]. Arabic body sized after the letter heights of the pair were
+matched, with the line height measured for the family, both recorded in
+the guidelines, and no tracking on Arabic. Phone numbers set in
 Western numerals in both versions.
 
 ## Failure modes

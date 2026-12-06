@@ -18,7 +18,7 @@
   plan)
 - Fixed dates: None from the client in phase 1.
 - Commitments to the client: 2027-02-15, campaign live, given by
-  `account-manager` at kickoff.
+  `account-manager` at the set-up walk-through.
 - What changed: Not applicable: first version.
 - Budget: AED 18,000 a month in media.
 
@@ -52,7 +52,7 @@
 
 | ID | Task | Owner | Days | Class |
 |----|------|-------|------|-------|
-| T01 | Kickoff and input list | account-manager | 1 | client input |
+| T01 | Set-up and input list | account-manager | 1 | client input |
 | T02 | Client access and numbers | client | 3 | client input |
 | T03 | measurement-plan | marketing-analyst | 3 | build |
 | T04 | Sign-off measurement plan | account-manager | 1 | sign-off |

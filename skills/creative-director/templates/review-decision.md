@@ -13,8 +13,8 @@ apply.
 - Version: v<n>, YYYY-MM-DD
 - Author: `creative-director`
 - Status: signed off | changes requested
-- Built from: `copy-deliverable` v<n>, `design-deliverable` v<n> or
-  `video-brief` v<n>, and `creative-brief` v<n>
+- Built from: `copy-deliverable` v<n>, `design-deliverable` v<n>,
+  `video-brief` v<n> or `video-deliverable` v<n>, and `creative-brief` v<n>
 
 ## Decision
 One of: sign off, sign off with changes, decline. The asset id, version,
@@ -35,6 +35,29 @@ Source log complete (yes or no); anything missing named.
 
 ## Cultural line
 Reviewer, YYYY-MM-DD and outcome.
+
+## Release scorecard
+The scorecard of the quality bar, for a piece of media; or "Not
+applicable:" and why (a layout reviewed before an export exists).
+- Pass mark: 85 for a routine piece, 90 for the campaign's leading
+  piece.
+- Areas: Markdown table, Area | Weight | Points. The ten areas in the
+  bar's order, each with its fixed weight; Points is a number up to the
+  weight, or "Not scored:" and the input missing.
+- Feeders not scored: each feeder left out and why, or "none".
+- Total: the sum of the points, to one decimal; never rounded up.
+
+## Critical failures checked
+One list item for each of the eight failures of the bar, in its order:
+the failure, checked (yes or no), found (yes or no), evidence (what was
+read or measured). Or "Not applicable:" and why.
+
+## Final watch
+Markdown table, one row for each of the ten questions of the final
+watch: Question | Answer | Timecode | Answered by. Question is its
+number; Answer is yes, no or unsure; Answered by is the viewer's
+report or a person. A no returns the piece and an unsure holds it. Or
+"Not applicable:" and why.
 
 ## Open items
 | Item | Owner | Due |

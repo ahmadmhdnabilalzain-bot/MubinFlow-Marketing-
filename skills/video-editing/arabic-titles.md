@@ -108,7 +108,7 @@ on the voice) is recorded in the delivery sheet, not in the name.
 
 The name card for Rimal Roastery, as in the title sheet:
 ```
-ليلى الراشد        (Arabic, 51 px, bold, right)
+ليلى الرشيد        (Arabic, 51 px, bold, right)
 المؤسِّسة          (Arabic, 38 px, regular, right)
 Layla Al Rashid    (Latin, 48 px, bold, left)
 Founder            (Latin, 36 px, regular, left)

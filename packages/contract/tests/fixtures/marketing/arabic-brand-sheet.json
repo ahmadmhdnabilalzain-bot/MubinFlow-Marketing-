@@ -7,7 +7,12 @@
     "date": "2026-12-08",
     "author": "arabic-editor",
     "status": "released",
-    "builtFrom": [],
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
     "reviews": [],
     "signOff": {
       "by": "creative-director",
@@ -20,7 +25,7 @@
       "proof": "email thread \"Arabic sheet v1: entries\""
     },
     "release": {
-      "by": "Agency account lead",
+      "by": "Layla, founder and client owner",
       "date": "2026-12-10",
       "level": 1
     },
@@ -183,12 +188,18 @@
       {
         "kind": "product",
         "latinForm": "Whole beans",
-        "arabicForm": "حبوب القهوة المحمصة",
-        "saidAs": "hu-BOOB el-QAH-wa el-mu-HAM-ma-sa; Gulf voices say GAH-wa.",
+        "arabicForm": "حبوب كاملة",
+        "saidAs": {
+          "$lines": [
+            "hu-BOOB KAA-mi-la; with the drink word, el-QAH-wa (Gulf voices",
+            "say GAH-wa)."
+          ]
+        },
         "inAnArabicLine": {
           "$lines": [
-            "Plural noun, definite; the adjective agrees as a feminine",
-            "singular (المحمصة), as for any non-human plural."
+            "Plural noun; the adjective agrees as a feminine singular",
+            "(كاملة), as for any non-human plural. \"كاملة\" means not ground;",
+            "\"محمصة\" alone means roasted, not whole."
           ]
         },
         "confirmation": {
@@ -237,7 +248,7 @@
         "latinForm": "Subscription",
         "arabicForm": "الاشتراك",
         "saidAs": "el-ish-ti-RAAK.",
-        "inAnArabicLine": "With a possessive: اشتراكك; never \"سبسكربشن\".",
+        "inAnArabicLine": "With a possessive: اشتراكك; never \"سبسكريبشن\".",
         "confirmation": {
           "by": "Layla, founder",
           "date": "2026-12-10"
@@ -246,11 +257,11 @@
       {
         "kind": "person",
         "latinForm": "Layla Al Rashid",
-        "arabicForm": "ليلى الراشد",
+        "arabicForm": "ليلى الرشيد",
         "saidAs": "LAY-la ar-ra-SHEED; the article joins the name.",
         "inAnArabicLine": {
           "$lines": [
-            "Title after the name: ليلى الراشد، المؤسِّسة. The Latin form",
+            "Title after the name: ليلى الرشيد، المؤسِّسة. The Latin form",
             "follows the passport spelling in English text only."
           ]
         },

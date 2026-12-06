@@ -7,6 +7,8 @@
     "creative-direction",
     "copy-deliverable",
     "design-deliverable",
+    "production-plan",
+    "video-deliverable",
     "review-decision",
     "content-calendar",
     "video-brief"
@@ -71,6 +73,11 @@
       ],
       "cadence": "per-campaign",
       "clientApproval": "unless-standing",
+      "waivedBy": [
+        "released-content-calendar",
+        "approved-message-flow",
+        "released-paid-plan"
+      ],
       "release": true,
       "releasedBy": "person",
       "feeds": [
@@ -109,9 +116,57 @@
       ],
       "cadence": "per-campaign",
       "clientApproval": "unless-standing",
+      "waivedBy": ["released-content-calendar", "released-paid-plan"],
       "release": true,
       "releasedBy": "person",
       "feeds": ["video-brief"]
+    },
+    "production-plan": {
+      "needs": [{ "artifact": "creative-brief", "status": "draft" }],
+      "needsWhen": [
+        {
+          "artifact": "video-brief",
+          "status": "signed-off",
+          "when": "the piece is a video",
+          "whenId": "piece-is-video",
+          "holdsWhen": "agent"
+        },
+        {
+          "artifact": "arabic-brand-sheet",
+          "status": "signed-off",
+          "when": "the piece carries Arabic",
+          "whenId": "piece-carries-arabic",
+          "holdsWhen": "plan"
+        }
+      ],
+      "cadence": "per-campaign",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["video-deliverable"]
+    },
+    "video-deliverable": {
+      "needs": [{ "artifact": "production-plan", "status": "signed-off" }],
+      "needsWhen": [
+        {
+          "artifact": "copy-deliverable",
+          "status": "draft",
+          "when": "the asset carries copy",
+          "whenId": "asset-carries-copy",
+          "holdsWhen": "agent"
+        },
+        {
+          "artifact": "arabic-brand-sheet",
+          "status": "signed-off",
+          "when": "the piece carries Arabic",
+          "whenId": "piece-carries-arabic",
+          "holdsWhen": "plan"
+        }
+      ],
+      "cadence": "per-campaign",
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person",
+      "feeds": ["social-report"]
     },
     "review-decision": {
       "needs": [],

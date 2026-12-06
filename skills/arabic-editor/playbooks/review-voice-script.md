@@ -19,7 +19,7 @@ presenter. The review comes before any sound exists.
    script's Arabic. Done when spelling, agreement and meaning pass.
 2. **Check the ear** with the writing-for-the-ear framework: sentence
    length, one language per sentence, commas as pauses. Done when
-   every sentence passes the read-aloud test.
+   every breath group is counted and within the limit.
 3. **Check every number**: written as words, in the right case, no
    digits, no "AED", no "م". Done when each number, date, time, price
    and phone number is words.

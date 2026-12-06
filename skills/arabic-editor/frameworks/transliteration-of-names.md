@@ -41,8 +41,9 @@ them and what to do when an entry is missing.
 1. A brand or product name stays in Latin letters unless the client
    has an official Arabic form; then use it as written.
 2. A person's foreign name written in Arabic letters has several
-   accepted forms (a name with the sound "mike" can be ميكائيل or
-   مايكل): take the person's own form; otherwise ask. [judgment]
+   accepted forms (the English "Michael" is مايكل, "Mike" is مايك, and
+   ميكائيل is the Arabic name of the archangel, a different given name):
+   take the person's own form; otherwise ask. [judgment]
 3. Transliterating a brand that the audience knows in Latin (writing
    an international brand in Arabic letters) is the sheet's decision,
    and the Arabic spelling is then fixed once.
@@ -66,10 +67,10 @@ them and what to do when an entry is missing.
 
 ## Worked mini-example
 
-Entry: "Layla Al Rashid" / "ليلى الراشد". A graphic reads "Laila Al
-Rashed" in Latin and "ليلى الراشد" in Arabic. Finding: Latin spelling
-differs from the sheet in two places (wrong name, level 3). Fix: use
-"Layla Al Rashid" as the sheet gives it.
+Entry: "Layla Al Rashid" / "ليلى الرشيد" (ar-ra-SHEED). A graphic
+reads "Layla Al Rashid" in Latin and "ليلى الراشد" in Arabic. The Arabic
+spells another name (الراشد, ar-RAA-shid, "Al Rashed"): wrong name,
+level 3. Fix: "ليلى الرشيد", the sheet's form.
 
 ## Failure modes
 

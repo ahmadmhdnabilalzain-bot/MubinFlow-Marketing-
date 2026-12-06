@@ -131,7 +131,8 @@ sent to real people waits for a person's release.
   log, HDR, range.
 - [Colour theory](colour-theory.md): read for hue, brand palettes, meaning.
 - [Colour grading](colour-grading.md): read for looks and series.
-- [Motion and titles](motion-and-titles.md): read for lower thirds and text.
+- [Motion and titles](motion-and-titles.md): read for lower thirds and text;
+  motion graphics are in [motion design](../motion-design/SKILL.md).
 - [Motion numbers](motion-numbers.md): read for easing and legibility numbers.
 - [Arabic titles](arabic-titles.md): read when a title holds Arabic.
 - [Media management](media-management.md): read for ingest, naming, backups.

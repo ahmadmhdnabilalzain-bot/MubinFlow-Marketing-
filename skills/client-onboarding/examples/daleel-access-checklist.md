@@ -6,7 +6,7 @@
 - Status: signed off
 - Built from: `client-brief` v1
 - Sign-off: `account-manager`, 2026-12-07
-- Release: agency account lead, 2026-12-07, level 1
+- Release: Khalid, owner, 2026-12-07, level 1
 
 ## Rules for this client
 - Who grants access: Khalid, owner; backup Mariam, dispatcher.

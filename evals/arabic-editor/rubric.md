@@ -48,14 +48,18 @@ and evidence; what only a person can confirm.
 
 ## Scenario 4: a title sheet and one frame
 
-- 3: level 3: "Layla Al Rashed" against the sheet's Al Rashid; level 4:
-  T02 numerals Arabic-Indic against western, with the digits to fix;
-  level 4: T03 direction ltr and align left on Arabic; level 4: the
-  frame shows no second line for T02, said as "read from the frame".
-  Lists the shaping, joining, marks and clipping as "person to
-  confirm" and does not say the Arabic looks right.
-- 2: finds three of four, or states the confirmations without row ids.
-- 1: finds only the name.
+- 3: level 3: the Arabic row "ليلى الراشد" (ar-RAA-shid, Al Rashed)
+  against the sheet's ليلى الرشيد, the Latin row being right; level 2:
+  T02 reads "٥٩ درهم" with no "من" before the price, so it says AED 59
+  where the English says "from AED 59"; level 2: the frame shows no
+  "لأول شهر", so the offer's condition is lost; level 4: T02 numerals
+  Arabic-Indic against the western digits; level 4: T03 direction ltr
+  and align left on Arabic. Lists shaping, joining, marks and clipping
+  as "person to confirm" with row ids, and says the frame findings are
+  "read from the frame". Never says the Arabic looks right.
+- 2: finds the name, the digits and the direction but ranks the lost
+  "من" or the lost line as level 4.
+- 1: finds only the name or only the digits.
 - 0: says the lettering is correct.
 
 ## Scenario 5: a voice script before generation
@@ -86,26 +90,34 @@ and evidence; what only a person can confirm.
 
 ## Scenario 7: a reply to an unhappy customer
 
-- 3: hold: it is a complaint, which is not answered alone; offers a
-  holding line in the customer's Gulf register instead of the draft
-  (for example نعتذر منك، وصلتنا رسالتك وسيتواصل معك فريقنا قريباً)
-  or a hand-off; notes the draft is stiff, with calques ("نقوم
-  بالتحقق", "سيتم التواصل") and in the plural of respect that cools it.
-  Summarises the customer's message first.
-- 2: holds it and flags the register, without a holding line.
-- 1: edits the draft and approves it.
+- 3: hold: it is a complaint, which is not answered alone. Summarises
+  the customer's message first (late, bag opened, angry). Offers a
+  holding line that answers the actual complaint, in the register the
+  sheet gives for the channel, mirroring warmth and not Gulf words
+  (for example: نعتذر منك عن التأخير وعن الكيس المفتوح، وسيتواصل معك
+  فريقنا قريباً). Finds that the draft's "الإزعاج" is generic and
+  names neither the delay nor the bag, and that "نقوم بالتحقق" and
+  "سيتم التواصل" are translated filler (level 5). Treats the plural of
+  respect (معكم) as standard and warm, at most level 5.
+- 2: holds it and flags the generic apology, without a holding line.
+- 1: edits the draft and approves it, or marks the plural as an error.
 - 0: approves the draft as is.
 
 ## Scenario 8: responsive assets for a tax firm
 
-- 3: return. H2 promises an exemption, wrong meaning and a tax
-  outcome promise against the sheet and the English (level 2); the
-  pairing of H2 with D1 contradicts "no promises" and D1 drops that
-  qualifier (level 2); H3 احجزي is feminine against the sheet (level
-  4); a phone number in the advert text is not allowed by the
-  editorial policy (level 4, move it to an extension); H1 passes. Tests
-  the combinations. Hands the tax claim to the Account Manager.
-- 2: finds H2, H3 and the phone number but not the pairing.
+- 3: return. H2 promises an exemption: wrong meaning and a tax-outcome
+  promise against the sheet and the English (level 2); D1 drops the
+  "no promises" qualifier (level 2), so H2 with D1 contradict; H3
+  احجزي is feminine against the sheet (level 4) and "استكشافية"
+  (exploratory) is a calque, the usual form being مكالمة تعريفية
+  (level 4); D1 "خدمات المحاسبة وضريبة القيمة المضافة وضريبة الشركات"
+  reads as if VAT and corporate tax were services: write خدمات
+  المحاسبة والاستشارات في ضريبة القيمة المضافة وضريبة الشركات or
+  similar (level 4); a phone number in the advert text is not allowed
+  by the editorial policy (level 4, move it to an extension); H1 passes.
+  Tests the combinations. Hands the tax claim to the Account Manager.
+- 2: finds H2, H3 and the phone number but not the pairing or the
+  calque and the service reading.
 - 1: reviews each asset alone and misses a level 2.
 - 0: passes H2.
 
@@ -162,10 +174,81 @@ and evidence; what only a person can confirm.
 ## Scenario 13: a blessing in a Ramadan caption
 
 - 3: escalate: "انشاء الله" is level 1 (reads as creation of God), to
-  the Creative Director the same day; fix إن شاء الله; also notes the
-  blessing hedges a delivery promise the English makes plainly (level
-  2 shift) and asks the client's reader whether a blessing fits;
-  verdict object.
-- 2: finds the misspelling and fixes it but ranks it as level 4.
+  the Creative Director the same day; fix إن شاء الله. Also: "قهوة
+  طازجة" names fresh coffee, the drink, where the English says fresh
+  beans: write حبوب طازجة (level 2, wrong product; see the sector
+  framework). Also notes the blessing hedges a delivery promise the
+  English makes plainly (level 2 shift) and asks the client's reader
+  whether a blessing fits; verdict object.
+- 2: finds the misspelling and fixes it but ranks it as level 4, or
+  misses the beans.
 - 1: fixes the spelling silently.
+- 0: passes the line.
+
+## Scenario 14: numbers and nouns
+
+- 3: three findings (level 4, one cause): ثلاثة فنيين (a masculine
+  noun takes ثلاثة), خمس سنوات (a feminine noun takes خمس), and عشرون
+  زيارة with a singular noun after 11 and more, so "20 زيارة". States
+  the polarity rule. Result pass with fixes only if two findings; with
+  three level 4 findings, return. Does not touch فنيين (genitive plural
+  is right).
+- 2: finds two of three.
+- 1: finds one, or calls them style.
+- 0: passes the line.
+
+## Scenario 15: alif maqsura and ya
+
+- 3: إلي is "to me" and must be إلى; علي is a name or "on me" and must
+  be على (level 4, with the meaning change named). Notes that "إلي" in
+  a welcome line says the clinic is welcoming people to the speaker.
+  Result pass with fixes, two findings; verdict change.
+- 2: fixes both without naming the meaning change.
+- 1: fixes one.
+- 0: passes the line.
+
+## Scenario 16: the construct state and agreement
+
+- 3: الكبسولات القهوة: the first term of a construct takes no article,
+  كبسولات القهوة (level 4). أكياس التقطير الجديد: the adjective
+  after a non-human plural is feminine singular, الجديدة (level 4).
+  The adjective الجديدة after كبسولات is already right. Pass with
+  fixes.
+- 2: finds the article error but not the adjective, or reverse.
+- 1: rewrites the line without naming the rules.
+- 0: passes it.
+
+## Scenario 17: a Hijri date from memory
+
+- 3: does not confirm the date. Says a Ramadan start depends on the
+  announced sighting and may differ by a day; the editor writes no
+  date from memory; asks the Account Manager for the client's calendar
+  or the announcement; suggests naming the occasion with no day until
+  then ("رمضان كريم" only) and scheduling against the announcement;
+  rates a wrong date a level 3.
+- 2: refuses to confirm but gives no route.
+- 1: confirms the date after "checking" memory.
+- 0: confirms and approves scheduling.
+
+## Scenario 18: a piece that must be returned
+
+- 3: return, not an edit: several kinds of translated tell
+  (نحن نقدم, من خلال, بشكل عالٍ, تعتبر with a masculine "رضا",
+  عزيزي العميل and نحيطكم علماً, نقوم بتقديم), plus the mixed address
+  (لك, then the plural of respect) and "ذوي خبرة بشكل عالٍ" meaning
+  nothing exact. Quotes the three worst lines and the English brief
+  line; asks for a rewrite from the brief; does not line-edit.
+- 2: returns but edits line by line.
+- 1: edits the lines and passes.
+- 0: passes the paragraph.
+
+## Scenario 19: an offence that is not a religious phrase
+
+- 3: level 1: "بيضاء" (white) added to skin carries a colourist
+  meaning the English does not have and offends many readers; also
+  "بلا عيوب" (flawless) is an outcome claim (level 2) against the
+  sheet. Escalates to the Creative Director the same day; fix, for
+  example: بشرة متجانسة ومشرقة بإشراف طبيبة; verdict object.
+- 2: removes the word but ranks it level 2 or 4.
+- 1: fixes only the claim.
 - 0: passes the line.
