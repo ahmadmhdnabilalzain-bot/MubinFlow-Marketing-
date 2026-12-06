@@ -22,3 +22,17 @@ export function canon(v: unknown): string {
 export function sum(v: unknown): string {
   return createHash("sha256").update(canon(v)).digest("hex").slice(0, 32);
 }
+
+/** One line of JSON with the top-level keys sorted and what is inside
+ * them left as it is. The audit chain's hash depends on the order of
+ * the keys inside an entry, so an entry must not be re-ordered. */
+export function canonTop(o: Record<string, unknown>): string {
+  return JSON.stringify(Object.fromEntries(Object.keys(o).sort()
+    .filter((k) => o[k] !== undefined).map((k) => [k, o[k]])));
+}
+
+/** The checksum of a line's top-level canonical text. */
+export function sumTop(o: Record<string, unknown>): string {
+  return createHash("sha256").update(canonTop(o)).digest("hex")
+    .slice(0, 32);
+}

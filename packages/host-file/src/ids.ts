@@ -7,7 +7,7 @@ import {
 import {
   marketingIds, marketingOk, marketingRefuse, type MarketingAnswer,
 } from "@payroll/marketing/marketing";
-import { canon, sum } from "./canon";
+import { canonTop, sumTop } from "./canon";
 import { syncDir } from "./disk";
 import { readLines } from "./journal";
 
@@ -31,7 +31,7 @@ Promise<MarketingAnswer<{ ids: FileIds }, "damaged">> {
       const id = marketingIds(n)();
       count += 1; n += 1;
       const rest = { next: n, n: count };
-      writeSync(fd, `${canon({ ...rest, sum: sum(rest) })}\n`);
+      writeSync(fd, `${canonTop({ ...rest, sum: sumTop(rest) })}\n`);
       fsyncSync(fd);
       return id;
     },

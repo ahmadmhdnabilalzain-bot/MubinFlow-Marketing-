@@ -5,7 +5,7 @@
 // off on opening; a whole line that fails its check is a damaged file
 // and is refused with its place.
 import { open, readFile, truncate, type FileHandle } from "node:fs/promises";
-import { canon, sum } from "./canon";
+import { canonTop, sumTop } from "./canon";
 import { syncDir } from "./disk";
 
 /** What a journal holds, line by line, without `n` and `sum`. */
@@ -48,7 +48,7 @@ export async function readLines(path: string): Promise<Read> {
     try { o = JSON.parse(raw) as Body; } catch { return bad("not JSON"); }
     if (typeof o !== "object" || o === null) return bad("not an object");
     const { sum: have, ...rest } = o;
-    if (have !== sum(rest)) return bad("fails its checksum");
+    if (have !== sumTop(rest)) return bad("fails its checksum");
     if (rest.n !== i + 1) return bad("out of sequence");
     const { n: _n, ...body } = rest;
     bodies.push(body);
@@ -70,7 +70,7 @@ Promise<Journal> {
   const write = async (body: Body) => {
     const n = count + 1;
     const rest = { ...body, n };
-    const buf = Buffer.from(`${canon({ ...rest, sum: sum(rest) })}\n`);
+    const buf = Buffer.from(`${canonTop({ ...rest, sum: sumTop(rest) })}\n`);
     let at = 0;
     while (at < buf.length) {
       at += (await fh.write(buf, at)).bytesWritten;

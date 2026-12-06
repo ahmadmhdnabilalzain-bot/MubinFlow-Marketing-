@@ -11,6 +11,7 @@ import {
   type MarketingAnswer, type MarketingClock, type MarketingStore,
   type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
+import { sortedKeys } from "./canon";
 import { openJournal, readLines, type Journal } from "./journal";
 import {
   LEASES, PLAIN, capKind, play, type Op, type ReplayCaps,
@@ -94,7 +95,7 @@ function wrap(
         { ok: true, bodies: [], whole: 0, torn: false });
       journals.set(key, j);
     }
-    try { await j.append({ ops }); } catch (e) {
+    try { await j.append({ ops: sortedKeys(ops) }); } catch (e) {
       dead = `the disk refused a write: ${(e as Error).message}`;
       throw e;
     }
