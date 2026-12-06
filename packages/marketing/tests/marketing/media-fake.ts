@@ -80,7 +80,7 @@ export function fakeViewer(o: FakeViewerOptions = {}): MarketingViewer {
     const SOUND = ["lips-and-sound", "names-and-prices-said", "voice-tone",
       "music-mood-and-tempo"];
     const answers = r.answers.map((a) => o.deaf && SOUND.includes(a.question)
-      ? { question: a.question, result: "not-applicable",
+      ? { question: a.question, result: "not-answered",
         reasonData: "This viewer cannot hear." } : a);
     return marketingOk({ report: { ...r, answers, cost: 0,
       reportedAt: "2026-12-06T09:00:00Z",

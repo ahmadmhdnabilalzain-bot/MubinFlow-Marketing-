@@ -134,3 +134,15 @@ export const MarketingRenderOutput = z.strictObject({
   measures: MarketingRenderMeasures,
 });
 export type MarketingRenderOutput = z.infer<typeof MarketingRenderOutput>;
+
+/** The hold a deliverable carries for each question the viewer did
+ * not answer: a row of its `stillToConfirm`, held for the client's own
+ * look and listen, whose item begins with this text and the question. */
+export const MARKETING_VIEWER_HOLD = {
+  itemPrefix: "viewer not answered: ", heldFor: "final-listen",
+  who: "client",
+} as const;
+
+/** The longest a render job may stay queued before the host calls it
+ * failed, in minutes: a crash must not block the piece for ever. */
+export const MARKETING_RENDER_STALE_MINUTES = 15;

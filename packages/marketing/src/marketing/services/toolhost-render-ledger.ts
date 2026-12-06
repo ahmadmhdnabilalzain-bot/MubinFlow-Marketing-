@@ -2,8 +2,8 @@
 // and the media job that stands for it. A render made on the studio
 // costs nothing to buy, and its job is still written, with its time.
 import {
-  MARKETING_RENDER_LIMITS, type MarketingMediaRenderInput,
-  type MarketingRenderMode,
+  MARKETING_RENDER_LIMITS, MARKETING_RENDER_STALE_MINUTES,
+  type MarketingMediaRenderInput, type MarketingRenderMode,
 } from "@payroll/contract";
 import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
@@ -12,6 +12,8 @@ import { marketingKeyedId } from "./common";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
 type Mode = MarketingRenderMode;
+// The kind of a piece is read from the task's artifact. When unit W1
+// exports the function that gives a slot's kind, use it here instead.
 const KIND: Record<string, "short-video" | "image"> = {
   "video-deliverable": "short-video", "design-deliverable": "image" };
 
@@ -73,6 +75,7 @@ export async function marketingRenderReserve(env: MarketingToolEnv,
   Promise<{ ok: true; job: { id: string; n: number };
     left: MarketingRenderLeft } | ReturnType<typeof marketingToolNo>> {
   const { run, ports } = env;
+  await marketingRenderSweep(env, i.piece);
   const id = marketingPieceId(run.client, i.piece);
   let out: { job: { id: string; n: number };
     left: MarketingRenderLeft } | null = null;
@@ -151,4 +154,30 @@ export async function marketingFinalsOf(env: MarketingToolEnv,
   const jobs = l.records.map((r) => r.record)
     .sort((a, b) => nth(b) - nth(a));
   return marketingOk({ jobs });
+}
+
+/** Calls a render job that has stayed queued past the stale time
+ * failed, so that a crash between the reservation and the answer does
+ * not hold the piece (a queued job blocks settlement and paid attempts)
+ * for ever. It runs before each render and each deliverable submit of
+ * the piece. A failed job costs nothing and does not count. */
+export async function marketingRenderSweep(env: MarketingToolEnv,
+  piece: string): Promise<number> {
+  const { run, ports } = env;
+  const now = await ports.clock.now();
+  if (!now.ok) return 0;
+  const cut = Date.parse(now.instant)
+    - MARKETING_RENDER_STALE_MINUTES * 60_000;
+  const id = marketingPieceId(run.client, piece);
+  const l = await ports.store.list(run.client, "media-job", (j) =>
+    j.piece === id && j.step === "render" && j.state === "queued"
+    && Date.parse(j.createdAt) < cut);
+  if (!l.ok) return 0;
+  let n = 0;
+  for (const r of l.records) {
+    const w = await ports.store.replace(run.client, "media-job",
+      { ...r.record, state: "failed" }, r.version);
+    if (w.ok) n += 1;
+  }
+  return n;
 }

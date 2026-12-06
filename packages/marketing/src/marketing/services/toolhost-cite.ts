@@ -1,11 +1,15 @@
 // A deliverable cites only what the host rendered: the file it names
 // must be the latest final of its piece, by hash, and the analysis and
 // the viewer's report of that file must exist.
-import type { MarketingArtifactSubmitInput } from "@payroll/contract";
 import {
-  marketingFinalsOf,
+  MARKETING_VIEWER_HOLD, type MarketingArtifactSubmitInput,
+} from "@payroll/contract";
+import {
+  marketingFinalsOf, marketingRenderSweep,
 } from "./toolhost-render-ledger";
-import { marketingHashOfFile } from "./toolhost-render-final";
+import {
+  marketingHashOfFile, marketingHeldQuestions,
+} from "./toolhost-render-final";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -42,15 +46,30 @@ async function latest(env: MarketingToolEnv, piece: string) {
     : no("the latest final cannot be read");
 }
 
-async function reported(env: MarketingToolEnv, file: string) {
+async function analysisOf(env: MarketingToolEnv, file: string) {
   const l = await env.ports.store.list(env.run.client, "analysis",
     (a) => a.file === file);
   if (!l.ok) return no(l.message);
   const a = l.records.map((r) => r.record)[0];
-  if (!a) return no("the final has no analysis: render it again");
-  return a.parts.viewerReport.status === "present" ? null
-    : no("the final has no viewer report: hold the piece for a person "
-      + "and say so; do not cite it as checked");
+  return a ?? no("the final has no analysis: render it again");
+}
+
+type Held = { heldFor?: unknown; who?: unknown; item?: unknown };
+
+/** Refuses a deliverable that does not carry the hold of each question
+ * unanswered, as a row of `stillToConfirm` for the client. */
+function holdCarried(body: Record<string, unknown>, held: string[]) {
+  const rows = Array.isArray(body.stillToConfirm)
+    ? body.stillToConfirm as Held[] : [];
+  const h = MARKETING_VIEWER_HOLD;
+  const missing = held.filter((q) => !rows.some((r) =>
+    r.heldFor === h.heldFor && r.who === h.who
+    && typeof r.item === "string" && r.item.startsWith(h.itemPrefix + q)));
+  return missing.length === 0 ? null : no("the viewer did not answer: "
+    + `${missing.join(", ")}. Add to stillToConfirm, for each, a row with `
+    + `heldFor "${h.heldFor}", who "${h.who}" and an item that begins `
+    + `"${h.itemPrefix}<question>"; the client looks and listens `
+    + "before release. It is never passed.");
 }
 
 /** Refuses a deliverable that cites a file the host did not render. */
@@ -67,11 +86,15 @@ export async function marketingCiteCheck(env: MarketingToolEnv,
     return no("a video deliverable cites its file by the hash of the "
       + "final the host rendered");
   }
+  await marketingRenderSweep(env, piece);
   const top = await latest(env, piece);
   if (!("hash" in top)) return top;
   if (rows.some((r) => need(r) && r.fileHash !== top.hash)) {
     return no("a file cited is not the latest final of this piece, by "
       + "its hash; cite the hash the last final render returned");
   }
-  return reported(env, top.file);
+  const an = await analysisOf(env, top.file);
+  if (!("parts" in an)) return an;
+  return artifact === "video-deliverable"
+    ? holdCarried(i.document.body, marketingHeldQuestions(an)) : null;
 }

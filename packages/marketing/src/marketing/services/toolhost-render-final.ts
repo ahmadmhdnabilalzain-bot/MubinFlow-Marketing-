@@ -1,7 +1,10 @@
 // A final render is analysed and put to the viewer by the host, never
 // by the agent, and both are stored. The file's hash is the host's.
 import { createHash } from "node:crypto";
-import { MarketingAnalysis } from "@payroll/contract";
+import {
+  MarketingAnalysis, MarketingViewerQuestionId,
+} from "@payroll/contract";
+import { marketingViewerHolds } from "@payroll/engine/marketing";
 import type { MarketingToolEnv } from "./toolhost-types";
 
 const cut = (s: string, n: number) => s.replace(/[^\x20-\x7e]/g, "?")
@@ -22,6 +25,8 @@ export type MarketingFinalFindings = {
   answers: { question: string; result: string; problemFound?: boolean;
     confidence?: number; reasonData?: string }[];
   parts: Record<string, "present" | "missing">;
+  /** Held for the client's own look and listen; never passed. */
+  heldForClient: string[];
 };
 
 async function viewerPart(env: MarketingToolEnv, file: string) {
@@ -47,7 +52,8 @@ export async function marketingFinalChecks(env: MarketingToolEnv,
   const { run, ports } = env;
   const none = (why: string): MarketingFinalFindings => ({
     analysis: "not-available", analysisWhy: cut(why, 200),
-    viewer: "not-available", answers: [], parts: {} });
+    viewer: "not-available", answers: [], parts: {},
+    heldForClient: [...MarketingViewerQuestionId.options] });
   let a;
   try { a = await ports.media.analyse(run.client, file); } catch {
     return none("the analysis failed");
@@ -63,18 +69,33 @@ export async function marketingFinalChecks(env: MarketingToolEnv,
   return findings(made.data);
 }
 
-/** What an analysis holds, by part and by viewer question. */
+/** The questions the viewer did not answer: all when it gave no
+ * report. They hold the deliverable for the client; none is passed. */
+export function marketingHeldQuestions(a: MarketingAnalysis): string[] {
+  const v = a.parts.viewerReport;
+  return marketingViewerHolds(v.status === "present" ? v.report.answers
+    : undefined, MarketingViewerQuestionId.options);
+}
+
+/** What an analysis holds, by part and by viewer question. A question
+ * the viewer did not answer, or every question when it gave no report,
+ * is "not answered" and held for the client. */
 export function findings(a: MarketingAnalysis): MarketingFinalFindings {
   const vp = a.parts.viewerReport;
   const parts = Object.fromEntries(Object.entries(a.parts)
     .map(([k, p]) => [k, p.status])) as MarketingFinalFindings["parts"];
-  return { analysis: "stored", parts, viewer: vp.status === "present"
-    ? "reported" : "not-available",
-  ...(vp.status === "missing" ? { viewerWhy: vp.why } : {}),
-  answers: vp.status !== "present" ? [] : vp.report.answers.map((x) =>
+  const why = vp.status === "missing" ? vp.why : "";
+  const answers = vp.status === "present" ? vp.report.answers.map((x) =>
     x.result === "answered" ? { question: x.question, result: "answered",
       problemFound: x.problemFound, confidence: x.confidence }
-      : { question: x.question, result: "not answered",
-        reasonData: x.reasonData }) };
+      : x.result === "not-answered" ? { question: x.question,
+        result: "not answered", reasonData: x.reasonData }
+        : { question: x.question, result: "not applicable",
+          reasonData: x.reasonData })
+    : MarketingViewerQuestionId.options.map((q) => ({ question: q,
+      result: "not answered", reasonData: `viewer not answered: ${why}` }));
+  return { analysis: "stored", parts, viewer: vp.status === "present"
+    ? "reported" : "not-available",
+  ...(vp.status === "missing" ? { viewerWhy: why } : {}), answers,
+  heldForClient: marketingHeldQuestions(a) };
 }
-

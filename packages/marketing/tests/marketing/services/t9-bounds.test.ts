@@ -118,3 +118,29 @@ describe("media_render: bounds and records", () => {
     void PIECE;
   });
 });
+
+describe("media_render: a job left queued", () => {
+  const stale = async (minutes: number) => {
+    const r = await t9Rig();
+    const { host } = await maker(r);
+    await host.call("media_render", scene());
+    const l = await r.ports.store.list("demo-bakery", "media-job");
+    const j = (l as any).records[0];
+    await r.ports.store.replace("demo-bakery", "media-job",
+      { ...j.record, state: "queued", result: undefined }, j.version);
+    r.host.test.clock.advance(minutes * 60_000);
+    return { r, host };
+  };
+  const states = async (r: any) => ((await r.ports.store.list("demo-bakery",
+    "media-job")) as any).records.map((x: any) => x.record.state);
+  it("is called failed at the next render once it is stale", async () => {
+    const { r, host } = await stale(16);
+    await host.call("media_render", scene());
+    expect(await states(r)).toEqual(["failed", "succeeded"]);
+  });
+  it("is left alone while it is fresh", async () => {
+    const { r, host } = await stale(5);
+    await host.call("media_render", scene());
+    expect(await states(r)).toEqual(["queued", "succeeded"]);
+  });
+});

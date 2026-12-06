@@ -1743,11 +1743,17 @@ host gives, and write "not checked" for what you were not given: you
 cannot hear a file, and you are not shown moving picture. A viewer
 may be connected that watches and listens to a finished file and
 answers a fixed list, with how sure it is. A question it did not
-answer is "not answered", never "passed": write "not checked" and
-hold the piece for a person. The viewer's report is an input, never a
-licence to say you watched. Your video deliverable cites only the
+answer (it cannot hear, it is off, it could not judge) is "not
+answered", never "passed", and differs from "not applicable" (the
+question does not apply to the file). Write "not checked" for it. The
+host holds the piece for the client's own look and listen: your video
+deliverable lists a `stillToConfirm` row for each such question, held
+for the client, with an item that begins "viewer not answered: " and
+the question. The viewer's report is an input, never a licence to say
+you watched. Your video deliverable cites only the
 final the host rendered, by the hash the host gave; the host refuses
-any other file, or a final whose analysis or report is missing.
+any other file, or a final whose analysis is missing, or a deliverable
+that leaves out the hold above.
 
 No one at the operator reads Arabic. Arabic lettering is set only by
 the renderer; the brand sheet fixes names and how they are said; an

@@ -261,6 +261,17 @@ describe("viewer report", () => {
     expect(r.answers[7].result).toBe("not-applicable");
     expect(issuePath(MarketingViewerReport, r)).toBe(null);
   });
+  it("accepts a not-answered answer with its reason, and no more", () => {
+    const r = product("viewer-report");
+    r.answers[2] = { question: "lips-and-sound", result: "not-answered",
+      reasonData: "This viewer cannot hear." };
+    expect(issuePath(MarketingViewerReport, r)).toBe(null);
+    r.answers[2].reasonData = undefined;
+    expect(issuePath(MarketingViewerReport, r)).toBe("answers.2.reasonData");
+    r.answers[2] = { question: "lips-and-sound", result: "not-answered",
+      reasonData: "x", confidence: 0.9 };
+    expect(issuePath(MarketingViewerReport, r)).not.toBe(null);
+  });
   it("rejects a not-applicable answer with no reason", () => {
     const r = withPath(product("viewer-report"), "answers.7.reasonData",
       undefined);

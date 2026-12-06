@@ -34,8 +34,7 @@ describe("media_render: the final", () => {
         x.result === "not answered");
       expect(no.map((x: any) => x.question).sort()).toEqual(
         ["lips-and-sound", "music-mood-and-tempo",
-          "names-and-prices-said", "voice-tone",
-          "words-on-screen-readable"]);
+          "names-and-prices-said", "voice-tone"]);
       for (const x of no) {
         expect(x.problemFound).toBeUndefined();
         expect(x.confidence).toBeUndefined();
@@ -72,10 +71,15 @@ describe("media_render: the final", () => {
   });
 });
 
+const HELD = (q: string, more: object = {}) => ({ item:
+  `viewer not answered: ${q}`, heldFor: "final-listen", who: "client",
+...more });
+
 async function deliverable(r: T9Rig, hash: string | undefined,
-  artifact = "video-deliverable") {
+  artifact = "video-deliverable", held: string[] = []) {
   const s = submission(artifact, 1, "draft", "demo-bakery", true);
   const body = s.document.body as any;
+  if (held.length > 0) body.stillToConfirm = held.map((q) => HELD(q));
   const rows = artifact === "video-deliverable" ? body.files
     : body.assets.files;
   for (const f of rows) {
@@ -135,18 +139,63 @@ describe("artifact_submit: a deliverable cites what the host rendered", () => {
     expect(said(await deliverable(r, o.fileHash)))
       .toMatch(/^not-rendered: the final has no analysis/);
   });
-  it("refuses a final whose viewer report is missing", async () => {
-    const r = await rig({ viewer: { off: true } });
-    const o = await finalOf(r);
-    expect(said(await deliverable(r, o.fileHash)))
-      .toMatch(/^not-rendered: the final has no viewer report/);
-  });
-  it("accepts a final the viewer could not hear all of, as reported",
+  it("holds a video for the client when the viewer could not answer",
     async () => {
       const r = await rig({ viewer: { deaf: true } });
       const o = await finalOf(r);
-      expect((await deliverable(r, o.fileHash)).ok).toBe(true);
+      const qs = ["lips-and-sound", "music-mood-and-tempo",
+        "names-and-prices-said", "voice-tone"];
+      expect(o.checks.heldForClient.sort()).toEqual(qs);
+      const none = said(await deliverable(r, o.fileHash));
+      expect(none).toMatch(/^not-rendered: the viewer did not answer: /);
+      for (const q of qs) expect(none).toContain(q);
+      const some = said(await deliverable(r, o.fileHash,
+        "video-deliverable", qs.slice(1)));
+      expect(some).toContain("lips-and-sound");
+      expect(some).not.toContain("voice-tone");
+      const ok = await deliverable(r, o.fileHash, "video-deliverable", qs);
+      expect(ok.ok, ok.message).toBe(true);
     });
+  it("takes a hold row for another person or purpose as no hold",
+    async () => {
+      const r = await rig({ viewer: { deaf: true } });
+      const o = await finalOf(r);
+      const qs = ["lips-and-sound", "music-mood-and-tempo",
+        "names-and-prices-said", "voice-tone"];
+      for (const bad of [{ who: "creative-director" }, { heldFor: "other" }]) {
+        const s = submission("video-deliverable", 1, "draft", "demo-bakery",
+          true);
+        const body = s.document.body as any;
+        for (const f of body.files) f.fileHash = o.fileHash;
+        body.stillToConfirm = qs.map((q) => HELD(q, bad));
+        const { host } = await r.run("graphic-designer",
+          "video-deliverable");
+        expect(said(ask(await host.call("artifact_submit", s))))
+          .toMatch(/^not-rendered: the viewer did not answer/);
+      }
+    });
+  it("with the viewer off, renders and analyses, and holds all eight",
+    async () => {
+      const r = await rig({ viewer: { off: true } });
+      const o = await finalOf(r);
+      expect(o.checks.analysis).toBe("stored");
+      expect(o.checks.answers.every((x: any) =>
+        x.result === "not answered"
+        && /viewer not answered/.test(x.reasonData))).toBe(true);
+      expect(o.checks.heldForClient).toHaveLength(8);
+      const all = o.checks.heldForClient as string[];
+      expect(said(await deliverable(r, o.fileHash)))
+        .toMatch(/^not-rendered: the viewer did not answer: /);
+      const ok = await deliverable(r, o.fileHash, "video-deliverable", all);
+      expect(ok.ok, ok.message).toBe(true);
+    });
+  it("does not hold what does not apply to the file", async () => {
+    const r = await rig();
+    const o = await finalOf(r);
+    expect(o.checks.heldForClient).toEqual([]);
+    expect(o.checks.answers.filter((x: any) =>
+      x.result === "not applicable")).toHaveLength(1);
+  });
   it("refuses another piece's final", async () => {
     const r = await rig();
     const o = await finalOf(r);
