@@ -62,7 +62,7 @@ merged.
 
 Role packs:
 
-- `seo-specialist`: running (first unit, started 06:27 UTC)
+- `seo-specialist`: merged (reviewed at 7d6569c, fixed at 4981bde)
 - `managing-director`: running
 - `account-manager`: running
 - `client-onboarding`: merged (reviewed at 1ecebae, fixed at 67f34be)
