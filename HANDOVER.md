@@ -164,17 +164,17 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 ## Next step
 
 Stage 3, part 3A (the core, with no network) is on this branch and
-`npm run check` exits 0: contract 2592 tests, engine 1474, marketing
-999, tools 381, 29 packs.
+`npm run check` exits 0: contract 2592 tests, engine 1484, marketing
+1004, studio 304, 3D 30, tools 383, 29 packs.
 
 - **In hand under the new lead (since 2026-12-06, `LEDGER.md` 4ag
   and 4ah).** Five units, each a Sonnet sub-session or agent on its
   own branch and its own files; a unit is merged here only after
   the lead has read its diff, re-run its checks and, for media,
   looked at its frames:
-  - E7, `claude/s3-e7-own-keys`: the full check could fail with the
-    random seed of one engine property test; the fix and a fixed
-    list in the fuzz tests.
+  - E7 is MERGED: the full check could fail with the random seed
+    of one engine property test; lookups by a document's own keys,
+    and a fixed list of names in every fuzz test.
   - P1, `claude/s3-p1`: families as folders; joins, camera and
     finish as scene-level kinds; SVG nodes; the catalogue as its
     own generated skill (`docs/briefs/s3-p1-studio-plumbing.md`).
@@ -186,15 +186,17 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   - Q2, `claude/s3-q2`: the route rule corrected to 4ae
     (`docs/briefs/s3-q2-route-rule.md`).
   After P1 and F7a: the six other families, one worker each; a
-  faster render; core and sound wired into the composition.
+  faster render with a measuring pass for text; core and sound
+  wired into the composition. The soft plate behind text is
+  withdrawn (`LEDGER.md` 4ai): the families replace it.
 - In a fresh container the studio's rendered tests skip themselves
   until `pnpm --filter @payroll/marketing-studio assets` has
   fetched the fonts and test pictures; with them, 299 studio tests
   pass. The 3D package's Blender tests skip until
   `packages/studio/three-d/scripts/install-blender.sh` has run.
 - Owner's words: `docs/direction/` files 2 to 32. Rulings and the
-  lead's reading: `LEDGER.md` 4 to 4ah. Later sections override
-  earlier ones; 4ab to 4ah (the media bar, the studio, the public
+  lead's reading: `LEDGER.md` 4 to 4ai. Later sections override
+  earlier ones; 4ab to 4ai (the media bar, the studio, the public
   repository, the new lead) are the newest.
 - Design: `docs/superpowers/specs/` (product, core, studio). Plan:
   `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Briefs:
