@@ -1,0 +1,91 @@
+# Playbook: pre-launch QA
+
+Verified: 2026-12-06
+
+**Trigger**: a page, site or store change is ready for release.
+**Inputs**: staging URL, `landing-page-spec`, `measurement-plan`, the
+build file.
+**Output**: `qa-report` ([template](../templates/qa-report.md)) with
+evidence, signed off by the operations-manager.
+
+Run on staging; repeat the smoke part on live after release.
+
+## Steps
+
+1. **Freeze.** Note the build version and commit. Done when the report
+   names what was tested.
+2. **Devices and browsers.** Test a current iPhone with Safari, a
+   mid-range Android with Chrome, a desktop with Chrome and Safari or
+   Firefox, and 320, 375, 768, 1280 px widths. The test set follows the
+   client's analytics; if none, use that set. [judgment] Done when each
+   row has pass or a logged defect with a screenshot.
+3. **Links.** Crawl every link and button: internal 200, external
+   reachable, `tel:` and `wa.me` open the right app, anchors land
+   below the sticky header. Open flagged links by hand because
+   firewalls and login walls cause false reports.
+4. **Forms.** Submit valid, invalid, empty, Arabic, long and duplicate
+   entries; check validation messages in the page language, the thank-you
+   state, the CRM record with all hidden fields, the notification, the
+   failure path and spam rejection. [forms](forms-crm-whatsapp.md)
+5. **Tracking.** Run the test that closes the
+   [tracking playbook](tracking-implementation.md) and attach the log.
+   Done when each event shows once per action with consent granted and
+   no ad event with consent denied.
+6. **Speed.** Measure on a throttled mobile profile against the budget;
+   record LCP, INP or total blocking time, CLS, page weight and
+   request count. Field data is shown only when enough real visits
+   exist, so use lab data and say so. [A5] Done when the three vitals
+   targets (2.5 s, 200 ms, 0.1) are met in lab or the gap is accepted
+   in writing. [A1]
+7. **Accessibility.** Automated scan plus keyboard, 200% zoom and a
+   screen reader pass: [accessibility](../frameworks/accessibility-aa.md).
+   Done when no failure in the six common categories remains. [B4]
+8. **Language and direction**: Arabic and English render, switch keeps
+   the page, `lang` and `dir` correct, no mixed-direction glitches.
+9. **Search basics**: one h1, title, description, canonical,
+   `noindex` as specified, hreflang pairs reciprocal, sitemap and
+   robots unaffected, schema validates if present, redirects tested.
+   [F17][F18][F20]
+10. **Security and privacy**: HTTPS everywhere, no mixed content,
+    headers set as agreed, no secrets in source, consent banner works
+    in both languages, cookies after reject match the plan.
+    [security](../frameworks/security-basics.md)
+11. **Content match**: price, offer, phone, address, hours and claims
+    equal the approved copy; regulated wording unchanged from the
+    approved text.
+12. **Rollback**: restore point exists and a rollback step is written
+    with an estimated time.
+13. **Sign-off**: list defects by severity; submit to the
+    operations-manager.
+
+## Severity and release rule
+
+- **Blocker**: form, checkout, call button or tracking of the main
+  conversion fails; page not usable on a phone; wrong price or claim;
+  data exposed. No release.
+- **Major**: a vital misses target by over 20%; an accessibility
+  failure on the main path; Arabic layout broken. Release only with
+  the operations-manager's written acceptance. [judgment]
+- **Minor**: cosmetic, off the main path. Release and log.
+
+## After release (smoke test on live)
+
+Within 15 minutes: home or landing page loads, one form lead reaches
+the CRM, one tracking preview confirms events, the thank-you state,
+the call button, the language switch. Watch 60 minutes, then at 24
+hours compare event counts with the previous week.
+
+## Failure modes
+
+- Testing only your own fast desktop.
+- Testing English and assuming Arabic passes.
+- Tracking tested with an ad blocker on, so nothing fires and nobody
+  notices until later: turn blockers off for the tracking test and on
+  for a usability check.
+- Cache serving the old page after release: purge and re-check.
+- Passing a lab score and ignoring the field metrics a week later.
+
+## Effort
+
+Landing page: one to two hours. Small store change: two to four hours.
+New store: one to two days. [judgment]
