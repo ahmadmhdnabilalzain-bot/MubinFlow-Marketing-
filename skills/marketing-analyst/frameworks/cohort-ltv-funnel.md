@@ -7,7 +7,7 @@ diagnosis, comparing audiences.
 ## Cohort analysis
 - A cohort groups customers who share a trait and time span, such as
   the month of first purchase, so you can watch how they behave across
-  their life with the business.
+  their life with the business [S70].
 - Build: rows = acquisition month, columns = months since first
   purchase, cells = share still active or revenue per customer.
   Read down a column to see whether newer cohorts are better.
@@ -18,7 +18,7 @@ diagnosis, comparing audiences.
 
 ## Lifetime value
 - Customer lifetime value is the forecast net profit a customer brings
-  over the whole relationship. Use margin, not revenue.
+  over the whole relationship [S71]. Use margin, not revenue.
 - Simple formula for a repeat business: LTV = average order value x
   gross margin x orders per year x expected years. Prefer observed
   cohort value to 12 months over a formula with a guessed lifespan.

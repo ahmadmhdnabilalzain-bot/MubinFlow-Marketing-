@@ -29,7 +29,7 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
   Performance Lead `[judgment]`.
 - Public holidays follow the federal rules: Eid al-Fitr, Arafah, Eid
   al-Adha, Hijri New Year, the Prophet's birthday, New Year and
-  National Day on 2 and 3 December [S54][unverified].
+  National Day on 2 and 3 December [S54][S55].
 - Summer (June to August) empties the cities of many residents;
   seasonal index per client, not per country.
 
@@ -50,7 +50,7 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
   for clients who read it. Write natural Modern Standard Arabic suited
   to the Gulf; have the Account Manager check client-facing text.
 - Right-to-left rendering: set text direction on the block containing
-  Arabic plus its punctuation; numbers run left to right [unverified].
+  Arabic plus its punctuation; numbers run left to right [S73].
 - Report dimensions by language (ad language, page language, WhatsApp
   language) because Arabic and English audiences often differ in
   conversion and value.

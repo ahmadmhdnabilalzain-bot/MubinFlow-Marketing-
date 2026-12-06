@@ -19,7 +19,7 @@ when a total and its parts disagree.
   base.
 
 ## Trap 2: regression to the mean
-- An extreme result is usually followed by a more typical one.
+- An extreme result is usually followed by a more typical one [S59].
 - Example: the week after a record bad week looks like recovery after
   "our fix". Without a control, the fix cannot take the credit.
 - Detect: was the pre-period an outlier beyond three standard
@@ -30,7 +30,7 @@ when a total and its parts disagree.
 
 ## Trap 3: survivorship bias
 - Looking only at items that passed a filter, ignoring those that did
-  not.
+  not [S60].
 - Example: judging creatives by the ones still running; the losers
   were switched off. Judging customers by those still subscribed.
 - Detect: ask "what is missing from this table?" Check counts at the

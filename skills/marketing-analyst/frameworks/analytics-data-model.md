@@ -15,7 +15,7 @@ reporting (see [reporting APIs](reporting-apis.md)).
   identifier. Reports mix event-, session- and user-scoped fields; a
   field's scope decides what it can be combined with.
 - A **key event** is an event the business marks as important, and
-  Google Ads conversions can be created from it [unverified].
+  Google Ads conversions can be created from it [S6].
 - Parameters appear in reports only after you register them as custom
   dimensions or metrics [S3].
 - Standard reports and explorations read different stores: thresholds,
@@ -55,8 +55,8 @@ reporting (see [reporting APIs](reporting-apis.md)).
   query on a standard property [S12]. Standard reports are not
   sampled in the same way; use them for totals.
 - **(other) row.** Appears when a table exceeds its row limit;
-  secondary dimensions and filters make it likelier [unverified]. Daily
-  values above about 500 per dimension signal high cardinality [unverified].
+  secondary dimensions and filters make it likelier [S13]. Daily
+  values above about 500 per dimension signal high cardinality [S13].
 - **Retention.** Event-level data kept 2 or 14 months, which limits
   explorations and funnels but not standard reports [S15]. Set 14
   months at onboarding; it is not retroactive `[judgment]`.
@@ -65,10 +65,10 @@ reporting (see [reporting APIs](reporting-apis.md)).
 
 ## Identity
 - Blended reporting identity combines user ID, device and modelled
-  data; observed omits modelling [unverified]. User counts shift when you
+  data; observed omits modelling [S26]. User counts shift when you
   switch; never compare user counts across the two.
 - Google signals adds signed-in users; the same person may be counted
-  more than once across devices [unverified].
+  more than once across devices [S27].
 
 ## Export and API
 - BigQuery daily export: up to 1 million events a day on a standard
@@ -77,7 +77,7 @@ reporting (see [reporting APIs](reporting-apis.md)).
   user counts differ [S1].
 - Data API quotas, standard property: 200,000 tokens a day, 40,000 an
   hour, 10 concurrent requests [S17]. A core request returns up to
-  250,000 rows [unverified].
+  250,000 rows [S18].
 - Measurement Protocol: 25 events per request; backdating up to 72
   hours [S22]. Use it for server-side outcomes (CRM stage, offline
   sale), not to replay browser events.
@@ -87,8 +87,8 @@ reporting (see [reporting APIs](reporting-apis.md)).
   Assistant, tag-manager preview or `debug_mode` [S23]. Events do not
   show when analytics consent is denied [S23].
 - Cross-domain journeys need the linker parameter to survive redirects
-  [unverified]. Unwanted referrals (payment gateways) are listed per stream,
-  up to 50, and are not retroactive [unverified].
+  [S28]. Unwanted referrals (payment gateways) are listed per stream,
+  up to 50, and are not retroactive [S29].
 
 ## Worked mini-example
 Sahaab books by phone and WhatsApp. Plan: `book_consultation_click`

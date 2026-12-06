@@ -10,7 +10,7 @@ client asks why analytics shows fewer users than ad platforms.
 - **Consent banner.** Under Consent Mode, tags run with four signals:
   `ad_storage`, `analytics_storage`, `ad_user_data` and
   `ad_personalization`, each granted or denied; the last two were added
-  in November 2023 [unverified].
+  in November 2023 [S24].
   Denied analytics consent reduces observed users and sessions.
 - **Modelling.** GA4 models behaviour for denied users only when
   consent mode is on every page and the property has at least 1,000
@@ -23,10 +23,10 @@ client asks why analytics shows fewer users than ad platforms.
   7 days [S134]. Returning-visitor and cohort counts understate.
 - **Chrome.** Google said on 17 October 2025 that it keeps the current
   user-choice approach to third-party cookies and retired several
-  Privacy Sandbox technologies [unverified]. Do not plan on cookie loss
+  Privacy Sandbox technologies [S136]. Do not plan on cookie loss
   dates; plan on consent and Safari loss.
 - **Apple Mail.** Mail Privacy Protection downloads remote content in
-  the background, so open rates are unreliable [unverified]. Report clicks
+  the background, so open rates are unreliable [S132]. Report clicks
   and downstream outcomes, not opens.
 - **App tracking.** On iOS, apps need user permission to track; opt-out
   removes the advertising identifier [unverified]. App install

@@ -28,7 +28,7 @@ before committing to a client.
 - **Use.** Dashboards and scheduled PDF digests. Detail in
   [dashboard tool](frameworks/dashboard-tool.md).
 - **Limits.** Five sources per blend; extracts of 100 MB; free
-  schedules once a day [S101][unverified][S104].
+  schedules once a day [S101][S103][S104].
 - **API.** Community connectors let a program add sources; checks on
   current terms before building [unverified].
 - **Pitfalls.** Credentials tied to a leaver; blends on mixed grain.
@@ -37,16 +37,16 @@ before committing to a client.
 - **Use.** Prepared tables, reconciliation, pacing. See
   [spreadsheet methods](frameworks/spreadsheet-methods.md).
 - **Limits.** 20 million cells per Sheets file [S105]; IMPORTRANGE
-  10 MB [unverified]; Apps Script fetch quotas [unverified].
+  10 MB [S108]; Apps Script fetch quotas [S109].
 - **API.** Sheets API and Apps Script write tables on a schedule.
 
 ## Ad platform reporting
 - **Google Ads.** UI reports, scripts, and the API with GAQL; conversion
-  lag and by-conversion-time fields matter [unverified][S116][unverified].
+  lag and by-conversion-time fields matter [S113][S116][unverified].
 - **Meta Ads Manager and Insights API.** Attribution setting per
   column; async jobs; 37-month history [S110][S111].
 - **LinkedIn Campaign Manager and adAnalytics.** Demographic reports
-  approximate; 2-year retention for demographics [unverified].
+  approximate; 2-year retention for demographics [S122].
 - **TikTok Ads Manager.** Check its own API documentation before
   automating [unverified].
 - **Pitfalls.** Reading platform ROAS as profit; comparing mixed
@@ -56,14 +56,14 @@ before committing to a client.
 - **Use.** Query, page, country, device performance; feeds
   `ranking-report` consumers.
 - **Limits.** 50,000 rows a day per site per type through the API,
-  25,000 rows per request, data 2 to 3 days late [S123][unverified].
-- **Pitfall.** Anonymised queries missing from tables [unverified].
+  25,000 rows per request, data 2 to 3 days late [S123][S125].
+- **Pitfall.** Anonymised queries missing from tables [S124].
 
 ## Commerce and CRM
 - **Shopify.** Orders, customers, discount codes; reports and ShopifyQL
-  [unverified]; API leaky-bucket limits [unverified].
-- **Klaviyo.** Email and SMS revenue; rate tiers [unverified]; open rates
-  inflated by Apple Mail Privacy Protection [unverified].
+  [S130]; API leaky-bucket limits [S129].
+- **Klaviyo.** Email and SMS revenue; rate tiers [S131]; open rates
+  inflated by Apple Mail Privacy Protection [S132].
 - **CRM or lead sheet.** Source, stage, value and turnover band fields;
   the anchor for lead clients.
 - **Call tracking.** Number per source; log duration and outcome.

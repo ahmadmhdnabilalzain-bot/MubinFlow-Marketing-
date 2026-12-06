@@ -21,7 +21,7 @@ settings, CRM or store source fields, past tests.
    anchor outcomes. Over 1.3 means heavy overlap `[judgment]`.
 4. **Check the model settings.** GA4 attribution model and lookback
    ([data model](../frameworks/analytics-data-model.md)); Google Ads
-   data-driven default [unverified]; Meta windows [S110]. Done when each is
+   data-driven default [S118]; Meta windows [S110]. Done when each is
    recorded.
 5. **Use path and first-touch evidence** from CRM sources and survey
    questions, especially for WhatsApp and phone leads that analytics

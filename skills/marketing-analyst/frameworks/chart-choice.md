@@ -14,7 +14,7 @@ Selecting visuals for a dashboard or report; reviewing one.
 - Flow or funnel: horizontal funnel bar with step rates.
 - Exact values needed: a table, with the key column highlighted.
 The Financial Times visual vocabulary groups charts by the relationship
-being shown [unverified]; use it as a lookup.
+being shown [S74]; use it as a lookup.
 
 ## Declutter rules
 1. One message per chart; title states it ("Bookings fell 12% after
@@ -36,13 +36,13 @@ being shown [unverified]; use it as a lookup.
 - Mark provisional data as hatched or dotted with a note.
 
 ## Accessibility and language
-- Text contrast of at least 4.5:1 [unverified]. Do not use colour alone; add
+- Text contrast of at least 4.5:1 [S72]. Do not use colour alone; add
   labels or markers for colour-blind readers.
 - Arabic reports: charts mirror in reading direction (time runs right to
   left in right-to-left layouts, a convention not universal; keep
   time left to right where the client's own materials do) `[judgment]`.
   Set text direction on elements containing Arabic and punctuation,
-  because neutral characters take the base direction [unverified].
+  because neutral characters take the base direction [S73].
 - Numerals: choose Western or Arabic-Indic digits once per client and
   keep it.
 

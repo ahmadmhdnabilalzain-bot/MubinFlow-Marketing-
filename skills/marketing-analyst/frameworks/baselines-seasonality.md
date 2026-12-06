@@ -39,9 +39,9 @@ Any "up or down" statement, any forecast and any year-on-year view.
 - Build a holiday calendar tab with the observed days each year.
   Public holiday rules (Eid al-Fitr 1 to 3 Shawwal, Arafah, Eid
   al-Adha 10 to 12 Dhu al-Hijjah, National Day 2 and 3 December) come
-  from the federal list [S54][unverified].
+  from the federal list [S54][S55].
 - Day of week shifts as well: a holiday that falls on a weekend is not
-  moved [unverified].
+  moved [S55].
 - The working week changed on 1 January 2022: federal and Dubai
   government moved to Monday to Thursday plus a Friday half day, with a
   Saturday and Sunday weekend [S45]. For trends running through 2021,

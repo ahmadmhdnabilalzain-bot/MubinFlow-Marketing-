@@ -13,7 +13,7 @@ pacing, small forecasts, the prepared table behind a dashboard.
   sheet passes about 5 million cells or recalculates slowly
   `[judgment]`.
 - IMPORTRANGE receives up to 10 MB per request, needs per-source
-  permission and slows in long chains [unverified]. Pull from one hub sheet;
+  permission and slows in long chains [S108]. Pull from one hub sheet;
   do not chain.
 
 ## Methods

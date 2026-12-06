@@ -18,24 +18,24 @@ share of new customers with suspicion `[judgment]`.
 1. **Randomised lift test.** Google Ads Conversion Lift compares people
    who saw ads with a control that did not, by user or by geography;
    it is not open to every account and may need a Google
-   representative [unverified]. Meta offers a similar lift study; check the
+   representative [S61]. Meta offers a similar lift study; check the
    current terms in Ads Manager before promising one
    [unverified].
 2. **Geo experiment.** Switch spend off or on in matched regions. Google
    Meridian's GeoX needs daily regional data, and advises at least 10
    regions, with random assignment under 20 regions and 50 to 100 plus
-   for robust matching [unverified]. The UAE has seven emirates, so a pure
+   for robust matching [S64]. The UAE has seven emirates, so a pure
    regional design is thin; a matched-pair design on cities or
    postcode groups, or an on-off time test, is the fallback; label it
    weak evidence.
 3. **Open-source mix models.** Meridian (Google) and Robyn (Meta) fit
    a model on spend and outcomes over time, can take lift results as
-   priors, and need no personal data [unverified]. Their pages state no
+   priors, and need no personal data [S66][S67]. Their pages state no
    minimum history; as a rule of thumb ask for 2 or more years of
    weekly data and meaningful spend variation `[judgment]`. Most
    fixture clients are too small and too stable for this.
 4. **Paired geo with trimmed match** estimates incremental return per
-   spend with an interval from paired regions [unverified].
+   spend with an interval from paired regions [S68].
 5. **Observational tricks:** pause and watch (on-off), staggered launch,
    before and after with a control series. Always pair with a control.
 
