@@ -63,11 +63,20 @@ export async function marketingIntakeKeep(
       submittedAt: now.instant });
     const files = [...base.files];
     const before = files.length;
+    const kept = JSON.stringify(base.reads ?? []);
+    const recs = [...(base.reads ?? [])];
     for (const r of reads) {
-      out.push(await keepOne(tx, s, client, r, files, now.instant));
+      const k = await keepOne(tx, s, client, r, files, now.instant);
+      out.push(k);
+      if (r.ok && r.record && k.status !== "refused") {
+        const at = recs.findIndex((x) => x.ref === r.ref);
+        if (at < 0) recs.push(r.record); else recs[at] = r.record;
+      }
     }
-    if (held.ok && files.length === before) return marketingOk({});
-    const next = { ...base, files, submittedAt: now.instant };
+    const same = JSON.stringify(recs) === kept;
+    if (held.ok && files.length === before && same) return marketingOk({});
+    const next = { ...base, files, submittedAt: now.instant,
+      ...(recs.length > 0 ? { reads: recs } : {}) };
     const w = held.ok
       ? await tx.replace(client, "intake", next, held.version)
       : await tx.create(client, "intake", next);
@@ -89,9 +98,11 @@ async function keepOne(
     return refused(r.ref, "purpose-conflict");
   }
   if (!held && files.length >= s.maxFiles) return refused(r.ref, "too-many");
-  const message = said(held !== undefined, r.leftOut, r.cut);
+  // With the whole text kept in parts, only a cut of that is a cut.
+  const cut = r.record ? r.fullCut : r.cut;
+  const message = said(held !== undefined, r.leftOut, cut);
   const base = { ref: r.ref, material: r.purpose === "logo" ? undefined : id,
-    leftOut: r.leftOut, cut: r.cut, text: r.text, whole: r.whole, message };
+    leftOut: r.leftOut, cut, text: r.text, whole: r.whole, message };
   if (!held) files.push({ purpose: r.purpose, ref: r.ref });
   if (r.purpose === "logo") {
     return { ...base, status: held ? "already-stored" : "stored" };

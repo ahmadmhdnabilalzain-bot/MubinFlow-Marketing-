@@ -14,7 +14,12 @@ export type MarketingIntakePart = z.infer<typeof MarketingIntakePart>;
 /** `intake_read`: nothing but an optional part name. */
 export const MarketingIntakeReadInput = z.strictObject({
   part: MarketingIntakePart.optional(),
-});
+  /** With part "files": which paper, by name, and which part of its
+   * text (from 1); without them each paper's first part and fields. */
+  file: z.string().min(1).max(200).optional(),
+  n: z.number().int().min(1).max(200).optional(),
+}).refine((i) => (i.file === undefined) === (i.n === undefined),
+{ message: "file and n go together" });
 export type MarketingIntakeReadInput =
   z.infer<typeof MarketingIntakeReadInput>;
 
