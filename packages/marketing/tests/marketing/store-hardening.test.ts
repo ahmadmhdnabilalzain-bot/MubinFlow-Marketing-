@@ -207,3 +207,27 @@ describe("the records the contract has landed", () => {
     expect(r, JSON.stringify(r)).toMatchObject({ ok: true });
   });
 });
+
+describe("the regulated-sector table", () => {
+  const table = (version: number) => ({
+    ...fx("regulated-sectors"), version });
+  it("keeps versions, reads the latest, and refuses a change", async () => {
+    const s = marketingMemoryStore();
+    const one = { ...table(1) }, two = { ...table(2) };
+    delete (one as any).client; delete (two as any).client;
+    expect(await s.create(A, "regulated-sectors", one))
+      .toMatchObject({ ok: true });
+    expect(await s.create(A, "regulated-sectors", two))
+      .toMatchObject({ ok: true });
+    const all = (await s.list(A, "regulated-sectors")) as any;
+    const latest = all.records.map((r: any) => r.record)
+      .sort((x: any, y: any) => y.version - x.version)[0];
+    expect(latest.version).toBe(2);
+    expect(await s.replace(A, "regulated-sectors", two, 1))
+      .toMatchObject({ ok: false, code: "create-only" });
+    expect(await s.remove(A, "regulated-sectors", "2", 1))
+      .toMatchObject({ ok: false, code: "create-only" });
+    expect(await s.create(A, "regulated-sectors", two))
+      .toMatchObject({ ok: false, code: "exists" });
+  });
+});

@@ -13,7 +13,8 @@ import {
   MarketingCostTable, MarketingCustomerMaterial, MarketingDefaultMix,
   MarketingFlag,
   MarketingCustomer, MarketingCustomerConsent, MarketingInboxItem,
-  MarketingOperatorSettingsRecord, MarketingStoredDocument,
+  MarketingOperatorSettingsRecord, MarketingRegulatedSectors,
+  MarketingStoredDocument,
   MarketingProviderCharge, MarketingCallbackEvent,
   MarketingExpectation, MarketingMediaAsset,
   MarketingMediaJob, MarketingPeriodBudget, MarketingPiece,
@@ -105,6 +106,10 @@ export const MARKETING_COLLECTIONS = {
   "arabic-check": def(MarketingArabicCheck, (r) => r.id, true),
   "operator-settings": def(MarketingOperatorSettingsRecord,
     (r) => String(r.version)),
+  // The operator's table, like the cost table: no client field, so one
+  // copy is held under each client; a change is a new version.
+  "regulated-sectors": def(MarketingRegulatedSectors,
+    (r) => String(r.version), true),
   inbox: def(MarketingInboxItem, (r) => r.id),
   customer: def(MarketingCustomer, (r) => r.id),
   "customer-consent": def(MarketingCustomerConsent,
