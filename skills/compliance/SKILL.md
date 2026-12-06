@@ -62,8 +62,10 @@ hand the question to a person.
 - Every item has a completed pre-flight record naming the regime,
   the permits needed and held, and the claims with evidence.
 - Open questions are routed to a named person, not buried in a note.
-- Nothing sector-regulated goes out without the client's named
-  licence-holder or professional having approved the wording.
+- Nothing sector-regulated is prepared for release without client
+  approval on record from the client's named licence-holder or
+  professional. Release is always made by a person or inside a
+  standing release; an agent signs off and stops.
 
 ## Router
 

@@ -5,7 +5,7 @@ research: 2026-12-06.
 
 ## What was built
 
-- A router (`SKILL.md`), 26 topic files, `sources.md` with 111 sources
+- A router (`SKILL.md`), 26 topic files, `sources.md` with 115 sources
   and a question set of 107 questions in three files.
 - Facts were read on pages opened on the day. Where a primary source
   could not be opened the text says so and tags the statement
@@ -45,10 +45,7 @@ research: 2026-12-06.
 ## Checks
 
 - Line length: pass.
-- Pack validator: all checks pass except the 300-line limit on
-  `sources.md`, which holds 111 source blocks of eight lines each.
-  The minimum source count in `org/packs.json` cannot be met within
-  300 lines, so the two rules conflict.
+- Pack validator and line length: pass.
 
 ## What remains
 

@@ -34,6 +34,12 @@ I could not confirm which online-gaming or sports-wagering licences are
 operating as of today. Do not tell a client that betting is open
 [unverified].
 
+Platform change: from 10 March 2026 Google Ads allows entities
+authorised by the GCGRA to advertise lotteries, internet gaming and
+sports wagering in the UAE, with the operator holding a GCGRA licence
+and passing Google's country certification [S113]. This does not lift
+the stop rule below: a person must still see the licence first.
+
 ## 2. What a marketer may and may not do
 
 Default: no promotion of any gaming, betting, lottery or casino

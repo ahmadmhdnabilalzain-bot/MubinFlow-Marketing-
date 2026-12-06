@@ -151,11 +151,17 @@ promise "zero corporate tax risk" to mainland SMEs.
 2. Content: the media content standards apply to the post wherever the
    firm is licensed [S1]. "Zero risk" is an exaggerated claim; Article
    33 bars exaggeration and exclusivity claims [S2].
-3. Sector: tax advice is not on the Article 33(10) list [S2]. Whether
-   another authority regulates tax advice promotion was not researched;
-   flag it to a person.
+3. Sector: tax advice is not on the Article 33(10) list [S2]. The
+   Federal Tax Authority registers tax agents, the people appointed to
+   represent a taxpayer before it; registration needs a qualification,
+   three years' experience, an examination, a fee and indemnity
+   insurance [S115]. I found no FTA or other rule on advertising tax
+   advice. So: ask the client for its FTA tax-agent registration
+   before the posts say it "represents" clients before the FTA, and
+   name no sector permit rule for advertising itself [judgment]. If
+   the client cannot show registration, stop and ask a person.
 4. Output: rewrite the claim, date the tax statements, hand off with
-   the open sector question named.
+   the registration evidence named.
 
 ## Limits of this file
 

@@ -86,11 +86,11 @@ not become a note for later.
 - Paid partnership or creator post: disclosure on, creator permit
   checked. Done when each platform toggle is recorded.
 
-## Gate 7: sign-off and wording
+## Gate 7: client approval, sign-off and wording
 
-- Sector-regulated copy is approved in writing by the client's
-  named licence-holder or professional. Done when the approval is
-  attached with its date.
+- Sector-regulated copy has client approval on record from the
+  client's named licence-holder or professional. Done when the
+  approval is attached with who, when and where the proof is.
 - The item makes no statement that the client is approved, certified
   or compliant, except wording the regulator or client supplies.
 - Arabic and English versions say the same thing. Done when a
@@ -110,8 +110,9 @@ People, rights, music, symbols: consent ref
 Personal data / messaging: consent evidence ref
 AI assets: label decision
 Platform policy checked (policy name and date):
-Sign-off: name, role, date
-Result: pass | stop (rule number) | hold for answer
+Client approval: who, when, proof ref
+Agency sign-off: agent, date
+Result: pass, prepared for release | stop (rule number) | hold
 ```
 
 ## What to check first when an item is rejected

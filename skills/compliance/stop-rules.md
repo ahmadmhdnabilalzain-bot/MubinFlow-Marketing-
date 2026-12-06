@@ -7,15 +7,23 @@ with other work that does not depend on the answer. These rules are
 agency policy [judgment]; where a rule rests on a legal source, the
 topic file named gives it.
 
-## Who answers
+## Who decides
 
-- Account manager: first recipient of every stop.
-- Client's named licence-holder or professional: any sector claim,
-  licence, permit or approval question.
+- Account manager: first recipient of every stop. Signs off the
+  agency's side and prepares the item for release once the stop is
+  cleared.
+- Client's named licence-holder or professional: gives client approval
+  on record for any sector claim, licence or permit question.
 - Managing director: legal doubt, regulator contact, a client who
   insists on a stopped item.
 - Counsel: only through the managing director. The agent never gives
   legal advice to a client.
+
+Safe stop: an agent that owns a live channel may pause its own live
+activity at once when a rule below trips. It logs the stop and tells
+its manager and the account manager. Starting again is a release by a
+person (or inside a standing release that covers it). The agent never
+pauses another role's channel; it asks the owner of that channel.
 
 ## The rules
 
@@ -30,8 +38,9 @@ topic file named gives it.
    betting, lotteries, weapons, adult content, religious or
    political content. See [restricted categories](restricted-categories.md).
    Stop even if the client says it is licensed.
-4. **Medical, financial or investment claim without written sign-off**
-   from the client's licensed professional. See
+4. **Medical, financial or investment claim without client approval
+   on record** from the client's licensed professional. Agency
+   sign-off never replaces it. See
    [healthcare](healthcare-advertising.md) and
    [financial promotion](financial-promotion.md).
 5. **Guaranteed, risk-free or "best/number one" claim** with no

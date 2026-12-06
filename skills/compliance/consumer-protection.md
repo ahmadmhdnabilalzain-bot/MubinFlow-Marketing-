@@ -85,10 +85,19 @@ Decision rules:
   ask the client's category buyer. [S12]
 - Currency: the invoice shows the price in the local currency. Advertise
   in AED; show any foreign-currency figure as secondary. [S12]
-- Price tax treatment (VAT inclusive or exclusive) is not set by
-  Law 15/2020 as far as I read. Show the final payable price
-  prominently for consumers; for business buyers state "excl. VAT"
-  explicitly. [judgment]
+- Tax-inclusive display. Law 15/2020 and its executive regulation do
+  not say whether an advertised price includes VAT; Art 5 of the
+  regulation requires the price to be clear and legible, and that is
+  all [S12]. The tax authority's rule sits in the VAT executive
+  regulation, which I could not open; press reports say prices for
+  consumers must be shown VAT-inclusive, with exceptions for exports
+  and supplies to VAT-registered businesses that state the exclusion
+  clearly [unverified]. Press figures for the fine disagree, so quote
+  none. The VAT regulation was amended in 2026; whether that touched
+  price display is unconfirmed [unverified]. Agency working rule:
+  show the final payable price to consumers, with VAT included, and
+  write "excl. VAT" explicitly only for business buyers [judgment].
+  Who to ask: the client's tax adviser or the Federal Tax Authority.
 - Basic goods (cooking oil, eggs, dairy, rice, sugar, poultry,
   legumes, bread, wheat) cannot rise in price without prior Ministry
   approval under Cabinet Decision 120 of 2022. I read this only in
@@ -156,6 +165,18 @@ Decision rules:
   a refund or re-performance (Law Art 10 cl 2; Reg Art 13). [S11][S12]
 - "Satisfaction guaranteed" and "money back" are warranties. Write
   the conditions (period, how to claim) next to the claim. [judgment]
+- Return window for distance sales. I found no fixed statutory
+  window in Law 15/2020 or Cabinet Decision 66/2023 as read [S11][S12].
+  What the regulation does say: an e-commerce supplier must publish the
+  terms and conditions of return and replacement (Art 40(1)(g)); the
+  phrase "goods sold are neither returnable nor substitutable" is void
+  except for stated cases such as accepted defects, goods that cannot
+  be re-sold, perishables and made-to-order items (Art 34 cl 10); not
+  refunding the price is a void term (Art 34 cl 11) [S12]. A three-week
+  window quoted in other packs comes from a law-firm summary I could
+  not match to the text, so treat it as open [unverified]. Ask the
+  client's counsel or the Ministry of Economy and Tourism, and put the
+  client's own written window in the ad.
 - A clause that removes the supplier's duties under the law is void
   (Art 34). Do not write "no refunds in any case" into promo terms. [S12]
 - Repairs: record the agreed price and period; the regulation gives at
@@ -201,6 +222,12 @@ or your money back."
 5. "Fresh or money back": a warranty; state window and claim route
    (Reg Art 12). Put the roast-date promise in the terms. [S12]
 6. Card fee: none may be added at checkout (Reg Art 5 cl 3). [S12]
+   Cash-on-delivery fee: the regulation text read bars an added amount
+   only for credit-card use; it does not mention a cash-on-delivery
+   fee [S12]. Not stated either way: open. Ask the client's counsel
+   or the Ministry before advertising "COD +AED x"; if the client
+   insists, show the fee beside the price, never at the last step
+   [judgment].
 
 Result: ad held until the permit number is in hand.
 

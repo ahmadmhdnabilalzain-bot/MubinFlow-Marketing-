@@ -106,8 +106,15 @@ governs; the law-firm note [S7] is secondary. Confirm before quoting.
   Development Authority holds that role inside its own zones, where its
   licences are valid and no extra Dubai Media Council licence is needed
   [S6].
-- Abu Dhabi: ask the licensing authority; the Creative Media Authority
-  covers twofour54 freelancers [unverified].
+- Abu Dhabi: a June 2024 circular of the Abu Dhabi Department of
+  Economic Development, as reported by the press, says an influencer
+  needs a licence from it to offer advertising services, and that
+  establishments need a permit for advertising and must check that the
+  influencer they contract holds a valid licence [S114]. Whether it
+  still applies beside the federal permit is unconfirmed [unverified];
+  ask the licensing authority before an Abu Dhabi campaign. The
+  Creative Media Authority covers twofour54 freelancers
+  [unverified]. Quote no fine from the press report.
 - A free zone licence is valid for media activity within the zone's
   geographic border; activity outside it falls under national law [S1].
   A creator posting to the public is outside, so the permit still
