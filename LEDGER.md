@@ -957,3 +957,12 @@ media the module has approved can be seen and played inside the app.
   when a client leaves, the files are removed after a stated period.
 - The same screen is where the client finds a piece again to ask for
   a change or a top-up.
+- **Posted means gone from the preview**
+  (`docs/direction/2026-12-06-owner-direction-25.md`). The library
+  holds what is approved and waiting. When a piece has been published
+  everywhere it was scheduled for, it leaves the library and its
+  preview file is deleted; the client sees it from then on where it
+  lives, through the link to the live post in the month's results.
+  The lead's call on the full file: it is kept for a short period
+  the operator sets (thirty days unless changed), so that a post can
+  be repaired or cut for another platform, and is then deleted.
