@@ -9,11 +9,11 @@ systems; escalate that to the account manager.
 ## Terms
 
 - **Recovery time objective (RTO):** how long a component may stay in
-  recovery before the business suffers.
+  recovery before the business suffers [S57].
 - **Recovery point objective (RPO):** the point in time to which data
-  must be recovered after an outage.
+  must be recovered after an outage [S58].
 - Contingency planning links to incident response and recovery plans
-  [judgment]. Set RTO and RPO per asset class and write them down.
+  [S56]. Set RTO and RPO per asset class and write them down.
 
 ## Asset classes and targets [judgment]
 

@@ -20,8 +20,8 @@ OpenTelemetry export gives cost and token metrics by model and agent
 name, and per-request events with token counts and duration [S16].
 Prompts and tool details are redacted unless you opt in [S16]; opt in
 only with a retention rule, because they can hold client data.
-Metric names in the OpenTelemetry generative-AI conventions were
-still in development when checked, so pin the version [unverified].
+Metric names in the OpenTelemetry generative-AI conventions are in
+development status, so pin the version you use [S50].
 
 ## Budgets and caps
 
@@ -38,7 +38,7 @@ still in development when checked, so pin the version [unverified].
    returns an error that cannot be retried until the next month [S14].
    Keep headroom and check the tier before a campaign burst.
 5. Unbounded consumption is a named risk: set input size limits, rate
-   limits, timeouts and monitoring.
+   limits, timeouts and monitoring [S49].
 
 ## Timeouts and retries
 
@@ -50,7 +50,7 @@ still in development when checked, so pin the version [unverified].
   exponential backoff, and honours a retry-after header [S15].
 - Do not retry a limit that will not clear (a spend cap) [S15].
 - Add jitter to the delay so many agents do not retry together; it
-  cuts contention substantially.
+  cuts contention substantially [S51].
 - After three failures of one step, stop and escalate with the log;
   never loop silently [judgment].
 - A step with side effects (post, email, spend) is never retried

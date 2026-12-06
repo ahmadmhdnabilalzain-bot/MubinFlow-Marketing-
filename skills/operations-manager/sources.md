@@ -295,3 +295,219 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: provider appointment date moved; go-live 1 January 2027
+## S38
+- title: Little's law
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Little%27s_law
+- published: 2026-11-26
+- retrieved: 2026-12-06
+- tier: S
+- supports: L = lambda x W; stationarity condition; finite-window caveat
+## S39
+- title: Five whys
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Five_whys
+- published: 2026-09-27
+- retrieved: 2026-12-06
+- tier: S
+- supports: five whys method and its limits
+## S40
+- title: The Scrum Guide (2020)
+- publisher: Scrum.org and Scrum Inc.
+- url: https://scrumguides.org/scrum-guide.html
+- published: 2020-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: purpose and timebox of the retrospective
+## S41
+- title: First-pass yield
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/First-pass_yield
+- published: 2025-05-20
+- retrieved: 2026-12-06
+- tier: S
+- supports: FPY formula; rework counts against it; rolled yield
+## S42
+- title: Webhooks
+- publisher: Asana Developer Docs
+- url: https://developers.asana.com/docs/webhooks-guide
+- published: 2026-03-23
+- retrieved: 2026-12-06
+- tier: P
+- supports: Asana webhook handshake, delivery, retries, polling fallback
+## S43
+- title: Authentication
+- publisher: Asana Developer Docs
+- url: https://developers.asana.com/docs/authentication
+- published: 2025-10-13
+- retrieved: 2026-12-06
+- tier: P
+- supports: Asana token types; service account needs Enterprise
+## S44
+- title: Rate limiting
+- publisher: Atlassian Developer
+- url: https://developer.atlassian.com/cloud/jira/platform/rate-limiting/
+- published: 2026-12-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: Jira Cloud points quota, burst limits, 429 headers
+## S45
+- title: Events API
+- publisher: 1Password Developer
+- url: https://www.1password.dev/events-api/v3
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 1Password audit events, 120 days, legacy versions end
+## S46
+- title: Rate limits (n8n API)
+- publisher: n8n Docs
+- url: https://docs.n8n.io/connect/n8n-api/rate-limits
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: n8n API rate limits, off by default
+## S47
+- title: Overview, Harvest API V2
+- publisher: Harvest Help
+- url: https://help.getharvest.com/api-v2/introduction/overview/general/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Harvest limit of 100 requests per 15 seconds
+## S48
+- title: Reports API overview
+- publisher: Google for Developers
+- url: https://developers.google.com/workspace/admin/reports/v1/overview
+- published: 2026-09-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: Workspace activity reports: login, Drive, admin, token
+## S49
+- title: LLM10:2025 Unbounded Consumption
+- publisher: OWASP Gen AI Security Project
+- url: https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
+- published: 2025
+- retrieved: 2026-12-06
+- tier: P
+- supports: denial of wallet, quotas, timeouts, monitoring
+## S50
+- title: Semantic conventions for generative AI token metrics
+- publisher: OpenTelemetry
+- url: https://github.com/open-telemetry/semantic-conventions-genai
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: GenAI token usage metric names, development status
+## S51
+- title: Exponential Backoff And Jitter
+- publisher: AWS Architecture Blog
+- url: https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: jittered retries reduce contention
+## S52
+- title: Postmortem Culture: Learning from Failure
+- publisher: Google SRE Book
+- url: https://sre.google/sre-book/postmortem-culture/
+- published: 2017
+- retrieved: 2026-12-06
+- tier: P
+- supports: blameless postmortem and its triggers
+## S53
+- title: How to add people to a business portfolio and assign a business asset
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2169003770027706
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: inviting people; basic access by default; full access needed
+## S54
+- title: About the enforcement of Meta Advertising Standards
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/505720160452817
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: automated ad review; advertiser-level restriction; review route
+## S55
+- title: Appeal a policy-related suspension
+- publisher: Google Ads Policy Help
+- url: https://support.google.com/adspolicy/answer/3375595
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: appeal steps: fix every violation, then submit form
+## S56
+- title: SP 800-34 Rev. 1 Contingency Planning Guide
+- publisher: NIST
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+- published: 2010-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: contingency planning links to incident and disaster recovery
+## S57
+- title: Recovery Time Objective
+- publisher: NIST CSRC Glossary
+- url: https://csrc.nist.gov/glossary/term/recovery_time_objective
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: definition of recovery time objective
+## S58
+- title: Recovery Point Objective
+- publisher: NIST CSRC Glossary
+- url: https://csrc.nist.gov/glossary/term/recovery_point_objective
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: definition of recovery point objective
+## S59
+- title: ADGM enacts its new Data Protection Regulations 2021
+- publisher: ADGM
+- url: https://www.adgm.com/media/announcements/adgm-enacts-its-new-data-protection-regulations-2021
+- published: 2021-02-14
+- retrieved: 2026-12-06
+- tier: P
+- supports: ADGM Data Protection Regulations 2021
+## S60
+- title: Working for two employers at one time
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/Workplace-regulations/working-for-two-employers-at-one-time
+- published: 2026-10-16
+- retrieved: 2026-12-06
+- tier: P
+- supports: part-time permit; fines for employing without permit
+## S61
+- title: Corporate tax
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/taxation/corporate-tax
+- published: 2026-10-28
+- retrieved: 2026-12-06
+- tier: P
+- supports: zero per cent to AED 375,000 and nine per cent above
+## S62
+- title: Payment of salaries and wages
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/payment-of-wages
+- published: 2026-10-14
+- retrieved: 2026-12-06
+- tier: P
+- supports: Wage Protection System for registered employers
+## S63
+- title: Types of leaves
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/Types-of-leaves
+- published: 2026-10-14
+- retrieved: 2026-12-06
+- tier: P
+- supports: paid public holidays for private sector employees
+## S64
+- title: Eid Al Fitr holiday announced for private sector
+- publisher: UAE Ministry of Human Resources and Emiratisation
+- url: https://www.mohre.gov.ae/en/media-center/news/23/2/2026/eid-al-fitr-holiday-announced-for-private-sector
+- published: 2026-02-23
+- retrieved: 2026-12-06
+- tier: P
+- supports: private sector holiday announced by ministry

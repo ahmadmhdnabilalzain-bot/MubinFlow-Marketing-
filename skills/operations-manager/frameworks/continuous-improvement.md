@@ -28,8 +28,9 @@ a different plan if not [S5].
 ## Root cause before fix
 
 For a repeated error, ask why up to five times, but stop where the
-answer is something you can change. The method has limits: it
-can stop at symptoms and depends on the investigator's knowledge.
+answer is something you can change [S39]. The method has limits: it
+can stop at symptoms and depends on the investigator's knowledge
+[S39].
 So test the last cause with data (does the error rate drop when it
 is absent?) before changing a process around it.
 
@@ -37,8 +38,8 @@ is absent?) before changing a process around it.
 
 Hold a short review monthly, and after every incident or lost
 client. Its purpose is to plan ways to raise quality and
-effectiveness. Inspect people, interactions, processes, tools
-and the definition of done. Keep it to 45 minutes [judgment].
+effectiveness [S40]. Inspect people, interactions, processes, tools
+and the definition of done [S40]. Keep it to 45 minutes [judgment].
 Output: at most three improvements, each with an owner, metric and
 date. A long list is a list that will not be done.
 

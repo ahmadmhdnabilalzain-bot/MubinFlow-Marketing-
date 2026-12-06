@@ -71,8 +71,8 @@ L0 until reviewed.
 
 Within five working days for S1 and S2. Cover timeline, cause, what
 helped, what hurt, actions with owners and dates. Focus on systems
-and not on people. Incidents that need a review include data
-loss, long resolution and any case that needed manual rescue.
+and not on people [S52]. Incidents that need a review include data
+loss, long resolution and any case that needed manual rescue [S52].
 
 ## Failure modes
 

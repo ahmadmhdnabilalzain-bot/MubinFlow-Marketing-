@@ -41,7 +41,7 @@ has a cause and an action within two working days.
 1. Contain: stop the bad item, fix or retract; tell the account
    manager if severity is 3 or 4.
 2. Find the root cause with five whys, stopping where you can act
-  ; test the cause with data before changing the process.
+  [S39]; test the cause with data before changing the process.
 3. Choose the action type: fix the SOP; add a check; change the tool;
    train; or accept the risk (with a name).
 4. Set a metric and a date (see
@@ -66,7 +66,7 @@ escape rate under 10 per cent [judgment].
 
 ## Failure modes
 
-- Blame culture: errors hidden. Use blameless review: focus on
+- Blame culture: errors hidden. Use blameless review [S52]: focus on
   systems, not people.
 - Gate fatigue: reviewers approve without reading. Detect by review
   time under a minute on complex items.

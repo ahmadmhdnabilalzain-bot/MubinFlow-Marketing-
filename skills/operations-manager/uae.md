@@ -22,8 +22,9 @@ for advertising law see [compliance](../compliance/SKILL.md).
   reduced hours and shift reviews to mornings; the shared market pack
   covers buying behaviour.
 - Private-sector employees get paid leave on public holidays
-  observed nationally [unverified]; the ministry announces private
-  sector dates each year. Moon-sighting dates move by a day; build one
+  observed nationally [S63]; the ministry announces private sector
+  dates, for example the Eid Al Fitr paid holiday announced in
+  February 2026 [S64]. Moon-sighting dates move by a day; build one
   working day of float around Eid and never fix a launch on the first
   day.
 - Midday outdoor work is banned from 15 June to 15 September for
@@ -44,12 +45,12 @@ for advertising law see [compliance](../compliance/SKILL.md).
   legal confirm the contract; no official source in this pack states
   what a hiring company must verify beyond the permit [unverified].
 - Part-time and second-job arrangements need a ministry permit
-  [S33]. Never ask an employee of
+  [S60]. Never ask an employee of
   another company to work for you off the books; the risk lands on
   the agency.
 - Employing someone without a permit carries a fine; the government
   portal states the amount and it changes, so read it rather than
-  quote it [S33].
+  quote it [S60].
 
 ## Vendor payment customs
 
@@ -63,7 +64,7 @@ for advertising law see [compliance](../compliance/SKILL.md).
   [S35]. Do not threaten interest in a client email; send it to the
   account manager and the Managing Director.
 - Wages are separate: registered employers pay through the Wage
-  Protection System [unverified]. Freelancer and vendor invoices are
+  Protection System, with wages due on the first of the month [S62]. Freelancer and vendor invoices are
   not salaries; keep them out of payroll.
 - Cheque and bank transfer remain common; require an IBAN in the
   vendor's legal name and a call-back verification of any change of
@@ -79,9 +80,10 @@ for advertising law see [compliance](../compliance/SKILL.md).
   appointment date moved to 30 October 2026 [S36][S37]; smaller
   businesses follow from mid-2027 [S36]. Confirm which tier the agency
   and each client fall in and which tools must connect.
-- Keep invoices and contracts for the retention period in the tax
-  guidance [unverified]; corporate tax rules change, so ask the
-  client's tax adviser.
+- Corporate tax: zero per cent on taxable income up to AED 375,000
+  and nine per cent above, for financial years starting on or after
+  1 June 2023 [S61]. Keep invoices for the retention period in the tax
+  guidance [unverified]; ask the client's tax adviser.
 
 ## Data protection and tool choice
 
@@ -97,7 +99,7 @@ for advertising law see [compliance](../compliance/SKILL.md).
   design conservatively.
 - DIFC has its own law (Law No. 5 of 2020) overseen by its
   Commissioner [S30]; ADGM has its own Data Protection Regulations
-  2021 [unverified]. A client in a free zone may fall under those rules, not
+  2021 [S59]. A client in a free zone may fall under those rules, not
   the federal law; ask the account manager to confirm which applies.
 - Consequences for tools [judgment]:
   1. Keep client personal data (patient names, customer lists) out of

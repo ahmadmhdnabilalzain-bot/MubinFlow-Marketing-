@@ -14,20 +14,21 @@ flow metrics.
 - Settings: required custom fields (client, type, artifact id), a
   "started" rule, statuses that match the SOP, one project per client.
 - API: tasks, projects and search; personal access tokens act as the
-  user [unverified]. Webhooks can lose events, so keep a polling
-  fallback [judgment]. Rate limit per token per minute is 150 on
+  user; service accounts need the top tier [S43]. Webhooks use a
+  handshake and deliver at most once with no replay, so Asana advises
+  a polling fallback [S42]. Rate limit per token per minute is 150 on
   free and 1,500 on paid domains; search is 60 a minute; 429 carries
   Retry-After [S6]. Paging uses limit up to 100 and offset; an
-  unpaged query truncates at about 1,000 objects [S6].
+  unpaged query truncates at about 1,000 objects [S6][S42].
 - Pitfalls: webhooks alone miss events, so reconcile nightly; tokens
   tied to one person break when they leave: use a service account
   where available.
 
 **Jira Cloud.** Use: cycle time from status transitions.
 - API: JQL search through the newer search endpoint with token
-  paging, and changelog endpoints for status history [S7]. Quotas
-  and rate limits apply; read the current policy before building
-  [unverified].
+  paging, and changelog endpoints for status history [S7]. Points
+  quotas and per-second burst limits apply, and 429 carries
+  Retry-After; burst default is 100 a second for GET [S44].
 - Pitfall: changelog volume; fetch only changed issues since last run.
 
 ## Time tracking
@@ -37,6 +38,8 @@ flow metrics.
   org per hour depends on plan (30 free, 240 starter, 600 premium)
   and a breach returns 402; a separate limiter returns 429 and asks
   for about one request a second [S8].
+- **Harvest:** 100 requests per 15 seconds; every request needs a
+  user-agent header [S47].
 - Pitfall: time entries that omit the task id cannot be joined to the
   log; make the task id mandatory in the SOP.
 
@@ -47,13 +50,14 @@ logins in chat.
 - API: service accounts read items with limits (10,000 reads and
   1,000 writes an hour per token on the business tier; far less on
   family and team tiers) and a daily cap across service accounts
-  [S9]. An events API for audit monitoring also exists [unverified].
+  [S9]. The events API returns audit events up to 120 days back; older
+  versions stop in mid-2027 [S45].
 - Pitfall: a service account token is a secret; store it in the
   runtime's secret store, scope it to one vault, never in a prompt.
 
 **Google Workspace admin.** Use: users, groups, two-step verification.
 The reports API gives login, Drive, admin and token activity for
-audit [unverified]; run a weekly check for new admins and external
+audit [S48]; run a weekly check for new admins and external
 sharing.
 
 ## Automation platforms
@@ -65,7 +69,7 @@ reached [S10]. Pitfall: silent plan limits stop runs; alert on
 "held" status.
 
 **n8n.** Use: self-hosted or cloud workflows with an API. The API has
-keys and optional rate limits [unverified]. A per-workflow
+keys and optional rate limits, off by default [S46]. A per-workflow
 error workflow starts with the error trigger node and receives the
 execution id, URL, message and last node [S11]. Use it to post every
 failure to a monitored channel.

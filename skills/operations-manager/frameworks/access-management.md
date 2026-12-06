@@ -28,7 +28,8 @@ Use the platform's own roles, with this default:
   buyers get campaign-edit access, not user management. Analysts get
   read-only.
 - Meta: assign each person only the access needed, and add people by
-  invitation [judgment]. Two-factor authentication is required for
+  invitation, which needs full access [S53]; new people get basic
+  access by default [S53]. Two-factor authentication is required for
   business portfolios 90 days or older, and Meta recommends it for
   everyone with access [S22].
 - Google Ads: levels run email-only, billing, read-only, standard,

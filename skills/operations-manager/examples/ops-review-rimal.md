@@ -54,7 +54,7 @@ reference point [S4]; this line is above it and well below the
 roughly 40 per cent that strong teams rarely pass [S4].
 
 First-pass yield: 6 of 10 items passed review without rework = 60
-per cent. Rework rate 40 per cent: T2, T4, T6, T9.
+per cent [S41]. Rework rate 40 per cent: T2, T4, T6, T9.
 
 Where the 80 lead days went (sums over 10 items):
 - Waiting to start, `s - c`: 1, 2, 3, 3, 4, 4, 4, 4, 4, 5 = 34
@@ -65,7 +65,7 @@ Where the 80 lead days went (sums over 10 items):
   items 1.3 (one clean item, T8, waited 3 days in the review
   queue).
 
-Little's Law check: items in the system on average = total lead
+Little's Law check [S38]: items in the system on average = total lead
 days divided by days in the period = 80 / 20 = 4.0. Throughput 0.5 a
 day times mean lead time 8 days = 4.0. They agree, as they must
 when every item opens and closes inside the window. Started-but-
