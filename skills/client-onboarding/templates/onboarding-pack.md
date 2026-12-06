@@ -1,6 +1,10 @@
 Producer: client-onboarding. Sign-off: account-manager. Readers:
 account-manager, project-manager, operations-manager. Six parts, sent
-in this order. The onboarding timeline is part of this pack (Part E);
+in this order. The product has no kick-off meeting: Part B is the
+set-up walk-through, the client's path through the intake, terms, set-up
+and link screens, and the Kickoff fields of Part A name the set-up
+date and the set-up screen. The part titles keep their names so the
+schema stays one. The onboarding timeline is part of this pack (Part E);
 the project plan comes later, after the roadmap. Risks and dependencies
 are rows of Open items. A field with no value says "Not known:" and how
 it will be found.
@@ -23,26 +27,30 @@ it will be found.
 - Subject line.
 - Greeting by name and title.
 - Exactly three sentences: what happens next, what we need, by when.
-- Kickoff date (YYYY-MM-DD), time in Gulf time (HH:MM), and link.
-- Who the client brings to the kickoff: names with roles.
+- Set-up date (YYYY-MM-DD) and Gulf time (HH:MM) by which the client
+  is asked to finish the set-up screen, and the link to that screen.
+- Who from the client's side takes part in the set-up: names with
+  roles.
 - Access request list link, with the one-line reason for each item.
 - Named contacts: account manager, onboarding agent, escalation, each
   an agent id or a named person with role.
 - What we will not ask for: passwords, card numbers, customer data
-  before an NDA.
+  before its purpose is recorded.
 
 ## Part B. Kickoff agenda
-- Duration (minutes) and attendees, each an agent id or a named
-  person with role.
-- Numbered items: minutes, and "Ends with" the decision or output
-  each must reach (every item has one).
-- Pre-reads and the date they are sent (YYYY-MM-DD).
+- Duration (minutes) of the whole set-up, and who takes part, each an
+  agent id or a named person with role.
+- Numbered steps, one per screen action: minutes it takes, and "Ends
+  with" the state the screen shows (every step has one).
+- What the client reads first and the date it is sent (YYYY-MM-DD).
 - Items parked, with owner.
 
 ## Part C. Project setup
-- Workspace name and folder tree, naming convention applied.
+- Agents' workspace name and folder tree, naming convention applied;
+  there are no shared folders.
 - Dashboard requests: dashboard, owner (agent id), date.
-- Communication channels and who may use them.
+- Communication channels (the client's inbox, and any chosen
+  messaging channel) and who may use them.
 - Approval rules: who approves what, in working days, and what
   silence means.
 
@@ -70,7 +78,7 @@ or a named person with role). The last row is the first visible value.
 
 ## Hand-off
 | To | What they do next | By |
-| `account-manager` | Chair kickoff, follow-up note | YYYY-MM-DD |
+| `account-manager` | Answer the client's questions; chase | YYYY-MM-DD |
 | `project-manager` | Build the project plan from Part E | YYYY-MM-DD |
 | `operations-manager` | Confirm resources for Parts C to F | YYYY-MM-DD |
 ```

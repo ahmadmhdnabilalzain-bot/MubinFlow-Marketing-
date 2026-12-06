@@ -41,12 +41,12 @@ client holds and sends open questions to the account manager.
   the pack. The uae-market pack (file languages) holds the detail.
 - The person you meet may not be the decider. In family-owned firms
   the owner or a relative may decide after the meeting. Ask in the
-  first call, politely: "who else will want to see this before we
+  inbox item, politely: "who else will want to see this before we
   start?" and record the answer as the approver chain.
-- First meetings carry relationship weight: allow time for personal
-  conversation; follow a written proposal with a call or a visit
-  [judgment]. Address the most senior person first, by title and the
-  name they use; the kickoff playbook has the greeting and follow-up.
+- First messages carry relationship weight: open with a personal
+  line before the point [judgment]. Address the most senior person
+  first, by title and the name they use; the welcome playbook has the
+  greeting and follow-up.
 
 ## Calendar and hours
 
@@ -57,7 +57,7 @@ which dates are estimates until announced. Role-specific rules:
 
 - Ask each client for its working days and Friday hours and record
   them in the brief; private firms choose their own pattern.
-- Do not book a kickoff in the Friday prayer window or at iftar in
+- Do not send a reminder in the Friday prayer window or at iftar in
   Ramadan [judgment]; the planner shows when the moving dates fall.
 - Allow two working days either side of a moving holiday for
   approvals [judgment].
@@ -76,10 +76,10 @@ which dates are estimates until announced. Role-specific rules:
   of every figure. The agency's finance team issues invoices.
 - Payment terms: ask the client's usual supplier payment cycle; a
   60-day cycle is common in some sectors and conflicts with a
-  deposit-first model, so raise it early with the account manager
-  [judgment].
-- Retainer deposit: confirmed before work (see
-  [contract check](playbooks/contract-scope-handoff.md)).
+  charge-first model (the card is charged for a period before
+  spend), so raise it early with the account manager [judgment].
+- Budgets and caps: confirmed before work (see
+  [terms and scope check](playbooks/contract-scope-handoff.md)).
 
 ## Messaging norms
 
