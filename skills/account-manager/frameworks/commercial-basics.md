@@ -1,0 +1,108 @@
+# Framework: commercial basics for the Account Manager
+
+Verified: 2026-12-06 (UAE invoicing and cheque facts).
+
+## When to use, and when not
+
+When a client asks about fees, terms or invoices, when an invoice is late, or
+when you build a renewal. You do not set prices or sign contracts; the Managing
+Director does. You know the model well enough to explain it and to spot problems
+early.
+
+## Fee models
+
+- **Retainer**: a monthly fee for a defined scope or pool of hours. Predictable
+  for both sides. Risk: over-servicing. Controls: stated scope, revision cap,
+  monthly hours report.
+- **Project fee**: a fixed price for a defined output. Risk: scope creep.
+  Controls: change control, milestone payments (for example 50 percent at start,
+  50 percent at delivery) [judgment].
+- **Performance fee** (a share of results, a bonus per lead): aligns incentives
+  but needs a trusted metric. Agree the baseline, the data source (client's CRM
+  wins), the cap, the period and the dispute route before work starts. Never
+  accept a fee tied to a metric the agency cannot influence alone without a
+  floor retainer [judgment].
+- **Media budget** is separate from the fee. Say whether the client pays the
+  platforms directly (preferred: the client owns the ad accounts) or via the
+  agency, and who bears currency and tax costs.
+
+## Payment terms
+
+- Invoice on the schedule in the contract; monthly retainers invoiced in advance
+  on the first working day [judgment].
+- Terms of 15 to 30 days are typical in the market [judgment]. Longer terms (60
+  to 90 days) are common with large and government-linked clients; price them
+  in, or ask for a deposit.
+- Every invoice carries the tax invoice particulars: the words "Tax Invoice",
+  supplier and recipient names, addresses and tax registration numbers, a unique
+  number, issue date, description, quantities, rates, amounts and the VAT amount
+  in AED [S30]. A tax invoice should be issued within 14 days of the supply
+  [S31].
+- E-invoicing: the UAE is introducing mandatory electronic invoicing in phases
+  from 2027; one report gives 1 January 2027 for the largest businesses and 1
+  July 2027 for those with revenue under AED 50 million [S32]. Check which phase
+  the client and the agency fall in; Finance owns this. Guidance for marketers,
+  not legal advice; confirm with the regulator or counsel before acting.
+
+## Cheques and late payment
+
+Post-dated cheques are a normal UAE way to secure payment.
+
+- Under the current commercial law a cheque returned for insufficient funds is
+  no longer a criminal offence; criminal liability remains for listed bad-faith
+  acts such as stopping payment without a legal reason or closing the account,
+  and the cheque is an executive document before the execution judge in other
+  cases [S29].
+- A cheque must be presented within six months of its written date [S29].
+- Whether interest can be claimed on late payment, and at what rate, depends on
+  the agreement and the current law; no statutory cap is confirmed here
+  [unverified]. Put a late-payment clause in the contract and let the Managing
+  Director and counsel decide whether to use it.
+- Guidance for marketers, not legal advice; confirm with the regulator or
+  counsel before acting.
+
+## Chasing late payment without losing the client
+
+1. Day 1 after due: a friendly note from Finance, invoice attached, asking for
+   the payment date.
+2. Day 7: Account Manager message to the day-to-day contact: "Can you confirm
+   the date? Anything blocking on your side, such as a PO or an approval?"
+3. Day 14: call the contact; ask them to name the approver and date; confirm in
+   writing.
+4. Day 21: call the economic buyer with the Managing Director; offer a payment
+   plan; flag the health score.
+5. Day 30: pause discretionary work in writing, keep work that drives results;
+   agree the restart on payment date.
+6. Day 60: Managing Director decides: formal demand, legal route, or stopping
+   service.
+
+Never mix a payment chase with a complaint about results in the same message.
+Never stop work without telling the client first in writing. Escalate at 60 days
+overdue (see
+[Escalate and hold difficult conversations](../playbooks/escalation-talks.md)).
+
+## Common causes of late payment
+
+- Wrong invoice details (a missing registration number, a name that does not
+  match). Fix: check against the contract before sending.
+- A purchase order or approval process the agency never saw. Ask at onboarding
+  who releases payment and how long it takes.
+- Cash-flow stress. Signal: partial payments, new cheque dates.
+- A dispute about results or scope. Resolve the dispute separately.
+- A holiday or Ramadan slowdown. Plan around the calendar (see
+  [UAE considerations](../uae.md)).
+
+## Worked mini-example
+
+Tharwa's retainer invoice of AED 12,000 is 8 days late. Day 7 message to Arjun:
+"Could you confirm the payment date for invoice 0412? If the finance team needs
+a PO number or another format, tell me and I will send it today." Arjun replies
+the payment is queued for Thursday; you log the date and set a reminder for
+Friday.
+
+## Failure modes
+
+- Chasing by the wrong person (a specialist). Fix: only Finance and the Account
+  Manager chase.
+- Starting new work for a client 45 days overdue without approval.
+- Invoicing without checking the client's approval of the month's deliverables.

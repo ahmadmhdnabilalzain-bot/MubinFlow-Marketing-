@@ -40,9 +40,9 @@ Messaging-app boundaries [judgment]:
 3. Use one group per client, with named members only; remove people who leave
    the account the same day.
 4. Voice notes: reply in text; recap decisions in writing.
-5. Service hours stated at kickoff, aligned to the UAE working week
-   (see [UAE considerations](../uae.md)). Outside hours, an
-   acknowledgement only. Emergencies get a named number.
+5. Service hours stated at kickoff, aligned to the UAE working week (see
+   [UAE considerations](../uae.md)). Outside hours, an acknowledgement only.
+   Emergencies get a named number.
 6. Do not give personal numbers to every specialist; the Account Manager is the
    single door unless the client agrees otherwise.
 7. If the business API is used for client contact, keep to the platform's window
