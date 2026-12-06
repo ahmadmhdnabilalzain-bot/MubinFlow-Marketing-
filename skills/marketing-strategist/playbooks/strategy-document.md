@@ -1,0 +1,71 @@
+# Playbook: writing the strategy document
+
+Produces `marketing-strategy` ([template](../templates/marketing-strategy.md)).
+
+## Trigger
+
+Research, objectives, positioning, channel plan and forecast are done.
+
+## Inputs
+
+Artifacts consumed: `client-brief`, `measurement-plan`, `research-dossier`.
+
+All earlier playbook outputs; the `client-brief`; the `measurement-plan`.
+
+## Steps
+
+1. **Write the one-page version first.** Six blocks: situation in two
+   sentences with the key number; the diagnosis; the guiding policy
+   (what we will do, and what we will not); the three to five coherent
+   actions; the targets with date; the budget and the first 30 days.
+   Done when it fits one page and a busy owner could repeat it.
+2. **Test it.** Ask: could a rival sign this page? Does each action
+   follow from the diagnosis? Does the policy exclude something? Done
+   when all three answers are right; otherwise revise the thinking, not
+   the wording.
+3. **Add the detail behind the page.** Follow the template order; each
+   section starts with its decision, then the evidence. Link numbers to
+   the dossier by section. Done when each claim on the page has a
+   home.
+4. **Show the arithmetic.** Include the funnel and scenarios as a
+   table: target, rates, volume, spend, cost per customer. Done when a
+   reader can redo it.
+5. **Write the risk log and assumptions.** Each assumption has its grade,
+   the effect if wrong and the test and date that resolve it. Done
+   when the top five risks have owners.
+6. **Add the decisions needed.** List what the client must decide or
+   provide (approvals, access, budget) with dates. Done when each item
+   has an owner.
+7. **Edit for the reader.** Short sentences; define every term on
+   first use; AED amounts; dates in full; tables only for numbers.
+   Done when the owner could read it on a phone.
+8. **Route reviews.** Brand direction to the Creative Director; the
+   channel plan to the Performance Lead ([team briefing](team-briefing.md));
+   then the checklist ([pre-handoff](../checklists/pre-handoff.md)) and
+   the Account Manager. Done when comments are answered in the file.
+
+## Decision points
+
+- Client wants a long deck: give the one page and the full document;
+  do not pad. Appendices hold the raw research.
+- Disagreement with the client's preferred direction: state the
+  recommendation, the cost of the alternative and the test; the client
+  decides ([escalate](../SKILL.md)).
+- Evidence thin: say so in the first paragraph; do not bury it.
+
+## Quality gate
+
+The page agrees with the detail; every number has a source or grade;
+there is a clear "will not do" list; the 30-day plan starts Monday.
+
+## Failure modes
+
+- Executive summary written after the fact, drifting from the detail.
+- Strategy as a channel list with budgets. Detect: no diagnosis.
+- Hedged language everywhere. Fix: state the recommendation, then the
+  confidence.
+- Jargon unexplained for the owner.
+
+## Effort
+
+One to two days; the one-page version takes the most thought.
