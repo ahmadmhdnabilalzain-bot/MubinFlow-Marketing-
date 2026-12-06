@@ -179,3 +179,147 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: display sizes, weights, HTML5 rules
+
+## S21
+- title: Video specifications for your LinkedIn Pages and Career Pages
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a1311816
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Page video specs
+
+## S22
+- title: Share photos on LinkedIn
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a527229
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: photo post specs
+
+## S23
+- title: Image specifications for your LinkedIn Pages and Career Pages
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a563309
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Page logo and cover sizes
+
+## S24
+- title: Upload and share documents on LinkedIn
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a518909
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: document post limits
+
+## S26
+- title: Video ads advertising specifications
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a424737
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: LinkedIn video ad specs
+
+## S27
+- title: Document ads advertising specifications
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a493903
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: LinkedIn document ad specs
+
+## S28
+- title: How to post photos or GIFs on X
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/posting-gifs-and-pictures
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: X photo and GIF limits
+
+## S29
+- title: How to share and watch videos on X
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/x-videos
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: X video limits
+
+## S30
+- title: Longer videos for X Premium subscribers
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/premium-longer-videos
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: X Premium video limits
+
+## S31
+- title: Help with uploading a profile photo
+- publisher: X Help Center
+- url: https://help.x.com/en/managing-your-account/common-issues-when-uploading-profile-photo
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: X profile and header sizes
+
+## S32
+- title: How to Post
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/how-to-post
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: X post character limits
+
+## S33
+- title: Review Pin specs
+- publisher: Pinterest Help
+- url: https://help.pinterest.com/en/article/review-pin-specs
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: organic Pin specs
+
+## S34
+- title: Review ad specs
+- publisher: Pinterest Help
+- url: https://help.pinterest.com/en/business/article/pinterest-product-specs
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Pinterest ad specs
+
+## S35
+- title: TikTok Auction In-Feed Ads
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/video-ads-specifications
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: TikTok in-feed ad specs
+
+## S36
+- title: Threads posts
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/threads/posts/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Threads limits and media specs
+
+## S37
+- title: Snapchat ad formats and specs
+- publisher: Snapchat for Business
+- url: https://forbusiness.snapchat.com/en-US/resources/advertising-guides/ad-specs
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Snapchat ad specs
