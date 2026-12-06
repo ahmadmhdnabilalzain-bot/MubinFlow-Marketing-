@@ -1,144 +1,141 @@
 [
   {
-    "path": "body.weekAndVerdict.excludedDays",
-    "example": "days 20 and 21",
-    "fixture": "2026-08-20, 2026-08-21",
-    "why": "days of the month as dates"
-  },
-  {
-    "path": "body.weekAndVerdict",
-    "example": {
-      "$lines": [
-        "the dispatcher's confirmation lags by one to two",
-        "days; \"with a capacity risk\""
-      ]
-    },
-    "fixture": null,
-    "why": "no field for the reason or the risk"
-  },
-  {
     "path": {
       "$lines": [
-        "body.reconciledPosition.businessResult.lastWeek"
+        "body.reconciledPosition.platformAgainstBusiness"
       ]
     },
-    "example": "(absent)",
-    "fixture": {
-      "notKnown": {
-        "$lines": [
-          "Not given in the example; read the dispatcher sheet"
-        ]
-      }
-    },
-    "why": "the template asks for last week"
-  },
-  {
-    "path": "body.reconciledPosition.pacing",
     "example": {
       "$lines": [
-        "planned AED 580.65 a day, AED 12,194 to day 21;",
-        "actual AED 12,150; run rate 574 jobs"
+        "Calls of any length and form fills count as",
+        "conversions."
       ]
     },
     "fixture": null,
-    "why": "working figures, no field"
-  },
-  {
-    "path": "body.reconciledPosition.pacing.0.channel",
-    "example": "(one overall ratio)",
-    "fixture": "All paid channels",
     "why": {
       "$lines": [
-        "the template asks for a ratio per channel; the",
-        "example gives one"
+        "the template asks the ratio and the tolerance only;",
+        "the cause has no field"
       ]
     }
   },
   {
-    "path": "body.channelStatus.*.spend",
-    "example": "AED 450 a day; AED 130 a day; No media",
-    "fixture": "450.00; 130.00; 0.00",
-    "why": {
+    "path": "body.reconciledPosition.businessResult",
+    "example": {
       "$lines": [
-        "the example gives a daily amount; the template asks",
-        "for spend"
+        "(2026-08-15 to 2026-08-21); (2026-08-08 to",
+        "2026-08-14); (dispatcher sheet)"
       ]
-    }
-  },
-  {
-    "path": "body.channelStatus.0.lastEditDate",
-    "example": "edited 5 days ago",
-    "fixture": "2026-08-16",
-    "why": "the date, from the plan date"
-  },
-  {
-    "path": "body.channelStatus.*.deflatedReturn",
-    "example": "(absent per channel)",
-    "fixture": "not applicable, from the position section",
-    "why": "the same reason holds for every channel"
-  },
-  {
-    "path": "body.channelStatus.1.learningState",
-    "example": "(absent)",
-    "fixture": {
-      "notKnown": "Not stated in the example"
     },
-    "why": "the template asks for the state"
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template asks counts only; the windows and the",
+        "source have no field"
+      ]
+    }
+  },
+  {
+    "path": "body.channelStatus.2.costPerQualifiedResult",
+    "example": "Not applicable: no media",
+    "fixture": "0.00",
+    "why": {
+      "$lines": [
+        "cost per qualified result in AED: the template",
+        "allows \"Not applicable:\" only for daily budget,",
+        "deflated return and last edit"
+      ]
+    }
+  },
+  {
+    "path": "body.channelStatus.2.marginalReturn",
+    "example": "Not applicable: no media",
+    "fixture": {
+      "notKnown": "no media"
+    },
+    "why": {
+      "$lines": [
+        "marginal return or \"Not known:\": the template does",
+        "not allow \"Not applicable:\" here"
+      ]
+    }
   },
   {
     "path": "body.channelStatus",
     "example": {
       "$lines": [
-        "Search quality: 14 per cent of clicks last week came",
-        "from irrelevant queries ..."
+        "The diary is 94 per cent booked for the next seven",
+        "days; the profile rating of 4.1 from 73 reviews",
+        "lowers call conversion."
       ]
     },
     "fixture": null,
     "why": {
       "$lines": [
-        "not a channel; the decisions section carries it"
+        "the template has no field for a note per channel"
       ]
     }
   },
   {
-    "path": "body.diagnoses.2.test",
-    "example": "(absent)",
-    "fixture": "None: a clean-up, not a fault.",
-    "why": "the template asks for a test"
-  },
-  {
-    "path": "body.diagnoses.0.channel",
-    "example": "Abu Dhabi",
+    "path": "body.diagnoses.2.channel",
+    "example": {
+      "$lines": [
+        "Abu Dhabi search (traffic and tracking, both paid",
+        "campaigns)"
+      ]
+    },
     "fixture": "Abu Dhabi search",
-    "why": "the channel name used in the status section"
-  },
-  {
-    "path": "body.decisionsThisWeek.1.owner",
-    "example": "`ppc-specialist` with Mariam",
-    "fixture": "ppc-specialist",
-    "why": "one owner"
-  },
-  {
-    "path": "body.decisionsThisWeek.1.readDate",
-    "example": "by 2026-08-31",
-    "fixture": "2026-08-31",
-    "why": "the date"
-  },
-  {
-    "path": "body.actionsBySpecialist.*",
-    "example": "Prose blocks",
-    "fixture": "do, do not touch, report back, dependencies",
     "why": {
       "$lines": [
-        "the blocks split into the template's four parts;",
-        "empty parts are empty or say nothing to report"
+        "channel (named as in the status); the example puts",
+        "two layers in one entry, split here into traffic and",
+        "tracking"
       ]
     }
   },
   {
-    "path": "body.messageForTheAccountManager",
-    "example": "one quoted message of three sentences",
-    "fixture": "verdict, changing, need",
-    "why": "the template names the three lines"
+    "path": "body.diagnoses.*.layer",
+    "example": {
+      "$lines": [
+        "(layer 6), (layer 4), (layer 2), (layer 1) beside",
+        "the layer words"
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template names the layer by word; the numbers",
+        "have no field"
+      ]
+    }
+  },
+  {
+    "path": "envelope.openItems.3",
+    "example": {
+      "$lines": [
+        "| `project-manager` | Moves the target CPA review to",
+        "2026-08-28 | 2026-08-22 |"
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "Open items: an item, an owner (agent id, client or",
+        "named person) and a due date; this is a hand-off",
+        "row, and the project-manager row is already in",
+        "Hand-off"
+      ]
+    }
+  },
+  {
+    "path": "body.testsAndLeadQuality.leadQuality",
+    "example": "(target under 5)",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for the target response",
+        "time"
+      ]
+    }
   }
 ]

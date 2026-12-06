@@ -4,7 +4,7 @@
     "artifact": "paid-report",
     "client": "Rimal Roastery",
     "version": 1,
-    "date": "2027-04-01",
+    "date": "2027-03-31",
     "author": "ppc-specialist",
     "status": "signed-off",
     "builtFrom": [
@@ -29,7 +29,7 @@
       "date": "2027-04-02"
     },
     "release": {
-      "by": "account manager",
+      "by": "Nadia Haddad (account manager)",
       "date": "2027-04-03",
       "level": 1
     },
@@ -37,7 +37,7 @@
       {
         "item": "Approve a 10% subscription discount test",
         "owner": {
-          "person": "Layla"
+          "person": "Layla, founder"
         },
         "due": "2027-04-10"
       },
@@ -47,13 +47,9 @@
         "due": "2027-04-10"
       },
       {
-        "item": {
-          "$lines": [
-            "Stock for Eid gifting volume (12% more orders)"
-          ]
-        },
+        "item": "Stock for 12% more Eid orders",
         "owner": {
-          "person": "Omar"
+          "person": "Omar, operations"
         },
         "due": "2027-04-08"
       }
@@ -76,9 +72,10 @@
       {
         "$lines": [
           "Blended efficiency (all revenue over all marketing",
-          "spend) was 4.40 against the 4.0 target, but Meta",
-          "prospecting lost money on first orders: its return",
-          "of 2.0 is below the break-even of 2.58."
+          "spend) was 4.40 against the 4.0 target, but paid",
+          "orders returned only 2.31 against the break-even of",
+          "2.58, and Meta prospecting (return 1.5) lost money",
+          "on first orders."
         ]
       },
       {
@@ -89,67 +86,64 @@
       },
       {
         "$lines": [
-          "Decision needed from Layla: approve a funded",
-          "subscription test."
+          "Decision needed from Layla: a funded subscription",
+          "test."
         ]
       }
     ],
     "scorecard": {
       "figures": [
         {
-          "measure": "Meta media spend",
-          "value": "21000.00",
-          "basis": "Platform exports"
-        },
-        {
-          "measure": "Google media spend",
-          "value": "11000.00",
-          "basis": "Platform exports"
-        },
-        {
-          "measure": "TikTok media spend",
-          "value": "3000.00",
-          "basis": "Platform exports"
-        },
-        {
-          "measure": "Media spend",
+          "measure": {
+            "$lines": [
+              "Media spend (Meta 21,000, Google 11,000, TikTok",
+              "3,000)"
+            ]
+          },
           "value": "35000.00",
-          "basis": "Platform exports"
+          "target": "35000.00",
+          "previousPeriod": {
+            "notKnown": "read the February `paid-report`"
+          },
+          "basis": "Platform billing, March 2027, excluding VAT"
         },
         {
-          "measure": "Total marketing spend, with tools",
-          "value": "41500.00",
-          "basis": "Platform exports"
-        },
-        {
-          "measure": "Total revenue",
-          "value": "182500.00",
-          "basis": "Shopify"
-        },
-        {
-          "measure": "Blended efficiency",
+          "measure": "Paid-source orders",
           "value": {
-            "value": 4.4,
+            "value": 585,
+            "unit": "count"
+          },
+          "target": {
+            "notKnown": "no monthly order target in the plan"
+          },
+          "previousPeriod": {
+            "notKnown": "February report"
+          },
+          "basis": "Shopify orders by source, March 2027"
+        },
+        {
+          "measure": "Cost per paid order",
+          "value": "59.83",
+          "target": "53.59",
+          "previousPeriod": {
+            "notKnown": "February report"
+          },
+          "basis": "Platform billing over Shopify orders"
+        },
+        {
+          "measure": "Return on paid orders",
+          "value": {
+            "value": 2.31,
             "unit": "ratio"
           },
-          "basis": {
-            "$lines": [
-              "182,500 / 41,500, Shopify and platform exports"
-            ]
-          }
-        },
-        {
-          "measure": "Break-even return",
-          "value": {
+          "target": {
             "value": 2.58,
             "unit": "ratio"
           },
-          "basis": {
-            "$lines": [
-              "Contribution AED 53.59 on an AED 138 order;",
-              "measurement pack method"
-            ]
-          }
+          "previousPeriod": {
+            "notKnown": "February report"
+          },
+          "basis": "Shopify revenue over platform billing"
         },
         {
           "measure": "Meta return",
@@ -157,7 +151,14 @@
             "value": 2.0,
             "unit": "ratio"
           },
-          "basis": "Meta, 7-day click, 1-day view"
+          "target": {
+            "value": 2.58,
+            "unit": "ratio"
+          },
+          "previousPeriod": {
+            "notKnown": "Not known"
+          },
+          "basis": "Meta Ads Manager, March 2027"
         },
         {
           "measure": "Google return",
@@ -165,11 +166,14 @@
             "value": 4.1,
             "unit": "ratio"
           },
-          "basis": {
-            "$lines": [
-              "Google, data-driven, 30-day click, brand included"
-            ]
-          }
+          "target": {
+            "value": 2.58,
+            "unit": "ratio"
+          },
+          "previousPeriod": {
+            "notKnown": "Not known"
+          },
+          "basis": "Google Ads, March 2027"
         },
         {
           "measure": "TikTok return",
@@ -177,34 +181,42 @@
             "value": 0.9,
             "unit": "ratio"
           },
-          "basis": "Platform exports"
-        },
-        {
-          "measure": "Reorder within 90 days",
-          "value": {
-            "value": 34,
-            "unit": "percent"
+          "target": {
+            "value": 2.58,
+            "unit": "ratio"
           },
-          "basis": "Shopify"
+          "previousPeriod": {
+            "notKnown": "Not known"
+          },
+          "basis": "TikTok Ads Manager, March 2027"
         },
         {
-          "measure": "90-day contribution per customer",
-          "value": "71.80",
-          "basis": "Shopify and measurement pack method"
+          "measure": "Blended efficiency",
+          "value": {
+            "value": 4.4,
+            "unit": "ratio"
+          },
+          "target": {
+            "value": 4.0,
+            "unit": "ratio"
+          },
+          "previousPeriod": {
+            "notKnown": "February report"
+          },
+          "basis": "Shopify revenue over all marketing spend"
         }
       ],
-      "target": {
+      "againstBreakEven": {
         "$lines": [
-          "Blended efficiency 4.0; break-even return 2.58."
+          "Meaning against break-even (contribution AED 53.59",
+          "on an AED 138 order, return 2.58): Meta loses AED 22",
+          "per AED 100 spent, AED 4,690 on the month; Google",
+          "earns AED 59 per AED 100 (AED 6,514) but brand",
+          "search inflates it; TikTok loses AED 1,952. Repeat",
+          "does not rescue Meta: 34% reorder in 90 days, so",
+          "90-day contribution per customer is AED 71.8, below",
+          "Meta's first-order cost."
         ]
-      },
-      "previousPeriod": {
-        "notKnown": {
-          "$lines": [
-            "The example gives no previous period; read the",
-            "February report"
-          ]
-        }
       }
     },
     "reconciliation": {
@@ -217,17 +229,25 @@
         "unit": "count"
       },
       "gap": {
-        "value": 1.11,
-        "unit": "ratio"
-      },
-      "cause": {
-        "$lines": [
-          "View-through on Meta and Google brand overlap."
-        ]
+        "value": 11,
+        "unit": "percent"
       },
       "tolerance": {
         "value": 1.3,
         "unit": "ratio"
+      },
+      "cause": {
+        "$lines": [
+          "View-through credit on Meta and overlap between",
+          "Google brand search and other channels."
+        ]
+      },
+      "outcomesReachPlatform": {
+        "$lines": [
+          "Delivered orders, not placed orders, are imported to",
+          "the platforms weekly, because 14% of",
+          "cash-on-delivery orders are refused at the door."
+        ]
       }
     },
     "whatChanged": [
@@ -235,52 +255,54 @@
         "date": "2027-03-03",
         "change": {
           "$lines": [
-            "Meta prospecting moved to Advantage+ audience"
+            "Meta prospecting moved to an Advantage+ audience"
           ]
         },
-        "reason": "Reason not recorded in the example",
-        "effect": "Learning reset noted"
+        "reason": "Broaden delivery before Eid and cut overlap",
+        "effect": {
+          "$lines": [
+            "Learning restarted, cost per purchase 6% higher in",
+            "week one and level after"
+          ]
+        }
       },
       {
         "date": "2027-03-10",
-        "change": {
+        "change": "Eid gifting ad set added",
+        "reason": "Gifting peaks before Eid",
+        "effect": "It won its test (see below)"
+      },
+      {
+        "date": "2027-03-10",
+        "change": "Retargeting frequency capped at 5 a week",
+        "reason": {
           "$lines": [
-            "Eid gifting ad set added; retargeting frequency",
-            "capped at 5 a week"
+            "Frequency had reached 9 and click rate was falling"
           ]
         },
-        "reason": "Reason not recorded in the example",
         "effect": {
-          "notKnown": {
-            "$lines": [
-              "Not stated; the retargeting result is under What we",
-              "learned"
-            ]
-          }
+          "$lines": [
+            "Click rate 0.9% to 1.4%, cost per purchase down 18%"
+          ]
         }
       },
       {
         "date": "2027-03-17",
         "change": "Brand exclusions added to Performance Max",
-        "reason": "Reason not recorded in the example",
-        "effect": "Moved AED 1,400 off brand searches"
+        "reason": "It was harvesting brand searches",
+        "effect": "AED 1,400 moved off brand searches"
       }
     ],
     "whatWeLearned": [
       {
         "hypothesis": {
           "$lines": [
-            "Gifting bundle creative beats single-origin creative",
-            "on cost per purchase."
+            "A gifting bundle beats single-origin creative on",
+            "cost per purchase."
           ]
         },
-        "result": {
-          "$lines": [
-            "Gifting bundle creative beat single-origin on cost",
-            "per purchase by 22% over 14 days."
-          ]
-        },
-        "confidence": "Over 50 results a cell; bidding volume met",
+        "result": "22% lower over 14 days.",
+        "confidence": "High, over 50 results in each cell",
         "decision": "Keep gifting through Eid, then retest."
       },
       {
@@ -292,12 +314,20 @@
         },
         "result": {
           "$lines": [
-            "Retargeting frequency 9 to 5: click rate 0.9% to",
-            "1.4%; cost per purchase down 18%."
+            "Click rate 0.9% to 1.4%; cost per purchase down 18%."
           ]
         },
-        "confidence": "Not stated in the example",
-        "decision": "Keep the cap of 5 a week."
+        "confidence": {
+          "$lines": [
+            "Moderate, a before-and-after and not a controlled",
+            "test"
+          ]
+        },
+        "decision": {
+          "$lines": [
+            "Keep the cap and test 4 a week from 2027-04-12."
+          ]
+        }
       }
     ],
     "diagnosis": [
@@ -320,9 +350,9 @@
     "nextPeriod": {
       "plan": {
         "$lines": [
-          "Ramadan ended about 9 March (estimate); schedules",
-          "back to daytime. Goal check: AED 400,000 a month at",
-          "efficiency 4 needs AED 100,000 of spend; the AED",
+          "Ramadan ended about 2027-03-09 (estimate); schedules",
+          "return to daytime. Goal check: AED 400,000 a month",
+          "at efficiency 4 needs AED 100,000 of spend; the AED",
           "35,000 budget supports about AED 140,000. Raised",
           "with the performance lead."
         ]
@@ -338,38 +368,108 @@
           {
             "label": "Google",
             "amount": "18250.00",
-            "note": {
-              "$lines": [
-                "Including AED 3,000 moved to brewing-gear Search"
-              ]
-            }
+            "note": "Including AED 3,000 for brewing-gear Search"
           },
           {
             "label": "TikTok",
             "amount": "0.00",
-            "note": "Paused as a safe stop; restart is a release"
+            "note": {
+              "$lines": [
+                "Paused as a safe stop; restart is a person's release"
+              ]
+            }
           }
         ]
       },
-      "tests": "Test reserve inside Google and Meta.",
       "targets": {
         "$lines": [
           "First-order return at or above 2.58 on prospecting,",
-          "or an agreed funded repeat-order test; target 3.47",
-          "for 10% profit after ads."
+          "or an agreed funded repeat-order test; 3.47 for 10%",
+          "profit."
         ]
-      }
+      },
+      "tests": [
+        {
+          "test": {
+            "$lines": [
+              "Subscription offer against first-order discount"
+            ]
+          },
+          "from": "2027-04-12"
+        },
+        {
+          "test": "Frequency cap 4 against 5",
+          "from": "2027-04-12"
+        }
+      ]
     },
     "appendix": {
-      "platformTables": {
-        "notKnown": {
-          "$lines": [
-            "Campaign tables are not in the example; export them",
-            "from each platform"
-          ]
+      "platformTables": [
+        {
+          "platform": "Meta",
+          "campaign": "Prospecting",
+          "spend": "14000.00",
+          "returnOnSpend": {
+            "value": 1.5,
+            "unit": "ratio"
+          }
+        },
+        {
+          "platform": "Meta",
+          "campaign": "Retargeting",
+          "spend": "5000.00",
+          "returnOnSpend": {
+            "value": 3.6,
+            "unit": "ratio"
+          }
+        },
+        {
+          "platform": "Meta",
+          "campaign": "Gifting set",
+          "spend": "2000.00",
+          "returnOnSpend": {
+            "value": 1.5,
+            "unit": "ratio"
+          }
+        },
+        {
+          "platform": "Google",
+          "campaign": "Brand Search",
+          "spend": "3000.00",
+          "returnOnSpend": {
+            "value": 9.0,
+            "unit": "ratio"
+          }
+        },
+        {
+          "platform": "Google",
+          "campaign": "Non-brand Search",
+          "spend": "5000.00",
+          "returnOnSpend": {
+            "value": 2.6,
+            "unit": "ratio"
+          }
+        },
+        {
+          "platform": "Google",
+          "campaign": "Performance Max",
+          "spend": "3000.00",
+          "returnOnSpend": {
+            "value": 1.7,
+            "unit": "ratio"
+          }
+        },
+        {
+          "platform": "TikTok",
+          "campaign": "TikTok",
+          "spend": "3000.00",
+          "returnOnSpend": {
+            "value": 0.9,
+            "unit": "ratio"
+          }
         }
-      },
-      "definitions": "Definitions in the measurement pack.",
+      ],
+      "definitions": "The measurement pack.",
       "dataQualityNotes": {
         "$lines": [
           "Windows: Google 30-day click; Meta 7-day click,",

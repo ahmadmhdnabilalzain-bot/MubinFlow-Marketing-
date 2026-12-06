@@ -2,6 +2,7 @@ import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import { MarketingAgentId } from "./marketing-org";
 import {
+  MarketingGulfTime,
   MarketingMeasure,
   MarketingQuantity,
   MarketingWeek,
@@ -12,15 +13,14 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 
-const STAMP = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} GST$/;
-
 const ScoreRow = z.strictObject({
   kpi: text(1, 120),
   thisWeek: MarketingQuantity,
-  comparison: marketingKnown(MarketingQuantity),
+  comparison: MarketingQuantity,
   change: text(1, 40),
   targetOrPace: text(1, 300),
   status: z.enum(["on-pace", "watch", "act", "no-reliable-change"]),
+  source: text(1, 120),
 });
 
 const Finding = z.strictObject({
@@ -43,6 +43,7 @@ const Recommendation = z.strictObject({
   effort: z.number().positive(),
   confidence: z.number().min(0).max(1),
   due: IsoDate,
+  howWeKnow: text(1, 200),
 });
 
 const Caveat = z.strictObject({
@@ -57,7 +58,7 @@ const Body = z.strictObject({
   period: MarketingWeek,
   verdict: marketingSection({
     summary: marketingProse(800),
-    dataPulledAt: z.string().regex(STAMP),
+    dataPulledAt: MarketingGulfTime,
     comparisonBasis: text(1, 300),
   }),
   scorecard: marketingTable(ScoreRow, { min: 1 }),

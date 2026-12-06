@@ -71,7 +71,9 @@ of leads in a given month.
 Start trigger: signature of the proposal, 2026-11-27.
 First deliverable: tracking plan live, 2026-12-18.
 First report: 2027-01-07.
-Review point: day 90, 2027-02-25, with a go or stop on the search test.
+Review point: day 90, 2027-02-25.
+Decision at the review point: go or stop on the LinkedIn search test,
+on cost per qualified lead against the AED 900 ceiling.
 
 ## Fees and billing
 Fee model: hybrid (retainer plus bonus).
@@ -94,9 +96,10 @@ business development, before it starts and billed on the next monthly
 invoice.
 
 ## Governance and AI use
-Contacts: `account-manager` daily; Hessa, managing partner, and Arjun,
-business development, for the client.
-Meeting rhythm: one 45-minute call a month, after the report.
+Contacts: `account-manager`, account lead for the agency; Hessa,
+managing partner, and Arjun, business development, for the client.
+Meeting rhythm: `account-manager`, Hessa and Arjun; 45 minutes; once a
+month, after the report.
 Report date and escalation: fifth working day; escalation to
 `managing-director` after two missed deadlines.
 AI use: AI agents draft posts, emails and reports; a named person
@@ -106,7 +109,7 @@ request.
 
 ## Terms
 Term: six months, then monthly; notice 30 days; either side may end it
-after the term; exit handover within ten working days.
+after the term; exit handover within 10 working days.
 Ownership: accounts, audiences and content belong to the client; the
 agency keeps its templates.
 Confidentiality both ways; client names never published without written

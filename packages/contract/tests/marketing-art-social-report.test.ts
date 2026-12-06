@@ -18,11 +18,17 @@ describe("social-report", () => {
     ["a week that starts on a Tuesday", "body.verdict.weekStart",
       "2027-04-13"],
     ["a week that ends late", "body.verdict.weekEnd", "2027-04-19"],
+    ["a post with no result", "body.whatHappened.topThree.0.result",
+      undefined],
+    ["three metrics for a platform", "body.numbers.rows",
+      good.body.numbers.rows.slice(0, 3)],
     ["a miss with no cause", "body.whatHappened.misses", []],
     ["two top posts", "body.whatHappened.topThree",
-      [{ post: "a", reason: "b" }, { post: "c", reason: "d" }]],
+      [{ post: "a", result: "r", reason: "b" },
+        { post: "c", result: "r", reason: "d" }]],
   ])("rejects %s, at its path", (name, p, value) => {
     const want: Record<string, string> = {
+      "three metrics for a platform": "body.numbers.rows.0",
       "a week that starts on a Tuesday": "body.verdict.weekStart",
     };
     expect(path(p, value)).toBe(want[name] ?? p);
