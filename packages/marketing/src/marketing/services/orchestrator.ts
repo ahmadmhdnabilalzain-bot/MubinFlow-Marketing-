@@ -5,7 +5,7 @@
 import { MarketingClientId, MarketingPeriod } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { z } from "zod";
-import type { MarketingPorts, MarketingWorkerCapability } from "../ports";
+import type { MarketingPorts, MarketingStore } from "../ports";
 import {
   marketingDoor, marketingRefuseInternal, marketingSafely,
 } from "./common";
@@ -25,7 +25,8 @@ export type MarketingOrchestratorPorts = Pick<MarketingPorts,
 
 /** What it is given besides ports. */
 export type MarketingOrchestratorDeps = {
-  worker: MarketingWorkerCapability; tools: MarketingToolHostFactory;
+  worker: Parameters<MarketingStore["acquireRunLease"]>[0];
+  tools: MarketingToolHostFactory;
   meter: Pick<MarketingMeter, "mayAttempt" | "recordCost">;
 };
 
