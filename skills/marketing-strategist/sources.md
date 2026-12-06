@@ -8,7 +8,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Keyword Planner outputs, account requirement, low-volume limits
-
 ## S2
 - title: About Keyword Planner forecasts
 - publisher: Google Ads Help
@@ -17,7 +16,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: forecast inputs, rounded search volume
-
 ## S3
 - title: FAQ about Google Trends data
 - publisher: Google Trends Help
@@ -26,7 +24,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: 0 to 100 normalisation, sampling, low-volume zeros
-
 ## S4
 - title: About the Meta Ad Library
 - publisher: Meta Business Help Centre
@@ -35,7 +32,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: scope of ad library; non-political ads show creative only
-
 ## S5
 - title: Ads transparency
 - publisher: Google Advertising Policies Help
@@ -44,16 +40,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Ads Transparency Center scope and filters
-
-## S6
-- title: Creative Center: Top Ads
-- publisher: TikTok for Business
-- url: https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: TikTok top ads inspiration filters
-
 ## S7
 - title: About the learning phase for ad sets
 - publisher: Meta Business Help Centre
@@ -62,7 +48,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: about 50 results needed to exit learning
-
 ## S8
 - title: About Target ROAS bidding
 - publisher: Google Ads Help
@@ -71,7 +56,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: minimum conversions by campaign type for Smart Bidding
-
 ## S9
 - title: Target audience size best practices
 - publisher: LinkedIn Marketing Solutions Help
@@ -80,16 +64,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: LinkedIn minimum audience 300 and recommended sizes
-
-## S10
-- title: How to set LinkedIn ad budgets
-- publisher: LinkedIn Marketing Solutions
-- url: https://business.linkedin.com/advertise/ads/best-practices/maximize-your-budget
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: LinkedIn minimum daily budget
-
 ## S11
 - title: Understand your Business Profile performance and insights
 - publisher: Business Profile Help
@@ -98,7 +72,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: calls, directions, website clicks and bookings metrics
-
 ## S12
 - title: About Conversion Lift
 - publisher: Google Ads Help
@@ -107,7 +80,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: lift test design, eligibility, geography variant
-
 ## S13
 - title: [GA4] Queries report
 - publisher: Analytics Help
@@ -116,7 +88,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Search Console keeps 16 months of data
-
 ## S14
 - title: Federal Decree by Law No. 45 of 2021 on Personal Data Protection
 - publisher: UAE Legislation portal
@@ -125,7 +96,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: consent standard, objection to direct marketing
-
 ## S15
 - title: Data protection laws
 - publisher: u.ae, UAE Government portal
@@ -134,7 +104,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: PDPL summary, Data Office role
-
 ## S16
 - title: Standards for Medical Advertisement Content on Social Media
 - publisher: Dubai Health Authority
@@ -143,7 +112,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: medical director approval, claim limits, patient consent
-
 ## S17
 - title: Consumer protection
 - publisher: u.ae, UAE Government portal
@@ -152,7 +120,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: price advertising, use of consumer data for marketing
-
 ## S18
 - title: Corporate tax
 - publisher: u.ae, UAE Government portal
@@ -161,7 +128,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: corporate tax 0 and 9 per cent bands, page date
-
 ## S19
 - title: Registration for VAT
 - publisher: Federal Tax Authority
@@ -170,7 +136,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: VAT registration thresholds, page date
-
 ## S20
 - title: eCommerce
 - publisher: u.ae, UAE Government portal
@@ -179,7 +144,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: e-commerce law, seller duties, advertiser permit guide link
-
 ## S21
 - title: UAE population hits 11.3 million in 2024
 - publisher: Gulf News
@@ -188,7 +152,6 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: UAE population end-2024 and Abu Dhabi and Dubai figures
-
 ## S22
 - title: Digital 2027: The United Arab Emirates
 - publisher: DataReportal
@@ -197,7 +160,6 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: internet users, social identities and ad reach by platform, caveats
-
 ## S23
 - title: Ramadan, Eid Al Fitr and Eid Al Adha 2027 likely dates
 - publisher: Khaleej Times
@@ -206,7 +168,6 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: expected Ramadan and Eid dates 2027, moon sighting caveat
-
 ## S24
 - title: Dubai unveils 2027 retail calendar with 19 festivals and events
 - publisher: Gulf News
@@ -215,7 +176,6 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: Dubai Shopping Festival, summer, Home Festival and other event dates
-
 ## S25
 - title: Dubai's tourism industry achieves third successive record-breaking year
 - publisher: Government of Dubai Media Office
@@ -224,7 +184,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: 2025 visitor numbers, source regions, occupancy, winter peak
-
 ## S26
 - title: Working hours in the public sector
 - publisher: u.ae, UAE Government portal
@@ -233,7 +192,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: federal working week Monday to Friday with short Friday
-
 ## S27
 - title: The UAE fact sheet
 - publisher: u.ae, UAE Government portal
@@ -242,7 +200,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: official language Arabic, other languages widely spoken
-
 ## S28
 - title: The perils of bad strategy
 - publisher: McKinsey Quarterly (Richard Rumelt)
@@ -251,7 +208,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: kernel of strategy: diagnosis, guiding policy, coherent action
-
 ## S29
 - title: The long and the short of it: 10 key principles of success
 - publisher: IPA (Binet and Field)
@@ -260,7 +216,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: 60:40 finding, 996 campaigns in IPA Databank, 2011 UK media base
-
 ## S30
 - title: The next chapter for The Long and the Short of It
 - publisher: IPA blog
@@ -269,7 +224,6 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: 60:40 and 62:38 splits, data predates COVID
-
 ## S31
 - title: The 5 Principles of Growth in B2B Marketing
 - publisher: LinkedIn B2B Institute (Binet and Field)
@@ -278,7 +232,6 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: B2B optimum about 46 brand to 54 activation, under 50 cases, caveats
-
 ## S32
 - title: Prof Byron Sharp skewers Binet, tells marketers to sack agencies
   preaching share of voice
@@ -288,7 +241,6 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: critique of 60:40: award-entry data, undefined activation
-
 ## S33
 - title: The 95:5 rule is the new 60:40 rule
 - publisher: Ehrenberg-Bass Institute site, from Marketing Week
@@ -297,16 +249,6 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: claim that about 5 per cent of B2B buyers are in market
-
-## S34
-- title: The 95-5 rule
-- publisher: LinkedIn B2B Institute
-- url: https://business.linkedin.com/advertise/resources/b2b-institute/b2b-research/trends/95-5-rule
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: X
-- supports: 95:5 as a mental model, no method stated
-
 ## S35
 - title: Mental availability is not awareness
 - publisher: Ehrenberg-Bass Institute (Byron Sharp)
@@ -315,7 +257,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: definition of mental availability
-
 ## S36
 - title: Category entry points: the last two strategic pitfalls unraveled
 - publisher: Ehrenberg-Bass Institute
@@ -324,7 +265,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: definition of category entry points
-
 ## S37
 - title: Share of search
 - publisher: IPA
@@ -333,7 +273,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: share of search study: 30 cases, correlation not causation
-
 ## S38
 - title: Gartner sales survey finds 74 percent of B2B buyer teams
   demonstrate unhealthy conflict
@@ -343,7 +282,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: B2B buying groups of five to 16 people, 632 buyers surveyed
-
 ## S39
 - title: Meridian: collect and organise your data
 - publisher: Google Developers
@@ -352,7 +290,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Meridian data granularity and minimum history
-
 ## S40
 - title: Analyst's guide to MMM
 - publisher: Meta Marketing Science (Robyn)
