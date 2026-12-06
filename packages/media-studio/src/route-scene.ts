@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { marketingStudioRenderScene } from "@payroll/marketing-studio";
+import { registerKitSynth } from "./sound-events";
 import type { RouteInput, RouteMade, RouteRefused } from "./types";
 
 /** Writes the page and its further files into a folder. */
@@ -24,6 +25,7 @@ export async function routeScene(i: RouteInput):
 Promise<RouteMade | RouteRefused> {
   const folder = path.join(i.work, "scene");
   const out = path.join(i.work, "scene-out");
+  registerKitSynth();
   writeScene(folder, i);
   const r = await marketingStudioRenderScene({ folder, out, mode: i.mode,
     ...(i.mode === "stills" ? { times: i.times } : {}),

@@ -25,7 +25,13 @@ Contract and limits: `docs/research/s3-scene-route.md`.
   `OfflineAudioContext` it is given. Or bring `audio.wav`, and
   `cues.json`: `{ "cues": [{ "file": "tick.wav", "at": 1.2,
   "gainDb": -6 }] }` (seconds). A cue with `event` and no `file` is
-  left for the sound engine.
+  made by the studio's own kit: `whoosh`, `tick`, `rise`, `hit`,
+  `bed` (also `pop`, `sub`, `click`), e.g. `{ "event": "hit",
+  "at": 2.5 }`. The sound is mixed into the film at the platform's
+  loudness. Sounds that peak at their start (tick, hit, click, pop)
+  land on `at`; a whoosh or rise built up to a peak is placed by the
+  scene route at `at` as well, so give it an earlier `at`.
+  Nobody has listened to the kit yet: it is measured, not heard.
 
 ## Files a page may load
 
