@@ -89,7 +89,7 @@ Shared packs:
 - `ecommerce`: queued
 - `video-production`: queued
 - `industry-playbooks`: queued
-- `ai-search`: queued
+- `ai-search`: merged (reviewed at 8b484b3, fixed at 1f2b793)
 
 Twenty sub-sessions run at once, the owner's limit. Queued units start
 as slots free.
