@@ -97,6 +97,8 @@ describe("walk: regulated, level 1", () => {
     expect(decide(c, ask, { agent: other as typeof c.owner }))
       .toMatchObject({ ok: false, code: "not-owner" });
   });
+  // No paid class has a standing cell at level 1 (standing starts at
+  // level 2), so the spend-cap proof is in the level-2 scenario below.
   it("needs a person for paid actions at level 1", () => {
     const w = walked();
     const paid = MARKETING_ACTION_CLASSES.filter((c) => c.kind === "paid"
