@@ -69,7 +69,7 @@ Role packs:
 - `marketing-strategist`: merged (reviewed at 0119c42, aligned at 3b774f2)
 - `project-manager`: merged (reviewed at 432dcad, aligned at c3be26b)
 - `operations-manager`: merged (reviewed at 1e0c790, aligned at 8d8d3a0)
-- `creative-director`: merged (reviewed at 6bbb149, aligned at 63cc194)
+- `creative-director`: merged (reviewed at 6bbb149, aligned at 3785ee0)
 - `copywriter`: merged (reviewed at b9306af, aligned at e7738bb)
 - `graphic-designer`: merged (reviewed at 4142242, aligned at e4c8ab5)
 - `social-media-manager`: merged (reviewed at 529f656, aligned at d077c06)
