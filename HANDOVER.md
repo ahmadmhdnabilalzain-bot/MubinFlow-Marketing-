@@ -173,33 +173,39 @@ Stage 3 is designed and planned; part 3A has begun.
   map (`docs/standards/product-policy.md` and its parts are generated
   from `org/`); unit A2, the monthly competitor watch (54 documents
   in the catalogue; the stage 2 figures above say 53).
-- In a fix round after independent review, each on its own branch:
-  A1, the words (`claude/s3-a1`; it also links `media-generation`
-  into four role packs); C1, the product's records (`claude/s3-c1`);
-  `video-editing` round 5 (`claude/kb-video-editing`).
-- Merged since: A3 (the `library` screen, the `arabicCheck` setting,
-  the project plan out of the product: fifteen screens).
-- Running: A4, the Arabic language editor (`claude/s3-a4`); the
-  quality bar Q1 (`claude/s3-q1`, brief `s3-q1-quality-bar.md`); a
-  new shared pack `motion-design` (`claude/kb-motion-design`, brief
-  `motion-design.md`); round 3 of `video-production` and round 4 of
-  `media-generation` (gaps against the owner's blueprint); the
-  applied sample V0 (`claude/s3-v0`).
+- Merged since: unit A1, the words (the standard at version 8, the
+  protocol, the eighth tool `platform_read`, the packs' statements,
+  the generated role text, the link document); `video-editing`
+  rounds 4 and 5; A3 (the `library` screen, the `arabicCheck`
+  setting, the project plan out of the product: fifteen screens).
+- In a fix round after independent review: C1, the product's records
+  (`claude/s3-c1`).
+- Running, each on its own branch: A4, the Arabic language editor
+  (`claude/s3-a4`); A5, onboarding as the product does it
+  (`claude/s3-a5`); the quality bar Q1 (`claude/s3-q1`); the applied
+  sample V0 (`claude/s3-v0`); and the units that close gaps against
+  the owner's blueprint: a new shared pack `motion-design`
+  (`claude/kb-motion-design`), rounds on `video-production`,
+  `media-generation` and `video-editing`, and G1 to G4 (strategy,
+  creative and copy, design, privacy and rights; brief
+  `docs/briefs/blueprint-gaps.md`, branches `claude/kb-gap-*`).
 - Briefed and waiting: the engine units E5 and E6, then E4
   (`docs/briefs/s3-e-engine.md`), after C1 merges. E5 must give the
   `arabicCheck` setting its meaning (hold an Arabic piece for the
   client at level 2 while it is on).
+- When merging these units: each regenerates `agents/` and
+  `skills/document-shapes/`; on a conflict there, take either side
+  and run `npm run gen`. Run `node tools/validate-pack.mjs --all`
+  after each merge: a router can pass its length limit only once
+  two units' lines meet.
 - The owner's blueprint for a media creator
   (`docs/direction/2026-12-06-owner-direction-27-blueprint.md`,
   `LEDGER.md` 4x) is the acceptance list for the media work: each
   requirement is being checked against the packs, and each gap
-  becomes a unit. The check is done (585 requirements read). Units
-  still to brief: a further round of `video-editing` (long-form,
-  B-roll, edit stages, sound and music depth, delivery checks);
-  strategy, creative, design and claims gaps in the role packs
-  (after A1 merges); the media documents past `video-brief` in the
-  catalogue with a learning log (after A4 merges). Its six practical
-  tests are owed as finished pieces.
+  becomes a unit. The check is done (585 requirements read). Still
+  to brief: the media documents past `video-brief` in the catalogue
+  with a learning log (after A4 merges). Its six practical tests are
+  owed as finished pieces.
 - Owner's part: accounts in the company's name (payment provider,
   ElevenLabs, Higgsfield, a developer account per platform), the
   words of the client's terms, the product's name and domain. On the
