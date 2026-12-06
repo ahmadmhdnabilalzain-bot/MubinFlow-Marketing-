@@ -7,6 +7,9 @@
 - Built from: `creative-brief` v1, `creative-direction` v1,
   `brand-guidelines` v1, `copy-deliverable` v1, `paid-media-plan` v1
 - Sign-off: `creative-director`, 2026-12-08
+- Client approval: Not known: Khalid, owner, expected 2026-12-09
+- Release: Not known: a person at the agency after client approval,
+  level 1, expected 2026-12-11
 
 ## Summary
 

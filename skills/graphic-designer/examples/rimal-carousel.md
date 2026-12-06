@@ -7,6 +7,10 @@
 - Built from: `creative-brief` v1, `creative-direction` v1,
   `brand-guidelines` v2, `copy-deliverable` v1, `content-calendar` v1
 - Sign-off: `creative-director`, 2026-12-08
+- Client approval: Not known: Layla, founder and brand voice owner,
+  expected 2026-12-09
+- Release: Not known: a person at the agency after client approval,
+  level 1, expected 2026-12-11
 
 ## Summary
 

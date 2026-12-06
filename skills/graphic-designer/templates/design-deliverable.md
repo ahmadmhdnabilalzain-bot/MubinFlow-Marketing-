@@ -23,7 +23,10 @@ heading.
   `content-calendar` v<n> where used
 - Sign-off: `creative-director`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
-  (leave out when the client does not approve designs)
+  ("Not known:" and when expected until given; left out when the
+  client does not approve designs)
+- Release: who, YYYY-MM-DD, level <n>; add the standing release name
+  when one covers it ("Not known:" and when expected until released)
 
 ## Summary
 - Job: one line, what is being made and where it will run.
