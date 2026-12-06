@@ -6,8 +6,8 @@ Trigger: a client wants promotional SMS, reminders or a one-time code
 flow. SMS rules in the UAE are regulator rules; follow the text of the
 TDRA policy and your provider's registration process.
 
-Inputs: consent records, sender-ID status, SMS gateway account,
-approved copy.
+Inputs: consent records, sender-ID status, SMS gateway account, approved copy,
+`budget-allocation` (message spend and pacing).
 
 ## Steps
 

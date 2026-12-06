@@ -5,8 +5,9 @@ Verified: 2026-12-06
 Trigger: a new sending domain, a new platform, a list import, a drop in
 inbox placement, a bounce or complaint spike, or a quarterly audit.
 
-Inputs: sending domain and platform, DNS access, list sources, last 90
-days of send data, Google Postmaster access.
+Inputs: sending domain and platform, DNS access, list sources, last 90 days of
+send data, Google Postmaster access, `access-checklist` (DNS and platform
+access).
 
 ## Steps
 
@@ -36,9 +37,12 @@ days of send data, Google Postmaster access.
    by about 50 per cent a day while complaints stay below 0.10 per cent
    and hard bounces below 2 per cent. [judgment] Done when the planned
    volume is reached with every guardrail green for three sends.
-7. Clean the list before the first send: remove hard bounces, role
-   addresses (info@, sales@) unless the contact asked, and addresses with
-   no engagement in 12 months for consumer lists [judgment]. Verify an
+7. Clean the list before the first send: remove hard bounces and, for
+   consumer lists, addresses with no engagement in 12 months [judgment].
+   Decide on role addresses (info@, sales@) by consent and source, not by
+   address type: in B2B they are often the real contact, so keep those
+   with recorded consent from a form or a conversation and drop
+   harvested ones. Verify an
    imported list with a validation service; stop the import if over 5 per
    cent are invalid. [judgment]
 8. Separate streams. Send transactional mail from a subdomain

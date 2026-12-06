@@ -12,7 +12,9 @@ or fails on evidence; attach the evidence to the build sheet.
       excluded; counts of each are on the sheet.
 - [ ] Contacts in a conflicting flow or with an open complaint are
       excluded.
-- [ ] For SMS: Do Not Call register and sending hours checked.
+- [ ] For SMS: consent record, sending hours (not 21:00 to 07:00) and
+      approved AD- sender ID checked. The Do Not Call register applies
+      to voice calls only; check it before any telemarketing call.
 
 ## Content
 

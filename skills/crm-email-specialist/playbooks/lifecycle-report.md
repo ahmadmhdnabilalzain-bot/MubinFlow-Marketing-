@@ -15,8 +15,12 @@ CRM exports.
    revenue per recipient; unsubscribe, complaint and bounce rates; spam
    rate; WhatsApp quality and tier; first-touch time; qualified leads;
    unknown-source share. Done when each has a definition on the page.
-3. Reconcile: platform revenue against store or CRM revenue; explain a
-   gap above 10 per cent [judgment] or flag it.
+3. Reconcile platform revenue against store or CRM revenue. Expect a gap
+   by source: platform-attributed email revenue is usually above the
+   store's last-click figure, and order cancellations and refunds widen it
+   later. Record each source's usual gap from the first three months, then
+   flag any month where it moves more than a quarter from its norm.
+   [judgment]
 4. Compare with last month, last year if seasonal, and the holdout where
    one exists. Done when every change has a cause or "unknown".
 5. Write the headline: three lines and one decision for the performance

@@ -578,3 +578,11 @@
 - retrieved: 2026-12-06
 - tier: X
 - supports: Klaviyo events and backfill behaviour
+## S73
+- title: Add member to list
+- publisher: Mailchimp Developer
+- url: https://mailchimp.com/developer/marketing/api/list-members/add-member-to-list/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: allowed member statuses including pending

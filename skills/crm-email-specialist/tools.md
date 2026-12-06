@@ -24,8 +24,8 @@ Verified: 2026-12-06. Vendor limits change; re-read the pages in
 
 - Use: CRM for smaller teams, strong customisation, local data centre.
 - Settings: modules Leads, Contacts, Accounts, Deals; scoring rules
-  scored from -100 to 100 per rule [S52]; Blueprint for process
-  stages [unverified].
+  scored from -100 to 100 per rule [S52]. Use pipeline stages and
+  tasks for process; confirm Blueprint availability by edition first.
 - API: credit-based daily limits by edition, one credit for most calls
   and one per ten records written [S32]. Use the API domain that matches
   the account's data centre; a UAE data centre exists [S33].
@@ -36,8 +36,9 @@ Verified: 2026-12-06. Vendor limits change; re-read the pages in
 
 - Use: newsletters and simple automations for small lists.
 - API: ten simultaneous connections per user; excess returns 429 [S29].
-  Use batch calls and a queue. Double opt-in contacts arrive as pending
-  until confirmed [unverified]; do not force them to subscribed.
+  Use batch calls and a queue. The API accepts a `pending` status for
+  a member [S73]; for an audience with double opt-in, add contacts as
+  pending, not subscribed [judgment].
 - Pitfalls: tags and segments confused; audience-based pricing makes
   duplicates costly.
 

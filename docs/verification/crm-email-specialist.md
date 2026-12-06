@@ -35,7 +35,7 @@ sources), and evals (10 scenarios and a rubric) under
 - Lifecycle models, timing, subject lines, design, frequency and
   sunset, opt-in, testing, lead sources, ad-platform feedback, sales
   agreement, B2B nurture, AI replies: the matching files in
-  `frameworks/`.
+  `frameworks/` (including `dynamic-content.md`).
 - Monthly report and acting alone: `playbooks/lifecycle-report.md`,
   `templates/lifecycle-report.md`, section in `SKILL.md`.
 - Tools and UAE angle: `tools.md`, `uae.md`.
@@ -48,8 +48,7 @@ sources), and evals (10 scenarios and a rubric) under
 ## Second pass
 
 All 72 researched sources are listed in `sources.md`; facts are tagged
-with them. Two `[unverified]` tags remain (Zoho Blueprint, Mailchimp
-pending status). The Gmail FAQ, the TDRA policy text and the WhatsApp
+with them. No `[unverified]` tags remain. The Gmail FAQ, the TDRA policy text and the WhatsApp
 messaging limits and pricing pages were re-read directly and match the
 pack. `sources.md` exceeds 300 lines by design.
 

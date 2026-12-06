@@ -58,7 +58,8 @@ number verified.
 
 ## 6. Send plan
 
-- Tier: new number at 250 unique contacts a day [S14]: send 250 a day
+- Tier: a new business portfolio starts at 250 unique contacts in a
+  rolling 24 hours, shared by all its numbers [S14]: send 250 a day
   over four days, ordered by recent engagement. Per-user cap unknown;
   stop if error 131049 appears [S15].
 - Release gate: a person releases each day's batch after the previous

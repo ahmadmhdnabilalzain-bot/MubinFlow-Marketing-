@@ -9,8 +9,8 @@ reminders, order updates or a bot. In the UAE it is usually the first
 channel consumers answer on [judgment].
 
 Inputs: `optimisation-plan`, consent records, `lifecycle-map`, approved copy
-(`copy-deliverable`), the WhatsApp provider account, business
-verification status.
+(`copy-deliverable`), the WhatsApp provider account, business verification
+status, `budget-allocation` (message spend and pacing).
 
 ## Steps
 
@@ -36,8 +36,9 @@ verification status.
    interactive and Flow messages; outside it, approved templates only
    [S12]. Done when the flow design marks which steps run outside the
    window and which template each uses.
-5. Plan the send inside limits. New portfolios start at 250 unique
-   business-initiated recipients per 24 hours; tiers rise to 2,000,
+5. Plan the send inside limits. New business portfolios start at 250
+   unique business-initiated recipients in a rolling 24 hours, shared
+   across the portfolio's numbers; tiers rise to 2,000,
    10,000, 100,000 and unlimited with verification or quality and
    usage [S14]. A per-user marketing cap also exists and is not
    published; error 131049 means wait at least 24 hours [S15].

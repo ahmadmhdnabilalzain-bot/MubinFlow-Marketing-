@@ -7,7 +7,8 @@ results. Read [metrics after MPP](../frameworks/metrics-after-mpp.md)
 before any number goes in a report.
 
 Inputs: `optimisation-plan` (weekly decisions across channels),
-`measurement-plan`, platform and CRM exports.
+`measurement-plan`, `experiment-plan` (test design from the CRO
+specialist), platform and CRM exports.
 
 ## Steps
 

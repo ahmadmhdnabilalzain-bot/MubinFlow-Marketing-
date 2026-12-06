@@ -8,7 +8,7 @@ covers WhatsApp and SMS sends with the channel playbooks.
 
 Inputs: `optimisation-plan` (weekly decisions), `marketing-strategy` goal,
 `copy-deliverable`, `design-deliverable`, `measurement-plan`, consent data,
-calendar.
+calendar, `budget-allocation` (owned-channel spend and pacing).
 
 ## Steps
 

@@ -6,7 +6,8 @@ Trigger: no CRM, a spreadsheet, a CRM nobody trusts, or a migration.
 Choose the tool in [tools](../tools.md); model data per
 [CRM data model](../frameworks/crm-data-model.md).
 
-Inputs: current lists, sales process, forms, access.
+Inputs: current lists, sales process, forms, access, `access-checklist`
+(accounts and assets granted).
 
 ## Steps
 

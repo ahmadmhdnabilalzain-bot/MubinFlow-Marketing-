@@ -23,9 +23,16 @@ home-care contracts) or churn is rising.
    - Contracts (home care): annual plan with a price lock and a service
      reminder before the hot season.
    - B2B services: annual review meeting and a compliance calendar.
-4. Add points or tiers only where margin allows; 3 to 5 per cent of
-   spend as value is a common starting range. [judgment] Done when cost
-   per redeemed point is modelled.
+4. Add points or tiers only where margin allows. Derive the cost: reward
+   cost = value promised x redemption rate (1 minus breakage) x cost
+   ratio of the reward (margin-based for products). Done when the cost
+   per AED 100 of spend is modelled and below the margin you can spare.
+   Rimal example (58 per cent margin, so product cost 42 per cent):
+   promise AED 10 of coffee per AED 200 spent (5 per cent of spend); if
+   60 per cent of points are redeemed, the value given is AED 6 per AED
+   200, and at 42 per cent product cost the cash cost is about AED 2.50,
+   or 1.3 per cent of spend, against a repeat-order gain the holdout must
+   prove. [judgment: redemption rate comes from the client's own data]
 5. Referral: give both sides a benefit, cap abuse, track by code in the
    CRM. Done when a test referral flows through to a source value.
 6. Pre-churn signals: lapsed gap above 1.5 times median, skipped
