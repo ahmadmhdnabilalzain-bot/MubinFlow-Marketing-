@@ -6,6 +6,11 @@ import {
   MarketingResearchDossier,
 } from "./marketing-art-research-dossier";
 import {
+  MARKETING_ROADMAP_90D_HEADER,
+  MARKETING_ROADMAP_90D_SECTIONS,
+  MarketingRoadmap90d,
+} from "./marketing-art-roadmap-90d";
+import {
   MARKETING_STRATEGY_SECTIONS,
   MarketingStrategy,
 } from "./marketing-art-marketing-strategy";
@@ -19,6 +24,11 @@ export const MARKETING_STAGE_STRATEGY = {
     schema: MarketingResearchDossier,
     sections: MARKETING_RESEARCH_DOSSIER_SECTIONS,
     header: MARKETING_RESEARCH_DOSSIER_HEADER,
+  },
+  "roadmap-90d": {
+    schema: MarketingRoadmap90d,
+    sections: MARKETING_ROADMAP_90D_SECTIONS,
+    header: MARKETING_ROADMAP_90D_HEADER,
   },
   "marketing-strategy": {
     schema: MarketingStrategy,
