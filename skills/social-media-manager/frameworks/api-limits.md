@@ -30,7 +30,8 @@ Host rules for tools are in [tools](../tools.md).
 - TikTok: Direct Post 6 requests a minute per token, about 15 posts a day
   per creator; unaudited apps post private only; read endpoints allow
   600 requests a minute and limits can be raised on request. [S81][S82]
-  [S83][S85]
+  [S83][S85] An in-house uploader for the agency's own client accounts is
+  listed as not acceptable use of Direct Post. [S81]
 - YouTube: default 100 uploads a day and 10,000 units for other
   methods; comments writes cost 50 units. [S41][S42]
 - LinkedIn: access is by vetted product; development tier 500 requests

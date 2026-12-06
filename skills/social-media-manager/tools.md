@@ -54,8 +54,12 @@ change often and none is quoted. Platform limits are in
   slot; poll status because an accepted response is not a published
   post; named networks on the page include X, Facebook, Instagram,
   LinkedIn and Google Business Profile. [S5]
-- Hootsuite and Later: pages could not be read today; confirm API
-  access and limits before choosing them. [unverified]
+- Hootsuite: REST API with OAuth 2, webhooks and a publishing API that
+  schedules posts with media; its page lists TikTok, YouTube and Bluesky
+  as not supported by the publishing API, and also covers inbox, SCIM
+  user provisioning and employee-advocacy (Amplify) APIs. [S136]
+- Later: its help pages could not be read today; confirm API access and
+  limits before choosing it. [unverified]
 
 Selecting a scheduler [judgment]: choose the one whose approval flow
 fits the sign-off chain, whose Arabic text handling you tested on a

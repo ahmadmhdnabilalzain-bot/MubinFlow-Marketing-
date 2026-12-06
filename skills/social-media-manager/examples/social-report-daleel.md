@@ -29,9 +29,10 @@ reach 41% above the four-week median.
   610; profile visits 2,410; link taps 188.
 - TikTok: views 71,400 (median 40,000); follows +320.
 - Facebook: reach 6,100 (flat).
-- Conversion path: link taps 188, DMs 21, bookings attributed 8 (by
-  the "how did you hear" question), AED 2,320 in jobs at AED 290 average.
-- Small sample: bookings attributed on 8 jobs; low confidence.
+- Conversion path: link taps 188, DMs 21, bookings attributed 10 (by
+  the "how did you hear" question; 48% of DMs, near the 46% of leads that
+  become booked jobs), AED 2,900 in jobs at AED 290 average.
+- Small sample: bookings attributed on 10 jobs; low confidence.
 
 ## Findings
 

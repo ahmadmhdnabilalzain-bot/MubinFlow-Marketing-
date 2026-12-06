@@ -21,8 +21,9 @@ of executives who will post, with their consent in writing.
   pages, formats PDF, PPT, PPTX, DOC, DOCX. [S22]
 - Images: 5 MB each, 1080 px wide recommended, up to 20 in one post.
   [S23]
-- Page video: 3 seconds to 10 minutes, up to 5 GB, MP4 recommended
-  among several formats; MOV is no longer supported. [S24]
+- Page video: 3 seconds to 10 minutes, up to 5 GB, MP4 among the
+  supported types; MOV is no longer supported. The help page was last
+  updated years ago, so test an upload before promising a length. [S24]
 - Page posts can be scheduled from 1 hour to 3 months ahead; events,
   multi-photo posts, reshares and polls cannot be scheduled, and a
   scheduled post cannot be promoted until it is live. [S25]

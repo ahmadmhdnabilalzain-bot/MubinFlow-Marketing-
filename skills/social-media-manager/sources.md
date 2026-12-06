@@ -1219,3 +1219,21 @@ page was opened.
 - retrieved: 2026-12-06
 - tier: S
 - supports: legacy NMC language rule
+
+## S135
+- title: Reel size & aspect ratios on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1038071743007909
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: reel upload ratio range, frame rate, resolution, cover size
+
+## S136
+- title: Hootsuite API overview
+- publisher: Hootsuite Developer Docs
+- url: https://developer.hootsuite.com/docs/api-overview
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Hootsuite API scope and unsupported publishing networks

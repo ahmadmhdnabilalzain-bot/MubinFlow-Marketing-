@@ -17,6 +17,9 @@ the date depends on moon sighting. [S126][S127]
   (skip: off pillar, no gifting angle for the audience); Ramadan gifting
   pre-Eid planning from 22 Feb; Eid al-Fitr expected 9 or 10 March
   (next month). [S126]
+- Offer rule: 14% of cash-on-delivery orders are refused at the door, so
+  action posts push prepaid checkout; 34% of customers reorder within 90
+  days, so the subscription post targets existing buyers first.
 - Capacity: designer 14 assets, copywriter 20 captions, 4 shoot days
   with Layla on 2, 9, 16 and 23 Feb.
 - Time zone: Gulf Standard Time. Slots chosen from the last 90 days:

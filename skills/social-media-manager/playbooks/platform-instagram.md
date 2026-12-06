@@ -39,10 +39,11 @@ strategy cadence.
 
 ## Format facts
 
-- Reels up to 3 minutes can reach non-followers. [S63] The creation
-  limit, aspect-range and caption character limit could not be read on
-  a primary page today; check in the app before relying on them.
-  [unverified]
+- Reels up to 3 minutes can reach non-followers. [S63] A reel can be
+  uploaded at any ratio from 1.91:1 to 9:16, at a minimum of 30 frames
+  a second and 720 pixels; the recommended cover is 420 x 654 px.
+  [S135] The in-app creation limit and the caption character limit could
+  not be read on a primary page today. [unverified]
 - Carousels hold up to 20 items; all crop to the first item's ratio.
   [S54]
 - Instagram will gradually cut caption hashtags to five, per press

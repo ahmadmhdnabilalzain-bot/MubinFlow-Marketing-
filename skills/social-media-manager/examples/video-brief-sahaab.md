@@ -8,7 +8,10 @@ Creative Director. Medical review: Dr Reem before the shoot.
 - Platform: Instagram reel (master 9:16, 1080 x 1920, 24 seconds);
   cut-downs: TikTok 15 seconds (organic education only), Story set.
 - Calendar id: SAH-2027-02-006. Objective: 600 saves and 25 enquiries
-  by DM in 14 days.
+  by DM in 14 days. Value check: at 72% attendance and 48% of
+  attendees buying a treatment, 15 of those enquiries booking would
+  mean about 11 visits and 5 treatment patients; the cost target is
+  AED 260 per booked consultation.
 - Audience: women 24 to 45 in Dubai who say their pigmentation "comes
   back every summer".
 

@@ -87,9 +87,11 @@ compliance pack).
   shown on profiles. [S111][S113]
 - The press disagrees on fees and conditions: free for three years
   then renewal; visitor permits; older licence fees. [S112][S113][S114]
-  The Media Council page was not reachable today; confirm cost,
-  validity and who needs it on the official page before telling a
-  client. [unverified]
+  The Media Council page was not reachable today; search listings point
+  to an online application through the Council's services portal and
+  describe a one-year standard permit and a three-month visitor permit,
+  but none was read on an opened official page. Confirm cost, validity
+  and who needs it there before telling a client. [unverified]
 - The 2018 National Media Council guide says an advertisement must be
   clearly identified, with wording such as "Advertisement" or a clear
   "#ad", at the start, in the image or video itself, not behind "read

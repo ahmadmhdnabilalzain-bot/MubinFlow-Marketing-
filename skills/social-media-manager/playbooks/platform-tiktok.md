@@ -63,6 +63,12 @@ the community guidelines and client sign-off.
   most 5 users in 24 hours; an audit lifts it. [S81][S83]
 - Video: MP4 recommended, 23 to 60 fps, up to 4 GB; API accepts up to
   10 minutes but the creator's own cap may be 3 minutes. [S84]
+- TikTok's guidelines say the Direct Post API is for apps that serve
+  a wide audience of creators; a utility tool that uploads to accounts
+  you or your team manage is listed as not acceptable. [S81] An agency
+  therefore posts through TikTok's own scheduler or an audited partner
+  tool, not a home-built uploader; ask the tool vendor for its audit
+  status.
 - The posting UI must show the user consent, privacy choice and no
   default; promotional watermarks are not allowed. [S81]
 - Automatic messages exist only for advanced-access and verified
