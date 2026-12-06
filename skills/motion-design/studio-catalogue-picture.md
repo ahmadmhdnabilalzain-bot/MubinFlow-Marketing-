@@ -36,6 +36,11 @@ Properties:
   text sits: the band the scrim covers.
 - `contrast` (number, 3 to 12, default 4.5): Contrast ratio the scrim must
   reach (4.5 reads as normal text, 3 as large).
+- `focusX` (number, 0 to 1, default 0.5): Where a crop keeps the picture: 0
+  left edge, 1 right edge, 0.5 centre. Matters when the picture is wider than
+  9:16.
+- `focusY` (number, 0 to 1, default 0.5): As focusX, vertically: 0 top, 1
+  bottom.
 - `fadeIn` (whole number, 0 to 60, default 0): Frames to fade in; 0 for a cut.
 
 Worked example (frames 0 to 239):
@@ -52,6 +57,99 @@ Worked example (frames 0 to 239):
     "zone": "middle",
     "text": "light",
     "saturation": 0.9
+  }
+}
+```
+
+## overlay
+
+Use for: A picture placed over or under the rest: a numbered image sequence or
+a video with alpha (a 3D render, a particle pass, a product cut-out) or a
+still, positioned, scaled and blended. Transparent pixels show what is behind.
+Never for: A full-frame background (use picture, which crops and measures a
+scrim); anything that must be re-timed (frames are read at the source rate);
+text.
+Languages: en and ar.
+
+Properties:
+
+- `source` (source id, required): Id of a sequence, footage, photograph or
+  image source (declare alpha for footage that carries it).
+- `x` (number, -0.5 to 1.5, default 0.5): Centre across the frame, 0 left to 1
+  right.
+- `y` (number, -0.5 to 1.5, default 0.5): Centre down the frame, 0 top to 1
+  bottom.
+- `width` (number, 0.05 to 3, default 1): Width as a share of the frame width.
+- `opacity` (number, 0 to 1, default 1): Opacity, 0 to 1.
+- `blend` (one of normal | screen | add | multiply, default "normal"): How it
+  joins what is behind; screen and add suit light and glow on black.
+- `loop` (true or false, default false): Repeat a sequence or footage shorter
+  than the clip.
+- `fadeIn` (whole number, 0 to 60, default 0): Frames to fade in; 0 for a cut.
+- `exitFrames` (whole number, 0 to 60, default 0): Frames of fade at the clip
+  end.
+
+Worked example (frames 0 to 89):
+
+```json
+{
+  "id": "example",
+  "component": "overlay",
+  "from": 0,
+  "to": 89,
+  "props": {
+    "source": "scene",
+    "x": 0.5,
+    "y": 0.5,
+    "width": 0.6,
+    "blend": "normal",
+    "fadeIn": 8
+  }
+}
+```
+
+## glow
+
+Use for: A soft pool of light drawn on a canvas, screened over the picture:
+warms a corner, lifts a product, or breathes slowly behind type. Also the
+reference for plugging a canvas drawing in as a component.
+Never for: Hiding a weak picture; strong colour that changes the brand
+colours; text legibility (the picture scrim does that).
+Languages: en and ar.
+
+Properties:
+
+- `x` (number, -0.5 to 1.5, default 0.5): Centre across the frame, 0 left to 1
+  right.
+- `y` (number, -0.5 to 1.5, default 0.5): Centre down the frame, 0 top to 1
+  bottom.
+- `radius` (number, 0.05 to 3, default 0.6): Radius as a share of the frame
+  width.
+- `color` (colour #rrggbb, default "#ffb35c"): Light colour.
+- `intensity` (number, 0 to 1, default 0.5): Peak strength, 0 to 1.
+- `breathe` (number, 0 to 0.5, default 0): Slow swell as a share of the
+  strength.
+- `period` (whole number, 20 to 600, default 90): Frames in one breath.
+- `fadeIn` (whole number, 0 to 120, default 0): Frames to fade in; 0 for a
+  cut.
+- `exitFrames` (whole number, 0 to 120, default 0): Frames of fade at the clip
+  end.
+
+Worked example (frames 0 to 89):
+
+```json
+{
+  "id": "example",
+  "component": "glow",
+  "from": 0,
+  "to": 89,
+  "props": {
+    "x": 0.7,
+    "y": 0.3,
+    "radius": 0.6,
+    "color": "#ffb35c",
+    "intensity": 0.5,
+    "fadeIn": 20
   }
 }
 ```

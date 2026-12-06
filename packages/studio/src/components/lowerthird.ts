@@ -50,9 +50,10 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
     { key: 'text', tag: 'div', children: [name, role],
       style: { display: 'flex', flexDirection: 'column',
         gap: size * 0.1, padding: `${size * 0.35}px ${size * 0.6}px` } },
-  ], style: { position: 'absolute', top, ...side, width: w,
+  ], style: { position: 'absolute', top, ...side,
+    width: 'fit-content', maxWidth: w,
     transform: 'translateY(-100%)', display: 'flex',
-    flexDirection: rtl ? 'row-reverse' : 'row', background: pr.panel,
+    flexDirection: 'row', background: pr.panel,
     clipPath: clip, direction: rtl ? 'rtl' : 'ltr' } }];
 }
 

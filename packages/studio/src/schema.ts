@@ -28,11 +28,24 @@ export const fontSchema = z.strictObject({
 
 export const sourceSchema = z.strictObject({
   id,
-  kind: z.enum(['footage', 'photograph', 'image', 'sound']),
+  kind: z.enum(['footage', 'photograph', 'image', 'sequence', 'sound']),
+  /** A file; for a sequence, a pattern like frames/%05d.png. */
   path: z.string().min(1),
-  /** Footage only: frames a second to read it at. */
+  /** Footage and sequences: frames a second to read them at. */
   fps: z.number().min(1).max(120).optional(),
+  /** Footage and sequences: keep the alpha channel (PNG frames). */
+  alpha: z.boolean().default(false),
 });
+
+/** How frames are captured; none of it changes what a frame shows. */
+export const renderSchema = z.strictObject({
+  /** Sub-frames averaged for motion blur; 1 is off. */
+  blurSamples: z.number().int().min(1).max(32).default(1),
+  /** Share of the frame interval the shutter is open, 0 to 1. */
+  shutter: z.number().min(0.05).max(1).default(0.5),
+  /** Internal scale: 2 draws at twice the size and downsamples. */
+  scale: z.number().int().min(1).max(3).default(1),
+}).default({ blurSamples: 1, shutter: 0.5, scale: 1 });
 
 export const clipSchema = z.strictObject({
   id,
@@ -68,10 +81,12 @@ export const compositionSchema = z.strictObject({
   sources: z.array(sourceSchema).default([]),
   tracks: z.array(trackSchema).min(1),
   cues: z.array(cueSchema).default([]),
+  render: renderSchema,
 });
 
 export type Composition = z.infer<typeof compositionSchema>;
 export type Clip = z.infer<typeof clipSchema>;
 export type Cue = z.infer<typeof cueSchema>;
 export type Source = z.infer<typeof sourceSchema>;
+export type RenderSettings = z.infer<typeof renderSchema>;
 export type FontEntry = z.infer<typeof fontSchema>;

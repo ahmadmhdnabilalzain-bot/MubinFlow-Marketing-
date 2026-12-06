@@ -3,6 +3,7 @@
 import type { ComponentDef } from './component';
 import type { PropSpec } from './props';
 import { isOptional } from './props';
+import { MARKETING_STUDIO_FONT_PAIR as FONTS } from './fonts';
 import { COMPONENT_LIST } from './registry';
 import { validateComposition, format } from './validate';
 
@@ -131,6 +132,16 @@ function familyDoc(family: string, defs: ComponentDef[], part: string)
 const familyFile = (f: string, n = 0): string => (n === 0
   ? `studio-catalogue-${f}.md` : `studio-catalogue-${f}-${n + 1}.md`);
 
+function fontsText(): string {
+  const head = wrap(`Tested pair: ${FONTS.family} (${FONTS.licence}). Use `
+    + `scale ${FONTS.arabicScale} on the Arabic entries, the value `
+    + 'measured for this pair. Entries, with paths relative to the '
+    + 'studio package:');
+  const rows = FONTS.files.map((f) => `- id \`${f.id}\`, ${f.lang}, `
+    + `weight ${f.weight}:\n  \`${f.file}\``);
+  return `${head}\n\n${rows.join('\n')}`;
+}
+
 const INTRO = `# Studio catalogue
 
 Generated from the components of \`packages/studio\` by \`npm run gen\`.
@@ -157,7 +168,13 @@ A JSON file with these parts:
   \`file\`, and \`scale\`: the size multiplier of that script measured
   against its partner (1 when unmeasured).
 - \`sources\`: \`id\`, \`kind\` (\`footage\`, \`photograph\`, \`image\`,
-  \`sound\`), \`path\`; footage may carry \`fps\`.
+  \`sequence\`, \`sound\`), \`path\` (a sequence is numbered files, such
+  as \`frames/%05d.png\`); footage and sequences may carry \`fps\` and
+  \`alpha\` (keep transparency: a PNG sequence, or WebM or MOV with
+  alpha, placed over or under type by the overlay component).
+- \`render\` (optional): \`blurSamples\` (sub-frames averaged for motion
+  blur, 1 is off), \`shutter\` (share of the frame interval, 0.05 to
+  1) and \`scale\` (internal scale; 2 gave no visible gain on text).
 - \`tracks\`: each \`id\` and \`clips\`; a clip is \`id\`,
   \`component\`, \`from\` and \`to\` (first and last frame, inclusive),
   optional \`layer\` (higher is in front; default is the track's
@@ -176,6 +193,27 @@ allowed, before anything renders. Render with \`pnpm --filter
 @payroll/marketing-studio render composition.json out.mp4\`; sound is
 mixed from the cues to -14 LUFS with a true peak under -1 dBTP.
 
+## Where things sit, and when
+
+- A component's \`y\` is a fraction of the safe zone's height (0 top, 1
+  bottom). The picture's \`zone\` is a band of the whole frame's
+  height. Text components do not know about each other: keep their
+  \`y\` values apart, allowing a line's height as its size times 1.1
+  (Arabic 1.3, and Arabic sizes are multiplied by the font scale).
+- Frame numbers in properties count from the clip's first frame. Type
+  arrives from invisible at that frame; start the clip early if the
+  first frame of the piece must already be composed.
+- Reading time: about 0.3 s plus 0.25 s a word in English and 0.3 s a
+  word in Arabic, plus 0.5 s when both languages share a frame
+  (end-cards.md has the arithmetic). Moving text must be at rest
+  before that time starts.
+- A photograph or footage wider than 9:16 is cropped; \`focusX\` and
+  \`focusY\` of the picture choose which part stays.
+
+## Fonts
+
+${fontsText()}
+
 ## Easing names
 
 \`linear\`, \`standard\`, \`decelerate\`, \`accelerate\`, \`emphasised\`,
@@ -192,6 +230,8 @@ curves are those of easing-and-springs.md.
 - The studio keeps text inside the safe zone and sizes it down to
   fit; it does not choose what to say, which sizes make a hierarchy
   (type-led-pieces.md), or whether the piece is good.
+- Every character must have a glyph in the fonts of its language,
+  or the composition is refused (no silent fallback font).
 - A scene needs real or generated picture material; there is no
   component that draws a product or a scene.
 

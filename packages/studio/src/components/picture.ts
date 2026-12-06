@@ -20,6 +20,8 @@ interface Props {
   zone: 'top' | 'middle' | 'bottom' | 'full';
   contrast: number;
   fadeIn: number;
+  focusX: number;
+  focusY: number;
 }
 
 export const ZONES = {
@@ -50,7 +52,7 @@ function scrimNode(pr: Props, ctx: Ctx): StudioNode[] {
 function render(pr: Props, ctx: Ctx): StudioNode[] {
   const si = need(ctx, pr.source);
   const fit = coverFit(si.width, si.height, ctx.canvas.width,
-    ctx.canvas.height);
+    ctx.canvas.height, pr.focusX, pr.focusY);
   const k = ease('linear', progress(ctx.frame, 0, ctx.length - 1));
   const scale = lerp(1, pr.push, k);
   const opacity = ease('standard', progress(ctx.frame, 0, pr.fadeIn || 1));
@@ -108,6 +110,11 @@ export const picture = defineComponent<Props>({
       ['top', 'middle', 'bottom', 'full'], 'middle'),
     p.num('contrast', 'Contrast ratio the scrim must reach (4.5 reads '
       + 'as normal text, 3 as large).', { def: 4.5, min: 3, max: 12 }),
+    p.num('focusX', 'Where a crop keeps the picture: 0 left edge, 1 right '
+      + 'edge, 0.5 centre. Matters when the picture is wider than 9:16.',
+    { def: 0.5, min: 0, max: 1 }),
+    p.num('focusY', 'As focusX, vertically: 0 top, 1 bottom.',
+      { def: 0.5, min: 0, max: 1 }),
     p.int('fadeIn', 'Frames to fade in; 0 for a cut.',
       { def: 0, min: 0, max: 60 }),
   ],
@@ -115,6 +122,6 @@ export const picture = defineComponent<Props>({
   analyse: (pr) => {
     if (pr.scrim === 'none') return null;
     const [y0, y1] = ZONES[pr.zone];
-    return { source: pr.source, y0, y1 };
+    return { source: pr.source, y0, y1, fx: pr.focusX, fy: pr.focusY };
   },
 });

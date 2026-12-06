@@ -83,6 +83,10 @@ function build(n: StudioNode, path: string, defs: SVGDefsElement) {
   if (n.lang) el.lang = n.lang;
   if (n.dir) el.dir = n.dir;
   if (n.src) (el as HTMLImageElement).src = n.src;
+  if (n.tag === 'canvas' && n.size) {
+    (el as HTMLCanvasElement).width = n.size.w;
+    (el as HTMLCanvasElement).height = n.size.h;
+  }
   if (n.text !== undefined) el.textContent = n.text;
   if (n.style) setStyle(el, n.style);
   if (n.grade) {
@@ -91,6 +95,7 @@ function build(n: StudioNode, path: string, defs: SVGDefsElement) {
     el.style.filter = `url(#${id})`;
   }
   for (const c of n.children ?? []) el.appendChild(build(c, path, defs));
+  if (n.draw && n.tag === 'canvas') n.draw(el as HTMLCanvasElement);
   return el;
 }
 
@@ -98,6 +103,10 @@ async function settle(root: HTMLElement) {
   await document.fonts.ready;
   const imgs = [...root.querySelectorAll('img')];
   await Promise.all(imgs.map((i) => i.decode().catch(() => undefined)));
+  const bad = imgs.filter((i) => !i.complete || i.naturalWidth === 0);
+  if (bad.length > 0) {
+    throw new Error(`image not loaded: ${bad.map((i) => i.src).join(', ')}`);
+  }
   await new Promise((r) => requestAnimationFrame(() => r(null)));
 }
 

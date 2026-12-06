@@ -365,7 +365,9 @@ describe('kinetic line, highlight, pair, lower third, text mask', () => {
     const ar = frames(mk(AR('سارة'), AR('مقدمة')), 40)[0]?.nodes[0];
     expect(en?.style?.left).toBe(65);
     expect(ar?.style?.right).toBe(65);
-    expect(ar?.style?.flexDirection).toBe('row-reverse');
+    // direction rtl already starts the row at the right: no row-reverse
+    expect(ar?.style?.flexDirection).toBe('row');
+    expect(ar?.style?.direction).toBe('rtl');
     const last = frames(mk(EN('Sara'), EN('Host')), 89)[0]?.nodes[0];
     expect(String(last?.style?.clipPath)).toContain('100%');
   });

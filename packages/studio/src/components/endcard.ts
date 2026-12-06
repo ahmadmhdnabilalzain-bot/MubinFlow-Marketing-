@@ -173,7 +173,8 @@ export const endCard = defineComponent<Props>({
     }
     const need = neededFrames(pr, env.fps);
     if (need <= env.clipFrames) return out;
-    return [...out, `property "action": the card needs ${need} frames `
+    return [...out, 'properties "action", "address" and "terms": the '
+      + `card needs ${need} frames `
       + 'to be read (24 to settle plus the reading time of its words), '
       + `but the clip has ${env.clipFrames}; use fewer words, or lengthen `
       + 'the clip'];

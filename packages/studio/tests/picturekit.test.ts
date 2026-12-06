@@ -41,6 +41,16 @@ describe('contrast and scrim', () => {
 });
 
 describe('cover fit', () => {
+  it('keeps the part of the picture the focus names', () => {
+    const left = coverFit(1920, 1080, 1080, 1920, 0, 0.5);
+    const right = coverFit(1920, 1080, 1080, 1920, 1, 0.5);
+    expect(left.left).toBeCloseTo(0);
+    expect(right.left).toBeCloseTo(1080 - right.width);
+    expect(visibleCrop(1920, 1080, 1080, 1920, 0, 0.5).x).toBeCloseTo(0);
+    expect(visibleCrop(1920, 1080, 1080, 1920, 1, 0.5).x)
+      .toBeCloseTo(1920 - 607.5, 1);
+  });
+
   it('fills the canvas and centres a landscape picture', () => {
     const f = coverFit(1920, 1080, 1080, 1920);
     expect(f.height).toBeCloseTo(1920);

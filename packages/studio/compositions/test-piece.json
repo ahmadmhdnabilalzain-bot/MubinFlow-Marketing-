@@ -1,6 +1,7 @@
 {
   "title": "Studio test piece",
   "canvas": { "width": 1080, "height": 1920, "fps": 30, "frames": 240 },
+  "render": { "blurSamples": 4, "shutter": 0.5 },
   "safe": { "top": 269, "bottom": 672, "left": 65, "right": 65 },
   "fonts": [
     { "id": "plex", "lang": "en", "weight": 400,

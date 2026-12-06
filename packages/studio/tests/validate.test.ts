@@ -104,7 +104,7 @@ describe('refuses with a reason a writer can act on', () => {
     const raw = composition([{ id: 'p', component: 'picture', from: 0,
       to: 89, props: { source: 'nope' } }]);
     const r = refusals(raw).join('\n');
-    expect(r).toContain('"nope" is not a photograph, image or footage');
+    expect(r).toContain('"nope" is not a photograph, image, footage or seq');
     expect(r).toContain('sources are: scene, clip, bed');
   });
 

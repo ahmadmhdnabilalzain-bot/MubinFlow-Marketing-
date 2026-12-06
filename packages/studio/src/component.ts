@@ -26,6 +26,9 @@ export interface Analysis {
   /** Vertical band of the canvas, as fractions 0..1, to measure. */
   y0: number;
   y1: number;
+  /** Focus of the cover crop, 0..1 (default centre). */
+  fx?: number;
+  fy?: number;
 }
 
 export interface CheckEnv {

@@ -81,6 +81,10 @@ export const CASES: Case[] = [
       action: [EN('Book your visit'), AR('احجز زيارتك')],
       address: EN('oakfield.example'), terms: [EN('Terms apply.'),
         AR('تطبق الشروط.')] } },
+  { name: 'overlay', component: 'overlay', rest: 40, length: 90,
+    noInk: true, props: { source: 'scene', width: 0.5, fadeIn: 8 } },
+  { name: 'glow', component: 'glow', rest: 40, length: 90, noInk: true,
+    props: { x: 0.5, y: 0.5, radius: 0.5, fadeIn: 10 } },
   { name: 'picture', component: 'picture', rest: 40, length: 90,
     noInk: true, props: { source: 'scene', push: 1.1 } },
 ];

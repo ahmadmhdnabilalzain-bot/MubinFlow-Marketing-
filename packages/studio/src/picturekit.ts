@@ -42,30 +42,30 @@ export interface Fit {
 
 /** Cover fit of a source on a canvas, centred, before any push. */
 export function coverFit(
-  sw: number, sh: number, cw: number, ch: number,
+  sw: number, sh: number, cw: number, ch: number, fx = 0.5, fy = 0.5,
 ): Fit {
   const k = Math.max(cw / sw, ch / sh);
   const width = sw * k;
   const height = sh * k;
-  return { width, height, left: (cw - width) / 2, top: (ch - height) / 2 };
+  return { width, height, left: (cw - width) * fx, top: (ch - height) * fy };
 }
 
 /** The part of the source a cover fit shows, in source pixels. */
 export function visibleCrop(
-  sw: number, sh: number, cw: number, ch: number,
+  sw: number, sh: number, cw: number, ch: number, fx = 0.5, fy = 0.5,
 ): { x: number; y: number; w: number; h: number } {
   const k = Math.max(cw / sw, ch / sh);
   const w = cw / k;
   const h = ch / k;
-  return { x: (sw - w) / 2, y: (sh - h) / 2, w, h };
+  return { x: (sw - w) * fx, y: (sh - h) * fy, w, h };
 }
 
 /** URL of the picture to show at local frame f of a clip. */
 export function sourceUrl(si: SourceInfo, ctx: Ctx, frame: number): string {
-  if (si.kind !== 'footage') return si.url;
+  if (si.kind !== 'footage' && si.kind !== 'sequence') return si.url;
   const i = Math.min(si.count, Math.max(1,
-    1 + Math.floor((frame / ctx.fps) * si.fps)));
-  return `${si.dir}/${String(i).padStart(5, '0')}.jpg`;
+    1 + Math.floor((frame / ctx.fps) * si.fps + 1e-6)));
+  return `${si.dir}/${String(i).padStart(5, '0')}.${si.ext}`;
 }
 
 export function need(ctx: Ctx, id: string): SourceInfo {

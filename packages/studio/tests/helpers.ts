@@ -39,7 +39,8 @@ export const fakeMeasure = (t: string, _f: string, _w: number, px: number) =>
 
 const info = (id: string, kind: SourceInfo['kind']): SourceInfo => ({
   id, kind, path: `/x/${id}`, width: 1920, height: 1080,
-  fps: kind === 'footage' ? 30 : 0, count: kind === 'footage' ? 233 : 0,
+  ext: 'jpg', fps: kind === 'footage' ? 30 : 0,
+  count: kind === 'footage' ? 233 : 0,
   url: kind === 'footage' ? '' : `media/${id}.jpg`,
   dir: kind === 'footage' ? `frames/${id}` : '',
 });

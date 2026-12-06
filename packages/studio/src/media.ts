@@ -81,3 +81,35 @@ export async function measureLoudness(file: string): Promise<Loudness> {
   return { integrated: num(/I:\s+(-?[\d.]+) LUFS/),
     truePeak: num(/Peak:\s+(-?[\d.]+) dBFS/) };
 }
+
+/** Mean of equally sized PNG frames, optionally resized: motion blur
+ * from sub-frames and the downsample of a supersampled frame. */
+export async function averagePngs(
+  pngs: Buffer[], size: { w: number; h: number } | null,
+): Promise<Buffer> {
+  const n = pngs.length;
+  const mix = n > 1 ? [`tmix=frames=${n}`, `select=eq(n\\,${n - 1})`] : [];
+  const fit = size ? [`scale=${size.w}:${size.h}:flags=lanczos`] : [];
+  const vf = [...mix, ...fit, 'format=rgb24'].join(',');
+  return new Promise((resolve, reject) => {
+    const p = spawn('ffmpeg', ['-v', 'error', '-f', 'image2pipe',
+      '-framerate', '30', '-i', '-', '-vf', vf, '-frames:v', '1', '-f',
+      'image2pipe', '-c:v', 'png', '-']);
+    const chunks: Buffer[] = [];
+    p.stdout.on('data', (c: Buffer) => chunks.push(c));
+    p.on('error', reject);
+    p.on('close', (code) => (code === 0
+      ? resolve(Buffer.concat(chunks))
+      : reject(new Error('ffmpeg failed averaging frames'))));
+    p.stdin.on('error', () => undefined);
+    p.stdin.end(Buffer.concat(pngs));
+  });
+}
+
+/** Times, in frames, at which the shutter samples output frame f. */
+export function blurTimes(f: number, samples: number, shutter: number)
+  : number[] {
+  if (samples <= 1) return [f];
+  return Array.from({ length: samples }, (_, i) =>
+    Math.max(0, f + shutter * ((i + 0.5) / samples - 0.5)));
+}

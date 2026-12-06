@@ -24,7 +24,13 @@ A JSON file with these parts:
   `file`, and `scale`: the size multiplier of that script measured
   against its partner (1 when unmeasured).
 - `sources`: `id`, `kind` (`footage`, `photograph`, `image`,
-  `sound`), `path`; footage may carry `fps`.
+  `sequence`, `sound`), `path` (a sequence is numbered files, such
+  as `frames/%05d.png`); footage and sequences may carry `fps` and
+  `alpha` (keep transparency: a PNG sequence, or WebM or MOV with
+  alpha, placed over or under type by the overlay component).
+- `render` (optional): `blurSamples` (sub-frames averaged for motion
+  blur, 1 is off), `shutter` (share of the frame interval, 0.05 to
+  1) and `scale` (internal scale; 2 gave no visible gain on text).
 - `tracks`: each `id` and `clips`; a clip is `id`,
   `component`, `from` and `to` (first and last frame, inclusive),
   optional `layer` (higher is in front; default is the track's
@@ -43,6 +49,38 @@ allowed, before anything renders. Render with `pnpm --filter
 @payroll/marketing-studio render composition.json out.mp4`; sound is
 mixed from the cues to -14 LUFS with a true peak under -1 dBTP.
 
+## Where things sit, and when
+
+- A component's `y` is a fraction of the safe zone's height (0 top, 1
+  bottom). The picture's `zone` is a band of the whole frame's
+  height. Text components do not know about each other: keep their
+  `y` values apart, allowing a line's height as its size times 1.1
+  (Arabic 1.3, and Arabic sizes are multiplied by the font scale).
+- Frame numbers in properties count from the clip's first frame. Type
+  arrives from invisible at that frame; start the clip early if the
+  first frame of the piece must already be composed.
+- Reading time: about 0.3 s plus 0.25 s a word in English and 0.3 s a
+  word in Arabic, plus 0.5 s when both languages share a frame
+  (end-cards.md has the arithmetic). Moving text must be at rest
+  before that time starts.
+- A photograph or footage wider than 9:16 is cropped; `focusX` and
+  `focusY` of the picture choose which part stays.
+
+## Fonts
+
+Tested pair: IBM Plex Sans and IBM Plex Sans Arabic (SIL Open Font Licence
+1.1). Use scale 1.17 on the Arabic entries, the value measured for this pair.
+Entries, with paths relative to the studio package:
+
+- id `plex`, en, weight 400:
+  `assets/fonts/IBMPlexSans-Regular.woff2`
+- id `plex`, en, weight 700:
+  `assets/fonts/IBMPlexSans-Bold.woff2`
+- id `plex-ar`, ar, weight 400:
+  `assets/fonts/IBMPlexSansArabic-Regular.woff2`
+- id `plex-ar`, ar, weight 700:
+  `assets/fonts/IBMPlexSansArabic-Bold.woff2`
+
 ## Easing names
 
 `linear`, `standard`, `decelerate`, `accelerate`, `emphasised`,
@@ -59,6 +97,8 @@ curves are those of easing-and-springs.md.
 - The studio keeps text inside the safe zone and sizes it down to
   fit; it does not choose what to say, which sizes make a hierarchy
   (type-led-pieces.md), or whether the piece is good.
+- Every character must have a glyph in the fonts of its language,
+  or the composition is refused (no silent fallback font).
 - A scene needs real or generated picture material; there is no
   component that draws a product or a scene.
 
@@ -101,3 +141,11 @@ curves are those of easing-and-springs.md.
 - [picture](studio-catalogue-picture.md#picture): A photograph or a footage
   clip cover-fitted under the type, with a slow push or drift, a simple grade
   and a scrim computed from the picture so measured contrast holds.
+- [overlay](studio-catalogue-picture.md#overlay): A picture placed over or
+  under the rest: a numbered image sequence or a video with alpha (a 3D
+  render, a particle pass, a product cut-out) or a still, positioned, scaled
+  and blended. Transparent pixels show what is behind.
+- [glow](studio-catalogue-picture.md#glow): A soft pool of light drawn on a
+  canvas, screened over the picture: warms a corner, lifts a product, or
+  breathes slowly behind type. Also the reference for plugging a canvas
+  drawing in as a component.

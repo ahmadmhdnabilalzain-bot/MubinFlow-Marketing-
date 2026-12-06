@@ -73,7 +73,8 @@ export async function renderFile(
   const hasAudio = await mixAudio(pre, wav);
   if (hasAudio) {
     await run('ffmpeg', ['-v', 'error', '-y', '-i', silent, '-i', wav,
-      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', out]);
+      '-c:v', 'copy', '-af', 'apad', '-c:a', 'aac', '-b:a', '192k', '-t',
+      String(c.canvas.frames / c.canvas.fps), out]);
     fs.rmSync(silent);
   } else fs.renameSync(silent, out);
   fs.rmSync(stage, { recursive: true, force: true });

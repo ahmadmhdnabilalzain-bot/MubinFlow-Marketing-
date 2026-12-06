@@ -6,6 +6,7 @@ import { chromium, type Browser, type Page } from 'playwright-core';
 import { findChromium } from './browser';
 import { bundleRuntime, pageHtml } from './page';
 import type { Prepared } from './scene';
+import { averagePngs, blurTimes } from './media';
 import type { InkBox, Ratio } from './runtime';
 
 export type { InkBox, Ratio };
@@ -36,7 +37,7 @@ async function openPage(
 ): Promise<Page> {
   const { width, height } = pre.composition.canvas;
   const page = await browser.newPage({ viewport: { width, height },
-    deviceScaleFactor: 1 });
+    deviceScaleFactor: pre.composition.render.scale });
   page.on('pageerror', (e) => { throw e; });
   await page.goto(url);
   await page.evaluate(() => window.__studio.ready());
@@ -45,11 +46,36 @@ async function openPage(
 
 class PageRenderer implements MarketingStudioRenderer {
   readonly name = 'chromium-page';
-  constructor(private browser: Browser, private pages: Page[]) {}
+  constructor(
+    private browser: Browser,
+    private pages: Page[],
+    private pre: Prepared,
+  ) {}
 
+  /** One frame; a load that failed under pressure is retried, and a
+   * frame that still fails stops the render rather than being wrong. */
   private async shot(page: Page, frame: number): Promise<Buffer> {
-    await page.evaluate((f) => window.__studio.seek(f), frame);
-    return page.screenshot({ type: 'png', animations: 'disabled' });
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await page.evaluate((f) => window.__studio.seek(f), frame);
+        return await page.screenshot({ type: 'png',
+          animations: 'disabled' });
+      } catch (e) {
+        if (attempt >= 3) throw e;
+      }
+    }
+  }
+
+  /** An output frame: sub-frames averaged for blur, then resized from
+   * the internal scale. With both off it is the plain screenshot. */
+  private async frame(page: Page, f: number): Promise<Buffer> {
+    const r = this.pre.composition.render;
+    const { width, height } = this.pre.composition.canvas;
+    const times = blurTimes(f, r.blurSamples, r.shutter);
+    const shots: Buffer[] = [];
+    for (const t of times) shots.push(await this.shot(page, t));
+    if (times.length === 1 && r.scale === 1) return shots[0] as Buffer;
+    return averagePngs(shots, r.scale > 1 ? { w: width, h: height } : null);
   }
 
   async capture(frames: readonly number[]): Promise<Buffer[]> {
@@ -58,7 +84,7 @@ class PageRenderer implements MarketingStudioRenderer {
     const work = async (page: Page) => {
       while (next < frames.length) {
         const i = next++;
-        out[i] = await this.shot(page, frames[i] as number);
+        out[i] = await this.frame(page, frames[i] as number);
       }
     };
     await Promise.all(this.pages.map(work));
@@ -110,5 +136,5 @@ export async function openRenderer(
   for (let i = 0; i < workers; i++) {
     pages.push(await openPage(browser, pre, url));
   }
-  return new PageRenderer(browser, pages);
+  return new PageRenderer(browser, pages, pre);
 }

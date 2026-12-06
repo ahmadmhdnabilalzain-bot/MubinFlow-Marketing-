@@ -37,7 +37,7 @@ function topLevel(raw: unknown): Refusal[] | Composition {
 }
 
 const KINDS: Record<string, string[]> = {
-  source: ['footage', 'photograph', 'image'],
+  source: ['footage', 'photograph', 'image', 'sequence'],
 };
 
 function checkClip(
@@ -59,7 +59,8 @@ function checkClip(
     const src = c.sources.find((x) => x.id === id);
     if (!src || !(KINDS.source ?? []).includes(src.kind)) {
       out.push({ where, message: `property "${s.name}": "${String(id)}" is `
-        + 'not a photograph, image or footage source of this composition; '
+        + 'not a photograph, image, footage or sequence source of this '
+        + 'composition; '
         + `sources are: ${c.sources.map((x) => x.id).join(', ') || 'none'}` });
     }
   }

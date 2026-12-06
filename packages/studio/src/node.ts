@@ -14,7 +14,7 @@ export interface Grade {
 export interface StudioNode {
   /** Unique within the clip: the page matches elements by it. */
   key: string;
-  tag: 'div' | 'span' | 'img';
+  tag: 'div' | 'span' | 'img' | 'canvas';
   style?: Record<string, StyleValue>;
   text?: string;
   lang?: Lang;
@@ -23,6 +23,12 @@ export interface StudioNode {
   /** Text that is read: kept inside the safe zone and measured. */
   ink?: boolean;
   grade?: Grade;
+  /** Canvas nodes: called with the element after it is attached. A
+   * 2d, WebGL or shader drawing plugs in here; it must be a pure
+   * function of what the component closed over (frame, props). */
+  draw?: (canvas: HTMLCanvasElement) => void;
+  /** Canvas width and height in pixels (the drawing buffer). */
+  size?: { w: number; h: number };
   children?: StudioNode[];
 }
 
@@ -50,7 +56,7 @@ export interface FontRef {
 
 export interface SourceInfo {
   id: string;
-  kind: 'footage' | 'photograph' | 'image' | 'sound';
+  kind: 'footage' | 'photograph' | 'image' | 'sequence' | 'sound';
   path: string;
   width: number;
   height: number;
@@ -59,8 +65,10 @@ export interface SourceInfo {
   count: number;
   /** Photograph or image: URL of the file, relative to the page. */
   url: string;
-  /** Footage: folder of extracted frames, named 00001.jpg onwards. */
+  /** Footage and sequences: folder of frames, 00001 onwards. */
   dir: string;
+  /** Extension of those frames: jpg, or png when they carry alpha. */
+  ext: string;
 }
 
 /** What a component may read. Frame is local to the clip. */
