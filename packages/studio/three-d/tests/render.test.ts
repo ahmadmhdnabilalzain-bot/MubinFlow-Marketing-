@@ -4,9 +4,11 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { blenderRenderer, brightBox, coffeeShot, edgeSoftness, hashPixels,
-  luma, meanAbsDiff, packShot, percentile, readFrame, threeRenderer,
-  type RenderOptions, type ShotInput, type ShotRenderer } from "../src";
+import { blenderRenderer, brightBox, coffeeShot, compileShot,
+  contactCamera, contactRatio, contactShot, edgeSoftness, hashPixels, luma,
+  meanAbsDiff, packShot, panelDepthShot, percentile, project, readFrame,
+  sharpness, threeRenderer, validateShot, type RenderOptions, type ShotInput,
+  type ShotRenderer } from "../src";
 
 const tex = path.join(__dirname, "../assets");
 const tmp = () => mkdtempSync(path.join(tmpdir(), "three-d-"));
@@ -52,7 +54,13 @@ function suite(r: ShotRenderer, samples: number) {
   });
 
   it("anti-aliases edges against a one-sample render", async () => {
-    const shot = packShot({ width: 360, height: 640, seconds: 1 });
+    // No lens blur or motion blur: only the sampling softens the edges.
+    const shot = packShot({ width: 360, height: 640, seconds: 1 }) as any;
+    delete shot.camera.dof;
+    shot.render = { ...shot.render, shutter: 0 };
+    // A plain white can on a dark floor: clean edges to measure.
+    shot.set = { kind: "tabletop", material: "paper", color: "#050505" };
+    delete shot.objects[0].material.texture;
     const o = opt({ from: 8, to: 8 });
     const good = await r.render(shot, o);
     const rough = await r.render({ ...shot, render: { ...(shot as any).render,
@@ -71,6 +79,29 @@ function suite(r: ShotRenderer, samples: number) {
     expect(first[1]![1]!).toBeLessThan(first[0]![1]!);
     expect(rest.count).toBeGreaterThan(20);
     expect(fall.h).toBeGreaterThan(rest.h * 1.4);
+  });
+
+  it("pulls focus from one panel to the next over time", async () => {
+    const shot = panelDepthShot({ width: 270, height: 480, seconds: 4 });
+    const c = compileShot(validateShot(shot));
+    const res = await r.render(shot, opt({ from: 13, to: 109, step: 96 }));
+    const box = (id: string, k: number) => {
+      const o = c.shot.objects.find((x) => x.id === id)!;
+      const p = o.position!;
+      const [u, v] = project([p[0], p[1], p[2]], c.cameraPosition[k]!,
+        c.cameraLookAt[k]!, c.shot.camera.fov, 270 / 480);
+      const cx = (u + 1) / 2 * 270, cy = (1 - v) / 2 * 480;
+      return { x0: Math.round(cx - 14), x1: Math.round(cx + 14),
+        y0: Math.round(cy - 20), y1: Math.round(cy + 20) };
+    };
+    const early = readFrame(res.files[0]!), late = readFrame(res.files[1]!);
+    const near = (f: typeof early, k: number) => sharpness(f, box("near", k));
+    const far = (f: typeof early, k: number) => sharpness(f, box("far", k));
+    // The panels differ in content, so compare each against itself: the
+    // near panel loses sharpness relative to the far one as focus moves.
+    const early_ = near(early, 13) / far(early, 13);
+    const late_ = near(late, 109) / far(late, 109);
+    expect(early_ / late_).toBeGreaterThan(1.4);
   });
 
   it("makes a transparent render with empty corners and a solid object",
@@ -94,6 +125,23 @@ async function gate(r: ShotRenderer, name: string, samples: number) {
 
 await gate(blenderRenderer, "blender", 24);
 await gate(threeRenderer, "three", 16);
+
+describe.skipIf(!(await threeRenderer.available()).ok)(
+  "contact shadow in Three.js", () => {
+    it("darkens the floor where a sphere rests on it", async () => {
+      const size = { width: 270, height: 480 };
+      const frac = async (on: boolean) => {
+        const res = await threeRenderer.render(contactShot(on, size),
+          { outDir: tmp(), from: 1, to: 1, samples: 24, textureDir: tex });
+        const f = readFrame(res.files[0]!);
+        const cam = contactCamera;
+        return contactRatio(luma(f), f.width, f.height, (p) =>
+          project(p, cam.position, cam.lookAt, cam.fov, f.width / f.height));
+      };
+      const off = await frac(false), on = await frac(true);
+      expect(on).toBeLessThan(off * 0.85);
+    });
+  });
 
 describe("both engines, one description", () => {
   it("agree on overall brightness of the same shot", async () => {
