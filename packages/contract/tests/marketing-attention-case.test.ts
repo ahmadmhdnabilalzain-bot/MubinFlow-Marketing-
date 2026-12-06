@@ -109,9 +109,7 @@ describe("the review gives a verdict on each field", () => {
     expect(firstIssuePath(MarketingReviewDecision,
       withPath(scored, `${p}.fields`, f))).toBe("body.issues");
   });
-  it("accepts a viewer not asked, with its reason; not an empty review", () => {
-    const ok = withPath(good, `${p}.viewerAnswers`, { notAsked: "no file" });
-    expect(MarketingReviewDecision.safeParse(ok).success).toBe(true);
+  it("rejects an empty review", () => {
     expect(firstIssuePath(MarketingReviewDecision,
       withPath(good, p, undefined))).toBe(p);
     expect(firstIssuePath(MarketingReviewDecision,

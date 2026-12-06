@@ -24,9 +24,9 @@ Arabic lettering, was confirmed by a person on 2027-02-15.
 
 ## Attention review
 
-- Platform expert read (`social-media-manager`, 2027-02-13): the beans pour in
-  frame one and the line on the roast promises a sped-up film, which the film
-  keeps; Arabic titles are on screen from 3 seconds.
+- Platform expert read (by `social-media-manager`, 2027-02-13): the beans
+  pour in frame one and the line on the roast promises a sped-up film,
+  which the film keeps; Arabic titles are on screen from 3 seconds.
 - Verdict on each field:
   - hook: pass. The promise is on screen at 1 second and the film keeps it.
   - who-stops: pass. Arabic-speaking home brewers; the whole roast, sped up, is
@@ -39,10 +39,12 @@ Arabic lettering, was confirmed by a person on 2027-02-15.
     rivals post.
   - pattern-and-asset: pass. Result first, with the head roaster and drum no
     rival has.
-- Viewer, asked of the finished file without the intent: about after two
-  seconds, beans pouring, and a line about a roast in 22 seconds. Would the
-  first frame stop a scroll: yes, moving beans and a line, not a logo.
-  Remembered: a whole roast, sped up, ending in a cup.
+- Viewer, the hash of the final file:
+  b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2
+- On the viewer:
+  - about-after-two-seconds: stands. Beans pouring and a line about a roast.
+  - first-frame-stops-a-scroll: stands. Moving beans and a line, not a logo.
+  - one-thing-remembered: stands. A whole roast, sped up, ending in a cup.
 - Beside the stated case: the viewer's answers match the stated case: the roast,
   sped up, and the cup at the end. No field fails.
 

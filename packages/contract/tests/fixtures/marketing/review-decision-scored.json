@@ -69,12 +69,15 @@
     },
     "attentionReview": {
       "platformExpertRead": {
-        "$lines": [
-          "The social media manager read the case as the platform expert on",
-          "2027-02-13. The beans pour in frame one and the line on the roast",
-          "promises a sped-up film, which the film keeps; Arabic titles are on",
-          "screen from 3 seconds."
-        ]
+        "by": "social-media-manager",
+        "date": "2027-02-13",
+        "read": {
+          "$lines": [
+            "The beans pour in frame one and the line on the",
+            "roast promises a sped-up film, which the film keeps;",
+            "Arabic titles are on screen from 3 seconds."
+          ]
+        }
       },
       "fields": [
         {
@@ -136,24 +139,33 @@
           }
         }
       ],
-      "viewerAnswers": {
-        "aboutAfterTwoSeconds": {
-          "$lines": [
-            "Beans pouring, and a line about a roast in 22 seconds."
-          ]
-        },
-        "firstFrameStops": {
-          "answer": "yes",
-          "why": "Moving beans and a line, not a logo."
-        },
-        "rememberedOne": "A whole roast, sped up, ending in a cup."
-      },
       "besideTheCase": {
         "$lines": [
           "The viewer's answers match the stated case: the roast, sped up, and",
           "the cup at the end. No field fails."
         ]
-      }
+      },
+      "viewer": {
+        "report":
+          "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+      },
+      "onViewer": [
+        {
+          "question": "about-after-two-seconds",
+          "stance": "stands",
+          "reason": "Beans pouring and a line about a roast."
+        },
+        {
+          "question": "first-frame-stops-a-scroll",
+          "stance": "stands",
+          "reason": "Moving beans and a line, not a logo."
+        },
+        {
+          "question": "one-thing-remembered",
+          "stance": "stands",
+          "reason": "A whole roast, sped up, ending in a cup."
+        }
+      ]
     },
     "rightsLine": {
       "sourceLogComplete": true,

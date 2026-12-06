@@ -55,6 +55,7 @@ export * from "./marketing-art-research-dossier";
 export * from "./marketing-art-resource-confirmation";
 export * from "./marketing-art-review-decision";
 export * from "./marketing-art-review-decision-release";
+export * from "./marketing-art-review-decision-viewer";
 export * from "./marketing-art-roadmap-90d";
 export * from "./marketing-art-seo-audit";
 export * from "./marketing-art-seo-change-set";

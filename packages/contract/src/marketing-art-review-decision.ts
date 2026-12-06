@@ -15,6 +15,10 @@ import {
 } from "./marketing-art-review-decision-release";
 import { marketingArtifact } from "./marketing-envelope";
 import { MARKETING_ATTENTION_FIELDS } from "./marketing-attention-case";
+import {
+  MarketingReviewOnViewer, MarketingReviewPlatformRead, MarketingReviewViewer,
+  checkViewerRows,
+} from "./marketing-art-review-decision-viewer";
 
 const Issue = z.strictObject({
   rank: z.number().int().min(1).max(5),
@@ -44,22 +48,11 @@ const FieldVerdict = z.strictObject({
   reason: marketingProse(500),
 });
 
-const Viewer = z.union([
-  z.strictObject({
-    aboutAfterTwoSeconds: text(1, 300),
-    firstFrameStops: z.strictObject({
-      answer: z.enum(["yes", "no", "unsure"]),
-      why: text(1, 300),
-    }),
-    rememberedOne: text(1, 300),
-  }),
-  z.strictObject({ notAsked: text(1, 300) }),
-]);
-
 const AttentionReview = marketingSection({
-  platformExpertRead: marketingProse(600),
+  platformExpertRead: MarketingReviewPlatformRead,
   fields: marketingTable(FieldVerdict, { min: 6, max: 6 }),
-  viewerAnswers: Viewer,
+  viewer: MarketingReviewViewer,
+  onViewer: MarketingReviewOnViewer,
   besideTheCase: marketingProse(600),
 });
 
@@ -79,8 +72,8 @@ function checkAttention(
     issues: unknown },
   ctx: z.RefinementCtx,
 ) {
-  const a = b.attentionReview as { fields: { field: string;
-    verdict: string }[] };
+  const a = b.attentionReview as z.infer<typeof AttentionReview>;
+  checkViewerRows(a, ctx);
   const names = a.fields.map((f) => f.field);
   for (const n of MARKETING_ATTENTION_FIELDS) {
     if (names.filter((x) => x === n).length !== 1) {
@@ -93,9 +86,9 @@ function checkAttention(
     ctx.addIssue({ code: "custom", path: ["issues"],
       message: "a failed field is named among the issues" });
   }
-  if (failed && b.decision.decision === "sign-off") {
+  if (failed && b.decision.decision !== "decline") {
     ctx.addIssue({ code: "custom", path: ["decision", "decision"],
-      message: "a piece whose case fails goes back" });
+      message: "a field that fails leaves one choice: decline" });
   }
 }
 
