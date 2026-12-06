@@ -1,6 +1,6 @@
 # Capturing competitors and the ideal customer
 
-Use at discovery and when writing sections 5 and 6 of the brief. Record
+Use at discovery and when writing sections 6 and 7 of the brief. Record
 facts and sources for the strategist; do not run the research dossier
 (the strategist owns it).
 

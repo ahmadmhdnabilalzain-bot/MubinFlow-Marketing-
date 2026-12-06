@@ -7,7 +7,7 @@ Output: `client-brief` using
 
 ## Steps
 
-1. Draft sections 1 to 7 from the notes. Quote numbers exactly; give
+1. Draft sections 1 to 10 from the notes. Quote numbers exactly; give
    each a label. Done when no section has an unlabelled claim.
 2. Compute the budget verdict with the
    [ratio method](../frameworks/qualification-and-budget-ratios.md);
@@ -42,7 +42,7 @@ Output: `client-brief` using
   followers, profile shows 6,100): record both, keep the observed
   one in the body, note the gap.
 - The goal cannot be reached at the stated budget: say so plainly in
-  section 4; do not soften it to keep the client comfortable.
+  section 5; do not soften it to keep the client comfortable.
 - A section cannot be filled: write "unknown, owner, date"; never
   delete the section.
 

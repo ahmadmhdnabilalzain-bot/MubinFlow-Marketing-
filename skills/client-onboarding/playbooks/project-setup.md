@@ -2,7 +2,7 @@
 
 Trigger: contract and scope confirmed (see
 [contract check](contract-scope-handoff.md)). Inputs: client brief,
-access status. Output: Part C of the `onboarding-pack`.
+access status. Output: Parts C, E and F of the `onboarding-pack`.
 
 ## Steps
 

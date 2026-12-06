@@ -46,7 +46,7 @@ with a task.
   accepted in writing by the account manager.
 - Three or more raised flags: escalate to the account manager with a
   mitigation plan before the contract starts [judgment].
-- Record each flag with owner and date in section 12 of the brief.
+- Record each flag with owner and date in Open items of the brief.
 
 ## Failure modes
 

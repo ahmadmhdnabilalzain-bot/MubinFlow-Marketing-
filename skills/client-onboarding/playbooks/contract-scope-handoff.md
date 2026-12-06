@@ -36,7 +36,8 @@ Step 1, the send, precedes the signed-scope checks in steps 2 to 10.
    e-signature tool is saved.
 5. Confirm the deposit and first invoice. Check that the invoice
    details are complete: legal name, address, tax registration
-   number if registered, amounts in AED, VAT basis [S41]. Done when
+   number if registered, amounts in AED, VAT basis (the invoice
+   rules are in the managing-director pack, file uae.md). Done when
    finance confirms the deposit status.
 6. Confirm the named approver, turnaround and what silence means.
    Done when it is in writing.
