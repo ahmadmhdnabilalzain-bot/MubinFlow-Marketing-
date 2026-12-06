@@ -28,6 +28,18 @@ started again.
 - `pnpm --filter @payroll/marketing-pilot test`: scripted proofs, no
   model.
 
+## Steps side by side
+
+A walk takes the agent steps that are open now side by side, four at
+most (`openPilot({ parallel })`; 1 is one at a time). Reviewers of one
+document run together; two steps of one piece, or two that may spend,
+never do. The client's run lease is kept renewed through a batch; a
+refused renewal is tried once more, then the rest is left for the next
+walk. The page's "What ran beside what" section groups the runs by
+their times. `drive(p, d, { untilPerson: true })` stops only at a step
+that waits for a person, never at a count of rounds, idle walks or
+runs; the counts remain as options when it is unset.
+
 ## decisions.json
 
 `client`, `period`, `people` (name to `{userId, name, role}`),

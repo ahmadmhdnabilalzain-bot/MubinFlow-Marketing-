@@ -11,7 +11,7 @@ import type {
 import {
   marketingReadView, type MarketingView,
 } from "./orchestrator-facts";
-import { marketingRunStep } from "./orchestrator-run";
+import { marketingTakeBatch } from "./orchestrator-batch";
 import { marketingStepsOf, marketingTriggers } from "./orchestrator-steps";
 
 /** What a walk is made of. */
@@ -31,33 +31,56 @@ async function failClosed(e: MarketingWalkEnv, client: string,
   return marketingRefuse("facts-unreadable" as const, message);
 }
 
-async function takeOne(e: MarketingWalkEnv, view: MarketingView,
-  todo: MarketingStep[], w: MarketingWalk): Promise<boolean> {
-  const limit = e.options.maxRuns ?? 100;
-  for (const step of todo) {
-    const r = await marketingRunStep(e.ports, e.deps, view, step, w, limit,
-      e.options.retries ?? 1);
-    if (r === "ran") return true;
-    if (r === "bound") { w.boundReached = true; return false; }
+type Held = { lost: () => boolean; stop: () => void };
+
+/** Renews the lease; a refusal is tried once more, then the lease is
+ * counted as lost and the rest is left for the next walk. */
+async function renew(e: MarketingWalkEnv, client: string,
+  holder: string): Promise<boolean> {
+  for (let i = 0; i < 2; i += 1) {
+    const r = await e.ports.store.renewRunLease(e.deps.run, client,
+      { owner: holder, ttlSeconds: e.options.leaseSeconds ?? 300,
+        purpose: "orchestrator" });
+    if (r.ok) return true;
   }
   return false;
 }
 
-async function loop(e: MarketingWalkEnv, client: string,
-  period: string): Promise<Walked> {
+/** Keeps the lease through a long batch, a third of its life apart. */
+function keep(e: MarketingWalkEnv, client: string, holder: string): Held {
+  let lost = false;
+  const every = Math.max(1, (e.options.leaseSeconds ?? 300) * 1000 / 3);
+  const t = setInterval(() => {
+    void renew(e, client, holder).then((ok) => { if (!ok) lost = true; });
+  }, every);
+  t.unref();
+  return { lost: () => lost, stop: () => clearInterval(t) };
+}
+
+async function loop(e: MarketingWalkEnv, client: string, period: string,
+  holder: string): Promise<Walked> {
   const w: MarketingWalk = { skipped: false, ran: [], stopped: [],
     waiting: [], boundReached: false };
   const { ports, options } = e;
-  for (;;) {
-    const v = await marketingReadView(ports, ports.store, client, period);
-    if (!v.ok) return failClosed(e, client, period, v.message);
-    const trig = await marketingTriggers(ports.store, v.view);
-    const s = marketingStepsOf(v.view, trig);
-    if (!s.ok) return failClosed(e, client, period, s.message);
-    w.waiting = s.steps.filter((x) => !isAgent(x));
-    const todo = (options.order ?? ((x) => [...x]))(s.steps.filter(isAgent));
-    if (!await takeOne(e, v.view, todo, w)) return marketingOk({ walk: w });
-  }
+  const held = keep(e, client, holder);
+  try {
+    for (let batch = 1; ; batch += 1) {
+      if (held.lost() || !await renew(e, client, holder)) {
+        return marketingOk({ walk: w });
+      }
+      const v = await marketingReadView(ports, ports.store, client, period);
+      if (!v.ok) return failClosed(e, client, period, v.message);
+      const trig = await marketingTriggers(ports.store, v.view);
+      const s = marketingStepsOf(v.view, trig);
+      if (!s.ok) return failClosed(e, client, period, s.message);
+      w.waiting = s.steps.filter((x) => !isAgent(x));
+      const todo = (options.order ?? ((x) => [...x]))(
+        s.steps.filter(isAgent));
+      if (await marketingTakeBatch(e, v.view, todo, w, batch) !== "went") {
+        return marketingOk({ walk: w });
+      }
+    }
+  } finally { held.stop(); }
 }
 
 /** Takes the client's run lease, walks, and gives the lease back. */
@@ -75,7 +98,7 @@ export async function marketingWalk(e: MarketingWalkEnv, client: string,
       : marketingRefuse("store-failed", lease.message);
   }
   try {
-    return await loop(e, client, period);
+    return await loop(e, client, period, holder);
   } finally {
     await e.ports.store.releaseRunLease(e.deps.run, client,
       { owner: holder, purpose: "orchestrator" });

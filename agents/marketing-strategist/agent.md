@@ -1233,7 +1233,7 @@ tools:
       properties:
         part:
           type: string
-          enum: [profile, links, notes, choices, budgets, files]
+          enum: [profile, links, notes, choices, budgets, files, sorted, sizing]
       additionalProperties: false
   - type: custom
     name: media_render

@@ -13,10 +13,31 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 
+/** What a field the client did not give says, on the page too. */
+export const MARKETING_NOT_SET = "not set";
+
+/** A field the client did not give: it says so and holds nothing. */
+export const MarketingNotSet =
+  z.strictObject({ notSet: z.literal(MARKETING_NOT_SET) });
+
+/** A field the client gives: its value, or "not set". Nothing fills
+ * it with a guess. */
+function clientGiven<T extends z.ZodType>(schema: T) {
+  return z.union([schema, MarketingNotSet]);
+}
+
+/** The words a proposal field shows: its text, or "not set". */
+export function marketingFieldText(v: unknown): string {
+  if (typeof v === "string") return v;
+  const set = v !== null && typeof v === "object" && "notSet" in v;
+  return set || v === undefined || v === null
+    ? MARKETING_NOT_SET : JSON.stringify(v);
+}
+
 const Situation = marketingSection({
-  goal: marketingProse(500),
+  goal: clientGiven(marketingProse(500)),
   baseline: marketingKnown(marketingProse(700)),
-  constraints: marketingProse(400),
+  constraints: clientGiven(marketingProse(400)),
   valueCheck: marketingProse(1200),
 });
 
@@ -54,15 +75,15 @@ const ScopeOfWork = marketingSection({
 });
 
 const Assumptions = marketingOptionalSection({
-  accessAndAssets: z.strictObject({
+  accessAndAssets: clientGiven(z.strictObject({
     what: text(1, 300),
     withinDays: z.number().int().min(1),
-  }),
-  approvals: z.strictObject({
+  })),
+  approvals: clientGiven(z.strictObject({
     approver: text(1, 120),
     turnaroundDays: z.number().int().min(1),
     feedbackRounds: z.number().int().min(1),
-  }),
+  })),
   thirdParties: marketingProse(500),
 });
 
@@ -110,7 +131,9 @@ const FeesAndBilling = marketingSection({
     paymentTermDays: z.number().int().min(0),
     method: text(1, 120),
   }),
-  media: z.strictObject({ monthly: Money, paidBy: text(1, 200) }),
+  media: clientGiven(z.strictObject({
+    monthly: Money, paidBy: text(1, 200),
+  })),
   performanceElement: Performance,
   priceReview: z.strictObject({
     frequency: text(1, 80),
@@ -136,7 +159,7 @@ const Governance = marketingOptionalSection({
       contact: MarketingOwner,
       role: text(1, 120),
     }), { min: 1 }),
-    client: marketingTable(MarketingPerson, { min: 1 }),
+    client: clientGiven(marketingTable(MarketingPerson, { min: 1 })),
   }),
   meetingRhythm: z.strictObject({
     who: z.array(MarketingOwner).min(2),

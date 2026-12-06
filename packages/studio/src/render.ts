@@ -7,6 +7,7 @@ import { spawn } from 'node:child_process';
 import { mixAudio } from './audio';
 import { type Loudness, measureLoudness, run } from './media';
 import { prepare } from './prepare';
+import { expandSoundEvents } from './sound/compose';
 import { openRenderer } from './renderer';
 import { format, validateComposition } from './validate';
 import type { Composition } from './schema';
@@ -20,7 +21,7 @@ export interface RenderReport {
 }
 
 export function readComposition(file: string): Composition {
-  const raw: unknown = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const raw = expandSoundEvents(JSON.parse(fs.readFileSync(file, 'utf8')));
   const v = validateComposition(raw);
   if (!v.ok) {
     throw new Error(`composition refused:\n${v.refusals.map(format)

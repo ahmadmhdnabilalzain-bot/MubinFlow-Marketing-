@@ -11,7 +11,8 @@ import {
 
 const ED = "arabic-editor";
 const rows = MARKETING_ARTIFACTS.filter((a) => a.inProduct
-  && a.signOff !== null && a.producer !== ED);
+  && a.signOff !== null && a.producer !== ED
+  && a.reviewers.includes(ED as never));
 
 /** Puts an Arabic word at the end of the nth text of the body. */
 function withArabic(n: number) {
@@ -48,7 +49,7 @@ const ok = (a: unknown) => (a as { ok: boolean }).ok;
 const code = (a: unknown) => String((a as { message?: string }).message)
   .split(":")[0];
 
-describe("the Arabic editor, on every document that carries Arabic", () => {
+describe("the Arabic editor, on a listed document that carries Arabic", () => {
   it.each(rows.map((a) => [a.id]))("%s", async (id) => {
     const r = await m2aRig();
     await putArabic(r, id);
@@ -71,9 +72,25 @@ describe("the Arabic editor, on every document that carries Arabic", () => {
       ref: { artifact: id, version: V }, verdict: "agree" });
     expect(ok(rev)).toBe(true);
   }, 60_000);
+  it("a listed document with Arabic cannot be signed off unreviewed",
+    async () => {
+      const r = await m2aRig();
+      await putArabic(r, "copy-deliverable");
+      const row = MARKETING_ARTIFACTS.find((a) => a.id
+        === "copy-deliverable")!;
+      const sg = await runFor(r, row.signOff!, "sign-off",
+        "copy-deliverable", V);
+      const out = await sg.host.call("signoff_decide", { client: CLIENT,
+        ref: { artifact: "copy-deliverable", version: V }, kind: "sign-off",
+        decision: "pass", openItems: [] });
+      expect(String((out as { message?: string }).message))
+        .toMatch(/^arabic-review-missing/);
+    }, 60_000);
   it("cannot read a document outside its review task", async () => {
     const r = await m2aRig();
-    const other = rows.filter((a) => !a.reviewers.includes(ED as never)
+    const other = MARKETING_ARTIFACTS.filter((a) => a.inProduct
+      && a.signOff !== null && a.producer !== ED
+      && !a.reviewers.includes(ED as never)
       && !a.consumers.includes(ED as never));
     for (const a of other.slice(0, 8)) {
       await putArabic(r, a.id);

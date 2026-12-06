@@ -80,7 +80,7 @@ export async function loadSound(
   const synth = cueSynth();
   const made = synth ? await synth(events.map((c, i): EventCue => ({
     id: c.id ?? `ev${i}`, event: c.event as string, at: c.at ?? 0,
-    gainDb: c.gainDb ?? 0 })), seconds, work) : [];
+    gainDb: c.gainDb ?? 0 })), seconds, work, fps) : [];
   const cues: Cue[] = [];
   const sources: Record<string, SourceInfo> = {};
   if (fs.existsSync(wav)) {
@@ -98,7 +98,8 @@ export async function loadSound(
   });
   for (const m of made) {
     const ev = events.find((e, i) => (e.id ?? `ev${i}`) === m.id);
-    cues.push(toCue({ id: m.id, at: ev?.at, gainDb: ev?.gainDb },
+    cues.push(toCue({ id: m.id, at: m.startSeconds ?? ev?.at,
+      gainDb: ev?.gainDb },
       cues.length, fps));
     sources[`f-${m.id}`] = source(`f-${m.id}`, m.file);
   }

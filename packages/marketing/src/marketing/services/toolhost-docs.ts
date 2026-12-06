@@ -13,6 +13,7 @@ import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
 import { marketingReadView } from "./orchestrator-facts";
+import { marketingSizeCheck } from "./toolhost-size";
 import { marketingCiteCheck, marketingCiteSweep } from "./toolhost-cite";
 import {
   marketingAuditMove, marketingMoveFacts, marketingMoveStored,
@@ -136,6 +137,9 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
       const cite = await marketingCiteCheck(env, tx, i);
       if (cite) return marketingRefuse("not-rendered", cite.message
         .replace(/^not-rendered: /, ""));
+      const size = await marketingSizeCheck(env, tx, i);
+      if (size) return marketingRefuse("over-size", size.message
+        .replace(/^over-size: /, ""));
       const view = await marketingReadView(ports, tx, run.client,
         run.task.period);
       if (!view.ok) return marketingRefuse("facts-unreadable",

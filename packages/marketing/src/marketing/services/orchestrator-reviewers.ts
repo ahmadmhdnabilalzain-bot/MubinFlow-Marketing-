@@ -1,5 +1,6 @@
 // Who must review a document: every reviewer of its row that is in
-// scope, and the Arabic editor whenever the document carries Arabic.
+// scope; the Arabic editor only when its row lists it and the document
+// carries Arabic.
 import { MARKETING_ARTIFACTS } from "@payroll/contract";
 import type {
   MarketingAgentId, MarketingArtifactId, MarketingServiceId,
@@ -32,11 +33,12 @@ export function marketingRequiredReviewers(
     ? carriesArabic : marketingReviewerInScope(r, scope));
 }
 
-/** The one list the engine is asked with: with or without the editor. */
+/** The one list the engine is asked with. The editor is on it; the
+ * engine asks for it only where the row lists it and Arabic is carried. */
 export function marketingAskedReviewers(
-  scope: readonly MarketingServiceId[], withEditor: boolean,
+  scope: readonly MarketingServiceId[],
 ): MarketingAgentId[] {
   const all = new Set(MARKETING_ARTIFACTS.flatMap((a) => a.reviewers));
   return [...all].filter((r) => r === MARKETING_ARABIC_EDITOR
-    ? withEditor : marketingReviewerInScope(r, scope));
+    || marketingReviewerInScope(r, scope));
 }

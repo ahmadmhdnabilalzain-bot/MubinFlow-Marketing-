@@ -14,6 +14,9 @@ certification.
   `MARKETING_STUDIO_CHROMIUM`.
 - `tsx` 4.23.15, MIT (development): runs the command line and the
   catalogue generator.
+- `three` 0.187.0, MIT (the 3D unit, `three-d`, and the scene kit's
+  `__kit/three.js`): the Three.js renderer for shots and for scenes
+  that draw in 3D. Its notice is carried with the file it ships in.
 - `vitest` 5.1.2, MIT, and `@types/node` 22.20.7, MIT
   (development, from the workspace root).
 
@@ -37,8 +40,13 @@ not committed)
 
 ## Media
 
-- Sounds (`bed`, `whoosh`, `hit`) and the stand-in picture and footage
-  are made by FFmpeg itself in `scripts/make-sounds.mjs`: nothing is
+- The sound kit (`whoosh`, `tick`, `rise`, `hit`, a soft `bed`, and
+  `pop`, `sub`, `click`) is synthesised by our own code in
+  `src/sound` (`recipes.ts`, `signals.ts`, `kit.ts`) from seeds, so
+  no outside sound file is used. No CC0 sound has been added: none
+  was needed, and each would be listed here with its source.
+- Test sounds (`bed`, `whoosh`, `hit`) and the stand-in picture and
+  footage are made by FFmpeg itself in `scripts/make-sounds.mjs`: nothing is
   borrowed. The stand-ins are abstract light, not a real scene.
 - The script also tries one request each for CC0 material on
   Wikimedia Commons: footage "Scud clouds 22 Aug 2021 Galley

@@ -103,10 +103,10 @@ function inReview(d: D, e: Entry, f: F): Out {
   // What the editor wrote needs no review of its Arabic by the editor.
   const own = e.producer === ED;
   const row = e.reviewers.filter((r) => asked.includes(r)
-    && !(own && r === ED));
-  const wanted = d.carriesArabic === true && !own && !row.includes(ED as never)
-    ? [...row, ED] : row;
-  const pending = wanted.filter((r) => !done.includes(r));
+    && !(r === ED && (own || d.carriesArabic !== true)));
+  // The editor is asked only where the row lists it: Arabic in a
+  // working paper asks nothing of it.
+  const pending = row.filter((r) => !done.includes(r));
   if (pending.length > 0) return pending.map((r) => step(d, "review", r));
   return e.signOff === null ? [] : [step(d, "sign-off", e.signOff)];
 }

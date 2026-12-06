@@ -1,0 +1,54 @@
+// The pieces the client's stated budget and days hold, worked out from
+// the stored records with the engine's rule. Agents that decide counts
+// read it as data (`intake_read`, part "sizing"), and a calendar that
+// holds more pieces, or runs for more days, than were asked is refused.
+import type { MarketingRate } from "@payroll/contract";
+import {
+  marketingPlanSizing, MARKETING_MONTH_DAYS,
+  type MarketingSizedPeriod,
+} from "@payroll/engine/marketing";
+import type { MarketingStoreOps } from "../ports";
+
+/** What the host knows of prices: the multiplier and today's rate. */
+export type MarketingPricing = () => Promise<
+  { multiplier: number; rate: MarketingRate } | null>;
+
+/** The sizing of one client's period, with the days asked. */
+export type MarketingSizing = {
+  days: number;
+  asked: MarketingSizedPeriod;
+  perWeek: MarketingSizedPeriod;
+  perMonth: MarketingSizedPeriod;
+  /** The most pieces the days asked hold. */
+  askedPieces: number;
+};
+
+const latest = <T extends { version: number }>(rows: T[]): T | undefined =>
+  rows.reduce<T | undefined>((a, b) =>
+    !a || b.version > a.version ? b : a, undefined);
+
+/** The sizing, or null when a record or the pricing is missing: then
+ * nothing is enforced, and the agents are told there is none. */
+export async function marketingSizingFor(ops: MarketingStoreOps,
+  pricing: MarketingPricing | undefined, client: string, period: string,
+): Promise<MarketingSizing | null> {
+  if (!pricing) return null;
+  const [b, c, t, m, caps, p] = await Promise.all([
+    ops.get(client, "period-budget", period),
+    ops.get(client, "content-choice", client),
+    ops.list(client, "cost-table"), ops.list(client, "default-mix"),
+    ops.list(client, "capability"), pricing()]);
+  if (!b.ok || !c.ok || !t.ok || !m.ok || !caps.ok || !p) return null;
+  const table = latest(t.records.map((r) => r.record));
+  const mix = latest(m.records.map((r) => r.record));
+  if (!table || !mix) return null;
+  const days = b.record.days ?? MARKETING_MONTH_DAYS;
+  const r = marketingPlanSizing({ budget: b.record.budgets.contentCreating,
+    spanDays: days, multiplier: p.multiplier, rate: p.rate,
+    choice: c.record.mode === "boxes"
+      ? { mode: "ticked", kinds: c.record.kinds } : { mode: "experts" },
+    mix, costTable: table, capabilities: caps.records.map((x) => x.record) });
+  if (!r.ok) return null;
+  return { days, asked: r.asked, perWeek: r.perWeek, perMonth: r.perMonth,
+    askedPieces: r.asked.perKind.reduce((n, k) => n + k.count, 0) };
+}

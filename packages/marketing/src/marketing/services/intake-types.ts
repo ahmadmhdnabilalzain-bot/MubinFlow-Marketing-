@@ -4,6 +4,9 @@ import type { z } from "zod";
 import type {
   MarketingPorts, MarketingRefusal,
 } from "../ports";
+import type {
+  MarketingIntakeScreen, MarketingIntakeSorter,
+} from "./intake-sort";
 
 /** The ports intake needs and nothing else. */
 export type MarketingIntakePorts = Pick<MarketingPorts,
@@ -42,10 +45,15 @@ export type MarketingIntakeOptions = {
   readerTimeoutMs?: number;
   /** Milliseconds reading the stored table may take. Default 30000. */
   tableTimeoutMs?: number;
+  /** Sorts the notes by what each statement is. None: not sorted. */
+  sorter?: MarketingIntakeSorter;
+  /** Lets the flagger judge the words first. None: all held. */
+  screen?: MarketingIntakeScreen;
 };
 
 /** The options with their defaults filled in. */
-export type MarketingIntakeSettings = Required<MarketingIntakeOptions>;
+export type MarketingIntakeSettings = Required<Omit<MarketingIntakeOptions,
+  "sorter" | "screen">> & Pick<MarketingIntakeOptions, "sorter" | "screen">;
 
 /** Why a file was not kept; the client is shown the reason. */
 export type MarketingIntakeFileReason =
@@ -68,7 +76,8 @@ export type MarketingIntakeCode =
   | "bad-input" | "card-number-refused" | "not-signed-in"
   | "not-this-client" | "wrong-role" | "agent-not-signer" | "no-clock"
   | "no-profile" | "file-not-found" | "purpose-conflict"
-  | "audit-failed" | "store-failed" | "internal-error";
+  | "audit-failed" | "store-failed" | "internal-error" | "no-sorter"
+  | "no-intake";
 
 /** An intake answer: success with its data, or a refusal. */
 export type MarketingIntakeAnswer<T extends object> =
