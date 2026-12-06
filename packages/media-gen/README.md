@@ -73,7 +73,8 @@ provider reports, or `by table`), `hash`, `provenance` (an `evidence`
 file: the made-content record, naming provider, model asked, model as
 the provider reports it, who chose it, and any billable units) and
 `mark`. A failure after money was taken carries `charged`; one
-where no answer came carries `chargeUnknown`. The adapter never repeats a paid call.
+where no answer came carries `chargeUnknown`. The adapter never
+repeats a paid call.
 
 ## Live proofs
 
