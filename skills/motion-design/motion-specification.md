@@ -30,7 +30,7 @@ timing that the transcript should give.
 piece:   daleel-ac-same-day        client: Daleel Home Care (fixture)
 canvas:  1080x1920  30 fps  360 frames (12.0 s)  lang en  dir ltr
 dest:    vertical short-form feed; safe zone from platform-specs
-level:   2 quiet (restraint.md)  no vocabulary above it
+level:   3 lively (restraint.md)  no vocabulary above it
 tokens:  dur.s 6  dur.m 9  dur.l 12  stagger 3  dist.m 24
          ease.enter (0,0,0,1)  ease.exit (0.3,0,1,1)
          ease.move (0.2,0,0,1)  spring.snappy k200 c20
@@ -84,7 +84,7 @@ E12 197-203 chip.1   opacity   0>1           linear
 E13 200-206 chip.2   opacity   0>1           linear
 E14 264-270 claim.*  opacity   1>0           linear
 E15 268-274 cta      opacity   0>1           linear
-E16 268-282 cta      scale     90>100 %      spring k200 c20 d14
+E16 268-282 cta      scale     0>100 %       spring k200 c20 d14
 E17 318-330 url      opacity   0>1           linear
 E18 318-330 url      y         24>0 px       ease.enter
 ```
