@@ -192,9 +192,11 @@ Services:
 - **Arabic check.** No one at the operator reads Arabic
   (`LEDGER.md` 4r). Lettering is set only by the renderer; the brand
   sheet the client confirmed at set-up fixes names and how they are
-  said; a checker that did not write the words reads them against a
-  fixed list; speech is transcribed without being told the expected
-  words and compared with the script. A failed or unsure check holds
+  said; the Arabic language editor, an eighteenth agent that writes
+  none of the pieces it reviews (`LEDGER.md` 4w), is a required
+  reviewer of every document that carries Arabic; speech is
+  transcribed without being told the expected words and compared
+  with the script. A failed or unsure check holds
   the piece. A client setting, on by default, shows Arabic pieces to
   the client before they go out even when review is off.
 - **Release queue.** What waits for a person, for whom (client or
@@ -225,7 +227,9 @@ versions (the stage 2 envelope); release-queue item and release;
 standing release and its usage; connection, its way in (operator's
 application, scheduling platform or the client's own credentials),
 its capabilities, tokens and keys (sealed, write-only) and consents;
-post; action; media job; cost entry; charge and invoice; spend
+post; action; media job; media asset (the stored master, a file per
+destination, a light preview, where it is used); cost entry; charge
+and invoice; spend
 entry; customer material and its permission; agent run.
 
 ## 6. Connector
@@ -255,7 +259,8 @@ Migrations in a reserved range; a Postgres Store; routes under one
 `marketing` area (the seven tools; plan approval; release by a
 person; the switch; link and unlink; call-backs; next steps); the
 screens (intake, set-up, platforms, content box, budgets and plan,
-inbox and batches, calendar, results, operator console) in English
+inbox and batches, calendar, the library of approved media with
+previews, results, operator console) in English
 and Arabic; jobs for the worker, Sync and the orchestrator; the
 approval and notice kinds; the removal group `marketing`; and a
 tested copy with only that group left in. `docs/link/mubinflow.md`

@@ -45,6 +45,7 @@
       "minSources": 25,
       "templates": [
         "research-dossier",
+        "competitor-watch",
         "marketing-strategy",
         "roadmap-90d",
         "content-pillars"
@@ -241,6 +242,12 @@
       "minTopicFiles": 12,
       "minSources": 25,
       "minQuestions": 20
+    },
+    "media-generation": {
+      "kind": "shared",
+      "minTopicFiles": 12,
+      "minSources": 30,
+      "minQuestions": 24
     },
     "video-editing": {
       "kind": "shared",

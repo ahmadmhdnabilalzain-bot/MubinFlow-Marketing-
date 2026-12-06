@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 22; a later file
+owner's words in `docs/direction/` (files 2 to 26; a later file
 overrides an earlier one). The rules and the parts of the core are in
 the companion, `2026-12-06-stage-3-core-design.md`. Facts about
 outside services come from `docs/research/`; a fact not verified
@@ -50,8 +50,12 @@ before it is scheduled.
    acts inside the approved plan.
 7. A setting for comments and replies: the client handles them, or
    the agents do inside reply rules the client approved.
-8. A report each period: what ran, what it cost, what it returned.
-9. Scenario 2: the same module as a tab in MubinFlow, with every
+8. A library: every approved picture, video, voice-over and music
+   track can be previewed in the app until it is posted; then it
+   leaves the preview and the results link to the live post
+   (`LEDGER.md` 4v).
+9. A report each period: what ran, what it cost, what it returned.
+10. Scenario 2: the same module as a tab in MubinFlow, with every
    charge and every platform's spend recorded in the client's books.
 
 ## Not in the first version

@@ -2,6 +2,12 @@
 
 Part 6 of 6.
 
+#### `ranking-report`
+Service: search-optimisation. Cadence: monthly.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: measurement-plan.
+
 #### `keyword-map`
 Service: search-keywords. Cadence: quarterly.
 Client approval: none. Release: no.

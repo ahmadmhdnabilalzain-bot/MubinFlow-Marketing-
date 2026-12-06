@@ -53,19 +53,20 @@ tools:
         artifact:
           type: string
           enum: [proposal, client-brief, access-checklist, onboarding-pack,
-            resource-confirmation, research-dossier, marketing-strategy,
-            roadmap-90d, content-pillars, measurement-plan, budget-allocation,
-            project-plan, status-report, task-log, work-request, change-order,
-            brand-guidelines, creative-direction, creative-brief,
-            review-decision, copy-deliverable, design-deliverable,
-            content-calendar, video-brief, community-rules, publishing-log,
-            engagement-log, seo-audit, keyword-map, seo-change-set,
-            paid-media-plan, campaign-build, cro-audit, experiment-plan,
-            landing-page-spec, landing-page-build, qa-report, lifecycle-map,
-            email-campaign, optimisation-plan, performance-dashboard,
-            performance-report, social-report, ranking-report, paid-report,
-            lifecycle-report, client-report, client-update, account-plan,
-            escalation, ops-review, sop, agency-scorecard]
+            resource-confirmation, research-dossier, competitor-watch,
+            marketing-strategy, roadmap-90d, content-pillars, measurement-plan,
+            budget-allocation, project-plan, status-report, task-log,
+            work-request, change-order, brand-guidelines, creative-direction,
+            creative-brief, review-decision, copy-deliverable,
+            design-deliverable, content-calendar, video-brief, community-rules,
+            publishing-log, engagement-log, seo-audit, keyword-map,
+            seo-change-set, paid-media-plan, campaign-build, cro-audit,
+            experiment-plan, landing-page-spec, landing-page-build, qa-report,
+            lifecycle-map, email-campaign, optimisation-plan,
+            performance-dashboard, performance-report, social-report,
+            ranking-report, paid-report, lifecycle-report, client-report,
+            client-update, account-plan, escalation, ops-review, sop,
+            agency-scorecard]
         version:
           type: integer
           minimum: 1
@@ -88,16 +89,17 @@ tools:
                   type: string
                   enum: [proposal, client-brief, access-checklist,
                     onboarding-pack, resource-confirmation, research-dossier,
-                    marketing-strategy, roadmap-90d, content-pillars,
-                    measurement-plan, budget-allocation, project-plan,
-                    status-report, task-log, work-request, change-order,
-                    brand-guidelines, creative-direction, creative-brief,
-                    review-decision, copy-deliverable, design-deliverable,
-                    content-calendar, video-brief, community-rules,
-                    publishing-log, engagement-log, seo-audit, keyword-map,
-                    seo-change-set, paid-media-plan, campaign-build, cro-audit,
-                    experiment-plan, landing-page-spec, landing-page-build,
-                    qa-report, lifecycle-map, email-campaign, optimisation-plan,
+                    competitor-watch, marketing-strategy, roadmap-90d,
+                    content-pillars, measurement-plan, budget-allocation,
+                    project-plan, status-report, task-log, work-request,
+                    change-order, brand-guidelines, creative-direction,
+                    creative-brief, review-decision, copy-deliverable,
+                    design-deliverable, content-calendar, video-brief,
+                    community-rules, publishing-log, engagement-log, seo-audit,
+                    keyword-map, seo-change-set, paid-media-plan,
+                    campaign-build, cro-audit, experiment-plan,
+                    landing-page-spec, landing-page-build, qa-report,
+                    lifecycle-map, email-campaign, optimisation-plan,
                     performance-dashboard, performance-report, social-report,
                     ranking-report, paid-report, lifecycle-report,
                     client-report, client-update, account-plan, escalation,
@@ -140,18 +142,18 @@ tools:
                         type: string
                         enum: [proposal, client-brief, access-checklist,
                           onboarding-pack, resource-confirmation,
-                          research-dossier, marketing-strategy, roadmap-90d,
-                          content-pillars, measurement-plan, budget-allocation,
-                          project-plan, status-report, task-log, work-request,
-                          change-order, brand-guidelines, creative-direction,
-                          creative-brief, review-decision, copy-deliverable,
-                          design-deliverable, content-calendar, video-brief,
-                          community-rules, publishing-log, engagement-log,
-                          seo-audit, keyword-map, seo-change-set,
-                          paid-media-plan, campaign-build, cro-audit,
-                          experiment-plan, landing-page-spec,
-                          landing-page-build, qa-report, lifecycle-map,
-                          email-campaign, optimisation-plan,
+                          research-dossier, competitor-watch,
+                          marketing-strategy, roadmap-90d, content-pillars,
+                          measurement-plan, budget-allocation, project-plan,
+                          status-report, task-log, work-request, change-order,
+                          brand-guidelines, creative-direction, creative-brief,
+                          review-decision, copy-deliverable, design-deliverable,
+                          content-calendar, video-brief, community-rules,
+                          publishing-log, engagement-log, seo-audit,
+                          keyword-map, seo-change-set, paid-media-plan,
+                          campaign-build, cro-audit, experiment-plan,
+                          landing-page-spec, landing-page-build, qa-report,
+                          lifecycle-map, email-campaign, optimisation-plan,
                           performance-dashboard, performance-report,
                           social-report, ranking-report, paid-report,
                           lifecycle-report, client-report, client-update,
@@ -416,20 +418,20 @@ tools:
             artifact:
               type: string
               enum: [proposal, client-brief, access-checklist, onboarding-pack,
-                resource-confirmation, research-dossier, marketing-strategy,
-                roadmap-90d, content-pillars, measurement-plan,
-                budget-allocation, project-plan, status-report, task-log,
-                work-request, change-order, brand-guidelines,
-                creative-direction, creative-brief, review-decision,
-                copy-deliverable, design-deliverable, content-calendar,
-                video-brief, community-rules, publishing-log, engagement-log,
-                seo-audit, keyword-map, seo-change-set, paid-media-plan,
-                campaign-build, cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, performance-dashboard, performance-report,
-                social-report, ranking-report, paid-report, lifecycle-report,
-                client-report, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                resource-confirmation, research-dossier, competitor-watch,
+                marketing-strategy, roadmap-90d, content-pillars,
+                measurement-plan, budget-allocation, project-plan,
+                status-report, task-log, work-request, change-order,
+                brand-guidelines, creative-direction, creative-brief,
+                review-decision, copy-deliverable, design-deliverable,
+                content-calendar, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, performance-dashboard,
+                performance-report, social-report, ranking-report, paid-report,
+                lifecycle-report, client-report, client-update, account-plan,
+                escalation, ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -465,20 +467,20 @@ tools:
             artifact:
               type: string
               enum: [proposal, client-brief, access-checklist, onboarding-pack,
-                resource-confirmation, research-dossier, marketing-strategy,
-                roadmap-90d, content-pillars, measurement-plan,
-                budget-allocation, project-plan, status-report, task-log,
-                work-request, change-order, brand-guidelines,
-                creative-direction, creative-brief, review-decision,
-                copy-deliverable, design-deliverable, content-calendar,
-                video-brief, community-rules, publishing-log, engagement-log,
-                seo-audit, keyword-map, seo-change-set, paid-media-plan,
-                campaign-build, cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, performance-dashboard, performance-report,
-                social-report, ranking-report, paid-report, lifecycle-report,
-                client-report, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                resource-confirmation, research-dossier, competitor-watch,
+                marketing-strategy, roadmap-90d, content-pillars,
+                measurement-plan, budget-allocation, project-plan,
+                status-report, task-log, work-request, change-order,
+                brand-guidelines, creative-direction, creative-brief,
+                review-decision, copy-deliverable, design-deliverable,
+                content-calendar, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, performance-dashboard,
+                performance-report, social-report, ranking-report, paid-report,
+                lifecycle-report, client-report, client-update, account-plan,
+                escalation, ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -619,20 +621,20 @@ tools:
             artifact:
               type: string
               enum: [proposal, client-brief, access-checklist, onboarding-pack,
-                resource-confirmation, research-dossier, marketing-strategy,
-                roadmap-90d, content-pillars, measurement-plan,
-                budget-allocation, project-plan, status-report, task-log,
-                work-request, change-order, brand-guidelines,
-                creative-direction, creative-brief, review-decision,
-                copy-deliverable, design-deliverable, content-calendar,
-                video-brief, community-rules, publishing-log, engagement-log,
-                seo-audit, keyword-map, seo-change-set, paid-media-plan,
-                campaign-build, cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, performance-dashboard, performance-report,
-                social-report, ranking-report, paid-report, lifecycle-report,
-                client-report, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                resource-confirmation, research-dossier, competitor-watch,
+                marketing-strategy, roadmap-90d, content-pillars,
+                measurement-plan, budget-allocation, project-plan,
+                status-report, task-log, work-request, change-order,
+                brand-guidelines, creative-direction, creative-brief,
+                review-decision, copy-deliverable, design-deliverable,
+                content-calendar, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, performance-dashboard,
+                performance-report, social-report, ranking-report, paid-report,
+                lifecycle-report, client-report, client-update, account-plan,
+                escalation, ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -695,20 +697,20 @@ tools:
             artifact:
               type: string
               enum: [proposal, client-brief, access-checklist, onboarding-pack,
-                resource-confirmation, research-dossier, marketing-strategy,
-                roadmap-90d, content-pillars, measurement-plan,
-                budget-allocation, project-plan, status-report, task-log,
-                work-request, change-order, brand-guidelines,
-                creative-direction, creative-brief, review-decision,
-                copy-deliverable, design-deliverable, content-calendar,
-                video-brief, community-rules, publishing-log, engagement-log,
-                seo-audit, keyword-map, seo-change-set, paid-media-plan,
-                campaign-build, cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, performance-dashboard, performance-report,
-                social-report, ranking-report, paid-report, lifecycle-report,
-                client-report, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                resource-confirmation, research-dossier, competitor-watch,
+                marketing-strategy, roadmap-90d, content-pillars,
+                measurement-plan, budget-allocation, project-plan,
+                status-report, task-log, work-request, change-order,
+                brand-guidelines, creative-direction, creative-brief,
+                review-decision, copy-deliverable, design-deliverable,
+                content-calendar, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, performance-dashboard,
+                performance-report, social-report, ranking-report, paid-report,
+                lifecycle-report, client-report, client-update, account-plan,
+                escalation, ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -756,20 +758,20 @@ tools:
             artifact:
               type: string
               enum: [proposal, client-brief, access-checklist, onboarding-pack,
-                resource-confirmation, research-dossier, marketing-strategy,
-                roadmap-90d, content-pillars, measurement-plan,
-                budget-allocation, project-plan, status-report, task-log,
-                work-request, change-order, brand-guidelines,
-                creative-direction, creative-brief, review-decision,
-                copy-deliverable, design-deliverable, content-calendar,
-                video-brief, community-rules, publishing-log, engagement-log,
-                seo-audit, keyword-map, seo-change-set, paid-media-plan,
-                campaign-build, cro-audit, experiment-plan, landing-page-spec,
-                landing-page-build, qa-report, lifecycle-map, email-campaign,
-                optimisation-plan, performance-dashboard, performance-report,
-                social-report, ranking-report, paid-report, lifecycle-report,
-                client-report, client-update, account-plan, escalation,
-                ops-review, sop, agency-scorecard]
+                resource-confirmation, research-dossier, competitor-watch,
+                marketing-strategy, roadmap-90d, content-pillars,
+                measurement-plan, budget-allocation, project-plan,
+                status-report, task-log, work-request, change-order,
+                brand-guidelines, creative-direction, creative-brief,
+                review-decision, copy-deliverable, design-deliverable,
+                content-calendar, video-brief, community-rules, publishing-log,
+                engagement-log, seo-audit, keyword-map, seo-change-set,
+                paid-media-plan, campaign-build, cro-audit, experiment-plan,
+                landing-page-spec, landing-page-build, qa-report, lifecycle-map,
+                email-campaign, optimisation-plan, performance-dashboard,
+                performance-report, social-report, ranking-report, paid-report,
+                lifecycle-report, client-report, client-update, account-plan,
+                escalation, ops-review, sop, agency-scorecard]
             version:
               type: integer
               minimum: 1
@@ -1297,8 +1299,9 @@ Never write or generate a testimonial or a customer's content.
 
 ### What else you handle
 
-- You consume: `research-dossier`, `marketing-strategy`, `content-pillars`,
-  `project-plan`, `work-request`, `copy-deliverable`, `sop`, `agency-scorecard`.
+- You consume: `research-dossier`, `competitor-watch`, `marketing-strategy`,
+  `content-pillars`, `project-plan`, `work-request`, `copy-deliverable`, `sop`,
+  `agency-scorecard`.
 - You review: `marketing-strategy`.
 - You sign off: `copy-deliverable`, `design-deliverable`, `video-brief`.
 - You approve: none.

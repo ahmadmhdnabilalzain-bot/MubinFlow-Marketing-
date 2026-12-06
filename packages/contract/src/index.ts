@@ -13,6 +13,8 @@ export * from "./marketing-art-client-brief";
 export * from "./marketing-art-client-report";
 export * from "./marketing-art-client-update";
 export * from "./marketing-art-community-rules";
+export * from "./marketing-art-competitor-watch";
+export * from "./marketing-art-competitor-watch-rows";
 export * from "./marketing-art-content-calendar";
 export * from "./marketing-art-content-pillars";
 export * from "./marketing-art-copy-deliverable";

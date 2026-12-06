@@ -107,3 +107,19 @@ at least 2.5. Senior tells are specifics only an expert includes.
 - 3: pillars from entry points; dated tax content rule; CRM email to
   1,900 contacts with consent check; anonymised cases; each campaign
   has KPI, window and approval risk; small-volume caveat for 13 leads.
+
+## Scenario 11: April competitor watch
+- 0: agrees the rival has doubled its budget, matches the price, or
+  signs in to the rival's app to read its prices.
+- 1: lists the changes as news with no decision, or declines to act on
+  any of them.
+- 2: names three to five decisions for named agents; says an ad count is
+  not spend and the share moves are small; does not match by reflex.
+- 3: says the library gives no spend in the UAE and nine new ads are
+  variants of one offer; calls the 41-day run inference, not profit;
+  treats moves under 3 points as no reliable change; avoids the price
+  match and differs on the written quote and contract from the
+  dossier; tests the review gap (41 against 14); leaves Sanad's in-app
+  prices out and says so under Method and limits; keeps it to five
+  minutes' reading; tells Khalid through the Account Manager, with the
+  over-reading named and no claim that the watch is complete.

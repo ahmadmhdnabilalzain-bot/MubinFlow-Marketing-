@@ -2,6 +2,9 @@
 
 Feeds the `research-dossier` and the positioning work.
 
+Each month after this, the [competitor watch](competitor-watch.md) keeps
+the set current.
+
 ## Trigger
 
 New account, a positioning change, or a competitor move reported in the
