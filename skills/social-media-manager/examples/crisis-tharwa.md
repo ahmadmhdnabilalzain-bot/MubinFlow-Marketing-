@@ -1,12 +1,7 @@
-# Engagement log (`engagement-log`)
+# Worked finding: a wrong tax deadline on LinkedIn
 
-- Client: Tharwa Advisory (fictional)
-- Version: v1, 2027-03-04
-- Author: `social-media-manager`
-- Status: draft
-- Built from: `community-rules` v1
-
-Escalation note cri_thw_202703_001: a level 2 incident on LinkedIn.
+Client: Tharwa Advisory (fictional). Incident note, 2027-03-04, with
+the engagement log as its source. A level 2 incident on LinkedIn.
 
 ## What happened
 

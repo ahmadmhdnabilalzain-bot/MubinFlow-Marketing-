@@ -21,7 +21,7 @@ Calendar, reels and photos, community rules.
 - API reels: 3 to 90 seconds, 9:16, 1080 x 1920 recommended, 24 to 60
   frames per second. [S72]
 - API scheduling for Reels: more than 10 minutes and at most 29 days
-  ahead; 30 API reels per Page per rolling 24 hours. [S72] For other
+  ahead; the daily reel cap is in the platform-specs pack. [S72] For other
   posts one page says 30 days and another 75; plan with 30. [S71]
 - Meta Business Suite scheduling window and comment keyword filters
   could not be read on a primary page. [unverified] Check the tool.
