@@ -49,28 +49,30 @@ started.
   template and its examples one contract, and the checker enforces
   the structure. Every pack's writer made its pack pass: all 25 packs
   are merged and `npm run check` passes.
-- Stage 2 (agents and workflow) is planned in
+- Stage 2 (agents and workflow) is almost complete; its unit list and
+  status are in
   `docs/superpowers/plans/2026-12-06-plan-2-agents-and-workflow.md`.
-  Merged: unit A and A2 (the contract package: the shared frame, a
-  registry, field kinds, tests that tie a schema to its template and
-  example), unit C (the release policy and the order of work as
-  generated constants, the inputs of the seven tools, the record of a
-  standing release) and units D and D2 (`org/lifecycle/`,
-  `org/release-policy/`).
-- Running: ten schema units (`docs/briefs/s2-b-artifact-schemas.md`,
-  branches `claude/s2-b1` to `claude/s2-b7b`), unit A3 (the three
-  pilot schemas rewritten to their fixed templates,
-  `claude/s2-a-foundation`) and unit E (the workflow rules,
-  `claude/s2-e`).
-- The schema units read each example field by field and found fields
-  the examples leave out. A unit records each one in
-  `packages/contract/tests/fixtures/marketing/<id>.patches.json`; the
-  pack's writer then fills the example. The aim is that every patches
-  file ends up empty.
-- Not started: unit F (the shared protocol and the 17 agent files),
-  unit G (the walk-through proof), the runtime and its link to
-  MubinFlow (stage 3), evaluation runs and an end-to-end dry run
-  (stage 4).
+  Merged and passing `npm run check`: a schema for each of the 53
+  hand-off documents (`packages/contract/`), tested on the pack's own
+  worked example; the release policy and the order of work as data
+  (`org/lifecycle/`, `org/release-policy/`) and as generated
+  constants; the inputs of the seven tools an agent may call; the
+  workflow rules as pure, property-tested functions
+  (`packages/engine/src/marketing/`), reviewed independently; one
+  operating protocol (`protocol/`) and 17 generated agent files
+  (`agents/<id>/agent.md`), with a model per agent in
+  `org/runtime.json`.
+- The schemas exposed 881 places where a worked example left out
+  something its own template asks for. Each went back to the pack
+  that owns the example; none is left, and
+  `packages/contract/tests/fixtures/marketing/<id>.patches.json` is
+  an empty list for every document.
+- In progress: fixes to the protocol and the role sections after
+  their independent review, with a generated skill of document shapes
+  (`claude/s2-f`); the end-to-end walk-through, the completeness
+  checks and `docs/link/mubinflow.md` (`claude/s2-g`).
+- Not started: the runtime and its link to MubinFlow (stage 3),
+  evaluation runs and an end-to-end dry run (stage 4).
 
 Pack status is in the unit list of plan 1; stage 2 units are in
 plan 2.
@@ -104,6 +106,9 @@ files of `packages/contract/src/` from `org/`.
   may do what at each release level.
 - `packages/contract/`: a schema for each hand-off document, the
   shared frame, the tool inputs; generated constants from `org/`.
+- `packages/engine/`: the workflow rules.
+- `protocol/`, `agents/`: the operating protocol and the generated
+  agent files.
 - `tools/`: the checkers, the generators and their tests.
 
 ## How to start or resume a sub-session
@@ -129,10 +134,10 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
-1. Merge each schema unit (`s2-<unit>: pushed <sha>`): check its
-   scope, run `npm run check`, read each schema against its template,
-   join the stage files two units share, run `npm run gen`.
-2. Merge each pack's example fixes (`<pack>: examples <sha>`), then
-   have the unit that owns the artifact empty its patches file.
-3. Merge unit E after an independent review. Write the brief for
-   unit F and start it; then unit G.
+1. Merge `claude/s2-f` (`s2-f2: pushed <sha>`) after reading the
+   protocol in full; have it read once more by an independent
+   reviewer.
+2. Merge `claude/s2-g` (`s2-g2: pushed <sha>`); the walk must pass at
+   both release levels on the integration branch.
+3. Close stage 2 in plan 2, here and in `LEDGER.md`; write plan 3
+   (the runtime) with the owner's answers on accounts and hosting.
