@@ -200,7 +200,7 @@ practitioner or vendor.
 - published: 2026-11-10
 - retrieved: 2026-12-06
 - tier: S
-- supports: e-commerce 8.7 per cent of FMCG volume in Ramadan 2026 quarter; early planning
+- supports: online 8.7% of FMCG volume in Ramadan 2026; early planning
 
 ## S23
 - title: Dubai hotel occupancy to rise to 81% in 2025
@@ -218,10 +218,10 @@ practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: responsible advertising: bilingual ads, promotional identification, incentives disclosure
+- supports: responsible advertising: bilingual, identifiable, incentives
 
 ## S25
-- title: Regulations on the Marketing of Virtual Assets and Related Activities 2024
+- title: Regulations on Marketing of Virtual Assets and Related Activities
 - publisher: Virtual Assets Regulatory Authority
 - url: https://rulebooks.vara.ae/sites/default/files/en_net_file_store/VARA_EN_419_VER1.pdf
 - published: 2024-08-31
@@ -257,7 +257,7 @@ practitioner or vendor.
 - supports: 45-day festival dates and format
 
 ## S29
-- title: Over 53,000 new companies joined Dubai Chamber of Commerce in nine months of 2025
+- title: 53,000 new companies joined Dubai Chamber in nine months of 2025
 - publisher: Zawya (WAM)
 - url: https://www.zawya.com/en/economy/gcc/over-53-000-new-companies-joined-dubai-chamber-of-commerce-during-first-nine-months-of-2025-oydcc3rh
 - published: n.d.
