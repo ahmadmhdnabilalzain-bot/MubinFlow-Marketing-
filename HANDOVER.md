@@ -165,7 +165,7 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 Stage 3, part 3A (the core, with no network) is on this branch and
 `npm run check` exits 0: contract 2592 tests, engine 1484, marketing
-1004, studio 542, 3D 30, tools 383, 29 packs.
+1004, studio 595, 3D 30, tools 388, 29 packs.
 
 - **In hand under the new lead (since 2026-12-06, `LEDGER.md` 4ag
   and 4ah).** Five units, each a Sonnet sub-session or agent on its
@@ -175,9 +175,15 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   - E7 is MERGED: the full check could fail with the random seed
     of one engine property test; lookups by a document's own keys,
     and a fixed list of names in every fuzz test.
-  - P1, `claude/s3-p1`: families as folders; joins, camera and
-    finish as scene-level kinds; SVG nodes; the catalogue as its
-    own generated skill (`docs/briefs/s3-p1-studio-plumbing.md`).
+  - P1 is MERGED: families as folders
+    (`packages/studio/src/families`); joins, camera moves and
+    finish steps as scene-level kinds; SVG nodes; the catalogue as
+    its own generated skill, `skills/studio-catalogue`
+    (`docs/briefs/s3-p1-studio-plumbing.md`; the guide is
+    `packages/studio/ADDING-A-FAMILY.md`).
+  - I1, `claude/s3-i1`: shared skills brought in under
+    `skills/external` and attached to the media agents by data
+    (`docs/briefs/s3-i1-shared-skills.md`).
   - F7a is MERGED: the motion core in `packages/studio/src/core`
     (curves, exact springs, stagger, settle, timeline, level
     guard), not yet wired into components. F7b is MERGED: the
@@ -210,8 +216,9 @@ Stage 3, part 3A (the core, with no network) is on this branch and
     (`docs/briefs/s3-a2-host-on-disk.md`). W1 and T9 are read by
     an independent session before they are merged. Still to
     brief: media on the studio, the viewer, the intake reader,
-    the driver, the page that shows a run, the bringing-in of
-    shared skills.
+    the driver, the page that shows a run. The branch
+    `claude/s3-a2` once held an older unit of the same code,
+    merged long ago; it now carries the host on disk.
   After P1 and F7a: the six other families, one worker each; a
   faster render with a measuring pass for text; core and sound
   wired into the composition. The soft plate behind text is
