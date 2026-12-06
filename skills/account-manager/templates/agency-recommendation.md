@@ -1,0 +1,87 @@
+# Template: agency-recommendation
+
+Artifact id `agency-recommendation`. Made by the account-manager. Six
+reviewers: marketing-strategist, marketing-analyst, project-manager,
+creative-director, performance-lead, operations-manager. Signed by the
+managing-director; then the client reads it and chooses. Built from the
+signed `client-brief`, the signed `research-dossier` and the nine signed
+assessments, all listed in `Built from`. Read by the client: plain
+words. No number is promised as a result.
+
+```
+# What the agency recommends (`agency-recommendation`)
+
+- Client: <client name>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `account-manager`
+- Status: draft | in review | changes requested | signed off |
+  superseded
+- Built from: `client-brief` v<n>; `research-dossier` v<n>;
+  `assessment-social` v<n>; `assessment-copy` v<n>;
+  `assessment-design` v<n>; `assessment-arabic` v<n>;
+  `assessment-search` v<n>; `assessment-paid` v<n>;
+  `assessment-conversion` v<n>; `assessment-lifecycle` v<n>;
+  `assessment-website` v<n>
+- Reviews: `marketing-strategist`: agree | change | object, <date>;
+  `marketing-analyst`: ...; `project-manager`: ...;
+  `creative-director`: ...; `performance-lead`: ...;
+  `operations-manager`: ...
+- Sign-off: `managing-director`, <YYYY-MM-DD>
+- Client choice: <tier and date>, or "Waiting".
+
+## Summary
+- Three or four sentences: what we looked at, what we think, what we
+  ask. One line saying the strategy follows the client's choice.
+
+## The three things that matter most
+- 1. <Plain sentence>. Points to: <finding ids and their assessments,
+  dossier findings>.
+- 2. ...
+- 3. ...
+
+## What we saw
+- <Discipline>, by <maker>: <digest, two sentences: what was found,
+  what could not be judged>. Version: v<n>.
+- One line for each of the nine; a missing discipline is refused.
+
+## Diagnosis
+- One to three sentences naming the cause. Points to: the dossier's
+  findings.
+
+## Programme, first 90 days
+- Days 1 to 30, 31 to 60, 61 to 90. For each action, one block:
+  - <Action in words> (<discipline>). Owner: `<agent id>`. From the
+    client: <what it needs>. Measured by: <how>. Product today: yes |
+    after-connection (<the connection>) | not-yet.
+- Each action traces to an assessment opportunity id.
+
+## Tiers
+- Lean: content AED <sum> a month; boosting AED <sum> a month. Buys:
+  <pieces a week by kind, from the sizing answer dated <date>>. Holds
+  actions: <which>. Leaves out: <what>.
+- Standard: ... Ambitious: ...
+- Each sum is a monthly sum; pieces come from `intake_read` part
+  `sizing`, never from memory. The sums stay inside the client's media
+  budget, or say that they do not.
+
+## What is measured
+- From the first day: <what, from what the client already reports or
+  the public pages show>.
+- Waits for access: <what> waits for <the access>.
+
+## What we advise against
+- <Thing>, because <reason>. Include claims the agency will not make.
+
+## Questions for you
+- <Question>. Why it matters: <one line>.
+
+## The choice
+- <One sentence: which tier, by when>. Nothing starts until you choose.
+
+## Open items
+- <Unresolved>. Owner: <agent id>. Due: <YYYY-MM-DD or ->.
+
+## Hand-off
+- `client`: read and choose, by <YYYY-MM-DD>.
+- `marketing-strategist`: begin the strategy once the client chooses.
+```
