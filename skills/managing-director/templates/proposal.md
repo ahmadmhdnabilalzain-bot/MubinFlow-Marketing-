@@ -23,6 +23,8 @@ document ([pricing playbook](../playbooks/pricing-and-packaging.md)).
   contract term is never a standing release
 
 ## Situation
+Whatever the client gave is written as given. A field the client did
+not give reads "not set"; never fill one with a guess.
 Goal: the client's goal in its words, with the number and the date.
 Baseline: today's figures with source and date, or "Not known:" and
 how it will be found (a priced diagnostic).

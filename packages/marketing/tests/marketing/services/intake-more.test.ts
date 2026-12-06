@@ -58,7 +58,7 @@ describe("nothing throws", () => {
         ref: fc.anything(), website: fc.anything(),
         notesData: fc.anything() }, { requiredKeys: [] }));
     const methods = walk(r.intake);
-    expect(methods).toHaveLength(4);
+    expect(methods).toHaveLength(5);
     for (const [name, f] of methods) {
       await fc.assert(fc.asyncProperty(nasty, async (v) => {
         const a = await f(v);
