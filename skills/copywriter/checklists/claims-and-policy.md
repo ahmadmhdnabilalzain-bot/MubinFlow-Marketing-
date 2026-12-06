@@ -9,6 +9,12 @@ open the live policy for each placement.
 ## Claims
 
 - [ ] Each factual claim has a client document, owner and date.
+- [ ] Each claim has a claim check: evidence, date read, confidence and
+      usage decision ([claim research](../frameworks/claim-research.md)).
+- [ ] No row marked uncertain or unsupported has the decision "use".
+- [ ] Each qualify decision has its qualifier in the copy, in the same
+      sentence and size as the claim.
+- [ ] Each figure was re-read inside its window before release.
 - [ ] Each number states what it counts and when.
 - [ ] No "best", "No.1", "leading", "only" without a ranking source with
       date and scope [S18][S67].

@@ -64,13 +64,48 @@ rule; this file holds the habit of asking for the proof.
 
 1. Highlight every claim, number and comparison in the draft.
 2. Enter each in the deliverable's claims log with its proof holder.
-3. If proof is missing, choose: soften to what you can prove, remove,
-   or mark "needs client document" and keep the draft out of the
-   hand-off until it is supplied.
-4. Re-read the copy for implied claims: a photo of a result, a "since
+3. Find the evidence ([claim research](claim-research.md)) and write it
+   down: the passage, the figure or the demonstration, and where it is.
+4. Record the date you checked it and a confidence:
+   - **confirmed**: a primary record says exactly this, today.
+   - **qualified**: true only under a condition, for a group or for a
+     date; the condition is not yet in the wording.
+   - **uncertain**: the record is missing, undated, or two records
+     disagree.
+   - **unsupported**: nothing backs it, or only the client's belief.
+5. Take the usage decision from the confidence:
+   - confirmed: **use**;
+   - qualified: **qualify**, with the qualifier written in the log;
+   - uncertain: **ask for approval**, or remove if no answer comes by the
+     due date; never run it meanwhile;
+   - unsupported: **remove**, or **ask for approval** only when a person
+     with authority accepts the risk in writing.
+6. If proof is missing, soften to what you can prove, remove, or mark
+   "needs client document" and keep the draft out of the hand-off until
+   it is supplied.
+7. Re-read the copy for implied claims: a photo of a result, a "since
    2010" next to a recent licence, "doctor-led" with a nurse in the
    shot.
-5. Done when no claim is unlogged and no row is blank.
+8. Done when no claim is unlogged, no row is blank, and no claim whose
+   confidence is uncertain or unsupported has the decision "use".
+
+## The rule for qualifiers
+
+A qualifier is the condition that keeps a true claim true. Put it in the
+same sentence, in the same size, in the same language, at the same time
+the claim is read or heard; a footnote does not rescue a headline that
+says more.
+
+- Name the condition the evidence has: who, where, when, how many, under
+  what terms. "Typical job AED 290" needs "average of invoices, last
+  quarter" in the log, and "average" in the line.
+- Attribute opinion: "our roaster calls it smooth".
+- Date anything that moves: "4.6 from 540 reviews, 6 December".
+- If the qualifier makes the line too weak to run, the claim is the
+  wrong claim; find a stronger true one rather than hiding the condition
+  [judgment].
+- A qualifier that contradicts the headline is a removal in disguise;
+  remove the claim.
 
 ## When the client insists
 
