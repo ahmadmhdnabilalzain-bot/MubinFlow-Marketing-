@@ -893,3 +893,36 @@ beside what the six agencies the owner named publish, and is better.
   Samples of those wait for the operator's ElevenLabs and Higgsfield
   access and a small spending limit set by the owner.
 - No claim is made about quality until there is work to show.
+
+### 4u. A way to watch and to listen (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-22.md`. The agents judge
+from measurements and still frames; what needs eyes on moving
+picture or ears was marked for a person. The owner's ruling: find a
+tool that watches and listens, and use another maker's model for
+that one task where it is the one that can.
+
+- **A viewer.** The product gains a port, the viewer: a model that
+  takes the finished file itself, picture and sound, and answers a
+  fixed list of questions about it: motion, artefacts, whether lips
+  and sound agree, whether the product stays true while it moves,
+  how names and prices are said, the tone of a voice, the mood and
+  tempo of music, whether words on screen can be read. Each answer
+  comes with how sure it is.
+- **It is a check, not the author.** The agent that made the piece
+  never says it watched it. The viewer's report is an input like the
+  measurements; an unsure answer, or a viewer that is not connected,
+  still holds the piece for a person, who in this product is the
+  client.
+- **Which model** is a fact to verify, not to assume: a scout reads
+  the makers' own pages for which models accept video and sound
+  today, including the model the owner named, what they cost, their
+  limits, and what they do with what they are sent. The adapter is
+  built for the one that fits, behind the port, so it can be
+  changed.
+- This also strengthens the Arabic check (4r): Arabic speech can be
+  listened to, not only transcribed.
+- It narrows the open question on generated video and voice when
+  review is off: a piece the viewer passes with confidence can go
+  out; the rest is shown to the client.

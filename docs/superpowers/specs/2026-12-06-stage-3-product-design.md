@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 20; a later file
+owner's words in `docs/direction/` (files 2 to 22; a later file
 overrides an earlier one). The rules and the parts of the core are in
 the companion, `2026-12-06-stage-3-core-design.md`. Facts about
 outside services come from `docs/research/`; a fact not verified
@@ -250,6 +250,10 @@ exists, and where scenario 1 and scenario 2 are one codebase.
   generated, with captions, voice and sound, by the `video-editing`
   and `video-production` packs. An agent cannot watch a file: the
   Media port analyses footage first and the agent edits from that.
+- A viewer, a model that takes the finished file with its sound,
+  answers a fixed list about what only eyes and ears can judge, with
+  how sure it is (`LEDGER.md` 4u). It is a check, never the author.
+  An unsure answer, or no viewer, holds the piece for the client.
 - The agents make the first request count, by the
   `media-generation` pack: the model for the shot, the client's own
   pictures as references, no text or logo asked of a model, checks
