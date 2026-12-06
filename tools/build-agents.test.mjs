@@ -434,3 +434,44 @@ test('the real agents that hold motion-design get studio-catalogue', () => {
       text.includes('  - "../../skills/studio-catalogue"\n'), motion, id);
   }
 });
+
+test('skills brought in from outside are attached by data, ours first', () => {
+  const root = fixture();
+  const file = (name) => ({ name, files: [{ path: 'SKILL.md',
+    sha256: 'a'.repeat(64) }], agents: ['aide'] });
+  put(root, 'org/external-skills.json', { skills: [
+    file('zeta'), file('alpha'), file('_bridge'),
+    { ...file('boss-only'), agents: ['boss'] }] });
+  const files = generate(root, CTX);
+  const tail = files['agents/aide/agent.md'].split('skills:\n')[1]
+    .split('tools:')[0].trim().split('\n').map((l) => l.trim());
+  assert.deepEqual(tail.slice(-3), ['- "../../skills/external/_bridge"',
+    '- "../../skills/external/alpha"', '- "../../skills/external/zeta"']);
+  assert.ok(files['agents/boss/agent.md']
+    .includes('  - "../../skills/external/boss-only"\n'));
+  assert.ok(!files['agents/boss/agent.md'].includes('external/zeta'));
+});
+
+test('with no external skills data the skills lists are as before', () => {
+  const files = generate(fixture(), CTX);
+  assert.ok(!files['agents/aide/agent.md'].includes('external'));
+});
+
+test('the real agents that hold motion-design hold the shared skills', () => {
+  const held = ['_bridge', 'explainer-default', 'explainer-engaging',
+    'explainer-high-energy', 'lottiefiles-motion-design',
+    'product-launch-motion', 'sound-effects'];
+  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+    const text = fs.readFileSync(
+      path.join(ROOT, 'agents', id, 'agent.md'), 'utf8');
+    const motion = text.includes('  - "../../skills/motion-design"\n');
+    for (const n of held) {
+      assert.equal(
+        text.includes(`  - "../../skills/external/${n}"\n`), motion, id + n);
+    }
+    if (motion) {
+      assert.ok(text.indexOf('external/_bridge')
+        < text.indexOf('external/explainer-default'), id);
+    }
+  }
+});
