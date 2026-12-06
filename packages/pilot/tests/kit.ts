@@ -19,7 +19,8 @@ export const tempRun = () =>
   mkdtempSync(path.join(tmpdir(), "pilot-test-"));
 
 /** The model of a test: it makes the calls the step asks for. */
-export function scripted(seen: MarketingTask[] = []):
+export function scripted(seen: MarketingTask[] = [],
+  opts: { excess?: number } = {}):
   (t: MarketingTask) => ModelSession {
   return (t) => ({ run: async (r) => {
     seen.push(t);
@@ -30,11 +31,20 @@ export function scripted(seen: MarketingTask[] = []):
       if (t.artifact === "community-rules" && doc?.body?.machineBoundaries) {
         doc.body.machineBoundaries.sendAlone = [];
       }
-      // no platform is linked for a client with none: nothing is bought
-      const tiers = (doc?.body as { tiers?: { buys: { perWeek: number }[] }[]
-        } | undefined)?.tiers;
+      // the tiers name what the sizing holds for each sum, asked of the
+      // product itself: `excess` pieces more than it holds is refused
+      const tiers = (doc?.body as { tiers?: { monthlyContent: string;
+        buys: { kind: string; perWeek: number }[] }[] } | undefined)?.tiers;
       if (t.artifact === "agency-recommendation" && tiers) {
-        for (const x of tiers) for (const b of x.buys) b.perWeek = 0;
+        for (const x of tiers) {
+          const q = await r.dispatch("intake_read", { part: "sizing",
+            budget: x.monthlyContent, days: 30 });
+          const j = JSON.parse(q.text.split("\n")[1] ?? "{}");
+          const held = (j.output?.sizing?.perWeek?.perKind ?? []) as {
+            kind: string; count: number }[];
+          x.buys = held.filter((k) => k.count > 0).slice(0, 2).map((k) =>
+            ({ kind: k.kind, perWeek: k.count + (opts.excess ?? 0) }));
+        }
       }
       await r.dispatch(c.tool, c.input);
     }

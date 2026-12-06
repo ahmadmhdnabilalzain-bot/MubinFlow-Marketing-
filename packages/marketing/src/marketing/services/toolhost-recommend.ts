@@ -2,7 +2,9 @@
 // saw has no signed assessment, or when a tier names more pieces a week
 // than the sizing gives for its monthly sum. Where there is no sizing
 // nothing is enforced on the tiers, as for a calendar.
-import type { MarketingArtifactSubmitInput } from "@payroll/contract";
+import {
+  MarketingPlatformId, type MarketingArtifactSubmitInput,
+} from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
 import { marketingSizingFor } from "./plan-sizing";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
@@ -78,19 +80,44 @@ async function rivalsOf(tx: MarketingStoreOps, client: string) {
   return [...names].map((n) => n.trim()).filter((n) => n.length >= 3);
 }
 
-/** The first rival named in the text, or null. */
+// Platforms and tools the product works with are never a rival here.
+const TOOLS = ["google", "meta", "instagram", "facebook", "tiktok",
+  "youtube", "linkedin", "snapchat", "whatsapp", "x", "pinterest",
+  "threads"];
+const spoken = (id: string) => [id, id.replace(/-/g, " ")];
+const NOT_RIVALS = new Set([...TOOLS, ...MarketingPlatformId.options
+  .flatMap(spoken)].map((n) => n.toLowerCase()));
+
+const escapeRe = (n: string) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** The first rival named in the text, or null. A name matches only as a
+ * whole name (no letter or digit on either side, any script), without
+ * regard to case; a platform or tool of the product is never a rival. */
 export const marketingRivalNamed = (text: string,
   rivals: readonly string[]): string | null => {
-  const low = text.toLowerCase();
-  return rivals.find((n) => low.includes(n.toLowerCase())) ?? null;
+  for (const n of rivals) {
+    if (NOT_RIVALS.has(n.trim().toLowerCase())) continue;
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(n.trim())}`
+      + "(?![\\p{L}\\p{N}])", "iu");
+    if (re.test(text)) return n;
+  }
+  return null;
 };
 
 // An offer, a price or a deadline: what only the client may say it runs.
 const MONTH = "(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*";
-const OFFER = [/AED\s?\d[\d,.]*/gi, /\b\d+(\.\d+)?\s?%/g,
+const OFFER = [/AED\s?\d[\d,.]*/gi,
   new RegExp(`\\b(until|before|by|ends?)\\s+(\\d{1,2}(st|nd|rd|th)?\\s+)?${
     MONTH}\\b`, "gi"),
   /\bcode\s+[A-Z0-9]{4,}\b/g];
+const PERCENT = /\b\d+(\.\d+)?\s?%/g;
+// A percent is an offer only beside an offer word in the same sentence.
+const WORDS = new RegExp("\\b(off|discounts?|sales?|save[sd]?|saving|"
+  + "savings|cashback|free|deals?|promo|promotions?|vouchers?|coupons?)\\b"
+  + "|خصم|تخفيض|عرض|مجانا|مجاناً", "i");
+
+const unheld = (m: string, low: string) =>
+  !low.includes(m.toLowerCase().replace(/,/g, ""));
 
 /** The first offer, price or deadline in the text that the client's own
  * entries (the signed brief and the intake notes) do not hold. */
@@ -98,8 +125,12 @@ export const marketingOfferUnheld = (text: string, held: string):
   string | null => {
   const low = held.toLowerCase().replace(/,/g, "");
   for (const r of OFFER) {
-    for (const m of text.match(r) ?? []) {
-      if (!low.includes(m.toLowerCase().replace(/,/g, ""))) return m;
+    for (const m of text.match(r) ?? []) if (unheld(m, low)) return m;
+  }
+  for (const sentence of text.split(/[.!?؟\n]+/)) {
+    if (!WORDS.test(sentence)) continue;
+    for (const m of sentence.match(PERCENT) ?? []) {
+      if (unheld(m, low)) return m;
     }
   }
   return null;

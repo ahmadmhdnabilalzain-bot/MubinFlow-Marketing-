@@ -68,7 +68,11 @@ function ownRecords(d: Decisions):
   const scope = c.scope ? { ...own, period: d.period, ...c.scope }
     : marketingScope({ client: d.client, period: d.period,
       ...(budget ? { budgets: (budget as Rec)["budgets"] as never } : {}),
-      ticked: [], connections: [], capabilities: [],
+      ticked: [], connections: [],
+      capabilities: marketingDemoCapabilities({}).map((x) => ({
+        platform: x.platform, offered: x.offered,
+        ...(x.contentKind === undefined ? {}
+          : { contentKind: x.contentKind }) })),
       choice: choice as never, paidAdvertising: paidOf(c.profile) });
   if ("ok" in scope && scope.ok === false) {
     return { ok: false, message: "the scope cannot be worked out: "
@@ -113,7 +117,7 @@ export async function seedClient(p: Pilot, d: Decisions):
       rec as never);
     if (!w.ok && w.code !== "exists") return fail(collection, w.message);
   }
-  for (const c of d.sample ? marketingDemoCapabilities({}) : []) {
+  for (const c of marketingDemoCapabilities({})) {
     const w = await store.create(d.client, "capability", c);
     if (!w.ok && w.code !== "exists") return fail("capability", w.message);
   }

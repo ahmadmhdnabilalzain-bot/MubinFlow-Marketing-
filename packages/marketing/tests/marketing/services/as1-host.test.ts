@@ -139,7 +139,7 @@ describe("the agency's own study and the client's own offers", () => {
       (s.document.body as any).opportunities[0].action =
         "Run 25% off for the first week, ending by 14 December";
       expect(said(ask(await host.call("artifact_submit", s))))
-        .toMatch(/^not-ready: "25%" is an offer, price or deadline/);
+        .toMatch(/^not-ready: ".*" is an offer, price or deadline/);
     });
   it("lets a figure the client's own brief holds stand", async () => {
     const { marketingOfferUnheld } =
@@ -192,4 +192,40 @@ describe("a client with no budget entered", () => {
       amount: "10.00" }));
     expect(said(a)).toMatch(/no budget is entered yet/);
   });
+});
+
+describe("the rival check names whole names only", () => {
+  it("does not find Aura in restaurant, and finds Aura Studio", async () => {
+    const { marketingRivalNamed: hit } =
+      await import("../../../src/marketing/services/toolhost-recommend");
+    expect(hit("a restaurant guide", ["Aura"])).toBeNull();
+    expect(hit("Aura Studio is strong", ["Aura Studio"]))
+      .toBe("Aura Studio");
+    expect(hit("aura studio is strong", ["Aura Studio"]))
+      .toBe("Aura Studio");
+    expect(hit("عمل مخبز الباشق قوي", ["مخبز الباشق"])).toBe("مخبز الباشق");
+    expect(hit("مخبز الباشقية", ["مخبز الباشق"])).toBeNull();
+  });
+  it("never counts a platform or tool as a rival", async () => {
+    const { marketingRivalNamed: hit } =
+      await import("../../../src/marketing/services/toolhost-recommend");
+    expect(hit("Claim your Google Business Profile and run Google Ads",
+      ["Google", "Meta", "Instagram", "x"])).toBeNull();
+    expect(hit("Run google-ads", ["google-ads"])).toBeNull();
+  });
+});
+
+describe("the offer check lets a measurement stand", () => {
+  it("passes a percent that is a measurement, stops one that is an offer",
+    async () => {
+      const { marketingOfferUnheld: un } =
+        await import("../../../src/marketing/services/toolhost-recommend");
+      expect(un("One picture is 62% of the page weight.", "")).toBeNull();
+      expect(un("Run 25% off for a week.", "")).toBe("25%");
+      expect(un("Offer a discount. Keep the weight under 40%.", ""))
+        .toBeNull();
+      expect(un("خصم 30% للعملاء الجدد", "")).toBe("30%");
+      expect(un("A 25% discount", "a 25% discount")).toBeNull();
+      expect(un("Say AED 99 and until 14 December", "")).toBe("AED 99");
+    });
 });

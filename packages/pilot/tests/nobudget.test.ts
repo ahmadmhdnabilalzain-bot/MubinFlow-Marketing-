@@ -72,6 +72,12 @@ describe("a client with no budget yet", () => {
       expect(state("research-dossier")[0]?.signOff).toBeTruthy();
       const rec = state("agency-recommendation")[0]!;
       expect(rec.reviews.length).toBe(6);
+      const body: any = docs.records.find((r) => r.record.envelope
+        .artifact === "agency-recommendation")!.record.body;
+      for (const t of body.tiers) {
+        expect(t.buys.length).toBeGreaterThan(0);
+        expect(t.buys.every((b: any) => b.perWeek > 0)).toBe(true);
+      }
       expect(rec.signOff?.by).toBe("managing-director");
       expect(rec.clientApproval).toBeUndefined();
       expect(s.waiting.map((w) => w.artifact))
@@ -133,4 +139,19 @@ describe("a client with no budget yet", () => {
       await o.pilot.close();
     }
   }, 120_000);
+
+  it("refuses a tier that names one piece more than its sum holds",
+    async () => {
+      const folder = tempRun();
+      proposal(folder);
+      const o = await openPilot({ folder, root: ROOT, parallel: 12,
+        session: scripted([], { excess: 1 }) });
+      if (!o.ok) throw new Error(o.message);
+      const s = await drive(o.pilot, fileOf());
+      const l = await o.pilot.ports.store.list(CLIENT, "document",
+        (x) => x.envelope.artifact === "agency-recommendation");
+      expect(l.ok && l.records.length).toBe(0);
+      expect(s.lines.join(" ")).toMatch(/agency-recommendation/);
+      await o.pilot.close();
+    }, 240_000);
 });
