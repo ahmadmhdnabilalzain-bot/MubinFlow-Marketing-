@@ -1,0 +1,73 @@
+# Playbook: launch and watch the first 72 hours
+
+## Trigger
+
+A `campaign-build` is signed off and the pre-launch checklist passed.
+
+## Inputs
+
+Signed `campaign-build`, guardrails, the client's contact for urgent
+stops, export access to platform reports.
+
+## Steps
+
+1. Unpause at the agreed time, on a working weekday morning so
+   problems show in daytime. Done when each campaign shows eligible.
+2. Hour 1: check that ads are approved, not "limited", and that spend
+   has started. Pending review can take 1 to 2 days on new Google
+   Shopping and similar campaigns [S22].
+3. Hour 4: check spend against the daily cap, impressions, clicks,
+   and that conversions fire. Done when one real conversion is seen
+   or a reason is written.
+4. Hour 24: read search terms (Search), placements (display), delivery
+   status (Meta), and compare platform leads with the client's record.
+5. Hour 72: summarise spend, results, issues and fixes in a short
+   note to the performance lead.
+6. Throughout: no edits in the first week unless a rule is breached
+   [S4]. Google "learning" lasts at most 7 days and is not
+   triggered by budget or creative edits [S19], but changes
+   still cloud reading.
+
+## Decision points (what is an emergency)
+
+- Spend above 130% of the daily cap, or any spend on a paused item:
+  pause and escalate.
+- Zero conversions after spend of 3 times target CPA with tracking
+  confirmed firing: do not panic; check the funnel (page, form, reply)
+  before touching bids [judgment].
+- Disapproval: go to [disapproval](disapproval.md).
+- Click-through very high with no sessions: check final URLs and invalid
+  traffic.
+- Wasteful search terms: add negatives right away; that is a safe
+  change.
+
+## What not to do
+
+- Raise budgets because the first day looked good.
+- Lower targets after one slow day.
+- Change creative, audience and bid on the same day.
+
+## Quality gate
+
+The 72-hour note exists with numbers and the next three actions.
+
+## Output
+
+72-hour note (short text) attached to the `campaign-build`; log lines
+in the change log.
+
+## Failure modes
+
+- Launching on a Friday evening with no one to watch.
+- Learning phase misread as failure.
+- Ramadan late-evening shift ignored: results come after midnight in
+  the first weeks.
+
+## Spend guardrail
+
+Daily caps from the plan; budget changes need sign-off in the first
+72 hours.
+
+## Effort
+
+Four short checks in three days; 30 minutes each.

@@ -1,0 +1,72 @@
+# Playbook: programmatic and display
+
+## Trigger
+
+A plan or client asks for display, video reach outside YouTube, or a
+demand-side platform buy.
+
+## Inputs
+
+`paid-media-plan`, `design-deliverable`, audience lists, brand-safety
+requirements.
+
+## Steps
+
+1. Decide whether it earns a place. It does when: reach is the goal and
+   search and social are saturated for the audience; a retargeting
+   pool above 5,000 people exists; or a premium publisher deal is
+   needed. It does not when monthly media is under AED 30,000, there is
+   no measurement of reach or lift, or conversion tracking is weak
+   [judgment].
+2. Start where the account already is: Google Display Network (very
+   wide reach across sites and apps) or Demand Gen before a separate
+   demand-side platform [S89]. A separate platform adds fees,
+   supply-path risk and reporting work.
+3. Viewability: Google counts a display ad viewable at 50% of pixels
+   for 1 second, large ads (242,500 pixels or more) at 30%, and
+   video at 50% for 2 seconds [S87][S103]. Buy on viewable
+   impressions; set a floor of 60% viewable [judgment].
+4. Supply path: buy only publishers with `ads.txt` and `sellers.json`
+   entries that name the seller; check the file on the publisher's
+   domain [S90]. No primary source lists UAE publishers; build
+   a vetted list by checking each domain [unverified].
+5. Brand safety: the industry body GARM ended in August 2024, so use
+   the client's own written exclusion list and platform controls
+   [S91].
+6. Frequency: cap per campaign; DV360 caps allow at most 30 days
+   [S88].
+7. Invalid traffic: set a placement review at day 7; exclude the
+   worst ([invalid traffic](../frameworks/invalid-traffic.md)).
+8. Measure with a holdout or geo test
+   ([incrementality](../frameworks/incrementality.md)); report
+   viewable reach, frequency and view-through separately from clicks.
+
+## Decision points
+
+- Retargeting display under AED 150 a day: use Demand Gen or Meta
+  retargeting instead.
+- Arabic publishers: confirm right-to-left creative renders; ask for
+  placement reports.
+
+## Quality gate
+
+Viewability floor, frequency cap, exclusion list and test design are in
+the plan before spend.
+
+## Output
+
+`campaign-build` block; line in `paid-media-plan`.
+
+## Failure modes
+
+- Cheap cost per thousand impressions with 30% invalid traffic.
+- Claiming view-through conversions as sales.
+- Apps and made-for-advertising sites eating the budget.
+
+## Spend guardrail
+
+Test budget of at most 10% of media; no scaling without a lift result.
+
+## Effort
+
+Half a day to plan; weekly placement review.

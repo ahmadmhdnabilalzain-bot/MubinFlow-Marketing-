@@ -1,0 +1,44 @@
+# Checklist: pre-launch
+
+Run before asking for go-live. Each line passes or fails on evidence;
+attach the evidence to the `campaign-build`. One fail means no launch.
+
+## Commercial
+
+- [ ] Break-even CPA and ROAS are written, with margin source.
+- [ ] Target CPA is at or under break-even CPA.
+- [ ] Daily and monthly caps are in the build and match the plan.
+- [ ] Billing is active, with a payment method that will not fail
+      mid-month (screenshot of status, no card number).
+
+## Tracking
+
+- [ ] Primary conversion fires once per real outcome in a test, with
+      the event seen in the platform's diagnostic view.
+- [ ] Server and browser events de-duplicate (test result attached).
+- [ ] Phone, WhatsApp and form results all reach a counted action.
+- [ ] Attribution settings recorded and equal to the plan.
+- [ ] Landing page loads in under 3 seconds on mobile data [judgment].
+
+## Build
+
+- [ ] Names follow the naming convention.
+- [ ] Locations, languages and schedule match the plan.
+- [ ] Every ad has a final URL with UTM and a working destination.
+- [ ] Copy matches the approved `copy-deliverable`; creative matches
+      the approved `design-deliverable`.
+- [ ] Negative keyword lists are attached where search is bought.
+- [ ] Brand and competitor terms are in their own campaigns.
+
+## Policy
+
+- [ ] Sector rules checked (clinic, property, finance, alcohol, tax).
+- [ ] Required approval or licence numbers are in the ad or page.
+- [ ] No personal-attribute targeting or wording.
+- [ ] Consent basis is recorded for any customer-list audience.
+
+## Control
+
+- [ ] Campaigns are uploaded paused; the unpause time is agreed.
+- [ ] Alert or daily check is scheduled for hours 4, 24 and 72.
+- [ ] Rollback is written: what to pause first, and who is told.
