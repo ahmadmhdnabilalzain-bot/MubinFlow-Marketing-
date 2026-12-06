@@ -2,6 +2,9 @@
 // refund, read a charge and verify a signed event. Charging and
 // refunding take the billing capability: only billing holds it.
 import type { MarketingBillingCapability } from "./capability";
+import type {
+  MarketingPaymentEvent, MarketingProviderCharge,
+} from "@payroll/contract";
 import type { MarketingAnswer } from "./common";
 
 /** Why Payments refused. */
@@ -15,24 +18,8 @@ export type MarketingPaymentsCode =
   | "client-mismatch" // the charge belongs to another client
   | "bad-signature"; // the event is not signed by the provider
 
-// contract: missing
-/** What the provider reports about a charge. */
-export type MarketingProviderCharge = {
-  providerRef: string;
-  client: string;
-  amount: string;
-  state: "pending" | "succeeded" | "failed" | "refunded";
-  refundedAmount: string;
-  at: string;
-};
-
-// contract: missing
-/** A provider's signed event, once verified. */
-export type MarketingPaymentEvent = {
-  id: string;
-  type: string;
-  providerRef?: string;
-};
+/** What the provider reports about a charge: the contract's record. */
+export type { MarketingProviderCharge } from "@payroll/contract";
 
 type R<T extends object> =
   Promise<MarketingAnswer<T, MarketingPaymentsCode>>;

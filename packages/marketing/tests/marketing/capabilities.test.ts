@@ -3,7 +3,7 @@ import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import type {
   MarketingAdapterCapability, MarketingBillingCapability,
-  MarketingWorkerCapability,
+  MarketingLinkCapability, MarketingWorkerCapability,
 } from "../../src/marketing";
 import * as pkg from "../../src/marketing";
 import { fx, uid } from "./kit";
@@ -23,9 +23,11 @@ describe("who may act", () => {
     const w: MarketingWorkerCapability = {};
     // @ts-expect-error nor a billing capability
     const b: MarketingBillingCapability = { billing: true };
+    // @ts-expect-error nor a link capability
+    const l: MarketingLinkCapability = { link: true };
     // @ts-expect-error nor an adapter capability
     const a: MarketingAdapterCapability = { purposes: ["platform-token"] };
-    expect([w, b, a]).toHaveLength(3);
+    expect([w, b, a, l]).toHaveLength(4);
   });
   it("does not let one kind of capability stand for another", () => {
     const host = pkg.marketingMemoryHost();
@@ -66,10 +68,24 @@ describe("who may act", () => {
         .test(readFileSync(f, "utf8"))).map((f) => relative(ROOT, f));
     expect(hits).toEqual(["src/marketing/ports/capability.ts"]);
   });
+  it("does not export a way to mint one from the package index", () => {
+    const names = Object.keys(pkg);
+    expect(names.filter((n) => /mint/i.test(n))).toEqual([]);
+    expect(names).toContain("marketingHolds");
+  });
+  it("mints once for each host, and refuses a second time", async () => {
+    const m = await import("../../src/marketing/ports/capability");
+    const owner = {};
+    const first = m.marketingMintCapabilities(owner, ["platform-token"]);
+    expect(first.ok).toBe(true);
+    expect(m.marketingMintCapabilities(owner, ["platform-token"]))
+      .toMatchObject({ ok: false, code: "already-minted" });
+    expect(m.marketingMintCapabilities({}, [])).toMatchObject({ ok: true });
+  });
   it("hands the host's capabilities only through `capabilities`", () => {
     const host = pkg.marketingMemoryHost();
     expect(Object.keys(host).sort()).toEqual(["capabilities", "ids",
-      "ports"]);
+      "ports", "test"]);
     const holds = JSON.stringify(host.ports);
     expect(holds).not.toContain("marketing-worker");
   });

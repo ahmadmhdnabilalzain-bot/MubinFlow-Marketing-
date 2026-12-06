@@ -1,21 +1,43 @@
 // The in-memory audit trail. Its storage is exposed only to tests,
-// through `tamper`, to prove that a change or a removal is seen.
+// through `test.tamper`, to prove that a change or a removal is seen.
 import {
-  MARKETING_AUDIT_ROOT, MarketingAuditEntry,
+  MARKETING_AUDIT_ROOT, MarketingAuditEntry, MarketingClientId,
 } from "@payroll/contract";
 import {
-  marketingAuditCheck, marketingAuditHash, marketingCopy, marketingOk,
-  marketingRefuse, type MarketingAudit,
+  marketingAuditCheck, marketingAuditHash, marketingCopy, marketingGuard,
+  marketingOk, marketingRefuse, type MarketingAudit,
 } from "../ports";
 
-/** The audit port and the raw trails, for tamper tests. */
-export interface MarketingMemoryAudit extends MarketingAudit {
+/** The raw storage of a trail, for tamper tests only. */
+export interface MarketingAuditHands {
   /** The raw storage of a client's trail; a test may change it. */
   tamper(client: string): MarketingAuditEntry[];
 }
 
+const TAKEN = ["who", "at", "kind", "refersTo"];
+
+/** Which refusal an input earns, if any: a client that is not this
+ * client first, then anything the trail does not take. */
+function refusal(client: string, input: unknown) {
+  if (!MarketingClientId.safeParse(client).success
+    || typeof input !== "object" || input === null
+    || Array.isArray(input)) {
+    return marketingRefuse("invalid-entry", "not an entry");
+  }
+  const own = input as Record<string, unknown>;
+  if ("client" in own && own.client !== client) {
+    return marketingRefuse("client-mismatch", "another client's entry");
+  }
+  const extra = Object.keys(own).filter((k) =>
+    !TAKEN.includes(k) && k !== "client");
+  return extra.length > 0
+    ? marketingRefuse("invalid-entry", "the trail takes only who, when, "
+      + "kind and what it refers to") : null;
+}
+
 /** Makes an empty audit. */
-export function marketingMemoryAudit(): MarketingMemoryAudit {
+export function marketingMemoryAudit():
+{ port: MarketingAudit; test: MarketingAuditHands } {
   const trails = new Map<string, MarketingAuditEntry[]>();
   // The last entry as written, kept apart from the trail itself, so
   // that a removal at the end shows too.
@@ -25,12 +47,13 @@ export function marketingMemoryAudit(): MarketingMemoryAudit {
     if (!t) trails.set(c, t = []);
     return t;
   };
-  return {
-    tamper: trail,
+  const port: MarketingAudit = {
     append: async (client, input) => {
-      const t = trail(client);
-      const last = t[t.length - 1];
-      const body = { client, seq: t.length + 1, ...input,
+      const bad = refusal(client, input);
+      if (bad) return bad;
+      const t = trail(client), last = t[t.length - 1];
+      const { who, at, kind, refersTo } = input;
+      const body = { client, seq: t.length + 1, who, at, kind, refersTo,
         previousHash: last ? last.hash : MARKETING_AUDIT_ROOT };
       const entry = { ...body, hash: marketingAuditHash(body) };
       const ok = MarketingAuditEntry.safeParse(entry);
@@ -41,9 +64,13 @@ export function marketingMemoryAudit(): MarketingMemoryAudit {
       heads.set(client, { seq: ok.data.seq, hash: ok.data.hash });
       return marketingOk({ entry: marketingCopy(ok.data) });
     },
-    list: async (client) =>
-      marketingOk({ entries: marketingCopy(trail(client)) }),
+    list: async (client) => MarketingClientId.safeParse(client).success
+      ? marketingOk({ entries: marketingCopy(trail(client)) })
+      : marketingRefuse("invalid-entry", "not a client"),
     verify: async (client) => {
+      if (!MarketingClientId.safeParse(client).success) {
+        return marketingRefuse("invalid-entry", "not a client");
+      }
       const t = trail(client), head = heads.get(client);
       const v = marketingAuditCheck(t, MARKETING_AUDIT_ROOT);
       const seq = head?.seq ?? 0;
@@ -55,4 +82,6 @@ export function marketingMemoryAudit(): MarketingMemoryAudit {
       return marketingOk({ verdict: v });
     },
   };
+  return { port: marketingGuard(port, "invalid-entry"),
+    test: { tamper: trail } };
 }

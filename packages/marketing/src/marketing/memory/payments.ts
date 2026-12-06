@@ -1,19 +1,26 @@
 // A scripted payment provider: charges succeed, fail or time out as
-// told, and no idempotency key acts twice. A timeout is a charge
-// made whose answer was lost: a retry with the key finds it.
+// told, and no idempotency key acts twice, even for calls made at the
+// same moment: the key is claimed before the act. A timeout is a
+// charge made whose answer was lost: a retry with the key finds it.
+// A declined charge may be tried again with the same key.
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { MarketingPositiveMoney } from "@payroll/contract";
 import {
-  marketingCopy, marketingHolds, marketingOk, marketingRefuse,
-  type MarketingClock, type MarketingPayments,
-  type MarketingPaymentsCode, type MarketingProviderCharge,
+  MarketingPaymentEvent, MarketingPositiveMoney, MarketingProviderCharge,
+} from "@payroll/contract";
+import {
+  marketingFilsToMoney, marketingMoneyToFils,
+} from "@payroll/engine/marketing";
+import {
+  marketingCopy, marketingGuard, marketingHolds, marketingOk,
+  marketingRefuse, type MarketingClock, type MarketingPayments,
+  type MarketingPaymentsCode,
 } from "../ports";
 
 /** What the next new charge does. */
 export type MarketingPaymentOutcome = "succeed" | "fail" | "timeout";
 
-/** The demo provider, with its script and a signer for events. */
-export interface MarketingDemoPayments extends MarketingPayments {
+/** The hands of the demo provider, for tests only. */
+export interface MarketingPaymentHands {
   /** Queues outcomes for the next new charges; default is succeed. */
   script(outcomes: MarketingPaymentOutcome[]): void;
   /** Signs an event as the provider would. */
@@ -22,23 +29,40 @@ export interface MarketingDemoPayments extends MarketingPayments {
   effects(): number;
 }
 
-const CARD_LIKE = (s: string) => (s.match(/\d/g) ?? []).length >= 12;
+type Charge = MarketingProviderCharge;
+type Memo = { code?: MarketingPaymentsCode; charge?: Charge;
+  keep: boolean; timedOut?: boolean };
+type Slot = { shape: string; done: Promise<Memo> };
+
+const digits = (s: string) => (s.match(/\d/g) ?? []).length;
+/** Text that could be a card number: eleven digits or more, however
+ * they are spaced. */
+const cardLike = (s: string) => digits(s) >= 11;
 const REF = /^[A-Za-z0-9_-]{4,80}$/;
-const KEY = /^.{8,120}$/;
-const cents = (m: string) => Math.round(Number(m) * 100);
-const money = (c: number) => (c / 100).toFixed(2);
+const text = (v: unknown): v is string => typeof v === "string";
 
-type Memo = { code?: MarketingPaymentsCode; charge?: MarketingProviderCharge;
-  shape: string };
+function check(...inputs: unknown[]) {
+  if (!inputs.every(text)) {
+    return marketingRefuse("invalid-input", "text was expected");
+  }
+  if ((inputs as string[]).some(cardLike)) {
+    return marketingRefuse("card-number-refused",
+      "only the provider's reference is kept, never a card number");
+  }
+  return null;
+}
 
-/** Makes a demo provider. */
+const keyOk = (k: unknown) => text(k) && k.length >= 8 && k.length <= 120;
+const bad = (m: string) => marketingRefuse("invalid-input", m);
+
+/** Makes a demo provider; `test` holds its hands. */
 export function marketingDemoPayments(clock: MarketingClock):
-MarketingDemoPayments {
+{ port: MarketingPayments; test: MarketingPaymentHands } {
   const secret = randomBytes(32);
   const queue: MarketingPaymentOutcome[] = [];
   const cards = new Map<string, string>();
-  const charges = new Map<string, MarketingProviderCharge>();
-  const memo = new Map<string, Memo>();
+  const charges = new Map<string, Charge>();
+  const slots = new Map<string, Slot>();
   let effects = 0, n = 0;
   const sign = (p: string) =>
     createHmac("sha256", secret).update(p).digest("hex");
@@ -46,40 +70,57 @@ MarketingDemoPayments {
     const t = await clock.now();
     return t.ok ? t.instant : "1970-01-01T00:00:00.000Z";
   };
+  const answer = (m: Memo, replay: boolean) =>
+    m.code && !(replay && m.timedOut)
+      ? marketingRefuse(m.code, `the provider said ${m.code}`)
+      : marketingOk({ charge: marketingCopy(m.charge!) });
   const once = async (client: string, key: string, shape: string,
     make: () => Promise<Memo>) => {
-    const k = `${client}|${key}`, old = memo.get(k);
+    const k = `${client}|${key}`, old = slots.get(k);
     if (old) {
-      if (old.shape !== shape) {
-        return marketingRefuse("invalid-input", "key used for another call");
-      }
-      return answer(old);
+      if (old.shape !== shape) return bad("the key was used for another call");
+      return answer(await old.done, true);
     }
-    const fresh = await make();
-    // After a timeout the charge exists: a retry finds it.
-    const { code, ...kept } = fresh;
-    memo.set(k, code === "timeout" ? { ...kept, shape }
-      : { ...fresh, shape });
-    return answer(fresh);
+    const done = make();
+    slots.set(k, { shape, done });
+    const m = await done;
+    if (!m.keep) slots.delete(k);
+    return answer(m, false);
   };
-  const answer = (m: Memo) => m.code
-    ? marketingRefuse(m.code, `the provider said ${m.code}`)
-    : marketingOk({ charge: marketingCopy(m.charge!) });
-  return {
-    script: (o) => { queue.push(...o); },
-    signEvent: sign,
-    effects: () => effects,
-    saveCard: async (client, { providerRef }) => {
-      if (typeof providerRef !== "string") {
-        return marketingRefuse("invalid-input", "a reference");
-      }
-      if (CARD_LIKE(providerRef)) {
-        return marketingRefuse("card-number-refused",
-          "only the provider's reference is kept, never a card number");
-      }
-      if (!REF.test(providerRef)) {
-        return marketingRefuse("invalid-input", "not a provider reference");
-      }
+  const charge = async (client: string,
+    i: { idempotencyKey: string; cardRef: string; amount: string }) =>
+    once(client, i.idempotencyKey, `c|${i.cardRef}|${i.amount}`,
+      async (): Promise<Memo> => {
+        const out = queue.shift() ?? "succeed";
+        if (out === "fail") return { code: "declined", keep: false };
+        effects++;
+        const ch = MarketingProviderCharge.parse({ client,
+          providerRef: `ch_${(++n).toString(36)}`, amount: i.amount,
+          state: "succeeded", refundedAmount: "0.00",
+          idempotencyKey: i.idempotencyKey, at: await at() });
+        charges.set(ch.providerRef, ch);
+        return out === "timeout"
+          ? { code: "timeout", charge: ch, keep: true, timedOut: true }
+          : { charge: ch, keep: true };
+      });
+  const refund = async (client: string, ch: Charge,
+    i: { idempotencyKey: string; providerRef: string; amount: string }) =>
+    once(client, i.idempotencyKey, `r|${i.providerRef}|${i.amount}`,
+      async (): Promise<Memo> => {
+        const have = marketingMoneyToFils(ch.amount)!;
+        const gone = marketingMoneyToFils(ch.refundedAmount)!;
+        const want = marketingMoneyToFils(i.amount)!;
+        if (want > have - gone) return { code: "invalid-input", keep: false };
+        effects++;
+        ch.refundedAmount = marketingFilsToMoney(gone + want)!;
+        if (gone + want === have) ch.state = "refunded";
+        return { charge: ch, keep: true };
+      });
+  const port: MarketingPayments = {
+    saveCard: async (client, input) => {
+      const x = check(input?.providerRef);
+      if (x) return x;
+      if (!REF.test(input.providerRef)) return bad("not a provider reference");
       const cardRef = `card_${(++n).toString(36)}`;
       cards.set(cardRef, client);
       return marketingOk({ cardRef });
@@ -88,55 +129,37 @@ MarketingDemoPayments {
       if (!marketingHolds(cap, "billing")) {
         return marketingRefuse("not-permitted", "billing alone charges");
       }
-      if (!KEY.test(i.idempotencyKey)
+      const x = check(i?.idempotencyKey, i?.cardRef);
+      if (x) return x;
+      if (!keyOk(i.idempotencyKey)
         || !MarketingPositiveMoney.safeParse(i.amount).success) {
-        return marketingRefuse("invalid-input", "key or amount");
+        return bad("key or amount");
       }
       if (cards.get(i.cardRef) !== client) {
         return marketingRefuse("not-found", "no such card for this client");
       }
-      return once(client, i.idempotencyKey, `c|${i.cardRef}|${i.amount}`,
-        async () => {
-          const out = queue.shift() ?? "succeed";
-          if (out === "fail") return { code: "declined", shape: "" };
-          effects++;
-          const ch: MarketingProviderCharge = { client,
-            providerRef: `ch_${(++n).toString(36)}`, amount: i.amount,
-            state: "succeeded", refundedAmount: "0.00", at: await at() };
-          charges.set(ch.providerRef, ch);
-          return out === "timeout" ? { code: "timeout", charge: ch, shape: "" }
-            : { charge: ch, shape: "" };
-        });
+      return charge(client, i);
     },
     refund: async (cap, client, i) => {
       if (!marketingHolds(cap, "billing")) {
         return marketingRefuse("not-permitted", "billing alone refunds");
       }
-      const ch = charges.get(i.providerRef);
-      if (!KEY.test(i.idempotencyKey)
+      const x = check(i?.idempotencyKey, i?.providerRef);
+      if (x) return x;
+      if (!keyOk(i.idempotencyKey)
         || !MarketingPositiveMoney.safeParse(i.amount).success) {
-        return marketingRefuse("invalid-input", "key or amount");
+        return bad("key or amount");
       }
+      const ch = charges.get(i.providerRef);
       if (!ch) return marketingRefuse("not-found", "no such charge");
       if (ch.client !== client) {
         return marketingRefuse("client-mismatch", "another client's charge");
       }
-      return once(client, i.idempotencyKey, `r|${i.providerRef}|${i.amount}`,
-        async () => {
-          const room = cents(ch.amount) - cents(ch.refundedAmount);
-          if (cents(i.amount) > room) {
-            return { code: "invalid-input", shape: "" };
-          }
-          effects++;
-          ch.refundedAmount = money(cents(ch.refundedAmount)
-            + cents(i.amount));
-          if (cents(ch.refundedAmount) === cents(ch.amount)) {
-            ch.state = "refunded";
-          }
-          return { charge: ch, shape: "" };
-        });
+      return refund(client, ch, i);
     },
     readCharge: async (client, ref) => {
+      const x = check(ref);
+      if (x) return x;
       const ch = charges.get(ref);
       if (!ch) return marketingRefuse("not-found", "no such charge");
       if (ch.client !== client) {
@@ -145,21 +168,21 @@ MarketingDemoPayments {
       return marketingOk({ charge: marketingCopy(ch) });
     },
     verifyEvent: async (payload, signature) => {
+      if (!text(payload) || !text(signature)) return bad("text was expected");
       const want = Buffer.from(sign(payload)), got = Buffer.from(signature);
       if (want.length !== got.length || !timingSafeEqual(want, got)) {
         return marketingRefuse("bad-signature", "not signed by the provider");
       }
       try {
-        const e = JSON.parse(payload) as Record<string, unknown>;
-        if (typeof e.id !== "string" || typeof e.type !== "string") {
-          return marketingRefuse("invalid-input", "not an event");
-        }
-        return marketingOk({ event: { id: e.id, type: e.type,
-          ...(typeof e.providerRef === "string"
-            ? { providerRef: e.providerRef } : {}) } });
+        const e = MarketingPaymentEvent.safeParse(
+          { ...JSON.parse(payload), verified: true });
+        return e.success ? marketingOk({ event: e.data }) : bad("not an event");
       } catch {
-        return marketingRefuse("invalid-input", "not an event");
+        return bad("not an event");
       }
     },
   };
+  return { port: marketingGuard(port, "invalid-input"),
+    test: { script: (o) => { queue.push(...o); }, signEvent: sign,
+      effects: () => effects } };
 }

@@ -9,21 +9,21 @@ const entry = (n: number) => ({ who: WHO, at: "2026-12-06T09:00:00.000Z",
 
 async function trail(n = 4) {
   const a = marketingMemoryAudit();
-  for (let i = 1; i <= n; i++) await a.append(A, entry(i));
+  for (let i = 1; i <= n; i++) await a.port.append(A, entry(i));
   return a;
 }
 const verdict = async (a: Awaited<ReturnType<typeof trail>>) =>
-  ((await a.verify(A)) as any).verdict;
+  ((await a.port.verify(A)) as any).verdict;
 
 describe("audit chain, tampered in the form's own storage", () => {
   it("sees an entry whose content was changed", async () => {
     const a = await trail();
-    a.tamper(A)[1]!.kind = "charge";
+    a.test.tamper(A)[1]!.kind = "charge";
     expect(await verdict(a)).toEqual({ intact: false, firstBroken: 2 });
   });
   it("sees a changed entry even when its hash is made again", async () => {
     const a = await trail();
-    const t = a.tamper(A);
+    const t = a.test.tamper(A);
     t[1] = { ...t[1]!, refersTo: [uid(99)], hash: "f".repeat(64) };
     expect(await verdict(a)).toEqual({ intact: false, firstBroken: 2 });
   });
@@ -31,20 +31,20 @@ describe("audit chain, tampered in the form's own storage", () => {
     async () => {
       for (const [at, first] of [[0, 1], [1, 2], [3, 4]] as const) {
         const a = await trail();
-        a.tamper(A).splice(at, 1);
+        a.test.tamper(A).splice(at, 1);
         expect(await verdict(a)).toEqual({ intact: false,
           firstBroken: first });
       }
     });
   it("sees an entry slipped in at the end", async () => {
     const a = await trail(2);
-    const t = a.tamper(A);
+    const t = a.test.tamper(A);
     t.push({ ...t[1]!, seq: 3, hash: "e".repeat(64) });
     expect((await verdict(a)).intact).toBe(false);
   });
   it("sees two entries swapped", async () => {
     const a = await trail();
-    const t = a.tamper(A);
+    const t = a.test.tamper(A);
     [t[1], t[2]] = [t[2]!, t[1]!];
     expect(await verdict(a)).toEqual({ intact: false, firstBroken: 2 });
   });

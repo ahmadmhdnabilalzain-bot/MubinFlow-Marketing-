@@ -1,11 +1,11 @@
 // One fixed demo rate, and it says so in its source.
 import {
-  marketingOk, marketingRefuse, type MarketingRates,
+  marketingGuard, marketingOk, marketingRefuse, type MarketingRates,
 } from "../ports";
 
 /** The demo rate: the dirham's fixed peg, labelled as a demo. */
 export function marketingDemoRates(): MarketingRates {
-  return {
+  const port: MarketingRates = {
     rateOn: async (date) => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)
         || Number.isNaN(Date.parse(date))) {
@@ -17,4 +17,5 @@ export function marketingDemoRates(): MarketingRates {
       } });
     },
   };
+  return marketingGuard(port, "invalid-date");
 }
