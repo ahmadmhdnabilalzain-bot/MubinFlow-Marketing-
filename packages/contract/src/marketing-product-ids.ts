@@ -77,6 +77,12 @@ export const MarketingSecretRef = z.string()
 export const MarketingFileRef = z.string().max(300)
   .regex(/^(?!\/)(?!.*\.\.)[a-z0-9_./-]+$/);
 
+/** An AED amount that may be negative (a margin or a difference), in
+ * the same decimal form as `Money` with an optional leading minus. */
+export const MarketingSignedMoney = z.string()
+  .regex(/^-?\d{1,9}\.\d{2}$/)
+  .refine((v) => v !== "-0.00", { message: "zero has no sign" });
+
 /** An amount of dirhams above zero. */
 export const MarketingPositiveMoney = Money.refine(
   (v) => Number(v) > 0, { message: "must be above zero" });

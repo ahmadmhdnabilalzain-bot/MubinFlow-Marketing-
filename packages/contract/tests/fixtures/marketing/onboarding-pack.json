@@ -105,10 +105,10 @@
         },
         "by": "2026-12-14"
       },
-      "kickoff": {
+      "setupWalkThrough": {
         "date": "2026-12-16",
         "time": "11:00",
-        "link": "`app.example/rimal-setup`"
+        "screenLink": "`app.example/rimal-setup`"
       },
       "accessRequestList": {
         "link": "`docs.example/rimal-access`",
@@ -152,7 +152,7 @@
         }
       ]
     },
-    "partBKickoffAgenda": {
+    "partBSetupWalkThrough": {
       "duration": {
         "value": 65,
         "unit": "minutes"

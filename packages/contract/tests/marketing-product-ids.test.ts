@@ -5,6 +5,7 @@ import {
   MarketingOperatorRelease,
   MarketingRate,
   MarketingSecretRef,
+  MarketingSignedMoney,
   marketingSameMoney,
 } from "../src/marketing-product-ids";
 import { MarketingOperatorSettings } from "../src/marketing-product-operator";
@@ -113,5 +114,15 @@ describe("operator settings", () => {
         number: "TRN1", rate });
       expect(issuePath(MarketingOperatorSettings, s)).toBe(null);
     }
+  });
+});
+describe("signed money", () => {
+  it.each(["0.00", "13.84", "-5.16", "-1.00", "999999999.99"])(
+    "accepts %s", (v) => expect(ok(MarketingSignedMoney, v)).toBe(true));
+  it.each(["-0.00", "+1.00", "1", "-1", "1.5", "--1.00", "1.000", "",
+    "-", "1,000.00", "abc"])(
+    "rejects %s", (v) => expect(ok(MarketingSignedMoney, v)).toBe(false));
+  it("rejects a number", () => {
+    expect(ok(MarketingSignedMoney, -5.16)).toBe(false);
   });
 });

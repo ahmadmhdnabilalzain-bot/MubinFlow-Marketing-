@@ -33,6 +33,7 @@ export const MarketingCostUnit = z.enum([
 const CostRow = z.strictObject({
   kind: MarketingContentKind,
   per: MarketingCostUnit,
+  defaultLength: z.number().int().min(1),
   typicalCost: MarketingUsdMicros,
   asOf: IsoDate,
   source: text(1, 300),
