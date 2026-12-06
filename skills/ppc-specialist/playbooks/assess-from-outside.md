@@ -1,0 +1,108 @@
+# Playbook: assess a new client from outside
+
+Trigger: the client brief is signed, a site address is known and no ad
+account has been shared. Output: `assessment-paid`
+([template](../templates/assessment-paid.md)), signed by the
+performance-lead. Worked case:
+[Daleel](../examples/daleel-assessment-paid.md).
+
+Inputs: `client-brief` (goal, budget band, markets, languages); the
+`site_look` tool on the client's own pages; the web search and fetch
+tools; the public ad libraries of the platforms. No account, no export,
+no pixel data.
+
+Paid media is judged from the inside, so this is the shortest
+assessment you write: say what the outside shows, then say plainly
+what only an account would show.
+
+## Steps
+
+1. Read the brief and compute the break-even cost per result from the
+   figures given at intake, on contribution
+   ([break-even](../frameworks/break-even.md)). Done when the figure is
+   in a `looked` row with `how` set to `given`, or you wrote "not
+   given" and put the missing figure in `needs`.
+2. Search the client's three money queries in each language, as a
+   customer would, on a phone view where the tool allows. Done when
+   each query has a `read` row: which adverts show, how many above the
+   organic results, who is bidding, what the adverts promise, whether
+   a map or shopping unit sits above them.
+3. Look at the page each rival advert leads to, and at the client's own
+   page for the same query, with `site_look` (desktop and mobile).
+   Done when each has a `seen` row for the first screen, the words on
+   buttons, the form fields and the phone or chat link.
+4. Search the public ad libraries for the client's name. Done when a
+   row says what was found or "nothing found on <date>"; an empty
+   library is not proof there is no account.
+5. Check what the page can support: a form or phone link to measure,
+   a page for each service, a language match between advert and page.
+   Done when each is graded.
+6. Grade each finding `observed`, `inferred` or `assumed` and set its
+   weight.
+7. Pick the three opportunities the client would feel first. Done when
+   each names the platform, the money query and what the customer sees.
+8. Write `notAssessed` from the fixed list, then add what else you
+   could not judge. Send to the performance-lead through the
+   [sign-off checklist](../checklists/sign-off.md).
+
+## What the outside can and cannot show
+
+Can show: who advertises on a query on the day you looked; their
+wording; where their pages lead; whether the client's page matches
+the intent; whether a number to ring and a form exist; the language
+of the page against the language of the query.
+
+Cannot show: the client's spend, history, quality scores, search terms,
+conversion tracking, audiences, budgets, disapprovals or the account
+structure. A tag on the page is not seen by `site_look`; do not say a
+pixel is installed or missing.
+
+## Decision rules
+
+- An advert position seen once is a sample of one auction at one
+  time. Write "on <date>, at <time>" and never "the client is
+  outbid".
+- Do not estimate a rival's spend or share. No outside tool measures
+  it; a vendor estimate is a guess [judgment].
+- If break-even cost per result is under what the market plausibly
+  charges on the queries read, say so as `inferred` and make "test a
+  narrow set of exact queries first" the opportunity, not "scale".
+- Where the page does not hold the intent of the query (a quote form
+  for an emergency query, English for an Arabic query), the
+  opportunity is the page first and the campaign second; ask the
+  CRO specialist's assessment for the same page before you spend.
+- For a regulated sector, no advert wording is drafted here; mark it
+  for the client's expert and [compliance](../../compliance/SKILL.md).
+
+## Never claim without access
+
+Cost per click, cost per result, return on spend, quality, share of
+voice, the existence or health of tracking, what an existing account
+wastes, any forecast. An inherited account is `given` at intake and
+its state is `notAssessed` until a connection exists.
+
+## Fixed `notAssessed` lines
+
+- Account structure, spend, search terms, negatives: needs read access
+  to the ad account.
+- Conversion tracking and call tracking: needs the tag manager or the
+  account's conversion list.
+- Audience and customer lists: needs the client's consented list.
+- Rival spend: no source; not assessed.
+- Return and cost per result: needs tracking and a month of data.
+
+## Quality gate
+
+Three or more findings; each `observed` one rests on a looked row; the
+break-even is given or its gap is named; no cost per click or return
+is stated as expected; each opportunity names `needs`.
+
+## Failure modes
+
+- A plan with budgets before the page is checked. Fix: page first.
+- One query in one language. Fix: both languages, three queries.
+- Treating an empty ad library as no account. Fix: say it proves
+  nothing.
+- A forecast "from the market". Fix: delete it.
+
+Effort: about two hours; six to eight looks. Stop at three opportunities.

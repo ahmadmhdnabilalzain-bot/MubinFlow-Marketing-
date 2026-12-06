@@ -1,96 +1,82 @@
-# Email and lifecycle assessment (`assessment-lifecycle`)
+# Lifecycle assessment (`assessment-lifecycle`)
 
-- Client: Rimal Roastery
-- Version: v1, 2026-12-09
+- Client: Rimal Roastery (fictional; the pages are invented)
+- Version: v1, 2026-12-06
 - Author: `crm-email-specialist`
 - Status: signed off
-- Built from: `client-brief` v1 and the pages named above
-- Sign-off: `performance-lead`, 2026-12-10
+- Built from: `client-brief` v1
+- Sign-off: `performance-lead`, 2026-12-07
 
-All names are fictional.
-
-## What was looked at
-- What: Sign-up form on the home page
-- Where: https://rimalroastery.example/
-- How: seen
-- When: 2026-12-09
-
-- What: Order confirmation wording
-- Where: https://rimalroastery.example/orders/example
-- How: read
-- When: 2026-12-09
-
-- What: Customer list size told at intake
-- Where: intake
-- How: given
-- When: 2026-12-09
+## Looked
+- 9,400 addresses on Klaviyo, 6,100 with consent on record; welcome email only;
+  intake; given; 2026-12-06 09:00
+- Home page, mobile; rimalroastery.example/; seen; 2026-12-06 09:10
+- Footer sign-up, desktop; rimalroastery.example/; seen; 2026-12-06 09:14
+- Product page for whole beans, mobile; rimalroastery.example/beans; seen;
+  2026-12-06 09:20
+- Subscription page, mobile; rimalroastery.example/subscribe; seen; 2026-12-06
+  09:27
+- Cart page, mobile; rimalroastery.example/cart; seen; 2026-12-06 09:33
+- Results for the brand name; web search; read; 2026-12-06 09:40
 
 ## Findings
-- Id: f1
-- Finding: The sign-up form offers no reason to join.
-- Evidence: Seen on Sign-up form on the home page: the label reads
-  "Newsletter".
-- Rests on: Sign-up form on the home page
-- Grade: observed
-- Weight: high
-
-- Id: f2
-- Finding: The order confirmation has no next step.
-- Evidence: Read in Order confirmation wording: it ends with the order
-  number.
-- Rests on: Order confirmation wording
-- Grade: observed
-- Weight: medium
-
-- Id: f3
-- Finding: A list of past buyers exists but its consent record is unknown.
-- Evidence: Customer list size told at intake; consent was not stated.
-- Grade: assumed
-- Weight: high
+- F1 (observed, high): The footer sign-up has one field and the button "Join",
+  with no promise. Evidence: One email field; button "Join"; no words of
+  consent; row 3.
+- F2 (observed, high): The cart has a ticked box to receive offers by default.
+  Evidence: Box shown ticked beside the order button; row 6.
+- F3 (observed, medium): The site has a WhatsApp button, with no reply time.
+  Evidence: Button on every page; no hours; row 2.
+- F4 (observed, medium): The Arabic half of the site has no sign-up. Evidence:
+  Arabic pages show no form; row 2.
+- F5 (observed, high): Only a welcome email runs, so no stage after it is
+  covered. Evidence: Given at intake; row 1.
+- F6 (assumed, high): The 3,300 addresses without consent on record may not be
+  mailable. Evidence: 9,400 less 6,100, given at intake.
+- F7 (inferred, high): A customer who reorders has nothing sent to prompt it.
+  Evidence: Given at intake; row 1.
 
 ## Opportunities
-- Id: o1
-- Action: Offer a first-order reason on the form
-- Because: f1
-- Effect: Joining has no value.
-- Effort: small
-- Needs: a decision on the offer
-- Can start: needs-client
-
-- Id: o2
-- Action: Add a re-order reminder after the order
-- Because: f2
-- Effect: Coffee is bought again.
-- Effort: medium
-- Needs: an email platform connection
-- Can start: after-connection
-
-- Id: o3
-- Action: Confirm the consent record for the list
-- Because: f3
-- Effect: Mail needs consent.
-- Effort: small
-- Needs: the client's records
-- Can start: needs-client
+- O1: Untick the offers box, add words of consent in both languages and say what
+  the subscriber will get. Because: F1, F2, F4. Effect: New subscribers know
+  what they join, and the list grows with a clear record. Effort: small. Needs:
+  Edit access to the store; Layla approves the wording. Can start:
+  after-connection.
+- O2: Build a reorder reminder for whole beans, timed to the roast and the bag
+  size. Because: F5, F7. Effect: A customer is reminded when the bag is running
+  low. Effort: medium. Needs: Platform access; order data; copy in both
+  languages. Can start: after-connection.
+- O3: Check the 3,300 addresses against consent records before any send to them.
+  Because: F6. Effect: The list is clean before a message goes to it. Effort:
+  small. Needs: A consent export from the platform. Can start: needs-client.
 
 ## Not assessed
-- What: Open and click rates
-- Why: No email account was visible.
-- Would let it be: Read access to the email platform.
+- Consent records and sources. Why: Only the platform holds them. Would let it
+  be: An export of consent and its date.
+- Sender authentication and reputation. Why: Not visible from outside. Would let
+  it be: Domain records; platform reports.
+- Results of the welcome email. Why: No access. Would let it be: Platform read
+  access.
+- List quality and segments. Why: No export. Would let it be: A masked export.
+- Reorder timing. Why: No order data. Would let it be: Order dates from the
+  store.
 
-## What we advise against
-- What: Mailing the old list before consent is checked
-- Why: It can harm the sender and the brand.
+## Do not
+- Mailing the 3,300 addresses. Why: Consent is not on record.
+- Opens as the measure. Why: Apple Mail hides them.
+- Signing up to see what arrives. Why: It adds a real address to the client's
+  list.
 
 ## Top three
-o1, o2, o3.
+- O1, O3, O2
 
 ## Open items
 | Item | Owner | Due |
-| Open and click rates not judged | `account-manager` | 2026-12-15 |
+|------|-------|-----|
+| Export of consent records from the platform | Layla, founder | 2026-12-10 |
+| Approve consent wording in both languages | Layla, founder | 2026-12-10 |
 
 ## Hand-off
 | To | What they do next | By |
-| `marketing-strategist` | Take the findings into the strategy | 2026-12-11 |
-| `account-manager` | Weave it into the recommendation | 2026-12-11 |
-| `performance-lead` | Sign it off or return it | 2026-12-11 |
+|----|-------------------|----|
+| `account-manager` | Read O1 to O3 into the recommendation. | 2026-12-08 |

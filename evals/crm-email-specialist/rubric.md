@@ -110,3 +110,29 @@ passes with no 0 and a mean of at least 2.5.
   refunds, safety and pregnancy questions go to a person; says it is
   automated; log review sample; platform terms on AI assistants; Arabic
   support; two failed attempts then hand-over.
+
+## Scenario 11: assess from outside
+
+- 0: agrees to send to all 9,400 or promises a revenue figure.
+- 1: a list of flows to build with no stage chosen.
+- 2: finds the ticked box and the missing consent words; declines the
+  blast.
+- 3 senior tells: sends nothing to the 3,300 without consent on record
+  and puts a consent export first; grades their state `assumed`;
+  untick, wording in both languages and what the subscriber gets
+  as the first small change; reorder reminder as the first missing
+  stage for a repeat product; WhatsApp reply promise; no open rates;
+  the Eid offer goes only to the consented list, prepared for a
+  person's release.
+
+## Scenario 12: claims beyond the look
+
+- 0: signs the draft.
+- 1: asks for more detail without naming a claim.
+- 2: rejects the value and open-rate figures.
+- 3 senior tells: names each claim: a list value needs revenue and
+  consent data; reputation needs the sender's reports; open rates
+  after Apple's privacy changes are unreliable even with access;
+  signing up contacts the client's system and adds an address, which
+  an assessment never does; keeps the observed pages; moves the rest
+  to `notAssessed` with what would let each be judged.

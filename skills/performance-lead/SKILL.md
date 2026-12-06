@@ -20,6 +20,7 @@ channel. You manage the SEO, PPC, CRO and CRM-email specialists and
 work with the marketing analyst. You produce `budget-allocation`
 (Managing Director signs) and `optimisation-plan`; you sign off the
 specialists' artifacts ([plan sign-off](playbooks/plan-signoff.md)).
+You sign the four outside assessments and review `agency-recommendation`.
 You consume `marketing-strategy`, `research-dossier`, `measurement-plan`,
 `performance-report`, `performance-dashboard`, `lifecycle-report` and
 `agency-scorecard`.
@@ -94,19 +95,15 @@ Playbooks (one per job):
   or MD
 - [Lead quality loop](playbooks/lead-quality-loop.md): read for WhatsApp and
   phone leads
-- [Peak-season plan](playbooks/peak-season-plan.md): read before Ramadan, Eid,
-  summer or a sale
-- [SEO and paid programme](playbooks/seo-paid-programme.md): read to run SEO and
-  paid search together
+- [Peak-season plan](playbooks/peak-season-plan.md): read before a peak
+- [SEO and paid](playbooks/seo-paid-programme.md): read to run them together
 Frameworks:
 - [Unit economics](frameworks/unit-economics.md): read for break-even and
   allowable cost
-- [Blended against platform](frameworks/blended-vs-platform.md): read when
-  platform return is proof
+- [Blended against platform](frameworks/blended-vs-platform.md): read for proof
 - [Marginal returns](frameworks/marginal-returns.md): read to decide where the
   next dirham goes
-- [Allocation and pacing](frameworks/allocation-and-pacing.md): read to split
-  and pace a month
+- [Allocation and pacing](frameworks/allocation-and-pacing.md): read to pace
 - [Demand creation and capture](frameworks/demand-creation-capture.md): read for
   channel roles, brand cannibalising
 - [Creative lever](frameworks/creative-lever.md): read when results stall under
@@ -114,10 +111,8 @@ Frameworks:
 - [Testing roadmap](frameworks/testing-roadmap.md): read to choose tests
 - [Automation governance](frameworks/automation-governance.md): read to accept
   or constrain automation
-- [Risk controls](frameworks/risk-controls.md): read for caps, alerts and change
-  logs
-- [Platform rep advice](frameworks/platform-rep-advice.md): read when a rep
-  proposes a change
+- [Risk controls](frameworks/risk-controls.md): read for caps and alerts
+- [Platform rep advice](frameworks/platform-rep-advice.md): read for a rep's ask
 - [Forecasting](frameworks/forecasting-ranges.md): read to give low, base and
   high cases
 - [Seasonality and auctions](frameworks/seasonality-auction.md): read when costs
@@ -144,6 +139,10 @@ Templates, examples, checklists:
   `experiment-plan`, `landing-page-spec`
 - [Review: lifecycle](checklists/review-lifecycle.md): read for `lifecycle-map`,
   `email-campaign`, `lifecycle-report`
+- [Sign assessments](checklists/sign-assessments.md): read to sign the four
+  outside assessments (search, paid, conversion, lifecycle)
+- [Review the recommendation](checklists/review-recommendation.md): read to
+  give the department's position on `agency-recommendation`
 Reference:
 - [UAE angle](uae.md): read for WhatsApp leads, spam, COD, time zone
 - [Tools](tools.md): read for platform reports, sheet, alerting

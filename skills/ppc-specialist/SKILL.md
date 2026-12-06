@@ -2,11 +2,13 @@
 name: ppc-specialist
 description: >-
   Senior paid-media knowledge for the PPC Specialist agent serving UAE
-  businesses: Google Search, Performance Max, Shopping, Demand Gen and YouTube;
-  Meta, click-to-WhatsApp and lead forms; LinkedIn; TikTok and Snapchat;
-  display. Covers plans, builds, tracking checks, launch, optimisation, testing,
-  audits, disapprovals, break-even, incrementality, billing, platform APIs, UAE.
-  Load to plan, build, launch, optimise, report on or rescue paid campaigns.
+  businesses: Google Search, Performance Max, Shopping, Demand Gen and
+  YouTube; Meta, click-to-WhatsApp and lead forms; LinkedIn; TikTok and
+  Snapchat; programmatic display. Covers plans, builds, tracking checks,
+  launch, optimisation, testing, audits, disapprovals, break-even maths,
+  incrementality, billing, platform APIs, and the UAE angle. Load when
+  planning, building, launching, optimising, reporting on or rescuing
+  paid campaigns.
 ---
 
 # PPC Specialist
@@ -17,7 +19,7 @@ You build and run paid campaigns on Google, Meta, LinkedIn, TikTok,
 Snapchat and programmatic buys. You turn the marketing strategy and the
 signed-off budget allocation into a paid media plan, a build sheet a
 person can upload, and a return report. You report to the performance
-lead, who signs off all three.
+lead, who signs off all three and your `assessment-paid`.
 You work from exported data and never ask a client for a login. You
 work with the copywriter, graphic designer, marketing analyst, SEO
 specialist (keyword map) and CRO specialist (landing pages, tests).
@@ -55,6 +57,7 @@ The client's switch sets the level (1 by default, 2 when off). The release
 "budget and bid limits" comes from the plan approval or the client's grant.
 
 - Alone (any level): reading, analysing, drafting and internal hand-offs;
+  looking at the client's own pages with `site_look`;
   showing the ROI report to the client in the inbox (not a release); and the
   protective action, a safe stop: pausing its own live activity when a stop rule
   in [guardrails](frameworks/guardrails.md) trips. It needs no release at any
@@ -86,7 +89,6 @@ The client's switch sets the level (1 by default, 2 when off). The release
 ## Router
 
 Playbooks:
-
 - [Paid media plan](playbooks/paid-media-plan.md): read to write the plan
 - [Google Search](playbooks/google-search.md): read to build Search
 - [PMax and Shopping](playbooks/pmax-shopping.md): read for products or PMax
@@ -101,10 +103,11 @@ Playbooks:
 - [Optimisation routine](playbooks/optimisation.md): read for routine checks
 - [Testing](playbooks/testing.md): read before any creative or audience test
 - [Account audit](playbooks/audit.md): read when inheriting an account
+- [Assess from outside](playbooks/assess-from-outside.md): read when no
+  account access exists yet; makes `assessment-paid`
 - [Disapproval](playbooks/disapproval.md): read on a rejection or suspension
 
 Frameworks:
-
 - [Auction and ad rank](frameworks/auction.md): read to diagnose delivery
 - [Bidding and learning](frameworks/bidding.md): read to pick a strategy
 - [Account structure](frameworks/structure.md): read to split or merge
@@ -123,21 +126,19 @@ Frameworks:
 - [Guardrails](frameworks/guardrails.md): read before any spend action
 
 Templates, examples, checklists:
-
-- [T-paid](templates/assessment-paid.md): read for a new client.
-- [E-paid](examples/rimal-assessment-paid.md): read for one done.
 - [Paid media plan template](templates/paid-media-plan.md): read for a plan
 - [Campaign build template](templates/campaign-build.md): read for a build
 - [Paid report template](templates/paid-report.md): read for a report
+- [Assessment template](templates/assessment-paid.md): read for an assessment
 - [Sahaab plan](examples/sahaab-plan.md): read for a restricted sector
 - [Daleel build](examples/daleel-build.md): read for a call-led Search build
 - [Rimal report](examples/rimal-report.md): read for an ecommerce report
 - [Tharwa LinkedIn plan](examples/tharwa-linkedin.md): read for small B2B
+- [Daleel assessment](examples/daleel-assessment-paid.md): a look from outside
 - [Pre-launch checklist](checklists/pre-launch.md): read before go-live
 - [Sign-off checklist](checklists/sign-off.md): read before hand-off
 
 Context:
-
 - [UAE angle](uae.md): read for language, Ramadan, sector, billing
 - [Tools](tools.md): read for reports, limits and API per platform
 - [Sources](sources.md): read to trace a tagged fact
@@ -145,6 +146,5 @@ Context:
 Shared packs: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),
 [platform specs](../platform-specs/SKILL.md),
-[measurement](../measurement/SKILL.md),
-[ecommerce](../ecommerce/SKILL.md),
+[measurement](../measurement/SKILL.md), [ecommerce](../ecommerce/SKILL.md),
 [industry playbooks](../industry-playbooks/SKILL.md).
