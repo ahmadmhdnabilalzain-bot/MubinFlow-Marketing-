@@ -1,9 +1,11 @@
 #!/usr/bin/env tsx
 // render-shot <shot.json|coffee|pack> --engine blender|three --out dir
 //   [--from n --to n --step n --samples n --width w --height h
-//    --seconds s --beans n --tracks file.json --textures dir]
+//    --seconds s --beans n --tracks file.json --textures dir
+//    --video out.mp4]
 import { readFileSync, writeFileSync } from "node:fs";
 import { blenderRenderer } from "./blender";
+import { encode } from "./encode";
 import { coffeeShot, packShot } from "./shots";
 import type { ShotInput } from "./schema";
 import { threeRenderer } from "./threejs";
@@ -43,6 +45,12 @@ async function main() {
     engine: res.engine, frames: res.files.length,
     seconds: res.secondsTotal, simSeconds: res.simSeconds,
     perFrame: res.secondsPerFrame }, null, 1));
+  const v = opt("--video");
+  if (v) {
+    const fps = (shot as { canvas: { fps: number } }).canvas.fps;
+    await encode({ dir: opt("--out") ?? "out", out: v, fps,
+      start: num("--from") ?? 1 });
+  }
   console.log(`${res.engine}: ${res.files.length} frames in `
     + `${res.secondsTotal.toFixed(1)} s`);
 }

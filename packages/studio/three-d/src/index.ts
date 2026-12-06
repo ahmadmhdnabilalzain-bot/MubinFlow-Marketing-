@@ -9,3 +9,4 @@ export * from "./frames";
 export * from "./blender";
 export * from "./threejs";
 export * from "./sim-rapier";
+export * from "./encode";
