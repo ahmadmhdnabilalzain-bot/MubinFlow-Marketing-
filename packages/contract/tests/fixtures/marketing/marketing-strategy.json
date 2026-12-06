@@ -1,0 +1,403 @@
+{
+  "_from": "skills/marketing-strategist/examples/strategy-sahaab-clinic.md",
+  "envelope": {
+    "artifact": "marketing-strategy",
+    "client": "Sahaab Skin Clinic",
+    "version": 1,
+    "date": "2026-12-06",
+    "author": "marketing-strategist",
+    "status": "in-review",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      },
+      {
+        "artifact": "measurement-plan",
+        "version": 1
+      },
+      {
+        "artifact": "research-dossier",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Lodge regulator approval for ads",
+        "owner": "Faisal, Dr Reem",
+        "due": "2027-01-08"
+      },
+      {
+        "item": "Meta lead ads wait for approval",
+        "owner": "performance-lead"
+      },
+      {
+        "item": "Doctor availability for content",
+        "owner": "Dr Reem",
+        "due": "2027-01-15"
+      },
+      {
+        "item": "Tracking live before any spend",
+        "owner": "marketing-analyst",
+        "due": "2027-01-22"
+      },
+      {
+        "item": "Review velocity: 212 towards 350",
+        "owner": "Faisal",
+        "due": "2027-04-05"
+      },
+      {
+        "item": "Ceiling: base misses by AED 3",
+        "owner": "account-manager",
+        "due": "2027-02-15"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "creative-director",
+        "next": "Review brand direction (2)",
+        "by": "2026-12-10"
+      },
+      {
+        "to": "performance-lead",
+        "next": "Review channel plan (3, 5)",
+        "by": "2026-12-10"
+      },
+      {
+        "to": "marketing-analyst",
+        "next": "KPI tree to events: plan v2",
+        "by": "2026-12-14"
+      },
+      {
+        "to": "copywriter",
+        "next": "Draft Arabic and English copy",
+        "by": "2026-12-21"
+      }
+    ]
+  },
+  "body": {
+    "pageOne": {
+      "situation": {
+        "$join": [
+          "55 consultations a month; goal 95 within six months at no more than",
+          " AED 260 per booked consultation; media AED 25,000 a month. The cei",
+          "ling is blended: all media spend divided by all booked consultation",
+          "s, paid and non-paid. At 95 bookings that is AED 263; the ceiling n",
+          "eeds 97 (25,000 / 260 = 96.2), so the base case misses it by AED 3 ",
+          "and the response-speed test is how the plan closes the gap."
+        ]
+      },
+      "diagnosis": {
+        "$join": [
+          "Demand exists but three leaks waste it. Conversion tracking counts ",
+          "page views only, so spend cannot be steered. The site is slow on mo",
+          "bile and English only, while Arabic-speaking women search in Arabic",
+          ". Phone and WhatsApp enquiries are answered by hand with no speed r",
+          "ule. Reviews (4.3 from 212) trail what the best local clinics show.",
+          " [judgment]"
+        ]
+      },
+      "guidingPolicy": {
+        "$join": [
+          "Capture treatment-intent search in Arabic and English first, conver",
+          "t it with fast doctor-led replies and proof, and add reach only thr",
+          "ough educational content that the medical director has signed and t",
+          "he regulator allows. We will not run outcome promises or broad awar",
+          "eness spend in the first 90 days, and no before-and-after imagery u",
+          "ntil it is approved and consented, per the compliance pack."
+        ]
+      },
+      "actions": [
+        {
+          "what": "Booking and call tracking by day 21"
+        },
+        {
+          "what": {
+            "$join": [
+              "Mobile site speed fix and Arabic landing pages for the top thre",
+              "e treatments"
+            ]
+          }
+        },
+        {
+          "what": {
+            "$join": [
+              "A response rule: reply within 5 minutes in opening hours, Whats",
+              "App booking"
+            ]
+          }
+        },
+        {
+          "what": "Review drive from 212 towards 350 in 90 days"
+        },
+        {
+          "what": "Search campaigns, then Meta lead ads after approval"
+        }
+      ],
+      "targets": {
+        "$join": [
+          "Month 6 floor 70, target 95, stretch 110 booked consultations; show",
+          "-up at least 80%."
+        ]
+      },
+      "budgetAndFirst30Days": {
+        "$join": [
+          "AED 25,000: see below. First 30 days: tracking, pages, response rul",
+          "e, approvals started."
+        ]
+      }
+    },
+    "objectives": {
+      "businessGoal": {
+        "$join": [
+          "New patient consultations, 55 to 95 a month by month 6. Value: firs",
+          "t visit AED 650, twelve-month patient value AED 4,200, so AED 260 p",
+          "er booking is acceptable on lifetime value; the ceiling is a cash-d",
+          "iscipline rule, not a value limit."
+        ]
+      },
+      "kpis": [
+        {
+          "name": "Booked consultations",
+          "role": "lagging",
+          "unit": "count",
+          "baseline": 55,
+          "floor": 70,
+          "target": 95,
+          "stretch": 110,
+          "basis": "Booked consultations = qualified enquiries x booking rate"
+        },
+        {
+          "name": "Qualified enquiries per week",
+          "role": "leading",
+          "unit": "count",
+          "baseline": null,
+          "floor": null,
+          "target": 55,
+          "stretch": null,
+          "basis": {
+            "$join": [
+              "Baseline unknown: measure by day 21; planning value 55 a week a",
+              "t maturity [judgment]"
+            ]
+          }
+        },
+        {
+          "name": "Cost per booked consultation",
+          "role": "guardrail",
+          "unit": "aed",
+          "baseline": null,
+          "floor": null,
+          "target": 260,
+          "stretch": null,
+          "basis": {
+            "$join": [
+              "At most AED 260 by month 6; months 1 to 3 allowed AED 320 while",
+              " calibrating"
+            ]
+          }
+        },
+        {
+          "name": "Show-up rate",
+          "role": "guardrail",
+          "unit": "percent",
+          "baseline": 72,
+          "floor": null,
+          "target": 80,
+          "stretch": null,
+          "basis": "Raised from the current 72% to at least 80%"
+        },
+        {
+          "name": "Claims rejected by the medical director",
+          "role": "guardrail",
+          "unit": "count",
+          "baseline": null,
+          "floor": null,
+          "target": 0,
+          "stretch": null,
+          "basis": "No claim rejected by the medical director"
+        }
+      ]
+    },
+    "audience": {
+      "segments": [
+        {
+          "name": "Women 24 to 45 in Dubai with a dated trigger",
+          "kind": "target",
+          "reason": "Event, season change, persistent acne or pigmentation"
+        },
+        {
+          "name": "Men, for laser hair removal",
+          "kind": "target",
+          "reason": "Secondary: grow as a test"
+        }
+      ],
+      "positioning": {
+        "$join": [
+          "Entry points: \"before a wedding\", \"after summer\", \"acne that w",
+          "ill not clear\", \"a doctor, not a salon\".\nPositioning: for women",
+          " who want visible skin results without gimmicks, Sahaab is the doct",
+          "or-led clinic in Jumeirah where Dr Reem's team plans treatment with",
+          " a clear timeline and price. Proof: doctor qualifications, review c",
+          "ount and rating, consultation process."
+        ]
+      },
+      "languageApproach": {
+        "$join": [
+          "Arabic headline (with gloss): \"رعاية بشرة بإشراف طبيب\" (\"skin ca",
+          "re under a doctor's supervision\"). Tone is set by the Creative Dir",
+          "ector."
+        ]
+      },
+      "claimsRegister": {
+        "$join": [
+          "No outcome promises and no superlatives; no before-and-after images",
+          " until approved and consented, per the compliance pack (healthcare ",
+          "advertising file; images are conditioned there, not banned, and any",
+          " stricter rule here is the agency's [judgment]). Healthcare adverti",
+          "sing needs the regulator's approval before it runs and the medical ",
+          "director signs content. Dubai's health regulator's standards requir",
+          "e the medical director to approve social content using the facility",
+          " name and restrict words like \"the best\" [S16]."
+        ]
+      }
+    },
+    "journeyChannelPlan": {
+      "channels": [
+        {
+          "channel": "Search",
+          "job": {
+            "$join": [
+              "Capture treatment and \"clinic near me\" intent, Arabic and Eng",
+              "lish"
+            ]
+          },
+          "budget": "12500.00"
+        },
+        {
+          "channel": "Meta lead and click ads",
+          "job": {
+            "$join": [
+              "Convert warm interest with approved educational creative, no re",
+              "sults imagery; from day 45 after approval"
+            ]
+          },
+          "budget": "5500.00"
+        },
+        {
+          "channel": "Educational reach",
+          "job": "Build entry points with doctor video and boosted organic",
+          "budget": "3500.00"
+        },
+        {
+          "channel": "Business Profile and reviews",
+          "job": "Trust and local capture; staff time",
+          "budget": null
+        },
+        {
+          "channel": "WhatsApp recall",
+          "job": {
+            "$join": [
+              "Recall existing patients (laser sessions, programme renewals); ",
+              "tools and templates"
+            ]
+          },
+          "budget": "1500.00"
+        },
+        {
+          "channel": "Tests",
+          "job": "Arabic versus English landing pages; entry-consult offer",
+          "budget": "2000.00"
+        }
+      ],
+      "rejected": [
+        {
+          "channel": "TikTok",
+          "reason": "Audience and claim risk against budget"
+        },
+        {
+          "channel": "Display"
+        }
+      ]
+    },
+    "brandActivation": {
+      "activationPercent": 70,
+      "brandPercent": 30,
+      "reasoning": {
+        "$join": [
+          "Activation-heavy at about 70/30 because search demand exists and th",
+          "e tight geography caps reach spend; the reach line is held at 14% t",
+          "o build trust before the doctor-led content scales [judgment]. Evid",
+          "ence for the general split is UK award data and does not decide thi",
+          "s case [S29]."
+        ]
+      }
+    },
+    "budgetForecast": {
+      "scenarios": [
+        {
+          "name": "base",
+          "result": 95,
+          "costPerResult": "263.00"
+        },
+        {
+          "name": "pessimistic",
+          "result": 72,
+          "costPerResult": "347.00"
+        },
+        {
+          "name": "optimistic",
+          "result": 112,
+          "costPerResult": "223.00"
+        }
+      ],
+      "workings": {
+        "$join": [
+          "Base month 6 forecast:\n- Search: AED 12,500 / CPC AED 7 = about 1,",
+          "790 clicks [judgment: range 5 to 12]; enquiry rate 7% = 125 enquiri",
+          "es; booking rate 45% = 56 bookings; AED 223 each.\n- Meta: AED 5,50",
+          "0 / lead cost AED 70 = 79 leads; 22% book = 17.\n- Retention: 8 rec",
+          "alled bookings. Reviews, referrals, direct: 14.\n- Base total: 56 +",
+          " 17 + 8 + 14 = 95 bookings; blended AED 263. Pessimistic: search CP",
+          "C AED 10 gives 1,250 clicks, 88 enquiries and 33 bookings at 38%; w",
+          "ith Meta 17, retention 8 and other 14 the total is 72 (AED 347). Op",
+          "timistic: CPC AED 6 gives 2,083 clicks, 146 enquiries and 73 bookin",
+          "gs at 50%; plus 17, 8 and 14 is 112 (AED 223).\nUnit economics, on ",
+          "contribution (method and worked example: measurement pack, unit eco",
+          "nomics file). Booked to patient = 0.72 x 0.48 = 34.6%. At AED 263 p",
+          "er booking the cost per new patient is 263 / 0.3456 = AED 761 (the ",
+          "measurement pack shows AED 752 at the AED 260 ceiling). Twelve-mont",
+          "h contribution per patient is 4,200 x 60% = AED 2,520, using treatm",
+          "ent margin as contribution [assumption], so a new patient returns a",
+          "bout 3.3 times the media cost.\n\"Pays for itself\" is meant per at",
+          "tended consultation: media AED 365 (263 / 0.72) against first-visit",
+          " contribution of AED 390 (650 x 60%), also on treatment margin. It ",
+          "is not per buyer: per buyer the cost is AED 761, recovered over the",
+          " twelve months, not at the first visit.\n95 bookings give about 68 ",
+          "attendees and 33 treatment buyers a month. Lifting show-up to 80% a",
+          "dds 8 attendees and about 4 buyers at no extra media cost; it is th",
+          "e cheapest lever."
+        ]
+      },
+      "bindingConstraint": {
+        "$join": [
+          "Enquiry-to-booking rate and response speed; five points on it acros",
+          "s 125 search enquiries and 79 Meta leads adds about 10 bookings"
+        ]
+      }
+    },
+    "testAgenda": {
+      "tests": [
+        {
+          "name": "Response within 5 minutes versus current",
+          "metric": "Booking rate",
+          "duration": "Two weeks"
+        },
+        {
+          "name": "Entry consultation with transparent price versus standard"
+        }
+      ]
+    }
+  }
+}

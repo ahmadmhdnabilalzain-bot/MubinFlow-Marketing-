@@ -88,3 +88,59 @@ test('CLI exits 1 and names file and line, 0 when clean', () => {
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+function cli(root) {
+  return spawnSync(process.execPath, [SCRIPT, '--root', root],
+    { encoding: 'utf8' });
+}
+
+test('docs and protocol are checked, docs/direction is not', () => {
+  const root = tempRoot();
+  try {
+    const long = `${'a'.repeat(81)}\n`;
+    put(root, 'docs/direction/words.md', long);
+    assert.equal(cli(root).status, 0);
+    put(root, 'docs/standards/s.md', long);
+    const docs = cli(root);
+    assert.equal(docs.status, 1);
+    assert.match(docs.stderr, /docs\/standards\/s\.md:1 exceeds/);
+    assert.doesNotMatch(docs.stderr, /direction/);
+    fs.rmSync(path.join(root, 'docs/standards'), { recursive: true });
+    put(root, 'protocol/p.md', long);
+    assert.match(cli(root).stderr, /protocol\/p\.md:1 exceeds/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('Markdown and JSON files at the repository root are checked', () => {
+  const root = tempRoot();
+  try {
+    const long = `${'a'.repeat(81)}\n`;
+    put(root, 'notes.txt', long);
+    put(root, 'pnpm-lock.yaml', long);
+    assert.equal(cli(root).status, 0);
+    put(root, 'HANDOVER.md', long);
+    put(root, 'package.json', `{"a": "${'b'.repeat(90)}"}\n`);
+    const bad = cli(root);
+    assert.equal(bad.status, 1);
+    assert.match(bad.stderr, /^HANDOVER\.md:1 exceeds/m);
+    assert.match(bad.stderr, /^package\.json:1 exceeds/m);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('listFiles skips a directory the caller names', () => {
+  const root = tempRoot();
+  try {
+    put(root, 'a/keep.md', 'x');
+    put(root, 'a/skip/no.md', 'x');
+    const skip = (abs) => abs.endsWith(path.join('a', 'skip'));
+    const names = listFiles(path.join(root, 'a'), skip).map((f) =>
+      path.relative(root, f));
+    assert.deepEqual(names, [path.join('a', 'keep.md')]);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
