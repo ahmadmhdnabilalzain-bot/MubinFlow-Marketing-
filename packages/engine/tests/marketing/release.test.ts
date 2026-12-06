@@ -11,6 +11,11 @@ import type {
 } from "@payroll/contract";
 import { marketingDecideAction } from "../../src/marketing/release";
 import type { MarketingActionRequest } from "../../src/marketing/release";
+import {
+  MARKETING_ITEM_WORDS,
+  MARKETING_PLATFORM_WORDS,
+  marketingKindStates,
+} from "../../src/marketing/standing-cover";
 import { record as kitRecord, spendFacts } from "./outward-kit";
 
 type Class = {
@@ -19,6 +24,9 @@ type Class = {
   standing: MarketingStandingReleaseId | null;
 };
 const classes: readonly Class[] = MARKETING_ACTION_CLASSES;
+const lacking = (c: Class) => (c.kind === "public" || c.kind === "paid")
+  && (!marketingKindStates(c.standing, MARKETING_PLATFORM_WORDS)
+    || !marketingKindStates(c.standing, MARKETING_ITEM_WORDS));
 const cls = (pred: (c: Class) => boolean) => classes.find(pred)!;
 const TODAY = "2026-12-20";
 const CLIENT = "test-client";
@@ -253,6 +261,9 @@ describe("every class, every level, its owner", () => {
         } else if (cell === "person") {
           expect(code(withRec), c.id).toBe("needs-person");
           expect(code(bare)).toBe("needs-person");
+        } else if (lacking(c)) {
+          expect(code(bare), c.id).toBe("policy-fault");
+          expect(code(withRec), c.id).toBe("policy-fault");
         } else {
           expect(code(bare)).toBe("no-record");
           expect(code(withRec), c.id + level).toBe("ok");

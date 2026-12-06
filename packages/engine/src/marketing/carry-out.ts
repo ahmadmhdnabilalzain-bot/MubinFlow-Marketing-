@@ -4,14 +4,16 @@ import {
   MarketingAction,
   MarketingNeverId,
   MarketingRelease,
+  MarketingStandingUsage as UsageShape,
   Timestamp,
 } from "@payroll/contract";
 import type {
   MarketingReleasePerson,
   MarketingStandingUsage,
 } from "@payroll/contract";
-import { marketingFils, marketingMoneyOf, marketingSpendCheck }
+import { marketingFilsOf, marketingMoneyFrom, marketingSpendCheck }
   from "./spend";
+import { MarketingSpendFactsShape } from "./spend";
 import type { MarketingSpendFacts } from "./spend";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
@@ -41,7 +43,25 @@ export type MarketingCarryCode = (typeof MARKETING_CARRY_CODES)[number];
 
 const Flags = z.array(z.strictObject({ id: MarketingNeverId,
   raisedAt: Timestamp }));
-const Dates = z.object({ at: Timestamp, withdrawnAt: Timestamp.optional() });
+/** What a release must look like to be judged at all: its dates are
+ * real; whether its signer is a person is judged release by release. */
+const ReleaseDoor = z.looseObject({
+  id: z.string(),
+  client: z.string(),
+  at: Timestamp,
+  withdrawnAt: Timestamp.optional(),
+  personKind: z.string(),
+  by: z.looseObject({ role: z.string() }),
+  actions: z.array(z.looseObject({ action: z.string(),
+    payloadHash: z.string() })),
+});
+const CarryDoor = z.object({
+  action: MarketingAction,
+  facts: z.looseObject({}),
+  flags: Flags,
+  releases: z.array(ReleaseDoor),
+});
+const SpendOptional = MarketingSpendFactsShape.optional();
 
 /** A stored action, today's facts, the flags raised and the releases. */
 export type MarketingCarryInput = {
@@ -49,7 +69,8 @@ export type MarketingCarryInput = {
   /** Today's facts. The platform, item, Arabic flag and amount are the
    * stored action's own. */
   facts: Omit<MarketingActionRequest, "action" | "agent" | "client"
-    | "flags" | "platform" | "item" | "arabic" | "amount">;
+    | "flags" | "platform" | "item" | "arabic" | "amount"
+    | "clientReleasedPiece">;
   flags: readonly { id: MarketingNeverId; raisedAt: string }[];
   releases: readonly MarketingRelease[];
 };
@@ -104,59 +125,76 @@ function byRelease(i: MarketingCarryInput,
     persons };
 }
 
-function datesValid(i: MarketingCarryInput): boolean {
-  return Flags.safeParse(i.flags).success && i.releases.every((r) =>
-    Dates.safeParse(r).success);
-}
-
 /** The spend check on a paid action carried out by a person's release. */
-function spendRefusal(i: MarketingCarryInput):
+function spendRefusal(a: MarketingAction,
+  spend: MarketingSpendFacts | undefined):
   MarketingRefusal<MarketingCarryCode> | null {
-  const c = MARKETING_ACTION_CLASSES.find((x) => x.id === i.action.classId);
-  const f = i.facts;
-  const amount = i.action.amount;
-  if (c?.kind !== "paid" || amount === undefined || !f.spend) return null;
-  const s = marketingSpendCheck({ ...f.spend, amount, self: i.action.id });
+  const c = MARKETING_ACTION_CLASSES.find((x) => x.id === a.classId);
+  if (c?.kind !== "paid" || a.amount === undefined) return null;
+  if (spend === undefined) {
+    return no("invalid-request", "A paid action needs the spend facts.");
+  }
+  const s = marketingSpendCheck({ ...spend, amount: a.amount, self: a.id });
   return s.ok ? null : no(s.code === "above-budget" ? "above-budget"
     : "invalid-request", s.message);
 }
 
+/** True when a client's release, not withdrawn, names the piece the
+ * action's item points to (an action of that id in the release). */
+function pieceReleased(a: MarketingAction,
+  releases: readonly unknown[]): boolean {
+  const piece = a.item?.type === "piece" ? a.item.id : undefined;
+  return piece !== undefined && releases.some((raw) => {
+    const r = MarketingRelease.safeParse(raw);
+    return r.success && r.data.personKind === "client"
+      && r.data.by.role === "client-owner" && r.data.client === a.client
+      && r.data.withdrawnAt === undefined
+      && r.data.actions.some((x) => x.action === piece);
+  });
+}
+
+const bad = (m: string) => no("invalid-request", m);
+
 /** Decides if one stored action may be carried out now, and on what.
  *
- * It judges one action against the usage and spend facts it is given.
- * The host must judge one action at a time and write that action's
- * amount and count into the record's usage (and its amount into the
- * committed spend) before judging the next; judging several against
- * one snapshot lets each pass the cap alone. Use
- * `marketingMayCarryOutBatch` for several at once. */
+ * The whole input is parsed first; anything malformed, spend facts of
+ * a paid action included, is `invalid-request`. It judges one action
+ * against the usage and spend facts it is given. The host must judge
+ * one action at a time and write that action's amount and count into
+ * the record's usage (and its amount into the committed spend) before
+ * judging the next; judging several against one snapshot lets each
+ * pass the cap alone. Use `marketingMayCarryOutBatch` for several. */
 export function marketingMayCarryOut(
   input: MarketingCarryInput,
 ): MarketingCarryAnswer {
-  const a = MarketingAction.safeParse(input.action);
-  if (!a.success || !datesValid(input)) {
-    return no("invalid-request", "The action or a date is not valid.");
-  }
-  if (!OPEN.includes(a.data.state)) {
+  const d = CarryDoor.safeParse(input);
+  const sp = d.success ? SpendOptional.safeParse(d.data.facts.spend)
+    : undefined;
+  if (!d.success || !sp?.success) return bad("The input is not valid.");
+  const x = d.data.action;
+  if (!OPEN.includes(x.state)) {
     return no("action-closed", "The action is already closed.");
   }
-  const own = input.facts.spend && { ...input.facts.spend,
-    actions: input.facts.spend.actions.filter((x) => x.id !== a.data.id) };
-  const x = a.data;
-  const d = marketingDecideAction({
-    ...input.facts, ...(own ? { spend: own } : {}),
+  const own = sp.data && { ...sp.data,
+    actions: sp.data.actions.filter((y) => y.id !== x.id) };
+  const dec = marketingDecideAction({
+    ...d.data.facts, ...(own ? { spend: own } : {}),
     ...(x.platform ? { platform: x.platform } : {}),
     ...(x.item ? { item: x.item.id } : {}),
     ...(x.carriesArabic === undefined ? {} : { arabic: x.carriesArabic }),
     ...(x.amount ? { amount: x.amount } : {}),
-    action: a.data.classId, agent: a.data.agent,
-    client: a.data.client, flags: input.flags.map((f) => f.id),
-  });
-  if (d.ok) return { ok: true, via: "decision", basis: d.basis };
-  if (!marketingAsksPerson(d.code as MarketingReleaseCode)) {
-    return no(d.code, d.message);
+    clientReleasedPiece: pieceReleased(x, d.data.releases),
+    action: x.classId, agent: x.agent, client: x.client,
+    flags: d.data.flags.map((f) => f.id),
+  } as unknown as MarketingActionRequest);
+  if (dec.ok) return { ok: true, via: "decision", basis: dec.basis };
+  if (!marketingAsksPerson(dec.code as MarketingReleaseCode)) {
+    return no(dec.code, dec.message);
   }
-  const out = byRelease({ ...input, action: a.data }, d.persons ?? ["client"]);
-  return out.ok ? spendRefusal(input) ?? out : out;
+  const out = byRelease({ action: x, facts: input.facts,
+    flags: d.data.flags, releases: d.data.releases as never },
+  dec.persons ?? ["client"]);
+  return out.ok ? spendRefusal(x, sp.data) ?? out : out;
 }
 
 /** What a batch judges: the actions, the usage once and the spend. */
@@ -173,28 +211,34 @@ export type MarketingBatchAnswer =
     usage: MarketingStandingUsage[] }
   | MarketingRefusal<MarketingCarryCode>;
 
+const BatchDoor = z.object({
+  items: z.array(CarryDoor),
+  usage: z.array(UsageShape),
+  spend: SpendOptional,
+});
+
 function bump(u: MarketingStandingUsage, amount: string | undefined,
   day: string): MarketingStandingUsage {
   const days = u.actionsPerDay.filter((d) => d.day !== day);
   const was = u.actionsPerDay.filter((d) => d.day === day)
     .reduce((n, d) => n + d.count, 0);
-  return { ...u, amountSpent: marketingMoneyOf(marketingFils(u.amountSpent)
-    + marketingFils(amount ?? "0.00")),
+  return { ...u, amountSpent: marketingMoneyFrom(marketingFilsOf(
+    u.amountSpent) + marketingFilsOf(amount ?? "0.00")),
   actionsPerDay: [...days, { day, count: was + 1 }] };
 }
 
 type Running = { usage: Map<string, MarketingStandingUsage>;
   spend: MarketingSpendFacts | undefined };
+type Item = z.infer<typeof CarryDoor>;
 
 /** Adds an allowed action's amount and count to the running totals. */
-function record(run: Running, item: MarketingBatchInput["items"][number],
-  answer: MarketingCarryAnswer): void {
-  const rec = item.facts.record;
+function record(run: Running, item: Item, answer: MarketingCarryAnswer) {
+  const rec = (item.facts as { record?: { id: string } }).record;
+  const today = (item.facts as { today: string }).today;
   const amount = item.action.amount;
   if (answer.ok && answer.via === "decision" && answer.basis === "standing"
     && rec && run.usage.has(rec.id)) {
-    run.usage.set(rec.id, bump(run.usage.get(rec.id)!, amount,
-      item.facts.today));
+    run.usage.set(rec.id, bump(run.usage.get(rec.id)!, amount, today));
   }
   const paid = MARKETING_ACTION_CLASSES.find((x) =>
     x.id === item.action.classId)?.kind === "paid";
@@ -207,23 +251,27 @@ function record(run: Running, item: MarketingBatchInput["items"][number],
 /** Judges several actions in order from one usage snapshot, adding
  * each allowed action's amount and count to a running usage (per
  * record and per day) and its amount to the committed spend before the
- * next. `spend.actions` must leave out the batch's own actions. */
+ * next. `spend.actions` must leave out the batch's own actions. The
+ * whole input is parsed first: one bad item, date or fact refuses the
+ * whole batch (`invalid-request`). */
 export function marketingMayCarryOutBatch(
   input: MarketingBatchInput,
 ): MarketingBatchAnswer {
-  const ids = input.items.map((i) => i.action?.id);
+  const d = BatchDoor.safeParse(input);
+  if (!d.success) return bad("The batch is not valid.");
+  const ids = d.data.items.map((i) => i.action.id);
   if (new Set(ids).size !== ids.length) {
-    return no("invalid-request", "An action appears twice in the batch.");
+    return bad("An action appears twice in the batch.");
   }
-  const run: Running = { usage: new Map(input.usage.map((u) =>
-    [u.record, u])), spend: input.spend && { ...input.spend,
-    actions: input.spend.actions.filter((x) => !ids.includes(x.id)) } };
+  const run: Running = { usage: new Map(d.data.usage.map((u) =>
+    [u.record, u])), spend: d.data.spend && { ...d.data.spend,
+    actions: d.data.spend.actions.filter((x) => !ids.includes(x.id)) } };
   const results: { action: string; answer: MarketingCarryAnswer }[] = [];
-  for (const item of input.items) {
-    const rec = item.facts.record;
+  for (const item of d.data.items) {
+    const rec = (item.facts as { record?: { id: string } }).record;
     const answer = marketingMayCarryOut({ ...item, facts: { ...item.facts,
       ...(rec && run.usage.has(rec.id) ? { usage: run.usage.get(rec.id)! }
-        : {}), ...(run.spend ? { spend: run.spend } : {}) } });
+        : {}), ...(run.spend ? { spend: run.spend } : {}) } } as never);
     results.push({ action: item.action.id, answer });
     record(run, item, answer);
   }

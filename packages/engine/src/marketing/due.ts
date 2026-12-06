@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   IsoDate,
+  MARKETING_ACTION_CLASSES,
   MarketingAction,
   MarketingClientId,
   MarketingConnectionState,
@@ -12,8 +13,9 @@ import {
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 import {
-  marketingFils,
-  marketingMoneyOf,
+  MarketingSpendFactsShape,
+  marketingFilsOf,
+  marketingMoneyFrom,
   marketingSpendCheck,
 } from "./spend";
 import type { MarketingSpendFacts } from "./spend";
@@ -30,6 +32,7 @@ export const MARKETING_HELD_CODES = [
   "daily-limit",
   "shared-quota",
   "record-limit",
+  "usage-wrong-period",
   "above-budget",
 ] as const;
 /** A reason a due action is held back. */
@@ -67,7 +70,7 @@ const Input = z.strictObject({
     at: Timestamp,
   })),
   usage: z.array(MarketingStandingUsage).optional(),
-  spend: z.unknown().optional(),
+  spend: MarketingSpendFactsShape.optional(),
 });
 
 /** The time, the stored actions and the limits the host knows.
@@ -104,6 +107,7 @@ const MESSAGES: Record<MarketingHeldCode, string> = {
   "daily-limit": "The platform's limit for the day is reached.",
   "shared-quota": "The shared quota is used up for now.",
   "record-limit": "A limit of the standing release is reached.",
+  "usage-wrong-period": "The usage given is of another period.",
   "above-budget": "The boosting budget would be passed.",
 };
 const time = (t: string) => Date.parse(t);
@@ -158,13 +162,14 @@ function recordBlock(it: Item, today: string, run: Running):
     return it.action.allowedBy.by === "standing" ? "record-limit" : null;
   }
   const u = run.usage.get(rec.id);
-  const fils = marketingFils(it.amount ?? "0.00");
-  const spent = u ? marketingFils(u.amountSpent) : 0;
+  const fils = marketingFilsOf(it.amount ?? "0.00");
+  const spent = u ? marketingFilsOf(u.amountSpent) : 0;
   const count = (u?.actionsPerDay ?? []).filter((d) => d.day === today)
     .reduce((n, d) => n + d.count, 0);
   const noUsage = !u || u.record !== rec.id || u.client !== rec.client;
+  if (u && u.period !== today.slice(0, 7)) return "usage-wrong-period";
   const over = (cap?: string, n = fils) => cap !== undefined
-    && n > marketingFils(cap);
+    && n > marketingFilsOf(cap);
   const bad = (rec.budgetCap !== undefined || rec.perDay !== undefined)
     && noUsage;
   return bad || over(rec.perActionCap) || over(rec.budgetCap, spent + fils)
@@ -190,8 +195,8 @@ function accept(it: Item, today: string, run: Running) {
   if (u) {
     const was = u.actionsPerDay.filter((d) => d.day === today)
       .reduce((n, d) => n + d.count, 0);
-    run.usage.set(u.record, { ...u, amountSpent: marketingMoneyOf(
-      marketingFils(u.amountSpent) + marketingFils(it.amount ?? "0.00")),
+    run.usage.set(u.record, { ...u, amountSpent: marketingMoneyFrom(
+      marketingFilsOf(u.amountSpent) + marketingFilsOf(it.amount ?? "0.00")),
     actionsPerDay: [...u.actionsPerDay.filter((d) => d.day !== today),
       { day: today, count: was + 1 }] });
   }
@@ -211,10 +216,11 @@ export function marketingDue(input: MarketingDueInput): MarketingDueAnswer {
   if (new Set(ids).size !== ids.length) {
     return bad("An action is listed twice.");
   }
-  const spend = p.spend as MarketingSpendFacts | undefined;
-  if (p.actions.some((a) => a.amount !== undefined) && !spend) {
-    return bad("An amount needs the spend facts.");
-  }
+  const spend = p.spend;
+  const paid = p.actions.some((a) => a.amount !== undefined
+    || MARKETING_ACTION_CLASSES.find((c) => c.id === a.classId)?.kind
+    === "paid");
+  if (paid && !spend) return bad("A paid action needs the spend facts.");
   const run: Running = { used: new Map(),
     shared: new Map(p.shared.map((s) => [s.platform, s.remaining])),
     usage: new Map((p.usage ?? []).map((u) => [u.record, u])),

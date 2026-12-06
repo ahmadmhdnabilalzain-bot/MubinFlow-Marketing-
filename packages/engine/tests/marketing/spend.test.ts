@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import {
   marketingFils,
-  marketingMoneyOf,
+  marketingMoneyFrom,
   marketingSpendCheck,
 } from "../../src/marketing/spend";
 import type { MarketingSpendInput } from "../../src/marketing/spend";
@@ -21,13 +21,13 @@ describe("money in whole fils", () => {
   it("converts both ways", () => {
     expect(marketingFils("12.34")).toBe(1234);
     expect(marketingFils("0.05")).toBe(5);
-    expect(marketingMoneyOf(1234)).toBe("12.34");
-    expect(marketingMoneyOf(5)).toBe("0.05");
-    expect(marketingMoneyOf(100000)).toBe("1000.00");
+    expect(marketingMoneyFrom(1234)).toBe("12.34");
+    expect(marketingMoneyFrom(5)).toBe("0.05");
+    expect(marketingMoneyFrom(100000)).toBe("1000.00");
   });
   it("round-trips every amount", () => {
     fc.assert(fc.property(fc.integer({ min: 0, max: 99_999_999_999 }),
-      (n) => marketingFils(marketingMoneyOf(n)) === n));
+      (n) => marketingFils(marketingMoneyFrom(n)) === n));
   });
 });
 
@@ -98,12 +98,12 @@ describe("however the spend is split", () => {
         let spent = 0;
         const actions: Open[] = [];
         parts.forEach((p, n) => {
-          const r = marketingSpendCheck({ amount: marketingMoneyOf(p),
-            budget: marketingMoneyOf(budget), campaigns: [],
+          const r = marketingSpendCheck({ amount: marketingMoneyFrom(p),
+            budget: marketingMoneyFrom(budget), campaigns: [],
             actions });
           if (r.ok) {
             spent += p;
-            actions.push(stored(n + 1, marketingMoneyOf(p)));
+            actions.push(stored(n + 1, marketingMoneyFrom(p)));
             expect(marketingFils(r.remaining)).toBe(budget - spent);
           }
           expect(spent).toBeLessThanOrEqual(budget);

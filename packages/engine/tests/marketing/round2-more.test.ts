@@ -133,7 +133,7 @@ describe("7. standing releases and a switch", () => {
     if (!r1.ok) throw new Error(r1.message);
     const all = [...first, ...r1.issue];
     const r2 = marketingOnSwitch({ plan, from: 1, to: 2,
-      today: "2026-12-11", records: all, usage: [] });
+      today: "2026-12-11", records: all, usage: spent(all) });
     if (!r2.ok) throw new Error(r2.message);
     for (const n of r2.issue) {
       expect(all.map((o) => o.id)).not.toContain(n.id);

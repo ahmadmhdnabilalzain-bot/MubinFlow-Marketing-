@@ -1,4 +1,4 @@
-import { MarketingAgentId } from "@payroll/contract";
+import { MARKETING_LIFECYCLE, MarketingAgentId } from "@payroll/contract";
 import { marketingApprovalRequired } from "./common";
 import { marketingStandingCovers } from "./standing-cover";
 import { badDate, done, no, wrongStatus } from "./status-core";
@@ -48,10 +48,14 @@ function carried(c: Ctx, m: Release): Out | null {
     "The release is dated before the client approval it carries.") : null;
 }
 
-/** The row's `waivedBy` list, or a test's facts: absent means none. */
-function waived(c: Ctx): readonly string[] | undefined {
-  type Has = { waivedBy?: readonly string[] };
-  return (c.facts as Has).waivedBy ?? (c.row as Has).waivedBy;
+/** The standing kinds that waive this document: the data's own list
+ * from the lifecycle row, narrowed (never widened) by the facts. */
+function waived(c: Ctx): readonly string[] {
+  const rows = MARKETING_LIFECYCLE as unknown as Record<string,
+    { waivedBy?: readonly string[] }>;
+  const own = rows[c.env.artifact]?.waivedBy ?? [];
+  const narrow = c.facts.waivedBy;
+  return narrow === undefined ? own : own.filter((k) => narrow.includes(k));
 }
 
 /** The standing release a release names must be a live one of the client. */

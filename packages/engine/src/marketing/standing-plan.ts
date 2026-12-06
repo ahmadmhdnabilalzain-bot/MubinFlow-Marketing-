@@ -1,5 +1,8 @@
+import { z } from "zod";
 import {
   IsoDate,
+  MarketingStandingUsage as UsageShape,
+  Money,
   MARKETING_ACTION_CLASSES,
   MARKETING_SCREENS,
   MARKETING_STANDING_RELEASES,
@@ -13,7 +16,7 @@ import type {
 } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
-import { marketingFils, marketingMoneyOf } from "./spend";
+import { marketingFilsOf, marketingMoneyFrom } from "./spend";
 
 /** Every reason a plan's standing releases cannot be made. */
 export const MARKETING_PLAN_CODES = [
@@ -34,6 +37,26 @@ export const MARKETING_SKIP_CODES = [
 ] as const;
 /** A reason one standing release is not created. */
 export type MarketingSkipCode = (typeof MARKETING_SKIP_CODES)[number];
+
+const Level = z.union([z.literal(0), z.literal(1), z.literal(2)]);
+const PlanDoor = z.object({
+  approval: MarketingPlanApproval,
+  replies: z.enum(["client", "agents"]).nullable(),
+  level: Level,
+  stated: z.record(z.string(), z.record(z.string(), z.string())).optional(),
+  releasedBy: z.object({ name: z.string(), role: z.string() }).optional(),
+  releasedOn: IsoDate,
+  existing: z.array(z.object({ id: z.string() })).optional(),
+  spent: z.record(z.string(), Money).optional(),
+});
+const SwitchDoor = z.object({
+  plan: PlanDoor.omit({ level: true, releasedOn: true }),
+  from: Level,
+  to: Level,
+  today: IsoDate,
+  records: z.array(MarketingStandingRelease),
+  usage: z.array(UsageShape).optional(),
+});
 
 /** What a plan approval creates: the approval, the setting, the level. */
 export type MarketingPlanStandingInput = {
@@ -99,13 +122,13 @@ function build(i: MarketingPlanStandingInput, kind: string, ver: number,
     states[w] = i.stated?.[k.id]?.[w]
       ?? `As stated in ${k.basedOn} version ${ver}.`;
   }
-  const left = marketingFils(a.budgets.boostingAndOthers)
-    - marketingFils(i.spent?.[k.id] ?? "0.00");
+  const left = marketingFilsOf(a.budgets.boostingAndOthers)
+    - marketingFilsOf(i.spent?.[k.id] ?? "0.00");
   return {
     id: recordId(i, k.id), kind: k.id, client: a.client,
     owner: k.owner, basedOn: { artifact: k.basedOn!, version: ver },
     states,
-    ...(isPaid(k.id) ? { limits: { budgetCap: marketingMoneyOf(
+    ...(isPaid(k.id) ? { limits: { budgetCap: marketingMoneyFrom(
       Math.max(0, left)) } } : {}),
     level: i.level as 1 | 2, start: dates.start, end: dates.end,
     releasedBy: i.releasedBy ?? { name: a.approvedBy.name,
@@ -131,21 +154,24 @@ function skip(i: MarketingPlanStandingInput, kind: string, over: boolean):
     return why("base-document-missing",
       `The plan does not hold a ${k.basedOn}.`);
   }
-  return isPaid(k.id) && marketingFils(a.budgets.boostingAndOthers) === 0
+  return isPaid(k.id) && marketingFilsOf(a.budgets.boostingAndOthers) === 0
     ? why("no-boosting-budget", "The boosting budget is zero.") : null;
 }
 
-/** The standing releases a plan approval creates, and those it does not. */
+/** The standing releases a plan approval creates, and those it does not.
+ * The whole input is parsed first (`invalid-request`). Each paid record
+ * carries the whole boosting budget as its cap: three of 500.00 against
+ * one 500.00 budget is safe only because every paid decision also
+ * passes the shared spend check. */
 export function marketingStandingFromPlan(
   input: MarketingPlanStandingInput,
 ): MarketingPlanStandingAnswer {
-  const p = MarketingPlanApproval.safeParse(input.approval);
-  const date = (d: string | undefined) => IsoDate.safeParse(d).success;
-  if (!p.success || ![0, 1, 2].includes(input.level)
-    || !date(input.releasedOn)) {
+  const p = PlanDoor.safeParse(input);
+  if (!p.success) {
     return marketingRefuse("invalid-request", "The plan is not valid.");
   }
-  const approval = p.data;
+  const approval = p.data.approval;
+  input = p.data as unknown as MarketingPlanStandingInput;
   const on = input.releasedOn;
   const first = `${approval.period}-01`;
   const dates = { start: on > first ? on : first,
@@ -189,34 +215,62 @@ function ended(r: MarketingStandingRelease, to: 0 | 1 | 2): boolean {
   return r.status === "active" && r.level > to;
 }
 
-/** When the level changes: ends what is too high, issues what is new. */
+function periodPaid(records: readonly MarketingStandingRelease[],
+  client: string, period: string): MarketingStandingRelease[] {
+  const first = `${period}-01`;
+  return records.filter((r) => r.client === client && isPaid(r.kind)
+    && r.start <= lastDay(period) && r.end >= first);
+}
+
+/** The money spent this period under each paid kind, from the usage of
+ * every paid record of the period, ended or active; null when the
+ * usage of any of them is not given. */
+function carried(i: z.infer<typeof SwitchDoor>, need: string[]):
+  Record<string, string> | null {
+  const a = i.plan.approval;
+  const spent: Record<string, string> = { ...i.plan.spent };
+  for (const r of periodPaid(i.records, a.client, a.period)) {
+    const u = (i.usage ?? []).find((x) => x.record === r.id
+      && x.client === r.client && x.period === a.period);
+    if (!u) {
+      if (need.includes(r.kind) || need.includes("*")) return null;
+      continue;
+    }
+    spent[r.kind] = marketingMoneyFrom(marketingFilsOf(
+      spent[r.kind] ?? "0.00") + marketingFilsOf(u.amountSpent));
+  }
+  return spent;
+}
+
+/** When the level changes: ends what is too high, issues what is new.
+ * The whole input is parsed first (`invalid-request`). The caller
+ * passes the usage of EVERY paid record of the period, ended or
+ * active; one that is missing is refused (`usage-missing`), so money
+ * already spent is never reset by a second switch. When the level is
+ * unchanged only the active records above it end. */
 export function marketingOnSwitch(
   input: MarketingSwitchInput,
 ): MarketingSwitchAnswer {
-  const { records, to, today, plan } = input;
-  if (!IsoDate.safeParse(today).success) {
-    return marketingRefuse("invalid-request", "The date is not valid.");
+  const d = SwitchDoor.safeParse(input);
+  if (!d.success) {
+    return marketingRefuse("invalid-request", "The input is not valid.");
   }
-  if (input.from === to) return { ok: true, end: [], issue: [], skipped: [] };
+  const { records, to, today, plan } = d.data;
   const end = records.filter((r) => ended(r, to)).map((r) => r.id);
-  const gone = records.filter((r) => ended(r, to));
-  const spent: Record<string, string> = { ...plan.spent };
-  for (const g of gone.filter((x) => isPaid(x.kind))) {
-    const u = (input.usage ?? []).find((x) => x.record === g.id
-      && x.client === g.client && x.period === plan.approval.period);
-    if (!u) {
-      return marketingRefuse("usage-missing",
-        "What was spent under an ended paid record is not given.");
-    }
-    spent[g.kind] = marketingMoneyOf(marketingFils(spent[g.kind] ?? "0.00")
-      + marketingFils(u.amountSpent));
+  const issuing = to > 0 && d.data.from !== to;
+  const need = issuing ? ["*"] : records.filter((r) => ended(r, to))
+    .map((r) => r.kind);
+  const spent = carried(d.data, need);
+  if (!spent) {
+    return marketingRefuse("usage-missing",
+      "What was spent under a paid record of the period is not given.");
   }
-  if (to === 0) return { ok: true, end, issue: [], skipped: [] };
+  if (!issuing) return { ok: true, end, issue: [], skipped: [] };
   const kept = records.filter((r) => r.status === "active" && r.level <= to
     && r.client === plan.approval.client && r.start <= today
     && r.end >= today);
   const made = marketingStandingFromPlan({ ...plan, level: to,
-    releasedOn: today, spent, existing: records });
+    releasedOn: today, spent, existing: records } as never);
   if (!made.ok) return made;
   return { ok: true, end, skipped: made.skipped, issue: made.create
     .filter((r) => !kept.some((k) => k.kind === r.kind)) };

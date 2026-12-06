@@ -17,15 +17,31 @@ export const MARKETING_SPEND_CODES = [
 /** A reason the spend check refuses. */
 export type MarketingSpendCode = (typeof MARKETING_SPEND_CODES)[number];
 
-/** Dirhams as a string to whole fils: "12.34" is 1234. */
-export function marketingFils(money: string): number {
+/** Dirhams as a string to whole fils: "12.34" is 1234. Input already
+ * known to be a `Money` string; use `marketingFils` for anything else. */
+export function marketingFilsOf(money: string): number {
   return Number(money.replace(".", ""));
 }
 
-/** Whole fils to dirhams as a string: 1234 is "12.34". */
-export function marketingMoneyOf(fils: number): string {
+/** Dirhams as a string to whole fils, or null when it is not a `Money`
+ * string ("abc", "-5.00", 12). */
+export function marketingFils(money: unknown): number | null {
+  return Money.safeParse(money).success
+    ? marketingFilsOf(money as string) : null;
+}
+
+/** Whole fils to dirhams as a string: 1234 is "12.34"; null when it is
+ * not a whole, safe, non-negative number of fils. */
+export function marketingMoneyOf(fils: unknown): string | null {
+  if (typeof fils !== "number" || !Number.isSafeInteger(fils) || fils < 0
+    || fils > 99_999_999_999) return null;
   const whole = Math.floor(fils / 100);
   return `${whole}.${String(fils - whole * 100).padStart(2, "0")}`;
+}
+
+/** Fils to dirhams for a sum already known to be a valid amount. */
+export function marketingMoneyFrom(fils: number): string {
+  return marketingMoneyOf(fils) ?? "0.00";
 }
 
 const Campaign = z.looseObject({
@@ -40,13 +56,16 @@ const Stored = z.looseObject({
   campaign: Id.optional(),
   item: z.looseObject({ type: z.string(), id: z.string() }).optional(),
 });
-const Input = z.strictObject({
-  amount: Money,
+/** The facts of the period, parsed at every door that takes them. */
+export const MarketingSpendFactsShape = z.object({
   budget: Money,
   period: MarketingPeriod.optional(),
   campaigns: z.array(Campaign),
   actions: z.array(Stored),
   entries: z.array(MarketingSpendEntry).optional(),
+});
+const Input = MarketingSpendFactsShape.extend({
+  amount: Money,
   self: Id.optional(),
 });
 
@@ -90,7 +109,7 @@ function enforcedTotals(i: Parsed): Map<string, number> {
   const totals = new Map<string, number>();
   for (const c of i.campaigns) {
     if (!c.totalEnforced) continue;
-    const t = marketingFils(c.total);
+    const t = marketingFilsOf(c.total);
     totals.set(c.id, Math.max(totals.get(c.id) ?? 0, t));
   }
   return totals;
@@ -109,7 +128,7 @@ function actionFils(i: Parsed, enforced: Map<string, number>): number {
       && (enforced.has(camp) || reported.has(camp));
     if (a.amount !== undefined && (OPEN.includes(a.state)
       || (a.state === "done" && !inside))) {
-      sum += marketingFils(a.amount);
+      sum += marketingFilsOf(a.amount);
     }
   }
   return sum;
@@ -119,7 +138,7 @@ function committedFils(i: Parsed): number {
   const enforced = enforcedTotals(i);
   const totals = [...enforced.values()].reduce((a, b) => a + b, 0);
   const reported = (i.entries ?? []).filter((e) => !enforced.has(e.campaign))
-    .reduce((n, e) => n + marketingFils(e.aed), 0);
+    .reduce((n, e) => n + marketingFilsOf(e.aed), 0);
   return totals + actionFils(i, enforced) + reported;
 }
 
@@ -135,13 +154,13 @@ export function marketingSpendCheck(input: MarketingSpendInput):
     e.period !== p.data.period);
   if (wrong) return bad("A spend entry is of another period.");
   const committed = committedFils(p.data);
-  const left = marketingFils(p.data.budget) - committed;
-  const after = left - marketingFils(p.data.amount);
+  const left = marketingFilsOf(p.data.budget) - committed;
+  const after = left - marketingFilsOf(p.data.amount);
   if (after < 0) {
     return { ...marketingRefuse("above-budget" as const,
       "The amount would take the spend past the boosting budget."),
-    remaining: marketingMoneyOf(Math.max(0, left)) };
+    remaining: marketingMoneyFrom(Math.max(0, left)) };
   }
-  return { ok: true, committed: marketingMoneyOf(committed),
-    remaining: marketingMoneyOf(after) };
+  return { ok: true, committed: marketingMoneyFrom(committed),
+    remaining: marketingMoneyFrom(after) };
 }

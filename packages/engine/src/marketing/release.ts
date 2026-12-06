@@ -17,16 +17,21 @@ import type {
   MarketingReleasePerson,
   MarketingStandingRelease,
 } from "@payroll/contract";
-import { marketingSpendCheck } from "./spend";
+import { MarketingSpendFactsShape, marketingSpendCheck } from "./spend";
 import type { MarketingSpendFacts } from "./spend";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
-import { MARKETING_FIT_CODES, marketingRecordFits } from "./standing-cover";
+import {
+  MARKETING_FIT_CODES,
+  MARKETING_ITEM_WORDS,
+  MARKETING_PLATFORM_WORDS,
+  marketingKindStates,
+  marketingRecordFits,
+} from "./standing-cover";
 import type { MarketingActionClass } from "./standing-cover";
 
 /** Every reason an action needs a person, or is not the agent's. */
 export const MARKETING_RELEASE_CODES = [
-  "invalid-request",
   "unknown-class",
   "not-in-product",
   "not-owner",
@@ -96,7 +101,7 @@ const RequestShape = z.object({
   usage: MarketingStandingUsage.optional(),
   holds: z.array(MarketingPlatformId).optional(),
   totalEnforced: z.boolean().optional(),
-  spend: z.unknown().optional(),
+  spend: MarketingSpendFactsShape.optional(),
   arabic: z.boolean().optional(),
   arabicCheck: z.boolean().optional(),
   clientReleasedPiece: z.boolean().optional(),
@@ -132,9 +137,16 @@ function cellOf(c: MarketingActionClass, level: 0 | 1 | 2) {
   return level === 0 ? c.level0 : level === 1 ? c.level1 : c.level2;
 }
 
+/** The ids of the classes that send a reply or moderate a comment: the
+ * replies setting governs them. A test checks the list against the
+ * data, so a rename there fails it instead of dropping the rule. */
+export const MARKETING_REPLY_CLASS_IDS: readonly string[] = [
+  "send-reply-in-listed-classes",
+  "send-reply-outside-listed-classes",
+  "moderate-comment-in-listed-classes",
+];
 const isReply = (c: MarketingActionClass) =>
-  (c.kind === "public" || c.kind === "live-change")
-  && /reply|moderate/.test(c.id);
+  MARKETING_REPLY_CLASS_IDS.includes(c.id);
 const HARD = ["public", "paid", "sent-to-people", "live-change"];
 const OUTWARD = ["public", "paid"];
 
@@ -161,7 +173,7 @@ function reasons(c: MarketingActionClass, r: Request, cell: string):
     add("arabic-check", "client", "arabic",
       "The client sees a piece with Arabic first.");
   }
-  if (c.kind === "paid" && cell === "standing" && r.totalEnforced !== true) {
+  if (c.kind === "paid" && r.totalEnforced !== true) {
     add("total-not-enforced", "client", "class",
       "A paid action here asks the client: the total is not enforced.");
   }
@@ -176,6 +188,14 @@ function asking(list: Reason[]): Refusal {
   const persons = [...new Set(list.map((x) => x.person))];
   return { ...marketingRefuse(list[0]!.code, list[0]!.message), persons,
     source: list[0]!.source };
+}
+
+/** A public or paid class whose standing kind must state no platform
+ * or no item is a fault in the data: nothing could be matched. */
+function lacksWords(c: MarketingActionClass): boolean {
+  return (c.kind === "public" || c.kind === "paid")
+    && (!marketingKindStates(c.standing, MARKETING_PLATFORM_WORDS)
+      || !marketingKindStates(c.standing, MARKETING_ITEM_WORDS));
 }
 
 function gates(c: MarketingActionClass, r: Request): Refusal | null {
@@ -243,6 +263,10 @@ export function marketingDecideAction(
   if (early) return early;
   if (c.kind === "protective") return { ok: true, basis: "protective" };
   const cell = cellOf(c, r.level);
+  if (cell === "standing" && lacksWords(c)) {
+    return marketingRefuse("policy-fault",
+      "The standing kind of this class states no platform or no item.");
+  }
   const why = reasons(c, r, cell);
   if (why.length > 0) return asking(why);
   if (cell === "alone") return { ok: true, basis: "alone" };

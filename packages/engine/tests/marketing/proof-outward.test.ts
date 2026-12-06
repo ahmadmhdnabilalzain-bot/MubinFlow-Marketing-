@@ -11,7 +11,7 @@ import type { MarketingActionRequest } from "../../src/marketing/release";
 import { marketingMayCarryOut } from "../../src/marketing/carry-out";
 import {
   marketingFils,
-  marketingMoneyOf,
+  marketingMoneyFrom,
   marketingSpendCheck,
 } from "../../src/marketing/spend";
 import {
@@ -22,7 +22,7 @@ import type { Class } from "./outward-kit";
 const HARD = ["public", "paid", "sent-to-people", "live-change",
   "sent-to-client"];
 const live = classes.filter((c) => c.inProduct);
-const money = fc.integer({ min: 0, max: 400_000 }).map(marketingMoneyOf);
+const money = fc.integer({ min: 0, max: 400_000 }).map(marketingMoneyFrom);
 const platform = fc.constantFrom("instagram", "tiktok", "x");
 const noOne: NeverId[] = MARKETING_NEVER
   .filter((n) => n.person === "no-one").map((n) => n.id);
@@ -69,7 +69,7 @@ function build(k: Case): MarketingActionRequest {
 /** The rules again, written plainly, for what a standing basis needs. */
 function standingHolds(r: MarketingActionRequest, c: Class): boolean {
   const rec = r.record!;
-  const fils = (m?: string) => (m === undefined ? 0 : marketingFils(m));
+  const fils = (m?: string) => (m === undefined ? 0 : marketingFils(m)!);
   const lim = rec.limits ?? {};
   const spent = fils(r.usage?.amountSpent);
   const today = (r.usage?.actionsPerDay ?? []).filter((d) =>
@@ -143,18 +143,18 @@ describe("never above a limit, however the spend is split", () => {
       fc.integer({ min: 0, max: 30_000 }),
       fc.option(fc.integer({ min: 1, max: 6 }), { nil: undefined }),
       (parts, cap, one, perDay) => {
-        const rec = record(paid, { limits: { budgetCap: marketingMoneyOf(cap),
-          perActionCap: marketingMoneyOf(one),
+        const rec = record(paid, { limits: { budgetCap: marketingMoneyFrom(cap),
+          perActionCap: marketingMoneyFrom(one),
           ...(perDay ? { perDay } : {}) } });
         let spent = 0;
         let count = 0;
         for (const p of parts) {
           const d = marketingDecideAction({ action: paid.id,
             agent: paid.owner as never, client: CLIENT, level: 2,
-            today: TODAY, flags: [], amount: marketingMoneyOf(p),
+            today: TODAY, flags: [], amount: marketingMoneyFrom(p),
             platform: "instagram", item: "slot-1", totalEnforced: true,
             record: rec, usage: usage(rec, { amountSpent:
-              marketingMoneyOf(spent), actionsPerDay: [{ day: TODAY,
+              marketingMoneyFrom(spent), actionsPerDay: [{ day: TODAY,
                 count }] }) });
           if (!d.ok) continue;
           spent += p;
@@ -172,12 +172,12 @@ describe("never above a limit, however the spend is split", () => {
         const stored: { id: string; amount: string; state: string }[] = [];
         let total = 0;
         parts.forEach((p, n) => {
-          const r = marketingSpendCheck({ amount: marketingMoneyOf(p),
-            budget: marketingMoneyOf(budget), campaigns: [],
+          const r = marketingSpendCheck({ amount: marketingMoneyFrom(p),
+            budget: marketingMoneyFrom(budget), campaigns: [],
             actions: stored as never });
           if (!r.ok) return;
           total += p;
-          stored.push({ id: uid(n + 1), amount: marketingMoneyOf(p),
+          stored.push({ id: uid(n + 1), amount: marketingMoneyFrom(p),
             state: "stored" });
         });
         expect(total).toBeLessThanOrEqual(budget);
