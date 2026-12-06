@@ -13,9 +13,8 @@
 
 ## Test
 - Test id and name: RR-07, "Delivery promise above the buy button".
-- Owner: `cro-specialist`; planned start 2027-01-11 (Monday), planned
-  end 2027-02-01 (three whole weeks, before Ramadan starts about
-  2027-02-08, an estimate).
+- Owner: `cro-specialist`; planned start 2027-01-11, planned end
+  2027-02-01.
 - Linked finding: F3 in the Rimal `cro-audit`, evidence grade B (41 of
   60 survey answers ask when the beans arrive).
 
@@ -37,20 +36,23 @@
 
 ## Design
 - Variants: control is the current product page; the variant adds a
-  delivery line under the price and a one-line returns link. Price,
-  images, button, reviews and their position do not change.
-- Unit of randomisation: visitor (cookie); the same visitor sees the
-  same variant.
-- Traffic: all visitors to the five best-selling product pages,
-  English and Arabic, all devices; excluded: staff, bots, visitors
-  with a subscription in the basket.
+  delivery line under the price and a one-line returns link; mock-up in
+  the client folder.
+- Unchanged: price, images, button, reviews and their position.
+- Unit of randomisation: visitor.
+- Why this unit: a visitor may return before buying, and must see the
+  same variant each time (cookie).
+- Traffic included: all visitors to the five best-selling product
+  pages, English and Arabic, all devices, all sources.
+- Traffic excluded: staff, bots, visitors with a subscription in the
+  basket.
 - Split: 50/50, no uneven split.
 - Tool and method: client-side change with a no-flicker snippet; tool
   chosen with the client (see [tools](../tools.md)).
 - Holds: `ppc-specialist` keeps campaign targeting and budgets on the
-  five pages unchanged from 2027-01-11 to 2027-02-01;
+  five pages unchanged, 2027-01-11 to 2027-02-01;
   `crm-email-specialist` keeps Klaviyo sends equal across arms (sends
-  are random by recipient, not by arm).
+  are random by recipient, not by arm), 2027-01-11 to 2027-02-01.
 
 ## Metrics
 - Primary metric: purchases per product page session, event `purchase`
@@ -58,8 +60,7 @@
 - Guardrails: revenue per session (must not fall by more than 3%);
   return and cancellation rate after 14 days (must not rise by more
   than 1 point); LCP on mobile (no worse than +0.2 s).
-- Secondary metrics: add-to-basket rate, delivery link clicks
-  (diagnostic only).
+- Secondary metrics: add-to-basket rate, delivery link clicks.
 
 ## Sample and duration
 - Baseline: 2.4% (last 8 weeks, same pages, same traffic mix), from
@@ -93,11 +94,15 @@
   weeks only if guardrails are healthy.
 - Segments: Arabic against English and mobile against desktop are read
   as leads, not results.
+- Calendar: Ramadan starts about 2027-02-08 [judgment, an estimate];
+  the window ends before it.
 
 ## Quality assurance
 - Variant checked on iPhone and Android in both languages, with the
-  delivery line right-aligned in Arabic; `purchase` fires in both
-  variants.
+  delivery line right-aligned in Arabic.
+- Events fire in both arms: `purchase` checked on a test order in each.
+- Consent: events fire only after consent, as in `measurement-plan`
+  v2; checked with consent refused (no event) and accepted (event).
 - Cash on delivery orders count as purchases; refusals at the door are
   tracked in the 14-day return guardrail.
 
@@ -112,8 +117,8 @@
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| No Eid or sale in the window; sends held equal | Layla | 2027-01-08 |
-| Confirm delivery times: 1-3 days Dubai, Abu Dhabi | Omar | 2027-01-08 |
+| No Eid or sale in the window | Layla (founder) | 2027-01-08 |
+| Confirm delivery times in the copy | Omar (operations) | 2027-01-08 |
 | Ramadan start date confirmed before day 21 | `cro-specialist` | 2027-01-22 |
 
 ## Hand-off
