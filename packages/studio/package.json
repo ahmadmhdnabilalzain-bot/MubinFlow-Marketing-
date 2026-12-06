@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run --passWithNoTests",
     "render": "tsx src/cli.ts render",
+    "scene": "tsx src/scenes/cli.ts",
     "assets": "node scripts/fetch-assets.mjs"
   },
   "dependencies": {
