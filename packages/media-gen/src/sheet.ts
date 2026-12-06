@@ -27,6 +27,8 @@ const Voice = z.strictObject({
 export const Sheet = z.strictObject({
   sheet: z.literal(1),
   kind: z.enum(["image", "video", "voice", "music"]),
+  /** What the piece is for; the host's model setting reads it. */
+  purpose: z.enum(["draft", "finished"]).optional(),
   /** The prompt; for a voice, the words to be spoken. */
   prompt: z.string().min(1).max(30_000),
   references: z.array(Reference).max(14).optional(),

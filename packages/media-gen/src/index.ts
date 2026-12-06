@@ -15,12 +15,15 @@ import { readReferences } from "./refs";
 import type { CostBasis, GeneratingMediaOptions } from "./types";
 
 export type {
-  CostBasis, GeneratingMediaOptions, Http, HttpRequest, HttpResponse,
+  Ceilings, CostBasis, GeneratingMediaOptions, Http, HttpRequest,
+  HttpResponse, Kind, ModelChoice, ModelSettings, Purpose,
   KeyConfig, KeySlot, ProviderId,
 } from "./types";
 export type { MadeRecord } from "./provenance";
 export type { PriceTable, PriceRow } from "./prices";
 export { GOOGLE_PRICES } from "./prices-google";
+export { OPENAI_PRICES } from "./prices-openai";
+export { FAL_PRICES } from "./prices-fal";
 export { ELEVEN_PRICES } from "./prices-eleven";
 export { fetchHttp } from "./http";
 export { Sheet } from "./sheet";
@@ -40,7 +43,8 @@ MarketingMedia {
     if (!p.ok) return p;
     if ("render" in p) return o.inner.estimate(client, r);
     const refs = p.sheet.references?.length ?? 0;
-    const e = p.adapter.estimate(r, p.sheet, refs, o.filmDelivery ?? "inline");
+    const e = p.adapter.estimate(p.request, p.sheet, refs,
+      { delivery: o.filmDelivery ?? "inline", ceilings: o.ceilings ?? {} });
     return e.ok ? marketingOk({ estimate: e.estimate })
       : marketingRefuse(e.code, e.message);
   };
@@ -48,14 +52,17 @@ MarketingMedia {
     const p = await prepare(o, client, r);
     if (!p.ok) return p;
     if ("render" in p) return o.inner.generate(client, r);
-    return make(o, client, r, p);
+    return make(o, client, p);
   };
   return { ...o.inner, estimate, generate };
 }
 
+type Ready = Extract<Awaited<ReturnType<typeof prepare>>,
+  { adapter: unknown }>;
+
 async function make(o: GeneratingMediaOptions, client: string,
-  r: MarketingMediaRequest,
-  p: Extract<Awaited<ReturnType<typeof prepare>>, { adapter: unknown }>) {
+  p: Ready) {
+  const r = p.request;
   const k = await openKey(o.keys, p.adapter.provider);
   if (!k.ok) return marketingRefuse("not-connected" as const, k.message);
   const refs = await readReferences(o.files, client, p.sheet);
@@ -64,20 +71,19 @@ async function make(o: GeneratingMediaOptions, client: string,
   const out = await p.adapter.generate({ client, key: k.key, timeoutMs,
     http: withTimeout(o.http ?? fetchHttp, timeoutMs),
     filmDelivery: o.filmDelivery ?? "inline", sleep: o.sleep ?? sleepReal,
+    ceilings: o.ceilings ?? {},
     references: refs.references }, r, p.sheet);
   if (!out.ok && out.code === "not-connected") {
     return marketingRefuse("not-connected" as const,
       `${p.adapter.provider} did not accept the key in the secret "${
-        o.keys.slots[p.adapter.provider].name}"`);
+        o.keys.slots[p.adapter.provider]?.name}"`);
   }
   if (!out.ok) return { ...out };
   return store(o, client, r, p, out.made);
 }
 
 async function store(o: GeneratingMediaOptions, client: string,
-  r: MarketingMediaRequest,
-  p: Extract<Awaited<ReturnType<typeof prepare>>, { adapter: unknown }>,
-  made: import("./types").Made) {
+  r: MarketingMediaRequest, p: Ready, made: import("./types").Made) {
   const lost = { ok: false as const, code: "render-refused" as const,
     message: "the provider billed and made the file, but it could not be "
       + "stored: the file is lost and the money is spent",
@@ -87,7 +93,8 @@ async function store(o: GeneratingMediaOptions, client: string,
     bytes: made.bytes, extension: made.extension });
   if (!put.ok || !at.ok) return lost;
   const rec = madeRecord({ request: r, provider: p.adapter.provider, made,
-    sheetHash: p.hash, readAt: p.adapter.table.readAt, at: at.instant });
+    sheetHash: p.hash, readAt: p.adapter.table.readAt, at: at.instant,
+    purpose: p.purpose, bySetting: p.bySetting });
   const ev = await o.files.put(client, { purpose: "evidence",
     extension: "json",
     bytes: new TextEncoder().encode(JSON.stringify(rec.record)) });

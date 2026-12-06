@@ -16,7 +16,7 @@ const d = describe.skipIf(!live);
 async function wired() {
   const host = marketingMemoryHost();
   const cap: any = marketingMintCapabilities({},
-    ["media-google", "media-elevenlabs"]);
+    ["media-google", "media-elevenlabs", "media-openai", "media-fal"]);
   const slot = async (p: string, env: string) => {
     const v = process.env[env];
     if (!v) return { name: `${p}-key` };
@@ -30,7 +30,9 @@ async function wired() {
       holder: "operator", slots: {
         google: await slot("media-google", "GEMINI_API_KEY"),
         elevenlabs: await slot("media-elevenlabs", "ELEVENLABS_API_KEY"),
-      } } });
+        openai: await slot("media-openai", "OPENAI_API_KEY"),
+        fal: await slot("media-fal", "FAL_KEY"),
+      } }, ceilings: { openaiImageOutputTokens: 6000 } });
   return { media, files: host.ports.files };
 }
 
@@ -59,6 +61,15 @@ d("live: one call for each adapter", () => {
         id: process.env.ELEVENLABS_VOICE_ID ?? "", language: "en" } });
     const g: any = await r.media.generate(CLIENT,
       request("voice", { requestSheet: ref }));
+    expect(g).toMatchObject({ ok: true });
+  });
+  it("a picture from OpenAI", async () => {
+    const r = await wired();
+    const ref = await sheet(r as any, { kind: "image", purpose: "draft",
+      prompt: "a plain white cup on a wooden table" });
+    const g: any = await r.media.generate(CLIENT, request("image",
+      { requestSheet: ref, provider: "openai",
+        model: "gpt-image-2.6-flare" }));
     expect(g).toMatchObject({ ok: true });
   });
   it("a short piece of music", async () => {

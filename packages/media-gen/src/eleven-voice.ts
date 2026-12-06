@@ -1,4 +1,5 @@
-// Spoken lines from ElevenLabs Eleven v4 (`eleven_v4`). Written from
+// Spoken lines from ElevenLabs (`eleven_v4`; `eleven_v4_turbo` is
+// offered and refused until its request limit is found). Written from
 // https://elevenlabs.io/docs/api-reference/text-to-speech/convert,
 // /docs/overview/models and /pricing/api, read on 2026-12-06. The
 // pages say: 90+ languages, Arabic among them as `ar` with no form
@@ -13,8 +14,10 @@ import { ELEVEN_PRICES } from "./prices-eleven";
 import { priceOf } from "./prices";
 import type { Failure, MediaAdapter } from "./types";
 
-const MODEL = "eleven_v4";
-const LIMIT = 10_000;
+/** The models offered, with the most characters a request may hold
+ * where the pages give it; null where they do not (then refused). */
+const LIMITS: Record<string, number | null> = {
+  eleven_v4: 10_000, eleven_v4_turbo: null };
 
 function check(r: MarketingMediaRequest, sheet: import("./sheet").Sheet):
 Failure | null {
@@ -26,33 +29,36 @@ Failure | null {
     + "and form");
   if ((v.form ?? "standard") === "gulf") return refuse(
     "elevenlabs' pages name Arabic (ar) and no Gulf form: not found");
-  if (sheet.prompt.length > LIMIT) return refuse(
-    `elevenlabs takes ${LIMIT} characters a request`);
+  const limit = LIMITS[r.model];
+  if (limit === null) return refuse(`the request limit of ${r.model} is `
+    + "not found on elevenlabs' pages: refused");
+  if (sheet.prompt.length > limit!) return refuse(
+    `elevenlabs takes ${limit} characters a request`);
   return null;
 }
 
 export const elevenVoice: MediaAdapter = {
   provider: "elevenlabs", table: ELEVEN_PRICES,
-  makes: (r) => r.kind === "voice" && r.model === MODEL,
+  makes: (r) => r.kind === "voice" && r.model in LIMITS,
   estimate(r, sheet) {
     return check(r, sheet) ?? { ok: true,
-      estimate: priceOf(ELEVEN_PRICES, MODEL, sheet.prompt.length) };
+      estimate: priceOf(ELEVEN_PRICES, r.model, sheet.prompt.length) };
   },
   async generate(c, r, sheet) {
     const bad = check(r, sheet);
     if (bad) return bad;
     const v = sheet.voice!;
-    const body = { text: sheet.prompt, model_id: MODEL,
+    const body = { text: sheet.prompt, model_id: r.model,
       language_code: v.language,
       ...(sheet.seed === undefined ? {} : { seed: sheet.seed }) };
     const got = await postAudio(c,
       `/v1/text-to-speech/${encodeURIComponent(v.id)}`
       + "?output_format=mp3_44100_128", body);
     if (!got.ok) return got;
-    const cost = priceOf(ELEVEN_PRICES, MODEL, sheet.prompt.length);
+    const cost = priceOf(ELEVEN_PRICES, r.model, sheet.prompt.length);
     if (got.bytes.length === 0) return charged(
       "elevenlabs: the answer held no audio", cost, "by table");
     return { ok: true, made: { bytes: got.bytes, extension: "mp3",
-      model: MODEL, cost, costBasis: "by table" } };
+      model: r.model, cost, costBasis: "by table" } };
   },
 };

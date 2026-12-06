@@ -7,12 +7,37 @@ import type {
 } from "@payroll/marketing/marketing";
 
 /** The providers this package has an adapter for. */
-export type ProviderId = "google" | "elevenlabs";
+export type ProviderId = "google" | "elevenlabs" | "openai" | "fal";
+
+/** What a piece is for: a draft is cheap, a finished one is the best. */
+export type Purpose = "draft" | "finished";
+
+/** The kinds of paid media. */
+export type Kind = "image" | "video" | "voice" | "music";
+
+/** One model of one provider, as the host chooses it. */
+export type ModelChoice = { provider: ProviderId; model: string };
+
+/** What the host sets for each kind and purpose; no provider or model
+ * is fixed in an adapter. */
+export type ModelSettings =
+  Partial<Record<Kind, Partial<Record<Purpose, ModelChoice>>>>;
+
+/** Limits the pages do not give, set by the host from a measured run. */
+export type Ceilings = {
+  /** Most image output tokens one OpenAI picture may use. */
+  openaiImageOutputTokens?: number;
+};
+
+/** What `estimate` is told besides the request. */
+export type EstimateEnv = {
+  delivery: "inline" | "uri"; ceilings: Ceilings;
+};
 
 /** One HTTP call, as the adapters make it. The seam is a function so
  * that a test scripts the provider and a live run uses `fetch`. */
 export type HttpRequest = {
-  method: "GET" | "POST"; url: string;
+  method: "GET" | "POST" | "PUT"; url: string;
   headers: Record<string, string>; body?: string;
 };
 /** What came back: status, lower-case headers and the raw bytes. */
@@ -33,7 +58,7 @@ export type KeyConfig = {
   cap: MarketingAdapterCapability;
   /** The holder of the operator's provider keys in Secrets. */
   holder: string;
-  slots: Record<ProviderId, KeySlot>;
+  slots: Partial<Record<ProviderId, KeySlot>>;
 };
 
 /** What the caller gives `createGeneratingMedia`. */
@@ -56,6 +81,10 @@ export type GeneratingMediaOptions = {
   /** How a long film is delivered; "inline" if unset. "uri" lets
    * Google keep the film 48 hours and the call 55 days. */
   filmDelivery?: "inline" | "uri";
+  /** The model for each kind and purpose. Where it names one, it
+   * replaces the request's own provider and model. */
+  models?: ModelSettings;
+  ceilings?: Ceilings;
   /** Waits between status reads; real time if unset. */
   sleep?: (ms: number) => Promise<void>;
 };
@@ -64,6 +93,7 @@ export type GeneratingMediaOptions = {
 export type CallContext = {
   client: string; key: string; http: Http; timeoutMs: number;
   filmDelivery: "inline" | "uri"; sleep: (ms: number) => Promise<void>;
+  ceilings: Ceilings;
   /** The reference pictures the sheet lists, read from Files. */
   references: { mime: string; data: string }[];
 };
@@ -79,6 +109,10 @@ export type Made = {
   mark?: string;
   /** The provider's own id for the call, if it gave one. */
   providerRequestId?: string;
+  /** The model or version as the provider reports it, if it does. */
+  reportedModel?: string;
+  /** Billable units the provider reports, as it words them. */
+  billableUnits?: string;
 };
 
 /** An adapter's answer to a refusal or a failure. `charged` is set
@@ -102,7 +136,7 @@ export interface MediaAdapter {
   /** The table that prices it. */
   readonly table: import("./prices").PriceTable;
   estimate(r: MarketingMediaRequest, sheet: import("./sheet").Sheet,
-    refs: number, delivery: "inline" | "uri"):
+    refs: number, env: EstimateEnv):
   { ok: true; estimate: number } | Failure;
   generate(c: CallContext, r: MarketingMediaRequest,
     sheet: import("./sheet").Sheet):

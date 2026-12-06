@@ -8,12 +8,15 @@ Made pictures, film, voice and music behind the Media port.
 it wraps. A request for a provider with no adapter is refused
 `not-connected`, never priced at zero.
 
-| kind  | provider   | model                      | adapter           |
-| ----- | ---------- | -------------------------- | ----------------- |
-| image | google     | `gemini-nano-banana-2.1`   | `google-image.ts` |
-| video | google     | `gemini-omni-1.2-flash`    | `google-film.ts`  |
-| voice | elevenlabs | `eleven_v4`                | `eleven-voice.ts` |
-| music | elevenlabs | `music_v2_5`, `music_v2`   | `eleven-music.ts` |
+- image, google: `gemini-nano-banana-2.1` (`google-image.ts`)
+- image, openai: `gpt-image-2.6-sunburst`, `-flare` and the 2.5 pair
+  (`openai-image.ts`)
+- video, google: `gemini-omni-1.2-flash` (`google-film.ts`)
+- video, fal: `bytedance/seedance-2.0/text-to-video` and the fast one
+  (`fal-film.ts` over `queue-film.ts`)
+- voice, elevenlabs: `eleven_v4` (`eleven-voice.ts`); `eleven_v4_turbo`
+  is refused until its request limit is found
+- music, elevenlabs: `music_v2_5`, `music_v2` (`eleven-music.ts`)
 
 ## Wiring (nothing is bought until a host does this)
 
@@ -33,12 +36,25 @@ it wraps. A request for a provider with no adapter is refused
    keys: { secrets: d.secrets, cap: d.capability, ... } }) })`.
    Unset, the pilot is unchanged.
 
+## Which model: a setting
+
+`models: { image: { draft: {provider, model}, finished: {...} }, ... }`
+(kinds image, video, voice, music). A sheet carries `purpose`
+(`draft` or `finished`, finished if absent). Where the setting names a
+model it replaces the request's own provider and model, for the
+estimate and the call alike; where it names none, the request's stands.
+No adapter fixes a model. A second queue service is a `QueueSpec` and
+a price table, as `fal-film.ts` is.
+`ceilings.openaiImageOutputTokens` is set by the host from a measured
+run: OpenAI's pages give no output tokens for a size, so without it
+OpenAI estimates and calls are refused.
+
 ## The request sheet
 
 A JSON file stored with purpose `request-sheet`: `sheet: 1`, `kind`,
 `prompt` (for a voice, the words), optional `references` (file
 references), `voice` (`id`, `language` `en` or `ar`, `form`),
-`instrumental`, `seed`. Only these go out. No client name, person's
+`instrumental`, `seed`, `purpose`. Only these go out. No client name, person's
 name or record id is a field.
 
 ## Prices
@@ -54,9 +70,10 @@ date.
 `generate` answers `result` (a `media` file reference), `actualCost`
 (millionths of a US dollar), `costBasis` (`usage`, from the usage the
 provider reports, or `by table`), `hash`, `provenance` (an `evidence`
-file: the made-content record) and `mark`. A failure after money was
-taken carries `charged`; one where no answer came carries
-`chargeUnknown`. The adapter never repeats a paid call.
+file: the made-content record, naming provider, model asked, model as
+the provider reports it, who chose it, and any billable units) and
+`mark`. A failure after money was taken carries `charged`; one
+where no answer came carries `chargeUnknown`. The adapter never repeats a paid call.
 
 ## Live proofs
 

@@ -100,7 +100,8 @@ Promise<Uint8Array | Failure> {
 export const googleFilm: MediaAdapter = {
   provider: "google", table: GOOGLE_PRICES,
   makes: (r) => r.kind === "video" && r.model === MODEL,
-  estimate: (r, sheet, refs, d) => estimateOf(r, refs, d, sheet.prompt),
+  estimate: (r, sheet, refs, e) =>
+    estimateOf(r, refs, e.delivery, sheet.prompt),
   async generate(c, r, sheet) {
     const p = plan(r, c.filmDelivery);
     if ("ok" in p) return p;
@@ -133,6 +134,7 @@ export const googleFilm: MediaAdapter = {
       basis);
     const made: Made = { bytes, extension: "mp4", model: MODEL, mark: MARK,
       cost: paid, costBasis: basis,
+      ...(got.json.model ? { reportedModel: got.json.model } : {}),
       ...(got.json.id ? { providerRequestId: got.json.id } : {}) };
     return { ok: true, made };
   },

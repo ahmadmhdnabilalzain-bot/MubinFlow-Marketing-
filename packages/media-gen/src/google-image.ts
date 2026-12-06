@@ -104,6 +104,7 @@ export const googleImage: MediaAdapter = {
       extension: jpg ? "jpg" : "png",
       cost: cost ?? (table.ok ? table.estimate : 0),
       costBasis: cost === null ? "by table" : "usage",
+      ...(got.json.model ? { reportedModel: got.json.model } : {}),
       ...(got.json.id ? { providerRequestId: got.json.id } : {}) } };
   },
 };

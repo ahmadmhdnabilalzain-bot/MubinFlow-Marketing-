@@ -7,6 +7,8 @@ import type { KeyConfig, ProviderId } from "./types";
 export async function openKey(k: KeyConfig, provider: ProviderId):
 Promise<{ ok: true; key: string } | { ok: false; message: string }> {
   const slot = k.slots[provider];
+  if (!slot) return { ok: false, message:
+    `${provider} is not connected: no secret is named for it` };
   const missing = { ok: false as const, message:
     `${provider} is not connected: the secret "${slot.name}" is missing` };
   if (!slot.ref) return missing;

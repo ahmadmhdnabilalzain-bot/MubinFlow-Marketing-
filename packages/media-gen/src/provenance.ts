@@ -18,18 +18,27 @@ export type MadeRecord = {
   requestSheetHash: string; resultHash: string;
   cost: number; costBasis: CostBasis; currency: "USD";
   priceTableReadAt: string;
+  /** The model as asked of the provider, and as the provider reports
+   * it (or that it reports none). */
+  modelReported: string;
+  /** What the piece was for, and whether the host's setting chose
+   * the provider and model (otherwise the request did). */
+  purpose: string; chosenBy: "setting" | "request";
+  billableUnits?: string;
   /** The provider's own words on a mark it embeds, or that its pages
    * state none. */
   mark: string; at: string;
   providerRequestId?: string;
 };
 
+const UNREPORTED = "not reported by the provider";
 const NONE = "the provider's pages state no mark embedded in this output";
 
 /** Makes the record of one made file. */
 export function madeRecord(i: {
   request: MarketingMediaRequest; provider: ProviderId; made: Made;
   sheetHash: string; readAt: string; at: string;
+  purpose: string; bySetting: boolean;
 }): { record: MadeRecord; resultHash: string } {
   const resultHash = createHash("sha256").update(i.made.bytes).digest("hex");
   const r = i.request;
@@ -39,6 +48,10 @@ export function madeRecord(i: {
     requestSheetHash: i.sheetHash, resultHash, cost: i.made.cost,
     costBasis: i.made.costBasis, currency: "USD",
     priceTableReadAt: i.readAt, mark: i.made.mark ?? NONE, at: i.at,
+    modelReported: i.made.reportedModel ?? UNREPORTED,
+    purpose: i.purpose, chosenBy: i.bySetting ? "setting" : "request",
+    ...(i.made.billableUnits ? { billableUnits: i.made.billableUnits }
+      : {}),
     ...(i.made.providerRequestId
       ? { providerRequestId: i.made.providerRequestId } : {}) } };
 }
