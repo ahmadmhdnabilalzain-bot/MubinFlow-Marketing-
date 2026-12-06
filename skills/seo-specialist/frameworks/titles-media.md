@@ -54,9 +54,9 @@ reviewing snippets and media. Not for: ad copy (see the copywriter).
 
 - Use `<img>` or `<picture>` elements with descriptive alt text and
   filenames that name the subject; CSS background images are not
-  indexed [unverified].
+  indexed [S55].
 - Alt text describes the image for a person who cannot see it, in the
-  page's language; do not stuff keywords [unverified].
+  page's language; do not stuff keywords [S55].
 - Compress and size images; they are the usual cause of poor LCP
   ([Core Web Vitals](core-web-vitals.md)).
 - Original photographs beat stock for trust; for a clinic, the images
@@ -67,8 +67,8 @@ reviewing snippets and media. Not for: ad copy (see the copywriter).
 
 - A video earns video results only when it is on a page that is indexed
   and the video is visible, not behind a user action, with a valid
-  thumbnail [unverified]. Use `VideoObject` markup or a video sitemap
-  on pages where the video is the main content [unverified].
+  thumbnail [S56]. Use `VideoObject` markup or a video sitemap
+  on pages where the video is the main content [S57][S58].
 - A YouTube video is a separate search asset; see
   [other engines](other-engines.md).
 

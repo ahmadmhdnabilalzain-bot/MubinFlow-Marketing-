@@ -9,10 +9,10 @@ page, and Google lists no special markup for its AI features. [S30]
 ## Rules
 
 1. Mark up only what is visible on the page; markup for content users
-   cannot see, or fake reviews, breaks the guidelines. [unverified]
-2. JSON-LD is the format to use and to ask developers for. [judgment]
+   cannot see, or fake reviews, breaks the guidelines. [S59]
+2. JSON-LD is the format to use and to ask developers for. [S59]
 3. Validate with the Rich Results Test and URL Inspection; valid markup
-   does not guarantee a rich result. [unverified]
+   does not guarantee a rich result. [S59]
 4. Keep a record of what each template emits; drift after a theme
    update is the usual failure. [judgment]
 
@@ -22,18 +22,18 @@ page, and Google lists no special markup for its AI features. [S30]
   the offer must be an Offer because the merchant is the seller; add
   price, availability, brand, ratings and shipping or returns details
   where true. Earns product rich results and merchant listing
-  eligibility. [S37]
+  eligibility. [S37][S61][S62]
 - LocalBusiness: address and name are required; add opening hours,
   geo, telephone and a link to the Business Profile website URL. Helps
-  consistency with the profile, with no guarantee of display. [judgment]
+  consistency with the profile, with no guarantee of display. [S63]
 - Organization on the home page: name, logo, `sameAs` links to the
-  official profiles; helps entity understanding. [judgment]
+  official profiles; helps entity understanding. [S64]
 - BreadcrumbList: position and name for each crumb; shows the trail in
-  results. [judgment]
+  results. [S65]
 - Article and BlogPosting: author, dates, headline; supports author
-  attribution ([trust](clusters-eeat.md)). [judgment]
+  attribution ([trust](clusters-eeat.md)). [S66]
 - VideoObject: name, thumbnailUrl, uploadDate for video features.
-  [judgment]
+  [S58]
 - Review snippets and ratings: only on pages where the review is
   genuinely about the item and the reviewer is real; self-serving
   ratings on your own business are not suitable. [judgment]
@@ -47,8 +47,8 @@ page, and Google lists no special markup for its AI features. [S30]
 - HowTo rich results were removed from results in 2023. [S36]
 - Special announcement, course info, vehicle listing and several other
   features were removed in September 2025. [S36]
-- Check the changelog before promising any rich result; the list of
-  supported features changes. [S36]
+- Check the changelog and the supported-features gallery before promising
+  any rich result; the list changes. [S36][S60]
 
 ## Procedure for a template
 

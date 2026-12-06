@@ -36,7 +36,9 @@ doorways and many low-value pages as scaled content abuse. [S26]
   factors can identify content that shows it. [S28]
 - Systems give more weight to these qualities on topics that could affect
   health, financial stability, safety or society (YMYL), which covers
-  Sahaab (medical) and Tharwa (tax and finance). [S28]
+  Sahaab (medical) and Tharwa (tax and finance). [S28] The rater
+  guidelines (September 2025 edition) define YMYL and say trust is the
+  most important member. [S99]
 - Raters judge effort, originality, skill and accuracy of the main
   content; mass generative AI text with no oversight is treated as
   little effort. [S28][S29]

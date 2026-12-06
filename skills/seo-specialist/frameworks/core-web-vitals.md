@@ -8,20 +8,20 @@ Not for: arguing that speed alone will lift rankings; it will not.
 ## The three metrics and thresholds
 
 - LCP (largest contentful paint, loading): good at 2.5 seconds or
-  less. [S24]
+  less. [S24][S70]
 - INP (interaction to next paint, responsiveness): good at 200
-  milliseconds or less; poor above 500 milliseconds. [S24][S25]
+  milliseconds or less; poor above 500 milliseconds. [S24][S25][S67]
 - CLS (cumulative layout shift, visual stability): good at 0.1 or less;
-  poor above 0.25. [S24][S25]
+  poor above 0.25. [S24][S25][S69]
 - Poor LCP is above 4 seconds. [S25]
 - A page group passes only when the 75th percentile of real visits meets
   the "good" target for all three metrics. [S24][S25]
 - FID is retired: INP replaced it, and FID support ended on 9 September
-  2024. Do not report FID. [S24]
+  2024. Do not report FID. [S24][S68]
 
 ## What speed does for ranking
 
-Google says there is no single page-experience signal; its ranking
+Google says there is no single page-experience signal [S54]; its ranking
 systems use many signals that align with page experience, and good
 scores do not guarantee top rankings. Treat Core Web Vitals as a
 tie-breaker and a conversion lever, not as a rankings plan. [S24]

@@ -25,7 +25,8 @@ Never recommend a tactic on this list. Link-related and adjacent items:
   reputation abuse, cloaking, hidden text, keyword stuffing and
   scraping are separate policies. [S26]
 - The policies also cover attempts to manipulate generative AI
-  responses. [S26]
+  responses. [S26] Expired domain abuse, scaled content abuse and site
+  reputation abuse were added in March 2024. [S98]
 
 ## Qualifying links you place
 
@@ -76,9 +77,9 @@ practice [judgment]. Do not request an exact-match anchor in outreach.
 
 The disavow tool is advanced and can harm performance if misused; most
 sites do not need it. Use it only when you hold, or are likely to get,
-a manual action for unnatural links and removal attempts failed.
-[unverified] Google's ranking systems are built to ignore most
-spammy links without any action from you. [judgment]
+a manual action for unnatural links and removal attempts failed. [S104]
+Google's ranking systems are built to ignore
+most spammy links without any action from you. [judgment]
 
 ## Link equity and nofollow
 

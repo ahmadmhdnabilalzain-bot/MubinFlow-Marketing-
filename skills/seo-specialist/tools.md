@@ -15,7 +15,7 @@ do, pitfalls.
   URL Inspection 2,000 a day and 600 a minute per site. [S19][S22]
 - API: read performance data with dimensions and filters, list and
   submit sitemaps, inspect a URL's indexed state; it does not test a
-  live URL's indexability. [S19][S22][unverified]
+  live URL's indexability. [S19][S22][S52]
 - Pitfall: anonymised queries are missing from query rows; totals
   differ from the sum of rows. [S19]
 
@@ -27,7 +27,7 @@ do, pitfalls.
 - Settings: user agent, rendering, crawl depth, respect robots, include
   sitemaps, custom extraction, connect to Search Console and analytics.
 - API: a desktop crawler can be run headless from the command line to
-  schedule crawls and export tabs [unverified]; check the licence terms
+  schedule crawls and export tabs [S84]; check the licence terms
   and any crawl cap of the version you use [unverified].
 - Pitfall: a crawl finds only linked URLs; add the sitemap and
   analytics landing pages to find orphans.
@@ -38,7 +38,7 @@ do, pitfalls.
   competitor keywords. Volumes are estimates; label them so.
 - Settings: country UAE, language set per research list, data date.
 - API: paid keyword and rank data is usually API-accessible on paid
-  plans, with unit-based quotas [unverified]; read the plan's limits and
+  plans, with unit-based quotas [S81][S83]; read the plan's limits and
   budget requests; cache results.
 - Pitfall: Arabic volume is patchy; cross-check with Search Console
   ([UAE](uae.md)).
@@ -47,16 +47,16 @@ do, pitfalls.
 
 - Use: referring domains, anchors, lost and new links, competitor gaps.
 - API: link data is available by API on paid plans with unit costs
-  [unverified]; query only what a report needs.
+  [S82]; query only what a report needs.
 - Pitfall: authority scores differ by vendor and are not a Google
   signal; Search Console's links report is a sample only and does not
-  show nofollow status [unverified].
+  show nofollow status [S102].
 
 ## Page speed tools
 
 - PageSpeed Insights: lab Lighthouse run plus field data from the Chrome
   User Experience Report (28-day window); falls back to origin data
-  when a URL lacks traffic [unverified].
+  when a URL lacks traffic [S79].
 - CrUX API: field metrics by URL or origin and form factor; free; 150
   queries a minute per project; data about two days behind. [S45]
 - Pitfall: lab INP does not exist; use total blocking time as a proxy.
@@ -76,7 +76,7 @@ do, pitfalls.
 
 - Use: organic conversions by landing page; consent-aware setup.
 - API: the analytics Data API reads reports under token quotas per
-  property [unverified].
+  property [S80].
 - Pitfall: consent banners reduce measured sessions; compare trends
   with Search Console clicks.
 
@@ -84,16 +84,16 @@ do, pitfalls.
 
 - Use: Bing indexing and AI citation reports; IndexNow sends changed
   URLs to participating engines; it does not guarantee crawling or
-  indexing [unverified].
+  indexing [S74][S75].
 - API: Bing offers a Webmaster API with a key from the tool
-  [unverified].
+  [S76].
 
 ## Business Profile management
 
 - Use: profile edits, posts, review replies, performance data.
 - API: access needs approval of a project request; limits are 300
   queries a minute per API and 10 edits a minute per profile
-  [unverified].
+  [S71][S72].
 - Pitfall: edits to name or address can trigger re-verification or
   suspension ([local](playbooks/local-seo.md)).
 

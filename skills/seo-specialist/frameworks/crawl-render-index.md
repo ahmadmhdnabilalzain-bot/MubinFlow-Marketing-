@@ -16,7 +16,7 @@ fail at any stage; diagnose in that order and stop at the first failure.
 ## Robots rules
 
 - robots.txt controls fetching, not indexing. A blocked URL can still be
-  indexed from links, without a description. [S17]
+  indexed from links, without a description. [S46][S17]
 - Never rely on noindex inside a blocked page: Google cannot fetch the
   page, so it never sees the tag. Unblock first, then noindex. [S16]
 - The file is read up to 500 KiB; the rest is ignored. [S2]
@@ -29,7 +29,7 @@ fail at any stage; diagnose in that order and stop at the first failure.
   restrictions". So a robots.txt that errors can open the site to crawl
   of everything, or stop it. [S2]
 - Each subdomain, protocol and port needs its own file. [S2]
-- Do not block CSS or JavaScript the page needs to render. [judgment]
+- Do not block CSS or JavaScript the page needs to render. [S46]
 
 Rule: block in robots.txt only what wastes crawling (internal search,
 filter combinations, cart); use noindex or removal for what must not
@@ -85,7 +85,7 @@ appear in results; use authentication for what must stay private.
 - Links must be `<a href>` elements; fragment URLs (`#/path`) are not
   reliable. [S6]
 - Server-side rendering, static rendering or hydration are recommended;
-  dynamic rendering is "a workaround and not a recommended solution". [S6]
+  dynamic rendering is "a workaround and not a recommended solution". [S47]
 - Test: compare raw HTML and rendered HTML in a crawler (both modes);
   differences in title, canonical, links or main text are findings.
 - Not every other crawler executes JavaScript, which matters for other

@@ -16,10 +16,18 @@ forecast for one client.
   normal result link in 8 per cent of visits with an AI summary, against
   15 per cent without; 1 per cent clicked a link inside the summary.
   Google only, one month, panel users. [S44]
-- Other studies (Ahrefs, Seer, SparkToro) report larger drops in click
-  rate where AI answers appear, using different samples and methods that
-  often rest on forecast baselines; quote none of their headline
-  percentages to a client without the method caveat. [unverified]
+- SparkToro with Similarweb data (Jan to Apr 2026, US, sample not
+  disclosed): 68.01 per cent of Google searches ended with no click,
+  against 60.45 per cent in 2024 on a different panel. [S90] An earlier
+  panel study gave about 58.5 per cent (US) and 59.7 per cent (EU). [S89]
+- Ahrefs (300,000 keywords, December 2025): position-one click rate on
+  AI Overview keywords about 58 per cent below a forecast; the
+  baseline is a forecast, so it is correlation. [S91]
+- Seer (3,119 informational queries, 42 clients): organic click rate with
+  an AI Overview fell from 1.76 to 0.61 per cent between June 2024 and
+  September 2025; the article's own figures are inconsistent in places.
+  [S92]
+- Quote none of these to a client without the method caveat.
 - Google states AI features rest on core ranking and quality systems,
   that a page must be indexed and snippet-eligible, and that no special
   markup, text file or `llms.txt` is needed. [S30][S36]

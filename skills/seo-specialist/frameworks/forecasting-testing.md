@@ -18,7 +18,7 @@ Method [judgment]:
    differ by study and layout (Sistrix, Backlinko, Ahrefs publish
    different figures on different samples), so use your client's own
    Search Console CTR by position band where at least 1,000 impressions
-   exist; else use a conservative published curve and say which. [unverified]
+   exist; else use a conservative published curve and say which. [S87][S88]
 3. Define three scenarios by position gain: low (page-two terms reach
    position 8 to 10), base (reach 4 to 6), high (reach 1 to 3).
 4. Apply the curve to each cluster's volume, then discount: seasonality
@@ -43,11 +43,11 @@ Controlled tests need many comparable pages. Choose the method by size:
   control and variant, change only the variant, and compare against a
   forecast built from the control. Vendors of SEO testing platforms
   publish methods of this kind; their claims are the vendor's own.
-  [unverified]
+  [S107]
 - A single page or site-wide change: use a time-series causal model such
   as Google's open-source CausalImpact, which forecasts the
   counterfactual from control series and assumes the controls are not
-  affected and the relationship stays stable. [unverified]
+  affected and the relationship stays stable. [S106]
 
 Procedure:
 1. Write the hypothesis, the metric (non-brand clicks to the page group)

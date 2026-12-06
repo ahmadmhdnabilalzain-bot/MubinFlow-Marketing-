@@ -15,7 +15,11 @@ market facts are in the [uae-market pack](../uae-market/SKILL.md).
   one audience speaks English, Arabic, Hindi, Urdu, Tagalog, Malayalam
   and more; many search in English even when Arabic is their first
   language [judgment]. Research the language the buyer uses for the
-  purchase, not the language of the passport.
+  purchase, not the language of the passport. Arabic is the content
+  language of only about 0.7 per cent of websites with a known language,
+  English about half. [S108] Read that as thinner Arabic competition
+  [judgment]. Google Ads
+  supports Arabic as a language. [S85]
 
 ## Arabic keyword research
 
@@ -36,7 +40,7 @@ market facts are in the [uae-market pack](../uae-market/SKILL.md).
   volume against Search Console impressions where you can, because
   tools under-count some Arabic phrases [judgment].
 - Google Trends is relative and sampled, and its help page says nothing
-  about Arabic language filtering. Use it for direction only. [unverified]
+  about Arabic language filtering. Use it for direction only. [S86]
 
 ## Local intent and names
 
@@ -64,7 +68,7 @@ market facts are in the [uae-market pack](../uae-market/SKILL.md).
 - The 2008 `.ae` eligibility policy text I could open lists unrestricted
   names under `.ae` and restricted second-level zones such as `co.ae`
   with their own rules; confirm current registration rules with the
-  registrar before advising a client. [unverified]
+  registrar before advising a client. [S73]
 - Hosting location is a weak signal; a content delivery network is
   common. Choose hosting for speed to UAE visitors and uptime; regional
   hosting reduces latency for local users. [S41][judgment]

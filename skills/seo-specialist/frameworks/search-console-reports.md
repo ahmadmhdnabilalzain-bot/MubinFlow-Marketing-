@@ -10,19 +10,20 @@ fixed set of terms.
 
 - Performance (Search results): clicks, impressions, CTR, average
   position by query, page, country, device and search appearance. The
-  newest data is preliminary. Use it for non-brand clicks and for the
+  newest data is preliminary; the default view
+  is the last 3 months. [S50] Use it for non-brand clicks and for the
   query and page behind any movement.
 - Page indexing: why URLs are or are not indexed; states include
   "Crawled - currently not indexed" and "Discovered - currently not
   indexed". Example URL lists are capped at 1,000. [S17]
 - Core Web Vitals: field data from a 28-day window by URL group. [S25]
 - Crawl Stats (domain properties): requests by response and purpose,
-  host status. Sites under about 1,000 pages rarely need it [unverified].
+  host status. Sites under about 1,000 pages rarely need it [S103].
 - Links: a sample, not a full list; tables show up to 1,000 rows and
-  exports up to 100,000 [unverified]. Use it for top linking sites, not
+  exports up to 100,000 [S102]. Use it for top linking sites, not
   for counts.
 - Insights: query and page trends, and Search generative AI feature
-  groups where rolled out [unverified].
+  groups where rolled out [S94].
 - Manual actions and Security issues: check at the start of every audit
   and every report.
 
@@ -30,25 +31,25 @@ fixed set of terms.
 
 AI Overview and AI Mode clicks and impressions are counted inside the
 standard Performance data; they are not split out as a separate filter
-in the standard report [unverified]. Do not report "AI traffic" from
+in the standard report [S93]. Do not report "AI traffic" from
 this report; report what Google shows (see
 [zero-click and AI answers](zero-click-ai.md)).
 
 ## Limits that change how you work
 
 - The API returns at most 50,000 rows per day per search type per site
-  (sorted by clicks), with up to 25,000 rows per request. [S19]
-  The web interface exports 1,000 rows. [S19]
+  (sorted by clicks), with up to 25,000 rows per request. [S19][S100][S53]
+  The web interface exports 1,000 rows. [S19][S51]
 - Anonymised queries (asked by only a few users) never appear in query
   tables but count in totals, so query rows can sum to less than the
   total. [S19]
 - Search Analytics API quota: 1,200 queries per minute per site;
   URL Inspection: 2,000 queries a day and 600 a minute per site. [S22]
 - URL Inspection reports on the indexed version; it cannot test a live
-  URL's indexability through the API [unverified].
+  URL's indexability through the API [S52].
 - Retention in the interface is 16 months [unverified]; export monthly
   to keep longer history, or enable the BigQuery bulk export, which has
-  no backfill, so start it at onboarding [unverified].
+  no backfill, so start it at onboarding [S101].
 
 ## Setup in the first week
 

@@ -37,7 +37,7 @@ and the history restated.
 Definition: a brand's share of search interest among a defined set of
 competitor brands, using branded query volume, measured the same way each
 period. It is used as a market-share leading indicator. The IPA
-published work by Les Binet on it [unverified]; correlation with market
+published work by Les Binet on it [S105]; correlation with market
 share varies by category and country, so use it as a trend, not a forecast.
 
 Procedure [judgment]:
@@ -46,7 +46,7 @@ Procedure [judgment]:
 2. List each brand's search names in English and Arabic.
 3. Collect monthly volumes from one source (Google Trends relative
    values, or a keyword tool's export) and stay with it. Trends is
-   sampled and relative (0 to 100) [unverified], so compare within one
+   sampled and relative (0 to 100) [S86], so compare within one
    pull.
 4. Share = client brand volume divided by the sum across the set.
 5. Report the trend over 6 to 12 months, not a month-on-month change.

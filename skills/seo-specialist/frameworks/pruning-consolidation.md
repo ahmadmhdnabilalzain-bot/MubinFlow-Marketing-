@@ -8,7 +8,9 @@ deleting content because a tool shows "low traffic"; that is a hunch.
 ## What Google says
 
 - Google warns against removing lots of older content purely to improve
-  rankings, and against faking freshness. [S28]
+  rankings, and against faking freshness. [S28] Its starter guide asks
+  you to review old content and update or delete what is no longer
+  relevant. [S97]
 - Core update guidance says deleting content is a last resort and that
   there are no quick fixes. [S32]
 - So prune to reduce confusion and cost, never as a ranking trick.

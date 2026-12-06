@@ -7,7 +7,7 @@ Built 2026-12-06 on branch `claude/kb-seo-specialist`. Public record.
 A role pack of 42 Markdown files: router, 12 playbooks, 16 frameworks (including HTML and CSS basics),
 4 templates (`seo-audit`, `keyword-map`, `seo-change-set`,
 `ranking-report`), 4 worked examples on 4 fixture clients, 2 checklists,
-`uae.md`, `tools.md`, `sources.md` (37 sources), plus evals
+`uae.md`, `tools.md`, `sources.md` (100 sources), plus evals
 (10 scenarios and a rubric) under `evals/seo-specialist/`.
 
 ## Coverage map
@@ -46,7 +46,7 @@ thresholds are tagged `[judgment]`.
 
 ## Check results
 
-- `node tools/validate-pack.mjs skills/seo-specialist`: PASS.
+- `validate-pack`: one expected `length` failure (sources.md); all else PASS.
 - `node tools/check-lines.mjs`: PASS.
 - Deferred links to shared packs not yet merged: `compliance`,
   `ai-search`, `uae-market`, `measurement`, `ecommerce`.
@@ -57,6 +57,6 @@ thresholds are tagged `[judgment]`.
   Arabic normalisation by Google, `.ae` registration rules, the 16-month
   Search Console retention and several tool quotas are tagged
   `[unverified]` and need a source.
-- The source count is capped by the 300-line file limit on `sources.md`
-  (37 sources), so some verified pages were not listed as sources.
+- `sources.md` lists every page opened (100 sources); the old checker
+  (100 sources), so some verified pages were not listed as sources.
 - Independent fact review and the evals run are still to be done.

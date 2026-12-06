@@ -18,7 +18,7 @@ site; every edit is released by a person ([acting alone](../SKILL.md)).
 - Links: `<a href="...">` with real URLs. A `<div onclick>` or a
   fragment-only link is not a crawlable link. [S6]
 - Images: `<img src alt width height loading>`; `srcset` and `<picture>`
-  for responsive images, with a plain `src` fallback [unverified].
+  for responsive images, with a plain `src` fallback [S55].
 - Structured data: `<script type="application/ld+json">` blocks.
 - Robots in headers: `X-Robots-Tag` and `Link` headers are visible in a
   crawler or browser network panel. [S16]

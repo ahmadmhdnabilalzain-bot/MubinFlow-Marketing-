@@ -19,7 +19,7 @@ without the [migration playbook](../playbooks/migration-protection.md).
    articles link up to it, not sideways into competing pages.
 5. The URL reflects the hierarchy where it helps users; it need not
    contain every folder. Use readable words and hyphens; keep one case.
-   [judgment]
+   [S49]
 
 ## How to audit it
 

@@ -25,7 +25,7 @@ Verified: 2026-12-06.
    [S37]
 4. Variants: give each variant its own URL where search demand differs,
    or keep one URL with a variant selector; if separate variant URLs
-   exist, canonical them to the main product URL. [unverified]
+   exist, canonical them to the main product URL. [S95]
 5. Facets and filters: decide which become landing pages and block or
    neutralise the rest ([facets](../frameworks/duplicates-facets.md)).
    [S10]
@@ -38,7 +38,7 @@ Verified: 2026-12-06.
    availability guidance before changing feeds.
 8. Merchant Center free listings: feed accuracy matches the page (price,
    availability); this is a separate surface and a ranking support for
-   product searches; coordinate with the performance lead. [unverified]
+   product searches; coordinate with the performance lead. [S96]
 9. Reviews and user content: only real reviews are marked up; mark
    user-generated links `ugc`. [S27]
 10. Speed on product and category templates

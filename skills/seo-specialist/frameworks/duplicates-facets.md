@@ -36,9 +36,9 @@ header, not both. [S4]
   rule to a single version; check all four combinations return the
   canonical in one hop. [S12]
 - Trailing slash and case: URLs are case sensitive, pick one case and
-  redirect the rest. [judgment]
+  redirect the rest. [S49]
 - Session and tracking parameters: strip them from internal links;
-  canonical to the clean URL. [judgment]
+  canonical to the clean URL. [S49]
 - Printer, AMP-style or mobile copies: canonical to the main version.
 - Product variants (colour, size) with separate URLs: see
   [store SEO](../playbooks/store-seo.md).

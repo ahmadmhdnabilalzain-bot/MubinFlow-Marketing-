@@ -16,12 +16,12 @@ Treat Google as the default and make other surfaces an explicit decision.
 - Worth it when the client has desktop and corporate users (Tharwa:
   finance managers on office machines). The effort is small: verify the
   site in Bing Webmaster Tools, submit the sitemap, enable IndexNow
-  through the CMS plugin or platform [unverified].
+  through the CMS plugin or platform [S74][S75].
 - Bing Webmaster Tools added an AI Performance report in February 2026
   showing citations in Copilot and Bing AI summaries; citations are not
-  ranking signals [unverified].
+  ranking signals [S77].
 - Bing Places holds local business data for Microsoft surfaces
-  [unverified].
+  [S77].
 
 ## YouTube
 
@@ -43,7 +43,7 @@ and keep product titles consistent with the store site.
   [unverified]. Add it to the local checklist for clients with a
   physical site.
 - ChatGPT search uses OAI-SearchBot; allowing or blocking it is a
-  robots.txt decision separate from training crawlers [unverified].
+  robots.txt decision separate from training crawlers [S78].
   Citation craft: [ai-search](../../ai-search/SKILL.md).
 
 ## Decision rule

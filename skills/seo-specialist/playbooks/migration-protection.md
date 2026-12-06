@@ -43,7 +43,7 @@ Verified: 2026-12-06.
    tool for domain or subdomain moves only, not for path or protocol
    changes. [S12] Host or CDN moves with the same URLs: lower DNS TTL at
    least a week ahead, keep the old host live until its traffic ends.
-   [S12]
+   [S48]
 8. Launch timing: not during a core update or a client peak; pick a
    low-traffic window; keep the developer on call.
 9. Day 0 checks: robots.txt, redirects sample, sitemap submitted,
