@@ -5,6 +5,8 @@ import { ask, maker, scene, t9Rig, type T9Options, type T9Rig }
 import {
   marketingAttentionHoldOf, marketingAttentionShown,
 } from "../../../src/marketing/services/toolhost-review";
+import { marketingHeldQuestions }
+  from "../../../src/marketing/services/toolhost-render-final";
 
 const final = { mode: "final", times: undefined };
 const SLOT = { type: "calendar-slot", id: "k1" };
@@ -83,5 +85,29 @@ describe("the person who decides is shown both", () => {
       "demo-bakery", SLOT);
     expect(shown?.viewerSaid).toBe("no report");
     expect(shown?.signer).toBeNull();
+  });
+});
+
+describe("the deliverable carries the hold the viewer puts on it", () => {
+  const heldOf = async (r: T9Rig) => {
+    const l = await r.ports.store.list("demo-bakery", "analysis");
+    return marketingHeldQuestions((l as any).records[0].record);
+  };
+  it("names an attention question with a problem found", async () => {
+    const r = await t9Rig({ viewer: { firstFrame: "problem" } });
+    await render(r);
+    expect(await heldOf(r)).toContain("first-frame-stops-a-scroll");
+  });
+  it("names one called not applicable", async () => {
+    const r = await t9Rig({ viewer: { firstFrame: "not-applicable" } });
+    await render(r);
+    expect(await heldOf(r)).toContain("first-frame-stops-a-scroll");
+  });
+  it("names none of them when the three are clear", async () => {
+    const r = await t9Rig();
+    await render(r);
+    const h = await heldOf(r);
+    expect(h.filter((q) => q.includes("first-frame")
+      || q.includes("about-after") || q.includes("remembered"))).toEqual([]);
   });
 });
