@@ -1143,3 +1143,33 @@ would publish it. It would not, and the lead's own score was wrong.
   photograph, so that the next sample is made the way a client's
   would be.
 
+### 4ac. A full toolbox for making video (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-29.md`. The media agents
+are to have HyperFrames, Remotion and the other tools of that kind,
+and to master them.
+
+- **A toolbox, not one tool.** Checked on the package registry on
+  the day: HyperFrames (HTML rendered to video, made for agents,
+  Apache-2.0, no licence fee), Remotion (already chosen; a paid
+  company licence above a small team), Motion Canvas and Revideo
+  (MIT), Lottie and Rive for ready-made animation, GSAP, Three.js
+  and PixiJS for movement, depth and 3D inside a composition, FFmpeg
+  and editly for cutting and assembly. Each is installed, proved by
+  a render, and written into the packs with what it is best for.
+- **The tool is chosen for the job**, by a table the agent fills:
+  what the piece must show decides the route, and the route decides
+  the tools.
+- **This corrects one sentence of 4ab.** The second sample failed on
+  craft and on having no real picture of the product, not because
+  it was rendered from code. A piece about software, a service, an
+  offer or a figure may be motion graphics from first frame to last
+  and be finished work, at the level of its references. A piece
+  about a physical product, food, a place or a person is built on
+  real or photoreal picture material, and these tools dress and
+  assemble it.
+- **Next sample.** Filmed footage with a licence that allows it,
+  assembled and lettered with the toolbox, with designed sound, and
+  laid beside the reference pieces before it is shown.
+

@@ -20,7 +20,10 @@ const unit = z.number().min(0).max(1);
 
 /** The operator's settings. One record for the service. The ledger
  * gives a default only for the first five (3, 2, 2, 30 days, 7 days);
- * every other field is required. */
+ * every other field is required. `transcriptThresholds.fail` is the
+ * share of words, 0 to 1, that may differ from the script before an
+ * unsure transcript counts as a failed one; a transcript passes only
+ * when it is the script word for word. */
 export const MarketingOperatorSettings = z.strictObject({
   multiplier: z.number().int().min(1).default(3),
   attemptsPerStep: z.number().int().min(1).default(2),
@@ -31,13 +34,7 @@ export const MarketingOperatorSettings = z.strictObject({
   retryMinutes: z.array(z.number().int().min(1)).min(1).max(6),
   minClassifierSureness: z.enum(["high", "medium"]),
   minViewerConfidence: unit,
-  transcriptThresholds: z.strictObject({
-    pass: unit,
-    fail: unit,
-    maxDiffer: z.number().int().min(0).max(20),
-  })
-    .refine((t) => t.pass < t.fail,
-      { message: "pass is below fail", path: ["pass"] }),
+  transcriptThresholds: z.strictObject({ fail: unit }),
   operatorClient: MarketingClientId,
 });
 export type MarketingOperatorSettings =

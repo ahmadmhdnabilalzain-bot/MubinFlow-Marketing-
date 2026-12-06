@@ -1,7 +1,8 @@
 // Every outward action, the queue of what waits for a person, the
 // release a person makes of the exact action, and a batch.
 import { z } from "zod";
-import { Id, IsoDate, Money, Timestamp, text } from "./primitives";
+import { IsoDate, Money, Timestamp, text } from "./primitives";
+import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
 import { MarketingRef } from "./marketing-fields";
 import { MarketingAgentId } from "./marketing-org";
@@ -33,7 +34,7 @@ export type MarketingActionPayloadType =
 /** What a stored action would do: a typed reference to its payload. */
 export const MarketingActionPayload = z.strictObject({
   type: MarketingActionPayloadType,
-  ref: Id,
+  ref: MarketingId,
   hash: MarketingHash,
 });
 
@@ -45,7 +46,7 @@ export const MarketingAllowedBy = z.discriminatedUnion("by", [
     record: MarketingStandingReleaseRecordId,
   }),
   z.strictObject({ by: z.literal("protective") }),
-  z.strictObject({ by: z.literal("person"), release: Id }),
+  z.strictObject({ by: z.literal("person"), release: MarketingId }),
 ]);
 
 /** Where a stored action stands. */
@@ -58,9 +59,9 @@ export const MarketingActionState = z.enum([
  * reply class or a piece. */
 export const MarketingActionItem = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("calendar-slot"), id: text(1, 120) }),
-  z.strictObject({ type: z.literal("campaign"), id: Id }),
+  z.strictObject({ type: z.literal("campaign"), id: MarketingId }),
   z.strictObject({ type: z.literal("reply-class"), id: text(1, 120) }),
-  z.strictObject({ type: z.literal("piece"), id: Id }),
+  z.strictObject({ type: z.literal("piece"), id: MarketingId }),
 ]);
 
 const NEEDS_PLATFORM = ["public", "paid", "sent-to-people", "live-change"];
@@ -114,7 +115,7 @@ function checkTarget(a: Target, ctx: Ctx) {
  * answer is the platform's, so the host strips secrets before storing
  * it. Key: its id. */
 export const MarketingAction = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   classId: MarketingActionClassId,
   agent: MarketingAgentId,
@@ -164,16 +165,16 @@ const Flag = z.strictObject({
 /** What waits for a person, for whom, and what was prepared. Key: its
  * id. */
 export const MarketingQueueItem = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   for: MarketingReleasePerson,
   prepared: z.strictObject({
     summary: text(1, 500),
     documents: z.array(MarketingRef),
-    actions: z.array(Id).min(1),
+    actions: z.array(MarketingId).min(1),
   }),
   flags: z.array(Flag),
-  batch: Id.optional(),
+  batch: MarketingId.optional(),
   state: z.enum(["waiting", "released", "refused", "withdrawn"]),
   createdAt: Timestamp,
 });
@@ -196,13 +197,13 @@ function screenPerson(screen: string): string | undefined {
 /** A person's release of the exact action or actions, by hash. Key:
  * its id. */
 export const MarketingRelease = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   by: MarketingSigner,
   personKind: MarketingReleasePerson,
   screen: MarketingScreenId,
   actions: z.array(z.strictObject({
-    action: Id,
+    action: MarketingId,
     payloadHash: MarketingHash,
   })).min(1),
   at: Timestamp,
@@ -232,11 +233,11 @@ export type MarketingRelease = z.infer<typeof MarketingRelease>;
 /** A batch of finished posts the client releases in one step. Key: its
  * id. */
 export const MarketingBatch = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   from: IsoDate,
   to: IsoDate,
-  items: z.array(Id).min(1),
+  items: z.array(MarketingId).min(1),
   state: z.enum(["open", "released", "partly-released", "closed"]),
   createdAt: Timestamp,
 }).refine((b) => b.to >= b.from,
