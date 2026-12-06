@@ -1,61 +1,81 @@
-# Template: creative brief (`creative-brief`)
+# Template: creative-brief
 
-- Client: <client name>
-- Version: v<n>, <YYYY-MM-DD>
+One brief per asset or campaign. One page; two for a campaign. There is
+no sign-off step; run the
+[pre-handoff checklist](../checklists/pre-handoff.md) before sending.
+The copywriter and graphic designer read it. Each field line says what
+a senior fills in. Copy the block, fill every field, and write "Not
+known:" and how it will be found where a fact is missing.
+
+```
+# Creative brief (`creative-brief`)
+
+- Client: client name
+- Version: v<n>, YYYY-MM-DD
 - Author: `creative-director`
-- Status: draft | in review | changes requested | signed off | released |
-  superseded
+- Status: draft | superseded
 - Built from: `marketing-strategy` v<n>, `content-pillars` v<n>,
   `work-request`, `research-dossier` v<n>
 
-## Fields
+## Reference
+Campaign or asset name; the makers addressed; due date per round.
 
-1. **Reference.** Campaign or asset name, makers addressed
-   (copywriter, designer, social team), due dates per round.
-2. **Objective.** The business objective and the metric from the
-   `marketing-strategy`, with the target. Fill in the number, not the
-   adjective.
-3. **Audience.** Who, in one paragraph: situation, language, platform
-   habits. Name the segment from the strategy; add one real customer
-   quote.
-4. **Tension and insight.** "I want X, but Y", then the human truth
-   under it ([proposition](../frameworks/single-minded-proposition.md)).
-5. **Proposition.** One sentence, at most 20 words, with the single
-   proof.
-6. **Tone and voice.** Three traits and one sample line from the voice
-   guide; the language mix (Arabic, English, both).
-7. **Deliverables.** One row per asset, with these columns: asset id
-   (the creative id from the measurement pack's naming rule, assigned
-   once), type (image `img`, video `vid`, carousel `car` or document
-   `doc`), placement, ratio (`1x1`, `4x5`, `9x16`, `16x9`; sizes,
-   pixels and weight come from the platform-specs pack), language,
-   count, owner, due date. The `copy-deliverable` and the
-   `design-deliverable` carry the same asset id, so a brief row, its
-   copy and its design join on one key.
-8. **Mandatories.** Logo version, legal lines, disclaimers, regulator
-   approval lines, hashtags, URLs. Each with its source.
-9. **No-gos.** Words, imagery, claims, symbols. Include cultural and
-   rights limits.
-10. **Calendar.** Launch date, Ramadan or National Day overlaps,
-    approval dates, shoot dates.
-11. **References.** Three on-brief and two anti-references, each with
-    a one-line reason.
-12. **Success.** How the asset will be judged: the primary metric and
-    the review criteria from the
-    [critique order](../frameworks/critique-method.md).
-13. **Sign-off path.** Who signs off in what order, and where client
-    approval is needed (who, by when).
-14. **Budget and production notes.** What can be shot, bought or
-    generated; the cap.
+## Objective
+The business objective and metric from the strategy, with the target
+as a number, not an adjective.
+
+## Audience
+One paragraph: situation, language, platform habits; one real customer
+quote.
+
+## Tension and insight
+"I want X, but Y", then the human truth under it.
+
+## Proposition
+One sentence of at most 20 words, then the single proof.
+
+## Tone and voice
+Three traits, one sample line, the language mix (Arabic, English, both).
+
+## Deliverables
+| Asset id | Type | Placement | Ratio | Language | Count | Owner | Due |
+|---|---|---|---|---|---|---|---|
+One row per asset. Asset id: the creative id from the measurement
+naming rule. Type: one of img, vid, car, doc. Ratio: 1x1, 4x5, 9x16
+or 16x9. Count: a number. Owner: an agent id. Due: YYYY-MM-DD.
+
+## Mandatories
+Logo version, legal lines, disclaimers, approval lines, each with the
+rule or instruction it comes from.
+
+## No-gos
+Words, imagery, claims, symbols, rights and cultural limits.
+
+## Calendar
+Launch date, Ramadan or National Day overlaps (dates from the
+uae-market pack), approval and shoot dates, all YYYY-MM-DD.
+
+## References
+Three on-brief and two anti-references, one line of reason each.
+
+## Success
+The primary metric and target; the review criteria from the critique
+order.
+
+## Sign-off path
+Who signs off in what order; where client approval is needed (who, by
+when).
+
+## Budget and production notes
+What can be shot, bought or generated; the cap in AED.
 
 ## Open items
-
 | Item | Owner | Due |
 |---|---|---|
-| Question, dependency or risk | `agent` | date |
+Questions, dependencies and risks; owner an agent id; due YYYY-MM-DD.
 
 ## Hand-off
-
 | To | What they do next | By |
 |---|---|---|
-| `agent` | action | date |
+`copywriter`, `graphic-designer`: what each does next; YYYY-MM-DD.
+```

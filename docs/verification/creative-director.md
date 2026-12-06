@@ -46,6 +46,13 @@ a rubric) kept outside the pack.
 - Creative brief deliverables carry an asset id shared with the copy and
   design deliverables.
 
+## Final round (2026-12-06)
+
+- Each template holds its whole structure in one fenced block; the four
+  examples carry the template's title line, headings and header fields.
+- Acting alone states what sign-off covers inside a released calendar,
+  by level.
+
 ## What remains
 
 - Not confirmed from an official page: rules on rulers' images in

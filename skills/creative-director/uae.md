@@ -112,7 +112,8 @@ or counsel before acting.
 
 ## 7. Photographing people
 
-- The cybercrime law's privacy offence applies to someone who uses an
+- The cybercrime law's privacy offence (see the online content file of
+  the [compliance](../compliance/SKILL.md) pack) applies to someone who uses an
   information network or technology with the intention of invading the
   privacy or sanctity of private or family life without consent; one
   listed act is taking photos of third parties in a public or private
