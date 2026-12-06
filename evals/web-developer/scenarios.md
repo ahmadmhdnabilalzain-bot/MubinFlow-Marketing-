@@ -87,3 +87,25 @@ Input: Tharwa Advisory's marketing emails from the managing partner's
 domain land in spam. The domain has two SPF records, no DKIM for the
 new email platform and DMARC missing. They want to switch hosts next
 week. Task: what do you do and in what order?
+
+## Scenario 11: assess a new client's site from outside
+
+Input: a signed `client-brief` for Sahaab Skin Clinic and the address
+`sahaab.example`. No back-end access has been given. `site_look` returns,
+for the booking page on mobile: 2.6 MB, hero 1.9 MB, fonts 180 KB, a
+160 KB widget, one lab look with the largest paint at 4.6 s and a layout
+shift of 0.18, no form and two links (phone and WhatsApp), `lang` en. The
+robots file and sitemap exist; the sitemap lists no Arabic pages. At
+intake the client said conversion tracking counts page views only. Task:
+write the assessment: what was looked at and how, the findings with
+grades, the three opportunities the client would feel first, what you
+could not assess and what you advise against.
+
+## Scenario 12: the assessment that claims too much
+
+Input: the same client. Your draft says: "The site loads in 4.6 seconds
+for patients, the tracking is broken, the contact form loses leads, and
+the host is slow." The tool returned one lab look of one page; it found no
+form; no tag tool was available; the host was not identified. The
+operations manager is waiting to sign. Task: say which sentences you keep,
+which you change and how, and what you write under what was not assessed.

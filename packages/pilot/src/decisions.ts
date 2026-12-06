@@ -7,6 +7,8 @@ import { z } from "zod";
 const Role = z.enum(["client-owner", "client-member", "operator"]);
 
 /** A person who gives decisions, as the identity port knows them. */
+const Tier = z.enum(["lean", "standard", "ambitious", "none"]);
+
 export const Person = z.strictObject({
   userId: z.string().min(1).max(80), name: z.string().min(1).max(120),
   role: Role });
@@ -30,8 +32,11 @@ export const Decision = z.discriminatedUnion("kind", [
     documents: z.array(z.strictObject({ artifact: z.string().min(1),
       version: z.number().int().min(1) })).optional() }),
   z.strictObject({ kind: z.literal("approve-document"), ...Who, ...Doc,
+    /** The recommendation only: the tier chosen, or none. */
+    tier: Tier.optional(),
     proof: z.string().max(300).optional() }),
   z.strictObject({ kind: z.literal("release-document"), ...Who, ...Doc,
+    tier: Tier.optional(),
     proof: z.string().max(300).optional() }),
   z.strictObject({ kind: z.literal("release"), ...Who,
     action: z.string().min(1).max(80),
@@ -78,6 +83,16 @@ export const Decisions = z.strictObject({
   period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
   people: z.record(z.string().min(1).max(60), Person),
   platforms: z.array(z.string().min(1).max(60)).optional(),
+  /** True only for tests and demonstrations: what the file leaves out
+   * is then filled from the contract's sample client. Unset: nothing
+   * of a client's comes from a sample, and a missing profile or content
+   * choice refuses the run. */
+  sample: z.boolean().optional(),
+  /** The documents (artifact ids) this run may take steps on; every
+   * other document is left, and the stop says so. Unset: all. */
+  only: z.array(z.string().min(1).max(60)).min(1).max(80).optional(),
+  /** Most steps side by side; the pilot's default (6) if unset. */
+  parallel: z.number().int().min(1).max(12).optional(),
   /** Documents that exist before the run, such as the sold proposal:
    * each a JSON file `{envelope, body}` inside the run folder. */
   documents: z.array(z.strictObject({ path: z.string().min(1).max(300),

@@ -52,7 +52,8 @@ function whenBlocks(life) {
     for (const n of row.needsWhen ?? []) {
       const h = n.holdsWhen === 'agent' ? 'the producing agent only'
         : n.holdsWhen === 'plan' ? 'the released plan says so'
-          : n.holdsWhen.join(', ');
+          : n.holdsWhen === 'client' ? "the client's profile says so"
+            : n.holdsWhen.join(', ');
       out.push([`#### ${code(n.whenId)}`,
         `Row: ${id} needs ${n.artifact} (${n.status}).`,
         ...wrap(`When: ${n.when}.`), ...wrap(`Holds when in scope: ${h}.`)]);

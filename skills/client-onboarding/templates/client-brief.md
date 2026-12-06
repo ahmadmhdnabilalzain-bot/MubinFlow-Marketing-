@@ -141,4 +141,11 @@ and how it will be found.
 | `operations-manager` | Resources, languages, capacity needs | YYYY-MM-DD |
 | `managing-director` | Read the account snapshot and risks | YYYY-MM-DD |
 | `arabic-editor` | Build the Arabic brand sheet | YYYY-MM-DD |
+| `copywriter` | Read the brand voice and claims | YYYY-MM-DD |
+| `graphic-designer` | Read the brand files and look | YYYY-MM-DD |
+| `social-media-manager` | Read audience, channels, goals | YYYY-MM-DD |
+| `ppc-specialist` | Read goals, budgets, conversion events | YYYY-MM-DD |
+| `cro-specialist` | Read goals and conversion paths | YYYY-MM-DD |
+| `crm-email-specialist` | Read the customer list and consent | YYYY-MM-DD |
+| `web-developer` | Read the site, platform and access | YYYY-MM-DD |
 ```

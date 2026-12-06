@@ -319,6 +319,16 @@
           "onboarding-pack",
           "resource-confirmation",
           "arabic-brand-sheet",
+          "assessment-social",
+          "assessment-copy",
+          "assessment-design",
+          "assessment-arabic",
+          "assessment-search",
+          "assessment-paid",
+          "assessment-conversion",
+          "assessment-lifecycle",
+          "assessment-website",
+          "agency-recommendation",
           "research-dossier",
           "competitor-watch",
           "marketing-strategy",
@@ -414,7 +424,8 @@
             "type": "string",
             "enum": ["kept", "added", "dropped", "watch-list"]
           },
-          "reason": {"type": "string", "minLength": 1, "maxLength": 200}
+          "reason": {"type": "string", "minLength": 1, "maxLength": 200},
+          "website": {"type": "string", "format": "uri"}
         },
         "required": ["rival", "status", "reason"],
         "additionalProperties": false

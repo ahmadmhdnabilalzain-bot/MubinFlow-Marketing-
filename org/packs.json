@@ -22,7 +22,8 @@
         "account-plan",
         "escalation",
         "work-request",
-        "change-order"
+        "change-order",
+        "agency-recommendation"
       ]
     },
     "client-onboarding": {
@@ -95,7 +96,8 @@
       "minExamples": 4,
       "minSources": 22,
       "templates": [
-        "copy-deliverable"
+        "copy-deliverable",
+        "assessment-copy"
       ]
     },
     "graphic-designer": {
@@ -107,7 +109,8 @@
       "templates": [
         "design-deliverable",
         "production-plan",
-        "video-deliverable"
+        "video-deliverable",
+        "assessment-design"
       ]
     },
     "arabic-editor": {
@@ -117,7 +120,8 @@
       "minExamples": 3,
       "minSources": 22,
       "templates": [
-        "arabic-brand-sheet"
+        "arabic-brand-sheet",
+        "assessment-arabic"
       ]
     },
     "social-media-manager": {
@@ -132,7 +136,8 @@
         "community-rules",
         "publishing-log",
         "engagement-log",
-        "social-report"
+        "social-report",
+        "assessment-social"
       ]
     },
     "performance-lead": {
@@ -156,7 +161,8 @@
         "seo-audit",
         "keyword-map",
         "seo-change-set",
-        "ranking-report"
+        "ranking-report",
+        "assessment-search"
       ]
     },
     "ppc-specialist": {
@@ -168,7 +174,8 @@
       "templates": [
         "paid-media-plan",
         "campaign-build",
-        "paid-report"
+        "paid-report",
+        "assessment-paid"
       ]
     },
     "cro-specialist": {
@@ -180,7 +187,8 @@
       "templates": [
         "cro-audit",
         "experiment-plan",
-        "landing-page-spec"
+        "landing-page-spec",
+        "assessment-conversion"
       ]
     },
     "crm-email-specialist": {
@@ -192,7 +200,8 @@
       "templates": [
         "lifecycle-map",
         "email-campaign",
-        "lifecycle-report"
+        "lifecycle-report",
+        "assessment-lifecycle"
       ]
     },
     "web-developer": {
@@ -203,7 +212,8 @@
       "minSources": 30,
       "templates": [
         "landing-page-build",
-        "qa-report"
+        "qa-report",
+        "assessment-website"
       ]
     },
     "marketing-analyst": {

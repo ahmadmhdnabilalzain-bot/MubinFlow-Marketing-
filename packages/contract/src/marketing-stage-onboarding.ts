@@ -29,10 +29,61 @@ import {
   MARKETING_PROPOSAL_SECTIONS,
   MarketingProposal,
 } from "./marketing-art-proposal";
+import {
+  MARKETING_ASSESSMENT_SOCIAL_HEADER,
+  MARKETING_ASSESSMENT_SOCIAL_SECTIONS,
+  MarketingAssessmentSocial,
+} from "./marketing-art-assessment-social";
+import {
+  MARKETING_ASSESSMENT_COPY_HEADER,
+  MARKETING_ASSESSMENT_COPY_SECTIONS,
+  MarketingAssessmentCopy,
+} from "./marketing-art-assessment-copy";
+import {
+  MARKETING_ASSESSMENT_DESIGN_HEADER,
+  MARKETING_ASSESSMENT_DESIGN_SECTIONS,
+  MarketingAssessmentDesign,
+} from "./marketing-art-assessment-design";
+import {
+  MARKETING_ASSESSMENT_ARABIC_HEADER,
+  MARKETING_ASSESSMENT_ARABIC_SECTIONS,
+  MarketingAssessmentArabic,
+} from "./marketing-art-assessment-arabic";
+import {
+  MARKETING_ASSESSMENT_SEARCH_HEADER,
+  MARKETING_ASSESSMENT_SEARCH_SECTIONS,
+  MarketingAssessmentSearch,
+} from "./marketing-art-assessment-search";
+import {
+  MARKETING_ASSESSMENT_PAID_HEADER,
+  MARKETING_ASSESSMENT_PAID_SECTIONS,
+  MarketingAssessmentPaid,
+} from "./marketing-art-assessment-paid";
+import {
+  MARKETING_ASSESSMENT_CONVERSION_HEADER,
+  MARKETING_ASSESSMENT_CONVERSION_SECTIONS,
+  MarketingAssessmentConversion,
+} from "./marketing-art-assessment-conversion";
+import {
+  MARKETING_ASSESSMENT_LIFECYCLE_HEADER,
+  MARKETING_ASSESSMENT_LIFECYCLE_SECTIONS,
+  MarketingAssessmentLifecycle,
+} from "./marketing-art-assessment-lifecycle";
+import {
+  MARKETING_ASSESSMENT_WEBSITE_HEADER,
+  MARKETING_ASSESSMENT_WEBSITE_SECTIONS,
+  MarketingAssessmentWebsite,
+} from "./marketing-art-assessment-website";
+import {
+  MARKETING_AGENCY_RECOMMENDATION_HEADER,
+  MARKETING_AGENCY_RECOMMENDATION_SECTIONS,
+  MarketingAgencyRecommendation,
+} from "./marketing-art-agency-recommendation";
 
 // Artifact ids that belong in this map:
 // proposal, client-brief, access-checklist, onboarding-pack,
-// resource-confirmation, arabic-brand-sheet.
+// resource-confirmation, arabic-brand-sheet, the nine assessments and
+// the agency recommendation.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_ONBOARDING = {
   "proposal": {
@@ -59,6 +110,56 @@ export const MARKETING_STAGE_ONBOARDING = {
     schema: MarketingArabicBrandSheet,
     sections: MARKETING_ARABIC_BRAND_SHEET_SECTIONS,
     header: MARKETING_ARABIC_BRAND_SHEET_HEADER,
+  },
+  "assessment-social": {
+    schema: MarketingAssessmentSocial,
+    sections: MARKETING_ASSESSMENT_SOCIAL_SECTIONS,
+    header: MARKETING_ASSESSMENT_SOCIAL_HEADER,
+  },
+  "assessment-copy": {
+    schema: MarketingAssessmentCopy,
+    sections: MARKETING_ASSESSMENT_COPY_SECTIONS,
+    header: MARKETING_ASSESSMENT_COPY_HEADER,
+  },
+  "assessment-design": {
+    schema: MarketingAssessmentDesign,
+    sections: MARKETING_ASSESSMENT_DESIGN_SECTIONS,
+    header: MARKETING_ASSESSMENT_DESIGN_HEADER,
+  },
+  "assessment-arabic": {
+    schema: MarketingAssessmentArabic,
+    sections: MARKETING_ASSESSMENT_ARABIC_SECTIONS,
+    header: MARKETING_ASSESSMENT_ARABIC_HEADER,
+  },
+  "assessment-search": {
+    schema: MarketingAssessmentSearch,
+    sections: MARKETING_ASSESSMENT_SEARCH_SECTIONS,
+    header: MARKETING_ASSESSMENT_SEARCH_HEADER,
+  },
+  "assessment-paid": {
+    schema: MarketingAssessmentPaid,
+    sections: MARKETING_ASSESSMENT_PAID_SECTIONS,
+    header: MARKETING_ASSESSMENT_PAID_HEADER,
+  },
+  "assessment-conversion": {
+    schema: MarketingAssessmentConversion,
+    sections: MARKETING_ASSESSMENT_CONVERSION_SECTIONS,
+    header: MARKETING_ASSESSMENT_CONVERSION_HEADER,
+  },
+  "assessment-lifecycle": {
+    schema: MarketingAssessmentLifecycle,
+    sections: MARKETING_ASSESSMENT_LIFECYCLE_SECTIONS,
+    header: MARKETING_ASSESSMENT_LIFECYCLE_HEADER,
+  },
+  "assessment-website": {
+    schema: MarketingAssessmentWebsite,
+    sections: MARKETING_ASSESSMENT_WEBSITE_SECTIONS,
+    header: MARKETING_ASSESSMENT_WEBSITE_HEADER,
+  },
+  "agency-recommendation": {
+    schema: MarketingAgencyRecommendation,
+    sections: MARKETING_AGENCY_RECOMMENDATION_SECTIONS,
+    header: MARKETING_AGENCY_RECOMMENDATION_HEADER,
   },
   "client-brief": {
     schema: MarketingClientBrief,

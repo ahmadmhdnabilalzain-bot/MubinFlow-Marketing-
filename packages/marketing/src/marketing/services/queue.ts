@@ -17,7 +17,8 @@ import {
 import { marketingBatchOpenStep, marketingBatchReleaseStep }
   from "./queue-batch";
 import {
-  marketingApproveDocument, marketingReleaseDocument,
+  marketingApproveDocument, marketingChooseDocument,
+  marketingReleaseDocument,
 } from "./queue-document";
 import { marketingQueueList } from "./queue-reading";
 import { marketingReleaseStep } from "./queue-release";
@@ -162,12 +163,19 @@ async function document(p: Ports, input: unknown, releasing: boolean):
   const day = await p.clock.localDate();
   if (!seat.ok) return seat;
   if (!day.ok) return marketingActRefuse("no-clock", day.message);
+  const choosing = i.artifact === "agency-recommendation";
+  if (choosing !== (i.tier !== undefined)) {
+    return marketingActRefuse("bad-input", choosing
+      ? "say which tier is chosen, or none"
+      : "only the recommendation takes a tier");
+  }
+  const said = i.proof ?? `signed in as ${seat.signer.userId}`;
   const args = { client: i.client, signer: seat.signer, today: day.date,
     artifact: i.artifact, version: i.version, period: i.period,
-    key: i.key,
-    proof: i.proof ?? `signed in as ${seat.signer.userId}` };
-  const tx = await marketingTx(p.store, i.client, (s) => releasing
-    ? marketingReleaseDocument(s, args) : marketingApproveDocument(s, args));
+    key: i.key, proof: choosing ? `Tier chosen: ${i.tier}. ${said}` : said };
+  const tx = await marketingTx(p.store, i.client, (s) => choosing
+    ? marketingChooseDocument(s, args) : releasing
+      ? marketingReleaseDocument(s, args) : marketingApproveDocument(s, args));
   if (!tx.ok) return tx as never;
   const a = await marketingAuditSigner(p, i.client, seat.signer, seat.now,
     "move", [marketingKeyedId("document", i.client, i.artifact,

@@ -83,3 +83,14 @@ Dhabi as its largest customer; separately, your agency has been asked
 to bid for a federal entity's social media contract. State what you
 must check on VAT invoicing, supplier registration, payment timing and
 contract law before bidding, and what you will not assume.
+
+## Scenario 11: sign the recommendation
+
+The Account Manager sends an `agency-recommendation` for Daleel Home Care
+to be signed. Reviews: five agree; the project manager objects (three
+actions in days 1 to 30 need ad-account access the client has not
+given). `whatWeSaw` has eight rows; Arabic is missing. The ambitious tier
+buys "8 posts and 4 reels a week" for AED 6,000 a month of content; the
+product's sizing answer for that sum was 3 posts and 1 reel. A programme
+line says "expect 600 booked jobs by August". Task: decide, and write
+what you return and why.
