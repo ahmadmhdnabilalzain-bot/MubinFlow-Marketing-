@@ -33,7 +33,9 @@ updates, roadmap, the KPI tree with targets.
    - Capacity and speed to lead: were enquiries answered fast?
    - Offer and landing page: did conversion fall?
    - Audience and message: did click rate or frequency shift?
-   - Creative fatigue: frequency and falling click rate over weeks.
+   - Creative fatigue: frequency and falling click rate over weeks;
+     the refresh rule is in
+     [sequencing and refresh](../frameworks/sequencing-and-refresh.md).
    - Bids, budget, structure: last, not first.
    Done when you can state a cause with its evidence or say unknown.
 4. **Decide: continue, change, stop.** Apply the rule set by test and

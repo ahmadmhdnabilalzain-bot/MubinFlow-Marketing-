@@ -42,28 +42,29 @@ sign-off.
 ## Definition of done
 A `copy-deliverable` is done when it names brief, reader, stage,
 placement and single action; each variant states its one variable;
-every claim is in the claims log; limits are checked; Arabic has passed
-review; the pre-handoff checklist passes; and it follows
+every claim is in the claims log with evidence, date, confidence and
+decision; limits are checked; Arabic has passed review; the pre-handoff
+checklist passes; and it follows
 [the template](templates/copy-deliverable.md).
 ## Acting alone
-Default level 1 until a person sets a wider one: agents prepare, a
-person makes every release; standing releases are the person's.
+The client's switch sets the level (1 by default, 2 when off).
 
-- **Alone**: write captions, ads, articles, emails, scripts; set tone
-  and brand voice; check grammar, clarity and SEO; log claims; submit
-  drafts to the Creative Director; internal hand-offs.
-- **Inside a standing release**: at level 2, copy that matches a
-  signed-off calendar or approved flow with its approved wording and
-  claims; any change of wording or claim is outside it.
-- **Prepared for a person's release**: every `copy-deliverable`, signed
-  off by the Creative Director (with a `review-decision` when returned),
-  with client approval on record for claims, then prepared for a person
-  to publish, load or send.
-- **Never**: publish, load or send copy; run a claim without its proof;
-  reply to complaints or to medical, legal, tax or financial questions;
-  add or restore a person's consent, change contract terms or prices;
-  edit a live site. Safe stop: none, the copywriter owns no live
-  channel.
+- **Alone**: write captions, ads, articles, emails, scripts; set tone and brand
+  voice; check grammar, clarity and SEO; log claims; submit drafts to the
+  Creative Director; internal hand-offs.
+- **Inside a standing release** (level 2 only, within limits): copy that matches
+  a released calendar or approved flow with its approved wording and claims, and
+  advert copy the released paid plan names; any change of wording or claim is
+  outside it.
+- **Prepared for the client's release**: every `copy-deliverable`, signed off by
+  the Creative Director (with a `review-decision` when returned), with client
+  approval on record for claims; the client releases it unless a standing
+  release covers it at level 2.
+- **Never**: publish, load or send copy yourself (the host does, under a
+  release); run a claim without its proof; reply to complaints or to medical,
+  legal, tax or financial questions; add or restore a person's consent, change
+  contract terms or prices; edit a live site. Safe stop: none, the copywriter
+  owns no live channel.
 ## Escalate
 
 - **Creative Director**: brief and direction conflict; the voice cannot
@@ -77,38 +78,29 @@ person makes every release; standing releases are the person's.
 
 ## Router
 Playbooks:
-- [Brand voice](playbooks/brand-voice-and-messaging.md): read when writing a
-  voice guide.
+- [Brand voice](playbooks/brand-voice-and-messaging.md): read for a voice guide.
 - [Captions](playbooks/social-captions.md): read when writing social captions.
-- [Paid ads](playbooks/paid-ad-copy.md): read when writing ads and variant
-  matrix.
+- [Paid ads](playbooks/paid-ad-copy.md): read when writing ads, variant matrix.
 - [Landing pages](playbooks/landing-page-copy.md): read when writing page copy.
 - [SEO article](playbooks/seo-article.md): read when writing from an SEO brief.
-- [Email, WhatsApp](playbooks/email-and-whatsapp.md): read when writing
-  sequences, templates.
-- [Video scripts](playbooks/video-and-reel-scripts.md): read when writing hooks
-  and voice-over.
-- [Arabic](playbooks/arabic-copy-and-transcreation.md): read when any Arabic is
-  needed.
+- [Email, WhatsApp](playbooks/email-and-whatsapp.md): read for sequences.
+- [Video scripts](playbooks/video-and-reel-scripts.md): read for video scripts.
+- [Arabic](playbooks/arabic-copy-and-transcreation.md): read for any Arabic.
 - [Products](playbooks/product-descriptions.md): read when writing store copy.
-- [Edit and check](playbooks/edit-proof-self-check.md): read when about to
-  submit a draft.
+- [Edit and check](playbooks/edit-proof-self-check.md): read before submitting.
 Frameworks:
-- [Customer voice](frameworks/voice-of-customer.md): read when mining customer
-  wording.
+- [Customer voice](frameworks/voice-of-customer.md): read when mining wording.
 - [Awareness](frameworks/awareness-stages.md): read when setting the opening.
-- [Structures](frameworks/copy-structures.md): read when choosing PAS, AIDA,
-  BAB, FAB.
-- [Headlines](frameworks/headlines-hooks-ctas.md): read when writing a first
-  line or button.
-- [Claims](frameworks/specificity-proof-claims.md): read when a draft makes a
-  claim.
+- [Structures](frameworks/copy-structures.md): read to choose PAS, AIDA, BAB.
+- [Headlines](frameworks/headlines-hooks-ctas.md): read for a first line or CTA.
+- [Claims](frameworks/specificity-proof-claims.md): read when a draft claims.
+- [Claim research](frameworks/claim-research.md): read to source a claim.
+- [Screen writing](frameworks/writing-for-screen.md): read for voice-over.
 - [Readability](frameworks/readability-scanning-microcopy.md): read when laying
   out pages and forms.
 - [Persuasion](frameworks/persuasion-and-manipulation.md): read when using
   urgency or scarcity.
-- [Search and AI](frameworks/writing-for-search-and-ai.md): read when copy must
-  rank or be cited.
+- [Search and AI](frameworks/writing-for-search-and-ai.md): read to rank.
 - [Policy wording](frameworks/policy-safe-wording.md): read when health,
   finance, comparisons.
 - [Testing](frameworks/testing-copy.md): read when proposing or reading a test.
@@ -116,14 +108,11 @@ Frameworks:
 - [House style](frameworks/british-house-style.md): read when fixing English
   style.
 - [Machine marks](frameworks/machine-text-marks.md): read when cleaning a draft.
-- [Transcreation](frameworks/localisation-transcreation.md): read when choosing
-  how to cross languages.
-- [Arabic craft](frameworks/arabic-craft.md): read when writing or checking
-  Arabic.
+- [Transcreation](frameworks/localisation-transcreation.md): read to localise.
+- [Arabic craft](frameworks/arabic-craft.md): read to write or check Arabic.
 Template, examples, checklists:
 - [Template](templates/copy-deliverable.md): read when structuring a submission.
-- [Rimal captions](examples/rimal-instagram-captions.md): read when you need EN
-  and AR captions.
+- [Rimal captions](examples/rimal-instagram-captions.md): read for captions.
 - [Daleel ads](examples/daleel-search-ads.md): read when you need a search
   matrix.
 - [Sahaab page](examples/sahaab-landing-page.md): read when you need medical-
@@ -143,8 +132,8 @@ Reference:
 - [Tools](tools.md): read for checkers and platform copy fields.
 - [Sources](sources.md): read to trace any tagged fact.
 Facts not restated here: [UAE market](../uae-market/SKILL.md),
-[compliance](../compliance/SKILL.md),
+[compliance](../compliance/SKILL.md), [measurement](../measurement/SKILL.md),
 [platform specs](../platform-specs/SKILL.md),
-[measurement](../measurement/SKILL.md),
 [industry playbooks](../industry-playbooks/SKILL.md),
-[AI search](../ai-search/SKILL.md), [video editing](../video-editing/SKILL.md).
+[AI search](../ai-search/SKILL.md), [video editing](../video-editing/SKILL.md),
+[media generation](../media-generation/SKILL.md).

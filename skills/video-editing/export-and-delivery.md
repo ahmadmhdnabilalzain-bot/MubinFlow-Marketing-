@@ -9,7 +9,7 @@ rates, safe zones and delivery ceilings are homed in
 craft and restates none of those figures. Inputs: file data (input 6),
 measured loudness and mono-sum of the export (inputs 4 and 8). Output:
 a delivery sheet (artifacts-sound-and-delivery.md). Whether the
-moving result looks right is `person to confirm`.
+moving result looks right is `viewer-or-person`.
 
 ## Never render above what a destination shows
 
@@ -131,6 +131,44 @@ ceiling. [judgment]
 - **Captions**: burned in, sidecar or none, as the sheet says; files in
   video-production captions.md.
 
+## HEVC beside H.264
+
+- H.265 (HEVC) is a published codec beside H.264. [S19][S47] It usually
+  holds similar quality at a lower bit rate and is common for 10-bit and
+  HDR files and for phone footage; H.264 plays on the widest range of
+  devices and tools. [judgment]
+- Choose by the destination: use HEVC only where the destination's spec
+  asks for it or accepts it (platform-specs, or the broadcaster's own
+  specification [S23]); otherwise deliver H.264. Do not restate a
+  destination's codec list here.
+- A phone-shot HEVC source is edited on proxies and exported to the
+  destination's codec, never passed through by default.
+
+## Validating the exported file
+
+- **No stray frame at the head or tail.** The first and last frames of the
+  export (input 2) equal the first and last frames of the approved cut: no
+  frame of a previous shot, no black or leader, no extra frame. The
+  duration (input 6) equals the approved length to the frame. Fix: trim to
+  the exact frame and re-export.
+- **A corrupt or truncated section.** The inputs show it as: a duration
+  (input 6) shorter than the approved cut, or audio and video streams of
+  different length; a decode error reported by the probe; a run of
+  frozen or black frames (input 3, input 10) that the approved cut does
+  not have; silence at the tail (input 5) where the cut has sound. Fix:
+  re-export from the master; never patch the damaged file.
+- **The file matches the approved cut.** Record at approval: the frame
+  count (duration times frame rate), the duration, and a checksum of the
+  approved render, in the delivery sheet (media-management.md). The file
+  sent has the same checksum, and so is that file. If a file is
+  re-encoded for another destination, it cannot share the checksum: compare
+  the frame count and duration to the approved cut, the difference scores
+  of sampled frames against the approved render (input 10: low and equal
+  at the same timecodes) and the loudness within 0.1 LU (inputs 4, 8). A
+  difference is a new version, not a silent fix.
+- Whether it plays correctly on a phone, laptop and TV is
+  `viewer-or-person` (final-check.md item 29).
+
 ## Failure modes
 
 - Washed-out or neon colour on a phone: a missing or wrong tag, or a
@@ -142,4 +180,4 @@ ceiling. [judgment]
 - Soft text at the destination: bit rate too low, or text under the
   size in motion-numbers.md.
 - Judder: measure the exported frame rate against the master (file
-  data); judging it by eye is `person to confirm`.
+  data); judging it by eye is `viewer-or-person`.

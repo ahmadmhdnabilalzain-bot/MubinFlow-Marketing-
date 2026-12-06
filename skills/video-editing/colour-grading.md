@@ -21,27 +21,9 @@ names one of the four.
 
 ## Build a look from brand identity
 
-1. Collect the brand's colours as hex or RGB, its tone words (warm,
-   clinical, premium, playful) and three reference images. Done when
-   you hold at least one primary colour and two tone words.
-2. Translate tone words into moves, each a number:
-   - warm and inviting: white balance +200 to +400 K, shadows toward
-     warm, saturation +5 to +10 per cent;
-   - clean and clinical: neutral white balance, contrast +5, saturation
-     -5 to 0, blacks lifted 2 to 3 per cent so they stay soft;
-   - premium and quiet: contrast +10 to +15 with a gentle roll-off
-     in the highlights, saturation -10 per cent, a single accent colour;
-   - energetic: saturation +10 to +15, contrast +10, a warmer
-     highlight. [judgment]
-3. Tie the look to one brand hue: push or protect that hue only. For
-   example, keep the brand blue true on products, uniforms and vehicles
-   by a secondary on that hue, without changing skin. The brand colour
-   belongs in titles and graphics exactly; footage only echoes it.
-4. Check the look on skin, on the product, on neutrals and on the
-   darkest shot. If skin drifts more than 10 degrees from the skin
-   line, reduce the look.
-5. Save it by name and record every number in the grade notes. Done
-   when another editor could rebuild it from the notes.
+The procedure (palette to numbers, guards for skin and product) is in
+[colour-theory.md](colour-theory.md). Done when the grade notes hold the
+look as numbers and the skin and product checks there pass.
 
 ## Keeping a look across a series
 
@@ -64,7 +46,7 @@ names one of the four.
 The agent applies and records the numbers. A person looks at: skin on
 a phone screen in daylight, the whole video as a flip against the
 reference frames, and the grade on an uncalibrated laptop. Mark
-`person to confirm`. A reference display and viewing room are defined in
+`viewer-or-person`. A reference display and viewing room are defined in
 ITU-R BT.1886 and BT.2035; an office laptop is not one. [S15][S18]
 
 ## HDR and wide-colour sources

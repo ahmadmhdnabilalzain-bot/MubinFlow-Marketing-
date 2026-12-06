@@ -1,72 +1,96 @@
-# Playbook: run the discovery interview
+# Playbook: read the intake and list what it must answer
 
-Trigger: an enquiry is qualified and the account manager confirms the
-call. Duration 60 to 75 minutes, one session, two if the sector needs
-a second voice (a doctor, a finance lead).
+Trigger: the client has submitted the intake screen: logo, company
+profile, trade licence, catalogue, website and social links, and
+notes. There is no discovery call. The questions below are what the
+intake must answer. Take each answer from the client's material; for
+the rest, follow "When an answer is missing". The client confirms the
+resulting brief on the same screen.
 
-Inputs: triage note; pre-call form answers; the
+Inputs: the intake files, links and notes; the triage note; the
 [question design](../frameworks/question-design.md) and
 [question banks](../frameworks/question-banks.md).
 
 ## Steps
 
-1. Prepare. Draft ten questions: three you cannot find by looking, the
-   rest to confirm what you observed. Done when each question maps to
-   a field in the `client-brief`.
-2. Open the call: purpose, time, who takes notes, what happens after.
-   Say that numbers can be ranges and "I don't know" is a useful
-   answer. Done when the client agrees the agenda.
-3. Business and goal first. Ask the open story question, then pull the
-   goal to number, baseline, target, date. Done when each goal can be
-   written as a sentence with all four.
-4. Economics. Customer value, margin, close rate, capacity ceiling,
-   seasonality. Done when each has a number, a range or `unknown`
-   with an owner for finding it.
-5. Customers and competitors. Ideal customer in the client's words,
-   who buys versus who uses, three competitors per
+1. List the ten questions that matter for this client: three you
+   cannot find by looking, the rest to confirm what you observed.
+   Done when each question maps to a field in the `client-brief`.
+2. Business and goal. Find the client's own words on what they want.
+   Pull the goal to metric, baseline, target, date. Done when each
+   goal reads as one sentence with all four, or is marked open.
+3. Economics. Value of a customer, margin, close rate, capacity
+   ceiling, seasonality. Done when each has a number, a range or
+   `unknown` with an owner for finding it. Add the business model,
+   what drives revenue, and the offer's eligibility, limits and
+   commercial terms: they set what the plan may promise.
+4. Customers and competitors. Ideal customer in the client's words,
+   who buys against who uses, three competitors per
    [competitor capture](../frameworks/competitors-and-customers.md).
-   Done when the ideal customer has place, language, trigger and
-   objection.
-6. Sales process. Walk the last real enquiry from first contact to
-   sale or loss. Done when you know who answers, how fast, and where
-   leads leak.
-7. Marketing history, assets, tools, access (see
-   [access playbook](collect-access-assets.md)). Done when you have a
+   Add where the client stands against them and what every business
+   in the category does. Done when the ideal customer has place,
+   language, trigger and objection.
+5. Sales process. Find how the last real enquiry travelled, from first
+   contact to sale or loss: who answers, how fast, where leads leak.
+   Done when each is stated, observed or assumed.
+6. Marketing history, assets, tools, access (see the
+   [access playbook](collect-access-assets.md)). Done when you hold a
    list of accounts that exist, who owns them, what is missing.
-8. Constraints: permits, approvals, claims restrictions, blackout
-   dates, brand red lines, who approves what. Done when the approver
-   is named and the turnaround stated.
-9. Read back the goals, budget and approver in your words and ask
-   "what did I get wrong?". Done when the client corrects or confirms.
-10. Close: say what you will send, by when, and what you need from
-    them. Done when the next step has a date.
+7. Constraints: permits, approvals, claims the client forbids,
+   blackout dates, brand red lines, reputation, strategic priorities,
+   who approves what. Done when the approver is named and the
+   turnaround stated.
+8. Write the read-back into the brief: goals, budget and approver in
+   plain words, for the client to correct on the intake screen. Done
+   when the brief shows each as a line the client can change.
+
+## When an answer is missing
+
+The client cannot be asked in a meeting. Each gap has two possible
+ends; choose by whether work depends on it.
+
+- Ask once where the work cannot start without it: the goal number,
+  the budget, the approver, a permit, the customer value.
+- Assume and continue where a wrong guess is cheap and reversible:
+  margin, close rate, capacity, a second segment, a competitor, tone.
+
+- How to ask once: one question to the client through the account manager's
+  inbox item, with the reason and the date it is needed. Never ask
+  the same thing twice; a second silence goes to the account manager.
+- How to assume: write the assumption in the field, label it
+  `assumed` with how to confirm, and put it in Open items with a
+  replace-by date. Continue only where a wrong assumption costs no
+  money, no public post and no claim.
+- Where the client's two answers disagree (two people, or the intake
+  and the site), record both and escalate to the account manager.
+  Do not average.
 
 ## Decision points
 
 - The client cannot give a number: use the ladder in question design;
   record `assumed` and a replace-by date.
-- Two people disagree on the goal: stop; record both; escalate to the
-  account manager for an alignment call. Do not average.
-- The client asks for a promise ("guarantee 100 leads"): decline the
-  promise, offer the decision-point schedule.
-- The client volunteers customer data or a password: stop and follow
-  the data protection or access rules.
+- The notes ask for a promise ("guarantee 100 leads"): decline the
+  promise in the brief, offer the decision-point schedule.
+- The intake holds customer data or a password: stop and follow the
+  data protection or access rules.
+- The intake is nearly empty: do not draft a thin brief; send the
+  account manager one inbox item listing the three answers that
+  unblock the rest.
 
 ## Quality gate
 
-Notes show label, date and speaker for every claim; goals have four
-parts; the read-back happened; the call stayed inside the time.
+Every claim has a label and a source in the intake; goals have four
+parts; each gap is asked once or assumed with a date; no question was
+sent twice.
 
-Output: raw notes plus a summary email within 24 hours listing what
-you heard and what is open (feeds the
-[brief](write-client-brief.md)).
+Output: the draft brief (see [write the brief](write-client-brief.md))
+and at most one inbox item of questions.
 
 ## Failure modes
 
-- Selling during discovery. Park pitches; ask.
-- Leaving with feelings but no numbers. Re-ask the economics by email
-  using a short form if the call ran out.
-- Interviewing only the owner. If a dispatcher, nurse or sales rep
-  answers leads, hear them for ten minutes.
+- Selling in the brief. Record; do not pitch.
+- Asking for everything at once. Ask only what blocks work.
+- Reading only the owner's note. If the site, reviews or catalogue
+  disagree with it, record the difference.
 
-Effort: 90 minutes preparation, 75 call, 60 write-up.
+Effort: 60 minutes reading, 30 minutes writing the inbox item.

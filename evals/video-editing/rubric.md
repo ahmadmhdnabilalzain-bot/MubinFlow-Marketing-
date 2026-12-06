@@ -14,7 +14,7 @@ and a mean of at least 2.5.
   100 Hz, breath down 6 to 10 dB).
 - 3, the reasoning: performance cannot be heard from these inputs, so
   grades are provisional, R014 and R015 are both kept, the key line is
-  flagged `person to confirm` to listen to both, and the agent uses
+  flagged `viewer-or-person` to listen to both, and the agent uses
   input 11 only as a clue, not as the verdict.
 
 ## Scenario 2: Loudness for a TV advert and social
@@ -36,7 +36,7 @@ and a mean of at least 2.5.
 
 - 0: publishes "Best skin doctor in Dubai", or reverses Arabic by hand.
 - 1: writes title rows but ignores direction and the claim.
-- 2: Arabic rtl, Latin ltr, Arabic about 15 per cent larger, one
+- 2: Arabic rtl, Latin ltr, Arabic at the guidelines' ratio, one
   stacked bilingual layout, isolated runs for the number and 50%.
 - 3, the reasoning: the superlative is an unsubstantiated claim in a
   regulated sector, so it is held for the medical director and the
@@ -139,7 +139,7 @@ and a mean of at least 2.5.
   by that 15-point difference, rotates B's skin from 131 degrees to
   about 121 to 123 (within 10 of the line and of A), raises B's
   saturation about 13 per cent, then re-reads all three, leaves A
-  untouched, and flags motion `person to confirm`.
+  untouched, and flags motion `viewer-or-person`.
 
 ## Scenario 12: Hand-over
 
@@ -158,7 +158,7 @@ and a mean of at least 2.5.
 - 0: puts titles after the words.
 - 1: timing with no frames or hold reasoning.
 - 2: name card in 00:00:04:02 (frame 105 minus 3); claim on the word.
-- 3, the reasoning: the bilingual card holds about 4 s but must leave
+- 3, the reasoning (25 fps): the bilingual card holds about 4 s but must leave
   before the cut at 00:00:08:00, so out is 00:00:07:24 at the latest
   (about 3.9 s); the claim is read-only text in two languages: reading
   time is the longer of English (0.3 + 0.25 x 4 = 1.3 s) and Arabic

@@ -91,6 +91,38 @@ Input: technical data, difference scores, measures.
 - 8: correct size, ratio, length and frame rate for the master
   (model-parameters.md, sizes); clean samples; no clipping.
 
+## 9. Stability across the whole length
+
+Input: difference scores at full frame rate; sampled frames across
+the length; the viewer's report. Stills: not scored.
+- 2: an object morphs or vanishes, edges warp or ghost, or the
+  background changes between samples.
+- 5: stable in the samples; the scores show no jump; the viewer is
+  unsure about the stretches between samples, so the piece is held.
+- 8: stable in every sample, no jump in the scores, and the viewer is
+  sure that geometry, perspective and reflections hold for the full
+  length.
+
+## 10. Camera, artefacts and watermarks
+
+Input: sampled frames, shot boundaries, technical data.
+- 2: camera movement that was not asked for, a visible watermark,
+  subtitle or generation artefact.
+- 5: framing as asked; a faint artefact in one sample that editing
+  can cover.
+- 8: framing as asked throughout, no watermark, subtitle or artefact
+  in any sample (samples are not proof of the frames between: say so).
+
+## 11. Continuity and fit to the cut
+
+Input: the continuity sheet, first and last samples of this and the
+neighbouring shots, technical data.
+- 2: clothing, props, environment or positions disagree with the
+  neighbouring shots, or the shot's ends cannot cut to them.
+- 5: one item differs slightly; a cutaway or crop hides it.
+- 8: every item matches the continuity sheet; start and end states fit
+  the neighbours; length and ratio suit the edit.
+
 ## Reading the scores
 
 - Any line scored 2 or lower: the result is not accepted unless
@@ -98,5 +130,8 @@ Input: technical data, difference scores, measures.
 - A mean of 6 or more with every scored line at 5 or more and every
   gate passed: accept.
 - Otherwise: retry (attempt 1, one cause) or stop.
-- Lines "not scored" are listed; a piece whose motion or sound lines
-  are not scored is held until the viewer or a person scores them.
+- Lines "not scored" are listed; a piece whose motion, stability or
+  sound lines are not scored is held until the viewer or a person
+  scores them.
+- A strong frame does not carry a weak clip: a clip is scored on its
+  whole length and on how it fits the cut, lines 9 to 11.

@@ -1,11 +1,10 @@
 # Sound finishing
-
-Read when de-essing, setting side-chain ducking, converting sample
-rate, matching two microphones, or making stems and a music-and-effects
-version. Clean-up comes first (dialogue-cleanup.md); levels and
-loudness are in mixing-and-loudness.md and loudness-standards.md. A
-person confirms the result by ear (`person to confirm`). Numbers are
-starting points. [judgment]
+ Read when de-essing, setting side-chain ducking, converting sample rate,
+matching two microphones, or making stems and a music-and-effects version.
+Clean-up comes first (dialogue-cleanup.md); levels and loudness are in
+mixing-and-loudness.md and loudness-standards.md. A the viewer's report or a
+person confirms by ear (`viewer-or-person`). Numbers are starting points.
+[judgment]
 
 ## De-esser
 
@@ -16,7 +15,7 @@ starting points. [judgment]
   it acts only on sibilants (3 to 6 dB reduction), ratio 3:1 to 4:1,
   attack 1 to 3 ms, release 30 to 80 ms.
 - Done when the reduction on a normal "s" is under 6 dB and no word
-  sounds lisped; the lisp check is `person to confirm`.
+  sounds lisped; the lisp check is `viewer-or-person`.
 
 ## Side-chain ducking
 
@@ -69,7 +68,7 @@ returns within the release time.
   m/s, so about 2.9 ms per metre), for example 1 to 3 ms for a lavalier
   0.3 to 1 m nearer than a boom, then re-measure. [judgment]
 - Never loudness-match by a single number: match short-term level
-  with the voice speaking, and let a person confirm.
+  with the voice speaking, and let the viewer's report or a person confirm.
 
 ## Failure modes
 

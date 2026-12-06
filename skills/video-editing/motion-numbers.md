@@ -4,7 +4,7 @@ Read when writing easing, legibility, scaling or font-pair numbers for a
 renderer. Rules for what to show and when are in motion-and-titles.md;
 Arabic text rules are in arabic-titles.md. Output: the `motion` and
 style fields of the title sheet (artifacts-look-and-titles.md). Looking
-at the moving result is `person to confirm`. Numbers are starting
+at the moving result is `viewer-or-person`. Numbers are starting
 points. [judgment]
 
 ## Easing as numbers
@@ -41,8 +41,8 @@ cubic-bezier(0, 0, 0.2, 1)`. Frame lengths: in 6 to 12 frames, out 4 to
   black at 50 to 60 per cent. Use shadow or stroke or bar; not all
   three.
 - Minimum sizes on a 1080-pixel-wide canvas: body 44 px, name card
-  second line 36 px, hooks 64 px or more. Arabic in the same row at 14
-  to 15 per cent larger.
+  second line 36 px, hooks 64 px or more. Arabic in the same row by the
+  ratio in the brand's guidelines (arabic-titles.md).
 
 ## Scaling values to another canvas
 

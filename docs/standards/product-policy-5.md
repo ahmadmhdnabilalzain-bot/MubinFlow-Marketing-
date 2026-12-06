@@ -4,6 +4,11 @@ Part 5 of 6.
 
 ## Conditional needs
 
+#### `piece-carries-arabic`
+Row: community-rules needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
 #### `campaign-is-search`
 Row: paid-media-plan needs keyword-map (signed-off).
 When: the campaign is a search campaign.
@@ -29,10 +34,20 @@ Row: landing-page-spec needs cro-audit (signed-off).
 When: the page replaces or changes an existing page.
 Holds when in scope: the producing agent only.
 
+#### `piece-carries-arabic`
+Row: landing-page-spec needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
 #### `email-carries-designs`
 Row: email-campaign needs design-deliverable (signed-off).
 When: the email carries designed assets.
 Holds when in scope: the producing agent only.
+
+#### `piece-carries-arabic`
+Row: email-campaign needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
 
 #### `channel-runs-lifecycle`
 Row: optimisation-plan needs lifecycle-report (signed-off).
@@ -49,10 +64,40 @@ Row: optimisation-plan needs ranking-report (signed-off).
 When: the client runs that channel.
 Holds when in scope: search-optimisation.
 
+#### `piece-carries-arabic`
+Row: brand-guidelines needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `piece-carries-arabic`
+Row: copy-deliverable needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
 #### `asset-carries-copy`
 Row: design-deliverable needs copy-deliverable (draft).
 When: the asset carries copy.
 Holds when in scope: the producing agent only.
+
+#### `piece-carries-arabic`
+Row: design-deliverable needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `piece-carries-arabic`
+Row: content-calendar needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `piece-carries-arabic`
+Row: video-brief needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `piece-carries-arabic`
+Row: client-report needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
 
 ## Lifecycle
 
@@ -73,6 +118,12 @@ Service: always. Cadence: once.
 Client approval: none. Release: yes, by person.
 Screen: setup.
 Needs: client-brief, access-checklist.
+
+#### `arabic-brand-sheet`
+Service: always. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: setup.
+Needs: client-brief.
 
 #### `research-dossier`
 Service: always. Cadence: once.
@@ -151,7 +202,8 @@ Needs: proposal, roadmap-90d, work-request.
 Service: always. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: strategy.
-Needs: marketing-strategy, research-dossier.
+Needs: marketing-strategy, research-dossier, arabic-brand-sheet
+(piece-carries-arabic).
 
 #### `creative-direction`
 Service: always. Cadence: per-campaign.
@@ -175,14 +227,15 @@ Needs: none.
 Service: always. Cadence: per-campaign.
 Client approval: unless-standing. Release: yes, by person.
 Screen: batch.
-Needs: creative-brief, creative-direction.
+Needs: creative-brief, creative-direction, arabic-brand-sheet
+(piece-carries-arabic).
 
 #### `design-deliverable`
 Service: always. Cadence: per-campaign.
 Client approval: unless-standing. Release: yes, by person.
 Screen: batch.
 Needs: creative-brief, creative-direction, brand-guidelines, copy-deliverable
-(asset-carries-copy).
+(asset-carries-copy), arabic-brand-sheet (piece-carries-arabic).
 
 #### `optimisation-plan`
 Service: always. Cadence: weekly.
@@ -208,7 +261,8 @@ Needs: paid-report, social-report, ranking-report, lifecycle-report.
 Service: always. Cadence: monthly.
 Client approval: none. Release: yes, by show.
 Screen: shown to the client.
-Needs: performance-report, paid-report, lifecycle-report.
+Needs: performance-report, paid-report, lifecycle-report, arabic-brand-sheet
+(piece-carries-arabic).
 
 #### `client-update`
 Service: always. Cadence: weekly.
@@ -227,59 +281,3 @@ Service: always. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: none.
 Needs: none.
-
-#### `content-calendar`
-Service: organic-social. Cadence: monthly.
-Client approval: always. Release: yes, by person.
-Screen: plan.
-Needs: content-pillars, marketing-strategy.
-
-#### `video-brief`
-Service: organic-social. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: content-calendar, content-pillars, brand-guidelines.
-
-#### `community-rules`
-Service: organic-social. Cadence: quarterly.
-Client approval: always. Release: yes, by person.
-Screen: plan.
-Needs: brand-guidelines, marketing-strategy.
-
-#### `publishing-log`
-Service: organic-social. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: content-calendar, copy-deliverable, design-deliverable.
-
-#### `engagement-log`
-Service: organic-social. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: community-rules.
-
-#### `social-report`
-Service: organic-social. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: publishing-log, engagement-log, measurement-plan.
-
-#### `paid-media-plan`
-Service: paid. Cadence: quarterly.
-Client approval: always. Release: yes, by person.
-Screen: plan.
-Needs: budget-allocation, marketing-strategy, measurement-plan,
-research-dossier, keyword-map (campaign-is-search).
-
-#### `campaign-build`
-Service: paid. Cadence: per-campaign.
-Client approval: none. Release: yes, by person.
-Screen: campaign.
-Needs: paid-media-plan, copy-deliverable, design-deliverable
-(campaign-uses-media), keyword-map (campaign-is-search).
-
-#### `paid-report`
-Service: paid. Cadence: weekly.
-Client approval: none. Release: yes, by show.
-Screen: shown to the client.
-Needs: measurement-plan.

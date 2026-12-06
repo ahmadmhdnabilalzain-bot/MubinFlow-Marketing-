@@ -110,3 +110,40 @@ account. Khalid writes: "Rayyan has doubled its budget and Sanad is
 overtaking us. Match the AED 120 price today." Task: write the
 Implications and the over-reading lines of the watch, and reply to
 Khalid.
+
+## Scenario 12: promote the reel? (Daleel Home Care)
+
+Input: an organic reel of a technician checking a filter, posted in
+March, has the account's best save and share rates in 20 posts. It uses
+a trending sound and the technician's voice; the technician signed a
+release for organic posting only. Khalid wants it boosted to sell the
+summer annual contract and asks for a plan to "find the best hook" by
+changing the opening, the caption, the music and the length together
+on AED 3,000. Task: decide what is promoted, what is made for paid,
+and how the testing is set up.
+
+## Scenario 13: capacity is the limit (Daleel Home Care)
+
+Input: 60 technicians; bookings 380 a month; Khalid wants 600 by the
+end of summer. Dispatch says jobs wait three days in the peak and two
+technicians left last month. Media AED 18,000 a month. Mariam says
+candidate calls would go through her. Task: advise on the plan,
+including any content beyond customer marketing.
+
+## Scenario 14: one idea, four places (Sahaab Skin Clinic)
+
+Input: the laser programme will run as a feed video, the booking page
+header, a reception screen and an e-mail to 3,900 patients with
+consent. Faisal gives interview notes from 12 patients: eight say they
+want to "feel like themselves", three ask about price first, one about
+the doctor. Dr Reem will sign every claim. Task: choose the lead
+motive, say what the brief changes per place, and what you do not
+reuse.
+
+## Scenario 15: the tired film (Rimal Roastery)
+
+Input: the same 30-second gift film has run for nine weeks to the
+same audience of 55,000; frequency is 6.1 and the click rate has fallen
+by a third while two newer ads hold; Layla wants to change the offer
+"because it is not working". Eid gifting is in five weeks (dates
+estimated until announced). Task: what do you do and in what order?

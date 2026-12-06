@@ -53,28 +53,28 @@ specialist (keyword map) and CRO specialist (landing pages, tests).
 
 ## Acting alone
 
-Release levels are set per client by a person; the default is level 1.
-A standing release ("budget and bid limits") is signed once per client
-and names its limits, owner and end date; it is valid at level 2.
+The client's switch sets the level (1 by default, 2 when off). The release
+"budget and bid limits" comes from the plan approval or the client's grant.
 
-- Alone (any level): reading, analysing, drafting and internal
-  hand-offs; building paused campaigns inside a client's account (from
-  level 1; at level 0 a person does it; it is preparation, and
-  switching them on is the release); drafting the ROI report; and the
-  protective action, a safe stop: pausing its own live activity when a
-  stop rule in [guardrails](frameworks/guardrails.md) trips. It needs
-  no release at any level; the agent logs it and tells the performance
-  lead and account manager at once. Starting again is a release.
-- Inside a standing release (level 2 only): auto-optimise bids and
-  budgets within the signed budget and bid limits; run A/B tests
-  inside a signed test reserve.
-- Prepared for a person's release: launching or unpausing any
-  campaign; auto-created ads and auto-set targeting; every bid or
-  budget change at level 1; any change above the limits; the ROI
-  report going to the client (the account manager prepares it).
-- Never: ask for a login or card; change billing; raise a cap; use a
-  customer list without consent on record; appeal for or open
-  accounts; contact the client's customers; run an advert in a
+- Alone (any level): reading, analysing, drafting and internal hand-offs;
+  showing the ROI report to the client in the inbox (not a release); and the
+  protective action, a safe stop: pausing its own live activity when a stop rule
+  in [guardrails](frameworks/guardrails.md) trips. It needs no release at any
+  level; the agent logs it and tells the performance lead and account manager at
+  once. Starting again is a release.
+- Alone from level 1 (at level 0 the client does it): building paused campaigns
+  inside a client's account, through `release_request`. It is preparation;
+  switching them on is the release.
+- Inside a standing release: auto-optimise bids and budgets within the signed
+  budget and bid limits; run A/B tests inside a signed test reserve (from level
+  1). At level 2, launch or unpause a campaign the released paid media plan
+  names (`released-paid-plan`).
+- Prepared for a person's release: launching or unpausing any campaign at level
+  1, and at level 2 any campaign the released plan does not name; auto-created
+  ads and auto-set targeting; any change above the limits.
+- Never: spend above a limit; message rivals; ask for a login or card; change
+  billing; raise a cap; use a customer list without consent on record; appeal
+  for or open accounts; contact the client's customers; run an advert in a
   regulated sector without the client's approval on record.
 
 ## Escalate to the performance lead when

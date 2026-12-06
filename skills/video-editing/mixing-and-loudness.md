@@ -1,13 +1,15 @@
 # Mixing
-
-Read when balancing speech, music and effects, ducking, equalising or
+ Read when balancing speech, music and effects, ducking, equalising or
 compressing. The loudness targets are in
-[loudness-standards.md](loudness-standards.md). Inputs: loudness per
-clip, clipping data, technical data ([inputs.md](inputs.md)). Settings
-are starting points. [judgment] A person confirms by ear. Output: a
+[loudness-standards.md](loudness-standards.md). Inputs: loudness per clip,
+clipping data, technical data ([inputs.md](inputs.md)). Settings are starting
+points. [judgment] The viewer's report or a person confirms by ear. Output: a
 mix sheet (see artifacts-sound-and-delivery.md).
 
 ## Order of work
+
+A piece with no voice (music-led, designed sound, or sound made in code)
+follows music-led-and-synthesised-sound.md for levels and gaps.
 
 1. Clean the voice (dialogue-cleanup.md). Done when the voice track
    alone measures a steady level.
@@ -37,10 +39,10 @@ stated. [judgment]
   returns to its under-speech level 0.5 s before the next word.
 - Effects: accents 6 to 10 dB below speech; ambient beds 20 to 30 dB
   below; no more than one accent per 3 seconds.
-- Broadcasters complain of unclear speech under music, so dialogue
-  stays the priority. [S23] A person listens on consumer equipment as
-  a first-time viewer would; `person to confirm` that speech needs no
-  effort. If the measured gap is under 12 dB, lower the music first.
+- Broadcasters complain of unclear speech under music, so dialogue stays the
+  priority. [S23] A listener (the viewer's report or a person) hears consumer
+  equipment as a first-time viewer would; `viewer-or-person` that speech needs
+  no effort. If the measured gap is under 12 dB, lower the music first.
 
 ## Ducking
 
@@ -92,8 +94,31 @@ Compression turns down the loud parts so quiet parts can be heard.
 - Small speakers drop bass: do not rely on low notes for the effect or
   the mood; add harmonics (a light boost at 150 to 250 Hz on the music
   stem) so the part is heard. [judgment]
-- A person listens on a phone speaker before sign-off; the agent
-  records `person to confirm`.
+- Listening on a phone speaker before sign-off is `viewer-or-person`.
+
+## Gain staging, headroom, surround and monitoring
+
+- **Gain staging**: set the level at every stage so the signal stays well
+  above the noise floor and well below clipping. Bring recorded speech in
+  with peaks around -12 to -6 dBFS; keep each stem's peaks at or below -6
+  dBFS before the mix bus; raise loudness at the end, not at every stage.
+  A level raised late lifts noise. [judgment]
+- **Headroom**: leave room above the loudest peak so processing and
+  encoding cannot clip: stems at -6 dBFS or lower, the final file's true
+  peak at its destination's ceiling (loudness-standards.md). In a 24-bit or
+  floating-point chain a hot level gains nothing.
+- **Surround**: a layout of several channels (for example 5.1: left,
+  centre, right, two surrounds and a low-frequency channel) used for
+  cinema and some broadcast. A major video platform's upload guidance
+  lists stereo or 5.1. [S20] Social delivery is stereo or mono because
+  phones and earphones play two channels or one; deliver surround only when
+  the destination's spec asks for it, with a stereo fold-down checked for
+  loudness.
+- **Monitoring**: the agent cannot monitor. It uses inputs: the mono sum
+  (8), stem levels and spectra (12), loudness (4). How the mix sounds on
+  headphones, a speaker and a phone speaker is `viewer-or-person`; ask for
+  all three before sign-off, and the final listen of a paid broadcast spot
+  is a person's (`person to confirm`).
 
 ## Failure modes
 
@@ -104,5 +129,5 @@ Compression turns down the loud parts so quiet parts can be heard.
 - Fades that bury the last word: keep the voice level until the word
   ends, then fade.
 - Over-processing one clip so it sounds from another room: apply the
-  same chain to clips of one scene and `person to confirm` the match
+  same chain to clips of one scene and `viewer-or-person` the match
   by ear.

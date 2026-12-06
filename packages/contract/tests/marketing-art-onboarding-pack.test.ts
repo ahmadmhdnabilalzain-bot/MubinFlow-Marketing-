@@ -10,14 +10,21 @@ const path = (p: string, v: unknown) =>
 const A = "body.partAWelcomeMessage";
 
 describe("onboarding-pack", () => {
+  it("rejects the old kick-off key and heading", () => {
+    expect(path(`${A}.kickoff`, { date: "2026-12-16" })).toBe(A);
+    expect(path("body.partBKickoffAgenda", {})).toBe("body");
+  });
   it("accepts the pack's example", () => {
     const r = MarketingOnboardingPack.safeParse(good);
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
   it.each([
-    ["a kickoff time in words", `${A}.kickoff.time`, "eleven"],
-    ["a kickoff date that is not a date", `${A}.kickoff.date`, "Wednesday"],
-    ["an agenda with no items", "body.partBKickoffAgenda.items", []],
+    ["a set-up time in words", `${A}.setupWalkThrough.time`, "eleven"],
+    ["a set-up date that is not a date",
+      `${A}.setupWalkThrough.date`, "Wednesday"],
+    ["a screen link that is missing",
+      `${A}.setupWalkThrough.screenLink`, undefined],
+    ["an agenda with no items", "body.partBSetupWalkThrough.items", []],
     ["a dashboard owner who is not an agent",
       "body.partCProjectSetup.dashboardRequests.0.owner", "Omar"],
     ["an urgency outside the list",

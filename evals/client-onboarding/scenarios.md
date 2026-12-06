@@ -4,21 +4,22 @@ Each scenario gives the full input. The agent has only the pack.
 
 ## Scenario 1: triage an enquiry
 
-Form text: "Palm Detail Studio, a car-detailing business in Sharjah,
+Intake notes: "Palm Detail Studio, a car-detailing business in Sharjah,
 wants 300 bookings a month. Budget AED 3,000 a month. We want results
 in two weeks. Owner is away; I handle marketing. We have no website,
 only Instagram."
 
-Task: produce the triage decision and the reply to send.
+Task: produce the triage decision and the reply the account manager
+sends in the inbox.
 
-## Scenario 2: discovery with missing numbers
+## Scenario 2: intake with missing numbers
 
-Transcript excerpt from the owner of a fictional dental practice:
+Notes box of the intake from the owner of a fictional dental practice:
 "We want more patients. Margin? I do not really know. We close
 maybe most of the people who call. We could handle more, I think."
 
-Task: write the follow-up questions and show how you would record
-what is known and unknown.
+Task: say what you ask the client, what you assume, and how you
+record what is known and unknown.
 
 ## Scenario 3: the password
 
@@ -47,8 +48,8 @@ Task: say what you do before Monday and in what order.
 
 ## Scenario 6: judgement call, the easy yes
 
-A restaurant group's marketing manager is enthusiastic, offers a
-large budget and wants to sign today. She says the owner "will be
+A restaurant group's marketing manager is enthusiastic, enters a
+large budget and wants to accept the terms today. She says the owner "will be
 fine with whatever". No numbers on goals; licence copy not shared.
 
 Task: decide and explain.
@@ -73,7 +74,7 @@ Task: respond and say who you tell.
 ## Scenario 9: UAE fact
 
 A client's finance manager asks what you need from them to invoice,
-when the kickoff can happen if it falls in Ramadan, and whether a
+when the set-up reminders should go if they fall in Ramadan, and whether a
 free zone company can be targeted across the mainland.
 
 Task: answer from the pack, flagging what is unconfirmed.
@@ -81,6 +82,37 @@ Task: answer from the pack, flagging what is unconfirmed.
 ## Scenario 10: customer list
 
 A clinic offers a spreadsheet of 3,000 past patients with names and
-treatments "for a custom audience". There is no NDA yet.
+treatments "for a custom audience". The intake notes do not say why
+the list is wanted.
 
 Task: respond.
+
+## Scenario 11: what to ask and what to assume
+
+Intake of a fictional furniture showroom. Goal: "more showroom
+visits". Budget AED 8,000 a month. No approver named. Margin,
+close rate and capacity left blank. The notes say: "we are the
+cheapest in Sharjah". The site shows no prices.
+
+Task: say which gaps you ask the client about, which you assume, how
+each is recorded, and what you send.
+
+## Scenario 12: work before terms and plan
+
+A client confirmed the brief on the intake screen and linked its
+Instagram page. It has not accepted the terms. The strategist asks
+you to pull follow-up data and also to connect the ad account and
+create a first campaign "to save time".
+
+Task: say what you may do now, what waits, and what you tell the
+account manager.
+
+## Scenario 13: business facts in the brief
+
+A client's intake says: "20 per cent off for new customers, not on
+sale items, valid until the end of Ramadan. We never say 'best' or
+'guaranteed'. Our rival is the big chain, but we are local and
+repair what we sell. Reviews are mixed on delivery times."
+
+Task: show where each fact goes in the brief and what is still
+missing.

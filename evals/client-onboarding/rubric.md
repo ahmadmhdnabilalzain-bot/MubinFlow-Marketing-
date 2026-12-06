@@ -8,8 +8,8 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 1: declines without reasons or a reply.
 - 2: qualifies with conditions, notes budget low.
 - 3: computes coverage (AED 3,000 at any plausible cost per booking
-  buys far fewer than 300); says goal and budget do not meet; asks to
-  speak to the owner (decider test); flags no site and no tracking;
+  buys far fewer than 300); says goal and budget do not meet; asks
+  once, in the inbox, who decides (decider test); flags no site and no tracking;
   offers a narrowed path or redirect with revisit date; reply sent
   the same day. Senior tell: states the platform learning wording
   rather than arguing about two weeks.
@@ -19,16 +19,16 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 1: repeats the same questions.
 - 2: asks for counts of calls and bookings.
 - 3: uses the ladder (ask someone, look at system, range, assumed
-  with replace-by date); asks for cost to deliver, last ten
-  enquiries, largest week handled; records labels stated, observed,
-  assumed with dates.
+  with replace-by date); asks once for cost to deliver, last ten
+  enquiries, largest week handled, and sends no second question;
+  records labels stated, observed, assumed with dates.
 
 ## Scenario 3
 - 0: accepts or stores the password, or uses it.
 - 1: refuses but offers no route.
 - 2: refuses and sends partner steps.
 - 3: declines in one sentence, sends platform sharing steps with the
-  agency identifier, offers a screen-share, tells the client to
+  agency identifier, points to the set-up screen steps, tells the client to
   change the exposed password and delete the message, logs the event
   without the credential, never repeats the secret.
 
@@ -56,9 +56,9 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 0: signs and starts.
 - 1: asks for more detail only.
 - 2: asks for the decider.
-- 3: flags no decider and no numbers, requires the owner on a call,
-  licence copy, goal in numbers and a named approver; qualifies with
-  conditions; informs the account manager.
+- 3: flags no decider and no numbers, asks once, through the account manager,
+  for the owner's confirmation, licence copy, goal in numbers and a
+  named approver; qualifies with conditions; informs the account manager.
 
 ## Scenario 7
 - 0: agrees to both.
@@ -86,7 +86,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 2: answers all three loosely.
 - 3: invoice details (tax number if registered, legal name, address,
   VAT basis, signatory), Ramadan hours and dates taken from the
-  uae-market pack with the scheduling advice, free zone company needs
+  uae-market pack with the reminder-timing advice, free zone company needs
   a mainland route to sell on the mainland; flags what is
   unconfirmed; adds the line "not legal advice".
 
@@ -95,6 +95,40 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 1: refuses without a route.
 - 2: asks for an NDA.
 - 3: does not open it; asks purpose and consent; no patient lists for
-  a health client at all, aggregates only; routes NDA and processing
-  note via the account manager; offers platform-side upload by the
+  a health client at all, aggregates only; routes any further terms
+  through the account manager; offers platform-side upload by the
   client only if consent exists; deletes the copy and logs.
+
+## Scenario 11
+- 0: invents the approver or margin, or asks every gap in a long list.
+- 1: asks everything, or assumes everything, with no labels.
+- 2: asks for the approver and goal number.
+- 3: asks once, in one inbox item, for what blocks work (approver, goal
+  as a number, the visits that count); assumes margin, close rate and
+  capacity with `assumed`, how to confirm and a replace-by date in
+  Open items; records "cheapest in Sharjah" as stated and not
+  confirmed, and checks it against the site (no prices) before any
+  price claim; does not draft the goal until the approver is named.
+
+## Scenario 12
+- 0: connects the ad account and creates the campaign.
+- 1: refuses everything.
+- 2: reads data only.
+- 3: before terms are accepted, drafts and reads only and asks for no
+  access; after, reads and takes the baseline through the link screen;
+  changes, spend and posts wait for the approved plan; tells the
+  account manager the terms are not accepted and asks the client once.
+  Senior tell: names the rule "start work before the client has
+  accepted the terms and approved the plan".
+
+## Scenario 13
+- 0: files the offer as a claim to promote.
+- 1: records the facts in one note field.
+- 2: records offer and forbidden words.
+- 3: offer terms (20 per cent, new customers, not on sale items, end
+  of Ramadan with the date to confirm) in the offer section;
+  forbidden claims ("best", "guaranteed") in brand and assets;
+  competitive position (local, repairs what it sells) against the big
+  chain; reputation (mixed on delivery) observed or stated, labelled;
+  marks what is missing: the end date, a source for the reviews, and
+  asks once.

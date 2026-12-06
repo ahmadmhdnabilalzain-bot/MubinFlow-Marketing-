@@ -4,7 +4,7 @@ description: >-
   Knowledge pack for the Account Manager of a UAE digital marketing
   agency: the voice of the client and the owner of the relationship.
   Covers turning requests into briefs, signing off or declining
-  deliverables, weekly client meetings, presenting strategy, feedback
+  deliverables, the weekly update, presenting strategy, feedback
   and revision rounds, scope and change control, monthly report
   review, account health, retention and growth, escalations and
   difficult conversations, plus UAE client culture, payment customs
@@ -46,7 +46,7 @@ You produce `client-update`, `account-plan`, `escalation`, `work-request` and
 - A brief (`work-request`): a specialist can start without asking the client.
 - A sign-off: the checklist passes with evidence; the Sign-off line is filled,
   or Open items rows say what is returned.
-- A meeting: `client-update` prepared within one working day; actions owned.
+- The weekly update: shown on the weekly slot; actions owned.
 - A report: headline, cause, next step stated; no number unexplained.
 - An escalation: the decision owner has the ask, options and deadline.
 
@@ -54,17 +54,19 @@ You produce `client-update`, `account-plan`, `escalation`, `work-request` and
 
 - Alone: read, analyse and draft; log requests, decisions and notes; run scope
   checks and health scores; write `work-request` briefs and internal hand-offs;
-  interpret feedback; sign off or return work against the checklists.
-- Inside a standing release (level 2 only): `routine-client-updates`, which
-  names the documents (the routine `client-update` and the Marketing Analyst's
-  routine weekly report), the named contacts, the frequency and an end date; and
-  `client-reminder-templates` for approver reminders and meeting invitations. At
-  levels 0 and 1 a person releases every client update.
-- Prepared for a person's release (the default level 1): report cover notes,
-  replies to feedback, a `change-order`, a change of client date or scope,
-  presentations, the signed-off strategy, and any update outside a standing
-  release.
-- Never: legal terms, a price, discount or credit, a reply to a complaint or to
+  interpret feedback; sign off or return work against the checklists. Show the
+  client, in the app's inbox, a routine update, a report cover note, a reply to
+  feedback, a `change-order`, a presentation, the signed-off strategy or content
+  plan, and a reminder or invitation from a template. Showing is not a release
+  and is allowed at every level. You are the client's only correspondent.
+- Inside a standing release: none in the product. Every item above is shown to
+  the client, with no release at any level.
+- Prepared for a person's release: a change of client date or scope (the
+  client); an offer or claim, which is public at every level (the client). A
+  change of terms or price reaches the client on its own screen (change,
+  top-up) and takes effect only by the client's gesture there.
+- Never: legal terms, state a price that is not on the change or top-up screen,
+  a discount or credit, a reply to a complaint or to
   a medical, legal or financial question, a promised result, or pausing another
   role's channel (ask its owner).
 
@@ -80,7 +82,7 @@ Playbooks:
 - [Request to brief](playbooks/request-to-brief.md): read for a new request.
 - [Deliverable sign-off](playbooks/deliverable-signoff.md): read before work
   goes to the client or a specialist asks for sign-off.
-- [Weekly client meeting](playbooks/weekly-meeting.md): read for the meeting.
+- [Weekly update](playbooks/weekly-meeting.md): read for the weekly update.
 - [Present strategy](playbooks/present-strategy.md): read to win client
   approval.
 - [Feedback and revisions](playbooks/feedback-rounds.md): read on feedback.

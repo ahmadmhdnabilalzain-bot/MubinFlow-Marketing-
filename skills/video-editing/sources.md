@@ -270,3 +270,165 @@
 - retrieved: 2026-12-06
 - tier: X
 - supports: practitioner view: YouTube publishes no exact value
+
+## S31
+- title: Ingest and Proxy workflow (Premiere help, with its topic index)
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere/desktop/organize-media/ingest-proxy-workflow/ingest-and-proxy-workflow.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Premiere control and feature names in the help topic index; proxy
+  and ingest workflow
+
+## S32
+- title: DaVinci Resolve 19.1 Reference Manual
+- publisher: Blackmagic Design
+- url: https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_19_Reference_Manual.pdf
+- published: 2025-02
+- retrieved: 2026-12-06
+- tier: P
+- supports: Resolve control names: scene cut detection, retime, Ducker,
+  scopes, deliver
+
+## S33
+- title: How Do I Export 2K/4K Videos in CapCut?
+- publisher: CapCut
+- url: https://www.capcut.com/help/export-videos-in-capcut
+- published: 2026-01-14
+- retrieved: 2026-12-06
+- tier: P
+- supports: CapCut desktop export panel: resolution, frame rate, bit rate
+
+## S34
+- title: How to Use CapCut on PC and Mac
+- publisher: CapCut
+- url: https://www.capcut.com/resource/how-to-use-capcut-on-pc
+- published: 2026-11-23
+- retrieved: 2026-12-06
+- tier: P
+- supports: CapCut desktop split, auto reframe, captions, audio, export
+  locations
+
+## S35
+- title: Final Cut Pro User Guide for Mac (contents)
+- publisher: Apple Support
+- url: https://support.apple.com/guide/final-cut-pro/welcome/mac
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Final Cut Pro topic names for retime, colour, scopes, audio,
+  share, relink
+
+## S36
+- title: Colour Theory: interactive colour wheel and colour relationships
+- publisher: RMIT University
+- url: https://rmit.pressbooks.pub/colourtheory1/chapter/interactive-colour-wheel/
+- published: 2023-02-23
+- retrieved: 2026-12-06
+- tier: S
+- supports: hue, saturation, value; analogous, complementary, triadic schemes
+
+## S37
+- title: Know what the UAE flag means
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/government/know-what-the-uae-flag-means
+- published: 2016-11-03
+- retrieved: 2026-12-06
+- tier: S
+- supports: reported UAE Cabinet guide meanings of the four flag colours
+
+## S38
+- title: Why are so many Arab flags red, green, black and white?
+- publisher: The National
+- url: https://www.thenationalnews.com/mena/2022/11/07/why-are-so-many-arab-flags-red-green-black-and-white/
+- published: 2022-11-02
+- retrieved: 2026-12-06
+- tier: S
+- supports: pan-Arab colours; 10 of 22 Arab League flags; meanings are
+  contested
+
+## S39
+- title: Saying a lot with packaging colours and motifs
+- publisher: Gulf News
+- url: https://gulfnews.com/business/retail/saying-a-lot-with-packaging-colours-and-motifs-1.1247807
+- published: 2013-10-28
+- retrieved: 2026-12-06
+- tier: S
+- supports: Gulf packaging colour associations by a market insights
+  consultancy
+
+## S40
+- title: Colors of the Arab World: Meaning and Symbolism
+- publisher: Arab America
+- url: https://www.arabamerica.com/colors-of-the-arab-world-meaning-and-symbolism
+- published: 2019-12-11
+- retrieved: 2026-12-06
+- tier: X
+- supports: advocacy-site account of colour associations; used with caution
+
+## S41
+- title: What is frequency masking?
+- publisher: iZotope
+- url: https://www.izotope.com/en/learn/what-is-frequency-masking
+- published: 2024-10-01
+- retrieved: 2026-12-06
+- tier: X
+- supports: masking, complementary EQ, side-chain ducking, panning
+
+## S42
+- title: CapCut speed curve (Speed > Curve tab)
+- publisher: CapCut
+- url: https://www.capcut.com/tools/speed-ramp
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: CapCut Speed tab, Curve option, presets and custom curve
+
+## S43
+- title: CapCut Help Center
+- publisher: CapCut
+- url: https://www.capcut.com/help
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: CapCut web tools listed: voice enhancer and background noise
+  remover
+
+## S44
+- title: Perform J cuts and L cuts (Premiere help)
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere/desktop/edit-projects/trim-clips/perform-j-cuts-and-l-cuts.html
+- published: 2026-12-02
+- retrieved: 2026-12-06
+- tier: P
+- supports: J and L cuts as split edits; Linked Selection and Ripple Edit
+  steps
+
+## S45
+- title: About Trim mode (Premiere help)
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere-pro/using/trim-mode-editing.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Trim mode; dragging across two clips applies a rolling trim
+
+## S46
+- title: Enhance audio in Final Cut Pro for Mac
+- publisher: Apple Support
+- url: https://support.apple.com/guide/final-cut-pro/enhance-audio-verc1fab873/mac
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Enhance audio: loudness, background noise removal, hum removal,
+  equalisation, voice isolation
+
+## S47
+- title: ITU-T H.265: High efficiency video coding
+- publisher: ITU
+- url: https://www.itu.int/rec/T-REC-H.265
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: H.265 (HEVC) is a published standard codec

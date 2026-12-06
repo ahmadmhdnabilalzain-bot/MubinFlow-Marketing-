@@ -65,7 +65,8 @@ Consent form for the technician saved. Resulting file
 
 - Over-smoothed skin that looks plastic: reduce, keep texture.
 - Cut-out edges with halos from a bad background removal: refine
-  edges at 200% and check on dark and light backgrounds.
+  edges at 200% and check on dark and light backgrounds (method in
+  the cut-outs and masters framework).
 - Mismatched lighting in composites.
 - Using client photos without consent from the people in them.
 

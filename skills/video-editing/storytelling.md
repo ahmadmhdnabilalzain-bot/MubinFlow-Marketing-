@@ -2,7 +2,7 @@
 
 Read when deciding what to cut, and when emotion and clarity pull
 apart. The agent uses frames, transcript and measurement; where it
-cannot feel a moment it says `person to confirm` and gives the
+cannot feel a moment it says `viewer-or-person` and gives the
 reason to look.
 
 ## Finding the story in raw footage
@@ -48,9 +48,9 @@ not lose ... because ...". If the "because" is weak, keep the line.
   of a false impression.
 - Silence is a tool: a pause of 1 to 2 s after the key sentence lets it
   land. Fill it only if the viewer will lose the thread.
-- Do not manufacture emotion with music under a weak delivery; choose
-  another take or cut the line. Whether a delivery is flat is `person
-  to confirm`; the agent offers input 11 (rate and pauses) as a clue.
+- Do not manufacture emotion with music under a weak delivery; choose another
+  take or cut the line. Whether a delivery is flat is `viewer-or-person`; the
+  agent offers input 11 (rate and pauses) as a clue.
 
 ## Worked before-and-after cases
 

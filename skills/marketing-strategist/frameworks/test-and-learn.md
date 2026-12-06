@@ -28,6 +28,8 @@ small to read, and use before-and-after with care instead.
 - If volume is too low, test bigger changes (offer, price, page type)
   not button colours.
 - One change per test; do not overlap tests on the same audience.
+  Creative tests (hook, angle, proof, cover, length) and their record:
+  [creative testing](creative-testing.md).
 - Do not peek and stop early on a good day; run to the stop date.
 
 ## Incrementality

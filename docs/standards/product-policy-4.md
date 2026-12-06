@@ -15,7 +15,7 @@ Take or store a password or card
 Person: no-one (the product never does it, whoever asks).
 
 #### `start-work-before-signed-scope`
-Start work before signed scope, deposit and approver
+Start work before terms are accepted and the plan is approved
 Person: client.
 
 #### `pm-contact-the-client`
@@ -142,7 +142,7 @@ Documents: client-brief.
 Performed by: the client.
 Gesture: confirm.
 Link accounts and confirm access.
-Documents: access-checklist, onboarding-pack.
+Documents: access-checklist, onboarding-pack, arabic-brand-sheet.
 
 #### `terms`
 Performed by: the client.
@@ -234,13 +234,13 @@ Level 0: No approved plan, or paused by the client or the operator.
 
 #### `always`
 Always in scope: available.
-Documents: client-brief, access-checklist, onboarding-pack, research-dossier,
-competitor-watch, marketing-strategy, roadmap-90d, content-pillars,
-measurement-plan, budget-allocation, project-plan, status-report, task-log,
-work-request, change-order, brand-guidelines, creative-direction,
-creative-brief, review-decision, copy-deliverable, design-deliverable,
-optimisation-plan, performance-dashboard, performance-report, client-report,
-client-update, escalation, sop.
+Documents: client-brief, access-checklist, onboarding-pack, arabic-brand-sheet,
+research-dossier, competitor-watch, marketing-strategy, roadmap-90d,
+content-pillars, measurement-plan, budget-allocation, project-plan,
+status-report, task-log, work-request, change-order, brand-guidelines,
+creative-direction, creative-brief, review-decision, copy-deliverable,
+design-deliverable, optimisation-plan, performance-dashboard,
+performance-report, client-report, client-update, escalation, sop.
 
 #### `organic-social`
 Organic social: available.

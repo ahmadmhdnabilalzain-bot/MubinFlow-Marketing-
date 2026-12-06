@@ -45,6 +45,10 @@ const LIFE = { stage: 'one', artifacts: { brief: {
 const NEVER = { never: [
   { id: 'no-lies', what: 'Tell a lie', from: ['skills/aide/SKILL.md'] },
   { id: 'no-theft', what: 'Steal', from: ['skills/boss/SKILL.md'] },
+  { id: 'no-promise', what: 'Promise a result', person: 'no-one',
+    from: ['skills/aide/SKILL.md'] },
+  { id: 'no-price', what: 'Change a price', person: 'operator',
+    from: ['skills/aide/SKILL.md'] },
 ] };
 const ALL = { agent: 'all', classes: [{ id: 'draft', what: 'Draft',
   owner: 'all', kind: 'internal', level0: 'alone', level1: 'alone',
@@ -134,8 +138,41 @@ test('the body is protocol, then the role, then the pack line', () => {
   assert.match(body, /released: yes/);
   assert.match(body, /it must state: limits/);
   assert.match(body, /### Never, for your role[\s\S]*`no-lies`: Tell a lie/);
+  assert.match(body, /`no-price`: Change a price \(person: operator\)/);
   assert.ok(!body.includes('`no-theft`'));
   assert.ok(body.trimEnd().endsWith('open `skills/aide/SKILL.md`.'));
+});
+
+test('no-one items are listed apart, with what to do', () => {
+  const body = generate(fixture(), CTX)['agents/aide/agent.md'];
+  const apart = body.slice(body.indexOf('### The product never does'));
+  assert.match(apart, /`no-promise`: Promise a result/);
+  assert.match(apart, /`escalate` with reason\s+`outside-policy`/);
+  const never = body.slice(body.indexOf('### Never, for your role'),
+    body.indexOf('### The product never does'));
+  assert.ok(!never.includes('no-promise'));
+  assert.ok(!body.includes('a person decides, at every level'));
+});
+
+test('a class shows its person; one not in the product says so', () => {
+  const root = fixture();
+  put(root, 'org/release-policy/aide.json', { agent: 'aide', classes: [
+    { id: 'a-one', what: 'One', owner: 'aide', kind: 'paid',
+      level0: 'person', level1: 'person', level2: 'person',
+      standing: null, person: 'operator', inProduct: false },
+  ] });
+  const body = generate(root, CTX)['agents/aide/agent.md'];
+  assert.match(body, /where a person releases: operator/);
+  assert.match(body, /not in the product: do not request it/);
+});
+
+test('a document released by being shown says so', () => {
+  const root = fixture();
+  put(root, 'org/lifecycle/one.json', { ...LIFE, artifacts: { brief: {
+    ...LIFE.artifacts.brief, releasedBy: 'show' } } });
+  const body = generate(root, CTX)['agents/aide/agent.md'];
+  assert.match(body, /released: yes, by being shown to the client/);
+  assert.ok(!body.includes('released: yes, a person releases'));
 });
 
 test('a model missing for an agent is refused', () => {
@@ -213,16 +250,16 @@ test('the files in the repository are up to date with the data', () => {
   assert.match(run.stdout, /up to date/);
 });
 
-test('the real files carry the seven tools and no shell', () => {
+test('the real files carry the eight tools and no shell', () => {
   const dir = path.join(ROOT, 'agents');
   const ids = fs.readdirSync(dir);
-  assert.equal(ids.length, 17);
+  assert.equal(ids.length, 18);
   for (const id of ids) {
     const text = fs.readFileSync(path.join(dir, id, 'agent.md'), 'utf8');
     const names = [...text.matchAll(/^ {4}name: (\w+)$/gm)].map((m) => m[1]);
     assert.deepEqual(names.sort(), ['artifact_read', 'artifact_submit',
-      'escalate', 'release_request', 'review_record', 'signoff_decide',
-      'task_update']);
+      'escalate', 'platform_read', 'release_request', 'review_record',
+      'signoff_decide', 'task_update']);
     assert.ok(!/name: bash|name: write|name: edit/.test(text));
   }
 });

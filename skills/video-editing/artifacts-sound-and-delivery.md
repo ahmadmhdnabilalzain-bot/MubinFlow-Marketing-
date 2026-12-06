@@ -18,7 +18,9 @@ dBFS, attack and release in ms), `duck` (depth in dB, attack, release);
 then `measured` on the exported file: integrated LUFS, true peak dBTP,
 loudness range LU, maximum short-term LUFS, mono-sum LUFS, stem gap in
 dB, head and tail silence in seconds; `target` and `pass` per measure;
-`tool` and its settings.
+`tool` and its settings. Each effect gets a row: `effect id`, `track`,
+`in`, `length` in frames, `high-pass`, `level` in dB against the voice
+stem, `duck source`, `layers` (sound-design.md).
 
 ```
 Mix sheet  rim_c0142_vid_9x16_ar_v2   dest: vertical social
@@ -27,7 +29,9 @@ A1 voice  hum notch 50 Hz and 100 Hz; high-pass 80 Hz; compression
    level -15 LUFS short-term, speech present
 A2 music  unducked bed -23 LUFS (8 dB under voice); duck 8 dB, attack
    80 ms, release 400 ms; ducked level -31 LUFS; 3 dB cut at 2-4 kHz
-A3 effects  steam and pour accents -23 LUFS short-term
+A3 effects  FX1 steam accent: in 00:00:03:00, 12 frames, high-pass
+   200 Hz, level -8 dB against the voice stem, duck source voice,
+   layers body and transient
 measured (exported mp4, loudness filter, two passes)
   integrated -14.2 LUFS      target about -14       pass
   true peak -1.4 dBTP        target at most -1      pass
@@ -88,7 +92,10 @@ is framed and shot as such.
 
 Definition: the record of the final check, one line per item with the
 result and the evidence. Done when no item is blank. Results are
-`pass`, `fail`, `not checked: <missing input>` or `person to confirm`.
+`pass`, `fail`, `not checked: <missing input>`, `viewer confirmed`,
+`held for a person`, `not applicable: <reason>` or `person to confirm`
+(Arabic lettering and a paid broadcast spot's final listen only; see
+inputs.md).
 Item numbers are those of [final-check.md](final-check.md).
 
 Fields: `item` (its number there), `input used`, `result`, `evidence`

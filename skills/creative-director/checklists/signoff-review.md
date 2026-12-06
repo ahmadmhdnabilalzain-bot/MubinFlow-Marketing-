@@ -13,6 +13,10 @@ Use before signing off a `copy-deliverable`, `design-deliverable` or
 - [ ] No flag, emblem, ruler or religious imagery without written
   permission on file.
 - [ ] Regulated claims match the wording the client's expert approved.
+- [ ] Every scene is labelled as its kind where a viewer could take it
+  for a record; no generated image stands as evidence.
+- [ ] No cut changes what a person meant; the person's approval is on
+  file for any testimonial.
 - [ ] Arabic reads correctly, with joins intact and no letter-spacing.
 - [ ] Text contrast meets the guidelines' computed ratios.
 - [ ] Brand assets used per the guidelines.

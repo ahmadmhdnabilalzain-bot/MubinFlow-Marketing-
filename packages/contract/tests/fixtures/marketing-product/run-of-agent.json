@@ -1,0 +1,16 @@
+{
+  "id": "00000000-0000-4000-8000-000000000017",
+  "client": "sample-cafe",
+  "task": "00000000-0000-4000-8000-000000000016",
+  "agent": "copywriter",
+  "model": "sonnet-model",
+  "state": "done",
+  "usage": {
+    "inputTokens": 12000,
+    "outputTokens": 900,
+    "cachedTokens": 8000
+  },
+  "actualCost": 42000,
+  "startedAt": "2026-12-06T09:00:00Z",
+  "endedAt": "2026-12-06T09:01:00Z"
+}

@@ -25,8 +25,9 @@ same piece (attempt-budget.md): worst case four paid calls.
 
 ## Request anatomy
 
-Order: what moves and how; camera move; speed; what stays; sound
-flag. Shape: "The steam rises slowly and curls left. The camera
+Order: start state; what moves and how; camera move (separate from
+the subject's action); speed; end state where motion matters; what
+stays; sound flag. Shape: "The steam rises slowly and curls left. The camera
 pushes in very slightly. Everything else stays still."
 
 - One subject motion and one camera move at most. The Seedance

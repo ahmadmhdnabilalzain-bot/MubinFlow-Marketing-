@@ -80,3 +80,10 @@ Sahaab's site shows 41 form leads last month; the clinic's booking log
 shows 88 new consultations, 49 of them first contacted by WhatsApp or
 phone. Ads cost AED 22,000. The Performance Lead wants to pause the
 Google campaign because it shows 9 form leads. What do you say?
+
+## Scenario 12: a cover wins (Rimal Roastery)
+Two cover frames for the same gift film ran for 14 days on the same
+audience through the platform's split tool, 20,000 impressions each. A
+(the pour): 1,200 taps and 14 orders. B (the roast-date label): 1,320
+taps and 17 orders. Layla says B is the winner and wants it everywhere.
+Write what the Account Manager hears.

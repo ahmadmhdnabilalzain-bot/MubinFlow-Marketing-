@@ -75,6 +75,23 @@
       "signOff": null
     },
     {
+      "id": "arabic-brand-sheet",
+      "name": "Arabic brand sheet",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "arabic-editor",
+      "consumers": [
+        "copywriter",
+        "graphic-designer",
+        "social-media-manager",
+        "creative-director",
+        "crm-email-specialist",
+        "ppc-specialist",
+        "account-manager"
+      ],
+      "signOff": "creative-director"
+    },
+    {
       "id": "research-dossier",
       "name": "Market, competitor, audience and keyword research",
       "stage": "strategy",
@@ -266,7 +283,10 @@
         "social-media-manager",
         "web-developer"
       ],
-      "signOff": "account-manager"
+      "signOff": "account-manager",
+      "reviewers": [
+        "arabic-editor"
+      ]
     },
     {
       "id": "creative-direction",
@@ -325,7 +345,8 @@
         "seo-specialist",
         "ppc-specialist",
         "crm-email-specialist",
-        "social-media-manager"
+        "social-media-manager",
+        "arabic-editor"
       ],
       "signOff": "creative-director"
     },
@@ -341,7 +362,10 @@
         "crm-email-specialist",
         "web-developer"
       ],
-      "signOff": "creative-director"
+      "signOff": "creative-director",
+      "reviewers": [
+        "arabic-editor"
+      ]
     },
     {
       "id": "content-calendar",
@@ -354,7 +378,10 @@
         "graphic-designer",
         "project-manager"
       ],
-      "signOff": "account-manager"
+      "signOff": "account-manager",
+      "reviewers": [
+        "arabic-editor"
+      ]
     },
     {
       "id": "video-brief",
@@ -366,7 +393,10 @@
         "graphic-designer",
         "copywriter"
       ],
-      "signOff": "creative-director"
+      "signOff": "creative-director",
+      "reviewers": [
+        "arabic-editor"
+      ]
     },
     {
       "id": "community-rules",
@@ -377,7 +407,10 @@
       "consumers": [
         "account-manager"
       ],
-      "signOff": "account-manager"
+      "signOff": "account-manager",
+      "reviewers": [
+        "arabic-editor"
+      ]
     },
     {
       "id": "publishing-log",
@@ -504,7 +537,10 @@
         "copywriter",
         "graphic-designer"
       ],
-      "signOff": "performance-lead"
+      "signOff": "performance-lead",
+      "reviewers": [
+        "arabic-editor"
+      ]
     },
     {
       "id": "landing-page-build",
@@ -564,7 +600,10 @@
       "consumers": [
         "marketing-analyst"
       ],
-      "signOff": "performance-lead"
+      "signOff": "performance-lead",
+      "reviewers": [
+        "arabic-editor"
+      ]
     },
     {
       "id": "optimisation-plan",
@@ -669,7 +708,8 @@
         "managing-director"
       ],
       "reviewers": [
-        "managing-director"
+        "managing-director",
+        "arabic-editor"
       ],
       "signOff": "account-manager"
     },

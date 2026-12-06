@@ -1,78 +1,86 @@
-# Playbook: send the contract and check scope before work starts
+# Playbook: check the terms and scope before work starts
 
 Verified: 2026-12-06.
 
-Trigger: scope, deposit and approver confirmed with the client in
-principle (the same point at which the welcome sequence starts). The
-agent sends the contract and scope pack for e-signature only after the
-person releases it (the account manager signs it off and prepares
-it for release), and then checks that the paperwork
-exists. It never drafts, alters or interprets legal terms; wording,
-price and terms belong to the account manager and counsel.
+Trigger: the client has confirmed the brief on the intake screen and
+accepted the terms of service on the terms screen. The product has no
+e-signed contract and no deposit: the terms screen records who
+accepted and when, and the card is charged for a period only when the
+client approves the plan. This playbook checks that scope, approver
+and terms are on record before work starts. It never drafts, alters
+or interprets legal terms; wording, price and terms belong to the
+account manager and counsel.
 
-Inputs: `proposal` (from the managing director); the contract and
-scope pack released by a person; the scope list; the brief
-draft.
+Inputs: `proposal` when one exists; the terms record (who accepted,
+when); the brief draft; the budgets set at set-up.
+
+## What "start work" means
+
+- Before the terms are accepted: read the intake and draft the brief
+  only. Ask for no access.
+- After the terms are accepted, before the plan is approved: take
+  access through the link screen, read data, take the baseline. Change
+  nothing in a client's account, publish nothing, spend nothing.
+- After the client approves the plan on the plan screen: the plan's
+  work may start, inside its limits.
 
 ## Steps
 
-Step 1, the send, precedes the signed-scope checks in steps 2 to 10.
-
-1. Send. When a person has released the pack, send it through
-   the e-signature tool unchanged, to the licence signatory. Done when
-   the envelope shows as sent and the release is logged.
-2. Confirm the signed document exists and matches the scope list in
-   the brief: services, channels, deliverables, term, start date.
-   Done when each service line in the brief appears in the signed
-   scope, or the gap is sent to the account manager.
-3. Confirm who signed. Compare the signatory with the licence copy
-   and the authorised signatory record. Done when the name and role
-   match, or the account manager has accepted the difference.
-4. Confirm the signature method. Electronic signature is recognised
-   under the UAE electronic transactions law, which strengthens the
-   legal value of digital signatures [S45]; some matters may be
-   excluded by other legislation, so the account manager decides for
-   unusual documents [unverified]. Done when the audit trail from the
-   e-signature tool is saved.
-5. Confirm the deposit and first invoice. Check that the invoice
-   details are complete: legal name, address, tax registration
-   number if registered, amounts in AED, VAT basis (the invoice
-   rules are in the managing-director pack, file uae.md). Done when
-   finance confirms the deposit status.
-6. Confirm the named approver, turnaround and what silence means.
-   Done when it is in writing.
-7. Confirm the media budget responsibility: who holds the card on the
-   ad accounts (the client), spend caps, and the approval rule for
+1. Confirm the terms record exists: the screen, the person, the date.
+   Done when the person and date are copied into the brief's Open
+   items or sign-off line.
+2. Confirm the person who accepted. Compare the name and role with
+   the licence copy from the intake and the authorised user on the
+   account. Done when they match, or the account manager has accepted
+   the difference.
+3. Confirm the scope in the brief: services, channels, platforms the
+   client ticked, term, start date. Done when each service line in the
+   brief appears in the terms and the plan's scope, or the gap goes to
+   the account manager.
+4. Confirm the budgets set at set-up: the content creating budget and
+   the boosting and others budget, each with an owner and a cap. The
+   client's card is entered on the payment provider's own form; never
+   ask for, store or repeat card details. Done when each budget has a
+   figure, a cap and an owner, with the VAT basis written.
+5. Confirm the named approver, turnaround and what silence means.
+   Done when they are on the set-up screen.
+6. Confirm the media budget responsibility: who holds the payment
+   method on each advertising account, spend caps, and the rule for
    changes. Done when each account has a cap and an owner.
-8. Confirm NDA and data-processing note if customer data is in scope.
-   Done when signed or marked not needed.
-9. Confirm permits (see `uae.md`). Done when numbers are recorded or
+7. Confirm customer data. If customer data is in scope, follow
+   [data protection at intake](../frameworks/data-protection-at-intake.md):
+   a stated purpose is recorded, and the account manager decides
+   whether anything more is needed. Done when the answer is recorded
+   or "not needed" is written.
+8. Confirm permits (see `uae.md`). Done when numbers are recorded or
    the hold rule is written.
-10. Start: tell the project manager the start date, the
-   dependencies and the first four review dates. Done when the project
+9. Start: tell the project manager the start date, the dependencies
+   and the first four decision-point dates. Done when the project
    manager acknowledges.
 
 ## Decision points
 
-- Unsigned but "agreed by email": do not start paid work or accept
-  access. Start low-risk discovery only if the account manager says
-  so in writing.
-- Deposit unpaid: hold access requests that give the agency control
-  of spend; allow baseline reading only if the account manager agrees.
-- Scope in the kickoff differs from the signed scope: stop, send to
-  the account manager. Never settle by agreeing verbally.
+- The client says by message that the terms are "agreed" but the
+  screen shows no acceptance: treat as not accepted; ask once,
+  through the account manager, for the acceptance on the screen.
+- Plan not yet approved: the baseline may be read; nothing is changed.
+- Budget unset or card not linked: hold work that spends; allow the
+  baseline reading only.
+- Scope in the plan differs from the terms: stop, send to the account
+  manager. Never settle by agreeing in a message.
 - Client asks for a legal change or a discount: refer, do not answer.
 
 ## Quality gate
 
-Four facts are evidenced by file or message: signed scope, signatory,
-deposit status, named approver.
+Four facts are evidenced by the product's own record: the terms
+accepted (person, date), the budgets with caps, the named approver,
+and the plan's approval before any change.
 
 ## Failure modes
 
-- Starting on goodwill and discovering later that scope was never
-  signed.
+- Starting on goodwill and discovering later that the terms were
+  never accepted.
 - Letting the agency hold the media card or prepay on its own card.
-- Treating the welcome email as the contract.
+- Treating the welcome message as the terms.
 
-Effort: 45 minutes.
+Effort: 30 minutes.

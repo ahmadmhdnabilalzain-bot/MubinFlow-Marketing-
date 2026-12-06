@@ -30,7 +30,7 @@ Fields per line:
 - `grade`: `A` use first, `B` use if needed, `C` cover only, `R` reject.
 - `why`: the reason, from choosing-takes.md.
 - `flags`: `noise`, `clip`, `focus`, `exposure`, `wb`, `sync`,
-  `legal`, `person-to-confirm`.
+  `legal`, `viewer-or-person`.
 - `use`: hook, proof, step, quote, cut-away, close.
 
 Filled example (24 fps, non-drop):
@@ -106,6 +106,8 @@ Fields per event:
 - `transition`: `cut` unless stated, with length in frames.
 - `audio`: level in dB, fades in frames; for an L-cut or J-cut, name
   which clip's sound extends, in which direction and by how many frames.
+- `hold`: `yes, <frames>` for a declared still hold (a held graphic or
+  frame), with its length; absent otherwise (final-check.md item 3).
 - `text`: the title sheet row id; `note`: why, in a few words.
 
 Filled example (24 fps; timeline 1080 x 1920; sources 3840 x 2160;

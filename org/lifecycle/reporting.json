@@ -58,6 +58,15 @@
         { "artifact": "paid-report", "status": "signed-off" },
         { "artifact": "lifecycle-report", "status": "signed-off" }
       ],
+      "needsWhen": [
+        {
+          "artifact": "arabic-brand-sheet",
+          "status": "signed-off",
+          "when": "the piece carries Arabic",
+          "whenId": "piece-carries-arabic",
+          "holdsWhen": "plan"
+        }
+      ],
       "cadence": "monthly",
       "clientApproval": "none",
       "release": true,

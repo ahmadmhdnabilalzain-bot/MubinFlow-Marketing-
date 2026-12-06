@@ -1,0 +1,13 @@
+{
+  "id": "00000000-0000-4000-8000-000000000006",
+  "client": "sample-cafe",
+  "period": "2026-12",
+  "amount": "300.00",
+  "requestedBy": {
+    "userId": "u-owner-1",
+    "name": "Sam Owner",
+    "role": "client-owner"
+  },
+  "reason": "Two more short videos",
+  "requestedAt": "2026-12-06T09:00:00Z"
+}

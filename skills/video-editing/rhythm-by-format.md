@@ -42,7 +42,10 @@ row has its value and its target.
   sounds machine-made: leave 0.1 s.
 - Put each on-screen text on screen for at least the reading time:
   0.3 s plus 0.25 s per word for English, 0.3 s plus 0.3 s per word
-  for Arabic. [judgment]
+  for Arabic. [judgment] If a mandatory line (legal, price, promise) cannot
+  fit its slot at this time, shorten the line, move it to a caption, or
+  lengthen the end card; never shorten the hold. For two languages see
+  arabic-titles.md (two files or fewer words).
 - A "reset" every 8 to 12 seconds: a new shot type, a zoom, a
   sound accent. Place it where the spoken point turns.
 - End on the pay-off. A loop-friendly last frame that matches the
@@ -84,7 +87,7 @@ row has its value and its target.
 - Cut after the end of a phrase: a pause of 0.2 s or more in the
   transcript (input 11) marks it. Keep 2 frames of tail after the last
   word so the final sound is not clipped. Whether the line sounds
-  abrupt is `person to confirm`.
+  abrupt is `viewer-or-person`.
 - Gulf speakers often mix Arabic and English mid-sentence; do not cut
   between the two halves of a code-switched phrase.
 - In a bilingual cut, hold read-only text for the longer of the two

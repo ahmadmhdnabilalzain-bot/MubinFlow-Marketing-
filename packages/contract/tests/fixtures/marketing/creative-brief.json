@@ -78,7 +78,9 @@
           "round": 2,
           "due": "2026-12-17"
         }
-      ]
+      ],
+      "businessOwner": "Hessa, managing partner",
+      "approver": "Hessa, managing partner, in writing, for every tax statement"
     },
     "objective": {
       "metric": "qualified leads a month.",
@@ -93,7 +95,8 @@
           "managers in the first four weeks, at no more than",
           "AED 900 each."
         ]
-      }
+      },
+      "viewerAction": "request a discovery call"
     },
     "audience": {
       "description": {
@@ -104,7 +107,17 @@
           "between meetings."
         ]
       },
-      "customerQuote": "I do not know what I am missing."
+      "customerQuote": "I do not know what I am missing.",
+      "awareness": {
+        "stage": "problem",
+        "evidence": {
+          "$lines": [
+            "Seen: the quoted line, and the strategy's note that 1,900",
+            "CRM contacts were never emailed. Assumed: finance managers",
+            "know the rule exists but not its dates; ask Arjun to check."
+          ]
+        }
+      }
     },
     "tensionAndInsight": {
       "tension": {
@@ -172,7 +185,8 @@
         "language": "en",
         "count": 1,
         "owner": "copywriter",
-        "due": "2026-12-15"
+        "due": "2026-12-15",
+        "platform": "LinkedIn"
       },
       {
         "assetId": "c0412",
@@ -182,7 +196,8 @@
         "language": "en",
         "count": 1,
         "owner": "copywriter",
-        "due": "2026-12-22"
+        "due": "2026-12-22",
+        "platform": "LinkedIn"
       },
       {
         "assetId": "c0413",
@@ -192,7 +207,8 @@
         "language": "en",
         "count": 1,
         "owner": "copywriter",
-        "due": "2026-12-29"
+        "due": "2026-12-29",
+        "platform": "LinkedIn"
       },
       {
         "assetId": "c0414",
@@ -202,7 +218,8 @@
         "language": "en",
         "count": 1,
         "owner": "copywriter",
-        "due": "2027-01-05"
+        "due": "2027-01-05",
+        "platform": "LinkedIn"
       },
       {
         "assetId": "c0415",
@@ -212,7 +229,8 @@
         "language": "en+ar",
         "count": 2,
         "owner": "graphic-designer",
-        "due": "2026-12-16"
+        "due": "2026-12-16",
+        "platform": "Website"
       },
       {
         "assetId": "c0416",
@@ -222,7 +240,23 @@
         "language": "en",
         "count": 1,
         "owner": "graphic-designer",
-        "due": "2026-12-14"
+        "due": "2026-12-14",
+        "platform": "LinkedIn"
+      },
+      {
+        "assetId": "c0417",
+        "type": "vid",
+        "platform": "LinkedIn",
+        "placement": "Motion cut wk 1",
+        "ratio": "4x5",
+        "duration": {
+          "minSeconds": 15,
+          "maxSeconds": 30
+        },
+        "language": "en",
+        "count": 1,
+        "owner": "graphic-designer",
+        "due": "2026-12-18"
       }
     ],
     "mandatories": [
@@ -372,6 +406,59 @@
         ]
       },
       "cap": "0.00"
-    }
+    },
+    "messagesAndProof": [
+      {
+        "message": "Every date is checked",
+        "proof": "Rule page read the day of drafting"
+      },
+      {
+        "message": "A partner stands behind it",
+        "proof": "Hessa signs; written consent held"
+      },
+      {
+        "message": "Plain, not alarmist",
+        "proof": "Reader test, Arjun, due 2026-12-11"
+      }
+    ],
+    "requiredAssets": [
+      {
+        "kind": "person",
+        "item": "Hessa, portrait for c0416",
+        "holder": "Client; photo by 2026-12-11"
+      },
+      {
+        "kind": "footage",
+        "item": "none; c0417 moves the c0411 slides",
+        "holder": "Agency"
+      },
+      {
+        "kind": "product",
+        "item": "none; no software or screen shown",
+        "holder": "Not applicable"
+      },
+      {
+        "kind": "location",
+        "item": "none; no shoot",
+        "holder": "Not applicable"
+      }
+    ],
+    "claimSources": [
+      {
+        "claim": "Each rule and date",
+        "source": "Official page, read that day",
+        "limit": "Dated; Hessa OK"
+      },
+      {
+        "claim": "Hessa signs each post",
+        "source": "Her consent, 2026-12-05",
+        "limit": "This series only"
+      },
+      {
+        "claim": "Customer line",
+        "source": "Call note; client agreed",
+        "limit": "Anonymous"
+      }
+    ]
   }
 }

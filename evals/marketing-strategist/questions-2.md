@@ -1,0 +1,103 @@
+# Questions: marketing-strategist (content and creative strategy)
+
+An agent must answer each from the pack alone.
+
+### Q5: How do you find whether an emotional or a rational motive drives
+  a purchase?
+Expected: Use two sources at least: code interview and review words,
+  read the forces map, count the first sales question, test the lead;
+  check the stage.
+File: frameworks/motivation-and-message.md
+
+### Q6: Where does the lead motive go in a piece, and where the other?
+Expected: The lead in the hook, headline or first seconds; the other
+  in the proof. Opening with both says neither.
+File: frameworks/motivation-and-message.md
+
+### Q7: What did the IPA analysis find about emotional and rational
+  campaigns?
+Expected: Emotional campaigns gave stronger long-term effects and
+  rational ones stronger short-term effects; mostly UK data, so not a
+  UAE measure.
+File: frameworks/motivation-and-message.md
+
+### Q8: What are the four evidence labels for audience knowledge?
+Expected: Measured, observed, inferred, assumed; an unknown stays
+  unknown and is never filled in.
+File: frameworks/audience-knowledge.md
+
+### Q9: What does a "does not know" row become in the brief?
+Expected: What the content explains, ordered by how much it blocks
+  action; "knows" rows are skipped or used as shared ground.
+File: frameworks/audience-knowledge.md
+
+### Q10: When is a piece made for paid rather than adapted from organic?
+Expected: When it needs an end date, price, cleared claim, landing
+  page, targeted audience or hard call to action; it is written for a
+  stranger from the first second.
+File: frameworks/organic-and-paid.md
+
+### Q11: Which organic pieces are never promoted?
+Expected: Those that depend on context (replies, in-jokes, trending
+  sounds), or whose music, face or claim was not cleared for paid.
+File: frameworks/organic-and-paid.md
+
+### Q12: In what order do pieces run in a campaign?
+Expected: Seed, launch, sustain, convert, afterglow; reach, then proof,
+  then offer; never the offer first.
+File: frameworks/sequencing-and-refresh.md
+
+### Q13: How is the refresh date set, and who sets the fatigue
+  thresholds?
+Expected: By exposure, from frequency and the account's own history,
+  a week before the average person tires; the performance packs hold
+  the thresholds.
+File: frameworks/sequencing-and-refresh.md
+
+### Q14: What are hero, hub and help, and which is usually missing?
+Expected: A few big moments, a regular series, and always-on answers;
+  most teams have no hub.
+File: frameworks/content-planning.md
+
+### Q15: How do evergreen and time-sensitive pieces differ in the
+  calendar?
+Expected: Time-sensitive: placed first with start, end and take-down;
+  evergreen: a review date and a re-run slot, filling the gaps. A dated
+  rule is time-sensitive.
+File: frameworks/content-planning.md
+
+### Q16: What belongs in a recurring series before it launches?
+Expected: A name, fixed format, voice and slot, a cadence the team can
+  hold, an episode bank of 12, and a read at episode six.
+File: frameworks/content-planning.md
+
+### Q17: Why is recruitment a separate goal?
+Expected: The audience is candidates; the goal is qualified
+  applications and hires, not clicks; own KPI tree and budget line.
+File: frameworks/recruitment-and-employer.md
+
+### Q18: Who contacts candidates, and who owns job-advert rules?
+Expected: The agency never contacts candidates (a person releases
+  outreach); advert rules go to the compliance owner.
+File: frameworks/recruitment-and-employer.md
+
+### Q19: How many extra product page versions can an app publish on the
+  App Store?
+Expected: Up to 70 additional versions, each with its own link.
+File: frameworks/placements-beyond-feeds.md
+
+### Q20: What do four lines of a brief for signage or an exhibition
+  screen state?
+Expected: Distance and dwell, sound off, one short message and a clear
+  loop, and the one action.
+File: frameworks/placements-beyond-feeds.md
+
+### Q21: What does a test record hold?
+Expected: Hypothesis, variable and variants, audience, dates, metric,
+  result, limits, decision.
+File: frameworks/creative-testing.md
+
+### Q22: What does Google Play call a result below the minimum
+  detectable effect?
+Expected: A draw, and it is logged as a result.
+File: frameworks/creative-testing.md

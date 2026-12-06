@@ -3,3 +3,8 @@ export * from "./status";
 export * from "./gates";
 export * from "./release";
 export * from "./lifecycle";
+export * from "./plan-size";
+export * from "./expectation";
+export * from "./attempts";
+export * from "./right-size";
+export * from "./funding";

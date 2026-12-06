@@ -8,12 +8,13 @@ person's written limits in the plan override them if they are tighter.
 
 Release levels and standing releases are defined in the agency's
 hand-off standard: level 1 is the default; level 2 allows a standing
-release signed per client. The limits below are defaults a person
-signs as the standing release "budget and bid limits"; a person's
-written limits override them if tighter.
+release signed per client. The limits below are defaults the client
+sets as the standing release "budget and bid limits" when approving
+the plan; the client's written limits override them if tighter.
 
 1. Launch only a `campaign-build` that the performance lead signed off
-   and a person released, after a passed
+   and the client released on the campaign screen (at level 2, the
+   released paid plan names it), after a passed
    [pre-launch checklist](../checklists/pre-launch.md).
 2. Never exceed the approved monthly budget or daily cap. The daily
    cap is the monthly budget divided by 30.4; Google may spend up to
@@ -21,18 +22,20 @@ written limits override them if tighter.
    campaign budgets so that twice the sum stays under the monthly cap
    [judgment].
 3. Budget changes: up to 20% of a campaign's daily budget, no more
-   than once in 7 days, never above the plan total [judgment]. At
-   level 2 inside the standing release the agent makes them; at level 1
-   it prepares them for a person's release.
+   than once in 7 days, never above the plan total [judgment]. Inside
+   the standing release "budget and bid limits" the agent makes them,
+   at level 1 and level 2; above it, it prepares them for the client's
+   release.
 4. Bid or target changes: up to 15%, once per learning period; never
    loosen a target cost beyond break-even cost
-   ([break-even](break-even.md)) [judgment]. Same split between levels.
+   ([break-even](break-even.md)) [judgment]. Same rule as rule 3.
 5. Safe stop, a protective action that needs no release at any level
    and is never delayed: pause your own live activity when spend is
    above plan, tracking breaks, a disapproval makes the ad unsafe, a
    sector rule is breached, or the client says to stop. Log it and tell
    the performance lead and account manager at once. Starting again is
-   a release by a person. Never pause another role's channel: ask its
+   a release: the client's on the campaign screen, or at level 2 the
+   released paid plan. Never pause another role's channel: ask its
    owner.
 6. Never change conversion actions, attribution settings or account
    billing without a person's release.
@@ -54,6 +57,6 @@ written limits override them if tighter.
 
 - Monthly cap (AED); daily cap; per-campaign caps.
 - Maximum single-change step (rules 3 and 4).
-- Above them a person releases. The performance lead signs the change
+- Above them the client releases. The performance lead signs the change
   off and the account manager prepares it; above the plan total the
   client's approval is on record first.

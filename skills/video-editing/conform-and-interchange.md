@@ -22,12 +22,16 @@ variable or constant rate, timecode. Numbers are starting points.
   drop-frame with semicolons (00:01:00;02). Use non-drop for 23.976, 24,
   25 and 30. Mixing the two makes timecodes disagree by up to 3.6 s per
   hour. [unverified]
-- **Variable frame rate (phone clips)**: convert to constant frame rate
-  once, at ingest, to the project rate, with a tool that duplicates or
-  drops whole frames (a "constant frame rate" conversion in a
-  code-driven renderer). [S24] Cost: one re-encode, so convert from the
-  original, keep the original, and check for dropped frames by
-  comparing durations. Retiming by frame blending softens motion and is
+- **Variable frame rate (phone clips)**: first make the clip constant
+  at its own rate (a 30 fps average becomes constant 30), at ingest, with
+  a tool that duplicates or drops whole frames (a "constant frame rate"
+  conversion in a code-driven renderer). [S24] Cost: one re-encode, so
+  convert from the original, keep the original, and check for dropped
+  frames by comparing durations. Only then, if the project is another
+  rate, choose a deliberate named conversion (for example 30 to 24 by
+  frame dropping, or by optical-flow retiming) and accept its cost.
+  Converting straight to 24 drops frames unevenly and judders, the fault
+  diagnosis-picture.md names. Frame blending softens motion and is
   avoided unless the speed change is small.
 - One rule for a clip at a different frame rate: convert it once, at
   conform, to the project rate with its own timing kept, and place only

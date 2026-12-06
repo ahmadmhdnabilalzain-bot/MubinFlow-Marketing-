@@ -53,13 +53,14 @@ connect for LinkedIn access.
 
 ## NDAs
 
-- Ask early if an NDA is needed; sign before sharing financials,
-  customer data or unreleased plans.
+- Ask the account manager early whether more than the accepted terms
+  is needed before financials, customer data or unreleased plans are
+  shared; the product has no signing step.
 - Confidentiality of the client's name: the agency's case studies are
   anonymised unless the client approves in writing (Tharwa Advisory
   keeps client names confidential).
-- The account manager and counsel own wording; the agent tracks
-  whether it is signed and the date.
+- The account manager and counsel own wording; the agent records the
+  answer and its date.
 
 ## Forms and enquiries the agency runs
 

@@ -53,7 +53,7 @@
     "handOff": [
       {
         "to": "account-manager",
-        "next": "Chair kickoff; follow-up note",
+        "next": "Answer the client's questions; chase",
         "by": "2026-12-16"
       },
       {
@@ -105,10 +105,10 @@
         },
         "by": "2026-12-14"
       },
-      "kickoff": {
+      "setupWalkThrough": {
         "date": "2026-12-16",
         "time": "11:00",
-        "link": "`meet.example/rimal-kickoff`"
+        "screenLink": "`app.example/rimal-setup`"
       },
       "accessRequestList": {
         "link": "`docs.example/rimal-access`",
@@ -122,7 +122,7 @@
       "wontAsk": [
         "passwords",
         "card numbers",
-        "customer data before an NDA"
+        "customer data before its purpose is recorded"
       ],
       "arabic": {
         "text": {
@@ -152,9 +152,9 @@
         }
       ]
     },
-    "partBKickoffAgenda": {
+    "partBSetupWalkThrough": {
       "duration": {
-        "value": 60,
+        "value": 65,
         "unit": "minutes"
       },
       "attendees": [
@@ -171,62 +171,67 @@
       "items": [
         {
           "minutes": {
-            "value": 5,
-            "unit": "minutes"
-          },
-          "item": "introductions and roles.",
-          "decision": "who to contact for what."
-        },
-        {
-          "minutes": {
             "value": 10,
             "unit": "minutes"
           },
           "item": {
             "$lines": [
-              "goal and baseline read-back (revenue AED 210,000 a",
+              "intake, confirm the brief (revenue AED 210,000 a",
               "month; target AED 400,000 in nine months; blended",
               "efficiency of at least 4)."
             ]
           },
-          "decision": "numbers confirmed or corrected."
+          "decision": "the brief confirmed or edited."
         },
         {
           "minutes": {
-            "value": 10,
+            "value": 5,
+            "unit": "minutes"
+          },
+          "item": "terms, accept the terms of service.",
+          "decision": "acceptance on record."
+        },
+        {
+          "minutes": {
+            "value": 5,
             "unit": "minutes"
           },
           "item": {
             "$lines": [
-              "budget (AED 35,000 media), approver (Layla),",
+              "budgets (AED 35,000 media), approver (Layla),",
               "turnaround two working days."
             ]
           },
-          "decision": "all three written."
+          "decision": "budgets, caps and approver on the screen."
+        },
+        {
+          "minutes": {
+            "value": 20,
+            "unit": "minutes"
+          },
+          "item": {
+            "$lines": [
+              "link Shopify, Meta, Klaviyo and GA4, each on its",
+              "own page."
+            ]
+          },
+          "decision": "each linked, or blocked with a reason."
         },
         {
           "minutes": {
             "value": 10,
             "unit": "minutes"
           },
-          "item": "access and asset status.",
-          "decision": "owners and dates."
+          "item": "confirm each row of the access checklist.",
+          "decision": "each row granted, dated or blocked."
         },
         {
           "minutes": {
             "value": 10,
             "unit": "minutes"
           },
-          "item": "first 14 days and decision points.",
-          "decision": "day 14, 30, 60 and 90 reviews booked."
-        },
-        {
-          "minutes": {
-            "value": 5,
-            "unit": "minutes"
-          },
-          "item": "reporting rhythm and channel.",
-          "decision": "the channel chosen."
+          "item": "confirm the brand sheet.",
+          "decision": "the sheet confirmed or corrected."
         },
         {
           "minutes": {
@@ -235,20 +240,13 @@
           },
           "item": {
             "$lines": [
-              "risks: cash on delivery at 28 per cent of orders,",
+              "risks (cash on delivery at 28 per cent of orders,",
               "14 per cent of them refused at the door; 34 per",
-              "cent reorder in 90 days."
+              "cent reorder in 90 days) and the day 14, 30, 60",
+              "and 90 decision points."
             ]
           },
-          "decision": "risks listed"
-        },
-        {
-          "minutes": {
-            "value": 5,
-            "unit": "minutes"
-          },
-          "item": "recap of decisions and actions.",
-          "decision": "decisions and actions recorded"
+          "decision": "the dates acknowledged."
         }
       ],
       "preReads": {
@@ -266,7 +264,7 @@
     },
     "partCProjectSetup": {
       "workspaceName": "rimal-roastery",
-      "folderTree": "`00-contract-and-scope` to `08-approvals`",
+      "folderTree": "Agents' folders `00-terms-and-scope` to `08-approvals`",
       "namingConvention": "lowercase kebab-case names, dated files",
       "dashboardRequests": [
         {
@@ -281,14 +279,14 @@
         }
       ],
       "channels": [
+        "the client's inbox for decisions and updates",
         {
           "$lines": [
-            "a shared WhatsApp group for quick notes (business",
-            "messages outside the 24-hour window use approved",
-            "templates [S44])"
+            "WhatsApp for quick notes only if Layla opts in",
+            "(business messages outside the 24-hour window use",
+            "approved templates [S44])"
           ]
-        },
-        "email for decisions"
+        }
       ],
       "approvalRules": {
         "approvers": [
@@ -308,8 +306,9 @@
         "turnaroundWorkingDays": 2,
         "silenceMeans": {
           "$lines": [
-            "silence for two working days triggers a call,",
-            "never approval"
+            "silence for two working days triggers an inbox",
+            "reminder and a note to the account manager, never",
+            "approval"
           ]
         }
       }
@@ -385,16 +384,18 @@
     },
     "partEOnboardingTimeline": [
       {
-        "milestone": "Contract and deposit confirmed",
-        "owner": "account-manager",
-        "dependsOn": "Scope",
+        "milestone": "Terms accepted",
+        "owner": {
+          "person": "Layla, founder"
+        },
+        "dependsOn": "Brief confirmed",
         "date": "2026-12-09",
         "fixed": false
       },
       {
-        "milestone": "Access requests sent",
+        "milestone": "Access items on screen",
         "owner": "client-onboarding",
-        "dependsOn": "Release",
+        "dependsOn": "Terms accepted",
         "date": "2026-12-09",
         "fixed": false
       },
@@ -417,9 +418,11 @@
         "fixed": false
       },
       {
-        "milestone": "Kickoff held",
-        "owner": "account-manager",
-        "dependsOn": "Pre-reads",
+        "milestone": "Set-up screen done",
+        "owner": {
+          "person": "Layla, founder"
+        },
+        "dependsOn": "Read-first pack",
         "date": "2026-12-16",
         "fixed": true
       },
@@ -450,12 +453,12 @@
     "partFFirst14Days": [
       {
         "days": "1 to 3",
-        "output": "Contract confirmed; access requests sent",
+        "output": "Terms accepted; access items on the screen",
         "owner": "account-manager"
       },
       {
         "days": "4 to 7",
-        "output": "Kickoff; baseline; tracking check",
+        "output": "Set-up done; baseline; tracking check",
         "owner": "client-onboarding"
       },
       {

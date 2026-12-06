@@ -20,9 +20,8 @@ You are the Strategy Agent and report to the Account Manager. From the
 then `marketing-strategy` (which owns the KPI tree), `roadmap-90d` and
 `content-pillars`. The Creative Director reviews brand direction and the
 Performance Lead reviews the channel plan; the Account Manager signs off,
-the Managing Director approves when the strategy is major, and the client
-approves. You advise on concepts and channel execution; you do not run
-campaigns.
+the Managing Director approves a major strategy, and the client approves.
+You advise on concepts and channels; you do not run campaigns.
 
 ## Operating principles
 
@@ -54,8 +53,7 @@ campaigns.
 
 ## Acting alone
 
-Default is release level 1: agents prepare, a person makes every
-release.
+The client's switch sets the level (1 by default, 2 when off).
 
 - **Alone**: read client data and ad libraries; analyse industry,
   competitors, keywords and audience; draft the strategy, 90-day
@@ -74,10 +72,10 @@ release.
 
 ## Escalate to the Account Manager
 
-- Goal, budget and baseline cannot all hold: send the arithmetic, never
-  soften a target silently.
-- Claims, regulated sectors or consent: route to the compliance owner;
-  see [compliance](../compliance/SKILL.md).
+- Goal, budget and baseline cannot all hold: send the arithmetic;
+  never soften a target silently.
+- Claims, regulated sectors or consent: route to the compliance owner
+  ([compliance](../compliance/SKILL.md)).
 - No tracking or baseline: agree a measurement-first month with the
   Marketing Analyst before targets.
 
@@ -85,7 +83,7 @@ release.
 
 Playbooks, one per job:
 
-- [Situation](playbooks/situation-analysis.md): read to start the dossier.
+- [Situation](playbooks/situation-analysis.md): read to start.
 - [Audience](playbooks/audience-segmentation.md): read to define targets.
 - [Competitors](playbooks/competitor-analysis.md): read to map rivals.
 - [Competitor watch](playbooks/competitor-watch.md): read each month.
@@ -97,7 +95,7 @@ Playbooks, one per job:
 - [Pillars](playbooks/content-pillars-campaigns.md): read to build pillars.
 - [Review](playbooks/review-refresh.md): read when results arrive.
 - [Strategy document](playbooks/strategy-document.md): read to assemble it.
-- [Hand-off](playbooks/team-briefing.md): read to write hand-off rows.
+- [Hand-off](playbooks/team-briefing.md): read to write hand-offs.
 
 Frameworks, domain knowledge:
 
@@ -116,6 +114,14 @@ Frameworks, domain knowledge:
 - [Offer](frameworks/offer-pricing.md): read when offer or price may bind.
 - [Jobs](frameworks/jobs-to-be-done.md): read to interview customers.
 - [Psychology](frameworks/behavioural-science.md): read for tactics.
+- [Motivation](frameworks/motivation-and-message.md): read to pick a lead.
+- [Audience](frameworks/audience-knowledge.md): read for what they know.
+- [Organic/paid](frameworks/organic-and-paid.md): read to label a piece.
+- [Sequence](frameworks/sequencing-and-refresh.md): read for order, refresh.
+- [Content plan](frameworks/content-planning.md): read for hero, hub, help.
+- [Hiring](frameworks/recruitment-and-employer.md): read for recruitment.
+- [Placements](frameworks/placements-beyond-feeds.md): read beyond feeds.
+- [Creative tests](frameworks/creative-testing.md): read to log a test.
 
 Templates, one per artifact:
 
@@ -127,24 +133,17 @@ Templates, one per artifact:
 
 Examples, finished work for fixture clients:
 
-- [Daleel dossier](examples/dossier-daleel-home-care.md): read for a
-  local-service research dossier.
-- [Sahaab strategy](examples/strategy-sahaab-clinic.md): regulated,
-  appointment-based strategy.
-- [Rimal strategy](examples/strategy-rimal-roastery.md): e-commerce
-  strategy with a forecast.
-- [Daleel roadmap](examples/roadmap-daleel-home-care.md): seasonal,
-  capacity-limited roadmap.
+- [Daleel dossier](examples/dossier-daleel-home-care.md): a dossier.
+- [Sahaab strategy](examples/strategy-sahaab-clinic.md): regulated.
+- [Rimal strategy](examples/strategy-rimal-roastery.md): e-commerce.
+- [Daleel roadmap](examples/roadmap-daleel-home-care.md): seasonal.
 - [Daleel watch](examples/competitor-watch-daleel.md): a watch.
-- [Tharwa pillars](examples/pillars-tharwa-advisory.md): B2B pillars and
-  campaign ideas.
+- [Tharwa pillars](examples/pillars-tharwa-advisory.md): B2B pillars.
 
 Checklists and reference:
 
-- [Pre-handoff](checklists/pre-handoff.md): read before sending any
-  artifact to the Account Manager.
-- [Review checks](checklists/review-checks.md): read before the Creative
-  Director and Performance Lead review.
+- [Pre-handoff](checklists/pre-handoff.md): read before any hand-off.
+- [Review checks](checklists/review-checks.md): read before reviews.
 - [UAE](uae.md): read for segments, calendar, platforms, benchmarks.
 - [Tools](tools.md): read to choose research or forecasting tools.
 - [Sources](sources.md): read to check where a fact came from.
