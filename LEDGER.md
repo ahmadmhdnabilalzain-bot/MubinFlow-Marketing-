@@ -1245,3 +1245,65 @@ client names, figures or secrets in any pushed file or branch. Work
 made for a named client (its site, its brand, the pieces made for
 it) is kept outside the repository.
 
+
+### 4ag. A new lead, and the standing rules restated (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-32.md`. A lead on another
+account takes over on the integration branch.
+
+- **The priority is media quality**: the studio, the 3D and physics
+  rendering and the toolbox, built into the product so that an agent
+  on the API has them.
+- **Showing a video.** No video is shown to the owner until the lead
+  has looked at its frames and they look rendered, not drawn. Where
+  nothing has judged a piece, the lead says "not judged" and gives
+  no score.
+- **Restated, unchanged:** the repository stays public until the app
+  is finished, and a named client's material stays outside it (4af);
+  the bar is the top five of the field (4ad); no password, key or
+  token is ever asked for in chat; plugins and skills that help are
+  looked for and installed; access and approvals are granted in
+  advance.
+
+### 4ah. The lead's calls on taking over (lead, 2026-12-06)
+
+Technical rulings; the owner can overrule any of them.
+
+- **The check.** The full check could pass or fail with the random
+  seed of one property test in the engine. Unit E7 makes that class
+  of input part of every run and corrects the lookups it finds.
+- **The frames, as the new lead saw them.** The committed 3D frames
+  read as rendered, and not yet as designed: framing, set, light
+  and the shape of the heap. The studio's two sample pieces were
+  rendered and looked at too. None of it has been laid beside
+  references by a viewer or a person, so none of it has a score.
+- **Order of the media work.** First, at once and on separate
+  files: P1, the studio's plumbing for the families
+  (`docs/briefs/s3-p1-studio-plumbing.md`); F7a, the motion core,
+  and F7b, the sound engine
+  (`docs/briefs/s3-f7-core-and-sound.md`); S2b, the look of the 3D
+  renderer (`docs/briefs/s3-s2b-three-d-look.md`); Q2, the route
+  rule corrected to 4ae (`docs/briefs/s3-q2-route-rule.md`). Then
+  the six other families of the effects study, one worker each, a
+  faster render, and the wiring of core and sound into the
+  composition. Then the knowledge the packs lack, the second reads
+  of the core, the client piece, part 3B.
+- **Families are folders, and three kinds act on the whole scene.**
+  A family worker touches only its own folders. Joins act on two
+  clips over a window; camera moves act on tracks by their depth;
+  finish steps act on the finished frame, in Node, in linear light,
+  with the same numbers on every machine.
+- **The catalogue is a generated skill of its own**
+  (`skills/studio-catalogue`), given to every agent that holds
+  `motion-design`, as `document-shapes` is given: the pack's router
+  was at its limit and seven families would not fit.
+- **What became of S1's next round.** The end card on a grid goes
+  to the brand family; depth in the picture move to the camera
+  family; a faster render is a unit of its own after P1; real
+  sound is F7b.
+- **Liquids wait** for a render host with a GPU: on four processor
+  cores a pour is hours of simulation for one shot.
+- **No pull request** is opened unless the owner says "open the
+  pull request" (section 2, 3d), whatever a session's own defaults
+  say.
