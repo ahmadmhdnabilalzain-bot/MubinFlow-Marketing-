@@ -9,9 +9,8 @@
 - Sign-off: `account-manager`, 2027-01-14
 - Client approval: Layla, founder, 2027-01-15, email "Rimal Feb
   calendar"
-- Release: account lead, 2027-01-18, level 1; covers rows 001 to 005,
-  whose final content the account lead saw. Rows 006 and 007 are made
-  later and wait for their own release.
+- Release: Nadia, account lead, 2027-01-18, level 1, standing release
+  `released-content-calendar`
 
 ## Calendar header
 
@@ -21,19 +20,26 @@
   14% of cash-on-delivery orders are refused at the door, so action
   posts push prepaid checkout; 34% of customers reorder within 90
   days, so the subscription post targets existing buyers first.
-- Platforms and cadence: Instagram 4 feed posts a week plus daily
-  stories; TikTok 3 videos a week; WhatsApp Channel 1 post a week.
-  Gulf Standard Time; reels 19:30 and carousels 12:30, moving to
-  21:30 and 20:30 from 8 Feb [judgment].
+- Platforms and cadence: Instagram, 4 feed posts a week plus daily
+  stories, reels 19:30 and carousels 12:30, moving to 21:30 and 20:30
+  from 8 Feb [judgment]; TikTok, 3 videos a week at 19:30; WhatsApp
+  Channel, 1 post a week at 12:30. Gulf Standard Time.
 - Pillar mix target: brewing craft 45%, the roastery 30%,
   subscription and gifting 25%.
-- Calendar moments: 1 to 7 Feb pre-Ramadan stock-up (post); about 8
-  Feb Ramadan begins, estimate (adapt: tone, evening slots);
-  Valentine's Day 14 Feb (stay silent: off pillar); from 22 Feb Eid
-  gifting plan (post); Eid al-Fitr expected 9 or 10 March, estimate.
-  Moon sighting decides. [S126][S127]
-- Capacity: designer 14 assets, copywriter 20 captions, 4 shoot days
-  with Layla on 2, 9, 16 and 23 Feb.
+- Calendar moments:
+  - Pre-Ramadan stock-up, 1 to 7 Feb, post: customers stock up before
+    Ramadan and the subscription fits.
+  - Ramadan begins, about 8 Feb (estimate), adapt: tone and evening
+    slots; moon sighting decides. [S126][S127]
+  - Valentine's Day, 14 Feb, stay silent: off pillar, no gifting angle.
+  - Eid gifting plan, from 22 Feb, post: gifting is the action pillar.
+  - Eid al-Fitr, 9 or 10 March (estimate), adapt: next month's
+    calendar carries it; moon sighting decides. [S126][S127]
+- Capacity: designer 14 assets, copywriter 20 captions; 4 shoot days
+  with Layla on 2027-02-02, 2027-02-09, 2027-02-16 and 2027-02-23.
+- Standing release limits: posts as listed, no price or delivery
+  claim beyond the shop sheet; owner `social-media-manager`; ends
+  2027-02-28.
 
 ## Post slots
 
@@ -46,9 +52,6 @@
 | rim_202702_005 | 2027-02-06 12:30 | instagram |
 | rim_202702_006 | 2027-02-08 21:30 | instagram |
 | rim_202702_007 | 2027-02-10 20:30 | instagram |
-
-Excerpt of weeks 1 and 2. Weeks 3 and 4 follow the same pattern,
-with gifting posts from 22 to 28 Feb.
 
 ## Post content
 
@@ -69,36 +72,37 @@ with gifting posts from 22 to 28 Feb.
   an Arabic second paragraph. Shop link in bio: source `instagram`,
   medium `social`, campaign `rim_uae_eng_meta_roast-day_202702`.
 - `rim_202702_002`: "Your V60 is bitter because of one thing." Grind
-  one step coarser. en. Call to action: save; no link.
+  one step coarser. en.
+  Call to action: save. UTM: Not applicable: no link.
 - `rim_202702_003`: "Stock up before the month changes." Skip-a-month
   and pause options. en. Link sticker to the subscription page: source
   `instagram`, medium `social`, campaign
   `rim_uae_sal_meta_subscription_202702`, content `story-sub`.
 - `rim_202702_004`: "I tasted the same coffee at 7 grinds." The grind
-  changes the cup. en. Call to action: none, no comment bait.
+  changes the cup. en. Call to action: none.
+  UTM: Not applicable: no link.
 - `rim_202702_005`: "Meet Omar who packs your box." The people
   behind the roast; Omar has given consent. en. Call to action: none.
+  UTM: Not applicable: no link.
 - `rim_202702_006`: "After iftar, the best 4 minutes of your night."
   The iftar-hour brew; no daytime eating or drinking on screen. Arabic
   voice, English captions (both). Call to action: save.
+  UTM: Not applicable: no link.
 - `rim_202702_007`: "A box for the Ramadan table." A gift plan with
   prices from the shop sheet. en. Link in bio: source `instagram`,
   medium `social`, campaign `rim_uae_sal_meta_gifting_202702`.
 
 ## Post assets and approvals
 
-| id | asset ids | publish status | owner | client approval |
-|---|---|---|---|---|
-| rim_202702_001 | rim_c0101_car_4x5_en_v1 | final | Omar | Layla |
-| rim_202702_002 | rim_c0102_vid_9x16_en_v1 | final | SMM | Layla |
-| rim_202702_003 | rim_c0103_sto_9x16_en_v1 | final | SMM | none needed |
-| rim_202702_004 | rim_c0104_vid_9x16_en_v1 | final | SMM | none needed |
-| rim_202702_005 | rim_c0105_img_4x5_en_v1 | final | Omar | Omar, consent |
-| rim_202702_006 | rim_c0106_vid_9x16_ar_v1 | in design | SMM | Layla |
-| rim_202702_007 | rim_c0107_car_4x5_en_v1 | in copy | Layla | Layla |
-
-Owner SMM is `social-media-manager`; Omar approves dates; Layla checks
-prices on row 007.
+| id | asset ids | publish status | client approval |
+|---|---|---|---|
+| rim_202702_001 | rim_c0101_car_4x5_en_v1 | final | Layla, founder |
+| rim_202702_002 | rim_c0102_vid_9x16_en_v1 | final | Layla, founder |
+| rim_202702_003 | rim_c0103_sto_9x16_en_v1 | final | none needed |
+| rim_202702_004 | rim_c0104_vid_9x16_en_v1 | final | none needed |
+| rim_202702_005 | rim_c0105_img_4x5_en_v1 | final | Omar, operations |
+| rim_202702_006 | rim_c0106_vid_9x16_ar_v1 | in design | Layla, founder |
+| rim_202702_007 | rim_c0107_car_4x5_en_v1 | in copy | Layla, founder |
 
 ## Reserve posts
 
@@ -110,15 +114,16 @@ prices on row 007.
 
 | Item | Owner | Due |
 |---|---|---|
-| rim_202702_006: no final asset until the 2 Feb cut | Omar | 2027-02-05 |
-| Valentine's slot: story-only reuse of the brew reel | lead | 2027-02-10 |
-| Confirm Ramadan delivery hours | Layla | 2027-01-25 |
-| Giveaway for Eid: permit route with counsel | account lead | 2027-02-15 |
+| rim_202702_006: final asset after 2 Feb cut | Omar, operations | 2027-02-05 |
+| Release for rows 006 and 007 once final | Nadia, account lead | 2027-02-08 |
+| Valentine's slot: story reuse | `social-media-manager` | 2027-02-10 |
+| Confirm Ramadan delivery hours | Layla, founder | 2027-01-25 |
+| Eid giveaway: permit route with counsel | Nadia, account lead | 2027-02-15 |
 
 ## Hand-off
 
 | To | What they do next | By |
 |---|---|---|
-| Copywriter | Captions for rows 001 to 007 | 2027-01-20 |
-| Graphic Designer | Carousels and story frames, 14 assets | 2027-01-28 |
-| Project Manager | Dates for the plan: shoots, designs | 2027-01-20 |
+| `copywriter` | Captions for rows 001 to 007 | 2027-01-20 |
+| `graphic-designer` | Carousels and story frames, 14 assets | 2027-01-28 |
+| `project-manager` | Dates for the plan: shoots, designs | 2027-01-20 |

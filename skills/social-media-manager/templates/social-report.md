@@ -25,8 +25,8 @@ The Marketing Analyst reads Numbers and Conversion path.
 ## What happened
 
 - Posts published against planned, with each miss and its cause.
-- Top three and bottom three posts by the metric of their job, one
-  sentence of reason each.
+- Top three and bottom three posts by the metric of their job, each
+  with one sentence of reason.
 - Community: volume, share answered inside window, escalations.
 
 ## Numbers
@@ -57,8 +57,9 @@ Two to four rows. Confidence from: high, medium, low.
 | change | owner | date | signal that will judge it |
 |---|---|---|---|
 
-Include experiments with their decision date and boost candidates
-with the status of the boost brief.
+Owner: agent id or named person with role. Include experiments with
+their decision date, and a boost candidate as a row with the boost
+brief's date.
 
 ## Open items
 
