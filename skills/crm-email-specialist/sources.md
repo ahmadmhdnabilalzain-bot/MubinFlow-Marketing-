@@ -251,3 +251,372 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: template quality ratings and pausing
+
+## S29
+- title: Data protection laws
+- publisher: UAE Government portal
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: 2025-12-04
+- retrieved: 2026-12-06
+- tier: P
+- supports: PDPL consent rule, scope, in-force date
+
+## S30
+- title: One region, multiple regimes: regulatory divergence in GCC data protection laws
+- publisher: Stephenson Harwood
+- url: https://www.stephensonharwood.com/insights/one-region-multiple-regimes-regulatory-divergence-in-gcc/
+- published: 2026-11-25
+- retrieved: 2026-12-06
+- tier: S
+- supports: PDPL regulations status, DIFC and ADGM bases
+
+## S31
+- title: Regulatory policy: unsolicited electronic communications v1.1
+- publisher: TDRA
+- url: https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/cellular-phone-spam-regulatory-policy-English.ashx
+- published: 2022-06-13
+- retrieved: 2026-12-06
+- tier: P
+- supports: SMS consent records, hours, AD sender prefix
+
+## S32
+- title: Marketing short message service
+- publisher: TDRA
+- url: https://tdra.gov.ae/en/initiatives/marketing-short-message-service
+- published: 2025-10-16
+- retrieved: 2026-12-06
+- tier: P
+- supports: TDRA monitoring of marketing SMS
+
+## S33
+- title: Telemarketing and voice spam
+- publisher: TDRA
+- url: https://tdra.gov.ae/en/consumer-tool-hub/topics/telemarketing-voice-spam
+- published: 2026-07-13
+- retrieved: 2026-12-06
+- tier: P
+- supports: Do Not Call Register how to join
+
+## S34
+- title: Consumer protection
+- publisher: UAE Government portal
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: 2026-09-02
+- retrieved: 2026-12-06
+- tier: P
+- supports: consumer protection law and telemarketing resolutions
+
+## S35
+- title: Working hours in the public sector
+- publisher: UAE Government portal
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/working-in-uae-government-sector/working-hours-in-the-public-sector
+- published: 2026-08-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: federal weekend and Friday hours
+
+## S36
+- title: When is Ramadan 2027: potential dates announced for the UAE
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2026/10/06/ramadan-2027-uae-dates-eid-al-fitr-holiday/
+- published: 2026-10-06
+- retrieved: 2026-12-06
+- tier: S
+- supports: expected Ramadan and Eid al-Fitr 2027 dates
+
+## S37
+- title: Are you letting online leads go cold
+- publisher: SmartCompany
+- url: https://www.smartcompany.com.au/marketing/20110704-are-you-letting-online-leads-go-cold/
+- published: 2011-07
+- retrieved: 2026-12-06
+- tier: S
+- supports: figures reported from the HBR lead-response study
+
+## S38
+- title: Cart abandonment rate statistics
+- publisher: Baymard Institute
+- url: https://baymard.com/lists/cart-abandonment-rate
+- published: 2026-10-28
+- retrieved: 2026-12-06
+- tier: S
+- supports: average cart abandonment rate
+
+## S39
+- title: The abandoned cart benchmarks report 2026
+- publisher: Klaviyo
+- url: https://www.klaviyo.com/blog/abandoned-cart-benchmarks
+- published: 2026-10-02
+- retrieved: 2026-12-06
+- tier: X
+- supports: abandoned-cart email click rate and revenue per recipient
+
+## S40
+- title: Email marketing benchmarks 2026
+- publisher: Omnisend
+- url: https://www.omnisend.com/blog/email-marketing-benchmarks/
+- published: 2026-05-12
+- retrieved: 2026-12-06
+- tier: X
+- supports: campaign versus automation performance
+
+## S41
+- title: 2026 email marketing benchmarks by industry
+- publisher: Klaviyo
+- url: https://www.klaviyo.com/marketing-resources/email-benchmarks-by-industry
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: flows share of sends and revenue
+
+## S42
+- title: Why single opt-in, and an update for our EU customers
+- publisher: Mailchimp
+- url: https://mailchimp.com/resources/why-single-opt-in-and-an-update-for-our-eu-customers/
+- published: 2017-10-30
+- retrieved: 2026-12-06
+- tier: X
+- supports: double opt-in completion rate
+
+## S43
+- title: Sender best common practices v4.0
+- publisher: M3AAWG
+- url: https://www.m3aawg.org/sites/default/files/doc_files/m3aawg-sender-best-common-practices-aug-27-2026.pdf
+- published: 2026-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: confirmed opt-in as best practice; bounce removal
+
+## S44
+- title: Best practices for email subject lines
+- publisher: Mailchimp
+- url: https://mailchimp.com/help/best-practices-for-email-subject-lines/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: subject line length guidance
+
+## S45
+- title: The ultimate guide to email preview text
+- publisher: Litmus
+- url: https://www.litmus.com/blog/the-ultimate-guide-to-preview-text-support
+- published: 2024-11-08
+- retrieved: 2026-12-06
+- tier: X
+- supports: preview text length guidance
+
+## S46
+- title: Re-engagement best practices
+- publisher: Adobe Experience League
+- url: https://experienceleague.adobe.com/en/docs/deliverability-learn/deliverability-best-practice-guide/additional-resources/generic-resources/re-engagement
+- published: 2026-11-03
+- retrieved: 2026-12-06
+- tier: X
+- supports: inactive review window and re-engagement series
+
+## S47
+- title: Build lead scores
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/scoring/build-lead-scores
+- published: 2026-11-16
+- retrieved: 2026-12-06
+- tier: X
+- supports: fit and engagement scores, decay, thresholds
+
+## S48
+- title: Use contact and company lifecycle stages
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/records/use-lifecycle-stages
+- published: 2026-10-20
+- retrieved: 2026-12-06
+- tier: X
+- supports: HubSpot lifecycle stages and lead status
+
+## S49
+- title: Set your workflow enrollment triggers
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/workflows/set-your-workflow-enrollment-triggers
+- published: 2026-09-04
+- retrieved: 2026-12-06
+- tier: X
+- supports: workflow enrolment and re-enrolment
+
+## S50
+- title: API usage guidelines and limits
+- publisher: HubSpot Developers
+- url: https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: HubSpot API rate limits
+
+## S51
+- title: Set up email subscription types
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/marketing-email/set-up-email-subscription-types
+- published: 2026-10-19
+- retrieved: 2026-12-06
+- tier: X
+- supports: HubSpot subscription types and consent status
+
+## S52
+- title: Limits: Zoho CRM API v7
+- publisher: Zoho CRM Developer
+- url: https://www.zoho.com/crm/developer/docs/api/v7/api-limits.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Zoho API credit limits
+
+## S53
+- title: Create scoring rules: Zoho CRM API v7
+- publisher: Zoho CRM Developer
+- url: https://www.zoho.com/crm/developer/docs/api/v7/create-scoring-rules.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Zoho scoring rules via API
+
+## S54
+- title: Multi DC support: Zoho CRM API v7
+- publisher: Zoho CRM Developer
+- url: https://www.zoho.com/crm/developer/docs/api/v7/multi-dc.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Zoho data centre domains in the API
+
+## S55
+- title: Know your datacenter
+- publisher: Zoho
+- url: https://www.zoho.com/know-your-datacenter.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Zoho UAE data centre location
+
+## S56
+- title: Rate limits and timeouts
+- publisher: Mailchimp Developer
+- url: https://mailchimp.com/developer/marketing/api-concepts/rate-limits-and-timeouts
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Mailchimp 10 simultaneous connections
+
+## S57
+- title: Rate limits, status codes and errors
+- publisher: Klaviyo Developers
+- url: https://developers.klaviyo.com/en/docs/rate_limits_and_error_handling
+- published: 2026-10-13
+- retrieved: 2026-12-06
+- tier: X
+- supports: Klaviyo API rate tiers
+
+## S58
+- title: Bulk subscribe profiles
+- publisher: Klaviyo Developers
+- url: https://developers.klaviyo.com/en/reference/bulk_subscribe_profiles
+- published: 2026-10-15
+- retrieved: 2026-12-06
+- tier: X
+- supports: Klaviyo consent in API
+
+## S59
+- title: WhatsApp Business Platform with Twilio
+- publisher: Twilio
+- url: https://www.twilio.com/docs/whatsapp
+- published: 2026-10-07
+- retrieved: 2026-12-06
+- tier: X
+- supports: what a WhatsApp provider does
+
+## S60
+- title: United Arab Emirates SMS guidelines
+- publisher: Twilio
+- url: https://www.twilio.com/en-us/guidelines/ae/sms
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: UAE sender ID registration as seen by a gateway
+
+## S61
+- title: Best practices: Conversions API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/best-practices
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: event_id deduplication and match quality
+
+## S62
+- title: Offline conversion imports FAQs
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10029210?hl=en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: GCLID and enhanced conversion windows
+
+## S63
+- title: Conversions API for CRM integration
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: conversion leads requirements
+
+## S64
+- title: The value of keeping the right customers
+- publisher: Harvard Business Review
+- url: https://hbr.org/2014/10/the-value-of-keeping-the-right-customers
+- published: 2014-10-29
+- retrieved: 2026-12-06
+- tier: S
+- supports: retention economics claim and its origin
+
+## S65
+- title: Sample size calculator
+- publisher: Evan Miller
+- url: https://www.evanmiller.org/ab-testing/sample-size.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: A/B sample size inputs
+
+## S66
+- title: Understanding success criterion 1.4.3 contrast minimum
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: 2026-11-16
+- retrieved: 2026-12-06
+- tier: P
+- supports: text contrast ratio
+
+## S67
+- title: Sales and marketing SLA template for lead handoff
+- publisher: Senitix
+- url: https://www.senitix.com/blog/sales-marketing-sla
+- published: 2026-09-23
+- retrieved: 2026-12-06
+- tier: X
+- supports: SLA elements
+
+## S68
+- title: Shopify Flow
+- publisher: Shopify Help Center
+- url: https://help.shopify.com/en/manual/shopify-flow
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Shopify Flow triggers, conditions and actions
+
+## S69
+- title: CRM API contacts v3 guide
+- publisher: HubSpot Developers
+- url: https://developers.hubspot.com/docs/api-reference/crm-contacts-v3/guide
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: HubSpot contacts API batch and upsert
