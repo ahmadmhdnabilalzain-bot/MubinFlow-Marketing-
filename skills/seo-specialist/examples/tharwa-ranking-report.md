@@ -44,7 +44,7 @@
 ## Work shipped
 | Change set | Date made live | What changed | First read |
 |------------|----------------|--------------|------------|
-| CS-01 | 2026-10-12 | Titles, 3 service pages | +18% vs forecast, not yet firm |
+| CS-01 | 2026-10-12 | Titles, 3 service pages | +18% vs forecast, unproven |
 | CS-02 | 2026-11-03 | New dated tax guide | 130 clicks; first month only |
 
 ## Rankings
