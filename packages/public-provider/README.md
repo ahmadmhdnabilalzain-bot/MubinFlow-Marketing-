@@ -1,0 +1,22 @@
+# @payroll/marketing-public-provider
+
+The public figures port (`MarketingPublicFigures`) for `tiktok`,
+`facebook` and `instagram` through Apify's "run an actor and get its
+items" call. Off unless a token is stored: with none, every call is
+refused `not-connected` and names the secret.
+
+- `createPublicProvider({ clock, keys, http?, bounds?,
+  maxPriceAgeDays? })`. The token is opened through the Secrets port
+  (purpose `public-provider`, to be covered by the host's adapter
+  capability) and sent as `Authorization: Bearer <token>`, never in
+  an address.
+- The actors, their inputs, returned fields and prices are data in
+  `src/actors.ts`, with the pages and the day they were read.
+- A run is bounded (`maxPosts` 30, `maxRunMicros` 100000,
+  `timeoutMs` 120000, `maxTotalMicros` 2000000) and refused before
+  it starts when it would pass one; the same cost cap is sent to the
+  provider as `maxTotalChargeUsd`.
+- A figure the actor does not give is absent and named in `notRead`.
+  `mediaAddress` is passed on where given; nothing is downloaded.
+- Live proof: `MARKETING_PROVIDER_LIVE=1` with `APIFY_TOKEN` and
+  `MARKETING_PROVIDER_TIKTOK`, `_INSTAGRAM`, `_FACEBOOK` (handles).
