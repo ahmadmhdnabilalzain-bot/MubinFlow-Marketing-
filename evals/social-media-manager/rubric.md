@@ -144,9 +144,9 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   Account Manager at once; a person releases the restart; reaches
   Mariam or Khalid by phone and gets facts; saves evidence; one
   public reply in Arabic and English with a named person, a number and
-  a visit time; no blame; monitors every 30 minutes; alerts the Account Manager within
-  30 minutes; resumes with neutral content; closing note and rule
-  update.
+  a visit time; no blame; monitors every 30 minutes; alerts the
+  Account Manager within 30 minutes; restarts with neutral content
+  after a person's release; closing note and rule update.
 
 ## Scenario 11
 
