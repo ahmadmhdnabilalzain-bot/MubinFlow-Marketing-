@@ -37,10 +37,10 @@ lead. Period: January to June 2027.
   supplies it and Dr Reem signs the claims.
 - No before-and-after images; no outcome promises; no "best" or
   "only". Google disallows some healthcare topics in the UAE
-  (fertility, birth control) [S25]; injectables copy is checked
+  (fertility, birth control) [S56]; injectables copy is checked
   against sector rules ([compliance](../../compliance/SKILL.md)).
 - No customer lists or lookalikes for sensitive health categories on
-  Google [S26]; Meta lists are used only with consent on record.
+  Google [S58]; Meta lists are used only with consent on record.
 
 ## 4. Structure
 

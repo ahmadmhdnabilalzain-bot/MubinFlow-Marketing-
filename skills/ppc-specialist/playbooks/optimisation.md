@@ -26,7 +26,7 @@ creative), client outcome sheet, change log, plan targets.
 3. Search terms, placements, audience and creative reports; list
    waste and winners with AED amounts.
 4. Check learning status and "learning limited" flags
-   [S3][S13].
+   [S3][S19].
 5. Decide: keep, fix, pause, or scale for each campaign using the
    rules below. Log the decision and the date.
 6. Plan next tests ([testing](testing.md)).

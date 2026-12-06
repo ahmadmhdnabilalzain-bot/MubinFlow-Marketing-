@@ -33,7 +33,7 @@ owns page changes, and you own the brief for them.
 - Keep one theme per ad group; use the keyword words in the headline.
 - Use responsive search ads with 15 headlines and 4 descriptions
   where you have distinct angles; pin only when a legal line must
-  show [S16].
+  show [S26].
 
 ## Policy fit
 

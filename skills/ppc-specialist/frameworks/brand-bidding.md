@@ -18,10 +18,10 @@ or a rival's brand in ad copy.
   [judgment].
 - Performance Max can steal brand traffic. Use brand exclusions at
   account level; they apply to Search, Shopping and YouTube search
-  inventory and override inclusions [S17]. Accept that exclusions
+  inventory and override inclusions [S27]. Accept that exclusions
   reduce reach.
 - Search campaigns with exact-match keywords take priority over
-  Performance Max for matching searches [S17].
+  Performance Max for matching searches [S27].
 
 ## Competitor terms
 

@@ -14,15 +14,15 @@ in paid campaigns.
   needs its own negatives ([match types](frameworks/match-negatives.md)).
 - Arabic copy keeps the same character limits as English (headlines
   30, descriptions 90 on Google); double-width characters count as two
-  [S16]. Write natural Modern Standard Arabic suited to the Gulf;
+  [S26]. Write natural Modern Standard Arabic suited to the Gulf;
   use Khaleeji dialect only where the creative brief asks.
 - Check right-to-left previews in every placement.
 - Google location targeting defaults to presence or interest; use
-  presence only for strict service areas [unverified]. Target by emirate,
+  presence only for strict service areas [S48]. Target by emirate,
   and by city when capacity differs (Abu Dhabi and Al Ain for Daleel).
 - Google is removing the campaign language setting for Search from
   September 2026; ads match on the ad's language, so make sure each ad
-  is in one language [unverified]. Check live status in the account.
+  is in one language [S49]. Check live status in the account.
 - Reaching expatriate segments: nationality and ethnicity are not
   allowed targeting attributes. Use language, interest in content
   (cricket, regional news), and creative in the community's language,
@@ -33,7 +33,7 @@ in paid campaigns.
 - The expatriate share is large (about 88 to 89 percent in secondary
   sources; no official nationality split was found) [unverified]. The
   UAE had about 12.06 million residents in 2025 and 64 percent were
-  male in 2024 [unverified].
+  male in 2024 [S101].
 
 ## Platform reach
 
@@ -41,10 +41,10 @@ in paid campaigns.
   10 million on LinkedIn, 9.7 million on Facebook, 8.05 million on
   Instagram, 8.37 million on YouTube and 5.13 million on Snapchat; the
   figures are platforms' potential reach, not unique people
-  [S35].
+  [S100].
 - Social identities skew heavily male (about two-thirds) in that
   report, so check audience composition before assuming women 24 to 45
-  (Sahaab) are easy to reach [S35].
+  (Sahaab) are easy to reach [S100].
 
 ## Leads by WhatsApp and phone
 
@@ -53,17 +53,17 @@ in paid campaigns.
   build the reply process into the plan
   ([WhatsApp](playbooks/whatsapp-lead-forms.md)).
 - Telemarketing rules limit hours (9am to 6pm), repeat calls, and
-  marketing messages; follow the client's counsel [unverified].
+  marketing messages; follow the client's counsel [S99].
 - Consent: UAE personal data law prohibits processing without consent
-  apart from narrow exceptions [S34].
+  apart from narrow exceptions [S98].
 
 ## Calendar and bidding
 
 - Ramadan 2027 is expected to start on 8 February 2027, with Eid
   al-Fitr on 9 or 10 March 2027, pending moon sighting
-  [S32]. Official dates are set by sighting.
+  [S94][S95]. Official dates are set by sighting.
 - Private-sector working hours were cut by two hours a day in Ramadan
-  2026, with flexible schedules [unverified]; expect a similar rule
+  2026, with flexible schedules [S96]; expect a similar rule
   but confirm when announced [unverified].
 - Plan [judgment]:
   - Two weeks before Ramadan: raise budgets for gifting, food,
@@ -87,11 +87,11 @@ in paid campaigns.
   after imagery and outcome claims are restricted. A doctor reviews
   every claim. Get the written advertising approval before launch.
 - Property: Dubai needs a Trakheesi permit number for advertising,
-  with fees stated by the Land Department [S33]. Abu Dhabi has its
+  with fees stated by the Land Department [S97]. Abu Dhabi has its
   own permit process [unverified]. Put the number in every ad and page
   where required.
-- Alcohol: not allowed on Meta in the UAE [S36].
-- Gaming: licensed operators only on Google [unverified].
+- Alcohol: not allowed on Meta in the UAE [S102].
+- Gaming: licensed operators only on Google [S103].
 - Tax and finance (Tharwa): no promises of a tax outcome; dated claims.
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
@@ -99,10 +99,10 @@ counsel before acting.
 ## Billing in AED
 
 See [billing](frameworks/billing.md): set AED at account creation,
-postpay on Google (prepay is not offered in the UAE) [S23], VAT
-treatment by the client's accountant [unverified].
+postpay on Google (prepay is not offered in the UAE) [S50], VAT
+treatment by the client's accountant [S92][S93].
 
 ## Viewability and reach buys
 
-Standards are global [unverified]; there is no UAE-specific standard in
+Standards are global [S104]; there is no UAE-specific standard in
 the sources read.

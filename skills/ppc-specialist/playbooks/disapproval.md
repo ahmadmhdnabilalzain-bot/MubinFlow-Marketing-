@@ -23,32 +23,32 @@ sector rules, the approvals held.
      balance, or circumvention.
 4. Fix at the root. Do not tweak and resubmit repeatedly: repeated
    violations cause strikes, warnings and holds, with suspension at
-   the third strike on Google [S24].
+   the third strike on Google [S53].
 5. Appeal once, with evidence: licences, permits, the corrected page.
    Google appeals are one at a time; misuse pauses appeals for 7 days
-   [unverified].
+   [S55].
 6. For Meta: use Business Support Home, Account Overview and the
-   review request; only an admin can request a review [unverified].
+   review request; only an admin can request a review [S7].
 7. Never open a new account to get round a suspension: Google treats
-   that as circumvention and may suspend on detection [unverified].
+   that as circumvention and may suspend on detection [S54].
 8. Record the cause and the prevention in the change log.
 
 ## Sector facts to check first
 
 - Google does not allow certain healthcare ads in the UAE (such as
   fertility and birth-control services, and prescription-drug
-  services) [S25].
-- Alcohol ads are not allowed on Meta in the UAE [S36].
+  services) [S56][S57].
+- Alcohol ads are not allowed on Meta in the UAE [S102].
 - Licensed operators may advertise gaming on Google in the UAE from
-  10 March 2026 [unverified].
+  10 March 2026 [S103].
 - Sensitive categories cannot use customer lists or lookalikes on
-  Google [S26].
+  Google [S58].
 
 ## Decision points
 
 - Meta account disabled and not reinstatable: stop spending there,
   move to a new business setup only with the platform's guidance, and
-  escalate; funds may be forfeited after six months [unverified].
+  escalate; funds may be forfeited after six months [S7].
 - Payment suspensions: the fix is billing, not creative.
 
 ## Quality gate

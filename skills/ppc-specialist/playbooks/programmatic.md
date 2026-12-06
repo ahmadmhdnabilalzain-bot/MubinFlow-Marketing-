@@ -20,21 +20,21 @@ requirements.
    [judgment].
 2. Start where the account already is: Google Display Network (very
    wide reach across sites and apps) or Demand Gen before a separate
-   demand-side platform [unverified]. A separate platform adds fees,
+   demand-side platform [S89]. A separate platform adds fees,
    supply-path risk and reporting work.
 3. Viewability: Google counts a display ad viewable at 50% of pixels
    for 1 second, large ads (242,500 pixels or more) at 30%, and
-   video at 50% for 2 seconds [unverified]. Buy on viewable
+   video at 50% for 2 seconds [S87][S104]. Buy on viewable
    impressions; set a floor of 60% viewable [judgment].
 4. Supply path: buy only publishers with `ads.txt` and `sellers.json`
    entries that name the seller; check the file on the publisher's
-   domain [unverified]. No primary source lists UAE publishers; build
+   domain [S90]. No primary source lists UAE publishers; build
    a vetted list by checking each domain [unverified].
 5. Brand safety: the industry body GARM ended in August 2024, so use
    the client's own written exclusion list and platform controls
-   [unverified].
+   [S91].
 6. Frequency: cap per campaign; DV360 caps allow at most 30 days
-   [unverified].
+   [S88].
 7. Invalid traffic: set a placement review at day 7; exclude the
    worst ([invalid traffic](../frameworks/invalid-traffic.md)).
 8. Measure with a holdout or geo test

@@ -10,18 +10,18 @@ different numbers. Definitions of models live in the
 
 - Google Ads offers data-driven and last click; first click, linear,
   time decay and position-based are no longer supported
-  [unverified]. Data-driven attribution is recommended with about 200
+  [S39]. Data-driven attribution is recommended with about 200
   conversions and 2,000 interactions in 30 days, though not a hard
-  minimum [unverified].
+  minimum [S40].
 - Google windows: click-through default 30 days (1 to 90); engaged-view
-  default 3 days; view-through default 1 day [unverified].
+  default 3 days; view-through default 1 day [S41].
 - Meta standard settings: click-through 1 or 7 days after a link
   click; view-through 1 day after impression; engaged view 1 day after
   a non-link engagement. Results are not comparable across ad sets with
   different settings [S5].
 - LinkedIn: windows of 1, 7, 30 or 90 days; default and recommended 90
   click and 90 view, but older pages said 30 and 7, so read the setting
-  on the account [unverified].
+  on the account [S71].
 
 ## Why numbers disagree
 

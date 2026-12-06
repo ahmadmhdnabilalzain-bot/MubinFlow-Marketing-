@@ -20,7 +20,7 @@ month at no more than AED 45 per booked job). Status: ready, paused.
 
 - `DAL_SRCH_AD_AC-Repair_EN`: AED 220; Maximise conversions, no target
   for 30 days; Abu Dhabi emirate, presence only (service area is
-  strict) [unverified]; schedule 07:00 to 22:00 (dispatcher hours).
+  strict) [S48]; schedule 07:00 to 22:00 (dispatcher hours).
 - `DAL_SRCH_AD_AC-Repair_AR`: AED 120; same settings; Arabic ads.
 - `DAL_SRCH_AD_Brand_EN-AR`: AED 20; exact brand terms.
 - Al Ain: separate build, AED 90 a day (reviews 4.1 from 73, lower
@@ -41,7 +41,7 @@ month at no more than AED 45 per booked job). Status: ready, paused.
   emirates: dubai, sharjah, ajman.
 - Broad match: none until 30 conversions a month and a test.
 
-## 4. Ads (RSA, English; limits 30 and 90 characters [S16])
+## 4. Ads (RSA, English; limits 30 and 90 characters [S26])
 
 - Headlines (examples, each 30 characters or fewer):
   "AC Repair Abu Dhabi, 2hr Visit" (30), "Technician Within 2 Hours" (25),

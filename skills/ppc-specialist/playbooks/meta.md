@@ -21,7 +21,7 @@ Conversions API status, customer list.
    and Sales [unverified].
 3. Choose automated or manual set-up. Advantage+ sales campaigns use
    Meta's automation when audience, placements and budget are all
-   automated [unverified]. Default to automated for sales with 50 or
+   automated [S14]. Default to automated for sales with 50 or
    more purchases a month; use manual for narrow audiences, strict
    placements, or sensitive categories [judgment].
 4. Audiences: broad prospecting, retargeting by window, exclusions

@@ -22,7 +22,7 @@ current baseline, budget reserve.
      separate budget and non-portfolio bidding, run 4 to 6 weeks or
      more, exclude the first 7 days, and suggest 100 or more daily
      conversions for best results; the split cannot change after set-up
-     [unverified].
+     [S45][S46].
    - Audiences: split by audience with no overlap
      ([audiences](../frameworks/audiences.md)).
 3. Size: each cell needs at least 50 optimisation events in the test

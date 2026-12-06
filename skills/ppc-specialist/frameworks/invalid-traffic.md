@@ -9,14 +9,14 @@ looks too good to be true.
 
 - Google removes invalid traffic found before billing; later finds
   become credits shown as "Invalid activity" adjustments, not cash
-  refunds, and do not change campaign data [S22].
+  refunds, and do not change campaign data [S47].
 - You can ask Google to investigate activity from the last 60 days
   through its Click Quality form; it takes several business days
-  [S22].
+  [S47].
 - Invalid traffic includes bots, accidental clicks, clickjacking and ad
-  stacking [unverified]. Display and programmatic carry the highest risk;
+  stacking [S89]. Display and programmatic carry the highest risk;
   for the supply chain, check `ads.txt` and `sellers.json` entries
-  [unverified].
+  [S90].
 
 ## Detecting fake clicks
 

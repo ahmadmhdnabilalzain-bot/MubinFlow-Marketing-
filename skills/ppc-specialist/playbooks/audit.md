@@ -30,7 +30,7 @@ the client's access checklist as read-only if needed.
 7. Creative: ad strength, ad count per group, expired offers, pending
    or limited ads.
 8. Policy and billing: disapprovals, suspensions history, payment
-   method, who owns the account [S24].
+   method, who owns the account [S53].
 9. Score each area red, amber or green; list the fixes with expected
    saving or gain in AED.
 10. Plan: stop the waste in week 1, fix tracking in week 2, rebuild in

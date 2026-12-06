@@ -22,18 +22,18 @@ client's granted role (never a shared login), test device.
 4. De-duplication test (Meta): open Events Manager, Test events, send
    one action; confirm browser and server events show as one
    deduplicated event with the same event ID and name
-   [S8][S7]. Do the same for TikTok and Snapchat
-   [S30][S31].
+   [S12][S8]. Do the same for TikTok and Snapchat
+   [S80][S85].
 5. Google: confirm auto-tagging is on and the click ID reaches the form
-   and the CRM; offline import needs it [S20]. Check primary
-   against secondary actions [unverified].
+   and the CRM; offline import needs it [S37]. Check primary
+   against secondary actions [S38].
 6. Calls and chats: place a test call and send a test message; confirm
    each lands as a conversion or a logged event.
 7. Match quality: record Meta's event match quality and add hashed
-   email and phone where consent allows [unverified].
+   email and phone where consent allows [S11].
 8. Consent banner: confirm tags fire after consent and not before
    where the client's policy needs it; record consent-mode choice
-   [unverified].
+   [S35].
 9. Reconcile five test conversions with the client's record (sheet,
    CRM). Done when the counts match.
 10. Write the result in the build sheet, section 8.

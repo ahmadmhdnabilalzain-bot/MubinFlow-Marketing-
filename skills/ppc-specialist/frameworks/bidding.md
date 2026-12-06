@@ -10,24 +10,24 @@ and to decide whether to change something or wait.
 - Strategies: Target CPA and Target ROAS (named "Max conversions with
   Target CPA" and "Max conversion value with Target ROAS" before June
   2026; behaviour unchanged), plus Maximise conversions and Maximise
-  conversion value without a target [S10].
+  conversion value without a target [S16].
 - Google says to judge a strategy over periods with at least 30
-  conversions, and 50 for ROAS evaluation [S10].
+  conversions, and 50 for ROAS evaluation [S16].
 - Target CPA needs conversion tracking; plan to spend up to twice the
   average daily budget on a day; use the last 30 days' average CPA,
-  adjusted for conversion delay, as the starting target [S11].
+  adjusted for conversion delay, as the starting target [S17].
 - Target ROAS history thresholds: Search and Shopping 15 conversions in
   30 days; Demand Gen 50 in 35 days (10 in the last 7) per campaign or
-  100 in 35 days account-wide; values must be above zero [S12].
+  100 in 35 days account-wide; values must be above zero [S18].
 - Report values for four weeks or one to two conversion cycles before
   setting a ROAS target; after changing a target allow one to two
-  cycles [S12].
+  cycles [S18].
 - Learning status lasts at most 7 days and is triggered by a new or
   reactivated strategy, adding or removing campaigns, ad groups or
   keywords, a major conversion-goal change, or a new portfolio. Budget,
-  target, creative and targeting edits do not trigger it [S13].
+  target, creative and targeting edits do not trigger it [S19].
 - Evaluate after two conversion cycles or two weeks, whichever is
-  longer; avoid several target changes inside one cycle [unverified].
+  longer; avoid several target changes inside one cycle [S20].
 
 ## Meta
 
@@ -43,9 +43,9 @@ and to decide whether to change something or wait.
 ## Other platforms
 
 - TikTok: volatility falls after about 25 results or 7 days; 50
-  conversions is the key signal to pass learning [unverified].
+  conversions is the key signal to pass learning [S75][S76].
 - LinkedIn: run at least 7 days; four or more creatives per ad set
-  [unverified].
+  [S61].
 
 ## Choosing a strategy
 
@@ -78,7 +78,7 @@ and to decide whether to change something or wait.
 - Target set below the achievable CPA: delivery shrinks. Raise the
   target first; do not remove it and refill budget.
 - Budget too small for the target: Google advises 10 times target CPA
-  for Demand Gen [S18]; use that as a floor for any automated
+  for Demand Gen [S30]; use that as a floor for any automated
   campaign [judgment].
 - Lowering a target repeatedly "to improve efficiency": each cut
   restarts the wait. Cut once, then hold two cycles.

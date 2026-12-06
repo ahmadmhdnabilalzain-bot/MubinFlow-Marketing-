@@ -19,40 +19,41 @@ Google campaign, 50 a week per Meta ad set).
 - Send the same event from the browser pixel and the server (Conversions
   API). Meta treats events as identical when event name and event ID
   match; the pixel `eventID` must equal the server `event_id` and the
-  names must match [S7][S8].
+  names must match [S8][S12].
 - If both arrive, Meta keeps the first one received; later duplicates
-  inside 48 hours are discarded [S8][S7]. A fallback
-  exists using event name plus external ID or fbp [S8].
+  inside 48 hours are discarded [S12][S8]. A fallback
+  exists using event name plus external ID or fbp [S12].
 - Test it: in Events Manager open Test events, trigger one action on
   the site, and confirm the browser and server lines show as one event
-  "deduplicated", not two received [S8]. Done when a single
+  "deduplicated", not two received [S12]. Done when a single
   purchase or lead shows once.
 - Event match quality scores 0 to 10 per server event, using the last
   48 hours; email and click ID weigh most; hash contact data
-  [unverified]. Aim for 6 or more on lead and purchase events [judgment].
+  [S11]. Aim for 6 or more on lead and purchase events [judgment].
 - Monitor Event coverage (aim for 75% of events also covered by the
-  server), Event deduplication and Data freshness [unverified].
+  server), Event deduplication and Data freshness [S13].
 
 ## Google
 
 - Enhanced conversions send hashed (SHA-256) first-party data with the
   conversion; for leads they also need an upload of the same hashed
-  data matched by click ID [S19].
+  data matched by click ID [S33][S34].
 - Offline import needs auto-tagging; the click ID is kept 90 days;
   conversions with personal data must be under 63 days old; upload at
   least daily; wait 4 to 6 hours after creating the action
-  [S20].
+  [S37]. Upload steadily for one to two conversion cycles
+  before relying on the data for bidding [S21].
 - From 15 June 2026 new uploads of offline and enhanced-lead data go
   through the Data Manager API, not the Google Ads API
-  [S19]. Check this before promising an automation
+  [S34]. Check this before promising an automation
   ([API and automation](api-automation.md)).
 - Primary actions feed the Conversions column and bidding; secondary
   actions are for observation only. Mark exactly the outcomes you want
-  optimised as primary [unverified].
+  optimised as primary [S38].
 - Consent mode passes four parameters (ad_storage, ad_user_data,
   ad_personalization, analytics_storage); Google's pages describe it
   for traffic from the European Economic Area, and modelling begins
-  after about 7 days of data [unverified]. For a UAE
+  after about 7 days of data [S35][S36]. For a UAE
   audience it is optional; say so rather than assuming it applies
   [judgment].
 
@@ -60,13 +61,13 @@ Google campaign, 50 a week per Meta ad set).
 
 - TikTok: send the same `event_id` from pixel and Events API; matching
   events merge when the second arrives more than 5 minutes after the
-  first and within 48 hours [S30].
+  first and within 48 hours [S80].
 - Snapchat: pixel `client_dedup_id` must equal the CAPI `event_id`,
-  with the same event name, inside 48 hours [S31]; CAPI events
-  must be under 37 days old [unverified].
+  with the same event name, inside 48 hours [S85]; CAPI events
+  must be under 37 days old [S84].
 - LinkedIn: Insight Tag plus Conversions API; CAPI limits are 600
   requests a minute and 5,000 events per batch; attribution runs up to
-  180 days for most events [S28].
+  180 days for most events [S70].
 
 ## Calls and chats (the UAE normal)
 

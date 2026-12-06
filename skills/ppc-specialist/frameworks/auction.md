@@ -11,14 +11,14 @@ guarantees one.
 - Ad Rank blends six things: bid; quality of ad and landing page;
   Ad Rank thresholds; auction competitiveness; search context (terms,
   location, device, time); expected impact of assets and formats
-  [S9].
+  [S15].
 - A separate auction runs for every ad location, and Ad Rank is
-  recalculated on every search [S9]. So the same keyword can
+  recalculated on every search [S15]. So the same keyword can
   cost differently at 9am and at midnight.
 - Quality Score (1 to 10) is a diagnostic built from expected click
   rate, ad relevance and landing-page experience. It is not an input
   you can set; use it to find which of the three parts is weak
-  [S9].
+  [S15].
 
 ## Meta
 

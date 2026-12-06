@@ -31,7 +31,7 @@ The client's funnel runs through WhatsApp, phone or an instant form
    disclosures and consent text come from the client
    ([compliance](../../compliance/SKILL.md)).
 5. LinkedIn Lead Gen Forms hold up to 12 fields, 3 custom questions
-   and 5 consent checkboxes [unverified].
+   and 5 consent checkboxes [S69].
 6. Optimisation: the first month optimise to chats or leads; once
    30 or more booked outcomes exist, import them and optimise to
    booked ([signals](../frameworks/conversion-signals.md)).
@@ -63,9 +63,9 @@ sheet has the lead states; consent line present.
 - Chats counted as results; no one tracks bookings.
 - Messaging a person outside the 9am to 6pm rule or beyond the
   number of attempts allowed. UAE telemarketing rules limit call times
-  and repeats and cover marketing messages [unverified]; the DNCR
+  and repeats and cover marketing messages [S99]; the DNCR
   applies. Follow the client's counsel.
-- Personal data uploaded without consent [S34].
+- Personal data uploaded without consent [S98].
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
 

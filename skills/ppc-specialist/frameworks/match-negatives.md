@@ -33,14 +33,14 @@ terms report.
 
 - A broad negative blocks a search only if all its words appear, in
   any order; a phrase negative needs the words in order, extra words
-  allowed; an exact negative blocks only that query [S14].
+  allowed; an exact negative blocks only that query [S23].
 - Negatives do not match close variants: add plurals, synonyms and
-  Arabic forms separately [S14].
+  Arabic forms separately [S23].
 - Limits: 10,000 negatives per campaign; lists of 5,000 keywords,
   20 lists per account; 1,000 account-level negatives, which also
-  apply to Performance Max [S15].
+  apply to Performance Max [S24][S25].
 - A negative placed after the sixteenth word of a query may not block
-  it [S14].
+  it [S23].
 
 ## Reading search terms
 

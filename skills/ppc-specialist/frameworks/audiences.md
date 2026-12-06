@@ -10,21 +10,21 @@ the sizes and windows below were read today.
 - Meta custom audiences come from your website pixel, app, catalogue,
   customer list, offline activity, and Meta sources (video, lead form,
   Page, Instagram). Maximum 500 custom audiences per ad account
-  [unverified].
+  [S10].
 - Meta lookalikes need a source of at least 100 people; Meta generally
   recommends 1,000 to 5,000; the source people are excluded; some
   financial, employment and housing ads cannot use them
-  [unverified].
+  [S9].
 - LinkedIn needs at least 300 members to run an ad set and suggests
   50,000 or more for results; contact lists need 300 rows and 300
   matches; lookalikes were discontinued in February 2024
-  [S27].
+  [S59][S60][S63].
 - LinkedIn predictive audiences need a source of 300 or more members
-  [unverified].
-- TikTok custom audiences need at least 1,000 matched users [unverified].
+  [S64].
+- TikTok custom audiences need at least 1,000 matched users [S81].
 - Google customer-list audiences feed Performance Max new-customer
   goals and Demand Gen; sensitive categories cannot use
-  advertiser-curated audiences [S26].
+  advertiser-curated audiences [S58].
 
 ## Decision rules
 
@@ -51,11 +51,11 @@ the sizes and windows below were read today.
 
 - Use only lists whose consent covers advertising use; record the
   basis in the plan. UAE personal-data law prohibits processing
-  without consent apart from narrow exceptions [S34].
+  without consent apart from narrow exceptions [S98].
 - Hash contact data before upload where the platform asks (SHA-256).
 - Refresh lists monthly; stale lists lower match rates.
 - Healthcare, alcohol and other sensitive categories on Google cannot
-  use customer lists or lookalikes [S26].
+  use customer lists or lookalikes [S58].
 
 ## Worked mini-example: Rimal Roastery
 

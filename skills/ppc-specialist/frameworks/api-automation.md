@@ -11,15 +11,15 @@ agent never asks for a login ([guardrails](guardrails.md)).
 - API access levels are tied to the Google Cloud project: Explorer
   (restricts account creation, user management and billing), Basic
   (15,000 operations a day), Standard (no daily cap, after a manual
-  review of about 10 business days) [unverified].
+  review of about 10 business days) [S42].
 - Quotas: 10,000 mutate operations per request; 2,000 conversions per
   upload request; a budget change 12 hours apart per account
-  [S21].
+  [S43].
 - Offline and enhanced-lead uploads for new adopters go through the
-  Data Manager API since 15 June 2026 [S19][S21].
+  Data Manager API since 15 June 2026 [S34][S43].
 - Scripts: 30 minutes per run (60 for manager scripts), 250 authorised
   scripts per account, 50 MB bulk upload; limits can change without
-  notice [unverified].
+  notice [S44].
 - What a program can do: read reports, create and edit campaigns, ads,
   keywords, budgets and bids, upload conversions, manage assets, run
   experiments.
@@ -32,7 +32,7 @@ agent never asks for a login ([guardrails](guardrails.md)).
   jobs.
 - A program can create and edit campaigns, ad sets and ads, read
   insights, manage audiences, and send server events through the
-  Conversions API [S7].
+  Conversions API [S8].
 - Automated rules inside Ads Manager can pause or change budgets on
   conditions; treat them like scripts and put them in the change log.
 
@@ -41,9 +41,9 @@ agent never asks for a login ([guardrails](guardrails.md)).
 - LinkedIn Marketing API: Development tier edits up to 5 ad accounts;
   Standard is unlimited. Daily limits per app and per member reset at
   midnight UTC; versioned APIs retire (version 202601 sunsets 15 January
-  2027) [unverified].
+  2027) [S72][S73].
 - Snapchat Marketing API: about 20 requests a second per app and 10 per
-  token [unverified].
+  token [S86].
 - TikTok Marketing API: rate limits were not confirmed on the page read
   [unverified].
 

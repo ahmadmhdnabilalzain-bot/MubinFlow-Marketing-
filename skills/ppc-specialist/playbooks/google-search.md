@@ -18,16 +18,16 @@ be live and checked), tracking status.
 2. Create campaigns by language and location, brand separate
    ([structure](../frameworks/structure.md)). Set location option to
    presence or interest by default; use presence only when the service
-   area is strict (a home-visit service) [unverified].
+   area is strict (a home-visit service) [S48].
 3. Choose match types ([match types](../frameworks/match-negatives.md)).
    Done when each ad group has phrase and exact terms and a negative
    list is attached.
 4. Write responsive search ads: up to 15 headlines of 30 characters and
-   4 descriptions of 90, two paths of 15 [S16]. Use at least two
+   4 descriptions of 90, two paths of 15 [S26]. Use at least two
    ads per ad group, each with different angles; at most three
-   enabled [S16][S15]. Pin only legal lines.
+   enabled [S26][S24]. Pin only legal lines.
 5. Arabic ads: write natively, not translated; the same limits apply
-   to Arabic characters, double-width characters count 2 [S16].
+   to Arabic characters, double-width characters count 2 [S26].
    Check right-to-left rendering in the preview.
 6. Add assets: sitelinks, callouts, call, location, price, lead form.
    Done when each links to a real page that works.

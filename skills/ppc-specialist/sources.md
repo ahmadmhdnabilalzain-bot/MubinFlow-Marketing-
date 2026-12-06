@@ -48,6 +48,14 @@
 - tier: P
 - supports: creative limited and fatigue statuses
 ## S7
+- title: Disabled or restricted ad account
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/422289316306981
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: review path; six-month reinstatement
+## S8
 - title: Deduplicate Pixel and server events
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events
@@ -55,7 +63,31 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: event id and name de-duplication
-## S8
+## S9
+- title: About lookalike audiences
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/465262276878947
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: lookalike source size and limits
+## S10
+- title: About custom audiences
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/744354708981227
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: custom audience sources and limits
+## S11
+- title: Event match quality
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/765081237991954
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: match quality score
+## S12
 - title: About deduplication of events
 - publisher: Meta Business Help Centre
 - url: https://www.facebook.com/business/help/823677331451951
@@ -63,7 +95,23 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: de-duplication keys, Test events tool
-## S9
+## S13
+- title: Monitor Conversions API events
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/586304118741779
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Events Manager monitoring; coverage
+## S14
+- title: Advantage+ sales campaigns
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1362234537597370
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Advantage+ sales set-up
+## S15
 - title: About Ad Rank
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/1722122
@@ -71,7 +119,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Ad Rank factors and auctions
-## S10
+## S16
 - title: About Smart Bidding
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/7065882
@@ -79,7 +127,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Smart Bidding strategies and evaluation
-## S11
+## S17
 - title: About Target CPA bidding
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/6268632
@@ -87,7 +135,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: target CPA requirements and budget
-## S12
+## S18
 - title: About Target ROAS bidding
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/6268637
@@ -95,7 +143,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: target ROAS data thresholds
-## S13
+## S19
 - title: About bid strategy statuses
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/13020501
@@ -103,7 +151,31 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: learning status and triggers
-## S14
+## S20
+- title: Bid strategy status: learning
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6263057
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: learning duration, stabilisation
+## S21
+- title: Offline conversion import guidance
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10029210
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: offline import consistency and ROAS timing
+## S22
+- title: Get started with Shopping in Performance Max
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13975266
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Merchant Center set-up, learning
+## S23
 - title: About negative keywords
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/2453972
@@ -111,7 +183,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: negative match behaviour
-## S15
+## S24
 - title: Google Ads limits
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/6372658
@@ -119,7 +191,15 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: account and campaign limits
-## S16
+## S25
+- title: Account-level negative keywords
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/11396330
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: account-level negatives limits
+## S26
 - title: Responsive search ads: specifications
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/7684791
@@ -127,7 +207,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: RSA asset counts and limits
-## S17
+## S27
 - title: About Performance Max campaigns
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/10724817
@@ -135,7 +215,23 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: PMax goals, assets, channels
-## S18
+## S28
+- title: Channel performance reporting
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/14587068
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: PMax channel reporting
+## S29
+- title: Performance Max channel reporting update
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/16279166
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: channel report availability
+## S30
 - title: About Demand Gen campaigns
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/13695777
@@ -143,7 +239,31 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Demand Gen surfaces, bidding, budget
-## S19
+## S31
+- title: Demand Gen best practices
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/15110871
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Demand Gen set-up
+## S32
+- title: About video campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10197127
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: YouTube campaign subtypes
+## S33
+- title: About enhanced conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9888656
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: enhanced conversions hashed data
+## S34
 - title: Enhanced conversions for leads
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/15713840
@@ -151,7 +271,23 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: leads set-up, Data Manager API move
-## S20
+## S35
+- title: About consent mode
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10000067
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: consent mode parameters
+## S36
+- title: Consent mode behavioural modelling
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13802165
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: modelling after 7 days
+## S37
 - title: About offline conversion imports
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/7012522
@@ -159,7 +295,47 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: GCLID, 90-day, 63-day limits
-## S21
+## S38
+- title: Primary and secondary conversion actions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/11461796
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: primary and secondary actions
+## S39
+- title: About attribution models
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6259715
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: available attribution models
+## S40
+- title: About data-driven attribution
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6394265
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: data-driven attribution guidance
+## S41
+- title: Conversion windows
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3123169
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: click-through and view-through windows
+## S42
+- title: API access levels
+- publisher: Google Ads API documentation
+- url: https://developers.google.com/google-ads/api/docs/api-policy/access-levels
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: developer access levels
+## S43
 - title: API quotas and best practices
 - publisher: Google Ads API documentation
 - url: https://developers.google.com/google-ads/api/docs/best-practices/quotas
@@ -167,7 +343,31 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: API operation limits
-## S22
+## S44
+- title: Google Ads scripts limits
+- publisher: Google Ads scripts documentation
+- url: https://developers.google.com/google-ads/scripts/docs/limits
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: script runtime and data limits
+## S45
+- title: About experiments
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10683687
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: experiment duration and set-up
+## S46
+- title: Experiments best practices
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13826584
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: experiment guidance
+## S47
 - title: About invalid traffic
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/11182074
@@ -175,7 +375,23 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: invalid activity credits
-## S23
+## S48
+- title: Location targeting options
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722038
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: presence or interest
+## S49
+- title: Language targeting
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722078
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: language setting
+## S50
 - title: Payment settings
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/2375432
@@ -183,7 +399,23 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: postpay, prepay, invoicing
-## S24
+## S51
+- title: Payment thresholds
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1704418
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: threshold billing
+## S52
+- title: Taxes in your country
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375370
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: local tax handling
+## S53
 - title: Suspended accounts policy
 - publisher: Google Ads policy help
 - url: https://support.google.com/adspolicy/answer/9841640
@@ -191,7 +423,23 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: suspension and strikes
-## S25
+## S54
+- title: Circumventing systems
+- publisher: Google Ads policy help
+- url: https://support.google.com/adspolicy/answer/13704200
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: circumventing systems suspension
+## S55
+- title: Appeal a suspension
+- publisher: Google Ads policy help
+- url: https://support.google.com/adspolicy/answer/15938075
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: appeal rules
+## S56
 - title: Healthcare and medicines
 - publisher: Google Ads policy help
 - url: https://support.google.com/adspolicy/answer/15595719
@@ -199,7 +447,15 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: UAE healthcare restrictions
-## S26
+## S57
+- title: Prescription drugs policy
+- publisher: Google Ads policy help
+- url: https://support.google.com/adspolicy/answer/15598647
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: prescription services by country
+## S58
 - title: Personalised advertising
 - publisher: Google Ads policy help
 - url: https://support.google.com/adspolicy/answer/143465
@@ -207,7 +463,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: sensitive categories and audiences
-## S27
+## S59
 - title: Targeting options
 - publisher: LinkedIn Marketing Solutions Help
 - url: https://www.linkedin.com/help/lms/answer/a424655
@@ -215,7 +471,87 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: audience minimum, selection caps
-## S28
+## S60
+- title: Audience size best practices
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a423690
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: suggested audience sizes, lookalike end
+## S61
+- title: Campaign set-up best practices
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a422123
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: objectives, bid types, run length
+## S62
+- title: Maximise your budget
+- publisher: LinkedIn Business
+- url: https://business.linkedin.com/advertise/ads/best-practices/maximize-your-budget
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: minimum budgets
+## S63
+- title: Contact list audiences
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a1489764
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: list size and match minimums
+## S64
+- title: Predictive audiences
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a1634068
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: predictive audience source minimum
+## S65
+- title: Predictive audiences and audience expansion
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a427157
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: expansion against predictive
+## S66
+- title: Ads guide
+- publisher: LinkedIn Business
+- url: https://business.linkedin.com/advertise/ads/ads-guide
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ad formats and specs
+## S67
+- title: Conversation ad specs
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a426057
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: conversation ad limits
+## S68
+- title: Carousel ads
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a423663
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: carousel limits
+## S69
+- title: Lead Gen Form fields
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a425337
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: form field limits
+## S70
 - title: Conversions API FAQ
 - publisher: Microsoft Learn (LinkedIn Marketing)
 - url: https://learn.microsoft.com/en-us/linkedin/marketing/conversions/conversions-faq?view=li-lms-2026-10
@@ -223,7 +559,31 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: LinkedIn Conversions API limits and windows
-## S29
+## S71
+- title: Conversion window
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a426359
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: LinkedIn conversion windows
+## S72
+- title: Marketing API access tiers
+- publisher: Microsoft Learn (LinkedIn Marketing)
+- url: https://learn.microsoft.com/en-us/linkedin/marketing/integrations/marketing-tiers?view=li-lms-2026-04
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: API tiers
+## S73
+- title: API rate limits
+- publisher: Microsoft Learn (LinkedIn)
+- url: https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/rate-limits
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: API rate limits
+## S74
 - title: Budget and bidding FAQ
 - publisher: TikTok Ads Help
 - url: https://ads.tiktok.com/resources/help/article/budget-and-bidding-faq
@@ -231,7 +591,47 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: minimum budgets
-## S30
+## S75
+- title: Learning phase
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/help/article/learning-phase
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: learning phase
+## S76
+- title: Learning phase FAQ
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/resources/help/article/learning-phase-faq
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 50 conversions indicator
+## S77
+- title: Choose the right objective
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/help/article/choose-right-objective?lang=en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: objectives
+## S78
+- title: About Smart+ Web campaigns
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/resources/help/article/about-smart-plus-web-campaigns
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Smart+ constraints
+## S79
+- title: Spark Ads with Content Suite
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/resources/help/article/how-to-use-content-suite-to-create-and-launch-spark-ads
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Spark Ads authorisation
+## S80
 - title: Event deduplication
 - publisher: TikTok Ads Help
 - url: https://ads.tiktok.com/resources/help/article/event-deduplication
@@ -239,7 +639,39 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: event id de-duplication
-## S31
+## S81
+- title: Custom audiences
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/help/article/custom-audiences
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: audience minimum
+## S82
+- title: Campaigns API
+- publisher: Snap Marketing API
+- url: https://developers.snap.com/marketing-api/Ads-API/campaigns
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: objectives and budget minimums
+## S83
+- title: Ad squads API
+- publisher: Snap Marketing API
+- url: https://developers.snap.com/marketing-api/Ads-API/ad-squads
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ad squad minimums
+## S84
+- title: Conversions API introduction
+- publisher: Snap Marketing API
+- url: https://developers.snap.com/marketing-api/Conversions-API/Introduction
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: server events
+## S85
 - title: Conversions API deduplication
 - publisher: Snap Marketing API
 - url: https://developers.snap.com/marketing-api/Conversions-API/Deduplication
@@ -247,7 +679,71 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: de-duplication
-## S32
+## S86
+- title: Rate limits
+- publisher: Snap Marketing API
+- url: https://developers.snap.com/marketing-api/Ads-API/rate-limits
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: API rate limits
+## S87
+- title: Active View viewability
+- publisher: Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/3214556?hl=en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: viewability thresholds
+## S88
+- title: Frequency caps
+- publisher: Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/2696786?hl=en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: frequency cap periods
+## S89
+- title: Google Display Network
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2404190?hl=en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: display reach and defaults
+## S90
+- title: Sellers.json
+- publisher: IAB Tech Lab
+- url: https://iabtechlab.com/sellers-json/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ads.txt and sellers.json
+## S91
+- title: GARM
+- publisher: World Federation of Advertisers
+- url: https://wfanet.org/leadership/garm
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: GARM discontinued
+## S92
+- title: UAE VAT reverse charge on imported services
+- publisher: Meydan Free Zone (blog)
+- url: https://www.meydanfz.ae/blog/uae-vat-reverse-charge
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: reverse charge on foreign ad platforms
+## S93
+- title: Now VAT for UAE ads on Facebook
+- publisher: Gulf News
+- url: https://gulfnews.com/technology/now-vat-for-uae-ads-on-facebook-1.1576560764009
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: Meta VAT and TRN for UAE advertisers (2019)
+## S94
 - title: Ramadan, Eid al Fitr and Eid al Adha 2027 likely dates
 - publisher: Khaleej Times
 - url: https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates
@@ -255,7 +751,23 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: Ramadan 2027 forecast dates
-## S33
+## S95
+- title: When will Ramadan 2027 begin
+- publisher: Gulf News
+- url: https://gulfnews.com/uae/when-will-ramadan-2027-begin-uae-astronomers-share-latest-moon-sighting-forecasts-1.500705567
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: Ramadan 2027 forecast dates
+## S96
+- title: Reduction of working hours for private sector in Ramadan
+- publisher: Ministry of Human Resources and Emiratisation
+- url: https://mohre.gov.ae/en/media-center/news/12/2/2026/reduction-of-working-hours-for-private-sector-employees-by-two-hours-daily-during-the-holy-month-of
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Ramadan working hours 2026
+## S97
 - title: Real estate permit application
 - publisher: Dubai Land Department
 - url: https://dubailand.gov.ae/en/eservices/real-estate-permit-application/
@@ -263,7 +775,7 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: property advertising permit in Dubai
-## S34
+## S98
 - title: Data protection laws
 - publisher: UAE Government portal
 - url: https://u.ae/about-the-uae/digital-uae/data/data-protection-laws
@@ -271,7 +783,15 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: federal personal data law and consent
-## S35
+## S99
+- title: New UAE telemarketing regulations
+- publisher: Gulf News
+- url: https://gulfnews.com/living-in-uae/telephone-internet/new-uae-telemarketing-regulations-effective-from-today--what-you-need-to-know-1.1718026358937
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: telemarketing call rules
+## S100
 - title: Digital 2026: United Arab Emirates
 - publisher: DataReportal
 - url: https://datareportal.com/reports/digital-2026-united-arab-emirates
@@ -279,7 +799,15 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: UAE platform ad reach figures
-## S36
+## S101
+- title: UAE population crosses 12 million
+- publisher: Gulf News
+- url: https://gulfnews.com/uae/uae-population-crosses-12-million-how-many-are-men-and-how-many-women-1.500748187
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: UAE population size and sex split
+## S102
 - title: Alcohol ad standards
 - publisher: Meta Transparency Centre
 - url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/alcohol
@@ -287,7 +815,23 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: alcohol ads in the UAE
-## S37
+## S103
+- title: Gambling and games policy update
+- publisher: Google Ads policy help
+- url: https://support.google.com/adspolicy/answer/16856189
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: licensed gaming advertisers in the UAE
+## S104
+- title: Viewable ad impression measurement guideline
+- publisher: IAB and Media Rating Council
+- url: https://www.iab.com/wp-content/uploads/2015/06/MRC-Viewable-Ad-Impression-Measurement-Guideline.pdf
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: viewability standard
+## S105
 - title: About Conversion Lift
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/12005564
@@ -295,3 +839,43 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: lift study requirements
+## S106
+- title: About Brand Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9049373?hl=en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: brand lift budgets
+## S107
+- title: About Search Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10014316
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: search lift duration
+## S108
+- title: Lift studies
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/guides/lift-studies
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Meta conversion lift design
+## S109
+- title: Implementation of geo testing
+- publisher: Google Meridian
+- url: https://developers.google.com/meridian/geox/implementation-of-geo-testing
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: geo test design
+## S110
+- title: Measuring ad effectiveness using geo experiments
+- publisher: Google Research
+- url: https://research.google/pubs/measuring-ad-effectiveness-using-geo-experiments/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: geo experiment method

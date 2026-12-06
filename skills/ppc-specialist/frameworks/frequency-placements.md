@@ -13,19 +13,19 @@ where ads may run.
 - Google Performance Max and Demand Gen choose surfaces for you;
   read the channel report to see where money went. The report is live
   for Performance Max and Demand Gen on one help page and in beta on
-  another, so check your account [unverified].
+  another, so check your account [S28][S29].
 - Display: use placement exclusions and the invalid-traffic credit
   process ([invalid traffic](invalid-traffic.md)). Google's Display
   Network reaches a very wide set of sites and apps
-  [unverified].
+  [S89].
 - TikTok Smart+ Web allows no manual placements; to exclude TikTok or
-  Pangle you must use a non-Smart+ campaign [unverified].
+  Pangle you must use a non-Smart+ campaign [S78].
 
 ## Frequency
 
 - Meta, Google Demand Gen and YouTube, and programmatic all offer
   frequency caps. DV360 caps are by campaign, insertion order or line
-  item, and the longest period is 30 days [unverified].
+  item, and the longest period is 30 days [S88].
 - Starting caps [judgment]: prospecting video 3 impressions a week;
   display prospecting 5 a week; retargeting 10 a week. These are
   starting points; tighten when fatigue shows.

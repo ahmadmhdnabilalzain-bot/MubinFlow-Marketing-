@@ -13,33 +13,33 @@ limits, API, pitfalls.
 - Reports that matter: search terms, auction insights, change history,
   conversion lag (days to conversion), channel performance for
   Performance Max and Demand Gen where available
-  [unverified], bid strategy status [unverified].
+  [S28][S29], bid strategy status [S20].
 - Limits: 10,000 campaigns per account, 100 Performance Max
-  campaigns, 25 drafts [S15]; ads per group at most
-  three enabled RSAs [S15].
+  campaigns, 25 drafts [S24][S45]; ads per group at most
+  three enabled RSAs [S24].
 - API: access levels and quotas in [APIs](frameworks/api-automation.md)
-  [S21]; scripts run 30 minutes per execution
-  [unverified].
+  [S42][S43]; scripts run 30 minutes per execution
+  [S44].
 - Pitfalls: auto-apply recommendations; changing conversion actions
   mid-flight; shared budgets with different strategies show as
-  misconfigured [unverified].
+  misconfigured [S20].
 
 ## Google Merchant Center, Google tag, Tag Assistant
 
 - Use: product feeds, tag firing, enhanced conversions set-up
-  [unverified].
+  [S22][S33].
 - Pitfalls: feed price not matching page; missing click ID in forms
-  [S20].
+  [S37].
 
 ## Meta Ads Manager and Events Manager
 
 - Use: campaigns, ad sets, ads; events, data sources, diagnostics.
 - Reports: breakdowns by placement, delivery status (learning, limited,
   creative fatigue) [S6][S3]; Event overview,
-  coverage, deduplication, data freshness [unverified]; Test events
-  [S8].
+  coverage, deduplication, data freshness [S13]; Test events
+  [S12].
 - Compare attribution settings to understand differences [S5].
-- Audience limits: 500 custom audiences per account [unverified].
+- Audience limits: 500 custom audiences per account [S10].
 - API: the Marketing API and Conversions API; see
   [APIs](frameworks/api-automation.md).
 - Pitfalls: edits that reset learning [S4]; too many ads
@@ -48,36 +48,36 @@ limits, API, pitfalls.
 ## LinkedIn Campaign Manager
 
 - Use: B2B campaigns, lead forms, matched audiences, Insight Tag.
-- Limits: audience at least 300 [S27]; contact lists 300
-  matched [unverified]; budgets USD 10 daily and USD 100 lifetime
-  [unverified].
-- API: tiers and rate limits [unverified]; Conversions API
-  limits [S28].
+- Limits: audience at least 300 [S59]; contact lists 300
+  matched [S63]; budgets USD 10 daily and USD 100 lifetime
+  [S62].
+- API: tiers and rate limits [S72][S73]; Conversions API
+  limits [S70].
 - Pitfalls: attribution windows differ from other platforms
-  [unverified].
+  [S71].
 
 ## TikTok Ads Manager and Snapchat Ads Manager
 
 - TikTok: objectives, Smart+ campaigns, Spark Ads, pixel and Events
-  API with event ID de-duplication [S30].
+  API with event ID de-duplication [S77][S78][S80].
 - Snapchat: Ads Manager and Marketing API; pixel and Conversions API
-  [S31]; API rate limit about 20 requests a
-  second per app [unverified].
+  [S82][S84][S85]; API rate limit about 20 requests a
+  second per app [S86].
 
 ## Display and programmatic
 
 - Google Display Network and Display & Video 360: viewability,
-  frequency caps and placements [unverified].
+  frequency caps and placements [S89][S87][S88].
 
 ## Tag and pixel debuggers
 
 - Tag Assistant for Google tags; Meta Test events and the diagnostics
   in Events Manager; browser developer tools network tab to confirm
-  event IDs; each platform's own test mode [S8].
+  event IDs; each platform's own test mode [S12].
 - Use a clean browser profile with consent accepted; test on a phone.
 
 ## Lift and test tools
 
 - Google Conversion Lift, Brand Lift and Search Lift; Meta lift
-  studies [S37].
-- Geo test design [unverified].
+  studies [S105][S106][S107][S108].
+- Geo test design [S109].

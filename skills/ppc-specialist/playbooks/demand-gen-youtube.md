@@ -13,24 +13,25 @@ wants to replace Display campaigns.
 
 1. Pick the type. Demand Gen runs on YouTube including Shorts,
    Discover, Gmail, Maps and the Display Network with image, video,
-   carousel and product-feed formats [S18]. Video campaigns serve
-   reach, views, engagement and sequence goals [unverified].
-2. Check status of older types: Video action campaigns have been
+   carousel and product-feed formats [S30]. Video campaigns serve
+   reach, views, engagement and sequence goals [S32].
+2. Follow Google's Demand Gen guidance for set-up [S31].
+   Check status of older types: Video action campaigns have been
    upgraded to Demand Gen, and Display campaigns are moving into
-   Demand Gen on Google's timetable [S18]; do not build new
+   Demand Gen on Google's timetable [S30]; do not build new
    campaigns of retired types.
 3. Assets: images at 1.91:1, 1:1 and 4:5; video horizontal, square and
-   vertical; carousels of 2 to 10 cards [S18]. Match to the
+   vertical; carousels of 2 to 10 cards [S30]. Match to the
    designer's [platform specs](../../platform-specs/SKILL.md).
 4. Audiences: lookalike-style signals from customer lists, site
    visitors, custom segments. Sensitive categories cannot use customer
-   lists [S26].
+   lists [S58].
 5. Bidding: Maximise clicks, target CPA, Maximise conversions or
-   value-based [S18]. Minimum average daily budget is USD 5 or its
+   value-based [S30]. Minimum average daily budget is USD 5 or its
    equivalent, and a target CPA wants a budget of 10 times the
-   target [S18].
+   target [S30].
 6. Value-based target ROAS needs 50 conversions in 35 days, 10 in the
-   last 7, per campaign (or 100 account-wide) [S12].
+   last 7, per campaign (or 100 account-wide) [S18].
 7. Frequency: for video reach choose target frequency where offered
    ([frequency](../frameworks/frequency-placements.md)).
 8. Measure: judge on assisted and lift, not on last click

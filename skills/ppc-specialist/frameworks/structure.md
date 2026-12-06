@@ -9,7 +9,7 @@ campaigns; split only for a reason from the list below.
 
 Automated bidding learns from conversions. Each campaign (Google) or ad
 set (Meta) needs enough of them: about 30 a month on Google and about
-50 a week on Meta [S10][S2]. Spreading AED 18,000 over
+50 a week on Meta [S16][S2]. Spreading AED 18,000 over
 twelve campaigns starves all of them.
 
 ## Split only for
@@ -60,4 +60,4 @@ contract offer with a different value.
 - Single-keyword ad groups left over from old advice add upkeep with no
   gain under broad match and Smart Bidding.
 - Shared budgets across campaigns of different strategies show as
-  misconfigured on Google [unverified].
+  misconfigured on Google [S20].

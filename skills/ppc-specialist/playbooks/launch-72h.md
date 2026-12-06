@@ -15,7 +15,7 @@ stops, export access to platform reports.
    problems show in daytime. Done when each campaign shows eligible.
 2. Hour 1: check that ads are approved, not "limited", and that spend
    has started. Pending review can take 1 to 2 days on new Google
-   Shopping and similar campaigns [unverified].
+   Shopping and similar campaigns [S22].
 3. Hour 4: check spend against the daily cap, impressions, clicks,
    and that conversions fire. Done when one real conversion is seen
    or a reason is written.
@@ -25,7 +25,7 @@ stops, export access to platform reports.
    note to the performance lead.
 6. Throughout: no edits in the first week unless a rule is breached
    [S4]. Google "learning" lasts at most 7 days and is not
-   triggered by budget or creative edits [S13], but changes
+   triggered by budget or creative edits [S19], but changes
    still cloud reading.
 
 ## Decision points (what is an emergency)

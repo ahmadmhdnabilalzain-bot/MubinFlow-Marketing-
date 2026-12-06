@@ -11,14 +11,14 @@ handle card numbers ([guardrails](guardrails.md)).
 
 - Settings are postpay, prepay and monthly invoicing. Prepay is not
   offered in the UAE, so UAE accounts use postpay or invoicing
-  [S23].
+  [S50].
 - Postpay charges on the 1st of the month or when the balance hits a
   threshold, whichever comes first. The threshold starts low (a US
-  example is USD 50) and rises over time without notice [unverified].
+  example is USD 50) and rises over time without notice [S51].
 - Monthly invoicing (terms may vary by country) generally needs a
   business registered at least a year, an account in good standing for
   6 months or more, and spend of at least USD 5,000 a month in three
-  of the last twelve months [S23]. Whether the UAE is eligible was
+  of the last twelve months [S50]. Whether the UAE is eligible was
   not confirmed [unverified]; ask the Google representative.
 - A failed payment suspends ads. Use two payment methods where the
   platform allows, and a calendar reminder for card expiry.
@@ -26,14 +26,14 @@ handle card numbers ([guardrails](guardrails.md)).
 ## Meta
 
 - Ad accounts bill by threshold or on fixed dates; daily budgets
-  exclude VAT, and receipts sit in Ads Manager billing [unverified].
+  exclude VAT, and receipts sit in Ads Manager billing [S93].
 - In 2019 Meta began charging 5% VAT to UAE advertisers without a
   valid tax registration number (TRN); advertisers who add a valid
-  15-digit TRN are not charged and self-account instead [unverified].
+  15-digit TRN are not charged and self-account instead [S93].
   The article is old; confirm the current treatment on the account's
   billing page [unverified].
 - Disabled accounts: unused prepaid funds can be forfeited when an
-  account is permanently disabled [unverified]. Keep prepaid balances
+  account is permanently disabled [S7]. Keep prepaid balances
   small.
 
 ## Tax on ad spend in the UAE
@@ -41,10 +41,10 @@ handle card numbers ([guardrails](guardrails.md)).
 - A UAE VAT-registered business buying advertising from a foreign
   platform normally accounts for the VAT itself (reverse charge) and
   reports it in its return; a UAE-billed invoice that already shows
-  VAT needs no second entry [unverified]. The rate is usually 5%
-  [unverified]. The client's accountant decides the treatment.
+  VAT needs no second entry [S92]. The rate is usually 5%
+  [S92]. The client's accountant decides the treatment.
 - Google's tax page says it cannot give VAT advice and that taxes
-  depend on the contracting entity [unverified]. Which entity bills a UAE
+  depend on the contracting entity [S52]. Which entity bills a UAE
   advertiser was not confirmed on the pages read [unverified].
 - Budgets in the plan are shown excluding VAT, with VAT noted
   separately. Convert foreign-currency invoices at the rate the tax

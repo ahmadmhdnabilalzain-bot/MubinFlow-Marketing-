@@ -13,17 +13,17 @@ effect (see the minimum below).
    and held-out groups (conversion lift studies). Access is limited:
    Google Conversion Lift is not on every account, asks about 1,000
    observed conversions a month, a USD 5,000 minimum budget and at
-   least 7 days (14 recommended) [S37]; Meta runs a randomised
+   least 7 days (14 recommended) [S105]; Meta runs a randomised
    holdout through its lift tools and needs a conversions objective
-   [unverified]. Ask the platform representative for the current
+   [S108]. Ask the platform representative for the current
    thresholds before promising a study.
 2. Geography test: split regions into test and control, match them on
    history, run 3 to 10 weeks plus a cool-down of two weeks or more,
    lock the assignments, and use physical-presence targeting
-   [unverified]. Geo experiments are an established method [unverified].
+   [S109]. Geo experiments are an established method [S110].
 3. Brand and search lift: Google's Brand Lift has a minimum budget over
    10 days that rises with the number of questions, set by country tier;
-   Search Lift lasts 28 days [unverified]. The UAE
+   Search Lift lasts 28 days [S106][S107]. The UAE
    tier was not shown on the page I read [unverified].
 4. On-off test in one emirate: pause a campaign for 2 to 4 weeks in
    one location and compare to others. Weak but cheap [judgment].

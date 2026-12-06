@@ -23,37 +23,37 @@ test AED 1,000.
 
 - Job titles: founder, managing director, finance manager, chief
   financial officer; company size 11 to 200; UAE; English profile.
-  Expected pool above 50,000 members [unverified]; check in Campaign
+  Expected pool above 50,000 members [S60]; check in Campaign
   Manager before launch.
 - Account list: 1,900 CRM contacts uploaded as a matched list; need
-  300 or more matches [unverified]. Check consent for advertising use
-  first [S34].
+  300 or more matches [S63]. Check consent for advertising use
+  first [S98].
 - Exclude existing clients and the firm's own staff.
 
 ## 3. Structure and creative
 
 - One campaign, Conversions tier, maximum delivery; cost cap after 30
-  leads [unverified].
+  leads [S61].
 - Formats: document ad ("UAE corporate tax filing checklist", dated);
   single-image ad for VAT deadline; lead form with company turnover
-  question and consent text [unverified].
+  question and consent text [S69].
 - Copy rule: no promise of a tax outcome; every claim dated; no client
   names (anonymised cases only).
 
 ## 4. Budget and forecast
 
-- LinkedIn minimums USD 10 a day and USD 100 lifetime [unverified];
+- LinkedIn minimums USD 10 a day and USD 100 lifetime [S62];
   AED 7,000 a month is well above.
 - Forecast (qualified leads a month): low 6, base 10, high 14, from
   platform lead counts, form-to-booked rate of 35% and cost per lead
   of AED 300 to 450 [judgment]. Months 1 and 2 are learning.
 - Platform-reported leads report 90-day click and view windows
-  [unverified]; qualified leads come from the CRM.
+  [S71]; qualified leads come from the CRM.
 
 ## 5. Tracking
 
 - Insight Tag plus Conversions API for booked calls from the CRM
-  [S28]; UTM on every ad; booked and qualified imported weekly.
+  [S70]; UTM on every ad; booked and qualified imported weekly.
 
 ## 6. Guardrails
 
