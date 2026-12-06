@@ -16,7 +16,10 @@ above it and refers to its rows.
    guardrails (distortion, clear space, minimum size), motion
    principles from the creative director.
 3. The destination: ratio, size, frame rate, safe zone and length
-   (platform-specs). One spec per ratio; languages are variants.
+   (platform-specs). One spec per ratio; languages are variants. A
+   piece drawn in code has no recorded rate: choose it by the reasons in
+   platform-specs `encoding-settings.md` (30 fps is the social default);
+   keyframe interval is that file's too.
 4. The assets: photos, footage, product shots, screens, with sizes.
 5. The brief's feel in plain words, translated into tokens below.
 

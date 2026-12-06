@@ -9,37 +9,36 @@ urgent). Faults and their usual causes are in
 [scoring-sheet.md](scoring-sheet.md). Examples use the fictional Daleel
 Home Care and Rimal Roastery.
 
-## Definition
+## Definition and form
 
-A note set is a numbered list for one version of one piece. Done when
-every note can be actioned by someone who has not seen the piece: it
-gives the frame range, the evidence, the reason, the exact change and
-the priority; and any note resting on motion or feel says
-`viewer-or-person`.
+The form is that of video-editing `feedback-notes.md`: a numbered list
+for one version, each note with `n`, `range` (`HH:MM:SS:FF to
+HH:MM:SS:FF` at the piece's frame rate), `observed` (what was measured,
+the input it came from, a value), `why`, `change` (as numbers and names)
+and `priority` (`P1` fix before sign-off, `P2` fix unless the schedule
+forbids, `P3` consider; a hard-gate fail is always `P1`). The rules there
+hold: one note, one change; cite the input; no taste words without a
+measure; end with the score sheet outcome; where a measure and the viewer
+disagree the measure wins and the note says so; Arabic lettering notes
+say `person to confirm`.
 
-Fields per note:
+What motion adds:
 
-- `n`: number.
-- `range`: `HH:MM:SS:FF to HH:MM:SS:FF` at the piece's frame rate,
-  with the frame numbers in brackets for a renderer.
-- `observed`: what was measured, the input it came from and the value.
-- `why`: what it does to the viewer or the brand.
-- `change`: the edit as numbers and names (spec row ids, frames,
-  values, tokens).
-- `priority`: `P1` before sign-off, `P2` unless the schedule forbids,
-  `P3` consider. A hard-gate fail on the scoring sheet is always `P1`.
-
-Rules: one note, one change; cite the input; no taste words without a
-measure ("snappy" needs a length in frames and a curve); give a row id
-when the specification exists; never say "make it smoother" without a
-number; end with the score sheet outcome; mark feel
-`viewer-or-person`.
+- Give the frame numbers beside the timecode, for a renderer.
+- Give the spec row id (`E09`) when a specification exists, and change the
+  row before the render: a fix in the render alone returns the fault.
+- A note on motion or feel cites the viewer's report (input 14) with its
+  range and sureness, or says `viewer-or-person`; the status of an item
+  is one of those in `inputs.md`.
+- No note says "smoother", "snappier" or "more premium" without a value
+  in frames, pixels or a curve.
 
 ## Header
 
 ```
 Feedback notes  daleel-ac-same-day_9x16_en_v2  30 fps  reviewer: agent
-Gates: none failed.  Score: 71 of 100; below 6: lines 3, 4, 8.
+Score sheet (md): 85 of 120, 71 per cent; lines below 6: 3, 4, 8.
+Gates: none failed.
 Decision: return with notes.  P1: 4  P2: 3  P3: 1
 ```
 
@@ -101,17 +100,15 @@ once; the side margin of the safe zone is 120 px.
 ## Quality gate
 
 - Every note has a range, an input or `viewer-or-person`, a reason, a
-  change with numbers and a priority.
-- Notes sorted by priority, then by frame.
-- No note asks the designer to guess.
+  change with numbers and a priority; notes are sorted by priority, then
+  by frame.
 - After the changes, re-run the failed measures and every measure the
   change could touch.
 
 ## Failure modes
 
 - A note that names a feeling and no number.
-- A note that fixes the render when the specification row is wrong:
-  change the row first, then render.
+- A note that fixes the render when the specification row is wrong.
 - Notes in seconds only: give frames.
 - Ten changes in one note.
 - Marking a fault `pass` because its input was not supplied: write

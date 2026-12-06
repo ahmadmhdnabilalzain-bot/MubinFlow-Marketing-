@@ -5,8 +5,10 @@ the cursor, taps, typing, scrolling, zooms and the moves between
 screens. Device frames and screen replacement are in
 [device-frames.md](device-frames.md). Capturing real software is
 [video-production](../video-production/SKILL.md)'s work (its
-software demonstration material); this file covers what the animation
-may show and how it moves.
+`software-demos.md`: demo data brief, capture plan, product accuracy);
+this file covers what the animation may show and how it moves. The
+still version of a product screen is the graphic designer's
+`product-interface` framework: stills there, motion here.
 
 ## Truth rules for screens
 
@@ -24,7 +26,7 @@ may show and how it moves.
    over a secret in a render is only acceptable when the flattened
    file contains no readable pixels there, which the agent verifies on
    sampled frames; a person confirms every frame of a capture that
-   once held live data (`person to confirm`). A secret that survives
+   once held live data (`held for a person`). A secret that survives
    in any frame fails the piece whatever else is right.
 4. **Stay true to the product.** A rebuilt screen has the same
    layout, labels, order, icons and colours as the live one. It may
@@ -45,7 +47,7 @@ may show and how it moves.
   zoom, changes by prop (names, figures, language), and is the
   default for any zoom over 1.5 times. It carries the burden of staying
   true: write a parity list of every label and icon and have the
-  client compare with the live product (`person to confirm`).
+  client compare with the live product (`held for a person`).
 - Mixed: capture for the one hero moment, rebuild the rest.
 
 ## The cursor

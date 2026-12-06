@@ -16,7 +16,7 @@ it specifies, what it measures and what a person does.
 - **A person does**: a difficult key (fine hair, motion blur, glass,
   smoke, a screen with a shadow fold) and all hand rotoscoping. The
   agent never claims a hard key is done from a tool's default
-  setting. Mark `person to confirm` and say which frames.
+  setting. Mark `held for a person` and say which frames.
 
 ## Chroma key
 
@@ -128,7 +128,7 @@ hardest frame):
    edge.
 3. Matte flicker series over the shot.
 4. A person confirms hair, hands and any fringe at 200 per cent zoom
-   (`person to confirm`, frames listed).
+   (`held for a person`, frames listed).
 
 ## Failure modes
 

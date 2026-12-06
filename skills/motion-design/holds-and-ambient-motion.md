@@ -1,20 +1,24 @@
 # Holds and ambient motion
 
 Read when a beat, a card or an end card must stay on screen while it is
-read, and when a frozen-frame check fails on a planned hold. In
-video-editing `final-check.md` a run of identical frames over 2 frames
-inside the programme is a fault; a drawn hold that is perfectly still
-is exactly that. The cure is a small, deliberate movement that keeps the
-hold alive without competing with what is being read. Reading-time
-arithmetic is in [end-cards.md](end-cards.md) and video-editing
-`rhythm-by-format.md`.
+read, and when a frozen-frame check fails on a planned hold. The rule
+is at home in video-editing `final-check.md`, item 3: a hold the edit
+list declares (the `hold` field in `artifacts-picture.md`) may be fully
+static, meaning zero difference between consecutive frames (input 10),
+for no more than half a second (15 frames at 30 fps); beyond that it
+needs ambient motion, and an undeclared still run over 2 frames fails.
+This file holds the motion craft that item points here for: how little
+movement is enough and where it goes. Reading-time arithmetic is in
+[end-cards.md](end-cards.md) and video-editing `rhythm-by-format.md`.
 
 ## The rule
 
-Nothing on screen ever stops. A planned hold of more than 6 frames
-carries ambient motion on the ground and the hero, never on the text
-being read. The motion is slower than any lead movement (at most a
-tenth of its speed), deterministic, loopable if the hold may be
+Declare every hold in the edit list, and never let one run fully static
+past 15 frames at 30 fps. Design practice goes further: nothing on screen
+ever stops. A hold of more than 6 frames carries ambient motion from its
+first frame on the ground and the hero, never on the text being read.
+The motion is slower than any lead movement (at most a tenth of its
+speed), deterministic, loopable if the hold may be
 extended, and free of flashes.
 
 ## How little is enough
@@ -54,14 +58,18 @@ one or two; the more you stack the busier the hold.
   slow glow.
 - At restraint level 1 ([restraint.md](restraint.md)) only the
   slow push-in of 2 to 3 per cent, nothing else.
-- Respect any reduced-motion variant: ambient motion is removed first
-  (a still hold is then correct and must be marked as planned).
+- A reduced-motion variant removes ambient motion first
+  (video-production `accessibility.md`); its holds are then fully
+  static, so declare them; a hold past 15 static frames fails item 3
+  in that variant, so report it rather than hide it.
 
 ## What the checker should expect
 
-The frozen-frame check reads identical frames. A hold with ambient
-motion passes without exemption; a hold without it fails whether or not
-it was planned. Report the series: minimum and median `d` over the hold.
+The frozen-frame check reads identical frames (input 10). A declared
+hold with ambient motion has no fully static run at all; a declared hold
+without it is allowed 15 frames of stillness and fails beyond; an
+undeclared one fails past 2 frames. Report the series: minimum and
+median `d` over the hold, and the declared hold's frames.
 If the check is run on small frames, run it on full-size ones: a 0.2
 px shift disappears at quarter size.
 

@@ -32,8 +32,8 @@ and the title sheet (video-editing `motion-and-titles.md`,
 
 An agent cannot watch a render. It checks from sampled frames,
 difference scores, the luminance series and file data (video-editing
-`inputs.md`), and marks the rest `viewer-or-person`, as
-video-production defines it; smoothness and feel are never asserted
+`inputs.md`), and marks the rest `viewer-or-person`, as that file
+defines it; smoothness and feel are never asserted
 from stills (measuring-a-render.md). Where code can draw a thing,
 code draws it (code-or-generation.md).
 

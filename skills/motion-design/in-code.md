@@ -126,6 +126,10 @@ off for holds (difference score zero in the last 6 frames of a logo).
 
 ## Rendering with alpha, and other settings
 
+The frame rate of a piece drawn in code and the keyframe interval are
+chosen by the reasons in platform-specs `encoding-settings.md`, not
+here.
+
 Codec, pixel format, image format and ProRes profile are in
 [transparency-and-delivery.md](transparency-and-delivery.md) [S6].
 After the render: probe the file data and check the frame count

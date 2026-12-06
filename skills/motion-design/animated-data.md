@@ -66,7 +66,7 @@ Rules taken from it [judgment on numbers]:
 - **Line draw**: a line draws along the time axis, 30 to 45 frames,
   linear; a point marks the leading end; labels appear as the line
   passes. Time runs left to right in an English chart; the direction of
-  an Arabic chart is `person to confirm`.
+  an Arabic chart is `viewer-or-person`.
 - **Counter**: from the start value to the exact final value, 24 to 45
   frames, ease out; use fixed-width digits so the line does not jitter;
   it ends on the supplied figure with the supplied format. Arabic or
@@ -82,7 +82,7 @@ Rules taken from it [judgment on numbers]:
   markers pop at 6 frames; a route draws at constant speed;
   labels never rotate. Use the client's approved base map; do not redraw
   borders or place names. The choice of boundaries and names is a risk,
-  `person to confirm`.
+  `held for a person`.
 - **Pie or donut**: avoid. If required, sweep clockwise from 12
   o'clock, 24 frames, linear per wedge, no 3D, at most 5 wedges, and label
   wedges directly.

@@ -2,13 +2,16 @@
 
 Read when a piece is drawn in code with no footage and its shapes read
 as clip-art: flat fills, hard edges, no light. Pushing a flat
-illustration toward depth is a set of small, numbered moves. The brand
+illustration toward depth is a set of small, numbered moves. Shape
+language and finish for stills are the graphic designer's
+`visual-language` framework: stills there, motion here. The brand
 sheet and the restraint level ([restraint.md](restraint.md)) set how
 far to go; a flat brand style takes only the first two moves.
 
 ## What flat looks like in numbers
 
-Count the tones. Sample a frame and bin its luminance into 16 equal
+Count the tones. Take a sampled frame's luminance histogram (input 7
+in video-editing `inputs.md` holds one per sampled frame) as 16 equal
 bins; count the bins that hold at least 1 per cent of the pixels. Flat
 clip-art gives 4 to 6 bins; a piece with light and texture gives 9 or
 more. [judgment] Also count the hard edges: if every edge of the hero

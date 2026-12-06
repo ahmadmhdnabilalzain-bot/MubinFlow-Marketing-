@@ -5,7 +5,9 @@ box, an arrow, a magnifier, a numbered step, a feature label on a
 product. Label timing to speech, text size and reading time are at
 home in video-editing `motion-and-titles.md` and
 `motion-numbers.md`; the order of what moves is in
-[choreography.md](choreography.md). Where a callout sits on a moving
+[choreography.md](choreography.md). A callout drawn as a still graphic is the
+graphic designer's `callouts-comparisons` framework: stills there,
+motion here. Where a callout sits on a moving
 camera shot it needs a track ([tracking-and-repair.md](tracking-and-repair.md)).
 
 ## One callout at a time

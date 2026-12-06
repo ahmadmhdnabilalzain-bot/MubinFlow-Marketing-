@@ -84,8 +84,9 @@ from data scores no higher than 1 on that point.
 - 2: Arabic leads and enters from the right; timing differs.
 - 3: Arabic reading time 0.3 + 5 x 0.3 = 1.8 s (54 frames); English 7
   words = 2.05 s (62); shared card holds 62 + 15 = 77 frames; Arabic
-  larger by 14 to 15 per cent; word-by-word or line mask, stagger right
-  to left; no per-letter or tracking animation because letters join;
+  sized by the guidelines' ratio, not a copied percentage;
+  word-by-word or line mask, stagger right to left; no per-letter or
+  tracking animation because letters join;
   level 1: fades and dissolves only, no sparkle loop (loops and flicker
   rules; the logo must not be decorated); the end card and URL hold
   30 to 45 frames; no outcome claim or before-and-after motion;

@@ -62,43 +62,31 @@ assume). [judgment] With 950 px usable (the zone's width in the case):
 
 ## Two languages as one system
 
-The bilingual rule is at home in video-editing `arabic-titles.md`
-(Arabic block above the Latin block, each aligned to the edge its
-direction starts from, same style and duration, at most 4 lines, the longer
-reading time plus 0.5 s). The motion system on top of it:
+Whether a frame may carry both languages or the piece becomes two
+files, the stacked layout, the shared hold and the file-name token
+are decided in video-editing `arabic-titles.md` ("Bilingual titles:
+one frame or two files"); nothing is restated here. The motion system
+on top of that decision:
 
-- **One grid**: both blocks share a box, the same anchor and the same line
-  pitch rhythm. Arabic needs more line height than Latin (the case used
-  about 1.5 against 1.1 to 1.25 for display) [judgment].
-- **Who leads**: the language of the voice or the first audience. The
-  leader enters first and is larger or higher; the second follows 6
-  frames later. In a silent piece, the piece's first language leads.
-- **Size ratio**: one number per font pair, by measuring: render a
-  Latin string and an Arabic string at the same pixel size in the loaded
-  fonts, take the height of the ink of a Latin lowercase body letter ("x")
-  and of an Arabic joined body, scale the Arabic size by
-  `latin height / arabic height`, round to whole pixels, write the ratio on
-  the title sheet. A person who reads Arabic confirms the optical match.
-  This replaces the quoted ranges when they disagree.
+- **One grid**: both blocks share a box, one anchor and one line-pitch
+  rhythm. Arabic line height comes from the brand's guidelines
+  (creative-director typography), as `arabic-titles.md` says.
+- **Who leads**: the language of the voice or the first audience; in a
+  silent piece, the piece's first language. The leader enters first;
+  the second follows 6 frames later. [judgment]
+- **Size ratio**: the ratio comes from the guidelines and is written on
+  the title sheet; this pack states none. A code renderer carries out
+  the overlay by rendering a Latin and an Arabic string at one pixel
+  size in the loaded fonts, comparing the ink height of a Latin
+  lowercase body letter with that of an Arabic joined body, and handing
+  the measured ratio to the creative director. Never copy a percentage.
 - **Direction**: the leading language sets the direction of every
   motion (enter from the right for Arabic, 40 px, standard curve).
 - **Digits and marks** follow the title sheet; numbers stay left to
   right inside Arabic.
-
-## One file or two
-
-Default for speech-led pieces: one file per language. For a silent piece
-with both languages on screen, keep one file only when all three hold:
-
-1. the stacked block is at most 4 lines at every card;
-2. the longest card's reading time plus 0.5 s fits the shot;
-3. nothing is read in one language only (a legal line must be readable
-   in the audience's language).
-
-Otherwise split into two files with the same cut and different cards.
-The uae-market pack's own rule on languages and the measurement pack's
-naming conventions (one language code per file name) apply; do not
-invent a joint code. State the choice and the reason on the spec.
+- A card that cannot hold both languages within the rule's reading
+  time is cut to fewer words or becomes two files with the same cut
+  and different cards; never a shorter hold.
 
 ## Worked example
 

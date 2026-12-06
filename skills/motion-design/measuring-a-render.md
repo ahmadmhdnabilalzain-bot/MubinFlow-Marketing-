@@ -3,10 +3,12 @@
 Read before judging any rendered motion. An agent cannot watch a
 render, so it asks for numbers and frames, computes what they allow,
 and marks the rest. The inputs are those of video-editing
-`inputs.md`, by number: 2 sampled frames, 3 shot boundaries, 6 file
-data, 10 difference scores, 13 per-frame luminance series. This file
-adds the measures that matter for motion and says what each can and
-cannot show. What the agent concludes goes into
+`inputs.md` (fourteen, by number): 2 sampled frames, 3 shot
+boundaries, 6 file data (with constant or variable frame rate and bit
+rate), 7 pixel statistics (with a luminance histogram per sampled
+frame), 10 difference scores, 13 per-frame luminance series, 14 the
+viewer's report. This file adds the measures that matter for motion and
+says what each can and cannot show. What the agent concludes goes into
 [faults-and-diagnosis.md](faults-and-diagnosis.md).
 
 ## What a still gives and does not give
@@ -14,10 +16,14 @@ cannot show. What the agent concludes goes into
 A frame shows where things are, how big, what colour, what is
 readable and what is cut off. A consecutive pair shows how far
 something moved. Nothing a still or a score gives can show smoothness,
-weight, snap or taste: those are `viewer-or-person`, as
-video-production defines it. Never write "feels smooth", "has weight"
-or "looks natural" as a finding; write the measure, and add the
-marker for the rest.
+weight, snap or taste. The viewer's report (input 14) can speak to
+motion, stutter, flicker and whether text can be read in motion; an
+item it is sure about is `viewer confirmed`, an item it is unsure of
+or lacks is `held for a person`. `viewer-or-person` is defined once, in
+`inputs.md`, with the statuses used below. Never write "feels smooth",
+"has weight" or "looks natural" as a finding from stills; write the
+measure, and mark the rest `viewer-or-person`. Where a measure and the
+viewer disagree, the measure wins and the report says so.
 
 ## The order of cost
 
@@ -115,8 +121,16 @@ measured, spec, verdict.
 F03  f84-90  hook.*  burst+d  step 0 at f86 (repeat)  spec 6f ease  fail
 ```
 
-Verdicts are `pass`, `fail`, `not checked: <input>` or
-`viewer-or-person`. An item without its input is never `pass`.
+Verdicts are those of video-editing `inputs.md`: `pass`, `fail`,
+`not checked: <input>`, `viewer confirmed`, `held for a person`,
+`person to confirm` (only Arabic lettering on screen and a paid
+broadcast spot's final listen) and `not applicable: <reason>`. An item
+without its input is never `pass`.
+
+For a drawn piece the applicable items and the replacements (palette
+values at a pixel, glyph and layout checks, cue frames against the
+edit list) are in video-editing `final-check.md`, "Which items apply to
+which kind of piece"; this file adds the motion measures.
 
 ## Failure modes
 

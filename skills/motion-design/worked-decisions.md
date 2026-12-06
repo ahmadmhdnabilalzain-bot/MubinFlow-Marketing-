@@ -4,8 +4,8 @@ Read when a situation is unclear, to see a senior call with the
 junior alternative and why it is worse. Every case uses a fictional
 client. Calls 7 to 12 are in
 [worked-decisions-2.md](worked-decisions-2.md). `viewer-or-person`
-marks a check that only eyes on motion can settle (video-production
-defines it). Numbers are starting points. [judgment]
+marks a check that only eyes on motion can settle (video-editing
+`inputs.md` defines it). Numbers are starting points. [judgment]
 
 ## 1. A hook line for a vertical advert
 
@@ -93,7 +93,7 @@ that holds a readable frame fails the piece whatever else is right.
 Remove at the source. The rebuilt screen also zooms crisply.
 
 **Evidence.** Every sampled frame read for names, numbers and
-addresses; parity list complete; `person to confirm` for the live
+addresses; parity list complete; `held for a person` for the live
 comparison.
 
 ## 5. Steam over a cup
@@ -126,8 +126,8 @@ consultation"), with the English line beneath.
 **Junior.** Copy the English timing, mirror the positions, animate the
 Arabic letter by letter for style.
 
-**Senior.** Arabic leads: it enters from the right, 15 per cent larger
-than the English (video-editing `motion-numbers.md`), word by word, 3
+**Senior.** Arabic leads: it enters from the right, sized by the guideline
+ratio (video-editing `arabic-titles.md`), word by word, 3
 frames apart, English following by 6. Hold: Arabic reading time is 0.3
 + 5 x 0.3 = 1.8 s (54 frames); English is 0.3 + 7 x 0.25 = 2.05 s (62
 frames); the shared card holds the longer plus 0.5 s: 77 frames

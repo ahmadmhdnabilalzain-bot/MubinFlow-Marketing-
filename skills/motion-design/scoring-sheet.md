@@ -1,13 +1,42 @@
 # Scoring sheet for a motion specification or a render
 
-Read when scoring a specification or a render one to ten per line, with
-written anchors at 2, 5 and 8. Score a line only when its input
-exists; a line with no input is "not scored", never a guess. A score
-supports the verdict; it never replaces the hard gates. All anchors
-are [judgment]. For each score write the line, the input used and one
-sentence of reason; the notes that follow use
-[feedback-notes.md](feedback-notes.md). The packs' sheets feed the
-release scorecard the lead keeps; this sheet scores motion only.
+Read when scoring a motion piece one to ten per line, with written
+anchors at 2, 5 and 8. The rules are those of video-editing
+`scoring-sheet.md`; this file adds the lines for motion and says which
+area of the quality bar each feeds. A score supports the verdict; it
+does not replace the hard gates. All anchors are [judgment]. Notes that
+follow a score use [feedback-notes.md](feedback-notes.md).
+
+## Rules (as in video-editing scoring-sheet.md)
+
+1. Score a line from 1 to 10 using the anchors; between anchors is
+   allowed. A line takes the score of its weakest measured criterion.
+   6 is the floor (every measured criterion at or above the 5 anchor).
+2. Each line names the inputs it rests on (the fourteen in video-editing
+   `inputs.md`) and cites the value. A line whose inputs are not held
+   is `not scored`; never guess.
+3. A line that needs moving picture is `provisional`: score what the
+   measures support, write `viewer-or-person`, and keep it provisional
+   until the viewer's report (input 14) is sure about it
+   (`viewer confirmed`) or a person confirms (`held for a person`
+   until then). Arabic lettering always needs a person
+   (`person to confirm`).
+4. A line at 3 or below returns the piece for that line.
+5. Sign-off share: no hard gate failed, every line at 6 or more, none
+   `not scored` or provisional, and a total of at least 78 per cent of
+   the points scored (the same share as 85 of 110). The quality bar's
+   pass mark replaces this for release (`docs/standards/quality-bar.md`).
+
+## Feeds the quality bar
+
+Cite these lines as `md` (this pack's scoring sheet) in the bar's
+feeder lists: area 1 Objective and audience fit: line 12; area 3 Story
+and script: lines 4 and 12; area 4 Visual quality: lines 2, 6 and 11;
+area 5 Editing and pacing: lines 3 and 9; area 7 Brand consistency:
+line 5; area 8 Factual and product accuracy: line 7; area 9 Technical
+delivery: lines 8 and 10. The hard gates below are the bar's critical
+failures 2 (product wrong), 4 (private information), 5 (restriction
+broken) and 8 (text changes the meaning), plus the motion-specific ones.
 
 ## Hard gates (a fail is not accepted whatever the total)
 
@@ -16,7 +45,7 @@ release scorecard the lead keeps; this sheet scores motion only.
 3. A logo distorted against its guidelines.
 4. A chart or counter that misleads (truncated axis, wrong ratio,
    a start value that implies growth that did not happen).
-5. Flashing beyond the limit in video-production `accessibility.md`.
+5. Flashing beyond the limit (video-production `accessibility.md`).
 6. Text the viewer cannot read in the time given.
 7. A broken file: wrong size, rate, frame count or alpha.
 8. A claim in motion text that differs from the approved copy.
@@ -107,6 +136,34 @@ Input: stills against safe zones, luminance series, the spec.
 - 8: safe zones met with overshoot added; flashes counted; reduced
   variant specified where the piece will live on a web page.
 
+## 11. Composition and richness
+
+Input: sampled frames, the luminance histogram (input 7), the
+empty-band shares ([vertical-composition.md](vertical-composition.md),
+[depth-and-richness.md](depth-and-richness.md)).
+- 2: the lower half of the frames is empty; the hero is under 5 per cent
+  of the area; 4 to 6 tone bins; flat edges.
+- 5: no two adjacent empty bands; hero 8 to 14 per cent of the area;
+  7 or 8 bins; one light direction; no texture.
+- 8: no empty band; hero 15 per cent or more; 9 or more bins; shadows,
+  grain and parallax inside the effect budget; every hold alive
+  ([holds-and-ambient-motion.md](holds-and-ambient-motion.md)).
+
+## 12. First frame, product and end card
+
+Input: frame 0, the first 60 frames, the last card, the spec's
+arithmetic ([product-and-hook-frame.md](product-and-hook-frame.md),
+[end-cards.md](end-cards.md)).
+- 2: frame 0 abstract or blank; the product never shown; the end card
+  holds fewer frames than its reading arithmetic and shrinks type to fit.
+- 5: frame 0 has a subject and words; the product appears after 2
+  seconds; the card meets its arithmetic but has two actions or a small
+  lockup.
+- 8: frame 0 passes the cover test, the grid crop and quarter size; the
+  product or real mark is large by frame 60; one action; lockup 55 to
+  70 per cent of the width; the card meets its arithmetic with the
+  options applied in order.
+
 ## Not scored: feel
 
 Smoothness, weight, snap and charm cannot be scored from stills,
@@ -117,7 +174,7 @@ note says so.
 
 ## Totals
 
-Add lines 1 to 10 (100 points; a line not scored is removed and the
-total is read as a share). A piece for release needs no gate fail, every
-line scored at 6 or more, and a total of at least 80. [judgment] A
-return with notes names the lines below 6 first.
+Add the scored lines. A line not scored is removed and the total is read
+as a share of the points of the lines scored. For release the quality
+bar's rules apply (its pass mark, its critical failures, and its rule
+that an area with an unscored feeder is not scored).

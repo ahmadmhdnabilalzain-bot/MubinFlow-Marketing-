@@ -22,7 +22,10 @@ of its area ([vertical-composition.md](vertical-composition.md)).
 ## The hook frame
 
 Frame 0 must say something by itself: it is the thumbnail, the autoplay
-still and what a muted viewer sees first.
+still and what a muted viewer sees first. The first-frame rule for a
+still ad is the graphic designer's `small-screen` framework and the
+cover shown before play is its `covers-thumbnails` framework (grid
+crops are in platform-specs): stills there, motion here.
 
 1. **Subject present**: a recognisable subject, large, not an abstract
    shape. A bean that could be an oval, a pebble or a leaf says nothing.
@@ -69,7 +72,7 @@ parts); then:
    mean colour difference of the body within 6 per cent per channel.
    [judgment]
 7. **A person at the client** confirms it looks like their product
-   (`person to confirm`).
+   (`held for a person`).
 A product shown wrongly is a hard gate on the scoring sheet.
 
 ## Worked example

@@ -48,14 +48,14 @@ Latin character).
 File: `type-led-pieces.md`
 
 ### Q39
-When does a bilingual silent piece stay in one file, and how is the Arabic size
-set?
+Where is the one-file-or-two rule for a bilingual piece decided, and what does
+the motion system add?
 
-Expected answer: One file only if the stacked block is at most 4 lines on every
-card, the longer reading time plus 0.5 s fits the shot, and nothing is read in
-one language only; otherwise two files. Arabic size is measured per font pair
-from the ink heights of a Latin body letter and an Arabic body, written on the
-title sheet, and a person who reads Arabic confirms.
+Expected answer: In video-editing `arabic-titles.md`; this pack restates none
+of it. It adds one grid, the leader entering first with the second 6 frames
+later, the Arabic size ratio taken from the guidelines (measured by the overlay,
+never a copied percentage), the leader's direction for all motion, and cutting
+words or splitting files rather than shortening a hold.
 File: `type-led-pieces.md`
 
 ### Q40
