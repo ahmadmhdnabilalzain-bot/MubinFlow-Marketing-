@@ -21,8 +21,8 @@ booked that month; when asked, 17 said they came from an advert.
 ## Step 1: tracking (layer 1)
 
 - Platform conversions: 140. Business-side bookings attributed to ads:
-  17. Over-claim ratio 140 / 17 = 8.2, far beyond the 20 per cent
-  tolerance.
+  17. Over-claim ratio 140 / 17 = 8.2, far beyond the measurement
+  pack's 1.3 tolerance.
 - Real cost per booked consultation: 8,400 / 17 = AED 494 against
   AED 260. The platform figure of AED 60 is invalid.
 - Cause found: the conversion action counts a page view of the

@@ -35,7 +35,10 @@ sum of platform claims therefore exceeds real orders.
    UAE time zone [S20].
 3. Compute the **over-claim ratio**: platform sum divided by business
    count. Rimal Roastery: platforms claim 1,420 orders against 1,010
-   real orders, ratio 1.41.
+   real orders, ratio 1.41. The measurement pack's data quality checklist
+   (tolerances) holds the limit: all platforms together up to 1.3 times
+   the orders. Above 1.3, check windows and duplicates first; plan with
+   the ratio only after that check.
 4. Compute **blended efficiency (MER)**: total revenue divided by
    total marketing spend, all channels and fees included. Rimal:
    AED 210,000 / AED 35,000 = 6.0 on media alone; with a retainer and

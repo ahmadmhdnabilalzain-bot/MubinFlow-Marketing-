@@ -1,113 +1,83 @@
+# Optimisation plan template
+
+Artifact `optimisation-plan`. Producer: `performance-lead`. No sign-off:
+it is the weekly decision record, acted on by the SEO, PPC, CRO and
+CRM-email specialists, the Account Manager, the Project Manager and the
+Web Developer. Method: [weekly review](../playbooks/weekly-review.md).
+Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
+
+```
 # Optimisation plan (`optimisation-plan`)
 
-- Client: client name. Fill in: the client as in the brief.
-- Version: v1, YYYY-MM-DD. Fill in: one version a week.
+- Client: client name as in the brief
+- Version: v<n>, YYYY-MM-DD (one per week)
 - Author: `performance-lead`
-- Status: draft | in review | changes requested | signed off |
-  released | superseded
+- Status: draft | superseded
 - Built from: `performance-report` v<n>, `lifecycle-report` v<n>,
-  `paid-report` v<n>, `ranking-report` v<n>, `budget-allocation` v<n>.
-  Fill in: the versions read.
+  `paid-report` v<n>, `ranking-report` v<n>, `budget-allocation` v<n>
 
-No sign-off: the plan is the weekly decision record. It is read by the
-SEO, PPC, CRO and CRM-email specialists and the Account Manager.
-Method: [weekly review](../playbooks/weekly-review.md). Worked example:
-[Daleel weekly plan](../examples/daleel-optimisation-plan.md).
-
-## Header notes
-
-- Week and verdict. Fill in: the date range in UAE time, the days
-  excluded for lag, and the verdict (ahead, on track, behind or at
-  risk) with the one number that decides it.
+## Week and verdict
+- Week: date range in UAE time and the days excluded for lag.
+- Verdict: ahead | on track | behind | at risk, with the one number
+  that decides it.
 
 ## Reconciled position
-
-- Business-side result against goal. Fill in: orders, qualified leads
-  or booked jobs, month to date and last week.
-- Platform-claimed against business-side. Fill in: the over-claim
-  ratio and the deflated return by channel.
-- Month-end forecast range. Fill in: low, base, high and the driver.
-- Pacing. Fill in: ratio per channel and the cause of any ratio
-  outside 0.85 to 1.10.
+- Business-side result: orders, qualified leads or booked jobs, month
+  to date and last week, against the goal.
+- Platform-claimed against business-side: the ratio and the measurement
+  pack tolerance it is held against.
+- Deflated return by channel: a number per channel.
+- Month-end forecast: low, base and high, and the driver.
+- Pacing: ratio per channel and the cause of any ratio outside 0.85 to
+  1.10.
 
 ## Channel status
-
-For each channel write one list item:
-
-- Status colour. Fill in: green, amber or red against its guardrail.
-- Key numbers. Fill in: spend, cost per qualified result, deflated
-  return, marginal return where known, lost share, frequency.
-- Learning state and last edit date. Fill in: from the change log.
+- One line per channel: green | amber | red against its guardrail,
+  spend in AED, cost per qualified result in AED, deflated return,
+  marginal return where known, learning state and last edit date.
 
 ## Diagnoses
+- One entry per red or persistent amber channel: the layer (tracking,
+  traffic, creative, offer, landing page, follow-up), the evidence and
+  the test that rules it in or out.
 
-- For each red or persistent amber: the layer (tracking, traffic,
-  creative, offer, landing page, follow-up), the evidence and the
-  test that rules the layer in or out. Fill in: one entry per
-  channel.
-
-## Decisions this week (at most three)
-
-For each decision:
-
-- Change. Fill in: what is edited, from what to what, by how much.
-- Why. Fill in: the number and the layer.
-- Owner and date. Fill in: a named specialist and the date done.
-- Expected effect and read date. Fill in: the metric, the size, the
-  day it is read.
-- Reversal rule. Fill in: the result that undoes it.
+## Decisions this week
+- At most three decisions, each with: the change (from what to what, by
+  how much), why (the number and the layer), owner and due date, the
+  metric and read date, and the reversal rule.
 
 ## Not changing
-
-- Items held and the reason. Fill in: channels in learning, tests
-  still reading, noise-level moves.
+- Items held and the reason: channels in learning, tests still reading,
+  noise-level moves.
 
 ## Tests and lead quality
-
-- Tests running, readings due and results. Fill in: test, metric,
-  status, next read.
-- Lead quality. Fill in: response time, qualified rate, spam rate and
-  the outcome upload status.
-
-## Risks and asks
-
-- Risks and alerts. Fill in: anomalies, policy notes, capacity, each
-  also as a row of Open items.
-- Asks of the client or other roles. Fill in: each with owner and date
-  through the Account Manager, also as a row of Open items.
+- Tests running: test, metric, status and next read date.
+- Lead quality: median response time in minutes, qualified rate, spam
+  rate and the outcome-upload status.
 
 ## Actions by specialist
+- One block per specialist (`seo-specialist`, `ppc-specialist`,
+  `cro-specialist`, `crm-email-specialist`): do this week (exact object,
+  exact edit, due date), do not touch, report back (metric, day,
+  format), dependencies.
 
-The plan is acted on by the SEO, PPC, CRO and CRM-email specialists,
-so write one block per specialist and nothing they must infer.
-
-- Specialist block. Fill in: the specialist's name and role.
-- Do this week. Fill in: each action as an imperative with the exact
-  object (campaign, page, flow), the exact edit and the due date.
-- Do not touch. Fill in: items held (learning, test still reading).
-- Report back. Fill in: the metric, the day and the format due.
-- Dependencies. Fill in: what another specialist must supply first.
-
-## Message for the Account Manager
-
-- Three lines the Account Manager can use. Fill in: verdict, what we
-  are changing, what we need from the client
-  ([performance story](../playbooks/performance-story.md)).
+## Message for the account manager
+- Three lines: verdict, what we are changing, what we need from the
+  client.
 
 ## Open items
-
 | Item | Owner | Due |
 | --- | --- | --- |
-| Risk, ask, decision or unknown | Named person | Date |
+| Risk, alert, ask of the client or unknown | agent id or role | YYYY-MM-DD |
 
 ## Hand-off
-
 | To | What they do next | By |
 | --- | --- | --- |
-| `seo-specialist` | Actions in its block | Date |
-| `ppc-specialist` | Actions in its block | Date |
-| `cro-specialist` | Actions in its block | Date |
-| `crm-email-specialist` | Actions in its block | Date |
-| `account-manager` | Takes the message and asks to the client | Date |
-| `project-manager` | Updates dates and dependencies in the plan | Date |
-| `web-developer` | Page or tag work named in a block | Date |
+| `seo-specialist` | Actions in its block | YYYY-MM-DD |
+| `ppc-specialist` | Actions in its block | YYYY-MM-DD |
+| `cro-specialist` | Actions in its block | YYYY-MM-DD |
+| `crm-email-specialist` | Actions in its block | YYYY-MM-DD |
+| `account-manager` | Takes the message and asks to the client | YYYY-MM-DD |
+| `project-manager` | Updates dates and dependencies | YYYY-MM-DD |
+| `web-developer` | Page or tag work named in a block | YYYY-MM-DD |
+```

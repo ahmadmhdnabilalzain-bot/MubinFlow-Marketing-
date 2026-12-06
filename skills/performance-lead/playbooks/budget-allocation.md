@@ -2,7 +2,8 @@
 
 **Trigger.** Start of a month, a budget change, a new channel, or the
 monthly review.
-**Inputs.** Client-approved media budget, the signed-off and
+**Inputs.** `work-request` (a client ask to change a budget),
+client-approved media budget, the signed-off and
 client-approved `marketing-strategy` (this playbook starts after it),
 `measurement-plan`, last two months of `performance-report`, seasonal
 calendar.

@@ -30,7 +30,8 @@ fresh agent using only the pack scores no `0` and a mean of at least
 
 ## Scenario 2: weekly review for Daleel
 
-- Over-claim 330 / 265 = 1.25, above the 20 per cent tolerance.
+- Over-claim 380 / 265 = 1.43, above the measurement pack's 1.3
+  tolerance (check windows and duplicates; tracking first).
 - Cost per booked job 9,900 / 265 = AED 37.36; pacing 9,900 against
   planned 10,800 = 0.917.
 - 0: scales spend because cost is under ceiling.

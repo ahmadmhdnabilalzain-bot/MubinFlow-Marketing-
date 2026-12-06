@@ -21,12 +21,13 @@ layer cannot be read while an earlier one is broken.
 
 ## Steps and tests
 
-1. **Tracking.** Compare platform conversions with business-side
-   counts for the same dates. A gap beyond 20 per cent either way,
-   or a step change on a date, points to a tag, consent or
+1. **Tracking.** Compare platform conversions with business-side counts for
+   the same dates. A gap beyond the measurement pack's tolerances (platform
+   claims above 1.3 times the orders; analytics leads more than 15 per cent
+   off the CRM), or a step change on a date, points to a tag, consent or
    deduplication fault. Check the tag fires once per event, call and
-   WhatsApp clicks are counted, the right event is the optimisation
-   goal, and the time zone and currency are right
+   WhatsApp clicks are counted, the right event is the optimisation goal,
+   and the time zone and currency are right
    ([UAE angle](../uae.md)). Done when the gap is explained or fixed.
 2. **Traffic quality.** Read the search-terms or placement report for
    irrelevant terms; the geography and language mix; share of new
@@ -54,7 +55,7 @@ layer cannot be read while an earlier one is broken.
 
 ## Decision rules
 
-- Tracking gap above 20 per cent: hold scale decisions until fixed;
+- Tracking gap above those tolerances: hold scale decisions until fixed;
   continue spend only at the current level.
 - More than 25 per cent of spend on irrelevant queries: fix negatives
   and match types before touching creative [judgment].

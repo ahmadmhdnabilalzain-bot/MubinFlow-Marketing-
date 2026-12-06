@@ -14,7 +14,7 @@ of customers reorder within 90 days.
 Goal: AED 400,000 a month in nine months at blended efficiency of at
 least 4. Media envelope AED 35,000 (28-day month). Last month's
 platform data, with platforms claiming 1.41 times the orders the store
-recorded:
+recorded; windows and duplicates were checked and the ratio stands:
 
 - Google Shopping and non-brand search: spend AED 11,000, platform
   ROAS 4.4.
@@ -26,7 +26,7 @@ recorded:
 ## Scenario 2: the weekly review for Daleel Home Care
 
 Day 18 of a 30-day month; media budget AED 18,000. Spend to date
-AED 9,900. The Google Ads account reports 330 conversions; the
+AED 9,900. The Google Ads account reports 380 conversions; the
 dispatcher's sheet shows 265 confirmed booked jobs. Goal 600 jobs at
 no more than AED 45 each. Abu Dhabi technicians are 96 per cent booked
 for the next seven days; Al Ain 68 per cent. A target CPA edit was made

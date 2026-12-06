@@ -1,99 +1,91 @@
+# Budget allocation template
+
+Artifact `budget-allocation`. Producer: `performance-lead`. Signed off by
+`managing-director`. Method:
+[budget allocation playbook](../playbooks/budget-allocation.md).
+Worked example: [Rimal Roastery](../examples/rimal-budget-allocation.md).
+
+Order of work: this follows the signed-off and client-approved
+`marketing-strategy` and comes before `paid-media-plan`;
+`measurement-plan` v2 follows it. One allocation per calendar month. The
+performance report is also useful, but it does not exist before the
+first allocation, so it is named in `Built from` only when one exists.
+
+```
 # Budget allocation (`budget-allocation`)
 
-- Client: client name. Fill in: the client as in the brief.
-- Version: v1, YYYY-MM-DD. Fill in: version number and date; one
-  allocation per calendar month.
+- Client: client name as in the brief
+- Version: v<n>, YYYY-MM-DD (one per calendar month)
 - Author: `performance-lead`
-- Status: draft | in review | changes requested | signed off |
-  released | superseded
-- Built from: `marketing-strategy` v<n> (signed off and
-  client-approved), `performance-report` v<n>. Fill in: the versions.
-- Sign-off: `managing-director`, date. Fill in when signed off.
-- Client approval: name and role, date, where the proof is. Fill in:
-  who approved the media envelope in writing.
-- Release: who, date, level <n> | standing release <name>. Fill in
-  when the spend is released.
-
-Method: [budget allocation playbook](../playbooks/budget-allocation.md).
-Worked example: [Rimal Roastery](../examples/rimal-budget-allocation.md).
-Order of work: this follows the client-approved `marketing-strategy`
-and comes before `paid-media-plan`; `measurement-plan` v2 follows it.
+- Status: draft | in review | changes requested | signed off | superseded
+- Built from: `marketing-strategy` v<n>, and `performance-report` v<n>
+  when one exists
+- Sign-off: `managing-director`, YYYY-MM-DD
+- Client approval: name and role, YYYY-MM-DD, where the proof is (the
+  written approval of the media envelope)
 
 ## Verdict and ask
-
-- One-paragraph summary. Fill in: where the money goes, the result
-  range expected, and the biggest risk.
-- Decisions needed from the client. Fill in: each as a question with a
-  recommendation and a deadline; write "none" if none.
+- Summary: where the money goes, the result range expected and the
+  biggest risk, in one paragraph.
+- Decision needed from the client: each as a question with our
+  recommendation and a deadline; "Not applicable: none" if none.
 
 ## Unit economics
+- Price basis: ex-VAT or inclusive, and the 5 per cent adjustment if
+  inclusive.
+- Contribution per order or lead: AED, with the arithmetic from the
+  client's costs.
+- Break-even ROAS: a number to two decimals.
+- Allowable CPA and new-customer ROAS floor: AED and a number, with the
+  cushion used.
+- Goal check: goal converted to conversions, the cost ceiling in AED,
+  and whether the budget can buy it.
 
-- Price basis and VAT. Fill in: ex-VAT or inclusive; the 5 per cent
-  adjustment if inclusive.
-- Contribution per order or lead, break-even ROAS, allowable CPA,
-  payback. Fill in: each number with the arithmetic and the source or
-  an "assumption" label.
-- Goal check. Fill in: the goal converted to a number of conversions,
-  the cost ceiling, and whether the budget can buy it
-  (budget divided by allowable CPA).
-
-## Allocation table
-
-For each channel write a list item:
-
-- Channel and role (capture, create, convert, retain). Fill in: the
-  one-line job of the channel.
-- Budget in AED and share of envelope. Fill in: figure and per cent;
-  shares plus test and reserve lines must equal 100 per cent.
-- Method and evidence. Fill in: marginal return, history or role
-  share; cite the report and dates.
-- Target, floor, ceiling. Fill in: from allowable CPA and break-even.
-- Forecast. Fill in: low, base and high conversions and AED outcome.
-- Stop-loss and owner. Fill in: trigger, action, named person.
-
-Also lines for **test budget** (10 to 15 per cent) and **reserve**
-(about 5 per cent) with the rule for moving each.
+## Allocation
+- Media envelope: AED, excluding VAT and fees.
+- Channel lines: one per channel: role (capture, create, convert,
+  retain), AED, percentage of the envelope, method and evidence, target,
+  floor and ceiling, low-base-high forecast in AED of revenue or
+  leads, stop-loss and owner.
+- Owned channels (email, WhatsApp, SMS): spend in AED and pacing by week
+  for the `crm-email-specialist`, or "Not known:" and how it will be
+  found.
+- Test budget: AED and percentage (10 to 15 per cent), and the rule
+  for moving a test to a main line.
+- Reserve: AED and percentage (about 5 per cent), and who may move it.
+- Totals check: lines add to the envelope; percentages add to 100.
 
 ## Pacing
-
-- Planned spend by week and day shape. Fill in: weights for weekends,
+- Daily or weekly plan: planned spend with weights for weekends,
   evenings, paydays and any seasonal window.
-- Platform limits that matter. Fill in: daily overshoot rules
-  and monthly caps for each platform.
-- Pacing checkpoints. Fill in: dates (7th, 14th, 21st, 25th) and the
-  actions at below 0.85 and above 1.10.
+- Platform limits that matter: daily overshoot rule and monthly cap
+  for each platform, each with its source tag.
+- Checkpoints: dates and the action at a ratio below 0.85 and above
+  1.10.
 
 ## Measurement and counting
-
-- Conversion definitions per channel. Fill in: what counts, window,
-  lag, and where WhatsApp and phone leads are counted.
-- Attribution settings. Fill in: platform windows and models, logged.
-- Reconciliation. Fill in: business-side source and the expected
-  platform over-claim range.
+- Conversion per channel: what counts, window, lag, and where WhatsApp
+  and phone leads are counted.
+- Attribution settings: platform windows and models.
+- Reconciliation: business-side source and the platform-to-orders
+  tolerance from the measurement pack.
 
 ## Seasonal and capacity notes
-
-- Calendar. Fill in: dates in the window and their source or
-  "to be confirmed".
-- Capacity. Fill in: the throttle rule for capacity-bound clients.
+- Calendar: dates in the window, each marked forecast or confirmed.
+- Capacity: the throttle rule for capacity-bound clients, or "Not
+  applicable:" and why.
 
 ## Open items
-
-Fill in one row for each: decision the client must make (with our
-recommendation), assumption (until the date it is replaced by data),
-unknown (and the action that closes it), risk.
-
 | Item | Owner | Due |
 | --- | --- | --- |
-| Decision, assumption, unknown or risk | Named person | Date |
+| Decision, assumption, unknown or risk | agent id or role | YYYY-MM-DD |
 
 ## Hand-off
-
 | To | What they do next | By |
 | --- | --- | --- |
-| `managing-director` | Signs off the allocation | Date |
-| `account-manager` | Takes client approval of the envelope | Date |
-| `ppc-specialist` | Writes `paid-media-plan` inside the lines | Date |
-| `seo-specialist` | Plans organic work to the stated roles | Date |
-| `crm-email-specialist` | Plans lifecycle work to the lines | Date |
-| `marketing-analyst` | Issues `measurement-plan` v2 | Date |
+| `ppc-specialist` | Writes `paid-media-plan` inside the lines | YYYY-MM-DD |
+| `seo-specialist` | Plans organic work to the stated roles | YYYY-MM-DD |
+| `crm-email-specialist` | Plans owned-channel work to its row | YYYY-MM-DD |
+| `account-manager` | Shares the allocation with the client | YYYY-MM-DD |
+| `marketing-analyst` | Issues `measurement-plan` v2 | YYYY-MM-DD |
+```
