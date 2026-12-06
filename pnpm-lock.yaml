@@ -193,6 +193,9 @@ importers:
       '@payroll/marketing-runner':
         specifier: workspace:*
         version: link:../runner
+      '@payroll/marketing-site-look':
+        specifier: workspace:*
+        version: link:../site-look
       '@payroll/marketing-viewer-frames':
         specifier: workspace:*
         version: link:../viewer-frames
@@ -234,6 +237,25 @@ importers:
       '@payroll/engine':
         specifier: workspace:*
         version: link:../engine
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/site-look:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+    devDependencies:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7

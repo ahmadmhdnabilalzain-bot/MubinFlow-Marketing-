@@ -3,6 +3,7 @@
 import { marketingFlagger, marketingScriptedClassifier, marketingToolHost,
   marketingTaskId, marketingTodoOf } from "../../../src/marketing";
 import type { MarketingStep } from "@payroll/engine/marketing";
+import { fakeSite, type FakeSiteOptions } from "../site-fake";
 import {
   fakeMedia, fakeViewer, type FakeMediaOptions, type FakeViewerOptions,
 } from "../media-fake";
@@ -15,7 +16,8 @@ export const ask = (a: unknown) => a as { ok: boolean; message: string;
 export type T9Options = { media?: FakeMediaOptions;
   viewer?: FakeViewerOptions; plan?: "signed-off" | "in-review" | "none";
   renders?: { stills: number; draft: number; final: number };
-  failedRenders?: number };
+  failedRenders?: number; site?: FakeSiteOptions; looks?: number;
+  rivalLooks?: number };
 
 /** A rig with the fakes wired in and the plan as asked. */
 export async function t9Rig(o: T9Options = {}) {
@@ -26,13 +28,16 @@ export async function t9Rig(o: T9Options = {}) {
       ? { signOff: { by: "creative-director", date: "2026-12-06" } } : {});
   }
   const m = fakeMedia(r.ports.files, o.media);
+  const s = fakeSite(r.ports.files, o.site);
   const ports = { ...r.ports, media: m.media,
-    viewer: fakeViewer(o.viewer) };
+    viewer: fakeViewer(o.viewer), site: s.site };
   const flagger = marketingFlagger({ ...ports,
     classifier: marketingScriptedClassifier(() => undefined) });
   const tools = marketingToolHost(ports, flagger, {
     ...(o.renders ? { renders: o.renders } : {}),
-    ...(o.failedRenders ? { failedRenders: o.failedRenders } : {}) });
+    ...(o.failedRenders ? { failedRenders: o.failedRenders } : {}),
+    ...(o.looks ? { looks: o.looks } : {}),
+    ...(o.rivalLooks ? { rivalLooks: o.rivalLooks } : {}) });
   /** The host of a run of `agent` on `artifact` for `key`. */
   async function run(agent: string, artifact: string,
     key: string | null = PIECE, kind = "start", version = 1) {
@@ -49,7 +54,7 @@ export async function t9Rig(o: T9Options = {}) {
     return { host: tools.forRun({ client: CLIENT, agent: agent as never,
       task, step }), task, step };
   }
-  return { ...r, ports, tools, media: m, run, client: CLIENT };
+  return { ...r, ports, tools, media: m, site: s, run, client: CLIENT };
 }
 export type T9Rig = Awaited<ReturnType<typeof t9Rig>>;
 

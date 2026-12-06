@@ -44,6 +44,9 @@ export type MarketingOrchestratorOptions = {
   /** Most steps of agents run side by side; 4 if unset, 1 for one at
    * a time. Steps on one piece never run side by side. */
   parallel?: number;
+  /** Documents (artifact ids) the walk may take steps on; every step
+   * on another document is left, and reported as left. Unset: all. */
+  only?: readonly string[];
 };
 
 /** What one walk did. */
@@ -54,6 +57,8 @@ export type MarketingWalk = {
     endedAt?: string }[];
   stopped: { task: string; why: string }[];
   waiting: MarketingStep[]; boundReached: boolean;
+  /** Steps on documents outside `only`, none of which was taken. */
+  left?: MarketingStep[];
   /** Pieces the expert could not approve for the client, and why. */
   held?: { artifact: string; version: number; key?: string | undefined;
     why: string }[];

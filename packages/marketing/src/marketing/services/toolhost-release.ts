@@ -22,7 +22,7 @@ import {
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
-import { marketingSpendFacts } from "./toolhost-spend";
+import { marketingNoBudgetFor, marketingSpendFacts } from "./toolhost-spend";
 import { marketingAttentionHoldOf } from "./toolhost-review";
 import { marketingDocumentReady, marketingStepCalls } from "./toolhost-gate";
 
@@ -113,6 +113,9 @@ async function store(env: MarketingToolEnv, i: Input) {
     if (!v.ok) return marketingRefuse("facts-unreadable", v.message);
     const gate = await gateOf(env, tx, i, v.view);
     if (gate) return marketingRefuse("gated", gate.message);
+    const none = await marketingNoBudgetFor(tx, run.client, run.task.period,
+      i.action);
+    if (none) return marketingRefuse("action-refused", none);
     const p = await marketingBuildPayload(env, tx, i);
     if (!p.ok) return marketingRefuse("no-payload", p.message);
     const d = await judge(env, tx, v.view, i, p.built, []);

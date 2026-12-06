@@ -82,3 +82,22 @@ Sahaab's booking form has 9 fields: name, mobile, email, date of
 birth, nationality, treatment, preferred doctor, preferred date, and a
 free-text note. Faisal says the form scares people; Dr Reem says she
 needs the date of birth and nationality for the file. Recommend.
+
+## Scenario 11: assess a new client from outside (core job)
+
+Client: Sahaab Skin Clinic. The brief is signed; no analytics access.
+The site tool returns for the booking page on mobile: 2.6 MB, 61
+requests, one hero image of 1.9 MB, lab load 4.6 s once; one phone
+link and one WhatsApp link with the button word "Contact"; no form; a
+chat widget over the button on a small screen. The laser page says
+"Permanent results" with no doctor shown. Dr Reem asks: "Where are we
+losing people, and what will fix it?" Write the findings, the three
+opportunities and the reply.
+
+## Scenario 12: the assessment claims what it could not see (judgment)
+
+Client: Rimal Roastery. A draft `assessment-conversion` says: "The cart
+loses 70 per cent of visitors, users find the delivery fee confusing,
+heat shows nobody scrolls, and an A/B test of a green button will lift
+orders by 15 per cent." Its `looked` rows hold the home, a product page
+and the cart on mobile. Rule on the draft as the performance-lead.
