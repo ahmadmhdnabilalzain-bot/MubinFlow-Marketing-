@@ -68,3 +68,40 @@ Installed skills: `marketing:campaign-plan`, `zizi-skills:marketing`,
   fails the senior test.
 - The four fixture clients sit in four of these sectors: each of those
   files may use its fixture as the worked case.
+
+## Depth each sector file must reach (2026-12-06, second pass)
+
+The test for every sector file: a senior marketer who works in that
+sector in the UAE learns something from it. Each file has:
+
+1. Named players. The portals, marketplaces, aggregators, apps,
+   directories and payment methods buyers in the sector actually use,
+   each with what it does to the funnel and, where a public page says
+   so, what it costs (commission, listing or lead fee).
+2. Worked unit economics. From price, margin and close rates, the most
+   the business can pay for a lead and for a sale; then the three
+   budget bands derived from that ("AED X a month buys about N leads
+   and M sales at these rates"), with the arithmetic shown and tagged
+   as judgement. The fixture client where the sector has one;
+   otherwise stated assumptions.
+3. Regulatory flags that name the authority, for Dubai, Abu Dhabi and,
+   where a difference is found, Sharjah and the northern emirates. One
+   line each, linking to `compliance`.
+4. Seasonality with months or dates and what to shift: budget, hours
+   of the day, offer.
+5. One worked case or adaptation in numbers.
+6. "How it goes wrong" specific to the sector, each with the early
+   signal that shows it.
+7. Benchmarks. A UAE figure carries its source, sample and date. Where
+   none exists the file says so in one plain sentence. A global figure
+   is labelled "country and sample not stated by the source" unless
+   the source states them.
+
+The questions in `evals/industry-playbooks/questions.md` include, for
+every sector, two judgement scenarios with numbers beside the lookups.
+
+A second pass may be split between sub-sessions by sector file. Each
+then works on its own branch `claude/kb-industry-playbooks-<letter>`,
+touches only its own sector files, appends to `sources.md` and
+`questions.md` inside the id range its brief gives, and edits no
+existing source entry unless the brief names it.
