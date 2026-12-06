@@ -170,5 +170,21 @@ promise "zero corporate tax risk" to mainland SMEs.
 - Abu Dhabi and other emirates: only partly covered.
 - Sector authority names: left to the sector files.
 
+Not covered here, carried by other packs; ask a person before relying
+on them [unverified]:
+- Health advertisements under a 2007 Cabinet resolution: the older
+  Advertising Guide numbers it 4 and the industry-playbooks pack
+  numbers it 7; see the media content standards file for the guide.
+- Event permits, ticket registration before any ticket advert, and
+  Abu Dhabi's special permit for alcohol at an unlicensed venue: see
+  the industry-playbooks pack, events and entertainment file.
+- Hotel licensing and classification: see the industry-playbooks pack,
+  hospitality and tourism file.
+- A press report that national dress is reserved for citizens in
+  promotional content: see the creative-director pack, cultural
+  sensitivity framework.
+- Unlicensed internet calling: see the uae-market pack, media and
+  platforms file.
+
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

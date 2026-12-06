@@ -100,6 +100,15 @@ emirate and by who the advertiser is. Find the emirate first.
   separate "full project" permits for social media, events and
   road billboards, plus building billboards. Fees are stated there
   in AED plus 5% VAT [S54]. Check the page for current fees.
+- Fees reported by the press in September 2025 (secondary, so confirm
+  on the page): rental permits AED 50 to 115 plus VAT for one to three
+  months; sales permits AED 125 to 250 plus VAT; off-plan projects
+  AED 25,000 per project per broker for a three-month permit [S119].
+- ADGM: on 21 August 2025 it launched its own advertising permit
+  service on its Access RP platform with ADREC, so adverts within
+  ADGM's jurisdiction need a permit there [S119]. That ADGM
+  cross-verifies listings against the ADREC system is not stated in
+  what I read [unverified].
 - A single listing may be advertised by up to three approved brokers
   [S55]. If a fourth broker's advert is requested, stop.
 - Reported exclusions: ADGM jurisdiction (Al Maryah and Al Reem

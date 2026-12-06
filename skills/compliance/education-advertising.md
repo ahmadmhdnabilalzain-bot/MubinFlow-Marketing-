@@ -13,9 +13,12 @@ regulator reviews the material before it runs.
    - Dubai private schools and nurseries: KHDA [S57][S59].
    - Dubai free-zone higher education: KHDA, with CAA licensing for
      most free-zone institutions [S60].
-   - Dubai training institutes: KHDA [unverified]; the KHDA service
-     page for training-institute advert approval was opened but is
-     not given a source id here.
+   - Dubai training institutes: KHDA authorises them and approves
+     their promotional material (Art 3(8)); the approval fee in the
+     2015 text is AED 100; advertising misleadingly or against the
+     authorisation carries a fine of AED 25,000 (Schedule 3, item 17)
+     [S118]. It applies in free zones such as the DIFC. The text is
+     from 2015; confirm current fees and any later amendment.
    - Abu Dhabi private and charter schools: ADEK [S58].
    - Other emirates: the Ministry of Education (MOE), or the local
      body. Rules not confirmed here, see section 9.

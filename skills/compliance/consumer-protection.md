@@ -172,11 +172,19 @@ Decision rules:
   phrase "goods sold are neither returnable nor substitutable" is void
   except for stated cases such as accepted defects, goods that cannot
   be re-sold, perishables and made-to-order items (Art 34 cl 10); not
-  refunding the price is a void term (Art 34 cl 11) [S12]. A three-week
-  window quoted in other packs comes from a law-firm summary I could
-  not match to the text, so treat it as open [unverified]. Ask the
-  client's counsel or the Ministry of Economy and Tourism, and put the
-  client's own written window in the ad.
+  refunding the price is a void term (Art 34 cl 11) [S12]. A separate
+  law governs online selling: Federal Decree-Law 14 of 2023 on trading
+  by modern technological means [S117]. A law-firm article reads its
+  Article 7 as letting a consumer return goods that are defective,
+  damaged, not as described or delayed, within a three-week statutory
+  period, with perishables and items the Minister names excluded
+  [S116]. I could not open the decree-law's own text, so the three
+  weeks and the article number are [unverified]. Ask the client's
+  counsel or the Ministry of Economy and Tourism, and put the client's
+  own written window in the ad. Article 5 of the same law requires
+  transparent pricing and digital invoices, and Article 6 gives the
+  consumer accurate information and a clear way to opt out of
+  marketing communications [S116][S117].
 - A clause that removes the supplier's duties under the law is void
   (Art 34). Do not write "no refunds in any case" into promo terms. [S12]
 - Repairs: record the agreed price and period; the regulation gives at

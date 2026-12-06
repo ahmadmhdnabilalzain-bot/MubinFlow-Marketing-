@@ -122,7 +122,8 @@ person submitted knowingly [judgment].
   (data-protection file, section 5). [S21]
 - Event names are data. Never put sensitive facts in event names,
   URLs or custom parameters: treatment, condition or religion-linked
-  terms. [S21][judgment] Use generic events such as `lead_submit`.
+  terms. [S21][judgment] Use the measurement pack's generic event
+  names, such as `generate_lead`.
 - Form fields: do not pass free-text form content to any tag.
   Strip query strings that carry names or emails before they reach the
   tag manager. [judgment]
@@ -235,7 +236,7 @@ Sahaab Clinic (WordPress, mainland Dubai): the booking form page title
 is "Pigmentation consultation". The pixel sends page title as an
 event parameter. Reasoning: the title reveals a health interest tied
 to a person, so it is sensitive data. [S21] Change the parameter to a
-generic `booking_start`, remove title and URL from the payload, and
+generic `booking_confirmed` event, remove title and URL from the payload, and
 tell Faisal and Dr Reem. Stop and ask on whether retargeting on
 treatment pages is acceptable at all. [judgment]
 

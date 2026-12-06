@@ -106,6 +106,53 @@ Practical rules for the agent:
   it publishes, permitted or not [S1]. Comments you host and replies
   you post are in scope; moderate them. [judgment]
 
+## Disclosure label: one statement
+
+- What the guide accepts [S18]: a clear "#ad" or "#paid_ad" that is not
+  lost among many hashtags; "thank you to" and "in cooperation with"
+  are not enough; legible type; at the start of the content, not under
+  "Read more"; spoken in video and written in the description; in the
+  picture at the start of stories or clips.
+- What the law requires [S1][S2]: the ad is clearly identified and
+  distinct (Art 20; Art 33(6)), and any financial return from the
+  relationship is disclosed (Art 33(7)).
+- Agency working rule, stricter [judgment]: put the word "Ad" or
+  "إعلان" first in the caption and on the creative itself, and also
+  switch on the platform's paid-partnership label. A hashtag alone, or
+  one placed among other tags, is a failure. Reason: it satisfies the
+  guide, the law and the platform at once. Cost: a few characters.
+
+## Banned content and prior-approval list (older guide)
+
+Source: the National Media Council's Advertising Guide [S18]. It was
+written before Decree-Law 55 of 2023 and is undated; the NMA that now
+regulates media (see [map of regulators](map-of-regulators.md)) has
+not republished a replacement that I could open. Treat the list as
+the regulator's older word, still the best list, and confirm before
+quoting it as current [unverified].
+
+- Not permitted at all [S18]: advertising for witchcraft, sorcery or
+  astrology; alcohol or narcotics in any form, directly or
+  indirectly; tobacco and smoking of all kinds and any other product
+  or service barred from advertising. Article 33(9) of the current
+  regulation repeats alcohol, narcotics and tobacco [S2].
+- Dating and gambling are not on the guide's list. Gambling is
+  governed by the GCGRA (see
+  [restricted categories](restricted-categories-more.md)); for dating
+  I found no primary rule: stop and ask a person.
+- Prior approval of the competent authority [S18]: medicine and
+  health, energy drinks, promotions and special offers, real estate,
+  universities, educational institutions and nurseries, Hajj and
+  Umrah promotion. Article 33(10) of the current regulation lists real
+  estate, medical and health, securities and financial services,
+  education and food [S2]. Where the two lists differ, follow the
+  longer one and stop and ask a person for the authority.
+- The guide also tells advertisers to follow the rules on health
+  advertisements in a 2007 Cabinet resolution, which it numbers as
+  No. 4 of 2007 [S18]; other packs cite No. 7 of 2007. I could not
+  open the resolution to settle the number: not covered here, ask the
+  health authority [unverified].
+
 ## Enforcement and consequences (read the limits)
 
 - The NMA monitors published content in the UAE, free zones included

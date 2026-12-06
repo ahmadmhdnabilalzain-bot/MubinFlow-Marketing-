@@ -982,3 +982,44 @@ Every source used in this pack. Tags such as [S12] point here.
 - retrieved: 2026-12-06
 - tier: P
 - supports: tax agent registration requirements; no advertising rule found
+
+## S116
+- title: Consumer Rights, E-Security, and Data Privacy Under Modern
+  Technology Regulation
+- publisher: Chambers and Partners (article by a UAE law firm)
+- url: https://chambers.com/articles/consumer-rights-e-security-and-data-privacy-under-modern-technology-regulation
+- published: 2024-09-12
+- retrieved: 2026-12-06
+- tier: S
+- supports: Decree-Law 14/2023 consumer rights, opt-out, three-week return
+
+## S117
+- title: Federal Decree by Law No. 14 of 2023 Concerning the Modern
+  Technology-Based Trade
+- publisher: UNEP Law and Environment Assistance Platform
+- url: https://leap.unep.org/en/countries/ae/national-legislation/federal-decree-law-no-14-2023-concerning-modern-technology-based
+- published: 2023-09-04
+- retrieved: 2026-12-06
+- tier: S
+- supports: scope and articles 4 to 6 of Decree-Law 14/2023 (abstract)
+
+## S118
+- title: Executive Council Resolution No. (50) of 2015 Regulating Training
+  Institutes in the Emirate of Dubai
+- publisher: Dubai Legislation Portal (Supreme Legislation Committee)
+- url: https://dlp.dubai.gov.ae/Legislation%20Reference/2015/Executive%20Council%20Resolution%20No.%20%2850%29%20of%202015.html
+- published: 2015-11-19
+- retrieved: 2026-12-06
+- tier: P
+- supports: KHDA approval of training-institute promotional material, fee
+  and fine
+
+## S119
+- title: Fake property listings in Abu Dhabi vanish as authorities roll out
+  Madhmoun
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/business/property/abu-dhabi-property-listings-madhmoun
+- published: 2025-09-11
+- retrieved: 2026-12-06
+- tier: S
+- supports: Madhmoun permit fees as reported; ADGM permit service
