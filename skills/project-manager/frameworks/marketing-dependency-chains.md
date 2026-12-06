@@ -50,7 +50,8 @@ and the budget allocation) -> tracking build (web-developer or analyst)
 director) -> `paid-media-plan` (ppc-specialist; also needs the
 `keyword-map` for a search campaign) -> `campaign-build` (needs copy;
 design only when the campaign uses image or video assets; the keyword
-map only for a search campaign) -> platform ad review -> launch -> first optimisation window.
+map only for a search campaign) -> platform ad review -> launch ->
+first optimisation window.
 
 - The order is fixed: the budget allocation comes before the paid
   media plan, because the plan is built inside the allocation.
