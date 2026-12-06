@@ -232,9 +232,13 @@ runner 30, host-file 45, 3D 30, tools 422, 29 packs.
     `packages/media-studio`. XC is MERGED: the driver and the
     page that shows a run, `packages/pilot` (`pilot run|page
     <folder>`, decisions in `decisions.json` in the run folder)
-    (`docs/briefs/s3-x-adapters-and-driver.md`). AR1,
-    `claude/s3-ar1`, is the fix for the next finding
-    (`docs/briefs/s3-ar1-arabic-step-and-file-size.md`). Found by its live
+    (`docs/briefs/s3-x-adapters-and-driver.md`). AR1 is
+    MERGED after an independent read: the Arabic editor is offered
+    and can do a review on any document that carries Arabic; the
+    detector covers the rarer Arabic blocks; media files up to
+    256 MiB (`docs/briefs/s3-ar1-arabic-step-and-file-size.md`).
+    Open for a ruling: a signer may still sign off after a
+    reviewer, the Arabic editor included, asked for a change. Found by its live
     proof: a document that carries Arabic is refused at sign-off
     until the Arabic editor has reviewed it, yet no step is offered
     to the editor unless the document lists that reviewer; and the
