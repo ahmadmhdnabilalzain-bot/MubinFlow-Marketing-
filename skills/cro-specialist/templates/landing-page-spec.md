@@ -4,7 +4,9 @@ Artifact id `landing-page-spec`. Producer: `cro-specialist`. Sign-off:
 `performance-lead`. Read the
 [spec playbook](../playbooks/landing-page-spec.md) first. The client
 approval line is for claims, prices and legal wording on the page; the
-page goes live only through a release by a person. A field with nothing
+page goes live only through a release by a person. Sending the spec to
+the client for approval is itself a release, given in the header
+`Release` line. A field with nothing
 to say reads "Not known:" and how it will be found, or "Not
 applicable:" and why.
 
@@ -14,11 +16,13 @@ applicable:" and why.
 - Client: client name
 - Version: v<n>, YYYY-MM-DD
 - Author: `cro-specialist`
-- Status: draft | in review | changes requested | signed off | superseded
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
 - Built from: `marketing-strategy` v<n>, `measurement-plan` v<n>,
   `performance-report` v<n>, `optimisation-plan` v<n>
 - Sign-off: `performance-lead`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
+- Release: who, YYYY-MM-DD, level <n> | standing release name
 
 ## Purpose
 - Offer: one line.
@@ -90,8 +94,8 @@ applicable:" and why.
 
 ## Launch and test plan
 - QA steps and launch date YYYY-MM-DD.
-- Release made by: name and role.
-- Release level: 0 | 1 | 2.
+- Page release: who releases the built page (name and role), and at
+  which level, 0 | 1 | 2.
 - Rollback condition.
 - First test queued, or why the page cannot be tested.
 

@@ -56,10 +56,12 @@
 
 ## Metrics
 - Primary metric: purchases per product page session, event `purchase`
-  from `measurement-plan` v2, attributed to the landing session.
+  from `measurement-plan` v2, attributed to the landing session; cash on
+  delivery orders count as purchases.
 - Guardrails: revenue per session (must not fall by more than 3%);
-  return and cancellation rate after 14 days (must not rise by more
-  than 1 point); LCP on mobile (no worse than +0.2 s).
+  return and cancellation rate after 14 days, with refusals at the
+  door (must not rise by more than 1 point); LCP on mobile (no worse
+  than +0.2 s).
 - Secondary metrics: add-to-basket rate, delivery link clicks.
 
 ## Sample and duration
@@ -103,8 +105,6 @@
 - Events fire in both arms: `purchase` checked on a test order in each.
 - Consent: events fire only after consent, as in `measurement-plan`
   v2; checked with consent refused (no event) and accepted (event).
-- Cash on delivery orders count as purchases; refusals at the door are
-  tracked in the 14-day return guardrail.
 
 ## Read-out
 - Not known: counts, interval and sample-ratio outcome; found at the
