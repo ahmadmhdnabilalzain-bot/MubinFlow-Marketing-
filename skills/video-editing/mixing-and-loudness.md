@@ -93,6 +93,30 @@ Compression turns down the loud parts so quiet parts can be heard.
   stem) so the part is heard. [judgment]
 - Listening on a phone speaker before sign-off is `viewer-or-person`.
 
+## Gain staging, headroom, surround and monitoring
+
+- **Gain staging**: set the level at every stage so the signal stays well
+  above the noise floor and well below clipping. Bring recorded speech in
+  with peaks around -12 to -6 dBFS; keep each stem's peaks at or below -6
+  dBFS before the mix bus; raise loudness at the end, not at every stage.
+  A level raised late lifts noise. [judgment]
+- **Headroom**: leave room above the loudest peak so processing and
+  encoding cannot clip: stems at -6 dBFS or lower, the final file's true
+  peak at its destination's ceiling (loudness-standards.md). In a 24-bit or
+  floating-point chain a hot level gains nothing.
+- **Surround**: a layout of several channels (for example 5.1: left,
+  centre, right, two surrounds and a low-frequency channel) used for
+  cinema and some broadcast. A major video platform's upload guidance
+  lists stereo or 5.1. [S20] Social delivery is stereo or mono because
+  phones and earphones play two channels or one; deliver surround only when
+  the destination's spec asks for it, with a stereo fold-down checked for
+  loudness.
+- **Monitoring**: the agent cannot monitor. It uses inputs: the mono sum
+  (8), stem levels and spectra (12), loudness (4). How the mix sounds on
+  headphones, a speaker and a phone speaker is `viewer-or-person`; ask for
+  all three before sign-off, and the final listen of a paid broadcast spot
+  is a person's (`person to confirm`).
+
 ## Failure modes
 
 - Judging level by the meter on the timeline: measure the exported

@@ -52,9 +52,27 @@ file lands in its place.
   client code, creative id, format, ratio, language, version, for
   example `rim_c0142_vid_9x16_ar_v2.mp4`. One id per concept; a new
   version per change.
-- Versions: `v1`, `v2`; never `final`, `final2`. A version is saved
+- Versions: `v01`, `v02`; never `final`, `final2`. A version is saved
   when a client sees it or the cut changes by more than a trim.
   Record changes in the version log.
+- A finished file's name also carries a status and a date, after the
+  creative id: `<client>_<id>_<format>_<ratio>_<lang>_<version>_<status>_
+  <date>` (joined with no space), for example
+  `rim_c0142_vid_9x16_ar_v03_review_2026-12-06.mp4`.
+  Status is one of `draft`, `review`, `approved`, `delivered`,
+  `superseded`; the date is ISO (year-month-day), the day the file was
+  made.
+- One current approved version per destination, in
+  `07_delivery/current/`; when a new one is approved the old file moves to
+  `07_delivery/superseded/` with its name unchanged. Never overwrite an
+  approved master with an unapproved revision; a change is a new version.
+- Record a checksum of each approved render in the delivery sheet so the
+  file sent can be shown to be the file approved (export-and-delivery.md).
+- Metadata beyond the name: a sidecar table (or the application's
+  fields) per file with project id, version, status, approver, approval
+  date, source clips, licence ids, language, frame rate, destination and
+  checksum; embedded title, creator and copyright fields where the
+  container takes them.
 - Music and fonts keep their licence file beside them with the same
   name plus `_licence`.
 
@@ -102,6 +120,25 @@ file lands in its place.
   claim is kept until the client's counsel releases it.
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.
+
+## Licence records
+
+A licence record exists for every music track, stock clip, font, template,
+logo and archive clip, and for every person's likeness or voice. Fields:
+- `id`; `asset` (file and what it is); `licensor` or owner;
+- `scope` (what use is allowed); `territory`; `duration` (start and end
+  date); `media` (channels: organic social, paid, web, broadcast);
+- `paid use` (yes or no, and any limit); `editing rights` (cut, recolour,
+  resize, re-time, translate); `attribution` wording if required;
+  `expiry`; restrictions;
+- `evidence` (the licence file or consent form id); `checked by` and the
+  date.
+Rules and what counts as sufficient are in the
+[compliance](../compliance/SKILL.md) pack and video-production
+`ugc-and-rights.md` and `music-and-sound.md`. An asset without a complete
+record does not go in the cut (final-check.md item 23). Watch expiry: list
+expiring licences at each project's close so a live asset is not used after
+its date.
 
 ## Handing a project to another editor
 
