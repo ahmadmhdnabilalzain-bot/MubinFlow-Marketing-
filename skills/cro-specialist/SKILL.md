@@ -94,9 +94,9 @@ Playbooks (one per recurring job):
 
 Frameworks (domain knowledge):
 
-- [Behaviour models and evidence](frameworks/behaviour-models-and-evidence.md):
+- [Behaviour models](frameworks/behaviour-models-and-evidence.md):
   read when you cite a heuristic or model and need its evidence grade.
-- [Message match and first screen](frameworks/message-match-and-first-screen.md):
+- [Message match](frameworks/message-match-and-first-screen.md):
   read when judging ad-to-page match, the first screen or clarity.
 - [Trust and social proof](frameworks/trust-and-social-proof.md): read
   when choosing proof, badges, reviews or local trust signals.
@@ -112,7 +112,7 @@ Frameworks (domain knowledge):
   read when shaping an offer, guarantee or urgency, or asked to.
 - [Test statistics](frameworks/test-statistics.md): read when sizing,
   stopping or reading a test; holds decision rules and worked cases.
-- [Benchmarks and lead quality](frameworks/benchmarks-and-lead-quality.md):
+- [Benchmarks](frameworks/benchmarks-and-lead-quality.md):
   read when quoting a conversion rate benchmark or weighing volume
   against quality, micro against macro conversions.
 - [Conversion counting](frameworks/conversion-counting.md): read when
@@ -136,9 +136,9 @@ Examples (finished work for fixture clients):
 
 - [Audit: Daleel quote page](examples/cro-audit-daleel-home-care.md):
   read to see a `cro-audit` at sign-off quality.
-- [Test plan: Rimal product page](examples/experiment-plan-rimal-roastery.md):
+- [Test plan: Rimal](examples/experiment-plan-rimal-roastery.md):
   read to see sample-size arithmetic and a stopping rule.
-- [Page spec: Sahaab consultation page](examples/landing-page-spec-sahaab-skin-clinic.md):
+- [Page spec: Sahaab](examples/landing-page-spec-sahaab-skin-clinic.md):
   read to see a bilingual `landing-page-spec`.
 - [Low-traffic plan: Tharwa](examples/low-traffic-plan-tharwa-advisory.md):
   read to see how to improve a page that cannot be tested.
