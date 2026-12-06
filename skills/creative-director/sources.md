@@ -208,7 +208,8 @@
 - tier: P
 - supports: searching marks by text and image similarity
 ## S27
-- title: Federal Law No. 7 of 1972 concerning the logo of the UAE and its official seal
+- title: Federal Law No. 7 of 1972 concerning the logo of the UAE and its
+  official seal
 - publisher: UAE Legislation portal
 - url: https://uaelegislation.gov.ae/en/legislations/1989/download
 - published: 1972-05-02
@@ -224,13 +225,14 @@
 - tier: P
 - supports: flag specification and conditions of use set by Cabinet resolution
 ## S29
-- title: Cabinet Resolution No. 68 of 2024: Executive Regulation of the Media Law
+- title: Cabinet Resolution No. 68 of 2024: Executive Regulation of the Media
+  Law
 - publisher: UAE Legislation portal
 - url: https://uaelegislation.gov.ae/en/legislations/2547/download
 - published: 2024-06-10
 - retrieved: 2026-12-06
 - tier: P
-- supports: advertising must observe flag and emblem rules; approvals for sectors
+- supports: advertising must observe flag and emblem rules; sector approvals
 ## S30
 - title: UAE authority warns against AI images of national symbols
 - publisher: Khaleej Times
@@ -238,7 +240,8 @@
 - published: 2026-09-30
 - retrieved: 2026-12-06
 - tier: S
-- supports: approval for AI depictions of national symbols and public figures; kandura
+- supports: approval for AI depictions of national symbols and public figures;
+  kandura
 ## S31
 - title: Media regulation
 - publisher: UAE Government portal (u.ae)

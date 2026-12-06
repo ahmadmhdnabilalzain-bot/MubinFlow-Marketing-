@@ -11,7 +11,7 @@ evidence.
   judgment.
 - [ ] Arabic text is written by a native-level writer, and an English
   gloss is attached.
-- [ ] No placeholder text, no lorem ipsum, no real client names.
+- [ ] No placeholder text, no dummy copy, no real client names.
 - [ ] Money is in AED; dates are written in full.
 - [ ] The client's regulated claims were confirmed by the client's
   expert and logged.
