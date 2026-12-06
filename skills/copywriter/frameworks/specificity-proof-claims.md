@@ -1,5 +1,7 @@
 # Specificity, proof and claims
 
+Verified: 2026-12-06
+
 Use whenever a draft contains a number, comparison, superlative,
 outcome, testimonial or "only". Skip nothing: every deliverable gets
 a claims log.
@@ -47,7 +49,8 @@ claims log; regulators and platforms can ask the advertiser.
   typical results, not the best case; in healthcare and tax, do not
   promise outcomes at all (see
   [policy-safe wording](policy-safe-wording.md)).
-- **Testimonial**: written consent, date, and that the person was not
+- **Testimonial**: a regulator-listed dark pattern when fake or
+  deceptive [S40]; written consent, date, and that the person was not
   paid, or the payment disclosed.
 - **Price or offer**: valid dates, conditions, what is excluded, and
   the permit where one is needed (see `uae.md`).

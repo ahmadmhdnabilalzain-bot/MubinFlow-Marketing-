@@ -5,7 +5,7 @@ another. Where the client's `brand-guidelines` conflict, theirs win and
 you note it.
 
 Public sector writing guidance on plain English and style informs this
-file [[PLAIN]].
+file [S33][S34].
 
 ## Spelling and vocabulary
 
@@ -67,7 +67,7 @@ file [[PLAIN]].
 
 - Plain English: average sentence length near 15 to 20 words in web
   copy, with no sentence over 30 except by design [judgment]; plain
-  English guidance supports short sentences and common words [[PLAIN]].
+  English guidance supports short sentences and common words [S33][S34].
 - Spell out an abbreviation at first use; common UAE terms (VAT,
   RTA, DHA) do not need it in their audience but do for
   mixed audiences.

@@ -19,7 +19,15 @@ is specific to words.
    an email subject test reads opens, but judge the winner by clicks
    or conversions because open data is unreliable where mail apps
    prefetch (confirm current behaviour in the `measurement` pack).
-4. **Do not stop early.** A winner called on a few hundred impressions
+4. **Do not stop early.** Peeking at a running test and stopping when
+   it looks significant inflates false positives; one explainer shows
+   ten peeks turning a nominal 1 per cent into about 5 per cent real
+   significance [S46]. Fix the sample size in advance from the
+   baseline rate and the smallest effect worth detecting; a common
+   setting is 5 per cent significance and 80 per cent power [S47].
+   Google's experiment guidance says to test one variable at a time,
+   state a hypothesis and choose one or two success metrics before
+   starting [S48]. A winner called on a few hundred impressions
    is usually noise. Use the sample-size and significance rules in the
    `measurement` pack; where traffic is too small to reach them, say so
    and treat the result as direction only.

@@ -30,8 +30,15 @@ as advertising. Judgment from agency practice [judgment].
    forums and Arabic comment threads; Arabic wording differs by
    nationality, so tag each phrase with the group when visible.
 7. **Short interviews**: five conversations of 15 minutes with recent
-   customers beat fifty survey ticks. Ask about the moment they
-   decided, not about opinions.
+   customers beat fifty survey ticks [judgment]. Use the switch
+   interview: someone who bought within the last 30 to 90 days
+   (include a near-miss), walked through first thought, looking,
+   trigger, decision; patterns often show within five to eight
+   interviews, and you record exact words [S44].
+
+Review mining method: pick about six well-reviewed alternatives (few
+reviews means more fakes), read the 2, 3 and 4 star reviews, clip vivid
+snippets verbatim and tag them as problem, agitation or solution [S45].
 
 ## How
 

@@ -7,7 +7,7 @@ most aware by definition.
 ## The five stages
 
 The model comes from Eugene Schwartz's book on advertising; the
-summary here follows a reputable secondary account [[AWARE]].
+summary here follows a reputable secondary account [S37].
 
 1. **Unaware**: the reader does not know they have a problem. Lead
    with a story, a surprising fact or an identity they recognise. Do
