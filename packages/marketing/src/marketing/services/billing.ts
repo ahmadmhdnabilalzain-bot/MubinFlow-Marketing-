@@ -81,11 +81,9 @@ async function planInForce(e: Env, input: unknown):
   }
   const state = new Map(charges.records.map((c) =>
     [c.record.id, c.record.state]));
-  // contract: missing. A plan approval must name a charge, so a plan with
-  // nothing to charge cannot be stored: it is never in force here.
   const hit = plans.records.find((p) => marketingPlanInForce({
-    approved: true, chargeState: state.get(p.record.charge),
-    nothingToCharge: false }));
+    approved: true, nothingToCharge: !p.record.charge,
+    chargeState: p.record.charge ? state.get(p.record.charge) : undefined }));
   return marketingOk({ inForce: !!hit,
     ...(hit ? { approval: hit.record.id } : {}) });
 }
@@ -107,14 +105,43 @@ async function approvePlan(e: Env, input: unknown):
   const held = await approved(e, i);
   if (held) return held;
   if (marketingMoneyToFils(amount) === 0) {
-    // contract: missing. The approval of a plan with nothing to charge
-    // cannot be stored (a plan approval names a charge); nothing is kept.
-    await marketingAuditNow(e.ports, i.client,
-      { kind: "signer", signer: who.signer }, "charge", [i.id]);
-    return marketingOk({ charged: false });
+    return boostOnly(e, i, who, budget.record.budgets);
   }
   const r = await plan(e, i, who, budget.record.budgets, amount);
   return r.ok ? marketingOk({ ...r, charged: true }) : r;
+}
+
+/** A plan with nothing to charge: the client's consent to its documents
+ * and standing releases is stored, with no charge, and is in force. One
+ * approval for the period. */
+async function boostOnly(e: Env, i: PlanIn, w: Who,
+  budgets: { contentCreating: string; boostingAndOthers: string }):
+  Promise<MarketingBillingAnswer<{ already?: boolean; charged: boolean }>> {
+  const rec = MarketingPlanApproval.safeParse({ id: i.id,
+    client: i.client, period: i.period, approvedBy: w.signer,
+    approvedAt: w.now, budgets, multiplier: String(
+      (await e.settings()).multiplier), documents: i.documents,
+    standingReleases: i.standingReleases });
+  if (!rec.success) {
+    return marketingBillingRefuse("bad-input", "the approval is not whole");
+  }
+  const tx = await e.ports.store.transaction(i.client, async (s) => {
+    const l = await s.list(i.client, "plan-approval",
+      (p) => p.period === i.period && p.id !== i.id);
+    if (l.ok && l.records.length > 0) {
+      return marketingBillingRefuse("period-already-charged",
+        "this period already has an approved plan");
+    }
+    const made = await s.create(i.client, "plan-approval", rec.data);
+    return made.ok || made.code === "exists" ? marketingOk() : made;
+  });
+  if (!tx.ok) {
+    return marketingBillingRefuse(tx.code === "period-already-charged"
+      ? tx.code : "store-failed", tx.message);
+  }
+  await marketingAuditNow(e.ports, i.client,
+    { kind: "signer", signer: w.signer }, "charge", [i.id]);
+  return marketingOk({ charged: false });
 }
 
 /** The earlier answer for an approval already stored and paid. */
@@ -123,6 +150,9 @@ async function approved(e: Env, i: PlanIn):
     charged: boolean }> | null> {
   const mine = await e.ports.store.get(i.client, "plan-approval", i.id);
   if (!mine.ok) return null;
+  if (!mine.record.charge) {
+    return marketingOk({ already: true, charged: false });
+  }
   const c = await e.ports.store.get(i.client, "charge", mine.record.charge);
   return c.ok && marketingChargeCounts(c.record.state)
     ? marketingOk({ charge: c.record, already: true, charged: true }) : null;

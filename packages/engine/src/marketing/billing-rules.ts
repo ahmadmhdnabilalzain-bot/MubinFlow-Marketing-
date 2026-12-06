@@ -1,3 +1,4 @@
+import { marketingInvoiceNumberParse } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 
@@ -114,15 +115,30 @@ export function marketingRenewalDue(input: {
     && input.daysLeft <= input.daysBefore;
 }
 
-/** The next invoice number's running part for a year: one above the
- * highest `INV-<year>-<n>` among the numbers given. */
+/** The running part of the next invoice number for an issuer and a
+ * year: one above the highest among the numbers shown, which are read
+ * back with the contract's own function. */
 export function marketingNextInvoiceSeq(input: {
-  numbers: readonly string[]; year: string;
+  shown: readonly string[]; issuer: string; year: number;
 }): number {
   let top = 0;
-  for (const n of input.numbers) {
-    const m = /^INV-(\d{4})-(\d{1,9})$/.exec(n);
-    if (m && m[1] === input.year) top = Math.max(top, Number(m[2]));
+  for (const text of input.shown) {
+    const n = marketingInvoiceNumberParse(text);
+    if (n && n.issuer === input.issuer && n.year === input.year) {
+      top = Math.max(top, n.number);
+    }
   }
   return top + 1;
+}
+
+/** Where a claim stands, read from its provider reference: `running`
+ * (the call that made it is at the provider), `resumable` (that call
+ * got no answer: the same approval may ask again with the same key) or
+ * `answered` (the provider gave a reference of its own). */
+export function marketingClaimMark(input: {
+  chargeId: string; providerRef: string;
+}): "running" | "resumable" | "answered" {
+  if (input.providerRef === input.chargeId) return "running";
+  return input.providerRef === `timeout-${input.chargeId}`
+    ? "resumable" : "answered";
 }

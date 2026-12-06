@@ -7,7 +7,7 @@ import {
   MarketingCharge, type MarketingSigner,
 } from "@payroll/contract";
 import {
-  marketingClaimVerdict, marketingMoneyToFils,
+  marketingClaimMark, marketingClaimVerdict, marketingMoneyToFils,
 } from "@payroll/engine/marketing";
 import {
   marketingOk, type MarketingAnswer, type MarketingStoreOps,
@@ -45,7 +45,11 @@ const who = (t: MarketingTake) =>
 const approvalOf = (c: MarketingCharge) =>
   c.for.kind === "plan" ? c.for.planApproval : c.for.topUp;
 
-/** Claims the first free attempt for this approval, or finds its own. */
+type Got = { v: string; held: MarketingCharge | null; take: boolean };
+
+/** Claims the first free attempt for this approval, or finds its own.
+ * Only the call that makes the claim, or takes over one whose call got
+ * no answer, is let through to the provider. */
 async function claim(e: Env, t: MarketingTake):
   Promise<MarketingBillingAnswer<{ claim: Claim | null; done?:
     MarketingCharge }>> {
@@ -53,37 +57,51 @@ async function claim(e: Env, t: MarketingTake):
   if (!now.ok) return marketingBillingRefuse("no-clock", now.message);
   for (let attempt = 1; attempt <= 50; attempt++) {
     const chargeId = marketingKeyedId(...t.keyParts, String(attempt));
-    const tx = await e.ports.store.transaction(t.client, async (s) => {
-      const held = await s.get(t.client, "charge", chargeId);
-      const v = marketingClaimVerdict({ approval: t.id,
-        held: held.ok ? { state: held.record.state,
-          approval: approvalOf(held.record) } : null });
-      if (v === "new") {
-        const made = await s.create(t.client, "charge", pendingClaim(t,
-          chargeId, now.instant));
-        if (!made.ok) return made;
-      }
-      return marketingOk({ v, held: held.ok ? held.record : null });
-    });
+    const tx = await e.ports.store.transaction(t.client,
+      (s) => judge(s, t, chargeId, now.instant));
     if (!tx.ok) return marketingBillingRefuse("store-failed", tx.message);
-    const out = tx as unknown as { v: string; held: MarketingCharge | null };
+    const out = tx as unknown as Got;
     if (out.v === "next") continue;
     if (out.v === "busy") {
       return marketingBillingRefuse("period-already-charged",
         "this period's plan is already charged or being charged; "
         + "ask for a top-up");
     }
-    if (out.v === "resume" && out.held
-      && out.held.providerRef !== chargeId) {
-      return marketingBillingRefuse("charge-pending",
-        "the payment is being confirmed; nothing is in force yet");
-    }
     if (out.v === "done") return marketingOk({ claim: null,
       done: out.held as MarketingCharge });
+    if (!out.take) {
+      return marketingBillingRefuse("charge-pending",
+        "the payment is in progress or being confirmed; nothing is in "
+        + "force yet");
+    }
     return marketingOk({ claim: { chargeId,
       charge: out.held ?? pendingClaim(t, chargeId, now.instant) } });
   }
   return marketingBillingRefuse("store-failed", "too many failed attempts");
+}
+
+async function judge(s: MarketingStoreOps, t: MarketingTake,
+  chargeId: string, at: string): Promise<MarketingAnswer<Got, string>> {
+  const held = await s.get(t.client, "charge", chargeId);
+  const v = marketingClaimVerdict({ approval: t.id,
+    held: held.ok ? { state: held.record.state,
+      approval: approvalOf(held.record) } : null });
+  const rec = held.ok ? held.record : null;
+  if (v === "new") {
+    const made = await s.create(t.client, "charge",
+      pendingClaim(t, chargeId, at));
+    if (!made.ok) return made;
+    return marketingOk({ v, held: rec, take: true });
+  }
+  if (v !== "resume" || !rec) return marketingOk({ v, held: rec,
+    take: false });
+  const mark = marketingClaimMark({ chargeId,
+    providerRef: rec.providerRef });
+  if (mark !== "resumable") return marketingOk({ v, held: rec,
+    take: false });
+  const w = await s.replace(t.client, "charge",
+    { ...rec, providerRef: chargeId }, held.ok ? held.version : 0);
+  return w.ok ? marketingOk({ v, held: rec, take: true }) : w;
 }
 
 function pendingClaim(t: MarketingTake, chargeId: string, at: string) {
@@ -107,6 +125,7 @@ export async function marketingTake(e: Env, t: MarketingTake):
     const code = r.code === "declined" || r.code === "timeout"
       ? r.code : "payment-failed";
     if (code === "declined") await close(e, t, chargeId);
+    else await mark(e, t, chargeId);
     return failed(e, t, chargeId, code, r.message);
   }
   const pc = r.charge;
@@ -133,13 +152,30 @@ async function failed(e: Env, t: MarketingTake, chargeId: string,
   return marketingBillingRefuse(code, message);
 }
 
-/** Ends a claim as failed, so the next approval takes the next attempt. */
+/** Ends a claim as failed, so the next approval takes the next attempt.
+ * Tried three times; if it cannot be written the operator is told. */
 async function close(e: Env, t: MarketingTake, chargeId: string) {
+  for (let n = 0; n < 3; n++) {
+    const r = await e.ports.store.transaction(t.client, async (s) => {
+      const cur = await s.get(t.client, "charge", chargeId);
+      if (!cur.ok) return cur;
+      return s.replace(t.client, "charge",
+        { ...cur.record, state: "failed" }, cur.version);
+    });
+    if (r.ok) return;
+  }
+  await marketingTellOperator(e.ports, t.client,
+    ["claim-unclosed", chargeId]);
+}
+
+/** Marks a claim whose call got no answer, so that the same approval
+ * may ask again with the same key and no one else may. */
+async function mark(e: Env, t: MarketingTake, chargeId: string) {
   await e.ports.store.transaction(t.client, async (s) => {
     const cur = await s.get(t.client, "charge", chargeId);
     if (!cur.ok) return cur;
-    return s.replace(t.client, "charge",
-      { ...cur.record, state: "failed" }, cur.version);
+    return s.replace(t.client, "charge", { ...cur.record,
+      providerRef: `timeout-${chargeId}` }, cur.version);
   });
 }
 
@@ -160,7 +196,8 @@ async function settle(e: Env, t: MarketingTake, chargeId: string,
     const invoice = pc.state === "succeeded" ? marketingInvoiceFor({
       numbers: [...known, ...(mine.ok ? mine.records.flatMap(
         (x) => x.record.invoice?.number ?? []) : [])],
-      gross: t.amount, date: day.date, tax: s.tax }) : null;
+      gross: t.amount, date: day.date, tax: s.tax,
+      issuer: s.operatorClient }) : null;
     const next = MarketingCharge.safeParse({ ...cur.record,
       providerRef: pc.providerRef, chargedAt: pc.at,
       state: pc.state, ...(invoice ? { invoice } : {}) });
