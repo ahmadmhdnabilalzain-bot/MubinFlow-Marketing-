@@ -101,12 +101,14 @@ significant, and it invalidates the readout [S21].
 - Worked case: 50/50 split, 10,000 visitors, observed 5,150 and 4,850.
   Chi-square = (150^2 / 5,000) x 2 = 9.0, p about 0.003. Above the
   0.001 line, but flag it and check causes; at 20,000 visitors the
-  same 51.5/48.5 split gives p near 0.00003 and is a fail.
+  same 51.5/48.5 split gives chi-square 18.0, p about 0.00002, and is
+  a fail.
 
 ## Step 5: reading the result
 
 1. Run the SRM check first.
-2. Report the lift with its interval, not only "significant".
+2. Report the lift with its interval, not only "significant"
+   (method below).
 3. Declare a winner only on the primary metric; guardrails must not
    breach their thresholds.
 4. Treat a very large lift with suspicion (Twyman's law: results
@@ -118,6 +120,31 @@ significant, and it invalidates the readout [S21].
    Bing [S28]. Plan the backlog on the expectation that about two in
    three tests give no gain.
 6. Subgroup wins are leads for a new test, not results.
+7. Several variants: each extra variant compared with the control
+   raises the chance of a false winner. With three variants at 5%
+   the chance that at least one looks significant by luck is about
+   14% (1 - 0.95^3). Divide alpha by the number of comparisons
+   (Bonferroni) or name one primary comparison in advance, and size
+   the test for the adjusted alpha [judgment].
+8. Novelty: a new element can win for the first days because it is
+   new, then fade. Run at least two full weeks, compare week 1 with
+   week 2 lift, and monitor two weeks after launch
+   ([roll-out](../playbooks/rollout-and-learning.md)) [judgment].
+
+## Interval for the difference
+
+For conversion rates a and b with sample sizes n1 and n2, the 95%
+interval for the absolute difference is (b - a) plus or minus
+1.96 x sqrt(a(1-a)/n1 + b(1-b)/n2). The full treatment is in the
+[measurement pack](../../measurement/SKILL.md).
+
+Worked case (Rimal plan, a simulated result): control 275 purchases
+of 11,450 sessions (2.40%), variant 344 of 11,450 (3.00%). Difference
+0.60 points. Standard error = sqrt(0.0240 x 0.9760/11,450 +
+0.0300 x 0.9700/11,450) = 0.00214. Interval: 0.60 plus or minus 0.42,
+so 0.18 to 1.02 points, or +8% to +43% relative. It excludes zero
+(p about 0.005), but the plausible range is wide: plan the roll-out on
+the low end, not the 25% point estimate [judgment].
 
 ## Worked case: inconclusive
 

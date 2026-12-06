@@ -61,10 +61,16 @@ specific to conversion craft.
 
 ## Trust signals that carry weight
 
-- Trade licence number and the licensing authority, and a physical
-  address with a map. Whether a licence number must appear on a site is
+- Trade licence number and licensing authority: put the line in the
+  footer of every page and again beside the form or the payment step,
+  where doubt peaks. Whether a licence number must appear on a site is
   not confirmed from an official page; show it as good practice and
   confirm the requirement with the client's licensing authority.
+- Physical address with a map: on the contact section and in the
+  footer, with a map link and a landmark in plain words ("Jumeirah 1,
+  next to ..."); for a delivery-only business, state the registered
+  address and the delivery coverage. Visitors in the UAE often judge
+  a business by whether they can find where it is.
 - Regulator registrations where the sector has one (healthcare
   facility licence, auditors, real estate). Medical claims, credentials
   and before-and-after content need the client's named signer.

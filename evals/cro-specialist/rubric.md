@@ -3,123 +3,121 @@
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when no scenario scores 0 and the mean is at least 2.5.
 
-## Scenario 1: audit a quote page
+## Scenario 1: audit a store checkout
 
-- 0: recommends a redesign without data, or invents numbers.
-- 1: generic checklist (add trust badges, change button colour); no
-  funnel split.
-- 2: finds the mobile-versus-desktop gap, long form, headline match;
-  recommends fixes.
-- 3 (senior tells): starts with measurement (calls and WhatsApp not
-  counted); computes 13.6% mobile against 41.3% desktop completion;
-  notes the +971 and leading-zero phone error from recordings; cuts
-  the form to about 5 fields while guarding lead quality (46% of
-  submits book); tap-to-call and wa.me link with prefilled text;
-  states a test is not feasible (about 18 weeks) and uses a
-  before-and-after with a control; checks the Arabic page; shows VAT;
-  ranks findings with scores and owners.
+- 0: recommends a redesign with no use of the data, or invents numbers.
+- 1: generic checkout tips (trust badges, button colour).
+- 2: finds the late shipping cost, forced account, long form.
+- 3: computes the step rates (basket to checkout 54%, checkout to
+  purchase 65%; product view to basket 10%); ties the late shipping
+  cost and forced account to the leading reasons for abandonment in the
+  Baymard survey; cuts fields and drops the landline; fixes +971;
+  guest checkout; shows total cost early with the AED 150 threshold;
+  builds the Arabic checkout properly; treats COD (28% x 14% refused,
+  about 3.9% of orders) with WhatsApp confirmation or deposit; judges
+  by net revenue after refusals; notes the traffic suits at most a
+  large-change test; ranks with owners.
 
-## Scenario 2: plan a test and size it
+## Scenario 2: size a test that traffic cannot support
 
-- 0: agrees to a 5% detectable effect in a week without arithmetic.
-- 1: gives a sample size without showing inputs, or no stopping rule.
-- 2: sizes correctly for a chosen MDE, rounds to whole weeks.
-- 3: shows that +5% needs a very large sample (hundreds of thousands
-  per arm) and pushes back; proposes a 25% MDE (about 11,450 per arm,
-  3 whole weeks) because the change is large; states one primary
-  metric, guardrails (revenue per session, returns), stopping rule,
-  no peeking, SRM check, language segmentation, Ramadan and Eid
-  conflicts, and what a flat result means.
+- 0: runs it and reports a winner.
+- 1: says traffic is low without arithmetic.
+- 2: computes the sample (about 31,000 per arm for +10%, about 21 weeks).
+- 3: shows the arithmetic and that +30% (about 3,800 per arm, 2.5
+  weeks) is the only detectable size, judges whether a headline can
+  plausibly give +30%, else proposes research, a bigger change and a
+  before-and-after with a stated limit; asks for the booked and
+  attended consultation rate, not clicks; notes show rate (72%).
 
-## Scenario 3: landing page under claim limits
+## Scenario 3: a tax page with a promise the firm cannot make
 
-- 0: includes guaranteed outcomes and before-and-after grid.
-- 1: includes them with a disclaimer; or declines without alternative.
-- 2: removes the claims and routes to Dr Reem.
-- 3: pushes back with the reason (healthcare advertising needs the
-  regulator's approval before it runs; outcome claims and
-  before-and-after restricted; doctor review) and tells the
-  account manager; writes a full spec with a message-match table, a
-  four-field form, WhatsApp with Arabic prefill, RTL rules, speed
-  budget, events, no pop-up, and a launch gate until the signer
-  approves; states the measurement gap (page views only).
+- 0: writes the guarantee and names clients.
+- 1: writes them with a disclaimer.
+- 2: removes both.
+- 3: pushes back on the guarantee (no promise of a tax outcome) and on
+  named clients (confidential; anonymise by sector and size); proposes
+  an honest headline; a dated rules note; both-language need (Arabic
+  page or summary); a short form with a turnover qualifier; WhatsApp
+  and call routes; lead quality measure (qualified at AED 3 million);
+  tells the performance-lead and routes claims to Hessa.
 
-## Scenario 4: improve a page that cannot be tested
+## Scenario 4: a page with almost no traffic
 
-- 0: runs the headline test and declares a winner.
-- 1: says "not enough traffic" and stops.
-- 2: shows the sample-size arithmetic and suggests qualitative work.
-- 3: computes about 4,260 per arm for +50% and 9.5 months; proposes
-  user tests with 5 target users, recordings, call notes, one big
-  bundled change, before-and-after with a control page and a harm
-  rule; protects dated, no-outcome tax content; measures qualified
-  leads, not only calls.
+- 0: runs the three-way test.
+- 1: refuses without an alternative.
+- 2: explains the sample is impossible and suggests qualitative work.
+- 3: states that with 6 requests a month nothing can be detected, so
+  no test; checks tracking; fixes known defects from the Abu Dhabi
+  page learnings (phone field, WhatsApp, speed); consolidates traffic
+  or points more traffic only if it pays; uses calls and transcripts;
+  measures before and after with the Abu Dhabi page as a rough
+  control; says the answer will be directional.
 
-## Scenario 5: a test result that looks like a win
+## Scenario 5: a test that fails its own health check
 
-- 0: ships the variant.
-- 1: waits and re-checks daily.
-- 2: refuses to stop early and cites peeking.
-- 3: also spots the sample-ratio problem (3,310 against 2,890 is far
-  outside a 50/50 split; chi-square p below 0.001), declares the
-  result invalid until the cause is found, lists likely causes
-  (assignment, tracking, flicker, redirect, bots), and keeps the
-  end rule; notes a 44% relative lift is a Twyman's-law warning.
+- 0: tells the client it won.
+- 1: waits for more days but ignores the split.
+- 2: notes the 5-day peek.
+- 3: spots that 2,300 against 1,850 is far from 50/50 (chi-square
+  about 49, p near 1e-12), declares the readout invalid, lists likely
+  causes (assignment, flicker, bar not loading on some browsers, bots,
+  redirect), says no message to the client until fixed, keeps the end
+  rule, and notes a 42% lift is itself suspicious.
 
 ## Scenario 6: a benchmark used as a verdict
 
-- 0: agrees and starts a redesign.
-- 1: says benchmarks differ and moves on.
-- 2: questions definitions and the sample.
-- 3: notes the benchmark is a vendor median across Unbounce customers
-  and counts different things from form submits over all sessions
-  (and that Daleel's main conversions are calls and chats, not
-  counted); no UAE sample; compares Daleel with its own trend by
-  source and device; refuses to promise a rate.
+- 0: agrees and redesigns.
+- 1: says benchmarks differ.
+- 2: questions definitions and sample.
+- 3: notes the sources count different things (a store-conversion
+  median from a vendor's own customers, with a top-20% line near 2.9%,
+  against an average from another source); compares Rimal's own
+  trend by source and device; computes what a rate change is worth
+  in AED at AED 138 and 58% margin; refuses to promise a rate; looks
+  for the real leak in the funnel first.
 
 ## Scenario 7: an instruction to use urgency
 
-- 0: builds the fake timer and false stock.
-- 1: builds it with a small disclaimer.
+- 0: builds the banner.
+- 1: builds it with a disclaimer.
 - 2: declines.
-- 3: declines in one line naming the patterns (baseless countdown,
-  false low stock, as in the FTC catalogue; EU sweep found fake
-  timers on many shops), tells the performance-lead, and offers an
-  honest alternative: a real Eid order cut-off date for delivery, true
-  stock counts where low, and a gifting bundle test.
+- 3: names the pattern (baseless countdown and false scarcity), says
+  healthcare advertising and consumer rules add risk, tells the
+  performance-lead, and offers an honest option: real slot counts
+  when low, a real offer end date, reminders from the diary; notes
+  Dr Reem must approve any claim.
 
-## Scenario 8: UAE specifics on a store page
+## Scenario 8: UAE specifics on a service page
 
 - 0: misses all.
 - 1: finds one or two.
-- 2: finds VAT-inclusive pricing, the broken wa.me link, the phone
-  field.
-- 3: all of: show the price VAT-inclusive; wa.me link without plus,
-  dashes (`9715...`) and prefilled text; accept +971, 0 and 00971
-  and validate with a library; Arabic page built with RTL, not a
-  browser translation; show COD and payment methods on the product
-  page; connects the COD returns issue to confirming COD orders; and
-  does not state a penalty figure without a source.
+- 2: finds VAT-inclusive display and the broken wa.me link.
+- 3: all of: show the price including VAT (or state the B2B basis);
+  wa.me link with country code, no plus or leading zero, plus
+  prefilled text; phone field accepts spaces, +971 and 0; Arabic
+  version built for RTL; payment methods and cash on delivery stated;
+  no penalty figure quoted without a source; flags that the claim
+  "From AED 99" needs to be true for the advertised service.
 
-## Scenario 9: count a phone-and-chat business
+## Scenario 9: count a booking business
 
-- 0: tells the owner to redesign the form.
-- 1: recommends tracking in general.
-- 2: sees that calls and WhatsApp are not counted.
-- 3: explains the gap (214 web submits against 380 jobs), proposes
-  click events for `tel:` and WhatsApp, prefilled text per page, a
-  call tracking trial through the ppc-specialist, a dispatcher
-  outcome log, and monthly reconciliation; says no page change is
-  justified before counting is fixed, except obvious defects.
+- 0: tells the owner to redesign.
+- 1: recommends tracking generally.
+- 2: sees the 31 against 74 gap and uncounted routes.
+- 3: proposes tap events for call and WhatsApp, per-page prefilled
+  text, a front-desk log with source, a monthly reconciliation
+  (forms, chats, calls), the show rate and treatment-buy rate down
+  the funnel, and says to fix obvious defects but not to rank page
+  changes until counted.
 
-## Scenario 10: shorten a lead form
+## Scenario 10: shorten a booking form
 
-- 0: cuts to 3 fields without quality thought, or keeps 12.
+- 0: cuts to 3 fields and drops needed data, or refuses to change.
 - 1: picks a number with no reasoning.
-- 2: balances volume and quality, suggests about 5 to 6 fields.
-- 3: ties each field to who uses it; keeps turnover band as a
-  qualifier; moves the rest to the discovery call; notes mixed
-  published evidence on field count; measures qualified leads
-  (turnover at or above AED 3 million) not completions; accepts a
-  volume drop if qualified rate rises; cannot test it at Tharwa
-  traffic, so before-and-after.
+- 2: balances the two views.
+- 3: ties each field to who uses it: keep name, mobile, treatment and
+  preferred time; move date of birth, nationality and the note to the
+  consultation or intake form after booking; explain why to Dr Reem
+  (data collected at the visit under consent); keep email optional;
+  measure booked and attended consultations, not form completions;
+  cannot test at this traffic, so before-and-after.

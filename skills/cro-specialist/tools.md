@@ -22,10 +22,12 @@ vendor's page on the day and tell the performance-lead before any spend
 
 ## Heatmaps and recordings
 
-- Microsoft Clarity: free; heatmaps, recordings, funnels, smart events
-  [S33]. Its FAQ states no traffic limits or sampling, recording data
-  kept up to 30 days, and without cookie consent in consent-required
-  regions sessions fragment and full replays are unavailable [S33].
+- Microsoft Clarity (limits read from one Microsoft page on
+  2026-12-06; re-check before relying on them): free; heatmaps,
+  recordings, funnels, smart events [S33]. Its FAQ states no traffic
+  limits or sampling, recording data kept up to 30 days, and without
+  cookie consent in consent-required regions sessions fragment and
+  full replays are unavailable [S33].
   Smart events are code-free (button clicks, API events, page visits)
   with a cap of 20 custom smart events [S34]. Use as the default for
   small clients.

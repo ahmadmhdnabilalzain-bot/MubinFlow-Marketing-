@@ -43,9 +43,15 @@ chat notes.
      non-changed traffic source;
    - state clearly that it is not an experiment [S78].
 6. Use sequential monitoring for harm only: stop and roll back if
-   conversions fall far below the baseline range [judgment].
-7. Pool traffic: test site-wide elements (header, footer, sticky bar)
-   so every page contributes visitors [S77].
+   the weekly rate is below the lowest of the last 8 weekly rates for
+   two weeks running [judgment: two weeks avoids acting on one bad
+   week].
+7. Pool traffic where there is something to pool: on a site with
+   several pages, change a site-wide element (header, footer, sticky
+   bar) so every page contributes visitors [S77]. A one-page client
+   has nothing to pool; instead use the longest practical window,
+   the nearest linked micro conversion, qualitative tests, and one
+   large change, and accept a directional answer.
 8. Increase traffic to the page only if the economics work and the
    ppc-specialist agrees; buying traffic to reach test sample is
    rarely worth it.

@@ -24,8 +24,10 @@ Fictional client and data, invented for illustration. Follows the
   headline to the ad (copywriter).
 - Cannot judge yet: how many bookings come by call and WhatsApp
   straight from the page; neither is counted.
-- Testing is not feasible: a form test needs about 2,490 mobile
-  starts and the page gets about 138 a week (18 weeks).
+- Testing is not feasible: detecting a 30% relative gain on the 13.6%
+  completion rate (to 17.7%) at 5% significance and 80% power needs
+  about 1,243 mobile starts per arm, 2,486 for two arms; the page gets
+  about 138 a week, so 18 weeks.
 - Risk if unchanged: at 138 mobile starts a week and a 13.6% completion
   rate, lifting completion to 25% would add about 16 quote requests
   a week [judgment on the target; arithmetic from the figures].

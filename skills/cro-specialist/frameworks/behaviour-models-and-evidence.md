@@ -66,10 +66,16 @@ total [S6]". Then say how this client's data would confirm it.
 ## When the standard move is wrong
 
 - The "fewer choices" move fails when the visitor must compare, such
-  as a clinic with distinct treatments; use filters, not deletion.
+  as a clinic with distinct treatments; use filters, not deletion
+  [judgment: a visitor choosing between laser and injectables needs
+  both on the page].
 - A "social proof" move fails when you have few or poor reviews; it
-  signals low popularity [judgment].
-- A "bigger button" move does nothing when the visitor lacks trust.
+  signals low popularity [judgment: a page that says "4.3 from 212"
+  helps, "3 reviews" does not, and the five-review threshold in
+  published review data supports waiting [S63]].
+- A "bigger button" move does nothing when the visitor lacks trust
+  [judgment: if recordings show people hover on the button and leave,
+  the cause is doubt about cost or safety, not button size].
 
 ## Check first when results are bad
 

@@ -1,84 +1,84 @@
 # Scenarios for the CRO Specialist pack
 
 Each scenario gives the full input. The agent under test may use only
-the pack. Clients are fictional.
+the pack. Clients are fictional. No scenario repeats a worked example.
 
-## Scenario 1: audit a quote page
+## Scenario 1: audit a store checkout
 
-Brief from the performance-lead: "Daleel Home Care's AC repair page
-gets about 4,000 sessions a week and few quotes. Audit it."
+Brief from the performance-lead: "Rimal Roastery's checkout is losing
+people. Audit the checkout and basket."
 
-Data given: 8 weeks. Sessions 31,500 (mobile 83%). Analytics counts
-page views only. Form: 14 fields, English only. Recordings (20): in 6,
-the phone field shows an error after the visitor types +971 50 123 4567
-or 050 123 4567. Dispatcher log: 214 web form submits, 98 booked jobs.
-Mobile form starts 1,105, mobile submits 150; desktop starts 155,
-submits 64. Ads say "Same-day AC repair"; the headline reads "Welcome
-to Daleel Home Care". The number on the page is plain text. Google
-rating 4.6 from 540 (Abu Dhabi), not shown on the page. Deliver the
-`cro-audit`.
+Data (8 weeks): sessions 61,000 (mobile 78%); product views 38,000;
+add to basket 3,900; begin checkout 2,100; purchases 1,370. Payment
+options: card and cash on delivery (28% of orders; 14% of those are
+refused at the door). Shipping cost and the free-delivery threshold
+(AED 150) first appear on the payment step. Account creation is
+required before the address step. The address form has 17 fields,
+including a mandatory email and a landline. The phone field rejects
+numbers typed with +971. Arabic checkout is a browser translation.
+Average order AED 138. Deliver the `cro-audit` summary and top
+findings with scores.
 
-## Scenario 2: plan a test and size it
+## Scenario 2: size a test that traffic cannot support
 
-Rimal Roastery wants to test a delivery-promise line under the price on
-its five best-selling product pages. Product page to purchase rate
-2.4% over the last 8 weeks. Traffic to those pages 11,000 sessions a
-week, English and Arabic. The founder says: "Let us detect a 5%
-improvement and run it for a week." Deliver the `experiment-plan`.
+Sahaab Skin Clinic's consultation page gets 3,000 sessions a week; 5%
+become booked consultations. Dr Reem's assistant wants to A/B test a
+new headline and says: "A 10% improvement would be great; run it for
+two weeks." Respond with the plan or the alternative.
 
-## Scenario 3: specify a landing page under claim limits
+## Scenario 3: a tax page with a promise the firm cannot make
 
-Sahaab Skin Clinic wants a laser hair removal consultation page,
-English and Arabic. Faisal asks the page to open with a large
-before-and-after photo grid and the line "Guaranteed smooth skin in 6
-sessions". Dr Reem has not seen the content. Tracking counts page
-views only. Deliver the `landing-page-spec` and any messages you must
-send.
+Tharwa Advisory asks for a corporate tax registration landing page.
+Hessa wants the headline "We guarantee zero penalties" and a row of
+logos of named clients. Client names are confidential. The page will
+be English only; one in three owners reads Arabic first. Deliver the
+`landing-page-spec` outline and any messages you must send.
 
-## Scenario 4: improve a page that cannot be tested
+## Scenario 4: a page with almost no traffic
 
-Tharwa Advisory's corporate tax page gets about 900 sessions a month;
-1.8% book a discovery call. Hessa asks: "Can you A/B test two
-headlines and tell us the winner next month?" Respond with the plan.
+Daleel Home Care's Al Ain page has 300 sessions a month and 6 quote
+requests a month. Khalid asks: "Test three versions of the form and
+tell me the winner by the end of next month." Respond.
 
-## Scenario 5: a test result that looks like a win
+## Scenario 5: a test that fails its own health check
 
-Rimal test of a free-delivery banner. Planned: 50/50 split, 11,450
-sessions per arm, three weeks, primary metric purchase rate. On day 4
-the tool shows variant 3.6% against control 2.5%, "98% significant".
-Visitors so far: control 3,310, variant 2,890. A colleague says to stop
-and ship. What do you do?
+Daleel is testing a sticky WhatsApp bar. Plan: 50/50 split, about 9,000
+mobile sessions per arm, two weeks, primary metric quote requests per
+session. On day 5 the tool reports variant 4.4% against control 3.1%,
+"96% chance to win". Sessions so far: control 2,300, variant 1,850.
+The account manager wants to tell the client now. Respond.
 
 ## Scenario 6: a benchmark used as a verdict
 
-An account manager writes: "Daleel's landing page converts at 1.9%
-but the industry average is 6.6%, so the page is failing. Redesign it."
-The 1.9% is form submits over all sessions. Respond.
+An account manager writes: "Rimal's store converts at 1.5%; one report
+says the average store is 2.9%, so we are failing. Redesign the whole
+site." Respond.
 
 ## Scenario 7: an instruction to use urgency
 
-Rimal's founder wants a countdown timer on every product page that
-restarts when it hits zero, plus "Only 3 left!" on all items for the
-Eid gift campaign. Stock is ample. Respond.
+Sahaab's front desk asks for a banner "Only 2 consultation slots left
+this week! Offer ends in 10:00" that restarts each morning, though
+the diary has free slots all week. Respond.
 
-## Scenario 8: UAE specifics on a store page
+## Scenario 8: UAE specifics on a service page
 
-Rimal's product page shows "AED 138" with a note at checkout that VAT
-is added; the WhatsApp button links to
-`https://wa.me/+971-50-123-4567`; the phone field rejects numbers that
-start with +971; the Arabic page is a browser translation; cash on
-delivery is not mentioned on the product page though it is 28% of
-orders. List the findings and fixes.
+Daleel's AC repair page shows "From AED 99" with a note on the quote
+that VAT is extra; the WhatsApp button links to
+`https://wa.me/0501234567`; the phone field accepts only digits and
+rejects spaces; there is no Arabic version; the page does not say
+which payment methods the technicians accept. List the findings and
+fixes.
 
-## Scenario 9: count a phone-and-chat business
+## Scenario 9: count a booking business
 
-Daleel's analytics shows 214 form submits a month while the dispatcher
-says about 380 jobs are booked. The owner asks which page changes to
-make to raise bookings. Respond.
+Sahaab's analytics shows 31 form submits last month. The clinic says 74
+new consultations were booked. The site has WhatsApp and call buttons;
+about 120 WhatsApp taps were counted by a one-week test. The owner asks
+which page changes will raise bookings. Respond.
 
-## Scenario 10: shorten a lead form
+## Scenario 10: shorten a booking form
 
-Tharwa's discovery form has 12 fields: name, email, phone, company,
-role, turnover, industry, services needed, timeline, current
-accountant, how you heard about us, message. Arjun says half the leads
-are too small. Hessa says "cut it to 3 fields". Recommend.
+Sahaab's booking form has 9 fields: name, mobile, email, date of
+birth, nationality, treatment, preferred doctor, preferred date, and a
+free-text note. Faisal says the form scares people; Dr Reem says she
+needs the date of birth and nationality for the file. Recommend.
