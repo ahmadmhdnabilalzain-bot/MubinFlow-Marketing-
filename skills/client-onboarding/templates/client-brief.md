@@ -73,6 +73,8 @@ like to them at day 90.
 - Second segment.
 - Buyer versus user: the same person or not.
 - Source of these claims: stated | observed | assumed.
+- Stated by: name and role of who said it, so the strategist knows
+  whom to ask.
 
 ## 7. Competitors
 | Name | Site address | Kind | Why listed | Evidence |
