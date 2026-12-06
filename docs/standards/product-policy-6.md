@@ -2,6 +2,29 @@
 
 Part 6 of 6.
 
+#### `copy-deliverable`
+Service: always. Cadence: per-campaign.
+Client approval: unless-standing, waived by released-content-calendar,
+approved-message-flow, released-paid-plan. Release: yes, by person.
+Screen: batch.
+Needs: creative-brief, creative-direction, brand-guidelines, arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `design-deliverable`
+Service: always. Cadence: per-campaign.
+Client approval: unless-standing, waived by released-content-calendar,
+released-paid-plan. Release: yes, by person.
+Screen: batch.
+Needs: creative-brief, creative-direction, brand-guidelines, copy-deliverable
+(asset-carries-copy), arabic-brand-sheet (piece-carries-arabic).
+
+#### `production-plan`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: creative-brief, video-brief (piece-is-video), arabic-brand-sheet
+(piece-carries-arabic).
+
 #### `video-deliverable`
 Service: always. Cadence: per-campaign.
 Client approval: always. Release: yes, by person.
@@ -65,7 +88,7 @@ Service: organic-social. Cadence: monthly.
 Client approval: always. Release: yes, by person.
 Screen: plan.
 Needs: content-pillars, marketing-strategy, brand-guidelines, arabic-brand-sheet
-(piece-carries-arabic).
+(piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
 
 #### `video-brief`
 Service: organic-social. Cadence: per-campaign.

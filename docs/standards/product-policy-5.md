@@ -74,6 +74,11 @@ Row: brand-guidelines needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
 
+#### `client-writes-arabic`
+Row: brand-guidelines needs arabic-brand-sheet (signed-off).
+When: the client writes Arabic.
+Holds when in scope: the client's profile says so.
+
 #### `work-from-request`
 Row: creative-brief needs work-request (draft).
 When: the work is asked for by a client's request.
@@ -84,10 +89,20 @@ Row: creative-brief needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
 
+#### `client-writes-arabic`
+Row: creative-brief needs arabic-brand-sheet (signed-off).
+When: the client writes Arabic.
+Holds when in scope: the client's profile says so.
+
 #### `piece-carries-arabic`
 Row: creative-direction needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
+
+#### `client-writes-arabic`
+Row: creative-direction needs arabic-brand-sheet (signed-off).
+When: the client writes Arabic.
+Holds when in scope: the client's profile says so.
 
 #### `piece-carries-arabic`
 Row: copy-deliverable needs arabic-brand-sheet (signed-off).
@@ -129,6 +144,11 @@ Row: content-calendar needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
 
+#### `client-writes-arabic`
+Row: content-calendar needs arabic-brand-sheet (signed-off).
+When: the client writes Arabic.
+Holds when in scope: the client's profile says so.
+
 #### `piece-carries-arabic`
 Row: video-brief needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
@@ -163,7 +183,7 @@ Needs: client-brief, access-checklist.
 Service: always. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: setup.
-Needs: client-brief.
+Needs: client-brief, marketing-strategy.
 
 #### `research-dossier`
 Service: always. Cadence: once.
@@ -243,47 +263,26 @@ Service: always. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: strategy.
 Needs: marketing-strategy, research-dossier, arabic-brand-sheet
-(piece-carries-arabic).
+(piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
 
 #### `creative-direction`
 Service: always. Cadence: per-campaign.
 Client approval: always. Release: yes, by person.
 Screen: plan.
 Needs: creative-brief, marketing-strategy, content-pillars, research-dossier,
-brand-guidelines, arabic-brand-sheet (piece-carries-arabic).
+brand-guidelines, arabic-brand-sheet (piece-carries-arabic), arabic-brand-sheet
+(client-writes-arabic).
 
 #### `creative-brief`
 Service: always. Cadence: per-campaign.
 Client approval: none. Release: no.
 Screen: none.
 Needs: marketing-strategy, content-pillars, research-dossier, brand-guidelines,
-work-request (work-from-request), arabic-brand-sheet (piece-carries-arabic).
+work-request (work-from-request), arabic-brand-sheet (piece-carries-arabic),
+arabic-brand-sheet (client-writes-arabic).
 
 #### `review-decision`
 Service: always. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: none.
 Needs: none.
-
-#### `copy-deliverable`
-Service: always. Cadence: per-campaign.
-Client approval: unless-standing, waived by released-content-calendar,
-approved-message-flow, released-paid-plan. Release: yes, by person.
-Screen: batch.
-Needs: creative-brief, creative-direction, brand-guidelines, arabic-brand-sheet
-(piece-carries-arabic).
-
-#### `design-deliverable`
-Service: always. Cadence: per-campaign.
-Client approval: unless-standing, waived by released-content-calendar,
-released-paid-plan. Release: yes, by person.
-Screen: batch.
-Needs: creative-brief, creative-direction, brand-guidelines, copy-deliverable
-(asset-carries-copy), arabic-brand-sheet (piece-carries-arabic).
-
-#### `production-plan`
-Service: always. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: creative-brief, video-brief (piece-is-video), arabic-brand-sheet
-(piece-carries-arabic).

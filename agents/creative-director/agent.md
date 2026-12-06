@@ -1812,6 +1812,7 @@ supplies with the customer's permission; never generate one.
   - needs first: `marketing-strategy` (signed-off); `research-dossier`
     (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
+  - needs first when the client writes Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `graphic-designer`, `copywriter`, `social-media-manager`,
     `web-developer` (one Hand-off row for each)
   - feeds: `copy-deliverable`
@@ -1825,6 +1826,7 @@ supplies with the customer's permission; never generate one.
     `content-pillars` (signed-off); `research-dossier` (signed-off);
     `brand-guidelines` (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
+  - needs first when the client writes Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `social-media-manager` (one
     Hand-off row for each)
   - feeds: none
@@ -1840,6 +1842,7 @@ supplies with the customer's permission; never generate one.
   - needs first when the work is asked for by a client's request: `work-request`
     (draft)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
+  - needs first when the client writes Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `copywriter`, `graphic-designer` (one Hand-off row for each)
   - feeds: none
   - released: no, this kind of document is never released
