@@ -577,7 +577,7 @@
 - supports: product title length
 
 ## S66
-- title: Description [description] and structured description [structured_description]
+- title: Description [description] and structured description
 - publisher: Google Merchant Center Help
 - url: https://support.google.com/merchants/answer/6324468
 - published: n.d.
