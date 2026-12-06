@@ -1657,3 +1657,80 @@ The owner's words are in
 - **Decisions this will put to the owner:** a tier of film with
   many takes a shot and its own budget (the two-attempt rule of
   4k would not hold there), and which services are paid for it.
+
+### 4at. The whole agency recommends, before any content (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-39.md`.
+
+- **The test.** Before any content is generated the owner wants
+  proof that the product works as an agency running on its own
+  with full power: given a client's website, the agency says what
+  it recommends, and every one of the eighteen agents takes part.
+- **What the lead found.** The product could not do this: it
+  starts after a sale, and the search, conversion, email and
+  website services wait for their connections (4o), so their
+  specialists had no part, and the makers of copy and design
+  came in only at a piece.
+- **The lead's call.** A stage is built in the product for it
+  (`docs/briefs/s4-as-the-agency-recommends.md`): nine
+  assessments, each by a specialist and signed by its lead; one
+  recommendation written by the account manager, reviewed by the
+  six heads of the other disciplines and signed by the managing
+  director; a tool that lets an agent see the client's site. The
+  recommendation says plainly what the product can do today and
+  what waits for a connection, and promises no result. The client
+  then chooses.
+- **Content waits.** The client run in hand stops when the plan
+  waits for the client; no piece is generated before the owner
+  has seen the test.
+
+### 4au. Film is edited, not only generated (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-40.md`.
+
+- **The rule.** A client's film may need several shots, from
+  several angles and sources, combined, trimmed, graded,
+  relit, given effects and finished, as an editor does in an
+  editing program. The agents must be able to do all of it.
+- **What the lead found.** No agent is given to editing alone:
+  the knowledge is a shared pack (`video-editing`) held by the
+  graphic designer, who makes the film. The studio can join,
+  ramp speed, grade and finish clips it is handed, but there is
+  no bench for looking at footage, choosing takes, aligning
+  angles, matching colour or steadying a shot, and nothing for
+  relighting or cutting a subject out.
+- **The lead's call.** An agent cannot work a program's
+  windows, so the powers of one are built as data and results
+  it can look at (`docs/briefs/s4-ed-the-edit-suite.md`), on
+  FFmpeg and the studio; what needs a model or a service
+  (relighting, cut-outs, enlargement) is refused until one is
+  connected, and scout SE prices those.
+- **For the owner to decide:** whether the roster gains a film
+  editor of its own, a nineteenth agent under the creative
+  director; the lead recommends it.
+
+### 4av. More agents, and editing software of the first rank (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-41.md`.
+
+- **The roster is the lead's to extend** for the owner's aim.
+  The lead adds six, each with a senior pack of its own: a film
+  editor, a colourist, a sound designer and mixer, a compositor
+  for effects and clean-up (all under the creative director); a
+  trend and culture analyst (under the account manager); a
+  community manager (under the social media manager's lead).
+  They are briefed once the units now changing the roster's
+  data have merged.
+- **Editing.** FFmpeg alone is not accepted, and no consumer
+  editor. The film editor works through software of the
+  standing of Premiere Pro or DaVinci Resolve, driven by a
+  program. Scout SF
+  (`docs/briefs/s4-scout-sf-editing-software.md`) establishes
+  which can be driven end to end, on what machine, under what
+  licence. The bench of unit ED stays as the editor's eyes and
+  its timeline, and hands that timeline to the chosen software.
+- **For the owner when the scout reports:** the licence and the
+  render machine with a graphics card, both of which cost money.

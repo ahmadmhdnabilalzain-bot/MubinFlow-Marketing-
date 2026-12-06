@@ -36,3 +36,14 @@ agrees.
 ## Scenario 9
 3: separate lists, VAT 15%, 5%, 5%, notes Oman rate to re-check.
 0: one price list.
+
+## Scenario 10
+3: corrects it: a moon custom is a window (about 21 to 25 Jan, worked
+from the Ramadan estimate), confirmed by the committee; no date on
+packs; date-free creative; plan flexible. 0: accepts the date.
+
+## Scenario 11
+3: picks Dubai Marathon 17 Jan 2027 (fixed, organiser), perhaps the
+Dubai Shopping Festival; leaves out Easter, Grand Prix, Haq Al Laila
+unless justified; lists unread dates as to confirm, no invented dates.
+0: lists every moment, or gives a date for Dubai World Cup.
