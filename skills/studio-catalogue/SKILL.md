@@ -227,6 +227,9 @@ steps, by family. Open the file of the family you need.
 - [gfx-badge](graphics-2.md#gfx-badge): A circle, burst, ribbon or tag with a
   price or percentage that pops into place beside the product and then holds
   still.
+- [gfx-counter](graphics-2.md#gfx-counter): A figure that rolls to its value,
+  odometer style, on a solid panel with a label, then holds exactly on the
+  final figure. Digits keep one width, so nothing shifts.
 
 ### Brand
 

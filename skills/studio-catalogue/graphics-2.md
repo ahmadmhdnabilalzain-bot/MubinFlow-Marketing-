@@ -62,3 +62,57 @@ Worked example (frames 0 to 89):
   }
 }
 ```
+
+## gfx-counter
+
+Use for: A figure that rolls to its value, odometer style, on a solid panel
+with a label, then holds exactly on the final figure. Digits keep one width,
+so nothing shifts.
+Never for: A claim, a legal figure or a price a viewer must read (those stay
+still); a count longer than the line it sits in.
+Languages: en and ar.
+
+Properties:
+
+- `from` (number, 0 to 1000000000, default 0): Start value.
+- `to` (number, 0 to 1000000000, required): End value; the roll lands exactly
+  on it.
+- `decimals` (whole number, 0 to 3, default 0): Digits after the point.
+- `size` (number, 60 to 400, default 220): Figure size in px at the Latin
+  scale.
+- `y` (number, 0 to 1, default 0.5): Vertical centre of the panel in the safe
+  zone, 0 to 1.
+- `label` (text {text, lang}, optional): What the figure counts.
+- `digits` (one of western | eastern, default "western"): Western or Eastern
+  Arabic-Indic numerals.
+- `delay` (whole number, 0 to 300, default 6): Frames before the roll starts.
+- `duration` (whole number, 12 to 120, default 36): Frames the roll takes (30
+  to 60).
+- `ease` (an easing name, see the list above, default "expoOut"): Curve of the
+  roll.
+- `panel` (colour #rrggbb, default "#14202b"): Panel colour.
+- `color` (colour #rrggbb, default "#ffffff"): Text colour.
+- `accent` (colour #rrggbb, default "#f2b84b"): Accent rule colour.
+- `exitFrames` (whole number, 0 to 60, default 0): Frames of fade at the clip
+  end.
+
+Worked example (frames 0 to 89):
+
+```json
+{
+  "id": "example",
+  "component": "gfx-counter",
+  "from": 0,
+  "to": 89,
+  "props": {
+    "from": 0,
+    "to": 12480,
+    "delay": 6,
+    "duration": 36,
+    "label": {
+      "text": "guests hosted this year",
+      "lang": "en"
+    }
+  }
+}
+```

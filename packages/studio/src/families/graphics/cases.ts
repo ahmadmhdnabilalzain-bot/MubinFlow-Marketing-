@@ -42,4 +42,10 @@ export const CASES: Case[] = [
     start: true,
     props: { shape: 'tag', figure: AR('٤٥٠ درهم'), caption: AR('لليلة'),
       x: 0.5, y: 0.4, size: 360, rotation: 4, fill: '#14202b' } },
+  { name: 'counter roll en', component: 'gfx-counter', rest: 45,
+    length: 90, props: { from: 0, to: 12480, delay: 6, duration: 36,
+      label: EN('guests hosted this year') } },
+  { name: 'counter roll ar', component: 'gfx-counter', rest: 45,
+    length: 90, props: { from: 0, to: 12480, delay: 6, duration: 36,
+      digits: 'eastern', label: AR('ضيف استضفناهم هذا العام') } },
 ];
