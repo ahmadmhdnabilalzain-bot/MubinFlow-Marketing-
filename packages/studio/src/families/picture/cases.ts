@@ -9,4 +9,13 @@ export const CASES: Case[] = [
     props: { x: 0.5, y: 0.5, radius: 0.5, fadeIn: 10 } },
   { name: 'picture', component: 'picture', rest: 40, length: 90,
     noInk: true, props: { source: 'scene', push: 1.1 } },
+  { name: 'mask-reveal rounded', component: 'mask-reveal', rest: 50,
+    length: 90, noInk: true, props: { source: 'scene', shape: 'rounded',
+      grow: 'line', radius: 56, line: 3 } },
+  { name: 'mask-reveal circle', component: 'mask-reveal', rest: 50,
+    length: 90, noInk: true, props: { source: 'scene', shape: 'circle',
+      feather: 1.5, frames: 30, openEase: 'standard' } },
+  { name: 'mask-reveal slit rtl', component: 'mask-reveal', rest: 50,
+    length: 90, noInk: true, props: { source: 'scene', shape: 'rounded',
+      grow: 'edge', reading: 'rtl', inset: 40 } },
 ];

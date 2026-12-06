@@ -206,6 +206,10 @@ steps, by family. Open the file of the family you need.
 - [glow](picture.md#glow): A soft pool of light drawn on a canvas, screened
   over the picture: warms a corner, lifts a product, or breathes slowly behind
   type. Also the reference for plugging a canvas drawing in as a component.
+- [mask-reveal](picture.md#mask-reveal): A shape opens to show the picture: a
+  rounded box, a circle or a slit grows from a point, a line or the
+  reading-start edge, and the picture inside settles from a slightly larger
+  scale. An optional line traces the edge as it opens.
 
 ### Finish
 
