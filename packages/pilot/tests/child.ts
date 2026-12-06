@@ -7,7 +7,8 @@ import { ROOT, decisionsOf, scripted } from "./kit";
 const [folder, killAt] = process.argv.slice(2) as [string, string];
 let n = 0;
 const inner = scripted();
-const o = await openPilot({ folder, root: ROOT, session: (t) => {
+const o = await openPilot({ folder, root: ROOT, leaseSeconds: 5,
+  session: (t) => {
   n += 1;
   const here = n;
   const real = inner(t);

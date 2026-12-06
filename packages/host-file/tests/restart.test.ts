@@ -79,7 +79,7 @@ describe("a folder is held by one process", () => {
     await one.host.close();
     const after = await child("write-child.ts", dir, "1");
     expect(after.signal).toBe("SIGKILL");
-  });
+  }, 30_000);
   it("refuses a folder inside the repository", async () => {
     const r = await openFileHost(new URL("../scratch", import.meta.url)
       .pathname);

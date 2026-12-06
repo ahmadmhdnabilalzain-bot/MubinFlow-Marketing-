@@ -221,7 +221,21 @@ runner 30, host-file 45, 3D 30, tools 422, 29 packs.
     part `sizing`, a calendar over size refused at submit, "not
     set" in the proposal, an intake sorter with a model-backed
     form in the runner).
-  - Reported and waiting for the lead's joined check: EX
+  - MERGED after the lead's joined tests (every package passes):
+    RV (a returned document is revised as the next version, with
+    the reviewers' words in the task; two timing tests made
+    steady), EX ("let the expert decide" as the product's own
+    rule), PW (the driver passes the sorter, the sizing with the
+    days asked, the expert's choice and a 60 second lease).
+  - The owner's test (`LEDGER.md` 4at) is being built: units
+    AS1, AS2, AS3a-c (`docs/briefs/
+    s4-as-the-agency-recommends.md`). No content is generated
+    before it; the client run stops when the plan waits.
+  - Also RUNNING: ED (an editor's bench; `LEDGER.md` 4au, 4av),
+    scout SF (editing software an agent can drive), GM's
+    additions, EV. To brief once the roster's data is quiet: six
+    new agents (4av), a tool for paid generation (GM's report).
+  - Earlier line, kept for the record: EX
     (`claude/s3-y-ex`), the finish and camera families.
   - The first run for a named client (kept outside the repository)
     reached a signed client brief, access checklist and research
@@ -230,6 +244,33 @@ runner 30, host-file 45, 3D 30, tools 422, 29 packs.
     the host wants the next. Unit RV (`claude/s3-rv`) fixes it;
     unit PW (`claude/s3-pw`) wires the driver to the sorter, the
     sizing, "let the expert decide" and a longer lease.
+  - The plan for the owner's aim (`LEDGER.md` 4ap) is
+    `docs/plan/stronger-than-any-agency.md`. RUNNING for it: four
+    scouts (`claude/s4-scout-sa`, `-sb`, `-sc`, `-sd`;
+    `docs/briefs/s4-scouts-stronger-than-any-agency.md`).
+  - All four scouts' notes are MERGED under `docs/research/`
+    (`s4-sa.md`, `s4-sa-automation-tools.md`, `s4-sb.md`,
+    `s4-sc.md`, `s4-sc-calendar-and-port.md`, `s4-sd.md`,
+    `s4-sd-pieces.md`). Still coming: `s4-sb-leaders.md` (the
+    terms of the highest-ranked models; `LEDGER.md` 4ar) and an
+    owner's checklist with letters to vendors from scout SA
+    (`docs/owner/`). The owner has been asked once for: the first
+    sectors, monthly ceilings, and to start Meta's verification.
+    RUNNING too: `claude/s4-cal`, the Emirates calendar completed
+    (`docs/briefs/s4-cal-uae-calendar.md`). RUNNING for the
+    plan's later phases:
+    `claude/s4-ev`, the agents' tests run for real
+    (`docs/briefs/s4-ev-live-evals.md`); `claude/s4-gm`, made
+    pictures, film, voice and music behind the Media port, with
+    nothing bought (`docs/briefs/s4-gm-made-media.md`).
+  - HK was read by an independent reader and is NOT merged. Its
+    second round runs in two parts
+    (`docs/briefs/s3-hk2-the-case-written-once.md`): part A on
+    `claude/s3-hk`, part B on `claude/s3-hv`; A merges B at the
+    end.
+  - The five families that are done and the speed unit are being
+    joined by the speed worker on `claude/s3-join-fam` (its tests
+    used the withdrawn plate); the picture family is finishing.
   - Still to brief: the Arabic editor added to the rows of
     seo-change-set, landing-page-build and campaign-build; a
     finish pass under the text layer (the finish worker's plan);
