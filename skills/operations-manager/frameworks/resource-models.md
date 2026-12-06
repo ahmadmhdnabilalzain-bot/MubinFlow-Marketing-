@@ -17,6 +17,25 @@ freelancer or an AI agent. Do not use it to decide a client's staffing.
   pre-checks. Elastic capacity; near-zero wait; needs human approval
   for external output; fails in new situations and at facts.
 
+## Cost and review load per accepted item [judgment]
+
+Bands for planning, in AED; replace them with the agency's own
+numbers from time entries and invoices after one quarter.
+
+- **Staff:** AED 90 to 180 an hour fully loaded (salary, leave, tools,
+  desk). Review added: 0.1 to 0.25 hours per accepted item (peer or
+  manager read).
+- **Freelancer:** AED 100 to 250 an hour equivalent, usually paid per
+  deliverable. Review added: 0.25 to 0.5 hours per item (check against
+  the brief, one revision round).
+- **AI agent:** AED 2 to 15 of model cost per accepted item for
+  drafting and resizing tasks, less on cached or batched work (see
+  cost-control). Review added: 0.25 to 0.5 hours per item for the human
+  approval and a fact check, until it earns L2.
+
+The agent's review hours are the real cost: price them at the
+approver's rate, and watch the approval queue (see AI agents).
+
 ## Choosing
 
 Score each task on five questions and take the lowest-cost option

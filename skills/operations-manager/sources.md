@@ -511,3 +511,11 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: private sector holiday announced by ministry
+## S65
+- title: Pagination
+- publisher: Asana Developer Docs
+- url: https://developers.asana.com/docs/pagination
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: page size 1 to 100; unpaged queries truncate at about 1,000

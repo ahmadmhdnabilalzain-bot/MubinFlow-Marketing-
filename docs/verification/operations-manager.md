@@ -7,7 +7,7 @@ Manager (pipeline: Operations Agent).
 
 - `skills/operations-manager/`: SKILL.md router; 13 playbooks; 11
   frameworks; 2 templates (`ops-review`, `sop`); 3 examples; 5
-  checklists; `uae.md`, `tools.md`, `sources.md` (64 sources).
+  checklists; `uae.md`, `tools.md`, `sources.md` (65 sources).
 - `evals/operations-manager/`: `scenarios.md` (10 scenarios) and
   `rubric.md`.
 

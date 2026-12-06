@@ -9,8 +9,8 @@ Author: Operations Manager. Reviewer: Managing Director.
 
 - Flow: lead time median 8.5 days; 43 per cent of it is waiting to
   start. Flow efficiency 30 per cent.
-- Quality: first-pass yield 60 per cent; all four rework items failed
-  on brand voice.
+- Quality: first-pass yield 60 per cent; three of the four rework
+  items failed on brand voice.
 - Load: the designer is planned at 90 per cent for December.
 - Decision needed: approve a work-in-progress cap and a second brand
   voice reviewer (see actions).
@@ -20,6 +20,8 @@ Author: Operations Manager. Reviewer: Managing Director.
 Days are working days. `c` created, `s` started, `r` entered review,
 `d` approved and done, `rw` returned for rework (1 yes), `t` hands-on
 days from time entries. n = 10 items, all finished in the period.
+This table is the derived view: the `task-log` holds one row per task
+state change, and each column here is the date of one such change.
 
 ```
 id   type        c   s   r   d  rw  t

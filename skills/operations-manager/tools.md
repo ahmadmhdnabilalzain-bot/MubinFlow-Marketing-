@@ -19,7 +19,7 @@ flow metrics.
   a polling fallback [S42]. Rate limit per token per minute is 150 on
   free and 1,500 on paid domains; search is 60 a minute; 429 carries
   Retry-After [S6]. Paging uses limit up to 100 and offset; an
-  unpaged query truncates at about 1,000 objects [S6][S42].
+  unpaged query truncates at about 1,000 objects [S65].
 - Pitfalls: webhooks alone miss events, so reconcile nightly; tokens
   tied to one person break when they leave: use a service account
   where available.

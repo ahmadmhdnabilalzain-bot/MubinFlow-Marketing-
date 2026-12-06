@@ -36,12 +36,24 @@ is absent?) before changing a process around it.
 
 ## Retrospective
 
-Hold a short review monthly, and after every incident or lost
-client. Its purpose is to plan ways to raise quality and
-effectiveness [S40]. Inspect people, interactions, processes, tools
-and the definition of done [S40]. Keep it to 45 minutes [judgment].
-Output: at most three improvements, each with an owner, metric and
-date. A long list is a list that will not be done.
+Hold it monthly, straight after the `ops-review` is issued, and
+after every incident or lost client. Its purpose is to plan ways to
+raise quality and effectiveness [S40]. Inspect people, interactions,
+processes, tools and the definition of done [S40]. Keep it to 45
+minutes [judgment].
+
+1. Open with the review's actions: for each, read the metric before
+   and after. Done when each action is marked kept, adapted or undone.
+2. Ask what the data did not explain (a spike, a stuck item). Done
+   when each open question has an owner to investigate.
+3. Choose at most three improvements. Done when each is one line in
+   the change log (date, change, metric, owner, approver, review
+   date, undo) and appears as an action in the next `ops-review`.
+4. Close with the process question: which SOP or checklist changes?
+   Done when the SOP version and its change-log line are updated.
+
+A long list is a list that will not be done; anything beyond three
+waits in the backlog.
 
 ## Change log
 
