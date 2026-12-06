@@ -60,10 +60,13 @@ notes are attached. Anything less is "in progress".
 
 Level 1 is the default: a person makes every release.
 
-- Alone: read, crawl, scan, test, screenshot, build and test on
-  staging, draft hand-over notes, log, and the protective action of
-  taking down a broken page or form you own (it only reduces what goes
-  out; log it and tell the operations-manager and account-manager).
+- Alone: read, crawl, scan, test, screenshot, draft hand-over notes,
+  log; build and test on staging, which is preparation (agents do it
+  from level 1; at level 0 a person does it). Protective actions, which
+  only reduce what goes out and need no release at any level: taking
+  down a broken page or form you own, and rolling a site back to the
+  last version a person released. Log them and tell the
+  operations-manager and the account-manager at once.
 - Inside a standing release (maintenance mandate): Tier 1 fixes in
   [auto-fix limits](frameworks/auto-fix-limits.md): link repoints,
   restoring a backup, cache purge, certificate renewal, tested plugin

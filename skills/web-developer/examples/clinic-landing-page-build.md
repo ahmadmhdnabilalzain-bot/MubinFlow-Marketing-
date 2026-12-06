@@ -9,22 +9,23 @@
 - Reviews: `cro-specialist`: agree, 2026-12-04; `seo-specialist`: agree,
   2026-12-04
 - Sign-off: `operations-manager`, 2026-12-05
-- Client approval: Dr Reem, medical director, 2026-12-03, in the copy
-  thread (copy only; gallery not approved)
+- Client approval: Dr Reem, medical director, 2026-12-04, in the review
+  thread of the staging page (copy only; gallery not approved)
 - Release: Faisal, operations manager of the clinic, 2026-12-05, level 1
 
 ## Summary
-- Staging URL and live URL: staging https://staging.sahaab.example/laser/
-  (password, noindex); live https://sahaab.example/laser/ (current).
+- Staging URL: https://staging.sahaab.example/laser/ (password, noindex).
+- Live URL: https://sahaab.example/laser/ (live after the release).
 - Build reference: commit a41c9e0, 2026-12-04.
 - Pages and languages: /laser/ (lang en, dir ltr) and /ar/laser/
   (lang ar, dir rtl).
 
 ## Inputs used
-- Spec v2 of 2026-12-01; copy v3 in English and Arabic; design v2.
-- Gaps: no Arabic form error text (copywriter supplied 2026-12-03);
-  design had a before-and-after strip, removed until the claim has
-  the regulator's approval; Faisal confirmed.
+- Gaps: no Arabic form error text, answered by `copywriter`,
+  2026-12-04.
+- Gaps: design had a before-and-after strip, removed until the claim
+  has the regulator's approval; answered by Faisal, operations manager
+  of the clinic, 2026-12-04.
 
 ## Stack and reason
 - Platform and version: WordPress 7.1.5, custom page template in a
@@ -35,28 +36,39 @@
 
 ## Performance
 - Budget: HTML 30 KB, CSS 30 KB, JavaScript 100 KB, hero 100 KB, fonts
-  60 KB, third-party requests 5, total 500 KB.
-- Lab result (throttled mobile, 2026-12-04): LCP 2.1 s, blocking time
-  low, CLS 0.02, weight 372 KB, 24 requests. Hero 58 KB AVIF with JPEG
-  fallback; one Arabic and Latin font pair, two weights, 54 KB.
-- Field data: Not known: new URL; read after 28 days of traffic.
+  60 KB, total 500 KB.
+- Budget: third-party requests, 5.
+- Lab LCP 2100 ms, CLS 0.02, weight 372 KB, 24 requests; throttled
+  mobile profile, 2026-12-04.
+- Lab interaction: total blocking time 110 ms.
+- Main assets: hero 58 KB AVIF with a JPEG fallback; fonts, one Arabic
+  and Latin pair at two weights, 54 KB in total.
+- Field data: Not known: new URL; read the three vitals in Search
+  Console after 28 days of traffic.
 
 ## Accessibility and language
-- Automated scan: no failures in the six common categories; keyboard,
-  200% zoom and VoiceOver passes on the form.
-- hreflang en, ar, x-default to /laser/, reciprocal; Western digits in
-  prices and phones, agreed with Faisal.
+- Checks run and tools: automated scan (axe DevTools), keyboard pass,
+  200% zoom, VoiceOver on the form.
+- Defects open: none.
+- hreflang en, ar and x-default to /laser/, reciprocal; Western digits
+  in prices and phones, agreed with Faisal.
 
 ## Form and leads
-- Fields: name, mobile, body area, preferred time. Hidden: UTMs, gclid,
-  fbclid, landing_url, language, event_id.
-- Phone: accepts 05x, +9715x, 009715x; stored as +9715xxxxxxxx.
-- Spam: honeypot, 3-second check, 5 per hour per IP, Turnstile after
-  two failed checks.
-- Destination: shared mailbox and a sheet via the server; WhatsApp
-  notice to Faisal; failures queued and retried.
-- Thank-you: inline message, reply within 2 working hours, WhatsApp
-  button; generate_lead fires once on server acceptance.
+- Fields: name, to call back; mobile, to reach the person; body area,
+  to route to the right doctor; preferred time, to plan the call.
+- Hidden fields: utm_source, utm_medium, utm_campaign, gclid, fbclid,
+  landing_url, language, event_id.
+- Phone format: accepts 05x, +9715x and 009715x; stores +9715xxxxxxxx.
+- Spam controls used: honeypot, 3-second check, 5 per hour per IP,
+  Turnstile after two failed checks.
+- Destination: a shared clinic mailbox and a sheet, through the
+  server; owner Faisal, operations manager of the clinic.
+- Failure path: submissions are queued and retried; after three
+  failures `operations-manager` is alerted.
+- Thank-you state: an inline message with the reply time (2 working
+  hours) and a WhatsApp button.
+- Conversion event: generate_lead, fired once when the server accepts
+  the form.
 
 ## Tracking
 - Consent behaviour: banner in English and Arabic; analytics and ad
@@ -72,31 +84,41 @@
 
 - Server-side events: Not applicable: browser events only; revisit
   after 4 weeks.
-- Container ID and version: GTM version "laser-lp v7 2026-12-04".
+- Container ID: GTM-SAH0001 (fictional).
+- Published version name: laser-lp v7 2026-12-04.
 
 ## Experiment hooks
 - Not applicable: no `experiment-plan` yet; `data-test` attributes on
-  the hero button and form are in place.
+  the hero button and the form are in place.
 
 ## Search basics
-- noindex while ads run; canonical to itself; excluded from the
-  sitemap; no schema on this page.
+- Title: Laser hair removal in Jumeirah | Sahaab Skin Clinic.
+- Description: Book a laser hair removal consultation with our
+  doctors; reply within two working hours.
+- Canonical and robots: canonical to itself; noindex while ads run.
+- Sitemap: out.
+- Schema: Not applicable: none on this page.
 
 ## Restore point and rollback
-- Restore point: host snapshot 2026-12-04 21:10 and a theme copy.
-- Rollback: unpublish the page and restore the snapshot; 10 minutes.
+- Restore point location: host snapshot plus a copy of the theme.
+- Restore point time: 2026-12-04 21:10.
+- Rollback steps and time: unpublish the page and restore the
+  snapshot; 10 minutes.
 
 ## Maintenance
-- Owners: domain and hosting the clinic; tags and analytics the agency
-  with client admin access; domain renews 2027-03-02; certificate
-  renews itself. Hand-over notes in English attached.
-- Standing release (maintenance mandate): None; Tier 1 fixes are
-  prepared for a person's release.
+- Owners: domain and hosting, `client`; tags and analytics,
+  `web-developer`; CRM, Not known: the clinic has none; the
+  `account-manager` proposes one by 2026-12-12.
+- Renewal dates: domain 2027-03-02; certificate Not known: it renews
+  itself and the host's certificate page shows the next date.
+- Hand-over notes: attached to this build, in English.
+- Standing release in force: None; Tier 1 fixes are prepared for a
+  person's release.
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Before-and-after strip held for approval | Dr Reem | Not known: |
+| Before-and-after strip held for approval | Dr Reem, medical director | - |
 | No CRM, leads depend on one mailbox (risk) | `account-manager` | 2026-12-12 |
 
 ## Hand-off
