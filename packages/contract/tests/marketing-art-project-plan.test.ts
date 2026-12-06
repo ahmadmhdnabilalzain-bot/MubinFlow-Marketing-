@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import {
+  MarketingProjectPlan,
+} from "../src/marketing-art-project-plan";
+import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
+
+const good = loadFixture("project-plan");
+const path = (p: string, v: unknown) =>
+  firstIssuePath(MarketingProjectPlan, withPath(good, p, v));
+
+describe("project-plan", () => {
+  it("accepts the pack's example", () => {
+    const r = MarketingProjectPlan.safeParse(good);
+    expect(r.success ? [] : r.error.issues).toEqual([]);
+  });
+  it.each([
+    ["a missing budget", "body.objectiveAndCommitments.monthlyMediaBudget",
+      undefined],
+    ["a deliverable owner that is an abbreviation",
+      "body.deliverables.0.owner", "ana"],
+    ["a task class outside the seven", "body.taskSchedule.tasks.0.class",
+      "meeting"],
+    ["a due date in words", "body.deliverables.0.due", "21 January"],
+    ["a week that is a date", "body.capacity.rows.0.week", "2027-01-18"],
+    ["a percent over 100", "body.criticalPathAndBuffers.projectBuffer"
+      + ".percentOfPath", 125],
+    ["three C in a matrix row", "body.responsibilityMatrix.0.c",
+      ["wd", "ppc-specialist", "copywriter"]],
+    ["a task that ends before it starts",
+      "body.taskSchedule.dates.1.end", "2027-01-10"],
+    ["a predecessor that is no task", "body.taskSchedule.dates.2.after",
+      ["T99"]],
+    ["a dated task that is not scheduled", "body.taskSchedule.dates.0.id",
+      "T99"],
+  ])("rejects %s, at its path", (_n, p, value) => {
+    const want = p.endsWith(".after") ? `${p}.0` : p;
+    expect(path(p, value)).toBe(want);
+  });
+});

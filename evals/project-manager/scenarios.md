@@ -50,7 +50,7 @@ before sending it.
 
 Input. Tracker extract, Monday 18 January 2027, report period 11 to
 15 January. Project commitment: campaign live Monday 15 February;
-project buffer 5 working days; plan v1.0.
+project buffer 5 working days; plan v1.
 
 - 14 of 24 tasks done; the Project Manager's own tool shows "58 per
   cent complete".

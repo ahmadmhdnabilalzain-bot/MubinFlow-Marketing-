@@ -1,0 +1,424 @@
+{
+  "_from": "skills/client-onboarding/examples/rimal-onboarding-pack.md",
+  "envelope": {
+    "artifact": "onboarding-pack",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2026-12-06",
+    "author": "client-onboarding",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      },
+      {
+        "artifact": "access-checklist",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2026-12-07"
+    },
+    "release": {
+      "by": "agency account lead",
+      "date": "2026-12-07",
+      "level": 1
+    },
+    "openItems": [
+      {
+        "item": "Klaviyo access for the flows",
+        "owner": {
+          "person": "Omar, operations"
+        },
+        "due": "2026-12-18"
+      },
+      {
+        "item": "Shopify collaborator request approved",
+        "owner": {
+          "person": "Omar, operations"
+        },
+        "due": "2026-12-18"
+      },
+      {
+        "item": "Arabic page review before Ramadan",
+        "owner": {
+          "person": "Layla, founder"
+        },
+        "due": "2027-01-15"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "Chair kickoff; follow-up note",
+        "by": "2026-12-16"
+      },
+      {
+        "to": "project-manager",
+        "next": "Build the plan from Part E",
+        "by": "2026-12-18"
+      },
+      {
+        "to": "operations-manager",
+        "next": "Confirm hours for Parts C to F",
+        "by": "2026-12-14"
+      }
+    ]
+  },
+  "body": {
+    "partAWelcomeMessage": {
+      "languages": [
+        {
+          "who": "Layla",
+          "language": "en"
+        },
+        {
+          "who": "her co-founder",
+          "language": "ar"
+        }
+      ],
+      "subject": {
+        "$lines": [
+          "Welcome to Rimal Roastery: what happens next."
+        ]
+      },
+      "greeting": {
+        "name": "Layla",
+        "title": "founder and brand voice owner"
+      },
+      "message": {
+        "whatHappensNext": {
+          "$lines": [
+            "Over the next two weeks we agree your goals, check",
+            "your tracking and set up."
+          ]
+        },
+        "whatWeNeed": {
+          "$lines": [
+            "the access list (about 20 minutes with our",
+            "screen-share if you prefer), your logo files and",
+            "brand colours, and a note on how orders and",
+            "returns are tracked"
+          ]
+        },
+        "by": "2026-12-14"
+      },
+      "kickoff": {
+        "date": "2026-12-16",
+        "time": "11:00",
+        "link": "`meet.example/rimal-kickoff`"
+      },
+      "accessRequestList": {
+        "link": "`docs.example/rimal-access`",
+        "reason": "each item has its reason"
+      },
+      "contacts": {
+        "accountManager": "account-manager",
+        "onboardingAgent": "client-onboarding",
+        "escalation": "account-manager"
+      },
+      "wontAsk": [
+        "passwords",
+        "card numbers",
+        "customer data before an NDA"
+      ],
+      "arabic": {
+        "text": {
+          "$lines": [
+            "مرحباً بكم في رمال للتحميص. نشكركم على ثقتكم بنا.",
+            "سنجتمع يوم الأربعاء ١٦ ديسمبر الساعة ١١:٠٠ صباحاً",
+            "بتوقيت الخليج لمناقشة أهدافكم وبدء العمل. لن نطلب",
+            "منكم أي كلمات مرور؛ سنرسل لكم خطوات المشاركة",
+            "الرسمية من كل منصة."
+          ]
+        },
+        "gloss": {
+          "$lines": [
+            "Welcome to Rimal Roastery. Thank you for your",
+            "trust. We will meet on Wednesday 16 December at",
+            "11:00 Gulf time to discuss your goals and begin.",
+            "We will never ask for passwords; we will send the",
+            "official sharing steps from each platform."
+          ]
+        }
+      }
+    },
+    "partBKickoffAgenda": {
+      "duration": {
+        "value": 60,
+        "unit": "minutes"
+      },
+      "attendees": [
+        {
+          "person": "Layla, founder"
+        },
+        {
+          "person": "Omar, operations"
+        },
+        "account-manager",
+        "client-onboarding",
+        "marketing-analyst"
+      ],
+      "items": [
+        {
+          "minutes": {
+            "value": 5,
+            "unit": "minutes"
+          },
+          "item": "introductions and roles.",
+          "decision": "who to contact for what."
+        },
+        {
+          "minutes": {
+            "value": 10,
+            "unit": "minutes"
+          },
+          "item": {
+            "$lines": [
+              "goal and baseline read-back (revenue AED 210,000 a",
+              "month; target AED 400,000 in nine months; blended",
+              "efficiency of at least 4)."
+            ]
+          },
+          "decision": "numbers confirmed or corrected."
+        },
+        {
+          "minutes": {
+            "value": 10,
+            "unit": "minutes"
+          },
+          "item": {
+            "$lines": [
+              "budget (AED 35,000 media), approver (Layla),",
+              "turnaround two working days."
+            ]
+          },
+          "decision": "all three written."
+        },
+        {
+          "minutes": {
+            "value": 10,
+            "unit": "minutes"
+          },
+          "item": "access and asset status.",
+          "decision": "owners and dates."
+        },
+        {
+          "minutes": {
+            "value": 10,
+            "unit": "minutes"
+          },
+          "item": "first 14 days and decision points.",
+          "decision": "day 14, 30, 60 and 90 reviews booked."
+        },
+        {
+          "minutes": {
+            "value": 5,
+            "unit": "minutes"
+          },
+          "item": "reporting rhythm and channel.",
+          "decision": "the channel chosen."
+        },
+        {
+          "minutes": {
+            "value": 5,
+            "unit": "minutes"
+          },
+          "item": {
+            "$lines": [
+              "risks: cash on delivery at 28 per cent of orders,",
+              "14 per cent of them refused at the door; 34 per",
+              "cent reorder in 90 days."
+            ]
+          },
+          "decision": "risks listed"
+        },
+        {
+          "minutes": {
+            "value": 5,
+            "unit": "minutes"
+          },
+          "item": "recap of decisions and actions.",
+          "decision": "decisions and actions recorded"
+        }
+      ],
+      "preReads": {
+        "what": "draft brief and the access status table",
+        "sentOn": "2026-12-14"
+      },
+      "parked": [
+        {
+          "item": "Arabic site scope",
+          "owner": {
+            "person": "Layla, founder"
+          }
+        }
+      ]
+    },
+    "partCProjectSetup": {
+      "workspaceName": "rimal-roastery",
+      "folderTree": "`00-contract-and-scope` to `08-approvals`",
+      "namingConvention": "lowercase kebab-case names, dated files",
+      "dashboardRequests": [
+        {
+          "dashboard": {
+            "$lines": [
+              "overview, Meta, email, and revenue and returns by",
+              "payment method"
+            ]
+          },
+          "owner": "marketing-analyst",
+          "date": "2026-12-23"
+        }
+      ],
+      "channels": [
+        {
+          "$lines": [
+            "a shared WhatsApp group for quick notes (business",
+            "messages outside the 24-hour window use approved",
+            "templates [S44])"
+          ]
+        },
+        "email for decisions"
+      ],
+      "approvalRules": {
+        "approvers": [
+          {
+            "approver": {
+              "person": "Layla, founder"
+            },
+            "approves": "creative"
+          },
+          {
+            "approver": {
+              "person": "Omar, operations"
+            },
+            "approves": "offers and stock"
+          }
+        ],
+        "turnaroundWorkingDays": 2,
+        "silenceMeans": {
+          "$lines": [
+            "silence for two working days triggers a call,",
+            "never approval"
+          ]
+        }
+      }
+    },
+    "partDAgreedResponseTimes": {
+      "agencyToClient": [
+        {
+          "channel": "any channel",
+          "urgency": "normal",
+          "withinWorkingHours": {
+            "value": 4,
+            "unit": "hours"
+          }
+        },
+        {
+          "channel": "any channel",
+          "urgency": "urgent",
+          "withinWorkingHours": {
+            "value": 1,
+            "unit": "hours"
+          }
+        }
+      ],
+      "clientToAgencyApprovalWorkingDays": 2,
+      "clientHours": {
+        "workingDays": "Sunday to Thursday",
+        "hours": "09:00 to 18:00",
+        "fridayHours": "09:00 to 12:00"
+      }
+    },
+    "partEOnboardingTimeline": [
+      {
+        "milestone": "Contract and deposit confirmed",
+        "owner": "account-manager",
+        "dependsOn": "Scope",
+        "date": "2026-12-09",
+        "fixed": false
+      },
+      {
+        "milestone": "Access requests sent",
+        "owner": "client-onboarding",
+        "dependsOn": "Release",
+        "date": "2026-12-09",
+        "fixed": false
+      },
+      {
+        "milestone": "Klaviyo access",
+        "owner": {
+          "person": "Omar, operations"
+        },
+        "dependsOn": "Request",
+        "date": "2026-12-18",
+        "fixed": false
+      },
+      {
+        "milestone": "Shopify collaborator approved",
+        "owner": {
+          "person": "Omar, operations"
+        },
+        "dependsOn": "Code",
+        "date": "2026-12-18",
+        "fixed": false
+      },
+      {
+        "milestone": "Kickoff held",
+        "owner": "account-manager",
+        "dependsOn": "Pre-reads",
+        "date": "2026-12-16",
+        "fixed": true
+      },
+      {
+        "milestone": "Baseline and tracking check",
+        "owner": "client-onboarding",
+        "dependsOn": "GA4 access",
+        "date": "2026-12-21",
+        "fixed": false
+      },
+      {
+        "milestone": "Gifting campaign built",
+        "owner": "project-manager",
+        "dependsOn": "Brief",
+        "date": "2026-12-28",
+        "fixed": true
+      },
+      {
+        "milestone": "Arabic page review",
+        "owner": {
+          "person": "Layla, founder"
+        },
+        "dependsOn": "Draft pages",
+        "date": "2027-01-15",
+        "fixed": false
+      }
+    ],
+    "partFFirst14Days": [
+      {
+        "days": "1 to 3",
+        "output": "Contract confirmed; access requests sent",
+        "owner": "account-manager"
+      },
+      {
+        "days": "4 to 7",
+        "output": "Kickoff; baseline; tracking check",
+        "owner": "client-onboarding"
+      },
+      {
+        "days": "8 to 10",
+        "output": "Welcome flow fixed; Arabic checkout text",
+        "owner": "crm-email-specialist"
+      },
+      {
+        "days": "11 to 14",
+        "output": "First value: baseline dashboard, flow live",
+        "owner": "marketing-analyst"
+      }
+    ]
+  }
+}

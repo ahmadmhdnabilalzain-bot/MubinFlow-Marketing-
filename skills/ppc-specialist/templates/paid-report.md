@@ -3,39 +3,41 @@
 Use weekly (summary) or monthly (full report); same structure,
 different depth. The account manager prepares it for release to the
 client. Fill every field: a value, or "Not known:" and how it will be
-found, or "Not applicable:" and why.
+found, or "Not applicable:" and why. A repeated item (figure, change,
+test) gets every field on every item. The structure is the fenced block.
 
 ```
 # Paid report (`paid-report`)
 
 - Client: client name
-- Version: v<n>, YYYY-MM-DD
+- Version: v<whole number>, YYYY-MM-DD
 - Author: `ppc-specialist`
 - Status: draft | in review | changes requested | signed off | released
-- Built from: `paid-media-plan` v<n>, `measurement-plan` v<n>,
-  platform exports and the client's outcome records
+- Built from: `paid-media-plan` v<n>, `measurement-plan` v<n>
 - Reviews: `marketing-analyst`: agree | change | object, YYYY-MM-DD
 - Sign-off: `performance-lead`, YYYY-MM-DD
-- Release: who, YYYY-MM-DD, level <n> | standing release <name>
+- Release: one named person, YYYY-MM-DD, level <n>
 
 ## Headline
 - Three sentences: result against goal, what drove it, what happens
   next. Use the client's outcome, not clicks.
 
 ## Scorecard
-- Spend (AED), platform results, client-recorded results, cost per
-  result, return, against target and the previous period.
-- Source, window and attribution setting for each number.
+- For each figure (spend, results, cost per result, return): the value,
+  the target, the previous period, and the basis (source, window and
+  attribution setting).
+- What each figure means in AED against break-even.
 
 ## Reconciliation
-- Platform results against the client's records: gap (%), cause, and
-  the tolerance from the measurement pack's data-quality checklist.
+- Platform results, client records, and the gap (%).
+- Tolerance from the measurement pack's data-quality checklist.
+- Cause of the gap, and how outcomes reach the platform.
 
 ## What changed
-- Change log for the period: date, change, reason, effect so far.
+- For each change: date (YYYY-MM-DD), change, reason, effect so far.
 
 ## What we learned
-- Each test: hypothesis, result, confidence, decision. Say when a
+- For each test: hypothesis, result, confidence, decision. Say when a
   result is not decisive.
 
 ## Diagnosis
@@ -43,18 +45,19 @@ found, or "Not applicable:" and why.
   placement, audience or creative.
 
 ## Next period
-- Plan, budget (AED) and tests for the next period; targets.
+- Plan and budget (AED) by platform; targets; tests with their dates.
 
 ## Appendix
-- Platform tables by campaign; definitions; data-quality notes.
+- Platform tables by campaign, definitions and data-quality notes, or
+  "Not known:" and where to export them.
 
 ## Open items
 | Item | Owner | Due |
 | --- | --- | --- |
-| risk, decision or dependency | agent id or role | YYYY-MM-DD |
+| risk, decision or dependency | agent id, client or named person | date |
 
 ## Hand-off
 | To | What they do next | By |
 | --- | --- | --- |
-| `marketing-analyst` | use the reconciliation in the review | YYYY-MM-DD |
+| `marketing-analyst` | use the reconciliation in the review | date |
 ```

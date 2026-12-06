@@ -81,6 +81,11 @@ checked on 2026-12-06.
   carry the same headings; owned-channel row added to the allocation;
   numbers follow the measurement pack tolerances and sample formula.
 
+## Patch records
+
+- The stage 2 patch records for both examples were closed in the
+  examples or by adding template fields.
+
 ## What remains
 
 - Client figures in the worked examples are fictional assumptions,

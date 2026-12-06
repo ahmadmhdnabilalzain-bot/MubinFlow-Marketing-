@@ -1,0 +1,80 @@
+[
+  {
+    "path": "body.quarter.outcomes",
+    "example": "four outcomes",
+    "fixture": "three outcomes",
+    "why": "template: three, each with a number"
+  },
+  {
+    "path": "body.quarter.outcomes.tracked",
+    "example": "calls and bookings tracked",
+    "fixture": null,
+    "why": "no number; template allows three"
+  },
+  {
+    "path": "body.quarter.goal",
+    "example": "goal, binding limit, economics",
+    "fixture": null,
+    "why": "template has no field for them"
+  },
+  {
+    "path": "body.quarter.outcomes.date",
+    "example": "by 2027-06-12",
+    "fixture": "on each outcome",
+    "why": "template: a date on each outcome"
+  },
+  {
+    "path": "body.phaseFoundations.exitGate",
+    "example": "three conditions in one line",
+    "fixture": "split into three",
+    "why": "template: pass conditions"
+  },
+  {
+    "path": "body.phaseLaunch.exitGate",
+    "example": "two conditions in one line",
+    "fixture": "split into two",
+    "why": "template: pass conditions"
+  },
+  {
+    "path": "body.phaseLaunch.firstTests.sample",
+    "example": "no sample",
+    "fixture": "notKnown: not stated",
+    "why": "template: sample on each test"
+  },
+  {
+    "path": "body.phaseLaunch.firstTests.stopDate",
+    "example": "21 days; none for B",
+    "fixture": "notKnown",
+    "why": "a number of days is not a date"
+  },
+  {
+    "path": "body.phaseLaunch.firstTests.1.metric",
+    "example": "no metric",
+    "fixture": "not stated in the example",
+    "why": "template: a metric on each test"
+  },
+  {
+    "path": "body.calendarOverlay.events",
+    "example": "Eid on one of two days",
+    "fixture": "from and to span both days",
+    "why": "template: dates and status"
+  },
+  {
+    "path": "body.calendarOverlay.approvalLeadTime",
+    "example": "none, no regulated claims",
+    "fixture": "0 days",
+    "why": "template: lead time in days"
+  },
+  {
+    "path": "body.reviewRhythm",
+    "example": "fortnightly client update",
+    "fixture": null,
+    "why": "template names no field for it"
+  },
+  {
+    "path": "body.reviewRhythm.decisionRule",
+    "example": "one rule for both reviews",
+    "fixture": "same rule on each review",
+    "why": "template: a rule for each"
+  }
+]

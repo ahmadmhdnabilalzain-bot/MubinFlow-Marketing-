@@ -82,3 +82,11 @@ The review verdicts on the landing page build, QA report and copy
 deliverable go on the Reviews line of that document. The sitemap limit,
 the crawler fetch limit and the 16-month retention are held in `tools.md`
 with their sources.
+
+## Schema pass (2026-12-06)
+
+Examples closed against the stage 2 patch records: built-from lines carry
+artifacts and versions only; values typed as the templates ask; one
+target URL per cluster; change classes drawn from the template's list
+(which now includes indexing); each change row has its change set id,
+date and first read; each link won names the page it lifted.

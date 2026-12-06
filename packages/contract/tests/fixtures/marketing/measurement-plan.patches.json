@@ -1,0 +1,104 @@
+[
+  {
+    "path": "body.baselineAudit.faults.severity",
+    "example": "one severity for four faults",
+    "fixture": "same severity on each",
+    "why": "template: each fault with severity"
+  },
+  {
+    "path": "body.decisions.3.cadence",
+    "example": "quarterly",
+    "fixture": "monthly",
+    "why": "template lists weekly and monthly"
+  },
+  {
+    "path": "body.kpiMap.target",
+    "example": "at most AED 260",
+    "fixture": "260.00",
+    "why": "the bound word has no field"
+  },
+  {
+    "path": "body.kpiMap.3.target",
+    "example": "72% (fixture figure)",
+    "fixture": "72 percent",
+    "why": "the note has no field"
+  },
+  {
+    "path": "body.kpiMap.events",
+    "example": "booking log attendance, GA4",
+    "fixture": "empty list",
+    "why": "these are sources, not events"
+  },
+  {
+    "path": "body.events.list.3.test",
+    "example": "none for booking_confirmed",
+    "fixture": "test booking",
+    "why": "taken from the build list"
+  },
+  {
+    "path": "body.events.list.valueAed",
+    "example": "AED 0 and AED 650",
+    "fixture": "0.00 and 650.00",
+    "why": "typed as Money"
+  },
+  {
+    "path": "body.events.offline.undercount",
+    "example": "capture 40 to 60%",
+    "fixture": "undercount 40 to 60 percent",
+    "why": "template: expected undercount"
+  },
+  {
+    "path": "body.utmRules.linksCreatedBy",
+    "example": "nobody tags by hand",
+    "fixture": "links come from the register",
+    "why": "template: who creates links"
+  },
+  {
+    "path": "body.utmRules.example",
+    "example": "sah_dxb_lgn_meta_laser-hair_202701",
+    "fixture": null,
+    "why": "template has no field for it"
+  },
+  {
+    "path": "body.dataSources.sources.accountId",
+    "example": "held by Faisal, no id",
+    "fixture": "notKnown",
+    "why": "field is marketingKnown"
+  },
+  {
+    "path": "body.dataSources.sources.route",
+    "example": "scheduled pull, Data API",
+    "fixture": "api",
+    "why": "template: export or API"
+  },
+  {
+    "path": "body.dataSources.sources.3.lag",
+    "example": "no lag for the booking log",
+    "fixture": "notKnown: not stated",
+    "why": "template: a lag for each source"
+  },
+  {
+    "path": "body.dataSources.timeZone",
+    "example": "accounts set to Dubai time",
+    "fixture": "Gulf Standard Time",
+    "why": "template: time-zone rule"
+  },
+  {
+    "path": "body.consentPrivacy.personalDataRule",
+    "example": "rule and medical review",
+    "fixture": "first part only",
+    "why": "the review has no field"
+  },
+  {
+    "path": "body.consentPrivacy.medicalReview",
+    "example": "ad content goes to medical review",
+    "fixture": null,
+    "why": "template has no field for it"
+  },
+  {
+    "path": "body.buildList.verifiedBy",
+    "example": "Analyst, debug view; test booking",
+    "fixture": "marketing-analyst",
+    "why": "the method has no field"
+  }
+]

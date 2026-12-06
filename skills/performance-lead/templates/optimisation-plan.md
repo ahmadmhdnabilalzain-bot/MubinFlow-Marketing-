@@ -17,34 +17,38 @@ Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
   `paid-report` v<n>, `ranking-report` v<n>, `budget-allocation` v<n>
 
 ## Week and verdict
-- Week: date range in UAE time and the days excluded for lag.
+- Week: start and end dates (YYYY-MM-DD), UAE time.
+- Excluded days: the dates left out of rate reads, and why (lag).
 - Verdict: ahead | on track | behind | at risk, with the one number
   that decides it.
+- Main risk: one line.
 
 ## Reconciled position
-- Business-side result: orders, qualified leads or booked jobs, month
-  to date and last week, against the goal.
+- Business-side result: this week, last week and month to date, each a
+  count, against the goal.
 - Platform-claimed against business-side: the ratio and the measurement
   pack tolerance it is held against.
-- Deflated return by channel: a number per channel.
-- Month-end forecast: low, base and high, and the driver.
-- Pacing: ratio per channel and the cause of any ratio outside 0.85 to
-  1.10.
+- Deflated return: a number per channel, or "Not applicable:" and why.
+- Month-end forecast: low, base and high, the run rate and the driver.
+- Pacing: one line per channel: planned spend to date in AED, actual in
+  AED, the ratio, and the cause of a ratio outside 0.85 to 1.10.
 
 ## Channel status
-- One line per channel: green | amber | red against its guardrail,
-  spend in AED, cost per qualified result in AED, deflated return,
-  marginal return where known, learning state and last edit date.
+- One entry per channel, named as in the diagnoses, with: status
+  (green | amber | red), spend month to date in AED, daily budget in
+  AED or "Not applicable:", cost per qualified result in AED, deflated
+  return or "Not applicable:", marginal return or "Not known:", learning
+  state, and the date of the last edit (YYYY-MM-DD) or "Not applicable:".
 
 ## Diagnoses
-- One entry per red or persistent amber channel: the layer (tracking,
-  traffic, creative, offer, landing page, follow-up), the evidence and
-  the test that rules it in or out.
+- One entry per red or persistent amber channel, with: channel (named
+  as in the status), layer (tracking, traffic, creative, offer, landing
+  page, follow-up), evidence, and the test that rules it in or out.
 
 ## Decisions this week
 - At most three decisions, each with: the change (from what to what, by
-  how much), why (the number and the layer), owner and due date, the
-  metric and read date, and the reversal rule.
+  how much), why (the number and the layer), one owner (agent id), due
+  date, the metric, the read date (YYYY-MM-DD) and the reversal rule.
 
 ## Not changing
 - Items held and the reason: channels in learning, tests still reading,
@@ -57,13 +61,15 @@ Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
 
 ## Actions by specialist
 - One block per specialist (`seo-specialist`, `ppc-specialist`,
-  `cro-specialist`, `crm-email-specialist`): do this week (exact object,
-  exact edit, due date), do not touch, report back (metric, day,
-  format), dependencies.
+  `cro-specialist`, `crm-email-specialist`), each with four parts:
+  do this week (exact object, exact edit, due date), do not touch,
+  report back (metric, day, format) and dependencies. An empty part
+  says "Nothing to report".
 
 ## Message for the account manager
-- Three lines: verdict, what we are changing, what we need from the
-  client.
+- Verdict: one line.
+- Changing: one line.
+- Need: what we need from the client, one line.
 
 ## Open items
 | Item | Owner | Due |

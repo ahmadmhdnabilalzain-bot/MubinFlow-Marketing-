@@ -62,23 +62,23 @@ merged.
 
 Role packs:
 
-- `seo-specialist`: merged (reviewed at 7d6569c, aligned at ed9ba76)
-- `managing-director`: merged (reviewed at 10954f8, aligned at 8212b7d)
-- `account-manager`: merged (reviewed at f5ac1aa, aligned at f895f16)
-- `client-onboarding`: merged (reviewed at 1ecebae, aligned at 6342d56)
-- `marketing-strategist`: merged (reviewed at 0119c42, aligned at 3b774f2)
-- `project-manager`: merged (reviewed at 432dcad, aligned at c3be26b)
-- `operations-manager`: merged (reviewed at 1e0c790, aligned at 8d8d3a0)
-- `creative-director`: merged (reviewed at 6bbb149, aligned at 63cc194)
+- `seo-specialist`: merged (reviewed at 7d6569c, aligned at c17d7ef)
+- `managing-director`: merged (reviewed at 10954f8, aligned at 08d0ca2)
+- `account-manager`: merged (reviewed at f5ac1aa, aligned at 0e7b340)
+- `client-onboarding`: merged (reviewed at 1ecebae, aligned at 24904c4)
+- `marketing-strategist`: merged (reviewed at 0119c42, aligned at bb3929e)
+- `project-manager`: merged (reviewed at 432dcad, aligned at bcb1dea)
+- `operations-manager`: merged (reviewed at 1e0c790, aligned at ea1c17b)
+- `creative-director`: merged (reviewed at 6bbb149, aligned at 3785ee0)
 - `copywriter`: merged (reviewed at b9306af, aligned at e7738bb)
-- `graphic-designer`: merged (reviewed at 4142242, aligned at e4c8ab5)
-- `social-media-manager`: merged (reviewed at 529f656, aligned at d077c06)
-- `performance-lead`: merged (reviewed at 35344a1, aligned at a4c08fd)
-- `ppc-specialist`: merged (reviewed at 8f7c150, aligned at f08e147)
-- `cro-specialist`: merged (reviewed at 3a9f1b5, aligned at fd2f4f2)
-- `crm-email-specialist`: merged (reviewed at 17a9718, aligned at 4220f65)
-- `web-developer`: merged (reviewed at c0cd2fc, aligned at d85fb53)
-- `marketing-analyst`: merged (reviewed at 49634cb, aligned at 1663576)
+- `graphic-designer`: merged (reviewed at 4142242, aligned at ea5467e)
+- `social-media-manager`: merged (reviewed at 529f656, aligned at 8d1914a)
+- `performance-lead`: merged (reviewed at 35344a1, aligned at 5c2854a)
+- `ppc-specialist`: merged (reviewed at 8f7c150, aligned at 625c168)
+- `cro-specialist`: merged (reviewed at 3a9f1b5, aligned at 5c4a369)
+- `crm-email-specialist`: merged (reviewed at 17a9718, aligned at 5f3a199)
+- `web-developer`: merged (reviewed at c0cd2fc, aligned at ccc1be2)
+- `marketing-analyst`: merged (reviewed at 49634cb, aligned at 2119762)
 
 Shared packs:
 
@@ -90,7 +90,7 @@ Shared packs:
 - `video-production`: merged (reviewed at f236bb6, aligned at 0074584)
 - `industry-playbooks`: merged (reviewed at 8139f07, rewritten to the
   depth standard, reviewed again at d111447, fixed at 48fdd41)
-- `ai-search`: merged (reviewed at 8b484b3, aligned at 575ae18)
+- `ai-search`: merged (reviewed at 8b484b3, aligned at ca804f1)
 
 All 25 packs are merged and aligned to `docs/standards/hand-offs.md`.
 "aligned at" is the commit of the pack's alignment pass.

@@ -1,0 +1,31 @@
+[
+  {
+    "path": "body.timeline.reviewPoint",
+    "example": "with a go or stop on the search test",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "Review point: day 90, <YYYY-MM-DD>; no field",
+        "for the go or stop"
+      ]
+    }
+  },
+  {
+    "path": "body.governanceAndAiUse.contacts.agency.0.role",
+    "example": "`account-manager` daily",
+    "fixture": "daily",
+    "why": "Contacts: named person and role on each side"
+  },
+  {
+    "path": "body.governanceAndAiUse.meetingRhythm.who",
+    "example": null,
+    "fixture": "account-manager and the client contacts",
+    "why": "Meeting rhythm: who meets, how long, how often"
+  },
+  {
+    "path": "body.terms.exitHandoverDays",
+    "example": "exit handover within ten working days",
+    "fixture": 10,
+    "why": "exit handover in days"
+  }
+]

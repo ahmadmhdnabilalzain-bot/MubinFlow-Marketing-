@@ -4,12 +4,12 @@
 - Version: v1, 2027-04-14
 - Author: `creative-director`
 - Status: changes requested
-- Built from: `design-deliverable` v02 (asset c0207) and
+- Built from: `design-deliverable` v2 (asset c0207) and
   `creative-brief` v1 ("The technician has a name")
 
 ## Decision
 
-Decline. Asset id c0207, version v02, placement Instagram Reels,
+Decline. Asset id c0207, version v2, placement Instagram Reels,
 language Arabic.
 
 ## What works
@@ -48,7 +48,7 @@ his name on screen in the first second. It carries the idea; keep it.
    - Evidence: gaps between connected letters at 00:06.
    - Change wanted: remove tracking from the Arabic layer [S3].
    - Check: zoom to 200 per cent on the frame.
-5. **Risk (rights).** The music track is a trending sound.
+5. **Risk.** The music track is a trending sound.
    - Evidence: the source log has no licence line for it.
    - Change wanted: use a track from the platform's commercial music
      library and log it [S19][S20].
@@ -60,15 +60,16 @@ Source log incomplete: music missing. Other elements logged.
 
 ## Cultural line
 
-Arabic read by the Arabic copy lead on 14 April; no concerns. The
+Arabic read by the Arabic copy lead on 2027-04-14; no concerns. The
 "50% off" claim is an offer for the client to confirm; the account
-manager checks it with Khalid before release.
+manager checks it with Khalid, owner, before it is prepared for
+release.
 
 ## Open items
 
 | Item | Owner | Due |
 |---|---|---|
-| Fix issues 1 to 5, resubmit v03 | `graphic-designer` | 2027-04-16 |
+| Fix issues 1 to 5, resubmit v3 | `graphic-designer` | 2027-04-16 |
 | Confirm the offer with Khalid | `account-manager` | 2027-04-15 |
 
 ## Hand-off
@@ -76,6 +77,6 @@ manager checks it with Khalid before release.
 | To | What they do next | By |
 |---|---|---|
 | `graphic-designer` | Resubmit; limited re-review | 2027-04-16 |
-| `copywriter` | Re-check the Arabic line in v03 | 2027-04-16 |
-| `social-media-manager` | Hold the slot until v03 is signed off | 2027-04-16 |
-| `account-manager` | Informed; client-facing after v03 | 2027-04-16 |
+| `copywriter` | Re-check the Arabic line in v3 | 2027-04-16 |
+| `social-media-manager` | Hold the slot until v3 is signed off | 2027-04-16 |
+| `account-manager` | Informed; client-facing after v3 | 2027-04-16 |

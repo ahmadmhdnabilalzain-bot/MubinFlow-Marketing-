@@ -19,7 +19,7 @@ it will be found, or "Not applicable:" and why.
   `copy-deliverable` v<n> (also useful, not required)
 - Sign-off: `account-manager`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
-- Release: who, YYYY-MM-DD, level <n> | standing release name
+- Release: who, YYYY-MM-DD, level <n>, standing release name
 
 ## Purpose and personality
 Purpose in one sentence; three traits with "this, not that" pairs; the

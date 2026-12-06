@@ -19,41 +19,37 @@ The Marketing Analyst reads Reading and Tracking.
 
 ## Published posts
 
-| log id | calendar id | platform | planned | published |
-|---|---|---|---|---|
-
-Times as YYYY-MM-DD HH:MM Gulf Standard Time. Log id from the
-measurement pack's naming file. Write the row within one working day.
+- One bullet per post: `log id` (from the measurement pack's naming
+  file); calendar id; platform; planned YYYY-MM-DD HH:MM; published
+  YYYY-MM-DD HH:MM; method (native scheduler, tool name or by hand).
+  Gulf Standard Time. Write it within one working day.
 
 ## Content as published
 
 | log id | format and length | assets | caption languages |
 |---|---|---|---|
 
-Assets: file names by the naming file. Caption languages: ar, en or
-both; the caption text itself is kept with the asset.
+Format and length: reel or video in seconds, carousel or story set in
+slides. Assets: file names by the naming file. Caption languages: ar,
+en or both; the caption text is kept with the asset.
 
 ## Tracking
 
-- One bullet per log id: `log id`: UTM values (source, medium,
-  campaign, content) from the measurement pack's UTM file; the
-  link-in-bio slot number.
+- One bullet per log id: `log id`: the link, UTM values (source,
+  medium, campaign, content) from the measurement pack's UTM file, and
+  the link-in-bio slot number; or "Not applicable: no link".
 
 ## Sign-off and release
 
-| log id | sign-off | client approval | release |
-|---|---|---|---|
-
-Sign-off: agent id and date. Client approval: role, date, proof.
-Release: a person's role and date, or the standing release name.
+- One bullet per log id: sign-off (agent id, YYYY-MM-DD); client
+  approval (name, role, YYYY-MM-DD, where the proof is); release (level
+  and, where one covers the post, the standing release id).
 
 ## Checks
 
-| log id | 30-minute check | deviations |
-|---|---|---|
-
-Check: pass or fail, and what was fixed. Deviations from the approved
-version and who agreed.
+- One bullet per log id: 30-minute check, pass or fail, and what was
+  fixed; deviations from the approved version and who agreed (agent id
+  or named person with role), or "none".
 
 ## Reading
 

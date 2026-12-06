@@ -9,12 +9,13 @@
 - Release: Omar, 2026-12-14, level 1
 
 ## Scope and purpose
-- Change set id and class: CS-02; content, template and indexing, on
-  `rimalroastery.example` (Shopify).
-- Answers: findings F-03 (22,000 parameter URLs) and F-05 (category pages
-  without copy); clusters K-02 whole bean coffee uae, K-05 gift coffee box.
-- Planned launch: 2026-12-14, applied by `web-developer`.
-- Test or rollout: test on 70 product pages; the rest is a rollout.
+- Change set id: CS-02
+- Site: `rimalroastery.example`
+- Classes: content, template, robots, indexing
+- Answers: F-03, F-05, K-02, K-05
+- Planned launch: 2026-12-14
+- Applied by: `web-developer`
+- Test or rollout: test
 
 ## Changes
 | Id | Page | Change | Priority | Effort |
@@ -31,9 +32,10 @@
   Dubai"; K-02.
 - CR-01 body: none to a 150-word intro linking to the brewing guide;
   finding F-05.
-- CR-01 Arabic title on the paired page: English text to حبوب قهوة كاملة
-  محمصة طازجة في الإمارات | رمال (freshly roasted whole bean coffee in the
-  UAE | Rimal); K-02.
+- CR-01 Arabic title on the paired page /ar/collections/whole-bean-coffee:
+  "Whole Bean Coffee – Rimal Roastery" to حبوب قهوة كاملة محمصة طازجة في
+  الإمارات | رمال (freshly roasted whole bean coffee in the UAE | Rimal);
+  K-02.
 - CR-02 title: "Gift boxes" to "Coffee Gift Box Dubai and UAE | Rimal
   Roastery"; K-05.
 - CR-02 body: no dates to Eid and December delivery dates; K-05.
@@ -43,12 +45,16 @@
   finding F-03.
 
 ## Template rules
-- Product title pattern: product, roast, weight, brand; five rendered
-  samples reviewed; a name over 70 characters drops the weight first.
-- Product markup: name, images, brand, Offer with price in AED and stock
-  status, shipping; no star rating until real reviews display.
-- Edge cases: missing roast field uses the origin; Arabic products use
-  the Arabic name and the paired English URL.
+- Pattern: product title is product, roast, weight, brand.
+- Fields drawn on: product name, roast level, weight, brand field.
+- Samples: Ethiopia Guji Light Roast Coffee 250g | Rimal
+- Samples: Colombia Huila Medium Roast Coffee 1kg | Rimal
+- Samples: Brazil Santos Dark Roast Coffee 250g | Rimal
+- Samples: Rimal House Blend Medium Roast Coffee 500g | Rimal
+- Samples: Kenya AA Light Roast Coffee 250g | Rimal
+- Edge cases: a name over 70 characters drops the weight first.
+- Edge cases: a missing roast field uses the origin.
+- Edge cases: Arabic products use the Arabic name and the paired URL.
 
 ## Redirects
 | Old URL | New URL | Status | Reason |
@@ -59,18 +65,22 @@
 - /products/ethiopia-guji-250g: position 2 for its head term, good CTR.
 
 ## Checks and rollback
-- Checks: change-set review checklist, run by `seo-specialist` on
-  staging and again within an hour of launch.
-- Rollback: restore the theme file within an hour; `web-developer`
-  reverts titles if non-brand clicks fall 15 per cent below forecast
-  for two weeks with no external cause.
+- Checks: change-set review checklist, on staging and within an hour of
+  launch.
+- Checks run by: `seo-specialist`
+- Rollback: restore the theme file within an hour.
+- Rollback decided by: `performance-lead`
 
 ## Measurement
-- Metric: non-brand clicks to 70 changed product pages against 70
-  matched controls; window 2026-12-14 to 2027-01-25; the gifting peak
-  week is not read.
-- Decision rule: keep if the variant is above forecast and the interval
-  excludes zero; extend four weeks if inconclusive.
+- Metric and comparison set: non-brand clicks to 70 changed product
+  pages against 70 matched control pages.
+- Window: from 2026-12-14 to 2027-01-25
+- Excluded dates: 2026-12-21 to 2026-12-27, the gifting peak week
+- Keep if: variant clicks are above forecast and the interval excludes
+  zero.
+- Reverse if: non-brand clicks fall 15 per cent below forecast for two
+  weeks with no external cause.
+- If inconclusive: extend the window by four weeks.
 
 ## Open items
 | Item | Owner | Due |

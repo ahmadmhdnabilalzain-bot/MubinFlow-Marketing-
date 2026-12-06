@@ -1,0 +1,365 @@
+{
+  "_from": "skills/creative-director/examples/tharwa-creative-brief.md",
+  "envelope": {
+    "artifact": "creative-brief",
+    "client": {
+      "$lines": [
+        "Tharwa Advisory (fictional), Dubai free zone"
+      ]
+    },
+    "version": 1,
+    "date": "2026-12-08",
+    "author": "creative-director",
+    "status": "draft",
+    "builtFrom": [
+      {
+        "artifact": "marketing-strategy",
+        "version": 1
+      },
+      {
+        "artifact": "content-pillars",
+        "version": 1
+      },
+      {
+        "artifact": "work-request",
+        "version": 1
+      },
+      {
+        "artifact": "research-dossier",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Confirm the rule dates",
+        "owner": {
+          "person": "Hessa, managing partner"
+        },
+        "due": "2026-12-10"
+      },
+      {
+        "item": "Source link for each carousel",
+        "owner": "copywriter",
+        "due": "2026-12-11"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "copywriter",
+        "next": "Draft four carousels and the hero",
+        "by": "2026-12-11"
+      },
+      {
+        "to": "graphic-designer",
+        "next": "Build on the client brand kit",
+        "by": "2026-12-14"
+      }
+    ]
+  },
+  "body": {
+    "reference": {
+      "name": "Corporate tax, dated and plain",
+      "makers": [
+        "copywriter",
+        "graphic-designer"
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "due": "2026-12-14"
+        },
+        {
+          "round": 2,
+          "due": "2026-12-17"
+        }
+      ]
+    },
+    "objective": {
+      "objective": {
+        "$lines": [
+          "Raise qualified leads from 8 to 25 a month at no",
+          "more than AED 900 each (strategy goal). This brief",
+          "serves the first four weeks: generate 40",
+          "discovery-call requests from founders and finance",
+          "managers, at no more than AED 900 each."
+        ]
+      },
+      "metric": "qualified leads a month",
+      "target": {
+        "value": 25,
+        "unit": "count"
+      }
+    },
+    "audience": {
+      "description": {
+        "$lines": [
+          "Founders and finance managers at UAE companies with",
+          "at least AED 3 million turnover; English-first, some",
+          "owners prefer Arabic; they read LinkedIn on a phone",
+          "between meetings."
+        ]
+      },
+      "customerQuote": "I do not know what I am missing."
+    },
+    "tensionAndInsight": {
+      "tension": {
+        "$lines": [
+          "\"I want to be sure we are on top of corporate tax,",
+          "but I cannot tell whether my accountant is.\""
+        ]
+      },
+      "insight": {
+        "$lines": [
+          "the fear is not the tax; it is not knowing what they",
+          "do not know."
+        ]
+      }
+    },
+    "proposition": {
+      "proposition": {
+        "$lines": [
+          "Tharwa tells you what has changed, what it means for",
+          "your company, and by when."
+        ]
+      },
+      "proof": {
+        "$lines": [
+          "every post is dated and cites the official rule, and",
+          "the partner Hessa signs it."
+        ]
+      }
+    },
+    "toneAndVoice": {
+      "traits": [
+        "Direct",
+        "calm",
+        "exact"
+      ],
+      "sampleLine": {
+        "$lines": [
+          "From 1 July, check this one thing before you file."
+        ]
+      },
+      "languageMix": "both"
+    },
+    "deliverables": [
+      {
+        "assetId": "c0411",
+        "type": "car",
+        "placement": "Carousel wk 1",
+        "ratio": "4x5",
+        "language": "en",
+        "count": 1,
+        "owner": "copywriter",
+        "due": "2026-12-15"
+      },
+      {
+        "assetId": "c0412",
+        "type": "car",
+        "placement": "Carousel wk 2",
+        "ratio": "4x5",
+        "language": "en",
+        "count": 1,
+        "owner": "copywriter",
+        "due": "2026-12-22"
+      },
+      {
+        "assetId": "c0413",
+        "type": "car",
+        "placement": "Carousel wk 3",
+        "ratio": "4x5",
+        "language": "en",
+        "count": 1,
+        "owner": "copywriter",
+        "due": "2026-12-29"
+      },
+      {
+        "assetId": "c0414",
+        "type": "car",
+        "placement": "Carousel wk 4",
+        "ratio": "4x5",
+        "language": "en",
+        "count": 1,
+        "owner": "copywriter",
+        "due": "2027-01-05"
+      },
+      {
+        "assetId": "c0415",
+        "type": "img",
+        "placement": "Hero page",
+        "ratio": "16x9",
+        "language": "en+ar",
+        "count": 2,
+        "owner": "graphic-designer",
+        "due": "2026-12-16"
+      },
+      {
+        "assetId": "c0416",
+        "type": "img",
+        "placement": "Portrait",
+        "ratio": "4x5",
+        "language": "en",
+        "count": 1,
+        "owner": "graphic-designer",
+        "due": "2026-12-14"
+      }
+    ],
+    "mandatories": [
+      {
+        "$lines": [
+          "Every carousel states the rule's date and cites the",
+          "official source; no promise of a tax outcome (client",
+          "instruction, Hessa)."
+        ]
+      },
+      {
+        "$lines": [
+          "Tharwa logo, positive version, bottom right;",
+          "discovery-call link (brand kit)."
+        ]
+      },
+      {
+        "$lines": [
+          "Disclaimer line: \"General information, not advice",
+          "for your company.\" (client instruction, Hessa)."
+        ]
+      }
+    ],
+    "noGos": [
+      {
+        "$lines": [
+          "No claim that a company will pay less tax."
+        ]
+      },
+      {
+        "$lines": [
+          "No client names or case figures that identify a",
+          "client."
+        ]
+      },
+      {
+        "$lines": [
+          "No stock images of handshakes, skylines or",
+          "calculators."
+        ]
+      },
+      "No competitor comparison."
+    ],
+    "calendar": {
+      "launchDate": "2026-12-15",
+      "overlaps": {
+        "$lines": [
+          "No Ramadan overlap this wave (dates from the",
+          "uae-market pack, as estimates)."
+        ]
+      },
+      "approvalDate": "2026-12-10",
+      "shootDate": {
+        "notApplicable": "none"
+      }
+    },
+    "references": {
+      "onBrief": [
+        {
+          "reference": {
+            "$lines": [
+              "a dated regulatory bulletin with one big number per",
+              "card"
+            ]
+          },
+          "reason": {
+            "$lines": [
+              "calm and exact builds trust; alarm sells fear and",
+              "breaks the voice."
+            ]
+          }
+        },
+        {
+          "reference": "a clean newsletter masthead",
+          "reason": {
+            "$lines": [
+              "calm and exact builds trust; alarm sells fear and",
+              "breaks the voice."
+            ]
+          }
+        },
+        {
+          "reference": "a partner-signed note",
+          "reason": {
+            "$lines": [
+              "calm and exact builds trust; alarm sells fear and",
+              "breaks the voice."
+            ]
+          }
+        }
+      ],
+      "antiReferences": [
+        {
+          "reference": {
+            "$lines": [
+              "a tax-season \"countdown\" with red alarms"
+            ]
+          },
+          "reason": {
+            "$lines": [
+              "calm and exact builds trust; alarm sells fear and",
+              "breaks the voice."
+            ]
+          }
+        },
+        {
+          "reference": "a stock icon grid of coins",
+          "reason": {
+            "$lines": [
+              "calm and exact builds trust; alarm sells fear and",
+              "breaks the voice."
+            ]
+          }
+        }
+      ]
+    },
+    "success": {
+      "primaryMetric": "discovery calls per AED",
+      "target": {
+        "$lines": [
+          "40 calls at AED 900 or less each by 2027-01-12"
+        ]
+      },
+      "reviewCriteria": [
+        "brief-fit",
+        "hierarchy",
+        "legibility",
+        "voice",
+        "risk"
+      ]
+    },
+    "signOffPath": {
+      "order": [
+        "Copywriter and designer self-check",
+        "creative director signs off",
+        "Hessa gives technical approval",
+        {
+          "$lines": [
+            "the account manager signs off for client use"
+          ]
+        }
+      ],
+      "clientApproval": {
+        "who": "Hessa",
+        "by": "2026-12-10"
+      }
+    },
+    "budgetAndProductionNotes": {
+      "production": {
+        "$lines": [
+          "No shoot. Design in the client's brand kit. No AI",
+          "imagery. Fonts and icons from the logged open set.",
+          "Cap: AED 0 of external spend; the work sits inside",
+          "the retainer."
+        ]
+      },
+      "cap": "0.00"
+    }
+  }
+}

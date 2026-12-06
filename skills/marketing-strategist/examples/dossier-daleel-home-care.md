@@ -29,8 +29,11 @@ or `[judgment]` are planning values to confirm in week 1.
 ## Company and offer
 | Product | Price AED | Contribution AED |
 | --- | --- | --- |
-| One-off job | 290 | 122 (42% margin) |
-| Annual contract | 1,450 | 797.50 (55%, assumed) |
+| One-off job | 290 | 122 |
+| Annual contract | 1,450 | 797.50 |
+
+Margin (42 and 55 percent) is used as contribution [assumption: no per-job
+variable cost is given].
 
 - Capacity: 60 technicians, about 10 jobs each a month [assumed]; demand
   peaks April to September.
@@ -41,42 +44,51 @@ or `[judgment]` are planning values to confirm in week 1.
   rebook within 12 months. Weaknesses: no tracking, one inbox.
 
 ## Funnel baseline
-| Stage | Volume a month | Rate | Source | Grade |
-| --- | --- | --- | --- | --- |
-| Leads | about 826 | n/a | derived | inferred |
-| Lead to booked job | 380 | 46% | client | measured |
-| First job to rebook | 118 a year | 31% | client | measured |
+| Stage | Volume a month | Rate % | Source | Grade | Date |
+| --- | --- | --- | --- | --- | --- |
+| Leads | 826 | 100 | derived | inferred | 2026-12-06 |
+| Booked jobs | 380 | 46 | client records | measured | 2026-12-06 |
+|Rebooked within 12 months|118|31|client records|measured|2026-12-06|
 
-- Rebuilt from the dispatcher's spreadsheet (380 jobs) and the 46%
-  lead-to-job rate (380 / 0.46 = 826 leads); error margin plus or minus
-  15% because calls are not tracked.
+- Rebuilt from the dispatcher's spreadsheet (380 jobs) and the 46% lead-to-
+  job rate (380 / 0.46 = 826 leads); error margin plus or minus 15% because
+  calls are not tracked. The 118 rebookings are 31% of 380 first-time jobs,
+  per year.
 - Owned channels, last 90 days: Business Profile Abu Dhabi 4.6 (540
   reviews), Al Ain 4.1 (73); website quote form; Google Ads, one campaign.
 
 ## Market and demand
 - Served market: household air-conditioning, plumbing, electrical and
   cleaning jobs in Abu Dhabi and Al Ain. Top-down and bottom-up sizing
-  not made yet: Not known, to be built from provider counts on maps.
-- Search demand:
+  not made yet. Not known: to be built from provider counts on maps by
+  2026-12-23.
+- Search demand table:
 
-| Head term | Language | Monthly volume | Source |
-| --- | --- | --- | --- |
-| AC repair Abu Dhabi | English | range | Keyword Planner |
-| صيانة مكيفات أبوظبي | Arabic | range | Keyword Planner |
-| plumber Al Ain | English | range | Keyword Planner |
+| Head term | Language | Low | High | Source |
+| --- | --- | --- | --- | --- |
+|AC repair Abu Dhabi|English|Not known: export|Not known: export|Planner [S1]|
+|صيانة مكيفات أبوظبي|Arabic|Not known: export|Not known: export|Planner [S1]|
+|plumber Al Ain|English|Not known: export|Not known: export|Planner [S1]|
 
-  Volumes are ranges from the planner, to be exported in week 1 [S1].
-- Seasonality: index about 0.8 January to March, 1.0 April and 1.3 June
-  to August [assumed, from the dispatcher's spreadsheet].
+  Volumes are not known until the planner is exported on 2026-12-16; the
+  planner shows ranges and rounded values [S2].
+- Seasonality, index by month (1.0 is the average), assumed from the
+  dispatcher's spreadsheet and confirmed on 2026-12-16:
+
+| Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.8 | 0.8 | 0.9 | 1.0 | 1.2 | 1.3 | 1.4 | 1.3 | 1.2 | 0.9 | 0.6 | 0.6 |
+
+  Peak months: June to August.
 - Category trend: flat to growing with population [judgment].
 
 ## Audience
 | Segment | Size | Value AED | Evidence | Choice |
 | --- | --- | --- | --- | --- |
-| Villa households | Not known | 290 a job | calls | primary |
-| Apartment households | Not known | 290 a job | calls | secondary |
-| Small landlords | Not known | 1,450 a year | enquiries | contract |
-| Facility managers | Not known | Not known | none | excluded |
+| Villa households | Not known: interviews | 290 a job | calls | primary |
+| Apartment households | Not known: interviews | 290 a job | calls | secondary |
+|Small landlords|Not known: interviews|1,450 a year|enquiries|contract|
+|Facility managers|Not known: interviews|Not known: interviews|none|excluded|
 
 - Jobs to be done: when the air conditioning stops in summer, I want
   someone here today so I can sleep; when I own several flats, I want
@@ -95,17 +107,18 @@ or `[judgment]` are planning values to confirm in week 1.
 
 - Positioning map: speed (same hour to next week) against trust
   (reviews and contract); the open space is fast and contract-backed.
-- Share of search: Not known; brand terms read from Trends in week 1.
+- Share of search: Not known: brand terms read from Trends by 2026-12-16.
 - Live-ad themes: speed and price; review themes: punctuality and
   honest quotes. Search presence grid to be filled from the ad library.
 
 ## Keywords
-| Term | Language | Intent | Volume | Rivals | Page |
-| --- | --- | --- | --- | --- | --- |
-| AC repair near me | English | urgent | range | many | service page |
-| تصليح مكيفات | Arabic | urgent | range | few | Arabic page |
-| annual AC contract | English | compare | range | few | contract page |
+| Term | Language | Intent | Low | High | Rivals | Page |
+| --- | --- | --- | --- | --- | --- | --- |
+|AC repair|English|urgent|Not known: export|Not known: export|many|service|
+|تصليح مكيفات|Arabic|urgent|Not known: export|Not known: export|few|Arabic|
+|AC contract|English|compare|Not known: export|Not known: export|few|contract|
 
+- Volumes: Not known: found by the planner export on 2026-12-16.
 - Gaps: Arabic urgent terms with few rivals; Al Ain terms.
 - Negatives: jobs, salary, course, wholesale, DIY. Local modifiers:
   Khalifa City, Mussafah, Al Jimi. Seasonal: "before summer service".
@@ -125,13 +138,17 @@ or `[judgment]` are planning values to confirm in week 1.
   Al Ain reviews, contract offer, throttle rule.
 
 ## Claims limits
-- Allowed with proof: "same-day service" only if dispatch logs support
-  it; review ratings as shown on the profile.
+- Allowed with proof: "same-day service" only if dispatch logs support it;
+  review ratings as shown on the profile.
 - Restricted: guarantees or price promises beyond the written quote;
   promotions need a permit before they are advertised (see the
   [compliance](../../compliance/SKILL.md) pack, promotions file).
-- Route: compliance owner via the Account Manager; lead time about two
-  weeks [judgment]. Signed off by Khalid (the owner) for each claim.
+- Approval route: the regulator for promotion permits is the local
+  authority, the Abu Dhabi Department of Economic Development (confirm in
+  the compliance pack, promotions file); lead time about 14 days
+  [judgment].
+- Signed off by Khalid, owner, for each claim; the compliance owner is
+  Khalid, owner, with the Account Manager routing claims to him.
 
 ## Method and limits
 - Methods: Business Profile and review reading, spreadsheet rebuild,
@@ -143,9 +160,9 @@ or `[judgment]` are planning values to confirm in week 1.
 ## Open items
 | Item | Owner | Due |
 | --- | --- | --- |
-| Confirm jobs per technician | Khalid | 2026-12-16 |
+| Confirm jobs per technician | Khalid, owner | 2026-12-16 |
 | Export volume ranges, both languages | `marketing-strategist` | 2026-12-16 |
-| Log one week of call and reply times | Mariam | 2026-12-23 |
+| Log one week of call and reply times | Mariam, dispatcher | 2026-12-23 |
 | Interview eight customers | `marketing-strategist` | 2027-01-08 |
 
 ## Hand-off

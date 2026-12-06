@@ -1,0 +1,162 @@
+{
+  "_from": "skills/social-media-manager/examples/engagement-log-daleel.md",
+  "envelope": {
+    "artifact": "engagement-log",
+    "client": "Daleel Home Care",
+    "version": 1,
+    "date": "2027-04-18",
+    "author": "social-media-manager",
+    "status": "draft",
+    "builtFrom": [
+      {
+        "artifact": "community-rules",
+        "version": 2
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Add \"technician late\" to the complaint patterns",
+        "owner": "social-media-manager",
+        "due": "2027-04-19"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "Review the week's three escalations",
+        "by": "2027-04-19"
+      },
+      {
+        "to": "marketing-analyst",
+        "next": "Read the weekly summary",
+        "by": "2027-04-30"
+      }
+    ]
+  },
+  "body": {
+    "itemsHandled": [
+      {
+        "logId": "eng_dal_202704_088",
+        "received": "2027-04-14 19:20",
+        "platform": "instagram",
+        "type": "complaint",
+        "handler": "me"
+      },
+      {
+        "logId": "eng_dal_202704_091",
+        "received": "2027-04-15 08:05",
+        "platform": "instagram",
+        "type": "emergency",
+        "handler": "client-contact"
+      }
+    ],
+    "actionsAndResponses": [
+      {
+        "logId": "eng_dal_202704_088",
+        "action": [
+          "replied",
+          "escalated"
+        ],
+        "firstResponse": {
+          "value": 21,
+          "unit": "minutes"
+        },
+        "window": {
+          "value": 60,
+          "unit": "minutes"
+        }
+      },
+      {
+        "logId": "eng_dal_202704_091",
+        "action": [
+          "escalated"
+        ],
+        "firstResponse": {
+          "value": 4,
+          "unit": "minutes"
+        },
+        "window": {
+          "value": 15,
+          "unit": "minutes"
+        }
+      }
+    ],
+    "escalations": [
+      {
+        "logId": "eng_dal_202704_088",
+        "to": {
+          "person": "Mariam"
+        },
+        "route": "phone",
+        "time": "19:45",
+        "outcome": "visit 04-15 09:00"
+      },
+      {
+        "logId": "eng_dal_202704_091",
+        "to": {
+          "person": "Mariam"
+        },
+        "route": "alert, phone",
+        "time": "08:09",
+        "outcome": "call made"
+      }
+    ],
+    "weeklySummary": {
+      "perType": {
+        "notKnown": "The example gives no counts per type"
+      },
+      "perHandler": [
+        {
+          "handler": "machine",
+          "count": {
+            "value": 41,
+            "unit": "count"
+          }
+        },
+        {
+          "handler": "me",
+          "count": {
+            "value": 44,
+            "unit": "count"
+          }
+        },
+        {
+          "handler": "client-contact",
+          "count": {
+            "value": 9,
+            "unit": "count"
+          }
+        }
+      ],
+      "shareInsideWindow": {
+        "value": 91,
+        "unit": "percent"
+      },
+      "firstResponseMinutes": {
+        "median": {
+          "value": 14,
+          "unit": "minutes"
+        },
+        "p90": {
+          "value": 52,
+          "unit": "minutes"
+        }
+      },
+      "escalations": {
+        "number": {
+          "value": 3,
+          "unit": "count"
+        },
+        "levels": [
+          2,
+          3
+        ],
+        "averageResolution": {
+          "value": 20,
+          "unit": "hours"
+        }
+      }
+    }
+  }
+}

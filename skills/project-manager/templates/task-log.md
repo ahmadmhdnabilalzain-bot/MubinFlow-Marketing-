@@ -13,21 +13,24 @@ and who may make each move are in the
 # Task log (`task-log`)
 
 - Client: client name
-- Version: v<n>, YYYY-MM-DD, rows to YYYY-MM-DD
+- Version: v<n> (a whole number), YYYY-MM-DD
+- Rows to: YYYY-MM-DD
 - Author: `project-manager`
 - Status: draft | in review | released
 - Built from: `project-plan` v<n>
 
 ## Rows
-Table | task_id | artifact_id | owner | from | to | timestamp | reason |
-- task_id: the tracker id; artifact_id: an artifact id or none
-- owner: the agent doing the work, an agent id
-- from and to (the states): one of queued, in progress, in review, signed
-  off, delivered, blocked, cancelled
+Table one | n | task_id | artifact_id | owner | from | to |
+Table two | n | timestamp | reason |
+- n: the row number, the same in both tables; task_id: the tracker id;
+  artifact_id: an artifact id or none
+- owner: the agent doing the work, an agent id or `client`
+- from and to: one of queued, in progress, in review, signed off,
+  delivered, blocked, cancelled
 - timestamp: YYYY-MM-DD HH:MM, Gulf Standard Time
-- reason: blank on a normal forward move; mandatory on a backward move,
-  a block (blocker, blocker owner, next check date), a cancellation
-  (change id) and a correction
+- reason: a dash on a normal forward move; mandatory on a backward
+  move, a block (blocker, blocker owner, next check date YYYY-MM-DD), a
+  cancellation (change id) and a correction
 
 ## Open items
 | Item | Owner | Due |
@@ -38,6 +41,6 @@ Table | task_id | artifact_id | owner | from | to | timestamp | reason |
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `operations-manager` | Reads rework and cycle time weekly | YYYY-MM-DD |
+| `operations-manager` | Reads rework and cycle time | YYYY-MM-DD |
 | `marketing-analyst` | Takes the rows into delivery metrics | YYYY-MM-DD |
 ```

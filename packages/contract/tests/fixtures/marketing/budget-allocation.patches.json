@@ -1,0 +1,104 @@
+[
+  {
+    "path": "envelope.date",
+    "example": "2027-01-25",
+    "fixture": "2027-01-24",
+    "why": "client approval (01-24) is before the document"
+  },
+  {
+    "path": "envelope.clientApproval.role",
+    "example": "Layla (founder)",
+    "fixture": "name and role",
+    "why": "two fields in one line"
+  },
+  {
+    "path": "body.verdictAsk.decisions",
+    "example": "Layla, by 2027-02-03",
+    "fixture": "deadline only",
+    "why": "template has no field for who"
+  },
+  {
+    "path": "body.unitEconomics.priceBasis",
+    "example": "AED 138 average order, ex-VAT",
+    "fixture": "ex-vat",
+    "why": "the order value has no field"
+  },
+  {
+    "path": "body.unitEconomics.goalCheck.goalConversions",
+    "example": "goal in AED only",
+    "fixture": "notKnown",
+    "why": "template: goal in conversions"
+  },
+  {
+    "path": "body.allocation.channelLines.1.target",
+    "example": "no target",
+    "fixture": "notKnown",
+    "why": "template: a target on each line; field is marketingKnown"
+  },
+  {
+    "path": "body.allocation.channelLines.3.target",
+    "example": "no target",
+    "fixture": "notKnown",
+    "why": "same"
+  },
+  {
+    "path": "body.allocation.channelLines.1.ceiling",
+    "example": "capped, no ceiling given",
+    "fixture": "2500.00",
+    "why": "the line is capped at its amount"
+  },
+  {
+    "path": "body.allocation.channelLines.target",
+    "example": "Target ROAS 2.8; CPA 59.84",
+    "fixture": "ratio or Money",
+    "why": "typed as a quantity"
+  },
+  {
+    "path": "body.allocation.ownedChannels",
+    "example": "AED 0 and fees Not known",
+    "fixture": "spend 0.00 and pacing",
+    "why": "the fees note has no field"
+  },
+  {
+    "path": "body.allocation.testBudget.forecast",
+    "example": "forecast 3,000 to 10,000",
+    "fixture": null,
+    "why": "template has no field for it"
+  },
+  {
+    "path": "body.allocation.totalsCheck",
+    "example": "forecast totals in the check",
+    "fixture": null,
+    "why": "template has no field for them"
+  },
+  {
+    "path": "body.pacing.platformLimits.1.monthlyCap",
+    "example": "a weekly cap for Meta",
+    "fixture": "weekly cap in the monthly field",
+    "why": "no monthly cap given"
+  },
+  {
+    "path": "body.pacing.checkpoints.action",
+    "example": "act below 0.85 or above 1.10",
+    "fixture": "act",
+    "why": "the example names no action"
+  },
+  {
+    "path": "body.measurementCounting.reconciliation",
+    "example": "January ratio 1.41 note",
+    "fixture": null,
+    "why": "template has no field for it"
+  },
+  {
+    "path": "body.seasonalCapacity.calendar",
+    "example": "Eid on one of two days",
+    "fixture": "the first day",
+    "why": "type is one date"
+  },
+  {
+    "path": "body.seasonalCapacity.preEid",
+    "example": "pre-Eid lift of 25 per cent",
+    "fixture": null,
+    "why": "template has no field for it"
+  }
+]

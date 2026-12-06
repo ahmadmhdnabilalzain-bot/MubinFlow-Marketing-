@@ -1,0 +1,110 @@
+[
+  {
+    "path": "envelope.version",
+    "example": "v1.0",
+    "fixture": "1",
+    "why": "The version is a whole number; the changeLog keeps v1.0."
+  },
+  {
+    "path": "envelope.builtFrom",
+    "example": "three past capacity days in the dispatch spreadsheet and",
+    "fixture": null,
+    "why": "Plain words with no artifact id and version."
+  },
+  {
+    "path": "envelope.handOff.0",
+    "example": "To: all roles; By: 2026-12-07; ppc-specialist runs it",
+    "fixture": null,
+    "why": "all roles is not an agent id; the row is left out."
+  },
+  {
+    "path": "envelope.handOff.1.by",
+    "example": "on event",
+    "fixture": "no by date",
+    "why": "A date field written as words; by is optional."
+  },
+  {
+    "path": "body.identity",
+    "example": "Identity as a block of labelled lines in a fence",
+    "fixture": "each label a field",
+    "why": "A fenced block in the example, fields in the template."
+  },
+  {
+    "path": "body.identity.appliesTo",
+    "example": "Applies to: ... Not to Google Business Profile or organic.",
+    "fixture": "appliesTo and doesNotApplyTo apart",
+    "why": "Two fields joined in one line."
+  },
+  {
+    "path": "body.triggerAndInputs",
+    "example": "Trigger: ... Inputs: paid-media-plan, the dispatch",
+    "fixture": "trigger apart; inputs a list",
+    "why": "Two fields joined in one paragraph; inputs mix ids and words."
+  },
+  {
+    "path": "body.roles",
+    "example": "four bullets: dispatcher, PPC agent, Operations Manager,",
+    "fixture": "does, signsOff, releases, told",
+    "why": "The template's four parts; the bullets are mapped to them."
+  },
+  {
+    "path": "body.toolsAndAccess",
+    "example": "one paragraph of tools with access in brackets",
+    "fixture": "four rows",
+    "why": "A table in the template, prose in the example."
+  },
+  {
+    "path": "body.toolsAndAccess.*",
+    "example": "no account type or permission for three tools",
+    "fixture": "Not stated in the example",
+    "why": "The template asks for both on each tool."
+  },
+  {
+    "path": "body.steps.*",
+    "example": "numbered step with the done-condition in italics",
+    "fixture": "action and doneWhen apart",
+    "why": "Two fields joined in one line."
+  },
+  {
+    "path": "body.steps",
+    "example": "eight steps",
+    "fixture": "eight rows",
+    "why": "Within seven to fifteen; line breaks in step 4 joined."
+  },
+  {
+    "path": "body.qualityGate",
+    "example": "one sentence of what is checked",
+    "fixture": "checked kept; by, evidence, failAction, checklist Not stated",
+    "why": "The template names five parts; the example gives one."
+  },
+  {
+    "path": "body.failureModes",
+    "example": "three bullets of cause, sign and response in one line",
+    "fixture": "three rows of three parts",
+    "why": "Several fields joined in one line."
+  },
+  {
+    "path": "body.failureModes.2.howToSpot",
+    "example": "no sign given",
+    "fixture": "Not stated in the example",
+    "why": "The template asks how to spot it."
+  },
+  {
+    "path": "body.outputsAndRecords",
+    "example": "Output: the capacity log (fields: ...). Kept for 12 months",
+    "fixture": "artifact, storedAt, logged, retention apart",
+    "why": "Several fields joined in one paragraph."
+  },
+  {
+    "path": "body.timeAndServiceLevel",
+    "example": "Each check takes 10 minutes. Response ... within 30 minutes",
+    "fixture": "effort and longestWait",
+    "why": "Two fields in one paragraph; minutes kept as text."
+  },
+  {
+    "path": "body.testRecord",
+    "example": "2026-12-06: the project manager followed steps 1 to 5 ...",
+    "fixture": "testedBy, date, asked, fixed apart",
+    "why": "Several fields joined in one line."
+  }
+]

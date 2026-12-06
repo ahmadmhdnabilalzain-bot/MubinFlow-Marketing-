@@ -53,3 +53,7 @@ See the commit for results of `validate-pack` and `check-lines`.
   channel table with figure source, learnings with a null result,
   recommendations with owner, cost, effect, deadline and client
   decision, and next-month lists.
+- Examples pass: every field a template names has a value in every
+  example row (or "Not known:" and how it is found); owners are agent ids
+  or named people with roles; dates are YYYY-MM-DD; the measurement plan
+  decision cadence allows quarterly.

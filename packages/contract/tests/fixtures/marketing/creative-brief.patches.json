@@ -1,0 +1,124 @@
+[
+  {
+    "path": "body.reference.assets",
+    "example": {
+      "$lines": [
+        "Assets: a LinkedIn carousel series and a",
+        "landing-page hero."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template's reference is the name, the makers and",
+        "the due date per round; it has no assets"
+      ]
+    }
+  },
+  {
+    "path": "body.objective.metric",
+    "example": {
+      "$lines": [
+        "Raise qualified leads from 8 to 25 a month ..."
+      ]
+    },
+    "fixture": "qualified leads a month",
+    "why": {
+      "$lines": [
+        "the metric is not on a line of its own"
+      ]
+    }
+  },
+  {
+    "path": "body.objective.target",
+    "example": "from 8 to 25 a month",
+    "fixture": {
+      "value": 25,
+      "unit": "count"
+    },
+    "why": {
+      "$lines": [
+        "the target is not on a line of its own: the template",
+        "asks for it as a number"
+      ]
+    }
+  },
+  {
+    "path": "body.toneAndVoice.languageMix",
+    "example": {
+      "$lines": [
+        "English first; an Arabic version of the landing hero",
+        "for owners who prefer Arabic"
+      ]
+    },
+    "fixture": "both",
+    "why": {
+      "$lines": [
+        "the template asks for one of Arabic, English, both"
+      ]
+    }
+  },
+  {
+    "path": "body.deliverables.*",
+    "example": {
+      "$lines": [
+        "Carousels are 1080x1350 px, six cards. ... Hessa's",
+        "portrait is the existing photograph."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for notes under the table"
+      ]
+    }
+  },
+  {
+    "path": "body.references.*.reason",
+    "example": {
+      "$lines": [
+        "Reason: calm and exact builds trust; alarm sells",
+        "fear and breaks the voice."
+      ]
+    },
+    "fixture": "the same line on every row",
+    "why": {
+      "$lines": [
+        "the template asks one line of reason each"
+      ]
+    }
+  },
+  {
+    "path": "body.success.guardrail",
+    "example": {
+      "$lines": [
+        "Guardrail: no corrections needed after publication."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for a guardrail"
+      ]
+    }
+  },
+  {
+    "path": "body.success.reviewCriteria",
+    "example": {
+      "$lines": [
+        "hierarchy (the date and the action first),",
+        "legibility on a phone"
+      ]
+    },
+    "fixture": [
+      "hierarchy",
+      "legibility"
+    ],
+    "why": {
+      "$lines": [
+        "the template lists the criteria from the critique",
+        "order; the words in brackets have no field"
+      ]
+    }
+  }
+]

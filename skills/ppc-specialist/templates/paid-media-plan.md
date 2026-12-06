@@ -3,13 +3,14 @@
 Use with the [plan playbook](../playbooks/paid-media-plan.md). The plan
 stays inside the agency; the performance lead signs it off. Fill every
 field: a value, or "Not known:" and how it will be found, or "Not
-applicable:" and why. The structure is the fenced block.
+applicable:" and why. A repeated item (platform, campaign, scenario)
+gets every field on every item. The structure is the fenced block.
 
 ```
 # Paid media plan (`paid-media-plan`)
 
 - Client: client name
-- Version: v<n>, YYYY-MM-DD
+- Version: v<whole number>, YYYY-MM-DD
 - Author: `ppc-specialist`
 - Status: draft | in review | changes requested | signed off
 - Built from: `budget-allocation` v<n>, `marketing-strategy` v<n>,
@@ -18,69 +19,84 @@ applicable:" and why. The structure is the fenced block.
 - Sign-off: `performance-lead`, YYYY-MM-DD
 
 ## Objective and break-even
-- Goal: the number, the date and the stage the client pays for.
-- Contribution: AED per order or per lead, and the source of the costs.
-- Break-even: cost (AED) and return, on contribution (measurement pack).
-- Targets: cost (AED) per stage and target return, above break-even.
-- Goal against budget: results needed, spend needed (AED), verdict.
+- Goal: the number; the date (YYYY-MM-DD); the stage the client pays for.
+- Contribution: AED per order or lead, and where the costs come from.
+- Break-even cost: AED per result, with the basis (per buyer, per lead).
+- Break-even return: return on ad spend, or "Not applicable:" and why.
+- Target cost: AED for each stage (lead, booked, attended, purchase).
+- Target return: above break-even, or "Not applicable:" and why.
+- Results needed: count of results the goal needs a month.
+- Spend needed: AED a month to buy them at the target cost.
+- Verdict: enough budget, tight, or short, and what follows.
 
 ## Platform choice
-- One line per platform: role, share of budget (%), reason.
-- Platforms left out: one line each with the reason.
+- For each platform: role (search, social, video, display); share of
+  budget (%); amount (AED a month); the reason.
+- Platforms left out: each with the reason.
 
 ## Structure
-- One line per campaign: name, objective, bid strategy, language,
-  location, daily budget (AED), expected conversions a month against
-  the learning volume in the bidding framework.
+- For each campaign: name (measurement pack pattern); objective; bid
+  strategy and target; language; location; daily budget (AED);
+  expected conversions a month against the bidding framework volume.
+- Campaigns held back: each with what releases it.
 
 ## Audiences
-- Prospecting audiences per platform, with size where the platform says.
-- Retargeting windows in days; exclusions.
-- Customer lists: count with consent on record, and the consent basis.
+- Prospecting: platform, audience, size where the platform states it.
+- Retargeting: platform, source, window in days.
+- Exclusions: who is left out.
+- Customer lists: count with consent on record, and the basis.
 
 ## Creative and offer
-- Offer and call to action per campaign; language of each ad.
-- Sizes: formats and sizes needed per platform (platform-specs pack).
+- Offer: what the client sells in the ad.
+- Call to action: the one action asked of the viewer.
+- Ad languages: each language, by platform.
+- Sizes: formats and sizes per platform (platform-specs pack).
 - Placements: automatic, or the list, per campaign.
-- Claims that need the client's approval, and who gives it.
+- Claims needing client approval: each claim, and who approves it.
 
 ## Budget and pacing
-- Monthly, weekly and daily budget (AED) by platform and funnel stage.
-- Seasonal shape: Ramadan, summer, sales events, with dates.
-- Test reserve: % and AED.
+- Monthly, weekly and daily budget (AED).
+- Seasonal shape: each period, its dates, and what changes.
+- Test reserve: % and AED a month.
 
 ## Forecast
-- Low, base and high: spend, clicks, leads or orders, cost, return.
-- Assumptions and the basis of each.
+- For low, base and high: spend (AED), clicks, results, cost per
+  result (AED), return; one line saying what the scenario assumes.
+- Assumptions: each, with its basis.
+- Base against the cap: what it means for the target.
 
 ## Tracking and attribution
-- Events counted, primary actions, windows, offline import, server-side.
-- Owner and test date (YYYY-MM-DD) for each tracking item.
+- Current state: what is counted today.
+- Primary actions: each action marked primary, per platform.
+- Items: each tracking item, its owner and its test date (YYYY-MM-DD).
+- Attribution: setting and window per platform.
 
 ## Policy and approvals
-- Sector rules that apply, permits or licence numbers needed, who holds
-  them, and what stops launch.
+- Sector rules that apply.
+- Permit or approval needed: what, number, and who holds it.
+- Stops: what blocks launch.
 
 ## Guardrails
-- Monthly cap, daily cap and per-campaign caps (AED).
-- Largest single change for budget and bid (%), and whose release is
-  needed above them.
+- Monthly cap, daily cap, per-campaign cap (AED).
+- Largest single change: budget (%), bid or target (%); how often.
+- Above them: who signs off and who releases.
 
 ## Test plan
-- Hypotheses in priority order, each with its `experiment-plan` id.
+- For each test: hypothesis, `experiment-plan` id and version (or "Not
+  known:" and who writes it).
 
 ## Reporting rhythm
-- What goes to whom, and when; the report template used.
+- For each report: what, to whom, how often or by which date.
 
 ## Open items
 | Item | Owner | Due |
 | --- | --- | --- |
-| risk, decision or dependency | agent id or role | YYYY-MM-DD |
+| risk, decision or dependency | agent id, client or named person | date |
 
 ## Hand-off
 | To | What they do next | By |
 | --- | --- | --- |
-| `graphic-designer` | read Sizes, Placements and Offer | YYYY-MM-DD |
-| `copywriter` | read Offer and languages | YYYY-MM-DD |
-| `marketing-analyst` | build the tracking items | YYYY-MM-DD |
+| `graphic-designer` | read Sizes, Placements and Offer | date |
+| `copywriter` | read Offer, Call to action, Ad languages | date |
+| `marketing-analyst` | build the Items under Tracking | date |
 ```

@@ -1,0 +1,99 @@
+[
+  {
+    "path": "body.*.logId",
+    "example": "pub_031, pub_034",
+    "fixture": "pub_dal_202704_031, pub_dal_202704_034",
+    "why": "the example states the full ids and uses them in every other table"
+  },
+  {
+    "path": "body.publishedPosts.*.planned and published",
+    "example": "04-14 19:00",
+    "fixture": "2027-04-14 19:00",
+    "why": "the example gives no year in the table; its note says 2027"
+  },
+  {
+    "path": "body.publishedPosts",
+    "example": {
+      "$lines": [
+        "Both on @daleelhome. The first went out by the native scheduler;",
+        "..."
+      ]
+    },
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.contentAsPublished.*.formatAndLength",
+    "example": "reel, 27 s; carousel, 5",
+    "fixture": "format and a measure: 27 seconds, 5 slides",
+    "why": "joins format and length in one cell; slides is not a listed unit"
+  },
+  {
+    "path": "body.contentAsPublished",
+    "example": {
+      "$lines": [
+        "The first caption has an Arabic first paragraph ... Alt text is",
+        "present on both."
+      ]
+    },
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.tracking.0",
+    "example": "daleelhome.example/ac-drip",
+    "fixture": null,
+    "why": "the template has no field for the link"
+  },
+  {
+    "path": "body.signOffAndRelease.*.signOff.date",
+    "example": "04-12",
+    "fixture": "2027-04-12",
+    "why": "no year in the cell"
+  },
+  {
+    "path": "body.signOffAndRelease.*.clientApproval",
+    "example": "Mariam, 04-12",
+    "fixture": {
+      "$lines": [
+        "role \"Mariam\", date with year, proof from the note below the",
+        "table"
+      ]
+    },
+    "why": {
+      "$lines": [
+        "the template asks role, date and proof; the example gives a name",
+        "and puts the proof in a note"
+      ]
+    }
+  },
+  {
+    "path": "body.signOffAndRelease.*.release",
+    "example": "standing",
+    "fixture": "standingRelease dal_cal_202704",
+    "why": "the note below the table names the standing release"
+  },
+  {
+    "path": "body.checks.1.thirtyMinuteCheck",
+    "example": "fixed",
+    "fixture": {
+      "$lines": [
+        "result fail, fixed \"Urdu line added; the edit went live at",
+        "13:25\""
+      ]
+    },
+    "why": "the template allows pass or fail and what was fixed"
+  },
+  {
+    "path": "body.checks.1.deviations",
+    "example": "Urdu line missing",
+    "fixture": "what, and agreedBy Mariam from the note",
+    "why": "the template asks who agreed"
+  },
+  {
+    "path": "body.reading.*",
+    "example": "14,900",
+    "fixture": "a count measure of 14900",
+    "why": "typed as a number"
+  }
+]

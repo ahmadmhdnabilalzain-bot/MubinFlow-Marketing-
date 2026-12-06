@@ -11,26 +11,30 @@
 ## Account summary
 
 Home maintenance in Abu Dhabi and Al Ain. Services: Google Ads, Business Profile
-management, landing pages, WhatsApp lead handling. Start September; 12 month
-term; fee AED 14,500 a month; media AED 18,000 a month; renewal 2026-08-31.
-Team: Account Manager, Performance Lead, Web Developer. The client says: "We
-want the phone to ring and the dispatcher not to drown."
+management, landing pages, WhatsApp lead handling. Start date: 2025-09-01. Term:
+12 months. Fee: AED 14,500 a month. Media budget: AED 18,000 a month. Renewal
+date: 2026-08-31. Team: `account-manager`, `performance-lead`, `web-developer`.
+The client says: "We want the phone to ring and the dispatcher not to drown."
 
 ## Goals and results
 
-- Booked jobs a month (primary): baseline 380, target 600 by end of summer,
+- Booked jobs a month (primary): target 600 by end of summer; baseline 380;
   actual 512; on track.
-- Cost per booked job: limit AED 45, actual AED 41; on track.
-- New annual contracts (secondary): target 120 in the year, actual 58 after 8
-  months; behind (97 needed on this pace).
+- Cost per booked job (primary): target at most AED 45; baseline Not known:
+  calls were untracked at the start, so the brief's baseline is set after a
+  month of call tracking; actual AED 41; on track.
+- New annual contracts (secondary): target 120 in the year; baseline 0 new at
+  the start of the engagement; actual 58 after 8 months; behind (97 needed on
+  this pace).
 
 ## Health
 
-Total 74, amber (previous totals 71, 76). Results 14: the primary goal is on
-track and the cost target is met, so 14 under the tie-break. Relationship 12:
-the owner is the only sponsor. Responsiveness 16: median approval 1.5 days
-against 1. Payment 20: paid on time. Satisfaction 12: the owner's pulse, 8 of
-10. Weakest: relationship. Churn signal: single thread, noted 2026-04-20.
+Total 74, amber. Last three monthly totals: 76 on 2026-03-31, 71 on 2026-04-30,
+74 on 2026-05-02. Results 14: the primary goal is on track and the cost target
+is met, so 14 under the tie-break. Relationship 12: the owner is the only
+sponsor. Responsiveness 16: median approval 1.5 days against 1. Payment 20: paid
+on time. Satisfaction 12: the owner's pulse, 8 of 10. Weakest dimension:
+relationship. Churn signal: single thread, noted 2026-04-20.
 
 ## Stakeholders
 
@@ -40,43 +44,49 @@ against 1. Payment 20: paid on time. Satisfaction 12: the owner's pulse, 8 of
 
 ## Commercial position
 
-Invoiced 8 months, none overdue. Effective hourly rate 6 percent below target
-after three absorbed requests (Urdu page tweaks, 9 hours). Account margin 3
-points under target. Pending change orders: none.
+Invoiced AED 116,000 (8 months at AED 14,500); paid AED 116,000; overdue days
+0. Effective hourly rate 6 percent below target. Absorbed hours: 9 a month (Urdu
+page tweaks). Account margin: 3 percentage points under target. Pending change
+orders: none.
 
 ## Growth
 
-- Annual contract push: offer page and WhatsApp follow-up for first-time
-  customers. Trigger: 31 percent repeat rate against a 120 contract goal. Case:
-  40 extra contracts at AED 1,450 is AED 58,000 revenue, about AED 31,900
-  contribution at the 55 per cent contract margin. Cost AED 6,000. Probability
-  medium [judgment]. Raise 2026-05-12.
-- Al Ain review programme: AED 2,500 a month for three months; case is Al Ain
-  rating 4.1 against 4.6 in Abu Dhabi. Probability medium [judgment]. Raise
-  2026-05-12.
-- Urdu and Hindi page variants: AED 3,800 as a `change-order`. Raise 2026-06-01.
+- Annual contract push (offer page and WhatsApp follow-up for first-time
+  customers). Trigger: 31 percent repeat rate against a 120 contract goal. Goal
+  metric case: 40 extra contracts. Contribution: about AED 31,900 a year (40
+  contracts at AED 1,450 is AED 58,000 revenue, at the 55 per cent contract
+  margin). Cost: AED 6,000. Probability: medium. Raise: 2026-05-12.
+- Al Ain review programme (request flow after each job). Trigger: Al Ain rating
+  4.1 against 4.6 in Abu Dhabi. Goal metric case: rating to 4.4. Contribution:
+  Not known: the bookings lift is measured after 60 days, by `marketing-analyst`
+  on 2026-07-12. Cost: AED 7,500 (AED 2,500 a month for three months).
+  Probability: medium. Raise: 2026-05-12.
+- Urdu and Hindi page variants. Trigger: three absorbed requests. Goal metric
+  case: bookings from Urdu and Hindi speakers. Contribution: Not known: needs
+  call tracking by language, set up by `marketing-analyst` by 2026-06-30. Cost:
+  AED 3,800 as a change order. Probability: low. Raise: 2026-06-01.
 - Stop rule check: the primary goal is at 85 percent of target and health is 74,
-  so growth offers go ahead; a diagnostic only would apply below 90 percent of
-  target or below 60 health.
+  so growth offers go ahead; below 90 percent of target or below 60 health a
+  diagnostic is the only offer.
 
 ## Next quarter
 
 Stop: absorbing tweak requests without a note. Start: the offer page and a
-second contact. Continue: the weekly update and the bookings cap (the
-Performance Lead pauses new bids when open jobs exceed 140). Renewal review
-2026-05-02, 120 days before renewal; proof pack of the bookings curve, cost per
-job and review growth; trade a two-year term for a fixed fee and a
-contract-growth bonus, no bare discount.
+second client contact. Continue: the weekly update and the bookings cap (the
+`performance-lead` pauses new bids when open jobs exceed 140). Renewal proof
+pack: the bookings curve, cost per job and review growth. Renewal review date:
+2026-05-03, 120 days before renewal. Trade: a two-year term for a fixed fee and
+a contract-growth bonus; no bare discount.
 
 ## Open items
 
 | Item | Owner | Due |
 |---|---|---|
-| Risk: single sponsor; add a second contact | Account Manager | 2026-06-30 |
-| Offer page live | Performance Lead | 2026-07-15 |
-| Agree the cap rule in writing with Khalid | Account Manager | 2026-06-20 |
-| Sign off AED 6,000 growth offer and reviews | Managing Director | 2026-05-09 |
-| Client approval of the offer page and cap rule | Khalid | 2026-06-20 |
+| Risk: single sponsor; add contact | `account-manager` | 2026-06-30 |
+| Offer page live | `performance-lead` | 2026-07-15 |
+| Agree cap rule in writing | `account-manager` | 2026-06-20 |
+| Sign off AED 6,000 growth offer | `managing-director` | 2026-05-09 |
+| Approve offer page and cap rule | Khalid, owner | 2026-06-20 |
 
 ## Hand-off
 

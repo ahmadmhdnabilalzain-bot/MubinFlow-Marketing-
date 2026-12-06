@@ -1,0 +1,170 @@
+import { z } from "zod";
+import { IsoDate, Money, text } from "./primitives";
+import {
+  MarketingAgentId,
+} from "./marketing-org";
+import {
+  MarketingMeasure,
+  MarketingOwner,
+  MarketingPeriod,
+  MarketingQuantity,
+  MarketingWeekday,
+  marketingKnown,
+  marketingProse,
+  marketingSection,
+  marketingTable,
+} from "./marketing-fields";
+import { MarketingRange, marketingTextList } from "./marketing-fields-b2";
+import { marketingArtifact } from "./marketing-envelope";
+
+const EventName = z.string().regex(/^[a-z][a-z0-9_]*$/);
+
+const BaselineFigure = z.strictObject({
+  figure: text(1, 160),
+  source: text(1, 160),
+  window: z.strictObject({ from: MarketingPeriod, to: MarketingPeriod }),
+  value: MarketingMeasure,
+});
+
+const Fault = z.strictObject({
+  fault: text(1, 300),
+  severity: text(1, 200),
+});
+
+const BaselineAudit = marketingSection({
+  baseline: marketingTable(BaselineFigure, { min: 1 }),
+  measurableToday: marketingTextList(),
+  faults: marketingTable(Fault),
+  reporting: z.strictObject({
+    currency: z.literal("AED"),
+    timeZone: z.literal("Gulf Standard Time"),
+    weekStart: MarketingWeekday,
+  }),
+});
+
+const Decision = z.strictObject({
+  decision: text(1, 200),
+  owner: MarketingOwner,
+  cadence: z.enum(["weekly", "monthly"]),
+});
+
+const Kpi = z.strictObject({
+  kpi: text(1, 160),
+  kind: z.enum(["outcome", "driver", "diagnostic"]),
+  events: z.array(EventName),
+  dataSource: text(1, 200),
+  target: marketingKnown(MarketingQuantity),
+  basis: z.enum(["client-goal", "history", "benchmark"]),
+});
+
+const TrackedEvent = z.strictObject({
+  event: EventName,
+  trigger: text(1, 200),
+  parameters: z.array(text(1, 60)),
+  keyEvent: z.boolean(),
+  valueAed: Money,
+  builder: MarketingOwner,
+  test: text(1, 200),
+});
+
+const Events = marketingSection({
+  expected: marketingProse(800),
+  list: marketingTable(TrackedEvent, { min: 1 }),
+  offline: z.strictObject({
+    captureRoute: marketingProse(600),
+    undercount: MarketingRange,
+  }),
+});
+
+const UtmRules = marketingSection({
+  allowedValues: marketingTable(z.strictObject({
+    parameter: text(1, 60),
+    values: marketingTextList(60),
+  }), { min: 1 }),
+  caseRule: text(1, 120),
+  linksCreatedBy: text(1, 200),
+  registerLocation: text(1, 200),
+});
+
+const Source = z.strictObject({
+  source: text(1, 120),
+  accountId: marketingKnown(text(1, 120)),
+  route: z.enum(["export", "api"]),
+  refresh: text(1, 60),
+  lag: marketingKnown(MarketingMeasure),
+  owner: MarketingOwner,
+});
+
+const DataSources = marketingSection({
+  sources: marketingTable(Source, { min: 1 }),
+  joinKeys: marketingTextList(80),
+  currency: z.literal("AED"),
+  timeZone: z.literal("Gulf Standard Time"),
+});
+
+const Attribution = marketingSection({
+  outcomeQuestion: text(1, 300),
+  channelQuestion: text(1, 300),
+  campaignQuestion: text(1, 300),
+  tolerances: text(1, 300),
+});
+
+const Consent = marketingSection({
+  banner: text(1, 300),
+  modellingExpected: z.boolean(),
+  retentionMonths: z.number().int().min(1),
+  personalDataRule: text(1, 300),
+});
+
+const Rhythm = marketingSection({
+  weeklyReportDay: MarketingWeekday,
+  monthlyReportDay: z.number().int().min(1).max(31),
+  alerts: marketingTextList(),
+  recipients: z.array(MarketingAgentId).min(1),
+});
+
+const BuildTask = z.strictObject({
+  task: text(1, 200),
+  owner: MarketingOwner,
+  due: IsoDate,
+  verifiedBy: MarketingOwner,
+});
+
+/** The body of the measurement plan, one key per template section. */
+export const MarketingMeasurementPlanBody = z.strictObject({
+  baselineAudit: BaselineAudit,
+  decisions: marketingTable(Decision, { min: 3, max: 5 }),
+  kpiMap: marketingTable(Kpi, { min: 1 }),
+  events: Events,
+  utmRules: UtmRules,
+  dataSources: DataSources,
+  attributionStance: Attribution,
+  consentPrivacy: Consent,
+  reportingRhythm: Rhythm,
+  buildList: marketingTable(BuildTask, { min: 1 }),
+});
+export type MarketingMeasurementPlanBody =
+  z.infer<typeof MarketingMeasurementPlanBody>;
+
+/** The whole measurement plan: frame and body. */
+export const MarketingMeasurementPlan =
+  marketingArtifact("measurement-plan", MarketingMeasurementPlanBody);
+export type MarketingMeasurementPlan =
+  z.infer<typeof MarketingMeasurementPlan>;
+
+/** Template heading -> body key. */
+export const MARKETING_MEASUREMENT_PLAN_SECTIONS = {
+  "Baseline and tracking audit": "baselineAudit",
+  "Decisions": "decisions",
+  "KPI map": "kpiMap",
+  "Events": "events",
+  "UTM rules": "utmRules",
+  "Data sources and joins": "dataSources",
+  "Attribution stance": "attributionStance",
+  "Consent, privacy and retention": "consentPrivacy",
+  "Reporting rhythm": "reportingRhythm",
+  "Build list": "buildList",
+} as const;
+
+/** Body keys that hold header facts and have no `## ` heading. */
+export const MARKETING_MEASUREMENT_PLAN_HEADER = [] as const;

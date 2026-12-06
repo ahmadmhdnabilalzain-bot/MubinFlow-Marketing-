@@ -1,0 +1,181 @@
+{
+  "_from": "skills/creative-director/examples/daleel-review-decision.md",
+  "envelope": {
+    "artifact": "review-decision",
+    "client": "Daleel Home Care (fictional)",
+    "version": 1,
+    "date": "2027-04-14",
+    "author": "creative-director",
+    "status": "changes-requested",
+    "builtFrom": [
+      {
+        "artifact": "design-deliverable",
+        "version": 2
+      },
+      {
+        "artifact": "creative-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Fix issues 1 to 5, resubmit v3",
+        "owner": "graphic-designer",
+        "due": "2027-04-16"
+      },
+      {
+        "item": "Confirm the offer with Khalid",
+        "owner": "account-manager",
+        "due": "2027-04-15"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "graphic-designer",
+        "next": "Resubmit; limited re-review",
+        "by": "2027-04-16"
+      },
+      {
+        "to": "copywriter",
+        "next": "Re-check the Arabic line in v3",
+        "by": "2027-04-16"
+      },
+      {
+        "to": "social-media-manager",
+        "next": {
+          "$lines": [
+            "Hold the slot until v3 is signed off"
+          ]
+        },
+        "by": "2027-04-16"
+      },
+      {
+        "to": "account-manager",
+        "next": "Informed; client-facing after v3",
+        "by": "2027-04-16"
+      }
+    ]
+  },
+  "body": {
+    "decision": {
+      "decision": "decline",
+      "assetId": "c0207",
+      "version": 2,
+      "placement": "Instagram Reels",
+      "language": "ar"
+    },
+    "whatWorks": {
+      "$lines": [
+        "The opening shot of the technician Yusuf at the",
+        "door, smiling, with his name on screen in the first",
+        "second. It carries the idea; keep it."
+      ]
+    },
+    "issues": [
+      {
+        "rank": 1,
+        "criterion": "brief-fit",
+        "evidence": {
+          "$lines": [
+            "no arrival window or price on screen in 14 seconds."
+          ]
+        },
+        "changeWanted": {
+          "$lines": [
+            "replace the closing line with the name, window and",
+            "quoted-price promise, for example \"يوسف عندك بين ٢",
+            "و٤، والسعر قبل الزيارة\" (Yusuf is with you between 2",
+            "and 4, and the price before the visit)."
+          ]
+        },
+        "check": {
+          "$lines": [
+            "I will restate the ad's one message from the final",
+            "frame."
+          ]
+        }
+      },
+      {
+        "rank": 2,
+        "criterion": "hierarchy",
+        "evidence": {
+          "$lines": [
+            "starburst is 38 per cent of the frame height and",
+            "brightest element; the name is 24 px."
+          ]
+        },
+        "changeWanted": {
+          "$lines": [
+            "remove the starburst or reduce it below the name",
+            "size; name at 64 px or larger in the top third."
+          ]
+        },
+        "check": "view at 200 px wide."
+      },
+      {
+        "rank": 3,
+        "criterion": "legibility",
+        "evidence": {
+          "$lines": [
+            "measured contrast against the wall behind the words",
+            "is 2.1:1; the guidelines require 4.5:1 [S1]."
+          ]
+        },
+        "changeWanted": {
+          "$lines": [
+            "add a 60 per cent dark scrim behind subtitles or",
+            "move them to the dark lower band."
+          ]
+        },
+        "check": {
+          "$lines": [
+            "re-measure the ratio on three frames."
+          ]
+        }
+      },
+      {
+        "rank": 4,
+        "criterion": "craft",
+        "evidence": {
+          "$lines": [
+            "gaps between connected letters at 00:06."
+          ]
+        },
+        "changeWanted": {
+          "$lines": [
+            "remove tracking from the Arabic layer [S3]."
+          ]
+        },
+        "check": "zoom to 200 per cent on the frame."
+      },
+      {
+        "rank": 5,
+        "criterion": "risk",
+        "evidence": {
+          "$lines": [
+            "the source log has no licence line for it."
+          ]
+        },
+        "changeWanted": {
+          "$lines": [
+            "use a track from the platform's commercial music",
+            "library and log it [S19][S20]."
+          ]
+        },
+        "check": "licence line in the source log."
+      }
+    ],
+    "rightsLine": {
+      "sourceLogComplete": false,
+      "missing": [
+        "music"
+      ]
+    },
+    "culturalLine": {
+      "reviewer": "the Arabic copy lead",
+      "date": "2027-04-14",
+      "outcome": "no concerns."
+    }
+  }
+}

@@ -5,22 +5,23 @@
 - Author: `creative-director`
 - Status: draft
 - Built from: `marketing-strategy` v1, `content-pillars` v1,
-  `work-request` WR-14, `research-dossier` v1
+  `work-request` v1 (the request's own id is WR-14), `research-dossier`
+  v1
 
-Addressed to the copywriter and the graphic designer.
 
 ## Reference
 
-Client: Tharwa Advisory. Campaign: "Corporate tax, dated and plain".
-Assets: LinkedIn carousel series and a landing-page hero. Round 1 due
-Monday; round 2 due Thursday.
+Campaign: "Corporate tax, dated and plain". Assets: a LinkedIn
+carousel series and a landing-page hero. Makers addressed: `copywriter`
+and `graphic-designer`. Round 1 due 2026-12-14; round 2 due
+2026-12-17.
 
 ## Objective
 
 Raise qualified leads from 8 to 25 a month at no more than AED 900
 each (strategy goal). This brief serves the first four weeks:
 generate 40 discovery-call requests from founders and finance
-managers.
+managers, at no more than AED 900 each.
 
 ## Audience
 
@@ -66,10 +67,11 @@ carry the same asset ids. Hessa's portrait is the existing photograph.
 ## Mandatories
 
 - Every carousel states the rule's date and cites the official
-  source; no promise of a tax outcome.
-- Tharwa logo, positive version, bottom right; discovery-call link.
+  source; no promise of a tax outcome (client instruction, Hessa).
+- Tharwa logo, positive version, bottom right; discovery-call link
+  (brand kit).
 - Disclaimer line: "General information, not advice for your
-  company."
+  company." (client instruction, Hessa).
 
 ## No-gos
 
@@ -80,8 +82,9 @@ carry the same asset ids. Hessa's portrait is the existing photograph.
 
 ## Calendar
 
-Launch on a Tuesday, two weeks ahead of the filing date the first
-post covers. No Ramadan overlap this wave.
+Launch Tuesday 2026-12-15, two weeks ahead of the filing date the first
+post covers. No Ramadan overlap this wave (dates from the uae-market
+pack, as estimates). Client approval due 2026-12-10; shoot: none.
 
 ## References
 
@@ -94,8 +97,9 @@ post covers. No Ramadan overlap this wave.
 
 ## Success
 
-Primary: discovery calls per AED. Guardrail: no corrections needed
-after publication. Review criteria: brief fit, hierarchy (the date
+Primary: discovery calls per AED; target 40 calls at AED 900 or less
+each by 2027-01-12. Guardrail: no corrections needed after
+publication. Review criteria: brief fit, hierarchy (the date
 and the action first), legibility on a phone, voice, risk.
 
 ## Sign-off path
@@ -107,13 +111,14 @@ the account manager signs off for client use.
 ## Budget and production notes
 
 No shoot. Design in the client's brand kit. No AI imagery. Fonts and
-icons from the logged open set.
+icons from the logged open set. Cap: AED 0 of external spend; the work
+sits inside the retainer.
 
 ## Open items
 
 | Item | Owner | Due |
 |---|---|---|
-| Hessa confirms the rule dates | Hessa | 2026-12-10 |
+| Confirm the rule dates | Hessa, managing partner | 2026-12-10 |
 | Source link for each carousel | `copywriter` | 2026-12-11 |
 
 ## Hand-off

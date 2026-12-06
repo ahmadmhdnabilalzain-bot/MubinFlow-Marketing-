@@ -3,20 +3,23 @@
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2026-12-06
 - Author: `graphic-designer`
-- Status: in review
+- Status: signed off
 - Built from: `creative-brief` v1, `creative-direction` v1,
   `brand-guidelines` v2, `copy-deliverable` v1, `content-calendar` v1
-- Sign-off: `creative-director`, Not known: due 2026-12-08
+- Sign-off: `creative-director`, 2026-12-08
 
 ## Summary
 
 - Job: five-slide bilingual Instagram carousel for the Ramadan evening
   coffee box, 4:5, posted at 8:30 pm.
-- Message and action: "Your iftar ends with fresh coffee"; order the
+- Message and action: your iftar ends with fresh coffee; order the
   Ramadan box.
-- Register: polished, brand green and cream; the thumb-stop device is
-  contrast plus a number on slide 1, because the audience is coffee
-  drinkers aged 25 to 44 who scroll past studio shots.
+- Limits: no claim beyond the copy deliverable's claims log; no faces
+  without consent; no daytime eating or drinking scenes.
+- Register: polished, because the brand green and cream system is the
+  client's recognised look.
+- Thumb-stop device: contrast plus a number on slide 1, because the
+  audience of coffee drinkers aged 25 to 44 scrolls past studio shots.
 
 ## Assets
 
@@ -27,14 +30,21 @@
 | D1 | rim_c0201_car03_4x5_en_v1.jpg | carousel | 4x5, 1080x1350 |
 | D1 | rim_c0201_car04_4x5_en_v1.jpg | carousel | 4x5, 1080x1350 |
 | D1 | rim_c0201_car05_4x5_en_v1.jpg | carousel | 4x5, 1080x1350 |
+| D1 | rim_c0201_car01_4x5_ar_v1.jpg | carousel | 4x5, 1080x1350 |
+| D1 | rim_c0201_car02_4x5_ar_v1.jpg | carousel | 4x5, 1080x1350 |
+| D1 | rim_c0201_car03_4x5_ar_v1.jpg | carousel | 4x5, 1080x1350 |
+| D1 | rim_c0201_car04_4x5_ar_v1.jpg | carousel | 4x5, 1080x1350 |
+| D1 | rim_c0201_car05_4x5_ar_v1.jpg | carousel | 4x5, 1080x1350 |
 
-The same five files exist with `_ar_` in place of `_en_`.
-- Format and weight: JPEG quality 86, sRGB embedded, each under 600 KB.
+- Format and weight: JPEG, sRGB profile embedded, quality 86, each file
+  under 600 KB.
 - Languages: English and Arabic.
 - Alt text, slide 2, English: "Ramadan coffee box open on a table with a
   bag of beans, eight drip bags and a box of dates."
 - Alt text, slide 2, Arabic: "صندوق قهوة رمضان مفتوح على طاولة مع كيس
   حبوب وثمانية أكياس تقطير وعلبة تمر."
+- Alt text, slides 1, 3, 4 and 5: Not known: written when the final
+  copy of those slides is signed off.
 
 ## Variation matrix
 
@@ -43,12 +53,12 @@ Not applicable: no test; one concept, one control.
 ## Design specification
 
 - Canvas and grid: 1080 x 1350, margin 72, 6 columns of 112, gutters 24.
-- Type, English: Inter 700 and 400. Arabic: IBM Plex Sans Arabic 700 and
+- Type: English Inter 700 and 400. Arabic IBM Plex Sans Arabic 700 and
   400, set 12% larger than the Latin, headline 108 on 146 line height.
 - Colour: green #12372A, cream #F7F1E8, ink #1B1B18, amber #F2A33A.
-  Pairs: #F7F1E8 on #12372A = 11.6:1; #F2A33A on #12372A = 6.3:1;
-  #1B1B18 on #F7F1E8 = 15.4:1; #6B6B63 on #F7F1E8 = 4.8:1; #1B1B18 on
-  #F2A33A = 8.3:1.
+  #F7F1E8 on #12372A = 11.6:1; #F2A33A on #12372A = 6.3:1; #1B1B18 on
+  #F7F1E8 = 15.4:1; #6B6B63 on #F7F1E8 = 4.8:1; #1B1B18 on #F2A33A =
+  8.3:1.
 - Slide 1: green field, amber crescent 220 px top right, headline Inter
   700 96/105 cream at y = 360, support Inter 400 44/58, swipe arrow
   72 px at x = 936, y = 1190, logo 140 px bottom left.
@@ -57,43 +67,58 @@ Not applicable: no test; one concept, one control.
 - Slide 3: green; amber "3" Inter 700 420 px at y = 160; three brew
   steps Inter 400 48/60 cream.
 - Slide 4: cream; "AED 148" Inter 700 160, strike price AED 175 at 56
-  grey; amber badge 96 high with "Free delivery in Dubai"; terms 28 px.
+  grey; amber badge 96 high, "Free delivery in Dubai"; terms 28 px.
 - Slide 5: green; "Order before Eid." 96 bold; amber button 640 x 128,
-  label ink on amber; address `rimalroastery.example` 40 px.
+  ink label; address `rimalroastery.example` 40 px.
 - Imagery: slide 2 client shoot, slide 3 stock; cropped, not flipped
-  in Arabic because the bag label has Latin text.
-- Spacing and motion: no motion; swipe cue arrow points left in Arabic.
-- Arabic: Western digits ("148 د.إ"); the headline reads "قهوتك الطازجة
-  تختم إفطارك" (Your fresh coffee completes your iftar); crescent moves
-  top left, text right aligned from x = 1008; the button reads "اطلب
-  الصندوق" (Order the box); the Latin handle sits in its own run.
+  in Arabic because the bag label has Latin text. Edit log: exposure
+  and crop only.
+- Spacing and motion: gaps 24, 48 and 72 px from the closed scale; no
+  motion; the swipe arrow points left in Arabic.
+- Arabic: Western digits ("148 د.إ"); slide 1 headline "قهوتك الطازجة
+  تختم إفطارك" (Your fresh coffee completes your iftar); crescent top
+  left, text right aligned from x = 1008; button "اطلب الصندوق" (Order
+  the box); the Latin handle sits in its own run.
 
 ## Rights
 
-- Slide 2 photo: client shoot; consent form for the barista on file.
-- Slide 3 photo: Adobe Stock Standard licence, file saved [S43].
-- Fonts: Inter and IBM Plex Sans Arabic, open licence [S25].
-- Crescent line art: drawn in-house. No AI output.
+- Slide 2 photo: source client shoot; licence client-owned; holder
+  Rimal Roastery; limits own channels and paid use; date 2026-11-18;
+  proof barista consent form in 01-brief.
+- Slide 3 photo: source Adobe Stock; licence Standard; holder agency
+  account; limits no merchandise or resale templates [S43]; date
+  2026-11-25; proof licence file in 02-source.
+- Fonts Inter and IBM Plex Sans Arabic: source Google Fonts; licence
+  open licence; holder open to all users; limits none for commercial
+  use [S25]; date 2026-12-06; proof the Google Fonts licence page.
+- Crescent line art: source drawn in-house; licence agency work for
+  hire; holder Rimal Roastery on delivery; limits none; date
+  2026-12-04; proof source file in 02-source.
+- AI output: Not applicable: no AI imagery is used.
 
 ## Checks
 
-- Pre-handoff checklist: passed; contrast ratios above, 360 px preview
-  read, first-frame rule met on slide 1.
-- Claims cleared: claims log v1 of the `copy-deliverable` lists
-  "Roasted 5 days before it reaches you" as pending operations
-  confirmation; no other claim on the design.
-- Spec pages read: not needed, organic placement only.
+- Pre-handoff checklist: passed; ratios above, 360 px preview read,
+  first-frame rule met on slide 1.
+- Claims cleared: claims log v1 of the `copy-deliverable` lists "Roasted
+  5 days before it reaches you" as pending operations confirmation; no
+  other claim on the design.
+- Spec pages read: `platform-specs` organic Instagram file, 2026-12-06;
+  no page read live.
 
 ## Changelog
 
-- v1, 2026-12-06: first version, requested by the Creative Director.
+| Version | Date | Change | Asked by |
+|---------|------|--------|----------|
+| v1 | 2026-12-06 | First version | `creative-director` |
 
 ## Open items
 
 | Item | Owner | Due |
 |------|-------|-----|
-| Confirm the 5-day roast claim | Omar, operations | 2026-12-07 |
+| Confirm the 5-day roast claim | Omar, operations lead | 2026-12-07 |
 | Eid dates are forecasts (uae-market) | `social-media-manager` | 2026-12-08 |
+| Alt text for slides 1, 3, 4, 5 | `graphic-designer` | 2026-12-08 |
 
 ## Hand-off
 

@@ -21,57 +21,78 @@ applicable:" and why.
 - Client approval: name and role, YYYY-MM-DD, where the proof is
 
 ## Purpose
-- Offer and audience: one line each.
+- Offer: one line.
+- Audience: one line.
 - Main action: the one action the page exists for, as button label and
   type: whatsapp | call | form | booking | purchase.
+- Secondary actions: other routes, each with its type.
 - Traffic source: the ad group or campaign id that sends visitors.
-- Success measure: macro conversion, target rate with its basis,
-  lead-quality gate as a percentage.
+- Success measure: macro conversion and target rate with its basis.
+- Lead-quality gate: percentage.
+- Basis for the gate: where the percentage comes from.
 
 ## Message match
-- Ad promises copied exactly: headline, offer, price, language.
+- Ad promises copied exactly: headline, offer, price, language; an
+  English gloss after any Arabic.
 - First-screen promise for each ad.
 - Variant pages needed per intent or language, and why.
 
 ## Page structure
-- Sections top to bottom; for each: name, the visitor's question it
-  answers, content required with word limits, owner (agent id),
-  component notes for the developer.
+- Sections top to bottom; each section has five lines: Section name;
+  Visitor question it answers; Content required, with word limits;
+  Owner (agent id, or a named person with role); Component notes for
+  the developer.
 
 ## First screen
-- Headline, support line, main action, proof element and image.
+- Headline: the words, with the word limit.
+- Support line: the words, with the word limit.
+- Main action, proof element and image.
 - What is visible without scrolling at 360 by 640 CSS px.
 
 ## Proof and trust
-- Each proof item: where it sits, its source, who gave client approval.
+- Proof items: Markdown table with columns Item, Where, Source, Client
+  approval (name and role, or Not known:).
 - Local trust signals: licence line, address, phone and WhatsApp,
   payment methods.
 
 ## Form and contact route
-- Fields in order: type, required or not, and why each exists.
-- Phone field rules, WhatsApp route with prefilled text, call route,
-  booking widget.
-- Validation, error text and thank-you behaviour in both languages.
+- Fields in order: one line each with type, required | optional, and why
+  the field exists.
+- Phone field rules.
+- WhatsApp route with prefilled text in each language.
+- Call route: tel link and hours.
+- Booking widget: name, or "Not applicable:" and why.
+- Validation and error text in both languages.
+- Reply promise: who answers and within how many minutes.
+- Thank-you behaviour in both languages.
+- Consent line under the form: wording and link.
 
 ## Bilingual and RTL
-- Languages shipped, switch placement, mirrored layout rules, numerals,
-  fonts, and the Arabic copy source.
+- Languages shipped, switch placement, mirrored layout rules, numerals
+  and the Arabic copy source.
+- Fonts: families and the weight in KB.
+- Input handling: script and digits accepted in fields.
 
 ## Technical requirements
 - Page weight budget: copied from the web-developer pack's performance
   budget file, landing page column, with the vitals targets.
 - Events to fire: copied from `measurement-plan` v<n> by its event
   names; this spec defines none.
+- Consent handling: as in `measurement-plan` v<n>.
 - Accessibility: tap target size, contrast, labels.
 - No pop-ups on first load; exceptions stated.
 
 ## Compliance and client approval
 - Claims needing the client's named signer; legal text; price and VAT
-  display; link to the compliance pack file used.
+  display.
+- Content not allowed on the page, with the reason.
+- Compliance pack file used: its name.
 
 ## Launch and test plan
-- QA steps, launch date YYYY-MM-DD, who makes the release, rollback
-  condition.
+- QA steps and launch date YYYY-MM-DD.
+- Release made by: name and role.
+- Release level: 0 | 1 | 2.
+- Rollback condition.
 - First test queued, or why the page cannot be tested.
 
 ## Open items

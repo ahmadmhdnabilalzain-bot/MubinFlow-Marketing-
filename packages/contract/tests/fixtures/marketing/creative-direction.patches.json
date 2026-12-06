@@ -1,0 +1,111 @@
+[
+  {
+    "path": "body.summary.goal",
+    "example": {
+      "$lines": [
+        "Goal: 55 to 95 consultations a month within six",
+        "months at no more than AED 260 each."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template's summary is territory, idea and what",
+        "the audience will do; it has no goal"
+      ]
+    }
+  },
+  {
+    "path": "body.executionsByChannel.*",
+    "example": {
+      "$lines": [
+        "The Reels cut is 20 seconds; the question is on",
+        "screen by second 2 ... card 5 is the booking line."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for notes under the table"
+      ]
+    }
+  },
+  {
+    "path": "body.lookAndSound.imagery",
+    "example": {
+      "$lines": [
+        "Dubai conditions these images and does not ban them;",
+        "keeping them out for now is the agency's stricter",
+        "rule [judgment]."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for the reason behind a",
+        "rule"
+      ]
+    }
+  },
+  {
+    "path": {
+      "$lines": [
+        "body.rightsAndCulturalRecord.assetRights"
+      ]
+    },
+    "example": {
+      "$lines": [
+        "Medical content reviewed by Dr Reem; the regulator's",
+        "approval is required before any advertisement runs",
+        "... [S29]."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for a medical review"
+      ]
+    }
+  },
+  {
+    "path": {
+      "$lines": [
+        "body.rightsAndCulturalRecord.culturalChecks"
+      ]
+    },
+    "example": {
+      "$lines": [
+        "dress modest; no Ramadan overlap in the first wave;",
+        "if scheduled in Ramadan, shoot indoors only."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "each cultural check needs its reviewer and a",
+        "YYYY-MM-DD date; these have neither"
+      ]
+    }
+  },
+  {
+    "path": "body.theIdea.swapTest",
+    "example": {
+      "$lines": [
+        "the a competitor without a recognisable doctor",
+        "cannot run it"
+      ]
+    },
+    "fixture": "the same words",
+    "why": "a stray word: \"the a competitor\""
+  },
+  {
+    "path": "body.testingPlan.guardrail",
+    "example": "Guardrail: no medical complaints.",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for a guardrail"
+      ]
+    }
+  }
+]

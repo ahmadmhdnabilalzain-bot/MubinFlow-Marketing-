@@ -1,0 +1,232 @@
+[
+  {
+    "path": "body.brief.awarenessStage.stage",
+    "example": "solution to product aware",
+    "fixture": "solution",
+    "why": "the template takes one stage; the example gives two"
+  },
+  {
+    "path": "body.brief",
+    "example": {
+      "$lines": [
+        "Deliverable: daleel-ac-repair-rsa-v2, 2026-12-06. Inputs: ..."
+      ]
+    },
+    "fixture": null,
+    "why": "the template has no field for the deliverable name or the inputs"
+  },
+  {
+    "path": "body.brief.singleAction",
+    "example": {
+      "$lines": [
+        "send the WhatsApp booking message. Only 46 per cent of leads",
+        "become booked jobs..."
+      ]
+    },
+    "fixture": "send the WhatsApp booking message",
+    "why": {
+      "$lines": [
+        "the template field is one verb phrase; the reasoning has no",
+        "field"
+      ]
+    }
+  },
+  {
+    "path": "body.brief.languageAndAddress.arabicAddress",
+    "example": {
+      "$lines": [
+        "Address: masculine singular imperative... (under Copy: Arabic)"
+      ]
+    },
+    "fixture": "moved into the brief",
+    "why": {
+      "$lines": [
+        "the template asks for the form of address in the brief; the",
+        "example gives it under the Arabic copy"
+      ]
+    }
+  },
+  {
+    "path": "body.brief.tracking",
+    "example": {
+      "$lines": [
+        "ad groups ...; names follow the measurement pack's naming",
+        "convention"
+      ]
+    },
+    "fixture": "names and utm restructured",
+    "why": "the example gives UTM values in one sentence"
+  },
+  {
+    "path": "body.voiceOfCustomer.phrasesUsed",
+    "example": "phrases with a source and no date",
+    "fixture": "date notKnown",
+    "why": "the template asks for a date; the example gives none"
+  },
+  {
+    "path": "body.assets",
+    "example": {
+      "$lines": [
+        "Asset register block, then Copy: English and Copy: Arabic blocks"
+      ]
+    },
+    "fixture": {
+      "$lines": [
+        "two blocks, one per language, merged from the register and the",
+        "copy"
+      ]
+    },
+    "why": "the template has one block per asset with all nine fields"
+  },
+  {
+    "path": "body.assets.0",
+    "example": "challenger asset dal_c0413_rsa_en_v1 and its Arabic twin",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the example gives no copy text apart from the control and",
+        "challenger sets together"
+      ]
+    }
+  },
+  {
+    "path": "body.assets.0.headline",
+    "example": {
+      "$lines": [
+        "each headline carries a label (keyword, mechanism, proof ...)"
+      ]
+    },
+    "fixture": null,
+    "why": "the template has no field for a label on a headline"
+  },
+  {
+    "path": "body.assets.0",
+    "example": {
+      "$lines": [
+        "Fields: 12 headlines ...; Pinning: none ...; control set leads",
+        "with mechanism ..."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for platform limits, pinning or the",
+        "set notes"
+      ]
+    }
+  },
+  {
+    "path": "body.assets.1",
+    "example": {
+      "$lines": [
+        "Register: light MSA with Gulf word choice. Digits: Western.",
+        "Route label: original Arabic. Arabic needs a native reviewer"
+      ]
+    },
+    "fixture": null,
+    "why": "the template has no field for register, digits or route label"
+  },
+  {
+    "path": "body.assets.0.variant",
+    "example": "control leads with mechanism, challenger with proof",
+    "fixture": "id c0412, variable control",
+    "why": {
+      "$lines": [
+        "the template asks for an id and the one variable changed, or",
+        "control"
+      ]
+    }
+  },
+  {
+    "path": "body.claimsLog.*.type",
+    "example": null,
+    "fixture": "fact",
+    "why": {
+      "$lines": [
+        "the example gives no type for any claim; fact is the plainest",
+        "value"
+      ]
+    }
+  },
+  {
+    "path": "body.claimsLog",
+    "example": "proof held, status and approver given in running text",
+    "fixture": {
+      "$lines": [
+        "proofHeld and approver notKnown where the example gives none;",
+        "status from the example's words"
+      ]
+    },
+    "why": "the template gives a table; the example gives a list"
+  },
+  {
+    "path": "body.claimsLog.5.status",
+    "example": null,
+    "fixture": "client to confirm",
+    "why": "the example gives no status for this claim"
+  },
+  {
+    "path": "body.claimsLog",
+    "example": {
+      "$lines": [
+        "No superlatives (\"best\", \"No.1\"), no competitor comparison."
+      ]
+    },
+    "fixture": null,
+    "why": "not a claim; the template has no field for a rule"
+  },
+  {
+    "path": "body.policyAndCompliance.sectorRules",
+    "example": null,
+    "fixture": "notApplicable",
+    "why": "the example names no sector rule"
+  },
+  {
+    "path": "body.policyAndCompliance.clientMustHold",
+    "example": null,
+    "fixture": "notApplicable",
+    "why": "the example names nothing the client must hold"
+  },
+  {
+    "path": "body.testPlan",
+    "example": "The PPC Specialist reads asset ratings as hints only.",
+    "fixture": null,
+    "why": "the template has no field for a note on the test"
+  },
+  {
+    "path": "envelope.signOff",
+    "example": "`creative-director`, Not known: date, after review",
+    "fixture": null,
+    "why": "the date is not known; the field is absent"
+  },
+  {
+    "path": "envelope.clientApproval",
+    "example": "Not known: Khalid (owner), requested with this deliverable",
+    "fixture": null,
+    "why": "the date is not known; the field is absent"
+  },
+  {
+    "path": "envelope.release",
+    "example": "Not known: a person releases after sign-off, at level 1",
+    "fixture": null,
+    "why": "the release is not known; the field is absent"
+  },
+  {
+    "path": "envelope.openItems.*.due",
+    "example": "pre-load, sign-off",
+    "fixture": null,
+    "why": "the example gives a stage, not a date"
+  },
+  {
+    "path": "envelope.handOff.*.by",
+    "example": "on sign-off, pre-load",
+    "fixture": null,
+    "why": "the example gives a stage, not a date"
+  },
+  {
+    "path": "body (before ## Brief)",
+    "example": "Verified: 2026-12-06 and the opening note",
+    "fixture": null,
+    "why": "the template has no field for a verification date or an intro"
+  }
+]

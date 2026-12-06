@@ -1,0 +1,228 @@
+[
+  {
+    "path": "envelope.openItems.2.due",
+    "example": "-",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "a dash: no date can be set yet; due is left out"
+      ]
+    }
+  },
+  {
+    "path": "body.logoSystem.scripts",
+    "example": {
+      "$lines": [
+        "Scripts: Latin wordmark in a geometric sans; Arabic",
+        "logotype ... bilingual lockup stacks Arabic above",
+        "Latin, aligned on the centre line."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for a scripts line"
+      ]
+    }
+  },
+  {
+    "path": "body.logoSystem.colourVersions",
+    "example": {
+      "$lines": [
+        "Files: SVG, PDF, PNG; positive, reversed,",
+        "one-colour."
+      ]
+    },
+    "fixture": [
+      "positive",
+      "reversed",
+      "one-colour"
+    ],
+    "why": {
+      "$lines": [
+        "Colour versions and File list are joined in one line"
+      ]
+    }
+  },
+  {
+    "path": "body.logoSystem.files",
+    "example": {
+      "$lines": [
+        "Files: SVG, PDF, PNG; positive, reversed,",
+        "one-colour."
+      ]
+    },
+    "fixture": [
+      "SVG",
+      "PDF",
+      "PNG"
+    ],
+    "why": {
+      "$lines": [
+        "Colour versions and File list are joined in one line"
+      ]
+    }
+  },
+  {
+    "path": "body.logoSystem.minimumSizes",
+    "example": {
+      "$lines": [
+        "compact mark 24 px high; full logo 120 px wide",
+        "digital, 25 mm wide print [judgment]."
+      ]
+    },
+    "fixture": [
+      "compact mark 24 px high",
+      {
+        "$lines": [
+          "full logo 120 px wide digital, 25 mm wide print",
+          "[judgment]"
+        ]
+      }
+    ],
+    "why": {
+      "$lines": [
+        "minimum sizes in px and mm: the mm size is given for",
+        "the logo only"
+      ]
+    }
+  },
+  {
+    "path": "body.colour.colours.3.use",
+    "example": "used on subscription items only",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for where a colour is used"
+      ]
+    }
+  },
+  {
+    "path": "body.colour.contrast.*",
+    "example": {
+      "$lines": [
+        "orange is for large text 24 px or bigger and",
+        "graphics"
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for the rule beside a",
+        "ratio"
+      ]
+    }
+  },
+  {
+    "path": "body.typography.weightPairs",
+    "example": {
+      "$lines": [
+        "IBM Plex Sans (headings 700, body 400) ... Arabic",
+        "with matching weights"
+      ]
+    },
+    "fixture": {
+      "$lines": [
+        "headings 700, body 400, with matching weights in",
+        "Arabic"
+      ]
+    },
+    "why": {
+      "$lines": [
+        "weight pairs are joined to the family line"
+      ]
+    }
+  },
+  {
+    "path": "body.imagery.authenticity",
+    "example": {
+      "$lines": [
+        "Subjects: ...; never staged \"coffee lifestyle\" with",
+        "models."
+      ]
+    },
+    "fixture": {
+      "$lines": [
+        "never staged \"coffee lifestyle\" with models."
+      ]
+    },
+    "why": {
+      "$lines": [
+        "Subjects and authenticity are joined in one line"
+      ]
+    }
+  },
+  {
+    "path": "body.imagery.light",
+    "example": "Colour grade: warm, lifted blacks.",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for a colour grade"
+      ]
+    }
+  },
+  {
+    "path": "body.imagery.rule",
+    "example": {
+      "$lines": [
+        "Rule: every product image shows the roast date",
+        "stamp."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for an imagery rule"
+      ]
+    }
+  },
+  {
+    "path": "body.motionAndSound.timings",
+    "example": {
+      "$lines": [
+        "Logo reveal 1.2 seconds, ends on a static frame for",
+        "a second."
+      ]
+    },
+    "fixture": {
+      "$lines": [
+        "1.2 seconds reveal, then a static frame for a second"
+      ]
+    },
+    "why": {
+      "$lines": [
+        "timings and logo animation are joined in one line"
+      ]
+    }
+  },
+  {
+    "path": {
+      "$lines": [
+        "body.voiceAndMessaging.englishSample"
+      ]
+    },
+    "example": {
+      "$lines": [
+        "Sample line, English: \"Roasted Tuesday. Brewed",
+        "Friday.\""
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for an English sample"
+      ]
+    }
+  },
+  {
+    "path": "body.governance.spotCheck",
+    "example": "Spot check: ten assets a month.",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template has no field for a spot check"
+      ]
+    }
+  }
+]

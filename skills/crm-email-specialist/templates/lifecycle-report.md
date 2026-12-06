@@ -15,8 +15,7 @@ The block below is the whole structure; an example repeats its headings.
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `crm-email-specialist`
 - Status: draft | in review | changes requested | signed off
-- Built from: `lifecycle-map` v<n>, `email-campaign` v<n>; then
-  platform and CRM exports in plain words
+- Built from: `lifecycle-map` v<n>, `email-campaign` v<n>
 - Sign-off: `performance-lead`, <YYYY-MM-DD>
 
 ## Period
@@ -27,8 +26,11 @@ The block below is the whole structure; an example repeats its headings.
   plan, the one thing that moved it, the one decision requested.
 
 ## List health
-- Sendable list size and change; growth by source; unsubscribe,
-  complaint and bounce rates (per cent); spam rate and reputation.
+- Sendable list: size and change since last month.
+- Growth: by source.
+- Held out: contacts excluded from marketing and why.
+- Rates: unsubscribe, complaint and bounce (per cent).
+- Spam rate: the highest daily value (per cent) and the reputation.
 
 ## Flows
 | Flow | Entrants | Orders or leads | Revenue (AED) | Per recipient (AED) |
@@ -41,13 +43,17 @@ The block below is the whole structure; an example repeats its headings.
 - One row per send, with the best and worst and the reason.
 
 ## WhatsApp and SMS
-- Delivered, replies, bookings or orders, opt-outs, quality rating,
-  messaging tier and spend in AED against the rate card read that month.
+- WhatsApp: delivered, replies, orders or bookings, opt-outs, quality
+  rating, messaging tier, spend (AED) and the rate card date.
+- SMS: the same fields, or "Not applicable:" and why.
 
 ## CRM and pipeline
 - Leads by source, first-touch time against the rule, qualified rate,
   win rate by source, stale deals, duplicate rate, unknown-source share;
-  the reconciliation gap per source against its usual gap.
+  or "Not applicable:" and why when there is no lead stage.
+- Reconciliation: one line per source: platform against store or CRM,
+  the gap (per cent) and its usual gap.
+- Flags: any figure outside its usual range and the action.
 
 ## Tests and learnings
 - One line per test: hypothesis, sample, result, decision.

@@ -2,7 +2,9 @@
 
 One per job. Fill every field. Where something does not apply write
 "Not applicable:" and why; where it is not yet known write "Not known:"
-and how it will be found. Examples follow this block heading for
+and how it will be found. A header line that cannot be filled yet (a
+sign-off or client approval still to come) is left out, and the
+matter is a row of Open items. Examples follow this block heading for
 heading.
 
 ```
@@ -18,7 +20,7 @@ heading.
   (required when the asset carries copy); `video-brief` v<n> (required
   when the asset is a video or a video cover); also `review-decision`,
   `paid-media-plan`, `landing-page-spec`, `cro-audit`, `lifecycle-map`,
-  `content-calendar` where used
+  `content-calendar` v<n> where used
 - Sign-off: `creative-director`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
   (leave out when the client does not approve designs)
@@ -27,12 +29,14 @@ heading.
 - Job: one line, what is being made and where it will run.
 - Message and action: the one message and the one action, 20 words
   or fewer.
-- Register: polished or creator-style, and the thumb-stop device, with
-  one line of reasoning each.
+- Limits: what the design must not say or show (claims, imagery,
+  sector rules), or "none".
+- Register: polished or creator-style, with one line of reasoning.
+- Thumb-stop device: the device chosen, with one line of reasoning.
 
 ## Assets
-One row per file, as a Markdown table with columns: Asset id | File
-name | Media type | Ratio, size. Below it, one line each for:
+One row per file, in every language, as a Markdown table with columns:
+Asset id | File name | Media type | Ratio, size. Below it, one line each:
 - Asset id: the id from the creative brief's deliverables table.
 - File name: per the naming framework (client code, creative id,
   format, ratio, language, version).
@@ -47,7 +51,7 @@ name | Media type | Ratio, size. Below it, one line each for:
 ## Variation matrix
 - Hypothesis: "Changing X from A to B will raise Y because Z."
 - Variants: Markdown table, Creative id | Variable | Value, control first.
-- Metric: the number to read and who reads it.
+- Metric: the number to read and the agent id of who reads it.
 
 ## Design specification
 Enough for a renderer to rebuild the asset.
@@ -60,30 +64,34 @@ Enough for a renderer to rebuild the asset.
 - Arabic: face, size ratio to Latin, numerals used, what mirrors.
 
 ## Rights
-- Images, fonts, icons, music, templates: source, licence type, holder,
-  limits, date, proof, one row each.
-- AI output: tool, model, plan, date, prompt, settings, seed or
-  reference ids, edits, disclosure labels the posting owner applies;
-  Content Credentials kept (yes or no).
+- Each image, font, icon, music, stock item and template, one line:
+  source; licence type; holder; limits; date YYYY-MM-DD; proof.
+- AI output: tool, model, plan, date YYYY-MM-DD, prompt, settings, seed
+  or reference ids, edits, disclosure labels the posting owner applies,
+  Content Credentials kept (yes or no); or "Not applicable:" and why.
 
 ## Checks
 - Pre-handoff checklist: result with evidence.
 - Claims cleared: pointer to the claims log of the `copy-deliverable`;
   any claim on the design not in that log.
-- Spec pages read: URL and date for each live spec used.
+- Spec pages read: for each spec taken from `platform-specs`, the pack
+  file and the date; for each page read live, its URL and the date.
 
 ## Changelog
-- One line per version: what changed, who asked.
+Markdown table, one row per version: Version | Date | Change | Asked by.
+Asked by is an agent id or a named person with their role.
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
 Risks, unverified items, compliance flags and decisions still open,
-one row each; owner is an agent id or a named role; due is a date.
+one row each; owner is an agent id, `client` or a named person with
+their role; due is YYYY-MM-DD or a dash.
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
 One row per consumer: `social-media-manager`, `ppc-specialist`,
-`crm-email-specialist`, `web-developer`; give the manifest location.
+`crm-email-specialist`, `web-developer`; give the manifest location;
+by is YYYY-MM-DD or a dash.
 ```

@@ -4,7 +4,9 @@ Artifact `ranking-report`: monthly organic search ranking and traffic
 report. Built with [the report playbook](../playbooks/monitoring-report.md).
 The client reads the headline and next steps; the marketing-analyst
 reads the scorecard and method note. KPI names and definitions come from
-the measurement pack. The whole structure is in the block below.
+the measurement pack. The optimisation plan is written from this
+report and also useful here as context. The whole structure is in the
+block below.
 
 ```
 # Organic search ranking and traffic report (`ranking-report`)
@@ -13,9 +15,7 @@ the measurement pack. The whole structure is in the block below.
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `seo-specialist`
 - Status: draft | in review | changes requested | signed off | released
-- Built from: `measurement-plan` v<n>, `seo-change-set` v<n>,
-  then Search Console and analytics exports by month; the optimisation
-  plan is also useful, since it is written from this report
+- Built from: `measurement-plan` v<n>, `seo-change-set` v<n>
 - Sign-off: `performance-lead`, <YYYY-MM-DD>
 - Release: <who>, <YYYY-MM-DD>, level <n> | standing release <name>
 
@@ -28,15 +28,21 @@ the measurement pack. The whole structure is in the block below.
 |-----|------------|------------|-----------|--------|
 Rows: non-brand clicks, impressions, organic conversions, indexed valid
 pages, vitals pass rate (percentage of URL groups), referring domains
-won; numbers, percentages or "Not known:" with how it will be found.
+won. Cells are numbers or percentages, each in its own unit; a cell that
+cannot be filled reads "Not known:" and how it will be found. Targets
+are in the same unit as the measure, so "41" is a count and its target
+"44" sits in the target column.
 
 ## What changed and why
 - Each movement above 15 per cent: the cause and its evidence, or
   "cause not established" and what will settle it.
 
 ## Work shipped
-- Changes made live with dates, the change set id, and the first read
-  against its decision rule; no effect claimed inside the window.
+| Change set | Date made live | What changed | First read |
+|------------|----------------|--------------|------------|
+One row per change set made live; id CS-n, a date, one line, and the
+first read against its decision rule; no effect claimed inside the
+window.
 
 ## Rankings
 | Cluster | Terms tracked | In top 3 | In top 10 | Change |
@@ -44,19 +50,29 @@ won; numbers, percentages or "Not known:" with how it will be found.
 Per cluster id, English and Arabic separate; counts and a signed change.
 
 ## Local and links
-- Business Profile views, calls, direction requests, review count and
-  rating, reply rate; links won with the page lifted. "Not applicable:"
-  and why for a client with no local profile.
+- Business Profile views, calls, direction requests (numbers or "Not
+  known:" and how it will be found), review count, rating, reply rate
+  (percentage). "Not applicable:" and why for a client with no profile.
+
+| Link won | Followed | Page lifted |
+|----------|----------|-------------|
+One row per link won; followed yes or no; the page it lifted by path.
+
+- Outreach in progress: pieces offered, to whom, and status, or "none".
 
 ## Method note
-- Data sources and date ranges, tracker country, device and city, brand
-  term list version, anything that changed in how data is collected.
+- Data sources: one line each, for example Search Console, analytics.
+- Date range: from YYYY-MM-DD to YYYY-MM-DD.
+- Tracker country, device, city and language: one line.
+- Terms tracked: a number.
+- Brand term list version: vN, and the date of its last change.
+- Collection changes: what changed in how data is collected, or "none".
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
 Risks, indexing or speed problems, decisions the client must make;
-owner an agent id or a named role; due a date.
+owner an agent id or a named person and role; due a date or a dash.
 
 ## Hand-off
 | To | What they do next | By |

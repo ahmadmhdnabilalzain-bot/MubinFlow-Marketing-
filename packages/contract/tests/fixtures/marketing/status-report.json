@@ -1,0 +1,136 @@
+{
+  "_from": "skills/project-manager/examples/rimal-status-report.md",
+  "envelope": {
+    "artifact": "status-report",
+    "client": "Rimal Roastery (fictional)",
+    "version": 1,
+    "date": "2027-03-01",
+    "author": "project-manager",
+    "status": "in-review",
+    "builtFrom": [
+      { "artifact": "project-plan", "version": 2 },
+      { "artifact": "task-log", "version": 9 }
+    ],
+    "reviews": [],
+    "openItems": [
+      { "item": "decision 1: voice sample or Arabic after Eid",
+        "owner": "account-manager", "due": "2027-03-02" },
+      { "item": "decision 2: Web Developer capacity, 2 March",
+        "owner": "operations-manager", "due": "2027-03-01" },
+      { "item": "blocked T31: voice approval, 3 days late",
+        "owner": "account-manager", "due": "2027-03-03" },
+      { "item": "risk R4 gift-box page late (6): triggered",
+        "owner": "web-developer", "due": "2027-03-02" },
+      { "item": "risk R6 cash-on-delivery returns above 12% (4)",
+        "owner": "account-manager", "due": "2027-03-05" },
+      { "item": "change CR-03 TikTok gift reel: not accepted",
+        "owner": "account-manager" }
+    ],
+    "handOff": [
+      { "to": "account-manager",
+        "next": "Edit the client version; call Layla", "by": "2027-03-01" },
+      { "to": "operations-manager",
+        "next": "Take decisions 1 and 2", "by": "2027-03-01" },
+      { "to": "web-developer",
+        "next": "QA the gift-box page", "by": "2027-03-01" }
+    ]
+  },
+  "body": {
+    "reportNumber": 9,
+    "time": "12:00",
+    "period": { "from": "2027-02-22", "to": "2027-02-26" },
+    "overall": {
+      "colour": "amber",
+      "reason": { "$lines": [
+        "Gift campaign forecast to go live Wednesday 3 March against the",
+        "committed Monday 1 March; the two days late use most of the",
+        "buffer, with one red item that needs a decision today."
+      ] },
+      "committedDate": "2027-03-01",
+      "forecastDate": "2027-03-03",
+      "gapWorkingDays": 2,
+      "p85Date": "2027-03-04",
+      "buffer": {
+        "sizeDays": 4,
+        "usedDays": 3,
+        "percentConsumed": 75,
+        "percentPathDone": 80
+      },
+      "trend": "worsening"
+    },
+    "redAndAmberItems": [
+      {
+        "id": "T31",
+        "name": "Arabic email flow copy",
+        "owner": "copywriter",
+        "colour": "red",
+        "cause": "missing-input",
+        "impact": { "$lines": [
+          "flow not scheduled; the Klaviyo send slot of Wednesday 3 March",
+          "is at risk"
+        ] },
+        "action": "Account Manager calls Layla Monday; decision 1 below",
+        "escalationLevel": 2
+      },
+      {
+        "id": "T26",
+        "name": "gift-box product page",
+        "owner": "web-developer",
+        "colour": "amber",
+        "cause": "missing-input",
+        "impact": { "$lines": [
+          "page live Tuesday 2 March; the paid build and tracking test",
+          "wait for it"
+        ] },
+        "action": { "$lines": [
+          "photos now in; QA Monday 14:00; tracking test Tuesday 10:00"
+        ] },
+        "escalationLevel": 0
+      },
+      {
+        "id": "T28",
+        "name": "Meta evening ad set",
+        "owner": "ppc-specialist",
+        "colour": "amber",
+        "cause": "missing-input",
+        "impact": "ads live 3 March",
+        "action": { "$lines": [
+          "build started on the old page as a draft; swap the link after",
+          "T26"
+        ] },
+        "escalationLevel": 0
+      }
+    ],
+    "progress": {
+      "delivered": 14,
+      "inReview": {
+        "count": 5,
+        "bySigner": [
+          { "signer": "creative-director", "count": 3 },
+          { "signer": "account-manager", "count": 2 }
+        ],
+        "oldestAgeDays": 1.5
+      },
+      "started": 6,
+      "dueNext": 9,
+      "throughput": 14,
+      "onTime": { "percent": 79, "sample": 14 },
+      "reworkPercent": 23,
+      "oldestAgeDays": 6,
+      "milestones": [
+        { "name": "T26 live", "date": "2027-03-02" },
+        { "name": "paid campaign live", "date": "2027-03-03" },
+        { "name": "Klaviyo gift flow scheduled", "date": "2027-03-03" }
+      ],
+      "holidaysOrLeave": [],
+      "capacityAbove90": [],
+      "alerts": [
+        { "$lines": [
+          "Mon 22 Feb digest, T26 photos overdue (photos came Thursday)"
+        ] },
+        "Wed 24 Feb 10:00, T31 blocked 1 day (reminder sent)",
+        "Fri 26 Feb 09:30, T31 red, Operations Manager informed"
+      ]
+    }
+  }
+}

@@ -34,18 +34,20 @@ it will be found, or "Not applicable:" and why.
 
 ## Design
 - Variants: control and each variant, with a link or screenshot.
-- Changes and what must not change.
-- Unit of randomisation: visitor | session | user, and why.
-- Traffic included and excluded: sources, devices, languages.
+- Unchanged: what must not change.
+- Unit of randomisation: visitor | session | user.
+- Why this unit: one line.
+- Traffic included: sources, devices, languages.
+- Traffic excluded: staff, bots and any other group.
 - Split: percentage to each variant; reason for any uneven split.
 - Tool and method: client-side | server-side | redirect; flicker plan.
-- Holds: campaign changes for `ppc-specialist`, sends for
-  `crm-email-specialist`, with dates.
+- Holds: campaign changes for `ppc-specialist` and sends for
+  `crm-email-specialist`, each with dates YYYY-MM-DD to YYYY-MM-DD.
 
 ## Metrics
 - Primary metric: one, with its event name from `measurement-plan`.
 - Guardrails: at least two, each with a harm threshold.
-- Secondary metrics: diagnostic only.
+- Secondary metrics: diagnostic only, listed by name.
 
 ## Sample and duration
 - Baseline rate, its window and source.
@@ -66,7 +68,8 @@ it will be found, or "Not applicable:" and why.
 
 ## Quality assurance
 - Variant checked on phone and desktop, in Arabic and English.
-- Events fire in both arms; consent respected.
+- Events fire in both arms.
+- Consent: events fire only after consent, as in `measurement-plan`.
 
 ## Read-out
 - Result: counts, interval, sample-ratio outcome (after the test).

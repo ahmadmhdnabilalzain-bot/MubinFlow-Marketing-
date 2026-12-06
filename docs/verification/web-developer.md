@@ -80,6 +80,12 @@ reviewers from the catalogue and a Hand-off row per consumer. The
 two artifact examples follow their templates section for section. The
 font budget has one figure, in the performance budget.
 
+## Schema pass (2026-12-06)
+
+Examples now give every field their templates name. Templates gained
+fields for main assets, conversion event, split search basics, restore
+point time, de-duplication result and the main cause of a speed gap.
+
 ## Source layout
 
 `sources.md` holds all cited pages as `[S..]` tags.

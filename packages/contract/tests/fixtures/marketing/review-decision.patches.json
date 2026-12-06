@@ -1,0 +1,35 @@
+[
+  {
+    "path": "body.issues.*",
+    "example": {
+      "$lines": [
+        "the sentence after the criterion, e.g. \"The music",
+        "track is a trending sound.\""
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template gives each issue four labelled lines;",
+        "this sentence has no field"
+      ]
+    }
+  },
+  {
+    "path": "body.culturalLine.outcome",
+    "example": {
+      "$lines": [
+        "The \"50% off\" claim is an offer for the client to",
+        "confirm; the account manager checks it with Khalid,",
+        "owner, before it is prepared for release."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "the template's cultural line is the reviewer, the",
+        "date and the outcome"
+      ]
+    }
+  }
+]

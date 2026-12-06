@@ -19,10 +19,12 @@ inside the agency, so there is no client approval or release line.
 - Sign-off: `performance-lead`, YYYY-MM-DD
 
 ## Scope
-- Business: one line; model: lead, e-commerce or booking.
+- Business: one line.
+- Model: lead | e-commerce | booking.
 - Page or funnel: URL or the steps, in order.
 - Macro conversion: the outcome the business is paid for, with its value
   in AED.
+- Target cost per macro conversion: amount in AED.
 - Data window: two dates, YYYY-MM-DD to YYYY-MM-DD.
 - Inputs used: artifact ids, tools and access actually available.
 
@@ -35,36 +37,42 @@ inside the agency, so there is no client approval or release line.
 
 ## Measurement state
 - Tracked: events counted today, by name.
-- Not tracked: calls, chats, offline closes; fix and owner for each.
+- Not tracked: Markdown table with columns Item, Fix, Owner (agent id or
+  named person with role), one row for each of calls, chats, offline
+  closes and any other gap.
 - Data quality checks run: duplicates, bots, consent loss, outcome.
 
 ## Funnel numbers
-- Steps and counts: Markdown table with columns Step, Visitors,
-  Step rate, Device, Source.
+- Steps and counts: Markdown table with columns Step, Visitors, Step
+  rate, Mobile rate, Desktop rate, Source; every cell has a value.
 - Biggest drop: the step and the segment that drives it.
 - Reliability: any rate on under 100 events is marked directional.
 
 ## Findings
 - One block per finding, ranked, each with these lines: Id; Problem
   (one line); Evidence with grade A client data, B repeated qualitative,
-  C published study or heuristic; Recommendation; Impact, confidence and
-  cost each 1 to 5 with the reason; Owner (agent id) and the artifact
-  handed over.
+  C published study or heuristic; Effect on visitors; Recommendation;
+  Impact, confidence and cost each 1 to 5, each with its reason; Owner
+  (agent id) and the artifact handed over.
 
 ## What works
-- Elements to protect from change, each with the evidence it works.
+- Markdown table with columns Element, Evidence: what to protect from
+  change and the evidence it works, one row each.
 
 ## UAE and bilingual checks
-- Arabic version, right-to-left layout, language switch, phone formats,
-  WhatsApp, payment methods, VAT display, local trust signals: pass or
-  fail for each, with a reason.
+- Markdown table with columns Check, Result, Reason; Result is pass |
+  fail. One row each for: Arabic version, right-to-left layout, language
+  switch, phone formats, WhatsApp, payment methods, VAT display, local
+  trust signals.
 
 ## Plan
 - Fix now, without a test: list, with why it is safe.
-- Tests: the experiment ids handed to `experiment-plan`.
-- Research still needed: method, sample, effort in days.
+- Tests: experiment ids handed to `experiment-plan`, or "None:" and why.
+- Research still needed: Markdown table with columns Method, Sample,
+  Effort in days.
 - Next 30 days: order of work by week.
-- Measure: metrics, window, control, stop condition.
+- Measure: metrics, window, control, guard metric that must not fall,
+  stop condition.
 
 ## Open items
 | Item | Owner | Due |

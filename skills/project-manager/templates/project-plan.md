@@ -10,7 +10,7 @@ Example: [Daleel plan](../examples/daleel-project-plan.md).
 # Project plan (`project-plan`)
 
 - Client: client name
-- Version: v<n>, YYYY-MM-DD
+- Version: v<n> (a whole number), YYYY-MM-DD
 - Author: `project-manager`
 - Status: draft | in review | changes requested | signed off | superseded
 - Built from: `roadmap-90d` v<n>, `marketing-strategy` v<n>,
@@ -28,16 +28,23 @@ Example: [Daleel plan](../examples/daleel-project-plan.md).
 - Budget: monthly media budget (AED)
 
 ## Deliverables
-Table | ID | Deliverable | Artifact id | Owner | Signer | Due | State |
+Table one | ID | Deliverable | Artifact id | Due | State |
+Table two | ID | Owner | Signer |
 - One row per roadmap action; every roadmap action has a row
+- Owner and signer are agent ids; Signer is a dash when the artifact
+  has no sign-off; Due is YYYY-MM-DD
 - State: one of queued, in progress, in review, signed off, delivered,
   blocked
 
 ## Task schedule
-Table one | ID | Task | Owner | Signer | Days | Class |
-Table two | ID | Start | End | After |
-- Task: an output noun; owner and signer are agent ids or "client"
-- Days: working days; Start and End dates; After: task ids
+Table one | ID | Task | Owner | Days | Class |
+Table two | ID | Signer | Outside party | Start | End | After |
+- Task: an output noun; Owner is an agent id or `client`; Signer is an
+  agent id, a dash where the task has none
+- Outside party: a body that is no agent (an ad platform, a regulator)
+  named in words, a dash when none
+- Days: working days; Start and End are YYYY-MM-DD; After: task ids,
+  a dash for a first task
 - Class: copy, design, build, sign-off, client approval, filing,
   client input
 - Include sign-off, client approval, filing and tracking-test tasks
@@ -53,19 +60,20 @@ Table two | ID | Start | End | After |
 
 ## Calendar
 - Client's week: working days and the Friday pattern
-- Holidays: each with status announced or estimate (UAE market pack)
+- Holidays: each date YYYY-MM-DD with status announced or estimate (UAE
+  market pack)
 - Ramadan: dates as estimate and the reduced hours
 - Leave and summer: planned leave and dates away
 - Days removed from the working calendar: list of dates
 
 ## Responsibility matrix
-Table | Deliverable | R | A | C | I |
-- One A per row, an agent id; C at most two; never the Project Manager
-  for content
+- One line per deliverable: R, A, C and I, each an agent id in
+  backticks; one A; C at most two; never `project-manager` for content
 
 ## Capacity
-Table | Agent | Week | Planned hours | Available hours | Percent loaded |
-- Percent as a number; flag above 80 amber and above 90 red
+Table | Agent | Week | Planned hours | Available hours | Percent |
+- Agent is an agent id; Week is the Monday, YYYY-MM-DD; Percent is a
+  number; flag above 80 amber and above 90 red
 - Confirmation: the `resource-confirmation` version and its date
 
 ## Cadence and escalation
@@ -85,6 +93,7 @@ Table | Agent | Week | Planned hours | Available hours | Percent loaded |
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-- Operations Manager signs off; every agent confirms briefed tasks;
-  Account Manager chases client inputs and carries date changes
+| `operations-manager` | Signs off; confirms availability | YYYY-MM-DD |
+| `account-manager` | Chases client inputs; carries date changes | YYYY-MM-DD |
+| all | Confirm briefed tasks and due dates | YYYY-MM-DD |
 ```

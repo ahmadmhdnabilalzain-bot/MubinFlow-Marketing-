@@ -27,7 +27,8 @@ event names, UTM values and tolerances live in the shared
 
 ## Decisions
 - Three to five decisions the data must support, each with an owner (agent
-  id or role) and a cadence (weekly, monthly). A KPI with no decision is cut.
+  id or role) and a cadence (weekly, monthly or quarterly). A KPI with no
+  decision is cut.
 
 ## KPI map
 | KPI | Events | Data source | Target (unit) | Basis |
@@ -74,7 +75,7 @@ event names, UTM values and tolerances live in the shared
 | `ppc-specialist` | <use the UTM rules and conversions> | <YYYY-MM-DD> |
 | `seo-specialist` | <use the UTM rules and events> | <YYYY-MM-DD> |
 | `crm-email-specialist` | <use the events and UTM rules> | <YYYY-MM-DD> |
-| `marketing-strategist` | <read the KPI map against the strategy> | <date> |
+| `marketing-strategist` | <check the KPI map> | <YYYY-MM-DD> |
 | `performance-lead` | <use targets and rhythm> | <YYYY-MM-DD> |
 | `cro-specialist` | <use the events for test metrics> | <YYYY-MM-DD> |
 | `social-media-manager` | <use the UTM rules and events> | <YYYY-MM-DD> |

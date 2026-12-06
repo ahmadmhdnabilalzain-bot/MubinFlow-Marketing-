@@ -1,0 +1,332 @@
+{
+  "_from": "skills/marketing-analyst/examples/performance-report-rimal.md",
+  "envelope": {
+    "artifact": "performance-report",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2026-11-30",
+    "author": "marketing-analyst",
+    "status": "draft",
+    "builtFrom": [
+      {
+        "artifact": "paid-report",
+        "version": 1
+      },
+      {
+        "artifact": "social-report",
+        "version": 1
+      },
+      {
+        "artifact": "lifecycle-report",
+        "version": 1
+      },
+      {
+        "artifact": "publishing-log",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Confirm or cap the 113% spend pace",
+        "owner": "performance-lead",
+        "due": "2026-12-02"
+      },
+      {
+        "item": "Watch the rebound toward AED 54,000",
+        "owner": "marketing-analyst",
+        "due": "2026-12-07"
+      },
+      {
+        "item": "Below AED 47,400: anomaly playbook",
+        "owner": "marketing-analyst",
+        "due": "2026-12-07"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "Use the verdict in the weekly client call",
+        "by": "2026-11-30"
+      },
+      {
+        "to": "performance-lead",
+        "next": "Decide the Meta and retargeting actions",
+        "by": "2026-12-02"
+      },
+      {
+        "to": "marketing-strategist",
+        "next": "Check the sale lift against strategy",
+        "by": "2026-12-04"
+      },
+      {
+        "to": "cro-specialist",
+        "next": "Use basket and conversion findings",
+        "by": "2026-12-04"
+      }
+    ]
+  },
+  "body": {
+    "period": "2026-W48",
+    "verdict": {
+      "summary": {
+        "$lines": [
+          "Revenue is AED 61,200, AED 8,800 (+17%) above the",
+          "mean of the four preceding weeks (W44 to W47, same",
+          "weekdays) and above the three-standard-deviation",
+          "limit. The week held the White Friday sale (Friday",
+          "27 November), so most of the lift is probably the",
+          "sale; spend ran 13% over the weekly plan."
+        ]
+      },
+      "dataPulledAt": "2026-11-30 08:00 GST",
+      "comparisonBasis": {
+        "$lines": [
+          "Mean of the four preceding weeks (W44 to W47, same",
+          "weekdays)"
+        ]
+      }
+    },
+    "scorecard": [
+      {
+        "kpi": "Revenue (Shopify, AED)",
+        "thisWeek": "61200.00",
+        "comparison": "52400.00",
+        "change": "+16.8%",
+        "targetOrPace": {
+          "$lines": [
+            "limits 47,400 to 57,400 (four-week limits are a",
+            "stopgap until eight weeks exist)"
+          ]
+        },
+        "status": "act"
+      },
+      {
+        "kpi": "Orders",
+        "thisWeek": {
+          "value": 420,
+          "unit": "count"
+        },
+        "comparison": {
+          "value": 380,
+          "unit": "count"
+        },
+        "change": "+10.5%",
+        "targetOrPace": "on pace",
+        "status": "on-pace"
+      },
+      {
+        "kpi": "Average order (AED)",
+        "thisWeek": "145.70",
+        "comparison": "137.90",
+        "change": "+5.7%",
+        "targetOrPace": "on pace",
+        "status": "on-pace"
+      },
+      {
+        "kpi": "Sessions",
+        "thisWeek": {
+          "value": 21400,
+          "unit": "count"
+        },
+        "comparison": {
+          "value": 19100,
+          "unit": "count"
+        },
+        "change": "+12.0%",
+        "targetOrPace": "on pace",
+        "status": "on-pace"
+      },
+      {
+        "kpi": "Conversion rate",
+        "thisWeek": {
+          "value": 1.96,
+          "unit": "percent"
+        },
+        "comparison": {
+          "value": 1.99,
+          "unit": "percent"
+        },
+        "change": "-0.03 pt",
+        "targetOrPace": "no reliable change",
+        "status": "no-reliable-change"
+      },
+      {
+        "kpi": "Media spend (AED)",
+        "thisWeek": "9100.00",
+        "comparison": "8300.00",
+        "change": "+9.6%",
+        "targetOrPace": {
+          "$lines": [
+            "weekly plan 8,077 (35,000 x 12 / 52), 113% of it"
+          ]
+        },
+        "status": "watch"
+      },
+      {
+        "kpi": "Revenue per AED spent",
+        "thisWeek": {
+          "value": 6.73,
+          "unit": "ratio"
+        },
+        "comparison": {
+          "value": 6.31,
+          "unit": "ratio"
+        },
+        "change": "+6.5%",
+        "targetOrPace": "goal at least 4",
+        "status": "on-pace"
+      }
+    ],
+    "whatChangedAndWhy": {
+      "findings": [
+        {
+          "what": {
+            "$lines": [
+              "Growth came from traffic and basket size, not",
+              "conversion. Bridge of the AED 8,800 change: traffic",
+              "+6,310, average order +3,284, conversion rate -794",
+              "(sum 8,800)."
+            ]
+          },
+          "cause": {
+            "$lines": [
+              "Sale traffic (sessions +2,300) and gift bundles",
+              "lifted the basket from AED 137.9 to AED 145.7."
+            ]
+          },
+          "confidence": "probable",
+          "soWhat": "The lift will not repeat after the sale."
+        },
+        {
+          "what": {
+            "$lines": [
+              "Meta looks better inside Meta than outside it. Meta",
+              "reports 160 purchases against 98 in GA4: ratio 1.63,",
+              "last month 1.53. Spend AED 5,300; cost per purchase",
+              "AED 54 on GA4, AED 33 in Meta."
+            ]
+          },
+          "cause": {
+            "$lines": [
+              "The usual view-window overlap; the tracking checks",
+              "passed. Use AED 54 for decisions."
+            ]
+          },
+          "confidence": "probable",
+          "soWhat": {
+            "$lines": [
+              "Raising budget on Meta's 160 would overspend."
+            ]
+          }
+        },
+        {
+          "what": {
+            "$lines": [
+              "Cash on delivery hides sale revenue. 29% of orders",
+              "are cash on delivery (mean 28%) and confirm late;",
+              "the last two days are provisional."
+            ]
+          },
+          "cause": "Cash on delivery orders confirm late.",
+          "confidence": "confirmed",
+          "soWhat": "Revenue may move by a few percent."
+        }
+      ],
+      "bridge": {
+        "total": {
+          "value": 8800,
+          "unit": "aed"
+        },
+        "drivers": [
+          {
+            "driver": "Traffic",
+            "change": {
+              "value": 6310,
+              "unit": "aed"
+            }
+          },
+          {
+            "driver": "Average order",
+            "change": {
+              "value": 3284,
+              "unit": "aed"
+            }
+          },
+          {
+            "driver": "Conversion rate",
+            "change": {
+              "value": -794,
+              "unit": "aed"
+            }
+          }
+        ]
+      }
+    },
+    "recommendations": [
+      {
+        "rank": 1,
+        "action": "Hold Meta prospecting budget",
+        "owner": "performance-lead",
+        "impact": "4000.00",
+        "effort": 1,
+        "confidence": 0.6,
+        "due": "2026-12-02"
+      },
+      {
+        "rank": 2,
+        "action": "Extend the gifting bundle into December",
+        "owner": "social-media-manager",
+        "impact": "9000.00",
+        "effort": 3,
+        "confidence": 0.6,
+        "due": "2026-12-07"
+      },
+      {
+        "rank": 3,
+        "action": {
+          "$lines": [
+            "Add a cash-on-delivery confirmation step to the",
+            "revenue view"
+          ]
+        },
+        "owner": "marketing-analyst",
+        "impact": "0.00",
+        "effort": 1,
+        "confidence": 0.9,
+        "due": "2026-12-04"
+      }
+    ],
+    "dataCaveats": [
+      {
+        "caveat": {
+          "$lines": [
+            "GA4 purchases are about 61% of Meta-claimed",
+            "purchases; consent-denied users are missing."
+          ]
+        },
+        "size": {
+          "$lines": [
+            "GA4 purchases are about 61% of Meta-claimed",
+            "purchases"
+          ]
+        }
+      },
+      {
+        "caveat": {
+          "$lines": [
+            "Returns from cash on delivery are not netted from",
+            "revenue yet."
+          ]
+        },
+        "size": {
+          "notKnown": {
+            "$lines": [
+              "Size not stated in the example; ask the analyst"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

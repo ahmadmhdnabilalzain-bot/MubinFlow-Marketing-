@@ -1,0 +1,159 @@
+{
+  "_from": "skills/project-manager/examples/daleel-task-log.md",
+  "envelope": {
+    "artifact": "task-log",
+    "client": "Daleel Home Care (fictional)",
+    "version": 2,
+    "date": "2027-01-18",
+    "author": "project-manager",
+    "status": "draft",
+    "builtFrom": [
+      {
+        "artifact": "project-plan",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "gap: T07 has no row yet; starts 2027-01-19",
+        "owner": "project-manager",
+        "due": "2027-01-19"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "operations-manager",
+        "next": "Read rework and cycle time for week 2",
+        "by": "2027-01-19"
+      },
+      {
+        "to": "marketing-analyst",
+        "next": "Take the rows into the delivery metrics",
+        "by": "2027-01-22"
+      }
+    ]
+  },
+  "body": {
+    "rowsTo": "2027-01-18",
+    "rows": [
+      {
+        "taskId": "T01",
+        "artifactId": "none",
+        "owner": "account-manager",
+        "from": "queued",
+        "to": "in-progress",
+        "timestamp": "2027-01-11 09:00",
+        "reason": ""
+      },
+      {
+        "taskId": "T01",
+        "artifactId": "none",
+        "owner": "account-manager",
+        "from": "in-progress",
+        "to": "delivered",
+        "timestamp": "2027-01-11 11:30",
+        "reason": ""
+      },
+      {
+        "taskId": "T02",
+        "artifactId": "none",
+        "owner": "client",
+        "from": "queued",
+        "to": "in-progress",
+        "timestamp": "2027-01-11 11:35",
+        "reason": ""
+      },
+      {
+        "taskId": "T03",
+        "artifactId": "measurement-plan",
+        "owner": "marketing-analyst",
+        "from": "queued",
+        "to": "in-progress",
+        "timestamp": "2027-01-12 09:10",
+        "reason": ""
+      },
+      {
+        "taskId": "T02",
+        "artifactId": "none",
+        "owner": "client",
+        "from": "in-progress",
+        "to": "blocked",
+        "timestamp": "2027-01-13 16:00",
+        "reason": "price list"
+      },
+      {
+        "taskId": "T02",
+        "artifactId": "none",
+        "owner": "client",
+        "from": "blocked",
+        "to": "delivered",
+        "timestamp": "2027-01-14 12:10",
+        "reason": "prices in"
+      },
+      {
+        "taskId": "T08",
+        "artifactId": "budget-allocation",
+        "owner": "performance-lead",
+        "from": "queued",
+        "to": "in-progress",
+        "timestamp": "2027-01-14 12:30",
+        "reason": ""
+      },
+      {
+        "taskId": "T14",
+        "artifactId": "landing-page-spec",
+        "owner": "cro-specialist",
+        "from": "queued",
+        "to": "in-progress",
+        "timestamp": "2027-01-14 12:30",
+        "reason": ""
+      },
+      {
+        "taskId": "T03",
+        "artifactId": "measurement-plan",
+        "owner": "marketing-analyst",
+        "from": "in-progress",
+        "to": "in-review",
+        "timestamp": "2027-01-14 15:45",
+        "reason": ""
+      },
+      {
+        "taskId": "T04",
+        "artifactId": "measurement-plan",
+        "owner": "account-manager",
+        "from": "in-review",
+        "to": "signed-off",
+        "timestamp": "2027-01-15 10:20",
+        "reason": ""
+      },
+      {
+        "taskId": "T08",
+        "artifactId": "budget-allocation",
+        "owner": "performance-lead",
+        "from": "in-progress",
+        "to": "in-review",
+        "timestamp": "2027-01-15 17:00",
+        "reason": ""
+      },
+      {
+        "taskId": "T08",
+        "artifactId": "budget-allocation",
+        "owner": "performance-lead",
+        "from": "in-review",
+        "to": "in-progress",
+        "timestamp": "2027-01-18 09:40",
+        "reason": "caps"
+      },
+      {
+        "taskId": "T14",
+        "artifactId": "landing-page-spec",
+        "owner": "cro-specialist",
+        "from": "in-progress",
+        "to": "in-review",
+        "timestamp": "2027-01-18 14:15",
+        "reason": ""
+      }
+    ]
+  }
+}

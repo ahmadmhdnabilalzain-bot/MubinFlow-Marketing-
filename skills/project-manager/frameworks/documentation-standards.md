@@ -22,9 +22,9 @@ and when two sources disagree about what is true.
 
 Lowercase, hyphenated, no spaces. Pattern:
 
-`<client>-<artifact-id>-<subject>-v<major>.<minor>-<yyyy-mm-dd>`
+`<client>-<artifact-id>-<subject>-v<n>-<yyyy-mm-dd>`
 
-Example: `daleel-project-plan-q1-v2.1-2027-01-18`.
+Example: `daleel-project-plan-q1-v2-2027-01-18`.
 
 - Client slug first so folders sort by client.
 - Artifact id from `org/artifacts.json` where one exists.
@@ -33,10 +33,11 @@ Example: `daleel-project-plan-q1-v2.1-2027-01-18`.
 
 ## Versions
 
-- Minor number (v1.1): corrections that do not change scope, dates or
-  cost.
-- Major number (v2.0): any change to a commitment, decided through
-  [change control](../playbooks/change-control.md).
+- A version is a whole number: v1, v2. Every change makes the next
+  number; the "What changed" line says whether it moved a commitment.
+- A change to a commitment is decided through
+  [change control](../playbooks/change-control.md) before the new
+  version is issued.
 - Send only the latest version; mark old ones `-superseded` in the
   folder and never delete them while the project is live.
 - A client-approved version is frozen: edits create a new version.
@@ -70,8 +71,9 @@ cut it.
 
 ## Worked mini-example
 
-Rimal Roastery Eid campaign: file `rimal-creative-brief-eid-v1.0-
-2027-02-15` is approved; client asks to swap the hero image. Since the
-brief is approved, create v1.1 if the change keeps the offer, dates and
-budget, or v2.0 through change control if it adds a production day. Log
-the decision, mark v1.0 superseded, update the linked task.
+Rimal Roastery Eid campaign: file `rimal-creative-brief-eid-v1-
+2027-02-15` is approved; the client asks to swap the hero image. Issue
+v2 either way; if the change keeps the offer, dates and budget, the
+"What changed" line says no commitment moved; if it adds a production
+day, decide it through change control first. Log the decision, mark v1
+superseded, update the linked task.

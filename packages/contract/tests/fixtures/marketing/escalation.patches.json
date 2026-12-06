@@ -1,0 +1,122 @@
+[
+  {
+    "path": "envelope.openItems.*.due",
+    "example": "2026-11-10 16:00, 2026-11-10 17:00",
+    "fixture": "2026-11-10",
+    "why": "The envelope due date is a date; the time of day is dropped."
+  },
+  {
+    "path": "envelope.handOff.0.by",
+    "example": "2026-11-10 17:00",
+    "fixture": "2026-11-10",
+    "why": "The envelope by date is a date; the time of day is dropped."
+  },
+  {
+    "path": "body.issue",
+    "example": "three sentences and Severity: red in one paragraph",
+    "fixture": "what and severity apart",
+    "why": "Two fields joined in one line."
+  },
+  {
+    "path": "body.impact.timeDays.basis",
+    "example": "Eid is eight days away",
+    "fixture": "The example gives no further basis",
+    "why": "The template asks for a basis on each impact."
+  },
+  {
+    "path": "body.impact.reach.basis",
+    "example": "[judgment]",
+    "fixture": "[judgment]",
+    "why": "Basis taken from the tag on the figure."
+  },
+  {
+    "path": "body.impact.healthScore",
+    "example": "Health score from 79 to about 62 (amber to red)",
+    "fixture": "before 79, after 62, basis About 62 (amber to red)",
+    "why": "A value and its basis joined in one line."
+  },
+  {
+    "path": "body.impact.renewalRisk.basis",
+    "example": "renewal at risk",
+    "fixture": "The example gives no further basis",
+    "why": "The template asks for a basis on each impact."
+  },
+  {
+    "path": "body.impact.money.amount",
+    "example": "Spend on the wrong page: AED 2,950; and the lost revenue",
+    "fixture": "2950.00; lost revenue and contribution kept in reach",
+    "why": "One money field in the template; the figures are kept."
+  },
+  {
+    "path": "body.knownAndUnknown.unknown.0.by",
+    "example": "by 2026-11-10 16:00",
+    "fixture": "2026-11-10",
+    "why": "A date field; the time of day is dropped."
+  },
+  {
+    "path": "body.toldToTheClient",
+    "example": "Call to Layla at 11:50 by the Account Manager: ... Recap",
+    "fixture": "words, speaker, when, channel apart; the recap left out",
+    "why": "Several fields joined in one line; the recap has no field."
+  },
+  {
+    "path": "body.options.0.clientEffect",
+    "example": "no effect on the client or the team given",
+    "fixture": "Not stated in the example",
+    "why": "The template asks for both effects."
+  },
+  {
+    "path": "body.options.0.teamEffect",
+    "example": "no effect on the team given",
+    "fixture": "Not stated in the example",
+    "why": "The template asks for the effect on the team."
+  },
+  {
+    "path": "body.options.1.risk",
+    "example": "no risk given",
+    "fixture": "Not stated in the example",
+    "why": "The template asks for the risk."
+  },
+  {
+    "path": "body.options.1.teamEffect",
+    "example": "no effect on the team given",
+    "fixture": "Not stated in the example",
+    "why": "The template asks for the effect on the team."
+  },
+  {
+    "path": "body.options.2.clientEffect",
+    "example": "no effect on the client given",
+    "fixture": "Not stated in the example",
+    "why": "The template asks for the effect on the client."
+  },
+  {
+    "path": "body.options.2.teamEffect",
+    "example": "no effect on the team given",
+    "fixture": "Not stated in the example",
+    "why": "The template asks for the effect on the team."
+  },
+  {
+    "path": "body.recommendation",
+    "example": "Option b. Agency margin ... Say: ... Prevention started: ...",
+    "fixture": "option, why, sayToClient; prevention left out",
+    "why": "Several fields in one paragraph; prevention has no field."
+  },
+  {
+    "path": "body.timeline.events",
+    "example": "one paragraph of dated events",
+    "fixture": "five rows; the day of 11:20 onwards from the line's date",
+    "why": "A table in the template, prose in the example."
+  },
+  {
+    "path": "(closing note)",
+    "example": "The ask sits in Open items as well as the summary ...",
+    "fixture": null,
+    "why": "Commentary after the rule; the template has no field for it."
+  },
+  {
+    "path": "envelope.openItems.*.owner",
+    "example": "Managing Director, Performance Lead, Operations Manager",
+    "fixture": "person objects with the same words",
+    "why": "Roles are owners of the person kind."
+  }
+]

@@ -1,0 +1,384 @@
+{
+  "_from": "skills/seo-specialist/examples/tharwa-ranking-report.md",
+  "envelope": {
+    "artifact": "ranking-report",
+    "client": "Tharwa Advisory",
+    "version": 1,
+    "date": "2026-12-03",
+    "author": "seo-specialist",
+    "status": "released",
+    "builtFrom": [
+      {
+        "artifact": "measurement-plan",
+        "version": 2
+      },
+      {
+        "artifact": "seo-change-set",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "performance-lead",
+      "date": "2026-12-03"
+    },
+    "release": {
+      "by": "Arjun, business development",
+      "date": "2026-12-04",
+      "level": 1
+    },
+    "openItems": [
+      {
+        "item": "Analyse the two lost positions",
+        "owner": "seo-specialist",
+        "due": "2026-12-08"
+      },
+      {
+        "item": "Merge three thin FAQ pages, 301s",
+        "owner": "web-developer",
+        "due": "2026-12-20"
+      },
+      {
+        "item": "Client approval: one guide a month",
+        "owner": {
+          "person": "Hessa, managing partner"
+        },
+        "due": "2026-12-10"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "marketing-analyst",
+        "next": "Use the scorecard; reconcile leads",
+        "by": "2026-12-05"
+      }
+    ]
+  },
+  "body": {
+    "headline": [
+      {
+        "$lines": [
+          "Non-brand organic clicks 410, up 24 per cent on",
+          "October and up 61 per cent on November 2025."
+        ]
+      },
+      {
+        "$lines": [
+          "Organic leads: 11 enquiries, 4 qualified (turnover",
+          "at least AED 3 million and a booked discovery call)."
+        ]
+      },
+      {
+        "$lines": [
+          "Driver: the corporate tax registration guide,",
+          "published 3 November and checked by Hessa on 2",
+          "November, reached 130 clicks."
+        ]
+      },
+      {
+        "$lines": [
+          "Risk: the November 2026 core update ended on 24",
+          "November; two money pages lost positions, cause not",
+          "established."
+        ]
+      },
+      {
+        "$lines": [
+          "Decision for the client: approve one new guide a",
+          "month with Hessa as expert checker."
+        ]
+      }
+    ],
+    "scorecard": [
+      {
+        "kpi": "Non-brand clicks",
+        "thisMonth": {
+          "value": 410,
+          "unit": "count"
+        },
+        "lastMonth": {
+          "value": 331,
+          "unit": "count"
+        },
+        "lastYear": {
+          "value": 255,
+          "unit": "count"
+        },
+        "target": {
+          "value": 450,
+          "unit": "count"
+        }
+      },
+      {
+        "kpi": "Impressions",
+        "thisMonth": {
+          "value": 21300,
+          "unit": "count"
+        },
+        "lastMonth": {
+          "value": 16300,
+          "unit": "count"
+        },
+        "lastYear": {
+          "value": 11900,
+          "unit": "count"
+        },
+        "target": {
+          "value": 24000,
+          "unit": "count"
+        }
+      },
+      {
+        "kpi": "Organic conversions",
+        "thisMonth": {
+          "value": 11,
+          "unit": "count"
+        },
+        "lastMonth": {
+          "value": 8,
+          "unit": "count"
+        },
+        "lastYear": {
+          "notKnown": {
+            "$lines": [
+              "The 2025 tracking is not in the export; Arjun will",
+              "ask the previous agency for it by 2026-12-20"
+            ]
+          }
+        },
+        "target": {
+          "value": 12,
+          "unit": "count"
+        }
+      },
+      {
+        "kpi": "Indexed valid pages",
+        "thisMonth": {
+          "value": 41,
+          "unit": "count"
+        },
+        "lastMonth": {
+          "value": 40,
+          "unit": "count"
+        },
+        "lastYear": {
+          "value": 28,
+          "unit": "count"
+        },
+        "target": {
+          "value": 44,
+          "unit": "count"
+        }
+      },
+      {
+        "kpi": "Vitals pass rate",
+        "thisMonth": {
+          "value": 100,
+          "unit": "percent"
+        },
+        "lastMonth": {
+          "value": 100,
+          "unit": "percent"
+        },
+        "lastYear": {
+          "notKnown": {
+            "$lines": [
+              "The Search Console vitals history is not in the",
+              "export; Arjun will ask the previous agency for it by",
+              "2026-12-20"
+            ]
+          }
+        },
+        "target": {
+          "value": 100,
+          "unit": "percent"
+        }
+      },
+      {
+        "kpi": "Referring domains won",
+        "thisMonth": {
+          "value": 2,
+          "unit": "count"
+        },
+        "lastMonth": {
+          "value": 1,
+          "unit": "count"
+        },
+        "lastYear": {
+          "notKnown": "Not known"
+        },
+        "target": {
+          "value": 2,
+          "unit": "count"
+        }
+      }
+    ],
+    "whatChangedAndWhy": [
+      {
+        "movement": "Clicks rose 24 per cent.",
+        "cause": {
+          "$lines": [
+            "The new guide (130 clicks) and title changes on",
+            "three service pages shipped 2026-10-12, read after",
+            "four weeks; evidence is the Search Console page and",
+            "query split."
+          ]
+        }
+      },
+      {
+        "movement": {
+          "$lines": [
+            "\"vat registration uae\" fell from position 6 to 9 on",
+            "14 and 15 November, inside the core update rollout",
+            "(10 to 24 November)."
+          ]
+        },
+        "cause": {
+          "notKnown": {
+            "$lines": [
+              "Cause not established until the week of 2026-12-01:",
+              "Google advises waiting a week after the rollout ends",
+              "before analysing"
+            ]
+          }
+        }
+      },
+      {
+        "movement": {
+          "$lines": [
+            "Impressions up 31 per cent while click rate fell",
+            "from 2.4 to 2.0 per cent."
+          ]
+        },
+        "cause": {
+          "$lines": [
+            "More impressions on informational queries with",
+            "answer boxes."
+          ]
+        }
+      }
+    ],
+    "workShipped": [
+      {
+        "changeSet": "CS-01",
+        "date": "2026-10-12",
+        "change": "Titles on three service pages",
+        "firstRead": {
+          "$lines": [
+            "Non-brand clicks to the group up 18 per cent against",
+            "a seasonal forecast; positive, not yet conclusive",
+            "because the control group is four pages."
+          ]
+        }
+      }
+    ],
+    "rankings": [
+      {
+        "cluster": "VAT (English)",
+        "termsTracked": {
+          "value": 14,
+          "unit": "count"
+        },
+        "inTop3": {
+          "value": 3,
+          "unit": "count"
+        },
+        "inTop10": {
+          "value": 8,
+          "unit": "count"
+        },
+        "change": 1
+      },
+      {
+        "cluster": "Corporate tax (English)",
+        "termsTracked": {
+          "value": 16,
+          "unit": "count"
+        },
+        "inTop3": {
+          "value": 2,
+          "unit": "count"
+        },
+        "inTop10": {
+          "value": 7,
+          "unit": "count"
+        },
+        "change": 1
+      },
+      {
+        "cluster": "Bookkeeping (English)",
+        "termsTracked": {
+          "value": 10,
+          "unit": "count"
+        },
+        "inTop3": {
+          "value": 1,
+          "unit": "count"
+        },
+        "inTop10": {
+          "value": 4,
+          "unit": "count"
+        },
+        "change": 0
+      }
+    ],
+    "localAndLinks": {
+      "views": {
+        "notKnown": "Not yet tracked"
+      },
+      "calls": {
+        "notKnown": "Not yet tracked"
+      },
+      "directionRequests": {
+        "notKnown": "Not yet tracked"
+      },
+      "reviewCount": {
+        "value": 38,
+        "unit": "count"
+      },
+      "rating": {
+        "value": 4.8,
+        "unit": "stars"
+      },
+      "replyRate": {
+        "notKnown": {
+          "$lines": [
+            "Not stated in the example; read from the Business",
+            "Profile"
+          ]
+        }
+      },
+      "linksWon": [
+        {
+          "link": "A free zone newsletter feature (nofollow)",
+          "pageLifted": {
+            "notKnown": "Not stated in the example"
+          }
+        },
+        {
+          "link": {
+            "$lines": [
+              "A trade association member listing (followed)"
+            ]
+          },
+          "pageLifted": {
+            "notKnown": "Not stated in the example"
+          }
+        }
+      ]
+    },
+    "methodNote": {
+      "dataSources": {
+        "$lines": [
+          "Search Console domain property, final data; GA4 key",
+          "events from the `measurement-plan`."
+        ]
+      },
+      "dateRanges": "November 2026",
+      "trackerCountry": "UAE",
+      "trackerDevice": "mobile",
+      "trackerCity": "Dubai",
+      "brandTermListVersion": "Unchanged since March"
+    }
+  }
+}

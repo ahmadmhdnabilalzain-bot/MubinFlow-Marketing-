@@ -17,14 +17,7 @@ const FRAME = ["Open items", "Hand-off"];
  * and example tests, because the pack still has to be fixed. The list
  * can only shrink: a test fails when an id on it would now pass.
  */
-export const MARKETING_PENDING_PACK_FIX: readonly string[] = [
-  // example headings "7. Offer and process" and "10. Baseline (taken ...)"
-  "client-brief",
-  // template has no fenced block; example headings differ from it
-  "marketing-strategy",
-  // template has no fenced block; example headings differ from it
-  "client-report",
-];
+export const MARKETING_PENDING_PACK_FIX: readonly string[] = [];
 
 export const entryOf = (id: string) =>
   (MARKETING_REGISTRY as Record<string, MarketingEntry>)[id] as
