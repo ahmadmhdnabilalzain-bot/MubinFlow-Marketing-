@@ -58,7 +58,9 @@ describe("attached files", () => {
       await call();
       expect(a.files[0].leftOut).toBe(1);
       const m = (await r.list(r.client, "customer-material"))[0];
-      expect(m.textData).toBe("Bread 5 AED.\nCake 9 AED.");
+      expect(m.textData).toBe(
+        "Bread 5 AED.\nPay with [card number removed] now.\nCake 9 AED.");
+      expect(a.files[0].message).toContain("left out");
       expect(JSON.stringify(await r.list(r.client, "intake")))
         .not.toContain("4111");
       const items = await r.inbox(r.ownerWho);

@@ -11,7 +11,10 @@ import {
 } from "./common";
 import { marketingIntakeFiles } from "./intake-attach";
 import { MarketingIntakeLicenceIn } from "./intake-input";
-import { marketingIntakeActivities } from "./intake-text";
+import {
+  marketingIntakeActivities, marketingIntakeClean,
+} from "./intake-text";
+import { marketingIntakeWithin } from "./intake-time";
 import {
   MARKETING_INTAKE_ROLES, type MarketingIntakeAnswer,
   type MarketingIntakePorts, type MarketingIntakeSettings,
@@ -29,13 +32,9 @@ export type MarketingIntakeLicenceAnswer = {
   tableVersion: number | null; sectors: string[]; material: string | null;
 };
 
-async function readTable(s: MarketingIntakeSettings): Promise<unknown> {
-  try {
-    return s.table ? await s.table() : null;
-  } catch {
-    return null;
-  }
-}
+const readTable = (s: MarketingIntakeSettings): Promise<unknown> =>
+  marketingIntakeWithin(s.tableTimeoutMs,
+    async () => (s.table ? await s.table() : null), null);
 
 function judge(activities: string[], table: unknown) {
   const v = marketingRegulatedFromLicence({ activities, table });
@@ -68,10 +67,16 @@ export async function marketingIntakeLicence(
   if (!f || f.reason === "not-found") {
     return marketingRefuse("file-not-found", "no such file");
   }
+  if (f.reason === "purpose-conflict") {
+    return marketingRefuse("purpose-conflict", f.message);
+  }
+  // The verdict rests on the whole text, never on what was cut to
+  // store; with no whole text to read it is unsure.
   const table = await readTable(s);
-  const out = f.status === "refused" ? { verdict: "unsure" as const,
-    sectors: [] as string[], version: null }
-    : judge(marketingIntakeActivities(f.text), table);
+  const out = f.status === "refused" || f.whole === null
+    ? { verdict: "unsure" as const, sectors: [] as string[], version: null }
+    : judge(marketingIntakeActivities(marketingIntakeClean(f.whole)),
+      table);
   return keepAnswer(ports, i, who.signer, f.material ?? null, out);
 }
 
@@ -107,6 +112,12 @@ async function keepAnswer(
     if (held.value === regulated && held.source === "licence-activity") {
       return marketingOk({ applied: true });
     }
+    // The audit entry first: with none, the flag does not change.
+    const au = await marketingAuditNow(ports, i.client,
+      { kind: "signer", signer: by }, "setting",
+      [material ?? marketingKeyedId("licence", i.client)], `regulated:${key}`);
+    if (au) return marketingRefuse("audit-failed", "the flag was not "
+      + "changed: " + au.message);
     const w = await tx.replace(i.client, "profile", { ...p.record,
       regulated: { value: regulated, source: "licence-activity" } },
     p.version);
@@ -114,8 +125,9 @@ async function keepAnswer(
       : marketingRefuse("store-failed", w.message);
   });
   if (!done.ok) {
-    return marketingRefuse(done.code === "no-profile" ? "no-profile"
-      : "store-failed", done.message);
+    const code = done.code === "no-profile" || done.code === "audit-failed"
+      ? done.code : "store-failed";
+    return marketingRefuse(code, done.message);
   }
   const applied = (done as { applied: boolean }).applied;
   await after(ports, i.client, base, applied, key, by, material);
@@ -134,9 +146,6 @@ async function after(
       ["confirm-not-regulated", ...about], `confirm:${key}`);
     return;
   }
-  await marketingAuditNow(ports, client, { kind: "signer", signer: by },
-    "setting", [material ?? marketingKeyedId("licence", client)],
-    `regulated:${key}`);
   if (a.verdict === "prohibited") {
     // contract: missing. No field says paid advertising has stopped; the
     // operator is told, and the profile holds the cautious flag.
