@@ -1710,3 +1710,27 @@ The owner's words are in
 - **For the owner to decide:** whether the roster gains a film
   editor of its own, a nineteenth agent under the creative
   director; the lead recommends it.
+
+### 4av. More agents, and editing software of the first rank (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-41.md`.
+
+- **The roster is the lead's to extend** for the owner's aim.
+  The lead adds six, each with a senior pack of its own: a film
+  editor, a colourist, a sound designer and mixer, a compositor
+  for effects and clean-up (all under the creative director); a
+  trend and culture analyst (under the account manager); a
+  community manager (under the social media manager's lead).
+  They are briefed once the units now changing the roster's
+  data have merged.
+- **Editing.** FFmpeg alone is not accepted, and no consumer
+  editor. The film editor works through software of the
+  standing of Premiere Pro or DaVinci Resolve, driven by a
+  program. Scout SF
+  (`docs/briefs/s4-scout-sf-editing-software.md`) establishes
+  which can be driven end to end, on what machine, under what
+  licence. The bench of unit ED stays as the editor's eyes and
+  its timeline, and hands that timeline to the chosen software.
+- **For the owner when the scout reports:** the licence and the
+  render machine with a graphics card, both of which cost money.
