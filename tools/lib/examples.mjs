@@ -13,20 +13,32 @@ const KEYS = ['Client', 'Version', 'Author', 'Status', 'Sign-off'];
 
 const isExample = (f) => /^examples\/[^/]+\.md$/.test(f.rel);
 
-// The artifact an example is, from its first "# " line, or null.
+const firstTitle = (f) =>
+  unfenced(f.lines).find((e) => /^# /.test(e.text));
+
+// The artifact named in backticks by the first "# " line, or null.
 function titleId(f, arts) {
-  const t = unfenced(f.lines).find((e) => /^# /.test(e.text));
-  const ids = [...(t?.text ?? '').matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+  const ids = [...(firstTitle(f)?.text ?? '').matchAll(/`([^`]+)`/g)]
+    .map((m) => m[1]);
   return arts.find((a) => ids.includes(a.id)) ?? null;
+}
+
+// The longest own artifact id found in the file name on hyphen bounds.
+function nameId(f, own) {
+  const base = `-${path.basename(f.rel, '.md')}-`;
+  return own.filter((a) => base.includes(`-${a.id}-`))
+    .sort((a, b) => b.id.length - a.id.length)[0] ?? null;
 }
 
 export function classify(ctx) {
   const { list } = loadArtifacts(ctx.root);
-  const out = { artifacts: [], others: [] };
+  const own = list.filter((a) => a.producer === ctx.id);
+  const out = { artifacts: [], others: [], own };
   if (ctx.cfg.kind !== 'role') return out;
   for (const f of ctx.md.filter(isExample)) {
     const art = titleId(f, list);
-    if (art) out.artifacts.push({ f, art });
+    const named = art ? null : nameId(f, own);
+    if (art || named) out.artifacts.push({ f, art: art ?? named, named });
     else out.others.push(f.rel);
   }
   return out;
@@ -83,7 +95,14 @@ function valueProblems(ex, bad) {
   return out;
 }
 
-function oneExample(ctx, { f, art }) {
+function titleProblems(f, art, bad) {
+  const t = firstTitle(f);
+  if (t && t.text.includes(`\`${art.id}\``)) return [];
+  return [bad(t?.n ?? null, `finished artifact ${art.id} does not start `
+    + 'with the standard title line')];
+}
+
+function oneExample(ctx, { f, art, named }) {
   const bad = (line, msg) => problem('examples', ctx.show(f.rel), line, msg);
   const tplFile = ctx.md.find((t) => t.rel === `templates/${art.id}.md`);
   if (art.producer !== ctx.id || !tplFile) {
@@ -94,6 +113,7 @@ function oneExample(ctx, { f, art }) {
   if (!block) return [bad(null, `template ${art.id} has no fenced block`)];
   const ex = unfenced(f.lines);
   return [
+    ...(named ? titleProblems(f, art, bad) : []),
     ...headingProblems(block.lines, ex, bad),
     ...headerProblems(block.lines, ex, bad),
     ...valueProblems(ex, bad),
@@ -102,8 +122,20 @@ function oneExample(ctx, { f, art }) {
   ];
 }
 
+function missingExamples(ctx, found) {
+  if (ctx.cfg.kind !== 'role') return [];
+  const have = new Set(found.artifacts.map((x) => x.art.id));
+  return found.own.filter((a) => !have.has(a.id)).map((a) => problem(
+    'examples', ctx.show('examples'), null,
+    `no finished example for artifact ${a.id}`));
+}
+
 export function checkExamples(ctx) {
-  return classify(ctx).artifacts.flatMap((x) => oneExample(ctx, x));
+  const found = classify(ctx);
+  return [
+    ...found.artifacts.flatMap((x) => oneExample(ctx, x)),
+    ...missingExamples(ctx, found),
+  ];
 }
 
 export const notArtifacts = (ctx) => classify(ctx).others.map(

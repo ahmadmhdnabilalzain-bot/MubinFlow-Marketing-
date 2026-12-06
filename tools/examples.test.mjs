@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { withBreak, assertFails, edit, append } from './lib/testkit.mjs';
+import {
+  withBreak, assertFails, edit, append, example,
+} from './lib/testkit.mjs';
 
 const ROLE = 'role-pack';
 const EX = 'skills/role-pack/examples/one.md';
@@ -19,7 +21,10 @@ test('examples: an artifact of another agent fails', () => {
 });
 
 test('examples: an artifact without a template fails', () => {
-  fails(swap('(`brief`)', '(`plain`)'), 'not an artifact this pack');
+  fails((k) => {
+    k.remove('skills/role-pack/templates/plain.md');
+    swap('(`brief`)', '(`plain`)')(k);
+  }, 'not an artifact this pack');
 });
 
 test('examples: a missing section fails', () => {
@@ -97,4 +102,50 @@ test('examples: a file that is not an artifact is not checked', () => {
   assert.equal(out.status, 0, out.stdout);
   assert.match(out.stdout, /examples that are not artifacts: 1/);
   assert.match(out.stdout, /examples\/finding\.md/);
+});
+
+const link = (k, name) => append(k, 'skills/role-pack/SKILL.md',
+  `- [${name}](examples/${name}): read\n`);
+const put = (k, name, text) => {
+  k.write(`skills/role-pack/examples/${name}`, text);
+  link(k, name);
+};
+
+test('examples: a file named for its artifact is checked', () => {
+  const { out } = withBreak(ROLE, (k) => put(k, 'sahaab-brief.md',
+    example()));
+  assert.equal(out.status, 0, out.stdout);
+});
+
+test('examples: a named file without the standard title fails', () => {
+  fails((k) => put(k, 'sahaab-brief.md', example().replace(
+    '# Example (`brief`)', '# Something else')),
+  'finished artifact brief does not start with the standard title line');
+});
+
+test('examples: the other rules apply to a named file', () => {
+  fails((k) => put(k, 'sahaab-brief.md', example().replace(
+    '## Summary\nText.\n\n', '')), 'heading 1 differs');
+});
+
+test('examples: the longest artifact id in the name wins', () => {
+  fails((k) => {
+    k.write('org/artifacts.json', JSON.stringify({ artifacts: [
+      { id: 'brief', producer: 'role-pack', signOff: 'signer-pack' },
+      { id: 'plain', producer: 'role-pack', signOff: null },
+      { id: 'brief-plus', producer: 'role-pack', signOff: null }] }));
+    put(k, 'x-brief-plus.md', example('brief-plus', null));
+  }, 'brief-plus is not an artifact this pack produces');
+});
+
+test('examples: a name must match on hyphen boundaries', () => {
+  const { out } = withBreak(ROLE, (k) => put(k, 'rebrief-x.md',
+    '# Notes\n\nText.\n'));
+  assert.equal(out.status, 0, out.stdout);
+  assert.match(out.stdout, /examples that are not artifacts: 2/);
+});
+
+test('examples: an artifact with no example fails', () => {
+  fails((k) => k.remove('skills/role-pack/examples/plain.md'),
+    'no finished example for artifact plain');
 });
