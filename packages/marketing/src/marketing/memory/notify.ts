@@ -1,5 +1,8 @@
 // In-memory inboxes, with the contract's item record.
-import { MarketingClientId, MarketingInboxItem } from "@payroll/contract";
+import {
+  MarketingClientId, MarketingInboxItem, marketingIsId,
+  marketingLowerIdsOnly,
+} from "@payroll/contract";
 import {
   marketingCopy, marketingGuard, marketingIsKey, marketingOk,
   marketingRefuse,
@@ -38,6 +41,9 @@ export function marketingMemoryNotify(
   const port: MarketingNotify = {
     put: async (client, input) => {
       if (!MarketingClientId.safeParse(client).success) return bad();
+      const refs = input?.refersTo;
+      if (Array.isArray(refs) && !refs.every((r) =>
+        typeof r !== "string" || marketingLowerIdsOnly(r))) return bad();
       const key = input?.idempotencyKey;
       if (key !== undefined && !marketingIsKey(key)) return bad();
       const slot = `${client}|${key}`;
@@ -63,6 +69,7 @@ export function marketingMemoryNotify(
     },
     markRead: async (client, to, id) => {
       if (!MarketingClientId.safeParse(client).success) return bad();
+      if (!marketingIsId(id)) return bad();
       const item = of(client).find((i) => i.id === id);
       if (!item || !same(item.to, to)) {
         return marketingRefuse("not-found", "not in this inbox");

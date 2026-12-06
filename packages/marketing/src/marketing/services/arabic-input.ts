@@ -44,9 +44,7 @@ function speechOf(f: MarketingArabicFacts, s: MarketingArabicSettings,
   const viewer = marketingArabicViewer(analysis, f.master);
   const c = f.confirmation;
   return { fileHash: f.file.hash, minViewerConfidence: s.minViewerConfidence,
-    // engine: its schema still requires `pass`, which it does not read
-    compare: { transcriptThresholds: { pass: 0,
-      fail: s.transcriptThresholds.fail },
+    compare: { transcriptThresholds: { fail: s.transcriptThresholds.fail },
       protectedTerms: f.terms },
     ...(transcript === undefined ? {} : { transcript }),
     ...(viewer ? { viewer } : {}),
@@ -69,7 +67,10 @@ export function marketingArabicEngineInput(
     onScreen: t?.onScreenData ?? [] },
     brandSheetConfirmed: f.sheetState === "released",
     ...(r ? { review: { author: r.author, reviewer: r.reviewer,
-      verdict: r.verdict, findings: r.findings } } : {}),
+      verdict: r.verdict, findings: r.findings,
+      ...(r.textsVersion === undefined ? {}
+        : { textsVersion: r.textsVersion }) } } : {}),
+    ...(t ? { textsVersion: t.version } : {}),
     ...(speech ? { speech } : {}),
     ...(f.lettering ? { lettering: { setByRenderer:
       f.lettering.setByRenderer, confirmedOnFrames: !!f.confirmation } }

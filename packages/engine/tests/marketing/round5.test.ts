@@ -1,141 +1,154 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
-import { marketingSpendCheck } from "../../src/marketing/spend";
-import { marketingMayCarryOut } from "../../src/marketing/carry-out";
-import { marketingDue } from "../../src/marketing/due";
 import {
-  action, classBy, release, request, uid, usage, record,
-} from "./outward-kit";
-import type { Class } from "./outward-kit";
+  MARKETING_ARTIFACTS,
+  MARKETING_SERVICES,
+  MarketingStatus,
+} from "@payroll/contract";
+import type { MarketingArtifactId } from "@payroll/contract";
+import {
+  marketingIsPaidArtifact,
+  marketingServiceOf,
+} from "../../src/marketing/common";
+import { marketingCanBoost, marketingScope } from "../../src/marketing/scope";
+import { marketingNextSteps } from "../../src/marketing/lifecycle";
+import type { MarketingHaveDoc } from "../../src/marketing/lifecycle";
+import { docOf, facts, FULL, scopeInput } from "./e4-kit";
 
-const C = uid(701);
-const paid = () => classBy((c) => c.kind === "paid" && c.level1 === "person"
-  && c.level2 === "standing" && c.standing === "released-paid-plan");
-const camp = (total: string) => ({ id: C, total, totalEnforced: true,
-  platform: "instagram" });
-type Case = { type: string; amount: string; newTotal?: string;
-  onCampaign?: boolean };
-const own = (k: Case, c: Class) => action(c, { id: uid(1),
-  amount: k.amount, payload: { type: k.type, ref: uid(2),
-    hash: "a".repeat(64) },
-  ...(k.onCampaign === false ? {} : { item: { type: "campaign", id: C } }) });
-/** The facts hold the judged action too, open, with its new total. */
-const facts = (k: Case, c: Class, budget: string, total: string | null) => ({
-  budget, campaigns: total === null ? [] : [camp(total)],
-  actions: [{ ...own(k, c), ...(k.newTotal ? { newTotal: k.newTotal }
-    : {}) }] });
+const services = MARKETING_SERVICES as unknown as readonly {
+  id: string; partOf?: string; artifacts: string[] }[];
+const paidIds = services.filter((s) => s.partOf === "paid"
+  || s.id === "paid").map((s) => s.id);
+const paidDocs = MARKETING_ARTIFACTS.filter((a) => a.inProduct
+  && paidIds.includes(marketingServiceOf(a.id) as string)).map((a) => a.id);
+const run = (paidAdvertising?: string) => {
+  const input: Record<string, unknown> = { ...scopeInput() };
+  if (paidAdvertising === undefined) delete input.paidAdvertising;
+  else input.paidAdvertising = paidAdvertising;
+  const r = marketingScope(input as never);
+  if (!r.ok) throw new Error(r.message);
+  return r.scope;
+};
+const why = (s: ReturnType<typeof run>, id: string) =>
+  s.out.find((o) => o.service === id)?.reason;
 
-const viaCarry = (k: Case, budget: string, total: string | null) => {
-  const c = paid();
-  const { action: _a, agent: _g, client: _c, flags: _f, platform: _p,
-    item: _i, arabic: _r, amount: _m, ...rest } = request(c, { level: 1 });
-  const r = marketingMayCarryOut({ action: own(k, c), flags: [],
-    releases: [release()], facts: { ...rest,
-      spend: facts(k, c, budget, total) } as never });
-  return r.ok ? "ok" : r.code;
-};
-const viaStanding = (k: Case, budget: string, total: string | null) => {
-  const c = paid();
-  const rec = record(c, { limits: { budgetCap: "9000.00" }, states: {
-    ...record(c).states, campaigns: `slot-1, ${C}` } });
-  const { action: _a, agent: _g, client: _c, flags: _f, platform: _p,
-    item: _i, arabic: _r, amount: _m, ...rest } = request(c, { level: 2,
-    record: rec });
-  const r = marketingMayCarryOut({ action: own(k, c), flags: [],
-    releases: [], facts: { ...rest, usage: usage(rec),
-      spend: facts(k, c, budget, total) } as never });
-  return r.ok ? "ok" : r.code;
-};
-const viaDue = (k: Case, budget: string, total: string | null) => {
-  const c = paid();
-  const a = own(k, c);
-  const r = marketingDue({ now: "2026-12-20T10:00:00Z",
-    today: "2026-12-20", actions: [a], lastServed: [], shared: [],
-    connections: [{ client: "test-client", platform: "instagram",
-      state: "linked" }],
-    daily: [{ client: "test-client", platform: "instagram", limit: 9,
-      doneToday: 0 }], spend: facts(k, c, budget, total) } as never);
-  return r.ok ? (r.now.length === 1 ? "ok" : r.held[0]!.code)
-    : r.code;
-};
-const callers = [["carry-out by a release", viaCarry],
-  ["carry-out by a standing release", viaStanding],
-  ["due", viaDue]] as const;
-
-describe("5. the judged action is counted by what it adds", () => {
-  describe.each(callers)("%s", (_n, via) => {
-    it("an activation of a 400.00 campaign inside 600.00 is allowed", () => {
-      const k = { type: "activate", amount: "400.00" };
-      expect(via(k, "600.00", "400.00")).toBe("ok");
+describe("the sector's verdict on advertising, in the scope", () => {
+  it("allowed: the client's boosting budget and platforms count", () => {
+    const s = run("allowed");
+    for (const id of ["paid", "paid-social", "paid-search"]) {
+      expect(s.inScope).toContain(id);
+    }
+  });
+  it("prohibited: every paid part is out, whatever budget and platforms",
+    () => {
+      const s = run("prohibited");
+      for (const id of ["paid", "paid-social", "paid-search"]) {
+        expect(s.inScope).not.toContain(id);
+        expect(why(s, id)).toBe(
+          "advertising is prohibited for this client's sector");
+      }
     });
-    it("an update or a pause adds nothing, even with the budget used up",
-      () => {
-        for (const type of ["update-campaign", "pause"]) {
-          expect(via({ type, amount: "400.00" }, "400.00", "400.00"))
-            .toBe("ok");
-        }
-      });
-    it("a raise is judged by its difference", () => {
-      const raise = (newTotal: string) => ({ type: "raise-campaign-total",
-        amount: newTotal, newTotal });
-      expect(via(raise("600.00"), "600.00", "400.00")).toBe("ok");
-      expect(via(raise("601.00"), "600.00", "400.00"))
-        .toBe("above-budget");
-      expect(via(raise("300.00"), "400.00", "400.00")).toBe("ok");
-    });
-    it("a create is judged at its amount", () => {
-      const k = (amount: string) => ({ type: "campaign", amount,
-        onCampaign: false });
-      expect(via(k("600.00"), "600.00", null)).toBe("ok");
-      expect(via(k("600.01"), "600.00", null)).toBe("above-budget");
-    });
-    it("a boost is judged at its amount", () => {
-      const k = (amount: string) => ({ type: "boost", amount,
-        onCampaign: false });
-      expect(via(k("200.00"), "600.00", "400.00")).toBe("ok");
-      expect(via(k("200.01"), "600.00", "400.00")).toBe("above-budget");
-    });
+  it("unknown, or missing: paid parts wait for a verdict", () => {
+    for (const v of ["unknown", undefined]) {
+      const s = run(v);
+      for (const id of ["paid-social", "paid-search"]) {
+        expect(s.inScope).not.toContain(id);
+        expect(why(s, id)).toBe("the client's sector is not yet known");
+      }
+      expect(s.inScope).not.toContain("paid");
+    }
+  });
+  it("organic services are untouched by any verdict", () => {
+    for (const v of ["allowed", "prohibited", "unknown", undefined]) {
+      const s = run(v);
+      expect(s.inScope).toContain("organic-social");
+      expect(s.inScope).toContain("always");
+    }
+  });
+  it("search keywords follow paid search, so they leave with it", () => {
+    expect(run("allowed").inScope).toContain("search-keywords");
+    expect(run("prohibited").inScope).not.toContain("search-keywords");
+  });
+  it("refuses a verdict that is not one", () => {
+    expect(marketingScope({ ...scopeInput(), paidAdvertising: "maybe" } as
+      never)).toMatchObject({ ok: false, code: "invalid-input" });
   });
 });
 
-describe("5. one way: the check takes the action", () => {
-  it("amount and action together or neither are invalid", () => {
-    const base = { budget: "10.00", campaigns: [], actions: [] };
-    expect(marketingSpendCheck({ ...base } as never)).toMatchObject({
-      ok: false, code: "invalid-request" });
-    expect(marketingSpendCheck({ ...base, amount: "1.00",
-      action: { id: uid(1) } } as never)).toMatchObject({ ok: false,
-      code: "invalid-request" });
+describe("a boost and the sector's verdict", () => {
+  const on = ["meta-ads", "instagram"];
+  it("allowed boosts as before", () => {
+    expect(marketingCanBoost(on, "meta-ads", "instagram", "allowed"))
+      .toEqual({ ok: true });
+  });
+  it("prohibited has its own code", () => {
+    expect(marketingCanBoost(on, "meta-ads", "instagram", "prohibited"))
+      .toMatchObject({ ok: false, code: "advertising-prohibited" });
+  });
+  it("unknown, or missing, waits for a verdict", () => {
+    expect(marketingCanBoost(on, "meta-ads", "instagram", "unknown"))
+      .toMatchObject({ ok: false, code: "sector-not-known" });
+    expect(marketingCanBoost(on, "meta-ads", "instagram"))
+      .toMatchObject({ ok: false, code: "sector-not-known" });
   });
 });
 
-describe("5. judged as self equals judged once it is done", () => {
-  const types = ["campaign", "activate", "pause", "update-campaign",
-    "raise-campaign-total", "boost"];
-  const money = fc.integer({ min: 0, max: 90_000 });
-  const fmt = (n: number) => `${Math.floor(n / 100)}.${String(n % 100)
-    .padStart(2, "0")}`;
-  it("the answers agree for every type, amount, total and budget", () => {
-    const c = paid();
-    fc.assert(fc.property(fc.constantFrom(...types), money, money, money,
-      money, fc.boolean(), (type, amount, total, newTotal, budget, onC) => {
-        const k: Case = { type, amount: fmt(amount), newTotal: fmt(newTotal),
-          onCampaign: type === "campaign" || type === "boost" ? false : onC };
-        const hasCamp = k.onCampaign !== false;
-        const self = viaCarry(k, fmt(budget), hasCamp ? fmt(total) : null);
-        // The same facts after it is done: the campaign records now hold
-        // what it did, and the action is done and names its campaign.
-        const after = (() => {
-          const created = type === "campaign";
-          const campaigns = created ? [camp(fmt(amount))]
-            : !hasCamp ? [] : [camp(type === "raise-campaign-total"
-              ? fmt(Math.max(total, newTotal)) : fmt(total))];
-          const done = { ...own(k, c), state: "done",
-            ...(created ? { item: { type: "campaign", id: C } } : {}) };
-          return marketingSpendCheck({ amount: "0.00", budget: fmt(budget),
-            campaigns, actions: [done] } as never);
-        })();
-        expect(self === "ok").toBe(after.ok);
-      }), { numRuns: 1500 });
+describe("a paid document in flight when the verdict turns prohibited", () => {
+  const campaign = "campaign-build" as MarketingArtifactId;
+  const ask = (status: string, paidAdvertising: string,
+    over: Partial<MarketingHaveDoc> = {}) => marketingNextSteps(
+    [docOf(campaign, { status: status as never, ...over })],
+    facts({ paidAdvertising } as never));
+  it("is a paid document", () => {
+    expect(marketingIsPaidArtifact(campaign)).toBe(true);
+    expect(marketingIsPaidArtifact("client-brief" as never)).toBe(false);
   });
+  it.each(["draft", "in-review", "signed-off"])(
+    "%s: no step, and it is blocked as out of scope", (status) => {
+      const r = ask(status, "prohibited");
+      expect(r.ok && r.steps.filter((s) => s.artifact === campaign))
+        .toEqual([]);
+      expect(r.ok && r.blocked).toMatchObject([{ artifact: campaign,
+        why: expect.stringMatching(/out of scope.*prohibited/) }]);
+    });
+  it("unknown says the sector is not yet known", () => {
+    const r = ask("signed-off", "unknown");
+    expect(r.ok && r.blocked[0]?.why).toMatch(/not yet known/);
+  });
+  it("allowed leaves it moving", () => {
+    const r = ask("draft", "allowed");
+    expect(r.ok && r.steps.some((s) => s.artifact === campaign)).toBe(true);
+  });
+  it("a missing verdict is unknown", () => {
+    const f: Record<string, unknown> = { ...facts() };
+    delete f.paidAdvertising;
+    const r = marketingNextSteps([docOf(campaign)], f as never);
+    expect(r.ok && r.steps.some((s) => s.artifact === campaign)).toBe(false);
+  });
+});
+
+describe("property: no step for a paid document without a verdict", () => {
+  const docArb = fc.record({
+    artifact: fc.constantFrom(...paidDocs, "client-brief" as never),
+    version: fc.integer({ min: 1, max: 2 }),
+    status: fc.constantFrom(...MarketingStatus.options),
+    clientApproved: fc.boolean(),
+  }) as fc.Arbitrary<MarketingHaveDoc>;
+  it("holds for any documents, scope, level and triggers", () => {
+    fc.assert(fc.property(fc.array(docArb, { maxLength: 12 }),
+      fc.constantFrom("prohibited", "unknown", undefined),
+      fc.constantFrom(0, 1, 2), (have, verdict, level) => {
+        const triggers = paidDocs.map((a) => ({ artifact: a, key: "k",
+          period: "2026-12", from: { event: "client-request" } }));
+        const f: Record<string, unknown> = { ...facts({ scope: FULL, level,
+          hold: "no-plan", triggers: triggers as never }) };
+        if (verdict) f.paidAdvertising = verdict;
+        else delete f.paidAdvertising;
+        const r = marketingNextSteps(have, f as never);
+        expect(r.ok).toBe(true);
+        const steps = r.ok ? r.steps : [];
+        expect(steps.some((s) => marketingIsPaidArtifact(s.artifact)))
+          .toBe(false);
+      }), { numRuns: 400 });
+  }, 120_000);
 });

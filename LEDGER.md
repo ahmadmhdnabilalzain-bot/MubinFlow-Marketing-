@@ -1173,3 +1173,40 @@ and to master them.
   assembled and lettered with the toolbox, with designed sound, and
   laid beside the reference pieces before it is shown.
 
+### 4ad. The studio inside the product, and the top five (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-30.md`.
+
+- **What an agent can use must be in the product.** A tool or a
+  skill that exists only in the lead's session does not count. The
+  product's own agents, run through the API with no one in a chat,
+  must have the same tools and the same knowledge, so that their
+  work equals what the lead's session could make.
+- **Installable things are installed into the code.** Open-source
+  renderers, animation and effect libraries and the like are vetted
+  for their licence, pinned to a version and built into the
+  product's render service.
+- **What cannot be installed is rebuilt.** Where a skill or a tool
+  cannot be given to an agent as it is, its method is studied and
+  built into the product: as knowledge in the packs, and as
+  components in a studio library of the product's own. The lead's
+  line on how: open-source code is used under its licence; for
+  anything proprietary, the technique is rebuilt from what the tool
+  publicly does, and no one's code, templates, fonts or footage are
+  copied.
+- **A studio library.** The strong motion-graphics tools that large
+  brands' work is made with are studied effect by effect (type in
+  motion, transitions, camera moves, depth and 3D, product on
+  footage, colour and finish, data, sound design), and each is
+  built once as a tested component that every agent composes from,
+  instead of animating from nothing each time.
+- **The bar, for every field: the top five in the world.** For any
+  client, the test of a piece is whether the five leading companies
+  of that field in the world would put it on their own page. If
+  not, the piece is not good, whatever it measures. This replaces
+  "the leader of the category" in 4ab with the wider and harder
+  form.
+- **The aim is to lead the market**, so the content must be well
+  ahead of what an agency's agents produce today.
+

@@ -79,7 +79,7 @@ describe("a review of older texts", () => {
     expect(w.ok).toBe(true);
     const a: any = await t.check.check({ client: t.client,
       piece: t.piece });
-    expect(codes(a)).toContain("review-missing");
+    expect(codes(a)).toContain("review-stale");
   });
 });
 

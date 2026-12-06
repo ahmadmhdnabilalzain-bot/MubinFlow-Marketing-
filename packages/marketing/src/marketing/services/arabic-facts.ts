@@ -88,8 +88,7 @@ export async function marketingArabicFacts(
     await all(s, client, "piece-texts", (t) => t.piece === piece),
     (t) => t.version);
   const reviews = await all(s, client, "arabic-review",
-    (r) => "piece" in r.subject && r.subject.piece === piece
-      && texts !== undefined && r.textsVersion === texts.version);
+    (r) => "piece" in r.subject && r.subject.piece === piece);
   const review = latest<MarketingArabicReview>(reviews,
     (r) => `${r.at}|${r.id}`);
   const set = await s.get(client, "settings", client);

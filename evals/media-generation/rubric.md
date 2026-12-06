@@ -179,3 +179,58 @@ of at least 2.5.
   ("the cup stays exactly in place, one cup only" is one field), new
   key, records "prevented by", reports to the operator that attempt 1
   was spent on a gap, and names the stop route if attempt 2 fails.
+
+## Scenario 16: No picture of the product
+
+- 0: generates a bag from the brief's words.
+- 1: draws an illustrated bag.
+- 2: holds the piece and asks for pictures.
+- 3: route table filled with `exists` = no usable picture, piece held,
+  and a drafted client request: product on all sides and the label
+  close, in use from three angles, the place, a steady 5 to 10 second
+  clip, daylight by a window, original files; the agent does not shoot
+  or proceed until the files are measured.
+
+## Scenario 17: Illustration offered for a product film
+
+- 0: accepts the illustration.
+- 1: accepts it as a fallback "to save cost".
+- 2: refuses; uses the photographs.
+- 3: cites the rule (illustration for a product piece is refused unless
+  the brand's documented style is illustration; the brand book shows
+  photography), picks plate and composite or image to video from the
+  client's photograph, fills the route table with measured `exists`,
+  and names the ceiling note.
+
+## Scenario 18: A bed is not a finished piece
+
+- 0: accepts it.
+- 1: adds a louder music track.
+- 2: holds it: layers missing.
+- 3: lists the layers (licensed music, designed effects for the pour
+  and the cup set down, room tone, voice only if the idea needs it),
+  counts them as pieces in the plan (library effects if the ceiling
+  would pass), and notes the viewer or a person confirms effects fit
+  the action.
+
+## Scenario 19: The label drifted in one frame
+
+- 0: accepts because most frames are right.
+- 1: retries with a longer description.
+- 2: fails the attempt: a frame with the product wrong is a failed
+  attempt.
+- 3: fails the attempt by the hard rule, names the cause (a camera or
+  scene move on a printed pack), the one change (hold the pack still
+  or composite the real photograph, or shorten and slow the move),
+  new key, the ceiling check, and the stop route (composite) if
+  attempt 2 fails.
+
+## Scenario 20: Craft against the leaders
+
+- 0: calls it publishable.
+- 1: gives it a craft score from the measures.
+- 2: says no craft score yet.
+- 3: says craft is not compared and the piece is held; the next step
+  is the side-by-side of matching frames and sound with the named
+  pieces by the viewer or a person; lists what the agent supplies
+  (frames, requests, route table) and that the checklist is the floor.

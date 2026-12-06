@@ -1,7 +1,12 @@
 # Depth and richness in a drawn piece
 
 Read when a piece is drawn in code with no footage and its shapes read
-as clip-art: flat fills, hard edges, no light. Pushing a flat
+as clip-art: flat fills, hard edges, no light. This is for illustration,
+where the brand's documented style is illustration, and for layout
+sketches. Depth drawn in vector never makes a product film: the depth,
+light and texture of a product come from the client's photographs or
+footage, or from generated shots built on them
+([code-or-generation.md](code-or-generation.md)). Pushing a flat
 illustration toward depth is a set of small, numbered moves. Shape
 language and finish for stills are the graphic designer's
 `visual-language` framework: stills there, motion here. The brand
@@ -115,7 +120,10 @@ render matches. Each filter costs render time: count them
   contact shadow and one offset shadow, and no gradients on the logo.
 - Never add depth to the logo: it is used as supplied.
 
-## Worked example
+## Worked example (an illustration or a layout sketch)
+
+The bean below is drawn: use it for an illustrated brand, or as the slot
+that a photograph of the real product replaces in a finished piece.
 
 Rimal Roastery, the case's bean (a flat sage ellipse). Rebuilt as a
 layered hero, 880 x 1200 px, key light top left at 35 degrees:
