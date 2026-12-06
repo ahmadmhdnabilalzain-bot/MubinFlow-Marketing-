@@ -17,12 +17,15 @@ first allocation, so it is named in `Built from` only when one exists.
 - Client: client name as in the brief
 - Version: v<n>, YYYY-MM-DD (one per calendar month)
 - Author: `performance-lead`
-- Status: draft | in review | changes requested | signed off | superseded
+- Status: draft | in review | changes requested | signed off | released |
+  superseded
 - Built from: `marketing-strategy` v<n>, and `performance-report` v<n>
   when one exists
 - Sign-off: `managing-director`, YYYY-MM-DD
 - Client approval: name, role, YYYY-MM-DD, where the proof is (the
   written approval of the media envelope; dated after the version)
+- Release: who (agent id or named person and role), YYYY-MM-DD, level <n>
+  | standing release <name> (the allocation is sent to the client)
 
 ## Verdict and ask
 - Summary: where the money goes, the result range expected and the
@@ -56,6 +59,8 @@ first allocation, so it is named in `Built from` only when one exists.
 - Owned channels pacing: sends by date for the `crm-email-specialist`.
 - Owned channels fees: AED, or "Not known:" and how it will be found.
 - Test budget: AED and percentage (10 to 15 per cent).
+- Test plan: the tests to run (angles, formats, platforms), with the AED
+  each.
 - Test budget forecast: low, base and high in AED of revenue.
 - Test rule: the result that moves a test to a main line.
 - Reserve: AED and percentage (about 5 per cent), and who may move it.
@@ -68,7 +73,8 @@ first allocation, so it is named in `Built from` only when one exists.
   evenings, paydays and any seasonal window.
 - Platform limits that matter: one per platform with the daily budget
   in AED, the daily overshoot rule, the weekly cap in AED or "Not
-  applicable:", the monthly cap in AED or "Not applicable:", and the
+  applicable:", the monthly cap in AED or "Not applicable:", the
+  hold rule (date and action that keeps spend to the plan) and the
   source tag.
 - Checkpoints: each date (YYYY-MM-DD) with the action at a ratio below
   0.85 and the action above 1.10.
