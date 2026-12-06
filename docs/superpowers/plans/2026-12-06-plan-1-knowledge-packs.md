@@ -66,7 +66,7 @@ Role packs:
 - `managing-director`: merged (reviewed at 10954f8, fixed at f0369a5)
 - `account-manager`: merged (reviewed at f5ac1aa, fixed at b84dbc3)
 - `client-onboarding`: merged (reviewed at 1ecebae, fixed at 67f34be)
-- `marketing-strategist`: running
+- `marketing-strategist`: merged (reviewed at 0119c42, fixed at 962528b)
 - `project-manager`: running
 - `operations-manager`: running
 - `creative-director`: merged (reviewed at 6bbb149, fixed at 7490dfc)
