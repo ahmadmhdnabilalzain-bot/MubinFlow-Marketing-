@@ -3,6 +3,10 @@ import {
   marketingMemoryAudit, marketingMemoryHost, marketingMemoryNotify,
   marketingMemoryStore, marketingTestClock, marketingIds,
 } from "../../src/marketing";
+import {
+  MarketingInvoiceNumber, marketingInvoiceNumberParse,
+  marketingInvoiceNumberShown,
+} from "@payroll/contract";
 import { fx, uid } from "./kit";
 
 const A = "demo-bakery", B = "demo-cafe";
@@ -238,20 +242,38 @@ describe("store: invoice numbers across all clients", () => {
       const { s, b } = rig();
       const first = (await s.issueInvoiceNumber(b, ISSUE(1))) as any;
       const again = (await s.issueInvoiceNumber(b,
-        { ...ISSUE(1), issuer: "other-issuer", year: 2027 })) as any;
+        { ...ISSUE(1), issuer: "other-issuer", year: 2031 })) as any;
       expect(again.invoiceNumber).toEqual(first.invoiceNumber);
       expect(again.created).toBe(false);
     });
   it("counts each issuer and each year on its own", async () => {
-    const { s, b } = rig();
+    const { s, b, host } = rig();
     const n = async (issuer: string, year: number, i: number) =>
       ((await s.issueInvoiceNumber(b, { ...ISSUE(i), issuer, year })) as any)
         .invoiceNumber.number;
     expect(await n("issuer-one", 2026, 1)).toBe(1);
     expect(await n("issuer-one", 2026, 2)).toBe(2);
-    expect(await n("issuer-one", 2027, 3)).toBe(1);
     expect(await n("issuer-two", 2026, 4)).toBe(1);
+    host.test.clock.set("2027-01-02T09:00:00.000Z");
+    expect(await n("issuer-one", 2027, 3)).toBe(1);
   });
+  it("is the contract's record: the year is the year it was issued",
+    async () => {
+      const { s, b } = rig();
+      expect(await s.issueInvoiceNumber(b, { ...ISSUE(1), year: 2027 }))
+        .toMatchObject({ ok: false, code: "invalid-record" });
+      const ok = (await s.issueInvoiceNumber(b, ISSUE(1))) as any;
+      expect(MarketingInvoiceNumber.safeParse(ok.invoiceNumber).success)
+        .toBe(true);
+      expect(marketingInvoiceNumberShown(ok.invoiceNumber))
+        .toBe("INV-demo-issuer-2026-00001");
+      expect(marketingInvoiceNumberParse("INV-demo-issuer-2026-00001"))
+        .toMatchObject({ issuer: "demo-issuer", year: 2026, number: 1 });
+      const long = "a".repeat(63);
+      const l = (await s.issueInvoiceNumber(b,
+        { ...ISSUE(2), issuer: long })) as any;
+      expect(l.invoiceNumber.issuer).toBe(long);
+    });
   it("keeps one client's charge from another's with the same id",
     async () => {
       const { s, b } = rig();
@@ -279,6 +301,7 @@ describe("store: invoice numbers across all clients", () => {
       const { s, b } = rig();
       for (const bad of [{ ...ISSUE(1), issuer: "" },
         { ...ISSUE(1), issuer: "Bad Issuer" }, { ...ISSUE(1), year: 1999 },
+        { ...ISSUE(1), issuer: "a".repeat(64) },
         { ...ISSUE(1), year: 2026.5 }, { ...ISSUE(1), client: "Bad" },
         { ...ISSUE(1), charge: "not-a-uuid" }, null]) {
         expect(await s.issueInvoiceNumber(b, bad as never))

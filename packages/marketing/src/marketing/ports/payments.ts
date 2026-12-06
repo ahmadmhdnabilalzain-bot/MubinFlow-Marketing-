@@ -40,6 +40,12 @@ export interface MarketingPayments {
   /** Reads a charge. */
   readCharge(client: string, providerRef: string):
   R<{ charge: MarketingProviderCharge }>;
+  /** The charge made under an idempotency key, as the provider has it
+   * now, or not-found: nothing was charged under it (it was declined,
+   * is still in flight, or was never used). Never reports a state the
+   * provider has not reached. */
+  readByKey(client: string, idempotencyKey: string):
+  R<{ charge: MarketingProviderCharge }>;
   /** Checks a provider event's signature and returns the event. */
   verifyEvent(payload: string, signature: string):
   R<{ event: MarketingPaymentEvent }>;
