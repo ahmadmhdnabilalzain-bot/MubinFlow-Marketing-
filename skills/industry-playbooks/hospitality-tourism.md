@@ -59,7 +59,15 @@ and labelled fictional.
   2026 with new categories and seven accolades, with a grace period
   for hotels [S85]. Do not print a star or accolade the property does
   not hold under the current edition.
-- Sharjah and northern emirates: not researched [unverified].
+- Ras Al Khaimah: the Ras Al Khaimah Tourism Development Authority
+  (RAKTDA) is the destination body; its FY 2025 figures (STR data):
+  occupancy 75.0 per cent against 71.7 in 2024, average daily rate AED
+  618.1, RevPAR AED 463.5, 1.36 million arrivals, 4.80 million guest
+  nights, 3.54 nights average stay [S89]. The tourism fee is reported
+  as a flat AED 15 per room per night; the authority page was not
+  read [unverified]. Its classification rules were not found
+  [unverified].
+- Sharjah and other northern emirates: not researched [unverified].
 
 ## Channels that carry the load, and the ones that waste money
 
@@ -76,9 +84,12 @@ and labelled fictional.
 
 - Commission: Booking.com is said to charge 10 to 25 per cent of the
   booking total, plus a payment fee of 1 to 3.1 per cent on bank
-  transfer payouts [S83]. That is a hotel software vendor's global
-  description, not a UAE rate [S83]; the hotel's own contract is the
-  number. Expedia: no public hotel rate found [unverified].
+  transfer payouts, as re-read on 2026-12-06 [S83]. That is a hotel
+  software vendor's global description, not a UAE rate [S83]; the
+  hotel's own contract is the
+  number. Booking.com's own partner page lists services but no rate
+  [S93]. Expedia, Agoda and Trip.com: no page could be read, so none
+  is described [unverified].
 - Abu Dhabi hotels also pay government fees on the guest bill: tourism
   fee 4 per cent and municipality fee 4 per cent since 1 September
   2023 [S84]. In Dubai the tourism dirham is a fee on the guest, not
@@ -116,7 +127,9 @@ and labelled fictional.
 
 A four-star, 120 rooms, Dubai. Assumptions [judgment] unless sourced.
 
-- Stay: 3 nights at ADR AED 600 = AED 1,800 room revenue. The guest
+- Stay: 3 nights at ADR AED 600 = AED 1,800 room revenue. All AED in
+  this case are before VAT and service charge, as the hotel reports
+  rate [judgment]. The guest
   also pays 3 x AED 15 = AED 45 tourism dirham for a four-star [S71];
   it is not hotel revenue.
 - OTA booking at 18 per cent commission (inside the 10 to 25 range
@@ -139,7 +152,11 @@ A four-star, 120 rooms, Dubai. Assumptions [judgment] unless sourced.
 ## Seasonality
 
 - Dubai's peak is the cooler months; summer is low season for leisure
-  and a time for staycation and resident offers [judgment]. December
+  and a time for staycation and resident offers [judgment]. Do not
+  copy this to Ras Al Khaimah: its resident demand clusters at the Eid
+  breaks, with bundled packages from about AED 1,200 to 2,040 a room
+  night for two adults at three resorts in May 2026 [S88]; month-level
+  season data was not found [unverified]. December
   2025 was the first month above 2 million visitors [S5].
 - Ramadan 2027 is expected from 8 February, Eid Al Fitr on 9 or 10
   March, Eid Al Adha on 16 or 17 May, all subject to moon sighting
@@ -157,11 +174,12 @@ A four-star, 120 rooms, Dubai. Assumptions [judgment] unless sourced.
   tourism and municipality fees [S84][S85]. Price display, fees and
   facility claims: see [compliance](../compliance/SKILL.md).
 - Hotel advertising with alcohol, such as drink-led brunches, is
-  restricted: see
-  the compliance restricted-categories-more file.
-- Creator trips need the advertiser permit; the deadline was 31 January
-  2026 [S7]; see
-  the compliance permits file.
+  restricted: see [compliance](../compliance/SKILL.md), file
+  `restricted-categories-more.md`.
+- Creator trips: the advertiser permit from the National Media
+  Authority applies; the deadline was 31 January 2026 [S17]. See
+  [compliance](../compliance/SKILL.md), file
+  `advertiser-and-creator-permits.md`.
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 
@@ -170,10 +188,11 @@ A four-star, 120 rooms, Dubai. Assumptions [judgment] unless sourced.
 - Small, AED 8,000 to 15,000: brand search, Profile, email, one offer.
   At AED 200 per direct booking: 40 to 75 bookings.
 - Medium, AED 25,000 to 60,000: search, Meta retargeting, metasearch,
-  creator visits, a staycation campaign; 125 to 300 bookings at AED
-  200 to 250.
+  creator visits, a staycation campaign; 125 bookings (AED 25,000 at
+  AED 200) to 240 (AED 60,000 at AED 250).
 - Larger, AED 80,000 and above: multi-market plans, video, CRM and
-  revenue-management alignment; 270 to 320 bookings at AED 250 to 300.
+  revenue-management alignment; 267 bookings (AED 80,000 at AED 300)
+  to 320 (at AED 250).
 - Arithmetic is in the worked case; cost per booking rises with scale.
 
 ## The first 90 days
@@ -203,8 +222,11 @@ A four-star, 120 rooms, Dubai. Assumptions [judgment] unless sourced.
 
 ## Benchmarks
 
-- No UAE search benchmark for hotels was found. Global figure: travel,
-  CPC USD 2.14, CVR 5.83 per cent, CPL USD 44.70 [S1]; country and
-  sample not stated by the source; hotel booking value is far
-  higher, so cost per booking is the better measure.
-- UAE: occupancy and visitor figures above [S5][S30].
+- UAE, one agency's own campaigns, sample not stated, page dated 2023
+  though titled 2025: travel and leisure, CPC USD 4.68, CTR 4.87 per
+  cent, CPA USD 44.73 [S164]. One agency's view.
+- Global figure: travel, CPC USD 2.14, CVR 5.83 per cent, CPL USD
+  44.70 [S1]; country and sample not stated by the source. The CPCs
+  differ widely; hotel booking value is far higher than a click, so
+  cost per booking is the better measure.
+- UAE: occupancy and visitor figures above [S5][S30][S89].

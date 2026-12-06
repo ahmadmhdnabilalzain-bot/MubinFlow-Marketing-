@@ -763,3 +763,57 @@ practitioner or vendor.
 - retrieved: 2026-12-06
 - tier: X
 - supports: UAE agency CPC by industry; own UAE campaigns; sample not stated
+
+## S88
+- title: UAE residents choose bundle staycations in Ras Al Khaimah for Eid
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/ras-al-khaimah-hotels-high-occupancy-eid-al-adha-2026-staycation
+- published: 2026-05-23
+- retrieved: 2026-12-06
+- tier: S
+- supports: RAK resident demand at Eid; package prices; RAKTDA
+
+## S89
+- title: Ras Al Khaimah FY 2025 visitor arrivals and guest nights infographic
+- publisher: Ras Al Khaimah Tourism Development Authority
+- url: https://raktda.com/wp-content/uploads/2026/01/FY-2025-INFOGRAPHIC.pdf
+- published: 2026-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: RAK 2025 occupancy, ADR, RevPAR, arrivals and stay (STR data)
+
+## S90
+- title: Dubai event permits during Ramadan 2026: DET guide
+- publisher: Ticmint
+- url: https://ticmint.com/blog/dtcm/det/dubai-event-permits-during-ramadan-2026-det-instructions-all-you-need-to-know
+- published: 2026-03-20
+- retrieved: 2026-12-06
+- tier: X
+- supports: vendor summary of DET Ramadan 2026 event categories; fee claim
+
+## S91
+- title: Events allowed during Ramadan in Dubai
+- publisher: Platinumlist for Business
+- url: https://platinumlist.net/for-organisers/guide/events-allowed-during-ramadan-in-dubai/
+- published: 2023-03-16
+- retrieved: 2026-12-06
+- tier: X
+- supports: vendor summary of an older DTCM Ramadan circular; dated
+
+## S92
+- title: Ticketmaster United Arab Emirates
+- publisher: Ticketmaster
+- url: https://www.ticketmaster.ae
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: ticketing platform listing UAE events; no fees on page
+
+## S93
+- title: Booking.com Partner Hub
+- publisher: Booking.com
+- url: https://partner.booking.com/en-gb
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: partner page; lists services; shows no commission rate
