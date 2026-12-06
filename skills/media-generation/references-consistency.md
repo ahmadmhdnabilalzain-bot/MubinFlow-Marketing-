@@ -90,6 +90,41 @@ All of these are craft thresholds [judgment]:
 - A trained character of a real person's images is that person's
   likeness: consent first; never train one without it.
 
+## Continuity between shots: clothing, proportions, places, props
+
+Faces and products are not the only things that drift. Between
+separately generated shots these drift too: clothing, proportions,
+the environment, props and where objects sit. All of this is
+craft practice [judgment].
+
+1. Keep a continuity sheet per sequence, written once: a fixed
+   description of each person's clothing (garment, colour, material,
+   one detail), body proportions (height against a fixed prop), the
+   environment (the plate or still the shots share), each prop and
+   where it sits at the start of each shot.
+2. Hold it with references, not words alone: one accepted still of the
+   environment, the character set (headshot plus full body [S23]),
+   and a still of the props in place. Reuse the same files in every
+   shot of the sequence.
+3. Shots that share a scene start from one accepted still or from the
+   last frame of the previous shot, so positions carry over; a last
+   frame that becomes the next start frame is a still and not a new
+   generation.
+4. Write each shot's `start_state` and `end_state` on the sheet and
+   make the end state of one shot the start state of the next;
+   mismatches are the cut's problem later.
+5. Fixed descriptions are reused word for word in every request. A
+   reworded description is a changed description.
+6. Judge continuity in the frames: the first and last samples of each
+   shot against the continuity sheet (judging.md).
+
+When a shot cannot be matched, redesign the sequence rather than
+spend a third try: cut away to a detail or a different angle, change
+the order so the mismatch is never adjacent, use a plate and
+composite route, or replace the shot with a still (fallbacks.md).
+The redesign uses only steps the header holds. Two attempts at most
+apply to the shot; the sequence is not retried as a whole.
+
 ## Failure modes
 
 - Describing the product in words while a photo is attached.

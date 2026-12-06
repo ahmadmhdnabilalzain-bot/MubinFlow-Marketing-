@@ -361,3 +361,84 @@ Every source below was opened on the retrieval date.
 - retrieved: 2026-12-06
 - tier: P
 - supports: inputs need a public HTTPS URL or an upload URL
+
+## S41
+- title: Genjutsu motion transfer
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/genjutsu/motion-transfer
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: video to video: source video plus 1 to 8 images
+
+## S42
+- title: Genjutsu object swap
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/genjutsu/object-swap
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: video object replacement and its input limits
+
+## S43
+- title: Genjutsu restyle
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/genjutsu/restyle
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: video restyle with a preset, source audio kept
+
+## S44
+- title: Kling O3 video edit
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/kling-o3/video-edit
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: video edit from one source video
+
+## S45
+- title: Seedance 2.5 video edit
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/seedance-2-5/video-edit
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: video edit, output follows the source
+
+## S46
+- title: Seedance 2.5 video extend
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/seedance-2-5/video-extend
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: extend a clip by 4 to 30 seconds
+
+## S47
+- title: Grok Image 2.0 generate and edit
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/grok-image-2/generate-and-edit
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: image editing with up to ten references, no mask field
+
+## S48
+- title: Image and video playground
+- publisher: ElevenLabs Docs
+- url: https://elevenlabs.io/docs/eleven-creative/playground/image-video
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: upscale and lip-sync tools in the app
+
+## S49
+- title: Kling 3.0 Motion Control
+- publisher: Higgsfield API Docs
+- url: https://docs.higgsfield.ai/docs/models/kling-3-motion-control
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: motion from a source video applied to an image
