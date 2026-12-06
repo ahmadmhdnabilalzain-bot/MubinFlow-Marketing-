@@ -3,7 +3,8 @@ import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import type {
   MarketingAdapterCapability, MarketingBillingCapability,
-  MarketingLinkCapability, MarketingWorkerCapability,
+  MarketingLinkCapability, MarketingRunCapability,
+  MarketingWorkerCapability,
 } from "../../src/marketing";
 import * as pkg from "../../src/marketing";
 import { fx, uid } from "./kit";
@@ -25,9 +26,11 @@ describe("who may act", () => {
     const b: MarketingBillingCapability = { billing: true };
     // @ts-expect-error nor a link capability
     const l: MarketingLinkCapability = { link: true };
+    // @ts-expect-error nor a run capability
+    const n: MarketingRunCapability = { run: true };
     // @ts-expect-error nor an adapter capability
     const a: MarketingAdapterCapability = { purposes: ["platform-token"] };
-    expect([w, b, a, l]).toHaveLength(4);
+    expect([w, b, a, l, n]).toHaveLength(5);
   });
   it("does not let one kind of capability stand for another", () => {
     const host = pkg.marketingMemoryHost();
