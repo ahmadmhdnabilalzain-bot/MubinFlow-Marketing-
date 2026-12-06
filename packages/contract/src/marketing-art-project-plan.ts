@@ -3,7 +3,6 @@ import { IsoDate, Money, text } from "./primitives";
 import {
   MarketingClock,
   MarketingMeasure,
-  MarketingOwner,
   MarketingPercent,
   MarketingWeekday,
   marketingProse,
@@ -35,11 +34,16 @@ function sameIds(ctx: z.RefinementCtx, at: (string | number)[],
   }
 }
 
+const Window = z.strictObject({ start: IsoDate, end: IsoDate })
+  .refine((w) => w.end >= w.start,
+    { message: "a window ends after it starts", path: ["end"] });
+
 const Objective = marketingSection({
   objective: z.strictObject({
     goal: marketingProse(600),
     kpi: MarketingMeasure,
   }),
+  planningWindow: Window,
   fixedDates: marketingTable(z.strictObject({
     date: IsoDate,
     source: text(1, 200),
@@ -47,7 +51,7 @@ const Objective = marketingSection({
   commitments: marketingTable(z.strictObject({
     date: IsoDate,
     deliverable: text(1, 200),
-    givenBy: MarketingOwner,
+    givenBy: MarketingAgentId,
   })),
   whatChanged: z.union([
     marketingProse(400),
@@ -61,6 +65,11 @@ const TaskIds = z.array(text(1, 20));
 const Deliverables = marketingSection({
   list: marketingTable(MarketingPlanDeliverable, { min: 1 }),
   parties: marketingTable(MarketingPlanDeliverableParty, { min: 1 }),
+  laterPhases: marketingTable(z.strictObject({
+    phase: text(1, 60),
+    window: Window,
+    content: text(1, 200),
+  })),
 });
 
 const Schedule = marketingSection({
@@ -72,11 +81,13 @@ const Schedule = marketingSection({
 const CriticalPath = marketingSection({
   chains: marketingTable(TaskIds, { min: 1 }),
   totalWorkingDays: z.number().min(0),
+  endDate: IsoDate,
   nearCritical: z.strictObject({ tasks: TaskIds, slackDays: z.number() }),
   projectBuffer: z.strictObject({
     days: z.number().min(0),
     percentOfPath: MarketingPercent,
     reason: text(1, 200),
+    window: Window,
   }),
   otherBuffers: marketingProse(500),
   forecastDate: IsoDate,
@@ -99,6 +110,7 @@ const Calendar = marketingSection({
     reducedHoursPerDay: MarketingMeasure,
   }),
   leaveAndSummer: marketingProse(400),
+  weekendRule: z.array(MarketingWeekday).min(1),
   daysRemoved: z.array(IsoDate),
 });
 
@@ -112,9 +124,11 @@ const Capacity = marketingSection({
 
 const Cadence = marketingSection({
   dailyCheck: MarketingClock,
+  digestTime: MarketingClock,
   weekly: z.strictObject({
     planningDay: MarketingWeekday,
     reportDay: MarketingWeekday,
+    reportTime: MarketingClock,
     recipients: z.array(MarketingAgentId).min(1),
   }),
   limits: marketingProse(400),

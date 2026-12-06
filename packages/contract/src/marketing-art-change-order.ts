@@ -2,6 +2,7 @@ import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
   MarketingMeasure,
+  MarketingPerson,
   marketingKnown,
   marketingProse,
   marketingSection,
@@ -10,10 +11,12 @@ import {
 import { marketingArtifact } from "./marketing-envelope";
 
 const Request = marketingSection({
+  sender: MarketingPerson,
   quote: marketingProse(800),
   date: IsoDate,
   channel: text(1, 80),
   scopeLine: marketingProse(500),
+  scopeLineSource: text(1, 200),
 });
 
 const Change = marketingSection({
