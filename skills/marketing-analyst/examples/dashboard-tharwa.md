@@ -16,9 +16,9 @@
   (decision: where the next AED 1,000 goes); page 3, how long is the
   cycle (decision: when to expect revenue); page 4, can we trust the
   numbers (decision: whether to act on pages 1 to 3).
-- A qualified lead is a company with at least AED 3 million turnover that
-  has booked a discovery call.
 - Tool: Looker Studio over one prepared Google Sheet.
+- Terms: qualified lead = a company with at least AED 3 million turnover
+  that has booked a discovery call.
 
 ## Page map
 Each page: question; top number; visuals in order; default range; filters.
@@ -27,17 +27,17 @@ Each page: question; top number; visuals in order; default range; filters.
    discovery calls, proposals, won clients; weekly line against target.
    Default range: this month. Filters: source.
 2. Source: which source earns its spend? Top number: blended cost per
-   qualified lead. Visuals: table by source (October example below).
+   qualified lead. Visuals: table by source (sample data below).
    Default range: last 90 days. Filters: source, month.
 3. Cohort: how long is the cycle? Top number: share reaching a proposal in
    60 days. Visuals: lead month by days to call, proposal, signature.
    Default range: last 12 months. Filters: source.
 4. Data health: can we trust it? Top number: hours since refresh. Visuals:
    reconciliation tiles. Default range: last 7 days. Filters: none.
-- October example for page 2 (AED): LinkedIn ads spend 6,200, 41 leads, 7
-  qualified, 886 each; Google Search 3,800, 29, 5, 760; partner posts 0,
-  6, 2; referral 0, 9, 5. Spend 10,000; qualified 19; blended 526; paid
-  only 10,000 over 12 = 833.
+- Sample data: page 2 for 2026-10 (AED): LinkedIn ads spend 6,200, 41
+  leads, 7 qualified, 886 each; Google Search 3,800, 29, 5, 760; partner
+  posts 0, 6, 2; referral 0, 9, 5. Spend 10,000; qualified 19; blended
+  526; paid only 10,000 over 12 = 833.
 
 ## Metric dictionary
 Each metric (English / Arabic): definition link; formula; source; format;
@@ -88,8 +88,10 @@ Each visual: type; metric; dimension; colour rule; target line.
 - Reconciliation: spend to each ad platform and leads to the CRM, within
   the tolerances in the measurement pack's data-quality checklist; the
   tile turns red outside them.
-- Health tiles: CRM export older than 8 days turns red; qualified count
-  different from the CRM filter turns red.
+- Health tile "CRM freshness": red when the export is older than 8 days.
+- Health tile "Qualified match": red when the qualified count differs from
+  the CRM filter.
+- Health tile "Spend reconciliation": red outside the tolerance above.
 
 ## Maintenance
 - Refresh owner `marketing-analyst`; review monthly with `account-manager`
