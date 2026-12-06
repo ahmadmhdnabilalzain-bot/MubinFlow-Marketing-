@@ -108,6 +108,10 @@ export const MarketingClientSettings = z.strictObject({
   client: MarketingClientId,
   replies: z.enum(["client", "agents"]).nullable(),
   arabicCheck: z.boolean(),
+  /** After how many hours of silence a piece counts as approved: a
+   * whole number from 1 to 720, or null for never. Absent: 24. */
+  silenceApprovesAfterHours: z.number().int().min(1).max(720)
+    .nullable().optional(),
   changedAt: Timestamp,
 });
 export type MarketingClientSettings =
