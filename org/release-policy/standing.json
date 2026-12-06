@@ -69,6 +69,7 @@
         "bid limits",
         "test reserve",
         "platforms",
+        "campaigns",
         "owner",
         "end date"
       ],
@@ -80,7 +81,15 @@
       "name": "Budget move limits",
       "owner": "performance-lead",
       "basedOn": "budget-allocation",
-      "mustState": ["channels", "step size", "envelope", "owner", "end date"],
+      "mustState": [
+        "channels",
+        "platforms",
+        "campaigns",
+        "step size",
+        "envelope",
+        "owner",
+        "end date"
+      ],
       "fromLevel": 1,
       "inProduct": true
     },

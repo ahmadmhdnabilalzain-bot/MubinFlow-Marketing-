@@ -1413,7 +1413,8 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 - `budget-move-limits`: Budget move limits
   - based on `budget-allocation`; from level 1
-  - it must state: channels, step size, envelope, owner, end date
+  - it must state: channels, platforms, campaigns, step size, envelope, owner,
+    end date
 
 ### Never, for your role
 
