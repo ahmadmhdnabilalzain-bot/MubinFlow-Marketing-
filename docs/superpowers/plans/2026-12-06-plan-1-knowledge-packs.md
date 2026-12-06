@@ -70,7 +70,7 @@ Role packs:
 - `project-manager`: merged (reviewed at 432dcad, aligned at 97d8dbc)
 - `operations-manager`: merged (reviewed at 1e0c790, aligned at 79b885d)
 - `creative-director`: merged (reviewed at 6bbb149, aligned at 48fada7)
-- `copywriter`: merged (reviewed at b9306af, aligned at 9eea26b)
+- `copywriter`: merged (reviewed at b9306af, aligned at e51dc88)
 - `graphic-designer`: merged (reviewed at 4142242, aligned at 558dbd4)
 - `social-media-manager`: merged (reviewed at 529f656, aligned at 136577e)
 - `performance-lead`: merged (reviewed at 35344a1, aligned at d2e4fdd)
