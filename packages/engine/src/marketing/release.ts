@@ -2,7 +2,10 @@ import { z } from "zod";
 import {
   IsoDate,
   MARKETING_ACTION_CLASSES,
+  MARKETING_CLASS_PAYLOADS,
   MARKETING_NEVER,
+  MARKETING_PAYLOAD_OPERATION,
+  MarketingActionPayloadType,
   MarketingAgentId,
   MarketingClientId,
   MarketingNeverId,
@@ -64,6 +67,9 @@ export type MarketingActionRequest = {
   replies?: "client" | "agents" | null;
   usage?: MarketingStandingUsage;
   holds?: readonly MarketingPlatformId[];
+  /** What the action carries: a reply or a moderation is refused while
+   * the client handles replies, whatever its class. */
+  payloadType?: MarketingActionPayloadType;
   totalEnforced?: boolean;
   spend?: MarketingSpendFacts;
   arabic?: boolean;
@@ -100,6 +106,7 @@ const RequestShape = z.object({
   replies: z.enum(["client", "agents"]).nullable().optional(),
   usage: MarketingStandingUsage.optional(),
   holds: z.array(MarketingPlatformId).optional(),
+  payloadType: MarketingActionPayloadType.optional(),
   totalEnforced: z.boolean().optional(),
   spend: MarketingSpendFactsShape.optional(),
   arabic: z.boolean().optional(),
@@ -145,8 +152,26 @@ export const MARKETING_REPLY_CLASS_IDS: readonly string[] = [
   "send-reply-outside-listed-classes",
   "moderate-comment-in-listed-classes",
 ];
-const isReply = (c: MarketingActionClass) =>
-  MARKETING_REPLY_CLASS_IDS.includes(c.id);
+const REPLYING: readonly string[] = ["reply", "moderate"];
+const replyingType = (t: string) => REPLYING.includes(
+  (MARKETING_PAYLOAD_OPERATION as Record<string, string | null>)[t] ?? "");
+
+/** True when an action replies or moderates: its payload type maps to
+ * that operation; or its class is one of `MARKETING_REPLY_CLASS_IDS`;
+ * or, when no payload type is given, the contract's map lets its class
+ * carry one (the cautious answer). */
+export function marketingIsReplying(classId: string,
+  payloadType?: string): boolean {
+  if (payloadType !== undefined && replyingType(payloadType)) return true;
+  if (MARKETING_REPLY_CLASS_IDS.includes(classId)) return true;
+  const map = (MARKETING_CLASS_PAYLOADS as Record<string,
+    readonly { payload: string }[] | undefined>)[classId] ?? [];
+  return payloadType === undefined
+    && map.some((x) => replyingType(x.payload));
+}
+const isReply = (c: MarketingActionClass,
+  r: { payloadType?: string | undefined }) =>
+  marketingIsReplying(c.id, r.payloadType);
 const HARD = ["public", "paid", "sent-to-people", "live-change"];
 const OUTWARD = ["public", "paid"];
 
@@ -221,7 +246,7 @@ function gates(c: MarketingActionClass, r: Request): Refusal | null {
     ?.person === "no-one")) {
     return no("never-automatic", "A flag raised is never done, by anyone.");
   }
-  return isReply(c) && r.replies !== "agents"
+  return isReply(c, r) && r.replies !== "agents"
     ? no("replies-not-agents", "The client handles replies.") : null;
 }
 
