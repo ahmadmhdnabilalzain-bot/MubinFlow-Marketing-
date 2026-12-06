@@ -1,7 +1,8 @@
 # Playbook: monitoring and the ranking report
 
 Trigger: monthly (report), weekly (light monitoring), and after every
-release or update. Inputs: Search Console, analytics, rank tracker,
+release or update. Inputs: `optimisation-plan`, Search Console,
+analytics, rank tracker,
 change log, `seo-change-set` decision rules. Output: `ranking-report`
 ([template](../templates/ranking-report.md)).
 

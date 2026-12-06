@@ -4,7 +4,7 @@ Built 2026-12-06 on branch `claude/kb-seo-specialist`. Public record.
 
 ## What was built
 
-A role pack of 41 Markdown files: router, 12 playbooks, 15 frameworks,
+A role pack of 42 Markdown files: router, 12 playbooks, 16 frameworks (including HTML and CSS basics),
 4 templates (`seo-audit`, `keyword-map`, `seo-change-set`,
 `ranking-report`), 4 worked examples on 4 fixture clients, 2 checklists,
 `uae.md`, `tools.md`, `sources.md` (37 sources), plus evals

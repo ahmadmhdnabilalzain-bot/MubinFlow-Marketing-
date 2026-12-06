@@ -1,7 +1,8 @@
 # Playbook: keyword research and clustering
 
 Trigger: new client, new service or market, quarterly refresh.
-Inputs: `client-brief`, `marketing-strategy`, Search Console export,
+Inputs: `client-brief`, `marketing-strategy`, `research-dossier`, Search
+Console export,
 paid search term reports if any, client sales and enquiry language.
 Output: `keyword-map` ([template](../templates/keyword-map.md)).
 
