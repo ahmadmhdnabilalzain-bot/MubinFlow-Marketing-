@@ -19,7 +19,7 @@ direction notes; the person speaks and a person films.
    stiff; people with bullets sound human. Provide a written script
    only when accuracy matters (tax, medical, legal). [judgment]
 2. Expert content (medical, tax, legal) goes to the named expert
-   for sign-off before filming and after the edit. The agent never
+   for a wording check before filming and again after the edit. The agent never
    puts words in an expert's mouth that they have not approved
    (see [compliance](../compliance/SKILL.md)).
 3. Choose the language the person thinks in. Many UAE audiences
@@ -58,7 +58,7 @@ direction notes; the person speaks and a person films.
   personal account carries no conflicting commercial content. Founder
   videos that promote the business on a personal account are
   advertising; check the Advertiser Permit rule in
-  [permits-and-releases.md](permits-and-releases.md).
+  [permits-and-consent.md](permits-and-consent.md).
 - Respect time and place: no filming in a mosque, a government
   building or a place with signs prohibiting photography.
 - Dress and background suit the audience; the person chooses their
@@ -70,11 +70,11 @@ Hessa records 35 seconds in English with Arabic captions: "UAE
 corporate tax: three dates your company must not miss." Three talking
 points, each a card; the dates are checked and dated on screen
 ("correct as of <date>") because tax rules change; no promise of a
-tax outcome; case examples anonymised. The partner approves the text
-and the final cut.
+tax outcome; case examples anonymised. The partner gives client approval of
+the text and the final cut.
 
 ## Checks before sign-off
 
-Audio clear; person's claims approved by the named expert; date shown
-for time-sensitive claims; captions correct; release signed;
+Audio clear; person's claims checked by the named expert; date shown
+for time-sensitive claims; captions correct; consent form signed;
 no client names or confidential detail visible in the background.

@@ -6,8 +6,8 @@ planning judgements, not benchmarks. [judgment]
 
 ## Roles in a shoot
 
-- Producer or account lead: brief, schedule, permits, releases.
-- Director or creative lead: concept, direction, approvals.
+- Producer or account lead: brief, schedule, permits, consent forms.
+- Director or creative lead: concept, direction, sign-off.
 - Camera operator or phone shooter; sound recordist (or the same
   person); lighting assistant.
 - Talent (founder, staff, customers, creators); make-up and styling
@@ -15,10 +15,10 @@ planning judgements, not benchmarks. [judgment]
 - Editor and colourist; captioner (and a native Arabic checker);
   sound mixer.
 - Drone pilot with registration (see
-  [permits-and-releases.md](permits-and-releases.md)).
+  [permits-and-consent.md](permits-and-consent.md)).
 - The agent covers: concept, scripts, shot lists, call sheets,
   briefs, captions, edit lists, programmatic and AI assets, checks. A
-  person covers every physical role and every release.
+  person covers every physical role, every consent form and every release.
 
 ## Four production tiers
 
@@ -73,10 +73,10 @@ and never quote from this file.
 
 - Daleel Home Care, tier 0: technicians film three jobs a week on
   phones using a one-page brief; the agent captions and edits; the
-  dispatcher releases.
+  dispatcher makes the release.
 - Sahaab Skin Clinic, tier 2: half-day shoot of the clinic and the
-  team (no treatment results); doctor approves scripts; releases
-  signed for staff; regulator route handled before running ads.
+  team (no treatment results); doctor gives client approval of scripts; staff
+  sign consent forms; regulator approval comes before any ad runs.
 
 ## Agreeing the scope
 

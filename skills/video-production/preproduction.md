@@ -18,17 +18,17 @@ call sheet. The agent writes every document here; a person shoots.
 4. **Storyboard.** One frame per beat, drawn or described, with the
    framing (wide, medium, close, insert) and the transition. For
    an agent, a numbered list of frames with a one-line description is
-   enough; add generated stills when the client must approve the look.
+   enough; add generated stills when the look needs client approval.
 5. **Shot list.** Group by location and light, not by script order.
    Each row: shot id, beat, framing, movement, subject, props, audio
    needed, who does it. Done when a person on site can tick every row
    without reading the script.
 6. **Call sheet.** Date, address with a map pin, call time, sunrise
-   and sunset, who attends, contact, permit and release status, kit,
+   and sunset, who attends, contact, permit and consent form status, kit,
    meal and water, weather fallback. Done when someone who has never
    seen the brief can arrive and start.
 7. **Rights and permits check.** Before the call sheet is sent, run
-   [permits-and-releases.md](permits-and-releases.md): location,
+   [permits-and-consent.md](permits-and-consent.md): location,
    people, music, drone. Done when each is marked cleared, not needed
    or blocked.
 
@@ -52,7 +52,7 @@ call sheet. The agent writes every document here; a person shoots.
 
 Script header: title, client, platform, length, language, audience,
 hook line, call to action, music (cleared source), disclosure line if
-AI is used, release status.
+AI is used, consent form status.
 
 Shot list columns: id, beat, framing, movement, subject, location,
 light, audio, person responsible, done.
@@ -68,8 +68,8 @@ Hook (text): "Is your AC blowing warm air?" Beats: (1) vent with
 a hand held to it, (2) filter pulled out, grey, (3) wash, (4) clean
 filter in, (5) cold air on a thermometer, (6) contact line. Shot list
 has 9 rows in 2 set-ups (indoor unit, outdoor unit). Owner-occupier
-home: written location consent from the householder and a release
-from the technician, both before the call.
+home: written location consent from the householder and a consent form from
+the technician, both before the call.
 
 ## Failure modes
 

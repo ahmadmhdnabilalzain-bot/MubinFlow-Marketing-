@@ -7,8 +7,8 @@ client. Each item passes or fails on evidence; write the evidence
 ## A. Idea and hook
 
 - [ ] A written concept line exists (audience, promise, proof, action).
-- [ ] Frame one shows the subject and the first line states the
-      promise (structure.md).
+- [ ] The first frame shows the subject and the first line states the
+      promise; the hook is judged at 3 seconds (structure.md).
 - [ ] Brand cue appears within the first five seconds.
 - [ ] One call to action, in the last beat, matches the client's
       real next step (book, message, visit).
@@ -36,9 +36,10 @@ client. Each item passes or fails on evidence; write the evidence
 
 ## D. Claims and compliance
 
-- [ ] Every claim has a source or the client's written approval.
+- [ ] Every claim has a source or client approval on record.
 - [ ] Regulated content (health, finance, real estate, education)
-      approved by the named expert or the regulator route
+      checked by the named expert, with client approval and regulator approval
+      where compliance says so
       (compliance pack).
 - [ ] Time-sensitive facts carry a date.
 - [ ] No before-and-after, guarantee or comparison the rules do not
@@ -50,10 +51,10 @@ client. Each item passes or fails on evidence; write the evidence
 - [ ] Music: track, source, licence and scope recorded; cleared for
       the account type and paid use (music-and-sound.md).
 - [ ] Fonts, stock, templates and logos licensed for commercial use.
-- [ ] Releases signed by every identifiable person; guardian
+- [ ] Consent forms signed by every identifiable person; guardian
       signatures for minors.
 - [ ] Location permission and film permit reference on file
-      (permits-and-releases.md).
+      (permits-and-consent.md).
 - [ ] Drone: pilot, registration and approval references, or "no drone".
 - [ ] Creator: Advertiser Permit number, usage rights and
       disclosure wording on file.
@@ -69,15 +70,20 @@ client. Each item passes or fails on evidence; write the evidence
 
 ## G. Publishing
 
+- [ ] File named by the creative file pattern in `naming-conventions.md`
+      of the measurement pack (client, id, format, ratio, language,
+      version).
 - [ ] Platform, language, version, caption, cover, hashtags and
       posting time set.
 - [ ] Paid-partnership label set where a creator or sponsor applies.
 - [ ] UTM and tracking per the measurement pack.
-- [ ] Release by the named person recorded; the agent has not posted
+- [ ] Release by a named person, or the standing release that covers it,
+recorded; the agent has not posted
       alone unless the client's wider level allows it.
 
 ## Result
 
-All items pass: send to sign-off. Any fail in D, E or F: stop and
+All items pass: the creative director signs off; then prepare for release. Any
+fail in D, E or F: stop and
 escalate to the creative director, then the account manager. Any
 fail in A to C: return to the editor with the failing line quoted.

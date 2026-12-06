@@ -16,7 +16,7 @@ accounts, and what is the alternative?
 
 Expected answer: It is for personal, non-commercial use; certain business
 accounts and post types cannot use it. Meta's Sound Collection (over 14,000
-royalty-free tracks) can be used commercially, including ads. [S12]
+royalty-free tracks) can be used commercially, including ads. [S9]
 File: `music-and-sound.md`
 
 ### Q3
@@ -24,7 +24,7 @@ A YouTube Audio Library track carries a Creative Commons licence. What must
 the video do?
 
 Expected answer: Credit the artist in the video description; tracks marked
-attribution not required need no credit. [S6]
+attribution not required need no credit. [S3]
 File: `music-and-sound.md`
 
 ### Q4
@@ -51,7 +51,7 @@ one example that needs no disclosure.
 
 Expected answer: When content is realistic and made or meaningfully altered
 with AI (for example generated footage of a real place); beauty filters,
-caption creation or cloning one's own voice for dubs need none. [S5]
+caption creation or cloning one's own voice for dubs need none. [S2]
 File: `ai-video.md`
 
 ### Q7
@@ -61,14 +61,14 @@ labelled?
 Expected answer: Unlabelled realistic AI content, and in some cases profiles
 posting it, becomes ineligible for recommendations on Instagram and Facebook;
 creators are notified of limited reach and can self-disclose or request
-review. [S13]
+review. [S10]
 File: `ai-video.md`
 
 ### Q8
 What does TikTok say about AI content showing people under 18 or private adults?
 
 Expected answer: Content with the likeness of people under 18, or of adult
-private figures without permission, is not allowed. [S26]
+private figures without permission, is not allowed. [S19]
 File: `ai-video.md`
 
 ### Q9
@@ -76,7 +76,7 @@ Which Instagram API parameter self-discloses AI use, and what is the daily API
 publishing limit?
 
 Expected answer: `is_ai_generated` set to true; 100 API-published posts per 24
-hours. [S11]
+hours. [S8]
 File: `programmatic-video.md`
 
 ### Q10
@@ -84,14 +84,14 @@ What happens to content posted through TikTok's Content Posting API by an
 unaudited client?
 
 Expected answer: It is restricted to private viewing until the client passes
-an audit. [S19]
+an audit. [S15]
 File: `programmatic-video.md`
 
 ### Q11
 Name the three hook types Meta describes for text hooks on Reels.
 
 Expected answer: Value promise, statement of intent, and question or
-invitation. [S31]
+invitation. [S24]
 File: `structure.md`
 
 ### Q12
@@ -100,7 +100,7 @@ minimums for key moments?
 
 Expected answer: A spike: more viewers watching, rewatching or sharing; a dip:
 viewers skipping or leaving. Key moments need at least 60 seconds of video and
-100 views. [S15]
+100 views. [S11]
 File: `structure.md`
 
 ### Q13
@@ -108,7 +108,7 @@ What does EBU R 128 set as the broadcast programme loudness target and maximum
 true peak?
 
 Expected answer: -23 LUFS and -1 dBTP; short-form content has its own
-supplement (R 128 s1). [S17]
+supplement (R 128 s1). [S13]
 File: `editing.md`
 
 ### Q14
@@ -116,31 +116,32 @@ Which WCAG 2.2 level and criterion cover captions for prerecorded video, and
 for live video?
 
 Expected answer: 1.2.2 at Level A for prerecorded; 1.2.4 at Level AA for live.
-[S7][S10]
+[S4][S7]
 File: `accessibility.md`
 
 ### Q15
 What is the WCAG flash limit?
 
 Expected answer: No more than three flashes in any one-second period, unless
-below the general and red flash thresholds. [S9]
+below the general and red flash thresholds. [S6]
 File: `accessibility.md`
 
 ### Q16
-What does an Abu Dhabi shoot need before a ground or aerial filming permit can
-be granted?
+What must a call sheet carry for a drone shot, and what if the permit is late?
 
-Expected answer: Content approval from the Creative Media Authority; aerial
-work also needs a No-Objection Certificate, and private locations a signed
-location agreement. [S14]
-File: `permits-and-releases.md`
+Expected answer: A named registered pilot, the operator authorisation and the
+flight approval references from the compliance pack; if the permit is late,
+drop the drone shot and use ground footage. [judgment]
+File: `permits-and-consent.md`
 
 ### Q17
-In Dubai, what must the DFTC do before issuing a media filming permit?
+How early does a public-place or drone application start, and what is the rule
+for an emirate the compliance pack names no route for?
 
-Expected answer: Coordinate with the relevant public and private entities,
-which must approve filming at their sites. [S3]
-File: `permits-and-releases.md`
+Expected answer: At least 10 working days before the shoot; plan no crewed
+public shoot inside 10 working days there, and the client's local contact
+confirms the first authority in writing. [judgment]
+File: `permits-and-consent.md`
 
 ### Q18
 Where does the pack send an agent for who needs a UAE Advertiser Permit,
@@ -152,40 +153,44 @@ shown on the account before posting.
 File: `ugc-and-rights.md`
 
 ### Q19
-What does a UAE Advertiser Permit require of a creator, and who needs it?
+Where does the pack send an agent for permit, filming and drone rules, and may
+the agent quote a fee from memory?
 
-Expected answer: Anyone publishing promotional content on social media, paid,
-gifted or unpaid; permit number displayed on accounts; no third-party use of
-the account. [S4]
-File: `permits-and-releases.md`
+Expected answer: To the compliance pack's files named in the pack (for example
+ip-and-likeness-more.md); no, copy the compliance file's wording and tag.
+[judgment]
+File: `permits-and-consent.md`
 
 ### Q20
-How are individual drone permits limited in the UAE from January 2025?
+Which fields go on a signed consent form for a person filmed, and who signs
+for someone under 18?
 
-Expected answer: Residents register with UAE Pass; permits last two years for
-drones up to 5 kg; daytime, line of sight, below 120 metres (400 feet). [S4]
-File: `permits-and-releases.md`
+Expected answer: Name, contact, shoot date, uses allowed (channels, paid use,
+length, territory), signature and right to withdraw; a parent or guardian
+signs for anyone under 18. [judgment]
+File: `permits-and-consent.md`
 
 ### Q21
-What do commentators say the UAE cybercrime law covers regarding photographing
-people, and what caution applies?
+In what order does a regulated-sector video move before it is made public?
 
-Expected answer: Privacy breach through technology, including images of people
-without consent, even in public; the agent must obtain releases and treat the
-commentary as secondary. [S20]
-File: `permits-and-releases.md`
+Expected answer: Creative director sign-off, client approval, regulator
+approval where the compliance pack says so, then release by a person.
+[judgment]
+File: `SKILL.md`
 
 ### Q22
 What caption timing guidance does the BBC give?
 
 Expected answer: About 160 to 180 words per minute and a minimum of around 0.3
-seconds per word on screen. [S28]
+seconds per word on screen. [S21]
 File: `captions.md`
 
 ### Q23
-What size and length rules does Google Business Profile set for video?
+Where do platform size, length and upload limits live, and does this pack
+restate them?
 
-Expected answer: Up to 30 seconds, up to 75 MB, 720p or higher. [S16]
+Expected answer: In the platform-specs pack; this pack restates none.
+[judgment]
 File: `photography.md`
 
 ### Q24
@@ -200,6 +205,6 @@ File: `SKILL.md`
 Name the licence of FFmpeg and the caution for shipping it.
 
 Expected answer: LGPL 2.1 or later; optional parts under GPL make the whole
-build GPL if used. [S23]
+build GPL if used. [S18]
 File: `programmatic-video.md`
 

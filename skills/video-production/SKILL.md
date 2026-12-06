@@ -6,7 +6,7 @@ description: >-
   phone shooting, photography by subject, founder-led video, creator
   content and rights, editing, Arabic and English captions, music
   licensing, AI-generated video and voice, programmatic video, live
-  video, filming and drone permits by emirate, consent and releases,
+  video, filming and drone permits by emirate, consent forms,
   accessibility, sign-off checks and budgets. Load it when planning,
   scripting, briefing, producing, editing or checking any video or
   photo for a client, and say what the agent makes and what a person
@@ -24,14 +24,15 @@ results: [measurement](../measurement/SKILL.md).
 
 ## What the agent makes and what a person does
 
-An agent cannot hold a camera, sign a release or fly a drone.
+An agent cannot hold a camera, sign a consent form or fly a drone.
 
 - The agent produces: concept, script, shot list, storyboard, call
   sheet, brief for a creator, edit decision list, captions and
   subtitle files, on-screen text, generated footage, voice and
   avatar clips, programmatic renders, thumbnails, sign-off checks.
-- A person must: film, direct talent, collect signed consent, hold
-  permits, fly drones, approve AI likeness, release anything public.
+- A person must: film, direct talent, collect signed consent forms,
+  hold permits, fly drones, give written consent for AI likeness,
+  and make anything public (the release).
 - Every plan the agent writes names who does each step, in the form
   `Agent` or `Person: <role>`.
 
@@ -51,14 +52,15 @@ An agent cannot hold a camera, sign a release or fly a drone.
    generate a real person's likeness without written consent
    (ai-video.md).
 7. Consent first: no identifiable person, child or private property
-   in a public video without the right release (permits-and-releases.md).
+   in a public video without the right consent form (permits-and-consent.md).
 8. Treat the retention curve as the verdict, then change one thing
    per version (structure.md).
 9. Regulated sectors (health, tax, finance, real estate, education)
-   stop at the compliance route: the regulator's approval, the named
-   expert's sign-off, then escalation to the creative director and
-   the account manager; no AI person gives advice or shows results
-   (ai-video.md, talking-head.md).
+   follow one order: creative director sign-off, client approval,
+   regulator approval where the compliance pack says so, then release
+   by a person. The named expert checks the wording first; no AI
+   person gives advice or shows results (ai-video.md,
+   talking-head.md).
 10. Pick the cheapest production tier that carries the idea; polish
    does not rescue a weak hook (budgets-and-roles.md).
 
@@ -66,22 +68,29 @@ An agent cannot hold a camera, sign a release or fly a drone.
 
 A video is done when it passes the checklist in
 [quality-checklist.md](quality-checklist.md), every item has evidence,
-rights and consent are on file, and the account holder's person has
-released it. Nothing is published by the agent without that release
-unless the client has given a wider level in writing.
+consent forms and permits are on file, and the creative director has
+signed it off. It is then prepared for release by a person. A
+released content calendar is a standing release that can cover a
+scheduled post inside its limits.
 
 ## Acting alone
 
-Default until a client is given a wider level: anything public, paid or
-sent to real people waits for a person's release.
+Default level until a client is given a wider one: anything public,
+paid or sent to real people waits for a person's release.
 
-- Alone: research, scripts, shot lists, edit notes, captions,
-  generated drafts, internal reviews, hand-offs between agents.
-- Prepared for release: finished edits, published posts, scheduled
-  posts, creator messages, boosted or paid versions.
+- Alone: research, scripts, shot lists, call sheets, edit notes,
+  captions, generated drafts, internal reviews and sign-off checks,
+  hand-offs between agents.
+- Inside a standing release: scheduling and posting a signed-off
+  video that a released content calendar covers, within its limits,
+  owner and end date.
+- Prepared for a person's release: finished edits, posts outside any
+  calendar, creator messages, boosted or paid versions, live streams,
+  anything on a regulated-sector client's account.
 - Never: generate or clone a real person's face or voice without
-  written consent, use unlicensed music, film or fly anywhere
-  without the permit, state that a video is compliant or cleared.
+  written consent, use unlicensed music, film or fly anywhere without
+  the permit, state that a video is compliant or cleared, reply to a
+  complaint or a medical, legal or financial question in a live chat.
 
 ## Router
 
@@ -110,7 +119,7 @@ sent to real people waits for a person's release.
 - [Repurposing long video](repurposing.md): read when cutting a long
   video, webinar or podcast into shorts.
 - [Live video](live.md): read when planning or running a live stream.
-- [Permits, consent and drones](permits-and-releases.md): read before
+- [Permits, consent and drones](permits-and-consent.md): read before
   any shoot in a public place, on private property, with people, or
   with a drone.
 - [Accessibility](accessibility.md): read when checking captions,

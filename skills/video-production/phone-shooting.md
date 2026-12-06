@@ -73,8 +73,8 @@ Send these as a numbered list the person can follow on site.
 Reject a clip and ask for a re-shoot when: the subject is out of focus
 at the key moment; faces are in shadow; speech is not intelligible
 without captions; the frame is horizontal when vertical was asked; the
-file is under about 1080p; the clip shows a person without a release
-on file. Accept with a note when the problem can be fixed in the edit
+file is under about 1080p; the clip shows a person without a consent form on
+file. Accept with a note when the problem can be fixed in the edit
 (exposure within a stop, slight shake, noise under speech).
 
 ## Failure modes
