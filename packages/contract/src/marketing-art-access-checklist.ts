@@ -52,7 +52,7 @@ const PlatformBlock = z.strictObject({
 const Asset = z.strictObject({
   asset: text(1, 120),
   status: text(1, 200),
-  format: marketingKnown(text(1, 120)),
+  format: text(1, 120),
   qualityNote: marketingKnown(text(1, 300)),
   owner: MarketingOwner,
 });

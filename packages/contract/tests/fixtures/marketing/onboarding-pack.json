@@ -31,21 +31,21 @@
       {
         "item": "Klaviyo access for the flows",
         "owner": {
-          "person": "Omar"
+          "person": "Omar, operations"
         },
         "due": "2026-12-18"
       },
       {
-        "item": "Shopify collaborator request approved [S14]",
+        "item": "Shopify collaborator request approved",
         "owner": {
-          "person": "Omar"
+          "person": "Omar, operations"
         },
         "due": "2026-12-18"
       },
       {
         "item": "Arabic page review before Ramadan",
         "owner": {
-          "person": "Layla"
+          "person": "Layla, founder"
         },
         "due": "2027-01-15"
       }
@@ -87,7 +87,7 @@
       },
       "greeting": {
         "name": "Layla",
-        "title": "founder"
+        "title": "founder and brand voice owner"
       },
       "message": {
         "whatHappensNext": {
@@ -109,19 +109,16 @@
       "kickoff": {
         "date": "2026-12-16",
         "time": "11:00",
-        "link": {
-          "notKnown": "video call; no link given in the example"
-        }
+        "link": "`meet.example/rimal-kickoff`"
       },
       "accessRequestList": {
-        "$lines": [
-          "the shared checklist; each item has its reason."
-        ]
+        "link": "`docs.example/rimal-access`",
+        "reason": "each item has its reason"
       },
       "contacts": {
-        "accountManager": "for decisions",
-        "onboardingAgent": "for set-up",
-        "escalation": "the account manager"
+        "accountManager": "account-manager",
+        "onboardingAgent": "client-onboarding",
+        "escalation": "account-manager"
       },
       "wontAsk": [
         "passwords",
@@ -156,25 +153,14 @@
       },
       "attendees": [
         {
-          "attendee": "Layla",
-          "role": "founder"
+          "person": "Layla, founder"
         },
         {
-          "attendee": "Omar",
-          "role": "operations"
+          "person": "Omar, operations"
         },
-        {
-          "attendee": "account manager",
-          "role": "account manager"
-        },
-        {
-          "attendee": "onboarding agent",
-          "role": "onboarding agent"
-        },
-        {
-          "attendee": "marketing analyst",
-          "role": "marketing analyst"
-        }
+        "account-manager",
+        "client-onboarding",
+        "marketing-analyst"
       ],
       "items": [
         {
@@ -267,7 +253,7 @@
         {
           "item": "Arabic site scope",
           "owner": {
-            "person": "Layla"
+            "person": "Layla, founder"
           }
         }
       ]
@@ -302,13 +288,13 @@
         "approvers": [
           {
             "approver": {
-              "person": "Layla"
+              "person": "Layla, founder"
             },
             "approves": "creative"
           },
           {
             "approver": {
-              "person": "Omar"
+              "person": "Omar, operations"
             },
             "approves": "offers and stock"
           }
@@ -327,17 +313,17 @@
         {
           "channel": "any channel",
           "urgency": "normal",
-          "withinHours": {
+          "withinWorkingHours": {
             "value": 4,
-            "unit": "working hours"
+            "unit": "hours"
           }
         },
         {
           "channel": "any channel",
           "urgency": "urgent",
-          "withinHours": {
+          "withinWorkingHours": {
             "value": 1,
-            "unit": "working hours"
+            "unit": "hours"
           }
         }
       ],
@@ -364,20 +350,20 @@
         "fixed": false
       },
       {
-        "milestone": "Klaviyo access granted",
+        "milestone": "Klaviyo access",
         "owner": {
-          "person": "Omar"
+          "person": "Omar, operations"
         },
-        "dependsOn": "Access request",
+        "dependsOn": "Request",
         "date": "2026-12-18",
         "fixed": false
       },
       {
         "milestone": "Shopify collaborator approved",
         "owner": {
-          "person": "Omar"
+          "person": "Omar, operations"
         },
-        "dependsOn": "Request code",
+        "dependsOn": "Code",
         "date": "2026-12-18",
         "fixed": false
       },
@@ -405,57 +391,34 @@
       {
         "milestone": "Arabic page review",
         "owner": {
-          "person": "Layla"
+          "person": "Layla, founder"
         },
         "dependsOn": "Draft pages",
         "date": "2027-01-15",
         "fixed": false
       }
     ],
-    "partFFirst14Days": {
-      "days": [
-        {
-          "days": "Days 1 to 3",
-          "output": "contract confirmed; access requests sent.",
-          "owner": "client-onboarding"
-        },
-        {
-          "days": "Days 4 to 7",
-          "output": {
-            "$lines": [
-              "kickoff; baseline taken; tracking check on orders",
-              "and cash on delivery."
-            ]
-          },
-          "owner": "client-onboarding"
-        },
-        {
-          "days": "Days 8 to 10",
-          "output": {
-            "$lines": [
-              "quick win: fix the welcome email flow and the",
-              "missing Arabic checkout text."
-            ]
-          },
-          "owner": "client-onboarding"
-        },
-        {
-          "days": "Days 11 to 14",
-          "output": {
-            "$lines": [
-              "a clean dashboard with the baseline and the first",
-              "email flow live."
-            ]
-          },
-          "owner": "client-onboarding"
-        }
-      ],
-      "firstVisibleValue": {
-        "$lines": [
-          "a clean dashboard with the baseline and the first",
-          "email flow live."
-        ]
+    "partFFirst14Days": [
+      {
+        "days": "1 to 3",
+        "output": "Contract confirmed; access requests sent",
+        "owner": "account-manager"
+      },
+      {
+        "days": "4 to 7",
+        "output": "Kickoff; baseline; tracking check",
+        "owner": "client-onboarding"
+      },
+      {
+        "days": "8 to 10",
+        "output": "Welcome flow fixed; Arabic checkout text",
+        "owner": "crm-email-specialist"
+      },
+      {
+        "days": "11 to 14",
+        "output": "First value: baseline dashboard, flow live",
+        "owner": "marketing-analyst"
       }
-    }
+    ]
   }
 }

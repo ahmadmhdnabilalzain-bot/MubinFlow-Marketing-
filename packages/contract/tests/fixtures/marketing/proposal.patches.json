@@ -1,94 +1,31 @@
 [
   {
-    "path": "body.approach.moves",
-    "example": "numbered moves ending \"(measure: ...)\"",
-    "fixture": "rows of move and measure",
-    "why": "one line joins the move and its measure"
-  },
-  {
-    "path": "body.scopeOfWork.deliverables",
-    "example": "one sentence of counts, no format",
-    "fixture": "six rows; format is the plain noun of each item",
-    "why": "template: table (deliverable, count, frequency, format)"
-  },
-  {
-    "path": "body.scopeOfWork.languages.arabicChecker",
-    "example": "absent",
-    "fixture": {
-      "notKnown": "Arabic is on request only; no checker named"
-    },
-    "why": "template: who checks the Arabic"
-  },
-  {
-    "path": "body.assumptions.accessAndAssets",
-    "example": "access within five working days of signature",
-    "fixture": "what and withinDays split",
-    "why": "joined fields"
-  },
-  {
-    "path": "body.assumptions.approvals",
-    "example": "approved by Hessa or her reviewer within two days",
-    "fixture": "approver, turnaroundDays 2, feedbackRounds 1",
-    "why": "joined fields"
-  },
-  {
-    "path": "body.timeline.firstDeliverable",
-    "example": "Tracking live 2026-12-18",
-    "fixture": "2026-12-18",
-    "why": "no item is called the first deliverable; first dated item"
-  },
-  {
-    "path": "body.timeline (first email, first ad, go or stop)",
-    "example": "first email 2026-12-23; first ad 2026-12-30; go or stop",
+    "path": "body.timeline.reviewPoint",
+    "example": "with a go or stop on the search test",
     "fixture": null,
-    "why": "template has no field for them"
+    "why": {
+      "$lines": [
+        "Review point: day 90, <YYYY-MM-DD>; no field",
+        "for the go or stop"
+      ]
+    }
   },
   {
-    "path": "body.feesAndBilling.performanceElement.base",
-    "example": "absent",
-    "fixture": "18500.00",
-    "why": "hybrid fee: the retainer is the base"
+    "path": "body.governanceAndAiUse.contacts.agency.0.role",
+    "example": "`account-manager` daily",
+    "fixture": "daily",
+    "why": "Contacts: named person and role on each side"
   },
   {
-    "path": "body.feesAndBilling.fees",
-    "example": "set-up AED 12,000; retainer AED 18,500 a month",
-    "fixture": "two rows",
-    "why": "joined fields"
+    "path": "body.governanceAndAiUse.meetingRhythm.who",
+    "example": null,
+    "fixture": "account-manager and the client contacts",
+    "why": "Meeting rhythm: who meets, how long, how often"
   },
   {
-    "path": "body.changeControl.process",
-    "example": "estimated at the rate card (AED 450 ...) and approved by Arjun",
-    "fixture": "process, rates and approver split",
-    "why": "joined fields; how work is raised and billed is not stated"
-  },
-  {
-    "path": "body.governanceAndAiUse.meetingRhythm",
-    "example": "absent here",
-    "fixture": "one 45-minute call a month",
-    "why": "taken from Service levels"
-  },
-  {
-    "path": "body.governanceAndAiUse.aiUse",
-    "example": "one paragraph",
-    "fixture": "work, reviewer, level, route",
-    "why": "joined fields"
-  },
-  {
-    "path": "body.terms.termination",
-    "example": "absent",
-    "fixture": "monthly on 30 days' notice after the six-month term",
-    "why": "template: termination"
-  },
-  {
-    "path": "body.terms.dataProtection",
-    "example": "absent",
-    "fixture": "client names never published without written consent",
-    "why": "template: data protection; nearest statement"
-  },
-  {
-    "path": "envelope.builtFrom",
-    "example": "discovery call notes with Hessa and Arjun",
-    "fixture": [],
-    "why": "not an artifact reference"
+    "path": "body.terms.exitHandoverDays",
+    "example": "exit handover within ten working days",
+    "fixture": 10,
+    "why": "exit handover in days"
   }
 ]

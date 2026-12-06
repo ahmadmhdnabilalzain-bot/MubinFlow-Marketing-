@@ -26,8 +26,8 @@ describe("onboarding-pack", () => {
       "body.partEOnboardingTimeline.0.date", "next week"],
     ["a milestone fixed flag as text",
       "body.partEOnboardingTimeline.4.fixed", "fixed"],
-    ["a missing first visible value",
-      "body.partFFirst14Days.firstVisibleValue", undefined],
+    ["a first-14-days owner that is not an owner",
+      "body.partFFirst14Days.0.owner", 42],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
   });

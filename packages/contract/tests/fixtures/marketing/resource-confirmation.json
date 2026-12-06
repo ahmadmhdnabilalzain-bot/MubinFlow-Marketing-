@@ -10,7 +10,7 @@
     "version": 1,
     "date": "2026-12-06",
     "author": "operations-manager",
-    "status": "released",
+    "status": "in-review",
     "builtFrom": [
       {
         "artifact": "proposal",
@@ -30,11 +30,6 @@
       }
     ],
     "reviews": [],
-    "release": {
-      "by": "operations-manager",
-      "date": "2026-12-06",
-      "level": 0
-    },
     "openItems": [
       {
         "item": "Second copy reviewer named",
@@ -47,9 +42,9 @@
         "due": "2026-12-21"
       },
       {
-        "item": "Seat for the reporting board released",
+        "item": "Reporting board seat released",
         "owner": {
-          "person": "person at the agency"
+          "person": "Samira Haddad, agency director"
         },
         "due": "2026-12-18"
       }
@@ -75,7 +70,7 @@
   "body": {
     "people": [
       {
-        "who": "designer",
+        "who": "graphic-designer",
         "role": "design",
         "availableHours": {
           "value": 30,
@@ -89,11 +84,30 @@
           "value": 80,
           "unit": "percent"
         },
-        "decision": "hold"
+        "decision": "hold",
+        "decidedBy": "project-manager"
       },
       {
-        "who": "copy reviewer",
-        "role": "review of copy",
+        "who": "copywriter",
+        "role": "drafts",
+        "availableHours": {
+          "notApplicable": "elastic capacity"
+        },
+        "plannedHours": {
+          "value": 4,
+          "unit": "hours"
+        },
+        "load": {
+          "notApplicable": "elastic capacity"
+        },
+        "decision": "hold",
+        "decidedBy": "project-manager"
+      },
+      {
+        "who": {
+          "person": "copy reviewer"
+        },
+        "role": "review",
         "availableHours": {
           "value": 10,
           "unit": "hours"
@@ -106,11 +120,11 @@
           "value": 90,
           "unit": "percent"
         },
-        "decision": "2nd reviewer",
+        "decision": "add reviewer",
         "decidedBy": "creative-director"
       },
       {
-        "who": "web developer",
+        "who": "web-developer",
         "role": "booking page",
         "availableHours": {
           "value": 28,
@@ -124,27 +138,11 @@
           "value": 43,
           "unit": "percent"
         },
-        "decision": "hold"
+        "decision": "hold",
+        "decidedBy": "project-manager"
       },
       {
-        "who": "copywriter agent",
-        "role": "drafts",
-        "availableHours": {
-          "value": 0,
-          "unit": "hours"
-        },
-        "plannedHours": {
-          "value": 0,
-          "unit": "hours"
-        },
-        "load": {
-          "value": 0,
-          "unit": "percent"
-        },
-        "decision": "runs at level 1"
-      },
-      {
-        "who": "ppc specialist",
+        "who": "ppc-specialist",
         "role": "paid media",
         "availableHours": {
           "value": 8,
@@ -158,11 +156,14 @@
           "value": 63,
           "unit": "percent"
         },
-        "decision": "hold"
+        "decision": "hold",
+        "decidedBy": "project-manager"
       },
       {
-        "who": "medical reviewer Dr Reem (client)",
-        "role": "medical reviewer",
+        "who": {
+          "person": "Dr Reem (client)"
+        },
+        "role": "claims",
         "availableHours": {
           "value": 4,
           "unit": "hours"
@@ -175,23 +176,21 @@
           "value": 75,
           "unit": "percent"
         },
-        "decision": "fix weekly slots"
+        "decision": "fix slots",
+        "decidedBy": "account-manager"
       }
     ],
     "hours": {
       "scopeSummary": {
         "$lines": [
-          "Retainer scope: 12 social posts and 4 emails a",
-          "month, a rebuilt booking page and paid media at",
-          "AED 25,000 a month, aiming at 95 new-patient",
-          "consultations a month. Hours per week, with an",
-          "overrun ratio of 1.25 from the last quarter's time",
-          "entries."
+          "12 social posts and 4 emails a month, a rebuilt",
+          "booking page and paid media at AED 25,000 a month,",
+          "aiming at 95 new-patient consultations a month."
         ]
       },
       "weekly": [
         {
-          "role": "designer",
+          "role": "graphic-designer",
           "month1": {
             "value": 14,
             "unit": "hours"
@@ -206,7 +205,7 @@
           }
         },
         {
-          "role": "copywriter agent",
+          "role": "copywriter",
           "month1": {
             "value": 4,
             "unit": "hours"
@@ -221,7 +220,9 @@
           }
         },
         {
-          "role": "copy reviewer",
+          "role": {
+            "person": "copy reviewer"
+          },
           "month1": {
             "value": 6,
             "unit": "hours"
@@ -236,7 +237,7 @@
           }
         },
         {
-          "role": "web developer",
+          "role": "web-developer",
           "month1": {
             "value": 12,
             "unit": "hours"
@@ -251,7 +252,7 @@
           }
         },
         {
-          "role": "ppc specialist",
+          "role": "ppc-specialist",
           "month1": {
             "value": 6,
             "unit": "hours"
@@ -266,7 +267,9 @@
           }
         },
         {
-          "role": "medical reviewer",
+          "role": {
+            "person": "Dr Reem (client)"
+          },
           "month1": {
             "value": 3,
             "unit": "hours"
@@ -289,95 +292,148 @@
       "costToServe": [
         {
           "month": 1,
-          "amount": "14200.00"
+          "amount": "14200.00",
+          "marginPercent": {
+            "value": 21,
+            "unit": "percent"
+          }
         },
         {
           "month": 3,
-          "amount": "9800.00"
+          "amount": "9800.00",
+          "marginPercent": {
+            "value": 46,
+            "unit": "percent"
+          }
         }
       ],
       "retainerMonthly": "18000.00"
     },
     "tools": {
-      "tools": [
+      "seats": [
         {
           "tool": "project tool",
           "need": "task log",
           "owner": "project-manager",
-          "seat": "3 held",
-          "costMonthly": "0.00",
-          "dataClassesAndRegion": "UAE",
-          "renews": "2027-03-01"
+          "seat": "held"
         },
         {
           "tool": "reporting board",
           "need": "dashboard",
           "owner": "marketing-analyst",
-          "seat": "1 new",
+          "seat": "requested"
+        },
+        {
+          "tool": "free AI drafter",
+          "need": "drafting",
+          "owner": "operations-manager",
+          "seat": "excluded"
+        }
+      ],
+      "terms": [
+        {
+          "tool": "project tool",
+          "costMonthly": "0.00",
+          "dataClasses": "task names",
+          "region": "UAE",
+          "renews": "2027-03-01"
+        },
+        {
+          "tool": "reporting board",
           "costMonthly": "150.00",
-          "dataClassesAndRegion": "UAE",
+          "dataClasses": "campaign metrics",
+          "region": "UAE",
           "renews": "2027-12-06"
         },
         {
           "tool": "free AI drafter",
-          "need": "excluded",
-          "owner": "operations-manager",
-          "seat": "none",
-          "costMonthly": "0.00",
-          "dataClassesAndRegion": "unknown",
+          "costMonthly": {
+            "notApplicable": "-"
+          },
+          "dataClasses": "patient names",
+          "region": "unknown",
           "renews": {
-            "notKnown": "excluded; no seat"
+            "notApplicable": "-"
           }
         }
       ],
-      "access": [
+      "accessOwners": [
         {
           "asset": "Instagram",
-          "owner": "client",
-          "secondAdmin": "account-manager",
-          "role": "named editor",
-          "grantDate": {
-            "notKnown": "not stated in the example"
+          "owner": {
+            "person": "Faisal, operations manager (client)"
+          },
+          "secondAdmin": "account-manager"
+        },
+        {
+          "asset": "Business Profile",
+          "owner": {
+            "person": "Faisal, operations manager (client)"
+          },
+          "secondAdmin": "account-manager"
+        },
+        {
+          "asset": "Google Ads",
+          "owner": {
+            "person": "Faisal, operations manager (client)"
+          },
+          "secondAdmin": "account-manager"
+        },
+        {
+          "asset": "shared folder",
+          "owner": "operations-manager",
+          "secondAdmin": "account-manager"
+        }
+      ],
+      "accessGrants": [
+        {
+          "asset": "Instagram",
+          "who": "social-media-manager",
+          "role": "editor",
+          "granted": "2026-12-21",
+          "expiry": {
+            "notApplicable": "-"
           }
         },
         {
-          "asset": "Google Business Profile",
-          "owner": "client",
-          "secondAdmin": "account-manager",
-          "role": "named editor",
-          "grantDate": {
-            "notKnown": "not stated in the example"
+          "asset": "Business Profile",
+          "who": "social-media-manager",
+          "role": "manager",
+          "granted": "2026-12-21",
+          "expiry": {
+            "notApplicable": "-"
           }
         },
         {
           "asset": "Google Ads",
-          "owner": "client",
-          "secondAdmin": "account-manager",
-          "role": "named editor",
-          "grantDate": {
-            "notKnown": "not stated in the example"
+          "who": "ppc-specialist",
+          "role": "standard",
+          "granted": "2026-12-21",
+          "expiry": {
+            "notApplicable": "-"
           }
         },
         {
-          "asset": "shared folder (freelance videographer)",
-          "owner": "client",
-          "secondAdmin": "account-manager",
-          "role": "shared folder only",
-          "grantDate": {
-            "notKnown": "not stated in the example"
+          "asset": "shared folder",
+          "who": {
+            "person": "freelance videographer"
           },
+          "role": "reader",
+          "granted": "2026-12-21",
           "expiry": "2027-02-28"
         }
       ]
     },
     "startDate": {
       "date": "2027-01-04",
-      "approvalTimeDays": 2,
+      "allTrueFrom": "2026-12-21",
+      "approvalWorkingDays": 2,
+      "firstClientReview": "2027-01-05",
       "reason": {
         "$lines": [
-          "The clinic's approver (Dr Reem) needs two working",
-          "days per batch and the New Year week is excluded,",
-          "so the first medical review lands on 2027-01-05."
+          "Dr Reem needs two working days per batch and the",
+          "New Year week is excluded, so the first review",
+          "falls on 2027-01-05."
         ]
       }
     }

@@ -21,7 +21,7 @@
       "proof": "signed copy in the client folder"
     },
     "release": {
-      "by": "the agency owner",
+      "by": "Yusuf Haddad, agency owner",
       "date": "2026-11-18",
       "level": 1
     },
@@ -154,63 +154,61 @@
     "scopeOfWork": {
       "deliverables": [
         {
-          "deliverable": {
-            "$lines": [
-              "Set-up: tracking plan, CRM clean-up, lead",
-              "definition, landing page"
-            ]
-          },
-          "count": 1,
-          "frequency": "once, in weeks 1 to 3",
-          "format": "set-up package"
-        },
-        {
-          "deliverable": "LinkedIn posts for the managing partner",
+          "deliverable": "LinkedIn posts, managing partner",
           "count": 8,
           "frequency": "monthly",
-          "format": "post"
+          "format": "text and image"
         },
         {
           "deliverable": "Company page posts",
           "count": 4,
           "frequency": "monthly",
-          "format": "post"
+          "format": "text and image"
         },
         {
-          "deliverable": "Emails",
+          "deliverable": "Emails to the CRM",
           "count": 2,
           "frequency": "monthly",
-          "format": "email"
+          "format": "HTML email"
         },
         {
-          "deliverable": "Ad campaign within the media budget",
+          "deliverable": "LinkedIn lead-generation campaign",
           "count": 1,
           "frequency": "monthly",
-          "format": "campaign"
+          "format": "managed campaign"
         },
         {
           "deliverable": "Landing page update",
           "count": 1,
           "frequency": "monthly",
-          "format": "page"
+          "format": "live page"
+        },
+        {
+          "deliverable": "Report",
+          "count": 1,
+          "frequency": "monthly",
+          "format": "PDF, 5 pages"
         }
       ],
       "diagnostic": {
-        "notApplicable": "baseline known."
+        "scope": {
+          "$lines": [
+            "set-up in weeks 1 to 3: tracking plan, CRM",
+            "clean-up, lead definition, landing page"
+          ]
+        },
+        "fee": "12000.00"
       },
       "serviceLevels": {
         "replyBusinessDays": 1,
-        "reportDate": "the fifth working day",
-        "callRhythm": "one 45-minute call a month"
+        "reportDate": "fifth working day of each month"
       },
       "languages": {
         "spoken": [
           "English",
           "Arabic only on request, priced separately"
         ],
-        "arabicChecker": {
-          "notKnown": "Arabic is on request only; no checker named"
-        }
+        "arabicChecker": "a native Arabic reviewer"
       }
     },
     "assumptions": {
@@ -245,10 +243,13 @@
       ]
     },
     "timeline": {
-      "startTrigger": "signature",
-      "firstDeliverable": "2026-12-18",
+      "startTrigger": "signature of the proposal, 2026-11-27",
+      "firstDeliverable": {
+        "what": "tracking plan live",
+        "date": "2026-12-18"
+      },
       "firstReport": "2027-01-07",
-      "reviewDay": 90
+      "reviewPoint": "2027-02-25"
     },
     "feesAndBilling": {
       "feeModel": "hybrid",
@@ -264,7 +265,22 @@
           "per": "month"
         }
       ],
-      "vat": "VAT on its own line of each invoice",
+      "vat": {
+        "rate": {
+          "value": 5,
+          "unit": "percent"
+        },
+        "amounts": [
+          {
+            "invoice": "set-up invoice",
+            "amount": "600.00"
+          },
+          {
+            "invoice": "each retainer invoice",
+            "amount": "925.00"
+          }
+        ]
+      },
       "deposit": {
         "amount": "12000.00",
         "invoiced": "the set-up fee, invoiced on signature"
@@ -298,23 +314,48 @@
       "validUntil": "2026-12-18"
     },
     "changeControl": {
-      "process": {
-        "$lines": [
-          "Extra work is estimated at the rate card and",
-          "approved before it starts."
-        ]
-      },
+      "raised": "in writing by `account-manager`",
+      "estimated": "at the rate card",
+      "approved": "before it starts",
+      "billed": "on the next monthly invoice",
       "ratePerHour": "450.00",
       "ratePerDay": "3200.00",
-      "approver": "Arjun"
+      "approver": {
+        "name": "Arjun",
+        "role": "business development"
+      }
     },
     "governanceAndAiUse": {
-      "contacts": "the account manager daily",
-      "meetingRhythm": "one 45-minute call a month",
-      "reportDate": "the fifth working day",
+      "contacts": {
+        "agency": [
+          {
+            "contact": "account-manager",
+            "role": "daily"
+          }
+        ],
+        "client": [
+          {
+            "name": "Hessa",
+            "role": "managing partner"
+          },
+          {
+            "name": "Arjun",
+            "role": "business development"
+          }
+        ]
+      },
+      "meetingRhythm": {
+        "who": "account-manager and the client contacts",
+        "length": {
+          "value": 45,
+          "unit": "minutes"
+        },
+        "often": "a month, after the report"
+      },
+      "reportDate": "fifth working day",
       "escalationRoute": {
         "$lines": [
-          "to the managing director after two missed",
+          "escalation to `managing-director` after two missed",
           "deadlines"
         ]
       },
@@ -331,38 +372,45 @@
       }
     },
     "terms": {
-      "term": "Six-month term",
+      "term": {
+        "value": 6,
+        "unit": "months"
+      },
       "renewal": "then monthly",
       "noticeDays": 30,
-      "termination": {
-        "$lines": [
-          "monthly on 30 days' notice after the six-month",
-          "term"
-        ]
-      },
+      "termination": "either side may end it after the term",
       "exitHandoverDays": 10,
       "ownership": {
         "$lines": [
-          "Accounts, audiences and content belong to the",
+          "accounts, audiences and content belong to the",
           "client"
         ]
       },
       "toolLicence": "the agency keeps its templates",
-      "confidentiality": "Confidentiality both ways",
+      "confidentiality": {
+        "$lines": [
+          "Confidentiality both ways; client names never",
+          "published without written consent"
+        ]
+      },
       "dataProtection": {
         "$lines": [
-          "client names never published without written",
-          "consent"
+          "the agency processes the client's contacts only on",
+          "its written instructions under a data-processing",
+          "term"
         ]
       },
       "liabilityLimit": {
-        "$lines": [
-          "Liability limited to fees paid in the prior three",
-          "months"
-        ]
+        "value": 3,
+        "unit": "months"
       },
       "governingLawAndForum": {
-        "notKnown": "to be confirmed by counsel"
+        "notKnown": {
+          "$lines": [
+            "`managing-director` confirms with counsel by",
+            "2026-11-25"
+          ]
+        }
       }
     }
   }

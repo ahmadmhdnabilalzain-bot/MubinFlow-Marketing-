@@ -1,88 +1,138 @@
 [
   {
-    "path": "body.platformAccess.*.platformAndAsset",
-    "example": "platform name, asset in brackets or absent",
-    "fixture": "the example's heading line",
-    "why": "template: one line, platform and asset"
-  },
-  {
     "path": "body.platformAccess.*.method",
-    "example": "free text with steps",
-    "fixture": "the template's method word",
-    "why": "template lists the methods; the steps have no field"
-  },
-  {
-    "path": "body.platformAccess.*.method (steps)",
-    "example": "who sends the link, who accepts, extra notes and [S..] tags",
-    "fixture": null,
-    "why": "template has no field for them"
-  },
-  {
-    "path": "body.platformAccess.*.level",
-    "example": "level and reason in separate sentences or absent",
-    "fixture": "level with its reason in one line",
-    "why": "template: level requested and why, one line"
-  },
-  {
-    "path": "body.platformAccess.*.owner",
-    "example": "absent in five blocks",
-    "fixture": "client",
-    "why": "template: owner of record; the client entity"
-  },
-  {
-    "path": "body.platformAccess.*.identifier",
-    "example": "absent in six blocks",
-    "fixture": "agency email, agency portfolio ID or notKnown",
-    "why": "template: agency identifier; named by the method where stated"
-  },
-  {
-    "path": "body.platformAccess.*.status",
-    "example": "absent for WordPress and Domain",
-    "fixture": {
-      "state": "not-asked"
+    "example": {
+      "$lines": [
+        "manager link request, accepted by the client",
+        "admin"
+      ]
     },
-    "why": "template: status; nothing in the text says asked"
+    "fixture": "manager-link",
+    "why": {
+      "$lines": [
+        "Method: partner share, manager link, user",
+        "invite, delegated owner, collaborator",
+        "request (the steps after the word have no",
+        "field)"
+      ]
+    }
   },
   {
-    "path": "body.platformAccess.*.verifiedBy",
-    "example": "absent in six blocks",
-    "fixture": "not yet",
-    "why": "no grant is recorded, so nothing was verified"
+    "path": "body.platformAccess.0.identifier",
+    "example": {
+      "$lines": [
+        "An account has one direct manager [S4];",
+        "check for another agency first."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "Agency identifier supplied to the client",
+        "(ID, email, request code); no field for the",
+        "check"
+      ]
+    }
   },
   {
-    "path": "body.platformAccess.2.level",
-    "example": "absent reason",
-    "fixture": "full user",
-    "why": "the reason is not stated"
+    "path": "body.platformAccess.3.identifier",
+    "example": "A new user waits 7 days for full features [S9].",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "Agency identifier supplied to the client",
+        "(ID, email, request code); no field for the",
+        "wait"
+      ]
+    }
   },
   {
-    "path": "body.rulesForThisClient.assetOwner",
-    "example": "Khalid owns every account",
-    "fixture": "Khalid",
-    "why": "joined line"
+    "path": "body.platformAccess.3.status",
+    "example": "asked on 2026-12-06 for both profiles",
+    "fixture": "asked, 2026-12-06",
+    "why": {
+      "$lines": [
+        "Status: not asked, asked on <date>, granted",
+        "<date>, blocked"
+      ]
+    }
   },
   {
-    "path": "body.assets.*.format and qualityNote",
-    "example": "absent",
-    "fixture": "vector or notKnown",
-    "why": "template: status, format, quality note, owner"
+    "path": "body.platformAccess.4.status",
+    "example": {
+      "$lines": [
+        "blocked: Khalid creates the portfolio first,",
+        "with two-step sign-in, by 2026-12-10."
+      ]
+    },
+    "fixture": "blocked",
+    "why": {
+      "$lines": [
+        "Status: not asked, asked on <date>, granted",
+        "<date>, blocked; no field for the reason"
+      ]
+    }
   },
   {
-    "path": "body.assets.2.owner",
-    "example": "absent",
-    "fixture": "client",
-    "why": "invoices are the client's"
+    "path": "body.platformAccess.6.status",
+    "example": "blocked: the transfer is not started.",
+    "fixture": "blocked",
+    "why": {
+      "$lines": [
+        "Status: not asked, asked on <date>, granted",
+        "<date>, blocked; no field for the reason"
+      ]
+    }
   },
   {
-    "path": "body.notAvailable",
-    "example": "analyst proposes a number by 2026-12-15",
-    "fixture": "item, createdBy, ownedBy",
-    "why": "joined fields; the date stays in the item"
+    "path": "body.assets.0.status",
+    "example": "owner Khalid, who asks the printer by 2026-12-12",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "Each line gives status, format, quality note",
+        "and owner; no field for a date"
+      ]
+    }
   },
   {
-    "path": "body.assets.1.status (date)",
-    "example": "by 2026-12-10",
-    "fixture": "kept in the status text",
-    "why": "template has no date column"
+    "path": "body.assets.1.status",
+    "example": "owner Mariam, who uploads them by 2026-12-10",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "Each line gives status, format, quality note",
+        "and owner; no field for a date"
+      ]
+    }
+  },
+  {
+    "path": "body.assets.3.qualityNote",
+    "example": null,
+    "fixture": {
+      "notKnown": "no list requested"
+    },
+    "why": {
+      "$lines": [
+        "Each line gives status, format, quality note",
+        "and owner"
+      ]
+    }
+  },
+  {
+    "path": "body.notAvailable.*",
+    "example": {
+      "$lines": [
+        "The analyst proposes a call-tracking number",
+        "registered to the client by 2026-12-15"
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "Who creates it and under whose ownership; no",
+        "field for the date"
+      ]
+    }
   }
 ]
