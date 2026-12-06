@@ -45,8 +45,8 @@ version 1. Template: [optimisation-plan](../templates/optimisation-plan.md).
   capacity** limit (layer 6). More leads would not become jobs
   ([diagnosis](../playbooks/underperformance-diagnosis.md)).
 - Al Ain: **offer and trust** (layer 4): fewer reviews and a slower
-  quote. Evidence: booked rate of calls 38 per cent against 55 per
-  cent in Abu Dhabi.
+  quote. Evidence: lead-to-booked rate 36 per cent against 48 per
+  cent in Abu Dhabi (46 per cent blended).
 - Tracking: platform over-claim 1.16 is inside tolerance (20 per
   cent) but calls under 60 seconds are counted.
 

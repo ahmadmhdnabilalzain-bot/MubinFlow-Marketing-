@@ -43,18 +43,18 @@ profit: it covers the cost of winning a customer, not overheads.
 Fixture: average order AED 138, gross margin 58 per cent, cash on
 delivery 28 per cent of orders. Assumptions for the example,
 labelled as such: fulfilment and payment fees 14 per cent of
-revenue; 12 per cent of cash-on-delivery orders are refused and cost
+revenue; 14 per cent of cash-on-delivery orders are refused and cost
 AED 25 each in two-way shipping; 1.6 orders per new customer in
 twelve months.
 
-- Share of orders kept: 1 - (0.28 x 0.12) = 0.9664.
-- Contribution per placed order: 0.9664 x 138 x (0.58 - 0.14) =
-  0.9664 x 60.72 = 58.68, less refusal shipping 0.28 x 0.12 x 25 =
-  0.84, giving AED 57.84.
-- Break-even ROAS on first orders: 138 / 57.84 = 2.39.
-- Twelve-month contribution per new customer: 57.84 x 1.6 = AED 92.54.
-- Allowable CPA with the 1.5 cushion: 92.54 / 1.5 = AED 61.70, which
-  is a new-customer ROAS of 138 / 61.70 = 2.24.
+- Share of orders kept: 1 - (0.28 x 0.14) = 0.9608.
+- Contribution per placed order: 0.9608 x 138 x (0.58 - 0.14) =
+  0.9608 x 60.72 = 58.34, less refusal shipping 0.28 x 0.14 x 25 =
+  0.98, giving AED 57.36.
+- Break-even ROAS on first orders: 138 / 57.36 = 2.41.
+- Twelve-month contribution per new customer: 57.36 x 1.6 = AED 91.78.
+- Allowable CPA with the 1.5 cushion: 91.78 / 1.5 = AED 61.18, which
+  is a new-customer ROAS of 138 / 61.18 = 2.26.
 
 The founder's goal is blended efficiency (revenue over all marketing
 spend) of at least 4. That is an average across new and returning

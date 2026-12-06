@@ -11,8 +11,8 @@ change on your side.
   sighting [S18]. Buying shifts to the evening and late night;
   restaurant, gifting, grocery and charity advertisers compete
   harder; many service searches fall in daytime hours [judgment].
-- **Eid al-Fitr** follows Ramadan, expected around 8 to 10 March 2027
-  [S18]; gifting, travel and fashion peak just before it.
+- **Eid al-Fitr** follows Ramadan, which is expected to end around
+  8 March 2027 [S18]; gifting, travel and fashion peak just before it.
 - **Dubai Shopping Festival** runs 4 December 2026 to 17 January
   2027 [S17]: retail and tourism competition lifts auction cost in
   Dubai [judgment].
@@ -64,7 +64,7 @@ Re-check dates each year; they move.
 
 Last year's pre-Eid week indexed CPC at 1.35 and conversion rate at
 1.22, so CPA was 1.35 / 1.22 = 1.11 times normal. Normal allowable
-new-customer CPA is AED 61.70; the current CPA is AED 55, so the
+new-customer CPA is AED 61.18; the current CPA is AED 55, so the
 peak CPA of 55 x 1.11 = AED 61.05 still fits under it. Decision: lift
 budget by 25 per cent for the ten days before Eid, then step back
 down over a week.

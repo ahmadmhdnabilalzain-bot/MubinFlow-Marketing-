@@ -5,7 +5,7 @@ checked on 2026-12-06.
 
 ## What was built
 
-- `skills/performance-lead/`: router (`SKILL.md`), 12 playbooks, 12
+- `skills/performance-lead/`: router (`SKILL.md`), 13 playbooks, 12
   frameworks, 2 templates, 4 worked examples, 5 checklists, `uae.md`,
   `tools.md` and `sources.md` with 24 sources.
 - `evals/performance-lead/`: 9 scenarios and a rubric.
@@ -29,6 +29,8 @@ checked on 2026-12-06.
 - Scale up or down: `playbooks/scale-decision.md`,
   `frameworks/marginal-returns.md`.
 - Measurement governance: `playbooks/measurement-governance.md`.
+- SEO and paid search as one programme: `playbooks/seo-paid-programme.md`.
+- Acting alone: `SKILL.md`.
 - Performance story: `playbooks/performance-story.md`.
 - Unit economics: `frameworks/unit-economics.md`.
 - Blended against platform return: `frameworks/blended-vs-platform.md`.
@@ -51,6 +53,12 @@ checked on 2026-12-06.
 - `node tools/check-lines.mjs`: pass.
 - Links to the shared packs `measurement`, `uae-market` and
   `compliance` are deferred by the checker until those packs merge.
+
+## Second pass
+
+- Worked examples now use the fixture margins and rates from the
+  brief corrections; remaining cost lines are labelled assumptions.
+- `optimisation-plan` template has a block per specialist.
 
 ## What remains
 

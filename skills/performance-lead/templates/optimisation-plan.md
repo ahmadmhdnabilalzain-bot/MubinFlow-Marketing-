@@ -1,7 +1,8 @@
 # Template: optimisation-plan
 
 Artifact id `optimisation-plan`. Producer: Performance Lead. Not
-signed off; it is the weekly decision record. Method:
+signed off; it is the weekly decision record, acted on by the SEO,
+PPC, CRO and CRM-email specialists. Method:
 [weekly review](../playbooks/weekly-review.md). Worked example:
 [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
 
@@ -67,7 +68,20 @@ For each decision:
 - Asks of the client or other roles. Fill in: each with owner and date
   through the Account Manager.
 
-## 9. Message for the Account Manager
+## 9. Actions by specialist
+
+The plan is acted on by the SEO, PPC, CRO and CRM-email specialists,
+so write one block per specialist and nothing they must infer.
+
+- Specialist block. Fill in: the specialist's name and role.
+- Do this week. Fill in: each action as an imperative with the exact
+  object (campaign, page, flow), the exact edit and the due date.
+- Do not touch. Fill in: items held (learning, test still reading).
+- Report back. Fill in: the metric, the day and the format due.
+- Dependencies. Fill in: what another specialist must supply first
+  (for example the CRO page before the PPC budget rise).
+
+## 10. Message for the Account Manager
 
 - Three lines the Account Manager can use. Fill in: verdict, what we
   are changing, what we need from the client

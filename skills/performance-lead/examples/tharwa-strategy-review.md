@@ -21,15 +21,14 @@ That arithmetic does not close: 25 x 900 = AED 22,500, which is
 ## Unit economics, from the client's figures
 
 - Average client AED 30,000 a year, kept 3.4 years: AED 102,000.
-- Assumed contribution margin 35 per cent (to confirm with Hessa):
-  AED 35,700 over the client lifetime. Assumed close rate from a
-  qualified lead 25 per cent: acquisition cost per client at AED 900
-  a lead = 900 / 0.25 = AED 3,600.
-- Monthly contribution per client: 30,000 x 0.35 / 12 = AED 875;
-  payback 3,600 / 875 = 4.1 months; lifetime value to cost ratio
-  35,700 / 3,600 = 9.9.
+- Gross margin 52 per cent: AED 53,040 over the client lifetime.
+  22 per cent of qualified leads become clients, so acquisition cost
+  per client at AED 900 a lead = 900 / 0.22 = AED 4,091.
+- Monthly contribution per client: 30,000 x 0.52 / 12 = AED 1,300;
+  payback 4,091 / 1,300 = 3.1 months; lifetime value to cost ratio
+  53,040 / 4,091 = 13.0.
 - So AED 900 is conservative. At AED 1,800 per qualified lead the cost
-  per client is AED 7,200: payback 8.2 months, ratio 5.0.
+  per client is AED 8,182: payback 6.3 months, ratio 6.5.
 
 ## Three changes
 

@@ -57,7 +57,7 @@ allowable CPA ([unit economics](unit-economics.md)) for two reads.
 ## Worked example: Rimal Roastery
 
 Meta prospecting has three live ads with the same angle (product
-shots). Cost per new customer AED 79 against allowable AED 61.70.
+shots). Cost per new customer AED 79 against allowable AED 61.18.
 The brief to creative asks for three angles: roast-date freshness
 ("roasted four days ago"), gifting before Eid, and a subscription
 saving. Two weeks later the freshness angle returns AED 58 per new

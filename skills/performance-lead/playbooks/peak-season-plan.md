@@ -2,8 +2,8 @@
 
 **Trigger.** Eight weeks before Ramadan, Eid, summer, White Friday,
 the Dubai Shopping Festival or a client's own sale.
-**Inputs.** Last year's channel data, calendar, stock and capacity,
-approved budget, `budget-allocation`.
+**Inputs.** `research-dossier`, `performance-report`, last year's channel
+data, calendar, stock and capacity, approved budget, `budget-allocation`.
 **Output.** A seasonal section in `budget-allocation` and a dated
 checklist in the `optimisation-plan`.
 

@@ -8,7 +8,7 @@ performance-lead pack. All clients are fictional.
 Produce a `budget-allocation` for February. Client facts: average
 order AED 138 (ex-VAT), gross margin 58 per cent, fulfilment and
 payment fees 14 per cent of revenue, cash on delivery 28 per cent of
-orders with 12 per cent of those refused at the door (AED 25 each in
+orders with 14 per cent of those refused at the door (AED 25 each in
 two-way shipping), 1.6 orders per new customer in twelve months.
 Goal: AED 400,000 a month in nine months at blended efficiency of at
 least 4. Media envelope AED 35,000 (28-day month). Last month's
@@ -67,8 +67,9 @@ Tharwa Advisory, last month. LinkedIn lead forms: AED 7,500 spend,
 30 leads, 3 qualified. Google search: AED 4,500 spend, 10 leads,
 4 qualified. Search shows 40 per cent of impression share lost to
 budget. Client ceiling AED 900 per qualified lead; contribution per
-client over its lifetime is about AED 35,700 and the close rate from
-a qualified lead is about 25 per cent (assumptions). The Account
+client over its lifetime is about AED 53,040 (gross margin 52 per cent
+on AED 30,000 a year for 3.4 years) and 22 per cent of qualified leads
+become clients. The Account
 Manager asks which channel to scale. Decide and say what is the
 client's decision.
 
@@ -85,7 +86,7 @@ will do.
 
 Rimal Roastery, March. Meta and Google together show 1,200 orders at
 AED 138 on AED 48,706 of spend: ROAS 3.4. Cash on delivery was 28 per
-cent of orders and 25 per cent of those were refused. Fulfilment and
+cent of orders and 14 per cent of those were refused. Fulfilment and
 fees 14 per cent, gross margin 58 per cent, refusal shipping AED 25.
 The Meta ad account time zone is US Pacific and its currency is US
 dollars; the store reports in UAE time and AED. The founder asks
@@ -96,5 +97,5 @@ whether the account is profitable and whether to scale. Answer.
 It is mid-December 2026. Write the dated plan outline for Rimal
 Roastery's Ramadan and Eid period: dates, what to do and when, how
 budgets and targets change, and what you will confirm before acting.
-Current CPA AED 55; allowable AED 61.70; last year's pre-Eid week had
+Current CPA AED 55; allowable AED 61.18; last year's pre-Eid week had
 CPC at 1.35 times normal and conversion rate at 1.22 times.

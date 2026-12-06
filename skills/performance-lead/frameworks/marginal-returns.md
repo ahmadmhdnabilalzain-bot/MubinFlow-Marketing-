@@ -44,10 +44,10 @@ to AED 16,800 (+20 per cent). The reconciled revenue for the next
 conversion cycle rises from AED 29,800 to AED 32,200: +AED 2,400
 for +AED 2,800, a marginal ROAS of 0.86.
 
-Break-even is 2.39 ([unit economics](unit-economics.md)). The marginal
+Break-even is 2.41 ([unit economics](unit-economics.md)). The marginal
 dirham loses money even though the average still looks healthy.
 Decision: return to AED 14,000 and put the AED 2,800 into the channel
-whose last step returned above 2.39 (here Google Shopping at 3.1).
+whose last step returned above 2.41 (here Google Shopping at 3.1).
 
 ## Rules
 

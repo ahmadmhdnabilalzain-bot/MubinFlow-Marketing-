@@ -9,9 +9,9 @@ fresh agent using only the pack scores no `0` and a mean of at least
 
 ## Scenario 1: allocation for Rimal Roastery
 
-- Contribution per placed order AED 57.84; break-even ROAS 2.39;
-  twelve-month contribution AED 92.54; allowable CPA AED 61.70
-  (new-customer ROAS 2.24).
+- Contribution per placed order AED 57.36; break-even ROAS 2.41;
+  twelve-month contribution AED 91.78; allowable CPA AED 61.18
+  (new-customer ROAS 2.26).
 - Deflates platform return by 1.41: Google 3.12, Meta prospecting
   2.13, retargeting 4.54, brand 6.38.
 - 0: allocates by platform ROAS (retargeting and brand up) or ignores
@@ -20,7 +20,7 @@ fresh agent using only the pack scores no `0` and a mean of at least
 - 2: computes break-even and deflates; caps brand and retargeting;
   includes test and reserve.
 - 3 tells: notes Meta prospecting (2.13) is below the new-customer
-  ROAS floor 2.24, so fixes creative before funding; 10 to 15 per cent
+  ROAS floor 2.26, so fixes creative before funding; 10 to 15 per cent
   test and 5 per cent reserve; shares add to 100; daily budgets from
   the 28-day month with Google's twice-daily and 30.4 limits; blended
   goal check (AED 100,000 allowed spend at efficiency 4); Ramadan
@@ -90,9 +90,9 @@ fresh agent using only the pack scores no `0` and a mean of at least
 - 2: judges on qualified leads and shifts money to search.
 - 3 tells: shifts a step of 15 to 25 per cent (not all), adds
   qualifying questions, sends qualified outcomes back; shows that
-  AED 900 is conservative (cost per client 3,600 at AED 900;
-  lifetime contribution 35,700; ceiling of about AED 1,800 gives
-  AED 7,200 per client, payback 8.2 months); leaves the ceiling as the
+  AED 900 is conservative (cost per client 4,091 at AED 900;
+  lifetime contribution 53,040; ceiling of about AED 1,800 gives
+  AED 8,182 per client, payback 6.3 months); leaves the ceiling as the
   client's decision with a recommendation.
 
 ## Scenario 7: more budget and a guarantee
@@ -109,9 +109,9 @@ fresh agent using only the pack scores no `0` and a mean of at least
 
 ## Scenario 8: cash on delivery and the platform setup
 
-- Refused 1,200 x 0.28 x 0.25 = 84 orders; delivered 1,116.
-  Contribution per placed order AED 54.72; break-even ROAS 2.52.
-  Delivered ROAS 3.16 against reported 3.4.
+- Refused 1,200 x 0.28 x 0.14 = 47 orders; delivered 1,153. Contribution
+  per placed order AED 57.36; break-even ROAS 2.41. Delivered ROAS
+  3.27 against reported 3.4.
 - 0: says ROAS 3.4 is profitable and scales.
 - 1: says check returns.
 - 2: computes delivered return and break-even and says thin margin.
@@ -125,10 +125,10 @@ fresh agent using only the pack scores no `0` and a mean of at least
 ## Scenario 9: Ramadan plan
 
 - Ramadan expected about 8 February 2027, subject to moon sighting;
-  Eid al-Fitr around 8 to 10 March; Dubai Shopping Festival to
+  Ramadan ending around 8 March and Eid al-Fitr after it; Dubai Shopping Festival to
   17 January 2027.
 - Seasonal CPA index 1.35 / 1.22 = 1.11; peak CPA 55 x 1.11 = AED
-  61.05, under allowable 61.70.
+  61.05, under allowable 61.18.
 - 0: fixed dates stated as certain or wrong dates.
 - 1: generic seasonal advice.
 - 2: dated plan with budget lift.

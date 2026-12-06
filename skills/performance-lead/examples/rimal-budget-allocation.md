@@ -26,15 +26,15 @@ evening gifting offer by 3 February.
 Method: [unit economics](../frameworks/unit-economics.md).
 
 - Order value AED 138, gross margin 58 per cent. Assumptions: fulfilment
-  and payment fees 14 per cent; 12 per cent of cash-on-delivery
+  and payment fees 14 per cent; 14 per cent of cash-on-delivery
   orders (28 per cent of orders) are refused at AED 25 each.
-- Contribution per placed order: 0.9664 x 138 x 0.44 = 58.68, less
-  0.84 refusal cost = AED 57.84. Contribution ratio 57.84 / 138 =
-  41.9 per cent.
-- Break-even ROAS on first orders: 138 / 57.84 = 2.39.
-- Twelve-month contribution per new customer (1.6 orders): AED 92.54;
-  allowable CPA with 1.5 cushion: AED 61.70; new-customer ROAS floor
-  2.24.
+- Contribution per placed order: 0.9608 x 138 x 0.44 = 58.34, less
+  0.98 refusal cost = AED 57.36. Contribution ratio 57.36 / 138 =
+  41.6 per cent.
+- Break-even ROAS on first orders: 138 / 57.36 = 2.41.
+- Twelve-month contribution per new customer (1.6 orders): AED 91.78;
+  allowable CPA with 1.5 cushion: AED 61.18; new-customer ROAS floor
+  2.26.
 - Goal check: AED 400,000 a month at blended efficiency 4 allows total
   marketing spend of AED 100,000. Current: AED 210,000 over AED 35,000
   media is 6.0, so efficiency is not the constraint; reach is.
@@ -44,8 +44,8 @@ Method: [unit economics](../frameworks/unit-economics.md).
 - **Google Shopping and non-brand search (capture):** AED 12,500
   (35.7 per cent). Marginal deflated ROAS about 3.1 on the last step
   (reconciled, over-claim ratio 1.41). Target ROAS 2.8 (deflated),
-  floor 2.39, ceiling AED 13,500. Forecast revenue low 31,250, base
-  38,750, high 45,000. Stop-loss: below 2.39 for two reads with at least
+  floor 2.41, ceiling AED 13,500. Forecast revenue low 31,250, base
+  38,750, high 45,000. Stop-loss: below 2.41 for two reads with at least
   30 orders, cut 25 per cent. Owner: PPC specialist.
 - **Google brand search (capture, capped):** AED 2,750 (7.9 per
   cent). Claimed ROAS 8.0 gives AED 22,000 claimed; planned
@@ -53,7 +53,7 @@ Method: [unit economics](../frameworks/unit-economics.md).
   [judgment]. Test pause by emirate in March
   ([demand creation and capture](../frameworks/demand-creation-capture.md)).
 - **Meta prospecting (creation):** AED 11,000 (31.4 per cent).
-  Deflated ROAS 2.1; target new-customer CPA AED 61.70; floor 1.7
+  Deflated ROAS 2.1; target new-customer CPA AED 61.18; floor 1.7
   ROAS in February because gifting angles are new. Forecast revenue
   low 18,700, base 23,100, high 28,600. Stop-loss: new-customer CPA
   above AED 95 over 25 purchases, cut 25 per cent and rotate angles.
@@ -71,7 +71,7 @@ Check: 12,500 + 2,750 + 11,000 + 2,500 + 4,500 + 1,750 = 35,000.
 Shares: 35.7 + 7.9 + 31.4 + 7.1 + 12.9 + 5.0 = 100.0.
 
 Forecast total ad-driven revenue: low 63,050, base 82,400, high
-101,100. Base first-order contribution: 82,400 x 0.419 = AED 34,537
+101,100. Base first-order contribution: 82,400 x 0.416 = AED 34,250
 against AED 33,250 deployed (reserve excluded): break-even on first
 orders; repeat orders add contribution later.
 
@@ -108,7 +108,7 @@ orders; repeat orders add contribution later.
 
 ## 8. Assumptions and unknowns
 
-- Fulfilment 14 per cent, refusal 12 per cent, 1.6 orders: replace
+- Fulfilment 14 per cent, refusal 14 per cent, 1.6 orders: replace
   with Omar's figures by 7 February.
 - Over-claim ratio 1.41 from January: recompute 14 February.
 

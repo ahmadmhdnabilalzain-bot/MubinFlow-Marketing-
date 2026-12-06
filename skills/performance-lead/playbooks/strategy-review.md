@@ -2,8 +2,8 @@
 
 **Trigger.** A `marketing-strategy` is drafted or revised, or a client
 goal changes.
-**Inputs.** `marketing-strategy`, `measurement-plan`, the client's
-margin and volume data, last three months of `performance-report`.
+**Inputs.** `marketing-strategy`, `research-dossier`, `measurement-plan`, the
+client's margin and volume data, last three months of `performance-report`.
 **Output.** A written review: accept, accept with changes, or send
 back, with the numbers. Feeds `budget-allocation`.
 

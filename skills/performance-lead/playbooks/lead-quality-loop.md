@@ -3,7 +3,7 @@
 Verified: 2026-12-06. **Trigger.** Leads arrive by phone or WhatsApp,
 sales say leads are poor, cost per lead looks good but sales are
 flat, or a campaign optimises on form fills.
-**Inputs.** Lead log (CRM or sheet), call tracking, WhatsApp
+**Inputs.** `lifecycle-report`, lead log (CRM or sheet), call tracking, WhatsApp
 enquiries, sales outcomes, platform conversion settings.
 **Output.** A lead-quality plan in the `optimisation-plan`: stages,
 owners, upload cadence and targets.

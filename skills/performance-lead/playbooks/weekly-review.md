@@ -3,8 +3,10 @@
 **Trigger.** Every week on a fixed day (Monday morning UAE time, so
 the weekend is complete; Sunday evening is wrong because Friday and
 Saturday conversions are still arriving).
-**Inputs.** `performance-report` from the analyst, specialists'
-notes, the change log, `budget-allocation`, the lead-quality feed.
+**Inputs.** `performance-report` and `performance-dashboard` from the analyst,
+`lifecycle-report` from the CRM specialist, `paid-report`, `ranking-report`,
+specialists' notes, the change log, `budget-allocation`, the lead-quality
+feed.
 **Output.** `optimisation-plan`
 ([template](../templates/optimisation-plan.md)).
 
