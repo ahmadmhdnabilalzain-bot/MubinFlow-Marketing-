@@ -286,3 +286,55 @@ and audio?
 - answer: 1080 x 1080 is recommended and the card is scaled to 312 x 312, so a
   larger file adds weight only.
 - file: skills/platform-specs/ads/ceilings-ads.md
+
+### Q60. Is the Instagram API's 25 Mbps video figure a target or a cap?
+- answer: A cap (stated maximum). Export well under it; with no platform target,
+  use the YouTube 1080p row (8 Mbps at 30 fps) as a stand-in.
+- file: skills/platform-specs/encoding-settings.md
+
+### Q61. What kind of figure is TikTok's 516 kbps ad bit rate, and is YouTube's
+8 Mbps at 1080p a cap?
+- answer: 516 kbps is a floor (stated minimum). YouTube's table is a recommended
+  target; YouTube says no bit rate limit is required, so it is not a cap.
+- file: skills/platform-specs/encoding-settings.md
+
+### Q62. A platform publishes only a cap. What bit rate do you export at?
+- answer: Use the platform's own target if one exists; otherwise the YouTube
+  target for the same pixel count and frame rate as a stand-in (judgment),
+  always under the cap, then test once against 1.5 times it.
+- file: skills/platform-specs/encoding-settings.md
+
+### Q63. YouTube advises a GOP of half the frame rate; Facebook Reels states 2
+to 5 seconds. One master serves both. Which keyframe interval?
+- answer: Closed GOP, 2 seconds (60 frames at 30 fps), because 2 seconds is the
+  only stated range and YouTube re-encodes anyway. Make a separate half-frame-
+  rate encode only for a YouTube-first long-form piece.
+- file: skills/platform-specs/encoding-settings.md
+
+### Q64. Which destinations state a closed-GOP requirement, and does X state an
+interval?
+- answer: Instagram API, Facebook Reels API and YouTube advise closed GOP; X
+  says no open GOP and gives no interval.
+- file: skills/platform-specs/encoding-settings.md
+
+### Q65. A piece drawn in code goes to Instagram, Facebook and LinkedIn Ads.
+What frame rate?
+- answer: Render 30 fps: it meets Instagram's 30 minimum and Facebook's 30 or
+  lower. Conform the LinkedIn ad file to 29.97 because LinkedIn ads ask for
+  under 30. Not 25 or 24, which are below Instagram's minimum.
+- file: skills/platform-specs/encoding-settings.md
+
+### Q66. When is 25 fps the right rate for a piece drawn in code, and how firm
+is the evidence?
+- answer: When it goes to UAE television or broadcast-run screens: UAE TV was
+  PAL, 50 fields (25 frames). That current UAE digital broadcast keeps 25 is
+  judgment; confirm with the playout house. Render natively at 25 rather than
+  convert from 30.
+- file: skills/platform-specs/encoding-settings.md
+
+### Q67. When is 60 fps justified for a piece drawn in code, and where is it
+unwelcome?
+- answer: Only for fast motion such as long scrolls or pans; it doubles frames
+  and raises YouTube's target from 8 to 12 Mbps. LinkedIn ads ask for under 30
+  and Facebook for 30 or lower.
+- file: skills/platform-specs/encoding-settings.md
