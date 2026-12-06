@@ -1,58 +1,62 @@
+# Template: performance-dashboard
+
+Produced by the Marketing Analyst, signed off by the Account Manager.
+Playbook: [dashboard build](../playbooks/dashboard-build.md). Metric
+definitions are linked to the shared
+[measurement](../../measurement/SKILL.md) pack, not restated.
+
+```
 # Dashboard specification (`performance-dashboard`)
 
-Produced by the Marketing Analyst; signed off by the Account Manager.
-Built with the [dashboard playbook](../playbooks/dashboard-build.md).
-
-## Header (fill in first)
-
-- Client: <client>
+- Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `marketing-analyst`
 - Status: draft | in review | changes requested | signed off |
   superseded
 - Built from: `measurement-plan` v<n>
-- Sign-off: `account-manager`, <date>
+- Sign-off: `account-manager`, <YYYY-MM-DD>
 
-## 1. Purpose and audience
-- Audience, the question each page answers, the decision it supports.
+## Purpose and audience
+- Audience: names and roles; the question each page answers; the decision
+  each supports.
 
-## 2. Page map
-- Per page: title, question, the one number at the top, visuals in
-  reading order, default date range, filters. Page 1 is the outcome
-  page; a data-health page is last.
+## Page map
+| Page | Question | Top number | Visuals in order | Default range | Filters |
+- Page 1 is the outcome page; the data-health page is last.
 
-## 3. Metric dictionary
-- Per metric: name (English and Arabic), definition (linked to the
-  measurement pack), formula, source, calculated field text, format,
-  comparison basis.
+## Metric dictionary
+| Metric (English / Arabic) | Definition link | Formula | Source | Format |
+- Formula as the calculated-field text; comparison basis per metric.
 
-## 4. Data model
-- Sources, connectors, refresh route, join keys, live or extract,
-  freshness, limits, owner of each connection.
+## Data model
+| Source | Connector | Refresh route | Freshness | Join key | Owner |
+- Live or extract; limits that bite; blends avoided where possible.
 
-## 5. Visual spec
-- Per visual: type, metric, dimension, sort, colour rule, target line,
-  annotation rule, reason for the chart type.
+## Visual spec
+| Visual | Type | Metric | Dimension | Colour rule | Target line |
+- Reason for each chart type in five words; annotation rule.
 
-## 6. Interactivity and access
-- Filters, language toggle, who views and edits, how it is shared
-  (sharing a live link with a client is a release by a person),
-  personal-data rule.
+## Interactivity and access
+- Filters and defaults; language toggle (yes/no); who views and edits (agent
+  ids or named roles); how a client link is released (a person's release).
+- Personal-data rule: aggregate only, groups under the stated size merged.
 
-## 7. Quality rules
-- Reconciliation to the platforms (tolerances linked from the
-  measurement pack), health tiles and what turns them red.
+## Quality rules
+- Reconciliation to each platform (tolerances linked to the measurement
+  pack); the health tiles and what turns each red.
 
-## 8. Maintenance
-- Refresh owner, review cadence, change log, retirement rule.
+## Maintenance
+- Refresh owner, review cadence (monthly), change log location, retirement
+  rule.
 
 ## Open items
 | Item | Owner | Due |
-|---|---|---|
-| Open decisions, risks, dependencies | | |
 
 ## Hand-off
 | To | What they do next | By |
-|---|---|---|
-| `account-manager` | Sign off; decide on sharing with the client | |
-| `performance-lead` | Use the channel pages weekly | |
+| `account-manager` | <sign off; decide on client access> | <YYYY-MM-DD> |
+| `performance-lead` | <use the channel pages weekly> | <YYYY-MM-DD> |
+```
+
+Fill every field; write "Not known:" and how it will be found where a
+value does not exist yet.

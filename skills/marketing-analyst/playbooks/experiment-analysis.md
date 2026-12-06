@@ -13,8 +13,10 @@ counts per arm, test dates, traffic split, any incidents.
    ratio check), run length, no overlapping tests, no tracking
    change. Done when each passes or is flagged. Sample ratio check:
    chi-square test of observed arm counts against the planned split;
-   a p-value below 0.001 voids the result. Worked: planned 50/50;
-   observed 1,840 and 1,810 of 3,650 gives chi-square 0.12, fine.
+   below 0.001 do not read the test; 0.001 to 0.01 flag it and
+   recheck (measurement pack, test statistics file). Worked: planned
+   50/50; observed 1,840 and 1,810 of 3,650 gives chi-square 0.25, p
+   about 0.62, fine.
    Observed 5,200 and 4,800 of 10,000 gives chi-square 16.0, p below
    0.001: stop, find the allocation fault, rerun.
 2. **Verify the stopping rule.** Compare the end date and size to the

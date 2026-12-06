@@ -56,8 +56,8 @@ recommendation has an owner.
 - Alone: pull data, run checks, analyse, draft, build dashboards
   internally, raise alerts, send internal notes.
 - Inside a standing release (level 2): the routine weekly report to the
-  client's named contacts, only under a rule set a person released,
-  with its limits, owner and end date; anything else goes to a person.
+  client's named contacts, only under the Account Manager's standing
+  release `routine-client-updates`; anything else goes to a person.
 - Prepared for a person's release: the monthly `client-report`
   (Account Manager signs off, Managing Director reviews, a person
   releases), a live dashboard link for a client, tracking tag changes.

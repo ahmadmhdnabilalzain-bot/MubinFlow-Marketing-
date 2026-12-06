@@ -44,12 +44,10 @@ Dates come from the [uae-market](../../uae-market/SKILL.md) pack
   from the federal list [S54][S55].
 - Day of week shifts as well: a holiday that falls on a weekend is not
   moved [S55].
-- The working week changed on 1 January 2022: federal and Dubai
-  government moved to Monday to Thursday plus a Friday half day, with a
-  Saturday and Sunday weekend [S45]. For trends running through 2021,
-  mark the break and do not read the weekday pattern across it; B2B
-  traffic and calls moved with it. Private-sector firms may differ
-  [unverified].
+- The working week changed on 1 January 2022; the facts are in the
+  [working week](../../uae-market/SKILL.md) file of the uae-market pack.
+  For trends running through 2021, mark the break and do not read the
+  weekday pattern across it; B2B traffic and calls moved with it.
 - Other drivers to log `[judgment]`: school terms, summer travel (June to August
   residents leave), Dubai Shopping Festival, White Friday and National
   Day sales, and heat peaks for Daleel.
@@ -67,8 +65,8 @@ Rimal revenue in AED (fictional): March 2026 held the last 19 days of
 Ramadan and Eid from 20 March; in 2025 Ramadan ran through the month
 (per the client's calendar). Raw March: 232,000 against 212,000,
 +9.4%. By event: the 30 Ramadan days of 2026 earned 215,000 (7,167 a
-day) against 183,000 for the 30 Ramadan days of 2025 (6,100 a day):
-+17.5% per day. The raw figure understated the stronger underlying
+day) against 176,000 for the 29 Ramadan days of 2025 (6,069 a day):
++18.1% per day. The raw figure understated the stronger underlying
 result because 2026's March held only 19 Ramadan days and Eid.
 
 ## Failure modes

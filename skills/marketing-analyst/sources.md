@@ -244,15 +244,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: ADGM data protection regime
 
-## S45
-- title: Changes to the working week system
-- publisher: UAE Media Office
-- url: https://www.mediaoffice.ae/en/news/2021/December/07-12/The-changes-to-the-working-week-system
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: UAE working week from 1 January 2022
-
 ## S47
 - title: UAE time zone
 - publisher: timeanddate.com

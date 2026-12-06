@@ -6,9 +6,9 @@ audit shows no KPI map. The plan is due before media goes live.
 
 ## Inputs
 The plan is written twice (order of work in the hand-offs standard).
-- v1, before the strategy: `client-brief` (goal, baseline),
-  `access-checklist`, `research-dossier`. Content: what can be measured
-  today, the baseline, the tracking audit.
+- v1, before the strategy: `client-brief` (goal, baseline) and
+  `access-checklist`; no research dossier is needed. Content: what can
+  be measured today, the baseline, the tracking audit.
 - v2, after the strategy is signed off: `marketing-strategy` (its KPI
   tree is the strategy's, the plan maps it to events and sources) and
   `budget-allocation`. Content: KPI map, events, UTM rules, rhythm.

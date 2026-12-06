@@ -26,9 +26,9 @@ pacing, small forecasts, the prepared table behind a dashboard.
 3. **Conditional totals.** `SUMIFS`, `COUNTIFS`, `AVERAGEIFS` for cuts;
    `SUMPRODUCT` for weighted rates. Compute rates as total over total.
 4. **Week and month keys.** Add `week_start` (`=A2-WEEKDAY(A2,3)` for
-   Monday start) and `month`. Decide the week start once; the UAE
-   private sector may work Monday to Friday or Sunday to Thursday, so
-   confirm with the client.
+   Monday start) and `month`. Decide the week start once, with the
+   client; the working-week facts are in the uae-market pack
+   ([working week](../../uae-market/SKILL.md)).
 5. **Same-day comparison.** Build a calendar tab with day type
    (weekday, Friday, weekend, holiday, Ramadan, Eid) and join it to the
    data; compare like day types.
