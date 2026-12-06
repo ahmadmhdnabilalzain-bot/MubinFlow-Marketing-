@@ -147,6 +147,10 @@ One Dubai kitchen, no dine-in. All figures are assumptions [judgment].
   fast food is restricted; policy and approval steps are not
   confirmed, so stop and ask a person before any Abu Dhabi fast-food
   campaign. Same compliance file.
+- Menu, price and delivery-time claims, and messages to past customers,
+  follow general advertising and consent rules. See
+  [compliance](../compliance/SKILL.md), files `consumer-protection.md`
+  and `electronic-marketing.md`.
 - Alcohol: a restaurant or hotel outlet may promote food, not drinks or
   drink-led offers. See [compliance](../compliance/SKILL.md), file
   `restricted-categories-more.md`.

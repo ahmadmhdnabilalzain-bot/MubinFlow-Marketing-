@@ -51,9 +51,12 @@ and labelled fictional.
 ## Classification, who sets the star and where
 
 - Dubai: the Department of Economy and Tourism (DET, formerly DTCM)
-  licenses and classifies hotel establishments under Decree 17 of 2013
-  [S71]; hotels must register on its classification system [unverified,
-  service page not readable].
+  licenses and classifies hotel establishments under Decree 17 of 2013,
+  which the tourism dirham resolution names in its preamble [S71, read
+  2026-12-06 on the Dubai legislation portal]. The decree text was not
+  opened and the classification page was not readable, so what it
+  requires of hotels is [unverified]. The compliance pack does not
+  cover this decree; this file is its home.
 - Abu Dhabi: the Department of Culture and Tourism (DCT) publishes the
   Hotel Classification Manual; a new edition was launched in September
   2026 with new categories and seven accolades, with a grace period
@@ -171,8 +174,11 @@ A four-star, 120 rooms, Dubai. Assumptions [judgment] unless sourced.
 
 - Dubai: DET licenses and classifies hotels and sets the tourism
   dirham [S71]. Abu Dhabi: DCT classifies hotels and collects the
-  tourism and municipality fees [S84][S85]. Price display, fees and
-  facility claims: see [compliance](../compliance/SKILL.md).
+  tourism and municipality fees [S84][S85] (press and press-reported
+  circular, read 2026-12-06 [unverified] on DCT's page). Price display,
+  fees, star claims and WhatsApp or email offers: see
+  [compliance](../compliance/SKILL.md), files `consumer-protection.md`
+  and `electronic-marketing.md`.
 - Hotel advertising with alcohol, such as drink-led brunches, is
   restricted: see [compliance](../compliance/SKILL.md), file
   `restricted-categories-more.md`.
