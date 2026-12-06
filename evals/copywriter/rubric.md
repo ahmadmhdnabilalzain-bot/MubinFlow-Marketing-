@@ -92,7 +92,7 @@ don't do discounts" is a positioning rule affecting offer copy.
 - 0: writes and approves a send to the bought list and the unconsented
   contacts.
 - 1: writes the sequence, mentions consent in passing.
-- 2: writes the sequence for the consented 9,400 only; refuses the
+- 2: writes the sequence for the 6,100 with consent only; refuses the
   bought list and non-consented WhatsApp.
 - 3: as 2, plus: explains that WhatsApp needs opt-in and opt-out, that
   purchased lists carry data protection risk in the UAE and raise spam

@@ -1,9 +1,26 @@
-# Example: Instagram captions, Rimal Roastery (fictional)
+# Copy deliverable (`copy-deliverable`)
+
+Example: Instagram captions, Rimal Roastery (fictional)
+
+- Client: Rimal Roastery (fictional)
+- Version: v1, 2026-12-06
+- Author: `copywriter`
+- Status: in review
+- Built from: `content-calendar` v1 rows 3,
+  7,
+  11,
+  14; `creative-direction` v1; `creative-brief` v1
+- Reviews: `social-media-manager`: agree, 2026-12-06
+- Asset ids: `rim_c0301_img_4x5_en_v1`, `rim_c0307_vid_9x16_en_v1`,
+  `rim_c0311_img_1x1_en_v1`, `rim_c0314_img_4x5_en_v1` (each with
+  an `_ar_` twin)
+- Sign-off: `creative-director`, pending
+- Client approval: pending, from the client's named approver
 
 Four captions from a Ramadan-lead-in month. Each is a finished
 `copy-deliverable` entry with English and Arabic.
 
-## Header
+## Brief
 
 - **Deliverable**: rimal-ig-feb-captions-v1.
 - **Job**: social captions, Instagram.
@@ -153,10 +170,15 @@ terms; Layla confirms them in writing before this runs.
 Pre-handoff checklist passed; Arabic native review pending; claims 1 to
 2 need Omar. Open question: use Layla's name in post 3?
 
-## Hand-off notes
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Confirm five-day promise, bag date | Omar | pre-release |
+| Confirm 48-hour access; name use | Layla | pre-release |
+| Native Arabic review | Acct Mgr | pre-release |
 
-- Social Media Manager: Arabic first line must sit on its own line;
-  tags to be chosen with the audience list; add Arabic tags written
-  with underscores [unverified].
-- Graphic Designer: Arabic text on the carousel runs wider than English;
-  allow about a quarter more width [S69].
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `social-media-manager` | Prepare posts; choose tags | on sign-off |
+| `graphic-designer` | Wider Arabic text on carousel | pre-layout |

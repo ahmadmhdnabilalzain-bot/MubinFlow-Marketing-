@@ -30,14 +30,15 @@ each list, send tool.
    first line; body; CTA; footer. The first line continues the
    subject. One main link repeated is fine; five competing links
    are not.
-4. **Subject lines.** Write five per email across two or three
-   angles. One 20,000-campaign vendor study found top-open campaigns were
-   more often 20 to 40 characters long with a custom preheader, but
-   it is correlational [S23]; another vendor cites about seven words
-   with no method [S24]. Do not quote either to a client; write for
-   the front 30 to 40 characters and test locally. Done when each subject names
-   something specific and none promises what the body does not
-   deliver.
+4. **Subject lines.** The agency's rule is the CRM and Email
+   Specialist pack's, in its subject-lines file: the first 30
+   characters carry the point, and no more than 9 words and 60
+   characters. Your craft inside that rule: name something specific, a
+   number or a real deadline; match the promise to the body; write five
+   per email across two or three angles. Vendor figures on subject
+   length are correlational or give no method [S23][S24], so test
+   locally. Done when each subject fits the rule, names something
+   specific and promises nothing the body does not deliver.
 5. **Check sender requirements** with the CRM and Email Specialist.
    The rules of the large mailbox providers are in
    `electronic-marketing.md` of the

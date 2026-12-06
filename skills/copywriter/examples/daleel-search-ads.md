@@ -1,4 +1,21 @@
-# Example: search ads, Daleel Home Care (fictional)
+# Copy deliverable (`copy-deliverable`)
+
+Example: search ads, Daleel Home Care (fictional)
+
+- Client: Daleel Home Care (fictional)
+- Version: v2, 2026-12-06
+- Author: `copywriter`
+- Status: in review
+- Built from: `creative-brief` v1,
+  `creative-direction` v1,
+  `paid-media-plan` v1,
+  `keyword-map` v2,
+  `landing-page-spec` v1
+- Reviews: `ppc-specialist`: agree, 2026-12-06
+- Asset ids: `c0412_rsa_mechanism_wa_v1` (English),
+  `c0413_rsa_mechanism_wa_v1` (Arabic)
+- Sign-off: `creative-director`, pending
+- Client approval: pending, from the client's named approver
 
 Verified: 2026-12-06
 
@@ -7,7 +24,7 @@ responsive search ad in English and Arabic for the Abu Dhabi AC repair
 ad group. Limits below are the ones stated on the platform help page
 and must be re-read in `platform-specs` before loading [S11].
 
-## Header
+## Brief
 
 - **Deliverable**: daleel-ac-repair-rsa-v2, 2026-12-06.
 - **Job**: paid ad copy, variant matrix (search).
@@ -23,6 +40,10 @@ and must be re-read in `platform-specs` before loading [S11].
   cent of leads become booked jobs, so the ad must pull people who
   can be booked: area and window are named in the copy.
 - **Language**: English ad group and Arabic ad group, each its own ad.
+- **Tracking**: campaign `dal_auh_sal_goog_ac-repair_always`; ad groups
+  `kw-phrase_search_en_auh` and `kw-phrase_search_ar_auh`; names follow
+  the measurement pack's naming convention, and the final URL carries
+  `utm_source=google`, `utm_medium=cpc` and the campaign name.
 
 ## Voice-of-customer evidence
 
@@ -147,10 +168,16 @@ claims 1 and 2 await client documents. Do not load until they arrive.
 Open questions for the Creative Director: (1) approve the proof-led
 challenger as the test; (2) confirm the register for Arabic.
 
-## Hand-off notes
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Native Arabic review | Acct Mgr | pre-load |
+| Confirm call-first, 2-hour window | Khalid | pre-load |
+| Same-day slot log, 8 weeks | Mariam | pre-load |
+| Pick test lead: proof or mechanism | `creative-director` | sign-off |
 
-- PPC Specialist: keyword in headline 1; paths "ac-repair" and
-  "abu-dhabi"; final URL must open on the WhatsApp-first quote page and
-  repeat the line "Technician calls first".
-- Landing page: first screen must show the 2-hour window and the
-  WhatsApp button, or the ad over-promises.
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `ppc-specialist` | Prepare matrix; paths ac-repair, abu-dhabi | on sign-off |
+| `cro-specialist` | Page first screen: window, WhatsApp | pre-load |
