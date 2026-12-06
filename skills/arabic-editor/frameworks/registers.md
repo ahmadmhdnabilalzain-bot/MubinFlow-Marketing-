@@ -30,6 +30,10 @@ a proof. [judgment]
 - **Future**: msa سوف or the prefix سـ; Gulf the prefix بـ before the
   verb (بسوي, "I will do").
 - **Very, many**: msa جداً and كثير; Gulf وايد.
+- **Now, what**: msa الآن, ماذا; Gulf الحين, وش (more Najdi and Saudi) or
+  شو (also Levantine and common in the UAE). A reviewer must recognise
+  them even when the brand does not write them: a line with "الحين" in
+  an msa block is a register finding, not a typo. [judgment]
 - **Greeting**: msa مرحباً and أهلاً بك; Gulf هلا and يا هلا, or
   حياك الله to a guest.
 - **How are you**: Gulf shades differ (شخبارك, شلونك); a line using one

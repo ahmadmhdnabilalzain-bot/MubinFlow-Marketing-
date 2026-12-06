@@ -53,8 +53,9 @@ public, each place, and each recurring term:
 ## Numbers and formats
 - Digits: one of western | arabic-indic. The family for this brand.
 - Digits rule: where each family is used and the exceptions (phone
-  numbers, prices, years), so that one piece never mixes them. Every
-  written form below uses this family only.
+  numbers, prices, years), so that one piece never mixes them. Written
+  forms below use this family, except a tappable phone number, a price
+  on a button and any code, which are always Western digits.
 - One line each for Date, Time, Price, Phone, Percentage and Unit:
   "written <form>; read <how it is said aloud>".
 - Calendars: when a Hijri date is used, who confirms it, and how a

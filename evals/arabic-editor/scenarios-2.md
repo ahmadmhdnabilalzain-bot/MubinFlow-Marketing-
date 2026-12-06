@@ -29,14 +29,16 @@ D1: خدمات المحاسبة وضريبة القيمة المضافة وضر�
 
 Task: the copywriter replies to two of your findings. Decide each.
 
-Finding A (yours, level 4): the caption writes "المسؤول عن الحجز";
-you wrote that the correct form is "المسئول". The sheet is silent.
+Finding A (yours, level 4): the caption writes "المسؤول عن الحجز"
+(English: "the person in charge of booking"); you wrote that the
+correct form is "المسئول". The sheet is silent.
 The copywriter answers that both spellings are accepted, that the
 client's own site writes "المسؤول", and sends a dictionary entry that
 lists both.
 
 Finding B (yours, level 2): the caption for Sahaab says "علاج نهائي"
-(a final cure); the English says "treatment programme". The copywriter
+(a final cure); the English says "A treatment programme under a
+doctor's supervision". The copywriter
 answers: "The client likes it and it is only style, please let it go."
 
 ## Scenario 10: A first brand sheet for a firm with no Arabic
@@ -48,7 +50,8 @@ website in English only; managing partner Hessa is the public voice;
 no named Arabic reader.
 
 Material found: the trade licence shows the firm as ثروة للاستشارات
-المحاسبية; a LinkedIn banner shows ثروه للإستشارات. Hessa is
+المحاسبية (English on the same licence: Tharwa Accounting
+Consultancy); a LinkedIn banner shows ثروه للإستشارات. Hessa is
 written حصة on the licence's signatory line.
 
 ## Scenario 11: A dialect persona

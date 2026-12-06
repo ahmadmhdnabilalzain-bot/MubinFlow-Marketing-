@@ -36,8 +36,11 @@ its limits and its pitfalls.
 
 ## References to hold open
 
-- An Arabic reference grammar for rules and a general Arabic
-  dictionary, in Arabic, not a bilingual one. [S18][S19]
+- An Arabic reference grammar for rules [S18][S19] and Arabic-Arabic
+  dictionaries (Al-Waseet, Lisan al-Arab, the contemporary Arabic
+  dictionary) for a word's meaning, not a bilingual one. [S24] Entry
+  pages are addressed by word and dictionary, so a finding can cite the
+  dictionary and the word.
 - The Arabic layout requirements for digits, punctuation and tatweel,
   and the bidirectional algorithm for mixed lines. [S1][S2]
 - A code point inspector (any) to see the first and last strong

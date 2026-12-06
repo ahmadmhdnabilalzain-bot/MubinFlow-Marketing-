@@ -11,13 +11,14 @@ English:
 - Headline: AC struggling? We fix it today.
 - Body: Same-day air-conditioning repair across Abu Dhabi. From
   AED 150. Terms apply.
+- Closing line: We will be with you today, God willing.
 - Button: Book now.
 
 Arabic:
 - Headline: هل مكيفك يكافح؟ نحن نقوم باصلاحه اليوم.
 - Body: إصلاح وصيانة وتركيب المكيفات في نفس اليوم في أبوظبي. ابتداءً من
   120 درهم. تطبق الشروط والأحكام.
-- Closing line: نصلحه اليوم انشاء الله.
+- Closing line: نكون عندك اليوم انشاء الله.
 - Button: احجزي الآن
 
 ## Result
@@ -29,16 +30,17 @@ levels 2 and 3 return the piece. Verdict for the Reviews line: object.
 
 1. **Level 1, offence.** Closing line, "انشاء الله". The run-together
    spelling reads "creation of God"; the phrase is three words,
-   "إن شاء الله". Fix: "نصلحه اليوم إن شاء الله" (we fix it today,
-   God willing). Evidence: spelling framework. Also ask the client's
-   reader whether a blessing fits beside a same-day promise (the
-   English has none): client's reader.
+   "إن شاء الله". Fix: "نكون عندك اليوم إن شاء الله" (we will be with
+   you today, God willing). Evidence: spelling framework and the
+   English closing line. Ask the client's reader whether the blessing
+   fits beside a same-day promise: client's reader.
 2. **Level 2, wrong meaning.** Body, "وصيانة وتركيب" (and maintenance
    and installation). The English offers repair only. Fix: "إصلاح
    مكيفات الهواء في اليوم نفسه". Evidence: the English body and the
    brief's scope.
 3. **Level 3, wrong number.** Body, "120 درهم". The English says AED
-   150. Fix: "ابتداءً من 150 درهماً" (from 150 dirhams). Evidence: the
+   150. Fix: "ابتداءً من 150 درهم" (from 150 dirhams, the
+   sheet's price form). Evidence: the
    English body and the price list in the brief.
 4. **Level 4, error a reader notices.**
    a. Headline: "اصلاحه" needs hamza, "إصلاحه".
@@ -55,8 +57,8 @@ levels 2 and 3 return the piece. Verdict for the Reviews line: object.
 
 - Headline: هل بدأ مكيفك يفقد برودته؟ نصلحه اليوم.
 - Body: إصلاح مكيفات الهواء في اليوم نفسه في أبوظبي. ابتداءً من 150
-  درهماً. تطبق الشروط والأحكام.
-- Closing line: نصلحه اليوم إن شاء الله.
+  درهم. تطبق الشروط والأحكام.
+- Closing line: نكون عندك اليوم إن شاء الله.
 - Button: احجز الآن
 
 ## Equivalence and policy

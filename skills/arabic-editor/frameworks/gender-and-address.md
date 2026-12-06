@@ -36,11 +36,15 @@ the person's own preference governs. Titles in the sheet are fixed.
 
 A gendered verb that states a condition ("هل تعانين من حب الشباب؟")
 tells the reader the ad knows her sex and her health. Platforms
-restrict ads that assert personal attributes; the wording of that rule
-was not confirmed. [unverified] Check the platform's current personal
-attributes rule before approving any ad that names a reader's body or
-condition in the second person, and prefer "هل تبحثين عن استشارة حول
-بشرتك؟" or a noun form.
+restrict ads that assert personal attributes; the wording of that
+rule was not confirmed, as the page did not open. [S25][unverified]
+Check the platform's current personal attributes rule before approving
+any ad that names a reader's body or condition in the second person,
+and prefer a form that carries no
+gender: "هل لديك سؤال عن بشرتك؟" (the suffix ـك is written alike for
+both, and each reader hears her own form) or a noun form such as
+"استشارة حول بشرتك بموعد مسبق". "هل تبحثين" and "هل تبحث" both assert
+a gender. A voice script must still pick one reading of ـك: say which.
 
 ## Checks
 

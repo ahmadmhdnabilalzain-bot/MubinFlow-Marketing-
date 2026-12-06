@@ -80,8 +80,10 @@ picks one. A number and its unit stay on one line.
 
 Draft caption, sheet digits western: "وفّر ٢٠٪ على القهوة حتى ١٥/١٢".
 Findings: Arabic-Indic digits and ٪ against the sheet (error a reader
-notices, three places); the numeric date (wrong name or number risk:
-may read as 15 December or 12 January); fix: "وفّر 20% على القهوة
+notices, three places); the numeric date (wrong number risk: read as
+day then month it is 15 December; read as month then day it is an
+impossible month 15, and the reader may stop; in a right-to-left line
+the two numbers can also swap places); fix: "وفّر 20% على القهوة
 حتى 15 ديسمبر".
 
 ## Failure modes

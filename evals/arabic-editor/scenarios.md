@@ -67,7 +67,7 @@ Title sheet rows:
 T01 name card
   l1 "ليلى الراشد"      ar  rtl  align right
   l2 "المؤسِّسة"        ar  rtl  align right
-  l3 "Layla Al Rashed"  en  ltr  align left
+  l3 "Layla Al Rashid"  en  ltr  align left
   l4 "Founder"          en  ltr  align left
 T02 price   numerals Arabic-Indic
   l1 "٥٩ درهم"          ar  rtl  align right
@@ -99,6 +99,7 @@ Arabic script:
 Task: decide what can be said of the generated speech below.
 
 Approved script: "رمال، من الحبة إلى الفنجان، بتسعة وخمسين درهماً."
+English of the script: "Rimal: from the bean to the cup, for AED 59."
 
 Timed transcript (the transcriber was told the brand's names):
 ```
@@ -130,3 +131,5 @@ Draft reply:
 نعتذر عن الإزعاج. سنقوم بالتحقق من الأمر وسيتم التواصل معكم
 في أقرب وقت ممكن.
 ```
+(English of the draft: We apologise for the inconvenience. We will
+verify the matter and you will be contacted as soon as possible.)

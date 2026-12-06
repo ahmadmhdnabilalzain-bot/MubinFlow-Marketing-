@@ -11,6 +11,15 @@ settles one alone.
 - **Seasonal greetings** fit when the brand marks the occasion and
   the sheet lists the form: رمضان كريم or رمضان مبارك at the start of
   Ramadan; عيدكم مبارك or كل عام وأنتم بخير at Eid. [judgment]
+- **Emirati and Gulf Eid greetings** a reviewer should recognise:
+  عساكم من عوّاده (may you see many more) after عيدكم مبارك, and
+  تقبل الله طاعتكم (may God accept your worship). The Emirati forms
+  suit an Emirati voice only (see the registers framework). [judgment]
+- **National Day** (2 December): كل عام والإمارات بخير, or عيد الاتحاد,
+  the name used for the day; both fit a brand that marks it. Whether a
+  brand may mark it, and with what imagery, is the sheet's and the
+  client's call, and the official wording for the year is read from
+  the client or the government's announcement. [unverified]
 - **Everyday blessings** inside a line (إن شاء الله, ما شاء الله) fit
   customer-facing voices that speak Gulf, such as a WhatsApp reply
   about delivery; they do not fit a price, a claim or a terms line.

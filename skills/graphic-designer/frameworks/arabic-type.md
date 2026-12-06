@@ -39,10 +39,13 @@ x-height impression at the sizes you set.
 
 ## Setting rules
 
-- Size: Arabic needs more size than Latin to match visually. Set Arabic
-  10 to 15% larger than the Latin line it sits beside [judgment].
+- Size: Arabic needs more size than Latin to match visually. Match by
+  measured letter heights and take the value the client's brand
+  guidelines give; the method is in the Creative Director's Arabic and
+  Latin typography framework, its one home.
 - Line height: Arabic ascenders and descenders reach further than
-  Latin [S20]. Headlines 1.3 to 1.4, body 1.6 to 1.8 [judgment].
+  Latin [S20]. Use the line height the brand guidelines give; the
+  method is in the same framework.
 - No letter-spacing. Tracking breaks the joins between letters. Use
   weight, size and word space for emphasis.
 - Emphasis: use weight, not italic or underline. Italic Arabic is
@@ -106,9 +109,9 @@ x-height impression at the sizes you set.
 
 Headline Arabic "قهوة طازجة في ٧ أيام" is wrong for this client who
 uses Western digits; correct is "قهوة طازجة خلال 7 أيام" (Fresh coffee
-within 7 days). Face Noto Kufi Arabic Bold 100 px, line height 1.35 =
-135 px. English line "Roasted fresh, delivered in 7 days" Inter
-Bold 88 px (Arabic 100 vs Latin 88 is 14% larger). The digit "7"
+within 7 days). Face Noto Kufi Arabic Bold, size and line height as the brand
+guidelines give. English line "Roasted fresh, delivered in 7 days" Inter
+Bold, sized to match. The digit "7"
 renders left to right as a single run.
 
 ## Failure modes

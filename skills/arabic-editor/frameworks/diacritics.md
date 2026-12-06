@@ -49,7 +49,7 @@ design deliverable, not for the copy.
 
 Script line: "تأسست المحمصة على يد ليلى." If the writer means the
 roastery was founded, the passive "تأسست" is right and no mark is
-needed. If the line says the founder is "ليلى الراشد، المؤسِّسة", the
+needed. If the line says the founder is "ليلى الرشيد، المؤسِّسة", the
 mark on the sin settles founder against institution. A mark on every
 word of the line would be the finding.
 

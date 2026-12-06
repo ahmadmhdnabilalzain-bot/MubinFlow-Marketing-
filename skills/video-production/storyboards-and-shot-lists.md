@@ -157,14 +157,12 @@ speaker "five seconds of silence".
 
 ## Bilingual pieces: one cut or two
 
-- **One cut with both languages** (Arabic voice, English text, or the
-  reverse): when the audience reads both and the cost is one edit.
-  Works for short pieces with little speech; fails when both
-  languages need the same screen space.
-- **Two cuts**, one per language: when speech carries the message,
-  when the two audiences are separate, or when text would crowd the
-  frame. Shoot once, with room for both caption bands, and record two
-  voice tracks; cost is one extra edit and one extra review.
+- **One frame or two files** is decided by the test in
+  the video editing pack's `arabic-titles.md`, not here:
+  one frame carries both languages only if every condition of that
+  test holds (lines, reading time, sizes, safe zone, speech in one
+  language); otherwise it is two files. Shoot once, with room for both
+  caption bands; two files cost one extra edit and one extra review.
 - Never translate word for word: write the Arabic from the viewer's
   point of view ([uae-market](../uae-market/SKILL.md)).
 - Word budget: the Arabic script is its own count, 110 to 150 words
