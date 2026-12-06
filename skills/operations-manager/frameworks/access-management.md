@@ -1,0 +1,95 @@
+# Access management
+
+Verified: 2026-12-06
+
+Use for every grant, change and removal of access to agency tools and
+to client accounts and assets. It never replaces a client's own
+approval to grant access.
+
+## Principles
+
+- **Least privilege:** each person, agent or process gets the minimum
+  access and authorisations needed for its function [S35]. Create
+  extra roles rather than widening one [S35].
+- **Named accounts:** one login per person or agent; no shared
+  logins. Where a shared authenticator is unavoidable, change it when
+  any member leaves [S35].
+- **Two admins, one owner:** every asset has a named owner and at
+  least one other admin (see business-continuity).
+- **Approve, log, review:** every account request is approved by an
+  account manager (the person responsible) and logged; accounts are
+  reviewed on a schedule; access ends with the engagement [S35].
+
+## Role model for client assets
+
+Use the platform's own roles, with this default:
+
+- Agency staff and agents: lowest role that does the job. Media
+  buyers get campaign-edit access, not user management. Analysts get
+  read-only.
+- Meta: new people get basic access by default; assign only what is
+  needed [S38]. Adding people needs full access and an invitation the
+  person accepts [S38]. Two-factor authentication is required for
+  business portfolios 90 days or older, and Meta recommends it for
+  everyone with access [S37].
+- Google Ads: levels run email-only, billing, read-only, standard,
+  admin [S42]. Only Admin changes user access, product links and
+  advertiser verification [S42]. Give agency staff Standard; the
+  client keeps Admin plus one agency Admin approved by the Managing
+  Director.
+- Google Business Profile: one primary owner, owners, managers [S44].
+  The client stays primary owner; the agency is manager unless the
+  client asks otherwise. A new owner or manager cannot remove others
+  or transfer primary ownership for the first 7 days [S44].
+- Google Workspace: more than one super admin, each managed by a
+  different person, each with a separate everyday account [S45].
+
+## Joiners, movers, leavers
+
+Joiner (person or agent):
+1. Request from the manager, with role and clients. Done when logged.
+2. Create the named account and add to the group for the role. Done
+   when two-factor is on and a password-manager entry exists.
+3. Grant client access only for assigned clients, via invitation.
+   Done when the access list shows the grant and approver.
+
+Mover: remove old-role access first, then add new. Done when a diff
+of before and after exists. Never accumulate access.
+
+Leaver (same day, ideally at the last working hour):
+1. Disable the account and revoke sessions and tokens. Done when
+   login fails.
+2. Remove from every client asset and rotate any shared secret [S35].
+   Done when each asset's user list was re-read after removal.
+3. Reassign ownership of files, automations and scheduled posts.
+   Done when none is owned by the leaver.
+4. Return or wipe devices; remove from the password manager.
+5. Record in the access log. Done when the monthly review finds no
+   leaver account.
+
+If a person leaves while the only admin of a client asset, escalate to
+the account manager the same day to arrange client-side recovery.
+
+## Two-factor
+
+Prefer phishing-resistant methods (security keys, passkeys) for
+admins, email and the password manager [S36]. Authenticator-app codes
+or push with number matching are the next best; SMS or voice codes
+are a last resort and temporary [S36]. Start rollout with the highest
+value targets: administrators, email, single sign-on [S36]. Any
+two-factor is better than none [S36].
+
+## AI agents and access
+
+An agent gets its own account or token, scoped to one client or one
+function, with an expiry [judgment] and no ability to change users or
+payment. Enforce permissions in the system the agent calls, not in its
+instructions (see ai-agent-operations). Rotate tokens when a person
+who knew them leaves, and at least every 90 days [judgment].
+
+## Monthly review
+
+Use the access-review checklist. Findings go in the ops-review.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.

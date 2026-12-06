@@ -1,0 +1,112 @@
+# Operating AI agents
+
+Verified: 2026-12-06
+
+Use to run the agency's AI agents as a managed workforce: logs,
+budgets, retries, approvals, autonomy and audit. Not for choosing
+what an agent should do (see the resource-models framework).
+
+## Run log: one record per agent run
+
+Required fields: run id, agent, client, task or artifact id, trigger,
+start and end time, model, input, output and cache tokens, cost in
+AED, tool calls (name, target, result), retries, outcome (done,
+failed, escalated, cancelled), approval state, approver, output link.
+Keep the run id on the artifact so a published item traces to its run.
+
+The model provider returns a request id on errors; store it, because
+support asks for it [S26]. Where Claude Code runs agents, its
+OpenTelemetry export gives cost and token metrics by model and agent
+name, and per-request events with token counts and duration [S27].
+Prompts and tool details are redacted unless you opt in [S27]; opt in
+only with a retention rule, because they can hold client data.
+OpenTelemetry's generative-AI token metric names are still in
+development status, so pin the version you use [S31].
+
+## Budgets and caps
+
+1. Set a token and cost budget per run, per client per month, and per
+   agent per day. Done when each has a number and an owner.
+2. Price runs from the provider's price list, which changes: read
+   input, output and cache prices from the live pricing page at each
+   quarterly review [S24]. Prompt-cache reads cost a fraction of base
+   input and batch processing is discounted by half for work that can
+   wait [S24]; use them for bulk, non-urgent jobs.
+3. Alert at 70 per cent of a budget, hard-stop the run at 100 per
+   cent [judgment]. A runaway loop is the usual cause, not demand.
+4. Account-level monthly spend caps exist by provider tier; a breach
+   returns an error that cannot be retried until the next month [S25].
+   Keep headroom and check the tier before a campaign burst.
+5. Unbounded consumption is a named risk: set input size limits, rate
+   limits, timeouts and monitoring [S29].
+
+## Timeouts and retries
+
+- Set a wall-clock timeout per run and a maximum number of steps; the
+  vendor guidance on agents names stopping conditions such as a
+  maximum number of iterations [S23].
+- Retry only transient failures (timeouts, overload, rate limits) and
+  idempotent steps. The provider's SDK retries twice by default with
+  exponential backoff, and honours a retry-after header [S26].
+- Do not retry a limit that will not clear (a spend cap) [S26].
+- Add jitter to the delay so many agents do not retry together; it
+  cuts contention substantially [S32].
+- After three failures of one step, stop and escalate with the log;
+  never loop silently [judgment].
+- A step with side effects (post, email, spend) is never retried
+  without first checking whether the first attempt happened.
+
+## Human approval queue
+
+Every agent output that leaves the agency or touches a client system
+waits in one queue with: item, client, risk class, submitted time,
+approver, deadline.
+
+- Service levels [judgment]: urgent client-facing, 1 working hour;
+  standard, 1 working day; internal, 2 working days.
+- Track queue age and approval turnaround as flow metrics (see
+  flow-metrics). An aged queue is the usual real bottleneck of an AI
+  workflow.
+- Approvers get the evidence: the brief, the output, the checks run.
+  An approval with no evidence is rubber-stamping.
+- At breach, escalate to the approver's manager; never auto-approve.
+
+## Autonomy levels
+
+- **L0 draft only:** output to a person; nothing leaves.
+- **L1 act with approval:** agent prepares, a person approves each
+  external action. Default for anything client-facing.
+- **L2 act then notify:** reversible internal actions, logged.
+- **L3 act within budget and scope:** only for narrow, tested jobs
+  with caps and a kill switch; Managing Director approves.
+
+Promotion needs 30 consecutive runs, or four weeks, with no
+material error, a written scope and a rollback [judgment]. Any
+material error demotes one level until reviewed. Excessive agency
+comes from too many functions, too many permissions or too much
+autonomy [S28]; keep tools narrow, permissions least-privilege,
+approvals human for high-impact actions, and enforce authorisation
+in the downstream system, not in the model [S28].
+
+## Audit trail
+
+Keep for each external action: who or what acted, approver, time,
+evidence, result. Logs are append-only and readable by the Managing
+Director. Retention follows the client contract and data law (see
+uae.md); store references to client data, not copies, where you can.
+
+A governance frame to cite when a client asks: Govern, Map, Measure,
+Manage [S30]. Govern is cross-cutting; Map sets context and a go/no-go;
+Measure monitors risk; Manage allocates resources and plans
+recovery [S30].
+
+## Failure modes and detection
+
+- Silent cost creep: daily cost per run rising with flat output. Check
+  token counts per run and cache hit rate first.
+- Retry storm: many runs with the same error in minutes. Check the
+  error code and the provider's status before touching the agent.
+- Stale instructions: output drifts after a brand or policy change.
+  Re-run the agent's test scenarios after every pack update.
+- Approver overload: queue age rises while agent output is steady.
+  Reduce volume or add an approver; do not loosen the gate.
