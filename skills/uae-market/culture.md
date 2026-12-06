@@ -23,17 +23,19 @@ and why. Every rule below carries its reason.
   social group [S51]. Reason: listed standard. Check any "women only"
   or "kids" claim for stereotyping before it goes to the client
   [judgment].
-- No advertising for witchcraft, sorcery or astrology [S51]. This
-  removes horoscope and fortune-telling hooks from creative.
+- The banned-content list is in the `compliance` media content
+  standards file. Culturally, avoid horoscope and fortune-telling hooks
+  [judgment].
 - Do not mislead or spread rumours; no exaggerated claims or claims of
   exclusivity, and do not disparage competitors [S51]. "Best in the
   UAE" needs proof [judgment].
-- Some categories need prior approval from the competent authority:
-  health, medicine, energy drinks, promotions and special offers, real
-  estate, universities and nurseries, Hajj and Umrah [S51]. Route them
-  to [compliance](../compliance/SKILL.md) before drafting.
-- Paid posts: label them clearly and early (for example "#ad"); thanks
-  to the advertiser or "in cooperation with" is not enough [S51].
+- Several categories need prior approval from the competent
+  authority. The list is in the media content standards file of the
+  [compliance](../compliance/SKILL.md) pack; route them there before
+  drafting.
+- Paid posts: label them clearly and early; the disclosure rules and
+  the agency's stricter label rule are in the `compliance` media
+  content standards file.
 - Alcohol, narcotics and tobacco: the legal rule is in the
   [compliance](../compliance/SKILL.md) media content standards file.
   Culturally, keep all three out of every shot and caption, including
@@ -82,7 +84,8 @@ and why. Every rule below carries its reason.
 
 Details such as halal, pork and where alcohol may be shown are not
 sourced here [unverified]. The anchor for every point above is the
-National Media Council advertising guide's content standards [S51];
+advertising guide's content standards [S51], issued by the National
+Media Council (now the National Media Authority);
 the law itself sits in `compliance`.
 
 Guidance for marketers, not legal advice; confirm with the regulator or

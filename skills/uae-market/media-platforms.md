@@ -76,7 +76,8 @@ survey-based, not a count [S68].
 ## Calls and messaging
 
 Internet voice calling is restricted: TDRA has said unlicensed VoIP
-should not be used [unverified on a primary page]. Do not design a
+should not be used [unverified on a primary page]. The `compliance`
+pack does not cover this, so the note stays here. Do not design a
 "call us on WhatsApp voice" journey; offer WhatsApp chat plus a phone
 number [judgment].
 
