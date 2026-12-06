@@ -24,7 +24,7 @@ describe("design-deliverable", () => {
     ["a register outside the list", "body.summary.register.style", "plain"],
     ["a reader that is not an agent", "body.variationMatrix.metric.readBy",
       "somebody"],
-    ["a rights date in words", "body.rights.items.0.date", "November"],
+    ["a rights date in words", "body.rights.fonts.0.date", "November"],
     ["a missing limits line", "body.summary.limits", undefined],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
