@@ -75,6 +75,10 @@
   },
   "body": {
     "scope": {
+      "environment": "staging",
+      "date": "2026-12-05",
+      "tester": "web-developer",
+      "buildVersion": "Shopify theme v2026.12.1 (gift-box collection).",
       "urls": [
         "/collections/gift-boxes",
         "3 product pages",
@@ -82,13 +86,10 @@
         "checkout",
         "the Arabic versions"
       ],
-      "environment": "staging",
-      "date": "2026-12-05",
-      "tester": "web-developer",
       "notTested": {
         "$lines": [
-          "live card payment (one refunded order after a",
-          "person releases the theme)."
+          "live card payment; one refunded order is",
+          "planned after a person releases the theme."
         ]
       }
     },
@@ -104,278 +105,314 @@
         "browser": "Safari",
         "widthPx": 375,
         "result": "pass",
-        "evidence": {
-          "notKnown": "evidence not given in the example"
-        }
+        "evidence": "shots/iphone-375.png"
       },
       {
         "device": "Android mid-range",
         "browser": "Chrome",
         "widthPx": 360,
         "result": "pass",
-        "evidence": {
-          "notKnown": "evidence not given in the example"
-        }
+        "evidence": "shots/android-360.png"
       },
       {
         "device": "iPad",
         "browser": "Safari",
         "widthPx": 768,
         "result": "pass",
-        "evidence": {
-          "notKnown": "evidence not given in the example"
-        }
+        "evidence": "shots/ipad-768.png"
       },
       {
         "device": "Desktop",
         "browser": "Chrome",
         "widthPx": 1280,
         "result": "pass",
-        "evidence": {
-          "notKnown": "evidence not given in the example"
-        }
+        "evidence": "shots/desk-chrome.png"
       },
       {
         "device": "Desktop",
         "browser": "Safari",
         "widthPx": 1280,
         "result": "pass",
-        "evidence": {
-          "notKnown": "evidence not given in the example"
-        }
+        "evidence": "shots/desk-safari.png"
       }
     ],
     "linksAndButtons": {
-      "crawled": 214,
-      "broken": "2 external 403 (firewall), opened by hand: fine.",
-      "whatsapp": {
-        "$lines": [
-          "WhatsApp link opens with the pre-filled text",
-          "on iPhone and Android."
-        ]
+      "linksChecked": {
+        "value": 214,
+        "unit": "count"
+      },
+      "brokenFound": {
+        "value": 0,
+        "unit": "count"
       },
       "tel": {
-        "notKnown": "tel link check not given"
+        "what": {
+          "$lines": [
+            "the footer tel link opens the dialler on",
+            "iPhone and Android"
+          ]
+        },
+        "result": "pass"
+      },
+      "whatsapp": {
+        "what": {
+          "$lines": [
+            "the WhatsApp link opens with the pre-filled",
+            "text on both"
+          ]
+        },
+        "result": "pass"
       }
     },
     "forms": [
       {
-        "case": {
-          "$lines": [
-            "gift message saves to the order note, in",
-            "Arabic and English"
-          ]
-        },
+        "case": "Sign-up valid",
         "result": "pass",
-        "crmRecordSeen": {
-          "notKnown": "not given"
-        },
-        "notificationSeconds": {
-          "notKnown": "not given"
-        }
+        "recordSeen": "list profile",
+        "seconds": 40
       },
       {
-        "case": "discount code",
-        "result": "pass",
-        "crmRecordSeen": {
-          "notKnown": "not given"
-        },
-        "notificationSeconds": {
-          "notKnown": "not given"
-        }
+        "case": "Sign-up invalid email",
+        "result": "rejected",
+        "recordSeen": "none",
+        "seconds": 0
       },
       {
-        "case": "failed card returns to the cart, items kept",
-        "result": "pass",
-        "crmRecordSeen": {
-          "notKnown": "not given"
-        },
-        "notificationSeconds": {
-          "notKnown": "not given"
-        }
+        "case": "Sign-up empty",
+        "result": "rejected",
+        "recordSeen": "none",
+        "seconds": 0
       },
       {
-        "case": "cash on delivery: confirmation message",
+        "case": "Sign-up Arabic name",
         "result": "pass",
-        "crmRecordSeen": {
-          "notKnown": "not given"
-        },
-        "notificationSeconds": 60
+        "recordSeen": "list profile",
+        "seconds": 41
       },
       {
-        "case": {
-          "$lines": [
-            "pay-later widget on the product page loads",
-            "in Arabic"
-          ]
-        },
+        "case": "Sign-up long text",
+        "result": "trimmed, pass",
+        "recordSeen": "list profile",
+        "seconds": 40
+      },
+      {
+        "case": "Sign-up duplicate",
+        "result": "merged",
+        "recordSeen": "one profile",
+        "seconds": 0
+      },
+      {
+        "case": "Sign-up spam bot",
+        "result": "blocked",
+        "recordSeen": "none",
+        "seconds": 0
+      },
+      {
+        "case": "Gift message",
         "result": "pass",
-        "crmRecordSeen": {
-          "notKnown": "not given"
-        },
-        "notificationSeconds": {
-          "notKnown": "not given"
-        }
+        "recordSeen": "order note",
+        "seconds": 0
+      },
+      {
+        "case": "Discount code",
+        "result": "pass",
+        "recordSeen": "order total",
+        "seconds": 0
+      },
+      {
+        "case": "Failed card",
+        "result": "back to cart",
+        "recordSeen": "none",
+        "seconds": 0
+      },
+      {
+        "case": "Cash on delivery",
+        "result": "pass",
+        "recordSeen": "order, unpaid",
+        "seconds": 60
+      },
+      {
+        "case": "Pay-later widget",
+        "result": "pass in Arabic",
+        "recordSeen": "none",
+        "seconds": 0
       }
     ],
     "tracking": {
       "events": [
         {
           "event": "view_item",
-          "previewCount": 1,
-          "debugView": "pass",
+          "preview": "once",
+          "debugView": "once",
           "platformHelper": "pass",
-          "consentDenied": "pass",
-          "reload": {
-            "notKnown": "not given"
-          }
+          "consentDenied": "none",
+          "reload": "fires"
         },
         {
           "event": "add_to_cart",
-          "previewCount": 1,
-          "debugView": "pass",
+          "preview": "once",
+          "debugView": "once",
           "platformHelper": "pass",
-          "consentDenied": "pass",
-          "reload": {
-            "notKnown": "not given"
-          }
+          "consentDenied": "none",
+          "reload": "no action"
         },
         {
           "event": "begin_checkout",
-          "previewCount": 1,
-          "debugView": "pass",
+          "preview": "once",
+          "debugView": "once",
           "platformHelper": "pass",
-          "consentDenied": "pass",
-          "reload": {
-            "notKnown": "not given"
-          }
+          "consentDenied": "none",
+          "reload": "fires"
         },
         {
           "event": "purchase",
-          "previewCount": 1,
-          "debugView": "pass",
+          "preview": "once",
+          "debugView": "once",
           "platformHelper": "pass",
-          "consentDenied": "pass",
-          "reload": "pass"
+          "consentDenied": "none",
+          "reload": "none"
         }
       ],
-      "tools": {
-        "notKnown": "tool versions not given"
+      "toolsAndVersions": {
+        "$lines": [
+          "Tag Assistant (current extension), analytics",
+          "debug view, Meta test events tool, 2026-12-05."
+        ]
       },
       "testTrafficExcluded": {
-        "notKnown": "not given"
+        "$lines": [
+          "internal-traffic filter in analytics; the Meta",
+          "test code removed before sign-off."
+        ]
+      },
+      "deduplication": {
+        "$lines": [
+          "purchase counted once, with the same event_id",
+          "in both; a changed id counted twice, as",
+          "expected."
+        ]
       }
     },
     "speed": {
-      "method": "collection page, throttled mobile",
+      "method": "throttled mobile profile",
+      "date": "2026-12-05",
       "lcp": {
-        "value": 2.9,
-        "unit": "s"
-      },
-      "interaction": {
-        "notKnown": "INP or blocking time not given"
+        "value": 2900,
+        "unit": "milliseconds"
       },
       "cls": 0.04,
-      "weight": {
-        "value": 1.4,
-        "unit": "MB"
+      "requests": {
+        "value": 61,
+        "unit": "count"
       },
-      "requests": 61,
+      "interaction": {
+        "kind": "total-blocking-time",
+        "value": {
+          "value": 140,
+          "unit": "milliseconds"
+        }
+      },
+      "weight": {
+        "value": 1433,
+        "unit": "kilobytes"
+      },
       "budget": {
-        "value": 1.5,
-        "unit": "MB"
+        "value": 1500,
+        "unit": "kilobytes"
+      },
+      "mainCauseAndFix": {
+        "$lines": [
+          "a 310 KB JPEG hero; convert to AVIF at about",
+          "70 KB."
+        ]
       },
       "fieldStatus": {
-        "notKnown": "read after release"
+        "notKnown": "read the three vitals after a week of traffic."
       }
     },
     "accessibility": {
-      "automated": {
+      "automatedToolAndResult": {
         "$lines": [
-          "scan: missing alt on 6 gift-box images and a",
-          "4.1:1 caption (both fixed; caption now 4.6:1);",
-          "the sticky bar hid focused links (fixed)."
+          "axe DevTools; missing alt on 6 gift-box images",
+          "and a 4.1:1 caption, both fixed (caption now",
+          "4.6:1)."
         ]
       },
       "keyboard": "pass",
       "zoom200": "pass",
       "screenReader": {
-        "notKnown": "not given"
+        "reader": "VoiceOver on iPhone",
+        "result": "pass"
+      },
+      "sixCommonCategories": {
+        "$lines": [
+          "contrast and alt found and fixed; the other",
+          "four none."
+        ]
       }
     },
     "languageAndDirection": {
-      "arabicLayout": "arrows mirrored; prices keep Western digits",
-      "englishLayout": {
-        "notKnown": "not given"
-      },
-      "languageSwitch": {
-        "notKnown": "not given"
-      },
+      "arabicLayout": "pass, arrows mirrored, Western digits in prices",
+      "englishLayout": "pass",
+      "languageSwitch": "keeps the current product page: pass",
       "mixedDirection": {
         "$lines": [
-          "one Latin product name inside an Arabic",
-          "sentence renders correctly with bdi."
+          "a Latin product name inside an Arabic sentence",
+          "renders correctly with bdi: pass"
         ]
       }
     },
     "searchBasics": {
-      "title": "present",
-      "description": {
-        "notKnown": "not given"
-      },
+      "title": "present on all tested pages",
+      "description": "present on all tested pages",
       "canonical": "present",
-      "robots": {
-        "notKnown": "not given"
-      },
-      "hreflang": "en and ar reciprocal",
-      "schema": {
-        "notKnown": "not given"
-      },
+      "robots": "index",
+      "hreflang": "en and ar: reciprocal",
+      "schema": "product markup valid",
       "redirects": {
-        "notKnown": "not given"
-      }
+        "notApplicable": "none changed"
+      },
+      "sitemap": "the collection is in it"
     },
     "securityAndPrivacy": {
-      "https": "HTTPS, no mixed content",
+      "httpsAndMixedContent": "pass",
       "headers": {
-        "notKnown": "not given"
+        "notKnown": {
+          "$lines": [
+            "Shopify sets headers at the platform; read",
+            "the response headers on the live site."
+          ]
+        }
       },
-      "cookiesAfterReject": "essential only",
-      "scriptsRegister": "updated (6 scripts, each with an owner)",
-      "secrets": {
-        "notKnown": "not given"
-      }
+      "cookiesAfterReject": "essential only: pass",
+      "scriptsRegister": "updated, 6 scripts, each with an owner",
+      "secretsCheck": "none in the theme files: pass"
     },
     "contentMatch": {
       "price": {
         "$lines": [
-          "Prices VAT-inclusive; cart, checkout and email",
-          "totals identical on 3 test orders (one at AED",
-          "138)."
+          "VAT-inclusive; cart, checkout and email totals",
+          "identical on 3 test orders (one at AED 138):",
+          "pass"
         ]
       },
-      "offer": {
-        "notKnown": "not given"
-      },
-      "phone": {
-        "notKnown": "not given"
-      },
-      "address": {
-        "notKnown": "not given"
-      },
+      "offer": "the gift-box offer text matches the copy: pass",
+      "phone": "matches the copy: pass",
+      "address": "matches the copy: pass",
       "claims": {
-        "notKnown": "not given"
+        "$lines": [
+          "freshness wording matches the approved copy:",
+          "pass"
+        ]
       }
     },
     "rollback": {
-      "restorePoint": {
-        "$lines": [
-          "Duplicate of the live theme saved before",
-          "publishing"
-        ]
+      "restorePointLocation": "a duplicate of the live theme in the admin.",
+      "rollbackSteps": "publish the duplicate theme.",
+      "rollbackTime": {
+        "value": 3,
+        "unit": "minutes"
       },
-      "steps": "publishing the duplicate",
-      "minutes": 3,
       "tested": true
     },
     "defects": [
@@ -383,7 +420,7 @@
         "id": "D1",
         "severity": "major",
         "where": "hero",
-        "evidence": "LCP 2.9 s",
+        "evidence": "LCP 2900 ms",
         "owner": "web-developer",
         "status": "accepted"
       },
@@ -416,9 +453,9 @@
       "runDate": "2026-12-05",
       "report": {
         "$lines": [
-          "5 pages, 4 widths, 2 languages: no horizontal",
-          "scroll; the 2 flagged links were firewall",
-          "false alarms; lab vitals as in Speed."
+          "on 5 pages, 4 widths, 2 languages: no",
+          "horizontal scroll; the 2 flagged links were",
+          "firewall false alarms; lab vitals as in Speed."
         ]
       }
     }

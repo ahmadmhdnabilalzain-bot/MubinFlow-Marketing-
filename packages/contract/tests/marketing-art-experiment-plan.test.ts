@@ -22,6 +22,10 @@ describe("experiment-plan", () => {
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
   });
+  it("rejects a hold without dates, at its path", () => {
+    expect(path("body.design.holds.0.to", undefined))
+      .toBe("body.design.holds.0.to");
+  });
   it("rejects a split of one arm, at the list", () => {
     expect(path("body.design.split.percents", [100]))
       .toBe("body.design.split.percents");

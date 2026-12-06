@@ -14,7 +14,7 @@ describe("cro-audit", () => {
   it.each([
     ["a missing diagnosis", "body.verdict.diagnosis", undefined],
     ["visitors that are text", "body.funnelNumbers.steps.0.visitors", "31,500"],
-    ["a score of 6", "body.findings.0.impact", 6],
+    ["a score of 6", "body.findings.0.impact.score", 6],
     ["a model that is words", "body.scope.model", "local services"],
     ["a check that is not listed", "body.uaeAndBilingualChecks.0.check",
       "colours"],
@@ -26,6 +26,11 @@ describe("cro-audit", () => {
       () => good.body.verdict.topThreeChanges[0]);
     expect(path("body.verdict.topThreeChanges", list))
       .toBe("body.verdict.topThreeChanges");
+  });
+  it("rejects a missing check row, at the list", () => {
+    const rows = good.body.uaeAndBilingualChecks.slice(1);
+    expect(path("body.uaeAndBilingualChecks", rows))
+      .toBe("body.uaeAndBilingualChecks");
   });
   it("rejects a data window that ends before it starts", () => {
     expect(path("body.scope.dataWindow",

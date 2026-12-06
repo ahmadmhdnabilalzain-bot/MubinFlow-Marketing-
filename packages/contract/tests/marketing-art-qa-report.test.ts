@@ -14,6 +14,7 @@ describe("qa-report", () => {
   it.each([
     ["a missing verdict", "body.result.verdict", undefined],
     ["a width that is text", "body.devicesAndBrowsers.0.widthPx", "375 px"],
+    ["seconds that are text", "body.forms.0.seconds", "40"],
     ["a severity that is not listed", "body.defects.0.severity", "huge"],
     ["a review by a non-reviewer", "envelope.reviews.0.by", "copywriter"],
   ])("rejects %s, at its path", (_n, p, value) => {
