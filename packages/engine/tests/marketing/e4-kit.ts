@@ -76,8 +76,9 @@ export function scopeInput(over: Partial<MarketingScopeInput> = {}):
   MarketingScopeInput {
   return { client: CLIENT, period: PERIOD,
     budgets: { contentCreating: "1000.00", boostingAndOthers: "500.00" },
-    ticked: ["instagram", "meta-ads", "google-ads"],
+    ticked: ["instagram", "youtube", "meta-ads", "google-ads"],
     connections: [{ platform: "instagram", state: "linked" },
+      { platform: "youtube", state: "linked" },
       { platform: "meta-ads", state: "linked" },
       { platform: "google-ads", state: "linked" }],
     capabilities: [{ platform: "instagram", contentKind: "image",

@@ -74,6 +74,14 @@ describe("marketingScope", () => {
       expect(social.inScope).not.toContain("paid-search");
       expect(reason(social, "paid-search")).toMatch(/platform/);
     });
+  it("a boost needs a linked platform its ad platform boosts", () => {
+    const only = (drop: string) => run({ connections: scopeInput()
+      .connections.filter((c) => c.platform !== drop) });
+    expect(only("instagram").inScope).not.toContain("paid-social");
+    expect(only("youtube").inScope).not.toContain("paid-search");
+    expect(only("youtube").inScope).toContain("paid-social");
+    expect(reason(only("instagram"), "paid-social")).toMatch(/boosts/);
+  });
   it("a service with parts is in when a part is, out when none is", () => {
     const one = run({ connections: scopeInput().connections
       .filter((c) => c.platform !== "meta-ads") });

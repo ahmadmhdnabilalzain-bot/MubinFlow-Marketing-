@@ -1,6 +1,8 @@
 import { z } from "zod";
 import {
+  MARKETING_AD_SERVES,
   MARKETING_ARTIFACTS,
+  MARKETING_PLATFORM_KIND,
   MARKETING_SERVICES,
   MarketingAdPlatformId,
   MarketingBudgets,
@@ -52,27 +54,6 @@ export type MarketingScopeAnswer =
   | { ok: true; scope: MarketingScope }
   | MarketingRefusal<MarketingScopeCode>;
 
-// contract: missing. A platform's kind, and the paid service each
-// advertising platform serves, belong in the contract. Until they are
-// there they are written here, in one place, typed over the contract's
-// own platform lists so a new platform fails the build.
-const PLATFORM_KIND: Record<MarketingPlatformId,
-  "publishing" | "advertising" | "measurement"> = {
-  instagram: "publishing", facebook: "publishing", tiktok: "publishing",
-  x: "publishing", youtube: "publishing", linkedin: "publishing",
-  snapchat: "publishing", "google-business-profile": "publishing",
-  "meta-ads": "advertising", "tiktok-ads": "advertising",
-  "google-ads": "advertising", "linkedin-ads": "advertising",
-  "snapchat-ads": "advertising", "x-ads": "advertising",
-  "google-analytics": "measurement", "search-console": "measurement",
-  "tag-manager": "measurement",
-};
-const AD_SERVES: Record<MarketingAdPlatformId, MarketingServiceId> = {
-  "meta-ads": "paid-social", "tiktok-ads": "paid-social",
-  "google-ads": "paid-search", "linkedin-ads": "paid-social",
-  "snapchat-ads": "paid-social", "x-ads": "paid-social",
-};
-
 type Service = {
   id: MarketingServiceId;
   available: boolean;
@@ -97,7 +78,7 @@ function carries(f: Facts): boolean {
   const on = linked(f);
   const kinds = f.choice.mode === "boxes" ? f.choice.kinds : null;
   return f.capabilities.some((c) => c.offered && on.has(c.platform)
-    && PLATFORM_KIND[c.platform] === "publishing"
+    && MARKETING_PLATFORM_KIND[c.platform] === "publishing"
     && c.contentKind !== undefined
     && (kinds === null || (kinds as string[]).includes(c.contentKind)));
 }
@@ -117,8 +98,10 @@ function paidWhy(s: Service, f: Facts): string | null {
   }
   const on = linked(f);
   const hit = MarketingAdPlatformId.options.some((p) =>
-    AD_SERVES[p] === s.id && on.has(p));
-  return hit ? null : "No linked advertising platform serves it.";
+    MARKETING_AD_SERVES[p].service === s.id && on.has(p)
+    && MARKETING_AD_SERVES[p].boosts.some((x) => on.has(x)));
+  return hit ? null : "No linked advertising platform, with a linked "
+    + "platform it boosts, serves it.";
 }
 
 function contentWhy(f: Facts): string | null {
