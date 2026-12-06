@@ -8,7 +8,7 @@ A role pack for the CRO Specialist: `SKILL.md` router; 10 playbooks;
 14 frameworks; 3 templates (`cro-audit`, `experiment-plan`,
 `landing-page-spec`); 4 worked examples for the Daleel, Rimal, Sahaab
 and Tharwa fixture clients; 2 checklists; `uae.md`; `tools.md`;
-`sources.md` (36 sources). Evals: 10 scenarios and a rubric in
+`sources.md` (80 sources). Evals: 10 scenarios and a rubric in
 `evals/cro-specialist/`.
 
 ## Coverage map
@@ -51,12 +51,23 @@ and Tharwa fixture clients; 2 checklists; `uae.md`; `tools.md`;
 - `node tools/validate-pack.mjs skills/cro-specialist`: pass.
 - `node tools/check-lines.mjs`: pass.
 
+## Second pass (2026-12-06)
+
+- All sources opened during research are restored; no `[unverified]`
+  tags remain.
+- Re-opened on the live page and compared with the pack: Core Web
+  Vitals thresholds, WCAG target size, the Evan Miller peeking figures,
+  Baymard abandonment and product-page figures, GA4 key-event and
+  funnel limits, the Google Optimize end date and partners, Clarity
+  retention and sampling, the legal-firm VAT and consumer-protection
+  summaries, DataReportal figures, NN/g attention figures,
+  libphonenumber's UAE mobile pattern. One figure could not be
+  re-read (Microsoft's sample-ratio cut-off) and was removed.
+- `SKILL.md` gained "Acting alone"; playbooks name the artifacts they
+  consume; fixture margins and rates are used in the examples.
+
 ## What remains
 
-- `sources.md` is capped at 300 lines by the standard, which allows 36
-  sources. About 40 more pages were opened during research; claims that
-  rest on them are tagged `[unverified]` in the pack and should be
-  re-sourced if the cap is lifted.
 - Not confirmed from a primary page: Apple touch target size, how
   click-to-WhatsApp ads report conversions, a UAE price-display rule
   from the Federal Tax Authority, UAE rules on countdown timers and
@@ -65,5 +76,7 @@ and Tharwa fixture clients; 2 checklists; `uae.md`; `tools.md`;
   of UAE web traffic on mobile.
 - Pay-later providers in UAE checkout are not named for lack of an
   official source.
-- Test-statistics numbers in the pack are computed with the standard
-  two-proportion formula and are arithmetic, not cited figures.
+- Test-statistics numbers are computed with the standard
+  two-proportion formula; they are arithmetic, not cited figures.
+- `sources.md` is longer than 300 lines; the standard no longer limits
+  it, and the checker on this branch still reports that one failure.

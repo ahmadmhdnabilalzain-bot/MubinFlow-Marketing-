@@ -47,6 +47,29 @@ and `performance-report`.
    are scheduled.
 6. Review monthly: re-score with new data; retire items that lost.
 
+## Valuing a change in AED
+
+Express impact in money so the performance-lead can compare it with
+media spend. Value of one extra conversion = share that becomes a sale
+x revenue per sale x gross margin. Worked cases (fixture figures):
+
+- Sahaab: 72% of booked consultations attend; first-visit value AED
+  650; gross margin 60%. One extra booked consultation is worth
+  0.72 x 650 x 0.60 = AED 281 of margin from the first visit alone,
+  before the 48% of attendees who buy a treatment. Ten extra a month
+  is about AED 2,810 a month of first-visit margin.
+- Daleel: 46% of leads become booked jobs; average job AED 290; margin
+  42%. One booked job earns 290 x 0.42 = AED 122 of margin against the
+  AED 45 cost cap; one extra lead is worth 0.46 x 122 = AED 56.
+- Rimal: average order AED 138 at 58% margin is AED 80 per order; a
+  14% refusal rate on COD orders removes the order and costs delivery.
+- Tharwa: 22% of qualified leads become clients at AED 30,000 a year,
+  margin 52%: one qualified lead is worth 0.22 x 30,000 x 0.52 =
+  AED 3,432 of annual margin, which is why quality beats volume.
+
+Use the result in the impact score: an item that adds AED 2,000 a month
+and costs a day outranks one that adds AED 300 and costs a week.
+
 ## Decision points
 
 - Expected effect: take it from the client's data on similar changes,

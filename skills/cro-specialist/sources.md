@@ -715,3 +715,12 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: X
 - supports: vendor claims about accelerated checkout
 
+
+## S80
+- title: Why multi-step forms can increase conversions (examples and data)
+- publisher: Instapage
+- url: https://instapage.com/blog/multi-step-form-part-2
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: one vendor A/B test of a multi-step form with its sample

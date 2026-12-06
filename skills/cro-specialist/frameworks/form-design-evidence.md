@@ -40,8 +40,15 @@ any lead, booking or checkout form. Companion to the
    completions [judgment].
 3. Prefer one page of 4 to 6 fields on mobile; use multiple steps only
    when logic branches (service-specific questions) or when the first
-   step is easy and builds commitment. Multi-step lift claims are
-   mostly vendor claims; no primary study confirmed them. Test it.
+   step is easy and builds commitment. Evidence is vendor-grade (D):
+   one Instapage A/B test of a demo-request form (25,500+ visitors
+   per variation, about nine weeks) found the multi-step form ahead
+   by roughly 21% relative, and the page states the gap was small
+   [S80]. Popular "86% higher" figures come from self-reported
+   surveys, not tests. Design rule: multi-step helps most when the
+   form is long (six or more fields), the first step asks something
+   easy, and the step that asks for email or phone comes last
+   [judgment]. Never split a short form just to look shorter.
 4. Mark required fields; do not mark optional fields as "optional"
    everywhere. Mark the few optional ones.
 5. Phone field: accept formats the customer types. See [uae.md](../uae.md).
