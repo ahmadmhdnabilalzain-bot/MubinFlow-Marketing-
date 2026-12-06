@@ -1,0 +1,26 @@
+{
+  "id": "00000000-0000-4000-8000-000000000012",
+  "client": "Sample Cafe",
+  "for": "client",
+  "prepared": {
+    "summary": "Post for 8 December",
+    "documents": [
+      {
+        "artifact": "copy-deliverable",
+        "version": 1
+      }
+    ],
+    "actions": [
+      "00000000-0000-4000-8000-000000000010"
+    ]
+  },
+  "flags": [
+    {
+      "id": "spend-above-a-limit",
+      "raisedAt": "2026-12-06T09:00:00Z"
+    }
+  ],
+  "batch": "00000000-0000-4000-8000-000000000014",
+  "state": "waiting",
+  "createdAt": "2026-12-06T09:00:00Z"
+}

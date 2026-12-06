@@ -1,0 +1,26 @@
+{
+  "client": "Sample Cafe",
+  "files": [
+    {
+      "purpose": "logo",
+      "ref": "files/sample-cafe/logo.png"
+    },
+    {
+      "purpose": "licence",
+      "ref": "files/sample-cafe/licence.pdf"
+    },
+    {
+      "purpose": "catalogue",
+      "ref": "files/sample-cafe/menu.pdf"
+    }
+  ],
+  "website": "https://sample-cafe.example/",
+  "socialLinks": [
+    {
+      "platform": "instagram",
+      "url": "https://instagram.example/samplecafe"
+    }
+  ],
+  "notesData": "Please keep the tone warm. No discounts on Fridays.",
+  "submittedAt": "2026-12-06T09:00:00Z"
+}

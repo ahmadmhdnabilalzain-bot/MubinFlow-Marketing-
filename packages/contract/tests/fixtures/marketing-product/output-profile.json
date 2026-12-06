@@ -1,0 +1,12 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "frameRate": 30,
+  "bitRateKbps": 8000,
+  "lengthSeconds": 15,
+  "format": "mp4",
+  "sound": {
+    "channels": 2,
+    "sampleRateHz": 48000
+  }
+}

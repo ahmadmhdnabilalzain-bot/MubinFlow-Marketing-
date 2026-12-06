@@ -1,0 +1,11 @@
+{
+  "piece": "00000000-0000-4000-8000-000000000003",
+  "client": "Sample Cafe",
+  "period": "2026-12",
+  "planApproval": "00000000-0000-4000-8000-000000000001",
+  "kind": "short-video",
+  "estimate": 1800000,
+  "reservedPrice": "19.84",
+  "actualCost": 1500000,
+  "reservedAt": "2026-12-06T09:00:00Z"
+}

@@ -1,0 +1,30 @@
+{
+  "platform": "instagram",
+  "operation": "publish",
+  "contentKind": "carousel",
+  "offered": true,
+  "source": {
+    "page": "https://docs.example/ig/publish",
+    "date": "2026-12-06"
+  },
+  "limits": [
+    {
+      "name": "slides",
+      "value": 10,
+      "unit": "count"
+    }
+  ],
+  "quota": {
+    "amount": 100,
+    "per": "day",
+    "heldBy": "account"
+  },
+  "outputCeiling": {
+    "width": 1080,
+    "height": 1350,
+    "format": "jpeg"
+  },
+  "holderConfirmsEachPost": false,
+  "consentsToAsk": [],
+  "retentionDays": 90
+}

@@ -1,0 +1,133 @@
+// The client's own records: who it is, what it handed over, the
+// switch, the settings, its scope and its content choice.
+import { z } from "zod";
+import { Lang, Timestamp, text } from "./primitives";
+import { MarketingPeriod } from "./marketing-fields";
+import { MarketingServiceId } from "./marketing-product";
+import {
+  MarketingClientId,
+  MarketingContentKind,
+  MarketingFileRef,
+  MarketingPlatformId,
+  MarketingSigner,
+  marketingData,
+} from "./marketing-product-ids";
+
+const ARABIC = /[؀-ۿ]/;
+const arabic = text(1, 200).refine((v) => ARABIC.test(v),
+  { message: "must hold Arabic letters" });
+
+/** A name in English and in Arabic. */
+export const MarketingBilingualName = z.strictObject({
+  en: text(1, 200),
+  ar: arabic,
+});
+
+/** Who the client is: names, sector, regulated flag, languages. */
+export const MarketingClientProfile = z.strictObject({
+  client: MarketingClientId,
+  names: MarketingBilingualName,
+  sector: text(1, 120),
+  regulated: z.strictObject({
+    value: z.boolean(),
+    source: z.enum(["licence-activity", "client-stated", "operator"]),
+  }),
+  languages: z.array(Lang).min(1).refine(
+    (l) => new Set(l).size === l.length, { message: "no repeats" }),
+  links: z.array(z.strictObject({
+    kind: z.enum(["website", "store", "social", "other"]),
+    url: z.httpUrl(),
+  })),
+});
+export type MarketingClientProfile = z.infer<typeof MarketingClientProfile>;
+
+/** What a file handed over is for. */
+export const MarketingFilePurpose = z.enum([
+  "logo", "profile", "licence", "catalogue", "other",
+]);
+
+/** What the client handed over, and the notes box. */
+export const MarketingClientIntake = z.strictObject({
+  client: MarketingClientId,
+  files: z.array(z.strictObject({
+    purpose: MarketingFilePurpose,
+    ref: MarketingFileRef,
+  })),
+  website: z.httpUrl().optional(),
+  socialLinks: z.array(z.strictObject({
+    platform: MarketingPlatformId,
+    url: z.httpUrl(),
+  })),
+  notesData: marketingData(5000, 0),
+  submittedAt: Timestamp,
+});
+export type MarketingClientIntake = z.infer<typeof MarketingClientIntake>;
+
+const Said = z.strictObject({ en: text(1, 200), ar: arabic });
+const BrandEntry = z.strictObject({
+  subject: z.enum(["brand", "product"]),
+  written: MarketingBilingualName,
+  said: Said,
+});
+
+/** How the brand and its products are written and said, confirmed. */
+export const MarketingBrandSheet = z.strictObject({
+  client: MarketingClientId,
+  version: z.number().int().min(1),
+  entries: z.array(BrandEntry).min(1).refine(
+    (e) => e.some((x) => x.subject === "brand"),
+    { message: "the sheet names the brand" }),
+  confirmed: z.strictObject({ by: MarketingSigner, at: Timestamp }),
+});
+export type MarketingBrandSheet = z.infer<typeof MarketingBrandSheet>;
+
+/** The client's choices that are not the review switch. */
+export const MarketingClientSettings = z.strictObject({
+  client: MarketingClientId,
+  replies: z.enum(["client", "agents"]).nullable(),
+  arabicCheck: z.boolean(),
+  changedAt: Timestamp,
+});
+export type MarketingClientSettings =
+  z.infer<typeof MarketingClientSettings>;
+
+/** A content choice: ticked kinds, or the experts decide. */
+export const MarketingContentChoice = z.discriminatedUnion("mode", [
+  z.strictObject({
+    client: MarketingClientId,
+    mode: z.literal("boxes"),
+    kinds: z.array(MarketingContentKind).min(1).refine(
+      (k) => new Set(k).size === k.length, { message: "no repeats" }),
+  }),
+  z.strictObject({
+    client: MarketingClientId,
+    mode: z.literal("experts"),
+  }),
+]);
+export type MarketingContentChoice = z.infer<typeof MarketingContentChoice>;
+
+/** A service the client has no part in, and why. */
+const OutOfScope = z.strictObject({
+  service: MarketingServiceId,
+  reason: text(1, 300),
+});
+
+/** The services in scope for a period and the reason for each out. */
+export const MarketingScope = z.strictObject({
+  client: MarketingClientId,
+  period: MarketingPeriod,
+  inScope: z.array(MarketingServiceId).min(1),
+  out: z.array(OutOfScope),
+}).superRefine((s, ctx) => {
+  if (!s.inScope.includes("always")) {
+    ctx.addIssue({ code: "custom", path: ["inScope"],
+      message: "the always service is always in scope" });
+  }
+  s.out.forEach((o, i) => {
+    if (s.inScope.includes(o.service)) {
+      ctx.addIssue({ code: "custom", path: ["out", i, "service"],
+        message: "a service is in scope or out, not both" });
+    }
+  });
+});
+export type MarketingScope = z.infer<typeof MarketingScope>;

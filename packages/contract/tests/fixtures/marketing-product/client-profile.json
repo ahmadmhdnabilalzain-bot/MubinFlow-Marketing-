@@ -1,0 +1,22 @@
+{
+  "client": "Sample Cafe",
+  "names": {
+    "en": "Sample Cafe",
+    "ar": "مقهى العينة"
+  },
+  "sector": "Food and beverage",
+  "regulated": {
+    "value": false,
+    "source": "licence-activity"
+  },
+  "languages": [
+    "en",
+    "ar"
+  ],
+  "links": [
+    {
+      "kind": "website",
+      "url": "https://sample-cafe.example/"
+    }
+  ]
+}

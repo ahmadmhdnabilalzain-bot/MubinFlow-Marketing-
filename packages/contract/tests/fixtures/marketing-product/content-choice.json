@@ -1,0 +1,9 @@
+{
+  "client": "Sample Cafe",
+  "mode": "boxes",
+  "kinds": [
+    "short-video",
+    "carousel",
+    "image"
+  ]
+}

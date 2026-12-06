@@ -1,0 +1,17 @@
+{
+  "id": "00000000-0000-4000-8000-000000000002",
+  "client": "Sample Cafe",
+  "providerRef": "pay_0001",
+  "amount": "1500.00",
+  "state": "paid",
+  "for": {
+    "kind": "plan",
+    "planApproval": "00000000-0000-4000-8000-000000000001",
+    "contentCreatingBudget": "1500.00"
+  },
+  "invoice": {
+    "number": "INV-2026-0001",
+    "issuedOn": "2026-12-06"
+  },
+  "chargedAt": "2026-12-06T09:00:00Z"
+}

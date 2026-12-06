@@ -1,0 +1,18 @@
+{
+  "id": "00000000-0000-4000-8000-000000000013",
+  "client": "Sample Cafe",
+  "by": {
+    "userId": "u-owner-1",
+    "name": "Sam Owner",
+    "role": "client-owner"
+  },
+  "personKind": "client",
+  "screen": "batch",
+  "actions": [
+    {
+      "action": "00000000-0000-4000-8000-000000000010",
+      "payloadHash": "$sha:a"
+    }
+  ],
+  "at": "2026-12-06T09:00:00Z"
+}

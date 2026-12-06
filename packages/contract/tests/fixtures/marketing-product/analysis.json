@@ -1,0 +1,131 @@
+{
+  "id": "00000000-0000-4000-8000-000000000019",
+  "client": "Sample Cafe",
+  "file": "files/sample-cafe/clip.mp4",
+  "analysedAt": "2026-12-06T09:00:00Z",
+  "parts": {
+    "transcript": {
+      "status": "present",
+      "lines": [
+        {
+          "startMs": 0,
+          "endMs": 2000,
+          "speaker": "s1",
+          "textData": "Welcome in.",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "frames": {
+      "status": "present",
+      "frames": [
+        {
+          "ref": "frames/1.jpg",
+          "atMs": 0,
+          "role": "first"
+        }
+      ]
+    },
+    "shotBoundaries": {
+      "status": "present",
+      "cuts": [
+        {
+          "atMs": 2000,
+          "score": 0.8
+        }
+      ],
+      "detector": "detector-a"
+    },
+    "loudness": {
+      "status": "present",
+      "clips": [
+        {
+          "clip": "main",
+          "integratedLufs": -14,
+          "truePeakDbtp": -1.5,
+          "rangeLu": 6
+        }
+      ]
+    },
+    "clippingAndSilence": {
+      "status": "present",
+      "clipping": [],
+      "silences": []
+    },
+    "technical": {
+      "status": "present",
+      "container": "mp4",
+      "durationMs": 15000
+    },
+    "scopes": {
+      "status": "missing",
+      "why": "Not measured for this file"
+    },
+    "monoSumLoudness": {
+      "status": "present",
+      "integratedLufs": -15
+    },
+    "soundToPictureOffset": {
+      "status": "missing",
+      "why": "Not measured for this file"
+    },
+    "cutDifferences": {
+      "status": "present",
+      "scores": [
+        {
+          "atMs": 2000,
+          "score": 0.4
+        }
+      ],
+      "shortShots": [],
+      "minFrames": 3
+    },
+    "speechRate": {
+      "status": "present",
+      "takes": [
+        {
+          "take": "t1",
+          "wordsPerSecond": 2.5,
+          "pausesMs": [
+            300
+          ]
+        }
+      ]
+    },
+    "stemLevels": {
+      "status": "present",
+      "voiceLufs": -16,
+      "musicLufs": -26
+    },
+    "luminance": {
+      "status": "present",
+      "perFrame": [
+        0.4,
+        0.5,
+        0.45
+      ],
+      "flashes": [],
+      "flashesPerSecondMax": 0
+    },
+    "viewerReport": {
+      "status": "present",
+      "report": {
+        "file": "files/sample-cafe/clip.mp4",
+        "model": "viewer-model",
+        "answers": [
+          {
+            "question": "motion",
+            "answerData": "Smooth throughout.",
+            "confidence": 0.9,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            }
+          }
+        ],
+        "cost": 30000,
+        "reportedAt": "2026-12-06T09:00:00Z"
+      }
+    }
+  }
+}

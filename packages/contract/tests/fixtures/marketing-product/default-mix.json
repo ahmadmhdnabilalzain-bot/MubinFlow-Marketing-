@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "updatedOn": "2026-12-01",
+  "weights": [
+    {
+      "kind": "short-video",
+      "weight": 5
+    },
+    {
+      "kind": "image",
+      "weight": 3
+    },
+    {
+      "kind": "carousel",
+      "weight": 2
+    }
+  ]
+}

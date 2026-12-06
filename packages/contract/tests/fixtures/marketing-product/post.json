@@ -1,0 +1,26 @@
+{
+  "id": "00000000-0000-4000-8000-000000000009",
+  "client": "Sample Cafe",
+  "platform": "instagram",
+  "kind": "carousel",
+  "builtFrom": [
+    {
+      "artifact": "content-calendar",
+      "version": 2
+    },
+    {
+      "artifact": "copy-deliverable",
+      "version": 1
+    }
+  ],
+  "media": [
+    "files/sample-cafe/slide-1.jpg"
+  ],
+  "words": "Our new date latte is here.",
+  "dueAt": "2026-12-08T06:00:00Z",
+  "state": "scheduled",
+  "platformFields": {
+    "privacy": "public",
+    "generatedContentLabel": false
+  }
+}

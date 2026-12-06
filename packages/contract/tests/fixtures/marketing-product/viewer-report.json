@@ -1,0 +1,17 @@
+{
+  "file": "files/sample-cafe/clip.mp4",
+  "model": "viewer-model",
+  "answers": [
+    {
+      "question": "motion",
+      "answerData": "Smooth throughout.",
+      "confidence": 0.9,
+      "range": {
+        "startMs": 0,
+        "endMs": 5000
+      }
+    }
+  ],
+  "cost": 30000,
+  "reportedAt": "2026-12-06T09:00:00Z"
+}

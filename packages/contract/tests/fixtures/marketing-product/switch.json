@@ -1,0 +1,24 @@
+{
+  "client": "Sample Cafe",
+  "review": "on",
+  "planApproved": true,
+  "pauses": [
+    {
+      "by": {
+        "userId": "u-op-1",
+        "name": "Olu Operator",
+        "role": "operator"
+      },
+      "at": "2026-12-06T09:00:00Z",
+      "reason": "Checking a platform notice",
+      "endedAt": "2026-12-06T10:00:00Z"
+    }
+  ],
+  "level": 1,
+  "changedBy": {
+    "userId": "u-owner-1",
+    "name": "Sam Owner",
+    "role": "client-owner"
+  },
+  "changedAt": "2026-12-06T09:00:00Z"
+}

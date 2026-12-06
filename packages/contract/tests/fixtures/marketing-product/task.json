@@ -1,0 +1,16 @@
+{
+  "id": "00000000-0000-4000-8000-000000000016",
+  "client": "Sample Cafe",
+  "agent": "copywriter",
+  "artifact": "copy-deliverable",
+  "todo": "Write the captions for the week of 8 December.",
+  "builtFrom": [
+    {
+      "artifact": "content-calendar",
+      "version": 2
+    }
+  ],
+  "period": "2026-12",
+  "state": "queued",
+  "createdAt": "2026-12-06T09:00:00Z"
+}
