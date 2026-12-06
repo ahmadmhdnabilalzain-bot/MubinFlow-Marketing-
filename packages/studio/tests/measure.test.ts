@@ -59,10 +59,15 @@ describe.skipIf(reason !== null)('the measuring pass', () => {
     }, 120_000);
 
   it('refuses type under the smallest size, Arabic too', async () => {
-    const { found } = await measure({ size: 18 });
-    const sizes = found.filter((f) => f.message.includes('smallest'));
-    expect(sizes.map((f) => f.where).join(' ')).toContain('مفتوح');
-    expect(sizes.length).toBeGreaterThanOrEqual(2);
+    const c = readComposition(write(piece({ blurSamples: 1 })));
+    const stage = tmp();
+    const r = await openRenderer(await prepare(c, ROOT, stage), stage, 1);
+    try {
+      const found = await measureComposition(r, c, { minPx: 200 });
+      const text = found.filter((f) => f.message.includes('smallest'));
+      expect(text.map((f) => f.where).join(' ')).toContain('Open every');
+      expect(text.map((f) => f.where).join(' ')).toContain('مفتوح');
+    } finally { await r.close(); }
   }, 120_000);
 
   it('stops a render before any frame when text is refused', async () => {

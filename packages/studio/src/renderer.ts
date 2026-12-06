@@ -168,7 +168,8 @@ export async function openRenderer(
   const pages = await Promise.all(Array.from({ length: workers },
     () => openPage(browser, pre, url, scale)));
   const shooters = await Promise.all(pages.map((p) => (opts.reference
-    ? playwrightShooter(p) : cdpShooter(p))));
+    ? playwrightShooter(p)
+    : cdpShooter(p, pre.composition.canvas, scale))));
   return new PageRenderer(browser, pages, shooters, pre,
     opts.draft ?? null);
 }

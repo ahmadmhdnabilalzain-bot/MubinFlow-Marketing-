@@ -12,7 +12,12 @@ export interface Shooter {
   shot(frame: number): Promise<Buffer>;
 }
 
-export async function cdpShooter(page: Page): Promise<Shooter> {
+/** `scale` is device pixels per canvas pixel: the capture is that
+ * many times the canvas size (2 draws at twice the size, 0.5 is a
+ * draft). Without it the capture would be in layout pixels. */
+export async function cdpShooter(
+  page: Page, canvas: { width: number; height: number }, scale: number,
+): Promise<Shooter> {
   const cdp: CDPSession = await page.context().newCDPSession(page);
   return {
     async shot(frame) {
@@ -22,7 +27,9 @@ export async function cdpShooter(page: Page): Promise<Shooter> {
           await page.evaluate((f) => window.__studio.seek(f), frame);
           const t1 = Date.now();
           const r = await cdp.send('Page.captureScreenshot',
-            { format: 'png', optimizeForSpeed: true });
+            { format: 'png', optimizeForSpeed: true,
+              clip: { x: 0, y: 0, width: canvas.width,
+                height: canvas.height, scale } });
           stepTimes.seek += t1 - t0;
           stepTimes.capture += Date.now() - t1;
           return Buffer.from(r.data, 'base64');
