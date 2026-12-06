@@ -160,31 +160,37 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 Stage 3 is designed and planned; part 3A has begun.
 
-- Owner's words: `docs/direction/` files 2 to 11; rulings and the
-  lead's reading: `LEDGER.md` sections 4 to 4j.
+- Owner's words: `docs/direction/` files 2 to 27; rulings and the
+  lead's reading: `LEDGER.md` sections 4 to 4x.
 - Design: `docs/superpowers/specs/2026-12-06-stage-3-product-design.md`
   and `2026-12-06-stage-3-core-design.md`. Plan:
   `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Facts:
-  `docs/research/`.
-- Merged since: delivery ceilings in `platform-specs`; the
-  `video-editing` and `media-generation` packs (27 packs now
-  validate; `media-generation` is not yet linked from the role
-  packs, so no agent file carries it).
-- Merged: unit A0, the policy map (`docs/standards/product-policy.md`
-  and its parts are generated from `org/`); unit A2, the monthly
-  competitor watch, which makes 54 documents in the catalogue (the
-  stage 2 figures above say 53, as they were when stage 2 closed).
-- Running or waiting for review when this was written: units A1, A2
-  and C1; the applied sample V0 (`claude/s3-v0`); scouts for the
-  benchmark agencies and for a viewer model; the `media-generation`
-  pack (branch
-  `claude/kb-media-generation`, second review; it still has to be
-  linked into the four role packs and `video-production`); the
-  upgrade of `video-production` (branch `claude/kb-video-production-2`).
-  Briefed and waiting for A0: A1 (`s3-a1-words.md`), A2
-  (`s3-a2-competitor-watch.md`), C1 (`s3-c1-product-records.md`).
-- Next units, in the plan's order: A1 and C1 once A0 is accepted,
-  then the engine units, then the core.
+  `docs/research/` (the benchmark study has three parts).
+- Merged since stage 2: delivery ceilings in `platform-specs`; the
+  `video-editing` and `media-generation` packs (27 packs validate);
+  the upgrade of `video-production` (cinematography, storyboards,
+  frameworks, plan scoring, finding the idea); unit A0, the policy
+  map (`docs/standards/product-policy.md` and its parts are generated
+  from `org/`); unit A2, the monthly competitor watch (54 documents
+  in the catalogue; the stage 2 figures above say 53).
+- In a fix round after independent review, each on its own branch:
+  A1, the words (`claude/s3-a1`; it also links `media-generation`
+  into four role packs); C1, the product's records (`claude/s3-c1`);
+  `video-editing` round 5 (`claude/kb-video-editing`).
+- Running: A3, three data rows (`claude/s3-a0`: the `library` screen,
+  the `arabicCheck` setting, the project plan out of the product);
+  the applied sample V0 (`claude/s3-v0`).
+- Briefed and waiting: A4, the Arabic language editor
+  (`docs/briefs/s3-a4-arabic-editor.md`), after A1 and A3 merge; the
+  engine units E5 and E6, then E4 (`docs/briefs/s3-e-engine.md`),
+  after C1 merges.
+- The owner's blueprint for a media creator
+  (`docs/direction/2026-12-06-owner-direction-27-blueprint.md`,
+  `LEDGER.md` 4x) is the acceptance list for the media work: each
+  requirement is being checked against the packs, and each gap
+  becomes a unit. Its six practical tests are owed as finished
+  pieces. Also owed: `docs/standards/quality-bar.md` from the
+  benchmark study.
 - Owner's part: accounts in the company's name (payment provider,
   ElevenLabs, Higgsfield, a developer account per platform), the
   words of the client's terms, the product's name and domain. On the
