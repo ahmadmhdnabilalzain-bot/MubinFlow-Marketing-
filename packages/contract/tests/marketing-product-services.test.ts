@@ -8,7 +8,12 @@ import {
   MarketingCustomer,
   MarketingCustomerConsent,
 } from "../src/marketing-product-people";
-import { MarketingCallbackEvent } from "../src/marketing-product-callback";
+import {
+  MARKETING_TRIGGER_EVENT_KINDS,
+  MarketingCallbackEvent,
+  MarketingCallbackKind,
+  type MarketingTriggerEventKind,
+} from "../src/marketing-product-callback";
 import { MarketingStoredDocument } from "../src/marketing-product-stored";
 import { MarketingOperatorSettingsRecord }
   from "../src/marketing-product-operator";
@@ -173,4 +178,31 @@ describe("operator settings record", () => {
     ["a client on the record", "client", "sample-cafe", ""],
     ["a multiplier that is a float", "settings.multiplier", 2.5],
   ]);
+});
+
+describe("trigger event kinds", () => {
+  const kinds = MARKETING_TRIGGER_EVENT_KINDS as readonly string[];
+  it("has no duplicate", () => {
+    expect(new Set(kinds).size).toBe(kinds.length);
+  });
+  it("holds every call-back kind", () => {
+    for (const k of MarketingCallbackKind.options) {
+      expect(kinds).toContain(k);
+    }
+  });
+  it("adds the client request and the operator request", () => {
+    expect(kinds).toContain("client-request");
+    expect(kinds).toContain("operator-request");
+    expect(kinds).toHaveLength(MarketingCallbackKind.options.length + 2);
+  });
+  it("does not hold a kind that is neither", () => {
+    const allowed = [...MarketingCallbackKind.options, "client-request",
+      "operator-request"];
+    expect(kinds.every((k) => allowed.includes(k))).toBe(true);
+    expect(kinds).not.toContain("like");
+  });
+  it("has a type that holds each kind", () => {
+    const k: MarketingTriggerEventKind = "operator-request";
+    expect(kinds).toContain(k);
+  });
 });
