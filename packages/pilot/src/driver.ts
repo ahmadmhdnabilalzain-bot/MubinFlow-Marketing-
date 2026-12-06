@@ -1,0 +1,126 @@
+// The walk: the orchestrator again and again until every open step
+// waits for a person or a bound is reached; then the decisions on
+// file; then on. It never makes a decision of its own.
+import type { MarketingStep } from "@payroll/engine/marketing";
+import type { Decisions } from "./decisions";
+import {
+  enterDecisions, enterIntake, sessions, type SessionOf,
+} from "./enter";
+import type { Pilot } from "./host";
+import { noteWalk } from "./ledger";
+import { seedClient } from "./seed";
+import { describeActions, describeStep } from "./waiting";
+
+/** Where a drive ended. */
+export type Stop = {
+  state: "waiting" | "bound" | "stuck" | "refused";
+  /** In plain words, one line each. */
+  lines: string[];
+  waiting: MarketingStep[];
+};
+
+export type DriveOptions = {
+  /** Most walks in a row that change nothing; 3 if unset. */
+  idleWalks?: number;
+  /** Most rounds of walk and decisions; 60 if unset. */
+  rounds?: number;
+  log?: (line: string) => void;
+};
+
+/** A short fingerprint of what the client holds, to see a walk move. */
+async function pulse(p: Pilot, client: string): Promise<string> {
+  const parts: string[] = [];
+  for (const c of ["document", "task", "agent-run", "action", "piece",
+    "media-job"] as const) {
+    const l = await p.ports.store.list(client, c);
+    parts.push(l.ok ? l.records.map((r) => `${(r.record as {
+      id?: string }).id ?? ""}:${r.version}`).sort().join(",")
+      : "unreadable");
+  }
+  return parts.join("|");
+}
+
+type Walked = { waiting: MarketingStep[]; bound: boolean;
+  refused?: string };
+
+async function walkOnce(p: Pilot, d: Decisions, owner: string,
+  o: DriveOptions): Promise<Walked> {
+  const orch = p.orchestrator(owner);
+  const idle = o.idleWalks ?? 3;
+  let still = 0;
+  let last = await pulse(p, d.client);
+  for (let skipped = 0; ;) {
+    const w = await orch.runClient({ client: d.client, period: d.period });
+    if (!w.ok) return { waiting: [], bound: false, refused: w.message };
+    noteWalk(p.folder, { at: new Date().toISOString(),
+      ran: w.walk.ran.length, stopped: w.walk.stopped.length,
+      waiting: w.walk.waiting.map((s) => `${s.kind} ${s.artifact} v${
+        s.version}`), boundReached: w.walk.boundReached,
+      skipped: w.walk.skipped });
+    if (w.walk.skipped) {
+      // a walk that was cut off still holds the client for a moment
+      if ((skipped += 1) > 8) return { waiting: [], bound: false,
+        refused: "another walk still holds this client" };
+      await new Promise((r) => setTimeout(r, 1000));
+      continue;
+    }
+    if (w.walk.boundReached) return { waiting: w.walk.waiting,
+      bound: true };
+    const now = await pulse(p, d.client);
+    still = now === last ? still + 1 : 0;
+    last = now;
+    if (w.walk.ran.length === 0 || still >= idle) {
+      return { waiting: w.walk.waiting, bound: false };
+    }
+  }
+}
+
+/** Drives one client until it waits for a person with nothing on file
+ * to answer, or a bound is reached. Safe to stop and start again. */
+export async function drive(p: Pilot, d: Decisions,
+  o: DriveOptions = {}): Promise<Stop> {
+  const log = o.log ?? (() => undefined);
+  const seeded = await seedClient(p, d);
+  if (!seeded.ok) return refused(seeded.message);
+  const sessionOf = sessions(p, d);
+  const intake = await enterIntake(p, d, sessionOf);
+  if (!intake.ok) return refused(`the intake did not go in: ${
+    intake.message}`);
+  const owner = `pilot-${d.client}`;
+  let waiting: MarketingStep[] = [];
+  for (let round = 0; round < (o.rounds ?? 60); round += 1) {
+    const w = await walkOnce(p, d, owner, o);
+    if (w.refused) return refused(w.refused);
+    waiting = w.waiting;
+    log(`walk ${round + 1}: ${waiting.length} waiting`);
+    if (w.bound) return await stop(p, d, "bound", waiting, sessionOf,
+      ["The walk reached its bound before every open step was taken."]);
+    const e = await enterDecisions(p, d, sessionOf, waiting);
+    for (const x of e.entered) log(`entered ${x.id}: ${x.result}`);
+    if (e.entered.length === 0) {
+      const notes = e.pending.map((x) => `The decision "${x.id}" on file`
+        + ` cannot go in now: ${x.message}`);
+      return await stop(p, d, "waiting", waiting, sessionOf, notes);
+    }
+  }
+  return await stop(p, d, "stuck", waiting, sessionOf,
+    ["The rounds ran out while decisions kept going in."]);
+}
+
+const refused = (m: string): Stop => ({ state: "refused", waiting: [],
+  lines: [m] });
+
+async function stop(p: Pilot, d: Decisions, state: Stop["state"],
+  waiting: MarketingStep[], sessionOf: SessionOf, notes: string[]):
+  Promise<Stop> {
+  const lines: string[] = [];
+  for (const s of waiting) lines.push(await describeStep(p, d, s));
+  const owner = Object.keys(d.people).find((k) =>
+    d.people[k]?.role === "client-owner");
+  const s = owner ? sessionOf(owner) : undefined;
+  if (s) lines.push(...await describeActions(p, d, s));
+  if (lines.length === 0 && state === "waiting") {
+    lines.push("Nothing is open: every step has been taken.");
+  }
+  return { state, waiting, lines: [...lines, ...notes] };
+}
