@@ -18,7 +18,10 @@ longer [S19]. Your accounts are smaller; use the logic, not the numbers.
 Five dimensions, each scored 0 to 20 with evidence:
 
 1. **Results against target** (20): 20 ahead of plan, 14 on track, 8 behind
-   within 20 percent, 0 behind more than 20 percent or not measured.
+   within 20 percent, 0 behind more than 20 percent or not measured. Tie-break:
+   score the primary goal metric. If it is on track and the cost target is met,
+   score 14 even when a secondary goal is behind (name that goal in the plan).
+   If the primary goal is behind but the cost target is met, score 10.
 2. **Relationship** (20): sponsor access, number of active contacts, meeting
    attendance, tone. 20 means two engaged senior contacts.
 3. **Responsiveness** (20): median approval time against the SLA and share of
@@ -29,7 +32,8 @@ Five dimensions, each scored 0 to 20 with evidence:
    rate 0 to 10 the likelihood to recommend; 9 to 10 are promoters, 0 to 6
    detractors, and the score is the percent of promoters minus detractors [S13].
    A single contact rating gives one data point; map it to 0 to 20 (10 = 20, 9 =
-   18, 8 = 12, 7 = 8, below 7 = 0 to 4).
+   18, 8 = 12, 7 = 8, below 7 = 0 to 4). With no fresh pulse this month, carry
+   the last score forward and mark it stale; never drop it to zero.
 
 Bands: 80 to 100 green; 60 to 79 amber; below 60 red. Add a margin check: if the
 account earns below target margin for three months, flag it regardless of

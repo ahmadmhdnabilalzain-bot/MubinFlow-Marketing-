@@ -57,7 +57,7 @@ move decisions to email or the project tool the same day.
   for their week and service hours, and record it in the account record.
 - Islamic public holidays follow moon sighting [S28]. For 2027, published
   estimates put Ramadan from about 8 February, Eid al-Fitr about 9 or 10 March,
-  and Eid al-Adha about 16 to 18 May; the dates are provisional until announced
+  and Eid al-Adha about 16 or 17 May; the dates are provisional until announced
   [S27]. Do not fix client deadlines on these dates; plan the week before and
   after as uncertain.
 - During Ramadan private-sector working hours are reduced by two hours a day
@@ -121,6 +121,7 @@ confirm with the regulator or counsel before acting.
 Healthcare, financial, legal and other regulated clients need claim approvals
 with their own lead times; see
 [industry playbooks](../industry-playbooks/SKILL.md) and
-[compliance](../compliance/SKILL.md). Build those days into the plan and the
-approval SLA. The medical director, not the day-to-day contact, approves medical
-claims.
+[compliance](../compliance/SKILL.md). Ask the client in writing for the
+regulator reference and the approval lead time; do not guess either. Build those
+days into the plan and the approval SLA. The medical director, not the
+day-to-day contact, approves medical claims.

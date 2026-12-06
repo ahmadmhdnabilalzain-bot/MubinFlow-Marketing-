@@ -78,8 +78,7 @@ Post-dated cheques are a normal UAE way to secure payment.
 
 Never mix a payment chase with a complaint about results in the same message.
 Never stop work without telling the client first in writing. Escalate at 60 days
-overdue (see
-[Escalation playbook](../playbooks/escalation-talks.md)).
+overdue (see [Escalation playbook](../playbooks/escalation-talks.md)).
 
 ## Common causes of late payment
 

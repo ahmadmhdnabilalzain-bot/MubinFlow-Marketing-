@@ -31,14 +31,20 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
    ([template](../templates/account-plan.md)): goals, health, risks, stakeholder
    changes, growth options, next actions. Done when the Managing Director has
    signed it off (they own its sign-off).
-5. **Run the quarterly business review** (QBR): 60 minutes with the economic
-   buyer; results against goals; what we learned; what we recommend next
-   quarter; investment needed; renewal outlook. Done when the buyer has approved
-   the next quarter's focus in writing.
+5. **Run the quarterly business review** (QBR): 60 minutes. Attendees: the
+   economic buyer, the day-to-day contact, the Account Manager and the Managing
+   Director; the Performance Lead joins for results. Three slides: (1) results
+   against each goal, with status and cause; (2) what we learned and the plan
+   for next quarter, with cost and expected range; (3) the decisions needed and
+   the renewal outlook. Pre-read one page, sent three days before. Done when the
+   buyer has approved the next quarter's focus in writing.
 6. **Spot upsell triggers** and test the fit: a goal met early, a new product or
-   branch, a budget increase, a channel gap that blocks the goal. Offer growth
-   only when the current work is on track [judgment]. Done when each proposal
-   states the business case in the client's goal metric.
+   branch, a budget increase, a channel gap that blocks the goal. Numeric
+   triggers [judgment]: the primary goal at 100 percent or more of target for
+   two months running, or media budget raised by 20 percent or more, or a gap
+   that caps results. Stop rule: no upsell while the primary goal is below 90
+   percent of target or the health score is below 60; offer a diagnostic only.
+   Done when each proposal states the business case in the client's goal metric.
 7. **Prepare renewal 120 days ahead.** Book the review, collect the proof of
    results, agree the next-year scope, check payment history. Done when the
    renewal conversation has happened and an outcome is logged at least 60 days

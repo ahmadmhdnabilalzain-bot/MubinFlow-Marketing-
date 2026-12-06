@@ -31,6 +31,31 @@ One person can hold several roles. Map the people, not the titles.
    before it is final?"
 5. Record in the CRM and refresh monthly.
 
+## Two hard cases
+
+**The day-to-day contact is the blocker** (slow replies, rewrites, no access to
+the boss):
+1. Find the reason in one private conversation: fear of looking bad, workload,
+   or a threat to their role.
+2. Give them credit: put their name on wins and send them the update first.
+3. Cut their workload: a shorter pre-read, batched questions, one weekly
+   decision list.
+4. If the block persists after three weeks, ask them to introduce you to the
+   approver for the quarterly review; never go around them without telling them.
+5. Log it as a churn signal and raise it with the Managing Director.
+
+**The buyer is reachable only through a family member** (an assistant, a son, a
+brother):
+1. Treat the family member as a real stakeholder: ask their role, what the owner
+   expects them to report, and how they like to receive information.
+2. Send them a one-page summary written to be forwarded, in the owner's
+   preferred language.
+3. Ask the family member to arrange a short owner meeting each quarter, with the
+   Managing Director attending.
+4. Never ask the owner to decide through a third party on price or scope;
+   confirm those in writing with the owner, copied to the family member.
+5. Record the path in the stakeholder map and refresh it monthly.
+
 ## What each needs to hear
 
 - Economic buyer: results against the goal, money, risk, the one decision
