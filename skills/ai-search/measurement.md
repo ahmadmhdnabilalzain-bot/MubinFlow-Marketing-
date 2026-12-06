@@ -1,0 +1,72 @@
+# Measuring AI visibility
+
+Verified: 2026-12-06. No tool shows the full picture. Combine first-party
+reports, analytics and a fixed prompt set, and say what each cannot see.
+
+## First-party data
+
+- **Google Search Console, Generative AI performance report**: organic
+  impressions and clicks from Search generative AI features over time,
+  by page, device and country. It may not appear until the property has
+  enough impressions [S29]. The Insights report groups queries that led
+  to AI Overviews and AI Mode, and impression share shows how often AI
+  responses linked the site [S3].
+- **Bing Webmaster Tools, AI Performance** (public preview since
+  February 2026): total citations, average cited pages per day,
+  grounding queries (a sample) and page-level citation counts, across
+  Copilot, Bing summaries and select partners. It says nothing about
+  placement or rank, and shows no prompts [S28].
+- **Server and CDN logs**: bot visits by user agent; see
+  [crawlers](crawlers-and-access.md).
+
+## Referral traffic in analytics
+
+- Trade press reports that OpenAI added `utm_source=chatgpt.com` to
+  ChatGPT links in June 2026 and that in October 2026 tagging briefly
+  disappeared and was restored, with visits landing in direct
+  meanwhile; the report relays a social post, not an OpenAI notice
+  [S38]. So: create a channel group
+  for known AI referrers, and watch the direct channel for drift.
+- Other products differ and change; sample referrers monthly rather
+  than trusting a fixed list [judgment].
+- Many AI answers are read without a click. Pew found 8 per cent of
+  visits with an AI summary had a click on a result link, against 15
+  per cent without, and 1 per cent clicked a link in the summary (US,
+  900 adults, March 2025) [S25].
+  Expect fewer clicks and judge by conversions and brand demand.
+- Cloudflare reports AI Search referrals convert at three to five times
+  traditional search; vendor claim, unreplicated here [S23].
+
+## The prompt set
+
+1. Write 30 to 50 prompts: category questions, comparisons, "best X in
+   Dubai", brand questions, price and hours, in English and Arabic
+   [judgment].
+2. Run each weekly on the same products, from a UAE location, logged
+   out where possible. Record date, product, answer, brands named,
+   sources cited, accuracy.
+3. Score: mention rate (answers naming the brand), citation rate
+   (answers linking the site), accuracy (facts right), sentiment.
+4. Done when you have 4 weeks of runs: then report ranges, not single
+   numbers. Answers vary run to run [judgment].
+
+## What tools can and cannot show
+
+- Third-party trackers sample prompts from their own lists, and sell
+  scores no AI company publishes. Treat a "visibility score" as a
+  relative index inside that vendor, tier X [judgment].
+- Nothing shows true prompt volume. Bing shows sampled grounding
+  queries only [S28].
+
+## Report format
+
+Per month: Search Console AI impressions and clicks; Bing citations;
+AI referral sessions and conversions; prompt-set mention, citation and
+accuracy rates; actions taken; next test date. Add a line on what was
+not measurable.
+
+## Failure modes
+
+- Reading one screenshot as a trend.
+- Counting bot hits as audience.
+- Comparing tool scores across vendors.
