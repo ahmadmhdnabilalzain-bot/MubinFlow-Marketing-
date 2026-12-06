@@ -566,8 +566,9 @@ practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: X
-- supports: portal lists over 30,000 new and used cars from over 350
-  dealerships; dealer and showroom admin
+- supports: 24,431 cars in the search box on 2026-12-06; footer app
+  blurb claims 30,000 cars and 350 dealerships, not borne out; dealer
+  and showroom admin
 
 ## S116
 - title: Presidio: auto dealers enjoying new normal of higher profit era
@@ -825,3 +826,11 @@ practitioner or vendor.
 - retrieved: 2026-12-06
 - tier: P
 - supports: partner page; lists services; shows no commission rate
+## S123
+- title: Technical manual: managing delivery services through electronic platforms and smart applications
+- publisher: Roads and Transport Authority, Dubai
+- url: https://rta.ae/links/licensing/delivery-services-manual-en.pdf
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: delivery permit needs a trade licence or initial approval; activities include furniture delivery; no removals category named

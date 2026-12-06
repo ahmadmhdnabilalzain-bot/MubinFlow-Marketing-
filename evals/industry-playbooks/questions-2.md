@@ -124,25 +124,26 @@ four weeks out?
   blanket discount.
 - File: events-entertainment.md
 ### Q43
-Rimal's contribution before ads is AED 55.87 a first order, with a 34 per
-cent 90-day reorder rate. A Meta ad set brings new customers at AED 62
-each. Scale it?
+Rimal's contribution before ads is AED 53.59 an order, with a 34 per cent
+90-day reorder rate. A Meta ad set brings new customers at AED 62 each.
+Scale it?
 
-- Expected: It loses AED 6.13 on the first order but 90-day value is AED
-  74.9 (55.87 + 0.34 x 55.87), so it is positive only if reorders hold; the
-  margin over cost is about AED 12.9. Spending all the value earns nothing;
-  plan AED 45 to 56. Scale cautiously and track the reorder rate.
+- Expected: It loses AED 8.41 on the first order, but 90-day value is AED
+  71.8 (53.59 x 1.34), so it is positive by about AED 9.8 only if
+  reorders hold. Spending all the value earns nothing; plan AED 43 to 54.
+  Scale cautiously and track the reorder rate.
 - File: retail-and-online-stores.md
 
 ### Q44
 Rimal sells a AED 138 bag, 58 per cent margin. On a marketplace the referral
-fee is 9 per cent, fulfilment AED 5.5, packaging AED 4. Does an organic
-marketplace sale beat a paid own-store first order, and what is the catch?
+fee is 9 per cent, fulfilment AED 5.5, packaging AED 4. Compare an organic
+marketplace sale with a paid own-store first order costing AED 50 to win.
 
-- Expected: Marketplace contribution 80.04 - 12.42 - 5.5 - 4 = about AED 58;
-  own-store first order before ads is AED 55.87, less ad cost. So the
-  marketplace sale earns more, but the marketplace keeps the customer
-  record; keep subscriptions and bundles on the store.
+- Expected: Marketplace contribution 80.04 - 12.42 - 5.5 - 4 = about AED 58.
+  The own-store first order earns AED 53.59 before ads and AED 3.59 after
+  the AED 50 ad cost. The marketplace sale earns more now, but the own
+  store keeps the customer record and reorders; keep subscriptions and
+  bundles on the store.
 - File: retail-and-online-stores.md
 
 ### Q45
@@ -183,9 +184,10 @@ Daleel has 60 technicians at 4 jobs a day over 26 days and 92 per cent
 utilisation in July. Ads can book 600 extra jobs at AED 45 each. What do you
 do?
 
-- Expected: Capacity is 6,240 jobs; 8 per cent spare is about 499 jobs. Cap
-  spend near 499 x 45 = AED 22,500, defer about 100 enquiries to August and
-  move budget to contract renewals before April.
+- Expected: Capacity counts all jobs, contract visits included: 6,240; 8
+  per cent spare is about 499. Cap spend near 499 x 45 = AED 22,500, defer
+  about 100 enquiries to August and move budget to contract renewals
+  before April.
 - File: home-services.md
 ### Q49
 A Dubai school rated Good has a first-year fee of AED 45,000 and will

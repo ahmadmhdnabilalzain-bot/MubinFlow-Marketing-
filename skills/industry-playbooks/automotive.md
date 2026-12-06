@@ -35,8 +35,15 @@ Verified: 2026-12-06. No fixture client sits here.
 - Global search benchmark: automotive for sale CPC USD 2.27, CVR 6.01
   per cent, CPL USD 44.26; repair, service and parts CPC USD 4.35, CVR
   15.51 per cent, CPL USD 29.96 [S1]. Country and sample not stated by
-  the source. No UAE cost-per-lead benchmark with a stated sample was
-  found.
+  the source.
+- One UAE agency lists automotive CPC of USD 8.27 (AED 30.38) from its
+  own UAE campaigns over 14 years, sample size not stated, with
+  conversion 6.21 per cent [S164]. That CPC is 3.6 times the global
+  list's (8.27 / 2.27). Read as an enquiry, AED 30.38 / 0.0621 = AED
+  489, five times the AED 96 ceiling below, so search alone cannot
+  meet the ceiling; the portals, WhatsApp and retargeting must carry
+  part of it, or the conversion is defined as something looser
+  [judgment].
 
 ## Named players and what they do to the funnel
 
@@ -45,8 +52,11 @@ Verified: 2026-12-06. No fixture client sits here.
   Consequence: buyers expect negotiation and doubt condition; a
   dealer wins on inspection report and warranty, not on price alone.
 - YallaMotor and DubiCars: portals taking dealer and private
-  listings. DubiCars states over 30,000 cars from over 350
-  dealerships and offers dealership and showroom admin [S115].
+  listings. On 2026-12-06 its search box counted 24,431 cars, no
+  dealership count was shown beside it, and an app blurb in its footer
+  still says more than 30,000 cars and over 350 dealerships, so quote
+  the live count only; it offers dealership and showroom admin
+  [S115].
   Consequence: a feed-fed dealer stock list sits beside hundreds of
   rivals; the listing is the ad, so photos, price and reply time
   decide the lead. Listing fees and plans were not readable on pages
@@ -61,7 +71,9 @@ Verified: 2026-12-06. No fixture client sits here.
 
 ## How each business makes money, and what that allows per lead
 
-Figures below are assumptions for arithmetic [judgment]; replace them
+Figures below are assumptions for arithmetic [judgment], net of VAT
+(if a quoted price includes 5 per cent VAT, divide by 1.05; the rate is
+in [uae-market](../uae-market/SKILL.md), file `money.md`); replace them
 with the client's CRM and ledger.
 
 - New-car dealer: front-end margin on the car, finance and insurance
@@ -129,16 +141,25 @@ with the client's CRM and ledger.
 ## Regulatory flags
 
 - Price and finance claims, vehicle history claims and warranties; rental
-  deposit terms. See [compliance](../compliance/SKILL.md).
+  deposit terms. See [compliance](../compliance/SKILL.md), file
+  `consumer-protection.md`.
+- Vehicle-history, accident-free and "certified" claims: keep the
+  inspection report or certificate on file and name its issuer, year and
+  scope; same file, section on misleading advertising
+  (`consumer-protection.md`).
 - Finance and insurance offers are financial promotion: see
   [financial promotion](../compliance/SKILL.md), file
-  `financial-promotion.md`. The federal regulator is the Central Bank of
+  `financial-promotion.md` (and `financial-promotion-regimes.md`).
+  The federal regulator is the Central Bank of
   the UAE [unverified, page not opened for this file].
 - Consumer-protection authority: Dubai DET, Abu Dhabi ADDED
-  [unverified]; ADDED licenses through TAMM [S119]. Vehicle dealer and
-  rental permits sit with the transport authority of each emirate
-  (Dubai RTA; Abu Dhabi's transport department) [unverified]; Sharjah
-  and the northern emirates: no difference found, not checked.
+  [unverified: the DET page refused automated access on 2026-12-06];
+  ADDED licenses through TAMM [S119]. Dealer and rental permits: the
+  RTA documents opened (delivery services, commercial vehicles) do not
+  cover dealers or rental firms, so the permit body is [unverified] in
+  Dubai, Abu Dhabi and Sharjah; ask the client for its licence and
+  activity. Portal plans: DubiCars and Dubizzle pages opened publish no
+  dealer fees; YallaMotor and Dubizzle's dealer page refused access.
 - Influencer test-drive posts need the advertiser permit [S7].
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
