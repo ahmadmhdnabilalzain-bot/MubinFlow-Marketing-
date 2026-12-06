@@ -16,7 +16,8 @@ reports, analytics and a fixed prompt set, and say what each cannot see.
   grounding queries (a sample) and page-level citation counts, across
   Copilot, Bing summaries and select partners. It says nothing about
   placement or rank, and shows no prompts [S28].
-- **Server and CDN logs**: bot visits by user agent ([crawlers](crawlers-and-access.md)).
+- **Server and CDN logs**: bot visits by user agent; see
+  [crawlers](crawlers-and-access.md).
 
 ## Referral traffic in analytics
 

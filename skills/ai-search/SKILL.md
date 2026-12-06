@@ -61,7 +61,7 @@ page before telling a client to act on it.
   planning digital PR, reviews or directory work aimed at AI answers.
 - [Shopping and local](shopping-and-local.md): read when a client sells
   products or serves a local area.
-- [Agent readiness](agent-readiness.md): read when a client wants AI
+- [Agent readiness](ai-agent-readiness.md): read when a client wants AI
   agents to book, buy or query them, or asks about MCP or agent
   commerce protocols.
 - [Measurement](measurement.md): read when setting up analytics, prompt

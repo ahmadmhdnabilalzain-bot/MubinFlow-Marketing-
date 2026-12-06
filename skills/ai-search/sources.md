@@ -10,16 +10,16 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: OAI-SearchBot, GPTBot, ChatGPT-User, OAI-AdsBot roles; robots.txt independence; 24-hour adjustment
+- supports: OpenAI bot roles; settings independent; 24-hour adjustment
 
 ## S2
-- title: Does Anthropic crawl data from the web, and how can site owners block the crawler?
+- title: Does Anthropic crawl the web, and how can site owners block it?
 - publisher: Anthropic Help Center
 - url: https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
 - published: 2026-11-04
 - retrieved: 2026-12-06
 - tier: P
-- supports: ClaudeBot, Claude-User, Claude-SearchBot roles; training preference signal; IP blocking caveat
+- supports: Anthropic bot roles; training preference signal; IP blocking caveat
 
 ## S3
 - title: Optimizing your website for generative AI features on Google Search
@@ -28,7 +28,7 @@ S reputable secondary, X practitioner or vendor.
 - published: 2026-12-02
 - retrieved: 2026-12-06
 - tier: P
-- supports: RAG and query fan-out; llms.txt and chunking not needed; eligibility; Search Console reports; AEO and GEO position
+- supports: grounding, fan-out; llms.txt not needed; eligibility; reports
 
 ## S4
 - title: Control how your content is used for generative AI at Google
@@ -37,7 +37,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: training versus grounding; Google-Extended; Search generative AI control; nosnippet controls
+- supports: training v grounding; Google-Extended; AI control; snippets
 
 ## S5
 - title: Attribution and factuality in Search generative AI features
@@ -46,7 +46,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: how Google picks and links sources; checks; reporting wrong attribution
+- supports: how Google picks and links sources; checks; reporting errors
 
 ## S6
 - title: Help ensure cloud browser access to your site
@@ -82,7 +82,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: Googlebot tokens; GoogleOther; Google-Extended listed; robots.txt obeyed
+- supports: Googlebot tokens; GoogleOther; robots.txt obeyed
 
 ## S10
 - title: List of Google user-triggered fetchers
@@ -91,7 +91,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: Google-Agent; user-triggered fetchers generally ignore robots.txt; Web Bot Auth experiment
+- supports: Google-Agent; user fetchers ignore robots.txt; Web Bot Auth
 
 ## S11
 - title: Overview of the Google-Extended token
@@ -112,7 +112,7 @@ S reputable secondary, X practitioner or vendor.
 - supports: shared training signal in robots.txt; Google plans support
 
 ## S13
-- title: Machine-Readable Training Preference Signal (draft-kelley-aipref-training-preference-signal-01)
+- title: Machine-Readable Training Preference Signal (aipref draft 01)
 - publisher: IETF Datatracker
 - url: https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/
 - published: 2026
@@ -127,7 +127,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: PerplexityBot and Perplexity-User roles; WAF allowlisting; 24-hour adjustment
+- supports: Perplexity bot roles; WAF allowlisting; 24-hour adjustment
 
 ## S15
 - title: About Applebot
@@ -190,7 +190,7 @@ S reputable secondary, X practitioner or vendor.
 - published: 2026-07
 - retrieved: 2026-12-06
 - tier: S
-- supports: 584,107 llms.txt files; no crawler obliged to read; prompt injections seen
+- supports: 584,107 llms.txt files; no crawler obliged to read; injections seen
 
 ## S22
 - title: Giving users choice with Cloudflare's new Content Signals Policy
@@ -202,25 +202,25 @@ S reputable secondary, X practitioner or vendor.
 - supports: search, ai-input, ai-train content signals; vendor of the service
 
 ## S23
-- title: Have it both ways: stay discoverable in search while disallowing AI training
+- title: Have it both ways: stay discoverable while disallowing AI training
 - publisher: Cloudflare blog
 - url: https://blog.cloudflare.com/accountable-mixed-use-ai-crawlers/
 - published: 2026-09-15
 - retrieved: 2026-12-06
 - tier: X
-- supports: mixed-use crawlers; share of sites blocking; Bing training signal due 2027; vendor
+- supports: mixed-use crawlers; sites blocking training; Bing signal due 2027
 
 ## S24
-- title: The crawl-to-click gap: Cloudflare data on AI bots, training, and referrals
+- title: The crawl-to-click gap: Cloudflare data on AI bots and referrals
 - publisher: Cloudflare blog
 - url: https://blog.cloudflare.com/crawlers-click-ai-bots-training/
 - published: 2025-08-29
 - retrieved: 2026-12-06
 - tier: X
-- supports: 80 per cent of AI crawling is training; crawl-to-refer ratios; vendor data
+- supports: 80 per cent of AI crawling is training; crawl-to-refer ratios
 
 ## S25
-- title: Google users are less likely to click on links when an AI summary appears
+- title: Google users less likely to click links when an AI summary appears
 - publisher: Pew Research Center
 - url: https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
 - published: 2025-07-22
@@ -235,16 +235,16 @@ S reputable secondary, X practitioner or vendor.
 - published: 2023-11
 - retrieved: 2026-12-06
 - tier: S
-- supports: tested tactics; up to 40 per cent visibility gain; keyword stuffing did not help
+- supports: tested tactics; up to 40 per cent gain; keyword stuffing failed
 
 ## S27
-- title: An Analysis of AI Overview Brand Visibility Factors (75K Brands Studied)
+- title: AI Overview Brand Visibility Factors (75K Brands Studied)
 - publisher: Ahrefs blog
 - url: https://ahrefs.com/blog/ai-overview-brand-correlation/
 - published: 2026
 - retrieved: 2026-12-06
 - tier: X
-- supports: web mentions correlation 0.664 versus backlinks 0.218; correlation only; vendor
+- supports: web mentions correlation 0.664, backlinks 0.218; correlation only
 
 ## S28
 - title: Introducing AI Performance in Bing Webmaster Tools Public Preview
@@ -352,7 +352,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: AI Mode in Modern Standard Arabic; 38 new languages; English AI Mode in MENA
+- supports: AI Mode in Modern Standard Arabic; 38 new languages; MENA launch
 
 ## S40
 - title: ChatGPT search

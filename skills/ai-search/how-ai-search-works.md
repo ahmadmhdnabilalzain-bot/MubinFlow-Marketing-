@@ -59,7 +59,7 @@ Two things are separate and must not be mixed up:
   Apple uses Applebot-crawled data to add context and cite sources
   [S15]; Meta runs Meta-WebIndexer to improve AI search quality [S16].
 - **Agents** act for a user: they read pages, click and fill forms
-  [S6][S35]. See [agent readiness](agent-readiness.md).
+  [S6][S35]. See [agent readiness](ai-agent-readiness.md).
 
 ## When results are bad, check in this order
 
