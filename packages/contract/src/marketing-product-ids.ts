@@ -116,10 +116,12 @@ export const MarketingAdPlatformId = z.enum([
 ]);
 export type MarketingAdPlatformId = z.infer<typeof MarketingAdPlatformId>;
 
-/** One kind of paid call inside a piece. */
+/** One kind of call inside a piece; `render` is made by the studio
+ * and is never bought, so it costs nothing and has no attempt limit
+ * of 4k. */
 export const MarketingMediaStep = z.enum([
   "generate", "edit", "extend", "upscale", "repair", "test-line",
-  "train-reference",
+  "train-reference", "render",
 ]);
 export type MarketingMediaStep = z.infer<typeof MarketingMediaStep>;
 

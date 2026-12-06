@@ -12,6 +12,7 @@ import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
 import { marketingReadView } from "./orchestrator-facts";
+import { marketingCiteCheck } from "./toolhost-cite";
 import {
   marketingAuditMove, marketingMoveFacts, marketingMoveStored,
   marketingMajorOf,
@@ -99,7 +100,7 @@ function identityOf(env: MarketingToolEnv) {
  * review, through the status machine. */
 export async function marketingToolSubmit(env: MarketingToolEnv,
   i: Submit): Promise<MarketingToolAnswer> {
-  const early = submitDoor(env, i);
+  const early = submitDoor(env, i) ?? await marketingCiteCheck(env, i);
   if (early) return early;
   const { ports, run } = env;
   const r = await ports.store.transaction(run.client,

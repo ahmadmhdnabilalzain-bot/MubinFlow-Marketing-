@@ -29,6 +29,7 @@ export function marketingPeopleOff(): MarketingPeople {
 export function marketingMediaOff(): MarketingMedia {
   return {
     analyse: async () => no(), render: async () => no(),
+    renderPiece: async () => no(),
     estimate: async () => no(), generate: async () => no(),
   };
 }

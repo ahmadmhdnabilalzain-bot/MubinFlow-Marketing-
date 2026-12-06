@@ -10,6 +10,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { MarketingHash } from "./marketing-product-ids";
 
 const REQUIRED_REFS = ["creative-brief", "creative-direction",
   "brand-guidelines"];
@@ -20,6 +21,8 @@ const File = z.strictObject({
   mediaType: z.enum(["image", "carousel", "video", "thumbnail", "layout",
     "document"]),
   ratioSize: text(1, 80),
+  /** The hash of a file the host rendered for the piece, if it was. */
+  fileHash: MarketingHash.optional(),
 });
 
 const Summary = marketingSection({
