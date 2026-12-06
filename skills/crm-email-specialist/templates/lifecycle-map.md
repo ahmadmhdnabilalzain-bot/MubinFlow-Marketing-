@@ -1,88 +1,88 @@
+# Template: lifecycle-map
+
+Artifact `lifecycle-map`, produced by this role and signed off by the
+performance lead. One map per client, versioned, reviewed every quarter
+or after any change of offer, channel or CRM. The block below is the
+whole structure; an example repeats its headings exactly. The copywriter
+reads triggers, segments and timing, the graphic designer reads the
+flows and channels, the marketing analyst reads data and tracking.
+
+```
 # Lifecycle map (`lifecycle-map`)
 
-- Client: <client>
+- Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `crm-email-specialist`
-- Status: draft | in review | changes requested | signed off |
-  released | superseded
+- Status: draft | in review | changes requested | signed off | released
 - Built from: `marketing-strategy` v<n>, `measurement-plan` v<n>,
-  `access-checklist` v<n>
-- Sign-off: `performance-lead`, <date>
-- Release: <who>, <date>, level <n> | standing release <name>
+  `access-checklist` v<n>; then exports in plain words
+- Sign-off: `performance-lead`, <YYYY-MM-DD>
+- Release: <who>, <YYYY-MM-DD>, level <n> | standing release <name>
 
-One map per client, versioned, reviewed every quarter or after any
-change of offer, channel or CRM. Fields in angle brackets are filled
-by the author; every other line says what a senior writes there.
+## Scope
+- Business model: one of e-commerce, lead generation, B2B, blend.
+- Goal: the one number this map serves, copied from `marketing-strategy`.
+- Sendable list: contacts with consent on record, not suppressed, with
+  the count, the definition and the date counted.
+- Today: what runs now, in one line.
 
-## 1. Scope
+## Stages
+| Stage | Entry | Exit | Size |
+|---|---|---|---|
+- One row per stage: the client's own word, the event or field that
+  enters and exits it (with a time-out), and a contact count.
+- Owner: the agent id or role that owns each stage's movement.
 
-- Business model: e-commerce, lead generation, B2B, or mixed. Pick the
-  model in [lifecycle models](../frameworks/lifecycle-models.md).
-- Goal and the one number it serves (revenue, booked jobs, qualified
-  leads). Copy it from `marketing-strategy`; never invent a target.
+## Flows
+| Flow | Trigger | Steps | Goal |
+|---|---|---|---|
+- One row per flow: id and name; the exact event and source system;
+  number and channel of steps; the goal event.
+- Suppression and priority: who never receives it and which flow wins.
+- Release gate: audience size above which a person releases the send.
+- Standing release: audience, trigger, hours, frequency cap, stop rules,
+  owner and end date (YYYY-MM-DD), for flows a person signs once.
+- Back-fill: whether existing contacts enter at launch, and the batch size.
 
-## 2. Stages
+## Timing and frequency
+- Delays: per flow, in hours or days from the trigger.
+- Send hours: the window in Gulf time, per channel.
+- Frequency cap: messages a week per contact, flows included.
+- Calendar: Ramadan, Eid, month end and peaks that move the timing.
 
-One row per stage. Columns, each one line:
+## Segments
+- One line per segment: name, rule in field operators, the decision it
+  changes, refresh cadence and minimum size for a test.
 
-- Stage name and definition in the client's words.
-- Entry rule: the event or field value that moves a contact in.
-- Exit rule: what moves them out, including a time-out.
-- Owner: marketing, sales or service.
-- Size today: count of contacts, with the date counted.
+## Lead scoring
+- Fit: criteria with points, total 20.
+- Engagement: criteria with points and the decay rule.
+- Thresholds and routing: bands, the action for each, and the owner.
+- First-touch rule: minutes to first human contact, in working hours.
+- Review: date (YYYY-MM-DD) and the won and lost data used.
+- Write "Not applicable:" and why when the model has no lead stage.
 
-A stage with no exit rule is a defect: contacts pile up and fatigue.
+## Channels and consent
+- One line per channel: opt-in source and wording version, record
+  location, sender identity, hours, cap, and the hand-over rule.
 
-## 3. Flows
-
-One block per flow. Fields:
-
-- Flow id and name; stage served.
-- Trigger: the exact event, its source system and its delay.
-- Entry filter and suppression: who must never receive it (open
-  support case, bought in the last N days, in another flow).
-- Steps: channel, delay, message purpose, exit condition per step.
-- Goal event and attribution window; the owner of the result.
-- Release gate: list size above which a person approves the send.
-- Status: planned, built, live, paused; link to the build sheet.
-
-## 4. Segments
-
-- Segment name, rule written as field operators, refresh cadence.
-- Why it exists: the decision it changes. Cut segments that change none.
-- Minimum size for a test; below it, no split testing.
-
-## 5. Lead scoring (lead-gen and B2B only)
-
-- Fit criteria and points; engagement criteria and points; decay.
-- Threshold for marketing-qualified, routing rule, response-time rule.
-- Review date for the weights, with the won/lost data used.
-
-## 6. Channels and consent
-
-- Per channel: opt-in source, wording, record location, sender
-  identity, quiet hours, frequency cap.
-- WhatsApp: template categories used; service-window handling;
-  hand-over rule to a person.
-
-## 7. Data and tracking
-
-- Fields created or used; lead-source values; UTM carried into CRM.
-- Events needed from the site, store or call tracking.
-- Offline outcomes sent back to ad platforms and how.
+## Data and tracking
+- Fields: created or used, with the consent fields per channel.
+- Lead source and UTM: values per the measurement pack.
+- Events: each event needed, from which system.
+- Ad feedback: outcomes sent to ad platforms, or "Not applicable:".
 
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-| Each risk with its detection signal and fallback | <name> | <date> |
-| Each unknown the client must answer | <person> | <date> |
-| Weights review date, with the won and lost data used | <name> | <date> |
-
-Checks attached: [flow go-live](../checklists/flow-go-live.md) result.
 
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `copywriter` | Write each flow message by purpose | <date> |
-| `graphic-designer` | Design the templates the flows need | <date> |
-| `marketing-analyst` | Wire events and the KPI map | <date> |
+| `copywriter` | | |
+| `graphic-designer` | | |
+| `marketing-analyst` | | |
+```
+
+Checks attached to the sign-off request: the
+[flow go-live](../checklists/flow-go-live.md) result.

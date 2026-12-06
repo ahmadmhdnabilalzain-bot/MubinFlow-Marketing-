@@ -30,8 +30,12 @@ access).
    until seven consecutive days below it [S2]. Read Postmaster Tools
    spam rate, reputation and compliance dashboards weekly; data lags up
    to 24 hours [S9]. Done when a named weekly check exists.
-5. Honour unsubscribes within two days at most [S3]; Google's FAQ
-   recommends 48 hours [S2]. Set the platform to act at once.
+5. Honour unsubscribes at once. Mailbox providers set two days as the
+   limit [S3]; Google's FAQ recommends 48 hours [S2]. The UAE working
+   rule is to act at once and within 24 hours at most [judgment]; see
+   the electronic marketing file of the
+   [compliance](../../compliance/SKILL.md) pack. Set the platform to act
+   at once; processing one is a protective action, never delayed.
 6. Warm up any new domain or IP. Start with the most engaged contacts
    (clicked in 90 days), send 500 to 1,000 on day one, and grow volume
    by about 50 per cent a day while complaints stay below 0.10 per cent

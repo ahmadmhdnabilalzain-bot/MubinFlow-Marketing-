@@ -30,9 +30,12 @@ suppression lists, `lifecycle-map`.
    a one-step "unsubscribe from all". Done when a test contact can change
    each choice and the CRM reflects it within minutes.
 5. Make unsubscribe instant and universal: process within the platform
-   at once (bulk senders must honour within two days at most [S3][S2]),
-   and sync across tools, including the WhatsApp provider and SMS
-   gateway. Done when an unsubscribe in one tool suppresses the contact
+   at once. Mailbox providers set two days as the limit [S3][S2]; the UAE
+   working rule is at once and within 24 hours at most [judgment]
+   (compliance pack, electronic marketing file,
+   [compliance](../../compliance/SKILL.md)). Sync across tools, including
+   the WhatsApp provider and SMS gateway. Processing one is a protective
+   action, never delayed. Done when an unsubscribe in one tool suppresses the contact
    in the other two within one hour.
 6. Run a suppression master: a single list of opt-outs, complaints,
    hard bounces and erasure requests, imported into every tool before
