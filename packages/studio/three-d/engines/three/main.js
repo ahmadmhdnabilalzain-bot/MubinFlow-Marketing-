@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { build } from "/engine/scene.js";
 import { finish } from "/engine/post.js";
 import { sampler, disc } from "/engine/sampling.js";
+import { hookAO, makeAO, neutralHook } from "/engine/ao.js";
 
 let S = null;
 
@@ -49,6 +50,14 @@ async function load(job, tracks, texBase, tracksIn) {
   const acc = new THREE.WebGLRenderTarget(W, H, { ...opts,
     depthBuffer: false });
   const world = await build(job, renderer, texBase);
+  const cs = job.shot.render.contactShadow;
+  const ao = cs ? makeAO(W, H, cs) : null;
+  const hook = ao ? ao.hook : neutralHook();
+  world.scene.traverse((o) => {
+    for (const m of [].concat(o.material ?? [])) {
+      if (m.isMeshPhysicalMaterial) hookAO(m, hook);
+    }
+  });
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2),
     new THREE.ShaderMaterial({
       uniforms: { map: { value: rt.texture }, w: { value: 1 } },
@@ -62,7 +71,7 @@ async function load(job, tracks, texBase, tracksIn) {
     }));
   const cam = new THREE.PerspectiveCamera(job.shot.camera.fov, W / H, 1, 3000);
   S = { job, tracks: { ...tracks, ...job.kinematic }, renderer, rt, acc,
-    world, quad, cam, qscene: new THREE.Scene(), W, H,
+    world, ao, quad, cam, qscene: new THREE.Scene(), W, H,
     ortho: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), tracksIn };
   S.qscene.add(quad);
   const gl2 = renderer.getContext();
@@ -75,9 +84,11 @@ function lensCamera(f, u, shot, rand, plain) {
   const c = shot.camera;
   const [p0, p1, t] = rowAt(job.cameraPosition, f + 1);
   const p = lerp3(p0, p1, t);
+  const [l0, l1] = rowAt(job.cameraLookAt, f + 1);
+  const [q0, q1] = rowAt(job.cameraFocus, f + 1);
   cam.position.set(...p);
   cam.up.set(0, 1, 0);
-  cam.lookAt(...c.lookAt);
+  cam.lookAt(...lerp3(l0, l1, t));
   cam.updateMatrixWorld();
   cam.clearViewOffset();
   const jx = u[1] - 0.5, jy = u[2] - 0.5;
@@ -85,7 +96,7 @@ function lensCamera(f, u, shot, rand, plain) {
   if (c.dof && !plain) {
     const fwd = new THREE.Vector3();
     cam.getWorldDirection(fwd);
-    const fd = new THREE.Vector3(...c.dof.focus).sub(cam.position).dot(fwd);
+    const fd = new THREE.Vector3(...lerp3(q0, q1, t)).sub(cam.position).dot(fwd);
     const target = cam.position.clone().addScaledVector(fwd, fd);
     const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0);
     const up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
@@ -109,7 +120,7 @@ function lightsAt(f, u) {
         new THREE.Vector3(0, 1, 0)).normalize();
       const up = new THREE.Vector3().crossVectors(r, dir);
       p.addScaledVector(r, (u[5] - 0.5) * l.size)
-        .addScaledVector(up, (u[6] - 0.5) * l.size);
+        .addScaledVector(up, (u[6] - 0.5) * (l.sizeY ?? l.size));
     }
     L.position.copy(p);
   });
@@ -154,6 +165,12 @@ function frame(n, minPasses) {
     for (const it of world.items) place(it, S.tracks, f);
     lensCamera(f, u, shot);
     lightsAt(f, u);
+    if (S.ao) S.ao.hook.k.value = 0;
+    world.mirror?.update(renderer, world.scene, S.cam, u[1]);
+    if (S.ao) {
+      S.ao.hook.k.value = 1;
+      S.ao.run(renderer, world.scene, S.cam, u[0] + s);
+    }
     renderer.setRenderTarget(rt);
     renderer.setClearColor(0x000000, 0);
     renderer.clear();

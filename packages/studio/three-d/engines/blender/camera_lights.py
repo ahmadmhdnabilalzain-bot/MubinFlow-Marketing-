@@ -40,16 +40,21 @@ def add_camera(job, fps):
     bpy.context.scene.collection.objects.link(ob)
     bpy.context.scene.camera = ob
     target = empty("look", c["lookAt"])
+    key_path(target, job["cameraLookAt"], 0)
     con = ob.constraints.new("TRACK_TO")
     con.target, con.track_axis, con.up_axis = target, "TRACK_NEGATIVE_Z", "UP_Y"
     key_path(ob, job["cameraPosition"], 0)
     d = c.get("dof")
     if d:
         focus = empty("focus", d["focus"])
+        key_path(focus, job["cameraFocus"], 0)
         cam.dof.use_dof = True
         cam.dof.focus_object = focus
-        # Lens radius r (cm) -> f-number: N = focal / (2 r), same units.
-        cam.dof.aperture_fstop = cam.lens / (2 * d["aperture"] * 10)
+        # Lens radius r (cm) -> f-number N = focal / (2 r). Cycles takes
+        # the focal length in mm as metres * 1e-3 of a Blender unit and
+        # ignores the scene's unit scale, so one unit (here 1 cm) is
+        # right when N = lens * 1e-3 / (2 r); measured on an edge.
+        cam.dof.aperture_fstop = cam.lens * 1e-3 / (2 * d["aperture"])
     return ob
 
 
@@ -63,8 +68,10 @@ def add_lights(job):
         t = l["target"]
         dist = sum((a - b) ** 2 for a, b in zip(p, t)) ** 0.5
         if l["kind"] == "area":
-            ld.shape = "SQUARE"
+            ld.shape = "RECTANGLE" if l.get("sizeY") else "SQUARE"
             ld.size = l["size"]
+            if l.get("sizeY"):
+                ld.size_y = l["sizeY"]
             ld.energy = l["intensity"] * dist * dist * AREA_K
         elif l["kind"] == "directional":
             ld.energy = l["intensity"] * 3.1416

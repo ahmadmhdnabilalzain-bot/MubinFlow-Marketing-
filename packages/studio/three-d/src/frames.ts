@@ -79,3 +79,18 @@ export const alphaAt = (f: Frame, x: number, y: number) =>
 /** Hash of the decoded RGBA pixels (PNG bytes can differ in metadata). */
 export const hashPixels = (file: string) =>
   createHash("sha256").update(readFrame(file).data).digest("hex");
+
+/** Mean squared Laplacian in a box: high in focus, low when blurred. */
+export function sharpness(f: Frame, box: { x0: number; y0: number;
+  x1: number; y1: number }): number {
+  const l = luma(f), w = f.width;
+  let s = 0, n = 0;
+  for (let y = Math.max(1, box.y0); y < Math.min(f.height - 1, box.y1); y++) {
+    for (let x = Math.max(1, box.x0); x < Math.min(w - 1, box.x1); x++) {
+      const v = 4 * l[y * w + x]! - l[y * w + x - 1]! - l[y * w + x + 1]!
+        - l[(y - 1) * w + x]! - l[(y + 1) * w + x]!;
+      s += v * v; n++;
+    }
+  }
+  return n ? s / n : 0;
+}
