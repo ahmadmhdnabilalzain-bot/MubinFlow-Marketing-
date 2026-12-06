@@ -5,20 +5,13 @@
 import { MarketingClientId, MarketingPeriod } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { z } from "zod";
+import type { MarketingPorts, MarketingWorkerCapability } from "../ports";
 import {
-  marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
-  type MarketingWorkerCapability,
-} from "../ports";
-import {
-  marketingDoor, marketingKeyedId, marketingRefuseInternal,
-  marketingSafely,
+  marketingDoor, marketingRefuseInternal, marketingSafely,
 } from "./common";
 import type { MarketingMeter } from "./meter";
-import { marketingReadView } from "./orchestrator-facts";
-import { marketingRunStep } from "./orchestrator-run";
-import {
-  marketingStepsOf, marketingTriggers, type MarketingTriggerSources,
-} from "./orchestrator-steps";
+import type { MarketingTriggerSources } from "./orchestrator-steps";
+import { marketingWalk, type MarketingWalkEnv } from "./orchestrator-walk";
 import type { MarketingToolHostFactory } from "./toolhost";
 
 /** Why the orchestrator refused. */
@@ -57,65 +50,13 @@ export type MarketingWalk = {
 };
 
 const In = z.object({ client: MarketingClientId, period: MarketingPeriod });
-const isAgent = (s: MarketingStep) => s.by !== "person" && s.by !== "client";
 
 /** Makes the orchestrator over the ports it needs. */
 export function marketingOrchestrator(ports: MarketingOrchestratorPorts,
   deps: MarketingOrchestratorDeps,
   options: MarketingOrchestratorOptions = {}) {
-  const owner = options.owner ?? crypto.randomUUID();
-  const max = options.maxRuns ?? 100;
-  const walk = async (client: string, period: string):
-    Promise<MarketingAnswer<{ walk: MarketingWalk },
-      MarketingOrchestratorCode>> => {
-    const lease = await ports.store.acquireRunLease(deps.worker, client,
-      { owner, ttlSeconds: options.leaseSeconds ?? 300 });
-    if (!lease.ok) {
-      return lease.code === "lease-held" ? marketingOk({ walk: { skipped:
-        true, ran: [], stopped: [], waiting: [], boundReached: false } })
-        : marketingRefuse("store-failed", lease.message);
-    }
-    try {
-      return await loop(client, period);
-    } finally {
-      await ports.store.releaseRunLease(deps.worker, client, { owner });
-    }
-  };
-  const loop = async (client: string, period: string):
-    Promise<MarketingAnswer<{ walk: MarketingWalk },
-      MarketingOrchestratorCode>> => {
-    const w: MarketingWalk = { skipped: false, ran: [], stopped: [],
-      waiting: [], boundReached: false };
-    for (;;) {
-      const v = await marketingReadView(ports, ports.store, client, period);
-      if (!v.ok) return failClosed(client, period, v.message);
-      const trig = await marketingTriggers(ports.store, v.view, options);
-      const s = marketingStepsOf(v.view, trig, deps.carriesArabic);
-      if (!s.ok) return failClosed(client, period, s.message);
-      w.waiting = s.steps.filter((x) => !isAgent(x));
-      const todo = (options.order ?? ((x) => [...x]))(
-        s.steps.filter(isAgent));
-      const done = await takeOne(client, v.view, todo, w, max);
-      if (!done) return marketingOk({ walk: w });
-    }
-  };
-  const takeOne = async (client: string, view: Parameters<
-    typeof marketingRunStep>[2], todo: MarketingStep[], w: MarketingWalk,
-  limit: number): Promise<boolean> => {
-    for (const step of todo) {
-      const r = await marketingRunStep(ports, deps, view, step, w, limit);
-      if (r === "ran") return true;
-      if (r === "bound") { w.boundReached = true; return false; }
-    }
-    return false;
-  };
-  const failClosed = async (client: string, period: string,
-    message: string) => {
-    await ports.notify.put(client, { to: { kind: "operator" },
-      kind: "operator-advice", refersTo: [marketingKeyedId("facts",
-        client, period)], idempotencyKey: `facts-${client}-${period}` });
-    return marketingRefuse("facts-unreadable" as const, message);
-  };
+  const env: MarketingWalkEnv = { ports, deps, options,
+    owner: options.owner ?? crypto.randomUUID() };
   return {
     /** Walks one client and period until every step open waits for a
      * person, or is stopped; a client another orchestrator holds is
@@ -123,8 +64,8 @@ export function marketingOrchestrator(ports: MarketingOrchestratorPorts,
     runClient: async (input: unknown) => {
       const p = marketingDoor(In, input);
       if (!p.ok) return p;
-      return marketingSafely(() => walk(p.value.client, p.value.period),
-        marketingRefuseInternal);
+      return marketingSafely(() => marketingWalk(env, p.value.client,
+        p.value.period), marketingRefuseInternal);
     },
   };
 }

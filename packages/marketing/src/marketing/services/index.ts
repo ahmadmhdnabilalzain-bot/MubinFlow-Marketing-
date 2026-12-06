@@ -9,3 +9,4 @@ export * from "./orchestrator";
 export * from "./orchestrator-facts";
 export * from "./orchestrator-todo";
 export * from "./orchestrator-reviewers";
+export * from "./orchestrator-walk";

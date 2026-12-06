@@ -39,7 +39,8 @@ async function judge(env: MarketingToolEnv, tx: MarketingStoreOps,
     : await tx.get(client, "standing-usage",
       `${i.standingRelease}/${v.period}`);
   const kind = MARKETING_ACTION_CLASSES.find((c) => c.id === i.action)?.kind;
-  return marketingDecideAction({ action: i.action, agent, client,
+  const holds = await heldPlatforms(tx, client, b.platform);
+  return marketingDecideAction({ holds, action: i.action, agent, client,
     level: v.level, today: v.today, flags: flags as never,
     ...(i.amount === undefined ? {} : { amount: i.amount }),
     ...(rec?.ok ? { record: rec.record } : {}),
@@ -50,6 +51,17 @@ async function judge(env: MarketingToolEnv, tx: MarketingStoreOps,
     arabic: b.arabic, arabicCheck: v.arabicCheck,
     ...(kind === "paid" ? { spend: await marketingSpendFacts(tx, v) }
       : {}) });
+}
+
+/** The platforms whose account is restricted; when the states cannot be
+ * read, the platform of the action is taken as held. */
+async function heldPlatforms(tx: MarketingStoreOps, client: string,
+  platform: string | undefined) {
+  const l = await tx.list(client, "account-state");
+  const held = l.ok ? l.records.filter((r) => r.record.restricted)
+    .map((r) => r.record.platform)
+    : platform === undefined ? [] : [platform as never];
+  return held;
 }
 
 function basisOf(d: MarketingActionDecision, i: Input, id: string): Basis {

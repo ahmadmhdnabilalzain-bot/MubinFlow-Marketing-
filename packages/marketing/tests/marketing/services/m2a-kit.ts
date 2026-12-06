@@ -8,10 +8,12 @@ import {
 import {
   loadFixture,
 } from "../../../../contract/tests/marketing-fixture";
-import { marketingApplyMove } from "@payroll/engine/marketing";
+import {
+  marketingApplyMove, type MarketingStep,
+} from "@payroll/engine/marketing";
 import {
   marketingFixture, marketingFlagger, marketingMemoryHost, marketingMeter,
-  marketingReadView,
+  marketingReadView, marketingTaskId, marketingTodoOf,
   marketingOrchestrator, marketingScriptedClassifier, marketingSeedClient,
   marketingToolHost, type MarketingOrchestratorOptions,
   type MarketingScript,
@@ -35,7 +37,8 @@ export function submission(artifact: string, version: number, as:
     ...rest } = f.envelope;
   const row = MARKETING_ARTIFACTS.find((a) => a.id === artifact);
   return { document: { envelope: { ...rest, client, version, date: DATE,
-    author: row?.producer, reviews: [],
+    author: row?.producer, reviews: [], builtFrom: (rest.builtFrom as
+      { artifact: string }[]).filter((b) => b.artifact !== artifact),
     status: as === "draft" ? "draft" : "in-review" }, body: f.body }, as };
 }
 
@@ -79,8 +82,10 @@ export function scriptOf(t: MarketingTask): MarketingScript {
 export async function m2aRig(more: {
   script?: (t: MarketingTask) => MarketingScript | undefined;
   orchestrator?: MarketingOrchestratorOptions;
+  carries?: (body: unknown) => boolean;
   store?: (s: any) => any;
 } = {}) {
+  const carries = more.carries ?? carriesArabic;
   const host = marketingMemoryHost({ scriptFor: (t) =>
     (more.script ?? scriptOf)(t) });
   await marketingSeedClient(host);
@@ -104,10 +109,10 @@ export async function m2aRig(more: {
   const meter = marketingMeter(ports, async () => settings);
   const flagger = marketingFlagger({ ...ports,
     classifier: marketingScriptedClassifier(() => undefined) });
-  const tools = marketingToolHost(ports, flagger, { carriesArabic });
+  const tools = marketingToolHost(ports, flagger, { carriesArabic: carries });
   const make = (o: MarketingOrchestratorOptions = {}) =>
     marketingOrchestrator(ports, { worker: host.capabilities.worker, tools,
-      meter, carriesArabic }, { ...more.orchestrator, ...o });
+      meter, carriesArabic: carries }, { ...more.orchestrator, ...o });
   return { host, ports, meter, flagger, tools, make, client: CLIENT };
 }
 export type M2aRig = Awaited<ReturnType<typeof m2aRig>>;
@@ -159,4 +164,35 @@ export async function walkAll(r: M2aRig,
     if (ask.length > 0) await approveAsClient(r, ask);
   }
   return last;
+}
+
+/** A hand-made step for an agent, and the tool host of its run. */
+export async function runFor(r: M2aRig, agent: string, kind: string,
+  artifact: string, version = 1, o: { client?: string; key?: string } = {}) {
+  const client = o.client ?? CLIENT;
+  const step = { kind, artifact, version, period: PERIOD, by: agent,
+    ...(o.key === undefined ? {} : { key: o.key }) } as MarketingStep;
+  const now = await r.ports.clock.now();
+  const task = { id: marketingTaskId(client, step), client,
+    agent: agent as never, artifact: artifact as never,
+    todo: marketingTodoOf(step), builtFrom: [], period: PERIOD,
+    state: "running" as const,
+    createdAt: now.ok ? now.instant : "2026-12-06T09:00:00.000Z" };
+  await r.ports.store.create(client, "task", task);
+  return { host: r.tools.forRun({ client, agent: agent as never, task,
+    step }), task, step };
+}
+
+/** What a refusal says, whole. */
+export const said = (a: { ok: boolean; message?: string }): string =>
+  a.ok ? "" : String(a.message);
+
+/** Stores a document directly, as the Store would hold it. */
+export async function storeDoc(r: M2aRig, artifact: string, version: number,
+  status: string, more: Record<string, unknown> = {}, client = CLIENT) {
+  const s = submission(artifact, version, "draft", client);
+  const w = await r.ports.store.create(client, "document", { client,
+    body: s.document.body, envelope: { ...s.document.envelope, status,
+      ...more } });
+  if (!w.ok) throw new Error(w.message);
 }
