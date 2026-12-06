@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { IsoDate, Lang, text } from "./primitives";
+import { MarketingAgentId } from "./marketing-org";
 import {
+  MarketingMeasure,
   MarketingOwner,
   marketingProse,
   marketingSection,
@@ -9,16 +11,12 @@ import {
 import { MarketingReplyHandler } from "./marketing-fields-b5";
 import { marketingArtifact } from "./marketing-envelope";
 
-/** A reply window or deadline: a span of hours or minutes, or a word. */
-export const MarketingResponseWindow = z.union([
-  z.literal("at-once"),
-  z.literal("same-day"),
-  z.strictObject({
-    value: z.number().int().min(1),
-    unit: z.enum(["minutes", "hours"]),
-    counts: z.enum(["duty-hours", "clock"]),
-  }),
-]);
+/** A reply window: a number with its unit and the hours it counts in. */
+export const MarketingResponseWindow = z.strictObject({
+  value: z.number().int().min(1),
+  unit: z.enum(["min", "h"]),
+  hours: z.enum(["duty-hours", "any-hour"]),
+});
 
 const MatrixRow = z.strictObject({
   type: text(1, 80),
@@ -31,11 +29,12 @@ const Escalation = z.strictObject({
   level: z.number().int().min(1).max(4),
   who: z.array(MarketingOwner).min(1),
   route: text(1, 120),
-  deadline: MarketingResponseWindow,
+  deadline: MarketingMeasure,
 });
 
 const AloneClass = z.strictObject({
   replyClass: text(1, 200),
+  sends: text(1, 300),
   limits: text(1, 200),
   owner: MarketingOwner,
   endsOn: IsoDate,
@@ -45,6 +44,7 @@ const ScopeAndVoice = marketingSection({
   channelsAndLanguages: z.strictObject({
     channels: z.array(text(1, 60)).min(1),
     languages: z.array(Lang).min(1),
+    otherLanguages: text(1, 300),
   }),
   dutyHours: z.strictObject({
     hours: marketingProse(400),
@@ -61,18 +61,18 @@ const ScopeAndVoice = marketingSection({
 
 const Moderation = marketingSection({
   hideDeleteBlockReport: marketingProse(1500),
-  keywordFilterList: z.strictObject({
-    terms: marketingProse(600),
-    reviewDate: IsoDate,
-  }),
+  keywordFilterList: marketingProse(600),
+  keywordReviewDate: IsoDate,
 });
 
 const Machine = marketingSection({
   sendAlone: marketingTable(AloneClass),
   never: z.array(text(1, 200)),
-  safeStop: z.strictObject({
-    who: z.array(MarketingOwner).min(1),
-    howLogged: marketingProse(500),
+  automationDisclosure: marketingProse(500),
+  safeStopWhoMayStop: MarketingAgentId,
+  safeStopHowLogged: z.strictObject({
+    where: text(1, 200),
+    toldWho: z.array(MarketingOwner).min(1),
   }),
 });
 

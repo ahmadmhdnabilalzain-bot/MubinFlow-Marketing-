@@ -12,8 +12,17 @@ describe("seo-change-set", () => {
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
   it.each([
-    ["a missing launch owner", "body.scopeAndPurpose.plannedLaunch.appliedBy",
-      undefined, "body.scopeAndPurpose.plannedLaunch.appliedBy"],
+    ["a missing launch owner", "body.scopeAndPurpose.appliedBy",
+      undefined, "body.scopeAndPurpose.appliedBy"],
+    ["a missing site", "body.scopeAndPurpose.site", undefined,
+      "body.scopeAndPurpose.site"],
+    ["four samples instead of five", "body.templateRules.samples",
+      ["a", "b", "c", "d"], "body.templateRules.samples"],
+    ["a rollback decider who is not an owner",
+      "body.checksAndRollback.rollbackDecidedBy", "boss",
+      "body.checksAndRollback.rollbackDecidedBy"],
+    ["a class not listed", "body.scopeAndPurpose.classes.0", "speedy",
+      "body.scopeAndPurpose.classes.0"],
     ["a change id without CR", "body.changes.0.id", "C1",
       "body.changes.0.id"],
     ["an effort that is text", "body.changes.0.effort", "2 h",

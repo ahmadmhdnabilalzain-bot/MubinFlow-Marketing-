@@ -14,6 +14,10 @@ describe("publishing-log", () => {
   it.each([
     ["a missing calendar id", "body.publishedPosts.0.calendarId",
       undefined],
+    ["a missing method", "body.publishedPosts.0.method", undefined],
+    ["a carousel measured in seconds",
+      "body.contentAsPublished.1.formatAndLength.length",
+      { value: 5, unit: "seconds" }],
     ["a time without the year", "body.publishedPosts.0.planned",
       "04-14 19:00"],
     ["a reach that is text", "body.reading.0.reach", "14,900"],
@@ -26,8 +30,13 @@ describe("publishing-log", () => {
     ["a log id logged twice", "body.publishedPosts.1.logId",
       "pub_dal_202704_031"],
   ])("rejects %s, at its path", (_n, p, value) => {
-    const want = p === "body.checks.0.thirtyMinuteCheck"
-      ? "body.checks.0.thirtyMinuteCheck.fixed" : p;
+    const moved: Record<string, string> = {
+      "body.checks.0.thirtyMinuteCheck":
+        "body.checks.0.thirtyMinuteCheck.fixed",
+      "body.contentAsPublished.1.formatAndLength.length":
+        "body.contentAsPublished.1.formatAndLength.length.unit",
+    };
+    const want = moved[p] ?? p;
     expect(path(p, value)).toBe(want);
   });
 });

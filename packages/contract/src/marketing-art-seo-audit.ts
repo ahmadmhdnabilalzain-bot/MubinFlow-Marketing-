@@ -3,7 +3,6 @@ import { IsoDate, text } from "./primitives";
 import { MarketingAgentId } from "./marketing-org";
 import {
   MarketingMeasure,
-  MarketingQuantity,
   marketingKnown,
   marketingProse,
   marketingSection,
@@ -26,16 +25,13 @@ const DataUsed = z.strictObject({
 });
 
 const Scope = marketingSection({
-  siteAndHosts: z.strictObject({
-    hosts: z.array(text(1, 200)).min(1),
-    languages: z.array(text(1, 80)).min(1),
-    sections: z.array(text(1, 80)).min(1),
-  }),
+  hosts: z.array(text(1, 200)).min(1),
+  platform: text(1, 80),
+  languages: z.array(text(1, 80)).min(1),
+  sections: z.array(text(1, 80)).min(1),
   dataUsed: marketingTable(DataUsed, { min: 1 }),
-  notSeen: marketingTable(z.strictObject({
-    what: text(1, 200),
-    why: text(1, 300),
-  })),
+  notSeen: z.array(text(1, 200)),
+  whyNotSeen: z.array(text(1, 300)),
 });
 
 const Verdict = marketingSection({
@@ -52,7 +48,7 @@ const MEASURES = [
   "organic-conversions",
 ] as const;
 
-const Cell = marketingKnown(MarketingQuantity);
+const Cell = marketingKnown(MarketingMeasure);
 const BaselineRow = z.strictObject({
   measure: z.enum(MEASURES),
   last3Months: Cell,
@@ -60,8 +56,10 @@ const BaselineRow = z.strictObject({
   sourceReport: text(1, 120),
 });
 
+const FindingId = z.string().regex(/^F-\d{2}$/);
+
 const Finding = z.strictObject({
-  id: z.string().regex(/^F-\d{2}$/),
+  id: FindingId,
   finding: text(1, 200),
   urlsAffected: MarketingMeasure,
   shareOfSite: MarketingMeasure,
@@ -69,27 +67,37 @@ const Finding = z.strictObject({
 });
 
 const Fix = z.strictObject({
-  id: z.string().regex(/^F-\d{2}$/),
+  id: FindingId,
   fix: text(1, 300),
   owner: MarketingAgentId,
   effort: MarketingMeasure,
+});
+
+const EffectRow = z.strictObject({
+  id: FindingId,
   effect: text(1, 200),
-  confidence: z.strictObject({
-    level: z.enum(["high", "medium", "low"]),
-    judgment: z.boolean().optional(),
-  }),
+  confidence: z.enum(["high", "medium", "low"]),
+});
+
+const Evidence = z.strictObject({
+  id: FindingId,
+  sampleUrls: z.array(text(1, 200)).min(1).max(3),
+  shownBy: text(1, 300),
 });
 
 const Findings = marketingSection({
   findings: marketingTable(Finding, { min: 1 }),
   fixes: marketingTable(Fix, { min: 1 }),
+  effectAndConfidence: marketingTable(EffectRow, { min: 1 }),
+  evidence: marketingTable(Evidence, { min: 1 }),
 });
 
 const Appendix = marketingSection({
-  crawlSettings: z.strictObject({
-    userAgent: text(1, 120),
-    renderingMode: text(1, 120),
-    limits: text(1, 200),
+  crawlUserAgent: text(1, 120),
+  crawlRenderingMode: z.enum(["raw", "rendered", "both"]),
+  crawlLimits: z.strictObject({
+    depth: z.number().int().min(1),
+    maxUrls: z.number().int().min(1),
   }),
   exportsSaved: marketingTable(z.strictObject({
     file: text(1, 120),
@@ -129,20 +137,32 @@ export const MarketingSeoAudit = marketingArtifact(
       message: "one row for each of the five measures" });
   }
   baseline.forEach((r, i) => {
-    const c = r.last3Months;
-    const bad = typeof c === "string" || ("unit" in c && c.unit !== "percent");
-    if (r.measure === "non-brand-share" && bad) {
-      ctx.addIssue({ code: "custom",
-        path: ["body", "baseline", i, "last3Months", "unit"],
-        message: "the non-brand share is a percentage" });
+    const want = r.measure === "non-brand-share" ? "percent" : "count";
+    for (const key of ["last3Months", "last12Months"] as const) {
+      const c = r[key];
+      if ("unit" in c && c.unit !== want) {
+        ctx.addIssue({ code: "custom",
+          path: ["body", "baseline", i, key, "unit"],
+          message: `${r.measure} is a ${want}` });
+      }
     }
   });
   const ids = findings.findings.map((f) => f.id).sort().join();
-  const fixed = findings.fixes.map((f) => f.id).sort().join();
-  if (ids !== fixed) {
-    ctx.addIssue({ code: "custom", path: ["body", "findings", "fixes"],
-      message: "a fix for each finding, with the same ids" });
+  for (const key of ["fixes", "effectAndConfidence", "evidence"] as const) {
+    const got = findings[key].map((f) => f.id).sort().join();
+    if (got !== ids) {
+      ctx.addIssue({ code: "custom", path: ["body", "findings", key],
+        message: "one row for each finding, with the same ids" });
+    }
   }
+  findings.evidence.forEach((e, i) => {
+    const f = findings.findings.find((x) => x.id === e.id);
+    const want = Math.min(3, f?.urlsAffected.value ?? 3);
+    if (f && e.sampleUrls.length !== want) {
+      ctx.addIssue({ code: "custom", message: `${want} sample URLs`,
+        path: ["body", "findings", "evidence", i, "sampleUrls"] });
+    }
+  });
 });
 export type MarketingSeoAudit = z.infer<typeof MarketingSeoAudit>;
 
