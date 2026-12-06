@@ -1,0 +1,156 @@
+import { z } from "zod";
+import { IsoDate, Money, text } from "./primitives";
+import {
+  MarketingMeasure,
+  MarketingOwner,
+  MarketingPercent,
+  marketingProse,
+  marketingSection,
+  marketingTable,
+} from "./marketing-fields";
+import { MarketingTime, MarketingWeekday } from "./marketing-fields-b3";
+import { MarketingAgentId } from "./marketing-org";
+import { marketingArtifact } from "./marketing-envelope";
+import {
+  MarketingPlanCapacity,
+  MarketingPlanDates,
+  MarketingPlanDeliverable,
+  MarketingPlanRaci,
+  MarketingPlanTask,
+} from "./marketing-art-project-plan-rows";
+
+const Objective = marketingSection({
+  objective: z.strictObject({
+    goal: marketingProse(600),
+    kpi: MarketingMeasure,
+  }),
+  fixedDates: marketingTable(z.strictObject({
+    date: IsoDate,
+    source: text(1, 200),
+  })),
+  commitments: marketingTable(z.strictObject({
+    date: IsoDate,
+    deliverable: text(1, 200),
+    givenBy: MarketingOwner,
+  })),
+  whatChanged: z.union([
+    marketingProse(400),
+    z.strictObject({ notApplicable: text(1, 300) }),
+  ]),
+  monthlyMediaBudget: Money,
+});
+
+const TaskIds = z.array(text(1, 20));
+
+const Schedule = marketingSection({
+  tasks: marketingTable(MarketingPlanTask, { min: 1 }),
+  dates: marketingTable(MarketingPlanDates, { min: 1 }),
+  estimateMethod: marketingProse(600),
+});
+
+const CriticalPath = marketingSection({
+  chains: marketingTable(TaskIds, { min: 1 }),
+  totalWorkingDays: z.number().min(0),
+  nearCritical: z.strictObject({ tasks: TaskIds, slackDays: z.number() }),
+  projectBuffer: z.strictObject({
+    days: z.number().min(0),
+    percentOfPath: MarketingPercent,
+    reason: text(1, 200),
+  }),
+  otherBuffers: marketingProse(500),
+  forecastDate: IsoDate,
+  committedDate: IsoDate,
+  gapWorkingDays: z.number().int(),
+  p85Date: IsoDate.optional(), // template: "when it differs"
+});
+
+const Holiday = z.strictObject({
+  holiday: text(1, 120),
+  status: z.enum(["announced", "estimate"]),
+  dates: text(1, 200),
+});
+
+const Calendar = marketingSection({
+  clientWeek: marketingProse(400),
+  holidays: marketingTable(Holiday),
+  ramadan: z.strictObject({
+    startsAbout: IsoDate,
+    reducedHoursPerDay: MarketingMeasure,
+  }),
+  leaveAndSummer: marketingProse(400),
+  daysRemoved: z.array(IsoDate),
+});
+
+const Capacity = marketingSection({
+  rows: marketingTable(MarketingPlanCapacity, { min: 1 }),
+  confirmation: z.strictObject({
+    version: z.number().int().min(1),
+    date: IsoDate,
+  }),
+});
+
+const Cadence = marketingSection({
+  dailyCheck: MarketingTime,
+  weekly: z.strictObject({
+    planningDay: MarketingWeekday,
+    reportDay: MarketingWeekday,
+    recipients: z.array(MarketingAgentId).min(1),
+  }),
+  limits: marketingProse(400),
+  escalationLadder: marketingTable(text(1, 200), { min: 1 }),
+  changeIntake: marketingProse(400),
+});
+
+/** The body of a project plan, one key per template section. */
+export const MarketingProjectPlanBody = z.strictObject({
+  objectiveAndCommitments: Objective,
+  deliverables: marketingTable(MarketingPlanDeliverable, { min: 1 }),
+  taskSchedule: Schedule,
+  criticalPathAndBuffers: CriticalPath,
+  calendar: Calendar,
+  responsibilityMatrix: marketingTable(MarketingPlanRaci, { min: 1 }),
+  capacity: Capacity,
+  cadenceAndEscalation: Cadence,
+}).superRefine((b, ctx) => {
+  const { tasks, dates } = b.taskSchedule;
+  const ids = new Set(tasks.map((t) => t.id));
+  dates.forEach((d, i) => {
+    const at = (k: string) => ["taskSchedule", "dates", i, k];
+    if (!ids.has(d.id)) {
+      ctx.addIssue({ code: "custom", path: at("id"),
+        message: "a dated task is in the first table" });
+    }
+    if (d.end < d.start) {
+      ctx.addIssue({ code: "custom", path: at("end"),
+        message: "a task ends after it starts" });
+    }
+    d.after.forEach((a, j) => {
+      if (!ids.has(a)) {
+        ctx.addIssue({ code: "custom", path: [...at("after"), j],
+          message: `${a} is not a task of the plan` });
+      }
+    });
+  });
+});
+export type MarketingProjectPlanBody =
+  z.infer<typeof MarketingProjectPlanBody>;
+
+/** The whole project plan: frame and body. */
+export const MarketingProjectPlan =
+  marketingArtifact("project-plan", MarketingProjectPlanBody);
+export type MarketingProjectPlan = z.infer<typeof MarketingProjectPlan>;
+
+/** Template heading -> body key. */
+export const MARKETING_PROJECT_PLAN_SECTIONS = {
+  "Objective and commitments": "objectiveAndCommitments",
+  "Deliverables": "deliverables",
+  "Task schedule": "taskSchedule",
+  "Critical path and buffers": "criticalPathAndBuffers",
+  "Calendar": "calendar",
+  "Responsibility matrix": "responsibilityMatrix",
+  "Capacity": "capacity",
+  "Cadence and escalation": "cadenceAndEscalation",
+} as const;
+
+/** Body keys that hold header facts and have no `## ` heading. */
+export const MARKETING_PROJECT_PLAN_HEADER = [] as const;

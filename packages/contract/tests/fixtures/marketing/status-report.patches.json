@@ -8,7 +8,10 @@
   {
     "path": "body.period",
     "example": "Monday 22 to Friday 26 February 2027",
-    "fixture": { "from": "2027-02-22", "to": "2027-02-26" },
+    "fixture": {
+      "from": "2027-02-22",
+      "to": "2027-02-26"
+    },
     "why": "a period is two dates"
   },
   {
@@ -43,7 +46,7 @@
   },
   {
     "path": "body.redAndAmberItems.*.cause",
-    "example": "client input ... 3 working days late; product photos ...; waits for T26",
+    "example": "client input ... 3 working days late; product photos ...; w...",
     "fixture": "missing-input for all three",
     "why": "the template says one of the playbook causes; the nearest one"
   },
@@ -85,7 +88,7 @@
   },
   {
     "path": "body.progress (percent figures, 3 of 13, 85th percentile copy)",
-    "example": "Rework 3 of 13; copy cycle 2.0 days, 85th percentile 3.5; amber",
+    "example": "Rework 3 of 13; copy cycle 2.0 days, 85th percentile 3.5; a...",
     "fixture": null,
     "why": "the template has no field for the counts and cycle figures"
   },

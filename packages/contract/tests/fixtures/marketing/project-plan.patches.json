@@ -1,0 +1,140 @@
+[
+  {
+    "path": "envelope.version",
+    "example": "v1.0",
+    "fixture": 1,
+    "why": "the version is an integer"
+  },
+  {
+    "path": "body.deliverables.*.owner, .signer; body.taskSchedule.tasks.*....",
+    "example": "am, ana, ppc, pl, md, cd, cop, cro, wd, ops, crm, cli",
+    "fixture": "the agent ids of the legend; cli is client",
+    "why": "the template says agent ids or client; abbreviations expanded"
+  },
+  {
+    "path": "body.taskSchedule.tasks.20.owner (T21)",
+    "example": "ext (the ad platform)",
+    "fixture": "client",
+    "why": "the template allows an agent id or client only; the platform is..."
+  },
+  {
+    "path": "body.taskSchedule.tasks.*.signer",
+    "example": "-",
+    "fixture": null,
+    "why": "sign-off, client and filing tasks have no signer; the schema al..."
+  },
+  {
+    "path": "body.taskSchedule.tasks.*.class",
+    "example": "client input, client approval",
+    "fixture": "client-input, client-approval",
+    "why": "the enum is lower case with hyphens"
+  },
+  {
+    "path": "body.taskSchedule.dates.*.after",
+    "example": "T04,T02; -",
+    "fixture": "[\"T04\", \"T02\"]; []",
+    "why": "After is a list of task ids"
+  },
+  {
+    "path": "body.taskSchedule.estimateMethod",
+    "example": "Owners: am Account Manager; ... Estimate method: three-poin...",
+    "fixture": "the Estimate method sentences only",
+    "why": "the owner legend has no field"
+  },
+  {
+    "path": "body.objectiveAndCommitments.objective.kpi",
+    "example": "from 380 to 600 booked jobs a month ... AED 45 per booked job",
+    "fixture": {
+      "value": 600,
+      "unit": "count"
+    },
+    "why": "the template asks for a number and a unit; the target is taken,..."
+  },
+  {
+    "path": "body.objectiveAndCommitments.fixedDates",
+    "example": "none from the client in phase 1; demand ... rises from Apri...",
+    "fixture": [],
+    "why": "no date with a source is given; the rest has no field"
+  },
+  {
+    "path": "body.objectiveAndCommitments.commitments",
+    "example": "campaign live by 2027-02-15, given by the Account Manager a...",
+    "fixture": "one row; \"report each Monday\" dropped",
+    "why": "a commitment needs a date; the Monday report has none (the cade..."
+  },
+  {
+    "path": "body.objectiveAndCommitments.monthlyMediaBudget",
+    "example": "AED 18,000 a month in media; no change in phase 1",
+    "fixture": "18000.00",
+    "why": "a money value"
+  },
+  {
+    "path": "body.criticalPathAndBuffers.chains, nearCritical, projectBuffer",
+    "example": "two chains ... 20 working days; T18 and T06, 3 days of slac...",
+    "fixture": "id lists, numbers and a reason; the buffer window dropped",
+    "why": "restructured into fields; the buffer dates have no field"
+  },
+  {
+    "path": "body.criticalPathAndBuffers dates",
+    "example": "Forecast date 2027-02-08; committed 2027-02-15; gap 5 worki...",
+    "fixture": "three fields",
+    "why": "one sentence joins the fields"
+  },
+  {
+    "path": "body.calendar.ramadan",
+    "example": "begins about Mon 2027-02-08, an estimate; private-sector ho...",
+    "fixture": {
+      "startsAbout": "2027-02-08",
+      "reducedHoursPerDay": {
+        "value": 2,
+        "unit": "hours"
+      }
+    },
+    "why": "restructured; the phase 2 note has no field"
+  },
+  {
+    "path": "body.calendar.holidays",
+    "example": "Eid al-Fitr is an estimate, Tue 9 or Wed 10 Mar 2027 by mon...",
+    "fixture": "one row; the plan-holds sentence is in daysRemoved",
+    "why": "restructured"
+  },
+  {
+    "path": "body.calendar.daysRemoved",
+    "example": "2027-03-09 to 2027-03-12 and every Saturday and Sunday",
+    "fixture": "the four dates; weekends dropped",
+    "why": "a list of dates; the weekend rule has no field"
+  },
+  {
+    "path": "body.capacity.rows.*.week",
+    "example": "2027-01-18, 2027-01-25",
+    "fixture": "2027-W03, 2027-W04",
+    "why": "the week is an ISO week; the Monday date mapped to its week"
+  },
+  {
+    "path": "body.capacity.confirmation",
+    "example": "`resource-confirmation` v1 covers these agents, confirmed 2...",
+    "fixture": {
+      "version": 1,
+      "date": "2027-01-11"
+    },
+    "why": "restructured"
+  },
+  {
+    "path": "body.cadenceAndEscalation",
+    "example": "Daily check 09:00; digest 09:30; report by 12:00 Monday ...",
+    "fixture": "dailyCheck 09:00; weekly Monday and Monday; digest and 12:0...",
+    "why": "restructured; the digest time and report time have no field"
+  },
+  {
+    "path": "body.cadenceAndEscalation.escalationLadder",
+    "example": "one sentence with four steps",
+    "fixture": "four strings",
+    "why": "the template says levels"
+  },
+  {
+    "path": "body (header paragraph, Phases 2 and 3 paragraph, risk scores...",
+    "example": "Phase 1 of the 90-day plan ...; Phases 2 and 3 follow ...;...",
+    "fixture": null,
+    "why": "the template has no field for it"
+  }
+]

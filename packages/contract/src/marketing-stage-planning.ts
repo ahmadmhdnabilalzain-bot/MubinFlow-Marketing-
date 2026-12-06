@@ -5,6 +5,11 @@ import {
   MarketingChangeOrder,
 } from "./marketing-art-change-order";
 import {
+  MARKETING_PROJECT_PLAN_HEADER,
+  MARKETING_PROJECT_PLAN_SECTIONS,
+  MarketingProjectPlan,
+} from "./marketing-art-project-plan";
+import {
   MARKETING_STATUS_REPORT_HEADER,
   MARKETING_STATUS_REPORT_SECTIONS,
   MarketingStatusReport,
@@ -14,6 +19,11 @@ import {
   MARKETING_TASK_LOG_SECTIONS,
   MarketingTaskLog,
 } from "./marketing-art-task-log";
+import {
+  MARKETING_WORK_REQUEST_HEADER,
+  MARKETING_WORK_REQUEST_SECTIONS,
+  MarketingWorkRequest,
+} from "./marketing-art-work-request";
 
 // Artifact ids that belong in this map:
 // project-plan, status-report, task-log, work-request, change-order.
@@ -24,6 +34,11 @@ export const MARKETING_STAGE_PLANNING = {
     sections: MARKETING_CHANGE_ORDER_SECTIONS,
     header: [],
   },
+  "project-plan": {
+    schema: MarketingProjectPlan,
+    sections: MARKETING_PROJECT_PLAN_SECTIONS,
+    header: MARKETING_PROJECT_PLAN_HEADER,
+  },
   "status-report": {
     schema: MarketingStatusReport,
     sections: MARKETING_STATUS_REPORT_SECTIONS,
@@ -33,5 +48,10 @@ export const MARKETING_STAGE_PLANNING = {
     schema: MarketingTaskLog,
     sections: MARKETING_TASK_LOG_SECTIONS,
     header: MARKETING_TASK_LOG_HEADER,
+  },
+  "work-request": {
+    schema: MarketingWorkRequest,
+    sections: MARKETING_WORK_REQUEST_SECTIONS,
+    header: MARKETING_WORK_REQUEST_HEADER,
   },
 } as const satisfies Partial<Record<MarketingArtifactId, MarketingEntry>>;

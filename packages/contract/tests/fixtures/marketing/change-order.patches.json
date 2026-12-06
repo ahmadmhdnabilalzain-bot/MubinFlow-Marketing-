@@ -7,14 +7,14 @@
   },
   {
     "path": "body.request",
-    "example": "Hessa on WhatsApp, Sunday 2026-10-11: \"...\". The signed scope covers ...",
+    "example": "Hessa on WhatsApp, Sunday 2026-10-11: \"...\". The signed s...",
     "fixture": "quote, date 2026-10-11, channel WhatsApp, scopeLine",
     "why": "one paragraph joins four fields; split"
   },
   {
     "path": "body.change",
-    "example": "Five videos ... delivered 2026-11-28. Hours: ... AED 12,000. Hessa reviews ...",
-    "fixture": "deliverables, deliveryDate, hours, arithmetic, rate, price, removedOrMoved",
+    "example": "Five videos ... delivered 2026-11-28. Hours: ... AED 12,000...",
+    "fixture": "deliverables, deliveryDate, hours, arithmetic, rate, price,...",
     "why": "one paragraph joins the template's fields; split"
   },
   {
@@ -33,6 +33,6 @@
     "path": "body.effect.margin",
     "example": "the account already absorbs 9 hours a month ...",
     "fixture": "same text",
-    "why": "the template asks for percentage points; the example gives none, no figure invented"
+    "why": "the template asks for percentage points; the example gives none..."
   }
 ]
