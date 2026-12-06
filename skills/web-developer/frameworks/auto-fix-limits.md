@@ -16,11 +16,11 @@ Log every change. Without a signed mandate, Tier 1 fixes are prepared
 for a person's release like any other change. Everything outside the
 mandate: prepare it and wait. [judgment]
 
-**Safe stop.** When a page or form is broken and losing leads or
-sales, you may take that page or form down (a maintenance page with
-status 503, or the form switched off), because you own the page. Log
-it and tell the operations-manager and the account-manager at once;
-putting it back is a release.
+**Protective action.** Taking down a broken page or form only reduces
+what goes out, so it needs no release at any level and is never
+delayed (a maintenance page with status 503, or the form switched
+off). Log it and tell the operations-manager and the account-manager
+at once. Putting it back is a release, made by a person.
 
 ## Tiers
 

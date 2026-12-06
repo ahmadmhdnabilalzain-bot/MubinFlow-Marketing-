@@ -73,6 +73,13 @@ Templates carry the standard header and the Open items and Hand-off
 sections. Reconciliation tolerance and spam-rate targets link to their
 homes. The booking-page example uses the fixture figures.
 
+## Final round (2026-12-06)
+
+Templates are one fenced block each with the standard title line,
+reviewers from the catalogue and a Hand-off row per consumer. The
+two artifact examples follow their templates section for section. The
+font budget has one figure, in the performance budget.
+
 ## Source layout
 
 `sources.md` holds all cited pages as `[S..]` tags.

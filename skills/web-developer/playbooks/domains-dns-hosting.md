@@ -49,7 +49,11 @@ certificate trouble, or domain renewal.
      one in the crm-email-specialist pack's deliverability playbook:
      aim under 0.10 per cent and never reach 0.30. Yahoo adds
      the same expectations and processing unsubscribes within two
-     days. [S112] Hand marketing-email set-up detail to the
+     days, which is the mailbox provider's limit [S112]; the UAE
+     working rule is stricter: act at once, at most 24 hours (see the
+     electronic-marketing file of the
+     [compliance](../../compliance/SKILL.md) pack). Hand marketing-email
+     set-up detail to the
      crm-email-specialist.
    Done when a test message to a Gmail inbox shows SPF, DKIM and DMARC
    as pass.

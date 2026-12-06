@@ -36,7 +36,10 @@ only on a staging copy that nobody can reach.
 
 ## Rollback
 
-- Know the way back before you release. A rollback is a written step
+- Know the way back before the change goes live: you deploy to
+  staging and prepare the release; a person releases it, or the
+  maintenance mandate (level 2) covers the fixes it lists. A rollback is
+  a written step
   with a time estimate, not an intention.
 - Static or git-based hosts: redeploy the previous build. Many hosts
   promote an earlier deployment instantly [S149][S148].

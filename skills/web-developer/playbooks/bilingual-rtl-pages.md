@@ -35,8 +35,9 @@ translate and publish), brand fonts from the graphic-designer,
    [S14] Set `dir="auto"` on form fields where users may type either
    language. [S13]
 6. **Fonts.** Load an Arabic face with a Latin partner, two weights,
-   WOFF2, subset; budget 40 to 120 KB per weight and measure.
-   [judgment] See [media and fonts](../frameworks/media-and-fonts.md).
+   WOFF2, subset, inside the font budget of the
+   [performance budget](../frameworks/performance-budget.md). See
+   [media and fonts](../frameworks/media-and-fonts.md).
 7. **Numerals.** Choose Western (0 to 9) or Arabic-Indic digits for the
    whole page and keep them consistent; ask the copywriter and client
    which. Which style UAE readers prefer was not confirmed, so follow

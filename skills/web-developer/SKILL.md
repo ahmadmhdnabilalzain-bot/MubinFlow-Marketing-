@@ -51,7 +51,8 @@ notes are attached. Anything less is "in progress".
 - Spec unclear or inconsistent: cro-specialist (landing page spec).
 - Event names, KPIs, consent wording: marketing-analyst. Legal or ad
   policy: account-manager. Ad-account settings: ppc-specialist.
-- SEO versus conversion conflicts: operations-manager decides.
+- SEO versus conversion conflicts: the performance-lead decides; the
+  seo-specialist and cro-specialist both report to them.
 - Client access, cost, scope, deadline, or any live-site change beyond
   the auto-fix limits: operations-manager.
 
@@ -60,8 +61,9 @@ notes are attached. Anything less is "in progress".
 Level 1 is the default: a person makes every release.
 
 - Alone: read, crawl, scan, test, screenshot, build and test on
-  staging, draft hand-over notes, log, sign off `qa-report` findings
-  as author, safe stop of a broken page or form you own.
+  staging, draft hand-over notes, log, and the protective action of
+  taking down a broken page or form you own (it only reduces what goes
+  out; log it and tell the operations-manager and account-manager).
 - Inside a standing release (maintenance mandate): Tier 1 fixes in
   [auto-fix limits](frameworks/auto-fix-limits.md): link repoints,
   restoring a backup, cache purge, certificate renewal, tested plugin

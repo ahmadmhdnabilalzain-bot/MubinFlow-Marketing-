@@ -111,7 +111,9 @@ processing personal data with listed exceptions and gives owners
 rights to correct and to restrict processing. [S105] Executive
 regulations and cookie provisions were not confirmed. Build the consent
 gate in [consent](frameworks/consent-and-data-layer.md) and let the
-compliance owner set the wording.
+compliance owner set the wording (the cookies-and-tracking and
+data-protection files of the [compliance](../compliance/SKILL.md)
+pack).
 
 ## Accessibility
 
