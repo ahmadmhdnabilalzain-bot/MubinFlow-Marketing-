@@ -1,0 +1,106 @@
+import { z } from "zod";
+import { IsoDate, text } from "./primitives";
+import {
+  MarketingPercent,
+  marketingProse,
+  marketingSection,
+  marketingTable,
+} from "./marketing-fields";
+import { MarketingColour, MarketingTime } from "./marketing-fields-b3";
+import { MarketingAgentId } from "./marketing-org";
+import { marketingArtifact } from "./marketing-envelope";
+
+const Overall = marketingSection({
+  colour: MarketingColour,
+  reason: marketingProse(500),
+  committedDate: IsoDate,
+  forecastDate: IsoDate,
+  gapWorkingDays: z.number().int(),
+  p85Date: IsoDate.optional(), // template: "when it differs"
+  buffer: z.strictObject({
+    sizeDays: z.number().min(0),
+    usedDays: z.number().min(0),
+    percentConsumed: MarketingPercent,
+    percentPathDone: MarketingPercent,
+  }),
+  trend: z.enum(["improving", "flat", "worsening"]),
+});
+
+const Cause = z.enum(["missing-input", "unclear-brief",
+  "waiting-for-signer", "capacity", "technical", "external"]);
+
+const Item = z.strictObject({
+  id: text(1, 20),
+  name: text(1, 120),
+  owner: MarketingAgentId,
+  colour: z.enum(["amber", "red"]),
+  cause: Cause,
+  impact: marketingProse(500),
+  action: marketingProse(600),
+  escalationLevel: z.number().int().min(0).max(5),
+});
+
+const Signer = z.strictObject({
+  signer: MarketingAgentId,
+  count: z.number().int().min(0),
+});
+
+const Milestone = z.strictObject({ name: text(1, 120), date: IsoDate });
+
+const Progress = marketingSection({
+  delivered: z.number().int().min(0),
+  inReview: z.strictObject({
+    count: z.number().int().min(0),
+    bySigner: marketingTable(Signer),
+    oldestAgeDays: z.number().min(0),
+  }),
+  started: z.number().int().min(0),
+  dueNext: z.number().int().min(0),
+  throughput: z.number().int().min(0),
+  onTime: z.strictObject({
+    percent: MarketingPercent,
+    sample: z.number().int().min(1),
+  }),
+  reworkPercent: MarketingPercent,
+  oldestAgeDays: z.number().min(0),
+  milestones: marketingTable(Milestone, { min: 3, max: 3 }),
+  holidaysOrLeave: z.array(text(1, 200)),
+  capacityAbove90: marketingTable(z.strictObject({
+    agent: MarketingAgentId,
+    percent: MarketingPercent,
+  })),
+  alerts: z.array(text(1, 300)),
+});
+
+/** The body of a status report, one key per section and header fact. */
+export const MarketingStatusReportBody = z.strictObject({
+  reportNumber: z.number().int().min(1),
+  time: MarketingTime,
+  period: z.strictObject({ from: IsoDate, to: IsoDate }),
+  overall: Overall,
+  redAndAmberItems: marketingTable(Item),
+  progress: Progress,
+}).superRefine((b, ctx) => {
+  if (b.period.to < b.period.from) {
+    ctx.addIssue({ code: "custom", path: ["period", "to"],
+      message: "the period ends after it starts" });
+  }
+});
+export type MarketingStatusReportBody =
+  z.infer<typeof MarketingStatusReportBody>;
+
+/** The whole status report: frame and body. */
+export const MarketingStatusReport =
+  marketingArtifact("status-report", MarketingStatusReportBody);
+export type MarketingStatusReport = z.infer<typeof MarketingStatusReport>;
+
+/** Template heading -> body key. */
+export const MARKETING_STATUS_REPORT_SECTIONS = {
+  "Overall": "overall",
+  "Red and amber items": "redAndAmberItems",
+  "Progress": "progress",
+} as const;
+
+/** Body keys that hold header facts and have no `## ` heading. */
+export const MARKETING_STATUS_REPORT_HEADER =
+  ["reportNumber", "time", "period"] as const;

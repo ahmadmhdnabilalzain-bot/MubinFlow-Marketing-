@@ -1,0 +1,112 @@
+import { z } from "zod";
+import { IsoDate, Money, text } from "./primitives";
+import {
+  MarketingMeasure,
+  MarketingPerson,
+  MarketingQuantity,
+  marketingKnown,
+  marketingProse,
+  marketingSection,
+  marketingTable,
+} from "./marketing-fields";
+import { marketingArtifact } from "./marketing-envelope";
+
+const Request = marketingSection({
+  sender: text(1, 80),
+  date: IsoDate,
+  channel: text(1, 80),
+  words: marketingProse(2000),
+});
+
+const Purpose = marketingSection({
+  wants: marketingProse(400),
+  soThat: marketingProse(400),
+  goalMetric: text(1, 200),
+  target: marketingKnown(MarketingQuantity),
+  baseline: marketingKnown(MarketingQuantity),
+  judge: MarketingPerson,
+});
+
+const Deliverable = z.strictObject({
+  name: text(1, 120),
+  format: text(1, 80),
+  size: marketingKnown(text(1, 80)),
+  language: text(1, 80),
+  quantity: marketingKnown(MarketingMeasure),
+});
+
+const Ask = marketingSection({
+  deliverables: marketingTable(Deliverable, { min: 1 }),
+  audience: text(1, 200),
+  message: text(1, 300),
+  callToAction: text(1, 200),
+  mandatories: z.array(text(1, 200)),
+  exclusions: z.array(text(1, 200)),
+});
+
+const ScopeCheck = z.strictObject({
+  value: z.enum(["in-scope", "in-scope-over-volume", "out-of-scope"]),
+  scopeLine: marketingProse(500),
+  changeOrderId: text(1, 80).optional(), // template: "for out of scope"
+}).superRefine((s, ctx) => {
+  if (s.value === "out-of-scope" && !s.changeOrderId) {
+    ctx.addIssue({ code: "custom", path: ["changeOrderId"],
+      message: "an out of scope request names its change-order" });
+  }
+});
+
+const Review = z.strictObject({
+  review: text(1, 120),
+  leadTimeDays: z.number().int().min(0),
+});
+
+const Constraints = marketingSection({
+  deliveryDate: marketingKnown(IsoDate),
+  reviewDate: marketingKnown(IsoDate),
+  liveDate: marketingKnown(IsoDate),
+  budget: MarketingQuantity,
+  assetsSupplied: z.array(text(1, 200)),
+  assetsMissing: z.array(text(1, 200)),
+  approver: MarketingPerson,
+  delegate: MarketingPerson,
+  regulatedReviews: z.union([
+    marketingTable(Review),
+    z.strictObject({ notApplicable: text(1, 300) }),
+  ]),
+});
+
+const Assumption = z.strictObject({
+  assumption: text(1, 300),
+  state: z.enum(["confirmed", "not-confirmed"]),
+  how: text(1, 300),
+});
+
+/** The body of a work request, one key per template section. */
+export const MarketingWorkRequestBody = z.strictObject({
+  request: Request,
+  purpose: Purpose,
+  ask: Ask,
+  scopeCheck: ScopeCheck,
+  constraints: Constraints,
+  assumptions: marketingTable(Assumption),
+});
+export type MarketingWorkRequestBody =
+  z.infer<typeof MarketingWorkRequestBody>;
+
+/** The whole work request: frame and body. */
+export const MarketingWorkRequest =
+  marketingArtifact("work-request", MarketingWorkRequestBody);
+export type MarketingWorkRequest = z.infer<typeof MarketingWorkRequest>;
+
+/** Template heading -> body key. */
+export const MARKETING_WORK_REQUEST_SECTIONS = {
+  "Request": "request",
+  "Purpose": "purpose",
+  "Ask": "ask",
+  "Scope check": "scopeCheck",
+  "Constraints": "constraints",
+  "Assumptions": "assumptions",
+} as const;
+
+/** Body keys that hold header facts and have no `## ` heading. */
+export const MARKETING_WORK_REQUEST_HEADER = [] as const;

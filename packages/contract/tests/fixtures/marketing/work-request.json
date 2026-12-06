@@ -1,0 +1,114 @@
+{
+  "_from": "skills/account-manager/examples/work-request-rimal.md",
+  "envelope": {
+    "artifact": "work-request",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2026-10-22",
+    "author": "account-manager",
+    "status": "in-review",
+    "builtFrom": [
+      { "artifact": "client-brief", "version": 2 },
+      { "artifact": "proposal", "version": 1 },
+      { "artifact": "roadmap-90d", "version": 2 }
+    ],
+    "reviews": [],
+    "openItems": [
+      { "item": "Ask Layla: launch date, target, roaster slot",
+        "owner": { "person": "Account Manager" }, "due": "2026-10-22" },
+      { "item": "Confirm feasibility and date for two reels",
+        "owner": { "person": "Social Media Mgr" }, "due": "2026-10-22" },
+      { "item": "Priced option for challenge and influencers",
+        "owner": { "person": "Account Manager" }, "due": "2026-10-23" },
+      { "item": "Roast dates and tasting notes",
+        "owner": { "person": "Omar" }, "due": "2026-10-22" }
+    ],
+    "handOff": [
+      { "to": "project-manager",
+        "next": "Slot the launch work into the plan", "by": "2026-10-22" },
+      { "to": "creative-director",
+        "next": "Direction for a premium look", "by": "2026-10-22" },
+      { "to": "performance-lead",
+        "next": "Say whether paid support fits the budget",
+        "by": "2026-10-23" }
+    ]
+  },
+  "body": {
+    "request": {
+      "sender": "Layla",
+      "date": "2026-10-21",
+      "channel": "WhatsApp voice note",
+      "words": { "$lines": [
+        "Omar says the new Ethiopian lot lands next Friday. I want a proper",
+        "launch, a series of videos with the roaster, a gift box idea for",
+        "Eid and maybe a TikTok challenge, and can we get influencers?",
+        "Please send me something tomorrow. Make it feel premium."
+      ] }
+    },
+    "purpose": {
+      "wants": "the Ethiopian lot to sell out in its first four weeks",
+      "soThat": "subscription sign-ups rise",
+      "goalMetric": "orders of the lot and new subscriptions",
+      "target": { "notKnown": "asked of Layla on 2026-10-22" },
+      "baseline": { "notKnown": "asked of Layla on 2026-10-22" },
+      "judge": { "name": "Layla", "role": "founder" }
+    },
+    "ask": {
+      "deliverables": [
+        {
+          "name": "launch post set",
+          "format": "post",
+          "size": { "notKnown": "not stated in the request" },
+          "language": "English with Arabic captions",
+          "quantity": { "notKnown": "not stated in the request" }
+        },
+        {
+          "name": "reels, one with the roaster",
+          "format": "reel",
+          "size": { "notKnown": "not stated in the request" },
+          "language": "English with Arabic captions",
+          "quantity": { "value": 2, "unit": "count" }
+        }
+      ],
+      "audience": "coffee enthusiasts and home brewers",
+      "message": "a seasonal lot, roasted to order",
+      "callToAction": "order the lot or subscribe",
+      "mandatories": [],
+      "exclusions": [
+        "a TikTok challenge",
+        "influencer outreach",
+        "the Eid gift box idea"
+      ]
+    },
+    "scopeCheck": {
+      "value": "in-scope",
+      "scopeLine": "inside the signed 12 posts and 4 reels a month"
+    },
+    "constraints": {
+      "deliveryDate": { "notKnown": "asked of Layla on 2026-10-22" },
+      "reviewDate": { "notKnown": "asked of Layla on 2026-10-22" },
+      "liveDate": { "notKnown": "asked of Layla on 2026-10-22" },
+      "budget": "35000.00",
+      "assetsSupplied": [],
+      "assetsMissing": [
+        "roast dates and tasting notes from Omar",
+        "the roaster's availability from Layla"
+      ],
+      "approver": { "name": "Layla", "role": "founder" },
+      "delegate": { "name": "Omar", "role": "delegate" },
+      "regulatedReviews": { "notApplicable": "no regulated claim" }
+    },
+    "assumptions": [
+      {
+        "assumption": "Launch ready for the first roast",
+        "state": "not-confirmed",
+        "how": "asked of Layla on 2026-10-22"
+      },
+      {
+        "assumption": "Influencers are outside the AED 35,000 media budget",
+        "state": "confirmed",
+        "how": "from the proposal"
+      }
+    ]
+  }
+}

@@ -1,0 +1,775 @@
+{
+  "_from": "skills/project-manager/examples/daleel-project-plan.md",
+  "envelope": {
+    "artifact": "project-plan",
+    "client": "Daleel Home Care (fictional)",
+    "version": 1,
+    "date": "2027-01-08",
+    "author": "project-manager",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "roadmap-90d",
+        "version": 1
+      },
+      {
+        "artifact": "marketing-strategy",
+        "version": 1
+      },
+      {
+        "artifact": "client-brief",
+        "version": 1
+      },
+      {
+        "artifact": "onboarding-pack",
+        "version": 1
+      },
+      {
+        "artifact": "resource-confirmation",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "operations-manager",
+      "date": "2027-01-08"
+    },
+    "openItems": [
+      {
+        "item": "client input T02: access, number, prices",
+        "owner": "account-manager",
+        "due": "2027-01-13"
+      },
+      {
+        "item": "client input T13, T19: answers in 4 days",
+        "owner": "account-manager",
+        "due": "2027-02-04"
+      },
+      {
+        "item": "risk R1 ad account access late (6)",
+        "owner": "account-manager",
+        "due": "2027-01-14"
+      },
+      {
+        "item": "risk R2 Urdu reviewer away (4)",
+        "owner": "creative-director",
+        "due": "2027-01-20"
+      },
+      {
+        "item": "risk R3 booking widget limits form (6)",
+        "owner": "web-developer",
+        "due": "2027-01-14"
+      },
+      {
+        "item": "risk R4 Ramadan hours slow answers (6)",
+        "owner": "account-manager",
+        "due": "2027-02-05"
+      },
+      {
+        "item": "risk R5 dispatcher cannot absorb leads (6)",
+        "owner": "account-manager",
+        "due": "2027-02-05"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "operations-manager",
+        "next": "Sign off; confirm agent availability",
+        "by": "2027-01-11"
+      },
+      {
+        "to": "account-manager",
+        "next": "Chase T02 inputs; present the commitment",
+        "by": "2027-01-11"
+      },
+      {
+        "to": "ppc-specialist",
+        "next": "Confirm briefed tasks and due dates",
+        "by": "2027-01-12"
+      }
+    ]
+  },
+  "body": {
+    "objectiveAndCommitments": {
+      "objective": {
+        "goal": {
+          "$lines": [
+            "from 380 to 600 booked jobs a month by the end of the",
+            "summer peak at no more than AED 45 per booked job; 120 new",
+            "annual contracts in the year."
+          ]
+        },
+        "kpi": {
+          "value": 600,
+          "unit": "count"
+        }
+      },
+      "fixedDates": [],
+      "commitments": [
+        {
+          "date": "2027-02-15",
+          "deliverable": "campaign live",
+          "givenBy": "account-manager"
+        }
+      ],
+      "whatChanged": {
+        "notApplicable": "first version"
+      },
+      "monthlyMediaBudget": "18000.00"
+    },
+    "deliverables": [
+      {
+        "id": "D1",
+        "deliverable": "Tracking",
+        "artifactId": "measurement-plan",
+        "owner": "marketing-analyst",
+        "signer": "account-manager",
+        "due": "2027-01-21",
+        "state": "queued"
+      },
+      {
+        "id": "D2",
+        "deliverable": "Budget",
+        "artifactId": "budget-allocation",
+        "owner": "performance-lead",
+        "signer": "managing-director",
+        "due": "2027-01-18",
+        "state": "queued"
+      },
+      {
+        "id": "D3",
+        "deliverable": "Paid plan",
+        "artifactId": "paid-media-plan",
+        "owner": "ppc-specialist",
+        "signer": "performance-lead",
+        "due": "2027-01-21",
+        "state": "queued"
+      },
+      {
+        "id": "D4",
+        "deliverable": "Quote form",
+        "artifactId": "landing-page-build",
+        "owner": "web-developer",
+        "signer": "operations-manager",
+        "due": "2027-01-27",
+        "state": "queued"
+      },
+      {
+        "id": "D5",
+        "deliverable": "Email",
+        "artifactId": "email-campaign",
+        "owner": "crm-email-specialist",
+        "signer": "performance-lead",
+        "due": "2027-02-12",
+        "state": "queued"
+      }
+    ],
+    "taskSchedule": {
+      "tasks": [
+        {
+          "id": "T01",
+          "task": "Kickoff and input list",
+          "owner": "account-manager",
+          "signer": null,
+          "days": 1,
+          "class": "client-input"
+        },
+        {
+          "id": "T02",
+          "task": "Client access and numbers",
+          "owner": "client",
+          "signer": null,
+          "days": 3,
+          "class": "client-input"
+        },
+        {
+          "id": "T03",
+          "task": "measurement-plan",
+          "owner": "marketing-analyst",
+          "signer": "account-manager",
+          "days": 3,
+          "class": "build"
+        },
+        {
+          "id": "T04",
+          "task": "Sign-off measurement plan",
+          "owner": "account-manager",
+          "signer": null,
+          "days": 1,
+          "class": "sign-off"
+        },
+        {
+          "id": "T05",
+          "task": "Call and form tracking build",
+          "owner": "marketing-analyst",
+          "signer": "account-manager",
+          "days": 3,
+          "class": "build"
+        },
+        {
+          "id": "T06",
+          "task": "Call tracking test",
+          "owner": "marketing-analyst",
+          "signer": "account-manager",
+          "days": 1,
+          "class": "build"
+        },
+        {
+          "id": "T07",
+          "task": "paid-media-plan",
+          "owner": "ppc-specialist",
+          "signer": "performance-lead",
+          "days": 3,
+          "class": "build"
+        },
+        {
+          "id": "T08",
+          "task": "budget-allocation",
+          "owner": "performance-lead",
+          "signer": "managing-director",
+          "days": 2,
+          "class": "build"
+        },
+        {
+          "id": "T09",
+          "task": "MD sign-off budget",
+          "owner": "managing-director",
+          "signer": null,
+          "days": 1,
+          "class": "sign-off"
+        },
+        {
+          "id": "T10",
+          "task": "creative-brief",
+          "owner": "creative-director",
+          "signer": null,
+          "days": 1,
+          "class": "build"
+        },
+        {
+          "id": "T11",
+          "task": "Ad copy AR, EN, UR",
+          "owner": "copywriter",
+          "signer": "creative-director",
+          "days": 4,
+          "class": "copy"
+        },
+        {
+          "id": "T12",
+          "task": "Copy sign-off",
+          "owner": "creative-director",
+          "signer": null,
+          "days": 1,
+          "class": "sign-off"
+        },
+        {
+          "id": "T13",
+          "task": "Client approval of ads",
+          "owner": "client",
+          "signer": null,
+          "days": 4,
+          "class": "client-approval"
+        },
+        {
+          "id": "T14",
+          "task": "landing-page-spec",
+          "owner": "cro-specialist",
+          "signer": "performance-lead",
+          "days": 3,
+          "class": "build"
+        },
+        {
+          "id": "T15",
+          "task": "Form and page microcopy",
+          "owner": "copywriter",
+          "signer": "creative-director",
+          "days": 2,
+          "class": "copy"
+        },
+        {
+          "id": "T16",
+          "task": "landing-page-build",
+          "owner": "web-developer",
+          "signer": "operations-manager",
+          "days": 5,
+          "class": "build"
+        },
+        {
+          "id": "T17",
+          "task": "qa-report",
+          "owner": "web-developer",
+          "signer": "operations-manager",
+          "days": 2,
+          "class": "build"
+        },
+        {
+          "id": "T18",
+          "task": "Form tracking test",
+          "owner": "marketing-analyst",
+          "signer": "account-manager",
+          "days": 1,
+          "class": "build"
+        },
+        {
+          "id": "T19",
+          "task": "Client approval of page",
+          "owner": "client",
+          "signer": null,
+          "days": 4,
+          "class": "client-approval"
+        },
+        {
+          "id": "T20",
+          "task": "campaign-build",
+          "owner": "ppc-specialist",
+          "signer": "performance-lead",
+          "days": 3,
+          "class": "build"
+        },
+        {
+          "id": "T21",
+          "task": "Platform ad review",
+          "owner": "client",
+          "signer": null,
+          "days": 1,
+          "class": "filing"
+        },
+        {
+          "id": "T22",
+          "task": "Go or no-go",
+          "owner": "account-manager",
+          "signer": null,
+          "days": 1,
+          "class": "sign-off"
+        },
+        {
+          "id": "T24",
+          "task": "lifecycle-map",
+          "owner": "crm-email-specialist",
+          "signer": "performance-lead",
+          "days": 3,
+          "class": "build"
+        },
+        {
+          "id": "T25",
+          "task": "email-campaign build",
+          "owner": "crm-email-specialist",
+          "signer": "performance-lead",
+          "days": 5,
+          "class": "build"
+        }
+      ],
+      "dates": [
+        {
+          "id": "T01",
+          "start": "2027-01-11",
+          "end": "2027-01-11",
+          "after": []
+        },
+        {
+          "id": "T02",
+          "start": "2027-01-11",
+          "end": "2027-01-13",
+          "after": []
+        },
+        {
+          "id": "T03",
+          "start": "2027-01-12",
+          "end": "2027-01-14",
+          "after": [
+            "T01"
+          ]
+        },
+        {
+          "id": "T04",
+          "start": "2027-01-15",
+          "end": "2027-01-15",
+          "after": [
+            "T03"
+          ]
+        },
+        {
+          "id": "T05",
+          "start": "2027-01-18",
+          "end": "2027-01-20",
+          "after": [
+            "T04",
+            "T02"
+          ]
+        },
+        {
+          "id": "T06",
+          "start": "2027-01-21",
+          "end": "2027-01-21",
+          "after": [
+            "T05"
+          ]
+        },
+        {
+          "id": "T07",
+          "start": "2027-01-19",
+          "end": "2027-01-21",
+          "after": [
+            "T09"
+          ]
+        },
+        {
+          "id": "T08",
+          "start": "2027-01-14",
+          "end": "2027-01-15",
+          "after": [
+            "T01",
+            "T02"
+          ]
+        },
+        {
+          "id": "T09",
+          "start": "2027-01-18",
+          "end": "2027-01-18",
+          "after": [
+            "T08"
+          ]
+        },
+        {
+          "id": "T10",
+          "start": "2027-01-22",
+          "end": "2027-01-22",
+          "after": [
+            "T07"
+          ]
+        },
+        {
+          "id": "T11",
+          "start": "2027-01-25",
+          "end": "2027-01-28",
+          "after": [
+            "T10",
+            "T15"
+          ]
+        },
+        {
+          "id": "T12",
+          "start": "2027-01-29",
+          "end": "2027-01-29",
+          "after": [
+            "T11"
+          ]
+        },
+        {
+          "id": "T13",
+          "start": "2027-02-01",
+          "end": "2027-02-04",
+          "after": [
+            "T12"
+          ]
+        },
+        {
+          "id": "T14",
+          "start": "2027-01-14",
+          "end": "2027-01-18",
+          "after": [
+            "T01",
+            "T02"
+          ]
+        },
+        {
+          "id": "T15",
+          "start": "2027-01-19",
+          "end": "2027-01-20",
+          "after": [
+            "T14"
+          ]
+        },
+        {
+          "id": "T16",
+          "start": "2027-01-21",
+          "end": "2027-01-27",
+          "after": [
+            "T14",
+            "T15"
+          ]
+        },
+        {
+          "id": "T17",
+          "start": "2027-01-28",
+          "end": "2027-01-29",
+          "after": [
+            "T16"
+          ]
+        },
+        {
+          "id": "T18",
+          "start": "2027-02-01",
+          "end": "2027-02-01",
+          "after": [
+            "T17",
+            "T05"
+          ]
+        },
+        {
+          "id": "T19",
+          "start": "2027-02-01",
+          "end": "2027-02-04",
+          "after": [
+            "T17"
+          ]
+        },
+        {
+          "id": "T20",
+          "start": "2027-02-01",
+          "end": "2027-02-03",
+          "after": [
+            "T09",
+            "T12"
+          ]
+        },
+        {
+          "id": "T21",
+          "start": "2027-02-04",
+          "end": "2027-02-04",
+          "after": [
+            "T20"
+          ]
+        },
+        {
+          "id": "T22",
+          "start": "2027-02-05",
+          "end": "2027-02-05",
+          "after": [
+            "T21",
+            "T18",
+            "T19",
+            "T13",
+            "T06"
+          ]
+        },
+        {
+          "id": "T24",
+          "start": "2027-01-22",
+          "end": "2027-01-26",
+          "after": [
+            "T07"
+          ]
+        },
+        {
+          "id": "T25",
+          "start": "2027-02-08",
+          "end": "2027-02-12",
+          "after": [
+            "T24",
+            "T22"
+          ]
+        }
+      ],
+      "estimateMethod": {
+        "$lines": [
+          "three-point for T16 and T11, the norm range for",
+          "the rest; client tasks T13 and T19 are 4 days, not 3, because",
+          "they fall before the estimated start of Ramadan [judgment]."
+        ]
+      }
+    },
+    "criticalPathAndBuffers": {
+      "chains": [
+        [
+          "T02",
+          "T08",
+          "T09",
+          "T07",
+          "T10",
+          "T11",
+          "T12",
+          "T20",
+          "T21"
+        ],
+        [
+          "T02",
+          "T14",
+          "T15",
+          "T16",
+          "T17",
+          "T19"
+        ]
+      ],
+      "totalWorkingDays": 20,
+      "nearCritical": {
+        "tasks": [
+          "T18",
+          "T06"
+        ],
+        "slackDays": 3
+      },
+      "projectBuffer": {
+        "days": 5,
+        "percentOfPath": 25,
+        "reason": "first work with this client"
+      },
+      "otherBuffers": {
+        "$lines": [
+          "none in phase 1; two working days before Eid",
+          "al-Fitr are held from phase 2."
+        ]
+      },
+      "forecastDate": "2027-02-08",
+      "committedDate": "2027-02-15",
+      "gapWorkingDays": 5,
+      "p85Date": "2027-02-12"
+    },
+    "calendar": {
+      "clientWeek": {
+        "$lines": [
+          "Monday to Friday for approvals (Khalid); the",
+          "dispatcher works the weekend."
+        ]
+      },
+      "holidays": [
+        {
+          "holiday": "Eid al-Fitr",
+          "status": "estimate",
+          "dates": "Tue 9 or Wed 10 Mar 2027 by month length"
+        }
+      ],
+      "ramadan": {
+        "startsAbout": "2027-02-08",
+        "reducedHoursPerDay": {
+          "value": 2,
+          "unit": "hours"
+        }
+      },
+      "leaveAndSummer": {
+        "$lines": [
+          "no leave known; ask in May for July and",
+          "August."
+        ]
+      },
+      "daysRemoved": [
+        "2027-03-09",
+        "2027-03-10",
+        "2027-03-11",
+        "2027-03-12"
+      ]
+    },
+    "responsibilityMatrix": [
+      {
+        "deliverable": "D1 tracking",
+        "r": "marketing-analyst",
+        "a": "account-manager",
+        "c": [
+          "web-developer"
+        ],
+        "i": [
+          "ppc-specialist"
+        ]
+      },
+      {
+        "deliverable": "D2 budget",
+        "r": "performance-lead",
+        "a": "managing-director",
+        "c": [
+          "ppc-specialist"
+        ],
+        "i": [
+          "account-manager"
+        ]
+      },
+      {
+        "deliverable": "D3 paid plan",
+        "r": "ppc-specialist",
+        "a": "performance-lead",
+        "c": [
+          "marketing-analyst"
+        ],
+        "i": [
+          "account-manager"
+        ]
+      },
+      {
+        "deliverable": "D4 quote form",
+        "r": "web-developer",
+        "a": "operations-manager",
+        "c": [
+          "cro-specialist"
+        ],
+        "i": [
+          "account-manager"
+        ]
+      },
+      {
+        "deliverable": "D5 email",
+        "r": "crm-email-specialist",
+        "a": "performance-lead",
+        "c": [
+          "copywriter"
+        ],
+        "i": [
+          "account-manager"
+        ]
+      }
+    ],
+    "capacity": {
+      "rows": [
+        {
+          "agent": "copywriter",
+          "week": "2027-W03",
+          "plannedHours": 8,
+          "availableHours": 20,
+          "percentLoaded": 40
+        },
+        {
+          "agent": "copywriter",
+          "week": "2027-W04",
+          "plannedHours": 16,
+          "availableHours": 20,
+          "percentLoaded": 80
+        },
+        {
+          "agent": "creative-director",
+          "week": "2027-W04",
+          "plannedHours": 4,
+          "availableHours": 22,
+          "percentLoaded": 18
+        },
+        {
+          "agent": "web-developer",
+          "week": "2027-W04",
+          "plannedHours": 21,
+          "availableHours": 30,
+          "percentLoaded": 70
+        }
+      ],
+      "confirmation": {
+        "version": 1,
+        "date": "2027-01-11"
+      }
+    },
+    "cadenceAndEscalation": {
+      "dailyCheck": "09:00",
+      "weekly": {
+        "planningDay": "monday",
+        "reportDay": "monday",
+        "recipients": [
+          "account-manager",
+          "operations-manager"
+        ]
+      },
+      "limits": "3 items in progress per agent; 5 in review per signer.",
+      "escalationLadder": [
+        "owner and project-manager",
+        "the blocker's owner",
+        "operations-manager",
+        {
+          "$lines": [
+            "account-manager and managing-director through the Operations",
+            "Manager"
+          ]
+        }
+      ],
+      "changeIntake": {
+        "$lines": [
+          "work-request and change-order through the",
+          "Account Manager."
+        ]
+      }
+    }
+  }
+}
