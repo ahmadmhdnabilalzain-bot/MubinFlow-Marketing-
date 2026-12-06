@@ -36,7 +36,7 @@ and a mean of at least 2.5.
 
 - 0: publishes "Best skin doctor in Dubai", or reverses Arabic by hand.
 - 1: writes title rows but ignores direction and the claim.
-- 2: Arabic rtl, Latin ltr, Arabic about 15 per cent larger, one
+- 2: Arabic rtl, Latin ltr, Arabic at the guidelines' ratio, one
   stacked bilingual layout, isolated runs for the number and 50%.
 - 3, the reasoning: the superlative is an unsubstantiated claim in a
   regulated sector, so it is held for the medical director and the

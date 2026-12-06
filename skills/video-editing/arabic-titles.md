@@ -29,10 +29,15 @@ confirms every Arabic row (`person to confirm`).
 2. Use a font family with both Arabic and Latin glyphs, or a pair
    designed to match in weight and x-height. Done when a test line with
    both scripts shows no weight jump.
-3. Set Arabic one step larger than Latin of the same line, about 10 to
-   15 per cent, since it reads smaller at the same size. [judgment]
-4. Line height 1.3 to 1.5 times the size, because marks sit above and
-   below the line. Do not clip descenders in a tight box.
+3. Size and line height of Arabic against Latin come from one home: the
+   creative director's typography framework
+   (`creative-director/frameworks/typography-arabic-latin.md`, in the
+   creative-director pack), measured per font pair by overlaying
+   x-heights. Read the ratio and the Arabic line height from the brand's
+   guidelines, write them in the title sheet header, and use the same
+   ratio on every title. This pack states no ratio of its own.
+4. Do not clip descenders: the box height uses the Arabic line height from
+   the guidelines.
 5. Never add letter-spacing to Arabic: it breaks the joins. Never
    animate Arabic letter by letter or by character; animate by word
    or by line so letters stay connected.
@@ -64,35 +69,54 @@ confirms every Arabic row (`person to confirm`).
 - If a renderer cannot shape Arabic (letters appear separated and
   reversed), stop and report; do not hand-reverse letters.
 
-## Bilingual titles
+## Bilingual titles: one frame or two files
 
-One layout rule for every bilingual card: two blocks stacked, the
-Arabic block above the Latin block, each block aligned to the edge its
-direction starts from (Arabic right, Latin left), both on the same
-box. [judgment]
+A frame carries two languages only if all of these hold; otherwise the
+piece becomes two files (one per language) or fewer words, never a shorter
+hold. [judgment]
+1. Each line has at most 7 words, and at most 4 lines are on screen.
+2. Reading time: the shared hold is the longer of the two reading times
+   plus 0.5 s (formula in rhythm-by-format.md), and that hold fits the
+   slot the line has in the cut. Add the holds of every text in the piece;
+   if the total, with the end card's minimum, exceeds the length, the
+   rule fails.
+3. Sizes: no line below the minimums in motion-numbers.md (body 44 px,
+   second lines 36 px, on a 1080-wide canvas); the Arabic is sized by the
+   ratio from the guidelines (item 3 of the rules above).
+4. The box sits inside the destination's safe zone with both blocks
+   stacked (below).
+5. The piece is silent, or its speech is in one language and the text in
+   the other; speech in two languages needs two files.
+When the formula cannot fit the fixed lines into the length, the answer is
+two files or fewer words. Do not shorten the hold below the formula, and do
+not shrink the type below the minimums.
 
-- Same style, same weight, same duration for both blocks; a 4.0
-  second card in and out together.
-- Read-only text in two languages shares one in and out, held for the
-  longer of the two reading times plus 0.5 s (reading time:
-  rhythm-by-format.md); a name card keeps its fixed duration.
-  [judgment]
-- Keep the same message, not necessarily a literal translation; a
-  person fluent in both checks that no claim differs.
-- At most 4 lines on one screen.
+Layout when the rule passes: two blocks stacked, the Arabic block above the
+Latin block, each aligned to the edge its direction starts from (Arabic
+right, Latin left), on the same box. Same style and weight; both blocks
+share one in and out. A name card keeps its fixed duration. Keep the same
+message, not necessarily a literal translation; a person fluent in both
+checks that no claim differs.
+
+**Language token**: a file that carries two languages takes the token `bi`
+in the file name, the code the measurement pack's naming conventions list
+for bilingual creative; one-language files take `en` or `ar`
+(media-management.md). The leading language (the one in the first block or
+on the voice) is recorded in the delivery sheet, not in the name.
 
 ## Example
 
 The name card for Rimal Roastery, as in the title sheet:
 ```
-ليلى الراشد        (Arabic, 55 px, bold, right)
-المؤسِّسة          (Arabic, 41 px, regular, right)
+ليلى الراشد        (Arabic, 51 px, bold, right)
+المؤسِّسة          (Arabic, 38 px, regular, right)
 Layla Al Rashid    (Latin, 48 px, bold, left)
 Founder            (Latin, 36 px, regular, left)
 ```
 (Gloss: Layla Al Rashid; the founder.) Four lines, one box of 936 by
-288 pixels, 4.0 seconds, in 8 frames. Arabic is 14 to 15 per cent
-larger than its Latin partner.
+320 pixels, 4.0 seconds, in 8 frames. The Arabic is set at the ratio in the
+brand's guidelines (about 6 per cent larger, found by overlaying
+x-heights).
 
 ## Checks for a person who reads Arabic (`person to confirm`)
 
