@@ -12,3 +12,4 @@ export type {
 export { JOBS, dueSlot, type JobRow } from "./jobs-table";
 export { heartbeatLost, type Heartbeat } from "./status";
 export type { JobState } from "./jobs";
+export { unjoinedJobs } from "./unjoined";
