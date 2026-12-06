@@ -7,7 +7,7 @@
 // standing, and a flag that cannot be read is a refusal.
 import { z } from "zod";
 import {
-  Id, MarketingAgentId, MarketingClientId, MarketingNeverId,
+  MarketingAgentId, MarketingClientId, MarketingId, MarketingNeverId,
 } from "@payroll/contract";
 import {
   marketingFlagAction, marketingFlagAudience, marketingFlagConsent,
@@ -20,7 +20,7 @@ import {
   marketingActionRaises, marketingGuardOf, marketingRaisesOf,
 } from "./flagger-facts";
 import {
-  MarketingLowerId, marketingRaiseAll, marketingSettle,
+  marketingRaiseAll, marketingSettle,
   type MarketingFlaggerEnv, type MarketingFlaggerOptions,
   type MarketingFlaggerPorts,
 } from "./flagger-raise";
@@ -35,17 +35,17 @@ export type { MarketingStoredFlag } from "./flagger-store";
 export type { MarketingTextOutcome } from "./flagger-text";
 
 const Action = z.strictObject({ client: MarketingClientId,
-  action: MarketingLowerId });
+  action: MarketingId });
 const Type = z.enum(["action", "incoming"]);
 const Facts = z.strictObject({ client: MarketingClientId,
-  subject: MarketingLowerId,
+  subject: MarketingId,
   subjectType: Type, agent: MarketingAgentId,
   rule: z.enum(MARKETING_FLAG_RULES),
   facts: z.unknown() });
 const Host = z.strictObject({ client: MarketingClientId,
-  subject: MarketingLowerId,
+  subject: MarketingId,
   subjectType: Type, agent: MarketingAgentId, flag: MarketingNeverId,
-  ref: MarketingLowerId.optional() });
+  ref: MarketingId.optional() });
 
 const RULES: Record<(typeof MARKETING_FLAG_RULES)[number],
   (f: unknown) => MarketingRaised> = {

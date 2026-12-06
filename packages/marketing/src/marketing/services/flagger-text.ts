@@ -151,10 +151,6 @@ export async function marketingFlagText(
   if (!p.success) return marketingRefuse("invalid-input" as const,
     "the event is not valid");
   const e = p.data;
-  if (e.id !== e.id.toLowerCase()) {
-    return marketingRefuse("invalid-input" as const,
-      "an id is in lower case");
-  }
   const r = await run(env, e);
   if ("ok" in r) return r;
   const s = await marketingSettle(env, e.client, [incoming(e)], "to-read");

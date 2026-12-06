@@ -3,7 +3,7 @@
 // call answers is decided from every flag standing, never from what
 // this call raised.
 import {
-  Id, MARKETING_ACTION_CLASSES, type MarketingAuditEntry,
+  MARKETING_ACTION_CLASSES, type MarketingAuditEntry,
   type MarketingInboxKind, type MarketingNeverId,
 } from "@payroll/contract";
 import {
@@ -56,12 +56,6 @@ export async function marketingSureness(
 export type MarketingFlaggerEnv = {
   ports: MarketingFlaggerPorts; options: MarketingFlaggerOptions;
 };
-
-/** An id as the flagger takes it: a UUID in lower case. One check, in
- * one place, so an id in another letter case is never a second id.
- * contract: missing (the schema accepts any case). */
-export const MarketingLowerId = Id.refine((v) => v === v.toLowerCase(),
-  { message: "an id is in lower case" });
 
 /** Waits for a promise at most `ms`, exclusive of scheduling jitter: an
  * answer a few milliseconds either side of the limit may fall either
