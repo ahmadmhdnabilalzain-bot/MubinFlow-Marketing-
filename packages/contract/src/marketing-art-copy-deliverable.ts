@@ -11,7 +11,10 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import {
-  MarketingAttentionRow,
+  MarketingCopyCaseRow,
+  checkBuiltFrom,
+  checkCues,
+  checkHookLanguage,
   requireBuiltFrom,
 } from "./marketing-attention-case";
 
@@ -84,6 +87,7 @@ const Block = z.strictObject({
 });
 
 const Claim = z.strictObject({
+  id: text(1, 40).optional(),
   claim: text(1, 200),
   type: z.enum(["fact", "number", "comparison", "superlative", "offer",
     "outcome", "testimonial", "price", "health", "finance", "tax"]),
@@ -110,12 +114,47 @@ const TestPlan = marketingOptionalSection({
   metricAndSource: marketingProse(800),
 });
 
+type CopyBody = {
+  assets: { assetId: string; language: string }[];
+  attentionCase: z.infer<typeof MarketingCopyCaseRow>[];
+  claimsLog: { id?: string | undefined }[];
+};
+
+function checkCaseRows(b: CopyBody, ctx: z.RefinementCtx) {
+  const ids = b.assets.map((a) => a.assetId);
+  const logged = b.claimsLog.flatMap((c) => c.id ? [c.id] : []);
+  b.attentionCase.forEach((r, i) => {
+    const at = ["attentionCase", i];
+    const named = r.assets.map((x) => b.assets.find((a) => a.assetId === x));
+    r.assets.forEach((x, j) => {
+      if (!ids.includes(x)) {
+        ctx.addIssue({ code: "custom", path: [...at, "assets", j],
+          message: `${x} is not an asset of this deliverable` });
+      }
+    });
+    const langs = new Set(named.flatMap((a) => a ? [a.language] : []));
+    const lang = langs.has("both") || (langs.has("en") && langs.has("ar"))
+      ? "both" : [...langs][0];
+    if (lang) checkHookLanguage(r.hookAsWritten, lang, ctx,
+      [...at, "hookAsWritten"]);
+    const proofs = (r.claimIds ?? []).filter((x) => logged.includes(x));
+    (r.claimIds ?? []).forEach((x, j) => {
+      if (!logged.includes(x)) {
+        ctx.addIssue({ code: "custom", path: [...at, "claimIds", j],
+          message: `${x} is not a row of the claims log` });
+      }
+    });
+    checkCues(r.hookAsWritten, ctx, [...at, "hookAsWritten"],
+      proofs.length > 0 ? ["*"] : []);
+  });
+}
+
 /** The body of a copy deliverable, one key per template section. */
 export const MarketingCopyDeliverableBody = z.strictObject({
   brief: Brief,
   voiceOfCustomer: Voice,
   assets: marketingTable(Block, { min: 1 }),
-  attentionCase: marketingTable(MarketingAttentionRow, { min: 1 }),
+  attentionCase: marketingTable(MarketingCopyCaseRow, { min: 1 }),
   claimsLog: marketingTable(Claim),
   policyAndCompliance: Policy,
   testPlan: TestPlan,
@@ -123,7 +162,8 @@ export const MarketingCopyDeliverableBody = z.strictObject({
     preHandoffChecklistResult: marketingProse(800),
   }),
 }).superRefine((b, ctx) => {
-  const cased = b.attentionCase.map((r) => r.id);
+  const cased = b.attentionCase.flatMap((r) => r.assets);
+  checkCaseRows(b, ctx);
   b.assets.forEach((a, i) => {
     if (!cased.includes(a.assetId)) {
       ctx.addIssue({ code: "custom", path: ["attentionCase"],
@@ -156,6 +196,8 @@ export const MarketingCopyDeliverable = marketingArtifact(
   "copy-deliverable", MarketingCopyDeliverableBody,
 ).superRefine((doc, ctx) => {
   requireBuiltFrom(doc, ctx, ["brand-guidelines"], "a copy deliverable");
+  doc.body.attentionCase.forEach((r, i) => checkBuiltFrom(doc, r.caseOf,
+    ctx, ["body", "attentionCase", i, "caseOf"]));
 });
 export type MarketingCopyDeliverable =
   z.infer<typeof MarketingCopyDeliverable>;

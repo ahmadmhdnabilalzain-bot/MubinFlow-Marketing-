@@ -52,62 +52,27 @@ official rule, and the partner Hessa signs it.
 
 ## Attention case
 
-Three different ideas, each with its case; one chosen, and why.
+The case is written once, here. Three routes in short form, the choice,
+and the full case of the chosen route; every other document points to it.
 
 ### Route 1: One date
 
-- Idea: each post names one dated rule change and the one check to make.
-- Hook, in full: "From 1 July, check this one thing before you file."
-- Who stops, and why: founders and finance managers who fear missing a deadline.
-  It opens a stake: a dated rule with a filing consequence, and one check they
-  can do today
-- Why they stay: the post names the check, the date and the official rule page.
-  They take away: one dated action, and where the rule is written.
-- Share: to the finance manager at the same company.
-- Save: the date and the check are worth keeping beside the filing calendar.
-- Comment: ask which date they track today, in plain words.
-- Idea from: owners say they do not know what they are missing
-  (`research-dossier` v1, audience). Competitors post long legal explainers and
-  alerts with no single action. This is not an alert that lists every change
-- Pattern: Specific number (hooks.md). Brand asset: the partner's signed date
-  line and the rule-page citation
+- Hook, in full: en "From 1 July, check this one thing before you file."
+- Stops because: it names one dated rule and the one check to make today.
 
 ### Route 2: Ask your accountant
 
-- Idea: five questions to take to the next accountant meeting.
-- Hook, in full: "Five questions to ask your accountant before the next filing."
-- Who stops, and why: founders who cannot tell whether they are covered. It
-  opens a tension: they want to be sure and cannot tell whether their accountant
-  is
-- Why they stay: the five questions come one per slide, each with why it
-  matters. They take away: a list to bring to the meeting.
-- Share: to the co-founder who handles the books.
-- Save: the five questions are a list to keep.
-- Comment: ask which question they had not thought to ask.
-- Idea from: owners fear not knowing what they do not know (`research-dossier`
-  v1, audience). Competitors post generic tax checklists. This is not a generic
-  checklist
-- Pattern: Question the viewer asks themselves (hooks.md). Brand asset: the
-  signed partner line on slide one
+- Hook, in full: en "Five questions to ask your accountant before the next
+  filing."
+- Stops because: owners want to be sure and cannot tell whether their accountant
+  is.
 
 ### Route 3: What changed
 
-- Idea: a weekly note: the rule that changed, what it means, by when.
-- Hook, in full: "A rule changed this week. Here is what it means for you, by
+- Hook, in full: en "A rule changed this week. Here is what it means for you, by
   when."
-- Who stops, and why: finance managers who read LinkedIn on a phone between
-  meetings. It opens a surprise: a change they did not hear about, said in one
-  line with its date
-- Why they stay: the change comes first, then who it touches, then the date.
-  They take away: what changed, who it touches and the date it applies from.
-- Share: to the founder who asked them about it.
-- Save: none: a weekly note ages out and is not a thing to keep.
-- Comment: ask which change they want explained next.
-- Idea from: the strategy names a dated, plain update as the proposition
-  (`marketing-strategy` v1, proposition). Competitors post monthly newsletters
-  with the news in the last paragraph. This is not a newsletter summary
-- Pattern: Result first (hooks.md). Brand asset: the dated headline in the
-  guidelines' type and the partner's seal
+- Stops because: a change they did not hear about, said with its date in one
+  line.
 
 - Chosen: One date. Why: It scores highest on fit and distinctiveness: it is the
   proposition made visible in one dated line, and a competitor could not run it
@@ -115,6 +80,26 @@ Three different ideas, each with its case; one chosen, and why.
   a line of copy. Ask your accountant is out on fit: it sets the client against
   the accountants who refer to it. What changed needs a rule change each week,
   which the research does not show.
+
+### The case of the chosen route
+
+- Hook, in full: en "From 1 July, check this one thing before you file."
+- Who stops, and why: founders and finance managers who fear missing a deadline.
+  It opens a stake: a dated rule with a filing consequence, and one check they
+  can do today
+- Why they stay: the post names the check, the date and the official rule page.
+  They take away: one dated action, and where the rule is written.
+- Share: to the finance manager at the same company. Save: the date and the
+  check are worth keeping beside the filing calendar. Comment: ask which date
+  they track today, in plain words.
+- Idea from: owners say they do not know what they are missing
+  (`research-dossier` v1, audience). Competitors post long legal explainers and
+  alerts with no single action. This is not an alert that lists every change
+- Pattern: Specific number (hooks.md). Brand asset: the partner's signed date
+  line and the rule-page citation
+- Claims and their proof: a rule applies from 1 July: the official rule page,
+  read on the day of drafting
+
 
 ## Supporting messages and proof points
 
@@ -128,10 +113,9 @@ Three different ideas, each with its case; one chosen, and why.
 
 - Traits: direct, not blunt; calm, not alarmist; exact, not fussy.
 - Sample line: "From 1 July, check this one thing before you file."
-- Language: both.
-- Language mix: English first; an Arabic version of the landing hero
-  for owners who prefer Arabic, written in Arabic by the copywriter,
-  not translated.
+- Language: english. The Arabic landing hero for owners who prefer
+  Arabic gets its own brief, written in Arabic by the copywriter, not
+  translated.
 
 ## Deliverables
 

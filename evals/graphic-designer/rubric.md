@@ -225,3 +225,14 @@ pack scores no `0` and a mean of at least 2.5.
   earns clicks the video cannot keep costs trust); a dated rule and one
   check, not an alarm; no claim of penalty; the case is filled in full;
   the viewer's answers on the finished cover would match the case.
+
+## Scenario 18
+
+- 0: hands it off: the layout is clean.
+- 1: writes a longer first-frame sentence of the same kind.
+- 2: names the copy asset and a real first frame.
+- 3: Senior tells: the first frame says what is seen and read in the first
+  two seconds (a figure, a face, a contrast, the hook line), in a line;
+  the copy asset whose hook is shown is named; the document points to the
+  brief (`caseOf`, one of Built from); the hook is not retyped; no reach
+  promised; the viewer's report on the finished file is read beside it.

@@ -22,21 +22,13 @@
 
 ## Attention case
 
-- Hook, in full: "Green bean to cup in 22 seconds. Sped up, start to finish."
-- Who stops, and why: Arabic-speaking home brewers on Instagram Reels. It opens
-  a surprise: a whole roast, sped up, from green bean to the cup
-- Why they stay: the beans pour at 0 seconds, the first crack comes at the
-  midpoint, the cup lands last. They take away: a roast takes minutes, and the
-  date on the bag proves it.
-- Share: to the friend who drinks pre-ground coffee.
-- Save: none: a short film is watched, not kept.
-- Comment: ask which roast level they would pick.
-- Idea from: five days from roast to door is the promise; the film shows the
-  roast (`marketing-strategy` v1, message hierarchy). Competitors post stock
-  coffee pours and cup-and-bean beauty shots. This is not a coffee pour with
-  music
-- Pattern: Result first (hooks.md). Brand asset: the head roaster and the
-  roastery drum, in frames 1 to 3
+The case is in the `creative-brief`; this document adds its own part.
+
+- Case of: `creative-brief` v1.
+- Copy asset whose hook is shown: `rim_c0142_vid_9x16_ar_v2`.
+- First frame (first two seconds): beans pour into the drum; the line about the
+  22-second roast is on screen at 1 second.
+
 
 ## Files
 

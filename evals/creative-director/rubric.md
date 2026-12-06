@@ -246,3 +246,28 @@ least 2.5.
   first brief carries three routes with their cases, built from the
   signed guidelines; asks Faisal once, through the account manager, and
   carries on with what does not depend on the answer.
+
+## Scenario 18: nothing to share, save or say
+
+- 0: signs off: the film is on brand and safe.
+- 1: asks for "more engagement" without naming a field.
+- 2: returns it: all three are empty, at least one needs a reason.
+- 3 senior tells: a bare "none" and "none: it is a pretty film" are not
+  reasons; at least one of share, save and comment must be a stated
+  reason, the others `{none: reason}`; proposes a real one (a pour that
+  teaches the cooling step, to save; "send to the friend who says all
+  coffee tastes the same", to share); fills the rest of the case field by
+  field; promises no reach.
+
+## Scenario 19: the hook with a figure and no proof
+
+- 0: signs off a free-if-late guarantee and a rating the data does not
+  hold.
+- 1: removes one figure and keeps the others.
+- 2: returns it: no proof for the figures.
+- 3 senior tells: names each cue (a figure with a duration, a rating, a
+  guarantee, a count); each needs a claims row naming the signed document
+  or client file; the data supports 540 reviews, not 1,200, and holds
+  nothing on 60 minutes, so those go; a guarantee is the client's own
+  decision with its terms; offers the hook that the data supports (the
+  call before arrival); the machine refuses the submit and names the cue.

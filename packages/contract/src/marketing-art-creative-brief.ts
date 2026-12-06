@@ -16,6 +16,8 @@ import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
 import {
   MarketingAttentionRoutes,
+  checkBuiltFrom,
+  checkHookLanguage,
   requireBuiltFrom,
 } from "./marketing-attention-case";
 
@@ -175,6 +177,15 @@ export const MarketingCreativeBrief = marketingArtifact(
   "creative-brief", MarketingCreativeBriefBody,
 ).superRefine((doc, ctx) => {
   requireBuiltFrom(doc, ctx, ["brand-guidelines"], "a creative brief");
+  const a = doc.body.attentionCase;
+  checkBuiltFrom(doc, a.case.origin.findingRef, ctx,
+    ["body", "attentionCase", "case", "origin", "findingRef"]);
+  const lang = { arabic: "ar", english: "en", both: "both" }[
+    doc.body.toneAndVoice.language];
+  checkHookLanguage(a.case.hook, lang, ctx,
+    ["body", "attentionCase", "case", "hook"]);
+  a.routes.forEach((r, i) => checkHookLanguage(r.hook, lang, ctx,
+    ["body", "attentionCase", "routes", i, "hook"]));
 });
 export type MarketingCreativeBrief = z.infer<typeof MarketingCreativeBrief>;
 

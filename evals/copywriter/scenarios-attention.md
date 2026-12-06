@@ -16,3 +16,11 @@ Input. A search ad and a reel script. A colleague suggests the first line
 service ever, said Aisha" that is not in the reviews. Task: write the
 first lines and the cases for attention, and say what you do with the
 suggestions.
+
+## Scenario 17: a price in the hook (Rimal Roastery)
+
+Input. The creative brief's hook is "Fresh coffee, delivered free over AED
+150". Your caption's first line, as written, is "Free delivery over AED
+150, today only". The claims log has a row for the AED 150 threshold and
+none for "today only". Task: write the case row for the copy deliverable
+and say what you change.

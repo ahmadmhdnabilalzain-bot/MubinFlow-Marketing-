@@ -15,14 +15,15 @@ written in the deliverable with the reason it stands.
 
 ## The case for attention (must pass)
 
-- [ ] Every asset has a case: hook in full; who stops and why; why
-      they stay and what they take away; share, save and comment,
-      each stated or "none" with the reason; the finding it rests on
-      and what named competitors post; the pattern and the brand
-      asset from the guidelines.
-- [ ] No field holds a generality; the hook is kept by the text.
+- [ ] Every asset is named in a row (the Arabic and English twins may
+      share one) that points to the case in the `creative-brief`
+      (`caseOf`) and gives the hook as written in each language of the
+      asset, with what changed from the brief's hook and why, or
+      "nothing".
+- [ ] A hook that makes a claim names the rows of the claims log that
+      hold its proof; no hook is a generality or promises reach.
 - [ ] Nothing is invented to earn a stop: no fact, figure, scarcity or
-      testimonial; no promise of reach.
+      testimonial.
 
 ## Facts and claims
 

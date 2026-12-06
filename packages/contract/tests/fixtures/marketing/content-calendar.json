@@ -416,7 +416,7 @@
       },
       {
         "id": "rim_202702_006",
-        "hook": "After iftar, the best 4 minutes of your night.",
+        "hook": "After iftar, four minutes that are only yours.",
         "message": {
           "$lines": [
             "The iftar-hour brew; no daytime eating or drinking on",
@@ -454,42 +454,16 @@
       {
         "id": "rim_202702_001",
         "case": {
-          "hook": "Roasted Sunday, at your door Thursday.",
+          "hook": {
+            "en": "Roasted Sunday, at your door Thursday.",
+            "ar": "حُمِّصت يوم الأحد، وتصلك يوم الخميس."
+          },
           "whoStops": {
-            "who": {
-              "$lines": [
-                "home brewers who cannot tell how old the beans they buy are"
-              ]
-            },
-            "opens": "stake",
-            "named": {
-              "$lines": [
-                "the bag in their cupboard may be months old; this one shows",
-                "its roast date"
-              ]
-            }
-          },
-          "whyStay": {
-            "staysFor": {
-              "$lines": [
-                "slides 2 to 5 follow one bag from drum to door, day by day."
-              ]
-            },
-            "takeaway": {
-              "$lines": [
-                "freshness is a date printed on the bag, not a promise."
-              ]
-            }
-          },
-          "share": {
             "$lines": [
-              "to the friend who still buys beans from a supermarket shelf."
+              "home brewers who cannot tell how old their beans are: the bag",
+              "may be months old; this one shows its roast date"
             ]
           },
-          "save": {
-            "none": "a story told in order, not a thing to keep."
-          },
-          "comment": "ask which day of the week they brew their freshest cup.",
           "origin": {
             "finding": {
               "$lines": [
@@ -497,21 +471,10 @@
                 "bag"
               ]
             },
-            "findingRef": "`marketing-strategy` v1, message hierarchy",
-            "competitorsPost": {
-              "$lines": [
-                "bag shots with the word fresh in the caption and no date"
-              ]
-            },
-            "thisIsNot": "a bag shot that only says fresh"
-          },
-          "make": {
-            "pattern": "Result first",
-            "patternSource": "hooks.md",
-            "brandAsset": {
-              "$lines": [
-                "the roast-date stamp on the kraft label, on every slide"
-              ]
+            "findingRef": {
+              "artifact": "marketing-strategy",
+              "version": 1,
+              "where": "message hierarchy"
             }
           }
         }
@@ -519,29 +482,15 @@
       {
         "id": "rim_202702_002",
         "case": {
-          "hook": "Your V60 is bitter because of one thing.",
+          "hook": {
+            "en": "Your V60 is bitter because of one thing."
+          },
           "whoStops": {
-            "who": "home brewers who own a V60 and dislike what it makes",
-            "opens": "question",
-            "named": {
-              "$lines": [
-                "the question they ask every morning: why does mine taste",
-                "bitter?"
-              ]
-            }
+            "$lines": [
+              "home brewers who own a V60 and dislike the cup: why does mine",
+              "taste bitter?"
+            ]
           },
-          "whyStay": {
-            "staysFor": {
-              "$lines": [
-                "the cause is held back to the last seconds; each step rules",
-                "out a guess."
-              ]
-            },
-            "takeaway": "grind one step coarser and the cup changes."
-          },
-          "share": "to the friend whose pour-over is bitter.",
-          "save": "the fix is one line worth keeping beside the grinder.",
-          "comment": "ask which step their grinder is on today.",
           "origin": {
             "finding": {
               "$lines": [
@@ -549,22 +498,10 @@
                 "better cup"
               ]
             },
-            "findingRef": "`marketing-strategy` v1, audience",
-            "competitorsPost": {
-              "$lines": [
-                "ten-step brew guides with no single cause named"
-              ]
-            },
-            "thisIsNot": "a ten-step guide"
-          },
-          "make": {
-            "pattern": "Question the viewer asks themselves",
-            "patternSource": "hooks.md",
-            "brandAsset": {
-              "$lines": [
-                "the Rimal brew cone and cup, shot from above, in the label's",
-                "kraft"
-              ]
+            "findingRef": {
+              "artifact": "marketing-strategy",
+              "version": 1,
+              "where": "audience"
             }
           }
         }
@@ -572,41 +509,14 @@
       {
         "id": "rim_202702_003",
         "case": {
-          "hook": "Stock up before the month changes.",
+          "hook": {
+            "en": "Stock up before the month changes."
+          },
           "whoStops": {
-            "who": {
-              "$lines": [
-                "past buyers and subscribers, of whom 34% reorder within 90",
-                "days"
-              ]
-            },
-            "opens": "use",
-            "named": {
-              "$lines": [
-                "pause or skip any time makes a stock-up safe before Ramadan"
-              ]
-            }
-          },
-          "whyStay": {
-            "staysFor": {
-              "$lines": [
-                "the story set shows pause and skip in three taps, then the",
-                "next roast."
-              ]
-            },
-            "takeaway": "a plan can be paused or skipped at any time."
-          },
-          "share": "to a household member who orders the coffee.",
-          "save": {
-            "none": {
-              "$lines": [
-                "a story vanishes after a day; the subscription page holds the",
-                "plan."
-              ]
-            }
-          },
-          "comment": {
-            "none": "the link sticker is the action; no comment is asked."
+            "$lines": [
+              "past buyers and subscribers: pause or skip any time makes a",
+              "stock-up safe"
+            ]
           },
           "origin": {
             "finding": {
@@ -615,18 +525,10 @@
                 "90 days"
               ]
             },
-            "findingRef": "`marketing-strategy` v1, journey map",
-            "competitorsPost": "discount codes ahead of Ramadan",
-            "thisIsNot": "a discount code"
-          },
-          "make": {
-            "pattern": "Specific number",
-            "patternSource": "hooks.md",
-            "brandAsset": {
-              "$lines": [
-                "the pause button drawn as the Rimal seal, in the roast-day",
-                "palette"
-              ]
+            "findingRef": {
+              "artifact": "marketing-strategy",
+              "version": 1,
+              "where": "journey map"
             }
           }
         }
@@ -634,34 +536,15 @@
       {
         "id": "rim_202702_004",
         "case": {
-          "hook": "I tasted the same coffee at 7 grinds.",
+          "hook": {
+            "en": "I tasted the same coffee at 7 grinds."
+          },
           "whoStops": {
-            "who": "brewers on TikTok who have never changed their grind",
-            "opens": "surprise",
-            "named": "one coffee tastes like seven different coffees"
+            "$lines": [
+              "brewers on TikTok who never changed their grind: one coffee",
+              "tastes like seven"
+            ]
           },
-          "whyStay": {
-            "staysFor": {
-              "$lines": [
-                "each grind is tasted on camera, one word of verdict each."
-              ]
-            },
-            "takeaway": {
-              "$lines": [
-                "the grind changes the cup more than most people think."
-              ]
-            }
-          },
-          "share": "to the friend who says all coffee tastes the same.",
-          "save": {
-            "none": {
-              "$lines": [
-                "a taste test is watched once; its lesson is stated in the",
-                "last second."
-              ]
-            }
-          },
-          "comment": "ask which grind they would pick for their own cup.",
           "origin": {
             "finding": {
               "$lines": [
@@ -669,35 +552,26 @@
                 "buy"
               ]
             },
-            "findingRef": "`marketing-strategy` v1, message hierarchy",
-            "competitorsPost": "one cup, one reaction, no comparison",
-            "thisIsNot": "a single taste reaction"
-          },
-          "make": {
-            "pattern": "Specific number",
-            "patternSource": "hooks.md",
-            "brandAsset": "Layla's voice and the Rimal tasting spoon"
+            "findingRef": {
+              "artifact": "marketing-strategy",
+              "version": 1,
+              "where": "message hierarchy"
+            }
           }
         }
       },
       {
         "id": "rim_202702_005",
         "case": {
-          "hook": "Omar checks the roast date on every bag before it leaves.",
+          "hook": {
+            "en": "Omar checks the roast date on every bag before it leaves."
+          },
           "whoStops": {
-            "who": "buyers who doubt that the date on a bag is true",
-            "opens": "tension",
-            "named": "who stands behind the date on the bag?"
+            "$lines": [
+              "buyers who doubt that the date on a bag is true: who stands",
+              "behind it?"
+            ]
           },
-          "whyStay": {
-            "staysFor": "Omar shows what he checks, and one bag he holds back.",
-            "takeaway": "a named person signs off the roast date."
-          },
-          "share": "to the friend who asked if the beans are really fresh.",
-          "save": {
-            "none": "it builds trust; there is nothing to keep."
-          },
-          "comment": "ask what they would check on a bag.",
           "origin": {
             "finding": {
               "$lines": [
@@ -705,21 +579,10 @@
                 "backs it"
               ]
             },
-            "findingRef": "`marketing-strategy` v1, message hierarchy",
-            "competitorsPost": {
-              "$lines": [
-                "faceless roastery shots and smiling team photos"
-              ]
-            },
-            "thisIsNot": "a team photo with a caption about passion"
-          },
-          "make": {
-            "pattern": "Contradiction",
-            "patternSource": "hooks.md",
-            "brandAsset": {
-              "$lines": [
-                "Omar's hands and the date stamp; his consent is on file"
-              ]
+            "findingRef": {
+              "artifact": "marketing-strategy",
+              "version": 1,
+              "where": "message hierarchy"
             }
           }
         }
@@ -727,28 +590,16 @@
       {
         "id": "rim_202702_006",
         "case": {
-          "hook": "After iftar, the best 4 minutes of your night.",
+          "hook": {
+            "en": "After iftar, four minutes that are only yours.",
+            "ar": "بعد الإفطار، أربع دقائق لك وحدك."
+          },
           "whoStops": {
-            "who": "Arabic-speaking households who open the fast with coffee",
-            "opens": "stake",
-            "named": {
-              "$lines": [
-                "the four minutes after iftar are theirs, and a slow brew can",
-                "fill them"
-              ]
-            }
+            "$lines": [
+              "Arabic-speaking households who open the fast with coffee: four",
+              "minutes are theirs"
+            ]
           },
-          "whyStay": {
-            "staysFor": {
-              "$lines": [
-                "the brew runs in real time, so the four minutes are felt."
-              ]
-            },
-            "takeaway": "a slow brew can be a small evening ritual."
-          },
-          "share": "to the family group before iftar.",
-          "save": "keep the four-step brew for the first evening.",
-          "comment": "ask what they brew after iftar.",
           "origin": {
             "finding": {
               "$lines": [
@@ -756,18 +607,10 @@
                 "to match"
               ]
             },
-            "findingRef": "`content-calendar` v1, calendar moments",
-            "competitorsPost": "morning coffee posts in the month of fasting",
-            "thisIsNot": "a morning coffee post"
-          },
-          "make": {
-            "pattern": "Named audience",
-            "patternSource": "hooks.md",
-            "brandAsset": {
-              "$lines": [
-                "the Arabic voice-over and the evening lamp of the brand's",
-                "film set"
-              ]
+            "findingRef": {
+              "artifact": "marketing-strategy",
+              "version": 1,
+              "where": "channel plan"
             }
           }
         }
@@ -775,38 +618,26 @@
       {
         "id": "rim_202702_007",
         "case": {
-          "hook": "The Ramadan gift that is not dates or a candle.",
+          "hook": {
+            "en": "The Ramadan gift that is not dates or a candle."
+          },
           "whoStops": {
-            "who": "gifters buying for a host or a team",
-            "opens": "tension",
-            "named": {
-              "$lines": [
-                "dates and candles are the default gift; a box of coffee gets",
-                "used"
-              ]
-            }
+            "$lines": [
+              "gifters buying for a host or a team: dates and candles are the",
+              "default gift"
+            ]
           },
-          "whyStay": {
-            "staysFor": "the box is opened, then the host brews from it.",
-            "takeaway": "a gift plan with prices that can be sent on."
-          },
-          "share": "to the person in the family who always buys the gift.",
-          "save": "keep the gift plan and its prices for the family list.",
-          "comment": "ask what the best gift they were given in Ramadan was.",
           "origin": {
             "finding": {
               "$lines": [
                 "gifting is the action pillar and the peak of the quarter"
               ]
             },
-            "findingRef": "`marketing-strategy` v1, actions",
-            "competitorsPost": "gift boxes of dates and sweets",
-            "thisIsNot": "a gift box of dates"
-          },
-          "make": {
-            "pattern": "Contradiction",
-            "patternSource": "hooks.md",
-            "brandAsset": "the Rimal box, the roast-date stamp and the ribbon"
+            "findingRef": {
+              "artifact": "marketing-strategy",
+              "version": 1,
+              "where": "actions"
+            }
           }
         }
       }
@@ -877,6 +708,30 @@
             "$lines": [
               "evergreen \"How to store beans\" carousel, approved."
             ]
+          },
+          "case": {
+            "hook": {
+              "en": "Is your coffee stored right?"
+            },
+            "whoStops": {
+              "$lines": [
+                "home brewers who keep beans in the cupboard door: stale",
+                "before the bag is empty"
+              ]
+            },
+            "origin": {
+              "finding": {
+                "$lines": [
+                  "five days from roast to door is wasted if the bag is kept",
+                  "badly"
+                ]
+              },
+              "findingRef": {
+                "artifact": "marketing-strategy",
+                "version": 1,
+                "where": "message hierarchy"
+              }
+            }
           }
         },
         {
@@ -885,6 +740,29 @@
             "$lines": [
               "evergreen \"Whole bean or ground?\" reel, approved."
             ]
+          },
+          "case": {
+            "hook": {
+              "en": "Whole bean or ground? The answer takes ten seconds."
+            },
+            "whoStops": {
+              "$lines": [
+                "buyers choosing a bag for the first time: which one to pick"
+              ]
+            },
+            "origin": {
+              "finding": {
+                "$lines": [
+                  "the primary segment is upgrading home brewers who want a",
+                  "better cup"
+                ]
+              },
+              "findingRef": {
+                "artifact": "marketing-strategy",
+                "version": 1,
+                "where": "audience"
+              }
+            }
           }
         }
       ],

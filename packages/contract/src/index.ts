@@ -67,6 +67,8 @@ export * from "./marketing-art-video-deliverable";
 export * from "./marketing-art-video-deliverable-rows";
 export * from "./marketing-art-work-request";
 export * from "./marketing-attention-case";
+export * from "./marketing-attention-lists";
+export * from "./marketing-attention-rules";
 export * from "./marketing-entry";
 export * from "./marketing-envelope";
 export * from "./marketing-fields";

@@ -8,6 +8,7 @@ import {
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
+import { requireBuiltFrom } from "./marketing-attention-case";
 import { marketingArtifact } from "./marketing-envelope";
 import {
   MarketingMediaStep,
@@ -181,6 +182,7 @@ export const MarketingProductionPlan = marketingArtifact(
   checkSteps(doc.body, ctx);
   checkDestinations(doc.body, ctx);
   checkScore(doc.body, ctx);
+  requireBuiltFrom(doc, ctx, ["brand-guidelines"], "a production plan");
   const have = doc.envelope.builtFrom.map((r) => r.artifact);
   for (const need of REQUIRED_REFS) {
     if (!have.includes(need as never)) {

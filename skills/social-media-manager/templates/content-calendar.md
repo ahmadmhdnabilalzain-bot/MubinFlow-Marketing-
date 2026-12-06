@@ -69,24 +69,21 @@ trust or action. Series: series name or one-off.
 
 ## Post attention case
 
-One block per post, with the same `id`. Every field names this post's
-audience, tension and asset; a generality ("engaging content about our
-services") fails the review. A post promises no reach and no trend.
+A short case per post, with the same `id`: the full case is written
+once, in the `creative-brief`. Hooks in each language of the post (en,
+ar; both when the post is in both). Every field names this post's
+audience and finding; a generality fails. A hook that makes a claim (a
+figure with a percent or currency, a superlative, a guarantee, scarcity
+or a deadline, certified, licensed, approved, number one) names its
+proof. No post promises reach or a trend.
 
 - `id`
-  - Hook, in full: the first line, first frame or first two seconds, as the
-    viewer meets it.
-  - Who stops, and why: who, named; it opens a tension, question, surprise,
-    stake or use: which, named.
-  - Why they stay: what holds them to the end. They take away: the one thing
-    remembered.
-  - Share: the reason to send it on, or "none: <why>". Save: the reason to keep
-    it, or "none: <why>". Comment: what they are asked or given to say, or
-    "none: <why>".
-  - Idea from: the finding in the signed research or competitor study (by
-    reference). Competitors post: what the named ones post. This is not: that.
-  - Pattern: one named in the hooks file. Brand asset: the guidelines' asset
-    that makes it this client's.
+  - Hook, in full: the hook in each language of the piece, as the viewer meets
+    it (en, ar).
+  - Who stops, and why: who, named, and what it opens.
+  - Idea from: the finding in the signed research (artifact, version, where).
+  - Proof: only when the hook makes a claim: the signed document that holds it.
+
 
 ## Post assets and approvals
 
@@ -102,6 +99,7 @@ role, or "none needed".
 
 - Reserve post ids and one-line descriptions: at least two evergreen
   posts the client has approved, ready to fill a gap.
+- Each reserve post carries a short case too, as above.
 - Changes since last version: list, or "Not applicable: first issue".
 
 ## Open items

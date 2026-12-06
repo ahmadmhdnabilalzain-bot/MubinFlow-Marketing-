@@ -104,42 +104,14 @@
 
 ## Attention case
 
-One block per asset, with the same asset id.
+The case is in the `creative-brief`; each row adds the hook as written.
 
-- `dal_c0412_rsa_en_v1`
-  - Hook, in full: "Warm Air From Your Vents?"
-  - Who stops, and why: Abu Dhabi residents whose AC stopped cooling, on a phone
-    in the afternoon heat. It opens a question: can it be fixed today, and by
-    whom?
-  - Why they stay: the next lines say the technician calls first, with a 2-hour
-    window. They take away: book on WhatsApp in a minute, with the price agreed
-    before work.
-  - Share: none: a search ad is seen alone at the moment of need.
-  - Save: none: an ad is not kept; the WhatsApp booking is the action.
-  - Comment: none: search ads take no comments.
-  - Idea from: seven reviews mention a call before arrival; waiting all day is
-    the complaint (this deliverable, voice of customer). Competitors post
-    superlatives such as the best repair, and discount lines. This is not a
-    superlative or a discount
-  - Pattern: Question the viewer asks themselves (hooks.md). Brand asset: the
-    call-first promise and the 2-hour window, in Daleel's words
-- `dal_c0412_rsa_ar_v1`
-  - Hook, in full: "هل يخرج هواء دافئ من المكيف؟ (Is warm air coming from the
-    AC?)"
-  - Who stops, and why: Arabic-reading residents of Abu Dhabi and Al Ain whose
-    AC stopped cooling. It opens a question: can it be fixed today, and by whom?
-  - Why they stay: the next lines say the technician calls first, with a 2-hour
-    window. They take away: book on WhatsApp in a minute, with the price agreed
-    before work.
-  - Share: none: a search ad is seen alone at the moment of need.
-  - Save: none: an ad is not kept; the WhatsApp booking is the action.
-  - Comment: none: search ads take no comments.
-  - Idea from: seven reviews mention a call before arrival; waiting all day is
-    the complaint (this deliverable, voice of customer). Competitors post
-    superlatives such as the best repair, and discount lines. This is not a
-    superlative or a discount
-  - Pattern: Question the viewer asks themselves (hooks.md). Brand asset: the
-    call-first promise and the 2-hour window, written for Arabic readers
+- `dal_c0412_rsa_en_v1`, `dal_c0412_rsa_ar_v1`
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Warm Air From Your Vents?"; ar "هل يخرج هواء دافئ من
+    المكيف؟"
+  - Changed from the brief's hook, and why: nothing: the question is the brief's
+    hook, in the headline slot.
 
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |

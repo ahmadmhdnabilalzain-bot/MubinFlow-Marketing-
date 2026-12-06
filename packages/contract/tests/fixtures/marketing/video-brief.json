@@ -9,6 +9,10 @@
     "status": "signed-off",
     "builtFrom": [
       {
+        "artifact": "creative-brief",
+        "version": 1
+      },
+      {
         "artifact": "content-calendar",
         "version": 1
       },
@@ -88,62 +92,16 @@
       "whyNow": "February sun is rising and outdoor plans start."
     },
     "attentionCase": {
-      "hook": "You use SPF every day and your pigmentation still returns.",
-      "whoStops": {
-        "who": {
-          "$lines": [
-            "women 24 to 45 in Dubai who say their pigmentation comes back",
-            "every summer"
-          ]
-        },
-        "opens": "tension",
-        "named": {
-          "$lines": [
-            "they do the right thing every day and it still returns, so what",
-            "are they missing?"
-          ]
-        }
+      "caseOf": {
+        "artifact": "creative-brief",
+        "version": 1
       },
-      "whyStay": {
-        "staysFor": {
-          "$lines": [
-            "reason one comes at 2 seconds, the UV card at 7, reasons two and",
-            "three after."
-          ]
-        },
-        "takeaway": {
-          "$lines": [
-            "sunscreen works only when reapplied, indoors near windows too."
-          ]
-        }
-      },
-      "share": "to the friend who wears SPF every day.",
-      "save": "the three reasons are a short list to keep for the next summer.",
-      "comment": {
+      "copyAsset": "sah_c0306_vid_9x16_en_v1",
+      "firstFrame": {
         "$lines": [
-          "ask which reason surprised them; the clinic's reply rules apply."
+          "a hand applies sunscreen; the hook line is on screen in the first",
+          "second."
         ]
-      },
-      "origin": {
-        "finding": {
-          "$lines": [
-            "women ask why pigmentation returns each summer; education is a",
-            "pillar"
-          ]
-        },
-        "findingRef": "`content-pillars` v2, education",
-        "competitorsPost": "offer-led posts with prices, and results claims",
-        "thisIsNot": "an offer, a price or a promise of results"
-      },
-      "make": {
-        "pattern": "Contradiction",
-        "patternSource": "hooks.md",
-        "brandAsset": {
-          "$lines": [
-            "Dr Reem on camera, the UV card and the clinic's blue-green",
-            "palette"
-          ]
-        }
       }
     },
     "deliverySpecification": {

@@ -4,14 +4,15 @@ Run before sending a `content-calendar` for sign-off.
 
 ## Must pass: the case for attention
 
-- [ ] Every post has a case: hook in full; who stops and why; why
-      they stay and what they take; share, save and comment, each
-      stated or "none" with the reason; the finding it rests on and
-      what named competitors post; the pattern and the brand asset.
+- [ ] Every post and every reserve post has a short case: hook in each
+      language of the post, who stops and why, the finding it rests on
+      (artifact, version, place: in Built from); the full case is in the
+      `creative-brief`. The Creative Director reviews these cases.
 - [ ] No case holds a generality ("engaging content about our
-      services"); each names this post's audience and tension.
+      services"); each names this post's audience and finding.
 - [ ] Each hook is kept by its post: no invented fact, figure,
-      scarcity or testimonial; no post promises reach.
+      scarcity or testimonial; a claim in a hook has its proof; no post
+      promises reach.
 - [ ] The calendar is built from signed `brand-guidelines` (and the
       Arabic brand sheet when a post carries Arabic).
 

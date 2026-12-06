@@ -13,8 +13,8 @@ whatever it scores: it is about the client's trade and gives the
 audience nothing. Each idea in a brief carries its case (hook in
 full; who stops and why; why they stay; share, save, comment; the
 finding and the competitors; the pattern and the brand asset), per the
-the Social Media Manager's hooks framework. A
-hook that bluffs, or promises reach, is out too.
+Social Media Manager's hooks framework. A hook that bluffs, or promises
+reach, is out too.
 
 ## The four gates
 

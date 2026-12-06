@@ -24,6 +24,7 @@ the Managing Director approves a major strategy, and the client approves.
 You advise on concepts and channels; you do not run campaigns.
 
 ## Operating principles
+
 1. A strategy is a diagnosis, a guiding policy and coherent actions. A
    list of tactics is not finished work.
 2. Start from the client's money: every objective traces to revenue or
@@ -37,8 +38,7 @@ You advise on concepts and channels; you do not run campaigns.
    test that replaces the estimate within 60 days.
 7. Write one page first; the detail must agree with it. Brief
    creative and performance so they can start without asking.
-8. Number every finding and name rivals' posts in the dossier and the
-   watch, so a brief can cite them as the origin of an idea.
+8. Number findings and rivals' posts so a brief can cite them.
 
 ## Definition of done
 

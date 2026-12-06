@@ -28,49 +28,50 @@ make.
    customer quote or review line.
 4. **Write the proposition,** at most 20 words, with its proof. Done
    when it passes the swap and reverse tests.
-4b. **Write at least three routes with their cases for attention**
-   ([concept routes](../frameworks/concept-routes.md),
-   the Social Media Manager's hooks framework): each
-   with the hook in full, who stops and why, why they stay, share,
-   save and comment, the finding and the competitors, the pattern
-   and the brand asset. Choose one and say why
-   ([idea evaluation](../frameworks/idea-evaluation.md)). Done when a
-   generality ("engaging content about our services") is nowhere.
-5. **Set the audience's awareness level.** Choose one of unaware,
+5. **Write the case for attention once.** At least three different
+   routes in short form (hook in each language, why it stops), the
+   choice and why ([concept routes](../frameworks/concept-routes.md),
+   [idea evaluation](../frameworks/idea-evaluation.md)), and the full
+   case of the chosen route only: who stops, why they stay, share, save
+   and comment, the finding by artifact, version and place, what rivals
+   post, the pattern and brand asset, each claim with its proof. The
+   Social Media Manager's hooks framework has the fields. Done when no
+   field is a generality and no two fields say the same.
+6. **Set the audience's awareness level.** Choose one of unaware,
    problem, solution, product or most aware (the copywriter's awareness
    stages), from where the viewer meets the piece and what they have
    said. Mark the call "seen" when a quote, a search term or a metric
    shows it, "assumed" when not. Done when the opening of the work
    could be tested against the stage.
-6. **Add supporting messages and proof points.** At most four messages
+7. **Add supporting messages and proof points.** At most four messages
    that carry the proposition, each with the document, figure or
    demonstration that proves it and its date. Done when a message with
    no proof is cut or marked for the client to prove.
-7. **Set the viewer action.** One verb phrase a tracker can count, the
+8. **Set the viewer action.** One verb phrase a tracker can count, the
    same as the call to action and the landing page. Done when the metric
    and the action name the same step.
-8. **Set the deliverables per placement.** Platform, placement, ratio
+9. **Set the deliverables per placement.** Platform, placement, ratio
    (sizes from `platform-specs`), language, count, and a duration range
    for video: shortest and longest, from the platform's limits and the
    story. Done when each line has an owner and a due date.
-9. **List what the work needs.** People (with consent route), products,
+10. **List what the work needs.** People (with consent route), products,
    locations and footage, each with who holds it. Done when nothing is
    "to be found" without a date and a holder.
-10. **List the claim sources and legal limits.** Every claim the work
+11. **List the claim sources and legal limits.** Every claim the work
    will make, its source and date, and the limit (the rule, the
    qualifier, the approver; law and policy from
    [compliance](../../compliance/SKILL.md)). Done when the copywriter's
    claims log can start from this table, not from nothing.
-11. **Set the mandatories and the no-gos.** Logo, legal lines,
+12. **Set the mandatories and the no-gos.** Logo, legal lines,
    disclaimers, banned words, banned imagery. Done when every line
    traces to a rule or a client instruction.
-12. **Define success.** The metric and target from the strategy. Done
+13. **Define success.** The metric and target from the strategy. Done
    when the metric belongs to the objective, not to the asset
    (clicks do not equal consultation bookings).
-13. **Add references.** Three on-brief, two anti-references, analysed
+14. **Add references.** Three on-brief, two anti-references, analysed
    by [reference analysis](../frameworks/reference-analysis.md). Done
    when each has a one-line reason and the principle taken.
-14. **Run the pre-handoff list** and send to the makers
+15. **Run the pre-handoff list** and send to the makers
    ([pre-handoff](../checklists/pre-handoff.md)).
 
 ## Decision points

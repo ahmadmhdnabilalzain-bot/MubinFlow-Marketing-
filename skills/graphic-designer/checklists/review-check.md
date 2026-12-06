@@ -8,13 +8,13 @@ fail or query each item; failing items go back with the fix named.
 - [ ] The asset delivers the brief's one message and action.
 - [ ] The register fits the audience stage.
 - [ ] The thumb-stop device is real, not decorative.
-- [ ] The case for attention passes on all six fields (hook in full,
-      who stops and why, why they stay, share/save/comment, the
-      finding and the competitors, the pattern and the brand asset);
-      a generality fails it, and the review names the field.
-- [ ] The viewer's answers on the finished file (about, after two
-      seconds; would the first frame stop a scroll; the one thing
-      remembered) sit beside the stated case.
+- [ ] The case for attention passes (it is in the brief; this
+      document points to it and states the first frame); a generality
+      fails it, and the review names the field.
+- [ ] The viewer's report on the finished file is read beside the
+      case, not retyped.
+- [ ] The social media manager has reviewed the design for the platform:
+      first frame, safe zones, the hook as it shows in the feed.
 
 ## Craft
 

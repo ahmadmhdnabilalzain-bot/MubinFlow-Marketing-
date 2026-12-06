@@ -84,7 +84,7 @@
 - `rim_202702_005`: "Omar checks the roast date on every bag before it
   leaves." The people behind the roast; Omar has given consent. en.
   Call to action: none. UTM: Not applicable: no link.
-- `rim_202702_006`: "After iftar, the best 4 minutes of your night."
+- `rim_202702_006`: "After iftar, four minutes that are only yours."
   The iftar-hour brew; no daytime eating or drinking on screen. Arabic
   voice, English captions (both). Call to action: save.
   UTM: Not applicable: no link.
@@ -94,115 +94,54 @@
 
 ## Post attention case
 
-Why anyone would stop, stay and pass each post on; the pattern is from
-the [hooks file](../frameworks/hooks.md). No post promises reach.
+A short case per post: the full case is in the `creative-brief`. Hooks
+in each language of the post; no post promises reach.
 
 - `rim_202702_001`
-  - Hook, in full: "Roasted Sunday, at your door Thursday."
-  - Who stops, and why: home brewers who cannot tell how old the beans they buy
-    are. It opens a stake: the bag in their cupboard may be months old; this one
-    shows its roast date
-  - Why they stay: slides 2 to 5 follow one bag from drum to door, day by day.
-    They take away: freshness is a date printed on the bag, not a promise.
-  - Share: to the friend who still buys beans from a supermarket shelf.
-  - Save: none: a story told in order, not a thing to keep.
-  - Comment: ask which day of the week they brew their freshest cup.
+  - Hook, in full: en "Roasted Sunday, at your door Thursday."; ar "حُمِّصت يوم
+    الأحد، وتصلك يوم الخميس."
+  - Who stops, and why: home brewers who cannot tell how old their beans are:
+    the bag may be months old; this one shows its roast date
   - Idea from: five days from roast to door, proved by the roast date on the bag
-    (`marketing-strategy` v1, message hierarchy). Competitors post bag shots
-    with the word fresh in the caption and no date. This is not a bag shot that
-    only says fresh
-  - Pattern: Result first (hooks.md). Brand asset: the roast-date stamp on the
-    kraft label, on every slide
+    (`marketing-strategy` v1, message hierarchy)
 - `rim_202702_002`
-  - Hook, in full: "Your V60 is bitter because of one thing."
-  - Who stops, and why: home brewers who own a V60 and dislike what it makes. It
-    opens a question: the question they ask every morning: why does mine taste
-    bitter?
-  - Why they stay: the cause is held back to the last seconds; each step rules
-    out a guess. They take away: grind one step coarser and the cup changes.
-  - Share: to the friend whose pour-over is bitter.
-  - Save: the fix is one line worth keeping beside the grinder.
-  - Comment: ask which step their grinder is on today.
+  - Hook, in full: en "Your V60 is bitter because of one thing."
+  - Who stops, and why: home brewers who own a V60 and dislike the cup: why does
+    mine taste bitter?
   - Idea from: the primary segment is upgrading home brewers who want a better
-    cup (`marketing-strategy` v1, audience). Competitors post ten-step brew
-    guides with no single cause named. This is not a ten-step guide
-  - Pattern: Question the viewer asks themselves (hooks.md). Brand asset: the
-    Rimal brew cone and cup, shot from above, in the label's kraft
+    cup (`marketing-strategy` v1, audience)
 - `rim_202702_003`
-  - Hook, in full: "Stock up before the month changes."
-  - Who stops, and why: past buyers and subscribers, of whom 34% reorder within
-    90 days. It opens a use: pause or skip any time makes a stock-up safe before
-    Ramadan
-  - Why they stay: the story set shows pause and skip in three taps, then the
-    next roast. They take away: a plan can be paused or skipped at any time.
-  - Share: to a household member who orders the coffee.
-  - Save: none: a story vanishes after a day; the subscription page holds the
-    plan.
-  - Comment: none: the link sticker is the action; no comment is asked.
+  - Hook, in full: en "Stock up before the month changes."
+  - Who stops, and why: past buyers and subscribers: pause or skip any time
+    makes a stock-up safe
   - Idea from: first to second order is the weakest step; 34% reorder within 90
-    days (`marketing-strategy` v1, journey map). Competitors post discount codes
-    ahead of Ramadan. This is not a discount code
-  - Pattern: Specific number (hooks.md). Brand asset: the pause button drawn as
-    the Rimal seal, in the roast-day palette
+    days (`marketing-strategy` v1, journey map)
 - `rim_202702_004`
-  - Hook, in full: "I tasted the same coffee at 7 grinds."
-  - Who stops, and why: brewers on TikTok who have never changed their grind. It
-    opens a surprise: one coffee tastes like seven different coffees
-  - Why they stay: each grind is tasted on camera, one word of verdict each.
-    They take away: the grind changes the cup more than most people think.
-  - Share: to the friend who says all coffee tastes the same.
-  - Save: none: a taste test is watched once; its lesson is stated in the last
-    second.
-  - Comment: ask which grind they would pick for their own cup.
+  - Hook, in full: en "I tasted the same coffee at 7 grinds."
+  - Who stops, and why: brewers on TikTok who never changed their grind: one
+    coffee tastes like seven
   - Idea from: tasting notes you can trust are the plan's second reason to buy
-    (`marketing-strategy` v1, message hierarchy). Competitors post one cup, one
-    reaction, no comparison. This is not a single taste reaction
-  - Pattern: Specific number (hooks.md). Brand asset: Layla's voice and the
-    Rimal tasting spoon
+    (`marketing-strategy` v1, message hierarchy)
 - `rim_202702_005`
-  - Hook, in full: "Omar checks the roast date on every bag before it leaves."
-  - Who stops, and why: buyers who doubt that the date on a bag is true. It
-    opens a tension: who stands behind the date on the bag?
-  - Why they stay: Omar shows what he checks, and one bag he holds back. They
-    take away: a named person signs off the roast date.
-  - Share: to the friend who asked if the beans are really fresh.
-  - Save: none: it builds trust; there is nothing to keep.
-  - Comment: ask what they would check on a bag.
+  - Hook, in full: en "Omar checks the roast date on every bag before it
+    leaves."
+  - Who stops, and why: buyers who doubt that the date on a bag is true: who
+    stands behind it?
   - Idea from: the roast date is the proof of the promise; the dispatch log
-    backs it (`marketing-strategy` v1, message hierarchy). Competitors post
-    faceless roastery shots and smiling team photos. This is not a team photo
-    with a caption about passion
-  - Pattern: Contradiction (hooks.md). Brand asset: Omar's hands and the date
-    stamp; his consent is on file
+    backs it (`marketing-strategy` v1, message hierarchy)
 - `rim_202702_006`
-  - Hook, in full: "After iftar, the best 4 minutes of your night."
+  - Hook, in full: en "After iftar, four minutes that are only yours."; ar "بعد
+    الإفطار، أربع دقائق لك وحدك."
   - Who stops, and why: Arabic-speaking households who open the fast with
-    coffee. It opens a stake: the four minutes after iftar are theirs, and a
-    slow brew can fill them
-  - Why they stay: the brew runs in real time, so the four minutes are felt.
-    They take away: a slow brew can be a small evening ritual.
-  - Share: to the family group before iftar.
-  - Save: keep the four-step brew for the first evening.
-  - Comment: ask what they brew after iftar.
+    coffee: four minutes are theirs
   - Idea from: Ramadan moves coffee to the evening; the calendar moves slots to
-    match (`content-calendar` v1, calendar moments). Competitors post morning
-    coffee posts in the month of fasting. This is not a morning coffee post
-  - Pattern: Named audience (hooks.md). Brand asset: the Arabic voice-over and
-    the evening lamp of the brand's film set
+    match (`marketing-strategy` v1, channel plan)
 - `rim_202702_007`
-  - Hook, in full: "The Ramadan gift that is not dates or a candle."
-  - Who stops, and why: gifters buying for a host or a team. It opens a tension:
-    dates and candles are the default gift; a box of coffee gets used
-  - Why they stay: the box is opened, then the host brews from it. They take
-    away: a gift plan with prices that can be sent on.
-  - Share: to the person in the family who always buys the gift.
-  - Save: keep the gift plan and its prices for the family list.
-  - Comment: ask what the best gift they were given in Ramadan was.
+  - Hook, in full: en "The Ramadan gift that is not dates or a candle."
+  - Who stops, and why: gifters buying for a host or a team: dates and candles
+    are the default gift
   - Idea from: gifting is the action pillar and the peak of the quarter
-    (`marketing-strategy` v1, actions). Competitors post gift boxes of dates and
-    sweets. This is not a gift box of dates
-  - Pattern: Contradiction (hooks.md). Brand asset: the Rimal box, the
-    roast-date stamp and the ribbon
+    (`marketing-strategy` v1, actions)
 
 ## Post assets and approvals
 
@@ -219,7 +158,17 @@ the [hooks file](../frameworks/hooks.md). No post promises reach.
 ## Reserve posts
 
 - `rim_res_001`: evergreen "How to store beans" carousel, approved.
+  - Hook, in full: en "Is your coffee stored right?"
+  - Who stops, and why: home brewers who keep beans in the cupboard door: stale
+    before the bag is empty
+  - Idea from: five days from roast to door is wasted if the bag is kept badly
+    (`marketing-strategy` v1, message hierarchy)
 - `rim_res_002`: evergreen "Whole bean or ground?" reel, approved.
+  - Hook, in full: en "Whole bean or ground? The answer takes ten seconds."
+  - Who stops, and why: buyers choosing a bag for the first time: which one to
+    pick
+  - Idea from: the primary segment is upgrading home brewers who want a better
+    cup (`marketing-strategy` v1, audience)
 - Changes since last version: Not applicable: first issue.
 
 ## Open items

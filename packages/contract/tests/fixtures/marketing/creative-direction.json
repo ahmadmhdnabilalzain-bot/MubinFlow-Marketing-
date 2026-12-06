@@ -13,6 +13,10 @@
     "status": "signed-off",
     "builtFrom": [
       {
+        "artifact": "brand-guidelines",
+        "version": 1
+      },
+      {
         "artifact": "creative-brief",
         "version": 1
       },

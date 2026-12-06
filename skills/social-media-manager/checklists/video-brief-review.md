@@ -4,15 +4,11 @@ Run before sending a `video-brief` to the Creative Director.
 
 ## Must pass: the case for attention
 
-- [ ] The case is complete: hook in full (first frame or first two
-      seconds); who stops and why; why they stay to the end and what
-      they take away; share, save and comment, each stated or "none"
-      with the reason; the finding and the competitors; the pattern
-      and the brand asset.
-- [ ] No field holds a generality; the hook is kept by the script
-      and no claim, figure or testimonial is invented.
-- [ ] The first frame would stop a scroll with the sound off, and
-      says why in the case.
+- [ ] The brief points to the case in the `creative-brief` (`caseOf`),
+      names the copy asset whose hook is shown, and states the first
+      frame: what is seen and read in the first two seconds.
+- [ ] The first frame would stop a scroll with the sound off; the hook
+      is kept by the script and nothing is invented or promised as reach.
 
 ## The rest
 

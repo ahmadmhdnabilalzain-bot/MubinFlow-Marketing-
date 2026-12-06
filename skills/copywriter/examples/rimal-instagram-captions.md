@@ -207,40 +207,29 @@
 
 ## Attention case
 
-Short form of the six fields; a piece's language twin shares its block.
+The case is in the `creative-brief`; each row adds the hook as written.
 
 - `rim_c0501_car_4x5_en_v1`, `rim_c0501_car_4x5_ar_v1`
-  - Hook: "Grind size is the quiet reason your coffee tastes off." Stops:
-    brewers who blame the beans (surprise: it is the grind). Stays for one
-    fix per slide; takes away: match the grind to the brew.
-  - Share: to the friend who blames the beans. Save: the grind chart.
-    Comment: which brew they use.
-  - From: tasting notes you can trust (`marketing-strategy` v1); rivals
-    post styled bag shots, not this. Contradiction; asset: the kraft chart.
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Grind size is the quiet reason your coffee tastes
+    off."; ar "سرّ الفنجان المتوازن يبدأ من درجة الطحن."
+  - Changed from the brief's hook, and why: the Arabic opens on the secret of
+    the cup, not a copy of the English.
 - `rim_c0502_vid_9x16_en_v1`, `rim_c0502_vid_9x16_ar_v1`
-  - Hook: "Roasted Monday. At your door Thursday." Stops: brewers who cannot
-    tell how old their beans are (stake: a date). Stays for one bag
-    followed from drum to door; takes away: the date on the bag is proof.
-  - Share: to the friend who buys from a shelf. Save: for the next order.
-    Comment: the day they want it to arrive.
-  - From: five days, roast to door (`marketing-strategy` v1); rivals post
-    "fresh" with no date, not this. Specific number; asset: the date stamp.
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Roasted Monday. At your door Thursday."; ar "نحمّص يوم
+    الاثنين، وتصلك يوم الخميس."
+  - Changed from the brief's hook, and why: nothing: the hook is the brief's.
 - `rim_c0503_img_1x1_en_v1`, `rim_c0503_img_1x1_ar_v1`
-  - Hook: "Settle this at home: first cup of the day, black or with milk?"
-    Stops: drinkers who have this argument (question: take a side). Stays
-    for the brew each side suits; takes away: how you take it picks the roast.
-  - Share: to the person they argue with. Save: none: the answer is the
-    point. Comment: their side; that is the action.
-  - From: brewing craft pillar (`content-pillars` v2); rivals post polls
-    with no follow-up, not this. Question; asset: the green and cream card.
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Settle this at home: first cup of the day, black or
+    with milk?"; ar "فنجان الصباح الأول: سادة أم بالحليب؟"
+  - Changed from the brief's hook, and why: nothing: the hook is the brief's.
 - `rim_c0504_img_4x5_en_v1`, `rim_c0504_img_4x5_ar_v1`
-  - Hook: "Subscribers get first pick of the Eid gift boxes." Stops:
-    subscribers (use: first pick is a reason to stay). Stays for the three
-    boxes and the closing date; takes away: link in bio is the way in.
-  - Share, save, comment: none: it is for subscribers and the action is the
-    link in bio.
-  - From: 34% reorder in 90 days (`marketing-strategy` v1); rivals post
-    discount codes, not this. Named audience; asset: the subscriber's seal.
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Subscribers get first pick of the Eid gift boxes."; ar
+    "مشتركونا يختارون صناديق هدايا العيد أولاً."
+  - Changed from the brief's hook, and why: nothing: the hook is the brief's.
 
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |

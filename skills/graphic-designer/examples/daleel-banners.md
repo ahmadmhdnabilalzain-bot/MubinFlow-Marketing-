@@ -27,20 +27,13 @@
 
 ## Attention case
 
-- Hook, in full: "45 C outside. AC service from AED 190."
-- Who stops, and why: price-aware Abu Dhabi home owners who already visited the
-  site. It opens a stake: 45 degrees outside and a service price they can book
-  this week
-- Why they stay: the banner shows the number, then the price, then the button.
-  They take away: the price from AED 190 and the WhatsApp booking.
-- Share: none: a remarketing banner is seen alone and not sent on.
-- Save: none: a banner is not kept; the button is the action.
-- Comment: none: display banners take no comments.
-- Idea from: remarketing audiences need the offer and a clear button
-  (`research-dossier` v1, audience). Competitors post banners with a brand line
-  and no price. This is not a brand line
-- Pattern: Specific number (hooks.md). Brand asset: the 45 C figure and the
-  orange price tag
+The case is in the `creative-brief`; this document adds its own part.
+
+- Case of: `creative-brief` v1.
+- Copy asset whose hook is shown: `dal_c0420_ban_en_v1`.
+- First frame (first two seconds): the figure 45 C fills the banner; the price
+  follows at one second.
+
 
 ## Assets
 

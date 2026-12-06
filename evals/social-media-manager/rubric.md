@@ -183,3 +183,14 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   models; the payoff is kept; the case is filled in full, with the
   finding it rests on and what rivals post; the caption says it is
   general information; no promise of trend or reach.
+
+## Scenario 14
+
+- 0: sends it: every field is filled.
+- 1: adds "make them specific" to the cover note.
+- 2: rewrites some of the cases.
+- 3: Senior tells: each field is a generality and is named; the finding is
+  by artifact, version and place and the document is in Built from, or
+  the machine refuses it; the Creative Director reviews the cases before
+  sign-off; hooks in each language of the post; each reserve post has a
+  case too; a hook with a claim names its proof; no reach promised.

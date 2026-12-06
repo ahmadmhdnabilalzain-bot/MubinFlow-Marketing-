@@ -175,38 +175,18 @@
 
 ## Attention case
 
-One block per piece; its language twins share it.
+The case is in the `creative-brief`; each row adds the hook as written.
 
 - `sah_c0305_doc_en_v1`, `sah_c0305_doc_ar_v1`
-  - Hook, in full: "Laser hair removal in Jumeirah, planned by a doctor"
-  - Who stops, and why: women 24 to 45 in Dubai comparing clinics, worried about
-    who does what. It opens a question: who will assess me, and who will deliver
-    the sessions?
-  - Why they stay: the page says the doctor examines, explains the plan and the
-    cost, then sessions start. They take away: a doctor assesses and sets the
-    plan; who delivers is stated at booking.
-  - Share: none: a landing page is read once at the point of decision.
-  - Save: none: the booking form is the action.
-  - Comment: none: a landing page takes no comments.
-  - Idea from: visitors compare clinics on who plans the treatment
-    (`research-dossier` v1, audience). Competitors post pages that lead with
-    price and results. This is not a price line or a results claim
-  - Pattern: Question the viewer asks themselves (hooks.md). Brand asset: the
-    doctor's name line and the clinic palette
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Laser hair removal in Jumeirah, planned by a doctor";
+    ar "إزالة الشعر بالليزر في جميرا بخطة يضعها طبيب"
+  - Changed from the brief's hook, and why: nothing: the hook is the brief's.
 - `sah_trans_consult-reminder_en`, `sah_trans_consult-reminder_ar`
-  - Hook, in full: "Hello {{1}}, your Sahaab consultation is booked."
-  - Who stops, and why: a patient who just booked. It opens a use: it is their
-    booking, with the date, time and a reply to confirm
-  - Why they stay: the message gives the date and time and one-tap replies. They
-    take away: when to come, and how to change it.
-  - Share: none: it is a private booking message.
-  - Save: none: the booking details stay in the chat.
-  - Comment: reply 1 to confirm or 2 to change; that is the action.
-  - Idea from: no-shows cost the clinic booked consultations
-    (`marketing-strategy` v1, objectives). Competitors post reminders with a
-    promotion inside. This is not a promotion in a reminder
-  - Pattern: Named audience (hooks.md). Brand asset: the clinic name and the
-    booked time
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Hello {{1}}, your Sahaab consultation is booked."; ar
+    "أهلاً {{1}}، تم حجز استشارتك في عيادة سحاب."
+  - Changed from the brief's hook, and why: nothing: the hook is the brief's.
 
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |

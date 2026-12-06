@@ -21,6 +21,9 @@ import {
 import { marketingArtifact } from "./marketing-envelope";
 import {
   MarketingAttentionRow,
+  MarketingShortCase,
+  checkBuiltFrom,
+  checkHookLanguage,
   requireBuiltFrom,
 } from "./marketing-attention-case";
 
@@ -103,6 +106,7 @@ const Reserve = marketingSection({
   reservePosts: marketingTable(z.strictObject({
     id: text(1, 40),
     description: text(1, 200),
+    case: MarketingShortCase,
   }), { min: 2 }),
   changesSinceLastVersion: z.union([
     z.array(text(1, 300)).min(1),
@@ -140,11 +144,12 @@ export const MarketingContentCalendarBody = z.strictObject({
   });
   b.postAttentionCase.forEach((r, i) => {
     const m = b.postMessage.find((x) => x.id === r.id);
-    if (m && m.hook !== r.case.hook) {
-      ctx.addIssue({ code: "custom",
-        path: ["postAttentionCase", i, "case", "hook"],
+    const at = ["postAttentionCase", i, "case", "hook"];
+    if (m && m.hook !== r.case.hook.en && m.hook !== r.case.hook.ar) {
+      ctx.addIssue({ code: "custom", path: at,
         message: "the hook of the case is the hook of the message" });
     }
+    if (m) checkHookLanguage(r.case.hook, m.language, ctx, at);
   });
   for (const key of ["postContent", "postMessage", "postAttentionCase",
     "postAssetsAndApprovals"] as const) {
@@ -172,6 +177,15 @@ export const MarketingContentCalendar = marketingArtifact(
   "content-calendar", MarketingContentCalendarBody,
 ).superRefine((doc, ctx) => {
   requireBuiltFrom(doc, ctx, ["brand-guidelines"], "a content calendar");
+  const refs = [...doc.body.postAttentionCase.map((r, i) =>
+    ({ ref: r.case.origin.findingRef,
+      path: ["body", "postAttentionCase", i, "case", "origin"] })),
+  ...doc.body.reservePosts.reservePosts.map((r, i) =>
+    ({ ref: r.case.origin.findingRef,
+      path: ["body", "reservePosts", "reservePosts", i, "case", "origin"] }))];
+  for (const x of refs) {
+    checkBuiltFrom(doc, x.ref, ctx, [...x.path, "findingRef"]);
+  }
 });
 export type MarketingContentCalendar =
   z.infer<typeof MarketingContentCalendar>;

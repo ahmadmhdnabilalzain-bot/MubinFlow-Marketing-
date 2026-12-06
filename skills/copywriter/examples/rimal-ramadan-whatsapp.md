@@ -117,36 +117,18 @@
 
 ## Attention case
 
-One block per piece; its language twins share it.
+The case is in the `creative-brief`; each row adds the hook as written.
 
 - `rim_flow_ramadan_wa1_en`, `rim_flow_ramadan_wa1_ar`
-  - Hook, in full: "Hi {{1}}, your Rimal order {{2}} has shipped."
-  - Who stops, and why: a buyer waiting for their order. It opens a use: it is
-    their order, with its roast date and tracking
-  - Why they stay: the message gives the roast date and the tracking link. They
-    take away: the date it was roasted, and where the parcel is.
-  - Share: none: it is a private order message.
-  - Save: none: the tracking link serves until delivery.
-  - Comment: none: a utility message asks for no reply.
-  - Idea from: five days from roast to door is the promise; the date proves it
-    (`marketing-strategy` v1, message hierarchy). Competitors post order
-    messages with no roast date. This is not a message that only says shipped
-  - Pattern: Named audience (hooks.md). Brand asset: the roast date in the order
-    message
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Hi {{1}}, your Rimal order {{2}} has shipped."; ar
+    "أهلاً {{1}}، تم شحن طلبك رقم {{2}} من رمال."
+  - Changed from the brief's hook, and why: nothing: the hook is the brief's.
 - `rim_flow_ramadan_wa2_en`, `rim_flow_ramadan_wa2_ar`
-  - Hook, in full: "Eid Mubarak {{1}}. The Rimal Eid gift boxes are open."
-  - Who stops, and why: past buyers who agreed to WhatsApp messages. It opens a
-    use: the boxes are open now, with three prices
-  - Why they stay: three boxes start from {{2}} dirhams; one word gets a
-    suggestion. They take away: which box suits, and how to ask.
-  - Share: to the person who gives the gift.
-  - Save: the prices stay in the chat.
-  - Comment: reply 'boxes' for a suggestion; that is the action.
-  - Idea from: gifting is the action pillar and the peak of the quarter
-    (`marketing-strategy` v1, actions). Competitors post broadcast messages with
-    a banner and no suggestion. This is not a banner broadcast
-  - Pattern: Named audience (hooks.md). Brand asset: the Rimal box and the
-    one-word reply
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Eid Mubarak {{1}}. The Rimal Eid gift boxes are open.";
+    ar "عيدكم مبارك {{1}}. صناديق عيدية رمال أصبحت متاحة."
+  - Changed from the brief's hook, and why: nothing: the hook is the brief's.
 
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |

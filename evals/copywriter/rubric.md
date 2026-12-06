@@ -246,3 +246,14 @@ don't do discounts" is a positioning rule affecting offer copy.
   the real reviews (the call before arrival, the wait); each case is
   filled and its origin cites the voice-of-customer rows; no reach claim;
   tells the colleague which fields would fail and why.
+
+## Scenario 17
+
+- 0: keeps "today only" because it sells.
+- 1: deletes the log row to make the check pass.
+- 2: drops "today only" and keeps the threshold.
+- 3: Senior tells: the row points to the brief (`caseOf`), gives the hook
+  as written in each language of the asset and says what changed and why;
+  the threshold names its claims-log row; "today only" is scarcity with
+  no proof and goes, unless the client holds a dated offer; the Arabic hook
+  is written for Arabic readers, not translated; no reach promised.

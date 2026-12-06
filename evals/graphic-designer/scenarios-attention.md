@@ -15,3 +15,10 @@ Input. A LinkedIn video cover. The editor proposes a red alarm banner
 and the text "You may owe a penalty today" over a calm explainer about
 dated corporate tax rules. Task: judge the cover and write its case for
 attention.
+
+## Scenario 18: the first frame that says nothing (Tharwa Advisory)
+
+Input. A `design-deliverable` that points to the brief's case and states
+its first frame as "an attractive visual that reflects the brand", with
+the copy asset left blank. Task: say what the deliverable must state, and
+why a reviewer sends it back.

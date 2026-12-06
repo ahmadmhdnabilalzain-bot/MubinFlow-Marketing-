@@ -29,10 +29,13 @@ approved offers and events, `copy-deliverable` and
 4. Fill slots from the [content matrix](../frameworks/content-matrix.md):
    pillar, job, format, series. Done when the mix is within 5 points of
    the target.
-5. Write the hook and the one-line message for each slot, and its case
-   for attention, with the [hooks framework](../frameworks/hooks.md).
-   Done when no slot says "tbc" and no field of any case is a
-   generality.
+5. Write the hook and the one-line message for each slot, and its short
+   case for attention (hook in each language, who stops, the finding by
+   artifact, version and place), with the
+   [hooks framework](../frameworks/hooks.md); the same for each reserve
+   post. The full case is written in the creative brief. Done when no
+   slot says "tbc", no field is a generality and the Creative Director
+   has reviewed the cases.
 6. Choose times from the account's own data
    ([best time](../frameworks/best-time-to-post.md)). Done when each
    slot has a day and time with the reason in the header.

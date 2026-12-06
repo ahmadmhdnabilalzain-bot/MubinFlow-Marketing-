@@ -27,32 +27,47 @@ account [judgment].
 5. Check the hook against the pattern list; use the list to generate
    options, not to repeat the same one weekly.
 
-## The case for attention: required for every piece
+## The case for attention: required, written once
 
 The agency does not make content that is merely about the client's
-trade. Each calendar slot, creative brief, video brief, copy and
-design or video deliverable carries the case, in plain fields:
+trade. The case is written **once**, in the creative brief: at least
+three routes in short form, the choice and why, and the full case of
+the chosen route. Every other document points to it and adds only its
+own part:
 
-1. **The hook, in full**, as the viewer meets it: first line, first
-   frame or first two seconds.
-2. **Who stops, and why**: the audience, and what the hook opens:
-   a tension, question, surprise, stake or use, named.
+- a calendar slot and a reserve post: a short case (hook, who stops,
+  origin); the Creative Director reviews it;
+- copy: per asset (or the Arabic and English pair), the hook as
+  written and what changed from the brief's, or "nothing";
+- the video brief, the design and the video deliverable: the copy
+  asset whose hook is shown and the first frame, in a line.
+
+The full case has six parts:
+
+1. **The hook, in full**, in each language of the piece (en, ar), as
+   the viewer meets it.
+2. **Who stops, and why**: the audience, and what the hook opens: a
+   tension, question, surprise, stake or use, named.
 3. **Why they stay to the end, and what they take away.**
-4. **A reason to share, to save, to comment**: each stated, or "none"
-   with the reason. A piece need not chase all three.
-5. **Where the idea came from**: the finding in the signed research
-   or competitor study, by reference; what the named competitors post
-   that this is not.
-6. **The pattern below it uses, and the brand asset** from the
-   guidelines that makes it this client's and no one else's.
+4. **A reason to share, to save, to comment**: each stated, or
+   `{none: reason}`; at least one is stated. A bare "none" or
+   "engagement" is refused.
+5. **Where the idea came from**: the finding, by artifact, version and
+   place, in the document's Built from (the research dossier, the
+   competitor watch, the strategy or the pillars); what named
+   competitors post; what this is not.
+6. **The pattern below it uses, and the brand asset** that makes it
+   this client's and no one else's.
 
-A field filled with a generality ("engaging content about our
-services") fails, and the reviewer names the field. The hook's
-promise is kept by the piece: no invented fact, figure, scarcity or
-testimonial, regulated wording as the rules have it. Nobody can
-promise that a piece will trend or reach; no document says so. Where
-the client has no identity, the agency makes it first (the
-Creative Director's guidelines playbook) and every case rests on it.
+The machine holds what it can: no two fields alike; a hook that makes
+a claim (a figure with a percent or currency, a superlative, a
+guarantee, scarcity or a deadline, certified, licensed, approved,
+number one) names its proof; no promise of reach ("go viral", "will
+trend"). The reviewer holds the rest: a generality ("engaging content
+about our services") fails, named by field. Nobody can promise a piece
+will trend or reach. Where the client has no identity, the agency makes
+it first (the Creative Director's guidelines playbook) and every case
+rests on it.
 
 ## Patterns that work, and when each fails
 

@@ -31,7 +31,10 @@ source log, the `creative-brief`, the
    pattern and asset); a generality fails. Lay the viewer's answers
    (what it is about after two seconds, would the first frame stop a
    scroll and why, the one thing remembered) beside the stated case.
-   Done when each field has its verdict.
+   Done when each field has its verdict. A failed field leaves one
+   choice, decline. Review the calendar's slot and reserve cases too,
+   before the calendar is signed; the social media manager reviews each
+   design for the platform.
 6. **Decide.** One of three:
    - **Sign off:** every gate passes, the case for attention too.
    - **Sign off with changes:** only named, minor, mechanical fixes

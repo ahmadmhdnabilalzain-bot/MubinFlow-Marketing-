@@ -13,10 +13,9 @@ Each item passes or fails on evidence. Record the evidence.
 
 ## The case for attention (must pass)
 
-- [ ] The deliverable states the hook in full, who stops and why,
-      why they stay, share, save and comment (or "none" with the
-      reason), the finding and the competitors, the pattern and the
-      brand asset; none is a generality.
+- [ ] The deliverable points to the case in the `creative-brief`
+      (`caseOf`), names the copy asset whose hook is shown, and states
+      the first frame in a line.
 - [ ] The first frame shows the hook's subject at thumbnail size and
       keeps the promise; nothing is invented to earn the stop.
 

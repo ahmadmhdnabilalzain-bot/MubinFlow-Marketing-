@@ -11,7 +11,8 @@ approved idea; use the [critique method](critique-method.md). Territories
 route is a finished idea inside one.
 
 **Required.** The creative brief carries at least three different
-routes, each with its case for attention, and says why one was chosen;
+routes, each in short form (hook in each language, why it stops), says
+why one was chosen, and holds the full case of the chosen route only;
 the `creative-brief` has the section for it.
 
 ## 1. Build routes that are really different

@@ -36,23 +36,13 @@ Examples follow this block heading for heading.
 
 ## Attention case
 
-Why anyone would stop, stay and pass this piece on. Every field is
-specific to the piece; a generality fails the review. It promises
-no reach.
+The case is written once, in the `creative-brief`; this document points to
+it and adds only its own part. No promise of reach.
 
-- Hook, in full: the first line, first frame or first two seconds, as the viewer
-  meets it.
-- Who stops, and why: who, named; it opens a tension, question, surprise, stake
-  or use: which, named.
-- Why they stay: what holds them to the end. They take away: the one thing
-  remembered.
-- Share: the reason to send it on, or "none: <why>". Save: the reason to keep
-  it, or "none: <why>". Comment: what they are asked or given to say, or "none:
-  <why>".
-- Idea from: the finding in the signed research or competitor study (by
-  reference). Competitors post: what the named ones post. This is not: that.
-- Pattern: one named in the hooks file. Brand asset: the guidelines' asset that
-  makes it this client's.
+- Case of: `creative-brief` v<n> (it is in Built from).
+- Copy asset whose hook is shown: the asset id.
+- First frame (first two seconds): what is seen and read, in a line.
+
 
 ## Files
 The delivery sheet: one list item per file, in this order: destination id,

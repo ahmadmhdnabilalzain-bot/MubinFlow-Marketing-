@@ -217,31 +217,26 @@
 
 ## Attention case
 
+The case is in the `creative-brief`; each row adds the hook as written.
+
 - `rim_flow_ramadan_e1_en`, `rim_flow_ramadan_e1_ar`
-  - Hook: "Coffee for after iftar, roasted this week" (subject). Stops:
-    buyers opening in the evening (use: a roast for that hour). Stays for
-    the five-day delivery; takes away: a fresh evening roast.
-  - Share: to whoever orders the coffee. Save: the order link stays in the
-    inbox. Comment: none: an email is answered by an order.
-  - From: Ramadan moves coffee to the evening (`content-calendar` v1);
-    rivals send greetings with no reason to open, not this. Named audience;
-    asset: the roast date.
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Coffee for after iftar, roasted this week"; ar "رمضان
+    كريم من رمال"
+  - Changed from the brief's hook, and why: the English challenger is the
+    brief's hook; the Arabic control is a greeting.
 - `rim_flow_ramadan_e2_en`, `rim_flow_ramadan_e2_ar`
-  - Hook: "Running low on the evening roast?" Stops: buyers whose bag is
-    nearly empty (question). Stays for one tap to the same roast; takes
-    away: reorder is one tap, roasted this week.
-  - Share: none: a reorder is private. Save: the link stays in the inbox.
-    Comment: none: the action is the reorder.
-  - From: first to second order is the weakest step (`marketing-strategy`
-    v1); rivals send discount reminders, not this. Question; asset: the tap.
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Running low on the evening roast?"; ar "تنتهي تحميصة
+    السهرة؟"
+  - Changed from the brief's hook, and why: nothing: the hook is the brief's.
 - `rim_flow_ramadan_e3_en`, `rim_flow_ramadan_e3_ar`
-  - Hook: "Eid gift boxes: order by the 12th, at the door before Eid".
-    Stops: gifters (stake: a real order date). Stays for three boxes,
-    prices and a card in either language; takes away: the gift arrives.
-  - Share: to whoever buys the family gift. Save: the prices stay in the
-    inbox. Comment: none: the action is the order.
-  - From: gifting is the action pillar (`marketing-strategy` v1); rivals
-    send sale banners, not this. Specific number; asset: the bilingual card.
+  - Case of: `creative-brief` v1.
+  - Hook as written: en "Eid gift boxes: order by the 12th, at the door before
+    Eid"; ar "صناديق هدايا العيد: اطلبوا قبل الثاني عشر"
+  - Changed from the brief's hook, and why: nothing: the 12th is the cut-off of
+    the delivery data.
+  - Proof: claims-log rows `cut-off`.
 
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |

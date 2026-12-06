@@ -117,48 +117,15 @@
       }
     },
     "attentionCase": {
-      "hook": "Unsure whether laser hair removal suits you? Ask a doctor.",
-      "whoStops": {
-        "who": {
-          "$lines": [
-            "women near Jumeirah who are comparing clinics but not yet prices"
-          ]
-        },
-        "opens": "question",
-        "named": "the question they are asking themselves before they book"
+      "caseOf": {
+        "artifact": "creative-brief",
+        "version": 1
       },
-      "whyStay": {
-        "staysFor": {
-          "$lines": [
-            "the second line names the licensed doctor and the consultation;",
-            "the story frame repeats it."
-          ]
-        },
-        "takeaway": "a consultation with a licensed doctor is the first step."
-      },
-      "share": {
-        "none": "an ad is seen once in the feed and is not sent on."
-      },
-      "save": {
-        "none": "an ad is not kept; the booking link is the action."
-      },
-      "comment": {
-        "none": "comments on the ad are closed by the clinic's rules."
-      },
-      "origin": {
-        "finding": {
-          "$lines": [
-            "the audience seeks solutions and is not yet comparing prices"
-          ]
-        },
-        "findingRef": "`research-dossier` v1, audience",
-        "competitorsPost": "service statements and price lines",
-        "thisIsNot": "a service statement or a price line"
-      },
-      "make": {
-        "pattern": "Question the viewer asks themselves",
-        "patternSource": "hooks.md",
-        "brandAsset": "the clinic reception image and the doctor's name line"
+      "copyAsset": "sah_c0310_img_4x5_en_v1",
+      "firstFrame": {
+        "$lines": [
+          "the reception image with the question line across its top third."
+        ]
       }
     },
     "assets": {

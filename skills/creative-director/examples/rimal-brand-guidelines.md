@@ -22,6 +22,9 @@ section; the creative director owns and signs the whole.
 - Positioning line: "Roasted this week. At your door in five days."
 - Personality: knowledgeable, not snobbish; warm, not chatty;
   precise, not fussy.
+- Provenance: name and logo, supplied by the client, kept as drawn;
+  roast-date stamp, made by the agency from the dispatch log; palette
+  and type, made by the agency (the client had a green).
 
 ## Logo system
 

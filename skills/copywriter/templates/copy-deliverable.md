@@ -68,26 +68,19 @@ A person makes every release.
 
 ## Attention case
 
-One block per asset, with the same asset id; the Arabic or English twin
-of a piece with the same idea may share the block and name both ids.
-Every field is specific to the asset; a generality ("engaging content
-about our services") fails the review. No asset promises reach. A batch
-may use a short form, the six fields in a few lines.
+The case is written once, in the `creative-brief`; this document points
+to it. One row per asset, or per pair of assets (the Arabic and English
+twins); a row that names no asset fails. Hooks in each language of the
+asset (en, ar). A hook that makes a claim names the rows of the claims
+log (`id`) that hold its proof. No promise of reach.
 
-- `asset id`
-  - Hook, in full: the first line, first frame or first two seconds, as the
-    viewer meets it.
-  - Who stops, and why: who, named; it opens a tension, question, surprise,
-    stake or use: which, named.
-  - Why they stay: what holds them to the end. They take away: the one thing
-    remembered.
-  - Share: the reason to send it on, or "none: <why>". Save: the reason to keep
-    it, or "none: <why>". Comment: what they are asked or given to say, or
-    "none: <why>".
-  - Idea from: the finding in the signed research or competitor study (by
-    reference). Competitors post: what the named ones post. This is not: that.
-  - Pattern: one named in the hooks file. Brand asset: the guidelines' asset
-    that makes it this client's.
+- `asset id`, `its twin`
+  - Case of: `creative-brief` v<n> (it is in Built from).
+  - Hook as written: en "..."; ar "...".
+  - Changed from the brief's hook, and why: or "nothing".
+  - Proof: claims-log rows `id` (the row's short name in the Claim column),
+    when the hook makes a claim.
+
 
 ## Claims log
 - One row per claim. Type: fact | number | comparison | superlative |

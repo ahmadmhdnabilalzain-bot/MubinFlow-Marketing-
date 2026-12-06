@@ -46,31 +46,40 @@ One sentence of at most 20 words, then the single proof.
 
 ## Attention case
 
-At least three different ideas for the piece, each with its case, then
-the one chosen and why. A generality fails the review; no idea promises
-reach.
+The case is written once, here; every other document points to it. At
+least three different routes in short form, the choice and why, and the
+full case of the chosen route only. A generality fails the review; no
+route promises reach.
 
 ### Route <n>: <name>
 
-- Idea: the idea in a line.
-- Hook, in full: the first line, first frame or first two seconds, as the viewer
+- Hook, in full: the hook in each language of the piece (en, ar).
+- Stops because: who stops, in a line.
+
+(Repeat for at least three routes.)
+
+- Chosen: the route, and why it beats the others on the four gates of
+  the idea-evaluation framework.
+
+### The case of the chosen route
+
+- Hook, in full: the hook in each language of the piece (en, ar), as the viewer
   meets it.
 - Who stops, and why: who, named; it opens a tension, question, surprise, stake
   or use: which, named.
 - Why they stay: what holds them to the end. They take away: the one thing
   remembered.
-- Share: the reason to send it on, or "none: <why>". Save: the reason to keep
-  it, or "none: <why>". Comment: what they are asked or given to say, or "none:
-  <why>".
-- Idea from: the finding in the signed research or competitor study (by
-  reference). Competitors post: what the named ones post. This is not: that.
+- Share: the reason to send it on, or "none: <why>". Save: ... Comment: ... (at
+  least one is a stated reason; a bare "none" is refused.)
+- Idea from: the finding (artifact, version, where; it is in Built from).
+  Competitors post: what the named ones post. This is not: that.
 - Pattern: one named in the hooks file. Brand asset: the guidelines' asset that
   makes it this client's.
+- Claims and their proof: each claim the hook makes (a figure with a percent or
+  currency, a superlative, a guarantee, scarcity or a deadline, certified,
+  licensed, approved, number one) and the signed document or client file that
+  supports it.
 
-(Repeat for at least three routes.)
-
-- Chosen: the route, and why it beats the others on the four gates
-  of the idea-evaluation framework.
 
 ## Supporting messages and proof points
 | Message | Proof |

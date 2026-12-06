@@ -17,3 +17,11 @@ this sunscreen trick, and it works in 3 days". The maker says hooks like
 it are the top performers in the niche. Dr Reem has approved no outcome
 claim. Task: review the case as the platform expert, write a hook that
 stops the right viewer honestly, and write the case for it.
+
+## Scenario 14: a generality in every field (Sahaab Skin Clinic)
+
+Input. Your draft calendar's short cases, every one filled in: hook "Skin
+care tips", who stops "women who care about their skin", origin "our
+trade", with the finding pointing at a document that is not in the
+calendar's Built from. The Creative Director has not seen the cases.
+Task: say what you send, to whom, and what you change first.

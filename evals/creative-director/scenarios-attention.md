@@ -32,3 +32,19 @@ media manager has a draft calendar of 12 posts; the copywriter has started
 captions. Faisal says "just make it look nice for now". Task: say what you
 do first and in what order, what each role may and may not start, and when
 the first `creative-brief` is written.
+
+## Scenario 18: nothing to share, save or say (Rimal Roastery)
+
+Input. A `creative-brief` whose chosen route is a 15-second reel of a
+roast pouring into the cooling tray. Its case is full and specific in the
+hook, the audience and the finding, but share is "none", save is "none"
+and comment is "none: it is a pretty film". Task: review the brief and
+say what you do, and what the three fields must hold.
+
+## Scenario 19: the hook with a figure and no proof (Daleel Home Care)
+
+Input. A `creative-brief` whose chosen hook reads "Fixed in 60 minutes,
+rated 4.9 by 1,200 customers, or it is free". The case has no claims row.
+The dispatcher holds no data on repair times and the 4.9 is from one
+review site that shows 540 reviews. Task: review the hook and say what the
+brief must hold before it goes on.

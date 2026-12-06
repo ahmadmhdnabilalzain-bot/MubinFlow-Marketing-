@@ -18,10 +18,10 @@
       "voiceOfCustomer": {"$ref": "#/$defs/__schema9"},
       "assets": {"$ref": "#/$defs/__schema11"},
       "attentionCase": {"$ref": "#/$defs/__schema14"},
-      "claimsLog": {"$ref": "#/$defs/__schema22"},
-      "policyAndCompliance": {"$ref": "#/$defs/__schema23"},
-      "testPlan": {"$ref": "#/$defs/__schema24"},
-      "selfCheck": {"$ref": "#/$defs/__schema25"}
+      "claimsLog": {"$ref": "#/$defs/__schema24"},
+      "policyAndCompliance": {"$ref": "#/$defs/__schema25"},
+      "testPlan": {"$ref": "#/$defs/__schema26"},
+      "selfCheck": {"$ref": "#/$defs/__schema27"}
     },
     "required": [
       "brief",
@@ -592,101 +592,55 @@
       "__schema15": {
         "type": "object",
         "properties": {
-          "id": {"type": "string", "minLength": 1, "maxLength": 80},
-          "case": {
-            "type": "object",
-            "properties": {
-              "hook": {"$ref": "#/$defs/__schema16"},
-              "whoStops": {"$ref": "#/$defs/__schema17"},
-              "whyStay": {"$ref": "#/$defs/__schema18"},
-              "share": {"$ref": "#/$defs/__schema19"},
-              "save": {"$ref": "#/$defs/__schema19"},
-              "comment": {"$ref": "#/$defs/__schema19"},
-              "origin": {"$ref": "#/$defs/__schema20"},
-              "make": {"$ref": "#/$defs/__schema21"}
-            },
-            "required": [
-              "hook",
-              "whoStops",
-              "whyStay",
-              "share",
-              "save",
-              "comment",
-              "origin",
-              "make"
-            ],
-            "additionalProperties": false
-          }
+          "assets": {"$ref": "#/$defs/__schema16"},
+          "caseOf": {"$ref": "#/$defs/__schema18"},
+          "hookAsWritten": {"$ref": "#/$defs/__schema19"},
+          "changed": {"$ref": "#/$defs/__schema22"},
+          "claimIds": {"$ref": "#/$defs/__schema23"}
         },
-        "required": ["id", "case"],
+        "required": ["assets", "caseOf", "hookAsWritten", "changed"],
         "additionalProperties": false
       },
-      "__schema16": {"type": "string", "minLength": 1, "maxLength": 300},
-      "__schema17": {
-        "type": "object",
-        "properties": {
-          "who": {"type": "string", "minLength": 1, "maxLength": 200},
-          "opens": {
-            "type": "string",
-            "enum": ["tension", "question", "surprise", "stake", "use"]
-          },
-          "named": {"type": "string", "minLength": 1, "maxLength": 300}
-        },
-        "required": ["who", "opens", "named"],
-        "additionalProperties": false
+      "__schema16": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema17"}
       },
+      "__schema17": {"type": "string", "minLength": 1, "maxLength": 80},
       "__schema18": {
         "type": "object",
         "properties": {
-          "staysFor": {"type": "string", "minLength": 1, "maxLength": 300},
-          "takeaway": {"type": "string", "minLength": 1, "maxLength": 300}
+          "artifact": {"type": "string", "const": "creative-brief"},
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
         },
-        "required": ["staysFor", "takeaway"],
+        "required": ["artifact", "version"],
         "additionalProperties": false
       },
       "__schema19": {
-        "anyOf": [
-          {"type": "string", "minLength": 1, "maxLength": 300},
-          {
-            "type": "object",
-            "properties": {
-              "none": {"type": "string", "minLength": 1, "maxLength": 300}
-            },
-            "required": ["none"],
-            "additionalProperties": false
-          }
-        ]
-      },
-      "__schema20": {
         "type": "object",
         "properties": {
-          "finding": {"type": "string", "minLength": 1, "maxLength": 300},
-          "findingRef": {"type": "string", "minLength": 1, "maxLength": 120},
-          "competitorsPost": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 300
-          },
-          "thisIsNot": {"type": "string", "minLength": 1, "maxLength": 300}
+          "en": {"$ref": "#/$defs/__schema20"},
+          "ar": {"$ref": "#/$defs/__schema21"}
         },
-        "required": ["finding", "findingRef", "competitorsPost", "thisIsNot"],
         "additionalProperties": false
       },
-      "__schema21": {
-        "type": "object",
-        "properties": {
-          "pattern": {"type": "string", "minLength": 1, "maxLength": 160},
-          "patternSource": {"type": "string", "minLength": 1, "maxLength": 160},
-          "brandAsset": {"type": "string", "minLength": 1, "maxLength": 200}
-        },
-        "required": ["pattern", "patternSource", "brandAsset"],
-        "additionalProperties": false
+      "__schema20": {"type": "string", "minLength": 1, "maxLength": 300},
+      "__schema21": {"type": "string", "minLength": 1, "maxLength": 300},
+      "__schema22": {"type": "string", "minLength": 1, "maxLength": 300},
+      "__schema23": {
+        "type": "array",
+        "items": {"type": "string", "minLength": 1, "maxLength": 40}
       },
-      "__schema22": {
+      "__schema24": {
         "type": "array",
         "items": {
           "type": "object",
           "properties": {
+            "id": {"type": "string", "minLength": 1, "maxLength": 40},
             "claim": {"type": "string", "minLength": 1, "maxLength": 200},
             "type": {
               "type": "string",
@@ -742,7 +696,7 @@
           "additionalProperties": false
         }
       },
-      "__schema23": {
+      "__schema25": {
         "type": "object",
         "properties": {
           "platformRules": {
@@ -788,7 +742,7 @@
         "required": ["platformRules", "sectorRules", "clientMustHold"],
         "additionalProperties": false
       },
-      "__schema24": {
+      "__schema26": {
         "anyOf": [
           {
             "type": "object",
@@ -821,7 +775,7 @@
           }
         ]
       },
-      "__schema25": {
+      "__schema27": {
         "type": "object",
         "properties": {
           "preHandoffChecklistResult": {

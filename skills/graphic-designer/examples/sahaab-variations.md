@@ -29,21 +29,13 @@
 
 ## Attention case
 
-- Hook, in full: "Unsure whether laser hair removal suits you? Ask a doctor."
-- Who stops, and why: women near Jumeirah who are comparing clinics but not yet
-  prices. It opens a question: the question they are asking themselves before
-  they book
-- Why they stay: the second line names the licensed doctor and the consultation;
-  the story frame repeats it. They take away: a consultation with a licensed
-  doctor is the first step.
-- Share: none: an ad is seen once in the feed and is not sent on.
-- Save: none: an ad is not kept; the booking link is the action.
-- Comment: none: comments on the ad are closed by the clinic's rules.
-- Idea from: the audience seeks solutions and is not yet comparing prices
-  (`research-dossier` v1, audience). Competitors post service statements and
-  price lines. This is not a service statement or a price line
-- Pattern: Question the viewer asks themselves (hooks.md). Brand asset: the
-  clinic reception image and the doctor's name line
+The case is in the `creative-brief`; this document adds its own part.
+
+- Case of: `creative-brief` v1.
+- Copy asset whose hook is shown: `sah_c0310_img_4x5_en_v1`.
+- First frame (first two seconds): the reception image with the question line
+  across its top third.
+
 
 ## Assets
 
