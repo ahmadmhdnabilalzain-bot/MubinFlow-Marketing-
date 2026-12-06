@@ -1,0 +1,13 @@
+{
+  "client": "sample-cafe",
+  "users": [
+    {
+      "userId": "u-owner-1",
+      "role": "client-owner"
+    },
+    {
+      "userId": "u-member-1",
+      "role": "client-member"
+    }
+  ]
+}

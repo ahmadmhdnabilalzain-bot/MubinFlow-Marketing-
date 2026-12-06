@@ -8,6 +8,7 @@ import {
   MarketingContentKind,
   MarketingMediaStep,
   MarketingOperatorRelease,
+  MarketingPositiveMoney,
   MarketingSignedMoney,
   MarketingSigner,
   MarketingStepId,
@@ -128,3 +129,29 @@ export const MarketingPieceSettlement = z.strictObject({
 });
 export type MarketingPieceSettlement =
   z.infer<typeof MarketingPieceSettlement>;
+
+const Dropped = {
+  piece: Id,
+  client: MarketingClientId,
+  by: MarketingSigner,
+  at: Timestamp,
+};
+
+/** What the operator chose for a piece dropped after the client paid,
+ * and what it led to: a replacement piece, or a refund. Key: the
+ * piece. */
+export const MarketingDroppedPieceDecision = z.discriminatedUnion("choice", [
+  z.strictObject({
+    ...Dropped, choice: z.literal("replace"), replacement: Id,
+  }),
+  z.strictObject({
+    ...Dropped, choice: z.literal("refund"), charge: Id,
+    refundAmount: MarketingPositiveMoney,
+  }),
+]).superRefine((d, ctx) => {
+  if (d.by.role !== "operator") {
+    fail(ctx, ["by", "role"], "the operator chooses");
+  }
+});
+export type MarketingDroppedPieceDecision =
+  z.infer<typeof MarketingDroppedPieceDecision>;

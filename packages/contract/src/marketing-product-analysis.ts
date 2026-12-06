@@ -36,6 +36,7 @@ export type MarketingViewerQuestionId =
 const Answered = z.strictObject({
   question: MarketingViewerQuestionId,
   result: z.literal("answered"),
+  problemFound: z.boolean(),
   answerData: marketingData(1000),
   confidence: unit,
   range: Range,
