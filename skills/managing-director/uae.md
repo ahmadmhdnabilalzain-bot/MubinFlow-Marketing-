@@ -37,10 +37,13 @@ are in [compliance](../compliance/SKILL.md).
 - Standard VAT rate 5% [S28]. Mandatory registration above AED 375,000
   of taxable supplies in 12 months; voluntary from AED 187,500 [S29].
 - Returns and payment due within 28 days of the end of the tax period;
-  the standard period is three months [S30][S31].
+  the standard tax period is three calendar months (Article 62)
+  [S30][S31].
 - Quote fees excluding VAT and show VAT on its own line. A tax invoice
-  must show the words "Tax Invoice", both parties' details, a unique
-  number, date, description, rate and amounts in AED [S31].
+  must show the words "Tax Invoice", your name, address and Tax
+  Registration Number, the client's name, address and Tax Registration
+  Number when it is registered, a unique sequential number, date,
+  description, rate and amounts in AED (Article 59) [S31].
 - Services to a client outside the UAE can be zero rated only if
   every condition in the Executive Regulation is met; confirm with the
   tax adviser per client [S31].
@@ -50,8 +53,10 @@ are in [compliance](../compliance/SKILL.md).
   invoice is for the tax adviser. [unverified]
 - E-invoicing: pilot from 1 July 2026; businesses with AED 50 million
   or more of revenue implement from 1 January 2027, others from 1 July
-  2027 [S35]. A small agency should budget for compliant invoicing
-  software by early 2027; later decisions may change dates. [judgment]
+  2027 [S35]. Businesses must appoint an accredited service provider
+  first: by 31 July 2026 at AED 50 million or more, by 31 March 2027
+  below that [S35]. A small agency should have a provider chosen by
+  31 March 2027; later decisions may change dates.
 
 ## Corporate tax
 
@@ -78,15 +83,25 @@ are in [compliance](../compliance/SKILL.md).
 
 ## Government-linked clients
 
-- Federal: register in the Federal Supplier Register with trade
-  licence, VAT certificate and owner passport; renew each year [S9].
-- Dubai and Abu Dhabi have their own portals; Abu Dhabi suppliers
-  register on the Procurement Gate [S10][S11]. Bid bonds and tender
-  fees: read each tender document. [unverified]
-- In-Country Value certificates give advantages in awards to certified
-  suppliers [S44]; whether an agency should certify depends on its
-  target buyers.
-- Expect 30 working days for registration [S10] and slower payment.
+Vendor registration, as far as sources confirm:
+1. Federal: apply through the Federal Supplier Register e-service with
+   trade licence, VAT registration certificate and the owner's passport
+   copy; free-zone companies upload their own licence [S9]. Activation
+   within 30 working days if complete [S10]; renew every year [S61].
+2. Abu Dhabi: self-register on the Procurement Gate if licensed by the
+   Department of Economic Development; otherwise a government entity
+   submits you [S11]. Dubai uses its own supplier portals; the checklist
+   could not be confirmed. [unverified]
+3. Bid bonds and tender fees: read each tender document. [unverified]
+4. In-Country Value certificates give advantages in awards to
+   certified suppliers [S44]; certify only if target buyers score it.
+
+Money: government-linked buyers often pay in 60 to 90 days after a
+verified invoice, against the one-month terms most private businesses
+offer [S14]. [judgment] Price the cost of money: fee uplift is the
+annual cost of capital times days outstanding over 365. At 8% a year and
+75 days that is about 1.6% of the fee; add it, or take part-payment
+upfront. [judgment] Keep a cash reserve for the slowest payer.
 
 ## Calendar
 

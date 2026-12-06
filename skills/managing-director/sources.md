@@ -479,3 +479,11 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: badged partner needs a verified business
+## S61
+- title: Federal Supplier Register
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/federal-supplier-register/
+- published: 2026-12-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: annual renewal of federal supplier registration

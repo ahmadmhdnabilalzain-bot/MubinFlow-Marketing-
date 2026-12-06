@@ -4,8 +4,10 @@ Trigger: the Account Manager has signed a `marketing-strategy`,
 `roadmap-90d` or `budget-allocation` that meets the major test in
 [quality governance](../frameworks/quality-governance.md).
 
-Inputs: the strategy, the research dossier, `measurement-plan`,
-`budget-allocation`, client brief, past results, risk list.
+Inputs: `marketing-strategy` or `roadmap-90d`, `budget-allocation`,
+client brief, past results, risk list. The Account Manager passes
+`research-dossier` and `measurement-plan` with the strategy; you are
+not their listed consumer.
 
 ## Steps
 
@@ -29,6 +31,12 @@ Inputs: the strategy, the research dossier, `measurement-plan`,
    Manager can state the three decisions the client must make.
 7. **Decide.** Approve, approve with changes, or return, with reasons,
    within three working days. File the note.
+
+## Other sign-offs
+
+For `sop` and `ops-review` use the short gate in [quality governance](
+../frameworks/quality-governance.md): 20 minutes each, decision note
+in three working days.
 
 ## Decision points
 

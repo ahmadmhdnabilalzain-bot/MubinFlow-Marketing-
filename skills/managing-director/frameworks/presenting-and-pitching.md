@@ -22,6 +22,37 @@ proposal-and-sow-anatomy.md).
 - Minute 16 to 20: risks and how you would know it works.
 - Then stop talking: leave at least half the meeting for questions.
 
+## Reading the room: signer or gatekeeper
+
+- The signer asks about risk, price and who is accountable; the
+  gatekeeper asks about process, format and deadlines.
+- In a UAE meeting, seating, who is served first and who speaks last
+  show seniority; the person others glance at before answering is
+  usually the signer. Ask directly near the start: "Who else needs to
+  be comfortable with this before you decide?" [judgment]
+- If the signer is absent, agree a short follow-up with them before the
+  pitch, not after.
+
+## Price script
+
+Anchor to value, then fee, then what it excludes: "The goal is worth
+about AED X a month to you. The fee for this scope is AED Y, media of
+AED Z is paid by you directly to the platform, and it starts when
+access is in place." Pause. Do not fill the silence.
+
+## Objections tied to the pack's numbers
+
+- "Another agency is cheaper": "Our price covers the scope and the hours
+  it needs; below it we would have to cut scope. Here is what you would
+  lose." Do not match; offer the smaller scope.
+- "Can you put the media on your card?": "We keep media with you so the
+  money and the account stay yours" ([media money](
+  media-money-and-transparency.md)).
+- "Guarantee the result": "We can commit to the method, the reporting
+  date and a target range with its assumptions, not to your sales."
+- "Give us a free strategy first": offer the paid diagnostic (see
+  [pitch qualification](pitch-qualification.md)).
+
 ## In the room
 
 - Lead with the decision you want, then the reasons.

@@ -37,7 +37,8 @@ bank account unless counsel has set up a client-money arrangement.
 - Meta: ad accounts can be owned by the client with partner staff
   given access, or by the partner [S51]. From 3 February 2027 an
   agency must tell an end advertiser, on request, what it spent on Meta
-  advertising separate from fees [S20]. Choose the client-owned model.
+  advertising separate from its fees, the fee structure it charges and
+  the campaign settings [S20]. Choose the client-owned model.
 - TikTok: prepayment or invoicing options; the billing party remains
   liable [S21].
 - No opened platform page stated a rule on agency mark-ups of media.

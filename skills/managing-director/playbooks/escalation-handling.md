@@ -26,13 +26,19 @@ Account Manager and stay behind them. [judgment]
 3. **Classify**: service failure, result miss, money dispute, conduct or
    legal issue, platform incident, or client behaviour. Done when the
    class selects the response below.
-4. **Contain** harm: pause the ad, pull the post, stop the agent, hold
-   the invoice. Done when no further harm accrues.
-5. **Remedy** per class (table below).
-6. **Close the loop**: tell the client what was fixed, what changes, and
+4. **Size the exposure.** Money the client or its customers may lose
+   (for example 310 orders at a AED 100 price error is about AED
+   31,000); the contract's liability cap; any insurance. Done when the
+   figure and the cap are written next to each other.
+5. **Contain** harm: pull the post, stop the agent, hold the invoice.
+   Ask the client before pausing its spend, unless harm is continuing
+   (a wrong price live, a policy breach). Done when no further harm
+   accrues and consent or the reason is logged.
+6. **Remedy** per class (table below).
+7. **Close the loop**: tell the client what was fixed, what changes, and
    what they can expect; log it. Done when the client confirms in
    writing or the next report shows it.
-7. **Fix the system**: a root-cause note with one process change, owned
+8. **Fix the system**: a root-cause note with one process change, owned
    by the Operations Manager, due in 14 days.
 
 ## Remedies by class

@@ -32,8 +32,12 @@ sources below measure different things on different agency sizes.
 - UK agencies above GBP 1m: average gross profit margin 39% in 2024,
   with a target of 50% or more [S41]. Utilisation about 65% overall;
   directors about 33% [S40].
-- Revenue per head: no figure here passed the source check; compute
-  your own and compare year on year. [unverified]
+- Revenue per head: no sourced figure passed the check. Method: fees
+  (not pass-through) over the 12 months divided by average full-time
+  equivalents, humans only; count AI agents separately. A working range
+  for a UAE agency of 5 to 25 people is AED 450,000 to 800,000 a head;
+  below AED 350,000 a head means overstaffing or underpricing, above
+  AED 900,000 means stretched staff or heavy freelancer use. [judgment]
 
 Net result: a small agency (under 10 people) can reasonably target 15%
 to 20% net; at 25 or more, 8% to 12% is typical, and 20% is a stretch.

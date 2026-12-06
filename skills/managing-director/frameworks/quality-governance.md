@@ -21,6 +21,18 @@ in a regulated sector (health, finance, tax, legal, property); any
 brand-reputation risk; any plan that relies on automation acting without
 a human in the loop. [judgment]
 
+## Sign-off gate for `sop` and `ops-review`
+
+- `sop`: approve only if it names its trigger, owner, steps with
+  completion conditions, the quality check and a review date; it has
+  been run once by someone other than its author; and no step lets an
+  agent publish, spend or send without the release rule in
+  [decision rights](decision-rights.md). Return if any is missing.
+- `ops-review`: approve only if it shows flow, bottlenecks and workload
+  by role with numbers and dates, each bottleneck has an owner and
+  action, and the workload figures match the time data in the
+  `agency-scorecard`. Decide in three working days. [judgment]
+
 ## Four gates
 
 1. **Brief gate**: goal, audience, constraint and measure are written
