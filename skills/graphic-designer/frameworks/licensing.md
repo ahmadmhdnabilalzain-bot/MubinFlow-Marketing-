@@ -55,6 +55,8 @@ Done when every image, font, icon, music or template has a line.
   separate; the seat count and page-view count matter. Buy the
   licence for the final use and the client's name on it [judgment].
 - Convert to outlines for logo files only.
+- Approved fonts, substitutes and who may add one: see the fonts
+  framework; this file holds the licence terms.
 
 ## Icons, illustrations, music, video
 

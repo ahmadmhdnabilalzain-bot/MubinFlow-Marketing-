@@ -27,6 +27,9 @@ and restate nothing from it.
   Banners that must be GIF (ad-network rule) stay under the network's
   weight and loop limits (see banners playbook).
 - PDF: print and documents; PDF/X for print (see print basics).
+- TIFF: a wrapper for raster data, used for print vendors and archival
+  masters, never for social or web (see the cut-outs and masters
+  framework) [S67].
 
 Share figures change; recheck the caniuse page at each web hand-off.
 

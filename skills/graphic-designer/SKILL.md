@@ -73,49 +73,45 @@ variations, auto-export in correct formats, submit to the Director.
 
 Playbooks (one per job):
 
-- [Social post](playbooks/social-carousel.md):
-  read when doing a post or carousel.
+- [Social post](playbooks/social-carousel.md): read for a post or carousel.
 - [Paid ads](playbooks/paid-ads.md): read when building ads or a test set.
 - [Banners](playbooks/banners.md): read when doing static or animated banners.
-- [Logo and identity](playbooks/logo-identity.md):
-  read when building or applying a logo.
-- [Template system](playbooks/template-system.md):
-  read when a client needs templates.
+- [Logo and identity](playbooks/logo-identity.md): read for a logo.
+- [Template system](playbooks/template-system.md): read for templates.
 - [Web visuals](playbooks/web-visuals.md): read when doing hero or page visuals.
 - [Bilingual layouts](playbooks/bilingual.md): read when any asset has Arabic.
 - [AI images](playbooks/ai-images.md): read when generating or editing with AI.
-- [Export and hand-off](playbooks/export-handoff.md):
-  read when finishing an asset.
+- [Export and hand-off](playbooks/export-handoff.md): read to finish assets.
 - [Self-check](playbooks/self-check.md): read before sending to the Director.
 
 Frameworks:
 
 - [Hierarchy and grids](frameworks/hierarchy.md): read when composing a layout.
 - [Typography](frameworks/type.md): read when choosing sizes or pairs.
-- [Colour and contrast](frameworks/colour.md):
-  read when picking or checking colour.
-- [Small screens](frameworks/small-screen.md):
-  read when a design must stop a thumb.
-- [Text in images](frameworks/text-in-images.md):
-  read when placing words on a graphic.
-- [Formats and profiles](frameworks/formats.md):
-  read when choosing file types or sizes.
+- [Colour and contrast](frameworks/colour.md): read for colour choice.
+- [Small screens](frameworks/small-screen.md): read to stop a thumb.
+- [Text in images](frameworks/text-in-images.md): read for words on a graphic.
+- [Formats and profiles](frameworks/formats.md): read for file types, sizes.
 - [Print basics](frameworks/print.md): read for flyers, posters or outdoor.
 - [Accessibility](frameworks/accessibility.md): read for alt text and motion.
-- [Tokens and components](frameworks/tokens.md):
-  read when building a style system.
+- [Tokens and components](frameworks/tokens.md): read for a style system.
 - [Variations](frameworks/variations.md): read when asked for A/B creative.
-- [Polished or creator](frameworks/register.md):
-  read when choosing a creative register.
-- [Data and charts](frameworks/data-charts.md):
-  read when a number is the content.
+- [Polished or creator](frameworks/register.md): read to choose a register.
+- [Data and charts](frameworks/data-charts.md): read when a number leads.
 - [Photography](frameworks/photo.md): read when choosing or retouching photos.
-- [Licensing](frameworks/licensing.md):
-  read before using stock, fonts or AI art.
+- [Licensing](frameworks/licensing.md): read before stock, fonts or AI art.
 - [Arabic typography](frameworks/arabic-type.md): read when setting Arabic text.
 - [Naming](frameworks/naming.md): read when naming or versioning files.
 - [Developer hand-off](frameworks/dev-handoff.md):
   read when specifying for a developer.
+- [Visual language](frameworks/visual-language.md): read for shape, icons.
+- [Fonts](frameworks/font-governance.md): read for substitutes and approvals.
+- [Product screens](frameworks/product-interface.md): read when showing a UI.
+- [Callouts](frameworks/callouts-comparisons.md): read for labels, versus.
+- [Covers](frameworks/covers-thumbnails.md): read for thumbnails and covers.
+- [Big screens](frameworks/screens-at-distance.md): read for slides and signage.
+- [Cut-outs](frameworks/cutouts-and-masters.md): read for alpha, TIFF, crops.
+- [Brand presence](frameworks/brand-presence.md): read for logo intensity.
 
 Templates, checklists, examples:
 
