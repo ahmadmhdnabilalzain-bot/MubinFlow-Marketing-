@@ -1,0 +1,122 @@
+[
+  {
+    "path": "body.accountSummary.startDate",
+    "example": "Start September",
+    "fixture": "notKnown: September; the year is not stated",
+    "why": "A start date without a year is not a date."
+  },
+  {
+    "path": "body.accountSummary.sector",
+    "example": "Home maintenance in Abu Dhabi and Al Ain. Services: ...",
+    "fixture": "sector, services, term, fee, media, renewal, team in own",
+    "why": "Several fields joined in one paragraph."
+  },
+  {
+    "path": "body.goalsAndResults.0.target",
+    "example": "target 600 by end of summer",
+    "fixture": "600",
+    "why": "The template has no field for the date of a target."
+  },
+  {
+    "path": "body.goalsAndResults.1.baseline",
+    "example": "no baseline for cost per booked job",
+    "fixture": "notKnown",
+    "why": "The template asks for a baseline from client-brief."
+  },
+  {
+    "path": "body.goalsAndResults.2.baseline",
+    "example": "no baseline for new annual contracts",
+    "fixture": "notKnown",
+    "why": "The template asks for a baseline from client-brief."
+  },
+  {
+    "path": "body.goalsAndResults.2",
+    "example": "behind (97 needed on this pace); after 8 months",
+    "fixture": null,
+    "why": "The template has no field for the pace needed."
+  },
+  {
+    "path": "body.health.scores",
+    "example": "Total 74 ... Results 14: ... Relationship 12: ...",
+    "fixture": "five scores, each with its evidence",
+    "why": "Several fields joined in one paragraph."
+  },
+  {
+    "path": "body.health.lastTotals",
+    "example": "previous totals 71, 76",
+    "fixture": "[71, 76]",
+    "why": "The template asks for the last three; two are given."
+  },
+  {
+    "path": "body.stakeholders.people.*.roles",
+    "example": "economic buyer and approver; champion",
+    "fixture": "roles list and attitude apart",
+    "why": "Two fields joined in one line."
+  },
+  {
+    "path": "body.commercialPosition.invoiced",
+    "example": "Invoiced 8 months, none overdue",
+    "fixture": "notKnown for invoiced and paid; overdueDays 0",
+    "why": "No amounts invoiced or paid are given."
+  },
+  {
+    "path": "body.commercialPosition.effectiveHourlyRate",
+    "example": "6 percent below target",
+    "fixture": "-6 percent",
+    "why": "A signed gap, below target as a negative."
+  },
+  {
+    "path": "body.commercialPosition.accountMargin",
+    "example": "3 points under target",
+    "fixture": "-3 points",
+    "why": "A signed gap, under target as a negative."
+  },
+  {
+    "path": "body.commercialPosition.absorbedHours",
+    "example": "three absorbed requests (Urdu page tweaks, 9 hours)",
+    "fixture": "9",
+    "why": "Hours only; the requests have no field."
+  },
+  {
+    "path": "body.growth.opportunities.1",
+    "example": "AED 2,500 a month for three months; case is the rating gap",
+    "fixture": "cost and contribution notKnown; case in words",
+    "why": "No AED totals and no separate trigger or case."
+  },
+  {
+    "path": "body.growth.opportunities.2.trigger",
+    "example": "no trigger given",
+    "fixture": "Not stated in the example",
+    "why": "The template asks for a trigger."
+  },
+  {
+    "path": "body.growth.opportunities.2.probability",
+    "example": "no probability given",
+    "fixture": "notKnown",
+    "why": "The template asks for a probability."
+  },
+  {
+    "path": "body.growth.opportunities.2.contribution",
+    "example": "no contribution given",
+    "fixture": "notKnown",
+    "why": "The template asks for contribution."
+  },
+  {
+    "path": "body.nextQuarter",
+    "example": "Stop ... Start ... Continue ... Renewal review 2026-05-02,",
+    "fixture": "stop, start, continue, proof pack, review date, trades apart",
+    "why": "Fields joined; the 120-day rule is not written (2026-05-03)."
+  },
+  {
+    "path": "(closing note)",
+    "example": "Evidence stands behind every score ...",
+    "fixture": null,
+    "why": "Commentary after the rule; the template has no field for it."
+  },
+  {
+    "path": "envelope.openItems.*.owner",
+    "example": "Account Manager, Performance Lead, Managing Director, Khalid",
+    "fixture": "person objects with the same words",
+    "why": "Roles and names are owners of the person kind."
+  }
+]

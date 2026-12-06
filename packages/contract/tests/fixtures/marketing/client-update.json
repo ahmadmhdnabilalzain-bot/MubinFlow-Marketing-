@@ -1,0 +1,110 @@
+{
+  "_from": "skills/account-manager/examples/client-update-sahaab.md",
+  "envelope": {
+    "artifact": "client-update",
+    "client": "Sahaab Skin Clinic",
+    "version": 1,
+    "date": "2026-06-09",
+    "author": "account-manager",
+    "status": "released",
+    "builtFrom": [
+      { "artifact": "status-report", "version": 6 },
+      { "artifact": "performance-report", "version": 5 }
+    ],
+    "reviews": [],
+    "release": { "by": "person on duty", "date": "2026-06-09", "level": 1 },
+    "openItems": [
+      { "item": "Approve acne claims v2 (late: start 15 Jun)",
+        "owner": { "person": "Dr Reem" }, "due": "2026-06-11" },
+      { "item": "Second phone line for call tracking",
+        "owner": { "person": "Faisal" }, "due": "2026-06-12" },
+      { "item": "Risk: claim approval delay; 3 days' notice",
+        "owner": { "person": "Dr Reem" }, "due": "2026-06-15" },
+      { "item": "Send final landing page link",
+        "owner": { "person": "Account Manager" }, "due": "2026-06-17" },
+      { "item": "Swap two pending posts for evergreen set",
+        "owner": { "person": "Social Media Mgr" }, "due": "2026-06-10" }
+    ],
+    "handOff": [
+      { "to": "project-manager",
+        "next": "Re-date the acne campaign if claims slip",
+        "by": "2026-06-11" },
+      { "to": "marketing-strategist",
+        "next": "Note the male-segment test request", "by": "2026-06-17" }
+    ]
+  },
+  "body": {
+    "headline": {
+      "text": { "$lines": [
+        "Bookings run at 61 a month against a month-six target of 95. The",
+        "landing page rebuild is the main lever and is on track for 19 June.",
+        "One client approval from Dr Reem is on the critical path."] },
+      "arabicSummary": {
+        "text": { "$lines": [
+          "نحتاج موافقتكم على ثلاث عبارات طبية قبل الخميس ١١ يونيو",
+          "الساعة ٥ مساءً لنبدأ حملة حب الشباب في موعدها."] },
+        "gloss": { "$lines": [
+          "Summary for Dr Reem: we need your approval of three medical",
+          "statements by Thursday 11 June, 17:00, to start the acne",
+          "campaign on time."] }
+      }
+    },
+    "meeting": {
+      "date": "2026-06-08",
+      "minutes": 30,
+      "attendees": [
+        { "name": "Faisal", "role": "operations manager" },
+        { "name": "Account Manager", "role": "Account Manager" },
+        { "name": "Performance Lead", "role": "Performance Lead" }
+      ],
+      "nextMeeting": { "date": "2026-06-15", "time": "10:00" }
+    },
+    "decisionsMade": [
+      { "what": "Arabic landing page headline v3 approved",
+        "decidedBy": { "name": "Faisal", "role": "operations manager" },
+        "file": "Arabic landing page headline v3",
+        "date": "2026-06-08" },
+      { "what": { "$lines": ["Laser hair removal ads for men start on",
+          "2026-06-22, after the regulator's approval reference arrives"] },
+        "decidedBy": { "name": "Faisal", "role": "operations manager" },
+        "file": { "notKnown": "No file is named in the example" },
+        "date": "2026-06-08" }
+    ],
+    "progressAgainstThePlan": {
+      "milestones": [
+        { "milestone": "Landing page build", "status": "on-track" },
+        { "milestone": "Conversion tracking (booking form and calls)",
+          "status": "at-risk" },
+        { "milestone": "Google Business Profile photo update",
+          "status": "done" },
+        { "milestone": "Instagram content, week 24", "status": "on-track" }
+      ],
+      "dueNextWeek": [
+        { "deliverable": "Landing page into review", "date": "2026-06-17" },
+        { "deliverable": "Acne campaign live, if the claims are approved",
+          "date": "2026-06-15" },
+        { "deliverable": "Call tracking live", "date": "2026-06-12" }
+      ]
+    },
+    "resultsThisWeek": {
+      "numbers": [
+        { "name": "Booked consultations",
+          "value": { "value": 14, "unit": "count" },
+          "target": { "value": 18, "unit": "count" },
+          "window": "this week",
+          "meaning": { "$lines": ["Tracking counts only forms and WhatsApp",
+            "clicks; calls are missing, so the true figure is higher."] } },
+        { "name": "Cost per booked consultation (tracked bookings)",
+          "value": "318.00", "target": "260.00", "window": "this week",
+          "meaning": "Not comparable until calls are counted." },
+        { "name": "Google Business Profile rating",
+          "value": { "value": 4.3, "unit": "stars" },
+          "target": { "notKnown": "No target is given in the example" },
+          "window": "this week",
+          "meaning": "212 reviews in all; 6 new reviews this week." }
+      ],
+      "dataLag": { "$lines": ["Tracking counts only forms and WhatsApp",
+        "clicks; calls are missing, so the true figure is higher."] }
+    }
+  }
+}
