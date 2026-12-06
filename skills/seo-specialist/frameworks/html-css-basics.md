@@ -10,7 +10,9 @@ site; every edit is released by a person ([acting alone](../SKILL.md)).
 
 - `<head>`: `<title>`, meta description, `<link rel="canonical">`,
   `<meta name="robots">`, hreflang `<link rel="alternate">`, viewport,
-  preloads. Canonicals and robots must be in the source HTML. [S4][S6]
+  preloads. Put the canonical and robots tags in the source HTML:
+  Google discourages JavaScript-set canonicals, which can be missed.
+  [S4][S6]
 - `<html lang="en">` or `lang="ar" dir="rtl"`: set for users and
   accessibility; Google does not use it to detect page language. [S11]
 - Headings: one `<h1>`, then `<h2>` and `<h3>` in order; style with CSS,

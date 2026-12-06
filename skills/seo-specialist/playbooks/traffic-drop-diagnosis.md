@@ -37,6 +37,13 @@ Verified: 2026-12-06.
 9. Manual actions and security issues in Search Console.
 10. Link profile: sudden loss of important links or a spam spike.
 
+Before concluding, check whether a further update has been announced or
+is rolling out: open the dashboard for anything started, announced or
+still marked in progress, and do not diagnose against a window that is
+still moving. If one is due, say so in the note, set the next review for
+a week after it ends, and fix only the causes found in steps 1 to 4
+meanwhile. [S33]
+
 ## If an update is the cause
 
 - Wait for the rollout to end plus at least a week, then compare with

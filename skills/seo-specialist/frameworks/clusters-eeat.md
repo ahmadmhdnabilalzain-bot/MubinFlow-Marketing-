@@ -20,6 +20,13 @@ this order [judgment]:
    hub links to every spoke; spokes link to two or three siblings.
 4. Stop rule: when the next spoke would repeat an existing page's answer,
    stop and improve the existing page instead.
+5. Demand test before writing a spoke [judgment]: it passes only if
+   (a) the question shows Search Console impressions, tool volume or
+   repeated client enquiries, (b) its results page differs from the
+   hub's top results, (c) the client can add something first-hand (a
+   price, photo, named expert, local fact), and (d) a next step to the
+   hub fits naturally. Fail any one and fold the answer into the hub as
+   a section.
 
 Sizing rule [judgment]: three to seven spokes per hub for a small
 business; more only where search demand and the client's capacity to

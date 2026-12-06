@@ -798,3 +798,11 @@
 - retrieved: 2026-12-06
 - tier: S
 - supports: Arabic and English share of website content
+## S109
+- title: Use Search Console data in Analytics
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/13682862
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Search Console keeps the last 16 months of data

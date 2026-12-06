@@ -13,6 +13,13 @@ Local results rest mainly on relevance, distance and prominence; you
 cannot pay or request a better local rank. Prominence draws on links,
 review count and ratings. [S40]
 
+UAE consequence [judgment]: Arabic and English queries return different
+local packs, so check position in each language from the customer's
+location, by area (Jumeirah versus Al Quoz) and not by city. For a
+service-area case like Daleel, where the searcher is the same for every
+competitor, reviews decide: count, recent velocity, rating and replies in
+both languages. Close a review gap before building more pages.
+
 ## Steps
 
 1. Audit the profile: name, categories, address or service area, hours,
@@ -45,8 +52,13 @@ review count and ratings. [S40]
    directories relevant to the sector and the UAE (listed in the
    [UAE](../uae.md) file). Consistency matters more than volume
    [judgment].
-9. Photos, posts, products or services, and Q&A kept current; add
-   attributes (languages spoken, accessibility, payment).
+9. Keep the profile current on a fixed cadence [judgment]: add 4 or more
+   real photos a month (team, premises, completed jobs); post an update
+   or offer every 2 weeks; seed and answer Q&A within 2 working days;
+   review hours before every holiday and Ramadan. Add attributes
+   (languages spoken, accessibility, payment). Proof it works: profile
+   views, calls and direction requests per month, with the date of each
+   change in the change log; judge after 8 weeks, not 8 days.
 10. Track: profile views, calls, direction requests, review velocity,
     and local pack position for key terms in each language and from the
     customer's location.

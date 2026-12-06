@@ -47,7 +47,8 @@ this report; report what Google shows (see
   URL Inspection: 2,000 queries a day and 600 a minute per site. [S22]
 - URL Inspection reports on the indexed version; it cannot test a live
   URL's indexability through the API [S52].
-- Retention in the interface is 16 months [unverified]; export monthly
+- Search Console keeps the last 16 months of performance data and
+  older data cannot be recovered [S109]; export monthly
   to keep longer history, or enable the BigQuery bulk export, which has
   no backfill, so start it at onboarding [S101].
 

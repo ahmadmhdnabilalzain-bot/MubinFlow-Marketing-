@@ -13,7 +13,14 @@ work on a site that cannot be indexed is wasted money.
 1. Obtain access and tracking verification. Done when Search Console
    (domain property), analytics, tag manager and CMS are confirmed and
    the conversion events fire (test one lead yourself).
-2. Record the baseline in the scorecard before touching anything. Done
+2. Agree in writing what counts as a qualified lead (for example, for
+   Tharwa: a company with at least AED 3 million turnover that booked a
+   discovery call) and which analytics event records it; no reporting
+   starts before this is signed off by the client. For regulated
+   content (medical, tax), name the reviewer and the date by which each
+   piece is reviewed before it is published. Done when both are in the
+   change log. Then record the baseline in the scorecard before touching
+   anything. Done
    when 16 months of Search Console data are exported and saved.
 3. Start a change log shared with the client and the developer. Done
    when every edit from day one, including the client's own, is dated.

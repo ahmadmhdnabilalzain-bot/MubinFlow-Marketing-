@@ -44,7 +44,8 @@ page, and Google lists no special markup for its AI features. [S30]
   was removed in June 2026; do not sell FAQ schema as a visibility
   tactic. Keep an on-page FAQ for users if it answers real questions.
   [S36]
-- HowTo rich results were removed from results in 2023. [S36]
+- HowTo rich results no longer appear and their guidance was removed.
+  [S36]
 - Special announcement, course info, vehicle listing and several other
   features were removed in September 2025. [S36]
 - Check the changelog and the supported-features gallery before promising

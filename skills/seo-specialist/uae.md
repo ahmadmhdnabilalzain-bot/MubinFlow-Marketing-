@@ -31,9 +31,15 @@ market facts are in the [uae-market pack](../uae-market/SKILL.md).
   and plural. Search the results for each variant; do not assume Google
   merges them. [judgment]
 - Arabic written in Latin letters ("arabizi", with numbers for letters)
-  exists in queries, with no fixed spelling; research suggests variants
-  such as three spellings of one word, but no public figure for its
-  share of UAE queries was found, so test per client. [unverified]
+  has no fixed spelling and no public figure for its share of UAE
+  queries was found. Method per client [judgment]: (1) list the
+  client's top 20 Arabic head terms; (2) write each in three plausible
+  Latin spellings (for example ta7rir, tahrir, tahreer); (3) check each
+  in the keyword tool and in Search Console queries; (4) search each on
+  mobile and note whether results are English pages, Arabic pages or
+  mixed; (5) keep a variant only if it shows impressions or a distinct
+  results page. If none do, do not build pages for it; mention the
+  variants once in natural body text where the English page fits.
 - English search terms with Arabic modifiers and the reverse are common;
   keep a mixed-script list.
 - Tools: language and location settings differ by tool; verify Arabic
@@ -50,11 +56,14 @@ market facts are in the [uae-market pack](../uae-market/SKILL.md).
   Jumeira). Capture both script and spelling variants in the map.
 - Near-me intent is strong: Business Profile, reviews and proximity
   decide the map pack ([local](playbooks/local-seo.md)). [S40]
-- Directory and listing sources to check for citations: Google,
-  Apple Maps, Bing Places, Facebook, and sector directories such as
-  healthcare and property portals [unverified]. Match the name, address
-  and phone exactly; Dubai addresses often use makani numbers or
-  landmarks: keep one format everywhere [judgment].
+- Citation sources to check, in this order [judgment]: Google Business
+  Profile, Apple Maps, Bing Places, Facebook, then the sector's own
+  directories (healthcare licensing and booking portals for Sahaab,
+  home-services marketplaces for Daleel, free-zone and chamber member
+  lists for Tharwa). Ask the client which they already appear on.
+  Match name, address and phone exactly; pick one address format
+  (building, street, area, emirate; add the makani number if the client
+  uses it) and use it everywhere.
 - Review culture: customers read ratings before calling and often
   review in English; replies in the reviewer's language. Reviews are
   earned, never bought ([local](playbooks/local-seo.md)). [S39]
@@ -65,13 +74,19 @@ market facts are in the [uae-market pack](../uae-market/SKILL.md).
   as a strong signal of the targeted country. [S41] A `.com` with
   language folders also works and keeps one authority; choose by
   business structure, not by SEO folklore [judgment].
-- The 2008 `.ae` eligibility policy text I could open lists unrestricted
-  names under `.ae` and restricted second-level zones such as `co.ae`
-  with their own rules; confirm current registration rules with the
-  registrar before advising a client. [S73]
-- Hosting location is a weak signal; a content delivery network is
-  common. Choose hosting for speed to UAE visitors and uptime; regional
-  hosting reduces latency for local users. [S41][judgment]
+- The `.ae` eligibility policy (2008 text) allows any applicant to
+  register unrestricted names directly under `.ae`, and restricts
+  second-level zones such as `co.ae` with their own rules. [S73] Before
+  advising a `.ae` or `co.ae` registration, ask the registrar for the
+  current eligibility rules and document the answer in the audit.
+- Hosting location is a weak country signal for Google; local address,
+  phone, language and currency, local links and the Business Profile
+  count more. [S41] Rule [judgment]: put the site behind a content
+  delivery network with an edge presence serving the UAE, keep the
+  origin server in the UAE or the nearest region, and judge hosting by
+  field LCP and time to first byte for UAE visitors, not by server
+  location. Never geo-redirect by IP; Googlebot mostly crawls from the
+  United States. [S41]
 
 ## Calendar and behaviour
 
@@ -94,10 +109,12 @@ market facts are in the [uae-market pack](../uae-market/SKILL.md).
   into titles or descriptions.
 - Tax and finance content must be accurate and dated; state the review
   date and the effective date of each rule.
-- Reports say the UAE Media Council advertiser permit applies to paid
-  or promotional social posts and creator partnerships; I found no rule
-  tying it to organic SEO content, so check with the compliance pack
-  before link or influencer partnerships. [unverified]
+- The UAE Media Council advertiser permit is reported to apply to paid
+  or promotional social posts and creator partnerships; no rule tying it
+  to organic SEO content was found. Before any sponsored-content or
+  creator link activity, ask the client's compliance contact whether a
+  permit is needed and record the answer
+  ([compliance](../compliance/SKILL.md)). [unverified]
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
