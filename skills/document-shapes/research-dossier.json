@@ -1076,7 +1076,8 @@
           "name": {"type": "string", "minLength": 1, "maxLength": 120},
           "whyIncluded": {"type": "string", "minLength": 1, "maxLength": 200},
           "offer": {"type": "string", "minLength": 1, "maxLength": 200},
-          "priceSignal": {"type": "string", "minLength": 1, "maxLength": 120}
+          "priceSignal": {"type": "string", "minLength": 1, "maxLength": 120},
+          "website": {"type": "string", "format": "uri"}
         },
         "required": ["name", "whyIncluded", "offer", "priceSignal"],
         "additionalProperties": false

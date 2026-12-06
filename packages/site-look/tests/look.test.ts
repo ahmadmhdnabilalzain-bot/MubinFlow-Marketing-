@@ -137,3 +137,21 @@ d("the functions run in the page", () => {
     expect(r.looked.facts.colours.measured).toBe(true);
   });
 });
+
+d("a page behind a sign-in", () => {
+  it.each([["/private", /answered 401/], ["/to-login", /sign-in page/],
+    ["/login", /sign-in form and little else/],
+    ["/profile", /over its content/]])("refuses %s", async (path, why) => {
+    const { port } = mk();
+    const r: any = await ask(port, path);
+    expect(r.ok).toBe(false);
+    expect(r.code).toBe("site-refused");
+    expect(r.message).toMatch(/behind a sign-in/);
+    expect(r.message).toMatch(why);
+    expect(r.message).toMatch(/not seen: behind a sign-in/);
+  });
+  it("does not refuse a page that has a form but no password", async () => {
+    const { port } = mk();
+    expect((await ask(port, "/") as any).ok).toBe(true);
+  });
+});

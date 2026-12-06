@@ -81,3 +81,21 @@ describe("site_look", () => {
       pictures: [], pageHeightPx: 1, facts: {} }).success).toBe(false);
   });
 });
+
+describe("rivals", () => {
+  it("have a smaller count of their own", () => {
+    expect(MARKETING_SITE_LIMITS.rivalsPerTask).toBe(6);
+    expect(MARKETING_SITE_LIMITS.rivalsPerTask)
+      .toBeLessThan(MARKETING_SITE_LIMITS.perTask);
+  });
+  it.each(["https://www.instagram.com/x", "https://m.facebook.com/x",
+    "https://x.com/a", "https://wa.me/971", "https://youtu.be/a"])(
+    "%s is a social platform", (a) => {
+      expect(marketingSiteIsSocial(a)).toBe(true);
+    });
+  it.each(["https://rayyan.example/", "https://notinstagram.com/",
+    "https://instagram.com.evil.example/", "nonsense"])(
+    "%s is not", (a) => {
+      expect(marketingSiteIsSocial(a)).toBe(false);
+    });
+});

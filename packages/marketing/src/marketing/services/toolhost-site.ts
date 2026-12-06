@@ -6,12 +6,14 @@
 // the page; nothing is bought, published or sent to anyone.
 import {
   MARKETING_SITE_LIMITS, MarketingSiteOutput, marketingLooksLikeCardNumber,
-  marketingSiteAddressCheck, marketingSiteOwn, type MarketingSiteLookInput,
+  marketingSiteAddressCheck, marketingSiteIsSocial, marketingSiteOwn,
+  type MarketingSiteLookInput,
 } from "@payroll/contract";
 import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
 import { marketingAuditMove } from "./toolhost-moves";
+import { signedRivals } from "./toolhost-site-rivals";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
@@ -46,30 +48,42 @@ function hostsOf(g: Given): string[] {
     `www.${h.replace(/^www\./, "")}`]))];
 }
 
+type Who = { whose: string; allowed: string[] };
+
 /** Writes the look, counting it against the task, in one transaction
- * so that two calls at once cannot both pass the limit. */
+ * so that two calls at once cannot both pass the limit. A look at a
+ * rival is counted apart from the looks at the client's own pages. */
 async function reserve(env: MarketingToolEnv, i: MarketingSiteLookInput,
-  at: string) {
+  at: string, whose: string) {
   const { run, ports } = env;
-  const limit = env.opts.looks ?? MARKETING_SITE_LIMITS.perTask;
+  const rival = whose !== "client";
+  const limit = rival ? env.opts.rivalLooks
+    ?? MARKETING_SITE_LIMITS.rivalsPerTask
+    : env.opts.looks ?? MARKETING_SITE_LIMITS.perTask;
   let n = 0;
+  let used = 0;
   let over = "";
   const r = await ports.store.transaction(run.client,
     async (tx: MarketingStoreOps) => {
-      const l = await tx.list(run.client, "site-look",
-        (x) => x.task === run.task.id);
+      const l = await tx.list(run.client, "site-look", (x) =>
+        x.task === run.task.id && (x.whose !== "client") === rival);
       if (!l.ok) return l;
       if (l.records.length >= limit) {
-        over = `this task has made ${l.records.length} of ${limit} looks`;
+        over = `this task has made ${l.records.length} of ${limit} looks`
+          + (rival ? " at rivals" : "");
         return marketingRefuse("over-quota", over);
       }
-      n = l.records.length + 1;
+      used = l.records.length + 1;
+      const all = await tx.list(run.client, "site-look",
+        (x) => x.task === run.task.id);
+      n = all.ok ? all.records.length + 1 : l.records.length + 1;
       return tx.create(run.client, "site-look", { client: run.client,
-        task: run.task.id, n, address: i.address, view: i.view, at });
+        task: run.task.id, n, address: i.address, view: i.view, whose,
+        at });
     });
   if (!r.ok) return over ? marketingToolNo("over-quota", over)
     : marketingToolNo("store-failed", r.message);
-  return { ok: true as const, n, left: limit - n };
+  return { ok: true as const, n, left: limit - used };
 }
 
 const CARD = "(withheld: it could be a card number)";
@@ -99,33 +113,56 @@ async function held(env: MarketingToolEnv, refs: string[]) {
   return true;
 }
 
-/** `site_look`: one look at one page of the client's own site. */
+/** Whose page this is, and the hosts the look may stay on: the
+ * client's own, or a rival's named in a signed document. */
+async function whoseIs(env: MarketingToolEnv, url: string,
+  g: Given | null): Promise<Who | string> {
+  if (g && marketingSiteOwn(url, g.website, g.links)) {
+    return { whose: "client", allowed: hostsOf(g) };
+  }
+  if (marketingSiteIsSocial(url)) {
+    return "site-refused: a social platform's page is looked at only "
+      + "where the client gave the link";
+  }
+  for (const r of await signedRivals(env)) {
+    if (marketingSiteOwn(url, r.website, [])) {
+      return { whose: r.name, allowed: hostsOf({ website: r.website,
+        links: [] }) };
+    }
+  }
+  return g ? "site-refused: only the client's own site, a link the client "
+    + "gave at intake, or the own website of a rival named in the signed "
+    + "research dossier or competitor watch may be looked at"
+    : "no-such-document: no intake is stored yet, so the client's own "
+    + "site is not known";
+}
+
+/** `site_look`: one look at one page of the client's own site, or of
+ * a named rival's own website. */
 export async function marketingToolSite(env: MarketingToolEnv,
   i: MarketingSiteLookInput): Promise<MarketingToolAnswer> {
   const a = marketingSiteAddressCheck(i.address);
   if (!a.ok) return marketingToolNo("site-refused", a.why);
-  const g = await given(env);
-  if (!g) return marketingToolNo("no-such-document", "no intake is "
-    + "stored yet, so the client's own site is not known");
-  if (!marketingSiteOwn(a.url, g.website, g.links)) {
-    return marketingToolNo("site-refused", "only the client's own site "
-      + "or a link the client gave at intake may be looked at");
+  const who = await whoseIs(env, a.url, await given(env));
+  if (typeof who === "string") {
+    const [reason, ...say] = who.split(": ");
+    return marketingToolNo(reason as "site-refused", say.join(": "));
   }
   const now = await env.ports.clock.now();
   if (!now.ok) return marketingToolNo("facts-unreadable", "no clock");
-  const got = await reserve(env, i, now.instant);
+  const got = await reserve(env, i, now.instant, who.whose);
   if (!got.ok) return got;
-  return look(env, i, a.url, g, got);
+  return look(env, i, a.url, who, got);
 }
 
 async function look(env: MarketingToolEnv, i: MarketingSiteLookInput,
-  url: string, g: Given, got: { n: number; left: number }):
+  url: string, who: Who, got: { n: number; left: number }):
   Promise<MarketingToolAnswer> {
   const { run, ports } = env;
   let r;
   try {
     r = await ports.site.look(run.client, { address: url, view: i.view,
-      allowed: hostsOf(g) });
+      allowed: who.allowed });
   } catch {
     return marketingToolNo("internal", "the viewer failed", "unavailable");
   }
@@ -144,5 +181,6 @@ async function look(env: MarketingToolEnv, i: MarketingSiteLookInput,
     ["site-look", run.task.id, String(got.n)]);
   if (!m.ok) return marketingToolNo("store-failed", m.message);
   return marketingOk({ output: screened({ asData: true, notice: NOTICE,
-    address: url, look: got.n, left: got.left, ...o.data }) });
+    address: url, whose: who.whose, look: got.n, left: got.left,
+    ...o.data }) });
 }

@@ -60,6 +60,17 @@ function route(req: IncomingMessage, seen: Site["seen"],
     body: "User-agent: *\nAllow: /" };
   if (u === "/out") return { type: "text/html", status: 302,
     body: "", headers: { location: "http://elsewhere.test/" } };
+  if (u === "/private") return { type: "text/html", status: 401,
+    body: "<h1>Sign in</h1>" };
+  if (u === "/to-login") return { type: "text/html", status: 302,
+    body: "", headers: { location: "/login" } };
+  if (u === "/login") return { type: "text/html", body: `<html><body>
+<form><input name=u><input type=password name=p><button>Log in</button>
+</form></body></html>` };
+  if (u === "/profile") return { type: "text/html", body: `<html><body>
+<h1>Brand profile</h1><p>${"words ".repeat(300)}</p>
+<div role=dialog style="position:fixed;top:0;left:0;background:#fff">
+<input type=password name=p></div></body></html>` };
   if (u === "/hang") return { type: "text/html", body: "", wait: 30000 };
   if (u === "/post") return { type: "text/html", body: `<html><body>
 <form id=f method=post action=/book><input name=a value=1></form>

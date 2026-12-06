@@ -13,6 +13,7 @@ import { findChromium } from "./chromium";
 import { readFacts } from "./facts";
 import { makeGuard, type Guard, type GuardOptions } from "./guard";
 import { watch, type Net } from "./net";
+import { signInWall, WALL_WORDS } from "./wall";
 import { takeShots } from "./shots";
 
 /** How the viewer is made. The three flags are for tests and the
@@ -98,6 +99,9 @@ async function run(o: SiteLookOptions, client: string,
     if (!allowed.includes(end.hostname.toLowerCase())) {
       throw new Refused("the page left the client's own site");
     }
+    const wall = await signInWall(page, status, url);
+    if (wall !== null) throw new Refused(`behind a sign-in (${wall}): `
+      + WALL_WORDS);
     const shots = await takeShots(page, o.files, client,
       VIEWS[view].viewport.height);
     if ("failed" in shots) throw new Failed(shots.failed);

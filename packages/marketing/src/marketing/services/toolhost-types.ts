@@ -47,6 +47,8 @@ export type MarketingToolOptions = {
   /** Looks at the client's site one task may make; the contract's
    * if unset. */
   looks?: number;
+  /** Looks at rivals' websites one task may make; the contract's. */
+  rivalLooks?: number;
   /** The multiplier and today's rate, for sizing a plan. None: no
    * sizing, and nothing is enforced by it. */
   pricing?: MarketingPricing;

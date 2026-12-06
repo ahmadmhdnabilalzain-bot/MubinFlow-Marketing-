@@ -12,6 +12,8 @@ import { Timestamp } from "./primitives";
 export const MARKETING_SITE_LIMITS = {
   /** Looks one task may make, failed ones counted. */
   perTask: 12,
+  /** Looks one task may make at a rival's own website, counted apart. */
+  rivalsPerTask: 6,
   /** The longest one look may take, in seconds. */
   seconds: 45,
   /** The top of the page, and up to three screens further down. */
@@ -114,6 +116,9 @@ export const MarketingSiteLook = z.strictObject({
   n: z.number().int().min(1),
   address: z.string().min(1).max(MARKETING_SITE_LIMITS.maxAddressChars),
   view: MarketingSiteView,
+  /** Whose page: `client` (the own site or a link given at intake), or
+   * the name of the rival, as the signed document gives it. */
+  whose: z.string().min(1).max(120),
   at: Timestamp,
 });
 export type MarketingSiteLook = z.infer<typeof MarketingSiteLook>;

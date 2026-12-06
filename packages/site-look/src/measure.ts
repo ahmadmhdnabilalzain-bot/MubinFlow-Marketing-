@@ -155,3 +155,15 @@ export const readColours = () => {
 /** The height of the page, in pixels. */
 export const readHeight = () => Math.max(
   document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0);
+
+/** Whether a password field is shown, whether it sits in a dialog,
+ * and how many words the page shows besides. */
+export const readSignIn = () => {
+  const shown = [...document.querySelectorAll("input[type=password]")]
+    .filter((p) => p.getBoundingClientRect().width > 0);
+  return { password: shown.length > 0,
+    dialog: shown.some((p) => p.closest("[role=dialog],[aria-modal=true]")
+      !== null),
+    words: (document.body?.innerText ?? "").split(/\s+/)
+      .filter((w) => /[\p{L}\p{N}]/u.test(w)).length };
+};

@@ -147,3 +147,18 @@ export function marketingSiteOwn(address: string, website: string | null,
     } catch { return false; }
   });
 }
+
+/** The social platforms: a rival's page here is never looked at, only
+ * a link the client gave. */
+const SOCIAL = ["instagram.com", "facebook.com", "fb.com", "tiktok.com",
+  "x.com", "twitter.com", "linkedin.com", "snapchat.com", "youtube.com",
+  "youtu.be", "threads.net", "pinterest.com", "wa.me", "whatsapp.com",
+  "t.me", "telegram.org"];
+
+/** Whether an address is a page of a social platform. */
+export function marketingSiteIsSocial(address: string): boolean {
+  try {
+    const h = new URL(address).hostname.toLowerCase().replace(/^www\./, "");
+    return SOCIAL.some((s) => h === s || h.endsWith(`.${s}`));
+  } catch { return false; }
+}
