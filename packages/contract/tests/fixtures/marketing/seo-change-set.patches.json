@@ -1,0 +1,84 @@
+[
+  {
+    "path": "body.scopeAndPurpose.classes",
+    "example": "content, template and indexing",
+    "fixture": "content, template, robots",
+    "why": "indexing is not a listed class; the robots change is CR-04"
+  },
+  {
+    "path": "body.scopeAndPurpose.changeSetId",
+    "example": "on `rimalroastery.example` (Shopify)",
+    "fixture": null,
+    "why": "the template has no field for the site"
+  },
+  {
+    "path": "body.scopeAndPurpose.answers",
+    "example": "F-03 (22,000 parameter URLs) ... K-02 whole bean coffee uae",
+    "fixture": "ids only",
+    "why": "the template asks finding ids and cluster ids"
+  },
+  {
+    "path": "body.scopeAndPurpose.testOrRollout",
+    "example": "test on 70 product pages; the rest is a rollout",
+    "fixture": "test",
+    "why": "the template asks one of test, rollout with monitoring"
+  },
+  {
+    "path": "body.fieldChanges.3.pairedUrl",
+    "example": "on the paired page",
+    "fixture": "the paired page of /collections/whole-bean-coffee",
+    "why": "the template names the paired URL; the example gives none"
+  },
+  {
+    "path": "body.fieldChanges.3.current",
+    "example": "English text",
+    "fixture": "English text",
+    "why": "the example states the current value as words"
+  },
+  {
+    "path": "body.templateRules.patterns",
+    "example": "five rendered samples reviewed",
+    "fixture": "notKnown",
+    "why": "the template asks five sample outputs; the example lists none"
+  },
+  {
+    "path": "body.templateRules.patterns",
+    "example": "Product title pattern ...; Product markup ...",
+    "fixture": {
+      "$lines": [
+        "two rows; the title rule \"drops the weight first\" moves to edge",
+        "cases"
+      ]
+    },
+    "why": "restructured to pattern, fields and samples"
+  },
+  {
+    "path": "body.checksAndRollback",
+    "example": "run by `seo-specialist`; `web-developer` reverts titles if ...",
+    "fixture": "checks.runBy, rollback.decidedBy",
+    "why": "splits who and how"
+  },
+  {
+    "path": "body.measurement.decisionRule.reverse",
+    "example": "(none)",
+    "fixture": "the threshold under Rollback",
+    "why": {
+      "$lines": [
+        "the template asks what reverses the change; the example's rollback",
+        "line says"
+      ]
+    }
+  },
+  {
+    "path": "body.measurement.decisionRule",
+    "example": "extend four weeks if inconclusive",
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.measurement",
+    "example": "the gifting peak week is not read",
+    "fixture": null,
+    "why": "the template has no field for it"
+  }
+]

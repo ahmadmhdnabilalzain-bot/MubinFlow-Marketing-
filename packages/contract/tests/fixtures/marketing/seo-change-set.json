@@ -1,0 +1,288 @@
+{
+  "_from": "skills/seo-specialist/examples/rimal-change-set.md",
+  "envelope": {
+    "artifact": "seo-change-set",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2026-12-06",
+    "author": "seo-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "seo-audit",
+        "version": 1
+      },
+      {
+        "artifact": "keyword-map",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "performance-lead",
+      "date": "2026-12-09"
+    },
+    "release": {
+      "by": "Omar",
+      "date": "2026-12-14",
+      "level": 1
+    },
+    "openItems": [
+      {
+        "item": "Intro copy for category pages (150 words each)",
+        "owner": "copywriter",
+        "due": "2026-12-10"
+      },
+      {
+        "item": "Theme revert tested on staging",
+        "owner": "web-developer",
+        "due": "2026-12-12"
+      },
+      {
+        "item": "Client approval of the intro copy",
+        "owner": {
+          "person": "Layla"
+        },
+        "due": "2026-12-11"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "web-developer",
+        "next": "Apply CR-01 to CR-04, send the `qa-report`",
+        "by": "2026-12-14"
+      },
+      {
+        "to": "copywriter",
+        "next": "Write category intros, brief B-05",
+        "by": "2026-12-10"
+      }
+    ]
+  },
+  "body": {
+    "scopeAndPurpose": {
+      "changeSetId": "CS-02",
+      "classes": [
+        "content",
+        "template",
+        "robots"
+      ],
+      "answers": {
+        "findings": [
+          "F-03",
+          "F-05"
+        ],
+        "clusters": [
+          "K-02",
+          "K-05"
+        ]
+      },
+      "plannedLaunch": {
+        "date": "2026-12-14",
+        "appliedBy": "web-developer"
+      },
+      "testOrRollout": "test"
+    },
+    "changes": [
+      {
+        "id": "CR-01",
+        "page": "/collections/whole-bean-coffee",
+        "change": "Title, H1, intro",
+        "priority": 1,
+        "effort": {
+          "value": 2,
+          "unit": "hours"
+        }
+      },
+      {
+        "id": "CR-02",
+        "page": "/collections/gift-boxes",
+        "change": "Title, dates, sitemap",
+        "priority": 2,
+        "effort": {
+          "value": 2,
+          "unit": "hours"
+        }
+      },
+      {
+        "id": "CR-03",
+        "page": "Product template",
+        "change": "Title pattern, markup",
+        "priority": 3,
+        "effort": {
+          "value": 6,
+          "unit": "hours"
+        }
+      },
+      {
+        "id": "CR-04",
+        "page": "robots.txt",
+        "change": "Disallow filter parameters",
+        "priority": 4,
+        "effort": {
+          "value": 1,
+          "unit": "hours"
+        }
+      }
+    ],
+    "fieldChanges": [
+      {
+        "changeId": "CR-01",
+        "field": "title",
+        "current": "Whole Bean Coffee – Rimal Roastery",
+        "new": "Fresh Roasted Whole Bean Coffee UAE | Rimal Roastery",
+        "reason": "K-02"
+      },
+      {
+        "changeId": "CR-01",
+        "field": "h1",
+        "current": "Whole bean coffee",
+        "new": "Whole bean coffee, roasted in Dubai",
+        "reason": "K-02"
+      },
+      {
+        "changeId": "CR-01",
+        "field": "body",
+        "current": "none",
+        "new": "a 150-word intro linking to the brewing guide",
+        "reason": "F-05"
+      },
+      {
+        "changeId": "CR-01",
+        "field": "title",
+        "current": "English text",
+        "new": "حبوب قهوة كاملة محمصة طازجة في الإمارات | رمال",
+        "reason": "K-02",
+        "pairedUrl": "the paired page of /collections/whole-bean-coffee",
+        "gloss": "freshly roasted whole bean coffee in the UAE | Rimal"
+      },
+      {
+        "changeId": "CR-02",
+        "field": "title",
+        "current": "Gift boxes",
+        "new": "Coffee Gift Box Dubai and UAE | Rimal Roastery",
+        "reason": "K-05"
+      },
+      {
+        "changeId": "CR-02",
+        "field": "body",
+        "current": "no dates",
+        "new": "Eid and December delivery dates",
+        "reason": "K-05"
+      },
+      {
+        "changeId": "CR-03",
+        "field": "title",
+        "current": "{Product}",
+        "new": "{Product} {Roast} Coffee {Weight} | Rimal",
+        "reason": "F-03"
+      },
+      {
+        "changeId": "CR-04",
+        "field": "robots",
+        "current": "allows filters",
+        "new": "disallow sort_by, filter. and q=",
+        "reason": "F-03"
+      }
+    ],
+    "templateRules": {
+      "patterns": [
+        {
+          "pattern": "Product title: product, roast, weight, brand",
+          "drawsOn": [
+            "product",
+            "roast",
+            "weight",
+            "brand"
+          ],
+          "samples": {
+            "notKnown": {
+              "$lines": [
+                "five rendered samples reviewed; not listed in the example"
+              ]
+            }
+          }
+        },
+        {
+          "pattern": {
+            "$lines": [
+              "Product markup, no star rating until real reviews display"
+            ]
+          },
+          "drawsOn": [
+            "name",
+            "images",
+            "brand",
+            "Offer with price in AED and stock status",
+            "shipping"
+          ],
+          "samples": {
+            "notKnown": "not listed in the example"
+          }
+        }
+      ],
+      "edgeCases": [
+        "a name over 70 characters drops the weight first",
+        "missing roast field uses the origin",
+        "Arabic products use the Arabic name and the paired English URL"
+      ]
+    },
+    "redirects": [
+      {
+        "oldUrl": "/collections/ramadan-2025",
+        "newUrl": "/collections/gift-boxes",
+        "status": 301,
+        "reason": "Retired"
+      }
+    ],
+    "doNotTouch": [
+      {
+        "page": "/products/ethiopia-guji-250g",
+        "why": "position 2 for its head term, good CTR"
+      }
+    ],
+    "checksAndRollback": {
+      "checks": {
+        "how": {
+          "$lines": [
+            "change-set review checklist, on staging and again within an",
+            "hour of launch"
+          ]
+        },
+        "runBy": [
+          "seo-specialist"
+        ]
+      },
+      "rollback": {
+        "how": {
+          "$lines": [
+            "restore the theme file within an hour; revert titles if",
+            "non-brand clicks fall 15 per cent below forecast for two weeks",
+            "with no external cause."
+          ]
+        },
+        "decidedBy": "web-developer"
+      }
+    },
+    "measurement": {
+      "metric": "non-brand clicks to 70 changed product pages",
+      "comparisonSet": "70 matched controls",
+      "windowStart": "2026-12-14",
+      "windowEnd": "2027-01-25",
+      "decisionRule": {
+        "keep": {
+          "$lines": [
+            "keep if the variant is above forecast and the interval",
+            "excludes zero"
+          ]
+        },
+        "reverse": {
+          "$lines": [
+            "non-brand clicks fall 15 per cent below forecast for two weeks",
+            "with no external cause"
+          ]
+        }
+      }
+    }
+  }
+}
