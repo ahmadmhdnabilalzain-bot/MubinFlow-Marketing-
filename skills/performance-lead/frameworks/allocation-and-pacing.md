@@ -46,11 +46,14 @@ For a month with D days, a media budget B and a pacing target by day t:
   budget is normal, not a fault. Count on the monthly cap, not the
   daily number.
 - Meta: with a daily budget, spend can run up to 75 per cent over on
-  a good day; weekly spend is limited to daily budget times days plus
-  up to 25 per cent of one daily budget [S2]. Changing a budget
-  mid-week recomputes that week's limit [S2].
-- Months are not 30.4 days: a 28-day month spends 28 times the
-  average daily budget at most; plan for the real calendar.
+  a good day [S2]. Across a full week, plan on seven times the daily
+  budget [unverified]. In a partial week (an end date, a start
+  mid-week or a budget change mid-week) the limit is the daily budget
+  times the days left plus up to 25 per cent of one daily budget [S2].
+- Months are not 30.4 days: a 28-day month is planned at 28 times the
+  daily budget, but Google's monthly cap is 30.4 times it [S1], so
+  Google can overshoot a short month. Plan for the real calendar and
+  watch the pacing ratio.
 
 ## Mid-month adjustment procedure
 

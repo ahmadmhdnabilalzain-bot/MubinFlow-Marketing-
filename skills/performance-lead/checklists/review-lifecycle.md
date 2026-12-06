@@ -1,6 +1,6 @@
 # Checklist: review lifecycle and email work
 
-For `lifecycle-map` and `email-campaign`. Part of
+For `lifecycle-map`, `email-campaign` and `lifecycle-report`. Part of
 [plan sign-off](../playbooks/plan-signoff.md). Items marked (M) must
 pass.
 
@@ -50,5 +50,20 @@ pass.
 - [ ] Attribution uses the same window across email and other
   channels; email conversions are checked for overlap with ads.
 - [ ] Next actions have owner, date and metric.
+
+## Lifecycle report (`lifecycle-report`)
+
+- [ ] (M) Monthly email, CRM and WhatsApp results are reported as
+  revenue or qualified outcomes per recipient and per flow, with the
+  prior month and the same month last year where it exists.
+- [ ] (M) Counts reconcile with the business side (orders, booked
+  jobs, qualified leads) and the over-claim against ad platforms is
+  stated for the overlap.
+- [ ] WhatsApp enquiries and replies are counted with response time.
+- [ ] List health is shown: growth, unsubscribes, complaints,
+  bounces and the share of contacts mailed in the last 90 days.
+- [ ] Each flow has a decision (keep, fix, retire) with owner and
+  date, not only a metric.
+- [ ] Consent and suppression changes in the month are listed.
 
 Result: approved / approved with changes / returned. Reviewer and date.

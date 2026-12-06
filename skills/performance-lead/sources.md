@@ -219,3 +219,13 @@ Every volatile fact in this pack carries a tag from this list.
 - retrieved: 2026-12-06
 - tier: P
 - supports: server events used for measurement and optimisation
+
+## S25
+- title: About Optimization score
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9061546
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: optimisation score definition, 0 to 100 per cent scale and
+  per-recommendation score impact

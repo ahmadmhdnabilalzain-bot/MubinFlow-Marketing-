@@ -39,13 +39,33 @@ reconciled business numbers.
 6. State any decision belonging to the client (new spend, changed
    claims, contacting customers) as a question with a recommendation.
 
-## Tone for the UAE
+## One-page template
 
-Open with the result, keep the register respectful and plain, and
-avoid jargon. A founder-led client (Rimal, Daleel) wants one number
-and one action; a partner-led firm (Tharwa) wants the funnel and the
-pipeline stage; a clinic (Sahaab) wants patient counts and what the
-doctors must approve.
+Write the brief on one page in this order:
+
+1. **Verdict line.** "[Client] is [ahead / on track / behind / at
+   risk]: [result] against [goal], [range]."
+2. **Three numbers.** Result against goal in the client's unit; the
+   cost per result against the ceiling; the one driver that moves
+   the month (for example response time or diary load).
+3. **One worked miss.** What missed, the cost in AED, the layer
+   found ([diagnosis](underperformance-diagnosis.md)), the fix and
+   its date.
+4. **One worked win.** What worked, the number, why we believe it
+   (reconciled, not platform-claimed) and what we do with it.
+5. **Asks and next read.** The client decisions, each as a question
+   with a recommendation, and the date of the next read.
+
+Worked miss (Sahaab): "Booked consultations are 17 against a pace of
+30. The advertising account counted page views as results, so cost
+per booking read AED 60 while the real figure is AED 494. Fix: count
+calls, WhatsApp clicks and bookings; front desk logs the source;
+re-read in two weeks."
+
+Worked win (Daleel): "AED 31 per booked job against a AED 45
+ceiling, confirmed from the dispatcher sheet, not the platform. We
+use it to hold Al Ain budget while Abu Dhabi, whose technicians are
+94 per cent booked, is trimmed."
 
 ## Decision rules
 

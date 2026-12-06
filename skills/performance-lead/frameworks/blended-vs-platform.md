@@ -14,8 +14,9 @@ sum of platform claims therefore exceeds real orders.
   click within 7 days or a view within 1 day [S13]; Google's default
   attribution model is data-driven across its own touchpoints [S7].
 - **View-through credit.** A view-through claim counts people who did
-  not click. A 7-day click-only read is closer to what a holdout
-  test shows [S13].
+  not click. A click-only window is more conservative than the default
+  [S13]; expect it to sit closer to a holdout read because it
+  drops view-through credit [judgment].
 - **Branded and existing demand.** Brand search and retargeting reach
   people who were already buying; they collect credit more than they
   create demand ([demand capture](demand-creation-capture.md)).

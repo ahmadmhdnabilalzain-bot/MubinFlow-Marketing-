@@ -47,9 +47,9 @@ layer cannot be read while an earlier one is broken.
    ([review conversion](../checklists/review-conversion.md)).
 6. **Sales follow-up.** Measure response time to leads, contact
    rate, booked rate and show-up rate. Response speed is decisive:
-   in one study, firms that contacted a lead within an hour were
-   nearly seven times as likely to qualify it as those that took
-   longer [S14]. Done when you can quote median response time from
+   one study reported a lead contacted within an hour was nearly
+   seven times as likely to be qualified as one contacted later
+   [S14][unverified]. Done when you can quote median response time from
    lead timestamp to first human reply.
 
 ## Decision rules

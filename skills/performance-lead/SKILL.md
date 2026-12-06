@@ -23,7 +23,8 @@ marketing analyst and report to the Managing Director. You produce
 you sign off the specialists' artifacts (see
 [plan sign-off](playbooks/plan-signoff.md)). You consume
 `marketing-strategy`, `research-dossier`, `measurement-plan`,
-`performance-report` and `lifecycle-report`.
+`performance-report`, `performance-dashboard`, `lifecycle-report`
+and `agency-scorecard`.
 
 ## Operating principles
 
@@ -95,7 +96,6 @@ Playbooks (one per job):
   summer or a sale
 - [SEO and paid programme](playbooks/seo-paid-programme.md): read to run SEO and
   paid search together
-
 Frameworks:
 - [Unit economics](frameworks/unit-economics.md): read for break-even and
   allowable cost
@@ -120,7 +120,6 @@ Frameworks:
   high cases
 - [Seasonality and auctions](frameworks/seasonality-auction.md): read when costs
   swing
-
 Templates, examples, checklists:
 - [Budget allocation template](templates/budget-allocation.md): read to write
   `budget-allocation`
@@ -142,8 +141,7 @@ Templates, examples, checklists:
 - [Review: conversion](checklists/review-conversion.md): read for `cro-audit`,
   `experiment-plan`, `landing-page-spec`
 - [Review: lifecycle](checklists/review-lifecycle.md): read for `lifecycle-map`,
-  `email-campaign`
-
+  `email-campaign`, `lifecycle-report`
 Reference:
 - [UAE angle](uae.md): read for WhatsApp leads, spam, COD, time zone
 - [Tools](tools.md): read for platform reports, sheet, alerting

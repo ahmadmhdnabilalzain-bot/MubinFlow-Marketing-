@@ -22,8 +22,10 @@ notes and the change log.
    - Google Ads: data-driven attribution is the default model for most
      conversion actions [S7]; keep it, and read assisted conversions
      in the attribution reports [S23].
-   - Meta: default is 7-day click plus 1-day view; for a conservative
-     read and for holdout tests, use click-only windows [S13].
+   - Meta: default is 7-day click plus 1-day view; click-only windows give a
+     more conservative
+     read [S13]; use them for holdout tests so the test measures
+     clicks, not views [judgment].
    Done when each platform's window and model sit in the plan.
 3. **The conversion that counts.** Qualified lead or delivered order,
    not form fills or checkouts, with the lag stated.

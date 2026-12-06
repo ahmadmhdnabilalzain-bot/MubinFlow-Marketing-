@@ -58,6 +58,11 @@ One workbook per client with these sheets:
 6. **Forecast:** low, base and high from the funnel rates.
 7. **Change log:** date and time, author, what, why, expected effect.
 
+Wrong currency or time zone that cannot be changed: add a Rates and
+offsets sheet with the dated conversion rate and the hour offset,
+apply them in the Channels sheet, and reconcile on whole weeks
+([UAE angle](uae.md)).
+
 Pitfalls: pasted values that go stale; mixed VAT bases; platform
 dates in a different time zone; formulas hidden in merged cells.
 

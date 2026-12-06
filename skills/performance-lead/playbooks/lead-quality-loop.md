@@ -38,9 +38,11 @@ owners, upload cadence and targets.
    a phone or WhatsApp verification step reduce junk leads [S9]. Mark
    spam in the log and exclude it from conversion uploads.
 7. **Time the response.** Measure minutes from enquiry to the first
-   human reply. A study of online leads found firms that replied
-   within an hour were nearly seven times as likely to qualify the
-   lead as slower ones [S14]. Set the target: under 5 minutes in
+   human reply. A study of online leads reported that contact within
+   an hour made a lead "nearly seven times as likely" to be qualified
+   as contact later, qualified meaning a conversation with a decision
+   maker [S14][unverified]: read on a reproduced copy, the article body
+   was not reachable on the publisher's page. Set the target: under 5 minutes in
    working hours for emergency or booking services; under 1 hour for
    considered purchases [judgment].
 

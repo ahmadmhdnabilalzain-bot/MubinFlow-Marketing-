@@ -46,13 +46,25 @@ a saturated audience raises cost.
 
 - Primary KPI beyond the floor for two reads with enough data.
 - A stop-loss triggered.
-- Capacity full (technicians, stock, diary above 90 per cent).
+- Capacity full (technicians, stock, diary above 90 per cent): use
+  the capacity steps below.
 - Marginal return below break-even on two steps.
 - Tracking broken: hold spend flat until fixed rather than cutting.
 
-Cut by **20 to 30 per cent** first; a deep cut resets learning and
+Cut by **20 to 30 per cent** first (for capacity, see the steps
+below); a deep cut resets learning and
 loses auction position. If the cut leaves the channel below its
 learning minimum, pause instead and return later.
+
+## Capacity steps (one rule, three levels)
+
+- Diary 80 to 90 per cent booked for the next 5 to 7 days: hold the
+  budget; no rises.
+- 90 to 95 per cent: cut the capacity-bound campaigns 20 to 30 per
+  cent.
+- Above 95 per cent: cut to a floor of 30 per cent of plan, keeping
+  brand, maps and call assets so the campaign and learning stay alive.
+- Reverse one step when the diary falls back under 80 per cent.
 
 ## Worked example: Daleel Home Care, August
 

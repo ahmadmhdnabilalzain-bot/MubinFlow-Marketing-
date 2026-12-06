@@ -3,7 +3,7 @@
 **Trigger.** A specialist submits `seo-audit`, `keyword-map`,
 `seo-change-set`, `paid-media-plan`, `campaign-build`, `cro-audit`,
 `experiment-plan`, `landing-page-spec`, `lifecycle-map`,
-`email-campaign`, `ranking-report` or `paid-report`.
+`email-campaign`, `lifecycle-report`, `ranking-report` or `paid-report`.
 **Inputs.** The artifact, the `budget-allocation`, the channel's
 guardrails, the checklist for the family.
 **Output.** A decision: approved, approved with changes, or returned,
@@ -18,7 +18,7 @@ with the reasons.
    ([review organic](../checklists/review-organic.md)). Conversion:
    `cro-audit`, `experiment-plan`, `landing-page-spec`
    ([review conversion](../checklists/review-conversion.md)).
-   Lifecycle: `lifecycle-map`, `email-campaign`
+   Lifecycle: `lifecycle-map`, `email-campaign`, `lifecycle-report`
    ([review lifecycle](../checklists/review-lifecycle.md)).
 2. **Check fit with the allocation** first: budget inside the line,
    target matching the guardrail, role matching the strategy. A plan

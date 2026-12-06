@@ -60,6 +60,14 @@ checked on 2026-12-06.
   brief corrections; remaining cost lines are labelled assumptions.
 - `optimisation-plan` template has a block per specialist.
 
+## Review fixes
+
+- Meta weekly-limit wording, month-cap wording, reserve sum, checks for
+  `lifecycle-report`, Rimal example labelled as illustrative, one
+  capacity rule, derived forecast band, optimisation score source.
+- Pages that could not be opened on 2026-12-06 are tagged
+  `[unverified]` where cited.
+
 ## What remains
 
 - Client figures in the worked examples are fictional assumptions,

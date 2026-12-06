@@ -54,11 +54,14 @@ The client ceiling is AED 900 per qualified lead. Review and decide.
 
 ## Scenario 5: platform return says scale
 
-A Meta specialist reports ROAS 5.1 for Rimal Roastery and asks to
-double the budget. Facts: Meta claims 1,900 orders for the month; the
-store recorded 1,150. Three weeks ago the attribution setting changed
+A Meta specialist reports ROAS 5.1 on AED 13,500 of Meta spend for
+Rimal Roastery and asks to double the budget. Facts: all platforms
+together claim 1,900 orders for the month; the store recorded 1,150
+orders at AED 138 (revenue AED 158,700); total media was AED 27,400. Three
+weeks ago the attribution setting changed
 from 1-day click to 7-day click plus 1-day view. Blended efficiency
-(revenue over all media) moved from 5.9 to 5.8. Performance Max
+(revenue over all media) moved from 5.9 to 5.8 (158,700 / 27,400). Performance
+Max
 started a month ago with no brand exclusions. Decide.
 
 ## Scenario 6: the cheaper lead source

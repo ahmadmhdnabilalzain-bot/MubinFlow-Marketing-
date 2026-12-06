@@ -14,12 +14,18 @@ Lead for sign-off by the Managing Director. Template:
 
 ## 2. Verdict and ask
 
-Put 67 per cent of media into Google capture and Meta prospecting, 7 per
-cent into retargeting, 8 per cent into brand search, 13 per cent into tests
-and hold 5 per cent in reserve. Expect AED 63,000 to 101,000 of ad-driven
-revenue, base AED 82,400, about break-even on first orders. One risk:
-Ramadan evening demand lifts cost per click. Ask for Layla: approve the
-evening gifting offer by 3 February.
+Put 68 per cent of media into Google capture and Meta prospecting,
+7 per cent into retargeting, 7 per cent into brand search, 13 per cent
+into tests and hold 5 per cent in reserve. Expect AED 63,800 to 102,300
+of ad-driven revenue, base AED 83,400, about break-even on first
+orders. One risk: Ramadan evening demand lifts cost per click. Ask for
+Layla: approve the evening gifting offer by 3 February.
+
+**Read this first.** The channel step returns (the "last step" ROAS
+figures), the retargeting holdout result and every forecast below are
+invented for this example. They are not the client's data and must not
+be reused as real benchmarks. The inputs given in scenario briefs
+(brand search AED 2,500 at claimed ROAS 9.0) are used as stated.
 
 ## 3. Unit economics
 
@@ -41,15 +47,15 @@ Method: [unit economics](../frameworks/unit-economics.md).
 
 ## 4. Allocation
 
-- **Google Shopping and non-brand search (capture):** AED 12,500
-  (35.7 per cent). Marginal deflated ROAS about 3.1 on the last step
+- **Google Shopping and non-brand search (capture):** AED 12,750
+  (36.4 per cent). Marginal deflated ROAS about 3.1 on the last step
   (reconciled, over-claim ratio 1.41). Target ROAS 2.8 (deflated),
-  floor 2.41, ceiling AED 13,500. Forecast revenue low 31,250, base
-  38,750, high 45,000. Stop-loss: below 2.41 for two reads with at least
+  floor 2.41, ceiling AED 13,500. Forecast revenue low 31,875, base
+  39,525, high 45,900. Stop-loss: below 2.41 for two reads with at least
   30 orders, cut 25 per cent. Owner: PPC specialist.
-- **Google brand search (capture, capped):** AED 2,750 (7.9 per
-  cent). Claimed ROAS 8.0 gives AED 22,000 claimed; planned
-  incremental share 30 to 50 per cent, base 40 per cent, so AED 8,800
+- **Google brand search (capture, capped):** AED 2,500 (7.1 per
+  cent). Claimed ROAS 9.0 gives AED 22,500 claimed; planned
+  incremental share 30 to 50 per cent, base 40 per cent, so AED 9,000
   [judgment]. Test pause by emirate in March
   ([demand creation and capture](../frameworks/demand-creation-capture.md)).
 - **Meta prospecting (creation):** AED 11,000 (31.4 per cent).
@@ -67,21 +73,21 @@ Method: [unit economics](../frameworks/unit-economics.md).
 - **Reserve:** AED 1,750 (5 per cent), released only by the
   Performance Lead for a proven winner or the pre-Eid burst.
 
-Check: 12,500 + 2,750 + 11,000 + 2,500 + 4,500 + 1,750 = 35,000.
-Shares: 35.7 + 7.9 + 31.4 + 7.1 + 12.9 + 5.0 = 100.0.
+Check: 12,750 + 2,500 + 11,000 + 2,500 + 4,500 + 1,750 = 35,000.
+Shares: 36.4 + 7.1 + 31.4 + 7.1 + 12.9 + 5.0 = 100.0.
 
-Forecast total ad-driven revenue: low 63,050, base 82,400, high
-101,100. Base first-order contribution: 82,400 x 0.416 = AED 34,250
+Forecast total ad-driven revenue: low 63,825, base 83,375, high
+102,250. Base first-order contribution: 83,375 x 0.416 = AED 34,655
 against AED 33,250 deployed (reserve excluded): break-even on first
 orders; repeat orders add contribution later.
 
 ## 5. Pacing
 
 - Deployable AED 33,250 over 28 days: AED 1,187.50 a day.
-- Google Shopping and search: daily budget AED 446 (12,500 / 28).
+- Google Shopping and search: daily budget AED 455 (12,750 / 28).
   Google can spend up to twice the daily budget on a day and up to
   30.4 times it in a month [S1], so the monthly ceiling by that rule
-  is about AED 13,570; hold AED 12,500 by watching the ratio and
+  is about AED 13,830; hold AED 12,750 by watching the ratio and
   lowering the daily budget on day 24 if spend is above plan.
 - Meta daily budgets can run up to 75 per cent over on a day [S2];
   set Meta budgets at the planned daily figure and check weekly

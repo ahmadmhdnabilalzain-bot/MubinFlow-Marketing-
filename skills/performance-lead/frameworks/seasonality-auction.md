@@ -8,7 +8,8 @@ change on your side.
 
 - **Ramadan 2027** is expected to begin on or about Monday
   8 February 2027 and last 29 or 30 days; the start depends on moon
-  sighting [S18]. Buying shifts to the evening and late night;
+  sighting [S18][unverified]; confirm when announced. Buying shifts to the
+  evening and late night;
   restaurant, gifting, grocery and charity advertisers compete
   harder; many service searches fall in daytime hours [judgment].
 - **Eid al-Fitr** follows Ramadan, which is expected to end around

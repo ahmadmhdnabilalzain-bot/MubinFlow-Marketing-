@@ -50,8 +50,9 @@ checklist in the `optimisation-plan`.
 ## Worked example: Rimal Roastery, Ramadan 2027
 
 Gifting and evening orders rise. Ten days before Eid, lift prospecting
-and shopping budgets 25 per cent (AED 35,000 base: add about
-AED 3,000 from the reserve and AED 1,500 from retargeting); schedule
+and shopping budgets 25 per cent (AED 35,000 base: a lift of
+about AED 3,250, funded by the AED 1,750 reserve and AED 1,500 moved
+from retargeting); schedule
 ads for 9 pm to 1 am; enforce the roast-to-door five-day promise by
 setting delivery cut-off banners on Tuesday for Friday dispatch;
 brief the email specialist on a gifting send. Exit: halve the lift

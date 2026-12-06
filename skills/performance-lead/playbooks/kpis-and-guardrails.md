@@ -31,8 +31,9 @@ on), **target**, **floor** (the worst result tolerated), **ceiling**
    frequency, lead response time.
 5. **Write the stop-loss** as: "If [metric] is worse than [value]
    over [minimum data], [action] and notify [owner] within
-   [hours]." Minimum data is at least 30 conversions or twice
-   the target CPA in spend, whichever comes first. Done when no
+   [hours]." Minimum data is at least 30 conversions or four
+   times the target CPA in spend, whichever comes first, and never
+   under AED 1,000 of spend or 7 days [judgment]. Done when no
    stop-loss reads "when it looks bad".
 6. **Write the scale trigger** too: "If marginal CPA stays below
    [value] for two weeks and lost share to budget exceeds 15 per
@@ -51,8 +52,10 @@ on), **target**, **floor** (the worst result tolerated), **ceiling**
 - Stop-loss: if cost per booked job is above AED 55 over 30 booked
   jobs, cut budget 25 per cent and fix the search-terms report within
   24 hours; owner PPC specialist.
-- Capacity trigger: if the diary shows over 90 per cent of technician
-  hours booked for the next 5 days, drop budget to the minimum.
+- Capacity trigger: diary above 90 per cent of technician hours for
+  the next 5 days, cut 20 to 30 per cent; above 95 per cent, cut to a
+  floor of 30 per cent of plan
+  ([scale decision](scale-decision.md)).
 
 ## Decision rules
 

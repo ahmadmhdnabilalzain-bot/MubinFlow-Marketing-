@@ -27,8 +27,23 @@ Director and specialists.
    Performance Max. Format specs are in the shared platform pack.
 3. **Languages as separate creative.** Arabic is written from scratch
    for the audience; it is not a translation of the English ad.
-4. **Proof assets.** Reviews, licences, before the first order,
-   guarantee wording the compliance pack allows.
+4. **Proof assets.** Ask for proof only from this list, each with
+   its approver, and refuse any that lacks one:
+   - Trade or professional licence number: the client's owner
+     confirms it is current; shown exactly as issued.
+   - Health facility licence and doctors' credentials (Sahaab): the
+     medical director approves; the regulator's ad approval comes
+     first (compliance pack).
+   - Review counts and star ratings: quoted as shown on the review
+     platform with the date; the client owner approves; never
+     selected or edited.
+   - Guarantee wording (delivery time, refund, freshness): the owner
+     approves the exact words; the compliance pack decides if it is
+     allowed.
+   - Client logos and testimonials: written consent from that
+     client; Tharwa's case studies stay anonymous.
+   - Certifications or awards: only if held and checkable; the
+     pack never implies certification the client lacks.
 
 ## Diagnosing creative fatigue
 

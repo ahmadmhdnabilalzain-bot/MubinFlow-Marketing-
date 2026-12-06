@@ -84,6 +84,16 @@ returns, so:
   [S20]. Set the account time zone to it and check that analytics,
   the CRM and call tracking agree; a mismatch moves conversions
   across the day boundary and breaks daily pacing.
+- If an ad account was created with the wrong currency or time zone
+  and the platform will not let you change it, do not guess. Open a
+  new account only when spend is small; otherwise: (1) record the
+  account's currency and offset in the plan; (2) convert every report
+  at one dated rate (the rate on the first day of the month, written
+  in the report) and keep the rate in the change log; (3) shift daily
+  figures by the stated hour offset before comparing with the store
+  or CRM; (4) reconcile weekly on whole weeks, which hide most of the
+  day-boundary error; (5) never tune daily pacing on the shifted
+  hours.
 - Week boundaries: the working week and weekend days differ across
   clients; use Monday to Sunday for reporting and note it.
 

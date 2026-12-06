@@ -49,6 +49,26 @@ back, with the numbers. Feeds `budget-allocation`.
 - A launch date inside Ramadan, Eid or a sale window with no
   seasonal plan: add one ([peak-season plan](peak-season-plan.md)).
 
+## When the goal cannot be reached on the budget
+
+Say so in the first line of the review and escalate to the Managing
+Director with the Account Manager. Offer the client three options,
+each with its arithmetic:
+
+1. **Raise the budget** to the figure the goal needs (goal conversions
+   times allowable CPA), shown against the contribution it returns;
+   the client decides.
+2. **Stage the goal:** keep the budget, lower the number or extend the
+   date, with the month-by-month ramp
+   ([forecasting](../frameworks/forecasting-ranges.md)).
+3. **Change the mix:** keep budget and goal, and name where the
+   rest comes from (referrals, CRM email, organic, a higher
+   conversion rate, faster follow-up) with a number and an owner for
+   each.
+
+Recommend one option. Never stretch the CPA ceiling to make the sum
+close.
+
 ## Quality gate
 
 The review passes when a reader can recompute every number from the

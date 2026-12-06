@@ -40,8 +40,17 @@ treat their advice as a hypothesis to test.
 - **"Raise budget to exit learning."** Learning needs about 50
   results a week [S3]; if the budget cannot buy them, consolidate
   ad sets instead of raising total spend.
-- **"Fix your Optimisation Score."** The score measures adoption of
-  recommendations, not profit. Do not chase it. Quality Score has the
+- **"Fix your Optimisation Score."** Google describes the score as
+  an estimate of how well the account is set up to perform, from 0 to
+  100 per cent, worked out from account statistics, settings and the
+  available recommendations; each recommendation shows how much the
+  score would change if applied [S25]. It is not profit and not a
+  KPI. Accept a recommendation only when it passes your own test and
+  fits the guardrails: for example negative keywords and fixing
+  disapproved assets (accept), a conversion-goal fix (accept after
+  checking it counts the valued outcome). Refuse by default: budget
+  rises, broad match without conversion data and new auto-applied
+  campaign types, unless a test shows a gain [judgment]. Quality Score has the
   same status: a diagnostic, not a KPI [S21].
 - **"Share your first-party data."** Valuable for lead quality; check
   consent and data-protection terms with the compliance pack before
