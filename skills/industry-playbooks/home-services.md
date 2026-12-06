@@ -40,8 +40,27 @@ technicians in Abu Dhabi and Al Ain.
   awareness video; Meta lead forms for urgent trades.
 - Global search benchmark: home and home improvement CPC USD 8.33, CVR
   8.05 per cent, CPL USD 90.92; automotive repair CPL USD 29.96 [S1].
-  US-centred; the Daleel cap of AED 45 per job is a booked-job target,
-  not a lead target.
+  US-centred. USD 90.92 is about AED 334 (at 3.6725); the Daleel cap
+  of AED 45 per booked job (about AED 21 per lead) is a booked-job
+  target far below it, so it cannot come from paid search alone. No UAE
+  cost-per-lead benchmark with a stated sample was found.
+
+## Booking apps and marketplaces
+
+- Justlife: a home-services app covering cleaning, AC cleaning, pest
+  control and move-in and move-out cleaning; it claims a 4.78 average
+  professional rating [S121] (its own claim).
+- noon app with Urban Company: cleaning, repair and personal care
+  services are bookable in the noon app [S120].
+- Fees: no commission rate for either was published on the pages
+  opened. Ask for partner terms before planning on them [unverified].
+- Test a platform with arithmetic. Daleel's cap is AED 45 per booked
+  job, so on a AED 290 first job the break-even commission is 45 / 290
+  = 15.5 per cent. A 20 per cent commission (hypothetical) costs AED
+  58, above the cap. Accept platform jobs only to fill idle off-peak
+  slots, not in April to September when capacity binds, and never
+  hand over the customer record without a rebooking path to your own
+  line [judgment].
 
 ## Offers that work and the usual mistakes
 
@@ -76,24 +95,68 @@ technicians in Abu Dhabi and Al Ain.
 - Cleaning and moving peak around tenancy cycles and before and after
   Ramadan and Eid [judgment]. Ramadan 2027 is expected from 8 February
   [S6]; deep-clean demand rises before it.
+- What to shift: sell pre-summer AC checks in March and April; keep
+  contract renewals before the April start; slow ads when forecast
+  capacity is under 10 per cent spare; use emergency hours (evening
+  and weekends) for search bids [judgment].
 
 ## Regulatory flags
 
 - Trade licences and technician competence must match the services
   advertised; price and guarantee claims need accuracy. See
   [compliance](../compliance/SKILL.md).
+- Cleaning, Dubai: a mainland licence from DET with a cleaning
+  activity. Building cleaning (8121 codes) covers homes and offices
+  with no outside approval; the 8129 family, such as facade work,
+  needs Dubai Municipality approval first; supplying live-in maids
+  needs a MOHRE Tadbeer licence, not a cleaning licence [S117].
+- Cleaning, Abu Dhabi: a mainland licence with the Buildings Cleaning
+  Services activity through TAMM [S117]; ADDED takes licence
+  applications through TAMM [S119].
+- Moving, Dubai: a DET licence with MOHRE approval, an RTA commercial
+  permit for each vehicle and goods-in-transit insurance [S118]. These
+  two sources are consultancies, not the regulators: confirm on the
+  authority pages [unverified].
+- Maintenance (air conditioning, plumbing, electrical): the activity
+  and any technician approval were not found on a primary page
+  [unverified]; ask the client for the licence activity before any ad.
+- Sharjah and the northern emirates: no different rule found, not
+  checked.
 - Review requests must not be incentivised against platform policy.
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 
+## Unit economics: cost per booked job [judgment]
+
+The method transfers to any home-service firm; Daleel supplies the
+numbers.
+
+1. Job value times margin: one-off AED 290 x 42 per cent = AED 121.8.
+2. Add repeat: 31 per cent rebook within a year, so 121.8 x 1.31 =
+   AED 159.6 of gross per first customer.
+3. Spend a share, 25 to 35 per cent: 28 per cent of 159.6 = AED 45,
+   the cap. Maintain the ratio when numbers change.
+4. Contracts: AED 1,450 x 55 per cent = AED 797.5 a year; at the same
+   28 per cent the allowance for a new contract is AED 223.
+5. Lead price: 46 per cent of leads book, so the most per lead is
+   45 x 0.46 = AED 20.7.
+6. Capacity binds first. Assume 4 jobs a day per technician, 26 days:
+   60 x 4 x 26 = 6,240 jobs a month. If July runs at 92 per cent,
+   8 per cent is spare, 499 jobs; spend above 499 x 45 = AED 22,500
+   buys jobs the firm cannot do.
+
 ## What a monthly budget buys [judgment]
 
 - Small, AED 6,000 to 10,000: search and Profile per city, call
-  tracking, negatives, one WhatsApp flow.
+  tracking, negatives, one WhatsApp flow. AED 8,000 at AED 45 is about
+  178 booked jobs; at AED 100, 80.
 - Medium, AED 18,000 (Daleel): search by service and city, retargeting,
-  review drive, contract campaign to past customers, dayparting.
+  review drive, contract campaign to past customers, dayparting. At
+  AED 45, 400 booked jobs; at AED 90, 200: the call-tracking data
+  decides which, and the goal of 380 to 600 needs the first.
 - Larger, AED 40,000 and above: more cities, landlord outreach, CRM and
-  dispatch integration.
+  dispatch integration. At AED 45, 889 jobs, above capacity in peak,
+  so the spend belongs in March and October, not July.
 
 ## The first 90 days
 
@@ -110,3 +173,17 @@ technicians in Abu Dhabi and Al Ain.
   calls first.
 - The spreadsheet hides which leads became jobs: add a source column.
 - Ads run at capacity and ratings drop: automate pausing.
+- A platform sends cheap jobs that fill the diary. Signal: share of
+  jobs from platforms above 25 per cent while margin per job falls.
+- Capacity exceeded: late arrivals. Signal: the rate of jobs started
+  more than 30 minutes late and a falling review score.
+- An unlicensed activity advertised (for example a moving service
+  under a cleaning licence). Signal: the client cannot show the
+  activity on the licence; stop and escalate.
+
+## Worked adaptation: pausing at capacity [judgment]
+
+In July Daleel has 499 spare slots. Ads running at AED 45 a job could
+book 600, 100 too many, each a late or cancelled job. Cap the budget
+at AED 22,500, send the next 100 enquiries to August, and run the
+saved AED 4,500 (100 x 45) for the March contract-renewal push.

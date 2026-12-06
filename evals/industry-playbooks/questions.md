@@ -199,3 +199,68 @@ A client fits two sectors. What do you pick?
   regulatory flags and proof.
 - File: choosing-a-playbook.md
 
+
+### Q43
+Rimal's contribution before ads is AED 55.87 a first order, with a 34 per
+cent 90-day reorder rate. A Meta ad set brings new customers at AED 62
+each. Scale it?
+
+- Expected: It loses AED 6.13 on the first order but 90-day value is AED
+  74.9 (55.87 + 0.34 x 55.87), so it is positive only if reorders hold; the
+  margin over cost is about AED 12.9. Spending all the value earns nothing;
+  plan AED 45 to 56. Scale cautiously and track the reorder rate.
+- File: retail-and-online-stores.md
+
+### Q44
+Rimal sells a AED 138 bag, 58 per cent margin. On a marketplace the referral
+fee is 9 per cent, fulfilment AED 5.5, packaging AED 4. Does an organic
+marketplace sale beat a paid own-store first order, and what is the catch?
+
+- Expected: Marketplace contribution 80.04 - 12.42 - 5.5 - 4 = about AED 58;
+  own-store first order before ads is AED 55.87, less ad cost. So the
+  marketplace sale earns more, but the marketplace keeps the customer
+  record; keep subscriptions and bundles on the store.
+- File: retail-and-online-stores.md
+
+### Q45
+A new-car dealer earns AED 6,000 front gross plus AED 2,000 finance and
+insurance per sale, caps marketing at 15 per cent of gross and closes 8 per
+cent of enquiries. A portal charges AED 9,000 a month for 70 enquiries.
+Keep it?
+
+- Expected: Ceiling per enquiry is 8,000 x 0.15 x 0.08 = AED 96; the portal
+  costs 9,000 / 70 = AED 129, about AED 1,607 per sale at 8 per cent,
+  above the AED 1,200 ceiling. Break-even closing rate is 129 / 1,200 =
+  10.7 per cent. Renegotiate or lift closing through reply time.
+- File: automotive.md
+
+### Q46
+A service centre has a AED 450 ticket at 45 per cent margin, a 35 per cent
+enquiry-to-booking rate and two visits in the first year. Search offers
+enquiries at AED 60. Buy them?
+
+- Expected: Gross per visit AED 202.5; two visits AED 405; at 25 per cent
+  that is AED 101 per customer and AED 35 per enquiry. AED 60 is too high.
+  Even three visits give AED 53. Fix retention first or lower the price
+  of the enquiry.
+- File: automotive.md
+
+### Q47
+Daleel's one-off job is AED 290 at 42 per cent margin and its cap is AED 45
+per booked job. A booking app takes 20 per cent commission. Accept?
+
+- Expected: Commission is AED 58, above the cap; break-even commission is
+  45 / 290 = 15.5 per cent. Accept only to fill idle off-peak slots, not
+  from April to September when technicians are the limit, and protect
+  the customer record.
+- File: home-services.md
+
+### Q48
+Daleel has 60 technicians at 4 jobs a day over 26 days and 92 per cent
+utilisation in July. Ads can book 600 extra jobs at AED 45 each. What do you
+do?
+
+- Expected: Capacity is 6,240 jobs; 8 per cent spare is about 499 jobs. Cap
+  spend near 499 x 45 = AED 22,500, defer about 100 enquiries to August and
+  move budget to contract renewals before April.
+- File: home-services.md

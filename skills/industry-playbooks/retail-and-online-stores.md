@@ -41,6 +41,47 @@ direct-to-consumer coffee roaster in Al Quoz, Dubai.
   CVR 4.50 per cent, CPL USD 97.51; shopping, collectibles and gifts
   CPC USD 4.14, CVR 4.01 per cent [S1]. US-centred, lead-based; do not
   convert to a revenue target without the client's own order data.
+- No UAE retail cost-per-order benchmark with a stated sample was
+  found; use the client's own order data.
+
+## Named players and what each does to the funnel
+
+Mechanics and fee tables live in [ecommerce](../ecommerce/SKILL.md);
+only the marketing consequence is stated here.
+
+- Marketplaces (Amazon.ae, noon): a referral fee on each sale plus a
+  fulfilment fee; rates by category are in
+  [marketplace listings](../ecommerce/marketplace-listings.md). The
+  consequence: the fee is a cost per sale paid even with no ad, so an
+  organic marketplace sale often earns about what a paid own-store
+  first order earns (worked below), but the marketplace keeps the
+  customer record. Use it for single items and discovery; keep
+  subscriptions and bundles on the own store [judgment].
+- Pay later (Tabby, Tamara): Tabby charges the merchant a variable
+  commission set in the contract plus a fixed fee per transaction,
+  gateway charges included; no rate is published [S111]. Tamara's
+  published statement shows a processing fee to the shopper on some
+  plans and no merchant rate [S112]. Ask the client for the signed
+  rate before promoting instalments; see
+  [payments](../ecommerce/payments.md).
+- Cash on delivery: see [payments](../ecommerce/payments.md). The
+  marketing rule: a COD order is not a sale until confirmed. Report
+  ad return on confirmed and delivered orders, and show the prepaid
+  incentive in the ad, not at checkout [judgment].
+- Couriers: speed and cash-handling terms differ by carrier; see
+  [delivery and returns](../ecommerce/delivery-returns.md). The
+  consequence: the delivery promise in the ad must be the slowest
+  emirate's promise, or refusals and complaints rise [judgment].
+- Shops with a physical store: mall footfall is huge but it is not
+  your traffic. Dubai Mall counted 105 million visits in 2023 [S113]
+  and 111 million in 2024 [S114]; DET data in the same report says 99
+  per cent of visitors stopped there [S114]. Measure your own store
+  with direction requests and calls on the Business Profile and a
+  voucher or code redeemed at the till [judgment].
+- Click and collect: noon and several chains run pick-up points or
+  lockers; their current terms were not opened for this file
+  [unverified]. For a shop, the marketing gain is a no-delivery order
+  with no COD refusal and a store visit that can add items.
 
 ## Offers that work and the usual mistakes
 
@@ -79,24 +120,64 @@ direct-to-consumer coffee roaster in Al Quoz, Dubai.
   to 17 January 2027 [S28]; the 2027 retail calendar has 19 events [S27].
 - Post-Ramadan categories: personal care and Eid fashion, gifts
   [S14].
+- What to shift: stock and creative eight weeks ahead of Ramadan;
+  budget toward 9 pm to 11 pm and the midday burst during it [S12];
+  gift offers with a "delivered by" date two weeks before Eid; slow
+  prospecting after the festival ends on 17 January and rely on
+  email for the reorder window [judgment].
+- Store traffic: tourist-heavy malls peak in the cooler months
+  (October to April) [judgment]; run store-visit offers then, and
+  online-only offers in summer when residents travel.
 
 ## Regulatory flags
 
 - Consumer protection, price and discount claims, return rules, data
   consent for email and WhatsApp. See [compliance](../compliance/SKILL.md)
   and [ecommerce](../ecommerce/SKILL.md).
-- Influencer content needs the advertiser permit [S7].
+- Dubai: DET licenses traders and handles consumer protection
+  [unverified, its page was blocked]; Abu Dhabi: ADDED licenses
+  through TAMM and lists a consumer-protection page [S119]. Sharjah
+  and the northern emirates: no different rule found, not checked on
+  a primary page [unverified]. Authorities
+  and instruments: [map of regulators](../compliance/map-of-regulators.md).
+- Discount and "was price" claims: [consumer
+  protection](../compliance/consumer-protection.md).
+- Influencer content needs the advertiser permit [S7]; see
+  [permits](../compliance/advertiser-and-creator-permits.md).
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 
-## What a monthly budget buys [judgment]
+## Unit economics and what a monthly budget buys [judgment]
 
-- Small, AED 10,000 to 20,000: catalogue ads, brand search, a welcome
-  and abandoned-cart flow.
-- Medium, AED 35,000 (Rimal): prospecting and retargeting, Google
-  Shopping, creators, subscription lifecycle, weekly creative test.
-- Larger, AED 80,000 and above: multi-category feeds, marketplaces,
-  loyalty, regional shipping.
+Inputs for Rimal (contribution before ads AED 55.87 per order, 34 per
+cent reorder in 90 days) are derived in
+[unit economics](../ecommerce/unit-economics.md) from assumed costs.
+
+- Most to pay for a new customer: first order AED 55.87 plus 0.34
+  reorders at AED 55.87 = AED 74.9 over 90 days. Spending all of it
+  earns nothing; plan on 60 to 75 per cent, so AED 45 to 56 (0.6 x
+  74.9 = 45; 0.75 x 74.9 = 56).
+- Most to pay per site visit: at AED 50 per new customer and an
+  assumed 4 per cent of paid sessions buying, AED 2.00 per session
+  (50 x 0.04). If paid sessions cost more, the account loses.
+- Small, AED 10,000 to 20,000: at AED 50 per new customer, AED 15,000
+  buys about 300 first orders (15,000 / 50), about AED 41,400 of
+  revenue (300 x 138), and about 100 reorders in 90 days (300 x 0.34).
+- Medium, AED 35,000 (Rimal): at AED 50, 700 first orders; with
+  prospecting saturating, assume cost rises 20 per cent to AED 60 and
+  you get about 580 (35,000 / 60), revenue about AED 80,000.
+- Larger, AED 80,000 and above: assume AED 75 per customer as reach
+  widens, about 1,070 orders (80,000 / 75), only worthwhile with
+  marketplaces and reorder flows carrying part of the load, because
+  AED 75 equals the whole 90-day value.
+- Compare: marketplace organic sale of a AED 138 bag, with a 9 per
+  cent referral fee (illustrative; real rate in the ecommerce pack)
+  and AED 5.5 fulfilment: 80.04 - 12.42 - 5.5 - 4 packaging = AED
+  58.1 contribution, no ad needed, but no email address.
+- Pay-later check: if the contract rate were 6 per cent plus AED 1
+  (a hypothetical, not read from a page), an AED 138 order costs AED
+  9.28 against AED 5.00 on a card; the extra AED 4.28 must be paid
+  for by higher basket or conversion.
 
 ## The first 90 days
 
@@ -114,3 +195,24 @@ direct-to-consumer coffee roaster in Al Quoz, Dubai.
 - The list is never emailed: revenue left on the table; 9,400 contacts
   with one welcome email is the fixture example.
 - Stock outs during a gifting peak waste the ad budget.
+- Marketplace price undercut: a reseller lists Rimal's bag below the
+  store price. Signal: store conversion falls while marketplace rank
+  rises; keep a store-only bundle.
+- Pay-later fee ignored: sales rise, contribution per order falls.
+  Signal: share of orders by payment method up, margin per order down.
+- Footfall mistaken for demand: a mall unit with heavy passing trade
+  and few purchases. Signal: voucher redemption below 1 per cent of
+  visitors counted [judgment].
+- Courier promise missed outside Dubai: reviews mention lateness.
+  Signal: late-delivery tags by emirate.
+
+## Worked adaptation: a pick-up counter for Rimal [judgment]
+
+Rimal adds a pick-up counter at the roastery. A delivered order costs
+AED 12 of shipping subsidy and carries the COD refusal risk (3.9 per
+cent of orders at about AED 81 is AED 3.17 per order, from the
+ecommerce pack). Offer AED 10 off for pick-up. Saving: 12 + 3.17 =
+AED 15.17, less the AED 10 offer, gives AED 5.17 per order, plus the
+add-on sale at the counter. At 150 pick-ups a month that is about AED
+775 (150 x 5.17) before add-ons; worth doing only if staff time is
+free, so test with a 30-day count of pick-ups.

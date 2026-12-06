@@ -191,7 +191,7 @@ practitioner or vendor.
 - published: 2026-02
 - retrieved: 2026-12-06
 - tier: X
-- supports: 2025 new vehicle sales 335,772 units, up 5.3 per cent
+- supports: 2025 new vehicle sales 335,772 units, up 5.3 per cent; the page says the growth is partly due to the addition of BMW and Mini to the figures
 
 ## S22
 - title: Ramadan 2027: shoppers set to plan earlier
@@ -274,3 +274,110 @@ practitioner or vendor.
 - tier: S
 - supports: 80.7 per cent average occupancy; 154,264 rooms
 
+## S111
+- title: How does pricing work for Tabby?
+- publisher: Tabby (merchant help)
+- url: https://tabby.ai/en-AE/help-business/about-tabby/pricing
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: pay-later merchant pricing: variable commission set by contract plus a fixed fee per transaction, gateway charges included; no rate published
+
+## S112
+- title: Key Facts Statement
+- publisher: Tamara
+- url: https://tamara.co/en-ae/key-fact-statement
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: consumer-side processing fee on some plans; no merchant rate shown
+
+## S113
+- title: Dubai Mall becomes most visited place on earth with record 105m visitors in 2023
+- publisher: Dubai Media Office
+- url: https://www.mediaoffice.ae/en/news/2024/March/05-03/Dubai-Mall-becomes-most
+- published: 2024-03-05
+- retrieved: 2026-12-06
+- tier: P
+- supports: Dubai Mall 105 million visitors in 2023, up from 88 million in 2022
+
+## S114
+- title: Inside Dubai's skyrocketing 'Mall Economy'
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/business/dubais-skyrocketing-mall-economy?amp=1
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: Dubai Mall 111 million visitors in 2024; DET data: 99 per cent of visitors stopped at Dubai Mall
+
+## S115
+- title: DubiCars home page
+- publisher: DubiCars
+- url: https://www.dubicars.com/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: portal lists over 30,000 new and used cars from over 350 dealerships; dealer and showroom admin
+
+## S116
+- title: Presidio: auto dealers enjoying new normal of higher profit era
+- publisher: Dealership Guy (CDG News)
+- url: https://news.dealershipguy.com/p/presidio-auto-dealers-enjoying-new-normal-of-higher-profit-era-despite-q4-earnings-dip-2026-02-02
+- published: 2026-02-02
+- retrieved: 2026-12-06
+- tier: S
+- supports: fixed operations over 52 per cent of average dealership gross profit in 2025; country not stated, context US
+
+## S117
+- title: How to Start a Cleaning Business in Dubai and the UAE
+- publisher: DIAC (business-setup consultancy)
+- url: https://www.diac.ae/blog/start-a-cleaning-business-in-dubai-uae/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: DET mainland licence and activity codes; Dubai Municipality approval for 8129 family; Tadbeer for maid supply; Abu Dhabi activity via TAMM
+
+## S118
+- title: Movers and Packers License Dubai 2026: Cost and RTA Rules
+- publisher: DBS Business Setup
+- url: https://www.dubaibusinessservices.com/movers-and-packers-license-dubai-2026-cost-rta-rules/
+- published: 2026-09-27
+- retrieved: 2026-12-06
+- tier: X
+- supports: moving firm needs DET and MOHRE approval, RTA commercial vehicle permits and goods-in-transit insurance
+
+## S119
+- title: Abu Dhabi Licensing Requirements
+- publisher: Abu Dhabi Department of Economic Development
+- url: https://www.added.gov.ae/en/set-up/establish-your-business/licensing-requirements
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: economic licences and permits are applied for through TAMM eServices
+
+## S120
+- title: Noon and Urban Company Limited partner to deliver home services across UAE and KSA
+- publisher: Zawya (press release)
+- url: https://www.zawya.com/en/press-release/companies-news/noon-and-urban-company-limited-partner-to-deliver-home-services-across-uae-and-ksa-nybq7b5v
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: cleaning, repair and personal care services bookable in the noon app
+
+## S121
+- title: Justlife home page
+- publisher: Justlife
+- url: https://www.justlife.com/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: home-services app: cleaning, AC cleaning, pest control, move in and out cleaning; claims 4.78 average professional rating
+
+## S122
+- title: Cheapest used car platforms in the UAE: 2026 update
+- publisher: OK.com
+- url: https://us.ok.com/ask_news/cheapest-used-car-platforms-in-the-uae-2026-update/
+- published: 2026
+- retrieved: 2026-12-06
+- tier: X
+- supports: Dubizzle and Facebook Marketplace hold most private-seller stock; Dubizzle sets no inspection requirement or price floor
