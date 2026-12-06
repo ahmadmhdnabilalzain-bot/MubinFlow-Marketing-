@@ -99,7 +99,7 @@ frames`), a new package.
    model said and whether its answers were right about what the
    frames show.
 
-## Part C: the driver and the page that shows a run (`claude/s3-xc`, 180 minutes)
+## Part C: the driver and the run page (`claude/s3-xc`, 180 minutes)
 
 Folder: `packages/pilot/**` (`@payroll/marketing-pilot`), a new
 package.
