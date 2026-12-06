@@ -42,8 +42,13 @@ direct-to-consumer coffee roaster in Al Quoz, Dubai.
   CPC USD 4.14, CVR 4.01 per cent [S1]. Country and sample not stated by
   the source; lead-based, so do not convert to a revenue target without
   the client's own order data.
-- No UAE retail cost-per-order benchmark with a stated sample was
-  found; use the client's own order data.
+- One UAE agency lists Google Ads CPC from its own UAE campaigns over
+  14 years, sample size not stated: apparel and footwear USD 3.34 (AED
+  12.27), conversion 1.57 per cent; ecommerce and marketplaces USD
+  5.03 (AED 18.49), conversion 2.81 per cent [S164]. Its conversion
+  is not defined. Read as an order, AED 18.49 / 0.0281 = AED 658,
+  about twelve times Rimal's AED 54 ceiling below, so these are not
+  order costs; use the client's own order data [judgment].
 
 ## Named players and what each does to the funnel
 
@@ -54,9 +59,11 @@ only the marketing consequence is stated here.
   fulfilment fee; rates by category are in
   [marketplace listings](../ecommerce/SKILL.md), file
   `marketplace-listings.md`. The consequence: the fee is a cost per sale
-  paid even with no ad, so an organic marketplace sale often earns about
-  what a paid own-store first order earns (worked below), but the
-  marketplace keeps the customer record. Use it for single items and
+  paid even with no ad. For Rimal an organic marketplace sale earns
+  about AED 58 of contribution, while a paid own-store first order
+  earns AED 53.59 before ads and about AED 3.59 after a AED 50 ad cost
+  (worked below), but the own store gets the customer record and the
+  reorders. Use it for single items and
   discovery; keep subscriptions and bundles on the own store [judgment].
 - Pay later (Tabby, Tamara): Tabby charges the merchant a variable
   commission set in the contract plus a fixed fee per transaction,
@@ -151,15 +158,18 @@ only the marketing consequence is stated here.
 
 ## Unit economics and what a monthly budget buys [judgment]
 
-Inputs for Rimal (contribution before ads AED 55.87 per order, 34 per
-cent reorder in 90 days) are derived in
-[unit economics](../ecommerce/SKILL.md), file `unit-economics.md`, from
-assumed costs.
+Inputs for Rimal come from the fixture file and
+[unit economics](../ecommerce/SKILL.md), file `unit-economics.md`:
+contribution before ads AED 53.59 an order, break-even return on ad
+spend 2.58, 34 per cent reorder in 90 days. Contribution is revenue
+less goods, card fee, delivery, packaging and refused cash-on-delivery
+orders (AED 138.96 each, AED 5.45 an order placed). All AED figures
+here are net of VAT, as in the ecommerce pack.
 
-- Most to pay for a new customer: first order AED 55.87 plus 0.34
-  reorders at AED 55.87 = AED 74.9 over 90 days. Spending all of it
-  earns nothing; plan on 60 to 75 per cent, so AED 45 to 56 (0.6 x
-  74.9 = 45; 0.75 x 74.9 = 56).
+- Most to pay for a new customer: first order AED 53.59 plus 0.34
+  reorders at AED 53.59 = AED 71.8 over 90 days. Spending all of it
+  earns nothing; plan on 60 to 75 per cent, so AED 43 to 54 (0.6 x
+  71.8 = 43; 0.75 x 71.8 = 54).
 - Most to pay per site visit: at AED 50 per new customer and an
   assumed 4 per cent of paid sessions buying, AED 2.00 per session
   (50 x 0.04). If paid sessions cost more, the account loses.
@@ -168,15 +178,17 @@ assumed costs.
   revenue (300 x 138), and about 100 reorders in 90 days (300 x 0.34).
 - Medium, AED 35,000 (Rimal): at AED 50, 700 first orders; with
   prospecting saturating, assume cost rises 20 per cent to AED 60 and
-  you get about 580 (35,000 / 60), revenue about AED 80,000.
+  you get about 580 (35,000 / 60), revenue about AED 80,500.
 - Larger, AED 80,000 and above: assume AED 75 per customer as reach
   widens, about 1,070 orders (80,000 / 75), only worthwhile with
   marketplaces and reorder flows carrying part of the load, because
-  AED 75 equals the whole 90-day value.
+  AED 75 is above the whole 90-day value of AED 71.8.
 - Compare: marketplace organic sale of a AED 138 bag, with a 9 per
   cent referral fee (illustrative; real rate in the ecommerce pack)
   and AED 5.5 fulfilment: 80.04 - 12.42 - 5.5 - 4 packaging = AED
-  58.1 contribution, no ad needed, but no email address.
+  58.1 contribution, no ad needed, but no email address. The own
+  store after a AED 50 ad cost keeps 53.59 - 50 = AED 3.59 on the
+  first order and earns the rest through reorders.
 - Pay-later check: if the contract rate were 6 per cent plus AED 1
   (a hypothetical, not read from a page), an AED 138 order costs AED
   9.28 against AED 5.00 on a card; the extra AED 4.28 must be paid
@@ -212,10 +224,10 @@ assumed costs.
 ## Worked adaptation: a pick-up counter for Rimal [judgment]
 
 Rimal adds a pick-up counter at the roastery. A delivered order costs
-AED 12 of shipping subsidy and carries the COD refusal risk (3.9 per
-cent of orders at about AED 81 is AED 3.17 per order, from the
-ecommerce pack). Offer AED 10 off for pick-up. Saving: 12 + 3.17 =
-AED 15.17, less the AED 10 offer, gives AED 5.17 per order, plus the
-add-on sale at the counter. At 150 pick-ups a month that is about AED
-775 (150 x 5.17) before add-ons; worth doing only if staff time is
-free, so test with a 30-day count of pick-ups.
+AED 12 of shipping subsidy and carries the COD refusal risk (AED 5.45
+an order placed, from the fixture). Offer AED 10 off for pick-up.
+Saving: 12 + 5.45 = AED 17.45, less the AED 10 offer, gives AED 7.45
+per order, plus the add-on sale at the counter. At 150 pick-ups a
+month that is about AED 1,117 (150 x 7.45) before add-ons, net of
+VAT; worth doing only if staff time is free, so test with a 30-day
+count of pick-ups.

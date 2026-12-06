@@ -41,10 +41,15 @@ technicians in Abu Dhabi and Al Ain.
 - Global search benchmark: home and home improvement CPC USD 8.33, CVR
   8.05 per cent, CPL USD 90.92; automotive repair CPL USD 29.96 [S1].
   Country and sample not stated by the source. USD 90.92 is about AED
-  334 (at 3.6725); the Daleel cap of AED 45 per booked job (about AED 21
+  334 (AED 3.6725 to the dollar: [uae-market](../uae-market/SKILL.md),
+  file `money.md`); the Daleel cap of AED 45 per booked job (about AED 21
   per lead) is a booked-job target far below it, so it cannot come from
-  paid search alone. No UAE cost-per-lead benchmark with a stated sample
-  was found.
+  paid search alone. The UAE agency list [S164] has no home-services
+  line; its nearest, construction, is CPC USD 6.97 (AED 25.61) with
+  conversion 6.15 per cent (own UAE campaigns over 14 years, sample not
+  stated). Read as a lead, that is AED 416, about 20 times the AED 21
+  lead ceiling, so it cannot be a Daleel number; track calls first
+  [judgment].
 
 ## Booking apps and marketplaces
 
@@ -105,7 +110,10 @@ technicians in Abu Dhabi and Al Ain.
 
 - Trade licences and technician competence must match the services
   advertised; price and guarantee claims need accuracy. See
-  [compliance](../compliance/SKILL.md).
+  [compliance](../compliance/SKILL.md), file `consumer-protection.md`.
+- Creators and influencers in a campaign need the advertiser permit:
+  [compliance](../compliance/SKILL.md), file
+  `advertiser-and-creator-permits.md`.
 - Cleaning, Dubai: a mainland licence from DET with a cleaning
   activity. Building cleaning (8121 codes) covers homes and offices
   with no outside approval; the 8129 family, such as facade work,
@@ -117,7 +125,10 @@ technicians in Abu Dhabi and Al Ain.
 - Moving, Dubai: a DET licence with MOHRE approval, an RTA commercial
   permit for each vehicle and goods-in-transit insurance [S118]. These
   two sources are consultancies, not the regulators: confirm on the
-  authority pages [unverified].
+  authority pages [unverified]. The RTA manual on delivery through apps
+  names furniture delivery and asks for a trade licence or initial
+  approval first [S123]; a permit category for household removals was
+  not found, and the DET page refused automated access [unverified].
 - Maintenance (air conditioning, plumbing, electrical): the activity
   and any technician approval were not found on a primary page
   [unverified]; ask the client for the licence activity before any ad.
@@ -132,6 +143,10 @@ technicians in Abu Dhabi and Al Ain.
 The method transfers to any home-service firm; Daleel supplies the
 numbers.
 
+All figures are net of VAT [judgment]. The fixture gives margin and no
+other per-job cost, so margin stands in for contribution here; subtract
+card fees, travel and callbacks when the client's ledger shows them.
+
 1. Job value times margin: one-off AED 290 x 42 per cent = AED 121.8.
 2. Add repeat: 31 per cent rebook within a year, so 121.8 x 1.31 =
    AED 159.6 of gross per first customer.
@@ -141,10 +156,14 @@ numbers.
    28 per cent the allowance for a new contract is AED 223.
 5. Lead price: 46 per cent of leads book, so the most per lead is
    45 x 0.46 = AED 20.7.
-6. Capacity binds first. Assume 4 jobs a day per technician, 26 days:
-   60 x 4 x 26 = 6,240 jobs a month. If July runs at 92 per cent,
-   8 per cent is spare, 499 jobs; spend above 499 x 45 = AED 22,500
-   buys jobs the firm cannot do.
+6. Capacity binds first. The goal of 380 to 600 booked jobs a month
+   counts marketing-booked jobs only. The capacity figure counts every
+   job, contract visits and repeat work included: assume 4 jobs a day
+   per technician over 26 days, 60 x 4 x 26 = 6,240 slots [judgment].
+   If July's existing work fills 92 per cent (5,741), 499 slots are
+   spare. The AED 18,000 budget at AED 45 books 400 jobs, which fits;
+   the top of the goal, 600, overfills by 101. Spend above 499 x 45 =
+   about AED 22,500 buys jobs the firm cannot do.
 
 ## What a monthly budget buys [judgment]
 
@@ -184,7 +203,9 @@ numbers.
 
 ## Worked adaptation: pausing at capacity [judgment]
 
-In July Daleel has 499 spare slots. Ads running at AED 45 a job could
-book 600, 100 too many, each a late or cancelled job. Cap the budget
-at AED 22,500, send the next 100 enquiries to August, and run the
-saved AED 4,500 (100 x 45) for the March contract-renewal push.
+In July the fixture's top goal is 600 marketing-booked jobs, but only
+499 slots are spare (6,240 slots, 92 per cent already used by contract
+visits and repeat work). Ads at AED 45 a job could book 600, 101 too
+many, each a late or cancelled job. Cap the budget near AED 22,500,
+send the next 100 enquiries to August, and keep the saved AED 4,500
+(100 x 45) for the March contract-renewal push.
