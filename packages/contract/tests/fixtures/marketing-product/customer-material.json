@@ -1,6 +1,6 @@
 {
   "id": "00000000-0000-4000-8000-000000000015",
-  "client": "Sample Cafe",
+  "client": "sample-cafe",
   "kind": "testimonial",
   "file": "files/sample-cafe/review-1.png",
   "textData": "Best coffee in town.",

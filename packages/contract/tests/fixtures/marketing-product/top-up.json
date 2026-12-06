@@ -1,6 +1,6 @@
 {
   "id": "00000000-0000-4000-8000-000000000006",
-  "client": "Sample Cafe",
+  "client": "sample-cafe",
   "period": "2026-12",
   "amount": "300.00",
   "requestedBy": {

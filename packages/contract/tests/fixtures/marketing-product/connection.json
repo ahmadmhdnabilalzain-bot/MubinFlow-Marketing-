@@ -1,8 +1,7 @@
 {
-  "client": "Sample Cafe",
+  "client": "sample-cafe",
   "platform": "instagram",
   "wayIn": "client-key",
-  "account": "samplecafe",
   "state": "linked",
   "secretRef": "secret:conn:0001",
   "lapsesOn": "2027-02-01",
@@ -17,5 +16,6 @@
     "savedAt": "2026-12-06T09:00:00Z",
     "lastTest": "passed"
   },
-  "updatedAt": "2026-12-06T09:00:00Z"
+  "updatedAt": "2026-12-06T09:00:00Z",
+  "accountLabelData": "samplecafe"
 }

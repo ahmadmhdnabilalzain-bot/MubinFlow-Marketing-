@@ -5,26 +5,76 @@ import {
   MarketingClientId,
   MarketingFileRef,
   MarketingMediaKind,
+  MarketingMediaStep,
+  MarketingOperatorRelease,
+  MarketingStepId,
   MarketingUsdMicros,
   marketingData,
 } from "./marketing-product-ids";
 import {
   MarketingOutputProfile,
+  marketingFormatAllowed,
   marketingProfileExcess,
+  marketingProfileMissing,
 } from "./marketing-product-media-profile";
-
-/** One kind of paid call inside a piece. */
-export const MarketingMediaStep = z.enum([
-  "generate", "edit", "extend", "upscale", "repair", "test-line",
-  "train-reference",
-]);
-export type MarketingMediaStep = z.infer<typeof MarketingMediaStep>;
 
 /** Where a media job stands. */
 export const MarketingMediaJobState = z.enum([
   "queued", "running", "succeeded", "accepted", "rejected", "failed",
-  "refused", "cancelled",
+  "cancelled",
 ]);
+
+type Job = {
+  attempt: number; piece: string; stepId: string; state: string;
+  operatorRelease?: { piece: string; step: string } | undefined;
+  asked: MarketingOutputProfile; rightSize: MarketingOutputProfile;
+  result?: string | undefined; asset?: string | undefined;
+  actualCost?: number | undefined;
+};
+type Ctx = z.RefinementCtx;
+const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
+  ctx.addIssue({ code: "custom", path, message });
+
+function checkAttempt(j: Job, ctx: Ctx) {
+  if (j.attempt >= 3 && !j.operatorRelease) {
+    fail(ctx, ["attempt"], "a third attempt needs the operator's release");
+  }
+  const r = j.operatorRelease;
+  if (r && r.piece !== j.piece) {
+    fail(ctx, ["operatorRelease", "piece"], "the release names this piece");
+  }
+  if (r && r.step !== j.stepId) {
+    fail(ctx, ["operatorRelease", "step"], "the release names this step");
+  }
+}
+
+function checkProfile(j: Job, ctx: Ctx) {
+  for (const dim of marketingProfileExcess(j.asked, j.rightSize)) {
+    fail(ctx, ["asked", ...dim.split(".")],
+      "the profile asked is above the right size");
+  }
+  for (const dim of marketingProfileMissing(j.asked, j.rightSize)) {
+    fail(ctx, ["asked", ...dim.split(".")],
+      "the profile asked states every dimension the right size states");
+  }
+  if (!marketingFormatAllowed(j.asked, j.rightSize)) {
+    fail(ctx, ["asked", "format"], "the right size does not allow it");
+  }
+}
+
+function checkState(j: Job, ctx: Ctx) {
+  const charged = j.state === "succeeded" || j.state === "accepted";
+  if (charged && !j.result) {
+    fail(ctx, ["result"], "a job that succeeded names its result");
+  }
+  if (charged && j.actualCost === undefined) {
+    fail(ctx, ["actualCost"], "a job that succeeded states its cost");
+  }
+  if ((j.state === "accepted") !== (j.asset !== undefined)) {
+    fail(ctx, ["asset"],
+      "an accepted job names its asset; no other job has one");
+  }
+}
 
 /** One paid call that produces or changes media, with its cost. */
 export const MarketingMediaJob = z.strictObject({
@@ -32,6 +82,7 @@ export const MarketingMediaJob = z.strictObject({
   client: MarketingClientId,
   piece: Id,
   step: MarketingMediaStep,
+  stepId: MarketingStepId,
   component: text(1, 80),
   kind: MarketingMediaKind,
   provider: text(1, 60),
@@ -40,7 +91,7 @@ export const MarketingMediaJob = z.strictObject({
   asked: MarketingOutputProfile,
   rightSize: MarketingOutputProfile,
   attempt: z.number().int().min(1),
-  operatorRelease: Id.optional(),
+  operatorRelease: MarketingOperatorRelease.optional(),
   estimate: MarketingUsdMicros,
   actualCost: MarketingUsdMicros.optional(),
   state: MarketingMediaJobState,
@@ -48,23 +99,9 @@ export const MarketingMediaJob = z.strictObject({
   asset: Id.optional(),
   createdAt: Timestamp,
 }).superRefine((j, ctx) => {
-  if (j.attempt >= 3 && !j.operatorRelease) {
-    ctx.addIssue({ code: "custom", path: ["attempt"],
-      message: "a third attempt needs the operator's release" });
-  }
-  for (const dim of marketingProfileExcess(j.asked, j.rightSize)) {
-    ctx.addIssue({ code: "custom", path: ["asked", ...dim.split(".")],
-      message: "the profile asked is above the right size" });
-  }
-  const kept = j.state === "succeeded" || j.state === "accepted";
-  if (kept && !j.result) {
-    ctx.addIssue({ code: "custom", path: ["result"],
-      message: "a job that succeeded names its result" });
-  }
-  if ((j.state === "accepted") !== (j.asset !== undefined)) {
-    ctx.addIssue({ code: "custom", path: ["asset"],
-      message: "an accepted job names its asset; no other job has one" });
-  }
+  checkAttempt(j, ctx);
+  checkProfile(j, ctx);
+  checkState(j, ctx);
 });
 export type MarketingMediaJob = z.infer<typeof MarketingMediaJob>;
 

@@ -8,6 +8,7 @@ import {
   MarketingClientId,
   MarketingContentKind,
   MarketingFileRef,
+  MarketingHash,
   MarketingPlatformId,
   MarketingSigner,
   marketingData,
@@ -23,7 +24,8 @@ export const MarketingBilingualName = z.strictObject({
   ar: arabic,
 });
 
-/** Who the client is: names, sector, regulated flag, languages. */
+/** Who the client is: names, sector, regulated flag, languages. Key:
+ * the client. */
 export const MarketingClientProfile = z.strictObject({
   client: MarketingClientId,
   names: MarketingBilingualName,
@@ -46,7 +48,7 @@ export const MarketingFilePurpose = z.enum([
   "logo", "profile", "licence", "catalogue", "other",
 ]);
 
-/** What the client handed over, and the notes box. */
+/** What the client handed over, and the notes box. Key: the client. */
 export const MarketingClientIntake = z.strictObject({
   client: MarketingClientId,
   files: z.array(z.strictObject({
@@ -70,7 +72,8 @@ const BrandEntry = z.strictObject({
   said: Said,
 });
 
-/** How the brand and its products are written and said, confirmed. */
+/** How the brand and its products are written and said, confirmed by
+ * the client owner. Key: the client and the version. */
 export const MarketingBrandSheet = z.strictObject({
   client: MarketingClientId,
   version: z.number().int().min(1),
@@ -78,10 +81,12 @@ export const MarketingBrandSheet = z.strictObject({
     (e) => e.some((x) => x.subject === "brand"),
     { message: "the sheet names the brand" }),
   confirmed: z.strictObject({ by: MarketingSigner, at: Timestamp }),
-});
+}).refine((b) => b.confirmed.by.role === "client-owner",
+  { message: "the client owner confirms", path: ["confirmed", "by", "role"] });
 export type MarketingBrandSheet = z.infer<typeof MarketingBrandSheet>;
 
-/** The client's choices that are not the review switch. */
+/** The client's choices that are not the review switch: `replies` is
+ * null until chosen, `arabicCheck` is on by default. Key: the client. */
 export const MarketingClientSettings = z.strictObject({
   client: MarketingClientId,
   replies: z.enum(["client", "agents"]).nullable(),
@@ -91,7 +96,8 @@ export const MarketingClientSettings = z.strictObject({
 export type MarketingClientSettings =
   z.infer<typeof MarketingClientSettings>;
 
-/** A content choice: ticked kinds, or the experts decide. */
+/** A content choice: ticked kinds, or the experts decide. Key: the
+ * client. */
 export const MarketingContentChoice = z.discriminatedUnion("mode", [
   z.strictObject({
     client: MarketingClientId,
@@ -112,7 +118,8 @@ const OutOfScope = z.strictObject({
   reason: text(1, 300),
 });
 
-/** The services in scope for a period and the reason for each out. */
+/** The services in scope for a period and the reason for each out.
+ * Key: the client and the period. */
 export const MarketingScope = z.strictObject({
   client: MarketingClientId,
   period: MarketingPeriod,
@@ -131,3 +138,16 @@ export const MarketingScope = z.strictObject({
   });
 });
 export type MarketingScope = z.infer<typeof MarketingScope>;
+
+/** The client owner accepts the terms; the wording shown is hashed.
+ * Key: the client and the terms version. */
+export const MarketingTermsAcceptance = z.strictObject({
+  client: MarketingClientId,
+  by: MarketingSigner,
+  at: Timestamp,
+  termsVersion: text(1, 40),
+  wordingHash: MarketingHash,
+}).refine((t) => t.by.role === "client-owner",
+  { message: "the client owner accepts", path: ["by", "role"] });
+export type MarketingTermsAcceptance =
+  z.infer<typeof MarketingTermsAcceptance>;

@@ -5,6 +5,8 @@ import { Id, Money, Timestamp, text } from "./primitives";
 import { MarketingPeriod } from "./marketing-fields";
 import {
   MarketingClientId,
+  MarketingAdPlatformId,
+  MarketingFileRef,
   MarketingPlatformId,
 } from "./marketing-product-ids";
 
@@ -16,7 +18,8 @@ const Targeting = z.strictObject({
   interests: z.array(text(1, 120)),
 });
 
-/** A group of people to reach, as the client's platform holds it. */
+/** A group of people to reach. A customer list is a file reference,
+ * never entries held here. */
 export const MarketingAudienceSpec = z.strictObject({
   id: Id,
   client: MarketingClientId,
@@ -24,8 +27,11 @@ export const MarketingAudienceSpec = z.strictObject({
   name: text(1, 120),
   source: z.enum(["targeting", "customer-list", "lookalike", "retarget"]),
   targeting: Targeting,
+  listFile: MarketingFileRef.optional(),
   settings: z.record(z.string(), z.json()),
-}).refine((a) => a.targeting.ageMin === undefined
+}).refine((a) => (a.source === "customer-list") === (a.listFile !== undefined),
+{ message: "a customer list is a file reference, and only that",
+  path: ["listFile"] }).refine((a) => a.targeting.ageMin === undefined
   || a.targeting.ageMax === undefined
   || a.targeting.ageMin <= a.targeting.ageMax,
 { message: "the youngest age is not above the oldest", path:
@@ -58,10 +64,16 @@ export const MarketingCampaignCommon = z.strictObject({
   }),
 });
 
-/** Each adapter validates its own settings later; here, JSON values. */
+const BANNED = ["budget", "dailyBudget", "total", "status", "schedule"];
+
+/** Each adapter validates its own settings later; here, JSON values
+ * that carry no money or status. An adapter must also refuse any
+ * setting that changes budget or status. */
 export const MarketingCampaignPlatformPart = z.strictObject({
-  platform: MarketingPlatformId,
-  settings: z.record(z.string(), z.json()),
+  platform: MarketingAdPlatformId,
+  settings: z.record(z.string(), z.json()).refine(
+    (s) => !BANNED.some((k) => Object.hasOwn(s, k)),
+    { message: "budget, total, status and schedule are in the common part" }),
 });
 
 /** A campaign as the engine specifies it: paused, with a total. */

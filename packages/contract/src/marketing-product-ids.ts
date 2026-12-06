@@ -2,7 +2,7 @@
 // product. Money charged to a client is `Money` (AED); a provider's
 // cost is `MarketingUsdMicros`; a secret is never held, only a ref.
 import { z } from "zod";
-import { IsoDate, Money, text } from "./primitives";
+import { Id, IsoDate, Money, text } from "./primitives";
 
 /** The twelve kinds of content a client may tick. */
 export const MarketingContentKind = z.enum([
@@ -39,8 +39,9 @@ export const MarketingMediaKind = z.enum([
 ]);
 export type MarketingMediaKind = z.infer<typeof MarketingMediaKind>;
 
-/** The client a record belongs to (as in the stage 2 envelope). */
-export const MarketingClientId = text(1, 120);
+/** The client a record belongs to: a slug, as the host names it. */
+export const MarketingClientId = z.string()
+  .regex(/^[a-z0-9][a-z0-9-]{1,62}$/);
 
 /** A provider's cost: whole millionths of a US dollar, never a float. */
 export const MarketingUsdMicros = z.number().int().min(0)
@@ -52,9 +53,14 @@ export const MarketingDecimal = z.string()
   .regex(/^\d{1,9}(\.\d{1,8})?$/)
   .refine((v) => Number(v) > 0, { message: "must be above zero" });
 
-/** An exchange rate: the decimal, the day it holds for, its source. */
+/** A percentage from 0 to 100 as a decimal string, e.g. "5". */
+export const MarketingRatePercent = z.string()
+  .regex(/^\d{1,3}(\.\d{1,4})?$/)
+  .refine((v) => Number(v) <= 100, { message: "at most 100" });
+
+/** An exchange rate: AED per one US dollar, its day and its source. */
 export const MarketingRate = z.strictObject({
-  rate: MarketingDecimal,
+  aedPerUsd: MarketingDecimal,
   date: IsoDate,
   source: text(1, 200),
 });
@@ -63,15 +69,13 @@ export type MarketingRate = z.infer<typeof MarketingRate>;
 /** A SHA-256 hash in lower-case hex. */
 export const MarketingHash = z.string().regex(/^[0-9a-f]{64}$/);
 
-/** An opaque id the Secrets port understands; never the secret. */
+/** An opaque id the Secrets port understands; never a provider token. */
 export const MarketingSecretRef = z.string()
-  .regex(/^[A-Za-z0-9_.:-]{8,120}$/);
+  .regex(/^secret:[a-z0-9-]{1,40}:[A-Za-z0-9_-]{4,80}$/);
 
-/** A stored file's reference: never a web address a provider lends. */
-export const MarketingFileRef = text(1, 300).refine(
-  (v) => !/^[a-z][a-z0-9+.-]*:\/\//i.test(v) && !/[?&](sig|token|key|expires)/i
-    .test(v),
-  { message: "a stored reference, not a provider's temporary address" });
+/** A stored file: a relative path from a safe set, never an address. */
+export const MarketingFileRef = z.string().max(300)
+  .regex(/^(?!\/)(?!.*\.\.)[a-z0-9_./-]+$/);
 
 /** An amount of dirhams above zero. */
 export const MarketingPositiveMoney = Money.refine(
@@ -94,6 +98,36 @@ export function marketingData(max: number, min = 1) {
 }
 
 /** The same amount: compares two `Money` strings by cents. */
-export function sameMoney(a: string, b: string): boolean {
+export function marketingSameMoney(a: string, b: string): boolean {
   return Math.round(Number(a) * 100) === Math.round(Number(b) * 100);
 }
+
+/** The advertising platforms: where campaigns and spend live. */
+export const MarketingAdPlatformId = z.enum([
+  "meta-ads", "tiktok-ads", "google-ads", "linkedin-ads", "snapchat-ads",
+  "x-ads",
+]);
+export type MarketingAdPlatformId = z.infer<typeof MarketingAdPlatformId>;
+
+/** One kind of paid call inside a piece. */
+export const MarketingMediaStep = z.enum([
+  "generate", "edit", "extend", "upscale", "repair", "test-line",
+  "train-reference",
+]);
+export type MarketingMediaStep = z.infer<typeof MarketingMediaStep>;
+
+/** A declared step's id inside its piece. */
+export const MarketingStepId = z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/);
+
+/** The operator's own release of one more attempt or a cost past the
+ * ceiling: signed by an operator, naming the piece and the step. */
+export const MarketingOperatorRelease = z.strictObject({
+  release: Id,
+  signedBy: MarketingSigner,
+  piece: Id,
+  step: MarketingStepId,
+}).refine((r) => r.signedBy.role === "operator", {
+  message: "an operator signs it", path: ["signedBy", "role"],
+});
+export type MarketingOperatorRelease =
+  z.infer<typeof MarketingOperatorRelease>;

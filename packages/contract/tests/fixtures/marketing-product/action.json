@@ -1,6 +1,6 @@
 {
   "id": "00000000-0000-4000-8000-000000000010",
-  "client": "Sample Cafe",
+  "client": "sample-cafe",
   "classId": "send-client-update",
   "agent": "account-manager",
   "payload": {

@@ -33,18 +33,34 @@ export const MarketingViewerQuestionId = z.enum([
 export type MarketingViewerQuestionId =
   z.infer<typeof MarketingViewerQuestionId>;
 
-/** The viewer's report on one file: answers, how sure, which time. */
+const Answered = z.strictObject({
+  question: MarketingViewerQuestionId,
+  result: z.literal("answered"),
+  answerData: marketingData(1000),
+  confidence: unit,
+  range: Range,
+});
+const NotApplicable = z.strictObject({
+  question: MarketingViewerQuestionId,
+  result: z.literal("not-applicable"),
+  reasonData: marketingData(300),
+});
+const ALL_QUESTIONS = MarketingViewerQuestionId.options;
+
+/** The viewer's report on one file: every question answered, or
+ * marked not applicable; how sure; which time range. Key: the file. */
 export const MarketingViewerReport = z.strictObject({
   file: MarketingFileRef,
   model: text(1, 80),
-  answers: z.array(z.strictObject({
-    question: MarketingViewerQuestionId,
-    answerData: marketingData(1000),
-    confidence: unit,
-    range: Range,
-  })).min(1).refine(
-    (a) => new Set(a.map((x) => x.question)).size === a.length,
-    { message: "one answer to each question" }),
+  answers: z.array(z.discriminatedUnion("result",
+    [Answered, NotApplicable])).superRefine((a, ctx) => {
+    const got = a.map((x) => x.question);
+    if (new Set(got).size !== got.length || got.length !== 8
+      || !ALL_QUESTIONS.every((q) => got.includes(q))) {
+      ctx.addIssue({ code: "custom", path: [],
+        message: "all eight questions, once each" });
+    }
+  }),
   cost: MarketingUsdMicros,
   reportedAt: Timestamp,
 });
@@ -70,12 +86,17 @@ const Parts = {
   })) }),
   clippingAndSilence: part({
     clipping: z.array(Range),
+    clicksFoundMs: z.array(ms).optional(),
     silences: z.array(z.strictObject({
       startMs: ms, lengthMs: ms, levelDbfs: dB,
     })),
   }),
   technical: part({
     container: text(1, 40), durationMs: ms,
+    bitRateKbps: z.number().int().min(1).optional(),
+    frameRateMode: z.enum(["constant", "variable"]).optional(),
+    fastStart: z.boolean().optional(),
+    channelLayout: text(1, 40).optional(),
     video: z.strictObject({
       codec: text(1, 40), width: z.number().int().min(1),
       height: z.number().int().min(1),
@@ -90,11 +111,15 @@ const Parts = {
         .int().min(8).optional(), startMs: z.number().int(),
     }).optional(),
   }),
-  scopes: part({ shots: z.array(z.strictObject({
-    shot: z.number().int().min(0), lumaMin: unit, lumaMax: unit,
-    lumaAvg: unit, chromaSkin: unit.optional(),
-    chromaNeutral: unit.optional(),
-  })) }),
+  scopes: part({
+    luminanceHistogram: z.array(z.number().min(0)).max(256).optional(),
+    shadowNoise: unit.optional(),
+    shots: z.array(z.strictObject({
+      shot: z.number().int().min(0), lumaMin: unit, lumaMax: unit,
+      lumaAvg: unit, chromaSkin: unit.optional(),
+      chromaNeutral: unit.optional(),
+    })),
+  }),
   monoSumLoudness: part({ integratedLufs: dB }),
   soundToPictureOffset: part({
     offsetMs: z.number(), method: z.enum(["clap", "slate", "correlation"]),
@@ -113,6 +138,10 @@ const Parts = {
   stemLevels: part({
     voiceLufs: dB.optional(), musicLufs: dB.optional(),
     effectsLufs: dB.optional(),
+    monoSumLufs: z.strictObject({
+      voice: dB.optional(), music: dB.optional(), effects: dB.optional(),
+    }).optional(),
+    spectrumRef: MarketingFileRef.optional(),
   }),
   luminance: part({
     perFrame: z.array(unit).min(1).max(200000),
@@ -122,17 +151,26 @@ const Parts = {
   viewerReport: part({ report: MarketingViewerReport }),
 };
 
-/** The analysis of one file: the twelve inputs and two more. */
+/** The analysis of one file: the twelve inputs and two more. The
+ * viewer's report inside it is for the same file. Key: its id. */
 export const MarketingAnalysis = z.strictObject({
   id: Id,
   client: MarketingClientId,
   file: MarketingFileRef,
   analysedAt: Timestamp,
   parts: z.strictObject(Parts),
+}).superRefine((a, ctx) => {
+  const v = a.parts.viewerReport;
+  if (v.status === "present" && v.report.file !== a.file) {
+    ctx.addIssue({ code: "custom",
+      path: ["parts", "viewerReport", "report", "file"],
+      message: "the report is for the file analysed" });
+  }
 });
 export type MarketingAnalysis = z.infer<typeof MarketingAnalysis>;
 
-/** What an Arabic check looked at, by which check, with what result. */
+/** What an Arabic check looked at, by which check, with what result.
+ * Key: its id. */
 export const MarketingArabicCheck = z.strictObject({
   id: Id,
   client: MarketingClientId,

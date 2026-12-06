@@ -1,4 +1,4 @@
-import { describe } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   MarketingBrandSheet,
   MarketingClientIntake,
@@ -6,9 +6,13 @@ import {
   MarketingClientSettings,
   MarketingContentChoice,
   MarketingScope,
+  MarketingTermsAcceptance,
 } from "../src/marketing-product-client";
-import { MarketingSwitch } from "../src/marketing-product-switch";
-import { checkRecord } from "./marketing-product-fixture";
+import { MarketingPause, MarketingSwitch }
+  from "../src/marketing-product-switch";
+import { checkRecord, issuePath, product }
+  from "./marketing-product-fixture";
+import { withPath } from "./marketing-fixture";
 
 describe("client profile", () => {
   checkRecord("client-profile", MarketingClientProfile, [
@@ -17,6 +21,9 @@ describe("client profile", () => {
     ["a repeated language", "languages", ["en", "en"], "languages"],
     ["a regulated flag with no source", "regulated.source", "guess"],
     ["a link that is not a web address", "links.0.url", "ftp://x"],
+    ["a client id with capitals", "client", "Sample Cafe"],
+    ["a client id with a space", "client", "sample cafe"],
+    ["a client id of one character", "client", "a"],
   ]);
 });
 describe("client intake", () => {
@@ -30,6 +37,9 @@ describe("client intake", () => {
 describe("brand sheet", () => {
   checkRecord("brand-sheet", MarketingBrandSheet, [
     ["no confirmation", "confirmed", undefined],
+    ["a confirmation by a client member", "confirmed.by.role",
+      "client-member"],
+    ["a confirmation by the operator", "confirmed.by.role", "operator"],
     ["a confirmation with no time", "confirmed.at", undefined],
     ["no entries", "entries", []],
     ["a sheet that never names the brand", "entries",
@@ -67,6 +77,50 @@ describe("switch", () => {
     ["a level above two", "level", 3],
     ["an open pause with level 1", "pauses.0.endedAt", undefined, "level"],
     ["a client member setting it", "changedBy.role", "client-member"],
+    ["the operator setting it", "changedBy.role", "operator"],
     ["a switch that is a word", "review", "maybe"],
   ]);
+});
+describe("pause", () => {
+  const pause = product("switch").pauses[0];
+  checkRecord("switch", MarketingPause, [
+    ["a pause that ends before it starts", "endedAt",
+      "2026-12-06T08:00:00Z"],
+    ["a pause by a client member", "by.role", "client-member"],
+    ["a pause with no reason", "reason", undefined],
+  ], pause);
+  it("accepts a pause by the client owner", () => {
+    const p = withPath(pause, "by.role", "client-owner");
+    expect(issuePath(MarketingPause, p)).toBe(null);
+  });
+  it("accepts an open pause", () => {
+    expect(issuePath(MarketingPause, withPath(pause, "endedAt", undefined)))
+      .toBe(null);
+  });
+});
+describe("terms acceptance", () => {
+  checkRecord("terms-acceptance", MarketingTermsAcceptance, [
+    ["an acceptance by a client member", "by.role", "client-member"],
+    ["an acceptance by the operator", "by.role", "operator"],
+    ["a hash of 63 characters", "wordingHash", "a".repeat(63)],
+    ["no terms version", "termsVersion", undefined],
+    ["no time", "at", undefined],
+  ]);
+});
+describe("client settings defaults", () => {
+  const s = product("client-settings");
+  it("holds replies not yet chosen, and the Arabic check on", () => {
+    expect(s.replies).toBe(null);
+    expect(s.arabicCheck).toBe(true);
+  });
+  it("rejects settings with no replies field", () => {
+    expect(issuePath(MarketingClientSettings,
+      withPath(s, "replies", undefined))).toBe("replies");
+  });
+  it("accepts either reply choice", () => {
+    for (const r of ["client", "agents"]) {
+      expect(issuePath(MarketingClientSettings,
+        withPath(s, "replies", r))).toBe(null);
+    }
+  });
 });

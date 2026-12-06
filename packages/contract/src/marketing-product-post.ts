@@ -17,10 +17,19 @@ export const MarketingPostState = z.enum([
 ]);
 export type MarketingPostState = z.infer<typeof MarketingPostState>;
 
+const SECRETISH = /token|key|secret|password|authorization/i;
+const Scalar = z.union([z.string().max(500), z.number(), z.boolean()]);
+const OtherKey = z.string().regex(/^[a-z][A-Za-z0-9_]{0,39}$/)
+  .refine((k) => !SECRETISH.test(k),
+    { message: "a field name that could hold a secret" });
+
+/** Platform fields: scalars only, at most 20, safe names. */
 const PlatformFields = z.strictObject({
   privacy: z.enum(["public", "followers", "private"]).optional(),
   generatedContentLabel: z.boolean().optional(),
-  other: z.record(z.string(), z.json()).optional(),
+  other: z.record(OtherKey, Scalar).refine(
+    (o) => Object.keys(o).length <= 20,
+    { message: "at most 20 fields" }).optional(),
 });
 
 /** One post for one platform. */

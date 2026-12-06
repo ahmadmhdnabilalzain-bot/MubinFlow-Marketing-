@@ -8,13 +8,14 @@ import {
   MarketingContentKind,
   MarketingPlatformId,
   MarketingSecretRef,
+  marketingData,
 } from "./marketing-product-ids";
 import { MarketingOutputProfile }
   from "./marketing-product-media-profile";
 
 /** What a client's key shows: nothing that could rebuild it. */
 export const MarketingOwnKey = z.strictObject({
-  lastFour: z.string().length(4),
+  lastFour: z.string().regex(/^[A-Za-z0-9]{4}$/),
   savedAt: Timestamp,
   lastTest: z.enum(["passed", "failed", "not-run"]),
 });
@@ -33,7 +34,7 @@ const Consent = z.strictObject({
 const base = {
   client: MarketingClientId,
   platform: MarketingPlatformId,
-  account: text(1, 200).optional(),
+  accountLabelData: marketingData(200).optional(),
   state: MarketingConnectionState,
   secretRef: MarketingSecretRef.optional(),
   lapsesOn: IsoDate.optional(),
@@ -41,7 +42,8 @@ const base = {
   updatedAt: Timestamp,
 };
 
-/** One platform linked, or to be linked, for one client. */
+/** One platform linked, or to be linked, for one client. Key: the client
+ * and the platform. */
 export const MarketingConnection = z.discriminatedUnion("wayIn", [
   z.strictObject({ ...base, wayIn: z.literal("operator-app") }),
   z.strictObject({ ...base, wayIn: z.literal("scheduling-platform") }),
@@ -53,9 +55,13 @@ export const MarketingConnection = z.discriminatedUnion("wayIn", [
     ctx.addIssue({ code: "custom", path: ["secretRef"],
       message: "a linked connection holds a secret ref" });
   }
-  if (c.state === "linked" && !c.account) {
-    ctx.addIssue({ code: "custom", path: ["account"],
+  if (c.state === "linked" && !c.accountLabelData) {
+    ctx.addIssue({ code: "custom", path: ["accountLabelData"],
       message: "a linked connection names its account" });
+  }
+  if (c.state === "revoked" && c.secretRef) {
+    ctx.addIssue({ code: "custom", path: ["secretRef"],
+      message: "a revoked connection holds no secret ref" });
   }
 });
 export type MarketingConnection = z.infer<typeof MarketingConnection>;
@@ -75,10 +81,12 @@ const Quota = z.strictObject({
   heldBy: z.enum(["application", "account"]),
 });
 
-/** What a platform's interface carries, and the page that says so. */
+/** What a platform's interface carries, and the page that says so. Key:
+ * the platform, the operation or content kind, and the placement. */
 export const MarketingCapability = z.strictObject({
   platform: MarketingPlatformId,
   operation: MarketingOperation.optional(),
+  placement: text(1, 80).optional(),
   contentKind: MarketingContentKind.optional(),
   offered: z.boolean(),
   source: z.strictObject({ page: z.httpUrl(), date: IsoDate }).optional(),
@@ -104,7 +112,8 @@ export const MarketingCapability = z.strictObject({
 });
 export type MarketingCapability = z.infer<typeof MarketingCapability>;
 
-/** What the connector reports about the account behind a link. */
+/** What the connector reports about the account behind a link. Key: the
+ * client and the platform. */
 export const MarketingAccountState = z.strictObject({
   client: MarketingClientId,
   platform: MarketingPlatformId,

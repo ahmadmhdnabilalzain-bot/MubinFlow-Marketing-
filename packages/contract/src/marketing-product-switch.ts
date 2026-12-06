@@ -3,12 +3,21 @@ import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingClientId, MarketingSigner } from "./marketing-product-ids";
 
-/** A pause by the client or the operator; open until it has an end. */
+/** A pause by the client owner or the operator; open until it ends. */
 export const MarketingPause = z.strictObject({
   by: MarketingSigner,
   at: Timestamp,
   reason: text(1, 300),
   endedAt: Timestamp.optional(),
+}).superRefine((p, ctx) => {
+  if (p.by.role === "client-member") {
+    ctx.addIssue({ code: "custom", path: ["by", "role"],
+      message: "the client owner or the operator pauses" });
+  }
+  if (p.endedAt && Date.parse(p.endedAt) < Date.parse(p.at)) {
+    ctx.addIssue({ code: "custom", path: ["endedAt"],
+      message: "the end is not before the start" });
+  }
 });
 export type MarketingPause = z.infer<typeof MarketingPause>;
 
@@ -22,7 +31,8 @@ export function marketingLevelOf(s: {
   return s.review === "on" ? 1 : 2;
 }
 
-/** The switch, the pauses and the level derived from them. */
+/** The switch, the pauses and the level derived from them. Key: the
+ * client. */
 export const MarketingSwitch = z.strictObject({
   client: MarketingClientId,
   review: z.enum(["on", "off"]),
@@ -36,9 +46,9 @@ export const MarketingSwitch = z.strictObject({
     ctx.addIssue({ code: "custom", path: ["level"],
       message: "the level follows the switch, the plan and the pauses" });
   }
-  if (s.changedBy.role === "client-member") {
+  if (s.changedBy.role !== "client-owner") {
     ctx.addIssue({ code: "custom", path: ["changedBy", "role"],
-      message: "a client member cannot set the switch" });
+      message: "only the client owner changes the switch" });
   }
 });
 export type MarketingSwitch = z.infer<typeof MarketingSwitch>;

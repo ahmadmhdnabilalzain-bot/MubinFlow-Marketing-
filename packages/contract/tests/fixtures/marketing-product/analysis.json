@@ -1,6 +1,6 @@
 {
   "id": "00000000-0000-4000-8000-000000000019",
-  "client": "Sample Cafe",
+  "client": "sample-cafe",
   "file": "files/sample-cafe/clip.mp4",
   "analysedAt": "2026-12-06T09:00:00Z",
   "parts": {
@@ -115,12 +115,78 @@
         "answers": [
           {
             "question": "motion",
-            "answerData": "Smooth throughout.",
+            "result": "answered",
+            "answerData": "Fine.",
             "confidence": 0.9,
             "range": {
               "startMs": 0,
               "endMs": 5000
             }
+          },
+          {
+            "question": "artefacts",
+            "result": "answered",
+            "answerData": "Fine.",
+            "confidence": 0.9,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            }
+          },
+          {
+            "question": "lips-and-sound",
+            "result": "answered",
+            "answerData": "Fine.",
+            "confidence": 0.9,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            }
+          },
+          {
+            "question": "product-true",
+            "result": "answered",
+            "answerData": "Fine.",
+            "confidence": 0.9,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            }
+          },
+          {
+            "question": "names-and-prices-said",
+            "result": "answered",
+            "answerData": "Fine.",
+            "confidence": 0.9,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            }
+          },
+          {
+            "question": "voice-tone",
+            "result": "answered",
+            "answerData": "Fine.",
+            "confidence": 0.9,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            }
+          },
+          {
+            "question": "music-mood-and-tempo",
+            "result": "answered",
+            "answerData": "Fine.",
+            "confidence": 0.9,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            }
+          },
+          {
+            "question": "words-on-screen-readable",
+            "result": "not-applicable",
+            "reasonData": "No words on screen."
           }
         ],
         "cost": 30000,

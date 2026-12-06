@@ -1,6 +1,6 @@
 {
   "id": "00000000-0000-4000-8000-000000000004",
-  "client": "Sample Cafe",
+  "client": "sample-cafe",
   "period": "2026-12",
   "provider": "elevenlabs",
   "source": {
@@ -9,9 +9,11 @@
   },
   "cost": 250000,
   "rate": {
-    "rate": "3.6725",
+    "aedPerUsd": "3.6725",
     "date": "2026-12-06",
     "source": "Central bank"
   },
-  "recordedAt": "2026-12-06T09:00:00Z"
+  "recordedAt": "2026-12-06T09:00:00Z",
+  "costAed": "0.92",
+  "piece": "00000000-0000-4000-8000-000000000003"
 }

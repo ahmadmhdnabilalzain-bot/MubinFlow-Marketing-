@@ -22,9 +22,10 @@
   "outputCeiling": {
     "width": 1080,
     "height": 1350,
-    "format": "jpeg"
+    "format": "jpg"
   },
   "holderConfirmsEachPost": false,
   "consentsToAsk": [],
-  "retentionDays": 90
+  "retentionDays": 90,
+  "placement": "feed"
 }

@@ -1,10 +1,12 @@
 // Every outward action, the queue of what waits for a person, the
 // release a person makes of the exact action, and a batch.
 import { z } from "zod";
-import { Id, IsoDate, Timestamp, text } from "./primitives";
+import { Id, IsoDate, Money, Timestamp, text } from "./primitives";
+import { MarketingPeriod } from "./marketing-fields";
 import { MarketingRef } from "./marketing-fields";
 import { MarketingAgentId } from "./marketing-org";
 import {
+  MARKETING_ACTION_CLASSES,
   MarketingActionClassId,
   MarketingNeverId,
   MarketingReleasePerson,
@@ -44,7 +46,32 @@ export const MarketingActionState = z.enum([
   "stored", "held", "leased", "done", "failed", "refused", "cancelled",
 ]);
 
-/** One outward action: stored first, then carried out once. */
+/** The most an answer stored with an action may hold, serialised. */
+const ANSWER_MAX = 16 * 1024;
+
+type Allowed = z.infer<typeof MarketingAllowedBy>;
+type Ctx = z.RefinementCtx;
+const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
+  ctx.addIssue({ code: "custom", path, message });
+
+function checkAllowed(classId: string, by: Allowed, ctx: Ctx) {
+  const c = MARKETING_ACTION_CLASSES.find((k) => k.id === classId);
+  if (!c) return;
+  const cells = [c.level0, c.level1, c.level2] as string[];
+  if (by.by === "alone" && !cells.includes("alone")) {
+    fail(ctx, ["allowedBy", "by"], `${classId} is never allowed alone`);
+  }
+  if (by.by === "standing" && !c.standing) {
+    fail(ctx, ["allowedBy", "by"], `${classId} names no standing release`);
+  }
+  if (by.by === "protective" && c.kind !== "protective") {
+    fail(ctx, ["allowedBy", "by"], `${classId} is not protective`);
+  }
+}
+
+/** One outward action: stored first, then carried out once. The
+ * answer is the platform's, so the host strips secrets before storing
+ * it. Key: its id. */
 export const MarketingAction = z.strictObject({
   id: Id,
   client: MarketingClientId,
@@ -57,7 +84,17 @@ export const MarketingAction = z.strictObject({
   state: MarketingActionState,
   attempts: z.number().int().min(0),
   leaseUntil: Timestamp.optional(),
-  answerData: z.json().optional(),
+  answerData: z.json().refine(
+    (v) => JSON.stringify(v).length <= ANSWER_MAX,
+    { message: "an answer is at most 16 KB" }).optional(),
+}).superRefine((a, ctx) => {
+  checkAllowed(a.classId, a.allowedBy, ctx);
+  if (a.state === "leased" && !a.leaseUntil) {
+    fail(ctx, ["leaseUntil"], "a leased action has a lease end");
+  }
+  if (a.state === "done" && a.attempts < 1) {
+    fail(ctx, ["attempts"], "a done action was attempted");
+  }
 });
 export type MarketingAction = z.infer<typeof MarketingAction>;
 
@@ -67,7 +104,8 @@ const Flag = z.strictObject({
   raisedAt: Timestamp,
 });
 
-/** What waits for a person, for whom, and what was prepared. */
+/** What waits for a person, for whom, and what was prepared. Key: its
+ * id. */
 export const MarketingQueueItem = z.strictObject({
   id: Id,
   client: MarketingClientId,
@@ -92,7 +130,14 @@ export const MarketingScreenId = z.enum(SCREENS);
 
 const KIND_OF = { "client-owner": "client", operator: "operator" } as const;
 
-/** A person's release of the exact action or actions, by hash. */
+/** The person a screen names: "client", or named on the item. */
+function screenPerson(screen: string): string | undefined {
+  const all = MARKETING_SCREENS as Record<string, { person?: string }>;
+  return all[screen]?.person;
+}
+
+/** A person's release of the exact action or actions, by hash. Key:
+ * its id. */
 export const MarketingRelease = z.strictObject({
   id: Id,
   client: MarketingClientId,
@@ -108,16 +153,27 @@ export const MarketingRelease = z.strictObject({
 }).superRefine((r, ctx) => {
   const kind = KIND_OF[r.by.role as keyof typeof KIND_OF];
   if (kind === undefined) {
-    ctx.addIssue({ code: "custom", path: ["by", "role"],
-      message: "only a client owner or an operator releases" });
+    fail(ctx, ["by", "role"], "only a client owner or an operator releases");
   } else if (kind !== r.personKind) {
-    ctx.addIssue({ code: "custom", path: ["personKind"],
-      message: `a ${r.by.role} is a ${kind} person` });
+    fail(ctx, ["personKind"], `a ${r.by.role} is a ${kind} person`);
+  }
+  if (screenPerson(r.screen) === "client" && r.by.role !== "client-owner") {
+    fail(ctx, ["by", "role"], "this screen is the client owner's");
+  }
+  const ids = r.actions.map((x) => x.action);
+  ids.forEach((id, i) => {
+    if (ids.indexOf(id) !== i) {
+      fail(ctx, ["actions", i, "action"], "no action twice in a release");
+    }
+  });
+  if (r.withdrawnAt && Date.parse(r.withdrawnAt) < Date.parse(r.at)) {
+    fail(ctx, ["withdrawnAt"], "withdrawn after it was made");
   }
 });
 export type MarketingRelease = z.infer<typeof MarketingRelease>;
 
-/** A batch of finished posts the client releases in one step. */
+/** A batch of finished posts the client releases in one step. Key: its
+ * id. */
 export const MarketingBatch = z.strictObject({
   id: Id,
   client: MarketingClientId,
@@ -129,3 +185,18 @@ export const MarketingBatch = z.strictObject({
 }).refine((b) => b.to >= b.from,
   { message: "the batch ends on or after its start", path: ["to"] });
 export type MarketingBatch = z.infer<typeof MarketingBatch>;
+
+/** What was spent and done under one standing release in a period:
+ * the host passes it to the engine for the cumulative caps. Key: the
+ * record id and the period. */
+export const MarketingStandingUsage = z.strictObject({
+  record: MarketingStandingReleaseRecordId,
+  client: MarketingClientId,
+  period: MarketingPeriod,
+  amountSpent: Money,
+  actionsPerDay: z.array(z.strictObject({
+    day: IsoDate,
+    count: z.number().int().min(0),
+  })),
+});
+export type MarketingStandingUsage = z.infer<typeof MarketingStandingUsage>;

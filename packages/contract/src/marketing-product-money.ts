@@ -16,7 +16,7 @@ export const MarketingBudgets = z.strictObject({
 });
 export type MarketingBudgets = z.infer<typeof MarketingBudgets>;
 
-/** The budgets a client entered for one period. */
+/** The budgets a client entered for one period. Key: client, period. */
 export const MarketingPeriodBudget = z.strictObject({
   client: MarketingClientId,
   period: MarketingPeriod,
@@ -38,7 +38,8 @@ const CostRow = z.strictObject({
   source: text(1, 300),
 });
 
-/** What one piece of each kind typically costs to make. */
+/** What one piece of each kind typically costs to make. Key: the
+ * version. */
 export const MarketingCostTable = z.strictObject({
   version: z.number().int().min(1),
   updatedOn: IsoDate,
@@ -56,7 +57,8 @@ export const MarketingCostTable = z.strictObject({
 });
 export type MarketingCostTable = z.infer<typeof MarketingCostTable>;
 
-/** The default split of a budget across the ticked kinds. */
+/** The default split of a budget across the ticked kinds. Key: the
+ * version. */
 export const MarketingDefaultMix = z.strictObject({
   version: z.number().int().min(1),
   updatedOn: IsoDate,
@@ -77,7 +79,8 @@ const Expected = z.strictObject({
   price: Money,
 });
 
-/** What a month is expected to hold: always labelled an estimate. */
+/** What a month is expected to hold: always labelled an estimate.
+ * Key: the client and the period. */
 export const MarketingExpectation = z.strictObject({
   client: MarketingClientId,
   period: MarketingPeriod,
