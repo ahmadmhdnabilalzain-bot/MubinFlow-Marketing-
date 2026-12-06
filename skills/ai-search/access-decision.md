@@ -70,5 +70,7 @@ The decision is the client's; you prepare it and they sign it off.
 
 ## Output
 
-A one-page access memo: bots allowed, bots refused, reason, sign-off,
-review date (six months). Re-check on any new bot announcement.
+A one-page access memo: bots allowed, bots refused, reason, the client's
+approval on record, review date (six months). Changes to robots.txt or
+the firewall are prepared for a person's release. Re-check on any new
+bot announcement.

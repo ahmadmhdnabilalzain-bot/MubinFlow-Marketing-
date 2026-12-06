@@ -1,6 +1,9 @@
 # Arabic and bilingual considerations
 
-Verified: 2026-12-06. Little first-party guidance exists for Arabic AI
+Verified: 2026-12-06. Language and culture facts for the UAE live in the
+[uae-market](../uae-market/SKILL.md) pack (languages file); this file
+adds only what changes for AI search. Little first-party guidance exists
+for Arabic AI
 search; most rules below are judgment and say so.
 
 ## What is documented

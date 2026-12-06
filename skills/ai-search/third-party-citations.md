@@ -39,8 +39,9 @@ site. Digital PR aims at the sources they already use.
 
 ## Rules
 
-- Never pay for fake reviews or fabricated mentions; UAE and platform
-  rules apply (see the compliance pack) and Google discounts them [S3].
+- Never pay for fake reviews or fabricated mentions; platform and UAE
+  rules apply (see the [compliance](../compliance/SKILL.md) pack) and
+  Google discounts them [S3].
 - Forum and Reddit participation must be disclosed and genuine;
   astroturfing is a brand risk [judgment].
 - Do not promise a citation from any placement.

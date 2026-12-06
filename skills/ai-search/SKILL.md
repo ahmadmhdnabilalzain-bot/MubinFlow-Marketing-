@@ -41,6 +41,16 @@ page before telling a client to act on it.
   systems; it risks the client's search standing and breaks trust.
 - Measure with a fixed prompt set and a log, not with screenshots.
 
+## Who changes what
+
+A change to robots.txt, firewall or CDN rules, a product feed, a
+business listing or a live page is prepared for a person's release. A
+maintenance mandate is the standing release that can cover routine site
+fixes inside its limits. Nothing public happens without one or the
+other. Reading, testing prompts, analysing logs and drafting need no
+release. Legal questions go to the [compliance](../compliance/SKILL.md)
+pack; UAE facts to the [uae-market](../uae-market/SKILL.md) pack.
+
 ## Router
 
 - [How AI search works](how-ai-search-works.md): read when explaining

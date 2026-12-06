@@ -25,8 +25,11 @@ reports, analytics and a fixed prompt set, and say what each cannot see.
   ChatGPT links in June 2026 and that in October 2026 tagging briefly
   disappeared and was restored, with visits landing in direct
   meanwhile; the report relays a social post, not an OpenAI notice
-  [S38]. So: create a channel group
-  for known AI referrers, and watch the direct channel for drift.
+  [S38]. So: group known AI referrers in a custom channel group, and
+  watch the direct channel for drift. The UTM values, source and medium
+  names, event names and channel-group rules are the measurement pack's:
+  see [measurement](../measurement/SKILL.md), files `utm-convention`,
+  `naming-conventions` and `event-taxonomy`. Do not invent values here.
 - Other products differ and change; sample referrers monthly rather
   than trusting a fixed list [judgment].
 - Many AI answers are read without a click. Pew found 8 per cent of
