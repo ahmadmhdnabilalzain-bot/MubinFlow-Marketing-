@@ -26,7 +26,7 @@ in [test statistics](../frameworks/test-statistics.md).
    flash on a throttled mobile connection.
 7. Write the stopping rule: fixed end date or sample, no early
    stopping except guardrail breach; or the tool's sequential method
-   with its documented limits [S13].
+   with its documented limits [S19].
 8. QA the variants on phone and desktop, English and Arabic, with the
    events firing. Done when a test conversion shows in each arm.
 9. Launch; at day 3 run only the sample-ratio check and the

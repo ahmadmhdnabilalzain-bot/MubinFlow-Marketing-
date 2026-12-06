@@ -19,7 +19,7 @@ question.
 - On-site and post-purchase surveys: reasons and objections
   ([survey design](../frameworks/survey-design.md)).
 - User tests: five to six target users doing a task, thinking aloud;
-  finds most usability issues for one user group [unverified][S35].
+  finds most usability issues for one user group [S74][S75].
 - Sales, chat and call transcripts: the best source of the customer's
   own words and objections. Read 30 conversations; tag the first
   question, objection and the reason of loss. No names go in the pack
@@ -34,7 +34,7 @@ question.
 2. Choose methods; check tools and consent ([tools](../tools.md)).
    Recording and heatmap tools need consent in regions that require it;
    Clarity's own FAQ says full replays are unavailable without cookie
-   consent in consent-required regions [S17]. Done when consent
+   consent in consent-required regions [S33]. Done when consent
    handling is confirmed.
 3. Collect. Targets: 20 recordings per segment; 50 survey answers on
    one page; 5 to 6 test users per audience group; 30 transcripts

@@ -10,7 +10,7 @@ Open-ended, short, tied to the page and moment:
 
 - Post-purchase: "What almost stopped you from completing your
   purchase?" shows the obstacles that buyers overcame, which may stop
-  others [unverified].
+  others [S76].
 - On a key page, exit or scroll trigger: "What is the one thing that
   would have made you contact us today?" [judgment].
 - On a pricing or service page: "What question could we answer for
@@ -19,14 +19,14 @@ Open-ended, short, tied to the page and moment:
   you choose to contact us rather than a competitor?"
 - A simple structure from a vendor guide for post-purchase surveys:
   overall rating, a follow-up asking why, and the "almost stopped"
-  question [unverified].
+  question [S76].
 
 ## Rules
 
 1. One question per screen; two at most [judgment]. Short surveys are
    completed.
 2. Target by page and action, not all visitors. Exit-intent surveys
-   work on key conversion pages [unverified]; on mobile, use a scroll or time
+   work on key conversion pages [S76]; on mobile, use a scroll or time
    trigger, since exit intent is unreliable [judgment].
 3. Offer the survey in the page language; Arabic visitors answering in
    English give shorter answers. Accept answers in either.
@@ -42,7 +42,7 @@ Open-ended, short, tied to the page and moment:
 
 1. Collect until new answers repeat. For interviews NN/g gives no
    fixed number: start with about five to six and add more only while
-   new themes keep appearing [unverified]; for on-site surveys aim for 50 or
+   new themes keep appearing [S73]; for on-site surveys aim for 50 or
    more answers on one page before drawing themes [judgment].
 2. Code each answer into themes (price, trust, clarity, delivery,
    missing information, technical error, fit). Two passes: first
@@ -57,7 +57,7 @@ Open-ended, short, tied to the page and moment:
 Five users find most usability problems in one user group when each
 problem has about a 31% chance of being met, per the model; separate
 groups need their own users, and it holds only for finding issues
-[unverified][S35]. Quantitative claims need more than 30 users [S35]. Use
+[S74][S75]. Quantitative claims need more than 30 users [S75]. Use
 qualitative samples to find problems and surveys or tests to size
 them.
 

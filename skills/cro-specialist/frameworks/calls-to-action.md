@@ -17,8 +17,8 @@ booking routes. For the page-level layout see
 4. Reduce risk beside the button: "No obligation", "Reply within 15
    minutes in working hours", only if the business keeps the promise.
 5. Make the control large enough: at least 24 by 24 CSS px under WCAG
-   2.2 level AA [S11]; Google advises about 48 px with about 8 px
-   spacing [unverified]. Use 48 px for primary mobile buttons.
+   2.2 level AA [S16]; Google advises about 48 px with about 8 px
+   spacing [S17]. Use 48 px for primary mobile buttons.
 6. On mobile keep the primary action reachable: a sticky bar with
    WhatsApp, call and book works on long pages. Make sure it does not
    cover the content or the cookie banner.
@@ -29,14 +29,14 @@ booking routes. For the page-level layout see
 
 - Build the link as `https://wa.me/<number>` with the full
   international number and no plus sign, zeros, brackets or dashes;
-  add `?text=` with URL-encoded prefilled text [S23]. UAE example
+  add `?text=` with URL-encoded prefilled text [S45]. UAE example
   shape: `https://wa.me/9715XXXXXXXX?text=...`.
 - Prefill a message that names the page or service ("Hi, I would like
   to book a laser consultation") so the team knows the source and the
   customer need not type. Use a different prefill per page to tell
   sources apart (see [conversion counting](conversion-counting.md)).
 - Click-to-WhatsApp ads exist on Meta; ad set up needs a Page linked
-  to a WhatsApp number [unverified].
+  to a WhatsApp number [S46].
 - Promise a realistic response time and staff it. A WhatsApp button
   that is answered next morning loses emergency jobs.
 - A WhatsApp click is a micro conversion; the lead is the first

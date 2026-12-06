@@ -23,13 +23,13 @@ Name events consistently; do not rename live events mid-test.
 
 - Key events are the events you mark as important (formerly called
   conversions); you can mark up to 30 per standard property; it
-  applies going forward only [S18].
+  applies going forward only [S36].
 - Funnel exploration: up to 10 steps, open or closed funnels, up to
   four segments compared at once; steps are conditions on events or
-  dimensions; a user enters the funnel once per date range [S19].
+  dimensions; a user enters the funnel once per date range [S37].
 - Data thresholds can hide rows with few users, which matters on small
-  UAE sites; widen the date range to reveal them [unverified].
-- For lead events, `generate_lead` is a recommended event name [unverified].
+  UAE sites; widen the date range to reveal them [S39].
+- For lead events, `generate_lead` is a recommended event name [S38].
 
 ## Funnel analysis rules
 

@@ -12,15 +12,15 @@ specific to conversion craft.
 - Treat Arabic as its own page, built for reading from right to left,
   not a machine-translated copy. Set `dir="rtl"` and `lang="ar"` on
   the document, use CSS logical properties (start and end) instead of
-  left and right [S27], and isolate numbers, Latin brand names and
-  mixed phrases with bidirectional markup [S27].
+  left and right [S51], and isolate numbers, Latin brand names and
+  mixed phrases with bidirectional markup [S52].
 - Reading patterns mirror: NN/g notes the F-shaped scan is mirrored in
-  right-to-left languages [S8], and an older NN/g review of
+  right-to-left languages [S12], and an older NN/g review of
   international usability advised mirroring layout patterns for
-  right-to-left readers while keeping the same principles [unverified].
+  right-to-left readers while keeping the same principles [S54].
 - Language switch: put it in a predictable place (top corner of the
   header), label it in the target language (`العربية`, `English`), not
-  flags; mark the link text with its own `lang` attribute [judgment]. Keep
+  flags; mark the link text with its own `lang` attribute [S53]. Keep
   the visitor on the equivalent page, not the home page. Remember the
   choice. [judgment on labels and placement.]
 - Arabic and English sessions often convert differently. Always
@@ -28,7 +28,7 @@ specific to conversion craft.
   ([analytics](frameworks/analytics-for-cro.md)).
 - Forms: accept Arabic and English names; accept Arabic-Indic and
   Western digits in phone fields and normalise; `dir="auto"` for
-  free-text fields [S27].
+  free-text fields [S51].
 - Fonts: choose an Arabic typeface that renders well at small sizes
   on Android; check line height and diacritics on the real devices.
 - Copy: Modern Standard Arabic suits the Gulf; Khaleeji touches suit
@@ -40,7 +40,7 @@ specific to conversion craft.
 - Internet use is near-universal: 11.3 million users (99% penetration)
   and 23.0 million cellular connections, about 202% of the
   population, per DataReportal's report published November 2025
-  [S26]. No sourced share of web traffic from mobile was found; read
+  [S50]. No sourced share of web traffic from mobile was found; read
   it from the client's own analytics, and expect most sessions on
   phones.
 - Therefore design and test mobile first; see
@@ -50,12 +50,12 @@ specific to conversion craft.
 
 - WhatsApp is the main call to action in most UAE service businesses;
   build links as `https://wa.me/9715XXXXXXXX` with no plus, zeros or
-  dashes, and prefilled URL-encoded text [S23]. See
+  dashes, and prefilled URL-encoded text [S45]. See
   [calls to action](frameworks/calls-to-action.md).
 - Phone numbers in forms: country code +971; local mobile numbers are
   written 05x and the leading zero is dropped internationally. Use a
   library to validate: libphonenumber's UAE mobile pattern covers
-  prefixes 50, 52, 53, 54, 55, 56 and 58 [S24]; the list changes
+  prefixes 50, 52, 53, 54, 55, 56 and 58 [S47]; the list changes
   over time, so do not hard-code it.
 - Save a number as a contact: show it as text with the `tel:` link.
 
@@ -80,7 +80,7 @@ specific to conversion craft.
   unless an exception applies (for example, exports and supplies to
   VAT-registered businesses may be shown exclusive if clearly
   stated), per a law-firm analysis of the VAT Law and its executive
-  regulation [S20]. Show "AED 290 incl. VAT". The Federal Tax
+  regulation [S41]. Show "AED 290 incl. VAT". The Federal Tax
   Authority's consumer page did not state the display rule when
   opened, so the tag rests on a secondary source.
 - Business-to-business services (Tharwa) may show prices exclusive of
@@ -88,21 +88,21 @@ specific to conversion craft.
 - Advertising a discount requires the competent authority's consent
   and e-commerce suppliers must provide Arabic content, per a
   law-firm analysis of the 2023 consumer protection regulations
-  [S21]. Do not invent "was" prices.
+  [S42]. Do not invent "was" prices.
 - Consumers may choose whether to receive marketing by phone, email
   or social media, under a 2023 federal law on modern technology-based
-  trade [unverified]; keep opt-in clear in forms.
+  trade [S44]; keep opt-in clear in forms.
 - Personal data: the PDPL prohibits processing without consent except
   in listed cases, and a January 2025 review said executive regulations
-  were not yet published [S22]. Keep form consent clear and short.
+  were not yet published [S43]. Keep form consent clear and short.
 
 ## Payments
 
 - Cash on delivery remains a real option. Sources differ by year and
   sample: a 2021 Dubai Police, Dubai Economy and Visa study of more than
   600 consumers reported COD down 75% since the start of the pandemic
-  [S25]; a 2025 press report of a Checkout.com study said COD use fell
-  53% since 2020, with no sample stated [unverified]. No current official split
+  [S49]; a 2025 press report of a Checkout.com study said COD use fell
+  53% since 2020, with no sample stated [S48]. No current official split
   was found. Use the client's own payment mix.
 - Show the options accepted at the basket and on the product page:
   cards, wallets, COD, pay-later options where the client has them.

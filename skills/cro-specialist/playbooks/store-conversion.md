@@ -21,7 +21,7 @@ reviews, discount history.
    weaknesses that map to checks: no in-scale images (37% of sites),
    no total order cost near the buy button (67%), return policy not
    shown on the page (44%) while 60% of surveyed shoppers looked for it
-   there [S34]. Check: images including scale and use; price with VAT
+   there [S72]. Check: images including scale and use; price with VAT
    and delivery cost or threshold; delivery date promise; stock status
    truth; returns; reviews with count; variants and subscription
    choice clear. Done when each check has pass or fail.
@@ -33,11 +33,11 @@ reviews, discount history.
    studies; after removing browsers, extra costs 40%, slow delivery
    20%, card distrust 19%, forced account 18%, long checkout 17%,
    errors 17%, returns 13%, total not visible 12%, payment methods 9%
-   [S5]. Average checkout is 11.3 fields [S6]. Check: guest checkout as
-   the main option (62% of sites do not make it prominent [S31]);
+   [S6]. Average checkout is 11.3 fields [S8]. Check: guest checkout as
+   the main option (62% of sites do not make it prominent [S62]);
    fields count; address and phone entry for UAE ([uae.md](../uae.md));
    payment methods the customer expects; error handling; mobile
-   keyboards and autofill [S12]. Done when the checkout has a
+   keyboards and autofill [S18]. Done when the checkout has a
    ranked list of fixes.
 5. Payment mix: COD, card, wallets and buy-now-pay-later. COD
    tends to have more failed deliveries and returns (Rimal: 28% of
@@ -50,7 +50,7 @@ reviews, discount history.
 7. Tests: shortlist two to three, based on traffic
    ([experiment plan](experiment-plan.md)); fixes ship directly.
 8. Platform: Shopify Rollouts can schedule and A/B test whole themes
-   and checkout configurations, not single elements [unverified]; confirm
+   and checkout configurations, not single elements [S32]; confirm
    the plan requirement in Shopify's help centre. Use an external tool
    for element tests ([tools](../tools.md)).
 
@@ -58,12 +58,12 @@ reviews, discount history.
 
 - Vendor claims for accelerated checkout lifts (for example, up to 50%
   against guest checkout from Shop Pay) came from a commissioned study
-  with no stated sample [unverified]; offer wallets as a good practice, not
+  with no stated sample [S79]; offer wallets as a good practice, not
   a forecast.
 - Discounts: raise conversion, lower margin; judge by revenue per
   visitor and contribution margin; Rimal gross margin 58%.
 - The Baymard checkout study covers 272 usability test sessions across
-  many sites [unverified]; US and European samples; check against UAE
+  many sites [S7]; US and European samples; check against UAE
   behaviour with the store's own recordings.
 
 ## Failure modes

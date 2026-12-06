@@ -26,7 +26,7 @@ managers and founders into booked discovery calls.
    with AED 3 million or more turnover, recruited through the client's
    own contacts, thinking aloud on the page; five users find most
    issues for one audience group; two groups need their own users
-   [S35]. Task: "You need to register for corporate tax. Find out what
+   [S75]. Task: "You need to register for corporate tax. Find out what
    it costs and what happens next."
 2. Twenty recordings of the page, filtered to sessions of at least
    30 seconds, to see where readers stop.
@@ -46,7 +46,7 @@ A finding seen in one method only is a lead.
 ## 4. The change (bundled, large)
 
 Make a rebuilt page rather than a tweak, because large changes are the
-only ones whose effect can be seen on this traffic [S36]:
+only ones whose effect can be seen on this traffic [S77]:
 - A first screen stating who the service is for (UAE companies at
   or above AED 3 million turnover), the outcome, and "Book a
   30-minute discovery call"; WhatsApp alongside.
@@ -55,7 +55,7 @@ only ones whose effect can be seen on this traffic [S36]:
   dated. No promise of a tax outcome.
 - Anonymised case summaries (sector, size, scope, no names).
 - Price range for bookkeeping and registration, shown ex VAT because
-  the audience are VAT-registered businesses; stated plainly [S20].
+  the audience are VAT-registered businesses; stated plainly [S41].
 - A three-field form: name, work email, company turnover band, with
   a "why we ask" line.
 
@@ -70,7 +70,7 @@ only ones whose effect can be seen on this traffic [S36]:
 - Control: the VAT registration page, left unchanged, tracked the
   same way. If both pages move together, the change is probably the
   season, not the page.
-- Reading: a before-and-after is not an experiment [S36]. We call it
+- Reading: a before-and-after is not an experiment [S77]. We call it
   an improvement only if bookings rise by more than the usual
   week-to-week swing (measured over the prior 8 weeks) and the control
   does not rise by the same amount.

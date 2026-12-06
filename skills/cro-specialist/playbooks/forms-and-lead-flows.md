@@ -19,7 +19,7 @@ Evidence and rules: [form design](../frameworks/form-design-evidence.md).
 4. Phone number handling: accept spaces, a leading zero, `+971` and
    `00971`; normalise server-side to one format (E.164). UAE mobile
    numbers start `05x` locally (+971 5x); the library libphonenumber
-   lists valid mobile prefixes 50, 52 to 56 and 58 [S24]; validate with
+   lists valid mobile prefixes 50, 52 to 56 and 58 [S47]; validate with
    the library, do not hard-code. Done when five real number formats
    pass.
 5. Add the click-to-chat route beside the form
@@ -37,7 +37,7 @@ Evidence and rules: [form design](../frameworks/form-design-evidence.md).
    notice; see [compliance](../../compliance/SKILL.md). UAE data law
    generally prohibits processing without consent except in listed
    cases; a law-firm review dated January 2025 said the executive
-   regulations were not yet published [S22]; confirm the current
+   regulations were not yet published [S43]; confirm the current
    position with counsel.
 10. Quality gate: submit test leads in English and Arabic on iOS and
     Android; each reaches the owner within one minute.

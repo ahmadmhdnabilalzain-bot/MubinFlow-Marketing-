@@ -29,11 +29,11 @@ n = (1.96 * sqrt(2 * pm * (1 - pm))
 ```
 
 where p1 is the baseline, p2 = p1 * (1 + MDE) and pm is their mean.
-A quick check from Evan Miller is n = 16 * p * (1 - p) / delta^2,
-with delta the absolute change [S13]. It runs a little low for large
+Evan Miller's calculator takes the same four inputs (baseline, MDE,
+power, significance) [S20]. A quick check from him is
+n = 16 * p * (1 - p) / delta^2, with delta the absolute change [S19]. It runs a little low for large
 lifts. The formula reproduces Optimizely's worked example of about
-14,750 per variant for a 10% baseline and a 10% relative MDE
-[unverified; checked here by arithmetic].
+14,750 per variant for a 10% baseline and a 10% relative MDE [S40].
 
 Per-variant visitors needed, computed with the formula above
 (arithmetic, not a source):
@@ -52,7 +52,7 @@ three arms; multiply the visitors accordingly.
 1. Weeks = (2 x n) / weekly eligible visitors for a two-arm test.
 2. Round up to whole weeks and never below two full weekly cycles
    [judgment; Optimizely states a minimum of one business cycle of
-   seven days [S15]; UAE trade runs a weekly rhythm plus Ramadan, so
+   seven days [S24]; UAE trade runs a weekly rhythm plus Ramadan, so
    take two].
 3. Decision rule [judgment]:
    - up to 4 weeks: run it.
@@ -68,11 +68,11 @@ three arms; multiply the visitors accordingly.
 Checking daily and stopping at the first significant reading raises
 false positives. Miller's simulation: stopping at the first 5%
 reading over up to 150 looks gave a 26.1% false positive rate when
-there was no true effect [S13]. Choose one of:
+there was no true effect [S19]. Choose one of:
 
 - Fixed horizon: decide n and end date in the plan; read once.
 - Sequential method built into the tool, with its limits understood:
-  always-valid p-values allow continuous monitoring [unverified]; they widen
+  always-valid p-values allow continuous monitoring [S25]; they widen
   intervals, so power falls compared with a fixed test (see the
   tool's documentation).
 - Never "run until significant".
@@ -85,13 +85,13 @@ logged as such.
 
 Compare the observed visitor split with the planned split using a
 chi-square test, not the eye. SRM means the gap is statistically
-significant, and it invalidates the readout [S14].
+significant, and it invalidates the readout [S21].
 
-- Thresholds in use: Microsoft p below 0.0005 [S14]; GrowthBook
-  warns below 0.001 [unverified].
+- Thresholds in use: Microsoft p below 0.0005 [S21]; GrowthBook
+  warns below 0.001 [S22]; Statsig uses a chi-squared test [S23].
   Our rule [judgment]: investigate at p below 0.001 and do not read
   the result until the cause is found.
-- About 6% of Microsoft tests had an SRM [S14], so expect it.
+- About 6% of Microsoft tests had an SRM [S21], so expect it.
 - Common causes: assignment and tracking in different places, a
   redirect that loses some visitors, bots, a variant that crashes on
   some browsers, targeting changed mid-test.
@@ -110,9 +110,9 @@ significant, and it invalidates the readout [S14].
    that look too good are usually errors) [judgment]. Re-check
    tracking, SRM and novelty before announcing it.
 5. Most ideas do not win. Bing reported fewer than a third of
-   experiments moved the metric they targeted [S16]; a secondary
+   experiments moved the metric they targeted [S27]; a secondary
    summary of Microsoft work puts success at roughly 10 to 20% for
-   Bing [unverified]. Plan the backlog on the expectation that about two in
+   Bing [S28]. Plan the backlog on the expectation that about two in
    three tests give no gain.
 6. Subgroup wins are leads for a new test, not results.
 

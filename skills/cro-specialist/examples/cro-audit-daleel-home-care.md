@@ -59,13 +59,13 @@ F1. Phone field rejects valid UAE formats.
   submit.
 - Effect: visitors give up at the last field.
 - Recommendation: accept spaces, `0`, `+971` and `00971`; validate
-  with a phone library; normalise on the server [S24].
+  with a phone library; normalise on the server [S47].
 - Impact 5, confidence 4, cost 1. Owner: web-developer.
 
 F2. Form has 14 fields on a phone.
 - Evidence (A): mobile completion 13.6% against 41.3% on desktop; B:
   11 of 20 recordings stop between fields 6 and 9.
-- Context: the average checkout has 11.3 fields [S6]; this is a quote
+- Context: the average checkout has 11.3 fields [S8]; this is a quote
   request, so it should be much shorter.
 - Recommendation: 5 fields (name, phone, service, area, preferred
   time); the dispatcher asks the rest on WhatsApp.
@@ -77,8 +77,8 @@ F3. No WhatsApp or call button on the first mobile screen.
 - Evidence (B): taps on the header logo and phone icon image in
   recordings; the number is text without a `tel:` link.
 - Recommendation: sticky bar with call and WhatsApp (`wa.me` link,
-  prefilled "Hi, I need AC repair in Abu Dhabi") [S23]; 48 px targets
-  [S11].
+  prefilled "Hi, I need AC repair in Abu Dhabi") [S45]; 48 px targets
+  [S16].
 - Impact 5, confidence 3, cost 1. Owner: web-developer.
 
 F4. Headline does not match the ad.
@@ -100,13 +100,13 @@ are mixed.
 - Evidence (A): Google rating 4.6 from 540 reviews in Abu Dhabi;
   4.1 from 73 in Al Ain; none shown on the page.
 - Recommendation: show the city's own rating and count by location
-  with a link [S10]; Arabic reviews beside English.
+  with a link [S15]; Arabic reviews beside English.
 - Impact 3, confidence 3, cost 1. Owner: copywriter.
 
 F7. No price range or VAT statement.
 - Evidence (B): 5 of 14 chat transcripts ask "how much" first.
 - Recommendation: "Call-out from AED 99 incl. VAT"; client to confirm
-  the real figure [S20]. Impact 3, confidence 3, cost 1.
+  the real figure [S41]. Impact 3, confidence 3, cost 1.
 
 ## 6. Working well
 

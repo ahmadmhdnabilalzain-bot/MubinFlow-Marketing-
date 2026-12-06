@@ -79,9 +79,9 @@ constraints and the [compliance pack](../../compliance/SKILL.md)).
 - Fields: full name; mobile number; preferred day and time (select);
   treatment area (select). Four fields.
 - Phone: accepts `05x`, `+971`, `00971`; validated by a phone library
-  and normalised to E.164 [S24].
+  and normalised to E.164 [S47].
 - WhatsApp: `https://wa.me/9715XXXXXXXX?text=` with the Arabic or
-  English prefill below [S23].
+  English prefill below [S45].
   - English: "Hi, I would like to book a laser hair removal consultation."
   - Arabic: "مرحباً، أرغب بحجز استشارة لإزالة الشعر بالليزر."
     (Hello, I would like to book a laser hair removal consultation.)
@@ -96,7 +96,7 @@ constraints and the [compliance pack](../../compliance/SKILL.md)).
 
 - Arabic page is built, not translated by a widget: `dir="rtl"`
   `lang="ar"`, logical spacing, mirrored icons with direction (arrows,
-  progress), numbers and Latin terms isolated [S27].
+  progress), numbers and Latin terms isolated [S52].
 - Language switch: top corner, labelled `العربية` and `English`,
   keeping the visitor on the equivalent page.
 - Form inputs accept Arabic and Latin text and digits; error text in
@@ -111,7 +111,7 @@ constraints and the [compliance pack](../../compliance/SKILL.md)).
 - Events: page view with language; `whatsapp_click`, `call_tap`,
   `form_start`, `form_submit` (as `generate_lead`), `booking_confirmed`
   (from the clinic's list); consent respected.
-- Accessibility: 48 px targets [S11], visible labels [S7], contrast
+- Accessibility: 48 px targets [S16], visible labels [S10], contrast
   checked.
 - No pop-ups on first load.
 
@@ -121,7 +121,7 @@ constraints and the [compliance pack](../../compliance/SKILL.md)).
 - Regulator approval of the advertising, if the ads require it, is
   obtained before launch; the page does not go live without the
   clinic confirming it.
-- Fee shown incl. VAT as the clinic's accountant confirms [S20].
+- Fee shown incl. VAT as the clinic's accountant confirms [S41].
 
 ## 10. Launch and test plan
 

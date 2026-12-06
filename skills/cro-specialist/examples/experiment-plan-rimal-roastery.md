@@ -19,7 +19,7 @@ the UAE; free delivery over AED 150" under the price for all mobile and
 desktop visitors will raise product page to purchase rate from 2.4% by
 about 25% relative, because it removes the delivery-time doubt at the
 point of decision. Delivery cost surprises are the leading stated
-reason for abandonment in Baymard's survey [S5].
+reason for abandonment in Baymard's survey [S6].
 
 Why 25%: the finding is large and the change is visible. A smaller
 effect would not be detectable at this traffic; see section 5.
@@ -71,7 +71,7 @@ effect would not be detectable at this traffic; see section 5.
 - No peeking: the result chart is not read before the end date;
   day 3 and day 10 checks are limited to SRM and guardrails.
 - Sample-ratio check: chi-square on arm sizes; investigate at p below
-  0.001 and do not read the result until resolved [S14].
+  0.001 and do not read the result until resolved [S21].
 - Win: primary lift with the interval lower bound above zero and all
   guardrails ok: ship to all pages. Lose or flat: keep control; note
   the learning. Inconclusive with a positive trend: do not ship on
