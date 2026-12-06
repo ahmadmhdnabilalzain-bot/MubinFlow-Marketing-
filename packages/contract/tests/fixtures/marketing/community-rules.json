@@ -285,9 +285,10 @@
       "outOfHoursRule": {
         "$lines": [
           "Out of hours, complication reports wake Dr Reem; others wait for",
-          "08:30. The rules get an early review after any level 3 incident."
+          "08:30. A complaint goes to level 3 (Faisal) the same day."
         ]
-      }
+      },
+      "earlyReviewTrigger": 3
     },
     "machineBoundaries": {
       "sendAlone": [
@@ -316,7 +317,8 @@
       "never": [
         "advice on products, dose, risk, suitability or price quotes",
         "replies to complaints",
-        "any claim of results"
+        "any claim of results",
+        "restarting after a safe stop without a person's release"
       ],
       "automationDisclosure": {
         "$lines": [

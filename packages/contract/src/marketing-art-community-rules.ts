@@ -84,6 +84,7 @@ export const MarketingCommunityRulesBody = z.strictObject({
   escalationPaths: marketingSection({
     levels: marketingTable(Escalation, { min: 1 }),
     outOfHoursRule: marketingProse(500),
+    earlyReviewTrigger: z.number().int().min(1).max(4),
   }),
   machineBoundaries: Machine,
 });
