@@ -1120,6 +1120,6 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 - `research-pull-rules`: Research pull rules
   - from level 2
-  - it must state: named pulls, sources, owner, end date
+  - it must state: named pulls, sources, owner, limits, end date
 
 Before any work, open `skills/marketing-strategist/SKILL.md`.

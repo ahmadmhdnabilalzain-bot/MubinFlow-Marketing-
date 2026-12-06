@@ -1109,9 +1109,10 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 - `invoice-chase-release`: Invoice chase ladder
   - from level 2
-  - it must state: ladder to day 15, wording, recipients, owner, end date
+  - it must state: ladder to day 15, wording, recipients, owner, limits, end
+    date
 - `owner-scorecard-release`: Monthly scorecard to the owner
   - based on `agency-scorecard`; from level 2
-  - it must state: recipient, schedule, owner, end date
+  - it must state: recipient, schedule, owner, limits, end date
 
 Before any work, open `skills/managing-director/SKILL.md`.

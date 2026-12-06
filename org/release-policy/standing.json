@@ -36,6 +36,7 @@
         "send times",
         "named recipients",
         "owner",
+        "limits",
         "end date"
       ],
       "fromLevel": 1
@@ -90,7 +91,14 @@
       "name": "Routine client updates",
       "owner": "account-manager",
       "basedOn": "client-update",
-      "mustState": ["documents", "recipients", "frequency", "end date"],
+      "mustState": [
+        "documents",
+        "recipients",
+        "frequency",
+        "limits",
+        "owner",
+        "end date"
+      ],
       "fromLevel": 2
     },
     {
@@ -102,6 +110,7 @@
         "named freelancers",
         "rate",
         "monthly hour limit",
+        "owner",
         "end date"
       ],
       "fromLevel": 2
@@ -125,7 +134,7 @@
       "name": "Research pull rules",
       "owner": "marketing-strategist",
       "basedOn": null,
-      "mustState": ["named pulls", "sources", "owner", "end date"],
+      "mustState": ["named pulls", "sources", "owner", "limits", "end date"],
       "fromLevel": 2
     },
     {
@@ -166,6 +175,7 @@
         "wording",
         "recipients",
         "owner",
+        "limits",
         "end date"
       ],
       "fromLevel": 2
@@ -175,7 +185,7 @@
       "name": "Monthly scorecard to the owner",
       "owner": "managing-director",
       "basedOn": "agency-scorecard",
-      "mustState": ["recipient", "schedule", "owner", "end date"],
+      "mustState": ["recipient", "schedule", "owner", "limits", "end date"],
       "fromLevel": 2
     },
     {
@@ -183,7 +193,14 @@
       "name": "Template re-export rules",
       "owner": "graphic-designer",
       "basedOn": null,
-      "mustState": ["templates", "sizes", "languages", "owner", "end date"],
+      "mustState": [
+        "templates",
+        "sizes",
+        "languages",
+        "owner",
+        "limits",
+        "end date"
+      ],
       "fromLevel": 2
     }
   ]

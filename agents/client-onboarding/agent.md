@@ -1102,6 +1102,7 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 - `onboarding-message-flow`: Onboarding message flow
   - based on `onboarding-pack`; from level 1
-  - it must state: wording, send times, named recipients, owner, end date
+  - it must state: wording, send times, named recipients, owner, limits, end
+    date
 
 Before any work, open `skills/client-onboarding/SKILL.md`.
