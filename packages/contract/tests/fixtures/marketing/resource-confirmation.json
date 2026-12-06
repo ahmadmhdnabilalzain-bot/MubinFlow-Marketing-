@@ -1,0 +1,443 @@
+{
+  "_from": "skills/operations-manager/examples/resource-confirmation-sahaab.md",
+  "envelope": {
+    "artifact": "resource-confirmation",
+    "client": {
+      "$lines": [
+        "Sahaab Skin Clinic (fixture client 1, fictional)"
+      ]
+    },
+    "version": 1,
+    "date": "2026-12-06",
+    "author": "operations-manager",
+    "status": "in-review",
+    "builtFrom": [
+      {
+        "artifact": "proposal",
+        "version": 2
+      },
+      {
+        "artifact": "client-brief",
+        "version": 1
+      },
+      {
+        "artifact": "access-checklist",
+        "version": 1
+      },
+      {
+        "artifact": "onboarding-pack",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Second reviewer for copy named",
+        "owner": "creative-director",
+        "due": "2026-12-18"
+      },
+      {
+        "item": "Dr Reem's two-day review slots confirmed",
+        "owner": "account-manager",
+        "due": "2026-12-21"
+      },
+      {
+        "item": "Reporting board seat released",
+        "owner": {
+          "person": "Samira Haddad, agency director"
+        },
+        "due": "2026-12-18"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "project-manager",
+        "next": "Build the plan from People to Start date",
+        "by": "2026-12-22"
+      },
+      {
+        "to": "account-manager",
+        "next": "Tell Dr Reem and Faisal the start date",
+        "by": "2026-12-18"
+      },
+      {
+        "to": "managing-director",
+        "next": "Read; prepare the open items for a person",
+        "by": "2026-12-18"
+      }
+    ]
+  },
+  "body": {
+    "people": [
+      {
+        "who": "graphic-designer",
+        "role": "design",
+        "availableHours": {
+          "value": 30,
+          "unit": "hours"
+        },
+        "plannedHours": {
+          "value": 24,
+          "unit": "hours"
+        },
+        "load": {
+          "value": 80,
+          "unit": "percent"
+        },
+        "decision": "hold",
+        "decidedBy": "project-manager"
+      },
+      {
+        "who": "copywriter",
+        "role": "drafts",
+        "availableHours": {
+          "notApplicable": "elastic capacity"
+        },
+        "plannedHours": {
+          "value": 4,
+          "unit": "hours"
+        },
+        "load": {
+          "notApplicable": "elastic capacity"
+        },
+        "decision": "hold",
+        "decidedBy": "project-manager"
+      },
+      {
+        "who": "creative-director",
+        "role": "copy",
+        "availableHours": {
+          "value": 10,
+          "unit": "hours"
+        },
+        "plannedHours": {
+          "value": 9,
+          "unit": "hours"
+        },
+        "load": {
+          "value": 90,
+          "unit": "percent"
+        },
+        "decision": "add one",
+        "decidedBy": {
+          "person": "Samira Haddad, director"
+        }
+      },
+      {
+        "who": "web-developer",
+        "role": "page",
+        "availableHours": {
+          "value": 28,
+          "unit": "hours"
+        },
+        "plannedHours": {
+          "value": 12,
+          "unit": "hours"
+        },
+        "load": {
+          "value": 43,
+          "unit": "percent"
+        },
+        "decision": "hold",
+        "decidedBy": "project-manager"
+      },
+      {
+        "who": "ppc-specialist",
+        "role": "paid",
+        "availableHours": {
+          "value": 8,
+          "unit": "hours"
+        },
+        "plannedHours": {
+          "value": 5,
+          "unit": "hours"
+        },
+        "load": {
+          "value": 63,
+          "unit": "percent"
+        },
+        "decision": "hold",
+        "decidedBy": "project-manager"
+      },
+      {
+        "who": {
+          "person": "Dr Reem, medical director"
+        },
+        "role": "claims",
+        "availableHours": {
+          "value": 4,
+          "unit": "hours"
+        },
+        "plannedHours": {
+          "value": 3,
+          "unit": "hours"
+        },
+        "load": {
+          "value": 75,
+          "unit": "percent"
+        },
+        "decision": "slots",
+        "decidedBy": "account-manager"
+      }
+    ],
+    "hours": {
+      "scopeSummary": {
+        "$lines": [
+          "12 social posts and 4 emails a month, a rebuilt",
+          "booking page and paid media at AED 25,000 a month,",
+          "aiming at 95 new-patient consultations a month."
+        ]
+      },
+      "weekly": [
+        {
+          "role": "graphic-designer",
+          "month1": {
+            "value": 14,
+            "unit": "hours"
+          },
+          "month2": {
+            "value": 10,
+            "unit": "hours"
+          },
+          "month3": {
+            "value": 10,
+            "unit": "hours"
+          }
+        },
+        {
+          "role": "copywriter",
+          "month1": {
+            "value": 4,
+            "unit": "hours"
+          },
+          "month2": {
+            "value": 3,
+            "unit": "hours"
+          },
+          "month3": {
+            "value": 3,
+            "unit": "hours"
+          }
+        },
+        {
+          "role": "creative-director",
+          "month1": {
+            "value": 6,
+            "unit": "hours"
+          },
+          "month2": {
+            "value": 4,
+            "unit": "hours"
+          },
+          "month3": {
+            "value": 4,
+            "unit": "hours"
+          }
+        },
+        {
+          "role": "web-developer",
+          "month1": {
+            "value": 12,
+            "unit": "hours"
+          },
+          "month2": {
+            "value": 4,
+            "unit": "hours"
+          },
+          "month3": {
+            "value": 3,
+            "unit": "hours"
+          }
+        },
+        {
+          "role": "ppc-specialist",
+          "month1": {
+            "value": 6,
+            "unit": "hours"
+          },
+          "month2": {
+            "value": 5,
+            "unit": "hours"
+          },
+          "month3": {
+            "value": 5,
+            "unit": "hours"
+          }
+        },
+        {
+          "role": {
+            "person": "Dr Reem, medical director"
+          },
+          "month1": {
+            "value": 3,
+            "unit": "hours"
+          },
+          "month2": {
+            "value": 2,
+            "unit": "hours"
+          },
+          "month3": {
+            "value": 2,
+            "unit": "hours"
+          }
+        }
+      ],
+      "overrunRatio": {
+        "value": 1.25,
+        "unit": "ratio"
+      },
+      "overrunSource": "the last quarter's time entries",
+      "costToServe": [
+        {
+          "month": 1,
+          "amount": "14200.00",
+          "marginPercent": {
+            "value": 21,
+            "unit": "percent"
+          }
+        },
+        {
+          "month": 3,
+          "amount": "9800.00",
+          "marginPercent": {
+            "value": 46,
+            "unit": "percent"
+          }
+        }
+      ],
+      "retainerMonthly": "18000.00"
+    },
+    "tools": {
+      "seats": [
+        {
+          "tool": "project tool",
+          "need": "task log",
+          "owner": "project-manager",
+          "seat": "held"
+        },
+        {
+          "tool": "reporting board",
+          "need": "dashboard",
+          "owner": "marketing-analyst",
+          "seat": "requested"
+        },
+        {
+          "tool": "free AI drafter",
+          "need": "drafting",
+          "owner": "operations-manager",
+          "seat": "excluded"
+        }
+      ],
+      "terms": [
+        {
+          "tool": "project tool",
+          "costMonthly": "0.00",
+          "dataClasses": "task names",
+          "region": "UAE",
+          "renews": "2027-03-01"
+        },
+        {
+          "tool": "reporting board",
+          "costMonthly": "150.00",
+          "dataClasses": "campaign metrics",
+          "region": "UAE",
+          "renews": "2027-12-06"
+        },
+        {
+          "tool": "free AI drafter",
+          "costMonthly": {
+            "notApplicable": "-"
+          },
+          "dataClasses": "patient names",
+          "region": "unknown",
+          "renews": {
+            "notApplicable": "-"
+          }
+        }
+      ],
+      "accessOwners": [
+        {
+          "asset": "Instagram",
+          "owner": {
+            "person": "Faisal, operations manager (client)"
+          },
+          "secondAdmin": "account-manager"
+        },
+        {
+          "asset": "Business Profile",
+          "owner": {
+            "person": "Faisal, operations manager (client)"
+          },
+          "secondAdmin": "account-manager"
+        },
+        {
+          "asset": "Google Ads",
+          "owner": {
+            "person": "Faisal, operations manager (client)"
+          },
+          "secondAdmin": "account-manager"
+        },
+        {
+          "asset": "folder",
+          "owner": "operations-manager",
+          "secondAdmin": "account-manager"
+        }
+      ],
+      "accessGrants": [
+        {
+          "asset": "Instagram",
+          "who": "social-media-manager",
+          "role": "editor",
+          "granted": "2026-12-21",
+          "expiry": {
+            "notApplicable": "-"
+          },
+          "holder": "agent"
+        },
+        {
+          "asset": "Business Profile",
+          "who": "social-media-manager",
+          "role": "manager",
+          "granted": "2026-12-21",
+          "expiry": {
+            "notApplicable": "-"
+          },
+          "holder": "agent"
+        },
+        {
+          "asset": "Google Ads",
+          "who": "ppc-specialist",
+          "role": "standard",
+          "granted": "2026-12-21",
+          "expiry": {
+            "notApplicable": "-"
+          },
+          "holder": "agent"
+        },
+        {
+          "asset": "folder",
+          "who": {
+            "person": "Hana Qureshi, editor"
+          },
+          "role": "view",
+          "granted": "2026-12-21",
+          "expiry": "2027-02-28",
+          "holder": "freelancer"
+        }
+      ]
+    },
+    "startDate": {
+      "date": "2027-01-04",
+      "allTrueFrom": "2026-12-21",
+      "approvalWorkingDays": 2,
+      "firstClientReview": "2027-01-05",
+      "reason": {
+        "$lines": [
+          "Dr Reem needs two working days per batch and the",
+          "New Year week is excluded, so the first review",
+          "falls on 2027-01-05."
+        ]
+      }
+    }
+  }
+}

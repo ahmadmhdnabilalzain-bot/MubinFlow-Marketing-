@@ -1,0 +1,228 @@
+// `release_request`: stores an outward action after the engine has
+// judged it, calls the flagger, and says what the action waits for. It
+// carries nothing out; the action worker does, when the engine says so.
+import {
+  MARKETING_ACTION_CLASSES,
+  type MarketingActionClassId, type MarketingReleaseRequestInput,
+  type MarketingAction,
+} from "@payroll/contract";
+import {
+  marketingAsksPerson, marketingCatalogueEntry, marketingDecideAction,
+  marketingLifecycleRow, type MarketingActionDecision,
+} from "@payroll/engine/marketing";
+import {
+  marketingOk, marketingRefuse, type MarketingStoreOps,
+} from "../ports";
+import { marketingKeyedId } from "./common";
+import { marketingReadView, type MarketingView } from "./orchestrator-facts";
+import { marketingFindDoc, marketingMoveStored } from "./toolhost-moves";
+import {
+  marketingBuildPayload, type MarketingBuilt,
+} from "./toolhost-payload";
+import {
+  marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
+} from "./toolhost-types";
+import { marketingSpendFacts } from "./toolhost-spend";
+import { marketingAttentionHoldOf } from "./toolhost-review";
+import { marketingDocumentReady, marketingStepCalls } from "./toolhost-gate";
+
+type Input = MarketingReleaseRequestInput;
+type Basis = MarketingAction["allowedBy"];
+const HOUR = 3_600_000;
+const iso = (ms: number) => new Date(ms).toISOString();
+
+async function judge(env: MarketingToolEnv, tx: MarketingStoreOps,
+  v: MarketingView, i: Input, b: MarketingBuilt,
+  flags: readonly string[]): Promise<MarketingActionDecision> {
+  const { client, agent } = env.run;
+  const rec = i.standingRelease === undefined ? undefined
+    : await tx.get(client, "standing-release", i.standingRelease);
+  const use = i.standingRelease === undefined ? undefined
+    : await tx.get(client, "standing-usage",
+      `${i.standingRelease}/${v.period}`);
+  const kind = MARKETING_ACTION_CLASSES.find((c) => c.id === i.action)?.kind;
+  const holds = await heldPlatforms(tx, client, b.platform);
+  const attention = await marketingAttentionHoldOf(tx, client, b.item);
+  return marketingDecideAction({ holds,
+    ...(attention ? { attentionHold: true } : {}), action: i.action,
+    agent, client,
+    level: v.level, today: v.today, flags: flags as never,
+    ...(i.amount === undefined ? {} : { amount: i.amount }),
+    ...(rec?.ok ? { record: rec.record } : {}),
+    ...(use?.ok ? { usage: use.record } : {}),
+    ...(b.platform === undefined ? {} : { platform: b.platform as never }),
+    ...(b.item === undefined ? {} : { item: b.item.id }),
+    ...(v.replies === null ? {} : { replies: v.replies }),
+    arabic: b.arabic, arabicCheck: v.arabicCheck,
+    ...(kind === "paid" ? { spend: await marketingSpendFacts(tx, v) }
+      : {}) });
+}
+
+/** The platforms whose account is restricted; when the states cannot be
+ * read, the platform of the action is taken as held. */
+async function heldPlatforms(tx: MarketingStoreOps, client: string,
+  platform: string | undefined) {
+  const l = await tx.list(client, "account-state");
+  const held = l.ok ? l.records.filter((r) => r.record.restricted)
+    .map((r) => r.record.platform)
+    : platform === undefined ? [] : [platform as never];
+  return held;
+}
+
+/** What a held action waits for: the person its class names, where the
+ * class has a person cell; else the basis the class itself allows. */
+function heldBasis(action: string): Basis {
+  const c = MARKETING_ACTION_CLASSES.find((x) => x.id === action);
+  const cells = [c?.level0, c?.level1, c?.level2] as string[];
+  if (cells.includes("person")) {
+    return { by: "awaiting", person: c?.person ?? "client" };
+  }
+  return cells.includes("alone") ? { by: "alone" } : { by: "protective" };
+}
+
+function basisOf(d: MarketingActionDecision, i: Input): Basis {
+  if (d.ok && d.basis === "protective") return { by: "protective" };
+  if (d.ok && d.basis === "standing" && i.standingRelease !== undefined) {
+    return { by: "standing", record: i.standingRelease };
+  }
+  if (d.ok) return { by: "alone" };
+  return heldBasis(i.action);
+}
+
+function actionOf(env: MarketingToolEnv, i: Input, b: MarketingBuilt,
+  d: MarketingActionDecision, id: string, now: number): MarketingAction {
+  const due = i.scheduledFor ?? b.dueAt ?? iso(now);
+  const late = env.opts.notAfterHours ?? 168;
+  return { id, client: env.run.client, classId: i.action,
+    agent: env.run.agent, payload: { type: b.type, ref: b.ref,
+      hash: b.hash }, ...(b.platform === undefined ? {}
+      : { platform: b.platform as never }),
+    ...(b.item === undefined ? {} : { item: b.item }),
+    carriesArabic: b.arabic,
+    ...(i.amount === undefined ? {} : { amount: i.amount }),
+    dueAt: due, notAfter: iso(Date.parse(due) + late * HOUR),
+    idempotencyKey: `rr-${id}`, allowedBy: basisOf(d, i),
+    state: d.ok ? "stored" : "held", attempts: 0 };
+}
+
+async function store(env: MarketingToolEnv, i: Input) {
+  const { ports, run } = env;
+  return ports.store.transaction(run.client, async (tx) => {
+    const v = await marketingReadView(ports, tx, run.client,
+      run.task.period);
+    if (!v.ok) return marketingRefuse("facts-unreadable", v.message);
+    const gate = await gateOf(env, tx, i, v.view);
+    if (gate) return marketingRefuse("gated", gate.message);
+    const p = await marketingBuildPayload(env, tx, i);
+    if (!p.ok) return marketingRefuse("no-payload", p.message);
+    const d = await judge(env, tx, v.view, i, p.built, []);
+    if (!d.ok && !marketingAsksPerson(d.code)) {
+      return marketingRefuse("action-refused", `${d.code}: ${d.message}`);
+    }
+    const id = marketingKeyedId("action", run.client, i.action,
+      p.built.ref, p.built.platform ?? "-",
+      i.scheduledFor ?? p.built.dueAt ?? "asap");
+    const now = await ports.clock.now();
+    const a = actionOf(env, i, p.built, d, id,
+      now.ok ? Date.parse(now.instant) : 0);
+    if (p.built.body !== undefined) {
+      const kept = await tx.create(run.client, "payload", { client:
+        run.client, ref: { type: p.built.type, ref: p.built.ref,
+          hash: p.built.hash }, body: p.built.body });
+      if (!kept.ok && kept.code !== "exists") {
+        return marketingRefuse("store-failed", kept.message);
+      }
+    }
+    const w = await tx.create(run.client, "action", a);
+    if (!w.ok && w.code !== "exists") {
+      return marketingRefuse("store-failed", w.message);
+    }
+    return marketingOk({ id, replay: !w.ok, view: v.view, built: p.built });
+  });
+}
+
+async function gateOf(env: MarketingToolEnv, tx: MarketingStoreOps,
+  i: Input, v: MarketingView) {
+  if (i.ref === undefined) return null;
+  const step = marketingStepCalls(env, i.ref);
+  if (step) return step;
+  const g = await marketingFindDoc(tx, env.run.client, i.ref,
+    env.run.step);
+  if (!g) return marketingToolNo("no-such-document", "none stored");
+  return marketingDocumentReady(env, i.action, g.record,
+    g.record.major ?? v.major);
+}
+
+/** `release_request`: judged, stored, flagged and answered. */
+export async function marketingToolRelease(env: MarketingToolEnv,
+  i: Input): Promise<MarketingToolAnswer> {
+  const { run, ports } = env;
+  if (i.client !== run.client) {
+    return marketingToolNo("other-client", "not the task's client");
+  }
+  const r = await store(env, i);
+  if (!r.ok && r.code === "gated") {
+    return marketingRefuse("refused" as const, r.message);
+  }
+  if (!r.ok) {
+    const code = r.code === "action-refused" ? "action-refused"
+      : r.code === "no-payload" ? "no-payload"
+        : r.code === "facts-unreadable" ? "facts-unreadable"
+          : "store-failed";
+    return marketingToolNo(code, r.message);
+  }
+  const flagged = await env.flagger.flagAction({ client: run.client,
+    action: r.id });
+  const flags = flagged.ok && "flags" in flagged
+    ? flagged.flags.map((f) => f.id as string) : [];
+  if (!flagged.ok) return marketingToolNo("facts-unreadable",
+    "the flags cannot be read");
+  const after = await holdIfFlagged(env, r.id, flags.length > 0);
+  const level = r.view.level;
+  const held = flags.length > 0 || after === "held";
+  return marketingOk({ output: { action: r.id, replay: r.replay,
+    state: after, level,
+    waitsFor: held ? "a-person" : "nothing", flags,
+    shown: await showIfShown(env, i, r.id) } });
+}
+
+/** A flagged action that was stored is held: a person decides it. */
+async function holdIfFlagged(env: MarketingToolEnv, id: string,
+  flagged: boolean): Promise<string> {
+  const { store } = env.ports;
+  const a = await store.get(env.run.client, "action", id);
+  if (!a.ok) return "stored";
+  if (!flagged || a.record.state !== "stored") return a.record.state;
+  const next = { ...a.record, state: "held" as const,
+    allowedBy: heldBasis(a.record.classId) };
+  const w = await store.replace(env.run.client, "action", next, a.version);
+  return w.ok ? "held" : a.record.state;
+}
+
+async function showIfShown(env: MarketingToolEnv, i: Input,
+  id: string): Promise<boolean> {
+  const c = MARKETING_ACTION_CLASSES.find((x) => x.id === i.action);
+  const ref = i.ref;
+  if (c?.kind !== "shown-to-client" || ref === undefined) return false;
+  const row = marketingLifecycleRow(ref.artifact);
+  const e = marketingCatalogueEntry(ref.artifact);
+  if (row?.releasedBy !== "show" || e?.producer !== env.run.agent) {
+    return false;
+  }
+  const day = await env.ports.clock.localDate();
+  const v = await marketingReadView(env.ports, env.ports.store,
+    env.run.client, env.run.task.period);
+  if (!day.ok || !v.ok) return false;
+  const owner = await env.ports.store.get(env.run.client, "switch",
+    env.run.client);
+  if (owner.ok) {
+    await env.ports.notify.put(env.run.client, { to: { kind: "user",
+      userId: owner.record.changedBy.userId, role: "client-owner" },
+    kind: "to-read", refersTo: [id], idempotencyKey: `show-${id}` });
+  }
+  const m = await marketingMoveStored(env, ref, { kind: "show",
+    by: env.run.agent, date: day.date, level: v.view.level });
+  return m.ok;
+}
+
+export type { MarketingActionClassId };

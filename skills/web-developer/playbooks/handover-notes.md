@@ -1,0 +1,50 @@
+# Playbook: hand-over notes
+
+Verified: 2026-12-06
+
+**Trigger**: any build finishes, a site changes hands, or the client's
+own staff will make edits.
+**Inputs**: the build file, the `qa-report`, access list.
+**Output**: a single page of notes the client's staff can follow without
+you, attached to the `landing-page-build`.
+
+## Steps
+
+1. **Write for the reader.** Name the person (Faisal at Sahaab, Mariam at
+   Daleel) and what they must do, in plain words, English and Arabic
+   if they read Arabic. Done when a person who did not build the page
+   can follow each task.
+2. **Include these sections:**
+   1. What was built and where it lives (URLs, hosting, platform,
+      versions).
+   2. Who owns what: domain, DNS, hosting, tag manager, analytics,
+      each ad pixel, CRM; with renewal dates.
+   3. How to change common things: text, phone number, price, image,
+      form recipient; each with steps and a picture or short video.
+   4. What not to touch: plugin settings, theme files, tag manager.
+   5. How leads flow: form to CRM to notification; what happens when it
+      fails; who gets alerted.
+   6. How to check it works in two minutes: submit the form, see the
+      lead, see the event.
+   7. Backups and restore: where, how often, the restore steps.
+   8. Updates: who does them and when.
+   9. Tracking: events, where to see them, how to test.
+   10. Known limits and open items.
+   11. Support: how to ask for help and the expected reply time.
+3. **Test the notes** by following them yourself on staging from
+   the top. Done when every step works as written.
+4. **Hand over** in a call or message; confirm the client has the
+   logins in their own password manager (never in the notes
+   themselves or in chat).
+
+## Rules
+
+- No secrets, tokens or passwords in notes. Name where they are kept.
+- Date the notes and update them after every change.
+- One page for staff; technical detail goes in a linked appendix.
+
+## Failure modes
+
+- Notes written for developers: staff cannot use them.
+- Notes that omit renewal dates, so the domain or certificate lapses.
+- Credentials shared in a chat thread.

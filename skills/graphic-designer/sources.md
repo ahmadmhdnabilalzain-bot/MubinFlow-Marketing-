@@ -1,0 +1,561 @@
+# Sources
+
+Every source used in this pack. Tags in the pack are source ids.
+
+## S1
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2024-12-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: contrast ratios, non-text contrast, alt text, pause rule, flashes,
+  text spacing
+## S7
+- title: Offset printing colour standards: ICC profiles
+- publisher: ECI
+- url: https://eci.org/doku.php_id=en_colorstandards_offset.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ISO Coated v2 and PSO Coated v3 profiles
+## S9
+- title: Image file type and format guide
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types
+- published: 2026-11-05
+- retrieved: 2026-12-06
+- tier: S
+- supports: when to use JPEG, PNG, WebP, AVIF, SVG, GIF
+## S10
+- title: AVIF image format support
+- publisher: Can I use
+- url: https://caniuse.com/avif
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: AVIF browser support share
+## S12
+- title: Largest Contentful Paint (LCP)
+- publisher: web.dev
+- url: https://web.dev/articles/lcp
+- published: 2025-09-04
+- retrieved: 2026-12-06
+- tier: P
+- supports: LCP good, needs improvement and poor thresholds
+## S13
+- title: PDF/X family of formats
+- publisher: Library of Congress
+- url: https://www.loc.gov/preservation/digital/formats/fdd/fdd000124.shtml
+- published: 2024-05-09
+- retrieved: 2026-12-06
+- tier: S
+- supports: PDF/X-1a and PDF/X-4 differences
+## S15
+- title: Large format printing file requirements
+- publisher: Mack Media
+- url: https://www.mackmedia.ca/post/large-format-printing-file-requirements-resolution-bleed-scale-and-file-types-a-practical-guide
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: large-format resolution by viewing distance
+## S17
+- title: Artwork guide
+- publisher: Inkwell Printing
+- url: https://inkwell-printing.co.uk/artwork-guide/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: 3 mm bleed, 5 mm safe margin, 300 dpi
+## S18
+- title: Flyer printing artwork requirements
+- publisher: PrintOnline.ae
+- url: https://www.printonline.ae/flyer-offer.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: UAE printer: CMYK, 3 mm bleed, 5 mm safe, 300 dpi
+## S19
+- title: Design Tokens Format Module 2025.10
+- publisher: Design Tokens Community Group
+- url: https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/
+- published: 2025-10-28
+- retrieved: 2026-12-06
+- tier: P
+- supports: token types and stability of the format
+## S20
+- title: Arabic Layout Requirements
+- publisher: W3C Internationalization Working Group
+- url: https://www.w3.org/TR/alreq/
+- published: 2025-10-02
+- retrieved: 2026-12-06
+- tier: P
+- supports: kashida and tatweel, numeral sets, justification
+## S21
+- title: Unicode Bidirectional Algorithm (UAX #9)
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr9/
+- published: 2026-09-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: isolates, number handling in right-to-left text
+## S22
+- title: Structural markup and right-to-left text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-dir
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: dir attribute, dir=auto limits
+## S23
+- title: Material Design: Bidirectionality
+- publisher: Google Material Design
+- url: https://m2.material.io/design/usability/bidirectionality.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: what mirrors and what does not in right-to-left
+## S25
+- title: Google Fonts FAQ
+- publisher: Google Fonts
+- url: https://fonts.google.com/faq
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: open licence, commercial use
+## S26
+- title: Adobe Fonts: font licensing
+- publisher: Adobe
+- url: https://helpx.adobe.com/fonts/web/font-licensing/font-licensing.html
+- published: 2026-03-27
+- retrieved: 2026-12-06
+- tier: P
+- supports: client work, app embedding and server limits
+## S29
+- title: UAE Design System: typography
+- publisher: TDRA UAE Design System
+- url: https://designsystem.gov.ae/guidelines/typography
+- published: 2025-07-17
+- retrieved: 2026-12-06
+- tier: P
+- supports: Arabic typefaces and type scale of a government system
+## S30
+- title: C2PA: an open technical standard for content provenance
+- publisher: C2PA
+- url: https://c2pa.org/
+- published: 2026-01-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: Content Credentials provenance standard
+## S32
+- title: Adobe Generative AI user guidelines
+- publisher: Adobe
+- url: https://www.adobe.com/legal/licenses-terms/adobe-gen-ai-user-guidelines.html
+- published: 2026-05-15
+- retrieved: 2026-12-06
+- tier: P
+- supports: users must not remove Content Credentials
+## S33
+- title: About AI info labels on ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1010479435004531
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Meta ad AI labels and disclosure cases
+## S35
+- title: AI labels for ads
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/17257106?hl=en
+- published: 2026-07-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: Google Ads AI label setting and auto-labelling
+## S37
+- title: Copyright and Artificial Intelligence, Part 2: Copyrightability
+- publisher: U.S. Copyright Office
+- url: https://www.copyright.gov/newsnet/2025/1060.html
+- published: 2025-01-29
+- retrieved: 2026-12-06
+- tier: P
+- supports: prompts alone do not give authorship
+## S38
+- title: United Arab Emirates Federal Decree-Law 38 of 2021 on copyright
+- publisher: WIPO Lex
+- url: https://www.wipo.int/wipolex/en/legislation/details/21365
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: UAE copyright law dates and status
+## S39
+- title: Adobe Firefly legal FAQs for enterprise customers
+- publisher: Adobe
+- url: https://www.adobe.com/cc-shared/assets/pdf/enterprise/firefly-legal-faqs-enterprise-customers-2024-06-11.pdf
+- published: 2024-06-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: Firefly indemnity conditions and exclusions
+## S42
+- title: UAE Media Council advertising guide
+- publisher: National Media Council via u.ae
+- url: https://assets.u.ae/api/public/content/895e103ca19241ba9cf15cbad70e86de?v=4ee13341
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: advertising content standards on religion, emblems, morality
+## S43
+- title: Adobe Stock additional terms
+- publisher: Adobe
+- url: https://wwwimages2.adobe.com/content/dam/cc/en/legal/servicetou/Stock-Additional-Terms_en_US_20240617.pdf
+- published: 2024-06-17
+- retrieved: 2026-12-06
+- tier: P
+- supports: Standard, Enhanced and Extended licence limits
+## S45
+- title: Create design export job
+- publisher: Canva Developers
+- url: https://www.canva.dev/docs/apps/rest-apis/reference/exports/create-design-export-job/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Canva export formats, options and rate limits
+## S47
+- title: Figma REST API: file endpoints (images)
+- publisher: Figma Developers
+- url: https://developers.figma.com/docs/rest-api/file-endpoints/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: image export formats, scale and size limits
+## S50
+- title: Photoshop API
+- publisher: Adobe Developer
+- url: https://developer.adobe.com/firefly-services/docs/photoshop/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Photoshop API v2 capabilities
+## S51
+- title: Firefly API
+- publisher: Adobe Developer
+- url: https://developer.adobe.com/firefly-services/docs/firefly-api/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Firefly generation, custom models, seed in response
+## S53
+- title: sharp: output options
+- publisher: sharp documentation
+- url: https://sharp.pixelplumbing.com/api-output
+- published: 2026-11-28
+- retrieved: 2026-12-06
+- tier: P
+- supports: image conversion quality options in Node
+## S58
+- title: Image generation guide
+- publisher: OpenAI Platform
+- url: https://platform.openai.com/docs/guides/image-generation
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: OpenAI image sizes, formats, transparency, references
+## S59
+- title: Image generation with Gemini
+- publisher: Google AI for Developers
+- url: https://ai.google.dev/gemini-api/docs/image-generation
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Gemini image sizes, reference images, SynthID
+## S61
+- title: Uploaded display ad specifications
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722096
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: image ad weight, animation length, HTML5 limits
+## S63
+- title: New Ad Portfolio: lightweight ad guide
+- publisher: IAB Tech Lab
+- url: https://www.iab.com/wp-content/uploads/2019/04/IABNewAdPortfolio_Lightweight_AdGuide.pdf
+- published: 2019-04
+- retrieved: 2026-12-06
+- tier: P
+- supports: banner file request and weight guidance
+## S2
+- title: WCAG 3.0 Working Draft
+- publisher: W3C
+- url: https://www.w3.org/TR/wcag-3.0/
+- published: 2026-09-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: WCAG 3 is a draft; contrast algorithm undetermined
+## S3
+- title: sRGB profiles registry
+- publisher: International Color Consortium
+- url: https://registry.color.org/rgb-registry/srgbprofiles
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: available sRGB profile versions
+## S4
+- title: CSS color() function
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color
+- published: 2026-10-08
+- retrieved: 2026-12-06
+- tier: S
+- supports: Display P3 in CSS, gamut detection
+## S5
+- title: Wide gamut color in CSS with Display P3
+- publisher: WebKit blog
+- url: https://webkit.org/blog/10042/wide-gamut-color-in-css-with-display-p3/
+- published: 2020-03-02
+- retrieved: 2026-12-06
+- tier: S
+- supports: Display P3 larger than sRGB; hex is sRGB
+## S6
+- title: FOGRA39 characterisation data
+- publisher: International Color Consortium
+- url: https://registry.color.org/cmyk-registry/fogra39
+- published: 2006-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: coated offset print characterisation
+## S8
+- title: SWOP2006 Coated3 v2 profile
+- publisher: ICC registry
+- url: https://registry.color.org/profile-registry/SWOP2006_Coated3v2
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: US web offset profile, total ink 300%
+## S11
+- title: WebP image format support
+- publisher: Can I use
+- url: https://caniuse.com/webp
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: WebP browser support share
+## S14
+- title: Print-ready file setup guide
+- publisher: AlphaGraphics
+- url: https://www.alphagraphics.com/us/utah/american-fork/blog/the-complete-guide-to-print-ready-file-setup-bleed-resolution-color-mode-and-trim-explained/
+- published: 2026-05-07
+- retrieved: 2026-12-06
+- tier: X
+- supports: bleed, safe area, resolution by product
+## S16
+- title: File prep for large format
+- publisher: IW Banner
+- url: https://iwbanner.com/blog/file-prep-large-format/
+- published: 2026-04-26
+- retrieved: 2026-12-06
+- tier: X
+- supports: large-format resolution, bleed, safe margin
+## S24
+- title: Human Interface Guidelines: Right to left
+- publisher: Apple
+- url: https://developer.apple.com/design/human-interface-guidelines/right-to-left
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: paragraph alignment, numerals not reversed
+## S27
+- title: Developing OpenType fonts for Arabic script
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/typography/script-development/arabic
+- published: 2022-06-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: Arabic OpenType feature order
+## S31
+- title: Content Credentials in Adobe Firefly
+- publisher: Adobe
+- url: https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/content-credentials-overview.html
+- published: 2026-08-25
+- retrieved: 2026-12-06
+- tier: P
+- supports: Firefly applies credentials to fully generated assets
+## S34
+- title: Disclosing use of altered or synthetic content
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/14328491
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: when creators must disclose realistic AI content
+## S36
+- title: Partnering with industry to advance AI transparency
+- publisher: TikTok Newsroom
+- url: https://newsroom.tiktok.com/en-us/partnering-with-our-industry-to-advance-ai-transparency-and-literacy
+- published: 2024-05-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: TikTok reads C2PA and labels realistic AI content
+## S40
+- title: OpenAI Terms of Use
+- publisher: OpenAI
+- url: https://openai.com/policies/terms-of-use/
+- published: 2026-01-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: output ownership, no user indemnity
+## S41
+- title: Stability AI licence
+- publisher: Stability AI
+- url: https://stability.ai/license
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: community licence revenue threshold
+## S44
+- title: Create design autofill job
+- publisher: Canva Developers
+- url: https://www.canva.dev/docs/apps/rest-apis/reference/autofills/create-design-autofill-job/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: autofill from brand templates, plans, rate limit
+## S46
+- title: Create design resize job
+- publisher: Canva Developers
+- url: https://www.canva.dev/docs/apps/rest-apis/reference/resizes/create-design-resize-job/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Canva resize limits and plan requirement
+## S48
+- title: Figma REST API: variables endpoints
+- publisher: Figma Developers
+- url: https://developers.figma.com/docs/rest-api/variables-endpoints/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: variables API plan requirement
+## S49
+- title: Figma REST API: rate limits
+- publisher: Figma Developers
+- url: https://developers.figma.com/docs/rest-api/rate-limits/
+- published: 2025-11-17
+- retrieved: 2026-12-06
+- tier: P
+- supports: Figma API rate limit tiers
+## S52
+- title: InDesign UXP
+- publisher: Adobe Developer
+- url: https://developer.adobe.com/indesign/uxp/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: InDesign scripting through UXP
+## S54
+- title: ImageMagick command-line options
+- publisher: ImageMagick
+- url: https://imagemagick.org/command-line-options/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: quality, strip and resize options
+## S55
+- title: cwebp
+- publisher: Google WebP documentation
+- url: https://developers.google.com/speed/webp/docs/cwebp
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: WebP encoder quality flags
+## S56
+- title: avifenc manual
+- publisher: libavif project
+- url: https://raw.githubusercontent.com/AOMediaCodec/libavif/main/doc/avifenc.1.md
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: AVIF encoder quality and speed flags
+## S57
+- title: gifski readme
+- publisher: gifski project
+- url: https://raw.githubusercontent.com/ImageOptim/gifski/main/README.md
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: GIF encoding quality options
+## S60
+- title: Stable Image Ultra API reference
+- publisher: Stability AI
+- url: https://docs.stability.ai/api-reference/generate/stable-image-ultra.md
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Stability seed, aspect ratios, rate limit
+## S62
+- title: Responsive display ad specifications
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7005917
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: responsive display image and logo sizes
+## S64
+- title: App Store product page: screenshots
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/product-page/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: screenshots from the app's own UI, up to 10, first one to
+  three shown in search results, Dark Mode screenshot suggestion
+## S65
+- title: Apple Design Resources: product bezels
+- publisher: Apple Developer
+- url: https://developer.apple.com/design/resources/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Apple publishes product bezels with its design resources
+## S66
+- title: Add preview assets to showcase your app
+- publisher: Google Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/9866151
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Play listing feature graphic, screenshots, videos; Google
+  licence to use listing assets for promotion
+## S67
+- title: TIFF, Revision 6.0: format description
+- publisher: Library of Congress, Digital Formats
+- url: https://www.loc.gov/preservation/digital/formats/fdd/fdd000022.shtml
+- published: 2024-05-06
+- retrieved: 2026-12-06
+- tier: S
+- supports: TIFF as a wrapper for raster encodings; 4 GB size limit
+## S68
+- title: Thumbnail and title tips
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/12340300
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: viewers see thumbnail and title first; titles must be
+  accurate; thumbnail audience guidance
+## S69
+- title: Responsive images
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: art direction against resolution switching with picture,
+  srcset and sizes
+## S70
+- title: font-family
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-family
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: include a generic family in every font stack

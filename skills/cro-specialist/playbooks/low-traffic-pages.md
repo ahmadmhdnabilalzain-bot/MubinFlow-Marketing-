@@ -1,0 +1,84 @@
+# Playbook: improve a page with too little traffic to test
+
+Trigger: the sample-size check says more than 8 weeks. This is the
+common case for UAE small businesses: do not skip it. Output: a
+change plan with a measured before-and-after, in a `cro-audit` or a
+`landing-page-spec`. Effort: 1 to 2 days.
+
+## Why not test
+
+At a 3% baseline a +20% change needs about 13,900 visitors per arm;
++50% about 2,500 (computed with the formula in
+[test statistics](../frameworks/test-statistics.md)). A page with
+2,000 visitors a month cannot detect a 20% change in under a year.
+Low significance levels give quicker answers but more false winners
+[S77].
+
+## Inputs
+
+`performance-report` for traffic and conversions, `optimisation-plan`,
+`landing-page-build`, `qa-report` for the page, the client's call and
+chat notes.
+
+## Steps
+
+1. Run the sample-size check and record it. Done when the plan
+   states the weeks needed and that it is out of range.
+2. Choose the best available evidence instead:
+   - qualitative: five to six user tests per audience group, recordings
+     of 20 sessions, transcripts, a survey ([user research](user-research.md));
+   - heuristic check against the [audit lenses](cro-audit.md);
+   - competitor and review mining.
+3. Make bigger changes, bundled, grounded in evidence: a rebuilt first
+   screen, a shorter form with WhatsApp, price shown. Big changes
+   give larger effects that can be seen [S77].
+4. Use a nearer metric where it is linked to revenue: click to
+   WhatsApp, form start, call tap. Check the link in the client's own
+   data before relying on it [S77].
+5. Measure before and after with controls:
+   - run the "after" for at least four weeks and two full weekly
+     cycles;
+   - record campaign, season and price changes in both periods;
+   - compare with a control: another page or the same page's
+     non-changed traffic source;
+   - state clearly that it is not an experiment [S78].
+6. Use sequential monitoring for harm only: stop and roll back if
+   the weekly rate is below the lowest of the last 8 weekly rates for
+   two weeks running [judgment: two weeks avoids acting on one bad
+   week].
+7. Pool traffic where there is something to pool: on a site with
+   several pages, change a site-wide element (header, footer, sticky
+   bar) so every page contributes visitors [S77]. A one-page client
+   has nothing to pool; instead use the longest practical window,
+   the nearest linked micro conversion, qualitative tests, and one
+   large change, and accept a directional answer.
+8. Increase traffic to the page only if the economics work and the
+   ppc-specialist agrees; buying traffic to reach test sample is
+   rarely worth it.
+9. Record the learning with its evidence grade (B or C) in the learning
+   log ([roll-out](rollout-and-learning.md)).
+
+## Decision points
+
+- Change is cheap and well supported: just ship it.
+- Change is risky (price, claim): get feedback from target users
+  and the client's named signer; ship to a share of traffic through a
+  second URL used by one campaign if possible.
+- Before and after shows a gain smaller than the normal week-to-week
+  swing: report "no detectable change"; do not claim.
+
+## Worked case
+
+See [Tharwa example](../examples/low-traffic-plan-tharwa-advisory.md).
+
+## Failure modes
+
+- Calling a before-and-after a win without a control or season
+  check.
+- Running a test anyway and reading a noisy result.
+- Making many small tweaks that cannot be told apart.
+
+## What to check first
+
+Whether traffic is split across too many near-duplicate pages;
+consolidating them lifts total volume per page.

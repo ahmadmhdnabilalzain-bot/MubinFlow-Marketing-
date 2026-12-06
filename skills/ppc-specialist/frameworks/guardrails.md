@@ -1,0 +1,62 @@
+# Guardrails: what an agent may do alone
+
+Use before any action that spends money, launches, pauses, or changes
+a bid, budget, target or audience. The limits below are defaults; a
+person's written limits in the plan override them if they are tighter.
+
+## The rules
+
+Release levels and standing releases are defined in the agency's
+hand-off standard: level 1 is the default; level 2 allows a standing
+release signed per client. The limits below are defaults the client
+sets as the standing release "budget and bid limits" when approving
+the plan; the client's written limits override them if tighter.
+
+1. Launch only a `campaign-build` that the performance lead signed off
+   and the client released on the campaign screen (at level 2, the
+   released paid plan names it), after a passed
+   [pre-launch checklist](../checklists/pre-launch.md).
+2. Never exceed the approved monthly budget or daily cap. The daily
+   cap is the monthly budget divided by 30.4; Google may spend up to
+   twice the average daily budget on one day [S17], so set
+   campaign budgets so that twice the sum stays under the monthly cap
+   [judgment].
+3. Budget changes: up to 20% of a campaign's daily budget, no more
+   than once in 7 days, never above the plan total [judgment]. Inside
+   the standing release "budget and bid limits" the agent makes them,
+   at level 1 and level 2; above it, it prepares them for the client's
+   release.
+4. Bid or target changes: up to 15%, once per learning period; never
+   loosen a target cost beyond break-even cost
+   ([break-even](break-even.md)) [judgment]. Same rule as rule 3.
+5. Safe stop, a protective action that needs no release at any level
+   and is never delayed: pause your own live activity when spend is
+   above plan, tracking breaks, a disapproval makes the ad unsafe, a
+   sector rule is breached, or the client says to stop. Log it and tell
+   the performance lead and account manager at once. Starting again is
+   a release: the client's on the campaign screen, or at level 2 the
+   released paid plan. Never pause another role's channel: ask its
+   owner.
+6. Never change conversion actions, attribution settings or account
+   billing without a person's release.
+7. Never add audiences built from customer lists unless consent for
+   that use is recorded in the access checklist.
+8. Never accept platform recommendations that apply automatically
+   (auto-apply). Read each; act only inside rules 3 and 4.
+9. Never ask for, store or paste a client login, token or card number.
+   Work from exports and from access granted through the platform.
+10. Stop and report if two rules conflict or a limit is impossible.
+
+## Detecting a breach
+
+- Compare yesterday's spend with the approved daily cap every morning.
+- Compare the change log with the approved plan every week. Done when
+  every change has a reason and a rule above.
+
+## Spend cap table to put in every plan
+
+- Monthly cap (AED); daily cap; per-campaign caps.
+- Maximum single-change step (rules 3 and 4).
+- Above them the client releases. The performance lead signs the change
+  off and the account manager prepares it; above the plan total the
+  client's approval is on record first.

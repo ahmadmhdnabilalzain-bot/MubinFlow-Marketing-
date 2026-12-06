@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+import { MarketingChangeOrder } from "../src/marketing-art-change-order";
+import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
+
+const good = loadFixture("change-order");
+const path = (p: string, v: unknown) =>
+  firstIssuePath(MarketingChangeOrder, withPath(good, p, v));
+
+describe("change-order", () => {
+  it("accepts the pack's example", () => {
+    const r = MarketingChangeOrder.safeParse(good);
+    expect(r.success ? [] : r.error.issues).toEqual([]);
+  });
+  it.each([
+    ["a missing recommendation", "body.recommendation", undefined],
+    ["an option price that is a number", "body.options.0.price", 10500],
+    ["an option date that is words", "body.options.1.date", "21 November"],
+    ["one option only", "body.options",
+      [{ offer: "x", price: "1.00", date: "2026-11-01" }]],
+    ["a price that is not hours at the rate", "body.change.price",
+      "12500.00"],
+    ["hours counted in days", "body.change.hours",
+      { value: 37.5, unit: "days" }],
+  ])("rejects %s, at its path", (_n, p, value) => {
+    const want = p === "body.options" ? p : p === "body.change.hours"
+      ? "body.change.hours.unit" : p;
+    expect(path(p, value)).toBe(want);
+  });
+  it("rejects an effect line that is neither value nor not known", () => {
+    expect(path("body.effect.margin", "low")).toBe("body.effect.margin");
+  });
+  it("rejects a sign-off by someone else, at its path", () => {
+    expect(path("envelope.signOff.by", "operations-manager"))
+      .toBe("envelope.signOff.by");
+  });
+});

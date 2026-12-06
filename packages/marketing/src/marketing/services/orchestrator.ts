@@ -1,0 +1,93 @@
+// The orchestrator: for one client and period it reads the facts, asks
+// the engine for the open steps, makes one task for each step an agent
+// takes and runs the agent through the Runner with the tool host. It
+// stops at every step that waits for a person. It holds no rule.
+import { MarketingClientId, MarketingPeriod } from "@payroll/contract";
+import type { MarketingStep } from "@payroll/engine/marketing";
+import { z } from "zod";
+import {
+  marketingRefuse, type MarketingPorts, type MarketingRunCapability,
+} from "../ports";
+import {
+  marketingDoor, marketingRefuseInternal, marketingSafely,
+} from "./common";
+import type { MarketingMeter } from "./meter";
+import { marketingWalk, type MarketingWalkEnv } from "./orchestrator-walk";
+import type { MarketingToolHostFactory } from "./toolhost";
+
+/** Why the orchestrator refused. */
+export type MarketingOrchestratorCode =
+  | "bad-input" | "card-number-refused" | "facts-unreadable"
+  | "store-failed" | "internal-error";
+
+/** The ports the orchestrator is built over, and nothing else. */
+export type MarketingOrchestratorPorts = Pick<MarketingPorts,
+  "store" | "clock" | "audit" | "notify" | "runner">;
+
+/** What it is given besides ports. */
+export type MarketingOrchestratorDeps = {
+  run: MarketingRunCapability;
+  tools: MarketingToolHostFactory;
+  meter: Pick<MarketingMeter, "mayAttempt" | "recordCost">;
+};
+
+/** Its own choices. */
+export type MarketingOrchestratorOptions = {
+  /** Who holds the run lease; a fresh id if unset. */
+  owner?: string;
+  /** Most runs for one client and period; 100 if unset. */
+  maxRuns?: number; leaseSeconds?: number;
+  /** Times a failed run is tried again; 1 if unset. */
+  retries?: number;
+  /** Which of the steps open now to take first; the first if unset. */
+  order?: (steps: readonly MarketingStep[]) => MarketingStep[];
+  /** Most steps of agents run side by side; 4 if unset, 1 for one at
+   * a time. Steps on one piece never run side by side. */
+  parallel?: number;
+};
+
+/** What one walk did. */
+export type MarketingWalk = {
+  skipped: boolean;
+  ran: { task: string; step: string; artifact: string; agent: string;
+    state: string; batch?: number; startedAt?: string;
+    endedAt?: string }[];
+  stopped: { task: string; why: string }[];
+  waiting: MarketingStep[]; boundReached: boolean;
+  /** Pieces the expert could not approve for the client, and why. */
+  held?: { artifact: string; version: number; key?: string | undefined;
+    why: string }[];
+};
+
+const In = z.object({ client: MarketingClientId, period: MarketingPeriod });
+
+/** Makes the orchestrator over the ports it needs. */
+export function marketingOrchestrator(ports: MarketingOrchestratorPorts,
+  deps: MarketingOrchestratorDeps,
+  options: MarketingOrchestratorOptions = {}) {
+  let env: MarketingWalkEnv;
+  try {
+    // Read once, so a getter that throws or changes cannot reach a walk.
+    env = { ports, deps: { ...deps }, options: { ...options },
+      owner: options.owner ?? crypto.randomUUID() };
+  } catch {
+    return { runClient: async (_input: unknown) => marketingRefuse(
+      "internal-error" as const, "the options cannot be read") };
+  }
+  return {
+    /** Walks one client and period until every step open waits for a
+     * person, or is stopped; a client another orchestrator holds is
+     * skipped. */
+    runClient: async (input: unknown) => {
+      return marketingSafely(async () => {
+        const p = marketingDoor(In, input);
+        if (!p.ok) return p;
+        return marketingWalk(env, p.value.client, p.value.period);
+      }, marketingRefuseInternal);
+    },
+  };
+}
+
+/** The orchestrator as made. */
+export type MarketingOrchestrator =
+  ReturnType<typeof marketingOrchestrator>;

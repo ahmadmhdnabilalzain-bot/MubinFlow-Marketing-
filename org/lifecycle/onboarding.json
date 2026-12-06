@@ -1,0 +1,63 @@
+{
+  "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
+  "stage": "onboarding",
+  "order": [
+    "proposal",
+    "client-brief",
+    "access-checklist",
+    "onboarding-pack",
+    "arabic-brand-sheet",
+    "resource-confirmation"
+  ],
+  "artifacts": {
+    "proposal": {
+      "needs": [],
+      "cadence": "once",
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person"
+    },
+    "client-brief": {
+      "needs": [{ "artifact": "proposal", "status": "draft" }],
+      "cadence": "once",
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person"
+    },
+    "access-checklist": {
+      "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": true,
+      "releasedBy": "person"
+    },
+    "onboarding-pack": {
+      "needs": [
+        { "artifact": "client-brief", "status": "signed-off" },
+        { "artifact": "access-checklist", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": true,
+      "releasedBy": "person"
+    },
+    "arabic-brand-sheet": {
+      "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
+      "cadence": "once",
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person"
+    },
+    "resource-confirmation": {
+      "needs": [
+        { "artifact": "proposal", "status": "draft" },
+        { "artifact": "client-brief", "status": "signed-off" },
+        { "artifact": "access-checklist", "status": "signed-off" },
+        { "artifact": "onboarding-pack", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false
+    }
+  }
+}

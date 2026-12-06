@@ -1,0 +1,59 @@
+# Pre-handoff checklist
+
+Run before sending a build to the operations-manager. Every item
+passes or fails on evidence; link the evidence in the `qa-report`.
+
+## Inputs and scope
+- [ ] Spec, copy and design versions are named in the build file.
+- [ ] Every gap found was answered by its owner; none filled by you.
+- [ ] Claims, prices and regulated wording equal the approved text.
+
+## Build
+- [ ] One `h1`; headings in order; landmarks present.
+- [ ] `lang` and `dir` set on each language version.
+- [ ] No horizontal scroll at 320, 375, 768 and 1280 px.
+- [ ] Logical CSS properties used; no hard-coded left or right in
+      rules that should mirror.
+- [ ] Images have dimensions, alt text (or empty for decoration) and
+      responsive sources; the LCP image is not lazy loaded.
+- [ ] Fonts are WOFF2, subset, with `font-display` set.
+
+## Performance
+- [ ] Budget written in the build file; every line within budget or
+      accepted in writing.
+- [ ] Lab LCP 2.5 s or less, INP 200 ms or less (or blocking time
+      within norm), CLS 0.1 or less, on throttled mobile.
+
+## Accessibility
+- [ ] Automated scan clean for the six common failure types.
+- [ ] Whole page usable by keyboard; focus visible and not hidden.
+- [ ] Contrast 4.5:1 text, 3:1 large text and controls.
+- [ ] Targets at least 24 by 24 CSS px; form labels visible.
+
+## Form and leads
+- [ ] Test lead reached the CRM with owner, source and all hidden
+      fields; notification arrived under one minute.
+- [ ] Phone numbers stored in one format from three typed forms.
+- [ ] Spam test rejected; Arabic names accepted.
+- [ ] A forced CRM failure kept the submission.
+
+## Tracking and consent
+- [ ] Each plan event fires once per action (preview and debug view).
+- [ ] With consent denied, no ad or analytics event fires.
+- [ ] Reloading the thank-you page does not fire the conversion again.
+- [ ] Platform helper tools show each event; dedup IDs match.
+- [ ] Container version named; no second container or duplicate pixel.
+
+## Search basics
+- [ ] Title, description, canonical, robots as specified.
+- [ ] hreflang pairs reciprocal; sitemap and redirects tested.
+
+## Security
+- [ ] HTTPS only, no mixed content; headers as agreed.
+- [ ] No secrets in source; script register updated.
+
+## Release
+- [ ] Restore point taken; rollback steps and time written.
+- [ ] Release slot proposed to the person who releases; smoke test steps listed.
+- [ ] Hand-over notes followed once from the top and attached.
+- [ ] `qa-report` complete with evidence for each line.

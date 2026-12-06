@@ -1,0 +1,105 @@
+# Playbook: landing page and website copy
+
+## Trigger
+
+A `landing-page-spec` (from the CRO Specialist) or a site build needs
+page copy. Inputs: `landing-page-spec` (sections, goal, traffic
+source), `cro-audit` (what to fix on an existing page),
+`creative-brief`, `creative-direction`, voice guide, proofs the client holds,
+`keyword-map` and `seo-change-set` for organic pages, the ad copy that feeds the
+page.
+
+## Steps
+
+1. **Read the spec and the traffic.** Which ad or search query lands
+   here; the stage ([awareness stages](../frameworks/awareness-stages.md));
+   the one conversion. Done when the stage and action are written in
+   the header.
+2. **Write the message hierarchy before any copy**: the promise in one
+   sentence; three reasons to believe; the biggest objection; the
+   risk reducer. Done when each reason has a proof from the claims
+   log ([specificity and proof](../frameworks/specificity-proof-claims.md)).
+3. **Write the first screen.** Headline that repeats the ad's promise
+   in the ad's words; sub-headline with the mechanism or who it is
+   for; primary CTA; one trust cue (rating with count and date, licence,
+   years). Done when a visitor from the ad confirms they are in the
+   right place in under five seconds [judgment].
+4. **Write sections in the spec's order**: problem or situation (if
+   stage 2), how it works in three steps, proof (reviews, numbers,
+   named credentials), offer detail and price logic, objections as FAQ,
+   final CTA. Use [copy structures](../frameworks/copy-structures.md)
+   per section, not for the whole page.
+5. **Write objection answers in the customer's words**: price, trust,
+   time, "what if it goes wrong". Pull them from
+   [voice of customer](../frameworks/voice-of-customer.md). Done
+   when the five most frequent objections each have an answer.
+6. **CTA and microcopy**: repeat the same CTA label after each proof
+   block; write form labels, helper text, errors and the
+   confirmation message
+    ([microcopy](../frameworks/readability-scanning-microcopy.md)).
+   Done when the thank-you message states what happens next and when.
+7. **Search layer** for organic pages: title, description, h1, subheads
+   from the `keyword-map`, per
+   [search and AI answers](../frameworks/writing-for-search-and-ai.md).
+8. **Bilingual pages**: write each language as its own page with its
+   own URL and the language switcher text in each language. Arabic
+   pages are mirrored in layout; give the designer the reading order
+   ([Arabic craft](../frameworks/arabic-craft.md)).
+9. **Policy pass** and claims log; sector rules (healthcare approvals,
+   tax accuracy dates) in the checklist.
+10. **Annotate for the designer and developer**: character counts per
+    block, what may wrap, what must stay together, link purposes,
+    the language attribute for each language section.
+
+## Trust details for the UAE
+
+Put cash on delivery (if offered), the delivery promise with its
+conditions, returns, and the licence number or registration where the
+sector requires one near the first CTA and in the footer. Delivery and
+returns wording follows `delivery-returns.md` and price wording
+`pricing-promotions.md` in the [ecommerce](../../ecommerce/SKILL.md)
+pack; language, direction and structure notes go to the Web Developer with
+the `copy-deliverable`. Licence
+numbers must be as the client's regulator issued them.
+
+## Decision points
+
+- **Long or short page**: long when price is high, risk is high or
+  the stage is 1 to 3 (clinic programmes, annual contracts); short
+  for low-risk, high-intent (callback form). [judgment]
+- **Price on the page**: show a range or "from" when price is the
+  top objection and ops can honour it; otherwise explain how pricing
+  is set and how to get one.
+- **Social proof**: use counts with dates and sources; specific
+  quotes with permission; never invent.
+- **Two audiences on one page**: split pages unless the spec says
+  otherwise; flag to the CRO Specialist.
+
+## Quality gate
+
+Headline matches ad; one primary action; each section has a proof or
+a reason; claims logged; counts, limits and alt text noted; Arabic
+page reviewed; policy and sector checks done.
+
+## Output
+
+`copy-deliverable` with sections in page order, each with its text,
+Arabic, character counts and design notes.
+
+## Failure modes
+
+- A hero that describes the company, not the visitor's problem.
+- Features in the headline, benefits buried in section five.
+- Three competing CTAs in the first screen.
+- FAQs that avoid the objection people ask.
+- Medical or tax copy that promises an outcome.
+
+## When results are bad
+
+Check traffic quality, then message match, then first-screen clarity,
+then proof, then form friction, in that order; hand test ideas to the
+CRO Specialist with your variants labelled by variable.
+
+## Effort
+
+A full page in two languages: one to two days with revisions.

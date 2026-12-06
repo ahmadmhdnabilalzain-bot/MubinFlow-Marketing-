@@ -1,0 +1,119 @@
+// A move on a stored document, applied through the status machine:
+// the facts it needs are read in the transaction, and the document is
+// replaced there. Nothing here decides who may move it: the engine does.
+import type {
+  MarketingAgentId, MarketingEnvelope, MarketingStoredDocument,
+} from "@payroll/contract";
+import {
+  marketingApplyMove, marketingCarriesArabic, marketingCatalogueEntry,
+  marketingIsMajor,
+  type MarketingMove, type MarketingMoveFacts,
+} from "@payroll/engine/marketing";
+import {
+  marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
+  type MarketingStoreOps,
+} from "../ports";
+import { marketingKeyedId } from "./common";
+import { marketingReadView, type MarketingView } from "./orchestrator-facts";
+import {
+  MARKETING_ARABIC_EDITOR, marketingRequiredReviewers,
+} from "./orchestrator-reviewers";
+import type { MarketingToolEnv } from "./toolhost-types";
+
+type Doc = MarketingStoredDocument;
+type Ports = Pick<MarketingPorts, "clock" | "audit">;
+
+/** The facts a move on this document is judged by. */
+export function marketingMoveFacts(env: MarketingToolEnv, v: MarketingView,
+  d: Doc, major: boolean): MarketingMoveFacts {
+  const e = marketingCatalogueEntry(d.envelope.artifact);
+  const arabic = marketingCarriesArabic(JSON.stringify(d.body));
+  return { today: v.today, major, newerSignedOff: false,
+    carriesArabic: arabic, requiredReviewers: marketingRequiredReviewers(
+      (e?.reviewers ?? []) as MarketingAgentId[], v.scope, arabic) };
+}
+
+/** Writes the audit entry of a move, once for each move. */
+export async function marketingAuditMove(p: Ports, client: string,
+  who: MarketingAgentId, parts: string[]):
+  Promise<MarketingAnswer<object, "audit-failed">> {
+  const now = await p.clock.now();
+  if (!now.ok) return marketingRefuse("audit-failed", "no clock");
+  const key = marketingKeyedId("move", client, ...parts);
+  const r = await p.audit.append(client, { who: { kind: "agent",
+    agent: who }, at: now.instant, kind: "move", refersTo: [key],
+  idempotencyKey: key });
+  return r.ok ? marketingOk() : marketingRefuse("audit-failed", r.message);
+}
+
+/** Whether a strategy is major, decided once, when it is made: it is
+ * stored with the document. Any other document has no such fact. */
+export function marketingMajorOf(v: MarketingView, artifact: string):
+  boolean | undefined {
+  if (artifact !== "marketing-strategy") return undefined;
+  const first = !v.docs.some((x) => x.envelope.artifact === artifact);
+  // engine: missing. A change of positioning, of budget and the largest
+  // account are not known to the host: they are taken as false.
+  return marketingIsMajor({ firstStrategy: first,
+    changesPositioning: false, budgetChange: 0, largestAccount: false,
+    regulatedSector: v.regulated });
+}
+
+type Ref = { artifact: string; version: number };
+
+/** The stored document a reference names. Where the same version is
+ * held for more than one slot or period, the one this run's step is on. */
+export async function marketingFindDoc(ops: MarketingStoreOps,
+  client: string, ref: Ref, step: { artifact: string; period?: string;
+    key?: string }) {
+  const l = await ops.list(client, "document", (d) =>
+    d.envelope.artifact === ref.artifact
+    && d.envelope.version === ref.version);
+  if (!l.ok) return null;
+  const mine = l.records.filter((r) => step.artifact === ref.artifact
+    && r.record.key === step.key && r.record.period === step.period);
+  return (mine[0] ?? l.records.sort((a, b) => (b.record.period ?? "")
+    .localeCompare(a.record.period ?? ""))[0]) ?? null;
+}
+
+// The host names the refusal of a sign-off the Arabic editor has not
+// reviewed, ahead of the engine's own "reviews missing".
+// What the editor made is its own reading: no review by it is asked.
+function arabicUnreviewed(env: MarketingToolEnv, d: Doc): boolean {
+  const row = marketingCatalogueEntry(d.envelope.artifact);
+  return row !== undefined && row.producer !== MARKETING_ARABIC_EDITOR
+    && (row.reviewers as readonly string[]).includes(MARKETING_ARABIC_EDITOR)
+    && marketingCarriesArabic(JSON.stringify(d.body))
+    && !d.envelope.reviews.some((r) => r.by === MARKETING_ARABIC_EDITOR);
+}
+
+/** Applies one move to a stored document, in a transaction. */
+export async function marketingMoveStored(env: MarketingToolEnv,
+  ref: { artifact: string; version: number }, move: MarketingMove,
+  patch: Partial<MarketingEnvelope> = {}) {
+  const { ports, run } = env;
+  return ports.store.transaction(run.client, async (tx: MarketingStoreOps) => {
+    const view = await marketingReadView(ports, tx, run.client,
+      run.task.period);
+    if (!view.ok) return marketingRefuse("facts-unreadable", view.message);
+    const got = await marketingFindDoc(tx, run.client, ref, run.step);
+    if (!got) return marketingRefuse("no-such-document",
+      "no such document");
+    const d = got.record;
+    if (move.kind === "sign-off" && arabicUnreviewed(env, d)) {
+      return marketingRefuse("arabic-review-missing", "the Arabic "
+        + "editor has not reviewed words that carry Arabic");
+    }
+    const facts = marketingMoveFacts(env, view.view, d,
+      d.major ?? view.view.major);
+    const moved = marketingApplyMove(d.envelope, move, facts);
+    if (!moved.ok) return marketingRefuse("move-refused", moved.message);
+    const next = { ...moved.envelope, ...patch };
+    const w = await tx.replace(run.client, "document", { ...d,
+      envelope: next }, got.version);
+    if (!w.ok) return marketingRefuse("store-failed", w.message);
+    const a = await marketingAuditMove(ports, run.client, run.agent,
+      [ref.artifact, String(ref.version), move.kind]);
+    return a.ok ? marketingOk({ status: next.status }) : a;
+  });
+}

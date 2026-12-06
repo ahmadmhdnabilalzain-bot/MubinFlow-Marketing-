@@ -1,0 +1,774 @@
+{
+  "_from": "skills/social-media-manager/examples/content-calendar-rimal.md",
+  "envelope": {
+    "artifact": "content-calendar",
+    "client": "Rimal Roastery (fictional)",
+    "version": 1,
+    "date": "2027-01-11",
+    "author": "social-media-manager",
+    "status": "released",
+    "builtFrom": [
+      {
+        "artifact": "brand-guidelines",
+        "version": 1
+      },
+      {
+        "artifact": "content-pillars",
+        "version": 2
+      },
+      {
+        "artifact": "marketing-strategy",
+        "version": 1
+      },
+      {
+        "artifact": "social-report",
+        "version": 4
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2027-01-14"
+    },
+    "clientApproval": {
+      "name": "Layla",
+      "role": "founder",
+      "date": "2027-01-15",
+      "proof": "email \"Rimal Feb calendar\""
+    },
+    "release": {
+      "by": "Nadia, account lead",
+      "date": "2027-01-18",
+      "level": 1,
+      "standingRelease": "released-content-calendar"
+    },
+    "openItems": [
+      {
+        "item": "rim_202702_006: final asset after 2 Feb cut",
+        "owner": {
+          "person": "Omar, operations"
+        },
+        "due": "2027-02-05"
+      },
+      {
+        "item": "Release for rows 006 and 007 once final",
+        "owner": {
+          "person": "Nadia, account lead"
+        },
+        "due": "2027-02-08"
+      },
+      {
+        "item": "Valentine's slot: story reuse",
+        "owner": "social-media-manager",
+        "due": "2027-02-10"
+      },
+      {
+        "item": "Confirm Ramadan delivery hours",
+        "owner": {
+          "person": "Layla, founder"
+        },
+        "due": "2027-01-25"
+      },
+      {
+        "item": "Eid giveaway: permit route with counsel",
+        "owner": {
+          "person": "Nadia, account lead"
+        },
+        "due": "2027-02-15"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "copywriter",
+        "next": "Captions for rows 001 to 007",
+        "by": "2027-01-20"
+      },
+      {
+        "to": "graphic-designer",
+        "next": "Carousels and story frames, 14 assets",
+        "by": "2027-01-28"
+      },
+      {
+        "to": "project-manager",
+        "next": "Dates for the plan: shoots, designs",
+        "by": "2027-01-20"
+      }
+    ]
+  },
+  "body": {
+    "calendarHeader": {
+      "month": "2027-02",
+      "goalOfTheMonth": {
+        "$lines": [
+          "1,150 website sessions from Instagram and TikTok and 90 new",
+          "subscriptions, the plan's share of AED 400,000 a month. 14% of",
+          "cash-on-delivery orders are refused at the door, so action",
+          "posts push prepaid checkout; 34% of customers reorder within",
+          "90 days, so the subscription post targets existing buyers",
+          "first."
+        ]
+      },
+      "platformsAndCadence": [
+        {
+          "platform": "instagram",
+          "postsPerWeek": {
+            "value": 4,
+            "unit": "count"
+          },
+          "slotTimes": [
+            "19:30",
+            "12:30"
+          ],
+          "line": {
+            "$lines": [
+              "Instagram, 4 feed posts a week plus daily stories, reels",
+              "19:30 and carousels 12:30, moving to 21:30 and 20:30 from",
+              "8 Feb [judgment]"
+            ]
+          }
+        },
+        {
+          "platform": "tiktok",
+          "postsPerWeek": {
+            "value": 3,
+            "unit": "count"
+          },
+          "slotTimes": [
+            "19:30"
+          ],
+          "line": "TikTok, 3 videos a week at 19:30"
+        },
+        {
+          "platform": "whatsapp-channel",
+          "postsPerWeek": {
+            "value": 1,
+            "unit": "count"
+          },
+          "slotTimes": [
+            "12:30"
+          ],
+          "line": "WhatsApp Channel, 1 post a week at 12:30"
+        }
+      ],
+      "pillarMixTarget": [
+        {
+          "pillar": "brewing craft",
+          "percent": 45
+        },
+        {
+          "pillar": "the roastery",
+          "percent": 30
+        },
+        {
+          "pillar": "subscription and gifting",
+          "percent": 25
+        }
+      ],
+      "calendarMoments": [
+        {
+          "moment": "Pre-Ramadan stock-up",
+          "when": "1 to 7 Feb",
+          "estimate": false,
+          "action": "post",
+          "why": {
+            "$lines": [
+              "customers stock up before Ramadan and the subscription",
+              "fits."
+            ]
+          },
+          "sourceTags": []
+        },
+        {
+          "moment": "Ramadan begins",
+          "when": "about 8 Feb",
+          "estimate": true,
+          "action": "adapt",
+          "why": "tone and evening slots; moon sighting decides.",
+          "sourceTags": [
+            "S126",
+            "S127"
+          ]
+        },
+        {
+          "moment": "Valentine's Day",
+          "when": "14 Feb",
+          "estimate": false,
+          "action": "stay-silent",
+          "why": "off pillar, no gifting angle.",
+          "sourceTags": []
+        },
+        {
+          "moment": "Eid gifting plan",
+          "when": "from 22 Feb",
+          "estimate": false,
+          "action": "post",
+          "why": "gifting is the action pillar.",
+          "sourceTags": []
+        },
+        {
+          "moment": "Eid al-Fitr",
+          "when": "9 or 10 March",
+          "estimate": true,
+          "action": "adapt",
+          "why": "next month's calendar carries it; moon sighting decides.",
+          "sourceTags": [
+            "S126",
+            "S127"
+          ]
+        }
+      ],
+      "capacity": {
+        "designerAssets": {
+          "value": 14,
+          "unit": "count"
+        },
+        "copywriterAssets": {
+          "value": 20,
+          "unit": "count"
+        },
+        "shootDays": [
+          "2027-02-02",
+          "2027-02-09",
+          "2027-02-16",
+          "2027-02-23"
+        ]
+      },
+      "standingReleaseLimits": {
+        "limits": {
+          "$lines": [
+            "posts as listed, no price or delivery claim beyond the shop",
+            "sheet"
+          ]
+        },
+        "owner": "social-media-manager",
+        "ends": "2027-02-28"
+      }
+    },
+    "postSlots": [
+      {
+        "id": "rim_202702_001",
+        "slot": "2027-02-01 12:30",
+        "platform": "instagram"
+      },
+      {
+        "id": "rim_202702_002",
+        "slot": "2027-02-02 19:30",
+        "platform": "instagram"
+      },
+      {
+        "id": "rim_202702_003",
+        "slot": "2027-02-03 12:30",
+        "platform": "instagram"
+      },
+      {
+        "id": "rim_202702_004",
+        "slot": "2027-02-04 19:30",
+        "platform": "tiktok"
+      },
+      {
+        "id": "rim_202702_005",
+        "slot": "2027-02-06 12:30",
+        "platform": "instagram"
+      },
+      {
+        "id": "rim_202702_006",
+        "slot": "2027-02-08 21:30",
+        "platform": "instagram"
+      },
+      {
+        "id": "rim_202702_007",
+        "slot": "2027-02-10 20:30",
+        "platform": "instagram"
+      }
+    ],
+    "postContent": [
+      {
+        "id": "rim_202702_001",
+        "contentType": "carousel",
+        "pillar": "roastery",
+        "job": "trust",
+        "series": "Roast day"
+      },
+      {
+        "id": "rim_202702_002",
+        "contentType": "reel",
+        "pillar": "craft",
+        "job": "reach",
+        "series": "60-second brew"
+      },
+      {
+        "id": "rim_202702_003",
+        "contentType": "story-set",
+        "pillar": "subscription",
+        "job": "action",
+        "series": "one-off"
+      },
+      {
+        "id": "rim_202702_004",
+        "contentType": "video",
+        "pillar": "craft",
+        "job": "reach",
+        "series": "one-off"
+      },
+      {
+        "id": "rim_202702_005",
+        "contentType": "static",
+        "pillar": "roastery",
+        "job": "trust",
+        "series": "one-off"
+      },
+      {
+        "id": "rim_202702_006",
+        "contentType": "reel",
+        "pillar": "craft",
+        "job": "reach",
+        "series": "Slow evenings"
+      },
+      {
+        "id": "rim_202702_007",
+        "contentType": "carousel",
+        "pillar": "subscription",
+        "job": "action",
+        "series": "one-off"
+      }
+    ],
+    "postMessage": [
+      {
+        "id": "rim_202702_001",
+        "hook": "Roasted Sunday, at your door Thursday.",
+        "message": {
+          "$lines": [
+            "Five days from roast to door; the claim must match",
+            "fulfilment data."
+          ]
+        },
+        "language": "both",
+        "callToAction": {
+          "action": "Shop link in bio",
+          "pointsTo": "Shop link in bio",
+          "utm": {
+            "source": "instagram",
+            "medium": "social",
+            "campaign": "rim_uae_eng_meta_roast-day_202702"
+          }
+        }
+      },
+      {
+        "id": "rim_202702_002",
+        "hook": "Your V60 is bitter because of one thing.",
+        "message": "Grind one step coarser.",
+        "language": "en",
+        "callToAction": {
+          "action": "save",
+          "pointsTo": {
+            "notApplicable": "no link"
+          },
+          "utm": {
+            "notApplicable": "no link"
+          }
+        }
+      },
+      {
+        "id": "rim_202702_003",
+        "hook": "Stock up before the month changes.",
+        "message": "Skip-a-month and pause options.",
+        "language": "en",
+        "callToAction": {
+          "action": "Link sticker to the subscription page",
+          "pointsTo": "Link sticker to the subscription page",
+          "utm": {
+            "source": "instagram",
+            "medium": "social",
+            "campaign": "rim_uae_sal_meta_subscription_202702",
+            "content": "story-sub"
+          }
+        }
+      },
+      {
+        "id": "rim_202702_004",
+        "hook": "I tasted the same coffee at 7 grinds.",
+        "message": "The grind changes the cup.",
+        "language": "en",
+        "callToAction": {
+          "action": "none",
+          "pointsTo": {
+            "notApplicable": "no link"
+          },
+          "utm": {
+            "notApplicable": "no link"
+          }
+        }
+      },
+      {
+        "id": "rim_202702_005",
+        "hook": "Omar checks the roast date on every bag before it leaves.",
+        "message": "The people behind the roast; Omar has given consent.",
+        "language": "en",
+        "callToAction": {
+          "action": "none",
+          "pointsTo": {
+            "notApplicable": "no link"
+          },
+          "utm": {
+            "notApplicable": "no link"
+          }
+        }
+      },
+      {
+        "id": "rim_202702_006",
+        "hook": "After iftar, four minutes that are only yours.",
+        "message": {
+          "$lines": [
+            "The iftar-hour brew; no daytime eating or drinking on",
+            "screen. Arabic voice, English captions."
+          ]
+        },
+        "language": "both",
+        "callToAction": {
+          "action": "save",
+          "pointsTo": {
+            "notApplicable": "no link"
+          },
+          "utm": {
+            "notApplicable": "no link"
+          }
+        }
+      },
+      {
+        "id": "rim_202702_007",
+        "hook": "The Ramadan gift that is not dates or a candle.",
+        "message": "A gift plan with prices from the shop sheet.",
+        "language": "en",
+        "callToAction": {
+          "action": "Link in bio",
+          "pointsTo": "Link in bio",
+          "utm": {
+            "source": "instagram",
+            "medium": "social",
+            "campaign": "rim_uae_sal_meta_gifting_202702"
+          }
+        }
+      }
+    ],
+    "postAttentionCase": [
+      {
+        "id": "rim_202702_001",
+        "case": {
+          "hook": {
+            "en": "Roasted Sunday, at your door Thursday.",
+            "ar": "حُمِّصت يوم الأحد، وتصلك يوم الخميس."
+          },
+          "whoStops": {
+            "$lines": [
+              "home brewers who cannot tell how old their beans are: the bag",
+              "may be months old; this one shows its roast date"
+            ]
+          },
+          "origin": {
+            "finding": {
+              "$lines": [
+                "five days from roast to door, proved by the roast date on the",
+                "bag"
+              ]
+            },
+            "findingRef": {
+              "artifact": "marketing-strategy",
+              "version": 1,
+              "where": "message hierarchy"
+            }
+          }
+        }
+      },
+      {
+        "id": "rim_202702_002",
+        "case": {
+          "hook": {
+            "en": "Your V60 is bitter because of one thing."
+          },
+          "whoStops": {
+            "$lines": [
+              "home brewers who own a V60 and dislike the cup: why does mine",
+              "taste bitter?"
+            ]
+          },
+          "origin": {
+            "finding": {
+              "$lines": [
+                "the primary segment is upgrading home brewers who want a",
+                "better cup"
+              ]
+            },
+            "findingRef": {
+              "artifact": "marketing-strategy",
+              "version": 1,
+              "where": "audience"
+            }
+          }
+        }
+      },
+      {
+        "id": "rim_202702_003",
+        "case": {
+          "hook": {
+            "en": "Stock up before the month changes."
+          },
+          "whoStops": {
+            "$lines": [
+              "past buyers and subscribers: pause or skip any time makes a",
+              "stock-up safe"
+            ]
+          },
+          "origin": {
+            "finding": {
+              "$lines": [
+                "first to second order is the weakest step; 34% reorder within",
+                "90 days"
+              ]
+            },
+            "findingRef": {
+              "artifact": "marketing-strategy",
+              "version": 1,
+              "where": "journey map"
+            }
+          }
+        }
+      },
+      {
+        "id": "rim_202702_004",
+        "case": {
+          "hook": {
+            "en": "I tasted the same coffee at 7 grinds."
+          },
+          "whoStops": {
+            "$lines": [
+              "brewers on TikTok who never changed their grind: one coffee",
+              "tastes like seven"
+            ]
+          },
+          "origin": {
+            "finding": {
+              "$lines": [
+                "tasting notes you can trust are the plan's second reason to",
+                "buy"
+              ]
+            },
+            "findingRef": {
+              "artifact": "marketing-strategy",
+              "version": 1,
+              "where": "message hierarchy"
+            }
+          }
+        }
+      },
+      {
+        "id": "rim_202702_005",
+        "case": {
+          "hook": {
+            "en": "Omar checks the roast date on every bag before it leaves."
+          },
+          "whoStops": {
+            "$lines": [
+              "buyers who doubt that the date on a bag is true: who stands",
+              "behind it?"
+            ]
+          },
+          "origin": {
+            "finding": {
+              "$lines": [
+                "the roast date is the proof of the promise; the dispatch log",
+                "backs it"
+              ]
+            },
+            "findingRef": {
+              "artifact": "marketing-strategy",
+              "version": 1,
+              "where": "message hierarchy"
+            }
+          }
+        }
+      },
+      {
+        "id": "rim_202702_006",
+        "case": {
+          "hook": {
+            "en": "After iftar, four minutes that are only yours.",
+            "ar": "بعد الإفطار، أربع دقائق لك وحدك."
+          },
+          "whoStops": {
+            "$lines": [
+              "Arabic-speaking households who open the fast with coffee: four",
+              "minutes are theirs"
+            ]
+          },
+          "origin": {
+            "finding": {
+              "$lines": [
+                "Ramadan moves coffee to the evening; the calendar moves slots",
+                "to match"
+              ]
+            },
+            "findingRef": {
+              "artifact": "marketing-strategy",
+              "version": 1,
+              "where": "channel plan"
+            }
+          }
+        }
+      },
+      {
+        "id": "rim_202702_007",
+        "case": {
+          "hook": {
+            "en": "The Ramadan gift that is not dates or a candle."
+          },
+          "whoStops": {
+            "$lines": [
+              "gifters buying for a host or a team: dates and candles are the",
+              "default gift"
+            ]
+          },
+          "origin": {
+            "finding": {
+              "$lines": [
+                "gifting is the action pillar and the peak of the quarter"
+              ]
+            },
+            "findingRef": {
+              "artifact": "marketing-strategy",
+              "version": 1,
+              "where": "actions"
+            }
+          }
+        }
+      }
+    ],
+    "postAssetsAndApprovals": [
+      {
+        "id": "rim_202702_001",
+        "assetIds": [
+          "rim_c0101_car_4x5_en_v1"
+        ],
+        "publishStatus": "final",
+        "clientApproval": "Layla, founder"
+      },
+      {
+        "id": "rim_202702_002",
+        "assetIds": [
+          "rim_c0102_vid_9x16_en_v1"
+        ],
+        "publishStatus": "final",
+        "clientApproval": "Layla, founder"
+      },
+      {
+        "id": "rim_202702_003",
+        "assetIds": [
+          "rim_c0103_sto_9x16_en_v1"
+        ],
+        "publishStatus": "final",
+        "clientApproval": "none needed"
+      },
+      {
+        "id": "rim_202702_004",
+        "assetIds": [
+          "rim_c0104_vid_9x16_en_v1"
+        ],
+        "publishStatus": "final",
+        "clientApproval": "none needed"
+      },
+      {
+        "id": "rim_202702_005",
+        "assetIds": [
+          "rim_c0105_img_4x5_en_v1"
+        ],
+        "publishStatus": "final",
+        "clientApproval": "Omar, operations"
+      },
+      {
+        "id": "rim_202702_006",
+        "assetIds": [
+          "rim_c0106_vid_9x16_ar_v1"
+        ],
+        "publishStatus": "in-design",
+        "clientApproval": "Layla, founder"
+      },
+      {
+        "id": "rim_202702_007",
+        "assetIds": [
+          "rim_c0107_car_4x5_en_v1"
+        ],
+        "publishStatus": "in-copy",
+        "clientApproval": "Layla, founder"
+      }
+    ],
+    "reservePosts": {
+      "reservePosts": [
+        {
+          "id": "rim_res_001",
+          "description": {
+            "$lines": [
+              "evergreen \"How to store beans\" carousel, approved."
+            ]
+          },
+          "case": {
+            "hook": {
+              "en": "Is your coffee stored right?"
+            },
+            "whoStops": {
+              "$lines": [
+                "home brewers who keep beans in the cupboard door: stale",
+                "before the bag is empty"
+              ]
+            },
+            "origin": {
+              "finding": {
+                "$lines": [
+                  "five days from roast to door is wasted if the bag is kept",
+                  "badly"
+                ]
+              },
+              "findingRef": {
+                "artifact": "marketing-strategy",
+                "version": 1,
+                "where": "message hierarchy"
+              }
+            }
+          }
+        },
+        {
+          "id": "rim_res_002",
+          "description": {
+            "$lines": [
+              "evergreen \"Whole bean or ground?\" reel, approved."
+            ]
+          },
+          "case": {
+            "hook": {
+              "en": "Whole bean or ground? The answer takes ten seconds."
+            },
+            "whoStops": {
+              "$lines": [
+                "buyers choosing a bag for the first time: which one to pick"
+              ]
+            },
+            "origin": {
+              "finding": {
+                "$lines": [
+                  "the primary segment is upgrading home brewers who want a",
+                  "better cup"
+                ]
+              },
+              "findingRef": {
+                "artifact": "marketing-strategy",
+                "version": 1,
+                "where": "audience"
+              }
+            }
+          }
+        }
+      ],
+      "changesSinceLastVersion": {
+        "notApplicable": "first issue"
+      }
+    }
+  }
+}

@@ -1,0 +1,571 @@
+{
+  "_from": "skills/managing-director/examples/scorecard-example.md",
+  "envelope": {
+    "artifact": "agency-scorecard",
+    "client": {
+      "$lines": [
+        "none (agency-wide; a fictional agency of 11 staff",
+        "and AI agents, with the fixture clients as accounts)"
+      ]
+    },
+    "version": 1,
+    "date": "2026-11-06",
+    "author": "managing-director",
+    "status": "draft",
+    "builtFrom": [
+      {
+        "artifact": "client-report",
+        "version": 1
+      },
+      {
+        "artifact": "ops-review",
+        "version": 3
+      },
+      {
+        "artifact": "account-plan",
+        "version": 2
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Margin red: reprice Daleel package",
+        "owner": "managing-director",
+        "due": "2026-11-15"
+      },
+      {
+        "item": "Overdue red: call Sahaab signer",
+        "owner": "account-manager",
+        "due": "2026-11-10"
+      },
+      {
+        "item": "Utilisation red: hold paid media sales",
+        "owner": "operations-manager",
+        "due": "2026-11-12"
+      },
+      {
+        "item": "Concentration: Daleel under 25%",
+        "owner": "managing-director",
+        "due": "2027-02-06"
+      },
+      {
+        "item": "Arabic: native reviewer step",
+        "owner": "creative-director",
+        "due": "2026-11-20"
+      },
+      {
+        "item": "Risks: concentration 6, Arabic review 6",
+        "owner": "managing-director",
+        "due": "2026-12-04"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "operations-manager",
+        "next": "act on utilisation and freelancer rows",
+        "by": "2026-11-12"
+      },
+      {
+        "to": "account-manager",
+        "next": "chase Sahaab; take Daleel price change up",
+        "by": "2026-11-10"
+      },
+      {
+        "to": "creative-director",
+        "next": "add the Arabic reviewer step",
+        "by": "2026-11-20"
+      },
+      {
+        "to": "performance-lead",
+        "next": "read only: channel rows need no action",
+        "by": "2026-11-12"
+      }
+    ]
+  },
+  "body": {
+    "cutOffAndSources": {
+      "month": "2026-10",
+      "dataCutOff": "2026-11-05",
+      "sources": {
+        "$lines": [
+          "Money from the finance close, capacity from the time",
+          "export, pipeline from the CRM, delivery from the",
+          "client reports."
+        ]
+      }
+    },
+    "headline": [
+      {
+        "metric": "revenue",
+        "now": {
+          "value": 262,
+          "unit": "AED thousand"
+        },
+        "prior": {
+          "value": 248,
+          "unit": "AED thousand"
+        },
+        "twelveMonthAverage": {
+          "value": 251,
+          "unit": "AED thousand"
+        },
+        "limit": {
+          "value": 250,
+          "unit": "AED thousand"
+        },
+        "status": "g",
+        "owner": "managing-director"
+      },
+      {
+        "metric": "delivery-margin",
+        "now": {
+          "value": 43,
+          "unit": "percent"
+        },
+        "prior": {
+          "value": 49,
+          "unit": "percent"
+        },
+        "twelveMonthAverage": {
+          "value": 50,
+          "unit": "percent"
+        },
+        "limit": {
+          "value": 45,
+          "unit": "percent"
+        },
+        "status": "r",
+        "owner": "managing-director"
+      },
+      {
+        "metric": "net-margin",
+        "now": {
+          "value": 9,
+          "unit": "percent"
+        },
+        "prior": {
+          "value": 13,
+          "unit": "percent"
+        },
+        "twelveMonthAverage": {
+          "value": 14,
+          "unit": "percent"
+        },
+        "limit": {
+          "value": 8,
+          "unit": "percent"
+        },
+        "status": "a",
+        "owner": "managing-director"
+      },
+      {
+        "metric": "cash-months",
+        "now": {
+          "value": 2.4,
+          "unit": "months"
+        },
+        "prior": {
+          "value": 2.9,
+          "unit": "months"
+        },
+        "twelveMonthAverage": {
+          "value": 2.8,
+          "unit": "months"
+        },
+        "limit": {
+          "value": 2.0,
+          "unit": "months"
+        },
+        "status": "a",
+        "owner": "managing-director"
+      },
+      {
+        "metric": "overdue-over-45-days",
+        "now": {
+          "value": 41,
+          "unit": "AED thousand"
+        },
+        "prior": {
+          "value": 12,
+          "unit": "AED thousand"
+        },
+        "twelveMonthAverage": {
+          "value": 15,
+          "unit": "AED thousand"
+        },
+        "limit": {
+          "value": 20,
+          "unit": "AED thousand"
+        },
+        "status": "r",
+        "owner": "account-manager"
+      },
+      {
+        "metric": "utilisation",
+        "now": {
+          "value": 88,
+          "unit": "percent"
+        },
+        "prior": {
+          "value": 81,
+          "unit": "percent"
+        },
+        "twelveMonthAverage": {
+          "value": 77,
+          "unit": "percent"
+        },
+        "limit": {
+          "value": 85,
+          "unit": "percent"
+        },
+        "status": "r",
+        "owner": "operations-manager"
+      },
+      {
+        "metric": "largest-client-share",
+        "now": {
+          "value": 27,
+          "unit": "percent"
+        },
+        "prior": {
+          "value": 24,
+          "unit": "percent"
+        },
+        "twelveMonthAverage": {
+          "value": 23,
+          "unit": "percent"
+        },
+        "limit": {
+          "value": 25,
+          "unit": "percent"
+        },
+        "status": "r",
+        "owner": "managing-director"
+      },
+      {
+        "metric": "first-time-approval",
+        "now": {
+          "value": 68,
+          "unit": "percent"
+        },
+        "prior": {
+          "value": 74,
+          "unit": "percent"
+        },
+        "twelveMonthAverage": {
+          "value": 72,
+          "unit": "percent"
+        },
+        "limit": {
+          "value": 70,
+          "unit": "percent"
+        },
+        "status": "a",
+        "owner": "creative-director"
+      }
+    ],
+    "money": {
+      "revenue": {
+        "fees": "214000.00",
+        "project": "48000.00",
+        "passThrough": "0.00"
+      },
+      "deliveryMargin": {
+        "month": {
+          "value": 43,
+          "unit": "percent"
+        },
+        "yearToDate": {
+          "value": 47,
+          "unit": "percent"
+        }
+      },
+      "netMargin": {
+        "month": {
+          "value": 9,
+          "unit": "percent"
+        },
+        "yearToDate": {
+          "value": 12,
+          "unit": "percent"
+        }
+      },
+      "reasonForMarginChange": {
+        "$lines": [
+          "Daleel's summer package ran 40 hours over plan and",
+          "Rimal's video work took two extra revision rounds."
+        ]
+      },
+      "largestOverdueInvoice": {
+        "client": "Sahaab Skin Clinic",
+        "amount": "30000.00",
+        "daysOverdue": 52
+      },
+      "cash": {
+        "invoiced": "270000.00",
+        "collected": "241000.00",
+        "overdueOver30": "63000.00",
+        "overdueOver60": "0.00",
+        "daysSalesOutstanding": {
+          "value": 41,
+          "unit": "days"
+        },
+        "monthsOfFixedCost": {
+          "value": 2.4,
+          "unit": "months"
+        }
+      },
+      "forecast": [
+        {
+          "month": "2026-11",
+          "committed": "238000.00",
+          "likely": "18000.00",
+          "possible": "12000.00"
+        },
+        {
+          "month": "2026-12",
+          "committed": "236000.00",
+          "likely": "28000.00",
+          "possible": "16000.00"
+        },
+        {
+          "month": "2027-01",
+          "committed": "230000.00",
+          "likely": "38000.00",
+          "possible": "24000.00"
+        }
+      ]
+    },
+    "accounts": {
+      "topFive": [
+        {
+          "client": "Daleel Home Care",
+          "share": {
+            "value": 27,
+            "unit": "percent"
+          }
+        },
+        {
+          "client": "Rimal Roastery",
+          "share": {
+            "value": 19,
+            "unit": "percent"
+          }
+        },
+        {
+          "client": "Sahaab Skin Clinic",
+          "share": {
+            "value": 17,
+            "unit": "percent"
+          }
+        },
+        {
+          "client": "Tharwa Advisory",
+          "share": {
+            "value": 11,
+            "unit": "percent"
+          }
+        },
+        {
+          "client": "a fifth client",
+          "share": {
+            "value": 7,
+            "unit": "percent"
+          }
+        }
+      ],
+      "largestShare": {
+        "value": 27,
+        "unit": "percent"
+      },
+      "aboveCap": [
+        "Daleel Home Care"
+      ],
+      "health": [
+        {
+          "client": "Daleel Home Care",
+          "health": "r",
+          "reason": "27% share; hours over plan",
+          "nextAction": "reprice package"
+        },
+        {
+          "client": "Rimal Roastery",
+          "health": "a",
+          "reason": "extra revision rounds",
+          "nextAction": "cap rounds at 2"
+        },
+        {
+          "client": "Sahaab Skin Clinic",
+          "health": "a",
+          "reason": "late invoice; claims review",
+          "nextAction": "call the signer"
+        },
+        {
+          "client": "Tharwa Advisory",
+          "health": "g",
+          "reason": "on plan",
+          "nextAction": "none"
+        },
+        {
+          "client": "Fifth client",
+          "health": "g",
+          "reason": "on plan",
+          "nextAction": "none"
+        }
+      ],
+      "renewalsIn90Days": [],
+      "noticesReceived": []
+    },
+    "delivery": {
+      "onTime": {
+        "value": 91,
+        "unit": "percent"
+      },
+      "firstTimeApproval": {
+        "value": 68,
+        "unit": "percent"
+      },
+      "clientReportedErrors": 0,
+      "escalationsOpened": 1,
+      "escalationsClosed": 1,
+      "causeOfApprovalMisses": "Arabic copy, four of the rejected items.",
+      "resultsPerAccount": [
+        {
+          "client": "Daleel Home Care",
+          "measure": "booked jobs",
+          "result": {
+            "value": 455,
+            "unit": "count"
+          },
+          "target": {
+            "value": 450,
+            "unit": "count"
+          }
+        },
+        {
+          "client": "Rimal Roastery",
+          "measure": "store revenue",
+          "result": "236000.00",
+          "target": "240000.00"
+        },
+        {
+          "client": "Sahaab Skin Clinic",
+          "measure": "booked consultations",
+          "result": {
+            "value": 71,
+            "unit": "count"
+          },
+          "target": {
+            "value": 70,
+            "unit": "count"
+          }
+        },
+        {
+          "client": "Tharwa Advisory",
+          "measure": "qualified leads",
+          "result": {
+            "value": 11,
+            "unit": "count"
+          },
+          "target": {
+            "value": 12,
+            "unit": "count"
+          }
+        }
+      ]
+    },
+    "peopleAndCapacity": {
+      "utilisation": [
+        {
+          "role": "paid media and copy",
+          "kind": "human",
+          "percent": {
+            "value": 88,
+            "unit": "percent"
+          }
+        },
+        {
+          "role": "design",
+          "kind": "human",
+          "percent": {
+            "value": 71,
+            "unit": "percent"
+          }
+        },
+        {
+          "role": "copy agent",
+          "kind": "agent",
+          "percent": {
+            "value": 64,
+            "unit": "percent"
+          }
+        }
+      ],
+      "hoursOverPlan": [
+        {
+          "account": "Daleel",
+          "hours": 40
+        }
+      ],
+      "unplannedWork": {
+        "value": 9,
+        "unit": "percent"
+      },
+      "freelancerSpend": "14000.00",
+      "vacancies": [],
+      "keyPersonDependencies": [
+        "paid media depends on one person"
+      ]
+    },
+    "pipeline": {
+      "byStage": [
+        {
+          "stage": "Proposal sent",
+          "count": 2,
+          "valuePerMonth": "23500.00",
+          "probability": {
+            "value": 35,
+            "unit": "percent"
+          }
+        },
+        {
+          "stage": "Verbal yes",
+          "count": 1,
+          "valuePerMonth": "9000.00",
+          "probability": {
+            "value": 70,
+            "unit": "percent"
+          }
+        }
+      ],
+      "coverage": {
+        "value": 1.04,
+        "unit": "ratio"
+      },
+      "winsAndLosses": [
+        {
+          "outcome": "loss",
+          "reason": "one price-only tender, declined at the gate"
+        }
+      ],
+      "pitchHours": {
+        "hours": {
+          "value": 22,
+          "unit": "hours"
+        },
+        "shareOfDeliveryHours": {
+          "value": 6,
+          "unit": "percent"
+        }
+      }
+    },
+    "incidents": [
+      {
+        "date": "2026-10-21",
+        "account": "Rimal Roastery",
+        "effect": "Meta ad rejected; fixed",
+        "owner": "social-media-manager"
+      }
+    ]
+  }
+}

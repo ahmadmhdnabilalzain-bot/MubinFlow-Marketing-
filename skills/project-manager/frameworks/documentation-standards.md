@@ -1,0 +1,79 @@
+# Documentation standards
+
+## When to use it
+
+Use when you create, rename, version or archive any project document,
+and when two sources disagree about what is true.
+
+## One source of truth
+
+- The tracker holds task state, owners, dates and dependencies. If the
+  plan document and the tracker disagree, the tracker wins and the
+  document is regenerated.
+- The `project-plan` is the baseline: scope, commitments, critical
+  path, risks. Change it only through
+  [change control](../playbooks/change-control.md).
+- Deliverables live in one shared folder per client, linked from
+  their tracker task; no copies in messages.
+- A decision exists only if it is written in the decision log with
+  date, decider and reason.
+
+## Naming
+
+Lowercase, hyphenated, no spaces. Pattern:
+
+`<client>-<artifact-id>-<subject>-v<n>-<yyyy-mm-dd>`
+
+Example: `daleel-project-plan-q1-v2-2027-01-18`.
+
+- Client slug first so folders sort by client.
+- Artifact id from `org/artifacts.json` where one exists.
+- Date is the issue date in ISO form.
+- Language suffix `-ar`, `-en`, `-ur` for translations of one asset.
+
+## Versions
+
+- A version is a whole number: v1, v2. Every change makes the next
+  number; the "What changed" line says whether it moved a commitment.
+- A change to a commitment is decided through
+  [change control](../playbooks/change-control.md) before the new
+  version is issued.
+- Send only the latest version; mark old ones `-superseded` in the
+  folder and never delete them while the project is live.
+- A client-approved version is frozen: edits create a new version.
+
+## Logs to maintain
+
+- Decision log: date, decision, decider, alternatives, reason.
+- Change log: id, request, trade-off, approver, new dates.
+- Risk register: see [risk register](risk-register.md).
+- Assumptions log: assumption, owner, check date. Assumptions that
+  reach their check date unchecked become risks.
+- Meeting notes: decisions and actions only, issued the same day.
+
+## Dashboard
+
+One page per client, refreshed by the weekly report: forecast date,
+colour, critical path status, red and amber items, next three
+milestones, open decisions. If it takes more than two minutes to read,
+cut it.
+
+## Failure modes
+
+- Version drift: two live copies. Detect: search for the artifact id
+  and find two "final" files. Fix: keep one, archive the other.
+- Rotting plan: tracker dates differ from the document by more than
+  two days. Regenerate.
+- Verbal agreements: a client "yes" in a call with no record. Send a
+  summary the same day; treat the reply or silence as written.
+- Sensitive files in open folders: access lists and credentials never
+  go into the plan or the tracker text.
+
+## Worked mini-example
+
+Rimal Roastery Eid campaign: file `rimal-creative-brief-eid-v1-
+2027-02-15` is approved; the client asks to swap the hero image. Issue
+v2 either way; if the change keeps the offer, dates and budget, the
+"What changed" line says no commitment moved; if it adds a production
+day, decide it through change control first. Log the decision, mark v1
+superseded, update the linked task.

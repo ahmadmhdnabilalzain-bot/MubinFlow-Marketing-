@@ -1,0 +1,18 @@
+{
+  "id": "00000000-0000-4000-8000-000000000010",
+  "client": "sample-cafe",
+  "classId": "send-client-update",
+  "agent": "account-manager",
+  "payload": {
+    "type": "report",
+    "ref": "00000000-0000-4000-8000-000000000011",
+    "hash": "$sha:a"
+  },
+  "dueAt": "2026-12-06T09:00:00Z",
+  "idempotencyKey": "act-0001-send",
+  "allowedBy": {
+    "by": "alone"
+  },
+  "state": "stored",
+  "attempts": 0
+}

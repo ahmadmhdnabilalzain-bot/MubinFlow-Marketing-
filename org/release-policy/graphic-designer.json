@@ -1,0 +1,19 @@
+{
+  "note": "Release classes by owner; rules: hand-offs.md s1, s2.",
+  "agent": "graphic-designer",
+  "classes": [
+    {
+      "id": "re-export-signed-off-asset",
+      "what": "Re-export a signed-off asset in a new size or language",
+      "owner": "graphic-designer",
+      "kind": "internal",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "template-reexport-rules",
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/graphic-designer/SKILL.md"]
+    }
+  ]
+}

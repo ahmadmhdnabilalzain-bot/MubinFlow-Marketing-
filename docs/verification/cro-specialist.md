@@ -1,0 +1,106 @@
+# Verification note: cro-specialist
+
+Branch `claude/kb-cro-specialist`. Date 2026-12-06.
+
+## What was built
+
+A role pack for the CRO Specialist: `SKILL.md` router; 10 playbooks;
+14 frameworks; 3 templates (`cro-audit`, `experiment-plan`,
+`landing-page-spec`); 4 worked examples for the Daleel, Rimal, Sahaab
+and Tharwa fixture clients; 2 checklists; `uae.md`; `tools.md`;
+`sources.md` (80 sources). Evals: 10 scenarios and a rubric in
+`evals/cro-specialist/`.
+
+## Coverage map
+
+- Audit with heuristics and data: `playbooks/cro-audit.md`.
+- Funnel analysis by segment: `playbooks/funnel-analysis.md`,
+  `frameworks/analytics-for-cro.md`.
+- User research: `playbooks/user-research.md`,
+  `frameworks/survey-design.md`.
+- Landing page specification: `playbooks/landing-page-spec.md`,
+  `templates/landing-page-spec.md`.
+- Hypotheses and backlog: `playbooks/hypotheses-and-backlog.md`.
+- A/B test design and analysis: `playbooks/experiment-plan.md`,
+  `frameworks/test-statistics.md`.
+- Forms, lead flows, click-to-chat: `playbooks/forms-and-lead-flows.md`,
+  `frameworks/form-design-evidence.md`, `frameworks/calls-to-action.md`.
+- Store conversion: `playbooks/store-conversion.md`.
+- Low-traffic pages: `playbooks/low-traffic-pages.md`,
+  `examples/low-traffic-plan-tharwa-advisory.md`.
+- Roll-out and learning: `playbooks/rollout-and-learning.md`.
+- Heuristics, behaviour models and evidence:
+  `frameworks/behaviour-models-and-evidence.md`.
+- Message match, above the fold, five-second test:
+  `frameworks/message-match-and-first-screen.md`.
+- Trust and proof: `frameworks/trust-and-social-proof.md`.
+- Friction and anxiety: `frameworks/friction-and-anxiety.md`.
+- Page speed, mobile: `frameworks/page-speed-and-mobile.md`.
+- Offers and dark patterns: `frameworks/offers-and-dark-patterns.md`.
+- Testing tools after Google Optimize: `tools.md`.
+- Benchmarks, micro and macro, lead quality:
+  `frameworks/benchmarks-and-lead-quality.md`.
+- Counting chat and phone conversions:
+  `frameworks/conversion-counting.md`.
+- Lead generation against e-commerce against booking:
+  `frameworks/business-models-compared.md`.
+- UAE angle: `uae.md`.
+
+## Checks
+
+- `node tools/validate-pack.mjs skills/cro-specialist`: pass.
+- `node tools/check-lines.mjs`: pass.
+
+## Second pass (2026-12-06)
+
+- All sources opened during research are restored; no `[unverified]`
+  tags remain.
+- Re-opened on the live page and compared with the pack: Core Web
+  Vitals thresholds, WCAG target size, the Evan Miller peeking figures,
+  Baymard abandonment and product-page figures, GA4 key-event and
+  funnel limits, the Google Optimize end date and partners, Clarity
+  retention and sampling, the legal-firm VAT and consumer-protection
+  summaries, DataReportal figures, NN/g attention figures,
+  libphonenumber's UAE mobile pattern. One figure could not be
+  re-read (Microsoft's sample-ratio cut-off) and was removed.
+- `SKILL.md` gained "Acting alone"; playbooks name the artifacts they
+  consume; fixture margins and rates are used in the examples.
+
+## What remains
+
+- Not confirmed from a primary page: Apple touch target size, how
+  click-to-WhatsApp ads report conversions, a UAE price-display rule
+  from the Federal Tax Authority, UAE rules on countdown timers and
+  reference prices, any obligation to show a trade licence number on a
+  site, the current share of cash on delivery in UAE orders, the share
+  of UAE web traffic on mobile.
+- Pay-later providers in UAE checkout are not named for lack of an
+  official source.
+- Test-statistics numbers are computed with the standard
+  two-proportion formula; they are arithmetic, not cited figures.
+- `sources.md` is longer than 300 lines; the standard no longer limits
+  it, and the checker on this branch still reports that one failure.
+
+## Alignment pass (2026-12-06)
+
+- Acting alone rewritten in four columns; release, approval, review and
+  pause words aligned to the hand-off standard.
+- Templates carry the standard header and the two closing sections; the
+  three artifact examples have their headers filled.
+- Test rules link to the measurement pack's test statistics file and use
+  its formula, thresholds and sample-ratio default; figures recomputed
+  by script with that formula.
+- Page weight budget is copied from the web-developer pack; events by
+  the measurement pack's names; data protection status and moving dates
+  follow the compliance and UAE market packs.
+- Value of a conversion uses contribution and the fixture figures.
+
+## Final round (2026-12-06)
+
+- Each template holds its whole structure in one fenced block; the
+  three artifact examples carry the same title line, header and `## `
+  headings, with "Not known:" where a value is found later.
+- The landing page spec names its main action in the Purpose section;
+  events are copied from the measurement plan by its names.
+- VAT display is written as the agency's working rule with a link to the
+  compliance pack's consumer protection file.

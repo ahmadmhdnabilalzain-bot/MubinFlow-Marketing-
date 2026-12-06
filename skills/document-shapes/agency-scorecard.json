@@ -1,0 +1,712 @@
+{
+  "artifact": "agency-scorecard",
+  "headings": [
+    {"heading": "Cut-off and sources", "key": "cutOffAndSources"},
+    {"heading": "Headline", "key": "headline"},
+    {"heading": "Money", "key": "money"},
+    {"heading": "Accounts", "key": "accounts"},
+    {"heading": "Delivery", "key": "delivery"},
+    {"heading": "People and capacity", "key": "peopleAndCapacity"},
+    {"heading": "Pipeline", "key": "pipeline"},
+    {"heading": "Incidents", "key": "incidents"}
+  ],
+  "headerKeys": [],
+  "body": {
+    "type": "object",
+    "properties": {
+      "cutOffAndSources": {
+        "type": "object",
+        "properties": {
+          "month": {"$ref": "#/$defs/__schema7"},
+          "dataCutOff": {"$ref": "#/$defs/__schema2"},
+          "sources": {"type": "string", "minLength": 1, "maxLength": 800}
+        },
+        "required": ["month", "dataCutOff", "sources"],
+        "additionalProperties": false
+      },
+      "headline": {
+        "minItems": 8,
+        "maxItems": 8,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema8"}
+      },
+      "money": {
+        "type": "object",
+        "properties": {
+          "revenue": {
+            "type": "object",
+            "properties": {
+              "fees": {"$ref": "#/$defs/__schema10"},
+              "project": {"$ref": "#/$defs/__schema10"},
+              "passThrough": {"$ref": "#/$defs/__schema10"}
+            },
+            "required": ["fees", "project", "passThrough"],
+            "additionalProperties": false
+          },
+          "deliveryMargin": {
+            "type": "object",
+            "properties": {
+              "month": {"$ref": "#/$defs/__schema11"},
+              "yearToDate": {"$ref": "#/$defs/__schema11"}
+            },
+            "required": ["month", "yearToDate"],
+            "additionalProperties": false
+          },
+          "netMargin": {
+            "type": "object",
+            "properties": {
+              "month": {"$ref": "#/$defs/__schema11"},
+              "yearToDate": {"$ref": "#/$defs/__schema11"}
+            },
+            "required": ["month", "yearToDate"],
+            "additionalProperties": false
+          },
+          "reasonForMarginChange": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "cash": {
+            "type": "object",
+            "properties": {
+              "invoiced": {"$ref": "#/$defs/__schema10"},
+              "collected": {"$ref": "#/$defs/__schema10"},
+              "overdueOver30": {"$ref": "#/$defs/__schema10"},
+              "overdueOver60": {"$ref": "#/$defs/__schema10"},
+              "daysSalesOutstanding": {"$ref": "#/$defs/__schema11"},
+              "monthsOfFixedCost": {"$ref": "#/$defs/__schema11"}
+            },
+            "required": [
+              "invoiced",
+              "collected",
+              "overdueOver30",
+              "overdueOver60",
+              "daysSalesOutstanding",
+              "monthsOfFixedCost"
+            ],
+            "additionalProperties": false
+          },
+          "largestOverdueInvoice": {
+            "type": "object",
+            "properties": {
+              "client": {"type": "string", "minLength": 1, "maxLength": 120},
+              "amount": {"$ref": "#/$defs/__schema10"},
+              "daysOverdue": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": ["client", "amount", "daysOverdue"],
+            "additionalProperties": false
+          },
+          "forecast": {
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema15"}
+          }
+        },
+        "required": [
+          "revenue",
+          "deliveryMargin",
+          "netMargin",
+          "reasonForMarginChange",
+          "cash",
+          "largestOverdueInvoice",
+          "forecast"
+        ],
+        "additionalProperties": false
+      },
+      "accounts": {
+        "type": "object",
+        "properties": {
+          "topFive": {
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema16"}
+          },
+          "largestShare": {"$ref": "#/$defs/__schema11"},
+          "aboveCap": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1, "maxLength": 120}
+          },
+          "health": {
+            "minItems": 1,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema17"}
+          },
+          "renewalsIn90Days": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1, "maxLength": 200}
+          },
+          "noticesReceived": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1, "maxLength": 200}
+          }
+        },
+        "required": [
+          "topFive",
+          "largestShare",
+          "aboveCap",
+          "health",
+          "renewalsIn90Days",
+          "noticesReceived"
+        ],
+        "additionalProperties": false
+      },
+      "delivery": {
+        "type": "object",
+        "properties": {
+          "onTime": {"$ref": "#/$defs/__schema11"},
+          "firstTimeApproval": {"$ref": "#/$defs/__schema11"},
+          "clientReportedErrors": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "escalationsOpened": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "escalationsClosed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "causeOfApprovalMisses": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "resultsPerAccount": {
+            "minItems": 1,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema18"}
+          }
+        },
+        "required": [
+          "onTime",
+          "firstTimeApproval",
+          "clientReportedErrors",
+          "escalationsOpened",
+          "escalationsClosed",
+          "causeOfApprovalMisses",
+          "resultsPerAccount"
+        ],
+        "additionalProperties": false
+      },
+      "peopleAndCapacity": {
+        "type": "object",
+        "properties": {
+          "utilisation": {
+            "minItems": 1,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema20"}
+          },
+          "hoursOverPlan": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "account": {"type": "string", "minLength": 1, "maxLength": 120},
+                "hours": {"type": "number", "minimum": 0}
+              },
+              "required": ["account", "hours"],
+              "additionalProperties": false
+            }
+          },
+          "unplannedWork": {"$ref": "#/$defs/__schema11"},
+          "freelancerSpend": {"$ref": "#/$defs/__schema10"},
+          "vacancies": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1, "maxLength": 200}
+          },
+          "keyPersonDependencies": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1, "maxLength": 200}
+          }
+        },
+        "required": [
+          "utilisation",
+          "hoursOverPlan",
+          "unplannedWork",
+          "freelancerSpend",
+          "vacancies",
+          "keyPersonDependencies"
+        ],
+        "additionalProperties": false
+      },
+      "pipeline": {
+        "type": "object",
+        "properties": {
+          "byStage": {
+            "minItems": 1,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema21"}
+          },
+          "coverage": {"$ref": "#/$defs/__schema11"},
+          "winsAndLosses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "outcome": {"type": "string", "enum": ["win", "loss"]},
+                "reason": {"type": "string", "minLength": 1, "maxLength": 300}
+              },
+              "required": ["outcome", "reason"],
+              "additionalProperties": false
+            }
+          },
+          "pitchHours": {
+            "type": "object",
+            "properties": {
+              "hours": {"$ref": "#/$defs/__schema11"},
+              "shareOfDeliveryHours": {"$ref": "#/$defs/__schema11"}
+            },
+            "required": ["hours", "shareOfDeliveryHours"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["byStage", "coverage", "winsAndLosses", "pitchHours"],
+        "additionalProperties": false
+      },
+      "incidents": {
+        "anyOf": [
+          {
+            "minItems": 1,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema22"}
+          },
+          {"type": "string", "const": "None in the month."}
+        ]
+      }
+    },
+    "required": [
+      "cutOffAndSources",
+      "headline",
+      "money",
+      "accounts",
+      "delivery",
+      "peopleAndCapacity",
+      "pipeline",
+      "incidents"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "__schema0": {
+        "type": "object",
+        "properties": {
+          "artifact": {"$ref": "#/$defs/__schema1"},
+          "client": {"type": "string", "minLength": 1, "maxLength": 120},
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "date": {"$ref": "#/$defs/__schema2"},
+          "author": {"$ref": "#/$defs/__schema3"},
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "in-review",
+              "changes-requested",
+              "signed-off",
+              "released",
+              "superseded"
+            ]
+          },
+          "builtFrom": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "artifact": {"$ref": "#/$defs/__schema1"},
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["artifact", "version"],
+              "additionalProperties": false
+            }
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "by": {"$ref": "#/$defs/__schema3"},
+                "verdict": {
+                  "type": "string",
+                  "enum": ["agree", "change", "object"]
+                },
+                "date": {"$ref": "#/$defs/__schema2"},
+                "note": {"type": "string", "minLength": 1, "maxLength": 500}
+              },
+              "required": ["by", "verdict", "date"],
+              "additionalProperties": false
+            }
+          },
+          "signOff": {"$ref": "#/$defs/__schema4"},
+          "approval": {"$ref": "#/$defs/__schema4"},
+          "clientApproval": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string", "minLength": 1, "maxLength": 80},
+              "role": {"type": "string", "minLength": 1, "maxLength": 120},
+              "date": {"$ref": "#/$defs/__schema2"},
+              "proof": {"type": "string", "minLength": 1, "maxLength": 300}
+            },
+            "required": ["name", "role", "date", "proof"],
+            "additionalProperties": false
+          },
+          "release": {
+            "type": "object",
+            "properties": {
+              "by": {"type": "string", "minLength": 1, "maxLength": 80},
+              "date": {"$ref": "#/$defs/__schema2"},
+              "level": {
+                "anyOf": [
+                  {"type": "number", "const": 0},
+                  {"type": "number", "const": 1},
+                  {"type": "number", "const": 2}
+                ]
+              },
+              "standingRelease": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            },
+            "required": ["by", "date", "level"],
+            "additionalProperties": false
+          },
+          "openItems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {"type": "string", "minLength": 1, "maxLength": 300},
+                "owner": {"$ref": "#/$defs/__schema5"},
+                "due": {"$ref": "#/$defs/__schema2"}
+              },
+              "required": ["item", "owner"],
+              "additionalProperties": false
+            }
+          },
+          "handOff": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "to": {
+                  "anyOf": [
+                    {"$ref": "#/$defs/__schema3"},
+                    {"type": "string", "const": "all"}
+                  ]
+                },
+                "next": {"type": "string", "minLength": 1, "maxLength": 300},
+                "by": {"$ref": "#/$defs/__schema2"}
+              },
+              "required": ["to", "next"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "artifact",
+          "client",
+          "version",
+          "date",
+          "author",
+          "status",
+          "builtFrom",
+          "reviews",
+          "openItems",
+          "handOff"
+        ],
+        "additionalProperties": false
+      },
+      "__schema1": {
+        "type": "string",
+        "enum": [
+          "proposal",
+          "client-brief",
+          "access-checklist",
+          "onboarding-pack",
+          "resource-confirmation",
+          "arabic-brand-sheet",
+          "research-dossier",
+          "competitor-watch",
+          "marketing-strategy",
+          "roadmap-90d",
+          "content-pillars",
+          "measurement-plan",
+          "budget-allocation",
+          "project-plan",
+          "status-report",
+          "task-log",
+          "work-request",
+          "change-order",
+          "brand-guidelines",
+          "creative-direction",
+          "creative-brief",
+          "review-decision",
+          "copy-deliverable",
+          "design-deliverable",
+          "production-plan",
+          "video-deliverable",
+          "content-calendar",
+          "video-brief",
+          "community-rules",
+          "publishing-log",
+          "engagement-log",
+          "seo-audit",
+          "keyword-map",
+          "seo-change-set",
+          "paid-media-plan",
+          "campaign-build",
+          "cro-audit",
+          "experiment-plan",
+          "landing-page-spec",
+          "landing-page-build",
+          "qa-report",
+          "lifecycle-map",
+          "email-campaign",
+          "optimisation-plan",
+          "learning-log",
+          "performance-dashboard",
+          "performance-report",
+          "social-report",
+          "ranking-report",
+          "paid-report",
+          "lifecycle-report",
+          "client-report",
+          "client-update",
+          "account-plan",
+          "escalation",
+          "ops-review",
+          "sop",
+          "agency-scorecard"
+        ]
+      },
+      "__schema2": {"type": "string", "format": "date"},
+      "__schema3": {
+        "type": "string",
+        "enum": [
+          "managing-director",
+          "account-manager",
+          "client-onboarding",
+          "marketing-strategist",
+          "project-manager",
+          "operations-manager",
+          "creative-director",
+          "copywriter",
+          "graphic-designer",
+          "arabic-editor",
+          "social-media-manager",
+          "performance-lead",
+          "seo-specialist",
+          "ppc-specialist",
+          "cro-specialist",
+          "crm-email-specialist",
+          "web-developer",
+          "marketing-analyst"
+        ]
+      },
+      "__schema4": {
+        "type": "object",
+        "properties": {
+          "by": {"$ref": "#/$defs/__schema3"},
+          "date": {"$ref": "#/$defs/__schema2"}
+        },
+        "required": ["by", "date"],
+        "additionalProperties": false
+      },
+      "__schema5": {
+        "anyOf": [
+          {"$ref": "#/$defs/__schema3"},
+          {
+            "type": "object",
+            "properties": {
+              "person": {"type": "string", "minLength": 1, "maxLength": 120}
+            },
+            "required": ["person"],
+            "additionalProperties": false
+          },
+          {"type": "string", "const": "client"}
+        ]
+      },
+      "__schema7": {"type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"},
+      "__schema8": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "enum": [
+              "revenue",
+              "delivery-margin",
+              "net-margin",
+              "cash-months",
+              "overdue-over-45-days",
+              "utilisation",
+              "largest-client-share",
+              "first-time-approval"
+            ]
+          },
+          "now": {"$ref": "#/$defs/__schema9"},
+          "prior": {"$ref": "#/$defs/__schema9"},
+          "twelveMonthAverage": {"$ref": "#/$defs/__schema9"},
+          "limit": {"$ref": "#/$defs/__schema9"},
+          "status": {"$ref": "#/$defs/__schema14"},
+          "owner": {"$ref": "#/$defs/__schema3"}
+        },
+        "required": [
+          "metric",
+          "now",
+          "prior",
+          "twelveMonthAverage",
+          "limit",
+          "status",
+          "owner"
+        ],
+        "additionalProperties": false
+      },
+      "__schema9": {
+        "anyOf": [
+          {"$ref": "#/$defs/__schema10"},
+          {"$ref": "#/$defs/__schema11"},
+          {
+            "type": "object",
+            "properties": {
+              "value": {"type": "number"},
+              "unit": {"type": "string", "minLength": 1, "maxLength": 40}
+            },
+            "required": ["value", "unit"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "__schema10": {"type": "string", "pattern": "^\\d{1,9}\\.\\d{2}$"},
+      "__schema11": {
+        "type": "object",
+        "properties": {
+          "value": {"$ref": "#/$defs/__schema12"},
+          "unit": {"$ref": "#/$defs/__schema13"}
+        },
+        "required": ["value", "unit"],
+        "additionalProperties": false
+      },
+      "__schema12": {"type": "number"},
+      "__schema13": {
+        "type": "string",
+        "enum": [
+          "count",
+          "percent",
+          "ratio",
+          "days",
+          "hours",
+          "stars",
+          "aed",
+          "minutes",
+          "seconds",
+          "milliseconds",
+          "kilobytes",
+          "weeks",
+          "months",
+          "points"
+        ]
+      },
+      "__schema14": {"type": "string", "enum": ["g", "a", "r"]},
+      "__schema15": {
+        "type": "object",
+        "properties": {
+          "month": {"$ref": "#/$defs/__schema7"},
+          "committed": {"$ref": "#/$defs/__schema10"},
+          "likely": {"$ref": "#/$defs/__schema10"},
+          "possible": {"$ref": "#/$defs/__schema10"}
+        },
+        "required": ["month", "committed", "likely", "possible"],
+        "additionalProperties": false
+      },
+      "__schema16": {
+        "type": "object",
+        "properties": {
+          "client": {"type": "string", "minLength": 1, "maxLength": 120},
+          "share": {"$ref": "#/$defs/__schema11"}
+        },
+        "required": ["client", "share"],
+        "additionalProperties": false
+      },
+      "__schema17": {
+        "type": "object",
+        "properties": {
+          "client": {"type": "string", "minLength": 1, "maxLength": 120},
+          "health": {"$ref": "#/$defs/__schema14"},
+          "reason": {"type": "string", "minLength": 1, "maxLength": 300},
+          "nextAction": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["client", "health", "reason", "nextAction"],
+        "additionalProperties": false
+      },
+      "__schema18": {
+        "type": "object",
+        "properties": {
+          "client": {"type": "string", "minLength": 1, "maxLength": 120},
+          "measure": {"type": "string", "minLength": 1, "maxLength": 120},
+          "result": {"$ref": "#/$defs/__schema19"},
+          "target": {"$ref": "#/$defs/__schema19"}
+        },
+        "required": ["client", "measure", "result", "target"],
+        "additionalProperties": false
+      },
+      "__schema19": {
+        "anyOf": [
+          {"$ref": "#/$defs/__schema10"},
+          {"$ref": "#/$defs/__schema11"}
+        ]
+      },
+      "__schema20": {
+        "type": "object",
+        "properties": {
+          "role": {"type": "string", "minLength": 1, "maxLength": 120},
+          "kind": {"type": "string", "enum": ["human", "agent"]},
+          "percent": {"$ref": "#/$defs/__schema11"}
+        },
+        "required": ["role", "kind", "percent"],
+        "additionalProperties": false
+      },
+      "__schema21": {
+        "type": "object",
+        "properties": {
+          "stage": {"type": "string", "minLength": 1, "maxLength": 80},
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "valuePerMonth": {"$ref": "#/$defs/__schema10"},
+          "probability": {"$ref": "#/$defs/__schema11"}
+        },
+        "required": ["stage", "count", "valuePerMonth", "probability"],
+        "additionalProperties": false
+      },
+      "__schema22": {
+        "type": "object",
+        "properties": {
+          "date": {"$ref": "#/$defs/__schema2"},
+          "account": {"type": "string", "minLength": 1, "maxLength": 120},
+          "effect": {"type": "string", "minLength": 1, "maxLength": 300},
+          "owner": {"$ref": "#/$defs/__schema5"}
+        },
+        "required": ["date", "account", "effect", "owner"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

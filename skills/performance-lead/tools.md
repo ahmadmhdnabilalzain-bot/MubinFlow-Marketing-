@@ -1,0 +1,84 @@
+# Tools the Performance Lead operates
+
+Verified: 2026-12-06. You read and decide in these tools; specialists
+build in them. Use them to reconcile, to constrain and to audit.
+
+## Ad platform reporting
+
+- **Google Ads.** Reports that matter: campaign and search-terms
+  reports, impression share and lost share to budget, the
+  attribution reports with assisted conversions [S23], the
+  Performance Max channel performance report [S22], the bid strategy
+  status, change history, and invalid traffic columns [S10].
+  Settings to check: conversion actions and goal, attribution model
+  (data-driven by default for most actions) [S7], account time zone,
+  auto-apply recommendations, brand exclusions and negatives [S8].
+  Limits: daily spend up to twice budget, monthly up to 30.4 times
+  [S1]. Offline conversions and enhanced conversions for leads are
+  moving to the Data Manager API from mid-2026 [S6]. Pitfall:
+  Quality Score is a diagnostic, not a KPI [S21].
+- **Meta Ads Manager and Events Manager.** Reports: results by
+  attribution setting, breakdown by placement and creative,
+  frequency, learning status, Events Manager event match and
+  deduplication. Daily budgets may overspend up to 75 per cent on a
+  day [S2]; the learning phase ends near 50 results in the week
+  after a significant edit [S3]. Conversions API accepts website,
+  app, offline and CRM events [S24], and messaging events for
+  click-to-WhatsApp ads [S11][S12]. Pitfall: default windows include
+  1-day view [S13].
+- **Other channels.** LinkedIn Campaign Manager, TikTok Ads Manager
+  and marketplace consoles: pull spend, qualified outcomes and
+  creative data weekly; the rules in this pack apply unchanged.
+
+## Analytics and CRM
+
+- **Web analytics.** Use it as the neutral counter for sessions and
+  conversions with UTM tags; reconcile with the platforms and the
+  business ([blended against platform](frameworks/blended-vs-platform.md)).
+- **CRM or lead sheet.** The source of truth for lead stages and
+  outcomes. Without a CRM, a shared sheet with stage columns and a
+  daily owner is the minimum.
+- **Call tracking.** Dynamic or fixed numbers per channel, with call
+  length and recordings where permitted.
+- **Store and finance data.** Delivered orders, refunds, margin.
+
+## The allocation model (spreadsheet)
+
+One workbook per client with these sheets:
+
+1. **Inputs:** price basis, costs, repeat rate, refusal rate, goal.
+2. **Economics:** contribution, break-even ROAS, allowable CPA,
+   payback ([unit economics](frameworks/unit-economics.md)).
+3. **Channels:** spend, claimed and business-side outcomes, over-claim
+   ratio, deflated ROAS, marginal return by step.
+4. **Allocation:** envelope, lines, test and reserve, shares check
+   that totals equal 100 per cent.
+5. **Pacing:** planned daily spend with weights, actual, ratio and
+   the action thresholds.
+6. **Forecast:** low, base and high from the funnel rates.
+7. **Change log:** date and time, author, what, why, expected effect.
+
+Wrong currency or time zone that cannot be changed: add a Rates and
+offsets sheet with the dated conversion rate and the hour offset,
+apply them in the Channels sheet, and reconcile on whole weeks
+([UAE angle](uae.md)).
+
+Pitfalls: pasted values that go stale; mixed VAT bases; platform
+dates in a different time zone; formulas hidden in merged cells.
+
+## Alerting
+
+- Platform automated rules and email alerts for spend, zero
+  conversions and policy issues; dashboards with the analyst for
+  daily pacing; messaging alert to the owner for a stop-loss hit
+  ([risk controls](frameworks/risk-controls.md)).
+- Check that alerts reach a person who is on shift in UAE hours.
+
+## What programs can do through APIs
+
+Platform APIs let a program read reports and, with the right
+permissions, change budgets and statuses and upload conversions. Use
+them for reporting pipelines and conversion uploads; require a human
+a person's release for budget changes above the guardrails, and log every API
+change in the change log. Limits and versions change; confirm in the
+platform's developer documentation before building.

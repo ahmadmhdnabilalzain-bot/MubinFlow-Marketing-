@@ -1,0 +1,379 @@
+{
+  "_from": "skills/operations-manager/examples/sop-daleel.md",
+  "envelope": {
+    "artifact": "sop",
+    "client": "Daleel Home Care (fixture client 2, fictional)",
+    "version": 1,
+    "date": "2026-12-06",
+    "author": "operations-manager",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "task-log",
+        "version": 3
+      },
+      {
+        "artifact": "project-plan",
+        "version": 2
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "managing-director",
+      "date": "2026-12-06"
+    },
+    "openItems": [
+      {
+        "item": "Renew the budget-limits standing release",
+        "owner": "performance-lead",
+        "due": "2027-03-01"
+      },
+      {
+        "item": "Review 24 and 48 hour thresholds",
+        "owner": "operations-manager",
+        "due": "2027-10-01"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "all",
+        "next": "Read the SOP",
+        "by": "2026-12-07"
+      },
+      {
+        "to": "ppc-specialist",
+        "next": "Run steps 1 to 8 per status change",
+        "by": "2026-12-07"
+      },
+      {
+        "to": "account-manager",
+        "next": "Tell Khalid, owner (client), of an emergency stop"
+      }
+    ]
+  },
+  "body": {
+    "identity": {
+      "sopId": "OPS-PPC-07",
+      "title": {
+        "$lines": [
+          "Slow down and restart paid search when technicians",
+          "are full"
+        ]
+      },
+      "owner": "operations-manager",
+      "backup": "project-manager",
+      "reviewDate": "2027-06-06",
+      "appliesTo": {
+        "$lines": [
+          "Daleel Home Care, Google Ads search campaigns, Abu",
+          "Dhabi and Al Ain."
+        ]
+      },
+      "doesNotApplyTo": "Google Business Profile, organic work.",
+      "evidence": {
+        "$lines": [
+          "three past capacity days in the dispatch",
+          "spreadsheet."
+        ]
+      }
+    },
+    "purpose": {
+      "$lines": [
+        "Daleel's capacity is limited by technicians.",
+        "Marketing must slow down before customers wait too",
+        "long, and restart when capacity returns. This SOP",
+        "prevents paying for enquiries the business cannot",
+        "serve in the promised window."
+      ]
+    },
+    "triggerAndInputs": {
+      "trigger": {
+        "$lines": [
+          "Mariam (dispatcher) posts the capacity status in the",
+          "shared channel, or the daily backlog report shows",
+          "jobs booked more than 48 hours out [judgment]."
+        ]
+      },
+      "inputs": [
+        "paid-media-plan",
+        "the dispatch spreadsheet",
+        "the campaign list with daily budgets"
+      ]
+    },
+    "roles": {
+      "does": {
+        "$lines": [
+          "ppc-specialist changes budgets inside its standing",
+          "release (the limits in the paid-media-plan, signed",
+          "by a person) and safe-stops its own campaigns under",
+          "this SOP; Mariam, dispatcher (client), reports",
+          "capacity and confirms Green."
+        ]
+      },
+      "signsOff": "operations-manager signs off the capacity log.",
+      "releases": {
+        "$lines": [
+          "a person releases any budget change outside the",
+          "standing release; Samira Haddad, agency director."
+        ]
+      },
+      "told": {
+        "$lines": [
+          "account-manager tells Khalid, owner (client), of any",
+          "stop."
+        ]
+      }
+    },
+    "toolsAndAccess": {
+      "$lines": [
+        "Google Ads (standard access for the PPC specialist",
+        "agent; admin stays with Khalid and the second agency",
+        "admin), the shared channel, the dispatch spreadsheet",
+        "(read-only), the capacity log."
+      ]
+    },
+    "steps": [
+      {
+        "action": {
+          "$lines": [
+            "Read the capacity status. Capacity states: Green",
+            "(slots within 24 hours), Amber (slots in 24 to 48",
+            "hours), Red (none within 48 hours)."
+          ]
+        },
+        "doneWhen": "the state and the time are logged."
+      },
+      {
+        "action": "If Green, do nothing; record the check.",
+        "doneWhen": "the log has a line."
+      },
+      {
+        "action": {
+          "$lines": [
+            "If Amber, cut daily budgets of non-emergency",
+            "campaigns (deep cleaning, annual contracts) by 30",
+            "per cent and keep emergency campaigns at full budget",
+            "[judgment]."
+          ]
+        },
+        "doneWhen": {
+          "$lines": [
+            "each changed budget shows in the platform and the",
+            "log lists before and after."
+          ]
+        }
+      },
+      {
+        "action": {
+          "$lines": [
+            "If Red, the PPC specialist stops non-emergency",
+            "campaigns (a safe stop) and cuts emergency campaigns",
+            "by 50 per cent; call extensions stay on."
+          ]
+        },
+        "doneWhen": {
+          "$lines": [
+            "the campaign list shows the states and the log lists",
+            "them."
+          ]
+        }
+      },
+      {
+        "action": {
+          "$lines": [
+            "Post the change in the shared channel with the time",
+            "and the restart rule."
+          ]
+        },
+        "doneWhen": "Mariam reacts or replies."
+      },
+      {
+        "action": {
+          "$lines": [
+            "Check the platform the same day at 16:00 for budget",
+            "spent and conversions, and next morning at 09:00."
+          ]
+        },
+        "doneWhen": "both checks are logged."
+      },
+      {
+        "action": {
+          "$lines": [
+            "Restart: when the dispatcher reports Green for one",
+            "full working day, restore budgets in steps (50 per",
+            "cent, then 100 per cent the next day) [judgment]."
+          ]
+        },
+        "doneWhen": "budgets match the plan and the log shows both steps."
+      },
+      {
+        "action": {
+          "$lines": [
+            "Weekly: compare stops with the booked-jobs figure",
+            "and the cost per booked job; list lost-enquiry",
+            "estimates."
+          ]
+        },
+        "doneWhen": "the line appears in the ops-review."
+      }
+    ],
+    "decisionPoints": [
+      {
+        "$lines": [
+          "Capacity Red is the stop rule of the ppc-specialist",
+          "for this client."
+        ]
+      },
+      {
+        "$lines": [
+          "Heat-wave peak (April to September): expect Amber by",
+          "11:00; ask Mariam for a morning status at 08:30",
+          "daily."
+        ]
+      },
+      {
+        "$lines": [
+          "Two or more Red days in a week: escalate to the",
+          "Managing Director and the account manager; the fix",
+          "is capacity (a subcontract technician) or a price",
+          "change, not more stopping."
+        ]
+      },
+      {
+        "$lines": [
+          "A stop longer than 3 days on emergency campaigns:",
+          "the account manager tells Khalid and the agency",
+          "checks that the client's Google Business Profile",
+          "hours match."
+        ]
+      },
+      {
+        "$lines": [
+          "Budget changes above 50 per cent in one day are",
+          "outside the standing release: a person releases",
+          "them."
+        ]
+      }
+    ],
+    "qualityGate": {
+      "checked": {
+        "$lines": [
+          "budgets in the platform equal the log; no campaign",
+          "is stopped that the plan marks \"never stop\"",
+          "(emergency brand search)."
+        ]
+      },
+      "by": "operations-manager after each change.",
+      "evidence": {
+        "$lines": [
+          "the platform's budget page and the log row, both",
+          "dated."
+        ]
+      },
+      "onFail": {
+        "$lines": [
+          "restore the budgets in the log and ask Mariam,",
+          "dispatcher (client), to confirm the state."
+        ]
+      }
+    },
+    "guardrails": [
+      {
+        "$lines": [
+          "Never stop or change campaigns without a logged",
+          "capacity status."
+        ]
+      },
+      {
+        "$lines": [
+          "Never delete a campaign, keyword list or conversion",
+          "setting."
+        ]
+      },
+      {
+        "$lines": [
+          "Never change bids or targeting under this SOP; only",
+          "budgets and on or off state."
+        ]
+      }
+    ],
+    "failureModes": [
+      {
+        "$lines": [
+          "Status stale: Mariam's last message is older than 4",
+          "hours. Ask before acting."
+        ]
+      },
+      {
+        "$lines": [
+          "Restart too fast: a surge of enquiries after Red.",
+          "Use steps in step 7."
+        ]
+      },
+      {
+        "$lines": [
+          "Agent changes the wrong account: confirm the account",
+          "id in the log before each change."
+        ]
+      }
+    ],
+    "outputsAndRecords": {
+      "produced": "Capacity log",
+      "storedAt": "agency storage",
+      "logged": {
+        "$lines": [
+          "one row per check with time, state, action, before,",
+          "after, signer; references to campaigns only, no",
+          "customer data"
+        ]
+      },
+      "retentionMonths": 12
+    },
+    "timeAndServiceLevel": {
+      "effortPerRun": {
+        "value": 10,
+        "unit": "minutes"
+      },
+      "longestWait": {
+        "value": 30,
+        "unit": "minutes"
+      },
+      "countedIn": {
+        "from": "08:00",
+        "to": "17:00",
+        "days": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday"
+        ]
+      }
+    },
+    "changeLog": [
+      {
+        "date": "2026-12-06",
+        "version": "v1",
+        "change": "First version",
+        "reason": "Capacity peak",
+        "signer": "managing-director"
+      }
+    ],
+    "testRecord": {
+      "tester": "project-manager",
+      "date": "2026-12-06",
+      "asked": {
+        "$lines": [
+          "what the 24 and 48 hour rule counts from; whether",
+          "call extensions stay on in Red."
+        ]
+      },
+      "fixed": {
+        "$lines": [
+          "step 1 now states the time the state is read from;",
+          "step 4 says call extensions stay on."
+        ]
+      }
+    }
+  }
+}

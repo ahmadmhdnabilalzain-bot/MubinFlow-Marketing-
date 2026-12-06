@@ -1,0 +1,434 @@
+{
+  "_from": "skills/managing-director/examples/proposal-tharwa-advisory.md",
+  "envelope": {
+    "artifact": "proposal",
+    "client": {
+      "$lines": [
+        "Tharwa Advisory (fictional fixture client), Dubai",
+        "free zone"
+      ]
+    },
+    "version": 1,
+    "date": "2026-11-18",
+    "author": "managing-director",
+    "status": "released",
+    "builtFrom": [],
+    "reviews": [],
+    "clientApproval": {
+      "name": "Hessa",
+      "role": "managing partner",
+      "date": "2026-11-27",
+      "proof": "signed copy in the client folder"
+    },
+    "release": {
+      "by": "Yusuf Haddad, agency owner",
+      "date": "2026-11-18",
+      "level": 1
+    },
+    "openItems": [
+      {
+        "item": "Counsel confirms governing law and forum",
+        "owner": "managing-director",
+        "due": "2026-11-25"
+      },
+      {
+        "item": "Case notes need written client consent",
+        "owner": "account-manager",
+        "due": "2027-01-30"
+      },
+      {
+        "item": "Search test: decide on month-3 lead cost",
+        "owner": "performance-lead",
+        "due": "2027-03-18"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "start onboarding",
+        "by": "2026-11-28"
+      },
+      {
+        "to": "client-onboarding",
+        "next": "start onboarding",
+        "by": "2026-11-28"
+      },
+      {
+        "to": "operations-manager",
+        "next": "confirm resources from scope and fee",
+        "by": "2026-11-30"
+      }
+    ]
+  },
+  "body": {
+    "situation": {
+      "goal": {
+        "$lines": [
+          "25 qualified leads a month (a company with",
+          "turnover of at least AED 3 million that has booked",
+          "a discovery call), at no more than AED 900 each,",
+          "within six months. Month-six target stated as a",
+          "range: 18 to 25."
+        ]
+      },
+      "baseline": {
+        "$lines": [
+          "8 qualified leads a month, mostly referrals;",
+          "managing partner 5,200 LinkedIn followers; company",
+          "page 640; CRM of 1,900 contacts never emailed;",
+          "sales cycle 30 to 60 days ending in a proposal",
+          "(client brief, 2026-11-12)."
+        ]
+      },
+      "constraints": {
+        "$lines": [
+          "media AED 12,000 a month; tax content must be",
+          "accurate and dated; no promise of a tax outcome;",
+          "client names confidential."
+        ]
+      },
+      "valueCheck": {
+        "$lines": [
+          "17 extra qualified leads at 22% become about 3.7",
+          "clients a month. At AED 30,000 a year and a 52%",
+          "margin on fees (no returns or fees to deduct) each",
+          "adds about AED 15,600 of year-one contribution,",
+          "about AED 58,000 per month's intake against AED",
+          "30,500 of fee and media a month. At AED 900 the",
+          "media ceiling is AED 22,500; the budget buys about",
+          "13 leads, so the rest must come from email and",
+          "LinkedIn."
+        ]
+      }
+    },
+    "approach": {
+      "moves": [
+        {
+          "move": "Fix the lead definition and tracking",
+          "measure": "leads counted"
+        },
+        {
+          "move": {
+            "$lines": [
+              "Email the 1,900 contacts a dated, reviewed",
+              "tax-update series"
+            ]
+          },
+          "measure": "calls booked from email"
+        },
+        {
+          "move": {
+            "$lines": [
+              "Run LinkedIn lead-generation ads to finance",
+              "managers and founders above the turnover line"
+            ]
+          },
+          "measure": "cost per qualified lead"
+        },
+        {
+          "move": {
+            "$lines": [
+              "Turn Hessa's monthly posts into a reviewed",
+              "twice-weekly series"
+            ]
+          },
+          "measure": "inbound calls"
+        },
+        {
+          "move": {
+            "$lines": [
+              "Publish two anonymised case notes with consent"
+            ]
+          },
+          "measure": "calls citing them"
+        }
+      ],
+      "whyThis": {
+        "$lines": [
+          "the sector has few buyers and search keywords are",
+          "costly, so a search test in month three decides",
+          "whether to add it."
+        ]
+      }
+    },
+    "scopeOfWork": {
+      "deliverables": [
+        {
+          "deliverable": "LinkedIn posts, managing partner",
+          "count": 8,
+          "frequency": "monthly",
+          "format": "text and image"
+        },
+        {
+          "deliverable": "Company page posts",
+          "count": 4,
+          "frequency": "monthly",
+          "format": "text and image"
+        },
+        {
+          "deliverable": "Emails to the CRM",
+          "count": 2,
+          "frequency": "monthly",
+          "format": "HTML email"
+        },
+        {
+          "deliverable": "LinkedIn lead-generation campaign",
+          "count": 1,
+          "frequency": "monthly",
+          "format": "managed campaign"
+        },
+        {
+          "deliverable": "Landing page update",
+          "count": 1,
+          "frequency": "monthly",
+          "format": "live page"
+        },
+        {
+          "deliverable": "Report",
+          "count": 1,
+          "frequency": "monthly",
+          "format": "PDF, 5 pages"
+        }
+      ],
+      "diagnostic": {
+        "scope": {
+          "$lines": [
+            "set-up in weeks 1 to 3: tracking plan, CRM",
+            "clean-up, lead definition, landing page"
+          ]
+        },
+        "fee": "12000.00"
+      },
+      "serviceLevels": {
+        "replyBusinessDays": 1,
+        "reportDate": "fifth working day of each month"
+      },
+      "languages": {
+        "spoken": [
+          "English",
+          "Arabic only on request, priced separately"
+        ],
+        "arabicChecker": "a native Arabic reviewer"
+      }
+    },
+    "assumptions": {
+      "accessAndAssets": {
+        "what": "LinkedIn, CRM and website access",
+        "withinDays": 5
+      },
+      "approvals": {
+        "approver": "Hessa or her named reviewer",
+        "turnaroundDays": 2,
+        "feedbackRounds": 1
+      },
+      "thirdParties": {
+        "$lines": [
+          "LinkedIn ad policies and costs as at signature."
+        ]
+      }
+    },
+    "exclusions": {
+      "items": [
+        "Media spend",
+        "stock photography licences",
+        "website rebuild",
+        "Arabic translation",
+        "event attendance",
+        "any tax advice",
+        {
+          "$lines": [
+            "any promise of a number of leads in a given month"
+          ]
+        }
+      ]
+    },
+    "timeline": {
+      "startTrigger": "signature of the proposal, 2026-11-27",
+      "firstDeliverable": {
+        "what": "tracking plan live",
+        "date": "2026-12-18"
+      },
+      "firstReport": "2027-01-07",
+      "reviewPoint": "2027-02-25",
+      "reviewDecision": {
+        "decision": "go or stop on the LinkedIn search test",
+        "measure": {
+          "$lines": [
+            "cost per qualified lead against the AED 900",
+            "ceiling"
+          ]
+        }
+      }
+    },
+    "feesAndBilling": {
+      "feeModel": "hybrid",
+      "fees": [
+        {
+          "label": "Set-up",
+          "amount": "12000.00",
+          "per": "once"
+        },
+        {
+          "label": "Retainer",
+          "amount": "18500.00",
+          "per": "month"
+        }
+      ],
+      "vat": {
+        "rate": {
+          "value": 5,
+          "unit": "percent"
+        },
+        "amounts": [
+          {
+            "invoice": "set-up invoice",
+            "amount": "600.00"
+          },
+          {
+            "invoice": "each retainer invoice",
+            "amount": "925.00"
+          }
+        ]
+      },
+      "deposit": {
+        "amount": "12000.00",
+        "invoiced": "the set-up fee, invoiced on signature"
+      },
+      "billing": {
+        "date": "first working day of each month in advance",
+        "paymentTermDays": 30,
+        "method": "bank transfer"
+      },
+      "media": {
+        "monthly": "12000.00",
+        "paidBy": "the client direct to LinkedIn"
+      },
+      "performanceElement": {
+        "base": "18500.00",
+        "bonus": "3000.00",
+        "trigger": {
+          "$lines": [
+            "a month with 20 or more qualified leads recorded",
+            "in the client's CRM"
+          ]
+        },
+        "cap": "3000.00",
+        "dataSource": "the client's CRM"
+      },
+      "priceReview": {
+        "frequency": "annual",
+        "noticeDays": 60,
+        "limit": "capped at 5%"
+      },
+      "validUntil": "2026-12-18"
+    },
+    "changeControl": {
+      "raised": "in writing by `account-manager`",
+      "estimated": "at the rate card",
+      "approved": "before it starts",
+      "billed": "on the next monthly invoice",
+      "ratePerHour": "450.00",
+      "ratePerDay": "3200.00",
+      "approver": {
+        "name": "Arjun",
+        "role": "business development"
+      }
+    },
+    "governanceAndAiUse": {
+      "contacts": {
+        "agency": [
+          {
+            "contact": "account-manager",
+            "role": "account lead for the agency"
+          }
+        ],
+        "client": [
+          {
+            "name": "Hessa",
+            "role": "managing partner"
+          },
+          {
+            "name": "Arjun",
+            "role": "business development"
+          }
+        ]
+      },
+      "meetingRhythm": {
+        "who": [
+          "account-manager",
+          {
+            "person": "Hessa"
+          },
+          {
+            "person": "Arjun"
+          }
+        ],
+        "length": {
+          "value": 45,
+          "unit": "minutes"
+        },
+        "often": "once a month, after the report"
+      },
+      "reportDate": "fifth working day",
+      "escalationRoute": {
+        "$lines": [
+          "escalation to `managing-director` after two missed",
+          "deadlines"
+        ]
+      },
+      "aiUse": {
+        "work": "AI agents draft posts, emails and reports",
+        "reviewer": {
+          "$lines": [
+            "a named person reviews every item before it goes",
+            "out and Hessa approves every tax statement"
+          ]
+        },
+        "releaseLevel": "Release level 0 for 30 days, then 1",
+        "humanOnlyRoute": "on request"
+      }
+    },
+    "terms": {
+      "term": {
+        "value": 6,
+        "unit": "months"
+      },
+      "renewal": "then monthly",
+      "noticeDays": 30,
+      "termination": "either side may end it after the term",
+      "ownership": {
+        "$lines": [
+          "accounts, audiences and content belong to the",
+          "client"
+        ]
+      },
+      "toolLicence": "the agency keeps its templates",
+      "confidentiality": {
+        "$lines": [
+          "Confidentiality both ways; client names never",
+          "published without written consent"
+        ]
+      },
+      "dataProtection": {
+        "$lines": [
+          "the agency processes the client's contacts only on",
+          "its written instructions under a data-processing",
+          "term"
+        ]
+      },
+      "liabilityLimit": {
+        "value": 3,
+        "unit": "months"
+      },
+      "governingLawAndForum": {
+        "notKnown": {
+          "$lines": [
+            "`managing-director` confirms with counsel by",
+            "2026-11-25"
+          ]
+        }
+      },
+      "exitHandoverWorkingDays": 10
+    }
+  }
+}

@@ -1,0 +1,60 @@
+# Engagement tactics and their honest limits
+
+## When to use
+
+Use when the client asks for more comments, shares or saves, or when
+posts reach people who do not react. Do not treat engagement as the
+goal when the goal is bookings; read it as a signal that content lands.
+
+## Tactics that work, with limits
+
+- Ask a question the audience can answer in one line; limit: generic
+  questions ("thoughts?") draw empty replies.
+- Reply to every comment in the first hour on important posts; limit:
+  scales poorly; use it for pillar posts only [judgment].
+- Pin the best comment; limit: only for good ones.
+- Ask for a save or share when the post is a checklist or a guide, in
+  words that state the benefit ("save this for your next service");
+  limit: not on every post.
+- Use polls and quiz stickers in stories to learn; limit: low action
+  value unless the answer changes something.
+- Reply to comments with a video reply on TikTok or Instagram to reuse
+  questions as content; limit: needs a camera slot.
+- Collaborate: Instagram collab posts publish to both audiences. [S68]
+- Respond to people who mention the brand in their stories; limit:
+  needs listening.
+
+## Tactics that hurt
+
+- Engagement bait ("comment YES for the link"): platforms may reduce
+  reach for posts that beg for reactions [judgment]; and it fills the
+  inbox with unanswerable noise.
+- Giveaways that require a follow, a tag and a share: they attract
+  prize-seekers, inflate numbers and need a permit in the UAE (see the
+  [UAE file](../uae.md)); run only with a stated goal and permit.
+- Pods and bought engagement: LinkedIn bans inauthentic engagement
+  [S31]; Google calls paid or fake reviews fake engagement. [S53]
+- Auto-comment tools: banned or limited on several networks; see
+  [API limits](api-limits.md).
+
+## How to read engagement honestly
+
+- Engagement rate by followers varies by platform; a 2025 benchmark of
+  brand accounts put averages at 3.70% on TikTok, 0.48% Instagram,
+  0.15% Facebook and 0.12% X, using different interaction definitions
+  per platform, so cross-platform comparison is invalid. [S11]
+- A 2025 industry report found year-on-year declines in engagement on
+  every major platform it tracked. [S10] Set targets from the
+  account's own history.
+
+## Worked mini-example
+
+Daleel Home Care posts "Which room's AC is the loudest?" with three
+buttons in stories; 410 votes. The result becomes a reel ("Why the
+bedroom unit rattles") and a quote for a service bundle. Engagement fed
+content and a product, not a vanity number.
+
+## Failure modes
+
+- Chasing comments from people outside the target audience.
+- Answering every comment with an emoji: no conversation, no signal.

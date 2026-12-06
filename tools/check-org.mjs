@@ -1,0 +1,89 @@
+#!/usr/bin/env node
+// Cross-checks the org files and the skills tree. Exit 1 on any problem.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  checkArtifacts, checkTemplates, checkReporting, checkSkillNames,
+} from './lib/org.mjs';
+import { checkLifecycle } from './lib/lifecycle.mjs';
+import { checkWaivedBy } from './lib/waived.mjs';
+import { checkRelease } from './lib/release.mjs';
+import { checkServices } from './lib/services.mjs';
+import { checkProduct } from './lib/product.mjs';
+import { checkReleasedBy } from './lib/released-by.mjs';
+import { checkReleaseFlag } from './lib/release-flag.mjs';
+import { loadLifecycle, loadRelease } from './lib/split.mjs';
+import { checkArtifactFiles, checkAgentFiles } from './lib/completeness.mjs';
+import { checkReservedNames } from './lib/names.mjs';
+import { checkPatches } from './lib/patches.mjs';
+
+const HELP = `Usage: node tools/check-org.mjs [--root DIR] [--allow-patches]
+
+Cross-checks org/, skills/, agents/ and the contract package.
+  --root DIR     check the tree at DIR (default: this repository)
+  --allow-patches  do not fail when a patches file under the contract
+                 fixtures holds a record (on by default: the packs
+                 are done, so every patches file must be empty)
+  --help         show this text`;
+
+const readJson = (root, name) =>
+  JSON.parse(fs.readFileSync(path.join(root, 'org', name), 'utf8'));
+
+export function problems(root, opts = {}) {
+  const org = readJson(root, 'org.json');
+  const arts = readJson(root, 'artifacts.json').artifacts;
+  const packs = readJson(root, 'packs.json').packs;
+  const agents = new Set(org.agents.map((a) => a.id));
+  const artIds = new Set(arts.map((a) => a.id));
+  const life = loadLifecycle(root, org);
+  const rel = loadRelease(root, agents);
+  const runtime = readJson(root, 'runtime.json');
+  const services = readJson(root, 'services.json').services;
+  const product = readJson(root, 'product.json');
+  return [
+    ...checkArtifacts(arts, org),
+    ...checkTemplates(arts, org, packs),
+    ...checkReporting(org),
+    ...checkSkillNames(root),
+    ...life.problems,
+    ...checkLifecycle(life.data, arts, org),
+    ...checkReleaseFlag(root, arts, life.data),
+    ...rel.problems,
+    ...checkRelease(rel.data, agents, artIds, root),
+    ...checkServices(services, arts, life.data),
+    ...checkProduct(product, arts, rel.data.standingReleases,
+      rel.data.classes, services, life.data),
+    ...checkReleasedBy(life.data, arts, rel.data.classes),
+    ...checkWaivedBy(life.data, arts, rel.data.standingReleases,
+      rel.data.classes),
+    ...checkArtifactFiles(root, arts),
+    ...checkAgentFiles(root, org.agents, runtime),
+    ...checkReservedNames(root),
+    ...(opts.allowPatches ? [] : checkPatches(root)),
+  ];
+}
+
+export function main(argv) {
+  if (argv.includes('--help')) {
+    console.log(HELP);
+    return 0;
+  }
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const i = argv.indexOf('--root');
+  const root = i >= 0 ? path.resolve(argv[i + 1]) : path.resolve(here, '..');
+  let found;
+  try {
+    found = problems(root, { allowPatches: argv.includes('--allow-patches') });
+  } catch (err) {
+    found = [`cannot read org files: ${err.message}`];
+  }
+  for (const p of found) console.log(p);
+  console.log(found.length ? `${found.length} problems` : 'org ok');
+  return found.length ? 1 : 0;
+}
+
+if (process.argv[1]
+  && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = main(process.argv.slice(2));
+}

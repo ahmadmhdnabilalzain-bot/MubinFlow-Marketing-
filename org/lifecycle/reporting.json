@@ -1,0 +1,98 @@
+{
+  "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
+  "stage": "reporting",
+  "order": [
+    "paid-report",
+    "social-report",
+    "ranking-report",
+    "lifecycle-report",
+    "client-report",
+    "client-update",
+    "account-plan"
+  ],
+  "artifacts": {
+    "paid-report": {
+      "needs": [{ "artifact": "measurement-plan", "status": "signed-off" }],
+      "cadence": "weekly",
+      "clientApproval": "none",
+      "release": true,
+      "releasedBy": "show"
+    },
+    "social-report": {
+      "needs": [
+        { "artifact": "publishing-log", "status": "draft" },
+        { "artifact": "engagement-log", "status": "draft" },
+        { "artifact": "measurement-plan", "status": "signed-off" }
+      ],
+      "cadence": "weekly",
+      "clientApproval": "none",
+      "release": false
+    },
+    "ranking-report": {
+      "needs": [
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off",
+          "version": "v1"
+        }
+      ],
+      "cadence": "monthly",
+      "clientApproval": "none",
+      "release": true,
+      "releasedBy": "show",
+      "feeds": ["optimisation-plan"]
+    },
+    "lifecycle-report": {
+      "needs": [
+        { "artifact": "lifecycle-map", "status": "signed-off" },
+        { "artifact": "email-campaign", "status": "signed-off" }
+      ],
+      "cadence": "monthly",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["optimisation-plan"]
+    },
+    "client-report": {
+      "needs": [
+        { "artifact": "performance-report", "status": "draft" },
+        { "artifact": "paid-report", "status": "signed-off" },
+        { "artifact": "lifecycle-report", "status": "signed-off" }
+      ],
+      "needsWhen": [
+        {
+          "artifact": "arabic-brand-sheet",
+          "status": "signed-off",
+          "when": "the piece carries Arabic",
+          "whenId": "piece-carries-arabic",
+          "holdsWhen": "plan"
+        }
+      ],
+      "cadence": "monthly",
+      "clientApproval": "none",
+      "release": true,
+      "releasedBy": "show"
+    },
+    "client-update": {
+      "needs": [
+        { "artifact": "status-report", "status": "draft" },
+        { "artifact": "performance-report", "status": "draft" }
+      ],
+      "cadence": "weekly",
+      "clientApproval": "none",
+      "release": true,
+      "releasedBy": "show",
+      "feeds": ["client-update"]
+    },
+    "account-plan": {
+      "needs": [
+        { "artifact": "client-report", "status": "signed-off" },
+        { "artifact": "engagement-log", "status": "draft" },
+        { "artifact": "agency-scorecard", "status": "draft" }
+      ],
+      "cadence": "quarterly",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["account-plan"]
+    }
+  }
+}

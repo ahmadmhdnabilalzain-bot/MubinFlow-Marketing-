@@ -1,0 +1,112 @@
+# Template: qa-report
+
+Artifact id `qa-report`. Produced by the web developer, signed off by
+the operations-manager. Reviewed by the seo-specialist and the
+cro-specialist. Each line needs evidence: a screenshot, a tool output,
+a log or a URL. A line without evidence is "Not known:" and how it
+will be found. The automated UX check report is the last section.
+
+```
+# Pre-launch QA: tracking, links, speed, access (`qa-report`)
+
+- Client: <client name>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `web-developer`
+- Status: draft | in review | changes requested | signed off |
+  superseded
+- Built from: `landing-page-build` v<n>, `landing-page-spec` v<n>,
+  `measurement-plan` v<n>
+- Reviews: `seo-specialist`: agree | change | object, <YYYY-MM-DD>
+- Sign-off: `operations-manager`, <YYYY-MM-DD>
+
+## Scope
+- Environment tested (staging or live), date (YYYY-MM-DD), tester.
+- Build or theme version tested.
+- URLs tested: a list.
+- Not tested and why.
+
+## Result
+- One of: pass, pass with accepted defects, fail.
+- Counts of blocker, major and minor defects.
+
+## Devices and browsers
+- Markdown table, columns Device, Browser, Width (px), Result,
+  Evidence (a file or link).
+
+## Links and buttons
+- Crawl summary: links checked, broken found.
+- Manual checks: tel link, WhatsApp link, each with its result.
+
+## Forms
+- Markdown table, columns Case, Result, Record seen, Seconds. Cases:
+  valid, invalid, empty, Arabic, long, duplicate, spam; for a store
+  add the checkout cases. Seconds is the notification time.
+
+## Tracking
+- Markdown table, one row per plan event, columns Event, Preview,
+  Debug view, Platform helper, Consent denied, Reload.
+- Tools and versions used.
+- Test traffic excluded: how.
+- Server and browser de-duplication result, or "Not applicable:".
+
+## Speed
+- Method (throttled mobile profile), date (YYYY-MM-DD).
+- LCP in ms, and the LCP target in ms.
+- CLS and requests (a count).
+- Interaction: INP or total blocking time, in ms.
+- Weight and budget, each in KB.
+- Main cause and proposed fix, or "Not applicable:".
+- Field status: the three vitals, or "Not known:" and when read.
+
+## Accessibility
+- Automated tool and result.
+- Keyboard, 200% zoom, screen reader (name the reader): each a result.
+- The six common failure categories: found and fixed.
+
+## Language and direction
+- Arabic layout, English layout, language switch,
+  mixed-direction text: each a result.
+
+## Search basics
+- Title: a result.
+- Description: a result.
+- Canonical, robots, hreflang, schema, redirects, sitemap: each a
+  result.
+
+## Security and privacy
+- HTTPS and mixed content; headers; cookies after reject; scripts
+  register; secrets check: each a result.
+
+## Content match
+- Price, offer, phone, address, claims against the approved copy:
+  each a result.
+
+## Rollback
+- Restore point location.
+- Rollback steps.
+- Rollback time in minutes.
+- Tested: yes or no.
+- Tested where: staging or live.
+
+## Defects
+| Id | Severity | Where | Evidence | Owner | Status |
+|----|----------|-------|----------|-------|--------|
+| D1 | blocker, major or minor | page | file or link | agent id | open |
+
+## Automated UX checks
+- Latest run date (YYYY-MM-DD) and the report in the format of the
+  automated UX checks playbook.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Accepted defects, risks, decisions open | agent id | YYYY-MM-DD or - |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `ppc-specialist` | start or hold the campaign per the result | YYYY-MM-DD |
+| `cro-specialist` | read the speed and accessibility results | YYYY-MM-DD |
+| `seo-specialist` | read the search basics and crawl results | YYYY-MM-DD |
+| `marketing-analyst` | use the tracking test log | YYYY-MM-DD |
+```

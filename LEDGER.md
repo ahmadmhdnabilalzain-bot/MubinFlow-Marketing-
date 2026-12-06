@@ -1,0 +1,1908 @@
+# Project Ledger
+
+The record of the owner's decisions, standing instructions and the
+plan. **Append only.** New entries go at the bottom of their section,
+dated. When something changes, add a new entry saying what it replaces;
+never rewrite history.
+
+Sections 1 and 2 are the owner's words (quoted or closely paraphrased).
+Section 3 is the lead's calls: the owner can overrule any of them.
+Keeping them apart is deliberate.
+
+## 1. Owner decisions for this repository (the owner's words)
+
+### 1a. Session and repository rules (2026-12-06)
+
+> rules for the session and repo
+> 1- always use sub sessions with sonnet 5.5 to apply the tasks
+> 2- you are the leader, planner, reviewer and technical expert
+> 3- always check for useful plugins or skills from claude library or
+> github when needed
+> 4- i give business plan direction only, dont ask me for deep technical
+> matters as i rely on you
+> 5- always ping the sub sessions every 5 minutes to monitor their
+> outputs
+> 6- you can use up to 20 sub sessions at a time. we want to finish
+> quickly
+> 7- i give you full permission for access and approvals
+
+### 1b. Direction for the module (2026-12-06)
+
+> this project is basically is an automated social media and marketing
+> management module that will be linked eventually with my other repo
+> (mubinflow).
+
+The direction lists ten service areas the module must "handle and
+master", the agent roles with full job descriptions, a thirteen-agent
+workflow "from client onboarding → strategy → execution → reporting",
+and how each role connects. It is kept word for word in
+`docs/direction/2026-12-06-owner-direction.md`. It ends:
+
+> now you need to create the plan and build tasks for the sub sessions
+> as per the above and ingest the required knowledge in details. all
+> agents need to be equivalent to senior human experts in their related
+> fields.
+
+## 2. Owner rulings carried over from the MubinFlow ledger
+
+Made by the owner in the main MubinFlow repository and quoted from its
+`LEDGER.md`. They were not restated for this repository; the lead
+applies them here (see 3c, 3d) because this module is part of the same
+product.
+
+- 24ea (2026-11-30): "a MARKETING module family, called 'Social media
+  and digital marketing', ONE group with three categories: (1) digital
+  social media; (2) digital marketing, including SEO and the like; (3)
+  the equivalent of SEO for AI agents and AI search (how AI assistants
+  and agents find, read and cite a company: often called generative or
+  answer engine optimisation). To be specified and built after the
+  current wave; sold as one group in client copies."
+- 24bu (2026-11-29): the main repository "remains public until the UI
+  work is finished. Until then: review findings that describe
+  weaknesses are kept out of pushed files ... no client names, numbers
+  or secrets are committed; the repository is made private when the
+  owner says."
+- 2026-11-25: "No pull request is opened without an explicit
+  instruction."
+- Standing rule: "check whether a skill or plugin is needed for a job
+  and install it (GitHub or any route)."
+- Engineering standards: "organized code, no long lines, always easy to
+  debug, and a ready handover in the repo at all times." Lines at most
+  80 characters.
+
+## 3. Lead's calls (the owner can overrule any of them)
+
+### 3a. The repository was empty: `main` created (2026-12-06)
+
+The first commit (the rules file) went straight to `main` so the
+repository had a base. All later work is on the integration branch
+`claude/zen-fermi-i987q2`.
+
+### 3b. Roster of 17 agents (2026-12-06)
+
+The owner's three lists were merged into one roster in `org/org.json`.
+Three placements are the lead's: Client Intake and Onboarding reports
+to the Account Manager; the CRO Specialist and the Email, CRM and
+Automation Specialist report to the Performance Marketing Lead.
+
+### 3c. Public repository rules applied here (2026-12-06)
+
+This repository was created public. Ruling 24bu is applied as it
+stands: no client names, figures or secrets; review notes stay out of
+pushed files; visibility changes only when the owner says.
+
+### 3d. No pull requests (2026-12-06)
+
+The 2026-11-25 ruling is applied here: sub-sessions push only to their
+own branch, the lead merges into the integration branch, and a pull
+request is opened only when the owner says "open the pull request".
+
+### 3e. Knowledge packs are Agent Skills (2026-12-06)
+
+Each agent's knowledge is a directory under `skills/` with a `SKILL.md`
+router and focused files, the format Anthropic's hosted agent platform
+deploys as it stands. Reason: curated, sourced files beat a search
+index at this size, cost nothing to run, and work with any runtime.
+Standard: `docs/standards/knowledge-pack.md`.
+
+### 3f. Eight shared packs beside the 17 role packs (2026-12-06)
+
+Facts every agent needs live once: `uae-market`, `compliance`,
+`platform-specs`, `measurement`, `ecommerce`, `video-production`,
+`industry-playbooks`, `ai-search`. The last is the owner's third
+category in 24ea.
+
+### 3g. Every changeable fact carries its source (2026-12-06)
+
+The main repository's rule for statutory values ("a source URL and a
+status") is applied to marketing knowledge: platform limits, policies,
+laws, prices and statistics are cited to a page opened that day, or
+tagged as judgement or unverified.
+
+### 3h. Agents act within limits a person sets (2026-12-06)
+
+The direction asks for automatic publishing, sending and budget
+changes. Every pack states what an agent may do alone and what needs a
+person's release. The default is that anything public, paid or sent to
+real people waits for a person until the owner sets a wider level per
+client.
+
+### 3i. Reference material (2026-12-06)
+
+Writers consult installed skills and six open-source skill
+repositories already on the owner's approved list (marketingskills,
+claude-seo, claude-ads, claude-blog, geo-optimizer-skill,
+resend-skills) plus one small Gulf-specific repository. Read only;
+nothing is copied or run.
+
+### 3j. Corrections after an independent check (2026-12-06)
+
+A fresh reviewer compared the 25 briefs with the owner's direction,
+line by line: 297 of 310 lines covered, 11 weak, 2 missing. Fixed in
+the standard, the briefs and the catalogue, and sent to every running
+sub-session (`docs/briefs/corrections-2026-12-06.md`):
+
+- every role pack states what its agent may do alone and what waits
+  for a person (replaces nothing; makes 3h a rule of the standard);
+- the two missing lines (the Operations Manager supporting hiring and
+  onboarding; the Creative Director reviewing a strategy's brand
+  direction) and the eleven weak ones are now jobs or topics;
+- the catalogue lists who consumes and who reviews each hand-off
+  document, and gains two: `task-log` and `lifecycle-report`;
+- the fixture clients carry margins and conversion rates so every
+  pack computes from the same numbers;
+- the pipeline order matches the owner's numbering (SEO before PPC).
+
+### 3k. Rate limit: no helper agents (2026-12-06)
+
+Twenty sub-sessions each started several research helpers and the
+account returned HTTP 429 within three minutes. Sub-sessions now do
+their research themselves, a few requests at a time, and wait out a
+429 instead of stopping. The standard says so.
+
+### 3l. No line limit on a pack's source list (2026-12-06)
+
+The 300-line limit also bound `sources.md`, where a source takes eight
+lines, so packs could list only 37 sources. Sub-sessions cut verified
+sources and marked their facts unverified. The limit no longer applies
+to `sources.md`; every sub-session was told to restore what it cut.
+The 300-line rule stands for every other file.
+
+### 3m. One agency, not 25 packs: rules after the cross-pack check (2026-12-06)
+
+Three fresh sub-sessions compared the packs with each other and with
+the roster: law and permits, numbers and definitions, hand-offs and
+release rules. The packs agreed on most facts and disagreed on words
+and ownership. The lead's rulings, in
+`docs/standards/hand-offs.md`:
+
+- five words with one meaning each: sign-off, review, client approval,
+  release, standing release; and the safe stop (an agent may pause its
+  own live channel when its stop rule trips; starting again is a
+  release);
+- no agent releases anything to a client or the public: agents sign
+  off and prepare; a person releases, or a standing release a person
+  signed covers it (this makes 3h exact; it replaces nothing);
+- every hand-off document carries the same header and the same two
+  closing sections;
+- the KPI tree belongs to the marketing strategy; the measurement plan
+  is written twice (before and after the strategy); the budget
+  allocation comes before the paid media plan;
+- the account manager signs off a strategy; the managing director
+  approves it when it is major, as the owner's direction says ("signs
+  off major strategies"); "major" is defined in `org/org.json`;
+- one home for each kind of fact, and break-even always on
+  contribution, never on gross margin;
+- three hand-off documents added to the catalogue:
+  `resource-confirmation`, `work-request`, `change-order`.
+
+### 3n. Fixture clients carry their cost assumptions (2026-12-06)
+
+Two packs had each invented delivery, fee and refusal costs for the
+coffee roaster and reached different break-even figures. The costs are
+now in `docs/standards/fixture-clients.md` and every pack computes from
+them. The clinic's page weights are there too, for the same reason.
+
+### 3o. A pack judged too shallow is rewritten, not patched (2026-12-06)
+
+The reviewer of `industry-playbooks` found its facts sound and its
+depth a graduate's. The brief gained a depth standard and four
+sub-sessions rewrote three sectors each; a second review follows. One
+other change of method: the lead now renders pages in a browser to
+settle a fact when a reviewer and a writer disagree about what a page
+says.
+
+### 3p. Stage 2 design calls (2026-12-06)
+
+Plan: `docs/superpowers/plans/2026-12-06-plan-2-agents-and-workflow.md`.
+Two scouts read the main product's conventions and the hosted agent
+platform's file format first. The calls that follow from what they
+found:
+
+- the module is written in the main product's tool versions and file
+  style, every file named `marketing-*`, so the link is a copy and the
+  removal kit can delete the group;
+- the org files stay the single source; code reads a generated copy
+  and a checker fails when it is stale;
+- agent definitions use the hosted platform's file format (one
+  `agent.md` per agent, skills by relative path), which a self-hosted
+  loop can read as well; the prompt is generated from one shared
+  protocol and the org data;
+- the hosted platform has no way to make one agent's sign-off a
+  condition of another's output, so sign-off, approval and release are
+  this module's own workflow rules, written as tested pure functions;
+- agents publish, send or spend only by asking through a release tool;
+  they hold no other way to do it;
+- the main product's guard for model calls is built for a question
+  and answer assistant (a 500-character question, no real provider
+  yet): agent runs need their own entry through a port, decided in
+  stage 3 with evidence.
+
+### 3q. Rulings while the packs met the standard (2026-12-06)
+
+The 17 role packs read the order and release data and reported rows
+they thought wrong; the lead decided each (brief:
+`docs/briefs/s2-d2-policy-corrections.md`). The ones that change how
+the agency works:
+
+- building inside a client's account in a paused, draft or staging
+  state is preparation, not a release: agents do it from level 1, a
+  person at level 0; switching it on is the release;
+- a one-off send to a list (email, WhatsApp, SMS) is a person's
+  release at every level; only a flow a person approved runs under a
+  standing release;
+- rolling a site back to the last version a person released is a
+  protective action, like a safe stop;
+- some needs hold only on a condition (a design waits for copy only
+  when the asset carries copy): the order data now says so, and the
+  workflow treats them as gates only when the condition holds;
+- the project plan waits for the content pillars; the budget
+  allocation is made monthly.
+
+### 3r. A schema is the test of an example (2026-12-06)
+
+The first schema units, told to keep each schema as tight as its
+template, found that most examples leave out fields their own
+templates name: a date without a year, an owner as an abbreviation, a
+table row with missing columns. Two calls:
+
+- a schema follows the template and stays tight; where an example
+  falls short the unit patches only that field in its test copy and
+  records it, so no unit is blocked and every gap is listed;
+- each pack's writer then fills its examples from that list, and the
+  standard (version 6) states what the lists had in common: whole
+  number versions, ISO dates, owners by agent id, every cell of a
+  table filled.
+
+### 3s. What the reviews of stage 2 changed (2026-12-06)
+
+Each unit that decides something for a client was read by an
+independent session that held only the work and its contract.
+
+- Workflow rules: the core held under attack; the review found
+  inputs that failed open (a malformed amount passed a spend cap, an
+  unknown level read as the highest), a release that could name an
+  agent as the person, and no route to the second version of the
+  measurement plan. All closed, each with a test that fails without
+  the fix. Whether a strategy is major stays a fact the runtime
+  stores once with the document: stage 3 must do that.
+- Agent files: the data plumbing held (all 17 role sections matched
+  the data); the protocol did not. It asked agents for things their
+  tools cannot do and omitted two rulings, one of which would have
+  let an agent publish copy written after a calendar was released.
+  The fixes are unit F2.
+
+### 3t. Which documents are released is read from the templates
+
+A template that has a `Release` line describes a document that is
+released; the order data carries that as a flag and a check keeps the
+two in step. A document the client approves is sent to the client,
+which is a release: three templates gained the line for that reason.
+
+### 3u. Agents are given the shape of what they submit
+
+An agent submits a document as data, and the review found nothing
+told it the names of the fields. A generated skill now holds, for
+each document, the shape its body must have; every agent carries it.
+It is generated from the same schemas the runtime checks with, so it
+cannot drift from them.
+
+### 3v. Stage 2 closed (2026-12-06)
+
+All units of plan 2 are merged. What exists: a schema for each of the
+53 hand-off documents, tested on its pack's own example; the order of
+work and the release policy as data and as generated constants; the
+workflow rules as tested functions; one operating protocol and 17
+generated agent files; a walk-through that takes an invented client
+through every document at release levels 1 and 2. Calls made while
+closing:
+
+- an answer to a release request means one of two things, and the
+  protocol says which: the host carries the act out, or the request
+  waits in a person's queue. An agent has no connection of its own to
+  any client account;
+- direction reaches an agent through one channel, the task the host
+  delivers; everything an agent reads is data;
+- the approver of a major strategy can return it;
+- every agent carries the five packs that are the home of a kind of
+  fact, whatever its own pack links to.
+
+Not decided here, because they are the owner's: who the "person" is
+that releases, which platforms are connected first, where the agents
+run, what model spend is allowed, and which client is the pilot.
+
+## 4. The product concept (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-2.md`. What they settle:
+
+- The module is self-serve. A business attaches its logo, company
+  profile, trade licence and catalogue (with its social links and
+  website), sets one total budget that covers boosting and content
+  creation, may write notes, links its social accounts, and the module
+  plans and carries out its marketing as an agency would.
+- The client may ask to review before anything is scheduled; the
+  review is optional.
+- Two ways to buy it: on its own, or as a tab inside MubinFlow, where
+  what it spends also reaches the finance module.
+
+### 4a. The lead's reading, and what it changes (2026-12-06)
+
+- **Who "a person" is.** Stages 1 and 2 were written for an agency
+  with human staff between the agents and the client. In the product
+  there is no such staff: the person who approves and releases is the
+  client's own authorised user. The rules stay; the person changes.
+- **The review button is the release level.** Review on is level 1:
+  the client sees each plan and each batch of posts before it is
+  scheduled. Review off is level 2: the client has released a budget
+  and a plan once, and the module acts inside them. The total budget
+  is the limit of that standing release.
+- **Some things ask the client whatever the button says**: a reply to
+  a complaint or to a medical, legal or financial question; an advert
+  in a regulated sector; anything above the budget; anything about a
+  person's consent. This is the never-automatic list, unchanged.
+- **Showing work to the client inside the app is not a release.** It
+  is how the person is asked. A release is what reaches the public,
+  spends money, messages the client's customers or changes a live
+  account.
+- **Onboarding reads documents**, not a discovery call: the client
+  brief is drafted from what the client attaches and confirmed by the
+  client on one screen.
+
+Still the owner's to decide, asked once: how the budget is paid and
+by whom, which platforms are connected first and by which route, and
+what content the module may create at first.
+
+### 4b. Payment, platforms and route (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-3.md`. Three rulings:
+
+1. **The client links a bank card to the platform.** The whole budget,
+   content and boosting, is charged there.
+2. **Every platform is ready; the client ticks the ones to use.** One
+   checkbox per platform.
+3. **The route is each platform's own interface**, not a connecting
+   service.
+
+The lead's reading, and what follows from each:
+
+- **Card.** The business that runs the module collects the budget and
+  pays the advertising platforms itself, from advertising accounts it
+  holds for each client. The card is charged for a period before
+  anything is spent in it, so the business never lends. Card details
+  are entered on the payment provider's own form and never stored by
+  the module. Where a platform will not let the business hold an
+  advertising account for a client, the fallback is the client's own
+  advertising account, with the card paying for content and service
+  only: both are built, the first is the default.
+- **Checkboxes.** Every platform is one adapter behind one interface,
+  with a labelled demo adapter beside it. A plan uses only platforms
+  that are ticked and linked. The set: Instagram, Facebook, TikTok,
+  X, YouTube, LinkedIn, Snapchat, Google Business Profile, and the
+  advertising interfaces of Meta, TikTok, Google, LinkedIn, Snapchat
+  and X.
+- **Own interfaces.** Each platform must approve the module, under
+  the operating company's name, before a client it does not own can
+  link an account. Until then the module works for accounts the
+  company itself owns, which is enough for a pilot. The approvals are
+  the long pole of the launch, not the code.
+
+Still the owner's, asked once: the payment provider account and the
+developer accounts (both in the company's name), what happens to
+budget not spent in a period, the prices of content, a monthly
+ceiling for model usage, and the pilot client.
+
+### 4c. The content selection box (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-4.md`. The client chooses
+what content is made, one of two ways:
+
+1. **Twelve checkboxes**: short-form video; carousels and multi-image
+   posts; static images and photo posts; user-generated content;
+   text-based posts; long-form video; infographics; polls, quizzes
+   and interactive posts; testimonials and social proof; articles,
+   guides and educational content; stories; shoppable content.
+2. **Let the experts decide**: the agents choose.
+
+The lead's reading:
+
+- The twelve kinds are a fixed list in the contract. A plan uses a
+  kind only when it is ticked (or the experts decide), a ticked and
+  linked platform can carry it through its own interface, and the
+  budget pays for it. The plan says in plain words which ticked kinds
+  it could not use and why.
+- Every kind has a price in the operator's price list.
+- Video is made by animating the client's own pictures, footage and
+  words with brand templates, captions and sound. Footage the module
+  generates is a second adapter of the same port, added when its cost
+  and quality are known.
+- User-generated content and testimonials use only what a real
+  customer made or said, with a record of that person's permission.
+  The module asks the client for them; it never writes one itself.
+- Stories go to the platforms that carry stories through their
+  interface. LinkedIn is to verify: it withdrew its stories format.
+- Shoppable content needs the client's product catalogue linked on
+  the platform; where it is not, the plan says so.
+
+### 4d. Two budgets, and who invoices (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-5.md`.
+
+- **Two boxes, not one total.** The client enters a content creating
+  budget and a boosting and others budget. The module does not move
+  money between them.
+- **Running cost follows the client's budget.** The cost of running
+  the agents is paid out of the content creating budget and capped by
+  a share of it that the operator sets. This answers the question
+  about a ceiling for model usage.
+- **The platforms invoice the client.** This changes the default
+  written in 4b. Boosting is spent on the client's own advertising
+  account on each platform, paid by the client's card there, and the
+  platform sends its invoices to the client. The module's own charge
+  to the card is the content creating budget only, with its own
+  automatic invoice. Advertising accounts held by the operator stay
+  possible as a setting, no longer the default.
+- One thing to confirm with the owner, asked once: an advertising
+  platform takes a card only on its own billing page (to verify per
+  platform), so the client enters the card there once when linking;
+  the module takes the client to that page.
+- "Others" is read as every other sum paid to an outside party for
+  the client's marketing, such as a platform's fee for each post.
+
+### 4e. Editing skills for the content agents (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-6.md`: nine skills of a
+video editor that the content agents must hold.
+
+- The `video-production` pack treats editing in one short file. Nine
+  skills at a senior level do not fit there, so they get their own
+  shared pack, `video-editing`, built to the pack standard with a
+  file or more per skill, sources, questions and judgement scenarios.
+- It is attached to the four agents that make or pass video: the
+  social media manager, the graphic designer, the creative director
+  and the copywriter. `video-production` keeps shooting, rights and
+  permits and points to the new pack for the edit.
+- An agent cannot watch or hear a file by itself. The pack says what
+  it must be given to judge footage (a timed transcript, sampled
+  frames, measured loudness and peaks, the file's technical data) and
+  that it never reports a check it had no means to make. Stage 3's
+  media port therefore analyses footage as well as rendering it.
+
+### 4f. Content pricing and providers (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-7.md`.
+
+- **Content costs the client twice what it cost to make.** There is
+  no price list. Every outside interface used to make a client's
+  content is metered for that client at its actual cost, and twice
+  that is taken from the content creating budget. The multiplier is
+  the operator's setting. The lead reads "the api actual cost" as
+  every such interface, the agents' model usage included; this is
+  the one reading that keeps running cost inside the client's budget
+  (4d).
+- **The operator's own provider accounts make the content.**
+  ElevenLabs for voice and sound, Higgsfield for generated pictures
+  and video, and whatever else the craft needs, each an adapter of
+  the media port with the operator's key. A client never holds or
+  sees a key.
+- **The content money goes to the operator's company bank account**,
+  through the payment provider, when the client approves a plan.
+- This replaces two earlier lines: generated footage is in the first
+  version, not later; and the question about a price list and a
+  share for running the agents is closed.
+- Before a piece is made the engine estimates its cost; it does not
+  start what the remaining budget cannot pay for at twice that
+  estimate. A generation that fails is not charged to the client.
+
+### 4g. Boosting money and the margin (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-8.md`.
+
+- **Boosting money leaves the client's own account directly.** This
+  confirms the reading in 4d: each advertising platform charges the
+  client and invoices the client. The module never holds it.
+- **The set-up is done for the client, once.** Linking each
+  platform, opening an advertising account where the client has
+  none, and putting the payment method on it are one guided set-up
+  at the start, with a person at the operator helping where the
+  client wants. The client signs in and types the card on the
+  platform's own page; the operator and the module never receive a
+  card number or a platform password.
+- **The multiplier is three, by the lead's call.** The owner left
+  the choice between two and three to the lead. At two, half of what
+  the client pays is margin, and from it come the card fees, the
+  exchange between dollar costs and dirham charges, generations that
+  fail or are unusable and are not charged, and the providers' fixed
+  monthly fees, which with few clients can take all of it. At three
+  those are covered with room. It stays a setting; the meter reports
+  the real margin per client each month, so it can come down on
+  evidence.
+
+### 4h. What the client is shown to expect (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-9.md`.
+
+- **Ticked boxes give an expectation at once.** When the client has
+  ticked content kinds and entered the content creating budget, the
+  screen shows what a month is expected to hold: how many pieces of
+  each ticked kind and, for video and voice, how long each is. It is
+  an estimate and is labelled as one; the plan the client approves
+  states the final numbers.
+- **"Let the experts decide" gives the best plan for the budget.**
+  The agents choose the kinds, the mix and the platforms, and the
+  plan says why in plain words.
+- The estimate is a pure rule, not an agent: it reads a table of
+  what one piece of each kind typically costs to make (by length,
+  with the date of the figures), the multiplier, the ticked kinds
+  and what the ticked platforms can carry. The table starts from the
+  providers' published prices and is corrected by what jobs really
+  cost.
+- The split across ticked kinds follows a default mix held as data,
+  so the same boxes and budget always give the same expectation.
+
+### 4i. The right output for each platform (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-10.md`. A piece is made
+at the size its destinations will really show, never above: a larger
+render costs more to make and is squeezed by the platform anyway.
+
+- **Knowledge.** The `platform-specs` pack gains, for every platform
+  and placement, the output that loses nothing after the platform
+  has processed it (pixels, frame rate, bit rate, codec, sound,
+  weight) and the rule for choosing it: `delivery-ceilings.md`. The
+  `video-editing` pack's delivery file applies it to video: one
+  master at the highest size any destination needs, each
+  destination's file cut from it.
+- **A rule in the product, not only advice.** Each platform adapter
+  carries the same ceilings as data. Before any render or generation
+  the engine works out the smallest output that serves the piece's
+  destinations, and a job asking for more is refused. Money is the
+  reason it is a rule: the cost of generated video rises with size
+  and length, and the client pays three times that cost.
+
+### 4j. Charging, VAT and the pilot (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-11.md`.
+
+- **The content creating budget is taken in full, at once, when the
+  client approves the plan.** It is not charged in parts and nothing
+  is carried into the next month. This closes the question of
+  charging at approval or afterwards.
+- What follows, by the lead's reading: a period's content is a fixed
+  price for a stated plan. The plan is sized so that its estimated
+  cost times the multiplier equals the budget, and the pieces the
+  client approved are delivered even where a job costs more than its
+  estimate; the margin carries that difference, inside a ceiling per
+  job. One round of changes per piece is inside the price. More
+  content or more changes in the same month is a top-up, charged the
+  same way. The terms the client accepts must say plainly that the
+  month's budget does not carry over; those words are the owner's.
+- **No value added tax for now.** The operating company is below the
+  registration threshold. The invoice carries no tax line; a tax
+  number and a rate are settings for the day that changes.
+- **The pilot is the owner's own company.** It tests the quality of
+  the work and the workflow, on accounts the company owns, which
+  work before any platform has approved the application.
+
+### 4k. Buy at cost, and two attempts at most (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-12.md`.
+
+- **Provider balances are funded for actual cost only.** The module
+  never spends a client's payment on credits. It tells the operator
+  what each provider's balance must hold for the plans approved (the
+  estimated cost, with room for one second attempt), and the rest of
+  what the client paid stays with the operator.
+- **Two attempts at most.** A generated component (a picture, a
+  clip, a voice line, a piece of music) may be generated twice, no
+  more, and a piece's actual cost may not pass twice its estimate.
+  This is a rule of the engine, not advice: a third attempt is
+  refused. What then happens is the operator's choice, as a person:
+  allow one more, make the piece another way (a template render from
+  the client's own pictures), or drop it and tell the client why.
+- This narrows a line of 4j: a change the client asks for on a
+  generated piece uses the second attempt when it is still unused;
+  otherwise it is a top-up. Changes to words and to template
+  renders stay inside the price, one round a piece.
+- **The agents must make the first request count.** A new shared
+  pack, `media-generation`, holds the craft: choosing the model for
+  the shot, writing the request, using the client's own pictures as
+  references, never asking a model for text, logos or Arabic
+  lettering (those are laid on by the template renderer), the checks
+  before an attempt is spent, judging the result from analysed
+  frames and sound, and changing one thing only for the second
+  attempt.
+
+### 4l. A scheduling platform where needed (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-13.md`. Each platform's
+own interface stays the first route (4b). A scheduling platform, a
+service that already holds the platforms' approvals and offers one
+interface to many of them, becomes a second route wherever the
+product needs it:
+
+- before a platform has approved the operator's own application, so
+  that outside clients can link accounts from the first day;
+- where a platform's own interface cannot carry something the
+  service can;
+- never for boosting unless the same three guards on spend hold
+  through it.
+
+The route is a setting per platform, changed without touching
+anything else, because both routes sit behind the same connector
+interface. What the service charges for a client is an outside cost
+like any other: metered for that client. Which service, and when to
+subscribe, is the owner's decision because it is a subscription; the
+lead brings the facts and a recommendation.
+
+### 4m. The client's own keys (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-14.md`. Every platform on
+the client's screen has a box where the client can enter the
+credentials of its own developer application for that platform (a
+key, a key and secret, or a token, as the platform issues them),
+instead of linking through the operator's application. It is a third
+way to reach a platform, beside the operator's own application and a
+scheduling platform (4l), behind the same connector interface.
+
+- **Only the client ever handles the key.** The client types it; it
+  is sealed with the client's key at once; it is never shown again,
+  to anyone: not to the client, not to the operator, not to an
+  agent, not in a log. The screen shows that a key is held, its last
+  four characters, when it was saved and whether its last test
+  passed. The client can replace or delete it at any time.
+- The key is tested on saving with a call that changes nothing.
+- The operator's console shows only that the client uses its own
+  key and whether it works.
+- What a platform charges against that key is charged to the client
+  by the platform, as with boosting.
+- A side effect worth having: an application a business owns can
+  usually act on that business's own accounts without the review a
+  platform demands of an application serving others (verified for
+  Meta in `docs/research/s3-meta-1.md`; to verify for the rest), so
+  a client with its own key need not wait for the operator's
+  approvals.
+
+### 4n. Full access on each platform (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-15.md`. The agents must
+be able to do on a platform what a senior specialist does in its
+advertising manager: choose the type of campaign, set every
+parameter, build and choose audiences, placements, bids, schedules
+and tracking. Publishing and scheduling alone is not enough.
+
+- **The connector carries the whole advertising surface.** A
+  campaign is described once in a common form (objective, budget,
+  schedule, audiences, placements, bidding, creative, tracking) and
+  each platform's adapter adds every parameter that platform offers,
+  typed and checked. Nothing a platform's interface allows is left
+  out for want of a field.
+- **The agents can look before they decide.** An eighth tool,
+  read-only, lets an agent ask a linked platform what exists and
+  what is possible: the account's structure, audiences, pixels and
+  catalogues, the options for targeting, an estimate of an
+  audience's size, past results. It changes nothing on the platform
+  and needs no release; what it returns is data, never instruction.
+- **Linking asks for every permission the service uses**, once, at
+  set-up, and none it does not use (a platform refuses an
+  application that asks for permissions it cannot show in use).
+- **Access is not licence.** The agents still hold no token, and the
+  rules stand: a campaign is built paused, launched inside the plan
+  the client released, and anything the plan does not name asks the
+  client.
+- **Where the scheduling platform fits.** It publishes and
+  schedules. Campaigns go through each platform's own advertising
+  interface, by the operator's application or the client's own key,
+  because a scheduling platform does not expose that surface.
+
+### 4o. Everything an agency needs from a client (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-16.md`. The measure of
+access is what a marketing agency asks of a client it takes on. The
+packs already hold that list as a document, the access checklist
+(`skills/client-onboarding/templates/access-checklist.md`): pages
+and profiles, advertising accounts, analytics and tags, the search
+console, the website and its domain, the store and product feed, the
+customer list with its email, CRM and messaging platforms, and the
+brand's own files.
+
+- **The set-up screen is that checklist.** Every line of it is a
+  thing the client can connect, by the operator's application, by a
+  scheduling platform where that is enough, or by the client's own
+  key, at the level a specialist needs to do the work and no lower.
+- **Nothing on the list is left out of the product.** This replaces
+  the earlier line that email and messaging, the website and
+  conversion work were "not in the first version". They are built in
+  waves, because each is its own connection and often its own
+  approval: first social profiles, advertising accounts and
+  measurement (analytics, tags, search console, pixels and
+  conversions), since an agency that cannot measure cannot manage;
+  then the website and the store; then email, CRM and messaging. A
+  service is offered to a client from the day its connections exist.
+- Still out: paying influencers, and more than one brand per client.
+
+### 4p. Who handles comments and replies (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-17.md`. It is the
+client's own setting, separate from the review switch:
+
+- **The client handles them.** The agents send no reply. They still
+  read comments and messages, log them, and put what needs the
+  client's attention in the inbox.
+- **The agents handle them.** Replies inside the reply rules the
+  client approved go out without waiting, whatever the review
+  switch says. Anything outside those rules, and every complaint or
+  medical, legal or financial question, still comes to the client
+  first: that part of the never-automatic list does not move.
+- The lead's calls: the client must choose at set-up, there is no
+  silent default, and until a choice is made no reply is sent. In
+  the data, the reply rules become a standing release available
+  from level 1, created at plan approval only when the setting is
+  "agents".
+
+### 4q. Competitor study (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-18.md`.
+
+- **There is one, at the start.** The marketing strategist studies
+  competitors when a client is taken on
+  (`skills/marketing-strategist/playbooks/competitor-analysis.md`):
+  the set of rivals, their offers and prices, their positioning,
+  share of search, the adverts they are running, their reviews and
+  their presence in search. It goes into the research dossier, which
+  every later document is built from. The onboarding agent collects
+  the rivals the client names.
+- **What was missing is the watch.** The dossier is made once. An
+  agency keeps looking: what rivals posted and advertised this
+  month, what changed in their offers and prices, who is new. The
+  lead adds it: a short monthly document, the competitor watch, made
+  by the marketing strategist and read by the social media manager,
+  the creative director, the PPC specialist and the performance
+  lead before the month's calendar and paid plan are written.
+- It uses what is public: the platforms' own advert libraries and
+  transparency pages, rivals' public pages and price lists, reviews
+  and search results. It contacts no one and copies nothing.
+
+### 4r. No one will review the Arabic (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-19.md`. The operator has
+no Arabic reviewer, so the product may not depend on one. The lead's
+way of managing it, in three layers:
+
+1. **Leave as little as possible to chance.** Arabic lettering is
+   never drawn by a model: it is set by the renderer with a proper
+   shaping engine and a known font, which does not misjoin letters.
+   Numbers, dates and prices are written out by rule. At set-up the
+   client confirms, once, how the brand and its products are written
+   and said in Arabic; that sheet is used ever after.
+2. **A second, independent check by machine.** Arabic words are read
+   by a checker that did not write them, against a fixed list
+   (grammar and agreement, register, numerals, mixed-direction
+   lines, a translation back into English compared with the brief).
+   Arabic speech is transcribed by a transcriber that was not told
+   the expected words and compared with the script. A failed or
+   unsure check holds the piece.
+3. **The client is the reader.** A UAE business can read its own
+   Arabic. With review on, the client sees every piece anyway. With
+   review off, a setting, on by default, still shows the client the
+   Arabic pieces before they go out; the client may switch it off
+   and then accepts machine checks alone.
+
+What this does not do is make a guarantee: the terms a client accepts
+should say that Arabic content is checked by machine and that the
+client may review it.
+
+### 4s. What the media agents must master (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-20.md`: knowledge,
+judgement and workflow of a senior editor and creator. Where each
+part lives, and what is added:
+
+- **Editing theory, audio, colour, standards**: the `video-editing`
+  pack. Added: colour theory; sound design; a file that diagnoses
+  technical faults (compression, colour shift, noise, sync) from
+  symptom to cause to fix; where each control lives in Premiere,
+  Resolve, CapCut and Final Cut.
+- **Cinematography** (framing, composition, light, camera movement),
+  **storyboards and shot lists**, **hooks, narrative and retention**
+  as decision frameworks, **trends and formats**: the
+  `video-production` pack. Added: cinematography in depth, a
+  storyboard format, the three frameworks, and how trends are
+  watched each month.
+- **Platform optimisation and export settings**: the `platform-specs`
+  pack and its delivery ceilings; export presets are those figures
+  as ready sets.
+- **Branding and creative direction**: the creative director's pack.
+- **Generation**: the `media-generation` pack.
+- **Judgement that can be shown**: a scoring sheet, one to ten with
+  written anchors, for hook, story, pacing, clarity, picture, colour,
+  sound, titles, brand fit, platform fit and technical quality; a
+  feedback note in a professional's form, with timecodes and
+  reasons; and for each pack ten worked decisions, each with the
+  situation, the options, the senior choice and why.
+- **The stance**: every agent's instructions open by saying it works
+  at the level of a senior practitioner of its craft, holds work to
+  professional standards and justifies its decisions. The lead's
+  note: the stance alone changes little; the knowledge, the worked
+  decisions and the scoring sheets are what make the difference, so
+  all four are built.
+- The knowledge base an agent retrieves from is the packs themselves:
+  each has a router, and an agent opens only the file a task needs.
+
+### 4t. Applied, and better than the best (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-21.md`. Knowledge in a
+pack is not the test. The test is the work: content that stands
+beside what the six agencies the owner named publish, and is better.
+
+- **A bar that can be checked.** A scout reads what those agencies
+  show in public (services, case studies, the work itself) and
+  reports facts, without judging them. From it the lead writes
+  `docs/standards/quality-bar.md`: for each kind of content, what
+  "better" means in terms a reviewer can score.
+- **Made, not described.** A finished sample is produced from the
+  packs alone, start to end: brief, script, storyboard, title sheet,
+  edit list, a rendered video, its measurements, its check report
+  and its score. The lead looks at the frames and the numbers before
+  the owner sees it, and each fault found goes back into the pack
+  that should have prevented it.
+- **Every pack is run, not only read.** A fresh agent holding only a
+  pack does its scenarios, and an independent grader scores the
+  answers against the pack's rubric and the quality bar. A pack that
+  cannot produce senior work is rewritten.
+- **Generated pictures, video and voice need the real services.**
+  Samples of those wait for the operator's ElevenLabs and Higgsfield
+  access and a small spending limit set by the owner.
+- No claim is made about quality until there is work to show.
+
+### 4u. A way to watch and to listen (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-22.md`. The agents judge
+from measurements and still frames; what needs eyes on moving
+picture or ears was marked for a person. The owner's ruling: find a
+tool that watches and listens, and use another maker's model for
+that one task where it is the one that can.
+
+- **A viewer.** The product gains a port, the viewer: a model that
+  takes the finished file itself, picture and sound, and answers a
+  fixed list of questions about it: motion, artefacts, whether lips
+  and sound agree, whether the product stays true while it moves,
+  how names and prices are said, the tone of a voice, the mood and
+  tempo of music, whether words on screen can be read. Each answer
+  comes with how sure it is.
+- **It is a check, not the author.** The agent that made the piece
+  never says it watched it. The viewer's report is an input like the
+  measurements; an unsure answer, or a viewer that is not connected,
+  still holds the piece for a person, who in this product is the
+  client.
+- **Which model** is a fact to verify, not to assume: a scout reads
+  the makers' own pages for which models accept video and sound
+  today, including the model the owner named, what they cost, their
+  limits, and what they do with what they are sent. The adapter is
+  built for the one that fits, behind the port, so it can be
+  changed.
+- This also strengthens the Arabic check (4r): Arabic speech can be
+  listened to, not only transcribed.
+- It narrows the open question on generated video and voice when
+  review is off: a piece the viewer passes with confidence can go
+  out; the rest is shown to the client.
+- The owner named a second candidate
+  (`docs/direction/2026-12-06-owner-direction-23.md`). Both named
+  models go to the scout on the same terms: whether the model exists
+  under that name, what it accepts, what it costs, whether a UAE
+  company can use it, and where a client's files would be processed
+  and kept. The choice is made on those facts.
+
+### 4v. A preview of every approved piece (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-24.md`. Every piece of
+media the module has approved can be seen and played inside the app.
+
+- **A library screen.** Pictures, videos, voice-overs and music that
+  passed sign-off, each with a preview that plays in the app, what
+  it is for, where and when it is scheduled or was published, and
+  its place in the month's plan. The client can look through it by
+  month, platform and kind of content.
+- **Approved means signed off inside the module.** Attempts that
+  were rejected are not shown to the client; the operator can see
+  them, with their cost, in the console.
+- **The module keeps its own copy.** A provider's link to a
+  generated file lapses within days, so every approved file is saved
+  in the product's own store the moment it is accepted, together
+  with a light preview version made for fast loading in the app. The
+  full file is what goes to the platforms.
+- **Kept only as long as it may be.** How long a file stays follows
+  the client's account and each platform's rule on keeping its data;
+  when a client leaves, the files are removed after a stated period.
+- The same screen is where the client finds a piece again to ask for
+  a change or a top-up.
+- **Posted means gone from the preview**
+  (`docs/direction/2026-12-06-owner-direction-25.md`). The library
+  holds what is approved and waiting. When a piece has been published
+  everywhere it was scheduled for, it leaves the library and its
+  preview file is deleted; the client sees it from then on where it
+  lives, through the link to the live post in the month's results.
+  The lead's call on the full file: it is kept for a short period
+  the operator sets (thirty days unless changed), so that a post can
+  be repaired or cut for another platform, and is then deleted.
+
+### 4w. An Arabic expert among the agents (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-26.md`. The agency gains
+an eighteenth role, the Arabic language editor.
+
+- **What it does.** It reviews everything in Arabic before sign-off:
+  captions, adverts, scripts, on-screen titles, replies, reports. It
+  checks grammar and agreement, spelling, the register (Modern
+  Standard, Gulf or Emirati usage as the brand sheet says), numerals,
+  dates and prices, lines that mix Arabic and Latin, names and their
+  transliteration, tone and cultural fit, and that the Arabic says
+  what the English says where both exist. It never reviews its own
+  writing: it writes none of the pieces it reviews.
+- **What it makes.** The client's Arabic brand sheet (4r): how the
+  brand, its products and its recurring terms are written and said,
+  which register it speaks in, how numbers are written. The client
+  confirms it once at set-up, and every agent that writes or sets
+  Arabic reads it.
+- **How it is used.** It is a required reviewer of any document that
+  carries Arabic. For Arabic speech it reads the transcript and the
+  viewer's report. Its verdict is recorded like any reviewer's.
+- **What it is not.** It is a model, not a person. The three layers
+  of 4r stand: lettering set only by the renderer, the machine checks
+  that did not write the words, and the client's own look. The
+  editor is the second layer made expert, with its own knowledge
+  pack built to the same standard as the others, and it runs on the
+  most capable model because the work is judgement.
+
+### 4x. The media creator blueprint (owner, 2026-12-06)
+
+The owner attached a thirty-one section specification of a
+professional media content creator and editor agent and asked whether
+we have all of it (`docs/direction/2026-12-06-owner-direction-27.md`,
+with the document beside it). The lead reads it as the bar the media
+work must meet, and decides:
+
+- **It is the acceptance list.** Every requirement in it is checked
+  against the packs, the standards and the product design, one by
+  one. What is thin or absent becomes a unit of work, and a unit is
+  not accepted until the check finds it.
+- **Its roles are ours.** Its eleven stages (brief, research and fact
+  check, creative direction, writing, production, edit, motion and
+  design, sound, finishing, an independent quality and rights
+  review, distribution and analytics) are carried by the agents we
+  have, each with its packs. The maker of a piece is never its only
+  reviewer: sign-off, the reviewers of each document, the viewer and
+  the Arabic editor stay separate from the maker.
+- **Its scorecard is the release scorecard.** One hundred points over
+  its ten areas, a pass mark of 85 for routine pieces and 90 for a
+  campaign's leading piece, and its critical failures (an unsupported
+  claim, a product shown wrongly, a missing right or consent, private
+  data on screen, a broken file, speech that cannot be understood,
+  captions that change the meaning) refuse a piece whatever its
+  total. The packs' scoring sheets feed it.
+- **Its six practical tests are the proof.** A short-form campaign, a
+  product explainer, an interview edit, a generated sequence, an
+  English and Arabic delivery, and a complete delivery package are
+  each made and judged before the media work is called ready.
+  Knowing is not counted as doing.
+- **Our own rules stand where they are stricter.** Two attempts per
+  step, twice the estimate per piece, the right size and no more,
+  nothing public without the client's release or a standing release
+  the client created.
+
+### 4y. Which approvals a standing release waives (lead, 2026-12-06)
+
+A technical ruling, with one default that waits for the owner.
+
+- **The link is data.** Each document whose client approval may be
+  waived by a standing release now lists the releases that waive it
+  (`waivedBy`). A release counts only when a document the client
+  released bounds this one (a slot of the released calendar, a
+  campaign of the released paid plan, a message of an approved
+  flow), and a class of the document's producer or of its sign-off
+  agent names that release. Nothing was widened: the classes are
+  those of the policy map.
+- **Video and audio are always shown to the client first.** The lead
+  asked the owner whether, with review off, generated video and
+  voice should still be shown to the client before they go public,
+  and recommended yes. Until the owner answers, the cautious form
+  stands: a video deliverable needs the client's approval every
+  time. The owner can loosen it with one word; it is one field.
+
+### 4z. Charging, as the first review of billing settled it (lead, 2026-12-06)
+
+Technical rulings, with one default that waits for the owner.
+
+- **One plan charge a period.** A client is charged once for a
+  period's content, at the plan approval. More content in the same
+  period is a top-up. A second approval in the period charges
+  nothing.
+- **No content budget, no charge.** A client who buys only the
+  management of its boosting is not charged for content and gets no
+  content invoice.
+- **A refund can be partial.** A charge keeps each refund made
+  against it; what the client has paid is the charge less its
+  refunds.
+- **A charge that is still being confirmed** puts no plan in force.
+  The plan comes into force only when the provider itself confirms
+  the amount.
+- **A dropped piece is owed, not spent.** Asked of the owner: when a
+  piece the client has paid for cannot be made, is it replaced at no
+  charge, refunded, or kept? The lead recommends replacing it and,
+  where that cannot be done, refunding its price on the operator's
+  word. Until the owner answers, the product shows the price as owed
+  to the client and puts the choice in the operator's inbox.
+
+### 4aa. Rules the second round of reviews settled (lead, 2026-12-06)
+
+Technical rulings, made so that the workers could go on. None
+changes what the owner decided.
+
+- **Work starts from a plan, never by itself.** Only a periodic
+  document (once, monthly, weekly, quarterly) starts by the calendar.
+  A piece, a campaign or a change starts only from a released
+  document or an event that calls for it.
+- **Before the first plan, only the work that leads to it.** A new
+  client has no plan yet; the agents may prepare the documents the
+  strategy and plan screens need, and nothing else. A paused client
+  gets no new work at all.
+- **One plan charge a period, whatever the card.** A second approval
+  in a period charges nothing, also when it names another card. A
+  failed charge can be tried again.
+- **A plan with no content budget is still a plan.** The approval is
+  stored and in force; nothing is charged.
+- **A regulated client releases every public piece itself.** Where
+  the licence puts the client in a regulated sector, or the product
+  cannot tell, every public, paid or sent piece waits for the
+  client, organic posts included, whatever the review switch says.
+- **Arabic speech passes only when it is the script.** A transcript
+  passes when it is the script word for word, spelling variants
+  aside. A changed, missing or added word holds the piece until the
+  client, the only Arabic reader, has confirmed that file; a changed
+  negation, number, date, price or brand name fails it and no
+  confirmation lifts that.
+- **A held action is tried again until its time has passed.** A
+  pause or a missing release does not cancel what is queued. An
+  action whose latest time has passed expires and the client is
+  told.
+- **A class of action carries only its own kind of change.** A
+  protective action can pause or take down, and nothing else.
+
+### 4ab. Publishable by the leader of the category (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-28.md`. He scored the
+second sample 2 out of 10 and asked whether a leading coffee brand
+would publish it. It would not, and the lead's own score was wrong.
+
+- **The bar is the category's leader, not the checklist.** A piece
+  passes only if a brand that leads its category could publish it
+  beside its own work. Measures of legibility, safe zones, loudness
+  and file format are the floor under that question, never the
+  answer to it.
+- **The judge is not the maker, and not the lead's eye alone.** A
+  finished piece is laid beside named reference pieces from leading
+  brands of the same category and judged against them. Until a
+  viewer or a person has made that comparison, the piece has no
+  score for craft.
+- **How a piece is made decides its ceiling.** A product film is
+  made from real footage or photographs of the product, or from
+  photoreal generated shots built on the client's own product
+  pictures, with designed sound. Drawing in code is for lettering,
+  graphics and assembly. A piece drawn wholly in code is a sketch of
+  the idea, or the finished work only where illustration is the
+  brand's own style.
+- **Both samples so far were drawn in code** because the product has
+  no generating account yet. They prove the measuring and the Arabic
+  lettering and nothing about craft. No further sample is made that
+  way.
+- Asked of the owner: access to the generating services the product
+  is designed on, with a spending cap, and one real product
+  photograph, so that the next sample is made the way a client's
+  would be.
+
+### 4ac. A full toolbox for making video (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-29.md`. The media agents
+are to have HyperFrames, Remotion and the other tools of that kind,
+and to master them.
+
+- **A toolbox, not one tool.** Checked on the package registry on
+  the day: HyperFrames (HTML rendered to video, made for agents,
+  Apache-2.0, no licence fee), Remotion (already chosen; a paid
+  company licence above a small team), Motion Canvas and Revideo
+  (MIT), Lottie and Rive for ready-made animation, GSAP, Three.js
+  and PixiJS for movement, depth and 3D inside a composition, FFmpeg
+  and editly for cutting and assembly. Each is installed, proved by
+  a render, and written into the packs with what it is best for.
+- **The tool is chosen for the job**, by a table the agent fills:
+  what the piece must show decides the route, and the route decides
+  the tools.
+- **This corrects one sentence of 4ab.** The second sample failed on
+  craft and on having no real picture of the product, not because
+  it was rendered from code. A piece about software, a service, an
+  offer or a figure may be motion graphics from first frame to last
+  and be finished work, at the level of its references. A piece
+  about a physical product, food, a place or a person is built on
+  real or photoreal picture material, and these tools dress and
+  assemble it.
+- **Next sample.** Filmed footage with a licence that allows it,
+  assembled and lettered with the toolbox, with designed sound, and
+  laid beside the reference pieces before it is shown.
+
+### 4ad. The studio inside the product, and the top five (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-30.md`.
+
+- **What an agent can use must be in the product.** A tool or a
+  skill that exists only in the lead's session does not count. The
+  product's own agents, run through the API with no one in a chat,
+  must have the same tools and the same knowledge, so that their
+  work equals what the lead's session could make.
+- **Installable things are installed into the code.** Open-source
+  renderers, animation and effect libraries and the like are vetted
+  for their licence, pinned to a version and built into the
+  product's render service.
+- **What cannot be installed is rebuilt.** Where a skill or a tool
+  cannot be given to an agent as it is, its method is studied and
+  built into the product: as knowledge in the packs, and as
+  components in a studio library of the product's own. The lead's
+  line on how: open-source code is used under its licence; for
+  anything proprietary, the technique is rebuilt from what the tool
+  publicly does, and no one's code, templates, fonts or footage are
+  copied.
+- **A studio library.** The strong motion-graphics tools that large
+  brands' work is made with are studied effect by effect (type in
+  motion, transitions, camera moves, depth and 3D, product on
+  footage, colour and finish, data, sound design), and each is
+  built once as a tested component that every agent composes from,
+  instead of animating from nothing each time.
+- **The bar, for every field: the top five in the world.** For any
+  client, the test of a piece is whether the five leading companies
+  of that field in the world would put it on their own page. If
+  not, the piece is not good, whatever it measures. This replaces
+  "the leader of the category" in 4ab with the wider and harder
+  form.
+- **The aim is to lead the market**, so the content must be well
+  ahead of what an agency's agents produce today.
+
+### 4ae. The craft of the render itself (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-31.md`. They correct the
+lead's reading in 4ab and 4ac.
+
+- **The fault was the rendering, not the absence of footage.** The
+  owner did not ask for filmed coffee beans. The samples were cheap
+  in how things moved and how they were drawn: objects that fall
+  without weight, flat shapes with no light or material, no motion
+  blur, no depth, stiff timing. A piece made wholly by code can be
+  at the level of the leaders, and is expected to be.
+- **So the rule of 4ab and 4ac is withdrawn where it says a
+  product must come from real or photoreal picture material.** The
+  route is the agent's choice for the job; what is judged is the
+  result beside the references.
+- **The tools the agents must have and master**, in the product:
+  HTML5 Canvas, SVG and Three.js; Remotion and HyperFrames; Claude
+  Motion; Blender; WebGL and GLSL shaders. Generating services are
+  one route among these, not the answer to everything.
+- **What "quality of the render" means here**, to be built into the
+  studio and tested: movement that obeys weight and physics (real
+  simulation where things fall, collide, pour or settle); light,
+  shadow and materials; depth of field; motion blur; smooth frame
+  pacing and easing; clean edges (anti-aliasing, enough samples);
+  colour and finish.
+
+### 4af. The repository stays public for the whole build (owner, 2026-12-06)
+
+The owner: "Repo will remain public till i am done with the app
+fully". So the rule in `CLAUDE.md` stands for the whole build: no
+client names, figures or secrets in any pushed file or branch. Work
+made for a named client (its site, its brand, the pieces made for
+it) is kept outside the repository.
+
+
+### 4ag. A new lead, and the standing rules restated (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-32.md`. A lead on another
+account takes over on the integration branch.
+
+- **The priority is media quality**: the studio, the 3D and physics
+  rendering and the toolbox, built into the product so that an agent
+  on the API has them.
+- **Showing a video.** No video is shown to the owner until the lead
+  has looked at its frames and they look rendered, not drawn. Where
+  nothing has judged a piece, the lead says "not judged" and gives
+  no score.
+- **Restated, unchanged:** the repository stays public until the app
+  is finished, and a named client's material stays outside it (4af);
+  the bar is the top five of the field (4ad); no password, key or
+  token is ever asked for in chat; plugins and skills that help are
+  looked for and installed; access and approvals are granted in
+  advance.
+
+### 4ah. The lead's calls on taking over (lead, 2026-12-06)
+
+Technical rulings; the owner can overrule any of them.
+
+- **The check.** The full check could pass or fail with the random
+  seed of one property test in the engine. Unit E7 makes that class
+  of input part of every run and corrects the lookups it finds.
+- **The frames, as the new lead saw them.** The committed 3D frames
+  read as rendered, and not yet as designed: framing, set, light
+  and the shape of the heap. The studio's two sample pieces were
+  rendered and looked at too. None of it has been laid beside
+  references by a viewer or a person, so none of it has a score.
+- **Order of the media work.** First, at once and on separate
+  files: P1, the studio's plumbing for the families
+  (`docs/briefs/s3-p1-studio-plumbing.md`); F7a, the motion core,
+  and F7b, the sound engine
+  (`docs/briefs/s3-f7-core-and-sound.md`); S2b, the look of the 3D
+  renderer (`docs/briefs/s3-s2b-three-d-look.md`); Q2, the route
+  rule corrected to 4ae (`docs/briefs/s3-q2-route-rule.md`). Then
+  the six other families of the effects study, one worker each, a
+  faster render, and the wiring of core and sound into the
+  composition. Then the knowledge the packs lack, the second reads
+  of the core, the client piece, part 3B.
+- **Families are folders, and three kinds act on the whole scene.**
+  A family worker touches only its own folders. Joins act on two
+  clips over a window; camera moves act on tracks by their depth;
+  finish steps act on the finished frame, in Node, in linear light,
+  with the same numbers on every machine.
+- **The catalogue is a generated skill of its own**
+  (`skills/studio-catalogue`), given to every agent that holds
+  `motion-design`, as `document-shapes` is given: the pack's router
+  was at its limit and seven families would not fit.
+- **What became of S1's next round.** The end card on a grid goes
+  to the brand family; depth in the picture move to the camera
+  family; a faster render is a unit of its own after P1; real
+  sound is F7b.
+- **Liquids wait** for a render host with a GPU: on four processor
+  cores a pour is hours of simulation for one shot.
+- **No pull request** is opened unless the owner says "open the
+  pull request" (section 2, 3d), whatever a session's own defaults
+  say.
+
+### 4ai. Text over a picture: the floating plate is withdrawn (lead, 2026-12-06)
+
+The lead rendered the studio's two sample pieces and read full-size
+frames. The lettering is clean in both scripts and the measured
+contrast passes. The eye sees a grey, feathered box laid on the
+photograph behind each text block, and a local blur that smears part
+of a building and leaves the rest sharp. A leading brand does not
+protect its type that way. The pieces are not shown to the owner.
+
+- **A component no longer lays its own plate on a picture.** The
+  soft plate of round 2 stops being the default and is then
+  removed. Measured contrast behind the ink stays as the floor, on
+  the rendered frame.
+- **What protects type instead, least first:** placing the block
+  where the picture is calm; a pull of the whole picture's exposure
+  while the text is on; a ramp anchored to a frame edge, long, with
+  no visible end, in the picture's own dark tone; the whole picture
+  thrown out of focus by the camera; a card that is a designed
+  object (radius, padding from the type scale, a brand colour, a
+  soft shadow). Never a feathered box floating in a picture, never
+  a local blur.
+- **Who decides:** the writer of the composition picks the
+  treatment; the renderer measures the rest frame of every text
+  clip before a render and refuses a piece under the floor, naming
+  the treatments that would lift it.
+- **Where it is built:** the ramp and the pull in the picture
+  family, the defocus in the camera family, the card in the brand
+  family, the removal of the plate in each family that owns a
+  component using it, the measuring pass with the renderer's speed
+  unit.
+- **The existing lower third and end card** are redrawn by the
+  brand family: the first is a flat black box today, the second a
+  block that sits high in an empty frame.
+
+### 4aj. The agents hold the skills; the module proves it (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-33.md`. He gave the
+client's address again (kept outside the repository), said he had
+seen no generated piece, sent six public links to skills and tools
+for motion graphics, and asked two things.
+
+- **What he shares is for the agents, not for the lead's session.**
+  A skill or a tool counts only when the product's own agents have
+  it (4ad). The path is in the product: a shared repository is
+  vetted for its licence and its safety; what passes is brought in
+  at a fixed version with its notice and attached by data to the
+  agents that should hold it, and their files are generated from
+  that data; a program it needs goes into the render service behind
+  a tool; a test runs the agent with only the product's files and
+  shows the skill in use.
+- **The client's piece is made by the module, and comes with its
+  record.** Not by the lead and not by a worker beside the product.
+  Each agent runs from its own file with only the product's
+  knowledge and tools. The record shows, agent by agent, what it
+  was given, what it made, what it returned or refused, who signed,
+  every tool it used, the time and the cost, down to the exact
+  file. The lead writes, edits and repairs none of it: a piece
+  touched by hand is no longer proof.
+- **The lead's reading of where this leaves the plan.** No agent of
+  the module had been run against a model: the runner was a later
+  unit. It comes first now (R2, `docs/briefs/s3-r2-runner.md`),
+  then the media adapter on the studio, a viewer on sampled frames,
+  a store that survives a restart, a driver that enters only the
+  decisions a person has made, and the page that shows a run. The
+  bringing-in of shared skills follows P1, which changes the same
+  generator.
+- **Expectation stated to the owner.** The first run proves the
+  chain; its film will be as good as the studio is on that day. The
+  record says plainly where the module falls short, its own quality
+  gate included.
+- **Where the agents run for now.** On the headless Claude Code
+  already on the machine, signed in, with nothing of the session
+  loaded. The hosted platform (R1) and a key through the secure
+  form follow when the owner chooses.
+- **The run's data** (the client's material, the documents, the
+  piece, the record) stays outside the repository.
+
+### 4ak. The shared skills, read; a scene route; GSAP (lead, 2026-12-06)
+
+A worker read the six links of direction 33 and the twelve
+repositories they lead to: each licence file, the skills' own text
+and their scripts, nothing installed or run. The lead's rulings:
+
+- **They help, and they agree with each other.** The strong ones
+  work one way: the agent writes one page per piece that can show
+  any moment of the film when asked; a headless browser captures
+  it with sub-frames averaged for motion blur; springs are solved
+  exactly; the camera's zoom moves in its logarithm; the agent
+  looks at stills and a draft before the final; sound is measured.
+  The studio already captures, blurs and encodes the same way.
+- **A scene route joins the component route** (unit SC1,
+  `docs/briefs/s3-sc1-scene-route.md`). The render service takes a
+  page an agent wrote, under the page contract those skills teach,
+  with the studio's motion core offered inside the page. This
+  takes back one line of the studio design, which had refused
+  animation written per piece: the owner's list in 4ae (Canvas,
+  SVG, Three.js, WebGL and GLSL, renderers of the HyperFrames
+  kind) is that way of working, and the product's agents are to
+  have it. Parts of a scene that prove themselves become
+  components.
+- **What comes into the product for the agents**, each at a fixed
+  version with its notice, attached by data to the media agents
+  (4aj): the skills under the MIT licence that teach the rebuilt
+  interface filmed up close, the launch-film rules (one shape that
+  is never cut, edges on different springs, a driven cursor, a
+  check per beat), the measured sound pass with its sounds under
+  CC0, and the timing tables. Their text is kept; a short note of
+  our own says which product tool stands for each command they
+  name.
+- **What stays out, and why:** a line that sends a usage note to a
+  vendor; advice to download clips or faces from the web; an
+  instruction to rewrite a project's rule file; an instruction to
+  read a client's database; sounds and music whose terms forbid
+  bundling; hosted services of vendors; anything not read to the
+  end. Remotion stays out (a company licence; the owner's
+  decision, recommended against).
+- **GSAP, corrected.** Its licence today allows commercial use at
+  no charge and has no clause about fees or servers; the old
+  reading in this ledger and the packs is out of date. What it
+  forbids is use inside a tool that lets users build animations
+  without code in competition with its owner. A service that takes
+  a brief and returns a film is little exposed; a doubt remains if
+  clients ever edit animations in our screens. It stays out of the
+  renderer, because the product's own core does the work and the
+  doubt then never arises; the packs' wording is corrected to say
+  why.
+- **Not covered by any of them:** real light, soft shadow, depth
+  of field and grade. Those remain the 3D renderer's and the
+  finish family's work.
+
+### 4al. The path of one piece through the module (lead, 2026-12-06)
+
+A worker traced, read-only, how one video for one client would
+travel from intake to the client's approval. The core as it stood
+could not carry it, with or without a runner. The lead's rulings,
+each a technical call the owner can overrule:
+
+- **Three gaps, found by reading.** No rule starts the documents of
+  a video: a released content calendar starts the creative brief,
+  the copy and the design of each slot, and the comment in the
+  code says the per-piece data is missing. No agent can hand a
+  film to a renderer: the tools carry short text. No agent is
+  given what the client supplied at intake, nor what a render
+  looks like.
+- **A piece starts where the calendar says.** The order-of-work
+  data gains the per-piece documents, by the kind of content a
+  slot holds. A video slot calls for the creative brief, the copy,
+  the video brief, the production plan and the video deliverable.
+  The list in code is generated from that data. The conditions
+  "the piece is a video", "the piece carries Arabic" and "the
+  asset carries copy" are read from the released calendar's slot,
+  so the needs that hang on them hold (unit W1).
+- **Two more tools, ten in all** (unit T9). `intake_read` gives the
+  onboarding agent and the account manager what the client entered
+  and attached, as data; every other agent learns the client from
+  the signed brief, as before. `media_render` lets the maker of a
+  piece send a scene, a studio composition or a 3D shot to the
+  render service for stills, a draft or the final, and returns the
+  measures and the frames; the final is analysed and put to the
+  viewer by the host, and the deliverable may cite only a file the
+  host rendered for that piece. Renders are counted and bounded as
+  data; a paid generation keeps the two-attempt rule of 4k.
+- **The viewer for now is a model that sees frames and does not
+  hear.** It answers the questions about sound as not answered,
+  and the rules then hold the piece for the client, which is what
+  should happen.
+- **Arabic on screen** is set by the renderer only, needs the
+  Arabic brand sheet and the editor's review, and waits for a
+  person's look at the frames; no spoken Arabic in the first
+  piece.
+- **The adapters** live in folders of their own: the runner (R2),
+  the scene route (SC1), media on the studio, the viewer, a store,
+  files and audit on disk, a reader for intake files, a driver
+  that enters only decisions a named person made, and the page
+  that shows a run.
+- **Each unit that decides something for a client** (W1, T9) is
+  read by an independent session before it is merged.
+
+### 4am. The media maker runs on Fable 5.2, as a test (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-34.md`. The agent that
+makes the media, the graphic designer, is set to `claude-fable-5-2`
+in `org/runtime.json` for the test run; its file is generated from
+that. Every other agent keeps its model. The run record names the
+model that served each step, so the test can be compared with a
+run on the earlier setting.
+
+### 4an. The first run: expert decides, one week, the why (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-35.md`.
+
+- **Approvals.** For this run the client has chosen "let the
+  expert decide": the client's approvals are given in advance, and
+  the decisions file records each as given by the owner on this
+  date under that choice. Nothing is published; the connectors
+  stay demo.
+- **One week, not a month.** The plan is made as the product makes
+  it, and the content shown to the owner is one week's worth.
+- **What the record must answer, in plain words:** whether it
+  reads as an agency running on its own; how each decision was
+  reached; what the competitor study found and who found it; where
+  the idea of each piece came from; who approved it; who wrote the
+  copy, and on what basis. Every answer is drawn from the
+  documents and the agents' own records, never written for them.
+- **The lead examines every part** of the run and says where it
+  falls short.
+
+### 4ao. Speed, and content that earns attention (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-36.md`.
+
+- **Speed.** As many workers at once as the work allows. Eleven
+  were started on this direction (six effect families; render
+  speed, sound, side-by-side work, "let the expert decide", plan
+  sizing), and a twelfth for the ruling below.
+- **The purpose of every piece.** No piece is made because it is
+  merely about the client's trade. Each piece must give its
+  audience a reason to stop, watch, share and comment: a hook, an
+  idea of its own, words that catch, all in the brand's identity.
+- **Identity.** Where a client has no brand identity the agency
+  makes one first, and every later piece follows it.
+- **The lead's finding.** The knowledge of hooks and of what
+  platforms reward is in the packs, but the sign-off lists make
+  safety and correctness the "must pass" items and leave the hook
+  as a "should pass". A piece can therefore be signed off while
+  giving nobody a reason to watch it. Unit HK makes the case for
+  attention a required part of every brief, calendar slot and
+  piece, and a must-pass item for the reviewer and the signer.
+- **Renderer samples** (a pack, a panel, a heap of beans) are
+  tests of the tools with made-up names. They are not content and
+  are not shown as content.
+
+### 4ap. Stronger than any agency in Dubai (owner and lead, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-37.md`.
+
+- **The aim.** Eventually the product is to be stronger than any
+  marketing agency in Dubai. The plan built for that is
+  `docs/plan/stronger-than-any-agency.md`: what "stronger" is
+  measured by (speed, blind preference, results, learning,
+  breadth, Arabic, trust, cost; never a promise that a piece will
+  trend), and five phases: proof on one client; the idea; the
+  making; the live loop of publishing, reading and learning;
+  scale and trust.
+- **Scouts.** Four research units bring back the facts the
+  owner's decisions need: the routes to the platforms, the
+  providers of made media and voice, the lawful sources for
+  trends and rivals, and what the leading agencies show
+  (`docs/briefs/s4-scouts-stronger-than-any-agency.md`).
+- **The lead's rulings after an independent read of unit HK**
+  (`docs/briefs/s3-hk2-the-case-written-once.md`):
+  - The case for attention is written once, in the creative
+    brief, with three routes in short form and the full case of
+    the chosen one. Every other document points to it and adds
+    only its own part: the hook as written, the first frame.
+  - Rules a machine can hold are held by the machine: fields
+    that repeat one another, "none" without a reason, all of
+    share, save and comment empty, a finding that points
+    nowhere, a hook that makes a claim without its proof, a
+    promise of reach.
+  - A piece with a failed field can only be declined.
+  - The viewer's words are read from its report, not typed by
+    the signer. Where the viewer finds a problem with the first
+    frame or the first two seconds, the piece is held for a
+    person until a later version clears it; the signer's
+    overrule is shown, and does not lift the hold.
+  - The creative director reviews the calendar's ideas; the
+    social media manager reviews every design. The creative
+    brief stays the creative director's own choice, recorded
+    with its reasons; whether it needs a judged step of its own
+    is decided after a live run.
+- **What stays the owner's:** which providers are paid for and to
+  what limit, the applications each platform must approve under
+  the business's name, when a first piece is published for real,
+  and which sectors come first.
+
+### 4aq. No outside workflow tool inside the product (lead, 2026-12-06)
+
+The owner asked whether the product needs n8n workflows, since it
+is to run on its own. The lead's call:
+
+- **No.** The product's own engine is the workflow: the order of
+  work, who may review and sign, the holds for a person, the
+  money rules and the audit chain live there and in one place
+  only. A second tool that also decides what runs next would
+  split those rules in two.
+- **At the edge only, if at all.** A tool of that kind could
+  serve as one adapter behind the Connector port, to reach a
+  platform or a client's own systems. Whether any is worth using
+  turns on its terms for a product that acts on many clients'
+  own account grants, on what it covers and on its price: scout
+  SA brings those back with sources before anything is chosen.
+- **Schedules** (a daily trend note, a weekly rival note, reading
+  results) are jobs of the host platform, entered through the
+  product's own services.
+
+### 4ar. The model for made media is chosen on quality (lead, 2026-12-06)
+
+The owner asked whether the best model of each kind had been
+chosen. It had not: the first choices in the scout's note weighed
+price and terms with quality. The lead's call, for the owner's aim
+(4ap):
+
+- **Quality first.** Price only breaks a tie. A model's terms can
+  rule it out (training on a client's material, no right to use
+  the output in adverts, no use for many clients).
+- **Chosen by test, and chosen again.** The public rankings do
+  not test Arabic, a brand kept true or a product kept true, and
+  they change month by month. The choice for each kind is made
+  by a blind test on our own briefs with native Gulf readers, and
+  re-made on a schedule. In the product the model is a setting;
+  every call records the provider, the model and its version.
+- **What the rankings said on this date** is in
+  `docs/research/s4-sb.md` and its follow-up note on the leaders.
+
+### 4as. The bar for film is a studio's trailer (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-38.md`.
+
+- **The bar.** The owner's standards are "extremely high": the
+  product should be able to make a trailer of the quality a
+  Hollywood studio releases for a superhero film. The film is
+  named as a measure of craft. A known character, a studio's
+  property or a real person's face or voice is never made for a
+  client without the right to it.
+- **What the lead told the owner, and holds to.** The lead is not
+  sure that the models first named are the strongest: one public
+  ranking was read, it leaves well-known makers out, and it does
+  not test what matters most here. No service the lead can
+  verify makes a studio trailer from one request. The best made
+  films are built shot by shot through a pipeline of design,
+  many takes, choice, enlargement, repair, the cut, sound and
+  grade. How close that gets is to be established from sources,
+  never promised.
+- **What follows.** Scout SE
+  (`docs/briefs/s4-scout-se-cinematic.md`) brings back the
+  rankings cross-checked, how the best made films were built,
+  what a studio trailer has that they lack, what may not be
+  made, and a costed pipeline. The plan gains a film unit in
+  its making phase once that is read.
+- **Decisions this will put to the owner:** a tier of film with
+  many takes a shot and its own budget (the two-attempt rule of
+  4k would not hold there), and which services are paid for it.
+
+### 4at. The whole agency recommends, before any content (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-39.md`.
+
+- **The test.** Before any content is generated the owner wants
+  proof that the product works as an agency running on its own
+  with full power: given a client's website, the agency says what
+  it recommends, and every one of the eighteen agents takes part.
+- **What the lead found.** The product could not do this: it
+  starts after a sale, and the search, conversion, email and
+  website services wait for their connections (4o), so their
+  specialists had no part, and the makers of copy and design
+  came in only at a piece.
+- **The lead's call.** A stage is built in the product for it
+  (`docs/briefs/s4-as-the-agency-recommends.md`): nine
+  assessments, each by a specialist and signed by its lead; one
+  recommendation written by the account manager, reviewed by the
+  six heads of the other disciplines and signed by the managing
+  director; a tool that lets an agent see the client's site. The
+  recommendation says plainly what the product can do today and
+  what waits for a connection, and promises no result. The client
+  then chooses.
+- **Content waits.** The client run in hand stops when the plan
+  waits for the client; no piece is generated before the owner
+  has seen the test.
+
+### 4au. Film is edited, not only generated (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-40.md`.
+
+- **The rule.** A client's film may need several shots, from
+  several angles and sources, combined, trimmed, graded,
+  relit, given effects and finished, as an editor does in an
+  editing program. The agents must be able to do all of it.
+- **What the lead found.** No agent is given to editing alone:
+  the knowledge is a shared pack (`video-editing`) held by the
+  graphic designer, who makes the film. The studio can join,
+  ramp speed, grade and finish clips it is handed, but there is
+  no bench for looking at footage, choosing takes, aligning
+  angles, matching colour or steadying a shot, and nothing for
+  relighting or cutting a subject out.
+- **The lead's call.** An agent cannot work a program's
+  windows, so the powers of one are built as data and results
+  it can look at (`docs/briefs/s4-ed-the-edit-suite.md`), on
+  FFmpeg and the studio; what needs a model or a service
+  (relighting, cut-outs, enlargement) is refused until one is
+  connected, and scout SE prices those.
+- **For the owner to decide:** whether the roster gains a film
+  editor of its own, a nineteenth agent under the creative
+  director; the lead recommends it.
+
+### 4av. More agents, and editing software of the first rank (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-41.md`.
+
+- **The roster is the lead's to extend** for the owner's aim.
+  The lead adds six, each with a senior pack of its own: a film
+  editor, a colourist, a sound designer and mixer, a compositor
+  for effects and clean-up (all under the creative director); a
+  trend and culture analyst (under the account manager); a
+  community manager (under the social media manager's lead).
+  They are briefed once the units now changing the roster's
+  data have merged.
+- **Editing.** FFmpeg alone is not accepted, and no consumer
+  editor. The film editor works through software of the
+  standing of Premiere Pro or DaVinci Resolve, driven by a
+  program. Scout SF
+  (`docs/briefs/s4-scout-sf-editing-software.md`) establishes
+  which can be driven end to end, on what machine, under what
+  licence. The bench of unit ED stays as the editor's eyes and
+  its timeline, and hands that timeline to the chosen software.
+- **For the owner when the scout reports:** the licence and the
+  render machine with a graphics card, both of which cost money.
+
+### 4aw. A client's papers; a study of rivals (owner and lead, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-42.md`.
+
+- **Papers.** The agency understands a client from its company
+  profile, its trade licence and its website before it plans.
+  The product's reader took only plain text; unit RD
+  (`docs/briefs/s4-rd-reading-client-files.md`) reads the papers
+  clients really send, and a licence as a licence.
+- **Rivals.** The owner set out four stages and named tools, and
+  asked not to be agreed with blindly. The lead's position: the
+  four stages are right and the product already has their
+  places (the brief, the research dossier, the competitor watch,
+  the case for attention that must cite them). Three things in
+  the proposal are not taken as they stand: an outside workflow
+  tool to run it (4aq: the engine runs it); a page in another
+  product as the result (the result is the signed competitor
+  watch); and tools that read social platforms against the
+  platforms' own terms, until scout SG
+  (`docs/briefs/s4-scout-sg-rival-study.md`) has set each step
+  beside what each platform allows and a lawyer has seen it.
+  Official ways come first: a search interface, maps, a rival's
+  own website through `site_look`, YouTube's interface, and
+  Instagram's business discovery under the client's grant.
+
+### 4ax. Rivals: the five leaders of the field in the city (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-43.md`.
+
+- **The rule.** For every client the agency names the five
+  strongest businesses of the client's field in the client's
+  city, and measures the client's content against them. The bar
+  is set by leaders, whose pages are made with care.
+- **How the lead builds it.** The five are chosen on evidence a
+  reader can check (standing in maps and reviews, in search, in
+  press and awards, the size of their following), each with its
+  source, and the client confirms the list. Two refinements the
+  lead adds and has told the owner: the five are the benchmark
+  for quality; the businesses the client's own customers choose
+  between are listed beside them where they differ, because a
+  plan must also win those customers; and where the field's
+  leaders in the city post weak content, the strongest of the
+  field in the region or the world are named for content alone
+  (4ag: "the top five companies of that field in the world").
+- **Then the agents plan together.** The study goes to the
+  disciplines before the strategy is signed: the assessments and
+  the recommendation of 4at are that sitting. Each idea must say
+  what the leaders post and what this is that they do not (4ao).
+- **How their pages are read** waits on scout SG and the owner's
+  decision on tools the platforms do not allow (4aw).
+
+### 4ay. Film is judged by watching and hearing it whole (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-44.md`.
+
+- **The rule.** Whoever studies a rival's film, or judges ours,
+  watches the whole film with its sound, cuts and effects. Still
+  frames are not enough.
+- **What the lead found.** The product's viewer is shown sampled
+  frames and cannot hear; the agents' own model takes pictures,
+  not film or sound. This is why every film is held for a person
+  today and why "nobody has heard" the sound.
+- **The lead's call.** A second viewer is built on a model that
+  takes film with its sound whole, behind the same Viewer port
+  and the same questions (`docs/briefs/
+  s4-wa-a-viewer-that-watches-and-hears.md`), with the model a
+  setting (4ar), and a function to describe a film that is not
+  ours for the study of rivals. The frames viewer stays as a
+  second opinion. Nothing is bought in the unit; using it needs
+  the provider account the owner has been asked about.
+
+### 4az. The client's part is the set-up only; full control (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-45.md`. He restates
+earlier rulings (the checkboxes, the two budgets, the set-up
+screen of 4o) and corrects the lead:
+
+- **The client confirms no list of rivals.** The line in 4ax
+  that the client confirms the five leaders is withdrawn: the
+  agency names them on evidence and stands by them. The client
+  is not asked to check the agency's study.
+- **The client's whole part** is the one-time set-up: the
+  platforms that matter (boxes), the kinds of content (boxes, or
+  "as per the expert"), the two budgets (boosting, content
+  creating), each platform's access, and the setting for whether
+  the agents comment and answer messages.
+- **Full control through each platform's own interface.** Not a
+  scheduling service: those are too limited. The lead's earlier
+  recommendation of such a service as the first route (after
+  scout SA) is withdrawn; the platforms' own interfaces are
+  built first, Meta first, and a scheduling service is at most a
+  stopgap the owner may refuse. Control means publishing,
+  commenting, answering messages where the client's setting
+  allows, and campaigns set up in full as a senior specialist
+  would (objective, destination, offer, audiences, placements,
+  creative, tracking, budget and bids), never a daily budget
+  alone. It does not mean changing an account's name or
+  ownership.
+- **For the recommendation stage (4at):** the client's choice at
+  its end is a choice of what to buy, not a review of the
+  agency's work.
+
+### 4ba. The rival study is ours; a library by field (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-46.md`.
+
+- **Never shown to the client.** The study of a client's rivals
+  is the agency's own working paper. It is not put in front of
+  the client and the client is not told who was studied. The
+  recommendation of 4at speaks of what the agency will do, not
+  of whom it studied.
+- **Better, never a copy.** The study exists to find what the
+  leaders do not do.
+- **Every quarter, and beforehand.** A library is kept for every
+  kind of business that could be a client, city by city across
+  the Emirates, so that when a client's profile and licence
+  arrive the field is already known
+  (`docs/briefs/s4-fl-field-library.md`). The map and the
+  method live in the repository; the named businesses and what
+  was learnt of them are kept outside it while it is public.
+- **The client is read whole**: the profile, the licence, the
+  website and its own pages: what it posts, what it sells, how
+  often it makes offers (4aw; its own pages are read through the
+  access it gives at set-up).
+- **No offer is ever made up.** A discount, a sale, a price or a
+  deadline appears in content only when the client entered that
+  offer at set-up or when starting the campaign. The lead ties
+  this to the rule that a claim needs its proof (4ap): the proof
+  of an offer is the client's own entry.
+
+### 4bb. The repository is the lead's to set up properly (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-47.md`.
+
+- **The lead may do what a proper repository needs**, while it
+  stays public until the product is finished and running: the
+  default branch holds the work, a readme, a quick check on
+  every pull request, pull requests opened and merged by the
+  lead once its own checks pass. This replaces the earlier rule
+  that a pull request waits for the owner's word.
+- **What does not change:** no client's name, figures or secrets
+  in any pushed file (4ag). The owner has said he does not mind
+  the library of fields and leaders (4ba) living here; the lead
+  keeps it to what was observed, with its source and date, and
+  out of it any judgement of a named business that a reader
+  could take as a statement of fact about its quality.
+
+### 4bc. A field is a speciality and a grade, never a sector (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-48.md`.
+
+- **The rule.** A client's rivals are the businesses its own
+  customers would choose between: the same speciality (a pizza
+  restaurant against pizza restaurants), the same grade (luxury
+  against luxury, a value brand against value brands), the same
+  form (new cars against new, used against used). A sector such
+  as "food and drink" or "automotive" is never a field.
+- **How the library follows it.** Each leaf of the map is fixed
+  by what is sold, its grade, its form, and the marks particular
+  to its sector. The five leaders are taken from the same leaf
+  and grade in the city. Only where fewer than five exist does
+  the choice widen, one step at a time to the nearest kinds, and
+  the record says so and puts the same kind first. A grade is
+  read from signals that can be shown, or left "not known".

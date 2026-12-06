@@ -1,0 +1,67 @@
+# Checklist: pre-handoff (artifacts you produce)
+
+Run before sending a `creative-brief`, `creative-direction`,
+`brand-guidelines` or `review-decision`. Each item passes or fails on
+evidence.
+
+## All artifacts
+
+- [ ] Each artifact id matches the template's name.
+- [ ] Every fact that can change carries a source tag or is marked as
+  judgment.
+- [ ] Arabic text is written by a native-level writer, and an English
+  gloss is attached.
+- [ ] No placeholder text, no dummy copy, no real client names.
+- [ ] Money is in AED; dates are written in full.
+- [ ] The client's regulated claims were confirmed by the client's
+  expert and logged.
+- [ ] Rights line complete ([rights](../playbooks/rights-clearance.md)).
+- [ ] Cultural review recorded ([cultural](cultural-review.md)).
+
+## Creative brief
+
+- [ ] The proposition is 20 words or fewer and states one claim.
+- [ ] Each deliverable names format, language, length, owner and date.
+- [ ] Mandatories and no-gos each trace to a rule or an instruction.
+- [ ] The success metric belongs to the objective.
+- [ ] Two anti-references are listed.
+- [ ] The audience's awareness stage is named and marked seen or assumed.
+- [ ] Each supporting message has a proof with a date.
+- [ ] One viewer action; it matches the metric and the landing page.
+- [ ] At least three different routes in short form (hook per
+  language, why it stops), the choice with its reason, and the full
+  case of the chosen route only: each field specific, no two fields
+  alike, share/save/comment stated or `{none: reason}`, the finding by
+  artifact, version and place in Built from, every claim in a hook with
+  its proof.
+- [ ] The brief is built from signed `brand-guidelines`; for a client
+  with no identity they were made and signed first.
+- [ ] Each video row has a duration range; each row names the platform.
+- [ ] Required people, products, locations and footage each have a holder.
+- [ ] Each claim has a source, a limit and an approver.
+- [ ] The business owner and the approver are named with roles.
+- [ ] Each reference has a principle taken and a signature left.
+
+## Creative direction
+
+- [ ] Three territories scored and a choice explained.
+- [ ] Routes differ on two levers; each has a card and a cliché test.
+- [ ] Each scene is marked documentary, dramatisation, illustration or
+  simulation ([honest picture](../frameworks/honest-picture.md)).
+- [ ] The idea passes the swap test and runs in 6-second vertical,
+  static and line.
+- [ ] Each channel execution names hook and call to action.
+- [ ] Budget fits at two scopes.
+
+## Brand guidelines
+
+- [ ] Every colour pair has a computed contrast ratio.
+- [ ] Arabic, English and bilingual logo versions exist.
+- [ ] Each rule has a misuse example.
+- [ ] A freelancer test produced two on-brand assets out of three.
+
+## Review decision
+
+- [ ] One decision; at most five ranked issues.
+- [ ] Each issue has criterion, evidence, change, check.
+- [ ] None of "make it better", "pop", "premium" stands alone.

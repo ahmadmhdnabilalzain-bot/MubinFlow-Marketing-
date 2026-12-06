@@ -1,0 +1,108 @@
+# Template: landing-page-build
+
+Artifact id `landing-page-build`. Produced by the web developer, signed
+off by the operations-manager; a person releases it. Reviewed by the
+cro-specialist and the seo-specialist. Fill every field; write "Not
+known:" and how it will be found, or "Not applicable:" and why, rather
+than leave a field empty. Event rows answer the rows of the
+`measurement-plan` (event taxonomy of the measurement pack).
+
+```
+# Built landing page with tracking (`landing-page-build`)
+
+- Client: <client name>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `web-developer`
+- Status: draft | in review | changes requested | signed off |
+  released | superseded
+- Built from: `landing-page-spec` v<n>, `copy-deliverable` v<n>,
+  `design-deliverable` v<n>, `measurement-plan` v<n>
+- Reviews: `cro-specialist`: agree | change | object, <YYYY-MM-DD>
+- Sign-off: `operations-manager`, <YYYY-MM-DD>
+- Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
+- Release: <who>, <YYYY-MM-DD>, level <n>, standing release <name>
+
+## Summary
+- Staging URL: address.
+- Live URL: address, and whether it is live yet.
+- Build reference: commit or version name, and its date (YYYY-MM-DD).
+- Pages and languages: one line each with `lang` and `dir`.
+
+## Inputs used
+- Gaps: one line each: the gap, who answered (agent id or a named
+  person with their role), the date (YYYY-MM-DD).
+
+## Stack and reason
+- Platform and version: for example static HTML, WordPress 7.1.5.
+- Why this choice: one sentence from the build-choice rule.
+- Yearly upkeep for the client: amount in AED, or "Not known:".
+
+## Performance
+- Budget: HTML, CSS, JavaScript, hero, fonts, total, each in KB.
+- Budget: third-party requests, a count.
+- Lab LCP in ms, CLS, weight in KB, requests (a count), method, date.
+- Lab interaction: INP or total blocking time, in ms.
+- Main assets: hero format and size in KB; fonts, files and total KB.
+- Field data: the three vitals, or "Not known:" and when it is read.
+
+## Accessibility and language
+- Checks run and tools.
+- Defects open: a list, or "none".
+- hreflang pairs; numeral style chosen (Western or Arabic-Indic).
+
+## Form and leads
+- Fields: one line each with the reason for it.
+- Hidden fields: names.
+- Phone format accepted and stored.
+- Spam controls used.
+- Destination (CRM, WhatsApp, mailbox) and its owner (agent id,
+  `client` or a named person with their role).
+- Failure path: what happens when delivery fails.
+- Thank-you state: what the visitor sees.
+- Conversion event: the plan's event name and when it fires.
+
+## Tracking
+- Consent behaviour: what waits for the visitor's choice.
+- Events: Markdown table, columns Event (the plan's name), Trigger,
+  System that records it, Test method, Result.
+- Server-side events and de-duplication IDs, or "Not applicable:".
+- Container ID.
+- Published version name.
+
+## Experiment hooks
+- Selectors, flags and exposure events built for an `experiment-plan`,
+  or "Not applicable:" and why.
+
+## Search basics
+- Title: the text.
+- Description: the text.
+- Canonical and robots.
+- Sitemap: in or out.
+- Schema: types, or "Not applicable:".
+
+## Restore point and rollback
+- Restore point location.
+- Restore point time (YYYY-MM-DD HH:MM).
+- Rollback steps and time in minutes.
+
+## Maintenance
+- Owner of the domain, of hosting, of tags and analytics, and of the
+  CRM: each an agent id, `client` or a named person with their role,
+  or "Not known:" and how it will be found.
+- Renewal dates: domain and certificate (YYYY-MM-DD), or "Not known:".
+- Hand-over notes: where they are and in which languages.
+- Standing release (maintenance mandate) in force, or "None".
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Risks, unfinished work, decisions open | agent id | YYYY-MM-DD or - |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `ppc-specialist` | point ads at the URL once released | YYYY-MM-DD |
+| `seo-specialist` | check the search basics | YYYY-MM-DD |
+| `cro-specialist` | start the planned test with the hooks | YYYY-MM-DD |
+| `marketing-analyst` | confirm each event reaches its system | YYYY-MM-DD |
+```

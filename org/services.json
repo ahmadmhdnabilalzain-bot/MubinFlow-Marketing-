@@ -1,0 +1,136 @@
+{
+  "note": "Each artifact once; a service is in scope if a part is.",
+  "services": [
+    {
+      "id": "always",
+      "name": "Always in scope",
+      "available": true,
+      "artifacts": [
+        "client-brief",
+        "access-checklist",
+        "onboarding-pack",
+        "arabic-brand-sheet",
+        "research-dossier",
+        "competitor-watch",
+        "marketing-strategy",
+        "roadmap-90d",
+        "content-pillars",
+        "measurement-plan",
+        "budget-allocation",
+        "project-plan",
+        "status-report",
+        "task-log",
+        "work-request",
+        "change-order",
+        "brand-guidelines",
+        "creative-direction",
+        "creative-brief",
+        "review-decision",
+        "copy-deliverable",
+        "design-deliverable",
+        "production-plan",
+        "video-deliverable",
+        "optimisation-plan",
+        "learning-log",
+        "performance-dashboard",
+        "performance-report",
+        "client-report",
+        "client-update",
+        "escalation",
+        "sop"
+      ]
+    },
+    {
+      "id": "organic-social",
+      "name": "Organic social",
+      "available": true,
+      "artifacts": [
+        "content-calendar",
+        "video-brief",
+        "community-rules",
+        "publishing-log",
+        "engagement-log",
+        "social-report"
+      ]
+    },
+    {
+      "id": "paid",
+      "name": "Paid media",
+      "available": true,
+      "artifacts": [
+        "paid-media-plan",
+        "campaign-build",
+        "paid-report"
+      ]
+    },
+    {
+      "id": "paid-social",
+      "name": "Paid social",
+      "available": true,
+      "partOf": "paid",
+      "artifacts": []
+    },
+    {
+      "id": "paid-search",
+      "name": "Paid search",
+      "available": true,
+      "partOf": "paid",
+      "artifacts": []
+    },
+    {
+      "id": "search-optimisation",
+      "name": "Search optimisation",
+      "available": false,
+      "artifacts": [
+        "seo-audit",
+        "seo-change-set",
+        "ranking-report"
+      ]
+    },
+    {
+      "id": "search-keywords",
+      "name": "Search keywords",
+      "available": true,
+      "inScopeWhenAny": ["search-optimisation", "paid-search"],
+      "artifacts": ["keyword-map"]
+    },
+    {
+      "id": "email-and-messaging",
+      "name": "Email and messaging",
+      "available": false,
+      "artifacts": [
+        "lifecycle-map",
+        "email-campaign",
+        "lifecycle-report"
+      ]
+    },
+    {
+      "id": "conversion",
+      "name": "Conversion",
+      "available": false,
+      "artifacts": [
+        "cro-audit",
+        "experiment-plan",
+        "landing-page-spec"
+      ]
+    },
+    {
+      "id": "website",
+      "name": "Website",
+      "available": false,
+      "artifacts": ["landing-page-build", "qa-report"]
+    },
+    {
+      "id": "agency-only",
+      "name": "The agency's own work",
+      "available": false,
+      "artifacts": [
+        "proposal",
+        "resource-confirmation",
+        "ops-review",
+        "agency-scorecard",
+        "account-plan"
+      ]
+    }
+  ]
+}

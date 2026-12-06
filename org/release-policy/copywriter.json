@@ -1,0 +1,45 @@
+{
+  "note": "Release classes by owner; rules: hand-offs.md s1, s2.",
+  "agent": "copywriter",
+  "classes": [
+    {
+      "id": "write-copy-inside-released-calendar",
+      "what": "Copy that matches a signed-off calendar",
+      "owner": "copywriter",
+      "kind": "internal",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "released-content-calendar",
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/copywriter/SKILL.md"]
+    },
+    {
+      "id": "write-copy-inside-approved-flow",
+      "what": "Copy that matches an approved message flow",
+      "owner": "copywriter",
+      "kind": "internal",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "approved-message-flow",
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/copywriter/SKILL.md"]
+    },
+    {
+      "id": "write-copy-inside-released-paid-plan",
+      "what": "Release finished advert copy that the released plan names",
+      "owner": "copywriter",
+      "kind": "internal",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "released-paid-plan",
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/copywriter/SKILL.md"]
+    }
+  ]
+}

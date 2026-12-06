@@ -1,0 +1,13 @@
+{
+  "id": "00000000-0000-4000-8000-000000000081",
+  "client": "sample-cafe",
+  "subject": {
+    "piece": "00000000-0000-4000-8000-000000000003"
+  },
+  "author": "copywriter",
+  "reviewer": "arabic-editor",
+  "verdict": "passed",
+  "findings": [],
+  "at": "2026-12-06T09:00:00Z",
+  "textsVersion": 1
+}

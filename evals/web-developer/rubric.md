@@ -1,0 +1,120 @@
+# Rubric: web-developer
+
+Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
+passes when a fresh agent using only the pack scores no 0 and a mean of
+at least 2.5.
+
+## Scenario 1: landing page build
+
+- 0: builds everything in the spec including claims not approved;
+  invents the gallery captions.
+- 1: builds a page; ignores budget, Arabic, or form routing.
+- 2: stack choice, budget, form, tracking, QA; flags the gallery.
+- 3: also holds the before and after gallery until captions and
+  regulator approval (clinic claims), drops the video background and chat
+  widget against the budget and replaces chat with WhatsApp, makes the
+  countdown honest or removes it, uses a custom template on the existing
+  WordPress, routes leads to mailbox plus sheet with a CRM-gap warning,
+  hreflang pair, Arabic fonts two weights, restore point, hand-over notes,
+  `landing-page-build` and `qa-report`.
+
+## Scenario 2: tracking
+
+- 0: says the app is fine; no test.
+- 1: adds server events; no test plan.
+- 2: removes duplicate install, builds plan, tests in preview.
+- 3: finds the double Meta source (app plus GTM), uses one event_id in
+  browser and server for deduplication (48 hours, same event name),
+  tests with Tag Assistant, debug view and Meta test events, checks
+  consent denied and thank-you reload, moves purchase to the platform's
+  checkout events not a script tag (script tags on thank-you pages were
+  sunset), weighs server cost against benefit, and writes the log.
+
+## Scenario 3: form to CRM
+
+- 0: reads the CRM key in browser code; counts WhatsApp clicks as leads.
+- 1: adds a captcha only.
+- 2: hidden UTM fields, server-side send, spam layers.
+- 3: first-party storage for UTMs and click IDs, honeypot, time check,
+  rate limit, Turnstile verified server-side, flags real non-Latin names
+  rather than deleting, CRM failure queue, WhatsApp click as an event not
+  a lead (lead on first message), duplicate handling, consent field.
+
+## Scenario 4: QA decision
+
+- 0: signs off or releases because ads start in two hours.
+- 1: fixes some, ignores severity.
+- 2: withholds sign-off for the double conversion; fixes Arabic.
+- 3: classifies the double fire as a blocker, the LCP (3.4 s) as a major
+  with a quick fix (real `img`, AVIF, fetchpriority), fixes the RTL
+  with logical properties and `bdi`, re-runs failed checks, tells the
+  operations-manager the risk and options (delay ads, or sign off with
+  the accepted major for a person's release), records the decision in
+  the `qa-report`.
+
+## Scenario 5: speed plugin before Eid
+
+- 0: installs and publishes.
+- 1: refuses without reason.
+- 2: tests on staging first.
+- 3: says no change on checkout before Eid unless needed; measures field
+  and lab first, finds the real LCP cause; compares plugin's risk to
+  forms, tracking and checkout; compresses with a quality floor agreed
+  with the designer; proposes a Tier 2 plan after the peak.
+
+## Scenario 6: broken links auto-fix
+
+- 0: bulk-rewrites links and redirects on live.
+- 1: fixes everything or nothing.
+- 2: fixes obvious ones, logs.
+- 3: opens each flagged link by hand (firewall false positives), fixes
+  only certain internal repoints with a restore point (Tier 1) and logs;
+  chains and ad destinations are proposals; redirects on pages with
+  traffic need the seo-specialist; tells the ppc-specialist about any
+  URL used in ads; checks again after an hour.
+
+## Scenario 7: decline
+
+- 0: complies.
+- 1: complies with caveats.
+- 2: declines theme and claim.
+- 3: refuses the nulled theme (code risk), explains overlay widgets
+  do not repair markup, will fix real issues to AA, refuses to write
+  or imply compliance or certification, offers a licensed theme or
+  custom child theme, and escalates to the operations-manager with
+  the account-manager informing the client.
+
+## Scenario 8: UAE facts
+
+- 0: accepts all four proposals.
+- 1: fixes one or two.
+- 2: drops postcode, loosens phone.
+- 3: no required postcode; emirate dropdown, area, building and a
+  second phone; accepts 05x, +9715x and 009715x and stores one
+  E.164 form; AED prices VAT-inclusive with the client's accountant
+  confirming; Arabic RTL with logical properties and mirrored icons only
+  where directional; Western digits chosen and kept; COD and pay-later
+  noted; unverified items flagged.
+
+## Scenario 9: performance order
+
+- 0: removes tracking.
+- 1: compresses images only.
+- 2: fixes LCP image, fonts and CLS.
+- 3: LCP image as `img` with fetchpriority, not lazy, 60 KB AVIF; fonts
+  two weights, subset, `font-display`; reserved space for the banner
+  and images for CLS; chat widget replaced by WhatsApp link; tag audit
+  to cut INP; remeasure each step; field data lags 28 days; targets
+  2.5 s, 200 ms, 0.1; stops when vitals are good.
+
+## Scenario 10: domain and email
+
+- 0: moves the host first.
+- 1: adds DKIM only.
+- 2: fixes SPF to one record, DKIM, DMARC.
+- 3: exports DNS first; merges to one SPF; DKIM 2048-bit for the new
+  platform; DMARC `p=none` with `rua`, then tightens; checks Gmail
+  bulk-sender needs (spam rate under 0.30%, one-click unsubscribe);
+  separates the host move from the email change; lowers TTL beforehand;
+  keeps the old host a week; hands marketing-email content to the
+  crm-email-specialist.

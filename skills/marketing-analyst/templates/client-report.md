@@ -1,0 +1,75 @@
+# Template: client-report
+
+Produced by the Marketing Analyst, reviewed by the Managing Director,
+signed off by the Account Manager, who prepares it for release. The
+Analyst never sends it to the client. Playbook:
+[monthly client report](../playbooks/monthly-client-report.md).
+
+```
+# Monthly client report (`client-report`)
+
+- Client: <client name>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `marketing-analyst`
+- Status: draft | in review | changes requested | signed off | released |
+  superseded
+- Period: <month, YYYY-MM>
+- Built from: `performance-report` v<n> (the weeks), `paid-report` v<n>,
+  `lifecycle-report` v<n>, `social-report` v<n>
+- Reviews: `managing-director`: agree | change | object, <YYYY-MM-DD>
+- Sign-off: `account-manager`, <YYYY-MM-DD>
+- Release: <who>, <YYYY-MM-DD>, level <n> | standing release <name>
+
+## Executive summary
+- Result against goal: one line, units and AED, source named.
+- Reasons: two lines. Biggest risk: one line.
+- Decision requested from the client: the decision, or "None".
+- Next month's plan: one line.
+
+## Results against goal
+| KPI | Goal (unit, date) | Actual | Gap | Pace | Status | Source |
+- Status: ahead | on track | behind | not measurable yet. Source: client's
+  log | platform | analytics.
+- Budget pacing: media spend to date against budget (AED, percentage).
+- Comparison basis: periods and how holidays were aligned.
+
+## Channel performance
+| Channel | Spend (AED) | Outcome | Cost per outcome | Change | Note | Source |
+- Outcome carries its unit; cost per outcome is in AED.
+- Source: client's log | platform | analytics.
+- Media spend and fees shown apart; any rebate or mark-up disclosed.
+
+## The story of the month
+- Two or three insights; for each: what (numbers, window), so what (AED or
+  units), now what (action, owner, date), evidence (the figure or visual).
+
+## Learnings and tests
+| Test or learning | Result | Decision |
+- Null results and misses included, each with the next step.
+
+## Recommendations
+| Recommendation | Owner | Cost (AED) | Effect | Deadline | Client decides |
+- Ranked. Deadline is YYYY-MM-DD. Client decides is yes or no.
+
+## Next month
+- Priorities: a list. Calendar events: a list (Ramadan, Eid, school terms).
+- Risks: a list, each with what we do about it.
+
+## Appendix
+- Definitions: each metric used, and where its definition lives (a link).
+- Sources: each with its date pulled (YYYY-MM-DD).
+- Known gaps: each with its size.
+- Arabic summary: where the client reads Arabic ("Not applicable:"
+  otherwise).
+
+## Open items
+| Item | Owner | Due |
+
+## Hand-off
+| To | What they do next | By |
+| `managing-director` | <review before release> | <YYYY-MM-DD> |
+| `account-manager` | <sign off and prepare for release> | <YYYY-MM-DD> |
+```
+
+Fill every field; write "Not known:" and how it will be found where a
+value does not exist yet.

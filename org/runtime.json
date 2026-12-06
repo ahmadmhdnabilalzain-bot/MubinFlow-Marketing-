@@ -1,0 +1,23 @@
+{
+  "note": "Models per agent; stage 4 evals may lower any to the cheapest.",
+  "models": {
+    "managing-director": "claude-opus-5-5",
+    "account-manager": "claude-opus-5-5",
+    "marketing-strategist": "claude-opus-5-5",
+    "creative-director": "claude-opus-5-5",
+    "performance-lead": "claude-opus-5-5",
+    "client-onboarding": "claude-sonnet-5-5",
+    "project-manager": "claude-sonnet-5-5",
+    "operations-manager": "claude-sonnet-5-5",
+    "copywriter": "claude-sonnet-5-5",
+    "graphic-designer": "claude-fable-5-2",
+    "arabic-editor": "claude-opus-5-5",
+    "social-media-manager": "claude-sonnet-5-5",
+    "seo-specialist": "claude-sonnet-5-5",
+    "ppc-specialist": "claude-sonnet-5-5",
+    "cro-specialist": "claude-sonnet-5-5",
+    "crm-email-specialist": "claude-sonnet-5-5",
+    "web-developer": "claude-sonnet-5-5",
+    "marketing-analyst": "claude-sonnet-5-5"
+  }
+}

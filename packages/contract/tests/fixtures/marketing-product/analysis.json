@@ -1,0 +1,237 @@
+{
+  "id": "00000000-0000-4000-8000-000000000019",
+  "client": "sample-cafe",
+  "file": "files/sample-cafe/clip.mp4",
+  "analysedAt": "2026-12-06T09:00:00Z",
+  "parts": {
+    "transcript": {
+      "status": "present",
+      "lines": [
+        {
+          "startMs": 0,
+          "endMs": 2000,
+          "speaker": "s1",
+          "textData": "Welcome in.",
+          "confidence": 0.95
+        }
+      ]
+    },
+    "frames": {
+      "status": "present",
+      "frames": [
+        {
+          "ref": "frames/1.jpg",
+          "atMs": 0,
+          "role": "first"
+        }
+      ]
+    },
+    "shotBoundaries": {
+      "status": "present",
+      "cuts": [
+        {
+          "atMs": 2000,
+          "score": 0.8
+        }
+      ],
+      "detector": "detector-a"
+    },
+    "loudness": {
+      "status": "present",
+      "clips": [
+        {
+          "clip": "main",
+          "integratedLufs": -14,
+          "truePeakDbtp": -1.5,
+          "rangeLu": 6
+        }
+      ]
+    },
+    "clippingAndSilence": {
+      "status": "present",
+      "clipping": [],
+      "silences": []
+    },
+    "technical": {
+      "status": "present",
+      "container": "mp4",
+      "durationMs": 15000
+    },
+    "scopes": {
+      "status": "missing",
+      "why": "Not measured for this file"
+    },
+    "monoSumLoudness": {
+      "status": "present",
+      "integratedLufs": -15
+    },
+    "soundToPictureOffset": {
+      "status": "missing",
+      "why": "Not measured for this file"
+    },
+    "cutDifferences": {
+      "status": "present",
+      "scores": [
+        {
+          "atMs": 2000,
+          "score": 0.4
+        }
+      ],
+      "shortShots": [],
+      "minFrames": 3
+    },
+    "speechRate": {
+      "status": "present",
+      "takes": [
+        {
+          "take": "t1",
+          "wordsPerSecond": 2.5,
+          "pausesMs": [
+            300
+          ]
+        }
+      ]
+    },
+    "stemLevels": {
+      "status": "present",
+      "voiceLufs": -16,
+      "musicLufs": -26
+    },
+    "luminance": {
+      "status": "present",
+      "perFrame": [
+        0.4,
+        0.5,
+        0.45
+      ],
+      "flashes": [],
+      "flashesPerSecondMax": 0
+    },
+    "viewerReport": {
+      "status": "present",
+      "report": {
+        "file": "files/sample-cafe/clip.mp4",
+        "model": "viewer-model",
+        "answers": [
+          {
+            "question": "motion",
+            "result": "answered",
+            "answerData": "Fine.",
+            "confidence": 0.9,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            },
+            "problemFound": false
+          },
+          {
+            "question": "artefacts",
+            "result": "answered",
+            "answerData": "Fine.",
+            "confidence": 0.9,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            },
+            "problemFound": false
+          },
+          {
+            "question": "lips-and-sound",
+            "result": "answered",
+            "answerData": "Fine.",
+            "confidence": 0.9,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            },
+            "problemFound": false
+          },
+          {
+            "question": "product-true",
+            "result": "answered",
+            "answerData": "Fine.",
+            "confidence": 0.9,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            },
+            "problemFound": false
+          },
+          {
+            "question": "names-and-prices-said",
+            "result": "answered",
+            "answerData": "Fine.",
+            "confidence": 0.9,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            },
+            "problemFound": false
+          },
+          {
+            "question": "voice-tone",
+            "result": "answered",
+            "answerData": "Fine.",
+            "confidence": 0.9,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            },
+            "problemFound": false
+          },
+          {
+            "question": "music-mood-and-tempo",
+            "result": "answered",
+            "answerData": "Fine.",
+            "confidence": 0.9,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            },
+            "problemFound": false
+          },
+          {
+            "question": "words-on-screen-readable",
+            "result": "not-applicable",
+            "reasonData": "No words on screen."
+          },
+          {
+            "question": "about-after-two-seconds",
+            "result": "answered",
+            "answerData": "A cup of coffee being poured.",
+            "confidence": 0.8,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            },
+            "problemFound": false
+          },
+          {
+            "question": "first-frame-stops-a-scroll",
+            "result": "answered",
+            "answerData": "The first frame shows the pour, close and moving.",
+            "confidence": 0.8,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            },
+            "problemFound": false
+          },
+          {
+            "question": "one-thing-remembered",
+            "result": "answered",
+            "answerData": "The pour.",
+            "confidence": 0.8,
+            "range": {
+              "startMs": 0,
+              "endMs": 5000
+            },
+            "problemFound": false
+          }
+        ],
+        "cost": 30000,
+        "reportedAt": "2026-12-06T09:00:00Z"
+      }
+    }
+  }
+}

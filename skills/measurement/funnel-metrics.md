@@ -1,0 +1,82 @@
+# Metrics by funnel stage
+
+Use when deciding which metric judges a campaign, how long to wait
+before judging it, and which metrics warn early. Do not judge a
+bottom-funnel campaign on top-funnel metrics, or the reverse.
+
+Formulas for each metric are in the KPI files:
+[reach and engagement](kpi-reach-engagement.md),
+[traffic and conversion](kpi-traffic-conversion.md),
+[cost, revenue and retention](kpi-cost-revenue-retention.md).
+
+## The stages
+
+1. **Reach and attention**: did the right people see it?
+   Metrics: reach, frequency, impressions, viewable impression rate,
+   video view rate, thumb-stop (3-second) rate, CPM, share of voice,
+   branded search volume.
+2. **Interest and engagement**: did they react?
+   Metrics: engagement rate by reach, saves, shares, click-through
+   rate, link clicks, cost per click, profile visits, follower growth.
+3. **Visit and intent**: did they arrive and look?
+   Metrics: landing page views, engaged sessions, engaged-session rate
+   (analytics), scroll depth, pages per session, add to cart, view of
+   pricing or booking page, WhatsApp click-to-chat starts.
+4. **Conversion**: did they act?
+   Metrics: leads, bookings, purchases; conversion rate; cost per lead,
+   cost per acquisition, return on ad spend.
+5. **Qualification and sale**: was it a real customer?
+   Metrics: qualified lead rate, show rate, sales-accepted lead, close
+   rate, revenue, average order value, margin.
+6. **Retention and advocacy**: did they stay and refer?
+   Metrics: repeat purchase rate, churn, renewal, lifetime value,
+   review count and rating, referral share, net promoter score.
+
+## Leading and lagging
+
+- A **leading** metric moves within days and predicts a later result:
+  frequency, click-through rate, landing-page engaged rate, cost per
+  lead, add-to-cart rate, lead response time.
+- A **lagging** metric moves after weeks and is the result: revenue,
+  close rate, return on ad spend after returns, churn, lifetime value.
+- Rule: manage daily and weekly on leading metrics that you have shown
+  to correlate with the lagging one for this client; judge monthly and
+  quarterly on lagging ones [judgment].
+- A leading metric earns that status only after a check: in at least
+  eight weekly data points, does it move before the lagging metric in
+  the same direction? If not, drop it from decisions [judgment].
+
+## Which stage judges which campaign
+
+- Awareness campaign: reach, frequency, cost per thousand reached,
+  attention rate. Pair it with a brand lift study or branded-search
+  trend when budget allows (see [incrementality](incrementality.md)).
+  Do not judge it on last-click sales.
+- Traffic campaign: cost per landing page view and engaged-session rate.
+  A low cost per click with a low engaged rate means junk clicks.
+- Lead generation: cost per qualified lead, not cost per lead, once a
+  qualification signal exists. Cost per lead is a leading proxy only.
+- E-commerce sales: contribution-based return (see
+  [unit economics](unit-economics.md)) and blended efficiency.
+- Retention: repeat rate and revenue per email, against a holdout.
+
+## Failure modes
+
+- **Vanity lock-in**: reporting followers and reach because they rise.
+  Detect: the monthly report has no metric that can fall because of a
+  bad decision.
+- **Stage mismatch**: an awareness post judged on conversions, killed
+  after two weeks, while the funnel below it starves.
+- **Proxy drift**: cost per lead falls while qualified rate falls
+  faster. Detect by reporting cost per qualified lead beside it.
+- **Wrong lag**: judging a 45-day-cycle B2B campaign at day 14. State
+  the sales-cycle lag in the measurement plan and judge cost per lead
+  now, cost per client after the lag.
+
+## Choosing the north-star and the guardrails
+
+- One primary metric per campaign; two or three guardrails that must
+  not worsen (for example: cost per qualified lead primary; show rate
+  and complaint rate as guardrails).
+- Write both before launch. A campaign without a stated primary metric
+  cannot be judged and will be judged on whatever looks best.

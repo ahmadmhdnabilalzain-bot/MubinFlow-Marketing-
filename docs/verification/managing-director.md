@@ -1,0 +1,95 @@
+# Verification note: managing-director pack
+
+Built on branch `claude/kb-managing-director`. Facts that can change
+were checked on live pages on 2026-12-06 and are tagged with source
+ids; items not confirmed on an opened page carry `[unverified]`.
+
+## What was built
+
+- Router `SKILL.md`; 11 playbooks; 12 frameworks; 2 templates
+  (`proposal`, `agency-scorecard`); 3 worked examples on fixture
+  clients; 3 checklists; `uae.md`; `tools.md`; `sources.md` (60
+  sources).
+- Evals in `evals/managing-director/`: 10 scenarios and a rubric.
+
+## Coverage map
+
+- Positioning and catalogue: playbooks/positioning-and-catalogue.md
+- Pricing, packaging, rate card: playbooks/pricing-and-packaging.md,
+  frameworks/pricing-models.md
+- New business, qualification, no free strategy:
+  playbooks/win-new-business.md, frameworks/pitch-qualification.md
+- Strategy approval: playbooks/strategy-approval.md,
+  frameworks/quality-governance.md
+- Monthly review and scorecard: playbooks/monthly-agency-review.md,
+  templates/agency-scorecard.md
+- Escalation: playbooks/escalation-handling.md
+- Resources and capacity: playbooks/resources-and-capacity.md
+- Portfolio and concentration: playbooks/portfolio-management.md,
+  frameworks/agency-economics.md
+- Partnerships and representation:
+  playbooks/partnerships-and-representation.md
+- Agency economics: frameworks/agency-economics.md
+- Proposal and scope anatomy: frameworks/proposal-and-sow-anatomy.md
+- Pipeline and cash flow: frameworks/pipeline-and-cash-flow.md
+- Media money and transparency:
+  frameworks/media-money-and-transparency.md
+- Risk register: frameworks/risk-register.md
+- Decision rights: frameworks/decision-rights.md
+- Honesty with clients: frameworks/client-honesty.md
+- AI-operated agency: frameworks/ai-operated-agency.md
+- UAE licensing, VAT, corporate tax, payment, procurement: uae.md
+- Review client reports of high-value accounts:
+  playbooks/client-report-review.md
+- Lead the senior team: playbooks/lead-senior-team.md
+- Presenting and pitching in person:
+  frameworks/presenting-and-pitching.md
+- Acting alone: SKILL.md section Acting alone
+- Tools: tools.md
+
+## Checks
+
+- `node tools/validate-pack.mjs skills/managing-director`: PASS
+  (deferred links to shared packs not yet merged).
+- `node tools/check-lines.mjs`: PASS.
+- The one `length` failure on `sources.md` (60 sources) is expected.
+- Second pass: VAT thresholds, filing period, Small Business Relief,
+  e-invoicing dates, Google Partner requirements, federal supplier
+  documents and the Promethean margins were re-opened and match.
+
+## Alignment pass
+
+- Strategy: reviews by the Creative Director and Performance Lead,
+  sign-off by the Account Manager, approval by the Managing Director
+  when major (the five conditions in `org/org.json`), then client
+  approval. Sending to the client is a release by a person.
+- `## Acting alone` uses the four columns; release levels 0 to 2
+  replace the earlier autonomy levels.
+- Templates carry the shared header, Open items and Hand-off; examples
+  are filled in. A change-order sign-off gate and the client-report
+  review rule (top five by revenue or above 15%) were added.
+- Law, dates and permits link to `compliance` and `uae-market`.
+
+## Final round
+
+- Templates hold their whole structure in one fenced block; both
+  examples carry the same title, header lines and `## ` headings.
+- The margin working for a proposal is kept apart from the proposal.
+- Sign-off checks added for `budget-allocation`, `sop` and `ops-review`.
+- Acting alone gives level 2 for invoice reminders and the scorecard
+  and bars any change that widens a release level, limit or standing
+  release. A person, not the Managing Director agent, releases spend.
+
+## What remains
+
+- Agency margin and utilisation benchmarks come from a few surveys
+  of different sizes and regions; no utilisation or revenue-per-head
+  figure passed the source check, so those are marked as judgement.
+- Dubai agency activity code, Abu Dhabi and free-zone licence details,
+  advertiser-permit scope for companies, current default late-payment
+  interest, corporate tax registration deadlines and tender bond
+  practice were not confirmed on primary pages.
+- Platform AI-labelling and partner-programme rules change often and
+  are described by pointing to the live page.
+- Shared packs (`uae-market`, `compliance`, `measurement`) were not yet
+  merged when this was written; links are deferred.

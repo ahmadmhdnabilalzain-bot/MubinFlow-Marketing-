@@ -1,0 +1,763 @@
+{
+  "_from":
+  "skills/cro-specialist/examples/cro-audit-daleel-home-care.md",
+  "envelope": {
+    "artifact": "cro-audit",
+    "client": "Daleel Home Care (fictional)",
+    "version": 1,
+    "date": "2026-12-06",
+    "author": "cro-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "marketing-strategy",
+        "version": 1
+      },
+      {
+        "artifact": "performance-report",
+        "version": 3
+      },
+      {
+        "artifact": "optimisation-plan",
+        "version": 4
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "performance-lead",
+      "date": "2026-12-07"
+    },
+    "openItems": [
+      {
+        "item": "Agree a call tracking number trial (spend)",
+        "owner": "performance-lead",
+        "due": "2026-12-14"
+      },
+      {
+        "item": "Confirm the call-out price before copy",
+        "owner": {
+          "person": "Khalid (owner)"
+        },
+        "due": "2026-12-14"
+      },
+      {
+        "item": "Add device to the dispatcher sheet",
+        "owner": {
+          "person": "Mariam (dispatcher)"
+        },
+        "due": "2026-12-14"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "web-developer",
+        "next": "tracking events, F1, F3, F5, Arabic page",
+        "by": "2026-12-28"
+      },
+      {
+        "to": "copywriter",
+        "next": "headline F4, proof F6, price line F7",
+        "by": "2026-12-21"
+      },
+      {
+        "to": "graphic-designer",
+        "next": "WhatsApp and call bar, first-screen image",
+        "by": "2026-12-21"
+      }
+    ]
+  },
+  "body": {
+    "scope": {
+      "business": {
+        "$lines": [
+          "home maintenance, Abu Dhabi and Al Ain",
+          "(fictional client)."
+        ]
+      },
+      "model": "lead",
+      "pageOrFunnel": {
+        "$lines": [
+          "`daleelhome.example/ac-repair` and its quote",
+          "form."
+        ]
+      },
+      "macroConversion": {
+        "outcome": "a booked job, valued AED 290 on average",
+        "valueAed": "290.00"
+      },
+      "targetCostPerMacroConversion": "45.00",
+      "dataWindow": {
+        "from": "2026-10-08",
+        "to": "2026-12-02"
+      },
+      "inputsUsed": {
+        "$lines": [
+          "`marketing-strategy`, `performance-report`,",
+          "GA4 (page views only), 20 session recordings,",
+          "14 days of dispatcher log."
+        ]
+      }
+    },
+    "verdict": {
+      "diagnosis": {
+        "$lines": [
+          "most value leaks on the phone: 83% of sessions",
+          "are mobile, and the 14-field quote form is",
+          "completed by 13.6% of mobile starters against",
+          "41% on desktop."
+        ]
+      },
+      "topThreeChanges": [
+        {
+          "change": {
+            "$lines": [
+              "fix the phone field and cut the form to 5",
+              "fields"
+            ]
+          },
+          "owners": [
+            "web-developer"
+          ]
+        },
+        {
+          "change": "put WhatsApp and call on the first screen",
+          "owners": [
+            "web-developer",
+            "graphic-designer"
+          ]
+        },
+        {
+          "change": "match the headline to the ad",
+          "owners": [
+            "copywriter"
+          ]
+        }
+      ],
+      "cannotJudgeYet": {
+        "$lines": [
+          "how many bookings come by call and WhatsApp",
+          "straight from the page; neither is counted.",
+          "Found by call tracking and the dispatcher log."
+        ]
+      },
+      "testFeasible": {
+        "feasible": false,
+        "arithmetic": {
+          "$lines": [
+            "Detecting a 30% relative gain on the 13.6%",
+            "completion rate (to 17.7%) at 5%",
+            "significance and 80% power needs about 1,240",
+            "mobile starts per arm, 2,480 for two arms;",
+            "the page gets about 138 a week, so 18 weeks."
+          ]
+        }
+      },
+      "costOfDoingNothing": {
+        "$lines": [
+          "at 138 mobile starts a week and 13.6%",
+          "completion, lifting completion to 25% would",
+          "add about 16 quote requests a week [judgment",
+          "on the target; arithmetic from the figures]; a",
+          "booked job earns at most AED 122 of margin, so",
+          "about AED 900 a week (gross margin, an upper",
+          "bound: the fixture gives no contribution)."
+        ]
+      }
+    },
+    "measurementState": {
+      "tracked": [
+        "page views only"
+      ],
+      "notTracked": [
+        {
+          "item": "Form starts, errors, submits",
+          "fix": "events",
+          "owner": "web-developer"
+        },
+        {
+          "item": "`tel:` taps and WhatsApp taps",
+          "fix": "click events",
+          "owner": "web-developer"
+        },
+        {
+          "item": "Calls from ads",
+          "fix": "call tracking",
+          "owner": "ppc-specialist"
+        },
+        {
+          "item": "Outcome of each lead",
+          "fix": "outcome column",
+          "owner": {
+            "person": "Mariam (dispatcher)"
+          }
+        }
+      ],
+      "dataQualityChecks": {
+        "$lines": [
+          "the funnel below was built from a 14-day",
+          "temporary Tag Manager trial and the dispatcher",
+          "log, so it is directional; no duplicate fires",
+          "found; consent loss not measured."
+        ]
+      }
+    },
+    "funnelNumbers": {
+      "steps": [
+        {
+          "step": "Sessions",
+          "visitors": 31500,
+          "stepRate": {
+            "value": 100,
+            "unit": "percent"
+          },
+          "mobileRate": {
+            "value": 83,
+            "unit": "percent"
+          },
+          "desktopRate": {
+            "value": 17,
+            "unit": "percent"
+          },
+          "source": "GA4"
+        },
+        {
+          "step": "Form starts",
+          "visitors": 1260,
+          "stepRate": {
+            "value": 4.0,
+            "unit": "percent"
+          },
+          "mobileRate": {
+            "value": 4.2,
+            "unit": "percent"
+          },
+          "desktopRate": {
+            "value": 2.9,
+            "unit": "percent"
+          },
+          "source": "trial"
+        },
+        {
+          "step": "Form submits",
+          "visitors": 214,
+          "stepRate": {
+            "value": 17.0,
+            "unit": "percent"
+          },
+          "mobileRate": {
+            "value": 13.6,
+            "unit": "percent"
+          },
+          "desktopRate": {
+            "value": 41.3,
+            "unit": "percent"
+          },
+          "source": "trial"
+        },
+        {
+          "step": "Booked jobs",
+          "visitors": 98,
+          "stepRate": {
+            "value": 46,
+            "unit": "percent"
+          },
+          "mobileRate": {
+            "notKnown": "not known"
+          },
+          "desktopRate": {
+            "notKnown": "not known"
+          },
+          "source": "log"
+        }
+      ],
+      "biggestDrop": {
+        "step": "mobile start to submit, 955 lost starts",
+        "segment": {
+          "$lines": [
+            "Android mobile, English page, paid search",
+            "traffic"
+          ]
+        }
+      },
+      "reliability": {
+        "$lines": [
+          "every rate above rests on over 100 events",
+          "except Al Ain traffic, which is directional.",
+          "Booked jobs are not split by device: Not",
+          "known, found by adding the device to the",
+          "dispatcher sheet."
+        ]
+      }
+    },
+    "findings": [
+      {
+        "id": "F1",
+        "problem": {
+          "$lines": [
+            "the quote form rejects numbers typed with",
+            "`+971` or `0`."
+          ]
+        },
+        "evidence": [
+          {
+            "grade": "B",
+            "detail": {
+              "$lines": [
+                "6 of 20 recordings show repeated errors",
+                "after typing `+971 50 ...` or a leading",
+                "`0`; an error appears only after submit."
+              ]
+            }
+          }
+        ],
+        "effect": "visitors give up at the last field.",
+        "recommendation": {
+          "$lines": [
+            "accept spaces, `0`, `+971` and `00971`;",
+            "validate with a phone library; normalise on",
+            "the server [S47]."
+          ]
+        },
+        "impact": {
+          "score": 5,
+          "reason": "last field on the largest segment"
+        },
+        "confidence": {
+          "score": 4,
+          "reason": "6 of 20 recordings"
+        },
+        "cost": {
+          "score": 1,
+          "reason": "half a day"
+        },
+        "owners": [
+          "web-developer"
+        ],
+        "handedOver": "landing-page-build"
+      },
+      {
+        "id": "F2",
+        "problem": "mobile completion is far below desktop.",
+        "evidence": [
+          {
+            "grade": "A",
+            "detail": {
+              "$lines": [
+                "mobile completion 13.6% against 41.3% on",
+                "desktop"
+              ]
+            }
+          },
+          {
+            "grade": "B",
+            "detail": {
+              "$lines": [
+                "11 of 20 recordings stop between fields",
+                "6 and 9. The average checkout has 11.3",
+                "fields [S8]; a quote request should be",
+                "much shorter."
+              ]
+            }
+          }
+        ],
+        "effect": "visitors abandon between fields 6 and 9.",
+        "recommendation": {
+          "$lines": [
+            "5 fields (name, phone, service, area,",
+            "preferred time); the dispatcher asks the",
+            "rest on WhatsApp."
+          ]
+        },
+        "impact": {
+          "score": 5,
+          "reason": "955 lost starts"
+        },
+        "confidence": {
+          "score": 3,
+          "reason": "one cause among two"
+        },
+        "cost": {
+          "score": 2,
+          "reason": "two days"
+        },
+        "owners": [
+          "web-developer",
+          "copywriter"
+        ],
+        "handedOver": "landing-page-build"
+      },
+      {
+        "id": "F3",
+        "problem": {
+          "$lines": [
+            "the number is plain text and no chat button",
+            "is visible."
+          ]
+        },
+        "evidence": [
+          {
+            "grade": "B",
+            "detail": {
+              "$lines": [
+                "recordings show taps on the logo and",
+                "phone icon image; the number has no",
+                "`tel:` link."
+              ]
+            }
+          }
+        ],
+        "effect": {
+          "$lines": [
+            "visitors who would call or message cannot,",
+            "and leave."
+          ]
+        },
+        "recommendation": {
+          "$lines": [
+            "sticky bar with call and WhatsApp (`wa.me`",
+            "link, prefilled \"Hi, I need AC repair in Abu",
+            "Dhabi\") [S45]; 48 px targets [S16]."
+          ]
+        },
+        "impact": {
+          "score": 5,
+          "reason": "phone and chat are the main routes"
+        },
+        "confidence": {
+          "score": 3,
+          "reason": "taps seen, effect not counted"
+        },
+        "cost": {
+          "score": 1,
+          "reason": "one day"
+        },
+        "owners": [
+          "web-developer",
+          "graphic-designer"
+        ],
+        "handedOver": "landing-page-build"
+      },
+      {
+        "id": "F4",
+        "problem": {
+          "$lines": [
+            "ads say \"Same-day AC repair\"; the page says",
+            "\"Welcome to Daleel Home Care\"."
+          ]
+        },
+        "evidence": [
+          {
+            "grade": "A",
+            "detail": {
+              "$lines": [
+                "bounce on this ad group is 71% against",
+                "54% on the deep service pages."
+              ]
+            }
+          }
+        ],
+        "effect": {
+          "$lines": [
+            "visitors do not see the promise they clicked",
+            "and leave."
+          ]
+        },
+        "recommendation": {
+          "$lines": [
+            "headline \"Same-day AC repair in Abu Dhabi\"",
+            "with the response time and the call to",
+            "action."
+          ]
+        },
+        "impact": {
+          "score": 4,
+          "reason": "all paid visitors see it"
+        },
+        "confidence": {
+          "score": 4,
+          "reason": "17-point bounce gap"
+        },
+        "cost": {
+          "score": 1,
+          "reason": "one hour"
+        },
+        "owners": [
+          "copywriter"
+        ],
+        "handedOver": "copy-deliverable"
+      },
+      {
+        "id": "F5",
+        "problem": {
+          "$lines": [
+            "LCP is about 4.9 s in a lab test with a 1.8",
+            "MB hero image."
+          ]
+        },
+        "evidence": [
+          {
+            "grade": "C",
+            "detail": {
+              "$lines": [
+                "lab test on a throttled phone; no field",
+                "data because traffic is low. Target 2.5",
+                "s [S2]."
+              ]
+            }
+          }
+        ],
+        "effect": {
+          "$lines": [
+            "visitors wait before they see the headline",
+            "and buttons."
+          ]
+        },
+        "recommendation": {
+          "$lines": [
+            "compress and size the hero image and defer",
+            "third-party scripts to bring mobile LCP to",
+            "2.5 s."
+          ]
+        },
+        "impact": {
+          "score": 3,
+          "reason": "effect size unknown"
+        },
+        "confidence": {
+          "score": 3,
+          "reason": "lab only"
+        },
+        "cost": {
+          "score": 2,
+          "reason": "two days"
+        },
+        "owners": [
+          "web-developer"
+        ],
+        "handedOver": "landing-page-build"
+      },
+      {
+        "id": "F6",
+        "problem": {
+          "$lines": [
+            "no rating on the page; Abu Dhabi and Al Ain",
+            "share one page."
+          ]
+        },
+        "evidence": [
+          {
+            "grade": "A",
+            "detail": {
+              "$lines": [
+                "Google rating 4.6 from 540 reviews in",
+                "Abu Dhabi and 4.1 from 73 in Al Ain;",
+                "neither is shown on the page."
+              ]
+            }
+          }
+        ],
+        "effect": {
+          "$lines": [
+            "visitors cannot see the proof that would",
+            "reassure them."
+          ]
+        },
+        "recommendation": {
+          "$lines": [
+            "show each city's own rating and count with a",
+            "link [S15]; Arabic reviews beside English."
+          ]
+        },
+        "impact": {
+          "score": 3,
+          "reason": "trust helps every visitor"
+        },
+        "confidence": {
+          "score": 3,
+          "reason": "published evidence"
+        },
+        "cost": {
+          "score": 1,
+          "reason": "half a day"
+        },
+        "owners": [
+          "copywriter"
+        ],
+        "handedOver": "copy-deliverable"
+      },
+      {
+        "id": "F7",
+        "problem": "visitors cannot see what a call-out costs.",
+        "evidence": [
+          {
+            "grade": "B",
+            "detail": {
+              "$lines": [
+                "5 of 14 chat transcripts ask \"how much\"",
+                "first."
+              ]
+            }
+          }
+        ],
+        "effect": "price-sensitive visitors ask or leave.",
+        "recommendation": {
+          "$lines": [
+            "\"Call-out from AED 99 incl. VAT\" (the",
+            "agency's working rule is to show the final",
+            "payable price [judgment]); the client",
+            "confirms the real figure."
+          ]
+        },
+        "impact": {
+          "score": 3,
+          "reason": "5 of 14 ask"
+        },
+        "confidence": {
+          "score": 3,
+          "reason": "transcripts only"
+        },
+        "cost": {
+          "score": 1,
+          "reason": "one line"
+        },
+        "owners": [
+          "copywriter"
+        ],
+        "handedOver": "copy-deliverable"
+      }
+    ],
+    "whatWorks": [
+      {
+        "element": "Clear service list",
+        "evidence": "deep service pages bounce at 54%"
+      },
+      {
+        "element": "24-hour promise in the footer",
+        "evidence": "9 of 14 chat transcripts cite it"
+      },
+      {
+        "element": "Google Business Profile link",
+        "evidence": "4.6 from 540 reviews, Abu Dhabi"
+      }
+    ],
+    "uaeAndBilingualChecks": [
+      {
+        "check": "arabic-version",
+        "result": "fail",
+        "reason": "no Arabic page"
+      },
+      {
+        "check": "right-to-left-layout",
+        "result": "fail",
+        "reason": "no Arabic page to mirror"
+      },
+      {
+        "check": "language-switch",
+        "result": "fail",
+        "reason": "none; Urdu, Hindi users use WhatsApp"
+      },
+      {
+        "check": "phone-formats",
+        "result": "fail",
+        "reason": "form rejects `+971` and `0`"
+      },
+      {
+        "check": "whatsapp",
+        "result": "fail",
+        "reason": "number is plain text, no link"
+      },
+      {
+        "check": "payment-methods",
+        "result": "fail",
+        "reason": "not stated; cash and card on completion"
+      },
+      {
+        "check": "vat-display",
+        "result": "fail",
+        "reason": "price and VAT missing"
+      },
+      {
+        "check": "local-trust-signals",
+        "result": "fail",
+        "reason": "licence, address in footer only"
+      }
+    ],
+    "plan": {
+      "fixNow": {
+        "list": "tracking events, F1, F3, F4, F6 and F7",
+        "whySafe": {
+          "$lines": [
+            "each is a defect or a missing fact, low",
+            "risk, reversible."
+          ]
+        }
+      },
+      "tests": {
+        "none": {
+          "$lines": [
+            "the page cannot reach a sample in 8 weeks;",
+            "revisit when traffic allows ([low-traffic",
+            "playbook](../playbooks/low-traffic-pages.md))."
+          ]
+        }
+      },
+      "researchStillNeeded": [
+        {
+          "method": "Recordings after the form cut",
+          "sample": "20 sessions",
+          "effortDays": 1
+        },
+        {
+          "method": "User tests on the Arabic page",
+          "sample": "5 users",
+          "effortDays": 3
+        }
+      ],
+      "next30Days": [
+        {
+          "fromWeek": 1,
+          "toWeek": 1,
+          "work": "tracking and F1, F3, F4"
+        },
+        {
+          "fromWeek": 2,
+          "toWeek": 2,
+          "work": "F2 form cut, F6, F7"
+        },
+        {
+          "fromWeek": 3,
+          "toWeek": 4,
+          "work": "Arabic page (`landing-page-spec`) and F5"
+        }
+      ],
+      "measure": {
+        "metrics": {
+          "$lines": [
+            "form completion, taps and bookings before",
+            "and after"
+          ]
+        },
+        "window": {
+          "$lines": [
+            "four full weeks, same ad groups, no budget",
+            "change"
+          ]
+        },
+        "control": "the Al Ain page as a rough control",
+        "guardMetric": {
+          "$lines": [
+            "share of submits that become booked jobs,",
+            "46% now"
+          ]
+        },
+        "stopCondition": {
+          "$lines": [
+            "roll back if the weekly rate stays below the",
+            "lowest of the last 8 weekly rates for two",
+            "weeks."
+          ]
+        }
+      }
+    }
+  }
+}

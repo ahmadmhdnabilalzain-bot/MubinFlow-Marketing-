@@ -1,0 +1,75 @@
+# Playbook: deliver and check a video
+
+Verified: 2026-12-06
+
+## Trigger
+
+A piece planned in a signed-off `production-plan` has been made and
+exported, and is to go to review.
+
+## Inputs
+
+The signed-off `production-plan`; the exported files; the fourteen
+inputs of the `video-editing` pack as far as they exist, the viewer's
+report among them; the claims log of the `copy-deliverable`. Template:
+`video-deliverable`.
+
+## Steps
+
+1. Probe each exported file and fill its row of the delivery sheet: the
+   name by the creative file pattern, the placement, the right size by
+   its pointer, and the measured resolution, length, frame rate,
+   loudness and size. Done when every destination of the plan has a
+   file or a stated reason.
+2. Run the final check in the order of
+   the final check (`video-editing` pack, `final-check.md`) and write one
+   row per item with its input and its evidence. A result is only one
+   of the closed list in
+   inputs (`video-editing` pack, `inputs.md`); an item with no input is
+   `not checked`, never `pass`. Done when no item is blank.
+3. Fix what failed in the order of cost, and re-run the failed items
+   and every item the fix touched.
+4. Score the piece on the maker's sheet
+   (the scoring sheet (`video-editing` pack, `scoring-sheet.md`)). Your
+   score is the maker's, never the recorded one.
+5. Build the manifest: one row for each licence, consent and release
+   by id, the AI-use list with provider, model and step, and the
+   disclosure each destination needs (the rules are in
+   [licensing](../frameworks/licensing.md) and the compliance pack).
+6. Point to the piece's record for the cost against the estimate. A
+   cost past twice the estimate needs the operator's release.
+7. List what a person still has to confirm: Arabic lettering on screen
+   and a paid broadcast spot's final listen always; the rest by the
+   rule in the inputs file.
+8. Send to the `social-media-manager` and the `arabic-editor` for
+   review, then to the `creative-director`, who scores the piece and
+   records it in a `review-decision`.
+
+## Decision points
+
+- A fail you cannot fix inside the plan: stop and tell the
+  `creative-director`; do not add a paid step.
+- The viewer's report is unsure of an item: hold it for a person.
+- A measurement and the viewer disagree: the measurement wins and the
+  disagreement is written in the row.
+
+## Quality gate
+
+Every file is named by the pattern and probed; no item is blank; the
+maker's total is the sum of its lines; everything held for a person is
+listed.
+
+## Output
+
+A `video-deliverable`, in review, then signed off.
+
+## Failure modes
+
+- A file named by hand: the pattern is checked by a script.
+- A `pass` written for an item with no measured input.
+- The review copy with its burned timecode delivered by mistake: it is
+  never delivered.
+
+## Effort
+
+Two hours for one piece with three destinations.

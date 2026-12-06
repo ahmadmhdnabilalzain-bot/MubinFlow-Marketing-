@@ -1,0 +1,73 @@
+{
+  "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
+  "stage": "optimisation",
+  "order": [
+    "performance-dashboard",
+    "performance-report",
+    "optimisation-plan",
+    "learning-log"
+  ],
+  "artifacts": {
+    "performance-dashboard": {
+      "needs": [{ "artifact": "measurement-plan", "status": "signed-off" }],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false
+    },
+    "performance-report": {
+      "needs": [
+        { "artifact": "paid-report", "status": "signed-off" },
+        { "artifact": "social-report", "status": "draft" },
+        { "artifact": "ranking-report", "status": "signed-off" },
+        { "artifact": "lifecycle-report", "status": "signed-off" }
+      ],
+      "cadence": "weekly",
+      "clientApproval": "none",
+      "release": false
+    },
+    "optimisation-plan": {
+      "needs": [
+        { "artifact": "performance-report", "status": "draft" },
+        { "artifact": "budget-allocation", "status": "signed-off" },
+        { "artifact": "performance-dashboard", "status": "draft" }
+      ],
+      "needsWhen": [
+        {
+          "artifact": "lifecycle-report",
+          "status": "signed-off",
+          "when": "the client runs that channel",
+          "whenId": "channel-runs-lifecycle",
+          "holdsWhen": ["email-and-messaging"]
+        },
+        {
+          "artifact": "paid-report",
+          "status": "signed-off",
+          "when": "the client runs that channel",
+          "whenId": "channel-runs-paid",
+          "holdsWhen": ["paid-social","paid-search"]
+        },
+        {
+          "artifact": "ranking-report",
+          "status": "signed-off",
+          "when": "the client runs that channel",
+          "whenId": "channel-runs-organic-search",
+          "holdsWhen": ["search-optimisation"]
+        }
+      ],
+      "cadence": "weekly",
+      "clientApproval": "none",
+      "release": false
+    },
+    "learning-log": {
+      "needs": [
+        { "artifact": "performance-report", "status": "draft" },
+        { "artifact": "paid-report", "status": "signed-off" },
+        { "artifact": "lifecycle-report", "status": "signed-off" }
+      ],
+      "cadence": "monthly",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["creative-brief"]
+    }
+  }
+}

@@ -1,0 +1,139 @@
+// The records the Store holds, one table: each collection's contract
+// schema and how a record's key is made. A record is validated
+// against its schema on the way in; one that fails is never stored.
+import { z } from "zod";
+import {
+  MarketingAccountState, MarketingAction, MarketingAgentRun,
+  Timestamp,
+  MarketingAnalysis, MarketingArabicCheck, MarketingArabicConfirmation,
+  MarketingArabicLettering, MarketingArabicReview, MarketingPieceTexts,
+  MarketingAttemptDecision,
+  MarketingAudienceSpec, MarketingBatch, MarketingBrandSheet,
+  MarketingCampaignSpec, MarketingCapability, MarketingCharge,
+  MarketingClientIntake, MarketingClientProfile, MarketingClientSettings,
+  MarketingConnection, MarketingContentChoice, MarketingCostEntry,
+  MarketingCostTable, MarketingCustomerMaterial, MarketingDefaultMix,
+  MarketingFlag,
+  MarketingCustomer, MarketingCustomerConsent, MarketingInboxItem,
+  MarketingOperatorSettingsRecord, MarketingRegulatedSectors,
+  MarketingStoredDocument,
+  MarketingProviderCharge, MarketingCallbackEvent,
+  MarketingExpectation, MarketingMediaAsset,
+  MarketingMediaJob, MarketingPeriodBudget, MarketingPiece,
+  MarketingPieceReservation, MarketingPieceSettlement,
+  MarketingPlanApproval, MarketingPlatformCampaign, MarketingPost,
+  MarketingProcessedEvent, MarketingProviderFunding, MarketingQueueItem,
+  MarketingRelease,
+  MarketingScope, MarketingSpendEntry, MarketingStandingRelease,
+  MarketingStandingUsage, MarketingSwitch, MarketingTask,
+  MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
+  MarketingClassification, MarketingConversation, MarketingStoredPayload,
+  MarketingClientRequest, marketingDocumentStorageKey,
+  MarketingExpertChoice, MarketingExpertUse,
+} from "@payroll/contract";
+import { MarketingPlanShown } from "../services/plan-shown";
+
+function def<S extends z.ZodType>(
+  schema: S, key: (r: z.infer<S>) => string, createOnly = false,
+) {
+  return { schema, key, createOnly };
+}
+
+/** Each collection: its schema and its key. */
+export const MARKETING_COLLECTIONS = {
+  profile: def(MarketingClientProfile, (r) => r.client),
+  intake: def(MarketingClientIntake, (r) => r.client),
+  "brand-sheet": def(MarketingBrandSheet, (r) => String(r.version)),
+  settings: def(MarketingClientSettings, (r) => r.client),
+  terms: def(MarketingTermsAcceptance, (r) => r.termsVersion, true),
+  "content-choice": def(MarketingContentChoice, (r) => r.client),
+  scope: def(MarketingScope, (r) => r.period),
+  switch: def(MarketingSwitch, (r) => r.client),
+  "period-budget": def(MarketingPeriodBudget, (r) => r.period),
+  "cost-table": def(MarketingCostTable, (r) => String(r.version)),
+  "default-mix": def(MarketingDefaultMix, (r) => String(r.version)),
+  expectation: def(MarketingExpectation, (r) => r.period),
+  "plan-approval": def(MarketingPlanApproval, (r) => r.id),
+  "top-up": def(MarketingTopUp, (r) => r.id),
+  charge: def(MarketingCharge, (r) => r.id),
+  "processed-event": def(MarketingProcessedEvent, (r) => r.id, true),
+  "provider-funding": def(MarketingProviderFunding, (r) => r.period),
+  piece: def(MarketingPiece, (r) => r.id),
+  "piece-reservation": def(MarketingPieceReservation, (r) => r.piece),
+  "piece-settlement": def(MarketingPieceSettlement, (r) => r.piece),
+  "attempt-decision": def(MarketingAttemptDecision, (r) => r.id, true),
+  task: def(MarketingTask, (r) => r.id),
+  "agent-run": def(MarketingAgentRun, (r) => r.id),
+  "queue-item": def(MarketingQueueItem, (r) => r.id),
+  flag: def(MarketingFlag, (r) => r.id, true),
+  classification: def(MarketingClassification, (r) => r.event, true),
+  "plan-shown": def(MarketingPlanShown, (r) => r.approval, true),
+  "client-request": def(MarketingClientRequest, (r) => r.id, true),
+  release: def(MarketingRelease, (r) => r.id),
+  batch: def(MarketingBatch, (r) => r.id),
+  "standing-release": def(MarketingStandingRelease, (r) => r.id),
+  "standing-usage": def(MarketingStandingUsage,
+    (r) => `${r.record}/${r.period}`),
+  action: def(MarketingAction, (r) => r.id),
+  post: def(MarketingPost, (r) => r.id),
+  connection: def(MarketingConnection, (r) => r.platform),
+  capability: def(MarketingCapability, (r) =>
+    [r.platform, r.operation ?? "-", r.contentKind ?? "-",
+      r.placement ?? "-"].join("/")),
+  "account-state": def(MarketingAccountState, (r) => r.platform),
+  "campaign-spec": def(MarketingCampaignSpec, (r) => r.id, true),
+  "platform-campaign": def(MarketingPlatformCampaign, (r) => r.id),
+  "audience-spec": def(MarketingAudienceSpec, (r) => r.id),
+  "media-job": def(MarketingMediaJob, (r) => r.id),
+  "media-asset": def(MarketingMediaAsset, (r) => r.id),
+  "cost-entry": def(MarketingCostEntry, (r) => r.id, true),
+  "spend-entry": def(MarketingSpendEntry, (r) =>
+    `${r.platform}/${r.campaign}/${r.day}`),
+  "customer-material": def(MarketingCustomerMaterial, (r) => r.id),
+  analysis: def(MarketingAnalysis, (r) => r.id),
+  "arabic-check": def(MarketingArabicCheck, (r) => r.id, true),
+  "arabic-review": def(MarketingArabicReview, (r) => r.id),
+  "piece-texts": def(MarketingPieceTexts,
+    (r) => `${r.piece}/${r.version}`, true),
+  "arabic-confirmation": def(MarketingArabicConfirmation,
+    (r) => `${r.piece}/${r.fileHash}`, true),
+  "arabic-lettering": def(MarketingArabicLettering,
+    (r) => r.asset, true),
+  "operator-settings": def(MarketingOperatorSettingsRecord,
+    (r) => String(r.version)),
+  // The operator's table, like the cost table: no client field, so one
+  // copy is held under each client; a change is a new version.
+  "regulated-sectors": def(MarketingRegulatedSectors,
+    (r) => String(r.version), true),
+  inbox: def(MarketingInboxItem, (r) => r.id),
+  customer: def(MarketingCustomer, (r) => r.id),
+  "customer-consent": def(MarketingCustomerConsent,
+    (r) => `${r.customer}/${r.consent}`),
+  "provider-charge": def(MarketingProviderCharge, (r) => r.providerRef),
+  "callback-event": def(MarketingCallbackEvent, (r) => r.id, true),
+  payload: def(MarketingStoredPayload, (r) => r.ref.ref, true),
+  conversation: def(MarketingConversation, (r) => r.id),
+  document: def(MarketingStoredDocument, marketingDocumentStorageKey),
+  "expert-choice": def(MarketingExpertChoice, (r) => r.id),
+  "expert-use": def(MarketingExpertUse, (r) => r.id, true),
+} as const;
+
+/** The name of a collection. */
+export type MarketingCollection = keyof typeof MARKETING_COLLECTIONS;
+
+/** The record a collection holds. */
+export type MarketingRecordOf<C extends MarketingCollection> =
+  z.infer<(typeof MARKETING_COLLECTIONS)[C]["schema"]>;
+
+/** Whether a collection is create-only: a record is written once, and
+ * replace and remove are refused for every caller. */
+export function marketingIsCreateOnly(collection: unknown): boolean {
+  return typeof collection === "string"
+    && Object.hasOwn(MARKETING_COLLECTIONS, collection)
+    && MARKETING_COLLECTIONS[collection as MarketingCollection]
+      .createOnly;
+}
+
+/** The names of every collection. */
+export const MARKETING_COLLECTION_NAMES = Object.keys(
+  MARKETING_COLLECTIONS) as MarketingCollection[];

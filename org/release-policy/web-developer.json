@@ -1,0 +1,132 @@
+{
+  "note": "Release classes by owner; rules: hand-offs.md s1, s2.",
+  "agent": "web-developer",
+  "classes": [
+    {
+      "id": "build-and-test-on-staging",
+      "what": "Build and test on staging",
+      "owner": "web-developer",
+      "kind": "internal",
+      "level0": "person",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/web-developer/SKILL.md"]
+    },
+    {
+      "id": "stop-own-broken-page-or-form",
+      "what": "Stop a broken page or form we own",
+      "owner": "web-developer",
+      "kind": "protective",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": null,
+      "inProduct": true,
+      "from": ["skills/web-developer/SKILL.md"]
+    },
+    {
+      "id": "apply-low-risk-site-fixes",
+      "what": "Apply listed low-risk fixes under mandate",
+      "owner": "web-developer",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "maintenance-mandate",
+      "person": "client",
+      "inProduct": true,
+      "from": [
+        "skills/web-developer/SKILL.md",
+        "skills/seo-specialist/SKILL.md"
+      ]
+    },
+    {
+      "id": "publish-page-or-site-change",
+      "what": "Release a landing page or site change",
+      "owner": "web-developer",
+      "kind": "public",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": [
+        "skills/web-developer/SKILL.md",
+        "skills/operations-manager/SKILL.md"
+      ]
+    },
+    {
+      "id": "change-tracking-tags-and-pixels",
+      "what": "Tracking containers, tags, pixels",
+      "owner": "web-developer",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": [
+        "skills/web-developer/SKILL.md",
+        "skills/marketing-analyst/SKILL.md"
+      ]
+    },
+    {
+      "id": "change-consent-forms-redirects-schema",
+      "what": "Consent text, forms, redirects, schema",
+      "owner": "web-developer",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/web-developer/SKILL.md"]
+    },
+    {
+      "id": "make-tier-2-site-change",
+      "what": "Tier 2 site change",
+      "owner": "web-developer",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/web-developer/SKILL.md"]
+    },
+    {
+      "id": "restart-stopped-page-or-form",
+      "what": "Bring a stopped page or form back",
+      "owner": "web-developer",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/web-developer/SKILL.md"]
+    },
+    {
+      "id": "roll-back-to-last-release",
+      "what": "Roll a site back to the last released version",
+      "owner": "web-developer",
+      "kind": "protective",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": null,
+      "inProduct": true,
+      "from": ["skills/web-developer/SKILL.md", "docs/standards/hand-offs.md"]
+    }
+  ]
+}

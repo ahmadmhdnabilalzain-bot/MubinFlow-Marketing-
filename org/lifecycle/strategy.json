@@ -1,0 +1,105 @@
+{
+  "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
+  "stage": "strategy",
+  "order": [
+    "measurement-plan",
+    "research-dossier",
+    "competitor-watch",
+    "marketing-strategy",
+    "budget-allocation",
+    "roadmap-90d",
+    "content-pillars"
+  ],
+  "artifacts": {
+    "measurement-plan": {
+      "needs": [
+        { "artifact": "client-brief", "status": "signed-off" },
+        { "artifact": "access-checklist", "status": "signed-off" }
+      ],
+      "needsV2": [
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off",
+          "clientApproved": true
+        },
+        { "artifact": "budget-allocation", "status": "signed-off" }
+      ],
+      "versions": ["v1 before the strategy", "v2 after it"],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false
+    },
+    "research-dossier": {
+      "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["measurement-plan"]
+    },
+    "competitor-watch": {
+      "needs": [{ "artifact": "research-dossier", "status": "signed-off" }],
+      "cadence": "monthly",
+      "clientApproval": "none",
+      "release": false
+    },
+    "marketing-strategy": {
+      "needs": [
+        { "artifact": "client-brief", "status": "signed-off" },
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off",
+          "version": "v1"
+        },
+        { "artifact": "research-dossier", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person"
+    },
+    "budget-allocation": {
+      "needs": [
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off",
+          "clientApproved": true
+        }
+      ],
+      "cadence": "monthly",
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person",
+      "feeds": ["performance-report"]
+    },
+    "roadmap-90d": {
+      "needs": [
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off",
+          "clientApproved": true
+        },
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off",
+          "version": "v2"
+        }
+      ],
+      "cadence": "quarterly",
+      "clientApproval": "none",
+      "release": false
+    },
+    "content-pillars": {
+      "needs": [
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off",
+          "clientApproved": true
+        },
+        { "artifact": "research-dossier", "status": "signed-off" }
+      ],
+      "cadence": "quarterly",
+      "clientApproval": "none",
+      "release": false
+    }
+  }
+}

@@ -1,0 +1,82 @@
+# Playbook: direct production (shoots, art direction, AI assets)
+
+## Trigger
+
+A signed-off `creative-direction` needs original photography, video,
+illustration, a set, or generated assets.
+
+## Inputs
+
+`creative-direction`, `video-brief`, shot list, budget, talent and
+location plans. For technique, see
+[video-production](../../video-production/SKILL.md); for editing and
+the final check, [video-editing](../../video-editing/SKILL.md).
+
+## Steps
+
+1. **Plan outputs first.** List every cutdown, format and language
+   before planning the shoot. Done when every shot maps to an output
+   ([budgets](../frameworks/production-budgets.md)).
+2. **Write the shot list** with the beats from the story structure,
+   reference frames and the framing rules
+   ([imagery](../frameworks/imagery-motion.md)).
+3. **Cast.** Brief for real, local, relevant people; seek a mix that
+   reflects the audience ([cultural
+   sensitivity](../frameworks/cultural-sensitivity.md)). Done when
+   each person has a consent-form plan ([rights](rights-clearance.md)).
+4. **Style.** Wardrobe, props, make-up fitted to the setting; modest,
+   regionally appropriate dress for general audiences. Done when
+   wardrobe is agreed in photos.
+5. **Scout and permit.** Location access, building rules, filming
+   permits where required. Done when written access is on file; check
+   permit rules with the production partner.
+6. **Pre-production meeting.** Walk the shoot with crew: references,
+   shot priorities, sound, consent, safety. Done when each person
+   can state the top three shots.
+7. **Direct on the day.** Get the hero shots first; capture safe
+   cutdown shots second; capture extras last. Check monitor against
+   reference. Check consent before filming anyone who walks in frame.
+8. **Review rushes the same day.** Mark selects; re-shoot needs are
+   decided before wrap.
+9. **Post.** Direct the edit and grade; audit subtitles in Arabic
+   and English; check safe zones ([platform
+   native](../frameworks/platform-native-creative.md)).
+10. **Direct AI assets** by [AI assets](../frameworks/ai-asset-direction.md):
+    prompt as brief, human finishing, log.
+11. **Wrap.** Collect consent forms, licences, source files, version log.
+    Store with the signed-off files.
+
+## Ramadan and sensitive shoots
+
+Brief crew on fasting; schedule food shots after sunset or in
+discreet settings; keep sets modest and quiet; avoid filming
+consumption in public view in the day.
+
+## Decision points
+
+- Weather, talent or location fails: fall back to the plan B list
+  built at step 1.
+- A person withdraws consent: stop and remove; never publish
+  "because it was filmed".
+- Quality falls short on the day: re-shoot if it is a hero shot;
+  otherwise fix in post.
+
+## Quality gate
+
+Every output is covered; consent forms and licences are filed; rushes are
+reviewed before wrap.
+
+## Output
+
+Production assets ready for sign-off, filed with a source log, handed to the
+designer or social team.
+
+## Failure modes
+
+- Over-shooting one angle. Detect: no safe cutdowns.
+- Missing consent forms. Detect: log lines empty.
+- Talent unprepared. Detect: stiff takes; run a warm-up.
+
+## Effort
+
+One day of prep per shoot day; the same again for post.

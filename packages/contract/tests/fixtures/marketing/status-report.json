@@ -1,0 +1,238 @@
+{
+  "_from": "skills/project-manager/examples/rimal-status-report.md",
+  "envelope": {
+    "artifact": "status-report",
+    "client": "Rimal Roastery (fictional)",
+    "version": 1,
+    "date": "2027-03-01",
+    "author": "project-manager",
+    "status": "in-review",
+    "builtFrom": [
+      {
+        "artifact": "project-plan",
+        "version": 2
+      },
+      {
+        "artifact": "task-log",
+        "version": 9
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "decision 1: voice sample or Arabic later",
+        "owner": {
+          "person": "Layla, founder"
+        },
+        "due": "2027-03-02"
+      },
+      {
+        "item": "decision 2: developer capacity on 03-02",
+        "owner": "operations-manager",
+        "due": "2027-03-01"
+      },
+      {
+        "item": "blocked T31: voice approval, 3 days late",
+        "owner": "account-manager",
+        "due": "2027-03-03"
+      },
+      {
+        "item": "risk R4 (6): gift-box page late; triggered",
+        "owner": "web-developer",
+        "due": "2027-03-02"
+      },
+      {
+        "item": "risk R6 (4): COD returns; trigger over 12%",
+        "owner": "account-manager",
+        "due": "2027-03-05"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "Edit the client version; call Layla",
+        "by": "2027-03-01"
+      },
+      {
+        "to": "operations-manager",
+        "next": "Take decisions 1 and 2",
+        "by": "2027-03-01"
+      }
+    ]
+  },
+  "body": {
+    "reportNumber": 9,
+    "period": {
+      "from": "2027-02-22",
+      "to": "2027-02-26"
+    },
+    "overall": {
+      "issued": "2027-03-01 12:00",
+      "colour": "amber",
+      "reason": {
+        "$lines": [
+          "The gift campaign is forecast to go live on 2027-03-03 against the",
+          "committed 2027-03-01; the two days late use most of the buffer, and",
+          "one red item needs a decision today."
+        ]
+      },
+      "committedDate": "2027-03-01",
+      "forecastDate": "2027-03-03",
+      "gapWorkingDays": 2,
+      "p85Date": "2027-03-04",
+      "buffer": {
+        "sizeDays": 4,
+        "usedDays": 3,
+        "percentConsumed": 75,
+        "percentPathDone": 80,
+        "usedAtLastReport": 1
+      },
+      "trend": "worsening"
+    },
+    "redAndAmberItems": [
+      {
+        "id": "T31",
+        "name": "Arabic email flow copy",
+        "owner": "copywriter",
+        "colour": "red",
+        "cause": "missing-input",
+        "action": {
+          "$lines": [
+            "the `account-manager` calls Layla on 2027-03-01, decision 1 below"
+          ]
+        },
+        "escalationLevel": 2,
+        "detail": {
+          "$lines": [
+            "voice approval from the client 3 working days late, send slot",
+            "2027-03-03 at risk"
+          ]
+        },
+        "impactDays": 2
+      },
+      {
+        "id": "T26",
+        "name": "gift-box product page",
+        "owner": "web-developer",
+        "colour": "amber",
+        "cause": "missing-input",
+        "action": {
+          "$lines": [
+            "QA at 14:00 on 2027-03-01, tracking test 2027-03-02"
+          ]
+        },
+        "escalationLevel": 0,
+        "detail": {
+          "$lines": [
+            "product photos arrived 2 working days late from Omar, tracking",
+            "test waits for the page"
+          ]
+        },
+        "impactDays": 2
+      },
+      {
+        "id": "T28",
+        "name": "Meta evening ad set",
+        "owner": "ppc-specialist",
+        "colour": "amber",
+        "cause": "missing-input",
+        "action": {
+          "$lines": [
+            "swap the link after T26 on 2027-03-02"
+          ]
+        },
+        "escalationLevel": 0,
+        "detail": {
+          "$lines": [
+            "the page link from T26, build started on the old page as a",
+            "draft"
+          ]
+        },
+        "impactDays": 2
+      }
+    ],
+    "progress": {
+      "delivered": 14,
+      "inReview": {
+        "count": 5,
+        "bySigner": [
+          {
+            "signer": "creative-director",
+            "count": 3
+          },
+          {
+            "signer": "account-manager",
+            "count": 2
+          }
+        ],
+        "oldestAgeDays": 1.5
+      },
+      "started": 6,
+      "dueNext": 9,
+      "throughput": 14,
+      "onTime": {
+        "percent": 79,
+        "onTimeItems": 11,
+        "finishedItems": 14,
+        "colour": "amber"
+      },
+      "milestones": [
+        {
+          "name": "T26 live",
+          "date": "2027-03-02"
+        },
+        {
+          "name": "paid campaign live",
+          "date": "2027-03-03"
+        },
+        {
+          "name": "gift flow scheduled",
+          "date": "2027-03-03"
+        }
+      ],
+      "holidaysOrLeave": [
+        {
+          "what": "Eid al-Fitr, estimated",
+          "dates": [
+            "2027-03-09",
+            "2027-03-10"
+          ]
+        }
+      ],
+      "capacityAbove90": "None",
+      "alerts": [
+        {
+          "$lines": [
+            "2027-02-22 09:30 digest, T26 photos overdue, photos came on",
+            "2027-02-25"
+          ]
+        },
+        "2027-02-24 10:00, T31 blocked 1 day, reminder sent",
+        "2027-02-26 09:30, T31 red, `operations-manager` informed"
+      ],
+      "rework": {
+        "percent": 23,
+        "count": 3,
+        "outOf": 13
+      },
+      "cycleTimeByClass": [
+        {
+          "class": "copy",
+          "items": 10,
+          "medianDays": 2.0,
+          "p85Days": 3.5
+        },
+        {
+          "class": "design",
+          "items": 4,
+          "medianDays": "too few",
+          "p85Days": "too few"
+        }
+      ],
+      "oldestInProgress": {
+        "id": "T31",
+        "ageDays": 6
+      }
+    }
+  }
+}

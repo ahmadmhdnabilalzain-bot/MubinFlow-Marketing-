@@ -1,0 +1,237 @@
+# Sources
+
+Every volatile fact in this pack cites one of these.
+
+## S1
+- title: Unicode Standard Annex #9: Unicode Bidirectional Algorithm
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr9/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: isolates, neutrals, direction marks, Arabic letter mark
+
+## S2
+- title: Arabic Layout Requirements
+- publisher: W3C Internationalization Working Group
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: digit families, separators, percent sign, tatweel, diacritics
+
+## S3
+- title: Inline markup and bidirectional text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/articles/inline-bidi-markup/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: opposite-direction phrases, brand names, dir and bdi, isolates
+
+## S4
+- title: Setting up the dir attribute
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-dir
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: document direction, dir=auto for run-time text
+
+## S5
+- title: Declaring language in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-language-declarations
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: lang on the page and on foreign passages
+
+## S6
+- title: The Unicode Standard, chapter 9: Middle East-I, Arabic
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/versions/Unicode15.0.0/ch09.pdf
+- published: 2022-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: Arabic punctuation marks, digits, tashkil, presentation forms
+
+## S7
+- title: CLDR numbers data for ar-AE
+- publisher: Unicode CLDR
+- url: https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ar-AE/numbers.json
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: default and native digits and signs for Arabic in the UAE
+
+## S8
+- title: Understanding SC 3.1.2 Language of Parts
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: marking the language of a passage, proper names excepted
+
+## S9
+- title: Personal names around the world
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-personal-names
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Arabic names are built from several parts
+
+## S10
+- title: Text size in translation
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/articles/article-text-size/index.en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Arabic height needs, abbreviation is hard
+
+## S11
+- title: Fact sheet
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/fact-sheet
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: official language, bilingual signs
+
+## S12
+- title: Editorial
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6021546
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: style and spelling, punctuation, phone number in ad text
+
+## S13
+- title: CSS Writing Modes Level 3
+- publisher: W3C
+- url: https://www.w3.org/TR/css-writing-modes-3/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: unicode-bidi isolate
+
+## S14
+- title: dir attribute
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/dir
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: dir=auto is a first-strong-character heuristic
+
+## S15
+- title: Choosing language tags
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-choosing-language-tags
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ar as the macrolanguage tag for Standard Arabic
+
+## S16
+- title: IANA Language Subtag Registry
+- publisher: IANA
+- url: https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry
+- published: 2026-11-30
+- retrieved: 2026-12-06
+- tier: P
+- supports: ar and AE subtags
+
+## S17
+- title: Why UAE is moving to stop non-Emiratis using dialect in ads
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2025/04/25/emirati-dialect-ban-explained/
+- published: 2025-04-25
+- retrieved: 2026-12-06
+- tier: S
+- supports: planned dialect rule for social content by creators and advertisers
+
+## S18
+- title: A Reference Grammar of Modern Standard Arabic
+- publisher: Cambridge University Press
+- url: https://doi.org/10.1017/CBO9780511486975
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: grammar reference for Modern Standard Arabic
+
+## S19
+- title: Modern Arabic: Structures, Functions, and Varieties
+- publisher: Georgetown University Press
+- url: https://press.georgetown.edu/Book/Modern-Arabic
+- published: 2004
+- retrieved: 2026-12-06
+- tier: S
+- supports: reference on varieties of Arabic
+
+## S20
+- title: Promoting Arabic Literacy in Primary Schools in the UAE
+- publisher: Sci (MDPI), Ribeiro Daquila
+- url: https://doi.org/10.3390/sci2040093
+- published: 2020-12
+- retrieved: 2026-12-06
+- tier: S
+- supports: Emirati children speak a dialect unlike formal Arabic
+
+## S21
+- title: Functions of Arabic-English Code-Switching in Advertising Posters
+- publisher: JELTAL, Alrasheed
+- url: https://doi.org/10.32996/jeltal.2026.8.9.10
+- published: 2026-09
+- retrieved: 2026-12-06
+- tier: S
+- supports: why advertisers mix Arabic and English in a poster
+
+## S22
+- title: Transcreation
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/globalization/localization/transcreation
+- published: 2026-07-24
+- retrieved: 2026-12-06
+- tier: S
+- supports: definition and use of transcreation
+
+## S23
+- title: From English to Arabic: what brands get wrong
+- publisher: Translated
+- url: https://translated.com/resources/arabic-rtl-market-localization-mistakes
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Modern Standard against dialect by channel
+
+## S24
+- title: Arabic-Arabic dictionaries (Al-Waseet, Lisan al-Arab)
+- publisher: Maajim
+- url: https://www.maajim.com/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: one place to look a word up in Arabic dictionaries
+
+## S25
+- title: Advertising Standards: personal attributes
+- publisher: Meta Transparency Centre
+- url: https://transparency.meta.com/policies/ad-standards/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: advert wording on personal attributes; text did not open
+
+## S26
+- title: TikTok advertising policies
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/help/article/tiktok-advertising-policies-ad-creatives-landing-page
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: advert wording rules; text did not open

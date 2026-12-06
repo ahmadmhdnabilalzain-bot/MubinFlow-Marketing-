@@ -1,0 +1,434 @@
+# Sources
+
+## S1
+- title: EBU R 128: Loudness normalisation and permitted maximum level of
+  audio signals
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: 2023
+- retrieved: 2026-12-06
+- tier: P
+- supports: target level -23 LUFS, tolerances, -1 dBTP, gated measurement
+
+## S2
+- title: EBU R 128 s1: Loudness parameters for short-form content
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r128s1.pdf
+- published: 2020-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: adverts: -23 LUFS, max short-term -18 LUFS, LRA not used
+
+## S3
+- title: EBU R 128 s2: Loudness in streaming
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r128s2.pdf
+- published: 2023-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: streaming distribution loudness may sit between -20 and -16 LUFS
+
+## S4
+- title: EBU Tech 3341: Loudness metering, EBU Mode
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/tech/tech3341.pdf
+- published: 2023
+- retrieved: 2026-12-06
+- tier: P
+- supports: momentary 400 ms, short-term 3 s, gating at -70 LUFS and -10 LU
+
+## S5
+- title: EBU Tech 3342: Loudness range measure
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/tech/tech3342.pdf
+- published: 2023
+- retrieved: 2026-12-06
+- tier: P
+- supports: what loudness range (LRA) measures
+
+## S6
+- title: EBU Tech 3343: Guidelines for production of programmes
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/tech/tech3343.pdf
+- published: 2023
+- retrieved: 2026-12-06
+- tier: P
+- supports: production practice, dialogue loudness, loudness to dialogue ratio
+
+## S7
+- title: EBU R 95: Safe areas for 16:9 television production
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r095.pdf
+- published: 2016-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: action safe 3.5 per cent, graphics safe 5 per cent
+
+## S8
+- title: ITU-R BS.1770: Algorithms to measure programme loudness and true peak
+- publisher: ITU
+- url: https://www.itu.int/rec/R-REC-BS.1770
+- published: 2023-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: BS.1770-5 is the version in force; LKFS and true peak
+
+## S9
+- title: ITU-R BS.1771: Requirements for loudness and true-peak meters
+- publisher: ITU
+- url: https://www.itu.int/rec/R-REC-BS.1771
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: meter requirements exist as a separate Recommendation
+
+## S10
+- title: ITU-R Report BS.2434: Loudness levels in broadcasting and online
+- publisher: ITU
+- url: https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BS.2434-2018-PDF-E.pdf
+- published: 2018
+- retrieved: 2026-12-06
+- tier: P
+- supports: regional targets table; no common online target; AES ranges
+
+## S11
+- title: ATSC A/85: Techniques for establishing and maintaining audio loudness
+- publisher: ATSC
+- url: https://www.atsc.org/atsc-documents/a85-techniques-for-establishing-and-maintaining-audio-loudness-for-digital-television/
+- published: 2026-07
+- retrieved: 2026-12-06
+- tier: P
+- supports: North American loudness practice; revised July 2026
+
+## S12
+- title: ITU-R BT.709: Parameter values for HDTV standards
+- publisher: ITU
+- url: https://www.itu.int/rec/R-REC-BT.709
+- published: 2015-06
+- retrieved: 2026-12-06
+- tier: P
+- supports: BT.709-6 primaries, matrix and 8-bit levels for HD SDR
+
+## S13
+- title: ITU-R BT.2020: Parameter values for UHDTV systems
+- publisher: ITU
+- url: https://www.itu.int/rec/R-REC-BT.2020
+- published: 2015-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: BT.2020-2 wide colour primaries for UHD
+
+## S14
+- title: ITU-R BT.2100: Image parameter values for HDR television
+- publisher: ITU
+- url: https://www.itu.int/rec/R-REC-BT.2100
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: HDR (PQ and HLG) is defined separately from SDR
+
+## S15
+- title: ITU-R BT.1886: Reference EOTF for flat panel displays
+- publisher: ITU
+- url: https://www.itu.int/rec/R-REC-BT.1886
+- published: 2011-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: reference display transfer function for HD grading
+
+## S16
+- title: ITU-R BT.601: Studio encoding parameters for SD television
+- publisher: ITU
+- url: https://www.itu.int/rec/R-REC-BT.601
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: standard definition colour matrix differs from HD
+
+## S17
+- title: ITU-R BT.1702: Guidance to reduce photosensitive seizures
+- publisher: ITU
+- url: https://www.itu.int/rec/R-REC-BT.1702
+- published: 2023-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: flashing and pattern guidance exists (BT.1702-3)
+
+## S18
+- title: ITU-R BT.2035: Reference viewing environment for HDTV
+- publisher: ITU
+- url: https://www.itu.int/rec/R-REC-BT.2035
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: grading and checking need a controlled viewing environment
+
+## S19
+- title: ITU-T H.264: Advanced video coding
+- publisher: ITU
+- url: https://www.itu.int/rec/T-REC-H.264
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: H.264 is a published standard codec
+
+## S20
+- title: YouTube recommended upload encoding settings
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/1722171
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: MP4, H.264, AAC, 48 kHz, BT.709, frame rate kept, bit rates
+
+## S21
+- title: Video and audio quality enhancements
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/16619284
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: stable volume balances quiet and loud parts on playback
+
+## S22
+- title: Loudness normalization
+- publisher: Spotify Support
+- url: https://support.spotify.com/us/artists/article/loudness-normalization/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: a platform that normalises to -14 LUFS, true peak advice
+
+## S23
+- title: Audio technical requirements
+- publisher: SVT (broadcaster)
+- url: https://b2b.svt.se/program/komplett-leverans/technical-specifications/general-requirements-all-forms-of-delivery/audio-technical-requirements.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: a broadcaster's file delivery rules: R 128, Tech 3341 meters
+
+## S24
+- title: FFmpeg filters documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: loudnorm, silencedetect, volumedetect, astats, highpass, afftdn
+
+## S25
+- title: UAX #9: Unicode Bidirectional Algorithm
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr9/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: mixed right-to-left and left-to-right text ordering
+
+## S26
+- title: Requirements for Arabic text layout
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Arabic layout needs, numeral families and formatting
+
+## S27
+- title: Apple ProRes white paper and codec family
+- publisher: Apple Support
+- url: https://support.apple.com/en-us/102207
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ProRes 422, 422 LT, 422 HQ, 4444 as editing and mastering codecs
+
+## S28
+- title: Final Cut Pro User Guide: optimised and proxy files
+- publisher: Apple Support
+- url: https://support.apple.com/guide/final-cut-pro/create-optimized-and-proxy-files-verf4e8fb4d/mac
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: proxy and optimised media are created inside the editor
+
+## S29
+- title: The Frame.io Workflow Guide
+- publisher: Frame.io
+- url: https://workflow.frame.io/guide
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: checksummed backups, folder and file naming, proxies
+
+## S30
+- title: Loudness for YouTube
+- publisher: Frame.io
+- url: https://workflow.frame.io/guide/loudness-for-youtube
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: practitioner view: YouTube publishes no exact value
+
+## S31
+- title: Ingest and Proxy workflow (Premiere help, with its topic index)
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere/desktop/organize-media/ingest-proxy-workflow/ingest-and-proxy-workflow.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Premiere control and feature names in the help topic index; proxy
+  and ingest workflow
+
+## S32
+- title: DaVinci Resolve 19.1 Reference Manual
+- publisher: Blackmagic Design
+- url: https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_19_Reference_Manual.pdf
+- published: 2025-02
+- retrieved: 2026-12-06
+- tier: P
+- supports: Resolve control names: scene cut detection, retime, Ducker,
+  scopes, deliver
+
+## S33
+- title: How Do I Export 2K/4K Videos in CapCut?
+- publisher: CapCut
+- url: https://www.capcut.com/help/export-videos-in-capcut
+- published: 2026-01-14
+- retrieved: 2026-12-06
+- tier: P
+- supports: CapCut desktop export panel: resolution, frame rate, bit rate
+
+## S34
+- title: How to Use CapCut on PC and Mac
+- publisher: CapCut
+- url: https://www.capcut.com/resource/how-to-use-capcut-on-pc
+- published: 2026-11-23
+- retrieved: 2026-12-06
+- tier: P
+- supports: CapCut desktop split, auto reframe, captions, audio, export
+  locations
+
+## S35
+- title: Final Cut Pro User Guide for Mac (contents)
+- publisher: Apple Support
+- url: https://support.apple.com/guide/final-cut-pro/welcome/mac
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Final Cut Pro topic names for retime, colour, scopes, audio,
+  share, relink
+
+## S36
+- title: Colour Theory: interactive colour wheel and colour relationships
+- publisher: RMIT University
+- url: https://rmit.pressbooks.pub/colourtheory1/chapter/interactive-colour-wheel/
+- published: 2023-02-23
+- retrieved: 2026-12-06
+- tier: S
+- supports: hue, saturation, value; analogous, complementary, triadic schemes
+
+## S37
+- title: Know what the UAE flag means
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/government/know-what-the-uae-flag-means
+- published: 2016-11-03
+- retrieved: 2026-12-06
+- tier: S
+- supports: reported UAE Cabinet guide meanings of the four flag colours
+
+## S38
+- title: Why are so many Arab flags red, green, black and white?
+- publisher: The National
+- url: https://www.thenationalnews.com/mena/2022/11/07/why-are-so-many-arab-flags-red-green-black-and-white/
+- published: 2022-11-02
+- retrieved: 2026-12-06
+- tier: S
+- supports: pan-Arab colours; 10 of 22 Arab League flags; meanings are
+  contested
+
+## S39
+- title: Saying a lot with packaging colours and motifs
+- publisher: Gulf News
+- url: https://gulfnews.com/business/retail/saying-a-lot-with-packaging-colours-and-motifs-1.1247807
+- published: 2013-10-28
+- retrieved: 2026-12-06
+- tier: S
+- supports: Gulf packaging colour associations by a market insights
+  consultancy
+
+## S40
+- title: Colors of the Arab World: Meaning and Symbolism
+- publisher: Arab America
+- url: https://www.arabamerica.com/colors-of-the-arab-world-meaning-and-symbolism
+- published: 2019-12-11
+- retrieved: 2026-12-06
+- tier: X
+- supports: advocacy-site account of colour associations; used with caution
+
+## S41
+- title: What is frequency masking?
+- publisher: iZotope
+- url: https://www.izotope.com/en/learn/what-is-frequency-masking
+- published: 2024-10-01
+- retrieved: 2026-12-06
+- tier: X
+- supports: masking, complementary EQ, side-chain ducking, panning
+
+## S42
+- title: CapCut speed curve (Speed > Curve tab)
+- publisher: CapCut
+- url: https://www.capcut.com/tools/speed-ramp
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: CapCut Speed tab, Curve option, presets and custom curve
+
+## S43
+- title: CapCut Help Center
+- publisher: CapCut
+- url: https://www.capcut.com/help
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: CapCut web tools listed: voice enhancer and background noise
+  remover
+
+## S44
+- title: Perform J cuts and L cuts (Premiere help)
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere/desktop/edit-projects/trim-clips/perform-j-cuts-and-l-cuts.html
+- published: 2026-12-02
+- retrieved: 2026-12-06
+- tier: P
+- supports: J and L cuts as split edits; Linked Selection and Ripple Edit
+  steps
+
+## S45
+- title: About Trim mode (Premiere help)
+- publisher: Adobe
+- url: https://helpx.adobe.com/premiere-pro/using/trim-mode-editing.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Trim mode; dragging across two clips applies a rolling trim
+
+## S46
+- title: Enhance audio in Final Cut Pro for Mac
+- publisher: Apple Support
+- url: https://support.apple.com/guide/final-cut-pro/enhance-audio-verc1fab873/mac
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Enhance audio: loudness, background noise removal, hum removal,
+  equalisation, voice isolation
+
+## S47
+- title: ITU-T H.265: High efficiency video coding
+- publisher: ITU
+- url: https://www.itu.int/rec/T-REC-H.265
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: H.265 (HEVC) is a published standard codec

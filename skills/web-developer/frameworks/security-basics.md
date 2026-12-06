@@ -1,0 +1,93 @@
+# Security basics
+
+Use when launching a site, handling form data, storing keys or
+installing add-ons. For form abuse see [form spam](form-spam-controls.md);
+for installing add-ons see [vet a plugin](../playbooks/vet-app-or-plugin.md).
+
+Verified: 2026-12-06
+
+## Headers to send
+
+| Header | Starting value |
+|--------|----------------|
+| Strict-Transport-Security | `max-age=31536000; includeSubDomains` |
+| Content-Security-Policy | strict, nonce-based; report-only first |
+| X-Content-Type-Options | `nosniff` [S151] |
+| Referrer-Policy | `strict-origin-when-cross-origin` [S152] |
+| Permissions-Policy | restrict features you do not use [S153] |
+
+If the table is unreadable, read it as "header: value". The last
+three values are MDN's documented options; `Referrer-Policy` default is
+the listed one. Which features to restrict is [judgment].
+
+- HSTS: one year is the value the preload list requires, along with
+  `includeSubDomains`. Browsers ignore HSTS sent over plain HTTP, and
+  `max-age=0` switches it off. Preload only when every subdomain
+  serves HTTPS; removal from preload takes months. [S125]
+- CSP: send it as a header, not a meta tag, because `frame-ancestors`
+  and reporting do not work in a meta tag. [S124]
+- Prefer a strict CSP built on a per-response nonce, with
+  `object-src 'none'` and `base-uri 'none'`, over host allowlists.
+  Avoid `'unsafe-inline'` and `'unsafe-eval'`. [S123][S124]
+- Roll out with `Content-Security-Policy-Report-Only`, read the
+  reports for a week, then enforce. [S123]
+- Use `frame-ancestors 'none'` instead of `X-Frame-Options` unless the
+  page must be embedded. [S123]
+- Test with the free MDN HTTP Observatory scanner; fix what it flags
+  that your build can fix, and note what the host forbids. [S128]
+- On marketing sites a tag manager, pixels and chat widgets all inject
+  script. A nonce policy often breaks them. Decide with the client:
+  a looser policy with a named allowlist is better than none.
+  [judgment]
+
+## Cookies
+
+Set `Secure`, `HttpOnly` and `SameSite=Lax` on every cookie your own
+server sets; `SameSite=None` requires `Secure`. Tracking cookies set by
+platforms are outside your control. [S126]
+
+## Third-party scripts
+
+- Every script is code you do not control. Keep a list: URL, purpose,
+  owner, date added. Remove scripts no one can justify.
+- For a script served from a fixed URL (library on a CDN), add an
+  `integrity` hash and `crossorigin="anonymous"`; the browser then
+  blocks a changed file. Not usable for tag-manager or pixel scripts,
+  which change by design. [S127]
+
+## Forms and data
+
+1. Validate on the server; browser checks are for helping people.
+2. Protect state-changing requests from cross-site forgery with the
+   framework's own protection first; SameSite is only an extra layer;
+   never change state on a GET request. [S132]
+3. Store as little personal data as the job needs. A lead form needs
+   name, phone, one qualifier; do not log full submissions into
+   a web server log or an unprotected spreadsheet. [judgment]
+4. Send submissions to the CRM over HTTPS; never email personal or
+   medical details in plain text. Sahaab-type clinic forms ask for
+   concerns, so keep free text out of email notifications.
+   [judgment]
+5. Never put a secret in front-end code, a theme file in a public
+   repo, or a tag-manager variable. Secrets live in the host's
+   environment settings or the password manager the agency uses.
+
+## WordPress and shop hygiene
+
+- Remove unused plugins and themes (deactivated code still runs
+  exploits). Keep one admin account per person, strong unique password,
+  two-factor on every admin. [judgment]
+- Disable file editing from the dashboard and block XML-RPC if unused;
+  see [WordPress](../playbooks/wordpress-build-maintain.md).
+- Limit logins by rate; change the default `wp-admin` exposure only
+  if the host supports a safe method.
+
+## When the standard move is wrong
+
+- Enforcing CSP on day one on a site with six marketing scripts breaks
+  conversion tracking silently. Always report-only first.
+- Preloading HSTS on a client domain whose staging subdomain has no
+  certificate locks you out of it.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.

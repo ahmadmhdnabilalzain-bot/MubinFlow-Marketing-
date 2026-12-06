@@ -1,0 +1,45 @@
+{
+  "note": "Release classes by owner; rules: hand-offs.md s1, s2.",
+  "agent": "marketing-analyst",
+  "classes": [
+    {
+      "id": "send-routine-weekly-report",
+      "what": "Routine weekly report to named contacts",
+      "owner": "marketing-analyst",
+      "kind": "shown-to-client",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": null,
+      "inProduct": true,
+      "from": ["skills/marketing-analyst/SKILL.md"]
+    },
+    {
+      "id": "send-monthly-client-report",
+      "what": "Send the monthly client report",
+      "owner": "marketing-analyst",
+      "kind": "shown-to-client",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": null,
+      "inProduct": true,
+      "from": ["skills/marketing-analyst/SKILL.md"]
+    },
+    {
+      "id": "share-live-dashboard-with-client",
+      "what": "Give the client a live dashboard link",
+      "owner": "marketing-analyst",
+      "kind": "shown-to-client",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": null,
+      "inProduct": true,
+      "from": ["skills/marketing-analyst/SKILL.md"]
+    }
+  ]
+}

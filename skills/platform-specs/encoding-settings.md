@@ -1,0 +1,131 @@
+# Encoding settings: bit rate, keyframes, frame rate
+
+Verified: 2026-12-06
+
+Settles three choices an output needs after its size is fixed by the
+[delivery ceilings](delivery-ceilings.md). A master here is a
+high-quality intermediate; each destination file is encoded from it
+with that destination's settings. Encoding is cheap beside rendering
+or generating, so per-destination encodes do not break the rule of
+one master.
+
+## 1. What each bit-rate figure is
+
+Three kinds. A cap is a stated maximum. A target is a recommended
+figure. A floor is a stated minimum. No page read says what happens
+above a cap, so treat a cap as a refusal risk [judgment].
+
+| Figure | Kind | Source |
+|---|---|---|
+| Instagram API video 25 Mbps | cap | [S38] |
+| Instagram API audio 128 kbps | target | [S38] |
+| X help page 25 Mbps | cap | [S29] |
+| X API 5 Mbps (min, 720p) | target | [S81] |
+| X table 2 Mbps at 720p | target | [S81] |
+| LinkedIn 192 kbps to 30 Mbps | floor, cap | [S82] |
+| TikTok ad video 516 kbps | floor | [S35] |
+| Meta Reels ad audio 128 kbps | floor | [S12] |
+| Facebook Reels audio 128 kbps | floor | [S41] |
+| YouTube video, per size | target | [S44] |
+| YouTube audio 384 kbps stereo | target | [S44] |
+| Worked table 8 Mbps, 384 kbps | target | [S44] |
+
+Notes on the table:
+- YouTube calls its bit rates recommendations and says no bit rate
+  limit is required [S44]. X calls its table a recommendation, not a
+  requirement, and says all uploads are processed [S81]. Neither is
+  a cap.
+- X gives two recommendations that differ (5 Mbps minimum, 2 Mbps
+  in the table) [S81]. Use the higher.
+- A floor is a stated minimum, but below it a platform may accept the
+  file and show it poorly: a floor is a quality line, not a gate
+  [judgment].
+- Facebook publishes no video bit rate for Reels or ads [S41][S79].
+
+### What to export at when only a cap is published
+1. Look for a target for the same platform. If one exists, use it.
+   Done when the figure has a target tag.
+2. If not, use the YouTube target for the same pixel count and frame
+   rate as a stand-in: the one published per-size H.264 table
+   [S44][judgment]. A 1080 x 1920 file is the 1080p row: 8 Mbps at
+   30 fps, 12 Mbps at 60 fps.
+3. Keep the result under the cap. Instagram's cap of 25 Mbps leaves
+   wide room above 8 Mbps [S38].
+4. Test once: encode at the stand-in and at 1.5 times it, view both
+   on a phone after upload; keep the lower if they look the same.
+   Record the result in the refresh log.
+5. Where a floor and a cap both apply (LinkedIn), stay inside both.
+
+## 2. Keyframe interval
+
+Rules found, by destination:
+- YouTube: closed GOP, GOP of half the frame rate [S44]. That is
+  15 frames at 30 fps, 0.5 seconds. It is a recommendation, and
+  YouTube converts every upload anyway [S77].
+- Facebook Reels, API: closed GOP of 2 to 5 seconds [S41]. The help
+  page for export gives no interval [S79].
+- Instagram, API: closed GOP; no interval given [S38].
+- X: must not have an open GOP; no interval given [S81].
+- TikTok, LinkedIn video, Snapchat, Pinterest: no keyframe rule found
+  on a page read [unverified].
+- LinkedIn Live asks for a key frame every 2 seconds; that is for
+  live encoders, not file uploads [unverified for uploads].
+
+Which wins when one master serves several destinations:
+1. Closed GOP for every destination. It is required or advised on
+   all four that state a rule.
+2. If Facebook Reels is a destination, set 2 seconds: 60 frames at
+   30, 50 at 25, 120 at 60. It is the only stated range, and the
+   YouTube half-rate rule is below its 2-second floor [S41][S44].
+3. A single 2-second file also serves Instagram, X, TikTok, LinkedIn
+   and Snapchat. YouTube accepts it and re-encodes [S77][judgment].
+4. If the piece is long-form for YouTube first and Facebook is not a
+   destination, encode the YouTube file at half the frame rate
+   [S44].
+5. If both matter, make two encodes from the intermediate: GOP of 2
+   seconds for Facebook, half the frame rate for YouTube. Do not
+   render twice.
+Done when each destination file states its GOP in the hand-off.
+
+## 3. Frame rate of a piece drawn in code
+
+No camera means no recorded rate to keep; the platforms' advice to
+keep the recorded rate does not apply [S44]. Choose per destination.
+
+Published rules:
+- Instagram Reels: at least 30 fps in the app [S7]; 23 to 60 on the
+  API [S38].
+- Facebook: 30 fps or lower on the export page [S79]; 24 to 60 on the
+  Reels API [S41].
+- YouTube: keep the recorded rate; 24, 25, 30, 48, 50 and 60 are
+  common [S44].
+- X: 30 or 60 recommended; 60 maximum [S81].
+- LinkedIn: 10 to 60 for posts [S82]; under 30 for ads [S26].
+- TikTok: 23 to 60 on the API [S39].
+- Meta Reels ads: a fixed frame rate [S12].
+
+Choose by reason:
+1. 30 fps is the default for social. It meets Instagram's 30 minimum,
+   Facebook's 30 or lower, and X's recommendation [S7][S79][S81].
+   Done when the destination list has no 24 or 25 for Instagram.
+2. 24 fps gives a film cadence but is below the Instagram minimum
+   [S7]. Use it only where no Instagram placement is a destination
+   [judgment].
+3. 25 fps: UAE television was PAL, 625 lines and 50 fields a second,
+   which is 25 frames [S85]. Digital terrestrial TV in the UAE moved
+   to DVB-T and DVB-T2 [S85]. That current UAE broadcast keeps 25 fps
+   is [judgment]; no page read states it. Render 25 for a piece that
+   goes to UAE TV or a venue screen run from broadcast playout, and
+   confirm with the playout house.
+4. 60 fps only for fast motion in code: long scrolls, camera-like
+   pans, smooth UI. It doubles rendered frames and, on YouTube, the
+   bit rate: 12 against 8 Mbps at 1080p [S44]. LinkedIn ads ask for
+   under 30 and Facebook for 30 or lower [S26][S79]. Use 60 for
+   YouTube, X, TikTok or Instagram only [judgment].
+5. LinkedIn ad: render 30 and conform to 29.97 for the ad file, which
+   is under 30 [S26][judgment]; rendering 25 breaks the Instagram
+   minimum.
+6. One render rate per file, never converted afterwards. Converting
+   30 to 25 drops or blends frames and judders; render natively at 25
+   for the TV file [judgment].
+Done when each destination file has a stated rate and the reason.

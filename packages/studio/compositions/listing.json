@@ -1,0 +1,175 @@
+{
+  "title": "Property listing announcement",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 300
+  },
+  "safe": {
+    "top": 269,
+    "bottom": 672,
+    "left": 65,
+    "right": 65
+  },
+  "fonts": [
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 400,
+      "file": "../assets/fonts/IBMPlexSans-Regular.woff2"
+    },
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 700,
+      "file": "../assets/fonts/IBMPlexSans-Bold.woff2"
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 400,
+      "file": "../assets/fonts/IBMPlexSansArabic-Regular.woff2",
+      "scale": 1.17
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 700,
+      "file": "../assets/fonts/IBMPlexSansArabic-Bold.woff2",
+      "scale": 1.17
+    }
+  ],
+  "sources": [
+    {
+      "id": "exterior",
+      "kind": "photograph",
+      "path": "../assets/media/villa.jpg"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "picture",
+      "clips": [
+        {
+          "id": "exterior-photo",
+          "component": "picture",
+          "from": 0,
+          "to": 299,
+          "props": {
+            "source": "exterior",
+            "push": 1.1,
+            "driftX": -40,
+            "focusX": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "clips": [
+        {
+          "id": "just-listed",
+          "component": "kinetic-line",
+          "from": 0,
+          "to": 59,
+          "props": {
+            "text": {
+              "text": "Just listed",
+              "lang": "en"
+            },
+            "size": 160,
+            "y": 0.5,
+            "exitFrames": 8
+          },
+          "preroll": 14
+        },
+        {
+          "id": "price",
+          "component": "counter",
+          "from": 60,
+          "to": 119,
+          "props": {
+            "from": 0,
+            "to": 2850000,
+            "size": 170,
+            "y": 0.5,
+            "duration": 30,
+            "prefix": {
+              "text": "AED",
+              "lang": "en"
+            }
+          }
+        },
+        {
+          "id": "facts",
+          "component": "fact-list",
+          "from": 120,
+          "to": 199,
+          "props": {
+            "items": [
+              {
+                "text": "5 bedrooms",
+                "lang": "en"
+              },
+              {
+                "text": "Private pool",
+                "lang": "en"
+              },
+              {
+                "text": "Ready to move in",
+                "lang": "en"
+              }
+            ],
+            "size": 96,
+            "y": 0.45,
+            "align": "start"
+          }
+        }
+      ]
+    },
+    {
+      "id": "brand",
+      "clips": [
+        {
+          "id": "card",
+          "component": "end-card",
+          "from": 200,
+          "to": 299,
+          "props": {
+            "mark": [
+              {
+                "text": "Harbour & Lane",
+                "lang": "en"
+              }
+            ],
+            "action": [
+              {
+                "text": "Book a viewing",
+                "lang": "en"
+              },
+              {
+                "text": "احجز معاينة",
+                "lang": "ar"
+              }
+            ],
+            "address": {
+              "text": "harbourlane.example",
+              "lang": "en"
+            },
+            "terms": [
+              {
+                "text": "Fees apply.",
+                "lang": "en"
+              },
+              {
+                "text": "تطبق الرسوم.",
+                "lang": "ar"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "note": "Release classes by owner; rules: hand-offs.md s1, s2.",
+  "agent": "client-onboarding",
+  "classes": [
+    {
+      "id": "onboarding-internal-setup",
+      "what": "Triage, profile, drafts, folders, baseline, access checks",
+      "owner": "client-onboarding",
+      "kind": "internal",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": null,
+      "inProduct": true,
+      "from": ["skills/client-onboarding/SKILL.md"]
+    },
+    {
+      "id": "send-onboarding-message-in-signed-flow",
+      "what": "Send welcome and reminder messages of a signed flow",
+      "owner": "client-onboarding",
+      "kind": "shown-to-client",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": null,
+      "inProduct": true,
+      "from": ["skills/client-onboarding/SKILL.md"]
+    },
+    {
+      "id": "send-onboarding-message-outside-flow",
+      "what": "Intake form, welcome email, access request or other message",
+      "owner": "client-onboarding",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/client-onboarding/SKILL.md"]
+    },
+    {
+      "id": "send-contract-for-e-signature",
+      "what": "Send the contract for e-signature",
+      "owner": "client-onboarding",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "operator",
+      "inProduct": false,
+      "from": ["skills/client-onboarding/SKILL.md"]
+    },
+    {
+      "id": "share-folder-with-client",
+      "what": "Share a folder with the client",
+      "owner": "client-onboarding",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": false,
+      "from": ["skills/client-onboarding/SKILL.md"]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+// What is true of a client now, read from the Store and the Clock:
+// the level and why, the scope, the conditions, the documents that
+// exist. The engine judges these; nothing here is a rule.
+import {
+  marketingMayAdvertise, marketingMustReleasePublic,
+  type MarketingServiceId,
+  type MarketingStoredDocument,
+} from "@payroll/contract";
+import {
+  marketingCarriesArabic, marketingConditions, marketingLevel, marketingScope,
+  type MarketingHaveDoc,
+} from "@payroll/engine/marketing";
+import {
+  marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
+  type MarketingStoreOps,
+} from "../ports";
+
+/** The ports the facts are read through. */
+export type MarketingFactsPorts = Pick<MarketingPorts, "clock" | "audit">;
+
+/** Everything the engine is asked about a client for one period. */
+export type MarketingView = {
+  client: string; period: string; today: string; level: 0 | 1 | 2;
+  hold?: "no-plan" | "paused"; scope: MarketingServiceId[];
+  conditions: string[]; standing: unknown[]; major: boolean;
+  docs: MarketingStoredDocument[]; have: MarketingHaveDoc[];
+  arabicCheck: boolean; replies: "client" | "agents" | null;
+  regulated: boolean; paidAdvertising: "allowed" | "prohibited" | "unknown";
+};
+
+/** Why the facts could not be read. */
+export type MarketingViewCode = "facts-unreadable";
+type Doc = MarketingStoredDocument;
+
+const no = (what: string) => marketingRefuse("facts-unreadable" as const,
+  `${what} cannot be read`);
+
+/** Whether the current strategy was decided major when it was made. */
+function majorOf(docs: readonly Doc[]): boolean {
+  const top = docs.filter((d) => d.envelope.artifact
+    === "marketing-strategy").sort((a, b) => b.envelope.version
+    - a.envelope.version)[0];
+  return top?.major === true;
+}
+
+function haveOf(d: Doc): MarketingHaveDoc {
+  const e = d.envelope;
+  return { artifact: e.artifact, version: e.version, status: e.status,
+    clientApproved: e.clientApproval !== undefined,
+    ...(d.period === undefined ? {} : { period: d.period }),
+    ...(d.key === undefined ? {} : { key: d.key }),
+    reviewedBy: e.reviews.map((r) => r.by),
+    carriesArabic: marketingCarriesArabic(JSON.stringify(d.body)),
+    approved: e.approval !== undefined };
+}
+
+function paidOf(p: Parameters<typeof marketingMayAdvertise>[0]):
+  "allowed" | "prohibited" | "unknown" {
+  if (p?.regulated?.verdict === undefined) return "unknown";
+  return marketingMayAdvertise(p) ? "allowed" : "prohibited";
+}
+
+async function scopeOf(ops: MarketingStoreOps, client: string,
+  period: string, paidAdvertising: "allowed" | "prohibited" | "unknown") {
+  const [b, c, conn, caps] = await Promise.all([
+    ops.get(client, "period-budget", period),
+    ops.get(client, "content-choice", client),
+    ops.list(client, "connection"), ops.list(client, "capability")]);
+  if (!b.ok || !c.ok || !conn.ok || !caps.ok) return null;
+  const connections = conn.records.map((r) => ({
+    platform: r.record.platform, state: r.record.state }));
+  const s = marketingScope({ client, period, paidAdvertising,
+    budgets: b.record.budgets,
+    ticked: connections.map((x) => x.platform), connections,
+    capabilities: caps.records.map((r) => ({ platform: r.record.platform,
+      ...(r.record.contentKind === undefined ? {}
+        : { contentKind: r.record.contentKind }),
+      offered: r.record.offered })), choice: c.record });
+  return s.ok ? s.scope.inScope : null;
+}
+
+/** Reads what the engine is asked about a client, for one period. The
+ * reads are of `ops`: inside a transaction when the caller is in one. */
+export async function marketingReadView(ports: MarketingFactsPorts,
+  ops: MarketingStoreOps, client: string, period: string):
+  Promise<MarketingAnswer<{ view: MarketingView }, MarketingViewCode>> {
+  const day = await ports.clock.localDate();
+  const [sw, st, pr, standing, docs] = await Promise.all([
+    ops.get(client, "switch", client), ops.get(client, "settings", client),
+    ops.get(client, "profile", client), ops.list(client, "standing-release"),
+    ops.list(client, "document")]);
+  if (!day.ok) return no("the date");
+  if (!sw.ok || !st.ok || !pr.ok || !standing.ok || !docs.ok) {
+    return no("a record of the client");
+  }
+  const lv = marketingLevel(sw.record);
+  const scope = await scopeOf(ops, client, period, paidOf(pr.record));
+  const stored = docs.records.map((r) => r.record);
+  const major = majorOf(stored);
+  if (!lv.ok || scope === null) return no("the level or scope");
+  const held = marketingConditions({ inScope: scope, planIds: [],
+    declared: [] });
+  if (!held.ok) return no("the conditions");
+  return marketingOk({ view: { client, period, today: day.date,
+    level: lv.level, ...(lv.why === undefined ? {}
+      : { hold: lv.why.reason === "paused" ? "paused" as const
+        : "no-plan" as const }),
+    scope, conditions: held.held, major,
+    standing: standing.records.map((r) => r.record), docs: stored,
+    have: stored.map(haveOf),
+    arabicCheck: st.record.arabicCheck, replies: st.record.replies,
+    regulated: marketingMustReleasePublic(pr.record),
+    paidAdvertising: paidOf(pr.record) } });
+}

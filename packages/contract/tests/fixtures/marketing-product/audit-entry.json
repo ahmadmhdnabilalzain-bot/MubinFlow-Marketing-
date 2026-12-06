@@ -1,0 +1,19 @@
+{
+  "client": "sample-cafe",
+  "seq": 1,
+  "who": {
+    "kind": "signer",
+    "signer": {
+      "userId": "u-owner-1",
+      "name": "Sam Owner",
+      "role": "client-owner"
+    }
+  },
+  "at": "2026-12-06T09:00:00Z",
+  "kind": "release",
+  "refersTo": [
+    "00000000-0000-4000-8000-000000000010"
+  ],
+  "previousHash": "$sha:0",
+  "hash": "$sha:a"
+}

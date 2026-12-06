@@ -1,0 +1,90 @@
+# Playbook: decide to scale spend up or down
+
+**Trigger.** A channel is green for two reads, lost impression share
+to budget is high, or a channel is red or the diary is full.
+**Inputs.** `work-request` (a client ask for more or less spend),
+channel guardrails, marginal-return estimates, pacing,
+learning status, capacity, `budget-allocation`.
+**Output.** A dated spend change in the `optimisation-plan`.
+
+## Scale up: all conditions must hold
+
+1. Primary KPI at or better than target for two consecutive weekly
+   reads on at least 30 conversions each (the volume is the PPC
+   specialist pack's bidding-file figure).
+2. Business-side reconciliation agrees: the deflated return is
+   above break-even
+   ([blended against platform](../frameworks/blended-vs-platform.md)).
+3. Marginal return of the last step is above break-even
+   ([marginal returns](../frameworks/marginal-returns.md)).
+4. The channel is not in learning and has not been edited in
+   7 days ([automation governance](../frameworks/automation-governance.md)).
+5. There is spare demand: lost impression share to budget above
+   15 per cent on Search, or audience reach not saturated on social.
+6. The business can serve the extra demand and client approval is on
+   record for any rise above the envelope.
+
+## Procedure
+
+1. Raise the budget by **15 to 25 per cent**, not more [judgment].
+   Google Ads allows days at up to twice the daily budget and
+   monthly spend up to 30.4 times it [S1]; Meta recalculates weekly
+   limits when a daily budget changes mid-week [S2]; pace the edit.
+2. Hold for one conversion cycle (at least 7 days; 14 for
+   long cycles). Done when the read date is in the plan.
+3. Read the marginal return of the step. Continue only if it stays
+   above break-even.
+4. Repeat until marginal return nears break-even or demand runs out.
+
+## Signs you are at diminishing returns
+
+Cost per result rising faster than spend, frequency climbing on a
+flat reach, a falling new-customer share, broadening queries on
+Search ([marginal returns](../frameworks/marginal-returns.md)). Two or
+more means stop raising and fix creative or audience; more money into
+a saturated audience raises cost.
+
+## Scale down: any one condition
+
+- Primary KPI beyond the floor for two reads with enough data.
+- A stop-loss triggered.
+- Capacity full (technicians, stock, diary above 90 per cent): use
+  the capacity steps below.
+- Marginal return below break-even on two steps.
+- Tracking broken: hold spend flat until fixed rather than cutting.
+
+Cut by **20 to 30 per cent** first (for capacity, see the steps
+below); a deep cut resets learning and
+loses auction position. If the cut leaves the channel below its
+learning minimum, the channel owner stops it instead (safe stop); starting it
+again is a release.
+
+## Capacity steps (one rule, three levels)
+
+- Diary 80 to 90 per cent booked for the next 5 to 7 days: hold the
+  budget; no rises.
+- 90 to 95 per cent: cut the capacity-bound campaigns 20 to 30 per
+  cent.
+- Above 95 per cent: cut to a floor of 30 per cent of plan, keeping
+  brand, maps and call assets so the campaign and learning stay alive.
+- Reverse one step when the diary falls back under 80 per cent.
+
+## Worked example: Daleel Home Care, August
+
+Diary 94 per cent booked for the next week; cost per booked job
+AED 36 against allowable AED 45. Technician hours are the limit.
+Action: cut Abu Dhabi search budget 30 per cent for 10 days and hold
+Al Ain flat (diary 70 per cent). Keep maps and call-only assets that
+need no budget change. Reverse when the diary falls below 80 per
+cent.
+
+## Failure modes
+
+- Doubling a budget after one good day.
+- Scaling a channel on its platform ROAS alone.
+- Cutting a channel in learning because of a bad first week.
+- Forgetting to tell the client that a cut for capacity is good news.
+
+## Effort
+
+Thirty minutes in the weekly review.

@@ -1,0 +1,378 @@
+{
+  "_from": "skills/marketing-analyst/examples/dashboard-tharwa.md",
+  "envelope": {
+    "artifact": "performance-dashboard",
+    "client": "Tharwa Advisory",
+    "version": 1,
+    "date": "2027-01-12",
+    "author": "marketing-analyst",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "measurement-plan",
+        "version": 2
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2027-01-14"
+    },
+    "openItems": [
+      {
+        "item": "Add a turnover band field to the CRM export",
+        "owner": {
+          "person": "Arjun (business development)"
+        },
+        "due": "2027-01-26"
+      },
+      {
+        "item": "Release of a live link to Hessa",
+        "owner": "account-manager",
+        "due": "2027-01-30"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "Decide on client access to the dashboard",
+        "by": "2027-01-30"
+      },
+      {
+        "to": "performance-lead",
+        "next": "Use the source page weekly",
+        "by": "2027-01-21"
+      }
+    ]
+  },
+  "body": {
+    "purposeAndAudience": {
+      "audience": [
+        {
+          "who": {
+            "person": "Hessa"
+          },
+          "role": "managing partner"
+        },
+        {
+          "who": {
+            "person": "Arjun"
+          },
+          "role": "business development"
+        },
+        {
+          "who": "account-manager",
+          "role": "Account Manager"
+        }
+      ],
+      "questionsAndDecisions": [
+        {
+          "page": "Page 1",
+          "question": {
+            "$lines": [
+              "Are we on pace for 25 qualified leads a month at no",
+              "more than AED 900 each"
+            ]
+          },
+          "decision": "Keep or change the monthly media plan"
+        },
+        {
+          "page": "Page 2",
+          "question": "Which source earns its spend",
+          "decision": "Where the next AED 1,000 goes"
+        },
+        {
+          "page": "Page 3",
+          "question": "How long is the cycle",
+          "decision": "When to expect revenue"
+        },
+        {
+          "page": "Page 4",
+          "question": "Can we trust the numbers",
+          "decision": "Whether to act on pages 1 to 3"
+        }
+      ],
+      "tool": {
+        "$lines": [
+          "Looker Studio over one prepared Google Sheet."
+        ]
+      },
+      "terms": [
+        {
+          "term": "qualified lead",
+          "definition": {
+            "$lines": [
+              "A company with at least AED 3 million turnover that",
+              "has booked a discovery call."
+            ]
+          }
+        }
+      ]
+    },
+    "pageMap": {
+      "pages": [
+        {
+          "page": "Outcome",
+          "question": "On pace?",
+          "topNumber": "Qualified leads this month against 25",
+          "visuals": [
+            "Pace line",
+            "Cost per qualified lead (red above AED 900)",
+            "Discovery calls, proposals, won clients",
+            "Weekly line against target"
+          ],
+          "defaultRange": "This month",
+          "filters": [
+            "source"
+          ]
+        },
+        {
+          "page": "Source",
+          "question": "Which source earns its spend?",
+          "topNumber": "Blended cost per qualified lead",
+          "visuals": [
+            "Table by source (sample data below)"
+          ],
+          "defaultRange": "Last 90 days",
+          "filters": [
+            "source",
+            "month"
+          ]
+        },
+        {
+          "page": "Cohort",
+          "question": "How long is the cycle?",
+          "topNumber": "Share reaching a proposal in 60 days",
+          "visuals": [
+            {
+              "$lines": [
+                "Lead month by days to call, proposal, signature"
+              ]
+            }
+          ],
+          "defaultRange": "Last 12 months",
+          "filters": [
+            "source"
+          ]
+        },
+        {
+          "page": "Data health",
+          "question": "Can we trust it?",
+          "topNumber": "Hours since refresh",
+          "visuals": [
+            "Reconciliation tiles"
+          ],
+          "defaultRange": "Last 7 days",
+          "filters": []
+        }
+      ],
+      "sampleData": {
+        "page": "Page 2",
+        "period": "2026-10",
+        "figures": {
+          "$lines": [
+            "AED: LinkedIn ads spend 6,200, 41 leads, 7",
+            "qualified, 886 each; Google Search 3,800, 29, 5,",
+            "760; partner posts 0, 6, 2; referral 0, 9, 5. Spend",
+            "10,000; qualified 19; blended 526; paid only 10,000",
+            "over 12 = 833."
+          ]
+        }
+      }
+    },
+    "metricDictionary": [
+      {
+        "metricEnglish": "Qualified leads",
+        "metricArabic": "عملاء محتملون مؤهلون",
+        "definitionLink": "The measurement pack's lead definitions",
+        "formula": {
+          "$lines": [
+            "Count of CRM stage \"discovery call booked\" with",
+            "turnover band at least AED 3 million"
+          ]
+        },
+        "source": "CRM export",
+        "format": "integer",
+        "comparisonBasis": "against 25 a month"
+      },
+      {
+        "metricEnglish": "Cost per qualified lead",
+        "metricArabic": "تكلفة العميل المؤهل",
+        "definitionLink": "Measurement pack",
+        "formula": {
+          "$lines": [
+            "SUM(spend) / SUM(qualified), blended and paid only"
+          ]
+        },
+        "source": "sheet",
+        "format": "AED, no decimals",
+        "comparisonBasis": "against AED 900"
+      },
+      {
+        "metricEnglish": "Pace",
+        "metricArabic": "وتيرة الإنجاز",
+        "definitionLink": "Measurement pack",
+        "formula": {
+          "$lines": [
+            "Qualified to date over days elapsed x days in the",
+            "month"
+          ]
+        },
+        "source": "sheet",
+        "format": "integer",
+        "comparisonBasis": "against 25"
+      }
+    ],
+    "dataModel": {
+      "sources": [
+        {
+          "source": "Spend",
+          "connector": "Ad platform connectors",
+          "refreshRoute": "Scheduled pulls into the sheet",
+          "freshness": "12 hours",
+          "joinKey": "date and source",
+          "owner": "marketing-analyst"
+        },
+        {
+          "source": "Leads",
+          "connector": "CRM weekly export into the leads tab",
+          "refreshRoute": "Weekly export",
+          "freshness": "weekly",
+          "joinKey": "lead id and source",
+          "owner": {
+            "person": "Arjun (business development)"
+          }
+        },
+        {
+          "source": "Prepared sheet",
+          "connector": "Sheet connector",
+          "refreshRoute": "Refresh every 15 minutes",
+          "freshness": "15 minutes",
+          "joinKey": "date and source",
+          "owner": "marketing-analyst"
+        }
+      ],
+      "extractAndBlends": {
+        "$lines": [
+          "Live, not extract; blends avoided; the sheet holds",
+          "under 5 million cells."
+        ]
+      }
+    },
+    "visualSpec": {
+      "visuals": [
+        {
+          "visual": "Outcome trend",
+          "type": "line",
+          "metric": "qualified leads",
+          "dimension": "week",
+          "colourRule": "one accent colour",
+          "targetLine": "line at 25 a month",
+          "reason": "Shows pace against target"
+        },
+        {
+          "visual": "Source ranking",
+          "type": "sorted bars",
+          "metric": "cost per qualified lead",
+          "dimension": "source",
+          "colourRule": "grey, red above AED 900",
+          "targetLine": "line at AED 900",
+          "reason": "Ranks sources by cost"
+        },
+        {
+          "visual": "Cohort",
+          "type": "table",
+          "metric": "share reaching each stage",
+          "dimension": "lead month",
+          "colourRule": "one colour scale",
+          "targetLine": {
+            "notApplicable": "the cohort has no target"
+          },
+          "reason": "Shows cycle length"
+        }
+      ],
+      "annotationRule": {
+        "$lines": [
+          "No pie charts. Annotations: campaign changes, the",
+          "date the form added a turnover question, Ramadan",
+          "weeks when lead flow slows. Status colours always",
+          "with an icon."
+        ]
+      }
+    },
+    "interactivityAndAccess": {
+      "filters": [
+        "source",
+        "date range"
+      ],
+      "defaults": "this month",
+      "languageToggle": true,
+      "viewers": [
+        {
+          "person": "Hessa (managing partner)"
+        },
+        {
+          "person": "Arjun (business development)"
+        },
+        "account-manager"
+      ],
+      "editors": [
+        "marketing-analyst"
+      ],
+      "clientLinkRelease": "A live link to Hessa is a person's release.",
+      "personalDataRule": {
+        "$lines": [
+          "No company names or contact details; client names",
+          "are confidential; cohort cells under 10 companies",
+          "are merged."
+        ]
+      },
+      "minimumGroupSize": {
+        "value": 10,
+        "unit": "count"
+      }
+    },
+    "qualityRules": {
+      "reconciliation": {
+        "$lines": [
+          "Spend to each ad platform and leads to the CRM,",
+          "within the tolerances in the measurement pack's",
+          "data-quality checklist; the tile turns red outside",
+          "them."
+        ]
+      },
+      "healthTiles": [
+        {
+          "tile": "CRM freshness",
+          "redWhen": "The export is older than 8 days"
+        },
+        {
+          "tile": "Qualified match",
+          "redWhen": {
+            "$lines": [
+              "The qualified count differs from the CRM filter"
+            ]
+          }
+        },
+        {
+          "tile": "Spend reconciliation",
+          "redWhen": "Outside the tolerance above"
+        }
+      ]
+    },
+    "maintenance": {
+      "refreshOwner": "marketing-analyst",
+      "reviewCadence": {
+        "$lines": [
+          "Monthly with `account-manager` on the first Tuesday"
+        ]
+      },
+      "changeLog": "The sheet's last tab",
+      "retirementRule": {
+        "$lines": [
+          "Retire when the client moves to a warehouse view"
+        ]
+      }
+    }
+  }
+}

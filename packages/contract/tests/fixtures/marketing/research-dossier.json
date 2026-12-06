@@ -1,0 +1,869 @@
+{
+  "_from": "skills/marketing-strategist/examples/dossier-daleel-home-care.md",
+  "envelope": {
+    "artifact": "research-dossier",
+    "client": "Daleel Home Care",
+    "version": 1,
+    "date": "2026-12-06",
+    "author": "marketing-strategist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      },
+      {
+        "artifact": "measurement-plan",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2026-12-09"
+    },
+    "openItems": [
+      {
+        "item": "Confirm jobs per technician",
+        "owner": {
+          "person": "Khalid, owner"
+        },
+        "due": "2026-12-16"
+      },
+      {
+        "item": {
+          "$lines": [
+            "Export volume ranges, both languages"
+          ]
+        },
+        "owner": "marketing-strategist",
+        "due": "2026-12-16"
+      },
+      {
+        "item": {
+          "$lines": [
+            "Log one week of call and reply times"
+          ]
+        },
+        "owner": {
+          "person": "Mariam, dispatcher"
+        },
+        "due": "2026-12-23"
+      },
+      {
+        "item": "Interview eight customers",
+        "owner": "marketing-strategist",
+        "due": "2027-01-08"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "creative-director",
+        "next": {
+          "$lines": [
+            "Concepts from Audience and Competitors"
+          ]
+        },
+        "by": "2026-12-18"
+      },
+      {
+        "to": "performance-lead",
+        "next": {
+          "$lines": [
+            "Plan from Funnel baseline and Market"
+          ]
+        },
+        "by": "2026-12-18"
+      },
+      {
+        "to": "seo-specialist",
+        "next": "Keyword map from Keywords",
+        "by": "2026-12-21"
+      },
+      {
+        "to": "ppc-specialist",
+        "next": "Account rebuild from Keywords",
+        "by": "2026-12-21"
+      },
+      {
+        "to": "copywriter",
+        "next": {
+          "$lines": [
+            "Copy from Voice of customer, Claims"
+          ]
+        },
+        "by": "2026-12-21"
+      }
+    ]
+  },
+  "body": {
+    "summary": {
+      "goalArithmetic": {
+        "goal": {
+          "$lines": [
+            "380 to 600 booked jobs a month by the",
+            "end of the summer peak at no more than",
+            "AED 45 per booked job; 120 new annual",
+            "contracts in the year"
+          ]
+        },
+        "date": "2027-09-30",
+        "monthlyBudget": "18000.00",
+        "runRate": {
+          "value": 380,
+          "unit": "count"
+        },
+        "gap": {
+          "value": 220,
+          "unit": "count"
+        }
+      },
+      "bindingLimit": {
+        "kind": "capacity",
+        "number": {
+          "value": 600,
+          "unit": "count"
+        },
+        "reasoning": {
+          "$lines": [
+            "60 technicians at about 10 jobs each",
+            "is about 600 jobs [assumed], the goal",
+            "itself; the plan must be able to slow",
+            "down. Cost is second: 600 jobs on AED",
+            "18,000 is AED 30 each."
+          ]
+        }
+      },
+      "findings": [
+        {
+          "finding": {
+            "$lines": [
+              "Calls are not tracked, so spend cannot",
+              "be steered"
+            ]
+          },
+          "evidence": {
+            "$lines": [
+              "The dispatcher's spreadsheet holds",
+              "jobs, not call sources"
+            ]
+          }
+        },
+        {
+          "finding": {
+            "$lines": [
+              "The Google Ads account has one",
+              "campaign, broad keywords and no",
+              "negatives"
+            ]
+          },
+          "evidence": {
+            "$lines": [
+              "Account review in the client brief"
+            ]
+          }
+        },
+        {
+          "finding": {
+            "$lines": [
+              "Al Ain has 73 reviews at 4.1 against",
+              "Abu Dhabi's 540 at 4.6"
+            ]
+          },
+          "evidence": {
+            "$lines": [
+              "The Business Profile counts under",
+              "Funnel baseline"
+            ]
+          }
+        }
+      ],
+      "diagnosis": {
+        "$lines": [
+          "Demand is paid for badly and served",
+          "slowly. One dispatcher answers phone",
+          "and WhatsApp, the quote form is long,",
+          "and emergencies lose to faster rivals."
+        ]
+      }
+    },
+    "companyOffer": {
+      "products": [
+        {
+          "product": "One-off job",
+          "priceAed": "290.00",
+          "contributionAed": "122.00"
+        },
+        {
+          "product": "Annual contract",
+          "priceAed": "1450.00",
+          "contributionAed": "797.50"
+        }
+      ],
+      "capacityLimits": [
+        {
+          "kind": "staff",
+          "limit": {
+            "value": 600,
+            "unit": "jobs a month"
+          },
+          "basis": {
+            "$lines": [
+              "60 technicians, about 10 jobs each a",
+              "month [assumed]; demand peaks April to",
+              "September"
+            ]
+          }
+        }
+      ],
+      "salesProcess": {
+        "answeredBy": {
+          "$lines": [
+            "One dispatcher, Mariam, answers calls",
+            "and WhatsApp"
+          ]
+        },
+        "responseTime": {
+          "notKnown": {
+            "$lines": [
+              "median reply time, found from a week",
+              "of logged calls"
+            ]
+          }
+        },
+        "hours": {
+          "notKnown": {
+            "$lines": [
+              "hours not stated, asked of Khalid,",
+              "owner, by 2026-12-16"
+            ]
+          }
+        }
+      },
+      "strengths": [
+        {
+          "$lines": [
+            "540 reviews at 4.6 in Abu Dhabi"
+          ]
+        },
+        {
+          "$lines": [
+            "31% of first-time customers rebook",
+            "within 12 months"
+          ]
+        }
+      ],
+      "weaknesses": [
+        "No tracking",
+        "One inbox"
+      ]
+    },
+    "funnelBaseline": {
+      "stages": [
+        {
+          "stage": "Leads",
+          "volume": 826,
+          "rate": 100,
+          "source": "derived",
+          "grade": "inferred",
+          "date": "2026-12-06"
+        },
+        {
+          "stage": "Booked jobs",
+          "volume": 380,
+          "rate": 46,
+          "source": "client records",
+          "grade": "measured",
+          "date": "2026-12-06"
+        },
+        {
+          "stage": "Rebooked within 12 months",
+          "volume": 118,
+          "rate": 31,
+          "source": "client records",
+          "grade": "measured",
+          "date": "2026-12-06"
+        }
+      ],
+      "rebuilt": {
+        "method": {
+          "$lines": [
+            "Rebuilt from the dispatcher's",
+            "spreadsheet (380 jobs) and the 46%",
+            "lead-to-job rate (380 / 0.46 = 826",
+            "leads)"
+          ]
+        },
+        "errorMargin": {
+          "value": 15,
+          "unit": "percent"
+        }
+      },
+      "ownedChannels": [
+        {
+          "channel": "Business Profile Abu Dhabi",
+          "numbers": "rating 4.6, 540 reviews"
+        },
+        {
+          "channel": "Business Profile Al Ain",
+          "numbers": "rating 4.1, 73 reviews"
+        },
+        {
+          "channel": "Website quote form",
+          "numbers": {
+            "notKnown": "no numbers given"
+          }
+        },
+        {
+          "channel": "Google Ads, one campaign",
+          "numbers": {
+            "notKnown": "no numbers given"
+          }
+        }
+      ]
+    },
+    "marketDemand": {
+      "servedMarket": {
+        "$lines": [
+          "Household air-conditioning, plumbing,",
+          "electrical and cleaning jobs in Abu",
+          "Dhabi and Al Ain"
+        ]
+      },
+      "size": {
+        "notKnown": {
+          "$lines": [
+            "to be built from provider counts on",
+            "maps by 2026-12-23"
+          ]
+        }
+      },
+      "searchDemand": [
+        {
+          "term": "AC repair Abu Dhabi",
+          "language": "en",
+          "source": "Planner [S1]",
+          "low": {
+            "notKnown": "export"
+          },
+          "high": {
+            "notKnown": "export"
+          }
+        },
+        {
+          "term": "صيانة مكيفات أبوظبي",
+          "language": "ar",
+          "source": "Planner [S1]",
+          "low": {
+            "notKnown": "export"
+          },
+          "high": {
+            "notKnown": "export"
+          }
+        },
+        {
+          "term": "plumber Al Ain",
+          "language": "en",
+          "source": "Planner [S1]",
+          "low": {
+            "notKnown": "export"
+          },
+          "high": {
+            "notKnown": "export"
+          }
+        }
+      ],
+      "seasonality": {
+        "monthlyIndex": [
+          0.8,
+          0.8,
+          0.9,
+          1,
+          1.2,
+          1.3,
+          1.4,
+          1.3,
+          1.2,
+          0.9,
+          0.6,
+          0.6
+        ],
+        "peakMonths": [
+          6,
+          7,
+          8
+        ]
+      },
+      "categoryTrend": {
+        "direction": "flat",
+        "why": {
+          "$lines": [
+            "Population growth lifts jobs only",
+            "slowly [judgment]"
+          ]
+        }
+      }
+    },
+    "audience": {
+      "segments": [
+        {
+          "segment": "Villa households",
+          "size": {
+            "notKnown": "interviews"
+          },
+          "valueAed": "290.00",
+          "evidence": "calls, a job",
+          "choice": "chosen"
+        },
+        {
+          "segment": "Apartment households",
+          "size": {
+            "notKnown": "interviews"
+          },
+          "valueAed": "290.00",
+          "evidence": "calls, a job",
+          "choice": "chosen"
+        },
+        {
+          "segment": "Small landlords",
+          "size": {
+            "notKnown": "interviews"
+          },
+          "valueAed": "1450.00",
+          "evidence": "enquiries, a year",
+          "choice": "chosen"
+        },
+        {
+          "segment": "Facility managers",
+          "size": {
+            "notKnown": "interviews"
+          },
+          "valueAed": {
+            "notKnown": "interviews"
+          },
+          "evidence": "none",
+          "choice": "excluded"
+        }
+      ],
+      "jobsToBeDone": [
+        {
+          "segment": "Villa households",
+          "situation": {
+            "$lines": [
+              "the air conditioning stops in summer"
+            ]
+          },
+          "motivation": "I want someone here today",
+          "outcome": "I can sleep"
+        },
+        {
+          "segment": "Apartment households",
+          "situation": {
+            "$lines": [
+              "the air conditioning stops in summer"
+            ]
+          },
+          "motivation": "I want a fixed price",
+          "outcome": {
+            "$lines": [
+              "I know the cost before the visit"
+            ]
+          }
+        },
+        {
+          "segment": "Small landlords",
+          "situation": "I own several flats",
+          "motivation": "I want one contract",
+          "outcome": "I do not chase each job"
+        }
+      ],
+      "entryPoints": [
+        {
+          "entryPoint": "AC not cooling",
+          "evidence": "[judgment] order of frequency"
+        },
+        {
+          "entryPoint": "water leak now",
+          "evidence": "[judgment] order of frequency"
+        },
+        {
+          "entryPoint": "before guests come",
+          "evidence": "[judgment] order of frequency"
+        },
+        {
+          "entryPoint": "move-in clean",
+          "evidence": "[judgment] order of frequency"
+        }
+      ],
+      "languageBehaviour": {
+        "$lines": [
+          "Customers write in Arabic, English and",
+          "Urdu or Hindi; the reply script and",
+          "landing pages need all three."
+        ]
+      }
+    },
+    "competitors": {
+      "set": [
+        {
+          "name": "Local AC firms",
+          "whyIncluded": "Win head searches",
+          "offer": "Same-day",
+          "priceSignal": "AED 150 call-out"
+        },
+        {
+          "name": "App marketplaces",
+          "whyIncluded": "Compete on ease",
+          "offer": "App booking",
+          "priceSignal": "Fixed menu"
+        },
+        {
+          "name": "Handymen on WhatsApp",
+          "whyIncluded": "Cheapest option",
+          "offer": "Ad hoc",
+          "priceSignal": "Negotiated"
+        }
+      ],
+      "positioningMap": {
+        "xAxis": "speed (same hour to next week)",
+        "yAxis": "trust (reviews and contract)",
+        "openSpace": "Fast and contract-backed",
+        "whyOpen": {
+          "$lines": [
+            "no rival offers both same-day and a",
+            "contract"
+          ]
+        }
+      },
+      "shareOfSearch": {
+        "notKnown": {
+          "$lines": [
+            "brand terms read from Trends by",
+            "2026-12-16"
+          ]
+        }
+      },
+      "themes": [
+        {
+          "rival": "Local AC firms",
+          "liveAdThemes": "speed and price",
+          "reviewThemes": "punctuality and honest quotes"
+        },
+        {
+          "rival": "App marketplaces",
+          "liveAdThemes": "ease and fixed menu",
+          "reviewThemes": "punctuality and honest quotes"
+        },
+        {
+          "rival": "Handymen on WhatsApp",
+          "liveAdThemes": "low price",
+          "reviewThemes": "punctuality and honest quotes"
+        }
+      ],
+      "searchPresenceGrid": {
+        "notKnown": {
+          "$lines": [
+            "to be filled from the ad library by",
+            "2026-12-16"
+          ]
+        }
+      }
+    },
+    "keywords": {
+      "terms": [
+        {
+          "term": "AC repair",
+          "language": "en",
+          "intent": "urgent",
+          "rivalPresence": "many",
+          "page": "service",
+          "low": {
+            "notKnown": "export"
+          },
+          "high": {
+            "notKnown": "export"
+          }
+        },
+        {
+          "term": "تصليح مكيفات",
+          "language": "ar",
+          "intent": "urgent",
+          "rivalPresence": "few",
+          "page": "Arabic",
+          "low": {
+            "notKnown": "export"
+          },
+          "high": {
+            "notKnown": "export"
+          }
+        },
+        {
+          "term": "AC contract",
+          "language": "en",
+          "intent": "compare",
+          "rivalPresence": "few",
+          "page": "contract",
+          "low": {
+            "notKnown": "export"
+          },
+          "high": {
+            "notKnown": "export"
+          }
+        }
+      ],
+      "gaps": [
+        {
+          "$lines": [
+            "Arabic urgent terms with few rivals"
+          ]
+        },
+        "Al Ain terms"
+      ],
+      "negatives": [
+        {
+          "term": "jobs",
+          "reason": "not a buying search"
+        },
+        {
+          "term": "salary",
+          "reason": "not a buying search"
+        },
+        {
+          "term": "course",
+          "reason": "training, not repair"
+        },
+        {
+          "term": "wholesale",
+          "reason": "trade buyers"
+        },
+        {
+          "term": "DIY",
+          "reason": "will not hire"
+        }
+      ],
+      "localModifiers": [
+        "Khalifa City",
+        "Mussafah",
+        "Al Jimi"
+      ],
+      "seasonalTerms": [
+        "before summer service"
+      ]
+    },
+    "voiceOfCustomer": {
+      "phrases": [
+        {
+          "phrase": "He came the same hour",
+          "kind": "trigger",
+          "source": {
+            "$lines": [
+              "reviews, week 1 interviews to confirm"
+            ]
+          }
+        },
+        {
+          "phrase": "I was afraid of the price",
+          "kind": "anxiety",
+          "source": {
+            "$lines": [
+              "reviews, week 1 interviews to confirm"
+            ]
+          }
+        },
+        {
+          "phrase": "reviews and a clear quote",
+          "kind": "deciding-factor",
+          "source": {
+            "$lines": [
+              "reviews, week 1 interviews to confirm"
+            ]
+          }
+        }
+      ],
+      "arabicWords": [
+        "صيانة",
+        "تصليح",
+        "فني"
+      ],
+      "englishWords": [
+        "repair",
+        "service",
+        "same day"
+      ],
+      "avoidedWords": [
+        {
+          "$lines": [
+            "maintenance contract (read as a trap)"
+          ]
+        }
+      ]
+    },
+    "diagnosis": {
+      "obstacles": [
+        {
+          "obstacle": "Capacity ceiling at the goal",
+          "evidence": {
+            "$lines": [
+              "60 technicians at about 10 jobs is 600"
+            ]
+          }
+        },
+        {
+          "obstacle": "Untracked calls",
+          "evidence": {
+            "$lines": [
+              "error margin of 15% on the baseline"
+            ]
+          }
+        },
+        {
+          "obstacle": "One inbox",
+          "evidence": {
+            "$lines": [
+              "one dispatcher answers phone and",
+              "WhatsApp"
+            ]
+          }
+        }
+      ],
+      "match": [
+        "rivals on speed"
+      ],
+      "differ": [
+        "a written quote",
+        "a contract"
+      ],
+      "avoid": [
+        "price wars"
+      ],
+      "actions": [
+        "tracking",
+        "reply rule",
+        "rebuilt ads",
+        "Al Ain reviews",
+        "contract offer",
+        "throttle rule"
+      ]
+    },
+    "claimsLimits": {
+      "allowed": [
+        {
+          "claim": "same-day service",
+          "proof": "dispatch logs support it"
+        },
+        {
+          "claim": "review ratings",
+          "proof": "as shown on the profile"
+        }
+      ],
+      "barred": [
+        {
+          "claim": {
+            "$lines": [
+              "promotions before a permit is held"
+            ]
+          },
+          "ruleSource": {
+            "$lines": [
+              "the compliance pack, promotions file"
+            ]
+          }
+        },
+        {
+          "claim": {
+            "$lines": [
+              "guarantees or price promises beyond",
+              "the written quote"
+            ]
+          },
+          "ruleSource": {
+            "$lines": [
+              "the client's own rule, set by Khalid,",
+              "owner"
+            ]
+          }
+        }
+      ],
+      "approval": {
+        "route": {
+          "$lines": [
+            "Promotion permits, routed by the",
+            "Account Manager"
+          ]
+        },
+        "regulator": {
+          "$lines": [
+            "The local authority, the Abu Dhabi",
+            "Department of Economic Development",
+            "(confirm in the compliance pack,",
+            "promotions file)"
+          ]
+        },
+        "leadTime": {
+          "value": 14,
+          "unit": "days"
+        }
+      },
+      "claimSignOff": {
+        "name": "Khalid",
+        "role": "owner"
+      },
+      "complianceOwner": {
+        "name": "Khalid",
+        "role": "owner"
+      }
+    },
+    "methodLimits": {
+      "methods": [
+        {
+          "$lines": [
+            "Business Profile and review reading"
+          ]
+        },
+        "spreadsheet rebuild",
+        "search tools",
+        "interviews to come"
+      ],
+      "sampleSize": {
+        "value": 0,
+        "unit": "count"
+      },
+      "dateRange": {
+        "from": "2026-09-07",
+        "to": "2026-12-06"
+      },
+      "toolLimits": [
+        {
+          "tool": "keyword planner",
+          "limits": {
+            "$lines": [
+              "shows ranges and rounded values [S2]"
+            ]
+          }
+        },
+        {
+          "tool": "review reading",
+          "limits": {
+            "$lines": [
+              "cannot count customers who left no",
+              "review"
+            ]
+          }
+        }
+      ],
+      "estimated": [
+        "leads",
+        "capacity",
+        "seasonality"
+      ],
+      "wouldChange": [
+        {
+          "$lines": [
+            "jobs per technician is far from 10"
+          ]
+        },
+        "the lead rate differs from 46%"
+      ]
+    }
+  }
+}

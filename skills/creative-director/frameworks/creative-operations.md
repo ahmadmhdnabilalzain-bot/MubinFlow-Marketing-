@@ -1,0 +1,78 @@
+# Creative operations: rounds, versions, sign-off records
+
+## When to use it
+
+Use it at the start of any engagement with more than one asset, and
+when review cycles overrun. Skip it for a single quick asset.
+
+## Round rules
+
+1. **Two rounds, plus one for corrections.** Round 1 judges idea and
+   hierarchy; round 2 judges execution; round 3 fixes named defects
+   only [judgment].
+2. **One consolidated note per round,** from one person on the client
+   side; you consolidate the client's notes and remove
+   contradictions before they reach the maker.
+3. **Notes are numbered and ranked.** At most five changes a round
+   ([critique method](critique-method.md)).
+4. **Time boxes.** Review within one working day; revisions within
+   two. A late review owns the delay.
+5. **Out of scope.** A change to the brief after round 1 is a new
+   round, agreed with the account manager.
+
+## Version control
+
+- File names follow the creative file name rule in the measurement
+  pack (naming conventions file): the asset id is the creative id, so
+  spend reports join to the asset. The same asset id sits in the
+  creative brief, the copy deliverable and the design deliverable.
+- Status goes in the artifact header, not the file name: draft, in
+  review, changes requested, signed off, released, superseded.
+- Only signed-off files go forward; a person makes the release.
+- Keep a version for each round; never overwrite. Mark old versions
+  superseded.
+
+## Sign-off record
+
+Every sign-off is a `review-decision` with: asset id and version,
+decision, criteria, rights line, cultural line, date and signer; for
+client-facing work the account manager signs it off in turn. Store it
+beside the file.
+
+## Approval path
+
+1. Maker self-checks with the pre-handoff checklist.
+2. Creative director signs off or returns the asset
+   ([review decision](../playbooks/review-decision.md)).
+3. Account manager signs off direction and guidelines and prepares
+   them for release to the client.
+4. Client approval, in writing: who, when, where the proof is. A call
+   is a verbal note until written.
+5. Release, by a person (or inside a standing release).
+
+Regulated assets also need the client's expert and any regulator
+approval on record before release
+([compliance](../../compliance/SKILL.md)).
+
+## Capacity and flow
+
+- Limit work in progress: no more than three live concepts per
+  maker [judgment].
+- Hold a weekly 20-minute creative review; batch decisions.
+- Track: first-pass approval rate, average rounds per asset, days in
+  review. Healthy: first-pass approval above 60 per cent and under
+  2.5 rounds [judgment].
+
+## When the standard move is wrong
+
+- Urgent same-day posts: one round, creative director review inside
+  an hour, record kept afterwards.
+- A client who approves late and re-opens direction: put the approved
+  direction in writing and cite it when notes contradict it.
+
+## Failure modes
+
+- Version confusion: two files named "final". Detect: no status
+  suffix.
+- Verbal client approvals. Detect: no written approval in the folder.
+- Round creep. Detect: average rounds above three; fix the brief.

@@ -1,0 +1,100 @@
+# Structured data and redirect maps
+
+Use when a `seo-change-set` asks for schema, canonicals or redirects, or
+when a site is migrated. The seo-specialist decides what; you decide
+how and prove it.
+
+Verified: 2026-12-06
+
+## Structured data
+
+1. Write JSON-LD, Google's recommended format, in the head or body.
+   Microdata and RDFa are also supported. [S134]
+2. Mark up only what a visitor can see on the page, and keep the
+   values identical to the visible text. Invisible or fake markup risks
+   a manual action. [S134]
+3. Pick the most specific type. For a local business, `name` and
+   `address` are required; add `telephone`, `url`, `geo`,
+   `openingHoursSpecification` and `priceRange`. [S36]
+4. Do not add review stars from a site's own ratings or a third-party
+   widget for LocalBusiness or Organization pages: that markup is
+   ineligible for star results. [S135]
+5. FAQ rich results stopped appearing from 7 May 2026 and Google
+   removed the documentation in June 2026; do not promise FAQ
+   rich results, though FAQ content may still help readers. [S133]
+6. Test with the Rich Results Test and the page's rendered HTML. A
+   pass does not guarantee a rich result. [S36]
+
+```html
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MedicalClinic",
+ "name":"Sahaab Skin Clinic","telephone":"+97140000000",
+ "url":"https://sahaab.example/",
+ "address":{"@type":"PostalAddress","addressLocality":"Dubai",
+  "addressCountry":"AE"}}
+</script>
+```
+
+Checked: parses as JSON; the type name and fields exist at
+schema.org as of the check date. The phone is fictional. [judgment]
+
+For a clinic, do not add medical claims in markup; Dr Reem's team must
+approve all text first.
+
+## Redirect map
+
+Input: a list of old URLs and new URLs from the seo-specialist.
+
+1. Crawl the old site first and export every URL that returns 200, has
+   traffic in analytics, or has backlinks. Done when the list is stored
+   with the date.
+2. Map each old URL to the closest new page on meaning, one to one. Done
+   when every row has a target that returns 200.
+3. Use permanent redirects (301 or 308) for moved pages; 302, 303 and
+   307 keep the old URL as the one shown. Prefer server-side redirects;
+   JavaScript redirects are the last resort. [S136]
+4. Collapse chains: A to B to C becomes A to C. Done when a crawl of
+   the old list shows exactly one hop. [judgment] (Google's page does
+   not discuss chains.)
+5. Do not redirect everything to the home page; it is read as a poor
+   match. Use a helpful 404 or the nearest category. [judgment]
+6. Test on staging with the whole list, then on live within an hour of
+   release. Done when no row is 404 or loops.
+7. Keep the map for at least 12 months. [judgment]
+
+## Canonicals, robots, sitemaps, hreflang
+
+- Redirects and `rel=canonical` are strong signals for the preferred
+  URL; the sitemap is weak. Use absolute URLs. Do not use robots.txt
+  or noindex to choose a canonical. [S137]
+- robots.txt controls crawling, not indexing. A page you want out of
+  results needs `noindex`, and a disallowed page cannot show its
+  `noindex` to the crawler; so never combine the two for the same URL.
+  [S138]
+- Sitemap files: 50,000 URLs or 50 MB uncompressed each; split with a
+  sitemap index beyond. [S139]
+- Arabic and English pages: reciprocal hreflang with self-reference,
+  `x-default`, fully qualified URLs, language first then region
+  (`en`, `ar`, `ar-AE`). One-sided hreflang is ignored. [S140]
+- Paid-only landing pages: `noindex` unless the seo-specialist wants them
+  ranked. [judgment]
+- Ensure links use `<a href>` and meaningful status codes; important
+  content must be in the initial HTML or rendered reliably. [S141]
+- Mobile and desktop versions must carry the same primary content,
+  structured data and robots rules. [S142]
+
+## When the standard move is wrong
+
+- A migration on a day with a campaign running: freeze ads or point
+  them to the new URLs first; a redirect adds latency to every click.
+- Schema duplicated by the SEO plugin and your hand-written block:
+  one source only; disable one.
+
+## Failure modes
+
+- Redirect rule too broad (regex swallows the checkout). Test the paid
+  and checkout paths after each rule.
+- Trailing-slash and `www` variants forgotten.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.

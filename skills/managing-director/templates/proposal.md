@@ -1,0 +1,105 @@
+# Template: proposal
+
+Artifact `proposal`. Producer: Managing Director. No sign-off step:
+run [proposal checks](../checklists/proposal-checks.md) first. Parts
+and their reasons are in [anatomy](
+../frameworks/proposal-and-sow-anatomy.md). Short form (fee under AED
+5,000 or one project): fill Situation, Scope of work, Exclusions, Fees
+and billing and Terms, and write "Not applicable:" and why elsewhere.
+The internal margin working is kept in a separate note, never in this
+document ([pricing playbook](../playbooks/pricing-and-packaging.md)).
+
+```
+# Proposal (`proposal`)
+
+- Client: client legal name as on its trade licence, and emirate
+- Version: v<n>, <YYYY-MM-DD> issued
+- Author: `managing-director`
+- Status: draft | in review | released | superseded
+- Built from: `client-brief` v<n> if one exists; else discovery notes
+- Client approval: signer's name and role, <YYYY-MM-DD>, where the
+  signed copy is kept
+- Release: who sent it, <YYYY-MM-DD>, level <0 | 1 | 2>; a price or
+  contract term is never a standing release
+
+## Situation
+Whatever the client gave is written as given. A field the client did
+not give reads "not set"; never fill one with a guess.
+Goal: the client's goal in its words, with the number and the date.
+Baseline: today's figures with source and date, or "Not known:" and
+how it will be found (a priced diagnostic).
+Constraints: budget in AED, season, sector rules, capacity, approvals.
+Value check: contribution of the expected result against fee plus media
+(method in the measurement pack).
+
+## Approach
+Moves: three to five, each a verb phrase ending in the measure it moves.
+Why this: one line the client's finance lead would accept.
+
+## Scope of work
+Deliverables: a table, one row per deliverable: deliverable | count |
+frequency | format.
+Diagnostic or phase 0: scope and fixed fee in AED, or Not applicable.
+Service levels: reply time in business days; report date each month.
+Languages: English, Arabic, others; who checks the Arabic.
+
+## Assumptions
+Access and assets: what the client provides, by <YYYY-MM-DD> or days.
+Approvals: client approver (named), turnaround in days, feedback rounds.
+Third parties: platform, tool and vendor facts the price depends on.
+
+## Exclusions
+Named items that look included but are not: media spend, production,
+licences, translation, events, anything the client asked about.
+
+## Timeline
+Start trigger: what starts the work.
+First deliverable: what it is and <YYYY-MM-DD>.
+First report: <YYYY-MM-DD>.
+Review point: day 90, <YYYY-MM-DD>.
+Decision at the review point: what is decided then, on which measure.
+
+## Fees and billing
+Fee model: retainer | project | performance | hybrid.
+Fees: amounts in AED excluding VAT.
+VAT: rate and amount in AED on its own line.
+Deposit: set-up or advance in AED, invoiced when.
+Billing date, payment term in days, method.
+Media: budget in AED a month, paid by the client direct to the platform.
+Performance element: base, bonus, trigger, cap, data source, or Not
+applicable.
+Price review: annual, notice in days, formula or cap.
+Valid until: <YYYY-MM-DD> (30 days from issue).
+
+## Change control
+How extra work is raised, estimated, approved and billed; rate card in
+AED per hour and per day; the client's named approver.
+
+## Governance and AI use
+Contacts: named person and role on each side, one per line; the role is
+the job (an agent id or a title), never how often they act.
+Meeting rhythm: who meets (agent ids and named people), minutes, and
+how often.
+Report date and escalation route.
+AI use: which work AI agents do, which person reviews it, the release
+level for this client, and the human-only route on request.
+
+## Terms
+Term in months; renewal; notice in days; termination; exit handover as
+a number of working days.
+Ownership of accounts, content and data; licence of agency tools.
+Confidentiality; data protection (who processes what, on whose
+instructions); liability limit in AED or months of fees.
+Governing law and forum, or "Not known:" and who confirms by when.
+
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| risk, open question or dependency, one row each | agent id | date |
+
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `account-manager` and `client-onboarding` | start onboarding | date |
+| `operations-manager` | confirm resources from scope and fee | date |
+```

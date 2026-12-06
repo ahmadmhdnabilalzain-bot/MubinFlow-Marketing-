@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "updatedOn": "2026-12-01",
+  "rows": [
+    {
+      "kind": "short-video",
+      "per": "second",
+      "typicalCost": 120000,
+      "asOf": "2026-12-01",
+      "source": "Provider price page, 2026-12-01",
+      "defaultLength": 15
+    },
+    {
+      "kind": "image",
+      "per": "piece",
+      "typicalCost": 40000,
+      "asOf": "2026-12-01",
+      "source": "Provider price page, 2026-12-01",
+      "defaultLength": 1
+    }
+  ]
+}

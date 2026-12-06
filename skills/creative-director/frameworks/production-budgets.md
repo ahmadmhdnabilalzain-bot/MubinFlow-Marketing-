@@ -1,0 +1,78 @@
+# Production budgets: where money shows on screen
+
+## When to use it
+
+Use it when scoping a shoot, choosing between formats or explaining a
+quote to a client. Skip it for template-based static posts.
+
+## Where money shows
+
+Rank the spend by what the viewer sees [judgment]:
+
+1. **Idea and script.** Free to improve, costly to fix later.
+2. **Talent and performance.** A natural, well-directed person beats
+   an expensive set. Casting is the best spend per dirham.
+3. **Light and lens.** Good light on a simple set looks expensive;
+   bad light on a lavish set does not.
+4. **Location and set.** A real, interesting location is cheaper than
+   building a set.
+5. **Sound.** Clean audio, licensed music and a good mix. Poor audio
+   reads as cheap faster than poor picture.
+6. **Edit and grade.** A strong editor and a consistent grade lift
+   everything.
+7. **VFX and CGI.** Last. Spend only where the idea requires it.
+
+## Pricing
+
+Never quote a UAE production day rate from this pack: rates change.
+Get written quotes from two suppliers before presenting a number
+[judgment].
+
+Scope levers that cut cost without cutting quality:
+
+- Shoot once, cut many: plan 6 to 10 outputs from one day.
+- Use the client's real premises instead of a rented space.
+- Casting from the client's real staff and customers (with signed
+  consent forms).
+- One camera and a skilled crew in place of a large unit.
+- Fewer locations, fewer wardrobe changes, one day not two.
+- Remote-edit and keep revision rounds to two.
+
+## Quote review
+
+1. Ask for a line-item quote: pre-production, crew, equipment, talent,
+   location, licences, post, contingency.
+2. Check contingency is 10 per cent [judgment].
+3. Check usage rights: media, territory, duration, buy-outs for talent
+   and music ([rights](../playbooks/rights-clearance.md)).
+4. Compare two quotes on like-for-like scope.
+5. Present the client a choice of two scopes with what each loses.
+
+## Where money does not show
+
+- Brand film opening titles and logo animations over 2 seconds.
+- An extra camera angle on a talking head.
+- Perfect colour on an asset that will be compressed in a feed.
+
+## When the standard move is wrong
+
+- A hero film for a launch deserves real spend; do not cheapen the
+  key asset to fund the many small ones. Put 60 to 70 per cent of the
+  production budget into the hero and the rest into cutdowns
+  [judgment].
+- AI replaces some cost but adds rework and rights risk
+  ([AI assets](ai-asset-direction.md)).
+
+## Worked mini-example (Daleel Home Care)
+
+Budget goal: eight technician portraits and six 12-second clips.
+Plan: one half-day at the Abu Dhabi depot; real technicians as talent
+with signed consent forms; one camera, one sound recordist; shot list ties each
+clip to a service. Spend rises on sound and light, not on set.
+Outputs: 9:16 and 4:5 from one frame set.
+
+## Failure modes
+
+- Paying for a set the cutdown never shows. Detect: map each shot to
+  an output before the day.
+- No usage rights in the quote. Detect: no media or term line.

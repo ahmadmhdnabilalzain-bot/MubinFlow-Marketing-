@@ -1,0 +1,96 @@
+# Running an agency of AI agents
+
+Verified: 2026-12-06
+
+Use when setting human oversight, release levels, disclosure to clients
+or accountability for errors. This agency's staff are AI agents under
+human accountability; the owner of the business holds the final
+responsibility.
+
+## Principles
+
+1. A named human is accountable for every client-facing output. NIST's
+   framework says accountability presupposes transparency and that human
+   oversight processes should be defined, assessed and documented [S26].
+2. The release level is earned per client and per task type, and can
+   be reduced in one step.
+3. Tell clients how AI is used before they sign and in every report.
+4. Log every approval; an item without an approval record does not
+   count as approved.
+
+## Release levels
+
+Set by the client's switch; the default is level 1. The levels follow
+the agency's hand-off standard (`docs/standards/hand-offs.md`).
+
+- Level 0: agents draft only; a person does everything that leaves the
+  agency.
+- Level 1: agents prepare and sign off; a person makes every release.
+  Standing releases are allowed for flows and calendars a person signed.
+- Level 2: agents act alone inside standing releases, each with limits,
+  an owner and an end date.
+
+Rules: new clients start at 0 for 30 days. Regulated sectors (health,
+finance, tax, legal, property) stay at 0 or 1 for all claims. Move up a
+level only after 60 days with first-time approval of 85% or more and no
+reportable error; drop a level after any published error that reaches
+the public. [judgment]
+
+Never automatic at any level: spend above a limit, a price or contract
+term, a reply to a complaint or to a medical, legal or financial
+question, an advert in a regulated sector without the client's approval
+on record, a change to consent records, deletion of data or accounts.
+
+## What to tell the client
+
+In the proposal and in each monthly report: which outputs are produced
+by AI agents, which human reviews them, what the release level is, and
+that the client may ask for a human-only route on any item. A clause in
+the proposal template carries it ([anatomy](
+proposal-and-sow-anatomy.md)).
+
+## Labelling AI content
+
+- Meta labels ads made or significantly edited with its generative
+  tools with an "AI info" label [S54]. Google allows AI labels in ad
+  creatives and says a label does not by itself guarantee compliance
+  with any rule [S55]. YouTube requires creators to disclose realistic
+  AI-generated or altered content [S56]. Read the live page before each
+  launch; keep page and date in the approval record.
+- The EU AI Act's Article 50 transparency duties apply from 2 August
+  2026; relevant to any client who markets into the EU [S23].
+- Platform wording changes often; the Creative Director checks the live
+  page before each launch for a new client or format.
+
+## Personal data
+
+The UAE data protection law (Federal Decree-Law 45 of 2021) requires
+consent for processing, with exceptions, and gives people a right to
+object to automated decisions, with exceptions [S24]. The rules, and
+what to do about them, are in the [compliance](../../compliance/SKILL.md)
+pack, file on data protection. Do not feed customer lists into tools
+without the client's written permission and a data-processing term in
+the contract. The UAE's AI Charter stresses human oversight and
+accountability [S25].
+
+## Accountability for errors
+
+1. Drop that client to level 0 at once.
+2. Tell the client the same day: what happened, what is fixed.
+3. Correct the public item; keep the record.
+4. Review the last 30 days of that agent's output for the same fault.
+5. Root-cause note within 14 days; change the prompt, rule or gate.
+The agency, not the tool, owns the error in front of the client.
+
+## Failure modes
+
+- Rubber-stamping: humans approve without reading. Detect: approval
+  times under 30 seconds; no edits across 20 items.
+- Silent model changes: output changes after an update. Detect: weekly
+  sample against a fixed test set; first-time approval rate.
+- Data leakage: client data pasted into the wrong tool. Detect: audit
+  the tool list quarterly.
+- Over-claiming: "AI-powered" in sales material beyond what is done.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.

@@ -1,0 +1,94 @@
+# UAE: what changes for the email, CRM and automation role
+
+Verified: 2026-12-06. Shared facts on people, calendar and buying
+behaviour live in [uae-market](../uae-market/SKILL.md); law lives in
+[compliance](../compliance/SKILL.md). This file keeps the consequences
+for this craft.
+
+## Channel mix
+
+- WhatsApp is the first channel most UAE consumers answer on
+  [judgment]; no national figure was confirmed on a page opened for this
+  pack, so state none to clients. Treat WhatsApp as the conversation and
+  booking channel, email as the receipt, long-form and B2B channel, SMS
+  as the reach and reminder fallback.
+- Many small clients run on one dispatcher's WhatsApp (Daleel) or
+  reception phone (Sahaab). Build for hand-over to that person first.
+
+## Language and direction
+
+- Offer Arabic and English by stated preference. Build separate
+  versions; Arabic is right-to-left with its own subject line and test
+  render; see [email design](frameworks/email-design.md).
+- Urdu and Hindi customers exist (Daleel): WhatsApp replies may need
+  those languages; keep a human for them.
+- Names: store given and family names in separate fields; never infer
+  nationality or gender from a name.
+
+## Calendar
+
+- The federal government week runs Monday to Thursday with a half day on
+  Friday (7:30 to 12:00); the weekend is Saturday and Sunday [S60].
+  Sharjah's government works four days, and most private companies close
+  only on Sundays, others on Saturday and Sunday: ask the client which
+  days customers are reachable. See the working-week file of the
+  [uae-market](../uae-market/SKILL.md) pack.
+- Ramadan 2027 begins about Mon 8 Feb 2027 and Eid al-Fitr falls on Tue
+  9 or Wed 10 Mar; every date is an astronomical estimate until
+  announced [S23]. The dates live in the
+  [uae-market](../uae-market/SKILL.md) pack (calendar files). Plan
+  sends with evening-heavy engagement (after iftar to late evening);
+  adjust copy tone; avoid daytime food imagery in consumer sends.
+  [judgment]
+- Gifting peaks before Eid and in December (Rimal): start flows 3 weeks
+  early; set delivery cut-off dates in the copy.
+- Salary and payday timing near month end lifts consumer response; test
+  per client. [judgment]
+- Summer: demand drops as residents travel; AC services peak instead
+  (Daleel). Capacity limits can require slowing sends.
+
+## SMS and calls
+
+- The rules for marketing SMS, calls and social-app messages sit in the
+  compliance pack's electronic marketing file (consent, sender names,
+  the Do Not Call register, the windows). Working rule here: promotional
+  SMS and WhatsApp between 09:00 and 18:00 Gulf time until a person
+  confirms otherwise [judgment]; screen every promotional list against
+  the register. Gateways add their own sender registration steps [S66].
+- Details and the playbook: [SMS](playbooks/sms-marketing.md).
+
+## Data and consent
+
+- The federal personal-data law is in force; as at 2026-11-25 a law
+  firm reports its executive regulations are still unpublished, so
+  re-check before advising on deadlines [S18][S19]. The detail lives in
+  the compliance pack's data-protection file
+  ([compliance](../compliance/SKILL.md)). DIFC and ADGM clients follow
+  their own regimes [S19].
+- Do not store health or tax details in marketing tools; keep them in
+  the client's regulated systems. Sector rules (healthcare advertising
+  approval) come from [compliance](../compliance/SKILL.md).
+- Hosting: a Zoho data centre exists in the UAE; check region before
+  creating the account [S33].
+
+## WhatsApp specifics
+
+- The UAE is a named market on Meta's rate card and AED is a billing
+  currency [S10]; read the current rate file each quarter.
+- Click-to-WhatsApp ads are common; replies open a free window of up to
+  seven days [S10].
+
+## Etiquette
+
+- Greetings: "Dear Mr or Ms" or first name by client style; Arabic
+  formal greetings for older or senior contacts. Eid and Ramadan
+  greetings are welcome; keep them free of offers unless the client
+  intends them. [judgment]
+- Renewal and reminder customs: reminders by WhatsApp from a known
+  number with a named person are welcomed; automated cold-sounding
+  notices lose the relationship. [judgment]
+- Prayer times: avoid scheduling consumer pushes at the Friday
+  congregational prayer window. [judgment]
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.

@@ -1,0 +1,71 @@
+# Verification: graphic-designer pack
+
+## What was built
+
+A role pack at `skills/graphic-designer/`: router, ten playbooks, seventeen
+frameworks, one template, two checklists, four worked examples, and the
+UAE, tools and sources files. Evals at `evals/graphic-designer/` with nine
+scenarios and a rubric.
+
+## Coverage map
+
+- Social post and carousel: `playbooks/social-carousel.md`.
+- Paid ads and variation sets: `playbooks/paid-ads.md`,
+  `frameworks/variations.md`.
+- Display banners: `playbooks/banners.md`.
+- Logo and identity: `playbooks/logo-identity.md`.
+- Brand template system: `playbooks/template-system.md`,
+  `frameworks/tokens.md`.
+- Landing page and web visuals: `playbooks/web-visuals.md`,
+  `frameworks/dev-handoff.md`.
+- Bilingual layouts and Arabic typography: `playbooks/bilingual.md`,
+  `frameworks/arabic-type.md`, `uae.md`.
+- AI images: `playbooks/ai-images.md`, `frameworks/licensing.md`.
+- Export, naming, hand-off: `playbooks/export-handoff.md`,
+  `frameworks/naming.md`, `frameworks/formats.md`.
+- Self-check: `playbooks/self-check.md`, `checklists/`.
+- Hierarchy, grids, spacing: `frameworks/hierarchy.md`.
+- Typography and colour: `frameworks/type.md`, `frameworks/colour.md`.
+- Small screens and text in images: `frameworks/small-screen.md`,
+  `frameworks/text-in-images.md`.
+- Print: `frameworks/print.md`.
+- Accessibility: `frameworks/accessibility.md`.
+- Polished vs creator style: `frameworks/register.md`.
+- Data and charts: `frameworks/data-charts.md`.
+- Photography and retouching: `frameworks/photo.md`.
+- Licensing of stock and fonts: `frameworks/licensing.md`.
+- Tools and APIs: `tools.md`.
+
+## Checks
+
+validate-pack: PASS. check-lines: PASS (all lines at most 80). The
+shared-pack links are deferred until those packs merge.
+
+## Alignment pass
+
+File names follow the measurement pack's creative file pattern. The
+template carries the hand-off header and the two closing sections. Page
+weights point to the web-developer pack; sizes to platform-specs; dates
+to uae-market. `## Acting alone` has four columns.
+
+## Final round
+
+The template holds its whole structure in one fenced block and the four
+examples carry its headings in order. Banner sizes and weights point to
+the platform-specs pack; the `doc` file format is in the naming framework.
+
+## Second pass
+
+All 63 researched sources are listed and cited. Four high-impact facts
+were re-opened directly: the Google Ads uploaded-ad limits (animation
+length, frame rate, ZIP size and file count), the Adobe Stock
+licence tiers, and the web.dev Largest Contentful Paint threshold.
+
+## What remains
+
+- A few tool facts carry `[unverified]` and need a reading of the live
+  page.
+- Shutterstock and Midjourney terms, the UAE position on AI
+  disclosure and on imagery of rulers were not confirmed.
+- Printer specs from a second UAE printer were not found.
+- The shared packs linked from this pack are not yet merged.

@@ -1,0 +1,445 @@
+{
+  "_from": "skills/seo-specialist/examples/sahaab-keyword-map.md",
+  "envelope": {
+    "artifact": "keyword-map",
+    "client": "Sahaab Skin Clinic",
+    "version": 1,
+    "date": "2026-12-06",
+    "author": "seo-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "research-dossier",
+        "version": 1
+      },
+      {
+        "artifact": "marketing-strategy",
+        "version": 1
+      },
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "performance-lead",
+      "date": "2026-12-08"
+    },
+    "openItems": [
+      {
+        "item": "Regulator approval for claim pages",
+        "owner": {
+          "person": "Faisal, operations manager"
+        },
+        "due": "2026-12-20"
+      },
+      {
+        "item": "Arabic brand spelling confirmed",
+        "owner": {
+          "person": "Faisal, operations manager"
+        },
+        "due": "2026-12-15"
+      },
+      {
+        "item": "Doctor check of every page",
+        "owner": {
+          "person": "Dr Reem, medical director"
+        }
+      }
+    ],
+    "handOff": [
+      {
+        "to": "copywriter",
+        "next": "Briefs B-01 to B-05: C2, C4, C5, C6, C7",
+        "by": "2026-12-20"
+      },
+      {
+        "to": "ppc-specialist",
+        "next": "Skip C8 bids; compare C1, C2 ads with rank",
+        "by": "2026-12-22"
+      },
+      {
+        "to": "marketing-strategist",
+        "next": "Use C1 to C4 demand in the strategy",
+        "by": "2026-12-15"
+      }
+    ]
+  },
+  "body": {
+    "scopeAndMethod": {
+      "market": "Dubai, UAE",
+      "languages": [
+        "en",
+        "ar"
+      ],
+      "dataSources": [
+        {
+          "tool": "keyword tool",
+          "exportDate": "2026-12-03",
+          "note": "volumes illustrative",
+          "files": [
+            "kw-en-2026-12-03.csv",
+            "kw-ar-2026-12-03.csv"
+          ]
+        },
+        {
+          "tool": "Search Console",
+          "exportDate": "2026-11-30",
+          "note": "queries to date",
+          "files": []
+        }
+      ],
+      "sharedTopTenUrls": 4,
+      "excluded": [
+        {
+          "term": "injectables brand terms",
+          "reason": {
+            "$lines": [
+              "need the regulator's approval before any claim page, routed",
+              "to Dr Reem"
+            ]
+          }
+        },
+        {
+          "term": "outcome phrases",
+          "reason": "restricted claims under healthcare advertising rules"
+        }
+      ]
+    },
+    "clusters": {
+      "clusters": [
+        {
+          "id": "C1",
+          "headTerm": "laser hair removal dubai",
+          "language": "english",
+          "intent": "local",
+          "volume": {
+            "value": 2400,
+            "unit": "count"
+          }
+        },
+        {
+          "id": "C2",
+          "headTerm": "إزالة الشعر بالليزر في دبي",
+          "language": "arabic",
+          "intent": "local",
+          "volume": {
+            "value": 1100,
+            "unit": "count"
+          }
+        },
+        {
+          "id": "C3",
+          "headTerm": "acne treatment dubai",
+          "language": "english",
+          "intent": "commercial",
+          "volume": {
+            "value": 1500,
+            "unit": "count"
+          }
+        },
+        {
+          "id": "C4",
+          "headTerm": "pigmentation treatment dubai",
+          "language": "english",
+          "intent": "commercial",
+          "volume": {
+            "value": 1300,
+            "unit": "count"
+          }
+        },
+        {
+          "id": "C5",
+          "headTerm": "how many laser sessions",
+          "language": "english",
+          "intent": "informational",
+          "volume": {
+            "value": 1500,
+            "unit": "count"
+          }
+        },
+        {
+          "id": "C6",
+          "headTerm": "causes of pigmentation",
+          "language": "english",
+          "intent": "informational",
+          "volume": {
+            "value": 1200,
+            "unit": "count"
+          }
+        },
+        {
+          "id": "C7",
+          "headTerm": "does laser hair removal hurt",
+          "language": "english",
+          "intent": "informational",
+          "volume": {
+            "value": 1200,
+            "unit": "count"
+          }
+        },
+        {
+          "id": "C8",
+          "headTerm": "sahaab clinic",
+          "language": "both",
+          "intent": "navigational",
+          "volume": {
+            "value": 220,
+            "unit": "count"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "id": "C1",
+          "variants": [
+            {
+              "term": "laser hair removal jumeirah"
+            },
+            {
+              "term": "laser hair removal price"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "variants": [
+            {
+              "term": "ازالة الشعر بالليزر دبي",
+              "gloss": "the same, without hamza on the alef"
+            },
+            {
+              "term": "ليزر ازالة الشعر جميرا",
+              "gloss": "hair-removal laser, Jumeirah"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "variants": [
+            {
+              "term": "acne scar treatment dubai"
+            }
+          ]
+        },
+        {
+          "id": "C4",
+          "variants": [
+            {
+              "term": "melasma treatment dubai"
+            }
+          ]
+        },
+        {
+          "id": "C5",
+          "variants": [
+            {
+              "term": "laser hair removal sessions needed"
+            },
+            {
+              "term": "how long laser takes"
+            }
+          ]
+        },
+        {
+          "id": "C6",
+          "variants": [
+            {
+              "term": "why pigmentation happens"
+            },
+            {
+              "term": "dark spots causes"
+            }
+          ]
+        },
+        {
+          "id": "C7",
+          "variants": [
+            {
+              "term": "laser hair removal pain"
+            },
+            {
+              "term": "is laser painful"
+            }
+          ]
+        },
+        {
+          "id": "C8",
+          "variants": [
+            {
+              "term": "سحاب",
+              "gloss": "Sahaab, the clinic's name in Arabic script"
+            }
+          ]
+        }
+      ],
+      "difficulty": [
+        {
+          "id": "C1",
+          "value": 5,
+          "signal": "tool score",
+          "score": 38
+        },
+        {
+          "id": "C2",
+          "value": 5,
+          "signal": "tool score",
+          "score": 24
+        },
+        {
+          "id": "C3",
+          "value": 4,
+          "signal": "tool score",
+          "score": 41
+        },
+        {
+          "id": "C4",
+          "value": 4,
+          "signal": "tool score",
+          "score": 35
+        },
+        {
+          "id": "C5",
+          "value": 2,
+          "signal": "tool score",
+          "score": 30
+        },
+        {
+          "id": "C6",
+          "value": 2,
+          "signal": "tool score",
+          "score": 33
+        },
+        {
+          "id": "C7",
+          "value": 2,
+          "signal": "tool score",
+          "score": 28
+        },
+        {
+          "id": "C8",
+          "value": 3,
+          "signal": "none",
+          "score": {
+            "notApplicable": "brand term"
+          }
+        }
+      ],
+      "targets": [
+        {
+          "id": "C1",
+          "targetUrl": "/en/laser-hair-removal/",
+          "action": "optimise"
+        },
+        {
+          "id": "C2",
+          "targetUrl": "/ar/laser-hair-removal/",
+          "action": "create"
+        },
+        {
+          "id": "C3",
+          "targetUrl": "/en/acne-treatment/",
+          "action": "optimise"
+        },
+        {
+          "id": "C4",
+          "targetUrl": "/en/pigmentation/",
+          "action": "create"
+        },
+        {
+          "id": "C5",
+          "targetUrl": "/en/guides/laser-sessions-needed/",
+          "action": "create"
+        },
+        {
+          "id": "C6",
+          "targetUrl": "/en/guides/causes-of-pigmentation/",
+          "action": "create"
+        },
+        {
+          "id": "C7",
+          "targetUrl": "/en/guides/does-laser-hurt/",
+          "action": "create"
+        },
+        {
+          "id": "C8",
+          "targetUrl": "/",
+          "action": "leave"
+        }
+      ],
+      "results": [
+        {
+          "id": "C1",
+          "resultsPage": "map pack, six clinic pages",
+          "positionNow": 14,
+          "trend": "flat"
+        },
+        {
+          "id": "C2",
+          "resultsPage": "map pack, directories",
+          "positionNow": "none",
+          "trend": "up"
+        },
+        {
+          "id": "C3",
+          "resultsPage": "service pages, two guides",
+          "positionNow": 22,
+          "trend": "flat"
+        },
+        {
+          "id": "C4",
+          "resultsPage": "service pages, a video",
+          "positionNow": "none",
+          "trend": "up"
+        },
+        {
+          "id": "C5",
+          "resultsPage": "guides, an answer box",
+          "positionNow": "none",
+          "trend": "flat"
+        },
+        {
+          "id": "C6",
+          "resultsPage": "guides, an answer box",
+          "positionNow": "none",
+          "trend": "flat"
+        },
+        {
+          "id": "C7",
+          "resultsPage": "guides, forum threads",
+          "positionNow": "none",
+          "trend": "flat"
+        },
+        {
+          "id": "C8",
+          "resultsPage": "brand results",
+          "positionNow": 1,
+          "trend": "up"
+        }
+      ]
+    },
+    "cannibalisation": [
+      {
+        "urlA": "/en/services/",
+        "urlB": "/en/laser-hair-removal/",
+        "winner": "URL B",
+        "action": "Retitle URL A"
+      }
+    ],
+    "notPursued": [
+      {
+        "clusterOrTerm": "dermatologist near me",
+        "reason": "Handled by the Business Profile, not a page"
+      },
+      {
+        "clusterOrTerm": "prescription product terms",
+        "reason": "No compliant content"
+      },
+      {
+        "clusterOrTerm": "booking-form phrases",
+        "reason": "No volume"
+      }
+    ]
+  }
+}

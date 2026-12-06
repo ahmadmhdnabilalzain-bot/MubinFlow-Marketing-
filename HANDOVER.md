@@ -1,0 +1,462 @@
+# Handover
+
+## START HERE
+
+- This repository holds an AI marketing agency for UAE businesses: 18
+  agents, each with a senior-level knowledge pack, an org chart, a
+  client workflow, and the core of a self-serve product. It will link
+  into the MubinFlow platform as the "Social media and digital
+  marketing" module group.
+- A new lead reads, in this order: `CLAUDE.md`; this file ("Next
+  step" at the end is the current state);
+  `docs/handover/2026-12-06-session-summary.md` (the conversation so
+  far, the owner's turn on media, what is in flight);
+  `LEDGER.md` (every owner decision; later sections override
+  earlier ones; 4ab to 4af are the newest);
+  `docs/briefs/s3-media-in-flight.md`.
+- The integration branch is `claude/zen-fermi-i987q2`. `main` holds
+  only the first commit. No pull request is opened unless the owner
+  says "open the pull request".
+- The way of working is in `CLAUDE.md`: a lead session plans, briefs,
+  monitors, reviews and merges; Sonnet 5.5 sub-sessions build.
+- A new account cannot reach the old account's sub-sessions: their
+  work is on their branches; see the summary for what to check.
+
+## What this project is
+
+The owner's direction of 2026-12-06 is kept word for word in
+`docs/direction/2026-12-06-owner-direction.md`. In short: ten service
+areas to master, 17 roles at senior level, a pipeline of 13 agents, and
+an org chart that says who signs off what. The machine-readable form is
+in `org/org.json` and `org/artifacts.json`.
+
+## Current state (2026-12-06)
+
+Stages 1 and 2 of four are built and accepted: the knowledge, and
+the agents and workflow on paper. Stage 3 (the runtime) is next.
+
+- All 25 knowledge packs are merged: 17 role packs and 8 shared packs,
+  about 900 files. Each was examined by an independent reviewer (an
+  exam taken by a fresh agent holding only the pack, a sample of
+  sources opened, coverage against the brief), fixed by the session
+  that built it, re-checked by the lead and merged. One pack
+  (`industry-playbooks`) was rewritten after its first review and
+  reviewed again.
+- The packs were then aligned to `docs/standards/hand-offs.md`: one
+  meaning for sign-off, review, client approval, release and standing
+  release; one header for every hand-off document; one home for each
+  kind of fact; break-even on contribution. Every check passes:
+  `node tools/validate-pack.mjs --all`, `node tools/check-org.mjs`,
+  `node tools/check-lines.mjs`, 209 tool tests.
+- A final cross-pack check of the finished tree found a last set of
+  small disagreements and one larger gap: worked examples that did not
+  follow their own templates. The standard (now version 6) makes a
+  template and its examples one contract, and the checker enforces
+  the structure. Every pack's writer made its pack pass: all 25 packs
+  are merged and `npm run check` passes.
+- Stage 2 (agents and workflow) is complete; its unit list and
+  status are in
+  `docs/superpowers/plans/2026-12-06-plan-2-agents-and-workflow.md`.
+  Merged and passing `npm run check`: a schema for each of the 53
+  hand-off documents (`packages/contract/`), tested on the pack's own
+  worked example; the release policy and the order of work as data
+  (`org/lifecycle/`, `org/release-policy/`) and as generated
+  constants; the inputs of the seven tools an agent may call; the
+  workflow rules as pure, property-tested functions
+  (`packages/engine/src/marketing/`), reviewed independently; one
+  operating protocol (`protocol/`) and 17 generated agent files
+  (`agents/<id>/agent.md`), with a model per agent in
+  `org/runtime.json`.
+- The schemas exposed 881 places where a worked example left out
+  something its own template asks for. Each went back to the pack
+  that owns the example; none is left, and
+  `packages/contract/tests/fixtures/marketing/<id>.patches.json` is
+  an empty list for every document.
+- The proof: `packages/engine/tests/marketing/walkthrough.test.ts`
+  takes an invented client through all 53 documents in the order of
+  work, at release level 1 (regulated sector) and level 2, 129 moves
+  each, parsing the document after every move, and shows that a
+  skipped signer, a skipped client approval, a missing prerequisite
+  and an outside reviewer are each refused. `node tools/check-org.mjs`
+  fails when a document lacks its template, example, schema or
+  fixture, when an agent lacks its pack, definition or model, or when
+  a fixture is patched. `docs/link/mubinflow.md` says where each file
+  goes in the main product and what stage 3 must build.
+- Each unit that decides something for a client was read by an
+  independent session: the workflow rules once, the protocol and
+  agent files twice. Their findings and the fixes are in
+  `docs/briefs/s2-e2-review-fixes.md`, `s2-f2-review-fixes.md` and
+  `s2-f3-second-review.md`.
+- Not started: the runtime and its link to MubinFlow (stage 3),
+  evaluation runs and an end-to-end dry run (stage 4).
+
+Pack status is in the unit list of plan 1; stage 2 units are in
+plan 2.
+
+## Run it
+
+```
+node tools/check-lines.mjs
+node tools/validate-pack.mjs skills/<pack-id>
+node tools/validate-pack.mjs --all
+node --test tools/*.test.mjs
+npm run check
+```
+
+Node 22 or later and pnpm 10.28.0; `pnpm install --frozen-lockfile`
+before the TypeScript checks. `npm run gen` rebuilds the generated
+files of `packages/contract/src/` from `org/`.
+
+## Where things are
+
+- `skills/<pack-id>/`: a knowledge pack. `SKILL.md` is its router.
+- `evals/<pack-id>/`: the tests an agent takes on that pack.
+- `org/org.json`: roster, reporting lines, pipeline order, stages.
+- `org/artifacts.json`: every hand-off document, its maker and signer.
+- `org/packs.json`: what each pack must contain; the checker reads it.
+- `docs/standards/`: the pack standard, the hand-off and release
+  rules, and the fixture clients.
+- `docs/briefs/`: one brief per pack, and how to start a sub-session.
+- `docs/verification/`: one note per finished pack.
+- `org/lifecycle/`, `org/release-policy/`: the order of work and who
+  may do what at each release level.
+- `packages/contract/`: a schema for each hand-off document, the
+  shared frame, the tool inputs; generated constants from `org/`.
+- `packages/engine/`: the workflow rules.
+- `protocol/`, `agents/`: the operating protocol and the generated
+  agent files.
+- `tools/`: the checkers, the generators and their tests.
+
+## How to start or resume a sub-session
+
+See `docs/briefs/README.md` for the exact call and the kickoff message.
+
+## Known limits and open questions
+
+- Islamic calendar dates for 2027 in the packs are estimates until
+  announced.
+- Legal content is guidance for marketers; nothing here is legal
+  advice, and no file claims compliance.
+- No agent yet runs for a real client: connections to social, ad and
+  messaging accounts are stage 3 and need the owner's accounts.
+- The exam each reviewer runs uses scenarios written by the pack's own
+  author, so a high score shows a pack answers its own tests. Later
+  reviewers add questions of their own; stage 4 needs scenarios written
+  independently of every pack.
+- Arabic wording in the packs has had no native review.
+- Some official pages refuse automated reading; facts that rest on
+  them are tagged `[unverified]` in the packs and need a person with a
+  browser.
+
+- Nothing here has run against a model or the hosted agent platform:
+  the agent files follow its documented format, but its deploy tool
+  has not been run on them.
+- The rules assume things only a runtime can do (store whether a
+  strategy is major, keep a person's release queue, deliver an
+  escalation as a task): `docs/link/mubinflow.md` lists them.
+- The shape files tell an agent the fields of a document but not the
+  rules across fields (rows that must add up); the host's refusal
+  names those.
+- Every agent may search and read the web. The protocol forbids
+  putting a client's facts in a query; stage 3 should decide whether
+  to limit the sites.
+
+## Next step
+
+Stage 3, part 3A (the core, with no network) is on this branch and
+`npm run check` exits 0: contract 2592 tests, engine 1484, marketing
+1004, engine 1545 and marketing 1104 since W1 and T9; studio 633,
+runner 30, host-file 45, 3D 30, tools 422, 29 packs.
+
+- **In hand under the new lead (since 2026-12-06, `LEDGER.md` 4ag
+  and 4ah).** Five units, each a Sonnet sub-session or agent on its
+  own branch and its own files; a unit is merged here only after
+  the lead has read its diff, re-run its checks and, for media,
+  looked at its frames:
+  - E7 is MERGED: the full check could fail with the random seed
+    of one engine property test; lookups by a document's own keys,
+    and a fixed list of names in every fuzz test.
+  - P1 is MERGED: families as folders
+    (`packages/studio/src/families`); joins, camera moves and
+    finish steps as scene-level kinds; SVG nodes; the catalogue as
+    its own generated skill, `skills/studio-catalogue`
+    (`docs/briefs/s3-p1-studio-plumbing.md`; the guide is
+    `packages/studio/ADDING-A-FAMILY.md`).
+  - I1 is MERGED: six shared skills and a bridge of our own under
+    `skills/external`, attached to the media agents by
+    `org/external-skills.json`, checked by `npm run ext`
+    (`docs/briefs/s3-i1-shared-skills.md`,
+    `docs/standards/external-skills.md`).
+  - F7a is MERGED: the motion core in `packages/studio/src/core`
+    (curves, exact springs, stagger, settle, timeline, level
+    guard), not yet wired into components. F7b is MERGED: the
+    sound engine in `packages/studio/src/sound` (cues made here,
+    placement, a mix plan with ducking, beat grid and finder, a
+    bed), measured and not yet heard by anyone, not yet wired
+    (`docs/briefs/s3-f7-core-and-sound.md`).
+  - SC1 is MERGED: a scene route beside the component route, for
+    a page an agent wrote, in `packages/studio/src/scenes`, with
+    the kit in `packages/studio/kit`
+    (`docs/briefs/s3-sc1-scene-route.md`, `LEDGER.md` 4ak).
+  - S2b is MERGED: framing, sets, light rigs, a panel for
+    screens, contact shadow, a heap
+    (`docs/briefs/s3-s2b-three-d-look.md`). Its frames read as
+    rendered; nothing has judged them against leading brands.
+  - RUNNING since owner direction 36 (`LEDGER.md` 4ao), each a
+    Sonnet sub-session on its own branch: the six effect families
+    (`claude/s3-fam-type`, `-joins`, `-camera`, `-picture`,
+    `-finish`, `-graphics`; `docs/briefs/
+    s3-fam-effect-families.md`); `claude/s3-y-sp` render speed and
+    a text check, `-sd` sound in the film, `-par` several pieces at
+    once, `-ex` "let the expert decide", `-pl` plan sized by budget
+    (`docs/briefs/s3-y-speed-sound-and-decisions.md`);
+    `claude/s3-hk`, the case for attention as a must-pass item
+    (`docs/briefs/s3-hk-attention-gate.md`); `claude/s3-ar2`, the
+    Arabic editor reviews only documents whose row lists it.
+  - MERGED since (the lead's joined check exits 0): SD (a made
+    sound kit mixed into scenes and compositions; nobody has heard
+    it), PAR (the walk runs up to four independent steps side by
+    side; the driver can run until a person is needed), AR2, PL
+    (plan sizing from budget and days read through `intake_read`
+    part `sizing`, a calendar over size refused at submit, "not
+    set" in the proposal, an intake sorter with a model-backed
+    form in the runner).
+  - MERGED after the lead's joined tests (every package passes):
+    RV (a returned document is revised as the next version, with
+    the reviewers' words in the task; two timing tests made
+    steady), EX ("let the expert decide" as the product's own
+    rule), PW (the driver passes the sorter, the sizing with the
+    days asked, the expert's choice and a 60 second lease).
+  - The owner's test (`LEDGER.md` 4at) is being built: units
+    AS1, AS2, AS3a-c (`docs/briefs/
+    s4-as-the-agency-recommends.md`). No content is generated
+    before it; the client run stops when the plan waits.
+  - Also RUNNING: ED (an editor's bench; `LEDGER.md` 4au, 4av),
+    scout SF (editing software an agent can drive), GM's
+    additions, EV. To brief once the roster's data is quiet: six
+    new agents (4av), a tool for paid generation (GM's report).
+  - Earlier line, kept for the record: EX
+    (`claude/s3-y-ex`), the finish and camera families.
+  - The first run for a named client (kept outside the repository)
+    reached a signed client brief, access checklist and research
+    dossier, then stopped on a second fault: after a signer
+    returns a document the maker's task names the old version and
+    the host wants the next. Unit RV (`claude/s3-rv`) fixes it;
+    unit PW (`claude/s3-pw`) wires the driver to the sorter, the
+    sizing, "let the expert decide" and a longer lease.
+  - The plan for the owner's aim (`LEDGER.md` 4ap) is
+    `docs/plan/stronger-than-any-agency.md`. RUNNING for it: four
+    scouts (`claude/s4-scout-sa`, `-sb`, `-sc`, `-sd`;
+    `docs/briefs/s4-scouts-stronger-than-any-agency.md`).
+  - All four scouts' notes are MERGED under `docs/research/`
+    (`s4-sa.md`, `s4-sa-automation-tools.md`, `s4-sb.md`,
+    `s4-sc.md`, `s4-sc-calendar-and-port.md`, `s4-sd.md`,
+    `s4-sd-pieces.md`). Still coming: `s4-sb-leaders.md` (the
+    terms of the highest-ranked models; `LEDGER.md` 4ar) and an
+    owner's checklist with letters to vendors from scout SA
+    (`docs/owner/`). The owner has been asked once for: the first
+    sectors, monthly ceilings, and to start Meta's verification.
+    RUNNING too: `claude/s4-cal`, the Emirates calendar completed
+    (`docs/briefs/s4-cal-uae-calendar.md`). RUNNING for the
+    plan's later phases:
+    `claude/s4-ev`, the agents' tests run for real
+    (`docs/briefs/s4-ev-live-evals.md`); `claude/s4-gm`, made
+    pictures, film, voice and music behind the Media port, with
+    nothing bought (`docs/briefs/s4-gm-made-media.md`).
+  - MERGED after the lead's joined tests (every package passes):
+    HK with HV (the case for attention written once in the
+    creative brief, machine rules, a failed field can only be
+    declined, the viewer's report read by reference, a hold when
+    the viewer faults the first frame, the creative director
+    reviews the calendar and the social media manager each
+    design), GM (`packages/media-gen`: made pictures, film, voice
+    and music behind the Media port, the model a setting; nothing
+    bought, no live call), EV (`packages/eval-run`: the agents'
+    tests run for real; scores stay outside the repository).
+  - NOT merged: the families with render speed
+    (`claude/s3-join-fam`: a draft rendered twice gave two files
+    on the lead's machine; back with its worker). Reported and
+    waiting for the lead's join: AS1 with the three pack parts
+    (`claude/s4-as1`), RD (`claude/s4-rd`, second round). In
+    hand: AS2 (`site_look`, rivals' sites, sign-in walls), AB
+    (`claude/s3-ab`: the Arabic brand sheet is never started, a
+    step must wait for its needs, an escalation must reach its
+    agent), ED, WA (a viewer that watches and hears).
+  - Owner's rulings since: 4ax (the five leaders of the field in
+    the city are the standard for rivals), 4ay, 4az (the client's
+    part is the set-up only; full control by the platforms' own
+    interfaces, no scheduling service as the main route).
+  - Earlier line, kept for the record: HK was read by an
+    independent reader and was not merged at that time. Its
+    second round runs in two parts
+    (`docs/briefs/s3-hk2-the-case-written-once.md`): part A on
+    `claude/s3-hk`, part B on `claude/s3-hv`; A merges B at the
+    end.
+  - The five families that are done and the speed unit are being
+    joined by the speed worker on `claude/s3-join-fam` (its tests
+    used the withdrawn plate); the picture family is finishing.
+  - Still to brief: the Arabic editor added to the rows of
+    seo-change-set, landing-page-build and campaign-build; a
+    finish pass under the text layer (the finish worker's plan);
+    field limits that cost agents retries (60 and 300 characters).
+  - Q2 is MERGED: the route rule corrected to 4ae in the quality
+    bar, the `motion-design` and `media-generation` packs and their
+    tests (`docs/briefs/s3-q2-route-rule.md`).
+  - R2 is MERGED: the real runner, `packages/runner`, each agent
+    run from its own file with only the product's packs and tools
+    (`docs/briefs/s3-r2-runner.md`); three live runs on a fixture
+    client were reported by its worker. Known: one engine property
+    test (`proof-e4`, two keyed production plans) fails on a rare
+    seed; the seed is with W1. The owner asked for proof of
+    the module's own work (`LEDGER.md` 4aj): after R2 come the
+    media adapter on the studio, a viewer, a lasting store, a
+    driver and the page that shows a run. The client's piece is
+    made by the module, never by the lead.
+  - The path of one piece (`LEDGER.md` 4al). W1 is MERGED: a
+    calendar slot starts the documents its kind needs; a slot that
+    does not read starts nothing
+    (`docs/briefs/s3-w1-per-piece-path.md`). T9 is MERGED: ten
+    tools, with `intake_read` and `media_render`, the cite check,
+    the hold when the viewer did not answer
+    (`docs/briefs/s3-t9-tools-and-media-step.md`). Each was read
+    by an independent session and its findings fixed. Open: no
+    classifier screens the meaning of intake text; the product has
+    no "let the expert decide" choice for a client's approvals. A2 is
+    MERGED: store, files and audit on disk, `packages/host-file`
+    (`docs/briefs/s3-a2-host-on-disk.md`). W1 and T9 are read by
+    an independent session before they are merged. XB is
+    MERGED: a viewer that sees frames and cannot hear,
+    `packages/viewer-frames`. XA is MERGED: media on the studio,
+    `packages/media-studio`. XC is MERGED: the driver and the
+    page that shows a run, `packages/pilot` (`pilot run|page
+    <folder>`, decisions in `decisions.json` in the run folder)
+    (`docs/briefs/s3-x-adapters-and-driver.md`). AR1 is
+    MERGED after an independent read: the Arabic editor is offered
+    and can do a review on any document that carries Arabic; the
+    detector covers the rarer Arabic blocks; media files up to
+    256 MiB (`docs/briefs/s3-ar1-arabic-step-and-file-size.md`).
+    Open for a ruling: a signer may still sign off after a
+    reviewer, the Arabic editor included, asked for a change. Found by its live
+    proof: a document that carries Arabic is refused at sign-off
+    until the Arabic editor has reviewed it, yet no step is offered
+    to the editor unless the document lists that reviewer; and the
+    Files port's limit of 8 MiB is below a finished video. Still to
+    brief: the reader of intake files. The branch
+    `claude/s3-a2` once held an older unit of the same code,
+    merged long ago; it now carries the host on disk.
+  After P1 and F7a: the six other families, one worker each; a
+  faster render with a measuring pass for text; core and sound
+  wired into the composition. The soft plate behind text is
+  withdrawn (`LEDGER.md` 4ai): the families replace it.
+- In a fresh container the studio's rendered tests skip themselves
+  until `pnpm --filter @payroll/marketing-studio assets` has
+  fetched the fonts and test pictures; with them, 299 studio tests
+  pass. The 3D package's Blender tests skip until
+  `packages/studio/three-d/scripts/install-blender.sh` has run.
+- Owner's words: `docs/direction/` files 2 to 35. Rulings and the
+  lead's reading: `LEDGER.md` 4 to 4an. Later sections override
+  earlier ones; 4ab to 4an (the media bar, the studio, the public
+  repository, the new lead) are the newest.
+- Design: `docs/superpowers/specs/` (product, core, studio). Plan:
+  `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Briefs:
+  `docs/briefs/s3-*.md`. Facts: `docs/research/`.
+- **Merged, each after the lead re-ran its checks; the money and
+  consent rules also after an independent reader attacked them and
+  the findings were fixed:** the contract's records (C1 to C10);
+  the engine (scope, level, triggers, next steps, the status machine
+  with `show` and the Arabic reviewer, outward actions, standing
+  releases, the spend rule, due actions, content money, billing
+  rules, flag rules, worker rules, the Arabic comparison and ready
+  gate, the regulated flag); the ports and the in-memory host (M1);
+  the services: meter and billing (M5), the flagger (M3), the action
+  worker (M4), the tool host and orchestrator (M2a), the release
+  queue, plan approval and switches (M2b), sync (M6), intake (M7),
+  the Arabic check (M8).
+- **Not yet read a second time by an independent reader** (their
+  last rounds were merged on the lead's check alone): M2a round 3,
+  M2b rounds 3 and 4, M6 round 2, M8 rounds 2 and 3, M4 round 7.
+  Do that before part 3B.
+- **Known gaps, marked in the code** (`// contract: missing`,
+  `// engine: missing`, `// ports: missing`): which documents an
+  action class may send (data for `release_request`); what a
+  standing release states, read from the released documents; the
+  `plan` and `agent` conditions derived from a released plan; a
+  client's users as a Store collection (owners are found through
+  the switch record today); counting the tool host's platform
+  reads against a quota; healing a paid plan charge that has no
+  stored approval; platform results and invoices are records with
+  no reader yet.
+- **Media, changed by the owner on 2026-12-06** (`LEDGER.md` 4ab to
+  4ae): the two code-drawn samples were scored 2 out of 10 for the
+  craft of the render itself (weightless movement, flat shapes, no
+  blur, no depth). The bar for any piece: would the five leading
+  companies of the client's field in the world put it on their own
+  page. The tools must be inside the product, not in a developer's
+  session. In hand:
+  - S1, the studio pilot, `packages/studio`
+    (`docs/briefs/s3-s1-studio-pilot.md`): round 1 is MERGED
+    (compositions as data, 12 tested components, a renderer on a
+    headless browser and FFmpeg, a generated catalogue). Round 2
+    is MERGED too: each text clip draws its own soft plate, measured
+    on rendered frames over real photographs; a fact list; preroll;
+    an eased picture move; a clearance rule. Next for it: an end
+    card laid on a grid, depth in the picture move, a faster render
+    (about 2 s a frame now), real sound.
+  - S2, 3D and physics, is MERGED: `packages/studio/three-d`, a
+    package of its own (`docs/research/s3-three-d.md`, its
+    `GUIDE.md`, frames in `docs/research/s3-three-d-frames/`). A
+    shot is data; Blender (Cycles, a separate program) and Three.js
+    render it; Rapier gives both the same motion. Next for it: a
+    set and a styled surface, a heap with depth, framing by safe
+    zone, full-size sequences, liquids, and its output read by the
+    studio as footage. The outer studio test run leaves `three-d`
+    out (`packages/studio/vitest.config.ts`).
+  - T1, the toolbox proved by renders, is MERGED: `toolbox.md` and
+    the `tool-*.md` files of `motion-design` (HyperFrames with
+    anime.js, Remotion, canvas frameworks, Canvas, SVG, WebGL and
+    GLSL, Lottie and Rive, motion libraries, FFmpeg), each with
+    what makes its output look expensive or cheap, measured;
+    `docs/research/s3-toolbox.md`. Three files of the pack still
+    carry the withdrawn rule of 4ac (the opening of `SKILL.md`,
+    `code-or-generation.md`, `product-and-hook-frame.md`).
+  - The three briefs as given are in
+    `docs/briefs/s3-media-in-flight.md`.
+  - Done and merged: the open-source survey
+    (`docs/research/s3-studio-open-source*.md`: GSAP may not be
+    used in a paid product; Remotion needs a company licence, the
+    owner's decision), the effects study
+    (`docs/research/s3-studio-effects*.md`: 56 techniques in seven
+    families), two reference studies
+    (`docs/research/s3-reference-*.md`).
+  - After S1 is accepted: one worker per family of the effects
+    study, the core motion and sound family first.
+  - Still to correct to 4ae: `docs/standards/quality-bar.md`, the
+    `media-generation` route table and the `motion-design` opening
+    still say a product must come from real picture material.
+  - A comparison of the lead's installed media skills with the
+    packs found knowledge the packs lack (FFmpeg commands, shot
+    grammar, prompt craft per generating model, captions, sound
+    design): to be written into the packs in our own words.
+- **Client work stays out of this repository** (`LEDGER.md` 4af):
+  it is public until the app is finished. The lead keeps a named
+  client's material and pieces outside it.
+- The samples V0 and V1 stay on their branches (`claude/s3-v0`,
+  `claude/s3-v1`) and are not merged.
+- Then: part 3B (the host layer inside the main product) and the
+  adapters: connectors per platform, payments, media generation,
+  the viewer, the runner. These need the owner's accounts.
+- Waiting for the owner (the cautious form stands meanwhile): with
+  review off, is a finished video still shown to the client first
+  (today yes); a piece dropped after the client paid: replaced,
+  refunded or kept (today owed, the operator chooses); accounts in
+  the company's name (payment provider, ElevenLabs, Higgsfield with
+  "Exclude data from training", a Google AI account for the viewer,
+  a developer account per platform) with keys given only through
+  the secure form; the Remotion licence; the client terms' wording;
+  the product's name and domain; a native Gulf Arabic reader's pass
+  over the `arabic-editor` pack before a real client.
+- When merging units: `ports/collections.ts` and
+  `services/index.ts` are shared by every service; a conflict there
+  is resolved by keeping every unit's lines with one import of each
+  name. `agents/` and `skills/document-shapes/` are generated: on a
+  conflict take either side and run `npm run gen`.

@@ -1,0 +1,808 @@
+## S2
+- title: How Google interprets the robots.txt specification
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: robots.txt size limit, caching, error handling, supported fields
+## S3
+- title: Build and submit a sitemap
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: sitemap limits, lastmod, ignored fields
+## S4
+- title: What is URL canonicalization
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: canonical signals and mistakes
+## S5
+- title: HTTP status codes, network and DNS errors, and Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/http-network-errors
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: status code handling, redirect hops, soft 404
+## S6
+- title: Understand JavaScript SEO basics
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: rendering queue, links, JavaScript guidance
+## S8
+- title: Crawl budget management for large sites
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: who needs crawl budget management and how
+## S9
+- title: Pagination and incremental page loading
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: pagination guidance, rel next prev unused
+## S10
+- title: Managing faceted navigation URLs
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: faceted navigation guidance
+## S11
+- title: Tell Google about localized versions of your page
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/localized-versions
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: hreflang rules, codes, x-default
+## S12
+- title: Site moves with URL changes
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: migration redirects, change of address, redirect duration
+## S15
+- title: Googlebot overview
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/googlebot
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: crawl file size limits, verification
+## S16
+- title: Robots meta tag, data-nosnippet and X-Robots-Tag specifications
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: indexing and snippet directives
+## S17
+- title: Page indexing report
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/7440203
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: indexing statuses
+## S19
+- title: A deep dive into Search Console performance data filtering and limits
+- publisher: Google Search Central Blog
+- url: https://developers.google.com/search/blog/2022/10/performance-data-deep-dive
+- published: 2022-10-19
+- retrieved: 2026-12-06
+- tier: P
+- supports: row limits, anonymised queries
+## S22
+- title: Usage limits
+- publisher: Search Console API
+- url: https://developers.google.com/webmaster-tools/limits
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: API quotas
+## S24
+- title: Web Vitals
+- publisher: web.dev (Google Chrome team)
+- url: https://web.dev/articles/vitals
+- published: 2024-10-31
+- retrieved: 2026-12-06
+- tier: P
+- supports: Core Web Vitals metrics, good thresholds, 75th percentile
+## S25
+- title: Core Web Vitals report
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/9205520
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: good and poor thresholds, field data window
+## S26
+- title: Spam policies for Google web search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: 2026-11-23
+- retrieved: 2026-12-06
+- tier: P
+- supports: link spam, scaled content, doorways, site reputation policies
+## S27
+- title: Qualify your outbound links to Google
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+- published: 2025-12-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: rel sponsored, ugc and nofollow
+## S28
+- title: Creating helpful, reliable, people-first content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- published: 2026-10-05
+- retrieved: 2026-12-06
+- tier: P
+- supports: E-E-A-T, who how why, word count, freshness
+## S29
+- title: Using generative AI content on your website
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
+- published: 2026-12-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: AI-generated content guidance
+## S30
+- title: Optimizing your website for generative AI features on Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- published: 2026-12-02
+- retrieved: 2026-12-06
+- tier: P
+- supports: AI Overviews, no special markup, llms.txt
+## S31
+- title: Google Search ranking systems guide
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/ranking/ranking-systems-guide
+- published: 2026-12-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: active and retired ranking systems
+## S32
+- title: Google Search's core updates and your website
+- publisher: Google Search Central
+- url: https://developers.google.com/search/updates/core-updates
+- published: 2026-12-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: core update analysis guidance and recovery
+## S33
+- title: Google Search Status Dashboard: ranking history
+- publisher: Google
+- url: https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history
+- published: 2026-12-06
+- retrieved: 2026-12-06
+- tier: P
+- supports: core and spam update dates
+## S34
+- title: Influencing your title links in search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/title-link
+- published: 2025-12-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: title length and rewriting
+## S35
+- title: Control your snippets in search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/snippet
+- published: 2026-04-20
+- retrieved: 2026-12-06
+- tier: P
+- supports: meta description and snippet behaviour
+## S36
+- title: Latest documentation updates
+- publisher: Google Search Central
+- url: https://developers.google.com/search/updates
+- published: 2026-12-04
+- retrieved: 2026-12-06
+- tier: P
+- supports: FAQ and HowTo rich result removals, llms.txt
+## S37
+- title: Merchant listing structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
+- published: 2026-09-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: required product markup
+## S38
+- title: Guidelines for representing your business on Google
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3038177
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: profile name, category, service-area rules
+## S39
+- title: Contributed content policy
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/2622994
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: review incentive and gating rules
+## S40
+- title: Improve your local ranking on Google
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/7091
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: relevance, distance, prominence
+## S41
+- title: Managing multi-regional and multilingual sites
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ccTLD and URL structure for international sites
+## S42
+- title: Digital 2026: The United Arab Emirates
+- publisher: DataReportal (Kepios)
+- url: https://datareportal.com/reports/digital-2026-united-arab-emirates
+- published: 2025-11-05
+- retrieved: 2026-12-06
+- tier: S
+- supports: UAE internet users and penetration
+## S43
+- title: Search engine market share, United Arab Emirates
+- publisher: StatCounter Global Stats
+- url: https://gs.statcounter.com/search-engine-market-share/all/united-arab-emirates
+- published: 2026-11
+- retrieved: 2026-12-06
+- tier: S
+- supports: UAE search engine shares
+## S44
+- title: Google users less likely to click links when an AI summary appears
+- publisher: Pew Research Center
+- url: https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
+- published: 2025-07-22
+- retrieved: 2026-12-06
+- tier: S
+- supports: click rates with and without AI summaries
+## S45
+- title: CrUX API
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/crux/api
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: CrUX API quota and data window
+## S46
+- title: Introduction to robots.txt
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/robots/intro
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: robots.txt is not a way to keep pages out of results
+## S47
+- title: Dynamic rendering as a workaround
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/dynamic-rendering
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: status of dynamic rendering
+## S48
+- title: Site moves without URL changes
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/site-move-no-url-changes
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: host and CDN moves, DNS TTL
+## S49
+- title: URL structure best practices
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/url-structure
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: URL case, hyphens, parameters
+## S50
+- title: Performance report (Search results)
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/7576553
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: default period, metrics, preliminary data
+## S51
+- title: Export Search Console data using the API
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/12919192
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: API row cap per day per type
+## S52
+- title: URL Inspection API: index.inspect
+- publisher: Search Console API reference
+- url: https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: inspection covers the indexed version only
+## S53
+- title: Search Analytics: query
+- publisher: Search Console API reference
+- url: https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: rowLimit and dataState parameters
+## S54
+- title: Understanding page experience in Google Search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/page-experience
+- published: 2026-09-22
+- retrieved: 2026-12-06
+- tier: P
+- supports: no single page experience signal
+## S55
+- title: Google image SEO best practices
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/google-images
+- published: 2026-03-02
+- retrieved: 2026-12-06
+- tier: P
+- supports: image markup, formats, alt text
+## S56
+- title: Video SEO best practices
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/video
+- published: 2025-12-18
+- retrieved: 2026-12-06
+- tier: P
+- supports: video indexing requirements, watch pages
+## S57
+- title: Video sitemaps and alternatives
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/sitemaps/video-sitemaps
+- published: 2026-05-20
+- retrieved: 2026-12-06
+- tier: P
+- supports: video sitemap required tags
+## S58
+- title: Video (VideoObject) structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/video
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: VideoObject required properties
+## S59
+- title: General structured data guidelines
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+- published: 2026-07-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: structured data formats and rules
+## S60
+- title: Structured data markup that Google Search supports
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/search-gallery
+- published: 2026-10-16
+- retrieved: 2026-12-06
+- tier: P
+- supports: supported rich result features
+## S61
+- title: Introduction to Product structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/product
+- published: 2025-12-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: product snippets versus merchant listings
+## S62
+- title: Product snippet structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/product-snippet
+- published: 2026-09-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: product snippet required properties
+## S63
+- title: Local business structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/local-business
+- published: 2026-09-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: LocalBusiness required and recommended properties
+## S64
+- title: Organization structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/organization
+- published: 2026-09-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: Organization markup properties
+## S65
+- title: Breadcrumb structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: BreadcrumbList required properties
+## S66
+- title: Article structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/article
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Article recommended properties
+## S67
+- title: Interaction to Next Paint (INP)
+- publisher: web.dev
+- url: https://web.dev/articles/inp
+- published: 2025-09-02
+- retrieved: 2026-12-06
+- tier: P
+- supports: INP thresholds
+## S68
+- title: First Input Delay (FID)
+- publisher: web.dev
+- url: https://web.dev/articles/fid
+- published: 2024-10-06
+- retrieved: 2026-12-06
+- tier: P
+- supports: FID retired and replaced by INP
+## S69
+- title: Cumulative Layout Shift (CLS)
+- publisher: web.dev
+- url: https://web.dev/articles/cls
+- published: 2023-04-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: CLS thresholds
+## S70
+- title: Largest Contentful Paint (LCP)
+- publisher: web.dev
+- url: https://web.dev/articles/lcp
+- published: 2025-09-04
+- retrieved: 2026-12-06
+- tier: P
+- supports: LCP good threshold
+## S71
+- title: Basic setup, Business Profile APIs
+- publisher: Google for Developers
+- url: https://developers.google.com/my-business/content/basic-setup
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: API access by approval
+## S72
+- title: Usage limits, Business Profile APIs
+- publisher: Google for Developers
+- url: https://developers.google.com/my-business/content/limits
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: API query and edit limits
+## S73
+- title: .ae Domain Name Eligibility Policy (AEDA-POL-007) v1.0
+- publisher: .aeDA and TRA, copy hosted by CentralNic
+- url: https://centralnicdomains.com/ccTLDPolicies/AE/Domain%20Name%20Eligibility%20Policy.pdf
+- published: 2008-04-21
+- retrieved: 2026-12-06
+- tier: P
+- supports: 2008 text on unrestricted and restricted .ae zones
+## S74
+- title: IndexNow documentation
+- publisher: indexnow.org
+- url: https://www.indexnow.org/documentation
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: IndexNow submission limits
+## S75
+- title: Get started with IndexNow
+- publisher: Bing
+- url: https://www.bing.com/indexnow/getstarted
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: IndexNow use and no crawl guarantee
+## S76
+- title: Getting started with the Webmaster API
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/bingwebmaster/getting-started
+- published: 2022-10-13
+- retrieved: 2026-12-06
+- tier: P
+- supports: Bing Webmaster API formats
+## S77
+- title: Introducing AI Performance in Bing Webmaster Tools
+- publisher: Bing Webmaster Blog
+- url: https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview
+- published: 2026-02-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: Bing AI citation report
+## S78
+- title: Overview of OpenAI crawlers
+- publisher: OpenAI
+- url: https://developers.openai.com/api/docs/bots
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: OpenAI crawler roles and robots.txt control
+## S79
+- title: PageSpeed Insights API: get started
+- publisher: Google for Developers
+- url: https://developers.google.com/speed/docs/insights/v5/get-started
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: PageSpeed Insights lab and field data
+## S80
+- title: Quotas, Google Analytics Data API
+- publisher: Google for Developers
+- url: https://developers.google.com/analytics/devguides/reporting/data/v1/quotas
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: analytics reporting API token quotas
+## S81
+- title: Limits consumption
+- publisher: Ahrefs for Developers
+- url: https://docs.ahrefs.com/docs/api/reference/limits-consumption
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Ahrefs API unit cost per request
+## S82
+- title: About API v3
+- publisher: Ahrefs Help Center
+- url: https://help.ahrefs.com/en/articles/6559232-about-api-v3
+- published: 2026-09-23
+- retrieved: 2026-12-06
+- tier: P
+- supports: Ahrefs API plan requirements
+## S83
+- title: Semrush API introduction
+- publisher: Semrush Developers
+- url: https://developer.semrush.com/api/basics/introduction/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Semrush API access and reports
+## S84
+- title: Command line interface
+- publisher: Screaming Frog
+- url: https://www.screamingfrog.co.uk/guides/command-line/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: headless crawling and integration flags
+## S85
+- title: About language targeting
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722078
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Arabic as a supported language, language detection
+## S86
+- title: How Google Trends data works
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Trends sampling and relative scaling
+## S87
+- title: Why almost everything you knew about Google CTR is no longer valid
+- publisher: Sistrix
+- url: https://www.sistrix.com/blog/why-almost-everything-you-knew-about-google-ctr-is-no-longer-valid/
+- published: 2025-07
+- retrieved: 2026-12-06
+- tier: S
+- supports: click-through rate by position study
+## S88
+- title: Google CTR stats
+- publisher: Backlinko
+- url: https://backlinko.com/google-ctr-stats
+- published: 2025-04
+- retrieved: 2026-12-06
+- tier: S
+- supports: click-through rate by position study
+## S89
+- title: 2024 Zero-Click Search Study
+- publisher: SparkToro
+- url: https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/
+- published: 2024-07-02
+- retrieved: 2026-12-06
+- tier: S
+- supports: zero-click share 2024
+## S90
+- title: In 2026, less than one third of Google searches still send a click
+- publisher: SparkToro
+- url: https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/
+- published: 2026-06-09
+- retrieved: 2026-12-06
+- tier: S
+- supports: zero-click share 2026
+## S91
+- title: Update: AI Overviews reduce clicks by 58%
+- publisher: Ahrefs
+- url: https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/
+- published: 2026-02-04
+- retrieved: 2026-12-06
+- tier: S
+- supports: AI Overview click-through change
+## S92
+- title: AIO impact on Google CTR: September 2025 update
+- publisher: Seer Interactive
+- url: https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update
+- published: 2025-11-04
+- retrieved: 2026-12-06
+- tier: S
+- supports: AI Overview click-through study
+## S93
+- title: Performance report (Search), AI features counting
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/7042828
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: how AI Overview and AI Mode clicks are counted
+## S94
+- title: Insights report
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/16308503
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Insights report contents
+## S95
+- title: Designing a URL structure for ecommerce sites
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/ecommerce/designing-a-url-structure-for-ecommerce-sites
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: variant URLs and canonicals
+## S96
+- title: Free product listings
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/9199328
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: free listing eligibility
+## S97
+- title: SEO Starter Guide
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: updating or deleting old content, link advice
+## S98
+- title: March 2024 core update and new spam policies
+- publisher: Google Search Central Blog
+- url: https://developers.google.com/search/blog/2024/03/core-update-spam-policies
+- published: 2024-03-05
+- retrieved: 2026-12-06
+- tier: P
+- supports: helpful content merged into core, three new spam policies
+## S99
+- title: General Guidelines (Search Quality Evaluator Guidelines)
+- publisher: Google
+- url: https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf
+- published: 2025-09-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: YMYL, E-E-A-T, Needs Met scale
+## S100
+- title: Getting all your data
+- publisher: Search Console API
+- url: https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: API row limits per day
+## S101
+- title: Bulk data export (BigQuery)
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/12917675
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: BigQuery export behaviour
+## S102
+- title: Links report
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/9049606
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: links report sampling and limits
+## S103
+- title: Crawl Stats report
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/9679690
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: crawl stats report scope
+## S104
+- title: Disavow links to your site
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/2648487
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: when to use disavow
+## S105
+- title: Share of Search hub
+- publisher: Institute of Practitioners in Advertising
+- url: https://ipa.co.uk/knowledge/effectiveness-research-analysis/share-of-search/
+- published: 2025-03-06
+- retrieved: 2026-12-06
+- tier: S
+- supports: share of search resources
+## S106
+- title: CausalImpact
+- publisher: Google (open-source R package)
+- url: https://google.github.io/CausalImpact/CausalImpact.html
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: causal impact method and assumptions
+## S107
+- title: The math behind SearchPilot
+- publisher: SearchPilot
+- url: https://www.searchpilot.com/resources/blog/the-math-behind-searchpilot-how-seo-a/b-testing-actually-works
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: SEO split-test method, vendor account
+## S108
+- title: Usage statistics of content languages
+- publisher: W3Techs
+- url: https://w3techs.com/technologies/overview/content_language
+- published: 2026-12-06
+- retrieved: 2026-12-06
+- tier: S
+- supports: Arabic and English share of website content
+## S109
+- title: Use Search Console data in Analytics
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/13682862
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Search Console keeps the last 16 months of data

@@ -1,0 +1,204 @@
+{
+  "_from": "skills/account-manager/examples/work-request-rimal.md",
+  "envelope": {
+    "artifact": "work-request",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2026-10-22",
+    "author": "account-manager",
+    "status": "in-review",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 2
+      },
+      {
+        "artifact": "proposal",
+        "version": 1
+      },
+      {
+        "artifact": "roadmap-90d",
+        "version": 2
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Ask Layla: date, target, filming slot",
+        "owner": "account-manager",
+        "due": "2026-10-22"
+      },
+      {
+        "item": "Confirm date for two reels",
+        "owner": "social-media-manager",
+        "due": "2026-10-22"
+      },
+      {
+        "item": "Price the challenge and influencers",
+        "owner": "account-manager",
+        "due": "2026-10-23"
+      },
+      {
+        "item": "Roast dates and tasting notes",
+        "owner": {
+          "person": "Omar, operations and fulfilment"
+        },
+        "due": "2026-10-22"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "project-manager",
+        "next": "Slot the launch work into the plan",
+        "by": "2026-10-22"
+      },
+      {
+        "to": "creative-director",
+        "next": "Give direction for a premium look",
+        "by": "2026-10-22"
+      },
+      {
+        "to": "performance-lead",
+        "next": "Say whether paid support fits",
+        "by": "2026-10-23"
+      }
+    ]
+  },
+  "body": {
+    "request": {
+      "sender": {
+        "name": "Layla",
+        "role": "founder"
+      },
+      "date": "2026-10-21",
+      "channel": "WhatsApp voice note",
+      "words": {
+        "$lines": [
+          "Omar says the new Ethiopian lot lands next Friday. I",
+          "want a proper launch, a series of videos with the",
+          "roaster, a gift box idea for Eid and maybe a TikTok",
+          "challenge, and can we get influencers? Please send me",
+          "something tomorrow. Make it feel premium."
+        ]
+      }
+    },
+    "purpose": {
+      "wants": "the Ethiopian lot to sell out in its first four weeks",
+      "soThat": "subscription sign-ups rise",
+      "goalMetric": "orders of the lot and new subscriptions",
+      "target": {
+        "notKnown": "asked of Layla on 2026-10-22"
+      },
+      "baseline": {
+        "notKnown": {
+          "$lines": [
+            "`marketing-analyst` reads the last lot's first-month",
+            "orders by 2026-10-23"
+          ]
+        }
+      },
+      "judge": {
+        "name": "Layla",
+        "role": "founder"
+      }
+    },
+    "ask": {
+      "deliverables": [
+        {
+          "name": "Launch posts",
+          "format": "Instagram feed posts",
+          "size": {
+            "$lines": [
+              "sizes as the platform-specs pack lists"
+            ]
+          },
+          "language": "English with Arabic captions",
+          "quantity": {
+            "value": 4,
+            "unit": "count"
+          }
+        },
+        {
+          "name": "Launch reels",
+          "format": "vertical video",
+          "size": "30 seconds",
+          "language": "English with Arabic captions",
+          "quantity": {
+            "value": 2,
+            "unit": "count"
+          }
+        }
+      ],
+      "audience": "coffee enthusiasts and home brewers",
+      "message": "a seasonal lot, roasted to order",
+      "callToAction": "order the lot or subscribe",
+      "mandatories": [
+        "the roast date on every asset",
+        "Layla's brand voice"
+      ],
+      "exclusions": [
+        "influencers",
+        "the TikTok challenge",
+        "the Eid gift box idea",
+        "any discount claim"
+      ]
+    },
+    "scopeCheck": {
+      "result": "in-scope",
+      "scopeLine": "12 Instagram posts and 4 reels a month",
+      "source": "proposal, Scope of work",
+      "useByThisRequest": "4 posts and 2 reels",
+      "changeOrder": "none"
+    },
+    "constraints": {
+      "deliveryDate": "2026-10-27",
+      "reviewDate": "2026-10-28",
+      "liveDate": "2026-11-01",
+      "hours": {
+        "value": 14,
+        "unit": "hours"
+      },
+      "mediaBudget": "35000.00",
+      "assetsSupplied": [],
+      "assetsMissing": [
+        {
+          "asset": "roast dates and tasting notes",
+          "bringer": {
+            "person": "Omar, operations and fulfilment"
+          },
+          "arrives": "2026-10-22"
+        },
+        {
+          "asset": "the roaster's filming slot",
+          "bringer": {
+            "person": "Layla, founder"
+          },
+          "arrives": "2026-10-23"
+        }
+      ],
+      "approver": {
+        "name": "Layla",
+        "role": "founder"
+      },
+      "delegate": {
+        "name": "Omar",
+        "role": "operations and fulfilment"
+      },
+      "regulatedReviews": {
+        "notApplicable": "no regulated claim"
+      }
+    },
+    "assumptions": [
+      {
+        "assumption": "The launch is ready for the first roast on 2026-10-31",
+        "state": "not-confirmed",
+        "how": "asked of Layla on 2026-10-22"
+      },
+      {
+        "assumption": "Influencers sit outside the AED 35,000 media budget",
+        "state": "confirmed",
+        "how": "from the proposal, Fees and billing"
+      }
+    ]
+  }
+}

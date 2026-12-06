@@ -1,0 +1,374 @@
+# Sources
+## S1
+- title: Use Keyword Planner
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7337243
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Keyword Planner outputs, account requirement, low-volume limits
+## S2
+- title: About Keyword Planner forecasts
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3022575
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: forecast inputs, rounded search volume
+## S3
+- title: FAQ about Google Trends data
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 0 to 100 normalisation, sampling, low-volume zeros
+## S4
+- title: About the Meta Ad Library
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/2405092116183307
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: scope of ad library; non-political ads show creative only;
+  table of data shown and ads kept, by type of ad
+## S11
+- title: Understand your Business Profile performance and insights
+- publisher: Business Profile Help
+- url: https://support.google.com/business/answer/9918094
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: calls, directions, website clicks and bookings metrics
+## S12
+- title: About Conversion Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12003020
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: lift test design, eligibility, geography variant
+## S13
+- title: [GA4] Queries report
+- publisher: Analytics Help
+- url: https://support.google.com/analytics/answer/13682862
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Search Console keeps 16 months of data
+## S16
+- title: Standards for Medical Advertisement Content on Social Media
+- publisher: Dubai Health Authority
+- url: https://www.dha.gov.ae/uploads/042022/Standards%20for%20Medical%20Advertisement%20Content%20in%20Social%20Media2022433965.pdf
+- published: 2022-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: medical director approval, claim limits, patient consent
+## S17
+- title: Consumer protection
+- publisher: u.ae, UAE Government portal
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: 2026-09-02
+- retrieved: 2026-12-06
+- tier: P
+- supports: price advertising, use of consumer data for marketing
+## S18
+- title: Corporate tax
+- publisher: u.ae, UAE Government portal
+- url: https://u.ae/en/information-and-services/finance-and-investment/taxation/corporate-tax
+- published: 2026-10-28
+- retrieved: 2026-12-06
+- tier: P
+- supports: corporate tax 0 and 9 per cent bands, page date
+## S19
+- title: Registration for VAT
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/Vat/vat.topics/registration.for.vat.aspx
+- published: 2026-04-06
+- retrieved: 2026-12-06
+- tier: P
+- supports: VAT registration thresholds, page date
+## S21
+- title: UAE population hits 11.3 million in 2024
+- publisher: Gulf News
+- url: https://gulfnews.com/uae/government/uae-population-hits-113-million-in-2024-1.500261527
+- published: 2025-09
+- retrieved: 2026-12-06
+- tier: S
+- supports: UAE population end-2024 and Abu Dhabi and Dubai figures
+## S22
+- title: Digital 2027: The United Arab Emirates
+- publisher: DataReportal
+- url: https://datareportal.com/reports/digital-2027-united-arab-emirates
+- published: 2026-11-04
+- retrieved: 2026-12-06
+- tier: S
+- supports: internet users, social identities and ad reach by platform, caveats
+## S25
+- title: Dubai's tourism industry achieves third successive record-breaking year
+- publisher: Government of Dubai Media Office
+- url: https://www.mediaoffice.ae/en/news/2026/february/09-02/dubais-tourism-industry-achieves-third-successive-record-breaking-year
+- published: 2026-02-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: 2025 visitor numbers, source regions, occupancy, winter peak
+## S26
+- title: Working hours in the public sector
+- publisher: u.ae, UAE Government portal
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/working-in-uae-government-sector/working-hours-in-the-public-sector
+- published: 2026-08-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: federal working week Monday to Friday with short Friday
+## S27
+- title: The UAE fact sheet
+- publisher: u.ae, UAE Government portal
+- url: https://u.ae/en/about-the-uae/fact-sheet
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: official language Arabic, other languages widely spoken
+## S28
+- title: The perils of bad strategy
+- publisher: McKinsey Quarterly (Richard Rumelt)
+- url: https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-perils-of-bad-strategy
+- published: 2011-06-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: kernel of strategy: diagnosis, guiding policy, coherent action
+## S29
+- title: The long and the short of it: 10 key principles of success
+- publisher: IPA (Binet and Field)
+- url: https://ipa.co.uk/media/14463/long_and_short_of_it_presentation_final_030424.pdf
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 60:40 finding, 996 campaigns in IPA Databank, 2011 UK media base
+## S30
+- title: The next chapter for The Long and the Short of It
+- publisher: IPA blog
+- url: https://ipa.co.uk/knowledge/ipa-blog/the-next-chapter-for-the-long-and-the-short-of-it/
+- published: 2023-09-13
+- retrieved: 2026-12-06
+- tier: S
+- supports: 60:40 and 62:38 splits, data predates COVID
+## S31
+- title: The 5 Principles of Growth in B2B Marketing
+- publisher: LinkedIn B2B Institute (Binet and Field)
+- url: https://news.linkedin.com/content/dam/me/news/en-us/linkedin-pressroom-page/LIN_B2B-Marketing-Report-Digital.pdf
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: B2B optimum about 46 brand to 54 activation, under 50 cases, caveats
+## S32
+- title: Prof Byron Sharp skewers Binet, tells marketers to sack agencies
+  preaching share of voice
+- publisher: Ehrenberg-Bass Institute site, from Mi3
+- url: https://marketingscience.info/news-and-insights/prof-byron-sharp-skewers-binet-tells-marketers-to-sack-agencies-preaching-share-of-voice
+- published: 2022-08-23
+- retrieved: 2026-12-06
+- tier: S
+- supports: critique of 60:40: award-entry data, undefined activation
+## S33
+- title: The 95:5 rule is the new 60:40 rule
+- publisher: Ehrenberg-Bass Institute site, from Marketing Week
+- url: https://marketingscience.info/news-and-insights/the-955-rule-is-the-new-6040-rule
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: claim that about 5 per cent of B2B buyers are in market
+## S35
+- title: Mental availability is not awareness
+- publisher: Ehrenberg-Bass Institute (Byron Sharp)
+- url: https://marketingscience.info/news-and-insights/mental-availability-is-not-awareness-brand-salience-is-not-awareness
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: definition of mental availability
+## S36
+- title: Category entry points: the last two strategic pitfalls unraveled
+- publisher: Ehrenberg-Bass Institute
+- url: https://marketingscience.info/news-and-insights/category-entry-points-the-last-two-strategic-pitfalls-unraveled
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: definition of category entry points
+## S37
+- title: Share of search
+- publisher: IPA
+- url: https://ipa.co.uk/news/share-of-search/
+- published: 2021-10-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: share of search study: 30 cases, correlation not causation
+## S38
+- title: Gartner sales survey finds 74 percent of B2B buyer teams
+  demonstrate unhealthy conflict
+- publisher: Gartner
+- url: https://www.gartner.com/en/newsroom/press-releases/2025-05-07-gartner-sales-survey-finds-74-percent-of-b2b-buyer-teams-demonstrate-unhealthy-conflict-during-the-decision-process
+- published: 2025-05-07
+- retrieved: 2026-12-06
+- tier: P
+- supports: B2B buying groups of five to 16 people, 632 buyers surveyed
+## S39
+- title: Meridian: collect and organise your data
+- publisher: Google Developers
+- url: https://developers.google.com/meridian/docs/pre-modeling/collect-data
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Meridian data granularity and minimum history
+## S40
+- title: Analyst's guide to MMM
+- publisher: Meta Marketing Science (Robyn)
+- url: https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Robyn data needs, two years weekly, calibrate with experiments
+## S41
+- title: No evidence for nudging after adjusting for publication bias
+- publisher: PNAS (Maier and others)
+- url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9351501/
+- published: 2022-07-19
+- retrieved: 2026-12-06
+- tier: P
+- supports: nudge meta-analysis re-analysed for publication bias
+## S42
+- title: The effectiveness of nudging: A meta-analysis of choice
+  architecture interventions across behavioral domains
+- publisher: PNAS (Mertens and others)
+- url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8740589/
+- published: 2022-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: nudge meta-analysis: d 0.45, over 200 studies, domain variation
+## S5
+- title: Ads transparency
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/13733850
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Ads Transparency Center scope and filters; extra data only
+  in listed countries
+## S6
+- title: Creative Center: Top Ads
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: TikTok top ads inspiration filters
+## S34
+- title: The 95-5 rule
+- publisher: LinkedIn B2B Institute
+- url: https://business.linkedin.com/advertise/resources/b2b-institute/b2b-research/trends/95-5-rule
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: 95:5 as a mental model, no method stated
+## S43
+- title: A multilab preregistered replication of the ego-depletion effect
+- publisher: Perspectives on Psychological Science (Hagger and others)
+- url: https://research-portal.uu.nl/en/publications/a-multilab-preregistered-replication-of-the-ego-depletion-effect/
+- published: 2016
+- retrieved: 2026-12-06
+- tier: P
+- supports: 23 labs, N 2,141, ego-depletion effect d 0.04, interval spans zero
+## S44
+- title: Investigating variation in replicability: A Many Labs
+  replication project
+- publisher: Social Psychology (Klein and others)
+- url: https://research.tilburguniversity.edu/en/publications/investigating-variation-in-replicability-a-many-labs-replication-/
+- published: 2014
+- retrieved: 2026-12-06
+- tier: P
+- supports: 13 effects, 36 samples; flag and currency priming did not replicate
+## S45
+- title: Ad Library (LinkedIn Ad Library and its frequently asked questions)
+- publisher: LinkedIn
+- url: https://www.linkedin.com/ad-library
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: basic ad information, extra detail for EU and Brazil only,
+  ads searchable from 2023-06-01, no account needed
+## S46
+- title: Commercial Content Library: FAQs
+- publisher: TikTok
+- url: https://library.tiktok.com/faq
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ads shown in the last year kept for a year, EEA, United
+  Kingdom, Turkey and Switzerland detail, no UAE statement
+## S47
+- title: Snap Political Ads Library
+- publisher: Snap Inc.
+- url: https://www.snap.com/en-US/political-ads
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: the library covers political and advocacy ads only
+## S48
+- title: RFC 9309: Robots Exclusion Protocol
+- publisher: Internet Engineering Task Force
+- url: https://www.rfc-editor.org/rfc/rfc9309.html
+- published: 2022-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: robots rules ask crawlers to keep out and are not access
+  authorization
+
+## S49
+- title: The Long and the Short of It: Balancing Short and Long-Term Marketing
+  Strategies
+- publisher: Institute of Practitioners in Advertising (Binet and Field)
+- url: https://ipa.co.uk/knowledge/publications-reports/the-long-and-the-short-of-it-balancing-short-and-long-term-marketing-strategies/
+- published: 2013
+- retrieved: 2026-12-06
+- tier: P
+- supports: emotional campaigns produce stronger long-term effects, rational
+  ones stronger short-term effects; the 60:40 brand to activation rule of
+  thumb (text read in a mirrored copy of the report)
+
+## S50
+- title: Hero-Hub-Help
+- publisher: Content Strategy Library
+- url: https://contentstrategylibrary.com/tools/hero-hub-help/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: hero, hub and help defined as a programming model from Google and
+  YouTube; a few tentpole moments, a regular series, always-on answers
+
+## S51
+- title: Custom product pages
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/custom-product-pages/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: up to 70 additional product page versions, each with a unique URL,
+  usable in ads
+
+## S52
+- title: Product page optimization
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/product-page-optimization/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: product page tests stated as hypothesis, duration, assets and
+  number of treatments
+
+## S53
+- title: Run A/B tests on your store listing
+- publisher: Play Console Help (Google)
+- url: https://support.google.com/googleplay/android-developer/answer/12053285
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: one asset at a time recommended; minimum detectable effect and
+  draw result; up to five localised experiments

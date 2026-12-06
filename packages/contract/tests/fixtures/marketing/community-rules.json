@@ -1,0 +1,338 @@
+{
+  "_from": "skills/social-media-manager/examples/community-rules-sahaab.md",
+  "envelope": {
+    "artifact": "community-rules",
+    "client": "Sahaab Skin Clinic",
+    "version": 1,
+    "date": "2027-02-01",
+    "author": "social-media-manager",
+    "status": "released",
+    "builtFrom": [
+      {
+        "artifact": "brand-guidelines",
+        "version": 1
+      },
+      {
+        "artifact": "marketing-strategy",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2027-02-03"
+    },
+    "clientApproval": {
+      "name": "Faisal",
+      "role": "operations manager",
+      "date": "2027-02-04",
+      "proof": "email \"Sahaab reply rules\""
+    },
+    "release": {
+      "by": "Nadia, account lead",
+      "date": "2027-02-05",
+      "level": 2,
+      "standingRelease": "reply-rules"
+    },
+    "openItems": [
+      {
+        "item": "Quarterly review of rules and keywords",
+        "owner": "social-media-manager",
+        "due": "2027-03-31"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "Prepare the rules for release",
+        "by": "2027-02-05"
+      }
+    ]
+  },
+  "body": {
+    "scopeAndVoice": {
+      "channelsAndLanguages": {
+        "channels": [
+          "Instagram",
+          "Google Business Profile",
+          "WhatsApp Business"
+        ],
+        "languages": [
+          "ar",
+          "en"
+        ],
+        "otherLanguages": {
+          "$lines": [
+            "Any other language gets an English reply and a move to phone."
+          ]
+        }
+      },
+      "dutyHours": {
+        "hours": {
+          "$lines": [
+            "Sunday to Thursday 09:00 to 18:00 and Saturday 10:00 to 16:00",
+            "Gulf Standard Time; out of hours, a morning check at 08:30."
+          ]
+        },
+        "cover": "account-manager",
+        "publicHolidays": "the morning check only"
+      },
+      "brandVoice": {
+        "tone": "warm, calm, precise",
+        "use": [
+          "we would be glad",
+          "your consultation",
+          "the doctor will advise"
+        ],
+        "avoid": [
+          "cure",
+          "guaranteed",
+          "best"
+        ],
+        "arabicRegister": "polite Modern Standard Arabic with Gulf warmth"
+      }
+    },
+    "responseMatrix": [
+      {
+        "type": "praise",
+        "handler": "machine",
+        "window": {
+          "value": 24,
+          "unit": "h",
+          "hours": "any-hour"
+        },
+        "replyPattern": "one specific thank-you"
+      },
+      {
+        "type": "hours, parking",
+        "handler": "machine",
+        "window": {
+          "value": 2,
+          "unit": "h",
+          "hours": "duty-hours"
+        },
+        "replyPattern": "dated FAQ answer"
+      },
+      {
+        "type": "price question",
+        "handler": "machine-drafts-and-i-send",
+        "window": {
+          "value": 2,
+          "unit": "h",
+          "hours": "duty-hours"
+        },
+        "replyPattern": "price at consult"
+      },
+      {
+        "type": "booking request",
+        "handler": "me",
+        "window": {
+          "value": 1,
+          "unit": "h",
+          "hours": "duty-hours"
+        },
+        "replyPattern": "move to WhatsApp"
+      },
+      {
+        "type": "complaint",
+        "handler": "me",
+        "window": {
+          "value": 60,
+          "unit": "min",
+          "hours": "any-hour"
+        },
+        "replyPattern": "acknowledge, date"
+      },
+      {
+        "type": "medical question",
+        "handler": "client-contact",
+        "window": {
+          "value": 4,
+          "unit": "h",
+          "hours": "duty-hours"
+        },
+        "replyPattern": "\"clinical team\""
+      },
+      {
+        "type": "before and after",
+        "handler": "me",
+        "window": {
+          "value": 2,
+          "unit": "h",
+          "hours": "duty-hours"
+        },
+        "replyPattern": "results vary"
+      },
+      {
+        "type": "patient's results",
+        "handler": "client-contact",
+        "window": {
+          "value": 4,
+          "unit": "h",
+          "hours": "duty-hours"
+        },
+        "replyPattern": "ask via Faisal"
+      },
+      {
+        "type": "allergic reaction",
+        "handler": "client-contact",
+        "window": {
+          "value": 15,
+          "unit": "min",
+          "hours": "any-hour"
+        },
+        "replyPattern": "stop, Dr Reem calls"
+      },
+      {
+        "type": "press, regulator",
+        "handler": "account-manager",
+        "window": {
+          "value": 15,
+          "unit": "min",
+          "hours": "any-hour"
+        },
+        "replyPattern": "no public reply"
+      },
+      {
+        "type": "troll",
+        "handler": "me",
+        "window": {
+          "value": 2,
+          "unit": "h",
+          "hours": "duty-hours"
+        },
+        "replyPattern": "hide, no argument"
+      },
+      {
+        "type": "other clinic's staff",
+        "handler": "me",
+        "window": {
+          "value": 2,
+          "unit": "h",
+          "hours": "duty-hours"
+        },
+        "replyPattern": "courteous"
+      }
+    ],
+    "moderationRules": {
+      "hideDeleteBlockReport": {
+        "$lines": [
+          "hide profanity, discount spam, competitor ads and personal data",
+          "about others. Delete only content on the clinic's own posts that",
+          "is illegal or exposes a patient, and log it. Block after three",
+          "hides from one user in 30 days, or for threats and scams. Report",
+          "impersonation, threats and illegal content. Faisal may act on",
+          "any of these; I act on hides."
+        ]
+      },
+      "keywordFilterList": {
+        "$lines": [
+          "Arabic and English terms for price baiting, rude words,",
+          "\"free\", \"discount\", and phone-number patterns."
+        ]
+      },
+      "keywordReviewDate": "2027-03-01"
+    },
+    "escalationPaths": {
+      "levels": [
+        {
+          "level": 2,
+          "who": [
+            {
+              "person": "Faisal, operations"
+            }
+          ],
+          "route": "phone",
+          "deadline": {
+            "value": 2,
+            "unit": "hours"
+          }
+        },
+        {
+          "level": 3,
+          "who": [
+            {
+              "person": "Faisal, operations"
+            },
+            {
+              "person": "Dr Reem, medical"
+            }
+          ],
+          "route": "phone",
+          "deadline": {
+            "value": 30,
+            "unit": "minutes"
+          }
+        },
+        {
+          "level": 4,
+          "who": [
+            {
+              "person": "Dr Reem, medical"
+            },
+            {
+              "person": "Faisal"
+            },
+            "account-manager"
+          ],
+          "route": "phone",
+          "deadline": {
+            "value": 15,
+            "unit": "minutes"
+          }
+        }
+      ],
+      "outOfHoursRule": {
+        "$lines": [
+          "Out of hours, complication reports wake Dr Reem; others wait for",
+          "08:30. A complaint goes to level 3 (Faisal) the same day."
+        ]
+      },
+      "earlyReviewTrigger": 3
+    },
+    "machineBoundaries": {
+      "sendAlone": [
+        {
+          "replyClass": "praise",
+          "sends": "a thanks line",
+          "limits": "Instagram and WhatsApp only",
+          "owner": "social-media-manager",
+          "endsOn": "2027-03-31"
+        },
+        {
+          "replyClass": "hours and booking",
+          "sends": "hours, location and booking link from the dated FAQ",
+          "limits": "Instagram and WhatsApp only",
+          "owner": "social-media-manager",
+          "endsOn": "2027-03-31"
+        },
+        {
+          "replyClass": "out-of-hours holding line",
+          "sends": "\"we will reply by 10:00\"",
+          "limits": "WhatsApp only",
+          "owner": "social-media-manager",
+          "endsOn": "2027-03-31"
+        }
+      ],
+      "never": [
+        "advice on products, dose, risk, suitability or price quotes",
+        "replies to complaints",
+        "any claim of results",
+        "restarting after a safe stop without a person's release"
+      ],
+      "automationDisclosure": {
+        "$lines": [
+          "an automated reply says that a person follows up, and respects",
+          "the platform's window rule. [S55]"
+        ]
+      },
+      "safeStopWhoMayStop": "social-media-manager",
+      "safeStopHowLogged": {
+        "where": "in the engagement log at once",
+        "toldWho": [
+          "account-manager"
+        ]
+      }
+    }
+  }
+}

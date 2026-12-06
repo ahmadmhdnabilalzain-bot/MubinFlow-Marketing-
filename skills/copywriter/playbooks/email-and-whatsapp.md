@@ -1,0 +1,113 @@
+# Playbook: email and WhatsApp copy
+
+Verified: 2026-12-06
+
+## Trigger
+
+A `lifecycle-map` or campaign brief calls for a sequence, a one-off
+send, subject lines or message templates.
+
+## Inputs
+
+`lifecycle-map` (triggers, segments, timing), `creative-brief`,
+`creative-direction`, `research-dossier` (audience),
+`brand-guidelines` voice, offer and claim proofs, consent source for
+each list, send tool.
+
+## Steps
+
+1. **Confirm the list and the permission.** Ask where each list came
+   from and what the person agreed to. WhatsApp business messages go
+   only to people who gave their number and opt-in, with an easy
+   opt-out honoured [S15]. Email marketing needs consent and
+   unsubscribe; see `compliance` ([compliance](../../compliance/SKILL.md)).
+   Done when each segment has a permission note; if it lacks one,
+   stop and escalate to the Account Manager.
+2. **Map the sequence.** From the `lifecycle-map`, list each message:
+   trigger, delay, goal, one action. Done when no two messages share
+   a goal.
+3. **Write the email in this order**: single action; subject; preheader;
+   first line; body; CTA; footer. The first line continues the
+   subject. One main link repeated is fine; five competing links
+   are not.
+4. **Subject lines.** The agency's rule is the CRM and Email
+   Specialist pack's, in its subject-lines file: the first 30
+   characters carry the point, and no more than 9 words and 60
+   characters. Your craft inside that rule: name something specific, a
+   number or a real deadline; match the promise to the body; write five
+   per email across two or three angles. Vendor figures on subject
+   length are correlational or give no method [S23][S24], so test
+   locally. Done when each subject fits the rule, names something
+   specific and promises nothing the body does not deliver.
+5. **Check sender requirements** with the CRM and Email Specialist.
+   The rules of the large mailbox providers are in
+   `electronic-marketing.md` of the
+   [compliance](../../compliance/SKILL.md) pack, deliverability
+   measures in the [measurement](../../measurement/SKILL.md) pack and
+   email limits in `email.md` of
+   [platform specs](../../platform-specs/SKILL.md). In short:
+   bulk senders to Gmail need one-click unsubscribe headers and must
+   keep spam complaints below 0.30 per cent, with under 0.10
+   recommended [S21]; Yahoo sets the same 0.3 per cent ceiling [S22].
+   Your part: a visible unsubscribe line and no deceptive subjects.
+6. **Write WhatsApp messages** as templates with variables. Choose the
+   category honestly: marketing, utility or authentication. Mixed
+   content counts as marketing, and a utility template judged to be
+   marketing is approved as marketing [S16]. Templates are
+ automatically reviewed and only approved ones send [S17]. Write
+   each template with: opening that names the business, one purpose,
+   variable slots with sample values, a clear button or reply
+   instruction, and an opt-out line for marketing.
+7. **Arabic versions.** Each template exists as a written-in-Arabic
+   version, not a gloss; see
+   [Arabic craft](../frameworks/arabic-craft.md). Done when a Gulf
+   reader would reply to it naturally.
+8. **Mobile and plain-text check.** Preview at phone width and with
+   images off. Done when the message works without the hero image.
+9. **Stop rules.** Define what ends the sequence: purchase, reply,
+   unsubscribe. Done when the PM or CRM role can configure them.
+
+## Decision points
+
+- **Email or WhatsApp**: WhatsApp for transactional or time-bound
+  prompts to opted-in contacts; email for longer or archival content.
+  Do not send the same message on both at once.
+- **Length**: short for stage 5 (cart, renewal, last day); long only
+  when the product needs explaining. A story email needs a reason
+  to exist in the lifecycle.
+- **Discount**: use only to move a defined segment; a discount in
+  every email trains waiting [judgment].
+- **Segment too small to test**: do not split; write one strong
+  version.
+
+## Quality gate
+
+- Permission noted; subject and preheader counts; unsubscribe or
+  opt-out present; no claim unlogged; the CTA matches the landing
+  page; Arabic reviewed.
+
+## Output
+
+`copy-deliverable`, with one block per message and a sequence table
+(message, trigger, delay, goal, action).
+
+## Failure modes
+
+- Subject promises a discount the email hides.
+- Template rejected because utility copy contains a promotion;
+  rewrite as marketing or remove the promotion.
+- Same copy for a day-one and a day-sixty customer.
+- Variables with no fallback ("Hi ," for blank names): write a
+  fallback in the template.
+
+## When results are bad
+
+1. Low opens: check sender reputation and spam complaints before the
+   subject; opens are inflated or hidden on some mail clients.
+2. Opens fine, clicks low: first line and CTA; see
+   [headlines and CTAs](../frameworks/headlines-hooks-ctas.md).
+3. Unsubscribes spike: frequency or relevance, not wording.
+
+## Effort
+
+A five-message sequence in two languages: a full working day.

@@ -1,0 +1,490 @@
+{
+  "_from": "skills/social-media-manager/examples/social-report-daleel.md",
+  "envelope": {
+    "artifact": "social-report",
+    "client": "Daleel Home Care",
+    "version": 1,
+    "date": "2027-04-19",
+    "author": "social-media-manager",
+    "status": "in-review",
+    "builtFrom": [
+      {
+        "artifact": "publishing-log",
+        "version": 3
+      },
+      {
+        "artifact": "engagement-log",
+        "version": 3
+      },
+      {
+        "artifact": "content-calendar",
+        "version": 2
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Urdu copy approved by Tuesday",
+        "owner": {
+          "person": "Mariam, dispatcher"
+        },
+        "due": "2027-04-20"
+      },
+      {
+        "item": "Decide capacity for an AED 3,000 boost",
+        "owner": {
+          "person": "Khalid, owner"
+        },
+        "due": "2027-04-21"
+      },
+      {
+        "item": "Confirm technician limit for May",
+        "owner": {
+          "person": "Khalid, owner"
+        },
+        "due": "2027-04-21"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "Read it; prepare any client version",
+        "by": "2027-04-19"
+      },
+      {
+        "to": "marketing-analyst",
+        "next": "Use the numbers in the monthly report",
+        "by": "2027-04-30"
+      },
+      {
+        "to": "ppc-specialist",
+        "next": "Boost brief for the AC drip reel",
+        "by": "2027-04-23"
+      }
+    ]
+  },
+  "body": {
+    "verdict": {
+      "weekStart": "2027-04-12",
+      "weekEnd": "2027-04-18",
+      "summary": {
+        "$lines": [
+          "Behind plan on enquiries, ahead on reach: 21 DMs",
+          "against 30 planned, reach 41% above the four-week",
+          "median."
+        ]
+      }
+    },
+    "whatHappened": {
+      "published": {
+        "value": 6,
+        "unit": "count"
+      },
+      "planned": {
+        "value": 7,
+        "unit": "count"
+      },
+      "misses": [
+        {
+          "post": "The Thursday carousel",
+          "cause": {
+            "$lines": [
+              "The approved Urdu caption arrived late; the reserve",
+              "post ran."
+            ]
+          }
+        }
+      ],
+      "topThree": [
+        {
+          "post": "Reel \"Why your AC drips\"",
+          "result": {
+            "$lines": [
+              "Reach job: 52,300 views, 61% from non-followers"
+            ]
+          },
+          "reason": {
+            "$lines": [
+              "It opened on the dripping unit people recognise."
+            ]
+          }
+        },
+        {
+          "post": "Story set \"Book before 10\"",
+          "result": "Action job: 9 DMs",
+          "reason": {
+            "$lines": [
+              "The deadline gave a reason to write that morning."
+            ]
+          }
+        },
+        {
+          "post": "Carousel \"Three signs your unit needs gas\"",
+          "result": "Trust job: 310 saves",
+          "reason": "The signs are specific enough to keep."
+        }
+      ],
+      "bottomThree": [
+        {
+          "post": "Facebook photo of a team",
+          "result": "Reach 410, 60% below its median",
+          "reason": "A stock-style photo gave no reason to stop."
+        },
+        {
+          "post": "Google Business Profile offers post",
+          "result": "No action tracked",
+          "reason": "The offer had no link."
+        },
+        {
+          "post": "X post",
+          "result": "No replies",
+          "reason": "The platform is not where customers ask."
+        }
+      ],
+      "community": {
+        "volume": {
+          "value": 94,
+          "unit": "count"
+        },
+        "answeredInWindow": {
+          "value": 91,
+          "unit": "percent"
+        },
+        "escalations": {
+          "count": {
+            "value": 3,
+            "unit": "count"
+          },
+          "detail": {
+            "$lines": [
+              "Two emergency AC breakdowns routed to Mariam in",
+              "under 5 minutes, and one complaint resolved the same",
+              "day."
+            ]
+          }
+        }
+      }
+    },
+    "numbers": {
+      "rows": [
+        {
+          "platform": "instagram",
+          "metric": "reach",
+          "thisWeek": {
+            "value": 118000,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 102000,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 83700,
+            "unit": "count"
+          }
+        },
+        {
+          "platform": "instagram",
+          "metric": "saves",
+          "thisWeek": {
+            "value": 610,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 540,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 480,
+            "unit": "count"
+          }
+        },
+        {
+          "platform": "instagram",
+          "metric": "profile visits",
+          "thisWeek": {
+            "value": 2410,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 2150,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 1980,
+            "unit": "count"
+          }
+        },
+        {
+          "platform": "instagram",
+          "metric": "link taps",
+          "thisWeek": {
+            "value": 188,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 160,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 150,
+            "unit": "count"
+          }
+        },
+        {
+          "platform": "instagram",
+          "metric": "shares",
+          "thisWeek": {
+            "value": 330,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 290,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 260,
+            "unit": "count"
+          }
+        },
+        {
+          "platform": "tiktok",
+          "metric": "views",
+          "thisWeek": {
+            "value": 71400,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 52000,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 40000,
+            "unit": "count"
+          }
+        },
+        {
+          "platform": "tiktok",
+          "metric": "follows",
+          "thisWeek": {
+            "value": 320,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 240,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 200,
+            "unit": "count"
+          }
+        },
+        {
+          "platform": "tiktok",
+          "metric": "shares",
+          "thisWeek": {
+            "value": 410,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 300,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 240,
+            "unit": "count"
+          }
+        },
+        {
+          "platform": "tiktok",
+          "metric": "3-second view rate",
+          "thisWeek": {
+            "value": 36,
+            "unit": "percent"
+          },
+          "lastWeek": {
+            "value": 33,
+            "unit": "percent"
+          },
+          "fourWeekMedian": {
+            "value": 31,
+            "unit": "percent"
+          }
+        },
+        {
+          "platform": "tiktok",
+          "metric": "profile visits",
+          "thisWeek": {
+            "value": 1120,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 900,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 800,
+            "unit": "count"
+          }
+        },
+        {
+          "platform": "facebook",
+          "metric": "reach",
+          "thisWeek": {
+            "value": 6100,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 6000,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 6050,
+            "unit": "count"
+          }
+        },
+        {
+          "platform": "facebook",
+          "metric": "link clicks",
+          "thisWeek": {
+            "value": 41,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 38,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 36,
+            "unit": "count"
+          }
+        },
+        {
+          "platform": "facebook",
+          "metric": "reactions",
+          "thisWeek": {
+            "value": 190,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 170,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 175,
+            "unit": "count"
+          }
+        },
+        {
+          "platform": "facebook",
+          "metric": "comments",
+          "thisWeek": {
+            "value": 22,
+            "unit": "count"
+          },
+          "lastWeek": {
+            "value": 19,
+            "unit": "count"
+          },
+          "fourWeekMedian": {
+            "value": 20,
+            "unit": "count"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "$lines": [
+            "Fewer than 10 posts a week on every platform, so",
+            "medians are rough."
+          ]
+        }
+      ]
+    },
+    "conversionPath": [
+      {
+        "step": "link taps",
+        "count": {
+          "value": 188,
+          "unit": "count"
+        },
+        "method": "UTM, `instagram` / `social`"
+      },
+      {
+        "step": "DMs started",
+        "count": {
+          "value": 21,
+          "unit": "count"
+        },
+        "method": "inbox count"
+      },
+      {
+        "step": "bookings attributed",
+        "count": {
+          "value": 10,
+          "unit": "count"
+        },
+        "method": "\"how did you hear\" question"
+      },
+      {
+        "step": "jobs value",
+        "count": "2900.00",
+        "method": "10 jobs at AED 290 average"
+      }
+    ],
+    "findings": [
+      {
+        "observation": "Reel: reach, few DMs",
+        "likelyCause": "no offer",
+        "confidence": "medium",
+        "evidence": "0.17 vs 0.76 per 1,000 views"
+      },
+      {
+        "observation": "Afternoon DMs",
+        "likelyCause": "heat peak",
+        "confidence": "medium",
+        "evidence": "5 of 6 after 12:00"
+      },
+      {
+        "observation": "Facebook reach fell",
+        "likelyCause": "fewer reels",
+        "confidence": "high",
+        "evidence": "0 reels vs 2"
+      }
+    ],
+    "changesForNextWeek": [
+      {
+        "change": "Offer end card, 2 reels",
+        "owner": "graphic-designer",
+        "date": "2027-04-21",
+        "signal": "DMs/1,000 views"
+      },
+      {
+        "change": "Story sets to 12:30",
+        "owner": "social-media-manager",
+        "date": "2027-04-20",
+        "signal": "DMs by hour"
+      },
+      {
+        "change": "Facebook reel a week",
+        "owner": "social-media-manager",
+        "date": "2027-04-22",
+        "signal": "reach, 3 weeks"
+      },
+      {
+        "change": "Hold boosts for headcount",
+        "owner": {
+          "person": "Khalid, owner"
+        },
+        "date": "2027-04-21",
+        "signal": "his answer"
+      },
+      {
+        "change": "Boost brief, AC drip reel",
+        "owner": "ppc-specialist",
+        "date": "2027-04-23",
+        "signal": "cost per DM"
+      }
+    ]
+  }
+}

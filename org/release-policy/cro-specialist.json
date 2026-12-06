@@ -1,0 +1,97 @@
+{
+  "note": "Release classes by owner; rules: hand-offs.md s1, s2.",
+  "agent": "cro-specialist",
+  "classes": [
+    {
+      "id": "stop-own-running-test",
+      "what": "Stop own running test when a guardrail trips",
+      "owner": "cro-specialist",
+      "kind": "protective",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "person": null,
+      "inProduct": true,
+      "from": ["skills/cro-specialist/SKILL.md"]
+    },
+    {
+      "id": "run-tests-in-test-programme",
+      "what": "Start and end tests of a test programme",
+      "owner": "cro-specialist",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "test-programme",
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/cro-specialist/SKILL.md"]
+    },
+    {
+      "id": "launch-test-outside-programme",
+      "what": "Test launch or live page change outside a programme",
+      "owner": "cro-specialist",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/cro-specialist/SKILL.md"]
+    },
+    {
+      "id": "send-survey-or-message",
+      "what": "Survey or message to real people",
+      "owner": "cro-specialist",
+      "kind": "sent-to-people",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/cro-specialist/SKILL.md"]
+    },
+    {
+      "id": "change-claim-price-or-legal-wording",
+      "what": "Claim, price or legal wording change",
+      "owner": "cro-specialist",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/cro-specialist/SKILL.md"]
+    },
+    {
+      "id": "spend-extra-for-tests",
+      "what": "Extra spend for tests",
+      "owner": "cro-specialist",
+      "kind": "paid",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/cro-specialist/SKILL.md"]
+    },
+    {
+      "id": "restart-stopped-test",
+      "what": "Start a stopped test again",
+      "owner": "cro-specialist",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "person": "client",
+      "inProduct": true,
+      "from": ["skills/cro-specialist/SKILL.md"]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+// The three small tools: say how a task stands, hand a matter on, and
+// ask a linked platform a read-only question.
+import type {
+  MarketingEscalateInput, MarketingPlatformReadInput,
+  MarketingTaskUpdateInput,
+} from "@payroll/contract";
+import { marketingOk, marketingRefuse } from "../ports";
+import { marketingKeyedId } from "./common";
+import { marketingEscalationTodo } from "./orchestrator-todo";
+import { refusal } from "./toolhost-docs";
+import {
+  marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
+} from "./toolhost-types";
+
+const STATE = { started: "running", blocked: "waiting-for-person",
+  done: "done" } as const;
+
+/** `task_update`: the state of the caller's own task, and nothing else. */
+export async function marketingToolTask(env: MarketingToolEnv,
+  i: MarketingTaskUpdateInput): Promise<MarketingToolAnswer> {
+  const { run, ports } = env;
+  if (i.client !== run.client) {
+    return marketingToolNo("other-client", "not the task's client");
+  }
+  if (i.task !== run.task.id) {
+    return marketingToolNo("not-your-task", "not your task");
+  }
+  const r = await ports.store.transaction(run.client, async (tx) => {
+    const t = await tx.get(run.client, "task", run.task.id);
+    if (!t.ok || t.record.agent !== run.agent) {
+      return marketingRefuse("no-such-document", "no such task");
+    }
+    const w = await tx.replace(run.client, "task",
+      { ...t.record, state: STATE[i.status] }, t.version);
+    return w.ok ? marketingOk({ state: STATE[i.status] })
+      : marketingRefuse("store-failed", w.message);
+  });
+  if (r.ok && i.status === "blocked") await tellOperator(env, run.task.id);
+  return r.ok ? marketingOk({ output: { state: r.state } })
+    : refusal(r.code, r.message);
+}
+
+async function tellOperator(env: MarketingToolEnv, ref: string) {
+  await env.ports.notify.put(env.run.client, { to: { kind: "operator" },
+    kind: "operator-advice", refersTo: [ref],
+    idempotencyKey: `blocked-${ref}` });
+}
+
+// engine: missing. Which agent a reason goes to, and which kind of
+// person, is the protocol's; no engine function says. A matter for a
+// person goes to the client owner when an input is missing, else to
+// the operator.
+async function toPerson(env: MarketingToolEnv, i: MarketingEscalateInput,
+  key: string) {
+  const { run, ports } = env;
+  const owner = await ports.store.get(run.client, "switch", run.client);
+  const client = i.reason === "missing-input" && owner.ok;
+  const to = client && owner.ok ? { kind: "user" as const,
+    userId: owner.record.changedBy.userId, role: "client-owner" as const }
+    : { kind: "operator" as const };
+  const r = await ports.notify.put(run.client, { to, kind: client
+    ? "to-read" : "operator-advice", refersTo: [key],
+  idempotencyKey: key });
+  return r.ok ? marketingOk({ output: { to: to.kind, item: r.item.id } })
+    : marketingToolNo("store-failed", r.message);
+}
+
+async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
+  key: string) {
+  const { run, ports } = env;
+  const now = await ports.clock.now();
+  if (i.to === "person" || !now.ok) {
+    return marketingToolNo("store-failed", "no clock");
+  }
+  // Only a reference and a reason from the closed list: the escalating
+  // agent's own words are never put where another agent reads its task.
+  const todo = marketingEscalationTodo(i.reason);
+  const w = await ports.store.create(run.client, "task", { id: key,
+    client: run.client, agent: i.to, artifact: "escalation", todo,
+    step: "start", version: 1, key: key.slice(0, 36),
+    builtFrom: i.ref ? [i.ref] : [], period: run.task.period,
+    state: "queued", createdAt: now.instant });
+  const ok = w.ok || w.code === "exists";
+  return ok ? marketingOk({ output: { to: i.to, task: key,
+    replay: !w.ok } }) : marketingToolNo("store-failed", w.message);
+}
+
+/** `escalate`: a task to an agent, or an inbox item to a person; never
+ * both, and never for another client. */
+export async function marketingToolEscalate(env: MarketingToolEnv,
+  i: MarketingEscalateInput): Promise<MarketingToolAnswer> {
+  if (i.client !== env.run.client) {
+    return marketingToolNo("other-client", "not the task's client");
+  }
+  const key = marketingKeyedId("escalation", env.run.client,
+    env.run.task.id, String(i.to), i.reason,
+    i.ref ? `${i.ref.artifact}/${i.ref.version}` : "-");
+  return i.to === "person" ? toPerson(env, i, key)
+    : toAgent(env, i, key);
+}
+
+/** Cuts a platform's answer to `max` characters of its JSON text. */
+function cut(v: unknown, max: number): { text: string; cut: boolean } {
+  const s = JSON.stringify(v) ?? "null";
+  return { text: s.slice(0, max), cut: s.length > max };
+}
+
+/** `platform_read`: one read-only question to a linked platform, for the
+ * task's client; the answer is data, cut to a size. It changes nothing. */
+export async function marketingToolPlatform(env: MarketingToolEnv,
+  i: MarketingPlatformReadInput): Promise<MarketingToolAnswer> {
+  const { run, ports } = env;
+  if (i.client !== run.client) {
+    return marketingToolNo("other-client", "not the task's client");
+  }
+  const link = await ports.store.get(run.client, "connection", i.platform);
+  if (!link.ok || link.record.state !== "linked") {
+    return marketingToolNo("no-link", "the platform is not linked");
+  }
+  const r = await ports.connector.read(run.client, i);
+  if (!r.ok) {
+    return marketingToolNo(r.code === "rate-limited" ? "over-quota"
+      : "store-failed", r.message);
+  }
+  const max = env.opts.readBytes ?? 8000;
+  const c = cut(r.answer.data, max);
+  return marketingOk({ output: { asData: true, platform: i.platform,
+    question: i.question, dataText: c.text, cut: c.cut, cutTo: max } });
+}

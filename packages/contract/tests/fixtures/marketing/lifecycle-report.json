@@ -1,0 +1,387 @@
+{
+  "_from": "skills/crm-email-specialist/examples/rimal-lifecycle-report.md",
+  "envelope": {
+    "artifact": "lifecycle-report",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2027-02-04",
+    "author": "crm-email-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "lifecycle-map",
+        "version": 1
+      },
+      {
+        "artifact": "email-campaign",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "performance-lead",
+      "date": "2027-02-05"
+    },
+    "openItems": [
+      {
+        "item": "Fund the Arabic F2 template",
+        "owner": {
+          "person": "Layla, founder"
+        },
+        "due": "2027-02-12"
+      },
+      {
+        "item": "Start the 10 per cent F2 holdout",
+        "owner": "crm-email-specialist",
+        "due": "2027-02-08"
+      },
+      {
+        "item": "Re-read the Ramadan forecast",
+        "owner": "crm-email-specialist",
+        "due": "2027-02-06"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "marketing-analyst",
+        "next": "Fold into the February monthly report",
+        "by": "2027-02-08"
+      },
+      {
+        "to": "performance-lead",
+        "next": "Decide the F4 cap and the Arabic F2 spend",
+        "by": "2027-02-08"
+      }
+    ]
+  },
+  "body": {
+    "period": {
+      "month": "2027-01",
+      "dataCutOff": "2027-02-02"
+    },
+    "headline": [
+      {
+        "$lines": [
+          "Owned channels earned AED 45,402 in January, 21.6",
+          "per cent of AED 210,000 monthly revenue; flows made",
+          "AED 30,360 of it and two campaigns AED 15,042."
+        ]
+      },
+      {
+        "$lines": [
+          "The replenish flow earns the most per recipient (AED",
+          "15.39); opens are not used as evidence because 62",
+          "per cent of opens come from Apple Mail."
+        ]
+      },
+      {
+        "$lines": [
+          "Decision requested: raise the F4 enrolment cap and",
+          "fund the Arabic version of F2, the weakest flow in",
+          "Arabic."
+        ]
+      }
+    ],
+    "listHealth": {
+      "sendableList": {
+        "size": {
+          "value": 6640,
+          "unit": "count"
+        },
+        "change": {
+          "value": 540,
+          "unit": "count"
+        }
+      },
+      "growth": [
+        {
+          "source": "Checkout box",
+          "added": {
+            "value": 410,
+            "unit": "count"
+          }
+        },
+        {
+          "source": "Site form",
+          "added": {
+            "value": 130,
+            "unit": "count"
+          }
+        }
+      ],
+      "heldOut": {
+        "contacts": {
+          "value": 3300,
+          "unit": "count"
+        },
+        "why": {
+          "$lines": [
+            "No consent proof, kept for order messages only"
+          ]
+        }
+      },
+      "rates": {
+        "unsubscribe": {
+          "value": 0.5,
+          "unit": "percent"
+        },
+        "complaint": {
+          "value": 0.04,
+          "unit": "percent"
+        },
+        "bounce": {
+          "value": 0.6,
+          "unit": "percent"
+        }
+      },
+      "spamRate": {
+        "highestDaily": {
+          "value": 0.07,
+          "unit": "percent"
+        },
+        "reputation": "high"
+      }
+    },
+    "flows": {
+      "rows": [
+        {
+          "flow": "F1 Welcome",
+          "entrants": {
+            "value": 410,
+            "unit": "count"
+          },
+          "ordersOrLeads": {
+            "value": 29,
+            "unit": "count"
+          },
+          "revenue": "4002.00",
+          "perRecipient": "9.76"
+        },
+        {
+          "flow": "F2 Basket",
+          "entrants": {
+            "value": 1150,
+            "unit": "count"
+          },
+          "ordersOrLeads": {
+            "value": 72,
+            "unit": "count"
+          },
+          "revenue": "9936.00",
+          "perRecipient": "8.64"
+        },
+        {
+          "flow": "F3 Post-purchase",
+          "entrants": {
+            "value": 880,
+            "unit": "count"
+          },
+          "ordersOrLeads": {
+            "value": 61,
+            "unit": "count"
+          },
+          "revenue": "8418.00",
+          "perRecipient": "9.57"
+        },
+        {
+          "flow": "F4 Replenish",
+          "entrants": {
+            "value": 520,
+            "unit": "count"
+          },
+          "ordersOrLeads": {
+            "value": 58,
+            "unit": "count"
+          },
+          "revenue": "8004.00",
+          "perRecipient": "15.39"
+        }
+      ],
+      "holdout": {
+        "notApplicable": {
+          "$lines": [
+            "No holdout this month; a 10 per cent holdout on F2",
+            "starts in February and will be read directionally."
+          ]
+        }
+      }
+    },
+    "campaigns": {
+      "rows": [
+        {
+          "send": "C1 New-year roast",
+          "audience": {
+            "value": 6640,
+            "unit": "count"
+          },
+          "clicks": {
+            "value": 2.3,
+            "unit": "percent"
+          },
+          "ordersOrLeads": {
+            "value": 88,
+            "unit": "count"
+          },
+          "revenue": "12144.00"
+        },
+        {
+          "send": "C2 Winter brew guide",
+          "audience": {
+            "value": 3700,
+            "unit": "count"
+          },
+          "clicks": {
+            "value": 1.4,
+            "unit": "percent"
+          },
+          "ordersOrLeads": {
+            "value": 21,
+            "unit": "count"
+          },
+          "revenue": "2898.00"
+        }
+      ],
+      "best": {
+        "send": "C1",
+        "reason": {
+          "$lines": [
+            "A launch to the whole sendable list, AED 1.83 per",
+            "recipient."
+          ]
+        }
+      },
+      "worst": {
+        "send": "C2",
+        "reason": {
+          "$lines": [
+            "A guide with no product on the first screen, AED",
+            "0.78 per recipient."
+          ]
+        }
+      }
+    },
+    "whatsappAndSms": {
+      "whatsapp": {
+        "sent": {
+          "value": 410,
+          "unit": "count"
+        },
+        "delivered": {
+          "value": 372,
+          "unit": "count"
+        },
+        "replies": {
+          "value": 301,
+          "unit": "count"
+        },
+        "ordersOrBookings": {
+          "value": 426,
+          "unit": "count"
+        },
+        "optOuts": {
+          "value": 3,
+          "unit": "count"
+        },
+        "qualityRating": "green",
+        "messagingTier": {
+          "value": 250,
+          "unit": "count"
+        },
+        "spend": "160.00",
+        "rateCardDate": "2027-01-02"
+      },
+      "refusalRate": {
+        "before": {
+          "value": 14,
+          "unit": "percent"
+        },
+        "after": {
+          "value": 11,
+          "unit": "percent"
+        }
+      },
+      "sms": {
+        "notApplicable": "Rimal does not use SMS."
+      }
+    },
+    "crmAndPipeline": {
+      "dataQuality": {
+        "duplicateRate": {
+          "value": 1.8,
+          "unit": "percent"
+        },
+        "unknownSourceShare": {
+          "value": 9,
+          "unit": "percent"
+        }
+      },
+      "leadStage": {
+        "notApplicable": {
+          "$lines": [
+            "Rimal sells on site and has no lead stage, so leads,",
+            "win rate and first-touch time do not apply."
+          ]
+        }
+      },
+      "reconciliation": [
+        {
+          "source": "Klaviyo against the store's last click",
+          "platform": "45402.00",
+          "storeOrCrm": "36300.00",
+          "gap": {
+            "value": 20.0,
+            "unit": "percent"
+          },
+          "usualGap": {
+            "value": 19,
+            "unit": "percent"
+          }
+        }
+      ],
+      "flags": {
+        "$lines": [
+          "None; the gap is inside a quarter of its usual size",
+          "and the unknown-source share is below 15 per cent."
+        ]
+      }
+    },
+    "testsAndLearnings": [
+      {
+        "hypothesis": {
+          "$lines": [
+            "A benefit subject lifts clicks (subject line,",
+            "benefit against curiosity, on C1)."
+          ]
+        },
+        "sample": "3,320 per arm",
+        "result": {
+          "$lines": [
+            "Clicks 2.4 against 2.2 per cent, too small to detect",
+            "at this sample."
+          ]
+        },
+        "decision": "No winner, repeat on the next send."
+      },
+      {
+        "hypothesis": {
+          "$lines": [
+            "The offer lifts F2 revenue (basket message 3 with",
+            "AED 15 off)."
+          ]
+        },
+        "sample": "1,150 F2 entrants, no split",
+        "result": {
+          "$lines": [
+            "41 per cent of F2 revenue and most of its",
+            "unsubscribes."
+          ]
+        },
+        "decision": {
+          "$lines": [
+            "Keep it, excluding buyers in the last 30 days."
+          ]
+        }
+      }
+    ]
+  }
+}

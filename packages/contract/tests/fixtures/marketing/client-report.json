@@ -1,0 +1,492 @@
+{
+  "_from": "skills/marketing-analyst/examples/client-report-daleel.md",
+  "envelope": {
+    "artifact": "client-report",
+    "client": "Daleel Home Care",
+    "version": 1,
+    "date": "2026-04-06",
+    "author": "marketing-analyst",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "performance-report",
+        "version": 1
+      },
+      {
+        "artifact": "performance-report",
+        "version": 2
+      },
+      {
+        "artifact": "performance-report",
+        "version": 3
+      },
+      {
+        "artifact": "performance-report",
+        "version": 4
+      },
+      {
+        "artifact": "paid-report",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "managing-director",
+        "verdict": "agree",
+        "date": "2026-04-06"
+      }
+    ],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2026-04-07"
+    },
+    "openItems": [
+      {
+        "item": "Client decision on Al Ain reviews",
+        "owner": {
+          "person": "Khalid (owner)"
+        },
+        "due": "2026-04-14"
+      },
+      {
+        "item": "Contracts column in the job log",
+        "owner": {
+          "person": "Mariam (dispatcher)"
+        },
+        "due": "2026-04-15"
+      },
+      {
+        "item": "Judge Al Ain jobs per dirham (8 weeks)",
+        "owner": "marketing-analyst",
+        "due": "2026-06-09"
+      },
+      {
+        "item": "Answer: why paid cost is AED 82.2",
+        "owner": "marketing-analyst",
+        "due": "2026-04-06"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "managing-director",
+        "next": "Reviewed; no further step",
+        "by": "2026-04-06"
+      },
+      {
+        "to": "account-manager",
+        "next": "Prepare it for release to Khalid",
+        "by": "2026-04-08"
+      }
+    ]
+  },
+  "body": {
+    "period": "2026-03",
+    "executiveSummary": {
+      "resultAgainstGoal": {
+        "$lines": [
+          "452 booked jobs in March against 600 a month by 2026-09-30 (75% of",
+          "the way); blended cost AED 38.9 a job against at most AED 45.",
+          "Source: the dispatcher's log."
+        ]
+      },
+      "reasons": [
+        "Maps and repeat customers carry 53% of jobs (238 of 452)",
+        "Ramadan-aligned growth is +22%, above the raw +16.5%"
+      ],
+      "biggestRisk": {
+        "$lines": [
+          "Al Ain costs AED 58.1 a job against AED 35.9 in Abu Dhabi."
+        ]
+      },
+      "decisionRequested": {
+        "$lines": [
+          "Move AED 1,500 a month from Al Ain ads to review requests, by",
+          "2026-04-14."
+        ]
+      },
+      "nextMonthPlan": {
+        "$lines": [
+          "Tighten keywords, start Al Ain reviews, agree the capacity plan,",
+          "add a response-time tile."
+        ]
+      }
+    },
+    "resultsAgainstGoal": {
+      "kpis": [
+        {
+          "kpi": "Booked jobs",
+          "goal": {
+            "value": 600,
+            "unit": "jobs a month",
+            "date": "2026-09-30"
+          },
+          "actual": {
+            "value": 452,
+            "unit": "count"
+          },
+          "gap": {
+            "value": 148,
+            "unit": "count"
+          },
+          "pace": "75% of goal, needs +33% by 2026-09-30",
+          "status": "behind",
+          "source": "log"
+        },
+        {
+          "kpi": "Blended cost per booked job",
+          "goal": {
+            "value": 45,
+            "unit": "AED a job, at most",
+            "date": "2026-03-01"
+          },
+          "actual": {
+            "value": 38.9,
+            "unit": "aed"
+          },
+          "gap": {
+            "value": -6.1,
+            "unit": "aed"
+          },
+          "pace": "Better than goal in the month and in February (AED 42.0)",
+          "status": "ahead",
+          "source": "log"
+        },
+        {
+          "kpi": "New annual contracts",
+          "goal": {
+            "value": 120,
+            "unit": "contracts",
+            "date": "2026-12-31"
+          },
+          "actual": {
+            "notKnown": {
+              "$lines": [
+                "Contracts are not logged by source, Mariam (dispatcher) adds",
+                "a column by 2026-04-15"
+              ]
+            }
+          },
+          "gap": {
+            "notKnown": "Same fix"
+          },
+          "pace": {
+            "notKnown": "Same fix"
+          },
+          "status": "not-measurable-yet",
+          "source": "log"
+        }
+      ],
+      "budgetPacing": {
+        "spend": "17600.00",
+        "budget": "18000.00",
+        "percent": {
+          "value": 98,
+          "unit": "percent"
+        }
+      },
+      "comparisonBasis": {
+        "$lines": [
+          "March 2026 against February 2026 and, by event window, against",
+          "March 2025; Ramadan days are compared with Ramadan days."
+        ]
+      }
+    },
+    "channelPerformance": {
+      "rows": [
+        {
+          "channel": "Google Ads",
+          "spend": "17600.00",
+          "outcome": {
+            "value": 214,
+            "unit": "count"
+          },
+          "costPerOutcome": {
+            "value": 82.2,
+            "unit": "aed"
+          },
+          "change": "jobs +9.2%, cost per job -6.3%",
+          "note": {
+            "$lines": [
+              "The platform reports 301 conversions, ratio 1.41, calls that do",
+              "not book"
+            ]
+          },
+          "source": "log"
+        },
+        {
+          "channel": "Maps and profile",
+          "spend": "0.00",
+          "outcome": {
+            "value": 128,
+            "unit": "count"
+          },
+          "costPerOutcome": {
+            "value": 0,
+            "unit": "aed"
+          },
+          "change": "jobs +6.7%",
+          "note": "organic",
+          "source": "log"
+        },
+        {
+          "channel": "Direct and repeat",
+          "spend": "0.00",
+          "outcome": {
+            "value": 74,
+            "unit": "count"
+          },
+          "costPerOutcome": {
+            "value": 0,
+            "unit": "aed"
+          },
+          "change": "jobs +23.3%",
+          "note": "repeat work",
+          "source": "log"
+        },
+        {
+          "channel": "Referral",
+          "spend": "0.00",
+          "outcome": {
+            "value": 36,
+            "unit": "count"
+          },
+          "costPerOutcome": {
+            "value": 0,
+            "unit": "aed"
+          },
+          "change": "jobs +5.9%",
+          "note": "source entered by the dispatcher",
+          "source": "log"
+        },
+        {
+          "channel": "Total",
+          "spend": "17600.00",
+          "outcome": {
+            "value": 452,
+            "unit": "count"
+          },
+          "costPerOutcome": {
+            "value": 38.9,
+            "unit": "aed"
+          },
+          "change": "jobs +10.2%",
+          "note": "blended",
+          "source": "log"
+        }
+      ],
+      "spendAndFees": {
+        "$lines": [
+          "Media spend only; the agency fee is outside this report and there",
+          "is no rebate or mark-up."
+        ]
+      }
+    },
+    "theStoryOfTheMonth": [
+      {
+        "what": {
+          "$lines": [
+            "Maps and repeat customers carry the month. Organic, repeat and",
+            "referral jobs are 238 of 452 (53%); paid cost per job is AED",
+            "82.2."
+          ]
+        },
+        "soWhat": {
+          "$lines": [
+            "31% of first-time customers book again within twelve months, so",
+            "paid cost is the figure to improve."
+          ]
+        },
+        "nowWhat": {
+          "action": {
+            "$lines": [
+              "Tightens keywords and adds negatives; expect paid cost below",
+              "AED 70 [judgment]."
+            ]
+          },
+          "owner": "ppc-specialist",
+          "date": "2026-04-10"
+        },
+        "evidence": "The channel figures above."
+      },
+      {
+        "what": {
+          "$lines": [
+            "Growth is real once Ramadan is aligned. 14.7 jobs a day on",
+            "Ramadan days in 2026 against 12.1 in 2025, +22%; the raw month",
+            "gives +16.5%."
+          ]
+        },
+        "soWhat": "The calendar hid some of the improvement.",
+        "nowWhat": {
+          "action": {
+            "$lines": [
+              "Keeps event-aligned comparisons in every report, from the",
+              "2026-05-04 report."
+            ]
+          },
+          "owner": "marketing-analyst",
+          "date": "2026-05-04"
+        },
+        "evidence": {
+          "$lines": [
+            "2026 Ramadan days 1 to 19 March, 280 jobs; Eid days 20 to 22, 36",
+            "jobs (12.0 a day); days 23 to 31, 136 jobs (15.1 a day). March",
+            "2025 (client log): Ramadan days 1 to 29, 350 jobs (12.1 a day),",
+            "last 2 days 38 jobs; sum 388."
+          ]
+        }
+      },
+      {
+        "what": {
+          "$lines": [
+            "Al Ain underperforms. Abu Dhabi AED 14,000 and 390 jobs (AED",
+            "35.9); Al Ain AED 3,600 and 62 jobs (AED 58.1)."
+          ]
+        },
+        "soWhat": {
+          "$lines": [
+            "Al Ain's profile shows 4.1 stars from 73 reviews against 4.6 from",
+            "540; the cause is probable (weaker trust signals)."
+          ]
+        },
+        "nowWhat": {
+          "action": "Starts review requests in Al Ain.",
+          "owner": {
+            "person": "Mariam (dispatcher)"
+          },
+          "date": "2026-04-14"
+        },
+        "evidence": "The city split from the dispatcher's log."
+      }
+    ],
+    "learningsAndTests": [
+      {
+        "testOrLearning": "Call tracking live from 2026-03-06",
+        "result": "Calls are now visible",
+        "decision": "Rates exclude earlier days"
+      },
+      {
+        "testOrLearning": "Arabic headline variant, 3 weeks",
+        "result": {
+          "$lines": [
+            "Click rate 4.1% against 4.0%, no reliable difference (a null",
+            "result)"
+          ]
+        },
+        "decision": "Keep both versions and rerun at the next sale"
+      }
+    ],
+    "recommendations": [
+      {
+        "recommendation": "Move AED 1,500 a month from Al Ain ads to reviews",
+        "owner": "ppc-specialist",
+        "costAed": "1500.00",
+        "effect": {
+          "$lines": [
+            "Loses about 26 ad jobs a month (1,500 / 58.1) and must add more",
+            "in Al Ain"
+          ]
+        },
+        "deadline": "2026-04-14",
+        "clientDecides": "yes"
+      },
+      {
+        "recommendation": "Add a response-time tile for emergency calls",
+        "owner": "marketing-analyst",
+        "costAed": "0.00",
+        "effect": "Measures time to answer",
+        "deadline": "2026-04-20",
+        "clientDecides": "no"
+      },
+      {
+        "recommendation": "Agree the April to September capacity plan",
+        "owner": "account-manager",
+        "costAed": "0.00",
+        "effect": "Marketing can slow when technicians are full",
+        "deadline": "2026-04-30",
+        "clientDecides": "yes"
+      }
+    ],
+    "nextMonth": {
+      "priorities": [
+        "Tighten keywords by 2026-04-10",
+        "Start Al Ain reviews on 2026-04-14",
+        "Capacity plan with Khalid (owner) by 2026-04-30",
+        "Weekly cost-per-job watch"
+      ],
+      "calendarEvents": [
+        "Start of the air-conditioning peak (April to September)",
+        "No Eid in April"
+      ],
+      "risks": [
+        {
+          "risk": "Technician capacity in the peak",
+          "response": "We slow ads when the dispatcher reports full days"
+        },
+        {
+          "risk": "Paid cost above AED 90 for two days",
+          "response": "The alert goes to performance-lead the same day"
+        },
+        {
+          "risk": "Calls before 2026-03-06 were not tracked",
+          "response": "We keep rates from that date only"
+        }
+      ]
+    },
+    "appendix": {
+      "definitions": [
+        {
+          "metric": "Booked job",
+          "definition": "A job in the dispatcher's log with a date"
+        },
+        {
+          "metric": "Blended cost",
+          "definition": "Media spend over all booked jobs"
+        },
+        {
+          "metric": "Other KPIs",
+          "definition": {
+            "$lines": [
+              "Other KPI definitions live in the shared measurement pack (KPI",
+              "files)"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Dispatcher's job log",
+          "datePulled": "2026-04-04"
+        },
+        {
+          "source": "Google Ads",
+          "datePulled": "2026-04-04"
+        },
+        {
+          "source": "GA4",
+          "datePulled": "2026-04-04"
+        }
+      ],
+      "knownGaps": [
+        {
+          "gap": "Walk-in and referral source is entered by the dispatcher",
+          "size": "36 referral jobs, 8% of 452"
+        }
+      ],
+      "arabicSummary": {
+        "arabic": {
+          "$lines": [
+            "ملخص تنفيذي: بلغ عدد الأعمال المحجوزة في مارس 452 عملاً من هدف",
+            "600، بتكلفة 38.9 درهماً للعمل الواحد."
+          ]
+        },
+        "gloss": {
+          "$lines": [
+            "booked jobs in March were 452 of a goal of 600, at AED 38.9 a",
+            "job."
+          ]
+        }
+      }
+    }
+  }
+}

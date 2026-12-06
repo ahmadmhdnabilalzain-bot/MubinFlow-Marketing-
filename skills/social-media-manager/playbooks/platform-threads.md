@@ -1,0 +1,50 @@
+# Playbook: Threads
+
+Verified: 2026-12-06
+
+## Trigger
+
+A client with a conversational brand voice and an existing Instagram
+audience. Threads' ad reach in the UAE is small beside Instagram and
+TikTok; read the [UAE market pack](../../uae-market/SKILL.md) (its
+media-platforms file) for the sourced figures. Add it only after
+Instagram and one other platform run well [judgment].
+
+## Facts to plan with
+
+- Text posts are up to 500 characters; images JPEG or PNG up to 8 MB;
+  video up to 5 minutes and 1 GB; carousels of 2 to 20 items. [S69]
+- The API allows 1,000 replies per rolling 24 hours; read the live
+  figure from `threads_publishing_limit`. [S69] The 250 posts cap is
+  in the platform-specs pack, Pinterest and Threads file.
+- Reply controls: everyone, accounts you follow, mentioned only,
+  parent author only, followers only; replies can be hidden through
+  the API. [S70]
+- One topic tag per post. [S70]
+
+## Inputs
+
+`content-pillars`, `copy-deliverable`, `brand-guidelines` for voice,
+`access-checklist` (Threads login via Instagram).
+
+## Steps
+
+1. Post two to three times a week: opinions, questions, short
+   behind-the-scenes lines. Done when scheduled.
+2. Ask one question per post; reply to replies for 30 minutes.
+3. Set reply controls for sensitive topics.
+4. Log.
+
+## Decision point
+
+If the client cannot reply within hours, skip Threads: a conversation
+network punishes silence.
+
+## Failure modes
+
+- Pasting Instagram captions; write native short text.
+- Treating tags as hashtags; use one topic tag only. [S70]
+
+## Effort
+
+Two hours a week.

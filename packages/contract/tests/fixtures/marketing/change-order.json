@@ -1,0 +1,177 @@
+{
+  "_from": "skills/account-manager/examples/change-order-tharwa.md",
+  "envelope": {
+    "artifact": "change-order",
+    "client": "Tharwa Advisory",
+    "version": 2,
+    "date": "2026-10-13",
+    "author": "account-manager",
+    "status": "released",
+    "builtFrom": [
+      {
+        "artifact": "proposal",
+        "version": 1
+      },
+      {
+        "artifact": "roadmap-90d",
+        "version": 3
+      },
+      {
+        "artifact": "work-request",
+        "version": 4
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "managing-director",
+      "date": "2026-10-13"
+    },
+    "clientApproval": {
+      "name": "Hessa",
+      "role": "managing partner",
+      "date": "2026-10-14",
+      "proof": "email in the ticket"
+    },
+    "release": {
+      "by": "the agency's duty person",
+      "date": "2026-10-13",
+      "level": 1
+    },
+    "openItems": [
+      {
+        "item": "Record the client's decision",
+        "owner": "account-manager",
+        "due": "2026-10-15"
+      },
+      {
+        "item": "Review three scripts, 45 minutes each",
+        "owner": {
+          "person": "Hessa, managing partner"
+        },
+        "due": "2026-10-28"
+      },
+      {
+        "item": "Add AED 1,200 subtitle invoice line",
+        "owner": "operations-manager",
+        "due": "2026-10-31"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "project-manager",
+        "next": "Re-plan the November calendar",
+        "by": "2026-10-15"
+      },
+      {
+        "to": "operations-manager",
+        "next": "Confirm video capacity",
+        "by": "2026-10-15"
+      },
+      {
+        "to": "managing-director",
+        "next": "Sign off the AED 1,200 follow-on",
+        "by": "2026-10-31"
+      }
+    ]
+  },
+  "body": {
+    "request": {
+      "quote": {
+        "$lines": [
+          "Can we do a short video series on the new corporate",
+          "tax changes for our clients? Five videos. Need them",
+          "before the filing deadline. Also add Arabic subtitles."
+        ]
+      },
+      "date": "2026-10-11",
+      "channel": "WhatsApp",
+      "scopeLine": {
+        "$lines": [
+          "two LinkedIn posts a week, one monthly newsletter and",
+          "lead-generation ads"
+        ]
+      },
+      "sender": {
+        "name": "Hessa",
+        "role": "managing partner"
+      },
+      "scopeLineSource": "proposal, Scope of work"
+    },
+    "change": {
+      "deliverables": "five videos with Arabic subtitles",
+      "deliveryDate": "2026-11-28",
+      "hours": {
+        "value": 37.5,
+        "unit": "hours"
+      },
+      "arithmetic": {
+        "$lines": [
+          "5 videos at 6 hours is 30, plus 5 subtitle files at",
+          "1.5 hours is 7.5, so 37.5 hours"
+        ]
+      },
+      "rate": "320.00",
+      "price": "12000.00",
+      "removedOrMoved": {
+        "$lines": [
+          "Hessa reviews each script (45 minutes). The November",
+          "newsletter moves one week."
+        ]
+      }
+    },
+    "effect": {
+      "schedule": {
+        "$lines": [
+          "four weeks of video work; the newsletter moves from",
+          "2026-11-05 to 2026-11-12"
+        ]
+      },
+      "resources": "37.5 hours, about 40 percent of monthly capacity",
+      "results": "0.00",
+      "margin": {
+        "notKnown": {
+          "$lines": [
+            "`operations-manager` computes it by 2026-10-14 from",
+            "the hours and the rate card"
+          ]
+        }
+      }
+    },
+    "options": [
+      {
+        "offer": {
+          "$lines": [
+            "we can do five videos with Arabic subtitles if you",
+            "decide by 2026-10-14 and review each script"
+          ]
+        },
+        "price": "10500.00",
+        "date": "2026-11-28"
+      },
+      {
+        "offer": {
+          "$lines": [
+            "we can do three videos without subtitles if we skip",
+            "four LinkedIn posts in November and December"
+          ]
+        },
+        "price": "0.00",
+        "date": "2026-11-21"
+      }
+    ],
+    "recommendation": {
+      "$lines": [
+        "Offer both; option 2 keeps things simple, option 1",
+        "earns the margin. Message to Hessa on 2026-10-12 at",
+        "08:45: \"Good morning Hessa. Yes, we can do the",
+        "corporate tax series. It sits outside the current",
+        "scope, so here are two ways: five videos with Arabic",
+        "subtitles by 28 November for AED 10,500, or three",
+        "videos without subtitles by 21 November at no extra",
+        "cost if we skip four LinkedIn posts. Which suits you",
+        "better? I need your decision by Wednesday to hold the",
+        "production dates.\""
+      ]
+    }
+  }
+}

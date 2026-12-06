@@ -1,0 +1,61 @@
+# Tool stack governance
+
+**Trigger:** a tool request; a renewal in 60 days; a monthly access
+review; an unexpected charge; someone leaves; a vendor changes terms
+or has an incident.
+
+**Inputs:** tool inventory, invoices and card statements, access logs,
+usage data, `ops-review`.
+
+**Output:** an updated inventory, a decision note (buy, extend,
+decline, cancel), and findings in the `ops-review`.
+
+## Steps
+
+1. Keep the inventory current (fields in
+   [tool selection](../frameworks/tool-selection.md)). Done when every
+   charge on the card statement matches an inventory row, and every row
+   has an owner and backup.
+2. New request: run the selection criteria. Done when a decision note
+   exists and a person released the spend (buying, upgrading or
+   cancelling a tool is a release).
+3. Access: monthly, use the [access review](../checklists/access-review.md).
+   Done when every account maps to a current person or agent.
+4. Renewal: 60 days before, pull usage and cost per active user.
+   Decide renew, downsize, replace or cancel. Done when the notice
+   deadline is in the calendar.
+5. Security: two-factor on every tool with client or financial data;
+   admins on phishing-resistant methods where supported (see
+   [access management](../frameworks/access-management.md)). Done when
+   the inventory shows the method per tool.
+6. Data: record data classes and region per tool (see uae.md). Done
+   when no tool with personal data lacks a data-terms check.
+7. Retire: export data, revoke access, cancel, remove from every
+   automation, update SOPs. Done when logins fail and no automation
+   references the tool.
+
+## Decision points
+
+- Two tools do the same job: keep the one with the API, the data
+  terms and more users; retire the other within 60 days.
+- A tool is used by one person: it needs a backup user or it goes.
+- Free plan used for client work: check data terms and limits before
+  renewing it into the stack.
+- Price rise over 15 per cent at renewal: compare alternatives
+  [judgment].
+
+## Quality gate
+
+No unowned tool; no subscription without a use; no renewal reached
+without a decision.
+
+## Failure modes
+
+- Shadow IT: a card charge with no inventory row. Detect monthly from
+  statements.
+- Auto-renewal of unused seats: detect by logins in 60 days.
+- Tool owner leaves: detect by the leaver checklist.
+- A tool's API limit blocks an automation: log limits in the
+  inventory (see tools.md).
+
+**Effort:** monthly, one hour; per request, thirty minutes.

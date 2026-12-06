@@ -1,0 +1,70 @@
+# Playbook: specify a landing page
+
+Trigger: a new campaign, a rebuild, or an audit finding that needs a
+new page. Output: `landing-page-spec`
+([template](../templates/landing-page-spec.md)). Effort: 3 to 5 hours.
+
+## Inputs
+
+`marketing-strategy`, `measurement-plan` (events), `performance-report`,
+`optimisation-plan`, the audience and offer, ad copy and keywords
+from the ppc-specialist, brand rules, proof assets, legal limits.
+
+## Steps
+
+1. Define the one conversion and the visitor's intent per traffic
+   source. Done when each ad group maps to one page and one action.
+2. Write the message-match table
+   ([message match](../frameworks/message-match-and-first-screen.md)).
+   Done when the first-screen promise repeats each ad's promise.
+3. Order the sections by the visitor's questions, not the
+   company's story. A usual order: promise and action; proof
+   snapshot; what you get; how it works; price or range; proof in
+   depth; objections; guarantees; final action. Done when each section
+   names the question it answers and its owner.
+4. Spec the first screen for 360 by 640 px, then desktop.
+5. Plan proof and trust ([trust](../frameworks/trust-and-social-proof.md));
+   each item has a source and a client approver.
+6. Spec the form or contact route ([forms playbook](forms-and-lead-flows.md)).
+7. Bilingual and RTL rules: Arabic is its own page, not a
+   translation widget; mirror the layout with `dir="rtl"` and logical
+   CSS properties [S51]; isolate numbers and Latin terms with
+   bidirectional markup [S52]; set `lang` on pages and on language
+   switch links [S53]. Done when each language has a mirrored
+   wireframe note.
+8. Technical requirements: copy the page weight budget from the
+   web-developer pack's performance budget file and state the vitals
+   (LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile [S2]); list
+   the events the page must fire, copied from the `measurement-plan`
+   by the measurement pack's event names (the spec defines none);
+   consent as in the plan; accessibility; no pop-ups on arrival.
+9. Compliance: claims list for the client's signer; prices shown with
+   VAT ([uae.md](../uae.md)).
+10. Test plan: the first test the page enables; or the reason the page
+    cannot be tested.
+11. Quality gate: [pre-handoff checklist](../checklists/pre-handoff.md).
+    Send to performance-lead; then to web-developer, copywriter and
+    graphic-designer through the artifact.
+
+## Decision points
+
+- One page or many: build separate pages when intent differs
+  (emergency repair against annual contract); one page with sections
+  when intent is the same.
+- Navigation: remove for paid landing pages when the page is a single
+  action; vendor tests of removal show mixed results and no sample
+  details [S67][S68], so do not promise a lift.
+- Long page against short: long suits high-consideration purchases
+  and cold traffic; short suits warm traffic and low price
+  [judgment].
+
+## Failure modes
+
+- A spec that is a design brief in disguise; keep to requirements.
+- Copy placeholders left for the copywriter to guess; give the points.
+- A page in English only for an Arabic ad.
+
+## What to check first when a new page underperforms
+
+Message match against live ads, speed on mobile, first-screen
+clarity test.

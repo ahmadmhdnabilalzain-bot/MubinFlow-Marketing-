@@ -1,0 +1,172 @@
+# Judging a result
+
+You cannot watch or hear. Judge from what the product's analysis
+gives, against the brief, with evidence, and cite it: never say you
+watched or listened. The verdict is one of: accept, change one thing
+and retry, or stop and take another route. Judge every completed
+result before anything else is submitted.
+
+## What the analysis supplies, and what it cannot show
+
+- Pictures: technical data (size, ratio, format) and a described
+  read of the picture; comparison with the reference where used.
+- Video: sampled frames, shot boundaries, technical data (duration,
+  ratio, frame rate, resolution, audio track) and, where the product
+  gives them, difference scores between consecutive frames at full
+  frame rate. Scores show jumps and cuts, not whether motion looks
+  smooth.
+- Audio: measured loudness, true peak, clipping, duration, silence
+  at the ends, and for speech a timed transcript. A transcript shows
+  which words the transcriber heard, which is not always what was
+  said: it may carry the transcriber's error, and one primed with
+  the brand's key terms can show a name as written when it was said
+  wrongly [S7].
+- The viewer's report, when the product gives one: a model has taken
+  the finished file, picture and sound, and answered a fixed list of
+  questions (motion, artefacts, whether the product stays true while
+  it moves, how names and prices are said, tone of voice, mood and
+  tempo of music, whether on-screen words can be read), each with how
+  sure it is. Cite it by question and its sureness.
+
+Missing input rule: if an input is absent write "cannot judge:
+<input> missing". A result with a missing input is not accepted.
+
+## What needs the viewer or a person
+
+Eyes on motion and ears are not available to the agent. For these,
+write `confirmed by the viewer's report: <question>` when a report
+is given and it is sure; otherwise `person to confirm: <what>`. A
+report that is unsure, or absent, holds the piece.
+
+- smoothness and flicker of motion;
+- physics: liquids, cloth, steam, shadows moving with light;
+- a product's fidelity while it moves;
+- hands and faces across frames in a hero shot;
+- pronunciation of English words, stress, accent and tone;
+- emotion and warmth of a voice;
+- tempo, mood and melody of music, and whether a loop joins cleanly;
+- the quality of a cloned voice.
+
+Two stay with a person even when the viewer is sure, unless the brand
+sheet the client confirmed covers the exact word: cultural
+correctness of dress and setting for a UAE audience, and whether an
+Arabic name is said correctly. Write the confirming person's role on
+the sheet.
+
+## Step 1: hard gates (any failure: not accepted)
+
+1. Delivered as asked: size, ratio, length, resolution.
+2. No text, lettering, logo, watermark or subtitle where none was
+   asked (frames). Portrait video can show subtitles even when not
+   asked [S23]. Frames are sampled: a clean sample does not prove the
+   frames between; say so.
+3. Product identity in the sampled frames (a hard rule: a frame in
+   which the product's shape, label or colour is wrong is a failed
+   attempt, product-fidelity.md): shape, colour family and
+   print position match the reference in first, middle and last
+   samples. Fidelity in motion is a viewer or person item.
+4. No real person's likeness without consent on file.
+5. No sampled frame shows a refused or risky element.
+6. Speech: the transcript matches the script. A word wrong in the
+   transcript is first a question about the sound, not an attempt:
+   the transcriber may be wrong. Do not spend an attempt until the
+   viewer or a person has confirmed what was said.
+7. Raw audio: no clipping and no true peak over the limit. A file
+   that clips cannot be repaired by gain and fails. Loudness is not
+   a gate on a raw generated file: a file that is only too loud or
+   too quiet is set in the edit.
+8. Clean space is empty in every sampled frame.
+
+## Layers and craft
+
+- A music bed alone is unfinished: every layer the sheet names
+  (music with a licence, designed effects, room tone, voice where
+  needed) must be present, sound-finish.md.
+- A piece has no craft score until the viewer or a person has made the
+  side-by-side with the named reference pieces (reference-method.md).
+  The checklist is the floor under the question, not the answer.
+
+## Step 2: checks the samples can show
+
+- Count visible fingers in sampled frames with a hand; an extra or
+  fused finger fails a hero shot.
+- Difference scores and samples: sudden jumps, objects appearing, or
+  cuts where none were asked.
+- Light and style match the brief's sentence and the series. Exact
+  brand colour is not judged on a generated frame.
+- Sound: starts and ends cleanly; no stray words in the transcript.
+- Speech length within about 5 per cent of the slot (voice.md).
+
+## Defect list: input or marker
+
+Check each against the whole length, not one frame. "Looks impressive
+in one frame" is not acceptance: the clip must hold for its full
+duration and fit the cut. Each defect names the input that can show
+it; where it is a viewer or person item the marker says so.
+
+- Geometry, perspective and reflections that disagree (a table edge
+  that bends, a mirror that shows another room): sampled frames show
+  it where it is large; otherwise the viewer or a person.
+- Objects that morph or vanish: compare each sampled frame to the one
+  before and to the plate; a jump in the difference scores marks the
+  frame to inspect; between samples, the viewer or a person.
+- Warping and ghosting (doubled edges, smeared limbs): sampled
+  frames at the edges of moving things; difference scores that stay
+  high show instability; the viewer or a person.
+- Flicker and temporal inconsistency: difference scores at full frame
+  rate show jumps; smoothness is the viewer's or a person's.
+- Background changes between shots: first and last samples of each
+  shot against the continuity sheet (references-consistency.md).
+- Camera movement that was not asked for: the sampled frames' framing
+  against the request; shot boundaries; a locked-camera plate must
+  show the same framing in first, middle and last samples.
+- Watermarks and generation artefacts: sampled frames; a clean
+  sample does not prove the frames between; say so.
+- Text, logos, labels, UI: sampled frames (the existing gate).
+- Fit to the cut: duration and ratio from technical data; first and
+  last frames suit the neighbouring shots; the viewer or a person for
+  rhythm.
+
+## Step 3: the verdict
+
+- Accept: all gates pass; checks pass or fail only in ways editing
+  can fix (trim, crop, level, cover a corner); every viewer or person
+  item is confirmed.
+- Retry (attempt 1 only): a gate or check fails, one cause in
+  second-attempt.md, one change, and the piece's ceiling and header
+  allow it. Write cause, change, why.
+- Stop: the failure is in the model's weakness list for the shot
+  (choosing-models.md); or the first result fails in more than one
+  independent way; or attempt 2 fails; or the ceiling would be
+  passed. Take a fallback that needs no new paid call
+  (fallbacks.md). Never request a third attempt.
+
+## Evidence format
+
+Check, input used, what it showed, verdict.
+
+## Worked judgments
+
+1. Clip first result: first, middle and last frames show the cup in
+   place, steam present, no boundaries, 5.0 s, 9:16, no audio, no
+   subtitles in samples, no jump in the difference scores. The viewer
+   is sure the steam moves smoothly. Verdict: accept.
+2. Same, viewer absent: hold; `person to confirm: smoothness`.
+3. Clip with a second cup at frame 4: the cause is an open scene; one
+   change; retry.
+4. Voice transcript reads "three hundred and fifty" for "three
+   hundred and fifteen": ask for the viewer's report or a person on
+   what was said. If confirmed, the script already had words, so the
+   cause is the model: attempt 2 on Multilingual v2, script unchanged
+   (voice.md).
+5. A music file with true peak over the limit: gate fail, however
+   good it sounds; and a file only too quiet passes the gate and is
+   levelled in the edit.
+
+## Failure modes
+
+- Accepting because it "looks fine".
+- Treating a retry as a free look.
+- Retrying a defect editing would fix.
+- Judging brand colour from a generated frame.
+- Spending an attempt on a transcript mismatch no one has heard.
