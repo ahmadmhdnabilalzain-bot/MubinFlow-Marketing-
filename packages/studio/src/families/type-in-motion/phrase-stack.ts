@@ -7,7 +7,8 @@ import type { Ctx, StudioNode } from '../../node';
 import { p, type TextValue } from '../../props';
 import { PANEL_PROPS, bandOf, panelFor } from '../../scrim';
 import {
-  clampY, clampYEnv, linesOf, pickFont, safeBox, safeWidth, textStyle,
+  clampY, clampYEnv, linesOf, pickFont, safeBox, safeHeight, safeWidth,
+  textStyle,
 } from '../../textkit';
 import { CURVE_NAMES, curve, slotNode, slotOf, widthOf, type CurveName }
   from './kit';
@@ -38,16 +39,20 @@ interface Row {
 /** Each line at the size that makes it exactly `width` wide. */
 export function rowsOf(pr: Props, ctx: Ctx, width: number): Row[] {
   const lang = pr.text.lang;
-  return linesOf(pr.text.text).map((text, i) => {
+  const rows = linesOf(pr.text.text).map((text, i) => {
     const weight = pr.emphasis === i + 1 || pr.emphasis === 0 ? 700 : 400;
     const at100 = widthOf(ctx, text, lang, 100, weight);
     const cap = lang === 'ar' ? pr.maxSize * 0.62 : pr.maxSize;
     const size = Math.min(cap, (100 * width) / at100);
     const sc = pickFont(ctx.fonts, lang, weight).scale;
-    // Arabic marks above and below need room: leading of 1.2 or more.
-    const lead = lang === 'ar' ? Math.max(1.2, pr.leading) : pr.leading;
+    // Arabic marks above and below need room: leading of 1.5 or more.
+    const lead = lang === 'ar' ? Math.max(1.5, pr.leading) : pr.leading;
     return { text, size, weight, lineH: size * sc * lead };
   });
+  // The block never outgrows the safe zone: every line shrinks alike.
+  const total = rows.reduce((s, r) => s + r.lineH, 0);
+  const k = Math.min(1, (safeHeight(ctx) * 0.94) / total);
+  return rows.map((r) => ({ ...r, size: r.size * k, lineH: r.lineH * k }));
 }
 
 const blockWidth = (pr: Props, ctx: Ctx): number =>
@@ -111,7 +116,7 @@ export const phraseStack = defineComponent<Props>({
       + 'word does not grow without limit.',
     { def: 330, min: 80, max: 600 }),
     p.num('leading', 'Line height as a share of the size.',
-      { def: 0.95, min: 0.85, max: 1.1 }),
+      { def: 1, min: 0.85, max: 1.1 }),
     p.int('emphasis', 'Which line (1 first) is bold and the rest '
       + 'regular; 0 sets every line bold.', { def: 0, min: 0, max: 5 }),
     p.num('y', 'Vertical centre in the safe zone, 0 to 1.',
