@@ -1496,3 +1496,24 @@ in `org/runtime.json` for the test run; its file is generated from
 that. Every other agent keeps its model. The run record names the
 model that served each step, so the test can be compared with a
 run on the earlier setting.
+
+### 4an. The first run: expert decides, one week, the why (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-35.md`.
+
+- **Approvals.** For this run the client has chosen "let the
+  expert decide": the client's approvals are given in advance, and
+  the decisions file records each as given by the owner on this
+  date under that choice. Nothing is published; the connectors
+  stay demo.
+- **One week, not a month.** The plan is made as the product makes
+  it, and the content shown to the owner is one week's worth.
+- **What the record must answer, in plain words:** whether it
+  reads as an agency running on its own; how each decision was
+  reached; what the competitor study found and who found it; where
+  the idea of each piece came from; who approved it; who wrote the
+  copy, and on what basis. Every answer is drawn from the
+  documents and the agents' own records, never written for them.
+- **The lead examines every part** of the run and says where it
+  falls short.

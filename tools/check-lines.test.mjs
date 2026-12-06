@@ -144,3 +144,19 @@ test('listFiles skips a directory the caller names', () => {
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('a copied skill is not checked, our own text beside it is', () => {
+  const root = tempRoot();
+  try {
+    const long = `${'a'.repeat(81)}\n`;
+    put(root, 'skills/external/copied/SKILL.md', long);
+    assert.equal(cli(root).status, 0);
+    put(root, 'skills/external/_bridge/SKILL.md', long);
+    const out = cli(root);
+    assert.equal(out.status, 1);
+    assert.match(out.stderr, /external\/_bridge\/SKILL\.md:1 exceeds/);
+    assert.doesNotMatch(out.stderr, /copied/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});

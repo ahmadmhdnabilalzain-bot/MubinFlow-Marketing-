@@ -9,6 +9,9 @@ export const ROOTS = ['skills', 'evals', 'org', 'tools', 'agents',
   'packages', 'scripts', 'docs', 'protocol'];
 // The owner's words are kept verbatim: never reflowed, never checked.
 export const SKIP_PATHS = ['docs/direction'];
+// Skills copied from public sources keep their own text; a folder that
+// starts with "_" there is ours and is checked.
+export const EXTERNAL = 'skills/external';
 const ROOT_EXTS = new Set(['.md', '.json']);
 const EXTS = new Set(['.ts', '.tsx', '.css', '.html', '.json', '.mjs',
   '.md', '.sql']);
@@ -64,10 +67,20 @@ function parseRoot(argv) {
   return path.resolve(argv[i + 1]);
 }
 
+// The copied skills under skills/external, as absolute directories.
+export function copiedSkills(root) {
+  const base = path.join(root, EXTERNAL);
+  if (!fs.existsSync(base)) return [];
+  return fs.readdirSync(base, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && !e.name.startsWith('_'))
+    .map((e) => path.join(base, e.name));
+}
+
 export function main(argv) {
   const root = parseRoot(argv);
   let bad = 0;
-  const skipped = new Set(SKIP_PATHS.map((p) => path.join(root, p)));
+  const skipped = new Set([...SKIP_PATHS.map((p) => path.join(root, p)),
+    ...copiedSkills(root)]);
   const files = [...rootFiles(root)];
   for (const dir of ROOTS) {
     const abs = path.join(root, dir);

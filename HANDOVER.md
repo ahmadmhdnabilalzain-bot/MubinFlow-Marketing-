@@ -165,7 +165,7 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 Stage 3, part 3A (the core, with no network) is on this branch and
 `npm run check` exits 0: contract 2592 tests, engine 1484, marketing
-1004, studio 595, host-file 45, 3D 30, tools 388, 29 packs.
+1004, studio 633, runner 30, host-file 45, 3D 30, tools 411, 29 packs.
 
 - **In hand under the new lead (since 2026-12-06, `LEDGER.md` 4ag
   and 4ah).** Five units, each a Sonnet sub-session or agent on its
@@ -181,9 +181,11 @@ Stage 3, part 3A (the core, with no network) is on this branch and
     its own generated skill, `skills/studio-catalogue`
     (`docs/briefs/s3-p1-studio-plumbing.md`; the guide is
     `packages/studio/ADDING-A-FAMILY.md`).
-  - I1, `claude/s3-i1`: shared skills brought in under
-    `skills/external` and attached to the media agents by data
-    (`docs/briefs/s3-i1-shared-skills.md`).
+  - I1 is MERGED: six shared skills and a bridge of our own under
+    `skills/external`, attached to the media agents by
+    `org/external-skills.json`, checked by `npm run ext`
+    (`docs/briefs/s3-i1-shared-skills.md`,
+    `docs/standards/external-skills.md`).
   - F7a is MERGED: the motion core in `packages/studio/src/core`
     (curves, exact springs, stagger, settle, timeline, level
     guard), not yet wired into components. F7b is MERGED: the
@@ -191,8 +193,9 @@ Stage 3, part 3A (the core, with no network) is on this branch and
     placement, a mix plan with ducking, beat grid and finder, a
     bed), measured and not yet heard by anyone, not yet wired
     (`docs/briefs/s3-f7-core-and-sound.md`).
-  - SC1, `claude/s3-sc1`: a scene route beside the component
-    route, for a page an agent wrote
+  - SC1 is MERGED: a scene route beside the component route, for
+    a page an agent wrote, in `packages/studio/src/scenes`, with
+    the kit in `packages/studio/kit`
     (`docs/briefs/s3-sc1-scene-route.md`, `LEDGER.md` 4ak).
   - S2b, `claude/s3-s2b`: framing, sets, light rigs, a panel for
     screens, contact shadow, a heap
@@ -233,9 +236,9 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   fetched the fonts and test pictures; with them, 299 studio tests
   pass. The 3D package's Blender tests skip until
   `packages/studio/three-d/scripts/install-blender.sh` has run.
-- Owner's words: `docs/direction/` files 2 to 34. Rulings and the
-  lead's reading: `LEDGER.md` 4 to 4am. Later sections override
-  earlier ones; 4ab to 4am (the media bar, the studio, the public
+- Owner's words: `docs/direction/` files 2 to 35. Rulings and the
+  lead's reading: `LEDGER.md` 4 to 4an. Later sections override
+  earlier ones; 4ab to 4an (the media bar, the studio, the public
   repository, the new lead) are the newest.
 - Design: `docs/superpowers/specs/` (product, core, studio). Plan:
   `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Briefs:
