@@ -102,7 +102,7 @@ plan's monthly figure with no daily cap; client approval recorded;
 permits not applicable. The dry-run lead that Tuesday last week
 reached Mariam's inbox, but the Monday morning test call went to a
 voicemail because the dispatcher's phone is off until 10:00. Ramadan
-is predicted to begin today. The Account Manager asks you for go or
+is estimated to begin today. The Account Manager asks you for go or
 no-go by 09:00.
 
 Task: give the decision, the reasons, the conditions and the checks

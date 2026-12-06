@@ -140,25 +140,6 @@
 - tier: P
 - supports: sprint length of one month or less, planning timebox, sprint backlog
 
-## S16
-- title: Eid Al Fitr and Eid Al Adha 2027 holiday dates revealed
-- publisher: Time Out Dubai
-- url: https://www.timeoutdubai.com/news/eid-holiday-dates-in-uae-revealed-2027
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: S
-- supports: predicted Ramadan 2027 start and Eid dates, confirmed only after
-  moon sighting
-
-## S17
-- title: UAE public holidays: when is the next long weekend?
-- publisher: Arabian Business
-- url: https://www.arabianbusiness.com/abnews/uae-public-holidays-when-is-the-next-long-weekend
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: S
-- supports: expected 2027 holiday list with asterisks for moon-dependent dates
-
 ## S18
 - title: Standards for Medical Advertisement Content on Social Media
   (DHA/HRS/HPSD/ST-21, version 1.1)

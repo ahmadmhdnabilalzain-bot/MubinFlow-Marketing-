@@ -12,7 +12,7 @@ other agent: a state means the same thing to all of them.
 2. **In progress**: the owner is working. Counts against WIP.
 3. **In review**: output submitted, waiting on or in the signer's
    review. The clock for the review service level starts here.
-4. **Signed off**: the signer approved (or no sign-off is required
+4. **Signed off**: the signer passed it (or no sign-off is required
    and the gate passed). The output is final for its version.
 5. **Delivered**: handed to the next step: the Account Manager, the
    client, the channel or the publishing queue, as the plan says.

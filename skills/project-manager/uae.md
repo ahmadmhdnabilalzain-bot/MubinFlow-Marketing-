@@ -14,7 +14,8 @@ This file holds only what changes scheduling.
   government weekend is Friday, Saturday and Sunday [S5].
 - Private employees are entitled to at least one paid rest day a week,
   set in the contract or work regulations, and to paid leave on public
-  holidays [S21]. So each client's week is its own. Ask in onboarding.
+  holidays [S21]. So each client's week is its own. Ask in onboarding;
+  the market pack's working-week file has the general pattern.
 - Patterns seen and what each does to response time [judgment]:
   - Monday to Friday, weekend Saturday and Sunday: same overlap as
     the agency; expect answers within the working day.
@@ -36,31 +37,26 @@ This file holds only what changes scheduling.
   demand); Sahaab's front desk takes bookings on Saturday; neither
   helps approvals, which come from the owner or doctor.
 
-## Public holidays confirmed late
+## Holidays that are confirmed late
 
-- The official list for public and private sectors: 1 January;
-  Eid Al Fitr from 1 to 3 Shawwal, with day 30 of Ramadan also a
-  holiday when Ramadan has 30 days; Arafah Day; Eid Al Adha 10 to 12
-  Dhu Al Hijjah; Islamic New Year; the Prophet's birthday; National
-  Day on 2 and 3 December. Islamic holidays are fixed by moon
-  sighting [S20]. So plan Eid Al Fitr as four days and shorten it when
-  the announcement says three.
-- A public holiday that falls on a weekend or on another holiday is
-  not moved to another day, under Article 3 of Cabinet Resolution No.
-  27 of 2024 [S20]. Do not plan on compensatory days unless the client
-  states them; ask the client's own HR rule.
-- 2027 predictions: Ramadan begins about Monday 8 February; Eid Al
-  Fitr about 9 to 12 March; Arafat Day about 15 May and Eid Al Adha
-  about 16 to 18 May; the Islamic New Year about 6 June; the Prophet's
-  birthday about 14 August [unverified]. Two news sites published
-  such predictions [S16][S17]; neither could be opened for a full
-  read on the review date. Keep the wording "predicted, confirm when
-  announced".
-- Method: put each predicted holiday in the calendar as a non-working
-  block of the maximum length, mark it "predicted", and add the
-  calendar buffer of two working days on either side for Eid.
-  When the announcement arrives, release unused days to the buffer, not
-  to scope.
+Dates, rules and the 2027 planner live in
+[the UAE market pack](../uae-market/SKILL.md): read its moving
+calendar file for Ramadan, Eid al-Fitr, Arafat Day, Eid al-Adha and
+the Hijri New Year, and its fixed calendar file for the other holidays.
+This pack uses the pack's ranges and its wording and adds only the
+scheduling rules below.
+
+- The 2027 dates are estimates until announced: Ramadan begins about
+  Mon 8 Feb; Eid al-Fitr falls on Tue 9 or Wed 10 Mar, by month length;
+  Arafat Day on Sat 15 or Sun 16 May, with Eid al-Adha from Sun 16 or
+  Mon 17 May. Say "estimate" in every plan and report.
+- Method: put each estimated holiday in the calendar as a non-working
+  block of the longest likely length, mark it "estimate", and add a
+  calendar buffer of two working days on either side for Eid. When the
+  announcement arrives, return unused days to the buffer, not to scope
+  [judgment].
+- Holidays near a weekend may be moved by the Cabinet; the market pack
+  states which. Private clients may follow or not: confirm per client.
 
 ## Ramadan
 
@@ -95,22 +91,20 @@ This file holds only what changes scheduling.
   Plan one working day plus a one-day buffer, and file when content
   is final, because a changed ad needs a new permit [judgment].
 - Health advertisements: the Ministry of Health and Prevention
-  health advertisement service shows a completion time of three
-  working days, and says it is for non-medical products [S3]. Its
-  steps end in an approval, a request for amendments or additional
-  documents, or a rejection, and the licence number goes on the
-  approved material [S3]. That page is not proof of the lead time for
-  a clinic's own social posts. Do not assume it applies.
-- Dubai clinics also fall under the Dubai Health Authority's
-  Standards for Medical Advertisement Content on Social Media: the
-  facility's official account must state the Ministry's medical
-  advertisement licence number, and the medical director must approve
-  content that names the facility [S18].
-- Confirm the lead time in writing from the clinic's licensing
-  contact before fixing the date; until then plan the published three
-  working days plus two as a buffer and one more round for amendments
-  [judgment]. The rules themselves are in
-  [the compliance pack](../compliance/SKILL.md).
+  licenses health advertisements for clinics, hospitals, pharmacies
+  and non-medical companies, with a listed processing time of three
+  working days; the steps end in approval, a request for amendments
+  or additional documents, or rejection, and the licence number goes
+  on the approved material [S3]. Dubai facilities also work to the
+  Dubai Health Authority standard for medical advertisement content on
+  social media: the facility's account states the licence number and
+  the medical director approves content that names the facility [S18].
+  The compliance pack's healthcare advertising file holds the rules;
+  link to it, do not restate them.
+- Agency rule [judgment]: plan the listed three working days plus two
+  as a buffer and one more round for amendments. The medical
+  director's turnaround has no published figure: get it in writing from
+  the clinic's licensing contact before the calendar is fixed.
 - The filer is usually the client's authorised person with a
   login (UAE PASS); schedule it as a client-owned task and give the
   Account Manager the filing documents early ([client input
@@ -137,10 +131,10 @@ counsel before acting.
 ## Worked mini-example
 
 A Sahaab laser campaign is committed for Monday 8 February 2027,
-the predicted first day of Ramadan [unverified]. Creative sign-off lands on
+the estimated first day of Ramadan. Creative sign-off lands on
 22 January; Dr Reem's claim review takes 3 working days (25 to 27
-January); the health ad review is planned at 3 working days [S3] (28 January to
-1 February); trafficking and platform review take 2 more; live is
+January); the health ad review is planned at 3 working days [S3]
+(28 January to 1 February); trafficking and platform review take 2 more; live is
 Thursday 4 February with 2 working days of buffer. Filing on 4
 February instead would put the launch on 11 February, past the
 commitment. If the moon sighting moves Ramadan by a day, the buffer

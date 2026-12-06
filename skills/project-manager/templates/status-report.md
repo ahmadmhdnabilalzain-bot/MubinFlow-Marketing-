@@ -1,68 +1,61 @@
-# Template: status-report
+# Status report (`status-report`)
 
-Artifact id `status-report`. Producer: Project Manager. No sign-off
-step. Recipients: Account Manager and Operations Manager; the Account
-Manager makes the client version. One page; if it needs two, the
-project is amber for another reason. Colour rules are in
+Header for the file (fill in; leave out lines that do not apply):
+
+- Client: <client name>
+- Version: v<n>, <YYYY-MM-DD>, report number and period
+- Author: `project-manager`
+- Status: draft | in review | released
+- Built from: `project-plan` v<n>, `task-log` to <date>
+- Release: the client-facing version only: `account-manager` signs
+  off and prepares it; a person releases it, or a standing release
+  for routine status updates covers it (level 2)
+
+The internal report has no sign-off step. One page; if it needs two,
+the project is amber for another reason. Colour rules are in
 [status and alerts](../frameworks/status-and-alerts.md). Example:
 [Rimal report](../examples/rimal-status-report.md).
 
-## 1. Header
+## Overall
 
-- Client, report period (from, to), issue date and time, report number.
-- Overall colour and one-sentence reason. A senior writes the reason
-  with a date and a number.
+Colour and one sentence of reason, with a date and a number. Then the
+forecast: committed date, forecast date, gap in days, the 85th
+percentile date if different; buffer size, used, percent consumed
+against percent of path done; trend against last report.
 
-## 2. Forecast
-
-- Committed date, forecast date, gap in days, and the date at the 85th
-  percentile if different.
-- Buffer: size, used, percent consumed against percent of path done.
-- Trend arrow versus last report: improving, flat, worsening.
-
-## 3. Decisions needed
-
-Numbered list: decision, who decides, by when, consequence if late.
-Done when every red appears here or has a recovery date. If no
-decisions are needed, write "None this week".
-
-## 4. Red and amber items
+## Red and amber items
 
 One block each: item id and name, owner, colour, cause (one of the
 causes in [monitor and unblock](../playbooks/monitor-and-unblock.md)),
 impact in days, action and its date, escalation level reached.
 
-## 5. Progress
+## Progress
 
-- Delivered this period (ids and dates); in review (with the signer
-  and age); started; not started but due.
-- Throughput, on-time rate (with sample size), rework rate, oldest
-  item age ([delivery metrics](../frameworks/delivery-metrics.md)).
+Delivered this period (ids and dates); in review (signer and age);
+started; due next period. Throughput, on-time rate with sample size,
+rework rate, oldest age
+([delivery metrics](../frameworks/delivery-metrics.md)). Next three
+milestones with dates; holidays or leave in the window; capacity hot
+spots above 90 per cent. Alerts sent this period, one line each.
 
-## 6. Next period
+## Open items
 
-Next three milestones with dates; tasks due next period per agent;
-holidays or leave in the window; capacity hot spots above 90 per cent.
+Decisions needed first (decision, decider, date, consequence if late;
+write "None this week" if empty), then blocked items (blocker, blocker
+owner, stop rule date), overdue client inputs (days late), new and
+re-scored risks, open change requests.
 
-## 7. Blocked and client inputs
+| Item | Owner | Due |
+|------|-------|-----|
+| decision 1: <decision>; consequence if late | <decider> | <date> |
 
-Each blocked item: blocker, owner of the blocker, due date, stop rule
-date. Client inputs overdue, with days late.
+## Hand-off
 
-## 8. Risks and changes
+| To | What they do next | By |
+|----|-------------------|----|
+| `account-manager` | Edit the client version; chase inputs | <date> |
+| `operations-manager` | Take the decisions and capacity asks | <date> |
 
-New and re-scored risks (id, score, owner, trigger); change requests
-open, decided and implemented (id, effect in days).
-
-## 9. Alerts sent
-
-List of alerts sent this period, one line each, with outcome. Used by
-the Operations Manager to check the alerting rules.
-
-## Style rules
-
-- Facts, numbers and dates; no adjectives of mood.
-- Use the same item ids as the tracker.
-- Short form when nothing changed: header, forecast, decisions
-  (none), next three milestones.
-- No data older than one working day at issue time.
+Style: facts, numbers and dates; same item ids as the tracker; short
+form when nothing changed (overall, forecast, decisions none, next
+three milestones); no data older than one working day.

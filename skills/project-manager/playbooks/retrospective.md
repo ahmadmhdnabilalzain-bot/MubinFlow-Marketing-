@@ -7,9 +7,9 @@ the monthly review of the cycle-time log.
 
 ## Inputs
 
-Final plan and baseline, the tracker history, change log, risk
-register, delivery metrics, rework list, client feedback from the
-Account Manager.
+Final plan and baseline, the `task-log`, change log, risk register,
+delivery metrics, rework list, `ops-review` (the Operations Manager's
+read of the period), client feedback from the Account Manager.
 
 ## Steps
 

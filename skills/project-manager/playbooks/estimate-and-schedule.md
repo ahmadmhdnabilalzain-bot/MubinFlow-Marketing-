@@ -25,7 +25,7 @@ cycle-time log, agent availability, the calendar facts in
    the service levels agreed for them (internal sign-off 1 day, client
    approval 3 days planned). Done when every handover has a duration.
 4. **Build the calendar.** Mark non-working days: weekend, announced
-   holidays, predicted holidays flagged as predicted, Ramadan reduced
+   holidays, estimated holidays flagged as estimates, Ramadan reduced
    hours, planned leave. Done when working days are counted against
    this calendar, not a 5-day week.
 5. **Forward and backward pass**; find the critical path and slack
@@ -50,7 +50,7 @@ cycle-time log, agent availability, the calendar facts in
 - Owner gives only one number: ask for the pessimistic case before
   accepting; a single number is a commitment, not an estimate.
 - Predicted holiday not yet confirmed: schedule as non-working and
-  note "predicted". When confirmed and shorter, release the days to
+  note "estimate". When confirmed and shorter, return the days to
   the buffer, not to scope; moon sighting decides Islamic holidays [S20].
 - Ramadan: reduced hours cut daily capacity, so convert long tasks to
   working hours, not days (two hours less per day in the private

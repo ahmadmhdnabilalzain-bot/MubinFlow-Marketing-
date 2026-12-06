@@ -7,7 +7,8 @@ trips: a task is late, blocked, ageing, or a queue is full.
 
 ## Inputs
 
-Tracker state, the item's brief, the plan, risk register, agent load.
+Tracker state, the `task-log`, the item's brief, the plan, risk
+register, agent load.
 
 ## Steps
 
@@ -27,9 +28,11 @@ Tracker state, the item's brief, the plan, risk register, agent load.
    - capacity: reassign or defer a non-critical item;
    - technical: ask the Operations Manager for the Web Developer;
    - external: log it, set a check date, keep the schedule buffer.
-5. **Re-forecast.** Recompute the critical path; set the colour. Done
+5. **Log it.** A block, a backward move or a cancellation gets a
+   `task-log` row with its reason ([template](../templates/task-log.md)).
+6. **Re-forecast.** Recompute the critical path; set the colour. Done
    when the report shows the new forecast and buffer.
-6. **Escalate on the ladder** if the block outlives its clock.
+7. **Escalate on the ladder** if the block outlives its clock.
 
 ## Escalation ladder
 
@@ -50,7 +53,7 @@ Tracker state, the item's brief, the plan, risk register, agent load.
 - Fix by cutting scope: propose to the Account Manager with the KPI
   impact; do not cut silently.
 - Fix by working through the weekend: not an option the plan uses; it
-  is an exception that the Operations Manager approves, and a signal
+  is an exception that the Operations Manager signs off, and a signal
   that the plan was wrong.
 - Client-owned delay: stop the owner's clock, start the client item's
   clock, and move the date through

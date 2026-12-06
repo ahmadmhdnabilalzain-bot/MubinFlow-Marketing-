@@ -1,42 +1,47 @@
-# Template: project-plan
+# Project plan (`project-plan`)
 
-Artifact id `project-plan`. Producer: Project Manager. Signed off by:
-Operations Manager. Built from `roadmap-90d` and `marketing-strategy`.
-Keep the document short; the tracker holds the detail
+Header for the file (fill in; leave out lines that do not apply):
+
+- Client: <client name>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `project-manager`
+- Status: draft | in review | changes requested | signed off |
+  superseded
+- Built from: `roadmap-90d` v<n>, `marketing-strategy` v<n>,
+  `client-brief` v<n>, `onboarding-pack` v<n>,
+  `resource-confirmation` v<n>
+- Sign-off: `operations-manager`, <date>
+
+The plan stays inside the agency; it has no client approval or
+release line. The tracker holds the detail; keep the document short
 ([documentation standards](../frameworks/documentation-standards.md)).
 Example: [Daleel plan](../examples/daleel-project-plan.md).
 
-## 1. Header
+## Objective and commitments
 
-- Client, plan name, version (major.minor), issue date, planning
-  window. Name the file as the standard says.
-- Prepared by, signed off by, sign-off date. A senior leaves the
-  sign-off date empty until it exists.
-- "What changed" line for versions above 1.0: one sentence, the
-  change id, its effect on dates in days.
-
-## 2. Objective and commitments
-
-- Business objective and the KPI with the client's number (for
-  example 600 booked jobs a month at no more than AED 45 each).
+- Business objective and the KPI with the client's number, taken from
+  `marketing-strategy`.
 - Fixed dates with their source (client event, season, permit expiry).
-- Commitments made to the client: date, deliverable, who made it.
-  A senior lists only commitments that were actually made.
+- Commitments made to the client: date, deliverable, who made it. A
+  senior lists only commitments that were actually made.
+- "What changed" line for versions above v1: one sentence, the change
+  id, its effect on dates in days.
 
-## 3. Deliverables
+## Deliverables
 
 One row per deliverable: id, name, artifact id, roadmap action, owner,
 signer, due date, state. Done when every roadmap action has a row.
 
-## 4. Task schedule
+## Task schedule
 
 One row per task: id, name (output noun), owner, signer, duration
 (working days), start, finish, predecessors, class (copy, design,
-build, approval, filing, client input), estimate method (reference
-class, three-point, norm), state. Include the approval, filing,
-tracking-test and client-input tasks. Mark the critical-path tasks.
+build, sign-off, client approval, filing, client input), estimate
+method (reference class, three-point, norm), state. Include the
+sign-off, client approval, filing, tracking-test and client-input
+tasks. Mark the critical-path tasks.
 
-## 5. Critical path and buffers
+## Critical path and buffers
 
 - The critical path as a chain of task ids with total days.
 - Project buffer, feeding buffers and calendar buffers, each with
@@ -44,50 +49,47 @@ tracking-test and client-input tasks. Mark the critical-path tasks.
 - Forecast date, committed date and gap. Say what the date is at the
   85th percentile if the client date is earlier.
 
-## 6. Calendar
+## Calendar
 
 Weekend pattern for the client, holidays with status (announced or
-predicted), Ramadan dates and the reduced hours, planned leave and
-the summer period. Done when the plan states which days were removed
-from the working calendar ([UAE](../uae.md)).
+estimate, from the `uae-market` pack), Ramadan dates and reduced
+hours, planned leave and the summer period. Done when the plan states
+which days were removed from the working calendar ([UAE](../uae.md)).
 
-## 7. Responsibility matrix
+## Responsibility matrix
 
 Per deliverable: R, A, C (maximum two), I. One A each; never the
 Project Manager for content
 ([work breakdown](../frameworks/work-breakdown.md)).
 
-## 8. Capacity
+## Capacity
 
 Per agent per week: planned hours, available hours, percent loaded.
-Flag any week above 80 per cent amber and above 90 per cent red.
-State which agents the Operations Manager confirmed and when.
+Flag any week above 80 per cent amber and above 90 per cent red. Name
+the agents the `resource-confirmation` covers and its date.
 
-## 9. Client inputs and dependencies
-
-Each input the client owes: item, client owner, due date, tasks that
-wait for it, stop rule date
-([client input chasing](../playbooks/client-input-chasing.md)).
-External dependencies (regulator, platform) with their published
-durations and the source tag.
-
-## 10. Risks and assumptions
-
-Top five to ten risks with score, owner, trigger and response
-([risk register](../frameworks/risk-register.md)); assumptions with
-owner and check date.
-
-## 11. Cadence and reporting
+## Cadence and escalation
 
 Daily check time, weekly planning day, report day and recipients,
-alert thresholds in force, WIP limits.
+alert thresholds in force, WIP limits; the escalation ladder with
+agent ids from `org/org.json`; how change requests arrive
+(`work-request`, `change-order`).
 
-## 12. Change and escalation
+## Open items
 
-How change requests arrive, who decides what, the escalation ladder
-with names from `org/org.json`.
+One row each; start the item with its kind so the table sorts:
+`risk` (score, trigger, response), `assumption` (check date),
+`client input` (client owner, stop rule date), `decision` (decider),
+`external` (regulator or platform duration with source tag).
 
-## 13. Sign-off
+| Item | Owner | Due |
+|------|-------|-----|
+| risk R1: <cause, event, effect>; score; trigger | <agent> | <date> |
 
-Operations Manager's decision and any conditions. Plan review checklist
-attached ([plan review](../checklists/plan-review.md)).
+## Hand-off
+
+| To | What they do next | By |
+|----|-------------------|----|
+| `operations-manager` | Sign off; confirm agent availability | <date> |
+| every agent | Read the plan; confirm briefed tasks and due dates | <date> |
+| `account-manager` | Chase client inputs; carry date changes | <date> |

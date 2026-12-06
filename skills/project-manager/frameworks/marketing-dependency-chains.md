@@ -4,7 +4,10 @@
 
 Use when drawing the links in a plan. These are the chains that recur
 in agency work. Copy the chain, then delete what the project does not
-need; never invent links from nothing.
+need; never invent links from nothing. The order of strategy documents is
+fixed: `measurement-plan` v1, `marketing-strategy`, its reviews and
+sign-off, client approval, `budget-allocation`, `measurement-plan` v2,
+`roadmap-90d`, then the `project-plan`.
 
 Artifact ids are in `org/artifacts.json`; owners are in `org/org.json`.
 
@@ -27,8 +30,9 @@ review -> client approval -> trafficking.
 
 ## 2. Tracking before spend
 
-`measurement-plan` (marketing-analyst) -> tracking build (web-developer
-or analyst) -> tracking test -> `campaign-build` goes live.
+`measurement-plan` v2 (marketing-analyst, written after the strategy
+and the budget allocation) -> tracking build (web-developer or analyst)
+-> tracking test -> `campaign-build` goes live.
 
 - Rule: no paid spend starts until the tracking test is signed. If the
   client forces a start, record the data gap in the risk register and
@@ -38,10 +42,13 @@ or analyst) -> tracking test -> `campaign-build` goes live.
 
 ## 3. Paid media chain
 
-`paid-media-plan` (ppc-specialist) -> `budget-allocation`
-(performance-lead; signed by managing-director) -> `campaign-build`
--> platform ad review -> launch -> first optimisation window.
+`marketing-strategy` signed off and client approved ->
+`budget-allocation` (performance-lead; signed off by the managing
+director) -> `paid-media-plan` (ppc-specialist) -> `campaign-build` ->
+platform ad review -> launch -> first optimisation window.
 
+- The order is fixed: the budget allocation comes before the paid
+  media plan, because the plan is built inside the allocation.
 - Ad platform review is outside your control and normally short;
   plan one working day and keep the two-day calendar buffer
   ([critical path and buffers](critical-path-and-buffers.md)).

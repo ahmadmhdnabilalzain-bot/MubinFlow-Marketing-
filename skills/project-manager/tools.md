@@ -53,7 +53,7 @@ project per product for the Workspace MCP servers, apply to all
 projects from 1 April 2027 [S12]. Read the quota page in the project's
 console before a bulk job; one insert per event is far below it.
 Create one shared
-"agency holidays" calendar with predicted holidays tagged "predicted"
+"agency holidays" calendar with estimated holidays tagged "estimate"
 ([UAE](uae.md)).
 
 ## Alerts
