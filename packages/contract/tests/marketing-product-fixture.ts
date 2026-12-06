@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, it } from "vitest";
-import { withPath } from "./marketing-fixture";
+import { joinParts, withPath } from "./marketing-fixture";
 
 const DIR = join(dirname(fileURLToPath(import.meta.url)),
   "fixtures", "marketing-product");
@@ -23,7 +23,7 @@ function expand(v: unknown): unknown {
 /** Reads a product fixture; `$sha:a` stands for 64 characters. */
 export function product(name: string): Record<string, any> {
   const raw = readFileSync(join(DIR, `${name}.json`), "utf8");
-  return expand(JSON.parse(raw)) as Record<string, any>;
+  return expand(joinParts(JSON.parse(raw))) as Record<string, any>;
 }
 
 type Schema = { safeParse(v: unknown): { success: boolean; error?: any } };

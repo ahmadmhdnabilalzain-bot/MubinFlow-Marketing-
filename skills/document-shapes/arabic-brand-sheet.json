@@ -457,6 +457,7 @@
             "enum": ["date", "time", "price", "phone", "percentage", "unit"]
           },
           "written": {"type": "string", "minLength": 1, "maxLength": 120},
+          "machineForm": {"type": "string", "minLength": 1, "maxLength": 120},
           "readAloud": {"type": "string", "minLength": 1, "maxLength": 200}
         },
         "required": ["kind", "written", "readAloud"],
