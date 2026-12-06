@@ -24,6 +24,22 @@
 - Thumb-stop device: one big figure, "24 of 40", because founders and
   finance managers read numbers first.
 
+## Attention case
+
+- Hook, in full: "24 of 40 new clients had not registered for corporate tax."
+- Who stops, and why: founders and finance managers who read numbers first. It
+  opens a surprise: most clients had not registered when they first called
+- Why they stay: the post names the figure, its source line and what to check.
+  They take away: the number, where it comes from, and the one check.
+- Share: to the finance manager at the same company.
+- Save: the check is worth keeping beside the filing calendar.
+- Comment: ask which date they track today.
+- Idea from: owners say they do not know what they are missing
+  (`research-dossier` v1, audience). Competitors post data posts with no source
+  line. This is not an unsourced figure
+- Pattern: Specific number (hooks.md). Brand asset: the stat card and the
+  partner's signed source line
+
 ## Assets
 
 | Asset id | File name | Media type | Ratio, size |

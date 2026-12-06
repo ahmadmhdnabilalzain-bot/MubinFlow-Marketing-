@@ -2,6 +2,7 @@
   "artifact": "video-brief",
   "headings": [
     {"heading": "Brief summary", "key": "briefSummary"},
+    {"heading": "Attention case", "key": "attentionCase"},
     {"heading": "Delivery specification", "key": "deliverySpecification"},
     {"heading": "Script", "key": "script"},
     {"heading": "Shot list", "key": "shotList"},
@@ -39,6 +40,30 @@
         ],
         "additionalProperties": false
       },
+      "attentionCase": {
+        "type": "object",
+        "properties": {
+          "hook": {"$ref": "#/$defs/__schema6"},
+          "whoStops": {"$ref": "#/$defs/__schema7"},
+          "whyStay": {"$ref": "#/$defs/__schema8"},
+          "share": {"$ref": "#/$defs/__schema9"},
+          "save": {"$ref": "#/$defs/__schema9"},
+          "comment": {"$ref": "#/$defs/__schema9"},
+          "origin": {"$ref": "#/$defs/__schema10"},
+          "make": {"$ref": "#/$defs/__schema11"}
+        },
+        "required": [
+          "hook",
+          "whoStops",
+          "whyStay",
+          "share",
+          "save",
+          "comment",
+          "origin",
+          "make"
+        ],
+        "additionalProperties": false
+      },
       "deliverySpecification": {
         "type": "object",
         "properties": {
@@ -49,7 +74,7 @@
           "length": {
             "type": "object",
             "properties": {
-              "master": {"$ref": "#/$defs/__schema6"},
+              "master": {"$ref": "#/$defs/__schema12"},
               "cutDowns": {
                 "type": "array",
                 "items": {
@@ -60,7 +85,7 @@
                       "minLength": 1,
                       "maxLength": 120
                     },
-                    "seconds": {"$ref": "#/$defs/__schema6"}
+                    "seconds": {"$ref": "#/$defs/__schema12"}
                   },
                   "required": ["cutDown", "seconds"],
                   "additionalProperties": false
@@ -73,7 +98,7 @@
           "language": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema9"}
+            "items": {"$ref": "#/$defs/__schema15"}
           },
           "resolutionAndFrameRate": {
             "type": "object",
@@ -96,7 +121,7 @@
           "deliverables": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema11"}
+            "items": {"$ref": "#/$defs/__schema17"}
           },
           "dates": {
             "type": "object",
@@ -131,7 +156,7 @@
           "beats": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema12"}
+            "items": {"$ref": "#/$defs/__schema18"}
           }
         },
         "required": ["hook", "callToAction", "beats"],
@@ -143,7 +168,7 @@
           "shots": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema13"}
+            "items": {"$ref": "#/$defs/__schema19"}
           },
           "captionSafeArea": {
             "type": "string",
@@ -242,6 +267,7 @@
     },
     "required": [
       "briefSummary",
+      "attentionCase",
       "deliverySpecification",
       "script",
       "shotList",
@@ -500,17 +526,78 @@
         "required": ["by", "date"],
         "additionalProperties": false
       },
-      "__schema6": {
+      "__schema6": {"type": "string", "minLength": 1, "maxLength": 300},
+      "__schema7": {
         "type": "object",
         "properties": {
-          "value": {"$ref": "#/$defs/__schema7"},
-          "unit": {"$ref": "#/$defs/__schema8"}
+          "who": {"type": "string", "minLength": 1, "maxLength": 200},
+          "opens": {
+            "type": "string",
+            "enum": ["tension", "question", "surprise", "stake", "use"]
+          },
+          "named": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["who", "opens", "named"],
+        "additionalProperties": false
+      },
+      "__schema8": {
+        "type": "object",
+        "properties": {
+          "staysFor": {"type": "string", "minLength": 1, "maxLength": 300},
+          "takeaway": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["staysFor", "takeaway"],
+        "additionalProperties": false
+      },
+      "__schema9": {
+        "anyOf": [
+          {"type": "string", "minLength": 1, "maxLength": 300},
+          {
+            "type": "object",
+            "properties": {
+              "none": {"type": "string", "minLength": 1, "maxLength": 300}
+            },
+            "required": ["none"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "__schema10": {
+        "type": "object",
+        "properties": {
+          "finding": {"type": "string", "minLength": 1, "maxLength": 300},
+          "findingRef": {"type": "string", "minLength": 1, "maxLength": 120},
+          "competitorsPost": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "thisIsNot": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["finding", "findingRef", "competitorsPost", "thisIsNot"],
+        "additionalProperties": false
+      },
+      "__schema11": {
+        "type": "object",
+        "properties": {
+          "pattern": {"type": "string", "minLength": 1, "maxLength": 160},
+          "patternSource": {"type": "string", "minLength": 1, "maxLength": 160},
+          "brandAsset": {"type": "string", "minLength": 1, "maxLength": 200}
+        },
+        "required": ["pattern", "patternSource", "brandAsset"],
+        "additionalProperties": false
+      },
+      "__schema12": {
+        "type": "object",
+        "properties": {
+          "value": {"$ref": "#/$defs/__schema13"},
+          "unit": {"$ref": "#/$defs/__schema14"}
         },
         "required": ["value", "unit"],
         "additionalProperties": false
       },
-      "__schema7": {"type": "number"},
-      "__schema8": {
+      "__schema13": {"type": "number"},
+      "__schema14": {
         "type": "string",
         "enum": [
           "count",
@@ -529,18 +616,18 @@
           "points"
         ]
       },
-      "__schema9": {
+      "__schema15": {
         "type": "object",
         "properties": {
-          "voice": {"$ref": "#/$defs/__schema10"},
-          "subtitles": {"$ref": "#/$defs/__schema10"}
+          "voice": {"$ref": "#/$defs/__schema16"},
+          "subtitles": {"$ref": "#/$defs/__schema16"}
         },
         "required": ["voice", "subtitles"],
         "additionalProperties": false
       },
-      "__schema10": {"type": "string", "enum": ["en", "ar"]},
-      "__schema11": {"type": "string", "minLength": 1, "maxLength": 120},
-      "__schema12": {
+      "__schema16": {"type": "string", "enum": ["en", "ar"]},
+      "__schema17": {"type": "string", "minLength": 1, "maxLength": 120},
+      "__schema18": {
         "type": "object",
         "properties": {
           "beat": {"type": "string", "minLength": 1, "maxLength": 40},
@@ -560,7 +647,7 @@
         "required": ["beat", "time", "picture", "voice", "onScreenText"],
         "additionalProperties": false
       },
-      "__schema13": {
+      "__schema19": {
         "type": "object",
         "properties": {
           "shot": {"type": "string", "minLength": 1, "maxLength": 40},
@@ -568,7 +655,7 @@
           "action": {"type": "string", "minLength": 1, "maxLength": 200},
           "location": {"type": "string", "minLength": 1, "maxLength": 120},
           "talent": {"type": "string", "minLength": 1, "maxLength": 120},
-          "seconds": {"$ref": "#/$defs/__schema6"}
+          "seconds": {"$ref": "#/$defs/__schema12"}
         },
         "required": [
           "shot",

@@ -11,6 +11,7 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 import { MarketingHash } from "./marketing-product-ids";
+import { MarketingAttentionCase } from "./marketing-attention-case";
 
 const REQUIRED_REFS = ["creative-brief", "creative-direction",
   "brand-guidelines"];
@@ -143,6 +144,7 @@ const Change = z.strictObject({
 /** The body of a design deliverable, one key per template section. */
 export const MarketingDesignDeliverableBody = z.strictObject({
   summary: Summary,
+  attentionCase: MarketingAttentionCase,
   assets: Assets,
   variationMatrix: Variation,
   designSpecification: Spec,
@@ -171,6 +173,7 @@ export type MarketingDesignDeliverable =
 /** Template heading -> body key. */
 export const MARKETING_DESIGN_DELIVERABLE_SECTIONS = {
   "Summary": "summary",
+  "Attention case": "attentionCase",
   "Assets": "assets",
   "Variation matrix": "variationMatrix",
   "Design specification": "designSpecification",

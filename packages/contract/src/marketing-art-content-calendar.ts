@@ -19,6 +19,10 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import {
+  MarketingAttentionRow,
+  requireBuiltFrom,
+} from "./marketing-attention-case";
 
 const Cadence = z.strictObject({
   platform: MarketingPlatform,
@@ -112,6 +116,7 @@ export const MarketingContentCalendarBody = z.strictObject({
   postSlots: marketingTable(Slot, { min: 1 }),
   postContent: marketingTable(Content, { min: 1 }),
   postMessage: marketingTable(Message, { min: 1 }),
+  postAttentionCase: marketingTable(MarketingAttentionRow, { min: 1 }),
   postAssetsAndApprovals: marketingTable(Approval, { min: 1 }),
   reservePosts: Reserve,
 }).superRefine((b, ctx) => {
@@ -133,7 +138,15 @@ export const MarketingContentCalendarBody = z.strictObject({
         message: "a post id carries the month of the calendar" });
     }
   });
-  for (const key of ["postContent", "postMessage",
+  b.postAttentionCase.forEach((r, i) => {
+    const m = b.postMessage.find((x) => x.id === r.id);
+    if (m && m.hook !== r.case.hook) {
+      ctx.addIssue({ code: "custom",
+        path: ["postAttentionCase", i, "case", "hook"],
+        message: "the hook of the case is the hook of the message" });
+    }
+  });
+  for (const key of ["postContent", "postMessage", "postAttentionCase",
     "postAssetsAndApprovals"] as const) {
     b[key].forEach((r, i) => {
       if (!ids.includes(r.id)) {
@@ -155,8 +168,11 @@ export type MarketingContentCalendarBody =
   z.infer<typeof MarketingContentCalendarBody>;
 
 /** The whole content calendar: frame and body. */
-export const MarketingContentCalendar =
-  marketingArtifact("content-calendar", MarketingContentCalendarBody);
+export const MarketingContentCalendar = marketingArtifact(
+  "content-calendar", MarketingContentCalendarBody,
+).superRefine((doc, ctx) => {
+  requireBuiltFrom(doc, ctx, ["brand-guidelines"], "a content calendar");
+});
 export type MarketingContentCalendar =
   z.infer<typeof MarketingContentCalendar>;
 
@@ -166,6 +182,7 @@ export const MARKETING_CONTENT_CALENDAR_SECTIONS = {
   "Post slots": "postSlots",
   "Post content": "postContent",
   "Post message": "postMessage",
+  "Post attention case": "postAttentionCase",
   "Post assets and approvals": "postAssetsAndApprovals",
   "Reserve posts": "reservePosts",
 } as const;

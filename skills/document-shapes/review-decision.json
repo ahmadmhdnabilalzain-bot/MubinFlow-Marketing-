@@ -4,6 +4,7 @@
     {"heading": "Decision", "key": "decision"},
     {"heading": "What works", "key": "whatWorks"},
     {"heading": "Issues", "key": "issues"},
+    {"heading": "Attention review", "key": "attentionReview"},
     {"heading": "Rights line", "key": "rightsLine"},
     {"heading": "Cultural line", "key": "culturalLine"},
     {"heading": "Release scorecard", "key": "releaseScorecard"},
@@ -17,16 +18,18 @@
       "decision": {"$ref": "#/$defs/__schema6"},
       "whatWorks": {"$ref": "#/$defs/__schema7"},
       "issues": {"$ref": "#/$defs/__schema8"},
-      "rightsLine": {"$ref": "#/$defs/__schema10"},
-      "culturalLine": {"$ref": "#/$defs/__schema11"},
-      "releaseScorecard": {"$ref": "#/$defs/__schema12"},
-      "criticalFailuresChecked": {"$ref": "#/$defs/__schema13"},
-      "finalWatch": {"$ref": "#/$defs/__schema14"}
+      "attentionReview": {"$ref": "#/$defs/__schema10"},
+      "rightsLine": {"$ref": "#/$defs/__schema12"},
+      "culturalLine": {"$ref": "#/$defs/__schema13"},
+      "releaseScorecard": {"$ref": "#/$defs/__schema14"},
+      "criticalFailuresChecked": {"$ref": "#/$defs/__schema15"},
+      "finalWatch": {"$ref": "#/$defs/__schema16"}
     },
     "required": [
       "decision",
       "whatWorks",
       "issues",
+      "attentionReview",
       "rightsLine",
       "culturalLine"
     ],
@@ -359,6 +362,123 @@
           {
             "type": "object",
             "properties": {
+              "platformExpertRead": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 600
+              },
+              "fields": {
+                "minItems": 6,
+                "maxItems": 6,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema11"}
+              },
+              "viewerAnswers": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "aboutAfterTwoSeconds": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "firstFrameStops": {
+                        "type": "object",
+                        "properties": {
+                          "answer": {
+                            "type": "string",
+                            "enum": ["yes", "no", "unsure"]
+                          },
+                          "why": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 300
+                          }
+                        },
+                        "required": ["answer", "why"],
+                        "additionalProperties": false
+                      },
+                      "rememberedOne": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      }
+                    },
+                    "required": [
+                      "aboutAfterTwoSeconds",
+                      "firstFrameStops",
+                      "rememberedOne"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "notAsked": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      }
+                    },
+                    "required": ["notAsked"],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "besideTheCase": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 600
+              }
+            },
+            "required": [
+              "platformExpertRead",
+              "fields",
+              "viewerAnswers",
+              "besideTheCase"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "notApplicable": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "required": ["notApplicable"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "__schema11": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "hook",
+              "who-stops",
+              "why-stay",
+              "share-save-comment",
+              "origin",
+              "pattern-and-asset"
+            ]
+          },
+          "verdict": {"type": "string", "enum": ["pass", "fail"]},
+          "reason": {"type": "string", "minLength": 1, "maxLength": 500}
+        },
+        "required": ["field", "verdict", "reason"],
+        "additionalProperties": false
+      },
+      "__schema12": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
               "sourceLogComplete": {"type": "boolean"},
               "missing": {
                 "type": "array",
@@ -382,7 +502,7 @@
           }
         ]
       },
-      "__schema11": {
+      "__schema13": {
         "anyOf": [
           {
             "type": "object",
@@ -408,7 +528,7 @@
           }
         ]
       },
-      "__schema12": {
+      "__schema14": {
         "anyOf": [
           {
             "type": "object",
@@ -489,7 +609,7 @@
           }
         ]
       },
-      "__schema13": {
+      "__schema15": {
         "anyOf": [
           {
             "type": "object",
@@ -542,7 +662,7 @@
           }
         ]
       },
-      "__schema14": {
+      "__schema16": {
         "anyOf": [
           {
             "type": "object",

@@ -42,6 +42,7 @@ export function calendarBody(): Row {
       contentType: i === 0 ? "reel" : "static" })),
     postMessage: set("postMessage", (r, i) => ({ ...r,
       language: i === 0 ? "both" : "en" })),
+    postAttentionCase: set("postAttentionCase", (r) => r),
     postAssetsAndApprovals: set("postAssetsAndApprovals", (r) => r) };
 }
 

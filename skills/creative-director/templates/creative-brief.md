@@ -15,8 +15,8 @@ known:" and how it will be found where a fact is missing.
 - Version: v<n>, YYYY-MM-DD
 - Author: `creative-director`
 - Status: draft | superseded
-- Built from: `marketing-strategy` v<n>, `content-pillars` v<n>,
-  `work-request` v<n>, `research-dossier` v<n>
+- Built from: `brand-guidelines` v<n>, `marketing-strategy` v<n>,
+  `content-pillars` v<n>, `work-request` v<n>, `research-dossier` v<n>
 
 ## Reference
 Name: the campaign or asset name.
@@ -43,6 +43,34 @@ evidence for the call, marked as seen or assumed.
 
 ## Proposition
 One sentence of at most 20 words, then the single proof.
+
+## Attention case
+
+At least three different ideas for the piece, each with its case, then
+the one chosen and why. A generality fails the review; no idea promises
+reach.
+
+### Route <n>: <name>
+
+- Idea: the idea in a line.
+- Hook, in full: the first line, first frame or first two seconds, as the viewer
+  meets it.
+- Who stops, and why: who, named; it opens a tension, question, surprise, stake
+  or use: which, named.
+- Why they stay: what holds them to the end. They take away: the one thing
+  remembered.
+- Share: the reason to send it on, or "none: <why>". Save: the reason to keep
+  it, or "none: <why>". Comment: what they are asked or given to say, or "none:
+  <why>".
+- Idea from: the finding in the signed research or competitor study (by
+  reference). Competitors post: what the named ones post. This is not: that.
+- Pattern: one named in the hooks file. Brand asset: the guidelines' asset that
+  makes it this client's.
+
+(Repeat for at least three routes.)
+
+- Chosen: the route, and why it beats the others on the four gates
+  of the idea-evaluation framework.
 
 ## Supporting messages and proof points
 | Message | Proof |

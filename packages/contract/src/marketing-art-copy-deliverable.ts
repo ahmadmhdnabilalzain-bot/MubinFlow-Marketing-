@@ -10,6 +10,10 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import {
+  MarketingAttentionRow,
+  requireBuiltFrom,
+} from "./marketing-attention-case";
 
 const CopyUtm = z.strictObject({
   source: text(1, 60),
@@ -111,6 +115,7 @@ export const MarketingCopyDeliverableBody = z.strictObject({
   brief: Brief,
   voiceOfCustomer: Voice,
   assets: marketingTable(Block, { min: 1 }),
+  attentionCase: marketingTable(MarketingAttentionRow, { min: 1 }),
   claimsLog: marketingTable(Claim),
   policyAndCompliance: Policy,
   testPlan: TestPlan,
@@ -118,7 +123,12 @@ export const MarketingCopyDeliverableBody = z.strictObject({
     preHandoffChecklistResult: marketingProse(800),
   }),
 }).superRefine((b, ctx) => {
+  const cased = b.attentionCase.map((r) => r.id);
   b.assets.forEach((a, i) => {
+    if (!cased.includes(a.assetId)) {
+      ctx.addIssue({ code: "custom", path: ["attentionCase"],
+        message: `asset ${a.assetId} has no case for attention` });
+    }
     for (const part of ["headline", "body"] as const) {
       a[part].forEach((w, j) => {
         if (w.count > w.limit) {
@@ -142,8 +152,11 @@ export type MarketingCopyDeliverableBody =
   z.infer<typeof MarketingCopyDeliverableBody>;
 
 /** The whole copy deliverable: frame and body. */
-export const MarketingCopyDeliverable =
-  marketingArtifact("copy-deliverable", MarketingCopyDeliverableBody);
+export const MarketingCopyDeliverable = marketingArtifact(
+  "copy-deliverable", MarketingCopyDeliverableBody,
+).superRefine((doc, ctx) => {
+  requireBuiltFrom(doc, ctx, ["brand-guidelines"], "a copy deliverable");
+});
 export type MarketingCopyDeliverable =
   z.infer<typeof MarketingCopyDeliverable>;
 
@@ -152,6 +165,7 @@ export const MARKETING_COPY_DELIVERABLE_SECTIONS = {
   "Brief": "brief",
   "Voice of customer": "voiceOfCustomer",
   "Assets": "assets",
+  "Attention case": "attentionCase",
   "Claims log": "claimsLog",
   "Policy and compliance": "policyAndCompliance",
   "Test plan": "testPlan",

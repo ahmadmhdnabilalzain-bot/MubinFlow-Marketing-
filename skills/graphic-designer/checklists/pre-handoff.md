@@ -11,6 +11,15 @@ Each item passes or fails on evidence. Record the evidence.
 - [ ] Platform overlays do not cover text, faces or the logo
       (zones checked against `platform-specs`).
 
+## The case for attention (must pass)
+
+- [ ] The deliverable states the hook in full, who stops and why,
+      why they stay, share, save and comment (or "none" with the
+      reason), the finding and the competitors, the pattern and the
+      brand asset; none is a generality.
+- [ ] The first frame shows the hook's subject at thumbnail size and
+      keeps the promise; nothing is invented to earn the stop.
+
 ## Words
 
 - [ ] Copy matches `copy-deliverable` exactly, including numbers and

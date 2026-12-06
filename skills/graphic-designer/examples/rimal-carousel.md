@@ -25,6 +25,23 @@
 - Thumb-stop device: contrast plus a number on slide 1, because the
   audience of coffee drinkers aged 25 to 44 scrolls past studio shots.
 
+## Attention case
+
+- Hook, in full: "After iftar: 4 minutes, 1 cup."
+- Who stops, and why: coffee drinkers 25 to 44 who scroll past studio shots. It
+  opens a stake: the four minutes after iftar are theirs, and one brew fills
+  them
+- Why they stay: slides 2 to 5 walk the four minutes, one step each. They take
+  away: the slow evening brew, and the Ramadan box that holds it.
+- Share: to the family group before iftar.
+- Save: keep the four steps for the first evening.
+- Comment: ask what they brew after iftar.
+- Idea from: Ramadan moves coffee to the evening (`content-calendar` v1,
+  calendar moments). Competitors post studio shots of a cup and beans. This is
+  not a studio shot of a cup
+- Pattern: Specific number (hooks.md). Brand asset: the green and cream system
+  and the roast-date stamp
+
 ## Assets
 
 | Asset id | File name | Media type | Ratio, size |

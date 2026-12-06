@@ -5,6 +5,7 @@
     {"heading": "Post slots", "key": "postSlots"},
     {"heading": "Post content", "key": "postContent"},
     {"heading": "Post message", "key": "postMessage"},
+    {"heading": "Post attention case", "key": "postAttentionCase"},
     {"heading": "Post assets and approvals", "key": "postAssetsAndApprovals"},
     {"heading": "Reserve posts", "key": "reservePosts"}
   ],
@@ -16,14 +17,16 @@
       "postSlots": {"$ref": "#/$defs/__schema13"},
       "postContent": {"$ref": "#/$defs/__schema16"},
       "postMessage": {"$ref": "#/$defs/__schema18"},
-      "postAssetsAndApprovals": {"$ref": "#/$defs/__schema20"},
-      "reservePosts": {"$ref": "#/$defs/__schema23"}
+      "postAttentionCase": {"$ref": "#/$defs/__schema20"},
+      "postAssetsAndApprovals": {"$ref": "#/$defs/__schema28"},
+      "reservePosts": {"$ref": "#/$defs/__schema31"}
     },
     "required": [
       "calendarHeader",
       "postSlots",
       "postContent",
       "postMessage",
+      "postAttentionCase",
       "postAssetsAndApprovals",
       "reservePosts"
     ],
@@ -575,11 +578,109 @@
       "__schema21": {
         "type": "object",
         "properties": {
+          "id": {"type": "string", "minLength": 1, "maxLength": 80},
+          "case": {
+            "type": "object",
+            "properties": {
+              "hook": {"$ref": "#/$defs/__schema22"},
+              "whoStops": {"$ref": "#/$defs/__schema23"},
+              "whyStay": {"$ref": "#/$defs/__schema24"},
+              "share": {"$ref": "#/$defs/__schema25"},
+              "save": {"$ref": "#/$defs/__schema25"},
+              "comment": {"$ref": "#/$defs/__schema25"},
+              "origin": {"$ref": "#/$defs/__schema26"},
+              "make": {"$ref": "#/$defs/__schema27"}
+            },
+            "required": [
+              "hook",
+              "whoStops",
+              "whyStay",
+              "share",
+              "save",
+              "comment",
+              "origin",
+              "make"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["id", "case"],
+        "additionalProperties": false
+      },
+      "__schema22": {"type": "string", "minLength": 1, "maxLength": 300},
+      "__schema23": {
+        "type": "object",
+        "properties": {
+          "who": {"type": "string", "minLength": 1, "maxLength": 200},
+          "opens": {
+            "type": "string",
+            "enum": ["tension", "question", "surprise", "stake", "use"]
+          },
+          "named": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["who", "opens", "named"],
+        "additionalProperties": false
+      },
+      "__schema24": {
+        "type": "object",
+        "properties": {
+          "staysFor": {"type": "string", "minLength": 1, "maxLength": 300},
+          "takeaway": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["staysFor", "takeaway"],
+        "additionalProperties": false
+      },
+      "__schema25": {
+        "anyOf": [
+          {"type": "string", "minLength": 1, "maxLength": 300},
+          {
+            "type": "object",
+            "properties": {
+              "none": {"type": "string", "minLength": 1, "maxLength": 300}
+            },
+            "required": ["none"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "__schema26": {
+        "type": "object",
+        "properties": {
+          "finding": {"type": "string", "minLength": 1, "maxLength": 300},
+          "findingRef": {"type": "string", "minLength": 1, "maxLength": 120},
+          "competitorsPost": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "thisIsNot": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["finding", "findingRef", "competitorsPost", "thisIsNot"],
+        "additionalProperties": false
+      },
+      "__schema27": {
+        "type": "object",
+        "properties": {
+          "pattern": {"type": "string", "minLength": 1, "maxLength": 160},
+          "patternSource": {"type": "string", "minLength": 1, "maxLength": 160},
+          "brandAsset": {"type": "string", "minLength": 1, "maxLength": 200}
+        },
+        "required": ["pattern", "patternSource", "brandAsset"],
+        "additionalProperties": false
+      },
+      "__schema28": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema29"}
+      },
+      "__schema29": {
+        "type": "object",
+        "properties": {
           "id": {"$ref": "#/$defs/__schema15"},
           "assetIds": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema22"}
+            "items": {"$ref": "#/$defs/__schema30"}
           },
           "publishStatus": {
             "type": "string",
@@ -603,21 +704,21 @@
         "required": ["id", "assetIds", "publishStatus", "clientApproval"],
         "additionalProperties": false
       },
-      "__schema22": {"type": "string", "minLength": 1, "maxLength": 80},
-      "__schema23": {
+      "__schema30": {"type": "string", "minLength": 1, "maxLength": 80},
+      "__schema31": {
         "type": "object",
         "properties": {
           "reservePosts": {
             "minItems": 2,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema24"}
+            "items": {"$ref": "#/$defs/__schema32"}
           },
           "changesSinceLastVersion": {
             "anyOf": [
               {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema25"}
+                "items": {"$ref": "#/$defs/__schema33"}
               },
               {
                 "type": "object",
@@ -637,7 +738,7 @@
         "required": ["reservePosts", "changesSinceLastVersion"],
         "additionalProperties": false
       },
-      "__schema24": {
+      "__schema32": {
         "type": "object",
         "properties": {
           "id": {"type": "string", "minLength": 1, "maxLength": 40},
@@ -646,7 +747,7 @@
         "required": ["id", "description"],
         "additionalProperties": false
       },
-      "__schema25": {"type": "string", "minLength": 1, "maxLength": 300}
+      "__schema33": {"type": "string", "minLength": 1, "maxLength": 300}
     }
   }
 }

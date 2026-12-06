@@ -122,6 +122,28 @@
   check your position, what to prepare, and when to ask an adviser."
 - Variant: `thw_c0311`; control; single version.
 
+## Attention case
+
+One block per piece; its language twins share it.
+
+- `thw_c0311_doc_en_v2`
+  - Hook, in full: "Corporate tax registration in the UAE: what free zone
+    founders need to check"
+  - Who stops, and why: free zone founders and finance managers who think
+    registration is handled. It opens a question: am I registered, and what
+    exactly must I check?
+  - Why they stay: the first 60 words answer; the list of checks follows. They
+    take away: the dated checks to make, with the official source.
+  - Share: to a co-founder who handles the books.
+  - Save: the checks are a list to keep.
+  - Comment: none: an article takes no comments; the discovery call is the
+    action.
+  - Idea from: owners say they do not know what they are missing
+    (`research-dossier` v1, audience). Competitors post long legal explainers
+    with no single action. This is not a long explainer
+  - Pattern: Question the viewer asks themselves (hooks.md). Brand asset: the
+    partner's signed date line and the rule citation
+
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |
 |---|---|---|---|---|

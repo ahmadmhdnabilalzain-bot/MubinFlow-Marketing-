@@ -10,6 +10,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { MarketingAttentionCase } from "./marketing-attention-case";
 
 const Span = z.strictObject({ start: z.number().min(0), end: z.number() });
 
@@ -90,6 +91,7 @@ const Rights = marketingSection({
 /** The body of a short-form video brief, one key per template section. */
 export const MarketingVideoBriefBody = z.strictObject({
   briefSummary: Summary,
+  attentionCase: MarketingAttentionCase,
   deliverySpecification: Delivery,
   script: marketingSection({
     hook: marketingProse(500),
@@ -114,6 +116,7 @@ export type MarketingVideoBrief = z.infer<typeof MarketingVideoBrief>;
 /** Template heading -> body key. */
 export const MARKETING_VIDEO_BRIEF_SECTIONS = {
   "Brief summary": "briefSummary",
+  "Attention case": "attentionCase",
   "Delivery specification": "deliverySpecification",
   "Script": "script",
   "Shot list": "shotList",

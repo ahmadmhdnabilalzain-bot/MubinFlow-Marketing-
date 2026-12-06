@@ -65,6 +65,31 @@ his name on screen in the first second. It carries the idea; keep it.
      library and log it [S19][S20].
    - Check: licence line in the source log.
 
+## Attention review
+
+- Platform expert read (`social-media-manager`, 2027-04-13): a named person
+  at a door in the first second is the right stop on a Reel. The case promises a
+  window and a price that the 14 seconds never show.
+- Verdict on each field:
+  - hook: pass. The name and the door are in frame one and say the idea at once.
+  - who-stops: pass. Abu Dhabi households with a stopped AC; the named
+    technician opens the tension of who is coming.
+  - why-stay: fail. Nothing keeps them to the end: no window or price appears,
+    so there is nothing to take away.
+  - share-save-comment: fail. All three are marked none with no reason given; a
+    window and a price would give a reason to save.
+  - origin: pass. It rests on the review finding that a call before arrival wins
+    trust, and names what rivals post.
+  - pattern-and-asset: pass. Named audience, with Yusuf as the brand asset no
+    competitor can copy.
+- Viewer, asked of the finished file without the intent: about after two
+  seconds, a man at a door with his name on screen. Would the first frame
+  stop a scroll: yes, a named person at a door is rare in the category.
+  Remembered: the name Yusuf; no window and no price.
+- Beside the stated case: the case says the viewer takes away the name, the
+  window and the price. The viewer remembered the name only, so the why-stay
+  field fails and the piece goes back with it.
+
 ## Rights line
 
 Source log incomplete: music missing.

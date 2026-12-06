@@ -130,6 +130,41 @@
 - Title and description: as V1 Arabic.
 - Variant: `dal_c0423`; the hook only.
 
+## Attention case
+
+One block per piece; its language twins share it.
+
+- `dal_c0422_vid_9x16_en_v1`, `dal_c0422_vid_9x16_ar_v1`
+  - Hook, in full: "Cold again."
+  - Who stops, and why: Abu Dhabi households whose AC has failed before,
+    watching with the sound off. It opens a tension: the word again: it has
+    happened before, so who will turn up this time?
+  - Why they stay: the next shots show the call before arrival and the 2-hour
+    window. They take away: the technician calls first, and booking is one
+    WhatsApp message.
+  - Share: to the flatmate who shares the broken AC.
+  - Save: none: a paid video is seen once; the booking message is the action.
+  - Comment: none: comments on a paid ad are answered by rule, not asked for.
+  - Idea from: reviews show the waiting, not the repair, is the pain (this
+    deliverable, voice of customer). Competitors post cooling statistics and
+    price offers. This is not a price offer or a cooling statistic
+  - Pattern: Result first (hooks.md). Brand asset: the call-first promise, told
+    through the named technician
+- `dal_c0423_vid_9x16_en_v1`, `dal_c0423_vid_9x16_ar_v1`
+  - Hook, in full: "Waiting all day?"
+  - Who stops, and why: households who have waited all day for a technician. It
+    opens a question: the question they have asked about every repair visit
+  - Why they stay: the answer is the 2-hour window and the call first, shown in
+    three beats. They take away: a window and a call replace a day of waiting.
+  - Share: to the neighbour who also waited.
+  - Save: none: a paid video is seen once; the booking message is the action.
+  - Comment: none: comments on a paid ad are answered by rule, not asked for.
+  - Idea from: two 3-star reviews: I waited all day and nobody called (this
+    deliverable, voice of customer). Competitors post offers that name the price
+    and not the wait. This is not a price offer
+  - Pattern: Question the viewer asks themselves (hooks.md). Brand asset: the
+    2-hour window, in Daleel's own words
+
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |
 |---|---|---|---|---|

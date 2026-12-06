@@ -30,6 +30,22 @@ distinctiveness or risk. Reason: one sentence on why it fails.
 Evidence: what you saw, with a measurement or a timecode. Change
 wanted: the outcome. Check: how you will confirm it.
 
+## Attention review
+
+Required for a piece. A piece whose case fails any field is not signed
+off; it goes back with the field that failed. Where no piece is
+reviewed, "Not applicable: <why>".
+
+- Platform expert read (`social-media-manager`, date): the read of the
+  case as the platform expert.
+- Verdict on each field, pass or fail, each with its reason:
+  hook; who stops; why stay; share, save and comment; origin; pattern
+  and brand asset.
+- Viewer, asked of the finished file without the intent: what it is
+  about after two seconds; whether the first frame would stop a scroll,
+  and why; the one thing remembered. Or "not asked: <why>".
+- Beside the stated case: the viewer's answers set against the case.
+
 ## Rights line
 Source log complete (yes or no); anything missing named.
 

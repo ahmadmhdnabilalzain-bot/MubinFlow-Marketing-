@@ -9,6 +9,10 @@
     "status": "in-review",
     "builtFrom": [
       {
+        "artifact": "brand-guidelines",
+        "version": 1
+      },
+      {
         "artifact": "creative-brief",
         "version": 1
       },
@@ -389,6 +393,140 @@
         "variant": {
           "id": "dal_c0412",
           "variable": "control, as the English ad"
+        }
+      }
+    ],
+    "attentionCase": [
+      {
+        "id": "dal_c0412_rsa_en_v1",
+        "case": {
+          "hook": "Warm Air From Your Vents?",
+          "whoStops": {
+            "who": {
+              "$lines": [
+                "Abu Dhabi residents whose AC stopped cooling, on a phone in",
+                "the afternoon heat"
+              ]
+            },
+            "opens": "question",
+            "named": "can it be fixed today, and by whom?"
+          },
+          "whyStay": {
+            "staysFor": {
+              "$lines": [
+                "the next lines say the technician calls first, with a 2-hour",
+                "window."
+              ]
+            },
+            "takeaway": {
+              "$lines": [
+                "book on WhatsApp in a minute, with the price agreed before",
+                "work."
+              ]
+            }
+          },
+          "share": {
+            "none": "a search ad is seen alone at the moment of need."
+          },
+          "save": {
+            "none": "an ad is not kept; the WhatsApp booking is the action."
+          },
+          "comment": {
+            "none": "search ads take no comments."
+          },
+          "origin": {
+            "finding": {
+              "$lines": [
+                "seven reviews mention a call before arrival; waiting all day",
+                "is the complaint"
+              ]
+            },
+            "findingRef": "this deliverable, voice of customer",
+            "competitorsPost": {
+              "$lines": [
+                "superlatives such as the best repair, and discount lines"
+              ]
+            },
+            "thisIsNot": "a superlative or a discount"
+          },
+          "make": {
+            "pattern": "Question the viewer asks themselves",
+            "patternSource": "hooks.md",
+            "brandAsset": {
+              "$lines": [
+                "the call-first promise and the 2-hour window, in Daleel's",
+                "words"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "dal_c0412_rsa_ar_v1",
+        "case": {
+          "hook": {
+            "$lines": [
+              "هل يخرج هواء دافئ من المكيف؟ (Is warm air coming from the AC?)"
+            ]
+          },
+          "whoStops": {
+            "who": {
+              "$lines": [
+                "Arabic-reading residents of Abu Dhabi and Al Ain whose AC",
+                "stopped cooling"
+              ]
+            },
+            "opens": "question",
+            "named": "can it be fixed today, and by whom?"
+          },
+          "whyStay": {
+            "staysFor": {
+              "$lines": [
+                "the next lines say the technician calls first, with a 2-hour",
+                "window."
+              ]
+            },
+            "takeaway": {
+              "$lines": [
+                "book on WhatsApp in a minute, with the price agreed before",
+                "work."
+              ]
+            }
+          },
+          "share": {
+            "none": "a search ad is seen alone at the moment of need."
+          },
+          "save": {
+            "none": "an ad is not kept; the WhatsApp booking is the action."
+          },
+          "comment": {
+            "none": "search ads take no comments."
+          },
+          "origin": {
+            "finding": {
+              "$lines": [
+                "seven reviews mention a call before arrival; waiting all day",
+                "is the complaint"
+              ]
+            },
+            "findingRef": "this deliverable, voice of customer",
+            "competitorsPost": {
+              "$lines": [
+                "superlatives such as the best repair, and discount lines"
+              ]
+            },
+            "thisIsNot": "a superlative or a discount"
+          },
+          "make": {
+            "pattern": "Question the viewer asks themselves",
+            "patternSource": "hooks.md",
+            "brandAsset": {
+              "$lines": [
+                "the call-first promise and the 2-hour window, written for",
+                "Arabic readers"
+              ]
+            }
+          }
         }
       }
     ],

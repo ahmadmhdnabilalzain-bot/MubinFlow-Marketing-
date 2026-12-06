@@ -13,6 +13,17 @@ written in the deliverable with the reason it stands.
 - [ ] The voice guide's traits show up at least twice; none of its
       banned habits appear.
 
+## The case for attention (must pass)
+
+- [ ] Every asset has a case: hook in full; who stops and why; why
+      they stay and what they take away; share, save and comment,
+      each stated or "none" with the reason; the finding it rests on
+      and what named competitors post; the pattern and the brand
+      asset from the guidelines.
+- [ ] No field holds a generality; the hook is kept by the text.
+- [ ] Nothing is invented to earn a stop: no fact, figure, scarcity or
+      testimonial; no promise of reach.
+
 ## Facts and claims
 
 - [ ] Every number, date, name, price, phone and link was checked

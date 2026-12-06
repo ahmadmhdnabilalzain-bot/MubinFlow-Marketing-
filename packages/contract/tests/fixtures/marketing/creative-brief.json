@@ -13,6 +13,10 @@
     "status": "draft",
     "builtFrom": [
       {
+        "artifact": "brand-guidelines",
+        "version": 1
+      },
+      {
         "artifact": "marketing-strategy",
         "version": 1
       },
@@ -144,6 +148,200 @@
         "$lines": [
           "every post is dated and cites the official rule, and",
           "the partner Hessa signs it."
+        ]
+      }
+    },
+    "attentionCase": {
+      "routes": [
+        {
+          "route": "One date",
+          "idea": {
+            "$lines": [
+              "each post names one dated rule change and the one check to",
+              "make."
+            ]
+          },
+          "case": {
+            "hook": "From 1 July, check this one thing before you file.",
+            "whoStops": {
+              "who": {
+                "$lines": [
+                  "founders and finance managers who fear missing a deadline"
+                ]
+              },
+              "opens": "stake",
+              "named": {
+                "$lines": [
+                  "a dated rule with a filing consequence, and one check they",
+                  "can do today"
+                ]
+              }
+            },
+            "whyStay": {
+              "staysFor": {
+                "$lines": [
+                  "the post names the check, the date and the official rule",
+                  "page."
+                ]
+              },
+              "takeaway": "one dated action, and where the rule is written."
+            },
+            "share": "to the finance manager at the same company.",
+            "save": {
+              "$lines": [
+                "the date and the check are worth keeping beside the filing",
+                "calendar."
+              ]
+            },
+            "comment": "ask which date they track today, in plain words.",
+            "origin": {
+              "finding": "owners say they do not know what they are missing",
+              "findingRef": "`research-dossier` v1, audience",
+              "competitorsPost": {
+                "$lines": [
+                  "long legal explainers and alerts with no single action"
+                ]
+              },
+              "thisIsNot": "an alert that lists every change"
+            },
+            "make": {
+              "pattern": "Specific number",
+              "patternSource": "hooks.md",
+              "brandAsset": {
+                "$lines": [
+                  "the partner's signed date line and the rule-page citation"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "route": "Ask your accountant",
+          "idea": "five questions to take to the next accountant meeting.",
+          "case": {
+            "hook": {
+              "$lines": [
+                "Five questions to ask your accountant before the next filing."
+              ]
+            },
+            "whoStops": {
+              "who": "founders who cannot tell whether they are covered",
+              "opens": "tension",
+              "named": {
+                "$lines": [
+                  "they want to be sure and cannot tell whether their",
+                  "accountant is"
+                ]
+              }
+            },
+            "whyStay": {
+              "staysFor": {
+                "$lines": [
+                  "the five questions come one per slide, each with why it",
+                  "matters."
+                ]
+              },
+              "takeaway": "a list to bring to the meeting."
+            },
+            "share": "to the co-founder who handles the books.",
+            "save": "the five questions are a list to keep.",
+            "comment": "ask which question they had not thought to ask.",
+            "origin": {
+              "finding": "owners fear not knowing what they do not know",
+              "findingRef": "`research-dossier` v1, audience",
+              "competitorsPost": "generic tax checklists",
+              "thisIsNot": "a generic checklist"
+            },
+            "make": {
+              "pattern": "Question the viewer asks themselves",
+              "patternSource": "hooks.md",
+              "brandAsset": "the signed partner line on slide one"
+            }
+          }
+        },
+        {
+          "route": "What changed",
+          "idea": {
+            "$lines": [
+              "a weekly note: the rule that changed, what it means, by when."
+            ]
+          },
+          "case": {
+            "hook": {
+              "$lines": [
+                "A rule changed this week. Here is what it means for you, by",
+                "when."
+              ]
+            },
+            "whoStops": {
+              "who": {
+                "$lines": [
+                  "finance managers who read LinkedIn on a phone between",
+                  "meetings"
+                ]
+              },
+              "opens": "surprise",
+              "named": {
+                "$lines": [
+                  "a change they did not hear about, said in one line with its",
+                  "date"
+                ]
+              }
+            },
+            "whyStay": {
+              "staysFor": {
+                "$lines": [
+                  "the change comes first, then who it touches, then the date."
+                ]
+              },
+              "takeaway": {
+                "$lines": [
+                  "what changed, who it touches and the date it applies from."
+                ]
+              }
+            },
+            "share": "to the founder who asked them about it.",
+            "save": {
+              "none": "a weekly note ages out and is not a thing to keep."
+            },
+            "comment": "ask which change they want explained next.",
+            "origin": {
+              "finding": {
+                "$lines": [
+                  "the strategy names a dated, plain update as the proposition"
+                ]
+              },
+              "findingRef": "`marketing-strategy` v1, proposition",
+              "competitorsPost": {
+                "$lines": [
+                  "monthly newsletters with the news in the last paragraph"
+                ]
+              },
+              "thisIsNot": "a newsletter summary"
+            },
+            "make": {
+              "pattern": "Result first",
+              "patternSource": "hooks.md",
+              "brandAsset": {
+                "$lines": [
+                  "the dated headline in the guidelines' type and the",
+                  "partner's seal"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "chosen": "One date",
+      "whyChosen": {
+        "$lines": [
+          "It scores highest on fit and distinctiveness: it is the proposition",
+          "made visible in one dated line, and a competitor could not run it",
+          "without the partner's signed date. It works as a static, a",
+          "six-second cut and a line of copy. Ask your accountant is out on",
+          "fit: it sets the client against the accountants who refer to it.",
+          "What changed needs a rule change each week, which the research does",
+          "not show."
         ]
       }
     },

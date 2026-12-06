@@ -76,6 +76,48 @@
       },
       "leadingPiece": false
     },
+    "attentionCase": {
+      "hook": "Green bean to cup in 22 seconds. Sped up, start to finish.",
+      "whoStops": {
+        "who": "Arabic-speaking home brewers on Instagram Reels",
+        "opens": "surprise",
+        "named": "a whole roast, sped up, from green bean to the cup"
+      },
+      "whyStay": {
+        "staysFor": {
+          "$lines": [
+            "the beans pour at 0 seconds, the first crack comes at the",
+            "midpoint, the cup lands last."
+          ]
+        },
+        "takeaway": "a roast takes minutes, and the date on the bag proves it."
+      },
+      "share": "to the friend who drinks pre-ground coffee.",
+      "save": {
+        "none": "a short film is watched, not kept."
+      },
+      "comment": "ask which roast level they would pick.",
+      "origin": {
+        "finding": {
+          "$lines": [
+            "five days from roast to door is the promise; the film shows the",
+            "roast"
+          ]
+        },
+        "findingRef": "`marketing-strategy` v1, message hierarchy",
+        "competitorsPost": "stock coffee pours and cup-and-bean beauty shots",
+        "thisIsNot": "a coffee pour with music"
+      },
+      "make": {
+        "pattern": "Result first",
+        "patternSource": "hooks.md",
+        "brandAsset": {
+          "$lines": [
+            "the head roaster and the roastery drum, in frames 1 to 3"
+          ]
+        }
+      }
+    },
     "files": [
       {
         "destinationId": "D1",

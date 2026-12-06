@@ -24,6 +24,25 @@
   indoors near windows.
 - Why now: February sun is rising and outdoor plans start.
 
+## Attention case
+
+- Hook, in full: "You use SPF every day and your pigmentation still returns."
+- Who stops, and why: women 24 to 45 in Dubai who say their pigmentation comes
+  back every summer. It opens a tension: they do the right thing every day and
+  it still returns, so what are they missing?
+- Why they stay: reason one comes at 2 seconds, the UV card at 7, reasons two
+  and three after. They take away: sunscreen works only when reapplied, indoors
+  near windows too.
+- Share: to the friend who wears SPF every day.
+- Save: the three reasons are a short list to keep for the next summer.
+- Comment: ask which reason surprised them; the clinic's reply rules apply.
+- Idea from: women ask why pigmentation returns each summer; education is a
+  pillar (`content-pillars` v2, education). Competitors post offer-led posts
+  with prices, and results claims. This is not an offer, a price or a promise of
+  results
+- Pattern: Contradiction (hooks.md). Brand asset: Dr Reem on camera, the UV card
+  and the clinic's blue-green palette
+
 ## Delivery specification
 
 - Master ratio: 9x16.

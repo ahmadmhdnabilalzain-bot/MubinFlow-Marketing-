@@ -28,6 +28,26 @@ reads Script and Captions.
 - Single message: one sentence a viewer repeats after watching.
 - Why now: the trend, date or client fact that makes it timely.
 
+## Attention case
+
+Why anyone would stop, stay and pass this piece on. Every field is
+specific to the piece; a generality fails the review. It promises
+no reach.
+
+- Hook, in full: the first line, first frame or first two seconds, as the viewer
+  meets it.
+- Who stops, and why: who, named; it opens a tension, question, surprise, stake
+  or use: which, named.
+- Why they stay: what holds them to the end. They take away: the one thing
+  remembered.
+- Share: the reason to send it on, or "none: <why>". Save: the reason to keep
+  it, or "none: <why>". Comment: what they are asked or given to say, or "none:
+  <why>".
+- Idea from: the finding in the signed research or competitor study (by
+  reference). Competitors post: what the named ones post. This is not: that.
+- Pattern: one named in the hooks file. Brand asset: the guidelines' asset that
+  makes it this client's.
+
 ## Delivery specification
 
 - Master ratio: one of 9x16, 1x1, 4x5, 16x9.

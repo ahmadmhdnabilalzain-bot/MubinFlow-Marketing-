@@ -16,8 +16,8 @@ Post slots and Post assets.
 - Author: `social-media-manager`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
-- Built from: `content-pillars` v<n>, `marketing-strategy` v<n>,
-  last month's `social-report` v<n>
+- Built from: `brand-guidelines` v<n>, `content-pillars` v<n>,
+  `marketing-strategy` v<n>, last month's `social-report` v<n>
 - Sign-off: `account-manager`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
 - Release: <person's name and role>, <YYYY-MM-DD>, level <0|1|2>,
@@ -65,6 +65,27 @@ trust or action. Series: series name or one-off.
   (one of ar, en, both); call to action (one action and where it
   points, with the UTM values from the measurement pack's UTM file, or
   "UTM: Not applicable: no link").
+
+## Post attention case
+
+One block per post, with the same `id`. Every field names this post's
+audience, tension and asset; a generality ("engaging content about our
+services") fails the review. A post promises no reach and no trend.
+
+- `id`
+  - Hook, in full: the first line, first frame or first two seconds, as the
+    viewer meets it.
+  - Who stops, and why: who, named; it opens a tension, question, surprise,
+    stake or use: which, named.
+  - Why they stay: what holds them to the end. They take away: the one thing
+    remembered.
+  - Share: the reason to send it on, or "none: <why>". Save: the reason to keep
+    it, or "none: <why>". Comment: what they are asked or given to say, or
+    "none: <why>".
+  - Idea from: the finding in the signed research or competitor study (by
+    reference). Competitors post: what the named ones post. This is not: that.
+  - Pattern: one named in the hooks file. Brand asset: the guidelines' asset
+    that makes it this client's.
 
 ## Post assets and approvals
 

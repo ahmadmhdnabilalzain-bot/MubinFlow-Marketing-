@@ -7,6 +7,7 @@ import {
 } from "./marketing-fields";
 import { text } from "./primitives";
 import { marketingArtifact } from "./marketing-envelope";
+import { MarketingAttentionCase } from "./marketing-attention-case";
 import {
   MARKETING_SCORE_LINES,
   MarketingAiUse,
@@ -40,6 +41,7 @@ const Rights = marketingSection({
 /** The body of a video deliverable, one key per template section. */
 export const MarketingVideoDeliverableBody = z.strictObject({
   summary: Summary,
+  attentionCase: MarketingAttentionCase,
   files: marketingTable(MarketingDeliveredFile, { min: 1 }),
   checkReport: marketingTable(MarketingCheckItem, { min: 1 }),
   makersScores: Scores,
@@ -126,6 +128,7 @@ export type MarketingVideoDeliverable =
 /** Template heading -> body key. */
 export const MARKETING_VIDEO_DELIVERABLE_SECTIONS = {
   "Summary": "summary",
+  "Attention case": "attentionCase",
   "Files": "files",
   "Check report": "checkReport",
   "Maker's scores": "makersScores",

@@ -28,6 +28,12 @@ evidence.
 - [ ] The audience's awareness stage is named and marked seen or assumed.
 - [ ] Each supporting message has a proof with a date.
 - [ ] One viewer action; it matches the metric and the landing page.
+- [ ] At least three different ideas carry their cases for attention
+  (hook in full; who stops and why; why they stay and what they take;
+  share, save, comment; the finding and the competitors; the pattern
+  and the brand asset), and the choice states why one was chosen.
+- [ ] The brief is built from signed `brand-guidelines`; for a client
+  with no identity they were made and signed first.
 - [ ] Each video row has a duration range; each row names the platform.
 - [ ] Required people, products, locations and footage each have a holder.
 - [ ] Each claim has a source, a limit and an approver.

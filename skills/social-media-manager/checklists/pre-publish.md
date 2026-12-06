@@ -14,7 +14,9 @@ Run before every post. Each item passes or fails on evidence.
 
 - [ ] Caption in each language read by a native checker; no machine
       translation left unreviewed.
-- [ ] First line or first second matches the approved hook.
+- [ ] First line or first second matches the approved hook, and the
+      post keeps the promise of the hook; the approved case for
+      attention is linked for this version.
 - [ ] Claims match the approved list; no superlatives barred by the
       sector standard.
 - [ ] Facts, prices, dates and phone numbers match the client's current

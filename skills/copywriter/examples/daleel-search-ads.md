@@ -4,7 +4,8 @@
 - Version: v2, 2026-12-06
 - Author: `copywriter`
 - Status: in review
-- Built from: `creative-brief` v1, `creative-direction` v1,
+- Built from: `brand-guidelines` v1, `creative-brief` v1,
+  `creative-direction` v1,
   `paid-media-plan` v1, `keyword-map` v2, `landing-page-spec` v1
 - Reviews: `ppc-specialist`: agree, 2026-12-06
 - Sign-off: `creative-director`, Not known: date, set when the creative
@@ -100,6 +101,45 @@
 - Form text: Not applicable: a search ad has no form.
 - Title and description: Not applicable: not a video or an article.
 - Variant: `dal_c0412`; control, as the English ad.
+
+## Attention case
+
+One block per asset, with the same asset id.
+
+- `dal_c0412_rsa_en_v1`
+  - Hook, in full: "Warm Air From Your Vents?"
+  - Who stops, and why: Abu Dhabi residents whose AC stopped cooling, on a phone
+    in the afternoon heat. It opens a question: can it be fixed today, and by
+    whom?
+  - Why they stay: the next lines say the technician calls first, with a 2-hour
+    window. They take away: book on WhatsApp in a minute, with the price agreed
+    before work.
+  - Share: none: a search ad is seen alone at the moment of need.
+  - Save: none: an ad is not kept; the WhatsApp booking is the action.
+  - Comment: none: search ads take no comments.
+  - Idea from: seven reviews mention a call before arrival; waiting all day is
+    the complaint (this deliverable, voice of customer). Competitors post
+    superlatives such as the best repair, and discount lines. This is not a
+    superlative or a discount
+  - Pattern: Question the viewer asks themselves (hooks.md). Brand asset: the
+    call-first promise and the 2-hour window, in Daleel's words
+- `dal_c0412_rsa_ar_v1`
+  - Hook, in full: "هل يخرج هواء دافئ من المكيف؟ (Is warm air coming from the
+    AC?)"
+  - Who stops, and why: Arabic-reading residents of Abu Dhabi and Al Ain whose
+    AC stopped cooling. It opens a question: can it be fixed today, and by whom?
+  - Why they stay: the next lines say the technician calls first, with a 2-hour
+    window. They take away: book on WhatsApp in a minute, with the price agreed
+    before work.
+  - Share: none: a search ad is seen alone at the moment of need.
+  - Save: none: an ad is not kept; the WhatsApp booking is the action.
+  - Comment: none: search ads take no comments.
+  - Idea from: seven reviews mention a call before arrival; waiting all day is
+    the complaint (this deliverable, voice of customer). Competitors post
+    superlatives such as the best repair, and discount lines. This is not a
+    superlative or a discount
+  - Pattern: Question the viewer asks themselves (hooks.md). Brand asset: the
+    call-first promise and the 2-hour window, written for Arabic readers
 
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |

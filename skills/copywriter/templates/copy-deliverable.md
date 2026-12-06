@@ -15,7 +15,8 @@ A person makes every release.
 - Version: v<n>, <YYYY-MM-DD>; whole number, up on every revision
 - Author: `copywriter`
 - Status: draft | in review | changes requested | signed off | released
-- Built from: `creative-brief` v<n>, `creative-direction` v<n>; also
+- Built from: `brand-guidelines` v<n>, `creative-brief` v<n>,
+  `creative-direction` v<n>; also
   useful, each with its version: `content-calendar`, `keyword-map`,
   `landing-page-spec`, `lifecycle-map`, `research-dossier`,
   `content-pillars`, `brand-guidelines`, `video-brief`,
@@ -64,6 +65,29 @@ A person makes every release.
 - Title and description: for video and articles; or Not applicable.
 - Variant: the creative id of the variant, and the one variable it changes
   from the control, or "control".
+
+## Attention case
+
+One block per asset, with the same asset id; the Arabic or English twin
+of a piece with the same idea may share the block and name both ids.
+Every field is specific to the asset; a generality ("engaging content
+about our services") fails the review. No asset promises reach. A batch
+may use a short form, the six fields in a few lines.
+
+- `asset id`
+  - Hook, in full: the first line, first frame or first two seconds, as the
+    viewer meets it.
+  - Who stops, and why: who, named; it opens a tension, question, surprise,
+    stake or use: which, named.
+  - Why they stay: what holds them to the end. They take away: the one thing
+    remembered.
+  - Share: the reason to send it on, or "none: <why>". Save: the reason to keep
+    it, or "none: <why>". Comment: what they are asked or given to say, or
+    "none: <why>".
+  - Idea from: the finding in the signed research or competitor study (by
+    reference). Competitors post: what the named ones post. This is not: that.
+  - Pattern: one named in the hooks file. Brand asset: the guidelines' asset
+    that makes it this client's.
 
 ## Claims log
 - One row per claim. Type: fact | number | comparison | superlative |

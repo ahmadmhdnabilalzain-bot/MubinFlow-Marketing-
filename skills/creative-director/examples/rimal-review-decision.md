@@ -22,6 +22,30 @@ seconds. They carry the idea and the brand; keep them in every cut.
 Not applicable: nothing ranks as an issue; the only held item, the
 Arabic lettering, was confirmed by a person on 2027-02-15.
 
+## Attention review
+
+- Platform expert read (`social-media-manager`, 2027-02-13): the beans pour in
+  frame one and the line on the roast promises a sped-up film, which the film
+  keeps; Arabic titles are on screen from 3 seconds.
+- Verdict on each field:
+  - hook: pass. The promise is on screen at 1 second and the film keeps it.
+  - who-stops: pass. Arabic-speaking home brewers; the whole roast, sped up, is
+    the surprise.
+  - why-stay: pass. The first crack at the midpoint and the cup at the end hold
+    them.
+  - share-save-comment: pass. Share is stated; save is none with its reason;
+    comment is asked.
+  - origin: pass. It rests on the strategy's five-day promise and names what
+    rivals post.
+  - pattern-and-asset: pass. Result first, with the head roaster and drum no
+    rival has.
+- Viewer, asked of the finished file without the intent: about after two
+  seconds, beans pouring, and a line about a roast in 22 seconds. Would the
+  first frame stop a scroll: yes, moving beans and a line, not a logo.
+  Remembered: a whole roast, sped up, ending in a cup.
+- Beside the stated case: the viewer's answers match the stated case: the roast,
+  sped up, and the cup at the end. No field fails.
+
 ## Rights line
 
 Source log complete: yes.
