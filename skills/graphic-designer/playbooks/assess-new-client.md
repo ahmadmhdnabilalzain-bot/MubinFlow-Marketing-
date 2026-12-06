@@ -64,7 +64,7 @@ given at intake only) and the web tools (read, never seen).
    competitor's design cannot be judged from a description; use only
    pages you looked at.
 10. Grade every finding (the three grades are below), choose the
-    opportunities, write "Not assessed" and "Do not", run the checklist
+    opportunities, write "Not assessed" and "Do not", run the quality gate
     and send it to the Creative Director.
 
 ## Grading
@@ -102,7 +102,7 @@ given at intake only) and the web tools (read, never seen).
 
 ## Quality gate
 
-[Pre-hand-off](../checklists/pre-handoff.md) passes, and each of these:
+Each of these passes on evidence:
 
 - at least three findings, each graded and weighted, each observed one
   resting on a row of `looked` with address and date;

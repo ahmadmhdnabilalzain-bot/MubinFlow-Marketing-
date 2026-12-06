@@ -70,7 +70,7 @@ seen). Nothing from analytics, ad accounts or the client's inbox.
 11. Note, without judging, whether a second-language version exists and
     where it sits. Its quality belongs to `assessment-arabic`.
 12. Grade every finding ([grades](#grading)), choose the opportunities,
-    write "Not assessed" and "Do not", run the checklist and send it
+    write "Not assessed" and "Do not", run the quality gate and send it
     to the Creative Director with the template.
 
 ## Grading
@@ -115,7 +115,7 @@ An observed finding with no row behind it is a defect, whatever it says.
 
 ## Quality gate
 
-[Pre-handoff](../checklists/pre-handoff.md) passes, and each of these:
+Each of these passes on evidence:
 
 - every finding has a grade and a weight, at least three, and each
   observed one rests on a row of `looked` with address and date;
