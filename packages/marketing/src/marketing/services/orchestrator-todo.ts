@@ -1,7 +1,9 @@
 // What a stored task says about its step, and the id of a task: one
 // for each client, document identity, step and version.
 import { z } from "zod";
-import { MarketingArtifactId, MarketingPeriod } from "@payroll/contract";
+import {
+  MarketingArtifactId, MarketingEscalateReason, MarketingPeriod,
+} from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { marketingKeyedId } from "./common";
 
@@ -13,6 +15,7 @@ const Todo = z.strictObject({
   period: MarketingPeriod.optional(),
   key: z.string().min(1).max(80).optional(),
   openItems: z.array(z.string()).optional(),
+  reason: MarketingEscalateReason.optional(),
 });
 
 /** What a task asks: the step and the document it is on. */

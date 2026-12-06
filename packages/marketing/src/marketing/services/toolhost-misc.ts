@@ -71,9 +71,11 @@ async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
   if (i.to === "person" || !now.ok) {
     return marketingToolNo("store-failed", "no clock");
   }
+  // Only a reference and a reason from the closed list: the escalating
+  // agent's own words are never put where another agent reads its task.
   const todo = JSON.stringify({ step: "start", artifact: "escalation",
     version: 1, period: run.task.period, key: key.slice(0, 36),
-    openItems: [`${i.reason}: ${i.summary}`] });
+    reason: i.reason });
   const w = await ports.store.create(run.client, "task", { id: key,
     client: run.client, agent: i.to, artifact: "escalation", todo,
     builtFrom: i.ref ? [i.ref] : [], period: run.task.period,
@@ -120,7 +122,8 @@ export async function marketingToolPlatform(env: MarketingToolEnv,
     return marketingToolNo(r.code === "rate-limited" ? "over-quota"
       : "store-failed", r.message);
   }
-  const c = cut(r.answer.data, env.opts.readBytes ?? 8000);
+  const max = env.opts.readBytes ?? 8000;
+  const c = cut(r.answer.data, max);
   return marketingOk({ output: { asData: true, platform: i.platform,
-    question: i.question, dataText: c.text, cut: c.cut } });
+    question: i.question, dataText: c.text, cut: c.cut, cutTo: max } });
 }

@@ -4,7 +4,9 @@
 // twice and each document takes the answer that suits it.
 import type { MarketingStoredDocument } from "@payroll/contract";
 import {
-  marketingCarriesArabic, marketingNextSteps, marketingPlanTriggers,
+  marketingCarriesArabic, marketingCurrent,
+  marketingNextSteps,
+  marketingPlanTriggers,
   type MarketingBlocked,
   type MarketingNextFacts, type MarketingStep,
 } from "@payroll/engine/marketing";
@@ -29,8 +31,14 @@ type Doc = MarketingStoredDocument;
 export type MarketingTrigger = NonNullable<
   MarketingNextFacts["triggers"]>[number];
 
+/** The released documents that are also the current of their kind: a
+ * newer version that is not released, or a superseded one, calls for
+ * no work. */
 function released(v: MarketingView) {
-  return v.docs.filter((d) => d.envelope.status === "released")
+  const current = marketingCurrent(v.have);
+  const live = (d: Doc) => current.some((h) => h.artifact
+    === d.envelope.artifact && h.version === d.envelope.version);
+  return v.docs.filter((d) => d.envelope.status === "released" && live(d))
     .map((d) => ({ artifact: d.envelope.artifact,
       version: d.envelope.version, status: d.envelope.status,
       period: v.have.find((h) => h.artifact === d.envelope.artifact
@@ -45,7 +53,9 @@ export async function marketingTriggers(ops: MarketingStoreOps,
   Promise<MarketingTrigger[]> {
   const out: MarketingTrigger[] = marketingPlanTriggers(released(v));
   const ev = await ops.list(v.client, "callback-event");
+  const through = await letThrough(ops, v.client);
   for (const e of ev.ok ? ev.records.map((r) => r.record) : []) {
+    if (!through(e)) continue;
     if (e.kind === "deauthorisation" || e.kind === "data-deletion") {
       out.push({ artifact: "escalation", key: e.id, period: v.period,
         from: { event: e.kind } });
@@ -57,6 +67,22 @@ export async function marketingTriggers(ops: MarketingStoreOps,
       from: { event: "client-request" } });
   }
   return out;
+}
+
+/** Whether the flagger has let an incoming event through: no flag
+ * stands on it, and a comment or message has been classified. When the
+ * flags or the classifications cannot be read, nothing gets through. */
+async function letThrough(ops: MarketingStoreOps, client: string) {
+  const [f, c] = await Promise.all([ops.list(client, "flag"),
+    ops.list(client, "classification")]);
+  if (!f.ok || !c.ok) return () => false;
+  const flagged = new Set(f.records.filter((r) => r.record.subject.type
+    === "incoming").map((r) => r.record.subject.id));
+  const classified = new Set(c.records.filter((r) => r.record.status
+    === "ok").map((r) => r.record.event));
+  return (e: { id: string; kind: string }) => !flagged.has(e.id)
+    && (!(e.kind === "comment" || e.kind === "message")
+      || classified.has(e.id));
 }
 
 function carries(v: MarketingView, s: MarketingStep): boolean {
@@ -85,8 +111,8 @@ export function marketingStepsOf(v: MarketingView,
   }
   const pick = (s: MarketingStep, own: boolean) => s.kind === "start"
     || carries(v, s) === own;
+  const steps = [...plain.steps.filter((s) => pick(s, false)),
+    ...full.steps.filter((s) => s.kind !== "start" && pick(s, true))];
   return { ok: true, blocked: plain.blocked,
-    steps: [...plain.steps.filter((s) => pick(s, false)),
-      ...full.steps.filter((s) => s.kind !== "start"
-        && pick(s, true))] };
+    steps };
 }

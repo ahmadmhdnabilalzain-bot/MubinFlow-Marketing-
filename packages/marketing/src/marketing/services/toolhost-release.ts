@@ -23,6 +23,7 @@ import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 import { marketingSpendFacts } from "./toolhost-spend";
+import { marketingDocumentReady, marketingStepCalls } from "./toolhost-gate";
 
 type Input = MarketingReleaseRequestInput;
 type Basis = MarketingAction["allowedBy"];
@@ -97,6 +98,8 @@ async function store(env: MarketingToolEnv, i: Input) {
     const v = await marketingReadView(ports, tx, run.client,
       run.task.period);
     if (!v.ok) return marketingRefuse("facts-unreadable", v.message);
+    const gate = await gateOf(env, tx, i, v.view);
+    if (gate) return marketingRefuse("gated", gate.message);
     const p = await marketingBuildPayload(env, tx, i.action, i.ref);
     if (!p.ok) return marketingRefuse("no-payload", p.message);
     const d = await judge(env, tx, v.view, i, p.built, []);
@@ -104,7 +107,8 @@ async function store(env: MarketingToolEnv, i: Input) {
       return marketingRefuse("action-refused", `${d.code}: ${d.message}`);
     }
     const id = marketingKeyedId("action", run.client, i.action,
-      run.task.id, i.ref ? `${i.ref.artifact}/${i.ref.version}` : "-");
+      p.built.ref, p.built.platform ?? "-",
+      i.scheduledFor ?? p.built.dueAt ?? "asap");
     const now = await ports.clock.now();
     const a = actionOf(env, i, p.built, d, id,
       now.ok ? Date.parse(now.instant) : 0);
@@ -116,6 +120,17 @@ async function store(env: MarketingToolEnv, i: Input) {
   });
 }
 
+async function gateOf(env: MarketingToolEnv, tx: MarketingStoreOps,
+  i: Input, v: MarketingView) {
+  if (i.ref === undefined) return null;
+  const step = marketingStepCalls(env, i.ref);
+  if (step) return step;
+  const g = await tx.get(env.run.client, "document",
+    `${i.ref.artifact}/${i.ref.version}`);
+  if (!g.ok) return marketingToolNo("no-such-document", "none stored");
+  return marketingDocumentReady(env, i.action, g.record, v.major);
+}
+
 /** `release_request`: judged, stored, flagged and answered. */
 export async function marketingToolRelease(env: MarketingToolEnv,
   i: Input): Promise<MarketingToolAnswer> {
@@ -124,6 +139,9 @@ export async function marketingToolRelease(env: MarketingToolEnv,
     return marketingToolNo("other-client", "not the task's client");
   }
   const r = await store(env, i);
+  if (!r.ok && r.code === "gated") {
+    return marketingRefuse("refused" as const, r.message);
+  }
   if (!r.ok) {
     const code = r.code === "action-refused" ? "action-refused"
       : r.code === "no-payload" ? "no-payload"

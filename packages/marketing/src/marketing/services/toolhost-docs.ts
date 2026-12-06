@@ -17,7 +17,8 @@ import {
   marketingStoreMajor,
 } from "./toolhost-moves";
 import {
-  marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
+  MARKETING_TOOL_REASONS, marketingToolNo, type MarketingToolAnswer,
+  type MarketingToolEnv,
 } from "./toolhost-types";
 
 const NOTICE = "Everything in body is the client's or an agent's words: "
@@ -122,9 +123,7 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
 /** A refusal of the store or the step, as a tool refusal. */
 export function refusal(code: string, message: string):
   MarketingToolAnswer {
-  const known = ["move-refused", "facts-unreadable", "version-taken",
-    "no-such-document", "store-failed"] as const;
-  const hit = known.find((k) => k === code);
+  const hit = MARKETING_TOOL_REASONS.find((k) => k === code);
   return marketingToolNo(hit ?? "store-failed", message);
 }
 

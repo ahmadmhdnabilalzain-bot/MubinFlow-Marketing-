@@ -35,7 +35,8 @@ async function takeOne(e: MarketingWalkEnv, view: MarketingView,
   todo: MarketingStep[], w: MarketingWalk): Promise<boolean> {
   const limit = e.options.maxRuns ?? 100;
   for (const step of todo) {
-    const r = await marketingRunStep(e.ports, e.deps, view, step, w, limit);
+    const r = await marketingRunStep(e.ports, e.deps, view, step, w, limit,
+      e.options.retries ?? 1);
     if (r === "ran") return true;
     if (r === "bound") { w.boundReached = true; return false; }
   }
