@@ -32,9 +32,9 @@
     "reviews": [],
     "openItems": [
       {
-        "item": "Hessa confirms the rule dates",
+        "item": "Confirm the rule dates",
         "owner": {
-          "person": "Hessa"
+          "person": "Hessa, managing partner"
         },
         "due": "2026-12-10"
       },
@@ -67,15 +67,11 @@
       "rounds": [
         {
           "round": 1,
-          "due": {
-            "notKnown": "Monday"
-          }
+          "due": "2026-12-14"
         },
         {
           "round": 2,
-          "due": {
-            "notKnown": "Thursday"
-          }
+          "due": "2026-12-17"
         }
       ]
     },
@@ -86,7 +82,7 @@
           "more than AED 900 each (strategy goal). This brief",
           "serves the first four weeks: generate 40",
           "discovery-call requests from founders and finance",
-          "managers."
+          "managers, at no more than AED 900 each."
         ]
       },
       "metric": "qualified leads a month",
@@ -213,19 +209,20 @@
       {
         "$lines": [
           "Every carousel states the rule's date and cites the",
-          "official source; no promise of a tax outcome."
+          "official source; no promise of a tax outcome (client",
+          "instruction, Hessa)."
         ]
       },
       {
         "$lines": [
           "Tharwa logo, positive version, bottom right;",
-          "discovery-call link."
+          "discovery-call link (brand kit)."
         ]
       },
       {
         "$lines": [
           "Disclaimer line: \"General information, not advice",
-          "for your company.\""
+          "for your company.\" (client instruction, Hessa)."
         ]
       }
     ],
@@ -250,50 +247,84 @@
       "No competitor comparison."
     ],
     "calendar": {
-      "launchDate": {
-        "notKnown": {
-          "$lines": [
-            "Launch on a Tuesday, two weeks ahead of the filing",
-            "date the first post covers."
-          ]
-        }
+      "launchDate": "2026-12-15",
+      "overlaps": {
+        "$lines": [
+          "No Ramadan overlap this wave (dates from the",
+          "uae-market pack, as estimates)."
+        ]
       },
-      "overlaps": "No Ramadan overlap this wave.",
       "approvalDate": "2026-12-10",
       "shootDate": {
-        "notKnown": "No shoot"
+        "notApplicable": "none"
       }
     },
     "references": {
       "onBrief": [
         {
-          "$lines": [
-            "a dated regulatory bulletin with one big number per",
-            "card"
-          ]
+          "reference": {
+            "$lines": [
+              "a dated regulatory bulletin with one big number per",
+              "card"
+            ]
+          },
+          "reason": {
+            "$lines": [
+              "calm and exact builds trust; alarm sells fear and",
+              "breaks the voice."
+            ]
+          }
         },
-        "a clean newsletter masthead",
-        "a partner-signed note"
+        {
+          "reference": "a clean newsletter masthead",
+          "reason": {
+            "$lines": [
+              "calm and exact builds trust; alarm sells fear and",
+              "breaks the voice."
+            ]
+          }
+        },
+        {
+          "reference": "a partner-signed note",
+          "reason": {
+            "$lines": [
+              "calm and exact builds trust; alarm sells fear and",
+              "breaks the voice."
+            ]
+          }
+        }
       ],
       "antiReferences": [
         {
-          "$lines": [
-            "a tax-season \"countdown\" with red alarms"
-          ]
+          "reference": {
+            "$lines": [
+              "a tax-season \"countdown\" with red alarms"
+            ]
+          },
+          "reason": {
+            "$lines": [
+              "calm and exact builds trust; alarm sells fear and",
+              "breaks the voice."
+            ]
+          }
         },
-        "a stock icon grid of coins"
-      ],
-      "reason": {
-        "$lines": [
-          "calm and exact builds trust; alarm sells fear and",
-          "breaks the voice."
-        ]
-      }
+        {
+          "reference": "a stock icon grid of coins",
+          "reason": {
+            "$lines": [
+              "calm and exact builds trust; alarm sells fear and",
+              "breaks the voice."
+            ]
+          }
+        }
+      ]
     },
     "success": {
       "primaryMetric": "discovery calls per AED",
       "target": {
-        "notKnown": "Not in the example"
+        "$lines": [
+          "40 calls at AED 900 or less each by 2027-01-12"
+        ]
       },
       "reviewCriteria": [
         "brief-fit",
@@ -323,12 +354,12 @@
       "production": {
         "$lines": [
           "No shoot. Design in the client's brand kit. No AI",
-          "imagery. Fonts and icons from the logged open set."
+          "imagery. Fonts and icons from the logged open set.",
+          "Cap: AED 0 of external spend; the work sits inside",
+          "the retainer."
         ]
       },
-      "cap": {
-        "notKnown": "Not in the example"
-      }
+      "cap": "0.00"
     }
   }
 }

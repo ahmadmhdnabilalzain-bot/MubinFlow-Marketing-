@@ -32,9 +32,9 @@
     },
     "openItems": [
       {
-        "item": "Layla approves the guidelines",
+        "item": "Client approval of the guidelines",
         "owner": {
-          "person": "Layla"
+          "person": "Layla, founder"
         },
         "due": "2026-12-20"
       },
@@ -46,10 +46,19 @@
       {
         "item": {
           "$lines": [
-            "Re-measure Arabic size if font changes"
+            "Re-measure Arabic size if the font changes"
           ]
         },
         "owner": "graphic-designer"
+      },
+      {
+        "item": {
+          "$lines": [
+            "Match Pantone on the printer's proof"
+          ]
+        },
+        "owner": "graphic-designer",
+        "due": "2026-12-30"
       }
     ],
     "handOff": [
@@ -157,16 +166,30 @@
     "distinctiveAssets": {
       "assets": [
         {
-          "asset": "The roast-date stamp (lead asset)",
+          "asset": {
+            "$lines": [
+              "The roast-date stamp (lead asset): appears on every",
+              "bag, ad and post."
+            ]
+          },
           "rule": "always shows the real roast date."
         },
         {
           "asset": "Burnt-orange C8682F bag colour.",
-          "rule": "Bag colour is burnt orange C8682F"
+          "rule": {
+            "$lines": [
+              "C8682F is the largest colour area on every bag."
+            ]
+          }
         },
         {
           "asset": "The five-day promise line.",
-          "rule": "The promise is five days"
+          "rule": {
+            "$lines": [
+              "appears on every ad and the bag label, in the brand",
+              "voice, unchanged."
+            ]
+          }
         }
       ],
       "testResult": {
@@ -182,56 +205,56 @@
           "role": "core",
           "name": "burnt orange",
           "hex": "C8682F",
-          "rgb": {
-            "notKnown": "Not in the example"
-          },
-          "cmyk": {
-            "notKnown": "Not in the example"
-          },
+          "rgb": "200/104/47",
+          "cmyk": "0/48/76/22",
           "pantone": {
-            "notKnown": "Not in the example"
+            "notKnown": {
+              "$lines": [
+                "matched on the printer's proof, due 2026-12-30."
+              ]
+            }
           }
         },
         {
           "role": "neutral",
           "name": "roast black",
           "hex": "1B1613",
-          "rgb": {
-            "notKnown": "Not in the example"
-          },
-          "cmyk": {
-            "notKnown": "Not in the example"
-          },
+          "rgb": "27/22/19",
+          "cmyk": "0/19/30/89",
           "pantone": {
-            "notKnown": "Not in the example"
+            "notKnown": {
+              "$lines": [
+                "matched on the printer's proof, due 2026-12-30."
+              ]
+            }
           }
         },
         {
           "role": "neutral",
           "name": "cream",
           "hex": "F5EEE3",
-          "rgb": {
-            "notKnown": "Not in the example"
-          },
-          "cmyk": {
-            "notKnown": "Not in the example"
-          },
+          "rgb": "245/238/227",
+          "cmyk": "0/3/7/4",
           "pantone": {
-            "notKnown": "Not in the example"
+            "notKnown": {
+              "$lines": [
+                "matched on the printer's proof, due 2026-12-30."
+              ]
+            }
           }
         },
         {
           "role": "accent",
           "name": "leaf green",
           "hex": "3C6E47",
-          "rgb": {
-            "notKnown": "Not in the example"
-          },
-          "cmyk": {
-            "notKnown": "Not in the example"
-          },
+          "rgb": "60/110/71",
+          "cmyk": "45/0/35/57",
           "pantone": {
-            "notKnown": "Not in the example"
+            "notKnown": {
+              "$lines": [
+                "matched on the printer's proof, due 2026-12-30."
+              ]
+            }
           }
         }
       ],
@@ -317,21 +340,25 @@
       "alignment": {
         "$lines": [
           "left aligned for English and right aligned for",
-          "Arabic"
+          "Arabic; paragraphs of three lines or more align to",
+          "their own language [S5]."
         ]
       },
       "rtlMirroring": {
         "$lines": [
-          "paragraphs of three lines or more align to their own",
-          "language [S5]."
+          "Mirror layout order and directional icons for",
+          "Arabic; do not mirror numbers, charts or the logo",
+          "[S8]."
         ]
       },
       "safeZones": {
-        "$lines": [
-          "Reels and Stories: keep text inside the platform's",
-          "own safe-zone template; check in the platform",
-          "preview."
-        ]
+        "notKnown": {
+          "$lines": [
+            "pixel values come from each platform's own template",
+            "and are checked in the platform preview before",
+            "sign-off."
+          ]
+        }
       }
     },
     "imagery": {
@@ -349,33 +376,46 @@
       },
       "framing": {
         "$lines": [
-          "Close-ups of hands, beans and steam"
+          "close and low, off-centre, product in the centre",
+          "third so 1x1, 4x5 and 9x16 crops all work."
         ]
       },
       "authenticity": {
         "$lines": [
-          "Real customers and roasters; no staged coffee",
-          "lifestyle with models"
+          "never staged \"coffee lifestyle\" with models."
         ]
       },
       "references": [
         {
           "$lines": [
-            "close-ups of the roast being poured"
+            "the roast pouring from the cooling tray"
           ]
-        }
+        },
+        "hands on a grinder",
+        "steam over a pour-over",
+        {
+          "$lines": [
+            "a bag on a doorstep at morning light"
+          ]
+        },
+        "a roaster reading a sample tray"
       ],
       "antiReferences": [
         {
           "$lines": [
-            "stock flat-lays with laptop and croissant"
+            "stock flat-lay with laptop and croissant"
           ]
-        }
+        },
+        "neon latte art",
+        "models drinking in white studios",
+        "beans on a map cliché",
+        "heavy vignettes and filters"
       ],
       "consentRules": {
         "$lines": [
-          "photographers sign a written assignment naming the",
-          "right, purpose, duration and place [S35]"
+          "every identifiable person signs one stating purpose,",
+          "media, duration, region and the way to withdraw;",
+          "staff included."
         ]
       }
     },
@@ -419,8 +459,9 @@
       ],
       "toneDial": {
         "$lines": [
-          "knowledgeable, not snobbish; warm, not chatty;",
-          "precise, not fussy"
+          "ad, warm and short; support reply, plain and exact;",
+          "apology, direct with the fix; delivery notice,",
+          "brisk."
         ]
       },
       "messageHierarchy": {
@@ -430,8 +471,13 @@
         ]
       },
       "proofBank": [
-        "roast date",
-        "five-day delivery"
+        "roast date on every bag",
+        "five-day roast-to-door promise",
+        {
+          "$lines": [
+            "customer reviews quoted with permission"
+          ]
+        }
       ],
       "wordsToUse": [
         "roasted",
@@ -485,30 +531,34 @@
       "consentRules": {
         "$lines": [
           "photographers sign a written assignment naming the",
-          "right, purpose, duration and place [S35]."
+          "right, purpose, duration and place [S35]. Consent",
+          "forms as under Imagery."
         ]
       },
       "fileHolder": {
-        "notKnown": "Not in the example"
+        "$lines": [
+          "Rimal holds the master files; the agency keeps a",
+          "working copy in the account folder."
+        ]
       }
     },
     "governance": {
       "signOffs": {
         "$lines": [
-          "Spot check ten assets a month; the founder, Layla,",
-          "gives client approval to new campaign directions"
+          "the creative director signs off every new asset;",
+          "locked templates may be used without review inside",
+          "their rules. Layla, founder, gives client approval",
+          "to new campaign directions."
         ]
       },
-      "turnaroundDays": {
-        "notKnown": "Not in the example"
-      },
-      "versionRules": {
-        "notKnown": "Not in the example"
-      },
-      "contact": {
-        "notKnown": "Not in the example"
-      },
-      "changeLog": "change log kept with the file."
+      "turnaroundDays": 1,
+      "versionRules": "whole numbers, v1, v2",
+      "contact": "`creative-director`",
+      "changeLog": {
+        "$lines": [
+          "the change log is kept with the file."
+        ]
+      }
     }
   }
 }

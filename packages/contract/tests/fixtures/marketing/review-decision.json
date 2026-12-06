@@ -20,7 +20,7 @@
     "reviews": [],
     "openItems": [
       {
-        "item": "Fix issues 1 to 5, resubmit v03",
+        "item": "Fix issues 1 to 5, resubmit v3",
         "owner": "graphic-designer",
         "due": "2027-04-16"
       },
@@ -38,21 +38,21 @@
       },
       {
         "to": "copywriter",
-        "next": "Re-check the Arabic line in v03",
+        "next": "Re-check the Arabic line in v3",
         "by": "2027-04-16"
       },
       {
         "to": "social-media-manager",
         "next": {
           "$lines": [
-            "Hold the slot until v03 is signed off"
+            "Hold the slot until v3 is signed off"
           ]
         },
         "by": "2027-04-16"
       },
       {
         "to": "account-manager",
-        "next": "Informed; client-facing after v03",
+        "next": "Informed; client-facing after v3",
         "by": "2027-04-16"
       }
     ]

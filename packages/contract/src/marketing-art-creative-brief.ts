@@ -2,7 +2,7 @@ import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
   MarketingMeasure,
-  marketingKnown,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -16,6 +16,11 @@ import {
 import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
 
+const Reference = z.strictObject({
+  reference: text(1, 300),
+  reason: text(1, 300),
+});
+
 const Deliverable = z.strictObject({
   assetId: MarketingAssetId,
   type: MarketingAssetType,
@@ -27,12 +32,12 @@ const Deliverable = z.strictObject({
   due: IsoDate,
 });
 
-const Reference = marketingSection({
+const Ref = marketingSection({
   name: text(1, 200),
   makers: z.array(MarketingAgentId).min(1),
   rounds: marketingTable(z.strictObject({
     round: z.number().int().min(1),
-    due: marketingKnown(IsoDate),
+    due: IsoDate,
   }), { min: 1 }),
 });
 
@@ -66,21 +71,20 @@ const Tone = marketingSection({
 });
 
 const Calendar = marketingSection({
-  launchDate: marketingKnown(IsoDate),
+  launchDate: IsoDate,
   overlaps: text(1, 300),
-  approvalDate: marketingKnown(IsoDate),
-  shootDate: marketingKnown(IsoDate),
+  approvalDate: IsoDate,
+  shootDate: marketingOrNotApplicable(IsoDate),
 });
 
 const References = marketingSection({
-  onBrief: z.array(text(1, 300)).length(3),
-  antiReferences: z.array(text(1, 300)).length(2),
-  reason: marketingProse(500),
+  onBrief: marketingTable(Reference, { min: 3, max: 3 }),
+  antiReferences: marketingTable(Reference, { min: 2, max: 2 }),
 });
 
 const Success = marketingSection({
   primaryMetric: text(1, 200),
-  target: marketingKnown(MarketingMeasure),
+  target: text(1, 300),
   reviewCriteria: z.array(MarketingCriterion).min(1),
 });
 
@@ -94,14 +98,14 @@ const SignOffPath = marketingSection({
 
 const Budget = marketingSection({
   production: marketingProse(600),
-  cap: marketingKnown(Money),
+  cap: Money,
 });
 
 const Lines = z.array(text(1, 300)).min(1);
 
 /** The body of the creative brief, one key per section. */
 export const MarketingCreativeBriefBody = z.strictObject({
-  reference: Reference,
+  reference: Ref,
   objective: Objective,
   audience: Audience,
   tensionAndInsight: Tension,

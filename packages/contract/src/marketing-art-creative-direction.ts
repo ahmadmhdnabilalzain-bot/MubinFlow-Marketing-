@@ -61,7 +61,7 @@ const Idea = marketingSection({
 const Languages = marketingSection({
   howWritten: marketingProse(800),
   whereArabicLeads: marketingProse(600),
-  lockups: marketingKnown(text(1, 300)),
+  lockups: text(1, 300),
 });
 
 const LookAndSound = marketingSection({

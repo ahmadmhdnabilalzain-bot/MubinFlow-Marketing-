@@ -1,108 +1,34 @@
 [
   {
-    "path": "envelope.builtFrom.0.version",
-    "example": "v02 (asset c0207)",
-    "fixture": 2,
-    "why": "version written v02"
-  },
-  {
-    "path": "body.decision.decision",
-    "example": "Decline.",
-    "fixture": "decline",
-    "why": "restructured to the enum"
-  },
-  {
-    "path": "body.decision.version",
-    "example": "v02",
-    "fixture": 2,
-    "why": "restructured to a number"
-  },
-  {
-    "path": "body.decision.language",
-    "example": "Arabic",
-    "fixture": "ar",
-    "why": "restructured to the enum"
-  },
-  {
-    "path": "body.issues.*.criterion",
-    "example": "**Brief fit.** ...",
-    "fixture": "brief-fit",
-    "why": {
-      "$lines": [
-        "restructured to the enum; \"(rights)\" dropped"
-      ]
-    }
-  },
-  {
-    "path": "body.issues.0.rank",
-    "example": "1.",
-    "fixture": 1,
-    "why": "restructured"
-  },
-  {
     "path": "body.issues.*",
     "example": {
       "$lines": [
-        "issue body sentence before the Evidence line"
+        "the sentence after the criterion, e.g. \"The music",
+        "track is a trending sound.\""
       ]
     },
     "fixture": null,
     "why": {
       "$lines": [
-        "no template field for the finding text"
+        "the template gives each issue four labelled lines;",
+        "this sentence has no field"
       ]
     }
-  },
-  {
-    "path": "body.rightsLine.missing",
-    "example": {
-      "$lines": [
-        "Source log incomplete: music missing. Other elements",
-        "logged."
-      ]
-    },
-    "fixture": [
-      "music"
-    ],
-    "why": {
-      "$lines": [
-        "restructured; second sentence dropped"
-      ]
-    }
-  },
-  {
-    "path": "body.culturalLine.date",
-    "example": "14 April",
-    "fixture": "2027-04-14",
-    "why": {
-      "$lines": [
-        "the year is not written; taken from the document",
-        "date"
-      ]
-    }
-  },
-  {
-    "path": "body.culturalLine.reviewer",
-    "example": {
-      "$lines": [
-        "Arabic read by the Arabic copy lead"
-      ]
-    },
-    "fixture": "the Arabic copy lead",
-    "why": "restructured"
   },
   {
     "path": "body.culturalLine.outcome",
     "example": {
       "$lines": [
-        "no concerns. The \"50% off\" claim is an offer for the",
-        "client to confirm; ..."
+        "The \"50% off\" claim is an offer for the client to",
+        "confirm; the account manager checks it with Khalid,",
+        "owner, before it is prepared for release."
       ]
     },
-    "fixture": "no concerns.",
+    "fixture": null,
     "why": {
       "$lines": [
-        "the offer note has no template field"
+        "the template's cultural line is the reviewer, the",
+        "date and the outcome"
       ]
     }
   }

@@ -36,32 +36,32 @@
     },
     "openItems": [
       {
-        "item": {
-          "$lines": [
-            "Dr Reem signs each script (claim risk)"
-          ]
-        },
+        "item": "Sign each script (claim risk)",
         "owner": {
-          "person": "Dr Reem"
+          "person": "Dr Reem, medical director"
         },
         "due": "2027-01-10"
       },
       {
-        "item": "Record in batches (doctor time)",
+        "item": {
+          "$lines": [
+            "Record answers in batches (doctor time)"
+          ]
+        },
         "owner": "account-manager",
         "due": "2027-01-15"
       },
       {
-        "item": "Client approves idea and Option A",
+        "item": "Client approval, idea and Option A",
         "owner": {
-          "person": "Faisal"
+          "person": "Faisal, operations manager"
         },
         "due": "2027-01-20"
       },
       {
-        "item": "Scripts to regulator for approval",
+        "item": "Send scripts to the regulator",
         "owner": {
-          "person": "Faisal"
+          "person": "Faisal, operations manager"
         },
         "due": "2027-01-27"
       }
@@ -159,7 +159,7 @@
       {
         "name": "Glow season",
         "truth": "summer skin.",
-        "tone": "seasonal",
+        "tone": "bright, seasonal, light.",
         "scores": {
           "fit": 1,
           "distinct": 0,
@@ -169,15 +169,15 @@
         "outcome": "dropped",
         "why": {
           "$lines": [
-            "Seasonal, no link to consultations; any clinic can",
-            "run it. Dropped on gate 2."
+            "Fit 1 (seasonal, no link to consultations), distinct",
+            "0 (any clinic can run it). Dropped on gate 2."
           ]
         }
       },
       {
         "name": "Face of confidence",
         "truth": "skin shapes confidence.",
-        "tone": "outcome-promising",
+        "tone": "aspirational, personal.",
         "scores": {
           "fit": 2,
           "distinct": 1,
@@ -205,16 +205,14 @@
       },
       "swapTest": {
         "$lines": [
-          "no local clinic owns a doctor-led answer format; the",
-          "swap test fails for competitors without a",
-          "recognisable doctor."
+          "passed; no local clinic owns a doctor-led answer",
+          "format; the a competitor without a recognisable",
+          "doctor cannot run it."
         ]
       },
       "fixed": {
         "$lines": [
-          "the question card, the doctor's name and title on",
-          "screen, the teal and warm-white palette, the",
-          "disclaimer line."
+          "What stays fixed is listed under Fixed and flexible."
         ]
       }
     },
@@ -316,7 +314,10 @@
         ]
       },
       "lockups": {
-        "notKnown": "Not in the example"
+        "$lines": [
+          "the Arabic-first clinic mark on Arabic assets and",
+          "the Latin-first mark on English ones."
+        ]
       }
     },
     "lookAndSound": {
@@ -346,7 +347,8 @@
       },
       "sound": {
         "$lines": [
-          "music from the platform's commercial library [S20]"
+          "a track from the platform's commercial library; no",
+          "sonic logo."
         ]
       }
     },
@@ -411,7 +413,7 @@
           "recordist; 20 answers recorded in 8 hours."
         ]
       },
-      "outputs": "20 answers",
+      "outputs": "20 answers recorded in 8 hours.",
       "estimate": {
         "notKnown": {
           "$lines": [

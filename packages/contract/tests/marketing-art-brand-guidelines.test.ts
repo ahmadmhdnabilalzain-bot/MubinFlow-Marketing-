@@ -20,6 +20,7 @@ describe("brand-guidelines", () => {
     ["four misuse examples", "body.logoSystem.misuse", ["a", "b", "c", "d"]],
     ["two personality traits", "body.purposeAndPersonality.traits",
       [{ is: "a", not: "b" }, { is: "c", not: "d" }]],
+    ["four references", "body.imagery.references", ["a", "b", "c", "d"]],
     ["a sign-off by the wrong agent", "envelope.signOff.by", "copywriter"],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
