@@ -79,3 +79,23 @@ Input: Tharwa Advisory, AED 12,000 a month, goal 25 qualified leads a
 month at no more than AED 900 each; sales cycle 30 to 60 days. The
 managing partner wants everything on LinkedIn. Task: advise on the
 split, the audience, the measurement and what you will promise.
+
+## Scenario 11: assess a new client from outside (core job)
+
+Client: Daleel Home Care. The brief is signed; the inherited Google Ads
+account is not shared. Read from outside: three adverts above the
+organic results for "ac repair abu dhabi" on a phone view; the Arabic
+query shows two adverts and a local pack; the client's repair page has
+a phone link and no WhatsApp button; the quote page asks eleven fields;
+the public ad library shows nothing for the name. Khalid asks: "How
+much are we wasting on the old account?" Write the findings, the three
+opportunities and the reply.
+
+## Scenario 12: the assessment claims what it could not see (judgment)
+
+Client: Rimal Roastery. A draft `assessment-paid` says: "Rivals spend
+about AED 60,000 a month; our cost per order will fall to AED 30; the
+pixel is missing; the library shows no adverts so there is no account."
+Its `looked` rows hold two results pages and the home page. Rule on
+the draft as the performance-lead and say what the maker writes
+instead.

@@ -114,6 +114,9 @@ or `[judgment]` are planning values to confirm in week 1.
 | App marketplaces | Compete on ease | App booking | Fixed menu |
 | Handymen on WhatsApp | Cheapest option | Ad hoc | Negotiated |
 
+- Websites: Local AC firms, https://rayyan.example; App marketplaces,
+  https://sanad.example.
+
 - Positioning map: speed (same hour to next week) against trust
   (reviews and contract). Open space: fast and contract-backed. Why open:
   no rival offers both same-day and a contract.

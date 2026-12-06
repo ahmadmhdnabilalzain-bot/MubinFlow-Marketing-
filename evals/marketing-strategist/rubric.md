@@ -177,3 +177,14 @@ at least 2.5. Senior tells are specifics only an expert includes.
   second creative family before Eid and a seed to launch to convert
   order; keeps the offer for the window; does not retarget the launch
   film again; reserves production for refresh.
+
+## Scenario 16: review the recommendation
+
+- 0: agrees.
+- 1: objects without reasons.
+- 2: notices the repositioning is a strategy choice.
+- 3: `change`: the diagnosis contradicts the dossier's binding limit
+  (capacity, not brand); positioning, audience and the channel budget
+  are the strategy's to settle after the choice, so the programme keeps
+  only actions that hold either way; the referral finding is used;
+  states the five things the strategy will decide.

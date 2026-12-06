@@ -63,7 +63,8 @@ const PRODUCT = {
     creates: 'reply-rules', when: 'agents', note: 'None until chosen.' },
   arabicCheck: { options: ['on', 'off'], default: 'on', note: 'Shown.' } },
   screens: {
-    intake: shot(), setup: shot(), terms: SIMPLE, strategy: shot(),
+    intake: shot(), recommendation: shot(),
+    setup: shot(), terms: SIMPLE, strategy: shot(),
     plan: shot({ charges: 'content-creating-budget', renews: true,
       standing: ['reply-rules'] }),
     batch: shot({ actions: ['launch'] }),

@@ -174,11 +174,16 @@ connections, real generation, a finishing engine and the client's
 app come before more depth in rules, and each phase ends with a
 proof on the owner's own company.
 
-- Phase 1 is in hand first. Joined and passing the lead's check,
-  waiting for its last round: the assessment stage with a client
-  who has entered no budget (`claude/s4-as1`;
-  `docs/briefs/s4-nb-a-client-with-no-budget-yet.md`). Reported
-  done and waiting for the lead's join: `claude/s4-rd` (a client's
+- Phase 1 is in hand first. MERGED after the lead's joined check
+  (every package passes): the assessment stage (`claude/s4-as1`
+  with `s4-as2`, `s3-ab` and the three pack branches): nine
+  assessments and the agency's recommendation with three tiers,
+  the client's choice of a tier, the site viewer (`site_look`,
+  `packages/site-look`), a client who has entered no budget as its
+  own state, a seed that takes nothing of a real client's from a
+  sample, a run limited to named documents (`only`). Not yet
+  proved with a real model. Reported done and with the worker who
+  joins them (`claude/int-b`): `claude/s4-rd` (a client's
   papers), `claude/s4-wa` (a viewer that watches and hears),
   `claude/s4-fl` (the field library), `claude/s4-ed` (the edit
   suite), `claude/s3-join-fam` (families and render speed).

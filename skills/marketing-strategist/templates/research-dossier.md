@@ -56,6 +56,8 @@ has a named section (see Hand-off).
 
 ## Competitors
 - Set: name, why included, offer, price signal.
+- Websites: a rival's own address, if it has one, one line each. Only
+  a signed dossier lets `site_look` open it.
 - Positioning map: two axes, the open space and why it is open.
 - Share of search: client and rivals, %, 12-month direction.
 - Live-ad themes and review themes, one line per rival.

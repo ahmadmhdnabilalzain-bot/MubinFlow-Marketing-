@@ -1,6 +1,6 @@
 # The product policy map, part 3
 
-Part 3 of 6.
+Part 3 of 7.
 
 #### `pause-own-sends`
 Pause own live sends on any channel when a stop rule trips
