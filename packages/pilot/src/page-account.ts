@@ -26,25 +26,41 @@ function checks(d: RunData, e: Rec): string {
     + "is recorded."}${sign}`;
 }
 
+const MAKES = ["start", "submit"];
+
+function outcome(d: RunData, t: Rec): string {
+  const made = docOf(d, t.artifact, t.version);
+  if (!made) return " No document of that version is on record.";
+  const e = made.envelope as Rec;
+  if (MAKES.includes(t.step)) {
+    return ` It produced ${docLink(t.artifact, t.version)}.${checks(d, e)}`;
+  }
+  const mine = [e.signOff, ...(e.reviews ?? [])].find((x: Rec | undefined) =>
+    x?.by === t.agent);
+  return ` It examined ${docLink(t.artifact, t.version)}: ${mine
+    ? "it recorded its verdict" : "no verdict of its own is recorded"
+    + `; the document stands at "${esc(e.status)}"`}.${checks(d, e)}`;
+}
+
 /** 1. Who did what, in order. */
 export function whoDidWhat(d: RunData): string {
-  const items = d.tasks.map(({ task: t }) => {
-    const made = docOf(d, t.artifact, t.version);
-    const doc = made ? ` It produced ${docLink(t.artifact, t.version)}.`
-      + checks(d, made.envelope) : " No document of that version "
-      + "is on record.";
-    const back = made?.envelope.status === "changes-requested"
-      ? " It was sent back for changes." : "";
-    return `${runLink(t, `The ${t.agent}`)} was asked: "${esc(t.todo)}"`
-      + `.${doc}${back}`;
-  });
-  const sentBack = d.docs.flatMap((x) => ((x.record.envelope.reviews
-    ?? []) as Rec[]).filter((r) => r.verdict !== "agree").map((r) =>
-    `Sent back: ${docLink(x.record.envelope.artifact,
-      x.record.envelope.version)}: ${esc(r.by)} said "${esc(r.verdict)}"`
-    + `${r.note ? ` and wrote "${esc(r.note)}"` : ""}.`));
+  const items = d.tasks.map(({ task: t }) =>
+    `${runLink(t, `The ${t.agent}`)} was asked: "${esc(t.todo)}".`
+    + outcome(d, t));
+  const back = d.tasks.filter(({ task: t }) => t.step === "submit"
+    && /return/i.test(String(t.todo))).map(({ task: t }) =>
+    `${runLink(t, `The ${t.agent}`)} had to rework ${docLink(t.artifact,
+      t.version - 1)} into ${docLink(t.artifact, t.version)}. The return, `
+    + `as it was put to the writer: "${esc(t.todo)}"`);
+  const reviews = (x: Rec) => (x.record.envelope.reviews ?? []) as Rec[];
+  const said = d.docs.flatMap((x) => reviews(x)
+    .filter((r) => r.verdict !== "agree").map((r) =>
+    `${docLink(x.record.envelope.artifact, x.record.envelope.version)}: `
+    + `${esc(r.by)} said "${esc(r.verdict)}"${r.note
+      ? ` and wrote "${esc(r.note)}"` : ""}.`));
   return `<h3>Who did what, in order</h3>${list(items)}`
-    + `<h4>Where something was sent back, and why</h4>${list(sentBack)}`;
+    + `<h4>Where something was sent back, and why</h4>${list([...back,
+      ...said])}`;
 }
 
 const STUDY = ["competitor-watch", "research-dossier"];
