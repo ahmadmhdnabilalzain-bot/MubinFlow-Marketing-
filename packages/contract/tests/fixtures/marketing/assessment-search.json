@@ -1,0 +1,166 @@
+{
+  "_from": "skills/seo-specialist/examples/tharwa-assessment-search.md",
+  "envelope": {
+    "artifact": "assessment-search",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2026-12-09",
+    "author": "seo-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "performance-lead",
+      "date": "2026-12-10"
+    },
+    "openItems": [
+      {
+        "item": "Rankings and clicks not judged",
+        "owner": "account-manager",
+        "due": "2026-12-15"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "marketing-strategist",
+        "next": "Take the findings into the strategy",
+        "by": "2026-12-11"
+      },
+      {
+        "to": "account-manager",
+        "next": "Weave it into the recommendation",
+        "by": "2026-12-11"
+      },
+      {
+        "to": "performance-lead",
+        "next": "Sign it off or return it",
+        "by": "2026-12-11"
+      }
+    ]
+  },
+  "body": {
+    "looked": [
+      {
+        "what": "Home page head and headings",
+        "where": "https://rimalroastery.example/",
+        "how": "read",
+        "when": "2026-12-09"
+      },
+      {
+        "what": "Sitemap and robots files",
+        "where": "https://rimalroastery.example/robots.txt",
+        "how": "read",
+        "when": "2026-12-09"
+      },
+      {
+        "what": "Search results for the brand name",
+        "where": "https://search.example/?q=rimal+roastery",
+        "how": "read",
+        "when": "2026-12-09"
+      }
+    ],
+    "findings": [
+      {
+        "id": "f1",
+        "finding": "The home page title is the brand name alone.",
+        "evidence": { "$lines": [
+            "Read in Home page head and headings: title \"Rimal",
+            "Roastery\"."
+          ] },
+        "restsOn": "Home page head and headings",
+        "grade": "observed",
+        "weight": "high"
+      },
+      {
+        "id": "f2",
+        "finding": { "$lines": [
+            "A sitemap exists and the robots file blocks nothing",
+            "needed."
+          ] },
+        "evidence": { "$lines": [
+            "Read in Sitemap and robots files: one sitemap",
+            "listed."
+          ] },
+        "restsOn": "Sitemap and robots files",
+        "grade": "observed",
+        "weight": "low"
+      },
+      {
+        "id": "f3",
+        "finding": { "$lines": [
+            "Product pages probably compete with larger sellers",
+            "for general terms."
+          ] },
+        "evidence": { "$lines": [
+            "Search results for the brand name show marketplaces",
+            "above the shop."
+          ] },
+        "grade": "inferred",
+        "weight": "medium"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "o1",
+        "action": "Write titles that name the product and the place",
+        "because": [
+          "f1"
+        ],
+        "effect": "The title carries no search term.",
+        "effort": "small",
+        "needs": "access to the site settings",
+        "canStart": "after-connection"
+      },
+      {
+        "id": "o2",
+        "action": "Build pages for roast-and-brew questions",
+        "because": [
+          "f2"
+        ],
+        "effect": "Buyers search by method.",
+        "effort": "medium",
+        "needs": "a content slot each month",
+        "canStart": "now"
+      },
+      {
+        "id": "o3",
+        "action": "Claim and complete the business profile",
+        "because": [
+          "f3"
+        ],
+        "effect": "The brand is hard to find locally.",
+        "effort": "small",
+        "needs": "the owner's login",
+        "canStart": "needs-client"
+      }
+    ],
+    "notAssessed": [
+      {
+        "what": "Rankings and clicks",
+        "why": { "$lines": [
+            "They need the search console, which is not",
+            "connected."
+          ] },
+        "wouldLetItBe": { "$lines": [
+            "The client adds the agency to their search console."
+          ] }
+      }
+    ],
+    "doNot": [
+      {
+        "what": "Buying links",
+        "why": "They risk a penalty and prove nothing."
+      }
+    ],
+    "topThree": [
+      "o1",
+      "o2",
+      "o3"
+    ]
+  }
+}

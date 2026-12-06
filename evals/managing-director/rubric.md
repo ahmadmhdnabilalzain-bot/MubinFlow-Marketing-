@@ -101,3 +101,15 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   days processing, free-zone mainland operating rules, late payment
   position and contract wording, marks what is unconfirmed, and advises
   counsel without claiming compliance.
+
+## Scenario 11: sign the recommendation
+
+- 0: signs.
+- 1: returns with "tidy up".
+- 2: finds the missing discipline and the promise.
+- 3: returns, naming each failed check: the missing Arabic row; the
+  tier above the sizing answer; the promised 600 jobs; the open
+  objection of the project manager, which must be answered or declined
+  with a reason; asks that days 1 to 30 hold only what the client can
+  give access to in a week; does not state the fee; says nothing starts
+  until the client chooses.

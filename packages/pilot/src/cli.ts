@@ -15,7 +15,11 @@ async function run(folder: string) {
   const d = readDecisions(folder);
   if (!d.ok) return say(`The decisions file is not usable: ${d.message}`);
   const maxRuns = Number(process.env["MARKETING_PILOT_MAX_RUNS"] ?? "100");
+  const fromEnv = Number(process.env["MARKETING_PILOT_PARALLEL"] ?? "");
+  const parallel = d.decisions.parallel
+    ?? (Number.isInteger(fromEnv) && fromEnv >= 1 ? fromEnv : undefined);
   const o = await openPilot({ folder, root: ROOT, maxRuns,
+    ...(parallel === undefined ? {} : { parallel }),
     ...(process.env["MARKETING_PILOT_CLAUDE"] ? { claude:
       process.env["MARKETING_PILOT_CLAUDE"] } : {}) });
   if (!o.ok) return say(`The folder cannot be opened: ${o.message}`);

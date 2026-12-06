@@ -27,10 +27,16 @@ const latest = <T extends { version: number }>(rows: T[]): T | undefined =>
   rows.reduce<T | undefined>((a, b) =>
     !a || b.version > a.version ? b : a, undefined);
 
+/** A sum and days the account manager asks about, in place of the
+ * stored ones. */
+export type MarketingSizingAsk = { budget?: string; days?: number };
+
 /** The sizing, or null when a record or the pricing is missing: then
- * nothing is enforced, and the agents are told there is none. */
+ * nothing is enforced, and the agents are told there is none. With
+ * `ask`, the sum or the days given replace the stored ones. */
 export async function marketingSizingFor(ops: MarketingStoreOps,
   pricing: MarketingPricing | undefined, client: string, period: string,
+  ask: MarketingSizingAsk = {},
 ): Promise<MarketingSizing | null> {
   if (!pricing) return null;
   const [b, c, t, m, caps, p] = await Promise.all([
@@ -38,12 +44,17 @@ export async function marketingSizingFor(ops: MarketingStoreOps,
     ops.get(client, "content-choice", client),
     ops.list(client, "cost-table"), ops.list(client, "default-mix"),
     ops.list(client, "capability"), pricing()]);
-  if (!b.ok || !c.ok || !t.ok || !m.ok || !caps.ok || !p) return null;
+  const noBudget = !b.ok && ask.budget === undefined;
+  if (noBudget || !c.ok || !t.ok || !m.ok || !caps.ok || !p) return null;
   const table = latest(t.records.map((r) => r.record));
   const mix = latest(m.records.map((r) => r.record));
   if (!table || !mix) return null;
-  const days = b.record.days ?? MARKETING_MONTH_DAYS;
-  const r = marketingPlanSizing({ budget: b.record.budgets.contentCreating,
+  const days = ask.days ?? (b.ok ? b.record.days : undefined)
+    ?? MARKETING_MONTH_DAYS;
+  const budget = ask.budget
+    ?? (b.ok ? b.record.budgets.contentCreating : undefined);
+  if (budget === undefined) return null;
+  const r = marketingPlanSizing({ budget,
     spanDays: days, multiplier: p.multiplier, rate: p.rate,
     choice: c.record.mode === "boxes"
       ? { mode: "ticked", kinds: c.record.kinds } : { mode: "experts" },

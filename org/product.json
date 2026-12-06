@@ -2,14 +2,20 @@
   "note": "The client's screens and settings; see the generated table.",
   "settings": {
     "replies": {
-      "options": ["client", "agents"],
+      "options": [
+        "client",
+        "agents"
+      ],
       "default": null,
       "creates": "reply-rules",
       "when": "agents",
       "note": "Until chosen at set-up, no reply is sent."
     },
     "arabicCheck": {
-      "options": ["on", "off"],
+      "options": [
+        "on",
+        "off"
+      ],
       "default": "on",
       "note": "On: a piece with Arabic is shown to the client before it",
       "also": "goes public, even at level 2. No one at the operator reads it."
@@ -20,16 +26,41 @@
       "person": "client",
       "verb": "confirm",
       "gesture": "Confirm the brief the agents drafted.",
-      "documents": [{ "artifact": "client-brief", "when": "always" }]
+      "documents": [
+        {
+          "artifact": "client-brief",
+          "when": "always"
+        }
+      ]
+    },
+    "recommendation": {
+      "person": "client",
+      "verb": "choose",
+      "gesture": "Choose what to buy: a tier, or none.",
+      "documents": [
+        {
+          "artifact": "agency-recommendation",
+          "when": "always"
+        }
+      ]
     },
     "setup": {
       "person": "client",
       "verb": "confirm",
       "gesture": "Link accounts and confirm access.",
       "documents": [
-        { "artifact": "access-checklist", "when": "always" },
-        { "artifact": "onboarding-pack", "when": "always" },
-        { "artifact": "arabic-brand-sheet", "when": "always" }
+        {
+          "artifact": "access-checklist",
+          "when": "always"
+        },
+        {
+          "artifact": "onboarding-pack",
+          "when": "always"
+        },
+        {
+          "artifact": "arabic-brand-sheet",
+          "when": "always"
+        }
       ]
     },
     "terms": {
@@ -41,8 +72,14 @@
       "verb": "approve",
       "gesture": "Approve the strategy, first time or on a major change.",
       "documents": [
-        { "artifact": "marketing-strategy", "when": "new-or-major" },
-        { "artifact": "brand-guidelines", "when": "first-or-changed" }
+        {
+          "artifact": "marketing-strategy",
+          "when": "new-or-major"
+        },
+        {
+          "artifact": "brand-guidelines",
+          "when": "first-or-changed"
+        }
       ]
     },
     "plan": {
@@ -54,12 +91,30 @@
       "note": "A released, unchanged document continues; its release renews.",
       "gesture": "Approve and release each document; create each release.",
       "documents": [
-        { "artifact": "budget-allocation", "when": "always" },
-        { "artifact": "creative-direction", "when": "new-campaign" },
-        { "artifact": "content-calendar", "when": "in-scope" },
-        { "artifact": "community-rules", "when": "in-scope" },
-        { "artifact": "lifecycle-map", "when": "in-scope" },
-        { "artifact": "paid-media-plan", "when": "in-scope" }
+        {
+          "artifact": "budget-allocation",
+          "when": "always"
+        },
+        {
+          "artifact": "creative-direction",
+          "when": "new-campaign"
+        },
+        {
+          "artifact": "content-calendar",
+          "when": "in-scope"
+        },
+        {
+          "artifact": "community-rules",
+          "when": "in-scope"
+        },
+        {
+          "artifact": "lifecycle-map",
+          "when": "in-scope"
+        },
+        {
+          "artifact": "paid-media-plan",
+          "when": "in-scope"
+        }
       ],
       "standing": [
         "released-content-calendar",
@@ -76,18 +131,34 @@
       "review": "on",
       "gesture": "Release each post's copy, design and publish action.",
       "documents": [
-        { "artifact": "copy-deliverable", "when": "always" },
-        { "artifact": "design-deliverable", "when": "always" },
-        { "artifact": "video-deliverable", "when": "always" }
+        {
+          "artifact": "copy-deliverable",
+          "when": "always"
+        },
+        {
+          "artifact": "design-deliverable",
+          "when": "always"
+        },
+        {
+          "artifact": "video-deliverable",
+          "when": "always"
+        }
       ],
-      "actions": ["publish-post-made-after-calendar-release"]
+      "actions": [
+        "publish-post-made-after-calendar-release"
+      ]
     },
     "campaign": {
       "person": "client",
       "verb": "release",
       "review": "on",
       "gesture": "Release one campaign: build, launch, creative, boost.",
-      "documents": [{ "artifact": "campaign-build", "when": "in-scope" }],
+      "documents": [
+        {
+          "artifact": "campaign-build",
+          "when": "in-scope"
+        }
+      ],
       "actions": [
         "launch-or-unpause-campaign",
         "run-creative-in-paid",
@@ -97,36 +168,71 @@
     "queue": {
       "person": "named-on-class",
       "gesture": "Release or refuse prepared actions, one by one or all.",
-      "persons": ["client", "operator"]
+      "persons": [
+        "client",
+        "operator"
+      ]
     },
     "grant": {
       "person": "named-on-grant",
       "gesture": "Make a standing release no plan document creates.",
       "grants": [
-        { "standing": "maintenance-mandate", "person": "client" },
-        { "standing": "test-programme", "person": "client" },
-        { "standing": "research-pull-rules", "person": "client" },
-        { "standing": "template-reexport-rules", "person": "client" },
-        { "standing": "ops-queue-rules", "person": "operator" }
+        {
+          "standing": "maintenance-mandate",
+          "person": "client"
+        },
+        {
+          "standing": "test-programme",
+          "person": "client"
+        },
+        {
+          "standing": "research-pull-rules",
+          "person": "client"
+        },
+        {
+          "standing": "template-reexport-rules",
+          "person": "client"
+        },
+        {
+          "standing": "ops-queue-rules",
+          "person": "operator"
+        }
       ]
     },
     "change": {
       "person": "client",
       "verb": "approve",
       "gesture": "Approve a change to scope, price or dates.",
-      "documents": [{ "artifact": "change-order", "when": "always" }]
+      "documents": [
+        {
+          "artifact": "change-order",
+          "when": "always"
+        }
+      ]
     },
     "library": {
       "person": "client",
       "gesture": "Look through approved media not yet posted.",
-      "shows": ["preview", "piece", "destination", "due"],
-      "filters": ["month", "platform", "kind"],
+      "shows": [
+        "preview",
+        "piece",
+        "destination",
+        "due"
+      ],
+      "filters": [
+        "month",
+        "platform",
+        "kind"
+      ],
       "leaves": "posted on every destination it was made for"
     },
     "flagged": {
       "person": "named-on-item",
       "gesture": "Release or refuse one held item, as the named person.",
-      "holds": ["never-automatic", "platform-rule"]
+      "holds": [
+        "never-automatic",
+        "platform-rule"
+      ]
     },
     "link": {
       "person": "client",

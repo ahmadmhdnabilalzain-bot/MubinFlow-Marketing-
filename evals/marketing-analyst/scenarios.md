@@ -87,3 +87,11 @@ audience through the platform's split tool, 20,000 impressions each. A
 (the pour): 1,200 taps and 14 orders. B (the roast-date label): 1,320
 taps and 17 orders. Layla says B is the winner and wants it everywhere.
 Write what the Account Manager hears.
+
+## Scenario 13: review the agency's recommendation
+
+A recommendation for Rimal Roastery says: "Boosted posts will bring a
+return of four times spend by month three." Its measures list "brand
+buzz" from day one, and "orders from email" from day one. The dossier's
+funnel baseline rests on figures the founder gave by voice note. Task:
+write your department's position.

@@ -67,10 +67,12 @@ function review(c: Ctx, doc: Doc): Doc {
   let d = doc;
   if (c.s.alter?.outsiderReview === d.envelope.artifact) {
     d = move(c, d, { kind: "review", by: outsiderOf(d.envelope.artifact),
-      verdict: "agree", date: at(c) });
+      verdict: "agree", date: at(c),
+      note: "Department position: agreed." });
   }
   for (const by of e?.reviewers ?? []) {
-    d = move(c, d, { kind: "review", by, verdict: "agree", date: at(c) });
+    d = move(c, d, { kind: "review", by, verdict: "agree", date: at(c),
+      note: "Department position: agreed." });
   }
   return d;
 }

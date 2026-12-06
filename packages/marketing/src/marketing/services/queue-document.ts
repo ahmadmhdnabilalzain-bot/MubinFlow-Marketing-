@@ -103,3 +103,10 @@ export async function marketingReleaseDocument(
   }
   return applied(s, a, (d) => [releaseMove(a, d.level, d.records, true)]);
 }
+
+/** The client chooses what to buy: the choice is the approval and the
+ * release in one move, and the proof says which tier was chosen. */
+export const marketingChooseDocument = (
+  s: MarketingStoreOps, a: MarketingDocumentArgs,
+) => applied(s, a, (d) => [approve(a),
+  releaseMove(a, d.level, d.records, false)]);

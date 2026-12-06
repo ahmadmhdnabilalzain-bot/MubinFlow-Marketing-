@@ -28,7 +28,14 @@
         "seo-specialist",
         "operations-manager",
         "managing-director",
-        "arabic-editor"
+        "arabic-editor",
+        "copywriter",
+        "graphic-designer",
+        "social-media-manager",
+        "ppc-specialist",
+        "cro-specialist",
+        "crm-email-specialist",
+        "web-developer"
       ],
       "signOff": "account-manager"
     },
@@ -91,6 +98,134 @@
         "account-manager"
       ],
       "signOff": "creative-director"
+    },
+    {
+      "id": "assessment-social",
+      "name": "Social assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "social-media-manager",
+      "consumers": [
+        "account-manager"
+      ],
+      "reviewers": [],
+      "signOff": "account-manager"
+    },
+    {
+      "id": "assessment-copy",
+      "name": "Copy assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "copywriter",
+      "consumers": [
+        "account-manager"
+      ],
+      "reviewers": [],
+      "signOff": "creative-director"
+    },
+    {
+      "id": "assessment-design",
+      "name": "Design assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "graphic-designer",
+      "consumers": [
+        "account-manager"
+      ],
+      "reviewers": [],
+      "signOff": "creative-director"
+    },
+    {
+      "id": "assessment-arabic",
+      "name": "Arabic assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "arabic-editor",
+      "consumers": [
+        "account-manager"
+      ],
+      "reviewers": [],
+      "signOff": "creative-director"
+    },
+    {
+      "id": "assessment-search",
+      "name": "Search assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "seo-specialist",
+      "consumers": [
+        "account-manager"
+      ],
+      "reviewers": [],
+      "signOff": "performance-lead"
+    },
+    {
+      "id": "assessment-paid",
+      "name": "Paid media assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "ppc-specialist",
+      "consumers": [
+        "account-manager"
+      ],
+      "reviewers": [],
+      "signOff": "performance-lead"
+    },
+    {
+      "id": "assessment-conversion",
+      "name": "Conversion assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "cro-specialist",
+      "consumers": [
+        "account-manager"
+      ],
+      "reviewers": [],
+      "signOff": "performance-lead"
+    },
+    {
+      "id": "assessment-lifecycle",
+      "name": "Email and lifecycle assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "crm-email-specialist",
+      "consumers": [
+        "account-manager"
+      ],
+      "reviewers": [],
+      "signOff": "performance-lead"
+    },
+    {
+      "id": "assessment-website",
+      "name": "Website assessment of a new client",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "web-developer",
+      "consumers": [
+        "account-manager"
+      ],
+      "reviewers": [],
+      "signOff": "operations-manager"
+    },
+    {
+      "id": "agency-recommendation",
+      "name": "The agency's recommendation",
+      "stage": "onboarding",
+      "inProduct": true,
+      "producer": "account-manager",
+      "consumers": [
+        "marketing-strategist"
+      ],
+      "reviewers": [
+        "marketing-strategist",
+        "marketing-analyst",
+        "project-manager",
+        "creative-director",
+        "performance-lead",
+        "operations-manager"
+      ],
+      "signOff": "managing-director",
+      "approval": null
     },
     {
       "id": "research-dossier",

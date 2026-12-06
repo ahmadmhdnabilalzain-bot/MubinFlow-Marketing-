@@ -134,18 +134,21 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
     const startedOf = async (r: W1Rig, key: string) =>
       names((await made(r)).of(key));
 
-    it("holds the video's documents with no Arabic sheet, not the picture's",
+    it("holds every document of a client who writes Arabic, with no sheet",
       async () => {
         const r = await w1Rig();
         await planned(r, calendarBody(), ["arabic-brand-sheet"]);
         await walkPieces(r);
         expect(await startedOf(r, VIDEO_KEY)).toEqual([]);
-        expect(await startedOf(r, PICTURE_KEY))
-          .toEqual([...PICTURE_CHAIN].sort());
+        expect(await startedOf(r, PICTURE_KEY)).toEqual([]);
       }, 60_000);
 
-    it("lets an English video go on with no Arabic sheet", async () => {
+    it("lets an English client's video go on with no Arabic sheet",
+      async () => {
       const r = await w1Rig();
+      const p: any = await r.ports.store.get(CLIENT, "profile", CLIENT);
+      await r.ports.store.replace(CLIENT, "profile",
+        { ...p.record, languages: ["en"] }, p.version);
       const b = calendarBody();
       b["postMessage"] = (b["postMessage"] as { language: string }[])
         .map((m) => ({ ...m, language: "en" }));
