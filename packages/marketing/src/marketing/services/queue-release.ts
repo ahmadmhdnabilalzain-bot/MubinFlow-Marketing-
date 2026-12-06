@@ -20,7 +20,7 @@ export type MarketingReleaseArgs = {
   pairs: readonly { action: string; hash: string }[];
 };
 type Pair = MarketingReleaseArgs["pairs"][number];
-const OPEN = ["stored", "held", "leased"];
+const OPEN = ["stored", "held"];
 
 async function loadActions(s: MarketingStoreOps, a: MarketingReleaseArgs):
   Promise<MarketingActAnswer<{ actions: MarketingAction[] }>> {
@@ -39,7 +39,12 @@ async function loadActions(s: MarketingStoreOps, a: MarketingReleaseArgs):
         "the action changed after it was shown");
     }
     if (!OPEN.includes(x.state)) {
-      return marketingActRefuse("action-closed", "it is closed");
+      return marketingActRefuse("action-closed",
+        "it is being carried out, or closed");
+    }
+    if (x.notAfter !== undefined && Date.parse(x.notAfter)
+      < Date.parse(a.now)) {
+      return marketingActRefuse("expired", "its latest time has passed");
     }
     actions.push(x);
   }

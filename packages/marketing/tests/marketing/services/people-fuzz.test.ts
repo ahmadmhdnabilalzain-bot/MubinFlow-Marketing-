@@ -23,7 +23,7 @@ const nasty = fc.oneof(fc.constant(null), fc.constant(undefined),
 function services(r: any) {
   const ports = r.ports;
   return [...walk(marketingQueue(ports, r.settings)),
-    ...walk(marketingPlan(ports, r.billing)),
+    ...walk(marketingPlan(ports, r.billing, r.host.capabilities.billing)),
     ...walk(marketingSwitches(ports))];
 }
 
@@ -61,7 +61,7 @@ describe("no method throws, whatever it is given", () => {
         await storePost(r, 1);
         const ports = { ...r.ports, [port]: boom() } as any;
         const all = [...walk(marketingQueue(ports, r.settings)),
-          ...walk(marketingPlan(ports, r.billing)),
+          ...walk(marketingPlan(ports, r.billing, r.host.capabilities.billing)),
           ...walk(marketingSwitches(ports))];
         for (const [name, f] of all) {
           const a = await f({ session: r.owner, client: r.client,

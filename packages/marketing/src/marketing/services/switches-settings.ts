@@ -10,13 +10,14 @@ import { MarketingArabicIn, MarketingRepliesIn } from "./switches-input";
 import {
   marketingStatedOf, type MarketingPlanOptions,
 } from "./plan-stated";
-import { marketingAuditSigner, marketingSeat } from "./queue-seat";
+import { marketingAuditSigner, marketingSeat, marketingTx,
+} from "./queue-seat";
 import {
   marketingActRefuse, type MarketingActAnswer, type MarketingActPorts,
 } from "./queue-types";
 
 type Ports = MarketingActPorts;
-type Said = MarketingActAnswer<{ already: boolean }>;
+type Said = MarketingActAnswer<{ already: boolean; version?: number }>;
 type Guard = <R extends { ok: boolean }>(f: (i: unknown) => Promise<R>) =>
   (i: unknown) => Promise<R | MarketingActAnswer<never>>;
 
@@ -87,14 +88,17 @@ async function settingsStep(s: MarketingStoreOps, o: MarketingPlanOptions,
     ? { replies: i.replies! } : { arabicCheck: i.arabicCheck! }) };
   if (got.ok && next.replies === cur.replies
     && next.arabicCheck === cur.arabicCheck) {
-    return marketingOk({ already: true });
+    return marketingOk({ already: true, version: got.version });
   }
   const w = got.ok ? await s.replace(i.client, "settings", next,
     got.version) : await s.create(i.client, "settings", next);
   if (!w.ok) return marketingActRefuse("store-failed", w.message);
-  if (which !== "replies") return marketingOk({ already: false });
+  if (which !== "replies") {
+    return marketingOk({ already: false, version: w.version });
+  }
   const rules = await replyRules(s, o, i.client, today, i.replies!);
-  return rules.ok ? marketingOk({ already: false }) : rules;
+  return rules.ok ? marketingOk({ already: false, version: w.version })
+    : rules;
 }
 
 async function settle(p: Ports, o: MarketingPlanOptions, input: unknown,
@@ -107,14 +111,13 @@ async function settle(p: Ports, o: MarketingPlanOptions, input: unknown,
   const day = await p.clock.localDate();
   if (!seat.ok) return seat;
   if (!day.ok) return marketingActRefuse("no-clock", day.message);
-  const tx = await p.store.transaction(i.client, (s) =>
+  const tx = await marketingTx(p.store, i.client, (s) =>
     settingsStep(s, o, i, which, seat.now, day.date));
   if (!tx.ok) return tx as never;
   const already = (tx as unknown as { already: boolean }).already;
-  if (already) return marketingOk({ already });
+  const version = (tx as unknown as { version: number }).version;
   const a = await marketingAuditSigner(p, i.client, seat.signer, seat.now,
     "setting", [marketingKeyedId("setting", i.client, which)],
-    marketingKeyedId("audit-setting", i.client, which, seat.now,
-      String(i.replies ?? i.arabicCheck)));
+    marketingKeyedId("audit-setting", i.client, which, String(version)));
   return a.ok ? marketingOk({ already }) : a;
 }

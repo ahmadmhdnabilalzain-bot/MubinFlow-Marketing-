@@ -102,31 +102,31 @@ describe("batches", () => {
 describe("a document of the client", () => {
   it("is approved then released through the status machine", async () => {
     const r = await peopleRig();
-    await storePlanDocs(r, ["budget-allocation"]);
+    await storePlanDocs(r, ["client-brief"]);
     const a: any = await r.queue.approveDocument({ session: r.owner,
-      client: r.client, artifact: "budget-allocation", version: 1 });
+      client: r.client, artifact: "client-brief", version: 1 });
     expect(a).toMatchObject({ ok: true, status: "signed-off" });
     const b: any = await r.queue.releaseDocument({ session: r.owner,
-      client: r.client, artifact: "budget-allocation", version: 1 });
+      client: r.client, artifact: "client-brief", version: 1 });
     expect(b).toMatchObject({ ok: true, status: "released" });
     const g: any = await r.host.ports.store.get(r.client, "document",
-      "budget-allocation/1");
+      "client-brief/1");
     expect(g.record.envelope.release.by).toBe("Sam Owner");
   });
   it("is refused to a member and to the operator", async () => {
     const r = await peopleRig();
-    await storePlanDocs(r, ["budget-allocation"]);
+    await storePlanDocs(r, ["client-brief"]);
     for (const session of [r.member, r.operator]) {
       expect(await r.queue.approveDocument({ session, client: r.client,
-        artifact: "budget-allocation", version: 1 }))
+        artifact: "client-brief", version: 1 }))
         .toMatchObject({ ok: false, code: "wrong-role" });
     }
   });
   it("is refused a second time and for a missing document", async () => {
     const r = await peopleRig();
-    await storePlanDocs(r, ["budget-allocation"]);
+    await storePlanDocs(r, ["client-brief"]);
     const i = { session: r.owner, client: r.client,
-      artifact: "budget-allocation", version: 1 };
+      artifact: "client-brief", version: 1 };
     await r.queue.approveDocument(i);
     expect(await r.queue.approveDocument(i))
       .toMatchObject({ ok: false, code: "rule-refused" });
@@ -136,19 +136,19 @@ describe("a document of the client", () => {
   it("shows a waiting document in the queue until it is released",
     async () => {
       const r = await peopleRig();
-      await storePlanDocs(r, ["budget-allocation"]);
+      await storePlanDocs(r, ["client-brief"]);
       const q: any = await r.queue.list({ session: r.owner });
       expect(q.entries.map((e: any) => [e.kind, e.id, e.why.code]))
-        .toEqual([["document", "budget-allocation/1", "client-approve"]]);
+        .toEqual([["document", "client-brief/1", "client-approve"]]);
       const i = { session: r.owner, client: r.client,
-        artifact: "budget-allocation", version: 1 };
+        artifact: "client-brief", version: 1 };
       await r.queue.approveDocument(i);
       await r.queue.releaseDocument(i);
       expect(((await r.queue.list({ session: r.owner })) as any).entries)
         .toEqual([]);
     });
   it("keeps document envelopes honest: a fixture signs off", () => {
-    expect(document("budget-allocation", "demo-bakery").envelope.status)
+    expect(document("client-brief", "demo-bakery").envelope.status)
       .toBe("signed-off");
   });
 });

@@ -30,6 +30,7 @@ import {
   MarketingClientRequest,
 } from "@payroll/contract";
 import { MarketingArabicLettering } from "../services/arabic-records";
+import { MarketingPlanShown } from "../services/plan-shown";
 
 function def<S extends z.ZodType>(
   schema: S, key: (r: z.infer<S>) => string, createOnly = false,
@@ -65,6 +66,7 @@ export const MARKETING_COLLECTIONS = {
   "queue-item": def(MarketingQueueItem, (r) => r.id),
   flag: def(MarketingFlag, (r) => r.id, true),
   classification: def(MarketingClassification, (r) => r.event, true),
+  "plan-shown": def(MarketingPlanShown, (r) => r.approval, true),
   "client-request": def(MarketingClientRequest, (r) => r.id, true),
   release: def(MarketingRelease, (r) => r.id),
   batch: def(MarketingBatch, (r) => r.id),

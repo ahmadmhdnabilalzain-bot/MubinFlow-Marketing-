@@ -1,6 +1,7 @@
 // What the switches take.
-import { MarketingClientId, marketingLooksLikeCardNumber }
-  from "@payroll/contract";
+import {
+  MarketingClientId, marketingData, marketingLooksLikeCardNumber,
+} from "@payroll/contract";
 import { z } from "zod";
 import { MARKETING_CARD_ISSUE } from "./input";
 
@@ -12,7 +13,7 @@ export const MarketingReviewIn = z.strictObject({
   session, client, review: z.enum(["on", "off"]) });
 /** A pause. Free: reason. */
 export const MarketingPauseIn = z.strictObject({ session, client,
-  reason: z.string().min(1).max(300)
+  reason: marketingData(300)
     .refine((v) => !marketingLooksLikeCardNumber(v),
       { message: MARKETING_CARD_ISSUE }) });
 /** A resume. */

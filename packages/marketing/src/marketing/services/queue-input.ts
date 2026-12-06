@@ -35,7 +35,9 @@ export const MarketingBatchReleaseIn = z.strictObject({
 /** A document approved or released by the client. Free: proof. */
 export const MarketingDocumentIn = z.strictObject({
   session, client, artifact: MarketingArtifactId,
-  version: z.number().int().min(1), proof: free(300).optional(),
+  version: z.number().int().min(1),
+  proof: marketingData(300).refine((v) => !marketingLooksLikeCardNumber(v),
+    { message: MARKETING_CARD_ISSUE }).optional(),
   period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
   key: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/).optional() });
 /** A request the client makes in the app. Its words are data. */

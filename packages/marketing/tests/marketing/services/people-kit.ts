@@ -96,7 +96,11 @@ export async function peopleRig(more: object = {}, stated?: any) {
   const r = await rig(more);
   const ports = r.ports as any;
   const queue = marketingQueue(ports, r.settings);
-  const plan = marketingPlan(ports, r.billing, stated ? { stated } : {});
+  const cap = r.host.capabilities.billing;
+  const raw = marketingPlan(ports, r.billing, cap,
+    stated ? { stated } : {});
+  const plan = { approve: raw.approve, raw,
+    settle: (i: unknown) => raw.settle(cap, i) };
   const switches = marketingSwitches(ports, stated ? { stated } : {});
   const other = r.sign({ userId: "u-owner-9", name: "Zed Owner",
     role: "client-owner" }, "other-shop");

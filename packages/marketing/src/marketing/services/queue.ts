@@ -21,7 +21,8 @@ import {
 } from "./queue-document";
 import { marketingQueueList } from "./queue-reading";
 import { marketingReleaseStep } from "./queue-release";
-import { marketingAuditSigner, marketingSeat } from "./queue-seat";
+import { marketingAuditSigner, marketingSeat, marketingTx,
+} from "./queue-seat";
 import {
   marketingActRefuse, marketingPersonKind, type MarketingActAnswer,
   type MarketingActPorts,
@@ -72,7 +73,7 @@ async function release(p: Ports, input: unknown):
   const seat = await marketingSeat(p, i.session, i.client, BOTH);
   if (!seat.ok) return seat;
   const pairs = i.shown.map((x) => ({ action: x.action, hash: x.hash }));
-  const tx = await p.store.transaction(i.client, (s) => marketingReleaseStep(
+  const tx = await marketingTx(p.store, i.client, (s) => marketingReleaseStep(
     s, p, { client: i.client, signer: seat.signer, now: seat.now,
       screen: "queue", pairs }));
   if (!tx.ok) return tx as never;
@@ -92,13 +93,13 @@ async function withdraw(p: Ports, input: unknown):
   const i = d.value;
   const seat = await marketingSeat(p, i.session, i.client, BOTH);
   if (!seat.ok) return seat;
-  const tx = await p.store.transaction(i.client, (s) => marketingWithdrawStep(
+  const tx = await marketingTx(p.store, i.client, (s) => marketingWithdrawStep(
     s, { client: i.client, release: i.release, action: i.action,
       kind: marketingPersonKind(seat.signer), now: seat.now }));
   if (!tx.ok) return tx as never;
   const a = await marketingAuditSigner(p, i.client, seat.signer, seat.now,
-    "release", [i.release], marketingKeyedId("audit-withdraw", i.client,
-      i.release));
+    "release", [i.release], marketingKeyedId("audit-withdrawn", i.client,
+      i.release, "withdrawn"));
   return a.ok ? marketingOk({ release: i.release }) : a;
 }
 
@@ -123,7 +124,7 @@ async function openBatch(p: Ports,
     i.from, i.to);
   if (w.to < w.from) return marketingActRefuse("bad-input", "dates");
   const max = (await settings()).batchMax;
-  const tx = await p.store.transaction(i.client, (s) =>
+  const tx = await marketingTx(p.store, i.client, (s) =>
     marketingBatchOpenStep(s, p, { client: i.client, now: seat.now,
       max, ...w }));
   return tx.ok ? marketingOk({ batch: (tx as { batch?: object }).batch! })
@@ -139,7 +140,7 @@ async function releaseBatch(p: Ports,
   const seat = await marketingSeat(p, i.session, i.client, OWNER);
   if (!seat.ok) return seat;
   const max = (await settings()).batchMax;
-  const tx = await p.store.transaction(i.client, (s) =>
+  const tx = await marketingTx(p.store, i.client, (s) =>
     marketingBatchReleaseStep(s, p, { client: i.client, batch: i.batch, max,
       signer: seat.signer, now: seat.now, shown:
       i.shown.map((x) => ({ action: x.action, hash: x.hash })) }));
@@ -165,7 +166,7 @@ async function document(p: Ports, input: unknown, releasing: boolean):
     artifact: i.artifact, version: i.version, period: i.period,
     key: i.key,
     proof: i.proof ?? `signed in as ${seat.signer.userId}` };
-  const tx = await p.store.transaction(i.client, (s) => releasing
+  const tx = await marketingTx(p.store, i.client, (s) => releasing
     ? marketingReleaseDocument(s, args) : marketingApproveDocument(s, args));
   if (!tx.ok) return tx as never;
   const a = await marketingAuditSigner(p, i.client, seat.signer, seat.now,

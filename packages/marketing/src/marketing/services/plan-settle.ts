@@ -13,13 +13,15 @@ import {
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingFindDocument } from "./queue-docs";
+import { marketingDocumentHash } from "./plan-shown";
 import {
   marketingApproveDocument, marketingReleaseDocument,
 } from "./queue-document";
 import {
   marketingStatedOf, type MarketingPlanOptions,
 } from "./plan-stated";
-import { marketingAuditSigner } from "./queue-seat";
+import { marketingAuditSigner, marketingTx,
+} from "./queue-seat";
 import {
   marketingActRefuse, type MarketingActAnswer, type MarketingActPorts,
 } from "./queue-types";
@@ -48,6 +50,28 @@ async function inForce(s: MarketingStoreOps, client: string,
     : marketingActRefuse("not-in-force", "the charge is not paid");
 }
 
+/** The documents are as they were shown: each still has its hash. */
+async function unchanged(s: MarketingStoreOps, a: MarketingPlanApproval):
+  Promise<MarketingActAnswer<object>> {
+  const shown = await s.get(a.client, "plan-shown", a.id);
+  if (!shown.ok) {
+    return marketingActRefuse("facts-missing",
+      "what the plan screen showed was not kept");
+  }
+  for (const ref of a.documents) {
+    const doc = await marketingFindDocument(s, a.client,
+      { ...ref, period: a.period });
+    const was = shown.record.documents.find((d) =>
+      d.artifact === ref.artifact && d.version === ref.version);
+    if (!doc.ok) return doc;
+    if (!was || was.hash !== marketingDocumentHash(doc.found.record)) {
+      return marketingActRefuse("hash-changed",
+        `${ref.artifact} changed after it was shown`);
+    }
+  }
+  return marketingOk();
+}
+
 async function lift(s: MarketingStoreOps, a: MarketingPlanApproval,
   now: string): Promise<MarketingActAnswer<{ sw: MarketingSwitch;
   fresh: boolean }>> {
@@ -74,6 +98,7 @@ async function documents(s: MarketingStoreOps, a: MarketingPlanApproval,
     if (env.status === "released" || env.status === "superseded") continue;
     const args = { client: a.client, signer: a.approvedBy, today,
       artifact: ref.artifact, version: ref.version, period: a.period,
+      via: "plan" as const,
       proof: `plan ${a.id} approved by ${a.approvedBy.userId}` };
     const row = marketingLifecycleRow(ref.artifact);
     if (row?.clientApproval !== "none" && !env.clientApproval
@@ -128,6 +153,8 @@ async function step(s: MarketingStoreOps, o: MarketingPlanOptions,
   const f = await inForce(s, client, period);
   if (!f.ok) return f;
   const a = f.approval;
+  const same = await unchanged(s, a);
+  if (!same.ok) return same;
   const up = await lift(s, a, now);
   if (!up.ok) return up;
   const docs = await documents(s, a, today);
@@ -152,9 +179,12 @@ export async function marketingPlanSettle(
 ): Promise<MarketingActAnswer<Done>> {
   const now = await p.clock.now();
   if (!now.ok) return marketingActRefuse("no-clock", now.message);
-  const tx = await p.store.transaction(client, (s) =>
+  const tx = await marketingTx(p.store, client, (s) =>
     step(s, o, client, period, today, now.instant));
-  if (!tx.ok) return tx as never;
+  if (!tx.ok) {
+    if (tx.code === "not-found") await tellUnapproved(p, client);
+    return tx as never;
+  }
   const done = tx as unknown as Done;
   const plan = await p.store.get(client, "plan-approval", done.approval);
   if (!plan.ok) return marketingActRefuse("store-failed", "unread");
@@ -162,4 +192,23 @@ export async function marketingPlanSettle(
     now.instant, "release", [done.approval],
     marketingKeyedId("audit-settle", client, done.approval));
   return a.ok ? marketingOk(done) : a;
+}
+
+/** A paid plan charge with no approval stored: the operator is told,
+ * once for each charge. `plan-shown` (approval id, period, who
+ * approved, documents) with the charge and the period's budget is what
+ * billing needs to write the approval again without the client. */
+async function tellUnapproved(p: MarketingActPorts, client: string) {
+  const ch = await p.store.list(client, "charge",
+    (c) => c.for.kind === "plan" && c.state === "succeeded");
+  const pl = await p.store.list(client, "plan-approval");
+  if (!ch.ok || !pl.ok) return;
+  const have = new Set(pl.records.map((x) => x.record.id));
+  for (const c of ch.records.map((x) => x.record)) {
+    if (c.for.kind !== "plan" || have.has(c.for.planApproval)) continue;
+    await p.notify.put(client, { to: { kind: "operator" },
+      kind: "operator-advice", refersTo: ["paid-plan-without-approval",
+        c.id], idempotencyKey: marketingKeyedId("unapproved", client,
+        c.id) });
+  }
 }

@@ -155,7 +155,7 @@ describe("withdrawing", () => {
     expect((await r.queue.withdraw({ ...input, session: r.owner }) as any).ok)
       .toBe(true);
     expect(await r.queue.withdraw({ ...input, session: r.owner }))
-      .toMatchObject({ ok: false, code: "withdrawn" });
+      .toMatchObject({ ok: true });
     expect(((await r.queue.list({ session: r.owner })) as any).entries)
       .toHaveLength(1);
   });

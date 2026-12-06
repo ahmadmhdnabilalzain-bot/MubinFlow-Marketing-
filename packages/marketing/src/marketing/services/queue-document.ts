@@ -4,7 +4,8 @@ import type {
   MarketingSigner, MarketingStandingRelease,
 } from "@payroll/contract";
 import {
-  marketingApplyMove, marketingLifecycleRow, marketingStandingCovers,
+  marketingApplyMove, marketingLifecycleRow, marketingScreenOf,
+  marketingStandingCovers,
   type MarketingMove,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
@@ -18,6 +19,8 @@ export type MarketingDocumentArgs = {
   client: string; signer: MarketingSigner; today: string;
   artifact: string; version: number; proof: string;
   period?: string | undefined; key?: string | undefined;
+  /** Set only by the plan approval, which alone moves its documents. */
+  via?: "plan";
 };
 
 type Made = { level: 0 | 1 | 2; records: MarketingStandingRelease[] };
@@ -26,6 +29,11 @@ async function applied(s: MarketingStoreOps, a: MarketingDocumentArgs,
   make: (d: Made) => MarketingMove[]):
   Promise<MarketingActAnswer<{ status: string }>> {
   const doc = await marketingFindDocument(s, a.client, a);
+  if (a.via !== "plan" && marketingScreenOf(a.artifact as never)
+    === "plan") {
+    return marketingActRefuse("plan-only", `${a.artifact} is approved and `
+      + "released by the plan approval, once the plan is in force");
+  }
   const sw = await s.get(a.client, "switch", a.client);
   const st = await s.list(a.client, "standing-release");
   const all = await s.list(a.client, "document");
