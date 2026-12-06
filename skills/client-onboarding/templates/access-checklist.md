@@ -25,22 +25,24 @@ access must be in place for the plan to hold.
 One block per platform:
 - Platform and asset (page, ad account, property, store, domain).
 - Owner of record (client entity; never the agency or an employee).
-- Method: partner share, manager link, user invite, delegated owner,
-  collaborator request.
+- Method: one of partner share | manager link | user invite |
+  delegated owner | collaborator request.
 - Level requested and why that level is the least that works.
 - Agency identifier supplied to the client (ID, email, request code).
-- Status: not asked, asked on <date>, granted <date>, blocked.
+- Status: one of not asked | asked on YYYY-MM-DD | granted on
+  YYYY-MM-DD | blocked. The reason for a block is a row of Open items.
 - Verified by: what you checked after the grant (can see data, can
   create a draft, cannot see billing).
 
 ## Assets
 One line each: logo files, brand guide, fonts, photo library, product
 feed, past reports, customer-list policy (see data protection). Each
-line gives status, format, quality note and owner.
+line gives status, format, quality note, owner and the date the
+client supplies it (YYYY-MM-DD).
 
 ## Not available
 What the client does not have (no analytics, no pixel). Who creates
-it and under whose ownership.
+it, under whose ownership, and by what date (YYYY-MM-DD).
 
 ## Exceptions
 Any password or login offered: record "offered, declined, platform
