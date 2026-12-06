@@ -18,7 +18,7 @@ const EXTS = new Set(['.ts', '.tsx', '.css', '.html', '.json', '.mjs',
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'test-results',
   'playwright-report', '.next']);
 const SKIP_FILES = new Set(['pnpm-lock.yaml', 'package-lock.json',
-  'yarn.lock']);
+  'yarn.lock', 'next-env.d.ts']);
 
 export function isChecked(name) {
   const base = path.basename(name);
