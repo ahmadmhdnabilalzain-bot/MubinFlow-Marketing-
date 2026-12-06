@@ -200,9 +200,12 @@ Stage 3, part 3A (the core, with no network) is on this branch and
   - Q2 is MERGED: the route rule corrected to 4ae in the quality
     bar, the `motion-design` and `media-generation` packs and their
     tests (`docs/briefs/s3-q2-route-rule.md`).
-  - R2, `claude/s3-r2`: the real runner, each agent run from its
-    own file with only the product's packs and tools
-    (`docs/briefs/s3-r2-runner.md`). The owner asked for proof of
+  - R2 is MERGED: the real runner, `packages/runner`, each agent
+    run from its own file with only the product's packs and tools
+    (`docs/briefs/s3-r2-runner.md`); three live runs on a fixture
+    client were reported by its worker. Known: one engine property
+    test (`proof-e4`, two keyed production plans) fails on a rare
+    seed; the seed is with W1. The owner asked for proof of
     the module's own work (`LEDGER.md` 4aj): after R2 come the
     media adapter on the studio, a viewer, a lasting store, a
     driver and the page that shows a run. The client's piece is
