@@ -134,6 +134,12 @@ test('links: link to a present shared pack passes', () => {
   assert.match(out.stdout, /deferred links: 0/);
 });
 
+test('links: a link to the generated studio-catalogue passes', () => {
+  const { out } = withBreak(ROLE, (k) => append(k,
+    'skills/role-pack/uae.md', '\n[x](../studio-catalogue/SKILL.md)\n'));
+  assert.equal(out.status, 0, out.stdout);
+});
+
 test('structure: missing uae.md fails', () => {
   const { out } = withBreak(ROLE, (k) => k.remove('skills/role-pack/uae.md'));
   assertFails(out, 'structure', 'uae.md is missing');

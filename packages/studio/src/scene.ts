@@ -4,6 +4,8 @@ import { componentOf } from './registry';
 import { resolveProps } from './component';
 import type { Composition } from './schema';
 import type { Ctx, FontRef, SourceInfo, StudioNode } from './node';
+import type { BoxEffect } from './box';
+import { boxesAt, joinsAt } from './scenefx';
 
 export interface Prepared {
   composition: Composition;
@@ -15,7 +17,12 @@ export interface Layer {
   clipId: string;
   layer: number;
   nodes: StudioNode[];
+  /** What the camera and joins do to this clip's box. */
+  box?: BoxEffect;
 }
+
+/** Layers of nodes a join draws above every clip. */
+const OVER = 100000;
 
 export const fontRefs = (c: Composition): FontRef[] =>
   c.fonts.map((f) => ({ id: f.id, lang: f.lang, weight: f.weight,
@@ -36,6 +43,7 @@ export function sceneAt(
   const c = pre.composition;
   const fonts = fontRefs(c);
   const out: Layer[] = [];
+  const boxes = boxesAt(c, frame);
   orderedClips(c).forEach((clip, z) => {
     if (frame < clip.from || frame > clip.to) return;
     const def = componentOf(clip.component);
@@ -46,7 +54,11 @@ export function sceneAt(
       canvas: c.canvas, safe: c.safe, fonts, sources: pre.sources,
       derived: pre.derived, measure };
     const props = resolveProps(def, clip.props);
-    out.push({ clipId: clip.id, layer: z, nodes: def.render(props, ctx) });
+    const box = boxes.get(clip.id);
+    out.push({ clipId: clip.id, layer: z, nodes: def.render(props, ctx),
+      ...(box ? { box } : {}) });
   });
+  joinsAt(c, frame).over.forEach((o, i) => out.push({
+    clipId: o.id, layer: OVER + i, nodes: o.nodes }));
   return out;
 }

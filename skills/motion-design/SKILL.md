@@ -122,12 +122,8 @@ only a person can confirm is marked. A reviewed render has a fault list
   movement, 3D, filtered 2D and charts in a page.
 - [FFmpeg and editly](tool-ffmpeg-assembly.md): read when cutting,
   grading, mixing, compositing or exporting.
-- [Studio catalogue](studio-catalogue.md): read when composing a piece
-  from the product's own studio components; family files:
-  [type in motion](studio-catalogue-type-in-motion.md),
-  [type in motion, part 2](studio-catalogue-type-in-motion-2.md),
-  [picture](studio-catalogue-picture.md),
-  [brand](studio-catalogue-brand.md).
+- [Studio catalogue](../studio-catalogue/SKILL.md): read when composing a
+  piece from the product's own studio: components, joins, camera, finish.
 - [The motion specification](motion-specification.md): read when
   writing the document that carries out a script and brand sheet.
 - [Measuring a render](measuring-a-render.md): read before judging

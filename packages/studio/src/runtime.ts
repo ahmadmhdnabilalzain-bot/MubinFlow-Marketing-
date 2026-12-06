@@ -1,7 +1,8 @@
 // Runs inside the page. seek(frame) draws exactly that frame from
 // the prepared data; nothing here reads a clock.
 import { sceneAt, type Prepared } from './scene';
-import type { StudioNode, StyleValue } from './node';
+import { SVG_TAGS, type StudioNode, type StyleValue } from './node';
+import type { BoxEffect } from './box';
 
 declare global {
   interface Window {
@@ -48,7 +49,9 @@ function measure(text: string, family: string, weight: number, px: number) {
   return ctx2d.measureText(text).width;
 }
 
-function setStyle(el: HTMLElement, style: Record<string, StyleValue>) {
+function setStyle(
+  el: ElementCSSInlineStyle, style: Record<string, StyleValue>,
+) {
   for (const [k, v] of Object.entries(style)) {
     const name = k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
     const val = typeof v === 'number' && !UNITLESS.has(k) ? `${v}px` : `${v}`;
@@ -76,8 +79,38 @@ function gradeFilter(id: string, g: NonNullable<StudioNode['grade']>) {
   return f;
 }
 
-function build(n: StudioNode, path: string, defs: SVGDefsElement) {
-  const el = document.createElement(n.tag);
+/** One SVG filter from the box effect's primitives, chained in order. */
+function boxFilter(id: string, list: NonNullable<BoxEffect['filters']>) {
+  const f = document.createElementNS(SVG, 'filter');
+  f.setAttribute('id', id);
+  f.setAttribute('color-interpolation-filters', 'sRGB');
+  for (const prim of list) {
+    const e = document.createElementNS(SVG, prim.name);
+    for (const [k, v] of Object.entries(prim.attrs)) {
+      e.setAttribute(k, `${v}`);
+    }
+    f.appendChild(e);
+  }
+  return f;
+}
+
+function applyBox(
+  el: HTMLElement, box: BoxEffect, id: string, defs: SVGDefsElement,
+) {
+  if (box.style) setStyle(el, box.style);
+  if (!box.filters?.length) return;
+  const fid = `b-${id}`.replace(/[^a-z0-9-]/gi, '_');
+  defs.appendChild(boxFilter(fid, box.filters));
+  const have = el.style.filter;
+  el.style.filter = `${have ? `${have} ` : ''}url(#${fid})`;
+}
+
+const isSvg = (t: string): boolean => (SVG_TAGS as readonly string[])
+  .includes(t);
+
+function build(n: StudioNode, path: string, defs: SVGDefsElement): Element {
+  if (isSvg(n.tag)) return buildSvg(n, path, defs);
+  const el = document.createElement(n.tag as 'div' | 'canvas');
   el.dataset.key = n.key;
   if (n.ink) el.dataset.ink = '1';
   if (n.lang) el.lang = n.lang;
@@ -96,6 +129,18 @@ function build(n: StudioNode, path: string, defs: SVGDefsElement) {
   }
   for (const c of n.children ?? []) el.appendChild(build(c, path, defs));
   if (n.draw && n.tag === 'canvas') n.draw(el as HTMLCanvasElement);
+  return el;
+}
+
+function buildSvg(n: StudioNode, path: string, defs: SVGDefsElement) {
+  const el = document.createElementNS(SVG, n.tag);
+  el.setAttribute('data-key', n.key);
+  for (const [k, v] of Object.entries(n.attrs ?? {})) {
+    el.setAttribute(k, `${v}`);
+  }
+  if (n.style) setStyle(el as SVGElement, n.style);
+  if (n.text !== undefined) el.textContent = n.text;
+  for (const c of n.children ?? []) el.appendChild(build(c, path, defs));
   return el;
 }
 
@@ -126,6 +171,7 @@ async function seek(frame: number) {
       width: window.__DATA.composition.canvas.width,
       height: window.__DATA.composition.canvas.height,
       zIndex: layer.layer });
+    if (layer.box) applyBox(box, layer.box, layer.clipId, defs);
     for (const n of layer.nodes) box.appendChild(build(n, layer.clipId, defs));
     root.appendChild(box);
   }

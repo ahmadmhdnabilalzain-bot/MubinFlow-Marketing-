@@ -409,3 +409,28 @@ test('the shapes SKILL.md says what a shape does not carry', () => {
   assert.match(text, /rules across fields/);
   assert.match(text, /names them in its refusal/);
 });
+
+test('an agent that holds motion-design also gets studio-catalogue', () => {
+  const root = fixture();
+  put(root, 'org/packs.json', { packs: { ...PACKS.packs,
+    'motion-design': { kind: 'shared' } } });
+  put(root, 'skills/motion-design/SKILL.md', skill('motion-design', 'Motion.',
+    '[studio](../studio-catalogue/SKILL.md).'));
+  put(root, 'skills/aide/more.md', '[m](../motion-design/SKILL.md)');
+  const files = generate(root, CTX);
+  const item = '  - "../../skills/studio-catalogue"\n';
+  assert.ok(files['agents/aide/agent.md'].includes(item));
+  assert.ok(files['agents/aide/agent.md'].includes(
+    '  - "../../skills/motion-design"\n'));
+  assert.ok(!files['agents/boss/agent.md'].includes(item));
+});
+
+test('the real agents that hold motion-design get studio-catalogue', () => {
+  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+    const text = fs.readFileSync(
+      path.join(ROOT, 'agents', id, 'agent.md'), 'utf8');
+    const motion = text.includes('  - "../../skills/motion-design"\n');
+    assert.equal(
+      text.includes('  - "../../skills/studio-catalogue"\n'), motion, id);
+  }
+});
