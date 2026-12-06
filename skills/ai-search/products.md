@@ -31,7 +31,8 @@ about how it picks sources and what a site owner controls.
 
 ## Claude
 
-- Claude searches the web when it helps, with citations [S41].
+- Claude can search the web for current information; an organisation
+  owner enables it for a workspace [S41].
 - Anthropic runs ClaudeBot (training), Claude-SearchBot (search) and
   Claude-User (user requests) [S2].
 
@@ -44,8 +45,8 @@ about how it picks sources and what a site owner controls.
 ## Microsoft Copilot and Bing
 
 - Bing Webmaster Tools reports citations across Copilot, Bing AI
-  summaries and select partners [S28]. This is the only first-party AI
-  citation report from a major engine besides Google's [S28][S29].
+  summaries and select partners [S28]. Google's equivalent is the
+  Generative AI performance report in Search Console [S29].
 - IndexNow is Bing's recommended way to push content changes [S28].
 
 ## Apple and Meta
