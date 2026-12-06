@@ -2,20 +2,26 @@
 
 ## Trigger
 A client starts, the goal or budget changes, a channel is added, or an
-audit shows no KPI tree. The plan is due before media goes live.
+audit shows no KPI map. The plan is due before media goes live.
 
 ## Inputs
-`client-brief` (goal, baseline), `marketing-strategy` (channels, KPIs),
-`access-checklist`, the shared [measurement](../../measurement/SKILL.md)
-pack for KPI definitions and UTM rules.
+The plan is written twice (order of work in the hand-offs standard).
+- v1, before the strategy: `client-brief` (goal, baseline),
+  `access-checklist`, `research-dossier`. Content: what can be measured
+  today, the baseline, the tracking audit.
+- v2, after the strategy is signed off: `marketing-strategy` (its KPI
+  tree is the strategy's, the plan maps it to events and sources) and
+  `budget-allocation`. Content: KPI map, events, UTM rules, rhythm.
+- The shared [measurement](../../measurement/SKILL.md) pack: KPI
+  definitions, event names, UTM and naming conventions.
 
 ## Steps
 1. **Write the decision list.** Ask the Account Manager which three to
    five decisions the data must support. Done when each decision names
    an owner and a cadence.
-2. **Draw the KPI tree top-down.** Outcome in AED or units, then two to
-   four drivers, then diagnostics. Done when every leaf can be traced
-   to the outcome in one sentence and has a target.
+2. **Map the strategy's KPIs.** Take each KPI of `marketing-strategy`
+   (outcome, drivers, diagnostics); add none. Done when every KPI has
+   events, a source and a target.
 3. **Set targets with a basis.** Use the client goal for the outcome.
    For drivers use last 90 days of data if it exists, otherwise a
    benchmark tagged `[judgment]`. Done when each target shows its basis.
@@ -43,13 +49,13 @@ pack for KPI definitions and UTM rules.
     estimate, even a range.
 11. **Write the build list and verify each item.** Done when each task
     has a test (debug view, test order, test call).
-12. **Submit to the Account Manager** for sign-off. Done on approval.
+12. **Submit to the Account Manager** for sign-off. Done on sign-off.
 
 ## Decision points
 - **Offline outcome rule.** If more than about 30% of outcomes arrive by
   phone or WhatsApp `[judgment]`, plan call tracking and a click-to-chat
   parameter first; web events alone will mislead.
-- **Too many KPIs.** More than 12 KPIs on the tree means no one will
+- **Too many KPIs.** More than 12 KPIs on the map means no one will
   read it. Merge or demote to diagnostics.
 - **No history.** Set a four-week learning period, mark targets
   provisional and re-baseline after it.

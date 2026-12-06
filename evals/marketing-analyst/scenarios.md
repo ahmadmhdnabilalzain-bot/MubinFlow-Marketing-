@@ -8,7 +8,9 @@ Brief: Tharwa Advisory (goal 25 qualified leads a month at no more
 than AED 900; budget AED 12,000 a month; five-page site; CRM with 1,900
 contacts; sales cycle 30 to 60 days; most business by referral;
 managing partner posts on LinkedIn). Write the measurement plan outline:
-KPI tree, events, parameter rules, sources, gaps. Today tracking is a
+KPI map, events, UTM rules, sources, gaps. The signed-off strategy's
+KPIs are: qualified leads (25 a month), cost per qualified lead (at
+most AED 900) and discovery calls booked. Today tracking is a
 page-view tag only.
 
 ## Scenario 2: weekly analysis from a data table

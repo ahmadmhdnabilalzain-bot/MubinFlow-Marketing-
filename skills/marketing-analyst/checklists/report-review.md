@@ -30,7 +30,7 @@ another role's) before sign-off.
 - [ ] Arabic summary matches the English meaning.
 
 ## Is it safe?
-- [ ] No personal data; no unapproved claims about outcomes of
+- [ ] No personal data; no claims without client approval about outcomes of
       treatment, tax or finance on behalf of the client.
 - [ ] No promise of future results.
 - [ ] Status is "for Account Manager review"; no client addressee.

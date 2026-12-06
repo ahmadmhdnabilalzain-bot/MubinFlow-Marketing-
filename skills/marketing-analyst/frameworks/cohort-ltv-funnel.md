@@ -18,18 +18,21 @@ diagnosis, comparing audiences.
 
 ## Lifetime value
 - Customer lifetime value is the forecast net profit a customer brings
-  over the whole relationship [S71]. Use margin, not revenue.
-- Simple formula for a repeat business: LTV = average order value x
-  gross margin x orders per year x expected years. Prefer observed
-  cohort value to 12 months over a formula with a guessed lifespan.
-- Fixture anchors: Rimal's average order is AED 138 at 58% gross
-  margin, so one order gives about AED 80 of margin; Sahaab's twelve
-  month patient value is AED 4,200; Daleel's annual contract averages
-  AED 1,450 and 31% of first-time customers book again within twelve
-  months; Tharwa's average client is AED 30,000 a year for 3.4 years.
-- Allowable CPA = LTV x margin share the client will reinvest.
+  over the whole relationship [S71]. Use contribution, not revenue or
+  gross margin; the method is in the shared
+  [measurement](../../measurement/SKILL.md) pack (unit economics file).
+- Formula for a repeat business: LTV = contribution per order x orders
+  per year x expected years. Prefer observed cohort contribution to 12
+  months over a formula with a guessed lifespan.
+- Fixture anchors (contribution): Rimal earns AED 53.59 an order before
+  advertising; Sahaab's twelve-month patient value of AED 4,200 at a 60%
+  margin is AED 2,520; Daleel's annual contract of AED 1,450 at 55% is
+  about AED 798 and a one-off job of AED 290 at 42% about AED 122, with
+  31% of first-time customers booking again within twelve months;
+  Tharwa's AED 30,000 a year at 52% is AED 15,600 a year for 3.4 years.
+- Allowable CPA = LTV (contribution) x share the client will reinvest.
   State the assumption `[judgment]`, for instance reinvest up to 30%
-  of 12-month margin.
+  of 12-month contribution.
 - Young data: a new account has no 12-month cohort. Use early
   repeat-rate at 60 to 90 days as a leading indicator and relabel LTV
   "provisional".
@@ -67,6 +70,6 @@ allowable CPA for discount-led traffic is set at 60% of that for
 full price.
 
 ## Failure modes
-- LTV on revenue, not margin.
+- LTV on revenue, not contribution.
 - Survivor view: averaging only customers still active.
 - Cohorts too small to read; widen to quarters.

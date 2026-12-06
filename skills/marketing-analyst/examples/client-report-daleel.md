@@ -1,9 +1,16 @@
-# Example: monthly client report for Daleel Home Care
+# Monthly client report (`client-report`)
 
-Fictional client. Artifact `client-report`. Month: March 2026. Status:
-for Account Manager review; not for the client until signed off.
-Prepared by the Analyst. Source of truth for outcomes: the dispatcher's
-job log. Data locked on 4 April 2026.
+- Client: Daleel Home Care (fictional)
+- Version: v1, 2026-04-04
+- Author: `marketing-analyst`
+- Status: in review
+- Built from: `performance-report` v1 to v4, `paid-report` v1
+- Reviews: `managing-director`: pending
+- Sign-off: `account-manager`, pending
+
+Month: March 2026. Not for the client until signed off and prepared
+for release by the Account Manager. Source of truth for outcomes: the
+dispatcher's job log. Data locked on 4 April 2026.
 
 ## Executive summary
 - March delivered 452 booked jobs against the goal of 600 by the end of
@@ -13,7 +20,7 @@ job log. Data locked on 4 April 2026.
   carry 53% of volume.
 - Abu Dhabi runs at AED 35.9 per job; Al Ain at AED 58.1 on weaker
   reviews. Eid al-Fitr started on 20 March, which shaped the month.
-- Decision requested: approve moving AED 1,500 a month from Al Ain ads
+- Decision requested: client approval to move AED 1,500 a month from Al Ain ads
   to a review programme there.
 - April focus: peak season prep and emergency response times.
 
@@ -78,3 +85,15 @@ and referral source is dispatcher-entered. Arabic summary:
 من هدف 600، بتكلفة 38.9 درهماً للعمل الواحد.
 (Gloss: Executive summary: booked jobs in March were 452 of a goal of
 600, at AED 38.9 a job.)
+
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Client decision: AED 1,500 a month to Al Ain reviews | Khalid | 14 Apr |
+| Answer likely question: why paid CPA is AED 82.2 | Analyst | 6 Apr |
+
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `managing-director` | Review before release | 6 Apr |
+| `account-manager` | Sign off and prepare for release | 7 Apr |

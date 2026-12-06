@@ -31,25 +31,26 @@ status, anomaly rules and experiment reads.
 
 ## Sample size
 - Required sample depends on baseline rate, the smallest effect worth
-  detecting, power and alpha. Example from a standard calculator:
-  baseline 10.2% and a detectable lift to 13.2% needs 2,545 visitors
-  per variation [S56].
+  detecting, power and alpha. The shared
+  [measurement](../../measurement/SKILL.md) pack (test statistics file)
+  holds the formula: baseline 10.2% and a detectable lift to 13.2% need
+  about 1,798 visitors per variation.
 - Rough rule: n per arm = 16 x sigma squared / delta squared, where
   delta is the absolute difference to detect [S57]. It assumes 80%
-  power and 5% significance, and calculators differ: for the inputs
-  above it gives about 1,600 to 1,800 per arm, against 2,545 from the
-  calculator [S56]. Use a calculator for plans; the rule is for a
-  quick check. Full test statistics: the shared
-  [measurement](../../measurement/SKILL.md) pack.
+  power and 5% significance. Calculators differ by method (one online
+  calculator gives 2,545 for the same inputs [S56]); use the home's
+  formula for plans and the rule for a quick check.
 - Small UAE accounts rarely reach this in a month. Choose bolder
   changes, larger effects, or lead-quality proxies; or accept a
   before-and-after read and label it weaker evidence.
 
 ## Peeking
 - Stopping a test when significance first appears makes the stated
-  significance meaningless: in one worked case the false positive rate
-  rose to 26.1% against the 5% assumed [S57]. Fix sample size and end
-  date in the plan, or use a sequential design built for early stopping.
+  significance meaningless [S57]. In the measurement pack's
+  simulation (identical variants, 5% baseline), five equally spaced
+  looks gave about 14% false positives and ten looks about 19%, against
+  the 5% assumed. Fix sample size and end date in the plan, or use a
+  sequential design built for early stopping.
 
 ## Scorecard status rules
 - **On pace:** inside the control limits and at or above target.

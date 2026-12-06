@@ -42,3 +42,8 @@ See the commit for results of `validate-pack` and `check-lines`.
 - Review pass: worked numbers recomputed by script; source ids
   corrected; managing director review step added; local and messaging
   reporting sections added to `frameworks/reporting-apis.md`.
+- Alignment pass: templates carry the hand-off header and the Open
+  items and Hand-off sections; measurement plan written as v1 and v2
+  with a KPI map; event, medium and campaign names, tolerances,
+  unit economics, sample size, data protection status and calendar
+  dates now point to the measurement, compliance and uae-market packs.

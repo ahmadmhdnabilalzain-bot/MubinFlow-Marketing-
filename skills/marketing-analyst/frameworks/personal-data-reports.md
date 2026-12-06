@@ -11,9 +11,10 @@ that touches leads, patients, customers, staff or comments.
   where no one can be picked out.
 - The UAE federal personal data law, Federal Decree-Law 45 of 2021,
   applies to processing by electronic means and sets consent, rights
-  and grounds for processing [S41][S42]. Its executive regulations were
-  not published as of January 2025 [S42], so treat obligations as
-  uncertain and apply data minimisation by default.
+  and grounds for processing [S41][S42]. Its status, as at 25
+  November 2026, is in the [compliance](../../compliance/SKILL.md) pack
+  (data protection file); treat obligations as uncertain and apply
+  data minimisation by default.
 - Free zones run their own regimes; ADGM requires controllers to
   register with its Office of Data Protection [S44]. Health data has
   its own federal law [S41]. Sahaab is a healthcare provider: patient
@@ -46,7 +47,7 @@ that touches leads, patients, customers, staff or comments.
    and the client's rule; delete downloaded extracts after use.
 9. **Enhanced conversions and uploads** send hashed first-party data to
    ad platforms [S119]; only with the client's documented consent basis
-   and the Account Manager's approval.
+   and the Account Manager's sign-off.
 10. **Incident.** If personal data appears in a shared report, stop
     sharing, tell the Account Manager at once, record what, where and
     who saw it. Do not delete evidence.

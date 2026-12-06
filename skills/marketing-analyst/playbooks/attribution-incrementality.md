@@ -6,8 +6,9 @@ ROAS is high while the bank disagrees, or the client asks what each
 channel is worth.
 
 ## Inputs
-Clean table with platform and anchor outcomes, GA4 attribution
-settings, CRM or store source fields, past tests.
+Clean table with platform and anchor outcomes, `paid-media-plan`,
+`budget-allocation`, GA4 attribution settings, CRM or store source
+fields, past tests.
 
 ## Steps
 1. **State the question.** "Where should the next AED 5,000 go" differs

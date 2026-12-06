@@ -16,7 +16,10 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
   late-evening orders on the next day.
 
 ## The calendar that distorts comparisons
-- Ramadan and Eid move about 10 to 11 days earlier each year: Ramadan
+- Ramadan and Eid dates come from the
+  [uae-market](../uae-market/SKILL.md) pack (moving calendar and 2027
+  planner), as forecasts until announced. They move about 10 to 11 days
+  earlier each year: Ramadan
   is expected about 8 February 2027, ten days before 18 February 2026
   [S53]; the 2027 date is a forecast [S53]. Eid al-Fitr 2027
   is forecast for 9 or 10 March and Eid al-Adha for 16 or 17 May
@@ -76,8 +79,9 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
 
 ## Data protection
 - The federal personal data law (Decree-Law 45 of 2021) took effect on
-  2 January 2022 [S41]; its executive regulations were still
-  unpublished as of January 2025 [S42]. Free zones keep separate
+  2 January 2022 [S41]. Its status, including the executive
+  regulations, is kept in the [compliance](../compliance/SKILL.md)
+  pack (data protection file), as at 25 November 2026. Free zones keep separate
   regimes [S44]. Healthcare data is under its own law [S41]. Rules for
   reports are in [personal data](frameworks/personal-data-reports.md).
 

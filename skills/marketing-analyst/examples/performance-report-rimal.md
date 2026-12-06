@@ -1,8 +1,15 @@
-# Example: weekly performance report for Rimal Roastery
+# Weekly performance analysis (`performance-report`)
 
-Fictional client. Artifact `performance-report`. Week Monday 23 November
-to Sunday 29 November 2026. Data pulled Monday 30 November, 08:00 GST.
-Baseline: the mean of the four preceding weeks (W44 to W47), same
+- Client: Rimal Roastery (fictional)
+- Version: v1, 2026-11-30
+- Author: `marketing-analyst`
+- Status: draft (no sign-off step); sent to the Performance Lead
+- Built from: `paid-report` v1, `social-report` v1, `lifecycle-report`
+  v1
+
+Week Monday 23 November to Sunday 29 November 2026. Data pulled Monday
+30 November, 08:00 GST. Baseline: the mean of the four preceding weeks
+(W44 to W47), same
 weekdays. Anchor source: Shopify net revenue.
 
 ## Verdict
@@ -66,10 +73,18 @@ Score = impact x confidence / effort in days.
 Spend note: the extra AED 1,000 this week sits within the sale plan;
 the Performance Lead should confirm or cap by Wednesday 2 December.
 
-## Caveats
+## Data caveats
 GA4 purchases are about 61% of Meta-claimed ones; consent-denied users
 are missing. COD returns not yet netted from revenue.
 
-## Next week
-Watch the post-sale rebound; revenue should fall back toward AED
-54,000; a fall below 47,400 would trigger the anomaly playbook.
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Watch the post-sale rebound (see below) | Analyst | 7 Dec |
+| Confirm or cap the 113% spend pace | Performance Lead | 2 Dec |
+
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `performance-lead` | Decide the Meta and retargeting actions | 2 Dec |
+| `account-manager` | Use the verdict in the weekly client call | 30 Nov |
