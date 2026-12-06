@@ -8,6 +8,7 @@ import { environmentFor, type Environment } from "./environment";
 type V3 = [number, number, number];
 export interface Instance {
   object: string;
+  name: string;
   position: V3;
   quaternion: [number, number, number, number];
   scale: number;
@@ -15,12 +16,17 @@ export interface Instance {
   velocity: V3;
   angular: V3;
 }
+/** name -> rows of [x, y, z, qx, qy, qz, qw], frames 0 .. frames + 1. */
+export type Tracks = Record<string, number[][]>;
+
 export interface Compiled {
   shot: Shot;
   frames: number;
   meshes: Record<string, { mesh: Mesh; hull: number[] }>;
   instances: Instance[];
   environment: Environment;
+  /** Objects that are not simulated: fixed, or turning at a set rate. */
+  kinematic: Tracks;
   /** Samples at frame -1 .. frames + 1 (index 0 is frame -1). */
   cameraPosition: V3[];
   lightPosition: V3[][];
@@ -97,10 +103,38 @@ function scatter(shot: Shot, r: () => number, extent: number): Instance[] {
         .map((v) => (v * Math.PI) / 180) as V3;
       const angular: V3 = sc ? [(r() - 0.5) * spin, (r() - 0.5) * spin,
         (r() - 0.5) * spin] : rad;
-      out.push({ object: o.id, position: p,
+      out.push({ object: o.id, name: `${o.id}.${String(i).padStart(3, "0")}`,
+        position: p,
         quaternion: sc ? quat(r) : eulerQuat(o.rotation), scale: s, color,
         velocity: [0, 0, 0], angular });
     }
+  }
+  return out;
+}
+
+function mulQ(a: number[], b: number[]): number[] {
+  const [ax, ay, az, aw] = a as [number, number, number, number];
+  const [bx, by, bz, bw] = b as [number, number, number, number];
+  return [aw * bx + ax * bw + ay * bz - az * by,
+    aw * by - ax * bz + ay * bw + az * bx,
+    aw * bz + ax * by - ay * bx + az * bw,
+    aw * bw - ax * bx - ay * by - az * bz];
+}
+
+function kinematic(shot: Shot, ins: Instance[], frames: number): Tracks {
+  const out: Tracks = {};
+  const mode = new Map(shot.objects.map((o) => [o.id, o.physics.mode]));
+  for (const i of ins) {
+    if (mode.get(i.object) === "dynamic") continue;
+    const w = Math.hypot(...i.angular);
+    const rows: number[][] = [];
+    for (let k = 0; k <= frames + 1; k++) {
+      const a = (w * k) / shot.canvas.fps / 2;
+      const ax = w ? i.angular.map((v) => (v / w) * Math.sin(a)) : [0, 0, 0];
+      const q = mulQ([ax[0]!, ax[1]!, ax[2]!, Math.cos(a)], i.quaternion);
+      rows.push([...i.position, ...q]);
+    }
+    out[i.name] = rows;
   }
   return out;
 }
@@ -135,7 +169,9 @@ export function compileShot(shot: Shot): Compiled {
         : l.position);
     });
   }
-  return { shot, frames, meshes, instances: scatter(shot, r, 5),
+  const instances = scatter(shot, r, 5);
+  return { shot, frames, meshes, instances,
+    kinematic: kinematic(shot, instances, frames),
     environment: environmentFor(shot),
     cameraPosition, lightPosition };
 }

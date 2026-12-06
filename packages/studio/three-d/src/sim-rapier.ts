@@ -1,10 +1,7 @@
 // Rigid-body simulation with Rapier (Apache-2.0, WebAssembly), run in
 // Node. The same WASM runs in a browser page; the result is the same.
 import RAPIER from "@dimforge/rapier3d-compat";
-import type { Compiled } from "./compile";
-
-/** name -> rows of [x, y, z, qx, qy, qz, qw] for frames 0 .. frames + 1. */
-export type Tracks = Record<string, number[][]>;
+import type { Compiled, Tracks } from "./compile";
 
 let ready: Promise<void> | undefined;
 const init = () => (ready ??= RAPIER.init());
@@ -41,11 +38,9 @@ export async function simulateRapier(c: Compiled): Promise<Tracks> {
   }
   const byId = new Map(shot.objects.map((o) => [o.id, o]));
   const bodies: { name: string; body: RAPIER.RigidBody }[] = [];
-  const counts: Record<string, number> = {};
   for (const ins of c.instances) {
     const o = byId.get(ins.object)!;
     if (o.physics.mode !== "dynamic") continue;
-    const n = (counts[ins.object] = (counts[ins.object] ?? -1) + 1);
     const [qx, qy, qz, qw] = ins.quaternion;
     const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic()
       .setTranslation(...ins.position).setRotation({ x: qx, y: qy, z: qz,
@@ -59,7 +54,7 @@ export async function simulateRapier(c: Compiled): Promise<Tracks> {
     world.createCollider(desc.setDensity(o.physics.density)
       .setFriction(o.physics.friction).setRestitution(o.physics.restitution)
       .setFrictionCombineRule(M).setRestitutionCombineRule(M), body);
-    bodies.push({ name: `${ins.object}.${String(n).padStart(3, "0")}`, body });
+    bodies.push({ name: ins.name, body });
   }
   const out: Tracks = Object.fromEntries(bodies.map((b) => [b.name, []]));
   const record = () => {

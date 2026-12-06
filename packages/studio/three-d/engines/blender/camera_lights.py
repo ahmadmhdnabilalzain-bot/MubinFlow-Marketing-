@@ -5,9 +5,11 @@ import bpy
 
 from scene_build import hex_linear, make_linear, yup
 
-# Calibrated so that a white diffuse card facing the light at its
-# target reads about `intensity` in linear light (see the research note).
-AREA_K = 0.0061
+# Measured with a white diffuse card 50 cm from the light, 64 samples:
+# the card then reads `intensity` in linear light (see the research
+# note). Sun: strength = intensity * pi.
+AREA_K = 10.93
+POINT_K = 39.5
 SENSOR = 24.0
 
 
@@ -63,13 +65,13 @@ def add_lights(job):
         if l["kind"] == "area":
             ld.shape = "SQUARE"
             ld.size = l["size"]
-            ld.energy = l["intensity"] * dist * dist * AREA_K * 3.1416
+            ld.energy = l["intensity"] * dist * dist * AREA_K
         elif l["kind"] == "directional":
             ld.energy = l["intensity"] * 3.1416
             ld.angle = math.radians(4)
         else:
             ld.shadow_soft_size = l["size"] / 10
-            ld.energy = l["intensity"] * dist * dist * AREA_K * 12.57
+            ld.energy = l["intensity"] * dist * dist * POINT_K
         ld.use_shadow = l["castShadow"]
         ob = bpy.data.objects.new("light%d" % i, ld)
         bpy.context.scene.collection.objects.link(ob)

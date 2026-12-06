@@ -103,7 +103,7 @@ def add_objects(job, texture_dir):
         meshes[o["id"]] = (me, o)
     for i, ins in enumerate(job["instances"]):
         me, o = meshes[ins["object"]]
-        ob = bpy.data.objects.new("%s.%03d" % (ins["object"], i), me)
+        ob = bpy.data.objects.new(ins["name"], me)
         bpy.context.scene.collection.objects.link(ob)
         ob.location = yup(ins["position"])
         q = ins["quaternion"]

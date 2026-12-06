@@ -51,9 +51,9 @@ export function beanMesh(length: number, crease: number): Mesh {
       let y = b * r * Math.cos(ph), z = c * r * Math.sin(ph);
       const taper = Math.sqrt(Math.max(0, 1 - (x / a) ** 2));
       const yc = 0.05 * a * Math.sin(2.3 * x / a);
-      const w = 0.16 * a;
+      const w = 0.13 * a;
       const g = Math.exp(-(((y - yc) / w) ** 2));
-      if (z > 0) z -= crease * 0.5 * c * taper * g;
+      if (z > 0) z -= crease * 0.75 * c * taper * g;
       y += 0.03 * a * Math.sin(1.7 * x / a) * r;
       m.positions.push(x, y, z);
       m.uvs.push(i / nu, j / nv);
@@ -156,7 +156,7 @@ export function canMesh(radius: number, height: number, bevel: number): Mesh {
     const side = A.part === 0 && B.part === 0 ? 0 : 1;
     for (let i = 0; i < seg; i++) {
       const p = k * n + i, q = (k + 1) * n + i;
-      parts[side]!.push(p, p + 1, q, p + 1, q + 1, q);
+      parts[side]!.push(p, q, p + 1, p + 1, q, q + 1);
     }
   }
   for (const part of [0, 1]) {

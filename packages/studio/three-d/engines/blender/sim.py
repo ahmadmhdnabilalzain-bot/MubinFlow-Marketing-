@@ -65,26 +65,23 @@ def simulate(job, bodies, surface, objs, walls=()):
     return dyn, track
 
 
-def bake_keys(dyn, track):
-    bpy.ops.rigidbody.world_remove()
+def rows_yup(dyn, track):
+    """Y-up rows [x, y, z, qx, qy, qz, qw] per frame, per body."""
+    out = {}
     for ob in dyn:
+        out[ob.name] = [[loc.x, loc.z, -loc.y, q.x, q.z, -q.y, q.w]
+                        for loc, q in track[ob.name]]
+    return out
+
+
+def key_tracks(rows, by_name):
+    """Linear keys from Y-up rows; row k is frame k + 1."""
+    for name, rs in rows.items():
+        ob = by_name[name]
         ob.rotation_mode = "QUATERNION"
-        for k, (loc, q) in enumerate(track[ob.name]):
-            ob.location, ob.rotation_quaternion = loc, q
+        for k, r in enumerate(rs):
+            ob.location = (r[0], -r[2], r[1])
+            ob.rotation_quaternion = (r[6], r[3], -r[5], r[4])
             ob.keyframe_insert("location", frame=k + 1)
             ob.keyframe_insert("rotation_quaternion", frame=k + 1)
         make_linear(ob)
-
-
-def export_track(dyn, track, path):
-    """Y-up positions and quaternions (x, y, z, w), per frame."""
-    out = {}
-    for ob in dyn:
-        rows = []
-        for loc, q in track[ob.name]:
-            p = (loc.x, loc.z, -loc.y)
-            rows.append([round(v, 5) for v in p] +
-                        [round(v, 5) for v in (q.x, q.z, -q.y, q.w)])
-        out[ob.name] = rows
-    with open(path, "w") as fh:
-        json.dump(out, fh)

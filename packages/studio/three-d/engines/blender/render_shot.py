@@ -80,10 +80,17 @@ def main():
     camera_lights.add_camera(job, sc.render.fps)
     camera_lights.add_lights(job)
     t0 = time.time()
-    dyn, track = sim.simulate(job, bodies, surface, objs, walls)
+    by_name = {o.name: o for obs in bodies.values() for o in obs}
+    if arg("--tracks"):
+        rows = json.load(open(arg("--tracks")))
+    else:
+        dyn, track = sim.simulate(job, bodies, surface, objs, walls)
+        rows = sim.rows_yup(dyn, track)
+        bpy.ops.rigidbody.world_remove()
     sim_s = time.time() - t0
-    sim.export_track(dyn, track, os.path.join(out, "trajectory.json"))
-    sim.bake_keys(dyn, track)
+    with open(os.path.join(out, "trajectory.json"), "w") as fh:
+        json.dump(rows, fh)
+    sim.key_tracks({**rows, **job["kinematic"]}, by_name)
     configure(job, arg("--engine", "cycles"))
     info = {"simSeconds": round(sim_s, 2), "frames": []}
     if "--no-render" not in sys.argv:
