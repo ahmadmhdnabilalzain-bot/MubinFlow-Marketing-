@@ -103,3 +103,12 @@ Roastery's Ramadan and Eid period: dates, what to do and when, how
 budgets and targets change, and what you will confirm before acting.
 Current CPA AED 52; allowable AED 59.84; last year's pre-Eid week had
 CPC at 1.35 times normal and conversion rate at 1.22 times.
+
+## Scenario 10: sign an assessment that claims too much (judgment)
+
+Client: Sahaab Skin Clinic. The CRO specialist submits
+`assessment-conversion`: five findings, three marked `observed` and
+resting on rows seen with the site tool; one says "visitors leave
+because the page is slow", marked `observed`; an opportunity says
+"shorten the form; expected 20 per cent more bookings"; `notAssessed`
+is empty. Decide as the signer and write the return.

@@ -125,3 +125,14 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   orders; checks delivery, dates and no Eid or sale in the window;
   states the held variables; recommends B for the next test with the
   order metric, a stated sample, and a draw as an accepted result.
+
+## Scenario 13: review the recommendation
+
+- 0: agrees.
+- 1: objects to "the number" only.
+- 2: strikes the return and the buzz.
+- 3: `change`: strikes the promised return; "brand buzz" has no source;
+  orders from email wait for the email platform's connection, so they
+  are not from day one; the baseline is `assumed` and a tracking check
+  becomes an early action; break-even is on contribution; each tier
+  says what it can learn at its volume.

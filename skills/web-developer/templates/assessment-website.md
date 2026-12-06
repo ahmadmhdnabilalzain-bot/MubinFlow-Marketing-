@@ -1,0 +1,58 @@
+# Template: assessment-website
+
+Artifact id `assessment-website`. Produced by the web developer, signed
+by the operations-manager; no reviewers. Needs only the signed
+`client-brief`. Written from outside: no access, no login. Body shape
+`MarketingAssessmentBody`. No number is promised as a result.
+
+```
+# The client's website, assessed from outside (`assessment-website`)
+
+- Client: <client name>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `web-developer`
+- Status: draft | in review | changes requested | signed off |
+  superseded
+- Built from: `client-brief` v<n>
+- Sign-off: `operations-manager`, <YYYY-MM-DD>
+
+## Looked at
+- <What, in words>. Where: <address or "intake">. How: seen | read |
+  given. When: <YYYY-MM-DD HH:MM>.
+
+How: `seen` with `site_look` (say desktop or mobile); `read` from a
+page or a search; `given` at intake. One line for each look, so the
+two views of one page are two lines.
+
+## Findings
+- F1 (observed, high): <one plain sentence>. Evidence: <the looked
+  line, the fact, the number>.
+
+At least three. Grade: observed (rests on a looked line), inferred
+(state the rule), assumed (few, never high alone). Weight: high,
+medium, low.
+
+## Opportunities
+- O1 (small, now): <what would be done>. Because: F1, F3. Effect: <in
+  words, no figure>. Needs: <the access or answer>.
+
+Effort: small, medium, large. Can start: now, after-connection,
+needs-client.
+
+## Not assessed
+- What could not be judged; why; what would let it be judged.
+
+## Do not
+- What you advise against, and why; or "None:" and the reason.
+
+## Top three
+- The opportunity ids, in order, at most three: the ones the client
+  would feel first.
+
+## Open items
+- <What is unresolved>. Owner: <agent id>. Due: <YYYY-MM-DD or ->.
+
+## Hand-off
+- `operations-manager`: sign, or return with reasons, by <YYYY-MM-DD>.
+- `account-manager`: take it into the recommendation, by <YYYY-MM-DD>.
+```

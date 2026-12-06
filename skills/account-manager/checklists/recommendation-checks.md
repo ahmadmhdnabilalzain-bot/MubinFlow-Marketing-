@@ -1,0 +1,27 @@
+# Checklist: agency-recommendation before it goes to the reviewers
+
+Run it yourself first. Each item passes or fails on evidence.
+
+- [ ] `builtFrom` lists the `client-brief`, the `research-dossier` and
+      all nine assessments, each signed, with versions.
+- [ ] `whatWeSaw` has nine rows, one for each discipline, each with the
+      maker and the version.
+- [ ] Each of the three things points to at least two finding ids, one
+      of them `observed`.
+- [ ] The diagnosis points to the dossier's findings and names one
+      cause.
+- [ ] Each programme action traces to an opportunity id and has an
+      owner who is an agent, a need from the client, a measure and a
+      `productToday`.
+- [ ] A `productToday` of `after-connection` names the connection;
+      `not-yet` is written out.
+- [ ] Each tier's pieces a week come from a `sizing` answer for its
+      sum, dated; no count is typed from memory.
+- [ ] Each tier holds different actions and leaves out something.
+- [ ] `measures` separates the first day from what waits for access.
+- [ ] `notDoing` has at least one thing the client may have wanted.
+- [ ] The ask is one choice with a date.
+- [ ] No promised result, rank, return, saving or date for one; no
+      claim of compliance or approval by a regulator.
+- [ ] Every word the client reads is plain; no agent id appears without
+      its role in words.

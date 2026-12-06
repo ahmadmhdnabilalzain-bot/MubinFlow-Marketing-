@@ -26,11 +26,11 @@ describe("the lifecycle data's conditions are all understood", () => {
       expect(n.holdsWhen, n.whenId).toBeDefined();
     }
   });
-  it("every rule is `plan`, `agent` or a list of real services", () => {
+  it("every rule is `plan`, `agent`, `client` or real services", () => {
     for (const n of needs) {
       const rule = n.holdsWhen!;
       if (typeof rule === "string") {
-        expect(["plan", "agent"], n.whenId).toContain(rule);
+        expect(["plan", "agent", "client"], n.whenId).toContain(rule);
       } else {
         expect(rule.length, n.whenId).toBeGreaterThan(0);
         for (const s of rule) {
@@ -81,7 +81,8 @@ describe("marketingConditions", () => {
   });
   it("ignores an id that is not in the data, and sorts what holds", () => {
     const all = held({ inScope: [...MarketingServiceId.options],
-      planIds: [...planned, "made-up"], declared: [...declared, "x"] });
+      planIds: [...planned, "made-up"], declared: [...declared, "x"],
+      clientFacts: ["client-writes-arabic", "made-up"] });
     expect(all).toEqual([...MARKETING_CONDITIONS.keys()].sort());
   });
   it("refuses an input that is not valid", () => {

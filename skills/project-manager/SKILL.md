@@ -139,9 +139,9 @@ to the client. You report to the Operations Manager, who signs off the
   launch and a change request.
 
 - [Plan review](checklists/plan-review.md): read before issuing a plan.
-- [Pre-delivery gate](checklists/pre-delivery-gate.md): read when
-  running the gate.
+- [Pre-delivery gate](checklists/pre-delivery-gate.md): read to run the gate.
 - [Go-live](checklists/go-live.md): read on launch day.
+- [Recommendation review](checklists/review-recommendation.md): read to review.
 
 - [UAE](uae.md): read for weekend, holidays, Ramadan, summer and
   permit lead times in schedules.

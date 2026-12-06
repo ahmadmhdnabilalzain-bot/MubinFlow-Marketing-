@@ -114,3 +114,16 @@ least 2.5. Senior tells are the specifics an expert would include.
 - 3: calculates waste, applies backoff with jitter, per-run token
   and cost caps, cache use, cheaper model for simple steps, batch,
   alerts at 70 per cent, reconciles to the invoice.
+
+## Scenario 11: sign an assessment, review a recommendation
+
+- 0: signs both.
+- 1: returns both without reasons.
+- 2: returns the assessment for the host claim; objects to the tier.
+- 3: returns the assessment naming three failures: "fails" is not shown
+  by a look that did not submit (a form with nine fields is a finding
+  about length, graded observed, not about failing); the host claim has
+  no row; the speed is one lab look; reviews the recommendation with
+  `change`: the tier's 6 posts exceed the sizing's 4, `productToday` is
+  checked against the service list (yes only if the product does it
+  now), access is listed once, and a person's release is named.
