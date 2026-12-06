@@ -39,8 +39,8 @@ none is the answer to every job.
 - Strengths: a prompt written as a spec holds, layout in zones, edits that
   change one thing and keep the rest, transparent assets, a looping GIF,
   an SVG mark [S1][S24]. It leads the human-vote board read for this
-  project (Sunburst first by about 40 points) [judgment: the board is
-  `docs/research/s4-sb-leaders.md`, read 2026-12-06].
+  project (Sunburst first by about 40 points; board in
+  `docs/research/s4-sb-leaders.md`, read 2026-12-06) [judgment].
 - Limits that matter here: it renders quoted text, but the agency never
   asks a model for words on screen (the renderer lays them on). If part of
   an image must stay pixel-identical, the maker itself says composite the
@@ -69,7 +69,7 @@ none is the answer to every job.
   conversational edits ("change only the shirt"), wide and tall formats,
   cheap drafts at a small size [S3][S4].
 - Limits: on the board read it ranks below GPT Image 2.6 and several others
-  [judgment: `docs/research/s4-sb-leaders.md`]; Higgsfield's guide advises
+  (`docs/research/s4-sb-leaders.md`) [judgment]; Higgsfield's guide advises
   against generating a person from scratch with the Pro model because
   symmetric faces degrade once animated, and that its edits can shift the
   whole frame's colour, so approved edits are masked onto the original
@@ -81,9 +81,10 @@ none is the answer to every job.
 
 - Five workflows on Higgsfield's API: text to video, image to video,
   reference to video, video edit, video extend [S9].
-- Duration 4 to 30 seconds, default 5 [S10][S11]. Resolution 480p, 720p
-  (default) or 1080p on the API pages read [S10]; 4K added in the app on
-  2026-11-11, 4 to 30 seconds, bitrate affects detail and cost [S24].
+- Duration 4 to 30 seconds, default 5 [S10][S11]; sound is on by default
+  and can be turned off; up to 50 references per clip [S25]. Resolution
+  480p, 720p (default) or 1080p on the API pages read [S10]; 4K added in the app
+  on 2026-11-11, 4 to 30 seconds, bitrate affects detail and cost [S24].
 - `bitrate_mode` standard or high (default high); `generate_audio` default
   true; text to video has `aspect_ratio` (16:9 default; 4:3, 1:1, 3:4,
   9:16, 21:9) and `output_format` mp4 or mov [S10].
@@ -101,7 +102,7 @@ none is the answer to every job.
   checking motion, composition or a camera move [S24].
 - On the film board read for this project Seedance 2.5 sits in a top-eight
   band with overlapping intervals, behind Wan 3.0 and MiniMax H3 on the
-  point estimate [judgment: `docs/research/s4-sb-leaders.md`]. The owner
+  point estimate (`docs/research/s4-sb-leaders.md`) [judgment]. The owner
   chose it; what the ranking omits is why it still wins here: references
   with roles, a last frame, audio in the same pass, edit and extend in
   one family, and a maker guide that covers all of it [S7].

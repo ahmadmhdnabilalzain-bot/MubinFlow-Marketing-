@@ -15,7 +15,7 @@ The script from `copy-deliverable` (final, per language), the
 `arabic-brand-sheet` for Arabic, the voice decision of `sound-designer`
 where one exists, consent on file for any real face or voice, the
 `production-plan` row. Voice craft for Arabic and English:
-[voice-arabic](../../media-generation/voice-arabic.md).
+`voice-arabic` in [media-generation](../../media-generation/SKILL.md).
 
 ## Steps
 

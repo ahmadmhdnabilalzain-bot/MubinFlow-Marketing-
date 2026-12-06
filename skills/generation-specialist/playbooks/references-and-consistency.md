@@ -13,7 +13,7 @@ The client's own pictures (the product from several sides), the accepted
 anchor assets, `brand-guidelines`, the `production-plan`. Roles:
 [reference roles](../frameworks/reference-roles.md). The existing rule that
 a wrong shape, label or colour is a failed attempt, however good the rest:
-[product fidelity](../../media-generation/product-fidelity.md).
+product fidelity in [media-generation](../../media-generation/SKILL.md).
 
 ## Steps
 
