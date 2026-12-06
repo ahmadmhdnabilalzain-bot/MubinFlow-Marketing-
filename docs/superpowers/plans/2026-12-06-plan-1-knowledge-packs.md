@@ -73,7 +73,7 @@ Role packs:
 - `copywriter`: merged (reviewed at b9306af, fixed at 6169512)
 - `graphic-designer`: merged (reviewed at 4142242, aligned at 558dbd4)
 - `social-media-manager`: merged (reviewed at 529f656, fixed at bf91a25)
-- `performance-lead`: merged (reviewed at 35344a1, fixed at f85032f)
+- `performance-lead`: merged (reviewed at 35344a1, aligned at d2e4fdd)
 - `ppc-specialist`: merged (reviewed at 8f7c150, aligned at 6d0b695)
 - `cro-specialist`: merged (reviewed at 3a9f1b5, fixed at 27862c3)
 - `crm-email-specialist`: merged (reviewed at 17a9718, fixed at f46e0c9)
