@@ -9,7 +9,8 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: daily spend up to twice the average daily budget; monthly limit 30.4 times
+- supports: daily spend up to twice the average daily budget;
+  monthly limit 30.4 times the average daily budget
 
 ## S2
 - title: About daily budgets
@@ -27,7 +28,8 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: learning phase exit near 50 results in the week after a significant edit
+- supports: learning phase exit near 50 results in the week
+  after a significant edit
 
 ## S4
 - title: About Smart Bidding
