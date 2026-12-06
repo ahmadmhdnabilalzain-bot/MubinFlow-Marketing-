@@ -10,8 +10,6 @@
   dispatcher's job log pulled 2026-04-04
 - Reviews: `managing-director`: agree, 2026-04-06
 - Sign-off: `account-manager`, 2026-04-07
-- Release: Not known: who and when, set when the Account Manager prepares
-  it; level 1
 
 ## Executive summary
 - Result against goal: 452 booked jobs in March against 600 a month by
@@ -83,8 +81,7 @@ is outside this report and there is no rebate or mark-up.
    - So what: Al Ain's profile shows 4.1 stars from 73 reviews against
      4.6 from 540; the cause is probable (weaker trust signals).
    - Now what: Mariam (dispatcher) starts review requests in Al Ain on
-     2026-04-14; `marketing-analyst` judges Al Ain jobs per dirham on
-     2026-06-09 (8 weeks).
+     2026-04-14.
    - Evidence: the city split from the dispatcher's log.
 
 ## Learnings and tests
@@ -120,9 +117,9 @@ decides.
   date only.
 
 ## Appendix
-- Metric definitions: booked job = a job in the dispatcher's log with a
-  date; blended cost = media spend over all booked jobs; the measurement
-  pack holds the KPI definitions.
+- Definitions: booked job = a job in the dispatcher's log with a date;
+  blended cost = media spend over all booked jobs; other KPI definitions
+  live in the shared measurement pack (KPI files).
 - Sources: dispatcher's job log, pulled 2026-04-04; Google Ads, pulled
   2026-04-04; GA4, pulled 2026-04-04.
 - Known gaps: walk-in and referral source is entered by the dispatcher;
@@ -136,6 +133,7 @@ decides.
 |---|---|---|
 | Client decision on Al Ain reviews | Khalid (owner) | 2026-04-14 |
 | Contracts column in the job log | Mariam (dispatcher) | 2026-04-15 |
+| Judge Al Ain jobs per dirham (8 weeks) | `marketing-analyst` | 2026-06-09 |
 | Answer: why paid cost is AED 82.2 | `marketing-analyst` | 2026-04-06 |
 
 ## Hand-off
