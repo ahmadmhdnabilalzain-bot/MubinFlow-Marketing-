@@ -8,8 +8,8 @@ target, or when volume and quality pull apart.
 ## What published benchmarks are
 
 - Unbounce: median landing page conversion 6.6% across industries,
-  from about 41,000 pages and 464 million visitors, all Unbounce
-  customers; the page itself notes that "conversion" differs by page
+  from about 41,000 pages and 57 million conversions, Q4 2024 data
+  and all Unbounce customers; the page itself notes that "conversion" differs by page
   and industry [S58]. Tier X.
 - LocaliQ: Google Ads average conversion rate 8.18% (leads divided by
   clicks), industries from 2.64% (finance and insurance) to 16.22%

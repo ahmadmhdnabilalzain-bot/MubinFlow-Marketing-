@@ -68,8 +68,8 @@ three arms; multiply the visitors accordingly.
 
 Checking daily and stopping at the first significant reading raises
 false positives. Miller's simulation: stopping at the first 5%
-reading over up to 150 looks gave a 26.1% false positive rate when
-there was no true effect [S19]. Choose one of:
+reading, or stopping after 150 observations, gave a 26.1% false
+positive rate when there was no true effect [S19]. Choose one of:
 
 - Fixed horizon: decide n and end date in the plan; read once.
 - Sequential method built into the tool, with its limits understood:
@@ -88,8 +88,10 @@ Compare the observed visitor split with the planned split using a
 chi-square test, not the eye. SRM means the gap is statistically
 significant, and it invalidates the readout [S21].
 
-- Thresholds in use: Microsoft p below 0.0005 [S21]; GrowthBook
-  warns below 0.001 [S22]; Statsig uses a chi-squared test [S23].
+- Thresholds in use: GrowthBook warns below 0.001 [S22]; Statsig
+  uses a chi-squared test [S23]; Microsoft's team recommends a
+  chi-square test and a conservative cut-off [S21] (its exact figure
+  could not be read on 2026-12-06, so it is not quoted).
   Our rule [judgment]: investigate at p below 0.001 and do not read
   the result until the cause is found.
 - About 6% of Microsoft tests had an SRM [S21], so expect it.
