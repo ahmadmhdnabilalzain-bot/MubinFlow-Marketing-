@@ -1787,3 +1787,24 @@ The owner's words are in
   what the leaders post and what this is that they do not (4ao).
 - **How their pages are read** waits on scout SG and the owner's
   decision on tools the platforms do not allow (4aw).
+
+### 4ay. Film is judged by watching and hearing it whole (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-44.md`.
+
+- **The rule.** Whoever studies a rival's film, or judges ours,
+  watches the whole film with its sound, cuts and effects. Still
+  frames are not enough.
+- **What the lead found.** The product's viewer is shown sampled
+  frames and cannot hear; the agents' own model takes pictures,
+  not film or sound. This is why every film is held for a person
+  today and why "nobody has heard" the sound.
+- **The lead's call.** A second viewer is built on a model that
+  takes film with its sound whole, behind the same Viewer port
+  and the same questions (`docs/briefs/
+  s4-wa-a-viewer-that-watches-and-hears.md`), with the model a
+  setting (4ar), and a function to describe a film that is not
+  ours for the study of rivals. The frames viewer stays as a
+  second opinion. Nothing is bought in the unit; using it needs
+  the provider account the owner has been asked about.
