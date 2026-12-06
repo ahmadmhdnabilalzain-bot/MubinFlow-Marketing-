@@ -27,6 +27,21 @@ Core items:
 - Legal: terms, privacy notice, licence numbers shown on the site.
 - Past reports and ads: what ran, what it cost, what it produced.
 
+## Thresholds and lead times
+
+- Logo: vector master required. Raster only: redraw takes 2 to 4
+  working days at the designer's rate [judgment].
+- Photos: at least 2,000 pixels on the long side for web and 3,000
+  for print; under 1,200 pixels is unusable for ads [judgment]. A
+  new shoot needs 2 to 3 weeks to book and deliver [judgment].
+- Video: 1080 pixels or higher, vertical for social; captions 1 week.
+- Brand guide missing: 2 to 3 weeks via the creative director.
+- Arabic fonts: confirm a licence that covers web, app and print and
+  Arabic glyph support before design starts; a desktop-only licence
+  does not cover a website or ads. Ask who bought it and when.
+- Model releases and doctor or staff consent: obtain before use; a
+  gap blocks publishing, not planning.
+
 ## Quality checks
 
 - Open three files at full size; check blur, watermarks, stock

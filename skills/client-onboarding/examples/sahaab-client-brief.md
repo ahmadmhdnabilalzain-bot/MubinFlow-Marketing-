@@ -63,7 +63,8 @@ patient AED 4,200 (S).
 
 Consultations, laser hair removal, acne and pigmentation programmes,
 injectables (S). Bookings by phone and WhatsApp; no CRM (S). Two staff
-answer; hours 10 am to 9 pm, Saturday to Thursday (S). Last five
+answer; opening hours assumed 10 am to 9 pm, Saturday to Thursday (A;
+to confirm). Last five
 WhatsApp enquiries: replies took from 25 minutes to 5 hours (O).
 
 ## 8. Brand and assets

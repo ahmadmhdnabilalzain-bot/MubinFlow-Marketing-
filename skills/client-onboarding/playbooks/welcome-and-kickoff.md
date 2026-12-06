@@ -6,6 +6,11 @@ brief draft, access checklist. Output: Parts A and B of the `onboarding-pack`
 
 ## The welcome sequence
 
+0. Read `proposal`: scope list, fee, term. Check each against the
+   brief's service lines and budget; list any difference for the
+   account manager before anything is sent. Done when the list is
+   empty or sent.
+
 1. Day 0, within four working hours of confirmation: draft the welcome
    message; send it once the account manager releases it. It goes
    from the account manager's name with the onboarding agent copied.
@@ -51,11 +56,21 @@ Send minutes within four working hours. Done when the client replies
 
 ## Relationship norms
 
-Open with a few minutes of personal conversation; an agenda-first
-start can read as cold. Greet senior people first. Allow the decider
-to speak first on goals. Do not push for a decision in the first
-meeting on something the family or board must discuss; get the next
-meeting date instead [judgment]. See `uae.md`.
+- Greet the most senior client person first, by title and the name
+  they use ("Dr Reem", "Khalid"); in Arabic open with "السلام عليكم"
+  (peace be upon you) and let them lead the greeting.
+- Spend the first five minutes on personal conversation (family,
+  travel, the business) before the agenda; do not start with it.
+- Let the decider speak first on goals; ask juniors second.
+- Do not book kickoff or approvals on Friday between about 12:00 and
+  14:00 Gulf time, the Friday prayer period; do not book at iftar in
+  Ramadan [judgment].
+- Do not push for a decision on something the family or board must
+  discuss; get the date of the next conversation instead.
+- Follow up the same day by phone or voice note for senior contacts,
+  then confirm in writing; decisions live in email [judgment].
+- Keep a gift or hospitality offer modest and note it for the account
+  manager. See `uae.md`.
 
 ## Decision points
 

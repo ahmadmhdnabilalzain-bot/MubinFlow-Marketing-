@@ -65,18 +65,24 @@ or counsel before acting.
   first call, politely: "who else will want to see this before we
   start?" and record the answer as the approver chain.
 - First meetings carry relationship weight: allow time for personal
-  conversation; follow up in person or by call after a written
-  proposal where possible [judgment].
+  conversation; follow a written proposal with a call or a visit
+  [judgment]. Address the most senior person first, by title and
+  family or given name as they introduce themselves; see the kickoff
+  playbook for the greeting and the follow-up channel.
 
 ## Calendar and hours
 
 - The federal government weekend is Saturday and Sunday with Friday
-  a half day [S46]. Many private firms keep other patterns; ask the
+  a half day; the source is the Dubai government's decision, not the
+  federal text [S46]. Many private firms keep other patterns; ask the
   client's working days and Friday hours and record them.
 - In Ramadan the private-sector working day is reduced by two
   hours [S43]. Schedule kickoff before midday or after iftar if the
-  client works evenings; avoid the iftar hour. Check the dates each
-  year; they were not researched for 2027 [unverified].
+  client works evenings; avoid the iftar hour. Expected 2027 dates
+  from astronomical calculation, not an opened official page: Ramadan
+  from about 8 February, Eid al-Fitr about 10 March, Eid al-Adha about
+  16 May; moon sighting can move each by a day [unverified]. Confirm
+  against the annual MOHRE announcement.
 - Eid holidays shift by moon sighting; schedule approvals with a
   buffer of two working days either side [judgment].
 - Sector peaks drive the baseline window (air conditioning April to

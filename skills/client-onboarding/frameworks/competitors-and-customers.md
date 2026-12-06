@@ -20,6 +20,20 @@ Done when each has at least one observed fact, not only opinion.
 Ask: "Who do customers compare you with?", "Who did you last lose a
 customer to?", "Who would you copy and who would you never copy?"
 
+## Method: finding who really competes
+
+1. Pick five head terms customers use (the service plus the area), in
+   Arabic and in English: ten searches in all.
+2. For each, record the top three organic results and the top three
+   map-pack names, with the date and the location used.
+3. Check each name in the Meta Ad Library for active ads: record the
+   count of active ads and the date of the newest ad.
+4. Rank by how many of the ten searches a name appears in. Names in
+   four or more are direct competitors whatever the client says.
+5. Compare with the client's own three and note differences.
+Done when each competitor has searches, map rank and ad count with
+dates.
+
 ## The ideal customer
 
 Capture in the client's words, then test against their records:

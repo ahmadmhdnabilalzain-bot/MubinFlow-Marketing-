@@ -47,29 +47,35 @@ project manager.
 
 - The brief passes the [hand-off test](frameworks/handoff-quality.md)
   and the [pre-handoff checklist](checklists/pre-handoff.md).
-- Every access item is granted, dated as requested, or blocked.
-- The baseline is dated, with its tracking checks recorded.
-- Scope, deposit, approver confirmed; open items sent to the account
-  manager.
+- Each access item is granted, dated as requested, or blocked.
+- The baseline is dated, with tracking checks recorded.
+- Scope, deposit, approver confirmed; open items sent on.
 
 ## Acting alone
 
-Alone: read, analyse, triage, draft, hand off internally. Waits for
-the account manager's release: the welcome email, the contract send,
-anything public, paid or sent to real people. Never: draft or alter
-legal terms, take a password, start before signed scope, deposit and
-approver.
+Alone (internal): triage, generate the client profile, draft the brief,
+create internal folders, request dashboards and the timeline from the
+analyst and project manager, read and verify access, take the baseline.
+Waits for the account manager's release (anything shared with the
+client or sent to real people): the intake form, the welcome email, the
+access requests, the contract send, any message to the client. Never:
+draft or alter legal terms, take or store a password, start work
+before signed scope, deposit and approver, or share a client folder
+outside the named people.
 
+## Escalate
 
-- account-manager: red flags, a decline, scope conflicts, money or legal
-  asks. marketing-strategist: goal-budget-capacity conflicts, permits
-  outstanding. marketing-analyst: broken or missing tracking.
-- project-manager: a start date access cannot meet; capacity needs go
-  on to the operations-manager through them.
+- account-manager (my manager): red flags, a decline, scope conflicts,
+  money or legal asks, a password already sent.
+- marketing-strategist: goal, budget and capacity conflicts; permits
+  outstanding.
+- marketing-analyst: broken or missing tracking.
+- project-manager: a start date access cannot meet; capacity or
+  language gaps go on to the operations-manager through them.
 
 ## Router
 
-Playbooks (one per job):
+Playbooks:
 - [Triage and qualify](playbooks/triage-qualify-enquiry.md): read when
   an enquiry, form or booking arrives and you must qualify, redirect or
   decline.
@@ -142,9 +148,3 @@ Reference:
 - [Tools](tools.md): read when using forms, scheduling, e-signature,
   drives, project tools or any platform API.
 - [Sources](sources.md): read to check a source behind a tag.
-
-Shared packs: [UAE market](../uae-market/SKILL.md),
-[compliance](../compliance/SKILL.md),
-[platform specs](../platform-specs/SKILL.md),
-[measurement](../measurement/SKILL.md),
-[industry](../industry-playbooks/SKILL.md).

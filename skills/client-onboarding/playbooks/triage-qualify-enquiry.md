@@ -9,6 +9,9 @@ prospect (site, profiles, reviews); the agency's service list.
 
 ## Steps
 
+0. When a `proposal` exists, read its scope list, fee and term and
+   check them against what the enquiry asked for. Done when each
+   difference is noted for the account manager.
 1. Log the enquiry: date, source, contact, company, what they asked
    for in their words. Done when the record has no empty field you
    could fill by looking.

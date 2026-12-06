@@ -22,8 +22,9 @@ which a decision is made.
 
 Budget feasibility: results needed to leave learning, times the cost
 per result, gives the minimum monthly budget for one campaign.
-Example: 50 events a week at AED 40 each is AED 2,000 a week, about
-AED 8,700 a month, for one Meta optimisation target [judgment]. If
+Example: 50 events a week at AED 40 each is AED 2,000 a week; times
+4.3 weeks is AED 8,600 a month for one Meta optimisation target
+[judgment]. If
 the budget cannot fund that, say so and consolidate to fewer
 campaigns or a higher-volume event (a lead rather than a sale).
 
