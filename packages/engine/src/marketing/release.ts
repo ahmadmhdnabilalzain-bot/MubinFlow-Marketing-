@@ -6,6 +6,7 @@ import {
   MarketingAgentId,
   MarketingNeverId,
   MarketingPlatformId,
+  MarketingStandingRelease as StandingRecord,
   MarketingStandingUsage,
   Money,
   text,
@@ -15,6 +16,8 @@ import type {
   MarketingReleasePerson,
   MarketingStandingRelease,
 } from "@payroll/contract";
+import { marketingSpendCheck } from "./spend";
+import type { MarketingSpendFacts } from "./spend";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 import { MARKETING_FIT_CODES, marketingRecordFits } from "./standing-cover";
@@ -33,6 +36,8 @@ export const MARKETING_RELEASE_CODES = [
   "arabic-check",
   "total-not-enforced",
   "needs-person",
+  "policy-fault",
+  "above-budget",
   ...MARKETING_FIT_CODES,
 ] as const;
 /** A reason an action needs a person or is not the agent's. */
@@ -54,6 +59,7 @@ export type MarketingActionRequest = {
   usage?: MarketingStandingUsage;
   holds?: readonly MarketingPlatformId[];
   totalEnforced?: boolean;
+  spend?: MarketingSpendFacts;
   arabic?: boolean;
   arabicCheck?: boolean;
   clientReleasedPiece?: boolean;
@@ -73,25 +79,6 @@ export type MarketingActionDecision =
   | MarketingActionRefusal;
 
 const Level = z.union([z.literal(0), z.literal(1), z.literal(2)]);
-const RecordLevel = z.union([z.literal(1), z.literal(2)]);
-
-/** The parts of a standing-release record the rules read. */
-const RecordShape = z.object({
-  id: text(1, 80),
-  kind: z.string(),
-  client: text(1, 120),
-  owner: z.string(),
-  status: z.enum(["active", "ended", "revoked"]),
-  start: IsoDate,
-  end: IsoDate,
-  level: RecordLevel,
-  states: z.record(z.string(), z.string()).optional(),
-  limits: z.object({
-    budgetCap: Money.optional(),
-    perActionCap: Money.optional(),
-    perDay: z.number().int().min(1).optional(),
-  }).optional(),
-});
 
 const RequestShape = z.object({
   action: z.string(),
@@ -100,7 +87,7 @@ const RequestShape = z.object({
   level: Level,
   today: IsoDate,
   amount: Money.optional(),
-  record: RecordShape.optional(),
+  record: StandingRecord.optional(),
   flags: z.array(MarketingNeverId),
   platform: MarketingPlatformId.optional(),
   item: text(1, 200).optional(),
@@ -108,6 +95,7 @@ const RequestShape = z.object({
   usage: MarketingStandingUsage.optional(),
   holds: z.array(MarketingPlatformId).optional(),
   totalEnforced: z.boolean().optional(),
+  spend: z.unknown().optional(),
   arabic: z.boolean().optional(),
   arabicCheck: z.boolean().optional(),
   clientReleasedPiece: z.boolean().optional(),
@@ -124,6 +112,7 @@ const PERSON_CODES: readonly MarketingReleaseCode[] = [
   "needs-person", "no-record", "record-wrong-kind", "record-wrong-client",
   "record-wrong-owner", "record-not-active", "record-out-of-dates",
   "record-level-too-high", "record-wrong-platform", "record-wrong-item",
+  "record-states-nothing",
 ];
 
 /** True when a person's release can answer a refusal with this code. */
@@ -134,11 +123,9 @@ export function marketingAsksPerson(code: MarketingReleaseCode): boolean {
 const classPerson = (c: MarketingActionClass): MarketingReleasePerson =>
   c.person ?? "client";
 
-function ask(code: MarketingReleaseCode, message: string,
-  persons: readonly MarketingReleasePerson[],
-  source: MarketingPersonSource): Refusal {
-  return { ...no(code, message), persons, source };
-}
+/** One reason an action needs a person, and which person. */
+type Reason = { code: MarketingReleaseCode; person: MarketingReleasePerson;
+  source: MarketingPersonSource; message: string };
 
 function cellOf(c: MarketingActionClass, level: 0 | 1 | 2) {
   return level === 0 ? c.level0 : level === 1 ? c.level1 : c.level2;
@@ -147,84 +134,116 @@ function cellOf(c: MarketingActionClass, level: 0 | 1 | 2) {
 const isReply = (c: MarketingActionClass) =>
   (c.kind === "public" || c.kind === "live-change")
   && /reply|moderate/.test(c.id);
+const HARD = ["public", "paid", "sent-to-people", "live-change"];
+const OUTWARD = ["public", "paid"];
 
-function flagRefusal(c: MarketingActionClass, r: Request): Refusal | null {
-  const persons: MarketingReleasePerson[] = [];
+/** Every reason, flag, hold, Arabic rule, cell, total, that asks. */
+function reasons(c: MarketingActionClass, r: Request, cell: string):
+  Reason[] {
+  const out: Reason[] = [];
+  const add = (code: MarketingReleaseCode, person: MarketingReleasePerson,
+    source: MarketingPersonSource, message: string) =>
+    out.push({ code, person, source, message });
   for (const f of r.flags) {
-    const p = MARKETING_NEVER.find((n) => n.id === f)?.person ?? "no-one";
-    if (p === "no-one") {
-      return no("never-automatic", `${f} is never done, by anyone.`);
+    const p = MARKETING_NEVER.find((n) => n.id === f)?.person;
+    if (p === "client" || p === "operator") {
+      add("flagged", p, "never", `A person decides: ${f}.`);
     }
-    if (!persons.includes(p)) persons.push(p);
   }
-  if (persons.length > 0) {
-    return ask("flagged", `A person decides: ${r.flags.join(", ")}.`,
-      persons, "never");
-  }
-  if (c.kind === "public" && r.platform !== undefined
+  if (OUTWARD.includes(c.kind) && r.platform !== undefined
     && r.holds?.includes(r.platform)) {
-    return ask("platform-hold", "The platform asks the holder to confirm.",
-      [classPerson(c)], "platform");
+    add("platform-hold", classPerson(c), "platform",
+      "The platform asks the holder to confirm.");
   }
-  return null;
+  if (OUTWARD.includes(c.kind) && r.arabic === true
+    && r.arabicCheck !== false && r.clientReleasedPiece !== true) {
+    add("arabic-check", "client", "arabic",
+      "The client sees a piece with Arabic first.");
+  }
+  if (c.kind === "paid" && cell === "standing" && r.totalEnforced !== true) {
+    add("total-not-enforced", "client", "class",
+      "A paid action here asks the client: the total is not enforced.");
+  }
+  if (cell === "person") {
+    add("needs-person", classPerson(c), "class",
+      "A person releases this at this level.");
+  }
+  return out;
 }
 
-function arabicRefusal(c: MarketingActionClass, r: Request): Refusal | null {
-  const outward = c.kind === "public" || c.kind === "paid";
-  if (!outward || r.arabic !== true || r.arabicCheck === false
-    || r.clientReleasedPiece === true) return null;
-  return ask("arabic-check", "The client sees a piece with Arabic first.",
-    ["client"], "arabic");
-}
-
-function standing(c: MarketingActionClass, r: Request): Refusal | null {
-  if (c.kind === "paid" && r.totalEnforced !== true) {
-    return ask("total-not-enforced",
-      "A paid action here asks the client: the total is not enforced.",
-      [classPerson(c)], "class");
-  }
-  const bad = marketingRecordFits({ cls: c, ...r, record: r.record });
-  if (!bad) return null;
-  return marketingAsksPerson(bad.code)
-    ? { ...bad, persons: [classPerson(c)], source: "class" } : bad;
+function asking(list: Reason[]): Refusal {
+  const persons = [...new Set(list.map((x) => x.person))];
+  return { ...marketingRefuse(list[0]!.code, list[0]!.message), persons,
+    source: list[0]!.source };
 }
 
 function gates(c: MarketingActionClass, r: Request): Refusal | null {
+  const no = (code: MarketingReleaseCode, m: string) =>
+    marketingRefuse(code, m);
   if (!c.inProduct) {
     return no("not-in-product", "This class of action is not in the product.");
   }
   if (c.owner !== "all" && c.owner !== r.agent) {
     return no("not-owner", "The action is another role's.");
   }
-  return null;
+  if (c.kind === "protective") return null;
+  if (HARD.includes(c.kind) && [c.level0, c.level1, c.level2]
+    .includes("alone")) {
+    return no("policy-fault", "A class of this kind is never alone.");
+  }
+  const outward = OUTWARD.includes(c.kind);
+  if ((outward && (r.arabic === undefined || r.holds === undefined))
+    || (c.kind === "paid" && r.spend === undefined)) {
+    return no("invalid-request", "The request leaves out a fact it needs.");
+  }
+  if (r.flags.some((f) => MARKETING_NEVER.find((n) => n.id === f)
+    ?.person === "no-one")) {
+    return no("never-automatic", "A flag raised is never done, by anyone.");
+  }
+  return isReply(c) && r.replies !== "agents"
+    ? no("replies-not-agents", "The client handles replies.") : null;
 }
 
-/** Decides who may take an outward action: the agent, or a person. */
+function standing(c: MarketingActionClass, r: Request): Refusal | null {
+  const bad = marketingRecordFits({ cls: c, ...r, record: r.record });
+  if (bad) {
+    return marketingAsksPerson(bad.code)
+      ? { ...bad, persons: [classPerson(c)], source: "class" } : bad;
+  }
+  if (c.kind !== "paid") return null;
+  const spend = marketingSpendCheck({ ...r.spend as MarketingSpendFacts,
+    amount: r.amount ?? "0.00" });
+  return spend.ok ? null : marketingRefuse("above-budget", spend.message);
+}
+
+/** Decides who may take an outward action: the agent, or a person.
+ *
+ * The persons an action needs are the union of every reason that asks
+ * for one (each flag's person, a platform hold, the Arabic rule, a
+ * person cell, an unenforced total); a release carries it out only
+ * when each of those persons has released it. A reply class is
+ * refused outright, whatever a person says, while the client handles
+ * replies. A paid action also passes the spend check against the
+ * period's boosting budget and what is committed (`spend`, required
+ * for a paid class). Judge one action at a time: the host writes the
+ * usage of the record before judging the next, or uses the batch
+ * functions, which do so. */
 export function marketingDecideAction(
   input: MarketingActionRequest,
 ): MarketingActionDecision {
   const parsed = RequestShape.safeParse(input);
   if (!parsed.success) {
-    return no("invalid-request", "The request is not valid.");
+    return marketingRefuse("invalid-request", "The request is not valid.");
   }
   const r = parsed.data;
   const c = MARKETING_ACTION_CLASSES.find((x) => x.id === r.action);
-  if (!c) return no("unknown-class", "No such class of action exists.");
+  if (!c) return marketingRefuse("unknown-class", "No such class exists.");
   const early = gates(c, r);
   if (early) return early;
   if (c.kind === "protective") return { ok: true, basis: "protective" };
-  const flag = flagRefusal(c, r);
-  if (flag) return flag;
-  if (isReply(c) && r.replies !== "agents") {
-    return no("replies-not-agents", "The client handles replies.");
-  }
-  const arabic = arabicRefusal(c, r);
-  if (arabic) return arabic;
   const cell = cellOf(c, r.level);
+  const why = reasons(c, r, cell);
+  if (why.length > 0) return asking(why);
   if (cell === "alone") return { ok: true, basis: "alone" };
-  if (cell === "person") {
-    return ask("needs-person", "A person releases this at this level.",
-      [classPerson(c)], "class");
-  }
   return standing(c, r) ?? { ok: true, basis: "standing" };
 }

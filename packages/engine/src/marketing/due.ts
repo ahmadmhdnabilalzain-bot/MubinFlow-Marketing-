@@ -4,10 +4,18 @@ import {
   MarketingClientId,
   MarketingConnectionState,
   MarketingPlatformId,
+  MarketingStandingUsage,
+  Money,
   Timestamp,
 } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
+import {
+  marketingFils,
+  marketingMoneyOf,
+  marketingSpendCheck,
+} from "./spend";
+import type { MarketingSpendFacts } from "./spend";
 
 /** Every reason the due list cannot be made. */
 export const MARKETING_DUE_CODES = ["invalid-request"] as const;
@@ -17,17 +25,29 @@ export type MarketingDueCode = (typeof MARKETING_DUE_CODES)[number];
 /** Every reason a due action is held back. */
 export const MARKETING_HELD_CODES = [
   "connection-not-linked",
+  "no-limit-known",
   "daily-limit",
   "shared-quota",
+  "record-limit",
+  "above-budget",
 ] as const;
 /** A reason a due action is held back. */
 export type MarketingHeldCode = (typeof MARKETING_HELD_CODES)[number];
 
+const Limits = z.strictObject({
+  id: z.string().min(1),
+  client: MarketingClientId,
+  budgetCap: Money.optional(),
+  perActionCap: Money.optional(),
+  perDay: z.number().int().min(1).optional(),
+});
 const Input = z.strictObject({
   now: Timestamp,
   items: z.array(z.strictObject({
     action: MarketingAction,
     platform: MarketingPlatformId.optional(),
+    amount: Money.optional(),
+    record: Limits.optional(),
   })),
   connections: z.array(z.strictObject({
     client: MarketingClientId,
@@ -44,9 +64,25 @@ const Input = z.strictObject({
     platform: MarketingPlatformId,
     remaining: z.number().int().min(0),
   })),
+  lastServed: z.array(z.strictObject({
+    client: MarketingClientId,
+    at: Timestamp,
+  })),
+  usage: z.array(MarketingStandingUsage).optional(),
+  spend: z.unknown().optional(),
 });
 
-/** The time, the stored actions and the limits the host knows. */
+/** The time, the stored actions and the limits the host knows.
+ *
+ * `daily` has one row per client and platform: a platform action with
+ * no row is held (`no-limit-known`), never unlimited. `lastServed`
+ * is when each client last had an action carried out; when the shared
+ * quota cannot serve everyone, clients are served in rotation, the
+ * least recently served first. An item with an `amount` is judged
+ * against `spend` and, with its `record` limits, against `usage` taken
+ * once and kept running: each action taken adds its amount and count
+ * to the record's usage and its amount to the committed spend before
+ * the next is judged. `spend.actions` leaves out the items listed. */
 export type MarketingDueInput = z.input<typeof Input>;
 
 /** The actions to carry out now, in order, and those held with why. */
@@ -59,19 +95,26 @@ type Parsed = z.infer<typeof Input>;
 type Item = Parsed["items"][number];
 const MESSAGES: Record<MarketingHeldCode, string> = {
   "connection-not-linked": "The platform is not linked: link it again.",
+  "no-limit-known": "The platform's daily limit is not known.",
   "daily-limit": "The platform's limit for the day is reached.",
   "shared-quota": "The shared quota is used up for now.",
+  "record-limit": "A limit of the standing release is reached.",
+  "above-budget": "The boosting budget would be passed.",
 };
 const time = (t: string) => Date.parse(t);
 const byDue = (a: Item, b: Item) => time(a.action.dueAt) - time(b.action.dueAt)
   || a.action.id.localeCompare(b.action.id);
 
-function turns(items: Item[]): Item[] {
+/** Clients in rotation, least recently served first, then each queue. */
+function turns(items: Item[], last: Parsed["lastServed"]): Item[] {
   const by = new Map<string, Item[]>();
   for (const it of [...items].sort(byDue)) {
     by.set(it.action.client, [...(by.get(it.action.client) ?? []), it]);
   }
-  const order = [...by.values()].sort((a, b) => byDue(a[0]!, b[0]!));
+  const served = (c: string) => Math.max(-1, ...last.filter((l) =>
+    l.client === c).map((l) => time(l.at)));
+  const order = [...by.entries()].sort((a, b) => served(a[0]) - served(b[0])
+    || byDue(a[1][0]!, b[1][0]!)).map((e) => e[1]);
   const out: Item[] = [];
   for (let round = 0; out.length < items.length; round++) {
     for (const queue of order) {
@@ -82,8 +125,12 @@ function turns(items: Item[]): Item[] {
   return out;
 }
 
-function blocked(p: Parsed, it: Item, used: Map<string, number>,
-  shared: Map<string, number>): MarketingHeldCode | null {
+type Running = { used: Map<string, number>; shared: Map<string, number>;
+  usage: Map<string, z.infer<typeof MarketingStandingUsage>>;
+  spend?: MarketingSpendFacts };
+
+function platformBlock(p: Parsed, it: Item, run: Running):
+  MarketingHeldCode | null {
   const { platform } = it;
   if (!platform) return null;
   const c = it.action.client;
@@ -91,43 +138,95 @@ function blocked(p: Parsed, it: Item, used: Map<string, number>,
     && x.platform === platform);
   if (link?.state !== "linked") return "connection-not-linked";
   const day = p.daily.find((x) => x.client === c && x.platform === platform);
-  const key = `${c}/${platform}`;
-  if (day && day.doneToday + (used.get(key) ?? 0) >= day.limit) {
+  if (!day) return "no-limit-known";
+  if (day.doneToday + (run.used.get(`${c}/${platform}`) ?? 0) >= day.limit) {
     return "daily-limit";
   }
-  if (shared.has(platform) && shared.get(platform)! < 1) {
-    return "shared-quota";
+  return run.shared.has(platform) && run.shared.get(platform)! < 1
+    ? "shared-quota" : null;
+}
+
+function recordBlock(it: Item, today: string, run: Running):
+  MarketingHeldCode | null {
+  const rec = it.record;
+  if (!rec) return null;
+  const u = run.usage.get(rec.id);
+  const fils = marketingFils(it.amount ?? "0.00");
+  const spent = u ? marketingFils(u.amountSpent) : 0;
+  const count = (u?.actionsPerDay ?? []).filter((d) => d.day === today)
+    .reduce((n, d) => n + d.count, 0);
+  const noUsage = !u || u.record !== rec.id || u.client !== rec.client;
+  const over = (cap?: string, n = fils) => cap !== undefined
+    && n > marketingFils(cap);
+  const bad = (rec.budgetCap !== undefined || rec.perDay !== undefined)
+    && noUsage;
+  return bad || over(rec.perActionCap) || over(rec.budgetCap, spent + fils)
+    || (rec.perDay !== undefined && count + 1 > rec.perDay)
+    ? "record-limit" : null;
+}
+
+function budgetBlock(it: Item, run: Running): MarketingHeldCode | null {
+  if (it.amount === undefined || !run.spend) return null;
+  return marketingSpendCheck({ ...run.spend, amount: it.amount }).ok
+    ? null : "above-budget";
+}
+
+function accept(it: Item, today: string, run: Running) {
+  if (it.platform) {
+    const key = `${it.action.client}/${it.platform}`;
+    run.used.set(key, (run.used.get(key) ?? 0) + 1);
+    if (run.shared.has(it.platform)) {
+      run.shared.set(it.platform, run.shared.get(it.platform)! - 1);
+    }
   }
-  return null;
+  const u = it.record && run.usage.get(it.record.id);
+  if (u) {
+    const was = u.actionsPerDay.filter((d) => d.day === today)
+      .reduce((n, d) => n + d.count, 0);
+    run.usage.set(u.record, { ...u, amountSpent: marketingMoneyOf(
+      marketingFils(u.amountSpent) + marketingFils(it.amount ?? "0.00")),
+    actionsPerDay: [...u.actionsPerDay.filter((d) => d.day !== today),
+      { day: today, count: was + 1 }] });
+  }
+  if (run.spend && it.amount !== undefined) {
+    run.spend = { ...run.spend, actions: [...run.spend.actions, {
+      id: it.action.id, amount: it.amount, state: "stored" as const }] };
+  }
 }
 
 /** Which stored actions are due now, within the limits, shared fairly. */
 export function marketingDue(input: MarketingDueInput): MarketingDueAnswer {
   const r = Input.safeParse(input);
-  if (!r.success) {
-    return marketingRefuse("invalid-request", "The request is not valid.");
-  }
+  const bad = (m: string) => marketingRefuse("invalid-request" as const, m);
+  if (!r.success) return bad("The request is not valid.");
   const p = r.data;
-  const due = p.items.filter((i) => i.action.state === "stored"
-    && time(i.action.dueAt) <= time(p.now));
-  const used = new Map<string, number>();
-  const shared = new Map(p.shared.map((s) => [s.platform, s.remaining]));
+  const ids = p.items.map((i) => i.action.id);
+  if (new Set(ids).size !== ids.length) {
+    return bad("An action is listed twice.");
+  }
+  const spend = p.spend as MarketingSpendFacts | undefined;
+  if (p.items.some((i) => i.amount !== undefined) && !spend) {
+    return bad("An amount needs the spend facts.");
+  }
+  const run: Running = { used: new Map(),
+    shared: new Map(p.shared.map((s) => [s.platform, s.remaining])),
+    usage: new Map((p.usage ?? []).map((u) => [u.record, u])),
+    ...(spend ? { spend: { ...spend, actions: spend.actions
+      .filter((x) => !ids.includes(x.id)) } } : {}) };
+  const today = p.now.slice(0, 10);
   const take: Item[] = [];
   const held: Extract<MarketingDueAnswer, { ok: true }>["held"] = [];
-  for (const it of turns(due)) {
-    const why = blocked(p, it, used, shared);
+  const due = p.items.filter((i) => i.action.state === "stored"
+    && time(i.action.dueAt) <= time(p.now));
+  for (const it of turns(due, p.lastServed)) {
+    const why = platformBlock(p, it, run) ?? recordBlock(it, today, run)
+      ?? budgetBlock(it, run);
     if (why) {
       held.push({ action: it.action.id, code: why, message: MESSAGES[why] });
-      continue;
-    }
-    take.push(it);
-    if (!it.platform) continue;
-    const key = `${it.action.client}/${it.platform}`;
-    used.set(key, (used.get(key) ?? 0) + 1);
-    if (shared.has(it.platform)) {
-      shared.set(it.platform, shared.get(it.platform)! - 1);
+    } else {
+      take.push(it);
+      accept(it, today, run);
     }
   }
   return { ok: true, now: take.sort(byDue).map((i) => i.action.id), held };
 }
-

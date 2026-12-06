@@ -15,10 +15,19 @@ const item = (n: number, client: string, min: number, platform = "instagram",
     ...(state === "leased" ? { leaseUntil: at(60) } : {}) }),
   ...(platform === "" ? {} : { platform }) });
 const linked = (client: string, platform = "instagram", state = "linked") =>
-  ({ client, platform, state });
-const input = (over: object = {}): MarketingDueInput => ({ now: NOW,
-  items: [], connections: [linked("c-a"), linked("c-b"), linked("c-c")],
-  daily: [], shared: [], ...over }) as MarketingDueInput;
+  ({ client, platform, state }) as never;
+type Row = { client: string; platform: string; limit?: number;
+  doneToday?: number };
+const rows = (over: Row[] = []) =>
+  ["c-a", "c-b", "c-c"].flatMap((client) => ["instagram", "x"].map(
+    (platform) => over.find((o) => o.client === client
+      && o.platform === platform) ?? { client, platform, limit: 99,
+      doneToday: 0 }));
+const input = (over: { daily?: Row[]; items?: object[]; shared?: object[] }
+  = {}): MarketingDueInput => ({ now: NOW, items: [], lastServed: [],
+  connections: ["c-a", "c-b", "c-c"].flatMap((c1) => ["instagram", "x"]
+    .map((p) => linked(c1, p))), shared: [], ...over,
+  daily: rows(over.daily) }) as MarketingDueInput;
 const go = (i: MarketingDueInput) => {
   const r = marketingDue(i);
   if (!r.ok) throw new Error(r.message);
@@ -46,7 +55,7 @@ describe("what is due", () => {
   });
   it("an action with no platform is not limited", () => {
     const r = go(input({ items: [item(1, "c-a", -1, "")],
-      connections: [], shared: [{ platform: "instagram", remaining: 0 }] }));
+      shared: [{ platform: "instagram", remaining: 0 }] }));
     expect(r.now).toEqual(ids(1));
   });
 });
@@ -99,8 +108,7 @@ describe("the application's shared quota", () => {
   });
   it("is kept apart per platform", () => {
     const r = go(input({ items: [item(1, "c-a", -5, "instagram"),
-      item(2, "c-a", -4, "x")], connections: [linked("c-a"),
-      linked("c-a", "x")], shared: [{ platform: "instagram",
+      item(2, "c-a", -4, "x")], shared: [{ platform: "instagram",
       remaining: 0 }] }));
     expect(r.now).toEqual(ids(2));
   });
@@ -109,13 +117,14 @@ describe("the application's shared quota", () => {
 describe("a platform that is not linked", () => {
   it.each(["not-linked", "lapsed", "revoked", "restricted"])(
     "holds the actions of a %s connection", (state) => {
-      const r = go(input({ items: [item(1, "c-a", -5)],
-        connections: [linked("c-a", "instagram", state)] }));
+      const r = go({ ...input({ items: [item(1, "c-a", -5)] }),
+        connections: [linked("c-a", "instagram", state)] });
       expect(r.now).toEqual([]);
       expect(r.held[0]).toMatchObject({ code: "connection-not-linked" });
     });
   it("holds an action whose connection is not known", () => {
-    const r = go(input({ items: [item(1, "c-a", -5)], connections: [] }));
+    const r = go({ ...input({ items: [item(1, "c-a", -5)] }),
+      connections: [] });
     expect(r.held[0]).toMatchObject({ code: "connection-not-linked" });
   });
 });
@@ -144,9 +153,7 @@ describe("properties", () => {
     fc.assert(fc.property(gen, (g) => {
       const items = g.list.map((x, n) => item(n + 1, x.client, x.min,
         x.platform));
-      const conns = clients.flatMap((c1) => ["instagram", "x"].map((p) =>
-        linked(c1, p)));
-      const r = go(input({ items, connections: conns,
+      const r = go(input({ items,
         shared: [{ platform: "instagram", remaining: g.shared }],
         daily: clients.map((client) => ({ client, platform: "x",
           limit: g.limit, doneToday: g.done })) }));

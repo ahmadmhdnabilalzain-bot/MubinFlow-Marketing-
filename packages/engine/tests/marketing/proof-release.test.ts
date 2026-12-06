@@ -12,6 +12,7 @@ import type {
   MarketingStandingRelease,
 } from "@payroll/contract";
 import { marketingDecideAction } from "../../src/marketing/release";
+import { recordOf } from "./outward-kit";
 import type { MarketingActionRequest } from "../../src/marketing/release";
 
 const TODAY = "2026-12-20";
@@ -169,13 +170,11 @@ describe("the standing basis is reached and holds", () => {
   const spoils: (object | null)[] = [null, null, null,
     { status: "ended" }, { end: "2026-12-19" }, { client: "other-client" },
     { owner: "nobody" }];
-  const fit = (c: C, agent: string, over: object | null) => ({
-    id: "r1", kind: c.standing, client: CLIENT,
-    owner: ownerOf(c.standing), states: {},
-    level: 1, start: "2026-12-01", end: "2027-06-01", status: "active",
-    releasedBy: { name: "L", role: "D" }, releasedOn: "2026-11-30",
-    limits: { perActionCap: "100.00", budgetCap: "5000.00" }, ...over,
-  }) as unknown as MarketingStandingRelease;
+  const fit = (c: C, _agent: string, over: object | null) => recordOf(
+    c.standing, { id: "r1", client: CLIENT, level: 1,
+      limits: { perActionCap: "100.00", budgetCap: "5000.00" },
+      ...(over && "owner" in over ? { owner: "nobody" } : {}),
+      ...over });
   it("builds fitting records for a share of runs and they pass", () => {
     let runs = 0;
     let standing = 0;
@@ -190,7 +189,9 @@ describe("the standing basis is reached and holds", () => {
           MarketingAgentId;
         const r = { action: c.id, agent, client: CLIENT, level,
           today: TODAY, flags: [], amount: amt, usage: usageOf(),
-          totalEnforced: true, replies: "agents",
+          totalEnforced: true, replies: "agents", arabic: false, holds: [],
+          platform: "instagram", item: "slot-1",
+          spend: { budget: "9000.00", campaigns: [], actions: [] },
           record: fit(c, agent, spoil) } as MarketingActionRequest;
         const d = marketingDecideAction(r);
         runs += 1;

@@ -132,10 +132,14 @@ describe("when the level changes", () => {
   const plan = () => ({ approval: approval() as never, replies:
     "agents" as const });
   const held = (level: 1 | 2) => made(input({ level })).create;
+  const nothing = (rs: readonly MarketingStandingRelease[]) => rs
+    .filter((x) => x.limits?.budgetCap !== undefined)
+    .map((x) => usage(x, { amountSpent: "0.00" }));
   const sw = (from: 0 | 1 | 2, to: 0 | 1 | 2, records = held(2),
-    usages: object[] = []) => {
+    usages: object[] | null = null) => {
     const r = marketingOnSwitch({ plan: plan(), from, to,
-      today: "2026-12-10", records, usage: usages as never });
+      today: "2026-12-10", records,
+      usage: (usages ?? nothing(records)) as never });
     if (!r.ok) throw new Error(r.message);
     return r;
   };
@@ -169,14 +173,16 @@ describe("when the level changes", () => {
   it("takes what was spent off the budget limit of a paid record", () => {
     const old = held(2);
     const paid = old.find((x) => x.kind === "budget-and-bid-limits")!;
-    const r = sw(2, 1, old, [usage(paid, { amountSpent: "400.50" })]);
+    const r = sw(2, 1, old, [...nothing(old.filter((x) => x !== paid)),
+      usage(paid, { amountSpent: "400.50" })]);
     const again = r.issue.find((x) => x.kind === "budget-and-bid-limits")!;
     expect(again.limits?.budgetCap).toBe("1099.50");
   });
   it("never leaves the budget limit negative", () => {
     const old = held(2);
     const paid = old.find((x) => x.kind === "budget-and-bid-limits")!;
-    const r = sw(2, 1, old, [usage(paid, { amountSpent: "9000.00" })]);
+    const r = sw(2, 1, old, [...nothing(old.filter((x) => x !== paid)),
+      usage(paid, { amountSpent: "9000.00" })]);
     const again = r.issue.find((x) => x.kind === "budget-and-bid-limits")!;
     expect(again.limits?.budgetCap).toBe("0.00");
   });

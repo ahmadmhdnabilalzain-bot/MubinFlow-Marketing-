@@ -1,6 +1,7 @@
 import {
   MARKETING_ACTION_CLASSES,
   MARKETING_STANDING_RELEASES,
+  marketingStatedWords,
 } from "@payroll/contract";
 import type {
   MarketingAction,
@@ -12,6 +13,7 @@ import type {
   MarketingStandingUsage,
 } from "@payroll/contract";
 import type { MarketingActionRequest } from "../../src/marketing/release";
+import type { MarketingSpendFacts } from "../../src/marketing/spend";
 
 export const TODAY = "2026-12-20";
 export const CLIENT = "test-client";
@@ -41,16 +43,34 @@ export const kindOwner = (c: Class) => MARKETING_STANDING_RELEASES
 export const agentOf = (c: Class) =>
   (c.owner === "all" ? "copywriter" : c.owner) as MarketingAgentId;
 
-/** A fitting record for a class, with changes. */
-export function record(c: Class, over: object = {}):
+const PLATFORM_WORDS = ["platforms", "channels"];
+
+/** A valid record of a standing kind, with changes. */
+export function recordOf(kindId: string | null, over: object = {}):
   MarketingStandingRelease {
-  return { id: "rec-1", kind: c.standing, client: CLIENT,
-    owner: kindOwner(c), states: {}, level: 2, start: "2026-12-01",
-    end: "2027-06-01", status: "active", releasedOn: "2026-11-30",
+  const k = MARKETING_STANDING_RELEASES.find((x) => x.id === kindId)!;
+  const states = Object.fromEntries(marketingStatedWords(k.id).map((w) =>
+    [w, PLATFORM_WORDS.includes(w) ? "instagram, tiktok" : "slot-1"]));
+  return { id: "rec-1", kind: k.id, client: CLIENT, owner: k.owner,
+    ...(k.basedOn ? { basedOn: { artifact: k.basedOn, version: 1 } } : {}),
+    states, level: 2, start: "2026-12-01", end: "2027-06-01",
+    status: "active", releasedOn: "2026-11-30",
     releasedBy: { name: "Layla", role: "Owner" },
     limits: { perActionCap: "100.00", budgetCap: "1000.00" },
     ...over } as MarketingStandingRelease;
 }
+
+/** A fitting record for a class, with changes. */
+export function record(c: Class, over: object = {}):
+  MarketingStandingRelease {
+  const kind = (over as { kind?: string }).kind ?? c.standing;
+  return recordOf(kind, over);
+}
+
+/** The period's money facts: a boosting budget and nothing committed. */
+export const spendFacts = (over: Partial<MarketingSpendFacts> = {}):
+  MarketingSpendFacts => ({ budget: "5000.00", campaigns: [], actions: [],
+  ...over });
 
 /** What was spent and done under a record, with changes. */
 export function usage(r: { id: string }, over: object = {}):
@@ -66,6 +86,9 @@ export function request(c: Class, over: Partial<MarketingActionRequest> = {},
   return { action: c.id, agent: agentOf(c), client: CLIENT, level: 2,
     today: TODAY, flags: [], amount: "50.00", replies: "agents",
     totalEnforced: true, platform: "instagram", item: "slot-1",
+    ...(c.kind === "public" || c.kind === "paid"
+      ? { arabic: false, holds: [] } : {}),
+    ...(c.kind === "paid" ? { spend: spendFacts() } : {}),
     ...(rec ? { record: rec, usage: usage(rec) } : {}), ...over };
 }
 

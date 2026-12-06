@@ -25,7 +25,9 @@ export function docOf(docs: readonly Doc[], artifact: string) {
 }
 
 const STATED: { [w: string]: string } = { platforms: "instagram, facebook",
-  slots: "slot-1", campaigns: "slot-1", "reply classes": "slot-1" };
+  slots: "slot-1", campaigns: "slot-1", "reply classes": "slot-1",
+  channels: "instagram", audience: "slot-1", sites: "slot-1",
+  "listed fixes": "slot-1", "named pages": "slot-1" };
 
 /** A valid record of a kind, built on the document it is based on. */
 export function recordOf(
@@ -74,7 +76,11 @@ export function decide(
     action: c.id, agent: c.owner as MarketingActionRequest["agent"],
     flags: [] as MarketingNeverId[], totalEnforced: true,
     platform: "instagram" as const,
-    item: "slot-1", ...(c.kind === "paid" ? { amount: "10.00" } : {}),
+    item: "slot-1",
+    ...(c.kind === "paid" ? { amount: "10.00", spend: {
+      budget: "5000.00", campaigns: [], actions: [] } } : {}),
+    ...(c.kind === "paid" || c.kind === "public"
+      ? { arabic: false, holds: [] } : {}),
     ...usage,
     ...base, ...patch,
   });

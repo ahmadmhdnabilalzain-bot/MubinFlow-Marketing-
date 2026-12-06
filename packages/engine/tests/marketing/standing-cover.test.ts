@@ -5,7 +5,7 @@ import {
 } from "@payroll/contract";
 import { marketingStandingCovers } from "../../src/marketing/standing-cover";
 import { marketingLifecycleRow } from "../../src/marketing/common";
-import { CLIENT, TODAY } from "./outward-kit";
+import { CLIENT, recordOf, TODAY } from "./outward-kit";
 
 const docs = MARKETING_ARTIFACTS.filter((a) =>
   marketingLifecycleRow(a.id)?.clientApproval === "unless-standing");
@@ -15,9 +15,8 @@ const doc = docs[0]!;
 const kindAt = (producer: string, level: 1 | 2) => MARKETING_ACTION_CLASSES
   .find((c) => c.owner === producer && c.standing !== null
     && (level === 1 ? c.level1 : c.level2) === "standing")?.standing;
-const rec = (kind: string, over: object = {}) => ({ id: "r-1", kind,
-  client: CLIENT, owner: "x", status: "active" as const, level: 2 as const,
-  start: "2026-12-01", end: "2027-06-01", ...over });
+const rec = (kind: string, over: object = {}) => recordOf(kind,
+  { id: "r-1", ...over });
 const covers = (kind: string | null | undefined, over: object = {},
   level: 0 | 1 | 2 = 2, d = doc) => marketingStandingCovers({
   artifact: d.id, client: CLIENT, level, today: TODAY,

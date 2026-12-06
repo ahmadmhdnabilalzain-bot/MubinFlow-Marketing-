@@ -11,6 +11,7 @@ import {
   withApprover,
 } from "./helpers";
 import type { Entry } from "./helpers";
+import { recordOf } from "./outward-kit";
 
 const D0 = "2026-12-01";
 const D1 = "2026-12-02";
@@ -24,11 +25,9 @@ const run = (e: Entry, status: string, move: unknown, f: object = {},
   envelope(e, { status, ...patch }), move as MarketingMove, facts(e, f));
 const code = (r: ReturnType<typeof run>) => (r.ok ? "ok" : r.code);
 const sOff = (e: Entry, date = D1) => ({ signOff: { by: signer(e), date } });
-const rec = (over: object = {}) => ({ id: "Calendar",
-  kind: coveringKind(unlessStanding()), client: "Test Client", owner: "x",
-  states: {}, level: 2, start: "2026-12-01", end: "2027-06-01",
-  status: "active", releasedBy: { name: "L", role: "D" },
-  releasedOn: "2026-11-30", ...over }) as never;
+const rec = (over: object = {}) => recordOf(
+  coveringKind(unlessStanding()), { id: "calendar-1", client: "Test Client",
+    ...over }) as never;
 
 describe("invalid moves", () => {
   const e = reviewed();
@@ -167,7 +166,7 @@ describe("required reviewers", () => {
 
 describe("naming a standing release", () => {
   const e = unlessStanding();
-  const go = (f: object, move = rel({ standingRelease: "Calendar",
+  const go = (f: object, move = rel({ standingRelease: "calendar-1",
     level: 2 })) =>
     code(run(e, "signed-off", move, f, sOff(e)));
   it("drops the client approval only with a fitting record", () => {
@@ -189,12 +188,12 @@ describe("naming a standing release", () => {
     expect(go(f)).toBe("standing-release-invalid");
   });
   it("refuses a record above the release's level", () => {
-    const m = rel({ standingRelease: "Calendar", level: 1 });
+    const m = rel({ standingRelease: "calendar-1", level: 1 });
     expect(go({ standingRelease: rec({ level: 2 }) }, m))
       .toBe("standing-release-invalid");
   });
   it("covers only where the producer's cell is standing", () => {
-    const m = rel({ standingRelease: "Calendar", level: 1 });
+    const m = rel({ standingRelease: "calendar-1", level: 1 });
     expect(go({ standingRelease: rec({ level: 1 }) }, m))
       .toBe("standing-release-invalid");
   });

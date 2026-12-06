@@ -189,7 +189,7 @@ describe("a bad release never carries an action out", () => {
   const c = live.find((x) => x.kind === "public" && x.level1 === "person"
     && x.level2 === "person")!;
   const facts = { level: 1 as const, today: TODAY, platform: "instagram" as
-    const, replies: "agents" as const };
+    const, replies: "agents" as const, arabic: false, holds: [] };
   const run = (rs: unknown[]) => marketingMayCarryOut({ action: action(c),
     facts, flags: [], releases: rs as never });
   const mutants: object[] = [

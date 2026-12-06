@@ -11,6 +11,7 @@ import type {
 } from "@payroll/contract";
 import { marketingDecideAction } from "../../src/marketing/release";
 import type { MarketingActionRequest } from "../../src/marketing/release";
+import { record as kitRecord, spendFacts } from "./outward-kit";
 
 type Class = {
   id: MarketingActionClassId; owner: string; kind: string;
@@ -31,20 +32,18 @@ const stranger = (c: Class) =>
 
 const standingClass = () => cls((c) => c.kind === "paid"
   && c.level2 === "standing");
-const record = (c: Class, over: object = {}): MarketingStandingRelease => ({
-  id: "r1", kind: c.standing, client: CLIENT, owner: kindOwner(c),
-  states: {},
-  level: 2, start: "2026-12-01", end: "2027-06-01", status: "active",
-  releasedBy: { name: "Layla", role: "Director" }, releasedOn: "2026-11-30",
-  limits: { perActionCap: "100.00", budgetCap: "1000.00" }, ...over,
-}) as MarketingStandingRelease;
+const record = (c: Class, over: object = {}) => kitRecord(c as never, over);
 const used = (r?: MarketingStandingRelease) => r === undefined ? {} : {
   usage: { record: r.id, client: r.client, period: TODAY.slice(0, 7),
     amountSpent: "0.00", actionsPerDay: [] } };
 const req = (c: Class, over: Partial<MarketingActionRequest> = {}) => ({
   action: c.id, agent: ag(c), client: CLIENT, level: 2 as const,
   today: TODAY, flags: [], amount: "50.00", replies: "agents" as const,
-  totalEnforced: true, ...used(over.record), ...over,
+  totalEnforced: true, platform: "instagram" as const, item: "slot-1",
+  ...(c.kind === "public" || c.kind === "paid"
+    ? { arabic: false, holds: [] } : {}),
+  ...(c.kind === "paid" ? { spend: spendFacts() } : {}),
+  ...used(over.record), ...over,
 }) as MarketingActionRequest;
 const code = (r: ReturnType<typeof marketingDecideAction>) =>
   (r.ok ? "ok" : r.code);
@@ -141,8 +140,8 @@ describe("rule 5: the record", () => {
   it("refuses another client's record", () => {
     expect(bad({ client: "other-client" })).toBe("record-wrong-client");
   });
-  it("refuses another agent's record", () => {
-    expect(bad({ owner: stranger(s) })).toBe("record-wrong-owner");
+  it("refuses a record whose owner is not its kind's, at the door", () => {
+    expect(bad({ owner: stranger(s) })).toBe("invalid-request");
   });
   it.each(["ended", "revoked"])("refuses a %s record", (status) => {
     expect(bad({ status })).toBe("record-not-active");
@@ -150,7 +149,8 @@ describe("rule 5: the record", () => {
   it("refuses a record before its start and after its end", () => {
     expect(bad({ start: "2026-12-21", end: "2027-01-21" }))
       .toBe("record-out-of-dates");
-    expect(bad({ start: "2026-01-01", end: "2026-12-19" }))
+    expect(bad({ start: "2026-01-01", end: "2026-12-19",
+      releasedOn: "2025-12-31" }))
       .toBe("record-out-of-dates");
   });
   it("accepts the first and the last day", () => {
@@ -239,8 +239,10 @@ describe("every class, every level, its owner", () => {
           continue;
         }
         const cell = [c.level0, c.level1, c.level2][level];
-        const fit = record(c, { level: level === 0 ? 1 : level });
-        const withRec = marketingDecideAction(req(c, c.standing === null
+        const fit = c.standing === null ? undefined
+          : record(c, { level: MARKETING_STANDING_RELEASES.find(
+            (k) => k.id === c.standing)!.fromLevel });
+        const withRec = marketingDecideAction(req(c, fit === undefined
           ? { level } : { level, record: fit }));
         const bare = marketingDecideAction(req(c, { level }));
         if (c.kind === "protective") {
@@ -249,11 +251,11 @@ describe("every class, every level, its owner", () => {
           expect(withRec).toEqual({ ok: true, basis: "alone" });
           expect(bare).toEqual({ ok: true, basis: "alone" });
         } else if (cell === "person") {
-          expect(code(withRec)).toBe("needs-person");
+          expect(code(withRec), c.id).toBe("needs-person");
           expect(code(bare)).toBe("needs-person");
         } else {
           expect(code(bare)).toBe("no-record");
-          expect(code(withRec)).toBe("ok");
+          expect(code(withRec), c.id + level).toBe("ok");
         }
       }
     }

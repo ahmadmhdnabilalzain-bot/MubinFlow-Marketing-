@@ -1,6 +1,8 @@
 import {
+  IsoDate,
   MARKETING_ACTION_CLASSES,
   MARKETING_STANDING_RELEASES,
+  MarketingStandingRelease,
 } from "@payroll/contract";
 import type {
   MarketingArtifactId,
@@ -28,6 +30,7 @@ export const MARKETING_FIT_CODES = [
   "record-level-too-high",
   "record-wrong-platform",
   "record-wrong-item",
+  "record-states-nothing",
   "no-budget-limit",
   "amount-missing",
   "spend-above-limit",
@@ -72,32 +75,45 @@ export type MarketingFitInput = {
 
 type Fit = MarketingRefusal<MarketingFitCode> | null;
 const no = (c: MarketingFitCode, m: string): Fit => marketingRefuse(c, m);
-const ITEM_WORDS = ["slots", "campaigns", "reply classes"];
+const PLATFORM_WORDS = ["platforms", "channels"];
+const ITEM_WORDS = ["slots", "campaigns", "reply classes", "audience",
+  "sites", "listed fixes", "named pages"];
+const HARD = ["public", "paid", "sent-to-people", "live-change"];
 
 function entries(prose: string): string[] {
   return prose.split(/[,;\n]/).map((s) => s.trim().toLowerCase())
     .filter((s) => s !== "");
 }
 
+function listed(r: MarketingFitRecord, words: string[]): string[] {
+  return words.flatMap((w) => entries(r.states?.[w] ?? ""));
+}
+
+/** Names the kind lists to state, among the given words. */
+function asked(kind: string | null, words: string[]): boolean {
+  const k = MARKETING_STANDING_RELEASES.find((s) => s.id === kind);
+  const must: readonly string[] = k?.mustState ?? [];
+  return words.some((w) => must.includes(w));
+}
+
 function stated(i: MarketingFitInput, r: MarketingFitRecord): Fit {
-  const platforms = r.states?.platforms;
-  const hit = (p: string | undefined, list: string[]) =>
-    p !== undefined && list.includes(p.toLowerCase());
-  if (platforms !== undefined && !hit(i.platform, entries(platforms))) {
-    return no("record-wrong-platform",
-      "The record does not name this platform.");
-  }
-  const words = ITEM_WORDS.filter((w) => r.states?.[w] !== undefined);
-  const items = words.flatMap((w) => entries(r.states?.[w] ?? ""));
-  if (words.length > 0 && !hit(i.item, items)) {
-    return no("record-wrong-item", "The record does not name this item.");
-  }
-  return null;
+  const hard = HARD.includes(i.cls.kind);
+  const one = (words: string[], value: string | undefined, what: string,
+    code: MarketingFitCode): Fit => {
+    const list = listed(r, words);
+    if (hard && asked(i.cls.standing, words) && list.length === 0) {
+      return no("record-states-nothing", `The record names no ${what}.`);
+    }
+    const hit = value !== undefined && list.includes(value.toLowerCase());
+    return list.length > 0 && !hit
+      ? no(code, `The record does not name this ${what}.`) : null;
+  };
+  return one(PLATFORM_WORDS, i.platform, "platform", "record-wrong-platform")
+    ?? one(ITEM_WORDS, i.item, "item", "record-wrong-item");
 }
 
 function identity(i: MarketingFitInput, r: MarketingFitRecord): Fit {
-  const owner = MARKETING_STANDING_RELEASES.find(
-    (s) => s.id === i.cls.standing)?.owner;
+  const owner = ownerOfKind(i.cls.standing ?? "");
   if (r.kind !== i.cls.standing) {
     return no("record-wrong-kind", "The record is of another kind.");
   }
@@ -167,6 +183,9 @@ function dayFit(i: MarketingFitInput, r: MarketingFitRecord): Fit {
 /** Null when the record fits the action, else why it does not. */
 export function marketingRecordFits(i: MarketingFitInput): Fit {
   if (!i.record) return no("no-record", "A standing release is needed.");
+  if (!MarketingStandingRelease.safeParse(i.record).success) {
+    return no("no-record", "The standing release is not a valid record.");
+  }
   return identity(i, i.record) ?? stated(i, i.record) ?? limitsFit(i, i.record);
 }
 
@@ -196,12 +215,17 @@ function cellAt(c: MarketingActionClass, level: 0 | 1 | 2): string {
   return level === 0 ? c.level0 : level === 1 ? c.level1 : c.level2;
 }
 
-/** True when an active, in-date record waives the client's approval. */
+/** True when an active, in-date record waives the client's approval.
+ * A record that is not a valid standing release, or whose owner is not
+ * the one its kind names, covers nothing. The data does not say which
+ * class releases which document, so any class of the producer with a
+ * standing cell at the level counts: a known gap. */
 export function marketingStandingCovers(i: MarketingCoverInput):
   MarketingCoverAnswer {
   const row = marketingLifecycleRow(i.artifact);
   const producer = marketingCatalogueEntry(i.artifact)?.producer;
-  if (row?.clientApproval !== "unless-standing" || !producer) {
+  if (row?.clientApproval !== "unless-standing" || !producer
+    || !IsoDate.safeParse(i.today).success) {
     return marketingRefuse("not-unless-standing",
       "This document's client approval is not waived by a standing release.");
   }
@@ -209,10 +233,16 @@ export function marketingStandingCovers(i: MarketingCoverInput):
     c.owner === producer && c.standing !== null
     && cellAt(c, i.level) === "standing").map((c) => c.standing);
   const hit = i.records.find((r) => r.client === i.client
+    && MarketingStandingRelease.safeParse(r).success
+    && r.owner === ownerOfKind(r.kind)
     && r.status === "active" && r.level <= i.level
     && i.today >= r.start && i.today <= r.end
     && (kinds as (string | null)[]).includes(r.kind));
   return hit ? { ok: true, record: hit.id }
     : marketingRefuse("no-covering-record",
       "No live standing release covers this document at this level.");
+}
+
+function ownerOfKind(kind: string): string | undefined {
+  return MARKETING_STANDING_RELEASES.find((s) => s.id === kind)?.owner;
 }

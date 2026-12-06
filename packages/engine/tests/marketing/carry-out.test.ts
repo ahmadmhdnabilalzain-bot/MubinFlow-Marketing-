@@ -111,10 +111,11 @@ describe("flags", () => {
   });
   it("an operator's flag needs an operator's release", () => {
     const at = "2026-12-20T08:00:00Z";
-    expect(code(input(c, { releases: [release()],
-      flags: [f(opFlag, at)] }))).toBe("release-wrong-person");
-    expect(code(input(c, { releases: [operatorRelease()],
-      flags: [f(opFlag, at)] }))).toBe("ok");
+    const flags = [f(opFlag, at)];
+    expect(code(input(c, { releases: [release()], flags })))
+      .toBe("no-release");
+    expect(code(input(c, { releases: [operatorRelease({ id: uid(4) }),
+      release()], flags }))).toBe("ok");
   });
   it("two kinds of flag need both kinds of release", () => {
     const flags = [f(clientFlag, "2026-12-20T08:00:00Z"),

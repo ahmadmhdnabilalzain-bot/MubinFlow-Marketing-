@@ -131,15 +131,24 @@ describe("the unenforced total", () => {
 
 describe("platform and item of the record", () => {
   const c = pub();
-  const rec = (states: object) => record(c, { states });
-  const go = (states: object, over = {}) =>
-    codeOf(decide(c, { record: rec(states), ...over }));
-  it("a record that states none restricts none", () => {
-    expect(go({})).toBe("ok");
-  });
+  const rec = (states: object) => record(c, { states:
+    { ...record(c).states, ...states } });
+  const go = (states: object, over = {}, k: Class = c) =>
+    codeOf(decide(k, { record: k === c ? rec(states) : record(k, { states:
+      { ...record(k).states, ...states } }), ...over }));
   it("accepts a platform and an item it states", () => {
     expect(go({ platforms: "Instagram, TikTok", slots: "slot-1; slot-2" }))
       .toBe("ok");
+  });
+  it("refuses a record that states no platform or no item", () => {
+    expect(go({ platforms: " , " })).toBe("record-states-nothing");
+    expect(go({ slots: ";" })).toBe("record-states-nothing");
+  });
+  it("a kind of class that is not outward may state none", () => {
+    const n = classBy((x) => x.kind === "internal" && x.level2 === "standing"
+      && x.standing === "released-content-calendar" && x.owner !== "all");
+    expect(go({ platforms: " , ", slots: " , " }, {}, n)).toBe("ok");
+    expect(go({ platforms: "tiktok" }, {}, n)).toBe("record-wrong-platform");
   });
   it("refuses a platform it does not state", () => {
     expect(go({ platforms: "tiktok" })).toBe("record-wrong-platform");

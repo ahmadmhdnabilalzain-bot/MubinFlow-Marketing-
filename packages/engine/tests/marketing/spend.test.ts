@@ -61,13 +61,13 @@ describe("the spend check", () => {
       campaigns: [camp(1, "400.00"), camp(1, "400.00")] }));
     expect(r).toMatchObject({ ok: true, committed: "400.00" });
   });
-  it("counts stored, held and leased actions, not closed ones", () => {
+  it("counts stored, held, leased and done actions, not the rest", () => {
     const actions = [stored(1, "100.00"), stored(2, "50.00", "held"),
-      stored(3, "25.00", "leased"), stored(4, "999.00", "done"),
+      stored(3, "25.00", "leased"), stored(4, "10.00", "done"),
       stored(5, "999.00", "failed"), stored(6, "999.00", "refused"),
       stored(7, "999.00", "cancelled")];
     expect(marketingSpendCheck(base({ actions }))).toMatchObject({
-      ok: true, committed: "175.00", remaining: "725.00" });
+      ok: true, committed: "185.00", remaining: "715.00" });
   });
   it("does not count the action being checked twice", () => {
     const actions = [stored(1, "100.00")];
