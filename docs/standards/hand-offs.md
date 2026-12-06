@@ -129,8 +129,8 @@ exactly:
 - `Release` always gives the level the client was at; the name of a
   standing release follows it only when one covers the document.
 - `Built from` names artifacts the author consumes, reviews, signs or
-  wrote itself, by id, each with its version. Other material (exports, call notes) is named
-  in plain words after the ids.
+  wrote itself, by id, each with its version. Other material
+  (exports, call notes) is named in plain words after the ids.
 - `Reviews` appears only when `org/artifacts.json` lists reviewers for
   the artifact, and names only those agents. A reviewer who is not
   needed for a given document is left off that document.
