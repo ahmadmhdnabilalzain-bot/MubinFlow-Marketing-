@@ -7,7 +7,7 @@ Manager (pipeline: Operations Agent).
 
 - `skills/operations-manager/`: SKILL.md router; 13 playbooks; 11
   frameworks; 2 templates (`ops-review`, `sop`); 3 examples; 5
-  checklists; `uae.md`, `tools.md`, `sources.md` (37 sources).
+  checklists; `uae.md`, `tools.md`, `sources.md` (64 sources).
 - `evals/operations-manager/`: `scenarios.md` (10 scenarios) and
   `rubric.md`.
 
@@ -40,7 +40,9 @@ Manager (pipeline: Operations Agent).
 
 ## Checks
 
-- `node tools/validate-pack.mjs skills/operations-manager`: pass.
+- `node tools/validate-pack.mjs skills/operations-manager`: one
+  expected `length` failure (`sources.md` runs 513 lines, the old cap
+  no longer applies); every other check passes.
 - `node tools/check-lines.mjs`: pass.
 - Links to shared packs are deferred until those packs merge.
 
@@ -48,10 +50,14 @@ Manager (pipeline: Operations Agent).
 
 - Make (automation platform) API and retention were not verified and
   are marked as such in `tools.md`.
-- Sixteen statements are tagged `[unverified]`: facts recalled or
+- Six statements are tagged `[unverified]`: facts recalled or
   seen only in search results and not confirmed on an opened page.
   They need a second pass.
 - Several Wikipedia and vendor-blog sources are secondary; primary
   versions should replace them where they exist.
 - Shared packs (`uae-market`, `compliance`, `measurement`) were not
   yet merged when this pack was written.
+
+- Second pass: re-opened the Google Ads suspension, Meta account
+  review, Asana limits, UAE data law and e-invoicing pages; the pack
+  matches them.

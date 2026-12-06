@@ -76,10 +76,12 @@ for advertising law see [compliance](../compliance/SKILL.md).
   number, recipient details, description, amounts in AED and VAT
   [S34]. Check every vendor invoice against that list before paying.
 - Electronic invoicing is being introduced for business-to-business
-  and business-to-government invoices: for businesses with revenue of
-  AED 50 million or more, go-live is 1 January 2027, with the provider
-  appointment date moved to 30 October 2026 [S36][S37]; smaller
-  businesses follow from mid-2027 [S36]. Confirm which tier the agency
+  and business-to-government invoices: for businesses with annual
+  revenue above AED 50 million, full implementation is due by 1
+  January 2027 and the deadline to appoint an accredited provider
+  moved from 31 July to 30 October 2026, which has now passed [S37];
+  smaller businesses follow from mid-2027 [S36]. Check the decision
+  text for the exact threshold wording. Confirm which tier the agency
   and each client fall in and which tools must connect.
 - Corporate tax: zero per cent on taxable income up to AED 375,000
   and nine per cent above, for financial years starting on or after
@@ -109,9 +111,10 @@ for advertising law see [compliance](../compliance/SKILL.md).
   2. Prefer tools with a data processing agreement and a documented
      storage region; record the region in the tool inventory.
   3. Collect the minimum: use IDs, not names, in automations.
-  4. For healthcare clients, assume stricter sector rules apply and
-     ask the compliance pack and the client before any patient data
-     enters a tool.
+  4. For healthcare clients, assume stricter sector rules apply: a
+     federal law covers ICT use in health fields [S28]. Ask the
+     compliance pack and the client before any patient data enters a
+     tool.
   5. Set retention per data class and delete on schedule.
 - Data incident: escalate to the Managing Director at once; do not
   decide on notification yourself (see incident-response).
