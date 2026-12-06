@@ -65,6 +65,11 @@ async function make(o: GeneratingMediaOptions, client: string,
     http: withTimeout(o.http ?? fetchHttp, timeoutMs),
     filmDelivery: o.filmDelivery ?? "inline", sleep: o.sleep ?? sleepReal,
     references: refs.references }, r, p.sheet);
+  if (!out.ok && out.code === "not-connected") {
+    return marketingRefuse("not-connected" as const,
+      `${p.adapter.provider} did not accept the key in the secret "${
+        o.keys.slots[p.adapter.provider].name}"`);
+  }
   if (!out.ok) return { ...out };
   return store(o, client, r, p, out.made);
 }
