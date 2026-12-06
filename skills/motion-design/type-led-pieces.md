@@ -8,14 +8,18 @@ home in video-editing (`motion-and-titles.md`, `motion-numbers.md`,
 `rhythm-by-format.md`, `arabic-titles.md`). This file adds size bands
 as a share of the frame height and how to make type carry the message.
 
-## Size bands (share of the frame height)
+## Size bands (share of the frame height, and pixels)
 
-On a 1080 x 1920 frame, 1 per cent is 19.2 px. [judgment]
+On a 1080 x 1920 frame, 1 per cent is 19.2 px. The pixel band decides
+on this canvas; on another canvas compute `share x height`, rounding the
+lower edge up and the upper edge down, so a real size never fails by
+rounding (7 per cent of 1920 is 134.4: 134 px is 6.98 per cent and
+fails, 135 passes). [judgment]
 
-- **Hook**: 7 to 10 per cent (134 to 192 px). The first words the viewer
+- **Hook**: 7 to 10 per cent, 135 to 192 px. The first words the viewer
   reads. The case's hook was 5.2 to 5.7 per cent and read as a caption.
-- **Hero line** (the promise or claim): 4.5 to 6.5 per cent (86 to 125 px).
-- **Supporting line**: 2.8 to 3.6 per cent (54 to 69 px).
+- **Hero line** (the promise or claim): 4.5 to 6.5 per cent, 87 to 125 px.
+- **Supporting line**: 2.8 to 3.6 per cent, 54 to 69 px.
 - **Small and legal**: not below 44 px (2.3 per cent), the floor in
   video-editing. A fixed legal line that does not fit at 44 px is not
   shrunk: see [end-cards.md](end-cards.md).
@@ -70,7 +74,14 @@ on top of that decision:
 
 - **One grid**: both blocks share a box, one anchor and one line-pitch
   rhythm. Arabic line height comes from the brand's guidelines
-  (creative-director typography), as `arabic-titles.md` says.
+  (creative-director typography), as `arabic-titles.md` says; that
+  figure is a body pitch. For Arabic display lines (hooks and hero
+  lines, 87 px and up) a body pitch is far too loose: the case's 1.5
+  left the lines apart. Start at 1.25 to 1.35 times the size and
+  verify by overlay that the lowest descender of one line clears the
+  highest mark of the next by at least 8 per cent of the size.
+  [judgment] The ratio and the body pitch stay with the creative
+  director.
 - **Who leads**: the language of the voice or the first audience; in a
   silent piece, the piece's first language. The leader enters first;
   the second follows 6 frames later. [judgment]

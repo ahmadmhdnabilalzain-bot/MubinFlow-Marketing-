@@ -51,18 +51,28 @@ than 3 per cent (a "content share"). A band under 3 per cent is empty.
 1. **Focal point**: one. Place the hero's centre at 38 to 45 per cent of
    the frame height (y 730 to 860 of 1920), a little above the geometric
    centre, which is where the eye rests. [judgment]
-2. **Scale of the hero**: a single hero object fills at least 15 per
-   cent of the frame area, or 50 per cent of its width. The case's bean was
-   250 x 340 px: 4 per cent of the area. At 560 x 780 px an ellipse
-   covers 16.5 per cent. [judgment]
+2. **Scale, one rule for the pack**: a single hero object fills at
+   least 15 per cent of the frame area or 50 per cent of its width. A
+   product that is shown but is not the hero (a supporting shot, a pack
+   beside the hook) has a lower floor: 12 per cent of the area or 25
+   per cent of the width. When the product is the hero, the hero floor
+   applies. The case's bean was 250 x 340 px: 4 per cent of the area.
+   At 560 x 780 px an ellipse covers 16.5 per cent. [judgment]
+   ([product-and-hook-frame.md](product-and-hook-frame.md) says when
+   the product must be seen and points here for how large.)
 3. **Anchor the layout** on one axis: a centre line, or the start edge of
    the language (left for English, right for Arabic). Everything aligns
    to it or sits on a clear grid of thirds of the zone's height.
-4. **Balance**: compute the ink-weighted centre of the frame (each pixel
-   weighted by how far it differs from the ground). It should fall
+4. **Balance**: compute the ink-weighted centre of the subject (each
+   pixel weighted by how far it differs from the ground). It should fall
    between 40 and 55 per cent of the height and within 8 per cent of the
    width of the anchor. Heavier at the top than at the bottom is the
-   common fault when the bottom was avoided.
+   common fault when the bottom was avoided. The floor does not count:
+   measure with the floor, scrim, ground gradient and grain layers off
+   (name them in the spec so they can be hidden), or, from a final
+   frame alone, weight each pixel by its difference from the median
+   colour of its 96 px neighbourhood, which cancels large flat or
+   gradual areas. The floor is tested by the empty-band test, not here.
 5. **Floor**: where the hero stands on something, draw the floor to the
    bottom edge, with its horizon at 60 to 68 per cent of the height. The
    lower third then reads as a place, not a gap.
@@ -82,6 +92,17 @@ than 3 per cent (a "content share"). A band under 3 per cent is empty.
   cent of the height; the lower field carries texture and the floor.
 - **Ghost hero**: as above.
 
+## Where the hook goes when the zone and the grid crop both apply
+
+A profile grid shows the centre 1:1 of the frame (y 420 to 1500 on
+1080 x 1920; sizes in platform-specs). If the piece can appear in a
+grid, the hook block lies wholly inside that crop and the zone's top
+margin (y 269) is not where it starts: the hook's top edge is at y 440
+or lower. In the "words up" recipe the band between 269 and 440 holds
+picture content and the mark only. If no destination crops to a grid,
+the safe zone alone decides and the hook may start at its top. Write
+which case applies in the spec header.
+
 ## Worked example
 
 Case frame 1 (hook), Rimal Roastery, zone x 65 to 1015, y 269 to 1248.
@@ -94,14 +115,17 @@ cream and empty. Now:
   runs behind the interface area to y 1420.
 - Text: Latin "Roasted / Monday." at 160 px (8.3 per cent of the
   height) black on sage, 7:1; the Arabic line above at the size that
-  fits 950 px, about 128 px (6.7 per cent), measured with the loaded font;
-  block y 560 to 1161 (45 per cent centre).
+  fits 950 px, about 128 px (6.7 per cent), measured with the loaded font,
+  at a display pitch of 1.3; block y 590 to 1132 (45 per cent centre), so
+  inside the grid crop.
 - Tests: empty bands 0; hero 40 per cent of the frame area; ink-weighted
-  centre at 47 per cent of the height; compact mark top left at 72, 285.
+  centre of the subject (floor layers off) at 47 per cent of the
+  height; compact mark top left at 72, 285.
 
 ## Checks from a still
 
-Empty-band shares; hero area; ink-weighted centre; every reading element
+Empty-band shares; hero area; ink-weighted centre (floor off); hook
+inside the grid crop where one applies; every reading element
 inside the zone; the bottom band's luminance; at quarter size
 (270 x 480) the hero and hook still read.
 

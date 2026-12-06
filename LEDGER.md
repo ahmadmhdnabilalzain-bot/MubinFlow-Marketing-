@@ -1074,3 +1074,33 @@ Technical rulings, with one default that waits for the owner.
   where that cannot be done, refunding its price on the operator's
   word. Until the owner answers, the product shows the price as owed
   to the client and puts the choice in the operator's inbox.
+
+### 4aa. Rules the second round of reviews settled (lead, 2026-12-06)
+
+Technical rulings, made so that the workers could go on. None
+changes what the owner decided.
+
+- **Work starts from a plan, never by itself.** Only a periodic
+  document (once, monthly, weekly, quarterly) starts by the calendar.
+  A piece, a campaign or a change starts only from a released
+  document or an event that calls for it.
+- **One plan charge a period, whatever the card.** A second approval
+  in a period charges nothing, also when it names another card. A
+  failed charge can be tried again.
+- **A plan with no content budget is still a plan.** The approval is
+  stored and in force; nothing is charged.
+- **A regulated client releases every public piece itself.** Where
+  the licence puts the client in a regulated sector, or the product
+  cannot tell, every public, paid or sent piece waits for the
+  client, organic posts included, whatever the review switch says.
+- **Arabic speech passes only when it is the script.** A transcript
+  may differ from its script by spelling noise alone. A changed,
+  missing or added word holds the piece; a changed negation, number,
+  date, price or brand name fails it.
+- **A held action is tried again until its time has passed.** A
+  pause or a missing release does not cancel what is queued. An
+  action whose latest time has passed expires and the client is
+  told.
+- **A class of action carries only its own kind of change.** A
+  protective action can pause or take down, and nothing else.
+

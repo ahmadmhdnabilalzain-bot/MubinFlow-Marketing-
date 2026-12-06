@@ -67,7 +67,10 @@ Rules taken from it [judgment on numbers]:
   linear; a point marks the leading end; labels appear as the line
   passes. Time runs left to right in an English chart; the direction of
   an Arabic chart is `viewer-or-person`.
-- **Counter**: from the start value to the exact final value, 24 to 45
+- **Counter** (a numeral that changes in place by sliding or wiping is
+  a series of holds:
+  [holds-and-ambient-motion.md](holds-and-ambient-motion.md)): from the
+  start value to the exact final value, 24 to 45
   frames, ease out; use fixed-width digits so the line does not jitter;
   it ends on the supplied figure with the supplied format. Arabic or
   Latin digits as the destination language sets them (video-editing
