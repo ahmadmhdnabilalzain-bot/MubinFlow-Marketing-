@@ -1,0 +1,67 @@
+# Incrementality: what the ads actually caused
+
+Verified: 2026-12-06
+
+Use when a client asks "would these sales have happened anyway?", before
+raising spend on retargeting or brand terms, and when platform returns
+look too good. Do not use it when the budget is too small to detect an
+effect (see the minimum below).
+
+## Methods, cheapest first
+
+1. Holdout by audience: Meta and Google randomise users into exposed
+   and held-out groups (conversion lift studies). Access is limited:
+   Google Conversion Lift is not on every account, asks about 1,000
+   observed conversions a month, a USD 5,000 minimum budget and at
+   least 7 days (14 recommended) [S37]; Meta runs a randomised
+   holdout through its lift tools and needs a conversions objective
+   [unverified]. Ask the platform representative for the current
+   thresholds before promising a study.
+2. Geography test: split regions into test and control, match them on
+   history, run 3 to 10 weeks plus a cool-down of two weeks or more,
+   lock the assignments, and use physical-presence targeting
+   [unverified]. Geo experiments are an established method [unverified].
+3. Brand and search lift: Google's Brand Lift has a minimum budget over
+   10 days that rises with the number of questions, set by country tier;
+   Search Lift lasts 28 days [unverified]. The UAE
+   tier was not shown on the page I read [unverified].
+4. On-off test in one emirate: pause a campaign for 2 to 4 weeks in
+   one location and compare to others. Weak but cheap [judgment].
+
+## Procedure for a geo or on-off test
+
+1. State the question and the decision it will change.
+2. Pick the outcome (bookings from the client's record, not platform
+   conversions).
+3. Check power: need enough outcomes in each cell. Under about 100
+   outcomes per cell per period, the test will be noisy [judgment].
+4. Match regions or periods on history for 8 weeks before.
+5. Run for at least one full purchase cycle.
+6. Read the difference in outcomes between cells, with a range. Done
+   when you can state the lift as a number with its uncertainty.
+7. Convert into incremental CPA = spend / incremental outcomes.
+
+## Worked mini-example: Daleel Home Care
+
+Question: does brand Search add jobs? Pause brand Search in Al Ain
+for 3 weeks, leave Abu Dhabi running. Compare booked jobs in both
+cities against the 8 weeks before. If Al Ain jobs fall by 5% while
+Abu Dhabi stays level, most brand-click conversions were not
+incremental; reduce brand budget to a defensive floor. Check the
+Google Business Profile does not fill the gap first.
+
+## Rules of thumb [judgment]
+
+- Retargeting and brand search show the highest platform ROAS and the
+  lowest incrementality. Test them before scaling them.
+- Prospecting video rarely shows in last-click; judge it by lift or by
+  geography, not by platform ROAS.
+- Report incrementality with its range; never present one test as a
+  permanent multiplier.
+
+## Pitfalls
+
+- Contamination: people travel between emirates; use larger units.
+- Changing creative or budget mid-test.
+- Reading a test during a Ramadan or sale shift without a control that
+  shares the shift.

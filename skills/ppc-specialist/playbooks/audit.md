@@ -1,0 +1,70 @@
+# Playbook: audit an inherited account
+
+## Trigger
+
+A client arrives with an existing Google, Meta or other ad account.
+
+## Inputs
+
+Exports (not a login): campaign, ad group, keyword, search terms,
+placements, audience, change history, billing summary; access through
+the client's access checklist as read-only if needed.
+
+## Steps
+
+1. Money map: spend by campaign for 90 days, results, cost per result.
+   Done when you can say where the top 80% of spend went.
+2. Tracking: what counts as a conversion; are calls and chats counted;
+   duplicates; consent; offline import
+   ([signals](../frameworks/conversion-signals.md)).
+3. Structure: volume test per campaign
+   ([structure](../frameworks/structure.md)).
+4. Search: match types, negatives, search terms report; share of spend
+   on irrelevant terms.
+5. Meta: events, match quality, audience overlap, learning limited
+   ad sets.
+6. Settings: location option, language, networks (partner networks and
+   Display expansion), auto-apply recommendations, ad rotation,
+   schedule, device.
+7. Creative: ad strength, ad count per group, expired offers, pending
+   or limited ads.
+8. Policy and billing: disapprovals, suspensions history, payment
+   method, who owns the account [S24].
+9. Score each area red, amber or green; list the fixes with expected
+   saving or gain in AED.
+10. Plan: stop the waste in week 1, fix tracking in week 2, rebuild in
+    weeks 3 to 4 only what needs it.
+
+## Decision points
+
+- Rebuild or repair: repair when tracking is sound and structure is
+  near the volume rules; rebuild when more than half of spend is on
+  irrelevant terms or tracking is wrong [judgment].
+- Keep history: do not delete campaigns; pause them, because history
+  informs automated bidding.
+- The Daleel pattern (one campaign, broad keywords, no negatives, calls
+  untracked) is a rebuild of tracking first, then structure.
+
+## Quality gate
+
+An audit note with a red-amber-green table, AED figures, a 30-day
+fix list, and which fixes need sign-off.
+
+## Output
+
+Audit note (text) feeding the `paid-media-plan`.
+
+## Failure modes
+
+- Judging by platform-reported ROAS without checking tracking.
+- Pausing everything on day one and losing learning and leads.
+- Writing weaknesses of the previous agency into public files.
+
+## Spend guardrail
+
+No budget change in the audit period except stopping clear waste
+(irrelevant terms, broken URLs) with sign-off.
+
+## Effort
+
+Half a day to a day.

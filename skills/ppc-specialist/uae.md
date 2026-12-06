@@ -1,0 +1,108 @@
+# The UAE angle for paid media
+
+Verified: 2026-12-06
+
+General market, culture and calendar facts live in the
+[UAE market pack](../uae-market/SKILL.md) and sector rules in the
+[compliance pack](../compliance/SKILL.md). This file holds what changes
+in paid campaigns.
+
+## Language and location
+
+- Run Arabic and English as separate ads and, where budgets allow,
+  separate campaigns; each language reads its own search terms and
+  needs its own negatives ([match types](frameworks/match-negatives.md)).
+- Arabic copy keeps the same character limits as English (headlines
+  30, descriptions 90 on Google); double-width characters count as two
+  [S16]. Write natural Modern Standard Arabic suited to the Gulf;
+  use Khaleeji dialect only where the creative brief asks.
+- Check right-to-left previews in every placement.
+- Google location targeting defaults to presence or interest; use
+  presence only for strict service areas [unverified]. Target by emirate,
+  and by city when capacity differs (Abu Dhabi and Al Ain for Daleel).
+- Google is removing the campaign language setting for Search from
+  September 2026; ads match on the ad's language, so make sure each ad
+  is in one language [unverified]. Check live status in the account.
+- Reaching expatriate segments: nationality and ethnicity are not
+  allowed targeting attributes. Use language, interest in content
+  (cricket, regional news), and creative in the community's language,
+  within platform policy ([compliance](../compliance/SKILL.md)). Do not
+  state the segment as a personal attribute in copy ("Are you an
+  Indian expat?"): policies restrict implying knowledge of personal
+  attributes [unverified].
+- The expatriate share is large (about 88 to 89 percent in secondary
+  sources; no official nationality split was found) [unverified]. The
+  UAE had about 12.06 million residents in 2025 and 64 percent were
+  male in 2024 [unverified].
+
+## Platform reach
+
+- DataReportal reports UAE ad reach of 12.5 million on TikTok (18+),
+  10 million on LinkedIn, 9.7 million on Facebook, 8.05 million on
+  Instagram, 8.37 million on YouTube and 5.13 million on Snapchat; the
+  figures are platforms' potential reach, not unique people
+  [S35].
+- Social identities skew heavily male (about two-thirds) in that
+  report, so check audience composition before assuming women 24 to 45
+  (Sahaab) are easy to reach [S35].
+
+## Leads by WhatsApp and phone
+
+- Most UAE small-business sales start with a call or a WhatsApp
+  message. Count them ([signals](frameworks/conversion-signals.md)) and
+  build the reply process into the plan
+  ([WhatsApp](playbooks/whatsapp-lead-forms.md)).
+- Telemarketing rules limit hours (9am to 6pm), repeat calls, and
+  marketing messages; follow the client's counsel [unverified].
+- Consent: UAE personal data law prohibits processing without consent
+  apart from narrow exceptions [S34].
+
+## Calendar and bidding
+
+- Ramadan 2027 is expected to start on 8 February 2027, with Eid
+  al-Fitr on 9 or 10 March 2027, pending moon sighting
+  [S32]. Official dates are set by sighting.
+- Private-sector working hours were cut by two hours a day in Ramadan
+  2026, with flexible schedules [unverified]; expect a similar rule
+  but confirm when announced [unverified].
+- Plan [judgment]:
+  - Two weeks before Ramadan: raise budgets for gifting, food,
+    household and home services; build reminder audiences.
+  - During Ramadan: shift schedules to after iftar and late evening
+    (about 9pm to 2am); lower daytime bids; push chat and delivery
+    offers that fit; leads for B2B slow.
+  - Last ten days and Eid: gifting peak; cap frequency; avoid
+    discounts that look careless in tone.
+  - After Eid: reduce spend for two weeks as travel starts.
+- Summer (April to September for Daleel): capacity limits mean a
+  campaign must be able to slow down; keep daily budgets adjustable by
+  dispatcher hours.
+- December and National Day: gifting and sales peaks (Rimal).
+
+## Sector rules in brief
+
+- Clinics: the Dubai Health Authority standard requires the facility's
+  federal licence number on its official social accounts and bans
+  absolute claims such as "best" or "only" [unverified]. Before-and-
+  after imagery and outcome claims are restricted. A doctor reviews
+  every claim. Get the written advertising approval before launch.
+- Property: Dubai needs a Trakheesi permit number for advertising,
+  with fees stated by the Land Department [S33]. Abu Dhabi has its
+  own permit process [unverified]. Put the number in every ad and page
+  where required.
+- Alcohol: not allowed on Meta in the UAE [S36].
+- Gaming: licensed operators only on Google [unverified].
+- Tax and finance (Tharwa): no promises of a tax outcome; dated claims.
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.
+
+## Billing in AED
+
+See [billing](frameworks/billing.md): set AED at account creation,
+postpay on Google (prepay is not offered in the UAE) [S23], VAT
+treatment by the client's accountant [unverified].
+
+## Viewability and reach buys
+
+Standards are global [unverified]; there is no UAE-specific standard in
+the sources read.

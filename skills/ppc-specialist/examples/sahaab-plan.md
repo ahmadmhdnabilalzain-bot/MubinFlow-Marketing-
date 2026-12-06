@@ -1,0 +1,93 @@
+# Example: paid media plan for Sahaab Skin Clinic (fictional)
+
+Artifact `paid-media-plan`, version 1, 2026-12-06. Client: Sahaab Skin
+Clinic, Jumeirah, Dubai. Author: PPC Specialist. Approver: performance
+lead. Period: January to June 2027.
+
+## 1. Objective and break-even
+
+- Goal: from 55 to 95 new-patient consultations a month within six
+  months, at no more than AED 260 per booked consultation.
+- Value: first visit AED 650; twelve-month patient value AED 4,200.
+  Gross margin is not in the brief: requested from the performance
+  lead. The AED 260 cap is held until margin arrives.
+- If 70% of booked consultations attend [judgment], cost per attended
+  visit at the cap is AED 371, 57% of first-visit value. This pays back
+  on the twelve-month value only; the plan says so to the client.
+- Budget check: AED 25,000 at AED 260 buys 96 bookings a month at the
+  cap, so the budget only just covers the goal. Any miss against the
+  forecast below means the goal and budget disagree: escalate.
+
+## 2. Platforms and roles
+
+- Google Search: demand that exists (laser hair removal, acne,
+  pigmentation). 60% of budget (AED 15,000).
+- Meta (Instagram first): women 24 to 45, Arabic and English; lead and
+  chat campaigns. 35% (AED 8,750).
+- Reserve for tests 5% (AED 1,250) [judgment].
+- Left out: TikTok and LinkedIn (no audience fit at this budget);
+  Performance Max (no product feed, tracking too thin).
+
+## 3. Policy gate (blocks launch)
+
+- Healthcare advertising needs the regulator's approval before it runs;
+  the brief shows no approval number. No ad is built until Faisal
+  supplies it and Dr Reem signs the claims.
+- No before-and-after images; no outcome promises; no "best" or
+  "only". Google disallows some healthcare topics in the UAE
+  (fertility, birth control) [S25]; injectables copy is checked
+  against sector rules ([compliance](../../compliance/SKILL.md)).
+- No customer lists or lookalikes for sensitive health categories on
+  Google [S26]; Meta lists are used only with consent on record.
+
+## 4. Structure
+
+- Search: Brand (exact, AED 15 a day); Laser (Arabic and English
+  separate); Acne and pigmentation (Arabic and English separate);
+  Injectables held until the approval covers them.
+- Meta: one prospecting campaign, two ad sets (Arabic, English), one
+  retargeting set (site and Instagram engagers, 30 days). Each ad set
+  needs budget for 50 events a week or the sets merge
+  ([bidding](../frameworks/bidding.md)).
+
+## 5. Tracking (blocks launch)
+
+- Today the site counts page views only. Before launch: booking-form
+  event, click-to-call and WhatsApp click events, call tracking with a
+  60-second threshold, hashed enhanced conversions, Meta server events
+  with shared event IDs, weekly import of booked and attended outcomes
+  from Faisal's sheet. Owner: marketing analyst with web developer.
+  Test by 2027-01-10.
+- Attribution: Google data-driven, 30-day click; Meta 7-day click,
+  1-day view; recorded in the build.
+
+## 6. Forecast (monthly, from month 3, AED)
+
+- Low: 70 bookings at AED 357 per booking (30% worse conversion).
+- Base: 95 bookings at AED 263.
+- High: 120 bookings at AED 208 (30% better).
+- Assumes click-to-booking conversion of 8% on Search and 3% on Meta
+  [judgment]. Months 1 and 2 are learning: expect 50 to 60 bookings.
+- Base sits just over the cap, so the plan asks that the cap hold as an
+  average, with months 1 and 2 above it.
+
+## 7. Guardrails
+
+- Monthly cap AED 25,000; daily cap AED 820; change steps 20% budget and
+  15% target once per learning period
+  ([guardrails](../frameworks/guardrails.md)).
+- Pause on any disapproval of a clinical claim; report within a day.
+
+## 8. Test queue
+
+1. Arabic against English message on Search (separate campaigns).
+2. Doctor-led video against clinic-room video on Meta.
+3. WhatsApp entry against short form.
+
+## 9. Risks
+
+- Approval delay and tracking build delay both move launch.
+- Reply speed: Sahaab's WhatsApp reply must be under 5 minutes in
+  hours ([WhatsApp](../playbooks/whatsapp-lead-forms.md)).
+- Ramadan 2027 begins about 8 February: evening schedule shift
+  ([UAE angle](../uae.md)).
