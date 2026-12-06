@@ -1,0 +1,466 @@
+{
+  "_from": "skills/performance-lead/examples/rimal-budget-allocation.md",
+  "envelope": {
+    "artifact": "budget-allocation",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2027-01-24",
+    "author": "performance-lead",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "marketing-strategy",
+        "version": 2
+      },
+      {
+        "artifact": "performance-report",
+        "version": 6
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "managing-director",
+      "date": "2027-01-27"
+    },
+    "clientApproval": {
+      "name": "Layla",
+      "role": "founder",
+      "date": "2027-01-24",
+      "proof": {
+        "$lines": [
+          "email thread \"February media\"",
+          "(envelope AED 35,000, excluding VAT",
+          "and fees)"
+        ]
+      }
+    },
+    "openItems": [
+      {
+        "item": {
+          "$lines": [
+            "Replace delivery and refusal costs",
+            "with actuals"
+          ]
+        },
+        "owner": {
+          "person": "Omar"
+        },
+        "due": "2027-02-07"
+      },
+      {
+        "item": {
+          "$lines": [
+            "Check windows and duplicates (1.41",
+            "ratio)"
+          ]
+        },
+        "owner": "marketing-analyst",
+        "due": "2027-02-14"
+      },
+      {
+        "item": {
+          "$lines": [
+            "Confirm the evening gifting offer"
+          ]
+        },
+        "owner": {
+          "person": "Layla"
+        },
+        "due": "2027-02-03"
+      },
+      {
+        "item": "Brand pause test by emirate",
+        "owner": "ppc-specialist",
+        "due": "2027-03-15"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "ppc-specialist",
+        "next": {
+          "$lines": [
+            "Writes `paid-media-plan` inside the",
+            "lines"
+          ]
+        },
+        "by": "2027-02-01"
+      },
+      {
+        "to": "seo-specialist",
+        "next": {
+          "$lines": [
+            "Plans organic work to the stated roles"
+          ]
+        },
+        "by": "2027-02-01"
+      },
+      {
+        "to": "crm-email-specialist",
+        "next": {
+          "$lines": [
+            "Plans two gifting sends to its row"
+          ]
+        },
+        "by": "2027-02-01"
+      },
+      {
+        "to": "account-manager",
+        "next": {
+          "$lines": [
+            "Shares with Layla; changes need",
+            "approval"
+          ]
+        },
+        "by": "2027-01-28"
+      },
+      {
+        "to": "marketing-analyst",
+        "next": "Issues `measurement-plan` v2",
+        "by": "2027-02-01"
+      }
+    ]
+  },
+  "body": {
+    "verdictAsk": {
+      "summary": {
+        "$lines": [
+          "February 2027 (28 days). Put 71 per",
+          "cent of media into Google capture and",
+          "Meta prospecting, 4 per cent into",
+          "retargeting, 7 per cent into brand",
+          "search, 13 per cent into tests and",
+          "hold 5 per cent in reserve. Expect AED",
+          "66,100 to 105,100 of ad-driven",
+          "revenue, base AED 86,000, about",
+          "break-even on first orders. Biggest",
+          "risk: Ramadan evening demand lifts",
+          "cost per click."
+        ]
+      },
+      "decisions": [
+        {
+          "question": {
+            "$lines": [
+              "May we run the evening gifting offer",
+              "from 2027-02-08?"
+            ]
+          },
+          "recommendation": "Yes",
+          "deadline": "2027-02-03"
+        }
+      ]
+    },
+    "unitEconomics": {
+      "priceBasis": "ex-vat",
+      "contributionPerOrder": {
+        "amount": "53.59",
+        "arithmetic": {
+          "$lines": [
+            "53.59 / 138 = 0.3883 from the fixture",
+            "costs: goods AED 57.96, card fee AED",
+            "5.00, delivery AED 12, packaging AED 4",
+            "and AED 5.45 for refused",
+            "cash-on-delivery orders (28 per cent",
+            "of orders on cash, 14 per cent",
+            "refused). Method: the measurement",
+            "pack's unit economics file."
+          ]
+        }
+      },
+      "breakEvenRoas": 2.58,
+      "allowableCpa": "59.84",
+      "newCustomerRoasFloor": 2.31,
+      "cushion": 1.2,
+      "goalCheck": {
+        "goalConversions": {
+          "notKnown": {
+            "$lines": [
+              "the example states the goal in AED,",
+              "not as orders"
+            ]
+          }
+        },
+        "costCeiling": "100000.00",
+        "budgetCanBuyIt": {
+          "$lines": [
+            "AED 400,000 a month at blended",
+            "efficiency 4 allows AED 100,000 of",
+            "marketing spend; today AED 210,000",
+            "over AED 35,000 media is 6.0, so",
+            "efficiency is not the constraint;",
+            "reach is."
+          ]
+        }
+      }
+    },
+    "allocation": {
+      "envelope": "35000.00",
+      "channelLines": [
+        {
+          "channel": {
+            "$lines": [
+              "Google Shopping and non-brand search"
+            ]
+          },
+          "role": "capture",
+          "amount": "13750.00",
+          "share": 39.3,
+          "evidence": {
+            "$lines": [
+              "Marginal deflated ROAS about 3.1 on",
+              "the last step (over-claim ratio 1.41)."
+            ]
+          },
+          "target": {
+            "value": 2.8,
+            "unit": "ratio"
+          },
+          "floor": {
+            "value": 2.58,
+            "unit": "ratio"
+          },
+          "ceiling": "14500.00",
+          "forecast": {
+            "low": "34375.00",
+            "base": "42625.00",
+            "high": "49500.00"
+          },
+          "stopLoss": {
+            "$lines": [
+              "Below 2.58 for two reads of at least",
+              "30 orders, cut 25 per cent."
+            ]
+          },
+          "owner": "ppc-specialist"
+        },
+        {
+          "channel": "Google brand search",
+          "role": "capture",
+          "amount": "2500.00",
+          "share": 7.1,
+          "evidence": {
+            "$lines": [
+              "Claimed ROAS 9.0 gives AED 22,500",
+              "claimed; incremental share 30 to 50",
+              "per cent, base 40 per cent, so AED",
+              "9,000 [judgment]."
+            ]
+          },
+          "target": {
+            "notKnown": "the example sets no target"
+          },
+          "floor": {
+            "value": 2.58,
+            "unit": "ratio"
+          },
+          "ceiling": "2500.00",
+          "forecast": {
+            "low": "6750.00",
+            "base": "9000.00",
+            "high": "11250.00"
+          },
+          "stopLoss": {
+            "$lines": [
+              "Cut to AED 1,000 if the March pause",
+              "test shows under 30 per cent."
+            ]
+          },
+          "owner": "ppc-specialist"
+        },
+        {
+          "channel": "Meta prospecting",
+          "role": "create",
+          "amount": "11000.00",
+          "share": 31.4,
+          "evidence": {
+            "$lines": [
+              "Deflated ROAS 2.1 on first orders",
+              "loses AED 2,030 there and recovers AED",
+              "12,020 over 90 days (x 1.34)."
+            ]
+          },
+          "target": "59.84",
+          "floor": {
+            "value": 1.93,
+            "unit": "ratio"
+          },
+          "ceiling": "11500.00",
+          "forecast": {
+            "low": "18700.00",
+            "base": "23100.00",
+            "high": "28600.00"
+          },
+          "stopLoss": {
+            "$lines": [
+              "CPA above AED 95 over 25 purchases,",
+              "cut 25 per cent and rotate angles."
+            ]
+          },
+          "owner": "ppc-specialist"
+        },
+        {
+          "channel": "Meta retargeting",
+          "role": "capture",
+          "amount": "1500.00",
+          "share": 4.3,
+          "evidence": {
+            "$lines": [
+              "Cut from 6,000 after the holdout",
+              "showed about one claimed order in",
+              "seven was incremental."
+            ]
+          },
+          "target": {
+            "notKnown": "the example sets no target"
+          },
+          "floor": {
+            "value": 2.58,
+            "unit": "ratio"
+          },
+          "ceiling": "1500.00",
+          "forecast": {
+            "low": "3300.00",
+            "base": "4500.00",
+            "high": "5700.00"
+          },
+          "stopLoss": {
+            "$lines": [
+              "Below 2.58 for two reads, switch off."
+            ]
+          },
+          "owner": "ppc-specialist"
+        }
+      ],
+      "ownedChannels": {
+        "spend": "0.00",
+        "pacingByWeek": {
+          "$lines": [
+            "Sends run on the existing Klaviyo",
+            "plan; one gifting send on 2027-03-01",
+            "and one on 2027-03-05, for the",
+            "`crm-email-specialist`."
+          ]
+        }
+      },
+      "testBudget": {
+        "amount": "4500.00",
+        "share": 12.9,
+        "promotionRule": {
+          "$lines": [
+            "A test with deflated ROAS above 2.58",
+            "on 15 orders moves to a main line."
+          ]
+        }
+      },
+      "reserve": {
+        "amount": "1750.00",
+        "share": 5,
+        "movedBy": "performance-lead"
+      },
+      "totalsCheck": {
+        "linesTotal": "35000.00",
+        "sharesTotal": 100
+      }
+    },
+    "pacing": {
+      "plan": {
+        "$lines": [
+          "AED 33,250 deployable over 28 days,",
+          "AED 1,187.50 a day; weights evenings 9",
+          "pm to 1 am 45 per cent of Ramadan",
+          "spend [judgment], weekends 1.2, payday",
+          "week 1.15."
+        ]
+      },
+      "platformLimits": [
+        {
+          "platform": "Google",
+          "dailyOvershootRule": {
+            "$lines": [
+              "Up to twice the daily budget on a day"
+            ]
+          },
+          "monthlyCap": {
+            "$lines": [
+              "Up to 30.4 times the daily budget in a",
+              "month"
+            ]
+          },
+          "source": "S1"
+        },
+        {
+          "platform": "Meta",
+          "dailyOvershootRule": {
+            "$lines": [
+              "Daily budgets run up to 75 per cent",
+              "over on a day"
+            ]
+          },
+          "monthlyCap": {
+            "$lines": [
+              "A Sunday-to-Saturday week is capped at",
+              "7 times the daily budget"
+            ]
+          },
+          "source": "S2"
+        }
+      ],
+      "checkpoints": {
+        "dates": [
+          "2027-02-07",
+          "2027-02-14",
+          "2027-02-21",
+          "2027-02-25"
+        ],
+        "lowRatio": 0.85,
+        "highRatio": 1.1,
+        "action": "act"
+      }
+    },
+    "measurementCounting": {
+      "conversionPerChannel": {
+        "$lines": [
+          "A delivered order, with",
+          "cash-on-delivery refusals removed",
+          "weekly; WhatsApp enquiries are counted",
+          "as leads, not orders."
+        ]
+      },
+      "attributionSettings": {
+        "$lines": [
+          "Google data-driven [S7]; Meta 7-day",
+          "click for decisions and 1-day click",
+          "for tests [S13]; unchanged all month."
+        ]
+      },
+      "reconciliation": {
+        "businessSource": "Shopify delivered orders",
+        "tolerance": 1.3
+      }
+    },
+    "seasonalCapacity": {
+      "calendar": [
+        {
+          "event": "Ramadan begins (about)",
+          "date": "2027-02-08",
+          "status": "forecast"
+        },
+        {
+          "event": "Eid al-Fitr",
+          "date": "2027-03-09",
+          "status": "forecast"
+        }
+      ],
+      "capacity": {
+        "notApplicable": {
+          "$lines": [
+            "Rimal is not capacity-bound; the",
+            "roast-to-door promise of five days",
+            "sets a delivery cut-off banner, set by",
+            "Omar."
+          ]
+        }
+      }
+    }
+  }
+}

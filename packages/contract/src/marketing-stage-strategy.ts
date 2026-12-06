@@ -21,6 +21,11 @@ import {
   MarketingMeasurementPlan,
 } from "./marketing-art-measurement-plan";
 import {
+  MARKETING_BUDGET_ALLOCATION_HEADER,
+  MARKETING_BUDGET_ALLOCATION_SECTIONS,
+  MarketingBudgetAllocation,
+} from "./marketing-art-budget-allocation";
+import {
   MARKETING_STRATEGY_SECTIONS,
   MarketingStrategy,
 } from "./marketing-art-marketing-strategy";
@@ -49,6 +54,11 @@ export const MARKETING_STAGE_STRATEGY = {
     schema: MarketingMeasurementPlan,
     sections: MARKETING_MEASUREMENT_PLAN_SECTIONS,
     header: MARKETING_MEASUREMENT_PLAN_HEADER,
+  },
+  "budget-allocation": {
+    schema: MarketingBudgetAllocation,
+    sections: MARKETING_BUDGET_ALLOCATION_SECTIONS,
+    header: MARKETING_BUDGET_ALLOCATION_HEADER,
   },
   "marketing-strategy": {
     schema: MarketingStrategy,
