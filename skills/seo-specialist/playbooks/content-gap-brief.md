@@ -17,7 +17,9 @@ the copywriter (the copywriter produces `copy-deliverable`).
    expert check.
 4. Write one brief per piece (below). Done when the copywriter can
    write without asking about intent, sections or sources.
-5. Compare the draft with the brief, not against taste: intent
+5. Review the `copy-deliverable` against the brief and record the verdict
+   (agree, change or object) on its Reviews line; compare the draft with
+   the brief, not against taste: intent
    matched, sections present, claims sourced, internal links placed,
    expert check recorded.
 6. After publication: confirm indexing, add internal links from three

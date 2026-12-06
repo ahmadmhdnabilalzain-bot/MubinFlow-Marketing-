@@ -4,97 +4,90 @@
 - Version: v1, 2026-12-06
 - Author: `seo-specialist`
 - Status: signed off
-- Built from: `client-brief` v1, `access-checklist` v1, `measurement-plan` v1
+- Built from: `client-brief` v1, `access-checklist` v1,
+  `measurement-plan` v1, crawl exports daleel-raw.csv, daleel-js.csv
 - Sign-off: `performance-lead`, 2026-12-08
 
-Example of the [template](../templates/seo-audit.md) (summary).
-Figures are invented for the example. Site: `daleelhome.example`
-(WordPress, English with partial Arabic). Date 2026-12-06.
-
-## Header
-
-Scope: whole site, two cities (Abu Dhabi, Al Ain), English and Arabic.
-Data: Search Console 16 months, GA4 12 months, a raw and a rendered
-crawl of 1,180 URLs. Not available: server logs; staging.
+## Scope and context
+- Site and hosts: `daleelhome.example`, WordPress; English with partial
+  Arabic; Abu Dhabi and Al Ain sections.
+- Data used: Search Console 2025-08-01 to 2026-11-30; GA4 2025-12-01 to
+  2026-11-30; two crawls of 1,180 URLs on 2026-12-03 (raw and rendered).
+- Not seen: server logs and staging; the host has not shared them yet.
 
 ## Verdict
-
-- Indexing: amber. 1,180 crawled URLs, 640 in the sitemap, 410
-  indexed. 310 are parameter URLs from the quote form and filters.
+- Indexing: amber. 1,180 crawled URLs, 640 in the sitemap, 410 indexed;
+  310 URLs are parameter duplicates.
 - Rendering and speed: amber. Service pages LCP 3.4 s at the 75th
-  percentile on mobile; CLS good.
-- Architecture: red. The AC servicing page has 4 inlinks and sits at
-  depth 3; city pages are reachable only from the footer.
-- Content and intent: amber. Pages match the intent, but each is about
-  200 words and Arabic pages are copies of English text.
-- Links and trust: green. 96 referring domains, mostly directories; no
-  manual action. Reviews are strong in Abu Dhabi (540) and weak in
-  Al Ain (73).
-- Biggest constraint: starving of the money pages by architecture, not
-  link authority.
+  percentile on mobile.
+- Architecture: red. The AC servicing page has 4 inlinks, 3 clicks deep.
+- Content and intent: amber. Pages match intent but run about 200 words;
+  Arabic pages copy the English text.
+- Links and trust: green. 96 referring domains, no manual action;
+  reviews 4.6 (540) in Abu Dhabi, 4.1 (73) in Al Ain.
+- Biggest constraint: money pages starved of internal links, not a lack
+  of authority.
 
 ## Baseline
+| Measure | Last 3 months | Last 12 months | Source report |
+|---------|---------------|----------------|---------------|
+| Organic clicks | 6,400 | 21,300 | Search Console |
+| Impressions | 310,000 | 1,050,000 | Search Console |
+| Non-brand share | 33% | 31% | Search Console |
+| Indexed pages | 410 | 410 | Page indexing |
+| Organic conversions | Not known: calls untracked | Not known | GA4 |
 
-Organic clicks last 3 months: 6,400; non-brand 2,100 (33 per cent);
-organic leads (calls and WhatsApp clicks) tracked from September only;
-indexed 410.
+Organic conversions: call tracking starts after the `measurement-plan`
+v2 events ship; until then use form submissions as a proxy.
 
-## Findings (selected)
+## Findings
+| Id | Finding | URLs affected | Share of site | Priority |
+|----|---------|---------------|---------------|----------|
+| F-01 | Parameter URLs indexed | 310 | 26% | 9.0 |
+| F-02 | Money pages lack inlinks | 12 | 1% | 8.0 |
+| F-03 | City pages are near clones | 2 | 0.2% | 5.0 |
+| F-04 | Arabic pages copy English | 38 | 3% | 4.0 |
 
-### F-01 Parameter URLs indexed
-- Evidence: 310 URLs with `?service=` and `?area=`; samples A, B, C;
-  28 per cent of indexed pages. Status "Duplicate without
-  user-selected canonical" for 190 of them.
-- Why: duplicates dilute links and slow discovery of real pages.
-- Fix: self-canonical on clean URLs; disallow the parameters in
-  robots.txt after canonicals are cleaned; remove them from internal
-  links ([facets](../frameworks/duplicates-facets.md)).
-- Owner and effort: web-developer, 1 day. Effect: cleaner index within
-  4 to 8 weeks; no traffic claim; confidence high [judgment].
+| Id | Fix | Owner | Effort | Effect | Confidence |
+|----|-----|-------|--------|--------|------------|
+| F-01 | Canonicals, disallow | web-developer | 8 h | Index, 4-8 wk | high |
+| F-02 | Menu entry, 14 links | web-developer | 4 h | Reach, 6-10 wk | medium |
+| F-03 | One real page per city | copywriter | 16 h | Not claimed | medium |
+| F-04 | Native Arabic copy | copywriter | 40 h | Clicks, 3-6 mo | medium |
 
-### F-02 Money pages lack internal links
-- Evidence: inlink counts for AC servicing (4), AC repair (6), plumbing
-  (5); the blog has 14 AC posts that link nowhere.
-- Fix: main menu entry, contextual links from 14 posts, city blocks.
-  Effort: 0.5 day. Effect: expected rise in impressions on AC clusters
-  in 6 to 10 weeks, medium confidence [judgment].
-
-### F-03 City pages are doorway-risk clones
-- Evidence: Abu Dhabi and Al Ain AC pages share 92 per cent of text.
-- Fix: one page per city with real differences (technicians, areas,
-  response times, local reviews, prices); do not create further area
-  pages without distinct content. [S26]
-- Effort: 2 days with the copywriter.
-
-### F-04 Arabic is a copy
-- Evidence: Arabic pages without separate research; titles in English.
-- Fix: Arabic keyword research and native copy
-  ([multilingual](../playbooks/multilingual-seo.md)).
+Evidence: F-01 has 190 URLs marked "Duplicate without user-selected
+canonical"; F-02 uses inlink counts from the crawl (AC servicing 4, AC
+repair 6, plumbing 5); F-03 shares 92 per cent of its text; F-04 titles
+are English on Arabic pages. Effects are ranges `[judgment]`.
 
 ## Quick wins
-
-Titles on five money pages; hours and phone on the Al Ain profile;
-reply to the 11 unanswered Al Ain reviews; add the sitemap to
-robots.txt.
+| Page | Exact edit | Effort |
+|------|------------|--------|
+| AC servicing | New title and H1 per keyword map | 0.5 h |
+| Robots file | Add the sitemap line | 0.1 h |
+| Al Ain profile | Reply to 11 unanswered reviews | 1 h |
 
 ## Not an issue
+| Item flagged | Checked how | Why rejected |
+|--------------|-------------|--------------|
+| Missing meta keywords tag | Crawl field | Not used by Google [unverified] |
+| Multiple H1 on 3 templates | Rendered DOM | Only one is visible |
 
-Missing meta keywords tag (not used by Google) [unverified];
-"multiple H1" warnings
-on three templates where only one H1 is visible.
-
-The audit passes the [pre-handoff](../checklists/pre-handoff.md)
-checklist.
+## Appendix
+- Crawl settings: Googlebot smartphone agent; raw and rendered; depth 10.
+- Exports saved: daleel-raw.csv and daleel-js.csv, 2026-12-03.
+- Sources cited: S10, S26, S38, S40.
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Canonicals first, then robots disallow | web-developer | 2026-12-20 |
-| Client decision: one Al Ain profile or two | Khalid | 2026-12-15 |
+| Canonicals before robots disallow | `web-developer` | 2026-12-20 |
+| One Al Ain profile or two | Khalid, owner | 2026-12-15 |
+| Server logs not yet shared | `operations-manager` | 2026-12-15 |
+| Re-audit | `seo-specialist` | 2027-03-06 |
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `web-developer` | CS-01 (F-01, F-02) | 2026-12-22 |
-| `copywriter` | City pages (CS-02) and Arabic copy (CS-03) | 2027-01-15 |
-| `seo-specialist` | Re-audit | 2027-03-06 |
+| `web-developer` | Apply CS-01 (F-01, F-02) | 2026-12-22 |
+| `copywriter` | City pages and Arabic copy, briefs B-01 to B-03 | 2027-01-15 |

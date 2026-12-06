@@ -1,66 +1,73 @@
-# On-page and technical changes to implement (`seo-change-set`)
-
-- Client: name of the client
-- Version: v1, date written
-- Author: `seo-specialist`
-- Status: draft | in review | changes requested | signed off | released
-- Built from: `seo-audit` v1, `keyword-map` v1
-- Sign-off: `performance-lead`, date
-- Release: who, date, level 1 | standing release name
+# Template: seo-change-set
 
 Artifact `seo-change-set`: on-page and technical changes to implement.
 Built with [the change-set playbook](../playbooks/on-page-change-set.md).
+The whole structure is in the block below. The web-developer reads, for
+each change, the page, the change, the reason, the priority and the
+effort; the copywriter reads the body-copy rows. Any change to a live
+site is a release by a person, or applied under a standing release.
 
-## Structure
+```
+# On-page and technical changes to implement (`seo-change-set`)
 
-### 1. Scope and context
-- Client, site, release name, date, author, implementer, planned launch
-  and review date. The change class: content, template, redirect, robots,
-  structured data, speed. Say if it is a test and how it will be measured.
+- Client: client name
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `seo-specialist`
+- Status: draft | in review | changes requested | signed off | released
+- Built from: `seo-audit` v<n>, `keyword-map` v<n>
+- Sign-off: `performance-lead`, <YYYY-MM-DD>
+- Release: <who>, <YYYY-MM-DD>, level <n> | standing release <name>
 
-### 2. Why this set
-- The findings or clusters it answers (ids from `seo-audit` and
-  `keyword-map`), the expected effect and the measurement window.
+## Scope and purpose
+- Change set id and class: content, template, redirect, robots,
+  structured data or speed.
+- Answers: finding ids and cluster ids it responds to.
+- Planned launch: YYYY-MM-DD, and who applies it (agent id).
+- Test or rollout: one of test, rollout with monitoring.
 
-### 3. Change rows (one block per URL or template)
-- Id and URL (or template and rule that selects URLs).
-- Current value and new value, side by side, for each field changed:
-  title, meta description, H1, headings, body edits, canonical, robots
-  meta, internal links added or removed with anchors and destinations,
-  structured data type and fields, image alt text, redirect source and
-  target and status code.
-- Reason in one line, tied to a keyword cluster or finding.
-- Language and the paired URL in the other language.
-- Character and pixel checks done (see titles framework).
-- Owner and status.
+## Changes
+| Id | Page | Change | Priority | Effort |
+|----|------|--------|----------|--------|
+One row per page or template; Id CR-01 upward; page a path or the
+template and its rule; change in a few words; priority 1 is first;
+effort in hours.
 
-### 4. Rules for templates
-- For rule-based changes: the pattern, the fields it draws on, a sample
-  of five rendered outputs, edge cases (missing field, long name, Arabic).
+## Field changes
+- One bullet per field changed: change id, field, current value, new
+  value, reason. Fields: title, description, H1, body, canonical,
+  robots, internal links with anchors, structured data, alt text. The
+  reason is one line tied to a cluster or finding id. Arabic pages name
+  the paired URL and carry the Arabic text with an English gloss.
 
-### 5. Redirect map
-- Old URL, new URL, status, reason. One hop only.
+## Template rules
+- Pattern and the fields it draws on, with five sample outputs and the
+  edge cases (missing field, long name, Arabic).
 
-### 6. Do-not-touch list
-- URLs that already perform, so nobody edits them without agreement.
+## Redirects
+| Old URL | New URL | Status | Reason |
+|---------|---------|--------|--------|
+One hop only; status 301 or 308; "Not applicable:" and why if none.
 
-### 7. Pre-launch checks and rollback
-- The checks from [change-set review](../checklists/change-set-review.md),
-  and how to revert within a day if clicks fall.
+## Do not touch
+- Pages that already perform and are not to be edited, with why.
 
-### 8. Measurement
-- Metrics, the comparison set, start and end of the window, the decision
-  rule (what result keeps the change, what reverses it).
+## Checks and rollback
+- The checks run from the change-set review checklist and who runs them.
+- Rollback: how to revert within a day, and who decides.
 
-Dependencies and rollback owners are rows of Open items; the
-implementer and the `qa-report` confirmation are rows of Hand-off.
+## Measurement
+- Metric, comparison set, window start and end (YYYY-MM-DD), and the
+  decision rule: what result keeps the change, what reverses it.
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Risk, open decision or dependency, one per row | role | date |
+Dependencies, copy still to be written, regulator or expert checks;
+owner an agent id or a named role; due a date.
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| Role receiving the work | The next action | date |
+One row for `web-developer` (apply the rows, send the `qa-report`) and
+one for `copywriter` (body copy by brief id); by a date.
+```

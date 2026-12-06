@@ -71,3 +71,14 @@ four templates and examples, consumed artifacts named in playbook
 inputs, KPI and calendar facts linked to their homes, Sahaab page
 figures matched to the fixture file, advertiser permit regulator named
 as the National Media Authority.
+
+## Final round (2026-12-06)
+
+Each template holds its whole structure in one fenced block and its
+example carries the same headings and fills every field. The change set
+gained priority and effort columns and a field-changes section; the
+ranking report gained a rankings table and a local and links section.
+The review verdicts on the landing page build, QA report and copy
+deliverable go on the Reviews line of that document. The sitemap limit,
+the crawler fetch limit and the 16-month retention are held in `tools.md`
+with their sources.

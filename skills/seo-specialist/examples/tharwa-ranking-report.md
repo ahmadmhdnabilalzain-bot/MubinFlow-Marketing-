@@ -4,84 +4,82 @@
 - Version: v1, 2026-12-03
 - Author: `seo-specialist`
 - Status: released
-- Built from: `optimisation-plan` v4, `measurement-plan` v2
+- Built from: `measurement-plan` v2, `seo-change-set` v1,
+  then Search Console and GA4 exports for November 2026; the
+  optimisation plan is also useful, since it is written from this report
 - Sign-off: `performance-lead`, 2026-12-03
-- Release: Arjun, 2026-12-04, level 1
-
-Example of the [template](../templates/ranking-report.md), November 2026.
-All figures illustrative. Site `tharwaadvisory.example`, English.
+- Release: Arjun, business development, 2026-12-04, level 1
 
 ## Headline
-
 - Non-brand organic clicks 410, up 24 per cent on October and up 61 per
   cent on November 2025.
-- Qualified leads from organic: 4 (target path: 25 qualified leads a
-  month across all channels; organic contributes a share).
-- Driver: the corporate tax registration guide, published 3 November and
-  checked by Hessa on 2 November, reached 130 clicks.
-- Risk: the November 2026 core update finished on 24 November. Two money
-  pages lost positions; cause not established yet. [S33]
-- Decision for the client: approve one new guide per month with Hessa
-  as reviewer.
+- Organic leads: 11 enquiries, 4 qualified (turnover at least AED 3
+  million and a booked discovery call).
+- Driver: the corporate tax registration guide, published 3 November
+  and checked by Hessa on 2 November, reached 130 clicks.
+- Risk: the November 2026 core update ended on 24 November; two money
+  pages lost positions, cause not established.
+- Decision for the client: approve one new guide a month with Hessa as
+  expert checker.
 
-## Scorecard (illustrative)
+## Scorecard
+| KPI | This month | Last month | Last year | Target |
+|-----|------------|------------|-----------|--------|
+| Non-brand clicks | 410 | 331 | 255 | 450 |
+| Impressions | 21,300 | 16,300 | 11,900 | 24,000 |
+| Organic conversions | 11 | 8 | Not known | 12 |
+| Indexed valid pages | 41 of 44 | 40 of 44 | 28 | 44 |
+| Vitals pass rate | 100% | 100% | Not known | 100% |
+| Referring domains won | 2 | 1 | Not known | 2 |
 
-Non-brand clicks 410 (Oct 331; Nov 2025 255); impressions 21,300;
-indexed valid pages 41 of 44 mapped; Core Web Vitals pass for all URL
-groups; referring domains won 2; organic conversions 11 enquiries
-(4 qualified).
+Last year, conversions and vitals: the 2025 tracking and the Search
+Console vitals history are not in the export; Arjun will ask the
+previous agency for them by 2026-12-20.
 
 ## What changed and why
+- Clicks rose 24 per cent: the new guide (130 clicks) and title changes
+  on three service pages shipped 2026-10-12, read after four weeks;
+  evidence is the Search Console page and query split.
+- "vat registration uae" fell from position 6 to 9 on 14 and 15
+  November, inside the core update rollout (10 to 24 November). Google
+  advises waiting a week after the rollout ends before analysing; cause
+  not established until the week of 2026-12-01.
+- Impressions up 31 per cent while click rate fell from 2.4 to 2.0 per
+  cent: more impressions on informational queries with answer boxes.
 
-- Clicks +24 per cent: the new guide (130 clicks) and title changes on
-  three service pages shipped on 12 October, read after four weeks.
-  Evidence: query and page split in Search Console.
-- "VAT registration uae" fell from position 6 to 9 on 14 and 15
-  November, during the core update rollout (10 to 24 November). [S33]
-  Per Google's advice we wait until a week after the rollout ends
-  before analysing, then compare with the week before it began. [S32]
-  Cause not established.
-- Impressions up 31 per cent while CTR fell from 2.4 to 2.0 per cent:
-  more impressions on informational queries where an answer box
-  appears ([zero-click](../frameworks/zero-click-ai.md)).
-
-## Work shipped and early read
-
-- CS-01 titles on three service pages (12 October): non-brand clicks to
-  the group +18 per cent against a seasonal forecast; read as "positive,
-  not yet conclusive" because the control group is only four pages.
+## Work shipped
+- CS-01, titles on three service pages, 2026-10-12: non-brand clicks to
+  the group up 18 per cent against a seasonal forecast; positive, not
+  yet conclusive because the control group is four pages.
 - Guide with dated rules and a "last reviewed 2 November 2026" line.
 
 ## Rankings
+| Cluster | Terms tracked | In top 3 | In top 10 | Change |
+|---------|---------------|----------|-----------|--------|
+| VAT (English) | 14 | 3 | 8 | +1 |
+| Corporate tax (English) | 16 | 2 | 7 | +1 |
+| Bookkeeping (English) | 10 | 1 | 4 | 0 |
 
-Tracked 40 terms (UAE, mobile, Dubai). Top 3: 6 terms (5 last month);
-top 10: 19 (17). Lost: "vat registration uae" (6 to 9). Local pack:
-not applicable beyond the office profile (one listing, 38 reviews,
-4.8).
-
-## Links and mentions
-
-Won: a free zone newsletter feature (nofollow); a trade association
-member listing (follow). Outreach: one data piece offered to two
-publications; no reply yet. No manual action in Search Console.
+## Local and links
+- Business Profile: one office listing, 38 reviews, rating 4.8; views,
+  calls and direction requests not yet tracked.
+- Links won: a free zone newsletter feature (nofollow) and a trade
+  association member listing (followed); one data piece offered to two
+  publications, no reply yet; no manual action in Search Console.
 
 ## Method note
-
-Search Console (domain property, final data), GA4 key events defined in
-the `client-brief`, rank tracker set to UAE, mobile, Dubai, English.
-Brand regex unchanged since March. Report passes
-[pre-handoff](../checklists/pre-handoff.md).
+- Search Console domain property, final data; GA4 key events from the
+  `measurement-plan`; tracker set to UAE, mobile, Dubai, English; brand
+  term list unchanged since March; 40 terms tracked.
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| 3 thin FAQ pages not indexed; merge | web-developer | 2026-12-20 |
-| "vat registration uae" 6 to 9: cause | seo-specialist | 2026-12-15 |
-| Client approval: one guide a month | Hessa | 2026-12-10 |
+| Analyse the two lost positions | `seo-specialist` | 2026-12-08 |
+| Merge three thin FAQ pages, 301s | `web-developer` | 2026-12-20 |
+| Client approval: one guide a month | Hessa, managing partner | 2026-12-10 |
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `seo-specialist` | Analyse the two lost positions | 2026-12-08 |
-| `copywriter` | Tax deadlines guide, rules dated | 2026-12-18 |
-| `web-developer` | Merge three thin pages, 301s | 2026-12-20 |
+| `marketing-analyst` | Use the scorecard; reconcile leads | 2026-12-05 |
