@@ -72,24 +72,20 @@
       "summary": {
         "$lines": [
           "Revenue is AED 61,200, AED 8,800 (+17%) above the",
-          "mean of the four preceding weeks (W44 to W47, same",
-          "weekdays) and above the three-standard-deviation",
-          "limit. The week held the White Friday sale (Friday",
-          "27 November), so most of the lift is probably the",
-          "sale; spend ran 13% over the weekly plan."
+          "mean of the four preceding weeks (2026-W44 to",
+          "2026-W47, same weekdays) and above the",
+          "three-standard-deviation limit. The week held the",
+          "White Friday sale (2026-11-27), so most of the lift",
+          "is probably the sale; spend ran 13% over the weekly",
+          "plan."
         ]
       },
-      "dataPulledAt": "2026-11-30 08:00 GST",
-      "comparisonBasis": {
-        "$lines": [
-          "Mean of the four preceding weeks (W44 to W47, same",
-          "weekdays)"
-        ]
-      }
+      "dataPulledAt": "2026-11-30 08:00",
+      "comparisonBasis": "The four-week mean"
     },
     "scorecard": [
       {
-        "kpi": "Revenue (Shopify, AED)",
+        "kpi": "Revenue (AED)",
         "thisWeek": "61200.00",
         "comparison": "52400.00",
         "change": "+16.8%",
@@ -99,7 +95,8 @@
             "stopgap until eight weeks exist)"
           ]
         },
-        "status": "act"
+        "status": "act",
+        "source": "Shopify"
       },
       {
         "kpi": "Orders",
@@ -112,16 +109,18 @@
           "unit": "count"
         },
         "change": "+10.5%",
-        "targetOrPace": "on pace",
-        "status": "on-pace"
+        "targetOrPace": "no target, pace as the mean",
+        "status": "on-pace",
+        "source": "Shopify"
       },
       {
         "kpi": "Average order (AED)",
         "thisWeek": "145.70",
         "comparison": "137.90",
         "change": "+5.7%",
-        "targetOrPace": "on pace",
-        "status": "on-pace"
+        "targetOrPace": "no target, pace as the mean",
+        "status": "on-pace",
+        "source": "Shopify"
       },
       {
         "kpi": "Sessions",
@@ -134,8 +133,9 @@
           "unit": "count"
         },
         "change": "+12.0%",
-        "targetOrPace": "on pace",
-        "status": "on-pace"
+        "targetOrPace": "no target, pace as the mean",
+        "status": "on-pace",
+        "source": "GA4"
       },
       {
         "kpi": "Conversion rate",
@@ -148,8 +148,9 @@
           "unit": "percent"
         },
         "change": "-0.03 pt",
-        "targetOrPace": "no reliable change",
-        "status": "no-reliable-change"
+        "targetOrPace": "no target, inside the interval",
+        "status": "no-reliable-change",
+        "source": "Shopify and GA4"
       },
       {
         "kpi": "Media spend (AED)",
@@ -158,10 +159,12 @@
         "change": "+9.6%",
         "targetOrPace": {
           "$lines": [
-            "weekly plan 8,077 (35,000 x 12 / 52), 113% of it"
+            "weekly plan 8,077 (35,000 x 12 / 52), actual 113% of",
+            "it"
           ]
         },
-        "status": "watch"
+        "status": "watch",
+        "source": "ad platforms"
       },
       {
         "kpi": "Revenue per AED spent",
@@ -175,7 +178,8 @@
         },
         "change": "+6.5%",
         "targetOrPace": "goal at least 4",
-        "status": "on-pace"
+        "status": "on-pace",
+        "source": "Shopify and ad platforms"
       }
     ],
     "whatChangedAndWhy": {
@@ -271,7 +275,8 @@
         "impact": "4000.00",
         "effort": 1,
         "confidence": 0.6,
-        "due": "2026-12-02"
+        "due": "2026-12-02",
+        "howWeKnow": "spend flat in W49"
       },
       {
         "rank": 2,
@@ -280,7 +285,8 @@
         "impact": "9000.00",
         "effort": 3,
         "confidence": 0.6,
-        "due": "2026-12-07"
+        "due": "2026-12-07",
+        "howWeKnow": "bundle share of orders above 15%"
       },
       {
         "rank": 3,
@@ -294,7 +300,8 @@
         "impact": "0.00",
         "effort": 1,
         "confidence": 0.9,
-        "due": "2026-12-04"
+        "due": "2026-12-04",
+        "howWeKnow": "revenue ties to delivered orders"
       }
     ],
     "dataCaveats": [
@@ -302,27 +309,29 @@
         "caveat": {
           "$lines": [
             "GA4 purchases are about 61% of Meta-claimed",
-            "purchases; consent-denied users are missing."
+            "purchases."
           ]
         },
+        "size": "62 purchases (160 minus 98)"
+      },
+      {
+        "caveat": "Consent-denied users are missing from GA4.",
         "size": {
-          "$lines": [
-            "GA4 purchases are about 61% of Meta-claimed",
-            "purchases"
-          ]
+          "notKnown": "Read from the consent log on 2026-12-07"
         }
       },
       {
         "caveat": {
           "$lines": [
             "Returns from cash on delivery are not netted from",
-            "revenue yet."
+            "revenue."
           ]
         },
         "size": {
           "notKnown": {
             "$lines": [
-              "Size not stated in the example; ask the analyst"
+              "Omar (operations and fulfilment) sends refused",
+              "orders by 2026-12-04"
             ]
           }
         }

@@ -21,11 +21,13 @@ Example: [Daleel plan](../examples/daleel-project-plan.md).
 ## Objective and commitments
 - Objective: the business goal and KPI with the client's number, from
   `marketing-strategy` (a number and a unit)
-- Fixed dates: each date (YYYY-MM-DD) with its source
-- Commitments to the client: date, deliverable, who gave it
+- Planning window: start and end (YYYY-MM-DD to YYYY-MM-DD)
+- Fixed dates: each date (YYYY-MM-DD) with its source; "None" if none
+- Commitments to the client: one line each: date (YYYY-MM-DD),
+  deliverable, agent id who gave it
 - What changed: for v2 or later, one sentence with the change id and
   days moved; "Not applicable: first version" for v1
-- Budget: monthly media budget (AED)
+- Budget: monthly media budget, an amount in AED
 
 ## Deliverables
 Table one | ID | Deliverable | Artifact id | Due | State |
@@ -35,6 +37,8 @@ Table two | ID | Owner | Signer |
   has no sign-off; Due is YYYY-MM-DD
 - State: one of queued, in progress, in review, signed off, delivered,
   blocked
+- Later phases: each phase name with start and end (YYYY-MM-DD to
+  YYYY-MM-DD) and its content in a few words
 
 ## Task schedule
 Table one | ID | Task | Owner | Days | Class |
@@ -48,12 +52,16 @@ Table two | ID | Signer | Outside party | Start | End | After |
 - Class: copy, design, build, sign-off, client approval, filing,
   client input
 - Include sign-off, client approval, filing and tracking-test tasks
-- Estimate method: one line saying reference class, three-point or norm
+- Estimate method: one line saying reference class, three-point or norm,
+  and any task planned above its norm with the reason
 
 ## Critical path and buffers
-- Critical path: task ids in order, with total working days
+- Critical path: task ids in order, with total working days; one line
+  per chain when chains tie
+- Critical path end: the date the last chain ends (YYYY-MM-DD)
 - Near-critical tasks: ids with slack of two days or less
-- Project buffer: working days, percentage of path and the reason
+- Project buffer: working days, percentage of path, the reason and the
+  window (YYYY-MM-DD to YYYY-MM-DD)
 - Feeding and calendar buffers: size in days and where they sit
 - Forecast date, committed date, gap in days (YYYY-MM-DD, number)
 - Date at the 85th percentile when it differs from the forecast
@@ -62,9 +70,11 @@ Table two | ID | Signer | Outside party | Start | End | After |
 - Client's week: working days and the Friday pattern
 - Holidays: each date YYYY-MM-DD with status announced or estimate (UAE
   market pack)
-- Ramadan: dates as estimate and the reduced hours
+- Ramadan: start date (YYYY-MM-DD) as an estimate, and the hours cut
+  per day
 - Leave and summer: planned leave and dates away
-- Days removed from the working calendar: list of dates
+- Weekend rule: the weekdays removed every week
+- Days removed from the working calendar: list of dates (YYYY-MM-DD)
 
 ## Responsibility matrix
 - One line per deliverable: R, A, C and I, each an agent id in
@@ -77,8 +87,9 @@ Table | Agent | Week | Planned hours | Available hours | Percent |
 - Confirmation: the `resource-confirmation` version and its date
 
 ## Cadence and escalation
-- Daily check: time (HH:MM, Gulf Standard Time)
-- Weekly planning day and report day, recipients as agent ids
+- Daily check: time (HH:MM, Gulf Standard Time); digest time (HH:MM)
+- Weekly planning: weekday; report: weekday and time (HH:MM), with
+  recipients as agent ids
 - Alert thresholds and work-in-progress limits in force
 - Escalation ladder: levels with agent ids from org.json
 - Change intake: `work-request` and `change-order` route
@@ -86,9 +97,12 @@ Table | Agent | Week | Planned hours | Available hours | Percent |
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-- One row per risk (score), assumption, client input, decision or
-  external duration; start the item with its kind
-- Owner: an agent id or the client's role; Due: YYYY-MM-DD
+- One row per risk, assumption, client input, decision or external
+  duration; start the item with its kind
+- A risk row gives its score (probability x impact) and its trigger; a
+  client-input row gives its stop rule
+- Owner: an agent id, `client` or a named person with their role; Due:
+  YYYY-MM-DD or a dash
 
 ## Hand-off
 | To | What they do next | By |

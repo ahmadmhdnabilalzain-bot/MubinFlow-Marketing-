@@ -34,10 +34,10 @@ moving the ads back in-house. Severity: red.
 
 ## Told to the client
 
-Call to Layla at 11:50 on 2026-11-10 by `account-manager`: "We found the wrong
-page on the gift ads since 21:00. They were paused at 11:40 by the ad owner. We
-are checking the rest and you will have a written recap by 14:00." Recap sent at
-13:45 the same day.
+Words: "We found the wrong page on the gift ads since 21:00. They were paused at
+11:40 by the ad owner. We are checking the rest and you will have a written
+recap by 14:00." Said by: `account-manager`. When: 2026-11-10 11:50. Channel:
+phone call to Layla. Written recap: sent 2026-11-10 13:45 by email.
 
 ## Options
 
@@ -82,8 +82,3 @@ change, plus the Account Manager's final-URL check before launch.
 | To | What they do next | By |
 |---|---|---|
 | `managing-director` | Decide; call Layla | 2026-11-10 |
-
----
-
-The ask sits in Open items as well as the summary, facts are separated from
-estimates, and every option carries a cost.

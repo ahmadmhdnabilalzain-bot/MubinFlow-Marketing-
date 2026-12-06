@@ -12,6 +12,7 @@ import { marketingArtifact } from "./marketing-envelope";
 const Issue = z.strictObject({
   rank: z.number().int().min(1).max(5),
   criterion: MarketingCriterion,
+  reason: marketingProse(800),
   evidence: marketingProse(1200),
   changeWanted: marketingProse(1200),
   check: marketingProse(600),

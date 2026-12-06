@@ -1,108 +1,46 @@
 [
   {
-    "path": "envelope.builtFrom",
-    "example": "Klaviyo, Shopify and Postmaster exports",
-    "fixture": null,
-    "why": {
-      "$lines": [
-        "exports are data, not documents the envelope can",
-        "reference"
-      ]
-    }
-  },
-  {
-    "path": "body.listHealth",
+    "path": "body.whatsappAndSms.whatsapp",
     "example": {
       "$lines": [
-        "3,300 unproven contacts stay transactional only."
+        "delivered 372 of 410 COD confirmations; of which",
+        "refusals at the door fell from 14 to 11 per cent"
       ]
     },
     "fixture": null,
-    "why": "no field for it"
+    "why": {
+      "$lines": [
+        "the template has no field for the number sent or for",
+        "the refusal rate"
+      ]
+    }
   },
   {
     "path": "body.listHealth.spamRate",
-    "example": "stayed under 0.10 per cent",
-    "fixture": "0.1",
-    "why": "the bound as the value"
-  },
-  {
-    "path": "body.listHealth.sendableList",
-    "example": "6,640, up 540 from 6,100",
-    "fixture": "6640 and listChange 540",
-    "why": "the template asks for size and change"
-  },
-  {
-    "path": "body.flows.holdout",
-    "example": "Holdout: Not applicable: ...",
-    "fixture": "notApplicable",
-    "why": "as the example says"
-  },
-  {
-    "path": "body.whatsappAndSms.ordersOrBookings",
-    "example": "(absent)",
-    "fixture": {
-      "$lines": [
-        "Refusals at the door fell from 14 to 11 per cent of",
-        "426 COD orders."
-      ]
-    },
-    "why": {
-      "$lines": [
-        "the example gives an outcome, not an order or",
-        "booking count"
-      ]
-    }
-  },
-  {
-    "path": "body.whatsappAndSms",
-    "example": "F7 sent 410 COD confirmations",
+    "example": "checked every week",
     "fixture": null,
-    "why": "sent is not a template field"
+    "why": "the template has no field for the check"
   },
   {
-    "path": "body.whatsappAndSms.sms",
-    "example": "SMS: not used",
-    "fixture": "notApplicable",
-    "why": {
-      "$lines": [
-        "the example does not use the \"Not applicable:\" words"
-      ]
-    }
-  },
-  {
-    "path": "body.crmAndPipeline",
+    "path": "body.crmAndPipeline.leadStage",
     "example": {
       "$lines": [
-        "against a 15 per cent stop; inside the",
-        "quarter-of-norm flag"
+        "Not applicable: ... Duplicate rate 1.8 per cent;",
+        "unknown-source share 9 per cent."
       ]
     },
-    "fixture": null,
-    "why": "no field for either"
-  },
-  {
-    "path": "body.crmAndPipeline.reconciliation.0.source",
-    "example": "(absent)",
-    "fixture": "Klaviyo against the store's last click",
-    "why": "the template asks for the gap per source"
-  },
-  {
-    "path": "body.testsAndLearnings.1.hypothesis",
-    "example": "(absent)",
     "fixture": {
       "$lines": [
-        "Basket message 3 with AED 15 off lifts F2 revenue."
+        "duplicateRate and unknownSourceShare kept outside",
+        "the section"
       ]
     },
-    "why": "restated from the result"
-  },
-  {
-    "path": "body.testsAndLearnings.1.sample",
-    "example": "(absent)",
-    "fixture": {
-      "notKnown": "Sample not stated in the example"
-    },
-    "why": "the template asks for the sample"
+    "why": {
+      "$lines": [
+        "the template groups duplicate rate and",
+        "unknown-source share with the lead fields that \"Not",
+        "applicable:\" covers, yet the example fills them"
+      ]
+    }
   }
 ]
