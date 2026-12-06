@@ -76,7 +76,7 @@ Role packs:
 - `performance-lead`: running
 - `ppc-specialist`: running
 - `cro-specialist`: running
-- `crm-email-specialist`: running
+- `crm-email-specialist`: merged (reviewed at 17a9718, fixed at f46e0c9)
 - `web-developer`: merged (reviewed at c0cd2fc, fixed at 8188ba8)
 - `marketing-analyst`: running
 
