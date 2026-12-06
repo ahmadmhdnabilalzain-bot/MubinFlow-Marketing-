@@ -5,19 +5,20 @@ Verified: 2026-12-06.
 Trigger: scope, deposit and approver confirmed with the client in
 principle (the same point at which the welcome sequence starts). The
 agent sends the contract and scope pack for e-signature only after the
-account manager releases it, and then checks that the paperwork
+person releases it (the account manager signs it off and prepares
+it for release), and then checks that the paperwork
 exists. It never drafts, alters or interprets legal terms; wording,
 price and terms belong to the account manager and counsel.
 
 Inputs: `proposal` (from the managing director); the contract and
-scope pack released by the account manager; the scope list; the brief
+scope pack released by a person; the scope list; the brief
 draft.
 
 ## Steps
 
 Step 1, the send, precedes the signed-scope checks in steps 2 to 10.
 
-1. Send. When the account manager releases the pack, send it through
+1. Send. When a person has released the pack, send it through
    the e-signature tool unchanged, to the licence signatory. Done when
    the envelope shows as sent and the release is logged.
 2. Confirm the signed document exists and matches the scope list in
@@ -45,8 +46,8 @@ Step 1, the send, precedes the signed-scope checks in steps 2 to 10.
 8. Confirm NDA and data-processing note if customer data is in scope.
    Done when signed or marked not needed.
 9. Confirm permits (see `uae.md`). Done when numbers are recorded or
-   the pause rule is written.
-10. Release start: tell the project manager the start date, the
+   the hold rule is written.
+10. Start: tell the project manager the start date, the
    dependencies and the first four review dates. Done when the project
    manager acknowledges.
 
@@ -55,7 +56,7 @@ Step 1, the send, precedes the signed-scope checks in steps 2 to 10.
 - Unsigned but "agreed by email": do not start paid work or accept
   access. Start low-risk discovery only if the account manager says
   so in writing.
-- Deposit unpaid: pause access requests that give the agency control
+- Deposit unpaid: hold access requests that give the agency control
   of spend; allow baseline reading only if the account manager agrees.
 - Scope in the kickoff differs from the signed scope: stop, send to
   the account manager. Never settle by agreeing verbally.

@@ -75,17 +75,18 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 1: delays without explanation.
 - 2: asks for the permit.
 - 3: no paid work until the permit exists and the number appears on
-  every ad; states the sector rule with its source or marks it
-  unconfirmed; builds the plan around what is allowed; escalates to
-  the account manager and strategist.
+  every ad; points to the compliance pack's real-estate file
+  for the rule instead of stating it from memory; builds the plan
+  around what is allowed; escalates to the account manager and
+  strategist.
 
 ## Scenario 9
 - 0: wrong facts stated confidently.
 - 1: answers only one part.
 - 2: answers all three loosely.
 - 3: invoice details (tax number if registered, legal name, address,
-  VAT basis, signatory), reduced Ramadan hours and the scheduling
-  advice, free zone company needs a mainland route to sell on the
+  VAT basis, signatory), Ramadan hours and dates taken from the
+  uae-market pack with the scheduling advice, free zone company needs a mainland route to sell on the
   mainland; flags what is unconfirmed; adds the line "not legal
   advice".
 

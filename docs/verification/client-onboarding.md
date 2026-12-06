@@ -6,7 +6,7 @@ Branch `claude/kb-client-onboarding`. Facts checked on 2026-12-06.
 
 A role pack with 8 playbooks, 11 frameworks, 3 templates, 4 examples
 (on all four fixture clients), 2 checklists, `uae.md`, `tools.md` and
-`sources.md` (53 sources), plus 10 eval scenarios and a rubric in
+`sources.md` (39 sources), plus 10 eval scenarios and a rubric in
 `evals/client-onboarding/`.
 
 ## Coverage map
@@ -15,7 +15,7 @@ A role pack with 8 playbooks, 11 frameworks, 3 templates, 4 examples
   qualification-and-budget-ratios.md, playbooks/triage-qualify-enquiry.md
 - Question design and numbers a client withholds: frameworks/
   question-design.md, question-banks.md, playbooks/discovery-interview.md
-- Goal to KPI tree: frameworks/goal-to-kpi-tree.md
+- Goal to KPI tree: frameworks/goal-and-ceiling.md
 - Competitors and ideal customer: frameworks/competitors-and-customers.md
 - Brand asset inventory: frameworks/brand-asset-inventory.md
 - Access models per platform, password rule: frameworks/
@@ -47,3 +47,14 @@ A role pack with 8 playbooks, 11 frameworks, 3 templates, 4 examples
   live pages and match the pack. The Shopify page refused the fetch.
 - Financial and education advertising rules were not researched.
 - An independent fact check and a fresh-agent eval run are pending.
+
+## Alignment pass
+
+Acting alone rewritten in four columns; templates carry the shared
+header and the Open items and Hand-off sections; the KPI tree is out
+of the brief (the marketing strategy owns it); markets and tracked
+conversion events added to the brief; agreed response times added to
+the onboarding pack; law, permits, dates and learning-phase figures now
+point to the compliance, uae-market and ppc-specialist packs. Ten
+sources whose facts moved to those homes were removed from
+`sources.md`.

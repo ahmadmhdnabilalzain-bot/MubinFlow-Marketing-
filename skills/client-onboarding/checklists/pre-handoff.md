@@ -8,7 +8,7 @@ the account manager. Each item passes or fails on evidence.
 - [ ] Each goal has number, baseline, target, date, or an open flag.
 - [ ] Budget verdict shows the arithmetic and the coverage figure.
 - [ ] Decision-maker and approver are named, with turnaround days.
-- [ ] Every KPI has a one-line definition and a source of truth.
+- [ ] Every metric has a one-line definition and a source of truth.
 - [ ] Every claim is labelled stated, observed or assumed.
 - [ ] Legal entity, licence number and issuing authority recorded.
 - [ ] Permits recorded with numbers, or "pending" with an owner.
@@ -17,8 +17,8 @@ the account manager. Each item passes or fails on evidence.
 
 ## Baseline
 
-- [ ] Each KPI baseline has value, window, source, date taken.
-- [ ] Tracking classed trusted, partial or broken per KPI.
+- [ ] Each baseline number has value, window, source, date taken.
+- [ ] Tracking classed trusted, partial or broken per metric.
 - [ ] Retention-limited exports saved with dates.
 - [ ] GA4 retention set to 14 months where analytics exists.
 

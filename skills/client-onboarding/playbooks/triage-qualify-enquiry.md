@@ -42,8 +42,8 @@ prospect (site, profiles, reviews); the agency's service list.
 
 - Decider unknown: book the call but ask for the decider to join; do
   not scope until they have spoken.
-- Budget under the platform floor (see expectations framework: enough
-  money for roughly 50 events a week on a single Meta target [S22]):
+- Budget under the platform floor (the ppc-specialist pack, file
+  bidding, gives the events a platform needs to leave learning):
   qualify with conditions, narrow to one channel.
 - Coverage below 0.5: redirect or decline unless the client changes
   goal, budget or timeline after seeing the arithmetic.

@@ -14,7 +14,7 @@ access status. Output: Part C of the `onboarding-pack`.
    when the account manager can open one record.
 3. Request dashboards from the marketing-analyst: one overview, one
    per paid channel, one for the funnel from lead to sale if data
-   exists. Give each an owner and a date. Done when requests list KPI
+   exists. Give each an owner and a date. Done when requests list the metric
    definitions from the brief.
 4. Create the communication set-up: one shared channel or group with
    response-time rules, an escalation route, a weekly update slot.

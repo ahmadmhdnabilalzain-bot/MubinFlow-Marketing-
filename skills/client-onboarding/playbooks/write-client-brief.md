@@ -13,10 +13,11 @@ Output: `client-brief` using
    [ratio method](../frameworks/qualification-and-budget-ratios.md);
    show arithmetic. Done when the verdict line says workable, tight or
    unrealistic with the numbers beside it.
-3. Build the KPI tree with the
-   [goal-to-KPI framework](../frameworks/goal-to-kpi-tree.md). Done
-   when the north-star KPI has a definition the client signed off in
-   the room or by email.
+3. Restate the goal with the
+   [goal and ceiling method](../frameworks/goal-and-ceiling.md); build
+   no KPI tree (the marketing strategy owns it). Done when the lead
+   definition and ceiling are agreed by the client in the room or by
+   email.
 4. Record competitors and customers in the shapes the strategist
    needs. Done when each competitor has a reason and a source.
 5. Add the brand inventory result and the access status. Done when

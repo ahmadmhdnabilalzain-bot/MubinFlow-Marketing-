@@ -12,7 +12,8 @@ brief draft, access checklist. Output: Parts A and B of the `onboarding-pack`
    empty or sent.
 
 1. Day 0, within four working hours of confirmation: draft the welcome
-   message; send it once the account manager releases it. It goes
+   message; the account manager signs it off and prepares it for
+   release, and a person sends it unless a standing release covers it. It goes
    from the account manager's name with the onboarding agent copied.
    Content: what happens next, the three things we need, the kickoff
    date. Done when it is sent in the client's preferred language(s).
@@ -62,7 +63,7 @@ Send minutes within four working hours. Done when the client replies
 - Spend the first five minutes on personal conversation (family,
   travel, the business) before the agenda; do not start with it.
 - Let the decider speak first on goals; ask juniors second.
-- Do not book kickoff or approvals on Friday between about 12:00 and
+- Do not book kickoff or approvals on Friday between about 12:30 and
   14:00 Gulf time, the Friday prayer period; do not book at iftar in
   Ramadan [judgment].
 - Do not push for a decision on something the family or board must

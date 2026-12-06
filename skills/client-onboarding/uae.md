@@ -12,79 +12,55 @@ consequences are here.
   Ask for a copy of the licence and check the activities fit what the
   client advertises.
 - Mainland licences come from the local economic department of the
-  emirate [S39]. A free zone company is treated as outside the
-  mainland and needs a mainland route to sell there [S53]. Ask which
-  applies, because it decides which ad approvals and which
-  regulator apply [judgment].
+  emirate [S39]. A free zone company needs a mainland route to sell on
+  the mainland [S53]. Which regime applies decides the regulator and
+  the data law; the compliance pack holds the rules (its data
+  protection file and map of regulators).
 - Who signs: ask for the authorised signatory named on the licence or
-  constitutional documents. No official page lists the licence
-  fields or signing rules; treat the licence copy and a signatory
-  document as the evidence [judgment].
+  constitutional documents, and a signatory document. No official page
+  lists signing rules; treat the licence copy as the evidence
+  [judgment].
 - Record the invoicing entity separately from the trading name.
 
 ## Sector permits asked for up front
 
 Ask in triage, before paid work. Absence does not stop planning; it
-stops publishing.
-
-- Healthcare: DHA-licensed facilities in Dubai follow the DHA social
-  media standard. It requires the facility to show the medical
-  advertisement licence number issued by the federal ministry,
-  requires a disclaimer on before-and-after images and lists
-  banned claims and words [S31]. The federal service issues the
-  health advertisement licence against a valid medical licence and
-  trade licence [S32]. Abu Dhabi (DOH) and free zone rules were not
-  confirmed from a primary page; treat the approval route as
-  "ask the regulator" [unverified].
-- Real estate: in Dubai the Real Estate Ad Permit service issues
-  advertising permits by type, with documents such as the marketing
-  contract between broker and owner [S33]. In ADGM, property adverts
-  within its jurisdiction need an advertising permit [S34]. Ask for
-  the permit number before any ad is built. The Abu Dhabi onshore
-  route was not confirmed from a primary page [unverified].
-- Paid promotion by individuals: press reports an advertiser permit
-  for people posting promotional content on social media, paid or
-  unpaid [S35]. Whether a brand or agency needs its own, and the
-  current issuing body, were not confirmed [unverified]. Ask any
-  creator the client names whether they hold a permit and record the
-  number.
-- Financial products and education: not researched; escalate to the
-  account manager and the compliance pack.
-
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+stops publishing. Record the permit number or "pending" with an owner.
+The rules are in the compliance pack: healthcare advertising (file
+healthcare-advertising), real estate advertising (file
+real-estate-advertising), creators and influencers (file
+advertiser-and-creator-permits), financial promotion and education
+(their own files). Intake does not interpret them: it records what the
+client holds and sends open questions to the account manager.
 
 ## Language and who really decides
 
 - Ask for the preferred language of each stakeholder, in writing, and
   who reads Arabic only. Send the welcome and the brief summary in
   that language; use Modern Standard Arabic with an English gloss in
-  the pack.
+  the pack. The uae-market pack (file languages) holds the detail.
 - The person you meet may not be the decider. In family-owned firms
   the owner or a relative may decide after the meeting. Ask in the
   first call, politely: "who else will want to see this before we
   start?" and record the answer as the approver chain.
 - First meetings carry relationship weight: allow time for personal
   conversation; follow a written proposal with a call or a visit
-  [judgment]. Address the most senior person first, by title and
-  family or given name as they introduce themselves; see the kickoff
-  playbook for the greeting and the follow-up channel.
+  [judgment]. Address the most senior person first, by title and the
+  name they use; the kickoff playbook has the greeting and follow-up.
 
 ## Calendar and hours
 
-- The federal government weekend is Saturday and Sunday with Friday
-  a half day; the source is the Dubai government's decision, not the
-  federal text [S46]. Many private firms keep other patterns; ask the
-  client's working days and Friday hours and record them.
-- In Ramadan the private-sector working day is reduced by two
-  hours [S43]. Schedule kickoff before midday or after iftar if the
-  client works evenings; avoid the iftar hour. Expected 2027 dates
-  from astronomical calculation, not an opened official page: Ramadan
-  from about 8 February, Eid al-Fitr about 10 March, Eid al-Adha about
-  16 May; moon sighting can move each by a day [unverified]. Confirm
-  against the annual MOHRE announcement.
-- Eid holidays shift by moon sighting; schedule approvals with a
-  buffer of two working days either side [judgment].
+Dates, working week and Ramadan hours come from the uae-market pack
+(files working-week, calendar-moving and planner-2027); the
+[UAE market pack](../uae-market/SKILL.md) holds the forecasts and says
+which dates are estimates until announced. Role-specific rules:
+
+- Ask each client for its working days and Friday hours and record
+  them in the brief; private firms choose their own pattern.
+- Do not book a kickoff in the Friday prayer window or at iftar in
+  Ramadan [judgment]; the planner shows when the moving dates fall.
+- Allow two working days either side of a moving holiday for
+  approvals [judgment].
 - Sector peaks drive the baseline window (air conditioning April to
   September; retail before Eid and December).
 
