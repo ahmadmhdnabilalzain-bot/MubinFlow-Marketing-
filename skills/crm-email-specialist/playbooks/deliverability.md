@@ -1,0 +1,96 @@
+# Playbook: deliverability
+
+Verified: 2026-12-06
+
+Trigger: a new sending domain, a new platform, a list import, a drop in
+inbox placement, a bounce or complaint spike, or a quarterly audit.
+
+Inputs: sending domain and platform, DNS access, list sources, last 90 days of
+send data, Google Postmaster access, `access-checklist` (DNS and platform
+access).
+
+## Steps
+
+1. Authenticate. Publish SPF, DKIM (2048-bit where the platform allows;
+   1024 is the floor) and DMARC, with the From domain aligned to SPF or
+   DKIM [S1]. Done when a test message shows pass for all three in the
+   received headers, and DMARC reports (rua) arrive at a mailbox you read.
+2. Meet bulk-sender rules before you reach them. Gmail treats a sender
+   of 5,000 or more messages a day to Gmail as bulk, and the status is
+   permanent [S1][S2]. Yahoo and Outlook.com ask the same trio of
+   SPF, DKIM and DMARC with at least p=none [S3][S4]. Done when the
+   domain passes the list in step 3 even though volume is below 5,000.
+3. Set one-click unsubscribe on marketing mail: a `List-Unsubscribe`
+   HTTPS URL plus `List-Unsubscribe-Post: List-Unsubscribe=One-Click`,
+   both covered by the DKIM signature, with a visible link in the body
+   too [S1][S5]. Done when the platform's header test shows both and the
+   link returns without a redirect [S5].
+4. Keep the spam rate under 0.10 per cent; never reach 0.30 per cent
+   [S1]. Gmail withdraws mitigation eligibility above 0.30 per cent
+   until seven consecutive days below it [S2]. Read Postmaster Tools
+   spam rate, reputation and compliance dashboards weekly; data lags up
+   to 24 hours [S9]. Done when a named weekly check exists.
+5. Honour unsubscribes within two days at most [S3]; Google's FAQ
+   recommends 48 hours [S2]. Set the platform to act at once.
+6. Warm up any new domain or IP. Start with the most engaged contacts
+   (clicked in 90 days), send 500 to 1,000 on day one, and grow volume
+   by about 50 per cent a day while complaints stay below 0.10 per cent
+   and hard bounces below 2 per cent. [judgment] Done when the planned
+   volume is reached with every guardrail green for three sends.
+7. Clean the list before the first send: remove hard bounces and, for
+   consumer lists, addresses with no engagement in 12 months [judgment].
+   Decide on role addresses (info@, sales@) by consent and source, not by
+   address type: in B2B they are often the real contact, so keep those
+   with recorded consent from a form or a conversation and drop
+   harvested ones. Verify an
+   imported list with a validation service; stop the import if over 5 per
+   cent are invalid. [judgment]
+8. Separate streams. Send transactional mail from a subdomain
+   (`mail.`) and marketing from another (`news.`), so a marketing
+   problem does not delay receipts. [judgment]
+9. Keep message size under about 102 KB of HTML; Gmail clips beyond
+   that and can hide the unsubscribe and tracking at the end [S39].
+10. Consider BIMI only after DMARC is at quarantine or reject with
+    pct=100 and a logo certificate is in hand [S42]. It is a trust cue,
+    not a placement fix.
+
+## Decision points
+
+- Spam rate above 0.10 per cent: stop sending to the least engaged
+  half of the list at once, then find the cause (source, frequency,
+  content) before resuming.
+- DMARC to p=reject: only after reports show every legitimate sender
+  passes; stage via none, then quarantine with pct 10, 50, 100.
+  [judgment]
+- Outlook.com: non-compliant mail goes to Junk, with rejection
+  announced for later [S4]; treat a sudden Outlook drop as an
+  authentication fault first.
+- DMARC specification: RFC 7489 is marked obsolete by newer RFCs; read
+  the current ones before quoting details to a client [S37].
+
+## Quality gate
+
+All three authentications pass on a live send; one-click works; spam
+rate under 0.10 per cent for the last seven days; a named weekly review.
+
+## Output
+
+A dated deliverability note in the client file, attached to the
+`lifecycle-map` or `email-campaign` sign-off.
+
+## Failure modes
+
+- Authenticating the platform's domain, not the client's: the From
+  domain fails alignment. Check headers, not the dashboard tick.
+- Mid-month platform switch with no warm-up: volume lands cold on a new
+  IP and goes to junk. Warm up by engagement tier.
+- Open rate used as the placement signal: it is unreliable now; use
+  seed tests, Postmaster data and click or reply rates [S6].
+
+## Effort
+
+Half a day for a clean set-up; three to five days to recover a damaged
+domain.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.

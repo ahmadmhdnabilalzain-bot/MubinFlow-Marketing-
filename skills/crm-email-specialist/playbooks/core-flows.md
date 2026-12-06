@@ -1,0 +1,82 @@
+# Playbook: core e-commerce flows
+
+Verified: 2026-12-06
+
+Trigger: a store with orders and a list, or a map that lists welcome,
+basket, post-purchase, win-back or review flows. Order of build: welcome,
+abandoned basket, post-purchase, browse abandonment, review request,
+win-back. Timings are [judgment] unless a source is tagged; test them.
+
+Inputs: `lifecycle-map`, store events (checkout started, order paid,
+fulfilled, delivered), approved copy, consent state.
+
+## Steps
+
+1. Welcome (trigger: consented sign-up). Three to four emails over 7
+   days: now, day 2, day 4, day 7. Email 1 delivers the promise made at
+   sign-up (code, guide); 2 tells the brand story and best seller; 3
+   answers objections (delivery, freshness, returns); 4 adds the offer.
+   Done when a purchaser exits at once. Benchmarks show welcome series
+   outperform other automations; one vendor report gives 2.11 per cent
+   conversion [S25].
+2. Abandoned basket (trigger: checkout started, no order within 1
+   hour). Two or three messages: 1 hour, 24 hours, 72 hours; the last may
+   carry an incentive. Cart abandonment averages about 70 per cent across
+   studies [S48], and a vendor benchmark reports 6.0 per cent click rate
+   [S49]. Done when exit on order is tested and no discount shows in
+   message 1.
+3. Browse abandonment (trigger: product viewed twice, no basket) for
+   known contacts only: one message at 4 to 6 hours. Cap at 1 a week.
+4. Post-purchase (trigger: order fulfilled). Day 0 order thanks and what
+   to expect; delivery day usage guide; day 7 to 14 cross-sell tied to
+   what they bought; replenishment reminder timed to consumption (coffee:
+   day 20 to 25 of a 250 g bag). Done when each step reads product from
+   the order, not from a generic list.
+5. Review request (trigger: delivered plus 7 to 14 days, or after first
+   use). One request, one reminder. Send happy-path buyers to the public
+   review page; route low scorers to service first. Never gate public
+   reviews on a score: platform policies prohibit selective solicitation
+   [judgment; confirm in the review platform's policy].
+6. Win-back (trigger: no order for 1.5 times the median repurchase gap).
+   Three messages over 21 days: reminder of value, a new product or
+   offer, last call with a hard deadline. Then suppress or move to
+   sunset; see [frequency and sunset](../frameworks/frequency-sunset.md).
+7. Cash-on-delivery orders: confirm by WhatsApp (utility, with consent)
+   before dispatch; flag undelivered or returned orders and exit them
+   from reviews and cross-sell.
+8. Run [flow go-live](../checklists/flow-go-live.md) per flow.
+
+## Decision points
+
+- Margin under 40 per cent: no discount in basket message 1; lead with
+  reminder and reassurance; discount only message 3. [judgment]
+- Under 10,000 sends a month: skip browse abandonment; the volume cannot
+  support learning.
+- Subscription customers: separate post-purchase path; exclude from
+  win-back until cancellation.
+- Flows beat campaigns per recipient: one vendor reports flows making up
+  about 5 per cent of sends but about 41 per cent of email revenue
+  [S50]; use it to justify flow work first, as a vendor figure.
+
+## Quality gate
+
+Exits tested, no flow overlap, tokens with fallback, bilingual versions
+tested, weekly read of revenue per recipient per flow.
+
+## Output
+
+Flow blocks in the `lifecycle-map`; a build sheet per message.
+
+## Failure modes
+
+- Basket flow firing on a customer who bought via another channel:
+  match on order, not on session.
+- Review request sent to customers whose order was late.
+- Discount in every flow: margin falls and customers wait for it.
+
+## Effort
+
+Welcome and basket: three days. Whole core set: two weeks.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.

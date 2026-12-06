@@ -1,0 +1,65 @@
+# Framework: the CRM data model
+
+Use when designing or auditing a CRM, or when two tools disagree about
+who a customer is. Skip for a client with under 200 contacts and no
+sales team: a spreadsheet and a form tool will do.
+
+## Core objects
+
+- Contact: a person. One record per person; email or phone is the key.
+- Company: an organisation. B2B only; contacts link to one primary
+  company.
+- Deal (or opportunity): one chance of revenue with an amount, a
+  stage, an owner and a close date. Many deals per company.
+- Activity: call, meeting, email, WhatsApp, note. Logged, never
+  retyped into fields.
+- Ticket or job: service work after the sale, where used.
+
+Rule: a fact lives once. Lead source lives on the contact (first
+touch) and the deal (the touch that created it); stage lives on the
+deal; consent lives on the contact with channel, date and wording.
+
+## Field groups a senior sets up first
+
+- Identity: name, email, mobile in international format (+971...),
+  preferred language, company link.
+- Consent per channel: status, date, source, wording version, proof
+  link. Never one global "subscribed" flag.
+- Source: first-touch source, medium, campaign; latest-touch values;
+  see [lead sources](lead-source-taxonomy.md).
+- Lifecycle: stage, stage date, owner, lead status.
+- Value: first-order date, last-order date, order count, lifetime
+  value, deal amount, currency (AED unless stated).
+- Quality: lead score, fit flag, lost reason (picklist, mandatory).
+
+## Pipeline stages
+
+Name stages by buyer evidence, not seller activity: "Discovery call
+held" beats "Qualifying". Every stage has an entry test a manager can
+check and a maximum age; a deal past it shows in a stale list.
+Keep to five to seven open stages. [judgment]
+
+## De-duplication rules
+
+- Match key: normalised email first; then mobile in E.164; then
+  name plus company. Normalise before matching: lower-case email,
+  strip spaces and leading zeros, add +971.
+- Merge keeps the oldest creation date, the earliest source, the
+  strictest consent state (an opt-out wins), and all activity.
+- Never auto-merge on name alone. Review queue for fuzzy matches.
+
+## Worked mini-example
+
+Daleel Home Care keeps jobs in a spreadsheet. Model: contact (the
+household), job (a custom object: date, service, AED value, technician)
+and a contract deal. Mobile in E.164 is the key because customers use
+WhatsApp, not email. A repeat-job flow reads "last job date" and
+"service type" from the job object, so the AC-service reminder fires
+11 months after the last service.
+
+## Failure modes
+
+- Free-text lead source: reports become unusable. Use picklists.
+- Consent copied by import without proof: the list may be unsendable.
+- Deals created with no amount: pipeline value reads zero and nobody
+  trusts the report. Make amount mandatory at the proposal stage.

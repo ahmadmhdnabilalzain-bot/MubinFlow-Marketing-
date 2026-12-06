@@ -1,0 +1,59 @@
+# Playbook: the monthly lifecycle report
+
+Trigger: the first five working days of each month, or a client request
+for an owned-channel review.
+
+Inputs: `optimisation-plan` (weekly decisions), `lifecycle-map`,
+`email-campaign` sheets for the month, `measurement-plan`, platform and
+CRM exports.
+
+## Steps
+
+1. Freeze the data cut-off date. Done when every export carries it.
+2. Pull the same ten numbers every month: sendable list size; revenue
+   or pipeline per channel; flow revenue per recipient; campaign
+   revenue per recipient; unsubscribe, complaint and bounce rates; spam
+   rate; WhatsApp quality and tier; first-touch time; qualified leads;
+   unknown-source share. Done when each has a definition on the page.
+3. Reconcile platform revenue against store or CRM revenue. Expect a gap
+   by source: platform-attributed email revenue is usually above the
+   store's last-click figure, and order cancellations and refunds widen it
+   later. Record each source's usual gap from the first three months, then
+   flag any month where it moves more than a quarter from its norm.
+   [judgment]
+4. Compare with last month, last year if seasonal, and the holdout where
+   one exists. Done when every change has a cause or "unknown".
+5. Write the headline: three lines and one decision for the performance
+   lead (for example, retire a flow, raise a cap, change a segment).
+6. Fill the [template](../templates/lifecycle-report.md); remove empty
+   sections rather than padding them.
+7. Check against the sign-off list; send to the performance lead; the
+   marketing analyst receives the signed copy.
+
+## Decision points
+
+- Revenue up, unsubscribes up: check frequency first; see
+  [frequency and sunset](../frameworks/frequency-sunset.md).
+- Revenue down, deliverability green: check audience and offer before
+  design.
+- A month with fewer than 3 sends and no flows live: say the data is
+  thin; do not extrapolate.
+
+## Quality gate
+
+Every figure defined and dated; Apple caveat on opens; one decision
+requested; no number from a vendor benchmark presented as a target.
+
+## Output
+
+`lifecycle-report` ([template](../templates/lifecycle-report.md)).
+
+## Failure modes
+
+- Reporting activity (emails sent) instead of results.
+- Attribution windows changed silently between months.
+- Pasting platform dashboards with no client-specific reading.
+
+## Effort
+
+Half a day a month once the exports are set up.
