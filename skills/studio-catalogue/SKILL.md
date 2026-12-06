@@ -211,6 +211,25 @@ steps, by family. Open the file of the family you need.
 
 - [vignette](finish.md#vignette-finish): Darkens the corners in linear light,
   smoothly, to hold the eye on the middle of the frame.
+- [grade](finish.md#grade-finish): One colour decision for the whole piece:
+  lift, gamma, gain, a gentle S-curve, saturation, warmth and a tint in the
+  shadows and highlights. Can protect one brand colour.
+- [grain](finish.md#grain-finish): Fine film grain, new on every frame and
+  made from the frame number: it removes the smooth digital look and hides
+  banding in gradients.
+- [bloom](finish.md#bloom-finish): Bright areas spread a soft light into their
+  surroundings: a screen, glass or a metal edge feels lit.
+- [halation](finish.md#halation-finish): A soft red-orange halo around bright
+  points and edges, as light does inside film: a warm, nostalgic, expensive
+  edge.
+- [optics](finish.md#optics-finish): A lensed picture: the edges split a
+  little in colour (red out, blue in) and the frame bends slightly, centre
+  untouched.
+- [light-sweep](finish.md#light-sweep-finish): One soft band of light crosses
+  the picture and lights what is bright in it (a product, metal, glass, a logo
+  plate), then is gone before the hold.
+- [glitch](finish-2.md#glitch-finish): A short digital break of 3 to 6 frames:
+  bands of the picture slip sideways, red and blue part, then it is clean.
 
 ### Brand
 
