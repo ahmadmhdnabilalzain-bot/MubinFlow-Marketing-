@@ -145,7 +145,7 @@ exact.
 
 Properties:
 
-- `ratio` (number, 0.6 to 2, default 1.5): Final camera distance over the
+- `ratio` (number, 0.6 to 1.6, default 1.4): Final camera distance over the
   first: above 1 the backdrop swells, below 1 it collapses.
 - `plane` (number, 1.2 to 8, default 2): Depth of the backdrop track, in
   subject distances (the subject is at 1).
