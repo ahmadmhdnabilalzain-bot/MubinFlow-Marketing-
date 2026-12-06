@@ -22,7 +22,9 @@ rather than screen size sets scale (see print basics).
 5. Size the smallest text to at least 24 px on a 1080 px canvas, which
    is 8 px at 360 px wide [judgment]. Prefer 32 px or more for anything
    the viewer must read.
-6. Touch targets on web components: at least 44 x 44 CSS px [judgment].
+6. Touch targets on web components: 44 x 44 CSS px is the WCAG 2.2
+   AAA figure (2.5.5); the AA figure (2.5.8) is 24 x 24 [S1]. Design
+   to 44.
 7. Test in grey: desaturate. If the first-level element vanishes, it
    was relying on hue alone. Done when it still leads.
 

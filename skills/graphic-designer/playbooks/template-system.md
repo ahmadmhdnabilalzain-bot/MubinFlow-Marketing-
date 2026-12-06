@@ -8,7 +8,7 @@ month) or more than one person or agent will produce on-brand work.
 ## Inputs
 
 `brand-guidelines`, `creative-direction`, content types from the
-`content-calendar`, the tool the client's team uses.
+`creative-brief` and the client's recent posts, the tool the client's team uses.
 
 ## Steps
 

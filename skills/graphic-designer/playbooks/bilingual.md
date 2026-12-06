@@ -36,7 +36,7 @@ each for the reading direction and text length.
    dots order. What does not: numbers and phone numbers, charts and
    graphs, clocks, media controls, logos, photos, and non-directional
    icons [S23] [S24].
-6. Numbers: Western digits by default in UAE work [S28]; keep digit
+6. Numbers: Western digits by default in UAE work [unverified]; keep digit
    order intact [S24].
 7. Mixed runs: Latin brand names inside Arabic lines get the isolate
    treatment (Arabic typography framework) [S21] [S22].

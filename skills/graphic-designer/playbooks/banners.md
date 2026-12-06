@@ -24,15 +24,20 @@ building), the size list from the ad owner.
   600 x 314), square 1200 x 1200 (minimum 300 x 300), each up to 5,120
   KB; logos 1200 x 300 and 1200 x 1200 [S62].
 - IAB lightweight guidance: at most 10 file requests on initial load;
-  subload after the load event; weight caps by size group, for example
-  150 KB initial for 300 x 250, 150 KB for 728 x 90 in one table and
-  100 KB in another, so take the stricter figure [S63].
-Networks change rules; read the live page before export.
+  subload after the load event. Initial-load weight caps by size group
+  in its group table: 50 KB for 320 x 50, 100 KB for 728 x 90, 150 KB
+  for 300 x 250, 160 x 600 and 970 x 90, 250 KB for 300 x 600 and
+  970 x 250. Its fixed-size table lists 150 KB for 728 x 90, so use
+  the stricter 100 KB [S63].
+Networks change rules; read the live page before export and record
+its URL and the date read in the deliverable (step 1).
 
 ## Steps
 
-1. Get the size list; group by aspect (square, wide, tall, small
-   strip). Done when each group has a master.
+1. Get the size list; open the live network spec page and write its
+   URL and the date read into the deliverable. Group sizes by aspect
+   (square, wide, tall, small strip). Done when each group has a master
+   and the spec date is recorded.
 2. Design one master per group (for instance 300 x 250, 728 x 90,
    160 x 600, 320 x 50). Not one design scaled to all sizes.
 3. Layout rules: logo, headline, one visual, one call to action

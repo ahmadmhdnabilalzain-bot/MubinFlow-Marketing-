@@ -38,32 +38,24 @@ limits change; read the live page before relying on a limit.
 
 ## Adobe Creative Cloud
 
-- Photoshop: raster, retouching, composites. Photoshop API v2 supports
-  files to 5 GB, UXP scripting, Generative Fill and Expand, remove
-  background and autocrop [S50]. Content Credentials in the
-  desktop app are opt-in and labelled Beta [unverified].
-- Illustrator: vector and logos; scripting is available; its API page
-  does not state its scripting model [unverified].
-- InDesign: layout, print, long documents; supports UXP scripting,
-  also InDesign Server [S52]. Use the Middle Eastern edition for
-  correct Arabic shaping and justification [unverified].
-- Firefly API: text-to-image through an async endpoint, custom models,
+- Photoshop: raster, retouching, composites, PSD templates. Export As
+  for web: JPEG quality 80 to 90 per cent, convert to sRGB on, metadata
+  none [judgment]. Photoshop API v2 takes files to 5 GB, UXP scripting,
+  Generative Fill and Expand, remove background and autocrop [S50].
+- Illustrator: logos and icons; SVG with outlined text, PDF for print;
+  scripts or actions batch artboard exports. API scripting model is not
+  stated on its page [unverified].
+- InDesign: flyers, brochures, decks; PDF/X export with bleed and
+  marks; data merge for variants; UXP scripting, also on InDesign
+  Server [S52]. The Middle Eastern edition gives Arabic shaping and
+  justification [unverified].
+- After Effects: animated banners and video covers; H.264 for video, a
+  PNG sequence then gifski for GIF; command-line render with aerender
+  [judgment].
+- Express: quick resizes and templates for non-designers [judgment].
+- Firefly: text-to-image through an async API with custom models,
   composites and upscaling; the response returns a seed per image
-  [S51].
-- Adobe apps by name [judgment unless tagged]:
-  - Photoshop: retouching, composites, PSD templates; export sRGB
-    JPEG quality 8 to 10 or PNG; Export As or Generator for batches.
-  - Illustrator: logos and icons; save SVG with outlined text, PDF for
-    print; scripts or actions batch artboard exports.
-  - InDesign: flyers, brochures, decks; PDF/X export with bleed and
-    marks; data merge for variants; Middle Eastern edition for Arabic.
-  - After Effects: animated banners and video covers; render
-    H.264 for video, a PNG sequence then gifski for GIF; Lottie via a
-    plug-in; command-line render with aerender.
-  - Express: quick social resizes and templates for non-designers;
-    the embed SDK now needs business approval [unverified].
-  - Firefly: image generation, generative fill and expand; credentials
-    attach on export; API above.
+  [S51]; generative fill and expand in the apps.
 - Pitfall: Photoshop smart-object and live-font files need the client
   to have licences to edit; PDFs and images do not [S26].
 

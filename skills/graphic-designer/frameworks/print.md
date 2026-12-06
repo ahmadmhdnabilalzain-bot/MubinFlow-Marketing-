@@ -29,7 +29,11 @@ requirements.
 7. Export a PDF; ask which flavour. PDF/X-1a is CMYK only, no
    transparency; PDF/X-4 allows transparency and colour-managed
    data [S13]. Choose X-4 only if the printer's RIP accepts it,
-   otherwise X-1a [judgment].
+   otherwise X-1a [judgment]. Decision rule: ask the printer first;
+   if no answer arrives before the deadline, send PDF/X-4 with the
+   printer's profile and the values on this page, and say so in the
+   cover note. Failure sign: muddy or fuzzy small text, which points to
+   RGB-to-CMYK conversion or transparency flattening done by the RIP.
 8. Proof: ask for a digital proof for any colour-critical brand job.
 
 ## Resolution for large format
@@ -53,7 +57,8 @@ allows, or at the printer's recommended scale.
 - Total ink limit: keep below the profile's total area coverage (300%
   for SWOP2006 [S8]); rich black as 60/40/40/100 is a common working
   value [judgment].
-Ask the printer which profile before converting.
+Ask the printer which profile before converting. If no answer comes,
+use the profile for the paper type (coated or uncoated) and note it.
 
 ## Worked mini-example
 

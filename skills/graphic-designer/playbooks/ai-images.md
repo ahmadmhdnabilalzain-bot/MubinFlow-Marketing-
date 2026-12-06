@@ -50,10 +50,20 @@ references, licence rules from the client, platform labelling rules.
    provenance data [S36]. Platforms update these often: tell the Social
    Media Manager which assets contain AI so they can apply the current
    label, and check `compliance` for the UAE position.
+   AI-generated people carry extra disclosure risk for regulated
+   clients (a clinic or adviser): a synthetic patient or doctor can
+   mislead, so escalate to the Director and `compliance` first.
 9. UAE norms: AI images follow the same content standards as any
    advertising, including respect for religion and national emblems
    [S42]; no AI likeness of real people or rulers.
 10. Submit with an AI log: prompts, tool, settings, edits, labels.
+
+## Time for the compliant alternative
+
+If AI people are refused, offer a licensed stock photo with a model
+release (half a day), a consented client photo or a studio shoot
+(three to five days with `video-production`), or an illustration or
+typographic design (one to two days) [judgment].
 
 ## Decision points
 

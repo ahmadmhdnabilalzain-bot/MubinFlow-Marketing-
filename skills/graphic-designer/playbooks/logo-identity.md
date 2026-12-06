@@ -38,8 +38,9 @@ trace of a poor file, a variant set, or identity guidelines.
 9. Export: SVG (clean, outlines, under 10 KB), PDF vector, PNG at 1x
    2x 3x with transparency, favicon set, social avatars sized per
    `platform-specs`.
-10. Trademark: do not claim the logo is registered or unique; the
-    client checks registrability with a professional [judgment].
+10. Trade mark: the client must check registrability with a
+    professional. The agency makes no registration or uniqueness claim
+    in files, notes or guidelines [judgment].
 11. Compile identity guidelines: logo, colour, type, imagery, layout,
     do and do not, in the brand template system.
 

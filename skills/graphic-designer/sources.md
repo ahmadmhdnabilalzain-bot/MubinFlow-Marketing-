@@ -131,14 +131,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-06
 - tier: P
 - supports: client work, app embedding and server limits
-## S28
-- title: UAE Government Media Office: federal committees guideline
-- publisher: UAE Government Media Office
-- url: https://vig.gmo.gov.ae/en/guideline/federal-committees-2
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: numerals in Arabic and English
 ## S29
 - title: UAE Design System: typography
 - publisher: TDRA UAE Design System

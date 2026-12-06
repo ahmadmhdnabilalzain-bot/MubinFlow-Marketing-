@@ -25,7 +25,7 @@ changes in the designer's craft.
    A casual Latin script needs a casual Arabic voice, not a calligraphic
    Naskh by default.
 6. Numerals: Western digits are the written default for UAE government
-   guidance in both languages [S28]; follow the client's own style when
+   guidance in both languages [unverified]; follow the client's own style when
    it differs.
 7. Dialect: Gulf Arabic in copy is the Copywriter's call; design
    respects the letters as written and never alters spellings.
@@ -41,10 +41,11 @@ changes in the designer's craft.
 - Use of the national flag, emblem and anthem is subject to stated
   conditions [S42]. Do not use them in client work without the
   conditions confirmed by `compliance`.
-- Do not use images of rulers, royal family or national figures without
-  a documented permission route through `compliance`. The advertising
-  guide opened for this pack does not address it, so treat the
-  question as open [unverified].
+- Never use images of rulers, royal family members or national
+  figures. The only exception is written permission routed through
+  `compliance` and the Creative Director. The advertising guide
+  opened for this pack does not address the point, so no rule is
+  cited [unverified].
 - Modesty: keep dress, poses and skin exposure conservative and
   consistent with the client's audience; swimwear, alcohol and
   tobacco imagery are not for general UAE advertising (alcohol and

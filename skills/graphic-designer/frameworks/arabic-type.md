@@ -70,8 +70,8 @@ x-height impression at the sizes you set.
 
 - Three digit sets exist: European 0 to 9, Arabic-Indic ٠ to ٩ and
   Eastern Arabic-Indic ۰ to ۹ (Iran) [S20].
-- A UAE Government Media Office guideline says to use Western
-  (keyboard English) digits in both languages [S28]. Default to Western
+- A UAE Government Media Office guideline page says to use Western
+  (keyboard English) digits in both languages [unverified]. Default to Western
   digits for prices, phone numbers and dates; use
   Arabic-Indic digits only where the client's own Arabic style uses
   them, and be consistent within an asset [judgment].
