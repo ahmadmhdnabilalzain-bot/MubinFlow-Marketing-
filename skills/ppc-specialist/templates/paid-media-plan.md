@@ -20,6 +20,8 @@ gets every field on every item. The structure is the fenced block.
 
 ## Objective and break-even
 - Goal: the number; the date (YYYY-MM-DD); the stage the client pays for.
+- Today: the current level of that result.
+- Ceiling: the highest cost per result the client set (AED).
 - Contribution: AED per order or lead, and where the costs come from.
 - Break-even cost: AED per result, with the basis (per buyer, per lead).
 - Break-even return: return on ad spend, or "Not applicable:" and why.
@@ -37,7 +39,8 @@ gets every field on every item. The structure is the fenced block.
 ## Structure
 - For each campaign: name (measurement pack pattern); objective; bid
   strategy and target; language; location; daily budget (AED);
-  expected conversions a month against the bidding framework volume.
+  expected conversions a month; learning volume: met or not against
+  the bidding framework, and what follows.
 - Campaigns held back: each with what releases it.
 
 ## Audiences
@@ -61,7 +64,9 @@ gets every field on every item. The structure is the fenced block.
 
 ## Forecast
 - For low, base and high: spend (AED), clicks, results, cost per
-  result (AED), return; one line saying what the scenario assumes.
+  result (AED); first return and long return, each a ratio of revenue
+  to spend (first sale or first year; twelve months or lifetime); one
+  line saying what the scenario assumes.
 - Assumptions: each, with its basis.
 - Base against the cap: what it means for the target.
 
