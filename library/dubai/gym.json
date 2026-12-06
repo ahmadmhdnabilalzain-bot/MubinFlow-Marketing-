@@ -14,6 +14,7 @@
           "name": "Contrology Pilates Fitness",
           "chain": false,
           "score": 0.753,
+          "keptFrom": "all",
           "evidence": [
             {
               "kind": "rating",
@@ -62,6 +63,7 @@
           "name": "The Lab Studios",
           "chain": false,
           "score": 0.753,
+          "keptFrom": "all",
           "evidence": [
             {
               "kind": "rating",
@@ -110,6 +112,7 @@
           "name": "Dryp Sweat Hub",
           "chain": false,
           "score": 0.753,
+          "keptFrom": "all",
           "evidence": [
             {
               "kind": "rating",
@@ -158,6 +161,7 @@
           "name": "Paus Club",
           "chain": false,
           "score": 0.746,
+          "keptFrom": "all",
           "evidence": [
             {
               "kind": "rating",
@@ -206,6 +210,7 @@
           "name": "Shimis Yoga",
           "chain": false,
           "score": 0.746,
+          "keptFrom": "all",
           "evidence": [
             {
               "kind": "rating",

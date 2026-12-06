@@ -77,6 +77,9 @@ export interface Place {
   form?: Form | null;
   /** The kind it was gathered under (set when gathering). */
   leafId?: string;
+  /** Set by a source whose terms let only the identifier and the day
+   * it was read be kept: nothing else of the place goes in a record. */
+  keep?: "id-only";
 }
 
 export interface Candidates { places: Place[]; note: string }
@@ -98,9 +101,18 @@ export interface Evidence { kind: string; value: string; readOn: string }
 export interface Leader {
   rank: number;
   placeId: string;
-  name: string;
+  /** From its own pages (with that source in `study.name`), or null
+   * where the only source was a maps source whose terms keep the
+   * identifier alone. */
+  name: string | null;
   chain: boolean;
-  score: number;
+  /** Null for a place whose source keeps its identifier alone: the
+   * score is made from a rating that may not be kept. */
+  score: number | null;
+  /** "id-only" where the maps source's terms let only the identifier
+   * and the day be kept; the rest of the leader is then from its own
+   * pages and public accounts. */
+  keptFrom: "all" | "id-only";
   evidence: Evidence[];
   /** How near its kind: "same kind and grade" first. */
   tier: string;
@@ -113,6 +125,11 @@ export interface Leader {
 export interface Seen { text: string; where: string; on: string }
 
 export interface Study {
+  /** The business's name and address as its own pages show them, with
+   * where and when. The only source of either for a place whose maps
+   * source keeps the identifier alone. */
+  name?: Seen | null;
+  address?: Seen | null;
   positioning: Seen | null;
   offers: Seen[];
   content: { kind: string; rhythm: string; where: string; on: string }[];

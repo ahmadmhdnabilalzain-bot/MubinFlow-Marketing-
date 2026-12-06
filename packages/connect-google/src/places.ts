@@ -41,7 +41,8 @@ GooglePlace | string {
     rating: r.rating, reviews: r.userRatingCount ?? null,
     seenIn: ["maps"], licenceChecked: false, followers: null, query,
     readOn: today, priceLevel: LEVELS[r.priceLevel ?? ""] ?? null,
-    website: r.websiteUri ?? null, types: r.types ?? [], status: s };
+    website: r.websiteUri ?? null, types: r.types ?? [], status: s,
+    keep: "id-only" };
 }
 
 export type PlacesOptions = GoogleOptions & {
