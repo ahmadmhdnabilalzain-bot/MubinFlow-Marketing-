@@ -21,7 +21,7 @@ const art = (o = {}) => ({
 });
 const LIFE = {
   onboarding: { order: ['plan'], artifacts: { plan: { needs: [],
-    cadence: 'once', clientApproval: 'none' } } },
+    cadence: 'once', clientApproval: 'none', release: true } } },
   planning: { order: [], artifacts: {} },
 };
 const POLICY = {
@@ -57,6 +57,8 @@ function run(fn = () => {}) {
     put(`org/release-policy/${k}.json`, JSON.stringify(v));
   }
   put('skills/x/SKILL.md', '# x\n');
+  put('skills/worker/templates/plan.md',
+    '```\n# P (`plan`)\n\n- Release: who, date, level 1\n```\n');
   for (const f of s.files) put(f, 'x\n');
   const out = spawnSync(process.execPath, [CLI, '--root', root],
     { encoding: 'utf8' });
@@ -211,4 +213,14 @@ test('an artifact in two stage files fails', () => {
   fails((s) => {
     s.life.planning = { order: ['plan'], artifacts: LIFE.onboarding.artifacts };
   }, 'artifact plan is twice');
+});
+
+test('a lifecycle row that lacks release fails', () => {
+  fails((s) => { delete s.life.onboarding.artifacts.plan.release; },
+    'artifact plan: release is missing');
+});
+
+test('release must agree with the template', () => {
+  fails((s) => { s.life.onboarding.artifacts.plan.release = false; },
+    'release is false but the template has');
 });

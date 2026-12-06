@@ -10,7 +10,8 @@
     "performance-dashboard": {
       "needs": [{ "artifact": "measurement-plan", "status": "signed-off" }],
       "cadence": "once",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "performance-report": {
       "needs": [
@@ -20,7 +21,8 @@
         { "artifact": "lifecycle-report", "status": "signed-off" }
       ],
       "cadence": "weekly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "optimisation-plan": {
       "needs": [
@@ -46,7 +48,8 @@
         }
       ],
       "cadence": "weekly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     }
   }
 }

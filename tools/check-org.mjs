@@ -8,10 +8,16 @@ import {
 } from './lib/org.mjs';
 import { checkLifecycle } from './lib/lifecycle.mjs';
 import { checkRelease } from './lib/release.mjs';
+import { checkReleaseFlag } from './lib/release-flag.mjs';
 import { loadLifecycle, loadRelease } from './lib/split.mjs';
 
 const readJson = (root, name) =>
   JSON.parse(fs.readFileSync(path.join(root, 'org', name), 'utf8'));
+
+// Client approves, but the template has no Release line: to be fixed in
+// the packs; remove each id from here when its template is fixed.
+const TEMPLATE_GAPS = ['budget-allocation', 'design-deliverable',
+  'landing-page-spec'];
 
 export function problems(root) {
   const org = readJson(root, 'org.json');
@@ -28,6 +34,7 @@ export function problems(root) {
     ...checkSkillNames(root),
     ...life.problems,
     ...checkLifecycle(life.data, arts, org),
+    ...checkReleaseFlag(root, arts, life.data, TEMPLATE_GAPS),
     ...rel.problems,
     ...checkRelease(rel.data, agents, artIds, root),
   ];

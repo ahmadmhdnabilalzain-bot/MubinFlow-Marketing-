@@ -9,16 +9,23 @@
     "resource-confirmation"
   ],
   "artifacts": {
-    "proposal": { "needs": [], "cadence": "once", "clientApproval": "always" },
+    "proposal": {
+      "needs": [],
+      "cadence": "once",
+      "clientApproval": "always",
+      "release": true
+    },
     "client-brief": {
       "needs": [{ "artifact": "proposal", "status": "draft" }],
       "cadence": "once",
-      "clientApproval": "always"
+      "clientApproval": "always",
+      "release": true
     },
     "access-checklist": {
       "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
       "cadence": "once",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": true
     },
     "onboarding-pack": {
       "needs": [
@@ -26,7 +33,8 @@
         { "artifact": "access-checklist", "status": "signed-off" }
       ],
       "cadence": "once",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": true
     },
     "resource-confirmation": {
       "needs": [
@@ -36,7 +44,8 @@
         { "artifact": "onboarding-pack", "status": "signed-off" }
       ],
       "cadence": "once",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     }
   }
 }

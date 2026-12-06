@@ -7,9 +7,15 @@
       "needs": [],
       "cadence": "on-event",
       "clientApproval": "none",
+      "release": false,
       "feeds": ["client-report", "client-update", "status-report"]
     },
-    "sop": { "needs": [], "cadence": "on-event", "clientApproval": "none" },
+    "sop": {
+      "needs": [],
+      "cadence": "on-event",
+      "clientApproval": "none",
+      "release": false
+    },
     "ops-review": {
       "needs": [
         { "artifact": "task-log", "status": "draft" },
@@ -17,6 +23,7 @@
       ],
       "cadence": "monthly",
       "clientApproval": "none",
+      "release": false,
       "feeds": ["agency-scorecard", "change-order"]
     },
     "agency-scorecard": {
@@ -25,7 +32,8 @@
         { "artifact": "ops-review", "status": "signed-off" }
       ],
       "cadence": "monthly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     }
   }
 }

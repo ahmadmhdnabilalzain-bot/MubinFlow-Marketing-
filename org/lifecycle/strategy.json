@@ -25,12 +25,14 @@
       ],
       "versions": ["v1 before the strategy", "v2 after it"],
       "cadence": "once",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "research-dossier": {
       "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
       "cadence": "once",
       "clientApproval": "none",
+      "release": false,
       "feeds": ["measurement-plan"]
     },
     "marketing-strategy": {
@@ -44,7 +46,8 @@
         { "artifact": "research-dossier", "status": "signed-off" }
       ],
       "cadence": "once",
-      "clientApproval": "always"
+      "clientApproval": "always",
+      "release": true
     },
     "budget-allocation": {
       "needs": [
@@ -56,6 +59,7 @@
       ],
       "cadence": "monthly",
       "clientApproval": "always",
+      "release": false,
       "feeds": ["performance-report"]
     },
     "roadmap-90d": {
@@ -72,7 +76,8 @@
         }
       ],
       "cadence": "quarterly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "content-pillars": {
       "needs": [
@@ -84,7 +89,8 @@
         { "artifact": "research-dossier", "status": "signed-off" }
       ],
       "cadence": "quarterly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     }
   }
 }
