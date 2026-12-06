@@ -273,3 +273,36 @@ table row with missing columns. Two calls:
   standard (version 6) states what the lists had in common: whole
   number versions, ISO dates, owners by agent id, every cell of a
   table filled.
+
+### 3s. What the reviews of stage 2 changed (2026-12-06)
+
+Each unit that decides something for a client was read by an
+independent session that held only the work and its contract.
+
+- Workflow rules: the core held under attack; the review found
+  inputs that failed open (a malformed amount passed a spend cap, an
+  unknown level read as the highest), a release that could name an
+  agent as the person, and no route to the second version of the
+  measurement plan. All closed, each with a test that fails without
+  the fix. Whether a strategy is major stays a fact the runtime
+  stores once with the document: stage 3 must do that.
+- Agent files: the data plumbing held (all 17 role sections matched
+  the data); the protocol did not. It asked agents for things their
+  tools cannot do and omitted two rulings, one of which would have
+  let an agent publish copy written after a calendar was released.
+  The fixes are unit F2.
+
+### 3t. Which documents are released is read from the templates
+
+A template that has a `Release` line describes a document that is
+released; the order data carries that as a flag and a check keeps the
+two in step. A document the client approves is sent to the client,
+which is a release: three templates gained the line for that reason.
+
+### 3u. Agents are given the shape of what they submit
+
+An agent submits a document as data, and the review found nothing
+told it the names of the fields. A generated skill now holds, for
+each document, the shape its body must have; every agent carries it.
+It is generated from the same schemas the runtime checks with, so it
+cannot drift from them.

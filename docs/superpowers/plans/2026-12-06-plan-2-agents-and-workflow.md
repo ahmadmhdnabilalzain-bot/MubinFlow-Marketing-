@@ -129,6 +129,33 @@ test for each:
 5. The work cannot pass a stage with catalogued artifacts alone.
    Unit G: the walk-through for two fixture clients.
 
+## Status (2026-12-06)
+
+- A, A2, A3: merged. The contract package: frame, registry, field
+  kinds, tests that tie each schema to its template and example.
+- B (ten units, `docs/briefs/s2-b-artifact-schemas.md`, then
+  `s2-b-round-2.md`): merged. All 53 artifacts have a schema; every
+  fixture is its pack's example as written, with no patch left.
+- C, C2: merged. Policy and lifecycle constants, the seven tool
+  inputs, the standing-release record; a submission carries no
+  reviews.
+- D, D2, D3, D4: merged. `org/lifecycle/` (with `needsWhen` and
+  `release`), `org/release-policy/`.
+- E, E2: merged after an independent review
+  (`docs/briefs/s2-e2-review-fixes.md`).
+- F: merged; its independent review found the protocol wanting; F2
+  (`docs/briefs/s2-f2-review-fixes.md`) is in progress on
+  `claude/s2-f`.
+- G: delivered on `claude/s2-g`; a last push is in progress.
+
+How the plan changed while it ran: the schema units were split in
+ten, not seven; the units added a loop in which each schema read its
+pack's example field by field and every gap went back to the pack
+(881 records, now none); the release policy and the order of work
+gained rules the packs' reading of them exposed; the agent files
+gained a generated skill that gives each agent the shape of the
+documents it submits.
+
 ## Units
 
 Each unit is one sub-session on its own branch `claude/s2-<unit>`.
