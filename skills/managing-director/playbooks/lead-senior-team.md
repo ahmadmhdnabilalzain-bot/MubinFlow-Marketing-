@@ -1,0 +1,92 @@
+# Playbook: lead the senior team
+
+Trigger: the monthly cycle, a new manager, a performance concern, or a
+change in the agency's goals.
+
+Inputs: `agency-scorecard`, `ops-review`, `account-plan` entries,
+`escalation` notes, each manager's goals and last review.
+
+The senior team: Operations Manager, Account Manager, Creative
+Director, Performance Lead. Each may be a person or an AI agent with a
+named human accountable; the practices below apply to both.
+
+## Steps
+
+1. **Set goals each quarter**, three per manager, each measurable and
+   tied to the scorecard (for example first-time approval at 80%,
+   overdue invoices under AED 20,000). Done when each goal has a metric,
+   a target and a date.
+2. **Hold a one-to-one every two weeks**, 30 minutes: their numbers,
+   their blockers, one decision they want from you. Done when notes
+   list agreed actions with dates.
+3. **Delegate by the limits** in [decision rights](
+   ../frameworks/decision-rights.md). Give the outcome and the limit,
+   not the method. Done when the manager can say what they may decide.
+4. **Give feedback within two days** of the event: the fact, the effect,
+   the expectation. Praise by result, not effort.
+5. **Review performance quarterly** against goals and quality signals;
+   rate as ahead, on track, behind. Done when each has one thing to
+   keep and one to change.
+6. **Act on a gap**: first a written expectation and support for 30
+   days; then a decision to move, reduce scope or part. For an AI
+   agent: change its instructions, tools or autonomy level, and test
+   (see [AI-operated agency](../frameworks/ai-operated-agency.md)).
+7. **Hold a monthly leadership meeting** on the scorecard: 60 minutes,
+   decisions, actions with owners.
+
+## Delegation limits per role
+
+Defaults, in AED and hours; they replace the percentages in
+[decision rights](../frameworks/decision-rights.md) when you set
+numbers. [judgment]
+
+- Account Manager: a concession up to AED 1,500 or 4 hours per client a
+  quarter; beyond it, you.
+- Operations Manager: freelancer spend up to AED 8,000 a month and
+  engagements up to 90 days; beyond it, you.
+- Performance Lead: move up to 20% of a channel's monthly budget inside
+  the approved plan; new channels or a higher total, you.
+- Creative Director: approve assets; one extra revision round per
+  asset; claims in regulated sectors also need their reviewer.
+
+## Worked cases: underperformance
+
+- Person: the Account Manager's reports reach clients two days late for
+  two months and first-time approval is 62%. Week 1: one-to-one, show
+  the dates. Week 2: written expectation (reports on the fifth working
+  day, 80% approval) and support (a checklist, a reviewer). Day 30:
+  review. Met: stop. Missed: reduce scope to fewer accounts, then
+  decide on the role at day 60.
+- AI agent: the copy agent's output fails review at 38%, mostly Arabic
+  tone. Pull it to autonomy level 0 for that client, sample 20 items,
+  name the failure pattern, change its instructions and add a native
+  reviewer step, re-test on a fixed set of 10 briefs. Move up a level
+  only after 60 days at 85% or better. The accountable human, the
+  Creative Director, signs the change.
+
+## Decision points
+
+- Two managers disagree: decide on the goal's measure, and say why.
+- A manager is overloaded: remove work before adding people.
+- A high performer wants more scope: widen a limit for a trial month.
+
+## Quality gate
+
+Goals set, one-to-ones held on schedule (check the calendar), actions
+closed at 80% or more on time.
+
+## Output
+
+Goals and review notes per manager; format: one page each, kept with
+the quarterly review.
+
+## Failure modes
+
+- Micromanaging the craft you know best.
+- Avoiding hard feedback until it is a dismissal.
+- Goals that cannot be measured from the scorecard.
+- Treating AI agents as tools with no accountable owner.
+
+## Effort
+
+About four hours a month.

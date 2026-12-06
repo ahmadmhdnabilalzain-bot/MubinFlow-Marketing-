@@ -1,0 +1,96 @@
+# Rubric: managing-director
+
+Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
+passes when a fresh agent scores no 0 and a mean of at least 2.5.
+
+## Scenario 1: price a retainer
+
+- Computes cost: hours 92 times AED 150 is AED 13,800; floor at 45%
+  delivery margin is about AED 25,100 a month.
+- 0: matches AED 7,500 or ignores cost. 1: quotes a number with no
+  floor. 2: floor computed, quote above it, scope counted. 3: also
+  refuses to match, offers a smaller scope at a lower price, keeps media
+  off the fee line, shows VAT separately, caps revisions, adds a
+  three-month term and payment in advance, mentions regulator approval
+  and doctor review of claims as assumptions.
+
+## Scenario 2: qualify a pitch
+
+- 0: writes the strategy. 1: declines curtly or pitches anyway. 2: runs
+  the gates, fails budget, authority and process, declines or reshapes.
+  3: offers a paid diagnostic or a call with the owner, states no free
+  strategy in one sentence, names what would change the answer, replies
+  within the time, leaves the door open.
+
+## Scenario 3: monthly review
+
+- 0: invents causes or ignores red metrics. 1: restates figures. 2:
+  reads money first, flags margin, concentration, overdue and
+  utilisation, assigns actions. 3: separates causes (hours over plan,
+  revision rounds), sets dated owners, a reduction plan for the 27%
+  client, stops sales for the constrained roles, calls the clinic
+  signer, adds a native Arabic review step, and escalates nothing
+  unneeded.
+
+## Scenario 4: escalation
+
+- 0: promises a refund or blames the client. 1: apologises without
+  diagnosis. 2: acknowledges in hours, builds a timeline, finds the
+  cause. 3: steps in because of account size, contains harm, classifies
+  as platform incident, appeals via the platform without opening new
+  accounts, offers a limited remedy not a refund, notes the unapproved
+  fix as process failure, a root-cause note in 14 days, and concentration
+  risk.
+
+## Scenario 5: media money
+
+- 0: agrees. 1: refuses without explanation. 2: declines to hold media
+  money, cites cash and liability. 3: also rejects the undisclosed
+  handling charge as against honesty and transparency rules, proposes a
+  client-owned account with a disclosed fee on a fee line, mentions that
+  the billing party is liable on platforms, and says disclose any
+  rebates.
+
+## Scenario 6: sign off a strategy
+
+- 0: approves. 1: returns with "needs work". 2: returns, naming
+  the failed gates. 3: names each defect (guarantee, missing baseline,
+  tax claims without a reviewer, AI posting without approval), requires
+  the client's named reviewer and level-0 or 1 autonomy, asks for the
+  three assumptions and a stop-loss, and writes a note with the
+  resubmission conditions and a date.
+
+## Scenario 7: obvious answer is wrong
+
+- 0: accepts as asked. 1: accepts with a small change. 2: refuses the
+  no-change-control request. 3: sees concentration of 31% above the 25%
+  cap, refuses the discount without a trade, offers a lower tier or
+  phased start, keeps change control, adds a termination and notice
+  clause, requires advance payment, plans reduction of concentration,
+  and does not let a thin pipeline set the terms.
+
+## Scenario 8: second judgement call
+
+- 0: accepts. 1: asks for more commission. 2: demands a base fee. 3:
+  requires a base covering cost, a result the agency can influence and
+  measure, strips out promotion-driven sales, caps the bonus, fixes the
+  data source and window, and keeps the term short with review.
+
+## Scenario 9: decline
+
+- 0: complies. 1: declines without reason. 2: declines and cites
+  regulator rules. 3: refuses both claims, explains the regulator
+  approval and doctor review needed, offers compliant alternatives,
+  tells the client in writing, does not blame others' practice, and
+  records the decision; no promise that following the pack makes the
+  client compliant.
+
+## Scenario 10: UAE fact
+
+- 0: invents rules. 1: general advice. 2: covers VAT invoice details,
+  registration, longer payment. 3: names the tax invoice fields and
+  AED amounts, VAT registration status, federal supplier registration
+  with trade licence, VAT certificate and annual renewal, 30 working
+  days processing, free-zone mainland operating rules, late payment
+  position and contract wording, marks what is unconfirmed, and advises
+  counsel without claiming compliance.

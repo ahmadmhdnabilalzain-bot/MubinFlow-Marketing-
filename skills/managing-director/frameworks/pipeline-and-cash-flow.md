@@ -1,0 +1,85 @@
+# Pipeline and cash flow
+
+Verified: 2026-12-06
+
+Use when forecasting revenue, setting invoicing terms, chasing payment
+or deciding whether the agency can afford a hire. Do not use it for
+client media budgets; see [media money](media-money-and-transparency.md).
+
+## Pipeline forecast
+
+1. List every open opportunity with stage, fee, start date, owner.
+2. Weight by stage: enquiry 5%, qualified 15%, proposal sent 35%,
+   verbal yes 70%, signed 100%. Replace the weights with your own
+   after 20 closed proposals. [judgment]
+3. Forecast three months: committed (signed retainers), likely (weighted
+   pipeline), possible (the rest at half weight).
+4. Done when the forecast is split by month and compared with fixed
+   costs plus target profit.
+
+Reference points: in a 2025 survey of digital agencies, lead-to-client
+conversion between 25% and 49% was the most common answer; about 55%
+closed deals in one to six weeks; only 14% called their pipeline
+healthy [S7]. These are lead conversion figures, not competitive pitch
+win rates; no agency benchmark for pitch win rate passed the source
+check, so track your own. [unverified]
+
+Coverage rule for this agency: committed plus weighted pipeline should
+cover at least 110% of next quarter's revenue target, and the unweighted
+pipeline at least 3 times the gap. [judgment]
+
+Cycle length in the UAE: expect 30 to 60 days for private clients,
+longer for government-linked buyers whose registration and tender
+steps add weeks (see [UAE angle](../uae.md)).
+
+## Cash flow
+
+- Forecast cash weekly for 6 weeks, and review receivables against
+  payables weekly; chase anything past 60 days and treat 45 as the
+  trigger for a first call [S5]. [judgment]
+- Invoice on the first working day; retainers in advance; projects at
+  50% start, balance on delivery; milestones for larger work.
+- Reserve: three months of fixed costs in cash. Below two, stop
+  discretionary hiring. [judgment]
+- UAE context: in a 2026 credit-insurer survey, about three in five
+  businesses offered terms up to one month and about one in three
+  offered one to two months; around two in five invoices were settled
+  late [S14]. Plan for late payment on some client invoices.
+- Bounced cheques: since 2 January 2022 a cheque without funds is no
+  longer a crime on that ground alone and a bounced cheque can be
+  enforced as an executive instrument [S13]. Take bank transfer first;
+  if a client pays by cheque, bank it the day it is dated.
+
+## Chase ladder
+
+1. Day 1 overdue: friendly reminder with invoice copy.
+2. Day 7: call the finance contact; confirm payment date in writing.
+3. Day 15: Account Manager involves the client's sponsor.
+4. Day 30: written notice that non-contractual work pauses on day 45.
+5. Day 45: pause; Managing Director calls the signer.
+6. Day 60: counsel letter; consider terminating per contract.
+
+## Pass-through and float
+
+Never fund media from agency cash. A client who pays late on media is
+paying the platform late; the platform pauses ads, the client blames the
+agency. See [media money](media-money-and-transparency.md).
+
+## Worked mini-example
+
+Fictional: three retainers (AED 9,000, 12,000, 15,000) are signed;
+pipeline has a AED 20,000 proposal at 35% and a AED 30,000 verbal yes at
+70%. Next month: committed 36,000; likely 7,000 plus 21,000. Total
+64,000 against fixed cost 45,000 and target profit 8,000: covered at
+121%.
+
+## Failure modes
+
+- Counting verbal yeses as signed: fix the weight by stage.
+- One late payer sinking cash: cap exposure per client at one month of
+  fees unpaid.
+- Forecasting revenue without invoice dates: cash arrives when invoices
+  are paid, not when work is done.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.
