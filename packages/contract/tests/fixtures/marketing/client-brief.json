@@ -266,7 +266,17 @@
       "idealCustomerObjection": "Fear of results and cost",
       "secondSegment": "Men, a growing segment for laser",
       "buyerVersusUser": "same-person",
-      "sourceOfClaims": "stated"
+      "sourceOfClaims": "stated",
+      "statedBy": [
+        {
+          "name": "Dr Reem",
+          "role": "Medical director"
+        },
+        {
+          "name": "Faisal",
+          "role": "Operations manager"
+        }
+      ]
     },
     "competitors": [
       {
