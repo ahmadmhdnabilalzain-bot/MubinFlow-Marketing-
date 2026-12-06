@@ -37,7 +37,9 @@ Feeds the web-developer and the copywriter.
    test or monitor is stated.
 10. Pass [pre-handoff](../checklists/pre-handoff.md). After the
     web-developer applies the set, confirm the SEO section of the
-    `qa-report`; after
+    `qa-report`. Record the review verdict (agree, change or
+    object) on the Reviews line of the `qa-report` and of the
+    `landing-page-build`; after
     implementation run [change-set review](../checklists/change-set-review.md).
 
 ## Decision points

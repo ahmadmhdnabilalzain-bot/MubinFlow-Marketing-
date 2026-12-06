@@ -1,68 +1,75 @@
-# Technical and content SEO audit (`seo-audit`)
-
-- Client: name of the client
-- Version: v1, date written
-- Author: `seo-specialist`
-- Status: draft | in review | changes requested | signed off | released
-- Built from: `client-brief` v1, `access-checklist` v1, `measurement-plan` v1
-- Sign-off: `performance-lead`, date
+# Template: seo-audit
 
 Artifact `seo-audit`: technical and content SEO audit. Produced by the
-SEO specialist, signed off by the performance-lead. Run through
-[the audit playbook](../playbooks/seo-audit-run.md).
+SEO specialist, signed off by the performance-lead. Run it through
+[the audit playbook](../playbooks/seo-audit-run.md). The whole structure
+is in the block below; the notes outside it are for the author.
 
-## Structure
+```
+# Technical and content SEO audit (`seo-audit`)
 
-### 1. Scope and context
-- Client, site, date, audit scope (hosts, languages, sections), tools and
-  data used with their date ranges. Say what you could not see (no log
-  files, no Search Console access, no staging).
+- Client: client name
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `seo-specialist`
+- Status: draft | in review | changes requested | signed off
+- Built from: `client-brief` v<n>, `access-checklist` v<n>,
+  `measurement-plan` v<n>, then the crawl exports by file name
+- Sign-off: `performance-lead`, <YYYY-MM-DD>
 
-### 2. Verdict in five lines
-- One line each: indexing health, rendering and speed, architecture,
-  content and intent fit, links and trust. Use red, amber or green and a
-  reason. A senior states the single biggest constraint on organic growth
-  first.
+## Scope and context
+- Site and hosts: addresses audited; languages and sections in scope.
+- Data used: tool and date range for each (Search Console, analytics,
+  crawl); one line each, dates as YYYY-MM-DD.
+- Not seen: what you could not see (logs, staging, access) and why.
 
-### 3. Baseline
-- Organic clicks, impressions, non-brand share, indexed pages, pages with
-  clicks, sessions and conversions from organic for the last 3 and 12
-  months (Search Console and analytics). Fill the cell with the figure and
-  its source report; leave nothing blank, write "not available" and why.
+## Verdict
+- Indexing, rendering and speed, architecture, content and intent,
+  links and trust: one line each, red, amber or green and a reason.
+- Biggest constraint on organic growth: one sentence.
 
-### 4. Findings table (list form, one block per finding)
-- Id: F-01 upward.
-- Finding: what is wrong in one sentence.
-- Evidence: URL sample (3 to 5), the crawl field or report, the count of
-  affected URLs and the share of the site.
-- Why it matters: the mechanism, in terms of crawling, indexing or
-  clicks, and the client-level consequence.
-- Fix: the specific change, precise enough for a developer.
-- Owner and effort: role, and hours or days.
-- Expected effect and confidence: range, and high, medium or low with the
-  reason. Mark `[judgment]` where it is your estimate.
-- Priority: score from the prioritisation rule in the audit playbook.
+## Baseline
+| Measure | Last 3 months | Last 12 months | Source report |
+|---------|---------------|----------------|---------------|
+Rows: organic clicks, impressions, non-brand share (percentage), indexed
+pages, organic conversions. Write "Not known:" and how it will be found
+if a cell cannot be filled.
 
-### 5. Quick wins (under a day each, no developer dependency)
-- Up to ten; each names the page and the exact edit.
+## Findings
+| Id | Finding | URLs affected | Share of site | Priority |
+|----|---------|---------------|---------------|----------|
+One row per finding; Id F-01 upward; counts are numbers, share is a
+percentage, priority is impact times confidence over effort in days.
 
-### 6. Not an issue
-- Items a tool flagged that you checked and rejected, with the reason.
-  This stops the next reader re-raising them.
+| Id | Fix | Owner | Effort | Effect | Confidence |
+|----|-----|-------|--------|--------|------------|
+Same ids; fix precise enough for a developer; owner is an agent id;
+effort in hours; effect a range with its basis; confidence high, medium
+or low, tagged `[judgment]` where it is your estimate.
 
-### 7. Appendix
-- Crawl settings, sampling method, exports saved (file names), sources
-  cited with ids.
+## Quick wins
+| Page | Exact edit | Effort |
+|------|------------|--------|
+Up to ten edits under a day each that need no developer.
 
-Risks, dependencies and client decisions are rows of Open items; the
-roadmap hand-off to `seo-change-set` ids is a row of Hand-off.
+## Not an issue
+| Item flagged | Checked how | Why rejected |
+|--------------|-------------|--------------|
+What a tool flagged and you rejected, so nobody re-raises it.
+
+## Appendix
+- Crawl settings: user agent, rendering mode, limits.
+- Exports saved: file names and dates.
+- Sources cited: source ids.
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Risk, open decision or dependency, one per row | role | date |
+Risks, dependencies, client decisions and the re-audit date, one per
+row; owner an agent id or a named role; due a date.
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| Role receiving the work | The next action | date |
+One row for `web-developer` (changes to apply, by change set id) and one
+for `copywriter` (pages needing content, by brief id); by a date.
+```

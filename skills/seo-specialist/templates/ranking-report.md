@@ -1,66 +1,66 @@
-# Organic search ranking and traffic report (`ranking-report`)
-
-- Client: name of the client
-- Version: v1, date written
-- Author: `seo-specialist`
-- Status: draft | in review | changes requested | signed off | released
-- Built from: `optimisation-plan` v1, `measurement-plan` v1
-- Sign-off: `performance-lead`, date
-- Release: who, date, level 1 | standing release name
+# Template: ranking-report
 
 Artifact `ranking-report`: monthly organic search ranking and traffic
 report. Built with [the report playbook](../playbooks/monitoring-report.md).
-The client reads the first page; the second is for the team.
+The client reads the headline and next steps; the marketing-analyst
+reads the scorecard and method note. KPI names and definitions come from
+the measurement pack. The whole structure is in the block below.
 
-## Structure
+```
+# Organic search ranking and traffic report (`ranking-report`)
 
-### 1. Headline (five lines maximum)
-- Non-brand organic clicks versus last month and the same month last
-  year; organic conversions or leads; the one thing that moved the number;
-  the one risk; the decision needed from the client, if any.
+- Client: client name
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `seo-specialist`
+- Status: draft | in review | changes requested | signed off | released
+- Built from: `measurement-plan` v<n>, `seo-change-set` v<n>,
+  then Search Console and analytics exports by month; the optimisation
+  plan is also useful, since it is written from this report
+- Sign-off: `performance-lead`, <YYYY-MM-DD>
+- Release: <who>, <YYYY-MM-DD>, level <n> | standing release <name>
 
-### 2. Scorecard
-- KPI names and definitions come from the measurement pack.
-- Per KPI: this month, last month, same month last year, target, status.
-  KPIs: non-brand clicks, impressions, average position for tracked
-  non-brand terms, share of search where measured, organic conversions,
-  indexed valid pages, Core Web Vitals pass rate by URL group, referring
-  domains gained that month (quality-checked).
+## Headline
+- Five lines at most: non-brand clicks against last month and last year,
+  organic leads, the one driver, the one risk, the decision needed.
 
-### 3. What changed and why
-- Each movement above 15 per cent that has a cause: change shipped,
-  update, seasonality, competitor, tracking. State the evidence, and say
-  "cause not established" when it is not.
+## Scorecard
+| KPI | This month | Last month | Last year | Target |
+|-----|------------|------------|-----------|--------|
+Rows: non-brand clicks, impressions, organic conversions, indexed valid
+pages, vitals pass rate (percentage of URL groups), referring domains
+won; numbers, percentages or "Not known:" with how it will be found.
 
-### 4. Work shipped and its early read
-- Changes made live, with dates (from the change log) and the first read of
-  each against its decision rule. Do not claim an effect inside the
-  measurement window.
+## What changed and why
+- Each movement above 15 per cent: the cause and its evidence, or
+  "cause not established" and what will settle it.
 
-### 5. Rankings
-- Tracked keywords by cluster: position, change, URL, SERP features owned
-  or lost. Local pack and map positions listed separately by language.
+## Work shipped
+- Changes made live with dates, the change set id, and the first read
+  against its decision rule; no effect claimed inside the window.
 
-### 6. Local and reviews (if local)
+## Rankings
+| Cluster | Terms tracked | In top 3 | In top 10 | Change |
+|---------|---------------|----------|-----------|--------|
+Per cluster id, English and Arabic separate; counts and a signed change.
+
+## Local and links
 - Business Profile views, calls, direction requests, review count and
-  rating, reply rate, new review velocity.
+  rating, reply rate; links won with the page lifted. "Not applicable:"
+  and why for a client with no local profile.
 
-### 7. Links and mentions
-- Links won, outreach status, lost links worth recovering.
-
-### 8. Method note
-- Data sources and date ranges, tracker location and device settings,
-  anything that changed in how data is collected.
-
-Risks, the next-month actions and what the client must provide are
-rows of Open items and Hand-off.
+## Method note
+- Data sources and date ranges, tracker country, device and city, brand
+  term list version, anything that changed in how data is collected.
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Risk, open decision or dependency, one per row | role | date |
+Risks, indexing or speed problems, decisions the client must make;
+owner an agent id or a named role; due a date.
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| Role receiving the work | The next action | date |
+One row for `marketing-analyst` (what to take into the client report and
+which figures to reconcile); by a date.
+```

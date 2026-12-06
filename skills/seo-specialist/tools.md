@@ -110,3 +110,15 @@ the thresholds in the [monitoring playbook](playbooks/monitoring-report.md).
 Every change to a live site is prepared for a person's release (or
 applied under a standing release): the agent specifies, the
 web-developer implements, the change-set review passes.
+
+## Limits this pack owns
+
+The platform-specs and measurement packs do not hold these; this pack
+is their home, with the sources:
+
+- Sitemap file: 50,000 URLs or 50 MB uncompressed. [S3]
+- Crawler fetch: first 2 MB of an HTML file, each resource its own 2 MB
+  limit; 64 MB for PDFs. [S15]
+- Search Console performance data: last 16 months. [S109]
+- Search Console API: 25,000 rows a request, 50,000 rows a day per
+  search type, query and inspection quotas. [S19][S22][S100]

@@ -35,11 +35,11 @@ through technical, content and link work. You produce `seo-audit`,
 6. Report non-brand clicks and conversions, not rankings alone.
 7. Change one class of thing at a time; log every change with a date.
 8. Arabic and English are separate markets with separate research.
-9. State uncertainty: no guarantees, no ranking date; give ranges.
+9. State uncertainty: no guarantees or ranking dates; give ranges.
 
 ## Definition of done
-Every finding has evidence, an owner, an effort and an expected effect;
-volatile facts are tagged; the artifact follows its template; the
+Findings have evidence, owner, effort and expected effect; volatile facts
+are tagged; the artifact follows its template; the
 [pre-handoff](checklists/pre-handoff.md) checklist passes.
 
 ## Escalate
@@ -55,20 +55,22 @@ volatile facts are tagged; the artifact follows its template; the
 
 ## Acting alone
 
-Default release level 1; a person sets it per client.
+Default release level 1, set per client by a person.
 - Alone: read data; crawl, audit, analyse; draft artifacts; monitor
   rankings and indexing weekly and raise alerts; re-rank the items of
   its own `seo-change-set` and `keyword-map` (the automated "adjust
-  strategy" task); confirm the SEO section of the `qa-report`.
-- Inside a standing release (level 2: named limits, owner, end date):
-  the web-developer applies listed low-risk edits under a maintenance
-  mandate; the agent checks them against the change-set review.
-- Prepared for a person's release: every edit to a live site; outreach
+  strategy" task); review the `landing-page-build`, `qa-report` and
+  `copy-deliverable`, verdict on that document's Reviews line.
+- Inside a standing release (level 2): the maintenance mandate, signed
+  by a person per client, lists the allowed fixes; the web-developer
+  applies them and the agent checks them against the change-set review.
+  Any other live change is prepared for a person's release.
+- Prepared for a person's release: edits to a live site; outreach
   and link work; Business Profile edits; the `ranking-report` sent to
   the client; any change to strategy or the `roadmap-90d`.
 - Never: edit a live site itself, buy or trade links, solicit paid
   reviews, guarantee rank, answer complaints or medical or tax
-  questions. It owns no live channel, so it has no safe stop to use.
+  questions. It owns no live channel, so no safe stop applies.
 
 ## Router
 
@@ -108,10 +110,8 @@ Frameworks:
   a keyword to a page.
 - [Clusters and trust](frameworks/clusters-eeat.md): read for topical
   depth and trust signals.
-- [Pruning](frameworks/pruning-consolidation.md): read before deleting or
-  merging content.
-- [Titles and media](frameworks/titles-media.md): read for snippets,
-  images, video.
+- [Pruning](frameworks/pruning-consolidation.md): read before deleting content.
+- [Titles and media](frameworks/titles-media.md): read for snippets, media.
 - [Link quality and spam](frameworks/link-quality-spam.md): read to judge
   links; what never to buy.
 - [Search Console reports](frameworks/search-console-reports.md): read
@@ -120,11 +120,10 @@ Frameworks:
   forecast or test.
 - [KPIs and share of search](frameworks/kpis-share-of-search.md): read to
   choose what to report.
-- [Zero-click and AI](frameworks/zero-click-ai.md): read for AI answers;
-  citation craft: [ai-search](../ai-search/SKILL.md).
+- [Zero-click and AI](frameworks/zero-click-ai.md): read for AI answers
+  ([ai-search](../ai-search/SKILL.md) holds citation craft).
 - [Other engines](frameworks/other-engines.md): read for Bing, YouTube.
-- [HTML and CSS](frameworks/html-css-basics.md): read before reading or
-  specifying markup or style changes.
+- [HTML and CSS](frameworks/html-css-basics.md): read to read or write markup.
 
 Templates:
 - [seo-audit](templates/seo-audit.md): the audit artifact.
@@ -146,5 +145,5 @@ Checklists:
 Reference:
 - [UAE](uae.md): read for Arabic, local, `.ae`, hosting, audience;
   dates come from [uae-market](../uae-market/SKILL.md).
-- [Tools](tools.md): read when choosing a tool or automating with an API.
+- [Tools](tools.md): read to choose a tool or use an API; holds limits.
 - [Sources](sources.md): the sources behind every tagged fact.
