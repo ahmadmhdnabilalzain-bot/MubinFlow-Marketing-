@@ -1,0 +1,94 @@
+{
+  "note": "Release classes by owner; rules: hand-offs.md s1, s2.",
+  "agent": "ppc-specialist",
+  "classes": [
+    {
+      "id": "build-campaign-paused",
+      "what": "Build a campaign in a paused state",
+      "owner": "ppc-specialist",
+      "kind": "internal",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "from": ["skills/ppc-specialist/SKILL.md"]
+    },
+    {
+      "id": "pause-own-campaign",
+      "what": "Pause own campaign when a stop rule trips",
+      "owner": "ppc-specialist",
+      "kind": "protective",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "from": ["skills/ppc-specialist/SKILL.md"]
+    },
+    {
+      "id": "optimise-bids-and-budgets",
+      "what": "Auto-optimise bids and budgets in limits",
+      "owner": "ppc-specialist",
+      "kind": "paid",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "budget-and-bid-limits",
+      "from": ["skills/ppc-specialist/SKILL.md"]
+    },
+    {
+      "id": "run-ab-tests-in-test-reserve",
+      "what": "Run A/B tests inside the test reserve",
+      "owner": "ppc-specialist",
+      "kind": "paid",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "budget-and-bid-limits",
+      "from": ["skills/ppc-specialist/SKILL.md"]
+    },
+    {
+      "id": "launch-or-unpause-campaign",
+      "what": "Launch or unpause a campaign",
+      "owner": "ppc-specialist",
+      "kind": "paid",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/ppc-specialist/SKILL.md"]
+    },
+    {
+      "id": "auto-create-ads-or-targeting",
+      "what": "Auto-created ads and auto-set targeting",
+      "owner": "ppc-specialist",
+      "kind": "paid",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/ppc-specialist/SKILL.md"]
+    },
+    {
+      "id": "change-above-ppc-limits",
+      "what": "Any change above the signed limits",
+      "owner": "ppc-specialist",
+      "kind": "paid",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/ppc-specialist/SKILL.md"]
+    },
+    {
+      "id": "send-roi-report-to-client",
+      "what": "Send the ROI report to the client",
+      "owner": "ppc-specialist",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/ppc-specialist/SKILL.md"]
+    }
+  ]
+}

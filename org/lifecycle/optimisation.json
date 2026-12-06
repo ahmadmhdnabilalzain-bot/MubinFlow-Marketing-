@@ -1,0 +1,37 @@
+{
+  "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
+  "stage": "optimisation",
+  "order": [
+    "performance-dashboard",
+    "performance-report",
+    "optimisation-plan"
+  ],
+  "artifacts": {
+    "performance-dashboard": {
+      "needs": [{ "artifact": "measurement-plan", "status": "signed-off" }],
+      "cadence": "once",
+      "clientApproval": "none"
+    },
+    "performance-report": {
+      "needs": [
+        { "artifact": "paid-report", "status": "signed-off" },
+        { "artifact": "social-report", "status": "draft" },
+        { "artifact": "ranking-report", "status": "signed-off" },
+        { "artifact": "lifecycle-report", "status": "signed-off" }
+      ],
+      "cadence": "weekly",
+      "clientApproval": "none"
+    },
+    "optimisation-plan": {
+      "needs": [
+        { "artifact": "performance-report", "status": "draft" },
+        { "artifact": "lifecycle-report", "status": "signed-off" },
+        { "artifact": "paid-report", "status": "signed-off" },
+        { "artifact": "ranking-report", "status": "signed-off" },
+        { "artifact": "budget-allocation", "status": "signed-off" }
+      ],
+      "cadence": "weekly",
+      "clientApproval": "none"
+    }
+  }
+}

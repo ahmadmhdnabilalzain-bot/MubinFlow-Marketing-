@@ -1,0 +1,87 @@
+{
+  "note": "Release classes by owner; rules: hand-offs.md s1, s2.",
+  "agent": "creative-director",
+  "classes": [
+    {
+      "id": "create-creative-inside-released-calendar",
+      "what": "Creative inside a released content calendar or campaign",
+      "owner": "creative-director",
+      "kind": "internal",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "released-content-calendar",
+      "from": ["skills/creative-director/SKILL.md"]
+    },
+    {
+      "id": "send-creative-to-client",
+      "what": "Send a concept, identity or guideline",
+      "owner": "creative-director",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": [
+        "skills/creative-director/SKILL.md",
+        "skills/graphic-designer/SKILL.md"
+      ]
+    },
+    {
+      "id": "send-decline-to-client",
+      "what": "Send a decline to the client",
+      "owner": "creative-director",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/creative-director/SKILL.md"]
+    },
+    {
+      "id": "publish-copy-or-creative",
+      "what": "Publish copy or creative",
+      "owner": "creative-director",
+      "kind": "public",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": [
+        "skills/creative-director/SKILL.md",
+        "skills/copywriter/SKILL.md",
+        "skills/graphic-designer/SKILL.md"
+      ]
+    },
+    {
+      "id": "run-creative-in-paid",
+      "what": "Load copy or creative into paid media",
+      "owner": "creative-director",
+      "kind": "paid",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": [
+        "skills/creative-director/SKILL.md",
+        "skills/copywriter/SKILL.md",
+        "skills/graphic-designer/SKILL.md"
+      ]
+    },
+    {
+      "id": "send-creative-to-people",
+      "what": "Send copy or creative to real people",
+      "owner": "creative-director",
+      "kind": "sent-to-people",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": [
+        "skills/creative-director/SKILL.md",
+        "skills/copywriter/SKILL.md",
+        "skills/graphic-designer/SKILL.md"
+      ]
+    }
+  ]
+}

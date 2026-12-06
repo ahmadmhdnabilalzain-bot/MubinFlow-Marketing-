@@ -1,0 +1,28 @@
+{
+  "note": "Release classes by owner; rules: hand-offs.md s1, s2.",
+  "agent": "project-manager",
+  "classes": [
+    {
+      "id": "add-overtime-or-capacity",
+      "what": "Overtime or extra capacity",
+      "owner": "project-manager",
+      "kind": "paid",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/project-manager/SKILL.md"]
+    },
+    {
+      "id": "send-project-plan-to-client",
+      "what": "Send the project plan to the client",
+      "owner": "project-manager",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/project-manager/SKILL.md"]
+    }
+  ]
+}
