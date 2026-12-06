@@ -7,6 +7,7 @@
 import type { City, Leaf, Place, Source } from
   "@payroll/marketing-field-library";
 import { createDoor, type GoogleOptions } from "./call";
+import { clean, rating, texts, webAddress, whole } from "./clean";
 import { PLACES_LIMITS as L } from "./limits";
 import { TERMS_NOTE } from "./places-terms";
 
@@ -30,18 +31,29 @@ const LEVELS: Record<string, number> = { PRICE_LEVEL_INEXPENSIVE: 1,
   PRICE_LEVEL_MODERATE: 2, PRICE_LEVEL_EXPENSIVE: 3,
   PRICE_LEVEL_VERY_EXPENSIVE: 4 };
 
-/** One Raw place as the library's Place, or null with the reason. */
-export function toPlace(r: Raw, query: string, today: string):
-GooglePlace | string {
-  if (!r.id) return "no id";
-  if (typeof r.rating !== "number") return "no rating";
-  const s = r.businessStatus ?? null;
-  return { id: r.id, name: r.displayName?.text ?? "", chain: false,
-    operating: s === null || s === "OPERATIONAL",
-    rating: r.rating, reviews: r.userRatingCount ?? null,
-    seenIn: ["maps"], licenceChecked: false, followers: null, query,
-    readOn: today, priceLevel: LEVELS[r.priceLevel ?? ""] ?? null,
-    website: r.websiteUri ?? null, types: r.types ?? [], status: s };
+/** One Raw place as the library's Place, or null with the reason.
+ * Every text is bounded; what fails its rule is left out and named in
+ * `left` (a place with no usable id or rating is not returned). */
+export function toPlace(r: Raw, query: string, today: string,
+  left: string[] = []): GooglePlace | string {
+  const id = clean(r.id, 200);
+  if (!id) return "no id";
+  const rate = rating(r.rating);
+  if (rate === null) return r.rating === undefined ? "no rating"
+    : "a rating out of range";
+  const s = clean(r.businessStatus, 40) || null;
+  const site = r.websiteUri === undefined ? null
+    : webAddress(r.websiteUri);
+  if (r.websiteUri !== undefined && site === null) left.push("website");
+  const reviews = whole(r.userRatingCount);
+  if (r.userRatingCount !== undefined && reviews === null) left.push(
+    "review count");
+  return { id, name: clean(r.displayName?.text, 200), chain: false,
+    operating: s === null || s === "OPERATIONAL", rating: rate,
+    reviews, seenIn: ["maps"], licenceChecked: false, followers: null,
+    query, readOn: today, website: site,
+    priceLevel: LEVELS[clean(r.priceLevel, 40)] ?? null,
+    types: texts(r.types, 20, 60), status: s };
 }
 
 export type PlacesOptions = GoogleOptions & {
@@ -57,23 +69,27 @@ export function placesSource(o: PlacesOptions): Source {
   const door = createDoor(o);
   const pages = Math.min(Math.max(o.pages ?? 1, 1), L.maxPages);
   return { kind: "maps", gather: async (leaf, city, today) => {
+    const d = door.begin();
     const query = textQuery(leaf, city);
     const places: GooglePlace[] = [];
     const notes = [TERMS_NOTE];
     let token: string | undefined;
     for (let i = 0; i < pages; i += 1) {
-      const r = await door.post("places", PLACES_URL, body(leaf, query, o,
+      const r = await d.post("places", PLACES_URL, body(leaf, query, o,
         token), PLACES_MASK);
       if (!r.ok) { notes.push(`google maps: ${r.message}`); break; }
       const got = r.json.places ?? [];
-      const left: string[] = [];
-      for (const raw of got as Raw[]) {
-        const p = toPlace(raw, query, today);
-        if (typeof p === "string") left.push(p); else places.push(p);
+      const gone: string[] = [];
+      const cut: string[] = [];
+      for (const raw of (Array.isArray(got) ? got : []) as Raw[]) {
+        const p = toPlace(raw ?? {}, query, today, cut);
+        if (typeof p === "string") gone.push(p); else places.push(p);
       }
-      if (left.length) notes.push(`google maps: ${left.length} places `
-        + `left out (${[...new Set(left)].join(", ")})`);
-      token = r.json.nextPageToken;
+      if (gone.length) notes.push(`google maps: ${gone.length} places `
+        + `left out (${[...new Set(gone)].join(", ")})`);
+      if (cut.length) notes.push("google maps: left out of some places: "
+        + [...new Set(cut)].join(", "));
+      token = clean(r.json.nextPageToken, 2000) || undefined;
       if (!token) break;
     }
     return { places, note: notes.join("; ") };

@@ -11,12 +11,18 @@ import type { MarketingPublicFigures, MarketingPublicPost,
   NotRead } from "./shape";
 import { refuse } from "./answer";
 import { createDoor, type GoogleOptions } from "./call";
+import { clean } from "./clean";
 import { seconds, count } from "./yt-read";
 
 const API = "https://youtube.googleapis.com/youtube/v3";
+const VIDEO = /^[A-Za-z0-9_-]{1,32}$/;
 const HANDLE = /^[A-Za-z0-9._-]{3,30}$/;
 const PROVIDER = "YouTube Data API v3";
 const q = encodeURIComponent;
+const reader = (door: ReturnType<typeof createDoor>): Read => {
+  const d = door.begin();
+  return (u) => d.get("youtube", u);
+};
 
 const SIG: NotRead = { what: "exact followers", why: "YouTube rounds "
   + "the subscriber count down to three significant figures" };
@@ -24,18 +30,18 @@ const SIG: NotRead = { what: "exact followers", why: "YouTube rounds "
 export function youtubeFigures(o: GoogleOptions & {
   now: () => string }): MarketingPublicFigures {
   const door = createDoor(o);
-  const read = (u: string) => door.get("youtube", u);
   const only = (p: string, h: string) => p !== "youtube"
     ? refuse("not-offered", `youtube figures serve youtube, not ${p}`)
     : HANDLE.test(h.replace(/^@/, "")) ? null
       : refuse("invalid-input", "the handle is not a YouTube handle");
-  const channel = async (h: string) => read(`${API}/channels?part=`
+  const channel = async (read: Read, h: string) => read(`${API}/channels?part=`
     + `snippet,statistics,contentDetails&forHandle=${q("@"
       + h.replace(/^@/, ""))}`);
   return {
     account: async (_c, a) => {
       const bad = only(a.platform, a.handle); if (bad) return bad;
-      const r = await channel(a.handle); if (!r.ok) return r;
+      const r = await channel(reader(door), a.handle);
+      if (!r.ok) return r;
       const ch = r.json.items?.[0];
       if (!ch) return refuse("not-found", "no channel has that handle");
       return marketingOk({ account: account(ch, a.handle, o.now()) });
@@ -43,10 +49,13 @@ export function youtubeFigures(o: GoogleOptions & {
     posts: async (_c, a) => {
       const bad = only(a.platform, a.handle); if (bad) return bad;
       if (!(a.max >= 1)) return refuse("invalid-input", "max is 1 or more");
-      const r = await channel(a.handle); if (!r.ok) return r;
-      const up = r.json.items?.[0]?.contentDetails?.relatedPlaylists
-        ?.uploads;
-      if (!up) return refuse("not-found", "no uploads playlist was given");
+      const read = reader(door);
+      const r = await channel(read, a.handle);
+      if (!r.ok) return r;
+      const up = clean(r.json.items?.[0]?.contentDetails
+        ?.relatedPlaylists?.uploads, 64);
+      if (!VIDEO.test(up)) return refuse("not-found",
+        "no uploads playlist was given");
       return films(read, up, a, o.now());
     },
   };
@@ -68,7 +77,8 @@ function account(ch: any, handle: string, readAt: string) {
     why: "the answer did not carry it" });
   return { platform: "youtube" as const, handle: h,
     address: `https://www.youtube.com/@${h}`,
-    ...(ch.snippet?.title ? { nameData: String(ch.snippet.title) } : {}),
+    ...(clean(ch.snippet?.title, 200) ? { nameData: clean(
+      ch.snippet.title, 200) } : {}),
     ...(followers === undefined ? {} : { followers }),
     ...(posts === undefined ? {} : { postCount: posts }),
     readAt, source: "youtube-data" as const, providerName: PROVIDER,
@@ -89,7 +99,9 @@ async function uploadIds(read: Read, list: string, max: number) {
     if (!r.ok) return r;
     for (const it of r.json.items ?? []) {
       const id = it.contentDetails?.videoId;
-      if (id && ids.length < max) ids.push(id);
+      if (typeof id === "string" && VIDEO.test(id) && ids.length < max) {
+        ids.push(id);
+      }
     }
     token = r.json.nextPageToken ?? "";
     more = token !== "";
@@ -115,19 +127,22 @@ async function films(read: Read, list: string, a: Span, readAt: string) {
 
 function post(v: any, handle: string, readAt: string):
 MarketingPublicPost | null {
-  if (!v.id || !v.snippet?.publishedAt) return null;
+  if (typeof v.id !== "string" || !VIDEO.test(v.id)) return null;
+  const at = clean(v.snippet?.publishedAt, 40);
+  if (!at || !Number.isFinite(Date.parse(at))) return null;
   const st = v.statistics ?? {};
   const likes = count(st.likeCount);
   const comments = count(st.commentCount);
   const views = count(st.viewCount);
   const secs = seconds(v.contentDetails?.duration);
   return { platform: "youtube", handle: handle.replace(/^@/, ""),
-    id: String(v.id), address: `https://www.youtube.com/watch?v=${v.id}`,
-    postedAt: String(v.snippet.publishedAt), kind: "video",
+    id: v.id, address: `https://www.youtube.com/watch?v=${v.id}`,
+    postedAt: at, kind: "video",
     ...(likes === undefined ? {} : { likes }),
     ...(comments === undefined ? {} : { comments }),
     ...(views === undefined ? {} : { views }),
     ...(secs === undefined ? {} : { seconds: secs }),
-    ...(v.snippet.title ? { captionData: String(v.snippet.title) } : {}),
+    ...(clean(v.snippet.title, 200) ? { captionData: clean(
+      v.snippet.title, 200) } : {}),
     readAt, source: "youtube-data", providerName: PROVIDER };
 }

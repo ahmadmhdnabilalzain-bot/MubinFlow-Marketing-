@@ -45,7 +45,7 @@ describe("places source", () => {
       .gather(leaf, city, TODAY);
     expect(c.places.map((p: any) => p.id)).toEqual(["A", "B"]);
     expect(c.places[0]).toMatchObject({ operating: false, priceLevel: 4,
-      reviews: null, website: "https://a.test", types: ["cafe"],
+      reviews: null, website: "https://a.test/", types: ["cafe"],
       status: "CLOSED_PERMANENTLY", seenIn: ["maps"], readOn: TODAY });
     expect(c.places[1]).toMatchObject({ operating: true,
       priceLevel: null, website: null });
@@ -119,7 +119,7 @@ describe("the key never goes in an address", () => {
     const { options, key } = await rig();
     const s = scripted();
     const door = createDoor({ ...options, http: s.http });
-    const r: any = await door.get("places",
+    const r: any = await door.begin().get("places",
       `https://places.googleapis.com/v1/x?key=${key}`);
     expect(r).toMatchObject({ ok: false, code: "invalid-input" });
     expect(r.message).not.toContain(key);

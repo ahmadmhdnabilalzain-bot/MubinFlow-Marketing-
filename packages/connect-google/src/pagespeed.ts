@@ -7,9 +7,11 @@
 // the key only as `key=`: this adapter sends no key unless the host
 // sets `headerRead.pagespeed`, or asks for `keyless` (the page says
 // the API works without a key; calls are then limited more).
+import { marketingSiteAddressCheck } from "@payroll/contract";
 import { marketingOk } from "@payroll/marketing/marketing";
 import type { NotRead } from "./shape";
 import { refuse } from "./answer";
+import { clean, webAddress } from "./clean";
 import { createDoor, type GoogleOptions } from "./call";
 
 const API = "https://pagespeedonline.googleapis.com/pagespeedonline/v5/"
@@ -24,7 +26,8 @@ export const LAB_AUDITS = ["first-contentful-paint",
 export type FieldMetric = { percentile?: number; category?: string };
 
 export type PageSpeedReport = {
-  address: string; finalAddress?: string; view: View; analysedAt: string;
+  address: string; finalAddress?: string; view: View;
+  analysedAt?: string;
   readAt: string; source: "pagespeed-insights";
   lab: { score?: number; metrics: Record<string, { value: number;
     unit?: string }> };
@@ -42,7 +45,7 @@ export function pageSpeed(o: GoogleOptions & { now: () => string;
     if (bad) return bad;
     const url = `${API}?url=${encodeURIComponent(a.address)}&strategy=${
       a.view.toUpperCase()}&category=PERFORMANCE`;
-    const r = await door.get("pagespeed", url, o.keyless === true
+    const r = await door.begin().get("pagespeed", url, o.keyless === true
       && !(o.headerRead?.pagespeed));
     if (!r.ok) return r;
     return marketingOk({ report: report(r.json, a, o.now()) });
@@ -52,16 +55,26 @@ export function pageSpeed(o: GoogleOptions & { now: () => string;
 function check(address: string, view: string) {
   if (view !== "mobile" && view !== "desktop") return refuse(
     "invalid-input", "the view is mobile or desktop");
-  try {
-    const u = new globalThis.URL(address);
-    if ((u.protocol !== "https:" && u.protocol !== "http:")
-      || u.username || u.password) throw new Error("no");
-  } catch {
-    return refuse("invalid-input", "the address is an http or https "
-      + "address with no sign-in in it");
+  if (typeof address !== "string" || address.length > 2000) {
+    return refuse("invalid-input", "the address is over 2,000 "
+      + "characters");
   }
+  const c = marketingSiteAddressCheck(address);
+  if (!c.ok) return refuse("invalid-input", `the address is refused: ${
+    c.why}`);
+  if (new globalThis.URL(c.url).port !== "") return refuse(
+    "invalid-input", "an address with a port other than the default "
+    + "is refused");
   return null;
 }
+
+/** The real-visitor metric names this adapter reads: its own list,
+ * never a name taken from the answer. */
+export const FIELD_NAMES = ["FIRST_CONTENTFUL_PAINT_MS",
+  "LARGEST_CONTENTFUL_PAINT_MS", "INTERACTION_TO_NEXT_PAINT",
+  "CUMULATIVE_LAYOUT_SHIFT_SCORE", "FIRST_INPUT_DELAY_MS"] as const;
+const CATEGORY = ["FAST", "AVERAGE", "SLOW"];
+const num = (v: unknown) => typeof v === "number" && Number.isFinite(v);
 
 function report(j: any, a: { address: string; view: View },
   readAt: string): PageSpeedReport {
@@ -70,32 +83,36 @@ function report(j: any, a: { address: string; view: View },
   const metrics: PageSpeedReport["lab"]["metrics"] = {};
   for (const id of LAB_AUDITS) {
     const au = lh.audits?.[id];
-    if (typeof au?.numericValue === "number") metrics[id] = {
-      value: au.numericValue,
-      ...(au.numericUnit ? { unit: String(au.numericUnit) } : {}) };
+    const unit = clean(au?.numericUnit, 20);
+    if (num(au?.numericValue)) metrics[id] = { value: au.numericValue,
+      ...(unit ? { unit } : {}) };
     else notRead.push({ what: `lab ${id}`, why: "the answer did not "
       + "carry that audit" });
   }
   const score = lh.categories?.performance?.score;
-  if (typeof score !== "number") notRead.push({ what: "lab score",
+  if (!num(score)) notRead.push({ what: "lab score",
     why: "the answer did not carry the performance score" });
-  const field = fieldOf(j, notRead);
+  const at = clean(j.analysisUTCTimestamp, 40);
+  const fin = webAddress(j.id);
   return { address: a.address, view: a.view, readAt,
     source: "pagespeed-insights",
-    ...(j.id ? { finalAddress: String(j.id) } : {}),
-    analysedAt: String(j.analysisUTCTimestamp ?? ""),
-    lab: { ...(typeof score === "number" ? { score } : {}), metrics },
-    field, notRead };
+    ...(fin ? { finalAddress: fin } : {}),
+    ...(Number.isFinite(Date.parse(at)) ? { analysedAt: at } : {}),
+    lab: { ...(num(score) ? { score } : {}), metrics },
+    field: fieldOf(j, notRead), notRead };
+}
+
+function pick(j: any) {
+  for (const [scope, e] of [["page", j.loadingExperience],
+    ["origin", j.originLoadingExperience]] as const) {
+    if (e && typeof e.metrics === "object" && e.metrics
+      && Object.keys(e.metrics).length) return { scope, e };
+  }
+  return null;
 }
 
 function fieldOf(j: any, notRead: NotRead[]): PageSpeedReport["field"] {
-  const own = j.loadingExperience;
-  const exp = own?.metrics && Object.keys(own.metrics).length
-    ? { scope: "page" as const, e: own }
-    : j.originLoadingExperience?.metrics
-      && Object.keys(j.originLoadingExperience.metrics).length
-      ? { scope: "origin" as const, e: j.originLoadingExperience }
-      : null;
+  const exp = pick(j);
   if (!exp) {
     notRead.push({ what: "real-visitor figures", why: "the service "
       + "gave none for this address or its origin (it says it plans to "
@@ -103,14 +120,20 @@ function fieldOf(j: any, notRead: NotRead[]): PageSpeedReport["field"] {
     return null;
   }
   const metrics: Record<string, FieldMetric> = {};
-  for (const [k, v] of Object.entries(exp.e.metrics as Record<string,
-    any>)) {
-    metrics[k] = { ...(typeof v?.percentile === "number"
+  for (const name of FIELD_NAMES) {
+    const v = Object.hasOwn(exp.e.metrics, name) ? exp.e.metrics[name]
+      : undefined;
+    if (!v) continue;
+    const cat = CATEGORY.includes(v.category) ? v.category : undefined;
+    metrics[name] = { ...(num(v.percentile)
       ? { percentile: v.percentile } : {}),
-    ...(typeof v?.category === "string" ? { category: v.category }
-      : {}) };
+    ...(cat ? { category: cat } : {}) };
   }
+  const extra = Object.keys(exp.e.metrics).filter((k) =>
+    !(FIELD_NAMES as readonly string[]).includes(k)).length;
+  if (extra) notRead.push({ what: `${extra} real-visitor metrics`,
+    why: "not on this adapter's list of names" });
+  const o = clean(exp.e.overall_category, 20);
   return { scope: exp.scope, metrics,
-    ...(exp.e.overall_category ? { overall: String(
-      exp.e.overall_category) } : {}) };
+    ...(CATEGORY.includes(o) ? { overall: o } : {}) };
 }
