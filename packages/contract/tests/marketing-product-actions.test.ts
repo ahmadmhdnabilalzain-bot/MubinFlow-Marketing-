@@ -117,6 +117,76 @@ describe("action (rule 4)", () => {
     expect(MarketingAction.safeParse(a).success).toBe(true);
   });
 });
+const UUID = "00000000-0000-4000-8000-000000000011";
+const base = () => product("action");
+const asClass = (classId: string, over: Record<string, unknown> = {}) =>
+  ({ ...base(), classId, allowedBy: { by: "person", release: REL }, ...over });
+
+describe("action target (platform, item, Arabic, amount)", () => {
+  it("accepts a shown-to-client action with none of them", () => {
+    expect(issuePath(MarketingAction, base())).toBe(null);
+  });
+  it.each(["publish-copy-or-creative", "run-creative-in-paid",
+    "send-creative-to-people", "go-live-flow"])(
+    "rejects a %s action with no platform", (c) => {
+      const a = asClass(c, { carriesArabic: false, amount: "10.00" });
+      expect(issuePath(MarketingAction, a)).toBe("platform");
+    });
+  it.each(["publish-copy-or-creative", "run-creative-in-paid"])(
+    "rejects a %s action that does not say about Arabic", (c) => {
+      const a = asClass(c, { platform: "instagram", amount: "10.00" });
+      expect(issuePath(MarketingAction, a)).toBe("carriesArabic");
+    });
+  it("rejects a paid action with no amount", () => {
+    const a = asClass("run-creative-in-paid",
+      { platform: "meta-ads", carriesArabic: true });
+    expect(issuePath(MarketingAction, a)).toBe("amount");
+  });
+  it("accepts a paid action with platform, Arabic flag and amount", () => {
+    const a = asClass("run-creative-in-paid", { platform: "meta-ads",
+      carriesArabic: true, amount: "50.00",
+      item: { type: "campaign", id: UUID } });
+    expect(issuePath(MarketingAction, a)).toBe(null);
+  });
+  it("accepts a public action: platform and Arabic, no amount", () => {
+    const a = asClass("publish-copy-or-creative", { platform: "instagram",
+      carriesArabic: false, item: { type: "calendar-slot", id: "d3-s1" } });
+    expect(issuePath(MarketingAction, a)).toBe(null);
+  });
+  it("accepts sent-to-people and live-change with a platform alone", () => {
+    for (const c of ["send-creative-to-people", "go-live-flow"]) {
+      expect(issuePath(MarketingAction, asClass(c, { platform: "tiktok" })))
+        .toBe(null);
+    }
+  });
+  it("accepts a platform on a class that does not need one", () => {
+    expect(issuePath(MarketingAction, { ...base(), platform: "x" }))
+      .toBe(null);
+  });
+  it.each([
+    ["a platform that does not exist", { platform: "myspace" }, "platform"],
+    ["an amount that is a number", { amount: 10 }, "amount"],
+    ["an Arabic flag that is a word", { carriesArabic: "yes" },
+      "carriesArabic"],
+    ["an item of another type", { item: { type: "post", id: UUID } },
+      "item.type"],
+    ["a campaign item that is not an id",
+      { item: { type: "campaign", id: "c1" } }, "item.id"],
+    ["a piece item that is not an id",
+      { item: { type: "piece", id: "p1" } }, "item.id"],
+    ["an item with no id", { item: { type: "piece" } }, "item.id"],
+  ])("rejects %s", (_n, over, at) => {
+    expect(issuePath(MarketingAction, { ...base(), ...over })).toBe(at);
+  });
+  it.each([
+    { type: "calendar-slot", id: "d3-s1" },
+    { type: "campaign", id: UUID },
+    { type: "reply-class", id: "price-question" },
+    { type: "piece", id: UUID },
+  ])("accepts an item of type $type", (item) => {
+    expect(issuePath(MarketingAction, { ...base(), item })).toBe(null);
+  });
+});
 describe("queue item", () => {
   checkRecord("queue-item", MarketingQueueItem, [
     ["for no-one", "for", "no-one"],

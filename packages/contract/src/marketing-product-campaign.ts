@@ -8,6 +8,7 @@ import {
   MarketingAdPlatformId,
   MarketingFileRef,
   MarketingPlatformId,
+  marketingData,
 } from "./marketing-product-ids";
 
 const Targeting = z.strictObject({
@@ -96,3 +97,20 @@ export const MarketingCampaignSpec = z.strictObject({
   }
 });
 export type MarketingCampaignSpec = z.infer<typeof MarketingCampaignSpec>;
+
+/** A campaign as it exists on a platform: the record of what was made
+ * from a specification, not the specification. `totalEnforced` is read
+ * from the capability at creation. Key: its id. */
+export const MarketingPlatformCampaign = z.strictObject({
+  id: Id,
+  client: MarketingClientId,
+  platform: MarketingAdPlatformId,
+  platformCampaignIdData: marketingData(200),
+  spec: Id,
+  total: Money,
+  totalEnforced: z.boolean(),
+  state: z.enum(["paused", "active", "ended", "removed"]),
+  createdAt: Timestamp,
+});
+export type MarketingPlatformCampaign =
+  z.infer<typeof MarketingPlatformCampaign>;

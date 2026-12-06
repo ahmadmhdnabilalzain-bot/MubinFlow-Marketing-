@@ -17,6 +17,7 @@ import { MarketingStandingReleaseRecordId }
 import {
   MarketingClientId,
   MarketingHash,
+  MarketingPlatformId,
   MarketingSigner,
 } from "./marketing-product-ids";
 
@@ -46,6 +47,17 @@ export const MarketingActionState = z.enum([
   "stored", "held", "leased", "done", "failed", "refused", "cancelled",
 ]);
 
+/** What an action acts on, by id: a calendar slot, a campaign, a
+ * reply class or a piece. */
+export const MarketingActionItem = z.discriminatedUnion("type", [
+  z.strictObject({ type: z.literal("calendar-slot"), id: text(1, 120) }),
+  z.strictObject({ type: z.literal("campaign"), id: Id }),
+  z.strictObject({ type: z.literal("reply-class"), id: text(1, 120) }),
+  z.strictObject({ type: z.literal("piece"), id: Id }),
+]);
+
+const NEEDS_PLATFORM = ["public", "paid", "sent-to-people", "live-change"];
+
 /** The most an answer stored with an action may hold, serialised. */
 const ANSWER_MAX = 16 * 1024;
 
@@ -69,6 +81,28 @@ function checkAllowed(classId: string, by: Allowed, ctx: Ctx) {
   }
 }
 
+type Target = {
+  classId: string; platform?: string | undefined;
+  carriesArabic?: boolean | undefined; amount?: string | undefined;
+};
+
+/** The platform, the Arabic flag and the amount a class's kind needs. */
+function checkTarget(a: Target, ctx: Ctx) {
+  const kind = MARKETING_ACTION_CLASSES.find((k) => k.id === a.classId)
+    ?.kind as string | undefined;
+  if (kind === undefined) return;
+  if (NEEDS_PLATFORM.includes(kind) && !a.platform) {
+    fail(ctx, ["platform"], `a ${kind} action names its platform`);
+  }
+  if ((kind === "public" || kind === "paid")
+    && a.carriesArabic === undefined) {
+    fail(ctx, ["carriesArabic"], `a ${kind} action says if it has Arabic`);
+  }
+  if (kind === "paid" && !a.amount) {
+    fail(ctx, ["amount"], "a paid action states its amount");
+  }
+}
+
 /** One outward action: stored first, then carried out once. The
  * answer is the platform's, so the host strips secrets before storing
  * it. Key: its id. */
@@ -78,6 +112,10 @@ export const MarketingAction = z.strictObject({
   classId: MarketingActionClassId,
   agent: MarketingAgentId,
   payload: MarketingActionPayload,
+  platform: MarketingPlatformId.optional(),
+  item: MarketingActionItem.optional(),
+  carriesArabic: z.boolean().optional(),
+  amount: Money.optional(),
   dueAt: Timestamp,
   idempotencyKey: text(8, 120),
   allowedBy: MarketingAllowedBy,
@@ -89,6 +127,7 @@ export const MarketingAction = z.strictObject({
     { message: "an answer is at most 16 KB" }).optional(),
 }).superRefine((a, ctx) => {
   checkAllowed(a.classId, a.allowedBy, ctx);
+  checkTarget(a, ctx);
   if (a.state === "leased" && !a.leaseUntil) {
     fail(ctx, ["leaseUntil"], "a leased action has a lease end");
   }

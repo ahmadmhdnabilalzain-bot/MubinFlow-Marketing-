@@ -3,6 +3,7 @@ import { IsoDate, Money, text } from "./primitives";
 import { MarketingPerson, MarketingRef, marketingProse }
   from "./marketing-fields";
 import { MarketingAgentId } from "./marketing-org";
+import { MarketingClientId } from "./marketing-product-ids";
 import {
   MARKETING_STANDING_RELEASES,
   MarketingStandingReleaseId,
@@ -96,7 +97,7 @@ function checkDates(r: Rec, ctx: Ctx) {
 export const MarketingStandingRelease = z.strictObject({
   id: MarketingStandingReleaseRecordId,
   kind: MarketingStandingReleaseId,
-  client: text(1, 120),
+  client: MarketingClientId,
   owner: MarketingAgentId,
   basedOn: MarketingRef.optional(),
   states: z.record(z.string(), marketingProse(1000)),
