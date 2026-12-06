@@ -412,3 +412,62 @@ Still the owner's, asked once: the payment provider account and the
 developer accounts (both in the company's name), what happens to
 budget not spent in a period, the prices of content, a monthly
 ceiling for model usage, and the pilot client.
+
+### 4c. The content selection box (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-4.md`. The client chooses
+what content is made, one of two ways:
+
+1. **Twelve checkboxes**: short-form video; carousels and multi-image
+   posts; static images and photo posts; user-generated content;
+   text-based posts; long-form video; infographics; polls, quizzes
+   and interactive posts; testimonials and social proof; articles,
+   guides and educational content; stories; shoppable content.
+2. **Let the experts decide**: the agents choose.
+
+The lead's reading:
+
+- The twelve kinds are a fixed list in the contract. A plan uses a
+  kind only when it is ticked (or the experts decide), a ticked and
+  linked platform can carry it through its own interface, and the
+  budget pays for it. The plan says in plain words which ticked kinds
+  it could not use and why.
+- Every kind has a price in the operator's price list.
+- Video is made by animating the client's own pictures, footage and
+  words with brand templates, captions and sound. Footage the module
+  generates is a second adapter of the same port, added when its cost
+  and quality are known.
+- User-generated content and testimonials use only what a real
+  customer made or said, with a record of that person's permission.
+  The module asks the client for them; it never writes one itself.
+- Stories go to the platforms that carry stories through their
+  interface. LinkedIn is to verify: it withdrew its stories format.
+- Shoppable content needs the client's product catalogue linked on
+  the platform; where it is not, the plan says so.
+
+### 4d. Two budgets, and who invoices (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-5.md`.
+
+- **Two boxes, not one total.** The client enters a content creating
+  budget and a boosting and others budget. The module does not move
+  money between them.
+- **Running cost follows the client's budget.** The cost of running
+  the agents is paid out of the content creating budget and capped by
+  a share of it that the operator sets. This answers the question
+  about a ceiling for model usage.
+- **The platforms invoice the client.** This changes the default
+  written in 4b. Boosting is spent on the client's own advertising
+  account on each platform, paid by the client's card there, and the
+  platform sends its invoices to the client. The module's own charge
+  to the card is the content creating budget only, with its own
+  automatic invoice. Advertising accounts held by the operator stay
+  possible as a setting, no longer the default.
+- One thing to confirm with the owner, asked once: an advertising
+  platform takes a card only on its own billing page (to verify per
+  platform), so the client enters the card there once when linking;
+  the module takes the client to that page.
+- "Others" is read as every other sum paid to an outside party for
+  the client's marketing, such as a platform's fee for each post.
