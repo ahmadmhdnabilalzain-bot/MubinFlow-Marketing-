@@ -1,0 +1,326 @@
+{
+  "_from": "skills/client-onboarding/examples/daleel-access-checklist.md",
+  "envelope": {
+    "artifact": "access-checklist",
+    "client": "Daleel Home Care",
+    "version": 1,
+    "date": "2026-12-06",
+    "author": "client-onboarding",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2026-12-07"
+    },
+    "release": {
+      "by": "agency account lead",
+      "date": "2026-12-07",
+      "level": 1
+    },
+    "openItems": [
+      {
+        "item": "Customer ID for the Google Ads link",
+        "owner": {
+          "person": "Mariam"
+        },
+        "due": "2026-12-08"
+      },
+      {
+        "item": "Registrar account moved to company email",
+        "owner": {
+          "person": "Khalid"
+        },
+        "due": "2026-12-12"
+      },
+      {
+        "item": "Two-step sign-in on owner logins",
+        "owner": {
+          "person": "Khalid"
+        },
+        "due": "2026-12-08"
+      },
+      {
+        "item": "Vector logo from the printer",
+        "owner": {
+          "person": "Khalid"
+        },
+        "due": "2026-12-12"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "web-developer",
+        "next": "Quote-form fix on a dated admin grant",
+        "by": "2026-12-17"
+      },
+      {
+        "to": "marketing-analyst",
+        "next": "GA4 retention; call tracking",
+        "by": "2026-12-15"
+      },
+      {
+        "to": "ppc-specialist",
+        "next": "Audit the inherited account once linked",
+        "by": "2026-12-15"
+      },
+      {
+        "to": "seo-specialist",
+        "next": "Search Console audit once granted",
+        "by": "2026-12-16"
+      },
+      {
+        "to": "social-media-manager",
+        "next": "Page and Instagram: first posts",
+        "by": "2026-12-16"
+      },
+      {
+        "to": "crm-email-specialist",
+        "next": "Not applicable yet: no list shared",
+        "by": "2026-12-20"
+      },
+      {
+        "to": "operations-manager",
+        "next": "Tool seats for the three platforms",
+        "by": "2026-12-10"
+      }
+    ]
+  },
+  "body": {
+    "rulesForThisClient": {
+      "grantsAccess": {
+        "name": "Khalid",
+        "role": "owner",
+        "backup": {
+          "name": "Mariam",
+          "role": "dispatcher"
+        }
+      },
+      "assetOwner": "Khalid",
+      "multiFactor": {
+        "notKnown": {
+          "$lines": [
+            "Khalid switches it on first and confirms by",
+            "2026-12-08."
+          ]
+        }
+      },
+      "accessDueBy": "2026-12-15"
+    },
+    "platformAccess": [
+      {
+        "platformAndAsset": "Google Ads (inherited account)",
+        "owner": "Daleel Home Care",
+        "method": "manager-link",
+        "level": {
+          "$lines": [
+            "standard (edit campaigns; billing stays with the",
+            "client)"
+          ]
+        },
+        "identifier": {
+          "notKnown": {
+            "$lines": [
+              "Mariam reads the customer ID from the top bar by",
+              "2026-12-08."
+            ]
+          }
+        },
+        "status": {
+          "state": "asked",
+          "date": "2026-12-06"
+        },
+        "verifiedBy": "not yet"
+      },
+      {
+        "platformAndAsset": "Google Analytics 4",
+        "owner": "client",
+        "method": "user-invite",
+        "level": {
+          "$lines": [
+            "Editor for set-up, then Marketer. Reason: create",
+            "key events and audiences."
+          ]
+        },
+        "identifier": {
+          "notKnown": "not stated in the example"
+        },
+        "status": {
+          "state": "not-asked"
+        },
+        "verifiedBy": "not yet"
+      },
+      {
+        "platformAndAsset": "Search Console",
+        "owner": "client",
+        "method": "user-invite",
+        "level": "full user",
+        "identifier": "agency email",
+        "status": {
+          "state": "not-asked"
+        },
+        "verifiedBy": "not yet"
+      },
+      {
+        "platformAndAsset": {
+          "$lines": [
+            "Google Business Profile (Abu Dhabi and Al Ain)"
+          ]
+        },
+        "owner": "client",
+        "method": "user-invite",
+        "level": {
+          "$lines": [
+            "manager. Reason: edit info, reply to reviews,",
+            "upload photos; no user changes."
+          ]
+        },
+        "identifier": {
+          "notKnown": "not stated in the example"
+        },
+        "status": {
+          "state": "asked",
+          "date": "2026-12-06"
+        },
+        "verifiedBy": "not yet"
+      },
+      {
+        "platformAndAsset": "Meta (Facebook page, Instagram, ad account)",
+        "owner": "client",
+        "method": "partner-share",
+        "level": "partial access",
+        "identifier": "agency portfolio ID",
+        "status": {
+          "state": "not-asked"
+        },
+        "verifiedBy": "not yet"
+      },
+      {
+        "platformAndAsset": "WordPress (`daleelhome.example`)",
+        "owner": "client",
+        "method": "user-invite",
+        "level": {
+          "$lines": [
+            "Editor; Administrator for a dated task only",
+            "(quote-form fix, 2026-12-17), then demoted."
+          ]
+        },
+        "identifier": {
+          "notKnown": "not stated in the example"
+        },
+        "status": {
+          "state": "not-asked"
+        },
+        "verifiedBy": "not yet"
+      },
+      {
+        "platformAndAsset": "Domain",
+        "owner": "client",
+        "method": "delegated-owner",
+        "level": "limited delegate or member",
+        "identifier": {
+          "notKnown": "not stated in the example"
+        },
+        "status": {
+          "state": "not-asked"
+        },
+        "verifiedBy": "not yet"
+      }
+    ],
+    "assets": [
+      {
+        "asset": "Logo vector",
+        "status": {
+          "$lines": [
+            "missing; Khalid asks the printer by 2026-12-12"
+          ]
+        },
+        "format": "vector",
+        "qualityNote": {
+          "notKnown": "logo is missing"
+        },
+        "owner": {
+          "person": "Khalid"
+        }
+      },
+      {
+        "asset": "Photos",
+        "status": {
+          "$lines": [
+            "25 job photos on Mariam's phone; she uploads them",
+            "to the shared folder by 2026-12-10"
+          ]
+        },
+        "format": {
+          "notKnown": "not stated in the example"
+        },
+        "qualityNote": {
+          "notKnown": "not stated in the example"
+        },
+        "owner": {
+          "person": "Mariam"
+        }
+      },
+      {
+        "asset": "Google Ads invoices and past reports",
+        "status": "requested 2026-12-06",
+        "format": {
+          "notKnown": "not stated in the example"
+        },
+        "qualityNote": {
+          "notKnown": "not stated in the example"
+        },
+        "owner": "client"
+      },
+      {
+        "asset": "Customer list policy",
+        "status": "no list requested at this stage",
+        "format": {
+          "notKnown": "no list requested"
+        },
+        "qualityNote": {
+          "notKnown": "no list requested"
+        },
+        "owner": "client"
+      }
+    ],
+    "notAvailable": [
+      {
+        "item": {
+          "$lines": [
+            "No call tracking exists; calls are not tracked. A",
+            "call-tracking number is proposed by 2026-12-15."
+          ]
+        },
+        "createdBy": "marketing-analyst",
+        "ownedBy": "client"
+      }
+    ],
+    "exceptions": [
+      {
+        "date": "2026-12-06",
+        "record": {
+          "$lines": [
+            "Khalid offered to send the Google Ads login by",
+            "WhatsApp. Offered, declined, platform route used.",
+            "Sent the link-request steps and our manager ID. No",
+            "credential received."
+          ]
+        }
+      }
+    ],
+    "offboarding": {
+      "$lines": [
+        "Khalid removes each agency user from Users or",
+        "Managers at contract end; the agency confirms in",
+        "writing. The Google Ads manager link is removed by",
+        "the client admin or by us on request [S4]."
+      ]
+    }
+  }
+}
