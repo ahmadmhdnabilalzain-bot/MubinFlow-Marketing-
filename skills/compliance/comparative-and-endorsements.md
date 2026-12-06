@@ -129,7 +129,8 @@ Consumer-law basics are in
   material or in-kind payment. [S18]
 - How to disclose, per the Guide [S18]:
   - use a clear label such as "#ad" or "#paid_ad", not buried among
-    many hashtags;
+    many hashtags (the agency's stricter rule is in
+    [media content standards](media-content-standards.md));
   - "thank you to" and "in cooperation with" are not enough;
   - put it first, in legible type, not behind a "Read more";
   - in video, say it aloud and write it in the description;

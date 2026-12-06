@@ -175,6 +175,12 @@ fastest route to a blocked sender ID [judgment].
   an unsubscribe in every marketing message, and no charge to
   unsubscribe [S34]. Its duties fall on licensed telcos; whether it
   reaches a client's own mailing list directly is unclear [judgment].
+- Federal Decree-Law 14 of 2023 on trading by modern technological
+  means covers online sellers. A law-firm article reads Article 6 as
+  giving consumers a clear option to opt out of marketing
+  communications [S116]. I could not open the decree-law's text; treat
+  the article number as [unverified] and the opt-out as a duty to
+  honour.
 - Decree-Law 45 of 2021 does bind the sender as controller for the
   address list: consent must be provable, clear, and easy to withdraw;
   the person may object to direct marketing at any time [S40].
@@ -184,6 +190,9 @@ fastest route to a blocked sender ID [judgment].
   carried as sources, so check them with counsel [unverified].
 - Working rule: opt-in with proof, unsubscribe link, working sender
   identity, honour opt-out within 24 hours [judgment].
+- Mailbox providers: the large providers require senders to honour an
+  unsubscribe within two days [unverified]. The agency's UAE rule is
+  stricter: at once, and at most 24 hours [judgment].
 
 ## 6. WhatsApp Business messaging as applied in the UAE
 

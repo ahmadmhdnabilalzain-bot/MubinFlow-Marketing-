@@ -178,7 +178,12 @@ on an open page. [unverified]
   pregnant women and heart patients, and bans sale in school
   canteens. Sources are secondary and from 2010 to 2015.
   [unverified]
-- I found no UAE advertising rule specific to energy drinks. Do not
+- The National Media Council's Advertising Guide lists energy drinks
+  among advertisements needing the competent authority's prior
+  approval [S18]. It is an older guide, written before the 2023 media
+  law, and names no authority or procedure for them. See the list in
+  [media content standards](media-content-standards.md).
+- I found no further UAE advertising rule specific to energy drinks. Do not
   target under-16s, do not show use during sport, and send the
   warning text on any pack shot. [judgment]
 - Stop and ask a person before campaigns near schools or on youth

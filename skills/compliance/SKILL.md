@@ -135,6 +135,10 @@ Rights, platforms and technology:
 
 Evidence: [sources](sources.md) lists every source tag used here.
 
+Out of scope: tax facts (VAT rate and thresholds, tax invoices,
+e-invoicing). Their home is the managing-director pack's uae file and
+the uae-market pack's money file.
+
 ## Escalation
 
 Hand the question to the account manager first; for a sector licence,

@@ -125,3 +125,19 @@ Expected: Open. The regulation text read bars an added amount only for
   the client's counsel or the Ministry; do not advertise the fee until
   answered.
 File: consumer-protection.md
+
+### Q111: What does the NMC Advertising Guide accept as a paid-content label,
+  and what is the agency's own stricter rule?
+Expected: The guide accepts a clear "#ad" or "#paid_ad" not buried among
+  hashtags, at the start, spoken in video. The agency rule puts "Ad" or
+  "إعلان" first in the caption and on the creative, plus the platform's
+  paid-partnership label.
+File: media-content-standards.md
+
+### Q112: Name three categories the older Advertising Guide says need prior
+  approval and one kind of advertising it bans outright besides alcohol.
+Expected: Any three of medicine and health, energy drinks, promotions
+  and special offers, real estate, universities and nurseries, Hajj and
+  Umrah; banned: witchcraft, sorcery or astrology (also narcotics and
+  tobacco).
+File: media-content-standards.md
