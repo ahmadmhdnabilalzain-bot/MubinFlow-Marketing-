@@ -56,7 +56,7 @@ and dress any route; which tool fits is chosen from
    lit and shaded three-dimensional scenes, physics simulation (things
    that fall, pour, collide, settle), repeats in many sizes. Poor at:
    natural human motion, faces, animals, anything with no simulation
-   or rig built for it. At the level of the leaders when the craft
+   or rig built for it. At the level of the references when the craft
    list above is met, and expected to be.
 
 Rules that apply to the table:

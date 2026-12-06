@@ -110,7 +110,7 @@ piece, with its steps, worst case, route table and evidence.
   read when planning shots for those categories.
 - [Sound is half the piece](sound-finish.md): read when a piece needs
   its sound layers, per category.
-- [Studying leaders](reference-method.md): read before the first
+- [Studying the top five](reference-method.md): read before the first
   request and after the render, for the reference sheet and the
   side-by-side.
 - [Choosing a model and mode](choosing-models.md): read when a shot

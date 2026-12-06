@@ -270,9 +270,9 @@ File: `sound-finish.md`
 What must exist before the first request, and what after the render?
 
 Expected answer: Before: a reference sheet of three to five named pieces by
-leading brands, with observed craft. After: a side-by-side of matching frames
-and sound with them, made by the viewer or a person. Until then, craft is not
-scored.
+the leading companies of the field, with observed craft. After: a
+side-by-side of matching frames and sound with them, made by the viewer or a
+person. Until then, craft is not scored.
 File: `reference-method.md`
 
 ### Q31
