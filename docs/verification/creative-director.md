@@ -4,7 +4,7 @@
 
 A role pack for the Creative Director: router, 11 playbooks, 15
 frameworks, 4 templates, 4 examples on the four fixture clients, 3
-checklists, UAE angle, tools, 36 sources, and evals (10 scenarios and
+checklists, UAE angle, tools, 50 sources, and evals (10 scenarios and
 a rubric) kept outside the pack.
 
 ## Coverage map (brief topic, then file)
@@ -45,4 +45,7 @@ a rubric) kept outside the pack.
   platform's own tool.
 - Distinctive-asset pass marks are agency policy, not a published
   threshold.
+- Second pass: the WCAG 1.4.3 thresholds were re-read on the page and
+  match. The UAE legal texts (media regulation, copyright law) returned
+  access errors on re-check, so those statements rest on the first read.
 - The independent fact review and the fresh-agent eval run are due.
