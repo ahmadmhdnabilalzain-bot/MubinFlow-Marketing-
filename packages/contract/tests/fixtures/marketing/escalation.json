@@ -1,0 +1,110 @@
+{
+  "_from": "skills/account-manager/examples/escalation-rimal.md",
+  "envelope": {
+    "artifact": "escalation",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2026-11-10",
+    "author": "account-manager",
+    "status": "draft",
+    "builtFrom": [
+      { "artifact": "account-plan", "version": 4 },
+      { "artifact": "client-report", "version": 10 },
+      { "artifact": "client-update", "version": 14 },
+      { "artifact": "status-report", "version": 22 }
+    ],
+    "reviews": [],
+    "openItems": [
+      { "item": "Decide the credit (a, b or c)",
+        "owner": { "person": "Managing Director" }, "due": "2026-11-10" },
+      { "item": "Call Layla if option b is chosen",
+        "owner": { "person": "Managing Director" }, "due": "2026-11-10" },
+      { "item": "Check other ad sets for the same link",
+        "owner": { "person": "Performance Lead" }, "due": "2026-11-10" },
+      { "item": "Add the two-person check to the SOP",
+        "owner": { "person": "Operations Manager" }, "due": "2026-11-13" }
+    ],
+    "handOff": [
+      { "to": "managing-director", "next": "Decide; call Layla",
+        "by": "2026-11-10" }
+    ]
+  },
+  "body": {
+    "issue": {
+      "what": { "$lines": [
+        "The Eid gift-set Meta campaign ran from 21:00 on 2026-11-09 with",
+        "the capsule page (out of stock) as its landing page until 11:40",
+        "on 2026-11-10. Layla, the founder, found it at 11:20: \"This is",
+        "the second time something has gone live without a check.\" She",
+        "is considering moving the ads back in-house."] },
+      "severity": "red"
+    },
+    "impact": {
+      "money": { "amount": "2950.00",
+        "basis": "Spend on the wrong page; platform report, 14 hours" },
+      "timeDays": { "summary": "Eid is eight days away.",
+        "basis": "The example gives no further basis" },
+      "reach": { "summary": { "$lines": ["Lost orders: about 25 at a 2.4",
+          "percent rate: AED 3,450 of revenue and roughly AED 1,340 of",
+          "contribution before advertising at AED 53.59 an order."] },
+        "basis": "[judgment]" },
+      "healthScore": { "before": 79, "after": 62,
+        "basis": "About 62 (amber to red)" },
+      "renewalRisk": { "summary": "Trust is the larger risk; renewal at risk.",
+        "basis": "The example gives no further basis" }
+    },
+    "knownAndUnknown": {
+      "known": [{ "$lines": ["The Performance Specialist changed the link in",
+        "a late edit; no second person checked; the Account Manager signed",
+        "off the copy but not the final URLs."] }],
+      "unknown": [
+        { "what": "Whether other ad sets used the same link",
+          "owner": { "person": "Performance Lead" }, "by": "2026-11-10" }
+      ]
+    },
+    "toldToTheClient": {
+      "words": { "$lines": ["We found the wrong page on the gift ads since",
+        "21:00. They were paused at 11:40 by the ad owner. We are checking",
+        "the rest and you will have a written recap by 14:00."] },
+      "speaker": "Account Manager",
+      "when": "11:50",
+      "channel": "Call"
+    },
+    "options": [
+      { "label": "a",
+        "description": { "$lines": ["Credit AED 2,950 (the wasted spend) and",
+          "a free pre-launch check to Eid."] },
+        "cost": "2950.00", "risk": "May feel small",
+        "clientEffect": "Not stated in the example",
+        "teamEffect": "Not stated in the example" },
+      { "label": "b",
+        "description": { "$lines": ["Credit AED 6,200 (wasted spend plus a",
+          "month of the optimisation fee component) and the check."] },
+        "cost": "6200.00", "risk": "Not stated in the example",
+        "clientEffect": "Signals ownership",
+        "teamEffect": "Not stated in the example" },
+      { "label": "c",
+        "description": "No credit; process fix only.",
+        "cost": "0.00", "risk": "High risk of losing the account",
+        "clientEffect": "Not stated in the example",
+        "teamEffect": "Not stated in the example" }
+    ],
+    "recommendation": {
+      "option": "b",
+      "why": { "$lines": ["Agency margin on the account is 24 percent and",
+        "it is worth AED 168,000 a year."] },
+      "sayToClient": { "$lines": ["We made an error; here is the fix, the",
+        "credit and who now checks every link."] }
+    },
+    "timeline": {
+      "events": [
+        { "at": "2026-11-09 21:00", "event": "Campaign live" },
+        { "at": "2026-11-10 11:20", "event": "Client notices" },
+        { "at": "2026-11-10 11:40", "event": "Paused by the ad owner" },
+        { "at": "2026-11-10 11:50", "event": "Call to the client" },
+        { "at": "2026-11-10 13:45", "event": "Recap sent" }
+      ],
+      "links": ["Screenshots and the platform report are in the ticket."]
+    }
+  }
+}

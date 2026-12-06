@@ -1,0 +1,146 @@
+[
+  {
+    "path": "body.headline.*.owner",
+    "example": "MD, AM, OM, CD",
+    "fixture": "managing-director, account-manager, operations-manager,",
+    "why": "Abbreviations written as the agent ids they stand for."
+  },
+  {
+    "path": "body.headline.0, body.headline.4",
+    "example": "Revenue AED k 262; Overdue AED k 41",
+    "fixture": "262000.00 and 41000.00 (and the other cells of the row)",
+    "why": "Thousands of dirhams written as Money."
+  },
+  {
+    "path": "body.headline.*.status",
+    "example": "G, A, R",
+    "fixture": "g, a, r",
+    "why": "Lower case, as the brief's enum rule says."
+  },
+  {
+    "path": "body.headline.3",
+    "example": "Cash, months 2.4",
+    "fixture": "2.4 months",
+    "why": "MarketingUnit lacks months; the loose measure."
+  },
+  {
+    "path": "body.cutOffAndSources",
+    "example": "October 2026; data cut-off 2026-11-05 (fifth working day).",
+    "fixture": "month 2026-10, dataCutOff 2026-11-05, sources apart",
+    "why": "Several fields joined in one line."
+  },
+  {
+    "path": "body.money.revenue",
+    "example": "Revenue AED 262,000 against a plan of 250,000: ...",
+    "fixture": "fees, project, passThrough notKnown; the 262,000 left out",
+    "why": "The template asks for the split; only a total is given."
+  },
+  {
+    "path": "body.money.deliveryMargin.yearToDate",
+    "example": "no year to date for delivery margin",
+    "fixture": "notKnown",
+    "why": "The template asks for month and year to date."
+  },
+  {
+    "path": "body.money.cash",
+    "example": "Overdue above 45 days is AED 41,000 ...; Cash 2.4 months",
+    "fixture": "invoiced, collected, over 30, over 60, DSO notKnown; months",
+    "why": "The template asks for these; the example gives others."
+  },
+  {
+    "path": "body.money.forecast",
+    "example": "committed 240, likely 40, possible 30 in AED k",
+    "fixture": "240000.00, 40000.00, 30000.00",
+    "why": "Thousands of dirhams written as Money."
+  },
+  {
+    "path": "body.money (reasons)",
+    "example": "Daleel's package ran 40 hours over plan; Rimal's video work",
+    "fixture": null,
+    "why": "The template has no field for reasons or the split."
+  },
+  {
+    "path": "body.accounts.health",
+    "example": "Health: Tharwa green; Sahaab amber (...); Rimal amber (...)",
+    "fixture": "three rows; Daleel has none",
+    "why": "A table in the template, one sentence in the example."
+  },
+  {
+    "path": "body.accounts.health.*.nextAction",
+    "example": "no next action",
+    "fixture": "Not stated in the example",
+    "why": "The template asks for a next action per account."
+  },
+  {
+    "path": "body.accounts.health.0.reason",
+    "example": "Tharwa green, no reason",
+    "fixture": "Not stated in the example",
+    "why": "The template asks for a reason."
+  },
+  {
+    "path": "body.accounts.renewalsIn90Days",
+    "example": "No renewals due in 90 days; no notices.",
+    "fixture": "two empty lists",
+    "why": "Two fields in one line."
+  },
+  {
+    "path": "body.delivery.resultsPerAccount",
+    "example": "no result against target per account",
+    "fixture": "empty table",
+    "why": "The template asks for it; nothing is given."
+  },
+  {
+    "path": "body.delivery (rest)",
+    "example": "four of the rejected items were Arabic copy",
+    "fixture": null,
+    "why": "The template has no field for the cause."
+  },
+  {
+    "path": "body.delivery.escalations",
+    "example": "One escalation opened and closed (Sahaab claims review)",
+    "fixture": "opened 1, closed 1; the name left out",
+    "why": "The template asks for counts."
+  },
+  {
+    "path": "body.peopleAndCapacity.utilisation",
+    "example": "88% for paid media and copy, 71% for design; copy agent at 64%",
+    "fixture": "three rows, human or agent",
+    "why": "Several values in one line."
+  },
+  {
+    "path": "body.peopleAndCapacity.vacancies",
+    "example": "No vacancies; paid media depends on one person",
+    "fixture": "empty list; one dependency",
+    "why": "Two fields in one line."
+  },
+  {
+    "path": "body.pipeline.opportunities",
+    "example": "Two proposals out (AED 14,000 and 9,500 a month)",
+    "fixture": "two rows at stage proposal out",
+    "why": "A table in the template; the stage is read from the words."
+  },
+  {
+    "path": "body.pipeline.opportunities.*.probability",
+    "example": "no probability",
+    "fixture": "notKnown",
+    "why": "The template asks for a probability."
+  },
+  {
+    "path": "body.pipeline.coverage",
+    "example": "Coverage 104% of next quarter's target",
+    "fixture": "104, unit percent of next quarter target",
+    "why": "Coverage can pass 100, so the loose measure."
+  },
+  {
+    "path": "body.pipeline.pitchHours",
+    "example": "Pitch hours 22, 6% of delivery hours",
+    "fixture": "22; the 6% left out",
+    "why": "The template has no field for the share."
+  },
+  {
+    "path": "body.incidents",
+    "example": "One Meta ad rejection for a Rimal gifting creative, fixed",
+    "fixture": "one row; date and owner notKnown",
+    "why": "A table in the template; the date and owner are not given."
+  }
+]

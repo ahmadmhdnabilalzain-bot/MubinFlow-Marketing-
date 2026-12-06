@@ -1,0 +1,152 @@
+import { z } from "zod";
+import { IsoDate, Money, text } from "./primitives";
+import {
+  MarketingPerson,
+  MarketingQuantity,
+  marketingKnown,
+  marketingProse,
+  marketingSection,
+  marketingTable,
+} from "./marketing-fields";
+import { MarketingRag } from "./marketing-fields-b7b";
+import { marketingArtifact } from "./marketing-envelope";
+
+const Goal = z.strictObject({
+  goal: text(1, 200),
+  primary: z.boolean(),
+  baseline: marketingKnown(MarketingQuantity),
+  target: MarketingQuantity,
+  actual: MarketingQuantity,
+  status: z.enum(["ahead", "on-track", "behind"]),
+});
+
+const Score = z.strictObject({
+  score: z.number().int().min(0).max(20),
+  evidence: marketingProse(500),
+});
+
+const Dimension = z.enum([
+  "results", "relationship", "responsiveness", "payment", "satisfaction",
+]);
+
+const Health = marketingSection({
+  scores: z.strictObject({
+    results: Score,
+    relationship: Score,
+    responsiveness: Score,
+    payment: Score,
+    satisfaction: Score,
+  }),
+  total: z.number().int().min(0).max(100),
+  band: MarketingRag,
+  lastTotals: z.array(z.number().int().min(0).max(100)).max(3),
+  weakest: Dimension,
+  churnSignals: marketingTable(z.strictObject({
+    signal: text(1, 200),
+    date: IsoDate,
+  })),
+}).superRefine((h, ctx) => {
+  const sum = Object.values(h.scores).reduce((a, s) => a + s.score, 0);
+  if (sum !== h.total) {
+    ctx.addIssue({ code: "custom", path: ["total"],
+      message: `the five scores add up to ${sum}` });
+  }
+});
+
+const Person = z.strictObject({
+  name: text(1, 80),
+  roles: z.array(z.enum([
+    "economic-buyer", "day-to-day-contact", "approver", "blocker",
+  ])).min(1),
+  attitude: z.enum(["champion", "neutral", "sceptic"]),
+  lastContact: IsoDate,
+});
+
+const Gap = z.strictObject({
+  value: z.number(),
+  unit: z.enum(["percent", "points"]),
+});
+
+const Opportunity = z.strictObject({
+  name: text(1, 120),
+  trigger: marketingProse(400),
+  businessCase: marketingProse(800),
+  contribution: marketingKnown(Money),
+  cost: marketingKnown(Money),
+  probability: marketingKnown(z.enum(["low", "medium", "high"])),
+  raiseOn: IsoDate,
+});
+
+const AccountSummary = marketingSection({
+  sector: text(1, 200),
+  services: z.array(text(1, 120)).min(1),
+  startDate: marketingKnown(IsoDate),
+  termMonths: z.number().int().min(1),
+  fee: Money,
+  mediaBudget: Money,
+  renewalDate: IsoDate,
+  team: z.array(text(1, 120)).min(1),
+  clientQuote: marketingProse(300),
+});
+
+const NextQuarter = marketingSection({
+  stop: marketingProse(400),
+  start: marketingProse(400),
+  continue: marketingProse(400),
+  renewalProofPack: marketingProse(500),
+  reviewDate: IsoDate,
+  negotiationTrades: marketingProse(500),
+});
+
+/** The body of the account health and growth plan. */
+export const MarketingAccountPlanBody = z.strictObject({
+  accountSummary: AccountSummary,
+  goalsAndResults: marketingTable(Goal, { min: 1 }),
+  health: Health,
+  stakeholders: marketingSection({
+    people: marketingTable(Person, { min: 1 }),
+    gaps: z.array(marketingProse(300)),
+  }),
+  commercialPosition: marketingSection({
+    invoiced: marketingKnown(Money),
+    paid: marketingKnown(Money),
+    overdueDays: z.number().int().min(0),
+    effectiveHourlyRate: Gap,
+    absorbedHours: z.number().min(0),
+    accountMargin: Gap,
+    pendingChangeOrders: z.array(text(1, 40)),
+  }),
+  growth: marketingSection({
+    opportunities: marketingTable(Opportunity),
+    stopRule: marketingProse(800),
+  }),
+  nextQuarter: NextQuarter,
+}).superRefine((b, ctx) => {
+  const review = b.nextQuarter.reviewDate;
+  const renewal = b.accountSummary.renewalDate;
+  if (review >= renewal) {
+    ctx.addIssue({ code: "custom", path: ["nextQuarter", "reviewDate"],
+      message: "the review comes before the renewal date" });
+  }
+});
+export type MarketingAccountPlanBody =
+  z.infer<typeof MarketingAccountPlanBody>;
+
+/** The whole account health and growth plan: frame and body. */
+export const MarketingAccountPlan =
+  marketingArtifact("account-plan", MarketingAccountPlanBody);
+export type MarketingAccountPlan = z.infer<typeof MarketingAccountPlan>;
+
+/** Template heading -> body key (the header block is the frame). */
+export const MARKETING_ACCOUNT_PLAN_SECTIONS = {
+  "Account summary": "accountSummary",
+  "Goals and results": "goalsAndResults",
+  "Health": "health",
+  "Stakeholders": "stakeholders",
+  "Commercial position": "commercialPosition",
+  "Growth": "growth",
+  "Next quarter": "nextQuarter",
+} as const;
+
+/** Body keys that hold header facts and have no `## ` heading. */
+export const MARKETING_ACCOUNT_PLAN_HEADER = [] as const;
