@@ -177,20 +177,29 @@ Stage 3 is designed and planned; part 3A has begun.
   A1, the words (`claude/s3-a1`; it also links `media-generation`
   into four role packs); C1, the product's records (`claude/s3-c1`);
   `video-editing` round 5 (`claude/kb-video-editing`).
-- Running: A3, three data rows (`claude/s3-a0`: the `library` screen,
-  the `arabicCheck` setting, the project plan out of the product);
-  the applied sample V0 (`claude/s3-v0`).
-- Briefed and waiting: A4, the Arabic language editor
-  (`docs/briefs/s3-a4-arabic-editor.md`), after A1 and A3 merge; the
-  engine units E5 and E6, then E4 (`docs/briefs/s3-e-engine.md`),
-  after C1 merges.
+- Merged since: A3 (the `library` screen, the `arabicCheck` setting,
+  the project plan out of the product: fifteen screens).
+- Running: A4, the Arabic language editor (`claude/s3-a4`); the
+  quality bar Q1 (`claude/s3-q1`, brief `s3-q1-quality-bar.md`); a
+  new shared pack `motion-design` (`claude/kb-motion-design`, brief
+  `motion-design.md`); round 3 of `video-production` and round 4 of
+  `media-generation` (gaps against the owner's blueprint); the
+  applied sample V0 (`claude/s3-v0`).
+- Briefed and waiting: the engine units E5 and E6, then E4
+  (`docs/briefs/s3-e-engine.md`), after C1 merges. E5 must give the
+  `arabicCheck` setting its meaning (hold an Arabic piece for the
+  client at level 2 while it is on).
 - The owner's blueprint for a media creator
   (`docs/direction/2026-12-06-owner-direction-27-blueprint.md`,
   `LEDGER.md` 4x) is the acceptance list for the media work: each
   requirement is being checked against the packs, and each gap
-  becomes a unit. Its six practical tests are owed as finished
-  pieces. Also owed: `docs/standards/quality-bar.md` from the
-  benchmark study.
+  becomes a unit. The check is done (585 requirements read). Units
+  still to brief: a further round of `video-editing` (long-form,
+  B-roll, edit stages, sound and music depth, delivery checks);
+  strategy, creative, design and claims gaps in the role packs
+  (after A1 merges); the media documents past `video-brief` in the
+  catalogue with a learning log (after A4 merges). Its six practical
+  tests are owed as finished pieces.
 - Owner's part: accounts in the company's name (payment provider,
   ElevenLabs, Higgsfield, a developer account per platform), the
   words of the client's terms, the product's name and domain. On the
