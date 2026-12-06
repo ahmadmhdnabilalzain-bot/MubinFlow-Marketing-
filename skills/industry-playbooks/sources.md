@@ -763,3 +763,12 @@ practitioner or vendor.
 - retrieved: 2026-12-06
 - tier: X
 - supports: UAE agency CPC by industry; own UAE campaigns; sample not stated
+
+## S40
+- title: Compare Insurance Quotes in UAE, 35+ Insurers
+- publisher: YallaCompare
+- url: https://www.yallacompare.com/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: comparison site claims 35+ insurers, CBUAE-regulated, AED 600 cover
