@@ -39,12 +39,13 @@ block heading for heading.
   views at two brightnesses.
 
 ## perShot
-Markdown table, one row per shot of the rough cut: Shot | Scene hero |
-Correction | Carrier | Cures and notes. Shot is the rough-cut shot id.
-Correction is a line of numbers (exposure, balance, saturation) or "no
-change". Carrier is a CDL file reference or the look's LUT, with the
-space ("CDL in <space>"). Cures names the generated fault cured, or
-"none". A product shot says "product" and gives the measured shift.
+One list item per shot of the rough cut, in cut order: Shot (the
+rough-cut shot id); Scene hero (yes, or the hero's shot id);
+Correction (a line of numbers for exposure, balance and saturation,
+or "no change"); Carrier (a CDL file reference or the look's LUT, with
+the space, "CDL in <space>"); Cures (the generated fault cured, or
+"none"). A product shot says "product" and gives the measured shift. A
+shot refused to its maker says "refused" and to whom.
 
 ## skin
 One list item per person on screen: Person (shot ids), shade on the

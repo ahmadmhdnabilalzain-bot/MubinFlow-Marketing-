@@ -26,11 +26,12 @@
 
 ## perShot
 
-| Shot | Scene hero | Correction | Carrier | Cures and notes |
-|---|---|---|---|---|
-| s1 | yes | exposure -0.1 stop, balance -60 K | CDL in rec709 | reception, white wall held at 90 per cent |
-| s2 | yes | gain 1.04, saturation -2 per cent | CDL in rec709 | doctor and patient; two faces, one window each |
-| s3 | no, hero s2 | refused | none | upscaled shot, waxy skin; see consistency |
+- s1: hero yes; exposure -0.1 stop, balance -60 K; CDL in rec709;
+  reception, the white wall held at 90 per cent.
+- s2: hero yes; gain 1.04, saturation -2 per cent; CDL in rec709;
+  doctor and patient, one window each.
+- s3: scene hero s2; refused to the `generation-specialist`; no
+  carrier; upscaled shot with waxy skin, see consistency.
 
 ## skin
 - Dr Reem (s1, s2), MST 5: angle 122 degrees, level 44 per cent,

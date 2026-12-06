@@ -34,11 +34,12 @@
 
 ## perShot
 
-| Shot | Scene hero | Correction | Carrier | Cures and notes |
-|---|---|---|---|---|
-| s1 | yes | exposure +0.2 stop, balance -80 K | CDL in rec709 | banding in the sky behind the roaster; grain 1.5 per cent |
-| s2 | no, hero s1 | gain 1.08, balance +120 K | CDL in rec709 | product: crema hue 3 degrees off reference, inside 8 |
-| s3 | yes | gain 0.97, saturation -4 per cent | CDL in rec709 | face window, wide feather; waxy skin cure, see skin |
+- s1: hero yes; exposure +0.2 stop, balance -80 K; CDL in rec709;
+  cures: banding in the sky behind the roaster, grain 1.5 per cent.
+- s2: hero no, scene hero s1; gain 1.08, balance +120 K; CDL in
+  rec709; product: crema hue 3 degrees off reference, inside 8.
+- s3: hero yes; gain 0.97, saturation -4 per cent; CDL in rec709;
+  cures: face window with a wide feather; waxy skin, see skin.
 
 All three shots take the look LUT after their CDL.
 
