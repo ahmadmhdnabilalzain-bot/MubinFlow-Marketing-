@@ -28,8 +28,8 @@ describe("spend", () => {
   });
   it("flags what it cannot read: no budget for the period", async () => {
     const k = await flaggerKit();
-    k.host.test.clock.set("2027-03-02T09:00:00.000Z");
-    await put(k, "action" as never, paidAction(1, k.client, "1.00"));
+    await put(k, "action" as never, paidAction(1, k.client, "1.00",
+      { dueAt: "2027-03-02T09:00:00Z" }));
     const r = await k.flagger.flagAction({ client: k.client, action: uid(1) });
     expect(ids(r)).toContain("spend-above-a-limit");
   });
@@ -41,7 +41,9 @@ describe("a regulated client's advert", () => {
     const p = fx("client-profile", k.client);
     const old = await k.host.ports.store.get(k.client, "profile", k.client);
     await k.host.ports.store.replace(k.client, "profile", { ...p,
-      regulated: { value: true, source: "licence-activity" } },
+      regulated: { verdict: "regulated", value: true,
+        source: "licence-activity", tableVersion: 1, sectors: [],
+        decidedAt: "2026-12-06T09:00:00Z" } },
     old.ok ? old.version : 0);
     await put(k, "action" as never, paidAction(1, k.client, "1.00"));
     const r = await k.flagger.flagAction({ client: k.client, action: uid(1) });

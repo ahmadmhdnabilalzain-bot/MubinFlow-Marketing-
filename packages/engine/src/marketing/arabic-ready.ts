@@ -1,4 +1,5 @@
 import {
+  MARKETING_ARABIC_REVIEWER,
   MarketingAgentId,
   MarketingHash,
   Timestamp,
@@ -19,8 +20,6 @@ export type MarketingArabicReadyCode =
   (typeof MARKETING_ARABIC_READY_CODES)[number];
 type Refused = MarketingRefusal<MarketingArabicReadyCode>;
 
-// contract: missing (nothing names the Arabic reviewer; this is its id)
-const ARABIC_EDITOR = "arabic-editor";
 const Who = ["arabic-editor", "maker", "client", "operator"] as const;
 const Text = z.string().max(200_000);
 const unit = z.number().min(0).max(1);
@@ -30,7 +29,8 @@ const unit = z.number().min(0).max(1);
 const Review = z.looseObject({
   author: z.string().max(80), reviewer: z.string().max(80),
   verdict: z.enum(["passed", "failed", "unsure"]),
-  findings: z.array(z.string()).max(50) });
+  findings: z.array(z.string()).max(50),
+  textsVersion: z.number().int().min(1).optional() });
 /** The viewer's answer on the speech, as the contract's report gives it. */
 const Viewer = z.discriminatedUnion("result", [
   z.looseObject({ question: z.literal("names-and-prices-said"),
@@ -39,9 +39,7 @@ const Viewer = z.discriminatedUnion("result", [
   z.looseObject({ question: z.literal("names-and-prices-said"),
     result: z.literal("not-applicable") })]);
 const Compare = z.strictObject({
-  transcriptThresholds: z.strictObject({ pass: z.number(),
-    fail: z.number() }),
-  maxDiffer: z.number().optional(),
+  transcriptThresholds: z.strictObject({ fail: z.number() }),
   protectedTerms: z.array(z.string().max(300)).min(1).max(500),
   neverDiffer: z.array(z.string().max(100)).max(2000).optional() });
 const Speech = z.strictObject({
@@ -56,6 +54,7 @@ const ReadyInput = z.strictObject({
     speechScript: Text.optional(),
     onScreen: z.array(Text).max(100).optional() }),
   brandSheetConfirmed: z.boolean().optional(),
+  textsVersion: z.number().int().min(1).optional(),
   review: Review.optional(),
   speech: Speech.optional(),
   lettering: z.strictObject({ setByRenderer: z.boolean(),
@@ -84,6 +83,10 @@ function checkWords(i: Input, add: Add): boolean {
       "The client has not confirmed the Arabic brand sheet.");
   }
   const r = i.review;
+  if (i.textsVersion === undefined) {
+    add("texts-version-missing", "operator",
+      "The version of the piece's texts is not given.");
+  }
   if (!r) {
     add("review-missing", "arabic-editor",
       "The Arabic editor has not reviewed.");
@@ -92,10 +95,15 @@ function checkWords(i: Input, add: Add): boolean {
   const [author, reviewer] = [agentKey(r.author), agentKey(r.reviewer)];
   if (author === null || reviewer === null) return false;
   if (r.verdict === "failed" && r.findings.length === 0) return false;
+  if (i.textsVersion !== undefined && r.textsVersion !== i.textsVersion) {
+    add("review-stale", "arabic-editor",
+      "The review does not name the current version of the texts.");
+    return true;
+  }
   if (author === reviewer) {
     add("review-by-author", "arabic-editor",
       "The words were reviewed by their own author.");
-  } else if (reviewer !== ARABIC_EDITOR) {
+  } else if (reviewer !== MARKETING_ARABIC_REVIEWER) {
     add("review-not-by-arabic-editor", "arabic-editor",
       "The review was not made by the Arabic language editor.");
   } else if (r.verdict === "unsure") {
@@ -114,7 +122,7 @@ function checkTranscript(script: string, s: NonNullable<Input["speech"]>,
   }
   const { transcriptThresholds: t, ...rest } = s.compare;
   const r = marketingCompareTranscript({ script, transcript: s.transcript,
-    passAt: t.pass, failAt: t.fail, ...rest });
+    failAt: t.fail, ...rest });
   if (!r.ok) {
     const none = r.code === "empty-transcript";
     add(none ? "transcript-missing" : "transcript-not-compared", "operator",
@@ -217,11 +225,13 @@ function ready(input: unknown) {
  * MarketingArabicReview: author and reviewer are agent ids, compared
  * after trim, Unicode compatibility form, lower case and removal of
  * Arabic marks, and must differ; the reviewer must be the Arabic
- * language editor) passed. Arabic in the
+ * language editor, MARKETING_ARABIC_REVIEWER, and must name the piece's
+ * current `textsVersion`, or it does not count) passed. Arabic in the
  * speech script makes the speech check required: it runs the transcript
  * comparison itself (`failed` is never ready; `unsure` is ready only
  * with `clientConfirmed: {fileHash, at}` whose hash equals the `fileHash`
- * of the file; `transcriptThresholds.pass` and `maxDiffer` are not read),
+ * of the file; `transcriptThresholds` holds only `fail`: `pass` and
+ * `maxDiffer` are not accepted),
  * with the operator's `transcriptThresholds` and `minViewerConfidence`
  * passed in, protected terms required, and needs the viewer's answer on
  * names-and-prices-said, enough confidence and no `problemFound`.

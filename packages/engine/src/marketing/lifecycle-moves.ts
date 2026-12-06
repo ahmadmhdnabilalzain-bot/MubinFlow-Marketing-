@@ -4,7 +4,9 @@ import type { MarketingAgentId, MarketingArtifactId }
 import {
   marketingApprovalRequired,
   marketingCatalogueEntry,
+  marketingIsPaidArtifact,
   marketingLifecycleRow,
+  marketingPaidReason,
   marketingScreenOf,
   marketingServiceOf,
 } from "./common";
@@ -62,6 +64,8 @@ export type MarketingMoveFactsIn = {
   level: 0 | 1 | 2;
   hold?: "no-plan" | "paused" | undefined;
   scope: readonly string[];
+  /** The sector's verdict on advertising; missing is unknown. */
+  paidAdvertising?: string | undefined;
   /** With no plan: the documents that lead to the first plan. */
   closure?: ReadonlySet<string> | undefined;
   major: boolean;
@@ -190,6 +194,15 @@ function movesFor(d: D, f: F):
   const service = marketingServiceOf(d.artifact);
   const inScope = service !== undefined && f.scope.includes(service);
   const blocked: MarketingBlocked[] = [];
+  const barred = marketingIsPaidArtifact(d.artifact)
+    ? marketingPaidReason(f.paidAdvertising) : null;
+  if (barred !== null) {
+    if (all.length > 0) {
+      blocked.push({ ...id, why: `out of scope: ${barred}; it was waiting `
+        + `for ${waiting(all)}` });
+    }
+    return { steps: [], blocked };
+  }
   const stuck = product && all.length === 0 ? unshown(d) : null;
   if (stuck !== null) blocked.push({ ...id, why: stuck });
   let keep = product ? all : [];

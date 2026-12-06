@@ -25,7 +25,8 @@ export const FULL = MarketingServiceId.options.filter((id) =>
 /** The facts of a client at level 1 with a full scope. */
 export const facts = (over: Partial<MarketingNextFacts> = {}):
   MarketingNextFacts => ({ client: CLIENT, period: PERIOD, today: TODAY,
-  level: 1, scope: FULL, major: false, conditions: [], ...over });
+  level: 1, scope: FULL, major: false, conditions: [],
+  paidAdvertising: "allowed", ...over });
 
 /** The same, held at level 0 for the reason given. */
 export const heldFacts = (hold: "no-plan" | "paused",
@@ -83,6 +84,7 @@ export function scopeInput(over: Partial<MarketingScopeInput> = {}):
     capabilities: [{ platform: "instagram", contentKind: "image",
       offered: true }],
     choice: { client: CLIENT, mode: "experts" },
+    paidAdvertising: "allowed",
     ...over };
 }
 

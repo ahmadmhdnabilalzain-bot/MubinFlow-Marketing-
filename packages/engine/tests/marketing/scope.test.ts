@@ -157,19 +157,20 @@ describe("marketingScope", () => {
 describe("marketingCanBoost", () => {
   const on = ["meta-ads", "instagram", "google-ads"];
   it("allows a boost of a post the ad platform boosts", () => {
-    expect(marketingCanBoost(on, "meta-ads", "instagram")).toEqual({
+    expect(marketingCanBoost(on, "meta-ads", "instagram", "allowed")).toEqual({
       ok: true });
   });
   it("needs the ad platform linked", () => {
-    expect(marketingCanBoost(["instagram"], "meta-ads", "instagram"))
+    expect(marketingCanBoost(["instagram"], "meta-ads", "instagram", "allowed"))
       .toMatchObject({ ok: false, code: "ad-platform-not-linked" });
   });
   it("needs the platform the post is on linked", () => {
-    expect(marketingCanBoost(["meta-ads"], "meta-ads", "instagram"))
+    expect(marketingCanBoost(["meta-ads"], "meta-ads", "instagram", "allowed"))
       .toMatchObject({ ok: false, code: "post-platform-not-linked" });
   });
   it("refuses a post the ad platform does not boost", () => {
-    expect(marketingCanBoost([...on, "tiktok"], "meta-ads", "tiktok"))
+    expect(marketingCanBoost([...on, "tiktok"], "meta-ads", "tiktok",
+      "allowed"))
       .toMatchObject({ ok: false, code: "cannot-boost" });
   });
   it("refuses what is not valid", () => {

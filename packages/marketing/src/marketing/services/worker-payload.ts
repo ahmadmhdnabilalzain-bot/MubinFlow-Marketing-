@@ -125,7 +125,26 @@ Promise<Made> {
   const own = a.item?.type === "campaign" && a.item.id === c.id
     && c.platform === a.platform;
   if (!own) return no("payload-mismatch", "the action names another campaign");
-  return { payload: { op: t, campaign: c, body: identity(c) } };
+  const body = t === "activate" ? { ...identity(c), total: c.total }
+    : identity(c);
+  return { payload: { op: t, campaign: c, body } };
+}
+
+/** What an operation acts on, so that two actions on one target are
+ * never in flight together. A boost adds to a post and a limit to a
+ * platform: neither has one. */
+export function marketingWorkerTarget(p: MarketingWorkerPayload):
+string | undefined {
+  switch (p.op) {
+    case "publish": case "removePost": return `${p.op}:${p.post.id}`;
+    case "createCampaign": return `${p.op}:${p.spec.id}`;
+    case "createAudience": return `${p.op}:${p.audience.id}`;
+    case "activate": case "pause": case "updateCampaign":
+    case "raiseTotal": return `${p.op}:${p.campaign.id}`;
+    case "reply": return `${p.op}:${p.conversationId}`;
+    case "moderate": return `${p.op}:${p.commentId}`;
+    default: return undefined;
+  }
 }
 
 /** The money a payload carries, when it carries any: a campaign's total,

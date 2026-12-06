@@ -123,6 +123,18 @@ neighbouring shots, technical data.
 - 8: every item matches the continuity sheet; start and end states fit
   the neighbours; length and ratio suit the edit.
 
+## 12. Craft against the leaders
+
+Input: the side-by-side of matching frames and sound with the named
+reference pieces, made by the viewer or a person.
+- 2: it would look out of place beside the leaders' work: flat light,
+  no depth, hollow sound, or visibly drawn rather than filmed.
+- 5: close in framing and light but behind in depth, movement, grain
+  or sound design; the gap is nameable.
+- 8: it could be published beside the leaders' work: the same level of
+  light, depth, movement and sound, with the product true.
+Not compared: not scored, and the piece is held.
+
 ## Reading the scores
 
 - Any line scored 2 or lower: the result is not accepted unless

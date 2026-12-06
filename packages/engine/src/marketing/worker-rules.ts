@@ -105,7 +105,8 @@ const FINAL = ["never-automatic", "not-owner", "unknown-class",
   "not-in-product", "policy-fault", "invalid-request",
   "payload-unreadable", "payload-changed", "payload-mismatch",
   "payload-not-carried", "payload-not-for-class", "amount-mismatch",
-  "operation-not-offered", "retries-exhausted", "idempotency-conflict"];
+  "operation-not-offered", "retries-exhausted", "idempotency-conflict",
+  "platform-answer-wrong"];
 
 /** True when a held action may be judged again: its reason can change. */
 export function marketingHoldCanChange(code: string): boolean {
@@ -118,4 +119,34 @@ export function marketingAmountMatches(
 ): boolean {
   const a = marketingFils(actionAmount), b = marketingFils(payloadAmount);
   return a !== null && b !== null && a === b;
+}
+
+const isObject = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+function same(a: unknown, b: unknown): boolean {
+  return JSON.stringify(sorted(a)) === JSON.stringify(sorted(b));
+}
+
+function sorted(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(sorted);
+  if (!isObject(v)) return v;
+  return Object.fromEntries(Object.keys(v).sort()
+    .map((k) => [k, sorted(v[k])]));
+}
+
+/** True when two campaign specifications differ only in the named
+ * fields of their common part: nothing outside `common` differs, and
+ * every other field of `common` is equal. */
+export function marketingChangedOnly(
+  before: unknown, after: unknown, named: readonly string[],
+): boolean {
+  if (!isObject(before) || !isObject(after) || !Array.isArray(named)) {
+    return false;
+  }
+  const { common: bc, ...bRest } = before;
+  const { common: ac, ...aRest } = after;
+  if (!isObject(bc) || !isObject(ac) || !same(bRest, aRest)) return false;
+  const keys = new Set([...Object.keys(bc), ...Object.keys(ac)]);
+  return [...keys].every((k) => named.includes(k) || same(bc[k], ac[k]));
 }

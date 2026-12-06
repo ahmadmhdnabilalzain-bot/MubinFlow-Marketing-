@@ -2,7 +2,10 @@
 // with the operator's table; the answer is kept on the client's profile.
 // Unsure and unreadable are kept as regulated. A change from regulated
 // to not regulated waits for the operator.
-import type { MarketingSigner } from "@payroll/contract";
+import {
+  marketingMustReleasePublic, type MarketingRegulatedAnswer,
+  type MarketingRegulatedSectors, type MarketingSigner,
+} from "@payroll/contract";
 import { marketingRegulatedFromLicence } from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse } from "../ports";
 import {
@@ -11,7 +14,10 @@ import {
 } from "./common";
 import { marketingIntakeFiles } from "./intake-attach";
 import { MarketingIntakeLicenceIn } from "./intake-input";
-import { marketingIntakeActivities } from "./intake-text";
+import {
+  marketingIntakeActivities, marketingIntakeClean,
+} from "./intake-text";
+import { marketingIntakeTable } from "./intake-table";
 import {
   MARKETING_INTAKE_ROLES, type MarketingIntakeAnswer,
   type MarketingIntakePorts, type MarketingIntakeSettings,
@@ -29,22 +35,14 @@ export type MarketingIntakeLicenceAnswer = {
   tableVersion: number | null; sectors: string[]; material: string | null;
 };
 
-async function readTable(s: MarketingIntakeSettings): Promise<unknown> {
-  try {
-    return s.table ? await s.table() : null;
-  } catch {
-    return null;
-  }
-}
-
-function judge(activities: string[], table: unknown) {
-  const v = marketingRegulatedFromLicence({ activities, table });
-  const version = (table as { version?: unknown } | null)?.version;
-  return v.ok
-    ? { verdict: v.overall, sectors: v.sectors,
-      version: typeof version === "number" ? version : null }
-    : { verdict: "unsure" as const, sectors: [] as string[],
-      version: null };
+function judge(activities: string[] | null,
+  table: MarketingRegulatedSectors | null) {
+  const version = table?.version ?? null;
+  const v = activities === null ? null
+    : marketingRegulatedFromLicence({ activities, table });
+  return v && v.ok
+    ? { verdict: v.overall, sectors: v.sectors, version }
+    : { verdict: "unsure" as const, sectors: [] as string[], version };
 }
 
 /** Reads a licence file and keeps the answer on the profile. */
@@ -68,14 +66,30 @@ export async function marketingIntakeLicence(
   if (!f || f.reason === "not-found") {
     return marketingRefuse("file-not-found", "no such file");
   }
-  const table = await readTable(s);
-  const out = f.status === "refused" ? { verdict: "unsure" as const,
-    sectors: [] as string[], version: null }
-    : judge(marketingIntakeActivities(f.text), table);
+  if (f.reason === "purpose-conflict") {
+    return marketingRefuse("purpose-conflict", f.message);
+  }
+  // The verdict rests on the whole text, never on what was cut to
+  // store; with no whole text to read it is unsure.
+  const table = await marketingIntakeTable(ports, s, i.client);
+  const out = judge(f.status === "refused" || f.whole === null ? null
+    : marketingIntakeActivities(marketingIntakeClean(f.whole)), table);
   return keepAnswer(ports, i, who.signer, f.material ?? null, out);
 }
 
 type Judged = ReturnType<typeof judge>;
+
+/** The profile's answer: what was decided, by what, and what it
+ * replaced; the operator who loosened it is named. */
+function answer(j: Judged, source: MarketingRegulatedAnswer["source"],
+  at: string, earlier: MarketingRegulatedAnswer["verdict"],
+  by: MarketingSigner): MarketingRegulatedAnswer {
+  return { verdict: j.verdict, value: j.verdict !== "not-regulated",
+    source, ...(j.version === null ? {} : { tableVersion: j.version }),
+    sectors: j.sectors, decidedAt: at, earlier,
+    ...(j.verdict === "not-regulated" && earlier !== "not-regulated"
+      ? { confirmedBy: by } : {}) };
+}
 
 async function keepAnswer(
   ports: MarketingIntakePorts,
@@ -94,6 +108,11 @@ async function keepAnswer(
       ["operator"]);
     if (c.ok) by = c.signer;
   }
+  // contract: missing. A licence verdict must name a table version; with
+  // no table stored there is none, so the cautious answer is kept as
+  // the client's own and says so.
+  const source = j.version === null ? "client-stated" as const
+    : "licence-activity" as const;
   const now = await marketingNow(ports);
   if (!now.ok) return marketingRefuse("no-clock", now.message);
   const done = await ports.store.transaction(i.client, async (tx) => {
@@ -101,21 +120,28 @@ async function keepAnswer(
     if (!p.ok) return marketingRefuse("no-profile", p.message);
     const held = p.record.regulated;
     // The cautious answer stands until the operator confirms a change.
-    if (held.value && !regulated && by.role !== "operator") {
-      return marketingOk({ applied: false });
-    }
-    if (held.value === regulated && held.source === "licence-activity") {
+    if (marketingMustReleasePublic(p.record) && !regulated
+      && by.role !== "operator") return marketingOk({ applied: false });
+    if (held.verdict === j.verdict && held.source === source
+      && held.tableVersion === j.version) {
       return marketingOk({ applied: true });
     }
+    // The audit entry first: with none, the flag does not change.
+    const au = await marketingAuditNow(ports, i.client,
+      { kind: "signer", signer: by }, "setting",
+      [material ?? marketingKeyedId("licence", i.client)], `regulated:${key}`);
+    if (au) return marketingRefuse("audit-failed", "the flag was not "
+      + "changed: " + au.message);
     const w = await tx.replace(i.client, "profile", { ...p.record,
-      regulated: { value: regulated, source: "licence-activity" } },
+      regulated: answer(j, source, now.instant, held.verdict, by) },
     p.version);
     return w.ok ? marketingOk({ applied: true })
       : marketingRefuse("store-failed", w.message);
   });
   if (!done.ok) {
-    return marketingRefuse(done.code === "no-profile" ? "no-profile"
-      : "store-failed", done.message);
+    const code = done.code === "no-profile" || done.code === "audit-failed"
+      ? done.code : "store-failed";
+    return marketingRefuse(code, done.message);
   }
   const applied = (done as { applied: boolean }).applied;
   await after(ports, i.client, base, applied, key, by, material);
@@ -134,12 +160,9 @@ async function after(
       ["confirm-not-regulated", ...about], `confirm:${key}`);
     return;
   }
-  await marketingAuditNow(ports, client, { kind: "signer", signer: by },
-    "setting", [material ?? marketingKeyedId("licence", client)],
-    `regulated:${key}`);
   if (a.verdict === "prohibited") {
-    // contract: missing. No field says paid advertising has stopped; the
-    // operator is told, and the profile holds the cautious flag.
+    // The profile now says no paid advertising may run
+    // (marketingMayAdvertise); the operator is told as well.
     await marketingTellOperator(ports, client,
       ["licence-prohibited", ...about], `prohibited:${key}`);
   }

@@ -5,7 +5,8 @@ import { z } from "zod";
 import {
   MarketingAccountState, MarketingAction, MarketingAgentRun,
   Timestamp,
-  MarketingAnalysis, MarketingArabicCheck, MarketingAttemptDecision,
+  MarketingAnalysis, MarketingArabicCheck, MarketingArabicConfirmation,
+  MarketingArabicReview, MarketingPieceTexts, MarketingAttemptDecision,
   MarketingAudienceSpec, MarketingBatch, MarketingBrandSheet,
   MarketingCampaignSpec, MarketingCapability, MarketingCharge,
   MarketingClientIntake, MarketingClientProfile, MarketingClientSettings,
@@ -13,7 +14,8 @@ import {
   MarketingCostTable, MarketingCustomerMaterial, MarketingDefaultMix,
   MarketingFlag,
   MarketingCustomer, MarketingCustomerConsent, MarketingInboxItem,
-  MarketingOperatorSettingsRecord, MarketingStoredDocument,
+  MarketingOperatorSettingsRecord, MarketingRegulatedSectors,
+  MarketingStoredDocument,
   MarketingProviderCharge, MarketingCallbackEvent,
   MarketingExpectation, MarketingMediaAsset,
   MarketingMediaJob, MarketingPeriodBudget, MarketingPiece,
@@ -24,8 +26,10 @@ import {
   MarketingScope, MarketingSpendEntry, MarketingStandingRelease,
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
   MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
-  MarketingConversation, MarketingPayloadBody, Id,
+  MarketingClassification, MarketingConversation, MarketingStoredPayload,
+  MarketingId, MarketingSigner, marketingData,
 } from "@payroll/contract";
+import { MarketingArabicLettering } from "../services/arabic-records";
 
 function def<S extends z.ZodType>(
   schema: S, key: (r: z.infer<S>) => string, createOnly = false,
@@ -33,24 +37,20 @@ function def<S extends z.ZodType>(
   return { schema, key, createOnly };
 }
 
-// contract: missing. A payload body has no id of its own: it is stored
-// under the `ref` of the action that carries it, never replaced.
-export const MarketingStoredPayload = z.strictObject({
-  client: MarketingClientId, ref: Id, body: MarketingPayloadBody,
+// contract: missing. A request the client makes in the app, kept for
+// the orchestrator to turn into a trigger. The contract's call-back
+// event has a platform and a verified signature, which a request has
+// not. Fields: the client, an id the app made, the kind (always
+// `client-request`), who asked (a client user), their words (data) and
+// when. Key: the id. Written once.
+const MarketingClientRequest = z.strictObject({
+  id: MarketingId, client: MarketingClientId,
+  kind: z.literal("client-request"),
+  by: MarketingSigner.refine((s) => s.role !== "operator",
+    { message: "a client's user asks" }),
+  wordsData: marketingData(2000), at: Timestamp,
 });
-
-// contract: missing. What was concluded when a comment or message was
-// first classified, kept so a replay is known. Fields it needs: the
-// client, the incoming event's id, whether the classification worked
-// (`ok`) or failed, the reply class (a slug), a derived key of the words
-// (never the words) and when. Key: the event.
-const MarketingClassification = z.strictObject({
-  client: MarketingClientId, event: Id, status: z.enum(["ok", "failed"]),
-  replyClass: z.string().regex(/^[a-z][a-z-]{0,39}$/),
-  textKey: z.uuid(), at: Timestamp,
-});
-export type MarketingClassification =
-  z.infer<typeof MarketingClassification>;
+export type MarketingClientRequest = z.infer<typeof MarketingClientRequest>;
 
 /** Each collection: its schema and its key. */
 export const MARKETING_COLLECTIONS = {
@@ -80,6 +80,7 @@ export const MARKETING_COLLECTIONS = {
   "queue-item": def(MarketingQueueItem, (r) => r.id),
   flag: def(MarketingFlag, (r) => r.id, true),
   classification: def(MarketingClassification, (r) => r.event, true),
+  "client-request": def(MarketingClientRequest, (r) => r.id, true),
   release: def(MarketingRelease, (r) => r.id),
   batch: def(MarketingBatch, (r) => r.id),
   "standing-release": def(MarketingStandingRelease, (r) => r.id),
@@ -103,15 +104,26 @@ export const MARKETING_COLLECTIONS = {
   "customer-material": def(MarketingCustomerMaterial, (r) => r.id),
   analysis: def(MarketingAnalysis, (r) => r.id),
   "arabic-check": def(MarketingArabicCheck, (r) => r.id, true),
+  "arabic-review": def(MarketingArabicReview, (r) => r.id),
+  "piece-texts": def(MarketingPieceTexts,
+    (r) => `${r.piece}/${r.version}`, true),
+  "arabic-confirmation": def(MarketingArabicConfirmation,
+    (r) => `${r.piece}/${r.fileHash}`, true),
+  "arabic-lettering": def(MarketingArabicLettering,
+    (r) => r.asset, true),
   "operator-settings": def(MarketingOperatorSettingsRecord,
     (r) => String(r.version)),
+  // The operator's table, like the cost table: no client field, so one
+  // copy is held under each client; a change is a new version.
+  "regulated-sectors": def(MarketingRegulatedSectors,
+    (r) => String(r.version), true),
   inbox: def(MarketingInboxItem, (r) => r.id),
   customer: def(MarketingCustomer, (r) => r.id),
   "customer-consent": def(MarketingCustomerConsent,
     (r) => `${r.customer}/${r.consent}`),
   "provider-charge": def(MarketingProviderCharge, (r) => r.providerRef),
   "callback-event": def(MarketingCallbackEvent, (r) => r.id, true),
-  payload: def(MarketingStoredPayload, (r) => r.ref, true),
+  payload: def(MarketingStoredPayload, (r) => r.ref.ref, true),
   conversation: def(MarketingConversation, (r) => r.id),
   document: def(MarketingStoredDocument, (r) =>
     `${r.envelope.artifact}/${r.envelope.version}`),

@@ -1,0 +1,100 @@
+// The host side of the eight tools. It knows the calling agent, the
+// client and the task from the run, never from the input; it parses
+// the input at the door, asks the engine and writes through the Store.
+import {
+  MARKETING_TOOLS, MarketingAgentId, MarketingTask,
+  marketingLooksLikeCardNumber, type MarketingToolName,
+} from "@payroll/contract";
+import { z } from "zod";
+import type { MarketingToolHost } from "../ports";
+import { marketingRefuse } from "../ports";
+import type { MarketingFlagger } from "./flagger";
+import {
+  marketingToolDecide, marketingToolRead, marketingToolReview,
+  marketingToolSubmit,
+} from "./toolhost-docs";
+import {
+  marketingToolEscalate, marketingToolPlatform, marketingToolTask,
+} from "./toolhost-misc";
+import { marketingToolRelease } from "./toolhost-release";
+import {
+  marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
+  type MarketingToolOptions, type MarketingToolPorts,
+  type MarketingToolRun,
+} from "./toolhost-types";
+
+export * from "./toolhost-types";
+
+const Run = z.object({ client: z.string().min(1), agent: MarketingAgentId,
+  task: MarketingTask, step: z.object({ kind: z.string(),
+    artifact: z.string(), version: z.number().int().min(1),
+    by: z.string() }).passthrough() });
+
+const TOOLS: Record<MarketingToolName,
+  (env: MarketingToolEnv, input: never) => Promise<MarketingToolAnswer>> = {
+  artifact_read: marketingToolRead, artifact_submit: marketingToolSubmit,
+  review_record: marketingToolReview, signoff_decide: marketingToolDecide,
+  release_request: marketingToolRelease, task_update: marketingToolTask,
+  escalate: marketingToolEscalate, platform_read: marketingToolPlatform,
+};
+
+/** True when any string anywhere in the value could be a card number. */
+function holdsCard(v: unknown, depth = 0): boolean {
+  if (depth > 40) return true;
+  if (typeof v === "string") return marketingLooksLikeCardNumber(v);
+  if (Array.isArray(v)) return v.some((x) => holdsCard(x, depth + 1));
+  if (v !== null && typeof v === "object") {
+    return Object.entries(v).some(([k, x]) => marketingLooksLikeCardNumber(k)
+      || holdsCard(x, depth + 1));
+  }
+  return false;
+}
+
+async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
+  Promise<MarketingToolAnswer> {
+  if (typeof name !== "string" || !Object.hasOwn(MARKETING_TOOLS, name)) {
+    return marketingRefuse("unknown-tool", "no such tool");
+  }
+  const tool = name as MarketingToolName;
+  let copy: unknown;
+  try { copy = structuredClone(raw); } catch {
+    return marketingToolNo("bad-input", "the input cannot be read",
+      "invalid-input");
+  }
+  const p = MARKETING_TOOLS[tool].input.safeParse(copy);
+  if (!p.success || holdsCard(p.data)) {
+    return marketingToolNo("bad-input", p.success
+      ? "a value could be a card number" : "the input is not in its shape",
+    "invalid-input");
+  }
+  return TOOLS[tool](env, p.data as never);
+}
+
+/** Makes the tool host over the ports it needs; `forRun` gives the
+ * host of one run, fixed to its agent, client and task. */
+export function marketingToolHost(ports: MarketingToolPorts,
+  flagger: Pick<MarketingFlagger, "flagAction">,
+  opts: MarketingToolOptions) {
+  return {
+    /** The tools of one run. A run that is not whole is refused. */
+    forRun(run: MarketingToolRun): MarketingToolHost {
+      const ok = Run.safeParse(run);
+      const same = ok.success && run.task.client === run.client
+        && run.task.agent === run.agent;
+      return { call: async (name, input) => {
+        if (!same) return marketingToolNo("not-your-task",
+          "the run is not whole", "unavailable");
+        try {
+          return await door({ ports, flagger, opts, run }, name, input);
+        } catch {
+          return marketingToolNo("internal", "the tool failed; nothing "
+            + "was kept", "unavailable");
+        }
+      } };
+    },
+  };
+}
+
+/** The tool host as made. */
+export type MarketingToolHostFactory =
+  ReturnType<typeof marketingToolHost>;

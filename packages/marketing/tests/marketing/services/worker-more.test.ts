@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { marketingPayloadHash } from "@payroll/contract";
 import { fx, uid } from "../kit";
 import {
-  DUE, publicPost, release, setBudget, standing, stored, workerHost,
+  DUE, madeCampaign, publicPost, release, setBudget, standing, stored,
+  workerHost,
   type WorkerHost,
 } from "./worker-kit";
 
@@ -14,26 +15,21 @@ const run = (h: WorkerHost) => h.worker.runClient({ client: h.client });
 async function put(h: WorkerHost, n: number, type: string, body: any,
   action: object, hash?: string) {
   const ref = uid(n + 200);
-  const r = await h.s.create(h.client, "payload",
-    { client: h.client, ref, body });
+  const real = marketingPayloadHash(type, body);
+  const r = await h.s.create(h.client, "payload", { client: h.client,
+    ref: { type, ref, hash: real }, body });
   if (!r.ok) throw new Error(r.message);
   const a = fx("action", h.client, { id: uid(n),
     idempotencyKey: `key-more-${n}`, dueAt: DUE,
-    payload: { type, ref, hash: hash ?? marketingPayloadHash(type, body) },
+    payload: { type, ref, hash: hash ?? real },
     allowedBy: { by: "person", release: uid(900) }, ...action });
   await h.s.create(h.client, "action", a);
   return a;
 }
 
-/** A campaign the platform made, stored with its spec. */
+/** A campaign the worker made from a released create action. */
 async function campaign(h: WorkerHost) {
-  const spec = fx("campaign-spec", h.client, { id: uid(30) });
-  await h.s.create(h.client, "campaign-spec", spec);
-  const made = await h.host.ports.connector.createCampaign(
-    h.host.capabilities.worker, h.client,
-    { idempotencyKey: "key-seed-camp", spec }) as any;
-  await h.s.create(h.client, "platform-campaign", made.campaign);
-  return made.campaign;
+  return (await madeCampaign(h)).campaign;
 }
 
 async function conversation(h: WorkerHost) {
@@ -80,6 +76,9 @@ describe("take a post down", () => {
 describe("reply and moderate", () => {
   const reply = async (h: WorkerHost, more = {}, words = "Thank you!") => {
     const conv = await conversation(h);
+    const g = await h.s.get(h.client, "settings", h.client) as any;
+    await h.s.replace(h.client, "settings", { ...g.record,
+      replies: "agents" }, g.version);
     const body = { type: "reply", conversation: conv.id, words,
       replyClass: "faq" };
     const a = await put(h, 1, "reply", body, {
@@ -162,9 +161,10 @@ describe("change a campaign, never its total", () => {
     const h = await workerHost();
     const c = await campaign(h);
     const ref = uid(201);
+    const body = { type: "update-campaign", campaign: c.id,
+      changes: { total: "9000.00" } };
     const r = await h.s.create(h.client, "payload", { client: h.client,
-      ref, body: { type: "update-campaign", campaign: c.id,
-        changes: { total: "9000.00" } } });
+      ref: { type: "update-campaign", ref, hash: "a".repeat(64) }, body });
     expect(r.ok).toBe(false);
   });
   it("refuses a change that would pass the total", async () => {
