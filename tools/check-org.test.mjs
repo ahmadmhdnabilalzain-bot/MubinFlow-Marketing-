@@ -20,16 +20,19 @@ const art = (o = {}) => ({
   approval: { by: 'boss', when: 'major' }, ...o,
 });
 const LIFE = {
-  artifacts: { plan: { needs: [], cadence: 'once' } },
-  order: { onboarding: ['plan'], planning: [] },
+  onboarding: { order: ['plan'], artifacts: { plan: { needs: [],
+    cadence: 'once', clientApproval: 'none' } } },
+  planning: { order: [], artifacts: {} },
 };
 const POLICY = {
-  default: 1,
-  classes: [{ id: 'draft', what: 'draft', owner: 'worker',
-    kind: 'internal', level0: 'alone', level1: 'alone', level2: 'alone',
-    standing: null, safeStop: false, from: ['skills/x/SKILL.md'] }],
-  standingReleases: [],
-  never: [{ id: 'no-price', what: 'a price', from: ['skills/x/SKILL.md'] }],
+  boss: { agent: 'boss', classes: [] },
+  worker: { agent: 'worker', classes: [{ id: 'draft', what: 'draft',
+    owner: 'worker', kind: 'internal', level0: 'alone', level1: 'alone',
+    level2: 'alone', standing: null, from: ['skills/x/SKILL.md'] }] },
+  all: { agent: 'all', classes: [] },
+  standing: { default: 1, standingReleases: [] },
+  never: { never: [{ id: 'no-price', what: 'a price',
+    from: ['skills/x/SKILL.md'] }] },
 };
 const PACKS = { worker: { templates: ['plan'] }, boss: { templates: [] } };
 
@@ -47,8 +50,12 @@ function run(fn = () => {}) {
   put('org/org.json', JSON.stringify(s.org));
   put('org/artifacts.json', JSON.stringify({ artifacts: s.arts }));
   put('org/packs.json', JSON.stringify({ packs: s.packs }));
-  put('org/lifecycle.json', JSON.stringify(s.life));
-  put('org/release-policy.json', JSON.stringify(s.policy));
+  for (const [k, v] of Object.entries(s.life)) {
+    put(`org/lifecycle/${k}.json`, JSON.stringify(v));
+  }
+  for (const [k, v] of Object.entries(s.policy)) {
+    put(`org/release-policy/${k}.json`, JSON.stringify(v));
+  }
   put('skills/x/SKILL.md', '# x\n');
   for (const f of s.files) put(f, 'x\n');
   const out = spawnSync(process.execPath, [CLI, '--root', root],
@@ -115,7 +122,10 @@ test('unknown stage fails', () => {
 test('a support stage is accepted', () => {
   const out = run((s) => {
     s.arts[0].stage = 'planning';
-    s.life.order = { onboarding: [], planning: ['plan'] };
+    s.life = {
+      onboarding: { order: [], artifacts: {} },
+      planning: { order: ['plan'], artifacts: LIFE.onboarding.artifacts },
+    };
   });
   assert.equal(out.status, 0, out.stdout);
 });
@@ -154,22 +164,51 @@ test('a reserved file name under skills fails', () => {
 });
 
 test('a lifecycle that lacks an artifact fails', () => {
-  fails((s) => { s.life.artifacts = {}; }, 'artifact plan: no entry');
+  fails((s) => { s.life.onboarding.artifacts = {}; },
+    'artifact plan: no entry');
 });
 
 test('a lifecycle order that omits an artifact fails', () => {
-  fails((s) => { s.life.order.onboarding = []; }, '"plan" is missing');
+  fails((s) => { s.life.onboarding.order = []; },
+    '"plan" is missing');
 });
 
 test('a release class with an unknown owner fails', () => {
-  fails((s) => { s.policy.classes[0].owner = 'ghost'; },
+  fails((s) => { s.policy.worker.classes[0].owner = 'ghost'; },
     'owner "ghost"');
 });
 
 test('a standing release based on an unknown artifact fails', () => {
   fails((s) => {
-    s.policy.standingReleases.push({ id: 'cal', name: 'Cal',
+    s.policy.standing.standingReleases.push({ id: 'cal', name: 'Cal',
       owner: 'worker', basedOn: 'ghost', mustState: ['limits'],
       fromLevel: 1 });
   }, 'basedOn "ghost"');
+});
+
+test('a stage without a lifecycle file fails', () => {
+  fails((s) => { delete s.life.planning; }, 'lifecycle/planning.json');
+});
+
+test('an agent without a release-policy file fails', () => {
+  fails((s) => { delete s.policy.boss; }, 'release-policy/boss.json');
+});
+
+test('a class in the wrong agent file fails', () => {
+  fails((s) => {
+    s.policy.boss.classes.push({ ...s.policy.worker.classes[0] });
+  }, 'class draft owner is worker');
+});
+
+test('a class id twice across files fails', () => {
+  fails((s) => {
+    s.policy.boss.classes.push({ ...s.policy.worker.classes[0],
+      owner: 'boss' });
+  }, 'duplicate id');
+});
+
+test('an artifact in two stage files fails', () => {
+  fails((s) => {
+    s.life.planning = { order: ['plan'], artifacts: LIFE.onboarding.artifacts };
+  }, 'artifact plan is twice');
 });

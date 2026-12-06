@@ -1,0 +1,61 @@
+{
+  "note": "Release classes by owner; rules: hand-offs.md s1, s2.",
+  "agent": "seo-specialist",
+  "classes": [
+    {
+      "id": "edit-live-site-for-seo",
+      "what": "Edit a live site for SEO",
+      "owner": "seo-specialist",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/seo-specialist/SKILL.md"]
+    },
+    {
+      "id": "seo-outreach-and-link-work",
+      "what": "Outreach and link work",
+      "owner": "seo-specialist",
+      "kind": "sent-to-people",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/seo-specialist/SKILL.md"]
+    },
+    {
+      "id": "edit-business-profile",
+      "what": "Edit a Business Profile",
+      "owner": "seo-specialist",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/seo-specialist/SKILL.md"]
+    },
+    {
+      "id": "send-ranking-report-to-client",
+      "what": "Send the ranking report to the client",
+      "owner": "seo-specialist",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/seo-specialist/SKILL.md"]
+    },
+    {
+      "id": "change-strategy-or-roadmap",
+      "what": "Change the strategy or the roadmap",
+      "owner": "seo-specialist",
+      "kind": "internal",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/seo-specialist/SKILL.md"]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "note": "Release classes by owner; rules: hand-offs.md s1, s2.",
+  "agent": "crm-email-specialist",
+  "classes": [
+    {
+      "id": "build-flows-and-segments-in-draft",
+      "what": "Build and test sequences and segments, score and route leads",
+      "owner": "crm-email-specialist",
+      "kind": "internal",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "from": ["skills/crm-email-specialist/SKILL.md"]
+    },
+    {
+      "id": "pause-own-email-sends",
+      "what": "Pause own live sends when a stop rule trips",
+      "owner": "crm-email-specialist",
+      "kind": "protective",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "from": ["skills/crm-email-specialist/SKILL.md"]
+    },
+    {
+      "id": "process-unsubscribes-and-suppression",
+      "what": "Honour an unsubscribe or do-not-contact request at once",
+      "owner": "crm-email-specialist",
+      "kind": "protective",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "from": [
+        "skills/crm-email-specialist/SKILL.md",
+        "docs/standards/hand-offs.md"
+      ]
+    },
+    {
+      "id": "send-in-approved-flow",
+      "what": "Send and trigger inside an approved flow",
+      "owner": "crm-email-specialist",
+      "kind": "sent-to-people",
+      "level0": "person",
+      "level1": "standing",
+      "level2": "standing",
+      "standing": "approved-message-flow",
+      "from": ["skills/crm-email-specialist/SKILL.md"]
+    },
+    {
+      "id": "send-one-off-campaign",
+      "what": "Send a one-off email campaign",
+      "owner": "crm-email-specialist",
+      "kind": "sent-to-people",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/crm-email-specialist/SKILL.md"]
+    },
+    {
+      "id": "go-live-flow",
+      "what": "Take a flow live",
+      "owner": "crm-email-specialist",
+      "kind": "live-change",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/crm-email-specialist/SKILL.md"]
+    },
+    {
+      "id": "use-segment-for-send-or-ad-upload",
+      "what": "Use a segment for a send or upload",
+      "owner": "crm-email-specialist",
+      "kind": "sent-to-people",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/crm-email-specialist/SKILL.md"]
+    },
+    {
+      "id": "send-above-release-gate",
+      "what": "Any send above the release gate",
+      "owner": "crm-email-specialist",
+      "kind": "sent-to-people",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/crm-email-specialist/SKILL.md"]
+    },
+    {
+      "id": "restart-email-sends",
+      "what": "Restart sends after a stop",
+      "owner": "crm-email-specialist",
+      "kind": "sent-to-people",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/crm-email-specialist/SKILL.md"]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ const ARTS = new Set(['plan']);
 const cls = (o = {}) => ({
   id: 'draft-work', what: 'draft', owner: 'worker', kind: 'internal',
   level0: 'alone', level1: 'alone', level2: 'alone', standing: null,
-  safeStop: false, from: ['x.md'], ...o,
+  from: ['x.md'], ...o,
 });
 const good = () => ({
   default: 1,
@@ -128,8 +128,17 @@ test('a standing level before the release starts fails', () => {
   }), 'standing release "calendar" starts at level 2');
 });
 
-test('safeStop must be a boolean', () => {
-  has(run((r) => { r.classes[0].safeStop = 'yes'; }), 'safeStop');
+test('a protective class must be alone at every level', () => {
+  has(run((r) => {
+    r.classes = [cls({ id: 'stop', kind: 'protective', level1: 'person' })];
+  }), 'protective is level1 "person"');
+  assert.deepEqual(run((r) => {
+    r.classes = [cls({ id: 'stop', kind: 'protective' })];
+  }), []);
+});
+
+test('owner "all" is accepted', () => {
+  assert.deepEqual(run((r) => { r.classes[0].owner = 'all'; }), []);
 });
 
 test('the default level must be 0, 1 or 2', () => {

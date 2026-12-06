@@ -1,0 +1,98 @@
+{
+  "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
+  "stage": "production",
+  "order": [
+    "brand-guidelines",
+    "creative-brief",
+    "creative-direction",
+    "copy-deliverable",
+    "design-deliverable",
+    "review-decision",
+    "content-calendar",
+    "video-brief"
+  ],
+  "artifacts": {
+    "brand-guidelines": {
+      "needs": [
+        { "artifact": "marketing-strategy", "status": "signed-off" },
+        { "artifact": "research-dossier", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "always",
+      "feeds": ["copy-deliverable"]
+    },
+    "creative-brief": {
+      "needs": [
+        { "artifact": "marketing-strategy", "status": "signed-off" },
+        { "artifact": "content-pillars", "status": "signed-off" },
+        { "artifact": "work-request", "status": "draft" },
+        { "artifact": "research-dossier", "status": "signed-off" }
+      ],
+      "cadence": "per-campaign",
+      "clientApproval": "none"
+    },
+    "creative-direction": {
+      "needs": [
+        { "artifact": "creative-brief", "status": "draft" },
+        { "artifact": "marketing-strategy", "status": "signed-off" },
+        { "artifact": "content-pillars", "status": "signed-off" },
+        { "artifact": "research-dossier", "status": "signed-off" }
+      ],
+      "cadence": "per-campaign",
+      "clientApproval": "always"
+    },
+    "copy-deliverable": {
+      "needs": [
+        { "artifact": "creative-brief", "status": "draft" },
+        { "artifact": "creative-direction", "status": "signed-off" }
+      ],
+      "cadence": "per-campaign",
+      "clientApproval": "unless-standing",
+      "feeds": [
+        "content-calendar",
+        "keyword-map",
+        "landing-page-spec",
+        "lifecycle-map",
+        "research-dossier",
+        "content-pillars",
+        "brand-guidelines",
+        "video-brief",
+        "paid-media-plan"
+      ]
+    },
+    "design-deliverable": {
+      "needs": [
+        { "artifact": "creative-brief", "status": "draft" },
+        { "artifact": "creative-direction", "status": "signed-off" },
+        { "artifact": "brand-guidelines", "status": "signed-off" },
+        { "artifact": "copy-deliverable", "status": "signed-off" }
+      ],
+      "cadence": "per-campaign",
+      "clientApproval": "unless-standing",
+      "feeds": ["video-brief"]
+    },
+    "review-decision": {
+      "needs": [],
+      "cadence": "on-event",
+      "clientApproval": "none"
+    },
+    "content-calendar": {
+      "needs": [
+        { "artifact": "content-pillars", "status": "signed-off" },
+        { "artifact": "marketing-strategy", "status": "signed-off" }
+      ],
+      "cadence": "monthly",
+      "clientApproval": "always",
+      "feeds": ["social-report"]
+    },
+    "video-brief": {
+      "needs": [
+        { "artifact": "content-calendar", "status": "signed-off" },
+        { "artifact": "content-pillars", "status": "signed-off" },
+        { "artifact": "brand-guidelines", "status": "signed-off" }
+      ],
+      "cadence": "monthly",
+      "clientApproval": "none"
+    }
+  }
+}

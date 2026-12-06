@@ -1,0 +1,190 @@
+{
+  "note": "Standing releases; the owner holds each one.",
+  "default": 1,
+  "standingReleases": [
+    {
+      "id": "released-content-calendar",
+      "name": "Released content calendar",
+      "owner": "social-media-manager",
+      "basedOn": "content-calendar",
+      "mustState": ["platforms", "slots", "limits", "owner", "end date"],
+      "fromLevel": 1
+    },
+    {
+      "id": "approved-message-flow",
+      "name": "Approved message flow",
+      "owner": "crm-email-specialist",
+      "basedOn": "lifecycle-map",
+      "mustState": [
+        "audience",
+        "trigger",
+        "hours",
+        "frequency cap",
+        "stop rules",
+        "owner",
+        "end date"
+      ],
+      "fromLevel": 1
+    },
+    {
+      "id": "onboarding-message-flow",
+      "name": "Onboarding message flow",
+      "owner": "client-onboarding",
+      "basedOn": "onboarding-pack",
+      "mustState": [
+        "wording",
+        "send times",
+        "named recipients",
+        "owner",
+        "end date"
+      ],
+      "fromLevel": 1
+    },
+    {
+      "id": "reply-rules",
+      "name": "Reply rules",
+      "owner": "social-media-manager",
+      "basedOn": "community-rules",
+      "mustState": [
+        "reply classes",
+        "platforms",
+        "limits",
+        "owner",
+        "end date"
+      ],
+      "fromLevel": 2
+    },
+    {
+      "id": "budget-and-bid-limits",
+      "name": "Budget and bid limits",
+      "owner": "ppc-specialist",
+      "basedOn": "budget-allocation",
+      "mustState": [
+        "budget limits",
+        "bid limits",
+        "test reserve",
+        "platforms",
+        "owner",
+        "end date"
+      ],
+      "fromLevel": 2
+    },
+    {
+      "id": "budget-move-limits",
+      "name": "Budget move limits",
+      "owner": "performance-lead",
+      "basedOn": "budget-allocation",
+      "mustState": ["channels", "step size", "envelope", "owner", "end date"],
+      "fromLevel": 2
+    },
+    {
+      "id": "maintenance-mandate",
+      "name": "Maintenance mandate for a site",
+      "owner": "web-developer",
+      "basedOn": null,
+      "mustState": ["sites", "listed fixes", "limits", "owner", "end date"],
+      "fromLevel": 2
+    },
+    {
+      "id": "routine-client-updates",
+      "name": "Routine client updates",
+      "owner": "account-manager",
+      "basedOn": "client-update",
+      "mustState": ["documents", "recipients", "frequency", "end date"],
+      "fromLevel": 2
+    },
+    {
+      "id": "freelancer-roster",
+      "name": "Freelancer roster",
+      "owner": "operations-manager",
+      "basedOn": null,
+      "mustState": [
+        "named freelancers",
+        "rate",
+        "monthly hour limit",
+        "end date"
+      ],
+      "fromLevel": 2
+    },
+    {
+      "id": "test-programme",
+      "name": "Test programme",
+      "owner": "cro-specialist",
+      "basedOn": "experiment-plan",
+      "mustState": [
+        "named pages",
+        "traffic share",
+        "guardrails",
+        "owner",
+        "end date"
+      ],
+      "fromLevel": 2
+    },
+    {
+      "id": "research-pull-rules",
+      "name": "Research pull rules",
+      "owner": "marketing-strategist",
+      "basedOn": null,
+      "mustState": ["named pulls", "sources", "owner", "end date"],
+      "fromLevel": 2
+    },
+    {
+      "id": "ops-queue-rules",
+      "name": "Queue and WIP rules",
+      "owner": "operations-manager",
+      "basedOn": null,
+      "mustState": [
+        "WIP caps",
+        "queue rules",
+        "extra checks",
+        "owner",
+        "end date"
+      ],
+      "fromLevel": 2
+    },
+    {
+      "id": "client-reminder-templates",
+      "name": "Reminder and invitation templates",
+      "owner": "account-manager",
+      "basedOn": null,
+      "mustState": [
+        "signed wording",
+        "recipients",
+        "limits",
+        "owner",
+        "end date"
+      ],
+      "fromLevel": 2
+    },
+    {
+      "id": "invoice-chase-release",
+      "name": "Invoice chase ladder",
+      "owner": "managing-director",
+      "basedOn": null,
+      "mustState": [
+        "ladder to day 15",
+        "wording",
+        "recipients",
+        "owner",
+        "end date"
+      ],
+      "fromLevel": 2
+    },
+    {
+      "id": "owner-scorecard-release",
+      "name": "Monthly scorecard to the owner",
+      "owner": "managing-director",
+      "basedOn": "agency-scorecard",
+      "mustState": ["recipient", "schedule", "owner", "end date"],
+      "fromLevel": 2
+    },
+    {
+      "id": "template-reexport-rules",
+      "name": "Template re-export rules",
+      "owner": "graphic-designer",
+      "basedOn": null,
+      "mustState": ["templates", "sizes", "languages", "owner", "end date"],
+      "fromLevel": 2
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "note": "Release classes by owner; rules: hand-offs.md s1, s2.",
+  "agent": "managing-director",
+  "classes": [
+    {
+      "id": "approve-major-strategy",
+      "what": "Approve a major strategy",
+      "owner": "managing-director",
+      "kind": "internal",
+      "level0": "alone",
+      "level1": "alone",
+      "level2": "alone",
+      "standing": null,
+      "from": ["skills/managing-director/SKILL.md"]
+    },
+    {
+      "id": "send-escalation-reply",
+      "what": "Send a reply to an escalation",
+      "owner": "managing-director",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": [
+        "skills/managing-director/SKILL.md",
+        "skills/account-manager/SKILL.md"
+      ]
+    },
+    {
+      "id": "send-proposal-price-or-contract-term",
+      "what": "Send a proposal, price, discount or contract term",
+      "owner": "managing-director",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/managing-director/SKILL.md"]
+    },
+    {
+      "id": "send-invoice-reminder",
+      "what": "Invoice reminder on the chase ladder to day 15",
+      "owner": "managing-director",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "invoice-chase-release",
+      "from": ["skills/managing-director/SKILL.md"]
+    },
+    {
+      "id": "send-monthly-scorecard-to-owner",
+      "what": "Send the monthly scorecard to the owner",
+      "owner": "managing-director",
+      "kind": "internal",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "owner-scorecard-release",
+      "from": ["skills/managing-director/SKILL.md"]
+    },
+    {
+      "id": "spend-above-client-budget",
+      "what": "Spend above a client's budget",
+      "owner": "managing-director",
+      "kind": "paid",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/managing-director/SKILL.md"]
+    },
+    {
+      "id": "issue-partner-or-press-statement",
+      "what": "Partner or press statement",
+      "owner": "managing-director",
+      "kind": "public",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/managing-director/SKILL.md"]
+    }
+  ]
+}

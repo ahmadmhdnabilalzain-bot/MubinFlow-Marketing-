@@ -4,6 +4,8 @@ export const STATUSES = ['draft', 'signed-off', 'released'];
 export const CADENCES = ['once', 'per-campaign', 'weekly', 'monthly',
   'quarterly', 'on-event'];
 
+export const APPROVALS = ['always', 'unless-standing', 'none'];
+
 const list = (v) => (Array.isArray(v) ? v : []);
 
 function needProblems(at, key, needs, ids) {
@@ -15,6 +17,9 @@ function needProblems(at, key, needs, ids) {
     if (!STATUSES.includes(n.status)) {
       out.push(`${at} ${key} status "${n.status}" is not allowed`);
     }
+    if (n.clientApproved !== undefined && n.clientApproved !== true) {
+      out.push(`${at} ${key} clientApproved is not true`);
+    }
   }
   return out;
 }
@@ -25,6 +30,12 @@ function entryProblems(id, e, ids) {
   out.push(...needProblems(at, 'needsV2', e.needsV2, ids));
   if (!CADENCES.includes(e.cadence)) {
     out.push(`${at}: cadence "${e.cadence}" is not allowed`);
+  }
+  if (!APPROVALS.includes(e.clientApproval)) {
+    out.push(`${at}: clientApproval "${e.clientApproval}" is not allowed`);
+  }
+  for (const f of list(e.feeds).filter((x) => !ids.has(x))) {
+    out.push(`${at}: feeds "${f}" is not an artifact`);
   }
   return out;
 }

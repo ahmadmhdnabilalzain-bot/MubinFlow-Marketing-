@@ -1,0 +1,55 @@
+{
+  "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
+  "stage": "planning",
+  "order": [
+    "project-plan",
+    "task-log",
+    "status-report",
+    "work-request",
+    "change-order"
+  ],
+  "artifacts": {
+    "project-plan": {
+      "needs": [
+        { "artifact": "roadmap-90d", "status": "signed-off" },
+        {
+          "artifact": "marketing-strategy",
+          "status": "signed-off",
+          "clientApproved": true
+        },
+        { "artifact": "client-brief", "status": "signed-off" },
+        { "artifact": "onboarding-pack", "status": "signed-off" },
+        { "artifact": "resource-confirmation", "status": "draft" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none"
+    },
+    "task-log": { "needs": [], "cadence": "weekly", "clientApproval": "none" },
+    "status-report": {
+      "needs": [
+        { "artifact": "project-plan", "status": "signed-off" },
+        { "artifact": "task-log", "status": "draft" }
+      ],
+      "cadence": "weekly",
+      "clientApproval": "none"
+    },
+    "work-request": {
+      "needs": [
+        { "artifact": "client-brief", "status": "signed-off" },
+        { "artifact": "proposal", "status": "draft" },
+        { "artifact": "roadmap-90d", "status": "signed-off" }
+      ],
+      "cadence": "on-event",
+      "clientApproval": "none"
+    },
+    "change-order": {
+      "needs": [
+        { "artifact": "proposal", "status": "draft" },
+        { "artifact": "roadmap-90d", "status": "signed-off" },
+        { "artifact": "work-request", "status": "draft" }
+      ],
+      "cadence": "on-event",
+      "clientApproval": "always"
+    }
+  }
+}

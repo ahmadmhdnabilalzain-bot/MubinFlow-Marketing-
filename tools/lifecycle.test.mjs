@@ -9,7 +9,7 @@ const ARTS = [
   { id: 'c', stage: 's2' },
 ];
 const entry = (needs = [], more = {}) =>
-  ({ needs, cadence: 'once', ...more });
+  ({ needs, cadence: 'once', clientApproval: 'none', ...more });
 const need = (artifact, status = 'draft') => ({ artifact, status });
 const good = () => ({
   artifacts: { a: entry(), b: entry([need('a')]),
@@ -81,4 +81,27 @@ test('an order before a need in the same stage fails', () => {
 
 test('a stage without an order fails', () => {
   has(run((l) => { delete l.order.s2; }), 'stage s2: no order');
+});
+
+test('clientApproval outside the list fails', () => {
+  has(run((l) => { l.artifacts.a.clientApproval = 'maybe'; }),
+    'clientApproval "maybe"');
+});
+
+test('feeds with an unknown artifact fails', () => {
+  has(run((l) => { l.artifacts.a.feeds = ['ghost']; }),
+    'feeds "ghost"');
+});
+
+test('feeds do not make a cycle', () => {
+  assert.deepEqual(run((l) => { l.artifacts.a.feeds = ['c']; }), []);
+});
+
+test('clientApproved must be true when present', () => {
+  has(run((l) => {
+    l.artifacts.b.needs = [{ ...need('a'), clientApproved: false }];
+  }), 'clientApproved is not true');
+  assert.deepEqual(run((l) => {
+    l.artifacts.b.needs = [{ ...need('a'), clientApproved: true }];
+  }), []);
 });

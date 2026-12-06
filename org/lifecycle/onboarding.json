@@ -1,0 +1,42 @@
+{
+  "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
+  "stage": "onboarding",
+  "order": [
+    "proposal",
+    "client-brief",
+    "access-checklist",
+    "onboarding-pack",
+    "resource-confirmation"
+  ],
+  "artifacts": {
+    "proposal": { "needs": [], "cadence": "once", "clientApproval": "always" },
+    "client-brief": {
+      "needs": [{ "artifact": "proposal", "status": "draft" }],
+      "cadence": "once",
+      "clientApproval": "always"
+    },
+    "access-checklist": {
+      "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
+      "cadence": "once",
+      "clientApproval": "none"
+    },
+    "onboarding-pack": {
+      "needs": [
+        { "artifact": "client-brief", "status": "signed-off" },
+        { "artifact": "access-checklist", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none"
+    },
+    "resource-confirmation": {
+      "needs": [
+        { "artifact": "proposal", "status": "draft" },
+        { "artifact": "client-brief", "status": "signed-off" },
+        { "artifact": "access-checklist", "status": "signed-off" },
+        { "artifact": "onboarding-pack", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none"
+    }
+  }
+}

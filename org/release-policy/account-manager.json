@@ -1,0 +1,109 @@
+{
+  "note": "Release classes by owner; rules: hand-offs.md s1, s2.",
+  "agent": "account-manager",
+  "classes": [
+    {
+      "id": "move-client-date-or-scope",
+      "what": "Move a date or scope the client holds",
+      "owner": "account-manager",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": [
+        "skills/account-manager/SKILL.md",
+        "skills/project-manager/SKILL.md",
+        "skills/operations-manager/SKILL.md"
+      ]
+    },
+    {
+      "id": "send-client-update",
+      "what": "Send a routine client update or status report",
+      "owner": "account-manager",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "routine-client-updates",
+      "from": [
+        "skills/account-manager/SKILL.md",
+        "skills/project-manager/SKILL.md",
+        "skills/marketing-analyst/SKILL.md"
+      ]
+    },
+    {
+      "id": "send-report-cover-note",
+      "what": "Send a report cover note to the client",
+      "owner": "account-manager",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/account-manager/SKILL.md"]
+    },
+    {
+      "id": "reply-to-client-feedback",
+      "what": "Reply to client feedback",
+      "owner": "account-manager",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/account-manager/SKILL.md"]
+    },
+    {
+      "id": "send-change-order-to-client",
+      "what": "Send a change order to the client",
+      "owner": "account-manager",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": [
+        "skills/account-manager/SKILL.md",
+        "skills/managing-director/SKILL.md"
+      ]
+    },
+    {
+      "id": "present-to-client",
+      "what": "Present to the client",
+      "owner": "account-manager",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/account-manager/SKILL.md"]
+    },
+    {
+      "id": "send-strategy-to-client",
+      "what": "Send the signed-off strategy or content plan to the client",
+      "owner": "account-manager",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": [
+        "skills/account-manager/SKILL.md",
+        "skills/managing-director/SKILL.md",
+        "skills/marketing-strategist/SKILL.md"
+      ]
+    },
+    {
+      "id": "send-reminder-or-invitation-from-signed-template",
+      "what": "Approver reminder or meeting invitation from a template",
+      "owner": "account-manager",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "client-reminder-templates",
+      "from": ["skills/account-manager/SKILL.md"]
+    }
+  ]
+}

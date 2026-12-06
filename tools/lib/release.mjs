@@ -4,8 +4,9 @@ import path from 'node:path';
 import { KEBAB } from './util.mjs';
 
 export const KINDS = ['public', 'paid', 'sent-to-people', 'live-change',
-  'sent-to-client', 'internal'];
-export const OUTWARD = KINDS.filter((k) => k !== 'internal');
+  'sent-to-client', 'internal', 'protective'];
+export const OUTWARD = KINDS.filter((k) => k !== 'internal'
+  && k !== 'protective');
 const LEVELS = {
   level0: ['alone', 'person'],
   level1: ['alone', 'standing', 'person'],
@@ -39,8 +40,9 @@ function levelProblems(c, standing) {
     const lvl = Number(key.slice(-1));
     if (!allowed.includes(v)) {
       out.push(`${at}: ${key} "${v}" is not allowed`);
-    }
-    else if (OUTWARD.includes(c.kind) && v === 'alone') {
+    } else if (c.kind === 'protective' && v !== 'alone') {
+      out.push(`${at}: protective is ${key} "${v}", not "alone"`);
+    } else if (OUTWARD.includes(c.kind) && v === 'alone') {
       out.push(`${at}: ${c.kind} is ${key} "alone"`);
     } else if (v === 'standing') {
       const s = standing.get(c.standing);
@@ -57,7 +59,7 @@ function levelProblems(c, standing) {
 function classProblems(c, agents, standing, root) {
   const at = `class ${c.id}`;
   const out = levelProblems(c, standing);
-  if (!agents.has(c.owner)) {
+  if (c.owner !== 'all' && !agents.has(c.owner)) {
     out.push(`${at}: owner "${c.owner}" is not an agent`);
   }
   if (!KINDS.includes(c.kind)) {
@@ -65,9 +67,6 @@ function classProblems(c, agents, standing, root) {
   }
   if (c.standing !== null && !standing.has(c.standing)) {
     out.push(`${at}: standing "${c.standing}" is not a standing release`);
-  }
-  if (typeof c.safeStop !== 'boolean') {
-    out.push(`${at}: safeStop is not true or false`);
   }
   return [...out, ...fromProblems(at, c.from, root)];
 }

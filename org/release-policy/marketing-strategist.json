@@ -1,0 +1,50 @@
+{
+  "note": "Release classes by owner; rules: hand-offs.md s1, s2.",
+  "agent": "marketing-strategist",
+  "classes": [
+    {
+      "id": "run-research-pulls",
+      "what": "Recurring read-only research pulls",
+      "owner": "marketing-strategist",
+      "kind": "internal",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "research-pull-rules",
+      "from": ["skills/marketing-strategist/SKILL.md"]
+    },
+    {
+      "id": "contact-customers-for-research",
+      "what": "Customer interview outreach and mystery shopping",
+      "owner": "marketing-strategist",
+      "kind": "sent-to-people",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/marketing-strategist/SKILL.md"]
+    },
+    {
+      "id": "propose-budget-change",
+      "what": "Any budget change",
+      "owner": "marketing-strategist",
+      "kind": "paid",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/marketing-strategist/SKILL.md"]
+    },
+    {
+      "id": "send-claims-register-to-compliance-owner",
+      "what": "Send the claims register to the compliance owner",
+      "owner": "marketing-strategist",
+      "kind": "sent-to-client",
+      "level0": "person",
+      "level1": "person",
+      "level2": "person",
+      "standing": null,
+      "from": ["skills/marketing-strategist/SKILL.md"]
+    }
+  ]
+}

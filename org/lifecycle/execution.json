@@ -1,0 +1,158 @@
+{
+  "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
+  "stage": "execution",
+  "order": [
+    "community-rules",
+    "engagement-log",
+    "publishing-log",
+    "seo-audit",
+    "keyword-map",
+    "seo-change-set",
+    "paid-media-plan",
+    "campaign-build",
+    "cro-audit",
+    "experiment-plan",
+    "landing-page-spec",
+    "landing-page-build",
+    "qa-report",
+    "lifecycle-map",
+    "email-campaign"
+  ],
+  "artifacts": {
+    "community-rules": {
+      "needs": [
+        { "artifact": "brand-guidelines", "status": "signed-off" },
+        { "artifact": "marketing-strategy", "status": "signed-off" }
+      ],
+      "cadence": "quarterly",
+      "clientApproval": "always"
+    },
+    "engagement-log": {
+      "needs": [{ "artifact": "community-rules", "status": "signed-off" }],
+      "cadence": "weekly",
+      "clientApproval": "none"
+    },
+    "publishing-log": {
+      "needs": [
+        { "artifact": "content-calendar", "status": "signed-off" },
+        { "artifact": "copy-deliverable", "status": "signed-off" },
+        { "artifact": "design-deliverable", "status": "signed-off" }
+      ],
+      "cadence": "on-event",
+      "clientApproval": "none"
+    },
+    "seo-audit": {
+      "needs": [
+        { "artifact": "client-brief", "status": "signed-off" },
+        { "artifact": "access-checklist", "status": "signed-off" },
+        {
+          "artifact": "measurement-plan",
+          "status": "signed-off",
+          "version": "v1"
+        }
+      ],
+      "cadence": "quarterly",
+      "clientApproval": "none"
+    },
+    "keyword-map": {
+      "needs": [
+        { "artifact": "research-dossier", "status": "signed-off" },
+        { "artifact": "marketing-strategy", "status": "signed-off" }
+      ],
+      "cadence": "quarterly",
+      "clientApproval": "none"
+    },
+    "seo-change-set": {
+      "needs": [
+        { "artifact": "seo-audit", "status": "signed-off" },
+        { "artifact": "keyword-map", "status": "signed-off" }
+      ],
+      "cadence": "monthly",
+      "clientApproval": "none"
+    },
+    "paid-media-plan": {
+      "needs": [
+        { "artifact": "budget-allocation", "status": "signed-off" },
+        { "artifact": "marketing-strategy", "status": "signed-off" },
+        { "artifact": "measurement-plan", "status": "signed-off" },
+        { "artifact": "keyword-map", "status": "signed-off" },
+        { "artifact": "research-dossier", "status": "signed-off" }
+      ],
+      "cadence": "quarterly",
+      "clientApproval": "none"
+    },
+    "campaign-build": {
+      "needs": [
+        { "artifact": "paid-media-plan", "status": "signed-off" },
+        { "artifact": "copy-deliverable", "status": "signed-off" },
+        { "artifact": "design-deliverable", "status": "signed-off" },
+        { "artifact": "keyword-map", "status": "signed-off" }
+      ],
+      "cadence": "per-campaign",
+      "clientApproval": "none"
+    },
+    "cro-audit": {
+      "needs": [
+        { "artifact": "marketing-strategy", "status": "signed-off" },
+        { "artifact": "performance-report", "status": "draft" }
+      ],
+      "cadence": "quarterly",
+      "clientApproval": "none"
+    },
+    "experiment-plan": {
+      "needs": [
+        { "artifact": "cro-audit", "status": "signed-off" },
+        { "artifact": "optimisation-plan", "status": "draft" }
+      ],
+      "cadence": "monthly",
+      "clientApproval": "none"
+    },
+    "landing-page-spec": {
+      "needs": [
+        { "artifact": "marketing-strategy", "status": "signed-off" },
+        { "artifact": "optimisation-plan", "status": "draft" },
+        { "artifact": "measurement-plan", "status": "signed-off" }
+      ],
+      "cadence": "per-campaign",
+      "clientApproval": "always"
+    },
+    "landing-page-build": {
+      "needs": [
+        { "artifact": "landing-page-spec", "status": "signed-off" },
+        { "artifact": "copy-deliverable", "status": "signed-off" },
+        { "artifact": "design-deliverable", "status": "signed-off" },
+        { "artifact": "measurement-plan", "status": "signed-off" }
+      ],
+      "cadence": "per-campaign",
+      "clientApproval": "always"
+    },
+    "qa-report": {
+      "needs": [
+        { "artifact": "landing-page-build", "status": "signed-off" },
+        { "artifact": "landing-page-spec", "status": "signed-off" },
+        { "artifact": "measurement-plan", "status": "signed-off" }
+      ],
+      "cadence": "per-campaign",
+      "clientApproval": "none"
+    },
+    "lifecycle-map": {
+      "needs": [
+        { "artifact": "marketing-strategy", "status": "signed-off" },
+        { "artifact": "measurement-plan", "status": "signed-off" },
+        { "artifact": "access-checklist", "status": "signed-off" }
+      ],
+      "cadence": "quarterly",
+      "clientApproval": "none"
+    },
+    "email-campaign": {
+      "needs": [
+        { "artifact": "marketing-strategy", "status": "signed-off" },
+        { "artifact": "copy-deliverable", "status": "signed-off" },
+        { "artifact": "design-deliverable", "status": "signed-off" },
+        { "artifact": "measurement-plan", "status": "signed-off" }
+      ],
+      "cadence": "per-campaign",
+      "clientApproval": "unless-standing"
+    }
+  }
+}
