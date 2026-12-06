@@ -45,6 +45,7 @@
       "minSources": 25,
       "templates": [
         "research-dossier",
+        "competitor-watch",
         "marketing-strategy",
         "roadmap-90d",
         "content-pillars"

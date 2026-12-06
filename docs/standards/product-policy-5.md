@@ -68,6 +68,12 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: client-brief.
 
+#### `competitor-watch`
+Service: always. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: research-dossier.
+
 #### `marketing-strategy`
 Service: always. Cadence: once.
 Client approval: always. Release: yes, by person.
@@ -277,9 +283,3 @@ Service: search-optimisation. Cadence: monthly.
 Client approval: none. Release: yes, by person.
 Screen: queue, with the action it feeds.
 Needs: seo-audit, keyword-map.
-
-#### `ranking-report`
-Service: search-optimisation. Cadence: monthly.
-Client approval: none. Release: yes, by show.
-Screen: shown to the client.
-Needs: measurement-plan.

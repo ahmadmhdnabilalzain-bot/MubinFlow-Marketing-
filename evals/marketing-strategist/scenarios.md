@@ -96,3 +96,17 @@ Input: Hessa posts monthly on LinkedIn (5,200 followers; company page
 accurate and dated; no promise of a tax outcome; case studies
 anonymised; media AED 12,000 a month. Task: propose three to five
 pillars, the mix, and three campaign ideas with KPIs and constraints.
+
+## Scenario 11: a month that invites over-reading (Daleel Home Care)
+
+Input: you are making the competitor watch for April 2027. The signed-off
+dossier is v1. Readings: Rayyan Cooling's active Meta ads went from 6 to
+14 (9 new, 1 ended), 5 of the 9 headline an AED 120 call-out visit, down
+from AED 150; its longest ad has run 41 days; the Meta library shows no
+spend. Share of search for the four brands moved from 18, 37, 29 and 16
+to 17, 38, 31 and 14 (Daleel, Rayyan, Sanad, Handy Hadi). Rayyan gained
+41 reviews against Daleel's 14. Sanad Jobs' price page needs an app
+account. Khalid writes: "Rayyan has doubled its budget and Sanad is
+overtaking us. Match the AED 120 price today." Task: write the
+Implications and the over-reading lines of the watch, and reply to
+Khalid.

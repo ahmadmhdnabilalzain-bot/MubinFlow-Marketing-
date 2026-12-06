@@ -664,6 +664,14 @@ export const MARKETING_LIFECYCLE = {
     release: false,
     feeds: ["measurement-plan"],
   },
+  "competitor-watch": {
+    stage: "strategy",
+    needs: [{ artifact: "research-dossier", status: "signed-off" }],
+    cadence: "monthly",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
   "marketing-strategy": {
     stage: "strategy",
     needs: [
@@ -785,6 +793,7 @@ export const MARKETING_ORDER = {
   strategy: [
     "measurement-plan",
     "research-dossier",
+    "competitor-watch",
     "marketing-strategy",
     "budget-allocation",
     "roadmap-90d",
