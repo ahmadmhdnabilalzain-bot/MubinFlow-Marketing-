@@ -1,11 +1,13 @@
 # Hospitality and tourism: hotels, tours and attractions
 
-Verified: 2026-12-06. No fixture client sits here.
+Verified: 2026-12-06. No fixture client sits here; the case is invented
+and labelled fictional.
 
 ## Who buys, the trigger, the decision time
 
-- Buyers: international leisure visitors, GCC and UAE residents
-  booking staycations, business travellers, groups and event planners.
+- Buyers by segment: international leisure visitors, GCC and UAE
+  residents booking staycations, business travellers, groups and event
+  planners.
 - Scale: Dubai welcomed 19.59 million international overnight
   visitors in 2025, up 5 per cent [S5]; hotel occupancy averaged 80.7
   per cent across 154,264 rooms [S30]. Demand is high but so is supply:
@@ -13,8 +15,9 @@ Verified: 2026-12-06. No fixture client sits here.
 - Triggers: school holidays, Eid breaks, winter escape, an event or
   festival, a flash offer, a long weekend.
 - Decision time [judgment]: staycation, a few days; international
-  leisure, four to twelve weeks; tours and attractions, often inside
-  the trip, one to three days before.
+  leisure, four to twelve weeks; business, days, booked for Sunday to
+  Thursday stays; tours and attractions, often inside the trip, one to
+  three days before.
 
 ## The journey
 
@@ -23,6 +26,40 @@ Verified: 2026-12-06. No fixture client sits here.
   or an agent. Residents book by WhatsApp or the hotel app.
 - Buyers compare price across channels, reviews, location, cancellation
   terms, meal plans and family facilities.
+
+## Segments and star classes
+
+- Leisure, international: compares on online travel agents; wins on
+  location, review score and cancellation terms. Lead time long.
+- Business: corporate rate or agent; midweek; loyalty and location
+  decide. Little paid social value; direct email and account sales.
+- Staycation: residents, weekends, summer and holiday breaks; price
+  per night is compared against a restaurant-plus-pool alternative.
+  Dining credit and late checkout beat a bigger discount [judgment].
+- Star class sets the fee and the buyer. The Dubai tourism dirham per
+  occupied room per night is AED 20 for five-star and luxury hotel
+  apartments, AED 15 for four-star, AED 10 for three- and two-star,
+  AED 7 for one-star, budget and guest houses, per the resolution's
+  schedule [S71]; confirm the schedule now in force [unverified].
+  Show room price with the fee inside the total, not as a surprise at
+  checkout [judgment].
+- Rule by class [judgment]: five-star sells experience and a direct
+  perk; four-star sells value and location against the OTA price;
+  three-star and budget sell price and review score, with the least
+  margin to spend on ads.
+
+## Classification, who sets the star and where
+
+- Dubai: the Department of Economy and Tourism (DET, formerly DTCM)
+  licenses and classifies hotel establishments under Decree 17 of 2013
+  [S71]; hotels must register on its classification system [unverified,
+  service page not readable].
+- Abu Dhabi: the Department of Culture and Tourism (DCT) publishes the
+  Hotel Classification Manual; a new edition was launched in September
+  2026 with new categories and seven accolades, with a grace period
+  for hotels [S85]. Do not print a star or accolade the property does
+  not hold under the current edition.
+- Sharjah and northern emirates: not researched [unverified].
 
 ## Channels that carry the load, and the ones that waste money
 
@@ -33,8 +70,22 @@ Verified: 2026-12-06. No fixture client sits here.
 - Waste: bidding on competitors without a rate edge; awareness-only
   spend in peak occupancy weeks; discounting through every channel at
   once.
-- Global search benchmark: travel CPC USD 2.14, CVR 5.83 per cent, CPL
-  USD 44.70 [S1]. US-centred; hotel booking value is far higher.
+- Search benchmark: see Benchmarks below.
+
+## Online travel agents against direct
+
+- Commission: Booking.com is said to charge 10 to 25 per cent of the
+  booking total, plus a payment fee of 1 to 3.1 per cent on bank
+  transfer payouts [S83]. That is a hotel software vendor's global
+  description, not a UAE rate [S83]; the hotel's own contract is the
+  number. Expedia: no public hotel rate found [unverified].
+- Abu Dhabi hotels also pay government fees on the guest bill: tourism
+  fee 4 per cent and municipality fee 4 per cent since 1 September
+  2023 [S84]. In Dubai the tourism dirham is a fee on the guest, not
+  hotel revenue [S71].
+- Effect on allowable cost: an OTA booking costs the hotel its
+  commission; a direct booking costs the booking engine, payment and
+  perk. The gap is the most media can cost per displaced booking.
 
 ## Offers that work and the usual mistakes
 
@@ -61,6 +112,30 @@ Verified: 2026-12-06. No fixture client sits here.
   repeat rate. Market reference: a trade analyst projected 2025 Dubai
   occupancy near 81 per cent and rates up about 6.5 per cent [S23].
 
+## Worked case (fictional): Marina Palms Hotel
+
+A four-star, 120 rooms, Dubai. Assumptions [judgment] unless sourced.
+
+- Stay: 3 nights at ADR AED 600 = AED 1,800 room revenue. The guest
+  also pays 3 x AED 15 = AED 45 tourism dirham for a four-star [S71];
+  it is not hotel revenue.
+- OTA booking at 18 per cent commission (inside the 10 to 25 range
+  [S83]): AED 324.
+- Direct booking: engine and payment 4 per cent = AED 72; perk
+  (breakfast credit) AED 100. Direct cost AED 172. Saving per
+  displaced booking = 324 - 172 = AED 152. So media on a booking that
+  would otherwise have come through an OTA must cost under AED 150.
+- Incremental booking (a guest who would not have come): flow-through
+  to profit about 60 per cent of room revenue = AED 1,080, less direct
+  cost AED 172 = AED 908. Ceiling for cost per booking: about AED 300,
+  one-third of that, leaving room for the unknown [judgment].
+- Plan at AED 200 per direct booking. AED 12,000 a month buys 60
+  bookings, 180 room nights, AED 108,000 of room revenue. If half
+  would have booked via an OTA anyway, the real saving is 30 x AED 152
+  = AED 4,560 plus 30 x AED 908 = AED 27,240 from new guests.
+- Decision rule: when occupancy is above 90 per cent for the dates, move
+  the budget to a shoulder date; the room sells anyway [judgment].
+
 ## Seasonality
 
 - Dubai's peak is the cooler months; summer is low season for leisure
@@ -68,28 +143,43 @@ Verified: 2026-12-06. No fixture client sits here.
   2025 was the first month above 2 million visitors [S5].
 - Ramadan 2027 is expected from 8 February, Eid Al Fitr on 9 or 10
   March, Eid Al Adha on 16 or 17 May, all subject to moon sighting
-  [S6]. Build holiday offers eight weeks ahead.
+  [S6]. Build holiday offers eight weeks ahead; fetch the dates each
+  year.
+- What to shift [judgment]: summer, from international to resident
+  reach, weekends and dining credit; shoulder weeks, away from peak
+  occupancy weeks; Ramadan, to iftar and suhoor packages and
+  late-evening hours, with leisure paid search paused for the month.
 
 ## Regulatory flags
 
-- Tourism licensing, price display including fees and taxes, and
-  accurate facility claims. See [compliance](../compliance/SKILL.md).
-- Creator trips need the advertiser permit regime [S7].
+- Dubai: DET licenses and classifies hotels and sets the tourism
+  dirham [S71]. Abu Dhabi: DCT classifies hotels and collects the
+  tourism and municipality fees [S84][S85]. Price display, fees and
+  facility claims: see [compliance](../compliance/SKILL.md).
+- Hotel advertising with alcohol, such as drink-led brunches, is
+  restricted: see
+  the compliance restricted-categories-more file.
+- Creator trips need the advertiser permit; the deadline was 31 January
+  2026 [S7]; see
+  the compliance permits file.
 - Guidance for marketers, not legal advice; confirm with the regulator
   or counsel before acting.
 
 ## What a monthly budget buys [judgment]
 
 - Small, AED 8,000 to 15,000: brand search, Profile, email, one offer.
+  At AED 200 per direct booking: 40 to 75 bookings.
 - Medium, AED 25,000 to 60,000: search, Meta retargeting, metasearch,
-  creator visits, a staycation campaign.
+  creator visits, a staycation campaign; 125 to 300 bookings at AED
+  200 to 250.
 - Larger, AED 80,000 and above: multi-market plans, video, CRM and
-  revenue-management alignment.
+  revenue-management alignment; 270 to 320 bookings at AED 250 to 300.
+- Arithmetic is in the worked case; cost per booking rises with scale.
 
 ## The first 90 days
 
 1. Weeks 1 to 2: audit rate parity, booking-engine tracking and the
-   direct perk; connect email.
+   direct perk; connect email; read the OTA contract commission.
 2. Weeks 3 to 8: staycation and midweek offers; brand-search defence;
    measure direct share.
 3. Weeks 9 to 12: plan the next holiday window; report cost per direct
@@ -97,7 +187,24 @@ Verified: 2026-12-06. No fixture client sits here.
 
 ## How it goes wrong
 
-- Occupancy is high anyway, so ads add cost without rooms: spend where
+- Occupancy is high anyway, so ads add cost without rooms. Signal:
+  forward occupancy for the dates above 90 per cent. Spend where
   there are compression gaps.
-- A discount leaks to OTAs and cuts the average rate.
-- Reviews decline from understaffed peaks; fix service first.
+- A discount leaks to OTAs and cuts the average rate. Signal: the
+  OTA price falls below the direct price in a parity check.
+- Reviews decline from understaffed peaks. Signal: review score
+  falls in the weeks after an ad push; fix service first.
+- Star or accolade claimed after a classification change. Signal: the
+  manual edition changed and the creative did not.
+- Fees hidden until checkout. Signal: booking-engine drop-off at the
+  payment step, and complaints citing the tourism fee [S71].
+- Staycation offer outruns the spa or kitchen. Signal: package
+  redemption fails on busy weekends.
+
+## Benchmarks
+
+- No UAE search benchmark for hotels was found. Global figure: travel,
+  CPC USD 2.14, CVR 5.83 per cent, CPL USD 44.70 [S1]; country and
+  sample not stated here, US-centred; hotel booking value is far
+  higher, so cost per booking is the better measure.
+- UAE: occupancy and visitor figures above [S5][S30].

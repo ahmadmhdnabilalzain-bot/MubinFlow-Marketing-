@@ -274,3 +274,156 @@ practitioner or vendor.
 - tier: S
 - supports: 80.7 per cent average occupancy; 154,264 rooms
 
+
+## S71
+- title: Executive Council Resolution No. (2) of 2014 approving the Tourism Dirham Fee
+- publisher: Supreme Legislation Committee, Dubai
+- url: https://dlp.dubai.gov.ae/Legislation%20Reference/2014/Executive%20Council%20Resolution%20No.%20(2)%20of%202014.html
+- published: 2014-01-24
+- retrieved: 2026-12-06
+- tier: P
+- supports: tourism dirham schedule by hotel class; hotel classification decree
+
+## S72
+- title: Commission rates by delivery apps proving 'costly' to UAE restaurants
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/business/commission-rates-by-delivery-apps-proving-costly-to-uae-restaurants
+- published: 2020-04-26
+- retrieved: 2026-12-06
+- tier: S
+- supports: restaurateurs' quoted 25 to 35 per cent aggregator charges; discount burden
+
+## S73
+- title: UAE's restaurants get a lift as Careem, noon drop commissions
+- publisher: Gulf News
+- url: https://gulfnews.com/business/retail/uaes-restaurants-get-a-lift-as-careem-noon-drop-commissions-1.1612271647059
+- published: 2021-02-02
+- retrieved: 2026-12-06
+- tier: S
+- supports: Careem fixed monthly charge; noon commission cut; 20 to 35 per cent claims
+
+## S74
+- title: Keeta's UAE launch sparks a GCC delivery shakeup
+- publisher: Communicate Online
+- url: https://communicateonline.me/news/keetas-uae-launch-sparks-a-gcc-delivery-shakeup/
+- published: 2025-11-26
+- retrieved: 2026-12-06
+- tier: S
+- supports: Talabat 15 to 25 per cent reported range; Keeta founding vendor programme
+
+## S75
+- title: Launch Event Licensing Guidelines in the Emirate of Abu Dhabi (Circular 9/2024)
+- publisher: Department of Culture and Tourism Abu Dhabi
+- url: https://dct.gov.ae/DataFolder/Circulars/Circular%209_2024_Launch%20Event%20Licensing%20Guidelines%20in%20the%20Emirate%20of%20Abu%20Dhabi.pdf
+- published: 2024-11-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: DCT issues event licences through the Event Licensing System
+
+## S76
+- title: Launch of the latest Event Ticketing System (Circular 2/2025)
+- publisher: Department of Culture and Tourism Abu Dhabi
+- url: https://dct.gov.ae/DataFolder/Circulars/Circular%202_%202025_Launch%20of%20the%20latest%20Event%20ticketing%20System.pdf
+- published: 2025-04-15
+- retrieved: 2026-12-06
+- tier: P
+- supports: ticket adverts barred before registration; mandatory seller linkage; inspections
+
+## S77
+- title: Abu Dhabi: how to get an event licence; conditions, process explained
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/life-and-living/abu-dhabi-how-to-get-an-event-licence-conditions-process-explained
+- published: 2024-12-01
+- retrieved: 2026-12-06
+- tier: S
+- supports: Abu Dhabi event licence fees, 10 per cent ticket fee, late-change fee
+
+## S78
+- title: Dubai Star to accept applications from restaurants from January 2022
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/lifestyle/food/dubai-star-to-accept-applications-from-restaurants-from-january-2022
+- published: 2021-11-24
+- retrieved: 2026-12-06
+- tier: S
+- supports: Dubai Municipality optional one to three star restaurant rating
+
+## S79
+- title: Third edition of DM Food Elite Programme launched
+- publisher: Dubai Municipality
+- url: https://www.dm.gov.ae/third-edition-of-dm-food-elite-programme-launched/
+- published: 2026-10-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: DM food safety inspection ratings (A) and Food Elite recognition
+
+## S80
+- title: 4% of Dubai's restaurants get low star ratings
+- publisher: Gulf News
+- url: https://gulfnews.com/uae/government/4-of-dubais-restaurants-get-low-star-ratings-1.2008353
+- published: 2018-11-01
+- retrieved: 2026-12-06
+- tier: S
+- supports: Dubai Municipality grades A+, A, B, C, D, E on 2016 results
+
+## S81
+- title: UAE restaurant evening revenue surges up to 40% during Ramadan
+- publisher: Zawya (Syrve MENA press release)
+- url: https://www.zawya.com/en/press-release/companies-news/uae-restaurant-evening-revenue-surges-up-to-40-during-ramadan-353266
+- published: 2026-03-25
+- retrieved: 2026-12-06
+- tier: X
+- supports: Ramadan 2026 evening revenue, order hours and volume; 1.64m Ramadan orders
+
+## S82
+- title: From 4am snacks to pre-iftar rush: how Dubai residents shop online during Ramadan
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/ramadan/how-dubai-residents-shop-online-holy-month-careem-noon
+- published: 2026-02-22
+- retrieved: 2026-12-06
+- tier: S
+- supports: Ramadan 2026 start 18 February; delivery hours; suhoor spike; final week
+
+## S83
+- title: Booking.com fees: complete guide for hosts
+- publisher: SiteMinder
+- url: https://www.siteminder.com/r/booking-com-fees/
+- published: 2024-06-24
+- retrieved: 2026-12-06
+- tier: X
+- supports: Booking.com commission 10 to 25 per cent, payment fee; global, not UAE
+
+## S84
+- title: Abu Dhabi to reduce tourism, municipality fee for hotels, restaurants from September 1
+- publisher: Gulf News
+- url: https://gulfnews.com/business/tourism/abu-dhabi-to-reduce-tourism-municipality-fee-for-hotels-restaurants-from-september-1-1.1691779751161
+- published: 2023-08-11
+- retrieved: 2026-12-06
+- tier: S
+- supports: Abu Dhabi tourism fee 4 per cent and municipality fee 4 per cent from 2023
+
+## S85
+- title: Abu Dhabi updates hotel classification manual with new categories, sustainability rules
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/business/abu-dhabi-updates-hotel-classification-manual-new-categories
+- published: 2026-09-16
+- retrieved: 2026-12-06
+- tier: S
+- supports: DCT hotel classification manual edition launched September 2026
+
+## S86
+- title: Ticketing platform for events and attractions in UAE
+- publisher: Platinumlist for Business
+- url: https://platinumlist.net/for-organisers/uae-ticketing/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: vendor claims: DET partner, permit support, UAE ticketing; no fees stated
+
+## S87
+- title: How to get an event permit in the UAE (2025 edition)
+- publisher: KonfHub
+- url: https://blog.konfhub.com/event-permit-uae-2025
+- published: 2025-09-19
+- retrieved: 2026-12-06
+- tier: X
+- supports: DET named for Dubai, DCT for Abu Dhabi; permit cost range; vendor guide
