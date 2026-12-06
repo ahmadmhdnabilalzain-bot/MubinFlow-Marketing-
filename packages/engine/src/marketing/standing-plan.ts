@@ -45,7 +45,8 @@ export type MarketingPlanStandingInput = {
     Record<string, string>>>;
   /** Who made the release and when: the approval's own by default. */
   releasedBy?: { name: string; role: string };
-  releasedOn?: string;
+  /** The client's local date of the release, from the host. */
+  releasedOn: string;
   /** Records already held for the client: a new id never reuses one. */
   existing?: readonly { id: string }[];
   /** Money already spent this period under a kind, taken off its cap. */
@@ -139,14 +140,13 @@ export function marketingStandingFromPlan(
   input: MarketingPlanStandingInput,
 ): MarketingPlanStandingAnswer {
   const p = MarketingPlanApproval.safeParse(input.approval);
-  const date = (d: string | undefined) => d === undefined
-    || IsoDate.safeParse(d).success;
+  const date = (d: string | undefined) => IsoDate.safeParse(d).success;
   if (!p.success || ![0, 1, 2].includes(input.level)
     || !date(input.releasedOn)) {
     return marketingRefuse("invalid-request", "The plan is not valid.");
   }
   const approval = p.data;
-  const on = input.releasedOn ?? approval.approvedAt.slice(0, 10);
+  const on = input.releasedOn;
   const first = `${approval.period}-01`;
   const dates = { start: on > first ? on : first,
     end: lastDay(approval.period), on };
@@ -171,7 +171,7 @@ export function marketingStandingFromPlan(
 
 /** The level changed: which records end, which are issued again. */
 export type MarketingSwitchInput = {
-  plan: Omit<MarketingPlanStandingInput, "level">;
+  plan: Omit<MarketingPlanStandingInput, "level" | "releasedOn">;
   from: 0 | 1 | 2;
   to: 0 | 1 | 2;
   today: string;

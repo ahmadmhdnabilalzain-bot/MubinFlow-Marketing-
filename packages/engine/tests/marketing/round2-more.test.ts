@@ -22,6 +22,7 @@ const money = (n: number, client: string, min: number, rec?: string) =>
   action(pd, { id: uid(n), client, dueAt: at(min), amount: "10.00",
     ...(rec ? { allowedBy: { by: "standing", record: rec } } : {}) });
 const base = (over: object = {}): MarketingDueInput => ({ now: NOW,
+  today: "2026-12-20",
   actions: [], lastServed: [], shared: [],
   connections: ["c-a", "c-b", "c-c"].map((client) => ({ client,
     platform: "instagram", state: "linked" })),
@@ -103,7 +104,8 @@ describe("7. standing releases and a switch", () => {
     approvedAt: "2026-12-03T08:00:00Z", budgets: { contentCreating:
       "3000.00", boostingAndOthers: "1500.00" }, multiplier: "3",
     documents: docs, standingReleases: [], charge: uid(2) };
-  const plan = { approval: approval as never, replies: "agents" as const };
+  const plan = { approval: approval as never, replies: "agents" as const,
+    releasedOn: "2026-12-03" };
   const made = (level: 1 | 2) => {
     const r = marketingStandingFromPlan({ ...plan, level });
     if (!r.ok) throw new Error(r.message);

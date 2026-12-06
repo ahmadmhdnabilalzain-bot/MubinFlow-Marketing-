@@ -26,7 +26,8 @@ const rows = (over: Row[] = []) =>
       && o.platform === platform) ?? { client, platform, limit: 99,
       doneToday: 0 }));
 const input = (over: { daily?: Row[]; actions?: object[]; shared?: object[] }
-  = {}): MarketingDueInput => ({ now: NOW, actions: [], lastServed: [],
+  = {}): MarketingDueInput => ({ now: NOW, today: "2026-12-20",
+  actions: [], lastServed: [],
   connections: ["c-a", "c-b", "c-c"].flatMap((c1) => ["instagram", "x"]
     .map((p) => linked(c1, p))), shared: [], ...over,
   daily: rows(over.daily) }) as MarketingDueInput;

@@ -20,7 +20,8 @@ const rec = (kind: string, over: object = {}) => recordOf(kind,
 const covers = (kind: string | null | undefined, over: object = {},
   level: 0 | 1 | 2 = 2, d = doc) => marketingStandingCovers({
   artifact: d.id, client: CLIENT, level, today: TODAY,
-  records: kind ? [rec(kind, over)] : [] });
+  records: kind ? [rec(kind, over)] : [],
+  ...(kind ? { waivedBy: [kind] } : {}) });
 
 describe("standing releases cover documents", () => {
   const kind = kindAt(doc.producer, 2)!;
@@ -44,6 +45,24 @@ describe("standing releases cover documents", () => {
   ])("does not cover with %s", (_n, over) => {
     expect(covers(kind, over)).toMatchObject({ ok: false,
       code: "no-covering-record" });
+  });
+  it("does not cover when the row lists no waivedBy, or another kind", () => {
+    const r = [rec(kind)];
+    const ask = (waivedBy?: string[]) => marketingStandingCovers({
+      artifact: doc.id, client: CLIENT, level: 2, today: TODAY, records: r,
+      ...(waivedBy ? { waivedBy } : {}) });
+    expect(ask().ok).toBe(false);
+    expect(ask([]).ok).toBe(false);
+    expect(ask(["reply-rules"]).ok).toBe(false);
+    expect(ask([kind]).ok).toBe(true);
+  });
+  it("judges the dates on the local day given, not UTC", () => {
+    const r = [rec(kind, { end: "2026-12-20" })];
+    const on = (today: string) => marketingStandingCovers({
+      artifact: doc.id, client: CLIENT, level: 2, today, records: r,
+      waivedBy: [kind] }).ok;
+    expect(on("2026-12-20")).toBe(true);
+    expect(on("2026-12-21")).toBe(false);
   });
   it("does not cover with no record", () => {
     expect(covers(null).ok).toBe(false);

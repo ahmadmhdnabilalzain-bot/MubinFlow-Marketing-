@@ -200,7 +200,8 @@ describe("5 and 6. the record at the door, and who owns it", () => {
     const good = record(classBy((c) => c.standing === "released-content-"
       + "calendar" && c.owner === "copywriter" && c.level2 === "standing"));
     const ask = (r: object) => marketingStandingCovers({ artifact: doc,
-      client: CLIENT, level: 2, today: TODAY, records: [r as never] }).ok;
+      client: CLIENT, level: 2, today: TODAY, records: [r as never],
+      waivedBy: ["released-content-calendar"] }).ok;
     expect(ask(good)).toBe(true);
     expect(ask({ ...good, owner: "copywriter" })).toBe(false);
     expect(ask({ ...good, states: {} })).toBe(false);

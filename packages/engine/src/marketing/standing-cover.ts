@@ -75,9 +75,26 @@ export type MarketingFitInput = {
 
 type Fit = MarketingRefusal<MarketingFitCode> | null;
 const no = (c: MarketingFitCode, m: string): Fit => marketingRefuse(c, m);
-const PLATFORM_WORDS = ["platforms", "channels"];
-const ITEM_WORDS = ["slots", "campaigns", "reply classes", "audience",
-  "sites", "listed fixes", "named pages"];
+/** The stated words that name platforms. Every word a standing kind
+ * must state is in exactly one of the three word lists. */
+export const MARKETING_PLATFORM_WORDS: readonly string[] =
+  ["platforms", "channels"];
+/** The stated words that name the items a record covers. */
+export const MARKETING_ITEM_WORDS: readonly string[] = ["slots",
+  "campaigns", "reply classes", "audience", "sites", "listed fixes",
+  "named pages"];
+/** The stated words that are matched against nothing: limits, times,
+ * rules, wording. */
+export const MARKETING_OTHER_WORDS: readonly string[] = ["limits", "owner",
+  "end date", "trigger", "hours", "frequency cap", "stop rules", "wording",
+  "send times", "named recipients", "budget limits", "bid limits",
+  "test reserve", "step size", "envelope", "documents", "recipients",
+  "frequency", "named freelancers", "rate", "monthly hour limit",
+  "traffic share", "guardrails", "named pulls", "sources", "WIP caps",
+  "queue rules", "extra checks", "signed wording", "ladder to day 15",
+  "recipient", "schedule", "templates", "sizes", "languages"];
+const PLATFORM_WORDS = [...MARKETING_PLATFORM_WORDS];
+const ITEM_WORDS = [...MARKETING_ITEM_WORDS];
 const HARD = ["public", "paid", "sent-to-people", "live-change"];
 
 function entries(prose: string): string[] {
@@ -194,8 +211,12 @@ export type MarketingCoverInput = {
   artifact: MarketingArtifactId;
   client: string;
   level: 0 | 1 | 2;
+  /** The client's local date, from the host. */
   today: string;
   records: readonly MarketingFitRecord[];
+  /** The standing kinds the document's lifecycle row says waive its
+   * client approval (`waivedBy`). Absent: nothing covers it. */
+  waivedBy?: readonly string[] | undefined;
 };
 
 /** Every reason a standing release does not stand in. */
@@ -216,10 +237,11 @@ function cellAt(c: MarketingActionClass, level: 0 | 1 | 2): string {
 }
 
 /** True when an active, in-date record waives the client's approval.
- * A record that is not a valid standing release, or whose owner is not
- * the one its kind names, covers nothing. The data does not say which
- * class releases which document, so any class of the producer with a
- * standing cell at the level counts: a known gap. */
+ * A record covers only if its kind is in the row's `waivedBy` list
+ * (absent list: nothing covers, fail closed), it is a valid standing
+ * release of its kind's owner, the client's, active, in date on the
+ * client's local `today`, not above the level, and a class of the
+ * document's producer holds that kind as standing at the level. */
 export function marketingStandingCovers(i: MarketingCoverInput):
   MarketingCoverAnswer {
   const row = marketingLifecycleRow(i.artifact);
@@ -232,7 +254,9 @@ export function marketingStandingCovers(i: MarketingCoverInput):
   const kinds = MARKETING_ACTION_CLASSES.filter((c) =>
     c.owner === producer && c.standing !== null
     && cellAt(c, i.level) === "standing").map((c) => c.standing);
+  const listed = i.waivedBy ?? [];
   const hit = i.records.find((r) => r.client === i.client
+    && listed.includes(r.kind)
     && MarketingStandingRelease.safeParse(r).success
     && r.owner === ownerOfKind(r.kind)
     && r.status === "active" && r.level <= i.level

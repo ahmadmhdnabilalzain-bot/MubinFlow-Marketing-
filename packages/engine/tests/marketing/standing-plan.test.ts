@@ -24,7 +24,8 @@ const approval = (over: object = {}) => ({ id: uid(1), client: CLIENT,
   multiplier: "3", documents: baseDocs, standingReleases: [],
   charge: uid(2), ...over });
 const input = (over: object = {}): MarketingPlanStandingInput => ({
-  approval: approval() as never, replies: "agents", level: 2, ...over });
+  approval: approval() as never, replies: "agents", level: 2,
+  releasedOn: "2026-12-03", ...over });
 const made = (i: MarketingPlanStandingInput) => {
   const r = marketingStandingFromPlan(i);
   if (!r.ok) throw new Error(r.message);
@@ -97,11 +98,13 @@ describe("standing releases from a plan", () => {
   });
   it("dates to the period and never starts before the approval", () => {
     const early = made(input({ approval: approval({
-      approvedAt: "2026-11-20T08:00:00Z" }) as never }));
+      approvedAt: "2026-11-20T08:00:00Z" }) as never,
+      releasedOn: "2026-11-20" }));
     expect(early.create[0]).toMatchObject({ start: "2026-12-01",
       releasedOn: "2026-11-20" });
     const late = made(input({ approval: approval({
-      approvedAt: "2027-01-02T08:00:00Z" }) as never }));
+      approvedAt: "2027-01-02T08:00:00Z" }) as never,
+      releasedOn: "2027-01-02" }));
     expect(late.create).toEqual([]);
     expect(late.skipped.every((s) => s.code === "period-over")).toBe(true);
   });

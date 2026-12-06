@@ -168,7 +168,8 @@ describe("naming a standing release", () => {
   const e = unlessStanding();
   const go = (f: object, move = rel({ standingRelease: "calendar-1",
     level: 2 })) =>
-    code(run(e, "signed-off", move, f, sOff(e)));
+    code(run(e, "signed-off", move,
+      { waivedBy: [coveringKind(e)], ...f }, sOff(e)));
   it("drops the client approval only with a fitting record", () => {
     expect(go({ standingRelease: rec() })).toBe("ok");
   });

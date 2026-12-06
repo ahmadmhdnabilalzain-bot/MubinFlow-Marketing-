@@ -197,7 +197,8 @@ describe("release", () => {
     const e = unlessStanding();
     expect(code(run(e, "signed-off", rel(), {}, sOff(e))))
       .toBe("client-approval-missing");
-    const f = { standingRelease: standingRec() };
+    const f = { standingRelease: standingRec(),
+      waivedBy: [coveringKind(e)] };
     const r = run(e, "signed-off",
       rel({ standingRelease: "calendar-1", level: 2 }), f, sOff(e));
     expect(r.ok && r.envelope.release?.standingRelease).toBe("calendar-1");

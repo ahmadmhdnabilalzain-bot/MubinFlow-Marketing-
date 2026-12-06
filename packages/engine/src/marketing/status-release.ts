@@ -48,6 +48,12 @@ function carried(c: Ctx, m: Release): Out | null {
     "The release is dated before the client approval it carries.") : null;
 }
 
+/** The row's `waivedBy` list, or a test's facts: absent means none. */
+function waived(c: Ctx): readonly string[] | undefined {
+  type Has = { waivedBy?: readonly string[] };
+  return (c.facts as Has).waivedBy ?? (c.row as Has).waivedBy;
+}
+
 /** The standing release a release names must be a live one of the client. */
 function standing(c: Ctx, m: Release): Out | null {
   if (m.standingRelease === undefined) return null;
@@ -57,7 +63,7 @@ function standing(c: Ctx, m: Release): Out | null {
   if (rec.id !== m.standingRelease) return bad("Another record is named.");
   const covers = marketingStandingCovers({ artifact: c.env.artifact,
     client: c.env.client, level: m.level, today: c.facts.today,
-    records: [rec] });
+    records: [rec], waivedBy: waived(c) });
   return covers.ok ? null : bad(covers.message);
 }
 

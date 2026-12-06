@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+  IsoDate,
   MarketingAction,
   MarketingClientId,
   MarketingConnectionState,
@@ -43,6 +44,7 @@ const Limits = z.strictObject({
 });
 const Input = z.strictObject({
   now: Timestamp,
+  today: IsoDate,
   actions: z.array(MarketingAction),
   records: z.array(Limits).optional(),
   connections: z.array(z.strictObject({
@@ -69,6 +71,10 @@ const Input = z.strictObject({
 });
 
 /** The time, the stored actions and the limits the host knows.
+ *
+ * `today` is the client's local date (the Gulf date for the product's
+ * clients), never the UTC date of `now`: the daily limits and the
+ * record usage are of that day. `now` only decides what is due.
  *
  * `daily` has one row per client and platform: a platform action with
  * no row is held (`no-limit-known`), never unlimited. `lastServed`
@@ -214,7 +220,7 @@ export function marketingDue(input: MarketingDueInput): MarketingDueAnswer {
     usage: new Map((p.usage ?? []).map((u) => [u.record, u])),
     ...(spend ? { spend: { ...spend, actions: spend.actions
       .filter((x) => !ids.includes(x.id)) } } : {}) };
-  const today = p.now.slice(0, 10);
+  const today = p.today;
   const take: Item[] = [];
   const held: Extract<MarketingDueAnswer, { ok: true }>["held"] = [];
   const due: Item[] = p.actions.filter((a) => a.state === "stored"
