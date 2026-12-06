@@ -1,95 +1,90 @@
+# Template: project-plan
+
+Artifact id `project-plan`. Producer: Project Manager. Signed off by the
+Operations Manager. The plan stays inside the agency: no client
+approval, no release. The tracker holds the detail; keep the document
+short ([documentation standards](../frameworks/documentation-standards.md)).
+Example: [Daleel plan](../examples/daleel-project-plan.md).
+
+```
 # Project plan (`project-plan`)
 
-Header for the file (fill in; leave out lines that do not apply):
-
-- Client: <client name>
-- Version: v<n>, <YYYY-MM-DD>
+- Client: client name
+- Version: v<n>, YYYY-MM-DD
 - Author: `project-manager`
-- Status: draft | in review | changes requested | signed off |
-  superseded
+- Status: draft | in review | changes requested | signed off | superseded
 - Built from: `roadmap-90d` v<n>, `marketing-strategy` v<n>,
   `client-brief` v<n>, `onboarding-pack` v<n>,
   `resource-confirmation` v<n>
-- Sign-off: `operations-manager`, <date>
-
-The plan stays inside the agency; it has no client approval or
-release line. The tracker holds the detail; keep the document short
-([documentation standards](../frameworks/documentation-standards.md)).
-Example: [Daleel plan](../examples/daleel-project-plan.md).
+- Sign-off: `operations-manager`, YYYY-MM-DD
 
 ## Objective and commitments
-
-- Business objective and the KPI with the client's number, taken from
-  `marketing-strategy`.
-- Fixed dates with their source (client event, season, permit expiry).
-- Commitments made to the client: date, deliverable, who made it. A
-  senior lists only commitments that were actually made.
-- "What changed" line for versions above v1: one sentence, the change
-  id, its effect on dates in days.
+- Objective: the business goal and KPI with the client's number, from
+  `marketing-strategy` (a number and a unit)
+- Fixed dates: each date (YYYY-MM-DD) with its source
+- Commitments to the client: date, deliverable, who gave it
+- What changed: for v2 or later, one sentence with the change id and
+  days moved; "Not applicable: first version" for v1
+- Budget: monthly media budget (AED)
 
 ## Deliverables
-
-One row per deliverable: id, name, artifact id, roadmap action, owner,
-signer, due date, state. Done when every roadmap action has a row.
+Table | ID | Deliverable | Artifact id | Owner | Signer | Due | State |
+- One row per roadmap action; every roadmap action has a row
+- State: one of queued, in progress, in review, signed off, delivered,
+  blocked
 
 ## Task schedule
-
-One row per task: id, name (output noun), owner, signer, duration
-(working days), start, finish, predecessors, class (copy, design,
-build, sign-off, client approval, filing, client input), estimate
-method (reference class, three-point, norm), state. Include the
-sign-off, client approval, filing, tracking-test and client-input
-tasks. Mark the critical-path tasks.
+Table one | ID | Task | Owner | Signer | Days | Class |
+Table two | ID | Start | End | After |
+- Task: an output noun; owner and signer are agent ids or "client"
+- Days: working days; Start and End dates; After: task ids
+- Class: copy, design, build, sign-off, client approval, filing,
+  client input
+- Include sign-off, client approval, filing and tracking-test tasks
+- Estimate method: one line saying reference class, three-point or norm
 
 ## Critical path and buffers
-
-- The critical path as a chain of task ids with total days.
-- Project buffer, feeding buffers and calendar buffers, each with
-  size in days and the reason for the size.
-- Forecast date, committed date and gap. Say what the date is at the
-  85th percentile if the client date is earlier.
+- Critical path: task ids in order, with total working days
+- Near-critical tasks: ids with slack of two days or less
+- Project buffer: working days, percentage of path and the reason
+- Feeding and calendar buffers: size in days and where they sit
+- Forecast date, committed date, gap in days (YYYY-MM-DD, number)
+- Date at the 85th percentile when it differs from the forecast
 
 ## Calendar
-
-Weekend pattern for the client, holidays with status (announced or
-estimate, from the `uae-market` pack), Ramadan dates and reduced
-hours, planned leave and the summer period. Done when the plan states
-which days were removed from the working calendar ([UAE](../uae.md)).
+- Client's week: working days and the Friday pattern
+- Holidays: each with status announced or estimate (UAE market pack)
+- Ramadan: dates as estimate and the reduced hours
+- Leave and summer: planned leave and dates away
+- Days removed from the working calendar: list of dates
 
 ## Responsibility matrix
-
-Per deliverable: R, A, C (maximum two), I. One A each; never the
-Project Manager for content
-([work breakdown](../frameworks/work-breakdown.md)).
+Table | Deliverable | R | A | C | I |
+- One A per row, an agent id; C at most two; never the Project Manager
+  for content
 
 ## Capacity
-
-Per agent per week: planned hours, available hours, percent loaded.
-Flag any week above 80 per cent amber and above 90 per cent red. Name
-the agents the `resource-confirmation` covers and its date.
+Table | Agent | Week | Planned hours | Available hours | Percent loaded |
+- Percent as a number; flag above 80 amber and above 90 red
+- Confirmation: the `resource-confirmation` version and its date
 
 ## Cadence and escalation
-
-Daily check time, weekly planning day, report day and recipients,
-alert thresholds in force, WIP limits; the escalation ladder with
-agent ids from `org/org.json`; how change requests arrive
-(`work-request`, `change-order`).
+- Daily check: time (HH:MM, Gulf Standard Time)
+- Weekly planning day and report day, recipients as agent ids
+- Alert thresholds and work-in-progress limits in force
+- Escalation ladder: levels with agent ids from org.json
+- Change intake: `work-request` and `change-order` route
 
 ## Open items
-
-One row each; start the item with its kind so the table sorts:
-`risk` (score, trigger, response), `assumption` (check date),
-`client input` (client owner, stop rule date), `decision` (decider),
-`external` (regulator or platform duration with source tag).
-
 | Item | Owner | Due |
 |------|-------|-----|
-| risk R1: <cause, event, effect>; score; trigger | <agent> | <date> |
+- One row per risk (score), assumption, client input, decision or
+  external duration; start the item with its kind
+- Owner: an agent id or the client's role; Due: YYYY-MM-DD
 
 ## Hand-off
-
 | To | What they do next | By |
 |----|-------------------|----|
-| `operations-manager` | Sign off; confirm agent availability | <date> |
-| every agent | Read the plan; confirm briefed tasks and due dates | <date> |
-| `account-manager` | Chase client inputs; carry date changes | <date> |
+- Operations Manager signs off; every agent confirms briefed tasks;
+  Account Manager chases client inputs and carries date changes
+```

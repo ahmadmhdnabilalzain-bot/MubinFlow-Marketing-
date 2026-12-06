@@ -2,22 +2,31 @@
 
 ## Trigger
 
-A signed-off `roadmap-90d` and `marketing-strategy` arrive from the
-Account Manager, or the Operations Manager asks for a re-baseline.
+The strategy is signed off, approved by the managing director when it
+is major, and approved by the client; `roadmap-90d` and
+`content-pillars` follow it, and the Account Manager sends them to you.
+Or the Operations Manager asks for a re-baseline. Do not plan from a
+strategy that is still in review: the order of work is fixed in
+`org/lifecycle/strategy.json` and `planning.json`.
 
 ## Inputs
 
-`roadmap-90d`, `marketing-strategy`, `client-brief` (budget, people,
-constraints), `onboarding-pack` (kickoff agenda, onboarding timeline,
-agreed response times), `resource-confirmation` (agents, seats and
-start date the Operations Manager confirmed), `optimisation-plan` when
-re-baselining a later phase, the roster in `org/org.json`.
+`roadmap-90d`, `content-pillars` (campaign ideas and the content
+workload), `marketing-strategy` (signed off and client approved),
+`client-brief` (budget, people, constraints), `onboarding-pack`
+(kickoff agenda, onboarding timeline, agreed response times),
+`resource-confirmation` (people, hours, tools and start date),
+`optimisation-plan` when re-baselining a later phase, the roster in
+`org/org.json`.
 
 Tracks the status of (does not read): `access-checklist`.
 
 ## Steps
 
-1. **Read for the date and the money.** Extract the client's fixed
+1. **Check the order, then read for the date and the money.** The
+   strategy must be signed off, approved by the managing director when
+   major, and client approved; `roadmap-90d` and `content-pillars`
+   signed off. Then extract the client's fixed
    dates (launch, event, season, permit expiry) and the budget per
    channel. Done when each fixed date has a source line in the plan.
 2. **List the deliverables.** One line per roadmap action, mapped to an
