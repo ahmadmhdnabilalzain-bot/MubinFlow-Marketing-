@@ -1,7 +1,8 @@
 # Template: paid-media-plan
 
-Use with the [plan playbook](../playbooks/paid-media-plan.md). The plan
-stays inside the agency; the performance lead signs it off. Fill every
+Use with the [plan playbook](../playbooks/paid-media-plan.md). The
+performance lead signs it off; the client approves it and a release
+follows, which lets standing releases rest on it. Fill every
 field: a value, or "Not known:" and how it will be found, or "Not
 applicable:" and why. A repeated item (platform, campaign, scenario)
 gets every field on every item. The structure is the fenced block.
@@ -12,11 +13,15 @@ gets every field on every item. The structure is the fenced block.
 - Client: client name
 - Version: v<whole number>, YYYY-MM-DD
 - Author: `ppc-specialist`
-- Status: draft | in review | changes requested | signed off
+- Status: draft | in review | changes requested | signed off | released
 - Built from: `budget-allocation` v<n>, `marketing-strategy` v<n>,
   `measurement-plan` v<n>, `keyword-map` v<n>, `research-dossier` v<n>,
   `access-checklist` v<n>
 - Sign-off: `performance-lead`, YYYY-MM-DD
+- Client approval: name, role, YYYY-MM-DD, where the proof is (the
+  written approval of the plan; dated after the version)
+- Release: who (agent id or named person and role), YYYY-MM-DD, level
+  <n> | standing release <name>
 
 ## Objective and break-even
 - Goal: the number; the date (YYYY-MM-DD); the stage the client pays for.

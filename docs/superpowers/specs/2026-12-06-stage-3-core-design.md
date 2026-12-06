@@ -161,6 +161,7 @@ Ports, each with an in-memory or "off" form used by the proofs:
 | Runner | Run one agent on one task with the seven tools; report cost |
 | Connector | One per platform (section 6) |
 | Media | Analyse; render; generate; each job reports its cost |
+| Viewer | Watch and listen to a file; answer a fixed list, with confidence |
 | Rates | The day's dollar to dirham rate, with its source |
 
 Roles: client owner (approves plans, sets the switch, releases),
@@ -188,6 +189,16 @@ Services:
   for words from outside (a comment, a message, a file), a separate
   classification with a fixed list of answers. No answer, or an
   unsure one, is a flag.
+- **Arabic check.** No one at the operator reads Arabic
+  (`LEDGER.md` 4r). Lettering is set only by the renderer; the brand
+  sheet the client confirmed at set-up fixes names and how they are
+  said; the Arabic language editor, an eighteenth agent that writes
+  none of the pieces it reviews (`LEDGER.md` 4w), is a required
+  reviewer of every document that carries Arabic; speech is
+  transcribed without being told the expected words and compared
+  with the script. A failed or unsure check holds
+  the piece. A client setting, on by default, shows Arabic pieces to
+  the client before they go out even when review is off.
 - **Release queue.** What waits for a person, for whom (client or
   operator), with what was prepared; batches; a release is stored
   against the exact action.
@@ -216,7 +227,9 @@ versions (the stage 2 envelope); release-queue item and release;
 standing release and its usage; connection, its way in (operator's
 application, scheduling platform or the client's own credentials),
 its capabilities, tokens and keys (sealed, write-only) and consents;
-post; action; media job; cost entry; charge and invoice; spend
+post; action; media job; media asset (the stored master, a file per
+destination, a light preview, where it is used); cost entry; charge
+and invoice; spend
 entry; customer material and its permission; agent run.
 
 ## 6. Connector
@@ -246,7 +259,8 @@ Migrations in a reserved range; a Postgres Store; routes under one
 `marketing` area (the seven tools; plan approval; release by a
 person; the switch; link and unlink; call-backs; next steps); the
 screens (intake, set-up, platforms, content box, budgets and plan,
-inbox and batches, calendar, results, operator console) in English
+inbox and batches, calendar, the library of approved media with
+previews, results, operator console) in English
 and Arabic; jobs for the worker, Sync and the orchestrator; the
 approval and notice kinds; the removal group `marketing`; and a
 tested copy with only that group left in. `docs/link/mubinflow.md`

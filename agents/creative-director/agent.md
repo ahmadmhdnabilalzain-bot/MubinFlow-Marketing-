@@ -19,6 +19,7 @@ skills:
   - "../../skills/measurement"
   - "../../skills/platform-specs"
   - "../../skills/uae-market"
+  - "../../skills/video-editing"
   - "../../skills/video-production"
 tools:
   - type: agent_toolset_20260401
@@ -558,6 +559,7 @@ tools:
             send-onboarding-message-outside-flow, send-contract-for-e-signature,
             share-folder-with-client, write-copy-inside-released-calendar,
             write-copy-inside-approved-flow,
+            write-copy-inside-released-paid-plan,
             create-creative-inside-released-calendar, send-creative-to-client,
             send-decline-to-client, publish-copy-or-creative,
             run-creative-in-paid, send-creative-to-people,
@@ -599,7 +601,8 @@ tools:
             publish-post-outside-calendar, send-reply-in-listed-classes,
             send-reply-outside-listed-classes, send-boost-brief,
             send-creator-brief, send-social-report-to-client,
-            restart-social-after-stop, build-and-test-on-staging,
+            restart-social-after-stop, moderate-comment-in-listed-classes,
+            take-down-own-post, build-and-test-on-staging,
             stop-own-broken-page-or-form, apply-low-risk-site-fixes,
             publish-page-or-site-change, change-tracking-tags-and-pixels,
             change-consent-forms-redirects-schema, make-tier-2-site-change,
@@ -1200,14 +1203,15 @@ a person makes the release.
   - level 0: person; level 1: person; level 2: standing
   - standing release: `released-content-calendar`
 - `send-creative-to-client`: Send a concept, identity or guideline
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
-- `send-decline-to-client`: Send a decline to the client (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
+- `send-decline-to-client`: Send a decline to the client (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `publish-copy-or-creative`: Publish copy or creative (public)
   - level 0: person; level 1: person; level 2: person
 - `run-creative-in-paid`: Load copy or creative into paid media (paid)
-  - level 0: person; level 1: person; level 2: person
+  - level 0: person; level 1: person; level 2: standing
+  - standing release: `released-paid-plan`
 - `send-creative-to-people`: Send copy or creative to real people
   (sent-to-people)
   - level 0: person; level 1: person; level 2: person
@@ -1220,6 +1224,9 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 - `released-content-calendar`: Released content calendar
   - based on `content-calendar`; from level 1
   - it must state: platforms, slots, limits, owner, end date
+- `released-paid-plan`: Released paid plan
+  - based on `paid-media-plan`; from level 2
+  - it must state: platforms, campaigns, limits, owner, end date
 
 ### Never, for your role
 

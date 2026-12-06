@@ -1,0 +1,108 @@
+# Mixing
+
+Read when balancing speech, music and effects, ducking, equalising or
+compressing. The loudness targets are in
+[loudness-standards.md](loudness-standards.md). Inputs: loudness per
+clip, clipping data, technical data ([inputs.md](inputs.md)). Settings
+are starting points. [judgment] A person confirms by ear. Output: a
+mix sheet (see artifacts-sound-and-delivery.md).
+
+## Order of work
+
+1. Clean the voice (dialogue-cleanup.md). Done when the voice track
+   alone measures a steady level.
+2. Set the voice: dialogue centred and mono-compatible, with the voice
+   stem's integrated loudness within 1 LU of the mix target (for a
+   social mix at -14 LUFS, the voice stem sits at about -14 to -15
+   LUFS). Level clip by clip so the short-term loudness of speech
+   varies by no more than 3 LU. [judgment]
+3. Add music under the voice, then effects.
+4. Duck, equalise, compress, then limit.
+5. Export, measure the exported file, correct, export again.
+   Done when the measured numbers sit inside the target.
+
+## Levels for speech, music and effects
+
+All gaps are differences in short-term loudness between stems, read
+from input 12 (stem levels), measured while speech is present unless
+stated. [judgment]
+
+- Speech is the reference. Music under speech sits 12 to 18 dB below
+  the voice after ducking; 20 dB for a calm, wordy piece; 8 to 10 dB
+  for a music-led advert with one line of speech.
+- The duck is 6 to 10 dB deep, so the unducked bed (intro, gaps, end)
+  sits 2 to 12 dB below the voice; typically 6 to 8. Example: voice
+  -15 LUFS, bed -23 LUFS, ducked -31 LUFS, a 16 dB gap.
+- Music with no speech may rise no higher than the voice level and
+  returns to its under-speech level 0.5 s before the next word.
+- Effects: accents 6 to 10 dB below speech; ambient beds 20 to 30 dB
+  below; no more than one accent per 3 seconds.
+- Broadcasters complain of unclear speech under music, so dialogue
+  stays the priority. [S23] A person listens on consumer equipment as
+  a first-time viewer would; `person to confirm` that speech needs no
+  effort. If the measured gap is under 12 dB, lower the music first.
+
+## Ducking
+
+- Settings: threshold set where only speech opens it (about 6 dB below
+  the voice's average level), ratio 4:1 to 8:1, range (maximum
+  reduction) 6 to 10 dB, attack 50 to 100 ms, release 300 to 600 ms.
+  [judgment]
+- Keyframe method, where there is no side-chain: lower 3 frames before
+  the first word of each phrase and raise 5 frames after the last,
+  using transcript times; ramp 80 ms down, 400 ms up. Join gaps shorter
+  than 0.6 s into one duck so the music does not pump.
+- If the music still masks speech with the duck at 10 dB, cut the
+  music's band as in equalisation below rather than ducking deeper.
+
+## Equalisation in plain terms
+
+- **High-pass**: removes low rumble. Voice 80 to 110 Hz.
+- **Mud cut**: 200 to 400 Hz, 2 to 4 dB wide cut if the voice sounds
+  boxed.
+- **Presence**: 2 to 4 kHz, up to +3 dB lifts clarity; too much is
+  harsh.
+- **Air**: gentle lift above 8 kHz on a good recording only.
+- Cut before you boost. Boost no more than 4 dB at one band.
+- Music gets one carve: cut 3 dB at 2 to 4 kHz (wide) so it leaves
+  room for the voice. [judgment]
+
+## Compression in plain terms
+
+Compression turns down the loud parts so quiet parts can be heard.
+- Voice: ratio 2:1 to 3:1, threshold where only the louder words touch
+  it for 3 to 6 dB of gain reduction, attack 10 to 30 ms, release 80
+  to 150 ms. [judgment]
+- Over-compressed voice sounds flat and tiring; stop at 6 dB.
+- Limiter on the final mix: ceiling at the true-peak limit of the
+  destination, not at 0 dBFS. A limiter that works more than 3 dB
+  continuously has been asked to do the mix's job; lower the voice
+  level instead.
+- Loudness range is a result: heavy compression shrinks it. For
+  short-form it is not used (R 128 s1). [S2]
+
+## Mono and phone speakers
+
+- Most phone playback is mono or near-mono and thin below 200 Hz.
+  Compare input 8 (loudness of the mono sum) with the stereo loudness;
+  a drop of more than 3 LU means phase trouble (out-of-phase pairs).
+  [judgment] Without input 8 write `not checked: mono sum`.
+- Put voice and anything essential at the centre; wide music is fine
+  but check the mono sum.
+- Small speakers drop bass: do not rely on low notes for the effect or
+  the mood; add harmonics (a light boost at 150 to 250 Hz on the music
+  stem) so the part is heard. [judgment]
+- A person listens on a phone speaker before sign-off; the agent
+  records `person to confirm`.
+
+## Failure modes
+
+- Judging level by the meter on the timeline: measure the exported
+  file, because encoders add overshoot.
+- Music too loud at the end of a video: the final swell sets the
+  maximum short-term loudness (R 128 s1 limit). [S2]
+- Fades that bury the last word: keep the voice level until the word
+  ends, then fade.
+- Over-processing one clip so it sounds from another room: apply the
+  same chain to clips of one scene and `person to confirm` the match
+  by ear.

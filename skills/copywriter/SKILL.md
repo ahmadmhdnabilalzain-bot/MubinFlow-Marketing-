@@ -147,4 +147,4 @@ Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [platform specs](../platform-specs/SKILL.md),
 [measurement](../measurement/SKILL.md),
 [industry playbooks](../industry-playbooks/SKILL.md),
-[AI search](../ai-search/SKILL.md).
+[AI search](../ai-search/SKILL.md), [video editing](../video-editing/SKILL.md).

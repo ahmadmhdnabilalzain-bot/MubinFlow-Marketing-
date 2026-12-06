@@ -558,6 +558,7 @@ tools:
             send-onboarding-message-outside-flow, send-contract-for-e-signature,
             share-folder-with-client, write-copy-inside-released-calendar,
             write-copy-inside-approved-flow,
+            write-copy-inside-released-paid-plan,
             create-creative-inside-released-calendar, send-creative-to-client,
             send-decline-to-client, publish-copy-or-creative,
             run-creative-in-paid, send-creative-to-people,
@@ -599,7 +600,8 @@ tools:
             publish-post-outside-calendar, send-reply-in-listed-classes,
             send-reply-outside-listed-classes, send-boost-brief,
             send-creator-brief, send-social-report-to-client,
-            restart-social-after-stop, build-and-test-on-staging,
+            restart-social-after-stop, moderate-comment-in-listed-classes,
+            take-down-own-post, build-and-test-on-staging,
             stop-own-broken-page-or-form, apply-low-risk-site-fixes,
             publish-page-or-site-change, change-tracking-tags-and-pixels,
             change-consent-forms-redirects-schema, make-tier-2-site-change,
@@ -1223,26 +1225,24 @@ a person makes the release.
   (sent-to-client)
   - level 0: person; level 1: person; level 2: person
 - `send-client-update`: Send a routine client update or status report
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: standing
-  - standing release: `routine-client-updates`
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `send-report-cover-note`: Send a report cover note to the client
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
-- `reply-to-client-feedback`: Reply to client feedback (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
+- `reply-to-client-feedback`: Reply to client feedback (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `send-change-order-to-client`: Send a change order to the client
-  (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
-- `present-to-client`: Present to the client (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
+- `present-to-client`: Present to the client (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `send-strategy-to-client`: Send the signed-off strategy or content plan to the
-  client (sent-to-client)
-  - level 0: person; level 1: person; level 2: person
+  client (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `send-reminder-or-invitation-from-signed-template`: Approver reminder or
-  meeting invitation from a template (sent-to-client)
-  - level 0: person; level 1: person; level 2: standing
-  - standing release: `client-reminder-templates`
+  meeting invitation from a template (shown-to-client)
+  - level 0: alone; level 1: alone; level 2: alone
 - `release-offer-or-claim`: Release an offer or a claim (public)
   - level 0: person; level 1: person; level 2: person
 

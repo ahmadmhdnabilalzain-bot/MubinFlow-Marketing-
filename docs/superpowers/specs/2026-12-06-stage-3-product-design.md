@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 18; a later file
+owner's words in `docs/direction/` (files 2 to 26; a later file
 overrides an earlier one). The rules and the parts of the core are in
 the companion, `2026-12-06-stage-3-core-design.md`. Facts about
 outside services come from `docs/research/`; a fact not verified
@@ -50,8 +50,12 @@ before it is scheduled.
    acts inside the approved plan.
 7. A setting for comments and replies: the client handles them, or
    the agents do inside reply rules the client approved.
-8. A report each period: what ran, what it cost, what it returned.
-9. Scenario 2: the same module as a tab in MubinFlow, with every
+8. A library: every approved picture, video, voice-over and music
+   track can be previewed in the app until it is posted; then it
+   leaves the preview and the results link to the live post
+   (`LEDGER.md` 4v).
+9. A report each period: what ran, what it cost, what it returned.
+10. Scenario 2: the same module as a tab in MubinFlow, with every
    charge and every platform's spend recorded in the client's books.
 
 ## Not in the first version
@@ -250,6 +254,10 @@ exists, and where scenario 1 and scenario 2 are one codebase.
   generated, with captions, voice and sound, by the `video-editing`
   and `video-production` packs. An agent cannot watch a file: the
   Media port analyses footage first and the agent edits from that.
+- A viewer, a model that takes the finished file with its sound,
+  answers a fixed list about what only eyes and ears can judge, with
+  how sure it is (`LEDGER.md` 4u). It is a check, never the author.
+  An unsure answer, or no viewer, holds the piece for the client.
 - The agents make the first request count, by the
   `media-generation` pack: the model for the shot, the client's own
   pictures as references, no text or logo asked of a model, checks
@@ -314,7 +322,11 @@ send or charge before it is merged.
 6. A provider's job costs more than estimated, or its price
    changes. Control: a ceiling per job; the meter reads actual cost;
    the estimate table is data with a date.
-7. Arabic not reviewed by a native speaker. Open, as before.
+7. Arabic with no reviewer at the operator. Control: the renderer
+   sets all lettering; a brand sheet the client confirms once; an
+   independent machine check; the client's own look, on by default
+   (`LEDGER.md` 4r). It reduces errors; it is not a guarantee, and
+   the client's terms say so.
 
 ## Open, the owner's
 

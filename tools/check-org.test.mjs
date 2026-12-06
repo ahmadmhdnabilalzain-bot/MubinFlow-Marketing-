@@ -16,24 +16,65 @@ const ORG = {
 };
 const art = (o = {}) => ({
   id: 'plan', stage: 'onboarding', producer: 'worker', consumers: 'all',
+  inProduct: true,
   reviewers: ['boss'], signOff: 'boss',
   approval: { by: 'boss', when: 'major' }, ...o,
 });
 const LIFE = {
   onboarding: { order: ['plan'], artifacts: { plan: { needs: [],
-    cadence: 'once', clientApproval: 'none', release: true } } },
+    cadence: 'once', clientApproval: 'none', release: true,
+    releasedBy: 'person' } } },
   planning: { order: [], artifacts: {} },
 };
 const POLICY = {
   boss: { agent: 'boss', classes: [] },
   worker: { agent: 'worker', classes: [{ id: 'draft', what: 'draft',
     owner: 'worker', kind: 'internal', level0: 'alone', level1: 'alone',
-    level2: 'alone', standing: null, from: ['skills/x/SKILL.md'] }] },
+    level2: 'alone', standing: null, person: null, inProduct: true,
+    from: ['skills/x/SKILL.md'] },
+  { id: 'launch', what: 'launch', owner: 'worker', kind: 'paid',
+    level0: 'person', level1: 'person', level2: 'person', standing: null,
+    person: 'client', inProduct: true, from: ['skills/x/SKILL.md'] },
+  { id: 'post', what: 'post', owner: 'worker', kind: 'public',
+    level0: 'person', level1: 'standing', level2: 'standing',
+    standing: 'reply-rules', person: 'client', inProduct: true,
+    from: ['skills/x/SKILL.md'] }] },
   all: { agent: 'all', classes: [] },
-  standing: { default: 1, standingReleases: [] },
-  never: { never: [{ id: 'no-price', what: 'a price',
+  standing: { default: 1, standingReleases: [{ id: 'reply-rules',
+    name: 'Reply rules', owner: 'worker', basedOn: 'plan',
+    mustState: ['limits', 'owner', 'end date'], fromLevel: 1,
+    inProduct: true }] },
+  never: { never: [{ id: 'no-price', what: 'a price', person: 'operator',
     from: ['skills/x/SKILL.md'] }] },
 };
+const SERVICES = { services: ['always', 'organic-social', 'paid',
+  'paid-social', 'paid-search', 'search-optimisation', 'search-keywords',
+  'email-and-messaging', 'conversion', 'website', 'agency-only'].map(
+  (id) => ({ id, available: id !== 'agency-only',
+    ...(id === 'always' ? { artifacts: ['plan'] }
+      : { artifacts: [], partOf: 'always' }) })) };
+const doc = { artifact: 'plan', when: 'always' };
+const shot = (o = {}) => ({ person: 'client', verb: 'release',
+  gesture: 'Do.', documents: [doc], ...o });
+const SIMPLE = { person: 'client', gesture: 'Do.' };
+const PRODUCT = {
+  settings: { replies: { options: ['client', 'agents'], default: null,
+    creates: 'reply-rules', when: 'agents', note: 'None until chosen.' } },
+  screens: {
+    intake: shot(), setup: shot(), terms: SIMPLE, strategy: shot(),
+    plan: shot({ charges: 'content-creating-budget', renews: true,
+      standing: ['reply-rules'] }),
+    batch: shot({ actions: ['launch'] }),
+    campaign: shot({ actions: ['launch'] }),
+    queue: { person: 'named-on-class', gesture: 'Do.',
+      persons: ['client', 'operator'] },
+    grant: { person: 'named-on-grant', gesture: 'Do.', grants: [] },
+    change: shot(),
+    flagged: { person: 'named-on-item', holds: ['never-automatic'] },
+    link: SIMPLE, 'top-up': { ...SIMPLE, charges: 'top-up' },
+    switch: { person: 'client', on: 1, off: 2, default: 'on',
+      level0: 'no approved plan' },
+  } };
 const PACKS = { worker: { templates: ['plan'] }, boss: { templates: [] } };
 
 // Writes a fixture, lets `fn` change it, runs the CLI.
@@ -41,6 +82,7 @@ function run(fn = () => {}, extra = []) {
   const s = { org: structuredClone(ORG), arts: [art()],
     packs: structuredClone(PACKS), files: [],
     life: structuredClone(LIFE), policy: structuredClone(POLICY),
+    services: structuredClone(SERVICES), product: structuredClone(PRODUCT),
     drop: [], texts: {}, models: { boss: 'm', worker: 'm' } };
   fn(s);
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'org-'));
@@ -51,6 +93,8 @@ function run(fn = () => {}, extra = []) {
   put('org/org.json', JSON.stringify(s.org));
   put('org/artifacts.json', JSON.stringify({ artifacts: s.arts }));
   put('org/packs.json', JSON.stringify({ packs: s.packs }));
+  put('org/services.json', JSON.stringify(s.services));
+  put('org/product.json', JSON.stringify(s.product));
   for (const [k, v] of Object.entries(s.life)) {
     put(`org/lifecycle/${k}.json`, JSON.stringify(v));
   }
@@ -288,4 +332,14 @@ test('a patches record fails; --allow-patches turns that off', () => {
 test('an example without a standard status is not finished', () => {
   fails((s) => { s.texts['skills/worker/examples/plan-x.md'] =
     '# Plan (`plan`)\n\n- Status: pending\n'; }, 'not a finished artifact');
+});
+
+test('an artifact in no service fails', () => {
+  fails((s) => { s.services.services[0].artifacts = []; },
+    'artifact plan: in no service');
+});
+
+test('the product file naming an unknown artifact fails', () => {
+  fails((s) => { s.product.screens.batch.documents[0].artifact = 'ghost'; },
+    'batch: "ghost" is not an artifact');
 });

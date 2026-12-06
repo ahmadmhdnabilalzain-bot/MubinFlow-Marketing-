@@ -866,3 +866,132 @@ part lives, and what is added:
   all four are built.
 - The knowledge base an agent retrieves from is the packs themselves:
   each has a router, and an agent opens only the file a task needs.
+
+### 4t. Applied, and better than the best (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-21.md`. Knowledge in a
+pack is not the test. The test is the work: content that stands
+beside what the six agencies the owner named publish, and is better.
+
+- **A bar that can be checked.** A scout reads what those agencies
+  show in public (services, case studies, the work itself) and
+  reports facts, without judging them. From it the lead writes
+  `docs/standards/quality-bar.md`: for each kind of content, what
+  "better" means in terms a reviewer can score.
+- **Made, not described.** A finished sample is produced from the
+  packs alone, start to end: brief, script, storyboard, title sheet,
+  edit list, a rendered video, its measurements, its check report
+  and its score. The lead looks at the frames and the numbers before
+  the owner sees it, and each fault found goes back into the pack
+  that should have prevented it.
+- **Every pack is run, not only read.** A fresh agent holding only a
+  pack does its scenarios, and an independent grader scores the
+  answers against the pack's rubric and the quality bar. A pack that
+  cannot produce senior work is rewritten.
+- **Generated pictures, video and voice need the real services.**
+  Samples of those wait for the operator's ElevenLabs and Higgsfield
+  access and a small spending limit set by the owner.
+- No claim is made about quality until there is work to show.
+
+### 4u. A way to watch and to listen (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-22.md`. The agents judge
+from measurements and still frames; what needs eyes on moving
+picture or ears was marked for a person. The owner's ruling: find a
+tool that watches and listens, and use another maker's model for
+that one task where it is the one that can.
+
+- **A viewer.** The product gains a port, the viewer: a model that
+  takes the finished file itself, picture and sound, and answers a
+  fixed list of questions about it: motion, artefacts, whether lips
+  and sound agree, whether the product stays true while it moves,
+  how names and prices are said, the tone of a voice, the mood and
+  tempo of music, whether words on screen can be read. Each answer
+  comes with how sure it is.
+- **It is a check, not the author.** The agent that made the piece
+  never says it watched it. The viewer's report is an input like the
+  measurements; an unsure answer, or a viewer that is not connected,
+  still holds the piece for a person, who in this product is the
+  client.
+- **Which model** is a fact to verify, not to assume: a scout reads
+  the makers' own pages for which models accept video and sound
+  today, including the model the owner named, what they cost, their
+  limits, and what they do with what they are sent. The adapter is
+  built for the one that fits, behind the port, so it can be
+  changed.
+- This also strengthens the Arabic check (4r): Arabic speech can be
+  listened to, not only transcribed.
+- It narrows the open question on generated video and voice when
+  review is off: a piece the viewer passes with confidence can go
+  out; the rest is shown to the client.
+- The owner named a second candidate
+  (`docs/direction/2026-12-06-owner-direction-23.md`). Both named
+  models go to the scout on the same terms: whether the model exists
+  under that name, what it accepts, what it costs, whether a UAE
+  company can use it, and where a client's files would be processed
+  and kept. The choice is made on those facts.
+
+### 4v. A preview of every approved piece (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-24.md`. Every piece of
+media the module has approved can be seen and played inside the app.
+
+- **A library screen.** Pictures, videos, voice-overs and music that
+  passed sign-off, each with a preview that plays in the app, what
+  it is for, where and when it is scheduled or was published, and
+  its place in the month's plan. The client can look through it by
+  month, platform and kind of content.
+- **Approved means signed off inside the module.** Attempts that
+  were rejected are not shown to the client; the operator can see
+  them, with their cost, in the console.
+- **The module keeps its own copy.** A provider's link to a
+  generated file lapses within days, so every approved file is saved
+  in the product's own store the moment it is accepted, together
+  with a light preview version made for fast loading in the app. The
+  full file is what goes to the platforms.
+- **Kept only as long as it may be.** How long a file stays follows
+  the client's account and each platform's rule on keeping its data;
+  when a client leaves, the files are removed after a stated period.
+- The same screen is where the client finds a piece again to ask for
+  a change or a top-up.
+- **Posted means gone from the preview**
+  (`docs/direction/2026-12-06-owner-direction-25.md`). The library
+  holds what is approved and waiting. When a piece has been published
+  everywhere it was scheduled for, it leaves the library and its
+  preview file is deleted; the client sees it from then on where it
+  lives, through the link to the live post in the month's results.
+  The lead's call on the full file: it is kept for a short period
+  the operator sets (thirty days unless changed), so that a post can
+  be repaired or cut for another platform, and is then deleted.
+
+### 4w. An Arabic expert among the agents (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-26.md`. The agency gains
+an eighteenth role, the Arabic language editor.
+
+- **What it does.** It reviews everything in Arabic before sign-off:
+  captions, adverts, scripts, on-screen titles, replies, reports. It
+  checks grammar and agreement, spelling, the register (Modern
+  Standard, Gulf or Emirati usage as the brand sheet says), numerals,
+  dates and prices, lines that mix Arabic and Latin, names and their
+  transliteration, tone and cultural fit, and that the Arabic says
+  what the English says where both exist. It never reviews its own
+  writing: it writes none of the pieces it reviews.
+- **What it makes.** The client's Arabic brand sheet (4r): how the
+  brand, its products and its recurring terms are written and said,
+  which register it speaks in, how numbers are written. The client
+  confirms it once at set-up, and every agent that writes or sets
+  Arabic reads it.
+- **How it is used.** It is a required reviewer of any document that
+  carries Arabic. For Arabic speech it reads the transcript and the
+  viewer's report. Its verdict is recorded like any reviewer's.
+- **What it is not.** It is a model, not a person. The three layers
+  of 4r stand: lettering set only by the renderer, the machine checks
+  that did not write the words, and the client's own look. The
+  editor is the second layer made expert, with its own knowledge
+  pack built to the same standard as the others, and it runs on the
+  most capable model because the work is judgement.

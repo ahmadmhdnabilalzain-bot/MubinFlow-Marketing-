@@ -1,11 +1,12 @@
 # Template: lifecycle-map
 
 Artifact `lifecycle-map`, produced by this role and signed off by the
-performance lead. One map per client, versioned, reviewed every quarter
-or after any change of offer, channel or CRM. The block below is the
-whole structure; an example repeats its headings exactly. The copywriter
-reads triggers, segments and timing, the graphic designer reads the
-flows and channels, the marketing analyst reads data and tracking.
+performance lead; the client approves it. One map per client,
+versioned, reviewed every quarter or after any change of offer,
+channel or CRM. The block below is the whole structure; an example
+repeats its headings exactly. The copywriter reads triggers, segments
+and timing, the graphic designer reads the flows and channels, the
+marketing analyst reads data and tracking.
 
 ```
 # Lifecycle map (`lifecycle-map`)
@@ -17,6 +18,8 @@ flows and channels, the marketing analyst reads data and tracking.
 - Built from: `marketing-strategy` v<n>, `measurement-plan` v<n>,
   `access-checklist` v<n>
 - Sign-off: `performance-lead`, <YYYY-MM-DD>
+- Client approval: <name>, <role>, <YYYY-MM-DD>, <where the proof is>
+  (the written approval of the map; dated after the version)
 - Release: <who>, <YYYY-MM-DD>, level <n>[, standing release <name>]
 
 ## Scope

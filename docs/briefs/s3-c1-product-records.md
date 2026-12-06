@@ -164,6 +164,39 @@ built from, period, state).
 10. A plan approval names at least the budget allocation and its
     version.
 
+## Rulings made after this brief was first written (include them)
+
+Read `LEDGER.md` sections 4k and 4p to 4u, and directions 12 and 17
+to 22.
+
+- **Piece and step.** A piece is one deliverable slot of the plan; a
+  step is one kind of paid call inside it. A media job belongs to a
+  step of a piece. Rule 2 below reads: a step's attempt number is 1
+  or 2, and 3 or more only with an operator's release reference; a
+  piece records its estimate and its actual cost, and a piece whose
+  actual cost passes twice its estimate is refused without that
+  reference. Every paid call that produces or changes media is a
+  job: generate, edit, extend, upscale, repair, a paid test line,
+  training a reference set.
+- **Client settings**: `replies` (`client`, `agents`, or not yet
+  chosen), `arabicCheck` (on by default), beside the review switch.
+- **The brand sheet**: how the brand and its products are written in
+  Arabic and English and how each is said, confirmed by the client,
+  with who confirmed and when.
+- **Analysis** has fourteen parts: the twelve listed, a per-frame
+  luminance series with flashes a second and the share of the frame
+  that changes, and the viewer's report.
+- **The viewer's report**: for one file, a fixed list of questions,
+  each with an answer, how sure the viewer is (a number from 0 to
+  1), and the time range it refers to; the model that gave it; its
+  cost.
+- **An Arabic check record**: what was checked (words or speech), by
+  which check, the result (`passed`, `failed`, `unsure`), the
+  evidence.
+- **Screens and persons** come from the generated
+  `marketing-product.ts`; a release names a person kind (`client` or
+  `operator`), never `no-one`.
+
 ## Limits
 
 Touch only `packages/contract/src/marketing-product-*.ts` (not the

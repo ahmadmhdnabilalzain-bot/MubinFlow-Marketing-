@@ -11,6 +11,8 @@
       "level1": "person",
       "level2": "standing",
       "standing": "template-reexport-rules",
+      "person": "client",
+      "inProduct": true,
       "from": ["skills/graphic-designer/SKILL.md"]
     }
   ]

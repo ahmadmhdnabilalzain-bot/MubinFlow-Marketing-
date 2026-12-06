@@ -6,8 +6,9 @@ A calendar slot needs a fast, low-risk asset (a tip reel, a story
 frame, a quote card, a price-list graphic) and the Graphic Designer is
 not the right route: speed matters or the asset is a template variant.
 Craft detail (lenses, light, audio, editing) lives in the
-[video production pack](../../video-production/SKILL.md); this file is
-the making and the limits.
+[video production pack](../../video-production/SKILL.md); editing craft
+is in the [video editing pack](../../video-editing/SKILL.md); this file
+is the making and the limits.
 
 ## Inputs
 
