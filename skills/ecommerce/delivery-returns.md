@@ -1,0 +1,81 @@
+# Delivery and returns
+
+Verified: 2026-12-06. Read when setting shipping promises, choosing
+carriers or writing a returns policy.
+
+## What shoppers expect
+
+- Speed and cost are the most common reasons shoppers abandon a
+  choice, so the page must state both. [S10] Baymard's list puts slow
+  delivery second after extra costs. [S5]
+- UAE norm: next-day or same-day in Dubai and Abu Dhabi from the large
+  marketplaces; a small store can match it only in its home city.
+  Promise what you can meet; a late promise costs more than a longer
+  honest one. [judgment]
+- Delivery windows, a call or WhatsApp before arrival and a pinned
+  location matter because addresses lack postcodes. [S22]
+
+## Carriers and options
+
+- Own fleet or local couriers for same-day in one city.
+- National couriers and the postal operator for the rest of the UAE.
+- Marketplace fulfilment (Amazon FBA, noon FBN) moves stock to the
+  marketplace's network and charges per unit. [S29][S7]
+- Compare carriers on cost per delivered parcel, on-time rate, failed
+  delivery rate, cash-handling terms and tracking quality; get 30 days
+  of data before changing. [judgment]
+- Done when each emirate has a named carrier, a price and a promise.
+
+## Shipping charges
+
+1. Show the delivery cost in the cart before checkout. [S5]
+2. Free-delivery thresholds: see
+   [pricing and promotions](pricing-promotions.md).
+3. Record handling and transit time separately in feeds, in business
+   days. [S10]
+
+## Returns policy
+
+- UAE consumers can return goods bought through modern technology
+  where they are defective, damaged, not as described or delivered too
+  late to be useful; the right is lost if the goods are used, the
+  statutory period passes, or the goods are perishable or listed as
+  non-returnable by the Minister. [S27] The three-week period comes
+  from a law-firm summary; the law's own text could not be opened, so it
+  is [unverified]. The law reaches businesses selling to UAE consumers
+  from outside the UAE. [S28]
+- Whether opened roasted coffee counts as perishable under this rule
+  is unsettled. The client's terms must say how opened or unopened
+  coffee is treated, and counsel should confirm before launch.
+- Write the policy in plain words: window, condition, who pays return
+  shipping, refund time, exceptions (opened food, personalised items).
+- Mark non-returnable categories clearly on the product page.
+- On marketplaces, the marketplace's return rules apply, and fees such
+  as noon's return administration fee can be charged for returns caused
+  by seller-controllable reasons. [S7]
+
+## The economics of returns
+
+Cost per returned order = outbound shipping + return shipping +
+handling + refund-processing fee + write-off of unsellable stock,
+less the value of stock resold.
+
+- Worked case (assumed costs): AED 138 order, AED 28 out, AED 28 back,
+  AED 10 handling, perishable so stock lost at AED 58 cost: the loss is
+  about AED 124 on an order that earned AED 80 margin. Perishables
+  cannot absorb returns; fix the cause, not the policy.
+- Rule: if return rate times cost per return exceeds 20 per cent of
+  gross margin, stop acquiring that segment or product until the cause
+  (fit, description, damage, COD refusal) is fixed. [judgment]
+- Log return reasons as codes and review monthly with the product
+  owner.
+
+## Failure modes
+
+- Promise exceeds capacity in peak weeks: add a banner and extend the
+  promise before the peak.
+- Damaged-in-transit: change the pack, not the carrier first.
+- Failed delivery loops: confirm by WhatsApp the day before.
+
+Guidance for marketers, not legal advice; confirm with the regulator
+or counsel before acting.

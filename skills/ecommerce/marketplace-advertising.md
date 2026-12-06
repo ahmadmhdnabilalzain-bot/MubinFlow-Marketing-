@@ -1,0 +1,64 @@
+# Marketplace advertising basics
+
+Verified: 2026-12-06. Covers Amazon Ads (Sponsored Products) and noon
+ads. Open the platform's own help pages before quoting a setting.
+
+## How the platforms charge
+
+- **Amazon Sponsored Products**: cost-per-click ads on product listings;
+  no monthly or upfront fee; you set a maximum bid, a daily budget and
+  keyword or product targeting, or let automatic targeting choose.
+  [S24]
+- **noon ads**: Product Ads and Brand Ads are cost-per-click in a
+  first-price auction: you pay the bid you set when you win. Brand Ads
+  are for the brand or its authorised representative. [S25]
+  Dynamic bidding can raise a bid up to 2 times in high competition
+  (auto targeting only) or lower it in quiet periods; fixed bids stay
+  constant. [S25] A product campaign holds at most 200 products; group
+  products of one category and price range. [S26]
+
+## Break-even logic
+
+1. Contribution before ads per unit = price − product cost − referral
+   fee − fulfilment − returns allowance.
+2. Break-even ad cost of sale = contribution before ads ÷ price.
+3. Worked example (Rimal, AED 62 bag, FBA assumed): margin AED 35.96
+   (58 per cent); Amazon Grocery referral for items over AED 50 is 11
+   per cent, AED 6.82 [S3]; FBA fulfilment starts at AED 7.5 [S3]. Left
+   AED 21.64, so break-even ad cost of sale is at most 34.9 per cent
+   (real fulfilment fees are higher, so it is lower).
+4. Set the target ad cost of sale 5 to 10 points below break-even while
+   launching for rank, then at or below break-even when profit-led.
+   [judgment]
+
+## Campaign plan
+
+1. **Launch** (weeks 1 to 4): automatic targeting plus a manual
+   campaign on 10 to 20 exact keywords you would pay for; modest daily
+   budgets; goal: data and first sales.
+2. **Harvest** (week 5 on): move converting search terms into exact
+   match; add non-converting terms as negatives; raise bids where cost
+   of sale is under target.
+3. **Defend**: bid on your own brand name; competitors will.
+4. **Review** weekly: spend, sales, cost of sale, conversion, share of
+   voice. Done when each campaign has a target, a budget and an owner.
+
+## Decision rules
+
+- Do not raise ad spend on a listing that has lost the featured offer,
+  has stock under two weeks or has a rating under about 4.0. [judgment]
+- Pause products with 20 clicks and no sale after checking price and
+  content. [judgment]
+- noon dynamic up-and-down bidding doubles the bid in busy periods:
+  set a ceiling so a sale peak does not blow the budget. [S25]
+
+## Failure modes
+
+- Attributing marketplace sales to the own store's ad accounts.
+- Brand terms bid so high they cannibalise free sales.
+- Budget exhausted by midday, missing evening buying in Ramadan
+  ([seasonal playbooks](seasonal-playbooks.md)).
+- Ads running into stock-outs.
+
+Guidance for marketers, not legal advice; confirm with the regulator
+or counsel before acting.

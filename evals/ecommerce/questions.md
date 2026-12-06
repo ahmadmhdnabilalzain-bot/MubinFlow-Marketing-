@@ -1,0 +1,118 @@
+# Ecommerce questions
+
+Factual questions an agent must answer from the pack. Answers carry the
+file that holds them.
+
+### Q1
+
+What share of UAE retail was online in 2025, and in what year is it forecast to
+pass 20 per cent?
+About 15.7 per cent in 2025; forecast above 20 per cent by 2030
+(Euromonitor for EZDubai). File: uae-landscape.md.
+
+### Q2 What was the UAE e-commerce market size in 2025?
+AED 42.2 billion (USD 11.5 billion), 19 per cent a year growth from
+2020. File: uae-landscape.md.
+
+### Q3 What are Shopify's card rates on Basic and on Advanced in the UAE?
+2.9 per cent plus AED 1 on Basic; 2.7 per cent plus AED 1 on Advanced.
+File: store-platforms.md.
+
+### Q4 What extra fee applies on Shopify Basic if you use a third-party gateway?
+A third-party transaction fee of 2 per cent. File: store-platforms.md.
+
+### Q5 What are the Core Web Vitals thresholds for a good experience?
+LCP within 2.5 seconds, INP 200 ms or less, CLS 0.1 or less, at the
+75th percentile. File: store-platforms.md.
+
+### Q6 How many payments does Tamara offer, and when is the merchant paid?
+Up to 24 payments; the merchant is paid in full upfront.
+File: payments.md.
+
+### Q7 Why can cash on delivery be more expensive than it looks?
+Refusals add outbound and return shipping, handling, wasted ad spend
+and lost stock; with assumed costs a Rimal refusal costs AED 138.96
+(AED 81 without the lost coffee). File: payments.md.
+
+### Q8 What is the Amazon.ae referral fee for Grocery items above AED 50?
+11 per cent (5 per cent up to AED 50), excluding VAT. File:
+marketplace-listings.md.
+
+### Q9 What fulfilment fee does Amazon FBA start at in the UAE?
+From AED 7.5 per unit, plus storage; long-term storage fee at 365 days
+or more. File: marketplace-listings.md.
+
+### Q10
+
+What is noon's referral fee for Food and Beverages from 10 September 2026?
+9 per cent, with a minimum referral fee of AED 1. File:
+marketplace-listings.md.
+
+### Q11 What are Google Merchant Center's title and description limits?
+Title up to 150 characters; description up to 5,000 characters.
+File: product-feeds.md.
+
+### Q12
+
+When does Google enforce the 500 by 500 pixel minimum for product images?
+From 31 January 2027. File: product-feeds.md.
+
+### Q13
+
+What extra volume does a 20 per cent discount need at a 58 per cent margin?
+52.6 per cent more units, since 0.20 / (0.58 − 0.20). File:
+pricing-promotions.md.
+
+### Q14 What is UAE VAT and the mandatory registration threshold?
+5 per cent; AED 375,000 of taxable supplies and imports (voluntary
+from AED 187,500). File: pricing-promotions.md.
+
+### Q15 What is the average documented cart abandonment rate and its main cause?
+70.22 per cent across 50 studies; extra costs are the top cause (40
+per cent excluding "just browsing"). File: checkout.md.
+
+### Q16 How should an address form treat the postcode in the UAE?
+The UAE has no postcodes; make it optional, ask emirate, area,
+building and a phone number. File: checkout.md.
+
+### Q17 What does noon's bid model look like?
+First-price auction, cost per click; dynamic bidding can raise a bid up
+to 2 times (auto targeting only); 200 products per campaign. File:
+marketplace-advertising.md.
+
+### Q18 What Saudi customs duty exemption applies to online shipments?
+Exempt from duty when total value, including shipping, is under SAR
+1,000; 15 per cent VAT still applies. File: gcc-selling.md.
+
+### Q19
+
+What fee does Saudi customs charge on online-store shipments up to SAR 1,000?
+SAR 15 for declaration processing, from 6 October 2024. File:
+gcc-selling.md.
+
+### Q20
+
+When is Ramadan 2027 expected to begin, and what are the Dubai programme dates?
+Expected 8 February 2027, subject to moon sighting; Dubai programme
+8 February to 14 March 2027. File: seasonal-playbooks.md.
+
+### Q21 What are the Dubai Shopping Festival dates for 2026-27?
+4 December 2026 to 17 January 2027. File: seasonal-playbooks.md.
+
+### Q22
+
+How many free WhatsApp service messages does a business number get a month?
+1,000 delivered service messages per phone number, after which they
+are charged; user-to-business messages are free. File:
+customer-service.md.
+
+### Q23 What may a seller never do to get an Amazon.ae review?
+Compensate for it (payments, refunds, discounts, products, gift cards,
+warranties or services); asking for an honest review is allowed. File:
+reviews-ugc.md.
+
+### Q24
+
+What are Rimal's break-even return on ad spend and contribution before ads?
+Contribution AED 53.59 per order (38.8 per cent, after the lost-stock
+cost of refusals); break-even return on ad spend 2.58. File: unit-economics.md.
