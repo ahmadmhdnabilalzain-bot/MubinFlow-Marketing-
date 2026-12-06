@@ -1,0 +1,39 @@
+// What the application is told by its environment. No code of the
+// application names a host: this is the one place that chooses.
+export type HostConfig =
+  | { kind: "file"; folder: string };
+
+export type AppConfig = {
+  host: HostConfig;
+  /** The development sign-in form is on (never in production). */
+  devSignIn: boolean;
+  supabase: { url: string; anonKey: string } | null;
+  /** The public address of the application, for email links. */
+  origin: string;
+};
+
+type Env = Record<string, string | undefined>;
+
+/** Reads the configuration; says plainly what is missing. */
+export function readConfig(env: Env = process.env):
+  { ok: true; config: AppConfig } | { ok: false; message: string } {
+  const kind = env.MARKETING_HOST ?? "file";
+  if (kind !== "file") {
+    return { ok: false, message: `The host "${kind}" is not built yet.` };
+  }
+  const folder = env.MARKETING_RUN_FOLDER;
+  if (!folder) {
+    return { ok: false,
+      message: "MARKETING_RUN_FOLDER names the run folder; it is unset." };
+  }
+  const flag = env.MARKETING_DEV_SIGNIN === "1";
+  if (flag && env.NODE_ENV === "production") {
+    return { ok: false, message: "The development sign-in is refused in "
+      + "production: unset MARKETING_DEV_SIGNIN." };
+  }
+  const url = env.SUPABASE_URL;
+  const anonKey = env.SUPABASE_ANON_KEY;
+  return { ok: true, config: { host: { kind: "file", folder },
+    devSignIn: flag, origin: env.APP_ORIGIN ?? "http://localhost:3000",
+    supabase: url && anonKey ? { url, anonKey } : null } };
+}
