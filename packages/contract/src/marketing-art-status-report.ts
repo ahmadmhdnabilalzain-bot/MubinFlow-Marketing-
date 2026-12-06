@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
-  MarketingClock,
+  MarketingGulfTime,
   MarketingPercent,
   marketingProse,
   marketingSection,
@@ -12,6 +12,7 @@ import { MarketingAgentId } from "./marketing-org";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Overall = marketingSection({
+  issued: MarketingGulfTime,
   colour: MarketingColour,
   reason: marketingProse(500),
   committedDate: IsoDate,
@@ -65,7 +66,10 @@ const Progress = marketingSection({
   reworkPercent: MarketingPercent,
   oldestAgeDays: z.number().min(0),
   milestones: marketingTable(Milestone, { min: 3, max: 3 }),
-  holidaysOrLeave: z.array(text(1, 200)),
+  holidaysOrLeave: marketingTable(z.strictObject({
+    what: text(1, 200),
+    date: IsoDate,
+  })),
   capacityAbove90: marketingTable(z.strictObject({
     agent: MarketingAgentId,
     percent: MarketingPercent,
@@ -76,7 +80,6 @@ const Progress = marketingSection({
 /** The body of a status report, one key per section and header fact. */
 export const MarketingStatusReportBody = z.strictObject({
   reportNumber: z.number().int().min(1),
-  time: MarketingClock,
   period: z.strictObject({ from: IsoDate, to: IsoDate }),
   overall: Overall,
   redAndAmberItems: marketingTable(Item),
@@ -104,4 +107,4 @@ export const MARKETING_STATUS_REPORT_SECTIONS = {
 
 /** Body keys that hold header facts and have no `## ` heading. */
 export const MARKETING_STATUS_REPORT_HEADER =
-  ["reportNumber", "time", "period"] as const;
+  ["period", "reportNumber"] as const;

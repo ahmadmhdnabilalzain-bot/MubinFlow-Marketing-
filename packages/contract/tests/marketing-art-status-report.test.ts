@@ -16,6 +16,7 @@ describe("status-report", () => {
   it.each([
     ["a missing colour", "body.overall.colour", undefined],
     ["a colour in words", "body.overall.colour", "orange"],
+    ["an issue time without a time", "body.overall.issued", "2027-03-01"],
     ["a committed date in words", "body.overall.committedDate",
       "Monday 1 March"],
     ["a percent over 100", "body.overall.buffer.percentConsumed", 175],

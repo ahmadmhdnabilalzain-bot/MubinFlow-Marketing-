@@ -1,113 +1,151 @@
 [
   {
-    "path": "envelope.version, body.time, body.reportNumber",
-    "example": "v1, 2027-03-01 12:00, report 9, period ...",
-    "fixture": "1, \"12:00\", 9",
-    "why": "one header line joins four fields; split"
-  },
-  {
-    "path": "body.period",
-    "example": "Monday 22 to Friday 26 February 2027",
-    "fixture": {
-      "from": "2027-02-22",
-      "to": "2027-02-26"
-    },
-    "why": "a period is two dates"
-  },
-  {
-    "path": "envelope.builtFrom.0.version",
-    "example": "`project-plan` v2.1",
-    "fixture": 2,
-    "why": "a referenced version is an integer; the minor part is dropped"
-  },
-  {
-    "path": "body.overall.colour, body.overall.reason",
-    "example": "**AMBER.** Gift campaign forecast ...",
-    "fixture": "amber, and the sentence",
-    "why": "one line joins the colour and its reason; split"
-  },
-  {
-    "path": "body.overall dates",
-    "example": "Monday 1 March, Wednesday 3 March, Thursday 4 March",
-    "fixture": "2027-03-01, 2027-03-03, 2027-03-04",
-    "why": "the template asks for YYYY-MM-DD; the year is from the report"
-  },
-  {
-    "path": "body.overall.gapWorkingDays",
-    "example": "+2 working days",
-    "fixture": 2,
-    "why": "a number"
-  },
-  {
-    "path": "body.overall (Last report: 1 of 4 used; calendar buffer note)",
-    "example": "Last report: 1 of 4 used. Calendar buffer before Eid ...",
-    "fixture": null,
-    "why": "the template has no field for it"
-  },
-  {
     "path": "body.redAndAmberItems.*.cause",
-    "example": "client input ... 3 working days late; product photos ...; w...",
+    "example": {
+      "$lines": [
+        "client input (voice approval) 3 working days late;",
+        "product photos arrived 2 working days late from Omar;",
+        "waits for T26"
+      ]
+    },
     "fixture": "missing-input for all three",
-    "why": "the template says one of the playbook causes; the nearest one"
+    "why": {
+      "$lines": [
+        "Cause: one of the causes in the monitor and unblock",
+        "playbook - the example words are none of the six causes"
+      ]
+    }
   },
   {
-    "path": "body.redAndAmberItems.1.escalationLevel, .2.escalationLevel",
-    "example": "(no escalation level on the amber items)",
+    "path": "body.redAndAmberItems.*.impact",
+    "example": {
+      "$lines": [
+        "the flow is not scheduled, and the send slot of",
+        "2027-03-03 is at risk; page live on 2027-03-02 ...; ads",
+        "live on 2027-03-03"
+      ]
+    },
+    "fixture": "kept as words",
+    "why": "Impact in days - the example gives no number of days"
+  },
+  {
+    "path": "body.redAndAmberItems.1.escalationLevel and .2.escalationLevel",
+    "example": null,
     "fixture": 0,
-    "why": "the field is required; 0 means none reached"
-  },
-  {
-    "path": "body.redAndAmberItems.*.owner",
-    "example": "Copywriter, Web Developer, PPC Specialist",
-    "fixture": "copywriter, web-developer, ppc-specialist",
-    "why": "the template says owner is an agent id"
-  },
-  {
-    "path": "body.progress.holidaysOrLeave",
-    "example": "(absent from Progress)",
-    "fixture": [],
-    "why": "the example names no holiday or leave in the window"
+    "why": {
+      "$lines": [
+        "escalation level reached - the amber items give none; 0",
+        "means none reached"
+      ]
+    }
   },
   {
     "path": "body.progress.capacityAbove90",
-    "example": "Creative Director 19 of 22 hours next week (86 per cent)",
+    "example": {
+      "$lines": [
+        "`creative-director` 19 of 22 hours next week (86 per",
+        "cent); all others under 80 per cent"
+      ]
+    },
     "fixture": [],
-    "why": "86 is not above 90, so no agent is listed"
+    "why": {
+      "$lines": [
+        "Capacity: agents above 90 per cent, with the figure - 86",
+        "is not above 90"
+      ]
+    }
   },
   {
-    "path": "body.progress.milestones.*.date",
-    "example": "2 March; 3 March; 3 March",
-    "fixture": "2027-03-02; 2027-03-03; 2027-03-03",
-    "why": "the template asks for YYYY-MM-DD"
-  },
-  {
-    "path": "body.progress.alerts",
-    "example": "one run-on line with three alerts",
-    "fixture": "three strings",
-    "why": "the template says one line each"
-  },
-  {
-    "path": "body.progress (percent figures, 3 of 13, 85th percentile copy)",
-    "example": "Rework 3 of 13; copy cycle 2.0 days, 85th percentile 3.5; a...",
-    "fixture": null,
-    "why": "the template has no field for the counts and cycle figures"
-  },
-  {
-    "path": "envelope.openItems.*.due",
-    "example": "2 Mar, 1 Mar, 3 Mar, 5 Mar, closed",
-    "fixture": "ISO dates; the last row has no due",
-    "why": "Due is YYYY-MM-DD; \"closed\" is no date"
-  },
-  {
-    "path": "envelope.handOff.*.by",
-    "example": "1 Mar, 1 Mar 14:00",
-    "fixture": "2027-03-01",
-    "why": "By is a date; the time 14:00 is dropped"
-  },
-  {
-    "path": "body (intro paragraph, text after Open items)",
-    "example": "Eid gifting campaign ...; Decision 1 consequence ...",
+    "path": "body (before Overall)",
+    "example": {
+      "$lines": [
+        "Eid gifting campaign. Ramadan is estimated to have begun",
+        "about 2027-02-08 and Eid al-Fitr to fall on 2027-03-09",
+        "or 2027-03-10, by month length; they are estimates until",
+        "announced, from [the UAE market",
+        "pack](../../uae-market/SKILL.md). The plan holds",
+        "2027-03-09 to 2027-03-12 as non-working."
+      ]
+    },
     "fixture": null,
     "why": "the template has no field for it"
+  },
+  {
+    "path": "body.overall.buffer",
+    "example": "Last report: 1 of 4 used.",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "Buffer: size in days, days used, percent consumed,",
+        "percent of path done - no field for the last report"
+      ]
+    }
+  },
+  {
+    "path": "body.overall.trend",
+    "example": {
+      "$lines": [
+        "The calendar buffer before Eid (two working days before",
+        "the estimate, from 2027-03-05) is intact."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "Trend against last report: improving, flat or worsening",
+        "- no field for the remark"
+      ]
+    }
+  },
+  {
+    "path": "body.progress.reworkPercent",
+    "example": "3 of 13 reaching sign-off",
+    "fixture": null,
+    "why": "rework rate - no field for the counts"
+  },
+  {
+    "path": "body.progress (copy class)",
+    "example": {
+      "$lines": [
+        "Copy class (10 items in four weeks): median cycle 2.0",
+        "days, 85th percentile 3.5 days. Design class: 4 items,",
+        "too few for a percentile. Oldest item in progress: T31,",
+        "6 days, over the 3.5 days: amber from age alone."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "Throughput, on-time rate with sample size, rework rate,",
+        "oldest age - no field for cycle times by class"
+      ]
+    }
+  },
+  {
+    "path": "body.progress.onTime",
+    "example": "amber, the first week under 80",
+    "fixture": null,
+    "why": "on-time rate with sample size - no field for the colour"
+  },
+  {
+    "path": "body.openItems (after the table)",
+    "example": {
+      "$lines": [
+        "Decision 1 consequence if late: the Arabic flow misses",
+        "the pre-Eid week, which the plan expects to hold 22 per",
+        "cent of gift orders [judgment]; the alternative ships",
+        "English on 2027-03-03 and Arabic on 2027-03-15. Change",
+        "request CR-03 (a TikTok gift reel) was not accepted on",
+        "2027-02-25: the trade-off was 6 Designer hours or 1 day",
+        "of delay."
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "Decisions needed first: decision, decider, date,",
+        "consequence if late - the consequence has no column"
+      ]
+    }
   }
 ]
