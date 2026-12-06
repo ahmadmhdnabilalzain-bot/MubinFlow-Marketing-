@@ -966,3 +966,32 @@ media the module has approved can be seen and played inside the app.
   The lead's call on the full file: it is kept for a short period
   the operator sets (thirty days unless changed), so that a post can
   be repaired or cut for another platform, and is then deleted.
+
+### 4w. An Arabic expert among the agents (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-26.md`. The agency gains
+an eighteenth role, the Arabic language editor.
+
+- **What it does.** It reviews everything in Arabic before sign-off:
+  captions, adverts, scripts, on-screen titles, replies, reports. It
+  checks grammar and agreement, spelling, the register (Modern
+  Standard, Gulf or Emirati usage as the brand sheet says), numerals,
+  dates and prices, lines that mix Arabic and Latin, names and their
+  transliteration, tone and cultural fit, and that the Arabic says
+  what the English says where both exist. It never reviews its own
+  writing: it writes none of the pieces it reviews.
+- **What it makes.** The client's Arabic brand sheet (4r): how the
+  brand, its products and its recurring terms are written and said,
+  which register it speaks in, how numbers are written. The client
+  confirms it once at set-up, and every agent that writes or sets
+  Arabic reads it.
+- **How it is used.** It is a required reviewer of any document that
+  carries Arabic. For Arabic speech it reads the transcript and the
+  viewer's report. Its verdict is recorded like any reviewer's.
+- **What it is not.** It is a model, not a person. The three layers
+  of 4r stand: lettering set only by the renderer, the machine checks
+  that did not write the words, and the client's own look. The
+  editor is the second layer made expert, with its own knowledge
+  pack built to the same standard as the others, and it runs on the
+  most capable model because the work is judgement.

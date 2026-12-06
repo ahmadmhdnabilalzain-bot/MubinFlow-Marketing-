@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Author: the lead. It builds on
 `2026-12-06-marketing-agency-module-design.md` (section 3) and on the
-owner's words in `docs/direction/` (files 2 to 25; a later file
+owner's words in `docs/direction/` (files 2 to 26; a later file
 overrides an earlier one). The rules and the parts of the core are in
 the companion, `2026-12-06-stage-3-core-design.md`. Facts about
 outside services come from `docs/research/`; a fact not verified

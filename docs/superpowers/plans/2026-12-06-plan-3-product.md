@@ -91,6 +91,9 @@ column may run at the same time.
 - **A2**: The competitor watch: a monthly document by the marketing
   strategist (`LEDGER.md` 4q): playbook, template, example, catalogue
   and lifecycle rows, schema, fixture. After: A0.
+- **A4**: The Arabic language editor (`LEDGER.md` 4w): an eighteenth
+  agent with its knowledge pack, the Arabic brand sheet as its
+  document, and its place as a required reviewer. After: A1, A2.
 - **C1**: Contract: product records, content kinds, platforms, capability,
   consent, cost table and mix. After: A0.
 - **E4**: Engine: scope and period in gates and next steps; level from switch,

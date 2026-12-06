@@ -192,9 +192,11 @@ Services:
 - **Arabic check.** No one at the operator reads Arabic
   (`LEDGER.md` 4r). Lettering is set only by the renderer; the brand
   sheet the client confirmed at set-up fixes names and how they are
-  said; a checker that did not write the words reads them against a
-  fixed list; speech is transcribed without being told the expected
-  words and compared with the script. A failed or unsure check holds
+  said; the Arabic language editor, an eighteenth agent that writes
+  none of the pieces it reviews (`LEDGER.md` 4w), is a required
+  reviewer of every document that carries Arabic; speech is
+  transcribed without being told the expected words and compared
+  with the script. A failed or unsure check holds
   the piece. A client setting, on by default, shows Arabic pieces to
   the client before they go out even when review is off.
 - **Release queue.** What waits for a person, for whom (client or
