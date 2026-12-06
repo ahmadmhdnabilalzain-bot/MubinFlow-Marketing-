@@ -23,16 +23,23 @@
         { "artifact": "content-pillars", "status": "signed-off" }
       ],
       "cadence": "once",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
-    "task-log": { "needs": [], "cadence": "weekly", "clientApproval": "none" },
+    "task-log": {
+      "needs": [],
+      "cadence": "weekly",
+      "clientApproval": "none",
+      "release": false
+    },
     "status-report": {
       "needs": [
         { "artifact": "project-plan", "status": "signed-off" },
         { "artifact": "task-log", "status": "draft" }
       ],
       "cadence": "weekly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "work-request": {
       "needs": [
@@ -41,7 +48,8 @@
         { "artifact": "roadmap-90d", "status": "signed-off" }
       ],
       "cadence": "on-event",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "change-order": {
       "needs": [
@@ -50,7 +58,8 @@
         { "artifact": "work-request", "status": "draft" }
       ],
       "cadence": "on-event",
-      "clientApproval": "always"
+      "clientApproval": "always",
+      "release": true
     }
   }
 }

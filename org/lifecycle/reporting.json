@@ -14,7 +14,8 @@
     "paid-report": {
       "needs": [{ "artifact": "measurement-plan", "status": "signed-off" }],
       "cadence": "weekly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": true
     },
     "social-report": {
       "needs": [
@@ -23,7 +24,8 @@
         { "artifact": "measurement-plan", "status": "signed-off" }
       ],
       "cadence": "weekly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": false
     },
     "ranking-report": {
       "needs": [
@@ -35,6 +37,7 @@
       ],
       "cadence": "monthly",
       "clientApproval": "none",
+      "release": true,
       "feeds": ["optimisation-plan"]
     },
     "lifecycle-report": {
@@ -44,6 +47,7 @@
       ],
       "cadence": "monthly",
       "clientApproval": "none",
+      "release": false,
       "feeds": ["optimisation-plan"]
     },
     "client-report": {
@@ -53,7 +57,8 @@
         { "artifact": "lifecycle-report", "status": "signed-off" }
       ],
       "cadence": "monthly",
-      "clientApproval": "none"
+      "clientApproval": "none",
+      "release": true
     },
     "client-update": {
       "needs": [
@@ -62,6 +67,7 @@
       ],
       "cadence": "weekly",
       "clientApproval": "none",
+      "release": true,
       "feeds": ["client-update"]
     },
     "account-plan": {
@@ -72,6 +78,7 @@
       ],
       "cadence": "quarterly",
       "clientApproval": "none",
+      "release": false,
       "feeds": ["account-plan"]
     }
   }
