@@ -190,30 +190,29 @@ Stage 3 is designed and planned; part 3A has begun.
   rounds on `video-editing` (to round 6), `video-production` (round
   3), `media-generation` (round 4), `platform-specs` (encoding
   settings).
+- Merged since: E6, content money and media in the engine (after an
+  independent review and a fix round); C3 (platform, item and amount
+  on an action; the campaign as created; one client-id type); the
+  shared pack `motion-design` (29 packs now).
 - In a fix round after independent review: E5, outward actions in
   the engine (`claude/s3-e5`: the sweep held; flags hid the Arabic
   rule, an unreadable date let an early release pass, and one usage
-  snapshot let a batch pass a cap); `motion-design`
-  (`claude/kb-motion-design`: stale pointers, and the lessons of the
-  first sample were missing).
-- Nearly done: E6, content money and media in the engine
-  (`claude/s3-e6`: review fixes applied; it is adopting the new
-  record fields). C3 on `claude/s3-c1` (platform, item and amount on
-  an action; the campaign as created; one client-id type).
-- In independent review: the `arabic-editor` pack, for the Arabic
-  itself. A round follows that also gives the Arabic and bilingual
-  rules one home (the files that disagree are listed in the lead's
-  notes; homes: `video-editing/arabic-titles.md` for one frame or two
-  files, `creative-director/frameworks/typography-arabic-latin.md`
-  for the size ratio).
-- Then: E4 after E5; the media documents past `video-brief` in the
-  catalogue with a learning log, and the last "kickoff" names.
+  snapshot let a batch pass a cap); the `arabic-editor` pack
+  (`claude/s3-a4`: faults in its Arabic and its tests, and the pass
+  that gives the Arabic and bilingual rules one home).
+- Running: D1, the media documents and the learning log
+  (`claude/s3-d1`, brief `s3-m-docs.md`); V1, the second finished
+  piece (`claude/s3-v1`, brief `s3-v1-applied-sample-2.md`); a join
+  step on `claude/s3-q1` (the quality bar against the new packs, and
+  the link to `motion-design` from three role packs and the two
+  video packs).
+- Then: E4 after E5; the core units of plan 3.
 - The applied sample V0 (`claude/s3-v0`) is finished and NOT
   accepted: correct in measurement and in its Arabic lettering, weak
   in picture (composition, depth, type scale, no product shown). It
-  stays on its branch. Its lessons went into the packs; a second
-  piece is made once `motion-design` is merged, and then the six
-  tests of the quality bar.
+  stays on its branch. Its lessons went into the packs; the second
+  piece (V1) is being made from them, and then the six tests of the
+  quality bar.
 - When merging units: each regenerates `agents/` and
   `skills/document-shapes/`; on a conflict there, take either side
   and run `npm run gen`. A router (`SKILL.md`) can conflict or pass
