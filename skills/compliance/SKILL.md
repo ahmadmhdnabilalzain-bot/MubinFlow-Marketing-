@@ -103,15 +103,23 @@ Sector rules:
   schools, nurseries, universities and training centres.
 - [Financial promotion](financial-promotion.md): read for banks,
   loans, insurance, investing, forex and virtual assets.
+- [Financial regimes in detail](financial-promotion-regimes.md): read
+  for CBUAE, VARA, DFSA and ADGM clauses behind the summary.
 - [Restricted categories](restricted-categories.md): read for
   alcohol, tobacco, vaping, gaming, betting and similar.
+- [Restricted categories, adjacent](restricted-categories-more.md):
+  read for gaming licences, pork, weapons, CBD, hotels and the gaps.
 
 Rights, platforms and technology:
 
 - [IP and likeness](ip-and-likeness.md): read for music, images,
   logos, photographing people and national symbols.
+- [IP and likeness: people and symbols](ip-and-likeness-more.md):
+  read for photographing people, minors, drones and national symbols.
 - [Meta and Google ad policies](platform-ad-policies-meta-google.md):
   read before building Meta or Google ads.
+- [Google Ads and YouTube policies](platform-ad-policies-meta-google-more.md):
+  read before building Google, Merchant Center or YouTube ads.
 - [TikTok, Snapchat and LinkedIn ad policies](platform-ad-policies-other.md):
   read before building ads on those platforms.
 - [AI-generated content](ai-generated-content.md): read when any

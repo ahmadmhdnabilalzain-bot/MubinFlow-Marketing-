@@ -41,23 +41,23 @@ Rules for an agent:
 
 - Where an author creates a work for another person, the copyright
   belongs to that person, unless agreed otherwise in writing
-  [S81 Art 28(1)]. Employee works made in the job belong to the
+  [S81] Art 28(1). Employee works made in the job belong to the
   employer, taking the worker's intellectual effort into account
-  [S81 Art 28(2)].
+  [S81] Art 28(2).
 - Whether Art 28(1) makes the agency's client the owner of
   agency-made work, without a signed term, is not something to
   rely on [judgment]. Put it in the contract.
 - Freelancers, photographers and influencers are not employees.
   Take a written assignment or licence stating the right, the
-  object, the duration and the place [S81 Art 9(1)].
+  object, the duration and the place [S81] Art 9(1).
 - Moral rights stay with the creator and cannot be assigned
-  [S81 Art 5]. The contract should allow edits and cropping, and
+  [S81] Art 5. The contract should allow edits and cropping, and
   say how credit is given.
 - A joint work needs a written agreement before any one author
-  exercises the rights alone [S81 Art 26]. Do not publish a
+  exercises the rights alone [S81] Art 26. Do not publish a
   co-created asset on one author's say-so.
 - For films, the producer represents the authors in the agreement
-  on use, unless otherwise agreed [S81 Art 29(5)]. Get the
+  on use, unless otherwise agreed [S81] Art 29(5). Get the
   producer's signature, plus the composer's if music was made
   for the film.
 - A work made for the client by the agency belongs to the client
@@ -70,37 +70,37 @@ Four layers apply at once. Clear all of them.
 - Copyright law: where someone has agreed to be photographed or
   recorded, the photographer or client may not keep, publish,
   exhibit or distribute the image without that person's permission,
-  unless agreed otherwise [S81 Art 45].
+  unless agreed otherwise [S81] Art 45.
 - Exceptions to that rule: publication on the occasion of public
   events unless the authorities prohibit it, coverage of public
   government events held in a public place, and publication the
   authorities have authorised in the public interest. All are
   subject to no prejudice to the person's honour, reputation or
-  standing [S81 Art 45].
+  standing [S81] Art 45.
 - Cybercrime law: using an information network to invade private or
   family life without consent is an offence. The listed acts
   include taking photos of third parties in any public or private
   place, publishing photos or scenes even if true with intent to
   harm, and photographing accident or disaster victims or the dead
-  without consent [S83 Art 44]. The stated range is at least six
+  without consent [S83] Art 44. The stated range is at least six
   months and/or a fine of AED 150,000 to 500,000 in the text
-  read [S83 Art 44]. Later amendments were not checked
+  read [S83] Art 44. Later amendments were not checked
   [unverified].
 - Penal Code: taking or sending a photo of a person in a private
   place without consent, and publishing private or family life
-  secrets even if true, is an offence [S84 Art 431].
+  secrets even if true, is an offence [S84] Art 431.
 
 What this means in practice:
 - "It was a public place" is not a safe answer. The cybercrime text
   names photos in public places, and turns on intent and consent
-  [S83 Art 44]. Where a recognisable person is the subject of an
+  [S83] Art 44. Where a recognisable person is the subject of an
   ad, get a signed release [judgment].
 - Crowd shots at events: a wide shot at a public event is the case
-  Art 45 has in mind [S81 Art 45]. A close-up that picks out one
+  Art 45 has in mind [S81] Art 45. A close-up that picks out one
   person for an advert is not [judgment].
 - Staff and models: the person portrayed may authorise publication
   of their image, even without the photographer's permission,
-  unless agreed otherwise [S81 Art 45]. Take both permissions
+  unless agreed otherwise [S81] Art 45. Take both permissions
   [judgment].
 - Release content: name, the campaign, channels, territory,
   duration, paid use, edits and withdrawal terms. Keep a copy
@@ -111,12 +111,12 @@ What this means in practice:
   consent for that use. Health advertising rules sit in the
   healthcare file of this pack.
 - Accident, injury or disaster images: never use in marketing
-  [S83 Art 44(4)].
+  [S83] Art 44(4).
 - Geolocation of a third party: do not publish or track a named
-  person's location data [S83 Art 44(5)].
+  person's location data [S83] Art 44(5).
 - Altering a person's photo or scene to insult or defame has a
   higher stated range, at least one year and/or AED 250,000 to
-  500,000 [S83 Art 44]. Do not use face-swap or deepfake tools on
+  500,000 [S83] Art 44. Do not use face-swap or deepfake tools on
   any real person.
 
 ## 4. Minors
@@ -140,20 +140,20 @@ What this means in practice:
   body that can license media filming, including in free zones
   such as DIFC. Media production covers commercials and
   photography. Outdoor filming covers open spaces such as roads,
-  beaches and parks [S86 Arts 1, 4].
+  beaches and parks [S86] Arts 1, 4.
 - Before issuing a permit, DFTC coordinates with public and private
   entities, which must approve filming at their locations
-  [S86 Art 5(a)].
+  [S86] Art 5(a).
 - Fines in the schedule of the 2014 text: AED 25,000 for filming
   without a permit and AED 15,000 for filming in an unapproved
-  place [S86 Sch 2, Art 11]. This resolution is from 2014 and
+  place [S86] Sch 2, Art 11. This resolution is from 2014 and
   later changes or exemptions were not checked [unverified].
   Ask the DFTC for current rules.
 - Outside Dubai, no filming permit page was opened for Abu Dhabi,
   Sharjah or other emirates [unverified]. Ask the client's
   location owner and the emirate's media or tourism authority.
 - A phone-only shoot on a public street for a commercial is still
-  "photography" in the Dubai definition [S86 Art 1]. Treat any
+  "photography" in the Dubai definition [S86] Art 1. Treat any
   paid-ad shoot as needing a permit check [judgment].
 - Government buildings, military and security sites: a press report
   dated March 2026 says the State Security Department banned
@@ -201,14 +201,14 @@ Flag:
   government-issued guideline, not the statute itself, and its
   date was not shown [S85].
 - The trade mark law bars flags and State symbols as marks
-  [S82 Art 3(3)].
+  [S82] Art 3(3).
 - Mocking or insulting the State, its flag, emblem or anthem is a
   crime with a stated penalty of up to five years and a fine of at
-  least AED 500,000 [S84 Art 184].
+  least AED 500,000 [S84] Art 184.
 
 Rulers and leaders:
 - Mocking, insulting or damaging the reputation of the President is
-  a crime with a stated range of 15 to 25 years [S84 Art 183].
+  a crime with a stated range of 15 to 25 years [S84] Art 183.
 - The guideline says to use only official portraits, to ask the UAE
   Government Media Office before custom portraits, and not to
   manipulate the images [S85]. Its scope is portraits displayed
@@ -257,7 +257,7 @@ Hand to a person when:
 Sahaab Skin Clinic wants a National Day carousel: a patient smiling
 in the clinic, the flag in the corner, and a clip from a hired drone
 over Jumeirah.
-1. Patient: written consent for this use is needed [S81 Art 45]. Dr
+1. Patient: written consent for this use is needed [S81] Art 45. Dr
    Reem signs off the health claim in the health file. No consent,
    no post.
 2. Flag: remove it. A promotion with the flag is outside the

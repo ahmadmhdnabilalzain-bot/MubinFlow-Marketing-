@@ -69,7 +69,7 @@ Consequences for work:
 
 ## 3. Federal PDPL: the rules a marketer applies
 
-Definitions that matter [S21 Art 1]:
+Definitions that matter [S21] Art 1:
 
 - Personal data covers anything relating to an identified or
   identifiable person, including voice, image, electronic identifier

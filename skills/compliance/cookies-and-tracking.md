@@ -160,7 +160,7 @@ without further conflict [S24][S21][judgment]:
    A persistent footer link or icon opens settings. [S24]
 6. Withdrawal is one action, as easy as the accept. [S21][S23]
 7. Store: choice, time, banner text version, country. This is your
-   proof. [S21 Art 6(1)(a)]
+   proof. [S21] Art 6(1)(a)
 8. Re-ask when purposes or vendors change, and at least every 12
    months [judgment]. DIFC requires an ongoing check that the person
    would still expect the processing and treats no reply as

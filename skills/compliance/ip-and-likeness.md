@@ -24,72 +24,72 @@ the document that lets you use it. If you cannot name both, the asset
 is not cleared.
 
 - Copyright arises on creation; registration is not a condition of
-  protection [S81 Art 4(2)]. "It has no (c) mark" clears nothing.
+  protection [S81] Art 4(2). "It has no (c) mark" clears nothing.
 - Only the author, successor or right holder may authorise use,
   including copying, public communication, modification and
-  publication online [S81 Art 7].
+  publication online [S81] Art 7.
 - A licence or transfer of economic rights is valid only in writing,
   and must state the right, the object, the duration and the place
-  [S81 Art 9(1)]. A chat message saying "fine, use it" is weak
+  [S81] Art 9(1). A chat message saying "fine, use it" is weak
   evidence [judgment]. Ask for an email or signed licence naming
   the channels, the territory and the dates.
-- Rights not expressly granted stay with the author [S81 Art 9(2)].
+- Rights not expressly granted stay with the author [S81] Art 9(2).
   A licence for "web" does not cover paid social or print
   [judgment].
 - Moral rights are perpetual and cannot be assigned: credit, and a
   ban on distorting edits that harm the author's reputation
-  [S81 Art 5]. Cropping, recolouring or captioning someone's
+  [S81] Art 5. Cropping, recolouring or captioning someone's
   artwork can breach this even where you hold a licence
   [judgment].
 
 ## 2. Copyright term and what is not protected
 
 - Economic rights run for the author's life plus 50 years; works
-  of applied art run 25 years from first publication [S81 Art 20].
+  of applied art run 25 years from first publication [S81] Art 20.
   Do not assume an old image is free. Check the author's death year
   and the first-publication year, then ask a person if either is
   unknown.
-- Ideas and methods are free; their expression is not [S81 Art 3(1)].
+- Ideas and methods are free; their expression is not [S81] Art 3(1).
   A competitor's campaign idea may be copied in concept; its
   copy, layout, photograph and music may not [judgment].
 - Official documents such as legal texts, and purely informative
   news, are outside protection, but an original compilation of them
-  is protected [S81 Art 3]. Do not read this as permission to lift
+  is protected [S81] Art 3. Do not read this as permission to lift
   a newspaper's article, photo or layout [judgment].
 - Quotation: short excerpts or analyses for criticism, discussion or
   information are allowed with the source and author named
-  [S81 Art 22(5)]. An advert is not criticism or information.
+  [S81] Art 22(5). An advert is not criticism or information.
   Never use this exception for a campaign asset [judgment].
 - Personal copying is limited to one copy for purely personal,
-  non-profit, non-professional use [S81 Art 22(1)]. Saving a
+  non-profit, non-professional use [S81] Art 22(1). Saving a
   reel to repost on a brand account is outside it.
 - Works of fine or applied art, or architecture, that permanently
-  stand in public places may be shown in broadcasts [S81 Art 22(7)].
+  stand in public places may be shown in broadcasts [S81] Art 22(7).
   This is a copyright exception only. It does not override a
   property owner's own usage policy (see section 7).
 
 ## 3. Trade marks
 
 - A mark can be words, logos, shapes, colours, sound or smell
-  [S82 Art 2]. Protection lasts ten years from the filing date and
-  is renewable [S82 Art 21(1)].
+  [S82] Art 2. Protection lasts ten years from the filing date and
+  is renewable [S82] Art 21(1).
 - Not registrable and so not usable as your client's mark: public
   logos, flags, badges, coins, banknotes and symbols of the State,
   other States or organisations, and imitations of them
-  [S82 Art 3(3)]. Also religious symbols [S82 Art 3(5)], and a
+  [S82] Art 3(3). Also religious symbols [S82] Art 3(5), and a
   third party's name, photo, logo or nickname without prior approval
-  [S82 Art 3(7)].
+  [S82] Art 3(7).
 - Famous marks: copying, translating, Arabising or transliterating a
   famous mark is barred for identical or similar goods, and for
   unrelated goods where a link or damage is likely
-  [S82 Art 3(13)-(14)]. Check translations of competitor names in
+  [S82] Art 3(13)-(14). Check translations of competitor names in
   Arabic ad copy and hashtags [judgment].
 - A mark may not contain "franchise", "registered", "copyright" or
-  similar words [S82 Art 3(15)]. Use the (R) symbol only for a
+  similar words [S82] Art 3(15). Use the (R) symbol only for a
   mark you have seen on the Ministry register [judgment].
 - Counterfeiting or knowingly using an imitated mark for commercial
   purposes is a criminal offence, with a fine range of AED 100,000
-  to 1,000,000 stated in the text [S82 Art 49]. Affixing or using
+  to 1,000,000 stated in the text [S82] Art 49. Affixing or using
   another's mark in bad faith is in the same article.
 - The text read gives no general exception for naming a competitor
   or reseller's brand in an advert. Whether a reseller may use a
@@ -116,7 +116,7 @@ Decision rule for a new client name, slogan or logo:
   [judgment].
 - People in stock images: check for a model release that covers
   advertising. UAE law lets a photographed person control keeping,
-  publishing and distributing their image [S81 Art 45]. An
+  publishing and distributing their image [S81] Art 45. An
   editorial image of a recognisable person is not safe for a
   client advert [judgment].
 - Stock image of a UAE place or building: search for the owner's
@@ -133,9 +133,9 @@ Decision rule for a new client name, slogan or logo:
 Law:
 - Using a song or recording needs authorisation from the right
   holders, and online making-available is a use needing it
-  [S81 Art 7]. Producers and performers hold neighbouring rights
-  [S81 Art 19]. A score composed specially for an audio-visual work
-  makes the composer a joint author [S81 Art 29(1)(d)].
+  [S81] Art 7. Producers and performers hold neighbouring rights
+  [S81] Art 19. A score composed specially for an audio-visual work
+  makes the composer a joint author [S81] Art 29(1)(d).
 
 Licensing bodies, as of this check:
 - The Ministry of Economy and Tourism lists two collective
@@ -171,12 +171,12 @@ Rules for an agent:
 
 - Re-sharing inside a platform's own share tool is the platform's
   licence question; reposting a file to the brand's account is a
-  new use needing the creator's permission [S81 Art 7].
+  new use needing the creator's permission [S81] Art 7.
 - Get written permission before every repost: the creator's
   handle, the exact asset, the channels, whether paid
   amplification is allowed, the duration, and whether the creator
-  may withdraw [S81 Art 9(1)] [judgment].
-- Ask the same of every person visible in the clip [S81 Art 45].
+  may withdraw [S81] Art 9(1) [judgment].
+- Ask the same of every person visible in the clip [S81] Art 45.
 - A comment saying "sure" under the post is thin evidence. Save a
   screenshot and ask for a repeat by direct message or email
   [judgment].
@@ -241,14 +241,14 @@ the background, and a skyline cut-away with Burj Khalifa to say
 "Dubai roasted".
 1. The song is a commercial track. No client licence. Replace it with
    a track from the platform's commercial library or one licensed in
-   writing [S81 Art 7].
+   writing [S81] Art 7.
 2. The skyline: Emaar's policy bars use in advertising without
    approval [S90]. Swap to a generic skyline or Layla (founder)
    requests approval from Emaar in writing; do not publish before a
    reply.
 3. The freelancer film-maker has no contract. Take a written
    assignment or licence naming Instagram, TikTok and paid media
-   for 12 months in the UAE [S81 Art 9(1)].
+   for 12 months in the UAE [S81] Art 9(1).
 4. Result for Layla: a short asset log and two open items. Nothing
    is published until the film-maker's signature and either Emaar's
    reply or a replaced shot.

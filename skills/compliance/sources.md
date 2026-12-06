@@ -1,0 +1,843 @@
+# Sources
+
+Every source used in this pack. Tags such as [S12] point here.
+
+## S1
+- title: Federal Decree by Law No. (55) of 2023 Concerning Media Regulation
+- publisher: UAE Government (official text as hosted by Dubai Development Author
+- url: https://dda.gov.ae/-/media/FC851090038F4C97B352FBB5F0BD929F.pdf
+- published: 2023-10-02
+- retrieved: 2026-12-06
+- tier: P
+- supports: media law scope, definitions, Art 12, 17, 20, 23, 31
+## S2
+- title: Cabinet Resolution 68 of 2024, Media Law Executive Regulation
+- publisher: UAE Cabinet via UAE Legislation portal
+- url: https://uaelegislation.gov.ae/en/legislations/2547/download
+- published: 2024-06-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: Art 27 licensed activities, Art 28 extra standards, Art 33 ad rules
+## S3
+- title: Media Content Standards
+- publisher: National Media Authority (UAE)
+- url: https://nma.gov.ae/en/uae/media-content-standards
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: the regulator's published list of the media content standards
+## S4
+- title: Advertiser Permit (initiatives page, exemptions)
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/who-we-are/initiatives/advertiser-permit
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: who is exempt from the Advertiser Permit
+## S5
+- title: NMA Roles (mandate and establishing law)
+- publisher: National Media Authority (UAE)
+- url: https://nma.gov.ae/en/about/office-roles
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: NMA set up by Decree-Law 11 of 2025; replaces Media Council
+## S6
+- title: Decree No. (66) of 2024 designating the competent authority in Dubai
+- publisher: Supreme Legislation Committee, Emirate of Dubai
+- url: https://dlp.dubai.gov.ae/Legislation%20Reference/2024/Decree%20No.%20(66)%20of%202024%20Regulating%20Media.pdf
+- published: 2024-12-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: Dubai Media Council and DDA as competent authorities; DIFC covered
+## S7
+- title: UAE influencer licence deadline looms
+- publisher: Pinsent Masons (Out-Law News)
+- url: https://www.pinsentmasons.com/out-law/news/uae-influencer-licence-deadline-looms
+- published: 2026-01-29
+- retrieved: 2026-12-06
+- tier: S
+- supports: permit conditions, fees, visitor permit, deadline history
+## S8
+- title: UAE Cabinet Decision No. 42 of 2025 on media content violations
+- publisher: Clyde & Co
+- url: https://www.clydeco.com/en/insights/2025/05/uae-media-regulations-framework
+- published: 2025-05-29
+- retrieved: 2026-12-06
+- tier: S
+- supports: Resolutions 41 and 42 of 2025: start date, scope, grievance
+## S9
+- title: A Guide to the DIFC Financial Promotions Prohibition
+- publisher: Dubai Financial Services Authority
+- url: https://www.dfsa.ae/application/files/2315/8385/1314/A-GUIDE-TO-THE-DIFC-FINANCIAL-PROMOTIONS-PROHIBITION-June-2018.pdf
+- published: 2018-06
+- retrieved: 2026-12-06
+- tier: P
+- supports: DIFC financial promotion rule and exceptions (2018 guide)
+## S10
+- title: Federal Decree by Law Establishing and Regulating the NMA (record)
+- publisher: UAE Legislation portal (UAE Government)
+- url: https://uaelegislation.gov.ae/en/legislations/3943
+- published: 2025-09-30
+- retrieved: 2026-12-06
+- tier: P
+- supports: NMA decree-law 11/2025 issued 30 Sep 2025, effective 1 Jan 2026, act
+
+## S11
+- title: Federal Law No. 15 of 2020 on Consumer Protection
+- publisher: Ministry of Economy and Tourism (hosted copy)
+- url: https://www.moet.gov.ae/documents/20121/0/Law_15_2020_pdf.pdf/b676fd26-275c-3652-e949-8b3663e7bd79
+- published: 2020-11-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: misleading ads, prices, Arabic, promotion licence, penalties
+## S12
+- title: Cabinet Decision 66 of 2023, Executive Regulation of Law 15/2020
+- publisher: Ministry of Economy and Tourism (hosted copy)
+- url: https://www.moet.gov.ae/documents/20121/0/CabinetDecision_66_2023_pdf.pdf/01f05bd9-a15b-b353-b297-f834152e1c3a
+- published: 2023-07-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: price display, discount permit, warranty, e-commerce, fines
+## S13
+- title: Consumer Protection and Commercial Control Legislations
+- publisher: Ministry of Economy and Tourism
+- url: https://www.moet.gov.ae/en/consumer-protection-legislations
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: list of instruments incl. 2026 amendment, Decision 120/2022
+## S14
+- title: Consumer protection (UAE Government portal)
+- publisher: u.ae, UAE Government
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: complaint channels, economic departments, 800 1222
+## S15
+- title: Guidance on Commercial Permits: Sales and Promotions
+- publisher: ADGM Registration Authority
+- url: https://assets.adgm.com/download/assets/Guidance+Commercial+Permits+Sales+and+Promotions.pdf/99e47c4e75fd11f18f837ab36ad862c7
+- published: 2026-07
+- retrieved: 2026-12-06
+- tier: P
+- supports: ADGM discount and promotion categories, permit process
+## S16
+- title: Dubai Economy on sales and discounts as marketing tools
+- publisher: Dubai Media Office (Government of Dubai)
+- url: https://mediaoffice.ae/en/news/2020/july/13-07/dubai-economy
+- published: 2020-07-13
+- retrieved: 2026-12-06
+- tier: P
+- supports: Dubai permit duty, offer types, raffle permit contents
+## S17
+- title: Dubai Economy launches Dubai Raffles platform
+- publisher: Dubai Media Office (Government of Dubai)
+- url: https://mediaoffice.ae/en/news/2021/May/22-05/Dubai-Economy-launches-Dubai-Raffles-platform-to-manage-promotional-campaigns-and-draws
+- published: 2021-05-22
+- retrieved: 2026-12-06
+- tier: P
+- supports: digital platform for raffles and scratch-and-win in Dubai
+## S18
+- title: Advertising Guide
+- publisher: National Media Council (via u.ae)
+- url: https://assets.u.ae/api/public/content/895e103ca19241ba9cf15cbad70e86de?v=4ee13341
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ad conditions, exaggeration, social-media disclosure rules
+## S19
+- title: Competitions, promotions, prize draws, sweepstakes, raffles
+- publisher: Al Tamimi and Company
+- url: https://www.tamimi.com/law-update-articles/competitions-promotions-prize-draws-sweepstakes-raffles-and-instant-prizes-sales-promotions-in-the-u
+- published: 2016-03
+- retrieved: 2026-12-06
+- tier: S
+- supports: dated practice on permits, cash prizes, festivals, other emirates
+## S20
+- title: Media Law and Advertising Standards in the UAE
+- publisher: Al Tamimi and Company
+- url: https://www.tamimi.com/law-update/technology-edition/articles/media-law-and-advertising-standards-in-the-uae-key-rules-and-restrictions/
+- published: 2025-12
+- retrieved: 2026-12-06
+- tier: S
+- supports: influencer disclosure, misleading and exclusivity limits
+
+## S21
+- title: Federal Decree by Law 45 of 2021 on Protection of Personal Data
+- publisher: UAE Legislation portal (uaelegislation.gov.ae)
+- url: https://uaelegislation.gov.ae/en/legislations/1972/download
+- published: 2021-09-20
+- retrieved: 2026-12-06
+- tier: P
+- supports: PDPL definitions, scope, Arts 4 and 6, rights, Arts 9, 22-23, 26-29
+## S22
+- title: Data protection laws (Digital UAE)
+- publisher: The Official Portal of the UAE Government (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: PDPL in force 2 Jan 2022, UAE Data Office, sector laws list
+## S23
+- title: Data Protection Law, DIFC Law No. 5 of 2020, consolidated July 2025
+- publisher: Dubai International Financial Centre (DIFC)
+- url: https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-law.pdf
+- published: 2025-07
+- retrieved: 2026-12-06
+- tier: P
+- supports: DIFC Arts 6, 12, 34, 41 and Schedule 2 fines
+## S24
+- title: DIFC Data Protection Regulations, consolidated version 2
+- publisher: Dubai International Financial Centre (DIFC)
+- url: https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf
+- published: 2023-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: Regulation 9: cookies, pixels, consent, default settings
+## S25
+- title: Direct Marketing and Electronic Communications (DIFC-DP-GL-10 Rev 02)
+- publisher: DIFC Commissioner of Data Protection
+- url: https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/registrars-and-commissioners/guidance-and-handbooks/information-provision--right-of-individuals/direct_marketing__electronic_communications.pdf
+- published: 2022-07-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: bought lists, scraping, soft opt-in, suppression lists
+## S26
+- title: Guidance on the ADGM DPR 2021, Part 2 (Data Subjects' Rights)
+- publisher: ADGM Office of Data Protection
+- url: https://assets.adgm.com/download/assets/ADGM%2BDPR%2B2021%2BGuidance%2BPart%2B2.pdf/4dfcd0f4595511ef8933e27828504259
+- published: 2021-08-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: ADGM objection to marketing, legitimate interests, timing
+## S27
+- title: Office of Data Protection: Guidance (ADGM)
+- publisher: Abu Dhabi Global Market
+- url: https://www.adgm.com/operating-in-adgm/office-of-data-protection/guidance
+- published: 2024-08-13
+- retrieved: 2026-12-06
+- tier: P
+- supports: ADGM guidance set, SCCs under Art 42(2), controller registration
+## S28
+- title: Federal Law No. (2) of 2019 on ICT in Health Fields
+- publisher: UAE Legislation portal (uaelegislation.gov.ae)
+- url: https://uaelegislation.gov.ae/en/legislations/1209
+- published: 2019-02-06
+- retrieved: 2026-12-06
+- tier: P
+- supports: health data scope incl free zones, Arts 13, 16 and 24
+## S29
+- title: One region, multiple regimes: regulatory divergence in GCC
+- publisher: Stephenson Harwood
+- url: https://www.stephensonharwood.com/insights/one-region-multiple-regimes-regulatory-divergence-in-gcc/
+- published: 2026-11-25
+- retrieved: 2026-12-06
+- tier: S
+- supports: PDPL regulations unpublished, new authority, regime comparison
+## S30
+- title: Updates to consent mode for traffic in the European Economic Area
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13695607?hl=en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: EU user consent policy, consent mode v2 parameters, EEA scope
+
+## S31
+- title: Cabinet Resolution No. (56) of 2024 Concerning the Telemarketing
+  Regulations
+- publisher: UAE Legislation portal (uaelegislation.gov.ae)
+- url: https://uaelegislation.gov.ae/en/legislations/2519/download
+- published: 2024-06-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: scope, definitions, calling hours, call limits, DNCR, records
+## S32
+- title: Cabinet Resolution on administrative violations and penalties under
+  the Telemarketing Regulations (No. 57 of 2024)
+- publisher: UAE Legislation portal (uaelegislation.gov.ae)
+- url: https://uaelegislation.gov.ae/en/legislations/2523
+- published: 2024-06-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: penalty gradation, 6-month repeat rule, appeal; fine tables not
+  opened
+## S33
+- title: Ministry of Economy, TDRA announce new resolutions on telemarketing
+- publisher: Emirates News Agency (WAM)
+- url: https://www.wam.ae/article/13yhgc9-ministry-economy-tdra-announce-new-resolutions
+- published: 2024-06-09
+- retrieved: 2026-12-06
+- tier: S
+- supports: official summary of the two resolutions and reported fine amounts
+## S34
+- title: Regulatory Policy: Unsolicited Electronic Communications v1.0, with
+  Annex 1 Mobile Spam
+- publisher: Telecommunications Regulatory Authority (now TDRA)
+- url: https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/Unsolicited-Elrctronic-Commuincations--pdf.ashx
+- published: 2009-12-30
+- retrieved: 2026-12-06
+- tier: P
+- supports: spam definition, UAE link, consent record content, unsubscribe
+## S35
+- title: TDRA FAQs (SMS spam, AD- sender blocking, promotional SMS rules)
+- publisher: TDRA
+- url: https://tdra.gov.ae/en/FAQs
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 07:00 to 21:00 window, AD- senders, 7726 codes, transactional
+## S36
+- title: Telemarketing / Voice Spam (consumer tool hub)
+- publisher: TDRA
+- url: https://tdra.gov.ae/en/consumer-tool-hub/topics/telemarketing-voice-spam
+- published: 2026-07-13
+- retrieved: 2026-12-06
+- tier: P
+- supports: DNCR registration and reporting short codes
+## S37
+- title: Federal Decree-Law on Combatting Rumours and Cybercrimes (No. 34 of
+  2021)
+- publisher: UAE Legislation portal (uaelegislation.gov.ae)
+- url: https://uaelegislation.gov.ae/en/legislations/1526
+- published: 2021
+- retrieved: 2026-12-06
+- tier: P
+- supports: Articles 17, 19, 25, 43, 44, 48, 52, 53, 55, 62, 64
+## S38
+- title: Media regulation (Decree-Law 55 of 2023, content standards, IAM)
+- publisher: u.ae, official UAE Government portal
+- url: https://u.ae/en/media/media-in-the-uae/media-regulation
+- published: 2025-11-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: media content standards, IAM categories, A'men reporting
+## S39
+- title: WhatsApp Business Messaging Policy
+- publisher: WhatsApp (Meta)
+- url: https://whatsappbusiness.com/policy/
+- published: 2026-09-23
+- retrieved: 2026-12-06
+- tier: P
+- supports: opt-in, templates, 24-hour window, opt-out, enforcement
+## S40
+- title: Federal Decree-Law No. (45) of 2021 on the Protection of Personal Data
+- publisher: UAE Legislation portal (uaelegislation.gov.ae)
+- url: https://uaelegislation.gov.ae/en/legislations/1972/download
+- published: 2021
+- retrieved: 2026-12-06
+- tier: P
+- supports: consent proof, withdrawal, right to object to direct marketing
+
+## S41
+- title: Standards for Medical Advertisement Content on Social Media v1.1
+- publisher: Dubai Health Authority, Health Regulation Sector
+- url: https://www.dha.gov.ae/uploads/042022/Standards%20for%20Medical%20Advertisement%20Content%20in%20Social%20Media2022433965.pdf
+- published: 2022-08-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: DHA social media ad rules, banned words, before-after, consent
+## S42
+- title: Issue or renew a licence for a health advertisement
+- publisher: Ministry of Health and Prevention (MOHAP)
+- url: https://mohap.gov.ae/en/w/issue-license-/-renew-license-for-a-health-advertisement
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: who applies, 3 working days, one account, translation rule
+## S43
+- title: Transfer of MOHAP services to the Emirates Drug Establishment
+- publisher: Ministry of Health and Prevention (MOHAP)
+- url: https://mohap.gov.ae/en/mte
+- published: 2025-12-30
+- retrieved: 2026-12-06
+- tier: P
+- supports: medical product advert approval moved to EDE portal
+## S44
+- title: EDE bans influencer promotion of medical products
+- publisher: Gulf News
+- url: https://gulfnews.com/uae/health/emirates-drug-establishment-bans-influencer-promotion-of-medical-products-1.500755088
+- published: 2026-11-20
+- retrieved: 2026-12-06
+- tier: S
+- supports: EDE pre-approval, influencer ban, POM advert discussion
+## S45
+- title: Dubai aesthetic clinics face action over edited images
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2026/09/03/dubai-aesthetic-clinics-to-face-disciplinary-action-over-edited-social-media-images/
+- published: 2026-09-03
+- retrieved: 2026-12-06
+- tier: S
+- supports: DHA circular of August 2026, same-lens and no-editing rule
+## S46
+- title: Technical Guidelines for Health Supplements v2.0 (DM-HSD-GU29-TGHS2)
+- publisher: Dubai Municipality, Health and Safety Department
+- url: https://dmpmedia.dm.gov.ae/uploads/2024/07/DM-HSD-GU29-TGHS2_Technical-Guidelines-for-Health-Supplements_V2.pdf
+- published: 2024-05-04
+- retrieved: 2026-12-06
+- tier: P
+- supports: supplement registration, advert pre-approval, prohibited claims
+## S47
+- title: Calorie Declaration and Healthy Claims in Food Service Establishments
+- publisher: Dubai Municipality, Food Safety Department
+- url: https://dmpmedia.dm.gov.ae/uploads/2021/04/Guide-for-Calorie-Declaration-in-Food-Establishments-v30-22-Nov-2020.pdf
+- published: 2020-11-22
+- retrieved: 2026-12-06
+- tier: P
+- supports: food claims substantiation, healthy claim, GSO 2333 reference
+## S48
+- title: Technical Guidelines for Cosmetics and Personal Care Products v2.1
+- publisher: Dubai Municipality, Health and Safety Department
+- url: https://dmpmedia.dm.gov.ae/uploads/2026/01/DM-HSD-GU116-CPCP2_Technical-Guidelines-for-Cosmetic-Personal-Care-Products_V2.1.pdf
+- published: 2025-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: cosmetics registration, advert pre-approval, medical claims ban
+## S49
+- title: Halal National Mark
+- publisher: Ministry of Industry and Advanced Technology (MoIAT)
+- url: https://moiat.gov.ae/en/halal
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: halal mark optional, halal certificate rule, certification bodies
+## S50
+- title: Ministerial Decision 84 of 2012: organic by-law (Fed. Law 5 of 2009)
+- publisher: Ministry of Environment and Water (UAE), text hosted by FAO FAOLEX
+- url: https://faolex.fao.org/docs/pdf/uae143076E.pdf
+- published: 2012
+- retrieved: 2026-12-06
+- tier: P
+- supports: organic label thresholds 95 and 70 per cent, control body label
+
+## S61
+- title: VARA Regulations on Marketing of Virtual Assets 2024
+- publisher: Virtual Assets Regulatory Authority (VARA), Dubai
+- url: https://rulebooks.vara.ae/sites/default/files/en_net_file_store/VARA_EN_419_VER1.pdf
+- published: 2024-08-31
+- retrieved: 2026-12-06
+- tier: P
+- supports: VA marketing scope, I.B.3, I.C.2-I.C.5, exemptions, fines
+## S62
+- title: A. Marketing Regulations (VARA rulebook, Part VII Section A)
+- publisher: Virtual Assets Regulatory Authority (VARA), Dubai
+- url: https://rulebooks.vara.ae/rulebook/marketing-regulations
+- published: 2024-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: duty to comply with the Marketing Regulations; version date
+## S63
+- title: Federal Decree-Law 6 of 2025: Central Bank and Insurance
+- publisher: UAE Legislation portal (Ministry of Justice)
+- url: https://uaelegislation.gov.ae/en/legislations/3284/download
+- published: 2025-09-08
+- retrieved: 2026-12-06
+- tier: P
+- supports: Art 60 promotion prohibition, Art 61 activities, Art 168 fine
+## S64
+- title: Federal Decree-Law of 2025 on the Capital Market Authority
+- publisher: UAE Legislation portal (Ministry of Justice)
+- url: https://uaelegislation.gov.ae/en/legislations/4001/download
+- published: 2025-10-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: CMA replaces SCA (Art 2); in force 1 January 2026
+## S65
+- title: CBUAE Consumer Protection Standards, Article 2
+- publisher: Central Bank of the UAE Rulebook
+- url: https://rulebook.centralbank.ae/en/rulebook/article-2-disclosure-and-transparency-1
+- published: 2020-12-25
+- retrieved: 2026-12-06
+- tier: P
+- supports: advertising conduct by licensed institutions, languages
+## S66
+- title: GEN 3 Financial Promotions (DFSA General Module)
+- publisher: Dubai Financial Services Authority Rulebook
+- url: https://dfsaen.thomsonreuters.com/entiresection/15119
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Article 41A prohibition, GEN 3.4 to 3.6 rules
+## S67
+- title: COB 3 Core Rules, Communication of Information and Marketing
+- publisher: Dubai Financial Services Authority Rulebook (VER51/07-26)
+- url: https://dfsaen.thomsonreuters.com/entiresection/12414
+- published: 2026-07
+- retrieved: 2026-12-06
+- tier: P
+- supports: COB 3.2 clear, fair, not misleading; marketing content
+## S68
+- title: Appendix 2 Amendments to Conduct of Business Rulebook (COBS)
+- publisher: ADGM Financial Services Regulatory Authority
+- url: https://assets.adgm.com/download/assets/Appendix+2+-+Amendments+to+COBS.pdf/c34c5a14ca8d11f0ba8986b0547c81e0
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: insurance marketing 7.3.1, independent review guidance
+## S69
+- title: The UAE's finfluencer regime (Clyde & Co insight)
+- publisher: Clyde & Co
+- url: https://www.clydeco.com/zh/insights/2026/09/the-uae-s-finfluencer-regime
+- published: 2026-09-07
+- retrieved: 2026-12-06
+- tier: S
+- supports: finfluencer resolution summary, carve-outs, cumulative permits
+## S70
+- title: UAE introduces new licencing regime for finfluencers
+- publisher: Pinsent Masons Out-Law
+- url: https://www.pinsentmasons.com/out-law/news/uae-new-licensing-regime-finfluencers
+- published: 2025-06-12
+- retrieved: 2026-12-06
+- tier: S
+- supports: finfluencer resolution; free-zone scope; fee waiver
+
+## S71
+- title: Federal Law on Combating Tobacco (Federal Law No. 15 of 2009)
+- publisher: UAE Legislation portal (Ministry of Justice)
+- url: https://uaelegislation.gov.ae/en/legislations/1206
+- published: 2009-12-22
+- retrieved: 2026-12-06
+- tier: P
+- supports: Art 4 tobacco advertising ban; Art 14 fine; Art 17
+## S72
+- title: Cabinet Resolution on the Executive Regulations of the tobacco law
+- publisher: UAE Legislation portal (Ministry of Justice)
+- url: https://uaelegislation.gov.ae/en/legislations/1205
+- published: 2013-07-21
+- retrieved: 2026-12-06
+- tier: P
+- supports: Arts 5-10, 13-14 ads ban, related goods, shisha rules
+## S73
+- title: Cabinet Resolution No. 68 of 2024, Executive Regulation, Media Law
+- publisher: UAE Legislation portal (Ministry of Justice)
+- url: https://uaelegislation.gov.ae/en/legislations/2547/download
+- published: 2024-06-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: Art 27(1)(g), Art 28(3), Art 33 advertising conditions
+## S74
+- title: Cabinet Resolution on administrative violations, media regulation
+- publisher: UAE Legislation portal (Ministry of Justice)
+- url: https://uaelegislation.gov.ae/en/legislations/2868
+- published: 2025-04-16
+- retrieved: 2026-12-06
+- tier: P
+- supports: scope incl free zones; repeat fine doubling; effective date
+## S75
+- title: UAE issues Federal Decree-Law establishing National Media Authority
+- publisher: National Media Authority (WAM)
+- url: https://www.nma.gov.ae/en/office-news/uae-government-issues-federal-decree-law-establishing-organising-national-media-authority
+- published: 2025-12-18
+- retrieved: 2026-12-06
+- tier: P
+- supports: Authority replaces UAE Media Council; content standards role
+## S76
+- title: Federal Decree by Law Establishing the National Media Authority
+- publisher: UAE Legislation portal (Ministry of Justice)
+- url: https://uaelegislation.gov.ae/en/legislations/3943
+- published: 2025-09-30
+- retrieved: 2026-12-06
+- tier: P
+- supports: effective date 1 January 2026; legislation status active
+## S77
+- title: What is Commercial Gaming
+- publisher: General Commercial Gaming Regulatory Authority
+- url: https://www.gcgra.gov.ae/en/commercial-gaming/what-is-commercial-gaming
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: gaming definition; promotion versus gaming tests
+## S78
+- title: GCGRA Issues Warning Against Unlicensed Lottery and Gaming Operators
+- publisher: General Commercial Gaming Regulatory Authority
+- url: https://www.gcgra.gov.ae/en/news/press-releases/december-2024-press-release-gcgra-issues-warning-against-unlicensed-lottery-and-gaming-operators
+- published: 2024-12-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: sole lottery licence; airport lotteries; advertiser risk
+## S79
+- title: How to Comply with Responsible Gaming
+- publisher: General Commercial Gaming Regulatory Authority
+- url: https://www.gcgra.gov.ae/en/responsible-gaming/how-to-comply-with-responsible-gaming
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: licensee advertising standards, youth and vulnerable groups
+## S80
+- title: UAE Media Council warns influencers against covert vape promotions
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/government/uae-media-council-warns-influencers-against-covert-vape-promotions
+- published: 2025-10-20
+- retrieved: 2026-12-06
+- tier: S
+- supports: Media Council statement that vape advertising is prohibited
+
+## S81
+- title: Federal Decree-Law 38/2021 on Copyrights and Neighbouring Rights
+- publisher: Abu Dhabi government site (unofficial English translation)
+- url: https://added.gov.ae/ipu/-/media/Files/Batch-3/copyright.pdf
+- published: 2021-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: Arts 3-5, 7, 9, 19-20, 22, 26, 28-29, 39, 45 on ownership, term
+  and photographing persons; translation, not the official portal text
+
+## S82
+- title: Federal Decree-Law 36/2021 on Trademarks (English text)
+- publisher: FAOLEX (FAO), copy of the federal text
+- url: http://faolex.fao.org/docs/pdf/uae241644E.pdf
+- published: 2021-09
+- retrieved: 2026-12-06
+- tier: S
+- supports: Arts 2, 3, 4, 21, 49-50 on marks, unregistrable symbols,
+  famous marks, ten-year term, counterfeiting
+
+## S83
+- title: Federal Decree-Law 34/2021 on Countering Rumors and Cybercrimes
+- publisher: ADGM (hosted English translation of the federal text)
+- url: https://assets.adgm.com/download/assets/Federal%2BDecreeLaw%2BNo%2B34%2Bof%2B2021%2BOn%2BCountering%2BRumors%2Band%2BCybercrimes.pdf/7b3c845c864f11ef8ccdca0b2c1f6c13
+- published: 2021-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: Art 44 privacy offences covering photos, publishing, victims,
+  location data; later amendments not checked
+
+## S84
+- title: Federal Decree-Law 31/2021 promulgating the Crimes and Penalties Law
+- publisher: FAOLEX (FAO), copy of the federal text
+- url: http://faolex.fao.org/docs/pdf/uae244494E.pdf
+- published: 2021-09
+- retrieved: 2026-12-06
+- tier: S
+- supports: Arts 183-184 (President, State, flag, emblem, anthem) and
+  Art 431 (private life, photos in private places)
+
+## S85
+- title: UAE Flag and Official Portraits Guidelines
+- publisher: UAE Government Media Office (hosted by MOHESR)
+- url: https://mohesr.gov.ae/Ar/MediaCenter/Documents/UAE%20Flag%20and%20Official%20Portraits%20Guideline_Updated_Nov.pdf
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: no commercial, trade mark or advertising use of the flag;
+  official portraits only, no manipulation
+
+## S86
+- title: Executive Council Resolution No. (50) of 2014 (media filming)
+- publisher: Dubai Legislation Portal
+- url: https://dlp.dubai.gov.ae/Legislation%20Reference/2014/Executive%20Council%20Resolution%20No.%20(50)%20of%202014.html
+- published: 2014
+- retrieved: 2026-12-06
+- tier: P
+- supports: DFTC sole licensing of filming in Dubai, definitions, fines
+  schedule; later changes not checked
+
+## S87
+- title: UAS registration (drones)
+- publisher: General Civil Aviation Authority
+- url: https://www.gcaa.gov.ae/en/uas-registration
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: operator authorisation, permissions, security clearance for
+  cameras, recreational limits
+
+## S88
+- title: From Prompt to Property: Who Owns AI-Generated IP in the UAE?
+- publisher: Al Tamimi and Company
+- url: https://www.tamimi.com/law-update/the-technology-issue-2026/articles/from-prompt-to-property-who-owns-ai-generated-ip-in-the-uae/
+- published: 2026
+- retrieved: 2026-12-06
+- tier: S
+- supports: no computer-generated work rule, human authorship reading,
+  training and infringement risk; not a Ministry statement
+
+## S89
+- title: Collective Management in Music Guide announcement
+- publisher: Ministry of Economy and Tourism
+- url: https://www.moet.gov.ae/en/-/ministry-of-economy-and-tourism-launches-collective-management-in-music-guide-setting-fees-for-music-use-in-caf%C3%A9s-restaurants-hotels-radio-stations-tv-channels-malls-and-airlines
+- published: 2026-08-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: two collective management bodies, covered venues, fees from
+  December 2026, exemptions, no mention of social media
+
+## S90
+- title: Emaar asset usage policy
+- publisher: Emaar Properties
+- url: https://www.emaar.com/en/emaar-asset-usage-policy/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: prior written approval for Emaar assets such as Burj Khalifa
+  in advertising, media or branding; fees may apply
+
+## S91
+- title: Meta Advertising Standards (index and policy pages)
+- publisher: Meta Transparency Centre
+- url: https://transparency.meta.com/policies/ad-standards/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: policy layers, alcohol UAE ban, tobacco, drugs, personal
+  attributes, SIEP, locally illegal; sub-pages under /ad-standards/
+## S92
+- title: Online gambling and gaming (Meta ad standards)
+- publisher: Meta Transparency Centre
+- url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/gambling-games/
+- published: 2026-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: Meta authorisation, unsupported markets, 18+ targeting
+## S93
+- title: Financial and insurance products (Meta ad standards)
+- publisher: Meta Transparency Centre
+- url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/financial-services/
+- published: 2026-10-29
+- retrieved: 2026-12-06
+- tier: P
+- supports: authorisation, 18+, prohibited loans and products
+## S94
+- title: Cryptocurrency products and services (Meta ad standards)
+- publisher: Meta Transparency Centre
+- url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/cryptocurrency-products-and-services/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: permission rule, accepted UAE licences (ADGM, CBUAE, DFSA, VARA)
+## S95
+- title: Health and wellness (Meta ad standards)
+- publisher: Meta Transparency Centre
+- url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 18+ rule, weight loss, cosmetic, before-and-after rules
+## S96
+- title: Special ad categories (Marketing API); branded content guide
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/special-ad-category
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: categories, US Canada Europe scope, targeting limits;
+  also branded-content guide at .../guides/branded-content
+## S97
+- title: Continuing to create age-appropriate ad experiences for teens
+- publisher: Meta Newsroom
+- url: https://about.fb.com/news/2023/01/age-appropriate-ads-for-teens/
+- published: 2023-01-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: teens reached by age and location only; restricted topics
+## S98
+- title: WhatsApp Business Messaging Policy
+- publisher: WhatsApp
+- url: https://whatsappbusiness.com/policy/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: opt-in, restricted goods, regulated verticals, templates,
+  enforcement
+## S99
+- title: Google Advertising Policies Help and Merchant Center policies
+- publisher: Google Ads Policy Help
+- url: https://support.google.com/adspolicy/answer/6008942
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: structure; answers 6020955, 6018017, 6012382, 176031,
+  2464998, 143465, 15416897, 9338593, 12390454, 12109263, 14898815,
+  9703665; Merchant 6149970
+## S100
+- title: Updates to Financial products and services policy (Jan, Feb 2023)
+- publisher: Google Ads Policy Help
+- url: https://support.google.com/adspolicy/answer/12862725
+- published: 2023-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: UAE CFD and forex licensing; UAE crypto exchange rules
+  (Feb 2023 notice is answer 13280538)
+
+## S101
+- title: Misleading and false content (TikTok Advertising Policies)
+- publisher: TikTok For Business
+- url: https://ads.tiktok.com/help/article/tiktok-ads-policy-misleading-and-false-content
+- published: 2026-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: AIGC label rule for ads, likeness of public figures
+## S102
+- title: About the Commercial Content Disclosure setting for advertisers
+- publisher: TikTok For Business
+- url: https://ads.tiktok.com/help/article/about-the-commercial-content-disclosure-setting-for-advertisers
+- published: 2025-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: Paid partnership label, 24-hour response, TikTok One
+## S103
+- title: Financial Services (TikTok Advertising Policies)
+- publisher: TikTok For Business
+- url: https://ads.tiktok.com/help/article/tiktok-ads-policy-financial-services?lang=en
+- published: 2026-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: licence and 18+ rules, UAE crypto trade licence
+## S104
+- title: Healthcare and Pharmaceuticals (TikTok Advertising Policies)
+- publisher: TikTok For Business
+- url: https://ads.tiktok.com/help/article/tiktok-ads-policy-healthcare-pharmaceuticals
+- published: 2026-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: UAE health entries, medical claims, clinics, approvals
+## S105
+- title: Snap Advertising Policies
+- publisher: Snap Inc.
+- url: https://snap.com/ad-policies
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Snap restricted categories, UAE targeting limits, likeness
+## S106
+- title: LinkedIn Advertising Policies
+- publisher: LinkedIn
+- url: https://www.linkedin.com/legal/ads-policy
+- published: 2025-11-18
+- retrieved: 2026-12-06
+- tier: P
+- supports: LinkedIn prohibited and restricted content, targeting, review
+## S107
+- title: Expanding GenAI Transparency for Meta's Ads Products
+- publisher: Meta
+- url: https://about.fb.com/news/2025/02/gen-ai-transparency-metas-ads-products/
+- published: 2025-02-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: AI info label on ads, third-party detection, June 2026 update
+## S108
+- title: Disclosing use of GenAI content (YouTube Help)
+- publisher: Google YouTube Help
+- url: https://support.google.com/youtube/answer/14328491?hl=en-GB
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: what creators must disclose, exemptions, auto labels
+## S109
+- title: Updates to AI labelling requirements (July 2026)
+- publisher: Google Ads Policy Help
+- url: https://support.google.com/adspolicy/answer/17257106?hl=en-GB
+- published: 2026-07-09
+- retrieved: 2026-12-06
+- tier: P
+- supports: AI label setting, election synthetic content checkbox
+## S110
+- title: Media regulation (UAE Government portal)
+- publisher: The United Arab Emirates Government portal (u.ae)
+- url: https://u.ae/en/Media/Media-In-The-UAE/Media-regulation
+- published: 2025-11-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: Decree-Law 55/2023 content standards, no AI mention on page
