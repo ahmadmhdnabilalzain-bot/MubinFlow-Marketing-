@@ -5,7 +5,8 @@
 - Author: `project-manager`
 - Status: signed off
 - Built from: `roadmap-90d` v1, `marketing-strategy` v1,
-  `client-brief` v1, `onboarding-pack` v1, `resource-confirmation` v1
+  `content-pillars` v1, `client-brief` v1, `onboarding-pack` v1,
+  `resource-confirmation` v1
 - Sign-off: `operations-manager`, 2027-01-08
 
 Phase 1 of the 90-day plan, 2027-01-11 to 2027-02-12. File name:
