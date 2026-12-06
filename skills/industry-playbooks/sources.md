@@ -372,16 +372,16 @@ practitioner or vendor.
 - published: 2026-03-25
 - retrieved: 2026-12-06
 - tier: X
-- supports: Ramadan 2026 evening revenue, order hours and volume; 1.64m Ramadan orders
+- supports: Ramadan 2026 evening revenue, order hours, volume (vendor data)
 
 ## S82
-- title: From 4am snacks to pre-iftar rush: how Dubai residents shop online during Ramadan
+- title: From 4am snacks to pre-iftar rush: Dubai online shopping in Ramadan
 - publisher: Khaleej Times
 - url: https://www.khaleejtimes.com/ramadan/how-dubai-residents-shop-online-holy-month-careem-noon
 - published: 2026-02-22
 - retrieved: 2026-12-06
 - tier: S
-- supports: Ramadan 2026 start 18 February; delivery hours; suhoor spike; final week
+- supports: Ramadan 2026 start; delivery hours; suhoor spike; final week
 
 ## S83
 - title: Booking.com fees: complete guide for hosts
@@ -390,10 +390,10 @@ practitioner or vendor.
 - published: 2024-06-24
 - retrieved: 2026-12-06
 - tier: X
-- supports: Booking.com commission 10 to 25 per cent, payment fee; global, not UAE
+- supports: Booking.com commission range and payment fee; global, not UAE
 
 ## S84
-- title: Abu Dhabi to reduce tourism, municipality fee for hotels, restaurants from September 1
+- title: Abu Dhabi to reduce tourism and municipality fees for hotels
 - publisher: Gulf News
 - url: https://gulfnews.com/business/tourism/abu-dhabi-to-reduce-tourism-municipality-fee-for-hotels-restaurants-from-september-1-1.1691779751161
 - published: 2023-08-11
@@ -402,7 +402,7 @@ practitioner or vendor.
 - supports: Abu Dhabi tourism fee 4 per cent and municipality fee 4 per cent from 2023
 
 ## S85
-- title: Abu Dhabi updates hotel classification manual with new categories, sustainability rules
+- title: Abu Dhabi updates hotel classification manual with new categories
 - publisher: Khaleej Times
 - url: https://www.khaleejtimes.com/business/abu-dhabi-updates-hotel-classification-manual-new-categories
 - published: 2026-09-16
@@ -417,7 +417,7 @@ practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: X
-- supports: vendor claims: DET partner, permit support, UAE ticketing; no fees stated
+- supports: vendor claims: DET partner, permit support; no fees stated
 
 ## S87
 - title: How to get an event permit in the UAE (2025 edition)
@@ -426,4 +426,4 @@ practitioner or vendor.
 - published: 2025-09-19
 - retrieved: 2026-12-06
 - tier: X
-- supports: DET named for Dubai, DCT for Abu Dhabi; permit cost range; vendor guide
+- supports: DET for Dubai, DCT for Abu Dhabi; permit cost range; vendor guide
