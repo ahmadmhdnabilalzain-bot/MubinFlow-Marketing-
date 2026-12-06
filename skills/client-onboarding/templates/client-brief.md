@@ -1,9 +1,13 @@
 Producer: client-onboarding. Sign-off: account-manager. Readers: every
 consumer in the Hand-off table. Each line in the block says what a
-senior fills in. Label every fact `stated` (client said), `observed`
-(you saw it) or `assumed` (say how to confirm). A field with no value
-says "Not known:" and how it will be found. The KPI tree is not here:
-the marketing strategy owns it.
+senior fills in. The source of a claim is recorded in the field that
+has one: Evidence in the competitors table and the source line in
+Customers use `stated` (the client said it), `observed` (you saw or
+ran it) or `assumed` (say how to confirm); elsewhere keep the label in
+your notes. A field with no value says "Not known:" and how it will be
+found. A competitor that is a category, not a firm, has "Not
+applicable:" and why in its site address. The KPI tree is not here: the
+marketing strategy owns it.
 
 ```
 # Client brief (`client-brief`)
@@ -72,7 +76,8 @@ like to them at day 90.
 
 ## 7. Competitors
 | Name | Site address | Kind | Why listed | Evidence |
-One row per competitor: direct, indirect or aspirational.
+One row per competitor: direct, indirect or aspirational. Evidence is
+one of: stated | observed | assumed.
 
 ## 8. Offer and sales process
 - Price points (AED) and margin as a percentage.
@@ -90,13 +95,16 @@ One row per competitor: direct, indirect or aspirational.
 - Accounts that exist and who owns them.
 - What ran before, results the client claims, what was never tried.
 - Conversion events the client tracks today: name, tool, what fires
-  it, last verified (YYYY-MM-DD). "None" if none.
+  it, last verified (YYYY-MM-DD). List only events that exist;
+  "none" if none.
 
 ## 11. Baseline
 - Date taken (YYYY-MM-DD).
 | Number | Value | Source and window | Tracking class |
-One row per number: value with unit, source with window, and the
-tracking class: trusted | partial | broken.
+One row per number: one value with its unit (a rating and a review
+count are two rows), source with window, and the tracking class:
+trusted | partial | broken. A number with no value yet is "Not known:"
+and how it will be found.
 
 ## 12. Constraints and permits
 - Sector permits and numbers held or outstanding; claims restrictions.
