@@ -4,10 +4,16 @@ Verified: 2026-12-06. Read before quoting any number to a client.
 
 ## How to use these numbers
 
-- The paid-search figures below are global and US-centred, from
-  Google and Microsoft Ads accounts of one agency network [S1]. Costs
-  in the UAE differ by auction, language and service price. Use them as
-  a sanity check, never as a promise or a target.
+- The paid-search figures below are global. The source page states no
+  country, no sample size and no period; it says only that it draws on
+  thousands of its customers' campaigns on Google Ads and Microsoft
+  Ads, and it is dated 1 June 2026 [S1]. Costs in the UAE differ by
+  auction, language and service price. Use them as a sanity check,
+  never as a promise or a target.
+- Every figure in the list below was re-read against the page's tables
+  on 2026-12-06 and matched. The page prints the same CPL, USD 67.36,
+  for health and fitness and for career and employment: treat that one
+  with extra care.
 - Currency: figures are in US dollars as published. State that when you
   quote them; convert with the current rate rather than a remembered one.
 - A cost per lead tells nothing without close rate and margin: derive
@@ -16,7 +22,8 @@ Verified: 2026-12-06. Read before quoting any number to a client.
 
 ## Search ads by sector [S1]
 
-Format: CPC, click-through rate, conversion rate, cost per lead.
+Country and sample not stated by the source. Format: CPC, click-through
+rate, conversion rate, cost per lead.
 
 - Real estate: USD 3.22; 7.61%; 3.70%; USD 102.51.
 - Physicians and surgeons: USD 4.76; 6.61%; 12.43%; USD 40.04.
@@ -30,7 +37,7 @@ Format: CPC, click-through rate, conversion rate, cost per lead.
 - Home and home improvement: USD 8.33; 6.47%; 8.05%; USD 90.92.
 - Automotive for sale: USD 2.27; 8.28%; 6.01%; USD 44.26.
 - Automotive repair and service: USD 4.35; 5.56%; 15.51%; USD 29.96.
-- Travel: USD 2.14; CTR not captured; 5.83%; USD 44.70.
+- Travel: USD 2.14; 9.32%; 5.83%; USD 44.70.
 - Business services: USD 5.87; 6.10%; 4.85%; USD 93.69.
 - Attorneys and legal: USD 9.87; 5.87%; 5.55%; USD 131.63.
 - Finance and insurance: USD 3.39; 9.83%; 2.64%; USD 74.44.
@@ -44,6 +51,23 @@ Format: CPC, click-through rate, conversion rate, cost per lead.
   repair, home) convert more because intent is urgent [judgment].
 - Entertainment and food are cheap per click and per lead, and the
   limit is the value of an order, not the lead cost.
+
+## UAE counter-figures: what exists
+
+- No UAE search-ad benchmark with a stated sample, method and period
+  was found in the pages read. Treat any UAE figure as agency material.
+- One UAE agency publishes CPC by industry from its own UAE campaigns
+  over 14 years, sample size not stated, in both dollars and dirhams
+  [S164]. Examples: education USD 3.47, consulting and professional
+  services USD 6.27, health and wellness USD 3.53. Against the global
+  list above these are lower for education and health and wellness and
+  higher for professional services, so a global figure can be wrong in
+  either direction. The sector files carry the rest.
+- Other agency blogs give AED ranges that disagree with each other
+  [unverified]. For a real number, use Keyword Planner on the client's
+  own terms and the client's own account history.
+- Rule: quote a UAE figure with its publisher and "sample not stated";
+  never average it with the global one.
 
 ## UAE market facts used across the pack
 

@@ -11,7 +11,9 @@ practitioner or vendor.
 - published: 2026-06
 - retrieved: 2026-12-06
 - tier: X
-- supports: search ad CPC, CTR, conversion rate and CPL by industry (US-centred)
+- supports: search ad benchmarks by industry; no country, sample size or
+  period stated; thousands of its customers' Google Ads and Microsoft Ads
+  campaigns; dated 1 June 2026
 
 ## S2
 - title: Real Estate Ad Permit
@@ -274,3 +276,128 @@ practitioner or vendor.
 - tier: S
 - supports: 80.7 per cent average occupancy; 154,264 rooms
 
+## S151
+- title: Dubai Fitness Challenge 2025 concludes with over 3 million participants
+- publisher: Dubai Media Office
+- url: https://mediaoffice.ae/en/news/2025/december/12-12/dubai-fitness-challenge
+- published: 2025-12-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: 2025 participation (over 3 million); November programme; organisers
+
+## S152
+- title: Dubai schools 2026-27: the four major rules for UAE parents
+- publisher: Gulf News
+- url: https://gulfnews.com/living-in-uae/education/dubai-school-rules-2026-27-fees-age-calendar-1.500632835
+- published: 2026-08-07
+- retrieved: 2026-12-06
+- tier: S
+- supports: 31 Aug 2026 start; age cut-offs; calendar; inspections; fee freeze
+
+## S153
+- title: KHDA confirms no fee increase for Dubai private schools in 2026-2027
+- publisher: Dubai Media Office
+- url: https://www.mediaoffice.ae/en/news/2026/may/22-05/under-hamdan-bin-mohammeds-directives-khda-confirms-no-fee-increase
+- published: 2026-05-22
+- retrieved: 2026-12-06
+- tier: P
+- supports: fee freeze for 2026-27
+
+## S154
+- title: Abu Dhabi private schools demonstrate steady improvement
+- publisher: ADEK via Zawya
+- url: https://www.zawya.com/en/press-release/government-news/abu-dhabi-private-schools-demonstrate-steady-improvement-strengthening-parent-confidence-in-quality-education-sde75ieg
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Irtiqa'a six-point scale, biennial cycle, latest rating spread
+
+## S155
+- title: KHDA Ratings 2026: Dubai schools
+- publisher: Edarabia
+- url: https://www.edarabia.com/khda-school-ratings-dubai/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Dubai rating bands and last full rating spread; portal role
+
+## S156
+- title: Dubai school fees for 2026-27: tuition costs at Outstanding schools
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/schools-and-parents/dubai-school-fees-2026-27-tuition-costs-at-outstanding-schools-range
+- published: 2026-07-15
+- retrieved: 2026-12-06
+- tier: S
+- supports: fee range at 23 Outstanding schools by curriculum
+
+## S157
+- title: About the marketplace new client fee
+- publisher: Fresha Help Center
+- url: https://www.fresha.com/help-center/knowledge-base/billing-and-fees/101357-about-the-marketplace-new-client-fee
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: when the new-client fee applies; UAE coverage; 1 Jan 2027 change
+
+## S158
+- title: Fresha pricing
+- publisher: Fresha
+- url: https://fresha.com/pricing
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: per bookable team member subscription shown in USD
+
+## S159
+- title: Wellhub for partners
+- publisher: Wellhub
+- url: https://wellhub.com/en-us/partners
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: partners join for free; corporate wellness channel
+
+## S160
+- title: The differences between mainland and free zone companies in Dubai
+- publisher: DMCC
+- url: https://dmcc.ae/blog/difference-between-dubai-mainland-freezone-companies
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: licence reach, qualifying free zone tax, DMCC package prices
+
+## S161
+- title: Government tendering and awarding
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/business/Managing-and-growing-your-business/ppp/government-tendering-and-awarding
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: e-procurement registration; federal supplier categories; renewal
+
+## S162
+- title: Register suppliers in the Federal Supplier Register
+- publisher: Ministry of Finance (UAE)
+- url: https://mof.gov.ae/supplier-registration-in-federal-supplier-register/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: federal supplier register, procurement platform and catalogue
+
+## S163
+- title: Business setup cost in Dubai: freezone vs mainland (2026)
+- publisher: Engel & Voelkers
+- url: https://www.engelvoelkers.com/ae/en/resources/business-setup-costs-dubai
+- published: 2026-02-24
+- retrieved: 2026-12-06
+- tier: X
+- supports: indicative free zone and mainland licence costs; a zone's price
+
+## S164
+- title: Google Ads benchmarks by industry 2025
+- publisher: Digital Gravity
+- url: https://www.digitalgravity.ae/blog/?p=5305
+- published: 2025
+- retrieved: 2026-12-06
+- tier: X
+- supports: UAE agency CPC by industry; own UAE campaigns; sample not stated
