@@ -58,7 +58,8 @@ upload a native version for each placement that matters [S6].
 
 ## Facebook Feed image
 
-- Ratio 4:5, 1440 x 1800 px; JPG or PNG; max 30 MB [S11].
+- Ratio 4:5, 1440 x 1800 px; JPG or PNG; max 30 MB; primary text 50
+  to 150 characters; headline 27 characters [S11].
 - Minimum width 600 px, minimum height 750 px at 4:5; tolerance 3%
   [S11].
 - Primary text 50 to 150 characters; headline 27 characters [S11].

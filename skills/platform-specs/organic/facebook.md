@@ -10,6 +10,8 @@ Verified: 2026-12-06
 - Cover on mobile: 2.4:1; same minimum and best-load size.
 - The profile picture overlaps the mobile cover by about 40 px and
   covers part of the left side, so keep the logo right of centre.
+- Maximum upload file size for a cover: not on the page [unverified];
+  keep under 100 KB for fastest load and test larger files.
 - PNG gives better results for covers with a logo or text.
 
 ## Reels [S41]
@@ -22,7 +24,9 @@ These are the Reels Publishing API limits for Pages.
   kbps or more.
 - Aspect ratio must fall between 16:9 and 9:16 or the upload fails
   with error 1363040 [S41].
-- Rate limit: 30 API-published Reels per 24 hours per Page [S41].
+- Rate limit, as the page states it: "limited to 30 API-published
+  posts within a 24-hour moving period", enforced on the Reels
+  publish endpoint [S41].
 - Only Pages can be published to through this API [S41].
 
 ## Feed posts

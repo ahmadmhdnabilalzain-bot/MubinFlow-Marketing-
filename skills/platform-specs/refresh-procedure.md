@@ -8,8 +8,9 @@ placement rejects an asset or a preview crops differently.
 - Organic formats and API limits: every 180 days.
 - Email client behaviour: every 180 days, and after any Gmail or
   Outlook announcement.
-- Before any campaign above AED 50,000 or any launch: re-check the
-  paid file for that platform first [judgment].
+- Before any launch, and before any campaign above a spend trigger:
+  re-check the paid file for that platform first. The agency sets
+  the trigger per client; AED 50,000 is a default [judgment].
 
 ## Procedure per file
 1. Open the page listed below; read the figures on the page itself.

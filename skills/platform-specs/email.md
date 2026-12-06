@@ -6,7 +6,11 @@ Verified: 2026-12-06
 - Gmail clips a message at about 102 KB of HTML on desktop; the cut is
   lower on mobile, roughly 20 KB in the iOS app and 75 KB elsewhere
   [S49]. Treat the figures as approximate [S50].
-- The count covers code, links and styling, not image files [S49].
+- Both vendors measure the HTML markup (code, links, styling) [S49]
+  [S50]. They differ on images: S49 says image file weight does not
+  count, S50 says its estimate includes images. Read this as: the
+  image tags count, the image files do not [judgment]. Keep the HTML
+  under the limit either way.
 - Clipped mail opens as "View entire message" with all `<style>` tags
   removed, so alignment and columns can break [S49].
 - Platform estimates: under 85 KB safe, 85 to 95 KB at risk, over 95 KB
@@ -47,10 +51,15 @@ Verified: 2026-12-06
   mobile inversion [S48].
 - Apple Mail auto-darkens simple messages; `color-scheme: light dark`
   tells it you handle both, `light only` blocks the transform [S52].
+- Dark mode in Outlook (desktop and Outlook.com): not covered by a
+  page read; test in the client [unverified].
 - Practice: use transparent-background PNG logos with a thin light
   halo or a solid brand tile so they survive inversion [judgment].
 
 ## Width and images [judgment]
+- Reason for 600 px: it fits a phone screen without scaling and a
+  desktop preview pane; Gmail on Android rewrites width queries to
+  device width, so fixed wider layouts do not adapt [S48][judgment].
 - 600 px container, 2x images (1200 px wide) for retina, under 200 KB
   each and 1 MB total; alt text on every image; button text live, not
   baked into an image.

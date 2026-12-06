@@ -18,15 +18,21 @@ API; an in-app upload may allow more. Re-check in the app.
 
 ## Photo mode [S39]
 - WebP or JPEG; at most 1080p; 20 MB per image.
-- Photo count and caption length in the app: not on a page read
-  [unverified]. Test before promising 35 photos or a caption length.
+- Photo count and caption length in the app: no page gives them
+  [unverified]. Test method: paste a 3,000-character caption in the
+  app composer and read the counter, then repeat with Arabic text of
+  the same length; Arabic and emoji can count differently from
+  English, so record both results with the date.
 
 ## Profile
 - Profile photo and bio limits: not read [unverified].
 
 ## Paid creative
-- See the TikTok and Snapchat ads file; the ad vertical minimum is
-  540 x 960 and the file limit 500 MB for non-Spark ads [S35].
+- Non-Spark ads: vertical 9:16 at least 540 x 960; video up to 10
+  minutes; 500 MB or less; bitrate 516 kbps or more [S35].
+- Spark Ads pull the caption from the organic post and show at most
+  4 lines, emojis included [S35].
+- Full detail is in the TikTok and Snapchat ads file.
 
 ## Safe areas
 - TikTok publishes downloadable safe-zone files for ads, with a

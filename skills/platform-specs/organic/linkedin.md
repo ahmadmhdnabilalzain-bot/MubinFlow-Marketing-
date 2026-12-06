@@ -48,8 +48,9 @@ Verified: 2026-12-06
   supersedes it [S23].
 
 ## Text limits
-- Post text length limits are not stated in the pages read.
-  Feed truncation falls after the first few lines on mobile; test
-  where "see more" appears per device [judgment].
-- Arabic posts: lead with the hook in the first line because the
-  fold is reached sooner when lines are longer [judgment].
+- Post character limit: not on a page read [unverified]. Test method:
+  paste 3,500 characters into the composer, note where it stops
+  accepting text, and where "see more" folds on desktop and phone.
+- Arabic posts fold by rendered lines, not characters, and shorter
+  lines wrap more often: put the hook in the first line and the
+  fold point in the test [judgment].

@@ -49,9 +49,11 @@ does the posting.
   [judgment].
 
 ## Profile
-- Profile photo and highlight cover sizes were not on a page read
-  this session [unverified]. Use 1080 x 1080 centred and check the
-  circular crop in the app.
+- Profile photo and highlight cover sizes: the Help Center page read
+  gives only the Reel cover (420 x 654) [S7]; the rest is
+  [unverified]. Test method: upload 1080 x 1080 with the subject in
+  the central 60 percent and check the circle crop; for a highlight
+  cover use 9:16 with the icon centred and check the preview.
 
 ## Failure modes
 - A 16:9 Reel uploads but shows as a thin strip in the 9:16 viewer;
