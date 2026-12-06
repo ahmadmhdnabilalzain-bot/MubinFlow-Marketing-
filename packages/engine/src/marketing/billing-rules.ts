@@ -1,4 +1,3 @@
-import { marketingInvoiceNumberParse } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 
@@ -113,22 +112,6 @@ export function marketingRenewalDue(input: {
   return Number.isInteger(input.daysLeft)
     && Number.isInteger(input.daysBefore) && input.daysBefore >= 0
     && input.daysLeft <= input.daysBefore;
-}
-
-/** The running part of the next invoice number for an issuer and a
- * year: one above the highest among the numbers shown, which are read
- * back with the contract's own function. */
-export function marketingNextInvoiceSeq(input: {
-  shown: readonly string[]; issuer: string; year: number;
-}): number {
-  let top = 0;
-  for (const text of input.shown) {
-    const n = marketingInvoiceNumberParse(text);
-    if (n && n.issuer === input.issuer && n.year === input.year) {
-      top = Math.max(top, n.number);
-    }
-  }
-  return top + 1;
 }
 
 /** Where a claim stands, read from its provider reference: `running`

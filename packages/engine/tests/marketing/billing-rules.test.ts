@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import {
   MARKETING_OPEN_PIECE_STATES, marketingChargeCounts,
   marketingClaimMark, marketingClaimVerdict, marketingEventEffect,
-  marketingNextInvoiceSeq,
   marketingNextPeriod,
   marketingPieceClass, marketingPlanInForce, marketingRenewalDue,
 } from "../../src/marketing";
@@ -127,27 +126,6 @@ describe("next period and renewal", () => {
       .toBe(false);
     expect(marketingRenewalDue({ daysLeft: 1.5, daysBefore: 5 }))
       .toBe(false);
-  });
-});
-
-describe("next invoice number", () => {
-  const f = (shown: string[], year = 2026, issuer = "operator-own") =>
-    marketingNextInvoiceSeq({ shown, issuer, year });
-  it("is one above the highest of the issuer and year", () => {
-    expect(f([])).toBe(1);
-    expect(f(["INV-operator-own-2026-00001", "INV-operator-own-2026-00007",
-      "INV-operator-own-2026-00003"])).toBe(8);
-    expect(f(["INV-operator-own-2025-00099", "junk",
-      "INV-other-2026-00050", "INV-operator-own-2026-x"])).toBe(1);
-    expect(f(["INV-operator-own-2026-00001"], 2027)).toBe(1);
-  });
-  it("never repeats a number given", () => {
-    fc.assert(fc.property(fc.array(fc.integer({ min: 1, max: 99999 }),
-      { maxLength: 8 }), (ns) => {
-      const shown = ns.map((n) => `INV-operator-own-2026-${String(n)
-        .padStart(5, "0")}`);
-      expect(ns.includes(f(shown))).toBe(false);
-    }));
   });
 });
 

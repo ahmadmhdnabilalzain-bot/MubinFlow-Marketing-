@@ -191,14 +191,18 @@ describe("invoice numbers", () => {
   it("never repeats one, even at once or across clients", async () => {
     const r = await rig();
     const cardRef = await r.card();
-    const other = fx("charge", "demo-cafe");
-    other.invoice.number = "INV-operator-own-2026-00001";
-    await r.host.ports.store.create("demo-cafe", "charge", other);
+    const first: any = await r.host.ports.store.issueInvoiceNumber(
+      r.host.capabilities.billing, { issuer: "operator-own", year: 2026,
+        client: "demo-cafe", charge: uid(99) });
+    expect(first.invoiceNumber.number).toBe(1);
     const all: any[] = await Promise.all([6, 7, 8].map(
       (n) => top(r, cardRef, n)));
     const numbers = all.map((x) => x.charge.invoice.number).sort();
-    expect(numbers).toEqual(["INV-operator-own-2026-00001",
-      "INV-operator-own-2026-00002", "INV-operator-own-2026-00003"].map(
-      (n, k) => n.replace(/\d{5}$/, String(k + 2).padStart(5, "0"))));
+    expect(numbers).toEqual([2, 3, 4].map((n) =>
+      `INV-operator-own-2026-0000${n}`));
+    const again: any = await r.host.ports.store.issueInvoiceNumber(
+      r.host.capabilities.billing, { issuer: "operator-own", year: 2026,
+        client: r.client, charge: all[0].charge.id });
+    expect(again).toMatchObject({ created: false });
   });
 });
