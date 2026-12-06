@@ -3,6 +3,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { problem } from './util.mjs';
+import { blockProblems } from './frame-block.mjs';
+import { templateLineProblems } from './frame-lines.mjs';
+import { fencedBlocks } from './util.mjs';
 
 export const OLD_HEADINGS = ['hand-off notes', 'handover', 'hand-over',
   'handoff', 'risks and open', 'open items and risks', 'risk log',
@@ -102,6 +105,9 @@ function fileProblems(ctx, f, art, id) {
     ...signOffProblems(f.lines, art, bad),
     ...closingProblems(f.lines, bad),
     ...oldNameProblems(f.lines, bad),
+    ...blockProblems(ctx, f, art),
+    ...templateLineProblems(ctx, f, art,
+      fencedBlocks(f.lines)[0]?.lines ?? []),
   ];
 }
 

@@ -103,3 +103,35 @@ test('frame: shared packs are not checked', () => {
     'skills/shared-pack/templates/ghost.md', '# Ghost\n\nText.\n'));
   assert.doesNotMatch(out.stdout, /FAIL frame/);
 });
+
+const FENCE_FREE = (id) => frame(id).replace(/```\n/g, '');
+
+test('frame: structure outside a fenced block fails', () => {
+  const { out } = withBreak(ROLE, (k) => k.write(BRIEF, FENCE_FREE('brief')));
+  assertFails(out, 'frame', '0 fenced blocks found');
+});
+
+test('frame: two fenced blocks fail', () => {
+  const { out } = withBreak(ROLE, (k) => append(k, BRIEF,
+    '\n```\nmore\n```\n'));
+  assertFails(out, 'frame', '2 fenced blocks found');
+});
+
+test('frame: a header line outside the block fails', () => {
+  const { out } = withBreak(ROLE, (k) => k.write(BRIEF, frame('brief')
+    .replace('- Client: Fixture\n', '')
+    .replace('```\n', '- Client: X\n```\n')));
+  assertFails(out, 'frame', '"- Client:" is outside the fenced block');
+});
+
+test('frame: Open items must sit just before Hand-off', () => {
+  const { out } = withBreak(ROLE, swap('## Hand-off',
+    '## Notes\nText.\n\n## Hand-off'));
+  assertFails(out, 'frame', 'Open items is not just before Hand-off');
+});
+
+test('frame: a repeated heading in the block fails', () => {
+  const { out } = withBreak(ROLE, swap('## Open items',
+    '## Summary\nAgain.\n\n## Open items'));
+  assertFails(out, 'frame', 'heading "## Summary" repeats');
+});

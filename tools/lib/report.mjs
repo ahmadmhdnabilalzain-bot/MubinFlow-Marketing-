@@ -2,7 +2,7 @@
 
 export const CHECKS = ['frontmatter', 'files', 'length', 'router', 'links',
   'structure', 'sources', 'citations', 'placeholders', 'evals', 'frame',
-  'words'];
+  'words', 'examples'];
 
 export function problemLine(p) {
   const where = p.line ? `${p.path}:${p.line}` : p.path;
@@ -36,8 +36,10 @@ function summaryLines(r) {
     `  [judgment] tags: ${s.judgment}`,
     `  [unverified] tags: ${s.unverified}`,
     `  deferred links: ${s.deferredLinks}`,
+    `  examples that are not artifacts: ${s.notArtifacts.length}`,
   ];
   for (const d of r.deferred) out.push(`    ${d}`);
+  for (const x of s.notArtifacts) out.push(`    ${x}`);
   return out;
 }
 
