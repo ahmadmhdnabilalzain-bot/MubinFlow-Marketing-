@@ -92,15 +92,16 @@ Shared packs:
   depth standard, reviewed again at d111447, fixed at 48fdd41)
 - `ai-search`: merged (reviewed at 8b484b3, aligned at 575ae18)
 
-Twenty sub-sessions run at once, the owner's limit. Queued units start
-as slots free.
+All 25 packs are merged and aligned to `docs/standards/hand-offs.md`.
+"aligned at" is the commit of the pack's alignment pass.
 
 ## After the packs are merged
 
-- Cross-pack check: every shared-pack link resolves; no KPI, spec or
-  legal statement is restated in a role pack; artifact ids match
-  `org/artifacts.json` everywhere.
-- One commit records the stage in `HANDOVER.md` and `LEDGER.md`.
+- Cross-pack check (done once, re-run on the finished tree): law and
+  permits, numbers and definitions, hand-offs and release rules. Its
+  rulings are in `docs/standards/hand-offs.md` and `LEDGER.md` 3m.
+- The checkers enforce the template frame, the release wording and the
+  catalogue (`tools/validate-pack.mjs`, `tools/check-org.mjs`).
 
 ## The stages that follow (one plan each, written when it starts)
 
