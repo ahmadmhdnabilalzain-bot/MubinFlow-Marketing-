@@ -45,7 +45,7 @@ describe("a client who writes Arabic and has no identity", () => {
     const n = next([...RESEARCHED, "arabic-brand-sheet",
       "brand-guidelines"], ar);
     expect(n.starts).toContain("content-calendar");
-    expect(n.blocked.filter((b) => /arabic-brand-sheet/.test(b)))
+    expect(n.blocked.filter((b: string) => /arabic-brand-sheet/.test(b)))
       .toEqual([]);
   });
 });
