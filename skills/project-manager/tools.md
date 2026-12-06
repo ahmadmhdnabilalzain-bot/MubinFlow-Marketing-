@@ -23,9 +23,12 @@ change: read the vendor page again before building a bulk job.
   a call that adds dependencies to a task [S7]. The rate limit is
   about 150 requests a minute on a free plan and about 1,500 on a
   paid plan per token, and the API returns 429 beyond it [S6]. Request
-  only the fields you need to stay inside the limit [S6].
+  only the fields you need to stay inside the limit [S6]. Task search
+  has its own lower cap of about 60 a minute, and more than 50 GET or
+  15 write requests in flight at once also triggers 429 [S6].
 - **Jira Cloud.** Create issues and links with the REST API; limits are
-  points-based, with a create-issue call costing one point [S8].
+  points-based per hour, a write costing one point whatever the
+  object [S8].
   Good for developer-heavy work (the Web Developer's queue); heavier
   to configure for marketing tasks.
 - **monday.com.** A GraphQL API that creates items; every query has a

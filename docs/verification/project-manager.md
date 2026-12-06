@@ -48,8 +48,8 @@ rubric.
 
 - Two links to shared packs (`uae-market`, `compliance`) are deferred
   until those packs merge.
-- Source pages for the task-tool APIs were read as search excerpts;
-  numeric limits should be re-read before building a bulk job.
+- Second pass: Asana, Jira, Trello, Google Calendar and Slack limits
+  re-read on the vendor pages on 2026-12-06 and match the pack.
 - ClickUp numeric limits and the Dubai Health Authority advertising
   standard were not opened; both are tagged `[unverified]`.
 - Turnaround norms, buffer sizes and thresholds are judgement and are
