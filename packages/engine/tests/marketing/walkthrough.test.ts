@@ -8,6 +8,7 @@ import {
 } from "@payroll/contract";
 import { marketingIsMajor } from "../../src/marketing/major";
 import { marketingLifecycleRow } from "../../src/marketing/common";
+import { LEVEL_1_ADAPTATIONS } from "./walkthrough-adapt";
 import { WalkRefusal, dayOf } from "./walkthrough-kit";
 import type { Alter, Id, Settings } from "./walkthrough-kit";
 import { walk } from "./walkthrough-run";
@@ -20,6 +21,7 @@ const major = (regulated: boolean) => marketingIsMajor({ firstStrategy: true,
 
 const settings = (level: 0 | 1 | 2, alter?: Alter): Settings => ({
   client: "Walk Client", level, major: major(level === 1),
+  ...(level === 1 ? { adapt: LEVEL_1_ADAPTATIONS } : {}),
   ...(alter ? { alter } : {}) });
 
 const row = (id: string) => marketingLifecycleRow(id as Id);
@@ -45,21 +47,23 @@ function once<T>(make: () => T): () => T {
   return () => (v ??= make());
 }
 
-// Known finding (s2-g): at level 1 the community-rules fixture is
-// refused at release (its body sends alone, a level-2 rule). Each test
-// below passes with that one body emptied; `it.fails` keeps the suite
-// green until the fixture or the rule is fixed, then the run says so.
-const known = it.fails;
-
 describe("walk: regulated, level 1", () => {
   const walked = once(() => walk(settings(1)));
-  known("walks every artifact, the measurement plan twice", () => {
+  it("walks every artifact, the measurement plan twice", () => {
     const w = walked();
     expectFinished(w);
     expect(w.docs.length).toBe(MARKETING_ARTIFACTS.length + 1);
     expect(w.moves).toBeGreaterThan(MARKETING_ARTIFACTS.length);
   });
-  known("lets a standing release carry the owner's class", () => {
+  it("is refused at level 1 without the adaptation", () => {
+    const bare = { ...settings(1), adapt: [] };
+    expect(() => walk(bare)).toThrow(WalkRefusal);
+    try { walk(bare); } catch (e) {
+      expect(e).toMatchObject({ artifact: "community-rules",
+        step: "release: parse", code: "schema" });
+    }
+  });
+  it("lets a standing release carry the owner's class", () => {
     const w = walked();
     const based = ["content-calendar", "lifecycle-map"];
     const kinds = MARKETING_STANDING_RELEASES
@@ -81,7 +85,7 @@ describe("walk: regulated, level 1", () => {
       expect(decide(c, { ...ask, level: 1 })).toMatchObject({ ok: false });
     }
   });
-  known("keeps protective classes with their owner", () => {
+  it("keeps protective classes with their owner", () => {
     const w = walked();
     const c = MARKETING_ACTION_CLASSES.find((x) => x.kind === "protective");
     expect(c).toBeDefined();
@@ -93,7 +97,7 @@ describe("walk: regulated, level 1", () => {
     expect(decide(c, ask, { agent: other as typeof c.owner }))
       .toMatchObject({ ok: false, code: "not-owner" });
   });
-  known("needs a person for paid actions at level 1", () => {
+  it("needs a person for paid actions at level 1", () => {
     const w = walked();
     const paid = MARKETING_ACTION_CLASSES.filter((c) => c.kind === "paid"
       && c.level1 === "person");

@@ -107,7 +107,7 @@ function finish(c: Ctx, start: Doc): Doc {
 function work(c: Ctx): void {
   c.w.day += 1;
   const doc = freshDoc(c.item.id, c.item.version, dayOf(c.w.day),
-    c.s.client, c.w.docs);
+    c.s.client, c.w.docs, c.s.adapt);
   assertParses(doc, "draft");
   const done = finish(c, doc);
   const i = c.w.docs.findIndex((x) => x.envelope.artifact === c.item.id);

@@ -28,8 +28,16 @@ export type Alter = {
   outsiderReview?: Id;
 };
 
+/** A change to a fixture body that a scenario's level makes necessary. */
+export type Adaptation = {
+  artifact: Id;
+  reason: string;
+  apply: (body: Record<string, any>) => Record<string, any>;
+};
+
 export type Settings = {
   client: string;
+  adapt?: readonly Adaptation[];
   level: 0 | 1 | 2;
   major: boolean;
   alter?: Alter;
@@ -95,7 +103,7 @@ function refsOf(
 /** A fresh document: the fixture's body, a new envelope. */
 export function freshDoc(
   id: Id, version: number, date: string, client: string,
-  docs: readonly Doc[],
+  docs: readonly Doc[], adapt: readonly Adaptation[] = [],
 ): Doc {
   const entry = marketingCatalogueEntry(id);
   if (!entry) throw new WalkRefusal(id, "create", "unknown-artifact");
@@ -106,7 +114,8 @@ export function freshDoc(
       status: "draft", builtFrom: refsOf(fixture, id, version, docs),
       reviews: [], openItems: [], handOff: [],
     },
-    body: fixture["body"],
+    body: adapt.filter((a) => a.artifact === id)
+      .reduce((b, a) => a.apply(b), fixture["body"]),
   };
 }
 

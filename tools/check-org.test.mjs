@@ -275,14 +275,14 @@ test('a reserved name elsewhere fails', () => {
   }
 });
 
-test('--no-patches fails on a record, passes on an empty file', () => {
+test('a patches record fails; --allow-patches turns that off', () => {
   const file = 'packages/contract/tests/fixtures/marketing/plan.patches.json';
   const withText = (text) => (s) => { s.texts[file] = text; };
-  assert.equal(run(withText('[{"path":"a"}]')).status, 0, 'off by default');
-  const on = run(withText('[{"path":"a"}]'), ['--no-patches']);
+  const on = run(withText('[{"path":"a"}]'));
   assert.equal(on.status, 1);
   assert.ok(on.stdout.includes('holds 1 record'), on.stdout);
-  assert.equal(run(withText('[]'), ['--no-patches']).status, 0);
+  assert.equal(run(withText('[{"path":"a"}]'), ['--allow-patches']).status, 0);
+  assert.equal(run(withText('[]')).status, 0);
 });
 
 test('an example without a standard status is not finished', () => {

@@ -14,13 +14,13 @@ import { checkArtifactFiles, checkAgentFiles } from './lib/completeness.mjs';
 import { checkReservedNames } from './lib/names.mjs';
 import { checkPatches } from './lib/patches.mjs';
 
-const HELP = `Usage: node tools/check-org.mjs [--root DIR] [--no-patches]
+const HELP = `Usage: node tools/check-org.mjs [--root DIR] [--allow-patches]
 
 Cross-checks org/, skills/, agents/ and the contract package.
   --root DIR     check the tree at DIR (default: this repository)
-  --no-patches   also fail when a patches file under the contract
-                 fixtures holds a record (off by default: use it once
-                 the packs are done)
+  --allow-patches  do not fail when a patches file under the contract
+                 fixtures holds a record (on by default: the packs
+                 are done, so every patches file must be empty)
   --help         show this text`;
 
 const readJson = (root, name) =>
@@ -48,7 +48,7 @@ export function problems(root, opts = {}) {
     ...checkArtifactFiles(root, arts),
     ...checkAgentFiles(root, org.agents, runtime),
     ...checkReservedNames(root),
-    ...(opts.noPatches ? checkPatches(root) : []),
+    ...(opts.allowPatches ? [] : checkPatches(root)),
   ];
 }
 
@@ -62,7 +62,7 @@ export function main(argv) {
   const root = i >= 0 ? path.resolve(argv[i + 1]) : path.resolve(here, '..');
   let found;
   try {
-    found = problems(root, { noPatches: argv.includes('--no-patches') });
+    found = problems(root, { allowPatches: argv.includes('--allow-patches') });
   } catch (err) {
     found = [`cannot read org files: ${err.message}`];
   }
