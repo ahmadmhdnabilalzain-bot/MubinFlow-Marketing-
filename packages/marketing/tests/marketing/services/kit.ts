@@ -37,6 +37,8 @@ export async function rig(more: object = {}) {
   const payments = { ...real,
     charge: async (...a: Parameters<typeof real.charge>) =>
       bend(await real.charge(...a), say.charge),
+    readByKey: async (...a: Parameters<typeof real.readByKey>) =>
+      bend(await real.readByKey(...a), say.charge),
     readCharge: async (...a: Parameters<typeof real.readCharge>) =>
       bend(await real.readCharge(...a), say.read) };
   const ports = { ...host.ports, finance, payments };

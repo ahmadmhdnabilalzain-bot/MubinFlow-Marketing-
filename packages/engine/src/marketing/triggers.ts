@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { MarketingCallbackKind } from "@payroll/contract";
 
 /** The cadences of a document that starts by itself, each period. */
 export const MARKETING_SELF_STARTING = [
@@ -10,14 +9,6 @@ export const MARKETING_SELF_STARTING = [
 export const MARKETING_TRIGGERED = [
   "on-event", "per-campaign", "per-piece",
 ] as const;
-
-// contract: missing. The kinds of event that may call a document into
-// being belong in the contract; the call-back kinds are the platforms'
-// own, and a client's request is the one more the product knows.
-/** The events a trigger may name. */
-export const MARKETING_EVENT_KINDS: readonly string[] = [
-  ...MarketingCallbackKind.options, "client-request",
-];
 
 /** Where a trigger comes from: a released document or a known event. */
 export const MarketingTriggerFrom = z.union([

@@ -1,3 +1,4 @@
+import { marketingLifecycleRow } from "../../src/marketing/common";
 import { afterAll, describe, expect, it } from "vitest";
 import fc from "fast-check";
 import { z } from "zod";
@@ -155,7 +156,9 @@ describe("the walk to release", () => {
   }
   it.each(entries.map((e) => [e.id, e] as const))("%s ends as its row says",
   (_id, e) => {
-    const end = releasable(e) ? "released" : "not-releasable";
+    const byShow = marketingLifecycleRow(e.id)?.releasedBy === "show";
+    const end = byShow ? "released-by-show"
+      : releasable(e) ? "released" : "not-releasable";
     expect(walk(e, true)).toBe(end);
     expect(walk(e, false)).toBe(end);
   });

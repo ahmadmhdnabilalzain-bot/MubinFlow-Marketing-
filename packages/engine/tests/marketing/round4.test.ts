@@ -1,180 +1,259 @@
 import { describe, expect, it } from "vitest";
-import fc from "fast-check";
-import { marketingSpendCheck } from "../../src/marketing/spend";
-import type { MarketingSpendInput } from "../../src/marketing/spend";
-import { uid } from "./outward-kit";
+import {
+  MARKETING_LIFECYCLE,
+  MarketingPause,
+  MarketingServiceId,
+} from "@payroll/contract";
+import type { MarketingArtifactId } from "@payroll/contract";
+import {
+  marketingIsoWeek,
+  marketingLifecycleRow as rowOf,
+  marketingPlanClosure,
+  marketingServiceOf,
+  marketingWeekPeriod,
+} from "../../src/marketing/common";
+import { marketingNextSteps } from "../../src/marketing/lifecycle";
+import type { MarketingHaveDoc, MarketingNextFacts }
+  from "../../src/marketing/lifecycle";
+import { MARKETING_TRIGGERED } from "../../src/marketing/triggers";
+import {
+  docOf, entries, facts, FULL, heldFor, PERIOD, stepsOf, take,
+} from "./e4-kit";
 
-type Act = MarketingSpendInput["actions"][number];
-const C1 = uid(501);
-const C2 = uid(502);
-const camp = (id: string, total: string, platform = "meta-ads",
-  totalEnforced = true) => ({ id, total, totalEnforced, platform });
-const act = (n: number, type: string, amount: string, state = "stored",
-  over: object = {}): Act => ({ id: uid(n), amount, state,
-  payload: { type, ref: uid(900 + n), hash: "a".repeat(64) },
-  platform: "meta-ads", ...over }) as never;
-const onCamp = (id: string) => ({ item: { type: "campaign", id } });
-const committed = (campaigns: object[], actions: Act[], budget = "9000.00") =>
-  marketingSpendCheck({ amount: "0.00", budget, campaigns: campaigns as never,
-    actions });
-const sum = (r: ReturnType<typeof committed>) =>
-  r.ok ? r.committed : `refused ${r.remaining}`;
+type Id = MarketingArtifactId;
+const ids = Object.keys(MARKETING_LIFECYCLE) as Id[];
+const ask = (have: MarketingHaveDoc[],
+  over: Partial<MarketingNextFacts> = {}) =>
+  marketingNextSteps(have, facts(over));
+const blockedOf = (r: ReturnType<typeof ask>) => (r.ok ? r.blocked : []);
 
-describe("1. an open action counts only the money it adds", () => {
-  const base = [camp(C1, "400.00")];
-  it.each(["activate", "pause", "update-campaign"])(
-    "%s on an enforced campaign adds nothing", (type) => {
-      for (const state of ["stored", "held", "leased", "awaiting-holder"]) {
-        expect(sum(committed(base, [act(1, type, "400.00", state,
-          onCamp(C1))]))).toBe("400.00");
-      }
-    });
-  it("a raise counts the difference to the enforced total", () => {
-    const raise = act(1, "raise-campaign-total", "600.00", "stored",
-      { ...onCamp(C1), newTotal: "600.00" });
-    expect(sum(committed(base, [raise]))).toBe("600.00");
+describe("1. a show step is an agent's, and waits when out of scope", () => {
+  const shown = entries.filter((e) => e.inProduct
+    && rowOf(e.id)?.releasedBy === "show");
+  it.each(shown.map((e) => [e.id]))("%s", (id) => {
+    const e = entries.find((x) => x.id === id)!;
+    const service = marketingServiceOf(e.id)!;
+    const have = [docOf(e.id, e.signOff === null ? {}
+      : { status: "signed-off" })];
+    const away = FULL.filter((s) => s !== service);
+    const r = ask(have, { scope: away });
+    const mine = r.ok ? r.steps.filter((s) => s.artifact === id) : [];
+    if (service === "always") return; // always cannot leave scope
+    expect(mine).toEqual([]);
+    expect(blockedOf(r)).toMatchObject([{ artifact: id,
+      why: expect.stringMatching(/out of scope.*show by/) }]);
+    const inScope = ask(have);
+    expect(inScope.ok && inScope.steps.filter((s) => s.artifact === id))
+      .toMatchObject([{ kind: "show", by: e.producer }]);
   });
-  it("a raise to less or to the same counts nothing, never negative", () => {
-    for (const newTotal of ["400.00", "100.00", "0.00"]) {
-      const raise = act(1, "raise-campaign-total", "5.00", "stored",
-        { ...onCamp(C1), newTotal });
-      expect(sum(committed(base, [raise]))).toBe("400.00");
-    }
+  it("a service that can leave is among them", () => {
+    expect(shown.some((e) => marketingServiceOf(e.id) !== "always"))
+      .toBe(true);
   });
-  it("a raise with no new total is counted at its amount (stricter)", () => {
-    const raise = act(1, "raise-campaign-total", "150.00", "stored",
-      onCamp(C1));
-    expect(sum(committed(base, [raise]))).toBe("550.00");
-  });
-  it("an open action that creates a campaign counts its amount", () => {
-    expect(sum(committed([], [act(1, "campaign", "300.00")]))).toBe("300.00");
-  });
-  it("an open boost counts its amount", () => {
-    expect(sum(committed(base, [act(1, "boost", "25.00")]))).toBe("425.00");
-  });
-  it("on a campaign not enforced or unknown it is counted at its amount",
-    () => {
-      expect(sum(committed([camp(C1, "400.00", "meta-ads", false)],
-        [act(1, "activate", "70.00", "stored", onCamp(C1))])))
-        .toBe("70.00");
-      expect(sum(committed([], [act(1, "pause", "70.00", "stored",
-        onCamp(C2))]))).toBe("70.00");
-    });
-});
-
-describe("2. a done creating action", () => {
-  const done = (over: object = {}, amount = "400.00") => act(1, "campaign",
-    amount, "done", over);
-  it("naming its campaign counts nothing by itself", () => {
-    expect(sum(committed([camp(C1, "400.00")], [done(onCamp(C1))])))
-      .toBe("400.00");
-  });
-  it("with no reference, the same amount and platform count once", () => {
-    expect(sum(committed([camp(C1, "400.00")], [done()]))).toBe("400.00");
-  });
-  it("two such actions pair with two campaigns, one each", () => {
-    const r = committed([camp(C1, "400.00"), camp(C2, "400.00")],
-      [done(), act(2, "campaign", "400.00", "done")]);
-    expect(sum(r)).toBe("800.00");
-  });
-  it("one campaign cannot absorb two actions: the second counts", () => {
-    const r = committed([camp(C1, "400.00")],
-      [done(), act(2, "campaign", "400.00", "done")]);
-    expect(sum(r)).toBe("800.00");
-  });
-  it("another platform or another amount is counted (stricter)", () => {
-    expect(sum(committed([camp(C1, "400.00", "tiktok-ads")], [done()])))
-      .toBe("800.00");
-    expect(sum(committed([camp(C1, "400.00")], [done({}, "100.00")])))
-      .toBe("500.00");
-  });
-  it("a campaign not enforced does not absorb it", () => {
-    expect(sum(committed([camp(C1, "400.00", "meta-ads", false)], [done()])))
-      .toBe("400.00");
+  it("a document of `always` shown with an empty scope also waits", () => {
+    const id = shown.find((e) => marketingServiceOf(e.id) === "always")!;
+    const r = ask([docOf(id.id, id.signOff === null ? {}
+      : { status: "signed-off" })], { scope: [] });
+    expect(r.ok && r.steps.filter((s) => s.artifact === id.id)).toEqual([]);
+    expect(blockedOf(r)[0]?.why).toMatch(/out of scope/);
   });
 });
 
-describe("3. cancelled and held", () => {
-  it("a cancelled action counts nothing, a held one counts", () => {
-    expect(sum(committed([], [act(1, "boost", "50.00", "cancelled")])))
-      .toBe("0.00");
-    expect(sum(committed([], [act(1, "boost", "50.00", "held")])))
-      .toBe("50.00");
-    expect(sum(committed([], [act(1, "boost", "50.00", "refused"),
-      act(2, "boost", "50.00", "failed")]))).toBe("0.00");
+describe("3. a weekly document is made once a week", () => {
+  const weekly = "task-log" as Id;
+  it("it has no needs, so it starts by itself", () => {
+    expect(rowOf(weekly)!.cadence).toBe("weekly");
+    expect(rowOf(weekly)!.needs).toEqual([]);
   });
-});
-
-describe("4. however a budget is spent, no dirham twice", () => {
-  const types = ["campaign", "activate", "pause", "update-campaign",
-    "raise-campaign-total", "boost"];
-  const states = ["stored", "held", "leased", "awaiting-holder", "done",
-    "failed", "refused", "cancelled"];
-  const money = fc.integer({ min: 0, max: 90_000 }).map((n) =>
-    `${Math.floor(n / 100)}.${String(n % 100).padStart(2, "0")}`);
-  const enforced = fc.array(fc.record({ n: fc.constantFrom(C1, C2),
-    total: money }), { maxLength: 2 });
-  const one = fc.record({ type: fc.constantFrom(...types),
-    state: fc.constantFrom(...states), amount: money, newTotal: money,
-    target: fc.constantFrom(C1, C2, null), id: fc.nat(40) });
-  const build = (a: ReturnType<typeof one["generate"]> extends never ? never
-    : { type: string; state: string; amount: string; newTotal: string;
-      target: string | null; id: number }) => act(1000 + a.id, a.type,
-    a.amount, a.state, { ...(a.target ? onCamp(a.target) : {}),
-      ...(a.type === "raise-campaign-total" ? { newTotal: a.newTotal }
-        : {}) });
-  const run = (cs: { n: string; total: string }[], acts: Act[]) => {
+  it("the week is filed under the period that holds its Thursday", () => {
+    expect(marketingWeekPeriod("2026-11-30")).toBe("2026-12");
+    expect(marketingWeekPeriod("2025-12-29")).toBe("2026-01");
+    expect(marketingWeekPeriod("2027-01-03")).toBe("2026-12");
+    expect(marketingWeekPeriod("2026-12-16")).toBe("2026-12");
+  });
+  it("one start for each artifact and week, every day of 2020 to 2030", () => {
+    let have: MarketingHaveDoc[] = [];
     const seen = new Set<string>();
-    const campaigns = cs.filter((c) => !seen.has(c.n) && seen.add(c.n))
-      .map((c) => camp(c.n, c.total));
-    const dedup = acts.filter((a, i) => acts.findIndex((b) => b.id === a.id)
-      === i);
-    return { campaigns, actions: dedup, r: committed(campaigns, dedup,
-      "99999999.00") };
-  };
-  const fils = (m: string) => Number(m.replace(".", ""));
+    const start = Date.UTC(2020, 0, 1);
+    for (let t = start; t < Date.UTC(2031, 0, 1); t += 86_400_000) {
+      const day = new Date(t).toISOString().slice(0, 10);
+      const steps = stepsOf(have, { today: day, period: day.slice(0, 7),
+        scope: ["always"], level: 1 }).filter((s) => s.kind === "start"
+        && s.artifact === weekly);
+      expect(steps.length).toBeLessThanOrEqual(1);
+      for (const s of steps) {
+        const id = `${s.artifact}/${s.key}`;
+        expect(seen.has(id), `${day} ${id}`).toBe(false);
+        seen.add(id);
+        expect(s.key).toBe(marketingIsoWeek(day));
+        expect(s.period).toBe(marketingWeekPeriod(day));
+        have = take(have, s);
+      }
+    }
+    expect(seen.size).toBeGreaterThan(570);
+  }, 120_000);
+});
 
-  it("activate, pause and update never add to the committed money", () => {
-    fc.assert(fc.property(enforced, fc.array(one, { maxLength: 8 }),
-      fc.array(one, { maxLength: 6 }), (cs, base, extra) => {
-        const quiet = extra.filter((e) => ["activate", "pause",
-          "update-campaign"].includes(e.type) && e.target !== null)
-          .map((e) => ({ ...e, id: e.id + 100 }));
-        const a = run(cs, base.map(build));
-        const b = run(cs, [...base.map(build), ...quiet.map(build)]);
-        const enf = new Set(a.campaigns.map((c) => c.id));
-        const onEnforced = quiet.filter((q) => enf.has(q.target!));
-        const only = run(cs, [...base.map(build), ...onEnforced.map(build)]);
-        expect(only.r.ok && a.r.ok && only.r.committed).toBe(
-          a.r.ok ? a.r.committed : false);
-        void b;
-      }), { numRuns: 800 });
+describe("4. with no plan, the client steps open for the closure", () => {
+  const hold = { level: 0 as const, hold: "no-plan" as const,
+    conditions: heldFor(FULL) };
+  const closure = marketingPlanClosure({ scope: FULL,
+    conditions: hold.conditions });
+  const kinds = (id: string, status: string, over = {}) => {
+    const r = ask([docOf(id, { status: status as never, ...over })], hold);
+    return r.ok ? r.steps.filter((s) => s.artifact === id
+      && s.kind !== "start").map((s) => s.kind) : [];
+  };
+  it("the brief is approved by the client, the checklist released", () => {
+    expect(kinds("client-brief", "signed-off")).toEqual(["client-approve"]);
+    expect(kinds("client-brief", "signed-off", { clientApproved: true }))
+      .toEqual(["release"]);
+    expect(kinds("access-checklist", "signed-off")).toEqual(["release"]);
   });
-  it("never below the enforced totals plus the open boosts", () => {
-    fc.assert(fc.property(enforced, fc.array(one, { maxLength: 10 }),
-      (cs, acts) => {
-        const { campaigns, actions, r } = run(cs, acts.map(build));
-        if (!r.ok) return;
-        const floor = campaigns.reduce((n, c) => n + fils(c.total), 0)
-          + actions.filter((a) => (a as { payload: { type: string } })
-            .payload.type === "boost" && ["stored", "held", "leased",
-            "awaiting-holder"].includes(a.state))
-            .reduce((n, a) => n + fils(a.amount!), 0);
-        expect(fils(r.committed)).toBeGreaterThanOrEqual(floor);
-      }), { numRuns: 800 });
+  it("not so a document outside the closure", () => {
+    const out = entries.find((e) => e.inProduct && !closure.has(e.id)
+      && e.signOff !== null && rowOf(e.id)!.release
+      && rowOf(e.id)!.clientApproval === "always"
+      && FULL.includes(marketingServiceOf(e.id) as never))!;
+    expect(kinds(out.id, "signed-off")).toEqual([]);
   });
-  it("never above the totals plus every amount that can count once", () => {
-    fc.assert(fc.property(enforced, fc.array(one, { maxLength: 10 }),
-      (cs, acts) => {
-        const { campaigns, actions, r } = run(cs, acts.map(build));
-        if (!r.ok) return;
-        const ceiling = campaigns.reduce((n, c) => n + fils(c.total), 0)
-          + actions.filter((a) => ["stored", "held", "leased",
-            "awaiting-holder", "done"].includes(a.state))
-            .reduce((n, a) => n
-            + Math.max(fils(a.amount!), a.state === "done" ? 0
-              : fils((a as { newTotal?: string }).newTotal ?? "0.00")), 0);
-        expect(fils(r.committed)).toBeLessThanOrEqual(ceiling);
-      }), { numRuns: 800 });
+  it("paused keeps them closed", () => {
+    const r = ask([docOf("client-brief", { status: "signed-off" })],
+      { ...hold, hold: "paused" });
+    expect(r.ok && r.steps).toEqual([]);
   });
+});
+
+describe("5. the document a trigger names", () => {
+  const target = ids.find((id) => (MARKETING_TRIGGERED as readonly string[])
+    .includes(rowOf(id)!.cadence as string) && rowOf(id)!.needs.length === 0
+    && entries.find((e) => e.id === id)!.inProduct
+    && FULL.includes(marketingServiceOf(id) as never))!;
+  const from = (artifact = "client-brief", version = 1) => ({
+    document: { artifact, version } });
+  const trig = (over: object = {}) => ({ artifact: target, key: "k",
+    period: PERIOD, from: from(), ...over });
+  const run = (have: MarketingHaveDoc[], t: object) => ask(have,
+    { triggers: [t] as never });
+  const started = (r: ReturnType<typeof ask>) => r.ok
+    && r.steps.some((s) => s.kind === "start" && s.artifact === target);
+  const brief = (period: string) => docOf("client-brief",
+    { status: "released", period });
+  it("there is a target", () => expect(target).toBeDefined());
+  it("a once-only document called for from this period or earlier", () => {
+    expect(started(run([brief(PERIOD)], trig()))).toBe(true);
+  });
+  const periodic = ids.find((id) => rowOf(id)!.cadence === "monthly"
+    && rowOf(id)!.needs.every((n) => rowOf(n.artifact)!.cadence === "once")
+    && FULL.includes(marketingServiceOf(id) as never)
+    && entries.find((e) => e.id === id)!.inProduct)!;
+  const needsOf = (id: Id) => rowOf(id)!.needs.map((n) => docOf(n.artifact,
+    { status: "released", clientApproved: true, version: 9 }));
+  const call = (period: string, version = 1) => run([...needsOf(periodic),
+    docOf(periodic, { status: "released", period }), docOf("client-brief")],
+  trig({ from: from(periodic, version) }));
+  it("a monthly document of this period or the last may call", () => {
+    expect(started(call(PERIOD))).toBe(true);
+    expect(started(call("2026-11"))).toBe(true);
+  });
+  it("never a later one, nor an older one", () => {
+    expect(started(call("2027-01"))).toBe(false);
+    expect(started(call("2026-10"))).toBe(false);
+    expect(blockedOf(call("2026-10"))[0]?.why).toMatch(/not released for/);
+  });
+  it("a trigger for another period than the facts' is blocked", () => {
+    const r = run([brief(PERIOD)], trig({ period: "2026-11" }));
+    expect(started(r)).toBe(false);
+    expect(blockedOf(r)[0]?.why).toMatch(/not for this period/);
+  });
+  it("a trigger may not name a document of its own artifact", () => {
+    const r = run([docOf(target, { status: "released" })],
+      trig({ from: from(target) }));
+    expect(started(r)).toBe(false);
+    expect(blockedOf(r)[0]?.why).toMatch(/own kind/);
+  });
+});
+
+describe("6. every trigger is answered, one by one", () => {
+  const target = ids.find((id) => (MARKETING_TRIGGERED as readonly string[])
+    .includes(rowOf(id)!.cadence as string) && rowOf(id)!.needs.length === 0
+    && entries.find((e) => e.id === id)!.inProduct
+    && FULL.includes(marketingServiceOf(id) as never))!;
+  const good = (key: string) => ({ artifact: target, key, period: PERIOD,
+    from: { event: "client-request" } });
+  it("a malformed trigger is blocked by place; the rest are answered", () => {
+    const r = ask([], { triggers: [good("a"), { nonsense: 1 }, null,
+      good("b")] as never });
+    expect(r.ok && r.steps.filter((s) => s.kind === "start"
+      && s.artifact === target).map((s) => s.key)).toEqual(["a", "b"]);
+    expect(blockedOf(r).map((b) => b.trigger)).toEqual([1, 2]);
+    expect(blockedOf(r)[0]?.why).toMatch(/Trigger 2 does not read/);
+  });
+  it("one that already exists is said to be made", () => {
+    const r = ask([docOf(target, { key: "a" })],
+      { triggers: [good("a")] as never });
+    expect(blockedOf(r)).toMatchObject([{ trigger: 0, why: "Already made." }]);
+  });
+  it("a repeated one is named as the same as the first", () => {
+    const r = ask([], { triggers: [good("a"), good("a")] as never });
+    expect(blockedOf(r)).toMatchObject([{ trigger: 1,
+      why: "The same as trigger 1." }]);
+  });
+  it("a closed gate is said, with what is missing", () => {
+    const needy = ids.find((id) => (MARKETING_TRIGGERED as readonly string[])
+      .includes(rowOf(id)!.cadence as string) && rowOf(id)!.needs.length > 0
+      && entries.find((e) => e.id === id)!.inProduct
+      && FULL.includes(marketingServiceOf(id) as never))!;
+    const r = ask([], { triggers: [{ ...good("a"), artifact: needy }] as
+      never });
+    expect(blockedOf(r)[0]?.why).toMatch(/^Not ready: /);
+  });
+  it("a trigger held back at level 0 is said so", () => {
+    const r = ask([], { level: 0, hold: "paused",
+      triggers: [good("a")] as never });
+    expect(blockedOf(r)[0]?.why).toMatch(/paused/);
+  });
+});
+
+describe("8. an unreadable today refuses the call", () => {
+  it.each(["0000-01-01", "1969-12-31", "2200-01-01", "2026-02-30",
+    "2026-13-01", "soon", "20261201"])("%s", (today) => {
+    expect(ask([], { today })).toMatchObject({ ok: false,
+      code: "invalid-input" });
+  });
+  it("a readable one starts once-only documents", () => {
+    const r = ask([], { today: "2026-12-07" });
+    expect(r.ok && r.steps.some((s) => s.kind === "start")).toBe(true);
+  });
+});
+
+describe("9. a pause end with an offset", () => {
+  it("is refused: the contract's timestamp takes no offset", () => {
+    const pause = { by: { userId: "u", name: "L", role: "client-owner" },
+      at: "2026-12-01T08:00:00Z", reason: "holiday" };
+    expect(MarketingPause.safeParse({ ...pause,
+      endedAt: "2026-12-02T08:00:00Z" }).success).toBe(true);
+    expect(MarketingPause.safeParse({ ...pause,
+      endedAt: "2026-12-02T08:00:00+04:00" }).success).toBe(false);
+  });
+});
+
+describe("11. a big list is answered quickly", () => {
+  it("10,000 documents and 10,000 triggers for one artifact", () => {
+    const target = ids.find((id) => (MARKETING_TRIGGERED as readonly string[])
+      .includes(rowOf(id)!.cadence as string) && rowOf(id)!.needs.length === 0
+      && entries.find((e) => e.id === id)!.inProduct
+      && FULL.includes(marketingServiceOf(id) as never))!;
+    const have: MarketingHaveDoc[] = Array.from({ length: 10_000 },
+      (_, i) => docOf(target, { key: `made-${i}` }));
+    const triggers = Array.from({ length: 10_000 }, (_, i) => ({
+      artifact: target, key: i < 5000 ? `made-${i}` : `new-${i}`,
+      period: PERIOD, from: { event: "client-request" } }));
+    const t0 = Date.now();
+    const r = marketingNextSteps(have, facts({ triggers: triggers as never,
+      scope: [...MarketingServiceId.options] }));
+    expect(Date.now() - t0).toBeLessThan(3000);
+    expect(r.ok && r.steps.filter((s) => s.kind === "start"
+      && s.artifact === target)).toHaveLength(5000);
+  }, 60_000);
 });

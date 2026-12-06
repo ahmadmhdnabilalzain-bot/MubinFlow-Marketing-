@@ -4,6 +4,7 @@ import {
   MARKETING_SCREENS,
   MARKETING_SERVICES,
 } from "@payroll/contract";
+import { MarketingAgentId } from "@payroll/contract";
 import type {
   MarketingArtifactId,
   MarketingServiceId,
@@ -97,22 +98,61 @@ export function marketingParse<T>(
   }
 }
 
-/** The ISO week (`YYYY-Www`) of a calendar date, or null when the
- * text is not a real date. Pure: no clock is read. */
-export function marketingIsoWeek(date: unknown): string | null {
+const DAY_MS = 86_400_000;
+
+/** A calendar date as a UTC time, or null when the text is not a real
+ * date between 1970 and 2199 (a client's local date is never outside). */
+function dateTime(date: unknown): number | null {
   if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     return null;
   }
   const t = Date.parse(`${date}T00:00:00Z`);
-  const d = new Date(t);
-  if (Number.isNaN(t) || d.toISOString().slice(0, 10) !== date) return null;
-  const day = (d.getUTCDay() + 6) % 7;
-  d.setUTCDate(d.getUTCDate() - day + 3);
-  const year = d.getUTCFullYear();
-  const first = new Date(Date.UTC(year, 0, 4));
-  const week = 1 + Math.round(((d.getTime() - first.getTime()) / 86_400_000
-    - 3 + ((first.getUTCDay() + 6) % 7)) / 7);
+  const year = Number(date.slice(0, 4));
+  if (Number.isNaN(t) || year < 1970 || year > 2199) return null;
+  return new Date(t).toISOString().slice(0, 10) === date ? t : null;
+}
+
+/** True when the text is a real local date the engine can work with. */
+export function marketingReadableDate(date: unknown): boolean {
+  return dateTime(date) !== null;
+}
+
+/** The Thursday of the ISO week a date is in, as a UTC time. */
+function thursday(t: number): number {
+  const day = (new Date(t).getUTCDay() + 6) % 7;
+  return t - day * DAY_MS + 3 * DAY_MS;
+}
+
+/** The ISO week (`YYYY-Www`) of a calendar date, or null when the
+ * text is not a readable date. Pure: no clock is read. */
+export function marketingIsoWeek(date: unknown): string | null {
+  const t = dateTime(date);
+  if (t === null) return null;
+  const th = new Date(thursday(t));
+  const year = th.getUTCFullYear();
+  const jan1 = Date.UTC(year, 0, 1);
+  const week = Math.floor((th.getTime() - jan1) / (7 * DAY_MS)) + 1;
   return `${year}-W${String(week).padStart(2, "0")}`;
+}
+
+/** The period (`YYYY-MM`) a week is filed under: the one that holds its
+ * Thursday, which is the ISO rule that gives a week to one year. */
+export function marketingWeekPeriod(date: unknown): string | null {
+  const t = dateTime(date);
+  return t === null ? null
+    : new Date(thursday(t)).toISOString().slice(0, 7);
+}
+
+/** True when `by` is, or is written as, an agent id: compared after
+ * trimming, NFKC and lower-casing, so no spelling passes as a person. */
+export function marketingIsAgentName(by: unknown): boolean {
+  try {
+    if (typeof by !== "string") return false;
+    const plain = by.normalize("NFKC").trim().toLowerCase();
+    return (MarketingAgentId.options as readonly string[]).includes(plain);
+  } catch {
+    return false;
+  }
 }
 
 /** The service an artifact belongs to, or undefined when none lists it. */
@@ -139,6 +179,7 @@ export function marketingScreenOf(id: MarketingArtifactId):
     screens[k]?.documents?.some((d) => d.artifact === (id as unknown)));
   return (hit ?? "queue") as MarketingScreenId;
 }
+
 
 /** The documents that lead to the first plan: every one the strategy
  * and plan screens list, and every one those need, through `needs` and

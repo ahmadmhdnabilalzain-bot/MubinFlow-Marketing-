@@ -9,8 +9,9 @@ import {
   marketingLifecycleRow as rowOf,
   marketingServiceOf,
 } from "../../src/marketing/common";
+import { MARKETING_TRIGGER_EVENT_KINDS as MARKETING_EVENT_KINDS }
+  from "@payroll/contract";
 import {
-  MARKETING_EVENT_KINDS,
   MARKETING_SELF_STARTING,
   MARKETING_TRIGGERED,
 } from "../../src/marketing/triggers";
@@ -68,7 +69,7 @@ describe("a triggered document starts only from a trigger", () => {
       .toEqual(["a", "b"]);
     expect(startsOf(askFor([trig("a"), trig("a")]))).toHaveLength(1);
     expect(startsOf(askFor([trig("a"), trig("a", { period: "2026-11" })])))
-      .toHaveLength(2);
+      .toHaveLength(1);
   });
   it("once made, the trigger is spent; the other still stands", () => {
     const made = [...everything(), docOf(target, { period: PERIOD,

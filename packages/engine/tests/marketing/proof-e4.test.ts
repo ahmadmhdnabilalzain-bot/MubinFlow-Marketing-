@@ -12,7 +12,6 @@ import { marketingCanStart } from "../../src/marketing/gates";
 import {
   marketingIsoWeek,
   marketingLifecycleRow,
-  marketingScreenOf,
   marketingServiceOf,
 } from "../../src/marketing/common";
 import { marketingNextSteps } from "../../src/marketing/lifecycle";
@@ -66,10 +65,10 @@ const factsArb: fc.Arbitrary<MarketingNextFacts> = fc.record({
 const key = (s: MarketingStep) => [s.kind, s.artifact, s.version,
   s.period ?? "", s.key ?? "", s.by, s.person ?? "", s.screen ?? ""]
   .join("|");
-const CLIENT_SIDE = ["client-approve", "release", "show"];
+const CLIENT_SIDE = ["client-approve", "release"];
 const DRAFTING = ["submit", "review", "sign-off", "show"];
-const opening = (id: MarketingArtifactId) => ["strategy", "plan"].includes(
-  marketingScreenOf(id));
+type Trig = { artifact: string; key: string; period: string };
+const trigsOf = (f: MarketingNextFacts) => (f.triggers ?? []) as Trig[];
 
 /** Every promise a list of steps makes, checked against the gates. */
 function valid(have: readonly MarketingHaveDoc[], f: MarketingNextFacts):
@@ -89,7 +88,7 @@ function valid(have: readonly MarketingHaveDoc[], f: MarketingNextFacts):
         .has(s.artifact)).toBe(true);
     } else if (f.level === 0) {
       const ok = DRAFTING.includes(s.kind) || (f.hold === "no-plan"
-        && opening(s.artifact));
+        && marketingPlanClosure(f).has(s.artifact));
       expect(ok, `${s.kind} ${s.artifact}`).toBe(true);
     }
     if (s.kind !== "start") {
@@ -115,18 +114,18 @@ function starts(steps: MarketingStep[], have: readonly MarketingHaveDoc[],
       ...(week ? { week } : {}) };
     expect(marketingCanStart(s.artifact, have, o).ok).toBe(true);
     if (trig) {
-      expect((f.triggers ?? []).filter((t) => t.artifact === s.artifact
+      expect(trigsOf(f).filter((t) => t.artifact === s.artifact
         && t.key === s.key && t.period === s.period).length)
         .toBeGreaterThan(0);
     }
   }
   for (const id of triggeredIds) {
     const n = begun.filter((s) => s.artifact === id).length;
-    const t = new Set((f.triggers ?? []).filter((x) => x.artifact === id)
+    const t = new Set(trigsOf(f).filter((x) => x.artifact === id)
       .map((x) => `${x.period}/${x.key}`)).size;
     expect(n).toBeLessThanOrEqual(t);
   }
-  if ((f.triggers ?? []).length === 0) {
+  if (trigsOf(f).length === 0) {
     expect(begun.some((s) => triggeredIds.includes(s.artifact))).toBe(false);
   }
 }

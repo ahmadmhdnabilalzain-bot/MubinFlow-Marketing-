@@ -1,6 +1,7 @@
 // A post: what is to go public, where, when, and where it stands.
 import { z } from "zod";
-import { Id, Timestamp } from "./primitives";
+import { Timestamp } from "./primitives";
+import { MarketingId } from "./marketing-id";
 import { MarketingRef, marketingProse } from "./marketing-fields";
 import {
   MarketingClientId,
@@ -34,7 +35,7 @@ const PlatformFields = z.strictObject({
 
 /** One post for one platform. */
 export const MarketingPost = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   platform: MarketingPlatformId,
   kind: MarketingContentKind,

@@ -97,9 +97,9 @@ describe("one plan charge for a client and period", () => {
       expect(await r.billing.approvePlan(input(r, b, uid(2))))
         .toMatchObject({ ok: false, code: "period-already-charged" });
       expect(await r.billing.approvePlan(input(r, b))).toMatchObject(
-        { ok: false });
+        { ok: true, already: true });
       expect(await r.billing.approvePlan(input(r, a))).toMatchObject(
-        { ok: true });
+        { ok: true, already: true });
       expect(r.host.test.payments.effects()).toBe(1);
     });
   it("takes the next attempt for a top-up after a failed one",
