@@ -15,7 +15,8 @@ stated assumptions. Schools and training centres are separate halves.
   four weeks.
 - Dubai private education is large and regulated: 17 curricula, with
   fee increases frozen for 2026-27 [S11][S153]. A freeze changes the
-  message from price to value and place.
+  message from price to value and place. Fee, age and approval rules
+  are the regulators'; see [compliance](../compliance/SKILL.md).
 - Fees are public: approved annual tuition at Dubai's 23 Outstanding
   schools runs from AED 29,488 (preschool) to AED 111,799 (Year 13);
   the British-curriculum band alone is AED 43,084 to 111,799 [S156].
@@ -186,17 +187,19 @@ enquiry rises as spend widens.
 
 ## Training centres, separately from schools
 
-- Regulator, Dubai: KHDA regulates training institutes. An institute
-  needs a licence from its licensing authority (mainland or free zone)
-  and an authorisation from KHDA; KHDA approves the content of its
-  promotional material, and an advert may not mislead or contradict
-  the authorisation [S166]. The resolution lists a fee of AED 100 to
-  request approval of an advertisement; the text read is the 2015
-  version, so confirm the current fee [S166]. Other emirates: not
-  confirmed. Health or beauty training may need the health regulator
-  as well [unverified]. See [compliance](../compliance/SKILL.md), file
-  `education-advertising.md`. A company running occasional paid
-  courses may count as one: ask a person first.
+- Regulator, Dubai: KHDA authorises training institutes under
+  Executive Council Resolution 50 of 2015, which also covers free
+  zones. An institute needs a licence from its licensing authority and
+  an authorisation from KHDA. KHDA approves the content of its
+  promotional material (Article 3(8)); the approval fee in the 2015
+  text is AED 100; advertising misleadingly or against the
+  authorisation carries a fine of AED 25,000 (Schedule 3, item 17)
+  [S166]. The text is from 2015: confirm current fees and amendments.
+  Other emirates: not confirmed. Health or beauty training may need
+  the health regulator as well [unverified]. The rule is stated once,
+  in [compliance](../compliance/SKILL.md), file `education-advertising.md`.
+  A company running occasional paid courses may count as an institute:
+  ask a person first.
 - Test centre against preparation institute. For a language test owned
   by others, such as IELTS (jointly owned by the British Council, IDP
   and Cambridge University Press and Assessment [S167]), the test
@@ -255,3 +258,4 @@ enquiry rises as spend widens.
   three months old (the rule is in compliance). Diarise expiry.
 - Fee message after a freeze still leads on price. Signal: tours held
   fall while clicks rise.
+

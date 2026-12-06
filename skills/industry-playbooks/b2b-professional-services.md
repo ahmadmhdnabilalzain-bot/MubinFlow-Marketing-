@@ -51,6 +51,8 @@ accounting, VAT and corporate tax firm in a Dubai free zone.
   abroad; mainland access needs a distributor, branch or a DET licence
   or permit; a mainland licence trades anywhere in the UAE [S160].
   Government buyers are covered in the next section: one rule for both.
+  Who licenses and what each licence allows: see
+  [compliance](../compliance/SKILL.md), file `map-of-regulators.md`.
 - Tax logic: a Qualifying Free Zone Person pays 0 per cent on
   qualifying income, and 9 per cent on income that does not qualify;
   income from mainland activity may be taxed normally [S160]. That
@@ -75,14 +77,15 @@ accounting, VAT and corporate tax firm in a Dubai free zone.
 
 ## Procurement and panel routes
 
-- One statement on government work: a licence type does not by itself
-  bar a company from federal tenders. The Federal Supplier Register
-  lists local companies, SMEs, free-zone companies and foreign firms
-  outside the UAE as eligible; registration renews yearly [S161][S162].
-  Every bidder registers on the e-procurement system of the entity it
-  bids to [S161], and an entity may set its own conditions, so read
-  each tender before promising a route. DMCC's note that mainland firms
-  can bid [S160] says only that mainland has no extra step.
+- One statement on government work (procurement rules are the entity's; see
+  [compliance](../compliance/SKILL.md) for advertising): a licence type does not
+  by itself bar a company from federal tenders. The Federal Supplier Register
+  lists local companies, SMEs, free-zone companies and foreign firms outside the
+  UAE as eligible; registration renews yearly [S161][S162]. Every bidder
+  registers on the e-procurement system of the entity it bids to [S161], and an
+  entity may set its own conditions, so read each tender before promising a
+  route. DMCC's note that mainland firms can bid [S160] says only that mainland
+  has no extra step.
 - Registered suppliers can also list services in the federal digital
   catalogue run by the Ministry of Finance [S162].
 - Dubai entities such as DEWA run their own supplier enrolment
@@ -168,7 +171,10 @@ economics) [judgment].
   rule, though it matches the relief threshold; revisit it when the
   relief ends [judgment]. Quarterly VAT
   returns fall due on the 28th after quarter end [unverified].
-  Interest rises in the three weeks before a deadline [judgment].
+  Tax law itself is outside the compliance pack: confirm with the
+  Federal Tax Authority or a tax adviser ([compliance](../compliance/SKILL.md)
+  covers how to advertise the service). Interest rises in the three
+  weeks before a deadline [judgment].
 - Q4 budgets and January new-company waves; Ramadan 2027 is forecast
   to begin about 8 February (dates in
   [uae-market](../uae-market/SKILL.md), `calendar-moving.md`) and slows
@@ -242,3 +248,4 @@ close.
   reverse. Signal: calls open with "does this apply to me?".
 - A public-sector route is promised before registration is held.
   Signal: a tender closes before the supplier registration is approved.
+
