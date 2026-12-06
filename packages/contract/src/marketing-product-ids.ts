@@ -2,7 +2,8 @@
 // product. Money charged to a client is `Money` (AED); a provider's
 // cost is `MarketingUsdMicros`; a secret is never held, only a ref.
 import { z } from "zod";
-import { Id, IsoDate, Money, Timestamp, text } from "./primitives";
+import { IsoDate, Money, Timestamp, text } from "./primitives";
+import { MarketingId } from "./marketing-id";
 
 /** The twelve kinds of content a client may tick. */
 export const MarketingContentKind = z.enum([
@@ -130,9 +131,9 @@ export const MarketingStepId = z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/);
  * it says when it was made (`at`) and is withdrawn, the withdrawal is
  * no earlier; a withdrawn release must say when it was made. */
 export const MarketingOperatorRelease = z.strictObject({
-  release: Id,
+  release: MarketingId,
   signedBy: MarketingSigner,
-  piece: Id,
+  piece: MarketingId,
   step: MarketingStepId,
   at: Timestamp.optional(),
   withdrawnAt: Timestamp.optional(),

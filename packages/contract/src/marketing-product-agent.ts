@@ -1,6 +1,7 @@
 // A task for an agent and one run of an agent on it.
 import { z } from "zod";
-import { Id, Timestamp, text } from "./primitives";
+import { Timestamp, text } from "./primitives";
+import { MarketingId } from "./marketing-id";
 import { MarketingPeriod, MarketingRef, marketingProse }
   from "./marketing-fields";
 import { MarketingAgentId, MarketingArtifactId } from "./marketing-org";
@@ -12,7 +13,7 @@ import {
 
 /** One thing an agent is asked to make, built from named versions. */
 export const MarketingTask = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   agent: MarketingAgentId,
   artifact: MarketingArtifactId,
@@ -28,9 +29,9 @@ export type MarketingTask = z.infer<typeof MarketingTask>;
 
 /** One run of one agent on one task, with its cost. */
 export const MarketingAgentRun = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
-  task: Id,
+  task: MarketingId,
   agent: MarketingAgentId,
   model: text(1, 80),
   state: z.enum(["running", "done", "failed", "cancelled"]),
