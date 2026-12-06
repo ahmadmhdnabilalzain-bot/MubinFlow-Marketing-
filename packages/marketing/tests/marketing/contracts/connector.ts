@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type {
-  MarketingConnector, MarketingWorkerCapability,
+  MarketingConnector, MarketingLinkCapability, MarketingWorkerCapability,
 } from "../../../src/marketing";
 import { fx, uid } from "../kit";
+import { linking, reading } from "./connector-more";
 
 /** What a connector test needs: the connector, the one capability
  * that lets it write, a client linked to three platforms (one
@@ -10,8 +11,11 @@ import { fx, uid } from "../kit";
  * a way to sign a call-back as the platform does. */
 export type ConnectorRig = {
   connector: MarketingConnector; worker: MarketingWorkerCapability;
+  linker: MarketingLinkCapability;
   client: string; organic: "instagram"; advertising: "meta-ads";
-  holderConfirms: "tiktok"; sign(body: string): string;
+  holderConfirms: "tiktok";
+  sign(platform: string, timestamp: string, body: string): string;
+  now(): string;
 };
 
 const K = (n: number) => `idem-key-${n}`;
@@ -154,10 +158,10 @@ function campaigns(make: () => Promise<ConnectorRig>) {
       const c = (await r.connector.createCampaign(r.worker, r.client, {
         idempotencyKey: K(1), spec: specOf(r) })) as any;
       const spec = specOf(r, { common: { ...specOf(r).common,
-        total: "500.00" } });
+        total: "300.00" } });
       const u = (await r.connector.updateCampaign(r.worker, r.client, {
         idempotencyKey: K(2), campaignId: c.campaign.id, spec })) as any;
-      expect(u.campaign).toMatchObject({ total: "500.00",
+      expect(u.campaign).toMatchObject({ total: "300.00",
         state: "paused" });
     });
     it("refuses another client's campaign", async () => {
@@ -185,96 +189,6 @@ function campaigns(make: () => Promise<ConnectorRig>) {
         idempotencyKey: K(4), platform: r.advertising, total: "50.00",
         platformPostId: p.platformPostId, amount: "10.00" }))
         .toMatchObject({ ok: true });
-    });
-  });
-}
-
-function reading(make: () => Promise<ConnectorRig>) {
-  describe("reading", () => {
-    it("returns an answer as data", async () => {
-      const r = await make();
-      const a = (await r.connector.read(r.client, { client: r.client,
-        platform: r.advertising, question: "structure" })) as any;
-      expect(a.answer).toMatchObject({ asData: true,
-        platform: r.advertising });
-    });
-    it("refuses a read it does not offer or cannot parse", async () => {
-      const r = await make();
-      expect(await r.connector.read(r.client, { client: r.client,
-        platform: "linkedin", question: "structure" }))
-        .toMatchObject({ code: "operation-not-offered" });
-      expect(await r.connector.read(r.client, { nonsense: 1 } as never))
-        .toMatchObject({ code: "invalid-input" });
-    });
-    it("reads results, spend and invoices over a span of days",
-      async () => {
-        const r = await make();
-        const span = { platform: r.advertising, from: "2026-12-01",
-          to: "2026-12-06" };
-        expect(await r.connector.readResults(r.client, span))
-          .toMatchObject({ ok: true });
-        expect(await r.connector.readSpend(r.client, span))
-          .toMatchObject({ ok: true, spend: [] });
-        expect(await r.connector.readInvoices(r.client, span))
-          .toMatchObject({ ok: true });
-        expect(await r.connector.readSpend(r.client, { ...span,
-          from: "2026-12-09" })).toMatchObject({ code: "invalid-input" });
-      });
-    it("refuses a call-back with a bad signature, takes a good one",
-      async () => {
-        const r = await make();
-        const body = JSON.stringify({ kind: "deauthorisation",
-          client: r.client });
-        expect(await r.connector.handleCallback(r.organic,
-          { body, signature: "0".repeat(64) }))
-          .toMatchObject({ code: "bad-signature" });
-        expect(await r.connector.handleCallback(r.organic,
-          { body, signature: r.sign(body) }))
-          .toMatchObject({ ok: true, callback: { kind: "deauthorisation",
-            client: r.client, platform: r.organic } });
-      });
-  });
-}
-
-function linking(make: () => Promise<ConnectorRig>) {
-  describe("linking", () => {
-    it("shows no secret in the connection, and unlinks", async () => {
-      const r = await make();
-      const token = `tok-${crypto.randomUUID()}`;
-      const l = (await r.connector.link("demo-cafe", {
-        platform: r.organic, wayIn: "client-key", credential: token,
-        accountLabelData: "cafe-account", consents: [] })) as any;
-      expect(l.connection).toMatchObject({ state: "linked",
-        client: "demo-cafe" });
-      expect(JSON.stringify(l)).not.toContain(token);
-      expect(await r.connector.accountState("demo-cafe", r.organic))
-        .toMatchObject({ ok: true,
-          state: { paymentMethodPresent: true, restricted: false } });
-      const u = (await r.connector.unlink("demo-cafe", r.organic)) as any;
-      expect(u.connection.state).toBe("revoked");
-      expect(u.connection.secretRef).toBeUndefined();
-      expect(await r.connector.accountState("demo-cafe", r.organic))
-        .toMatchObject({ code: "not-linked" });
-    });
-    it("refreshes a link", async () => {
-      const r = await make();
-      const a = (await r.connector.refresh(r.client, r.organic)) as any;
-      expect(a.connection.state).toBe("linked");
-      expect(a.connection.lapsesOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    });
-    it("refuses a client with no link", async () => {
-      const r = await make();
-      expect(await r.connector.publish(r.worker, "demo-cafe", {
-        idempotencyKey: K(1), post: postOf(r, { client: "demo-cafe" }) }))
-        .toMatchObject({ ok: false });
-      expect(await r.connector.accountState("demo-cafe", r.organic))
-        .toMatchObject({ code: "not-linked" });
-    });
-    it("refuses a bad credential or label", async () => {
-      const r = await make();
-      expect(await r.connector.link("demo-cafe", { platform: r.organic,
-        wayIn: "operator-app", credential: "", accountLabelData: "x",
-        consents: [] })).toMatchObject({ code: "invalid-input" });
     });
   });
 }

@@ -16,14 +16,15 @@ describe("a whole in-memory host", () => {
   });
   it("has a clock set and moved by hand, in Gulf time", async () => {
     const host = marketingMemoryHost({ start: "2026-12-06T21:00:00.000Z" });
-    const c = host.ports.clock;
-    expect(await c.localDate()).toEqual({ ok: true, date: "2026-12-07" });
+    const c = host.test.clock;
+    const port = host.ports.clock;
+    expect(await port.localDate()).toEqual({ ok: true, date: "2026-12-07" });
     c.advance(3 * 3_600_000);
-    expect(await c.localDate()).toEqual({ ok: true, date: "2026-12-07" });
+    expect(await port.localDate()).toEqual({ ok: true, date: "2026-12-07" });
     c.set("2026-12-06T19:59:59.000Z");
-    expect(await c.localDate()).toEqual({ ok: true, date: "2026-12-06" });
+    expect(await port.localDate()).toEqual({ ok: true, date: "2026-12-06" });
     c.advance(1000);
-    expect(await c.localDate()).toEqual({ ok: true, date: "2026-12-07" });
+    expect(await port.localDate()).toEqual({ ok: true, date: "2026-12-07" });
   });
   it("seeds one invented client from the contract's fixtures", async () => {
     const { host, client } = await seededHost();

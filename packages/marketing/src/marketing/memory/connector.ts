@@ -4,7 +4,8 @@
 import { randomBytes } from "node:crypto";
 import type { MarketingPlatformId } from "@payroll/contract";
 import {
-  marketingCopy, type MarketingAdapterCapability, type MarketingClock,
+  marketingCopy, marketingGuard, type MarketingAdapterCapability,
+  type MarketingClock,
   type MarketingConnector, type MarketingSecrets, type MarketingStore,
 } from "../ports";
 import type {
@@ -21,7 +22,7 @@ export const MARKETING_DEMO_PLATFORMS = {
 } as const satisfies Record<string, MarketingPlatformId>;
 
 /** A connector with the hooks a test needs. */
-export interface MarketingDemoConnector extends MarketingConnector {
+export interface MarketingConnectorHands {
   /** The calls so far, in order: what happened, never a token. */
   callLog(): MarketingCallLog[];
   /** How many calls reached the platform and acted. */
@@ -39,8 +40,8 @@ export interface MarketingDemoConnector extends MarketingConnector {
   /** Sets what a read answers (the platform's own words). */
   setReadData(platform: MarketingPlatformId, key: string,
     data: unknown): void;
-  /** What a platform would sign a call-back body with. */
-  signCallback(body: string): string;
+  /** What a platform would sign a call-back with. */
+  signCallback(platform: string, timestamp: string, body: string): string;
   /** The state of a post on the platform. */
   postState(platformPostId: string): string | undefined;
   /** The state of a campaign on the platform. */
@@ -51,16 +52,21 @@ export interface MarketingDemoConnector extends MarketingConnector {
 export function marketingDemoConnector(deps: {
   store: MarketingStore; secrets: MarketingSecrets; clock: MarketingClock;
   adapter: MarketingAdapterCapability; ids: () => string;
-}): MarketingDemoConnector {
+  callbackMaxAgeSeconds?: number;
+}): { port: MarketingConnector; test: MarketingConnectorHands } {
   const state: MarketingPlatformState = {
     posts: new Map(), campaigns: new Map(), audiences: new Set(),
     conversations: new Map(), limits: new Map(), readData: new Map(),
     failures: [], memo: new Map(), log: [], accounts: new Map(),
+    seenEvents: new Set(), boosts: new Map(),
   };
   const ctx: MarketingConnectorCtx = { ...deps, state,
-    callbackSecret: randomBytes(32) };
-  return {
+    callbackSecret: randomBytes(32),
+    maxAgeMs: (deps.callbackMaxAgeSeconds ?? 300) * 1000 };
+  const port = marketingGuard({
     ...marketingLinks(ctx), ...marketingWrites(ctx), ...marketingReads(ctx),
+  } as MarketingConnector, "invalid-input");
+  return { port, test: {
     callLog: () => marketingCopy(state.log),
     actedCount: () => state.log.filter((l) => l.outcome === "acted").length,
     failNext: (f, times = 1) => { state.failures.push({ ...f, left: times }); },
@@ -85,8 +91,8 @@ export function marketingDemoConnector(deps: {
     setReadData: (platform, key, data) => {
       state.readData.set(`${platform}|${key}`, data);
     },
-    signCallback: (body) => marketingSignCallback(ctx, body),
+    signCallback: (p, t, b) => marketingSignCallback(ctx, p, t, b),
     postState: (id) => state.posts.get(id)?.state,
     campaignState: (id) => state.campaigns.get(id)?.record.state,
-  };
+  } };
 }

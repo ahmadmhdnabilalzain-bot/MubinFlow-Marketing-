@@ -7,7 +7,8 @@ import {
 } from "node:crypto";
 import { MarketingSecretRef } from "@payroll/contract";
 import {
-  marketingMayOpen, marketingOk, marketingRefuse, type MarketingSecrets,
+  marketingGuard, marketingHolds, marketingMayOpen, marketingOk,
+  marketingRefuse, type MarketingSecrets,
 } from "../ports";
 
 const PURPOSE = /^[a-z0-9-]{1,40}$/;
@@ -21,10 +22,12 @@ export function marketingMemorySecrets(): MarketingSecrets {
   const vault = new Map<string, Sealed>();
   const keyFor = (client: string) =>
     createHmac("sha256", master).update(client).digest();
+  const denied = () => marketingRefuse("not-permitted",
+    "no capability for it");
   const refuse = (c: "not-found" | "client-mismatch") =>
     marketingRefuse(c, c === "not-found"
       ? "no such secret" : "another client's secret");
-  return {
+  const port: MarketingSecrets = {
     seal: async (client, { purpose, value }) => {
       if (!PURPOSE.test(purpose) || typeof value !== "string"
         || value.length < 1 || value.length > 4096) {
@@ -41,24 +44,26 @@ export function marketingMemorySecrets(): MarketingSecrets {
       return marketingOk({ ref });
     },
     open: async (client, ref, cap) => {
+      if (!marketingHolds(cap, "adapter")) return denied();
       const s = vault.get(ref);
       if (!s) return refuse("not-found");
       if (s.client !== client) return refuse("client-mismatch");
-      if (!marketingMayOpen(cap, s.purpose)) {
-        return marketingRefuse("not-permitted", "no capability for it");
-      }
+      if (!marketingMayOpen(cap, s.purpose)) return denied();
       const d = createDecipheriv("aes-256-gcm", keyFor(client), s.iv);
       d.setAuthTag(s.tag);
       const value = Buffer.concat([d.update(s.data), d.final()])
         .toString("utf8");
       return marketingOk({ value });
     },
-    forget: async (client, ref) => {
+    forget: async (client, ref, cap) => {
+      if (!marketingHolds(cap, "adapter")) return denied();
       const s = vault.get(ref);
       if (!s) return refuse("not-found");
       if (s.client !== client) return refuse("client-mismatch");
+      if (!marketingMayOpen(cap, s.purpose)) return denied();
       vault.delete(ref);
       return marketingOk();
     },
   };
+  return marketingGuard(port, "invalid-input");
 }

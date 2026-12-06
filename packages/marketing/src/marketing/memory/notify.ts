@@ -1,19 +1,15 @@
-// In-memory inboxes.
+// In-memory inboxes, with the contract's item record.
+import { MarketingClientId, MarketingInboxItem } from "@payroll/contract";
 import {
-  marketingCopy, marketingOk, marketingRefuse, type MarketingClock,
-  type MarketingInboxItem, type MarketingNotify, type MarketingRecipient,
+  marketingCopy, marketingGuard, marketingOk, marketingRefuse,
+  type MarketingClock, type MarketingNotify, type MarketingRecipient,
 } from "../ports";
 
-const KIND = /^[a-z][a-z0-9-]{0,39}$/;
-const USER = /^.{1,80}$/;
 const same = (a: MarketingRecipient, b: MarketingRecipient) =>
   a.kind === b.kind && (a.kind === "operator"
     || (b.kind === "user" && a.userId === b.userId));
 
-function valid(to: MarketingRecipient): boolean {
-  return to?.kind === "operator"
-    || (to?.kind === "user" && USER.test(to.userId));
-}
+const bad = () => marketingRefuse("invalid-input", "not a valid item");
 
 /** Makes empty inboxes. */
 export function marketingMemoryNotify(
@@ -25,32 +21,32 @@ export function marketingMemoryNotify(
     if (!l) items.set(c, l = []);
     return l;
   };
-  return {
+  const port: MarketingNotify = {
     put: async (client, input) => {
-      if (!valid(input.to) || !KIND.test(input.kind)
-        || !Array.isArray(input.refersTo)
-        || input.refersTo.some((r) => typeof r !== "string")) {
-        return marketingRefuse("invalid-input", "recipient, kind or refs");
-      }
+      if (!MarketingClientId.safeParse(client).success) return bad();
       const now = await clock.now();
-      if (!now.ok) return marketingRefuse("invalid-input", "no clock");
-      const item: MarketingInboxItem = { id: ids(), client,
-        to: marketingCopy(input.to), kind: input.kind,
-        refersTo: [...input.refersTo], at: now.instant, read: false };
-      of(client).push(item);
-      return marketingOk({ item: marketingCopy(item) });
+      if (!now.ok) return bad();
+      const item = MarketingInboxItem.safeParse({ id: ids(), client,
+        to: input?.to, kind: input?.kind, refersTo: input?.refersTo,
+        at: now.instant, read: false });
+      if (!item.success) return bad();
+      of(client).push(item.data);
+      return marketingOk({ item: marketingCopy(item.data) });
     },
-    list: async (client, to) => marketingOk({
-      items: marketingCopy(of(client).filter((i) => same(i.to, to))),
-    }),
+    list: async (client, to) => {
+      if (!MarketingClientId.safeParse(client).success) return bad();
+      return marketingOk({ items: marketingCopy(
+        of(client).filter((i) => same(i.to, to))) });
+    },
     markRead: async (client, to, id) => {
+      if (!MarketingClientId.safeParse(client).success) return bad();
       const item = of(client).find((i) => i.id === id);
-      if (!item) return marketingRefuse("not-found", "no such item");
-      if (!same(item.to, to)) {
+      if (!item || !same(item.to, to)) {
         return marketingRefuse("not-found", "not in this inbox");
       }
       item.read = true;
       return marketingOk({ item: marketingCopy(item) });
     },
   };
+  return marketingGuard(port, "invalid-input");
 }

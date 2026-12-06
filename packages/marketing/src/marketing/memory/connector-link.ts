@@ -4,7 +4,8 @@ import {
   MarketingConnection, MarketingPlatformId, MarketingWayIn, marketingData,
 } from "@payroll/contract";
 import {
-  marketingOk, marketingParse, marketingRefuse, type MarketingConnector,
+  marketingHolds, marketingIsPlainText, marketingOk, marketingRefuse,
+  type MarketingConnector,
 } from "../ports";
 import type { MarketingConnectorCtx } from "./connector-ctx";
 
@@ -34,9 +35,10 @@ export function marketingLinks(ctx: MarketingConnectorCtx): Links {
     return w.ok ? marketingOk({ connection: rec as MarketingConnection })
       : bad(w.message);
   };
-  return {
-    link: async (client, i) => {
-      const label = marketingData(200).safeParse(i?.accountLabelData);
+  const ops: Links = {
+    link: async (_cap, client, i) => {
+      const label = marketingData(200).refine(marketingIsPlainText)
+        .safeParse(i?.accountLabelData);
       const four = String(i?.credential).replace(/[^A-Za-z0-9]/g, "").slice(-4);
       if (!MarketingPlatformId.safeParse(i?.platform).success
         || !MarketingWayIn.safeParse(i?.wayIn).success || !label.success
@@ -55,18 +57,18 @@ export function marketingLinks(ctx: MarketingConnectorCtx): Links {
         ...(i.wayIn === "client-key" ? { ownKey: { lastFour: four,
           savedAt: at, lastTest: "not-run" } } : {}) });
       if (!rec.success) {
-        await ctx.secrets.forget(client, sealed.ref);
+        await ctx.secrets.forget(client, sealed.ref, ctx.adapter);
         return bad("the connection fails its schema");
       }
       const version = old.ok ? old.version : undefined;
       const out = await keep(client, rec.data, version);
       if (old.ok && out.ok && old.record.secretRef) {
-        await ctx.secrets.forget(client, old.record.secretRef);
+        await ctx.secrets.forget(client, old.record.secretRef, ctx.adapter);
       }
-      if (!out.ok) await ctx.secrets.forget(client, sealed.ref);
+      if (!out.ok) await ctx.secrets.forget(client, sealed.ref, ctx.adapter);
       return out;
     },
-    refresh: async (client, platform) => {
+    refresh: async (_cap, client, platform) => {
       const c = await current(client, platform);
       if (!c.ok) return c;
       const ref = c.record.secretRef;
@@ -82,17 +84,19 @@ export function marketingLinks(ctx: MarketingConnectorCtx): Links {
       const rec = { ...c.record, secretRef: fresh.ref, lapsesOn,
         updatedAt: at };
       const out = await keep(client, rec, c.version);
-      if (out.ok) await ctx.secrets.forget(client, ref);
+      if (out.ok) await ctx.secrets.forget(client, ref, ctx.adapter);
       return out;
     },
-    unlink: async (client, platform) => {
+    unlink: async (_cap, client, platform) => {
       const c = await current(client, platform);
       if (!c.ok) return c;
       const { secretRef, lapsesOn: _l, ...rest } = c.record;
       const rec = { ...rest, state: "revoked" as const,
         updatedAt: await now(ctx) };
       const out = await keep(client, rec, c.version);
-      if (out.ok && secretRef) await ctx.secrets.forget(client, secretRef);
+      if (out.ok && secretRef) {
+        await ctx.secrets.forget(client, secretRef, ctx.adapter);
+      }
       return out;
     },
     accountState: async (client, platform) => {
@@ -107,4 +111,11 @@ export function marketingLinks(ctx: MarketingConnectorCtx): Links {
         ...a, checkedAt: await now(ctx) } });
     },
   };
+  const gated = (name: "link" | "refresh" | "unlink") =>
+    (cap: unknown, ...a: unknown[]) => marketingHolds(cap, "link")
+      ? (ops[name] as (...x: unknown[]) => unknown)(cap, ...a)
+      : Promise.resolve(marketingRefuse("not-permitted",
+        "the linking service alone links"));
+  return { ...ops, link: gated("link"), refresh: gated("refresh"),
+    unlink: gated("unlink") } as Links;
 }

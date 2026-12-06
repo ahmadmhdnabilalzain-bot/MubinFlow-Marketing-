@@ -3,12 +3,15 @@
 // before anything happens. The writing operations take the worker
 // capability; reads and linking do not.
 import type {
-  MarketingAccountState, MarketingAudienceSpec, MarketingCampaignSpec,
+  MarketingAccountState, MarketingAudienceSpec, MarketingCallbackEvent,
+  MarketingCampaignSpec,
   MarketingCapability, MarketingConnection, MarketingOperation,
   MarketingPlatformCampaign, MarketingPlatformId, MarketingPost,
   MarketingPlatformReadInput, MarketingSpendEntry, MarketingWayIn,
 } from "@payroll/contract";
-import type { MarketingWorkerCapability } from "./capability";
+import type {
+  MarketingLinkCapability, MarketingWorkerCapability,
+} from "./capability";
 import type { MarketingAnswer } from "./common";
 
 /** Why a connector refused. */
@@ -21,16 +24,8 @@ export type MarketingConnectorCode =
   | "not-found" // no such post, campaign or conversation
   | "idempotency-conflict" // the key was used for something else
   | "rate-limited" | "token-lapsed" | "platform-error" // platform answers
-  | "bad-signature"; // a call-back is not signed by the platform
-
-/** What a call-back means. */
-export type MarketingCallback =
-  | { kind: "comment"; client: string; platform: MarketingPlatformId;
-    commentId: string; textData: string }
-  | { kind: "deauthorisation"; client: string;
-    platform: MarketingPlatformId }
-  | { kind: "deletion"; client: string; platform: MarketingPlatformId;
-    ref: string };
+  | "bad-signature" // a call-back is not signed by the platform
+  | "stale-callback"; // a call-back is older than the age allowed
 
 /** Where a published post stands. */
 export type MarketingPublishOutcome = {
@@ -54,6 +49,7 @@ export type MarketingConversation = {
 type R<T extends object> =
   Promise<MarketingAnswer<T, MarketingConnectorCode>>;
 type W = MarketingWorkerCapability;
+type L = MarketingLinkCapability;
 type Span = { platform: MarketingPlatformId; from: string; to: string };
 
 /** A replayed answer says so; the platform was not called again. */
@@ -64,17 +60,18 @@ export interface MarketingConnector {
   /** The capability records the connector works from. */
   capabilities(client: string, platform: MarketingPlatformId):
   R<{ capabilities: MarketingCapability[] }>;
-  /** Links a platform: seals the credential, stores the connection. */
-  link(client: string, input: {
+  /** Links a platform: seals the credential, stores the connection.
+   * Only the linking service holds the capability. */
+  link(cap: L, client: string, input: {
     platform: MarketingPlatformId; wayIn: MarketingWayIn;
     credential: string; accountLabelData: string;
     consents: MarketingConnection["consents"];
   }): R<{ connection: MarketingConnection }>;
   /** Renews a token before it lapses. */
-  refresh(client: string, platform: MarketingPlatformId):
+  refresh(cap: L, client: string, platform: MarketingPlatformId):
   R<{ connection: MarketingConnection }>;
   /** Unlinks: forgets the credential, revokes the connection. */
-  unlink(client: string, platform: MarketingPlatformId):
+  unlink(cap: L, client: string, platform: MarketingPlatformId):
   R<{ connection: MarketingConnection }>;
   /** Payment method and restrictions on the account behind a link. */
   accountState(client: string, platform: MarketingPlatformId):
@@ -90,9 +87,15 @@ export interface MarketingConnector {
   createCampaign(cap: W, client: string, input: MarketingKeyed & {
     spec: MarketingCampaignSpec }):
   R<{ campaign: MarketingPlatformCampaign } & MarketingReplay>;
-  /** Changes a campaign; it stays as paused or active as it was. */
+  /** Changes a campaign; it stays as paused or active as it was. It
+   * never raises the total: `raiseTotal` does. */
   updateCampaign(cap: W, client: string, input: MarketingKeyed & {
     campaignId: string; spec: MarketingCampaignSpec }):
+  R<{ campaign: MarketingPlatformCampaign } & MarketingReplay>;
+  /** Raises a campaign's total (writing, and logged). Whether the
+   * product may is the engine's decision, made before this call. */
+  raiseTotal(cap: W, client: string, input: MarketingKeyed & {
+    campaignId: string; total: string }):
   R<{ campaign: MarketingPlatformCampaign } & MarketingReplay>;
   /** Creates an audience (writing). */
   createAudience(cap: W, client: string, input: MarketingKeyed & {
@@ -136,10 +139,13 @@ export interface MarketingConnector {
   moderate(cap: W, client: string, input: MarketingKeyed & {
     platform: MarketingPlatformId; commentId: string;
     action: "hide" | "delete" | "report" }): R<MarketingReplay>;
-  /** A signed call-back from a platform: comment, de-authorisation,
-   * deletion. A bad signature is refused. */
+  /** A signed call-back from a platform. The signature covers the
+   * platform, the timestamp and the body. A bad signature, a stale
+   * one, or the wrong platform is refused; the same event twice is
+   * applied once (`duplicate`). */
   handleCallback(platform: MarketingPlatformId, input: {
-    body: string; signature: string }): R<{ callback: MarketingCallback }>;
+    body: string; signature: string; timestamp: string;
+  }): R<{ callback: MarketingCallbackEvent; duplicate: boolean }>;
 }
 
 /** Which operations write: those take the worker capability. */
@@ -148,3 +154,10 @@ export const MARKETING_WRITING_OPERATIONS: readonly MarketingOperation[] = [
   "createAudience", "activate", "pause", "setAccountLimit", "boost",
   "reply", "moderate",
 ];
+
+/** The operations of the connector that take the worker capability. */
+export const MARKETING_WRITING_METHODS = [
+  "publish", "removePost", "createCampaign", "updateCampaign",
+  "raiseTotal", "createAudience", "activate", "pause", "setAccountLimit",
+  "boost", "reply", "moderate",
+] as const;
