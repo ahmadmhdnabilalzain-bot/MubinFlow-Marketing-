@@ -2,7 +2,8 @@
 // its answer as data; a call-back with a bad signature is refused.
 import { createHmac, timingSafeEqual } from "node:crypto";
 import {
-  MarketingPlatformId, MarketingPlatformReadInput, type MarketingOperation,
+  MarketingCallbackEvent, MarketingPlatformId, MarketingPlatformReadInput,
+  type MarketingOperation,
 } from "@payroll/contract";
 import {
   marketingOk, marketingParse, marketingRefuse, type MarketingConnector,
@@ -19,11 +20,14 @@ type Reads = Pick<MarketingConnector, "read" | "readResults" | "readSpend"
 const bad = (m: string) => marketingRefuse("invalid-input", m);
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-/** A signature the demo platform would put on a call-back body. */
+/** A signature the demo platform would put on a call-back: it covers
+ * the platform, the timestamp and the body. */
 export function marketingSignCallback(
-  ctx: MarketingConnectorCtx, body: string,
+  ctx: MarketingConnectorCtx, platform: string, timestamp: string,
+  body: string,
 ) {
-  return createHmac("sha256", ctx.callbackSecret).update(body).digest("hex");
+  return createHmac("sha256", ctx.callbackSecret)
+    .update(`${platform}.${timestamp}.${body}`).digest("hex");
 }
 
 /** The reading operations of the demo platform. */
@@ -81,36 +85,41 @@ export function marketingReads(ctx: MarketingConnectorCtx): Reads {
           .map(([id, c]) => ({ id, platform: p.data,
             textData: c.textData })) }));
     },
-    handleCallback: async (platform, { body, signature }) => {
+    handleCallback: async (platform, input) => {
       const p = MarketingPlatformId.safeParse(platform);
-      const want = Buffer.from(marketingSignCallback(ctx, String(body)));
-      const got = Buffer.from(String(signature));
-      if (!p.success) return bad("platform");
+      const { body, signature, timestamp } = input ?? {};
+      if (!p.success || [body, signature, timestamp]
+        .some((v) => typeof v !== "string")) return bad("a call-back");
+      const want = Buffer.from(
+        marketingSignCallback(ctx, p.data, timestamp, body));
+      const got = Buffer.from(signature);
       if (want.length !== got.length || !timingSafeEqual(want, got)) {
         return marketingRefuse("bad-signature", "not signed by the platform");
       }
-      return callback(p.data, body);
+      const t = await ctx.clock.now();
+      const age = t.ok ? Date.parse(t.instant) - Date.parse(timestamp) : 0;
+      if (!(Math.abs(age) <= ctx.maxAgeMs && age > -60_000)) {
+        return marketingRefuse("stale-callback",
+          "the call-back is too old, or from the future");
+      }
+      return callback(ctx, p.data, body, t.ok ? t.instant : timestamp);
     },
   };
 }
 
-function callback(platform: MarketingPlatformId, body: string) {
+function callback(ctx: MarketingConnectorCtx, platform: MarketingPlatformId,
+  body: string, receivedAt: string) {
   try {
-    const e = JSON.parse(body) as Record<string, string>;
-    const client = String(e.client);
-    if (e.kind === "comment") {
-      return marketingOk({ callback: { kind: "comment" as const, client,
-        platform, commentId: String(e.commentId),
-        textData: String(e.textData) } });
-    }
-    if (e.kind === "deauthorisation") {
-      return marketingOk({ callback: { kind: "deauthorisation" as const,
-        client, platform } });
-    }
-    if (e.kind === "deletion") {
-      return marketingOk({ callback: { kind: "deletion" as const, client,
-        platform, ref: String(e.ref) } });
-    }
-  } catch { /* falls through to the refusal */ }
-  return bad("not a call-back");
+    const e = JSON.parse(body) as Record<string, unknown>;
+    const event = MarketingCallbackEvent.safeParse({ id: e.id,
+      client: e.client, platform, kind: e.kind, accountData: e.account,
+      textData: e.text, receivedAt, signatureVerified: true });
+    if (!event.success) return bad("not a call-back");
+    const key = `${platform}|${event.data.id}`;
+    const duplicate = ctx.state.seenEvents.has(key);
+    ctx.state.seenEvents.add(key);
+    return marketingOk({ callback: event.data, duplicate });
+  } catch {
+    return bad("not a call-back");
+  }
 }

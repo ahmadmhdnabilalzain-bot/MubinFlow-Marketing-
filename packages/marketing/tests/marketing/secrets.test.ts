@@ -9,7 +9,7 @@ secretsContract(async () => ({ secrets: marketingMemorySecrets(),
 
 paymentsContract(async () => {
   const host = marketingMemoryHost();
-  const p = host.ports.payments;
-  return { payments: p, billing: host.capabilities.billing,
-    script: p.script, signEvent: p.signEvent, effects: p.effects };
+  const t = host.test.payments;
+  return { payments: host.ports.payments, billing: host.capabilities.billing,
+    script: t.script, signEvent: t.signEvent, effects: t.effects };
 });

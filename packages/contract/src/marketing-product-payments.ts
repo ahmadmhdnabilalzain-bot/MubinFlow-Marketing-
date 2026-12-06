@@ -41,3 +41,49 @@ export const MarketingPaymentEvent = z.strictObject({
   verified: z.literal(true),
 });
 export type MarketingPaymentEvent = z.infer<typeof MarketingPaymentEvent>;
+
+const UUID_SHAPE = new RegExp("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-"
+  + "[0-9a-f]{4}-[0-9a-f]{12}", "gi");
+
+function luhn(digits: string): boolean {
+  let sum = 0;
+  let double = false;
+  for (let i = digits.length - 1; i >= 0; i--) {
+    let d = digits.charCodeAt(i) - 48;
+    if (double) {
+      d *= 2;
+      if (d > 9) d -= 9;
+    }
+    sum += d;
+    double = !double;
+  }
+  return sum % 10 === 0;
+}
+
+/** Whether free text holds a card number: a run of 13 to 19 digits,
+ * spaces or dashes allowed between them, that passes the Luhn check.
+ * An id in UUID shape is not text and is left out. Ids and keys are
+ * checked by their shape instead and are not scanned. */
+export function marketingLooksLikeCardNumber(text: string): boolean {
+  for (const m of text.replace(UUID_SHAPE, " ")
+    .match(/\d(?:[ -]?\d)*/g) ?? []) {
+    const digits = m.replace(/\D/g, "");
+    if (digits.length >= 13 && digits.length <= 19 && luhn(digits)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** What was done for one provider event, kept so that it acts once.
+ * Key: the event's own id. */
+export const MarketingProcessedEvent = z.strictObject({
+  id: text(1, 120),
+  client: MarketingClientId,
+  providerRef: REF,
+  kind: MarketingPaymentEventKind,
+  effect: z.enum(["none", "succeeded", "failed", "noticed", "mismatch"]),
+  processedAt: Timestamp,
+});
+export type MarketingProcessedEvent =
+  z.infer<typeof MarketingProcessedEvent>;

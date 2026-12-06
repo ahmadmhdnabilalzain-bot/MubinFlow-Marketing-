@@ -48,7 +48,7 @@ describe("review focus: acting once", () => {
       expect(h.conn.actedCount()).toBe(1);
       expect((await stored(h, a.id)).state).toBe("leased");
       expect(out(await run(h, flaky))).toEqual([]); // lease not ended
-      h.host.ports.clock.advance(11 * MIN);
+      h.host.test.clock.advance(11 * MIN);
       expect(out(await run(h, flaky))).toEqual(["done"]);
       expect(h.conn.actedCount()).toBe(1);
       expect(h.conn.callLog().map((l: any) => l.outcome))
@@ -158,7 +158,7 @@ describe("review focus: a campaign starts paused", () => {
       const other = activate(h, campaign, 41);
       await h.s.create(h.client, "action", other);
       await release(h, 902, [other]); // names the other action only
-      h.host.ports.clock.advance(MIN);
+      h.host.test.clock.advance(MIN);
       const r = out(await run(h));
       expect(r).toEqual(["done"]);
       expect(h.conn.campaignState(campaign.id)).toBe("active");
@@ -204,9 +204,10 @@ describe("the other operations", () => {
       const h = await workerHost();
       const spec = fx("campaign-spec", h.client, { id: uid(30) });
       const w = h.host.capabilities.worker;
-      const made = await h.conn.createCampaign(w, h.client, {
+      const made = await h.host.ports.connector.createCampaign(w, h.client, {
         idempotencyKey: "key-seed-camp", spec }) as any;
-      await h.conn.activate(w, h.client, { idempotencyKey: "key-seed-go",
+      await h.host.ports.connector.activate(w, h.client, {
+        idempotencyKey: "key-seed-go",
         campaignId: made.campaign.id });
       const c = { ...made.campaign, state: "active" };
       await h.s.create(h.client, "platform-campaign", c);

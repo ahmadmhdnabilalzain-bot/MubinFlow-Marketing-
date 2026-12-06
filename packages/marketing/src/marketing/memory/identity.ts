@@ -1,31 +1,33 @@
-// Identity for tests: sessions are made by `signIn`, which refuses
-// anything that is not a signer with a role.
+// Identity for tests: sessions are made by `test.signIn`, which
+// refuses anything that is not a signer with a role. The port has
+// `current` and `require` only.
 import { MarketingSigner } from "@payroll/contract";
 import {
-  marketingOk, marketingRefuse, type MarketingAnswer,
+  marketingGuard, marketingOk, marketingRefuse, type MarketingAnswer,
   type MarketingIdentity, type MarketingIdentityCode,
   type MarketingSession,
 } from "../ports";
 
-/** Identity with a way to sign people in. */
-export interface MarketingMemoryIdentity extends MarketingIdentity {
+/** How a test signs people in and out. */
+export interface MarketingSignHands {
   /** Signs a person in; returns a session. An agent is refused. */
   signIn(who: unknown, client: string | null):
   MarketingAnswer<{ session: string }, MarketingIdentityCode>;
   /** Ends a session. */
-  signOut(session: string): void;
+  signOut(session: string): MarketingAnswer<object, MarketingIdentityCode>;
 }
 
 /** Makes an identity with no one signed in. */
 export function marketingMemoryIdentity(
   ids: () => string,
-): MarketingMemoryIdentity {
+): { port: MarketingIdentity; test: MarketingSignHands } {
   const sessions = new Map<string, MarketingSession>();
-  const get = (s: string) => sessions.get(s);
-  return {
+  const get = (s: unknown) =>
+    typeof s === "string" ? sessions.get(s) : undefined;
+  const test: MarketingSignHands = {
     signIn(who, client) {
       const p = MarketingSigner.safeParse(who);
-      if (!p.success) {
+      if (!p.success || (client !== null && typeof client !== "string")) {
         return marketingRefuse("agent-not-signer",
           "only a client owner, a client member or the operator signs in");
       }
@@ -33,7 +35,12 @@ export function marketingMemoryIdentity(
       sessions.set(session, { signer: p.data, client });
       return marketingOk({ session });
     },
-    signOut: (s) => { sessions.delete(s); },
+    signOut(s) {
+      return sessions.delete(s) ? marketingOk()
+        : marketingRefuse("not-signed-in", "no such session");
+    },
+  };
+  const port: MarketingIdentity = {
     current: async (s) => {
       const x = get(s);
       return x ? marketingOk(structuredClone(x))
@@ -46,10 +53,11 @@ export function marketingMemoryIdentity(
       if (!operator && x.client !== client) {
         return marketingRefuse("not-this-client", "not this client");
       }
-      if (!roles.includes(x.signer.role)) {
+      if (!Array.isArray(roles) || !roles.includes(x.signer.role)) {
         return marketingRefuse("wrong-role", "not a role asked for");
       }
       return marketingOk({ signer: structuredClone(x.signer) });
     },
   };
+  return { port: marketingGuard(port, "not-signed-in"), test };
 }

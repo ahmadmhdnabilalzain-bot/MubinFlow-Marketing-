@@ -43,7 +43,8 @@ export async function marketingWorkerTell(
 ): Promise<void> {
   for (const p of whom.persons) {
     const to: MarketingRecipient = p === "operator"
-      ? { kind: "operator" } : { kind: "user", userId: owner };
+      ? { kind: "operator" }
+      : { kind: "user", userId: owner, role: "client-owner" };
     const kind = p === "operator" && whom.kind !== "to-release"
       ? "operator-advice" : whom.kind;
     await deps.notify.put(client, { to, kind, refersTo: [a.id, code] });

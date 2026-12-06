@@ -8,8 +8,7 @@ import { fx, seededHost, uid } from "../kit";
 
 /** The demo connector's hooks, wherever the host keeps them. */
 export const hooks = (host: MarketingMemoryHost) =>
-  ((host as any).test?.connector ?? host.ports.connector) as
-    MarketingMemoryHost["ports"]["connector"];
+  host.test.connector;
 
 export const DUE = "2026-12-06T08:00:00Z";
 export const QUOTA = { amount: 100, per: "day", heldBy: "account" };
@@ -72,7 +71,8 @@ export async function release(h: WorkerHost, n: number, actions: any[],
 /** A post published through the platform, stored as public. */
 export async function publicPost(h: WorkerHost, n: number) {
   const post = await storePost(h, n, { state: "ready" });
-  const r = await h.conn.publish(h.host.capabilities.worker, h.client,
+  const conn = h.host.ports.connector;
+  const r = await conn.publish(h.host.capabilities.worker, h.client,
     { idempotencyKey: `key-seed-${n}`, post }) as any;
   const pub = { ...post, state: "public", platformPostId: r.platformPostId };
   const g = await h.s.get(h.client, "post", post.id) as any;

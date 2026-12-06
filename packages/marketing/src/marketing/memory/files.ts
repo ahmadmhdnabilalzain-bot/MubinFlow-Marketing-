@@ -4,7 +4,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { MarketingFileRef } from "@payroll/contract";
 import {
   MARKETING_FILE_MAX_BYTES, MARKETING_FILE_PURPOSES,
-  MARKETING_PUBLIC_PURPOSES, marketingOk, marketingRefuse,
+  MARKETING_PUBLIC_PURPOSES, marketingGuard, marketingOk, marketingRefuse,
   type MarketingClock, type MarketingFiles,
 } from "../ports";
 
@@ -16,7 +16,7 @@ MarketingFiles {
   const files = new Map<string, Uint8Array>();
   const addresses = new Map<string, { ref: string; until: number }>();
   const own = (client: string, ref: string) => ref.startsWith(`${client}/`);
-  return {
+  const port: MarketingFiles = {
     put: async (client, { purpose, bytes, extension }) => {
       const ext = extension ?? "bin";
       if (!MARKETING_FILE_PURPOSES.includes(purpose) || !EXT.test(ext)
@@ -70,4 +70,5 @@ MarketingFiles {
       return marketingOk();
     },
   };
+  return marketingGuard(port, "invalid-input");
 }

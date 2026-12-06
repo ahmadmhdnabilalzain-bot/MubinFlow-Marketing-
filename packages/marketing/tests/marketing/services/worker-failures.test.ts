@@ -24,9 +24,9 @@ describe("a platform that says no", () => {
     const s = await stored(h, a.id);
     expect(s).toMatchObject({ state: "stored", attempts: 0 });
     expect(Date.parse(s.dueAt)).toBeGreaterThan(
-      Date.parse(h.host.ports.clock.peek()));
+      Date.parse(h.host.test.clock.peek()));
     expect(h.conn.actedCount()).toBe(0);
-    h.host.ports.clock.advance(16 * MIN);
+    h.host.test.clock.advance(16 * MIN);
     expect(out(await run(h))).toEqual(["done"]);
     expect(h.conn.actedCount()).toBe(1);
   });
@@ -40,7 +40,7 @@ describe("a platform that says no", () => {
     const op = await h.host.ports.notify.list(h.client,
       { kind: "operator" }) as any;
     expect(op.items.map((i: any) => i.refersTo[1])).toEqual(["token-lapsed"]);
-    h.host.ports.clock.advance(60 * MIN);
+    h.host.test.clock.advance(60 * MIN);
     expect((await run(h) as any).results).toEqual([]);
   });
   it("retries a platform error on a schedule, then holds it", async () => {
@@ -50,13 +50,13 @@ describe("a platform that says no", () => {
     expect(out(await run(h))).toEqual(["put-back:platform-error"]);
     expect((await stored(h, a.id)).attempts).toBe(1);
     expect(out(await run(h))).toEqual([]); // not due yet
-    h.host.ports.clock.advance(6 * MIN);
+    h.host.test.clock.advance(6 * MIN);
     expect(out(await run(h))).toEqual(["put-back:platform-error"]);
-    h.host.ports.clock.advance(11 * MIN);
+    h.host.test.clock.advance(11 * MIN);
     expect(out(await run(h))).toEqual(["held:retries-exhausted"]);
     expect(await stored(h, a.id)).toMatchObject({ state: "held",
       attempts: 3 });
-    h.host.ports.clock.advance(600 * MIN);
+    h.host.test.clock.advance(600 * MIN);
     expect(out(await run(h))).toEqual([]);
     const op = await h.host.ports.notify.list(h.client,
       { kind: "operator" }) as any;
@@ -73,7 +73,7 @@ describe("a platform that says no", () => {
       expect(r.sort()).toEqual(["done", "held:operation-not-offered"]);
       expect(await stored(h, b.id)).toMatchObject({ state: "held",
         attempts: 0 });
-      h.host.ports.clock.advance(600 * MIN);
+      h.host.test.clock.advance(600 * MIN);
       expect(out(await run(h))).toEqual([]);
     });
 });
@@ -95,10 +95,10 @@ describe("a holder who must confirm", () => {
     const post = await h.s.get(h.client, "post", a.payload.ref) as any;
     expect(post.record.state).toBe("publishing");
     const inbox = await h.host.ports.notify.list(h.client,
-      { kind: "user", userId: "u-owner-1" }) as any;
+      { kind: "user", userId: "u-owner-1", role: "client-owner" }) as any;
     expect(inbox.items.map((i: any) => i.refersTo[1]))
       .toContain("awaiting-holder");
-    h.host.ports.clock.advance(600 * MIN);
+    h.host.test.clock.advance(600 * MIN);
     expect(out(await run(h))).toEqual([]);
     expect(h.conn.actedCount()).toBe(1);
   });

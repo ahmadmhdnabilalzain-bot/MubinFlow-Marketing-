@@ -13,6 +13,18 @@ import type { MarketingMemoryHost } from "./host";
 const DIR = new URL(
   "../../../../contract/tests/fixtures/marketing-product/", import.meta.url);
 
+function joinLines(parts: string[]): string {
+  let out = "", blank = false;
+  for (const p of parts) {
+    if (p === "") blank = true;
+    else {
+      out += out === "" ? p : blank ? `\n\n${p}` : ` ${p}`;
+      blank = false;
+    }
+  }
+  return out;
+}
+
 function expand(v: unknown): unknown {
   if (typeof v === "string") {
     const m = /^\$sha:([0-9a-f])$/.exec(v);
@@ -20,6 +32,8 @@ function expand(v: unknown): unknown {
   }
   if (Array.isArray(v)) return v.map(expand);
   if (v && typeof v === "object") {
+    const lines = (v as Record<string, unknown>)["$lines"];
+    if (Array.isArray(lines)) return joinLines(lines as string[]);
     return Object.fromEntries(Object.entries(v)
       .map(([k, x]) => [k, expand(x)]));
   }
@@ -68,9 +82,10 @@ export async function marketingSeedClient(
   const consents = [{ wording: "Automated posting is allowed.",
     givenAt: "2026-12-06T09:00:00.000Z" }];
   for (const platform of Object.values(MARKETING_DEMO_PLATFORMS)) {
-    const l = await connector.link(client, { platform,
-      wayIn: "operator-app", credential: `demo-${randomBytes(16)
-        .toString("hex")}`, accountLabelData: "demo-account", consents });
+    const credential = `demo-${randomBytes(16).toString("hex")}`;
+    const l = await connector.link(host.capabilities.link, client, {
+      platform, wayIn: "operator-app", credential,
+      accountLabelData: "demo-account", consents });
     if (!l.ok) fail(platform, l.message);
   }
   const budget = marketingFixture("period-budget") as { period: string };

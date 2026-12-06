@@ -1,41 +1,64 @@
 // The demo platform's writing operations: each carries the worker
-// capability and an idempotency key, and acts once for each key.
+// capability, which is checked before anything else, and an
+// idempotency key, and acts once for each key. Where a capability
+// says a total is enforced, spend can never pass it.
 import {
   MarketingAudienceSpec, MarketingCampaignSpec, MarketingPlatformCampaign,
-  MarketingPlatformId, MarketingPost, Money, type MarketingOperation,
+  MarketingPlatformId, MarketingPositiveMoney, MarketingPost, Money,
+  type MarketingOperation,
 } from "@payroll/contract";
 import {
-  marketingOk, marketingParse, marketingRefuse, type MarketingConnector,
+  marketingFilsToMoney, marketingMoneyToFils,
+} from "@payroll/engine/marketing";
+import {
+  marketingHolds, marketingIsKey, marketingIsPlainText, marketingOk,
+  marketingParse, marketingRefuse,
+  type MarketingConnector,
 } from "../ports";
 import {
-  marketingOffered, marketingRunOp, marketingShape, type MarketingConnectorCtx,
+  marketingOffered, marketingRunOp, marketingShape,
+  type MarketingConnectorCtx,
 } from "./connector-ctx";
 
 type Writes = Pick<MarketingConnector, "publish" | "removePost"
-  | "createCampaign" | "updateCampaign" | "createAudience" | "activate"
-  | "pause" | "setAccountLimit" | "boost" | "reply" | "moderate">;
+  | "createCampaign" | "updateCampaign" | "raiseTotal" | "createAudience"
+  | "activate" | "pause" | "setAccountLimit" | "boost" | "reply"
+  | "moderate">;
 
-const KEY = /^.{8,120}$/;
+/** The platforms whose posts each advertising platform may boost. */
+const FAMILY: Record<string, string[]> = {
+  "meta-ads": ["instagram", "facebook"], "tiktok-ads": ["tiktok"],
+  "google-ads": ["youtube", "google-business-profile"],
+  "linkedin-ads": ["linkedin"], "snapchat-ads": ["snapchat"],
+  "x-ads": ["x"],
+};
+
 const bad = (m: string) => marketingRefuse("invalid-input", m);
 const other = () => marketingRefuse("client-mismatch", "another client's");
 const missing = () => marketingRefuse("not-found", "no such thing here");
+const KEYED = marketingIsKey;
+const fils = (m: string) => marketingMoneyToFils(m) ?? 0;
+
+async function now(ctx: MarketingConnectorCtx): Promise<string> {
+  const t = await ctx.clock.now();
+  return t.ok ? t.instant : "1970-01-01T00:00:00.000Z";
+}
 
 /** The writing operations of the demo platform. */
 export function marketingWrites(ctx: MarketingConnectorCtx): Writes {
   const s = ctx.state;
-  const run = <T extends object>(
-    client: string, platform: string, op: MarketingOperation, cap: unknown,
-    i: { idempotencyKey: string }, act: () => Promise<any>, kind?: any,
-  ) => {
+  const run = (client: string, platform: unknown, op: MarketingOperation,
+    cap: unknown, i: { idempotencyKey: string }, act: () => Promise<any>,
+    more: { kind?: any; label?: string } = {}): Promise<any> => {
     const p = MarketingPlatformId.safeParse(platform);
-    if (!p.success || !KEY.test(String(i?.idempotencyKey))) {
+    if (!p.success || !KEYED(i?.idempotencyKey)) {
       return Promise.resolve(bad("platform or idempotency key"));
     }
-    return marketingRunOp<T>(ctx, { client, platform: p.data, op, cap,
-      key: i.idempotencyKey, shape: marketingShape(i), kind }, act);
+    return marketingRunOp(ctx, { client, platform: p.data, op, cap,
+      key: i.idempotencyKey, shape: marketingShape(i), ...more }, act);
   };
-  const campaign = (client: string, id: string) => {
-    const c = s.campaigns.get(id);
+  const campaign = (client: string, id: unknown) => {
+    const c = typeof id === "string" ? s.campaigns.get(id) : undefined;
     return c && c.client === client ? c : undefined;
   };
   const move = (op: "activate" | "pause", to: "active" | "paused") =>
@@ -50,11 +73,14 @@ export function marketingWrites(ctx: MarketingConnectorCtx): Writes {
         return marketingOk({ campaign: structuredClone(c.record) });
       });
     }) as Writes["activate"];
-  return {
+  const ops: Writes = {
     publish: async (cap, client, i) => {
       const p = marketingParse(MarketingPost, i?.post, "invalid-input");
       if (!p.ok) return p;
       if (p.value.client !== client) return other();
+      if (p.value.words !== undefined && !marketingIsPlainText(p.value.words)) {
+        return bad("words that could hold a card number");
+      }
       return run(client, p.value.platform, "publish", cap, i, async () => {
         const holds = (await marketingOffered(ctx, { client,
           platform: p.value.platform, op: "publish", kind: p.value.kind }))
@@ -65,17 +91,63 @@ export function marketingWrites(ctx: MarketingConnectorCtx): Writes {
         return marketingOk({ platformPostId, status: holds
           ? "awaiting-holder-confirmation" as const
           : "published" as const });
-      }, p.value.kind);
+      }, { kind: p.value.kind });
     },
     removePost: async (cap, client, i) => {
-      const x = s.posts.get(i?.platformPostId);
+      const x = typeof i?.platformPostId === "string"
+        ? s.posts.get(i.platformPostId) : undefined;
       if (!x) return missing();
       if (x.client !== client) return other();
-      return run(client, i.platform, "removePost", cap, i, async () => {
+      return run(client, x.post.platform, "removePost", cap, i, async () => {
         x.state = "removed";
         return marketingOk();
       });
     },
+    ...campaigns(ctx, run, campaign),
+    createAudience: async (cap, client, i) => {
+      const p = marketingParse(MarketingAudienceSpec, i?.audience,
+        "invalid-input");
+      if (!p.ok) return p;
+      if (p.value.client !== client) return other();
+      if (!marketingIsPlainText(p.value.name)) return bad("name");
+      return run(client, p.value.platform, "createAudience", cap, i,
+        async () => {
+          const id = `${p.value.platform}-aud-${ctx.ids()}`;
+          s.audiences.add(id);
+          return marketingOk({ platformAudienceId: id });
+        });
+    },
+    activate: move("activate", "active"),
+    pause: move("pause", "paused"),
+    setAccountLimit: async (cap, client, i) => {
+      if (!Money.safeParse(i?.amount).success) return bad("amount");
+      return run(client, i.platform, "setAccountLimit", cap, i, async () => {
+        s.limits.set(`${client}|${i.platform}`, i.amount);
+        return marketingOk();
+      });
+    },
+    boost: async (cap, client, i) => boost(ctx, run, cap, client, i),
+    reply: async (cap, client, i) => talk(ctx, "reply", cap, client, i),
+    moderate: async (cap, client, i) => talk(ctx, "moderate", cap, client,
+      i),
+  };
+  return Object.fromEntries(Object.entries(ops).map(([name, f]) => [name,
+    (cap: unknown, ...a: unknown[]) => marketingHolds(cap, "worker")
+      ? (f as (...x: unknown[]) => unknown)(cap, ...a)
+      : Promise.resolve(marketingRefuse("not-permitted",
+        "the action worker alone writes"))])) as Writes;
+}
+
+type Run = (client: string, platform: unknown, op: MarketingOperation,
+  cap: unknown, i: { idempotencyKey: string }, act: () => Promise<any>,
+  more?: { kind?: any; label?: string }) => Promise<any>;
+
+function campaigns(
+  ctx: MarketingConnectorCtx, run: Run,
+  campaign: (c: string, id: unknown) => any,
+): Pick<Writes, "createCampaign" | "updateCampaign" | "raiseTotal"> {
+  const s = ctx.state;
+  return {
     createCampaign: async (cap, client, i) => {
       const p = marketingParse(MarketingCampaignSpec, i?.spec,
         "invalid-input");
@@ -102,6 +174,9 @@ export function marketingWrites(ctx: MarketingConnectorCtx): Writes {
       if (!c) return missing();
       if (p.value.client !== client
         || p.value.platform.platform !== c.record.platform) return other();
+      if (fils(p.value.common.total) > fils(c.record.total)) {
+        return bad("raising a total is its own operation");
+      }
       return run(client, c.record.platform, "updateCampaign", cap, i,
         async () => {
           c.spec = p.value;
@@ -109,58 +184,68 @@ export function marketingWrites(ctx: MarketingConnectorCtx): Writes {
           return marketingOk({ campaign: structuredClone(c.record) });
         });
     },
-    createAudience: async (cap, client, i) => {
-      const p = marketingParse(MarketingAudienceSpec, i?.audience,
-        "invalid-input");
-      if (!p.ok) return p;
-      if (p.value.client !== client) return other();
-      return run(client, p.value.platform, "createAudience", cap, i,
+    raiseTotal: async (cap, client, i) => {
+      const c = campaign(client, i?.campaignId);
+      if (!MarketingPositiveMoney.safeParse(i?.total).success) {
+        return bad("a total");
+      }
+      if (!c) return missing();
+      if (fils(i.total) <= fils(c.record.total)) {
+        return bad("a raised total is above the total now");
+      }
+      return run(client, c.record.platform, "updateCampaign", cap, i,
         async () => {
-          const id = `${p.value.platform}-aud-${ctx.ids()}`;
-          s.audiences.add(id);
-          return marketingOk({ platformAudienceId: id });
-        });
+          const total = i.total;
+          c.spec = { ...c.spec, common: { ...c.spec.common, total } };
+          c.record = { ...c.record, total };
+          return marketingOk({ campaign: structuredClone(c.record) });
+        }, { label: "raiseTotal" });
     },
-    activate: move("activate", "active"),
-    pause: move("pause", "paused"),
-    setAccountLimit: async (cap, client, i) => {
-      if (!Money.safeParse(i?.amount).success) return bad("amount");
-      return run(client, i.platform, "setAccountLimit", cap, i, async () => {
-        s.limits.set(`${client}|${i.platform}`, i.amount);
-        return marketingOk();
-      });
-    },
-    boost: async (cap, client, i) => {
-      const x = s.posts.get(i?.platformPostId);
-      if (!Money.safeParse(i?.amount).success
-        || !Money.safeParse(i?.total).success) return bad("amount");
-      if (!x) return missing();
-      if (x.client !== client) return other();
-      return run(client, i.platform, "boost", cap, i,
-        async () => marketingOk());
-    },
-    reply: async (cap, client, i) => talk(ctx, "reply", cap, client, i),
-    moderate: async (cap, client, i) => talk(ctx, "moderate", cap, client,
-      { ...i, commentId: i?.commentId }),
   };
 }
 
-async function now(ctx: MarketingConnectorCtx): Promise<string> {
-  const t = await ctx.clock.now();
-  return t.ok ? t.instant : "1970-01-01T00:00:00.000Z";
+async function boost(ctx: MarketingConnectorCtx, run: Run, cap: unknown,
+  client: string, i: any): Promise<any> {
+  const x = typeof i?.platformPostId === "string"
+    ? ctx.state.posts.get(i.platformPostId) : undefined;
+  if (!MarketingPositiveMoney.safeParse(i?.amount).success
+    || !MarketingPositiveMoney.safeParse(i?.total).success
+    || fils(i.amount) > fils(i.total)) return bad("amount or total");
+  if (!x) return missing();
+  if (x.client !== client) return other();
+  if (!(FAMILY[i.platform] ?? []).includes(x.post.platform)
+    || x.state !== "public") {
+    return bad("that post cannot be boosted on this platform");
+  }
+  const tally = `${client}|${i.platform}|${i.platformPostId}`;
+  return run(client, i.platform, "boost", cap, i, async () => {
+    const enforced = (await marketingOffered(ctx, { client,
+      platform: i.platform, op: "boost" }))?.totalEnforced === true;
+    const t = ctx.state.boosts.get(tally)
+      ?? { client, spent: 0, total: fils(i.total) };
+    t.total = Math.min(t.total, fils(i.total));
+    if (enforced && t.spent + fils(i.amount) > t.total) {
+      return bad("the boost would pass the total");
+    }
+    t.spent += fils(i.amount);
+    ctx.state.boosts.set(tally, t);
+    return marketingOk({ spent: marketingFilsToMoney(t.spent)! });
+  });
 }
 
 async function talk(ctx: MarketingConnectorCtx, op: "reply" | "moderate",
   cap: unknown, client: string, i: any): Promise<any> {
   const id = op === "reply" ? i?.conversationId : i?.commentId;
-  const c = ctx.state.conversations.get(id);
+  const c = typeof id === "string" ? ctx.state.conversations.get(id)
+    : undefined;
   if (!c) return missing();
   if (c.client !== client || c.platform !== i.platform) return other();
   if (op === "reply" && !(typeof i.words === "string"
-    && i.words.trim().length > 0 && i.words.length <= 2000)) {
+    && i.words.trim().length > 0 && i.words.length <= 2000
+    && marketingIsPlainText(i.words))) {
     return bad("words");
   }
-  if (!KEY.test(String(i.idempotencyKey))) return bad("idempotency key");
+  if (!KEYED(i.idempotencyKey)) return bad("idempotency key");
   return marketingRunOp(ctx, { client, platform: i.platform, op, cap,
     key: i.idempotencyKey, shape: marketingShape(i) },
   async () => marketingOk());

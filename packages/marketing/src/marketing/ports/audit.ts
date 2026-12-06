@@ -10,7 +10,8 @@ export type MarketingAuditCode = "invalid-entry" | "client-mismatch";
 type R<T extends object> =
   Promise<MarketingAnswer<T, MarketingAuditCode>>;
 
-/** What a caller says; the trail adds the sequence and the hashes. */
+/** What a caller says; the trail adds the client, the sequence and
+ * the hashes. Nothing else is taken from the input. */
 export type MarketingAuditInput = Pick<
   MarketingAuditEntry, "who" | "at" | "kind" | "refersTo">;
 

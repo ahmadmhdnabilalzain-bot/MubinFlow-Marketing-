@@ -215,15 +215,18 @@ Stage 3 is designed and planned; part 3A has begun.
   audit accepted an entry for another client, enforced totals were
   not enforced on an update or a boost, and linking, unlinking and
   forgetting a secret needed no capability.
-- In independent review, not merged: M5, the meter and billing
-  (`claude/s3-m5`, brief `s3-m5-meter-billing.md`). Its second round
-  will also take M1's changed signatures.
+- In a fix round after its independent review, not merged: M5, the
+  meter and billing (`claude/s3-m5`, brief `s3-m5-meter-billing.md`).
 - Running: E4, scope, periods, level and next steps
   (`claude/s3-e4`; independent review before merge); V1, the second
   finished piece (`claude/s3-v1`).
+- Running since: M3, the flagger (`claude/s3-m3`), and M4, the
+  action worker (`claude/s3-m4`), both from `s3-m3-m4.md`, both to
+  be read by an independent reviewer before merging. M5 is in its
+  second round after its review (`LEDGER.md` 4z holds the rulings).
 - Then: M2 (tool host, orchestrator, release queue, plan approval,
-  batches), M3 (flagger), M4 (action worker), M6 (sync), now that E5
-  is merged; M7 (intake) and M8 (the Arabic check), which need a
+  batches) after E4 and M1's fix round; M6 (sync);
+  M7 (intake) and M8 (the Arabic check), which need a
   small engine unit first (Arabic detection and the comparison of a
   transcript with its script; the regulated flag from a licence's
   activity); the Arabic editor's examples to use the new machine

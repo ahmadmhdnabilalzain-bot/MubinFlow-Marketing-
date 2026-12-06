@@ -102,7 +102,7 @@ async function carryAll(r: MarketingWorkerRun, chosen: Lease[],
     const rec = a.allowedBy.by === "standing" ? a.allowedBy.record : "";
     const basis = String(v["basis"] ?? v["via"]);
     const res = await marketingWorkerCarry(r.c, r.cap, l,
-      payloads.get(a.id)!, { basis, today: r.f.today,
+      payloads.get(a.id)!, { basis, today: r.f.today, budget: r.f.budget,
         usage: usage.get(rec) });
     out.push(res);
     const took = res.outcome === "done" || res.outcome

@@ -48,7 +48,7 @@ describe("run what is due", () => {
     expect(s.state).toBe("held");
     expect(s.answerData.code).toBe("no-release");
     const inbox = await h.host.ports.notify.list(h.client,
-      { kind: "user", userId: "u-owner-1" }) as any;
+      { kind: "user", userId: "u-owner-1", role: "client-owner" }) as any;
     expect(inbox.items.map((i: any) => i.kind)).toContain("to-release");
   });
   it("runs every client, and refuses without the capability",
@@ -139,8 +139,9 @@ describe("today's facts decide, not yesterday's", () => {
       const op = await h.host.ports.notify.list(h.client,
         { kind: "operator" }) as any;
       expect(op.items).toHaveLength(1);
-      expect((await h.host.ports.notify.list(h.client,
-        { kind: "user", userId: "u-owner-1" }) as any).items).toHaveLength(1);
+      const own = await h.host.ports.notify.list(h.client, { kind: "user",
+        userId: "u-owner-1", role: "client-owner" }) as any;
+      expect(own.items).toHaveLength(1);
     });
   it("puts back an action over the platform's day limit", async () => {
     const h = await workerHost();

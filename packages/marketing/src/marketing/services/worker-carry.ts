@@ -19,7 +19,8 @@ const SOON = 15;
 const REFUSED = ["invalid-input", "client-mismatch", "not-found"];
 
 async function call(c: MarketingWorkerCtx, cap: MarketingWorkerCapability,
-  a: MarketingAction, p: MarketingWorkerPayload): Promise<Ans> {
+  a: MarketingAction, p: MarketingWorkerPayload, total: string):
+Promise<Ans> {
   const k = { idempotencyKey: a.idempotencyKey }, cn = c.deps.connector;
   const platform = a.platform!;
   try {
@@ -36,7 +37,7 @@ async function call(c: MarketingWorkerCtx, cap: MarketingWorkerCapability,
         { ...k, campaignId: p.campaign.id });
       case "boost": return await cn.boost(cap, a.client, { ...k, platform,
         platformPostId: p.platformPostId, amount: p.amount,
-        total: p.amount });
+        total });
       case "setAccountLimit": return await cn.setAccountLimit(cap,
         a.client, { ...k, platform, amount: p.amount });
     }
@@ -84,10 +85,13 @@ function usageFor(c: MarketingWorkerCtx, a: MarketingAction,
 export async function marketingWorkerCarry(
   c: MarketingWorkerCtx, cap: MarketingWorkerCapability, lease: Lease,
   p: MarketingWorkerPayload, run: { basis: string; today: string;
+    budget: string | undefined;
     usage: Parameters<typeof marketingWorkerBump>[0] | undefined },
 ): Promise<MarketingWorkerResult> {
   const a = lease.action;
-  const r = await call(c, cap, a, p);
+  // The platform's own ceiling for a boost is the period's budget, which
+  // the engine has already checked the action against.
+  const r = await call(c, cap, a, p, run.budget ?? a.amount ?? "0.00");
   if (!r.ok) return failed(c, lease, r);
   const { ok: _ok, ...data } = r;
   const u = usageFor(c, a, run.basis, run.usage, run.today);
