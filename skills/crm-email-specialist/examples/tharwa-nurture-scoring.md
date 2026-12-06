@@ -13,30 +13,27 @@
 ## Scope
 - Business model: B2B
 - Goal: 25 qualified leads a month, a qualified lead being a company
-  with at least AED 3 million turnover that has booked a discovery call,
-  at no more than AED 900 each; from 8 a month today.
-- Funnel: 22 per cent of qualified leads become clients, so 25 a month
-  yield about 5 clients a month; client value is judged on contribution
-  (measurement pack, unit economics file).
+  with at least AED 3 million turnover that has booked a discovery call.
+- Level and limit: 8 qualified leads a month today; no more than AED 900
+  per qualified lead.
+- Funnel: 22 per cent of qualified leads become clients.
 - Sendable list: 0 contacts today (consent on record, not suppressed);
-  counted 2026-12-14. 1,900 contacts sit in HubSpot, never emailed, with
-  no consent proof beyond the original enquiry; T1 builds the list.
+  counted 2026-12-14.
 - Today: five-page site, referrals bring most business and there is no
   email. The sales cycle is 30 to 60 days to proposal, so email supports
   Arjun's calls and does not replace them: the B2B model fits.
 
 ## Stages
-| Stage | Entry | Exit | Owner | Size |
-|---|---|---|---|---|
-| Subscriber | consented form | reply | `crm-email-specialist` | 0 |
-| Lead | enquiry, download | booked, 90 d | `crm-email-specialist` | 1,900 |
-| Qualified | fit B+, band 2+ | booked, 60 d | `crm-email-specialist` | 0 |
-| Discovery held | call took place | proposal | Arjun (business dev) | 0 |
-| Proposal | proposal sent | won, lost | Arjun (business dev) | 0 |
-| Customer | engagement signed | ends | Hessa (managing partner) | 0 |
-| Renewal | 60 days before end | renewed, ended | Arjun (business dev) | 0 |
-- Counted: 2026-12-14. Qualified means marketing-qualified: fit grade B
-  or better and engagement band 2 or more.
+| Stage | Entry | Exit | Time-out | Owner | Size |
+|---|---|---|---|---|---|
+| Subscriber | consented form | reply | none | `crm-email-specialist` | 0 |
+| Lead | enquiry | booked | 90 d | `crm-email-specialist` | 1,900 |
+| Qualified | fit B+, band 2+ | booked | 60 d | `crm-email-specialist` | 0 |
+| Discovery held | call held | proposal | none | Arjun (business dev) | 0 |
+| Proposal | proposal sent | won, lost | none | Arjun (business dev) | 0 |
+| Customer | signed | ends | none | Hessa (partner) | 0 |
+| Renewal | 60 d before end | renewed | none | Arjun (business dev) | 0 |
+- Counted: 2026-12-14.
 
 ## Flows
 | Flow | Trigger | Steps | Goal |
@@ -92,6 +89,7 @@
   visits in 7 days 5; email click 3; reply 20; meeting booked 40; decay
   of 25 per cent after 30 days of silence.
 - Engagement bands: 1 under 15, 2 15 to 39, 3 40 or more.
+- Qualified lead: fit grade B or better and engagement band 2 or more.
 - Thresholds and routing: A3, A2 and B3 go to Arjun within 5 minutes; A1
   and B2 go to T3; C in any band is nurture with no call. Owner: Arjun
   (business development).

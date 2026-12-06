@@ -12,8 +12,10 @@
 
 ## Scope
 - Business model: e-commerce
-- Goal: AED 400,000 a month within nine months at blended efficiency of
-  at least 4, from `marketing-strategy`; this map serves repeat revenue.
+- Goal: AED 400,000 a month within nine months, from `marketing-strategy`;
+  this map serves repeat revenue.
+- Level and limit: AED 210,000 a month today; blended marketing
+  efficiency of at least 4 (revenue divided by all marketing spend).
 - Funnel: 34 per cent of customers reorder within 90 days; 28 per cent
   of orders are cash on delivery and 14 per cent of those are refused.
 - Sendable list: 6,100 contacts; the 9,400 addresses on file less 3,300
@@ -25,14 +27,14 @@
   fits.
 
 ## Stages
-| Stage | Entry | Exit | Owner | Size |
-|---|---|---|---|---|
-| Subscriber | sign-up | order, 60 d | `crm-email-specialist` | 2,900 |
-| First buyer | first order | 2nd, 60 d | `crm-email-specialist` | 1,800 |
-| Repeat buyer | 2 to 3 orders | 4th order | `crm-email-specialist` | 900 |
-| VIP | 4+ orders | cancels | `crm-email-specialist` | 420 |
-| At-risk | 1.5x median gap | order, 90 d | `crm-email-specialist` | 640 |
-| Lapsed | 12 months idle | order | `crm-email-specialist` | 900 |
+| Stage | Entry | Exit | Time-out | Owner | Size |
+|---|---|---|---|---|---|
+| Subscriber | sign-up | order | 60 d | `crm-email-specialist` | 2,900 |
+| First buyer | first order | 2nd | 60 d | `crm-email-specialist` | 1,800 |
+| Repeat buyer | 2-3 orders | 4th | none | `crm-email-specialist` | 900 |
+| VIP | 4+ orders | cancels | none | `crm-email-specialist` | 420 |
+| At-risk | 1.5x median gap | order | 90 d | `crm-email-specialist` | 640 |
+| Lapsed | 12 months idle | order | none | `crm-email-specialist` | 900 |
 - Counted: 2026-12-14. Entry rules in words: sign-up is a consented
   form; first buyer is a paid order; repeat buyer has 2 to 3 orders in
   12 months; VIP has 4 or more or a subscription; at-risk is no order
