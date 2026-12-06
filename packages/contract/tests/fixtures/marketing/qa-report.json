@@ -1,0 +1,426 @@
+{
+  "_from":
+  "skills/web-developer/examples/coffee-store-qa-report.md",
+  "envelope": {
+    "artifact": "qa-report",
+    "client": "Rimal Roastery (fictional)",
+    "version": 1,
+    "date": "2026-12-05",
+    "author": "web-developer",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "landing-page-build",
+        "version": 1
+      },
+      {
+        "artifact": "landing-page-spec",
+        "version": 1
+      },
+      {
+        "artifact": "measurement-plan",
+        "version": 2
+      }
+    ],
+    "reviews": [
+      {
+        "by": "seo-specialist",
+        "verdict": "agree",
+        "date": "2026-12-05"
+      },
+      {
+        "by": "cro-specialist",
+        "verdict": "change",
+        "date": "2026-12-05"
+      }
+    ],
+    "signOff": {
+      "by": "operations-manager",
+      "date": "2026-12-06"
+    },
+    "openItems": [
+      {
+        "item": "D1 hero to AVIF 70 KB, accepted for release",
+        "owner": "web-developer",
+        "due": "2026-12-07"
+      },
+      {
+        "item": "Real card test, one refunded order",
+        "owner": "web-developer",
+        "due": "2026-12-06"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "ppc-specialist",
+        "next": "start the gift campaign once released",
+        "by": "2026-12-06"
+      },
+      {
+        "to": "cro-specialist",
+        "next": "read the speed and accessibility results",
+        "by": "2026-12-08"
+      },
+      {
+        "to": "seo-specialist",
+        "next": "read the search basics and crawl results",
+        "by": "2026-12-08"
+      },
+      {
+        "to": "marketing-analyst",
+        "next": "use the tracking test log",
+        "by": "2026-12-08"
+      }
+    ]
+  },
+  "body": {
+    "scope": {
+      "urls": [
+        "/collections/gift-boxes",
+        "3 product pages",
+        "cart",
+        "checkout",
+        "the Arabic versions"
+      ],
+      "environment": "staging",
+      "date": "2026-12-05",
+      "tester": "web-developer",
+      "notTested": {
+        "$lines": [
+          "live card payment (one refunded order after a",
+          "person releases the theme)."
+        ]
+      }
+    },
+    "result": {
+      "verdict": "pass-with-accepted-defects",
+      "blocker": 0,
+      "major": 1,
+      "minor": 3
+    },
+    "devicesAndBrowsers": [
+      {
+        "device": "iPhone 15",
+        "browser": "Safari",
+        "widthPx": 375,
+        "result": "pass",
+        "evidence": {
+          "notKnown": "evidence not given in the example"
+        }
+      },
+      {
+        "device": "Android mid-range",
+        "browser": "Chrome",
+        "widthPx": 360,
+        "result": "pass",
+        "evidence": {
+          "notKnown": "evidence not given in the example"
+        }
+      },
+      {
+        "device": "iPad",
+        "browser": "Safari",
+        "widthPx": 768,
+        "result": "pass",
+        "evidence": {
+          "notKnown": "evidence not given in the example"
+        }
+      },
+      {
+        "device": "Desktop",
+        "browser": "Chrome",
+        "widthPx": 1280,
+        "result": "pass",
+        "evidence": {
+          "notKnown": "evidence not given in the example"
+        }
+      },
+      {
+        "device": "Desktop",
+        "browser": "Safari",
+        "widthPx": 1280,
+        "result": "pass",
+        "evidence": {
+          "notKnown": "evidence not given in the example"
+        }
+      }
+    ],
+    "linksAndButtons": {
+      "crawled": 214,
+      "broken": "2 external 403 (firewall), opened by hand: fine.",
+      "whatsapp": {
+        "$lines": [
+          "WhatsApp link opens with the pre-filled text",
+          "on iPhone and Android."
+        ]
+      },
+      "tel": {
+        "notKnown": "tel link check not given"
+      }
+    },
+    "forms": [
+      {
+        "case": {
+          "$lines": [
+            "gift message saves to the order note, in",
+            "Arabic and English"
+          ]
+        },
+        "result": "pass",
+        "crmRecordSeen": {
+          "notKnown": "not given"
+        },
+        "notificationSeconds": {
+          "notKnown": "not given"
+        }
+      },
+      {
+        "case": "discount code",
+        "result": "pass",
+        "crmRecordSeen": {
+          "notKnown": "not given"
+        },
+        "notificationSeconds": {
+          "notKnown": "not given"
+        }
+      },
+      {
+        "case": "failed card returns to the cart, items kept",
+        "result": "pass",
+        "crmRecordSeen": {
+          "notKnown": "not given"
+        },
+        "notificationSeconds": {
+          "notKnown": "not given"
+        }
+      },
+      {
+        "case": "cash on delivery: confirmation message",
+        "result": "pass",
+        "crmRecordSeen": {
+          "notKnown": "not given"
+        },
+        "notificationSeconds": 60
+      },
+      {
+        "case": {
+          "$lines": [
+            "pay-later widget on the product page loads",
+            "in Arabic"
+          ]
+        },
+        "result": "pass",
+        "crmRecordSeen": {
+          "notKnown": "not given"
+        },
+        "notificationSeconds": {
+          "notKnown": "not given"
+        }
+      }
+    ],
+    "tracking": {
+      "events": [
+        {
+          "event": "view_item",
+          "previewCount": 1,
+          "debugView": "pass",
+          "platformHelper": "pass",
+          "consentDenied": "pass",
+          "reload": {
+            "notKnown": "not given"
+          }
+        },
+        {
+          "event": "add_to_cart",
+          "previewCount": 1,
+          "debugView": "pass",
+          "platformHelper": "pass",
+          "consentDenied": "pass",
+          "reload": {
+            "notKnown": "not given"
+          }
+        },
+        {
+          "event": "begin_checkout",
+          "previewCount": 1,
+          "debugView": "pass",
+          "platformHelper": "pass",
+          "consentDenied": "pass",
+          "reload": {
+            "notKnown": "not given"
+          }
+        },
+        {
+          "event": "purchase",
+          "previewCount": 1,
+          "debugView": "pass",
+          "platformHelper": "pass",
+          "consentDenied": "pass",
+          "reload": "pass"
+        }
+      ],
+      "tools": {
+        "notKnown": "tool versions not given"
+      },
+      "testTrafficExcluded": {
+        "notKnown": "not given"
+      }
+    },
+    "speed": {
+      "method": "collection page, throttled mobile",
+      "lcp": {
+        "value": 2.9,
+        "unit": "s"
+      },
+      "interaction": {
+        "notKnown": "INP or blocking time not given"
+      },
+      "cls": 0.04,
+      "weight": {
+        "value": 1.4,
+        "unit": "MB"
+      },
+      "requests": 61,
+      "budget": {
+        "value": 1.5,
+        "unit": "MB"
+      },
+      "fieldStatus": {
+        "notKnown": "read after release"
+      }
+    },
+    "accessibility": {
+      "automated": {
+        "$lines": [
+          "scan: missing alt on 6 gift-box images and a",
+          "4.1:1 caption (both fixed; caption now 4.6:1);",
+          "the sticky bar hid focused links (fixed)."
+        ]
+      },
+      "keyboard": "pass",
+      "zoom200": "pass",
+      "screenReader": {
+        "notKnown": "not given"
+      }
+    },
+    "languageAndDirection": {
+      "arabicLayout": "arrows mirrored; prices keep Western digits",
+      "englishLayout": {
+        "notKnown": "not given"
+      },
+      "languageSwitch": {
+        "notKnown": "not given"
+      },
+      "mixedDirection": {
+        "$lines": [
+          "one Latin product name inside an Arabic",
+          "sentence renders correctly with bdi."
+        ]
+      }
+    },
+    "searchBasics": {
+      "title": "present",
+      "description": {
+        "notKnown": "not given"
+      },
+      "canonical": "present",
+      "robots": {
+        "notKnown": "not given"
+      },
+      "hreflang": "en and ar reciprocal",
+      "schema": {
+        "notKnown": "not given"
+      },
+      "redirects": {
+        "notKnown": "not given"
+      }
+    },
+    "securityAndPrivacy": {
+      "https": "HTTPS, no mixed content",
+      "headers": {
+        "notKnown": "not given"
+      },
+      "cookiesAfterReject": "essential only",
+      "scriptsRegister": "updated (6 scripts, each with an owner)",
+      "secrets": {
+        "notKnown": "not given"
+      }
+    },
+    "contentMatch": {
+      "price": {
+        "$lines": [
+          "Prices VAT-inclusive; cart, checkout and email",
+          "totals identical on 3 test orders (one at AED",
+          "138)."
+        ]
+      },
+      "offer": {
+        "notKnown": "not given"
+      },
+      "phone": {
+        "notKnown": "not given"
+      },
+      "address": {
+        "notKnown": "not given"
+      },
+      "claims": {
+        "notKnown": "not given"
+      }
+    },
+    "rollback": {
+      "restorePoint": {
+        "$lines": [
+          "Duplicate of the live theme saved before",
+          "publishing"
+        ]
+      },
+      "steps": "publishing the duplicate",
+      "minutes": 3,
+      "tested": true
+    },
+    "defects": [
+      {
+        "id": "D1",
+        "severity": "major",
+        "where": "hero",
+        "evidence": "LCP 2.9 s",
+        "owner": "web-developer",
+        "status": "accepted"
+      },
+      {
+        "id": "D2",
+        "severity": "minor",
+        "where": "Ads tag",
+        "evidence": "helper log",
+        "owner": "web-developer",
+        "status": "fixed"
+      },
+      {
+        "id": "D3",
+        "severity": "minor",
+        "where": "alt text",
+        "evidence": "scan",
+        "owner": "web-developer",
+        "status": "fixed"
+      },
+      {
+        "id": "D4",
+        "severity": "minor",
+        "where": "sticky bar",
+        "evidence": "keyboard",
+        "owner": "web-developer",
+        "status": "fixed"
+      }
+    ],
+    "automatedUxChecks": {
+      "runDate": "2026-12-05",
+      "report": {
+        "$lines": [
+          "5 pages, 4 widths, 2 languages: no horizontal",
+          "scroll; the 2 flagged links were firewall",
+          "false alarms; lab vitals as in Speed."
+        ]
+      }
+    }
+  }
+}
