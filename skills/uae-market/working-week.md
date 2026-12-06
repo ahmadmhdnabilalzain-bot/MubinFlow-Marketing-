@@ -1,0 +1,49 @@
+# Working week
+
+Verified: 2026-12-06
+
+Read when scheduling posts, calls, launches, shoots or deliveries, or
+when Ramadan hours matter.
+
+## The week
+
+- Federal government: weekend Saturday and Sunday since 1 Jan 2022,
+  Friday a half day [unverified on a primary page; reported widely].
+- Sharjah government worked a four-day week (weekend Fri to Sun) from
+  2022 [unverified for today].
+- Private firms choose their own pattern. Ask the client which days its
+  customers and buyers are reachable [judgment].
+- Friday prayer is around 13:15 in reports [unverified]; avoid sending
+  time-critical B2B messages or calls around it [judgment].
+
+Rule: schedule B2B outreach Monday to Thursday morning. Consumer posts
+follow the audience's habit in the data, not a Western "best time"
+chart [judgment].
+
+## Ramadan hours
+
+- Private sector working hours were cut by two hours a day in Ramadan
+  2026 [S13]. Expect the same rule in 2027 but confirm the MOHRE
+  notice [judgment].
+- Federal Ramadan 2026 hours were 09:00 to 14:30 Monday to Thursday and
+  09:00 to 12:00 Friday [unverified].
+- Mall hours in Ramadan extend late into the night in some centres
+  (for example to 01:00 in 2026 forecasts) [unverified]. Evening and
+  late-night media peaks follow.
+
+Consequence: B2B response times lengthen, daytime calls are fewer, and
+consumer attention shifts to evening. Plan sends after iftar for
+consumer offers [judgment].
+
+## Summer
+
+- Dubai government 2026 flexible summer pattern, 29 Jun to 10 Sep [S14].
+- Midday outdoor ban 15 Jun to 15 Sep, 12:30 to 15:00 [S16].
+
+## Done when
+
+A plan lists the weekend pattern, the Ramadan change and the summer
+change for the client's own staff and for its buyers.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.
