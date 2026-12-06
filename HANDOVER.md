@@ -98,6 +98,9 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
-Accept the 25 packs (checks, lead read, independent review, eval run),
-then write stage 2: agent definitions, the workflow and the artifact
-schemas.
+Close stage 1: merge each pack's alignment to
+`docs/standards/hand-offs.md`, merge the checker branch
+`claude/tools-template-frame`, act on the second review of
+`industry-playbooks`, and get `node tools/validate-pack.mjs --all` to
+pass. Then start stage 2 with unit A of
+`docs/superpowers/plans/2026-12-06-plan-2-agents-and-workflow.md`.

@@ -211,3 +211,29 @@ sub-sessions rewrote three sectors each; a second review follows. One
 other change of method: the lead now renders pages in a browser to
 settle a fact when a reviewer and a writer disagree about what a page
 says.
+
+### 3p. Stage 2 design calls (2026-12-06)
+
+Plan: `docs/superpowers/plans/2026-12-06-plan-2-agents-and-workflow.md`.
+Two scouts read the main product's conventions and the hosted agent
+platform's file format first. The calls that follow from what they
+found:
+
+- the module is written in the main product's tool versions and file
+  style, every file named `marketing-*`, so the link is a copy and the
+  removal kit can delete the group;
+- the org files stay the single source; code reads a generated copy
+  and a checker fails when it is stale;
+- agent definitions use the hosted platform's file format (one
+  `agent.md` per agent, skills by relative path), which a self-hosted
+  loop can read as well; the prompt is generated from one shared
+  protocol and the org data;
+- the hosted platform has no way to make one agent's sign-off a
+  condition of another's output, so sign-off, approval and release are
+  this module's own workflow rules, written as tested pure functions;
+- agents publish, send or spend only by asking through a release tool;
+  they hold no other way to do it;
+- the main product's guard for model calls is built for a question
+  and answer assistant (a 500-character question, no real provider
+  yet): agent runs need their own entry through a port, decided in
+  stage 3 with evidence.
