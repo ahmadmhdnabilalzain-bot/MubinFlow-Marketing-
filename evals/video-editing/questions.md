@@ -221,8 +221,10 @@ File: `colour-correction.md`
 ### Q27
 What is the mono check for phone playback?
 
-Expected answer: Compare the mono-sum loudness (input 8) with the
-stereo loudness; a drop of more than 3 LU signals phase trouble; with
+Expected answer: Fold down as M = (L + R) / 2, play M on both
+channels (dual-mono) and compare its loudness (input 8) with the
+stereo loudness of the same file (a one-channel M reads 3 LU low by
+construction); a drop of more than 3 LU signals phase trouble; with
 no input 8 the item is `not checked`. [judgment]
 File: `mixing-and-loudness.md`
 
