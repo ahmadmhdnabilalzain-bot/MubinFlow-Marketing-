@@ -6,6 +6,11 @@ import {
   MarketingResearchDossier,
 } from "./marketing-art-research-dossier";
 import {
+  MARKETING_COMPETITOR_WATCH_HEADER,
+  MARKETING_COMPETITOR_WATCH_SECTIONS,
+  MarketingCompetitorWatch,
+} from "./marketing-art-competitor-watch";
+import {
   MARKETING_ROADMAP_90D_HEADER,
   MARKETING_ROADMAP_90D_SECTIONS,
   MarketingRoadmap90d,
@@ -31,14 +36,19 @@ import {
 } from "./marketing-art-marketing-strategy";
 
 // Artifact ids that belong in this map:
-// research-dossier, marketing-strategy, roadmap-90d, content-pillars,
-// measurement-plan, budget-allocation.
+// research-dossier, competitor-watch, marketing-strategy, roadmap-90d,
+// content-pillars, measurement-plan, budget-allocation.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_STRATEGY = {
   "research-dossier": {
     schema: MarketingResearchDossier,
     sections: MARKETING_RESEARCH_DOSSIER_SECTIONS,
     header: MARKETING_RESEARCH_DOSSIER_HEADER,
+  },
+  "competitor-watch": {
+    schema: MarketingCompetitorWatch,
+    sections: MARKETING_COMPETITOR_WATCH_SECTIONS,
+    header: MARKETING_COMPETITOR_WATCH_HEADER,
   },
   "roadmap-90d": {
     schema: MarketingRoadmap90d,

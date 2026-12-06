@@ -90,6 +90,24 @@
       "signOff": "account-manager"
     },
     {
+      "id": "competitor-watch",
+      "name": "Monthly competitor watch",
+      "stage": "strategy",
+      "inProduct": true,
+      "producer": "marketing-strategist",
+      "reviewers": [
+        "marketing-analyst"
+      ],
+      "consumers": [
+        "social-media-manager",
+        "creative-director",
+        "ppc-specialist",
+        "performance-lead",
+        "copywriter"
+      ],
+      "signOff": "account-manager"
+    },
+    {
       "id": "marketing-strategy",
       "name": "Marketing strategy: channels, messaging, KPIs",
       "stage": "strategy",

@@ -4,7 +4,8 @@
 
 A new client, a rebrand, or a client whose copy varies by writer.
 Inputs: `brand-guidelines` or `creative-direction` (if they exist),
-`research-dossier` (audience, competitors), `content-pillars`,
+`research-dossier` (audience, competitors), `competitor-watch`,
+`content-pillars`,
 `creative-brief`, existing client copy
 (site, posts, emails), voice-of-customer file, competitor samples.
 

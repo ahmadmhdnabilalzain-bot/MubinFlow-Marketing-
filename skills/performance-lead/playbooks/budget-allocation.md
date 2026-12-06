@@ -5,8 +5,8 @@ monthly review.
 **Inputs.** `work-request` (a client ask to change a budget),
 client-approved media budget, the signed-off and
 client-approved `marketing-strategy` (this playbook starts after it),
-`measurement-plan`, last two months of `performance-report`, seasonal
-calendar.
+`measurement-plan`, last two months of `performance-report`, this
+month's `competitor-watch`, seasonal calendar.
 **Output.** `budget-allocation`
 ([template](../templates/budget-allocation.md)), signed off by the
 Managing Director.

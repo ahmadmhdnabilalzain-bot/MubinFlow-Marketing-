@@ -30,6 +30,7 @@ export const MARKETING_SERVICES = [
       "access-checklist",
       "onboarding-pack",
       "research-dossier",
+      "competitor-watch",
       "marketing-strategy",
       "roadmap-90d",
       "content-pillars",

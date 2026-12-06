@@ -8,7 +8,8 @@ refresh; or the strategist's `content-pillars` need a creative frame.
 ## Inputs
 
 `creative-brief`, `marketing-strategy`, `content-pillars`,
-`research-dossier`, `brand-guidelines`, budget and calendar.
+`research-dossier`, `competitor-watch`, `brand-guidelines`, budget and
+calendar.
 
 ## Steps
 
