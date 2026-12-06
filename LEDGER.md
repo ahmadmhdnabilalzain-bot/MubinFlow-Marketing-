@@ -237,3 +237,39 @@ found:
   and answer assistant (a 500-character question, no real provider
   yet): agent runs need their own entry through a port, decided in
   stage 3 with evidence.
+
+### 3q. Rulings while the packs met the standard (2026-12-06)
+
+The 17 role packs read the order and release data and reported rows
+they thought wrong; the lead decided each (brief:
+`docs/briefs/s2-d2-policy-corrections.md`). The ones that change how
+the agency works:
+
+- building inside a client's account in a paused, draft or staging
+  state is preparation, not a release: agents do it from level 1, a
+  person at level 0; switching it on is the release;
+- a one-off send to a list (email, WhatsApp, SMS) is a person's
+  release at every level; only a flow a person approved runs under a
+  standing release;
+- rolling a site back to the last version a person released is a
+  protective action, like a safe stop;
+- some needs hold only on a condition (a design waits for copy only
+  when the asset carries copy): the order data now says so, and the
+  workflow treats them as gates only when the condition holds;
+- the project plan waits for the content pillars; the budget
+  allocation is made monthly.
+
+### 3r. A schema is the test of an example (2026-12-06)
+
+The first schema units, told to keep each schema as tight as its
+template, found that most examples leave out fields their own
+templates name: a date without a year, an owner as an abbreviation, a
+table row with missing columns. Two calls:
+
+- a schema follows the template and stays tight; where an example
+  falls short the unit patches only that field in its test copy and
+  records it, so no unit is blocked and every gap is listed;
+- each pack's writer then fills its examples from that list, and the
+  standard (version 6) states what the lists had in common: whole
+  number versions, ISO dates, owners by agent id, every cell of a
+  table filled.
