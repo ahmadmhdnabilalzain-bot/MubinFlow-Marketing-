@@ -14,7 +14,7 @@ reports a screen that does not match.
    password, code or recovery detail. UK NCSC guidance says delegation
    should be used instead of sharing accounts wherever possible
    [S18], and NIST guidance puts credential sharing outside what a
-   subscriber should do [S19].
+   subscriber should do [unverified].
 4. The client's owner login should have two-factor sign-in on. Meta
    requires it on the sharing portfolio [S1].
 5. Ask for two owners or admins on the client side, so access survives
@@ -41,10 +41,10 @@ Meta (business portfolio)
 Google Ads
 - The agency manager account sends a link request to the client's
   customer ID; the client admin accepts [S2]. An account has one
-  direct manager [S4]; ask whether another agency is linked first.
+  direct manager [unverified]; ask whether another agency is linked first.
 - Levels: email only, read only, standard, admin [S3]. Request
   standard. Keep admin and billing with the client. Admin accepts
-  link requests and can unlink managers [S3][S4].
+  link requests and can unlink managers [S3].
 
 Google Analytics 4
 - Roles: Administrator, Editor, Marketer, Analyst, Viewer; effective
@@ -102,7 +102,7 @@ WordPress
 Domain and DNS
 - Ask for delegate or member access at the registrar or DNS host, not
   the owner login. Cloudflare has DNS-only roles that can be scoped
-  to chosen domains [S16]; GoDaddy delegate access hides payment
+  to chosen domains [unverified]; GoDaddy delegate access hides payment
   methods and passwords from the delegate [S17].
 - The business should be the registrant and hold the registrar
   account [judgment]. If the agency holds a domain, record it as an
