@@ -1887,3 +1887,22 @@ The owner's words are in
   keeps it to what was observed, with its source and date, and
   out of it any judgement of a named business that a reader
   could take as a statement of fact about its quality.
+
+### 4bc. A field is a speciality and a grade, never a sector (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-48.md`.
+
+- **The rule.** A client's rivals are the businesses its own
+  customers would choose between: the same speciality (a pizza
+  restaurant against pizza restaurants), the same grade (luxury
+  against luxury, a value brand against value brands), the same
+  form (new cars against new, used against used). A sector such
+  as "food and drink" or "automotive" is never a field.
+- **How the library follows it.** Each leaf of the map is fixed
+  by what is sold, its grade, its form, and the marks particular
+  to its sector. The five leaders are taken from the same leaf
+  and grade in the city. Only where fewer than five exist does
+  the choice widen, one step at a time to the nearest kinds, and
+  the record says so and puts the same kind first. A grade is
+  read from signals that can be shown, or left "not known".
