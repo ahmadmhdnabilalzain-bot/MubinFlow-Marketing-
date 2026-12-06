@@ -75,6 +75,15 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/field-library:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/host-file:
     dependencies:
       '@payroll/contract':
