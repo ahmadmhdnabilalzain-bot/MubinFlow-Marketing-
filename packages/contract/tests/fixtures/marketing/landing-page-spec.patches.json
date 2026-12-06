@@ -1,0 +1,218 @@
+[
+  {
+    "path": "body.purpose.offer, audience",
+    "example": "one line: offer; audience",
+    "fixture": "offer and audience split",
+    "why": "joined fields in one line"
+  },
+  {
+    "path": "body.purpose.mainAction",
+    "example": "secondary actions call and form",
+    "fixture": null,
+    "why": "template has no field for them"
+  },
+  {
+    "path": "body.purpose.successMeasure.leadQualityGate",
+    "example": {
+      "$lines": [
+        "at least 72% ... the clinic's current show rate;",
+        "48% of attendees buy a treatment"
+      ]
+    },
+    "fixture": {
+      "value": 72,
+      "unit": "percent"
+    },
+    "why": {
+      "$lines": [
+        "template asks for the percentage only; the basis",
+        "has no field"
+      ]
+    }
+  },
+  {
+    "path": "body.messageMatch.adPromises",
+    "example": "English glosses of the Arabic ad and headline",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "template asks for the ad promises copied",
+        "exactly; no field for a gloss"
+      ]
+    }
+  },
+  {
+    "path": "body.pageStructure.*.visitorQuestion",
+    "example": "only item 2 has a question",
+    "fixture": "Not given in the example.",
+    "why": "template asks for the question of each section"
+  },
+  {
+    "path": "body.pageStructure.*.componentNotes",
+    "example": "no component notes",
+    "fixture": "Not given in the example.",
+    "why": "template asks for component notes of each section"
+  },
+  {
+    "path": "body.pageStructure.0.owner",
+    "example": "Owner: copywriter",
+    "fixture": "copywriter",
+    "why": "given"
+  },
+  {
+    "path": "body.pageStructure.1,4,5,6.owner",
+    "example": "no owner",
+    "fixture": "copywriter",
+    "why": {
+      "$lines": [
+        "template asks for an owner; the hand-off says",
+        "the copywriter writes the copy for each section"
+      ]
+    }
+  },
+  {
+    "path": "body.pageStructure.2.owner",
+    "example": "signer: Dr Reem",
+    "fixture": {
+      "person": "Dr Reem"
+    },
+    "why": {
+      "$lines": [
+        "owner is a person, not an agent id;",
+        "MarketingOwner allows it"
+      ]
+    }
+  },
+  {
+    "path": "body.pageStructure.3.owner",
+    "example": "as confirmed by Faisal",
+    "fixture": {
+      "person": "Faisal"
+    },
+    "why": "no owner named; Faisal is the named source"
+  },
+  {
+    "path": "body.pageStructure.*.content",
+    "example": "no word limits",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "template asks for word limits; none given,",
+        "content as written"
+      ]
+    }
+  },
+  {
+    "path": "body.pageStructure",
+    "example": {
+      "$lines": [
+        "No before-and-after images and no outcome",
+        "promises appear on this page ... (paragraph)"
+      ]
+    },
+    "fixture": null,
+    "why": "template has no field for it"
+  },
+  {
+    "path": "body.firstScreen.headline",
+    "example": "Headline of 8 words or fewer",
+    "fixture": {
+      "$lines": [
+        "Laser hair removal in Jumeirah, with a doctor's",
+        "consultation first"
+      ]
+    },
+    "why": {
+      "$lines": [
+        "example gives a limit, not the headline; taken",
+        "from the message match"
+      ]
+    }
+  },
+  {
+    "path": "body.firstScreen.supportLine",
+    "example": "support line of 15 words or fewer",
+    "fixture": "One line of support, 15 words or fewer.",
+    "why": "example gives a limit, not the line"
+  },
+  {
+    "path": "body.proofAndTrust.proofItems",
+    "example": "licence line; rating; qualifications; address",
+    "fixture": "three items",
+    "why": {
+      "$lines": [
+        "restructured into item, where, source and",
+        "approval; where and source filled from the text,",
+        "NG where missing"
+      ]
+    }
+  },
+  {
+    "path": "body.formAndContactRoute.fields.*.required, why",
+    "example": "no required flag, no reason",
+    "fixture": "true, NG",
+    "why": "template asks for required or not, and why"
+  },
+  {
+    "path": {
+      "$lines": [
+        "body.formAndContactRoute.callRoute,",
+        "bookingWidget, validation"
+      ]
+    },
+    "example": "no separate lines",
+    "fixture": "from the first screen and phone lines, NG",
+    "why": "the template names them; the example does not"
+  },
+  {
+    "path": "body.formAndContactRoute",
+    "example": {
+      "$lines": [
+        "Replies: Faisal's team answers within 15 minutes",
+        "... [judgment]; Consent line under the form"
+      ]
+    },
+    "fixture": null,
+    "why": "template has no field for them"
+  },
+  {
+    "path": "body.bilingualAndRtl.fonts",
+    "example": "no fonts line",
+    "fixture": "Not given in the example.",
+    "why": "template names fonts"
+  },
+  {
+    "path": "body.bilingualAndRtl",
+    "example": {
+      "$lines": [
+        "Form inputs accept Arabic and Latin text and",
+        "digits; error text in the page language"
+      ]
+    },
+    "fixture": null,
+    "why": "template has no field for the inputs line"
+  },
+  {
+    "path": "body.technicalRequirements.events",
+    "example": "Consent as in the plan",
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "template says this spec defines no events beyond",
+        "the names"
+      ]
+    }
+  },
+  {
+    "path": "body.complianceAndClientApproval",
+    "example": "Law and regulator: see the compliance pack",
+    "fixture": "compliancePackFile",
+    "why": "given as the file name"
+  },
+  {
+    "path": "body.launchAndTestPlan.release",
+    "example": "the release is made by Faisal ... at level 1",
+    "fixture": "by and level",
+    "why": "joined fields, split"
+  }
+]

@@ -1,0 +1,378 @@
+{
+  "_from":
+  "skills/web-developer/examples/clinic-landing-page-build.md",
+  "envelope": {
+    "artifact": "landing-page-build",
+    "client": "Sahaab Skin Clinic (fictional)",
+    "version": 1,
+    "date": "2026-12-04",
+    "author": "web-developer",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "landing-page-spec",
+        "version": 2
+      },
+      {
+        "artifact": "copy-deliverable",
+        "version": 3
+      },
+      {
+        "artifact": "design-deliverable",
+        "version": 2
+      },
+      {
+        "artifact": "measurement-plan",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "cro-specialist",
+        "verdict": "agree",
+        "date": "2026-12-04"
+      },
+      {
+        "by": "seo-specialist",
+        "verdict": "agree",
+        "date": "2026-12-04"
+      }
+    ],
+    "signOff": {
+      "by": "operations-manager",
+      "date": "2026-12-05"
+    },
+    "clientApproval": {
+      "name": "Dr Reem",
+      "role": "medical director",
+      "date": "2026-12-04",
+      "proof": {
+        "$lines": [
+          "in the copy thread (copy only; gallery not",
+          "approved)"
+        ]
+      }
+    },
+    "release": {
+      "by": "Faisal, operations manager of the clinic",
+      "date": "2026-12-05",
+      "level": 1
+    },
+    "openItems": [
+      {
+        "item": "Before-and-after strip held for approval",
+        "owner": {
+          "person": "Dr Reem"
+        }
+      },
+      {
+        "item": "No CRM, leads depend on one mailbox (risk)",
+        "owner": "account-manager",
+        "due": "2026-12-12"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "ppc-specialist",
+        "next": "point ads at the URL once released",
+        "by": "2026-12-05"
+      },
+      {
+        "to": "seo-specialist",
+        "next": "check noindex and the sitemap",
+        "by": "2026-12-08"
+      },
+      {
+        "to": "cro-specialist",
+        "next": "plan a hero test using the hooks",
+        "by": "2026-12-12"
+      },
+      {
+        "to": "marketing-analyst",
+        "next": "confirm events reach analytics",
+        "by": "2026-12-07"
+      }
+    ]
+  },
+  "body": {
+    "summary": {
+      "stagingUrl": {
+        "$lines": [
+          "https://staging.sahaab.example/laser/",
+          "(password, noindex)"
+        ]
+      },
+      "liveUrl": "https://sahaab.example/laser/",
+      "current": "live",
+      "buildReference": {
+        "ref": "commit a41c9e0",
+        "date": "2026-12-04"
+      },
+      "pages": [
+        {
+          "path": "/laser/",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "path": "/ar/laser/",
+          "lang": "ar",
+          "dir": "rtl"
+        }
+      ]
+    },
+    "inputsUsed": {
+      "gaps": [
+        {
+          "gap": "no Arabic form error text",
+          "answeredBy": "copywriter",
+          "date": "2026-12-03"
+        },
+        {
+          "gap": {
+            "$lines": [
+              "design had a before-and-after strip,",
+              "removed until the claim has the",
+              "regulator's approval"
+            ]
+          },
+          "answeredBy": {
+            "person": "Faisal"
+          },
+          "date": {
+            "notKnown": "not given"
+          }
+        }
+      ]
+    },
+    "stackAndReason": {
+      "platform": {
+        "$lines": [
+          "WordPress 7.1.5, custom page template in a",
+          "child theme, no page builder on this page"
+        ]
+      },
+      "why": {
+        "$lines": [
+          "staff edit text weekly and the site already",
+          "runs WordPress."
+        ]
+      },
+      "yearlyUpkeep": "0.00"
+    },
+    "performance": {
+      "budget": {
+        "html": {
+          "value": 30,
+          "unit": "KB"
+        },
+        "css": {
+          "value": 30,
+          "unit": "KB"
+        },
+        "javascript": {
+          "value": 100,
+          "unit": "KB"
+        },
+        "hero": {
+          "value": 100,
+          "unit": "KB"
+        },
+        "fonts": {
+          "value": 60,
+          "unit": "KB"
+        },
+        "thirdPartyRequests": 5,
+        "total": {
+          "value": 500,
+          "unit": "KB"
+        }
+      },
+      "lab": {
+        "method": "throttled mobile",
+        "date": "2026-12-04",
+        "lcp": {
+          "value": 2.1,
+          "unit": "s"
+        },
+        "interaction": {
+          "notKnown": {
+            "$lines": [
+              "blocking time reported as low, no figure",
+              "in ms"
+            ]
+          }
+        },
+        "cls": 0.02,
+        "weight": {
+          "value": 372,
+          "unit": "KB"
+        },
+        "requests": 24
+      },
+      "fieldData": {
+        "notKnown": "new URL; read after 28 days of traffic."
+      }
+    },
+    "accessibilityAndLanguage": {
+      "checksRun": {
+        "$lines": [
+          "Automated scan: no failures in the six common",
+          "categories; keyboard, 200% zoom and VoiceOver",
+          "passes on the form."
+        ]
+      },
+      "defectsOpen": "none reported: no failures in the scan",
+      "hreflang": {
+        "$lines": [
+          "hreflang en, ar, x-default to /laser/,",
+          "reciprocal"
+        ]
+      },
+      "numeralStyle": "western"
+    },
+    "formAndLeads": {
+      "fields": "name, mobile, body area, preferred time.",
+      "hiddenFields": [
+        "UTMs",
+        "gclid",
+        "fbclid",
+        "landing_url",
+        "language",
+        "event_id"
+      ],
+      "phoneFormat": {
+        "$lines": [
+          "accepts 05x, +9715x, 009715x; stored as",
+          "+9715xxxxxxxx."
+        ]
+      },
+      "spamControls": {
+        "$lines": [
+          "honeypot, 3-second check, 5 per hour per IP,",
+          "Turnstile after two failed checks."
+        ]
+      },
+      "destination": {
+        "$lines": [
+          "shared mailbox and a sheet via the server;",
+          "WhatsApp notice to Faisal"
+        ]
+      },
+      "owner": {
+        "notKnown": "no owner of the destination named"
+      },
+      "failurePath": "failures queued and retried.",
+      "thankYou": {
+        "$lines": [
+          "inline message, reply within 2 working hours,",
+          "WhatsApp button"
+        ]
+      },
+      "conversionEvent": "generate_lead"
+    },
+    "tracking": {
+      "consentBehaviour": {
+        "$lines": [
+          "banner in English and Arabic; analytics and ad",
+          "tags wait for the visitor's choice."
+        ]
+      },
+      "events": [
+        {
+          "event": "view_service",
+          "trigger": "service page load",
+          "system": "analytics",
+          "testMethod": "preview, debug",
+          "result": "once"
+        },
+        {
+          "event": "generate_lead",
+          "trigger": "server accepts form",
+          "system": "analytics, Ads",
+          "testMethod": "test lead",
+          "result": "once"
+        },
+        {
+          "event": "click_whatsapp",
+          "trigger": "tap on chat link",
+          "system": "analytics",
+          "testMethod": "preview",
+          "result": "once"
+        },
+        {
+          "event": "click_to_call",
+          "trigger": "tap on tel link",
+          "system": "analytics",
+          "testMethod": "preview",
+          "result": "once"
+        }
+      ],
+      "serverSide": {
+        "notApplicable": "browser events only; revisit after 4 weeks."
+      },
+      "container": {
+        "id": {
+          "notKnown": "container ID not given"
+        },
+        "version": "GTM version \"laser-lp v7 2026-12-04\""
+      }
+    },
+    "experimentHooks": {
+      "notApplicable": {
+        "$lines": [
+          "no `experiment-plan` yet; `data-test`",
+          "attributes on the hero button and form are in",
+          "place."
+        ]
+      }
+    },
+    "searchBasics": {
+      "title": "Not given in the example.",
+      "description": "Not given in the example.",
+      "canonical": "canonical to itself",
+      "robots": "noindex while ads run",
+      "sitemap": "excluded from the sitemap",
+      "schema": "no schema on this page"
+    },
+    "restorePointAndRollback": {
+      "restorePoint": {
+        "where": "host snapshot and a theme copy",
+        "at": "2026-12-04 21:10"
+      },
+      "rollbackSteps": "unpublish the page and restore the snapshot",
+      "rollbackMinutes": 10
+    },
+    "maintenance": {
+      "owners": {
+        "domain": "client",
+        "hosting": "client",
+        "tags": {
+          "person": "the agency, with client admin access"
+        },
+        "crm": {
+          "notKnown": "no CRM"
+        }
+      },
+      "renewals": [
+        {
+          "item": "domain",
+          "date": "2027-03-02"
+        },
+        {
+          "item": "certificate",
+          "date": {
+            "notKnown": "renews itself"
+          }
+        }
+      ],
+      "handOverNotes": "Hand-over notes in English attached.",
+      "standingRelease": {
+        "$lines": [
+          "None; Tier 1 fixes are prepared for a person's",
+          "release."
+        ]
+      }
+    }
+  }
+}

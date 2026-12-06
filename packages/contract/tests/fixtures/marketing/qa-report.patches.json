@@ -1,0 +1,203 @@
+[
+  {
+    "path": "envelope.builtFrom",
+    "example": {
+      "$lines": [
+        "landing-page-build v1 (gift-box collection,",
+        "Shopify theme v2026.12.1)"
+      ]
+    },
+    "fixture": null,
+    "why": "template has no field for the note"
+  },
+  {
+    "path": "body.devicesAndBrowsers.*.evidence",
+    "example": "no evidence",
+    "fixture": {
+      "notKnown": "evidence not given in the example"
+    },
+    "why": "template: a line without evidence is Not known"
+  },
+  {
+    "path": "body.devicesAndBrowsers",
+    "example": {
+      "$lines": [
+        "iPad 768 px: pass; Desktop Chrome and Safari",
+        "1280 px"
+      ]
+    },
+    "fixture": "iPad Safari assumed; two desktop rows",
+    "why": {
+      "$lines": [
+        "browser of the iPad not given: Safari is the",
+        "plainest; joined desktop rows split"
+      ]
+    }
+  },
+  {
+    "path": "body.linksAndButtons.tel",
+    "example": "no tel check",
+    "fixture": "notKnown",
+    "why": "template asks for manual checks of tel"
+  },
+  {
+    "path": "body.forms",
+    "example": {
+      "$lines": [
+        "cases: gift message, discount code, failed card,",
+        "cash on delivery, pay-later widget"
+      ]
+    },
+    "fixture": "five rows",
+    "why": {
+      "$lines": [
+        "template cases (valid, invalid, empty, Arabic,",
+        "long, duplicate, spam) are not in the example;",
+        "the example's own cases are used as text"
+      ]
+    }
+  },
+  {
+    "path": "body.forms.*.crmRecordSeen, notificationSeconds",
+    "example": "not given",
+    "fixture": "notKnown; 60 for cash on delivery",
+    "why": {
+      "$lines": [
+        "per-case CRM record and seconds missing; 'within",
+        "60 s' written as 60"
+      ]
+    }
+  },
+  {
+    "path": "body.tracking.events",
+    "example": "one joined paragraph",
+    "fixture": "four rows",
+    "why": {
+      "$lines": [
+        "joined fields; consent-denied result applies to",
+        "all events, reload only to purchase (others",
+        "notKnown)"
+      ]
+    }
+  },
+  {
+    "path": "body.tracking.events.*.platformHelper",
+    "example": "Tag Assistant",
+    "fixture": "pass",
+    "why": "tool outcome as pass"
+  },
+  {
+    "path": "body.tracking.tools, testTrafficExcluded",
+    "example": "no versions, no exclusion line",
+    "fixture": "notKnown",
+    "why": "template names them"
+  },
+  {
+    "path": "body.tracking",
+    "example": {
+      "$lines": [
+        "Meta test events show purchase once with the",
+        "same event_id as the server event ...; Minor",
+        "defect fixed and retested"
+      ]
+    },
+    "fixture": null,
+    "why": {
+      "$lines": [
+        "template has no field; the defect is in the",
+        "defects table"
+      ]
+    }
+  },
+  {
+    "path": "body.speed.interaction",
+    "example": "no INP or blocking time",
+    "fixture": "notKnown",
+    "why": "template names it"
+  },
+  {
+    "path": "body.speed.weight, budget",
+    "example": "1.4 MB against a 1.5 MB budget",
+    "fixture": "1.4 MB and 1.5 MB",
+    "why": {
+      "$lines": [
+        "template says KB; kept in MB as given, no figure",
+        "changed"
+      ]
+    }
+  },
+  {
+    "path": "body.speed",
+    "example": {
+      "$lines": [
+        "Cause: a 310 KB JPEG hero; AVIF at about 70 KB",
+        "proposed"
+      ]
+    },
+    "fixture": null,
+    "why": "template has no field for it"
+  },
+  {
+    "path": "body.accessibility.automated",
+    "example": "Automated scan",
+    "fixture": "tool name not given",
+    "why": "template asks for the tool; the example names none"
+  },
+  {
+    "path": "body.accessibility.screenReader",
+    "example": "no screen reader",
+    "fixture": "notKnown",
+    "why": "template names it"
+  },
+  {
+    "path": {
+      "$lines": [
+        "body.languageAndDirection.englishLayout,",
+        "languageSwitch"
+      ]
+    },
+    "example": "not given",
+    "fixture": "notKnown",
+    "why": "template names them"
+  },
+  {
+    "path": "body.searchBasics",
+    "example": {
+      "$lines": [
+        "Titles and canonicals present; collection in the",
+        "sitemap"
+      ]
+    },
+    "fixture": "title, canonical present",
+    "why": "joined fields; sitemap line has no field"
+  },
+  {
+    "path": {
+      "$lines": [
+        "body.searchBasics.description, robots, schema,",
+        "redirects"
+      ]
+    },
+    "example": "not given",
+    "fixture": "notKnown",
+    "why": "template names them"
+  },
+  {
+    "path": "body.securityAndPrivacy.headers, secrets",
+    "example": "not given",
+    "fixture": "notKnown",
+    "why": "template names them"
+  },
+  {
+    "path": "body.contentMatch.offer, phone, address, claims",
+    "example": "only prices",
+    "fixture": "notKnown",
+    "why": "template names them"
+  },
+  {
+    "path": "body.rollback",
+    "example": "one joined line",
+    "fixture": "four fields",
+    "why": "joined fields, split"
+  }
+]
