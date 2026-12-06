@@ -27,13 +27,14 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: the regulator's published list of the media content standards
 ## S4
-- title: Advertiser Permit (initiatives page, exemptions)
+- title: Advertiser Permit (initiatives page)
 - publisher: National Media Authority (UAE)
 - url: https://www.nma.gov.ae/en/who-we-are/initiatives/advertiser-permit
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: who is exempt from the Advertiser Permit
+- supports: exemptions, permit duration, applicant requirements, age
+  18 and exemption power, trade licence, visitor permit, holder duties
 ## S5
 - title: NMA Roles (mandate and establishing law)
 - publisher: National Media Authority (UAE)

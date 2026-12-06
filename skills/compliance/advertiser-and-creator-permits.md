@@ -58,22 +58,30 @@ licence to post?". Rules here changed in 2025 and 2026; check dates.
 The two sources conflict. The regulator's own page [S4] is first and
 governs; the law-firm note [S7] is secondary. Confirm before quoting.
 
-- NMA page [S4]: the permit lasts one year and is renewable; a
-  visitor permit lasts three months and is renewable. Conditions
-  include good conduct and no past media-content violations [S4].
-- Law-firm note [S7], which differs from the page: applicant at least
-  18 with a valid UAE trade or freelancer licence permitting media or
-  advertising activity, and a police-cleared certificate of good
-  conduct [unverified].
+- NMA page [S4], re-read 2026-12-06: the permit lasts one year for
+  citizens and residents, renewable, and three months for visitors,
+  renewable [S4].
+- Requirements on that page [S4]: the applicant is at least 18, and
+  the Authority may exempt certain age groups; good conduct and no
+  past media-content violation; citizens and residents hold a trade
+  licence to practise electronic media from the relevant authority.
+- Visitors [S4]: a visiting advertiser registers through a licensed
+  advertising or talent-management agency approved by the NMA. The
+  visitor permit is valid for up to three months and may be extended
+  for a similar period [S4].
+- Law-firm note [S7], which adds items the page does not show: a
+  police-cleared certificate of good conduct [unverified].
 - Apply on the NMA online portal; usually issued within a few working
   days once documents are in order [S7].
 - Fee: free for three years for citizens and residents who registered
   before the deadline; AED 1,000 annual renewal from year four. This
   conflicts with the one-year term on the NMA page [unverified].
-- Visitors: permit through a licensed local agency, AED 500 for three
-  months, renewable once for a further three [unverified].
-- Holders display the permit number on the profile, advertise only
-  through the registered account, and may not lend the account [S7].
+- Visitors: AED 500 for three months [unverified].
+- Holders must display the permit number clearly on their accounts,
+  publish ads only through accounts registered and linked to the
+  permit, not let anyone else advertise through the account, comply
+  with media content standards, and get any sector approval the law
+  requires before publishing [S4].
 - Deadline history: announced mid-2025 with an October 2025 deadline,
   later moved to 31 January 2026 [S7]. Press says 1 February 2026
   was the first day of enforcement [unverified].
