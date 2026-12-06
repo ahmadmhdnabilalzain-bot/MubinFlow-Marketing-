@@ -1150,7 +1150,7 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 - `routine-client-updates`: Routine client updates
   - based on `client-update`; from level 2
-  - it must state: documents, recipients, frequency, end date
+  - it must state: documents, recipients, frequency, limits, owner, end date
 - `client-reminder-templates`: Reminder and invitation templates
   - from level 2
   - it must state: signed wording, recipients, limits, owner, end date
