@@ -1,98 +1,107 @@
-# Hook test, laser consultation (`design-deliverable`)
+# Design deliverable (`design-deliverable`)
 
 - Client: Sahaab Skin Clinic (fictional)
 - Version: v1, 2026-12-06
 - Author: `graphic-designer`
 - Status: in review
-- Built from: `creative-brief` v1, `copy-deliverable` v1 (claims log
-  v1), `paid-media-plan` v1
-- Sign-off: `creative-director`, pending
-- Client approval: Dr Reem (medical director), pending; the regulator
-  approval reference is filed with the proof
+- Built from: `creative-brief` v1, `creative-direction` v1,
+  `brand-guidelines` v1, `copy-deliverable` v1, `paid-media-plan` v1
+- Sign-off: `creative-director`, Not known: due 2026-12-08
+- Client approval: Dr Reem, medical director, Not known: due 2026-12-10,
+  filed with the regulator approval reference
 
-Job: a hook test for a laser hair removal consultation ad. Client:
-Sahaab Skin Clinic (regulated healthcare). Placements: feed 4:5 and
-story 9:16, in Arabic and English. Goal: consultation bookings at no
-more than AED 260 each.
+## Summary
 
-## Constraints from the client and compliance
+- Job: hook test for a laser hair removal consultation ad, feed 4:5 and
+  story 9:16, Arabic and English. Goal: consultation bookings at no more
+  than AED 260 each.
+- Message and action: laser hair removal consultations in Jumeirah with
+  a licensed doctor; book a consultation. No outcome claims, no
+  before-and-after imagery, no price comparison.
+- Register: polished, because the clinic is a regulated healthcare
+  facility; the thumb-stop device is a question in the first line
+  (variant B) against a service statement (control A).
 
-- Healthcare advertising needs the regulator's approval before it runs;
-  before-and-after images and outcome claims are restricted; a doctor
-  reviews medical content (Dr Reem signs off). Nothing here is
-  approved until `compliance` confirms. No outcome claims, no
-  before-and-after, no price comparisons.
-- Therefore the test varies the hook, not the claim.
+## Assets
 
-## Hypothesis
+| Asset id | File name | Media type | Ratio, size |
+|----------|-----------|------------|-------------|
+| D1 | sah_c0310_img_4x5_en_v1.jpg | image | 4x5, 1080x1350 |
+| D1 | sah_c0311_img_4x5_en_v1.jpg | image | 4x5, 1080x1350 |
+| D2 | sah_c0310_img_9x16_en_v1.jpg | image | 9x16, 1080x1920 |
+| D2 | sah_c0311_img_9x16_en_v1.jpg | image | 9x16, 1080x1920 |
 
-Changing the opening line from a service statement (A) to a question
-about a common problem (B) will raise consultation bookings because
-the audience is seeking solutions but not yet price-comparing. Metric:
-cost per booked consultation; read after the minimum impressions
-agreed with `measurement`.
+The same four files exist with `_ar_`: eight files in all.
+- Format and weight: JPEG quality 88, sRGB embedded, each under 700 KB.
+- Languages: English and Arabic.
+- Alt text, English: "Bright clinic reception with a desk and
+  seating; text asks about laser hair removal consultations."
+- Alt text, Arabic: "استقبال عيادة مضيء مع مكتب ومقاعد، ونص عن
+  استشارات إزالة الشعر بالليزر."
 
-## Control A: "Laser hair removal consultations in Jumeirah"
+## Variation matrix
 
-Canvas 1080 x 1350. Background cream #F6EFE8. Photo: clinic reception,
-warm light, 1080 x 760 at top, no patient. Scrim none. Headline
-Fraunces-style serif Latin 72/80 in deep teal #0F4C4A at y = 820, left
-margin 72. Support line Inter 400 40/54 ink #1F2A2A: "Book a consultation
-with a licensed doctor." Button: teal pill 560 x 112, text "Book now"
-cream, Inter 600 46. Logo top-left 150 px. Legal line (regulator
-approval reference supplied by Faisal after approval) Inter 400 26,
-bottom, contrast ink on cream 13:1.
+- Hypothesis: changing the opening line from a service statement (A) to
+  a question about a common problem (B) will raise consultation bookings
+  because the audience seeks solutions and is not yet comparing prices.
+- Variants:
 
-## Variant B: "Tired of shaving every week?"
+| Creative id | Variable | Value |
+|-------------|----------|-------|
+| c0310 | headline hook | service statement (control) |
+| c0311 | headline hook | question about the problem |
 
-Everything identical except the headline, set the same size and
-position: "Tired of shaving every week?" and support line unchanged.
-Diff check: one text layer changed (headline); no layout moves.
+- Metric: cost per booked consultation, read by `ppc-specialist` after
+  the minimum impressions set with `measurement`.
 
-## Arabic versions
+## Design specification
 
-Face: Noto Kufi Arabic 700 for headline, IBM Plex Sans Arabic 400
-for support, both under the open licence [S25]. Right aligned,
-headline 84/112.
-- A: "استشارات إزالة الشعر بالليزر في جميرا" (Laser hair removal
-  consultations in Jumeirah).
-- B: "تعبتِ من إزالة الشعر كل أسبوع؟" (Tired of removing hair every
-  week? Addressed to a woman; the male-audience variant is a separate
-  asset with masculine address).
-- Support: "احجزي استشارتك مع طبيبة مرخّصة" (Book your consultation
-  with a licensed doctor).
+- Canvas and grid: 1080 x 1350, margin 72; story 1080 x 1920 recomposed,
+  text and logo clear of the platform overlay zones.
+- Type, English: serif headline 72/80 teal; Inter 400 40/54 for support;
+  button Inter 600 46. Arabic: Noto Kufi Arabic 700 headline 84/112 and
+  IBM Plex Sans Arabic 400 support.
+- Colour: cream #F6EFE8, teal #0F4C4A, ink #1F2A2A. Pairs: teal on cream
+  = 8.6:1; ink on cream = 13.0:1; cream on teal button = 8.6:1.
+- Imagery: clinic reception, warm light, 1080 x 760 at the top; no
+  patient; story image fills the top 55%. No retouching beyond exposure.
+- Spacing and motion: headline at y = 820; button 560 x 112 pill; legal
+  line Inter 400 26 in the bottom zone. No motion.
+- Arabic: A "استشارات إزالة الشعر بالليزر في جميرا" (Laser hair removal
+  consultations in Jumeirah); B "تعبتِ من إزالة الشعر كل أسبوع؟" (Tired
+  of removing hair every week? addressed to a woman; a male variant is a
+  separate asset); support "احجزي استشارتك مع طبيبة مرخّصة" (Book your
+  consultation with a licensed doctor).
 
-## Story versions 1080 x 1920
+## Rights
 
-Same copy; recomposed, not stretched. Keep text and logo clear of the
-overlay zones; read the live values in
-`platform-specs` before export. Image fills top 55%.
+- Photo: shot by the clinic, empty room, no consent issue; client to
+  confirm.
+- Fonts: open licence [S25]. No stock, no AI output.
 
-## Contrast table
+## Checks
 
-Teal #0F4C4A on cream #F6EFE8: 8.6:1. Ink on cream: 13.0:1. Cream on
-teal button: 8.6:1. All pass [S1].
+- Pre-handoff checklist: passed on contrast, safe zones and diff rule
+  (one text layer differs between A and B).
+- Claims cleared: claims log v1 of the `copy-deliverable` has no outcome
+  claim; the design adds none. The regulator approval line is added once
+  the reference exists.
+- Spec pages read: story and feed zones read from `platform-specs`,
+  2026-12-06.
 
-## Rights and notes
+## Changelog
 
-Photo: shot by the clinic, no patients, staff consent not required for
-an empty room; client confirms. No AI. Fonts open licence [S25].
-
-## Matrix
-
-- `sah_c0310_img_4x5_en_v1.jpg` (control A, hook service)
-- `sah_c0311_img_4x5_en_v1.jpg` (variant B, hook problem)
-- the same for `ar`, and `9x16` story files: eight files.
+- v1, 2026-12-06: first version, requested by the Creative Director.
 
 ## Open items
 
 | Item | Owner | Due |
 |------|-------|-----|
-| Doctor review, regulator approval | Dr Reem | before hand-off |
-| Minimum impressions agreed with measurement | `measurement` | upload |
+| Doctor review, regulator approval | Dr Reem | 2026-12-10 |
+| Minimum impressions agreed | `measurement` | 2026-12-09 |
 
 ## Hand-off
 
 | To | What they do next | By |
 |----|-------------------|----|
-| PPC Specialist | Upload once regulator approval is on file | sign-off |
+| `ppc-specialist` | Upload once regulator approval is on file | 2026-12-11 |

@@ -1,94 +1,95 @@
-# Summer banner set (`design-deliverable`)
+# Design deliverable (`design-deliverable`)
 
 - Client: Daleel Home Care (fictional)
 - Version: v1, 2026-12-06
 - Author: `graphic-designer`
 - Status: in review
-- Built from: `creative-brief` v1, `paid-media-plan` v1, `copy-deliverable` v1
-- Sign-off: `creative-director`, pending
+- Built from: `creative-brief` v1, `creative-direction` v1,
+  `brand-guidelines` v1, `copy-deliverable` v1, `paid-media-plan` v1
+- Sign-off: `creative-director`, Not known: due 2026-12-08
 
-Job: remarketing display banners for air-conditioning servicing in
-Abu Dhabi and Al Ain; static and animated; Arabic and English. Goal:
-booked jobs at no more than AED 45 each. Demand peaks April to
-September; capacity limited, so the offer is "book this week".
+## Summary
 
-## Sizes (confirm against the live network spec before export)
+- Job: remarketing display banners for air-conditioning servicing in
+  Abu Dhabi and Al Ain, static and animated, Arabic and English. Goal:
+  booked jobs at no more than AED 45 each.
+- Message and action: AC service from AED 190, same-week booking; book
+  on WhatsApp.
+- Register: polished; the thumb-stop device is a number (45 C, then the
+  price) because the audience is price-aware home owners.
 
-300 x 250, 728 x 90, 160 x 600, 320 x 50, 300 x 600, plus responsive
-assets 1200 x 628, 1200 x 1200 and logos 1200 x 300 and 1200 x 1200
-[S62]. Weight target per image ad: 150 KB or less; animated GIF up to
-30 s, slower than 5 FPS [S61]. Targets for this set: GIF at most 15 s,
-under 150 KB.
+## Assets
 
-## Tokens
+| Asset id | File name | Media type | Ratio, size |
+|----------|-----------|------------|-------------|
+| D1 | dal_c0420_img_300x250_en_v1.gif | image | 300x250 |
+| D1 | dal_c0420_img_728x90_en_v1.gif | image | 728x90 |
+| D1 | dal_c0420_img_160x600_en_v1.gif | image | 160x600 |
+| D1 | dal_c0420_img_320x50_en_v1.gif | image | 320x50 |
 
-colour.navy.900 #0B3C5D; colour.sky.100 #E6F3FA; colour.amber.500
-#F5A623; colour.ink #14202B; Inter 700 and 400; Arabic Cairo 700 and
-400 (open licence) [S25]. Borders 1 px #C9D6DF.
+The same four exist with `_ar_`. An end-card PNG per size is the static
+fallback.
+- Format and weight: GIF, 8 seconds, played once; each under the
+  network image cap in `platform-specs` (display banners) with a margin
+  of about a third [judgment]; encoded with gifski.
+- Languages: English and Arabic.
+- Alt text: not applicable in the ad tool; the English line is "Daleel
+  Home Care: AC service from AED 190, book on WhatsApp", the Arabic line
+  "دليل للصيانة المنزلية: صيانة المكيّف من 190 درهماً، احجز عبر واتساب".
 
-## Master 300 x 250 (English)
+## Variation matrix
 
-- Frame 1 (0 to 2.5 s): navy background. Headline Inter 700 26/30 in
-  white at x = 16, y = 24, width 268: "Is your AC ready for 45 C?" Image:
-  technician 148 x 148 at bottom right, background removed, edge
-  checked on navy.
-- Frame 2 (2.5 to 5 s): "AC service from AED 190" headline 30/34 white
-  with "AED 190" in amber; sub 14 px: "Same-week booking in Abu Dhabi and
-  Al Ain".
-- Frame 3 (5 to 8 s, hold): end card. Logo 96 px wide top-left. Button
-  amber 268 x 44, text "Book on WhatsApp" Inter 700 18 in ink on
-  amber (contrast 8.2:1 [S1]). Phone number below at 16 px.
-- Loop: play once and stop on frame 3. Total 8 s, well under the 15 s
-  target [S61].
-- Static fallback: frame 3.
+Not applicable: one concept across sizes; no test in this set.
 
-## 728 x 90
+## Design specification
 
-Single row: logo 72 px, headline "AC service from AED 190" Inter 700 24
-white, button amber 150 x 40 "Book now". Animation: headline and
-button swap once; hold. Only one line of text; no image.
+- Canvas and grid: 300 x 250 master, 16 px margin; each aspect group has
+  its own master.
+- Type, English: Inter 700 26/30 headline, 14 px support, 18 px button
+  label. Arabic: Cairo 700, set 12% larger.
+- Colour: navy #0B3C5D, sky #E6F3FA, amber #F5A623, ink #14202B, white.
+  Pairs: white on navy = 11.5:1; amber on navy = 5.7:1; ink on amber
+  button = 8.2:1.
+- Imagery: technician photo 148 x 148, background removed, edges checked
+  on navy; the Arabic banners use a different photograph facing left
+  because the van carries Latin text.
+- Spacing and motion: frame 1, 0 to 2.5 s, "Is your AC ready for 45 C?";
+  frame 2, 2.5 to 5 s, "AC service from AED 190"; frame 3, 5 to 8 s,
+  end card with logo, amber button 268 x 44, phone number 16 px; no flash.
+- Arabic: headline "هل مكيّفك جاهز لدرجة 45؟" (Is your AC ready for 45
+  degrees?); price line "صيانة المكيّف من 190 د.إ"; button "احجز عبر
+  واتساب" (Book via WhatsApp); phone number a left-to-right run.
+- 728 x 90 is one line with logo and button; 160 x 600 stacks logo,
+  headline, photo, price, button; 320 x 50 shows logo, price, button.
 
-## 160 x 600
+## Rights
 
-Stacked: logo, headline in three lines at 26/30, technician 140 x 200
-crop, price in amber at 36, button at bottom 136 x 44.
+- Technician photo: client shoot, consent form for the technician on
+  file. Fonts: open licence [S25]. No stock, no AI output.
 
-## 320 x 50
+## Checks
 
-Logo 48 px, text "AC service AED 190" 16 bold, button 88 x 32 "Book".
-Text height checked at 100%.
+- Pre-handoff checklist: passed; all sizes read at actual pixels, no
+  flash, motion ends at 8 s.
+- Claims cleared: claims log v1 of the `copy-deliverable` covers "from
+  AED 190" and "same-week booking"; the design adds none.
+- Spec pages read: network display specs read 2026-12-06 from the
+  `platform-specs` display banners file; its source page URL and date
+  are recorded there.
 
-## Arabic set
+## Changelog
 
-- Face Cairo 700. Right aligned. Headline: "هل مكيّفك جاهز لدرجة 45؟"
-  (Is your AC ready for 45 degrees?). Price: "صيانة المكيّف من 190 د.إ"
-  (AC service from 190 AED). Button: "احجز عبر واتساب" (Book via
-  WhatsApp). Arabic type set 12% larger; each banner re-composed. The
-  technician image faces left in Arabic banners, a different
-  photograph, not a flip, because the van carries Latin text.
-- Phone number remains a left-to-right run with country code.
-
-## Export and weight
-
-- GIFs encoded with gifski, `--quality 80`, then size-checked against
-  150 KB [S57] [S61]. If over, reduce frames or colours.
-- End card also exported as PNG under 100 KB.
-- Names: `dal_c0420_img_300x250_en_v1.gif` (Arabic: `..._ar_v1.gif`).
-
-## Quality gate results
-
-All sizes read at actual pixels; flash count zero; motion ends at 8 s;
-alt text not applicable in the ad tool but supplied in the manifest.
+- v1, 2026-12-06: first version, requested by the Creative Director.
 
 ## Open items
 
 | Item | Owner | Due |
 |------|-------|-----|
-| Offer and same-week promise fit capacity | Mariam | before upload |
-| Re-read the network spec; log URL, date | `graphic-designer` | upload |
+| Offer and same-week promise fit capacity | Mariam, dispatch | 2026-12-08 |
+| Re-read the network spec at upload | `ppc-specialist` | 2026-12-10 |
 
 ## Hand-off
 
 | To | What they do next | By |
 |----|-------------------|----|
-| PPC Specialist | Upload set; stop under its own rule at capacity | sign-off |
+| `ppc-specialist` | Upload; stop under its own rule at capacity | 2026-12-10 |

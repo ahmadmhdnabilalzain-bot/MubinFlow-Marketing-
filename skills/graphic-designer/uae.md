@@ -47,9 +47,10 @@ changes in the designer's craft.
   opened for this pack does not address the point, so no rule is
   cited [unverified].
 - Modesty: keep dress, poses and skin exposure conservative and
-  consistent with the client's audience; swimwear, alcohol and
-  tobacco imagery are not for general UAE advertising (alcohol and
-  tobacco advertising are among the stated prohibitions [S42]).
+  consistent with the client's audience. Alcohol and tobacco advertising
+  are prohibited by the advertising standards [S42]; the law is in
+  [compliance](../compliance/SKILL.md). Avoiding swimwear in general
+  advertising is the agency's own taste rule, not law [judgment].
 - Gender and family representation: show real UAE households (Emirati
   and expatriate): national dress where relevant, accurate. Avoid
   stereotypes (everyone in kandura, desert everywhere).

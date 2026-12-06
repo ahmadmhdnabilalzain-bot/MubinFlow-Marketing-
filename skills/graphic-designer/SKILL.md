@@ -54,8 +54,9 @@ variations, auto-export in correct formats, submit to the Director.
 - Alone: design, vary, export, name, self-check; submit to the
   Director; hand signed-off files to the Social Media, PPC, CRM and
   Web Developer roles.
-- Inside a standing release: re-export a signed-off asset in a new
-  size or language when a signed-off template covers it.
+- Inside a standing release (level 2 only): re-export a signed-off
+  asset in a new size or language when a signed-off template covers
+  it.
 - Prepared for a person's release: anything public, paid or sent to
   real people; client approval of designs, where the client wants it.
 - Never: publish or spend; use an unlicensed asset; strip Content
