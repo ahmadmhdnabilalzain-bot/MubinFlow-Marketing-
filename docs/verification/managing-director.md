@@ -8,7 +8,7 @@ ids; items not confirmed on an opened page carry `[unverified]`.
 
 - Router `SKILL.md`; 11 playbooks; 12 frameworks; 2 templates
   (`proposal`, `agency-scorecard`); 3 worked examples on fixture
-  clients; 3 checklists; `uae.md`; `tools.md`; `sources.md` (37
+  clients; 3 checklists; `uae.md`; `tools.md`; `sources.md` (60
   sources).
 - Evals in `evals/managing-director/`: 10 scenarios and a rubric.
 
@@ -51,7 +51,11 @@ ids; items not confirmed on an opened page carry `[unverified]`.
 
 - `node tools/validate-pack.mjs skills/managing-director`: PASS
   (deferred links to shared packs not yet merged).
-- `node tools/check-lines.mjs`: see the final report.
+- `node tools/check-lines.mjs`: PASS.
+- The one `length` failure on `sources.md` (60 sources) is expected.
+- Second pass: VAT thresholds, filing period, Small Business Relief,
+  e-invoicing dates, Google Partner requirements, federal supplier
+  documents and the Promethean margins were re-opened and match.
 
 ## What remains
 
