@@ -1,6 +1,6 @@
 // pnpm --filter @payroll/marketing-studio scene <folder> --mode
 //   stills|draft|final --out <folder> [--times 0,1.5] [--fps 60]
-//   [--samples 4] [--workers 3]
+//   [--samples 4|auto] [--workers 3]
 import { parseArgs } from 'node:util';
 import { renderScene } from './job';
 import type { SceneMode } from './types';
@@ -15,7 +15,7 @@ async function main(): Promise<void> {
   const [folder] = positionals;
   if (!folder || !values.out || !MODES.includes(values.mode ?? '')) {
     console.error('usage: scene <folder> --mode stills|draft|final '
-      + '--out <folder> [--times 0,1.5] [--fps 30|60] [--samples n]');
+      + '--out <folder> [--times 0,1.5] [--fps 30|60] [--samples n|auto]');
     process.exit(2);
   }
   const fps = Number(values.fps);
@@ -23,7 +23,8 @@ async function main(): Promise<void> {
     mode: values.mode as SceneMode,
     ...(values.times ? { times: values.times.split(',').map(Number) } : {}),
     ...(fps === 30 || fps === 60 ? { fps } : {}),
-    ...(values.samples ? { samples: Number(values.samples) } : {}),
+    ...(values.samples ? { samples: values.samples === 'auto' ? 'auto'
+      : Number(values.samples) } : {}),
     ...(values.workers ? { workers: Number(values.workers) } : {}) });
   console.log(JSON.stringify(r, null, 2));
   process.exit(r.ok ? 0 : 1);

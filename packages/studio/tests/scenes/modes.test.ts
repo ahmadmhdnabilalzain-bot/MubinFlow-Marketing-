@@ -99,6 +99,22 @@ d('sound a scene brings is mixed and measured', () => {
     expect(a).toBe('aac');
   }, 90000);
 
+  it('window.buildAudio(ctx) is rendered once and mixed', async () => {
+    const html = page('window.seek=t=>{};window.buildAudio=async c=>{'
+      + 'const o=c.createOscillator();o.frequency.value=330;'
+      + 'const g=c.createGain();g.gain.value=0.3;o.connect(g);'
+      + 'g.connect(c.destination);o.start(0);o.stop(1)}');
+    const out = tmp();
+    const r = await renderScene({ folder: scene({ 'index.html': html }),
+      mode: 'draft', out, workers: 1 });
+    expect(r.refusals).toEqual([]);
+    expect(r.measures?.loudness?.integrated).toBeLessThan(-5);
+    const a = execFileSync('ffprobe', ['-v', 'error', '-select_streams',
+      'a:0', '-show_entries', 'stream=codec_name', '-of', 'csv=p=0',
+      path.join(out, 'draft.mp4')]).toString().trim();
+    expect(a).toBe('aac');
+  }, 90000);
+
   it('a cue file outside the folder is refused', async () => {
     const r = await renderScene({ folder: scene({ 'index.html': BAR,
       'cues.json': JSON.stringify({ cues: [{ file: '../x.wav', at: 0 }] }) }),

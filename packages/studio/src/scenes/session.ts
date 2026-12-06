@@ -17,9 +17,11 @@ const ARGS = ['--no-sandbox', '--font-render-hinting=none',
   '--ignore-gpu-blocklist'];
 
 /** Runs inside the page: the seek of the contract. */
-const SEEK = async (t: number): Promise<number> => {
-  const w = window as unknown as { seek: (t: number) => unknown };
-  await w.seek(t);
+const SEEK = async ([t, meta]: readonly [number, FrameMeta | null])
+  : Promise<number> => {
+  const w = window as unknown as {
+    seek: (t: number, m?: FrameMeta) => unknown };
+  await w.seek(t, meta ?? undefined);
   void document.body.offsetHeight;
   await document.fonts.ready;
   let paused = 0;
@@ -30,6 +32,17 @@ const SEEK = async (t: number): Promise<number> => {
     () => requestAnimationFrame(() => r())));
   return paused;
 };
+
+/** Second argument of seek, for scenes that hold things per frame:
+ * a counter can read its number at `frameTime`, whatever sub-frame
+ * `t` is. A scene that ignores it still follows the contract. */
+export interface FrameMeta {
+  frame: number;
+  frameTime: number;
+  sub: number;
+  subs: number;
+  fps: number;
+}
 
 export interface PageState {
   page: Page;
@@ -44,8 +57,8 @@ export interface Session {
   errors: { message: string; at: number }[];
   /** Web Animations found running and paused, over the session. */
   paused: number;
-  seek(p: PageState, t: number): Promise<void>;
-  shot(p: PageState, t: number): Promise<Buffer>;
+  seek(p: PageState, t: number, m?: FrameMeta): Promise<void>;
+  shot(p: PageState, t: number, m?: FrameMeta): Promise<Buffer>;
   close(): Promise<void>;
 }
 
@@ -82,7 +95,7 @@ class Live implements Session {
     private limits: SceneLimits,
   ) {}
 
-  async seek(p: PageState, t: number): Promise<void> {
+  async seek(p: PageState, t: number, m?: FrameMeta): Promise<void> {
     p.at = t;
     let timer: NodeJS.Timeout | undefined;
     const slow = new Promise<never>((_, rej) => {
@@ -91,7 +104,8 @@ class Live implements Session {
         at: t })), this.limits.seekMs);
     });
     try {
-      this.paused += await Promise.race([p.page.evaluate(SEEK, t), slow]);
+      const run = p.page.evaluate(SEEK, [t, m ?? null] as const);
+      this.paused += await Promise.race([run, slow]);
     } catch (e) {
       if (e instanceof SceneFault) throw e;
       const m = first(e instanceof Error ? e.message : String(e));
@@ -105,8 +119,8 @@ class Live implements Session {
     }
   }
 
-  async shot(p: PageState, t: number): Promise<Buffer> {
-    await this.seek(p, t);
+  async shot(p: PageState, t: number, m?: FrameMeta): Promise<Buffer> {
+    await this.seek(p, t, m);
     return p.page.screenshot({ type: 'png' });
   }
 

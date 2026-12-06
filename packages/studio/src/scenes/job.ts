@@ -14,6 +14,7 @@ import { scanJumps } from './jumps';
 import { checkFolder, checkSpec, limitsOf } from './limits';
 import { inkTimes, planFor, scaleFor, stillTimes, type Plan } from './plan';
 import { openSession, type Session } from './session';
+import { pageAudio } from './page-audio';
 import { loadSound } from './sound';
 import type { SceneMeasures, SceneOptions, SceneRefusal, SceneResult }
   from './types';
@@ -70,9 +71,15 @@ async function film(
 }
 
 async function addSound(
-  file: string, root: string, plan: Plan, seconds: number, work: string,
+  s: Session, file: string, o: SceneOptions, plan: Plan, work: string,
+  limitMs: number,
 ): Promise<{ loud: SceneMeasures['loudness']; unsounded: string[] }> {
-  const snd = await loadSound(root, plan.fps, seconds, work);
+  const seconds = s.video.duration;
+  const pageWav = path.join(work, 'page-audio.wav');
+  const made = await pageAudio(s.pages[0] as Session['pages'][0], seconds,
+    pageWav, limitMs);
+  const snd = await loadSound(o.folder, plan.fps, seconds, work,
+    made ? pageWav : null);
   if (!snd.prepared) return { loud: null, unsounded: snd.unsounded };
   const wav = path.join(work, 'mix.wav');
   if (!(await mixAudio(snd.prepared, wav))) {
@@ -96,6 +103,8 @@ interface Done {
 interface Clock {
   start: number;
   check: number;
+  /** Time the page's own soundtrack may take to render. */
+  audioMs: number;
 }
 
 const timings = (c: Clock, cap: number, enc: number, n: number) => ({
@@ -125,7 +134,7 @@ async function produceFilm(
   const file = await film(s, plan, out, work,
     o.mode === 'draft' ? 'draft' : 'final');
   const t2 = Date.now();
-  const sound = await addSound(file, o.folder, plan, s.video.duration, work);
+  const sound = await addSound(s, file, o, plan, work, c.audioMs);
   const info = await probe(file);
   const jumps = await scanJumps(file, plan.fps);
   return { files: [rel(out, file)], unsounded: sound.unsounded,
@@ -154,7 +163,8 @@ export async function renderScene(o: SceneOptions): Promise<SceneResult> {
     res.refusals.push(...checkSpec(s.video, plan.fps, limits));
     if (res.refusals.length) return res;
     await checks(s, o);
-    const c = { start, check: (Date.now() - start) / 1000 };
+    const c = { start, check: (Date.now() - start) / 1000,
+      audioMs: limits.seekMs * 8 };
     const given = { ...o, folder };
     const done = o.mode === 'stills'
       ? await produceStills(s, given, plan, out, c)

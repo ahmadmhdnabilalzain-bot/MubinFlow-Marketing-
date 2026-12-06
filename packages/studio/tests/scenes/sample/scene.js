@@ -28,12 +28,14 @@ function word(el, start, t) {
   el.style.transform = `translateY(${(1 - p) * 28}px)`;
 }
 
-window.seek = function (t) {
+window.seek = function (t, meta) {
   en.forEach((el, i) => word(el, enAt[i], t));
   ar.forEach((el, i) => word(el, arAt[i], t));
   document.getElementById('titles').style.opacity =
     String(1 - K.seg(t, 1.5, 1.9));
-  const n = Math.round(126 * K.ease(K.seg(t, 0.2, 2.4)));
+  // A number is read at the frame time, never blurred across digits.
+  const ct = meta ? meta.frameTime : t;
+  const n = Math.round(126 * K.ease(K.seg(ct, 0.2, 2.4)));
   document.getElementById('count').textContent = String(n);
   const c = K.spring(t - 2.4, 15, 0.5);
   const card = document.getElementById('card');

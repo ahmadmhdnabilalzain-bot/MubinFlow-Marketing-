@@ -30,8 +30,11 @@ export interface SceneOptions {
   times?: number[];
   /** Final: 30 or 60; the page's own fps is the default. */
   fps?: 30 | 60;
-  /** Sub-frames per frame in final (default 4). */
-  samples?: number;
+  /** Sub-frames per frame in final: a number (default 4), or 'auto':
+   * four, and more where the picture moves far (see capture.ts). */
+  samples?: number | 'auto';
+  /** Most sub-frames 'auto' may use (default 24). */
+  maxSamples?: number;
   /** Shutter as a share of the frame interval (default 0.5). */
   shutter?: number;
   /** Parallel pages (default 3). */

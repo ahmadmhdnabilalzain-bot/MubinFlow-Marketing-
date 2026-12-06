@@ -71,6 +71,7 @@ function source(id: string, file: string): SourceInfo {
 /** The files and cues of a scene, as the mixer of audio.ts reads them. */
 export async function loadSound(
   root: string, fps: number, seconds: number, work: string,
+  pageWav: string | null = null,
 ): Promise<SceneSound> {
   const raws = readCues(root);
   const wav = path.join(root, 'audio.wav');
@@ -85,6 +86,10 @@ export async function loadSound(
   if (fs.existsSync(wav)) {
     cues.push(toCue({ id: 'wav', role: 'bed', at: 0 }, 0, fps));
     sources['f-wav'] = source('f-wav', inside(root, 'audio.wav'));
+  }
+  if (pageWav) {
+    cues.push(toCue({ id: 'page', role: 'bed', at: 0 }, 0, fps));
+    sources['f-page'] = source('f-page', pageWav);
   }
   files.forEach((c, i) => {
     const cue = toCue(c, i, fps);

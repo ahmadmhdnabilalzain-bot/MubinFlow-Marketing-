@@ -28,11 +28,13 @@ export function planFor(
 ): Plan {
   const fps = fpsFor(o.mode, o, v);
   const final = o.mode === 'final';
-  const samples = final ? Math.max(1, Math.round(o.samples ?? 4)) : 1;
+  const asked = o.samples ?? 4;
+  const samples = !final ? 1 : asked === 'auto' ? 'auto'
+    : Math.max(1, Math.round(asked));
   return { scale: scaleFor(o.mode), fps,
     frames: Math.max(1, Math.round(v.duration * fps)),
-    capture: { fps, samples, shutter: o.shutter ?? 0.5, size: null,
-      seconds: v.duration, deadline },
+    capture: { fps, samples, maxSamples: o.maxSamples ?? 24,
+      shutter: o.shutter ?? 0.5, seconds: v.duration, deadline },
     encode: { fps, chunkFrames: o.chunkFrames ?? 600,
       crf: final ? 16 : 22, preset: final ? 'medium' : 'veryfast' } };
 }
