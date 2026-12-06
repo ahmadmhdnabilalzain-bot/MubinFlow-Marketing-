@@ -43,14 +43,18 @@ The block below is the whole structure; an example repeats its headings.
 - One row per send, with the best and worst and the reason.
 
 ## WhatsApp and SMS
-- WhatsApp: delivered, replies, orders or bookings, opt-outs, quality
-  rating, messaging tier, spend (AED) and the rate card date.
-- SMS: the same fields, or "Not applicable:" and why.
+- WhatsApp: sent, delivered, replies, orders or bookings, opt-outs,
+  quality rating, messaging tier, spend (AED) and the rate card date.
+- Refusal rate: per cent of cash-on-delivery orders refused at the door,
+  before and after confirmation, or "Not applicable:" and why.
+- SMS: the same fields as WhatsApp, or "Not applicable:" and why.
 
 ## CRM and pipeline
-- Leads by source, first-touch time against the rule, qualified rate,
-  win rate by source, stale deals, duplicate rate, unknown-source share;
-  or "Not applicable:" and why when there is no lead stage.
+- Data quality, every client: duplicate rate and unknown-source share
+  (per cent).
+- Lead stage, lead-stage clients only: leads by source, first-touch time
+  against the rule, qualified rate, win rate by source, stale deals; or
+  "Not applicable:" and why when there is no lead stage.
 - Reconciliation: one line per source: platform against store or CRM,
   the gap (per cent) and its usual gap.
 - Flags: any figure outside its usual range and the action.
