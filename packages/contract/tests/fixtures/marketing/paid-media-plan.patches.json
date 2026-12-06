@@ -1,0 +1,272 @@
+[
+  {
+    "path": "body.objectiveAndBreakEven.goal",
+    "example": {
+      "$lines": [
+        "from 55 to 95 consultations a month by 2027-06-30 at no more",
+        "than AED 260"
+      ]
+    },
+    "fixture": {
+      "$lines": [
+        "number 95, date, stage; the 55 and the AED 260 cap are left",
+        "out of this field"
+      ]
+    },
+    "why": {
+      "$lines": [
+        "the template line joins the number, the date and the stage;",
+        "the 55 and the cap have no field here (the cap is in targets)"
+      ]
+    }
+  },
+  {
+    "path": "body.objectiveAndBreakEven.breakEven.cost",
+    "example": "AED 752 per new patient",
+    "fixture": "752.00",
+    "why": "typed as Money; 'per-buyer basis' wording left in return"
+  },
+  {
+    "path": "body.objectiveAndBreakEven.targets.costPerStage",
+    "example": "AED 260 per booked consultation; AED 361 per attended visit",
+    "fixture": "two rows",
+    "why": "restructured into a table"
+  },
+  {
+    "path": "body.objectiveAndBreakEven.goalAgainstBudget.resultsNeeded",
+    "example": "AED 25,000 at AED 260 buys 96 bookings a month",
+    "fixture": {
+      "value": 96,
+      "unit": "count"
+    },
+    "why": {
+      "$lines": [
+        "the example gives the bookings the budget buys; the plainest",
+        "value for results needed"
+      ]
+    }
+  },
+  {
+    "path": "body.platformChoice.platforms.role",
+    "example": null,
+    "fixture": "search; social",
+    "why": "the example gives no role; the plainest word for each platform"
+  },
+  {
+    "path": "body.platformChoice.platforms.amount",
+    "example": "AED 15,000 and AED 8,750",
+    "fixture": null,
+    "why": "the template has no field for the amount"
+  },
+  {
+    "path": "body.platformChoice.platforms.reserve",
+    "example": "Reserve for tests 5% (AED 1,250) [judgment]",
+    "fixture": null,
+    "why": "not a platform; the reserve is in budgetAndPacing.testReserve"
+  },
+  {
+    "path": "body.structure.0",
+    "example": "brand campaign, no expected conversions",
+    "fixture": "expectedConversions notKnown",
+    "why": "the example gives none"
+  },
+  {
+    "path": "body.structure.1",
+    "example": {
+      "$lines": [
+        "laser-hair: separate English and Arabic campaigns, AED 220 a",
+        "day each"
+      ]
+    },
+    "fixture": "two rows, English and Arabic",
+    "why": "one line joined two campaigns"
+  },
+  {
+    "path": "body.structure.bidStrategy",
+    "example": null,
+    "fixture": "not stated on rows 2 to 5",
+    "why": "the example gives a bid strategy only for the brand campaign"
+  },
+  {
+    "path": "body.structure.3",
+    "example": "acne-pigment: as above; AED 180 a day",
+    "fixture": "one row, English and Arabic; expectedConversions notKnown",
+    "why": {
+      "$lines": [
+        "'as above' is read as the laser-hair settings; the conversions",
+        "are not stated"
+      ]
+    }
+  },
+  {
+    "path": "body.structure.4.dailyBudget",
+    "example": null,
+    "fixture": "185.00",
+    "why": {
+      "$lines": [
+        "the example gives none; the day's AED 820 less 15, 220, 220",
+        "and 180"
+      ]
+    }
+  },
+  {
+    "path": "body.structure.injectables",
+    "example": "Injectables Search: held until the approval covers them",
+    "fixture": null,
+    "why": "not a campaign yet; the template has no field for it"
+  },
+  {
+    "path": "body.structure.4.expectedConversions",
+    "example": "each sized to reach the learning volume or merged",
+    "fixture": {
+      "notKnown": "each ad set sized to reach the learning volume or merged"
+    },
+    "why": "the example gives no figure"
+  },
+  {
+    "path": "body.audiences.prospecting",
+    "example": "Search by keyword; Meta broad",
+    "fixture": "two rows without size",
+    "why": "restructured; size only where the platform says"
+  },
+  {
+    "path": "body.audiences.retargeting",
+    "example": "site visitors and Instagram engagers, 30 days",
+    "fixture": "one row",
+    "why": "restructured"
+  },
+  {
+    "path": "body.creativeAndOffer.callToAction",
+    "example": "booked by phone or WhatsApp",
+    "fixture": "book by phone or WhatsApp",
+    "why": "the example joins the offer and the call to action"
+  },
+  {
+    "path": "body.creativeAndOffer.adLanguages",
+    "example": "Arabic and English in the plan elsewhere",
+    "fixture": [
+      "en",
+      "ar"
+    ],
+    "why": {
+      "$lines": [
+        "the example does not say the language of each ad in this",
+        "section"
+      ]
+    }
+  },
+  {
+    "path": "body.creativeAndOffer.claimsNeedingApproval",
+    "example": "every medical claim; Dr Reem approves each one in writing",
+    "fixture": "claims and approvedBy split",
+    "why": "the template line joins the claims and who gives approval"
+  },
+  {
+    "path": "body.budgetAndPacing.seasonalShape",
+    "example": "Ramadan, Eid, summer",
+    "fixture": "three rows",
+    "why": "restructured; Eid and summer give no shape (not stated)"
+  },
+  {
+    "path": "body.forecast.scenarios.spend",
+    "example": null,
+    "fixture": "24990.00; 24985.00; 24960.00",
+    "why": "the example gives no spend; results times cost"
+  },
+  {
+    "path": "body.forecast.scenarios.clicks",
+    "example": null,
+    "fixture": {
+      "notKnown": "not in the example"
+    },
+    "why": "no clicks in the example"
+  },
+  {
+    "path": "body.forecast.scenarios.return",
+    "example": null,
+    "fixture": {
+      "notKnown": "not in the example"
+    },
+    "why": "no return in the example"
+  },
+  {
+    "path": "body.forecast.scenarios.lowNote",
+    "example": "30% worse conversion",
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.forecast.assumptions",
+    "example": {
+      "$lines": [
+        "click-to-booking 8% on Search and 3% on Meta [judgment];",
+        "months 1 and 2 are learning"
+      ]
+    },
+    "fixture": "three rows",
+    "why": "restructured; the learning basis is 'learning period'"
+  },
+  {
+    "path": "body.forecast.baseNote",
+    "example": {
+      "$lines": [
+        "Base sits just over the cap, so the plan asks that the cap",
+        "hold as an average"
+      ]
+    },
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.trackingAndAttribution.todayNote",
+    "example": "Today the site counts page views only",
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.trackingAndAttribution.primaryActions",
+    "example": null,
+    "fixture": "booking-form event",
+    "why": "the example does not name the primary action"
+  },
+  {
+    "path": "body.trackingAndAttribution.items",
+    "example": "Owner marketing-analyst with web-developer; test by 2027-01-10",
+    "fixture": "one item",
+    "why": {
+      "$lines": [
+        "the example gives one owner and date for all; web-developer is",
+        "left out"
+      ]
+    }
+  },
+  {
+    "path": "body.policyAndApprovals.permit",
+    "example": "approval number not shown; Faisal supplies it",
+    "fixture": "permit with notKnown number",
+    "why": "restructured"
+  },
+  {
+    "path": "body.guardrails.releaseAbove",
+    "example": "once per learning period; above that, a person's release",
+    "fixture": "a person's release",
+    "why": "the once-per-period rule has no field"
+  },
+  {
+    "path": "body.testPlan.experimentPlan",
+    "example": "experiment-plan to come from cro-specialist (row 1)",
+    "fixture": "notKnown",
+    "why": "the example gives no experiment-plan id"
+  },
+  {
+    "path": "body.reportingRhythm",
+    "example": {
+      "$lines": [
+        "Weekly note to the account manager; monthly paid-report by the",
+        "fifth working day"
+      ]
+    },
+    "fixture": "two rows",
+    "why": "restructured; the second row names no recipient (not stated)"
+  }
+]

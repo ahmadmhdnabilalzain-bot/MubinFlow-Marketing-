@@ -1,0 +1,484 @@
+{
+  "_from": "skills/crm-email-specialist/examples/tharwa-nurture-scoring.md",
+  "envelope": {
+    "artifact": "lifecycle-map",
+    "client": "Tharwa Advisory",
+    "version": 1,
+    "date": "2026-12-14",
+    "author": "crm-email-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "marketing-strategy",
+        "version": 2
+      },
+      {
+        "artifact": "measurement-plan",
+        "version": 2
+      },
+      {
+        "artifact": "access-checklist",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "performance-lead",
+      "date": "2026-12-16"
+    },
+    "release": {
+      "by": "Hessa (managing partner)",
+      "date": "2026-12-18",
+      "level": 1,
+      "standingRelease": "T2 and T3"
+    },
+    "openItems": [
+      {
+        "item": "Tax content goes stale: dated items, monthly check",
+        "owner": {
+          "person": "Hessa"
+        }
+      },
+      {
+        "item": "Referral leads route to Hessa, no email nurture",
+        "owner": {
+          "person": "Arjun"
+        },
+        "due": "2026-12-21"
+      },
+      {
+        "item": "Count clickers of the 1,900",
+        "owner": "crm-email-specialist",
+        "due": "2027-01-15"
+      },
+      {
+        "item": "Weights review on won and lost data",
+        "owner": "crm-email-specialist",
+        "due": "2027-03-15"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "copywriter",
+        "next": "Write T1 and T3 with dated rule items",
+        "by": "2026-12-23"
+      },
+      {
+        "to": "graphic-designer",
+        "next": "Design the email shell and calendar page",
+        "by": "2026-12-23"
+      },
+      {
+        "to": "marketing-analyst",
+        "next": "Wire events and the booked-call event",
+        "by": "2026-12-21"
+      }
+    ]
+  },
+  "body": {
+    "scope": {
+      "businessModel": "b2b",
+      "goal": {
+        "number": {
+          "value": 25,
+          "unit": "qualified leads a month"
+        },
+        "definition": {
+          "$lines": [
+            "a company with at least AED 3 million turnover that has",
+            "booked a discovery call, at no more than AED 900 each"
+          ]
+        }
+      },
+      "sendableList": {
+        "count": 0,
+        "definition": {
+          "$lines": [
+            "1,900 contacts sit in HubSpot, never emailed, with no",
+            "consent proof beyond the original enquiry. The",
+            "re-permission flow below builds the sendable list."
+          ]
+        },
+        "countedOn": "2026-12-14"
+      },
+      "today": "five-page site, referrals bring most business, no email"
+    },
+    "stages": [
+      {
+        "stage": "Subscriber",
+        "entry": "consented sign-up",
+        "exit": "form or reply",
+        "size": 0,
+        "owner": "crm-email-specialist"
+      },
+      {
+        "stage": "Lead",
+        "entry": "enquiry or download",
+        "exit": "meeting booked, or 90 days",
+        "size": 1900,
+        "owner": "crm-email-specialist"
+      },
+      {
+        "stage": "Marketing-qualified",
+        "entry": "fit B+, engagement 2+",
+        "exit": "booked, or 60 days",
+        "size": 0,
+        "owner": "crm-email-specialist"
+      },
+      {
+        "stage": "Discovery held",
+        "entry": "call took place",
+        "exit": "proposal sent",
+        "size": 0,
+        "owner": {
+          "person": "Arjun"
+        }
+      },
+      {
+        "stage": "Proposal",
+        "entry": "proposal sent",
+        "exit": "won or lost",
+        "size": 0,
+        "owner": {
+          "person": "Arjun"
+        }
+      },
+      {
+        "stage": "Customer",
+        "entry": "engagement signed",
+        "exit": "engagement ends",
+        "size": 0,
+        "owner": {
+          "person": "Arjun"
+        }
+      },
+      {
+        "stage": "Renewal",
+        "entry": "60 days before end",
+        "exit": "renewed or ended",
+        "size": 0,
+        "owner": {
+          "person": "Arjun"
+        }
+      }
+    ],
+    "flows": {
+      "flows": [
+        {
+          "flow": "T1 Re-permission",
+          "trigger": "list upload",
+          "steps": "2 emails, 7 days",
+          "goal": "one click to stay"
+        },
+        {
+          "flow": "T2 Lead response",
+          "trigger": "form or WhatsApp enquiry",
+          "steps": "reply, alert",
+          "goal": "call in 5 min"
+        },
+        {
+          "flow": "T3 Calendar nurture",
+          "trigger": "calendar download",
+          "steps": "5 emails, 21 days",
+          "goal": "meeting booked"
+        },
+        {
+          "flow": "T4 Proposal follow-up",
+          "trigger": "proposal sent",
+          "steps": "person-led, 1 summary",
+          "goal": "decision"
+        },
+        {
+          "flow": "T5 Onboarding",
+          "trigger": "engagement signed",
+          "steps": "4 emails, 30 days",
+          "goal": "first filing"
+        },
+        {
+          "flow": "T6 Renewal",
+          "trigger": "60 days before end",
+          "steps": "3 emails and a call",
+          "goal": "renewal"
+        }
+      ],
+      "suppressionAndPriority": {
+        "$lines": [
+          "T2 over T3 over T1; referral-source leads go to Hessa and",
+          "receive no nurture; clients leave T1 and T3."
+        ]
+      },
+      "releaseGate": {
+        "threshold": {
+          "value": 300,
+          "unit": "count"
+        },
+        "releaser": {
+          "person": "Hessa"
+        },
+        "review": "after a content accuracy read, whatever the flow"
+      },
+      "standingRelease": {
+        "flows": "T2 and T3",
+        "audience": "enquiries and downloads",
+        "hours": "08:00 to 18:00 Gulf time",
+        "frequencyCap": "2 emails a week",
+        "stopRules": "one complaint",
+        "owner": {
+          "person": "Hessa"
+        },
+        "endDate": "2027-03-18"
+      },
+      "backFill": {
+        "enter": "the 1,900 enter T1 only",
+        "batch": {
+          "value": 400,
+          "unit": "contacts a week"
+        }
+      }
+    },
+    "timingAndFrequency": {
+      "delays": [
+        {
+          "flow": "T1",
+          "delays": "day 0 and day 7"
+        },
+        {
+          "flow": "T3",
+          "delays": {
+            "$lines": [
+              "instant, day 2, day 5, day 9, day 14, day 21 (the last",
+              "is the invitation to talk)"
+            ]
+          }
+        },
+        {
+          "flow": "T6",
+          "delays": "at 60, 30 and 7 days before end, then a call at 30 days"
+        }
+      ],
+      "sendHours": [
+        {
+          "channel": "email",
+          "window": "08:00 to 18:00 Gulf time, Monday to Friday"
+        }
+      ],
+      "frequencyCap": {
+        "value": 2,
+        "unit": "emails a week per contact"
+      },
+      "calendar": {
+        "$lines": [
+          "tax deadlines set the hooks and every dated rule item",
+          "carries its date; Ramadan is forecast about 8 Feb 2027 (an",
+          "estimate): shorten copy and send mornings."
+        ]
+      }
+    },
+    "segments": [
+      {
+        "name": "Company size band",
+        "rule": "turnover band: under AED 3 million, 3 to 20, over 20",
+        "decision": "fit points",
+        "refresh": "monthly",
+        "minimumTestSize": 100
+      },
+      {
+        "name": "Role",
+        "rule": "owner, finance manager, other",
+        "decision": "the content branch",
+        "refresh": "on change",
+        "minimumTestSize": {
+          "notKnown": "not stated in the example"
+        }
+      },
+      {
+        "name": "Stage of company",
+        "rule": "new set-up or established",
+        "decision": "T3 content",
+        "refresh": "not stated",
+        "minimumTestSize": {
+          "notKnown": "not stated in the example"
+        }
+      },
+      {
+        "name": "Language",
+        "rule": "English or Arabic",
+        "decision": {
+          "$lines": [
+            "the version; owners who prefer Arabic get the Arabic",
+            "template"
+          ]
+        },
+        "refresh": "not stated",
+        "minimumTestSize": {
+          "notKnown": "not stated in the example"
+        }
+      }
+    ],
+    "leadScoring": {
+      "fit": {
+        "criteria": [
+          {
+            "criterion": "turnover at least AED 3 million",
+            "points": 10
+          },
+          {
+            "criterion": "UAE-registered company",
+            "points": 2
+          },
+          {
+            "criterion": "role owner, CFO or finance manager",
+            "points": 4
+          },
+          {
+            "criterion": "target sector",
+            "points": 4
+          }
+        ],
+        "total": 20
+      },
+      "engagement": {
+        "criteria": [
+          {
+            "criterion": "calendar download",
+            "points": 5
+          },
+          {
+            "criterion": "pricing page visit",
+            "points": 10
+          },
+          {
+            "criterion": "two page visits in 7 days",
+            "points": 5
+          },
+          {
+            "criterion": "email click",
+            "points": 3
+          },
+          {
+            "criterion": "reply",
+            "points": 20
+          },
+          {
+            "criterion": "meeting booked",
+            "points": 40
+          }
+        ],
+        "decay": "25 per cent lost after 30 days of silence"
+      },
+      "routing": {
+        "bands": [
+          {
+            "band": "A3, A2 and B3",
+            "action": "go to Arjun within 5 minutes"
+          },
+          {
+            "band": "A1 and B2",
+            "action": "go to T3"
+          },
+          {
+            "band": "C in any band",
+            "action": "nurture with no call"
+          }
+        ],
+        "owner": {
+          "person": "Arjun"
+        }
+      },
+      "firstTouch": {
+        "highIntent": {
+          "value": 5,
+          "unit": "minutes"
+        },
+        "others": {
+          "value": 30,
+          "unit": "minutes"
+        },
+        "outsideHours": "an automatic reply names the next contact time"
+      },
+      "review": {
+        "date": "2027-03-15",
+        "data": {
+          "$lines": [
+            "the 22 wins on file; weights are a starting guess until",
+            "then"
+          ]
+        }
+      }
+    },
+    "channelsAndConsent": {
+      "email": {
+        "optIn": {
+          "$lines": [
+            "by form and, for the 1,900, a recorded one-click",
+            "re-permission"
+          ]
+        },
+        "wordingVersion": "v1",
+        "record": "not stated",
+        "sender": "`hessa@tharwaadvisory.example`",
+        "hours": "08:00 to 18:00 Gulf time",
+        "cap": "2 emails a week",
+        "handOver": "one-click unsubscribe on every send"
+      },
+      "whatsapp": {
+        "optIn": "booking reminders only, opt-in at the booking form",
+        "wordingVersion": "not stated",
+        "record": "not stated",
+        "sender": "not stated",
+        "hours": "not stated",
+        "cap": "not stated",
+        "handOver": "Arjun takes every reply"
+      },
+      "sms": {
+        "notApplicable": "not used"
+      }
+    },
+    "dataAndTracking": {
+      "fields": [
+        "consent per channel",
+        "first-touch source and campaign",
+        "fit score",
+        "engagement score",
+        "stage",
+        "lost reason",
+        "turnover band"
+      ],
+      "leadSourceAndUtm": {
+        "source": "the platform name (`linkedin`, `google`, `klaviyo`)",
+        "medium": "`email` or `paid-social`",
+        "campaign": {
+          "$lines": [
+            "per the naming pattern, for example",
+            "`thw_uae_lgn_li_vat-filing_202701`"
+          ]
+        }
+      },
+      "events": [
+        {
+          "event": "calendar download",
+          "system": "HubSpot and the site"
+        },
+        {
+          "event": "pricing view",
+          "system": "HubSpot and the site"
+        },
+        {
+          "event": "booking confirmed",
+          "system": "HubSpot and the site"
+        },
+        {
+          "event": "proposal sent",
+          "system": "HubSpot and the site"
+        }
+      ],
+      "adFeedback": {
+        "$lines": [
+          "the booked discovery call goes to the ad platforms as the",
+          "qualified-lead event, owned by `ppc-specialist`, with",
+          "consent for advertising use confirmed first."
+        ]
+      }
+    }
+  }
+}

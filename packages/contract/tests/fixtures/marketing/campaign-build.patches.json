@@ -1,0 +1,226 @@
+[
+  {
+    "path": "body.accountSettings.platform",
+    "example": "Google Ads, Abu Dhabi account",
+    "fixture": "platform and accountName split",
+    "why": "the template line joins them"
+  },
+  {
+    "path": "body.accountSettings.trackingTemplate",
+    "example": "Auto-tagging on; UTM from the measurement pack's naming rules",
+    "fixture": "split into trackingTemplate and utmRules",
+    "why": "the template line joins them"
+  },
+  {
+    "path": "body.accountSettings.conversions",
+    "example": {
+      "$lines": [
+        "Calls of 60 seconds or more count; a WhatsApp click is a",
+        "secondary action; booked jobs are primary"
+      ]
+    },
+    "fixture": "three rows; calls primary false",
+    "why": {
+      "$lines": [
+        "restructured; the example does not flag the call as primary or",
+        "secondary"
+      ]
+    }
+  },
+  {
+    "path": "body.accountSettings.economics",
+    "example": "46% of leads become booked jobs ... AED 45 per booked job",
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.campaignTable.objective",
+    "example": null,
+    "fixture": "sales",
+    "why": "the example gives no objective; the campaign names carry 'sal'"
+  },
+  {
+    "path": "body.campaignTable.statusAtUpload",
+    "example": "paused at upload (first campaign only)",
+    "fixture": "paused for all",
+    "why": "the template requires paused at upload"
+  },
+  {
+    "path": "body.campaignTable.startDate",
+    "example": null,
+    "fixture": "2026-12-13",
+    "why": "the example gives no start dates; the go-live date"
+  },
+  {
+    "path": "body.campaignTable.endDate",
+    "example": null,
+    "fixture": {
+      "notKnown": "no end date given; the campaign is always on"
+    },
+    "why": "the example gives none; names end in 'always'"
+  },
+  {
+    "path": "body.campaignTable.1",
+    "example": "same settings",
+    "fixture": "settings copied from row 1, language Arabic",
+    "why": "'same settings' restructured"
+  },
+  {
+    "path": "body.campaignTable.locations",
+    "example": null,
+    "fixture": "rows 3 and 4 'not stated' except Al Ain",
+    "why": "the example gives locations for two campaigns only"
+  },
+  {
+    "path": "body.campaignTable.devices",
+    "example": null,
+    "fixture": "not stated",
+    "why": "the example gives no devices"
+  },
+  {
+    "path": "body.campaignTable.check",
+    "example": {
+      "$lines": [
+        "220 + 120 + 20 + 90 = AED 450 a day, 30.4 days is AED 13,680",
+        "..."
+      ]
+    },
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.adGroupOrAdSetTable",
+    "example": "name and theme only",
+    "fixture": {
+      "$lines": [
+        "bidControl, placements, optimisationEvent, attributionWindow",
+        "'not stated' or from the account"
+      ]
+    },
+    "why": "the example lacks them"
+  },
+  {
+    "path": "body.targetingDetail.keywords.matchTypes",
+    "example": "Phrase and exact, English; Arabic terms without match type",
+    "fixture": "phrase and exact for both",
+    "why": "the Arabic ad groups are named exact and phrase"
+  },
+  {
+    "path": "body.targetingDetail.keywords.sourceRow",
+    "example": null,
+    "fixture": "keyword-map v1",
+    "why": {
+      "$lines": [
+        "the example names no source rows; the build is built from",
+        "keyword-map v1"
+      ]
+    }
+  },
+  {
+    "path": "body.targetingDetail.keywords.translation",
+    "example": "(AC repair Abu Dhabi) and the other glosses",
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.targetingDetail.negatives",
+    "example": "Negatives, account level: jobs, vacancy, ...",
+    "fixture": "thirteen rows, level account",
+    "why": "restructured"
+  },
+  {
+    "path": "body.targetingDetail.broadMatch",
+    "example": "Broad match: none until the volume in bidding and a test",
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.targetingDetail.audiences",
+    "example": null,
+    "fixture": {
+      "notApplicable": "Search campaigns; the example names no audiences"
+    },
+    "why": "the example gives none"
+  },
+  {
+    "path": "body.ads.finalUrl",
+    "example": "the repair page",
+    "fixture": {
+      "notKnown": "the repair page; the example gives no URL"
+    },
+    "why": "no URL in the example"
+  },
+  {
+    "path": "body.ads.characters",
+    "example": "Arabic ad without counts",
+    "fixture": "counted from the text",
+    "why": {
+      "$lines": [
+        "the template names character counts; the English counts are",
+        "the example's"
+      ]
+    }
+  },
+  {
+    "path": "body.ads.assets",
+    "example": null,
+    "fixture": [],
+    "why": "no design-deliverable ids in the example"
+  },
+  {
+    "path": "body.ads.callToAction",
+    "example": null,
+    "fixture": "taken from the description",
+    "why": "the example names no call to action"
+  },
+  {
+    "path": "body.ads.copy",
+    "example": "Copy from `copy-deliverable` v1",
+    "fixture": "both ads from copy-deliverable v1",
+    "why": "the example names it once for both"
+  },
+  {
+    "path": "body.ads.messageMatch",
+    "example": {
+      "$lines": [
+        "call and WhatsApp buttons above the fold and a three-field",
+        "form; the 4.6 by 540 claim matches the Business Profile"
+      ]
+    },
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.extensionsAndAssets.url",
+    "example": null,
+    "fixture": {
+      "notKnown": "no URL given"
+    },
+    "why": "the example gives no URLs"
+  },
+  {
+    "path": "body.trackingVerification.tag",
+    "example": null,
+    "fixture": "not stated",
+    "why": "the example names no tag"
+  },
+  {
+    "path": "body.launchConditions.releaser",
+    "example": "the release above: account manager and Khalid",
+    "fixture": {
+      "person": "Khalid"
+    },
+    "why": "the person who releases"
+  },
+  {
+    "path": "body.launchConditions.summerPeak",
+    "example": {
+      "$lines": [
+        "Summer peak: any raise is prepared for release, up to 20% a",
+        "week"
+      ]
+    },
+    "fixture": null,
+    "why": "the template has no field for it"
+  }
+]

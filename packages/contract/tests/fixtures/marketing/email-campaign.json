@@ -1,0 +1,275 @@
+{
+  "_from": "skills/crm-email-specialist/examples/sahaab-whatsapp-campaign.md",
+  "envelope": {
+    "artifact": "email-campaign",
+    "client": "Sahaab Skin Clinic",
+    "version": 1,
+    "date": "2026-12-15",
+    "author": "crm-email-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "marketing-strategy",
+        "version": 2
+      },
+      {
+        "artifact": "copy-deliverable",
+        "version": 3
+      },
+      {
+        "artifact": "design-deliverable",
+        "version": 1
+      },
+      {
+        "artifact": "measurement-plan",
+        "version": 2
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "performance-lead",
+      "date": "2026-12-16"
+    },
+    "clientApproval": {
+      "name": "Dr Reem",
+      "role": "medical director",
+      "date": "2026-12-15",
+      "proof": "written approval in the project folder"
+    },
+    "release": {
+      "by": "Faisal (operations manager)",
+      "date": "2026-12-17",
+      "level": 1
+    },
+    "openItems": [
+      {
+        "item": "Healthcare advertising approval reference on the sheet",
+        "owner": {
+          "person": "Faisal"
+        },
+        "due": "2026-12-16"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "marketing-analyst",
+        "next": "Read bookings and source on day 15",
+        "by": "2027-01-01"
+      }
+    ]
+  },
+  "body": {
+    "campaign": {
+      "id": "S-03",
+      "name": "Laser hair removal, winter booking window",
+      "channel": "mixed",
+      "sendAt": "2026-12-17 11:00",
+      "objective": {
+        "outcome": {
+          "$lines": [
+            "40 booked laser consultations in 14 days at no more than",
+            "AED 260 each"
+          ]
+        },
+        "decision": {
+          "$lines": [
+            "the cost cap is read against contribution per patient",
+            "(measurement pack, unit economics file)"
+          ]
+        }
+      }
+    },
+    "inputs": {
+      "artifacts": [
+        {
+          "artifact": "marketing-strategy",
+          "version": 2
+        },
+        {
+          "artifact": "copy-deliverable",
+          "version": 3
+        },
+        {
+          "artifact": "design-deliverable",
+          "version": 1
+        },
+        {
+          "artifact": "measurement-plan",
+          "version": 2
+        }
+      ],
+      "missing": []
+    },
+    "audience": {
+      "segment": {
+        "rule": {
+          "$lines": [
+            "opted in on WhatsApp for offers and asked about laser or",
+            "visited the laser page in 180 days"
+          ]
+        },
+        "source": "WhatsApp opt-in list",
+        "count": 1140
+      },
+      "exclusions": [
+        {
+          "reason": "opted out",
+          "count": 36
+        },
+        {
+          "reason": "messaged in last 7 days",
+          "count": 90
+        },
+        {
+          "reason": "open complaint",
+          "count": 4
+        },
+        {
+          "reason": "patients mid-course",
+          "count": 118
+        }
+      ],
+      "finalCount": 892,
+      "consent": {
+        "basis": {
+          "$lines": [
+            "WhatsApp opt-in at the booking form and reception QR,",
+            "wording v2; screened against the Do Not Call register as",
+            "the compliance pack reads it"
+          ]
+        },
+        "proof": "date stored; a sample of 20 checked"
+      },
+      "seedList": [
+        {
+          "recipient": "Faisal",
+          "device": "iPhone"
+        },
+        {
+          "recipient": "reception phone",
+          "device": "Android"
+        }
+      ]
+    },
+    "message": {
+      "sender": {
+        "name": "Sahaab Skin Clinic",
+        "address": "WhatsApp business number",
+        "replyTo": "reception"
+      },
+      "versions": [
+        {
+          "language": "en",
+          "template": "laser_winter_offer_en",
+          "category": "marketing",
+          "variables": [
+            "{{1}}"
+          ],
+          "text": {
+            "$lines": [
+              "Hi {{1}}, our laser hair removal consultations are open",
+              "at Sahaab until 30 January. Book a 20-minute",
+              "consultation with our doctor team: AED 650 first visit.",
+              "Reply BOOK or tap below."
+            ]
+          }
+        },
+        {
+          "language": "ar",
+          "template": "laser_winter_offer_ar",
+          "category": "marketing",
+          "variables": [
+            "{{1}}"
+          ],
+          "text": {
+            "$lines": [
+              "أهلاً {{1}}، حجوزات استشارات إزالة الشعر بالليزر مفتوحة",
+              "في سحاب حتى ٣٠ يناير. احجزي استشارة مدتها ٢٠ دقيقة مع",
+              "فريق الأطباء: ٦٥٠ درهماً للزيارة الأولى. اكتبي احجز أو",
+              "اضغطي الزر."
+            ]
+          }
+        }
+      ],
+      "body": {
+        "callToAction": "Book now",
+        "url": {
+          "notKnown": "the example names the URL button but not the URL"
+        },
+        "utm": {
+          "source": "whatsapp",
+          "medium": "whatsapp",
+          "campaign": "S-03"
+        }
+      },
+      "languageAndDirection": {
+        "languages": [
+          "en",
+          "ar"
+        ],
+        "arabicRightToLeft": true
+      }
+    },
+    "buildChecks": [
+      {
+        "$lines": [
+          "Both templates approved and the category fits (offer",
+          "language)"
+        ]
+      },
+      "the variable matches the approved sample",
+      "link tested on iPhone and Android",
+      "Arabic renders right-to-left in the chat view",
+      "business name and number verified",
+      "footer \"Reply STOP to stop offers\""
+    ],
+    "sendPlan": {
+      "schedule": {
+        "$lines": [
+          "four daily batches of 250 at 11:00, inside the 09:00 to",
+          "18:00 working window"
+        ]
+      },
+      "timeZone": "Asia/Dubai",
+      "frequencyCap": "cap of one marketing message a week per contact",
+      "releaseGate": {
+        "threshold": {
+          "value": 250,
+          "unit": "count"
+        },
+        "releaser": {
+          "person": "Faisal"
+        }
+      },
+      "stopRules": {
+        "thresholds": {
+          "$lines": [
+            "quality rating falls to medium, blocks above 2 per cent of",
+            "a batch, or any complaint about content"
+          ]
+        },
+        "safeStop": {
+          "$lines": [
+            "pause, log it and tell the performance lead; restarting is",
+            "a release"
+          ]
+        }
+      },
+      "holdout": {
+        "notApplicable": "the list is too small for a holdout"
+      }
+    },
+    "measurement": {
+      "primaryMetric": {
+        "$lines": [
+          "confirmed bookings from the link and from replies, with the",
+          "source recorded by reception"
+        ]
+      },
+      "guardrails": "opt-out rate under 1.5 per cent and the quality rating",
+      "windowDays": 14,
+      "readDate": "2027-01-01",
+      "reportTo": "marketing-analyst"
+    }
+  }
+}

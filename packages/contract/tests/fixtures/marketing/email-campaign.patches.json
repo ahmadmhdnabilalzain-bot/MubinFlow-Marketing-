@@ -1,0 +1,171 @@
+[
+  {
+    "path": "body.campaign.sendNote",
+    "example": "in daily batches of 250 for four days",
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.campaign.channel",
+    "example": "on WhatsApp with an email twin",
+    "fixture": "mixed",
+    "why": "the channel is one of four words"
+  },
+  {
+    "path": "body.campaign.objective",
+    "example": {
+      "$lines": [
+        "one sentence with the outcome, the visit arithmetic and the",
+        "cost cap"
+      ]
+    },
+    "fixture": {
+      "$lines": [
+        "outcome and decision split; the 72, 48, 29 and 14 figures are",
+        "left out"
+      ]
+    },
+    "why": {
+      "$lines": [
+        "the template line joins the outcome and the decision it feeds;",
+        "the arithmetic has no field"
+      ]
+    }
+  },
+  {
+    "path": "body.inputs.missing",
+    "example": "Missing: none at this version.",
+    "fixture": [],
+    "why": "a table of what is missing; none is an empty table"
+  },
+  {
+    "path": "body.inputs.notes",
+    "example": {
+      "$lines": [
+        "healthcare approval reference on the sheet as supplied by",
+        "Faisal; copy cleared by Dr Reem; no before-and-after images"
+      ]
+    },
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.audience.segment.source",
+    "example": null,
+    "fixture": "WhatsApp opt-in list",
+    "why": {
+      "$lines": [
+        "the example names no source; the plainest value its rule",
+        "supports"
+      ]
+    }
+  },
+  {
+    "path": "body.audience.consent",
+    "example": "wording v2, date stored; a sample of 20 checked",
+    "fixture": "split into basis and proof",
+    "why": "the template line joins the basis and where the proof sits"
+  },
+  {
+    "path": "body.audience.seedList",
+    "example": "Faisal and the reception phone, on an iPhone and an Android",
+    "fixture": "Faisal on iPhone, reception phone on Android",
+    "why": "the example does not pair names and devices; paired in order"
+  },
+  {
+    "path": "body.message.sender.address",
+    "example": null,
+    "fixture": "WhatsApp business number",
+    "why": "the example gives no address; the sender is a WhatsApp number"
+  },
+  {
+    "path": "body.message.versions",
+    "example": "two templates and two texts in one bullet each",
+    "fixture": "one row per language",
+    "why": "restructured into a table; the variable is {{1}} in both"
+  },
+  {
+    "path": "body.message.body.url",
+    "example": "the Book now URL button",
+    "fixture": {
+      "notKnown": "the example names the URL button but not the URL"
+    },
+    "why": "no URL in the example; the field is marketingKnown"
+  },
+  {
+    "path": "body.message.body.utm.campaign",
+    "example": "a campaign name per the measurement pack",
+    "fixture": "S-03",
+    "why": "the example gives the campaign id elsewhere"
+  },
+  {
+    "path": "body.message.body.notInterestedButton",
+    "example": "a Not interested button that opts the contact out",
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.message.languageAndDirection.maleTemplate",
+    "example": "the male laser segment gets a masculine Arabic template",
+    "fixture": null,
+    "why": "the template has no field for it"
+  },
+  {
+    "path": "body.buildChecks",
+    "example": "one sentence of checks separated by semicolons",
+    "fixture": "six items",
+    "why": "the template writes a list"
+  },
+  {
+    "path": "body.sendPlan.releaseGate.threshold",
+    "example": {
+      "$lines": [
+        "a person releases each day's batch; a new portfolio starts at",
+        "250 unique contacts"
+      ]
+    },
+    "fixture": {
+      "value": 250,
+      "unit": "count"
+    },
+    "why": {
+      "$lines": [
+        "the example gives no size above which a person releases; the",
+        "batch size is the plainest figure"
+      ]
+    }
+  },
+  {
+    "path": "body.sendPlan.releaseGate.releaser",
+    "example": "releaser Faisal",
+    "fixture": {
+      "person": "Faisal"
+    },
+    "why": "typed as a person"
+  },
+  {
+    "path": "body.sendPlan.holdout",
+    "example": "Not applicable: the list is too small for a holdout",
+    "fixture": {
+      "notApplicable": "the list is too small for a holdout"
+    },
+    "why": "typed as not applicable"
+  },
+  {
+    "path": "body.sendPlan.handOver",
+    "example": {
+      "$lines": [
+        "any reply other than BOOK or STOP goes to reception inside 10",
+        "minutes; medical questions go to a doctor"
+      ]
+    },
+    "fixture": null,
+    "why": "the template has no field for it in the send plan"
+  },
+  {
+    "path": "body.measurement.sourceField",
+    "example": "source field whatsapp, campaign S-03",
+    "fixture": null,
+    "why": "the template has no field for it"
+  }
+]
