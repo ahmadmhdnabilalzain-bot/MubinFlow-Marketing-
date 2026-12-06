@@ -81,9 +81,10 @@ row has its value and its target.
 - Arabic often needs more syllables for the same idea than English;
   expect a spoken 30-second line to hold about 10 to 15 per cent fewer
   words than English at the same comfort. [judgment]
-- Cut after the end of a phrase marked by a falling tone, and keep
-  the vowel ending of the last word; clipping the final sound makes the
-  line sound abrupt. Keep 2 frames of tail after the last word.
+- Cut after the end of a phrase: a pause of 0.2 s or more in the
+  transcript (input 11) marks it. Keep 2 frames of tail after the last
+  word so the final sound is not clipped. Whether the line sounds
+  abrupt is `person to confirm`.
 - Gulf speakers often mix Arabic and English mid-sentence; do not cut
   between the two halves of a code-switched phrase.
 - In a bilingual cut, allow the second language 0.5 s longer text time

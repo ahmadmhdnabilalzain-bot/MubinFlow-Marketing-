@@ -11,10 +11,11 @@ mix sheet (see artifacts-sound-and-delivery.md).
 
 1. Clean the voice (dialogue-cleanup.md). Done when the voice track
    alone measures a steady level.
-2. Set the voice: dialogue centred, mono-compatible, average speech
-   about 6 to 10 dB below full scale peak. Level clip by clip so the
-   short-term loudness of speech varies by no more than 3 LU.
-   [judgment]
+2. Set the voice: dialogue centred and mono-compatible, with the voice
+   stem's integrated loudness within 1 LU of the mix target (for a
+   social mix at -14 LUFS, the voice stem sits at about -14 to -15
+   LUFS). Level clip by clip so the short-term loudness of speech
+   varies by no more than 3 LU. [judgment]
 3. Add music under the voice, then effects.
 4. Duck, equalise, compress, then limit.
 5. Export, measure the exported file, correct, export again.
@@ -22,31 +23,37 @@ mix sheet (see artifacts-sound-and-delivery.md).
 
 ## Levels for speech, music and effects
 
-- Speech is the reference. Music under speech: 12 to 18 dB below the
-  voice; 20 dB for a calm, wordy piece; 8 to 10 dB for a music-led
-  advert with one line of speech. [judgment]
-- Music with no speech may rise to 6 dB below the loudest effect,
-  never above the speech level. Return to under-speech level 0.5 s
-  before the next word.
+All gaps are differences in short-term loudness between stems, read
+from input 12 (stem levels), measured while speech is present unless
+stated. [judgment]
+
+- Speech is the reference. Music under speech sits 12 to 18 dB below
+  the voice after ducking; 20 dB for a calm, wordy piece; 8 to 10 dB
+  for a music-led advert with one line of speech.
+- The duck is 6 to 10 dB deep, so the unducked bed (intro, gaps, end)
+  sits 2 to 12 dB below the voice; typically 6 to 8. Example: voice
+  -15 LUFS, bed -23 LUFS, ducked -31 LUFS, a 16 dB gap.
+- Music with no speech may rise no higher than the voice level and
+  returns to its under-speech level 0.5 s before the next word.
 - Effects: accents 6 to 10 dB below speech; ambient beds 20 to 30 dB
-  below. Use effects to mark cuts and reveals; no more than one per
-  3 seconds. [judgment]
-- Dialogue must stay the priority: broadcasters complain of unclear
-  speech under music and ask for the music to be mixed with care. [S23]
-- A viewer who has not seen the video before and listens on consumer
-  equipment is the test; if the speech needs effort, lower the music.
-  [S23]
+  below; no more than one accent per 3 seconds.
+- Broadcasters complain of unclear speech under music, so dialogue
+  stays the priority. [S23] A person listens on consumer equipment as
+  a first-time viewer would; `person to confirm` that speech needs no
+  effort. If the measured gap is under 12 dB, lower the music first.
 
 ## Ducking
 
-- Duck music by 6 to 10 dB when speech is present. Attack 50 to 100
-  ms (so the first syllable is not masked); release 300 to 600 ms
-  (so the music returns smoothly). [judgment]
-- Drive the duck from the speech track (side-chain), or write the
-  duck as keyframes from the transcript word times: lower 3 frames
-  before the first word, raise 5 frames after the last.
-- Dip a music band instead of the whole bed when the music is full and
-  loud: cut 3 dB at 1 to 3 kHz on the music so speech sits in the gap.
+- Settings: threshold set where only speech opens it (about 6 dB below
+  the voice's average level), ratio 4:1 to 8:1, range (maximum
+  reduction) 6 to 10 dB, attack 50 to 100 ms, release 300 to 600 ms.
+  [judgment]
+- Keyframe method, where there is no side-chain: lower 3 frames before
+  the first word of each phrase and raise 5 frames after the last,
+  using transcript times; ramp 80 ms down, 400 ms up. Join gaps shorter
+  than 0.6 s into one duck so the music does not pump.
+- If the music still masks speech with the duck at 10 dB, cut the
+  music's band as in equalisation below rather than ducking deeper.
 
 ## Equalisation in plain terms
 
@@ -57,8 +64,8 @@ mix sheet (see artifacts-sound-and-delivery.md).
   harsh.
 - **Air**: gentle lift above 8 kHz on a good recording only.
 - Cut before you boost. Boost no more than 4 dB at one band.
-- Music gets the opposite carve: cut 2 to 4 dB at 2 to 4 kHz so it does
-  not fight the voice. [judgment]
+- Music gets one carve: cut 3 dB at 2 to 4 kHz (wide) so it leaves
+  room for the voice. [judgment]
 
 ## Compression in plain terms
 
@@ -77,9 +84,9 @@ Compression turns down the loud parts so quiet parts can be heard.
 ## Mono and phone speakers
 
 - Most phone playback is mono or near-mono and thin below 200 Hz.
-  Check by summing to mono and comparing the loudness to stereo; a
-  drop of more than 3 LU means phase trouble (out-of-phase pairs).
-  [judgment]
+  Compare input 8 (loudness of the mono sum) with the stereo loudness;
+  a drop of more than 3 LU means phase trouble (out-of-phase pairs).
+  [judgment] Without input 8 write `not checked: mono sum`.
 - Put voice and anything essential at the centre; wide music is fine
   but check the mono sum.
 - Small speakers drop bass: do not rely on low notes for the effect or
@@ -96,5 +103,6 @@ Compression turns down the loud parts so quiet parts can be heard.
   maximum short-term loudness (R 128 s1 limit). [S2]
 - Fades that bury the last word: keep the voice level until the word
   ends, then fade.
-- Over-processing one clip so it sounds from another room: match by
-  ear and by the same chain.
+- Over-processing one clip so it sounds from another room: apply the
+  same chain to clips of one scene and `person to confirm` the match
+  by ear.

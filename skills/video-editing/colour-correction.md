@@ -37,9 +37,10 @@ calibrated screen.
   a tone-mapping step and check the highlights; code-driven renderers
   offer colour-space and tone-map filters. [S24]
 - Untagged footage: assume BT.709 for HD and BT.601 for SD, limited
-  range, and say so. Limited range uses code values 16 to 235 (8-bit)
-  [unverified]; a full-range file read as limited looks crushed and
-  contrasty, the reverse looks washed out.
+  range, and say so. In 8-bit BT.709 limited range, luma runs 16 to 235
+  (219 levels from 16) and chroma 16 to 240 [S12]; a full-range file
+  read as limited looks crushed and contrasty, the reverse looks washed
+  out.
 - Never stack two conversions; one managed transform, then work.
 
 ## Log and standard footage
@@ -68,7 +69,7 @@ calibrated screen.
   and white points are set. A flat result is a missing curve, not
   missing saturation.
 - Exposure error up to 1 stop is fixable on good footage; over 2
-  stops in the highlights is lost.
+  stops in the highlights is lost. [judgment]
 
 ## White balance
 
@@ -104,9 +105,10 @@ calibrated screen.
 1. Choose the hero shot of the scene: best light, the main subject.
 2. Match luma first (face average), then white balance (a neutral or
    the face), then saturation (average chroma), last contrast.
-3. Compare by flipping frames A and B at the same crop. Done when
-   no jump is visible and the numbers are within: luma 3 per cent,
-   white balance 150 K, saturation 5 per cent. [judgment]
+3. Compare the readings of frames A and B at the same crop. Done when
+   the numbers are within: luma 3 per cent, white balance 150 K,
+   saturation 5 per cent. [judgment] Whether a flip between the two
+   shows a visible jump in motion is `person to confirm`.
 4. Match across sources (phone and camera) by their frames, not their
    settings.
 5. Sync the light direction: a shadow that changes side between shots

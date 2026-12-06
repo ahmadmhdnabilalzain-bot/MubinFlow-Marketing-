@@ -34,15 +34,17 @@ and names. Proof-read by a person who reads the language.
 
 - Support the audio; do not repeat it word for word (captions are the
   exception; see video-production captions.md).
-- Hold time: 0.3 s plus 0.25 s a word in English, 0.3 s plus 0.3 s a
-  word in Arabic, minimum 1 s. [judgment]
+- Hold time: the reading-time formula in rhythm-by-format.md, minimum
+  1 s. [judgment]
 - Size: for a 1080-pixel-wide frame, body text no smaller than 44
   pixels; hooks 64 to 96 pixels. [judgment]
-- Contrast: white on a 60 to 80 per cent dark bar, or a thin outline;
-  check against accessibility.md in video-production. Do not place
-  text over a busy moving area.
-- Lines: 2 lines at most, 28 to 32 characters a line for vertical
-  video. [judgment]
+- Contrast and stroke numbers: motion-numbers.md. Do not place text
+  over a busy moving area.
+- Lines: 2 lines at most. Characters per line is about the box width
+  divided by half the font size: 936 / (0.5 x 44) is 42 at body size,
+  and 936 / (0.5 x 64) is 29 at hook size. Captions in video-production
+  captions.md run 37 to 42 characters because they are set at the body
+  size; larger text takes fewer. [judgment]
 - Numbers, prices and legal lines are copied from the approved copy
   and checked word for word at the end (final-check.md).
 
@@ -60,9 +62,12 @@ and names. Proof-read by a person who reads the language.
 - One kind of motion per video; keep one easing curve across the
   series.
 - No more than 2 simultaneous animated items.
-- Flashing: avoid more than 3 flashes in any one second and large
-  high-contrast flashing areas; broadcast guidance on seizures exists
-  (ITU-R BT.1702). [S17] A person checks the finished file.
+- Flashing: the ITU guidance treats a sequence of flashes as harmful
+  when more than three occur in any one second and the flashing areas
+  together cover more than 25 per cent of the screen; fast cuts that
+  make areas flash count the same. [S17] The agent can count flashes
+  from frames but not judge area or luminance reliably: `person to
+  confirm` on the finished file.
 
 ## Timing to speech
 

@@ -94,6 +94,63 @@ shot, the longest stretch with no change, words per second.
 - Flicker from lights: remove with a de-flicker pass; if banding
   persists, cut to another take.
 
+## Re-recording a line and wild tracks
+
+Cost 3: a person records, the agent briefs and edits.
+1. Brief: the exact words, the room (the original one if possible), the
+   microphone type and distance, and the speaker's distance and
+   posture at the original take. Done when the brief names each.
+2. Record three takes of the line and 10 seconds of room tone in that
+   room; these are wild tracks (sound with no picture), logged as `WT`
+   (sync-and-multicam.md).
+3. Place the line over a cut-away or a shot where the mouth is out of
+   frame. Lip sync on camera is never replaced without a person's
+   check. Match tone and room (sound-finishing.md).
+4. A synthetic voice is allowed only with written consent
+   (video-production `ai-video.md`).
+
+## Retiming, freeze and reverse as covers
+
+- Retime a shot between 80 and 125 per cent to fit a beat; beyond
+  that motion looks wrong unless it was shot at a higher frame rate.
+  [judgment]
+- Freeze a frame for 6 to 24 frames to hold a beat or give a title
+  time; use a frame with no motion blur. Never freeze a face
+  mid-blink or mid-word.
+- Reverse a shot only when the motion has no tell (steam, light, a
+  pour reads wrongly in reverse). Never reverse speech, text or a
+  product label.
+- A cover is a cover: never present a retimed or reversed shot as
+  evidence of a claim.
+
+## Shake and soft focus
+
+- Camera shake: stabilise with a crop of up to 8 to 10 per cent of
+  the frame; over that the picture wobbles or crops too far. A shake
+  after stabilising that remains is hidden under a cut-away or
+  rejected. [judgment]
+- Soft focus on the eyes at the key line cannot be rescued: a cut-away
+  over the line, a shorter shot, or a re-shoot. Sharpening beyond
+  about 30 per cent adds halos and noise. [judgment]
+- Soft focus on a background item only: crop or accept.
+- Checking focus uses sampled frames (input 2): the agent can see a
+  soft still; whether it reads as soft in motion is `person to
+  confirm`.
+
+## Restructuring sound to fix pace
+
+When the picture cannot change, change the sound:
+1. Remove silences over 0.4 s between phrases (silence detection,
+   input 5) and join with room tone.
+2. Overlap sound across cuts with J and L cuts (cutting-craft.md) so
+   the speech moves ahead of the picture.
+3. Lift music energy at the turn: a section change at the beat where the
+   story turns (music-editing.md).
+4. Add a sound accent at each visual change (one per 3 seconds at
+   most).
+5. Done when the words per second (input 11) rise toward the format's
+   range without cutting words. A person confirms the feel.
+
 ## When to say it must be re-shot
 
 Say `re-shoot` in the check report when any of these hold:

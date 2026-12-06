@@ -38,7 +38,8 @@ the next step starts on the result.
 
 - **Mains hum** sits at 50 Hz and its harmonics (100, 150, 200 Hz) in
   the UAE supply [unverified]. Use narrow notches at those frequencies,
-  12 to 24 dB deep, Q about 30; check after for a hollow voice.
+  12 to 24 dB deep, Q about 30; whether the voice sounds hollow
+  afterwards is `person to confirm`.
   [judgment]
 - **Rumble and air-conditioning**: high-pass at 70 to 90 Hz for male
   voices, 90 to 110 Hz for female voices. Higher steals body.
@@ -50,13 +51,15 @@ the next step starts on the result.
   with a close-mic take, a light room tone bed, or text
   (problem-solving.md). A small echo can be reduced 3 to 6 dB.
 - **Wind and handling thumps**: high-pass at 120 Hz on the affected
-  stretch only, then check the words survive.
+  stretch only; compare the transcript before and after (input 1)
+  and `person to confirm` that the words survive.
 
 ## Clicks, pops, mouth noise, breaths
 
 - Clicks and pops: remove by waveform repair or a de-click pass; a
-  click is a single sample burst under 10 ms. Check the neighbouring
-  words afterwards.
+  click is a single sample burst under 10 ms. Re-read the transcript
+  around each repair (input 1); a person confirms by ear that the
+  neighbouring words are intact.
 - Plosives ("p", "b"): reduce the low burst below 120 Hz with a short
   high-pass on that syllable, 6 to 12 dB.
 - Sibilance ("s"): reduce 5 to 8 kHz by 3 to 6 dB where it stings.

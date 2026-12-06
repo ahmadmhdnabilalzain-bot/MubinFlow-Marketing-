@@ -22,8 +22,10 @@ acting.
 - **Loudness range** (LRA, in LU): the spread of short-term loudness
   across a programme; it needs enough material, so it is not used for
   adverts. [S5][S2]
-- Measure the whole mix, not speech alone, unless the destination
-  names dialogue-gated measurement. [S1]
+- R 128 measures the whole mix, with no emphasis on speech, music or
+  effects. [S1] Some destinations name an anchor element (dialogue)
+  instead; read the destination's text before measuring (see North
+  America below). [S10]
 - Meter requirements are set in a separate Recommendation (ITU-R
   BS.1771). [S9] Production guidance, including the loudness-to-dialogue
   ratio for speech-led cinematic content, is in EBU Tech 3343. [S6]
@@ -32,29 +34,32 @@ acting.
 
 ## Broadcast, Europe and EBU members
 
-- Programmes: -23.0 LUFS target; tolerance +-0.5 LU, or +-1.0 LU where
-  the target cannot be reached practically (live); +-0.2 LU is allowed
-  for measurement error in quality control. [S1]
+- Programmes: -23.0 LUFS target. R 128 permits +-1.0 LU where the
+  target cannot practically be reached (live) and +-0.2 LU for
+  measurement error in quality control. [S1] The ITU report's table
+  gives +-0.5 LU for R 128 programmes. [S10]
 - True peak at most -1 dBTP in production, measurement tolerance +-0.3
   dB; distribution systems may need lower. [S1]
-- Short-form (adverts, promos, up to about 2 minutes, typically under
-  30 seconds): -23.0 LUFS, maximum short-term loudness -18.0 LUFS
-  (+5 LU), -1 dBTP; loudness range not applicable. [S2]
+- Short-form (adverts, promos): -23.0 LUFS, maximum short-term
+  loudness -18.0 LUFS (+5 LU), -1 dBTP; loudness range not applicable.
+  [S2] Adverts are typically under 30 seconds. [judgment]
 - The broadcaster's own specification wins over the recommendation:
-  one published file-delivery specification requires programme
-  loudness and maximum true peak compliance and treats other values as
-  guidance. [S23]
+  one published file spec makes programme loudness and maximum true
+  peak mandatory and other values guidance. [S23]
 
 ## Broadcast, other regions
 
-- North America (ATSC A/85): -24 LKFS with a tolerance of 2, true
-  peak -2 dB, as summarised by an ITU report. [S10] A/85 was revised in
-  July 2026 [S11]: read the current text before delivery for a US
-  broadcaster, because this figure may have changed.
-- The same ITU report lists Japan -24 +-1 LKFS with -1 dBTP and
-  Australia -24 +-1 LKFS with -2 dBTP for short-form content. [S10]
+- North America (ATSC A/85): the ITU report lists -24 +-2 LKFS and
+  true peak -2 dB. For short-form, whole-mix measurement; for long-form
+  it recommends measuring an anchor element (dialogue), with whole-mix
+  measurement only conditionally permitted. [S10] A/85 was revised in
+  July 2026 [S11]: read the current text before delivering to a US
+  broadcaster, because these figures may have changed.
+- The same report lists Japan -24 +-1 LKFS with -1 dBTP and Australia
+  -24 +-1 LKFS with -2 dBTP for short-form content. [S10]
 - Gulf broadcasters: no figure is confirmed in this pack. Ask for the
-  channel's delivery specification in writing; assume nothing.
+  channel's written delivery specification. With none, use the working
+  default in "Choosing a target" and record it as an assumption.
   [unverified]
 
 ## Streaming and online
@@ -88,15 +93,37 @@ acting.
 
 ## Choosing a target
 
-1. Name the destination and read its written specification. Done when
-   you hold its numbers or have written `no specification`.
-2. Broadcast: use its spec; if none, R 128 for Europe and the Gulf
-   region assumption stated, -24 LKFS (A/85 family) for the US.
-3. Streaming or web without a spec: -16 to -14 LUFS, -1 dBTP.
-4. Social: -14 LUFS, -1 dBTP; the same master serves all.
-5. One master mixed to the strictest destination (lowest peak,
-   narrowest range); derive the others by gain only. Done when each
-   derivative's peak stays below its ceiling.
+1. Name each destination and ask for its written specification. Done
+   when you hold its numbers or have written `no specification`.
+2. With no specification, record the default you used and that it is
+   an assumption: broadcast adverts -23 LUFS, -18 LUFS short-term
+   maximum, -1 dBTP (R 128 s1) [S2]; web and social about -14 LUFS,
+   -1 dBTP. [judgment]
+3. Choose the mix order from the destinations (next section).
+4. Write target, source of target and measured result per destination
+   in the mix sheet.
+
+## One mix, several destinations
+
+Loudness changes with gain; peaks do not stay inside their ceiling when
+gain rises. A -23 LUFS master with peaks at -1 dBTP has 22 dB between
+peak and loudness; at -14 LUFS the same peaks would sit near +8 dBTP.
+[judgment] So direction matters.
+
+1. Mix once for the quietest, most dynamic destination (broadcast), and
+   keep the unlimited stems. Done when it meets its target and peak.
+2. A quieter derivative (louder to quieter) is made by gain only: peaks
+   fall with it.
+3. A louder derivative is made from the stems or the master by gain
+   then a limiter pass to the new peak ceiling. Done when the true peak
+   is at or under the ceiling and the limiter takes no more than about
+   3 dB at the loudest peaks. [judgment]
+4. When the limiter needs more than that, or the music swell dominates,
+   make a separate mix with a compressed bus. Done when the voice stays
+   clear; a person confirms by listening.
+5. Destinations that share a target share a file. Re-measure each.
+6. With no broadcast destination, mix directly to the web and social
+   target (-14 LUFS) and skip step 1.
 
 ## Measuring and correcting
 

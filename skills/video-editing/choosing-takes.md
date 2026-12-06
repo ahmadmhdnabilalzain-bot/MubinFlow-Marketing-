@@ -11,9 +11,12 @@ Grade every take in this order and stop at the first rule that decides.
 
 1. **Meaning**: does the take say or show the thing the paper edit
    needs, with no claim the client cannot support? If not, `R`.
-2. **Performance**: does the person sound like they mean it? Prefer
-   the take with the lower, slower, more specific delivery over the
-   louder one. [judgment]
+2. **Performance**: how a line sounds needs ears, so the agent
+   proposes from proxies and a person confirms (`person to confirm`).
+   Proxies from input 11: words per second and pause lengths per take
+   (a slower rate near the median and fewer pauses over 1.2 s suggest
+   control), and transcript confidence. [judgment] Prefer the lower,
+   slower, more specific delivery over the louder one.
 3. **Fixable flaws**: noise, hum, a soft clip, a small exposure error,
    a white balance drift. Fix these later; they do not outrank
    performance. [judgment]

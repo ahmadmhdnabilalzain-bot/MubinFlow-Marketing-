@@ -1,0 +1,76 @@
+# Sync and multicamera
+
+Read when picture and sound were recorded apart, or several cameras
+filmed one scene. Inputs: file data with start timecodes and offsets
+(input 6), measured offset (input 9), slate and take numbers on the
+call sheet. Lip sync by eye is `person to confirm`. Numbers are
+starting points. [judgment]
+
+## Two-system sound
+
+Two-system means a camera and a separate recorder. The scratch sound
+from the camera exists only to match the two.
+
+1. Check the recorder file's sample rate matches the project (48 kHz).
+   Done when file data shows 48 kHz or the file has been converted
+   once (sound-finishing.md).
+2. Match by timecode where both devices carry the same source of
+   timecode; confirm with one clap. Done when the measured offset
+   (input 9) is within 1 frame.
+3. Without timecode, match by waveform: align the recorder track with
+   the camera's scratch track by correlation. Done when the detector
+   reports a single clear peak and a measured offset.
+4. Without either, use a slate or hand clap: the frame of the clap
+   closing, and the transient on the sound, set the offset. Both must
+   be seen on a frame and a waveform; mark `person to confirm`.
+5. Check for drift: measure the offset at the start and again at the end
+   of the take. A change of more than 1 frame over 10 minutes means
+   clock drift; stretch the sound by the ratio, or re-sync in pieces.
+   [judgment]
+
+One tolerance: offset within 1 frame of the project frame rate (40 ms
+at 25 fps, 42 ms at 24 fps); over 1 frame is a fail. [judgment] Sound
+late of picture is more disturbing than early.
+
+## Slates and numbers
+
+- Every take carries a scene number, a take number and a roll or file
+  id, spoken or on a slate, and logged in the selects log
+  (artifacts-picture.md).
+- Scene 4 take 2 is written `sc4 tk2`; pick-ups add a letter (`sc4A
+  tk1`). Wild tracks (sound recorded with no picture) are marked `WT`
+  with the location and are logged like clips.
+- Timecode: all devices on one master at start, jam-synced; log the
+  frame rate and whether drop-frame is in use (conform-and-
+  interchange.md).
+
+## Several cameras on one scene
+
+1. Sync all cameras to the recorder's sound; set A as the reference.
+   Done when the clap or a transient lines up within 1 frame on each.
+2. Make a multicamera clip or a nested timeline per scene; cut angles
+   live, then refine.
+3. Keep the same sound for the whole take; picture changes, sound
+   does not, except where an L-cut is planned.
+4. Match camera colour before cutting angles in a scene
+   (colour-correction.md) so each switch does not jump.
+5. Cut to the speaker on the first word, or on the breath before it;
+   reaction cut-aways go on pauses and laughs.
+6. A camera with a different frame rate is converted once, not on the
+   timeline (conform-and-interchange.md).
+
+## Detecting problems
+
+- Measured offset (input 9): more than 1 frame is a fail; the value and
+  the clip id are the evidence.
+- A clip with no start timecode and no clap: `not checked: sync`.
+- Audio longer or shorter than its video by more than 1 frame over a
+  clip: drift or a dropped frame; compare durations in file data.
+
+## Failure modes
+
+- Syncing to a scratch track that was recorded at a different delay by
+  a wireless device.
+- Fixing a drifted clip by moving it once: it will be wrong again later.
+- Different frame rates between cameras and the project: pulldown or
+  retiming errors show as judder.

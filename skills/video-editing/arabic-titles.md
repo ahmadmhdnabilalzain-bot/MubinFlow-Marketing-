@@ -2,8 +2,11 @@
 
 Read when any title holds Arabic, or Arabic and Latin on one line or
 one screen. Caption wording and subtitle files are in video-production
-captions.md. Output: rows of the title sheet. A person who reads
-Arabic proof-reads every Arabic row; the agent cannot see the glyphs.
+captions.md. Output: rows of the title sheet
+([artifacts-look-and-titles.md](artifacts-look-and-titles.md)). An agent
+can look at a frame to see that text is present and where, but cannot
+judge whether Arabic is shaped correctly: a person who reads Arabic
+confirms every Arabic row (`person to confirm`).
 
 ## What the text standards say
 
@@ -62,31 +65,34 @@ Arabic proof-reads every Arabic row; the agent cannot see the glyphs.
 
 ## Bilingual titles
 
-- Two lines, one per language, same style, same duration: Arabic
-  above English only when the audience is Arabic-first; otherwise
-  follow the language of the speech. [judgment]
-- The second language holds 0.5 s longer than the first. Both appear
-  and leave together.
-- Two-column name cards: Arabic right, English left; the name in the
-  language spoken comes first.
+One layout rule for every bilingual card: two blocks stacked, the
+Arabic block above the Latin block, each block aligned to the edge its
+direction starts from (Arabic right, Latin left), both on the same
+box. [judgment]
+
+- Same style, same weight, same duration for both blocks; a 4.0
+  second card in and out together.
+- The second language holds 0.5 s longer than the first only for
+  on-screen text that must be read; a name card keeps one duration.
+  [judgment]
 - Keep the same message, not necessarily a literal translation; a
   person fluent in both checks that no claim differs.
-- Do not stack more than 4 lines on one screen.
+- At most 4 lines on one screen.
 
 ## Example
 
-Name card for Rimal Roastery:
+The name card for Rimal Roastery, as in the title sheet:
 ```
-ليلى الراشد
-Layla Al Rashid
-المؤسِّسة
-Founder
+ليلى الراشد        (Arabic, 55 px, bold, right)
+المؤسِّسة          (Arabic, 41 px, regular, right)
+Layla Al Rashid    (Latin, 48 px, bold, left)
+Founder            (Latin, 36 px, regular, left)
 ```
-(Gloss: Layla Al Rashid; the founder.) Arabic lines right-aligned at
-56 px, Latin lines left-aligned at 44 px, both 3.5 seconds, enter 8
-frames ease-out.
+(Gloss: Layla Al Rashid; the founder.) Four lines, one box of 936 by
+288 pixels, 4.0 seconds, in 8 frames. Arabic is 14 to 15 per cent
+larger than its Latin partner.
 
-## Checks for a person who reads Arabic
+## Checks for a person who reads Arabic (`person to confirm`)
 
 - Letters connect with no gaps; no reversed order.
 - Names spelled as the person writes them.

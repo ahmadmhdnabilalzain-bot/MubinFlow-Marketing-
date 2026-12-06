@@ -48,8 +48,9 @@ not lose ... because ...". If the "because" is weak, keep the line.
   of a false impression.
 - Silence is a tool: a pause of 1 to 2 s after the key sentence lets it
   land. Fill it only if the viewer will lose the thread.
-- Do not manufacture emotion with music under a flat delivery; fix the
-  take or cut the line.
+- Do not manufacture emotion with music under a weak delivery; choose
+  another take or cut the line. Whether a delivery is flat is `person
+  to confirm`; the agent offers input 11 (rate and pauses) as a clue.
 
 ## Worked before-and-after cases
 

@@ -11,8 +11,8 @@ the folder tree, the naming log and the hand-over note below.
    a checksum, never a drag and drop; keep the checksum list. [S29]
    Done when the checksum of every copy matches its source.
 2. Make three copies before the card is cleared: working drive,
-   second drive, and an off-site or cloud copy (the "3-2-1" habit:
-   three copies, two media, one off site). [judgment][S29]
+   second drive, and an off-site or cloud copy (three copies, two
+   media, one off site). [judgment]
 3. Probe each file and record the technical data (inputs.md): codec,
    resolution, frame rate, colour tags, channels, duration. Flag
    variable frame rate phone clips; convert them to constant frame
@@ -43,6 +43,8 @@ file lands in its place.
 - Lowercase, no spaces, no Arabic characters in file names (they
   break on some systems and tools); put Arabic only in text content.
   [judgment]
+- Rename after the checksum compare, never before, and log the original
+  name beside the new (conform-and-interchange.md).
 - Pattern for raw clips: `<date>_<camera>_<roll>_<clip>`, for
   example `20261130_a_r01_c014.mov`.
 - Pattern for finished videos follows the creative file pattern in
@@ -58,8 +60,9 @@ file lands in its place.
 
 ## Proxies
 
-- Proxies are small, edit-friendly copies that carry the same file
-  names and timecode as the originals, so the project can relink. [S28]
+- Proxies are small, edit-friendly copies, made inside the editor or by
+  a renderer. [S28] Give them the same file names and timecode as the
+  originals so the project can relink. [judgment]
 - Make proxies when the originals are heavy (4K, long GOP, high bit
   rate, phone HEVC) or the machine is slow. Otherwise edit the
   originals. [S29]
@@ -68,9 +71,10 @@ file lands in its place.
 - Do the story, rhythm, titles and sound on proxies. Do colour,
   noise and focus judgement, the final export and the check on the
   originals or the high-quality master. [S29]
-- Verify relink: the frame count, timecode and duration of the
-  proxy match the original. Done when a ten-point spot check
-  (first, last and eight middle frames) matches.
+- Verify relink without comparing pixels (two encodes never match):
+  the frame count, duration, frame rate, start timecode and resolution
+  of the proxy equal the original's. Done when all agree
+  (conform-and-interchange.md).
 
 ## Versions and backups
 
