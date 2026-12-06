@@ -70,13 +70,13 @@ Role packs:
 - `project-manager`: merged (reviewed at 432dcad, aligned at 97d8dbc)
 - `operations-manager`: merged (reviewed at 1e0c790, aligned at 79b885d)
 - `creative-director`: merged (reviewed at 6bbb149, aligned at 48fada7)
-- `copywriter`: merged (reviewed at b9306af, fixed at 6169512)
+- `copywriter`: merged (reviewed at b9306af, aligned at 9eea26b)
 - `graphic-designer`: merged (reviewed at 4142242, aligned at 558dbd4)
-- `social-media-manager`: merged (reviewed at 529f656, fixed at bf91a25)
+- `social-media-manager`: merged (reviewed at 529f656, aligned at 136577e)
 - `performance-lead`: merged (reviewed at 35344a1, aligned at d2e4fdd)
 - `ppc-specialist`: merged (reviewed at 8f7c150, aligned at 6d0b695)
-- `cro-specialist`: merged (reviewed at 3a9f1b5, fixed at 27862c3)
-- `crm-email-specialist`: merged (reviewed at 17a9718, fixed at f46e0c9)
+- `cro-specialist`: merged (reviewed at 3a9f1b5, aligned at 12dbca2)
+- `crm-email-specialist`: merged (reviewed at 17a9718, aligned at 030bba3)
 - `web-developer`: merged (reviewed at c0cd2fc, aligned at 44feda9)
 - `marketing-analyst`: merged (reviewed at 49634cb, aligned at 8a7c6af)
 
@@ -84,13 +84,13 @@ Shared packs:
 
 - `uae-market`: merged (reviewed at d183ee1, fixed at 488739f)
 - `compliance`: merged (reviewed at a64a558, fixed at 4d7bdef)
-- `measurement`: merged (reviewed at dc1553f, aligned at 921e5ad)
-- `platform-specs`: merged (reviewed at dcd5e42, fixed at 707fe5c)
-- `ecommerce`: merged (reviewed at ca537b5, fixed at dfad755)
+- `measurement`: merged (reviewed at dc1553f, aligned at 0d444fe)
+- `platform-specs`: merged (reviewed at dcd5e42, aligned at 61c1800)
+- `ecommerce`: merged (reviewed at ca537b5, aligned at 04f97ad)
 - `video-production`: merged (reviewed at f236bb6, fixed at 620f6d4)
 - `industry-playbooks`: in review (second pass merged after the first
   review asked for more depth; second review running)
-- `ai-search`: merged (reviewed at 8b484b3, fixed at 1f2b793)
+- `ai-search`: merged (reviewed at 8b484b3, aligned at 575ae18)
 
 Twenty sub-sessions run at once, the owner's limit. Queued units start
 as slots free.
