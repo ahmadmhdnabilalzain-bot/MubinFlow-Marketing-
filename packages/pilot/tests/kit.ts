@@ -1,0 +1,82 @@
+// What the proofs share: a run folder outside the repository, a
+// made-up client's decisions file, and a scripted stand-in for the
+// model that goes through the real runner and the real tool host.
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import type { MarketingTask } from "@payroll/contract";
+import type { ModelSession } from "@payroll/marketing-runner";
+import { scriptOf } from
+  "../../marketing/tests/marketing/services/m2a-kit";
+import type { Decisions } from "../src/decisions";
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(
+  import.meta.url)), "../../..");
+export const CLIENT = "demo-bakery";
+
+export const tempRun = () =>
+  mkdtempSync(path.join(tmpdir(), "pilot-test-"));
+
+/** The model of a test: it makes the calls the step asks for. */
+export function scripted(seen: MarketingTask[] = []):
+  (t: MarketingTask) => ModelSession {
+  return (t) => ({ run: async (r) => {
+    seen.push(t);
+    for (const c of scriptOf(t).calls) {
+      // the sample rules send alone, which only a level 2 release may
+      const doc = (c.input as { document?: { body?: {
+        machineBoundaries?: { sendAlone: unknown[] } } } }).document;
+      if (t.artifact === "community-rules" && doc?.body?.machineBoundaries) {
+        doc.body.machineBoundaries.sendAlone = [];
+      }
+      await r.dispatch(c.tool, c.input);
+    }
+    return { reason: "finished", turns: 2, costMicros: 1000,
+      usage: { inputTokens: 100, outputTokens: 50, cachedTokens: 0 } };
+  } });
+}
+
+const OWNER = { userId: "u-owner-1", name: "Sam Owner",
+  role: "client-owner" as const };
+
+/** A made-up client's decisions: intake only, no approvals. */
+export function decisionsOf(more: Partial<Decisions> = {}): Decisions {
+  return { client: CLIENT, period: "2026-12", people: { owner: OWNER },
+    intake: { by: "owner", at: "2026-12-06T08:00:00+04:00",
+      website: "https://demo-bakery.example/",
+      socialLinks: [{ platform: "instagram",
+      url: "https://instagram.example/demo-bakery" }],
+      notes: "A small family bakery. Made up for this test." },
+    decisions: [], ...more };
+}
+
+export function writeDecisions(folder: string, d: Decisions) {
+  writeFileSync(path.join(folder, "decisions.json"),
+    JSON.stringify(d, null, 2));
+}
+
+/** The owner, as a test plays them: one decision for each stop. */
+export function answerAll(waiting: readonly { kind: string;
+  artifact: string; version: number; key?: string; screen?: string }[],
+  have: Decisions["decisions"]): Decisions["decisions"] {
+  const out = [...have];
+  for (const s of waiting) {
+    if (s.screen === "plan") {
+      if (!out.some((d) => d.kind === "plan")) {
+        out.push({ kind: "plan", id: "plan-1", by: "owner",
+          at: new Date().toISOString(), card: "pm_demo_a1" });
+      }
+      continue;
+    }
+    const kind = s.kind === "release" ? "release-document"
+      : s.kind === "client-approve" ? "approve-document" : undefined;
+    if (!kind) continue;
+    const id = `${kind}-${s.artifact}-${s.version}`;
+    if (out.some((d) => d.id === id)) continue;
+    out.push({ kind, id, by: "owner", at: new Date().toISOString(),
+      artifact: s.artifact, version: s.version,
+      ...(s.key ? { key: s.key } : {}) } as never);
+  }
+  return out;
+}
