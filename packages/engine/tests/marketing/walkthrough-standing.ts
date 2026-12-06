@@ -24,6 +24,9 @@ export function docOf(docs: readonly Doc[], artifact: string) {
   return live.sort((a, b) => b.envelope.version - a.envelope.version)[0];
 }
 
+const STATED: { [w: string]: string } = { platforms: "instagram, facebook",
+  slots: "slot-1", campaigns: "slot-1", "reply classes": "slot-1" };
+
 /** A valid record of a kind, built on the document it is based on. */
 export function recordOf(
   kind: Kind,
@@ -34,7 +37,8 @@ export function recordOf(
 ): Record {
   const base = kind.basedOn === null ? undefined : docOf(docs, kind.basedOn);
   const states = Object.fromEntries(
-    marketingStatedWords(kind.id).map((w) => [w, `The ${w} are stated.`]));
+    marketingStatedWords(kind.id).map((w) => [w, STATED[w]
+      ?? `The ${w} are stated.`]));
   return MarketingStandingRelease.parse({
     id: `${kind.id}-1`, kind: kind.id, client, owner: kind.owner,
     ...(base ? { basedOn: { artifact: base.envelope.artifact,
@@ -42,7 +46,9 @@ export function recordOf(
     states, level: Math.max(1, kind.fromLevel),
     start: dayOf(day), end: dayOf(day + 90), releasedBy:
       { name: "Walk Person", role: "Owner" }, releasedOn: dayOf(day),
-    status: "active", ...patch,
+    status: "active", ...(MARKETING_ACTION_CLASSES.some((c) =>
+      c.kind === "paid" && c.standing === kind.id)
+      ? { limits: { budgetCap: "1000.00" } } : {}), ...patch,
   });
 }
 
@@ -60,8 +66,16 @@ export function decide(
   base: Pick<MarketingActionRequest, "client" | "level" | "today">,
   patch: Partial<MarketingActionRequest> = {},
 ) {
+  const rec = patch.record;
+  const usage = rec === undefined ? {} : { usage: { record: rec.id,
+    client: rec.client, period: base.today.slice(0, 7),
+    amountSpent: "0.00", actionsPerDay: [] } };
   return marketingDecideAction({
     action: c.id, agent: c.owner as MarketingActionRequest["agent"],
-    flags: [] as MarketingNeverId[], ...base, ...patch,
+    flags: [] as MarketingNeverId[], totalEnforced: true,
+    platform: "instagram" as const,
+    item: "slot-1", ...(c.kind === "paid" ? { amount: "10.00" } : {}),
+    ...usage,
+    ...base, ...patch,
   });
 }

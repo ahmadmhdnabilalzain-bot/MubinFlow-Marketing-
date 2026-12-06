@@ -1,5 +1,6 @@
 import { MarketingAgentId } from "@payroll/contract";
 import { marketingApprovalRequired } from "./common";
+import { marketingStandingCovers } from "./standing-cover";
 import { badDate, done, no, wrongStatus } from "./status-core";
 import type { MarketingMoveContext as Ctx, Out } from "./status-core";
 import type { MarketingMove } from "./status-moves";
@@ -54,12 +55,10 @@ function standing(c: Ctx, m: Release): Out | null {
   const bad = (why: string) => no("standing-release-invalid", why);
   if (!rec) return bad("The standing release named is not given.");
   if (rec.id !== m.standingRelease) return bad("Another record is named.");
-  if (rec.client !== c.env.client) return bad("It is another client's.");
-  if (rec.status !== "active") return bad(`The record is ${rec.status}.`);
-  if (c.facts.today < rec.start || c.facts.today > rec.end) {
-    return bad("Today is outside the record's dates.");
-  }
-  return rec.level > m.level ? bad("The record is above the level.") : null;
+  const covers = marketingStandingCovers({ artifact: c.env.artifact,
+    client: c.env.client, level: m.level, today: c.facts.today,
+    records: [rec] });
+  return covers.ok ? null : bad(covers.message);
 }
 
 function gate(c: Ctx, m: Release): Out | null {

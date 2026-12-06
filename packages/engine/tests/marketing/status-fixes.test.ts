@@ -5,7 +5,8 @@ import {
 } from "../../src/marketing/status";
 import type { MarketingMove } from "../../src/marketing/status";
 import {
-  approvalOf, approver, clientOwned, entries, envelope, facts, noSigner,
+  approvalOf, approver, clientOwned, coveringKind, entries, envelope, facts,
+  noSigner,
   plain, reviewed, signer, unlessStanding, unreleasable, usedAsIs,
   withApprover,
 } from "./helpers";
@@ -24,8 +25,8 @@ const run = (e: Entry, status: string, move: unknown, f: object = {},
 const code = (r: ReturnType<typeof run>) => (r.ok ? "ok" : r.code);
 const sOff = (e: Entry, date = D1) => ({ signOff: { by: signer(e), date } });
 const rec = (over: object = {}) => ({ id: "Calendar",
-  kind: "released-content-calendar", client: "Test Client", owner: "x",
-  states: {}, level: 1, start: "2026-12-01", end: "2027-06-01",
+  kind: coveringKind(unlessStanding()), client: "Test Client", owner: "x",
+  states: {}, level: 2, start: "2026-12-01", end: "2027-06-01",
   status: "active", releasedBy: { name: "L", role: "D" },
   releasedOn: "2026-11-30", ...over }) as never;
 
@@ -166,7 +167,8 @@ describe("required reviewers", () => {
 
 describe("naming a standing release", () => {
   const e = unlessStanding();
-  const go = (f: object, move = rel({ standingRelease: "Calendar" })) =>
+  const go = (f: object, move = rel({ standingRelease: "Calendar",
+    level: 2 })) =>
     code(run(e, "signed-off", move, f, sOff(e)));
   it("drops the client approval only with a fitting record", () => {
     expect(go({ standingRelease: rec() })).toBe("ok");
@@ -181,13 +183,23 @@ describe("naming a standing release", () => {
       end: "2027-01-21" }) }],
     ["one that has ended", { standingRelease: rec({ start: "2026-01-01",
       end: "2026-12-19" }) }],
-    ["one above the level", { standingRelease: rec({ level: 2 }) }],
+    ["one of a kind the producer does not hold",
+      { standingRelease: rec({ kind: "reply-rules" }) }],
   ])("refuses %s", (_n, f) => {
     expect(go(f)).toBe("standing-release-invalid");
   });
+  it("refuses a record above the release's level", () => {
+    const m = rel({ standingRelease: "Calendar", level: 1 });
+    expect(go({ standingRelease: rec({ level: 2 }) }, m))
+      .toBe("standing-release-invalid");
+  });
+  it("covers only where the producer's cell is standing", () => {
+    const m = rel({ standingRelease: "Calendar", level: 1 });
+    expect(go({ standingRelease: rec({ level: 1 }) }, m))
+      .toBe("standing-release-invalid");
+  });
   it("a level-2 record is fine at a level-2 release", () => {
-    const m = rel({ standingRelease: "Calendar", level: 2 });
-    expect(go({ standingRelease: rec({ level: 2 }) }, m)).toBe("ok");
+    expect(go({ standingRelease: rec({ level: 2 }) })).toBe("ok");
   });
   it("without a name the client approval is still needed", () => {
     expect(go({ standingRelease: rec() }, rel()))
