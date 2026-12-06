@@ -17,6 +17,10 @@ export const contrastRatio = (a: number, b: number): number =>
  * picture whose worst gray in the text zone is `bgGray`. Grays are
  * sRGB-encoded 0..1; a scrim blends in the encoded space, as CSS does.
  */
+/** Headroom over the target: the measured grays are a 64 x 64 sample
+ * of the picture, and the push moves it a little. */
+export const SCRIM_MARGIN = 1.15;
+
 export function scrimAlpha(
   bgGray: number, textGray: number, target: number,
 ): number {

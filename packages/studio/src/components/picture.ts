@@ -3,7 +3,7 @@ import { ease, lerp, progress } from '../easing';
 import type { Ctx, StudioNode } from '../node';
 import { p } from '../props';
 import {
-  coverFit, need, scrimAlpha, sourceUrl,
+  SCRIM_MARGIN, coverFit, need, scrimAlpha, sourceUrl,
 } from '../picturekit';
 
 interface Props {
@@ -36,7 +36,7 @@ function scrimNode(pr: Props, ctx: Ctx): StudioNode[] {
   const [y0, y1] = ZONES[pr.zone];
   const g = ctx.derived[`${ctx.clipId}.gray`] ?? 1;
   const textGray = pr.text === 'light' ? 1 : 0;
-  const a = scrimAlpha(g, textGray, pr.contrast);
+  const a = scrimAlpha(g, textGray, pr.contrast * SCRIM_MARGIN);
   const rgb = pr.text === 'light' ? '0,0,0' : '255,255,255';
   const f = FEATHER;
   const stop = (o: number) => `rgba(${rgb},${o})`;

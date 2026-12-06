@@ -121,3 +121,14 @@ export function exitFade(ctx: Ctx, frames: number): number {
   const left = ctx.length - 1 - ctx.frame;
   return Math.min(1, Math.max(0, left / frames));
 }
+
+/** Slack the font's own box has beyond its line height, as a share. */
+export const INK_SLACK = 1.18;
+
+/** y (0..1) moved, if need be, so a block of height h stays inside the
+ * safe zone; the font box is taller than the line, hence INK_SLACK. */
+export function clampY(ctx: Ctx, y: number, h: number): number {
+  const room = safeHeight(ctx);
+  const half = (h * INK_SLACK) / 2 / room;
+  return Math.min(1 - half, Math.max(half, y));
+}

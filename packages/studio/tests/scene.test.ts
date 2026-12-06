@@ -51,7 +51,9 @@ describe('every component is a pure function of props and frame', () => {
               expect(keys.has(n.key), `${n.key} at ${f}`).toBe(false);
               keys.add(n.key);
               for (const v of Object.values(n.style ?? {})) {
-                if (typeof v === 'number') expect(Number.isFinite(v)).toBe(true);
+                if (typeof v === 'number') {
+                  expect(Number.isFinite(v)).toBe(true);
+                }
                 if (typeof v === 'string') expect(v).not.toContain('NaN');
               }
             });
@@ -63,7 +65,9 @@ describe('every component is a pure function of props and frame', () => {
 
 function leaves(nodes: StudioNode[]): string[] {
   const out: string[] = [];
-  walk(nodes, (n) => { if (n.text !== undefined && !n.children) out.push(n.text); });
+  walk(nodes, (n) => {
+    if (n.text !== undefined && !n.children) out.push(n.text);
+  });
   return out;
 }
 
@@ -169,7 +173,7 @@ describe('counter', () => {
     }
   });
 
-  it('writes Eastern digits on request and keeps the number left to right', () => {
+  it('writes Eastern digits on request, number left to right', () => {
     const raw = mk({ digits: 'eastern' });
     const row = frames(raw, 100)[0]?.nodes[0];
     expect(slots(raw, 100).map((s) => s.text).join('').trim())
@@ -252,7 +256,7 @@ describe('picture', () => {
     expect(Number(img(0)?.style?.height)).toBeGreaterThanOrEqual(1920);
   });
 
-  it('computes the scrim from what the picture measured behind the text', () => {
+  it('computes the scrim from what the picture measured', () => {
     const pre = build(mk({}));
     const alpha = (gray: number) => {
       pre.derived['p.gray'] = gray;

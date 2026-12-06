@@ -3,7 +3,7 @@ import { ease, progress } from '../easing';
 import type { Ctx, StudioNode } from '../node';
 import { p, type TextValue } from '../props';
 import {
-  fitPx, safeHeight, safeWidth, textStyle, wordsOf,
+  INK_SLACK, fitPx, pickFont, safeHeight, safeWidth, textStyle, wordsOf,
 } from '../textkit';
 
 interface Props {
@@ -30,7 +30,8 @@ export function readingFrames(en: number, ar: number, fps: number): number {
     + SETTLE_FRAMES;
 }
 
-const isLink = (t: string): boolean => /^(www\.|https?:|\S+@)|\.\w{2,}$/.test(t);
+const LINK = /^(www\.|https?:|\S+@)|\.\w{2,}$/;
+const isLink = (t: string): boolean => LINK.test(t);
 
 /** Reading time of the card in frames for its words. */
 export function neededFrames(pr: Props, fps: number): number {
@@ -63,9 +64,41 @@ function block(
       flexDirection: 'column', alignItems: 'center' } };
 }
 
+const LH = { en: 1.08, ar: 1.3 };
+const GAP = 0.03;
+const PAD = 0.08;
+
+/** Height of a stack of lines at a Latin size, with script scales. */
+function stackHeight(
+  tvs: TextValue[], px: number, scale: (l: 'en' | 'ar') => number,
+): number {
+  return tvs.reduce((h, t) => h + t.text.split('\n').length * px
+    * scale(t.lang) * LH[t.lang], 0);
+}
+
+/** Sizes of mark and action: the rule's sizes, shrunk together (never
+ * past the bands) until the whole column fits the safe height. */
+export function planSizes(
+  pr: Props, u: number, safeH: number, scale: (l: 'en' | 'ar') => number,
+): { mark: number; action: number; fits: boolean } {
+  const bi = pr.action.length > 1;
+  const base = { mark: 200 * u, action: (bi ? 96 : 112) * u };
+  const fixed = 120 * u + stackHeight(pr.terms, 44 * u, scale)
+    + safeH * (GAP * 3 + PAD);
+  for (let k = 1; k >= 0.55; k -= 0.05) {
+    const mark = base.mark * k;
+    const action = Math.max(base.action * k, 87 * u);
+    const h = fixed + stackHeight(pr.mark, mark, scale)
+      + stackHeight(pr.action, action, scale);
+    if (h * INK_SLACK <= safeH) return { mark, action, fits: true };
+  }
+  return { mark: base.mark * 0.55, action: 87 * u, fits: false };
+}
+
 function render(pr: Props, ctx: Ctx): StudioNode[] {
   const u = ctx.canvas.height / 1920;
-  const bi = pr.action.length > 1;
+  const sc = (l: 'en' | 'ar') => pickFont(ctx.fonts, l, 700).scale;
+  const sizes = planSizes(pr, u, safeHeight(ctx), sc);
   const pillW = Math.min(safeWidth(ctx), 760 * (ctx.canvas.width / 1080));
   const pill: StudioNode = { key: 'pill', tag: 'div', children: [
     block(ctx, 'addr', [pr.address], 56 * u, 8, pr.accentText).children
@@ -74,14 +107,16 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
     borderRadius: 60 * u, display: 'flex', alignItems: 'center',
     justifyContent: 'center', opacity: arrive(ctx, 8).opacity } };
   const col: StudioNode = { key: 'col', tag: 'div', children: [
-    block(ctx, 'mark', pr.mark, 200 * u, 0, pr.color),
-    block(ctx, 'act', pr.action, (bi ? 96 : 112) * u, 4, pr.color),
+    block(ctx, 'mark', pr.mark, sizes.mark, 0, pr.color),
+    block(ctx, 'act', pr.action, sizes.action, 4, pr.color),
     pill,
     block(ctx, 'terms', pr.terms, 44 * u, 12, pr.color, 400),
   ], style: { position: 'absolute', left: ctx.safe.left,
-    width: safeWidth(ctx), top: ctx.safe.top, height: safeHeight(ctx),
+    width: safeWidth(ctx), top: ctx.safe.top,
+    height: safeHeight(ctx), boxSizing: 'border-box',
+    padding: `${safeHeight(ctx) * 0.04}px 0`,
     display: 'flex', flexDirection: 'column', alignItems: 'center',
-    justifyContent: 'space-evenly' } };
+    justifyContent: 'space-between' } };
   const ground: StudioNode = { key: 'ground', tag: 'div',
     style: { position: 'absolute', left: 0, top: 0, width: ctx.canvas.width,
       height: ctx.canvas.height, background: pr.ground,
@@ -129,10 +164,18 @@ export const endCard = defineComponent<Props>({
   ],
   render,
   check: (pr, env) => {
+    const out: string[] = [];
+    const u = env.canvas.height / 1920;
+    const safeH = env.canvas.height - env.safe.top - env.safe.bottom;
+    if (!planSizes(pr, u, safeH, () => 1.2).fits) {
+      out.push('property "terms": the lines do not fit the safe zone '
+        + 'height at the smallest sizes of the rule; use fewer lines');
+    }
     const need = neededFrames(pr, env.fps);
-    if (need <= env.clipFrames) return [];
-    return [`property "action": the card needs ${need} frames to be read `
-      + `(24 to settle plus the reading time of its words), but the clip `
-      + `has ${env.clipFrames}; use fewer words, or lengthen the clip`];
+    if (need <= env.clipFrames) return out;
+    return [...out, `property "action": the card needs ${need} frames `
+      + 'to be read (24 to settle plus the reading time of its words), '
+      + `but the clip has ${env.clipFrames}; use fewer words, or lengthen `
+      + 'the clip'];
   },
 });

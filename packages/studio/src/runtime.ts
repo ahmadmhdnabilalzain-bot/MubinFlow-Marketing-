@@ -28,6 +28,8 @@ export interface InkBox {
   clip: string;
   key: string;
   text: string;
+  /** Computed text colour, as css rgb(). */
+  color: string;
   x: number;
   y: number;
   w: number;
@@ -136,7 +138,8 @@ function ink(): InkBox[] {
     const b = r.getBoundingClientRect();
     const clip = el.closest<HTMLElement>('[data-clip]')?.dataset.clip ?? '';
     out.push({ clip, key: el.dataset.key ?? '', text: el.textContent ?? '',
-      x: b.x, y: b.y, w: b.width, h: b.height });
+      color: getComputedStyle(el).color, x: b.x, y: b.y, w: b.width,
+      h: b.height });
   });
   return out;
 }

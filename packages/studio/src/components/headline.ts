@@ -3,8 +3,8 @@ import { ease, type EaseName, progress } from '../easing';
 import type { Ctx, StudioNode } from '../node';
 import { p, type TextValue } from '../props';
 import {
-  exitFade, fitPx, lettersOf, linesOf, safeBox, safeWidth, textAlign,
-  textStyle, wordsOf,
+  clampY, exitFade, fitPx, lettersOf, linesOf, safeBox, safeWidth, textAlign,
+  pickFont, textStyle, wordsOf,
 } from '../textkit';
 
 interface Props {
@@ -85,11 +85,14 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
     return { key: `l${li}`, tag: 'div', children: kids,
       style: { ...pose, textAlign: textAlign(pr.text.lang, pr.align) } };
   });
+  const lh = Number(textStyle(ctx, pr.text.lang, size).lineHeight);
+  const h = linesOf(pr.text.text).length * size * lh
+    * pickFont(ctx.fonts, pr.text.lang, 700).scale;
   const box = {
     key: 'box', tag: 'div', ink: true, children: lines as StudioNode[],
     lang: pr.text.lang, dir: pr.text.lang === 'ar' ? 'rtl' : 'ltr',
     style: {
-      ...safeBox(ctx, pr.y, { opacity: fade }),
+      ...safeBox(ctx, clampY(ctx, pr.y, h), { opacity: fade }),
       ...textStyle(ctx, pr.text.lang, size, { color: pr.color }),
     },
   } as StudioNode;

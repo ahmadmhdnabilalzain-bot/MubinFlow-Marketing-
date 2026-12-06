@@ -35,7 +35,8 @@ describe('bezier presets', () => {
   });
 
   it('is monotonic unless it overshoots by design', () => {
-    for (const n of ['standard', 'decelerate', 'accelerate', 'expoOut'] as const) {
+    const names = ['standard', 'decelerate', 'accelerate', 'expoOut'] as const;
+    for (const n of names) {
       let prev = 0;
       for (let i = 1; i <= 100; i++) {
         const v = ease(n, i / 100);
@@ -47,7 +48,9 @@ describe('bezier presets', () => {
 
   it('back-out overshoots to about 1.09 and returns', () => {
     let peak = 0;
-    for (let i = 0; i <= 1000; i++) peak = Math.max(peak, ease('backOut', i / 1000));
+    for (let i = 0; i <= 1000; i++) {
+      peak = Math.max(peak, ease('backOut', i / 1000));
+    }
     expect(peak).toBeGreaterThan(1.08);
     expect(peak).toBeLessThan(1.11);
     expect(ease('backOut', 1)).toBe(1);

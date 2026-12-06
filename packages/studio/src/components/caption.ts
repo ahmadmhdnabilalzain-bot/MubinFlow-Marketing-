@@ -22,12 +22,13 @@ interface Props {
   exitFrames: number;
 }
 
-/** The page of words on screen at frame f, or null between pages. */
+/** The page of words on screen at frame f: each page stays until the
+ * next begins, the last until the clip ends; null before the first. */
 function pageAt(words: Word[], per: number, f: number): Word[] | null {
   for (let i = 0; i < words.length; i += per) {
     const page = words.slice(i, i + per);
     const next = words[i + per];
-    const end = next ? next.from - 1 : (page[page.length - 1]?.to ?? 0);
+    const end = next ? next.from - 1 : Number.POSITIVE_INFINITY;
     if (f >= (page[0]?.from ?? 0) && f <= end) return page;
   }
   return null;

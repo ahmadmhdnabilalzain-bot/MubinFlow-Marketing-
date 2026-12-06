@@ -2,7 +2,9 @@ import { defineComponent } from '../component';
 import { ease, type EaseName, lerp, progress } from '../easing';
 import type { Ctx, StudioNode } from '../node';
 import { p, type TextValue } from '../props';
-import { exitFade, safeBox, textStyle } from '../textkit';
+import {
+  cssFamily, exitFade, pickFont, safeBox, safeWidth, textStyle,
+} from '../textkit';
 
 interface Props {
   from: number;
@@ -67,8 +69,21 @@ function side(tv: TextValue | undefined, key: string): StudioNode[] {
       margin: '0 0.15em', fontSize: '0.5em' } }] : [];
 }
 
+/** Size that keeps digits and suffix inside the safe width. */
+function fitSize(pr: Props, ctx: Ctx, lang: 'en' | 'ar'): number {
+  const final = formatNumber(pr.to, pr.decimals);
+  const em = [...final].reduce((n, c) => n + (/[,.]/.test(c) ? 0.3 : 0.62),
+    0);
+  const extra = [pr.prefix, pr.suffix].reduce((n, t) => n + (t
+    ? ctx.measure(t.text, cssFamily(pickFont(ctx.fonts, t.lang, 700)), 700,
+      pr.size * 0.5) + pr.size * 0.3 : 0), 0);
+  const width = em * pr.size * pickFont(ctx.fonts, lang, 700).scale + extra;
+  return width <= safeWidth(ctx) ? pr.size : (pr.size * safeWidth(ctx)) / width;
+}
+
 function render(pr: Props, ctx: Ctx): StudioNode[] {
   const lang = pr.digits === 'eastern' ? 'ar' : 'en';
+  const size = fitSize(pr, ctx, lang);
   const number: StudioNode = { key: 'num', tag: 'span', dir: 'ltr',
     children: slots(pr, ctx, lang),
     style: { display: 'inline-block', direction: 'ltr',
@@ -78,7 +93,7 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
       ...side(pr.suffix, 'suf')],
     style: { ...safeBox(ctx, pr.y, { textAlign: 'center',
       opacity: exitFade(ctx, pr.exitFrames) }),
-    ...textStyle(ctx, lang, pr.size, { color: pr.color }),
+    ...textStyle(ctx, lang, size, { color: pr.color }),
     direction: 'ltr' } }];
 }
 

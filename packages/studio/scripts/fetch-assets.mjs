@@ -43,8 +43,8 @@ function fonts() {
     const have = (n) => fs.existsSync(path.join(dir, `${n}.woff2`));
     if (names.every(have)) continue;
     const tgz = path.join(tmp, `${pkg.replace('/', '-')}.tgz`);
-    fetchTo(`https://registry.npmjs.org/${pkg}/-/${pkg.split('/')[1]}-${ver}.tgz`,
-      tgz);
+    const leaf = pkg.split('/')[1];
+    fetchTo(`https://registry.npmjs.org/${pkg}/-/${leaf}-${ver}.tgz`, tgz);
     const got = `sha512-${crypto.createHash('sha512')
       .update(fs.readFileSync(tgz)).digest('base64')}`;
     if (got !== integrity) throw new Error(`${pkg}@${ver}: integrity differs`);

@@ -111,23 +111,22 @@ exact change (faults-and-diagnosis.md, feedback-notes.md).
   reading-time arithmetic.
 - [Transitions](transitions.md): read when joining scenes, and to
   decide whether a cut is better.
-- [Compositing basics](compositing-basics.md): read for alpha,
-  mattes, blend modes, masks, colour matching and layer order.
-- [Keying and rotoscoping](keying-and-roto.md): read when removing a
-  background or isolating a subject; what a person must do.
-- [Tracking and repair](tracking-and-repair.md): read for motion and
-  planar tracking, clean plates, object removal, stabilising and
-  rolling shutter.
-- [Character and object animation](character-and-rigs.md): read when
-  a mascot, icon or object is animated or rigged.
-- [Three-dimensional literacy](three-d-literacy.md): read when a
-  camera, light, material or product turn is in 3D.
-- [Templates and systems](templates-and-systems.md): read when
-  building reusable motion with fields, ratios and languages.
+- [Compositing basics](compositing-basics.md): read for alpha, mattes, masks.
+- [Keying and rotoscoping](keying-and-roto.md): read to remove a background.
+- [Tracking and repair](tracking-and-repair.md): read for tracking, plates.
+- [Character and object animation](character-and-rigs.md): read for rigs.
+- [Three-dimensional literacy](three-d-literacy.md): read for 3D turns.
+- [Templates and systems](templates-and-systems.md): read for reusable motion.
 - [Transparency and delivery](transparency-and-delivery.md): read
   when a motion element must carry alpha or be handed to an editor.
 - [In code](in-code.md): read when the piece is rendered by a code
   renderer of the Remotion kind.
+- [Studio catalogue](studio-catalogue.md): read when composing a piece
+  from the product's own studio components; family files:
+  [type in motion](studio-catalogue-type-in-motion.md),
+  [type in motion, part 2](studio-catalogue-type-in-motion-2.md),
+  [picture](studio-catalogue-picture.md),
+  [brand](studio-catalogue-brand.md).
 - [The motion specification](motion-specification.md): read when
   writing the document that carries out a script and brand sheet.
 - [Measuring a render](measuring-a-render.md): read before judging
