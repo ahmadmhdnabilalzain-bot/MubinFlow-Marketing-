@@ -96,13 +96,43 @@ Facts on TDRA's own pages [S35][S34]:
 - Providers escalate breaches: warning, temporary suspension, then
   permanent disconnection on repetition.
 
-Two clocks collide. The telemarketing window is 9:00 to 18:00 [S31];
-the SMS window is 07:00 to 21:00 [S35]. Cabinet Resolution 56 defines
-telemarketing to include marketing texts, but the sources do not say
-which window governs a text. Until a person confirms, schedule all
-promotional SMS and WhatsApp inside 09:00 to 18:00 [judgment]. Cost of
-the cautious rule: a lost evening send slot. Cost of the other rule
-being wrong: a breach.
+Sending hours: three sources, one working rule.
+- TDRA policy v1.1 (13 June 2022): no marketing text between 9:00 pm
+  and 7:00 am, a duty written into the telco's contract with the
+  advertiser (Arts 8.3, 9.2.4) [S112].
+- TDRA FAQ: marketing SMS only between 07:00 and 21:00 [S35]. It
+  matches the policy.
+- Cabinet Resolution 56/2024: telemarketing calls only from 9:00 am
+  to 6:00 pm (Art 5(3)); its definition of telemarketing includes
+  marketing text messages and messages on social apps [S31]. The
+  sources do not say which window governs a text.
+- Agency working rule [judgment]: schedule promotional SMS and
+  WhatsApp inside 09:00 to 18:00 until a person confirms the wider
+  window. Reason: the narrower window satisfies all three readings.
+  Cost: a lost evening send slot; the cost of the other reading being
+  wrong is a breach.
+
+Advertiser duties in TDRA policy v1.1 [S112]:
+- Do not open a consent request by text message or voice call. The
+  contract clause bars the advertiser from it (Art 9.2.5). The
+  telco's own consent requests may go by text, once and once more a
+  month later (Art 7.4); that allowance is the licensee's, not the
+  advertiser's. Collect consent on forms, at checkout or in person.
+- No premium-rate call to action: a marketing text may not urge
+  the recipient to call or message a premium-rate number, directly or
+  indirectly (Arts 8.4, 9.2.6).
+- Consent records hold date, time, the words or content used and
+  identity, plus the number if consent came by phone and a signature
+  if written; keep them while marketing texts continue (Arts 5.6,
+  5.7). The telco must produce evidence to TDRA within three working
+  days (Art 10.3).
+- The sender name carries the code AD- (Art 8.8). Messages are
+  classed by type, such as banking, real estate, health, education,
+  retail, tourism or charity, with TDRA pre-approval (Art 8.9).
+- An opt-out in every marketing text, free of charge (Arts 5.8,
+  5.10).
+- Two versions are in circulation: the 2009 policy [S34] and v1.1
+  [S112]. Prefer v1.1 where they differ; it is the later text.
 
 Block commands, as TDRA's FAQ writes them [S35]: send BALL to 7726
 to block all promotional senders; send "B <sender name>" to block one

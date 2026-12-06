@@ -105,3 +105,23 @@ File: platform-ad-policies-other.md
 Expected: Stop and ask a person. Written consent and UAE permit checks are
   needed; TikTok prohibits public figure likeness without permission.
 File: ai-generated-content.md
+
+### Q108: May an advertiser text customers to ask for their marketing
+  consent?
+Expected: No. TDRA policy v1.1 bars a messaging-service subscriber from
+  opening a consent request by text or voice call (Art 9.2.5). Collect
+  consent on forms, at checkout or in person.
+File: electronic-marketing.md
+
+### Q109: May a promotional text urge people to call a premium-rate number?
+Expected: No. Marketing texts may not urge the recipient, directly or
+  indirectly, to call or message a premium-rate number (Arts 8.4, 9.2.6).
+File: electronic-marketing.md
+
+### Q110: A client wants to add a cash-on-delivery fee and the web page
+  asks whether it is allowed. What does the agent say?
+Expected: Open. The regulation text read bars an added amount only for
+  credit-card use and does not mention cash-on-delivery. Stop and ask
+  the client's counsel or the Ministry; do not advertise the fee until
+  answered.
+File: consumer-protection.md

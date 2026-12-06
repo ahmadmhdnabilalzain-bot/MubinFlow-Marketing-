@@ -942,3 +942,43 @@ Every source used in this pack. Tags such as [S12] point here.
 - retrieved: 2026-12-06
 - tier: P
 - supports: ADGM financial promotion restriction and its exemptions
+
+## S112
+- title: Regulatory Policy: Unsolicited Electronic Communications v1.1
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority (TDRA)
+- url: https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/cellular-phone-spam-regulatory-policy-English.ashx
+- published: 2022-06-13
+- retrieved: 2026-12-06
+- tier: P
+- supports: SMS consent records, quiet hours, no consent request by text,
+  premium-rate ban, AD- prefix and message classes
+
+## S113
+- title: Update to Gambling and Games Policy: UAE (February 2026)
+- publisher: Google Ads policy help
+- url: https://support.google.com/adspolicy/answer/16856189
+- published: 2026-02-18
+- retrieved: 2026-12-06
+- tier: P
+- supports: GCGRA-authorised gaming advertisers allowed on Google from
+  10 March 2026
+
+## S114
+- title: Abu Dhabi: Fines up to Dh10,000 for unlicensed influencer
+  collaborations
+- publisher: Gulf News (reporting an ADDED circular)
+- url: https://gulfnews.com/business/economy/abu-dhabi-fines-up-to-dh10000-for-unlicensed-influencer-collaborations-1.1718828582842
+- published: 2024-06-20
+- retrieved: 2026-12-06
+- tier: S
+- supports: Abu Dhabi ADDED influencer licence and advertising permit circular
+
+## S115
+- title: Tax Agent Registration and registration requirements
+- publisher: Federal Tax Authority (UAE)
+- url: https://tax.gov.ae/en/services/registration.of.tax.agents.aspx
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: tax agent registration requirements; no advertising rule found

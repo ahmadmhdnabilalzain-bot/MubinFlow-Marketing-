@@ -44,20 +44,21 @@ Decision rules:
 
 ## 2. Status of the PDPL: what is and is not in force
 
-- The law itself is in force and active on the official portal. [S21]
+Quotable status, as at 2026-12-06: Federal Decree-Law 45 of 2021 is in
+force; a law-firm report dated 2026-11-25 says its executive
+regulations are still unpublished, and no Cabinet penalty decision
+under Article 26 was found. [S21][S29]
+
 - Art 28 set six months for executive regulations; Art 29 gives
   controllers six months from their issue to regularise. [S21]
-- As at 2026-11-25 a law firm reports the executive regulations are
-  still unpublished and that no authority has shown visible oversight
-  of private-sector compliance. [S29]
+- The report adds that no authority has shown visible oversight. [S29]
 - June 2026: a Federal AI and Data Authority was established and
   absorbs the UAE Data Office, the regulator named in the law (the law
   calls it the "Bureau"). [S29][S21]
 - Art 26 leaves administrative penalties to a Cabinet decision. I
   found no such decision on the official portal and no penalty figure
   in the PDPL text. [S21] Do not quote a PDPL fine to a client.
-- I could not check the Official Gazette after 2026-11-25. Re-check
-  the legislation portal before advising on deadlines.
+- Not checked after 2026-11-25: re-check the portal before deadlines.
 
 Consequences for work:
 - Never tell a client "the PDPL is not enforced, so skip it"
@@ -279,21 +280,20 @@ Tharwa Advisory (CRM of 1,900, "Dubai free zone", never emailed):
 Hessa wants a launch email. First question: which free zone? If DIFC
 or ADGM, legitimate interests may apply with a notice and an
 unsubscribe link [S25][S26]. If another free zone, apply the PDPL:
-no consent proof, no email. The 1,900 were collected for the
-engagement, a different purpose (Art 5(2)). [S21]
+no consent proof, no email: the 1,900 were collected for the
+engagement, another purpose (Art 5(2)). [S21]
 
 ## 11. Stop and ask a person
 
-Stop and send the question to the agency lead when:
+Stop and send the question to the account manager when:
 
 - the regime is unclear (free zone name, group structure);
 - the data is health, biometric, children's, religion, ethnicity or
   criminal record;
-- a list has no source or consent proof;
+- a list has no source or consent proof, or a client asks for
+  scraping, buying, or "legitimate interests" onshore;
 - a regulator, customer or lawyer writes about a breach or complaint;
 - data would go to a vendor or country the client has not approved;
-- a client asks for scraping, buying, or "legitimate interests"
-  onshore;
 - someone asks for erasure or access (hand to the data owner).
 
 Guidance for marketers, not legal advice; confirm with the regulator or
