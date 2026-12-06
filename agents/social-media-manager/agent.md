@@ -1798,7 +1798,7 @@ supplies with the customer's permission; never generate one.
   - signed off by: `account-manager`
   - client approval: always
   - needs first: `content-pillars` (signed-off); `marketing-strategy`
-    (signed-off)
+    (signed-off); `brand-guidelines` (signed-off)
   - needs first when the piece carries Arabic: `arabic-brand-sheet` (signed-off)
   - hands off to: `copywriter`, `graphic-designer`, `project-manager` (one
     Hand-off row for each)
