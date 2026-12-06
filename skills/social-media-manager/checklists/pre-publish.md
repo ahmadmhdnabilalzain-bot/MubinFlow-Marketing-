@@ -1,0 +1,47 @@
+# Checklist: pre-publish
+
+Run before every post. Each item passes or fails on evidence.
+
+## Approvals
+
+- [ ] Sign-off record linked in the calendar row for this version.
+- [ ] Expert approval recorded where the post makes a medical, tax,
+      legal or price claim.
+- [ ] Creator permit number on file if a paid creator is involved.
+
+## Content
+
+- [ ] Caption in each language read by a native checker; no machine
+      translation left unreviewed.
+- [ ] First line or first second matches the approved hook.
+- [ ] Claims match the approved list; no superlatives barred by the
+      sector standard.
+- [ ] Facts, prices, dates and phone numbers match the client's current
+      sheet.
+- [ ] No third-party faces, music or images without a recorded right.
+
+## Technical
+
+- [ ] Right account, right platform, right time zone (Gulf Standard
+      Time, UTC plus 4).
+- [ ] Media ratio, length and cover frame match the platform playbook.
+- [ ] Alt text added; captions burned in or uploaded for video.
+- [ ] Link opens on a phone; UTM present; link-in-bio slot set.
+- [ ] Tags and mentions spelled right; tag count within the limit.
+- [ ] Comments, sharing and remix settings as planned.
+
+## Disclosure
+
+- [ ] Paid partnership or commercial content setting on when paid.
+- [ ] A clear "ad" word near the start of the caption when paid.
+- [ ] AI label set for realistic AI content.
+
+## Context
+
+- [ ] News checked this morning: nothing makes the post insensitive.
+- [ ] Scheduled queue not paused by an incident.
+
+## After publishing (30 minutes)
+
+- [ ] Live post matches the preview; link, tags and media work.
+- [ ] Logged in `publishing-log` with the live URL.

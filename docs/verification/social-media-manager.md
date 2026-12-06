@@ -1,0 +1,70 @@
+# Verification note: social-media-manager
+
+Pack: `skills/social-media-manager/`. Evals: `evals/social-media-manager/`.
+Facts checked on 2026-12-06.
+
+## What was built
+
+- Router `SKILL.md`; 26 playbooks (15 jobs and 11 platforms), 14
+  frameworks, 6 templates, 6 examples on four fixture clients, 5
+  checklists, `uae.md`, `tools.md`, `sources.md` (143 sources).
+- Evals: 11 scenarios and a rubric with senior tells.
+
+## Coverage map
+
+- Job 1 platform strategy: `playbooks/platform-strategy.md`.
+- Job 2 calendar: `playbooks/monthly-calendar.md`, template and example.
+- Job 3 video brief: `playbooks/video-brief.md`, template, example.
+- Job 4 schedule and publish: `playbooks/schedule-and-publish.md`.
+- Job 5 community: `playbooks/community-management.md`,
+  `frameworks/response-matrix.md`, template, example.
+- Job 6 trends: `playbooks/trend-monitoring.md`.
+- Job 7 creators: `playbooks/creator-collaboration.md`,
+  `frameworks/creator-scoring.md`.
+- Job 8 crisis: `playbooks/crisis.md`, `frameworks/crisis-severity.md`.
+- Job 9 weekly report: `playbooks/weekly-report.md`.
+- Job 10 profiles and search: `playbooks/profile-and-search.md`.
+- Job 11 boosting: `playbooks/boost-handoff.md`.
+- Corrections job (make a video and graphic):
+  `playbooks/produce-video-and-graphic.md`.
+- Platform playbooks: eleven `playbooks/platform-*.md` files.
+- Topic map: matrix, hooks, best time, engagement, DMs, UGC and
+  advocacy, hashtags, metrics, API limits, brand safety and AI labels,
+  repurposing, sign-off: matching files under `frameworks/` and
+  `playbooks/`.
+- UAE angle: `uae.md`, `frameworks/bilingual-posting.md`.
+- Tools: `tools.md`.
+
+## Check results
+
+- `node tools/validate-pack.mjs skills/social-media-manager`: pass.
+- `node tools/check-lines.mjs`: pass.
+- Links to shared packs are deferred until those packs merge.
+
+## What remains
+
+- Sources: 143 pages, each with its own id. The 300-line cap does not
+  apply to `sources.md`, so the checker reports one `length` failure
+  for it; the lead has accepted this.
+- Second pass re-opened these pages and confirmed the figures: Instagram
+  content publishing (it prints both 100 and 50 posts per 24 hours),
+  YouTube quota costs, X automation rules and pay-per-use prices,
+  TikTok content sharing guidelines (an in-house uploader for managed
+  accounts is listed as not acceptable), LinkedIn Page video limits,
+  Instagram reel size help page, Hootsuite API overview.
+- Items tagged `[unverified]` could not be confirmed on an opened page:
+  Instagram in-app reel and caption limits, Business Suite scheduling
+  horizon, advertiser permit terms on an official page, giveaway permit
+  rules, any WhatsApp Channels API, Snapchat UAE audience figure, Later
+  API, PDPL executive regulations status, DoH Abu Dhabi rules.
+- Platform limits and prices change; re-verify before relying on them.
+- The reference plugin `social-media-skills` was not installed in this
+  session, so coverage came from the brief's topic map.
+- Corrections of 2026-12-06 applied: `## Acting alone` section, a
+  playbook for producing a video and graphic, artifact ids in playbook
+  inputs, fixture margins and conversion rates used in examples.
+- Review fixes applied: YouTube ranking claims re-cited to the pages that
+  state them, Facebook Pages and Messenger automation rules added,
+  X approval wording confirmed on the page, hospitality row added,
+  API limits file reordered, WhatsApp Channels API status stated, three
+  eval scenarios rewritten with rubric tells for scores 2 and 3.

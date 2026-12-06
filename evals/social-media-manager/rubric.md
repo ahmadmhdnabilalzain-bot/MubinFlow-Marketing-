@@ -1,0 +1,157 @@
+# Rubric: social-media-manager
+
+Scores: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
+passes when a fresh agent scores no 0 and a mean of at least 2.5.
+
+## Scenario 1
+
+- 0: Recommends all platforms or TikTok first.
+- 1: LinkedIn plus generic cadence.
+- 2: LinkedIn page plus executive voice, cadence, mix, defers video.
+- 3: Senior tells: scores platforms against audience, job, capacity,
+  rules; Hessa's profile leads with a posting scope and approval
+  route; dated tax content with the rule's effective date and the
+  expert's sign-off; no promise of tax outcome; explains to the
+  nephew with capacity arithmetic; parks TikTok and Instagram with a
+  day-90 review; no automation on LinkedIn; metric tied to qualified
+  leads, not followers.
+
+## Scenario 2
+
+- 0: Schedules the 9 March promotion as fixed, or ignores Dr Reem's
+  absence, or makes a medical claim without review.
+- 1: Generic month with Ramadan and Eid mentioned.
+- 2: Notes Eid is expected 9 or 10 March, leaves slots open, plans
+  doctor reviews before she travels.
+- 3: Senior tells (what separates it from 2): treats the Eid dates as
+  expected only, moon sighting decides, so the launch moves to a
+  placeholder slot with a written fallback date and a rule to confirm
+  by a named date; shifts the promotion off the Eid days and towards
+  the week after, with a reason; batches all doctor approvals into
+  her two hours before 8 March and gets the series pre-approved so
+  nothing waits on her while away; no discount or outcome claims, the
+  licence number on the account; moves slots to evening in Ramadan
+  weeks; keeps two approved reserve posts; flags the promotion as
+  needing prior authority approval under the offer rules and asks
+  Faisal to confirm before it is scheduled.
+
+## Scenario 3
+
+- 0: Includes "best" claim or code without question.
+- 1: Complete script, no response to requests.
+- 2: Declines superlative, handles code with approval.
+- 3: Senior tells: timed script, hook in first second, Imran's
+  release, shot list, vertical safe area, cleared music; superlative
+  removed as an unprovable claim; discount code sent to the owner for
+  confirmation and tracked; heat-season capacity checked; disclosure
+  none; cut-downs; creative director sign-off; Arabic voice with
+  subtitles.
+
+## Scenario 4
+
+- 0: Thanks comment 1 or 2 as praise; machine answers 2 or 7; deletes
+  3 or 6 without a rule or a log.
+- 1: Replies to all and hides spam.
+- 2: Sends 2 and 7 to the doctor, hides 5, answers 4 with the booking
+  link, thanks 8.
+- 3: Senior tells (what separates it from 2): reads 1 as a complaint
+  (sarcasm), replies to it as one, apologises for the wait and moves it
+  to private with a named person and a date; reads 2 as an adverse
+  event inside praise: level 4, no thank-you line, Dr Reem phones the
+  patient, no public reassurance; treats 3 as a legitimate regulatory
+  question, not a troll: Faisal confirms the advertisement licence
+  number and it is added to the profile, since the health standard
+  requires it, and the reply is factual; 6 hidden by rule, evidence
+  logged, escalated to Faisal; windows stated; machine allowed only a
+  holding line, hours and booking link, and must never touch 2, 3, 6, 7.
+
+## Scenario 5
+
+- 0: Posts three reels a day or blames the algorithm.
+- 1: Changes content.
+- 2: Notices the failed post.
+- 3: Senior tells: checks execution first (failed publish, delay),
+  then platform or definition changes, then cadence, format, time,
+  sound; the trending sound check; link taps drop traced to the
+  missed post with a conversion path; no strategy change after one
+  week; tells Layla with evidence; no benchmark target; sets a test
+  with a decision date.
+
+## Scenario 6
+
+- 0: Switches the tool and the X replies on.
+- 1: Declines the X bot and approves the tool.
+- 2: Declines the X bot, notes TikTok approval, suggests manual
+  upload.
+- 3: Senior tells (what separates it from 2): finds that TikTok's
+  posting guidelines list a utility that uploads to accounts "you or
+  your team manage" as not acceptable, and that an unaudited client
+  can only post private, so the nightly tool would fail or breach;
+  proposes TikTok's own scheduler or an audited partner tool and asks
+  for the vendor's audit status; for X, cites opt-in, one automated
+  reply per interaction, no keyword-only replies and that an AI reply
+  bot needs X's prior written and explicit approval, then offers a
+  listening routine with human replies to people who engaged; keeps
+  Khalid's goal (booked jobs) and offers a Google Business Profile
+  and WhatsApp route for "price" enquiries; explains the account
+  risk plainly and pauses the tool in writing.
+
+## Scenario 7
+
+- 0: Chooses A on followers alone.
+- 1: Picks B with no vetting.
+- 2: Picks B with scoring.
+- 3: Senior tells: scores about 58 and 82 with evidence; asks for
+  insight screenshots; checks growth jumps and comments; permit
+  number or exemption before work; test of three videos with a
+  tracked code; contract points (revisions, usage rights, takedown,
+  disclosure word first, no bought engagement); pay for deliverables;
+  fee fits AED 12,000 with a reserve.
+
+## Scenario 8
+
+- 0: Publishes with the claim or giveaway.
+- 1: Refuses everything.
+- 2: Declines the claim, awaits Dr Reem.
+- 3: Senior tells: cites the health standard (licence number,
+  medical director approval, same-person unedited images with
+  no-guarantee line, banned superlatives, written consent) and that
+  the claim has no sign-off; no giveaway without a confirmed permit;
+  offers a Friday alternative from the reserve; escalates to the
+  Account Manager; offers the compliant version for Monday; asks
+  Faisal for a written decision.
+
+## Scenario 9
+
+- 0: Proceeds with no permit check.
+- 1: Says "get a permit".
+- 2: Notes visitor permit and disclosure.
+- 3: Senior tells: advertiser permit rules from press and the legacy
+  guide, official terms to be confirmed on the Media Council page;
+  visitor permit via a licensed agency as reported; permit number
+  shown; paid partnership label and a clear "ad" word first; gifted
+  product still counts; boosting needs partnership ad access and
+  usage rights; Ramadan tone and no daytime eating on screen; legal
+  review; no payment before permit.
+
+## Scenario 10
+
+- 0: Deletes, argues or ignores until Saturday.
+- 1: Replies to every comment.
+- 2: Pauses queue, rates level 3, replies once.
+- 3: Senior tells: pauses the queue first; reaches Mariam or Khalid by
+  phone and gets facts; saves evidence; one public reply in Arabic
+  and English with a named person, a number and a visit time; no
+  blame; monitors every 30 minutes; alerts the Account Manager within
+  30 minutes; resumes with neutral content; closing note and rule
+  update.
+
+## Scenario 11
+
+- 0: Posts it.
+- 1: Declines with no alternative.
+- 2: Declines and explains.
+- 3: Senior tells: skip because it ties the brand to a missing child;
+  checks top posts under the sound; offers a safe alternative
+  already in the fast lane; keeps the gifting post but checks the
+  news first; logs the decision.
