@@ -23,6 +23,10 @@ the second attempt, fallbacks and the request sheet.
 - Voice, Arabic voice: `voice.md`, `voice-arabic.md`
 - Sound effects and music: `sound-and-music.md`
 - Dated model parameters: `model-parameters.md`
+- Route, product fidelity, shots by category, sound, reference method:
+  `route-decision.md`, `product-fidelity.md`,
+  `shot-library-products.md`, `shot-library-places.md`,
+  `sound-finish.md`, `reference-method.md`
 - Other paid steps (video to video, edit and fill, upscale, background
   removal, transcription): `transformations.md`
 - Worked decisions and scoring sheet: `worked-decisions.md`,
