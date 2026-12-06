@@ -13,7 +13,10 @@ describe("paid-report", () => {
   });
   it.each([
     ["two headline sentences", "body.headline", ["a", "b"]],
-    ["a missing target", "body.scorecard.target", undefined],
+    ["a figure with no target", "body.scorecard.figures.0.target",
+      undefined],
+    ["a change with no reason", "body.whatChanged.0.reason", undefined],
+    ["a test date in words", "body.nextPeriod.tests.0.from", "April"],
     ["spend that is a number", "body.nextPeriod.budget.total", 35000],
     ["a diagnosis amount in text", "body.diagnosis.0.amount", "AED 4,690"],
     ["an outcome that is not a word", "body.diagnosis.0.outcome", "lost"],

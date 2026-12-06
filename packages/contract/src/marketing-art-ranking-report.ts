@@ -18,6 +18,16 @@ const Kpi = z.strictObject({
   lastMonth: marketingKnown(MarketingQuantity),
   lastYear: marketingKnown(MarketingQuantity),
   target: marketingKnown(MarketingQuantity),
+}).superRefine((r, ctx) => {
+  const unit = (v: unknown) => (v && typeof v === "object" && "unit" in v
+    ? String((v as { unit: string }).unit) : "aed");
+  const known = (v: unknown) => !(v && typeof v === "object"
+    && "notKnown" in v);
+  if (known(r.thisMonth) && known(r.target)
+    && unit(r.thisMonth) !== unit(r.target)) {
+    ctx.addIssue({ code: "custom", path: ["target"],
+      message: "the target is in the same unit as the measure" });
+  }
 });
 
 const Movement = z.strictObject({
@@ -26,10 +36,10 @@ const Movement = z.strictObject({
 });
 
 const Shipped = z.strictObject({
-  changeSet: text(1, 40),
+  changeSet: z.string().regex(/^CS-\d+$/),
   date: IsoDate,
   change: text(1, 200),
-  firstRead: marketingKnown(marketingProse(500)),
+  firstRead: text(1, 200),
 });
 
 const Cluster = z.strictObject({
@@ -42,7 +52,8 @@ const Cluster = z.strictObject({
 
 const Link = z.strictObject({
   link: text(1, 200),
-  pageLifted: marketingKnown(text(1, 200)),
+  followed: z.boolean(),
+  pageLifted: text(1, 200),
 });
 
 const Local = marketingOptionalSection({
@@ -51,8 +62,9 @@ const Local = marketingOptionalSection({
   directionRequests: marketingKnown(MarketingMeasure),
   reviewCount: MarketingCount,
   rating: MarketingMeasure,
-  replyRate: marketingKnown(MarketingMeasure),
+  replyRate: MarketingMeasure,
   linksWon: marketingTable(Link),
+  outreachInProgress: marketingProse(500),
 });
 
 /** The body of the monthly ranking report, one key per section. */
@@ -64,13 +76,20 @@ export const MarketingRankingReportBody = z.strictObject({
   rankings: marketingTable(Cluster, { min: 1 }),
   localAndLinks: Local,
   methodNote: marketingSection({
-    dataSources: marketingProse(500),
-    dateRanges: text(1, 120),
-    trackerCountry: text(1, 40),
-    trackerDevice: text(1, 40),
-    trackerCity: text(1, 60),
-    brandTermListVersion: text(1, 120),
-    collectionChanges: marketingProse(500).optional(),
+    dataSources: z.array(text(1, 200)).min(1),
+    dateRange: marketingSection({ from: IsoDate, to: IsoDate }),
+    tracker: marketingSection({
+      country: text(1, 40),
+      device: text(1, 40),
+      city: text(1, 60),
+      language: text(1, 40),
+    }),
+    termsTracked: MarketingCount,
+    brandTermList: marketingSection({
+      version: text(1, 20),
+      lastChanged: IsoDate,
+    }),
+    collectionChanges: marketingProse(500),
   }),
 });
 export type MarketingRankingReportBody =

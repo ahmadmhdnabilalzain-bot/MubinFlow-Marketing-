@@ -3,6 +3,7 @@ import { text } from "./primitives";
 import {
   MarketingCount,
   MarketingOwner,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -27,6 +28,13 @@ const Metric = z.strictObject({
   formula: text(1, 300),
   source: text(1, 120),
   format: text(1, 80),
+  comparisonBasis: text(1, 120),
+});
+
+const PageQuestion = z.strictObject({
+  page: text(1, 80),
+  question: text(1, 300),
+  decision: text(1, 300),
 });
 
 const Source = z.strictObject({
@@ -44,7 +52,8 @@ const Visual = z.strictObject({
   metric: text(1, 120),
   dimension: text(1, 80),
   colourRule: text(1, 200),
-  targetLine: text(1, 120),
+  targetLine: marketingOrNotApplicable(text(1, 120)),
+  reason: text(1, 80),
 });
 
 const Tile = z.strictObject({ tile: text(1, 120), redWhen: text(1, 200) });
@@ -52,8 +61,7 @@ const Tile = z.strictObject({ tile: text(1, 120), redWhen: text(1, 200) });
 const Body = z.strictObject({
   purposeAndAudience: marketingSection({
     audience: marketingTable(Reader, { min: 1 }),
-    question: marketingProse(600),
-    decision: marketingProse(300),
+    questionsAndDecisions: marketingTable(PageQuestion, { min: 1 }),
   }),
   pageMap: marketingTable(Page, { min: 1 }),
   metricDictionary: marketingTable(Metric, { min: 1 }),

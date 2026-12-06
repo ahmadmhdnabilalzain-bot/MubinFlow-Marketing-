@@ -1,24 +1,22 @@
 import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
+import { MarketingAgentId } from "./marketing-org";
 import {
   MarketingCount,
-  MarketingLooseMeasure,
   MarketingMeasure,
-  MarketingOwner,
   marketingKnown,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
-import {
-  MarketingLayer,
-  MarketingLight,
-  marketingOrNotApplicableB7a,
-} from "./marketing-fields-b7a";
+import { MarketingLayer, MarketingLight } from "./marketing-fields-b7a";
 import { marketingArtifact } from "./marketing-envelope";
 
 const Pacing = z.strictObject({
   channel: text(1, 80),
+  planned: Money,
+  actual: Money,
   ratio: z.number().min(0),
   cause: marketingProse(300).optional(),
 });
@@ -26,12 +24,13 @@ const Pacing = z.strictObject({
 const Status = z.strictObject({
   channel: text(1, 80),
   light: MarketingLight,
-  spend: Money,
-  costPerQualifiedResult: marketingKnown(Money),
-  deflatedReturn: marketingOrNotApplicableB7a(MarketingMeasure),
-  marginalReturn: MarketingMeasure.optional(),
-  learningState: marketingKnown(text(1, 120)),
-  lastEditDate: marketingKnown(IsoDate),
+  spendMonthToDate: Money,
+  dailyBudget: marketingOrNotApplicable(Money),
+  costPerQualifiedResult: Money,
+  deflatedReturn: marketingOrNotApplicable(MarketingMeasure),
+  marginalReturn: marketingKnown(MarketingMeasure),
+  learningState: text(1, 120),
+  lastEditDate: marketingOrNotApplicable(IsoDate),
 });
 
 const Diagnosis = z.strictObject({
@@ -45,9 +44,9 @@ const Decision = z.strictObject({
   change: marketingProse(500),
   why: marketingProse(500),
   layer: MarketingLayer,
-  owner: MarketingOwner,
+  owner: MarketingAgentId,
   due: IsoDate,
-  metric: text(1, 200),
+  metric: text(1, 300),
   readDate: IsoDate,
   reversalRule: text(1, 200),
 });
@@ -62,33 +61,36 @@ const Running = z.strictObject({
 });
 
 const Block = marketingSection({
-  doThisWeek: z.array(text(1, 400)),
-  doNotTouch: z.array(text(1, 300)),
+  doThisWeek: z.array(text(1, 400)).min(1),
+  doNotTouch: z.array(text(1, 300)).min(1),
   reportBack: text(1, 300),
-  dependencies: z.array(text(1, 300)),
+  dependencies: z.array(text(1, 300)).min(1),
 });
 
 const Body = z.strictObject({
   weekAndVerdict: marketingSection({
     weekStart: IsoDate,
     weekEnd: IsoDate,
-    excludedDays: z.array(IsoDate),
+    excludedDays: marketingSection({
+      dates: z.array(IsoDate).min(1),
+      why: text(1, 300),
+    }),
     verdict: z.enum(["ahead", "on-track", "behind", "at-risk"]),
     decidingNumber: text(1, 300),
+    mainRisk: text(1, 200),
   }),
   reconciledPosition: marketingSection({
     businessResult: marketingSection({
-      result: text(1, 80),
+      thisWeek: MarketingCount,
+      lastWeek: MarketingCount,
       monthToDate: MarketingCount,
-      lastWeek: marketingKnown(MarketingCount),
       goal: MarketingCount,
     }),
     platformAgainstBusiness: marketingSection({
       ratio: MarketingMeasure,
       tolerance: MarketingMeasure,
-      cause: marketingProse(500),
     }),
-    deflatedReturnByChannel: marketingOrNotApplicableB7a(
+    deflatedReturn: marketingOrNotApplicable(
       marketingTable(z.strictObject({
         channel: text(1, 80), value: MarketingMeasure,
       }), { min: 1 })),
@@ -96,6 +98,7 @@ const Body = z.strictObject({
       low: MarketingCount,
       base: MarketingCount,
       high: MarketingCount,
+      runRate: MarketingCount,
       driver: text(1, 200),
     }),
     pacing: marketingTable(Pacing, { min: 1 }),
@@ -107,7 +110,7 @@ const Body = z.strictObject({
   testsAndLeadQuality: marketingSection({
     testsRunning: marketingTable(Running),
     leadQuality: marketingSection({
-      medianResponse: MarketingLooseMeasure,
+      medianResponse: MarketingMeasure,
       qualifiedRate: MarketingMeasure,
       spamRate: MarketingMeasure,
       outcomeUploadStatus: text(1, 200),

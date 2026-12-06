@@ -2,6 +2,7 @@ import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
   MarketingBudgetLine,
+  MarketingCount,
   MarketingMeasure,
   MarketingQuantity,
   marketingKnown,
@@ -14,8 +15,19 @@ import { marketingArtifact } from "./marketing-envelope";
 const Figure = z.strictObject({
   measure: text(1, 120),
   value: MarketingQuantity,
+  target: marketingKnown(MarketingQuantity),
+  previousPeriod: marketingKnown(MarketingQuantity),
   basis: text(1, 200),
 });
+
+const Campaign = z.strictObject({
+  platform: text(1, 40),
+  campaign: text(1, 80),
+  spend: Money,
+  returnOnSpend: MarketingMeasure,
+});
+
+const Test = z.strictObject({ test: text(1, 200), from: IsoDate });
 
 const Change = z.strictObject({
   date: IsoDate,
@@ -42,15 +54,15 @@ export const MarketingPaidReportBody = z.strictObject({
   headline: marketingTable(marketingProse(500), { min: 3, max: 3 }),
   scorecard: marketingSection({
     figures: marketingTable(Figure, { min: 1 }),
-    target: marketingProse(300),
-    previousPeriod: marketingKnown(marketingProse(300)),
+    againstBreakEven: marketingProse(1500),
   }),
   reconciliation: marketingSection({
-    platformResults: MarketingMeasure,
-    clientRecords: MarketingMeasure,
+    platformResults: MarketingCount,
+    clientRecords: MarketingCount,
     gap: MarketingMeasure,
-    cause: marketingProse(500),
     tolerance: MarketingMeasure,
+    cause: marketingProse(500),
+    outcomesReachPlatform: marketingProse(500),
   }),
   whatChanged: marketingTable(Change, { min: 1 }),
   whatWeLearned: marketingTable(Learning, { min: 1 }),
@@ -61,11 +73,11 @@ export const MarketingPaidReportBody = z.strictObject({
       total: Money,
       lines: marketingTable(MarketingBudgetLine, { min: 1 }),
     }),
-    tests: marketingProse(500),
     targets: marketingProse(600),
+    tests: marketingTable(Test, { min: 1 }),
   }),
   appendix: marketingSection({
-    platformTables: marketingKnown(marketingProse(800)),
+    platformTables: marketingKnown(marketingTable(Campaign, { min: 1 })),
     definitions: marketingProse(400),
     dataQualityNotes: marketingProse(600),
   }),
