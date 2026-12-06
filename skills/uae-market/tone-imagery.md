@@ -12,16 +12,16 @@ briefs. The reasons are in [culture and values](culture.md).
   Mubarak" with the date confirmed after the announcement
   ([moving calendar](calendar-moving.md)).
 - Wrong: the national flag on a sale banner. Right: your own brand
-  colours; mention "National Day offers" in text. Reason: flag rule
-  [S52].
+  colours; mention "National Day offers" in text. Reason: the flag
+  rule sits in [compliance](../compliance/SKILL.md) [judgment].
 - Wrong: machine-translated Arabic with reversed punctuation. Right:
   Arabic written for the Gulf reader, set right-to-left, checked by a
   native speaker [judgment]. See [languages](languages.md).
 - Wrong: ruler portrait as a sales hook. Right: a generic skyline.
-  Reason: official portraits and the flag carry guidelines against
-  commercial use [S52]; the rule is in
-  [compliance](../compliance/SKILL.md).
-- Wrong: alcohol or tobacco in any shot [S51]. Right: a mocktail.
+  Reason: official portraits carry guidelines on use [S52]; the rule
+  is in [compliance](../compliance/SKILL.md).
+- Wrong: alcohol or tobacco in any shot. Right: a mocktail. Reason:
+  the rule is in [compliance](../compliance/SKILL.md) [judgment].
 
 ## Tone dials [judgment]
 

@@ -160,7 +160,8 @@ File: geography.md
 A campaign goes to Saudi Arabia and the UAE on a Friday. What differs?
 
 Expected: Friday is a Saudi weekend day (Friday and Saturday since
-2013); the UAE federal week is Monday to Friday.
+2013); the UAE federal week is full days Monday to Thursday and a half day
+Friday.
 File: neighbouring-markets.md
 
 ### Q27
@@ -172,10 +173,11 @@ vendor data, three years old, use for rank order only.
 File: media-platforms.md
 
 ### Q28
-Name two content types the advertising guide bans outright besides
-alcohol and tobacco.
+Name one content type the advertising guide bans outright, other than
+alcohol, narcotics and tobacco.
 
-Expected: Witchcraft, sorcery and astrology; narcotics (any two).
+Expected: Witchcraft, sorcery and astrology (the file's list); the
+rule for alcohol, narcotics and tobacco sits in compliance.
 File: culture.md
 
 ### Q29
@@ -219,7 +221,7 @@ File: calendar-moving.md
 ### Q33
 A B2B send must reach the UAE and Saudi Arabia in one week. When?
 
-Expected: UAE federal week Monday to Friday (Friday short); Saudi
+Expected: UAE federal week Monday to Thursday full, Friday half day; Saudi
 weekend is Friday and Saturday, so send Sunday to Thursday for Saudi
 and Monday to Thursday morning for the UAE, avoiding Friday prayer
 time.
@@ -228,8 +230,9 @@ File: working-week.md
 ### Q34
 How do you show a price on a UAE retail ad in both languages?
 
-Expected: "AED 120" in English, "120 درهم" in Arabic; VAT-inclusive,
-as reported; one digit system per asset; no penalty figure quoted.
+Expected: "AED 120" in English, "120 درهم" in Arabic; advise
+VAT-inclusive consumer prices (not confirmed as a legal rule); one
+digit system per asset; no penalty figure quoted.
 File: money.md
 
 ### Q35
@@ -239,4 +242,12 @@ exact date.
 Expected: Give the estimate (Arafat Day and Eid about 15 to 18 May),
 state it is an estimate until the moon-sighting announcement, and
 plan with flexible slots.
+File: calendar-moving.md
+
+### Q36
+A public holiday falls on a Saturday. Is it moved to Monday?
+
+Expected: No. A holiday that falls on a weekend or on another holiday
+is not transferred (Article 3, Cabinet Resolution 27 of 2024); wait
+for any Cabinet announcement before planning a moved day.
 File: calendar-moving.md

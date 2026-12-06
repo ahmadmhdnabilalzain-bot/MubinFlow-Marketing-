@@ -31,7 +31,7 @@ Added: Emirati estimate with method (GLMM), Abu Dhabi census figures,
 Dubai 2025 total, emirates by name with Arabic names and address
 systems, content standards from the advertising guide, regulator
 platform shares (2023), Saudi weekend and holidays, federal week and
-Ramadan hours. Questions now number 35. Several official portals
+Ramadan hours. Questions now number 36. Several official portals
 (FCSC, Dubai Statistics Centre, my.gov.sa) refused automated access.
 
 ## What remains

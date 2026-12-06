@@ -10,9 +10,10 @@ and why. Every rule below carries its reason.
 - Do not offend God, Islamic beliefs or other heavenly religions. Reason:
   the advertising guide and the media law make it a standard [S51][S50].
 - Respect the state, its emblems and institutions [S51][S50].
-- Do not use the flag for commercial purposes or advertising [S52].
-  Treat the flag and ruler portraits as off-limits in client creative
-  unless `compliance` clears them [judgment].
+- The flag and rulers' portraits are covered by official guidelines;
+  the legal rule is in [compliance](../compliance/SKILL.md). As an
+  agency rule, keep both out of client creative unless `compliance`
+  clears them [judgment].
 - Avoid images or words that violate public morality [S51].
 - Respect the cultural heritage and national identity of the state, and
   avoid content that stirs sectarian, doctrinal or tribal strife [S51].
@@ -33,10 +34,11 @@ and why. Every rule below carries its reason.
   to [compliance](../compliance/SKILL.md) before drafting.
 - Paid posts: label them clearly and early (for example "#ad"); thanks
   to the advertiser or "in cooperation with" is not enough [S51].
-- Alcohol, narcotics and tobacco advertising are not permitted in any
-  form, directly or indirectly [S51].
-  Reason: the guide says so. Check the current regulator before any
-  hospitality client runs alcohol-adjacent content [S51].
+- Alcohol, narcotics and tobacco: the legal rule is in the
+  [compliance](../compliance/SKILL.md) media content standards file.
+  Culturally, keep all three out of every shot and caption, including
+  hints [judgment]. Send any hospitality client's alcohol-adjacent
+  content to `compliance` first.
 - Serious media-law breaches can carry large fines, reported up to
   AED 1m [S50]. Do not quote a figure to a client without checking.
 

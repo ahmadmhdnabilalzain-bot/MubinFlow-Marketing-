@@ -7,13 +7,13 @@ when Ramadan hours matter.
 
 ## The week
 
-- Federal government: offices work Monday to Friday [S58].
-  Usual federal hours are eight a day
-  Monday to Thursday and four and a half on Friday; Saturday and
-  Sunday became the federal weekend in January 2022 [S71].
-- Government offices work Monday to Friday; Sharjah government works
-  Monday to Thursday. Most private companies close only on Sundays,
-  others on both Saturday and Sunday [S58].
+- Federal government: full days Monday to Thursday, 7.30 to 15.30
+  (eight hours), and a half day on Friday, 7.30 to 12.00 (four and a
+  half hours) [S75]. Saturday and Sunday became the federal weekend
+  in January 2022 [S71].
+- Sharjah government works four days, Monday to Thursday [S75].
+  Most private companies close only on Sundays, others on both
+  Saturday and Sunday [S58].
 - Private firms choose their own pattern. Ask the client which days its
   customers and buyers are reachable [judgment].
 - The Friday congregational prayer time moves through the year with

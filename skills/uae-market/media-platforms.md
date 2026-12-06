@@ -6,6 +6,9 @@ Read when choosing channels or judging a Western playbook against UAE
 use. Figures are platform-reported advertising reach, not monthly
 active users [S22].
 
+Format sizes and limits sit in the
+[platform-specs](../platform-specs/SKILL.md) pack.
+
 ## Scale
 
 - Population 11.6m, internet users 11.5m (99%), cellular connections
@@ -87,9 +90,10 @@ number [judgment].
 
 ## Influencers
 
-The UAE Media Council issues an advertiser permit that influencers
-need [S38]. The rule and its start date belong to the `compliance`
-pack: [compliance](../compliance/SKILL.md).
+The advertiser permit is issued by the National Media Authority
+(formerly the UAE Media Council) [S38]. The rule belongs to the `compliance`
+pack, advertiser and creator permits file:
+[compliance](../compliance/SKILL.md).
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
