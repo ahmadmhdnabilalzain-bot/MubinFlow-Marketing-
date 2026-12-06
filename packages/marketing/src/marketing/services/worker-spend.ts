@@ -1,6 +1,8 @@
 // The facts the engine's spend rules read, built from the Store's
 // records: campaigns as created, actions that spend, and the period's
 // spend entries. The engine counts; this only gathers.
+import { marketingFilsOf, marketingMoneyFrom }
+  from "@payroll/engine/marketing";
 import { marketingGulfDate } from "../ports";
 import type { MarketingWorkerFacts } from "./worker-facts";
 
@@ -46,4 +48,20 @@ export function marketingWorkerLastServed(
 ): string | undefined {
   const done = actions.filter((a) => a.state === "done").map(doneAt);
   return done.length === 0 ? undefined : done.sort().at(-1);
+}
+
+/** The ceiling a boost goes out with: the whole of what was released
+ * for its post, so the platform's running total never passes it. */
+export function marketingWorkerBoostTotal(
+  actions: readonly { id: string; amount?: string | undefined;
+    state: string; payload: { type: string; ref: string } }[],
+  a: { amount?: string | undefined; payload: { ref: string } },
+  p: { op: string },
+): string {
+  if (p.op !== "boost") return a.amount ?? "0.00";
+  const live = ["stored", "held", "leased", "awaiting-holder", "done"];
+  const fils = actions.filter((x) => x.payload.type === "boost"
+    && x.payload.ref === a.payload.ref && live.includes(x.state))
+    .reduce((n, x) => n + marketingFilsOf(x.amount ?? "0.00"), 0);
+  return marketingMoneyFrom(fils);
 }
