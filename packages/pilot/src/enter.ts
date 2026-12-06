@@ -90,8 +90,15 @@ async function plan(p: Pilot, d: Decisions, x: Decision & {
   const a = await p.plan.approve({ session: s, client: d.client,
     id: uuidOf(x.id), period: d.period, cardRef: card.cardRef,
     documents: docs });
+  let settled = a.ok ? String((a as { settled?: string }).settled) : "";
+  if (a.ok && settled !== "done") {
+    const again = await p.plan.settle(p.host.capabilities.billing,
+      { client: d.client, period: d.period });
+    settled = again.ok ? "done" : `${again.code}: ${again.message}`;
+  }
   return a.ok ? { ok: true, result: `plan approved with ${docs.length} `
-    + "documents" } : fail(said(a));
+    + `documents; the plan is ${settled === "done" ? "in force"
+      : `not yet in force (${settled})`}` } : fail(said(a));
 }
 
 async function planDocuments(p: Pilot, client: string) {

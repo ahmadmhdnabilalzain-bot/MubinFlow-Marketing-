@@ -1,0 +1,58 @@
+# @payroll/marketing-pilot
+
+The driver and the run page. It takes one client, in one folder outside
+the repository, from intake to the next stop for a person, and shows
+what happened on one static page. It can be stopped (even killed) and
+started again.
+
+## The run folder
+
+```
+<folder>/decisions.json   written by the owner or the lead, never here
+<folder>/host/            Store, Files, Audit (packages/host-file)
+<folder>/pilot/           entered.jsonl, walks.jsonl, runs/<task>.<n>.jsonl
+<folder>/page/            index.html and pictures/
+```
+
+## Commands
+
+- `pnpm --filter @payroll/marketing-pilot pilot run <folder>`: drives
+  the client as far as the decisions file allows, prints in plain words
+  what waits (for whom, and what the document says), builds the page.
+  `MARKETING_PILOT_MAX_RUNS` bounds the agent runs in one go;
+  `MARKETING_PILOT_CLAUDE` names the model client if it is not on the
+  path. Sign-in from the environment (`CLAUDE_CODE_OAUTH_TOKEN`)
+  reaches the client through the runner's short allowlist.
+- `... pilot page <folder>`: builds the page only (the driver must not
+  hold the folder).
+- `pnpm --filter @payroll/marketing-pilot test`: scripted proofs, no
+  model.
+
+## decisions.json
+
+`client`, `period`, `people` (name to `{userId, name, role}`),
+optional `platforms` (demo platforms to link), `intake` (website,
+social links, notes, files by path inside the folder), `choices`
+(fields put over the client's profile, content choice, period budget,
+scope, settings), and `decisions`: each has a unique `id`, `by` (a name
+under `people`) and `at` (when they gave it). Kinds: `plan` (with the
+demo card reference), `approve-document`, `release-document`
+(`artifact`, optional `version`, `key`, `proof`), `release` (`action`
+is the action class, optional `item`), `review`, `pause`, `resume`.
+A decision goes in only when what it answers waits, signed in as its
+person; it goes in once. What cannot go in is printed with the reason.
+
+## Options and parts not merged yet
+
+`openPilot` takes `media` and `viewer` (the ports) and `session` (a
+model session per task, for tests). Absent, the "off" forms are used.
+The driver does not start the media worker; that waits for W1.
+
+## Known limits
+
+- Sign-in is the host's in-memory identity (`test.identity.signIn`): a
+  person named in the file is signed in by name; no password exists.
+- The reader of intake files reads text, Markdown and CSV only.
+- Payments and the connector are the demo forms; their state is not
+  kept across a restart (the store's records are).
+- The flagger's classifier is the scripted one with no script.
