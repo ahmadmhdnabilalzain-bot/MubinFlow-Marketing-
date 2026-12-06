@@ -323,3 +323,39 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Snapchat ad specs
+
+## S38
+- title: IG User Media
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Instagram publishing specs
+
+## S39
+- title: Media Transfer Guide
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: TikTok video and photo restrictions
+
+## S40
+- title: Facebook Page profile picture and cover photo dimensions
+- publisher: Facebook Help Center
+- url: https://www.facebook.com/help/125379114252045
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Page picture and cover sizes
+
+## S41
+- title: Reels Publishing API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/video-api/guides/reels-publishing
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Facebook Reels specs
