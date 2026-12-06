@@ -24,4 +24,9 @@ const LIST: ComponentDef[] = [
 export const COMPONENTS: Readonly<Record<string, ComponentDef>> =
   Object.fromEntries(LIST.map((c) => [c.meta.id, c]));
 
+/** The component with this id; undefined for any id that is not one of
+ * its own keys, so "toString" and the like are unknown. */
+export const componentOf = (id: string): ComponentDef | undefined =>
+  Object.hasOwn(COMPONENTS, id) ? COMPONENTS[id] : undefined;
+
 export const COMPONENT_LIST: readonly ComponentDef[] = LIST;

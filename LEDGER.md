@@ -1307,3 +1307,37 @@ Technical rulings; the owner can overrule any of them.
 - **No pull request** is opened unless the owner says "open the
   pull request" (section 2, 3d), whatever a session's own defaults
   say.
+
+### 4ai. Text over a picture: the floating plate is withdrawn (lead, 2026-12-06)
+
+The lead rendered the studio's two sample pieces and read full-size
+frames. The lettering is clean in both scripts and the measured
+contrast passes. The eye sees a grey, feathered box laid on the
+photograph behind each text block, and a local blur that smears part
+of a building and leaves the rest sharp. A leading brand does not
+protect its type that way. The pieces are not shown to the owner.
+
+- **A component no longer lays its own plate on a picture.** The
+  soft plate of round 2 stops being the default and is then
+  removed. Measured contrast behind the ink stays as the floor, on
+  the rendered frame.
+- **What protects type instead, least first:** placing the block
+  where the picture is calm; a pull of the whole picture's exposure
+  while the text is on; a ramp anchored to a frame edge, long, with
+  no visible end, in the picture's own dark tone; the whole picture
+  thrown out of focus by the camera; a card that is a designed
+  object (radius, padding from the type scale, a brand colour, a
+  soft shadow). Never a feathered box floating in a picture, never
+  a local blur.
+- **Who decides:** the writer of the composition picks the
+  treatment; the renderer measures the rest frame of every text
+  clip before a render and refuses a piece under the floor, naming
+  the treatments that would lift it.
+- **Where it is built:** the ramp and the pull in the picture
+  family, the defocus in the camera family, the card in the brand
+  family, the removal of the plate in each family that owns a
+  component using it, the measuring pass with the renderer's speed
+  unit.
+- **The existing lower third and end card** are redrawn by the
+  brand family: the first is a flat black box today, the second a
+  block that sits high in an empty frame.
