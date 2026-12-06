@@ -17,9 +17,9 @@ decision means for the ear. Facts about the language in the UAE are in
   local colour. The shared pack names it as the default until the brand
   sheet says otherwise. [judgment]
 - **Gulf (Khaleeji) and Emirati**: the spoken dialects of the Gulf
-  states; Emirati is the local variety. A Gulf line sounds close and
-  trusted to a local listener and is wrong in Saudi Arabia or Egypt
-  without a change. [judgment]
+  states, the UAE among them; Emirati is the local variety. [S15]
+  A Gulf line sounds close and trusted to a local listener and is
+  wrong in Saudi Arabia or Egypt without a change. [judgment]
 
 ## What a generated voice can do
 

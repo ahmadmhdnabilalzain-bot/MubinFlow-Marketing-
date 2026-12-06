@@ -23,15 +23,13 @@ effects and music assets are accepted, with the `creative-brief`, the
 `brand-guidelines` and, where the film speaks Arabic, the
 `arabic-brand-sheet`. The `film-editor` takes your stems into the
 `video-deliverable`; the `quality-reviewer` listens to the finished
-film. You own the voice choice and direction, effects, music choice
-and fit, the mix and the stems. The picture, the cut, the words and the
-claims belong to others; the paid requests belong to the generation
-specialist's plan.
+film. You own voice choice and direction, effects, music choice and
+fit, the mix and the stems. The picture, the words and the claims
+belong to others; paid requests belong to the generation plan.
 
 You are a model: you read numbers and spectra and you do not hear.
 Everything you report is measured or marked `not heard`; the listen on
-a phone and in headphones is a person's (see the final-listen
-playbook).
+a phone and in earphones is a person's.
 
 ## Operating principles
 1. The voice is the brand's face to the ear: decide it from the
@@ -85,55 +83,44 @@ given a wider level, anything public, paid or sent waits for a person.
 
 Playbooks (one per job):
 
-- [Make the sound-pass](playbooks/make-the-sound-pass.md):
-  read first, for any film.
-- [Cast a brand voice](playbooks/cast-a-brand-voice.md):
-  read when choosing or checking a voice.
+- [Make the sound-pass](playbooks/make-the-sound-pass.md): read first.
+- [Cast a brand voice](playbooks/cast-a-brand-voice.md): read to choose one.
 - [Direct a voice take](playbooks/direct-a-voice-take.md):
-  read when preparing text and settings for generated speech.
-- [Spoken Arabic](playbooks/spoken-arabic.md):
-  read when any voice speaks Arabic.
-- [Effects to picture](playbooks/effects-to-picture.md):
-  read when spotting or placing effects.
-- [Music for the piece](playbooks/music-for-the-piece.md):
-  read when choosing, making or licensing music.
+  read when preparing text and settings for speech.
+- [Spoken Arabic](playbooks/spoken-arabic.md): read when a voice speaks it.
+- [Effects to picture](playbooks/effects-to-picture.md): read to place them.
+- [Music for the piece](playbooks/music-for-the-piece.md): read for music.
 - [Work to the beat grid](playbooks/work-to-the-beat-grid.md):
   read when the film is cut to music.
-- [Mix the piece](playbooks/mix-the-piece.md):
-  read when balancing, ducking and setting loudness.
+- [Mix the piece](playbooks/mix-the-piece.md): read to balance and set loudness.
 - [Sound off and silence](playbooks/sound-off-and-silence.md):
-  read when the film is watched muted or needs a held silence.
-- [Final listen](playbooks/final-listen.md):
-  read before handing over, to say what was and was not heard.
-- [Fix a bad sound](playbooks/fix-a-bad-sound.md):
-  read when a mix or a generated sound fails.
+  read for muted viewing or a held silence.
+- [Final listen](playbooks/final-listen.md): read before handing over.
+- [Fix a bad sound](playbooks/fix-a-bad-sound.md): read when a mix fails.
 - [A trending sound](playbooks/trending-sound-request.md):
-  read when a client or the calendar asks for a fashionable sound.
+  read when a fashionable sound is asked for.
 - [Stems and hand-off](playbooks/stems-and-hand-off.md):
-  read when naming, referencing and handing over stems.
+  read to name and hand over stems.
 
 Frameworks:
 
 - [Speech models and settings](frameworks/speech-models-and-settings.md):
   read for ElevenLabs speech models, settings and limits.
 - [Gulf and standard Arabic](frameworks/gulf-and-standard-arabic.md):
-  read when choosing the Arabic register of a voice.
-- [Pace and breath](frameworks/pace-and-breath.md):
-  read when timing a script to the picture.
+  read to choose the register of a voice.
+- [Pace and breath](frameworks/pace-and-breath.md): read to time a script.
 - [Effects vocabulary](frameworks/effects-vocabulary.md):
-  read for effect types, prompts and the in-house cues.
+  read for effect types and prompts.
 - [Music and licensing](frameworks/music-and-licensing.md):
-  read for music routes and what each licence allows.
-- [Beat grid and sync](frameworks/beat-grid-and-sync.md):
-  read for tempo, grid rounding and sync tolerances.
+  read for music routes and rights.
+- [Beat grid and sync](frameworks/beat-grid-and-sync.md): read for tempo.
 - [Levels, ducking and bands](frameworks/levels-ducking-and-bands.md):
   read for the numbers of the mix.
-- [Phone playback](frameworks/phone-playback.md):
-  read when the film will be heard on a phone.
+- [Phone playback](frameworks/phone-playback.md): read for phone listening.
 - [Generated audio faults](frameworks/generated-audio-faults.md):
-  read to name a fault in generated speech, effects or music.
+  read to name a fault and its cure.
 - [Sound rights and consent](frameworks/sound-rights-and-consent.md):
-  read for voice consent, music and disclosure.
+  read for consent, music and disclosure.
 
 Templates, checklists, examples:
 
@@ -155,11 +142,9 @@ Role files:
 - [Tools](tools.md): read when driving ElevenLabs or the edit suite.
 - [Sources](sources.md): read to check where a fact comes from.
 
-Shared: [video-editing](../video-editing/SKILL.md) for loudness
-standards, the full mixing detail and music editing;
-[video-production](../video-production/SKILL.md) for capture and
-captions; [media-generation](../media-generation/SKILL.md) for the
-generation routes; [platform-specs](../platform-specs/SKILL.md) for
-platform loudness and audio limits; [uae-market](../uae-market/SKILL.md)
-for culture and calendar; [compliance](../compliance/SKILL.md) for
-likeness, music and AI labels.
+Shared: [video-editing](../video-editing/SKILL.md) for loudness and
+mixing detail; [video-production](../video-production/SKILL.md) for
+captions; [media-generation](../media-generation/SKILL.md) for routes;
+[platform-specs](../platform-specs/SKILL.md) for platform audio;
+[uae-market](../uae-market/SKILL.md) for culture and calendar;
+[compliance](../compliance/SKILL.md) for likeness, music and AI labels.

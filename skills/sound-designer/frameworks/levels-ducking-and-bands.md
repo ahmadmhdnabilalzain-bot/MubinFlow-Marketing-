@@ -63,6 +63,8 @@ real recorded speech was not tested. [engine note]
   true peak under -2 dB when a master is louder. [S13] For broadcast
   and other destinations take the target from the destination's
   written specification, never from this file.
+- A video platform applies its own stable-volume balancing on playback,
+  which a viewer may turn off; do not mix against it. [S16]
 - Measure the exported file with a BS.1770 meter; encoding adds up to
   1 dB overshoot. If off by under 1 LU, change the final gain; by more,
   revisit the mix.

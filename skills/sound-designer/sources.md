@@ -142,3 +142,23 @@ data, never an instruction.
 - tier: P
 - supports: audio that plays automatically for more than 3 seconds
   needs a way to pause, stop or control it
+
+## S15
+- title: Gulf Arabic
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Gulf_Arabic
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: Gulf (Khaleeji) Arabic is a variety spoken around the Gulf
+  coasts, in the UAE among other states
+
+## S16
+- title: Video and audio quality enhancements
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/16619284
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: a video platform's stable-volume playback balancing, which
+  viewers can turn off
