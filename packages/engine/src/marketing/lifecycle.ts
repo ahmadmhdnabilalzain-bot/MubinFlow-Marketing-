@@ -11,9 +11,11 @@ import {
 } from "@payroll/contract";
 import {
   marketingCatalogueEntry,
+  marketingIsPaidArtifact,
   marketingIsoWeek,
   marketingLifecycleRow,
   marketingParse,
+  marketingPaidReason,
   marketingPlanClosure,
   marketingReadableDate,
   marketingRefuse,
@@ -64,6 +66,7 @@ const Facts = z.object({
     { message: "a readable local date" }),
   level: z.union([z.literal(0), z.literal(1), z.literal(2)]),
   hold: z.enum(["no-plan", "paused"]).optional(),
+  paidAdvertising: z.enum(["allowed", "prohibited", "unknown"]).optional(),
   scope: z.array(MarketingServiceId),
   major: z.boolean(),
   conditions: z.array(z.string()),
@@ -132,6 +135,12 @@ function may(id: MarketingArtifactId, f: F): boolean {
   return f.hold === "no-plan" && f.closure?.has(id) === true;
 }
 
+/** A paid document waits for an allowing verdict, whatever the scope. */
+function paidBarred(id: MarketingArtifactId, f: F): boolean {
+  return marketingIsPaidArtifact(id)
+    && marketingPaidReason(f.paidAdvertising) !== null;
+}
+
 function options(f: F, week: string | null, over: Partial<Options> = {}):
   Options {
   return { scope: f.scope, period: f.period, conditions: f.conditions,
@@ -163,6 +172,7 @@ function selfStarts(live: readonly D[], index: MarketingStartIndex, f: F):
     const word = marketingLifecycleRow(id)?.cadence ?? "";
     const service = marketingServiceOf(id);
     if (!e?.inProduct || service === undefined || !f.scope.includes(service)
+      || paidBarred(id, f)
       || (MARKETING_TRIGGERED as readonly string[]).includes(word)
       || !may(id, f)) return [];
     const weekly = word === "weekly";
@@ -204,6 +214,7 @@ function trouble(t: Trigger, seen: Seen, f: F): string | null {
     return "This document starts by itself, not from a trigger.";
   }
   const service = marketingServiceOf(id);
+  if (paidBarred(id, f)) return marketingPaidReason(f.paidAdvertising);
   if (service === undefined || !f.scope.includes(service)) {
     return "The document is out of scope.";
   }
