@@ -10,9 +10,9 @@ Verified: 2026-12-06
 - **Instagram and Facebook (Meta).** The licensed music library is
   for personal, non-commercial use; certain business accounts and
   certain types of posts cannot use it, and it may be unavailable in
-  some countries [S13]. Meta's Sound Collection offers over 14,000
+  some countries [S12]. Meta's Sound Collection offers over 14,000
   royalty-free songs and sounds that can be used for commercial
-  purposes such as ads [S13]. Sound Collection licence terms may
+  purposes such as ads [S12]. Sound Collection licence terms may
   limit use to Meta's products; use the same track on another
   platform only after reading its terms. [judgment]
 - **TikTok.** Businesses cannot use the general music library for
@@ -24,9 +24,9 @@ Verified: 2026-12-06
   check [S1].
 - **YouTube.** The Audio Library offers music and sound effects;
   tracks under a Creative Commons licence need credit in the
-  description, while "attribution not required" tracks do not [S7].
+  description, while "attribution not required" tracks do not [S6].
   Music from the Audio Library shows a "Music in this video"
-  section [S7].
+  section [S6].
 - **Other music.** Commercial-use licences from a music library, a
   composer or a rights holder, saved with the licence number, scope
   (platform, paid use, length, territory) and date.
@@ -70,7 +70,7 @@ cleared audio in live video (see [live.md](live.md)).
 ## Why bother with sound
 
 Meta reports that Reels campaigns with music or voice-over showed up
-to 13 per cent higher incremental conversions [S32]. A cleared track
+to 13 per cent higher incremental conversions [S31]. A cleared track
 is therefore worth finding rather than dropping.
 
 ## Failure modes

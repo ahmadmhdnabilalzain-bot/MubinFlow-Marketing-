@@ -22,24 +22,30 @@ deliverables (files, lengths, languages), delivery date, usage
 rights, approvals, payment terms, and the permit status. Done when
 the creator can start without a call.
 
-1. **Check the permit first.** In the UAE, anyone who publishes
-   promotional content on social media, whether paid, gifted or
-   unpaid, needs the Advertiser Permit from the media regulator; it
-   is shown on the account and the account cannot be used by others
-   [S4]. The regulator's own site now presents the federal media
-   body as the National Media Authority [S34]; confirm the current
-   name and service with it. Done when the permit number is on file.
+1. **Check the permit first.** Read
+   the file advertiser-and-creator-permits.md in
+   [compliance](../compliance/SKILL.md)
+   for who needs the Advertiser Permit, the regulator's current
+   name and the terms; do not restate them here. Done when the
+   permit number, or the reason none is needed, is on file.
 2. **Label it.** Use the platform's paid-partnership label. Instagram's
    API supports a "Paid partnership" label with up to two tagged
-   sponsors [S12]; TikTok has a branded-content setting [unverified]
-   (check its current policy before use). Phrases such as "in cooperation
+   sponsors [S11]; TikTok has a branded-content setting [unverified]: its policy
+   page did not load when opened on 2026-12-06, so confirm it first. Phrases
+   such as "in cooperation
    with" are weak; say plainly that it is an advertisement. [judgment]
 3. **Set usage rights in writing**: channels, paid use (Spark or
    partnership ads), length of licence, territory, exclusivity,
    whether raw files are included. Done when each right is yes or no.
-4. **Approve before posting.** The client approves the draft; the
+4. **Edits and re-use.** Only the client's editor may cut, crop,
+   caption or re-voice a creator's or freelancer's footage, and only
+   within the usage rights agreed; no change of meaning, no new
+   voice or AI likeness of the creator without written consent. The
+   brief carries the line: "The client may edit this footage for the
+   agreed uses; the creator consents to those edits." [judgment]
+5. **Approve before posting.** The client approves the draft; the
    creator posts from their own account at the agreed time.
-5. **Archive** the files, the permit number and the signed brief.
+6. **Archive** the files, the permit number and the signed brief.
 
 ## Reuse a customer's content
 

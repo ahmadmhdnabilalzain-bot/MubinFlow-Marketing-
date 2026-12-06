@@ -51,10 +51,10 @@ video from the list and the originals alone.
 - Remove hum and noise before adding music; do not rely on loud music
   to cover bad speech.
 - Loudness: broadcast programmes are set at -23 LUFS with a true peak
-  of at most -1 dBTP, and short ads follow EBU R 128 s1 [S18]. Social
+  of at most -1 dBTP, and short ads follow EBU R 128 s1 [S17]. Social
   platforms normalise playback themselves and publish no single
   target, so for phone video aim for about -14 LUFS integrated and
-  keep peaks under -1 dBTP; avoid clipping. [S18][judgment]
+  keep peaks under -1 dBTP; avoid clipping. [S17][judgment]
 - Leave 0.2 seconds of room tone before the first word.
 - Sound effects: use sparingly to mark cuts and reveals; check
   licences (see [music-and-sound.md](music-and-sound.md)).

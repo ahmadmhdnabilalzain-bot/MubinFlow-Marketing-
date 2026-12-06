@@ -20,14 +20,14 @@ Verified: 2026-12-06
 - Short vertical video on Reels, TikTok and Shorts: burn in, styled
   and placed by the editor, because the in-app caption styles differ
   and many viewers watch muted [judgment]. TikTok advises captions or
-  on-screen text so the story lands without sound [S33].
+  on-screen text so the story lands without sound [S32].
 - Videos on YouTube or a website: upload a sidecar file so the text
   is searchable, translatable and can be switched off. YouTube takes
   uploaded files, typed transcripts that auto-sync, and automatic
-  captions [S31].
+  captions [S30].
 - Both: burn in for the vertical cut, sidecar for the long cut.
 - Accessibility: WCAG asks for captions for prerecorded video with
-  audio (Level A) [S8] and captions for live video at Level AA [S11];
+  audio (Level A) [S7] and captions for live video at Level AA [S10];
   burned-in text alone does not let users resize or recolour it, so
   also provide a sidecar file or transcript where the platform
   allows.
@@ -42,7 +42,7 @@ Verified: 2026-12-06
 3. Time the lines: no more than 2 lines, about 37 to 42 characters
    per line, and a reading speed under about 17 characters a second
    [judgment]. The BBC guideline suggests 160 to 180 words a minute
-   and at least about 0.3 seconds per word [S29].
+   and at least about 0.3 seconds per word [S28].
 4. Break lines at phrases, not mid-phrase; keep a name or a number on
    one line.
 5. Style: sans-serif font with Arabic support, white text with a
@@ -75,7 +75,7 @@ Verified: 2026-12-06
 
 Remotion treats captions as a typed object, can import .srt and
 .vtt files, transcribe audio, display captions in a video and export
-subtitles as burned-in text or as .srt [S22]. For speech to text,
+subtitles as burned-in text or as .srt [S21]. For speech to text,
 use a model with Arabic support and confirm on a sample before
 committing.
 

@@ -47,23 +47,25 @@ takes and selects. [judgment]
   generated footage of a real place or people saying things they did
   not say; beauty filters, colour, caption creation, script help and
   cloning one's own voice for dubs do not need it. AI-generated music
-  does [S6]. The setting is "AI use" in YouTube Studio [S6].
+  does [S5]. The setting is "AI use" in YouTube Studio [S5].
 - **Meta** adds "AI info" labels when it detects industry signals or
-  when people disclose AI use [S14]. From 2 December 2026, unlabelled
+  when people disclose AI use [S13]. From 2 December 2026, unlabelled
   realistic AI content, and in some cases profiles that post it,
   becomes ineligible for recommendations, and creators are notified
-  when reach is limited [S14]. Instagram's publishing API has an
-  `is_ai_generated` flag to self-disclose [S12].
+  when reach is limited [S13]. Instagram's publishing API has an
+  `is_ai_generated` flag to self-disclose [S11].
 - **TikTok** requires labels on AI-generated content that shows
   realistic scenes or people, offers a labelling tool, auto-labels
   content made with its own AI effects, and reads Content Credentials
-  (C2PA) from other tools [S27]. TikTok also does not allow AI
+  (C2PA) from other tools [S26]. The page does not say what TikTok does with
+  realistic AI
+  content that is not labelled. TikTok also does not allow AI
   content with the likeness of people under 18, or of adult private
-  figures without permission [S27].
+  figures without permission [S26].
 - **Watermarks**: some tools embed invisible watermarks; Google
   SynthID, for example, marks AI-generated images, video, audio and
   text and is meant to survive cropping, filters and compression
-  [S28]. Do not remove watermarks or metadata.
+  [S27]. Do not remove watermarks or metadata.
 - House rule: label any realistic AI video, voice or person on every
   platform in the caption and with the platform tool. State "made with
   AI" in a plain line when a viewer could mistake it for real. [judgment]
@@ -75,7 +77,12 @@ takes and selects. [judgment]
 - Clone a voice only with a signed consent from the speaker covering
   scope, languages, length and ads. ElevenLabs lets people report
   voices used without consent and enforces its prohibited-use
-  policy [S30].
+  policy [S29].
+- Regulated sectors: for clinics, tax, finance and similar clients,
+  do not generate doctors, advisers, treatment results or
+  before-and-after images. Wait for the regulator's approval route and
+  the named expert, and escalate to the creative director and the
+  account manager (see [compliance](../compliance/SKILL.md)).
 - Avatar presenters: label them as AI; never present an AI avatar as
   a doctor, adviser or customer. Healthcare and tax clients: no
   AI person gives advice or a testimonial. [judgment]
@@ -95,7 +102,7 @@ takes and selects. [judgment]
 
 ## Failure modes
 
-- Unlabelled realistic AI: limited reach on Meta [S14] and removal
+- Unlabelled realistic AI: limited reach on Meta [S13] and removal
   risk elsewhere.
 - Product shown in AI that does not match the real item: complaints and
   returns.

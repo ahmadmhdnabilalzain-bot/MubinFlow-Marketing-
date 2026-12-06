@@ -9,7 +9,7 @@ Verified: 2026-12-06
 ## The three beats
 
 1. **Hook**: the text, picture and sound that decide in the first few
-   seconds whether the viewer stays [S32]. Done when a stranger who
+   seconds whether the viewer stays [S31]. Done when a stranger who
    sees only the first frame and first line can say what the video
    offers them.
 2. **Hold**: each beat after the hook answers one question the hook
@@ -24,7 +24,7 @@ the viewer the next step the client can serve (book, message, visit).
 ## Hook types to choose from
 
 Meta names three for text hooks on Reels: a value promise, a
-statement of intent, and a question or invitation [S32].
+statement of intent, and a question or invitation [S31].
 
 - Value promise: "A cup that stays hot for six hours." Use when the
   product has one clear benefit.
@@ -33,11 +33,11 @@ statement of intent, and a question or invitation [S32].
 - Question or invitation: use when the audience holds an opinion the
   client wants to surface. Weakest for products nobody asks about.
 - Visual hook: striking action or unexpected image in frame one
-  [S32]. Use for food, interiors and before-and-after work.
+  [S31]. Use for food, interiors and before-and-after work.
 
 TikTok's own guide says to open with energy, movement, humour or
 something unexpected, and to add captions so the story lands with the
-sound off [S33]. Both platforms say to test several hooks [S32][S33].
+sound off [S32]. Both platforms say to test several hooks [S31][S32].
 
 ## Rules the agent applies
 
@@ -50,7 +50,7 @@ sound off [S33]. Both platforms say to test several hooks [S32][S33].
   seconds, so a viewer who leaves early still knows whose video it
   was. [judgment]
 - Deliver value or emotion within 10 to 20 seconds on short-form
-  platforms [S33]. Most client videos should be 15 to 35 seconds;
+  platforms [S32]. Most client videos should be 15 to 35 seconds;
   go longer only when each added 5 seconds has its own new beat.
   [judgment]
 - One video, one idea, one action. Two offers in one video halve
@@ -61,8 +61,8 @@ sound off [S33]. Both platforms say to test several hooks [S32][S33].
 YouTube's report shows how to read any curve: a flat line means
 viewers watch that part through; a gradual slope is normal drift;
 spikes mean rewatching or sharing; dips mean skipping or leaving
-[S16]. The key-moments view needs at least 60 seconds of length and
-100 views [S16], so for most Shorts and Reels read the plain curve.
+[S15]. The key-moments view needs at least 60 seconds of length and
+100 views [S15], so for most Shorts and Reels read the plain curve.
 
 Decision table (thresholds are [judgment], tune per account):
 

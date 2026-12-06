@@ -6,7 +6,7 @@ Branch: `claude/kb-video-production`. Shared knowledge pack.
 
 - `skills/video-production/`: `SKILL.md` (router, principles,
   definition of done, acting alone), 17 topic files, `sources.md`
-  (35 sources).
+  (33 sources).
 - `evals/video-production/`: `questions.md` (25 questions),
   `scenarios.md` (10 scenarios), `rubric.md`.
 

@@ -35,7 +35,7 @@ the client has not rehearsed. [judgment]
    [permits-and-releases.md](permits-and-releases.md)); no
    background audio from copyrighted sources. YouTube can restrict
    live streaming for strikes and for copyright matches against other
-   live broadcasts [S19].
+   live broadcasts [S18].
 7. **After:** save the recording, cut highlights (see
    [repurposing.md](repurposing.md)), post a summary with the call
    to action, reply to unanswered questions.
@@ -45,14 +45,14 @@ the client has not rehearsed. [judgment]
 - YouTube: age and adult-presence rules apply to creators under 16;
   streams with minors under 16 not visibly accompanied by an adult may
   be removed or have chat disabled; there is a daily limit on creating
-  streams [S19]; made-for-kids settings disable features including
-  chat [S19]. Ads rules and paid-promotion restrictions also apply
-  to live streams [S19].
+  streams [S18]; made-for-kids settings disable features including
+  chat [S18]. Ads rules and paid-promotion restrictions also apply
+  to live streams [S18].
 - Instagram, Facebook and TikTok: each sets eligibility, length and
   features; read the current rule on the platform before promising a
   format or duration to a client. [unverified]
 - Accessibility: WCAG asks for captions on live video with audio at
-  Level AA [S11]; use the platform's live captions or a live
+  Level AA [S10]; use the platform's live captions or a live
   captioner and state this on the event page.
 
 ## Live content rules

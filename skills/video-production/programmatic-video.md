@@ -18,13 +18,13 @@ must still release anything public, paid or sent to real people (see
 
 - **Code-based rendering.** Remotion makes video from React
   components, has captions features (import SRT or VTT, transcribe,
-  display, style and export) [S22]. It has a licence page covering
+  display, style and export) [S21]. It has a licence page covering
   commercial use, free-licence eligibility and company pricing
-  [S23]; check the licence before a paid client project.
+  [S22]; check the licence before a paid client project.
 - **FFmpeg.** Open-source command-line tool for cutting, joining,
   scaling, mixing and burning in subtitles; licensed under LGPL 2.1 or
   later, with optional parts under GPL that make the whole build GPL
-  if used [S24]. Check the build's licence before shipping it inside
+  if used [S23]. Check the build's licence before shipping it inside
   a product.
 - **Template editors** (Canva and similar): brand templates with
   fields; good for short social formats; check export limits.
@@ -57,12 +57,12 @@ must still release anything public, paid or sent to real people (see
 - Instagram: the Graph API publishes images, videos and Reels to
   professional accounts through a media container; the video must be
   on a public server; the limit is 100 API-published posts per 24 hours
-  and containers expire after 24 hours [S12]. Reels can be trial
+  and containers expire after 24 hours [S11]. Reels can be trial
   Reels shown to non-followers, and the call can set a paid
-  partnership label and the AI flag [S12].
+  partnership label and the AI flag [S11].
 - TikTok: the Content Posting API; content from an unaudited client
   is restricted to private viewing until the client passes TikTok's
-  audit [S20]. Plan for an audit before promising automatic public
+  audit [S19]. Plan for an audit before promising automatic public
   posting.
 - Treat access tokens as secrets; keep them out of the repository.
 

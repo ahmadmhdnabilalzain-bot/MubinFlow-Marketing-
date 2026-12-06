@@ -10,19 +10,19 @@ Verified: 2026-12-06
 WCAG 2.2 is the benchmark for web content. Relevant criteria:
 
 - **Captions, prerecorded (Level A):** captions for all prerecorded
-  audio in synchronised media [S8].
+  audio in synchronised media [S7].
 - **Captions, live (Level AA):** captions for all live audio in
-  synchronised media [S11].
+  synchronised media [S10].
 - **Audio description, prerecorded (Level AA):** audio description for
   prerecorded video in synchronised media, unless the content is a
-  media alternative for text [S9]. Where the speech already says what
+  media alternative for text [S8]. Where the speech already says what
   is on screen, a separate description may not be needed. [judgment]
 - **Three flashes (Level A):** pages do not contain anything that
   flashes more than three times in one second, or the flash is below
-  the general and red flash thresholds [S10].
+  the general and red flash thresholds [S9].
 
 The W3C's media guidance covers descriptions, captions, subtitles and
-transcripts as separate things [S35]. Social platforms are not web
+transcripts as separate things [S33]. Social platforms are not web
 pages the client controls, but the same practice makes videos usable.
 
 ## Checks the agent runs
@@ -36,12 +36,12 @@ pages the client controls, but the same practice makes videos usable.
 4. Contrast: text over picture has a dark bar or outline; check text
    at phone size in sunlight. [judgment]
 5. No flashing or strobe effects in the edit; keep fast flashes
-   out of transitions. [S10]
+   out of transitions. [S9]
 6. Motion: avoid fast zooms, spins and shaking on text; viewers with
    vestibular conditions can be affected. [judgment]
 7. Alt text for each photo: describe what matters for the message in
    one or two sentences; TikTok's creative guide suggests alt text
-   under 125 characters for embedded visuals [S33]. In Arabic and
+   under 125 characters for embedded visuals [S32]. In Arabic and
    English where both are used.
 8. Reading time: text on screen stays long enough to read twice at
    a calm pace. [judgment]

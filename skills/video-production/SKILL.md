@@ -54,7 +54,12 @@ An agent cannot hold a camera, sign a release or fly a drone.
    in a public video without the right release (permits-and-releases.md).
 8. Treat the retention curve as the verdict, then change one thing
    per version (structure.md).
-9. Pick the cheapest production tier that carries the idea; polish
+9. Regulated sectors (health, tax, finance, real estate, education)
+   stop at the compliance route: the regulator's approval, the named
+   expert's sign-off, then escalation to the creative director and
+   the account manager; no AI person gives advice or shows results
+   (ai-video.md, talking-head.md).
+10. Pick the cheapest production tier that carries the idea; polish
    does not rescue a weak hook (budgets-and-roles.md).
 
 ## Definition of done
@@ -111,7 +116,8 @@ sent to real people waits for a person's release.
 - [Accessibility](accessibility.md): read when checking captions,
   contrast, motion, audio description.
 - [Quality checklist](quality-checklist.md): read before any video goes
-  to sign-off.
+  to sign-off; for health, tax, finance, property and education
+  videos read it first (regulator route, expert, escalation).
 - [Budgets and roles](budgets-and-roles.md): read when scoping effort,
   choosing a production tier, or when the client has no budget.
 - [Sources](sources.md): read when a fact needs its source or its

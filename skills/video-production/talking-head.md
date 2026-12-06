@@ -23,8 +23,9 @@ direction notes; the person speaks and a person films.
    puts words in an expert's mouth that they have not approved
    (see [compliance](../compliance/SKILL.md)).
 3. Choose the language the person thinks in. Many UAE audiences
-   respond to Arabic or code-switching; write bilingual captions
-   whichever language is spoken (see [captions.md](captions.md)).
+   respond to Arabic or code-switching. Burn in captions in the
+   language spoken and give the other language as a sidecar file
+   (one rule; see [captions.md](captions.md)).
 4. Book 30 minutes for a 30-second video; first takes are rarely the
    best, the third usually is. [judgment]
 

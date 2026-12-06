@@ -40,7 +40,7 @@ talk into shorts, or turning one shoot into many posts.
 
 - A shoot's footage becomes: three Reels, one longer video, a set of
   stills pulled from video, a Business Profile video up to 30 seconds
-  and 75 MB at 720p or higher [S17], and a testimonial quote card.
+  and 75 MB at 720p or higher [S16], and a testimonial quote card.
 - A blog post becomes a script: one point per beat.
 - A customer review becomes a text-over-video clip with permission.
 

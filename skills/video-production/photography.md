@@ -16,12 +16,12 @@ Verified: 2026-12-06
    [platform-specs](../platform-specs/SKILL.md).
 3. Photograph the real thing. Google asks that Business Profile
    photos be in focus, well lit, without heavy alteration or filters,
-   and represent reality [S17]. Heavy retouching risks a
-   "not approved" status on the profile [S17][judgment].
+   and represent reality [S16]. Heavy retouching risks a
+   "not approved" status on the profile [S16][judgment].
 4. Keep originals; deliver JPG or PNG within the target's file
    limits. Business Profile accepts JPG or PNG between 10 KB and 5 MB,
    recommends 720 by 720 pixels and sets 250 by 250 as minimum
-   [S17].
+   [S16].
 5. Name files with subject and use; add alt text (see
    [accessibility.md](accessibility.md)).
 
