@@ -32,7 +32,8 @@ announcement [S75].
 - **Subject (control)**: Ramadan Kareem from Rimal
 - **Subject (challenger)**: Coffee for after iftar, roasted this week
 - **Variable**: the subject line, specific versus greeting.
-- **Preheader**: A smooth roast for the evening, delivered in 3 days.
+- **Preheader**: A smooth roast for the evening, at your door in five
+  days.
 
 English body:
 
@@ -45,8 +46,8 @@ English body:
 >
 > **Order the Ramadan evening box**
 >
-> Delivery across the UAE, usually within three days of roasting.
-> Unsubscribe any time with the link below.
+> Delivery across the UAE, at your door within five days of the roast
+> date. Unsubscribe any time with the link below.
 
 Arabic body:
 
@@ -58,41 +59,118 @@ Arabic body:
 >
 > **اطلبوا علبة سهرة رمضان**
 >
-> التوصيل إلى جميع أنحاء الإمارات، وغالباً خلال ثلاثة أيام من التحميص.
+> التوصيل إلى جميع أنحاء الإمارات، ويصلكم خلال خمسة أيام من تاريخ
+> التحميص.
 
 Gloss: Ramadan Kareem. Many of you told us you drink coffee after
 iftar, so this month we roasted for the evenings: smooth, low in
 bitterness, suited to dates. A box of two bags, roasted in the week you
 order, with the roast date on each bag. Order the Ramadan evening box.
-Delivery across the UAE, usually within three days of roasting.
+Delivery across the UAE, at your door within five days of the roast date.
 
 Register: warm MSA with a Gulf feel; plural address ("اطلبوا") for a
 list of mixed gender [unverified as a convention]. Greeting before
 the month starts [S77].
 
-## Email 2: mid-month reorder (day 12 after announcement, trigger-
-based for buyers of email 1)
+## Email 2: mid-month reorder (day 12 after announcement, trigger-based
+for buyers of email 1)
 
 - **Subject**: Running low on the evening roast?
-- **Preheader**: Reorder in one tap; same roast, fresh this week.
-- **Body (English)**: "If the first box is nearly gone, you can reorder
-  without choosing again. Same evening roast, roasted this week. Your
-  subscription saves 10% and you can pause it at any time." (Offer terms
-  confirmed by Layla before sending.)
-- **CTA**: Reorder my box.
-- **Stop rule**: leaves the flow on purchase or reply.
+- **Preheader**: Same roast, roasted this week, one tap to reorder.
+
+English body:
+
+> Hello {{first name | there}},
+>
+> If the first Ramadan evening box is nearly gone, you can reorder
+> without choosing again. It is the same smooth evening roast, roasted
+> this week, with the roast date on each bag.
+>
+> Subscribers save 10% and can pause or skip any month. Not ready to
+> subscribe? A single box works too.
+>
+> **Reorder my box**
+>
+> You are receiving this because you bought from Rimal. Unsubscribe
+> with the link below.
+
+Arabic body:
+
+> أهلاً {{first name | بكم}}،
+>
+> إذا قارب صندوق سهرة رمضان الأول على الانتهاء، يمكنكم إعادة الطلب دون
+> اختيار جديد: التحميصة الناعمة نفسها، محمّصة هذا الأسبوع، وعلى كل كيس
+> تاريخ التحميص.
+>
+> المشتركون يوفّرون 10% ويمكنهم إيقاف الاشتراك أو تخطي شهر متى شاؤوا.
+> وإن لم تحبوا الاشتراك، فالصندوق الواحد متاح أيضاً.
+>
+> **أعيدوا طلب صندوقي**
+>
+> وصلتكم هذه الرسالة لأنكم اشتريتم من رمال. يمكنكم إلغاء الاشتراك من
+> الرابط أدناه.
+
+Gloss: If the first evening box is nearly gone, reorder without
+choosing again: the same smooth roast, roasted this week, roast date on
+each bag. Subscribers save 10% and can pause or skip a month. If you do
+not want a subscription, a single box is available. Reorder my box.
+
+Stop rule: leaves the flow on purchase or reply. Offer terms (10%,
+pause or skip) confirmed by Layla before sending.
 
 ## Email 3: Eid gifting (sent after the Eid announcement)
 
-- **Subject**: Eid gift boxes, ordered by the 12th arrive by Eid
-- **Preheader**: Choose the box, add a card in Arabic or English.
-- **Body**: Short. Three boxes with contents and price each; "Orders
-  placed by the 12th arrive before Eid, subject to the delivery
-  schedule Omar confirms"; one button. A line for customers who
-  prefer to gift by WhatsApp: "Message us your recipient and we'll
-  suggest a box."
-- **Claims**: delivery cut-off must be confirmed by Omar; the date
-  comes from the confirmed Eid date, not assumed [S75].
+- **Subject**: Eid gift boxes: order by the 12th, at the door before Eid
+- **Preheader**: Pick a box, add a card in Arabic or English.
+
+English body:
+
+> Eid Mubarak in advance.
+>
+> If a coffee lover is on your Eid list, these three boxes are ready:
+>
+> - **The Morning Box**: two bags of our house roast and a dripper.
+> - **The Evening Box**: two bags of the Ramadan evening roast and
+>   dates.
+> - **The Gift Box**: three single-origin bags with a handwritten card.
+>
+> Prices are on each box page. Orders placed by the 12th reach you
+> before Eid, subject to the delivery schedule we confirm each day.
+>
+> **Choose a box**
+>
+> Prefer to tell us about the person? Message us on WhatsApp and we will
+> suggest a box.
+
+Arabic body:
+
+> عيدكم مبارك مقدماً.
+>
+> إن كان في قائمة هدايا العيد من يحب القهوة، فهذه ثلاثة صناديق جاهزة:
+>
+> - **صندوق الصباح**: كيسان من تحميصة البيت ومحضّرة تقطير.
+> - **صندوق السهرة**: كيسان من تحميصة رمضان للأمسيات مع تمر.
+> - **صندوق الهدية**: ثلاثة أكياس من مصادر منفردة مع بطاقة بخط اليد.
+>
+> الأسعار على صفحة كل صندوق. الطلبات حتى الثاني عشر تصلكم قبل العيد
+> بحسب جدول التوصيل الذي نؤكده كل يوم.
+>
+> **اختاروا صندوقاً**
+>
+> تفضلون أن تخبرونا عن صاحب الهدية؟ راسلونا على واتساب ونقترح لكم
+> الأنسب.
+
+Gloss: Eid Mubarak in advance. Three boxes are ready: the Morning Box
+(two bags of house roast and a dripper), the Evening Box (two bags of
+the Ramadan evening roast with dates), the Gift Box (three single-origin
+bags with a handwritten card). Prices on each box page. Orders by the
+12th arrive before Eid, subject to the delivery schedule confirmed daily.
+Choose a box. Or message us on WhatsApp and we will suggest one.
+
+Claims: the contents are the client's product list (Layla confirms
+them); the delivery cut-off is confirmed by Omar and the date comes from
+the announced Eid date, not assumed [S75]; "handwritten card" needs
+Omar's confirmation that cards are written by hand.
 
 ## WhatsApp templates
 
@@ -121,8 +199,9 @@ visit the link. To unsubscribe send "stop".
 ## Claims log
 
 - "Roasted the week you order": Omar confirms the roast schedule.
-- "Usually within three days": ops delivery data; Omar supplies the
-  average and range.
+- "At your door within five days of the roast date": the fixture
+  promise (roast-to-door within five days); Omar confirms the
+  delivery data supports it in every emirate.
 - "Saves 10%": subscription price; Layla confirms in the offer sheet.
 - "Smooth, low in bitterness": a taste description, judgment from the
   roaster; Layla approves.

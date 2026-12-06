@@ -48,10 +48,26 @@ with the talent.
 
 ## Script, V2 (pain hook)
 
-0 to 3: Person checks the clock by the door. Voice: "Waited all day for
-the AC man?" Text: Waiting all day? Then continues as V1 from the
-second beat: the call first, the window, the price, the WhatsApp
-action. Variable compared: hook only.
+Beats (seconds, visual, voice-over, on-screen text):
+
+- **0 to 3**: person checks the clock by the front door, a warm room
+  behind them. VO: "Waited all day for the AC man?"
+  Text: "Waiting all day?"
+- **3 to 9**: phone buzzes, "Technician Ahmed is on the way".
+  VO: "Not with us. The technician calls before he comes."
+  Text: "We call first."
+- **9 to 17**: door opens, shoe covers, quick unit check.
+  VO: "He arrives in a two-hour window, not 'sometime today'."
+  Text: "2-hour window"
+- **17 to 22**: technician shows the quote on his phone.
+  VO: "You agree the price before any work starts."
+  Text: "Price agreed first"
+- **22 to 25**: end card with the WhatsApp logo.
+  VO: "Book on WhatsApp. It takes a minute."
+  Text: "Book on WhatsApp"
+
+Variable compared: the hook only (beats 1 and 2 differ in wording; the
+rest is identical so the retention curves compare fairly).
 
 Retention is read per second in the platform report; if V2 drops more
 steeply in the first three seconds, the pain hook is too negative for

@@ -26,10 +26,19 @@ aesthetics clients (Sahaab) need all three.
   advertiser knows them. Broad references and a plain "you" are fine
   [S12]. Write "Laser hair removal, Jumeirah", not "Embarrassed by your
   hair?".
-- **Health and wellness (Meta)**: no side-by-side before-and-after for
-  weight loss or filler-type cosmetic ads; no exaggerated results in
-  a set time; no negative self-perception tactics; 18+ targeting for
-  weight-loss and cosmetic procedures [S13].
+- **Health and wellness (Meta)**: the page says weight-loss ads cannot
+  show side-by-side before-and-after images, and a revision dated July
+  2026 is reported to extend the side-by-side limit to anti-ageing
+  treatments; I could not re-open that revision, so re-read the
+  live page [S13][unverified]. Other cosmetic before-and-after images
+  are allowed for adults when they do not imply negative
+  self-perception [S13]. Also: no exaggerated results in a set time,
+  and 18+ targeting for weight-loss and cosmetic procedures [S13]. In
+  the UAE the local rule is stricter: before-and-after images are
+  conditioned on the same person, lens and no editing, with consent
+  and a no-guarantee statement; see healthcare advertising in the
+  [compliance](../../compliance/SKILL.md) pack
+  (`healthcare-advertising.md`).
 - **Misleading practices (Meta)**: deceptive pricing, unauthorised
  endorsements and guaranteed returns are named examples [S14].
 - **Google Ads**: no inaccurate claims or improbable promised
@@ -55,6 +64,13 @@ aesthetics clients (Sahaab) need all three.
   the business [S15].
 
 ## Healthcare wording (Dubai)
+
+Route: for a Dubai clinic the regulator is the Dubai Health Authority,
+with the federal advertising licence number shown on the account; for
+other emirates and the full map use `map-of-regulators.md` and
+`healthcare-advertising.md` in the [compliance](../../compliance/SKILL.md)
+pack.
+
 
 The Dubai Health Authority's medical advertisement standard for social
 media (effective 3 October 2022) is the sharpest source for clinic

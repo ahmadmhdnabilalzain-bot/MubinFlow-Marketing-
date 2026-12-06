@@ -43,6 +43,14 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
     local customer character, always read aloud by a native speaker
     ([Arabic craft](../frameworks/arabic-craft.md)).
 
+## Sound-off test
+
+Mute the video and read only the picture and on-screen text. A viewer
+must be able to say what is offered and what to do within the first
+five seconds [judgment]. If not, rewrite the on-screen text before the
+voice-over. Done when the muted read passes and the subtitles match
+the voice-over.
+
 ## Decision points
 
 - **Talking head vs voice-over**: talking head for trust (a doctor, a

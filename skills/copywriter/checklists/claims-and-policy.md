@@ -31,7 +31,10 @@ open the live policy for each placement.
 - [ ] No ad asserts or implies the viewer's health, finances, religion
       or similar traits [S12].
 - [ ] Health, cosmetic and weight claims follow the platform health
-      policy; no banned before-and-after in paid ads [S13][S19].
+      policy; any before-and-after meets Meta's rule for its category
+      [S13], TikTok bans such comparisons for health effects [S18]
+      and the UAE conditions in `healthcare-advertising.md` of the
+      [compliance](../../compliance/SKILL.md) pack.
 - [ ] No improbable results presented as expected [S8].
 - [ ] No gimmicky repetition, symbols or capitals [S7].
 - [ ] Opt-in exists for every WhatsApp or email recipient [S15].

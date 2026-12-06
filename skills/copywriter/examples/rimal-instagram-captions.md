@@ -43,21 +43,23 @@ drip and moka pot."
 
 Arabic (written in Arabic first):
 
-> حجم الطحن هو السبب الهادئ وراء قهوة لا تعجبك.
+> سرّ الفنجان المتوازن يبدأ من درجة الطحن.
 >
-> للموكا: أنعم قليلاً من الرمل. للفرنش برس: خشن مثل الملح الخشن.
-> للقهوة المقطّرة: بينهما. 
+> للموكا: طحن ناعم، أنعم قليلاً من الرمل. للفرنش برس: طحن خشن بحجم
+> حبات الملح البحري. وللقهوة المفلترة: درجة بين الاثنتين.
 >
-> احفظ المنشور لتعود إليه عندما تكون القهوة مُرّة.
+> احفظوا المنشور لتعودوا إليه حين تبدو القهوة مُرّة.
 
-Gloss: Grind size is the quiet reason behind coffee you do not enjoy.
-For the moka: slightly finer than sand. For the French press: coarse
-like sea salt. For drip: between them. Save the post to return to when
-the coffee turns bitter.
+Gloss: The secret of a balanced cup starts with the grind. For the
+moka: a fine grind, slightly finer than sand. For the French press: a
+coarse grind the size of sea-salt crystals. For filter coffee: between
+the two. Save the post to come back to when the coffee tastes bitter.
 
-Notes: the Arabic uses the masculine singular imperative as the mixed
-audience default [unverified]; "مُرّة" with diacritic only to prevent
-reading "مرة" (once).
+Notes: Rimal's address form is the plural ("احفظوا", "اطلبوا"), chosen
+once in the voice guide because it reads as a friend speaking to the
+whole community and avoids picking a gender. The diacritic on "مُرّة"
+only prevents reading it as "مرة" (once). Arabic copy needs a native
+reviewer before client use.
 
 ### Post 2, row 7 (Reel caption, stage 3) V2 challenger on the proof
 
@@ -82,12 +84,12 @@ Arabic:
 > تكون القهوة في أفضل حالاتها في الأسابيع الأولى بعد التحميص، لذلك
 > نرسلها خلال خمسة أيام من تاريخ التحميص. والتاريخ مكتوب على كل كيس.
 >
-> ادخل إلى الرابط لتعرف تحميصة هذا الأسبوع.
+> تحميصة هذا الأسبوع في الرابط بالبايو.
 
 Gloss: We roast on Monday and it reaches you on Thursday. Coffee is at
 its best in the first weeks after roasting, so we ship within five days
-of the roast date. The date is written on every bag. Go to the link to
-see this week's roast.
+of the roast date. The date is written on every bag. This week's roast is
+in the link in bio.
 
 Note: the roast-peak statement is general and unsourced; it is
 presented as a practice reason, and the claims log marks it for Layla's
@@ -103,12 +105,12 @@ English:
 
 Variable: question form. Arabic:
 
-> قهوة الصباح الأولى: سادة أم بالحليب؟
+> فنجان الصباح الأول: سادة أم بالحليب؟
 >
-> نحن سادة. وليلى تضيف الهيل يوم الجمعة.
+> عندنا سادة، وليلى تضيف الهيل يوم الجمعة.
 
-Gloss: First coffee of the morning: black or with milk? We are black.
-Layla adds cardamom on Fridays.
+Gloss: The first cup of the morning: black or with milk? Here it is
+black, and Layla adds cardamom on Fridays.
 
 Note: the founder is named only with Layla's approval; Arabic uses the
 transliterated name as she writes it.
@@ -125,14 +127,14 @@ English:
 
 Arabic:
 
-> المشتركون يختارون صناديق هدايا العيد أولاً، قبل الجميع بـ 48 ساعة.
+> مشتركونا يختارون صناديق هدايا العيد أولاً، قبل غيرهم بـ 48 ساعة.
 >
-> مشترك؟ ستجد الرابط في بريدك. جديد؟ انضم قبل العاشر ليصلك الدور
-> الأول.
+> مشتركون؟ الرابط في بريدكم. جدد؟ انضموا قبل العاشر لتكونوا ضمن
+> الدفعة الأولى.
 
-Gloss: Subscribers choose the Eid gift boxes first, 48 hours before
-everyone. Subscribed? You will find the link in your email. New? Join
-before the 10th to be in the first group.
+Gloss: Our subscribers choose the Eid gift boxes first, 48 hours
+before others. Subscribed? The link is in your email. New? Join before
+the 10th to be in the first batch.
 
 Note: the 10th and the 48-hour window are the fictional client's
 terms; Layla confirms them in writing before this runs.

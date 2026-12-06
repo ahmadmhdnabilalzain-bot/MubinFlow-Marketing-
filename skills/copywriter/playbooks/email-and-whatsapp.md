@@ -38,7 +38,13 @@ each list, send tool.
    the front 30 to 40 characters and test locally. Done when each subject names
    something specific and none promises what the body does not
    deliver.
-5. **Check sender requirements** with the CRM and Email Specialist:
+5. **Check sender requirements** with the CRM and Email Specialist.
+   The rules of the large mailbox providers are in
+   `electronic-marketing.md` of the
+   [compliance](../../compliance/SKILL.md) pack, deliverability
+   measures in the [measurement](../../measurement/SKILL.md) pack and
+   email limits in `email.md` of
+   [platform specs](../../platform-specs/SKILL.md). In short:
    bulk senders to Gmail need one-click unsubscribe headers and must
    keep spam complaints below 0.30 per cent, with under 0.10
    recommended [S21]; Yahoo sets the same 0.3 per cent ceiling [S22].

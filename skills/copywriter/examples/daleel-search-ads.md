@@ -36,52 +36,59 @@ and must be re-read in `platform-specs` before loading [S11].
 
 ## Copy: English, control and challengers
 
-Fields: 12 headlines, 3 descriptions. Each stands alone and works with
-any other. Counts against 30 and 90 characters.
+Fields: 12 headlines (30 characters each at most) and 4 descriptions
+(90 at most); the platform minimums are 3 headlines and 2
+descriptions [S11]. Each asset stands alone and works with any other.
+Shared words are limited to the keyword and the place name; each asset
+carries a different message.
 
 Headlines:
 
 1. AC Repair Abu Dhabi (19) keyword
-2. Same-Day AC Technician (22) speed
-3. Technician Calls Before Visit (29) mechanism
-4. 2-Hour Arrival Window (21) mechanism
-5. Book in 60 Seconds on WhatsApp (30) action
-6. AC Not Cooling? We Come Today (29) problem
-7. Typical AC Job: AED 290 (23) price anchor
-8. Fixed Price Quoted Before Work (30) risk reducer
-9. Rated 4.6 by 540 Reviewers (26) proof
-10. Abu Dhabi & Al Ain Technicians (30) location
-11. Annual AC Care Contracts (24) retention offer
-12. Clean Shoe-Covered Visits (25) review detail
+2. Technician Calls You First (26) mechanism
+3. Arrival Window: 2 Hours (23) mechanism
+4. Book on WhatsApp in a Minute (28) action
+5. Warm Air From Your Vents? (25) problem
+6. Price Agreed Before Work (24) risk reducer
+7. 4.6 Stars, 540 Reviews (22) proof
+8. Typical Job: AED 290 (20) price anchor
+9. 60 Technicians, Two Cities (26) scale
+10. Annual Care Contracts (21) retention offer
+11. Shoe Covers on Every Visit (26) review detail
+12. Ask About Same-Day Slots (24) speed, conditional
 
 Descriptions:
 
-1. Technician calls first, arrives in a 2-hour window. Book on WhatsApp
-   in 60 seconds. (83)
-2. Price agreed before we start. 60 technicians across Abu Dhabi and
-   Al Ain. (73)
-3. Rated 4.6 from 540 Google reviews in Abu Dhabi. Same-day slots most
-   days. (73)
+1. A technician phones before every visit and arrives in a 2-hour
+   window. Book on WhatsApp. (88)
+2. Quote agreed before work starts. Villas and flats across Abu Dhabi
+   and Al Ain. (78)
+3. Rated 4.6 from 540 Google reviews in Abu Dhabi. Message us to check
+   today's slots. (82)
+4. Annual contracts include scheduled servicing. Ask for the contract
+   price on WhatsApp. (85)
 
-Pinning: none. Headline 1 carries the keyword; headlines 2 to 12 are
-safe in any position, so leaving the set unpinned lets the platform
-test combinations, which its guidance prefers over heavy pinning [S11].
+Pinning: none. Headline 1 carries the keyword and the rest are safe in
+any position, so the platform can test combinations, which its
+guidance prefers over heavy pinning [S11].
 
-Test plan: variable is the opening angle. Control set leads with speed
-(2, 4, 6); challenger set leads with proof (9, 8, 3). Same keywords,
-budget and hours. The PPC Specialist reads asset ratings as hints, and
-the decision metric is booked jobs per AED, per the `measurement`
-pack.
+Test plan: the variable is the opening angle. Control set leads with
+mechanism (2, 3, 4); challenger set leads with proof (7, 6, 11). Same
+keywords, budget and hours. The PPC Specialist reads asset ratings as
+hints, and the decision metric is booked jobs per AED, per the
+`measurement` pack.
 
 ## Copy: Arabic
 
 Written in Arabic from the brief and review themes, not translated from
-the English headlines.
+the English headlines. Address: masculine singular imperative ("احجز")
+for Daleel, chosen once for the household audience, which is mixed; no
+gendered wording about the reader.
 
 Headlines:
 
-1. فني تكييف في أبوظبي اليوم (25), "AC technician in Abu Dhabi today"
-2. يتصل بك الفني قبل الوصول (24), "The technician calls you before arriving"
+1. صيانة تكييف في أبوظبي (21), "AC maintenance in Abu Dhabi"
+2. فني يتصل بك قبل الوصول (22), "A technician calls you before arriving"
 3. موعد وصول خلال ساعتين (21), "Arrival slot within two hours"
 4. احجز خلال دقيقة عبر واتساب (26), "Book within a minute on WhatsApp"
 5. السعر يُتفق عليه قبل العمل (26), "Price agreed before the work"
@@ -89,41 +96,47 @@ Headlines:
 
 Descriptions:
 
-1. فني يتصل بك أولاً ويصل خلال ساعتين. احجز عبر واتساب في دقيقة واحدة.
-   (67) "A technician calls you first and arrives within two hours. Book
-   on WhatsApp in one minute."
+1. يتصل بك الفني قبل الزيارة ويصل خلال ساعتين. احجز عبر واتساب في دقيقة
+   واحدة. (75) "The technician calls you before the visit and arrives within
+   two hours. Book on WhatsApp in one minute."
+2. نتفق على السعر قبل بدء العمل. نخدم الفلل والشقق في أبوظبي والعين.
+   (65) "We agree the price before work begins. We serve villas and
+   flats in Abu Dhabi and Al Ain."
 
 Register: light MSA with Gulf word choice, since the audience is mixed
-and the ad is functional. Address: masculine singular imperative
-("احجز") as the conventional default for a mixed audience
-[unverified]; no gendered adjectives about the reader. Digits: Western,
-matching the site. Route label: original Arabic, all fields.
+and the ad is functional. Digits: Western, matching the site. Route
+label: original Arabic, all fields. Arabic needs a native reviewer
+before it loads.
 
 ## Claims log
 
-- "Same-Day AC Technician": need dispatcher confirmation that same-day
-  slots exist most days; status needs client document (Mariam: slot
-  log for the last 8 weeks).
-- "Technician calls before visit" and "2-hour arrival window": client
-  operations promise; Khalid to confirm it is a standing process, not
-  occasional. Status: needs client document.
-- "Typical AC Job: AED 290": the average job value from the client
-  brief; an average is not a "from" price, so the word "typical" is used
-  and the price page must show a range. Status: supported by invoices,
+- "Ask About Same-Day Slots": conditional, so it promises only that the
+  question is welcome; description 3 says "check today's slots". Any
+  stronger same-day claim needs Mariam's slot log for the last 8
+  weeks. Status: supported as worded.
+- "Technician calls you first" and "2-hour window": client operations
+  promise; Khalid to confirm it is a standing process, not occasional.
+  Status: needs client document.
+- "Typical Job: AED 290": the average job value from the client brief;
+  an average is not a "from" price, so the word "typical" is used and
+  the price page must show a range. Status: supported by invoices,
   date to be added.
-- "Rated 4.6 by 540 Reviewers": Google Business Profile, Abu Dhabi; the
+- "4.6 Stars, 540 Reviews": Google Business Profile, Abu Dhabi; the
   client must re-read the live figure on the day the ad loads.
-- "Fixed Price Quoted Before Work": the quote form already supplies a
-  price; confirm no extra charges after arrival.
-- "60 technicians": HR headcount, Khalid.
-- No superlatives used ("best", "No.1"), no competitor comparison.
+- "Price Agreed Before Work": the quote form already supplies a price;
+  confirm no extra charges after arrival.
+- "60 Technicians": HR headcount, Khalid; "Two Cities" is Abu Dhabi and
+  Al Ain.
+- "Shoe Covers on Every Visit": operations confirm it is standard, not
+  occasional (it appears in 7 reviews).
+- No superlatives ("best", "No.1"), no competitor comparison.
 
 ## Policy and compliance notes
 
 - No personal-attribute wording; the problem line speaks about the AC,
   not the reader [S12].
-- Editorial: no repeated phrases across assets, no gimmicky symbols
-  [S7]; "&" is used once and "?" once.
+- Editorial: no gimmicky repetition or symbols [S7]; one question mark
+  in the set.
 - The Arabic ad group must be checked against the same limits and the
   platform's counting rules.
 

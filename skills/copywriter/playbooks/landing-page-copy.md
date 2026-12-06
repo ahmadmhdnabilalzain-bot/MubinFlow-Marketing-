@@ -51,6 +51,17 @@ page.
     block, what may wrap, what must stay together, link purposes,
     the language attribute for each language section.
 
+## Trust details for the UAE
+
+Put cash on delivery (if offered), the delivery promise with its
+conditions, returns, and the licence number or registration where the
+sector requires one near the first CTA and in the footer. Delivery and
+returns wording follows `delivery-returns.md` and price wording
+`pricing-promotions.md` in the [ecommerce](../../ecommerce/SKILL.md)
+pack; language, direction and structure notes go to the Web Developer with
+the `copy-deliverable`. Licence
+numbers must be as the client's regulator issued them.
+
 ## Decision points
 
 - **Long or short page**: long when price is high, risk is high or

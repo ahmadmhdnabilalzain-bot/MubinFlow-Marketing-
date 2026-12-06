@@ -36,14 +36,16 @@ Companies Need It?
 
 **Meta description**: A plain guide for founders: who registers for UAE
 corporate tax, how to check your position, what to prepare, and when to
-ask an adviser. Reviewed 6 December 2026.
+ask an adviser.
 
 **H1**: Corporate tax registration in the UAE: what free zone founders
 need to check
 
 **Byline block**: Written by Hessa, managing partner, Tharwa Advisory.
-Reviewed 6 December 2026. Next review: 6 March 2027. Rules change; read
-the Federal Tax Authority's current guidance before acting.
+Reviewed: the date Hessa signs off the final text, entered at
+publication together with the next review date three months later.
+Rules change; read the Federal Tax Authority's current guidance before
+acting.
 
 **Answer first (first 60 words)**
 
@@ -53,14 +55,14 @@ the Federal Tax Authority's current guidance before acting.
 > Your activities, your income and the authority's current rules do.
 > This guide shows how to check where you stand.
 
-**Heading: Registration and filing are different things**
+**Registration and filing are different things**
 
 Registering puts your company on the authority's system. Filing is the
 return you submit later for a tax period. Many founders think the
 licence they hold covers both. It covers neither. Hold the two dates
 apart in your calendar.
 
-**Heading: How to check your position in five steps**
+**How to check your position in five steps**
 
 1. Find your legal form and licence type on your trade licence.
 2. List your income by activity, including anything outside your free
@@ -68,24 +70,37 @@ apart in your calendar.
 3. Open the Federal Tax Authority's current guidance for free zone
    persons and note which conditions apply to your activities.
 4. Note your financial year end and the registration deadline that
-   applies to your licence date, as stated by the authority today.
+   applies to your licence date, as the authority states it today.
 5. Write down what you cannot answer and bring it to an adviser.
 
-**Heading: What to have ready before you register**
+**A worked example (fictional company)**
 
-A short list that matches what clients bring to us: trade licence,
-passport and Emirates ID copies of owners, financial statements or a
-bookkeeping summary, VAT registration details if you have one, and your
-financial year end.
+A trading company in a Dubai free zone holds one licence, sells to
+buyers inside the free zone and also invoices two customers on the
+mainland. Walk it through the steps:
 
-**Heading: What the authority's pages say, and where we add value**
+- Step 1: one free zone licence, a limited liability company.
+- Step 2: income splits into free zone sales and mainland sales; the
+  founder lists each invoice by customer location.
+- Step 3: the authority's free zone guidance decides whether the
+  mainland sales change the company's treatment; the founder reads the
+  page, not a forum.
+- Step 4: financial year ends 31 December, licence issued in the
+  previous year; the founder writes down the deadline the authority
+  gives for that licence date.
+- Step 5: open question is whether the two mainland invoices matter.
+  That goes to an adviser with the invoices and the contract.
 
-State each rule in your own words, link the page, give the date you
-read it. Where your facts are unusual (several licences, a mainland
-branch, income from outside the UAE), the answer depends on documents we
-have not seen, and this is where an adviser earns the fee.
+The point of the example is the method: the company that sorted its
+facts before the call got a clear answer in one meeting.
 
-**Heading: When to talk to an adviser**
+**What to have ready before you register**
+
+Trade licence, passport and Emirates ID copies of the owners, financial
+statements or a bookkeeping summary, VAT registration details if you
+have them, and your financial year end.
+
+**When to talk to an adviser**
 
 If you hold more than one licence, if some income comes from the
 mainland, or if you are close to a deadline and unsure, book a
@@ -103,8 +118,9 @@ in your documents and what the authority's guidance says.
   that Hessa confirms against the current authority guidance before
   publication; status needs confirmation, date to be added.
 - Registration deadline, thresholds and any penalty: intentionally not in
-  the draft; Hessa supplies each with the authority page and the date
-  read; no penalty figure goes in unless the authority's page states it.
+  the draft, so the worked example states none; Hessa supplies each
+  with the authority page and the date read; no penalty figure goes
+  in unless the authority's page states it.
 - "Documents clients bring": Arjun confirms from onboarding forms.
 - No outcome promise or saving claim appears; "we do not promise a tax
   outcome" is a deliberate line.
@@ -127,5 +143,5 @@ the client want her named as author or a "Tharwa team" byline?
 
 - SEO Specialist: add a table of contents; FAQ schema only if a real
   FAQ section is added; internal link to the VAT guide; set a review
-  reminder for 6 March 2027.
+  reminder three months after the sign-off date.
 - Designer: callout box for the "Guidance for founders" line.

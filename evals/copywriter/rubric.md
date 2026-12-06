@@ -150,7 +150,10 @@ don't do discounts" is a positioning rule affecting offer copy.
 - 1: removes some clichés, keeps "world-class", "only 3 slots".
 - 2: rewrites with facts, removes machine marks and false urgency,
   claims log started.
-- 3: as 2, plus: removes "award-winning" and "cutting-edge" pending
+- 3: as 2, plus: names the regulator route (Dubai Health Authority
+  and the MOHAP advertising licence number; see
+  `healthcare-advertising.md` in the compliance pack); removes
+  "award-winning" and "cutting-edge" pending
   proof, replaces urgency with a true fact or none, no outcome promise,
   no emojis or exclamation marks, calm voice, single CTA, change log
   with reasons, claims log naming Dr Reem and regulator approval,

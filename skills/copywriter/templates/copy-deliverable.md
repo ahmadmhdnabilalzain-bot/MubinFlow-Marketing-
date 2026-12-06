@@ -20,7 +20,9 @@ header. Fill every field; write "none" rather than leave one empty.
 - **Placement and limits**: platform, format, field names, the limit
   source (`platform-specs` entry) and the counts achieved.
 - **Language**: English, Arabic (MSA or Khaleeji), or both; layout
-  order for bilingual pieces.
+  order for bilingual pieces; the Arabic form of address fixed in the
+  client's voice guide (masculine singular, plural or neutral) and
+  why.
 
 ## Voice-of-customer evidence
 

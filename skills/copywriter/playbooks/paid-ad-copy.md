@@ -30,14 +30,21 @@ from the brief, and the claims the client can prove.
    each cell write the fields. Variants in one test differ on one
    variable ([testing copy](../frameworks/testing-copy.md)). Done when
    every cell has text, a count and a variable label.
-4. **Search specifics.** Responsive search ads combine assets in any
-   order, so each headline must read alone and with any other. Write
-   assets across types: query-match, benefit, proof, offer, CTA,
-   location. Vary them; Google advises against heavy pinning and, if
-   pinning, 2 to 3 assets per position [S11]. Put the keyword in at
-   least two headlines. Do not repeat the same phrase across assets;
-   repeated words are an editorial issue [S7]. Done when no two
-   assets share more than a stem word.
+4. **Search specifics.** A responsive search ad needs at least 3
+   headlines and 2 descriptions and takes up to 15 and 4 [S11].
+   Assets combine in any order, so each headline must read alone
+   and with any other. Write assets across types: query-match,
+   benefit, proof, offer, CTA, location. Google advises against heavy
+   pinning and, if pinning, 2 to 3 assets per position [S11]. Put the
+   keyword in at least one headline, and in two where it reads
+   naturally [judgment]. Each asset carries a different message:
+   share only the keyword and the place name across assets, so
+   there is no gimmicky repetition [S7]. Done when each asset has its
+   own message and a type label.
+   For Meta primary text, headline and description fields, and for
+   WhatsApp template limits, read `ads/` and `quick-reference.md` in
+   the [platform specs](../../platform-specs/SKILL.md) pack and
+   restate no numbers.
 5. **Social specifics.** The first line carries the thought; the
    truncation point comes before the second line on most feeds, so
    test the first 125 characters as a standalone ad [judgment]. Match
