@@ -17,6 +17,16 @@ Read when sizing an audience or choosing a group.
   shows 11.6m in Oct 2026 [S22], below the FCSC 2025 count: use FCSC
   for population and DataReportal only for platform reach.
 
+## Age and gender in Dubai
+
+- 60.4% of Dubai residents are under 35; within that group 66.4% are
+  men [S60].
+- The largest cohort is 30 to 34 (about 695,000, 18%), then 25 to 29
+  (about 643,000, 16.5%); residents aged 60 and over are 2.5% [S60].
+- Dubai's population is about 1 million larger by day, as residents of
+  Sharjah, Abu Dhabi and Ajman commute in [S61]. Target by workplace as
+  well as home area [judgment].
+
 ## Communities
 
 The expatriate community outnumbers nationals. Indians form the largest

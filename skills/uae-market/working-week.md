@@ -26,6 +26,8 @@ chart [judgment].
 - Private sector working hours were cut by two hours a day in Ramadan
   2026 [S13]. Expect the same rule in 2027 but confirm the MOHRE
   notice [judgment].
+- Malls stay open until late at night, and supermarkets open as usual
+  [S53]. Restaurants may close by day and open fully at iftar [S53].
 - Federal Ramadan 2026 hours were 09:00 to 14:30 Monday to Thursday and
   09:00 to 12:00 Friday [unverified].
 - Mall hours in Ramadan extend late into the night in some centres

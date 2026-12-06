@@ -473,3 +473,19 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - retrieved: 2026-12-06
 - tier: X
 - supports: Ramadan campaign timing guidance
+## S60
+- title: Six in ten Dubai residents are under 35 as population surges
+- publisher: Gulf News (reporting Dubai Health Authority data)
+- url: https://gulfnews.com/uae/six-in-ten-dubai-residents-are-under-35-as-population-surges-1.500400309
+- published: 2026-01-06
+- retrieved: 2026-12-06
+- tier: S
+- supports: Dubai age structure and gender split
+## S61
+- title: Dubai population rises to over 3.8 million
+- publisher: Khaleej Times (reporting Dubai Statistics Centre)
+- url: https://www.khaleejtimes.com/business/dubai-population-rises-to-over-3-8-million-marks-highest-increase-since-2018
+- published: 2025-01-15
+- retrieved: 2026-12-06
+- tier: S
+- supports: Dubai population 3.825m end 2024; daytime inflow

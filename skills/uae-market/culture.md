@@ -26,6 +26,17 @@ and why. Every rule below carries its reason.
   required to fast [S53].
 - Digital activity peaks late: much browsing and shopping happens
   between 20:00 and 02:00 [S54].
+- Ramadan opens with Hagg Al Layla, a mid-Shaaban children's custom of
+  collecting sweets in traditional dress; the opening greeting is
+  "Ramadan Kareem" or "Ramadan Mubarak" [S53].
+- Free iftar tents and meal boxes are a Ramadan tradition of giving
+  across nationalities [S53]; a brand "iftar giveaway" fits that spirit
+  when it is specific and local [judgment].
+- Individuals may not run fund-raising; it must go through licensed
+  charities [S53]. Never launch a charity appeal for a client without a
+  licensed partner; send it to `compliance`.
+- The Ministry caps prices of essential goods in Ramadan [S53]. Do not
+  advertise a "Ramadan price" on essentials without checking the cap.
 - TikTok's Ramadan guidance says to "show up early" and stay top of
   mind, so start Ramadan messaging before day one [S55].
 - Tone shifts to family, giving and togetherness; avoid hard-sell,
