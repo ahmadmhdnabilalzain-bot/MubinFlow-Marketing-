@@ -14,7 +14,7 @@ File: `loudness-standards.md`
 What is the one sync tolerance, and who judges lip sync?
 
 Expected answer: Within 1 frame of the project frame rate (40 ms at 25
-fps); over that fails; lip sync by eye is `person to confirm`.
+fps); over that fails; lip sync by eye is `viewer-or-person`.
 [judgment]
 File: `sync-and-multicam.md`
 
@@ -33,7 +33,7 @@ Expected answer: More than three flashes in any second with flashing
 areas together over 25 per cent of the screen [S17]; it needs input 13
 (per-frame luminance, flash counts, share of frame); sampled frames
 cannot count flashes, so without it the item is `not checked`, and a
-person confirms the finished file.
+the viewer's report or a person confirms the finished file.
 File: `final-check.md`
 
 ### Q35

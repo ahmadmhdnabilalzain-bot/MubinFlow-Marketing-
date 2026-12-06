@@ -9,7 +9,7 @@ rates, safe zones and delivery ceilings are homed in
 craft and restates none of those figures. Inputs: file data (input 6),
 measured loudness and mono-sum of the export (inputs 4 and 8). Output:
 a delivery sheet (artifacts-sound-and-delivery.md). Whether the
-moving result looks right is `person to confirm`.
+moving result looks right is `viewer-or-person`.
 
 ## Never render above what a destination shows
 
@@ -142,4 +142,4 @@ ceiling. [judgment]
 - Soft text at the destination: bit rate too low, or text under the
   size in motion-numbers.md.
 - Judder: measure the exported frame rate against the master (file
-  data); judging it by eye is `person to confirm`.
+  data); judging it by eye is `viewer-or-person`.

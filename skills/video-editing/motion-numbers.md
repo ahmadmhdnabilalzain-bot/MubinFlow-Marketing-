@@ -4,7 +4,7 @@ Read when writing easing, legibility, scaling or font-pair numbers for a
 renderer. Rules for what to show and when are in motion-and-titles.md;
 Arabic text rules are in arabic-titles.md. Output: the `motion` and
 style fields of the title sheet (artifacts-look-and-titles.md). Looking
-at the moving result is `person to confirm`. Numbers are starting
+at the moving result is `viewer-or-person`. Numbers are starting
 points. [judgment]
 
 ## Easing as numbers

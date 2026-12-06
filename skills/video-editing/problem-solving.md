@@ -53,7 +53,7 @@ shot, the longest stretch with no change, words per second.
 6. Cut a whole beat; if the story still works, the beat was not
    needed.
 7. Add a sound accent at turns; whether the music energy suits the
-   turn is `person to confirm`.
+   turn is `viewer-or-person`.
 
 ## A missing shot
 
@@ -67,9 +67,8 @@ shot, the longest stretch with no change, words per second.
 
 ## A weak ending
 
-1. Search the transcript of the rejects for a better last line
-   (input 1); a warmer reaction shot is chosen from frames and `person
-   to confirm`.
+1. Search the transcript of the rejects for a better last line (input 1); a
+   warmer reaction shot is chosen from frames and `viewer-or-person`.
 2. Cut earlier: end on the action, not the afterthought.
 3. End on the result frame plus one call to action (structure.md).
 4. Add 1 second of held end frame so the text can be read.
@@ -97,7 +96,7 @@ shot, the longest stretch with no change, words per second.
 - Flicker from lights: detect it as a periodic swing in the per-frame
   luminance series (input 13); remove with a de-flicker pass; if the
   swing persists, cut to another take. Whether flicker remains in
-  motion is `person to confirm`.
+  motion is `viewer-or-person`.
 
 ## Re-recording a line and wild tracks
 
@@ -118,7 +117,7 @@ Cost 3: a person records, the agent briefs and edits.
 
 - Retime a shot between 80 and 125 per cent to fit a beat; beyond
   that motion risks judder unless it was shot at a higher frame rate
-  (file data, input 6); whether it looks wrong is `person to confirm`.
+  (file data, input 6); whether it looks wrong is `viewer-or-person`.
   [judgment]
 - Freeze a frame for 6 to 24 frames to hold a beat or give a title
   time; use a frame with no motion blur. Never freeze a face
@@ -133,15 +132,14 @@ Cost 3: a person records, the agent briefs and edits.
 
 - Camera shake: stabilise with a crop of up to 8 to 10 per cent of
   the frame; over that the picture wobbles or crops too far. Whether
-  shake remains after stabilising is `person to confirm`; if it does,
+  shake remains after stabilising is `viewer-or-person`; if it does,
   hide it under a cut-away or reject the shot. [judgment]
 - Soft focus on the eyes at the key line cannot be rescued: a cut-away
   over the line, a shorter shot, or a re-shoot. Sharpening beyond
   about 30 per cent adds halos and noise. [judgment]
 - Soft focus on a background item only: crop or accept.
 - Checking focus uses sampled frames (input 2): the agent can see a
-  soft still; whether it reads as soft in motion is `person to
-  confirm`.
+  soft still; whether it reads as soft in motion is `viewer-or-person`.
 
 ## Restructuring sound to fix pace
 
@@ -155,7 +153,7 @@ When the picture cannot change, change the sound:
 4. Add a sound accent at each visual change (one per 3 seconds at
    most).
 5. Done when the words per second (input 11) rise toward the format's
-   range without cutting words. A person confirms the feel.
+   range without cutting words. `viewer-or-person` confirms the feel.
 
 ## When to say it must be re-shot
 

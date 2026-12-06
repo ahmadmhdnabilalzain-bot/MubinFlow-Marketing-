@@ -151,15 +151,13 @@ to 1.5 times the size. [judgment]
 File: `arabic-titles.md`
 
 ### Q19
-Name the thirteen inputs an agent needs, and what a frame can and cannot
+Name the fourteen inputs an agent needs, and what a frame can and cannot
 tell it.
-
-Expected answer: Timed transcript, frames, shot boundaries, loudness,
-clipping and silence, file data, scopes, mono-sum loudness, sound
-offset, cut difference scores, speech rate and pauses, stem levels,
-per-frame luminance. A frame shows framing, exposure, focus and text
-presence, not motion, sound, lip sync or Arabic shaping. [judgment]
-File: `inputs.md`
+ Expected answer: Timed transcript, frames, shot boundaries, loudness, clipping
+and silence, file data, scopes, mono-sum loudness, sound offset, cut difference
+scores, speech rate and pauses, stem levels, per-frame luminance, the viewer's
+report. A frame shows framing, exposure, focus and text presence, not motion,
+sound, lip sync or Arabic shaping. [judgment] File: `inputs.md`
 
 ### Q20
 A shot is only a proxy. Which judgements may be made on it?
@@ -180,7 +178,7 @@ JUDGEMENT: Two takes of a key line: one clean (SNR 30 dB, 2.1 words/s)
 and one with a fixable breath noise and hum (SNR 24 dB, 2.8 words/s).
 Nothing measured says which is better delivered. What do you do?
 
-Expected answer: Grade both A provisionally with `person-to-confirm`
+Expected answer: Grade both A provisionally with `viewer-or-person`
 for performance, log the measurable reasons, and have a person listen;
 if the person finds the noisier take better, it wins, because
 performance outranks fixable flaws. [judgment]
