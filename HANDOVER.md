@@ -228,9 +228,14 @@ runner 30, host-file 45, 3D 30, tools 422, 29 packs.
     (`docs/briefs/s3-a2-host-on-disk.md`). W1 and T9 are read by
     an independent session before they are merged. XB is
     MERGED: a viewer that sees frames and cannot hear,
-    `packages/viewer-frames`. XA and XC (`claude/s3-xa`, `-xc`):
-    media on the studio, the driver and the page that shows a run
-    (`docs/briefs/s3-x-adapters-and-driver.md`). Still to
+    `packages/viewer-frames`. XA is MERGED: media on the studio,
+    `packages/media-studio`. XC (`claude/s3-xc`): the driver and
+    the page that shows a run, built and being joined to W1 and T9
+    (`docs/briefs/s3-x-adapters-and-driver.md`). Found by its live
+    proof: a document that carries Arabic is refused at sign-off
+    until the Arabic editor has reviewed it, yet no step is offered
+    to the editor unless the document lists that reviewer; and the
+    Files port's limit of 8 MiB is below a finished video. Still to
     brief: the reader of intake files. The branch
     `claude/s3-a2` once held an older unit of the same code,
     merged long ago; it now carries the host on disk.
