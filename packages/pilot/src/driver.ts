@@ -119,8 +119,21 @@ async function stop(p: Pilot, d: Decisions, state: Stop["state"],
     d.people[k]?.role === "client-owner");
   const s = owner ? sessionOf(owner) : undefined;
   if (s) lines.push(...await describeActions(p, d, s));
+  lines.push(...await stuckTasks(p, d));
   if (lines.length === 0 && state === "waiting") {
     lines.push("Nothing is open: every step has been taken.");
   }
   return { state, waiting, lines: [...lines, ...notes] };
+}
+
+/** Tasks an agent could not finish: blocked, failed or waiting. */
+async function stuckTasks(p: Pilot, d: Decisions): Promise<string[]> {
+  const l = await p.ports.store.list(d.client, "task");
+  if (!l.ok) return ["The tasks cannot be read."];
+  return l.records.map((r) => r.record).filter((t) =>
+    t.state === "blocked" || t.state === "failed"
+    || t.state === "waiting-for-person").map((t) => `The ${t.agent}'s `
+    + `task "${t.step} ${t.artifact} version ${t.version}" is ${t.state}`
+    + `${t.blockedReason ? `: ${t.blockedReason}` : ""}. Nobody on file `
+    + "can answer it; read the agent's run on the page.");
 }

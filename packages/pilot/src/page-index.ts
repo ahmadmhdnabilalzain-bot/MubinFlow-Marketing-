@@ -23,8 +23,9 @@ export const docOf = (d: RunData, artifact: string, version: number) =>
 /** The task that made a document version: the first start or submit. */
 export function makerOf(d: RunData, artifact: string, version: number) {
   return d.tasks.find((t) => t.task.artifact === artifact
-    && t.task.version === version
-    && (t.task.step === "start" || t.task.step === "submit"))?.task;
+    && ((t.task.step === "start" && t.task.version === version)
+      || (t.task.step === "submit" && t.task.version + 1 === version)))
+    ?.task;
 }
 
 /** Every tool call of every attempt at a task. */

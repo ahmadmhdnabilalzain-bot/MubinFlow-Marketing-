@@ -29,11 +29,12 @@ function checks(d: RunData, e: Rec): string {
 const MAKES = ["start", "submit"];
 
 function outcome(d: RunData, t: Rec): string {
-  const made = docOf(d, t.artifact, t.version);
+  const v = t.step === "submit" ? t.version + 1 : t.version;
+  const made = docOf(d, t.artifact, v);
   if (!made) return " No document of that version is on record.";
   const e = made.envelope as Rec;
   if (MAKES.includes(t.step)) {
-    return ` It produced ${docLink(t.artifact, t.version)}.${checks(d, e)}`;
+    return ` It produced ${docLink(t.artifact, v)}.${checks(d, e)}`;
   }
   const mine = [e.signOff, ...(e.reviews ?? [])].find((x: Rec | undefined) =>
     x?.by === t.agent);
@@ -50,7 +51,7 @@ export function whoDidWhat(d: RunData): string {
   const back = d.tasks.filter(({ task: t }) => t.step === "submit"
     && /return/i.test(String(t.todo))).map(({ task: t }) =>
     `${runLink(t, `The ${t.agent}`)} had to rework ${docLink(t.artifact,
-      t.version - 1)} into ${docLink(t.artifact, t.version)}. The return, `
+      t.version)} into ${docLink(t.artifact, t.version + 1)}. The return, `
     + `as it was put to the writer: "${esc(t.todo)}"`);
   const reviews = (x: Rec) => (x.record.envelope.reviews ?? []) as Rec[];
   const said = d.docs.flatMap((x) => reviews(x)
