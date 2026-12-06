@@ -7,7 +7,7 @@ import type { MarketingRefusal } from "./common";
 
 /** Why a money computation of this file refused. */
 export const MARKETING_PLAN_SIZE_CODES = [
-  "bad-money", "bad-multiplier", "bad-rate", "bad-estimate",
+  "bad-money", "bad-multiplier", "bad-rate", "bad-estimate", "too-large",
 ] as const;
 export type MarketingPlanSizeCode =
   (typeof MARKETING_PLAN_SIZE_CODES)[number];
@@ -18,40 +18,52 @@ const RATE = /^(\d{1,9})(?:\.(\d{1,8}))?$/;
 const SCALE = 100_000_000n;
 const HALF_UP_DIVISOR = 1_000_000n * SCALE;
 
+/** The most fils a `Money` string can hold: 999999999.99. */
+export const MARKETING_MAX_FILS = 99_999_999_999;
+const MAX_FILS_BIG = BigInt(MARKETING_MAX_FILS);
+
 /** Whole fils of a `Money` string, or null when it is not money. */
 export function marketingMoneyToFils(money: string): number | null {
   if (!MONEY.test(money)) return null;
   return Number(money.replace(".", ""));
 }
 
-/** The `Money` string of whole fils (not below zero). */
-export function marketingFilsToMoney(fils: number): string {
+/** The `Money` string of whole fils, or null when it cannot be one. */
+export function marketingFilsToMoney(fils: number): string | null {
+  if (!Number.isSafeInteger(fils) || fils < 0 || fils > MARKETING_MAX_FILS) {
+    return null;
+  }
   const whole = Math.floor(fils / 100);
   const part = String(fils % 100).padStart(2, "0");
   return `${whole}.${part}`;
 }
 
-/** A signed dirham amount of whole fils, such as "-3.05". */
-export function marketingSignedMoney(fils: number): string {
+/** A signed amount of whole fils such as "-3.05", or null if too big. */
+export function marketingSignedMoney(fils: number): string | null {
+  if (!Number.isSafeInteger(fils)) return null;
   const text = marketingFilsToMoney(Math.abs(fils));
-  return fils < 0 ? `-${text}` : text;
+  return text === null ? null : fils < 0 ? `-${text}` : text;
 }
 
 /** The rate's decimal scaled by 10^8, or null when it is not a rate. */
 export function marketingRateScaled(rate: MarketingRate): bigint | null {
   const m = RATE.exec(rate.aedPerUsd);
   if (!m) return null;
-  const scaled = BigInt(m[1]!) * SCALE +
-    BigInt((m[2] ?? "").padEnd(8, "0"));
+  const [, int = "0", frac = ""] = m;
+  const scaled = BigInt(int) * SCALE + BigInt(frac.padEnd(8, "0"));
   return scaled > 0n ? scaled : null;
 }
 
-/** Fils for provider cost times a whole factor, half up, in one step. */
+/** Fils for provider cost times a whole factor, half up, in one step;
+ * null when an input is not a whole number or the result is too big. */
 export function marketingUsdToFils(
   micros: MarketingUsdMicros, rate: bigint, factor = 1,
-): number {
+): number | null {
+  if (!Number.isSafeInteger(micros) || micros < 0) return null;
+  if (!Number.isSafeInteger(factor) || factor < 0) return null;
   const num = BigInt(micros) * BigInt(factor) * rate * 100n;
-  return Number((num * 2n + HALF_UP_DIVISOR) / (2n * HALF_UP_DIVISOR));
+  const fils = (num * 2n + HALF_UP_DIVISOR) / (2n * HALF_UP_DIVISOR);
+  return fils > MAX_FILS_BIG ? null : Number(fils);
 }
 
 /** A whole number of at least one, as a multiplier must be. */
@@ -83,9 +95,22 @@ function setup(t: Terms): Setup | Refused {
 const isRefusal = (x: Setup | Refused): x is Refused => "ok" in x;
 const validEstimate = (n: number) => Number.isSafeInteger(n) && n >= 0;
 
-/** The price in fils of one piece: its estimate times the multiplier. */
-function priceOf(p: MarketingPlanPiece, s: Setup): number {
-  return marketingUsdToFils(p.estimate, s.rate, s.multiplier);
+const tooLarge = (): Refused => marketingRefuse("too-large",
+  "An amount is too large to be money.");
+
+/** Each piece's price in fils (estimate times the multiplier), and their
+ * sum; null when a price or the sum is too large. */
+function priceAll(pieces: readonly MarketingPlanPiece[], s: Setup):
+  { each: number[]; sum: number } | null {
+  const each: number[] = [];
+  let sum = 0;
+  for (const p of pieces) {
+    const v = marketingUsdToFils(p.estimate, s.rate, s.multiplier);
+    if (v === null || sum + v > MARKETING_MAX_FILS) return null;
+    each.push(v);
+    sum += v;
+  }
+  return { each, sum };
 }
 
 /** The price of added pieces (a top-up): the sum of each one's price. */
@@ -99,10 +124,10 @@ export function marketingTopUpPrice(input: Terms & {
     return marketingRefuse("bad-estimate",
       "Every estimate must be a whole number of millionths, not below 0.");
   }
-  const perPiece = input.pieces.map((p) => priceOf(p, s));
-  const priceFils = perPiece.reduce((a, b) => a + b, 0);
-  return { ok: true, priceFils, price: marketingFilsToMoney(priceFils),
-    perPiece };
+  const all = priceAll(input.pieces, s);
+  if (!all) return tooLarge();
+  return { ok: true, priceFils: all.sum,
+    price: marketingFilsToMoney(all.sum)!, perPiece: all.each };
 }
 
 /** Whether a plan's pieces fit the budget; what does not, last first. */
@@ -127,6 +152,6 @@ export function marketingPlanFits(input: Terms & {
   }
   const remainingFils = Math.max(0, budget - sumFils);
   return { ok: true, fits: sumFils <= budget, sumFils,
-    sum: marketingFilsToMoney(sumFils), remainingFils,
-    remaining: marketingFilsToMoney(remainingFils), doNotFit };
+    sum: marketingFilsToMoney(sumFils)!, remainingFils,
+    remaining: marketingFilsToMoney(remainingFils)!, doNotFit };
 }

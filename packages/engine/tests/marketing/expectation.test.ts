@@ -75,6 +75,65 @@ describe("marketingExpectation", () => {
     expect(code({ unitsEach: { image: 0 } })).toBe("bad-units");
     expect(code({})).toBe("ok");
   });
+  it("does not depend on the order of the caller's lists", () => {
+    const kinds = ["short-video", "image"] as const;
+    const a = run({ choice: { mode: "ticked", kinds: [...kinds] } });
+    const b = run({ choice: { mode: "ticked",
+      kinds: [...kinds].reverse() } });
+    expect(b).toEqual(a);
+    const flipped = { ...MIX, weights: [...MIX.weights].reverse() };
+    const tab = { ...TABLE, rows: [...TABLE.rows].reverse() };
+    const caps = [...CAPS].reverse();
+    expect(run({ mix: flipped, costTable: tab, capabilities: caps }))
+      .toEqual(a);
+    expect(run({ choice: { mode: "experts" }, mix: flipped }))
+      .toEqual(run({ choice: { mode: "experts" } }));
+  });
+  it("orders by weight, heaviest first, then by kind", () => {
+    const mix = { ...MIX, weights: [{ kind: "short-video" as const,
+      weight: 1 }, { kind: "image" as const, weight: 1 }] };
+    const r = run({ mix, budget: "500.00" });
+    expect(r.perKind.map((k) => k.kind)).toEqual(["image", "short-video"]);
+    const heavy = run({ budget: "500.00" });
+    expect(heavy.perKind.map((k) => k.kind)).toEqual(["image",
+      "short-video"]);
+  });
+  it("gives a price that rounds to nothing its own reason", () => {
+    const r = run({ rate: { ...RATE, aedPerUsd: "0.00001" },
+      choice: { mode: "ticked", kinds: ["image"] } });
+    expect(r.perKind).toEqual([]);
+    expect(r.leftOut[0]!.reason).toMatch(/rounds to nothing/);
+    const none = run({ costTable: { ...TABLE, rows: [{ ...TABLE.rows[1]!,
+      typicalCost: 0 }] }, choice: { mode: "ticked", kinds: ["image"] } });
+    expect(none.leftOut[0]!.reason).toMatch(/no cost/);
+  });
+  it("refuses a bad number instead of throwing", () => {
+    const rows = (typicalCost: number) => [{ ...TABLE.rows[1]!,
+      typicalCost }];
+    const c = (o: Partial<MarketingExpectationInput>) => {
+      const r = marketingExpectation(base(o));
+      return r.ok ? "ok" : r.code;
+    };
+    expect(c({ costTable: { ...TABLE, rows: rows(1.5) } }))
+      .toBe("bad-cost");
+    expect(c({ costTable: { ...TABLE, rows: rows(-1) } })).toBe("bad-cost");
+    expect(c({ costTable: { ...TABLE,
+      rows: rows(Number.NaN) } })).toBe("bad-cost");
+    expect(c({ mix: { ...MIX, weights: [{ kind: "image", weight: 0 }] } }))
+      .toBe("bad-weight");
+    expect(c({ multiplier: 1.5 })).toBe("bad-multiplier");
+  });
+  it("refuses sums too large for money", () => {
+    const rows = [{ ...TABLE.rows[1]!, typicalCost: Number.MAX_SAFE_INTEGER }];
+    const r = marketingExpectation(base({ costTable: { ...TABLE, rows },
+      multiplier: 1_000_000, unitsEach: { image: 1_000 },
+      choice: { mode: "ticked", kinds: ["image"] } }));
+    expect(r).toMatchObject({ ok: false, code: "too-large" });
+    const w = marketingExpectation(base({ mix: { ...MIX, weights: [
+      { kind: "image", weight: Number.MAX_SAFE_INTEGER },
+      { kind: "short-video", weight: Number.MAX_SAFE_INTEGER }] } }));
+    expect(w.ok || w.code).toBe("too-large");
+  });
   it("uses the multiplier it is given, not its own", () => {
     const a = run({ multiplier: 1 }).perKind[0]!.price;
     const b = run({ multiplier: 5 }).perKind[0]!.price;

@@ -8,6 +8,7 @@ import type {
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 import {
+  MARKETING_MAX_FILS,
   marketingFilsToMoney,
   marketingMoneyToFils,
   marketingSignedMoney,
@@ -16,30 +17,39 @@ import {
 /** Why a further attempt, or a settlement, was refused. */
 export const MARKETING_ATTEMPT_CODES = [
   "batch", "undeclared-step", "third-attempt", "past-ceiling",
-  "unpaid-calls", "bad-input", "foreign-entry", "bad-price",
+  "unpaid-calls", "bad-input", "foreign-entry", "bad-price", "too-large",
 ] as const;
 export type MarketingAttemptCode = (typeof MARKETING_ATTEMPT_CODES)[number];
 type Refused = MarketingRefusal<MarketingAttemptCode>;
 
-/** How a call on a step ended: only a charged call is an attempt. */
-export type MarketingAttemptOutcome =
-  "charged" | "refused" | "failed-uncharged";
+const OUTCOMES = ["charged", "refused", "failed-uncharged"] as const;
 
-/** One call already made on a step; `via` names what allowed it. */
+/** How a call on a step ended: only a charged call is an attempt. */
+export type MarketingAttemptOutcome = (typeof OUTCOMES)[number];
+
+/** One call made on a piece. A charged call states its cost; `via`
+ * names the release or decisions the call used. */
 export type MarketingAttemptMade = {
+  piece: string;
   step: string;
   outcome: MarketingAttemptOutcome;
+  cost?: MarketingUsdMicros;
   via?: readonly string[];
 };
 
-/** What the engine needs to judge one more paid call on a step. */
+/**
+ * What the engine needs to judge one more paid call on a step. The host
+ * must guarantee two things: `history` is the COMPLETE ledger of calls
+ * for this piece (a call left out is spend the engine cannot see), and
+ * `via` is written on every call that used a release or a decision (a
+ * missing `via` lets the same authority be used again).
+ */
 export type MarketingAttemptRequest = {
   piece: string;
   step: string;
   declaredSteps: readonly { id: string }[];
-  attempts: readonly MarketingAttemptMade[];
+  history: readonly MarketingAttemptMade[];
   pieceEstimate: MarketingUsdMicros;
-  costSoFar: MarketingUsdMicros;
   callEstimate: MarketingUsdMicros;
   batchSize?: number;
   settings: Pick<MarketingOperatorSettings,
@@ -57,10 +67,37 @@ const MESSAGES: Record<Reason, string> = {
   "unpaid-calls": "The step has had too many refused or failed calls.",
 };
 
-const whole = (n: number, min: number) =>
-  Number.isSafeInteger(n) && n >= min;
+const whole = (n: unknown, min: number): n is number =>
+  typeof n === "number" && Number.isSafeInteger(n) && n >= min;
+const bad = (m: string): Refused => marketingRefuse("bad-input", m);
 
-function reasons(r: MarketingAttemptRequest, mine: MarketingAttemptMade[]) {
+/** The cost so far, or a refusal for an entry that cannot be trusted. */
+function ledger(r: MarketingAttemptRequest):
+  { cost: number } | Refused {
+  let cost = 0;
+  for (const h of r.history) {
+    if (h.piece !== r.piece) {
+      return marketingRefuse("foreign-entry",
+        "A history entry belongs to another piece.");
+    }
+    if (!OUTCOMES.includes(h.outcome)) {
+      return bad("A history entry has an outcome that is not known.");
+    }
+    const charged = h.outcome === "charged";
+    if (charged ? !whole(h.cost, 0) : h.cost !== undefined) {
+      return bad("Only a charged entry states a cost, a whole number.");
+    }
+    cost += h.cost ?? 0;
+    if (!Number.isSafeInteger(cost)) return tooLarge();
+  }
+  return { cost };
+}
+
+const tooLarge = (): Refused => marketingRefuse("too-large",
+  "An amount is too large to add up safely.");
+
+function reasons(r: MarketingAttemptRequest, mine: MarketingAttemptMade[],
+  cost: number) {
   const { attemptsPerStep: limit, pieceCeilingFactor: f } = r.settings;
   const paid = mine.filter((a) => a.outcome === "charged").length;
   const unpaid = mine.length - paid;
@@ -70,13 +107,13 @@ function reasons(r: MarketingAttemptRequest, mine: MarketingAttemptMade[]) {
   }
   if (paid >= limit) out.push("third-attempt");
   if (unpaid >= limit) out.push("unpaid-calls");
-  if (r.costSoFar + r.callEstimate > f * r.pieceEstimate) {
+  if (cost + r.callEstimate > f * r.pieceEstimate) {
     out.push("past-ceiling");
   }
   return { out, paid };
 }
 
-const used = (mine: MarketingAttemptMade[]) =>
+const used = (mine: readonly MarketingAttemptMade[]) =>
   new Set(mine.flatMap((a) => a.via ?? []));
 
 function releaseOk(r: MarketingAttemptRequest, spent: Set<string>) {
@@ -85,7 +122,7 @@ function releaseOk(r: MarketingAttemptRequest, spent: Set<string>) {
     && x.step === r.step && !spent.has(x.release);
 }
 
-/** The ids of unspent allow-one decisions covering this reason. */
+/** The id of an unspent allow-one decision covering this reason. */
 function decisionFor(
   r: MarketingAttemptRequest, reason: Reason, spent: Set<string>,
 ): string | undefined {
@@ -107,29 +144,54 @@ function authorise(r: MarketingAttemptRequest, found: Reason[],
   return { via };
 }
 
-/** Whether one more paid call on a step is allowed, and by what. */
-export function marketingMayAttempt(r: MarketingAttemptRequest):
-  | { ok: true; attemptNumber: number; via: string[] } | Refused {
+function checkRequest(r: MarketingAttemptRequest): Refused | null {
   const { attemptsPerStep: limit, pieceCeilingFactor: f } = r.settings;
-  const nums = [r.pieceEstimate, r.costSoFar, r.callEstimate];
-  if (!whole(limit, 1) || !whole(f, 1) || !nums.every((n) => whole(n, 0))) {
-    return marketingRefuse("bad-input",
-      "The settings and amounts must be whole numbers, not below zero.");
+  if (!whole(limit, 1) || !whole(f, 1)
+    || !whole(r.pieceEstimate, 0) || !whole(r.callEstimate, 0)) {
+    return bad("The settings and amounts must be whole numbers, and the " +
+      "limits at least one.");
   }
+  if (!Number.isSafeInteger(f * r.pieceEstimate)) return tooLarge();
   if (!whole(r.batchSize ?? 1, 1) || (r.batchSize ?? 1) > 1) {
     return marketingRefuse("batch",
       "A call makes one thing at a time; a batch is refused.");
   }
-  const mine = r.attempts.filter((a) => a.step === r.step);
-  const { out, paid } = reasons(r, mine);
+  return null;
+}
+
+/** Whether one more paid call on a step is allowed, and by what. */
+export function marketingMayAttempt(r: MarketingAttemptRequest):
+  | { ok: true; attemptNumber: number; via: string[] } | Refused {
+  const wrong = checkRequest(r);
+  if (wrong) return wrong;
+  const led = ledger(r);
+  if ("ok" in led) return led;
+  if (!Number.isSafeInteger(led.cost + r.callEstimate)) return tooLarge();
+  const mine = r.history.filter((a) => a.step === r.step);
+  const { out, paid } = reasons(r, mine, led.cost);
   if (out.length === 0) {
     return { ok: true, attemptNumber: paid + 1, via: [] };
   }
-  const got = authorise(r, out, used(mine));
+  const got = authorise(r, out, used(r.history));
   if (typeof got === "string") {
     return marketingRefuse(got, MESSAGES[got]);
   }
   return { ok: true, attemptNumber: paid + 1, via: got.via };
+}
+
+function sums(input: { entries: readonly MarketingCostEntry[] }) {
+  let cost = 0;
+  let fils = 0;
+  for (const e of input.entries) {
+    const f = marketingMoneyToFils(e.costAed);
+    if (f === null || !whole(e.cost, 0)) return "bad";
+    cost += e.cost;
+    fils += f;
+    if (!Number.isSafeInteger(cost) || fils > MARKETING_MAX_FILS) {
+      return "large";
+    }
+  }
+  return { cost, fils };
 }
 
 /** What a piece cost in the end, and how it stands against its price. */
@@ -145,21 +207,19 @@ export function marketingSettle(input: {
   if (price === null) {
     return marketingRefuse("bad-price", "The price is not an amount.");
   }
+  if (!whole(input.estimate, 0)) {
+    return bad("The estimate must be a whole number, not below zero.");
+  }
   if (input.entries.some((e) => e.piece !== input.piece)) {
     return marketingRefuse("foreign-entry",
       "A cost entry belongs to another piece.");
   }
-  const bad = input.entries.some((e) =>
-    marketingMoneyToFils(e.costAed) === null || !whole(e.cost, 0));
-  if (bad) {
-    return marketingRefuse("bad-input", "A cost entry is not valid.");
-  }
-  const actualCost = input.entries.reduce((a, e) => a + e.cost, 0);
-  const actualFils = input.entries.reduce(
-    (a, e) => a + marketingMoneyToFils(e.costAed)!, 0);
-  const marginFils = price - actualFils;
-  return { ok: true, actualCost, actualFils,
-    actual: marketingFilsToMoney(actualFils), marginFils,
-    margin: marketingSignedMoney(marginFils),
-    passedEstimate: actualCost > input.estimate };
+  const total = sums(input);
+  if (total === "bad") return bad("A cost entry is not valid.");
+  if (total === "large") return tooLarge();
+  const marginFils = price - total.fils;
+  return { ok: true, actualCost: total.cost, actualFils: total.fils,
+    actual: marketingFilsToMoney(total.fils)!, marginFils,
+    margin: marketingSignedMoney(marginFils)!,
+    passedEstimate: total.cost > input.estimate };
 }

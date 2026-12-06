@@ -5,6 +5,7 @@ import {
 } from "@payroll/contract";
 import type {
   MarketingCapability,
+  MarketingFormat,
   MarketingOutputProfile,
   MarketingPlatformId,
 } from "@payroll/contract";
@@ -15,6 +16,7 @@ import type { MarketingRefusal } from "./common";
 export const MARKETING_RIGHT_SIZE_CODES = [
   "no-destinations", "duplicate-destination", "no-ceiling",
   "above-right-size", "missing-dimension", "format-not-allowed",
+  "no-common-format", "bad-profile",
 ] as const;
 export type MarketingRightSizeCode =
   (typeof MARKETING_RIGHT_SIZE_CODES)[number];
@@ -35,8 +37,17 @@ function largest(values: (number | undefined)[]): number | undefined {
   return given.length ? Math.max(...given) : undefined;
 }
 
-function merge(ceilings: P[]): P {
-  const out: P = { format: ceilings[0]!.format };
+const formatsOf = (c: P): MarketingFormat[] =>
+  [...new Set([c.format, ...(c.allowedFormats ?? [])])];
+
+/** The formats every destination takes, the first destination's order. */
+function commonFormats(ceilings: P[]): MarketingFormat[] {
+  return formatsOf(ceilings[0]!).filter((f) =>
+    ceilings.every((c) => formatsOf(c).includes(f)));
+}
+
+function merge(ceilings: P[], formats: MarketingFormat[]): P {
+  const out: P = { format: formats[0]!, allowedFormats: formats };
   for (const k of NUM) {
     const v = largest(ceilings.map((c) => c[k]));
     if (v !== undefined) out[k] = v;
@@ -48,10 +59,18 @@ function merge(ceilings: P[]): P {
       sampleRateHz: Math.max(...sounds.map((s) => s.sampleRateHz)),
     };
   }
-  const formats = ceilings.flatMap((c) => [c.format,
-    ...(c.allowedFormats ?? [])]);
-  out.allowedFormats = [...new Set(formats)];
   return out;
+}
+
+const positive = (n: unknown) =>
+  typeof n === "number" && Number.isFinite(n) && n > 0;
+
+/** Whether every number a profile states is a finite number above 0. */
+function validProfile(p: P): boolean {
+  const nums = NUM.map((k) => p[k]).filter((v) => v !== undefined);
+  const snd = p.sound ? [p.sound.channels + 1, p.sound.sampleRateHz] : [];
+  return [...nums, ...snd].every(positive)
+    && (p.sound === undefined || p.sound.channels >= 0);
 }
 
 function ceilingOf(caps: readonly MarketingCapability[],
@@ -83,14 +102,30 @@ export function marketingRightSize(input: {
       return marketingRefuse("no-ceiling",
         `${d.platform} ${d.placement} states no output ceiling.`);
     }
+    if (!validProfile(profile)) {
+      return marketingRefuse("bad-profile",
+        `${d.platform} ${d.placement} states a ceiling that is not valid.`);
+    }
     cuts.push({ ...d, profile });
   }
-  return { ok: true, rightSize: merge(cuts.map((c) => c.profile)), cuts };
+  const ceilings = cuts.map((c) => c.profile);
+  const formats = commonFormats(ceilings);
+  if (formats.length === 0) {
+    return marketingRefuse("no-common-format",
+      "No file format suits every destination; split the destinations " +
+      "into groups that share a format, and make one job for each group.");
+  }
+  return { ok: true, rightSize: merge(ceilings, formats), cuts };
 }
 
 /** Whether a job's asked profile is within the right size. */
 export function marketingFitsProfile(asked: P, rightSize: P):
   { ok: true } | (Refused & { dimension: string }) {
+  if (!validProfile(asked) || !validProfile(rightSize)) {
+    return { ...marketingRefuse("bad-profile",
+      "A number in a profile is not a finite number above zero."),
+    dimension: "profile" };
+  }
   const over = marketingProfileExcess(asked, rightSize)[0];
   if (over) {
     return { ...marketingRefuse("above-right-size",

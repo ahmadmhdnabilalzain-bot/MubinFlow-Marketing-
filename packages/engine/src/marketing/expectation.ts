@@ -18,7 +18,8 @@ import {
 
 /** Why an expectation could not be worked out. */
 export const MARKETING_EXPECTATION_CODES = [
-  "bad-budget", "bad-multiplier", "bad-rate", "bad-units",
+  "bad-budget", "bad-multiplier", "bad-rate", "bad-units", "bad-cost",
+  "bad-weight", "too-large",
 ] as const;
 export type MarketingExpectationCode =
   (typeof MARKETING_EXPECTATION_CODES)[number];
@@ -63,13 +64,29 @@ const UNIT_SECONDS: Partial<Record<Row["per"], number>> =
 function kindsOf(i: MarketingExpectationInput): MarketingContentKind[] {
   const list = i.choice.mode === "ticked"
     ? i.choice.kinds : i.mix.weights.map((w) => w.kind);
-  return [...new Set(list)];
+  const weight = (k: MarketingContentKind) =>
+    i.mix.weights.find((w) => w.kind === k)?.weight ?? 0;
+  return [...new Set(list)].sort((a, b) =>
+    weight(b) - weight(a) || (a < b ? -1 : a > b ? 1 : 0));
 }
 
 function carried(caps: readonly MarketingCapability[]) {
   const out = new Set<MarketingContentKind>();
   for (const c of caps) if (c.offered && c.contentKind) out.add(c.contentKind);
   return out;
+}
+
+const whole = (n: unknown): n is number =>
+  typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
+
+function whyOut(kind: MarketingContentKind, can: Set<MarketingContentKind>,
+  weight: number | undefined, row: Row | undefined, cost: number,
+  fils: number | null): string | null {
+  if (!can.has(kind)) return "No linked platform can carry it.";
+  if (weight === undefined) return "The default mix gives it no share.";
+  if (!row || cost === 0) return "The cost table gives it no cost.";
+  if (fils === 0) return "Its price rounds to nothing.";
+  return null;
 }
 
 function candidates(i: MarketingExpectationInput, rate: bigint) {
@@ -81,11 +98,10 @@ function candidates(i: MarketingExpectationInput, rate: bigint) {
     const row = i.costTable.rows.find((r) => r.kind === kind);
     const units = i.unitsEach?.[kind] ?? 1;
     const cost = (row?.typicalCost ?? 0) * units;
+    if (!Number.isSafeInteger(cost)) return null;
     const pieceFils = marketingUsdToFils(cost, rate, i.multiplier);
-    const why = !can.has(kind) ? "No linked platform can carry it."
-      : weight === undefined ? "The default mix gives it no share."
-      : !row || pieceFils === 0 ? "The cost table gives it no cost."
-      : null;
+    if (pieceFils === null) return null;
+    const why = whyOut(kind, can, weight, row, cost, pieceFils);
     if (why || !row || weight === undefined) {
       left.push({ kind, reason: why ?? "It cannot be priced." });
     } else cands.push({ kind, weight, row, units, pieceFils, cost });
@@ -99,15 +115,15 @@ function expected(c: Cand, count: number): MarketingExpectedKind {
     kind: c.kind, count,
     ...(secs ? { lengthEachSeconds: c.units * secs } : {}),
     estimatedCost: c.cost,
-    price: marketingFilsToMoney(c.pieceFils),
-    totalPrice: marketingFilsToMoney(c.pieceFils * count),
+    price: marketingFilsToMoney(c.pieceFils)!,
+    totalPrice: marketingFilsToMoney(c.pieceFils * count)!,
   };
 }
 
 function allocate(cands: Cand[], budget: number) {
-  const total = cands.reduce((a, c) => a + c.weight, 0);
-  const counts = cands.map((c) =>
-    Math.floor(Math.floor(budget * c.weight / total) / c.pieceFils));
+  const total = BigInt(cands.reduce((a, c) => a + c.weight, 0));
+  const counts = cands.map((c) => Math.floor(
+    Number(BigInt(budget) * BigInt(c.weight) / total) / c.pieceFils));
   let free = budget - cands.reduce(
     (a, c, i) => a + c.pieceFils * counts[i]!, 0);
   const left: Left[] = [];
@@ -122,7 +138,30 @@ function allocate(cands: Cand[], budget: number) {
   return { counts, free, left };
 }
 
-/** What a month is expected to hold: an estimate, always the same. */
+function badInput(i: MarketingExpectationInput):
+  MarketingRefusal<MarketingExpectationCode> | null {
+  if (!Object.values(i.unitsEach ?? {}).every(
+    (u) => whole(u) && u >= 1)) {
+    return marketingRefuse("bad-units",
+      "Each length must be a whole number of at least one.");
+  }
+  if (!i.costTable.rows.every((r) => whole(r.typicalCost))) {
+    return marketingRefuse("bad-cost",
+      "Each typical cost must be a whole number of millionths.");
+  }
+  const ws = i.mix.weights.map((w) => w.weight);
+  if (!ws.every((w) => whole(w) && w >= 1)) {
+    return marketingRefuse("bad-weight",
+      "Each weight must be a whole number of at least one.");
+  }
+  if (!Number.isSafeInteger(ws.reduce((a, w) => a + w, 0))) {
+    return marketingRefuse("too-large", "The weights are too large.");
+  }
+  return null;
+}
+
+/** What a month is expected to hold: an estimate, always the same, and
+ * not dependent on the order of the caller's lists. */
 export function marketingExpectation(i: MarketingExpectationInput):
   | { ok: true; perKind: MarketingExpectedKind[]; left: string;
     leftFils: number; leftOut: Left[] }
@@ -140,16 +179,18 @@ export function marketingExpectation(i: MarketingExpectationInput):
     return marketingRefuse("bad-rate",
       "The exchange rate must be a decimal above zero.");
   }
-  const units = Object.values(i.unitsEach ?? {});
-  if (!units.every((u) => Number.isSafeInteger(u) && u >= 1)) {
-    return marketingRefuse("bad-units",
-      "Each length must be a whole number of at least one.");
-  }
-  const { cands, left } = candidates(i, rate);
-  const a = cands.length > 0
-    ? allocate(cands, budget) : { counts: [], free: budget, left: [] };
-  const perKind = cands.flatMap((c, k) =>
-    a.counts[k]! > 0 ? [expected(c, a.counts[k]!)] : []);
-  return { ok: true, perKind, left: marketingFilsToMoney(a.free),
-    leftFils: a.free, leftOut: [...left, ...a.left] };
+  const bad = badInput(i);
+  if (bad) return bad;
+  const c = candidates(i, rate);
+  if (!c) return marketingRefuse("too-large",
+    "A price is too large to be money.");
+  const a = c.cands.length > 0
+    ? allocate(c.cands, budget) : { counts: [], free: budget, left: [] };
+  const perKind = c.cands.flatMap((k, n) =>
+    a.counts[n]! > 0 ? [expected(k, a.counts[n]!)] : []);
+  const order = kindsOf(i);
+  const leftOut = [...c.left, ...a.left].sort((x, y) =>
+    order.indexOf(x.kind) - order.indexOf(y.kind));
+  return { ok: true, perKind, left: marketingFilsToMoney(a.free)!,
+    leftFils: a.free, leftOut };
 }

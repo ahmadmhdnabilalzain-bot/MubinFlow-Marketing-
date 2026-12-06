@@ -22,7 +22,11 @@ const HD: MarketingOutputProfile = { width: 1080, height: 1920,
 const SM: MarketingOutputProfile = { width: 720, height: 1280,
   frameRate: 60, lengthSeconds: 30, format: "mov",
   sound: { channels: 1, sampleRateHz: 48000 } };
+const MULTI: MarketingOutputProfile = { ...HD, width: 720, height: 1280,
+  format: "mp4", allowedFormats: ["mp4", "webm"] };
 const caps = [cap("instagram", "reel", HD), cap("tiktok", "feed", SM),
+  cap("x", "clip", MULTI), cap("linkedin", "feed", { ...SM,
+    format: "webm" }),
   cap("x", "post", undefined), cap("youtube", "short", HD, false)];
 const dest = (platform: string, placement: string) =>
   ({ platform, placement }) as never;
@@ -34,14 +38,26 @@ const sized = (d: ReturnType<typeof dest>[]) => {
 
 describe("marketingRightSize", () => {
   it("takes the smallest profile that serves all, per dimension", () => {
-    const r = sized([dest("instagram", "reel"), dest("tiktok", "feed")]);
+    const r = sized([dest("instagram", "reel"), dest("x", "clip")]);
     expect(r.rightSize).toMatchObject({ width: 1080, height: 1920,
-      frameRate: 60, lengthSeconds: 60,
-      sound: { channels: 2, sampleRateHz: 48000 } });
-    expect(r.rightSize.allowedFormats).toEqual(["mp4", "mov"]);
+      frameRate: 30, lengthSeconds: 60,
+      sound: { channels: 2, sampleRateHz: 44100 } });
+  });
+  it("allows only the formats every destination takes", () => {
+    const r = sized([dest("instagram", "reel"), dest("x", "clip")]);
+    expect(r.rightSize.format).toBe("mp4");
+    expect(r.rightSize.allowedFormats).toEqual(["mp4"]);
+    expect(marketingFitsProfile({ ...HD, format: "webm" }, r.rightSize))
+      .toMatchObject({ code: "format-not-allowed" });
+  });
+  it("refuses destinations that share no format", () => {
+    const r = marketingRightSize({ capabilities: caps,
+      destinations: [dest("instagram", "reel"), dest("tiktok", "feed")] });
+    expect(r).toMatchObject({ ok: false, code: "no-common-format" });
+    expect(r.ok ? "" : r.message).toMatch(/groups/);
   });
   it("cuts each destination to its own ceiling", () => {
-    const r = sized([dest("instagram", "reel"), dest("tiktok", "feed")]);
+    const r = sized([dest("instagram", "reel"), dest("x", "clip")]);
     expect(r.cuts.map((c) => c.profile.width)).toEqual([1080, 720]);
   });
   it("is the destination's own ceiling when there is one", () => {
@@ -64,7 +80,7 @@ describe("marketingRightSize", () => {
 
 describe("marketingFitsProfile", () => {
   const right = sized([dest("instagram", "reel"),
-    dest("tiktok", "feed")]).rightSize;
+    dest("x", "clip")]).rightSize;
   it("accepts a profile within the right size", () => {
     expect(marketingFitsProfile({ ...HD, frameRate: 30 }, right))
       .toEqual({ ok: true });
@@ -81,6 +97,32 @@ describe("marketingFitsProfile", () => {
       { code: "missing-dimension", dimension: "sound" });
     expect(marketingFitsProfile({ ...HD, format: "webm" }, right))
       .toMatchObject({ code: "format-not-allowed" });
+  });
+  it("refuses a profile with a bad number", () => {
+    expect(marketingFitsProfile({ ...HD, width: Number.NaN }, right))
+      .toMatchObject({ code: "bad-profile" });
+    expect(marketingFitsProfile({ ...HD, width: -1 }, right))
+      .toMatchObject({ code: "bad-profile" });
+  });
+  it("passes no job that a destination cannot take", () => {
+    const fmts = ["mp4", "mov", "webm"] as const;
+    const keys = [["instagram", "reel"], ["tiktok", "feed"], ["x", "clip"],
+      ["linkedin", "feed"]] as const;
+    fc.assert(fc.property(
+      fc.subarray([...keys], { minLength: 1 }), fc.constantFrom(...fmts),
+      (subset, format) => {
+        const d = subset.map(([p, pl]) => dest(p, pl));
+        const r = marketingRightSize({ destinations: d, capabilities: caps });
+        if (!r.ok) return;
+        const job = { ...r.rightSize, format };
+        if (marketingFitsProfile(job, r.rightSize).ok) {
+          for (const c of r.cuts) {
+            const ok = new Set([c.profile.format,
+              ...(c.profile.allowedFormats ?? [])]);
+            expect(ok.has(format)).toBe(true);
+          }
+        }
+      }));
   });
   it("refuses a job above the right size in any dimension", () => {
     const dims = ["width", "height", "frameRate", "lengthSeconds"] as const;

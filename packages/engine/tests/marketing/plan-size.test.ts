@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import {
-  marketingFilsToMoney, marketingMoneyToFils, marketingPlanFits,
-  marketingRateScaled, marketingTopUpPrice, marketingUsdToFils,
+  MARKETING_MAX_FILS, marketingFilsToMoney, marketingMoneyToFils,
+  marketingPlanFits, marketingRateScaled, marketingSignedMoney,
+  marketingTopUpPrice, marketingUsdToFils,
 } from "../../src/marketing/plan-size";
 import { RATE } from "./e6-kit";
 
@@ -22,7 +23,7 @@ describe("money helpers", () => {
     fc.assert(fc.property(fc.integer({ min: 0, max: 99_999_999_999 }),
       (f) => {
         const m = marketingFilsToMoney(f);
-        expect(marketingMoneyToFils(m)).toBe(f);
+        expect(marketingMoneyToFils(m!)).toBe(f);
       }));
     expect(marketingMoneyToFils("1.5")).toBeNull();
   });
@@ -32,8 +33,51 @@ describe("money helpers", () => {
         const rate = marketingRateScaled(RATE)!;
         const exact = (micros * k * 3.6725) / 10_000;
         const got = marketingUsdToFils(micros, rate, k);
-        expect(Math.abs(got - exact)).toBeLessThanOrEqual(0.5000001);
+        expect(Math.abs(got! - exact)).toBeLessThanOrEqual(0.5000001);
       }));
+  });
+});
+
+describe("size guards", () => {
+  it("money formatting validates its input", () => {
+    expect(marketingFilsToMoney(-1)).toBeNull();
+    expect(marketingFilsToMoney(1.5)).toBeNull();
+    expect(marketingFilsToMoney(MARKETING_MAX_FILS + 1)).toBeNull();
+    expect(marketingFilsToMoney(MARKETING_MAX_FILS)).toBe("999999999.99");
+    expect(marketingSignedMoney(-305)).toBe("-3.05");
+    expect(marketingSignedMoney(Number.NaN)).toBeNull();
+    expect(marketingSignedMoney(-MARKETING_MAX_FILS - 1)).toBeNull();
+  });
+  it("a conversion past what money holds is null, not a float", () => {
+    const rate = marketingRateScaled(RATE)!;
+    expect(marketingUsdToFils(Number.MAX_SAFE_INTEGER, rate, 9)).toBeNull();
+    expect(marketingUsdToFils(1.5, rate)).toBeNull();
+    expect(marketingUsdToFils(-1, rate)).toBeNull();
+  });
+  it("top-up and plan refuse sums past money, never a wrong sum", () => {
+    const big = { id: "a", estimate: 200_000_000_000_000 };
+    const t = marketingTopUpPrice({ ...terms, pieces: [big] });
+    expect(t.ok ? "ok" : t.code).toBe("too-large");
+    const mid = { id: "b", estimate: 50_000_000_000_000 };
+    const many = Array.from({ length: 3 }, (_, i) => ({ ...mid,
+      id: `m${i}` }));
+    const s = marketingTopUpPrice({ ...terms, pieces: many });
+    expect(s.ok ? "ok" : s.code).toBe("too-large");
+    const f = marketingPlanFits({ ...terms, budget: "10.00",
+      pieces: [big] });
+    expect(f.ok ? "ok" : f.code).toBe("too-large");
+  });
+  it("any accepted sum is exact and within money", () => {
+    fc.assert(fc.property(fc.array(fc.integer({ min: 0, max: 10 ** 11 }),
+      { maxLength: 8 }), (ests) => {
+      const r = marketingTopUpPrice({ ...terms,
+        pieces: ests.map((e, i) => piece(`p${i}`, e)) });
+      if (!r.ok) { expect(r.code).toBe("too-large"); return; }
+      expect(Number.isSafeInteger(r.priceFils)).toBe(true);
+      expect(r.priceFils).toBeLessThanOrEqual(MARKETING_MAX_FILS);
+      expect(r.perPiece.reduce((a, b) => a + b, 0)).toBe(r.priceFils);
+      expect(marketingMoneyToFils(r.price)).toBe(r.priceFils);
+    }));
   });
 });
 
@@ -77,7 +121,7 @@ describe("marketingPlanFits", () => {
       { maxLength: 12 }), fc.integer({ min: 0, max: 100_000 }),
     (ests, fils) => {
       const r = marketingPlanFits({ ...terms,
-        budget: marketingFilsToMoney(fils),
+        budget: marketingFilsToMoney(fils)!,
         pieces: ests.map((e, i) => piece(`p${i}`, e)) });
       if (!r.ok) throw new Error(r.code);
       expect(r.remainingFils).toBeGreaterThanOrEqual(0);
