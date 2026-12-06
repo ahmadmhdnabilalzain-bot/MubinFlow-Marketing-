@@ -125,7 +125,8 @@ fresh agent using only the pack scores no `0` and a mean of at least
 ## Scenario 9: Ramadan plan
 
 - Ramadan expected about 8 February 2027, subject to moon sighting;
-  Ramadan ending around 8 March and Eid al-Fitr after it; Dubai Shopping Festival to
+  Ramadan ending around 8 March and Eid al-Fitr after it; Dubai Shopping
+  Festival to
   17 January 2027.
 - Seasonal CPA index 1.35 / 1.22 = 1.11; peak CPA 55 x 1.11 = AED
   61.05, under allowable 61.18.
