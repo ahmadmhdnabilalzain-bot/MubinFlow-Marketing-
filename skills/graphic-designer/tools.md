@@ -49,6 +49,20 @@ limits change; read the live page before relying on a limit.
 - Firefly API: text-to-image through an async endpoint, custom models,
   composites and upscaling; the response returns a seed per image
   [S51].
+- Adobe apps by name [judgment unless tagged]:
+  - Photoshop: retouching, composites, PSD templates; export sRGB
+    JPEG quality 8 to 10 or PNG; Export As or Generator for batches.
+  - Illustrator: logos and icons; save SVG with outlined text, PDF for
+    print; scripts or actions batch artboard exports.
+  - InDesign: flyers, brochures, decks; PDF/X export with bleed and
+    marks; data merge for variants; Middle Eastern edition for Arabic.
+  - After Effects: animated banners and video covers; render
+    H.264 for video, a PNG sequence then gifski for GIF; Lottie via a
+    plug-in; command-line render with aerender.
+  - Express: quick social resizes and templates for non-designers;
+    the embed SDK now needs business approval [unverified].
+  - Firefly: image generation, generative fill and expand; credentials
+    attach on export; API above.
 - Pitfall: Photoshop smart-object and live-font files need the client
   to have licences to edit; PDFs and images do not [S26].
 
