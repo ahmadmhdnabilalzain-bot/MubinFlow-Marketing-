@@ -26,6 +26,8 @@ Any "up or down" statement, any forecast and any year-on-year view.
   or tracking change without marking it.
 
 ## The UAE calendar problem
+Dates come from the [uae-market](../../uae-market/SKILL.md) pack
+(moving calendar); the figures below are forecasts until announced.
 - Ramadan and the Eids follow the lunar calendar, so they arrive about
   10 to 11 days earlier each Gregorian year. Ramadan began on 18
   February in 2026 [S53]; the forecast for 2027 is about 8 February

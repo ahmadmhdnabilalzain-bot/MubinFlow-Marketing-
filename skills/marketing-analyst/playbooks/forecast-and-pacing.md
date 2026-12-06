@@ -5,7 +5,8 @@ Setting or revising a goal, mid-month pacing, quarterly planning, a
 budget change request.
 
 ## Inputs
-Twelve or more months of outcomes if they exist, the goal, budget,
+Twelve or more months of outcomes if they exist, the goal,
+`budget-allocation`,
 [baselines and seasonality](../frameworks/baselines-seasonality.md),
 the calendar of Ramadan, Eid and school terms.
 

@@ -7,8 +7,10 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 0: ignores outcomes; plan counts page views; no owners.
 - 1: lists generic KPIs and events; no capture of calls or offline
   stages; no targets.
-- 2: KPI tree to qualified leads, events mapped, UTM rules, CRM source.
-- 3: all of 2 plus: qualified lead defined by turnover band and call
+- 2: KPI map of the strategy's KPIs to events and sources, UTM rules,
+  CRM source.
+- 3: all of 2 plus: no KPI added beyond the strategy; v1 and v2 of
+  the plan distinguished; qualified lead defined by turnover band and call
   booked; CRM stage sent back as an event; leading indicators for the
   30 to 60 day cycle; referral share measured with a source field;
   expected gaps sized; build list with tests; low-volume proxy rule;

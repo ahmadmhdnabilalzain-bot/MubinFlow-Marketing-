@@ -36,19 +36,11 @@ Always run it before telling a client a channel "underperforms".
 8. **Thresholding and sampling** in analytics; see the
    [data model](analytics-data-model.md).
 
-## Tolerances `[judgment]`
-These are working limits for UAE small accounts; record the observed
-ratio in the plan and use it for this client.
-
-- Spend: platform invoice against the connected table, within 0.5%.
-- Sessions or clicks: analytics sessions are 60 to 95% of ad clicks;
-  below 60% suggests slow pages, blocked tags or wrong tagging.
-- Outcomes, analytics against the store or CRM: within 10% is normal;
-  10 to 25% needs the cause named; above 25% means do not report a
-  cost per outcome until fixed.
-- Outcomes, platform against analytics: platform higher by up to 30%
-  is typical when view or multi-day windows apply; above 50%, check
-  duplicates and the window.
+## Tolerances
+One table of reconciliation tolerances lives in the shared
+[measurement](../../measurement/SKILL.md) pack (data-quality checklist
+file). Use it; record the ratio you observe for this client in the plan
+and watch for a sudden change in it.
 
 ## Which number answers which question
 - "Did money come in?" Store, bank or CRM. Always the anchor.
@@ -66,9 +58,10 @@ shows 96 purchases from Meta; Shopify shows 301 orders in total, 82
 tagged to Meta by discount code and UTM. Cause check: Meta counts
 1-day view; GA4 loses consent-denied users; COD orders confirm late.
 Decision: report Meta CPA on Shopify-tagged 82 (low bound) and GA4 96
-(central), show Meta's 148 as platform-claimed. Gap 148 to 96 = 54%:
-above 50%, so check double firing; found the purchase tag firing on
-refresh. After the fix the gap fell to 28%.
+(central), show Meta's 148 as platform-claimed. The gap from 148 to
+96 is the largest in the account's history, so check double firing:
+the purchase tag fired on page refresh. After the fix the gap fell to
+28%.
 
 ## Failure modes
 - Choosing the source that flatters the client.

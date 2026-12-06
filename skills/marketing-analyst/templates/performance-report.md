@@ -1,35 +1,45 @@
-# Template: performance-report
+# Weekly performance analysis (`performance-report`)
 
-Artifact id `performance-report`: the weekly internal analysis. No
-sign-off step; it feeds the Performance Lead and the Account Manager.
+Produced by the Marketing Analyst. No sign-off step; it feeds the
+Performance Lead, the Account Manager and the Marketing Strategist.
 Built with the [weekly analysis playbook](../playbooks/weekly-analysis.md).
 
-## Structure
+## Header (fill in first)
 
-### 1. Header
-- Client, week (dates, Sunday to Saturday or Monday to Sunday as the
-  plan says), comparison basis, data pulled at (date and time, GST).
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `marketing-analyst`
+- Status: draft | in review | changes requested | superseded
+- Built from: `paid-report` v<n>, `social-report` v<n>,
+  `ranking-report` v<n>, `lifecycle-report` v<n>
 
-### 2. Verdict
-- Two sentences: on target, ahead or behind, and the single thing that
+Week (dates), comparison basis, data pulled at (date, time, GST).
+
+## 1. Verdict
+- Two sentences: on target, ahead or behind, and the one thing that
   matters most this week.
 
-### 3. Scorecard
-- Table: KPI, this week, comparison, change, target or pace, status.
-  Status uses the rules in
-  [signal vs noise](../frameworks/signal-vs-noise.md).
+## 2. Scorecard
+- Table: KPI, this week, comparison, change, target or pace, status
+  (rules in [signal vs noise](../frameworks/signal-vs-noise.md)).
 
-### 4. What changed and why
-- Up to three findings. Each: what, evidence (numbers), cause with
-  confidence level, so what.
+## 3. What changed and why
+- Up to three findings: what, evidence, cause with confidence, so what.
 
-### 5. Recommendations
-- Ranked. Each: action, owner role, expected AED impact, effort,
-  confidence, deadline, how we will know it worked.
+## 4. Recommendations
+- Ranked: action, owner role, expected AED impact, effort, confidence,
+  deadline, how we will know it worked.
 
-### 6. Data caveats
-- Tracking gaps, lagged conversions, platform disagreement, anything
-  that limits the claim.
+## 5. Data caveats
+- Tracking gaps, lagged conversions, platform disagreement.
 
-### 7. Next week
-- What to watch, tests running, decisions due.
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Next week's watch list, tests running, decisions due | | |
+
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `performance-lead` | Decide on the recommendations in `optimisation-plan` | |
+| `account-manager` | Use in client conversations | |

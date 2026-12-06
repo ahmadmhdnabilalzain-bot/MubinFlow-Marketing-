@@ -11,7 +11,8 @@ or fails on evidence.
 - [ ] Data pull time shown in Gulf Standard Time.
 - [ ] Money in AED; any conversion rate stated; VAT treatment stated.
 - [ ] Provisional days marked and excluded from verdicts.
-- [ ] Spend equals platform spend within 0.5%.
+- [ ] Reconciliations are within the tolerances in the measurement
+      pack's data-quality checklist.
 - [ ] Platform-claimed and analytics numbers never summed.
 
 ## Analysis

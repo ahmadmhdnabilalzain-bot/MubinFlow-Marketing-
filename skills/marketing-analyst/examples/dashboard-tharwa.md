@@ -1,8 +1,15 @@
-# Example: dashboard specification for Tharwa Advisory
+# Dashboard specification (`performance-dashboard`)
 
-Fictional client. Artifact `performance-dashboard`. Audience: Hessa
-(managing partner), Arjun (business development), the Account Manager.
-Build tool: Looker Studio over one prepared Google Sheet.
+- Client: Tharwa Advisory (fictional)
+- Version: v1, 2027-01-12
+- Author: `marketing-analyst`
+- Status: in review
+- Built from: `measurement-plan` v2
+- Sign-off: `account-manager`, pending
+
+Audience: Hessa (managing partner), Arjun (business development), the
+Account Manager. Build tool: Looker Studio over one prepared Google
+Sheet.
 
 ## 1. Purpose
 Answer weekly: are we on pace for 25 qualified leads a month at no more
@@ -59,8 +66,21 @@ cells under 10 are merged. See
 [personal data](../frameworks/personal-data-reports.md).
 
 ## 8. Quality rules
-Spend within 0.5% of the platform; unmapped leads under 2%; flag red if
-CRM export older than 8 days; qualified count must equal the CRM filter.
+Spend and unmapped-lead tolerances from the measurement pack's
+data-quality checklist; flag red if the CRM export is older than 8 days;
+qualified count must equal the CRM filter.
 
 ## 9. Maintenance
 Review monthly with the Account Manager; change log in the sheet.
+
+## Open items
+| Item | Owner | Due |
+|---|---|---|
+| Add a turnover band field to the CRM export | Arjun | week 2 |
+| Release of a live link to Hessa | Account Manager | week 3 |
+
+## Hand-off
+| To | What they do next | By |
+|---|---|---|
+| `account-manager` | Sign off the specification | week 2 |
+| `performance-lead` | Use the source page weekly | week 3 |

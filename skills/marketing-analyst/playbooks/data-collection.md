@@ -5,7 +5,9 @@ Any analysis needing more than one source: ads, analytics, CRM,
 e-commerce, email, social, call logs.
 
 ## Inputs
-`measurement-plan` section 6, platform exports or API access, the
+`measurement-plan` section 6, platform exports or API access,
+`paid-media-plan` (campaign structure), `email-campaign` and
+`lifecycle-map` (flow names), `publishing-log` (post ids), the
 reporting APIs framework: [reporting APIs](../frameworks/reporting-apis.md).
 
 ## Steps
@@ -23,15 +25,15 @@ reporting APIs framework: [reporting APIs](../frameworks/reporting-apis.md).
    and state it. Done when each cost column is AED, tax treatment
    stated (spend ex or inc VAT).
 5. **Standardise keys.** Lower-case campaign names, trim, map to the
-   plan's UTM register. Done when unmapped rows are under 2% of spend
-   `[judgment]`.
+   plan's UTM register. Done when unmapped spend is within the
+   data-quality checklist's tolerance.
 6. **De-duplicate.** The same sale appears in analytics, each ad
    platform and the store. Never add platform conversions together.
    Pick one source per question and keep others as comparison columns.
    Done when no total sums two platforms' conversions.
 7. **Join, then reconcile.** Join on date and campaign key. Sum spend
-   and outcomes before and after; they must match the sources within
-   0.5% `[judgment]`. Done when the check cell is green.
+   and outcomes before and after; they must match the sources within the
+   checklist's tolerance. Done when the check cell is green.
 8. **Version the extract.** Save raw files unchanged, keep the cleaned
    table separate. Done when the raw file is recoverable.
 

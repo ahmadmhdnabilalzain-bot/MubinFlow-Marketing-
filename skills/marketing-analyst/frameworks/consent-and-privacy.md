@@ -59,8 +59,9 @@ client asks why analytics shows fewer users than ad platforms.
 
 ## UAE note
 UAE personal data law (Federal Decree-Law 45 of 2021) covers consent
-and rights; its executive regulations were still unpublished as of
-January 2025 [S42]. Free zones have their own regimes (ADGM) [S44]. Ask
+and rights; its current status, as at 25 November 2026, is in the
+[compliance](../../compliance/SKILL.md) pack (data protection file).
+Free zones have their own regimes (ADGM) [S44]. Ask
 the client's counsel what consent text applies; the analyst does not
 decide.
 

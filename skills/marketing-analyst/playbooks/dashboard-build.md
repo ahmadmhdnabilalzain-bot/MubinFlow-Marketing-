@@ -38,7 +38,7 @@ decisions, [dashboard tool](../frameworks/dashboard-tool.md),
    questions from the dashboard unaided. Done when they succeed in
    under two minutes each.
 10. **Hand over the spec** to the Account Manager for sign-off. Done on
-    approval; then set the refresh and review cadence.
+    sign-off; then set the refresh and review cadence.
 
 ## Decision points
 - **Dashboard or report.** If the audience needs a story, write a
@@ -49,7 +49,7 @@ decisions, [dashboard tool](../frameworks/dashboard-tool.md),
 - **More than two pages of channel tiles** per client means the design
   is a data dump; cut to decisions.
 - **Sharing.** A client-facing link is a publication; the Account
-  Manager approves it. Check
+  Manager prepares it for release. Check
   [personal data](../frameworks/personal-data-reports.md) first.
 
 ## Quality gate

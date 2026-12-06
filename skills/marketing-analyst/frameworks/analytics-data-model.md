@@ -44,8 +44,9 @@ reporting (see [reporting APIs](reporting-apis.md)).
 - The reporting model changes event-scoped traffic dimensions, not
   session-scoped ones [S10]. Two reports can legitimately disagree on
   source for the same sale. Record the model in the plan.
-- Channel grouping is rule-based and case-insensitive; `paid_social`
-  as utm_medium reads as Paid Social, `social` as Organic Social [S30].
+- Channel grouping is rule-based and case-insensitive; `paid-social`
+  as utm_medium reads as Paid Social (it starts with "paid"), `social`
+  as Organic Social [S30].
 
 ## What hides or reduces data
 - **Thresholds.** Demographic and some search-query rows are withheld
@@ -91,11 +92,12 @@ reporting (see [reporting APIs](reporting-apis.md)).
   up to 50, and are not retroactive [S29].
 
 ## Worked mini-example
-Sahaab books by phone and WhatsApp. Plan: `book_consultation_click`
-(whatsapp or call), `form_submit_booking`, and a Measurement Protocol
-`booking_confirmed` sent when staff mark a CRM stage. Register
+Sahaab books by phone and WhatsApp. Plan, with names from the shared
+measurement pack's event taxonomy:
+`click_whatsapp`, `click_to_call`, `generate_lead`, and a Measurement
+Protocol `booking_confirmed` sent when staff mark a CRM stage. Register
 `booking_channel` and `treatment` as event-scoped dimensions (2 of 50).
-Mark only `booking_confirmed` and `form_submit_booking` as key events.
+Mark only `booking_confirmed` and `generate_lead` as key events.
 Expected result: the web key events undercount real bookings; the plan
 records the ratio observed in a four-week match to the booking log.
 

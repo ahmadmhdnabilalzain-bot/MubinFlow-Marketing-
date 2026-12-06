@@ -14,14 +14,15 @@ Each test: what to check, pass rule, what a fail means.
    ([reporting APIs](reporting-apis.md)). Pass: within the delay plus a
    margin. Mark provisional days.
 3. **Spend reconciliation.** Table spend against the platform's UI for
-   the same dates and currency. Pass: within 0.5% `[judgment]`.
+   the same dates and currency. Pass: within the tolerance in the
+   measurement pack's data-quality checklist.
 4. **Volume plausibility.** Sessions or clicks not zero when spend is
    positive; zero spend with clicks suggests a mapping fault.
 5. **Duplicates.** Same key twice; same transaction id twice. Pass:
    none.
 6. **Range and sign.** No negative cost, rate above 100%, CTR above
    about 30% `[judgment]`, conversion value of zero on purchases.
-7. **Mapping coverage.** Unmapped spend under 2% `[judgment]`.
+7. **Mapping coverage.** Unmapped spend within the same tolerance.
 8. **Event firing.** Each key event once per action; purchase events
    share a unique transaction id. Fail: value inflation after refresh.
 9. **Value and currency.** Event value in AED, currency parameter set,

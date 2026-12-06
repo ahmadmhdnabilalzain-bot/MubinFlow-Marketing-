@@ -5,7 +5,7 @@ Setting up monitoring for a client; or an alert fires; or someone
 reports "the numbers look wrong".
 
 ## Inputs
-Daily clean table, `measurement-plan` KPI tree, spend caps from
+Daily clean table, `measurement-plan` KPI map, spend caps from
 `paid-report` and `budget-allocation`, the change log.
 
 ## Steps
