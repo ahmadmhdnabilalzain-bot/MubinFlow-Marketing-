@@ -239,14 +239,22 @@ Stage 3 is designed and planned; part 3A has begun.
   regulated flag (round 3, after two independent reads and the
   lead's own spot check: a transcript passes only when it is the
   script word for word, and an unsure one needs the client's own
-  confirmation of that file); M1 round 6 (a payment read by its
-  key); M5's addition (invoice numbers issued by the store). Lead
-  head: check exit 0; contract 2237, engine 1239, marketing 488.
-- In fix rounds, not merged yet (rulings: `LEDGER.md` 4aa): M4, the
-  action worker (`claude/s3-m4`, round 4); E4 round 4; M5 round 5
-  (a half-recorded decline settled by asking the provider).
-- Now possible: M8, the Arabic check as a service (the engine rules
-  it needs are merged); M6 (sync) and M7 (intake).
+  confirmation of that file); M4, the action worker (round 4; its
+  second read is in hand); E4 round 4; M5 round 5 (a pending charge
+  settled by asking the provider); M1 round 6. Lead head: check exit
+  0; contract 2237, engine 1319, marketing 575 and one waiting test
+  (an activation inside its campaign's total, for E5 round 5).
+- Running: M2a and M2b (above); M6, sync (`claude/s3-m6`), M7,
+  intake (`claude/s3-m7`) and M8, the Arabic check as a service
+  (`claude/s3-m8`), all three from `docs/briefs/s3-m6-m7-m8.md`.
+- In fix rounds: M3 round 5 (`claude/s3-m3`: an action due in a
+  later period is judged for that period; ids in one letter case);
+  E5 round 5 (`claude/s3-e5`: the judged action counted as the spend
+  rule counts the others); C7 on `claude/s3-c1` (every marketing id
+  a lower-case UUID; the classification, stored payload, piece
+  texts and Arabic confirmation records; the asset's hash).
+- When C7 is merged: M3, M4 and M8 swap their stand-in records
+  (each marked `// contract: missing`) for the contract's.
 - Each unit is merged only after the lead has re-run its checks on
   a merge trial; the money and consent rules are also attacked by a
   second reader, and what that reader finds becomes the next round.
