@@ -17,28 +17,28 @@ approved copy.
    map states why SMS and not another channel.
 2. Hold consent that can be recorded. TDRA's policy accepts any form of
    consent that can be recorded; the record needs date, time, wording
-   and identity and must be kept [S31]. Marketing text needs verified
-   consent, no block request on file and retained evidence [S31]. Done
+   and identity and must be kept [S20]. Marketing text needs verified
+   consent, no block request on file and retained evidence [S20]. Done
    when the export shows these fields.
 3. Do not ask for consent by text yourself. The policy bars an
    advertiser from starting a consent request by text or call, and a
    consent request by the licensee goes once with at most one follow-up
-   [S31]. Collect consent on forms, at checkout or in person.
+   [S20]. Collect consent on forms, at checkout or in person.
 4. Register the sender. Marketing sender names carry the "AD-" prefix
    and message-type labels need pre-approval, both through the
-   licensed operator or the gateway [S31]. Done when the sender ID is
+   licensed operator or the gateway [S20]. Done when the sender ID is
    approved on the gateway for the UAE routes.
 5. Respect the quiet hours: no marketing text between 9:00 pm and
-   7:00 am, a rule that binds advertisers too [S31]. Add a margin: send
+   7:00 am, a rule that binds advertisers too [S20]. Add a margin: send
    between 10:00 and 20:00 Gulf time. [judgment] Done when the gateway
    schedule enforces it.
 6. Add an opt-out in every marketing message and honour it at once;
-   mechanisms must exist [S31]. Done when a test reply to the opt-out
+   mechanisms must exist [S20]. Done when a test reply to the opt-out
    keyword suppresses the number in the CRM within the hour.
 7. Check the Do Not Call Register for calls. The DNCR covers voice
-   telemarketing; people join by SMS to the TDRA short codes [S33].
+   telemarketing; people join by SMS to the TDRA short codes [S21].
    Telemarketing calls fall under Cabinet resolutions on telemarketing
-   [S34]. Do not assume the register covers SMS; the SMS rule is consent.
+   [S22]. Do not assume the register covers SMS; the SMS rule is consent.
 8. Keep copy short and clear: sender name, offer, end date, a link on
    the client's own domain (no public shorteners, which filters flag
    [judgment]), the opt-out. Arabic text uses Unicode, so a message
@@ -50,7 +50,7 @@ approved copy.
 
 - No recorded consent for part of the list: exclude them. Do not "send
   once to ask".
-- Premium-rate calls to action are barred in marketing texts [S31].
+- Premium-rate calls to action are barred in marketing texts [S20].
 - Transactional SMS (codes, delivery notices) are not marketing, but
   adding an offer to one turns it into marketing.
 
@@ -68,7 +68,7 @@ Consent proof, sender ID, hour control, opt-out test, release gate.
   zone: set the zone to Asia/Dubai explicitly.
 - Reusing an old event attendee list as consent.
 - Reading the regulator's page for a penalty figure: none is given in
-  the pages used here; state none and refer to counsel [S32].
+  the pages used here; state none and refer to counsel.
 
 ## Effort
 

@@ -25,12 +25,12 @@ SMS or web chat. Do not use to decide legal wording; escalate that.
 ## Platform rules
 
 - WhatsApp allows automation in the 24-hour window if there is a prompt
-  escalation path to a person [S20][S19].
+  escalation path to a person [S13][S12].
 - WhatsApp's terms bar general-purpose AI assistant providers from the
   platform when that is the primary function; business-specific replies
-  are allowed [S25]. Tell the client plainly the difference: a business
+  are allowed [S16]. Tell the client plainly the difference: a business
   assistant answering about its own services is fine.
-- Platform data must not train AI models [S25].
+- Platform data must not train AI models [S16].
 
 ## Design rules
 

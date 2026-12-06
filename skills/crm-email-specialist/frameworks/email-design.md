@@ -11,8 +11,8 @@ an email. Do not use for web pages; email is a hostile renderer.
   [judgment] The width is a convention, not a rule from a client.
 - Table-based structure for older Outlook; `max-width` works on table
   elements in Outlook 2019 and on non-table elements in Outlook 2003
-  [S11]. Always test.
-- HTML under about 102 KB or Gmail clips the message [S9].
+  [unverified]. Always test.
+- HTML under about 102 KB or Gmail clips the message [unverified].
 - Primary call to action is a bulletproof button (text, not an image),
   at least 44 px tall. [judgment]
 - Body text 16 px or larger; line height about 1.5. [judgment]
@@ -28,7 +28,7 @@ an email. Do not use for web pages; email is a hostile renderer.
 ## Dark mode
 
 - Dark mode varies by client: none, partial inversion, or full
-  inversion; Windows Outlook ignores `prefers-color-scheme` [S10].
+  inversion; Windows Outlook ignores `prefers-color-scheme` [S7].
 - Use transparent PNG logos with a light outline, avoid pure white
   image backgrounds, and test dark renders in Apple Mail, Gmail app and
   Outlook before any send.
@@ -36,10 +36,10 @@ an email. Do not use for web pages; email is a hostile renderer.
 ## Right-to-left (Arabic)
 
 - Set `dir="rtl"` on the document element and a `lang="ar"`; use
-  `dir="auto"` or `bdi` for mixed or unknown text [S12].
+  `dir="auto"` or `bdi` for mixed or unknown text [S8].
 - Support for the `dir` attribute in email is high, but Gmail can
   apply right-to-left to the whole message if any text is Arabic, and
-  Outlook on Windows misbehaves on links [S13]. Therefore build
+  Outlook on Windows misbehaves on links [unverified]. Therefore build
   separate Arabic and English versions, not mixed paragraphs, and test.
 - Mirror layout: image left, text right, button aligned right. Keep
   Latin numerals in prices and dates consistent with the client style.

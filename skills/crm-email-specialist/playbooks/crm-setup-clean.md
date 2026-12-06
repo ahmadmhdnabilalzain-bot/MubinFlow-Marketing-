@@ -1,0 +1,63 @@
+# Playbook: set up and clean a CRM
+
+Verified: 2026-12-06
+
+Trigger: no CRM, a spreadsheet, a CRM nobody trusts, or a migration.
+Choose the tool in [tools](../tools.md); model data per
+[CRM data model](../frameworks/crm-data-model.md).
+
+Inputs: current lists, sales process, forms, access.
+
+## Steps
+
+1. Interview sales and service for the real process; draw the pipeline
+   with stages named by buyer evidence. Done when each stage has an
+   entry test.
+2. Create fields: consent per channel, source, language, lifecycle,
+   value, lost reason. Done when picklists replace free text.
+3. Import in order: companies, contacts, deals, with association by
+   key. Test 50 rows first. HubSpot's contacts API supports batch
+   create of 100 and upsert on email or a unique property [unverified]; Zoho
+   charges 1 credit per 10 records written [S32].
+4. De-duplicate before and after import using the rules in the data
+   model; review fuzzy matches by hand.
+5. Normalise: mobiles to +971 format, emails lower-case, country and
+   city picklists, company names trimmed. Done when a sample of 100
+   rows shows under 2 per cent errors.
+6. Connect sources: web forms, WhatsApp, calls, store, ad lead forms.
+   Each writes the lead-source fields; no source writes free text.
+7. Automate hygiene: weekly task for stale deals, deals with no
+   amount, contacts with no owner, bounced emails.
+8. Train users: a one-page guide and a 30-minute session; owners log
+   activity in the CRM, not in WhatsApp threads alone.
+9. Plan data residency: the Zoho UAE data centre exists (Dubai
+   primary) [S33]; check that the CRM region and the API domain match
+   (Zoho uses a `location` value from authorisation for its domain)
+   [unverified]. Done when the region is written in the data map.
+
+## Decision points
+
+- Under 500 contacts and one salesperson: a simple pipeline is enough.
+- HubSpot lifecycle stages move forward only unless cleared; plan
+  re-qualification rules [unverified].
+- Import unknown-consent contacts as "no marketing" and run
+  [consent](consent-and-preferences.md).
+
+## Quality gate
+
+Duplicate rate under 3 per cent; every deal has owner, amount, stage and
+source; consent field populated for every contact.
+
+## Output
+
+CRM design note attached to the `lifecycle-map`.
+
+## Failure modes
+
+- Imports that overwrite newer data with older spreadsheet values:
+  import to new fields or only fill blanks.
+- Too many stages; reps skip them.
+
+## Effort
+
+Three to ten days by size.

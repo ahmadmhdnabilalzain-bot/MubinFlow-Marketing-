@@ -28,7 +28,7 @@ days of send data, Google Postmaster access.
    [S1]. Gmail withdraws mitigation eligibility above 0.30 per cent
    until seven consecutive days below it [S2]. Read Postmaster Tools
    spam rate, reputation and compliance dashboards weekly; data lags up
-   to 24 hours [S15]. Done when a named weekly check exists.
+   to 24 hours [S9]. Done when a named weekly check exists.
 5. Honour unsubscribes within two days at most [S3]; Google's FAQ
    recommends 48 hours [S2]. Set the platform to act at once.
 6. Warm up any new domain or IP. Start with the most engaged contacts
@@ -45,9 +45,9 @@ days of send data, Google Postmaster access.
    (`mail.`) and marketing from another (`news.`), so a marketing
    problem does not delay receipts. [judgment]
 9. Keep message size under about 102 KB of HTML; Gmail clips beyond
-   that and can hide the unsubscribe and tracking at the end [S9].
+   that and can hide the unsubscribe and tracking at the end [unverified].
 10. Consider BIMI only after DMARC is at quarantine or reject with
-    pct=100 and a logo certificate is in hand [S14]. It is a trust cue,
+    pct=100 and a logo certificate is in hand [unverified]. It is a trust cue,
     not a placement fix.
 
 ## Decision points
@@ -62,7 +62,7 @@ days of send data, Google Postmaster access.
   announced for later [S4]; treat a sudden Outlook drop as an
   authentication fault first.
 - DMARC specification: RFC 7489 is marked obsolete by newer RFCs; read
-  the current ones before quoting details to a client [S6].
+  the current ones before quoting details to a client [unverified].
 
 ## Quality gate
 
@@ -81,7 +81,7 @@ A dated deliverability note in the client file, attached to the
 - Mid-month platform switch with no warm-up: volume lands cold on a new
   IP and goes to junk. Warm up by engagement tier.
 - Open rate used as the placement signal: it is unreliable now; use
-  seed tests, Postmaster data and click or reply rates [S7].
+  seed tests, Postmaster data and click or reply rates [S6].
 
 ## Effort
 

@@ -11,15 +11,15 @@ store. For the law itself link to [compliance](../../compliance/SKILL.md).
   without the owner's consent, with exceptions; owners can ask to correct
   data or restrict or stop processing; it reaches processing outside the
   UAE and cross-border transfer; it has been in force since 2 January
-  2022 [S29].
+  2022 [S18].
 - A law-firm review reports that the executive regulations had not been
   issued by late 2026, and that breach-notification timing is left to
-  them [S30]. Check the official gazette before telling a client that
+  them [S19]. Check the official gazette before telling a client that
   timing or fines are settled.
 - DIFC and ADGM run separate regimes that accept a legitimate-interests
-  basis [S30]; a client licensed there needs its own check.
+  basis [S19]; a client licensed there needs its own check.
 - Consumer-protection law bars suppliers from using consumer data for
-  promotion in ways it prohibits [S34].
+  promotion in ways it prohibits [S22].
 
 ## Operating duties (practice, not a legal claim)
 
@@ -38,7 +38,7 @@ store. For the law itself link to [compliance](../../compliance/SKILL.md).
 - Processors: a signed agreement with each tool vendor; check where
   data is hosted when the client's sector restricts transfer.
 - Audience uploads to ad platforms: upload only contacts whose consent
-  covers advertising, hashed [S34].
+  covers advertising, hashed [S22].
 - Breach: stop the cause, preserve logs, tell the client's owner within
   hours, and let counsel decide on notices.
 

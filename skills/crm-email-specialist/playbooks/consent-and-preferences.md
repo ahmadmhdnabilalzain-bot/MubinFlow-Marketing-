@@ -23,9 +23,9 @@ suppression lists, `lifecycle-map`.
 3. Store consent as data: status, channel, date, source, wording
    version, proof link, IP or form id. The UAE personal-data law bars
    processing without the owner's consent, with defined exceptions, and
-   lets owners ask to correct or restrict processing [S29]. TDRA also
+   lets owners ask to correct or restrict processing [S18]. TDRA also
    demands recorded SMS consent with date, time, wording and identity
-   [S31]. Done when a sampled contact shows all fields.
+   [S20]. Done when a sampled contact shows all fields.
 4. Build a preference centre: channel, topic and frequency choices, and
    a one-step "unsubscribe from all". Done when a test contact can change
    each choice and the CRM reflects it within minutes.
@@ -42,7 +42,7 @@ suppression lists, `lifecycle-map`.
    date, verify identity, answer inside the client's stated period and
    record the outcome. See [privacy duties](../frameworks/privacy-duties.md).
 8. Treat the free zones separately: DIFC and ADGM have their own regimes
-   with a legitimate-interests basis [S30]. Ask which regime applies
+   with a legitimate-interests basis [S19]. Ask which regime applies
    before applying onshore rules or exceptions.
 
 ## Decision points
