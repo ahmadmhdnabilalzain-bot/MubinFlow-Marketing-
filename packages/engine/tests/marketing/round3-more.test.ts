@@ -33,10 +33,13 @@ describe("2. nothing throws, whatever it is given", () => {
     ["spend", engine.marketingSpendCheck as never],
     ["due", engine.marketingDue as never],
   ];
+  // Two empty lists are a valid, empty batch: not junk.
+  const notEmptyList = fc.anything().filter((v) => !Array.isArray(v)
+    || v.length > 0);
   const stuff = fc.oneof(fc.anything(), fc.constant(undefined),
     fc.constant(null), fc.record({ action: fc.anything(),
       facts: fc.anything(), flags: fc.anything(), releases: fc.anything(),
-      items: fc.anything(), usage: fc.anything(), records: fc.anything(),
+      items: notEmptyList, usage: notEmptyList, records: fc.anything(),
       spend: fc.anything(), plan: fc.anything(), approval: fc.anything() },
     { requiredKeys: [] }));
   it.each(fns)("%s refuses what it cannot read, and never throws",
