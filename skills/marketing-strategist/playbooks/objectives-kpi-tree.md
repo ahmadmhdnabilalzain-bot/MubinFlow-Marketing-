@@ -25,8 +25,10 @@ Business goal, baseline funnel, margin and capacity data, benchmarks
    number, a date and a source.
 2. **Convert to marketing objectives.** Three at most, each tied to the
    goal and to a funnel stage: acquire (new customers), convert (rate
-   or value), retain (repeat). Done when each objective states
-   direction, size and date.
+   or value), retain (repeat). Where growth is limited by hiring,
+   add recruitment as its own objective
+   ([recruitment](../frameworks/recruitment-and-employer.md)). Done when
+   each objective states direction, size and date.
 3. **Build the tree.** From the goal, branch to drivers: revenue = orders
    x average order value; orders = visitors x conversion; and so on down
    to channel KPIs. Done when each leaf is something a channel owner

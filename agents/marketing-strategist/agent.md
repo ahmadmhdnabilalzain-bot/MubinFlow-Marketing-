@@ -19,6 +19,7 @@ skills:
   - "../../skills/measurement"
   - "../../skills/platform-specs"
   - "../../skills/uae-market"
+  - "../../skills/video-production"
 tools:
   - type: agent_toolset_20260401
     default_config:
