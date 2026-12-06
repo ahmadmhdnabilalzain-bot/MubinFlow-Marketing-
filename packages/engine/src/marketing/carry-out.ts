@@ -11,8 +11,12 @@ import type {
   MarketingReleasePerson,
   MarketingStandingUsage,
 } from "@payroll/contract";
-import { marketingFilsOf, marketingMoneyFrom, marketingSpendCheck }
-  from "./spend";
+import {
+  marketingFilsOf,
+  marketingMoneyFrom,
+  marketingSpendAdds,
+  marketingSpendCheck,
+} from "./spend";
 import { MarketingSpendFactsShape } from "./spend";
 import type { MarketingSpendFacts } from "./spend";
 import { marketingRefuse } from "./common";
@@ -130,11 +134,11 @@ function spendRefusal(a: MarketingAction,
   spend: MarketingSpendFacts | undefined):
   MarketingRefusal<MarketingCarryCode> | null {
   const c = MARKETING_ACTION_CLASSES.find((x) => x.id === a.classId);
-  if (c?.kind !== "paid" || a.amount === undefined) return null;
+  if (c?.kind !== "paid") return null;
   if (spend === undefined) {
     return no("invalid-request", "A paid action needs the spend facts.");
   }
-  const s = marketingSpendCheck({ ...spend, amount: a.amount, self: a.id });
+  const s = marketingSpendCheck({ ...spend, action: a });
   return s.ok ? null : no(s.code === "above-budget" ? "above-budget"
     : "invalid-request", s.message);
 }
@@ -158,6 +162,8 @@ function pieceReleased(a: MarketingAction,
 }
 
 const bad = (m: string) => no("invalid-request", m);
+const isPaid = (a: MarketingAction) => MARKETING_ACTION_CLASSES
+  .find((c) => c.id === a.classId)?.kind === "paid";
 
 /** Decides if one stored action may be carried out now, and on what.
  *
@@ -181,12 +187,15 @@ export function marketingMayCarryOut(
   }
   const own = sp.data && { ...sp.data,
     actions: sp.data.actions.filter((y) => y.id !== x.id) };
+  // The money a paid action adds, by the one rule the spend check uses.
+  const adds = sp.data && isPaid(x) ? marketingSpendAdds({ action: x,
+    campaigns: sp.data.campaigns, actions: sp.data.actions }) : x.amount;
   const dec = marketingDecideAction({
     ...d.data.facts, ...(own ? { spend: own } : {}),
     ...(x.platform ? { platform: x.platform } : {}),
     ...(x.item ? { item: x.item.id } : {}),
     ...(x.carriesArabic === undefined ? {} : { arabic: x.carriesArabic }),
-    ...(x.amount ? { amount: x.amount } : {}),
+    ...(adds ? { amount: adds } : {}),
     clientReleasedPiece: pieceReleased(x, d.data.releases),
     action: x.classId, agent: x.agent, client: x.client,
     flags: d.data.flags.map((f) => f.id),
@@ -232,23 +241,28 @@ function bump(u: MarketingStandingUsage, amount: string | undefined,
 }
 
 type Running = { usage: Map<string, MarketingStandingUsage>;
-  spend: MarketingSpendFacts | undefined };
+  spend: MarketingSpendFacts | undefined;
+  own: Map<string, MarketingSpendFacts["actions"][number]> };
 type Item = z.infer<typeof CarryDoor>;
 
-/** Adds an allowed action's amount and count to the running totals. */
+/** Adds an allowed action's money and count to the running totals: its
+ * entry in the facts, or the action itself, joins the open actions. */
 function record(run: Running, item: Item, answer: MarketingCarryAnswer) {
   const rec = (item.facts as { record?: { id: string } }).record;
   const today = (item.facts as { today: string }).today;
-  const amount = item.action.amount;
+  const a = item.action;
+  const adds = run.spend && isPaid(a) ? marketingSpendAdds({ action: a,
+    campaigns: run.spend.campaigns, actions: run.own.size === 0 ? []
+      : [...run.own.values()] }) : a.amount;
   if (answer.ok && answer.via === "decision" && answer.basis === "standing"
     && rec && run.usage.has(rec.id)) {
-    run.usage.set(rec.id, bump(run.usage.get(rec.id)!, amount, today));
+    run.usage.set(rec.id, bump(run.usage.get(rec.id)!, adds ?? undefined,
+      today));
   }
-  const paid = MARKETING_ACTION_CLASSES.find((x) =>
-    x.id === item.action.classId)?.kind === "paid";
-  if (answer.ok && run.spend && paid && amount !== undefined) {
-    run.spend = { ...run.spend, actions: [...run.spend.actions, {
-      id: item.action.id, amount, state: "stored" as const }] };
+  if (answer.ok && run.spend && isPaid(a)) {
+    const mine = run.own.get(a.id) ?? { ...a, amount: a.amount };
+    run.spend = { ...run.spend, actions: [...run.spend.actions,
+      { ...mine, state: "stored" as const }] };
   }
 }
 
@@ -269,13 +283,18 @@ export function marketingMayCarryOutBatch(
   }
   const run: Running = { usage: new Map(d.data.usage.map((u) =>
     [u.record, u])), spend: d.data.spend && { ...d.data.spend,
-    actions: d.data.spend.actions.filter((x) => !ids.includes(x.id)) } };
+    actions: d.data.spend.actions.filter((x) => !ids.includes(x.id)) },
+    own: new Map((d.data.spend?.actions ?? []).filter((x) =>
+      ids.includes(x.id)).map((x) => [x.id, x])) };
   const results: { action: string; answer: MarketingCarryAnswer }[] = [];
   for (const item of d.data.items) {
     const rec = (item.facts as { record?: { id: string } }).record;
+    const mine = run.own.get(item.action.id);
+    const spend = run.spend && { ...run.spend, actions: [
+      ...run.spend.actions, ...(mine ? [mine] : [])] };
     const answer = marketingMayCarryOut({ ...item, facts: { ...item.facts,
       ...(rec && run.usage.has(rec.id) ? { usage: run.usage.get(rec.id)! }
-        : {}), ...(run.spend ? { spend: run.spend } : {}) } } as never);
+        : {}), ...(spend ? { spend } : {}) } } as never);
     results.push({ action: item.action.id, answer });
     record(run, item, answer);
   }

@@ -1,7 +1,8 @@
 // A flag: a thing that is never automatic, raised on an action or on
 // something that came in.
 import { z } from "zod";
-import { Id, Timestamp } from "./primitives";
+import { Timestamp } from "./primitives";
+import { MarketingId, marketingIsId } from "./marketing-id";
 import { MarketingNeverId } from "./marketing-policy";
 import { MarketingClientId } from "./marketing-product-ids";
 import { marketingSha256 } from "./marketing-product-hash";
@@ -10,7 +11,7 @@ import { marketingSha256 } from "./marketing-product-hash";
  * message, each by id. */
 export const MarketingFlagSubject = z.strictObject({
   type: z.enum(["action", "incoming"]),
-  id: Id,
+  id: MarketingId,
 });
 
 /** The id of a flag: the same client, subject and never id always give
@@ -18,6 +19,9 @@ export const MarketingFlagSubject = z.strictObject({
 export function marketingFlagId(
   client: string, subject: { type: string; id: string }, never: string,
 ): string {
+  if (!marketingIsId(subject.id)) {
+    throw new Error("a flag subject id is a lower-case UUID");
+  }
   return marketingSha256(
     `${client}\n${subject.type}\n${subject.id}\n${never}`);
 }
@@ -38,6 +42,7 @@ export const MarketingFlag = z.strictObject({
   route: z.enum(["rule", "classification", "host"]),
   evidence: z.array(MarketingEvidenceSlug).min(1).max(10),
 }).superRefine((f, ctx) => {
+  if (!marketingIsId(f.subject.id)) return;
   if (f.id !== marketingFlagId(f.client, f.subject, f.never)) {
     ctx.addIssue({ code: "custom", path: ["id"],
       message: "the id follows from client, subject and never id" });

@@ -1,7 +1,8 @@
 // An item in a person's inbox: what the screens and the release queue
 // put there so that a person is told.
 import { z } from "zod";
-import { Id, Timestamp, text } from "./primitives";
+import { Timestamp, text } from "./primitives";
+import { MarketingId, marketingLowerIdsOnly } from "./marketing-id";
 import {
   MarketingClientId,
   MarketingRole,
@@ -28,11 +29,12 @@ export const MarketingInboxRecipient = z.discriminatedUnion("kind", [
 /** One inbox item. It holds ids and a kind, never text from outside.
  * Key: its id. */
 export const MarketingInboxItem = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   to: MarketingInboxRecipient,
   kind: MarketingInboxKind,
-  refersTo: z.array(text(1, 120)).min(1),
+  refersTo: z.array(text(1, 120).refine(marketingLowerIdsOnly,
+    { message: "an id in a reference is in lower case" })).min(1),
   at: Timestamp,
   read: z.boolean(),
 }).superRefine((i, ctx) => {
