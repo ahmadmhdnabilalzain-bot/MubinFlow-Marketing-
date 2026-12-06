@@ -1,7 +1,9 @@
 // One step: its task, the budget rule, the run, the cost and the stop.
 import type { MarketingAgentRun, MarketingTask } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
+import { MARKETING_FREE_STEP_KINDS } from "@payroll/engine/marketing";
 import { marketingKeyedId } from "./common";
+import { marketingPieceIdFor, marketingPieceIdOf } from "./piece-id";
 import type { MarketingView } from "./orchestrator-facts";
 import type {
   MarketingOrchestratorDeps, MarketingOrchestratorPorts, MarketingWalk,
@@ -19,21 +21,27 @@ async function tellOnce(p: Ports, client: string, ref: string, key: string) {
     idempotencyKey: `${key}-${ref}` });
 }
 
+export { marketingPieceIdOf };
+
 /** Whether the run the step asks for may be made. A step on a stored
  * piece is the piece's next declared step with no accepted job; it may
  * not be attempted, or a fact is unreadable, and the run is refused. */
 async function budgetOk(p: Ports, d: Deps, client: string,
   s: MarketingStep): Promise<boolean> {
   if (s.key === undefined) return true;
-  const piece = await p.store.get(client, "piece", s.key);
+  const id = await marketingPieceIdFor(p.store, client, s.key, s.artifact);
+  const piece = await p.store.get(client, "piece", id);
   if (!piece.ok) return piece.code === "not-found";
   const jobs = await p.store.list(client, "media-job",
-    (j) => j.piece === s.key);
+    (j) => j.piece === id);
   if (!jobs.ok) return false;
-  const next = piece.record.steps.find((st) => !jobs.records.some((j) =>
-    j.record.stepId === st.id && j.record.state === "accepted"));
+  // A render costs nothing and is no paid attempt: it is never the next step.
+  const next = piece.record.steps.find((st) =>
+    !MARKETING_FREE_STEP_KINDS.includes(st.kind as string)
+    && !jobs.records.some((j) => j.record.stepId === st.id
+      && j.record.state === "accepted"));
   if (next === undefined) return true;
-  const r = await d.meter.mayAttempt({ client, piece: s.key,
+  const r = await d.meter.mayAttempt({ client, piece: id,
     step: next.id, callEstimate: Math.max(1, next.estimate) });
   return r.ok;
 }

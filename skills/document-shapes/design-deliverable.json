@@ -582,7 +582,8 @@
               "document"
             ]
           },
-          "ratioSize": {"type": "string", "minLength": 1, "maxLength": 80}
+          "ratioSize": {"type": "string", "minLength": 1, "maxLength": 80},
+          "fileHash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
         },
         "required": ["assetId", "fileName", "mediaType", "ratioSize"],
         "additionalProperties": false

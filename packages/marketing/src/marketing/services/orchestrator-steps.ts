@@ -6,6 +6,7 @@ import type { MarketingStoredDocument } from "@payroll/contract";
 import {
   marketingCarriesArabic, marketingCurrent,
   marketingNextSteps,
+  marketingPlanSlots,
   marketingPlanTriggers,
   type MarketingBlocked,
   type MarketingNextFacts, type MarketingStep,
@@ -38,7 +39,10 @@ function released(v: MarketingView) {
 }
 
 /** The triggers: a released calendar's slots, a released plan's
- * campaigns, the events that call for a document, and the requests. */
+ * campaigns, the events that call for a document, and the requests. A
+ * slot's trigger carries what the calendar declares of its piece (a
+ * video, Arabic, copy), which the engine adds to the client's own
+ * conditions when it judges the start. */
 export async function marketingTriggers(ops: MarketingStoreOps,
   v: MarketingView):
   Promise<MarketingTrigger[]> {
@@ -106,6 +110,8 @@ export function marketingStepsOf(v: MarketingView,
     || carries(v, s) === own;
   const steps = [...plain.steps.filter((s) => pick(s, false)),
     ...full.steps.filter((s) => s.kind !== "start" && pick(s, true))];
-  return { ok: true, blocked: plain.blocked,
-    steps };
+  const held = marketingPlanSlots(released(v)).blocked.map((b) => ({
+    artifact: b.artifact, version: b.version, period: b.period, key: b.key,
+    why: b.why }));
+  return { ok: true, blocked: [...plain.blocked, ...held], steps };
 }

@@ -92,6 +92,33 @@ describe("month position", () => {
   });
 });
 
+describe("ready to settle: a render is not a paid attempt", () => {
+  const j = (state: string, at: string, stepKind?: string) =>
+    ({ state, createdAt: at, stepKind });
+  it("ignores a render that ended after the accepted job", () => {
+    expect(marketingReadyToSettle({ state: "ready", jobs: [
+      j("accepted", "2026-12-06T09:00:00Z", "generate"),
+      j("succeeded", "2026-12-06T10:00:00Z", "render")] }))
+      .toMatchObject({ ready: true, reason: "accepted" });
+  });
+  it("is not finished with renders alone", () => {
+    expect(marketingReadyToSettle({ state: "ready", jobs: [
+      j("succeeded", "2026-12-06T10:00:00Z", "render")] }))
+      .toMatchObject({ ready: false, reason: "not-finished" });
+  });
+  it("still waits for a render that is running", () => {
+    expect(marketingReadyToSettle({ state: "ready", jobs: [
+      j("running", "2026-12-06T10:00:00Z", "render")] }))
+      .toMatchObject({ ready: false, reason: "job-running" });
+  });
+  it("counts a paid step as before", () => {
+    expect(marketingReadyToSettle({ state: "ready", jobs: [
+      j("accepted", "2026-12-06T09:00:00Z", "generate"),
+      j("rejected", "2026-12-06T10:00:00Z", "edit")] }))
+      .toMatchObject({ ready: false, reason: "not-finished" });
+  });
+});
+
 describe("ready to settle", () => {
   const j = (state: string, at = "2026-12-06T09:00:00Z") =>
     ({ state, createdAt: at });

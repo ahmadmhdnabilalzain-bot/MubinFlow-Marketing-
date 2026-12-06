@@ -47,15 +47,24 @@ const NotApplicable = z.strictObject({
   result: z.literal("not-applicable"),
   reasonData: marketingData(300),
 });
+/** The viewer could not judge it (it cannot hear, it is off, the
+ * question was beyond it). Never read as passed or as not applicable. */
+const NotAnswered = z.strictObject({
+  question: MarketingViewerQuestionId,
+  result: z.literal("not-answered"),
+  reasonData: marketingData(300),
+});
 const ALL_QUESTIONS = MarketingViewerQuestionId.options;
 
 /** The viewer's report on one file: every question answered, or
- * marked not applicable; how sure; which time range. Key: the file. */
+ * marked not applicable (it does not apply to the file) or not
+ * answered (the viewer could not judge it); how sure; which time
+ * range. Key: the file. */
 export const MarketingViewerReport = z.strictObject({
   file: MarketingFileRef,
   model: text(1, 80),
   answers: z.array(z.discriminatedUnion("result",
-    [Answered, NotApplicable])).superRefine((a, ctx) => {
+    [Answered, NotApplicable, NotAnswered])).superRefine((a, ctx) => {
     const got = a.map((x) => x.question);
     if (new Set(got).size !== got.length || got.length !== 8
       || !ALL_QUESTIONS.every((q) => got.includes(q))) {

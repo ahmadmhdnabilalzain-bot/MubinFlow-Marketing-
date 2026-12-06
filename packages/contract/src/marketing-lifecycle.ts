@@ -513,8 +513,16 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "marketing-strategy", status: "signed-off" },
       { artifact: "content-pillars", status: "signed-off" },
-      { artifact: "work-request", status: "draft" },
       { artifact: "research-dossier", status: "signed-off" },
+    ],
+    needsWhen: [
+      {
+        artifact: "work-request",
+        status: "draft",
+        when: "the work is asked for by a client's request",
+        whenId: "work-from-request",
+        holdsWhen: "agent",
+      },
     ],
     cadence: "per-campaign",
     clientApproval: "none",
@@ -685,6 +693,8 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "content-calendar", status: "signed-off" },
       { artifact: "content-pillars", status: "signed-off" },
       { artifact: "brand-guidelines", status: "signed-off" },
+      { artifact: "creative-brief", status: "draft" },
+      { artifact: "copy-deliverable", status: "draft" },
     ],
     needsWhen: [
       {
@@ -695,7 +705,7 @@ export const MARKETING_LIFECYCLE = {
         holdsWhen: "plan",
       },
     ],
-    cadence: "monthly",
+    cadence: "per-campaign",
     clientApproval: "none",
     release: false,
     feeds: [],
@@ -931,11 +941,11 @@ export const MARKETING_ORDER = {
     "creative-direction",
     "copy-deliverable",
     "design-deliverable",
+    "content-calendar",
+    "video-brief",
     "production-plan",
     "video-deliverable",
     "review-decision",
-    "content-calendar",
-    "video-brief",
   ],
   reporting: [
     "paid-report",
@@ -956,3 +966,40 @@ export const MARKETING_ORDER = {
     "content-pillars",
   ],
 } as const;
+
+/** The content types of each kind of slot of a calendar. */
+export const MARKETING_PIECE_KINDS = {
+  picture: ["carousel", "live", "static", "story-set", "text"],
+  video: ["reel", "short", "video"],
+} as const;
+
+/** The conditions a slot of each kind declares of its piece. */
+export const MARKETING_PIECE_DECLARES = {
+  picture: ["asset-carries-copy"],
+  video: ["asset-carries-copy", "piece-is-video"],
+} as const;
+
+/** The conditions the language of a slot declares of its piece. */
+export const MARKETING_PIECE_LANGUAGES = {
+  ar: ["piece-carries-arabic"],
+  both: ["piece-carries-arabic"],
+  en: [],
+} as const;
+
+/** The documents a slot of each kind starts, in order of work. */
+export const MARKETING_PIECE_DOCUMENTS = {
+  picture: ["creative-brief", "copy-deliverable", "design-deliverable"],
+  video: [
+    "creative-brief",
+    "copy-deliverable",
+    "video-brief",
+    "production-plan",
+    "video-deliverable",
+  ],
+} as const;
+
+/** The documents each campaign of a released paid plan starts. */
+export const MARKETING_CAMPAIGN_DOCUMENTS = [
+  "campaign-build",
+  "landing-page-spec",
+] as const;
