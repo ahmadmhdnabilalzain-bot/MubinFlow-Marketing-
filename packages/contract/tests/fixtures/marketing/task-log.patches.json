@@ -1,44 +1,40 @@
 [
   {
-    "path": "envelope.version",
-    "example": "v2",
-    "fixture": 2,
-    "why": "the version is an integer"
-  },
-  {
-    "path": "envelope.builtFrom.0.version",
-    "example": "`project-plan` v1.0",
-    "fixture": 1,
-    "why": "a referenced version is an integer"
-  },
-  {
-    "path": "body.rows.*.owner",
-    "example": "am, ana, pl, cro, cli",
-    "fixture": "agent ids, and client for cli",
-    "why": "the template says owner is an agent id; abbreviations expanded"
-  },
-  {
     "path": "body.rows",
-    "example": "T14 and T08 rows before the T02 and T03 rows of 2027-01-13",
-    "fixture": "the same 13 rows sorted by timestamp",
-    "why": "the template says rows are appended in time order"
+    "example": {
+      "$lines": [
+        "rows numbered 1 to 13, not in time order (row 6 is",
+        "2027-01-12 after row 5 of 2027-01-14)"
+      ]
+    },
+    "fixture": "the same 13 rows sorted by timestamp and renumbered 1 to 13",
+    "why": "the pack's own words: rows are appended in time order"
   },
   {
-    "path": "body.rows.*.from, body.rows.*.to",
-    "example": "in progress, in review, signed off",
-    "fixture": "in-progress, in-review, signed-off",
-    "why": "the state enum is lower case with hyphens"
-  },
-  {
-    "path": "body (intro paragraph)",
-    "example": "Rows from the second week of phase 1 ... agent id legend",
+    "path": "body (before Rows)",
+    "example": {
+      "$lines": [
+        "Rows from the second week of phase 1. Times are Gulf",
+        "Standard Time; a dash in the reason means a normal",
+        "forward move. Task ids are those of the [Daleel",
+        "plan](daleel-project-plan.md)."
+      ]
+    },
     "fixture": null,
     "why": "the template has no field for it"
   },
   {
-    "path": "body (after the table)",
-    "example": "T02 blocked on 2027-01-13 ...; T08 went backward ...",
+    "path": "body.rows (after the tables)",
+    "example": {
+      "$lines": [
+        "Row 4: T02 blocked on 2027-01-13: the price list from",
+        "Mariam, next check 2027-01-14; unblocked the next day.",
+        "Row 11: T08 went backward on 2027-01-18: the sign-off by",
+        "`managing-director` asked for daily caps tied to the",
+        "dispatcher's capacity; one rework."
+      ]
+    },
     "fixture": null,
-    "why": "the template has no field for these notes"
+    "why": "the template has no field for it"
   }
 ]

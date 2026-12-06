@@ -2,6 +2,7 @@ import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
   MarketingMeasure,
+  marketingKnown,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -26,10 +27,10 @@ const Change = marketingSection({
 });
 
 const Effect = marketingSection({
-  schedule: marketingProse(600),
-  resources: marketingProse(600),
-  results: marketingProse(600),
-  margin: marketingProse(800),
+  schedule: marketingKnown(marketingProse(600)),
+  resources: marketingKnown(marketingProse(600)),
+  results: marketingKnown(Money),
+  margin: marketingKnown(MarketingMeasure), // percentage points
 });
 
 const Option = z.strictObject({
