@@ -134,7 +134,7 @@ orders; repeat orders add contribution later.
 | To | What they do next | By |
 | --- | --- | --- |
 | `managing-director` | Signs off the allocation | 28 Jan |
-| `account-manager` | Shares with Layla; envelope change needs approval | 28 Jan |
+| `account-manager` | Shares with Layla; changes need approval | 28 Jan |
 | `ppc-specialist` | Writes `paid-media-plan` inside the lines | 1 Feb |
 | `seo-specialist` | Plans organic work to the stated roles | 1 Feb |
 | `crm-email-specialist` | Plans the gifting send to the lines | 1 Feb |
