@@ -24,10 +24,11 @@ placement and language reviewed.
 One specific element that must survive the next round.
 
 ## Issues
-At most five numbered items, ranked. Each has four labelled lines.
+At most five numbered items, ranked. Each has five labelled lines.
 Criterion: brief fit, hierarchy, legibility, craft, voice,
-distinctiveness or risk. Evidence: what you saw, with a measurement or
-a timecode. Change wanted: the outcome. Check: how you will confirm it.
+distinctiveness or risk. Reason: one sentence on why it fails.
+Evidence: what you saw, with a measurement or a timecode. Change
+wanted: the outcome. Check: how you will confirm it.
 
 ## Rights line
 Source log complete (yes or no); anything missing named.
