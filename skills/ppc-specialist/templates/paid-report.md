@@ -23,13 +23,16 @@ test) gets every field on every item. The structure is the fenced block.
   next. Use the client's outcome, not clicks.
 
 ## Scorecard
-- For each figure (spend, results, cost per result, return): the value,
-  the target, the previous period, and the basis (source, window and
-  attribution setting).
+- For each figure (spend, results, cost per result, return): one
+  value; one target value; the direction of the target (at most | at
+  least); the previous period's value, or "Not known:" and where it
+  will be found; the basis (source, window and attribution setting).
+  A figure with two targets is two rows.
 - What each figure means in AED against break-even.
 
 ## Reconciliation
-- Platform results, client records, and the gap (%).
+- Platform results: orders and their value (AED); client records:
+  orders; the gap (%).
 - Tolerance from the measurement pack's data-quality checklist.
 - Cause of the gap, and how outcomes reach the platform.
 
@@ -41,8 +44,8 @@ test) gets every field on every item. The structure is the fenced block.
   result is not decisive.
 
 ## Diagnosis
-- Where money was wasted and recovered, in AED, by search term,
-  placement, audience or creative.
+- Where money was wasted and recovered: each line gives an amount in
+  AED and the search term, placement, audience or creative it is for.
 
 ## Next period
 - Plan and budget (AED) by platform; targets; tests with their dates.
