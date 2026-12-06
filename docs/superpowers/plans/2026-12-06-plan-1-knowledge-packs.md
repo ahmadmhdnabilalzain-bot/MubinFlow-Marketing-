@@ -75,7 +75,7 @@ Role packs:
 - `social-media-manager`: running
 - `performance-lead`: running
 - `ppc-specialist`: merged (reviewed at 8f7c150, fixed at b7ba029)
-- `cro-specialist`: running
+- `cro-specialist`: merged (reviewed at 3a9f1b5, fixed at 27862c3)
 - `crm-email-specialist`: merged (reviewed at 17a9718, fixed at f46e0c9)
 - `web-developer`: merged (reviewed at c0cd2fc, fixed at 8188ba8)
 - `marketing-analyst`: merged (reviewed at 49634cb, fixed at b9ce307)
