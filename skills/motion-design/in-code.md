@@ -137,6 +137,26 @@ equals `durationInFrames`, the size and rate equal the spec, the
 pixel format is as planned. Loudness and delivery presets:
 video-editing.
 
+## Presence of every element, on the final file
+
+Stills are not proof. In one build an HTML element (animated by opacity
+and transform, rendered with software graphics) vanished in about a fifth
+of the frames of the finished video while every still of it was fine;
+drawing it as SVG fixed it. The cause was not traced further, and the
+rule does not depend on it: test presence on consecutive frames of the
+exported file, not on stills from the preview.
+
+1. List every element that must be visible with its spec frames and
+   three anchor points inside it (centre and two edges), each with its
+   expected colour.
+2. Decode every frame of the final file (small frames are enough for
+   presence; full size for edges) and sample the anchor points.
+3. Presence is 100 per cent of the frames the spec says it is visible;
+   one miss fails the element, with its frame numbers.
+4. A missing or half-drawn element is rebuilt as SVG (or canvas), not
+   retried: re-rendering a dropped frame hides the fault until the next
+   run.
+
 ## Checking the determinism of a build
 
 Render a sample frame twice, in separate runs and at different
@@ -147,6 +167,8 @@ spring's peak.
 
 ## Failure modes
 
+- An HTML element that drops out of some frames of the final file though
+  stills are fine: test presence on consecutive frames, redraw as SVG.
 - `Math.random()` for particles: different in every tab.
 - Fonts not loaded: the first frames show a fallback face and
   measurements are wrong.

@@ -24,19 +24,49 @@ Rank the card's elements; the order is also the order of arrival.
 4. **The promise or terms**: small, not under 44 px, below the action,
    inside the safe zone.
 
-The card is composed from its first frame: lockup and ground are
-there at card frame 0; the other elements arrive within 24 frames; the
-whole card is in place by 0.8 s. A blank first frame wastes reading
-time.
+**The action is in words.** A verb and its object ("Order your first
+bag"), then the address; an address alone is not an action. The action
+may not be missing from the card because the offer line is.
+
+**The lower third is not decoration.** Below the zone (the bottom third
+of the frame, y 1280 down) the card carries picture content that works:
+the product, the hero, the floor the product stands on. Pattern, confetti
+or colour alone is not enough; at least 40 per cent of that third's area is
+the product or hero. Reading content stays in the zone
+([vertical-composition.md](vertical-composition.md)).
+
+**One rule for the reveal.** The ground is there at card frame 0 and the
+lockup is at rest by the end of its reveal. A reveal of 12 to 15 frames
+is the card's settle. If the brand sheet asks for a longer reveal
+(Rimal's 1.2 s is 36 frames), either play it at the end of the previous
+shot so the lockup is at rest at card frame 0, or let it be the settle:
+the other elements land during it, not after, and the arithmetic below
+uses 36 frames, not 24. Never both a composed first frame and a reveal.
+A blank first frame wastes reading time.
 
 ## Layout (1080 x 1920, zone y 269 to 1248)
 
-Lockup top at y 300 to 640 (centre 30 per cent); offer line y 760 to
-900; pill 760 x 120 px, label 56 px, y 960 to 1080; promise at 44 px, two
-lines at a pitch of 1.4, y 1115 to 1238; floor and ground fill the rest
-to the bottom edge ([vertical-composition.md](vertical-composition.md));
+With an offer: lockup top at y 300 to 640 (centre 30 per cent); offer
+line y 760 to 900; pill 760 x 120 px, label 56 px, y 960 to 1080; promise
+at 44 px, two lines at a pitch of 1.4, y 1115 to 1238; floor and ground
+fill the rest to the bottom edge
+([vertical-composition.md](vertical-composition.md));
 ambient motion on the ground
 ([holds-and-ambient-motion.md](holds-and-ambient-motion.md)).
+
+Without an offer line (action, brand, terms): lockup y 300 to 660; the
+action line in words at 87 to 125 px (hero-line band), y 780 to 900;
+pill 760 x 120 px, y 950 to 1070, label 56 px; terms at 44 px, two
+lines, y 1120 to 1238; the product or hero fills the lower third.
+
+## How long the card may be
+
+A short piece (20 seconds or less) gives its end card between 15 and 35
+per cent of its length: 68 to 158 frames of 450 at 30 fps. The floor is
+the larger of that 15 per cent and the reading arithmetic below; the
+ceiling is 35 per cent. When the arithmetic floor is above the ceiling,
+do not stretch the card: take the options in order (fewer words, then a
+second file).
 
 ## The reading-time arithmetic
 
@@ -45,7 +75,8 @@ All the lines on the card must be readable before the piece ends.
 `needed = settle + longer(R_en, R_ar) + 0.5 s if bilingual`
 
 - `settle`: the time from card start to the last element at rest (24
-  frames, 0.8 s, in the layout above).
+  frames, 0.8 s, in the layout above; the reveal's length if the
+  brand's reveal is longer, as set out above).
 - `R_en = 0.3 + 0.25 x W_en` seconds, `R_ar = 0.3 + 0.3 x W_ar`, where
   `W` counts every word on the card in that language; a link counts as
   one word.
