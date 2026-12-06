@@ -18,6 +18,9 @@ describe("copy-deliverable", () => {
     ["a stage outside the list", "body.brief.awarenessStage.stage", "aware"],
     ["a count that is text", "body.assets.0.headline.0.count", "19"],
     ["a claim type outside the list", "body.claimsLog.0.type", "opinion"],
+    ["a claim status outside the list", "body.claimsLog.0.status", "done"],
+    ["a register that is a word",
+      "body.assets.1.arabicRegisterDigitsAndRoute", "light MSA"],
     ["a review date in words", "body.voiceOfCustomer.phrasesUsed.0.date",
       "April"],
     ["no assets", "body.assets", []],
@@ -28,9 +31,13 @@ describe("copy-deliverable", () => {
     const p = "body.assets.0.headline.0.count";
     expect(path(p, 31)).toBe(p);
   });
-  it("accepts a test plan that says no test", () => {
+  it("rejects an Arabic body without its gloss", () => {
+    const p = "body.assets.1.body.0.gloss";
+    expect(path(p, undefined)).toBe(p);
+  });
+  it("accepts a test plan that is not applicable", () => {
     const ok = withPath(good, "body.testPlan",
-      { noTest: "single placement" });
+      { notApplicable: "single placement" });
     expect(MarketingCopyDeliverable.safeParse(ok).success).toBe(true);
   });
 });

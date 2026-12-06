@@ -38,36 +38,34 @@
     ],
     "openItems": [
       {
-        "item": "Native Arabic review",
+        "item": "Native Arabic review of the six headlines",
+        "owner": "account-manager"
+      },
+      {
+        "item": "Confirm call-first and the 2-hour window",
         "owner": {
-          "person": "Acct Mgr"
+          "person": "Khalid, owner"
         }
       },
       {
-        "item": "Confirm call-first, 2-hour window",
+        "item": "Supply the 8-week same-day slot log",
         "owner": {
-          "person": "Khalid"
+          "person": "Mariam, dispatcher"
         }
       },
       {
-        "item": "Same-day slot log, 8 weeks",
-        "owner": {
-          "person": "Mariam"
-        }
-      },
-      {
-        "item": "Pick test lead: proof or mechanism",
+        "item": "Choose the challenger test",
         "owner": "creative-director"
       }
     ],
     "handOff": [
       {
         "to": "ppc-specialist",
-        "next": "Prepare matrix; paths ac-repair, abu-dhabi"
+        "next": "Prepare the ads with the names and UTM values"
       },
       {
-        "to": "cro-specialist",
-        "next": "Page first screen: window, WhatsApp"
+        "to": "creative-director",
+        "next": "Sign off or return"
       }
     ]
   },
@@ -76,71 +74,92 @@
       "job": "paid ad copy, variant matrix (search)",
       "reader": {
         "$lines": [
-          "a villa or flat resident whose AC stopped cooling, searching",
-          "on a phone in the afternoon heat."
+          "a villa or flat resident in Abu Dhabi whose AC stopped",
+          "cooling, searching on a phone in the afternoon heat."
         ]
       },
       "awarenessStage": {
-        "stage": "solution",
-        "evidence": "query contains a service and a place."
+        "stage": "product",
+        "evidence": {
+          "$lines": [
+            "the query holds a service and a city, and reviews show they",
+            "compare firms on waiting time."
+          ]
+        }
       },
       "singleAction": "send the WhatsApp booking message",
       "languageAndAddress": {
         "language": "both",
         "arabicAddress": {
           "$lines": [
-            "masculine singular imperative (\"احجز\") for Daleel, chosen",
-            "once for the household audience, which is mixed; no gendered",
-            "wording about the reader."
+            "English and Arabic, one ad each; Arabic uses the masculine",
+            "singular imperative (\"احجز\") chosen once for Daleel's mixed",
+            "household audience, with no gendered wording about the",
+            "reader."
           ]
         }
       },
-      "tracking": {
-        "utm": {
-          "source": "google",
-          "medium": "cpc",
-          "campaign": "dal_auh_sal_goog_ac-repair_always"
+      "utm": {
+        "source": "google",
+        "medium": "cpc",
+        "campaign": "dal_auh_sal_goog_ac-repair",
+        "content": "c0412_rsa"
+      },
+      "names": [
+        {
+          "kind": "campaign",
+          "name": "dal_auh_sal_goog_ac-repair_always"
         },
-        "names": [
-          "dal_auh_sal_goog_ac-repair_always",
-          "kw-phrase_search_en_auh",
-          "kw-phrase_search_ar_auh"
-        ]
-      }
+        {
+          "kind": "ad-group",
+          "name": "kw-phrase_search_en_auh"
+        },
+        {
+          "kind": "ad-group",
+          "name": "kw-phrase_search_ar_auh"
+        }
+      ]
     },
     "voiceOfCustomer": {
       "phrasesUsed": [
         {
           "phrase": "He called before coming and wore shoe covers",
-          "source": "Google review, 7 reviews mention a call before arrival",
-          "date": {
-            "notKnown": "not stated in the example"
-          }
+          "source": {
+            "$lines": [
+              "Google review; seven reviews mention a call before arrival"
+            ]
+          },
+          "date": "2026-10-12"
         },
         {
           "phrase": "Fixed it but I waited all day",
-          "source": "two 3-star reviews: the worry is the waiting window",
-          "date": {
-            "notKnown": "not stated in the example"
-          }
+          "source": "3-star Google review",
+          "date": "2026-09-03"
+        },
+        {
+          "phrase": "Fixed it but I waited all day",
+          "source": "3-star Google review",
+          "date": "2026-10-30"
         }
       ],
       "gaps": {
         "$lines": [
-          "no Arabic review phrases yet; the Arabic ad was written from",
-          "the English themes and should be checked against Al Ain Arabic",
-          "reviews when Mariam sends them."
+          "no Arabic review phrases yet. Not known: Arabic wording;",
+          "Mariam, dispatcher, sends Al Ain Arabic reviews to check the",
+          "Arabic ad."
         ]
       }
     },
     "assets": [
       {
-        "heading": "Copy: English, control and challengers",
+        "heading": "dal_c0412_rsa_en_v1",
         "assetId": "dal_c0412_rsa_en_v1",
         "placement": {
           "$lines": [
-            "Google responsive search ad, ad group",
-            "`kw-phrase_search_en_auh`"
+            "Google responsive search ad in `kw-phrase_search_en_auh`;",
+            "headlines 30 characters at most, descriptions 90, minimum 3",
+            "and 2 [S11]; counts shown below; no pinning, so the platform",
+            "can test combinations."
           ]
         },
         "language": "en",
@@ -248,28 +267,38 @@
             "limit": 90
           }
         ],
+        "arabicRegisterDigitsAndRoute": {
+          "notApplicable": "English"
+        },
         "callToAction": {
           "label": "Book on WhatsApp",
-          "destination": "the WhatsApp-first quote page (final URL)"
+          "destination": "the final URL is the WhatsApp-first quote page"
         },
         "formText": {
           "notApplicable": "a search ad has no form"
         },
         "titleAndDescription": {
-          "notApplicable": "not a video"
+          "notApplicable": "not a video or an article"
         },
         "variant": {
-          "id": "c0412",
-          "variable": "control"
+          "id": "dal_c0412",
+          "variable": {
+            "$lines": [
+              "control, which leads with the mechanism (call first,",
+              "window)"
+            ]
+          }
         }
       },
       {
-        "heading": "Copy: Arabic",
+        "heading": "dal_c0412_rsa_ar_v1",
         "assetId": "dal_c0412_rsa_ar_v1",
         "placement": {
           "$lines": [
-            "Google responsive search ad, ad group",
-            "`kw-phrase_search_ar_auh`"
+            "Google responsive search ad in `kw-phrase_search_ar_auh`;",
+            "limits as for the English ad; the rule for counting Arabic",
+            "is read in `platform-specs` and checked in the ad preview;",
+            "no pinning."
           ]
         },
         "language": "ar",
@@ -282,7 +311,7 @@
           },
           {
             "words": "فني يتصل بك قبل الوصول",
-            "gloss": "A technician calls you before arriving",
+            "gloss": "The technician calls before arriving",
             "count": 22,
             "limit": 30
           },
@@ -345,107 +374,115 @@
             "limit": 90
           }
         ],
+        "arabicRegisterDigitsAndRoute": {
+          "register": "msa",
+          "digits": "western",
+          "route": "original"
+        },
         "callToAction": {
-          "label": "Book on WhatsApp",
-          "destination": "the WhatsApp-first quote page (final URL)"
+          "label": "احجز عبر واتساب, \"Book on WhatsApp\"",
+          "destination": "final URL as the English ad"
         },
         "formText": {
           "notApplicable": "a search ad has no form"
         },
         "titleAndDescription": {
-          "notApplicable": "not a video"
+          "notApplicable": "not a video or an article"
         },
         "variant": {
-          "id": "c0412",
-          "variable": "control"
+          "id": "dal_c0412",
+          "variable": "control, as the English ad"
         }
       }
     ],
     "claimsLog": [
       {
-        "claim": "Ask About Same-Day Slots",
+        "claim": "Same-day slots question",
+        "type": "offer",
+        "proofHeld": "none",
+        "status": "supported",
+        "approver": "Mariam, dispatcher"
+      },
+      {
+        "claim": "Calls You First",
         "type": "fact",
         "proofHeld": {
-          "notKnown": "Mariam's slot log for the last 8 weeks"
+          "notKnown": "needs document"
         },
-        "status": "supported as worded",
-        "approver": {
-          "notKnown": "not named in the example"
-        }
+        "status": "needs-document",
+        "approver": "Khalid, owner"
       },
       {
-        "claim": "Technician calls you first; 2-hour window",
+        "claim": "2-hour window",
         "type": "fact",
         "proofHeld": {
-          "notKnown": "client document"
+          "notKnown": "needs document"
         },
-        "status": "needs client document",
-        "approver": "Khalid"
+        "status": "needs-document",
+        "approver": "Mariam, dispatcher"
       },
       {
-        "claim": "Typical Job: AED 290",
-        "type": "fact",
-        "proofHeld": "invoices, date to be added",
-        "status": "supported by invoices, date to be added",
-        "approver": {
-          "notKnown": "not named in the example"
-        }
+        "claim": "Typical job AED 290",
+        "type": "number",
+        "proofHeld": "invoices",
+        "status": "supported",
+        "approver": "Khalid, owner"
       },
       {
-        "claim": "4.6 Stars, 540 Reviews",
-        "type": "fact",
-        "proofHeld": "Google Business Profile, Abu Dhabi",
-        "status": {
-          "$lines": [
-            "the client must re-read the live figure on the day the ad",
-            "loads"
-          ]
-        },
-        "approver": {
-          "notKnown": "not named in the example"
-        }
+        "claim": "4.6 stars, 540 reviews",
+        "type": "number",
+        "proofHeld": "profile",
+        "status": "supported",
+        "approver": "Khalid, owner"
       },
       {
-        "claim": "Price Agreed Before Work",
+        "claim": "Price agreed first",
         "type": "fact",
-        "proofHeld": "the quote form already supplies a price",
-        "status": "confirm no extra charges after arrival",
-        "approver": {
-          "notKnown": "not named in the example"
-        }
+        "proofHeld": "quote form",
+        "status": "supported",
+        "approver": "Khalid, owner"
       },
       {
-        "claim": "60 Technicians, Two Cities",
-        "type": "fact",
+        "claim": "60 technicians",
+        "type": "number",
         "proofHeld": "HR headcount",
-        "status": "client to confirm",
-        "approver": "Khalid"
+        "status": "supported",
+        "approver": "Khalid, owner"
       },
       {
-        "claim": "Shoe Covers on Every Visit",
+        "claim": "Shoe covers each visit",
         "type": "fact",
-        "proofHeld": "appears in 7 reviews",
-        "status": "operations confirm it is standard, not occasional",
-        "approver": {
-          "notKnown": "not named in the example"
-        }
+        "proofHeld": {
+          "notKnown": "needs document"
+        },
+        "status": "needs-document",
+        "approver": "Khalid, owner"
       }
     ],
     "policyAndCompliance": {
       "platformRules": {
         "$lines": [
-          "No personal-attribute wording; the problem line speaks about",
-          "the AC, not the reader [S12]. Editorial: no gimmicky",
-          "repetition or symbols [S7]; one question mark in the set. The",
-          "Arabic ad group must be checked against the same limits and",
-          "the platform's counting rules."
+          "no personal-attribute wording; the problem line speaks about",
+          "the AC, not the reader [S12]. No gimmicky repetition or",
+          "symbols, one question mark in the set [S7]. No superlative and",
+          "no competitor comparison. The 4.6 figure is re-read on the day",
+          "the ad loads."
         ]
       },
       "sectorRules": {
-        "notApplicable": "the example names no sector rule"
+        "notApplicable": {
+          "$lines": [
+            "AC repair has no sector advertising rule; consumer price",
+            "wording follows the compliance pack."
+          ]
+        }
       },
       "clientMustHold": {
-        "notApplicable": "the example names nothing the client must hold"
+        "notApplicable": {
+          "$lines": [
+            "nothing is needed from a regulator for this service."
+          ]
+        }
       }
     },
     "testPlan": {
@@ -453,24 +490,22 @@
         "$lines": [
           "if the ad leads with proof (rating, price agreed first)",
           "instead of mechanism (call first, window), booked jobs per AED",
-          "rise because reviews cite the waiting worry less than trust."
+          "rise, because reviews cite the waiting worry less than trust."
         ]
       },
       "metricAndSource": {
         "$lines": [
           "booked jobs per AED, from the measurement pack; one variable,",
-          "the opening angle; same keywords, budget and hours."
+          "the opening angle; same keywords, budget and hours. The",
+          "`ppc-specialist` reads asset ratings as hints only."
         ]
       }
     },
     "selfCheck": {
       "preHandoffChecklistResult": {
         "$lines": [
-          "Pre-handoff checklist passed except: Arabic native review",
-          "pending; claims 1 and 2 await client documents. Do not load",
-          "until they arrive. Open questions for the Creative Director:",
-          "(1) approve the proof-led challenger as the test; (2) confirm",
-          "the register for Arabic."
+          "passed except the native Arabic review and the three claims",
+          "marked needs document. Do not load until they arrive."
         ]
       }
     }

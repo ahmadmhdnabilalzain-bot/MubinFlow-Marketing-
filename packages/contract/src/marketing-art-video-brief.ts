@@ -1,8 +1,10 @@
 import { z } from "zod";
 import { IsoDate, Lang, text } from "./primitives";
-import { MarketingLanguageChoice } from "./marketing-fields-b4b";
 import {
-  MarketingLooseMeasure,
+  MarketingGulfTime,
+  MarketingMeasure,
+  marketingKnown,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -25,12 +27,18 @@ const Shot = z.strictObject({
   action: text(1, 200),
   location: text(1, 120),
   talent: text(1, 120),
-  seconds: MarketingLooseMeasure,
+  seconds: MarketingMeasure,
 });
 
 const Claim = z.strictObject({
   claim: text(1, 300),
   approver: text(1, 120),
+  limits: text(1, 300),
+});
+
+const CutDown = z.strictObject({
+  cutDown: text(1, 120),
+  seconds: MarketingMeasure,
 });
 
 const Summary = marketingSection({
@@ -45,7 +53,10 @@ const Summary = marketingSection({
 
 const Delivery = marketingSection({
   masterRatio: z.enum(["9x16", "1x1", "4x5", "16x9"]),
-  length: MarketingLooseMeasure,
+  length: marketingSection({
+    master: MarketingMeasure,
+    cutDowns: marketingTable(CutDown),
+  }),
   language: marketingTable(z.strictObject({ voice: Lang, subtitles: Lang }),
     { min: 1 }),
   resolutionAndFrameRate: z.strictObject({
@@ -58,18 +69,19 @@ const Delivery = marketingSection({
     shoot: IsoDate,
     firstCut: IsoDate,
     review: IsoDate,
-    publication: IsoDate,
+    publication: MarketingGulfTime,
   }),
 });
 
 const Captions = marketingSection({
-  captionText: marketingProse(800),
+  captionText: marketingKnown(marketingProse(800)),
   altText: marketingProse(400),
   burnedInSubtitles: marketingProse(400),
 });
 
 const Rights = marketingSection({
   claims: marketingTable(Claim),
+  sectorRule: marketingOrNotApplicable(marketingProse(800)),
   talent: marketingProse(600),
   disclosure: marketingProse(400),
   sensitiveContentChecked: marketingProse(400),
@@ -79,8 +91,15 @@ const Rights = marketingSection({
 export const MarketingVideoBriefBody = z.strictObject({
   briefSummary: Summary,
   deliverySpecification: Delivery,
-  script: marketingTable(Beat, { min: 1 }),
-  shotList: marketingTable(Shot, { min: 1 }),
+  script: marketingSection({
+    hook: marketingProse(500),
+    callToAction: marketingProse(500),
+    beats: marketingTable(Beat, { min: 1 }),
+  }),
+  shotList: marketingSection({
+    shots: marketingTable(Shot, { min: 1 }),
+    captionSafeArea: marketingProse(500),
+  }),
   captions: Captions,
   sound: marketingProse(600),
   claimsAndRights: Rights,

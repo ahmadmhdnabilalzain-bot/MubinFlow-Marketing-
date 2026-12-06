@@ -6,7 +6,7 @@
     "version": 1,
     "date": "2026-12-06",
     "author": "graphic-designer",
-    "status": "in-review",
+    "status": "signed-off",
     "builtFrom": [
       {
         "artifact": "creative-brief",
@@ -30,20 +30,36 @@
       }
     ],
     "reviews": [],
+    "signOff": {
+      "by": "creative-director",
+      "date": "2026-12-08"
+    },
     "openItems": [
       {
-        "item": "Doctor review, regulator approval",
+        "item": "Doctor review of copy and design",
         "owner": {
-          "person": "Dr Reem"
+          "person": "Dr Reem, medical director"
+        },
+        "due": "2026-12-10"
+      },
+      {
+        "item": "Regulator approval on file",
+        "owner": {
+          "person": "Faisal, operations manager"
         },
         "due": "2026-12-10"
       },
       {
         "item": "Minimum impressions agreed",
-        "owner": {
-          "person": "measurement"
-        },
+        "owner": "marketing-analyst",
         "due": "2026-12-09"
+      },
+      {
+        "item": "Client approval of the design",
+        "owner": {
+          "person": "Dr Reem, medical director"
+        },
+        "due": "2026-12-10"
       }
     ],
     "handOff": [
@@ -59,8 +75,8 @@
       "job": {
         "$lines": [
           "hook test for a laser hair removal consultation ad, feed 4:5",
-          "and story 9:16, Arabic and English. Goal: consultation",
-          "bookings at no more than AED 260 each."
+          "and story 9:16, Arabic and English; goal at most AED 260 per",
+          "booked consultation."
         ]
       },
       "messageAndAction": {
@@ -69,18 +85,33 @@
           "doctor; book a consultation."
         ]
       },
+      "limits": {
+        "$lines": [
+          "no outcome claims, no before-and-after imagery, no price",
+          "comparison; the regulator approval reference line goes on once",
+          "it exists."
+        ]
+      },
       "register": {
         "style": "polished",
-        "styleReasoning": "the clinic is a regulated healthcare facility",
-        "thumbStopDevice": {
+        "reasoning": {
+          "$lines": [
+            "the clinic is a regulated healthcare facility and the buyer",
+            "must trust the institution first."
+          ]
+        }
+      },
+      "thumbStopDevice": {
+        "device": {
           "$lines": [
             "a question in the first line (variant B) against a service",
             "statement (control A)"
           ]
         },
-        "thumbStopReasoning": {
+        "reasoning": {
           "$lines": [
-            "the audience seeks solutions and is not yet comparing prices"
+            "the audience seeks solutions and is not yet comparing",
+            "prices."
           ]
         }
       }
@@ -100,6 +131,18 @@
           "ratioSize": "4x5, 1080x1350"
         },
         {
+          "assetId": "D1",
+          "fileName": "sah_c0310_img_4x5_ar_v1.jpg",
+          "mediaType": "image",
+          "ratioSize": "4x5, 1080x1350"
+        },
+        {
+          "assetId": "D1",
+          "fileName": "sah_c0311_img_4x5_ar_v1.jpg",
+          "mediaType": "image",
+          "ratioSize": "4x5, 1080x1350"
+        },
+        {
           "assetId": "D2",
           "fileName": "sah_c0310_img_9x16_en_v1.jpg",
           "mediaType": "image",
@@ -110,9 +153,26 @@
           "fileName": "sah_c0311_img_9x16_en_v1.jpg",
           "mediaType": "image",
           "ratioSize": "9x16, 1080x1920"
+        },
+        {
+          "assetId": "D2",
+          "fileName": "sah_c0310_img_9x16_ar_v1.jpg",
+          "mediaType": "image",
+          "ratioSize": "9x16, 1080x1920"
+        },
+        {
+          "assetId": "D2",
+          "fileName": "sah_c0311_img_9x16_ar_v1.jpg",
+          "mediaType": "image",
+          "ratioSize": "9x16, 1080x1920"
         }
       ],
-      "formatAndWeight": "JPEG quality 88, sRGB embedded, each under 700 KB.",
+      "formatAndWeight": {
+        "$lines": [
+          "JPEG, sRGB profile embedded, quality 88, each file under 700",
+          "KB."
+        ]
+      },
       "languages": [
         "en",
         "ar"
@@ -142,9 +202,9 @@
       "hypothesis": {
         "$lines": [
           "changing the opening line from a service statement (A) to a",
-          "question about a common problem (B) will raise consultation",
-          "bookings because the audience seeks solutions and is not yet",
-          "comparing prices."
+          "question about a common problem (B) will raise booked",
+          "consultations because the audience seeks solutions and is not",
+          "yet comparing prices."
         ]
       },
       "variants": [
@@ -160,24 +220,27 @@
         }
       ],
       "metric": {
-        "$lines": [
-          "cost per booked consultation, read by `ppc-specialist` after",
-          "the minimum impressions set with `measurement`."
-        ]
+        "number": {
+          "$lines": [
+            "cost per booked consultation, after the minimum impressions",
+            "set with the measurement pack"
+          ]
+        },
+        "readBy": "ppc-specialist"
       }
     },
     "designSpecification": {
       "canvasAndGrid": {
         "$lines": [
-          "1080 x 1350, margin 72; story 1080 x 1920 recomposed, text and",
-          "logo clear of the platform overlay zones."
+          "1080 x 1350, margin 72; story 1080 x 1920 is recomposed, text",
+          "and logo clear of the platform overlay zones."
         ]
       },
       "type": {
         "$lines": [
-          "English: serif headline 72/80 teal; Inter 400 40/54 for",
-          "support; button Inter 600 46. Arabic: Noto Kufi Arabic 700",
-          "headline 84/112 and IBM Plex Sans Arabic 400 support."
+          "English serif headline 72/80 teal, Inter 400 40/54 support,",
+          "button Inter 600 46. Arabic: Noto Kufi Arabic 700 headline",
+          "84/112 and IBM Plex Sans Arabic 400 support."
         ]
       },
       "colour": {
@@ -215,15 +278,15 @@
       },
       "imagery": {
         "$lines": [
-          "clinic reception, warm light, 1080 x 760 at the top; no",
-          "patient; story image fills the top 55%. No retouching beyond",
-          "exposure."
+          "clinic reception in warm light, 1080 x 760 at the top; no",
+          "patient; on the story the image fills the top 55%. Edit log:",
+          "exposure only."
         ]
       },
       "spacingAndMotion": {
         "$lines": [
           "headline at y = 820; button 560 x 112 pill; legal line Inter",
-          "400 26 in the bottom zone. No motion."
+          "400 26 in the bottom zone; no motion."
         ]
       },
       "arabic": {
@@ -232,7 +295,8 @@
           "consultations in Jumeirah); B \"تعبتِ من إزالة الشعر كل أسبوع؟\"",
           "(Tired of removing hair every week? addressed to a woman; a",
           "male variant is a separate asset); support \"احجزي استشارتك مع",
-          "طبيبة مرخّصة\" (Book your consultation with a licensed doctor)."
+          "طبيبة مرخّصة\" (Book your consultation with a licensed doctor);",
+          "Western digits."
         ]
       }
     },
@@ -240,75 +304,65 @@
       "items": [
         {
           "kind": "image",
-          "source": "shot by the clinic, empty room",
-          "licenceType": {
-            "notKnown": "client to confirm"
-          },
-          "holder": {
-            "notKnown": "client to confirm"
-          },
-          "limits": {
-            "notKnown": "client to confirm"
-          },
-          "date": {
-            "notKnown": "client to confirm"
-          },
+          "item": "Reception photo",
+          "source": "clinic shoot",
+          "licenceType": "client-owned",
+          "holder": "Sahaab Skin Clinic",
+          "limits": "own and paid use, empty room",
+          "date": "2026-11-20",
           "proof": {
-            "notKnown": "client to confirm"
+            "notKnown": {
+              "$lines": [
+                "Faisal, operations manager, sends the shoot confirmation"
+              ]
+            }
           }
         },
         {
           "kind": "font",
-          "source": {
-            "notKnown": "read from the font files"
-          },
+          "item": "Fonts Noto Kufi Arabic, IBM Plex Sans Arabic and Inter",
+          "source": "Google Fonts",
           "licenceType": "open licence",
-          "holder": {
-            "notKnown": "read from the font files"
-          },
-          "limits": {
-            "notKnown": "read from the font files"
-          },
-          "date": {
-            "notKnown": "read from the font files"
-          },
-          "proof": {
-            "notKnown": "read from the font files"
-          }
+          "holder": "open to all users",
+          "limits": "none for commercial use [S25]",
+          "date": "2026-12-06",
+          "proof": "the Google Fonts licence page"
         }
       ],
       "aiOutput": {
-        "notApplicable": "no AI output"
+        "notApplicable": "no AI imagery is used"
       }
     },
     "checks": {
       "preHandoffChecklist": {
         "$lines": [
-          "passed on contrast, safe zones and diff rule (one text layer",
-          "differs between A and B)."
+          "passed on contrast, safe zones and the diff rule (one text",
+          "layer differs between A and B)."
         ]
       },
       "claimsCleared": {
         "$lines": [
           "claims log v1 of the `copy-deliverable` has no outcome claim;",
-          "the design adds none. The regulator approval line is added",
-          "once the reference exists."
+          "the design adds none."
         ]
       },
-      "specPagesRead": [
-        {
-          "url": {
-            "notKnown": "the example names platform-specs, not a URL"
-          },
-          "date": "2026-12-06"
+      "specPagesRead": {
+        "platformSpecs": [
+          {
+            "file": "Meta ads file for feed and story zones",
+            "date": "2026-12-06"
+          }
+        ],
+        "livePages": {
+          "notApplicable": "no page read live"
         }
-      ]
+      }
     },
     "changelog": [
       {
         "version": 1,
         "date": "2026-12-06",
-        "change": "first version",
+        "change": "First version",
         "askedBy": "creative-director"
       }
     ]

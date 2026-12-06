@@ -1,8 +1,10 @@
 import { z } from "zod";
 import { IsoDate, Lang, text } from "./primitives";
+import { MarketingAgentId } from "./marketing-org";
 import {
   MarketingOwner,
   marketingKnown,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -25,11 +27,14 @@ const Summary = marketingSection({
   messageAndAction: marketingProse(300).refine(
     (s) => s.split(/\s+/).length <= 20,
     { message: "the message and the action take 20 words or fewer" }),
+  limits: marketingProse(500),
   register: marketingSection({
     style: z.enum(["polished", "creator-style"]),
-    styleReasoning: text(1, 300),
-    thumbStopDevice: text(1, 300),
-    thumbStopReasoning: text(1, 300),
+    reasoning: text(1, 300),
+  }),
+  thumbStopDevice: marketingSection({
+    device: text(1, 300),
+    reasoning: text(1, 300),
   }),
 });
 
@@ -50,7 +55,10 @@ const Variation = marketingSection({
     variable: text(1, 120),
     value: text(1, 200),
   }), { min: 1 }),
-  metric: marketingProse(400),
+  metric: marketingSection({
+    number: text(1, 300),
+    readBy: MarketingAgentId,
+  }),
 });
 
 const Spec = marketingSection({
@@ -73,12 +81,13 @@ const Spec = marketingSection({
 });
 
 const RightsRow = z.strictObject({
-  kind: z.enum(["image", "font", "icon", "music", "template"]),
-  source: marketingKnown(text(1, 200)),
-  licenceType: marketingKnown(text(1, 120)),
-  holder: marketingKnown(text(1, 120)),
-  limits: marketingKnown(text(1, 300)),
-  date: marketingKnown(IsoDate),
+  kind: z.enum(["image", "font", "icon", "music", "stock", "template"]),
+  item: text(1, 200),
+  source: text(1, 200),
+  licenceType: text(1, 120),
+  holder: text(1, 120),
+  limits: text(1, 300),
+  date: IsoDate,
   proof: marketingKnown(text(1, 200)),
 });
 
@@ -103,10 +112,16 @@ const Rights = marketingSection({
 const Checks = marketingSection({
   preHandoffChecklist: marketingProse(600),
   claimsCleared: marketingProse(600),
-  specPagesRead: marketingTable(z.strictObject({
-    url: marketingKnown(z.url()),
-    date: IsoDate,
-  })),
+  specPagesRead: marketingSection({
+    platformSpecs: marketingTable(z.strictObject({
+      file: text(1, 200),
+      date: IsoDate,
+    })),
+    livePages: marketingOrNotApplicable(marketingTable(z.strictObject({
+      url: z.url(),
+      date: IsoDate,
+    }), { min: 1 })),
+  }),
 });
 
 const Change = z.strictObject({
