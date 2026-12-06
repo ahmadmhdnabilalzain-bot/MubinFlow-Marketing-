@@ -18,7 +18,7 @@ missing, or "Not applicable:" and why.
   `content-pillars` v<n>, `research-dossier` v<n>
 - Sign-off: `account-manager`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
-- Release: who, YYYY-MM-DD, level <n> | standing release name
+- Release: who, YYYY-MM-DD, level <n>, standing release name
 
 ## Summary
 The idea in three lines: territory, idea, what the audience will do.
