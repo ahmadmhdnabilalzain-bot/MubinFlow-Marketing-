@@ -2,6 +2,68 @@
 
 Part 6 of 6.
 
+#### `change-order`
+Service: always. Cadence: on-event.
+Client approval: always. Release: yes, by person.
+Screen: change.
+Needs: proposal, roadmap-90d, work-request.
+
+#### `brand-guidelines`
+Service: always. Cadence: once.
+Client approval: always. Release: yes, by person.
+Screen: strategy.
+Needs: marketing-strategy, research-dossier, arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `creative-direction`
+Service: always. Cadence: per-campaign.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: creative-brief, marketing-strategy, content-pillars, research-dossier.
+
+#### `creative-brief`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: marketing-strategy, content-pillars, research-dossier, work-request
+(work-from-request).
+
+#### `review-decision`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
+#### `copy-deliverable`
+Service: always. Cadence: per-campaign.
+Client approval: unless-standing, waived by released-content-calendar,
+approved-message-flow, released-paid-plan. Release: yes, by person.
+Screen: batch.
+Needs: creative-brief, creative-direction, arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `design-deliverable`
+Service: always. Cadence: per-campaign.
+Client approval: unless-standing, waived by released-content-calendar,
+released-paid-plan. Release: yes, by person.
+Screen: batch.
+Needs: creative-brief, creative-direction, brand-guidelines, copy-deliverable
+(asset-carries-copy), arabic-brand-sheet (piece-carries-arabic).
+
+#### `production-plan`
+Service: always. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: creative-brief, video-brief (piece-is-video), arabic-brand-sheet
+(piece-carries-arabic).
+
+#### `video-deliverable`
+Service: always. Cadence: per-campaign.
+Client approval: always. Release: yes, by person.
+Screen: batch.
+Needs: production-plan, copy-deliverable (asset-carries-copy),
+arabic-brand-sheet (piece-carries-arabic).
+
 #### `optimisation-plan`
 Service: always. Cadence: weekly.
 Client approval: none. Release: no.

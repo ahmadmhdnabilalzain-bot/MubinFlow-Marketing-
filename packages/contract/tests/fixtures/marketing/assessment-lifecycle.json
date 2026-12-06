@@ -1,0 +1,159 @@
+{
+  "_from": "skills/crm-email-specialist/examples/rimal-assessment-lifecycle.md",
+  "envelope": {
+    "artifact": "assessment-lifecycle",
+    "client": "Rimal Roastery",
+    "version": 1,
+    "date": "2026-12-09",
+    "author": "crm-email-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "performance-lead",
+      "date": "2026-12-10"
+    },
+    "openItems": [
+      {
+        "item": { "$lines": [
+            "Open and click rates: Read access to the email",
+            "platform."
+          ] },
+        "owner": "account-manager",
+        "due": "2026-12-15"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "marketing-strategist",
+        "next": { "$lines": [
+            "Take the findings into the research dossier and",
+            "strategy"
+          ] },
+        "by": "2026-12-11"
+      },
+      {
+        "to": "account-manager",
+        "next": "Weave it into the agency recommendation",
+        "by": "2026-12-11"
+      }
+    ]
+  },
+  "body": {
+    "looked": [
+      {
+        "what": "Sign-up form on the home page",
+        "where": "https://rimalroastery.example/",
+        "how": "seen",
+        "when": "2026-12-09"
+      },
+      {
+        "what": "Order confirmation wording",
+        "where": "https://rimalroastery.example/orders/example",
+        "how": "read",
+        "when": "2026-12-09"
+      },
+      {
+        "what": "Customer list size told at intake",
+        "where": "intake",
+        "how": "given",
+        "when": "2026-12-09"
+      }
+    ],
+    "findings": [
+      {
+        "id": "f1",
+        "finding": "The sign-up form offers no reason to join.",
+        "evidence": { "$lines": [
+            "Seen on Sign-up form on the home page: the label",
+            "reads \"Newsletter\"."
+          ] },
+        "restsOn": "Sign-up form on the home page",
+        "grade": "observed",
+        "weight": "high"
+      },
+      {
+        "id": "f2",
+        "finding": "The order confirmation has no next step.",
+        "evidence": { "$lines": [
+            "Read in Order confirmation wording: it ends with the",
+            "order number."
+          ] },
+        "restsOn": "Order confirmation wording",
+        "grade": "observed",
+        "weight": "medium"
+      },
+      {
+        "id": "f3",
+        "finding": { "$lines": [
+            "A list of past buyers exists but its consent record",
+            "is unknown."
+          ] },
+        "evidence": { "$lines": [
+            "Customer list size told at intake; consent was not",
+            "stated."
+          ] },
+        "grade": "assumed",
+        "weight": "high"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "o1",
+        "action": "Offer a first-order reason on the form",
+        "because": [
+          "f1"
+        ],
+        "effect": "Joining has no value.",
+        "effort": "small",
+        "needs": "a decision on the offer",
+        "canStart": "needs-client"
+      },
+      {
+        "id": "o2",
+        "action": "Add a re-order reminder after the order",
+        "because": [
+          "f2"
+        ],
+        "effect": "Coffee is bought again.",
+        "effort": "medium",
+        "needs": "an email platform connection",
+        "canStart": "after-connection"
+      },
+      {
+        "id": "o3",
+        "action": "Confirm the consent record for the list",
+        "because": [
+          "f3"
+        ],
+        "effect": "Mail needs consent.",
+        "effort": "small",
+        "needs": "the client's records",
+        "canStart": "needs-client"
+      }
+    ],
+    "notAssessed": [
+      {
+        "what": "Open and click rates",
+        "why": "No email account was visible.",
+        "wouldLetItBe": "Read access to the email platform."
+      }
+    ],
+    "doNot": [
+      {
+        "what": "Mailing the old list before consent is checked",
+        "why": "It can harm the sender and the brand."
+      }
+    ],
+    "topThree": [
+      "o1",
+      "o2",
+      "o3"
+    ]
+  }
+}

@@ -10,6 +10,16 @@
         "access-checklist",
         "onboarding-pack",
         "arabic-brand-sheet",
+        "assessment-social",
+        "assessment-copy",
+        "assessment-design",
+        "assessment-arabic",
+        "assessment-search",
+        "assessment-paid",
+        "assessment-conversion",
+        "assessment-lifecycle",
+        "assessment-website",
+        "agency-recommendation",
         "research-dossier",
         "competitor-watch",
         "marketing-strategy",
@@ -91,8 +101,13 @@
       "id": "search-keywords",
       "name": "Search keywords",
       "available": true,
-      "inScopeWhenAny": ["search-optimisation", "paid-search"],
-      "artifacts": ["keyword-map"]
+      "inScopeWhenAny": [
+        "search-optimisation",
+        "paid-search"
+      ],
+      "artifacts": [
+        "keyword-map"
+      ]
     },
     {
       "id": "email-and-messaging",
@@ -118,7 +133,10 @@
       "id": "website",
       "name": "Website",
       "available": false,
-      "artifacts": ["landing-page-build", "qa-report"]
+      "artifacts": [
+        "landing-page-build",
+        "qa-report"
+      ]
     },
     {
       "id": "agency-only",

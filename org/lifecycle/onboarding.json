@@ -7,6 +7,16 @@
     "access-checklist",
     "onboarding-pack",
     "arabic-brand-sheet",
+    "assessment-social",
+    "assessment-copy",
+    "assessment-design",
+    "assessment-arabic",
+    "assessment-search",
+    "assessment-paid",
+    "assessment-conversion",
+    "assessment-lifecycle",
+    "assessment-website",
+    "agency-recommendation",
     "resource-confirmation"
   ],
   "artifacts": {
@@ -18,14 +28,24 @@
       "releasedBy": "person"
     },
     "client-brief": {
-      "needs": [{ "artifact": "proposal", "status": "draft" }],
+      "needs": [
+        {
+          "artifact": "proposal",
+          "status": "draft"
+        }
+      ],
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
       "releasedBy": "person"
     },
     "access-checklist": {
-      "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        }
+      ],
       "cadence": "once",
       "clientApproval": "none",
       "release": true,
@@ -33,8 +53,14 @@
     },
     "onboarding-pack": {
       "needs": [
-        { "artifact": "client-brief", "status": "signed-off" },
-        { "artifact": "access-checklist", "status": "signed-off" }
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "access-checklist",
+          "status": "signed-off"
+        }
       ],
       "cadence": "once",
       "clientApproval": "none",
@@ -42,7 +68,12 @@
       "releasedBy": "person"
     },
     "arabic-brand-sheet": {
-      "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        }
+      ],
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
@@ -50,13 +81,175 @@
     },
     "resource-confirmation": {
       "needs": [
-        { "artifact": "proposal", "status": "draft" },
-        { "artifact": "client-brief", "status": "signed-off" },
-        { "artifact": "access-checklist", "status": "signed-off" },
-        { "artifact": "onboarding-pack", "status": "signed-off" }
+        {
+          "artifact": "proposal",
+          "status": "draft"
+        },
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "access-checklist",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "onboarding-pack",
+          "status": "signed-off"
+        }
       ],
       "cadence": "once",
       "clientApproval": "none",
+      "release": false
+    },
+    "assessment-social": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false
+    },
+    "assessment-copy": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false
+    },
+    "assessment-design": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false
+    },
+    "assessment-arabic": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false
+    },
+    "assessment-search": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false
+    },
+    "assessment-paid": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false
+    },
+    "assessment-conversion": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false
+    },
+    "assessment-lifecycle": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false
+    },
+    "assessment-website": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false
+    },
+    "agency-recommendation": {
+      "needs": [
+        {
+          "artifact": "client-brief",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "research-dossier",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-social",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-copy",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-design",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-arabic",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-search",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-paid",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-conversion",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-lifecycle",
+          "status": "signed-off"
+        },
+        {
+          "artifact": "assessment-website",
+          "status": "signed-off"
+        }
+      ],
+      "cadence": "once",
+      "clientApproval": "always",
       "release": false
     }
   }

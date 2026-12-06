@@ -1,0 +1,108 @@
+import { describe, expect, it } from "vitest";
+import {
+  MARKETING_ASSESSMENT_MAKERS,
+  MarketingAgencyRecommendation,
+  MarketingAssessmentBody,
+  marketingSchemaFor,
+} from "../src";
+import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
+
+const kinds = Object.keys(MARKETING_ASSESSMENT_MAKERS);
+
+describe("the nine assessments", () => {
+  it.each(kinds)("accepts the %s example", (k) => {
+    const schema = marketingSchemaFor(`assessment-${k}`) as any;
+    const r = schema.safeParse(loadFixture(`assessment-${k}`));
+    expect(r.success ? [] : r.error.issues).toEqual([]);
+  });
+});
+
+const good = loadFixture("assessment-search");
+const bodyPath = (p: string, v: unknown) =>
+  firstIssuePath(MarketingAssessmentBody, withPath(good.body, p, v));
+
+describe("an assessment body", () => {
+  it("needs three findings", () => {
+    const f = good.body.findings.slice(0, 2);
+    expect(bodyPath("findings", f)).toBe("findings");
+  });
+  it("refuses an observed finding that rests on nothing looked at", () => {
+    const f = structuredClone(good.body.findings);
+    f[0].evidence = "Seen somewhere.";
+    delete f[0].restsOn;
+    expect(bodyPath("findings", f)).toBe("findings.0.restsOn");
+  });
+  it("refuses a looked row seen at no address", () => {
+    expect(bodyPath("looked.0.where", "intake")).toBe("looked.0.where");
+  });
+  it("refuses an opportunity because of no finding", () => {
+    expect(bodyPath("opportunities.0.because", ["nope"]))
+      .toBe("opportunities.0.because.0");
+  });
+  it("refuses a top three naming no opportunity", () => {
+    expect(bodyPath("topThree", ["zzz"])).toBe("topThree.0");
+  });
+  it("refuses more than three in the top three", () => {
+    expect(bodyPath("topThree", ["o1", "o2", "o3", "o3"]))
+      .toBe("topThree");
+  });
+  it.each(["This will double your orders.", "We guarantee page one.",
+    "It lifts sales by 40% more than now."])("refuses %s", (s) => {
+    expect(bodyPath("opportunities.0.effect", s))
+      .toBe("opportunities.0.effect");
+  });
+  it("is signed by the lead of the team, not another", () => {
+    expect(firstIssuePath(marketingSchemaFor("assessment-search") as any,
+      withPath(good, "envelope.signOff.by", "creative-director")))
+      .toBe("envelope.signOff.by");
+  });
+});
+
+const rec = loadFixture("agency-recommendation");
+const at = (p: string, v: unknown) =>
+  firstIssuePath(MarketingAgencyRecommendation, withPath(rec, p, v));
+
+describe("agency-recommendation", () => {
+  it("accepts the example", () => {
+    const r = MarketingAgencyRecommendation.safeParse(rec);
+    expect(r.success ? [] : r.error.issues).toEqual([]);
+  });
+  it("refuses a missing discipline", () => {
+    expect(at("body.whatWeSaw", rec.body.whatWeSaw.slice(1)))
+      .toBe("body.whatWeSaw");
+  });
+  it("refuses a discipline named twice", () => {
+    const w = structuredClone(rec.body.whatWeSaw);
+    w[1].discipline = w[0].discipline;
+    expect(at("body.whatWeSaw", w)).toBe("body.whatWeSaw.1.discipline");
+  });
+  it("refuses a discipline assessed by the wrong agent", () => {
+    expect(at("body.whatWeSaw.0.by", "copywriter"))
+      .toBe("body.whatWeSaw.0.by");
+  });
+  it("needs three tiers in order, each dearer", () => {
+    const t = structuredClone(rec.body.tiers);
+    t[1].monthlyContent = "100.00";
+    expect(at("body.tiers", t)).toBe("body.tiers.1");
+  });
+  it("names a connection exactly when the product waits", () => {
+    expect(at("body.programme.0.connection", undefined))
+      .toBe("body.programme.0.connection");
+  });
+  it("refuses a tier holding an unknown action", () => {
+    expect(at("body.tiers.0.holds", ["zz"]))
+      .toBe("body.tiers.0.holds.0");
+  });
+  it("refuses a promise in the summary", () => {
+    expect(at("body.summary", "We guarantee your orders will double."))
+      .toBe("body.summary");
+  });
+  it("needs a reviewer's note", () => {
+    expect(at("envelope.reviews.0.note", undefined))
+      .toBe("envelope.reviews.0.note");
+  });
+  it("is signed by the managing director", () => {
+    expect(at("envelope.signOff.by", "account-manager"))
+      .toBe("envelope.signOff.by");
+  });
+});

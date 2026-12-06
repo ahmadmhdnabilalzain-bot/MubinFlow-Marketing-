@@ -235,13 +235,15 @@ Level 0: No approved plan, or paused by the client or the operator.
 #### `always`
 Always in scope: available.
 Documents: client-brief, access-checklist, onboarding-pack, arabic-brand-sheet,
-research-dossier, competitor-watch, marketing-strategy, roadmap-90d,
-content-pillars, measurement-plan, budget-allocation, project-plan,
-status-report, task-log, work-request, change-order, brand-guidelines,
-creative-direction, creative-brief, review-decision, copy-deliverable,
-design-deliverable, production-plan, video-deliverable, optimisation-plan,
-learning-log, performance-dashboard, performance-report, client-report,
-client-update, escalation, sop.
+assessment-social, assessment-copy, assessment-design, assessment-arabic,
+assessment-search, assessment-paid, assessment-conversion, assessment-lifecycle,
+assessment-website, agency-recommendation, research-dossier, competitor-watch,
+marketing-strategy, roadmap-90d, content-pillars, measurement-plan,
+budget-allocation, project-plan, status-report, task-log, work-request,
+change-order, brand-guidelines, creative-direction, creative-brief,
+review-decision, copy-deliverable, design-deliverable, production-plan,
+video-deliverable, optimisation-plan, learning-log, performance-dashboard,
+performance-report, client-report, client-update, escalation, sop.
 
 #### `organic-social`
 Organic social: available.
