@@ -30,7 +30,9 @@ const SYSTEM = [
   + "\" ... \"). Where the answer gives nothing to judge on a tell "
   + "line, give score \"not-shown\" and a ground of \"-\". The level "
   + "line is always scored.",
-  "Call `submit_scores` once, with one entry for every line, in order.",
+  "Call `submit_scores` once, with one entry for every line, in order. "
+  + "Each entry has exactly three keys, `id`, `score` and `ground`; "
+  + "any other key makes the judging void.",
 ].join("\n\n");
 
 const SCHEMA = { properties: { scores: { type: "array", items: {
