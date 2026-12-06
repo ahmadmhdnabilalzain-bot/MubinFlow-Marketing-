@@ -64,7 +64,7 @@ Role packs:
 
 - `seo-specialist`: merged (reviewed at 7d6569c, fixed at 4981bde)
 - `managing-director`: running
-- `account-manager`: running
+- `account-manager`: merged (reviewed at f5ac1aa, fixed at b84dbc3)
 - `client-onboarding`: merged (reviewed at 1ecebae, fixed at 67f34be)
 - `marketing-strategist`: running
 - `project-manager`: running
