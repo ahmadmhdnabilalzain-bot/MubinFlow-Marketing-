@@ -16,6 +16,11 @@ import {
   MarketingContentPillars,
 } from "./marketing-art-content-pillars";
 import {
+  MARKETING_MEASUREMENT_PLAN_HEADER,
+  MARKETING_MEASUREMENT_PLAN_SECTIONS,
+  MarketingMeasurementPlan,
+} from "./marketing-art-measurement-plan";
+import {
   MARKETING_STRATEGY_SECTIONS,
   MarketingStrategy,
 } from "./marketing-art-marketing-strategy";
@@ -39,6 +44,11 @@ export const MARKETING_STAGE_STRATEGY = {
     schema: MarketingContentPillars,
     sections: MARKETING_CONTENT_PILLARS_SECTIONS,
     header: MARKETING_CONTENT_PILLARS_HEADER,
+  },
+  "measurement-plan": {
+    schema: MarketingMeasurementPlan,
+    sections: MARKETING_MEASUREMENT_PLAN_SECTIONS,
+    header: MARKETING_MEASUREMENT_PLAN_HEADER,
   },
   "marketing-strategy": {
     schema: MarketingStrategy,
