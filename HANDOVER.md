@@ -165,7 +165,7 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 Stage 3, part 3A (the core, with no network) is on this branch and
 `npm run check` exits 0: contract 2592 tests, engine 1484, marketing
-1004, studio 304, 3D 30, tools 383, 29 packs.
+1004, studio 542, 3D 30, tools 383, 29 packs.
 
 - **In hand under the new lead (since 2026-12-06, `LEDGER.md` 4ag
   and 4ah).** Five units, each a Sonnet sub-session or agent on its
@@ -180,8 +180,11 @@ Stage 3, part 3A (the core, with no network) is on this branch and
     own generated skill (`docs/briefs/s3-p1-studio-plumbing.md`).
   - F7a is MERGED: the motion core in `packages/studio/src/core`
     (curves, exact springs, stagger, settle, timeline, level
-    guard), not yet wired into components. F7b, `claude/s3-f7b`:
-    the sound engine (`docs/briefs/s3-f7-core-and-sound.md`).
+    guard), not yet wired into components. F7b is MERGED: the
+    sound engine in `packages/studio/src/sound` (cues made here,
+    placement, a mix plan with ducking, beat grid and finder, a
+    bed), measured and not yet heard by anyone, not yet wired
+    (`docs/briefs/s3-f7-core-and-sound.md`).
   - SC1, `claude/s3-sc1`: a scene route beside the component
     route, for a page an agent wrote
     (`docs/briefs/s3-sc1-scene-route.md`, `LEDGER.md` 4ak).
