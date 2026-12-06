@@ -198,7 +198,7 @@
       "steps": [
         "account-manager collects requirements with client-onboarding",
         "marketing-strategist and marketing-analyst review the data",
-        "project-manager sets the onboarding timeline",
+        "project-manager sets the onboarding timeline in the onboarding pack",
         "operations-manager confirms resources"
       ]
     },
@@ -213,6 +213,8 @@
         "managing-director approves major strategies",
         "account-manager presents to the client",
         "performance-lead allocates the budget",
+        "marketing-analyst completes the measurement plan",
+        "marketing-strategist writes the roadmap and the content pillars",
         "project-manager creates the project plan"
       ]
     },

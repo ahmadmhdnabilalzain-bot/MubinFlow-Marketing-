@@ -1,6 +1,6 @@
 # Standard: hand-offs, sign-off and release
 
-Version 2, 2026-12-06. It adds to `docs/standards/knowledge-pack.md`
+Version 4, 2026-12-06. It adds to `docs/standards/knowledge-pack.md`
 and wins where the two differ. It exists because 25 packs were written
 apart and must now read as one agency. The agent files, the artifact
 schemas and the workflow of stage 2 are built from these rules.
@@ -18,6 +18,10 @@ Use these words only in these senses, in every pack.
 - **Client approval**: the client's named approver says yes to
   something the client must own (a strategy, a budget, a design, a
   claim). It is recorded with who, when and where the proof is.
+- **A person**: a human at the agency who holds authority for that
+  client. No agent is a person in this sense, the managing director
+  agent included. Where a pack says a person decides, releases or
+  signs a standing release, it means a human.
 - **Release**: the act that makes something public, spends money,
   sends a message to real people, changes a live site or a live
   account, or sends a document to the client. A release is made by a
@@ -35,12 +39,15 @@ Two consequences:
   agent signs off; then the work is *prepared for release*. Write "the
   account manager signs it off and prepares it for release", never "the
   account manager releases it".
-- **Safe stop**: the agent that owns a live channel may pause its own
-  live activity at any level when a stop rule in its pack trips (a
-  spend limit passed, a broken page, a failing automation, a policy
-  problem). It logs the stop and tells its manager and the account
-  manager at once. Starting again is a release. An agent never pauses
-  another role's channel: it asks the owner of that channel.
+- **Protective action**: an action that only reduces what goes out.
+  It needs no release at any level and is never delayed: honouring an
+  unsubscribe or a do-not-contact request at once; taking down a
+  broken page or form; a **safe stop**, where the agent that owns a
+  live channel pauses its own live activity because a stop rule in
+  its pack tripped (a spend limit passed, a failing automation, a
+  policy problem). The agent logs it and tells its manager and the
+  account manager at once. Starting again is a release. An agent never
+  pauses another role's channel: it asks the owner of that channel.
 
 ## 2. Release levels
 
@@ -56,8 +63,23 @@ Set per client by a person; the default is level 1.
 
 Never automatic at any level: spend above a limit; a reply to a
 complaint, or to a medical, legal or financial question; an advert in a
-regulated sector without the client's approval on record; a change to
-consent records; a contract term or a price.
+regulated sector without the client's approval on record; adding or
+restoring a person's consent; a contract term or a price; a change of
+an internal procedure that widens a release level, a limit or a
+standing release.
+
+Three rulings where packs differed:
+
+- The client hears from the agency through the account manager only.
+  A routine status update or report goes out under a standing release
+  the account manager holds (level 2), or by a person's release.
+- A released content calendar covers the posts whose final content
+  the person saw when releasing it (level 1 and up). Posts whose
+  content is made afterwards and signed off inside the agency are
+  covered only at level 2.
+- Moving work to a freelancer spends money: it is covered at level 2
+  by a standing release that names the freelancers, the rate, the
+  monthly hour limit and the end date; otherwise a person releases it.
 
 A pack's `## Acting alone` section places every action in one of four
 columns: alone; inside a standing release; prepared for a person's
@@ -79,13 +101,33 @@ before its own sections, and the examples carry it filled in:
 - Built from: `<artifact-id>` v<n>, ...
 - Reviews: `<agent-id>`: agree | change | object, <date>
 - Sign-off: `<agent-id>`, <date>
+- Approval: `<agent-id>`, <date>
 - Client approval: <name and role>, <date>, <where the proof is>
 - Release: <who>, <date>, level <n> | standing release <name>
 ```
 
 Lines that do not apply to an artifact are left out, not left blank:
 no `Sign-off` line when `signOff` is null, no `Client approval` or
-`Release` line for an artifact that stays inside the agency.
+`Release` line for an artifact that stays inside the agency. More
+exactly:
+
+- `Status` uses only the six words above; a template lists the ones
+  that can apply to it and no other word.
+- `Built from` names artifacts the author consumes, reviews, signs or
+  wrote itself, by id. Other material (exports, call notes) is named
+  in plain words after the ids.
+- `Reviews` appears only when `org/artifacts.json` lists reviewers for
+  the artifact, and names only those agents. A reviewer who is not
+  needed for a given document is left off that document.
+- `Approval` appears only when the catalogue has an `approval` for the
+  artifact; it names that agent and is filled in when the rule holds
+  (a major strategy). The approver is not also on the `Reviews` line.
+- The `Hand-off` table of a template has a row for every consumer the
+  catalogue lists for the artifact (one row may name several roles
+  that do the same next thing).
+
+A playbook's Inputs line names the artifact id and, where it names
+what it reads, uses the section names of the producer's template.
 
 It ends with these two sections, with exactly these names:
 
