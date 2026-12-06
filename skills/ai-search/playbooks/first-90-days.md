@@ -1,6 +1,7 @@
 # Playbook: the first 90 days
 
-Verified: 2026-12-06. Trigger: audit approved. Sequence by what blocks,
+Verified: 2026-12-06. Trigger: the audit is signed off and the client has
+approved the plan. Sequence by what blocks,
 what is Firm, then what is Plausible and testable.
 
 ## Days 1 to 14: remove blockers
@@ -22,7 +23,8 @@ what is Firm, then what is Plausible and testable.
 2. Add Organization and relevant subtype markup [S36].
 3. Complete profiles and feeds ([shopping and local](../shopping-and-local.md)).
 4. Publish Arabic parity pages ([Arabic](../arabic-and-bilingual.md)).
-5. Done when each page passes the pre-release check.
+5. Done when each page passes the check before it is prepared for
+   release.
 
 ## Days 46 to 75: off-site
 

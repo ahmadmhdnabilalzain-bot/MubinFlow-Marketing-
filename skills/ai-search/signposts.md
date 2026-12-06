@@ -15,6 +15,10 @@ and last llms.txt.
 
 ## Structured data
 
+The seo-specialist pack owns schema choices and page-level markup; the
+web-developer pack builds and releases the code. This section gives the
+AI-search view only.
+
 - Google recommends JSON-LD; Google's own documentation, not
   schema.org, is definitive for Google behaviour [S37].
 - Google says no special schema.org markup is needed for generative AI
@@ -27,7 +31,7 @@ and last llms.txt.
   `OnlineStore` for a shop [S36].
 - Mark up only what is visible on the page [S37]. Mismatch is spam.
 - Done when the Rich Results Test passes and Search Console shows no
-  errors after release [S36][S37].
+  errors after the change is released [S36][S37].
 - Evidence: no first-party AI company says structured data raises
   citation odds; treat it as a clarity aid, tagged unproven for AI
   citation [judgment]. See [evidence table](evidence-table.md).
@@ -63,8 +67,9 @@ and last llms.txt.
 ## robots.txt content signals
 
 Cloudflare's Content Signals (`search`, `ai-input`, `ai-train`) express
-preferences in robots.txt; Cloudflare describes them as reservations of
-rights, and compliance is voluntary [S22]. A blank `ai-input` value means
+preferences in robots.txt; compliance is voluntary [S22]. What such a
+signal means in law is for the [compliance](../compliance/SKILL.md)
+pack and counsel, not this file. A blank `ai-input` value means
 "no preference stated", not "no preference held" [S22].
 
 Guidance for marketers, not legal advice; confirm with the regulator or

@@ -38,12 +38,17 @@ AI shopping and place answers.
 - Also claim Apple Business Connect and Bing Places for Business, the
   maps and local profiles behind Apple and Microsoft answers
   [judgment]; confirm each programme's UAE availability on its page.
-- UAE data points to keep identical across profiles [judgment]: the
+- For UAE local business data and Arabic naming, the
+  [uae-market](../uae-market/SKILL.md) pack leads. Data points to keep
+  identical across profiles [judgment]: the
   business name in Arabic and English, the trade-licence name as
   registered (the licence issuer's spelling), the emirate and area,
   phone with +971, and licensed activity.
 - Hours, phone and address must match everywhere
   ([entity signals](entity-and-brand-signals.md)).
+
+- Advertising inside assistants: platform and legal rules are in the
+  [compliance](../compliance/SKILL.md) pack.
 
 ## Output
 

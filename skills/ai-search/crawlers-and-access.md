@@ -100,5 +100,9 @@ Treat it as emerging: keep named-bot rules as well [judgment].
    whether robots.txt was fetched. A 403 or challenge on a search bot
    is a fault to fix.
 
+Crawling and copyright law, and data protection, are in the
+[compliance](../compliance/SKILL.md) pack (files on ip-and-likeness and
+data-protection).
+
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

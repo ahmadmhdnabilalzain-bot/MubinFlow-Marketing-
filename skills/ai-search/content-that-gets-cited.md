@@ -60,7 +60,7 @@ Verified: 2026-12-06. Evidence level is marked on every tactic: firm
 - Invented statistics. They fail checks and harm the brand
   [judgment].
 
-## Checking a page before release
+## Checking a page before it is prepared for release
 
 - Fetch it as text: is the answer visible without scripts? [S35]
 - Does each number carry a source and date?
