@@ -72,6 +72,7 @@ export * from "./marketing-attention-lists";
 export * from "./marketing-attention-rules";
 export * from "./marketing-entry";
 export * from "./marketing-envelope";
+export * from "./marketing-expert-decides";
 export * from "./marketing-fields";
 export * from "./marketing-fields-b2";
 export * from "./marketing-fields-b3";
