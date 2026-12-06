@@ -1,0 +1,68 @@
+# Workload and capacity planning
+
+**Trigger:** a client is proposed or expands; someone is out; a
+campaign peak (Ramadan, Eid, December gifting, summer peak); the
+load report shows a person above 80 per cent.
+
+**Inputs:** `project-plan` per client, `task-log`, time entries, calendar and
+leave, run logs, resource list with roles and rates, UAE calendar.
+
+**Output:** a capacity table for the next four to eight weeks in the
+`ops-review`, and an allocation note to the project manager.
+
+## Steps
+
+1. List real available hours per person per week: contracted hours
+   minus leave, public holidays, meetings and admin. In Ramadan use
+   the reduced hours (see uae.md). Done when every name has hours.
+2. List demand: planned hours per task from the `project-plan`,
+   scaled by the historic overrun ratio (actual divided by estimate,
+   from time entries; use 1.25 if no history [judgment]). Done when
+   every task has hours and the ratio is stated.
+3. Compute load per person: demand divided by available hours. Done
+   when each person has a weekly percentage. Target 80 per cent or
+   less; 70 per cent where urgent requests are common [judgment]
+   (see [utilisation](../frameworks/utilisation-queues.md)).
+4. Mark every cell above 80 per cent. For each: move work, shift a
+   date, add a freelancer or an agent, or accept with the reason and
+   the Managing Director's name. Done when no red cell is silent.
+5. Check skills fit: Arabic copy, video, development, medical
+   review. Done when each task has a named person who can do it.
+6. Check the constraint stage first (see
+   [theory of constraints](../frameworks/theory-of-constraints.md));
+   it gets the lowest load.
+7. Test the plan against one shock: one person out for a week, or
+   one urgent request. Done when the plan survives with a stated
+   slip.
+8. Publish the table and the decisions. Done when the project manager
+   confirms receipt.
+
+## New client test (before the proposal is signed)
+
+Ask the Managing Director for the scope; compute added hours by role
+for months 1 to 3 (onboarding is heavier). If any role would pass 80
+per cent, the proposal must include a hire, a freelancer or a later
+start date. Do not accept the account and hope.
+
+## Decision points
+
+- Agent capacity is elastic but its output waits for human review:
+  count approver hours as demand.
+- A person's load looks low but their queue is long: investigate
+  batching or interruptions.
+- Leave: approved leave is never reassigned work "just this once".
+
+## Quality gate
+
+Hours reconcile to a calendar; every red cell has an owner and a
+decision; the ratio of overrun is shown.
+
+## Failure modes
+
+- Planning at 100 per cent: no room for variability, so every delay
+  cascades.
+- Estimates never compared to actuals: build the ratio from time
+  entries.
+- Counting the part-time or shared person in two plans.
+
+**Effort:** one to two hours per cycle.
