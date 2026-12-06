@@ -1,0 +1,53 @@
+// What every port answers with: `ok: true` and its data, or `ok:
+// false` with a code from the port's closed list and a message.
+// Nothing here throws for a refusal.
+import type { z } from "zod";
+
+/** A refusal: a code from the port's own list, and a sentence. */
+export type MarketingRefusal<C extends string> = {
+  readonly ok: false;
+  readonly code: C;
+  readonly message: string;
+};
+
+/** A success carrying its data. */
+export type MarketingOk<T extends object = object> =
+  { readonly ok: true } & T;
+
+/** An answer: success with data, or a refusal. */
+export type MarketingAnswer<T extends object, C extends string> =
+  MarketingOk<T> | MarketingRefusal<C>;
+
+/** Builds a success. */
+export function marketingOk<T extends object>(data: T): MarketingOk<T>;
+/** Builds a bare success. */
+export function marketingOk(): MarketingOk<object>;
+/** Builds a success from its data. */
+export function marketingOk(data: object = {}): MarketingOk<object> {
+  return { ok: true, ...data };
+}
+
+/** Builds a refusal. */
+export function marketingRefuse<C extends string>(
+  code: C, message: string,
+): MarketingRefusal<C> {
+  return { ok: false, code, message };
+}
+
+/** Parses a record against its schema; a failure is a refusal that
+ * names the paths, never the values. */
+export function marketingParse<S extends z.ZodType, C extends string>(
+  schema: S, value: unknown, code: C,
+): MarketingOk<{ value: z.infer<S> }> | MarketingRefusal<C> {
+  const r = schema.safeParse(value);
+  if (r.success) return marketingOk({ value: r.data as z.infer<S> });
+  const paths = r.error.issues.map((i) =>
+    i.path.map(String).join(".") || "(record)");
+  return marketingRefuse(code,
+    `does not match its schema at ${paths.slice(0, 5).join(", ")}`);
+}
+
+/** A deep copy through JSON, so a caller cannot reach stored state. */
+export function marketingCopy<T>(v: T): T {
+  return structuredClone(v);
+}

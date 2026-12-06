@@ -1,0 +1,78 @@
+// Store: the records of each client. Every read and write names the
+// client. Nothing lists across clients except the operator view,
+// which says so in its name.
+import type { MarketingAction } from "@payroll/contract";
+import type { MarketingAnswer } from "./common";
+import type {
+  MarketingCollection,
+  MarketingRecordOf,
+} from "./collections";
+
+/** Why the Store refused. */
+export type MarketingStoreCode =
+  | "invalid-record" // the record fails its contract schema
+  | "client-mismatch" // the record belongs to another client
+  | "not-found" // no record under that key
+  | "exists" // the key is taken (create)
+  | "version-mismatch" // the caller's version is not the current one
+  | "duplicate-key" // a unique key is already held by another record
+  | "lease-lost" // the lease was returned, expired or retaken
+  | "transaction-failed"; // the step threw; nothing was kept
+
+/** A record with the version a caller must match to change it. */
+export type MarketingVersioned<C extends MarketingCollection> = {
+  record: MarketingRecordOf<C>;
+  version: number;
+};
+
+type R<T extends object> = Promise<MarketingAnswer<T, MarketingStoreCode>>;
+
+/** The reads and writes of one client's records. */
+export interface MarketingStoreOps {
+  /** Stores a new record; refused if its key exists. */
+  create<C extends MarketingCollection>(
+    client: string, collection: C, record: unknown,
+  ): R<{ version: number }>;
+  /** Replaces a record; the caller states the version it read. */
+  replace<C extends MarketingCollection>(
+    client: string, collection: C, record: unknown, version: number,
+  ): R<{ version: number }>;
+  /** Reads one record by key. */
+  get<C extends MarketingCollection>(
+    client: string, collection: C, key: string,
+  ): R<MarketingVersioned<C>>;
+  /** Lists a client's records of one collection, in key order. */
+  list<C extends MarketingCollection>(
+    client: string, collection: C,
+    filter?: (r: MarketingRecordOf<C>) => boolean,
+  ): R<{ records: MarketingVersioned<C>[] }>;
+  /** Removes a record; the caller states the version it read. */
+  remove(
+    client: string, collection: MarketingCollection, key: string,
+    version: number,
+  ): R<object>;
+  /** Takes up to `limit` actions due at or before `now`, each marked
+   * leased until `until`, never the same action to two callers. */
+  leaseDue(client: string, query: {
+    now: string; until: string; limit: number;
+  }): R<{ leased: { action: MarketingAction; version: number }[] }>;
+  /** Returns a lease, for the caller that holds this version. */
+  returnLease(
+    client: string, actionId: string, version: number,
+  ): R<{ version: number }>;
+  /** Returns every lease that ended at or before `now`. */
+  expireLeases(client: string, now: string): R<{ expired: string[] }>;
+}
+
+/** The Store: its operations, transactions and the operator view. */
+export interface MarketingStore extends MarketingStoreOps {
+  /** Runs `step` on one client's records; all or nothing. A refusal
+   * or a throw from `step` leaves nothing behind. */
+  transaction<T extends object>(
+    client: string,
+    step: (tx: MarketingStoreOps) => Promise<
+      MarketingAnswer<T, string>>,
+  ): Promise<MarketingAnswer<T, string>>;
+  /** The operator's view across clients: the ids that hold records. */
+  operatorViewClientIds(): R<{ clients: string[] }>;
+}

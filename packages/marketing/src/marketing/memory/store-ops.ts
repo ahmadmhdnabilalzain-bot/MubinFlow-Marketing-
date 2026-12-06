@@ -1,0 +1,172 @@
+// The Store's operations over one client's data: shared by the plain
+// store and by a transaction, which runs them on a copy.
+import type { MarketingAction } from "@payroll/contract";
+import {
+  MARKETING_COLLECTIONS, marketingCopy, marketingOk, marketingRefuse,
+  type MarketingCollection, type MarketingStoreCode,
+  type MarketingStoreOps,
+} from "../ports";
+
+/** One stored record and the version a caller must match. */
+export type MarketingStoreEntry = { version: number; record: unknown };
+/** One client's records: collection, then key. */
+export type MarketingClientData = Map<string, Map<string, MarketingStoreEntry>>;
+
+type Def = { schema: { safeParse(v: unknown): any };
+  key(r: any): string };
+const defOf = (c: MarketingCollection): Def => MARKETING_COLLECTIONS[c];
+const no = (c: MarketingStoreCode, m: string) => marketingRefuse(c, m);
+
+function table(data: MarketingClientData, c: string) {
+  let t = data.get(c);
+  if (!t) data.set(c, t = new Map());
+  return t;
+}
+
+/** Whether a unique key of the record is held by another record. */
+function taken(data: MarketingClientData, c: string, key: string, r: any) {
+  const others = [...(data.get(c) ?? [])].filter(([k]) => k !== key)
+    .map(([, e]) => e.record as any);
+  if (c === "action") {
+    return others.some((o) => o.idempotencyKey === r.idempotencyKey);
+  }
+  if (c === "media-job") {
+    return others.some((o) => o.piece === r.piece
+      && o.stepId === r.stepId && o.attempt === r.attempt);
+  }
+  return false;
+}
+
+type Checked = { key: string; record: unknown };
+function check(client: string, c: MarketingCollection, value: unknown):
+Checked | ReturnType<typeof no> {
+  const def = defOf(c);
+  if (!def) return no("invalid-record", `no collection ${String(c)}`);
+  const r = def.schema.safeParse(value);
+  if (!r.success) {
+    const at = r.error.issues.map((i: any) => i.path.join(".") || "(record)");
+    return no("invalid-record", `fails its schema at ${at.slice(0, 5)}`);
+  }
+  const own = (r.data as { client?: string }).client;
+  if (own !== undefined && own !== client) {
+    return no("client-mismatch", "the record belongs to another client");
+  }
+  return { key: def.key(r.data), record: r.data };
+}
+
+/** Builds the operations over `data(client)`; `only` limits them to
+ * one client (a transaction). */
+export function marketingStoreOps(
+  data: (client: string) => MarketingClientData, only?: string,
+): MarketingStoreOps {
+  const guard = (client: string) => only !== undefined && only !== client
+    ? no("client-mismatch", "a transaction holds one client") : null;
+  const put = (client: string, c: MarketingCollection, value: unknown,
+    version: number | null) => {
+    const bad = guard(client); if (bad) return bad;
+    const k = check(client, c, value); if ("ok" in k) return k;
+    const d = data(client), t = table(d, c), at = t.get(k.key);
+    if (version === null && at) return no("exists", "the key is taken");
+    if (version !== null && !at) return no("not-found", "no such record");
+    if (version !== null && at!.version !== version) {
+      return no("version-mismatch", "the record has changed");
+    }
+    if (taken(d, c, k.key, k.record)) {
+      return no("duplicate-key", "a unique key is already held");
+    }
+    const next = (at?.version ?? 0) + 1;
+    t.set(k.key, { version: next, record: marketingCopy(k.record) });
+    return marketingOk({ version: next });
+  };
+  return {
+    create: async (client, c, r) => put(client, c, r, null),
+    replace: async (client, c, r, v) => put(client, c, r, v),
+    get: async (client, c, key) => {
+      const bad = guard(client); if (bad) return bad;
+      const e = data(client).get(c)?.get(key);
+      return e ? marketingOk({ record: marketingCopy(e.record) as never,
+        version: e.version }) : no("not-found", "no such record");
+    },
+    list: async (client, c, filter) => {
+      const bad = guard(client); if (bad) return bad;
+      const rows = [...(data(client).get(c) ?? [])]
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+        .map(([, e]) => ({ record: marketingCopy(e.record) as never,
+          version: e.version }))
+        .filter((x) => !filter || filter(x.record));
+      return marketingOk({ records: rows });
+    },
+    remove: async (client, c, key, v) => {
+      const bad = guard(client); if (bad) return bad;
+      const t = data(client).get(c), e = t?.get(key);
+      if (!t || !e) return no("not-found", "no such record");
+      if (e.version !== v) return no("version-mismatch", "has changed");
+      t.delete(key);
+      return marketingOk();
+    },
+    ...leaseOps(data, guard),
+  };
+}
+
+type Lease = Pick<MarketingStoreOps,
+  "leaseDue" | "returnLease" | "expireLeases">;
+
+function actions(d: MarketingClientData) {
+  return [...(d.get("action") ?? [])].map(([, e]) => e);
+}
+
+function leaseOps(
+  data: (client: string) => MarketingClientData,
+  guard: (client: string) => ReturnType<typeof no> | null,
+): Lease {
+  const set = (e: MarketingStoreEntry, a: MarketingAction) => {
+    e.record = a; e.version += 1;
+  };
+  const free = (a: MarketingAction): MarketingAction => {
+    const { leaseUntil: _gone, ...rest } = a;
+    return { ...rest, state: "stored" };
+  };
+  return {
+    leaseDue: async (client, q) => {
+      const bad = guard(client); if (bad) return bad;
+      if (!Number.isInteger(q.limit) || q.limit < 1) {
+        return no("invalid-record", "limit is a whole number above zero");
+      }
+      const due = actions(data(client)).filter((e) => {
+        const a = e.record as MarketingAction;
+        return (a.state === "stored" && a.dueAt <= q.now)
+          || (a.state === "leased" && (a.leaseUntil ?? "") <= q.now);
+      }).sort((x, y) => (x.record as MarketingAction).dueAt
+        .localeCompare((y.record as MarketingAction).dueAt))
+        .slice(0, q.limit);
+      const leased = due.map((e) => {
+        set(e, { ...(e.record as MarketingAction), state: "leased",
+          leaseUntil: q.until });
+        return { action: marketingCopy(e.record as MarketingAction),
+          version: e.version };
+      });
+      return marketingOk({ leased });
+    },
+    returnLease: async (client, id, version) => {
+      const bad = guard(client); if (bad) return bad;
+      const e = data(client).get("action")?.get(id);
+      const a = e?.record as MarketingAction | undefined;
+      if (!e || !a || a.state !== "leased" || e.version !== version) {
+        return no("lease-lost", "the lease is not held at this version");
+      }
+      set(e, free(a));
+      return marketingOk({ version: e.version });
+    },
+    expireLeases: async (client, now) => {
+      const bad = guard(client); if (bad) return bad;
+      const gone: string[] = [];
+      for (const e of actions(data(client))) {
+        const a = e.record as MarketingAction;
+        if (a.state === "leased" && (a.leaseUntil ?? "") <= now) {
+          set(e, free(a)); gone.push(a.id);
+        }
+      }
+      return marketingOk({ expired: gone });
+    },
+  };
+}
