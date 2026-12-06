@@ -68,40 +68,44 @@ def bump_nodes(nt, bsdf, strength, scale):
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
 
+def _noise(nt, scale, w=None):
+    n = nt.nodes.new("ShaderNodeTexNoise")
+    if w is not None:
+        n.noise_dimensions = "4D"
+        n.inputs["W"].default_value = w
+    n.inputs["Scale"].default_value = scale
+    n.inputs["Detail"].default_value = 5
+    n.inputs["Roughness"].default_value = 0.6
+    pos = nt.nodes.new("ShaderNodeNewGeometry")
+    nt.links.new(pos.outputs["Position"], n.inputs["Vector"])
+    return n
+
+
+def _spread(nt, fac, gain, offset):
+    """fac * gain + offset, clamped."""
+    m = nt.nodes.new("ShaderNodeMath")
+    m.operation = "MULTIPLY_ADD"
+    m.use_clamp = True
+    nt.links.new(fac, m.inputs[0])
+    m.inputs[1].default_value = gain
+    m.inputs[2].default_value = offset
+    return m
+
+
 def variation_nodes(nt, bsdf, mat, base_rgb, rough):
     """Roughness and colour that vary across the surface, in cm."""
-    pos = nt.nodes.new("ShaderNodeNewGeometry")
     rv, cv = mat.get("roughnessVariation", 0), mat.get("colorVariation", 0)
-    vs = mat.get("variationScale", 6)
+    scale = 1.0 / mat.get("variationScale", 6)
     if rv > 0:
-        n = nt.nodes.new("ShaderNodeTexNoise")
-        n.inputs["Scale"].default_value = 1.0 / vs
-        n.inputs["Detail"].default_value = 5
-        n.inputs["Roughness"].default_value = 0.6
-        m = nt.nodes.new("ShaderNodeMath")
-        m.operation = "MULTIPLY_ADD"
-        m.use_clamp = True
-        nt.links.new(pos.outputs["Position"], n.inputs["Vector"])
-        nt.links.new(n.outputs["Fac"], m.inputs[0])
-        m.inputs[1].default_value = 3.2 * rv * rough
-        m.inputs[2].default_value = rough - 1.6 * rv * rough
+        m = _spread(nt, _noise(nt, scale).outputs["Fac"],
+                    3.2 * rv * rough, rough - 1.6 * rv * rough)
         nt.links.new(m.outputs[0], bsdf.inputs["Roughness"])
     if cv > 0:
-        n = nt.nodes.new("ShaderNodeTexNoise")
-        n.inputs["Scale"].default_value = 1.0 / vs
-        n.inputs["Detail"].default_value = 5
-        n.noise_dimensions = "4D"
-        n.inputs["W"].default_value = 3.7
+        m = _spread(nt, _noise(nt, scale, 3.7).outputs["Fac"], 3.2 * cv,
+                    1.0 - 1.6 * cv)
         mx = nt.nodes.new("ShaderNodeMix")
-        mx.data_type = "RGBA"
-        mx.blend_type = "MULTIPLY"
+        mx.data_type, mx.blend_type = "RGBA", "MULTIPLY"
         mx.inputs[0].default_value = 1.0
-        m = nt.nodes.new("ShaderNodeMath")
-        m.operation = "MULTIPLY_ADD"
-        nt.links.new(pos.outputs["Position"], n.inputs["Vector"])
-        nt.links.new(n.outputs["Fac"], m.inputs[0])
-        m.inputs[1].default_value = 3.2 * cv
-        m.inputs[2].default_value = 1.0 - 1.6 * cv
         nt.links.new(m.outputs[0], mx.inputs[7])
         mx.inputs[6].default_value = base_rgb
         nt.links.new(mx.outputs[2], bsdf.inputs["Base Color"])

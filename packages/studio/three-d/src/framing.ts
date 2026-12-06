@@ -20,9 +20,9 @@ export function boundPoints(shot: Shot, id: string): V3[] {
   if (o.pour) {
     // A heap grows under the source: a low disc about its foot.
     const y = shot.surface?.y ?? 0, s = o.pour.source;
-    return Array.from({ length: 16 }, (_, i): V3[] => [[s[0] + 6.5 *
-      Math.cos(i * Math.PI / 8), y, s[2] + 6.5 * Math.sin(i * Math.PI / 8)],
-    [s[0] + 4 * Math.cos(i * Math.PI / 8), y + 4, s[2] + 4 *
+    return Array.from({ length: 16 }, (_, i): V3[] => [[s[0] + 9 *
+      Math.cos(i * Math.PI / 8), y, s[2] + 9 * Math.sin(i * Math.PI / 8)],
+    [s[0] + 6 * Math.cos(i * Math.PI / 8), y + 4, s[2] + 6 *
       Math.sin(i * Math.PI / 8)]]).flat();
   }
   const ring = (r: number, ys: number[]): V3[] => ys.flatMap((y) =>

@@ -52,14 +52,15 @@ export const blenderRenderer: ShotRenderer = {
       `${o.from ?? 1}:${o.to ?? c.frames}`, "--step", String(o.step ?? 1)];
     if (o.samples) args.push("--samples", String(o.samples));
     // A pour is simulated once, in Rapier, and Blender draws the result.
+    const t0 = Date.now();
     const poured = c.instances.some((i) => i.spawn !== undefined);
     const given = o.tracks ?? (poured ? await simulateRapier(c) : undefined);
+    const preSim = poured && !o.tracks ? (Date.now() - t0) / 1000 : 0;
     if (given) {
       const tf = path.join(o.outDir, "tracks-in.json");
       writeFileSync(tf, JSON.stringify(given));
       args.push("--tracks", tf);
     }
-    const t0 = Date.now();
     await run(py, args);
     const timing = JSON.parse(readFileSync(
       path.join(o.outDir, "timing.json"), "utf8"));
@@ -70,6 +71,6 @@ export const blenderRenderer: ShotRenderer = {
       secondsPerFrame: timing.frames.map((f: [number, number]) => f[1]),
       tracks: JSON.parse(readFileSync(
         path.join(o.outDir, "trajectory.json"), "utf8")),
-      simSeconds: timing.simSeconds };
+      simSeconds: preSim || timing.simSeconds };
   },
 };

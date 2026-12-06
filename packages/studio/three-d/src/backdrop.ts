@@ -16,32 +16,39 @@ const mix = (a: number[], b: number[], t: number) =>
   a.map((v, i) => v + (b[i]! - v) * t);
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
+interface Row { z: number; y: number; nz: number; ny: number }
+
+/** Profile of a sweep: floor, a quarter-round curve, then a wall. */
+function sweepProfile(o: { y: number; radius: number; back: number;
+  height: number; floor?: boolean }): Row[] {
+  const prof: Row[] = [];
+  const cz = -o.back + o.radius;
+  if (o.floor !== false) prof.push({ z: 260, y: o.y, nz: 0, ny: 1 });
+  for (let k = 0; k <= 16; k++) {
+    const a = (k / 16) * Math.PI / 2;
+    prof.push({ z: cz - o.radius * Math.sin(a), y: o.y + o.radius
+      - o.radius * Math.cos(a), nz: Math.sin(a), ny: Math.cos(a) });
+  }
+  prof.push({ z: -o.back, y: o.y + o.radius + o.height, nz: 1, ny: 0 });
+  return prof;
+}
+
+/** Colour at a height, from stops given along the sweep's height. */
+function gradient(stops: [number, string][], t: number): number[] {
+  const s = stops.map(([at, c]) => ({ at, c: hexRgb(c) }));
+  let i = 0;
+  while (i < s.length - 2 && t > s[i + 1]!.at) i++;
+  const a = s[i]!, c = s[i + 1]!;
+  return mix(a.c, c.c, smooth(Math.min(1, Math.max(0,
+    (t - a.at) / (c.at - a.at)))));
+}
+
 /** Floor, a quarter-round curve, then a wall; colours graded along it. */
 export function curvedBackdrop(o: {
   y: number; radius: number; back: number; height: number; width: number;
   stops: [number, string][]; floor?: boolean;
 }): Mesh {
-  const prof: { z: number; y: number; nz: number; ny: number; s: number }[] =
-    [];
-  const near = 260;
-  const cz = -o.back + o.radius;
-  if (o.floor !== false) prof.push({ z: near, y: o.y, nz: 0, ny: 1, s: 0 });
-  for (let k = 0; k <= 16; k++) {
-    const a = (k / 16) * Math.PI / 2;
-    prof.push({ z: cz - o.radius * Math.sin(a), y: o.y + o.radius
-      - o.radius * Math.cos(a), nz: Math.sin(a), ny: Math.cos(a), s: 0 });
-  }
-  prof.push({ z: -o.back, y: o.y + o.radius + o.height, nz: 1, ny: 0, s: 0 });
-  const total = prof.length;
-  const stops = o.stops.map(([at, c]) => ({ at, c: hexRgb(c) }));
-  const colour = (y: number) => {
-    const t = ((y - o.y) / (o.radius + o.height)) ** 0.55;
-    let i = 0;
-    while (i < stops.length - 2 && t > stops[i + 1]!.at) i++;
-    const a = stops[i]!, b = stops[i + 1]!;
-    return mix(a.c, b.c, smooth(Math.min(1, Math.max(0,
-      (t - a.at) / (b.at - a.at)))));
-  };
+  const prof = sweepProfile(o);
   const m: Mesh = { positions: [], normals: [], uvs: [], indices: [],
     groups: [], colors: [] };
   const w = o.width / 2;
@@ -49,11 +56,12 @@ export function curvedBackdrop(o: {
     m.positions.push(x, p.y, p.z);
     m.normals.push(0, p.ny, p.nz);
     m.uvs.push(x / 100, p.z / 100);
-    m.colors!.push(...colour(p.y));
+    const t = ((p.y - o.y) / (o.radius + o.height)) ** 0.55;
+    m.colors!.push(...gradient(o.stops, t));
   }
-  for (let i = 0; i + 1 < total; i++) {
-    const a = i * 2, b = a + 2;
-    m.indices.push(a, a + 1, b, a + 1, b + 1, b);
+  for (let i = 0; i + 1 < prof.length; i++) {
+    const a = i * 2, c = a + 2;
+    m.indices.push(a, a + 1, c, a + 1, c + 1, c);
   }
   m.groups.push({ start: 0, count: m.indices.length, part: 0 });
   return m;

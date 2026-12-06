@@ -18,9 +18,10 @@ const panel = (id: string, image: string, pos: [number, number, number],
   physics: { mode: "none" },
 } as never);
 
-const render = (q: Quality, exposure = 0) => ({ samples: q.samples,
-  shutter: 0.5, motionBlurSamples: q.motionBlurSamples, denoise: true,
-  transparent: false, exposure });
+const render = (q: Quality, exposure = 0, radius = 2) => ({
+  samples: q.samples, shutter: 0.5, motionBlurSamples: q.motionBlurSamples,
+  denoise: true, transparent: false, exposure,
+  contactShadow: { radius, strength: 0.85, samples: 16 } });
 
 /** One panel turning slowly under a moving light over a dark floor. */
 export function panelTurnShot(size: Size = FULL, q: Quality = Q): ShotInput {
@@ -35,7 +36,7 @@ export function panelTurnShot(size: Size = FULL, q: Quality = Q): ShotInput {
     lighting: { rig: "darkEdge", target: [0, 8, 0], scale: 1.1,
       intensity: 0.8 },
     lights: [{ kind: "area", position: [-42, 24, 30], target: [0, 8, 0],
-      intensity: 2.6, size: 9, sizeY: 48, color: "#fff4e6",
+      intensity: 0.45, size: 6, sizeY: 60, color: "#fff4e6",
       sweep: { to: [42, 24, 30], from: 0.1, easing: [0.4, 0, 0.2, 1] } }],
     environment: { kind: "color", color: "#07080b", intensity: 0.6 },
     camera: { position: [0, 11, 44], lookAt: [0, 8, 0], fov: 26,
@@ -59,16 +60,16 @@ export function panelDepthShot(size: Size = FULL, q: Quality = Q): ShotInput {
     set: { kind: "void", floor: "#08090c", horizon: "#232c3c",
       horizonHeight: 12, backDistance: 220 },
     lighting: { rig: "top", target: [4, 8, -12], scale: 1.4,
-      intensity: 0.9 },
+      intensity: 0.75 },
     lights: [],
     environment: { kind: "color", color: "#090a0e", intensity: 0.7 },
-    camera: { position: [-6, 13, 52], lookAt: [4, 8, -14], fov: 30,
+    camera: { position: [-6, 24, 50], lookAt: [4, 8, -14], fov: 30,
       frame: { subjects: ["near", "mid", "far"], fill: 0.86,
         safe: { top: 0.2, right: 0.06, bottom: 0.16, left: 0.06 } },
       focusPull: { keys: [{ at: 0.3, focus: "near" }, { at: 1.4,
         focus: "near" }, { at: 2.4, focus: "mid" }, { at: 3.3,
         focus: "far" }], easing: [0.5, 0, 0.15, 1] },
-      push: { toPosition: [-3, 12, 48], easing: "ease" },
+      push: { toPosition: [-3, 21, 46], easing: "ease" },
       dof: { focus: [-8, 8.1, 8], aperture: 1.1 } },
     simulation: { gravity: -981, substeps: 4, seed: 1, settleCheck: false },
     render: render(q, 0),
@@ -95,17 +96,17 @@ export function heapShot(size: Size = FULL, beans = 700,
     }],
     surface: { material: { baseColor: "#8a7660", roughness: 0.85,
       colorJitter: 0 }, friction: 0.9, restitution: 0.2 } as never,
-    set: { kind: "seamless", color: "#b79a74", colorTop: "#2b1f15",
+    set: { kind: "seamless", color: "#5f7873", colorTop: "#0b1110",
       radius: 30, backDistance: 40, height: 40, roughness: 0.6 },
     lighting: { rig: "softbox", target: [0, 3, 0], scale: 0.9,
       intensity: 0.8 },
     lights: [],
     environment: { kind: "studio", color: "#15171a", intensity: 0.4 },
     camera: { position: [0, 14, 30], lookAt: [0, 3, 0], fov: 30,
-      frame: { subjects: ["bean"], fill: 0.8 },
+      frame: { subjects: ["bean"], fill: 0.92 },
       dof: { focus: [0, 2.5, 0], aperture: 0.14 } },
     simulation: { gravity: -500, substeps: 16, seed: 1, settleCheck: true },
-    render: render(q, -0.3),
+    render: render(q, -0.3, 1.2),
   };
 }
 

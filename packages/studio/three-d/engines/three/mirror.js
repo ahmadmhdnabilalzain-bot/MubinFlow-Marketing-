@@ -11,19 +11,20 @@ const SHADER = {
       gl_Position = projectionMatrix * modelViewMatrix *
         vec4(position,1.0); }`,
   fragmentShader: `uniform sampler2D tMirror; uniform vec3 base;
-    uniform float strength; uniform float blur; varying vec4 vUv;
+    uniform float strength; uniform float blur; uniform float rot;
+    varying vec4 vUv;
     varying vec3 vWorld;
     void main(){
       vec3 v = normalize(cameraPosition - vWorld);
       float f = 0.04 + 0.96 * pow(1.0 - clamp(v.y, 0.0, 1.0), 5.0);
       vec3 acc = vec3(0.0);
-      for (int i = 0; i < 12; i++) {
-        float a = float(i) * 2.399963;
-        float r = blur * sqrt((float(i) + 0.5) / 12.0);
+      for (int i = 0; i < 16; i++) {
+        float a = float(i) * 2.399963 + rot;
+        float r = blur * sqrt((float(i) + 0.5) / 16.0);
         vec4 q = vUv + vec4(cos(a), sin(a), 0.0, 0.0) * r * vUv.w;
         acc += texture2DProj(tMirror, q).rgb;
       }
-      gl_FragColor = vec4(base + acc / 12.0 * f * strength, 1.0);
+      gl_FragColor = vec4(base + acc / 16.0 * f * strength, 1.0);
     }`,
 };
 
@@ -36,7 +37,7 @@ export function makeMirror(ground, m, W, H) {
     uniforms: { textureMatrix: { value: textureMatrix },
       tMirror: { value: rt.texture },
       base: { value: new THREE.Color(m.baseColor).multiplyScalar(0.08) },
-      strength: { value: m.mirror }, blur: { value: 0.004
+      strength: { value: m.mirror }, rot: { value: 0 }, blur: { value: 0.004
         + 0.05 * m.roughness } },
   });
   const cam = new THREE.PerspectiveCamera();
@@ -44,7 +45,8 @@ export function makeMirror(ground, m, W, H) {
   const gp = new THREE.Vector3(), cp = new THREE.Vector3();
   const look = new THREE.Vector3(), view = new THREE.Vector3();
   return {
-    update(renderer, scene, camera) {
+    update(renderer, scene, camera, seed = 0) {
+      ground.material.uniforms.rot.value = seed * 6.2831853;
       ground.updateMatrixWorld();
       camera.updateMatrixWorld();
       gp.setFromMatrixPosition(ground.matrixWorld);

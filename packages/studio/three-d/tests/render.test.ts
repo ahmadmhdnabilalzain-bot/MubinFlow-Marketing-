@@ -54,7 +54,13 @@ function suite(r: ShotRenderer, samples: number) {
   });
 
   it("anti-aliases edges against a one-sample render", async () => {
-    const shot = packShot({ width: 360, height: 640, seconds: 1 });
+    // No lens blur or motion blur: only the sampling softens the edges.
+    const shot = packShot({ width: 360, height: 640, seconds: 1 }) as any;
+    delete shot.camera.dof;
+    shot.render = { ...shot.render, shutter: 0 };
+    // A plain white can on a dark floor: clean edges to measure.
+    shot.set = { kind: "tabletop", material: "paper", color: "#050505" };
+    delete shot.objects[0].material.texture;
     const o = opt({ from: 8, to: 8 });
     const good = await r.render(shot, o);
     const rough = await r.render({ ...shot, render: { ...(shot as any).render,

@@ -64,7 +64,7 @@ function addLight(l, scene) {
     L.shadow.camera.right = L.shadow.camera.top = 40;
   } else {
     L = new THREE.SpotLight(col(l.color), l.intensity * Math.PI * d * d,
-      0, 0.9, 1, 2);
+      0, 0.9, 0.4, 2);
   }
   L.castShadow = l.castShadow;
   L.shadow.mapSize.set(2048, 2048);

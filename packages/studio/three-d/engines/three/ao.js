@@ -93,7 +93,9 @@ export function makeAO(W, H, cfg) {
   };
 }
 
-/** Makes a physical material read the occlusion map for its indirect light. */
+/** Makes a physical material read the occlusion map for its indirect
+ * light. Flat glass also loses the direct clear-coat highlight: a point
+ * light there is a dot that jittering turns into a chain of dots. */
 export function hookAO(material, hook) {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.aoScreen = hook.map;
@@ -106,7 +108,18 @@ export function hookAO(material, hook) {
           aoK);
         reflectedLight.indirectDiffuse *= ao2;
         reflectedLight.directDiffuse *= mix(1.0, ao2, 0.4);
-        reflectedLight.indirectSpecular *= mix(1.0, ao2, 0.6); }`);
+        reflectedLight.indirectSpecular *= mix(1.0, ao2, 0.6); }
+      ${material.userData.flatGlass ? "clearcoatSpecularDirect = vec3(0.0); reflectedLight.directSpecular"
+        + " = vec3(0.0);"
+        : ""}`);
   };
   material.needsUpdate = true;
+}
+
+/** A hook that does nothing, for shots without contact shadow. */
+export function neutralHook() {
+  const t = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+  t.needsUpdate = true;
+  return { map: { value: t }, res: { value: new THREE.Vector2(1, 1) },
+    k: { value: 0 } };
 }

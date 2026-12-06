@@ -82,7 +82,10 @@ export function material(m, opts = {}) {
     color: opts.white ? 0xffffff : col(m.baseColor),
     roughness: Math.min(1, m.roughness / (1 - rv / 2)),
     metalness: m.metallic,
-    clearcoat: m.clearcoat, clearcoatRoughness: m.clearcoatRoughness,
+    clearcoat: m.clearcoat,
+    // A point light on a perfect coat is a hot dot that turns into a
+    // bright disc when out of focus; area lights would not do that.
+    clearcoatRoughness: Math.max(0.1, m.clearcoatRoughness),
   });
   if (cv > 0 && !opts.white) p.color.multiplyScalar(1 / (1 - cv / 2));
   if (m.bumpStrength > 0) {
@@ -102,6 +105,7 @@ export async function partMaterial(part, ctx) {
   const m = part.material;
   const p = material(m, { noise: ctx.noise, repeat: 8, seed: ctx.seed,
     tile: 2 });
+  p.userData.flatGlass = m.clearcoat >= 0.9;
   if (part.texture) {
     const t = await ctx.loader.loadAsync(ctx.texBase + part.texture);
     t.colorSpace = THREE.SRGBColorSpace;

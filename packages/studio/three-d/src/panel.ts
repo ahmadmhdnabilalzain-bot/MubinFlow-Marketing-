@@ -23,28 +23,37 @@ function outline(w: number, h: number, r: number, inset: number) {
   return pts;
 }
 
+type Prof = [number, number, number, number][];
+
+/** Cross-section of the rim, front edge to back edge: inset from the
+ * outline, z, outward share of the normal, z share of the normal. */
+function rimProfile(b: number, z: number): Prof {
+  const prof: Prof = [[b, z, 0, 1]];
+  for (let k = 1; k <= 5; k++) {
+    const a = (k / 5) * Math.PI / 2;
+    prof.push([b - b * Math.sin(a), z - b + b * Math.cos(a), Math.sin(a),
+      Math.cos(a)]);
+  }
+  for (let k = 0; k <= 5; k++) {
+    const a = Math.PI / 2 - (k / 5) * Math.PI / 2;
+    prof.push([b - b * Math.sin(a), -z + b - b * Math.cos(a), Math.sin(a),
+      -Math.cos(a)]);
+  }
+  return prof;
+}
+
 export function panelMesh(m: PanelModel): Mesh {
   const mesh: Mesh = { positions: [], normals: [], uvs: [], indices: [],
     groups: [] };
   const b = Math.min(m.bevel, m.depth / 2 - 1e-3, m.corner * 0.9 || 1);
   const z = m.depth / 2;
-  // inset, z, outward normal share, z normal, part
-  const prof: [number, number, number, number, number][] = [];
-  prof.push([b, z, 0, 1, 0]);
-  for (let k = 1; k <= 5; k++) {
-    const a = (k / 5) * Math.PI / 2;
-    prof.push([b - b * Math.sin(a), z - b + b * Math.cos(a), Math.sin(a),
-      Math.cos(a), 1]);
-  }
-  for (let k = 0; k <= 5; k++) {
-    const a = Math.PI / 2 - (k / 5) * Math.PI / 2;
-    prof.push([b - b * Math.sin(a), -z + b - b * Math.cos(a), Math.sin(a),
-      -Math.cos(a), 1]);
-  }
-  // Centre of the front face for a fan.
-  mesh.positions.push(0, 0, z);
-  mesh.normals.push(0, 0, 1);
-  mesh.uvs.push(0.5, 0.5);
+  const prof = rimProfile(b, z);
+  const centre = (zz: number, nz: number) => {
+    mesh.positions.push(0, 0, zz);
+    mesh.normals.push(0, 0, nz);
+    mesh.uvs.push(0.5, 0.5);
+  };
+  centre(z, 1);
   const count = outline(m.width, m.height, m.corner, 0).length;
   const fw = m.width - 2 * b, fh = m.height - 2 * b;
   for (const [inn, zz, no, nz] of prof) {
@@ -55,33 +64,35 @@ export function panelMesh(m: PanelModel): Mesh {
       mesh.uvs.push(0.5 + p.x / fw, 0.5 + p.y / fh);
     }
   }
-  const idx = [[], []] as number[][];
-  for (let i = 0; i < count; i++) {
-    const j = (i + 1) % count;
-    idx[0]!.push(0, 1 + i, 1 + j);
-  }
-  for (let r = 0; r + 1 < prof.length; r++) {
-    const part = 1;
-    for (let i = 0; i < count; i++) {
-      const j = (i + 1) % count;
-      const a = 1 + r * count + i, c = 1 + (r + 1) * count + i;
-      idx[part]!.push(a, c, 1 + r * count + j, 1 + r * count + j, c,
-        1 + (r + 1) * count + j);
-    }
-  }
-  const back = 1 + (prof.length - 1) * count;
-  mesh.positions.push(0, 0, -z);
-  mesh.normals.push(0, 0, -1);
-  mesh.uvs.push(0.5, 0.5);
-  const bc = back + count;
-  for (let i = 0; i < count; i++) idx[1]!.push(bc, back + (i + 1) % count,
-    back + i);
+  centre(-z, -1);
+  const idx = panelIndices(prof.length, count);
   for (const part of [0, 1]) {
     mesh.groups.push({ start: mesh.indices.length, count: idx[part]!.length,
       part });
     mesh.indices.push(...idx[part]!);
   }
   return mesh;
+}
+
+/** Triangles: [0] the picture face (a fan), [1] rim and back. */
+function panelIndices(rows: number, count: number): number[][] {
+  const idx: number[][] = [[], []];
+  for (let i = 0; i < count; i++) {
+    idx[0]!.push(0, 1 + i, 1 + (i + 1) % count);
+  }
+  for (let r = 0; r + 1 < rows; r++) {
+    for (let i = 0; i < count; i++) {
+      const j = (i + 1) % count;
+      const a = 1 + r * count + i, c = 1 + (r + 1) * count + i;
+      idx[1]!.push(a, c, 1 + r * count + j, 1 + r * count + j, c,
+        1 + (r + 1) * count + j);
+    }
+  }
+  const back = 1 + (rows - 1) * count, bc = back + count;
+  for (let i = 0; i < count; i++) {
+    idx[1]!.push(bc, back + (i + 1) % count, back + i);
+  }
+  return idx;
 }
 
 /** Material presets: body (rim and back) and the picture face. */
