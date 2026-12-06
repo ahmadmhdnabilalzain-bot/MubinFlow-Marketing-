@@ -2,7 +2,7 @@
 // product. Money charged to a client is `Money` (AED); a provider's
 // cost is `MarketingUsdMicros`; a secret is never held, only a ref.
 import { z } from "zod";
-import { Id, IsoDate, Money, text } from "./primitives";
+import { Id, IsoDate, Money, Timestamp, text } from "./primitives";
 
 /** The twelve kinds of content a client may tick. */
 export const MarketingContentKind = z.enum([
@@ -126,14 +126,29 @@ export type MarketingMediaStep = z.infer<typeof MarketingMediaStep>;
 export const MarketingStepId = z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/);
 
 /** The operator's own release of one more attempt or a cost past the
- * ceiling: signed by an operator, naming the piece and the step. */
+ * ceiling: signed by an operator, naming the piece and the step. When
+ * it says when it was made (`at`) and is withdrawn, the withdrawal is
+ * no earlier; a withdrawn release must say when it was made. */
 export const MarketingOperatorRelease = z.strictObject({
   release: Id,
   signedBy: MarketingSigner,
   piece: Id,
   step: MarketingStepId,
-}).refine((r) => r.signedBy.role === "operator", {
-  message: "an operator signs it", path: ["signedBy", "role"],
+  at: Timestamp.optional(),
+  withdrawnAt: Timestamp.optional(),
+}).superRefine((r, ctx) => {
+  if (r.signedBy.role !== "operator") {
+    ctx.addIssue({ code: "custom", path: ["signedBy", "role"],
+      message: "an operator signs it" });
+  }
+  if (r.withdrawnAt && !r.at) {
+    ctx.addIssue({ code: "custom", path: ["at"],
+      message: "a withdrawn release says when it was made" });
+  } else if (r.withdrawnAt && r.at
+    && Date.parse(r.withdrawnAt) < Date.parse(r.at)) {
+    ctx.addIssue({ code: "custom", path: ["withdrawnAt"],
+      message: "withdrawn after it was made" });
+  }
 });
 export type MarketingOperatorRelease =
   z.infer<typeof MarketingOperatorRelease>;

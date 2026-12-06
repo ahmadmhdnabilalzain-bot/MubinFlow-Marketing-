@@ -86,8 +86,11 @@ Compression turns down the loud parts so quiet parts can be heard.
 ## Mono and phone speakers
 
 - Most phone playback is mono or near-mono and thin below 200 Hz.
-  Compare input 8 (loudness of the mono sum) with the stereo loudness;
-  a drop of more than 3 LU means phase trouble (out-of-phase pairs).
+  Fold down as M = (L + R) / 2, play M on both channels, measure it and
+  the stereo mix alike, and subtract (input 8). Uncorrelated or
+  identical channels give 0 LU; a drop of more than 3 LU means phase
+  trouble (out-of-phase pairs). A one-channel M reads 3 LU lower
+  whatever the mix, so it cannot be compared.
   [judgment] Without input 8 write `not checked: mono sum`.
 - Put voice and anything essential at the centre; wide music is fine
   but check the mono sum.

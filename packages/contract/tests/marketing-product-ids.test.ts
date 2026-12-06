@@ -66,9 +66,20 @@ describe("exchange rate", () => {
 describe("operator release", () => {
   const rel = { release: "00000000-0000-4000-8000-000000000013",
     signedBy: { userId: "u1", name: "Olu", role: "operator" },
-    piece: "00000000-0000-4000-8000-000000000003", step: "shot-1" };
+    piece: "00000000-0000-4000-8000-000000000003", step: "shot-1",
+    at: "2026-12-06T09:00:00Z" };
   it("accepts an object signed by an operator", () => {
     expect(ok(MarketingOperatorRelease, rel)).toBe(true);
+  });
+  it("accepts a release that does not say when it was made", () => {
+    const { at: _at, ...bare } = rel;
+    expect(ok(MarketingOperatorRelease, bare)).toBe(true);
+  });
+  it("accepts a withdrawal on or after the time it was made", () => {
+    for (const t of ["2026-12-06T09:00:00Z", "2026-12-07T09:00:00Z"]) {
+      expect(ok(MarketingOperatorRelease, { ...rel, withdrawnAt: t }))
+        .toBe(true);
+    }
   });
   it.each([
     ["a bare id", rel.release, ""],
@@ -76,6 +87,11 @@ describe("operator release", () => {
       withPath(rel, "signedBy.role", "client-owner"), "signedBy.role"],
     ["no piece", withPath(rel, "piece", undefined), "piece"],
     ["no step", withPath(rel, "step", undefined), "step"],
+    ["a withdrawal with no time it was made",
+      withPath(withPath(rel, "at", undefined), "withdrawnAt",
+        "2026-12-07T09:00:00Z"), "at"],
+    ["a withdrawal before it was made",
+      withPath(rel, "withdrawnAt", "2026-12-05T09:00:00Z"), "withdrawnAt"],
   ])("rejects %s", (_n, v, at) => {
     expect(issuePath(MarketingOperatorRelease, v)).toBe(at);
   });
@@ -89,6 +105,24 @@ describe("same money", () => {
 describe("operator settings", () => {
   const full = product("operator-settings");
   checkRecord("operator-settings", MarketingOperatorSettings, [
+    ["no retry schedule", "retryMinutes", undefined],
+    ["an empty retry schedule", "retryMinutes", []],
+    ["seven retries", "retryMinutes", [1, 2, 3, 4, 5, 6, 7]],
+    ["a retry of zero minutes", "retryMinutes", [0], "retryMinutes.0"],
+    ["a retry that is a float", "retryMinutes", [1.5], "retryMinutes.0"],
+    ["no classifier sureness", "minClassifierSureness", undefined],
+    ["a sureness of low", "minClassifierSureness", "low"],
+    ["no viewer confidence", "minViewerConfidence", undefined],
+    ["a viewer confidence above one", "minViewerConfidence", 1.1],
+    ["a viewer confidence below zero", "minViewerConfidence", -0.1],
+    ["no transcript thresholds", "transcriptThresholds", undefined],
+    ["a pass above fail", "transcriptThresholds",
+      { pass: 0.5, fail: 0.2 }, "transcriptThresholds.pass"],
+    ["a pass equal to fail", "transcriptThresholds",
+      { pass: 0.2, fail: 0.2 }, "transcriptThresholds.pass"],
+    ["a fail above one", "transcriptThresholds.fail", 1.5],
+    ["no operator client", "operatorClient", undefined],
+    ["an operator client that is not a slug", "operatorClient", "Operator"],
     ["a multiplier that is a float", "multiplier", 2.5],
     ["a multiplier of zero", "multiplier", 0],
     ["attempts of zero", "attemptsPerStep", 0],
@@ -103,8 +137,9 @@ describe("operator settings", () => {
       { status: "registered", number: "T1", rate: "101" }, "tax.rate"],
   ]);
   it("defaults to a multiplier of three and two attempts", () => {
-    const r = MarketingOperatorSettings.parse(
-      { tax: { status: "not-registered" } });
+    const { multiplier: _m, attemptsPerStep: _a, pieceCeilingFactor: _p,
+      masterKeptDays: _k, batchWindowDays: _b, ...rest } = full;
+    const r = MarketingOperatorSettings.parse(rest);
     expect(r).toMatchObject({ multiplier: 3, attemptsPerStep: 2,
       pieceCeilingFactor: 2, masterKeptDays: 30, batchWindowDays: 7 });
   });

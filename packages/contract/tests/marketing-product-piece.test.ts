@@ -18,6 +18,7 @@ const REL = {
   signedBy: { userId: "u-op-1", name: "Olu", role: "operator" },
   piece: PIECE,
   step: "shot-1-gen",
+  at: "2026-12-06T09:00:00Z",
 };
 
 describe("piece", () => {
