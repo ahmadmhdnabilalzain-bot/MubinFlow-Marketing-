@@ -622,3 +622,13 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
   population and over 4.5 million; about 15% in Abu Dhabi emirate;
   about 10% are dependants. A foreign government's estimate, method
   not stated.
+
+## S75
+- title: Working hours in the public sector
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/working-in-uae-government-sector/working-hours-in-the-public-sector
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: federal hours of 7.30 to 15.30 Monday to Thursday and
+  7.30 to 12.00 on Friday; Sharjah government four days a week

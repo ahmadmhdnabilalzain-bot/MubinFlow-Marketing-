@@ -51,9 +51,13 @@ Say "estimate" on every one of these in client documents.
 - Eid al-Fitr is 1 to 3 Shawwal, and day 30 of Ramadan also counts as
   a holiday if the month has 30 days. Eid al-Adha is 10 to 12 Dhu
   al-Hijjah; Arafat Day is 9 Dhu al-Hijjah [S1].
-- The Cabinet may move other holidays to the start or end of the week.
-  Eid al-Fitr and Eid al-Adha are excluded [S2][S5]. A midweek holiday
-  can therefore land on a Monday or Friday.
+- Under Article 3 of Cabinet Resolution 27 of 2024, a public holiday
+  that falls on a weekend or on another holiday is not transferred to
+  another day [S1]. The 2026 moves of the Hijri New Year and the
+  Prophet's Birthday were announced by the Cabinet case by case
+  [S3][S4]: wait for the announcement before planning a moved day
+  [judgment]. Press explainers on transfers [S2][S5] may describe
+  older practice: where they differ, follow S1 [judgment].
 - Commemoration Day and Flag Day are not public holidays: the official
   holiday list does not include either [S1].
 
@@ -62,8 +66,8 @@ Say "estimate" on every one of these in client documents.
 1. Plan campaigns on the estimate and mark it "estimate" in the plan.
 2. Build slack: keep creative flexible by three days either side
    [judgment]. Do not hard-code "Eid is on 10 March" in artwork.
-3. Pre-approve two versions of Eid-day content ("Eid Mubarak" greeting
-   without a date) so either day can go live.
+3. Prepare two versions of Eid-day content ("Eid Mubarak" greeting
+   without a date) for release, so either day can go live.
 4. Schedule paid media with an end date you can move; do not pre-book
    non-cancellable inventory that depends on the exact day [judgment].
 5. Re-check on three triggers: the crescent-sighting evening, the
@@ -82,3 +86,24 @@ Say "estimate" on every one of these in client documents.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
+
+## Sentences to quote
+
+Other packs may quote each sentence whole.
+
+- Ramadan 2027: Ramadan is forecast to begin about Mon 8 Feb 2027,
+  with the crescent sought on Sun 7 Feb; the UAE confirms it on the
+  evening before, as in 2026, when the announcement came one evening
+  ahead [S7][S8][S10].
+- Eid al-Fitr 2027: Eid al-Fitr is forecast for Tue 9 or Wed 10 Mar
+  2027 by month length; it is confirmed on the evening of day 29 of
+  Ramadan, and employee holiday dates were announced about 3.5 weeks
+  ahead in 2026 [S8][S11][S12].
+- Arafat Day and Eid al-Adha 2027: Arafat Day is forecast for Sat 15
+  or Sun 16 May 2027 and Eid al-Adha from Sun 16 or Mon 17 May, to be
+  confirmed after the Dhu al-Hijjah moon sighting [S8].
+- National Day: National Day is an official two-day holiday on 2 and 3
+  December every year, fixed and not a forecast [S1].
+- Commemoration Day and Flag Day: Commemoration Day (30 Nov) and Flag
+  Day (3 Nov) are not public holidays; they are not on the official
+  list [S1].

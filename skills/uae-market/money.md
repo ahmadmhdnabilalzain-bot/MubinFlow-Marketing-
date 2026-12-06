@@ -6,10 +6,11 @@ Read when showing prices, VAT or currency.
 
 - Currency: UAE dirham (AED), divided into 100 fils. It has been pegged
   to the US dollar since February 2002 at 1 USD = AED 3.6725 [S58].
-- VAT is 5% [S29]. Displayed and advertised prices must be VAT
-  inclusive, as reported by the press (the tax authority's own page
-  did not open) [S30]. Do not quote a penalty figure: reported amounts
-  conflict [S30].
+- VAT is 5% [S29]. Advise inclusive consumer prices; not
+  confirmed as a legal rule [judgment]. The law as read does not set
+  it: see the consumer protection file in
+  [compliance](../compliance/SKILL.md). Reported penalty amounts
+  conflict, so quote none [S30].
 - Consumer-law rules on invoices and price display sit in the
   `compliance` pack: [compliance](../compliance/SKILL.md).
 - Show prices as "AED 120" in English and "120 درهم" in Arabic
