@@ -188,6 +188,26 @@ proof on the owner's own company.
   DaVinci Resolve Studio licence, and a key for the model
   provider's metered interface. Keys come only through the secure
   form.
+- RUNNING since 2026-12-06 23:17 UTC, each a Sonnet sub-session on
+  its own branch (`docs/briefs/p-common.md` binds them all):
+  `claude/p1-figures`, `claude/p1-targets`, `claude/p1-meta`,
+  `claude/p1-google`, `claude/p1-provider`
+  (`docs/briefs/p1-market-intelligence.md`, parts A1, A2, B, C,
+  D); `claude/p3-higgsfield` (`p3-higgsfield.md`);
+  `claude/p3-delivery` (`p3-delivery-profiles.md`);
+  `claude/p4-finish` (`p4-finishing-engine.md`);
+  `claude/p6-host-pg` (`p6-host-on-postgres.md`); `claude/int-b`
+  (`int-b-join-finished-units.md`: the five finished units joined
+  on the lead branch). The lead reads each, re-runs its checks and
+  merges; live proofs wait for the owner's keys.
+- Still to brief: the generation specialist and the six agents of
+  4av; the agents' tool for a paid generation; the client's app;
+  publishing through Meta; daily figures and the dashboard; the
+  documents and packs that rest on readings and the internal "how
+  we win" session; the page that shows Phase 1; the site viewer's
+  network guard made stricter; a hold when the viewer answers with
+  a found problem; the strategy after the client's choice, the
+  choice writing the budget, the brief starting from the intake.
 - The lines below are the state before that restatement; they
   stay as the record of what is merged.
 
