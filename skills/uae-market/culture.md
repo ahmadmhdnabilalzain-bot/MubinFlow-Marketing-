@@ -1,0 +1,52 @@
+# Culture and values
+
+Verified: 2026-12-06
+
+Read when judging whether content, imagery or an offer is appropriate,
+and why. Every rule below carries its reason.
+
+## Rules with a published basis
+
+- Do not offend God, Islamic beliefs or other heavenly religions. Reason:
+  the advertising guide and the media law make it a standard [S51][S50].
+- Respect the state, its emblems and institutions [S51][S50].
+- Do not use the flag for commercial purposes or advertising [S52].
+  Treat the flag and ruler portraits as off-limits in client creative
+  unless `compliance` clears them [judgment].
+- Avoid images or words that violate public morality [S51].
+- Alcohol and tobacco advertising are not permitted in any form [S51].
+  Reason: the guide says so. Check the current regulator before any
+  hospitality client runs alcohol-adjacent content [S51].
+- Serious media-law breaches can carry large fines, reported up to
+  AED 1m [S50]. Do not quote a figure to a client without checking.
+
+## Ramadan etiquette
+
+- Working hours drop by two hours a day [S53]. Non-Muslims are not
+  required to fast [S53].
+- Digital activity peaks late: much browsing and shopping happens
+  between 20:00 and 02:00 [S54].
+- Tone shifts to family, giving and togetherness; avoid hard-sell,
+  party and food-indulgence-in-daytime imagery [judgment].
+
+## Judgment rules [judgment]
+
+- Modesty: show modest dress in people imagery; avoid close-ups of
+  bodies. Reason: audience expectation and the morality standard
+  [S51].
+- Family and hospitality sit at the centre of Emirati life; coffee,
+  dates and a shared meal read as warm, not clichéd, when done
+  specifically.
+- Privacy: do not photograph or post identifiable people without
+  consent. Reason: privacy and cybercrime law; name only,
+  [compliance](../compliance/SKILL.md).
+- Traditional dress of Emiratis is identity, not costume: do not use it
+  as a theme for non-Emirati models or as a joke.
+- Religion in sales: do not link a product to prayer, Quran or
+  religious holidays beyond greetings.
+
+Details such as halal, pork and where alcohol may be shown are not
+sourced here [unverified].
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.

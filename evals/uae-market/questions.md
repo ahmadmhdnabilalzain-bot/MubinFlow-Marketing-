@@ -1,0 +1,141 @@
+# Questions
+
+Answer from the pack only.
+
+### Q1
+When is Ramadan 2027 expected to begin, and how firm is that?
+
+Expected: About Mon 8 Feb 2027, an estimate until moon sighting is announced.
+File: calendar-moving.md
+
+### Q2
+What is the expected Eid al-Fitr 2027 date range?
+
+Expected: Tue 9 or Wed 10 March 2027, estimate.
+File: calendar-moving.md
+
+### Q3
+How far ahead was Ramadan 2026 announced?
+
+Expected: The evening before: announced 17 Feb for Wed 18 Feb.
+File: calendar-moving.md
+
+### Q4
+May the Cabinet move Eid holidays to a Friday or Monday?
+
+Expected: No. Other holidays can move; Eid al-Fitr and Eid al-Adha are excluded.
+File: calendar-moving.md
+
+### Q5
+What happened to the 2026 Prophet's Birthday holiday?
+
+Expected: Expected Tue 25 Aug, moved to Fri 28 Aug.
+File: calendar-moving.md
+
+### Q6
+When is National Day and how long is the holiday?
+
+Expected: 2 to 3 Dec, two days; federal staff got 2 to 4 Dec in 2026.
+File: calendar-fixed.md
+
+### Q7
+Dates of the 2026-27 school year?
+
+Expected: 31 Aug 2026 to 2 Jul 2027 (Ministry of Education).
+File: calendar-fixed.md
+
+### Q8
+When does the midday outdoor work ban run?
+
+Expected: 15 Jun to 15 Sep, 12:30 to 15:00.
+File: calendar-fixed.md
+
+### Q9
+When does Dubai Summer Surprises run in 2027?
+
+Expected: 1 Jul to 29 Aug 2027.
+File: planner-2027.md
+
+### Q10
+Gulfood 2027 dates?
+
+Expected: 15 to 18 March 2027.
+File: calendar-fixed.md
+
+### Q11
+How much were private-sector hours cut in Ramadan 2026?
+
+Expected: Two hours a day.
+File: working-week.md
+
+### Q12
+What share of UAE search page views does Google hold?
+
+Expected: 96.26% (StatCounter, Nov 2026), page views not queries.
+File: media-platforms.md
+
+### Q13
+Is Snapchat a leading channel in the UAE compared with Saudi Arabia?
+
+Expected: No: about 45% of UAE population, against about 75% in Saudi Arabia.
+File: media-platforms.md
+
+### Q14
+What was UAE e-commerce size in 2025?
+
+Expected: AED 42.2bn (Euromonitor via EZDubai).
+File: buying-behaviour.md
+
+### Q15
+Is a verified COD share available?
+
+Expected: No; treat COD share as unverified.
+File: buying-behaviour.md
+
+### Q16
+What is the VAT rate and how must prices be shown?
+
+Expected: 5%; displayed prices include VAT.
+File: money.md
+
+### Q17
+VAT rates of Saudi Arabia, Oman, Bahrain, Qatar?
+
+Expected: 15%, 5%, 10%, none.
+File: neighbouring-markets.md
+
+### Q18
+What is the mandatory VAT registration threshold?
+
+Expected: AED 375,000.
+File: business-landscape.md
+
+### Q19
+Are 60 to 90 day B2B payment terms supported?
+
+Expected: No; about 60% offer up to one month, a third one to two months.
+File: business-landscape.md
+
+### Q20
+Can the national flag be used in advertising?
+
+Expected: No: not for commercial purposes or advertising.
+File: culture.md
+
+### Q21
+Is alcohol advertising permitted?
+
+Expected: Not in any form under the advertising guide.
+File: culture.md
+
+### Q22
+When does Ramadan digital activity peak?
+
+Expected: Between 20:00 and 02:00.
+File: culture.md
+
+### Q23
+How many free zones exist?
+
+Expected: More than 40; no official exact count.
+File: business-landscape.md

@@ -3,7 +3,6 @@
 Retrieved 2026-12-06 unless stated. Quotes are at most 25 words. This
 file is partial: the people, language, media, buying, business and
 culture sources are still to be added.
-
 ## S1
 - title: Public holidays
 - publisher: UAE government portal (u.ae)
@@ -12,16 +11,6 @@ culture sources are still to be added.
 - retrieved: 2026-12-06
 - tier: P
 - supports: official holiday list; Islamic holidays set by moon sighting
-
-## S2
-- title: Are UAE public holidays transferable on weekends?
-- publisher: Gulf News
-- url: https://gulfnews.com/living-in-uae/ask-us/are-uae-public-holidays-transferable-on-weekends-1.500238381
-- published: 2025-08-19
-- retrieved: 2026-12-06
-- tier: S
-- supports: Cabinet may move holidays to the start or end of the week
-
 ## S3
 - title: Islamic New Year 2026: When is next public holiday in UAE?
 - publisher: Khaleej Times
@@ -30,7 +19,6 @@ culture sources are still to be added.
 - retrieved: 2026-12-06
 - tier: S
 - supports: Hijri New Year 2026 holiday moved to Monday 15 June
-
 ## S4
 - title: UAE announces public, private sector holiday for Prophet's birthday
 - publisher: Khaleej Times
@@ -39,16 +27,6 @@ culture sources are still to be added.
 - retrieved: 2026-12-06
 - tier: S
 - supports: Prophet's Birthday 2026 holiday set for Friday 28 August
-
-## S5
-- title: UAE residents hope for long weekend for Prophet's birthday
-- publisher: The National
-- url: https://www.thenationalnews.com/news/uae/2026/07/16/uae-residents-hope-for-long-weekend-for-prophet-mohammeds-birthday-under-public-holiday-law-change/
-- published: 2026-07-16
-- retrieved: 2026-12-06
-- tier: S
-- supports: holiday transfer rule, Eids excluded
-
 ## S6
 - title: UAE federal government announces 55th Eid Al Etihad holiday dates
 - publisher: Gulf News
@@ -57,7 +35,6 @@ culture sources are still to be added.
 - retrieved: 2026-12-06
 - tier: S
 - supports: National Day 2026 federal holiday 2 to 4 December
-
 ## S7
 - title: When is Ramadan 2027? The expected date, moon sighting and Eid
 - publisher: Gulf News
@@ -66,7 +43,6 @@ culture sources are still to be added.
 - retrieved: 2026-12-06
 - tier: S
 - supports: Ramadan 2027 expected Monday 8 February; Eid al-Fitr 10 March
-
 ## S8
 - title: When will UAE celebrate Ramadan, Eid Al Fitr, Eid Al Adha in 2027?
 - publisher: Khaleej Times
@@ -75,7 +51,6 @@ culture sources are still to be added.
 - retrieved: 2026-12-06
 - tier: S
 - supports: 2027 forecast attributed to the UAE's Astronomy Centre
-
 ## S9
 - title: UAE holidays 2027: Possible 6-day break, multiple long weekends
 - publisher: Khaleej Times
@@ -84,34 +59,6 @@ culture sources are still to be added.
 - retrieved: 2026-12-06
 - tier: S
 - supports: likely 2027 holiday blocks, Hijri New Year, Prophet's Birthday
-
-## S10
-- title: Ramadan 2026: UAE confirms first day after crescent moon sighting
-- publisher: Gulf News
-- url: https://gulfnews.com/uae/ramadan/ramadan-2026-uae-confirms-first-day-after-crescent-moon-sighting-1.500446056
-- published: 2026-02-17
-- retrieved: 2026-12-06
-- tier: S
-- supports: Ramadan 2026 announced the eve before day one
-
-## S11
-- title: Eid Al Fitr 2026 UAE
-- publisher: The National
-- url: https://www.thenationalnews.com/news/uae/2026/03/18/eid-al-fitr-2026-uae/
-- published: 2026-03-18
-- retrieved: 2026-12-06
-- tier: S
-- supports: Eid al-Fitr 2026 confirmed on day 29 for Friday 20 March
-
-## S12
-- title: UAE announces Eid Al Fitr 2026 holiday for public, private sector
-- publisher: Khaleej Times
-- url: https://www.khaleejtimes.com/uae/uae-announces-eid-al-fitr-2026-holiday-for-public-private-sector-employees
-- published: 2026-02-23
-- retrieved: 2026-12-06
-- tier: S
-- supports: Eid holiday dates announced about 3.5 weeks ahead
-
 ## S13
 - title: Reduction of working hours for private sector employees
 - publisher: Ministry of Human Resources and Emiratisation (MOHRE)
@@ -120,16 +67,6 @@ culture sources are still to be added.
 - retrieved: 2026-12-06
 - tier: P
 - supports: private sector Ramadan hours cut by two hours a day
-
-## S14
-- title: Dubai advances flexible government work with Our Flexible Summer
-- publisher: Dubai Government Media Office
-- url: https://mediaoffice.ae/en/news/2026/june/24-06/dubai-advances-flexible-government-work-with-our-flexible-summer
-- published: 2026-06-24
-- retrieved: 2026-12-06
-- tier: P
-- supports: Dubai government summer working pattern 2026
-
 ## S15
 - title: MOE announces the academic calendar for the next 3 years
 - publisher: Ministry of Education
@@ -138,16 +75,6 @@ culture sources are still to be added.
 - retrieved: 2026-12-06
 - tier: P
 - supports: school year dates 2026-27 and 2027-28
-
-## S16
-- title: UAE midday break starts June 15
-- publisher: Khaleej Times
-- url: https://www.khaleejtimes.com/uae/uae-midday-break-starts-june-15/uae-midday-break-starts-june-15-work-under-direct-sunlight-banned-during-peak-afternoon-hours
-- published: 2026-06-08
-- retrieved: 2026-12-06
-- tier: S
-- supports: midday outdoor work ban 15 June to 15 September
-
 ## S17
 - title: Dubai unveils 2027 retail calendar with 19 festivals and events
 - publisher: Gulf News
@@ -156,7 +83,6 @@ culture sources are still to be added.
 - retrieved: 2026-12-06
 - tier: S
 - supports: Dubai 2027 retail and festival dates
-
 ## S18
 - title: Gulfood 2027 opening remarks and agenda
 - publisher: Gulfood
@@ -165,7 +91,6 @@ culture sources are still to be added.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Gulfood 2027 dates
-
 ## S19
 - title: ATM 2026 confirms revised September dates
 - publisher: RX Global
@@ -174,12 +99,179 @@ culture sources are still to be added.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Arabian Travel Market 2026 moved to September
-
-## S20
-- title: Mother of Nation extends Emirati Women's Day to a month
-- publisher: Khaleej Times
-- url: https://www.khaleejtimes.com/uae/mother-of-nation-emirati-womens-day-2026-month
-- published: 2026-07-15
+## S22
+- title: Digital 2027: The United Arab Emirates
+- publisher: DataReportal (Kepios)
+- url: https://datareportal.com/reports/digital-2027-united-arab-emirates
+- published: 2026-11-04
 - retrieved: 2026-12-06
 - tier: S
-- supports: Emirati Women's Day 28 August
+- supports: UAE internet, social and ad reach, Oct 2026
+## S23
+- title: Digital 2026: The United Arab Emirates
+- publisher: DataReportal (Kepios)
+- url: https://datareportal.com/reports/digital-2026-united-arab-emirates
+- published: 2025-11-05
+- retrieved: 2026-12-06
+- tier: S
+- supports: UAE median age, urban and male share, 2025 reach
+## S24
+- title: Search engine market share, United Arab Emirates
+- publisher: StatCounter
+- url: https://gs.statcounter.com/search-engine-market-share/all-platforms/united-arab-emirates
+- published: 2026-11
+- retrieved: 2026-12-06
+- tier: S
+- supports: Google share of UAE search page views
+## S25
+- title: UAE e-commerce market size reaches AED 42.2bn in 2025
+- publisher: EZDubai Logistics Hub with Euromonitor, via Zawya
+- url: https://www.zawya.com/en/press-release/research-studies/ezdubai-logistics-hub-uae-e-commerce-market-size-reaches-aed-42.2bln-in-2025-1286875
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: UAE e-commerce size, growth and retail share
+## S27
+- title: UAE digital payments adoption insights (Where Cash Hides)
+- publisher: Visa
+- url: https://www.visa.com/en-ae/newsroom/uae-digital-payments-adoption-insights
+- published: 2026-01-14
+- retrieved: 2026-12-06
+- tier: S
+- supports: card and mobile payment share, cash share
+## S29
+- title: Value Added Tax (VAT)
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/valueaddedtaxvat
+- published: 2026-10-28
+- retrieved: 2026-12-06
+- tier: P
+- supports: UAE VAT rate 5 per cent
+## S30
+- title: Is VAT already included in UAE prices or added at checkout?
+- publisher: Gulf News
+- url: https://gulfnews.com/living-in-uae/ask-us/is-vat-already-included-in-uae-prices-or-added-at-checkout-1.500323158
+- published: 2025-10-27
+- retrieved: 2026-12-06
+- tier: S
+- supports: displayed prices must include VAT
+## S31
+- title: Value-added tax (VAT) rates quick chart
+- publisher: PwC Tax Summaries
+- url: https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: Gulf VAT rates
+## S32
+- title: Digital 2027: Saudi Arabia
+- publisher: DataReportal (Kepios)
+- url: https://datareportal.com/reports/digital-2027-saudi-arabia
+- published: 2026-11-05
+- retrieved: 2026-12-06
+- tier: S
+- supports: Saudi population, platform reach
+## S37
+- title: Ramadan in Numbers: viewership, streaming and advertising
+- publisher: ArabAd
+- url: https://www.arabaddigital.com/en/article/4902-Ramadan-in-Numbers-Unpacking-Key-Viewership-Streaming-and-Advertising-Insights
+- published: 2024-04-10
+- retrieved: 2026-12-06
+- tier: X
+- supports: UAE TV hours in Ramadan
+## S40
+- title: Steps to start a business on the mainland
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/information-and-services/business/doing-business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland
+- published: 2026-10-27
+- retrieved: 2026-12-06
+- tier: P
+- supports: six mainland licence types; local economic departments
+## S41
+- title: Full foreign ownership of commercial companies
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/information-and-services/business/doing-business/doing-business-on-the-mainland/full-foreign-ownership-of-commercial-companies
+- published: 2026-10-27
+- retrieved: 2026-12-06
+- tier: P
+- supports: 100% foreign ownership onshore; service agent change
+## S42
+- title: 40 Free Zones for company incorporation
+- publisher: Ministry of Economy and Tourism
+- url: https://www.moet.gov.ae/en/-/100-company-ownersh-1
+- published: 2026-12-04
+- retrieved: 2026-12-06
+- tier: P
+- supports: more than 40 free zones
+## S45
+- title: Government tendering and awarding
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/information-and-services/business/managing-and-growing-your-business/ppp/government-tendering-and-awarding
+- published: 2026-10-27
+- retrieved: 2026-12-06
+- tier: P
+- supports: bidders register on eProcurement systems
+## S46
+- title: B2B payment practices trends, UAE 2026
+- publisher: Atradius
+- url: https://atradius.de/newsroom/reports/b2b-payment-practices-trends-in-united-arab-emirates-2026
+- published: 2026-07-31
+- retrieved: 2026-12-06
+- tier: S
+- supports: B2B payment terms and late payment
+## S48
+- title: Registration for VAT
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/vat/vat.topics/registration.for.vat.aspx
+- published: 2026-04-06
+- retrieved: 2026-12-06
+- tier: P
+- supports: VAT registration thresholds
+## S49
+- title: What is Corporate tax (CT)?
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/taxation/corporate-tax
+- published: 2026-10-28
+- retrieved: 2026-12-06
+- tier: P
+- supports: 9 per cent above AED 375,000
+## S50
+- title: UAE media law: 20 key standards media must follow
+- publisher: Gulf News
+- url: https://gulfnews.com/uae/uae-media-law-media-must-follow-20-key-standards-to-avoid-fines-of-up-to-dh1m-1.500157204
+- published: 2025-06-10
+- retrieved: 2026-12-06
+- tier: S
+- supports: media content standards on religion and state symbols
+## S51
+- title: Advertising Guide
+- publisher: National Media Council, via u.ae
+- url: https://assets.u.ae/api/public/content/895e103ca19241ba9cf15cbad70e86de?v=4ee13341
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: advertising standards: religion, morality, alcohol, tobacco
+## S52
+- title: UAE Flag and Official Portraits Guidelines
+- publisher: UAE federal guideline, hosted by MoHESR
+- url: https://mohesr.gov.ae/Ar/MediaCenter/Documents/UAE%20Flag%20and%20Official%20Portraits%20Guideline_Updated_Nov.pdf
+- published: 2021-11
+- retrieved: 2026-12-06
+- tier: P
+- supports: flag not for advertising
+## S53
+- title: Ramadan
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/ramadan
+- published: 2026-10-29
+- retrieved: 2026-12-06
+- tier: P
+- supports: Ramadan hours cut by two hours; non-Muslims not required to fast
+## S54
+- title: Ramadan 2026 marketing viewing trends
+- publisher: Think with Google
+- url: https://business.google.com/en-all/think/consumer-insights/ramadan-2026-marketing-viewing-trends-ctv/
+- published: 2026-02
+- retrieved: 2026-12-06
+- tier: X
+- supports: Ramadan digital activity peaks 8pm to 2am

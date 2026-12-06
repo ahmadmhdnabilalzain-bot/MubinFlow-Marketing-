@@ -21,7 +21,7 @@ general facts and keep only their role-specific consequences.
 ## How to use this pack
 
 1. Find the topic in the router and read that file, not the whole pack.
-2. Treat every tagged fact as dated: `[S12]` points to `sources.md`,
+2. Treat every tagged fact as dated: `[unverified]` points to `sources.md`,
    where the retrieval date is. Re-check anything marked `Verified:`
    older than six months before it drives spend.
 3. Where a file says `[judgment]`, it is an agency rule of thumb, not a
