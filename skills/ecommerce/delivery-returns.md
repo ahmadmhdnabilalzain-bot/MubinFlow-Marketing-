@@ -29,7 +29,8 @@ carriers or writing a returns policy.
 ## Shipping charges
 
 1. Show the delivery cost in the cart before checkout. [S5]
-2. Free-delivery thresholds: see [pricing and promotions](pricing-promotions.md).
+2. Free-delivery thresholds: see
+   [pricing and promotions](pricing-promotions.md).
 3. Record handling and transit time separately in feeds, in business
    days. [S10]
 
