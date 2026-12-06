@@ -19,6 +19,7 @@ import {
 } from "./outward-kit";
 import type { Class } from "./outward-kit";
 
+const STANDING_FLOOR = 20;
 const HARD = ["public", "paid", "sent-to-people", "live-change",
   "sent-to-client"];
 const live = classes.filter((c) => c.inProduct);
@@ -94,7 +95,7 @@ function standingHolds(r: MarketingActionRequest, c: Class): boolean {
 describe("nothing outward is allowed without a record or a person", () => {
   it("decisions of every kind", () => {
     let standing = 0;
-    fc.assert(fc.property(arb, (k) => {
+    const prop = fc.property(arb, (k) => {
       const r = build(k);
       const d = marketingDecideAction(r);
       if (!d.ok) return;
@@ -115,8 +116,13 @@ describe("nothing outward is allowed without a record or a person", () => {
           expect(r.holds?.includes(r.platform!)).toBe(false);
         }
       }
-    }), { numRuns: 30000 });
-    expect(standing).toBeGreaterThan(20);
+    });
+    // Random draws explore; one fixed draw makes the coverage count
+    // below the same on every run, whatever the clock or the machine.
+    fc.assert(prop, { numRuns: 10000 });
+    standing = 0;
+    fc.assert(prop, { seed: 20261206, numRuns: 30000 });
+    expect(standing).toBeGreaterThan(STANDING_FLOOR);
   });
   it("a no-one flag is never allowed, nor carried out", () => {
     fc.assert(fc.property(arb, fc.constantFrom(...noOne), (k, f) => {

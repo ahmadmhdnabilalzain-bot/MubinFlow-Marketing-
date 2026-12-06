@@ -1,6 +1,8 @@
 import { z } from "zod";
 import {
   Id,
+  MARKETING_PAYLOAD_OPERATION,
+  MarketingActionPayloadType,
   MarketingActionState,
   MarketingPeriod,
   MarketingSpendEntry,
@@ -49,6 +51,7 @@ const Campaign = z.looseObject({
   id: Id,
   total: Money,
   totalEnforced: z.boolean(),
+  platform: z.string().optional(),
 });
 const Stored = z.looseObject({
   id: Id,
@@ -56,6 +59,9 @@ const Stored = z.looseObject({
   state: MarketingActionState,
   campaign: Id.optional(),
   item: z.looseObject({ type: z.string(), id: z.string() }).optional(),
+  payload: z.looseObject({ type: MarketingActionPayloadType }).optional(),
+  platform: z.string().optional(),
+  newTotal: Money.optional(),
 });
 /** The facts of the period, parsed at every door that takes them. */
 export const MarketingSpendFactsShape = z.object({
@@ -80,14 +86,21 @@ const Input = MarketingSpendFactsShape.extend({
  * - `campaigns`: every campaign created in the period, with its total
  *   and whether the platform enforces it. An enforced total counts in
  *   full, once, whatever was spent inside it.
- * - `actions`: every action of the period that spends: stored, held
- *   or leased ones count at their amount (the one being checked is
- *   named in `self` and left out). A `done` action counts at its
- *   amount unless its `campaign` is an enforced campaign above (its
- *   spend is inside that total) or the platform reported spend for
- *   that campaign in `entries`. Failed, refused and cancelled ones
- *   count nothing. Give an action its `campaign` when it spent inside
- *   one.
+ * - `actions`: every action of the period that spends (the one being
+ *   checked is named in `self` and left out). An OPEN one (stored, held,
+ *   leased, awaiting-holder) counts what it adds: a create or a boost its
+ *   `amount`; an activate, a pause or an update acting on an enforced
+ *   campaign (its `item`) nothing; a raise of an enforced campaign's
+ *   total (`newTotal` given) the difference, never below zero. A `done`
+ *   action counts its `amount` unless it names an enforced campaign (or
+ *   one with `entries`): the total carries it. A done creating action
+ *   that names no campaign is matched one to one with an enforced
+ *   campaign of the same platform and the same total that no action
+ *   names; the money then counts once, in the total. With no such
+ *   match it counts its amount as well as any campaign total: the
+ *   stricter count, since it cannot be decided safely which campaign it
+ *   made. Cancelled (expired), failed and refused actions count nothing;
+ *   a held one counts until it is cancelled.
  * - `entries`: the period's spend entries (all of one `period`) for
  *   campaigns that are not enforced above; they count at their
  *   dirhams. Entries of an enforced campaign are not counted again. */
@@ -104,7 +117,10 @@ export type MarketingSpendAnswer =
   | (MarketingRefusal<MarketingSpendCode> & { remaining: string });
 
 type Parsed = z.infer<typeof Input>;
-const OPEN = ["stored", "held", "leased"];
+/** Open: still to be carried out, so still to spend. A cancelled (or
+ * expired), failed or refused action counts nothing; a held one counts
+ * until it is cancelled. */
+const OPEN = ["stored", "held", "leased", "awaiting-holder"];
 
 function enforcedTotals(i: Parsed): Map<string, number> {
   const totals = new Map<string, number>();
@@ -116,21 +132,66 @@ function enforcedTotals(i: Parsed): Map<string, number> {
   return totals;
 }
 
-function actionFils(i: Parsed, enforced: Map<string, number>): number {
+type Campaigns = ReturnType<typeof enforcedTotals>;
+type Action = z.infer<typeof Stored>;
+const campaignOf = (a: Action) => a.campaign
+  ?? (a.item?.type === "campaign" ? a.item.id : undefined);
+
+/** What an open action adds: an activate, a pause or an update (no new
+ * total) inside an enforced campaign adds nothing, a raise adds the
+ * difference to the enforced total (never below zero; with no `newTotal`
+ * its `amount`), anything else adds its `amount`. */
+function openFils(a: Action, enforced: Campaigns): number {
+  const amount = a.amount === undefined ? 0 : marketingFilsOf(a.amount);
+  const type = a.payload?.type;
+  const camp = campaignOf(a);
+  const total = camp === undefined ? undefined : enforced.get(camp);
+  if (type === undefined || total === undefined) return amount;
+  if (type === "raise-campaign-total") {
+    return a.newTotal === undefined ? amount
+      : Math.max(0, marketingFilsOf(a.newTotal) - total);
+  }
+  const op = MARKETING_PAYLOAD_OPERATION[type];
+  return op === "activate" || op === "pause" || op === "updateCampaign"
+    ? 0 : amount;
+}
+
+/** Done creating actions that name no campaign are matched one to one
+ * with enforced campaigns of the same platform and the same total not
+ * yet claimed: their money is then in that total. */
+function claimedByDone(i: Parsed, ids: Set<string>): Set<string> {
+  const claimed = new Set<string>(i.actions.flatMap((a) => {
+    const c = campaignOf(a);
+    return c !== undefined && ids.has(c) ? [c] : [];
+  }));
+  const free = i.campaigns.filter((c) => c.totalEnforced
+    && !claimed.has(c.id));
+  const matched = new Set<string>();
+  for (const a of i.actions) {
+    if (a.state !== "done" || a.payload?.type !== "campaign"
+      || campaignOf(a) !== undefined || a.amount === undefined) continue;
+    const hit = free.find((c) => !matched.has(c.id) && c.platform
+      !== undefined && c.platform === a.platform && c.total === a.amount);
+    if (hit) matched.add(a.id);
+    if (hit) free.splice(free.indexOf(hit), 1);
+  }
+  return matched;
+}
+
+function actionFils(i: Parsed, enforced: Campaigns): number {
   const reported = new Set((i.entries ?? []).map((e) => e.campaign));
+  const absorbed = claimedByDone(i, new Set(enforced.keys()));
   const seen = new Set<string>();
   let sum = 0;
   for (const a of i.actions) {
     if (a.id === i.self || seen.has(a.id)) continue;
     seen.add(a.id);
-    const camp = a.campaign
-      ?? (a.item?.type === "campaign" ? a.item.id : undefined);
+    const camp = campaignOf(a);
     const inside = camp !== undefined
       && (enforced.has(camp) || reported.has(camp));
-    if (a.amount !== undefined && (OPEN.includes(a.state)
-      || (a.state === "done" && !inside))) {
-      sum += marketingFilsOf(a.amount);
-    }
+    if (OPEN.includes(a.state)) sum += openFils(a, enforced);
+    else if (a.state === "done" && a.amount !== undefined && !inside
+      && !absorbed.has(a.id)) sum += marketingFilsOf(a.amount);
   }
   return sum;
 }
