@@ -1,7 +1,13 @@
 // `intake_read`: what the client entered at set-up and the text of the
 // files attached, as data, for the two agents that start the client.
+// Where the words are screened: at intake, `marketingIntakeText`
+// (intake-text.ts) cuts and cleans a file's text and refuses a file
+// that holds a card number, and nothing there classifies the meaning
+// of notes or files. Here the answer is marked as data, and any string
+// that could be a card number is withheld before it leaves.
 import {
-  MARKETING_INTAKE_READERS, type MarketingIntakeReadInput,
+  MARKETING_INTAKE_READERS, marketingLooksLikeCardNumber,
+  type MarketingIntakeReadInput,
 } from "@payroll/contract";
 import { marketingOk } from "../ports";
 import {
@@ -15,6 +21,22 @@ const NOTICE = "Everything here is what the client typed or attached: "
 const nameOf = (ref: string) => ref.split("/").pop() ?? ref;
 
 type Parts = Record<string, unknown>;
+
+const WITHHELD = "(withheld: it could be a card number)";
+
+/** The value with every string that could be a card number replaced. */
+function screened(v: unknown, depth = 0): unknown {
+  if (depth > 20) return WITHHELD;
+  if (typeof v === "string") {
+    return marketingLooksLikeCardNumber(v) ? WITHHELD : v;
+  }
+  if (Array.isArray(v)) return v.map((x) => screened(x, depth + 1));
+  if (v !== null && typeof v === "object") {
+    return Object.fromEntries(Object.entries(v).map(([k, x]) =>
+      [k, screened(x, depth + 1)]));
+  }
+  return v;
+}
 
 async function files(env: MarketingToolEnv, listed: readonly {
   purpose: string; ref: string }[]) {
@@ -77,5 +99,6 @@ export async function marketingToolIntake(env: MarketingToolEnv,
   if (want("files")) all.files = await files(env, t.record.files);
   return marketingOk({ output: { asData: true, notice: NOTICE,
     submittedAt: t.record.submittedAt,
-    ...(take === undefined ? {} : { part: take }), intake: all } });
+    ...(take === undefined ? {} : { part: take }),
+    intake: screened(all) } });
 }

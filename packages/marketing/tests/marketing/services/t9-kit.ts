@@ -14,7 +14,8 @@ export const ask = (a: unknown) => a as { ok: boolean; message: string;
 
 export type T9Options = { media?: FakeMediaOptions;
   viewer?: FakeViewerOptions; plan?: "signed-off" | "in-review" | "none";
-  renders?: { stills: number; draft: number; final: number } };
+  renders?: { stills: number; draft: number; final: number };
+  failedRenders?: number };
 
 /** A rig with the fakes wired in and the plan as asked. */
 export async function t9Rig(o: T9Options = {}) {
@@ -29,8 +30,9 @@ export async function t9Rig(o: T9Options = {}) {
     viewer: fakeViewer(o.viewer) };
   const flagger = marketingFlagger({ ...ports,
     classifier: marketingScriptedClassifier(() => undefined) });
-  const tools = marketingToolHost(ports, flagger,
-    o.renders ? { renders: o.renders } : {});
+  const tools = marketingToolHost(ports, flagger, {
+    ...(o.renders ? { renders: o.renders } : {}),
+    ...(o.failedRenders ? { failedRenders: o.failedRenders } : {}) });
   /** The host of a run of `agent` on `artifact` for `key`. */
   async function run(agent: string, artifact: string,
     key: string | null = PIECE, kind = "start", version = 1) {

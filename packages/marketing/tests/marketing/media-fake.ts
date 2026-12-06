@@ -17,12 +17,19 @@ export type FakeMediaOptions = {
   lostFrames?: boolean;
   /** The analysis is refused (`not-connected`). */
   noAnalysis?: boolean;
+  /** The analysis says the file has a sound track. */
+  audio?: boolean;
+  /** Runs while a render is in flight (after the request is taken). */
+  during?: (() => Promise<void>) | undefined;
+  /** Frames and files named under another purpose of the client. */
+  foreignRef?: boolean;
 };
 
 const enc = (s: string) => new TextEncoder().encode(s);
 
 /** A fake renderer; `log` holds every request it was given. */
-export function fakeMedia(files: MarketingFiles, o: FakeMediaOptions = {}) {
+export function fakeMedia(files: MarketingFiles,
+  o: FakeMediaOptions = {}) {
   const log: { client: string; request: unknown }[] = [];
   let n = 0;
   const media: MarketingMedia = {
@@ -31,7 +38,10 @@ export function fakeMedia(files: MarketingFiles, o: FakeMediaOptions = {}) {
       const a = marketingFixture("analysis") as { id: string };
       return marketingOk({ analysis: { ...a, client, file,
         id: `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`,
-        parts: { ...(a as any).parts, viewerReport: {
+        parts: { ...(a as any).parts, ...(o.audio ? { technical: {
+          status: "present", container: "mp4", durationMs: 2000,
+          audio: { codec: "aac", channels: 2, sampleRateHz: 48000,
+            startMs: 0 } } } : {}), viewerReport: {
           status: "missing", why: "set by the host" } } } as never });
     },
     render: async () => marketingRefuse("not-connected", "off"),
@@ -39,6 +49,7 @@ export function fakeMedia(files: MarketingFiles, o: FakeMediaOptions = {}) {
     generate: async () => marketingRefuse("not-connected", "off"),
     renderPiece: async (client, request) => {
       log.push({ client, request });
+      await o.during?.();
       if (o.off) return marketingRefuse("not-connected", "off");
       if (o.refuse) return marketingRefuse("render-refused", o.refuse);
       if (o.badShape) {
@@ -46,7 +57,8 @@ export function fakeMedia(files: MarketingFiles, o: FakeMediaOptions = {}) {
       }
       n += 1;
       const put = async (name: string, ext: string) => {
-        const r = await files.put(client, { purpose: "media",
+        const r = await files.put(client, { purpose: o.foreignRef
+          ? "logo" : "media",
           bytes: enc(`${name}-${n}`), extension: ext });
         if (!r.ok) throw new Error(r.message);
         return r.ref;
@@ -64,22 +76,28 @@ export function fakeMedia(files: MarketingFiles, o: FakeMediaOptions = {}) {
             lengthMs: 2000 } : {}) } } });
     },
   };
-  return { media, log, renders: () => n };
+  return { media, log, options: o, renders: () => n };
 }
 
 export type FakeViewerOptions = {
   /** A viewer that cannot hear: sound questions are not answered. */
   deaf?: boolean; off?: boolean; wrongFile?: boolean;
+  /** Sound questions marked not applicable; the viewer throws. */
+  soundNotApplicable?: boolean; throws?: boolean;
 };
 
 /** A fake viewer that answers the fixed list for the file. */
 export function fakeViewer(o: FakeViewerOptions = {}): MarketingViewer {
   const watch: MarketingViewer["watch"] = async (_client, file) => {
+    if (o.throws) throw new Error("viewer fell over");
     if (o.off) return marketingRefuse("not-connected", "off");
     const r = marketingFixture("viewer-report") as { answers: any[] };
     const SOUND = ["lips-and-sound", "names-and-prices-said", "voice-tone",
       "music-mood-and-tempo"];
-    const answers = r.answers.map((a) => o.deaf && SOUND.includes(a.question)
+    const answers = r.answers.map((a) => o.soundNotApplicable
+      && SOUND.includes(a.question) ? { question: a.question,
+        result: "not-applicable", reasonData: "No sound." }
+      : o.deaf && SOUND.includes(a.question)
       ? { question: a.question, result: "not-answered",
         reasonData: "This viewer cannot hear." } : a);
     return marketingOk({ report: { ...r, answers, cost: 0,

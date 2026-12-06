@@ -133,9 +133,14 @@ describe("artifact_submit: a deliverable cites what the host rendered", () => {
     expect(said(await deliverable(r, "c".repeat(64))))
       .toMatch(/^not-rendered: no final render/);
   });
-  it("refuses a final whose analysis is missing", async () => {
-    const r = await rig({ media: { noAnalysis: true } });
+  it("refuses a final whose analysis is missing later", async () => {
+    const r = await rig();
     const o = await finalOf(r);
+    const l = await r.ports.store.list("demo-bakery", "analysis");
+    const x = (l as any).records[0];
+    const w = await r.ports.store.remove("demo-bakery", "analysis",
+      x.record.id, x.version);
+    expect(w.ok).toBe(true);
     expect(said(await deliverable(r, o.fileHash)))
       .toMatch(/^not-rendered: the final has no analysis/);
   });

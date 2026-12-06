@@ -22,4 +22,14 @@ describe("marketingViewerHolds", () => {
     expect(marketingViewerHolds([a("motion", "yes"), a("voice-tone", "")],
       ALL)).toEqual(ALL);
   });
+  it("holds a sound question marked not applicable when the file has "
+    + "sound, and accepts it when it has none", () => {
+    const answers = [a("motion", "answered"), a("voice-tone",
+      "not-applicable"), a("artefacts", "not-applicable")];
+    const sound = (hasSound: boolean) => ({ questions: ["voice-tone"],
+      hasSound });
+    expect(marketingViewerHolds(answers, ALL, sound(true)))
+      .toEqual(["voice-tone"]);
+    expect(marketingViewerHolds(answers, ALL, sound(false))).toEqual([]);
+  });
 });

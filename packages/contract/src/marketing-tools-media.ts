@@ -31,6 +31,10 @@ export const MARKETING_RENDER_LIMITS = {
   maxFileChars: 60000, maxFiles: 12, maxTotalChars: 200000,
   maxStills: 12, maxSeconds: 600,
   perTask: { stills: 6, draft: 3, final: 2 },
+  /** Over every task of one piece, so revision rounds end. */
+  perPiece: { stills: 24, draft: 12, final: 6 },
+  /** Renders of one task that failed; then no more are started. */
+  failedPerTask: 6,
 } as const;
 
 /** The three routes of the render service. */
@@ -42,11 +46,20 @@ export const MarketingRenderMode = z.enum(["stills", "draft", "final"]);
 export type MarketingRenderMode = z.infer<typeof MarketingRenderMode>;
 
 const L = MARKETING_RENDER_LIMITS;
-const PATH = /^(?!\/)(?!.*\.\.)(?!.*\/\/)[A-Za-z0-9_./-]{1,120}$/;
+const SEGMENT = /^[A-Za-z0-9_-][A-Za-z0-9_.-]*$/;
+
+/** A path inside a scene: segments of letters, digits, `_`, `-` and
+ * inner dots; no `.` or `..` segment, no empty segment, no slash at
+ * either end. */
+export function marketingRenderPathOk(p: string): boolean {
+  return p.length >= 1 && p.length <= 120 && !p.includes("..")
+    && p.split("/").every((s) => SEGMENT.test(s));
+}
 
 /** One further file of a scene: its path in the scene and its text. */
 export const MarketingRenderFile = z.strictObject({
-  path: z.string().regex(PATH),
+  path: z.string().refine(marketingRenderPathOk,
+    { message: "a path of plain segments inside the scene" }),
   text: z.string().max(L.maxFileChars),
 });
 
@@ -70,9 +83,10 @@ function checkFiles(v: Draw, ctx: Ctx) {
   if (files.length > L.maxFiles) {
     fail(ctx, ["files"], `at most ${L.maxFiles} further files`);
   }
-  const paths = files.map((f) => f.path);
+  const paths = files.map((f) => f.path.toLowerCase());
   if (new Set(paths).size !== paths.length || paths.includes("index.html")) {
-    fail(ctx, ["files"], "one file for each path, and none is index.html");
+    fail(ctx, ["files"], "one file for each path (letter case is not a "
+      + "difference), and none is index.html");
   }
   const total = files.reduce((n, f) => n + f.text.length, v.source.length);
   if (total > L.maxTotalChars) {
@@ -137,11 +151,21 @@ export type MarketingRenderOutput = z.infer<typeof MarketingRenderOutput>;
 
 /** The hold a deliverable carries for each question the viewer did
  * not answer: a row of its `stillToConfirm`, held for the client's own
- * look and listen, whose item begins with this text and the question. */
+ * look and listen, whose item begins with this text and the question.
+ * A design deliverable has no such table: its `summary.limits` holds
+ * the same text. */
 export const MARKETING_VIEWER_HOLD = {
   itemPrefix: "viewer not answered: ", heldFor: "final-listen",
-  who: "client",
+  who: "client", designField: ["summary", "limits"],
 } as const;
+
+/** The questions that need sound. For a file that has a sound track
+ * they are held unless answered; `not-applicable` is accepted only
+ * for a file with no sound. */
+export const MARKETING_VIEWER_SOUND_QUESTIONS = [
+  "lips-and-sound", "names-and-prices-said", "voice-tone",
+  "music-mood-and-tempo",
+] as const;
 
 /** The longest a render job may stay queued before the host calls it
  * failed, in minutes: a crash must not block the piece for ever. */
