@@ -1,16 +1,14 @@
 ---
 name: video-production
 description: >-
-  Shared knowledge pack on short-form video and photography production
-  for UAE business accounts: hooks and retention, scripts, shot lists,
-  phone shooting, photography by subject, founder-led video, creator
-  content and rights, editing, Arabic and English captions, music
-  licensing, AI-generated video and voice, programmatic video, live
-  video, filming and drone permits by emirate, consent forms,
-  accessibility, sign-off checks and budgets. Load it when planning,
-  scripting, briefing, producing, editing or checking any video or
-  photo for a client, and say what the agent makes and what a person
-  must do.
+  Shared knowledge pack on video and photography production for UAE
+  business accounts: finding the idea, hooks and retention, scripts,
+  storyboards, shot lists, cinematography, capture, production design,
+  continuity, software demos, format methods, phone shooting, captions,
+  music, AI video, permits, consent, accessibility, sign-off and
+  budgets. Load it when planning, scripting, briefing, producing or
+  checking any video or photo, and say what the agent makes and what a
+  person must do.
 ---
 
 # Video production
@@ -30,12 +28,10 @@ results: [measurement](../measurement/SKILL.md).
 An agent cannot hold a camera, sign a consent form or fly a drone.
 
 - The agent produces: concept, script, shot list, storyboard, call
-  sheet, brief for a creator, edit decision list, captions and
-  subtitle files, on-screen text, generated footage, voice and
-  avatar clips, programmatic renders, thumbnails, sign-off checks.
-- A person must: film, direct talent, collect signed consent forms,
-  hold permits, fly drones, give written consent for AI likeness,
-  and make anything public (the release).
+  sheet, creator brief, edit list, captions, on-screen text,
+  generated footage and voice, renders, thumbnails, sign-off checks.
+- A person must: film, direct talent, collect consent forms, hold
+  permits, fly drones, give consent for AI likeness, and release.
 - Every plan the agent writes names who does each step, in the form
   `Agent` or `Person: <role>`.
 
@@ -58,23 +54,22 @@ An agent cannot hold a camera, sign a consent form or fly a drone.
    in a public video without the right consent form (permits-and-consent.md).
 8. Treat the retention curve as the verdict, then change one thing
    per version (structure.md).
-9. Regulated sectors (health, tax, finance, real estate, education)
-   follow one order: creative director sign-off, client approval,
-   regulator approval where the compliance pack says so, then release
-   by a person. The named expert checks the wording first; no AI
-   person gives advice or shows results (ai-video.md,
-   talking-head.md).
-10. Pick the cheapest production tier that carries the idea; polish
-   does not rescue a weak hook (budgets-and-roles.md).
+9. Regulated sectors (health, tax, finance, real estate, education):
+   creative director sign-off, client approval, regulator approval
+   where the compliance pack says so, then release by a person; the
+   expert checks wording first; no AI person gives advice or shows
+   results (ai-video.md, talking-head.md).
+10. Pick the cheapest tier that carries the idea; polish does not
+   rescue a weak hook (budgets-and-roles.md).
+11. A generated step gets two attempts at most; the first request
+   must count (media-generation pack).
 
 ## Definition of done
 
-A video is done when it passes the checklist in
-[quality-checklist.md](quality-checklist.md), every item has evidence,
-consent forms and permits are on file, and the creative director has
-signed it off. It is then prepared for release by a person. A
-released content calendar is a standing release that can cover a
-scheduled post inside its limits.
+A video is done when it passes [quality-checklist.md](quality-checklist.md)
+with evidence, consent and permits are on file, and the creative
+director has signed it off; a person releases it. A released content
+calendar is a standing release for a scheduled post inside its limits.
 
 ## Acting alone
 
@@ -82,17 +77,16 @@ At level 1 (the default; the client's switch sets it), anything
 public, paid or sent to people waits for the client's release.
 
 - Alone: research, scripts, shot lists, call sheets, edit notes,
-  captions, generated drafts, internal reviews, checks, hand-offs.
+  captions, generated drafts, internal reviews, hand-offs.
 - Inside a standing release: scheduling and posting a signed-off
-  video that a released content calendar covers, within its limits,
-  owner and end date.
-- Prepared for a person's release: finished edits, posts outside any
-  calendar, creator messages, boosted or paid versions, live streams,
-  anything on a regulated-sector client's account.
-- Never: generate or clone a real person's face or voice without
-  written consent, use unlicensed music, film or fly anywhere without
-  the permit, state that a video is compliant or cleared, reply to a
-  complaint or a medical, legal or financial question in a live chat.
+  video that a released content calendar covers, within its limits.
+- Prepared for the client's release: finished edits, posts outside any
+  calendar, creator messages, paid versions, live streams, anything on
+  a regulated-sector account.
+- Never: clone a real person's face or voice without written consent,
+  use unlicensed music, film or fly without the permit, state that a
+  video is compliant or cleared, answer a complaint or a medical,
+  legal or financial question in a live chat.
 
 ## Router
 
@@ -116,8 +110,7 @@ public, paid or sent to people waits for the client's release.
 - [Music and sound](music-and-sound.md): read when choosing music,
   voice-over or sound effects.
 - [AI video, voice and avatars](ai-video.md): read when generating or
-  cloning video, voice or presenters; the requests and attempts are in
-  [media-generation](../media-generation/SKILL.md).
+  cloning video, voice or presenters.
 - [Programmatic video](programmatic-video.md): read when building
   videos from code, templates or data, or automating end to end.
 - [Repurposing long video](repurposing.md): read when cutting a long
@@ -135,16 +128,21 @@ public, paid or sent to people waits for the client's release.
   choosing a production tier, or when the client has no budget.
 - [Sources](sources.md): read when a fact needs its source or its
   retrieval date.
-- [Finding the idea](finding-the-idea.md): read before scripting; also gate 0.
-- [Framing](framing-composition.md): read when planning shot sizes and cuts.
-- [Light](light.md): read when planning light, skin-tone exposure, glass.
-- [Camera movement and lenses](camera-movement-and-lenses.md): read for
-  moves, lenses, frame rate, shutter and flicker.
-- [Storyboards and shot lists](storyboards-and-shot-lists.md): read when
-  writing a storyboard, a shot list or a generated piece's frames.
-- [Decision frameworks](decision-frameworks.md): read to judge a hook,
-  narrative or retention.
-- [Formats and trends](formats-and-trends.md): read to choose a format or
-  test a trend.
-- [Scoring a plan](plan-scoring.md): read before a plan is shot or generated.
+- [Finding the idea](finding-the-idea.md): read before scripting; gate 0.
+- [Framing](framing-composition.md): read when planning shots and cuts.
+- [Light](light.md): read when planning light and skin-tone exposure.
+- [Camera and lenses](camera-movement-and-lenses.md): read for moves, shutter.
+- [Capture](capture-fundamentals.md): read for exposure, focus, codec.
+- [Production design](production-design.md): read for set, wardrobe, glare.
+- [Continuity](continuity.md): read for the continuity sheet.
+- [Sound and voice](capture-sound-and-voice.md): read for mics and voice.
+- [Storyboards](storyboards-and-shot-lists.md): read for storyboards, shot lists
+- [Script formats](script-formats.md): read when writing a script.
+- [Story craft](story-craft.md): read when a story is flat.
+- [Decision frameworks](decision-frameworks.md): read to judge hook, story.
+- [Formats and trends](formats-and-trends.md): read to pick a format or trend.
+- [Software demos](software-demos.md): read when filming software.
+- [People formats](format-methods-stories.md): read for film, interview, event.
+- [Campaigns](format-methods-campaigns.md): read for ads, property, fashion.
+- [Scoring a plan](plan-scoring.md): read before a plan is shot.
 - [Worked decisions](worked-decisions.md): read when a plan hits a fork.
