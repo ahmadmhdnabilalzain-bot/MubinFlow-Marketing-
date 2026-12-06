@@ -1,0 +1,130 @@
+# Model families: what each is and what it will not do
+
+Verified: 2026-12-06
+
+Use when choosing or re-choosing a model. Not a price list: a price is the
+host's estimate for the exact request [S19]. Not a ranking: a ranking says
+which output voters liked, not which model fits the job (see
+[choose the model](../playbooks/choose-the-model.md)). The catalogue turns
+over month by month; the host's model list for the account decides what you
+may name, and this file says what to expect of what it lists.
+
+## The owner's three, and their place
+
+The owner named three. Each is the first model to test for its kind of job;
+none is the answer to every job.
+
+- Pictures where the layout, the real product or an edit must hold:
+  GPT Image 2.6.
+- Pictures where many references, a character across edits or a real place
+  matter, and film frames: Nano Banana 2.1.
+- Film, from a still, from references or from words, with sound:
+  Seedance 2.5.
+
+## GPT Image 2.6 (OpenAI)
+
+- Two variants. Flare is the smaller model for speed: everyday content,
+  drafts, series. Sunburst is the base model for more detail or precise
+  edits, slower [S1][S24].
+- Fields on the maker's API: `quality` (auto, low, medium, high, xhigh,
+  max: how much visual detail, such as texture or small lettering),
+  `complexity` (low, medium, high: how much the model plans before it
+  renders; high when omitted), `size`, `background`, `output_format`,
+  `markup` on edits [S1]. Higgsfield's own page lists quality Low to Max,
+  1K, 2K or 4K, opaque or transparent background, PNG, GIF or SVG [S24].
+  Higgsfield's API catalogue does not list it on the page read [S26]: take
+  field names from the host's list, never from the maker's API.
+- Custom size: both edges multiples of 16, aspect ratio between 1:3 and
+  3:1 [S1].
+- Strengths: a prompt written as a spec holds, layout in zones, edits that
+  change one thing and keep the rest, transparent assets, a looping GIF,
+  an SVG mark [S1][S24]. It leads the human-vote board read for this
+  project (Sunburst first by about 40 points) [judgment: the board is
+  `docs/research/s4-sb-leaders.md`, read 2026-12-06].
+- Limits that matter here: it renders quoted text, but the agency never
+  asks a model for words on screen (the renderer lays them on). If part of
+  an image must stay pixel-identical, the maker itself says composite the
+  approved edit into the original [S1]. Omit `input_fidelity` on edits [S1].
+- Use Flare to find the shot and Sunburst to finish it; try Flare on the
+  same prompt, references, size and quality before paying for Sunburst
+  [S1].
+
+## Nano Banana 2.1 (Google)
+
+- Model code `gemini-nano-banana-2.1`; an update to Nano Banana 2 with
+  better quality and realism at 1K (default), 2K and 4K, fixed tiling on
+  1:4, 4:1, 1:8 and 8:1 at 2K and 4K, better text rendering, up to 14
+  reference images (up to 4 characters, up to 10 objects), grounding with
+  Google Web and Image Search, thinking levels minimal, medium (default)
+  and high [S5][S24].
+- Google's own claims for 2.1: better visual design, mask-based editing,
+  subject consistency and more natural images [S6]. These are the maker's
+  claims; the project's test decides.
+- Image grounding can look up a real building, species or place, and
+  cannot look up people [S4]. Use it for a landmark's look, never to
+  fetch a person.
+- Every output carries C2PA Content Credentials and a SynthID mark [S3].
+  Never strip either (SKILL.md, Never).
+- Strengths: many references with roles, a character kept across edits,
+  conversational edits ("change only the shirt"), wide and tall formats,
+  cheap drafts at a small size [S3][S4].
+- Limits: on the board read it ranks below GPT Image 2.6 and several others
+  [judgment: `docs/research/s4-sb-leaders.md`]; Higgsfield's guide advises
+  against generating a person from scratch with the Pro model because
+  symmetric faces degrade once animated, and that its edits can shift the
+  whole frame's colour, so approved edits are masked onto the original
+  [S23]. Treat 2.1 the same until a test says otherwise [judgment].
+- Shared family names do not guarantee the same reading of a prompt: a
+  prompt written for Pro or 2 is re-tested on 2.1 [S23].
+
+## Seedance 2.5 (ByteDance)
+
+- Five workflows on Higgsfield's API: text to video, image to video,
+  reference to video, video edit, video extend [S9].
+- Duration 4 to 30 seconds, default 5 [S10][S11]. Resolution 480p, 720p
+  (default) or 1080p on the API pages read [S10]; 4K added in the app on
+  2026-11-11, 4 to 30 seconds, bitrate affects detail and cost [S24].
+- `bitrate_mode` standard or high (default high); `generate_audio` default
+  true; text to video has `aspect_ratio` (16:9 default; 4:3, 1:1, 3:4,
+  9:16, 21:9) and `output_format` mp4 or mov [S10].
+- Image to video: `image_url` required, prompt optional, framing follows
+  the image, `end_image_url` optional [S11].
+- Reference to video: up to 30 images, 10 videos, 10 audio files, at most
+  50 items; at least one array required; audio alone is accepted; each of
+  video and audio is normalised to at most 30 seconds in total [S12].
+- Video edit takes a source video and no duration (the output keeps the
+  source's length within about 0.3 seconds and its framing) [S13][S7].
+  Extend takes a source video and a duration of 4 to 30 [S14].
+- Draft Mode: a 480p draft first, then a render of the one chosen at 1080p
+  (4K later), keeping prompt, references, seed, ratio and duration; a
+  draft costs fewer credits [S24]. Seedance 2.5 Flash: 480p or 720p, for
+  checking motion, composition or a camera move [S24].
+- On the film board read for this project Seedance 2.5 sits in a top-eight
+  band with overlapping intervals, behind Wan 3.0 and MiniMax H3 on the
+  point estimate [judgment: `docs/research/s4-sb-leaders.md`]. The owner
+  chose it; what the ranking omits is why it still wins here: references
+  with roles, a last frame, audio in the same pass, edit and extend in
+  one family, and a maker guide that covers all of it [S7].
+- Limits: timestamps are time budgets, not edit points; subtitles, signs
+  and exact figures need prepared material and post-production [S7].
+
+## The rest of the catalogue, as second opinions
+
+Higgsfield's own routing: exact text or layout, GPT Image; a person, Soul
+2.0 or Seedream Pro or a trained character; vector and brand, Recraft;
+film frames, Soul Cinema; extreme tall or wide formats, Grok Imagine; an
+end-frame clip with audio, Veo 3.1 Lite or the Seedance family; a sound-
+critical brief, compare HappyHorse; a transferred performance, motion
+control [S23]. Kling 4.0 and its Flash version exist for film [S24].
+Use these when the first choice fails twice for one kind of job
+(see [after a refusal](../playbooks/after-a-refusal.md)), and name the
+reason in `why`.
+
+## What no model here does
+
+Seeds: Higgsfield says it does not expose seed, steps or CFG on most
+models; identity is held by references and anchor images, so "make this
+again" means reusing an asset, not a number [S23]. Where the host does
+show a seed (Seedance Draft keeps it [S24]), record it in `settings`.
+Reliable Arabic or English lettering on a pack, a sign or a screen: not
+asked of any model (the renderer does it).

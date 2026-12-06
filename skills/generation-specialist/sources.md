@@ -9,7 +9,7 @@ Every source below was opened and read on 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: GPT-Image-2.6 Flare and Sunburst, parameters, prompting rules, edits, text, transparency
+- supports: GPT-Image-2.6 variants, parameters, prompting rules, edits
 
 ## S2
 - title: GPT-Image-2.6 prompting guide (cookbook)
@@ -27,7 +27,7 @@ Every source below was opened and read on 2026-12-06.
 - published: 2026-03-06
 - retrieved: 2026-12-06
 - tier: P
-- supports: Nano Banana formulas, 14 references, ratios, C2PA and SynthID, text rules
+- supports: Nano Banana formulas, 14 references, ratios, C2PA, SynthID
 
 ## S4
 - title: Getting the most out of Nano-Banana 2
@@ -45,7 +45,7 @@ Every source below was opened and read on 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: model code, 1K 2K 4K, 14 references, 4 characters and 10 objects, thinking levels
+- supports: model code, 1K 2K 4K, 14 references, thinking levels
 
 ## S6
 - title: Nano Banana 2.1
@@ -54,7 +54,7 @@ Every source below was opened and read on 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: maker's claims for 2.1: design, mask edits, subject consistency, text
+- supports: maker's claims for 2.1: design, mask edits, consistency
 
 ## S7
 - title: Seedance 2.5 prompt guide
@@ -63,7 +63,7 @@ Every source below was opened and read on 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: core formula, reference roles, stages, timestamps, edit, extend, keyframes, camera terms, limits
+- supports: prompt formula, reference roles, stages, edit, extend, limits
 
 ## S8
 - title: Seedance 2.5 prompting
@@ -72,7 +72,7 @@ Every source below was opened and read on 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: X
-- supports: five-layer scaffold, shot clause first, one action arc, no subtitles, durations
+- supports: five-layer scaffold, shot first, one action arc, durations
 
 ## S9
 - title: Seedance 2.5 API overview
@@ -216,7 +216,7 @@ Every source below was opened and read on 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: launch notes: Nano Banana 2.1, GPT Image 2.6, Seedance 2.5 4K, Draft Mode, Flash
+- supports: launch notes: Nano Banana 2.1, GPT Image 2.6, Seedance 2.5
 
 ## S25
 - title: Seedance 2.5 on Higgsfield
@@ -234,7 +234,7 @@ Every source below was opened and read on 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: image catalogue of the API; GPT Image 2.6 and Nano Banana 2.1 not listed there
+- supports: image catalogue of the API; the two image models not listed
 
 ## S27
 - title: Higgsfield API documentation index
@@ -243,4 +243,4 @@ Every source below was opened and read on 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
-- supports: source priority: a model absent from the API docs is not shown unavailable
+- supports: source priority: absence from the API docs proves nothing

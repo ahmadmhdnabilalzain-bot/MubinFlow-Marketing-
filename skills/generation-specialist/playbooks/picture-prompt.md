@@ -1,0 +1,80 @@
+# Playbook: write a picture prompt
+
+Verified: 2026-12-06
+
+## Trigger
+
+An asset of kind `picture` has its model chosen. Also the still that a
+`film-from-still` will start from.
+
+## Inputs
+
+The asset row's purpose, `production-plan` shot, `brand-guidelines`, the
+client's reference pictures, `arabic-brand-sheet` where Arabic is laid on
+later. Structure per model: [picture prompt
+anatomy](../frameworks/picture-prompt-anatomy.md).
+
+## Steps
+
+1. State the destination's shape and where the renderer will place words
+   and the logo. Done when the ratio is set as a field (never only in the
+   prompt) and the clean areas are described by position [S23].
+2. If a real product, place or person is shown, attach the client's
+   picture as a reference with a role, and decide the fall-back composite
+   now ([references and consistency](references-and-consistency.md)). Done
+   when each real element has a reference or a composite row.
+3. Write the prompt in the model's own order: the spec for GPT Image 2.6,
+   the narrative for Nano Banana 2.1. Done when it names use, subject,
+   setting, light, framing, style, what stays clean and what must not
+   appear.
+4. Remove everything a model cannot hold: words, logos, small figures, a
+   count above three, fine hands (see the [fault
+   catalogue](../frameworks/fault-catalogue.md)). Done when no clause
+   depends on one.
+5. Set the size, quality and variant on the smallest tier that serves the
+   destination ([settings and cost](settings-and-cost.md)). Done when each
+   costly field is set explicitly.
+6. Write three accept rows from the real faults of this subject
+   ([accept rows](../frameworks/accept-rows.md)). Done when each can be
+   passed or failed by looking.
+7. Run the [pre-submit check](../checklists/before-submit.md). Done when it
+   passes on evidence.
+
+## Decision points
+
+- A draft first or the final at once: draft on Flare or the smaller size
+  when the composition is open (an unfixed scene, a new look); the final
+  directly when the shot is a clean edit of a client's picture. A draft is
+  a paid attempt: it counts in `attempts` and in the estimate [judgment].
+- Pictures that will become film: the still is made at the film's aspect
+  ratio and at the size the film model needs, never larger; a still that
+  needs cropping loses the framing the film will follow [S11].
+- A series (six variants of one scene): fix every constant in one block of
+  the prompt and change one variable per variant, so differences can be
+  read ([references and consistency](references-and-consistency.md)).
+- Wide or tall assets (1:4 to 1:8): Nano Banana 2.1 fixed tiling at 2K and
+  4K on these ratios [S5]; GPT Image 2.6 allows 1:3 to 3:1 [S1].
+
+## Quality gate
+
+The prompt, read aloud, describes a photograph a person could take; every
+reference has a role; no word the renderer should set is in the prompt; the
+fields hold the shape and the cost.
+
+## Output
+
+`promptData`, `references`, `settings` and `accept` of the asset row.
+
+## Failure modes
+
+- The ratio only in the prompt text while the field sits at its default:
+  Higgsfield names this the classic error [S23].
+- "Make it look expensive": mood words with no light, material or framing.
+- Asking for a product "exactly as shown" and trusting it: the model keeps
+  it in part; the accept row checks it and the composite stands behind it.
+- A prompt copied from the other model's guide.
+- Iterating without a hypothesis: say what failed, change one thing [S23].
+
+## Effort
+
+Fifteen minutes an asset; an hour for a hero still with references.

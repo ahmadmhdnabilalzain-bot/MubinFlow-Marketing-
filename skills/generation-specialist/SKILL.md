@@ -146,8 +146,8 @@ Frameworks:
   can pass or fail by looking.
 - [Recipes: food and interiors](frameworks/recipes-food-and-interiors.md):
   read for those two subjects.
-- [Recipes: cars, fashion, property](frameworks/recipes-cars-fashion-property.md):
-  read for those three subjects.
+- [Recipes: cars, fashion, property](
+  frameworks/recipes-cars-fashion-property.md): read for those three subjects.
 - [Dress, settings and gestures](frameworks/emirates-dress-settings.md): read
   before any person or place from the Emirates is described.
 
