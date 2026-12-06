@@ -3,10 +3,10 @@
 // against its schema on the way in; one that fails is never stored.
 import { z } from "zod";
 import {
-  Id, MarketingAccountState, MarketingAction, MarketingAgentRun,
-  MarketingClientId, Timestamp,
-  MarketingAnalysis, MarketingArabicCheck, MarketingArabicReview,
-  MarketingAttemptDecision,
+  MarketingAccountState, MarketingAction, MarketingAgentRun,
+  Timestamp,
+  MarketingAnalysis, MarketingArabicCheck, MarketingArabicConfirmation,
+  MarketingArabicReview, MarketingPieceTexts, MarketingAttemptDecision,
   MarketingAudienceSpec, MarketingBatch, MarketingBrandSheet,
   MarketingCampaignSpec, MarketingCapability, MarketingCharge,
   MarketingClientIntake, MarketingClientProfile, MarketingClientSettings,
@@ -24,18 +24,22 @@ import {
   MarketingRelease,
   MarketingScope, MarketingSpendEntry, MarketingStandingRelease,
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
-  MarketingTermsAcceptance, MarketingTopUp,
+  MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
+  MarketingConversation, MarketingPayloadBody, Id,
 } from "@payroll/contract";
-import {
-  MarketingArabicConfirmation, MarketingArabicFile,
-  MarketingArabicLettering, MarketingPieceTexts,
-} from "../services/arabic-records";
+import { MarketingArabicLettering } from "../services/arabic-records";
 
 function def<S extends z.ZodType>(
   schema: S, key: (r: z.infer<S>) => string, createOnly = false,
 ) {
   return { schema, key, createOnly };
 }
+
+// contract: missing. A payload body has no id of its own: it is stored
+// under the `ref` of the action that carries it, never replaced.
+export const MarketingStoredPayload = z.strictObject({
+  client: MarketingClientId, ref: Id, body: MarketingPayloadBody,
+});
 
 // contract: missing. What was concluded when a comment or message was
 // first classified, kept so a replay is known. Fields it needs: the
@@ -102,7 +106,6 @@ export const MARKETING_COLLECTIONS = {
   analysis: def(MarketingAnalysis, (r) => r.id),
   "arabic-check": def(MarketingArabicCheck, (r) => r.id, true),
   "arabic-review": def(MarketingArabicReview, (r) => r.id),
-  "arabic-file": def(MarketingArabicFile, (r) => r.asset, true),
   "piece-texts": def(MarketingPieceTexts,
     (r) => `${r.piece}/${r.version}`, true),
   "arabic-confirmation": def(MarketingArabicConfirmation,
@@ -117,6 +120,8 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.customer}/${r.consent}`),
   "provider-charge": def(MarketingProviderCharge, (r) => r.providerRef),
   "callback-event": def(MarketingCallbackEvent, (r) => r.id, true),
+  payload: def(MarketingStoredPayload, (r) => r.ref, true),
+  conversation: def(MarketingConversation, (r) => r.id),
   document: def(MarketingStoredDocument, (r) =>
     `${r.envelope.artifact}/${r.envelope.version}`),
 } as const;

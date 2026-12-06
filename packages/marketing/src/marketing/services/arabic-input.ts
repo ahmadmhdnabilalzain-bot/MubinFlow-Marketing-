@@ -6,7 +6,7 @@ import type { MarketingArabicFacts } from "./arabic-facts";
 
 /** What the check needs from the operator's settings. */
 export type MarketingArabicSettings = {
-  transcriptThresholds: { pass: number; fail: number };
+  transcriptThresholds: { fail: number };
   minViewerConfidence: number;
 };
 
@@ -44,7 +44,8 @@ function speechOf(f: MarketingArabicFacts, s: MarketingArabicSettings,
   const viewer = marketingArabicViewer(analysis, f.master);
   const c = f.confirmation;
   return { fileHash: f.file.hash, minViewerConfidence: s.minViewerConfidence,
-    compare: { transcriptThresholds: { pass: s.transcriptThresholds.pass,
+    // engine: its schema still requires `pass`, which it does not read
+    compare: { transcriptThresholds: { pass: 0,
       fail: s.transcriptThresholds.fail },
       protectedTerms: f.terms },
     ...(transcript === undefined ? {} : { transcript }),
@@ -61,10 +62,11 @@ export function marketingArabicEngineInput(
   const speech = s ? speechOf(f, s, analysis) : undefined;
   const r = f.review;
   return {
-    texts: { ...(t?.caption === undefined ? {} : { caption: t.caption }),
-      ...(t?.speechScript === undefined ? {}
-        : { speechScript: t.speechScript }),
-      onScreen: t?.onScreen ?? [] },
+    texts: { ...(t?.captionData === undefined ? {}
+      : { caption: t.captionData }),
+    ...(t?.speechScriptData === undefined ? {}
+      : { speechScript: t.speechScriptData }),
+    onScreen: t?.onScreenData ?? [] },
     brandSheetConfirmed: f.sheetState === "released",
     ...(r ? { review: { author: r.author, reviewer: r.reviewer,
       verdict: r.verdict, findings: r.findings } } : {}),

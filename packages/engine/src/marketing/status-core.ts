@@ -31,6 +31,7 @@ export const MARKETING_STATUS_CODES = [
   "standing-release-invalid",
   "not-a-person",
   "not-releasable",
+  "released-by-show",
   "not-shown",
   "no-showing-class",
   "already-superseded",
@@ -63,10 +64,24 @@ export const no = (code: MarketingStatusCode, message: string): Out =>
 export const done = (
   env: MarketingEnvelope,
   patch: Partial<MarketingEnvelope>,
-): Out => ({ ok: true, envelope: { ...env, ...patch } });
+): Out => {
+  try {
+    return { ok: true, envelope: { ...env, ...patch } };
+  } catch {
+    return no("invalid-move", "The envelope is not readable.");
+  }
+};
 
 /** The latest date among the envelope's own date and its steps. */
 export function marketingLastDate(env: MarketingEnvelope): string {
+  try {
+    return lastDate(env);
+  } catch {
+    return "9999-12-31";
+  }
+}
+
+function lastDate(env: MarketingEnvelope): string {
   const dates = [env.date, ...env.reviews.map((r) => r.date)];
   for (const b of [env.signOff, env.approval, env.clientApproval]) {
     if (b) dates.push(b.date);
@@ -76,6 +91,14 @@ export function marketingLastDate(env: MarketingEnvelope): string {
 
 /** Refuses a date after today or before any earlier step. */
 export function badDate(c: MarketingMoveContext, date: string): Out | null {
+  try {
+    return dateProblem(c, date);
+  } catch {
+    return no("invalid-move", "The date cannot be checked.");
+  }
+}
+
+function dateProblem(c: MarketingMoveContext, date: string): Out | null {
   if (date > c.facts.today) {
     return no("date-in-future", `${date} is after today.`);
   }
@@ -85,5 +108,11 @@ export function badDate(c: MarketingMoveContext, date: string): Out | null {
   return null;
 }
 
-export const wrongStatus = (c: MarketingMoveContext, want: string): Out =>
-  no("wrong-status", `A ${c.env.status} document cannot ${want}.`);
+export const wrongStatus = (c: MarketingMoveContext, want: string): Out => {
+  try {
+    return no("wrong-status",
+      `A ${String(c.env.status)} document cannot ${String(want)}.`);
+  } catch {
+    return no("wrong-status", "The document is not in the right status.");
+  }
+};

@@ -3,13 +3,13 @@
 // new render needs a new one. It does not lift a failed comparison:
 // the engine alone decides what a confirmation counts for.
 import { z } from "zod";
-import { Id, MarketingClientId } from "@payroll/contract";
+import { MarketingClientId, MarketingId } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingPorts } from "../ports";
 import { marketingAuditNow, marketingDoor, marketingNow } from "./common";
 import { marketingArabicFacts } from "./arabic-facts";
 
 const Confirm = z.strictObject({ session: z.string().min(1).max(200),
-  client: MarketingClientId, piece: Id });
+  client: MarketingClientId, piece: MarketingId });
 
 /** Why a confirmation was refused. */
 export type MarketingArabicConfirmCode = "bad-input" | "card-number-refused"

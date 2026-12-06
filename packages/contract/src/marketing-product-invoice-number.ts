@@ -1,7 +1,8 @@
 // The number an invoice carries, kept so that two charges can never
 // share one.
 import { z } from "zod";
-import { Id, Timestamp } from "./primitives";
+import { Timestamp } from "./primitives";
+import { MarketingId } from "./marketing-id";
 import { MarketingClientId } from "./marketing-product-ids";
 
 const ISSUER = /^[a-z0-9][a-z0-9-]{1,62}$/;
@@ -37,7 +38,7 @@ export const MarketingInvoiceNumber = z.strictObject({
   issuer: z.string().regex(ISSUER),
   year: z.number().int().min(2000).max(2999),
   number: z.number().int().min(1),
-  charge: Id,
+  charge: MarketingId,
   client: MarketingClientId,
   issuedAt: Timestamp,
 }).refine((n) => n.issuedAt.slice(0, 4) === String(n.year),

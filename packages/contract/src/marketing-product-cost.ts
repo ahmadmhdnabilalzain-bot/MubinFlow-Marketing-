@@ -1,6 +1,7 @@
 // What the operator pays for a client, and what platforms spend.
 import { z } from "zod";
-import { Id, IsoDate, Money, Timestamp, text } from "./primitives";
+import { IsoDate, Money, Timestamp, text } from "./primitives";
+import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
 import {
   MarketingAdPlatformId,
@@ -26,14 +27,14 @@ function aedOf(micros: number, aedPerUsd: string): number {
 
 /** The actual cost of one call or fee, for one client. Key: its id. */
 export const MarketingCostEntry = z.strictObject({
-  id: Id,
+  id: MarketingId,
   client: MarketingClientId,
   period: MarketingPeriod,
-  piece: Id.optional(),
+  piece: MarketingId.optional(),
   provider: text(1, 60),
   source: z.strictObject({
     type: MarketingCostSource,
-    id: Id.optional(),
+    id: MarketingId.optional(),
   }),
   cost: MarketingUsdMicros,
   rate: MarketingRate,
@@ -63,7 +64,7 @@ export const MarketingSpendEntry = z.strictObject({
   client: MarketingClientId,
   period: MarketingPeriod,
   platform: MarketingAdPlatformId,
-  campaign: Id,
+  campaign: MarketingId,
   day: IsoDate,
   reported: Reported,
   aed: Money,

@@ -5,7 +5,7 @@
 // and the script is never given to the Media or Viewer port.
 import { z } from "zod";
 import {
-  Id, MarketingClientId, type MarketingAnalysis,
+  MarketingClientId, MarketingId, type MarketingAnalysis,
 } from "@payroll/contract";
 import {
   marketingCarriesArabic, type MarketingArabicProblem,
@@ -30,7 +30,7 @@ export type MarketingArabicPorts = Pick<MarketingPorts, "store"
 export type MarketingArabicSettingsReader =
   () => Promise<MarketingArabicSettings>;
 
-const Check = z.strictObject({ client: MarketingClientId, piece: Id });
+const Check = z.strictObject({ client: MarketingClientId, piece: MarketingId });
 
 /** Why the Arabic check refused. */
 export type MarketingArabicCheckCode = "bad-input" | "card-number-refused"
@@ -103,7 +103,7 @@ export function marketingArabic(
   };
   const run = async (c: string, p: string) => {
     const first = await marketingArabicFacts(ports.store, c, p);
-    const speech = marketingCarriesArabic(first.texts?.speechScript);
+    const speech = marketingCarriesArabic(first.texts?.speechScriptData);
     const got = speech ? await listen(c, first, await analyse(c, first))
       : { a: undefined, changed: false };
     const now = await marketingNow(ports);

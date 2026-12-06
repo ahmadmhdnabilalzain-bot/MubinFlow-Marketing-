@@ -3,12 +3,10 @@
 // engine holds the piece for it. Words are data and go nowhere else.
 import {
   MarketingArabicBrandSheetBody, type MarketingAnalysis,
-  type MarketingArabicReview,
+  type MarketingArabicConfirmation, type MarketingArabicReview,
+  type MarketingPieceTexts,
 } from "@payroll/contract";
-import type {
-  MarketingArabicConfirmation, MarketingArabicFile,
-  MarketingArabicLettering, MarketingPieceTexts,
-} from "./arabic-records";
+import type { MarketingArabicLettering } from "./arabic-records";
 import type { MarketingStoreOps } from "../ports";
 
 /** Every stored fact the check rests on. */
@@ -18,7 +16,7 @@ export type MarketingArabicFacts = {
   terms?: string[];
   sheetState: "released" | "none" | "unreadable";
   arabicCheckOn: boolean;
-  file?: MarketingArabicFile;
+  file?: { asset: string; hash: string; at: string };
   master?: string;
   lettering?: MarketingArabicLettering;
   confirmation?: MarketingArabicConfirmation;
@@ -62,20 +60,20 @@ async function sheet(s: MarketingStoreOps, client: string) {
 
 async function fileFacts(s: MarketingStoreOps, client: string,
   piece: string) {
-  const files = await all(s, client, "arabic-file",
-    (f) => f.piece === piece);
-  const file = latest<MarketingArabicFile>(files, (f) => f.at);
-  if (!file) return {};
-  const a = await s.get(client, "media-asset", file.asset);
-  const master = a.ok && a.record.piece === piece
-    ? a.record.master : undefined;
-  const l = await s.get(client, "arabic-lettering", file.asset);
+  const assets = await all(s, client, "media-asset",
+    (a) => a.piece === piece && a.hash && a.master);
+  const a = latest(assets, (x) => x.signOff?.at ?? "");
+  if (!a) return {};
+  const file = { asset: a.id, hash: a.hash as string,
+    at: a.signOff?.at ?? "" };
+  const l = await s.get(client, "arabic-lettering", a.id);
   const c = await s.get(client, "arabic-confirmation",
     `${piece}/${file.hash}`);
-  const an = master === undefined ? [] : await all(s, client, "analysis",
+  const master = a.master as string;
+  const an = await all(s, client, "analysis",
     (x) => x.file === master && x.analysedAt >= file.at);
   const analysis = latest(an, (x) => x.analysedAt);
-  return { file, ...(master ? { master } : {}),
+  return { file, master,
     ...(l.ok ? { lettering: l.record } : {}),
     ...(c.ok ? { confirmation: c.record } : {}),
     ...(analysis ? { analysis } : {}) };
@@ -90,7 +88,8 @@ export async function marketingArabicFacts(
     await all(s, client, "piece-texts", (t) => t.piece === piece),
     (t) => t.version);
   const reviews = await all(s, client, "arabic-review",
-    (r) => "piece" in r.subject && r.subject.piece === piece);
+    (r) => "piece" in r.subject && r.subject.piece === piece
+      && texts !== undefined && r.textsVersion === texts.version);
   const review = latest<MarketingArabicReview>(reviews,
     (r) => `${r.at}|${r.id}`);
   const set = await s.get(client, "settings", client);

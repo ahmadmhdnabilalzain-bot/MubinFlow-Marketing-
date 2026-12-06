@@ -14,6 +14,7 @@ import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 import {
   MarketingSpendFactsShape,
+  marketingSpendAdds,
   marketingFilsOf,
   marketingMoneyFrom,
   marketingSpendCheck,
@@ -100,7 +101,8 @@ export type MarketingDueAnswer =
 type Parsed = z.infer<typeof Input>;
 type Action = z.infer<typeof MarketingAction>;
 type Item = { action: Action; platform: Action["platform"];
-  amount: Action["amount"]; record: z.infer<typeof Limits> | undefined };
+  amount: Action["amount"]; record: z.infer<typeof Limits> | undefined;
+  newTotal?: string | undefined };
 const MESSAGES: Record<MarketingHeldCode, string> = {
   "connection-not-linked": "The platform is not linked: link it again.",
   "no-limit-known": "The platform's daily limit is not known.",
@@ -133,6 +135,11 @@ function turns(items: Item[], last: Parsed["lastServed"]): Item[] {
   }
   return out;
 }
+
+/** What the action adds to the spend, by the spend check's own rule. */
+const addsOf = (a: Action, spend: Parsed["spend"]): string | undefined =>
+  spend === undefined ? a.amount : marketingSpendAdds({ action: a,
+    campaigns: spend.campaigns, actions: spend.actions }) ?? a.amount;
 
 type Running = { used: Map<string, number>; shared: Map<string, number>;
   usage: Map<string, z.infer<typeof MarketingStandingUsage>>;
@@ -179,7 +186,9 @@ function recordBlock(it: Item, today: string, run: Running):
 
 function budgetBlock(it: Item, run: Running): MarketingHeldCode | null {
   if (it.amount === undefined || !run.spend) return null;
-  return marketingSpendCheck({ ...run.spend, amount: it.amount }).ok
+  const action = { ...it.action, ...(it.newTotal
+    ? { newTotal: it.newTotal } : {}) };
+  return marketingSpendCheck({ ...run.spend, action }).ok
     ? null : "above-budget";
 }
 
@@ -202,7 +211,8 @@ function accept(it: Item, today: string, run: Running) {
   }
   if (run.spend && it.amount !== undefined) {
     run.spend = { ...run.spend, actions: [...run.spend.actions, {
-      id: it.action.id, amount: it.amount, state: "stored" as const }] };
+      ...it.action, ...(it.newTotal ? { newTotal: it.newTotal } : {}),
+      state: "stored" as const }] };
   }
 }
 
@@ -231,7 +241,9 @@ export function marketingDue(input: MarketingDueInput): MarketingDueAnswer {
   const held: Extract<MarketingDueAnswer, { ok: true }>["held"] = [];
   const due: Item[] = p.actions.filter((a) => a.state === "stored"
     && time(a.dueAt) <= time(p.now)).map((a) => ({ action: a,
-    platform: a.platform, amount: a.amount, record: a.allowedBy.by
+    platform: a.platform, amount: addsOf(a, spend),
+    newTotal: p.spend?.actions.find((x) => x.id === a.id)?.newTotal,
+    record: a.allowedBy.by
       === "standing" ? p.records?.find((r) => r.id
         === (a.allowedBy as { record: string }).record) : undefined }));
   for (const it of turns(due, p.lastServed)) {

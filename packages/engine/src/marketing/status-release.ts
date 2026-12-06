@@ -1,9 +1,8 @@
 import {
   MARKETING_ACTION_CLASSES,
   MARKETING_LIFECYCLE,
-  MarketingAgentId,
 } from "@payroll/contract";
-import { marketingApprovalRequired } from "./common";
+import { marketingApprovalRequired, marketingIsAgentName } from "./common";
 import { marketingStandingCovers } from "./standing-cover";
 import { badDate, done, no, wrongStatus } from "./status-core";
 import type { MarketingMoveContext as Ctx, Out } from "./status-core";
@@ -104,7 +103,11 @@ function gate(c: Ctx, m: Release): Out | null {
   if (c.env.status !== "signed-off" && !fromDraft) {
     return wrongStatus(c, "be released");
   }
-  if ((MarketingAgentId.options as readonly string[]).includes(m.by)) {
+  if (c.row.releasedBy === "show") {
+    return no("released-by-show", "This document is released by being "
+      + "shown, not by a person.");
+  }
+  if (marketingIsAgentName(m.by)) {
     return no("not-a-person", "A release is made by a person, not an agent.");
   }
   if (m.level === 0 && m.standingRelease !== undefined) {

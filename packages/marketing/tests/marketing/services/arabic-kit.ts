@@ -38,8 +38,8 @@ export async function arabicRig(o: {
     if (!x.ok) throw new Error(`${x.code}: ${x.message}`);
   };
   await must(store.create(c, "piece-texts", { client: c, piece: PIECE,
-    version: 1, onScreen: o.onScreen ?? [],
-    ...(o.script === null ? {} : { speechScript: o.script ?? SCRIPT }),
+    version: 1, onScreenData: o.onScreen ?? [],
+    ...(o.script === null ? {} : { speechScriptData: o.script ?? SCRIPT }),
     at: "2026-12-06T09:00:00Z" }));
   if (o.sheet !== false) {
     const s = sheetBody();
@@ -50,6 +50,7 @@ export async function arabicRig(o: {
     await must(store.create(c, "arabic-review", { id: uid(3), client: c,
       subject: { piece: PIECE }, author: "copywriter",
       reviewer: "arabic-editor", verdict: "passed", findings: [],
+      textsVersion: 1,
       at: "2026-12-06T09:00:00Z", ...o.review }));
   }
   if (o.file !== false) await file(r, HASH);
@@ -61,7 +62,7 @@ export async function arabicRig(o: {
   const seen: unknown[][] = [];
   const analysis = (text: string | null, viewer: object | null) => {
     const a = fx("analysis", c, { id: uid(5), file: MASTER,
-      analysedAt: "2026-12-06T10:00:00Z" });
+      analysedAt: "2026-12-06T11:00:00Z" });
     a.parts.transcript = text === null ? { status: "missing", why: "none" }
       : { status: "present", lines: [{ startMs: 0, endMs: 2000,
         speaker: "s1", textData: text, confidence: 0.9 }] };
@@ -85,15 +86,13 @@ export async function arabicRig(o: {
   return { ...r, piece: PIECE, seen, ports, make, check: make() };
 }
 
-/** Stores the asset, and its hash, of the piece. */
+/** Stores a signed-off asset of the piece, with the hash of its file. */
 export async function file(r: Rig, hash: string, n = 2) {
   const c = r.client;
   const asset = { ...marketingFixture("media-asset"), client: c,
-    id: uid(n), piece: PIECE, master: MASTER };
+    id: uid(n), piece: PIECE, master: MASTER, hash,
+    signOff: { by: "creative-director", at: `2026-12-06T09:3${n}:00Z` } };
   const a = await r.host.ports.store.create(c, "media-asset", asset);
-  const h = await r.host.ports.store.create(c, "arabic-file", { client: c,
-    piece: PIECE, asset: uid(n), hash, at: "2026-12-06T09:30:00Z" });
-  if (!h.ok) throw new Error(h.message);
   if (!a.ok) throw new Error(a.message);
   return a;
 }

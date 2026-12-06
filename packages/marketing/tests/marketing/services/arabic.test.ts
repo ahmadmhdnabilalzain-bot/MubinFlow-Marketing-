@@ -64,9 +64,22 @@ describe("the review", () => {
       id: "00000000-0000-4000-8000-0000000000e1", client: t.client,
       subject: { piece: t.piece }, author: "copywriter",
       reviewer: "arabic-editor", verdict: "passed", findings: [],
-      at: "2026-12-06T09:30:00Z" });
+      textsVersion: 1, at: "2026-12-06T09:30:00Z" });
     const a: any = await t.check.check({ client: t.client, piece: t.piece });
     expect(codes(a)).not.toContain("review-failed");
+  });
+});
+
+describe("a review of older texts", () => {
+  it("does not count for newer texts", async () => {
+    const t = await arabicRig();
+    const w = await t.host.ports.store.create(t.client, "piece-texts", {
+      client: t.client, piece: t.piece, version: 2, onScreenData: [],
+      speechScriptData: SCRIPT, at: "2026-12-06T09:40:00Z" });
+    expect(w.ok).toBe(true);
+    const a: any = await t.check.check({ client: t.client,
+      piece: t.piece });
+    expect(codes(a)).toContain("review-missing");
   });
 });
 
