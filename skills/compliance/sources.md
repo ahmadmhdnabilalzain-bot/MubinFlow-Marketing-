@@ -931,3 +931,13 @@ Every source used in this pack. Tags such as [S12] point here.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Decree-Law 55/2023 content standards, no AI mention on page
+
+## S111
+- title: ADGM Financial Services and Markets Regulations, section 18:
+  Restrictions on financial promotion
+- publisher: ADGM (rulebook hosted by Thomson Reuters)
+- url: https://en.adgm.thomsonreuters.com/rulebook/18-restrictions-financial-promotion
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ADGM financial promotion restriction and its exemptions

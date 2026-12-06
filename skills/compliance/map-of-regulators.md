@@ -95,8 +95,9 @@ competent authority specifies [S2].
   before relying on it.
 - ADGM (Abu Dhabi): section 18 of the ADGM Financial Services and
   Markets Regulations restricts financial promotion by anyone who is
-  not authorised or exempt, unless the content is approved by an
-  authorised person or an exception applies [unverified]. Route any
+  not authorised or exempt, unless the person is licensed by a UAE
+  financial regulator, an authorised person approves the content, or
+  an exempt-communication rule applies [S111]. Route any
   ADGM financial promotion to a person.
 - Media content in DIFC still falls under the Dubai Media Council as
   competent authority [S6]. DIFC and ADGM have their own data

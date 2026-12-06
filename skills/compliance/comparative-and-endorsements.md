@@ -158,7 +158,7 @@ the UAE, way better than [rival]. Use code LAYLA for 20% off."
 
 1. "Number one": no source. Replace with "roasted within five days of
    delivery" (client's own process). [S18][judgment]
-2. Rival named and disparaged: remove. [S18]
+2. Rival named and disparaged: remove. [S18][S2]
 3. Discount code: a discount needs a permit; Layla supplies the
    reference. See the consumer file. [S12]
 4. Disclosure: label "Ad / paid partnership" in Arabic and English,
