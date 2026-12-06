@@ -52,11 +52,13 @@ Numbers are starting points. [judgment]
   names; a font missing.
 - Options: leave as is; convert on the timeline; convert once from the
   originals.
-- Senior: convert each phone clip once to constant 24 from the original,
+- Senior: convert each phone clip first to constant 30 (its own rate)
+  from the original, then to 24 by a named conversion chosen on purpose,
   log the original name, rename proxies to match their originals, store the
   font and its licence, export an interchange file and test an import on a
-  second machine. Why: drift and judder follow variable rates; relink
-  fails on mismatched names (conform-and-interchange.md,
+  second machine. Why: drift and judder follow variable rates, and a
+  straight conversion of a variable-rate clip to 24 drops frames
+  unevenly; relink fails on mismatched names (conform-and-interchange.md,
   media-management.md).
 - Junior: tells the new editor to "find the final".
 
@@ -67,9 +69,11 @@ Numbers are starting points. [judgment]
   file has no row for the client's website banner (a missing input).
 - Options: render 4K; render to the known ceilings and ask for the
   banner size; guess the banner.
-- Senior: render each known destination at its own ceiling cut from the
-  master, never upscale, ask the web team for the banner size, and tell the
-  client that 4K from a 1080p source adds cost and nothing visible. For
-  the vertical cut warn that a crop of 608 x 1080 would be enlarged.
-  Why: platforms compress the extra away (export-and-delivery.md).
+- Senior: apply the pack's rule not to render above a destination's
+  ceiling: render each known destination at its own ceiling cut from the
+  master, never upscale, ask the web team for the banner size, and tell
+  the client that 4K from a 1080p source costs more and is compressed
+  again by the platform (`[unverified]` that nothing visible is gained).
+  For the vertical cut warn that a crop of 608 x 1080 would be enlarged.
+  Why: export-and-delivery.md.
 - Junior: upscales the master to 4K for all destinations.

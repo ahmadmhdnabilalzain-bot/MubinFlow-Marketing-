@@ -50,8 +50,9 @@ given and never reports a check it had no means to make.
   ([artifacts-sound-and-delivery.md](artifacts-sound-and-delivery.md));
   feedback notes and a cut score ([feedback-notes.md](feedback-notes.md),
   [scoring-sheet.md](scoring-sheet.md)).
-- A person must: film, record, listen on real speakers and phones, look
-  at a calibrated screen, read the Arabic, and give any release.
+- A person must: film, record, read the Arabic, do the final listen of a
+  paid broadcast spot, and give any release. Other ears-and-eyes items
+  are `viewer-or-person`.
 - Tool-neutral: tools appear only as examples of where a control lives.
 
 ## Operating principles

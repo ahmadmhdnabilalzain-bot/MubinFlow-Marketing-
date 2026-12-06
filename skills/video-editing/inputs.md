@@ -12,11 +12,10 @@ exposure, focus, what is in shot, whether text is present and where.
 It cannot judge motion, sound, tone of voice or lip sync. Those are
 confirmed by the viewer's report (input 14) when one is given and sure
 about that item, otherwise by a person: write `viewer-or-person` at the
-step itself, with the timecode, never in a footnote. Two things stay
-with a person even when the viewer is sure, written `person to
-confirm`: whether Arabic lettering is shaped and spelt correctly on
-screen, and the final listen on real speakers before a paid broadcast
-delivery.
+step itself, with the timecode, never in a footnote. Exactly two things
+always stay with a person, written `person to confirm`: Arabic lettering
+on screen (letter joining and direction), and the final listen of a paid
+broadcast spot. `person to confirm` is used for those two only.
 
 ## The confirmation rule
 
@@ -27,9 +26,26 @@ delivery.
   a person.
 - Where a measured input and the viewer disagree, the measurement wins
   and the disagreement is written in the check report.
-- A flag `viewer-or-person` in a log or note means the same thing.
+- `viewer-or-person` is defined here once: the item is confirmed by the
+  viewer's report when one is given and sure, otherwise held for a
+  person. "Sure" means at or above the confidence threshold the host
+  sets for the viewer; below it the item is held. Elsewhere in the pack
+  the marker points back here. The check report's statuses are `pass`,
+  `fail`, `not checked: <input>`, `viewer confirmed`, `held for a
+  person` and `person to confirm`.
+- The viewer cannot close an item that is `not checked` for an input
+  that could have measured it (flashing, loudness, mono fold-down): the
+  measurement must exist.
 
 ## The fourteen inputs
+
+Four are extended: input 5 also reports clicks; input 6 also reports bit
+rate, constant or variable frame rate, fast-start layout, edit lists and
+channel layout; input 7 also holds a luminance histogram and a
+shadow-noise estimate per sampled frame; input 12 also holds the
+mono-sum loudness per stem and a long-term spectrum per stem. A test may
+rest only on something an input holds; otherwise it is `viewer-or-person`
+or `not checked`.
 
 1. **Timed transcript with speakers**: every word with in and out
    time, speaker label, confidence per line.
@@ -39,13 +55,17 @@ delivery.
 4. **Loudness per clip**: integrated loudness (LUFS), true peak (dBTP),
    loudness range (LU), measured to ITU-R BS.1770 with the gating of
    EBU Tech 3341. [S8][S4]
-5. **Clipping and silence detection**: positions of full-scale runs;
-   silence runs with start, length and level in dBFS.
+5. **Clipping, silence and clicks**: positions of full-scale runs;
+   silence runs with start, length and level in dBFS; clicks, meaning
+   sample discontinuities, with their positions.
 6. **File data**: container, codecs, resolution, frame rate, scan,
    pixel format, colour primaries, transfer, matrix, range, channels,
-   sample rate, bit depth, duration, audio and video start offsets.
+   sample rate, bit depth, duration, audio and video start offsets;
+   also bit rate, constant or variable frame rate, fast-start layout
+   (index at the front or the end), edit lists, and channel layout.
 7. **Scopes or pixel statistics**: per shot luma minimum, maximum and
-   average, and chroma averages of skin and neutral areas.
+   average, and chroma averages of skin and neutral areas; also a
+   luminance histogram and a shadow-noise estimate per sampled frame.
 8. **Loudness of the mono sum**: integrated loudness of the mix with
    channels summed to mono.
 9. **Sound-to-picture offset**: measured offset in milliseconds, where
@@ -58,7 +78,8 @@ delivery.
     length of every pause, from the transcript.
 12. **Stem levels in the final mix**: measured level (LUFS) of voice,
     music and effects separately, so a speech-to-music gap is a
-    measurement, not an intention.
+    measurement, not an intention; also the mono-sum loudness per stem
+    and a long-term spectrum per stem.
 13. **Per-frame luminance series**: the average luminance of every
     frame, the count of flashes per second (a flash is a pair of
     opposing changes of luminance above a stated threshold), and the
@@ -93,9 +114,9 @@ delivery.
 
 ## When an input is missing
 
-- No transcript: ask for one, or run speech recognition and mark every
-  line `machine, unchecked`. Never choose between takes by guesswork;
-  a take choice made on machine text is provisional until a person has
+- No transcript: ask for one, or run speech recognition and mark every line
+  `machine, unchecked`. Never choose between takes by guesswork; a take choice
+  made on machine text is provisional until the viewer's report or a person has
   listened.
 - No frames: do not describe the picture. Write `viewer-or-person`
   with the timecodes to look at.
@@ -116,13 +137,16 @@ delivery.
 
 ## What stays with a person
 
-- Always: Arabic lettering, shaped and spelt, and any claim for sense;
-  the final listen on real speakers before a paid broadcast delivery.
+- Always (`person to confirm`): Arabic lettering on screen, and the
+  final listen of a paid broadcast spot. A claim's sense is a person's
+  too, through the creative director.
 - Otherwise `viewer-or-person`: listening on laptop speakers, a phone
   speaker and earphones; moving picture; taste once numbers pass
   (whether a laugh lands, whether a pause is too long). The agent
   proposes; the viewer's report confirms when sure, else a person.
-- Calibrated-screen colour is a person's.
+- Colour: a viewer does not see a calibrated screen either, so absolute
+  colour accuracy of a product is checked against the brand's hex values
+  by input 7; a look's feel is `viewer-or-person`.
 
 ## Failure modes
 

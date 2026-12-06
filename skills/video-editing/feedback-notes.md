@@ -41,79 +41,82 @@ measurement wins and the note says so. Arabic lettering notes always say
 
 ```
 Feedback notes  rim_c0142_vid_9x16_ar_v2  24 fps  reviewer: agent
-Score sheet: total 79 of 110; lines below 6: Pacing 5, Sound 5.
-Decision: return with notes. P1: 4  P2: 5  P3: 3
+Score sheet: total 76 of 110; lines below 6: Pacing 5, Sound 5, Colour 5,
+Titles 5; Hook, Story and Clarity 6 (at the floor).
+Decision: return with notes. P1: 7  P2: 5  P3: 0
 ```
 
 ## Twelve model notes
 
-### Pacing
-1. `00:00:12:00 to 00:00:18:00` Observed (input 3): one shot, 6.0 s; the
-   format's rate is a change every 2 to 3 s. Why: attention drops after
-   about 3 s with nothing new in a short vertical video. Change: cut the
-   shot at 00:00:14:12 and insert S003 (the steam close-up, 1.5 s) over
-   00:00:14:12 to 00:00:16:00. P1.
-2. `00:00:20:00 to 00:00:26:00` Observed (input 11): 4 pauses of 0.8 to
-   1.1 s between phrases. Why: the voice sounds hesitant and the
-   cut runs 3 s over the 30 s target. Change: trim each pause to 0.2 s and
-   keep the pause before "Tuesday". P2.
+Sorted by priority, then timecode. The cut is 30 s at 24 fps; the
+title-sheet safe zone is the vertical-ad margin set (see
+artifacts-look-and-titles.md).
 
-### Structure
-3. `00:00:02:12 to 00:00:10:00` Observed (input 1): the claim "We roast on
-   Monday and we ship on Tuesday" arrives at 00:00:02:12, but the proof
-   shots of the bag and courier come 11 s later. Why: the viewer hears a
-   claim with nothing to believe it for 11 s. Change: move the courier
-   handover (S006, 6 s) to follow the claim at 00:00:10:00 and cut the
-   second repetition of the claim. P1.
-4. `00:00:26:00 to 00:00:30:00` Observed (input 1, frames): the ending
-   asks twice ("order now" and "link in bio") with two cards. Why: two
-   calls to action compete and neither is remembered. Change: keep "Roasted
-   Monday. At your door Tuesday." and the logo; remove the second card. P2.
+### P1
 
-### Picture
-5. `00:00:06:00 to 00:00:09:12` Observed (input 2): the speaker's eyes are
-   soft at the key word "Tuesday"; focus sits on the cup. Why: soft eyes
-   on the claim make it feel less sincere. Change: cover the line with
-   S003 from 00:00:06:12 to 00:00:09:00 (an L-cut of the voice, 8 frames)
-   or use take R015, whose eyes are in focus. P1.
-6. `00:00:01:00 to 00:00:02:00` Observed (input 10): a shot of 2 frames at
-   00:00:01:10 (a flash frame); input 3 confirms. Why: a flash looks
-   like an error. Change: delete the 2-frame shot and close the gap by
-   ripple. P1.
+1. `00:00:02:12 to 00:00:10:00` Structure. Observed (input 1): the claim
+   "We roast on Monday and we ship on Tuesday" is spoken at 00:00:02:12
+   with no proof on screen until 00:00:10:00. Why: the viewer hears a
+   claim with nothing to believe it for 7.5 s. Change: lay a 2 s excerpt
+   of S006 (courier handover) as a cut-away over 00:00:07:12 to
+   00:00:09:12, covering the words "ship on Tuesday". P1.
+2. `00:00:04:00 to 00:00:05:00` Titles. Observed (title sheet, input 2):
+   the claim title "Three dates to remember" holds 1.0 s; its reading
+   time is 1.3 s (English) and 1.2 s (Arabic), so the shared hold is 1.8 s
+   (rhythm-by-format.md). Why: the viewer cannot read it. Change: extend
+   the out to 00:00:05:19 (43 frames at 24 fps) and shorten the next shot
+   by the same. P1.
+3. `00:00:05:00 to 00:00:09:00` Sound. Observed (input 12): the gap
+   between voice and ducked music is 8 dB while speech is present (target
+   12 to 18). Why: the music crowds "Monday"; whether it masks on a phone
+   speaker is `viewer-or-person`. Change: duck the music a further 6 dB
+   with attack 80 ms and release 400 ms, then re-measure input 12. P1.
+4. `00:00:06:00 to 00:00:09:12` Picture. Observed (input 2): the speaker's
+   eyes are soft at the key word "Tuesday"; focus sits on the cup. Why:
+   soft eyes on the claim feel less sincere. Change: use take R015, whose
+   eyes are in focus, for 00:00:06:00 to 00:00:09:12. P1.
+5. `00:00:10:00 to 00:00:16:00` Pacing. Observed (input 3): one shot, 6.0
+   s (the courier handover); the format's rate is a change every 2 to 3
+   s. Why: attention drops after about 3 s with nothing new in a short
+   vertical video. Change: cut at 00:00:13:00 and insert S003 (steam
+   close-up) from 00:00:13:00 to 00:00:14:12. P1.
+6. `00:00:16:00 to 00:00:16:02` Picture. Observed (input 10, confirmed by
+   input 3): a shot of 2 frames, under the 3-frame default, at
+   00:00:16:00. Why: a flash frame looks like an error. Change: delete the
+   2-frame shot and close the gap by ripple. P1.
+7. `00:00:22:12 to 00:00:23:12` Colour. Observed (input 7): shots 5 and 6
+   differ in white balance by about 380 K and in face luma by 8 per cent.
+   Why: the cut shows a jump as if the light changed mid-sentence. Change:
+   warm shot 6 by 380 K and lower its gain by 0.92, to match shot 5 within
+   150 K and 3 per cent. P1.
 
-### Colour
-7. `00:00:12:00 to 00:00:14:12` Observed (input 7): shots 03 and 04 differ
-   in white balance by about 380 K and in face luma by 8 per cent. Why: the
-   cut shows a jump as if the light changed mid-sentence. Change: warm shot
-   04 by 380 K and lower its gain by 0.92 to match shot 03 within 150 K and
-   3 per cent. P1.
-8. `00:00:20:00 to 00:00:23:00` Observed (input 7): the brand blue in the
-   uniform reads 14 degrees from the reference hue after the look. Why: the
-   uniform no longer matches the logo. Change: restrict the look's
-   secondary to the uniform's hue range, saturation factor 1.0 on that
-   hue. P2.
+### P2
 
-### Sound
-9. `00:00:05:00 to 00:00:09:00` Observed (input 12): the voice-to-music
-   gap is 8 dB while speech is present (target 12 to 18). Why: the music
-   masks "Monday" on a phone speaker. Change: duck the music a further 6
-   dB with attack 80 ms, release 400 ms; re-measure input 12. P1.
-10. `00:00:10:00 to 00:00:10:08` Observed (input 5): a click at
-    00:00:10:02 at the audio edit. Why: a pop at the join is heard on
-    headphones. Change: crossfade 4 ms across the edit at 00:00:10:02. P2.
-
-### Titles
-11. `00:00:04:00 to 00:00:05:00` Observed (title sheet, input 2): the
-    claim title "Three dates to remember" holds 1.0 s; its reading time
-    is 1.3 s (English) and 1.2 s (Arabic), so the shared hold is 1.8 s
-    (rhythm-by-format.md). Why: the viewer cannot read it. Change: extend
-    the out to 00:00:05:21 (45 frames) and shorten the next shot by the
-    same. P1.
-12. `00:00:08:00 to 00:00:12:00` Observed (input 2): the Arabic name card
-    sits 40 px lower than the safe zone allows and overlaps the interface
-    area. Why: the platform's buttons cover the name. Change: move the box
-    up to y 940 (title sheet T01); lettering and shaping `person to
-    confirm`. P2.
+8. `00:00:08:00 to 00:00:12:00` Titles. Observed (title sheet, input 2): the
+   Arabic name card's box bottom is at y 1268; the vertical-ad margins
+   leave y 1248 as the limit on a 1080 x 1920 canvas. Why: the platform's
+   buttons cover the name. Change: move the box up 40 px to y 940 (title
+   sheet T01, bottom edge 1228). The Arabic lettering and shaping are
+   `person to confirm`. P2.
+9. `00:00:10:00 to 00:00:10:08` Sound. Observed (input 5, clicks): a
+   click at 00:00:10:02 at the audio edit. Why: a pop at the join is
+   likely to be heard on headphones (`viewer-or-person`). Change:
+   crossfade 4 ms across the edit at 00:00:10:02. P2.
+10. `00:00:20:00 to 00:00:23:00` Colour. Observed (input 7): the brand
+    blue in the uniform reads 14 degrees from the reference hue after the
+    look. Why: the uniform no longer matches the logo. Change: restrict
+    the look's secondary to the uniform's hue range and set its
+    saturation factor to 1.0 there. P2.
+11. `00:00:20:00 to 00:00:26:00` Pacing. Observed (input 11): four pauses
+    of 0.8, 1.0, 1.0 and 1.0 s between phrases (3.8 s in all); the cut
+    runs 33.0 s against 30. Why: the voice sounds hesitant and the piece
+    overruns. Change: trim each pause to 0.2 s, which saves 3.0 s and
+    closes the overrun. P2.
+12. `00:00:26:00 to 00:00:30:00` Structure. Observed (input 1, frames):
+    the ending asks twice ("order now" and "link in bio") with two cards.
+    Why: two calls to action compete and neither is remembered. Change:
+    remove the second card and keep "Roasted Monday. At your door
+    Tuesday." with the logo. P2.
 
 ## Quality gate
 

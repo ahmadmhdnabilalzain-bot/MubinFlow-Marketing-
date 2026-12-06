@@ -13,7 +13,9 @@ Numbers are starting points. [judgment]
   frames (2), loudness (4), clipping (5). No transcript (1), no speech
   rate (11).
 - Options: (a) pick the best-looking take; (b) pick the cleanest audio;
-  (c) grade provisionally and ask for the transcript and a listen.
+  (c) run speech recognition, mark every line `machine, unchecked`
+  (the pack's cheap route), and grade provisionally; ask for a checked
+  transcript and a listen.
 - Senior: (c). Grade on what is measured: reject any take with clipping
   over 0.1 per cent or soft eyes at the key line, keep the rest as
   provisional `A`, flag `viewer-or-person` for words and delivery, and
@@ -66,10 +68,10 @@ Numbers are starting points. [judgment]
   short-term max -12.4; stems available.
 - Options: normalise one file for both; derive social by gain; separate
   mixes.
-- Senior: record the assumed broadcast default (-23 LUFS, -18 short-term,
-  -1 dBTP) and ask the channel; lower the file 5.2 LU and bring the end
-  swell down by about 1 dB (short-term would be -17.6, still over -18);
-  make the social cut as a separate mix from the stems at about -14 LUFS.
-  Why: -23 to -14 needs about 9 dB less peak-to-loudness ratio, which
-  gain cannot give (loudness-standards.md).
+- Senior: record the assumed broadcast default (-23 LUFS, -18 short-term, -1
+  dBTP) and ask the channel; lower the file 5.2 LU; the short-term maximum then
+  reads -17.6, still louder than -18.0, so bring the end swell down by at least
+  0.4 dB (about 1 dB); make the social cut as a separate mix from the stems at
+  about -14 LUFS. Why: -23 to -14 needs about 9 dB less peak-to-loudness ratio,
+  which gain cannot give (loudness-standards.md).
 - Junior: raises the broadcast file's gain by 9 LU and limits it.

@@ -45,8 +45,8 @@ feels intentional are `viewer-or-person`. Numbers are starting points.
   piece for a product film, a few in a trailer-like advert.
 - **Sub drop**: a sine-like sound below about 80 Hz; adds weight on a good
   system and nothing on a phone, which cannot reproduce it. Add a harmonic
-  layer (150 to 250 Hz) so a phone speaker hears the hit, and check the
-  mono sum (input 8).
+  layer (about 300 to 800 Hz, which a phone speaker reaches) so the hit
+  is heard there, and check the mono sum (input 8). [judgment]
 - Place the peak of a transition on the cut frame and put it on its own
   track so its level and high-pass are separate settings. Where speech is
   present, duck the transition from the voice (side-chain, settings in
@@ -68,8 +68,9 @@ back only those the piece misses.
 
 ## Designing silence
 
-- A dropout (music and bed out for 6 to 12 frames before a line) makes the
-  line land; bring the music back 0.5 to 1 s after it.
+- A dropout (the music out for 6 to 12 frames before a line, the bed
+  staying) makes the line land; bring the music back 0.5 to 1 s after
+  it.
 - A hold of 1 to 2 s of near silence (bed only) after a serious point.
 - Silence must be room tone, not digital zero: digital zero reads as a
   fault. Use the bed at its normal level or a little below.
@@ -87,9 +88,10 @@ back only those the piece misses.
 
 ## Layering and frequency slots
 
-Speech owns about 150 Hz to 5 kHz. Frequency masking is when a louder
-sound hides a quieter one in the same range, and it is most likely in
-the low end and the mid-range. [S41] Give each layer a slot:
+Speech owns about 150 Hz to 5 kHz. Frequency masking is when sounds
+compete for the same range and one hides the other. [S41] The bands
+below and the 3 dB figures are judgement, not from S41. [judgment] Give
+each layer a slot:
 - sub below 80 Hz: weight (one sound at a time);
 - 80 to 250 Hz: body; keep it clear of the voice's chest (cut 3 dB in
   the voice's range on the effect);
@@ -102,12 +104,22 @@ side-chain ducking, or panning. [S41] Dialogue stays the priority:
 broadcasters complain of unclear speech under music and effects. [S23]
 Measure by stem gaps (input 12), then the viewer's report or a person listens.
 
-## What the agent specifies on the mix sheet
+## Habits that keep effects believable
 
-Add rows to the mix sheet (artifacts-sound-and-delivery.md): `effect id`,
+- Vary a repeated sample: alternate two or three variants and shift pitch
+  by up to 3 per cent, so the same click is not heard twice. [judgment]
+- Place effects in the room's space: send them to the scene's reverb at
+  10 to 20 per cent and pan them to the object's screen position, so
+  they belong to the picture. [judgment]
+- The piece must work with sound off: a viewer may have it muted, so the
+  message, the claim and the call to action live in picture and text; sound
+  adds, never carries alone (video-production `captions.md`). [judgment]
+
+## What the agent specifies on the mix sheet
+ Add rows to the mix sheet (artifacts-sound-and-delivery.md): `effect id`,
 `track`, `in` timecode (the frame the peak falls on), `length` in frames,
-`high-pass` frequency, `level` by pointer ("accent level per
-mixing-and-loudness.md"), `duck source` (voice), `layers`. The agent never
+`high-pass` frequency, `level` in dB against the voice stem (the value comes
+from mixing-and-loudness.md), `duck source` (voice), `layers`. The agent never
 writes "sounds good": it lists what must be heard.
 
 ## What must be heard

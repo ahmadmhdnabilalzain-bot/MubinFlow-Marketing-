@@ -9,8 +9,10 @@ first cut at 00:00:04:00; shot lengths in seconds 4.0, 6.0, 2.0, 2.5,
 00:00:12 to 00:00:18; frames show one text at 00:00:10 outside the
 safe zone; shot match readings: shots 5 and 6 differ by 380 K and 8 per
 cent luma; loudness of the export -14.2 LUFS, -1.4 dBTP, mono-sum -14.9;
-stem gap voice to ducked music 8 dB while speech is present; one shot of
-2 frames at 00:00:21:10; probe matches the delivery sheet; sync offset 0
+stem gap voice to ducked music 8 dB while speech is present; input 10
+lists one shot under 3 frames, at 00:00:21:10 (the nine shot lengths are
+the shots over 1 s); the cut has no brief, no brand file and no focus or
+exposure readings; probe matches the delivery sheet; sync offset 0
 frames; the claim "We roast on Monday and ship on Tuesday" appears once
 with the proof 11 s later. Task: score the eleven lines with evidence,
 give the total, decide, and write the notes.

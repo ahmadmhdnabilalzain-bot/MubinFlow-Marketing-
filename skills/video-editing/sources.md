@@ -375,3 +375,22 @@
 - retrieved: 2026-12-06
 - tier: X
 - supports: masking, complementary EQ, side-chain ducking, panning
+
+## S42
+- title: CapCut speed curve (Speed > Curve tab)
+- publisher: CapCut
+- url: https://www.capcut.com/tools/speed-ramp
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: CapCut Speed tab, Curve option, presets and custom curve
+
+## S43
+- title: CapCut Help Center
+- publisher: CapCut
+- url: https://www.capcut.com/help
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: CapCut web tools listed: voice enhancer and background noise
+  remover

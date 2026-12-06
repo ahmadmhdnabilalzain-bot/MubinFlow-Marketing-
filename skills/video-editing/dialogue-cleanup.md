@@ -80,11 +80,10 @@ the next step starts on the result.
   [video-production](../video-production/SKILL.md)). Place it under
   every dialogue edit so the noise floor never drops to digital
   silence. If none exists, take the quietest 1 s from the clip.
-- Cut on silence or on the plosive of the next word, not mid-vowel.
-  Edits inside a word need a crossfade of 2 to 6 ms. No input
-  measures pitch, so whether the join is inaudible is `person to
-  confirm`; where a person hears a jump, cut at the word boundary
-  instead.
+- Cut on silence or on the plosive of the next word, not mid-vowel. Edits inside
+  a word need a crossfade of 2 to 6 ms. No input measures pitch, so whether the
+  join is inaudible is `viewer-or-person`; where a person hears a jump, cut at
+  the word boundary instead.
 - Never cut a final consonant: keep 2 frames of tail
   (rhythm-by-format.md).
 - Join takes from different mics at a breath or a consonant, then add

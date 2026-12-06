@@ -28,10 +28,10 @@ Every number is a starting point. [judgment]
   (12 to 24 frames out and in): a chapter or an ending. **Whip pan**
   (4 to 8 frames of blur): energetic social cuts when the camera
   really moves. A wipe or a spin ages quickly and is avoided.
-- **Speed ramp**: ramp between 100 and 40 to 60 per cent over 6 to 12
-  frames around the key moment; keep a ramp on footage shot at 48 fps
-  or more (file data, input 6); whether a ramp stutters is `person to
-  confirm`. Never ramp speech.
+- **Speed ramp**: ramp between 100 and 40 to 60 per cent over 6 to 12 frames
+  around the key moment; keep a ramp on footage shot at 48 fps or more (file
+  data, input 6); whether a ramp stutters is `viewer-or-person`. Never ramp
+  speech.
 - **Sound bridge**: carry the sound of the next scene under the end
   of this one for 6 to 24 frames, or hold the last sound over the new
   picture.

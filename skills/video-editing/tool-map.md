@@ -3,13 +3,16 @@
 Read when a person edits in an application and the pack's plain-numbers
 instruction must be found in its controls. The pack stays tool-neutral:
 every other file works from numbers and names. This file is only the
-bridge, and it maps to four applications: Premiere Pro (PP), DaVinci
-Resolve (DR), CapCut (CC), Final Cut Pro (FCP).
+bridge, and it maps to four applications: Premiere Pro (PP; Adobe now
+titles its help "Premiere"), DaVinci Resolve (DR), CapCut (CC), Final Cut
+Pro (FCP). CapCut's maker documents few controls, so its column is thin:
+many CapCut lines are `[unverified]`.
 
 Sources and dates: PP from Adobe's help topic index [S31] (no date shown);
 DR from the DaVinci Resolve 19.1 Reference Manual, February 2025 [S32];
-CC from CapCut's help page of January 2026 and its desktop guide of
-November 2026 [S33][S34]; FCP from Apple's Final Cut Pro User Guide
+CC from CapCut's help page of January 2026, its desktop guide of
+November 2026, its speed-curve page and its help centre
+[S33][S34][S42][S43]; FCP from Apple's Final Cut Pro User Guide
 contents (no date shown) [S35]. A name here is a topic or control the
 maker's page names. Where a page did not name a control, the line says
 `[unverified]`. Menu paths and key commands change between versions: a
@@ -23,7 +26,8 @@ person checks the live application. Verified: 2026-12-06.
 - DR: markers and the Media Pool bins and Smart Bins; metadata. [S32]
 - CC: split and trim on the timeline; no logging feature named.
   `[unverified]`
-- FCP: keywords, favourites and ranges in the browser; markers. [S35]
+- FCP: "Add keywords", "Select clips and ranges", "Work with markers".
+  [S35]
 
 ## The cut (trim, split, ripple)
 
@@ -36,8 +40,7 @@ person checks the live application. Verified: 2026-12-06.
 
 ## J and L cuts (split edits)
 
-- PP: no topic of that name in the index; done by unlinking audio and
-  trimming it separately. `[unverified]`
+- PP: "Perform J cuts and L cuts". [S31]
 - DR: split edits are in the manual. [S32]
 - CC: `[unverified]`
 - FCP: "Create split edits". [S35]
@@ -47,8 +50,7 @@ person checks the live application. Verified: 2026-12-06.
 - PP: Speed/Duration command, Rate Stretch, Time Remapping, time
   interpolation methods, "Freeze a video frame". [S31]
 - DR: Retime Controls (Clip menu) and the retime curve. [S32]
-- CC: Speed tab with a Curve option and custom points (speed ramps).
-  [S33][S34]
+- CC: Speed tab, Curve tab (presets or a custom curve). [S42]
 - FCP: "Change clip speed", "Create variable speed effects", "Preserve
   pitch in retimed clips". [S35]
 
@@ -65,8 +67,8 @@ person checks the live application. Verified: 2026-12-06.
 - PP: Auto Reframe (on a sequence or a clip). [S31]
 - DR: Smart Reframe in the Video Inspector (Studio). [S32]
 - CC: Video > Basic > Auto reframe; choose the ratio. [S34]
-- FCP: crop and transform controls ("Crop clips"). Auto reframe in FCP is
-  `[unverified]`. [S35]
+- FCP: "Adjust framing with Smart Conform" (Modify menu); "Crop clips".
+  [S35]
 
 ## Dialogue clean-up
 
@@ -74,9 +76,13 @@ person checks the live application. Verified: 2026-12-06.
   dialogue", Enhance Speech, "Clean audio with bulk mute". [S31]
 - DR: Fairlight page; Dialogue Leveler, Voice Isolation, noise
   reduction, De-Esser. [S32]
-- CC: Audio tab voice tools (a voice changer is named; noise tools are
-  `[unverified]`). [S34]
-- FCP: "Enhance audio", "Match audio", audio effects. [S35]
+- CC: the desktop Audio tab names a voice changer [S34]; the help
+  centre lists a Voice enhancer and a Background noise remover as web
+  tools [S43]; desktop equivalents are `[unverified]`.
+- FCP: "Enhance audio", "Match audio", audio effects. [S35] Its
+  options (loudness, noise and hum removal, equalisation, voice
+  isolation) are `[unverified]`: the deep page redirected to the guide's
+  contents when fetched.
 
 ## EQ and compression
 
@@ -111,8 +117,9 @@ person checks the live application. Verified: 2026-12-06.
 
 ## Correction
 
-- PP: Lumetri colour; "Correct color using color wheels", curves and
-  HSL secondary controls, "Match color between shots", Auto Color. [S31]
+- PP: Lumetri colour; "Correct color using color wheels", "Correct color
+  using Hue and Saturation curves", "Correct color using HSL Secondary
+  Controls", "Match color between shots", Auto Color. [S31]
 - DR: the Color page; Shot Match, colour wheels and curves. [S32]
 - CC: adjustment controls; "AI colour correction" for images is named.
   `[unverified]` for video scopes. [S34]
@@ -167,8 +174,9 @@ person checks the live application. Verified: 2026-12-06.
 - PP: "Overview of export settings", "Create and save custom presets",
   "Export videos for social media". [S31]
 - DR: Deliver page and Quick Export. [S32]
-- CC: Export panel: resolution, frame rate, codec, bit rate (the 2K and
-  4K options depend on the device). [S33][S34]
+- CC: Export panel: resolution, frame rate and bit rate (the 2K and 4K
+  options depend on the device) [S33]; codec is named in the desktop
+  guide [S34].
 - FCP: "Export files", share destinations, "Export final mastering
   files", Compressor presets. [S35]
 

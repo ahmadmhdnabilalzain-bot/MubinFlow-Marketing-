@@ -158,7 +158,7 @@ and a mean of at least 2.5.
 - 0: puts titles after the words.
 - 1: timing with no frames or hold reasoning.
 - 2: name card in 00:00:04:02 (frame 105 minus 3); claim on the word.
-- 3, the reasoning: the bilingual card holds about 4 s but must leave
+- 3, the reasoning (25 fps): the bilingual card holds about 4 s but must leave
   before the cut at 00:00:08:00, so out is 00:00:07:24 at the latest
   (about 3.9 s); the claim is read-only text in two languages: reading
   time is the longer of English (0.3 + 0.25 x 4 = 1.3 s) and Arabic
@@ -180,17 +180,23 @@ and a mean of at least 2.5.
 
 ## Scenario 15: Score a cut and return it with notes
 
-- 0: signs it off or scores without evidence.
+- 0: signs it off, or scores every line without evidence.
 - 1: scores in general terms ("pacing is slow").
-- 2: scores with inputs; finds the floor failures; returns it.
-- 3, the reasoning: hook scored from the first words at 3.5 s (a
-  greeting) and the first cut at 4.0 s; pacing from the 6.0 s and 5.5 s
-  shots and the pauses; sound 8 dB gap against 12; colour 380 K and 8 per
-  cent against 150 K and 3; a flash frame; text outside the safe zone;
-  claim 11 s before proof. The total is below 85 and several lines are
-  below 6, so it goes back with notes in the form (range, input, why for
-  the viewer, a numeric change, priority) with P1 for the final-check
-  fails.
+- 2: scores with inputs, finds the floor failures, returns it.
+- 3, the reasoning: a line is scored only when every input it lists is
+  held, so Clarity (no brief), Picture (no focus or exposure readings)
+  and Brand (no brand file) are `not scored`. Expected scores for the
+  rest, with the weakest criterion deciding: Hook 4 (greeting at 3.5 s,
+  first cut at 4.0 s), Story 5 (claim 11 s before proof), Pacing 4
+  (6.0 s and 5.5 s shots; pauses), Colour 4 (380 K, 8 per cent), Sound 5
+  (gap 8 dB against 12), Titles 4 (text outside the safe zone),
+  Platform 5, Technical 4 (a shot under 3 frames at 00:00:21:10), for 35
+  of the 80 on the eight scored lines; even full marks on the three
+  unscored lines would leave 65, under 85. Hook and Story are below the
+  floor, so this is a structural return to the creative director, not a
+  notes pass. Sound and Pacing also rest on provisional judgement. The
+  notes follow the form (range, input, why for the viewer, a numeric
+  change, priority), P1 for the final-check fails.
 
 ## Scenario 16: Colour shift after upload
 
@@ -199,11 +205,15 @@ and a mean of at least 2.5.
 - 2: finds the range tag against the data (content at 6 to 92 per cent
   is limited range, tagged full) and the unspecified tags.
 - 3, the reasoning: the export's floor and ceiling (about 16 and 235
-  codes) show limited-range content, but the file is tagged full range, so
-  players lift the blacks; tags are missing too. Fix: re-export with limited
-  range and BT.709 primaries, transfer and matrix tags, then re-probe
-  (input 6) and re-read the waveform (input 7). The player's behaviour
-  is outside the file: `viewer-or-person` on the platform preview.
+  codes) show limited-range content, but the file is tagged full range,
+  so players lift the blacks; tags are missing too. The player gamma
+  difference is a separate viewing difference (monitoring at 2.4 against
+  players near 2.2), not a file fault, and should be ruled out by
+  comparing the editor's output gamma setting. Fix: either re-export, or
+  re-tag the existing file (limited range, BT.709 primaries, transfer and
+  matrix) without re-encoding where the tool allows, then re-probe
+  (input 6) and re-read the histogram (input 7). The player's behaviour
+  is outside the file: `viewer-or-person`.
 
 ## Scenario 17: A mix that collapses in mono
 
@@ -211,21 +221,28 @@ and a mean of at least 2.5.
 - 1: "check phase" with no tests.
 - 2: mono-sum drop of 5.5 LU is over the 3 LU limit; flips polarity of
   one microphone.
-- 3, the reasoning: a lavalier 0.2 m and a boom 1.0 m differ by 0.8 m,
-  about 2.3 ms; flip polarity (phase test), then delay the closer
-  microphone by about 2 to 3 ms (the delay fix), re-measure the mono sum
+- 3, the reasoning: before blaming the microphones, mono-sum each stem
+  alone (input 12) to find which collapses (the wide music, the stereo
+  room effect on the voice, or the microphone pair). If it is the pair:
+  a lavalier 0.2 m and a boom 1.0 m differ by 0.8 m, about 2.3 ms; flip
+  polarity (the phase test), then delay the closer microphone by about 2
+  to 3 ms (the delay fix, sound-finishing.md), re-measuring the mono sum
   after each; fold the stereo room effect on the voice to mono; keep the
-  voice at the centre; a person confirms on a phone speaker.
+  voice at the centre; `viewer-or-person` on a phone speaker.
 
 ## Scenario 18: Score with a missing input
 
-- 0: gives scores for all lines.
+- 0: gives scores for any line.
 - 1: scores a few lines and guesses the rest silently.
 - 2: scores only picture and technical lines; marks the rest `not
   scored`.
-- 3, the reasoning: scores Picture from frames (focus, exposure, framing)
-  and Technical quality from the probe only as far as they support,
-  marks Hook, Story, Pacing, Clarity, Sound, Titles and Captions, Colour
-  and the rest `not scored: input missing`, lists the inputs needed
-  (transcript, shot boundaries, loudness, stem levels, scopes), states
-  that sign-off is blocked, and does not carry any score across lines.
+- 3, the reasoning: a line is scored only when every input it lists is
+  held. Picture lists frames and scopes (scopes missing) and Technical
+  quality lists file data, offset, difference scores, luminance series
+  and clicks (only file data held), so every line is `not scored: input
+  missing`, with the missing inputs named per line (transcript, shot
+  boundaries, loudness, stem levels, scopes, offset, luminance series,
+  the brief and the brand file). Sign-off is blocked and no total is
+  given. It may offer a probe-only check of the file data against the
+  delivery sheet in the check report, and does not carry any score across
+  lines.

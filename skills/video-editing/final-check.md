@@ -3,7 +3,7 @@
 Read before any edit goes to sign-off. Output: a check report
 (artifacts-sound-and-delivery.md). Every item is `pass`, `fail`,
 `not checked: <missing input>` or `viewer-or-person`, with evidence.
-An item with no input is never `pass`. Inputs 1 to 12 are in
+An item with no input is never `pass`. Inputs 1 to 14 are in
 [inputs.md](inputs.md). Done when no item is blank. Thresholds are
 starting points [judgment] unless a source is cited.
 
@@ -13,9 +13,11 @@ starting points [judgment] unless a source is cited.
    13, 10, 15, 16, 17, 18, 27, 28, 19 (string compare), 2, 3, 8, 24, 23, 30.
 2. **From sampled frames** (the agent looks at stills): 1, 4, 5, 6, 20,
    21, 25.
-3. **Needs a person** (ears, moving picture, Arabic, law): 29, the
-   lettering in 21, the sense of 22 and 26, the sync of 25, the final
-   file in 24, and any `person to confirm` above.
+3. **Needs the viewer or a person** (ears, moving picture,
+   `viewer-or-person`): 29, the sync of 25, the final file in 24, and any
+   such item above. Always a person (`person to confirm`): the Arabic
+   lettering in 21, the sense of 22 and 26 (law, through the creative
+   director), and a paid broadcast spot's final listen.
 Fix in that order too: re-run the failed items after every fix, plus
 every item the fix could touch.
 
@@ -47,9 +49,9 @@ never delivered.
 
 ## Sound
 
-8. **Pops and clicks**: sample-to-sample jumps at edits and clipping
-   marks (input 5) near cut points; list positions. Fix with a 2 to 6
-   ms crossfade. [judgment]
+8. **Pops and clicks**: clicks (sample discontinuities, input 5) at or
+   near edits; list positions. Fix with a 2 to 6 ms crossfade.
+   [judgment]
 9. **Clipping**: no run of 4 or more full-scale samples (input 5).
    [judgment]
 10. **Sync**: input 9 within 1 frame of the project frame rate (40 ms
@@ -90,7 +92,7 @@ never delivered.
     reading-time formula (rhythm-by-format.md).
 21. **Direction**: Arabic rows `rtl` in the title sheet; the frames show
     the text present and where; whether the letters join and read
-    correctly is `viewer-or-person`.
+    correctly is `person to confirm` (a person always).
 22. **Legal lines**: the lines the compliance pack requires are on
     screen for the time needed, and no claim exceeds the approved copy;
     a regulator's approval, where required, is on file.
@@ -101,7 +103,7 @@ never delivered.
     cover over 25 per cent of the screen. [S17] Use input 13 (flashes
     per second and the share of frame that changes). Without input 13:
     `not checked`; sampled frames cannot count flashes. Confirm the
-    finished file with a person (`viewer-or-person`).
+    finished file `viewer-or-person`.
 25. **Captions** match the audio and sit inside safe zones
     (video-production captions.md); sync `viewer-or-person`.
 26. **Disclosure**: AI-made or altered content is labelled as the
@@ -111,7 +113,7 @@ never delivered.
 
 27. **File probe** matches the delivery sheet line by line.
 28. **Name** follows the creative file pattern (media-management.md).
-29. **Plays** on a phone, a laptop and a TV: a person confirms.
+29. **Plays** on a phone, a laptop and a TV: `viewer-or-person`.
 30. **Clean version** exported if the repurposing plan needs one.
 
 ## Evidence rules
@@ -119,9 +121,10 @@ never delivered.
 - Evidence is a timecode, a measured value, a frame id or a file name.
   "Looks fine" is not evidence.
 - Count `not checked` items in the report summary; a report with none
-  and no inputs 8 to 12 is suspect.
+  and none of inputs 8 to 14 is suspect.
 - A fail states the fix and the owner (agent or person).
-- Items that need ears or moving picture (marked `viewer-or-person`) are
+- Items that need ears or moving picture (`viewer-or-person`, defined in
+  inputs.md) are
   confirmed by the viewer's report (input 14) when one is given and sure;
   cite its item, range and sureness; otherwise a person. Arabic
   lettering and the final listen before a paid broadcast delivery are

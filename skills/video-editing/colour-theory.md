@@ -10,13 +10,20 @@ points. [judgment]
 
 ## Hue, saturation, value
 
-- **Hue** is the position on the colour wheel, in degrees (0 red, 60
-  yellow, 120 green, 180 cyan, 240 blue, 300 magenta). **Saturation** is
-  the distance from the centre: intensity. **Value** is lightness:
-  darker to lighter. The wheel and these three terms are standard
-  colour-theory vocabulary. [S36]
+- **Hue** is the position on the colour wheel, in degrees of HSV hue (0 red, 60
+  yellow, 120 green, 180 cyan, 240 blue, 300 magenta). Every hue angle in this
+  file is HSV hue unless it says "vectorscope angle". **Saturation** is the
+  distance from the centre: intensity. **Value** is lightness: darker to
+  lighter. The wheel and these three terms are standard colour-theory
+  vocabulary. [S36]
 - Read all three for any colour you will use: convert the brand hex to
   hue, saturation and value before you decide anything.
+- Two angle systems, mapped once: HSV hue (above) names a colour; the
+  vectorscope angle (a scope's circle, with the skin line near 123
+  degrees) measures a sample in a frame. Skin sits at about 20 to 30
+  degrees of HSV hue, and its vectorscope angle is near the skin line.
+  [judgment] Compare like with like: HSV hue with HSV hue, vectorscope
+  angle with vectorscope angle.
 - Hue relationships carry mood, but value and saturation decide what the
   eye sees first. A frame is read in value before hue. [judgment]
 
@@ -35,6 +42,20 @@ points. [judgment]
   clinical looks.
 - A frame needs a dominant colour, a secondary and an accent in roughly
   60, 30 and 10 per cent of the picture. [judgment]
+- **Low-key** (mostly dark values, few highlights) reads serious or
+  intimate; **high-key** (mostly light, low contrast) reads clean and
+  open. Keep skin on the skin line in both. [judgment]
+- **Split toning**: tint the shadows one hue and the highlights another,
+  usually cool shadows and warm highlights; keep it to 5 to 10 per cent
+  saturation so skin and neutrals do not take the tint. [judgment]
+- **Luminance contrast against chroma contrast**: text is read by
+  luminance contrast, not hue; two colours of equal brightness (a red on
+  a green) vibrate and fail even when the hues are opposite. Check
+  text with the contrast number in motion-numbers.md. [judgment]
+- **Hue shifts with saturation and brightness**: raising saturation or
+  lifting luma moves the apparent hue (yellows go orange, blues go
+  purple). After any saturation move, re-read the hue of the brand
+  colour and of skin. [judgment]
 
 ## Warm against cool, depth, and the eye
 
@@ -55,7 +76,10 @@ points. [judgment]
 ## What colours carry, and where a source supports it
 
 Treat every association below as a hypothesis to test with the client,
-not a rule. The sources are news and consultancy writing, not studies.
+not a rule. The sources are news and consultancy writing, not studies:
+2016 (S37), 2013, updated 2018 (S39), 2019 (S40), 2022 (S38). No audience
+evidence found: none of them tests how Gulf viewers respond to colour in
+video.
 
 - The UAE flag's four colours are red, green, white and black. A report
   of the UAE Cabinet's flag guide gives red as sacrifice, green as
@@ -74,7 +98,8 @@ not a rule. The sources are news and consultancy writing, not studies.
   conventions first (what competing brands in the category use), and
   ask a person from the market. [judgment]
 - Flag colours in a commercial look can read as national symbolism, and
-  the flag has usage rules: go to the compliance pack and the client.
+  the UAE Cabinet has approved an updated guide for the use of the flag
+  [S37]: go to the compliance pack and the client.
   Guidance for marketers, not legal advice; confirm with the regulator or
   counsel before acting.
 
@@ -100,10 +125,10 @@ define the look as numbers and skin and product pass the checks.
    degrees, saturation factor at most 1.15) on the brand hue only. The
    brand colour belongs in titles and graphics exactly; footage only
    echoes it.
-5. Guard skin: if the brand hue is within 25 degrees of the skin line
-   (reds, oranges, browns), do not push it in footage at all; use
-   graphics. Check skin angle after the look: within about 10 degrees
-   of the skin line.
+5. Guard skin: if the brand's HSV hue lies between 0 and 50 degrees
+   (reds, oranges, browns, the band around skin), do not push it in
+   footage at all; use graphics. Check skin after the look: its
+   vectorscope angle within about 10 degrees of the skin line.
 6. Guard the product: sample the product's colour from a reference
    frame before the look; after it, hue within 5 degrees and saturation
    within 10 per cent of the reference. A product that looks better than

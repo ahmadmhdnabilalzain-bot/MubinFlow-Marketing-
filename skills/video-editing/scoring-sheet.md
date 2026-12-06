@@ -13,15 +13,24 @@ tied to this pack's other files. [judgment]
    between anchors are allowed.
 2. Each line names the inputs that support it (the fourteen in
    inputs.md). A score cites the value it rests on.
-3. A line whose supporting input is missing is `not scored`. Never
-   guess or carry a score from another line.
+3. A line is scored only when every input it lists is held; otherwise
+   it is `not scored`. Never guess or carry a score from another line.
+   A line takes the score of its weakest measured criterion. What the
+   middle scores mean: 5 is a weak but passable line (the weakest
+   criterion sits at the 5 anchor); 6 is the floor: every measured
+   criterion at or above the 5 anchor and the line shippable with notes;
+   7 is clearly competent: the weakest criterion between the 5 and 8
+   anchors.
 4. A line that needs ears or moving picture is `provisional`: score what
    the measured inputs support, write `viewer-or-person`, and the line
    stays provisional until confirmed under rule 7.
 5. Total: the sum of the eleven lines, 110 at most.
 6. Go to sign-off only when: the total is at least 85; no line is
    below 6; no line is `not scored`; no line is still provisional.
-   Otherwise return the cut with notes. [judgment]
+   Otherwise return the cut with notes. [judgment] A Hook, Story or
+   Clarity line below the floor is a structural return to the creative
+   director, not a notes pass: the fix is a re-edit or a new script, not
+   a list of trims.
 7. Confirmation: a provisional line is confirmed by the viewer's report
    (input 14) when one is given and sure about it; cite it as evidence
    ("viewer report, item 7, 00:00:12:00 to 00:00:15:00, sure"); otherwise
@@ -33,11 +42,15 @@ tied to this pack's other files. [judgment]
 ## The lines
 
 ### 1. Hook
-- 2: opens on a logo, greeting or title; first value after 5 s.
-- 5: the subject is clear by 2 s but nothing pulls on; first cut after 3
-  s with no change before it.
-- 8: the most surprising or valuable frame within 1 s, a reason to
-  continue stated or shown, first change by 2 to 3 s.
+- Timing figures for a hook (when the first value and the first change
+  must arrive) are homed in `structure.md` of video-production; read
+  them there.
+- 2: opens on a logo, greeting or title; the first value comes far later
+  than the hook figures allow.
+- 5: the subject is clear in time but nothing pulls on; the first change
+  is later than the figures allow.
+- 8: the most surprising or valuable frame first, a reason to continue
+  stated or shown, first change inside the figures.
 - Inputs: 1 (first words and times), 2 (frame at 0, 1, 2 s), 3 (first
   cut time). Whether it grabs is `viewer-or-person`.
 
@@ -55,8 +68,7 @@ tied to this pack's other files. [judgment]
   cent of the average).
 - 8: variation of 30 per cent or more around the average, changes at
   the format's rate, pauses only where intended.
-- Inputs: 3, 11 against rhythm-by-format.md; the feel is `person to
-  confirm`.
+- Inputs: 3, 11 against rhythm-by-format.md; the feel is `viewer-or-person`.
 
 ### 4. Clarity of the one message
 - 2: two or more messages; the claim is not stated.
@@ -70,8 +82,7 @@ tied to this pack's other files. [judgment]
 - 5: subjects sharp at key lines; some framing or exposure faults.
 - 8: sharp, well exposed, framed for the destination's shape, no
   distractions.
-- Inputs: 2 (focus, exposure, framing), 7; motion is `person to
-  confirm`.
+- Inputs: 2 (focus, exposure, framing), 7; motion is `viewer-or-person`.
 
 ### 6. Colour
 - 2: shots do not match (luma over 10 per cent, white balance over 400
@@ -115,8 +126,8 @@ tied to this pack's other files. [judgment]
 - 2: wrong tags, mismatched frame rate, unexportable file.
 - 5: correct container and codec; one tag or range doubt.
 - 8: probe matches the delivery sheet line by line; no bit rate above
-  the ceiling; no flash frames, black frames or pops; sync within 1
-  frame.
+  the ceiling; no flash frames, black frames or clicks (input 5); sync
+  within 1 frame.
 - Inputs: 6, 9, 10, 13, 5.
 
 ## Recording

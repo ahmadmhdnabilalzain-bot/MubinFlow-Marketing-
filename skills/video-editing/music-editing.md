@@ -1,11 +1,9 @@
 # Music editing
-
-Read when cutting, shortening or ending a music track. The licence and
-choice of music are in video-production `music-and-sound.md`; the level
-under speech is in mixing-and-loudness.md. Inputs: the track's length
-and tempo (beats per minute), bar positions if supplied, the paper
-edit's beat times. Whether a join sounds seamless is `person to
-confirm`. Numbers are starting points. [judgment]
+ Read when cutting, shortening or ending a music track. The licence and choice
+of music are in video-production `music-and-sound.md`; the level under speech is
+in mixing-and-loudness.md. Inputs: the track's length and tempo (beats per
+minute), bar positions if supplied, the paper edit's beat times. Whether a join
+sounds seamless is `viewer-or-person`. Numbers are starting points. [judgment]
 
 ## Work in bars
 

@@ -139,8 +139,7 @@ Cost 3: a person records, the agent briefs and edits.
   about 30 per cent adds halos and noise. [judgment]
 - Soft focus on a background item only: crop or accept.
 - Checking focus uses sampled frames (input 2): the agent can see a
-  soft still; whether it reads as soft in motion is `person to
-  confirm`.
+  soft still; whether it reads as soft in motion is `viewer-or-person`.
 
 ## Restructuring sound to fix pace
 

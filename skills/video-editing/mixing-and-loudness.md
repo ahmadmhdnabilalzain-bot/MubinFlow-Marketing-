@@ -91,8 +91,7 @@ Compression turns down the loud parts so quiet parts can be heard.
 - Small speakers drop bass: do not rely on low notes for the effect or
   the mood; add harmonics (a light boost at 150 to 250 Hz on the music
   stem) so the part is heard. [judgment]
-- A person listens on a phone speaker before sign-off; the agent
-  records `viewer-or-person`.
+- Listening on a phone speaker before sign-off is `viewer-or-person`.
 
 ## Failure modes
 
