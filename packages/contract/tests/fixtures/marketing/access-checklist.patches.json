@@ -1,17 +1,1 @@
-[
-  {
-    "path": "body.platformAccess.3.status",
-    "example": "asked on 2026-12-06 for both profiles",
-    "fixture": {
-      "state": "asked",
-      "date": "2026-12-06"
-    },
-    "why": {
-      "$lines": [
-        "Status: one of not asked | asked on YYYY-MM-DD |",
-        "granted on YYYY-MM-DD | blocked; the example adds",
-        "\"for both profiles\", which has no field"
-      ]
-    }
-  }
-]
+[]
