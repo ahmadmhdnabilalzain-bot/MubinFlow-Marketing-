@@ -31,7 +31,8 @@ export function peakTime(x: Float32Array, rate = SAMPLE_RATE): number {
 /** First and last time the envelope is within `db` of its peak. */
 export function span(x: Float32Array, db: number, rate = SAMPLE_RATE) {
   const e = envelope(x, rate);
-  const top = Math.max(...e.v);
+  let top = 0;
+  for (const a of e.v) top = Math.max(top, a);
   const lim = top * 10 ** (-db / 20);
   const idx = e.v.map((a, i) => (a >= lim ? i : -1)).filter((i) => i >= 0);
   return { from: e.t[idx[0] as number] as number,

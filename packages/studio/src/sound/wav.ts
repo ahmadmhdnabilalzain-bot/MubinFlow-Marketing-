@@ -37,15 +37,21 @@ export function writeWav(file: string, s: Stereo): void {
 export const dualMono = (m: Float32Array, sampleRate = SAMPLE_RATE)
   : Stereo => ({ sampleRate, left: m, right: m });
 
-/** Decodes a file to mono float samples at `rate` (default 48 kHz). */
+/** Decodes a file to mono float samples (the mean of left and right)
+ * at `rate` (default 48 kHz). */
 export async function decodeMono(file: string, rate = SAMPLE_RATE,
   seek?: { from: number; length: number }): Promise<Float32Array> {
   const cut = seek ? ['-ss', String(seek.from), '-t', String(seek.length)]
     : [];
   const r = await exec('ffmpeg', ['-v', 'error', ...cut, '-i', file,
-    '-vn', '-ac', '1', '-ar', String(rate), '-f', 'f32le', '-'],
+    '-vn', '-ac', '2', '-ar', String(rate), '-f', 'f32le', '-'],
   { encoding: 'buffer', maxBuffer: 1 << 29 });
   const buf = r.stdout;
-  return new Float32Array(buf.buffer.slice(buf.byteOffset,
-    buf.byteOffset + buf.byteLength - (buf.byteLength % 4)));
+  const st = new Float32Array(buf.buffer.slice(buf.byteOffset,
+    buf.byteOffset + buf.byteLength - (buf.byteLength % 8)));
+  const m = new Float32Array(st.length / 2);
+  for (let i = 0; i < m.length; i++) {
+    m[i] = ((st[2 * i] ?? 0) + (st[2 * i + 1] ?? 0)) / 2;
+  }
+  return m;
 }

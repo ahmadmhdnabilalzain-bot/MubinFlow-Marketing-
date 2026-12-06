@@ -36,6 +36,10 @@ export const DEFAULTS = { duckDb: 8, attackFrames: 4, releaseFrames: 18,
 export const MIN_VOICE_OVER_MUSIC_DB = 12;
 export { TARGET_LUFS, TARGET_TRUE_PEAK };
 
+/** The pack: duck, equalise, compress, then limit. Ceiling -8 dBFS,
+ * so the loudness stage has room to reach its target. */
+export const LIMITER = 'alimiter=limit=0.4:attack=5:release=60:level=0';
+
 export interface MixPlan {
   /** Input order the graph expects: voice, music, fx (as present). */
   inputs: string[];
@@ -94,7 +98,7 @@ const f3 = (x: number) => x.toFixed(3);
 
 /** The music leg alone (used by the graph and by tests). */
 export function musicChain(spec: MixSpec, gainDb: number): string {
-  const set = {} as string[];
+  const set: string[] = [];
   const p = resolved(spec, set);
   const win = joinWindows(spec.speech, spec.fps);
   const shape = duckShape(win, spec.fps, p.attack, p.release);
@@ -138,7 +142,7 @@ export function planMix(spec: MixSpec): MixPlan {
   if (hasFx) legs.push(`[2:a]${fxChain(spec, fxGain)}[f]`);
   const ins = hasFx ? '[v][m][f]' : '[v][m]';
   legs.push(`${ins}amix=inputs=${hasFx ? 3 : 2}:normalize=0:`
-    + `duration=longest,atrim=0:${f3(spec.frames / spec.fps)}[mix]`);
+    + `duration=longest,atrim=0:${f3(spec.frames / spec.fps)},${LIMITER}[mix]`);
   return { inputs: hasFx ? ['voice', 'music', 'fx'] : ['voice', 'music'],
     graph: legs.join(';'), out: '[mix]', musicGainDb: musicGain,
     fxGainDb: fxGain, duckDb: p.duck, warnings };
