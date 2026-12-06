@@ -1,9 +1,9 @@
 # Playbook: content gap analysis and the SEO content brief
 
 Trigger: `keyword-map` shows clusters with no good page, or the strategy
-calls for content. Inputs: `keyword-map`, `marketing-strategy`, existing
-content inventory. Output: gap list plus briefs for the copywriter (the
-copywriter produces `copy-deliverable`).
+calls for content. Inputs: `keyword-map`, `marketing-strategy`,
+`research-dossier`, existing content inventory. Output: gap list plus briefs for
+the copywriter (the copywriter produces `copy-deliverable`).
 
 ## Steps
 
@@ -14,12 +14,12 @@ copywriter produces `copy-deliverable`).
    questions competitors answer that the client's page does not.
 3. Rank gaps by value and effort; keep only those the client can write
    credibly. Done when each kept gap has a page type and an owner for
-   expert review.
+   expert check.
 4. Write one brief per piece (below). Done when the copywriter can
    write without asking about intent, sections or sources.
-5. Review the draft against the brief, not against taste: intent
+5. Compare the draft with the brief, not against taste: intent
    matched, sections present, claims sourced, internal links placed,
-   expert sign-off recorded.
+   expert check recorded.
 6. After publication: confirm indexing, add internal links from three
    existing pages, add to the sitemap, set a 60-day review.
 
@@ -60,7 +60,7 @@ copywriter produces `copy-deliverable`).
 ## Quality gate
 
 Brief passes if: one intent, one URL, the "only this client" element is
-named, review owner assigned, and no section exists only to hold a
+named, checker assigned, and no section exists only to hold a
 keyword.
 
 ## Failure modes
@@ -68,7 +68,7 @@ keyword.
 - Briefs that are keyword lists. Detect: no reader goal.
 - Publishing with no internal links. Detect: new URL with zero inlinks
   at day 7.
-- No expert review on medical or tax content. Detect: missing reviewer.
+- No expert check on medical or tax content. Detect: missing reviewer.
 
 ## Effort
 

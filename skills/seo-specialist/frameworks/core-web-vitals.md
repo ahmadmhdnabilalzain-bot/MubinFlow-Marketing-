@@ -59,11 +59,14 @@ the region lowers server response time for UAE users; see [UAE](../uae.md).
 
 ## Worked mini-example
 
-Sahaab Skin Clinic (WordPress, slow on mobile). Field data shows LCP at
-the 75th percentile of 4.6 seconds on service pages, INP good, CLS 0.18.
-Cause: a 1.9 MB hero photo served full size and a late-loading chat
-widget shifting the booking button. Change set: serve the hero as a
-sized, compressed responsive image, preload it, reserve a fixed-height
-slot for the widget. Target: LCP below 2.5 s and CLS below 0.1 after the
-28-day window refreshes; report "pass" only when the Search Console
-status changes, since the window lags the fix.
+Sahaab Skin Clinic (WordPress, slow on mobile). The booking page on a
+phone weighs about 2.6 MB: a 1.9 MB hero photo, 180 KB of fonts and a
+160 KB chat widget. In a lab test the largest element paints at 4.6
+seconds and layout shift is 0.18. Lab figures show causes; they are not
+the field pass or fail. Change set: serve the hero as a sized,
+compressed responsive image, preload it, reserve a fixed-height slot
+for the widget, cut the font files. Target: field LCP at or below 2.5 s
+and CLS at or below 0.1; report "pass" only when the Search Console
+status changes, since the 28-day window lags the fix. The page weight
+budget belongs to the web-developer pack (its performance-budget file);
+the SEO specialist states the target and the developer sets the budget.

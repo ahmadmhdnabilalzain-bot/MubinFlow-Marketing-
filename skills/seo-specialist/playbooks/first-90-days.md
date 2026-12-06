@@ -1,6 +1,7 @@
 # Playbook: first 90 days on a new client
 
 Trigger: signed client, access granted. Inputs: `client-brief`,
+`access-checklist`, `measurement-plan`, `budget-allocation`,
 `marketing-strategy`. Outputs: `seo-audit`, `keyword-map`, first
 `seo-change-set`, first `ranking-report`.
 
@@ -18,7 +19,7 @@ work on a site that cannot be indexed is wasted money.
    discovery call) and which analytics event records it; no reporting
    starts before this is signed off by the client. For regulated
    content (medical, tax), name the reviewer and the date by which each
-   piece is reviewed before it is published. Done when both are in the
+   piece is checked before it is published. Done when both are in the
    change log. Then record the baseline in the scorecard before touching
    anything. Done
    when 16 months of Search Console data are exported and saved.
@@ -53,8 +54,8 @@ work on a site that cannot be indexed is wasted money.
     public ([links](link-building.md)).
 12. Send the first full `ranking-report` at day 30 and the second at day
     60; at day 90 present results, what was learned, and the next 90
-    days. Done when the client has seen the plan and approved the budget
-    of effort.
+    days. Done when the client has seen the plan and given client
+    approval of the effort.
 
 ## What to tell the client about timing
 
@@ -69,7 +70,7 @@ clusters, crawl errors, review velocity. Do not promise a ranking.
 - If Search Console is empty because the site was never verified, you
   have no history: say so, use analytics landing pages for a baseline,
   and start the 16-month clock now.
-- If the site is about to be rebuilt, pause on-page work and run the
+- If the site is about to be rebuilt, hold on-page work and run the
   [migration playbook](migration-protection.md) first.
 - If the client sells in two languages and only one is built, finish
   the one language properly before opening the second.

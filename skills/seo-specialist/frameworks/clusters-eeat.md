@@ -53,8 +53,8 @@ doorways and many low-value pages as scaled content abuse. [S26]
 ## Signals to put on the page (the "who, how, why" test)
 
 - Who: a visible author or reviewer with credentials, linked to a bio
-  page; for medical content, the licensed doctor who reviewed it with
-  the review date. Never fabricate a profile, photo or credential. [S28]
+  page; for medical content, the licensed doctor who checked it with
+  the check date. Never fabricate a profile, photo or credential. [S28]
 - How: disclose automation or AI assistance where readers would expect
   it. [S28]
 - Why: the page exists to help the reader decide, not to catch searches.

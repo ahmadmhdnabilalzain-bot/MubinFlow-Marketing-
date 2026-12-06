@@ -1,6 +1,13 @@
-# Example: keyword map for Sahaab Skin Clinic (fictional)
+# Keyword clusters mapped to pages (`keyword-map`)
 
-Artifact `keyword-map` built to the [template](../templates/keyword-map.md).
+- Client: Sahaab Skin Clinic (fictional)
+- Version: v1, 2026-12-06
+- Author: `seo-specialist`
+- Status: signed off
+- Built from: `research-dossier` v1, `marketing-strategy` v1
+- Sign-off: `performance-lead`, 2026-12-08
+
+Example of the [template](../templates/keyword-map.md).
 All volumes are illustrative, not from a tool export.
 
 ## Header
@@ -81,10 +88,18 @@ removal in titles. Winner: the service page; change the hub title to
 Booking-form terms with no volume; "dermatologist near me" (handled by
 the profile, not a page); terms about prescription products.
 
-## Hand-offs
+Medical check by Dr Reem on every page and a claims check against the
+healthcare advertising rules ([compliance](../../compliance/SKILL.md))
+come before anything is published.
 
-Copywriter briefs B-01 to B-04 (C2, C4, two guides). Web-developer
-change set CS-01: hreflang, `/ar/` folder, title changes for C1 and C3.
-Compliance review before publication: medical review by Dr Reem on every
-page; claims check against the healthcare advertising rules
-([compliance](../../compliance/SKILL.md)).
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Regulator approval for claim pages | Faisal | before C4 |
+| Arabic brand spelling confirmed | Faisal | 2026-12-15 |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `copywriter` | Briefs B-01 to B-04 (C2, C4, two guides) | 2026-12-20 |
+| `web-developer` | Change set CS-01: hreflang, `/ar/`, titles | 2026-12-22 |

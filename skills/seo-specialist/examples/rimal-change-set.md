@@ -1,12 +1,20 @@
-# Example: change set for Rimal Roastery (fictional)
+# On-page and technical changes to implement (`seo-change-set`)
 
-Artifact `seo-change-set` built to the
-[template](../templates/seo-change-set.md). Store `rimalroastery.example`
+- Client: Rimal Roastery (fictional)
+- Version: v1, 2026-12-06
+- Author: `seo-specialist`
+- Status: signed off
+- Built from: `seo-audit` v1, `keyword-map` v1
+- Sign-off: `performance-lead`, 2026-12-09
+- Release: Omar, 2026-12-14, level 1
+
+Example of the [template](../templates/seo-change-set.md).
+Store `rimalroastery.example`
 on Shopify. Figures illustrative.
 
 ## Header
 
-Release CS-02, author SEO specialist, implementer web-developer.
+Change set CS-02, author SEO specialist, implementer web-developer.
 Class: content, template and indexing. Planned launch 2026-12-14, review
 on 2026-01-18 (after the December gifting peak, so read it against last
 year's curve). It is a test on product titles.
@@ -31,7 +39,7 @@ medium confidence [judgment].
 - H1: "Whole bean coffee, roasted in Dubai".
 - Body: add a 150-word intro above the grid: roast-to-door freshness,
   how to choose by roast level, link to the brewing guide and
-  subscription. Written by the copywriter, approved by Layla.
+  subscription. Written by the copywriter, client approval by Layla.
 - Internal links in: add to the main menu; link from three blog posts
   with anchor "whole bean coffee" and "freshly roasted beans".
 - Structured data: BreadcrumbList.
@@ -87,3 +95,16 @@ controls (the test in [testing](../frameworks/forecasting-testing.md)),
 six weeks from launch. Keep if the variant is above forecast with an
 interval excluding zero; extend four weeks if inconclusive. Not read
 during the gifting peak week itself.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Theme revert tested on staging | web-developer | 2026-12-12 |
+| Gifting-peak week excluded from the read | seo-specialist | 2027-01-18 |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| `web-developer` | Apply CR-01, CR-02, templates, redirect | 2026-12-14 |
+| `web-developer` | Send `qa-report`; SEO confirms its section | 2026-12-15 |
+| `copywriter` | Category intros (150 words each) | 2026-12-10 |

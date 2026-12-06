@@ -90,6 +90,11 @@ market facts are in the [uae-market pack](../uae-market/SKILL.md).
 
 ## Calendar and behaviour
 
+Dates of Ramadan, the Eids, school terms and festivals come from the
+[uae-market pack](../uae-market/SKILL.md) (its moving calendar, fixed
+calendar and 2027 planner files). Moving dates are forecasts until
+announced; say so in client documents. What changes for SEO:
+
 - Ramadan: search shifts to evening and night, food, gifting and
   charity terms rise, work hours shorten. Plan content two to four
   weeks ahead of the date; publish updated pages before the surge,
@@ -103,18 +108,18 @@ market facts are in the [uae-market pack](../uae-market/SKILL.md).
 
 ## Regulation touching SEO
 
-- Healthcare content needs the regulator's approvals and doctor review;
+- Healthcare content needs the regulator's approval and the doctor's check;
   before-and-after claims are restricted; see
   [compliance](../compliance/SKILL.md). Do not write outcome promises
   into titles or descriptions.
-- Tax and finance content must be accurate and dated; state the review
+- Tax and finance content must be accurate and dated; state the check
   date and the effective date of each rule.
-- The UAE Media Council advertiser permit is reported to apply to paid
-  or promotional social posts and creator partnerships; no rule tying it
-  to organic SEO content was found. Before any sponsored-content or
-  creator link activity, ask the client's compliance contact whether a
-  permit is needed and record the answer
-  ([compliance](../compliance/SKILL.md)). [unverified]
+- The advertiser permit is issued by the National Media Authority
+  (formerly the UAE Media Council) to people who provide advertising
+  content on social media. Before any sponsored-content or creator link
+  activity, follow the compliance pack's advertiser and creator permits
+  file and ask the client's compliance contact whether a permit is
+  needed ([compliance](../compliance/SKILL.md)).
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

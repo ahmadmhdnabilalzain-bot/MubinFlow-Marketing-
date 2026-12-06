@@ -4,7 +4,8 @@ Trigger: new client, a quarterly health check, a traffic drop that is
 not yet diagnosed ([traffic drop](traffic-drop-diagnosis.md)), or before
 a migration. Output: `seo-audit` ([template](../templates/seo-audit.md)).
 
-Inputs: `client-brief` (goals, markets, languages, conversion events),
+Inputs: `client-brief` (goals, markets, languages, conversion events the
+client tracks), `access-checklist`, `measurement-plan`,
 read access to Search Console and analytics, a full-site crawl, server
 logs if obtainable, staging access if a build is planned.
 

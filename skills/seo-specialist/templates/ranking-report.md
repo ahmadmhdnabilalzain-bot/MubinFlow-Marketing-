@@ -1,4 +1,12 @@
-# Template: ranking-report
+# Organic search ranking and traffic report (`ranking-report`)
+
+- Client: name of the client
+- Version: v1, date written
+- Author: `seo-specialist`
+- Status: draft | in review | changes requested | signed off | released
+- Built from: `optimisation-plan` v1, `measurement-plan` v1
+- Sign-off: `performance-lead`, date
+- Release: who, date, level 1 | standing release name
 
 Artifact `ranking-report`: monthly organic search ranking and traffic
 report. Built with [the report playbook](../playbooks/monitoring-report.md).
@@ -12,6 +20,7 @@ The client reads the first page; the second is for the team.
   the one risk; the decision needed from the client, if any.
 
 ### 2. Scorecard
+- KPI names and definitions come from the measurement pack.
 - Per KPI: this month, last month, same month last year, target, status.
   KPIs: non-brand clicks, impressions, average position for tracked
   non-brand terms, share of search where measured, organic conversions,
@@ -24,7 +33,7 @@ The client reads the first page; the second is for the team.
   "cause not established" when it is not.
 
 ### 4. Work shipped and its early read
-- Changes released with dates (from the change log) and the first read of
+- Changes made live, with dates (from the change log) and the first read of
   each against its decision rule. Do not claim an effect inside the
   measurement window.
 
@@ -39,14 +48,19 @@ The client reads the first page; the second is for the team.
 ### 7. Links and mentions
 - Links won, outreach status, lost links worth recovering.
 
-### 8. Risks and technical health
-- Indexing errors, crawl issues, speed regressions, penalties or manual
-  actions (state "none shown in Search Console").
-
-### 9. Next month
-- Three to five actions in order, with owners, and what the client must
-  approve or provide.
-
-### 10. Method note
+### 8. Method note
 - Data sources and date ranges, tracker location and device settings,
   anything that changed in how data is collected.
+
+Risks, the next-month actions and what the client must provide are
+rows of Open items and Hand-off.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Risk, open decision or dependency, one per row | role | date |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| Role receiving the work | The next action | date |

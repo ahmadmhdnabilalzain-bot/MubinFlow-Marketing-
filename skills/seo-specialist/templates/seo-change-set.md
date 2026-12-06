@@ -1,11 +1,19 @@
-# Template: seo-change-set
+# On-page and technical changes to implement (`seo-change-set`)
+
+- Client: name of the client
+- Version: v1, date written
+- Author: `seo-specialist`
+- Status: draft | in review | changes requested | signed off | released
+- Built from: `seo-audit` v1, `keyword-map` v1
+- Sign-off: `performance-lead`, date
+- Release: who, date, level 1 | standing release name
 
 Artifact `seo-change-set`: on-page and technical changes to implement.
 Built with [the change-set playbook](../playbooks/on-page-change-set.md).
 
 ## Structure
 
-### 1. Header
+### 1. Scope and context
 - Client, site, release name, date, author, implementer, planned launch
   and review date. The change class: content, template, redirect, robots,
   structured data, speed. Say if it is a test and how it will be measured.
@@ -43,3 +51,16 @@ Built with [the change-set playbook](../playbooks/on-page-change-set.md).
 ### 8. Measurement
 - Metrics, the comparison set, start and end of the window, the decision
   rule (what result keeps the change, what reverses it).
+
+Dependencies and rollback owners are rows of Open items; the
+implementer and the `qa-report` confirmation are rows of Hand-off.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| Risk, open decision or dependency, one per row | role | date |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| Role receiving the work | The next action | date |
