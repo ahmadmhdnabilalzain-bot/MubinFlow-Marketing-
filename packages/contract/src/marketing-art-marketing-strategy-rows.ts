@@ -43,7 +43,7 @@ export const MarketingStrategyObjectives = marketingSection({
     kpi: text(1, 120),
     parent: text(1, 80),
     kind: z.enum(["leading", "lagging"]),
-    unit: text(1, 40),
+    unit: z.enum(["count", "percent", "aed", "ratio", "days"]),
     baseline: marketingKnown(z.number()),
     measureName: text(1, 120),
   }), { min: 1 }),
@@ -53,8 +53,8 @@ export const MarketingStrategyObjectives = marketingSection({
     target: z.number(),
     stretch: z.number(),
     date: IsoDate,
+    basis: text(1, 160),
   }), { min: 1 }),
-  targetsBasis: marketingProse(1000),
   guardrails: marketingTable(z.strictObject({
     guardrail: text(1, 120),
     limit: text(1, 60),
@@ -69,12 +69,7 @@ export const MarketingStrategyAudience = marketingSection({
     segment: text(1, 160),
     reason: text(1, 300),
   })),
-  positioningStatement: z.strictObject({
-    target: text(1, 200),
-    frame: text(1, 200),
-    benefit: text(1, 300),
-    proof: text(1, 200),
-  }),
+  positioningStatement: marketingProse(600),
   messageHierarchy: marketingTable(z.strictObject({
     level: text(1, 60),
     message: text(1, 200),
@@ -138,7 +133,8 @@ export const MarketingStrategyForecast = marketingSection({
   revenueBridge: marketingTable(z.strictObject({
     scenario: Scenario,
     line: text(1, 200),
-    aedAMonth: z.number(),
+    unit: z.enum(["aed", "bookings", "jobs"]),
+    amount: z.number(),
   }), { min: 3 }),
   bindingConstraint: marketingProse(800),
   decisionTriggers: marketingTable(z.strictObject({

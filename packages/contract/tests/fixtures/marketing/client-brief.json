@@ -25,7 +25,7 @@
       "proof": "Email thread \"Brief v1: facts\""
     },
     "release": {
-      "by": "Agency account lead",
+      "by": "The agency's account lead",
       "date": "2026-12-07",
       "level": 1
     },
@@ -148,11 +148,19 @@
       "dayToDayContact": {
         "name": "Faisal",
         "role": "Operations manager",
+        "languages": [
+          "en",
+          "ar"
+        ],
         "hoursReachable": "10:00 to 18:00"
       },
-      "brandVoiceOwner": "Dr Reem",
+      "brandVoiceOwner": {
+        "name": "Dr Reem",
+        "role": "Medical director"
+      },
       "veto": {
-        "who": "Dr Reem",
+        "name": "Dr Reem",
+        "role": "Medical director",
         "on": "Any medical claim or image"
       }
     },
@@ -216,32 +224,49 @@
       },
       "agencyFee": "12000.00",
       "platformPayer": "client-card",
-      "impliedCostPerResult": {
-        "$lines": [
-          "At the ceiling media buys about 96 booked consultations (25,000 /",
-          "260); 40 more are needed to reach 95."
-        ]
+      "resultsBoughtAtCeiling": {
+        "results": {
+          "value": 96,
+          "unit": "count"
+        },
+        "arithmetic": "25,000 / 260 = 96 booked consultations a month"
+      },
+      "extraResultsNeeded": {
+        "results": {
+          "value": 40,
+          "unit": "count"
+        },
+        "arithmetic": "95 - 55 = 40 a month"
       },
       "coverage": {
-        "value": 2.4,
-        "unit": "ratio"
+        "value": {
+          "value": 2.4,
+          "unit": "ratio"
+        },
+        "assumption": {
+          "$lines": [
+            "All 55 current bookings are organic (no paid history is known)"
+          ]
+        }
       },
-      "verdict": "tight"
+      "verdict": "workable"
     },
     "customers": {
-      "idealCustomer": {
-        "who": "Women 24 to 45",
-        "where": "Dubai",
-        "language": "Arabic and English speakers",
-        "triggerToBuy": {
-          "$lines": [
-            "A skin concern after a social post or a friend's recommendation"
-          ]
-        },
-        "objection": "Fear of results and cost"
+      "idealCustomerWho": "Women aged 24 to 45",
+      "idealCustomerWhere": "Dubai",
+      "idealCustomerLanguage": [
+        "ar",
+        "en"
+      ],
+      "idealCustomerTrigger": {
+        "$lines": [
+          "A skin concern after a social post or a friend's recommendation"
+        ]
       },
-      "secondSegment": "A growing male segment for laser",
-      "buyerVersusUser": "Buyer and user are the same person"
+      "idealCustomerObjection": "Fear of results and cost",
+      "secondSegment": "Men, a growing segment for laser",
+      "buyerVersusUser": "same-person",
+      "sourceOfClaims": "Stated, by Dr Reem and Faisal"
     },
     "competitors": [
       {
@@ -249,32 +274,32 @@
         "siteAddress": "glowjumeirah.example",
         "kind": "direct",
         "whyListed": "Named by Faisal",
-        "evidence": "observed"
+        "evidence": "Search"
       },
       {
         "name": "Lumen Dermatology",
         "siteAddress": "lumenderm.example",
         "kind": "direct",
-        "whyListed": "Ranks above Sahaab",
-        "evidence": "observed"
+        "whyListed": "Ranks higher",
+        "evidence": "Search"
       },
       {
-        "name": "Pharmacy skincare",
+        "name": "Pharmacies",
         "siteAddress": {
-          "notKnown": "No single site"
+          "notKnown": "A category, so no single site"
         },
         "kind": "indirect",
-        "whyListed": "Alternative",
-        "evidence": "assumed"
+        "whyListed": "Substitute",
+        "evidence": "Told"
       },
       {
         "name": "Riyadh clinic",
         "siteAddress": {
-          "notKnown": "Dr Reem to name"
+          "notKnown": "Dr Reem names it"
         },
         "kind": "aspirational",
         "whyListed": "Tone",
-        "evidence": "stated"
+        "evidence": "Stated"
       }
     ],
     "offerAndSalesProcess": {
@@ -301,46 +326,49 @@
       "whoAnswers": "Two staff answer",
       "openingHours": "10:00 to 21:00, Saturday to Thursday",
       "responseTime": {
-        "fastest": {
-          "value": 25,
-          "unit": "minutes"
-        },
-        "slowest": {
-          "value": 5,
+        "typical": {
+          "value": 2,
           "unit": "hours"
+        },
+        "range": {
+          "$lines": [
+            "Replies took from 25 minutes to 5 hours; the median of the last",
+            "five WhatsApp enquiries, observed"
+          ]
         }
       },
       "enquiryToSale": "No CRM: bookings are written in a sheet."
     },
     "brandAndAssets": {
-      "inventory": [
+      "inventoryResultPerAsset": [
         {
           "asset": "Logo",
-          "state": "poor",
+          "result": "poor",
           "finding": "Raster only, no vector master"
         },
         {
           "asset": "Photography",
-          "state": "poor",
-          "finding": "40 images, 12 of usable size, no model releases on file"
+          "result": "poor",
+          "finding": "40 images, 12 of usable size, no model releases"
         },
         {
           "asset": "Brand guide",
-          "state": "missing",
+          "result": "missing",
           "finding": "No brand guide"
         },
         {
-          "asset": "Instagram posts",
-          "state": "present",
-          "finding": "A consistent clean tone"
-        },
-        {
-          "asset": "Before-and-after consent forms",
-          "state": "missing",
+          "asset": "Consent forms for before-and-after images",
+          "result": "missing",
           "finding": "Missing"
         }
       ],
-      "approvalRoute": "Content goes to Dr Reem for approval"
+      "toneOfVoiceObserved": "Consistent and clean on Instagram posts",
+      "approvalRoute": {
+        "$lines": [
+          "Faisal checks facts, then Dr Reem approves every medical claim and",
+          "image"
+        ]
+      }
     },
     "channelsAndHistory": {
       "accounts": [
@@ -378,44 +406,56 @@
       "takenOn": "2026-12-06",
       "numbers": [
         {
-          "name": "Bookings a month",
+          "number": "Bookings",
           "value": {
             "value": 55,
             "unit": "count"
           },
-          "source": "Booking sheet",
-          "window": "August to October 2026",
-          "trackingClass": "broken"
+          "sourceAndWindow": "Booking sheet, 2026-08 to 2026-10",
+          "trackingClass": "trusted"
         },
         {
-          "name": "Instagram followers",
+          "number": "Instagram followers",
           "value": {
             "value": 8100,
             "unit": "count"
           },
-          "source": "Instagram",
-          "window": "2026-12-06",
+          "sourceAndWindow": "Profile, 2026-12-06",
           "trackingClass": "trusted"
         },
         {
-          "name": "Google Business Profile rating",
+          "number": "Google reviews",
           "value": {
             "value": 4.3,
             "unit": "stars"
           },
-          "source": "Google Business Profile",
-          "window": "Six months",
+          "sourceAndWindow": "Business Profile, 2026-12-06",
+          "trackingClass": "trusted"
+        },
+        {
+          "number": "Search clicks",
+          "value": {
+            "notKnown": "From export"
+          },
+          "sourceAndWindow": "Search Console, 16 mo",
           "trackingClass": "partial"
         },
         {
-          "name": "Google Business Profile reviews",
+          "number": "Site visits",
           "value": {
-            "value": 212,
+            "notKnown": "GA4 starts now"
+          },
+          "sourceAndWindow": "GA4 from 2026-12-06",
+          "trackingClass": "broken"
+        },
+        {
+          "number": "Booking events",
+          "value": {
+            "value": 0,
             "unit": "count"
           },
-          "source": "Google Business Profile",
-          "window": "Six months",
-          "trackingClass": "partial"
+          "sourceAndWindow": "GA4, page views only",
+          "trackingClass": "broken"
         }
       ]
     },

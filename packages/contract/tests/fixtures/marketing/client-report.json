@@ -10,6 +10,18 @@
     "builtFrom": [
       {
         "artifact": "performance-report",
+        "version": 1
+      },
+      {
+        "artifact": "performance-report",
+        "version": 2
+      },
+      {
+        "artifact": "performance-report",
+        "version": 3
+      },
+      {
+        "artifact": "performance-report",
         "version": 4
       },
       {
@@ -32,9 +44,16 @@
       {
         "item": "Client decision on Al Ain reviews",
         "owner": {
-          "person": "Khalid"
+          "person": "Khalid (owner)"
         },
         "due": "2026-04-14"
+      },
+      {
+        "item": "Contracts column in the job log",
+        "owner": {
+          "person": "Mariam (dispatcher)"
+        },
+        "due": "2026-04-15"
       },
       {
         "item": "Answer: why paid cost is AED 82.2",
@@ -60,14 +79,14 @@
     "executiveSummary": {
       "resultAgainstGoal": {
         "$lines": [
-          "452 booked jobs in March against 600 by the end of summer (75% of",
-          "the way); blended cost AED 38.9 a job against AED 45. Source: the",
-          "dispatcher's log."
+          "452 booked jobs in March against 600 a month by 2026-09-30 (75% of",
+          "the way); blended cost AED 38.9 a job against at most AED 45.",
+          "Source: the dispatcher's log."
         ]
       },
       "reasons": [
-        "Maps and repeat customers carry 53% of jobs",
-        "Ramadan-aligned growth is +22%, higher than the raw +16.5%"
+        "Maps and repeat customers carry 53% of jobs (238 of 452)",
+        "Ramadan-aligned growth is +22%, above the raw +16.5%"
       ],
       "biggestRisk": {
         "$lines": [
@@ -76,13 +95,14 @@
       },
       "decisionRequested": {
         "$lines": [
-          "Move AED 1,500 a month from Al Ain ads to review requests."
+          "Move AED 1,500 a month from Al Ain ads to review requests, by",
+          "2026-04-14."
         ]
       },
       "nextMonthPlan": {
         "$lines": [
-          "Tighten the keyword list, build the April to September capacity",
-          "plan, add a response-time tile."
+          "Tighten keywords, start Al Ain reviews, agree the capacity plan,",
+          "add a response-time tile."
         ]
       }
     },
@@ -92,7 +112,7 @@
           "kpi": "Booked jobs",
           "goal": {
             "value": 600,
-            "unit": "booked jobs a month",
+            "unit": "jobs a month",
             "date": "2026-09-30"
           },
           "actual": {
@@ -103,16 +123,16 @@
             "value": 148,
             "unit": "count"
           },
-          "pace": "75% of goal",
+          "pace": "75% of goal, needs +33% by 2026-09-30",
           "status": "behind",
           "source": "log"
         },
         {
-          "kpi": "Blended cost per job",
+          "kpi": "Blended cost per booked job",
           "goal": {
             "value": 45,
-            "unit": "AED, at most",
-            "date": "2026-09-30"
+            "unit": "AED a job, at most",
+            "date": "2026-03-01"
           },
           "actual": {
             "value": 38.9,
@@ -122,7 +142,7 @@
             "value": -6.1,
             "unit": "aed"
           },
-          "pace": "Better than goal",
+          "pace": "Better than goal in the month and in February (AED 42.0)",
           "status": "ahead",
           "source": "log"
         },
@@ -130,32 +150,22 @@
           "kpi": "New annual contracts",
           "goal": {
             "value": 120,
-            "unit": "contracts in the year",
+            "unit": "contracts",
             "date": "2026-12-31"
           },
           "actual": {
             "notKnown": {
               "$lines": [
-                "Contracts are not logged by source; Mariam adds a column by",
-                "2026-04-15"
+                "Contracts are not logged by source, Mariam (dispatcher) adds",
+                "a column by 2026-04-15"
               ]
             }
           },
           "gap": {
-            "notKnown": {
-              "$lines": [
-                "Contracts are not logged by source; Mariam adds a column by",
-                "2026-04-15"
-              ]
-            }
+            "notKnown": "Same fix"
           },
           "pace": {
-            "notKnown": {
-              "$lines": [
-                "Contracts are not logged by source; Mariam adds a column by",
-                "2026-04-15"
-              ]
-            }
+            "notKnown": "Same fix"
           },
           "status": "not-measurable-yet",
           "source": "log"
@@ -172,7 +182,7 @@
       "comparisonBasis": {
         "$lines": [
           "March 2026 against February 2026 and, by event window, against",
-          "March 2025. Ramadan days are compared with Ramadan days."
+          "March 2025; Ramadan days are compared with Ramadan days."
         ]
       }
     },
@@ -189,8 +199,13 @@
             "value": 82.2,
             "unit": "aed"
           },
-          "change": "jobs +9.2%; cost per job -6.3%",
-          "note": "Paid",
+          "change": "jobs +9.2%, cost per job -6.3%",
+          "note": {
+            "$lines": [
+              "The platform reports 301 conversions, ratio 1.41, calls that do",
+              "not book"
+            ]
+          },
           "source": "log"
         },
         {
@@ -250,17 +265,22 @@
             "unit": "aed"
           },
           "change": "jobs +10.2%",
-          "note": "All channels",
+          "note": "blended",
           "source": "log"
         }
       ],
-      "spendAndFees": "Media spend only; the agency fee is outside this report."
+      "spendAndFees": {
+        "$lines": [
+          "Media spend only; the agency fee is outside this report and there",
+          "is no rebate or mark-up."
+        ]
+      }
     },
     "theStoryOfTheMonth": [
       {
         "what": {
           "$lines": [
-            "Maps and repeat customers carry the month: organic, repeat and",
+            "Maps and repeat customers carry the month. Organic, repeat and",
             "referral jobs are 238 of 452 (53%); paid cost per job is AED",
             "82.2."
           ]
@@ -274,42 +294,47 @@
         "nowWhat": {
           "action": {
             "$lines": [
-              "PPC specialist tightens keywords and adds negatives; expect",
-              "paid cost below AED 70 [judgment]."
+              "Tightens keywords and adds negatives; expect paid cost below",
+              "AED 70 [judgment]."
             ]
           },
           "owner": "ppc-specialist",
-          "date": "2026-04-07"
+          "date": "2026-04-10"
         },
-        "evidence": "The channel table above."
+        "evidence": "The channel figures above."
       },
       {
         "what": {
           "$lines": [
-            "Growth is real once Ramadan is aligned: 14.7 jobs a day on",
+            "Growth is real once Ramadan is aligned. 14.7 jobs a day on",
             "Ramadan days in 2026 against 12.1 in 2025, +22%; the raw month",
             "gives +16.5%."
           ]
         },
         "soWhat": "The calendar hid some of the improvement.",
         "nowWhat": {
-          "action": "Keep event-aligned comparisons in every report.",
+          "action": {
+            "$lines": [
+              "Keeps event-aligned comparisons in every report, from the",
+              "2026-05-04 report."
+            ]
+          },
           "owner": "marketing-analyst",
-          "date": "2026-04-30"
+          "date": "2026-05-04"
         },
         "evidence": {
           "$lines": [
-            "Ramadan 2026 days 1 to 19 March, 280 jobs; Eid days 20 to 22, 36",
-            "jobs (12.0 a day); days 23 to 31, 136 jobs (15.1 a day); March",
+            "2026 Ramadan days 1 to 19 March, 280 jobs; Eid days 20 to 22, 36",
+            "jobs (12.0 a day); days 23 to 31, 136 jobs (15.1 a day). March",
             "2025 (client log): Ramadan days 1 to 29, 350 jobs (12.1 a day),",
-            "last 2 days 38 jobs. Sum 388."
+            "last 2 days 38 jobs; sum 388."
           ]
         }
       },
       {
         "what": {
           "$lines": [
-            "Al Ain underperforms: Abu Dhabi AED 14,000 and 390 jobs (AED",
+            "Al Ain underperforms. Abu Dhabi AED 14,000 and 390 jobs (AED",
             "35.9); Al Ain AED 3,600 and 62 jobs (AED 58.1)."
           ]
         },
@@ -320,14 +345,11 @@
           ]
         },
         "nowWhat": {
-          "action": {
-            "$lines": [
-              "Review programme before more spend; judge Al Ain jobs per",
-              "dirham at 8 weeks."
-            ]
+          "action": "Starts review requests in Al Ain.",
+          "owner": {
+            "person": "Mariam (dispatcher)"
           },
-          "owner": "ppc-specialist",
-          "date": "2026-06-02"
+          "date": "2026-04-14"
         },
         "evidence": "The city split from the dispatcher's log."
       }
@@ -346,7 +368,7 @@
             "result)"
           ]
         },
-        "decision": "Keep both versions"
+        "decision": "Keep both versions and rerun at the next sale"
       }
     ],
     "recommendations": [
@@ -382,9 +404,9 @@
     ],
     "nextMonth": {
       "priorities": [
-        "Tighten keywords",
-        "Start the Al Ain review programme",
-        "Capacity plan with Khalid",
+        "Tighten keywords by 2026-04-10",
+        "Start Al Ain reviews on 2026-04-14",
+        "Capacity plan with Khalid (owner) by 2026-04-30",
         "Weekly cost-per-job watch"
       ],
       "calendarEvents": [
@@ -394,19 +416,15 @@
       "risks": [
         {
           "risk": "Technician capacity in the peak",
-          "response": "Capacity plan with Khalid"
+          "response": "We slow ads when the dispatcher reports full days"
         },
         {
           "risk": "Paid cost above AED 90 for two days",
-          "response": "Triggers an alert"
+          "response": "The alert goes to performance-lead the same day"
         },
         {
-          "risk": "Call tracking undercount before 6 March",
-          "response": {
-            "$lines": [
-              "Figures before that date are estimates and excluded from rates"
-            ]
-          }
+          "risk": "Calls before 2026-03-06 were not tracked",
+          "response": "We keep rates from that date only"
         }
       ]
     },
@@ -438,7 +456,7 @@
       "knownGaps": [
         {
           "gap": "Walk-in and referral source is entered by the dispatcher",
-          "size": "Not sized"
+          "size": "36 referral jobs, 8% of 452"
         }
       ],
       "arabicSummary": {
@@ -450,7 +468,7 @@
         },
         "gloss": {
           "$lines": [
-            "Booked jobs in March were 452 of a goal of 600, at AED 38.9 a",
+            "booked jobs in March were 452 of a goal of 600, at AED 38.9 a",
             "job."
           ]
         }

@@ -47,8 +47,8 @@
       "date": "2026-12-11",
       "proof": {
         "$lines": [
-          "Signed PDF in the client folder (Dr Reem signed the claims",
-          "register)"
+          "Signed PDF in the client folder (Dr Reem, medical director, signed",
+          "the claims register)"
         ]
       }
     },
@@ -172,14 +172,14 @@
         {
           "action": "Reply within 5 minutes rule",
           "owner": {
-            "person": "Faisal"
+            "person": "Faisal, operations manager"
           },
           "date": "2027-01-15"
         },
         {
           "action": "Review drive, 212 to 350",
           "owner": {
-            "person": "Faisal"
+            "person": "Faisal, operations manager"
           },
           "date": "2027-04-05"
         },
@@ -213,13 +213,13 @@
         {
           "objective": "Convert",
           "stage": "Attend",
-          "directionAndSize": "show rate 72% to 80%",
+          "directionAndSize": "show rate 72 to 80 percent",
           "date": "2027-06-30"
         }
       ],
       "kpiTree": [
         {
-          "kpi": "Booked consultations",
+          "kpi": "Bookings a month",
           "parent": "goal",
           "kind": "lagging",
           "unit": "count",
@@ -230,42 +230,42 @@
           "kpi": "Cost per booking",
           "parent": "goal",
           "kind": "lagging",
-          "unit": "AED",
+          "unit": "aed",
           "baseline": {
-            "notKnown": "Tracking by 2027-01-22 (measurement-plan v2)"
+            "notKnown": "calls"
           },
           "measureName": "cost per booked"
         },
         {
-          "kpi": "Qualified enquiries",
-          "parent": "Booked",
+          "kpi": "Qualified leads a week",
+          "parent": "Bookings",
           "kind": "leading",
-          "unit": "count/wk",
+          "unit": "count",
           "baseline": {
-            "notKnown": "Tracking by 2027-01-22 (measurement-plan v2)"
+            "notKnown": "calls"
           },
-          "measureName": "CPL, qual. rate"
+          "measureName": "qualified lead"
         },
         {
-          "kpi": "Enquiry-to-booking",
-          "parent": "Booked",
+          "kpi": "Lead-to-booking rate",
+          "parent": "Bookings",
           "kind": "leading",
-          "unit": "%",
+          "unit": "percent",
           "baseline": {
-            "notKnown": "Tracking by 2027-01-22 (measurement-plan v2)"
+            "notKnown": "calls"
           },
-          "measureName": "lead-to-cust."
+          "measureName": "booking rate"
         },
         {
           "kpi": "Show rate",
           "parent": "Patients",
           "kind": "lagging",
-          "unit": "%",
+          "unit": "percent",
           "baseline": 72,
           "measureName": "show rate"
         },
         {
-          "kpi": "Treatment buyers",
+          "kpi": "Treatment buyers a month",
           "parent": "goal",
           "kind": "lagging",
           "unit": "count",
@@ -275,43 +275,38 @@
       ],
       "targets": [
         {
-          "kpi": "Booked consultations",
+          "kpi": "Bookings a month",
           "floor": 70,
           "target": 95,
           "stretch": 110,
-          "date": "2027-06-30"
+          "date": "2027-06-30",
+          "basis": "bridge below"
         },
         {
           "kpi": "Cost per booking, AED",
           "floor": 320,
           "target": 263,
           "stretch": 223,
-          "date": "2027-06-30"
+          "date": "2027-06-30",
+          "basis": "25,000 / bookings"
         },
         {
-          "kpi": "Show rate, %",
+          "kpi": "Show rate, percent",
           "floor": 74,
           "target": 80,
           "stretch": 85,
-          "date": "2027-06-30"
+          "date": "2027-06-30",
+          "basis": "72 today, reminders"
         }
       ],
-      "targetsBasis": {
-        "$lines": [
-          "The ceiling is blended, all media over all bookings, paid and",
-          "non-paid. 25,000 / 260 = 96.2, so 97 bookings meet it; the base",
-          "case reaches 95 at AED 263 and misses by AED 3. The response-speed",
-          "test is how the plan closes the gap."
-        ]
-      },
       "guardrails": [
         {
-          "guardrail": "Cost per booking, months 1-3",
+          "guardrail": "Cost per booking, months 1 to 3",
           "limit": "AED 320",
           "why": "calibration"
         },
         {
-          "guardrail": "Claims rejected by Dr Reem",
+          "guardrail": "Claims rejected by the medical director",
           "limit": "0",
           "why": "regulator"
         }
@@ -329,7 +324,7 @@
       "excludedSegments": [
         {
           "segment": "Men for laser",
-          "reason": "A test, not a target, until day 90: small volume"
+          "reason": "A test, not a target, until 2027-03-31: small volume"
         },
         {
           "segment": "Tourists",
@@ -337,14 +332,12 @@
         }
       ],
       "positioningStatement": {
-        "target": "Women who want visible skin results without gimmicks",
-        "frame": "The doctor-led clinic in Jumeirah",
-        "benefit": {
-          "$lines": [
-            "Dr Reem's team plans treatment with a clear timeline and price"
-          ]
-        },
-        "proof": "Doctor qualifications and reviews"
+        "$lines": [
+          "For women who want visible skin results without gimmicks, Sahaab is",
+          "the doctor-led clinic in Jumeirah where Dr Reem's team plans",
+          "treatment with a clear timeline and price, proved by doctor",
+          "qualifications and reviews."
+        ]
       },
       "messageHierarchy": [
         {
@@ -390,21 +383,21 @@
           "claim": "Doctor-led clinic",
           "proof": "Licences",
           "signedOffBy": {
-            "person": "Dr Reem"
+            "person": "Dr Reem, medical director"
           }
         },
         {
           "claim": "Treatment plan with timeline",
           "proof": "Process page",
           "signedOffBy": {
-            "person": "Dr Reem"
+            "person": "Dr Reem, medical director"
           }
         },
         {
-          "claim": "No outcome promises, no superlatives",
+          "claim": "No outcome promises or superlatives",
           "proof": "Rule",
           "signedOffBy": {
-            "person": "Dr Reem"
+            "person": "Dr Reem, medical director"
           }
         }
       ]
@@ -446,7 +439,7 @@
         {
           "channel": "Search",
           "job": "Capture",
-          "segment": "Women 24-45",
+          "segment": "Women",
           "message": "Reason 1-2",
           "kpi": "CPL",
           "aedPerMonth": "12500.00",
@@ -455,7 +448,7 @@
         {
           "channel": "Meta lead ads",
           "job": "Convert",
-          "segment": "Women 24-45",
+          "segment": "Women",
           "message": "Reason 2-3",
           "kpi": "CPL",
           "aedPerMonth": "5500.00",
@@ -464,7 +457,7 @@
         {
           "channel": "Educational reach",
           "job": "Reach",
-          "segment": "Women 24-45",
+          "segment": "Women",
           "message": "Promise",
           "kpi": "Reach",
           "aedPerMonth": "3500.00",
@@ -496,7 +489,7 @@
           "kpi": "Reviews",
           "aedPerMonth": "0.00",
           "owner": {
-            "person": "Faisal"
+            "person": "Faisal, operations manager"
           }
         }
       ],
@@ -518,9 +511,9 @@
       "conversionPercent": 70,
       "reasoning": {
         "$lines": [
-          "About 70% conversion and 30% reach and trust (the reach lines are",
-          "14% media plus reviews and doctor content); search demand exists",
-          "and the geography is tight."
+          "About 70 percent conversion and 30 percent reach and trust (the",
+          "reach lines are 14 percent of media plus reviews and doctor",
+          "content); search demand exists and the geography is tight."
         ]
       },
       "evidenceGrade": "assumed"
@@ -553,7 +546,7 @@
         }
       ],
       "unitEconomics": {
-        "contributionPerSale": "390.00",
+        "contributionPerSale": "2520.00",
         "breakEvenReturnOnAdSpend": 1.67,
         "targetCostPerCustomer": "761.00",
         "paybackMonths": 3.6
@@ -561,56 +554,77 @@
       "revenueBridge": [
         {
           "scenario": "base",
-          "line": "Search 12,500 / 7 = 1,790 clicks",
-          "aedAMonth": 56
+          "line": "Search 12,500 / 7 = 1,790 clicks, 7%, 45%",
+          "unit": "bookings",
+          "amount": 56
         },
         {
           "scenario": "base",
           "line": "Meta 5,500 / 70 = 79 leads, 22%",
-          "aedAMonth": 17
+          "unit": "bookings",
+          "amount": 17
         },
         {
           "scenario": "base",
           "line": "WhatsApp recall",
-          "aedAMonth": 8
+          "unit": "bookings",
+          "amount": 8
         },
         {
           "scenario": "base",
           "line": "Reviews, referrals, direct",
-          "aedAMonth": 14
+          "unit": "bookings",
+          "amount": 14
         },
         {
           "scenario": "base",
           "line": "Total, AED 263 each",
-          "aedAMonth": 95
+          "unit": "bookings",
+          "amount": 95
         },
         {
           "scenario": "pessimistic",
-          "line": "CPC 10: 1,250 clicks, 88 enq, 38%",
-          "aedAMonth": 33
+          "line": "Search CPC 10: 1,250 clicks, 38%",
+          "unit": "bookings",
+          "amount": 33
         },
         {
           "scenario": "pessimistic",
-          "line": "Meta 17, recall 8, other 14; AED 347",
-          "aedAMonth": 72
+          "line": "Meta 17, recall 8, other 14",
+          "unit": "bookings",
+          "amount": 39
+        },
+        {
+          "scenario": "pessimistic",
+          "line": "Total, AED 347 each",
+          "unit": "bookings",
+          "amount": 72
         },
         {
           "scenario": "optimistic",
-          "line": "CPC 6: 2,083 clicks, 146 enq, 50%",
-          "aedAMonth": 73
+          "line": "Search CPC 6: 2,083 clicks, 50%",
+          "unit": "bookings",
+          "amount": 73
         },
         {
           "scenario": "optimistic",
-          "line": "Meta 17, recall 8, other 14; AED 223",
-          "aedAMonth": 112
+          "line": "Meta 17, recall 8, other 14",
+          "unit": "bookings",
+          "amount": 39
+        },
+        {
+          "scenario": "optimistic",
+          "line": "Total, AED 223 each",
+          "unit": "bookings",
+          "amount": 112
         }
       ],
       "bindingConstraint": {
         "$lines": [
           "Enquiry-to-booking rate and response speed; five points on it",
           "across 125 search enquiries and 79 Meta leads adds 10 bookings.",
-          "Lifting show rate to 80% adds 8 attendees and 4 treatment buyers at",
-          "no media cost."
+          "Lifting show rate to 80 percent adds 8 attendees and 4 treatment",
+          "buyers at no media cost."
         ]
       },
       "decisionTriggers": [
@@ -621,7 +635,7 @@
         },
         {
           "trigger": "Cost per booking, 2 weeks",
-          "number": "AED 240-320",
+          "number": "AED 240 to 320",
           "action": "hold"
         },
         {
@@ -708,11 +722,11 @@
       ]
     },
     "reportingRhythm": {
-      "weeklyCheckDay": "Monday",
+      "weeklyCheckDay": "Mondays",
       "clientUpdate": "Every second Thursday with Faisal",
       "day45Review": "2027-02-15",
       "day90Review": "2027-04-30",
-      "decidedBy": "The Account Manager with Faisal and Dr Reem"
+      "decidedBy": "account-manager with Faisal and Dr Reem"
     }
   }
 }
