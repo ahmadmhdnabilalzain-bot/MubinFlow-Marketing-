@@ -3,113 +3,113 @@
 - Client: Daleel Home Care (fictional)
 - Version: v1, 2027-03-01
 - Author: `marketing-strategist`
-- Status: in review
+- Status: signed off
 - Built from: `marketing-strategy` v1, `measurement-plan` v2
-- Sign-off: `account-manager`, pending
+- Sign-off: `account-manager`, 2027-03-03
 
 Seasonal and capacity-limited. Follows the
-[template](../templates/roadmap-90d.md). Dates assume a start on
-Monday 15 March 2027, after Eid al-Fitr, with demand peaking April to
-September. Islamic dates are the uae-market pack's estimates (see its
-moving calendar file): Eid al-Fitr Tuesday 9 or Wednesday 10 March; Eid
-al-Adha from Sunday 16 or Monday 17 May, with a likely holiday block
-from Saturday 15 to Tuesday 18 May in phase 3, so no launches that
-week.
+[template](../templates/roadmap-90d.md). Economics follow the
+[measurement](../../measurement/SKILL.md) pack (unit economics file).
 
-## Header
-
-- Budget: AED 18,000 a month media. Goal: 380 to 600 booked jobs a
-  month by the end of summer at no more than AED 45 per booked job;
-  120 new annual contracts in the year.
+## Quarter
+- Start Monday 2027-03-15, after Eid al-Fitr; end 2027-06-12. Media AED
+  18,000 a month. Goal: 380 to 600 booked jobs a month by the end of
+  summer at no more than AED 45 per booked job; 120 new annual contracts
+  in the year.
 - Binding limit first: capacity. 60 technicians at about 10 jobs each a
-  month is about 600 jobs, which is the goal itself, so there is no
-  headroom and the plan must throttle. Cost comes second: 600 jobs on
-  AED 18,000 is AED 30 per job, under the AED 45 ceiling. Confirm jobs
-  per technician with Khalid in week 1 [assumed].
-- Economics (method: [measurement](../../measurement/SKILL.md) pack,
-  unit economics file): 46% of leads become booked jobs, so AED 45 per
-  booked job is AED 20.70 per lead and 600 jobs need about 1,300 leads
-  a month. Twelve-month contribution per first-time customer is 290 x
-  1.31 x 42% = AED 159.6, so the AED 45 ceiling is 28% of it. An annual
-  contract is 1,450 x 55% = AED 797.50 a year, using margin as
-  contribution [assumption: no per-job variable cost is given], about
-  five times that, which is why phase 2 sells contracts.
-- Outcomes by 12 June: calls and bookings tracked end to end; booked
-  jobs at least 470 a month; 40 new annual contracts sold; Al Ain
-  rating from 4.1 towards 4.4.
+  month is about 600 jobs, the goal itself, so there is no headroom and
+  the plan must throttle. Cost comes second: 600 jobs on AED 18,000 is
+  AED 30 per job, under the AED 45 ceiling. Confirm jobs per technician
+  with Khalid in week 1 [assumed].
+- Economics: 46% of leads become booked jobs, so AED 45 per booked job is
+  AED 20.70 per lead and 600 jobs need about 1,300 leads a month.
+  Twelve-month contribution per first-time customer is 290 x 1.31 x 42%
+  = AED 159.6, so the ceiling is 28% of it. An annual contract is 1,450 x
+  55% = AED 797.50 a year, using margin as contribution [assumption: no
+  per-job variable cost is given], about five times that, which is why
+  phase 2 sells contracts.
+- Outcomes by 2027-06-12: calls and bookings tracked end to end; booked
+  jobs at least 470 a month; 40 new annual contracts sold; Al Ain rating
+  from 4.1 towards 4.4.
 
-## Phase 1: 15 March to 13 April, foundations
+## Phase 1: foundations
+- Days 1 to 30 (2027-03-15 to 2027-04-13). Outcome: calls and bookings
+  tracked, account rebuilt, reply rule in use. Exit gate: call tracking
+  verified, negatives live, reply rule in use.
 
-Gate to exit: call tracking verified; negatives live; response rule in
-use.
-- M1 (22 March, owner: Marketing Analyst): call and form conversion
-  tracking verified on three events; test of done: five test calls
-  appear in reports.
-- M2 (26 March, Performance Lead): Google Ads rebuilt: campaigns by
-  service and city, negative keyword list, call extensions with
-  tracking; test: no spend on excluded terms in the search-terms
-  report.
-- M3 (29 March, Daleel dispatcher Mariam): reply rule: calls answered
-  within 3 rings in hours; WhatsApp reply within 5 minutes; emergency
-  script; test: mystery call by the strategist.
-- M4 (5 April, Strategist): capacity table by service and week,
-  with the throttle rule agreed by Khalid.
-- M5 (9 April, Social Media Manager): Business Profile updates for both
-  cities; review request message after each job; target 25 new Al Ain
-  reviews by 13 June.
-- M6 (13 April, Strategist): annual-contract offer designed and priced
-  with Khalid.
+| Id | State that is true | Owner | Date | Depends | Test of done |
+| --- | --- | --- | --- | --- | --- |
+|M1|Call tracking on|`marketing-analyst`|2027-03-22|none|5 test calls seen|
+|M2|Ads rebuilt by city|`ppc-specialist`|2027-03-26|M1|no excluded spend|
+| M3 | Reply rule in use | Mariam | 2027-03-29 | none | mystery call passes |
+|M4|Capacity table, throttle|`marketing-strategist`|2027-04-05|M1|Khalid agrees|
+|M5|Profiles updated|`social-media-manager`|2027-04-09|none|25 new reviews|
+|M6|Contract priced|`marketing-strategist`|2027-04-13|M4|Khalid signs|
 
-## Phase 2: 14 April to 13 May, launch
+## Phase 2: launch
+- Days 31 to 60 (2027-04-14 to 2027-05-13). Outcome: search live and
+  contract offer sent. Entry gate: phase 1 exit gate passed. Exit gate: 30
+  or more booked jobs a week from search, cost per booked job under AED
+  45. First tests: A, short quote form (name, area, phone) against the
+  long form, metric booked jobs per click, 21 days; B, emergency copy
+  "technician in 60 minutes", only if dispatch meets 60 minutes in
+  tracked data.
 
-Entry gate: phase 1 gate passed. Exit gate: 30 or more booked jobs per
-week from search; cost per booked job under AED 45.
-- M7 (14 April): search live for AC repair, AC service and plumbing in
-  Abu Dhabi, then Al Ain from 21 April; AED 11,000 of the AED 18,000.
-- M8 (21 April): contract offer sent to past customers by WhatsApp
-  and email (consent confirmed; see [compliance](../../compliance/SKILL.md)).
-- M9 (28 April): Arabic and Urdu or Hindi landing variants live.
-- M10 (5 May): remarketing and Maps ads for service-area searches.
-- M10a (Wednesday 28 April, day 45): day-45 review; keep, change or
-  stop each campaign on cost per booked job and capacity.
-- Test A: short form (name, area, phone) versus the long quote form;
-  metric booked jobs per click; 21 days.
-- Test B: emergency ad copy "technician in 60 minutes" versus standard;
-  only if dispatch can meet 60 minutes in tracked data.
+| Id | State that is true | Owner | Date | Depends | Test of done |
+| --- | --- | --- | --- | --- | --- |
+|M7|Search live|`ppc-specialist`|2027-04-14|M2|AED 11,000 a month|
+|M8|Contract offer sent|`crm-email-specialist`|2027-04-21|M6|consent confirmed|
+|M9|Arabic, Urdu, Hindi pages|`web-developer`|2027-04-28|M7|pages live|
+|M10|Day-45 review held|`account-manager`|2027-04-28|M7|decisions logged|
+|M11|Remarketing, Maps ads|`ppc-specialist`|2027-05-05|M7|spend within plan|
 
-## Phase 3: 14 May to 12 June, optimise
+## Phase 3: optimise
+- Days 61 to 90 (2027-05-14 to 2027-06-12). Outcome: budget moved to the
+  best service and city; summer plan agreed. Scale rule: raise a campaign
+  20% a week while cost per booked job stays under AED 45 with at least 30
+  conversions. Stop rule: if weekly capacity is over 90% booked, the
+  Performance Lead orders a throttle and the PPC specialist, who owns the
+  live channel, pauses the lowest-value campaigns first and logs it (safe
+  stop).
 
-- M11 (21 May): budget moved toward the best service and city by cost
-  per booked job.
-- M12 (28 May): throttle rule used if weekly capacity is over 90%
-  booked: the Performance Lead, who owns the live channel, pauses the
-  lowest-value campaigns first and logs it (safe stop).
-- M13 (4 June): contract renewal and referral message live for summer.
-- M14 (Thursday 10 June, day 88): day-90 review and the July to
-  September plan; Friday is a short working day.
-- Scale rule: raise a campaign's budget 20% a week while cost per
-  booked job stays under AED 45 with at least 30 conversions.
+| Id | State that is true | Owner | Date | Depends | Test of done |
+| --- | --- | --- | --- | --- | --- |
+|M12|Budget moved|`performance-lead`|2027-05-21|M10|report shows move|
+|M13|Throttle rule tested|`ppc-specialist`|2027-05-28|M4|pause logged|
+|M14|Renewal message|`crm-email-specialist`|2027-06-04|M8|message sent|
+|M15|Day-90 review, summer plan|`account-manager`|2027-06-10|M12|plan agreed|
+
+## Calendar overlay
+- Islamic dates are the uae-market pack's estimates (moving calendar
+  file): Eid al-Fitr Tuesday 2027-03-09 or Wednesday 2027-03-10, before
+  the start; Eid al-Adha from Sunday 2027-05-16 or Monday 2027-05-17, with
+  a likely holiday block Saturday 2027-05-15 to Tuesday 2027-05-18, so no
+  launches that week. Air-conditioning demand rises from April; capacity
+  peaks June to August. Approval lead time for ads: none, no regulated
+  claims.
+
+## Critical path
+- M1 to M2 to M7 to M10 to M12 to M15. If M1 slips a day, every later
+  milestone slips a day; M4 is off the path but gates the throttle (M13).
 
 ## Review rhythm
-
-Weekly Monday operating check; fortnightly client update with Khalid;
-day-45 (Wednesday 28 April) and day-90 (Thursday 10 June) reviews.
+- Weekly Monday check; fortnightly client update with Khalid; day-45
+  review Wednesday 2027-04-28; day-90 review Thursday 2027-06-10 (day
+  88, as Friday is a short working day). Each review decides to keep,
+  change or stop each campaign on cost per booked job and capacity.
 
 ## Open items
-
 | Item | Owner | Due |
 | --- | --- | --- |
 | Capacity table and throttle rule | Khalid | 2027-04-05 |
 | Weekly jobs export from the spreadsheet | Mariam | 2027-03-22 |
 | Dispatcher process before ad growth | Mariam | 2027-03-29 |
-| Al Ain reviews slow: ask after each job | Mariam | Ongoing |
-| Demand above capacity: throttle | `performance-lead` | Standing |
+| Al Ain reviews slow: ask after each job | Mariam | 2027-06-12 |
+| Demand above capacity: throttle | `performance-lead` | 2027-05-28 |
+| Not done this quarter: new areas, video | `account-manager` | 2027-06-12 |
 
 ## Hand-off
-
 | To | What they do next | By |
 | --- | --- | --- |
-| `project-manager` | Build `project-plan` from M1 to M14 | 2027-03-05 |
-| `performance-lead` | Rebuild the Google Ads account (M2) | 2027-03-26 |
-| `marketing-analyst` | Verify call tracking (M1) | 2027-03-22 |
-| `social-media-manager` | Business Profile updates (M5) | 2027-04-09 |
+| `project-manager` | Build `project-plan` from M1 to M15 | 2027-03-05 |
+| `account-manager` | Run the day-45 and day-90 reviews | 2027-04-28 |

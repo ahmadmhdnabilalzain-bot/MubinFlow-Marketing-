@@ -125,6 +125,8 @@ Templates, one per artifact:
 
 Examples, finished work for fixture clients:
 
+- [Daleel dossier](examples/dossier-daleel-home-care.md): read for a
+  local-service research dossier.
 - [Sahaab strategy](examples/strategy-sahaab-clinic.md): regulated,
   appointment-based strategy.
 - [Rimal strategy](examples/strategy-rimal-roastery.md): e-commerce

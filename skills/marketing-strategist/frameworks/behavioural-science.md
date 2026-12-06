@@ -74,8 +74,12 @@ will work for a client.
 Barrier: new buyers fear stale or wrong beans. Principle: proof plus risk
 reversal, not scarcity. Hypothesis: showing the roast date and a
 "freshness promise" on the product page lifts conversion by 15% relative.
-Test two weeks, stop at 25 orders per arm. A countdown timer was
-rejected as untrue for a product that is always roasted to order.
+The measurement pack's formula needs about 16,800 visitors per arm to
+detect a 20% relative lift on a 2.5% baseline, so a 15% lift needs more.
+Rimal's traffic will not reach that in two weeks: run it as a
+directional test, which can show a large gap (say 50% relative) but not
+a 15% lift, and say so in the result. A countdown timer was rejected as
+untrue for a product that is always roasted to order.
 
 ## Failure modes
 

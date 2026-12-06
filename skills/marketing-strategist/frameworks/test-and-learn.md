@@ -64,10 +64,14 @@ error. Review at every fortnightly check.
 Assumption: gifting boxes convert at 2.5% from paid social. Grade:
 assumed. Impact 5, uncertainty 4. Test: two ad sets, same audience,
 gift-box landing page against the standard product page, AED 6,000
-total, stop at 4,000 clicks per arm or 21 days. Guardrail: refusal rate
-on cash on delivery under 10%. Decision rule: adopt gift page if
-conversion beats the standard by 20% relative or more with at least
-25 orders per arm; else keep as a seasonal page only.
+total, 21 days. Sample: the measurement pack's formula needs about
+16,800 visitors per arm to detect a 20% relative lift on a 2.5%
+baseline; AED 6,000 will not buy that, so this is a directional test. It
+can show a large gap (about 50% relative or more) but not a 20% lift.
+Guardrail: refusal rate on cash on delivery at or under the current
+14%. Decision rule: adopt the gift page for the gifting season if it
+shows a large gap and no guardrail breach; call a smaller gap
+inconclusive and retest with email traffic.
 
 ## Failure modes
 

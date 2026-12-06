@@ -10,7 +10,8 @@ A signed-off `client-brief` arrives, or a quarterly refresh begins
 ## Inputs
 
 Artifacts consumed: `client-brief`, `measurement-plan` v1 (what can be
-measured today and the baseline).
+measured today and the baseline). On a refresh also `performance-report`,
+`client-update` and the SEO specialist's `keyword-map`.
 
 `client-brief` with baseline; `measurement-plan` v1; access to
 the client's ad accounts, analytics, Search Console, Business Profile and
