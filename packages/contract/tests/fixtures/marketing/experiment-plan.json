@@ -241,7 +241,8 @@
         "metric": {
           "$lines": [
             "purchases per product page session,",
-            "attributed to the landing session"
+            "attributed to the landing session; cash on",
+            "delivery orders count as purchases"
           ]
         },
         "event": "purchase",
@@ -256,7 +257,12 @@
           "harmThreshold": "must not fall by more than 3%"
         },
         {
-          "metric": "return and cancellation rate after 14 days",
+          "metric": {
+            "$lines": [
+              "return and cancellation rate after 14",
+              "days, with refusals at the door"
+            ]
+          },
           "harmThreshold": "must not rise by more than 1 point"
         },
         {
