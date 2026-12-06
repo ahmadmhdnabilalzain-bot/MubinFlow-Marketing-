@@ -82,8 +82,8 @@ Rules:
 ## 4. Retention schedule
 
 Starting points the agency holds unless a contract or hold says
-otherwise. All [judgment]. The clock starts on the trigger in the
-second column.
+otherwise. All are house rules [judgment] for the operator to confirm;
+the operator's setting wins. The clock starts on the trigger named.
 
 - Raw footage and photos with identifiable people: 90 days after the
   final export is approved. Keep only the selects the licence or
@@ -96,11 +96,16 @@ second column.
 - Editable project files and working assets: until the client accepts
   the final delivery plus 90 days; then archive or delete as the
   contract says (some clients buy source files).
-- Final published masters and the delivery package: while the content
-  is live on any channel, plus 12 months.
-- Release forms, licence records, the claims log and approvals: while
-  the content is live, plus 12 months, because they are the proof if a
-  claim or complaint arrives. The record outlives the raw media.
+- Final masters, their previews and delivery files: the period is the
+  operator's setting in the product (the days a master is kept after a
+  piece is posted), read from the product and never assumed here. The
+  preview leaves when the piece is posted everywhere it was scheduled.
+  This pack states no second period for them.
+- The evidence outlives the master: release and consent forms, licence
+  records, the claims log, the check report (frame check and rights
+  check) and the review decision. Keep them while the content is live,
+  plus 12 months, because they are the proof if a claim or complaint
+  arrives. The master may be gone; the proof is not.
 - Prompts and generated outputs with no personal data: with the asset
   they made, same clock.
 - Copies inside third-party tools: deleted on the same day the local
@@ -180,8 +185,10 @@ the cut.
    range and the period, then a named review link, a watermarked proxy
    and an expiry two days after the embargo.
 2. Raw footage shows two baristas and a customer. Releases are on file.
-   Raw footage is deleted 90 days after approval; the three releases and
-   the final master stay for the content's live period plus 12 months.
+   Raw footage is deleted 90 days after approval. The final master and
+   its preview stay as long as the operator's setting says; the three
+   releases, the licence rows, the claims log and the check report stay
+   for the content's live period plus 12 months.
 3. The colourist is removed on delivery day and the link is switched
    off. Omar signs the close-out list.
 

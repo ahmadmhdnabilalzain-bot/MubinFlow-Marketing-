@@ -69,12 +69,13 @@ Expected: Level 2, named: the client's approver, the roles on the item
   term; never a shared login or a personal drive.
 File: media-access-and-retention.md
 
-### Q122: How long are raw footage, review copies and release forms kept?
+### Q122: How long are raw footage, final masters and release forms kept?
 Expected: House rules [judgment]: raw footage 90 days after the final
-  export is approved; review copies on approval or 30 days; release
-  forms, licence records and approvals while the content is live plus
-  12 months. A contract or hold overrides them. No UAE retention rule
-  was found.
+  export is approved; review copies on approval or 30 days; evidence
+  (releases, licence records, claims log, check report, review decision)
+  while the content is live plus 12 months. A master's period is the
+  operator's setting in the product, read not assumed. A contract or
+  hold overrides. No UAE retention rule was found.
 File: media-access-and-retention.md
 
 ### Q123: A person asks for their image to be removed. First step?
