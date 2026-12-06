@@ -24,8 +24,20 @@ export type DriveOptions = {
   idleWalks?: number;
   /** Most rounds of walk and decisions; 60 if unset. */
   rounds?: number;
+  /** Stop only at a step that waits for a person, never at a count:
+   * no round limit, no idle limit and no limit on runs. A walk that
+   * runs nothing still ends the drive. The counts above are kept as
+   * options for when this is unset. */
+  untilPerson?: boolean;
   log?: (line: string) => void;
 };
+
+/** Which runs of a walk went side by side: the most in one batch. */
+function besideOf(ran: { batch?: number }[]): number {
+  const n = new Map<number, number>();
+  for (const r of ran) n.set(r.batch ?? 0, (n.get(r.batch ?? 0) ?? 0) + 1);
+  return Math.max(0, ...n.values());
+}
 
 /** A short fingerprint of what the client holds, to see a walk move. */
 async function pulse(p: Pilot, client: string): Promise<string> {
@@ -45,15 +57,17 @@ type Walked = { waiting: MarketingStep[]; bound: boolean;
 
 async function walkOnce(p: Pilot, d: Decisions, owner: string,
   o: DriveOptions): Promise<Walked> {
-  const orch = p.orchestrator(owner);
-  const idle = o.idleWalks ?? 3;
+  const orch = p.orchestrator(owner, o.untilPerson === true
+    ? { maxRuns: Number.MAX_SAFE_INTEGER } : {});
+  const idle = o.untilPerson === true ? Infinity : o.idleWalks ?? 3;
   let still = 0;
   let last = await pulse(p, d.client);
   for (let skipped = 0; ;) {
     const w = await orch.runClient({ client: d.client, period: d.period });
     if (!w.ok) return { waiting: [], bound: false, refused: w.message };
     noteWalk(p.folder, { at: new Date().toISOString(),
-      ran: w.walk.ran.length, stopped: w.walk.stopped.length,
+      ran: w.walk.ran.length, beside: besideOf(w.walk.ran),
+      stopped: w.walk.stopped.length,
       waiting: w.walk.waiting.map((s) => `${s.kind} ${s.artifact} v${
         s.version}`), boundReached: w.walk.boundReached,
       skipped: w.walk.skipped });
@@ -88,7 +102,8 @@ export async function drive(p: Pilot, d: Decisions,
     intake.message}`);
   const owner = `pilot-${d.client}`;
   let waiting: MarketingStep[] = [];
-  for (let round = 0; round < (o.rounds ?? 60); round += 1) {
+  const rounds = o.untilPerson === true ? Infinity : o.rounds ?? 60;
+  for (let round = 0; round < rounds; round += 1) {
     const w = await walkOnce(p, d, owner, o);
     if (w.refused) return refused(w.refused);
     waiting = w.waiting;

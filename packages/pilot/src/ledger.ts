@@ -17,6 +17,8 @@ export type Entered = {
 /** One walk of the orchestrator, as the driver saw it. */
 export type WalkNote = {
   at: string; ran: number; stopped: number; waiting: string[];
+  /** The most runs side by side in one batch of the walk. */
+  beside?: number;
   boundReached: boolean; skipped: boolean;
 };
 
