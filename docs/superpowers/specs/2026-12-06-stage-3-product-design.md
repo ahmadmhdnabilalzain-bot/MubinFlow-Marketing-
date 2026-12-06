@@ -160,7 +160,7 @@ Ports of `packages/marketing`, each with an in-memory or "off" form:
 | Finance | Record a charge in the client's books; "off" does nothing |
 | Runner | Run one agent on one task with the seven tools |
 | Connector | One per platform: link, publish, boost, read, reply |
-| Media | Render an image or a video from a template and assets |
+| Media | Analyse footage; render an image or a video from assets |
 
 Services of `packages/marketing`:
 
@@ -250,7 +250,10 @@ Services of `packages/marketing`:
   stories are rendered by the Media port from templates and the
   client's own logo, colours and pictures. Video is rendered the same
   way: the client's pictures, footage and words, animated, captioned
-  and given sound.
+  and given sound. An agent cannot watch a file: the Media port
+  first analyses footage (timed transcript, sampled frames, shots,
+  loudness, technical data) and the agent edits from that, by the
+  `video-editing` pack.
 - User-generated content and testimonials are never written by an
   agent. The module asks the client for the customer's material and
   stores that person's permission with it; without both, the kind is

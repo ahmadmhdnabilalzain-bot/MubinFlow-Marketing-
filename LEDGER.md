@@ -471,3 +471,23 @@ The owner's words are in
   the module takes the client to that page.
 - "Others" is read as every other sum paid to an outside party for
   the client's marketing, such as a platform's fee for each post.
+
+### 4e. Editing skills for the content agents (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-6.md`: nine skills of a
+video editor that the content agents must hold.
+
+- The `video-production` pack treats editing in one short file. Nine
+  skills at a senior level do not fit there, so they get their own
+  shared pack, `video-editing`, built to the pack standard with a
+  file or more per skill, sources, questions and judgement scenarios.
+- It is attached to the four agents that make or pass video: the
+  social media manager, the graphic designer, the creative director
+  and the copywriter. `video-production` keeps shooting, rights and
+  permits and points to the new pack for the edit.
+- An agent cannot watch or hear a file by itself. The pack says what
+  it must be given to judge footage (a timed transcript, sampled
+  frames, measured loudness and peaks, the file's technical data) and
+  that it never reports a check it had no means to make. Stage 3's
+  media port therefore analyses footage as well as rendering it.
