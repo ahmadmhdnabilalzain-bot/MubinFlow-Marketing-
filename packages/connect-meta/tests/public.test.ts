@@ -81,7 +81,7 @@ describe("public figures through business discovery", () => {
         { platform: "instagram", handle: "rivalbakery" });
       expect(none).toMatchObject({ ok: false, code: "not-offered" });
       await link(r);
-      for (const platform of ["tiktok", "youtube", "facebook"]) {
+      for (const platform of ["tiktok", "youtube", "facebook"] as const) {
         expect(await r.publicFigures.account(CLIENT,
           { platform, handle: "rivalbakery" }))
           .toMatchObject({ ok: false, code: "not-offered" });

@@ -1,0 +1,117 @@
+// The composed public-figures port: each route, each refusal.
+import { describe, expect, it } from "vitest";
+import {
+  marketingPublicOff, marketingPublicRoute, marketingRefuse,
+  marketingScriptedPublic, type MarketingClock, type MarketingPublicFigures,
+  type MarketingScriptedPublic,
+} from "../../../src/marketing";
+
+const clock: MarketingClock = {
+  now: async () => ({ ok: true as const,
+    instant: "2026-12-06T09:00:00.000Z" }),
+  localDate: async () => ({ ok: true as const, date: "2026-12-06" }),
+};
+const ONE = { client: "c1" };
+const account = (platform: "instagram" | "tiktok" | "facebook" | "youtube",
+  handle: string): MarketingScriptedPublic => ({
+  account: { platform, handle, followers: 100, following: 5,
+    postCount: 9, verified: false, notRead: [],
+    address: `https://example.com/${handle}` }, posts: [] });
+const scripted = (...a: MarketingScriptedPublic[]) =>
+  marketingScriptedPublic(clock, a);
+const who = (platform: "instagram" | "tiktok" | "facebook" | "youtube"
+  | "x", handle: string) => ({ platform, handle });
+const asks = (port: MarketingPublicFigures, platform: "instagram"
+  | "tiktok" | "facebook" | "youtube" | "x", handle: string) =>
+  port.account(ONE.client, who(platform, handle)) as Promise<any>;
+
+describe("the composed public figures port", () => {
+  it("Instagram: the client's own grant answers first", async () => {
+    const meta = scripted(account("instagram", "viaclient"));
+    const provider = scripted(account("instagram", "viaclient"));
+    const port = marketingPublicRoute({ meta: meta.port,
+      provider: provider.port });
+    const a = await asks(port, "instagram", "viaclient");
+    expect(a.ok).toBe(true);
+    expect(meta.test.calls.account).toBe(1);
+    expect(provider.test.calls.account).toBe(0);
+  });
+  it("Instagram: with no grant the provider answers", async () => {
+    const meta = scripted();
+    const provider = scripted(account("instagram", "viaprovider"));
+    const port = marketingPublicRoute({ meta: meta.port,
+      provider: provider.port });
+    expect((await asks(port, "instagram", "viaprovider")).ok).toBe(true);
+    expect(meta.test.calls.account).toBe(1);
+    expect(provider.test.calls.account).toBe(1);
+  });
+  it("Instagram: with neither, the refusal names both ways", async () => {
+    const port = marketingPublicRoute({ meta: scripted().port,
+      provider: marketingPublicOff() });
+    const a = await asks(port, "instagram", "nobody");
+    expect(a).toMatchObject({ ok: false, code: "not-connected" });
+    expect(a.message).toMatch(/Meta link/);
+    expect(a.message).toMatch(/data provider/);
+    const bare = await asks(marketingPublicRoute({}), "instagram", "x1");
+    expect(bare).toMatchObject({ ok: false, code: "not-connected" });
+    expect(bare.message).toMatch(/Meta link.*data provider/);
+  });
+  it("Instagram: Meta's own refusal is passed on, not bypassed",
+    async () => {
+      const meta: MarketingPublicFigures = {
+        account: async () => marketingRefuse("rate-limited", "come back"),
+        posts: async () => marketingRefuse("rate-limited", "come back") };
+      const provider = scripted(account("instagram", "rival"));
+      const port = marketingPublicRoute({ meta, provider: provider.port });
+      expect(await asks(port, "instagram", "rival"))
+        .toMatchObject({ ok: false, code: "rate-limited" });
+      expect(provider.test.calls.account).toBe(0);
+    });
+  it("TikTok and Facebook: the provider", async () => {
+    const provider = scripted(account("tiktok", "tt1"),
+      account("facebook", "fb1"));
+    const meta = scripted(account("instagram", "ig1"));
+    const port = marketingPublicRoute({ meta: meta.port,
+      provider: provider.port });
+    expect((await asks(port, "tiktok", "tt1")).ok).toBe(true);
+    expect((await asks(port, "facebook", "fb1")).ok).toBe(true);
+    expect(meta.test.calls.account).toBe(0);
+  });
+  it("TikTok and Facebook with no provider: a refusal naming it",
+    async () => {
+      const port = marketingPublicRoute({ meta: scripted().port });
+      for (const p of ["tiktok", "facebook"] as const) {
+        const a = await asks(port, p, "x1");
+        expect(a).toMatchObject({ ok: false, code: "not-connected" });
+        expect(a.message).toMatch(/provider's token/);
+      }
+    });
+  it("YouTube: Google; with none, a refusal naming it", async () => {
+    const google = scripted(account("youtube", "chan"));
+    const port = marketingPublicRoute({ google: google.port });
+    expect((await asks(port, "youtube", "chan")).ok).toBe(true);
+    const a = await asks(marketingPublicRoute({
+      provider: scripted().port }), "youtube", "chan");
+    expect(a).toMatchObject({ ok: false, code: "not-connected" });
+    expect(a.message).toMatch(/Google/);
+  });
+  it("another platform is not offered", async () => {
+    const port = marketingPublicRoute({ meta: scripted().port,
+      provider: scripted().port, google: scripted().port });
+    expect(await asks(port, "x", "someone")).toMatchObject({
+      ok: false, code: "not-offered" });
+  });
+  it("posts take the same routes and refusals", async () => {
+    const provider = scripted(account("tiktok", "tt1"));
+    const port = marketingPublicRoute({ provider: provider.port });
+    const q = { since: "2026-11-01", max: 5 };
+    expect(await port.posts("c1", { ...who("tiktok", "tt1"), ...q }))
+      .toMatchObject({ ok: true, posts: [] });
+    expect(await port.posts("c1", { ...who("instagram", "ig1"), ...q }))
+      .toMatchObject({ ok: false, code: "not-connected" });
+    expect(await port.posts("c1", { ...who("youtube", "y1"), ...q }))
+      .toMatchObject({ ok: false, code: "not-connected" });
+    expect(await port.posts("c1", { ...who("x", "x1"), ...q }))
+      .toMatchObject({ ok: false, code: "not-offered" });
+  });
+});

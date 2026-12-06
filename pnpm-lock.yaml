@@ -200,12 +200,24 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
+      '@payroll/marketing-connect-google':
+        specifier: workspace:*
+        version: link:../connect-google
+      '@payroll/marketing-connect-meta':
+        specifier: workspace:*
+        version: link:../connect-meta
+      '@payroll/marketing-field-library':
+        specifier: workspace:*
+        version: link:../field-library
       '@payroll/marketing-host-file':
         specifier: workspace:*
         version: link:../host-file
       '@payroll/marketing-media-studio':
         specifier: workspace:*
         version: link:../media-studio
+      '@payroll/marketing-public-provider':
+        specifier: workspace:*
+        version: link:../public-provider
       '@payroll/marketing-runner':
         specifier: workspace:*
         version: link:../runner

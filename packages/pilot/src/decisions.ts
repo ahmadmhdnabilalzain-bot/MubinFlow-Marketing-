@@ -76,6 +76,31 @@ export const IntakeIn = z.strictObject({
   files: z.array(z.strictObject({ purpose: z.string().min(1).max(40),
     path: z.string().min(1).max(300) })).max(20).optional() });
 
+/** Where a real token is: the NAME of an environment variable, never
+ * the token. `placeholder` says the variable holds a stand-in because
+ * the machine's network door supplies the real token. */
+export const KeyFrom = z.strictObject({
+  env: z.string().regex(/^[A-Z][A-Z0-9_]{2,79}$/),
+  placeholder: z.boolean().optional(),
+  /** Google only: the services whose key the machine's network door
+   * puts in the header. */
+  headerRead: z.array(z.enum(["places", "youtube", "pagespeed"]))
+    .max(3).optional() });
+export type KeyFrom = z.infer<typeof KeyFrom>;
+
+/** Platforms the client's own account is linked for real, by the
+ * variable that holds the client's token. */
+export const Link = z.record(z.enum(["instagram", "facebook"]), KeyFrom);
+export type Link = z.infer<typeof Link>;
+
+/** The public sources taken for real; each is off unless named. */
+export const Sources = z.strictObject({
+  /** The data provider's token (TikTok, Facebook, Instagram). */
+  provider: KeyFrom.optional(),
+  /** Google's key: the maps source, YouTube and the speed test. */
+  google: KeyFrom.optional() });
+export type Sources = z.infer<typeof Sources>;
+
 /** The whole file. Fields of `choices` are put over the client's
  * records of the same name, and the store checks the result. */
 export const Decisions = z.strictObject({
@@ -83,6 +108,12 @@ export const Decisions = z.strictObject({
   period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
   people: z.record(z.string().min(1).max(60), Person),
   platforms: z.array(z.string().min(1).max(60)).optional(),
+  /** Platforms linked for real (the client's own token), by the name
+   * of the variable that holds it; every other platform stays the
+   * demonstration. Unset: the demonstration alone. */
+  link: Link.optional(),
+  /** The public sources and the maps source taken for real. */
+  sources: Sources.optional(),
   /** True only for tests and demonstrations: what the file leaves out
    * is then filled from the contract's sample client. Unset: nothing
    * of a client's comes from a sample, and a missing profile or content
@@ -112,6 +143,11 @@ export const Decisions = z.strictObject({
 }).superRefine((d, ctx) => {
   const seen = new Set<string>();
   const people = new Set(Object.keys(d.people));
+  for (const p of Object.keys(d.link ?? {})) {
+    if (d.platforms?.includes(p)) ctx.addIssue({ code: "custom",
+      path: ["link", p],
+      message: `${p} is both a demonstration platform and linked` });
+  }
   const check = (id: string, by: string, at: (string | number)[]) => {
     if (!people.has(by)) ctx.addIssue({ code: "custom", path: at,
       message: `"${by}" is not named under people` });
