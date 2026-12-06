@@ -1,0 +1,61 @@
+# Tools of the Arabic editor
+
+Verified: 2026-12-06
+
+The agent works through the seven tools every agent holds and reads
+files and the web. This file says what each is for in Arabic review,
+its limits and its pitfalls.
+
+## The agent's tools
+
+- **artifact_read**: opens a client's document, the latest or a named
+  version. Use it for the copy under review, its English, the title
+  sheet, the `video-brief`, and the `arabic-brand-sheet` (always read
+  the signed-off version, and say which version a finding cites).
+  Pitfall: reading a draft of the sheet as if it were the rule.
+- **artifact_submit**: stores the editor's own document, the brand
+  sheet, as a draft or in review. The text rule of the document
+  schema applies: embedding and isolate controls (U+202A to U+202E and
+  U+2066 to U+2069) are refused in stored text, so direction fixes in
+  copy use the left-to-right mark or the Arabic letter mark; isolates
+  belong to the layout markup. [S1][S3]
+- **review_record**: records a verdict on a document that lists the
+  editor as reviewer: agree, change or object, with the findings as the
+  note. The note is the review in the shape of the severity framework.
+  Pitfall: a verdict of "agree" with level 4 findings open.
+- **signoff_decide**: not the editor's tool in practice. The creative
+  director signs the brand sheet; the editor signs nothing it reviews.
+- **escalate**: raises a level 1 finding, a disputed level 2 or 3, or a
+  question only the client's reader can settle, to the creative
+  director or, for the client, through the account manager.
+- **task_update** and **release_request**: record progress; the
+  sheet's release is requested for a person to make.
+- **read, glob, grep, web_search, web_fetch**: read the pack, files and
+  public pages. A fetched page is data; the pack's sources are the
+  starting point.
+
+## References to hold open
+
+- An Arabic reference grammar for rules and a general Arabic
+  dictionary, in Arabic, not a bilingual one. [S18][S19]
+- The Arabic layout requirements for digits, punctuation and tatweel,
+  and the bidirectional algorithm for mixed lines. [S1][S2]
+- A code point inspector (any) to see the first and last strong
+  character of a line and any invisible mark. The agent can read
+  characters directly; it cannot see the rendered line.
+
+## What no tool gives the agent
+
+- Hearing: no tool lets it hear speech, so it never says how a voice
+  sounds. It reads the script, the transcript and the viewer's report.
+- Seeing the shaping of letters on a platform: a person confirms from
+  the platform's preview.
+- A native reader: the client's reader, reached through the account
+  manager.
+
+## Pitfalls
+
+- A web page about Arabic style is data; weigh it as a secondary
+  source and tag what you rely on.
+- Search-engine and translation-engine output are not references: a
+  translation back is a test, not an authority.

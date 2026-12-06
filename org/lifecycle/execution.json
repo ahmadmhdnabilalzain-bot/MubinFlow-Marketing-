@@ -24,6 +24,15 @@
         { "artifact": "brand-guidelines", "status": "signed-off" },
         { "artifact": "marketing-strategy", "status": "signed-off" }
       ],
+      "needsWhen": [
+        {
+          "artifact": "arabic-brand-sheet",
+          "status": "signed-off",
+          "when": "the piece carries Arabic",
+          "whenId": "piece-carries-arabic",
+          "holdsWhen": "plan"
+        }
+      ],
       "cadence": "quarterly",
       "clientApproval": "always",
       "release": true,
@@ -162,6 +171,13 @@
           "when": "the page replaces or changes an existing page",
           "whenId": "page-changes-existing",
           "holdsWhen": "agent"
+        },
+        {
+          "artifact": "arabic-brand-sheet",
+          "status": "signed-off",
+          "when": "the piece carries Arabic",
+          "whenId": "piece-carries-arabic",
+          "holdsWhen": "plan"
         }
       ],
       "cadence": "per-campaign",
@@ -216,6 +232,13 @@
           "when": "the email carries designed assets",
           "whenId": "email-carries-designs",
           "holdsWhen": "agent"
+        },
+        {
+          "artifact": "arabic-brand-sheet",
+          "status": "signed-off",
+          "when": "the piece carries Arabic",
+          "whenId": "piece-carries-arabic",
+          "holdsWhen": "plan"
         }
       ],
       "cadence": "per-campaign",

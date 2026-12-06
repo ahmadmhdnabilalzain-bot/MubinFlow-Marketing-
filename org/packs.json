@@ -108,6 +108,16 @@
         "design-deliverable"
       ]
     },
+    "arabic-editor": {
+      "kind": "role",
+      "minPlaybooks": 9,
+      "minFrameworks": 10,
+      "minExamples": 3,
+      "minSources": 22,
+      "templates": [
+        "arabic-brand-sheet"
+      ]
+    },
     "social-media-manager": {
       "kind": "role",
       "minPlaybooks": 11,
