@@ -67,7 +67,7 @@ Role packs:
 - `account-manager`: merged (reviewed at f5ac1aa, fixed at b84dbc3)
 - `client-onboarding`: merged (reviewed at 1ecebae, aligned at f4fbaae)
 - `marketing-strategist`: merged (reviewed at 0119c42, fixed at 962528b)
-- `project-manager`: merged (reviewed at 432dcad, fixed at 4bb4ca3)
+- `project-manager`: merged (reviewed at 432dcad, aligned at 97d8dbc)
 - `operations-manager`: merged (reviewed at 1e0c790, aligned at 79b885d)
 - `creative-director`: merged (reviewed at 6bbb149, aligned at 48fada7)
 - `copywriter`: merged (reviewed at b9306af, fixed at 6169512)
