@@ -29,6 +29,7 @@ import {
   MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
   MarketingClassification, MarketingConversation, MarketingStoredPayload,
   MarketingClientRequest, marketingDocumentStorageKey,
+  MarketingExpertChoice, MarketingExpertUse,
 } from "@payroll/contract";
 import { MarketingPlanShown } from "../services/plan-shown";
 
@@ -113,6 +114,8 @@ export const MARKETING_COLLECTIONS = {
   payload: def(MarketingStoredPayload, (r) => r.ref.ref, true),
   conversation: def(MarketingConversation, (r) => r.id),
   document: def(MarketingStoredDocument, marketingDocumentStorageKey),
+  "expert-choice": def(MarketingExpertChoice, (r) => r.id),
+  "expert-use": def(MarketingExpertUse, (r) => r.id, true),
 } as const;
 
 /** The name of a collection. */
