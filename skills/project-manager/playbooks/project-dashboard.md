@@ -60,8 +60,9 @@ One page per client, readable in two minutes
 - A block that nobody reads for four weeks: remove it.
 - Data older than one working day: show a stale marker, not the old
   colour.
-- Client-visible version: only the Account Manager releases it, and
-  it omits internal capacity and risk scores.
+- Client-visible version: the Account Manager signs it off and
+  prepares it for release; it omits internal capacity and risk
+  scores.
 - Output format: this playbook's output is the dashboard page itself
   and its refresh stamp; it is not a catalogued artifact.
 

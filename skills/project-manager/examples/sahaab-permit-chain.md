@@ -1,7 +1,15 @@
-# Example: a regulated launch chain and a change request
+# Project plan (`project-plan`)
 
-Fixture client: Sahaab Skin Clinic (fictional). A laser hair removal
-campaign for men and women, Dubai, drawn from `roadmap-90d`. This is
+- Client: Sahaab Skin Clinic (fictional)
+- Version: v1.1, 2027-01-27 (v1.0 issued 2027-01-15)
+- Author: `project-manager`
+- Status: signed off
+- Built from: `roadmap-90d` v1, `marketing-strategy` v1,
+  `resource-confirmation` v1, `change-order` CR-02
+- Sign-off: `operations-manager`, 2027-01-27
+
+A laser hair removal campaign for men and women, Dubai, drawn from
+`roadmap-90d`. This is
 an excerpt of the `project-plan` (version 1.0), then the change
 request that moved it to version 1.1.
 
@@ -76,7 +84,7 @@ Options (trade-off in one line each):
   would have bought about 13 booked consultations.
 
 Recommendation: B. The Account Manager takes it to Faisal and Dr Reem
-the same day; Operations Manager approves the extra filing effort.
+the same day; Operations Manager signs off the extra filing effort.
 
 Decision recorded: Tuesday 26 January 15:10, Faisal approves B. Plan
 version 1.1 issued 27 January with "What changed: S5 to S10 split
@@ -93,3 +101,19 @@ days on batch 1, 0 on batch 2".
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
+
+## Open items
+
+| Item | Owner | Due |
+|------|-------|-----|
+| licence number on all batch 1 ads | `account-manager` | 1 Feb |
+| batch 2 filing: 3 revised ads | `account-manager` | 3 Feb |
+| risk: batch 2 has no buffer left (6) | `project-manager` | 8 Feb |
+
+## Hand-off
+
+| To | What they do next | By |
+|----|-------------------|----|
+| `account-manager` | File batch 1; take the CR-02 decision to Faisal | 28 Jan |
+| `ppc-specialist` | Traffic batch 1 after the licence number | 2 Feb |
+| `copywriter` | Fix the 3 ads for batch 2 | 27 Jan |

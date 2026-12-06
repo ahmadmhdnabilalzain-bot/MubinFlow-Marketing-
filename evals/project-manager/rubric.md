@@ -7,7 +7,7 @@ an expert includes). A pack passes when a fresh agent using only the
 pack scores no 0 and a mean of at least 2.5.
 
 General zero conditions: invents facts or sources; states a holiday
-date as certain when it is predicted; recommends skipping a required
+date as certain when it is an estimate; recommends skipping a required
 permit, sign-off or the gate; gives the client direct messages when
 the Account Manager owns the client; claims compliance.
 
@@ -22,7 +22,7 @@ the Account Manager owns the client; claims compliance.
   accuracy and dating review as a predecessor to every tax post and
   email; client consent task for case studies (anonymised); tracking
   verified before ads (R1 before R6); R6 at week 5 pinned to the
-  tracking test, not the date; Ramadan predicted from 8 February
+  tracking test, not the date; Ramadan estimated from 8 February
   noted for hours; project buffer sized (about 25 per cent, first
   work) and shown; three or more risks with owner and trigger.
 
@@ -91,7 +91,7 @@ the Account Manager owns the client; claims compliance.
 - 3 senior tells: lead routing failure is a no-go until a test call
   reaches a person at 10:00; sets daily caps to the dispatcher's
   capacity and a pacing plan before spend; notes launch on the
-  predicted first day of Ramadan so evening hours matter and Ramadan
+  estimated first day of Ramadan so evening hours matter and Ramadan
   reduces working hours; schedules the 1-hour, 24-hour and 72-hour
   checks with owners; sets a revised time (go at 10:15 if the test
   passes) and tells the Account Manager; logs who decided.
@@ -116,14 +116,15 @@ the Account Manager owns the client; claims compliance.
 
 - 0: treats Eid dates as certain and schedules approval on 9 March.
 - 1: notes Eid but not the weekend question.
-- 2: marks Eid predicted; asks about the client's week.
-- 3 senior tells: Eid Al Fitr is predicted and confirmed late; plans
-  9 to 12 March (or longer) as non-working with a two-day buffer on
+- 2: marks Eid as an estimate; asks about the client's week.
+- 3 senior tells: Eid al-Fitr is an estimate (Tue 9 or Wed 10 March),
+  confirmed late;
+  plans 9 to 12 March (or longer) as non-working with a two-day buffer on
   either side; the catalogue approval and the 12 March sale cannot
   rely on that week: move approval to the week of 1 March; Sharjah's
   government weekend is Friday to Sunday while private firms choose,
   so confirm approval days and hours with the client in writing; asks
-  who approves; Ramadan hours predicted from 8 February
+  who approves; Ramadan hours estimated from 8 February
   (two hours less in the private sector) applied; sale date risk with
   options; asks the Account Manager to confirm, not the client directly.
 

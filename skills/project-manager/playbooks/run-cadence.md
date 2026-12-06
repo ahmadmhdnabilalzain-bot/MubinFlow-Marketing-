@@ -7,7 +7,9 @@ A new working day or week, or a `status-report` is due.
 ## Inputs
 
 The tracker, the `project-plan`, last week's `status-report`, the risk
-register, agent load, the cycle-time log.
+register, agent load, the cycle-time log, `optimisation-plan` (tasks
+it creates), `content-calendar` (publish dates) and `client-update`
+(what the client was last told).
 
 ## Daily check (about 15 minutes, 09:00 Gulf Standard Time)
 
@@ -20,7 +22,11 @@ register, agent load, the cycle-time log.
 4. **Client scan**: inputs due, approvals pending, messages unanswered.
 5. **Digest**: send one 09:30 digest of alerts. Done when no red item
    lacks a named owner and next action.
-6. **Update the dashboard** if a colour or forecast moved.
+6. **Write the `task-log`.** Add one row for every task state
+   change since the last check, from the tracker events, using
+   [the template](../templates/task-log.md). Done when every task
+   that moved has a row with mover, time and reason.
+7. **Update the dashboard** if a colour or forecast moved.
 
 ## Weekly planning (Monday, 45 minutes)
 
@@ -61,7 +67,8 @@ and next date; next three milestones and open decisions are shown.
 ## Output
 
 `status-report` ([template](../templates/status-report.md); worked
-case in [Rimal report](../examples/rimal-status-report.md)).
+case in [Rimal report](../examples/rimal-status-report.md)) and the
+`task-log` rows ([template](../templates/task-log.md)).
 
 ## Failure modes
 

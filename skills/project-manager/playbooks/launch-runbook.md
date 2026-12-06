@@ -7,11 +7,12 @@ working days of going live, or the Account Manager sets a go-live date.
 
 ## Inputs
 
-The `project-plan` and the `task-log`.
+The `project-plan`, the `task-log` and `content-calendar` (publish
+dates).
 
 Tracks the status of (does not read): `campaign-build`,
 `measurement-plan`, `budget-allocation`, `landing-page-build`,
-`qa-report`, the approved creative and the content calendar.
+`qa-report` and the approved creative.
 
 ## Steps
 
@@ -31,7 +32,7 @@ Tracks the status of (does not read): `campaign-build`,
    marketing analyst signs the test and the Account Manager confirms
    permits.
 5. **T-1: sign-offs, budget and calendar.** Assets signed by their
-   signers; budgets and caps set to the approved plan; the launch
+   signers; budgets and caps set to the signed-off plan; the launch
    day is not a public holiday, the client's closed day or a day of
    known platform maintenance. Done when the go-live checklist shows no
    open item ([go-live checklist](../checklists/go-live.md)).

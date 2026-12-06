@@ -8,8 +8,10 @@ Account Manager, or the Operations Manager asks for a re-baseline.
 ## Inputs
 
 `roadmap-90d`, `marketing-strategy`, `client-brief` (budget, people,
-constraints), `onboarding-pack` (kickoff agenda, set-up, agreed response
-times), the roster in `org/org.json`.
+constraints), `onboarding-pack` (kickoff agenda, onboarding timeline,
+agreed response times), `resource-confirmation` (agents, seats and
+start date the Operations Manager confirmed), `optimisation-plan` when
+re-baselining a later phase, the roster in `org/org.json`.
 
 Tracks the status of (does not read): `access-checklist`.
 

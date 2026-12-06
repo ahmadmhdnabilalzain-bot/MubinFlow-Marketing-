@@ -8,7 +8,9 @@ within two working days, or an agent returns a brief as unclear.
 ## Inputs
 
 The task in the plan, its predecessors' outputs, `org/org.json`,
-`org/artifacts.json`, the client brief and brand material.
+`org/artifacts.json`, `client-brief`, `work-request` (the request the
+task comes from), `content-calendar` for content tasks, and brand
+material.
 
 ## Steps
 
@@ -26,7 +28,9 @@ The task in the plan, its predecessors' outputs, `org/org.json`,
    when the owner can start without asking for anything.
 5. **Send and record.** Move the task to queued, send the brief, ask
    for confirmation in one line ("confirm due date or tell me by 12:00
-   today"). Done when the owner confirms or counter-proposes.
+   today"). Log the move as a `task-log` row
+   ([template](../templates/task-log.md)). Done when the owner
+   confirms or counter-proposes.
 6. **Handle the answer.** A counter-proposal that moves a critical task
    is a change ([change control](change-control.md)); otherwise adjust
    the plan the same day.
@@ -78,7 +82,7 @@ creative tasks, and you attach it instead of writing a second one.
 - Same agent briefed by two people with conflicting priorities.
 - Brief sent without the client's constraints, so the Account Manager
   catches the problem at review.
-- Assigning to the signer of the item (a self-approval).
+- Assigning to the signer of the item (a self sign-off).
 
 ## Effort
 

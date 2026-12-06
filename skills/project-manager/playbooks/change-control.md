@@ -7,8 +7,10 @@ a resource or an approved deliverable after the plan is signed off.
 
 ## Inputs
 
-The signed `project-plan`, the change log, the request (from the
-client via the Account Manager, or internal), current forecast.
+The signed `project-plan`, the change log, current forecast, the
+request as a `work-request` or `change-order` from the Account
+Manager (or an internal request), `client-update` for what the client
+was told.
 
 ## Steps
 
@@ -50,7 +52,7 @@ client via the Account Manager, or internal), current forecast.
   trade-off agreed; urgency does not remove cost.
 - "Small" changes that add up: three small changes to one deliverable
   in a week count as one normal change.
-- Cancel work: record what was spent, keep the outputs, release the
+- Cancel work: record what was spent, keep the outputs, free the
   agents, update the budget.
 
 ## Quality gate

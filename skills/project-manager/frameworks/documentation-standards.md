@@ -35,7 +35,7 @@ Example: `daleel-project-plan-q1-v2.1-2027-01-18`.
 
 - Minor number (v1.1): corrections that do not change scope, dates or
   cost.
-- Major number (v2.0): any change to a commitment, approved by
+- Major number (v2.0): any change to a commitment, decided through
   [change control](../playbooks/change-control.md).
 - Send only the latest version; mark old ones `-superseded` in the
   folder and never delete them while the project is live.

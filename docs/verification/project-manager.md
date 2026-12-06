@@ -2,7 +2,7 @@
 
 ## What was built
 
-The role pack `skills/project-manager/`: a router, eleven playbooks, ten
+The role pack `skills/project-manager/`: a router, eleven playbooks (including the dashboard), ten
 frameworks, three templates (`project-plan`, `status-report`, `task-log`), three
 worked examples (Daleel Home Care, Rimal Roastery, Sahaab Skin
 Clinic), three checklists, UAE scheduling notes, a tools file and 17
@@ -56,3 +56,16 @@ rubric.
   not be opened in full; they are tagged `[unverified]`.
 - Turnaround norms, buffer sizes and thresholds are judgement and are
   tagged; they should be replaced by the agency's own cycle times.
+
+## Alignment pass (2026-12-06)
+
+- Acting alone rewritten with the four columns; words checked against
+  the hand-offs standard.
+- Templates carry the shared header and the Open items and Hand-off
+  sections; the three examples carry filled headers.
+- Budget allocation now precedes the paid media plan in the chains and
+  in the Daleel example (schedule recomputed by script).
+- Holiday dates and rules point to the UAE market pack; the pack keeps
+  its scheduling rules only.
+- Inputs name the artifacts the role consumes; the `task-log` is
+  written in the cadence, brief and unblock playbooks.

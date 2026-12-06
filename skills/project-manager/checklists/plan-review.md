@@ -27,7 +27,7 @@ fails on evidence; write the evidence (task id, date, link).
 ## Calendar
 
 - [ ] Weekend pattern confirmed with the client.
-- [ ] Holidays inserted with announced or predicted status.
+- [ ] Holidays inserted with announced or estimate status.
 - [ ] Ramadan hours, Eid blocks and planned leave are applied.
 - [ ] Permit and review lead times use the published figure plus a
       buffer, with the source tag.
