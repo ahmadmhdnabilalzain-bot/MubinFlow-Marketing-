@@ -6,13 +6,14 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import {
   MarketingPaymentEvent, MarketingPositiveMoney, MarketingProviderCharge,
+  marketingLooksLikeCardNumber,
 } from "@payroll/contract";
 import {
   marketingFilsToMoney, marketingMoneyToFils,
 } from "@payroll/engine/marketing";
 import {
   marketingCopy, marketingGuard, marketingHolds, marketingIsKey,
-  marketingIsRef, marketingLooksLikeCardNumber, marketingOk,
+  marketingIsRef, marketingOk,
   marketingRefuse, type MarketingClock, type MarketingPayments,
   type MarketingPaymentsCode,
 } from "../ports";

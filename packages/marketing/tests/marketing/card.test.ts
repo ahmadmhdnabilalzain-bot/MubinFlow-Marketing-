@@ -1,8 +1,7 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import {
-  marketingIsKey, marketingLooksLikeCardNumber,
-} from "../../src/marketing";
+import { marketingLooksLikeCardNumber } from "@payroll/contract";
+import { marketingIsKey } from "../../src/marketing";
 import { fx, seededHost, uid } from "./kit";
 
 const CARDS = ["4242424242424242", "4111111111111111", "5555555555554444",
@@ -38,6 +37,35 @@ describe("the one rule for a card number", () => {
   it("refuses every test card as a key, by shape", () => {
     for (const f of FORMS) expect(marketingIsKey(f), f).toBe(false);
   });
+});
+
+describe("free text holding a random UUID is never refused", () => {
+  it("in every free-text input, 10,000 times", async () => {
+    const { host, client } = await seededHost();
+    const c = host.ports.connector, w = host.capabilities.worker;
+    const l = host.capabilities.link;
+    const post = fx("post", client, { id: uid(50) });
+    host.test.connector.addConversation(client, "instagram", "conv-1", "Hi");
+    let n = 0;
+    for (const u of fc.sample(fc.uuid(), 10000)) {
+      expect(marketingLooksLikeCardNumber(`Ref ${u} is ready.`), u)
+        .toBe(false);
+      n++;
+      const k = (i: number) => `uuid-text-${n}-${i}`;
+      const rs = await Promise.all([
+        c.publish(w, client, { idempotencyKey: k(1),
+          post: { ...post, words: `Order ${u} is ready` } }),
+        c.reply(w, client, { idempotencyKey: k(2), platform: "instagram",
+          conversationId: "conv-1", words: `Thanks, ${u}!` }),
+        c.createAudience(w, client, { idempotencyKey: k(3),
+          audience: { ...fx("audience-spec", client), name: `List ${u}` } }),
+        c.link(l, "demo-cafe", { platform: "instagram",
+          wayIn: "operator-app", credential: "demo-credential-12345",
+          accountLabelData: `acct ${u}`, consents: [] }),
+      ]);
+      rs.forEach((r, i) => expect(r, `${u} #${i}`).toMatchObject({ ok: true }));
+    }
+  }, 60000);
 });
 
 describe("keys that are right are never refused at random", () => {
