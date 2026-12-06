@@ -1,0 +1,84 @@
+# Moving calendar
+
+Verified: 2026-12-06
+
+Read when a plan touches Ramadan, either Eid, the Islamic new year,
+the Prophet's Birthday or any date announced late.
+
+## Why dates move
+
+Islamic holidays follow the lunar Hijri calendar, about 11 days
+shorter than the Gregorian year, so they move earlier each year. The
+UAE sets them by moon sighting, not by calculation alone [S1]. A
+forecast tells you the likely day; the Presidential Court, on the
+decision of the moon sighting committee, confirms it [S10].
+
+## Estimates for 2027
+
+Every date below is an astronomical estimate until announced.
+
+- Ramadan begins about Mon 8 Feb 2027; the crescent is sought on the
+  evening of Sun 7 Feb [S7][S8].
+- Eid al-Fitr: Tue 9 or Wed 10 Mar 2027, by month length [S8].
+- Arafat Day: Sat 15 or Sun 16 May; Eid al-Adha from Sun 16 or Mon 17
+  May [S8]. A likely holiday block is Sat 15 to Tue 18 May [S9].
+- Hijri New Year 1449: Sun 6 Jun 2027 [S9]. One secondary source only.
+- Prophet's Birthday: Sat 14 Aug 2027 [S9]. One secondary source only;
+  as it falls on a Saturday the Cabinet may move the holiday.
+- Laylat al-Qadr and Isra and Miraj 2027: [unverified]. Laylat al-Qadr
+  is commonly taken as the 27th night of Ramadan [judgment].
+
+Say "estimate" on every one of these in client documents.
+
+## How announcements actually arrive
+
+2026 precedent:
+
+- Ramadan: announced on the evening of Tue 17 Feb for Wed 18 Feb, one
+  evening ahead [S10].
+- Eid al-Fitr: confirmed on Wed 18 Mar, day 29; Eid began Fri 20 Mar
+  after a 30-day Ramadan [S11]. Forecasts had pointed to an earlier
+  day, so a forecast can be a day out [S10][S11].
+- Eid holiday dates for employees were announced on 23 Feb, about 3.5
+  weeks ahead, with a contingency if Ramadan ran 30 days [S12].
+- Hijri New Year fell on 16 or 17 Jun but the holiday was moved to
+  Mon 15 Jun, announced 3 Jun [S3].
+- Prophet's Birthday expected Tue 25 Aug was moved to Fri 28 Aug,
+  announced 7 Aug [S4].
+
+## Rules for the holiday itself
+
+- Eid al-Fitr is 1 to 3 Shawwal, and day 30 of Ramadan also counts as
+  a holiday if the month has 30 days. Eid al-Adha is 10 to 12 Dhu
+  al-Hijjah; Arafat Day is 9 Dhu al-Hijjah [S1].
+- The Cabinet may move other holidays to the start or end of the week.
+  Eid al-Fitr and Eid al-Adha are excluded [S2][S5]. A midweek holiday
+  can therefore land on a Monday or Friday.
+- Commemoration Day and Flag Day are not public holidays: the official
+  holiday list does not include either [S1].
+
+## Planning around late confirmation
+
+1. Plan campaigns on the estimate and mark it "estimate" in the plan.
+2. Build slack: keep creative flexible by three days either side
+   [judgment]. Do not hard-code "Eid is on 10 March" in artwork.
+3. Pre-approve two versions of Eid-day content ("Eid Mubarak" greeting
+   without a date) so either day can go live.
+4. Schedule paid media with an end date you can move; do not pre-book
+   non-cancellable inventory that depends on the exact day [judgment].
+5. Re-check on three triggers: the crescent-sighting evening, the
+   employer holiday announcement, and 10 days before launch.
+6. Done when every dated asset names its status: confirmed or
+   estimate, with the source.
+
+## Failure modes
+
+- Publishing "Ramadan Kareem" content a day early because a forecast
+  said so. Detect: compare against the committee announcement.
+- Assuming a four-day Eid: the length depends on the month length
+  [S1]. Ask the client's HR date, not the public one.
+- Treating the Western weekend as safe for launches around the moved
+  holidays; check the announcement.
+
+Guidance for marketers, not legal advice; confirm with the regulator or
+counsel before acting.
