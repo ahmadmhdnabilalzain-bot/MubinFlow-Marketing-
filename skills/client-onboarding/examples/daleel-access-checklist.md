@@ -52,7 +52,7 @@ Google Business Profile, Abu Dhabi and Al Ain
 - Method: user invite.
 - Level: manager; edit info, reviews, photos; no user changes.
 - Agency identifier: the agency profile mailbox.
-- Status: asked on 2026-12-06 for both profiles.
+- Status: asked on 2026-12-06.
 - Verified by: not yet; will edit a draft post after seven days.
 
 Meta, Facebook page, Instagram and ad account

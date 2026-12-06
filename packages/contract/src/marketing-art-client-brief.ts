@@ -2,8 +2,10 @@ import { z } from "zod";
 import { IsoDate, Lang, Money, text } from "./primitives";
 import {
   MarketingCount,
+  MarketingEvidence,
   MarketingMeasure,
   marketingKnown,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -93,15 +95,16 @@ const Customers = marketingSection({
   idealCustomerObjection: text(1, 300),
   secondSegment: text(1, 300),
   buyerVersusUser: z.enum(["same-person", "different-people"]),
-  sourceOfClaims: marketingProse(300),
+  sourceOfClaims: MarketingEvidence,
+  statedBy: marketingTable(Who, { min: 1 }),
 });
 
 const Competitor = z.strictObject({
   name: text(1, 120),
-  siteAddress: marketingKnown(text(1, 160)),
+  siteAddress: marketingOrNotApplicable(marketingKnown(text(1, 160))),
   kind: z.enum(["direct", "indirect", "aspirational"]),
   whyListed: text(1, 200),
-  evidence: text(1, 60),
+  evidence: MarketingEvidence,
 });
 
 const OfferAndSalesProcess = marketingSection({

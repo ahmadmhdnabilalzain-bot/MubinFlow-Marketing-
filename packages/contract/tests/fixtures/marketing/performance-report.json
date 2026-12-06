@@ -232,7 +232,12 @@
               "the last two days are provisional."
             ]
           },
-          "cause": "Cash on delivery orders confirm late.",
+          "cause": {
+            "$lines": [
+              "Cash on delivery orders confirm late and are counted",
+              "when confirmed."
+            ]
+          },
           "confidence": "confirmed",
           "soWhat": "Revenue may move by a few percent."
         }
@@ -273,20 +278,24 @@
         "action": "Hold Meta prospecting budget",
         "owner": "performance-lead",
         "impact": "4000.00",
+        "period": 90,
+        "kind": "saving",
         "effort": 1,
         "confidence": 0.6,
         "due": "2026-12-02",
-        "howWeKnow": "spend flat in W49"
+        "signal": "spend flat in 2026-W49"
       },
       {
         "rank": 2,
         "action": "Extend the gifting bundle into December",
         "owner": "social-media-manager",
         "impact": "9000.00",
+        "period": 90,
+        "kind": "revenue",
         "effort": 3,
         "confidence": 0.6,
         "due": "2026-12-07",
-        "howWeKnow": "bundle share of orders above 15%"
+        "signal": "bundle share of orders above 15%"
       },
       {
         "rank": 3,
@@ -298,10 +307,12 @@
         },
         "owner": "marketing-analyst",
         "impact": "0.00",
+        "period": 0,
+        "kind": "none",
         "effort": 1,
         "confidence": 0.9,
         "due": "2026-12-04",
-        "howWeKnow": "revenue ties to delivered orders"
+        "signal": "revenue ties to delivered orders"
       }
     ],
     "dataCaveats": [

@@ -64,12 +64,17 @@ export const MarketingEscalationBody = z.strictObject({
     speaker: MarketingOwner,
     when: MarketingDateTime,
     channel: text(1, 80),
+    writtenRecap: marketingSection({
+      sent: MarketingDateTime,
+      channel: text(1, 80),
+    }),
   }),
   options: marketingTable(Option, { min: 2, max: 4 }),
   recommendation: marketingSection({
     option: text(1, 20),
     why: marketingProse(800),
     sayToClient: marketingProse(600),
+    preventionStarted: marketingProse(800),
   }),
   timeline: marketingTable(Event, { min: 1 }),
 }).superRefine((b, ctx) => {

@@ -22,10 +22,12 @@ Template: [optimisation-plan](../templates/optimisation-plan.md).
 
 - Business-side result: this week 135 confirmed booked jobs (2026-08-15
   to 2026-08-21); last week 124 (2026-08-08 to 2026-08-14); month to
-  date 389 (dispatcher sheet) against a goal of 600.
+  date 389 (2026-08-01 to 2026-08-21); source: the dispatcher sheet;
+  goal 600 for the month.
 - Platform-claimed against business-side: 452 conversions against 389
   jobs, a ratio of 1.16, inside the measurement pack's 1.3 tolerance.
-  Calls of any length and form fills count as conversions.
+- Cause of the gap: calls of any length and form fills count as
+  conversions.
 - Deflated return: Not applicable: Daleel sells jobs, not online
   revenue; cost per booked job is the measure (AED 12,150 / 389 =
   AED 31.23 against a target of AED 38 and a ceiling of AED 45).
@@ -45,39 +47,41 @@ Template: [optimisation-plan](../templates/optimisation-plan.md).
   per booked job AED 29; deflated return Not applicable: jobs are the
   measure; marginal return Not known: no step test yet, read by
   2026-08-28; learning state: not in learning; last edit 2026-08-16.
-  The diary is 94 per cent booked for the next seven days.
+  Note: the diary is 94 per cent booked for the next seven days.
 - Al Ain search: green. Spend AED 2,720; daily budget AED 130; cost per
   booked job AED 41; deflated return Not applicable: jobs are the
   measure; marginal return Not known: no step test yet, read by
   2026-08-28; learning state: not in learning; last edit 2026-08-02.
-  Diary 70 per cent booked; the profile rating of 4.1 from 73 reviews
-  lowers call conversion.
+  Note: diary 70 per cent booked; the profile rating of 4.1 from 73
+  reviews lowers call conversion.
 - Maps and Business Profile calls: green. Spend AED 0; daily budget Not
-  applicable: no media; cost per booked job Not applicable: no media;
+  applicable: no media; cost per booked job Not applicable: no spend;
   deflated return Not applicable: jobs are the measure; marginal return
-  Not applicable: no media; learning state: Not applicable: no
-  automation; last edit Not applicable: no media.
+  Not applicable: no spend; learning state: not in learning; last edit
+  Not applicable: no media. Note: calls arrive free of media.
 
 ## Diagnoses
 
-- Abu Dhabi search: follow-up and capacity (layer 6). Evidence: cost per
-  job is inside target while the diary is 94 per cent booked, so more
-  leads would not become jobs. Test: diary load against booked jobs
+- Abu Dhabi search: follow-up. Evidence: cost per job is inside target
+  while the diary is 94 per cent booked, so more leads would not become
+  jobs. Test: diary load against booked jobs
   ([diagnosis](../playbooks/underperformance-diagnosis.md)).
-- Al Ain search: offer and trust (layer 4). Evidence: lead-to-booked
-  rate 36 per cent against 48 per cent in Abu Dhabi (46 per cent
-  blended). Test: reviews and quote speed compared with Abu Dhabi.
-- Abu Dhabi search (traffic and tracking, both paid campaigns): 14 per
-  cent of clicks last week came from job-seeker and training terms
-  (layer 2), and calls under 60 seconds are counted (layer 1; the 1.16
-  ratio is inside tolerance, so a clean-up, not a fault). Test: the
-  search-terms report and the call-length report.
+- Al Ain search: offer. Evidence: lead-to-booked rate 36 per cent
+  against 48 per cent in Abu Dhabi (46 per cent blended). Test: reviews
+  and quote speed compared with Abu Dhabi.
+- Abu Dhabi search: traffic. Evidence: 14 per cent of last week's clicks
+  came from job-seeker and training terms. Test: the search-terms
+  report.
+- Abu Dhabi search: tracking. Evidence: calls under 60 seconds are
+  counted; the 1.16 ratio is inside tolerance, so a clean-up, not a
+  fault, and the same count applies to Al Ain search. Test: the
+  call-length report.
 
 ## Decisions this week
 
 - Decision 1: cut Abu Dhabi search by 30 per cent for 10 days, from AED
   450 to AED 315 a day (AED 1,350 saved, returned to the reserve). Why:
-  marginal jobs cannot be served (layer 6). Owner: `ppc-specialist`.
+  marginal jobs cannot be served (follow-up). Owner: `ppc-specialist`.
   Due: 2026-08-21. Metric: booked jobs a week and diary load; expect
   about 27 fewer booked jobs, half of which the diary could not have
   served. Read date: 2026-08-28. Reversal: when the diary falls under 80
@@ -85,11 +89,11 @@ Template: [optimisation-plan](../templates/optimisation-plan.md).
 - Decision 2: count calls of 60 seconds or more and upload
   dispatcher-booked jobs each morning
   ([lead quality loop](../playbooks/lead-quality-loop.md)). Why:
-  tracking hygiene (layer 1). Owner: `ppc-specialist`. Due: 2026-08-24.
+  tracking hygiene (tracking). Owner: `ppc-specialist`. Due: 2026-08-24.
   Metric: platform ratio under 1.10. Read date: 2026-08-31. Reversal:
   none, it is hygiene.
 - Decision 3: add negatives for job-seeker and training terms. Why: 14
-  per cent of clicks are irrelevant (layer 2). Owner: `ppc-specialist`.
+  per cent of clicks are irrelevant (traffic). Owner: `ppc-specialist`.
   Due: 2026-08-21. Metric: irrelevant share under 8 per cent. Read date:
   2026-08-28. Reversal: if booked jobs fall.
 
@@ -107,8 +111,8 @@ Template: [optimisation-plan](../templates/optimisation-plan.md).
   only: at the measurement pack's house formula a six-point lift from 46
   per cent needs about 1,086 leads per arm, and the account sees about
   390 jobs a month.
-- Lead quality: median response 6 minutes in working hours (target under
-  5); qualified (booked) rate 46 per cent; spam 3 per cent of forms;
+- Lead quality: median response 6 minutes in working hours; target 5
+  minutes; qualified (booked) rate 46 per cent; spam 3 per cent of forms;
   booked-job upload starts 2026-08-24.
 
 ## Actions by specialist
@@ -153,7 +157,7 @@ Template: [optimisation-plan](../templates/optimisation-plan.md).
 | Confirm the Al Ain diary | Mariam (dispatcher) | 2026-08-27 |
 | Confirm a review-request message | Khalid (owner) | 2026-08-27 |
 | Reverse the cut if the diary is under 80% | `ppc-specialist` | 2026-08-28 |
-| `project-manager` | Moves the target CPA review to 2026-08-28 | 2026-08-22 |
+| Check the diary daily through the peak | `performance-lead` | 2026-08-31 |
 
 ## Hand-off
 
@@ -164,5 +168,5 @@ Template: [optimisation-plan](../templates/optimisation-plan.md).
 | `cro-specialist` | Reads the copy test | 2026-08-28 |
 | `crm-email-specialist` | Drafts the review message | 2026-08-24 |
 | `account-manager` | Takes the message and asks to the client | 2026-08-22 |
-| `project-manager` | Moves the target CPA review to 28 Aug | 2026-08-22 |
+| `project-manager` | Moves the target CPA review to 2026-08-28 | 2026-08-22 |
 | `web-developer` | Nothing to report: no work this week | 2026-08-22 |

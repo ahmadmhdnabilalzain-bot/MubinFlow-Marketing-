@@ -42,13 +42,15 @@ every item. The structure is the fenced block.
 ## Targeting detail
 - Keywords: each with match type and the `keyword-map` row it comes
   from; a gloss in English for any Arabic term.
-- Negatives: each with its match type and level.
+- Negatives: each with its match type and level; a gloss in English
+  for any Arabic negative.
 - Broad match: used or not, and the rule for using it.
 - Audiences: each with size and window, or "Not applicable:".
 - Exclusions.
 
 ## Ads
-- For each ad: final URL with UTM; headlines and descriptions (or
+- For each ad: final URL (UTM comes from the account tracking
+  template); no spaces in it; headlines and descriptions (or
   primary text) with character counts; assets by `design-deliverable`
   id and version, or "Not applicable:"; call to action; language;
   the `copy-deliverable` id and version it comes from.

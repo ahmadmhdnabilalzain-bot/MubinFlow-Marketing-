@@ -1,14 +1,1 @@
-[
-  {
-    "path": "body.rightsLine.*",
-    "example": "Other elements logged.",
-    "fixture": null,
-    "why": {
-      "$lines": [
-        "the template's rights line is whether the source log",
-        "is complete and what is missing; a note on what is",
-        "logged has no field"
-      ]
-    }
-  }
-]
+[]

@@ -3,12 +3,13 @@
 - Client: Sahaab Skin Clinic (fictional)
 - Version: v1, 2026-12-06
 - Author: `cro-specialist`
-- Status: signed off
+- Status: released
 - Built from: `marketing-strategy` v1, `measurement-plan` v2,
   `performance-report` v2, `optimisation-plan` v1
 - Sign-off: `performance-lead`, 2026-12-06
 - Client approval: Dr Reem (medical director), 2026-12-07, written
   approval filed in the client folder
+- Release: Hanan (account manager), 2026-12-06, level 1
 
 ## Purpose
 - Offer: a doctor's consultation for laser hair removal, in English and
@@ -47,12 +48,9 @@
   different hero line.
 
 ## Page structure
-Seven sections, top to bottom. Copy for every section is written by
-`copywriter` unless a named signer is shown.
-
 Section 1: First screen.
 - Visitor question: "Can I book this quickly, and can I trust it?"
-- Content required: headline up to 8 words; support line up to 15
+- Content required: headline up to 12 words; support line up to 15
   words; buttons; rating; licence line.
 - Owner: `copywriter`.
 - Component notes: sticky WhatsApp button on scroll; buttons 48 px.
@@ -100,13 +98,10 @@ Section 7: Booking.
 - Component notes: form as in "Form and contact route"; map is a link,
   not an embed.
 
-No before-and-after images and no outcome promises appear on this
-page (see Compliance below).
-
 ## First screen
-- Headline: "Laser hair removal in Jumeirah, with a doctor's
-  consultation first" (8 words or fewer in the English page; the
-  Arabic headline above is the Arabic match).
+- Headline: English "Laser hair removal in Jumeirah, with a doctor's
+  consultation first" (10 words, limit 12); Arabic as in Message
+  match (limit 12).
 - Support line: "Book in minutes on WhatsApp; a doctor sees you first."
   (11 words, within the limit of 15).
 - Main action, proof and image: "Book on WhatsApp" (Arabic "احجزي عبر
@@ -206,8 +201,7 @@ page (see Compliance below).
 ## Launch and test plan
 - QA steps: iOS and Android, both languages, a test booking arriving at
   Faisal's phone. Launch date 2027-01-05.
-- Release made by: Faisal (client operations manager).
-- Release level: 1.
+- Page release: Faisal (client operations manager), level 1.
 - Rollback condition: form submits fall by half in the first 3 days
   against the plan; revert to the old page and investigate.
 - First test: none queued. The page cannot be tested in the first 8

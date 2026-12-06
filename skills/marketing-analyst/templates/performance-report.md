@@ -30,9 +30,11 @@ the CRO specialist. Playbook:
 - Bridge: the changes by driver, summing to the total change.
 
 ## Recommendations
-| Action | Owner (agent id) | Impact (AED) | Effort (days) | Confidence | Due |
-- Ranked by impact times confidence over effort; each says how we will
-  know it worked.
+| Action | Owner | Impact | Period | Kind | Effort | Confidence | Due |
+- Impact is an amount; Period the days it covers; Kind: saving | revenue |
+  none. Effort in days; Confidence 0 to 1; Due YYYY-MM-DD; Owner an agent id.
+- Ranked by impact times confidence over effort; each gives its signal:
+  how we will know it worked.
 
 ## Data caveats
 - Tracking gaps, lagged days, platform disagreement, each with size.

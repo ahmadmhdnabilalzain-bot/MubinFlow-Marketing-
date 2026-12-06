@@ -67,7 +67,7 @@ his name on screen in the first second. It carries the idea; keep it.
 
 ## Rights line
 
-Source log incomplete: music missing. Other elements logged.
+Source log incomplete: music missing.
 
 ## Cultural line
 

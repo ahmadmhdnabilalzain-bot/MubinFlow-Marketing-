@@ -20,6 +20,8 @@ describe("agency-scorecard", () => {
     ["a percent above 100", "body.accounts.largestShare.value",
       127],
     ["a forecast that is a number", "body.money.forecast.0.likely", 18000],
+    ["an incident table with no rows", "body.incidents", []],
+    ["a coverage that is words", "body.pipeline.coverage.value", "high"],
     ["a health outside g, a, r", "body.accounts.health.0.health", "blue"],
     ["four top clients", "body.accounts.topFive",
       good.body.accounts.topFive.slice(0, 4)],

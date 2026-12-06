@@ -249,7 +249,16 @@
         "date": "2026-12-18"
       },
       "firstReport": "2027-01-07",
-      "reviewPoint": "2027-02-25"
+      "reviewPoint": "2027-02-25",
+      "reviewDecision": {
+        "decision": "go or stop on the LinkedIn search test",
+        "measure": {
+          "$lines": [
+            "cost per qualified lead against the AED 900",
+            "ceiling"
+          ]
+        }
+      }
     },
     "feesAndBilling": {
       "feeModel": "hybrid",
@@ -330,7 +339,7 @@
         "agency": [
           {
             "contact": "account-manager",
-            "role": "daily"
+            "role": "account lead for the agency"
           }
         ],
         "client": [
@@ -345,12 +354,20 @@
         ]
       },
       "meetingRhythm": {
-        "who": "account-manager and the client contacts",
+        "who": [
+          "account-manager",
+          {
+            "person": "Hessa"
+          },
+          {
+            "person": "Arjun"
+          }
+        ],
         "length": {
           "value": 45,
           "unit": "minutes"
         },
-        "often": "a month, after the report"
+        "often": "once a month, after the report"
       },
       "reportDate": "fifth working day",
       "escalationRoute": {
@@ -379,7 +396,6 @@
       "renewal": "then monthly",
       "noticeDays": 30,
       "termination": "either side may end it after the term",
-      "exitHandoverDays": 10,
       "ownership": {
         "$lines": [
           "accounts, audiences and content belong to the",
@@ -411,7 +427,8 @@
             "2026-11-25"
           ]
         }
-      }
+      },
+      "exitHandoverWorkingDays": 10
     }
   }
 }

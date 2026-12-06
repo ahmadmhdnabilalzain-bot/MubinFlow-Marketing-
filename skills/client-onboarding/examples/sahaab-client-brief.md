@@ -82,7 +82,8 @@ trusts.
 - Main objection: fear of results and cost.
 - Second segment: men, a growing segment for laser.
 - Buyer versus user: the same person.
-- Source of these claims: stated, by Dr Reem and Faisal.
+- Source of these claims: stated.
+- Stated by: Dr Reem, medical director; Faisal, operations manager.
 
 ## 7. Competitors
 | Name | Site address | Kind | Why listed | Evidence |

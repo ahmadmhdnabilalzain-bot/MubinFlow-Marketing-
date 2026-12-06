@@ -16,6 +16,11 @@ describe("optimisation-plan", () => {
     structuredClone(good.body.decisionsThisWeek[0]));
   it.each([
     ["no verdict", "body.weekAndVerdict.verdict", undefined],
+    ["no note on a channel", "body.channelStatus.0.note", undefined],
+    ["no cause of the gap", "body.reconciledPosition.causeOfTheGap",
+      undefined],
+    ["a window with no start",
+      "body.reconciledPosition.businessResult.thisWeek.from", undefined],
     ["no main risk", "body.weekAndVerdict.mainRisk", undefined],
     ["no planned spend on a pacing line",
       "body.reconciledPosition.pacing.0.planned", undefined],

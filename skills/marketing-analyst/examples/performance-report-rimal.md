@@ -32,8 +32,6 @@ status; source.
   52), actual 113% of it; watch; ad platforms.
 - Revenue per AED spent: 6.73; 6.31; +6.5%; goal at least 4; on pace;
   Shopify and ad platforms.
-- Four-week revenue values: 51,000, 53,800, 50,900, 53,900 (mean 52,400,
-  sample standard deviation 1,675).
 
 ## What changed and why
 1. Growth came from traffic and basket size, not conversion.
@@ -52,20 +50,24 @@ status; source.
 3. Cash on delivery hides sale revenue.
    - What: 29% of orders are cash on delivery (mean 28%) and confirm late;
      the last two days are provisional.
-   - Cause: confirmed.
+   - Cause: cash on delivery orders confirm late and are counted when
+     confirmed (confidence: confirmed).
    - So what: revenue may move by a few percent.
 
 ## Recommendations
-Each: action; owner; impact (AED); effort (days); confidence; due; how we
-will know it worked. Score = impact x confidence / effort.
-1. Hold Meta prospecting budget; `performance-lead`; AED 4,000 saved a
-   quarter; 1 day; 0.6; 2026-12-02; spend flat in W49. Score 2,400.
-2. Extend the gifting bundle into December; `social-media-manager`; AED
-   9,000 over 90 days; 3 days; 0.6; 2026-12-07; bundle share of orders
-   above 15%. Score 1,800.
+Each: action; owner; impact (AED); period (days); kind; effort (days);
+confidence; due; signal (how we will know it worked).
+1. Hold Meta prospecting budget; `performance-lead`; impact AED 4,000;
+   period 90 days; kind saving; effort 1 day; confidence 0.6; due
+   2026-12-02; signal: spend flat in 2026-W49.
+2. Extend the gifting bundle into December; `social-media-manager`;
+   impact AED 9,000; period 90 days; kind revenue; effort 3 days;
+   confidence 0.6; due 2026-12-07; signal: bundle share of orders above
+   15%.
 3. Add a cash-on-delivery confirmation step to the revenue view;
-   `marketing-analyst`; AED 0 direct, improves accuracy; 1 day; 0.9;
-   2026-12-04; revenue ties to delivered orders. Score 0.
+   `marketing-analyst`; impact AED 0; period 0 days (no money impact);
+   kind none; effort 1 day; confidence 0.9; due 2026-12-04; signal:
+   revenue ties to delivered orders.
 
 ## Data caveats
 - GA4 purchases are about 61% of Meta-claimed purchases; size: 62

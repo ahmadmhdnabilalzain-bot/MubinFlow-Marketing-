@@ -123,6 +123,10 @@
           ]
         },
         "ceilingCost": "260.00"
+      },
+      "today": {
+        "value": 55,
+        "unit": "count"
       }
     },
     "theProblem": {

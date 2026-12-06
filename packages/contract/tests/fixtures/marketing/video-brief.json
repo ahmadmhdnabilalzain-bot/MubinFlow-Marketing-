@@ -28,16 +28,16 @@
     },
     "openItems": [
       {
-        "item": "Dr Reem's approval of the final cut",
+        "item": "Dr Reem approves the final cut",
         "owner": {
-          "person": "Faisal"
+          "person": "Faisal, operations"
         },
         "due": "2027-02-08"
       },
       {
-        "item": "Facility licence number visible on the account",
+        "item": "Licence number visible on the account",
         "owner": {
-          "person": "Faisal"
+          "person": "Faisal, operations"
         },
         "due": "2027-02-05"
       }
@@ -90,8 +90,26 @@
     "deliverySpecification": {
       "masterRatio": "9x16",
       "length": {
-        "value": 24,
-        "unit": "seconds"
+        "master": {
+          "value": 24,
+          "unit": "seconds"
+        },
+        "cutDowns": [
+          {
+            "cutDown": "TikTok",
+            "seconds": {
+              "value": 15,
+              "unit": "seconds"
+            }
+          },
+          {
+            "cutDown": "story set, each of 3 frames",
+            "seconds": {
+              "value": 5,
+              "unit": "seconds"
+            }
+          }
+        ]
       },
       "language": [
         {
@@ -120,124 +138,148 @@
         "shoot": "2027-02-03",
         "firstCut": "2027-02-05",
         "review": "2027-02-08",
-        "publication": "2027-02-11"
+        "publication": "2027-02-11 19:30"
       }
     },
-    "script": [
-      {
-        "beat": "1 hook",
-        "time": {
-          "start": 0,
-          "end": 2
-        },
-        "picture": "hand applies SPF",
-        "voice": "none",
-        "onScreenText": "the hook line"
+    "script": {
+      "hook": {
+        "$lines": [
+          "\"You use SPF every day and your pigmentation still returns.\"",
+          "It states a common situation and promises nothing."
+        ]
       },
-      {
-        "beat": "2",
-        "time": {
-          "start": 2,
-          "end": 7
-        },
-        "picture": "Dr Reem to camera",
-        "voice": "reason one",
-        "onScreenText": "\"Reason one\""
+      "callToAction": {
+        "$lines": [
+          "\"Book a skin consultation\", WhatsApp link in bio; no price, no",
+          "discount."
+        ]
       },
-      {
-        "beat": "3",
-        "time": {
-          "start": 7,
-          "end": 13
+      "beats": [
+        {
+          "beat": "1 hook",
+          "time": {
+            "start": 0,
+            "end": 2
+          },
+          "picture": "hand applies SPF",
+          "voice": "none",
+          "onScreenText": "the hook line"
         },
-        "picture": "UV card by window",
-        "voice": "none",
-        "onScreenText": "no figures"
-      },
-      {
-        "beat": "4",
-        "time": {
-          "start": 13,
-          "end": 20
+        {
+          "beat": "2",
+          "time": {
+            "start": 2,
+            "end": 7
+          },
+          "picture": "Dr Reem to camera",
+          "voice": "reason one",
+          "onScreenText": "\"Reason one\""
         },
-        "picture": "Dr Reem",
-        "voice": "reasons two, three",
-        "onScreenText": "one line each"
-      },
-      {
-        "beat": "5",
-        "time": {
-          "start": 20,
-          "end": 24
+        {
+          "beat": "3",
+          "time": {
+            "start": 7,
+            "end": 13
+          },
+          "picture": "UV card by window",
+          "voice": "none",
+          "onScreenText": "no figures"
         },
-        "picture": "end card",
-        "voice": "none",
-        "onScreenText": "name, licence, CTA"
+        {
+          "beat": "4",
+          "time": {
+            "start": 13,
+            "end": 20
+          },
+          "picture": "Dr Reem",
+          "voice": "reasons two, three",
+          "onScreenText": "one line each"
+        },
+        {
+          "beat": "5",
+          "time": {
+            "start": 20,
+            "end": 24
+          },
+          "picture": "end card",
+          "voice": "none",
+          "onScreenText": "name, licence, CTA"
+        }
+      ]
+    },
+    "shotList": {
+      "shots": [
+        {
+          "shot": "S1",
+          "framing": "close",
+          "action": "hand and bottle",
+          "location": "bathroom set",
+          "talent": "hand",
+          "seconds": {
+            "value": 2,
+            "unit": "seconds"
+          }
+        },
+        {
+          "shot": "S2",
+          "framing": "medium",
+          "action": "Dr Reem speaks",
+          "location": "corridor",
+          "talent": "Dr Reem",
+          "seconds": {
+            "value": 5,
+            "unit": "seconds"
+          }
+        },
+        {
+          "shot": "S3",
+          "framing": "over shoulder",
+          "action": "UV card",
+          "location": "window",
+          "talent": "Dr Reem",
+          "seconds": {
+            "value": 6,
+            "unit": "seconds"
+          }
+        },
+        {
+          "shot": "S4",
+          "framing": "medium",
+          "action": "Dr Reem speaks",
+          "location": "corridor",
+          "talent": "Dr Reem",
+          "seconds": {
+            "value": 7,
+            "unit": "seconds"
+          }
+        },
+        {
+          "shot": "S5",
+          "framing": "end card",
+          "action": "clinic name",
+          "location": "graphic",
+          "talent": "none",
+          "seconds": {
+            "value": 4,
+            "unit": "seconds"
+          }
+        }
+      ],
+      "captionSafeArea": {
+        "$lines": [
+          "captions sit clear of the interface; no brand is visible in",
+          "S1."
+        ]
       }
-    ],
-    "shotList": [
-      {
-        "shot": "S1",
-        "framing": "close",
-        "action": "hand and bottle",
-        "location": "bathroom set",
-        "talent": "hand",
-        "seconds": {
-          "value": 2,
-          "unit": "seconds"
-        }
-      },
-      {
-        "shot": "S2",
-        "framing": "medium",
-        "action": "Dr Reem speaks",
-        "location": "corridor",
-        "talent": "Dr Reem",
-        "seconds": {
-          "value": 5,
-          "unit": "seconds"
-        }
-      },
-      {
-        "shot": "S3",
-        "framing": "over shoulder",
-        "action": "UV card",
-        "location": "window",
-        "talent": "Dr Reem",
-        "seconds": {
-          "value": 6,
-          "unit": "seconds"
-        }
-      },
-      {
-        "shot": "S4",
-        "framing": "medium",
-        "action": "Dr Reem speaks",
-        "location": "corridor",
-        "talent": "Dr Reem",
-        "seconds": {
-          "value": 7,
-          "unit": "seconds"
-        }
-      },
-      {
-        "shot": "S5",
-        "framing": "end card",
-        "action": "clinic name",
-        "location": "graphic",
-        "talent": "none",
-        "seconds": {
-          "value": 4,
-          "unit": "seconds"
-        }
-      }
-    ],
+    },
     "captions": {
       "captionText": {
-        "$lines": [
-          "the Arabic caption and the English caption are written by the",
-          "Copywriter from the script; hashtags last, five at most."
-        ]
+        "notKnown": {
+          "$lines": [
+            "the Copywriter writes the Arabic and English captions from",
+            "this script by 2027-02-05; hashtags last."
+          ]
+        }
       },
       "altText": {
         "$lines": [
@@ -251,10 +293,19 @@
     "claimsAndRights": {
       "claims": [
         {
-          "claim": "\"SPF must be reapplied\", Dr Reem, general advice",
-          "approver": "Dr Reem"
+          "claim": "\"SPF must be reapplied\", general advice",
+          "approver": "Dr Reem, medical director",
+          "limits": "no outcome claim, no \"treatment\", no result image"
         }
       ],
+      "sectorRule": {
+        "$lines": [
+          "the Dubai Health Authority standard requires the facility's",
+          "advertisement licence number on the account and medical",
+          "director approval of content that names the facility, and bans",
+          "absolute wording such as \"best\". [S120]"
+        ]
+      },
       "talent": {
         "$lines": [
           "Dr Reem signed the release; no patient on screen, so no",

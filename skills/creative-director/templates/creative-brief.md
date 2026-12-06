@@ -39,7 +39,7 @@ quote.
 One sentence of at most 20 words, then the single proof.
 
 ## Tone and voice
-Traits: three.
+Traits: three, each as "is, is not".
 Sample line: one line in the voice.
 Language: one of Arabic, English, both.
 Language mix: how the languages split, if both.

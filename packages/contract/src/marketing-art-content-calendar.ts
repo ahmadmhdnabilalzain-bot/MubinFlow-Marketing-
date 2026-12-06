@@ -7,10 +7,13 @@ import {
   MarketingUtm,
 } from "./marketing-fields-b4b";
 import {
-  MarketingMeasure,
+  MarketingClock,
+  MarketingCount,
+  MarketingGulfTime,
   MarketingOwner,
   MarketingPercent,
   MarketingPeriod,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -19,7 +22,9 @@ import { marketingArtifact } from "./marketing-envelope";
 
 const Cadence = z.strictObject({
   platform: MarketingPlatform,
-  cadence: text(1, 200),
+  postsPerWeek: MarketingCount,
+  slotTimes: z.array(MarketingClock).min(1),
+  line: text(1, 300),
 });
 
 const Pillar = z.strictObject({
@@ -33,6 +38,7 @@ const Moment = z.strictObject({
   estimate: z.boolean(),
   action: z.enum(["post", "adapt", "stay-silent"]),
   why: text(1, 300),
+  sourceTags: z.array(text(1, 20)),
 });
 
 const Header = marketingSection({
@@ -42,14 +48,20 @@ const Header = marketingSection({
   pillarMixTarget: marketingTable(Pillar, { min: 1 }),
   calendarMoments: marketingTable(Moment),
   capacity: marketingSection({
-    designerAssets: MarketingMeasure,
-    copywriterAssets: MarketingMeasure,
+    designerAssets: MarketingCount,
+    copywriterAssets: MarketingCount,
+    shootDays: z.array(IsoDate),
   }),
+  standingReleaseLimits: marketingOrNotApplicable(marketingSection({
+    limits: marketingProse(500),
+    owner: MarketingOwner,
+    ends: IsoDate,
+  })),
 });
 
 const Slot = z.strictObject({
   id: MarketingPostId,
-  slot: z.string().regex(/^\d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d$/),
+  slot: MarketingGulfTime,
   platform: MarketingPlatform,
 });
 
@@ -69,7 +81,7 @@ const Message = z.strictObject({
   language: MarketingLanguageChoice,
   callToAction: z.strictObject({
     action: text(1, 120),
-    pointsTo: text(1, 200),
+    pointsTo: marketingOrNotApplicable(text(1, 200)),
     utm: z.union([MarketingUtm,
       z.strictObject({ notApplicable: text(1, 300) })]),
   }),
@@ -80,7 +92,6 @@ const Approval = z.strictObject({
   assetIds: z.array(text(1, 80)).min(1),
   publishStatus: z.enum(["planned", "brief-sent", "in-design", "in-copy",
     "final", "scheduled", "published", "pulled"]),
-  owner: MarketingOwner,
   clientApproval: text(1, 120),
 });
 

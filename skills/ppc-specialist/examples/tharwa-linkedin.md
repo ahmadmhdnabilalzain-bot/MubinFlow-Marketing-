@@ -11,8 +11,9 @@
 
 ## Objective and break-even
 - Goal: 25 qualified leads a month; by 2027-06-30; stage: a company
-  with at least AED 3 million turnover that has booked a discovery call
-  (8 a month today), at no more than AED 900 each.
+  with at least AED 3 million turnover that has booked a discovery call.
+- Today: 8 qualified leads a month.
+- Ceiling: AED 900 per qualified lead.
 - Contribution: AED 53,040 per client over 3.4 years (AED 30,000 a year
   at 52% margin; margin used as contribution, an assumption from the
   measurement pack's method).
@@ -39,11 +40,11 @@
 ## Structure
 - `thw_uae_lgn_li_ct-filing_202701`: leads; maximum delivery, cost cap
   after 30 leads [S61]; English; UAE; AED 230 a day; 6 qualified
-  leads a month.
+  leads a month; learning volume: far below it; accepted.
 - `thw_uae_lgn_goog_vat-ct_always`: leads; Maximise conversions;
-  English; UAE; AED 130 a day; 4 qualified leads a month.
-- Both are far below the learning volume in the bidding framework; the
-  plan accepts slower learning rather than splitting.
+  English; UAE; AED 130 a day; 4 qualified leads a month;
+  learning volume: far below it; accepted, because splitting would
+  starve both campaigns.
 - Held back: a retargeting campaign, until 5,000 site visitors exist.
 
 ## Audiences
@@ -77,12 +78,15 @@
 
 ## Forecast
 - Low: spend AED 12,000; clicks 280; results 6 qualified leads; AED
-  2,000 each; return AED 5.8 of lifetime contribution per AED 1 spent.
-  Assumes a lower form-to-call rate.
+  2,000 each; first return 3.3 (first-year revenue over spend); long
+  return 11.2 (lifetime revenue over spend). Assumes a lower
+  form-to-call rate.
 - Base: spend AED 12,000; clicks 340; results 10 qualified leads; AED
-  1,200 each; return AED 9.7. Assumes the rates below.
+  1,200 each; first return 5.5; long return 18.7. Assumes the rates
+  below.
 - High: spend AED 12,000; clicks 400; results 14 qualified leads; AED
-  857 each; return AED 13.6. Assumes a higher form-to-call rate.
+  857 each; first return 7.7; long return 26.2. Assumes a higher
+  form-to-call rate.
 - Assumptions: form-to-call rate 35% and platform cost per lead AED 300
   to 450 [judgment]; platform leads use 90-day windows [S71];
   qualified leads come from the CRM.

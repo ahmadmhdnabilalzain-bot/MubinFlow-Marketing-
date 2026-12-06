@@ -32,7 +32,19 @@
         "due": "2026-12-08"
       },
       {
-        "item": "Registrar moved to a company email",
+        "item": "Check for another Google Ads agency",
+        "owner": "ppc-specialist",
+        "due": "2026-12-09"
+      },
+      {
+        "item": "Business portfolio created; blocks Meta",
+        "owner": {
+          "person": "Khalid, owner"
+        },
+        "due": "2026-12-10"
+      },
+      {
+        "item": "Registrar moved; blocks domain access",
         "owner": {
           "person": "Khalid, owner"
         },
@@ -46,18 +58,14 @@
         "due": "2026-12-08"
       },
       {
-        "item": "Vector logo from the printer",
-        "owner": {
-          "person": "Khalid, owner"
-        },
-        "due": "2026-12-12"
+        "item": "Business Profile full use after 7 days",
+        "owner": "social-media-manager",
+        "due": "2026-12-13"
       },
       {
-        "item": "Business portfolio created",
-        "owner": {
-          "person": "Khalid, owner"
-        },
-        "due": "2026-12-10"
+        "item": "Set GA4 retention to 14 months",
+        "owner": "marketing-analyst",
+        "due": "2026-12-15"
       }
     ],
     "handOff": [
@@ -155,8 +163,7 @@
         "level": {
           "$lines": [
             "Editor for set-up, then Marketer; to create key",
-            "events and audiences [S5]. Retention to 14 months",
-            "on first login [S6]."
+            "events and audiences [S5]."
           ]
         },
         "identifier": {
@@ -274,50 +281,57 @@
         "format": "AI or SVG",
         "qualityNote": "raster only today",
         "owner": {
-          "person": "Khalid"
-        }
+          "person": "Khalid, owner"
+        },
+        "suppliedBy": "2026-12-12"
       },
       {
         "asset": "Photos",
         "status": "present",
         "format": "JPG",
-        "qualityNote": "25 job photos, phone size",
+        "qualityNote": "25 job photos at phone size",
         "owner": {
-          "person": "Mariam"
-        }
+          "person": "Mariam, dispatcher"
+        },
+        "suppliedBy": "2026-12-10"
       },
       {
         "asset": "Google Ads invoices and past reports",
-        "status": "requested on 2026-12-06",
+        "status": "requested",
         "format": "PDF",
         "qualityNote": {
           "notKnown": "not seen yet"
         },
         "owner": {
-          "person": "Khalid"
+          "person": "Khalid, owner"
+        },
+        "suppliedBy": {
+          "notKnown": "Khalid names a date at kickoff"
         }
       },
       {
-        "asset": "Customer-list policy",
-        "status": "no list requested at this stage",
-        "format": "none",
+        "asset": "Customer list",
+        "status": "not requested",
+        "format": {
+          "notKnown": "no list requested"
+        },
         "qualityNote": {
           "notKnown": "no list requested"
         },
         "owner": {
-          "person": "Khalid"
+          "person": "Khalid, owner"
+        },
+        "suppliedBy": {
+          "notKnown": "no list requested"
         }
       }
     ],
     "notAvailable": [
       {
-        "item": {
-          "$lines": [
-            "No call tracking exists, so calls are not tracked"
-          ]
-        },
+        "item": "Call tracking: no call tracking exists",
         "createdBy": "marketing-analyst",
-        "ownedBy": "Daleel Home Care"
+        "ownedBy": "Daleel Home Care",
+        "by": "2026-12-15"
       }
     ],
     "exceptions": [

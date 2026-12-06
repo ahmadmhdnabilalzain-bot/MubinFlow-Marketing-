@@ -16,7 +16,7 @@ describe("work-request", () => {
   it.each([
     ["a missing request channel", "body.request.channel", undefined],
     ["a request date in words", "body.request.date", "Wednesday"],
-    ["a scope value outside the three", "body.scopeCheck.value", "maybe"],
+    ["a scope value outside the three", "body.scopeCheck.result", "maybe"],
     ["a budget that is a number", "body.constraints.mediaBudget", 35000],
     ["an assumption state outside the two",
       "body.assumptions.0.state", "unknown"],
@@ -26,7 +26,7 @@ describe("work-request", () => {
     expect(path(p, value)).toBe(want);
   });
   it("rejects out of scope with change-order none, at its path", () => {
-    expect(path("body.scopeCheck.value", "out-of-scope"))
+    expect(path("body.scopeCheck.result", "out-of-scope"))
       .toBe("body.scopeCheck.changeOrder");
   });
   it("rejects in scope that names a change-order, at its path", () => {

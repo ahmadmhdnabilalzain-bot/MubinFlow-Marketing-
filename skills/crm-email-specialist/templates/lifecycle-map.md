@@ -22,17 +22,19 @@ flows and channels, the marketing analyst reads data and tracking.
 ## Scope
 - Business model: one word from e-commerce, lead generation, B2B, blend.
 - Goal: the one number this map serves, copied from `marketing-strategy`.
+- Level and limit: today's level of that number, and the cost or
+  efficiency limit the client set for it.
 - Funnel: the conversion rates that size the goal (per cent), by stage.
 - Sendable list: count, the definition (consent on record, not
   suppressed) and the date counted (YYYY-MM-DD).
 - Today: what runs now and why this model fits, in a few lines.
 
 ## Stages
-| Stage | Entry | Exit | Owner | Size |
-|---|---|---|---|---|
+| Stage | Entry | Exit | Time-out | Owner | Size |
+|---|---|---|---|---|---|
 - One row per stage: the client's own word, the event or field that
-  enters and exits it (with a time-out), an agent id or a named person
-  with role, and a contact count.
+  enters and exits it, the days before a contact leaves anyway (or
+  "none"), an agent id or a named person with role, and a contact count.
 - Counted: the date of the sizes (YYYY-MM-DD).
 
 ## Flows
@@ -65,6 +67,8 @@ flows and channels, the marketing analyst reads data and tracking.
 - Fit grades: the point range of each grade.
 - Engagement: criteria with points and the decay rule.
 - Engagement bands: the point range of each band.
+- Qualified lead: the definition of a marketing-qualified lead (fit
+  grade and engagement band), or "Not applicable:" and why.
 - Thresholds and routing: bands, the action for each, and the owner.
 - First-touch rule: minutes to first human contact for high intent and
   for others, in working hours.

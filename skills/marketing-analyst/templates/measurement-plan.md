@@ -21,7 +21,8 @@ event names, UTM values and tolerances live in the shared
 
 ## Baseline and tracking audit
 - Baseline: each figure with its source, window and value (units, AED).
-- Audit result: what can be measured today; each fault with severity.
+- Audit result: what can be measured today; then one line per fault, each
+  with its own severity (blocks decisions | biases decisions | cosmetic).
 - Reporting currency, time zone and week start: AED, Gulf Standard Time,
   one weekday.
 
@@ -31,7 +32,9 @@ event names, UTM values and tolerances live in the shared
   decision is cut.
 
 ## KPI map
-| KPI | Events | Data source | Target (unit) | Basis |
+| KPI | Events or source | Data source | Target (unit) | Basis |
+- Events or source: the event, or the log or system when no event exists.
+  Target is a number and unit only; put any note in Basis.
 - One row per KPI of `marketing-strategy` v<n>; add none. Target basis is
   one of: client goal, history, benchmark `[judgment]`.
 - Kind of each KPI: outcome | driver | diagnostic.
@@ -42,14 +45,16 @@ event names, UTM values and tolerances live in the shared
 - Key event: yes or no. Test: how each is verified (debug view, test lead).
 | Event | Trigger | Parameters | Key event | Value (AED) | Builder |
 - Offline outcomes (phone, WhatsApp, CRM): capture route and expected
-  undercount as a percentage.
+  undercount as one percentage (not a range).
 
 ## UTM rules
 - Allowed values per parameter, case rule, who creates links, where the
   register lives. Campaign names follow the shared naming convention.
 
 ## Data sources and joins
-| Source | Account id | Route (export or API) | Refresh | Lag | Owner |
+| Source | Account id | Route (export or API) | Method | Refresh | Lag | Owner |
+- Route is the word export or API; the detail (scheduled pull, Data API)
+  goes in Method.
 - Join keys; currency rule (AED); time-zone rule (Gulf Standard Time).
 
 ## Attribution stance
@@ -59,12 +64,16 @@ event names, UTM values and tolerances live in the shared
 ## Consent, privacy and retention
 - Banner behaviour; modelling expected (yes/no); retention in months;
   the rule that keeps personal data out of reports.
+- Content review: who reviews advertising content before it runs, where
+  the sector needs it (agent id or named role), or "Not applicable:".
 
 ## Reporting rhythm
 - Weekly and monthly reports, alert rules, recipients (agent ids).
 
 ## Build list
-| Task | Owner | Due (YYYY-MM-DD) | Verified by |
+| Task | Owner | Due (YYYY-MM-DD) | Verified by | How verified |
+- Verified by is an agent id or a named person with role; How verified is
+  the method (debug view, test call).
 
 ## Open items
 | Item | Owner | Due |

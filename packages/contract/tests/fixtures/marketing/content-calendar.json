@@ -33,36 +33,42 @@
       "proof": "email \"Rimal Feb calendar\""
     },
     "release": {
-      "by": "account lead",
+      "by": "Nadia, account lead",
       "date": "2027-01-18",
-      "level": 1
+      "level": 1,
+      "standingRelease": "released-content-calendar"
     },
     "openItems": [
       {
-        "item": "rim_202702_006: no final asset until the 2 Feb cut",
+        "item": "rim_202702_006: final asset after 2 Feb cut",
         "owner": {
-          "person": "Omar"
+          "person": "Omar, operations"
         },
         "due": "2027-02-05"
       },
       {
-        "item": "Valentine's slot: story-only reuse of the brew reel",
+        "item": "Release for rows 006 and 007 once final",
         "owner": {
-          "person": "lead"
+          "person": "Nadia, account lead"
         },
+        "due": "2027-02-08"
+      },
+      {
+        "item": "Valentine's slot: story reuse",
+        "owner": "social-media-manager",
         "due": "2027-02-10"
       },
       {
         "item": "Confirm Ramadan delivery hours",
         "owner": {
-          "person": "Layla"
+          "person": "Layla, founder"
         },
         "due": "2027-01-25"
       },
       {
-        "item": "Giveaway for Eid: permit route with counsel",
+        "item": "Eid giveaway: permit route with counsel",
         "owner": {
-          "person": "account lead"
+          "person": "Nadia, account lead"
         },
         "due": "2027-02-15"
       }
@@ -101,15 +107,43 @@
       "platformsAndCadence": [
         {
           "platform": "instagram",
-          "cadence": "4 feed posts a week plus daily stories"
+          "postsPerWeek": {
+            "value": 4,
+            "unit": "count"
+          },
+          "slotTimes": [
+            "19:30",
+            "12:30"
+          ],
+          "line": {
+            "$lines": [
+              "Instagram, 4 feed posts a week plus daily stories, reels",
+              "19:30 and carousels 12:30, moving to 21:30 and 20:30 from",
+              "8 Feb [judgment]"
+            ]
+          }
         },
         {
           "platform": "tiktok",
-          "cadence": "3 videos a week"
+          "postsPerWeek": {
+            "value": 3,
+            "unit": "count"
+          },
+          "slotTimes": [
+            "19:30"
+          ],
+          "line": "TikTok, 3 videos a week at 19:30"
         },
         {
           "platform": "whatsapp-channel",
-          "cadence": "1 post a week"
+          "postsPerWeek": {
+            "value": 1,
+            "unit": "count"
+          },
+          "slotTimes": [
+            "12:30"
+          ],
+          "line": "WhatsApp Channel, 1 post a week at 12:30"
         }
       ],
       "pillarMixTarget": [
@@ -128,37 +162,55 @@
       ],
       "calendarMoments": [
         {
-          "moment": "pre-Ramadan stock-up",
+          "moment": "Pre-Ramadan stock-up",
           "when": "1 to 7 Feb",
           "estimate": false,
           "action": "post",
-          "why": "pre-Ramadan stock-up"
+          "why": {
+            "$lines": [
+              "customers stock up before Ramadan and the subscription",
+              "fits."
+            ]
+          },
+          "sourceTags": []
         },
         {
           "moment": "Ramadan begins",
           "when": "about 8 Feb",
           "estimate": true,
           "action": "adapt",
-          "why": "tone, evening slots"
+          "why": "tone and evening slots; moon sighting decides.",
+          "sourceTags": [
+            "S126",
+            "S127"
+          ]
         },
         {
           "moment": "Valentine's Day",
           "when": "14 Feb",
           "estimate": false,
           "action": "stay-silent",
-          "why": "off pillar"
+          "why": "off pillar, no gifting angle.",
+          "sourceTags": []
         },
         {
           "moment": "Eid gifting plan",
           "when": "from 22 Feb",
           "estimate": false,
           "action": "post",
-          "why": {
-            "$lines": [
-              "Eid gifting plan; Eid al-Fitr expected 9 or 10 March,",
-              "estimate"
-            ]
-          }
+          "why": "gifting is the action pillar.",
+          "sourceTags": []
+        },
+        {
+          "moment": "Eid al-Fitr",
+          "when": "9 or 10 March",
+          "estimate": true,
+          "action": "adapt",
+          "why": "next month's calendar carries it; moon sighting decides.",
+          "sourceTags": [
+            "S126",
+            "S127"
+          ]
         }
       ],
       "capacity": {
@@ -169,7 +221,23 @@
         "copywriterAssets": {
           "value": 20,
           "unit": "count"
-        }
+        },
+        "shootDays": [
+          "2027-02-02",
+          "2027-02-09",
+          "2027-02-16",
+          "2027-02-23"
+        ]
+      },
+      "standingReleaseLimits": {
+        "limits": {
+          "$lines": [
+            "posts as listed, no price or delivery claim beyond the shop",
+            "sheet"
+          ]
+        },
+        "owner": "social-media-manager",
+        "ends": "2027-02-28"
       }
     },
     "postSlots": [
@@ -288,7 +356,9 @@
         "language": "en",
         "callToAction": {
           "action": "save",
-          "pointsTo": "no link",
+          "pointsTo": {
+            "notApplicable": "no link"
+          },
           "utm": {
             "notApplicable": "no link"
           }
@@ -317,9 +387,11 @@
         "language": "en",
         "callToAction": {
           "action": "none",
-          "pointsTo": "none, no comment bait",
+          "pointsTo": {
+            "notApplicable": "no link"
+          },
           "utm": {
-            "notApplicable": "no call to action"
+            "notApplicable": "no link"
           }
         }
       },
@@ -330,9 +402,11 @@
         "language": "en",
         "callToAction": {
           "action": "none",
-          "pointsTo": "none",
+          "pointsTo": {
+            "notApplicable": "no link"
+          },
           "utm": {
-            "notApplicable": "no call to action"
+            "notApplicable": "no link"
           }
         }
       },
@@ -348,7 +422,9 @@
         "language": "both",
         "callToAction": {
           "action": "save",
-          "pointsTo": "none",
+          "pointsTo": {
+            "notApplicable": "no link"
+          },
           "utm": {
             "notApplicable": "no link"
           }
@@ -377,10 +453,7 @@
           "rim_c0101_car_4x5_en_v1"
         ],
         "publishStatus": "final",
-        "owner": {
-          "person": "Omar"
-        },
-        "clientApproval": "Layla"
+        "clientApproval": "Layla, founder"
       },
       {
         "id": "rim_202702_002",
@@ -388,8 +461,7 @@
           "rim_c0102_vid_9x16_en_v1"
         ],
         "publishStatus": "final",
-        "owner": "social-media-manager",
-        "clientApproval": "Layla"
+        "clientApproval": "Layla, founder"
       },
       {
         "id": "rim_202702_003",
@@ -397,7 +469,6 @@
           "rim_c0103_sto_9x16_en_v1"
         ],
         "publishStatus": "final",
-        "owner": "social-media-manager",
         "clientApproval": "none needed"
       },
       {
@@ -406,7 +477,6 @@
           "rim_c0104_vid_9x16_en_v1"
         ],
         "publishStatus": "final",
-        "owner": "social-media-manager",
         "clientApproval": "none needed"
       },
       {
@@ -415,10 +485,7 @@
           "rim_c0105_img_4x5_en_v1"
         ],
         "publishStatus": "final",
-        "owner": {
-          "person": "Omar"
-        },
-        "clientApproval": "Omar, consent"
+        "clientApproval": "Omar, operations"
       },
       {
         "id": "rim_202702_006",
@@ -426,8 +493,7 @@
           "rim_c0106_vid_9x16_ar_v1"
         ],
         "publishStatus": "in-design",
-        "owner": "social-media-manager",
-        "clientApproval": "Layla"
+        "clientApproval": "Layla, founder"
       },
       {
         "id": "rim_202702_007",
@@ -435,10 +501,7 @@
           "rim_c0107_car_4x5_en_v1"
         ],
         "publishStatus": "in-copy",
-        "owner": {
-          "person": "Layla"
-        },
-        "clientApproval": "Layla"
+        "clientApproval": "Layla, founder"
       }
     ],
     "reservePosts": {

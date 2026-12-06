@@ -72,9 +72,7 @@
   quote page.
 - Form text: Not applicable: a search ad has no form.
 - Title and description: Not applicable: not a video or an article.
-- Variant: `dal_c0412`; control, which leads with the mechanism (call
-  first, window). The challenger `dal_c0413`, leading with proof, is a
-  separate deliverable written after the control's minimum run.
+- Variant: `dal_c0412`; control.
 
 ### dal_c0412_rsa_ar_v1
 - Asset id: `dal_c0412_rsa_ar_v1`, the Arabic of the same concept.
@@ -96,8 +94,7 @@
   2. نتفق على السعر قبل بدء العمل. نخدم الفلل والشقق في أبوظبي والعين.
      (65) "We agree the price before work begins. We serve villas and
      flats in Abu Dhabi and Al Ain."
-- Arabic register, digits and route: light MSA with Gulf word choice;
-  Western digits, matching the site; original Arabic, not translated.
+- Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: احجز عبر واتساب, "Book on WhatsApp"; final URL as the
   English ad.
 - Form text: Not applicable: a search ad has no form.
@@ -108,13 +105,13 @@
 | Claim | Type | Proof held | Status | Approver |
 | --- | --- | --- | --- | --- |
 | Same-day slots question | offer | none | supported | Mariam, dispatcher |
-| Calls You First | fact | Not known | needs document | Khalid, owner |
-| 2-hour window | fact | Not known | needs document | Mariam, dispatcher |
+| Call first | fact | Not known: Open items | needs document | Khalid, owner |
+| Window | fact | Not known: Open items | needs document | Mariam, dispatcher |
 | Typical job AED 290 | number | invoices | supported | Khalid, owner |
 | 4.6 stars, 540 reviews | number | profile | supported | Khalid, owner |
 | Price agreed first | fact | quote form | supported | Khalid, owner |
 | 60 technicians | number | HR headcount | supported | Khalid, owner |
-| Shoe covers each visit | fact | Not known | needs document | Khalid, owner |
+| Shoe covers | fact | Not known: Open items | needs document | Khalid, owner |
 
 ## Policy and compliance
 - Platform rules: no personal-attribute wording; the problem line
@@ -144,8 +141,8 @@
 | Item | Owner | Due |
 |---|---|---|
 | Native Arabic review of the six headlines | `account-manager` | - |
-| Confirm call-first and the 2-hour window | Khalid, owner | - |
-| Supply the 8-week same-day slot log | Mariam, dispatcher | - |
+| Confirm call-first, window, shoe covers | Khalid, owner | 2026-12-13 |
+| Supply the 8-week same-day slot log | Mariam, dispatcher | 2026-12-13 |
 | Choose the challenger test | `creative-director` | - |
 
 ## Hand-off

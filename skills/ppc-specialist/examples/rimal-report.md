@@ -18,38 +18,50 @@ to Search, and paused TikTok. Decision needed from Layla: a funded
 subscription test.
 
 ## Scorecard
-- Media spend: AED 35,000 (Meta 21,000, Google 11,000, TikTok 3,000);
-  target AED 35,000; previous period Not known: read the February
-  `paid-report`; basis: platform billing, March 2027, excluding VAT.
-  Total marketing spend AED 41,500 with tools.
-- Paid-source orders: 585 (AED 80,730); target Not known: no monthly
-  order target in the plan; previous period Not known: February
-  report; basis: Shopify orders by source, March 2027.
-- Cost per paid order: AED 59.83 (35,000 / 585); target AED 53.59 or
-  less (the contribution); previous period Not known: February report;
-  basis: platform billing over Shopify orders.
-- Return on paid orders: 2.31 (80,730 / 35,000); target 2.58 break-even
-  and 3.47 for 10% profit; previous period Not known: February report;
-  basis: Shopify revenue over platform billing.
-- Meta return: 2.0 (7-day click, 1-day view); target 2.58; previous
-  period Not known; basis: Meta Ads Manager, March 2027.
-- Google return: 4.1 (data-driven, 30-day click, brand included); target
-  2.58; previous period Not known; basis: Google Ads, March 2027.
-- TikTok return: 0.9; target 2.58; previous period Not known; basis:
-  TikTok Ads Manager, March 2027.
-- Blended efficiency: 4.40 (182,500 / 41,500); target 4.0; previous
-  period Not known: February report; basis: Shopify revenue over all
-  marketing spend.
+- Media spend: AED 35,000; target AED 35,000; at most; previous period
+  Not known: read the Scorecard of the February `paid-report`; basis:
+  platform billing, March 2027, excluding VAT.
+- Total marketing spend: AED 41,500 (media plus tools); target AED
+  41,500; at most; previous period Not known: February `paid-report`;
+  basis: billing and tool invoices, March 2027.
+- Paid-source orders: 585; target Not known: the plan sets no monthly
+  order target, `performance-lead` adds one by 2027-04-10; at least;
+  previous period Not known: February `paid-report`; basis: Shopify
+  orders by source, March 2027.
+- Revenue from paid-source orders: AED 80,730; target Not known: as
+  above; at least; previous period Not known: February `paid-report`;
+  basis: Shopify, March 2027.
+- Cost per paid order: AED 59.83 (35,000 / 585); target AED 53.59 (the
+  contribution); at most; previous period Not known: February
+  `paid-report`; basis: platform billing over Shopify orders.
+- Return on paid orders: 2.31 (80,730 / 35,000); target 2.58
+  (break-even); at least; previous period Not known: February
+  `paid-report`; basis: Shopify revenue over platform billing.
+- Return on paid orders, profit target: 2.31; target 3.47 (10% profit
+  after ads); at least; previous period Not known: February
+  `paid-report`; basis: as above.
+- Meta return: 2.0; target 2.58; at least; previous period Not known:
+  February `paid-report`, Meta row; basis: Meta Ads Manager, 7-day
+  click, 1-day view, March 2027.
+- Google return: 4.1; target 2.58; at least; previous period Not
+  known: February `paid-report`, Google row; basis: Google Ads,
+  data-driven, 30-day click, brand included, March 2027.
+- TikTok return: 0.9; target 2.58; at least; previous period Not known:
+  February `paid-report`, TikTok row; basis: TikTok Ads Manager,
+  March 2027.
+- Blended efficiency: 4.40 (182,500 / 41,500); target 4.0; at least;
+  previous period Not known: February `paid-report`; basis: Shopify
+  revenue over all marketing spend.
 - Meaning against break-even (contribution AED 53.59 on an AED 138
-  order, return 2.58): Meta loses AED 22 per AED 100 spent, AED 4,690 on
-  the month; Google earns AED 59 per AED 100 (AED 6,514) but brand
+  order, return 2.58): Meta loses AED 22 per AED 100 spent, AED 4,690
+  on the month; Google earns AED 59 per AED 100 (AED 6,514) but brand
   search inflates it; TikTok loses AED 1,952. Repeat does not rescue
   Meta: 34% reorder in 90 days, so 90-day contribution per customer is
   AED 71.8, below Meta's first-order cost.
 
 ## Reconciliation
-- Platform results: 651 orders (AED 89,800); client records: 585 orders
-  from paid sources (Shopify); gap +11%.
+- Platform results: 651 orders worth AED 89,800; client records: 585
+  orders from paid sources (Shopify); gap +11%.
 - Tolerance: platforms together may claim up to 1.3 times the orders
   (measurement pack, data-quality checklist); 1.11 is inside it.
 - Cause: view-through credit on Meta and overlap between Google brand
@@ -81,11 +93,12 @@ subscription test.
   Decision: keep the cap and test 4 a week from 2027-04-12.
 
 ## Diagnosis
-- Wasted: Meta prospecting AED 4,690 below break-even; TikTok AED
-  1,952, mostly learning limited.
+- Wasted: Meta as a whole AED 4,690 below break-even (split below);
+  TikTok AED 1,952, mostly learning limited.
 - Recovered: brand exclusions moved AED 1,400 off brand searches.
-- By audience: Meta retargeting returned 3.6, above break-even; Meta
-  prospecting 1.5 does not pay on the first order.
+- Meta prospecting (return 1.5): lost AED 5,845 against contribution.
+- Meta retargeting (return 3.6): earned AED 1,990 above break-even.
+- Meta gifting set (return 1.5): lost AED 835.
 
 ## Next period
 - April media AED 35,000: Meta AED 15,750 (prospecting down 25%),

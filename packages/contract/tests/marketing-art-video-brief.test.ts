@@ -13,13 +13,17 @@ describe("video-brief", () => {
   });
   it.each([
     ["a missing why now", "body.briefSummary.whyNow", undefined],
-    ["seconds that are text", "body.shotList.0.seconds", "5"],
+    ["seconds that are text", "body.shotList.shots.0.seconds", "5"],
     ["a ratio outside the list", "body.deliverySpecification.masterRatio",
       "3x2"],
-    ["a publication date in words",
-      "body.deliverySpecification.dates.publication", "11 February"],
-    ["a beat time that is text", "body.script.0.time", "0-2"],
-    ["no beats", "body.script", []],
+    ["a publication date without a time",
+      "body.deliverySpecification.dates.publication", "2027-02-11"],
+    ["a claim without its limits", "body.claimsAndRights.claims.0.limits",
+      undefined],
+    ["a cut-down length that is text",
+      "body.deliverySpecification.length.cutDowns.0.seconds", "15"],
+    ["a beat time that is text", "body.script.beats.0.time", "0-2"],
+    ["no beats", "body.script.beats", []],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
   });

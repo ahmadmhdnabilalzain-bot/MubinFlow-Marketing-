@@ -1,0 +1,579 @@
+{
+  "artifact": "video-brief",
+  "headings": [
+    {"heading": "Brief summary", "key": "briefSummary"},
+    {"heading": "Delivery specification", "key": "deliverySpecification"},
+    {"heading": "Script", "key": "script"},
+    {"heading": "Shot list", "key": "shotList"},
+    {"heading": "Captions", "key": "captions"},
+    {"heading": "Sound", "key": "sound"},
+    {"heading": "Claims and rights", "key": "claimsAndRights"}
+  ],
+  "headerKeys": [],
+  "body": {
+    "type": "object",
+    "properties": {
+      "briefSummary": {
+        "type": "object",
+        "properties": {
+          "briefId": {"type": "string", "minLength": 1, "maxLength": 60},
+          "calendarId": {"type": "string", "minLength": 1, "maxLength": 60},
+          "platformAndPlacement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "objective": {"type": "string", "minLength": 1, "maxLength": 1200},
+          "audience": {"type": "string", "minLength": 1, "maxLength": 400},
+          "singleMessage": {"type": "string", "minLength": 1, "maxLength": 300},
+          "whyNow": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": [
+          "briefId",
+          "calendarId",
+          "platformAndPlacement",
+          "objective",
+          "audience",
+          "singleMessage",
+          "whyNow"
+        ],
+        "additionalProperties": false
+      },
+      "deliverySpecification": {
+        "type": "object",
+        "properties": {
+          "masterRatio": {
+            "type": "string",
+            "enum": ["9x16", "1x1", "4x5", "16x9"]
+          },
+          "length": {
+            "type": "object",
+            "properties": {
+              "master": {"$ref": "#/$defs/__schema6"},
+              "cutDowns": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "cutDown": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "seconds": {"$ref": "#/$defs/__schema6"}
+                  },
+                  "required": ["cutDown", "seconds"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["master", "cutDowns"],
+            "additionalProperties": false
+          },
+          "language": {
+            "minItems": 1,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema9"}
+          },
+          "resolutionAndFrameRate": {
+            "type": "object",
+            "properties": {
+              "width": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "fps": {"type": "number", "minimum": 1}
+            },
+            "required": ["width", "height", "fps"],
+            "additionalProperties": false
+          },
+          "deliverables": {
+            "minItems": 1,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema11"}
+          },
+          "dates": {
+            "type": "object",
+            "properties": {
+              "shoot": {"$ref": "#/$defs/__schema2"},
+              "firstCut": {"$ref": "#/$defs/__schema2"},
+              "review": {"$ref": "#/$defs/__schema2"},
+              "publication": {
+                "type": "string",
+                "description": "YYYY-MM-DD HH:MM"
+              }
+            },
+            "required": ["shoot", "firstCut", "review", "publication"],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "masterRatio",
+          "length",
+          "language",
+          "resolutionAndFrameRate",
+          "deliverables",
+          "dates"
+        ],
+        "additionalProperties": false
+      },
+      "script": {
+        "type": "object",
+        "properties": {
+          "hook": {"type": "string", "minLength": 1, "maxLength": 500},
+          "callToAction": {"type": "string", "minLength": 1, "maxLength": 500},
+          "beats": {
+            "minItems": 1,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema12"}
+          }
+        },
+        "required": ["hook", "callToAction", "beats"],
+        "additionalProperties": false
+      },
+      "shotList": {
+        "type": "object",
+        "properties": {
+          "shots": {
+            "minItems": 1,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema13"}
+          },
+          "captionSafeArea": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": ["shots", "captionSafeArea"],
+        "additionalProperties": false
+      },
+      "captions": {
+        "type": "object",
+        "properties": {
+          "captionText": {
+            "anyOf": [
+              {"type": "string", "minLength": 1, "maxLength": 800},
+              {
+                "type": "object",
+                "properties": {
+                  "notKnown": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                },
+                "required": ["notKnown"],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "altText": {"type": "string", "minLength": 1, "maxLength": 400},
+          "burnedInSubtitles": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          }
+        },
+        "required": ["captionText", "altText", "burnedInSubtitles"],
+        "additionalProperties": false
+      },
+      "sound": {"type": "string", "minLength": 1, "maxLength": 600},
+      "claimsAndRights": {
+        "type": "object",
+        "properties": {
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "claim": {"type": "string", "minLength": 1, "maxLength": 300},
+                "approver": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "limits": {"type": "string", "minLength": 1, "maxLength": 300}
+              },
+              "required": ["claim", "approver", "limits"],
+              "additionalProperties": false
+            }
+          },
+          "sectorRule": {
+            "anyOf": [
+              {"type": "string", "minLength": 1, "maxLength": 800},
+              {
+                "type": "object",
+                "properties": {
+                  "notApplicable": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                },
+                "required": ["notApplicable"],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "talent": {"type": "string", "minLength": 1, "maxLength": 600},
+          "disclosure": {"type": "string", "minLength": 1, "maxLength": 400},
+          "sensitiveContentChecked": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "claims",
+          "sectorRule",
+          "talent",
+          "disclosure",
+          "sensitiveContentChecked"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "briefSummary",
+      "deliverySpecification",
+      "script",
+      "shotList",
+      "captions",
+      "sound",
+      "claimsAndRights"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "__schema0": {
+        "type": "object",
+        "properties": {
+          "artifact": {"$ref": "#/$defs/__schema1"},
+          "client": {"type": "string", "minLength": 1, "maxLength": 120},
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "date": {"$ref": "#/$defs/__schema2"},
+          "author": {"$ref": "#/$defs/__schema3"},
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "in-review",
+              "changes-requested",
+              "signed-off",
+              "released",
+              "superseded"
+            ]
+          },
+          "builtFrom": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "artifact": {"$ref": "#/$defs/__schema1"},
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["artifact", "version"],
+              "additionalProperties": false
+            }
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "by": {"$ref": "#/$defs/__schema3"},
+                "verdict": {
+                  "type": "string",
+                  "enum": ["agree", "change", "object"]
+                },
+                "date": {"$ref": "#/$defs/__schema2"},
+                "note": {"type": "string", "minLength": 1, "maxLength": 500}
+              },
+              "required": ["by", "verdict", "date"],
+              "additionalProperties": false
+            }
+          },
+          "signOff": {"$ref": "#/$defs/__schema4"},
+          "approval": {"$ref": "#/$defs/__schema4"},
+          "clientApproval": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string", "minLength": 1, "maxLength": 80},
+              "role": {"type": "string", "minLength": 1, "maxLength": 120},
+              "date": {"$ref": "#/$defs/__schema2"},
+              "proof": {"type": "string", "minLength": 1, "maxLength": 300}
+            },
+            "required": ["name", "role", "date", "proof"],
+            "additionalProperties": false
+          },
+          "release": {
+            "type": "object",
+            "properties": {
+              "by": {"type": "string", "minLength": 1, "maxLength": 80},
+              "date": {"$ref": "#/$defs/__schema2"},
+              "level": {
+                "anyOf": [
+                  {"type": "number", "const": 0},
+                  {"type": "number", "const": 1},
+                  {"type": "number", "const": 2}
+                ]
+              },
+              "standingRelease": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            },
+            "required": ["by", "date", "level"],
+            "additionalProperties": false
+          },
+          "openItems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {"type": "string", "minLength": 1, "maxLength": 300},
+                "owner": {
+                  "anyOf": [
+                    {"$ref": "#/$defs/__schema3"},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "person": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120
+                        }
+                      },
+                      "required": ["person"],
+                      "additionalProperties": false
+                    },
+                    {"type": "string", "const": "client"}
+                  ]
+                },
+                "due": {"$ref": "#/$defs/__schema2"}
+              },
+              "required": ["item", "owner"],
+              "additionalProperties": false
+            }
+          },
+          "handOff": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "to": {
+                  "anyOf": [
+                    {"$ref": "#/$defs/__schema3"},
+                    {"type": "string", "const": "all"}
+                  ]
+                },
+                "next": {"type": "string", "minLength": 1, "maxLength": 300},
+                "by": {"$ref": "#/$defs/__schema2"}
+              },
+              "required": ["to", "next"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "artifact",
+          "client",
+          "version",
+          "date",
+          "author",
+          "status",
+          "builtFrom",
+          "reviews",
+          "openItems",
+          "handOff"
+        ],
+        "additionalProperties": false
+      },
+      "__schema1": {
+        "type": "string",
+        "enum": [
+          "proposal",
+          "client-brief",
+          "access-checklist",
+          "onboarding-pack",
+          "resource-confirmation",
+          "research-dossier",
+          "marketing-strategy",
+          "roadmap-90d",
+          "content-pillars",
+          "measurement-plan",
+          "budget-allocation",
+          "project-plan",
+          "status-report",
+          "task-log",
+          "work-request",
+          "change-order",
+          "brand-guidelines",
+          "creative-direction",
+          "creative-brief",
+          "review-decision",
+          "copy-deliverable",
+          "design-deliverable",
+          "content-calendar",
+          "video-brief",
+          "community-rules",
+          "publishing-log",
+          "engagement-log",
+          "seo-audit",
+          "keyword-map",
+          "seo-change-set",
+          "paid-media-plan",
+          "campaign-build",
+          "cro-audit",
+          "experiment-plan",
+          "landing-page-spec",
+          "landing-page-build",
+          "qa-report",
+          "lifecycle-map",
+          "email-campaign",
+          "optimisation-plan",
+          "performance-dashboard",
+          "performance-report",
+          "social-report",
+          "ranking-report",
+          "paid-report",
+          "lifecycle-report",
+          "client-report",
+          "client-update",
+          "account-plan",
+          "escalation",
+          "ops-review",
+          "sop",
+          "agency-scorecard"
+        ]
+      },
+      "__schema2": {"type": "string", "format": "date"},
+      "__schema3": {
+        "type": "string",
+        "enum": [
+          "managing-director",
+          "account-manager",
+          "client-onboarding",
+          "marketing-strategist",
+          "project-manager",
+          "operations-manager",
+          "creative-director",
+          "copywriter",
+          "graphic-designer",
+          "social-media-manager",
+          "performance-lead",
+          "seo-specialist",
+          "ppc-specialist",
+          "cro-specialist",
+          "crm-email-specialist",
+          "web-developer",
+          "marketing-analyst"
+        ]
+      },
+      "__schema4": {
+        "type": "object",
+        "properties": {
+          "by": {"$ref": "#/$defs/__schema3"},
+          "date": {"$ref": "#/$defs/__schema2"}
+        },
+        "required": ["by", "date"],
+        "additionalProperties": false
+      },
+      "__schema6": {
+        "type": "object",
+        "properties": {
+          "value": {"$ref": "#/$defs/__schema7"},
+          "unit": {"$ref": "#/$defs/__schema8"}
+        },
+        "required": ["value", "unit"],
+        "additionalProperties": false
+      },
+      "__schema7": {"type": "number"},
+      "__schema8": {
+        "type": "string",
+        "enum": [
+          "count",
+          "percent",
+          "ratio",
+          "days",
+          "hours",
+          "stars",
+          "aed",
+          "minutes",
+          "seconds",
+          "milliseconds",
+          "kilobytes",
+          "weeks",
+          "months",
+          "points"
+        ]
+      },
+      "__schema9": {
+        "type": "object",
+        "properties": {
+          "voice": {"$ref": "#/$defs/__schema10"},
+          "subtitles": {"$ref": "#/$defs/__schema10"}
+        },
+        "required": ["voice", "subtitles"],
+        "additionalProperties": false
+      },
+      "__schema10": {"type": "string", "enum": ["en", "ar"]},
+      "__schema11": {"type": "string", "minLength": 1, "maxLength": 120},
+      "__schema12": {
+        "type": "object",
+        "properties": {
+          "beat": {"type": "string", "minLength": 1, "maxLength": 40},
+          "time": {
+            "type": "object",
+            "properties": {
+              "start": {"type": "number", "minimum": 0},
+              "end": {"type": "number"}
+            },
+            "required": ["start", "end"],
+            "additionalProperties": false
+          },
+          "picture": {"type": "string", "minLength": 1, "maxLength": 300},
+          "voice": {"type": "string", "minLength": 1, "maxLength": 300},
+          "onScreenText": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["beat", "time", "picture", "voice", "onScreenText"],
+        "additionalProperties": false
+      },
+      "__schema13": {
+        "type": "object",
+        "properties": {
+          "shot": {"type": "string", "minLength": 1, "maxLength": 40},
+          "framing": {"type": "string", "minLength": 1, "maxLength": 80},
+          "action": {"type": "string", "minLength": 1, "maxLength": 200},
+          "location": {"type": "string", "minLength": 1, "maxLength": 120},
+          "talent": {"type": "string", "minLength": 1, "maxLength": 120},
+          "seconds": {"$ref": "#/$defs/__schema6"}
+        },
+        "required": [
+          "shot",
+          "framing",
+          "action",
+          "location",
+          "talent",
+          "seconds"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

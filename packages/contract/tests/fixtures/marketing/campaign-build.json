@@ -366,12 +366,14 @@
         {
           "term": "وظائف",
           "matchType": "broad",
-          "level": "account"
+          "level": "account",
+          "gloss": "jobs"
         },
         {
           "term": "مجانا",
           "matchType": "broad",
-          "level": "account"
+          "level": "account",
+          "gloss": "free"
         },
         {
           "term": "dubai",
@@ -407,12 +409,7 @@
       "ads": [
         {
           "language": "en",
-          "finalUrl": {
-            "$lines": [
-              "https://daleelhome.example/ac-repair-abu-dhabi",
-              "?utm_campaign=dal_auh_sal_goog_ac-repair_always"
-            ]
-          },
+          "finalUrl": "https://daleelhome.example/ac-repair-abu-dhabi",
           "headlines": [
             {
               "text": "AC Repair Abu Dhabi, 2hr Visit",
@@ -457,12 +454,7 @@
         },
         {
           "language": "ar",
-          "finalUrl": {
-            "$lines": [
-              "https://daleelhome.example/ar/ac-repair-abu-dhabi",
-              "?utm_campaign=dal_auh_sal_goog_ac-repair-ar_always"
-            ]
-          },
+          "finalUrl": "https://daleelhome.example/ar/ac-repair-abu-dhabi",
           "headlines": [
             {
               "text": "تصليح مكيفات خلال ساعتين",

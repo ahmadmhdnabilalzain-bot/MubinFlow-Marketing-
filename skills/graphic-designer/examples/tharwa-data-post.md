@@ -7,6 +7,9 @@
 - Built from: `creative-brief` v1, `creative-direction` v1,
   `brand-guidelines` v1, `copy-deliverable` v1
 - Sign-off: `creative-director`, 2026-12-08
+- Client approval: Not known: Hessa, managing partner, expected 2026-12-09
+- Release: Not known: a person at the agency after client approval,
+  level 1, expected 2026-12-11
 
 ## Summary
 
@@ -63,14 +66,19 @@ Not applicable: no test.
 
 ## Rights
 
-- Figure and source line: source Tharwa intake notes, January to
-  November 2026, n = 40 (fictional); licence client-owned data; holder
-  Tharwa Advisory; limits anonymised, no client names; date 2026-11-30;
-  proof the intake export in 01-brief.
-- Fonts Inter and Noto Kufi Arabic: source Google Fonts; licence open
+- Photos, data and own material: figure and source line, source Tharwa
+  intake notes, January to November 2026, n = 40 (fictional); licence
+  client-owned data; holder Tharwa Advisory; limits anonymised, no
+  client names; date 2026-11-30; proof the intake export in 01-brief.
+- Stock images: Not applicable: none used.
+- Fonts: Inter and Noto Kufi Arabic, source Google Fonts; licence open
   licence; holder open to all users; limits none for commercial use
   [S25]; date 2026-12-06; proof the Google Fonts licence page.
-- Stock and templates: Not applicable: none used.
+- Icons and illustrations: Not applicable: the bar is drawn from
+  shapes; the logo is supplied by the client.
+- Music and footage: Not applicable: still images only.
+- Templates: Not applicable: this job creates the template; no
+  third-party template is used.
 - AI output: Not applicable: no AI imagery is used.
 
 ## Checks

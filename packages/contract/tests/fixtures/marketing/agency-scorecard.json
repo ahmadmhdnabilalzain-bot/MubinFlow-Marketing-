@@ -290,6 +290,17 @@
           "unit": "percent"
         }
       },
+      "reasonForMarginChange": {
+        "$lines": [
+          "Daleel's summer package ran 40 hours over plan and",
+          "Rimal's video work took two extra revision rounds."
+        ]
+      },
+      "largestOverdueInvoice": {
+        "client": "Sahaab Skin Clinic",
+        "amount": "30000.00",
+        "daysOverdue": 52
+      },
       "cash": {
         "invoiced": "270000.00",
         "collected": "241000.00",
@@ -417,6 +428,7 @@
       "clientReportedErrors": 0,
       "escalationsOpened": 1,
       "escalationsClosed": 1,
+      "causeOfApprovalMisses": "Arabic copy, four of the rejected items.",
       "resultsPerAccount": [
         {
           "client": "Daleel Home Care",
@@ -527,8 +539,8 @@
         }
       ],
       "coverage": {
-        "value": 104,
-        "unit": "percent"
+        "value": 1.04,
+        "unit": "ratio"
       },
       "winsAndLosses": [
         {
@@ -537,20 +549,21 @@
         }
       ],
       "pitchHours": {
-        "value": 22,
-        "unit": "hours"
+        "hours": {
+          "value": 22,
+          "unit": "hours"
+        },
+        "shareOfDeliveryHours": {
+          "value": 6,
+          "unit": "percent"
+        }
       }
     },
     "incidents": [
       {
         "date": "2026-10-21",
         "account": "Rimal Roastery",
-        "effect": {
-          "$lines": [
-            "one Meta ad rejection on a gifting creative; fixed",
-            "within a day"
-          ]
-        },
+        "effect": "Meta ad rejected; fixed",
         "owner": "social-media-manager"
       }
     ]

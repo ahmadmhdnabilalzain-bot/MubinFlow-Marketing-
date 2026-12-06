@@ -7,7 +7,7 @@
     "version": 1,
     "date": "2026-12-06",
     "author": "cro-specialist",
-    "status": "signed-off",
+    "status": "released",
     "builtFrom": [
       {
         "artifact": "marketing-strategy",
@@ -36,6 +36,11 @@
       "role": "medical director",
       "date": "2026-12-07",
       "proof": "written approval filed in the client folder"
+    },
+    "release": {
+      "by": "Hanan (account manager)",
+      "date": "2026-12-06",
+      "level": 1
     },
     "openItems": [
       {
@@ -217,7 +222,7 @@
         "visitorQuestion": "Can I book this quickly, and can I trust it?",
         "content": {
           "$lines": [
-            "headline up to 8 words; support line up to",
+            "headline up to 12 words; support line up to",
             "15 words; buttons; rating; licence line."
           ]
         },
@@ -321,13 +326,24 @@
     ],
     "firstScreen": {
       "headline": {
-        "text": {
-          "$lines": [
-            "Laser hair removal in Jumeirah, with a",
-            "doctor's consultation first"
-          ]
+        "english": {
+          "text": {
+            "$lines": [
+              "Laser hair removal in Jumeirah, with a",
+              "doctor's consultation first"
+            ]
+          },
+          "maxWords": 12
         },
-        "maxWords": 8
+        "arabic": {
+          "text": {
+            "$lines": [
+              "إزالة الشعر بالليزر في جميرا، تبدأ",
+              "باستشارة الطبيب"
+            ]
+          },
+          "maxWords": 12
+        }
       },
       "supportLine": {
         "text": {
@@ -675,8 +691,10 @@
         ]
       },
       "launchDate": "2027-01-05",
-      "releaseMadeBy": "Faisal (client operations manager)",
-      "releaseLevel": 1,
+      "pageRelease": {
+        "by": "Faisal (client operations manager)",
+        "level": 1
+      },
       "rollbackCondition": {
         "$lines": [
           "form submits fall by half in the first 3 days",

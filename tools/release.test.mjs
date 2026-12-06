@@ -16,7 +16,8 @@ const good = () => ({
   default: 1,
   classes: [cls()],
   standingReleases: [{ id: 'calendar', name: 'Calendar', owner: 'worker',
-    basedOn: 'plan', mustState: ['limits'], fromLevel: 1 }],
+    basedOn: 'plan', mustState: ['limits', 'owner', 'end date'],
+    fromLevel: 1 }],
   never: [{ id: 'no-price', what: 'a price', from: ['x.md'] }],
 });
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'rel-'));
@@ -109,6 +110,16 @@ test('basedOn must be an artifact or null', () => {
 test('a standing release owner must be an agent', () => {
   has(run((r) => { r.standingReleases[0].owner = 'ghost'; }),
     'owner "ghost"');
+});
+
+test('a standing release must state its owner and end date', () => {
+  has(run((r) => { r.standingReleases[0].mustState = ['end date']; }),
+    'mustState lacks "owner"');
+  has(run((r) => { r.standingReleases[0].mustState = ['owner']; }),
+    'mustState lacks "end date"');
+  assert.deepEqual(run((r) => {
+    r.standingReleases[0].mustState = ['owner', 'end date'];
+  }), []);
 });
 
 test('fromLevel must be 1 or 2', () => {

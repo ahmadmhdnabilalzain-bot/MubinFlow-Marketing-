@@ -25,7 +25,7 @@
       "proof": "Email thread \"Brief v1: facts\""
     },
     "release": {
-      "by": "The agency's account lead",
+      "by": "Agency account lead",
       "date": "2026-12-07",
       "level": 1
     },
@@ -266,7 +266,17 @@
       "idealCustomerObjection": "Fear of results and cost",
       "secondSegment": "Men, a growing segment for laser",
       "buyerVersusUser": "same-person",
-      "sourceOfClaims": "Stated, by Dr Reem and Faisal"
+      "sourceOfClaims": "stated",
+      "statedBy": [
+        {
+          "name": "Dr Reem",
+          "role": "Medical director"
+        },
+        {
+          "name": "Faisal",
+          "role": "Operations manager"
+        }
+      ]
     },
     "competitors": [
       {
@@ -274,23 +284,23 @@
         "siteAddress": "glowjumeirah.example",
         "kind": "direct",
         "whyListed": "Named by Faisal",
-        "evidence": "Search"
+        "evidence": "observed"
       },
       {
         "name": "Lumen Dermatology",
         "siteAddress": "lumenderm.example",
         "kind": "direct",
         "whyListed": "Ranks higher",
-        "evidence": "Search"
+        "evidence": "observed"
       },
       {
         "name": "Pharmacies",
         "siteAddress": {
-          "notKnown": "A category, so no single site"
+          "notApplicable": "A category"
         },
         "kind": "indirect",
         "whyListed": "Substitute",
-        "evidence": "Told"
+        "evidence": "stated"
       },
       {
         "name": "Riyadh clinic",
@@ -299,7 +309,7 @@
         },
         "kind": "aspirational",
         "whyListed": "Tone",
-        "evidence": "Stated"
+        "evidence": "stated"
       }
     ],
     "offerAndSalesProcess": {
@@ -332,8 +342,8 @@
         },
         "range": {
           "$lines": [
-            "Replies took from 25 minutes to 5 hours; the median of the last",
-            "five WhatsApp enquiries, observed"
+            "Median of the last five WhatsApp enquiries; replies took from 25",
+            "minutes to 5 hours"
           ]
         }
       },
@@ -395,8 +405,8 @@
       ],
       "conversionEvents": [
         {
-          "name": "Page views",
-          "tool": "Site analytics",
+          "name": "page_view",
+          "tool": "site analytics",
           "firesOn": "Every page",
           "lastVerified": "2026-12-06"
         }
@@ -424,10 +434,19 @@
           "trackingClass": "trusted"
         },
         {
-          "number": "Google reviews",
+          "number": "Google rating",
           "value": {
             "value": 4.3,
             "unit": "stars"
+          },
+          "sourceAndWindow": "Business Profile, 2026-12-06",
+          "trackingClass": "trusted"
+        },
+        {
+          "number": "Google reviews",
+          "value": {
+            "value": 212,
+            "unit": "count"
           },
           "sourceAndWindow": "Business Profile, 2026-12-06",
           "trackingClass": "trusted"
@@ -443,9 +462,9 @@
         {
           "number": "Site visits",
           "value": {
-            "notKnown": "GA4 starts now"
+            "notKnown": "GA4 starts 2026-12-06"
           },
-          "sourceAndWindow": "GA4 from 2026-12-06",
+          "sourceAndWindow": "GA4, from install",
           "trackingClass": "broken"
         },
         {
@@ -465,7 +484,7 @@
           "permit": "Advertisement licence",
           "status": "outstanding",
           "number": {
-            "notKnown": "Pending from Faisal"
+            "notKnown": "Faisal sends it by 2026-12-11"
           }
         }
       ],
@@ -476,7 +495,7 @@
       ],
       "seasonality": "Laser demand peaks October to March",
       "capacityLimits": {
-        "notKnown": "See section 4"
+        "notKnown": "Doctor hours; Faisal gives them by 2026-12-11"
       },
       "blackoutDates": {
         "notKnown": "Faisal lists clinic closures by 2026-12-11"

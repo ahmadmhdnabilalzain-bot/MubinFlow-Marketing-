@@ -16,6 +16,7 @@ const Figure = z.strictObject({
   measure: text(1, 120),
   value: MarketingQuantity,
   target: marketingKnown(MarketingQuantity),
+  direction: z.enum(["at-most", "at-least"]),
   previousPeriod: marketingKnown(MarketingQuantity),
   basis: text(1, 200),
 });
@@ -58,6 +59,7 @@ export const MarketingPaidReportBody = z.strictObject({
   }),
   reconciliation: marketingSection({
     platformResults: MarketingCount,
+    platformValue: Money,
     clientRecords: MarketingCount,
     gap: MarketingMeasure,
     tolerance: MarketingMeasure,

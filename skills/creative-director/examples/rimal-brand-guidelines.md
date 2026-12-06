@@ -77,8 +77,8 @@ section; the creative director owns and signs the whole.
 - Banned pairs: orange text under 24 px, because it fails 4.5:1;
   green beside orange without a neutral between, because they merge
   for colour-blind viewers [S9].
-- CMYK values are starting values from a plain conversion; proof
-  them before any print run.
+- CMYK basis: starting values from a plain conversion, to be proofed
+  before any print run.
 
 ## Typography
 
@@ -177,7 +177,7 @@ working copy in the account folder.
 - Contact: `creative-director`.
 - Change log: kept with the file.
 - Spot check: ten assets a month.
-- Client approval of new campaign directions: Layla, founder.
+- Client approval of new directions: Layla, founder.
 
 ## Open items
 

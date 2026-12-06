@@ -8,26 +8,11 @@
 - Sign-off: `account-manager`, 2027-03-03
 
 Seasonal and capacity-limited. Follows the
-[template](../templates/roadmap-90d.md). Economics follow the
-[measurement](../../measurement/SKILL.md) pack (unit economics file).
+[template](../templates/roadmap-90d.md).
 
 ## Quarter
 - Start Monday 2027-03-15, after Eid al-Fitr; end 2027-06-12. Media AED
-  18,000 a month. Goal: 380 to 600 booked jobs a month by the end of
-  summer at no more than AED 45 per booked job; 120 new annual contracts
-  in the year.
-- Binding limit first: capacity. 60 technicians at about 10 jobs each a
-  month is about 600 jobs, the goal itself, so there is no headroom and
-  the plan must throttle. Cost comes second: 600 jobs on AED 18,000 is
-  AED 30 per job, under the AED 45 ceiling. Confirm jobs per technician
-  with Khalid in week 1 [assumed].
-- Economics: 46% of leads become booked jobs, so AED 45 per booked job is
-  AED 20.70 per lead and 600 jobs need about 1,300 leads a month.
-  Twelve-month contribution per first-time customer is 290 x 1.31 x 42%
-  = AED 159.6, so the ceiling is 28% of it. An annual contract is 1,450 x
-  55% = AED 797.50 a year, using margin as contribution [assumption: no
-  per-job variable cost is given], about five times that, which is why
-  phase 2 sells contracts.
+  18,000 a month.
 - Three outcomes:
   1. 100 percent of calls and forms tracked end to end by 2027-03-26.
   2. At least 470 booked jobs a month by 2027-06-12.
@@ -91,23 +76,30 @@ Seasonal and capacity-limited. Follows the
 |M15|Day-90 review, summer plan|`account-manager`|2027-06-10|M12|plan agreed|
 
 ## Calendar overlay
-- Islamic dates are the uae-market pack's estimates (moving calendar
-  file): Eid al-Fitr Tuesday 2027-03-09 or Wednesday 2027-03-10, before
-  the start; Eid al-Adha from Sunday 2027-05-16 or Monday 2027-05-17, with
-  a likely holiday block Saturday 2027-05-15 to Tuesday 2027-05-18, so no
-  launches that week. Air-conditioning demand rises from April; capacity
-  peaks June to August. Approval lead time for ads: none, no regulated
-  claims.
+- Events table (Islamic dates are the uae-market pack's estimates,
+  moving calendar file):
+
+| Event | From | To | Status | Source |
+| --- | --- | --- | --- | --- |
+|Eid al-Fitr|2027-03-09|2027-03-10|estimate|uae-market|
+|Eid al-Adha block|2027-05-15|2027-05-18|estimate|uae-market|
+
+- No launches in the Eid al-Adha block. Capacity peaks: June to August;
+  air-conditioning demand rises from April.
+- Approval lead times: ads 0 days, no regulated claims.
 
 ## Critical path
 - M1 to M2 to M7 to M10 to M12 to M15. If M1 slips a day, every later
   milestone slips a day; M4 is off the path but gates the throttle (M13).
 
 ## Review rhythm
-- Weekly Monday check; fortnightly client update with Khalid; day-45
-  review Wednesday 2027-04-28; day-90 review Thursday 2027-06-10 (day
-  88, as Friday is a short working day). Each review decides to keep,
-  change or stop each campaign on cost per booked job and capacity.
+- Weekly check: Monday.
+- Reviews table:
+
+| Review | Date | Decision rule |
+| --- | --- | --- |
+|Day 45|2027-04-28|Keep, change or stop each campaign on cost per job|
+|Day 90|2027-06-10|Agree the summer plan on cost and capacity|
 
 ## Open items
 | Item | Owner | Due |

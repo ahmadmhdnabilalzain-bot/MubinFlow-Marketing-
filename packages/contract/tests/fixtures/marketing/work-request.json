@@ -66,16 +66,19 @@
   },
   "body": {
     "request": {
-      "sender": "Layla, founder",
+      "sender": {
+        "name": "Layla",
+        "role": "founder"
+      },
       "date": "2026-10-21",
       "channel": "WhatsApp voice note",
       "words": {
         "$lines": [
-          "Omar says the new Ethiopian lot lands next Friday. I want a",
-          "proper launch, a series of videos with the roaster, a gift box",
-          "idea for Eid and maybe a TikTok challenge, and can we get",
-          "influencers? Please send me something tomorrow. Make it feel",
-          "premium."
+          "Omar says the new Ethiopian lot lands next Friday. I",
+          "want a proper launch, a series of videos with the",
+          "roaster, a gift box idea for Eid and maybe a TikTok",
+          "challenge, and can we get influencers? Please send me",
+          "something tomorrow. Make it feel premium."
         ]
       }
     },
@@ -89,8 +92,8 @@
       "baseline": {
         "notKnown": {
           "$lines": [
-            "`marketing-analyst` reads the last lot's first-month orders by",
-            "2026-10-23"
+            "`marketing-analyst` reads the last lot's first-month",
+            "orders by 2026-10-23"
           ]
         }
       },
@@ -141,8 +144,10 @@
       ]
     },
     "scopeCheck": {
-      "value": "in-scope",
+      "result": "in-scope",
       "scopeLine": "12 Instagram posts and 4 reels a month",
+      "source": "proposal, Scope of work",
+      "useByThisRequest": "4 posts and 2 reels",
       "changeOrder": "none"
     },
     "constraints": {
@@ -160,13 +165,15 @@
           "asset": "roast dates and tasting notes",
           "bringer": {
             "person": "Omar, operations and fulfilment"
-          }
+          },
+          "arrives": "2026-10-22"
         },
         {
           "asset": "the roaster's filming slot",
           "bringer": {
             "person": "Layla, founder"
-          }
+          },
+          "arrives": "2026-10-23"
         }
       ],
       "approver": {

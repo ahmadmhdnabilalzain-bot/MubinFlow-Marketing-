@@ -79,7 +79,7 @@
       ],
       "cadence": "per-campaign",
       "clientApproval": "unless-standing",
-      "release": false,
+      "release": true,
       "feeds": ["video-brief"]
     },
     "review-decision": {

@@ -71,9 +71,7 @@
   > أهلاً {{1}}، تم شحن طلبك رقم {{2}} من رمال. تاريخ التحميص: {{3}}.
   > لمتابعته: {{4}}.
   Gloss: Hello, your Rimal order has shipped. Roast date and tracking.
-- Arabic register, digits and route: warm MSA with a Gulf feel; Western digits;
-  plural address as fixed for Rimal; original Arabic. A native reviewer reads it
-  before client use.
+- Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: لمتابعته: {{4}}, "to track it"
 - Form text: Not applicable: a template has no form; variables {{1}} to {{4}}
   take the order data.
@@ -110,9 +108,7 @@
   > زوروا {{3}}. للإلغاء أرسلوا «إيقاف».
   Gloss: Eid Mubarak. The Eid boxes are available from {{2}} dirhams.
   Send "boxes" and we will suggest one. Send "stop" to unsubscribe.
-- Arabic register, digits and route: warm MSA with a Gulf feel; Western digits;
-  plural address as fixed for Rimal; original Arabic. A native reviewer reads it
-  before client use.
+- Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: أرسلوا «صناديق», "send boxes"
 - Form text: Not applicable: a template has no form; variables {{1}} to {{4}}
   take the order data.
@@ -145,7 +141,7 @@
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-| Confirm WhatsApp opt-in records | Layla, founder | - |
+| Confirm WhatsApp opt-in records | Layla, founder | 2026-12-13 |
 | Native Arabic review of both templates | `account-manager` | - |
 
 ## Hand-off

@@ -20,6 +20,14 @@ describe("client-brief", () => {
     ["a competitor kind outside the list", "body.competitors.0.kind",
       "friend"],
     ["a verdict outside the list", "body.budget.verdict", "conditional"],
+    ["an evidence word outside the three", "body.competitors.0.evidence",
+      "Search"],
+    ["a source of claims outside the three",
+      "body.customers.sourceOfClaims", "told"],
+    ["no one named as having stated the claims",
+      "body.customers.statedBy", []],
+    ["a person stated with no role",
+      "body.customers.statedBy.0.role", undefined],
     ["a VAT basis outside the list", "body.budget.vatBasis", "in"],
     ["no day-to-day language",
       "body.people.dayToDayContact.languages", []],
@@ -47,6 +55,10 @@ describe("client-brief", () => {
     const v = { notKnown: "The analyst copies it from the footer" };
     expect(path("body.snapshot.phone", v)).toBe("");
     expect(path("body.snapshot.licenceNumber", v)).toBe("");
+  });
+  it("accepts a category with no site address", () => {
+    const v = { notApplicable: "A category" };
+    expect(path("body.competitors.2.siteAddress", v)).toBe("");
   });
   it("accepts 'none' for conversion events", () => {
     expect(path("body.channelsAndHistory.conversionEvents", "none"))

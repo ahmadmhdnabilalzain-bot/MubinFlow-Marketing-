@@ -8,6 +8,8 @@
 - Sign-off: `managing-director`, 2027-01-27
 - Client approval: Layla, founder, 2027-01-28, email thread "February
   media" (envelope AED 35,000, excluding VAT and fees)
+- Release: Not known: sent to Layla by a person at the agency, level 1;
+  expected 2027-01-29
 
 Template: [budget-allocation](../templates/budget-allocation.md).
 
@@ -50,8 +52,7 @@ ROAS 9.0) is as given in scenario briefs.
 - Cost ceiling: AED 59.84 per new customer.
 - Can the budget buy it: 35,000 / 59.84 = 585 new customers a month
   from media, so most of the 2,899 orders must come from reorders,
-  subscriptions and owned channels. Not known: the split; the analyst
-  reads it from the Shopify cohort report by 2027-02-14.
+  subscriptions and owned channels.
 
 ## Allocation
 
@@ -92,8 +93,9 @@ ROAS 9.0) is as given in scenario briefs.
   for the `crm-email-specialist`.
 - Owned channels fees: Not known: plan and broadcast fees; Omar
   (operations) confirms by 2027-02-07.
-- Test budget: AED 4,500 (12.9 per cent): three gifting and subscription
-  angles on short video, with a TikTok Spark trial of AED 1,500.
+- Test budget: AED 4,500 (12.9 per cent).
+- Test plan: three gifting and subscription angles on short video, AED
+  3,000; a TikTok Spark trial, AED 1,500.
 - Test budget forecast: low AED 3,000, base AED 6,750, high AED 10,000
   of revenue.
 - Test rule: a test with deflated ROAS above 2.58 on 15 orders moves to
@@ -116,19 +118,25 @@ ROAS 9.0) is as given in scenario briefs.
   - Google Shopping and search: daily budget AED 491 (13,750 / 28);
     overshoot up to twice the daily budget on a day; weekly cap: Not
     applicable: Google sets none; monthly cap 30.4 x 491 = AED 14,926
-    [S1]. Hold AED 13,750 and lower the daily budget on 2027-02-24 if
-    spend is above plan.
+    [S1]; hold rule: on 2027-02-24 lower the daily budget if spend is
+    above plan, to hold AED 13,750.
   - Meta prospecting: daily budget AED 393 (11,000 / 28); overshoot up
     to 75 per cent on a day; weekly cap 7 x 393 = AED 2,751 for a
-    Sunday-to-Saturday week; monthly cap: Not applicable: Meta sets a
-    weekly cap [S2].
+    Sunday-to-Saturday week [S2]; monthly cap: Not applicable: Meta
+    sets a weekly cap; hold rule: Not applicable: the weekly cap binds.
 - Checkpoints:
-  - 2027-02-07: ratio below 0.85, find the cause (limits, tracking,
+  - 2027-02-07: below 0.85, find the cause (limits, tracking,
     disapprovals) before raising a budget; above 1.10, check for an
     anomaly and lower the daily budget.
-  - 2027-02-14: same actions, with the Ramadan evening weights read.
-  - 2027-02-21: same actions.
-  - 2027-02-25: same actions; confirm the month-end forecast.
+  - 2027-02-14: below 0.85, check the Ramadan evening weights and ad
+    schedule, then the cause as on 02-07; above 1.10, lower the daily
+    budget on the evening-weighted campaigns first.
+  - 2027-02-21: below 0.85, move AED 500 a day from the weakest
+    capture line to Shopping if its marginal ROAS is above 2.58; above
+    1.10, cut the daily budget 10 per cent on the line that overspends.
+  - 2027-02-25: below 0.85, add no new spend and report the
+    month-end shortfall as unspent; above 1.10, lower every daily budget
+    to the remaining envelope divided by the days left.
 
 ## Measurement and counting
 
@@ -144,10 +152,11 @@ ROAS 9.0) is as given in scenario briefs.
 
 ## Seasonal and capacity notes
 
-- Calendar: Ramadan starts about 2027-02-08 (forecast; the crescent is
-  sought on the evening of 2027-02-07). Eid al-Fitr falls between
-  2027-03-09 and 2027-03-10 (forecast until announced; dates from the
-  UAE market pack).
+- Calendar: Ramadan starts between 2027-02-08 (earliest) and 2027-02-09
+  (latest); forecast, the crescent is sought on the evening of
+  2027-02-07. Eid al-Fitr falls between 2027-03-09 (earliest) and
+  2027-03-10 (latest); forecast until announced; dates from the UAE
+  market pack.
 - Seasonal lift: 25 per cent for 10 days before Eid, funded with AED
   3,250 (AED 1,750 of reserve and AED 1,500 of the test budget)
   ([peak-season plan](../playbooks/peak-season-plan.md)).
@@ -163,6 +172,7 @@ ROAS 9.0) is as given in scenario briefs.
 | Check windows and duplicates (1.41 ratio) | `marketing-analyst` | 2027-02-14 |
 | Confirm the evening gifting offer | Layla (founder) | 2027-02-03 |
 | Brand pause test by emirate | `ppc-specialist` | 2027-03-15 |
+| Read the reorder split (cohort report) | `marketing-analyst` | 2027-02-14 |
 
 ## Hand-off
 

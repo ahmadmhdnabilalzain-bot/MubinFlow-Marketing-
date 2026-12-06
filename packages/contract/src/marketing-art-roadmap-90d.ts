@@ -87,12 +87,15 @@ const CalendarOverlay = marketingSection({
   approvalLeadTime: MarketingMeasure,
 });
 
-const Review = z.strictObject({ date: IsoDate, decisionRule: text(1, 300) });
+const Review = z.strictObject({
+  review: text(1, 80),
+  date: IsoDate,
+  decisionRule: text(1, 300),
+});
 
 const ReviewRhythm = marketingSection({
   weeklyCheckDay: MarketingWeekday,
-  day45Review: Review,
-  day90Review: Review,
+  reviews: marketingTable(Review, { min: 2, max: 2 }),
 });
 
 /** The body of the 90-day roadmap, one key per template section. */

@@ -3,14 +3,25 @@ import { IsoDate, text } from "./primitives";
 import { MarketingLanguageChoice, MarketingUtm } from "./marketing-fields-b4b";
 import {
   marketingKnown,
+  marketingOptionalSection,
+  marketingOrNotApplicable,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 
-const NotApplicable = z.strictObject({ notApplicable: text(1, 300) });
-const maybe = <T extends z.ZodType>(s: T) => z.union([s, NotApplicable]);
+const CopyUtm = z.strictObject({
+  source: text(1, 60),
+  medium: text(1, 60),
+  campaign: text(1, 120),
+  content: text(1, 60),
+});
+
+const Name = z.strictObject({
+  kind: z.enum(["campaign", "ad-group", "flow", "file"]),
+  name: text(1, 120),
+});
 
 const Brief = marketingSection({
   job: text(1, 200),
@@ -23,12 +34,10 @@ const Brief = marketingSection({
   singleAction: text(1, 200),
   languageAndAddress: marketingSection({
     language: MarketingLanguageChoice,
-    arabicAddress: maybe(marketingProse(800)),
+    arabicAddress: marketingOrNotApplicable(marketingProse(800)),
   }),
-  tracking: marketingSection({
-    utm: maybe(MarketingUtm),
-    names: z.array(text(1, 120)).min(1),
-  }),
+  utm: marketingOrNotApplicable(CopyUtm),
+  names: marketingTable(Name, { min: 1 }),
 });
 
 const Voice = marketingSection({
@@ -36,7 +45,7 @@ const Voice = marketingSection({
     phrase: text(1, 300),
     source: text(1, 300),
     date: marketingKnown(IsoDate),
-  })),
+  }), { min: 1 }),
   gaps: marketingProse(800),
 });
 
@@ -47,43 +56,48 @@ const Words = z.strictObject({
   limit: z.number().int().min(1),
 });
 
+const ArabicRoute = marketingSection({
+  register: z.enum(["msa", "khaleeji"]),
+  digits: z.enum(["western", "eastern"]),
+  route: z.enum(["translated", "localised", "transcreated", "original"]),
+});
+
 const Block = z.strictObject({
   heading: text(1, 120),
   assetId: text(1, 80),
-  placement: text(1, 400),
+  placement: marketingProse(800),
   language: MarketingLanguageChoice,
   headline: marketingTable(Words, { min: 1 }),
   body: marketingTable(Words, { min: 1 }),
+  arabicRegisterDigitsAndRoute: marketingOrNotApplicable(ArabicRoute),
   callToAction: z.strictObject({
-    label: text(1, 120),
+    label: text(1, 160),
     destination: text(1, 300),
   }),
-  formText: maybe(marketingProse(800)),
-  titleAndDescription: maybe(marketingProse(800)),
+  formText: marketingOrNotApplicable(marketingProse(800)),
+  titleAndDescription: marketingOrNotApplicable(marketingProse(800)),
   variant: z.strictObject({ id: text(1, 60), variable: text(1, 200) }),
 });
 
 const Claim = z.strictObject({
   claim: text(1, 200),
-  type: z.enum(["fact", "offer", "health"]),
+  type: z.enum(["fact", "number", "comparison", "superlative", "offer",
+    "outcome", "testimonial", "price", "health", "finance", "tax"]),
   proofHeld: marketingKnown(text(1, 300)),
-  status: text(1, 200),
-  approver: marketingKnown(text(1, 120)),
+  status: z.enum(["supported", "needs-document", "softened", "removed"]),
+  approver: text(1, 120),
 });
 
 const Policy = marketingSection({
   platformRules: marketingProse(1200),
-  sectorRules: maybe(marketingProse(800)),
-  clientMustHold: maybe(marketingProse(800)),
+  sectorRules: marketingOrNotApplicable(marketingProse(800)),
+  clientMustHold: marketingOrNotApplicable(marketingProse(800)),
 });
 
-const TestPlan = z.union([
-  marketingSection({
-    hypothesis: marketingProse(600),
-    metricAndSource: marketingProse(600),
-  }),
-  z.strictObject({ noTest: text(1, 300) }),
-]);
+const TestPlan = marketingOptionalSection({
+  hypothesis: marketingProse(600),
+  metricAndSource: marketingProse(800),
+});
 
 /** The body of a copy deliverable, one key per template section. */
 export const MarketingCopyDeliverableBody = z.strictObject({
@@ -103,6 +117,15 @@ export const MarketingCopyDeliverableBody = z.strictObject({
         if (w.count > w.limit) {
           ctx.addIssue({ code: "custom", path: ["assets", i, part, j, "count"],
             message: "the count is over the limit" });
+        }
+      });
+    }
+    if (a.language !== "en") {
+      a.body.forEach((w, j) => {
+        if (w.gloss === undefined) {
+          ctx.addIssue({ code: "custom",
+            path: ["assets", i, "body", j, "gloss"],
+            message: "Arabic body words carry an English gloss" });
         }
       });
     }

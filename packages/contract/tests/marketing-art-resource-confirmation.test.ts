@@ -26,9 +26,15 @@ describe("resource-confirmation", () => {
   });
   it.each([
     ["a dash for a person who is not an agent",
-      "body.people.2.availableHours", dash, "body.people.2.availableHours"],
+      "body.people.5.availableHours", dash, "body.people.5.availableHours"],
     ["a load above 80 per cent held",
       "body.people.2.decision", "hold", "body.people.2.decision"],
+    ["a freelancer with no expiry date",
+      "body.tools.accessGrants.3.expiry", dash,
+      "body.tools.accessGrants.3.expiry"],
+    ["an agent with an expiry date",
+      "body.tools.accessGrants.0.expiry", "2027-02-28",
+      "body.tools.accessGrants.0.expiry"],
     ["a dashed cost for a tool that is not excluded",
       "body.tools.terms.0.costMonthly", dash,
       "body.tools.terms.0.costMonthly"],

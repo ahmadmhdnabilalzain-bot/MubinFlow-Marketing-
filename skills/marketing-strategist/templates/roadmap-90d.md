@@ -18,6 +18,7 @@ row with its owner, date, dependency and test of done.
 
 ## Quarter
 - Start date and end date (YYYY-MM-DD) and the monthly budget in AED.
+  The goal, binding limit and economics belong to the strategy, not here.
 - Exactly three outcomes for the quarter, each with a number and a date.
 
 ## Phase 1: foundations
@@ -36,16 +37,20 @@ row with its owner, date, dependency and test of done.
 - Milestones table, as above, ending with the day-90 review.
 
 ## Calendar overlay
-- Holidays and events across the 90 days, each marked estimate or
-  confirmed with its source; capacity peaks; approval lead times in days.
+- Events table: Event | From | To | Status | Source. From and to are
+  dates (YYYY-MM-DD) spanning every day the event may fall on; Status is
+  estimate or confirmed.
+- Capacity peaks; approval lead time in days, as a number (0 if none).
 
 ## Critical path
 - The chain of milestone ids that sets the end date and the days each
   slips if its blocker slips.
 
 ## Review rhythm
-- Weekly check day, fortnightly client update, day-45 and day-90 review
-  dates with the decision rule for each.
+- Weekly check day.
+- Reviews table: Review | Date | Decision rule. Rows for day 45 and day
+  90, each with its own rule. The client-update rhythm is in the
+  strategy.
 
 ## Open items
 | Item | Owner | Due |
@@ -56,5 +61,5 @@ dependencies not yet met. One row each, each with a date.
 ## Hand-off
 | To | What they do next | By |
 `project-manager`: build the `project-plan` from the milestones.
-`account-manager`: run the client update and review dates.
+`account-manager`: run the review dates.
 ```

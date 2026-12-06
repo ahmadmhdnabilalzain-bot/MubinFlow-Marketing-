@@ -97,6 +97,7 @@ const Owners = z.strictObject({
 const Grant = z.strictObject({
   asset: text(1, 120),
   who: MarketingOwner,
+  holder: z.enum(["agent", "staff", "freelancer", "client"]),
   role: text(1, 120),
   granted: IsoDate,
   expiry: marketingOrNotApplicable(IsoDate),
@@ -108,6 +109,14 @@ const Tools = marketingSection({
   accessOwners: marketingTable(Owners, { min: 1 }),
   accessGrants: marketingTable(Grant, { min: 1 }),
 }).superRefine((t, ctx) => {
+  t.accessGrants.forEach((g, i) => {
+    const freelancer = g.holder === "freelancer";
+    if (freelancer === Dash(g.expiry)) {
+      ctx.addIssue({ code: "custom", path: ["accessGrants", i, "expiry"],
+        message: freelancer ? "a freelancer's access has an expiry date"
+          : "only a freelancer's access has an expiry date" });
+    }
+  });
   t.terms.forEach((r, i) => {
     const seat = t.seats.find((s) => s.tool === r.tool);
     const excluded = seat?.seat === "excluded";

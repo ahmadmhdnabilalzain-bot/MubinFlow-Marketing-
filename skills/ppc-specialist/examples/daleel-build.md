@@ -44,8 +44,7 @@
 - `dal_aln_sal_goog_ac-repair_always`: sales; paused at upload;
   Maximise conversions, no target for 30 days; AED 90 a day; start
   2026-12-13; end Not applicable: always on; Al Ain, presence only;
-  English; 07:00 to 22:00 daily; all devices; 61 booked jobs a month
-  (reviews 4.1 from 73, so the review request goes first).
+  English; 07:00 to 22:00 daily; all devices; 61 booked jobs a month.
 - Budget check: 220 + 120 + 20 + 90 = AED 450 a day; times 30.4 is AED
   13,680, leaving AED 4,320 for the Meta contract campaign and summer
   flex inside the AED 18,000 cap.
@@ -74,15 +73,17 @@
   cooling).
 - Negatives, account level, broad match: jobs, vacancy, salary, course,
   training, free, diy, wholesale; Arabic "وظائف" (jobs), "مجانا"
-  (free); other emirates dubai, sharjah, ajman.
+  (free), each with its English gloss; other emirates dubai, sharjah,
+  ajman.
 - Broad match: none; allowed only after the volume in
   [bidding](../frameworks/bidding.md) and a test.
 - Audiences: Not applicable: Search campaigns; no audiences attached.
 - Exclusions: none beyond the negatives above.
 
 ## Ads
-- English RSA: final URL `https://daleelhome.example/ac-repair-abu-dhabi
-  ?utm_campaign=dal_auh_sal_goog_ac-repair_always`; headlines (limit 30
+- English RSA: final URL
+  https://daleelhome.example/ac-repair-abu-dhabi (UTM added by the
+  tracking template); headlines (limit 30
   [S26]) "AC Repair Abu Dhabi, 2hr Visit" (30), "Technician Within 2
   Hours" (25), "Free Quote, Fixed Prices" (24), "Villa and Apartment
   AC Care" (27), "Rated 4.6 by 540 Customers" (26); description (limit
@@ -90,8 +91,9 @@
   7am-10pm. Price before work." (89); assets Not applicable: text
   ad; call to action: call or WhatsApp now; language English; from
   `copy-deliverable` v1.
-- Arabic RSA: final URL `https://daleelhome.example/ar/ac-repair-abu-dhabi
-  ?utm_campaign=dal_auh_sal_goog_ac-repair-ar_always`; headline
+- Arabic RSA: final URL
+  https://daleelhome.example/ar/ac-repair-abu-dhabi (UTM added by the
+  tracking template); headline
   "تصليح مكيفات خلال ساعتين" (AC repair within two hours, 24); description
   "اتصل أو راسلنا واتساب الآن. فنيون في أبوظبي من 7 صباحاً إلى 10 مساءً."
   (Call or WhatsApp us now. Technicians in Abu Dhabi, 7 am to 10 pm.
@@ -125,15 +127,13 @@
 - Permits or approvals: Not applicable: none is required in the ad.
 
 ## Launch conditions
-- Go live 2026-12-13 09:00 after Khalid's release; Search cap AED 450 a
-  day in total.
+- Go live 2026-12-13 09:00 after Khalid's release.
 - Checks at hours 4, 24 and 72 ([launch](../playbooks/launch-72h.md)).
 - Stop rules: spend above AED 450 in a day, broken tracking, or a
   policy problem: the agent pauses its own campaigns as a safe stop and
   tells the performance lead and account manager. Capacity: Mariam
   sets a daily job cap; if bookings reach 90% of technician capacity
   by 14:00 the agent cuts Search budgets by 50% as a safe stop.
-  Restarting is a person's release.
 - Seasonal rule: the summer peak, April to September, may raise budgets
   by at most 20% a week; each raise is prepared for release.
 

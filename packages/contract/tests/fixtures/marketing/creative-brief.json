@@ -136,9 +136,18 @@
     },
     "toneAndVoice": {
       "traits": [
-        "direct",
-        "calm",
-        "exact"
+        {
+          "is": "direct",
+          "isNot": "blunt"
+        },
+        {
+          "is": "calm",
+          "isNot": "alarmist"
+        },
+        {
+          "is": "exact",
+          "isNot": "fussy"
+        }
       ],
       "sampleLine": {
         "$lines": [

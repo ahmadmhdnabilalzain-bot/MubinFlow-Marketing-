@@ -7,6 +7,9 @@
 - Built from: `creative-brief` v1, `creative-direction` v1,
   `brand-guidelines` v1, `copy-deliverable` v1, `paid-media-plan` v1
 - Sign-off: `creative-director`, 2026-12-08
+- Client approval: Not known: Khalid, owner, expected 2026-12-09
+- Release: Not known: a person at the agency after client approval,
+  level 1, expected 2026-12-11
 
 ## Summary
 
@@ -73,16 +76,18 @@ Not applicable: one concept across sizes; no test in this set.
 
 ## Rights
 
-- Technician photo, English banners: source client shoot; licence
-  client-owned; holder Daleel Home Care; limits own and paid use; date
-  2026-11-22; proof technician consent form in 01-brief.
-- Technician photo, Arabic banners: source client shoot; licence
-  client-owned; holder Daleel Home Care; limits own and paid use; date
-  2026-11-22; proof the same consent form.
-- Fonts Inter and Cairo: source Google Fonts; licence open licence;
+- Photos, data and own material: technician photos for the English and the
+  Arabic banners, source client shoot; licence client-owned; holder
+  Daleel Home Care; limits own and paid use; date 2026-11-22; proof
+  technician consent form in 01-brief.
+- Stock images: Not applicable: none used.
+- Fonts: Inter and Cairo, source Google Fonts; licence open licence;
   holder open to all users; limits none for commercial use [S25]; date
   2026-12-06; proof the Google Fonts licence page.
-- Stock and templates: Not applicable: none used.
+- Icons and illustrations: Not applicable: the logo is the only mark,
+  supplied by the client.
+- Music and footage: Not applicable: no sound, GIF only.
+- Templates: Not applicable: no template used.
 - AI output: Not applicable: no AI imagery is used.
 
 ## Checks

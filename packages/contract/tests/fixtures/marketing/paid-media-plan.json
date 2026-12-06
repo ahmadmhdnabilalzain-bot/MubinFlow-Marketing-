@@ -94,6 +94,11 @@
         "date": "2027-06-30",
         "stage": "a booked consultation"
       },
+      "today": {
+        "value": 55,
+        "unit": "count"
+      },
+      "ceiling": "260.00",
       "contribution": {
         "notKnown": {
           "$lines": [
@@ -209,6 +214,12 @@
           "expectedConversions": {
             "value": 10,
             "unit": "count"
+          },
+          "learningVolume": {
+            "$lines": [
+              "below it, accepted because the brand campaign",
+              "protects the name"
+            ]
           }
         },
         {
@@ -221,6 +232,12 @@
           "expectedConversions": {
             "value": 25,
             "unit": "count"
+          },
+          "learningVolume": {
+            "$lines": [
+              "close, so English and Arabic stay separate only",
+              "while each reaches it"
+            ]
           }
         },
         {
@@ -233,7 +250,8 @@
           "expectedConversions": {
             "value": 25,
             "unit": "count"
-          }
+          },
+          "learningVolume": "close, as above"
         },
         {
           "name": "`sah_dxb_lgn_goog_acne-pigment_202701`",
@@ -245,6 +263,12 @@
           "expectedConversions": {
             "value": 15,
             "unit": "count"
+          },
+          "learningVolume": {
+            "$lines": [
+              "below it, so the campaign merges with laser-hair",
+              "if it is not reached by 2027-02-28"
+            ]
           }
         },
         {
@@ -257,6 +281,12 @@
           "expectedConversions": {
             "value": 20,
             "unit": "count"
+          },
+          "learningVolume": {
+            "$lines": [
+              "below it ([bidding](../frameworks/bidding.md)), so",
+              "the ad sets merge until it is met"
+            ]
           }
         }
       ],
@@ -398,11 +428,13 @@
             "unit": "count"
           },
           "costPerResult": "357.00",
-          "return": {
-            "$lines": [
-              "AED 1.31 of first-visit revenue per AED 1 spent",
-              "(AED 4.1 over twelve months)"
-            ]
+          "firstReturn": {
+            "value": 1.31,
+            "unit": "ratio"
+          },
+          "longReturn": {
+            "value": 4.1,
+            "unit": "ratio"
           },
           "assumes": "30% worse conversion"
         },
@@ -418,8 +450,15 @@
             "unit": "count"
           },
           "costPerResult": "263.00",
-          "return": "AED 1.78 first-visit (AED 5.5 over twelve months)",
-          "assumes": "the click costs and booking rate below"
+          "firstReturn": {
+            "value": 1.78,
+            "unit": "ratio"
+          },
+          "longReturn": {
+            "value": 5.5,
+            "unit": "ratio"
+          },
+          "assumes": "the click cost and booking rate below"
         },
         {
           "scenario": "high",
@@ -433,7 +472,14 @@
             "unit": "count"
           },
           "costPerResult": "208.00",
-          "return": "AED 2.25 first-visit (AED 7.0 over twelve months)",
+          "firstReturn": {
+            "value": 2.25,
+            "unit": "ratio"
+          },
+          "longReturn": {
+            "value": 7,
+            "unit": "ratio"
+          },
           "assumes": "30% better conversion"
         }
       ],

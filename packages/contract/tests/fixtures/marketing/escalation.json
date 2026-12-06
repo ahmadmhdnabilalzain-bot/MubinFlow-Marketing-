@@ -140,7 +140,11 @@
       },
       "speaker": "account-manager",
       "when": "2026-11-10 11:50",
-      "channel": "call to Layla"
+      "channel": "phone call to Layla",
+      "writtenRecap": {
+        "sent": "2026-11-10 13:45",
+        "channel": "email"
+      }
     },
     "options": [
       {
@@ -195,6 +199,13 @@
         "$lines": [
           "We made an error; here is the fix, the credit and",
           "who now checks every link."
+        ]
+      },
+      "preventionStarted": {
+        "$lines": [
+          "a two-person link and price check on every live",
+          "change, plus the Account Manager's final-URL check",
+          "before launch."
         ]
       }
     },

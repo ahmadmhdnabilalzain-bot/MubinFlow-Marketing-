@@ -11,7 +11,9 @@
 
 ## Objective and break-even
 - Goal: 95 new-patient consultations a month; by 2027-06-30; stage:
-  a booked consultation (55 a month today), at no more than AED 260 each.
+  a booked consultation.
+- Today: 55 booked consultations a month.
+- Ceiling: AED 260 per booked consultation.
 - Contribution: Not known: the clinic's cost per treatment; found by
   asking Faisal (operations manager). Until then the 60% treatment
   margin stands in for the contribution margin (assumption from the
@@ -42,17 +44,23 @@
 ## Structure
 - `sah_dxb_lgn_goog_brand_always`: objective leads; Maximise
   conversions; English and Arabic; Dubai; AED 15 a day; expected
-  conversions 10 a month.
+  conversions 10 a month; learning volume: below it, accepted because
+  the brand campaign protects the name.
 - `sah_dxb_lgn_goog_laser-hair_202701`: leads; Maximise conversions;
-  English; Dubai; AED 220 a day; 25 conversions a month.
+  English; Dubai; AED 220 a day; 25 conversions a month;
+  learning volume: close, so English and Arabic stay separate only
+  while each reaches it.
 - `sah_dxb_lgn_goog_laser-hair-ar_202701`: leads; Maximise
-  conversions; Arabic; Dubai; AED 220 a day; 25 a month.
+  conversions; Arabic; Dubai; AED 220 a day; 25 a month;
+  learning volume: close, as above.
 - `sah_dxb_lgn_goog_acne-pigment_202701`: leads; Maximise conversions;
-  English and Arabic; Dubai; AED 180 a day; 15 a month.
+  English and Arabic; Dubai; AED 180 a day; 15 a month;
+  learning volume: below it, so the campaign merges with laser-hair
+  if it is not reached by 2027-02-28.
 - `sah_dxb_lgn_meta_laser-hair_202701`: leads; lowest cost; English and
-  Arabic ad sets; Dubai; AED 185 a day; 20 a month. Below the learning
-  volume, so ad sets are merged until it is met
-  ([bidding](../frameworks/bidding.md)).
+  Arabic ad sets; Dubai; AED 185 a day; 20 a month; learning volume: below it
+  ([bidding](../frameworks/bidding.md)), so the ad sets merge until it
+  is met.
 - Held back: injectables Search, until the regulator's approval covers
   injectables.
 
@@ -88,14 +96,15 @@
 
 ## Forecast
 - Low: spend AED 25,000; clicks 2,800; results 70 bookings; AED 357 per
-  booking; return AED 1.31 of first-visit revenue per AED 1 spent (AED
-  4.1 over twelve months). Assumes 30% worse conversion.
+  booking; first return 1.31 (first-visit revenue over spend); long
+  return 4.1 (twelve-month revenue over spend). Assumes 30% worse
+  conversion.
 - Base: spend AED 25,000; clicks 3,170; results 95 bookings; AED 263 per
-  booking; return AED 1.78 first-visit (AED 5.5 over twelve months).
-  Assumes the click costs and booking rate below.
+  booking; first return 1.78; long return 5.5. Assumes the click cost
+  and booking rate below.
 - High: spend AED 25,000; clicks 3,600; results 120 bookings; AED 208
-  per booking; return AED 2.25 first-visit (AED 7.0 over twelve
-  months). Assumes 30% better conversion.
+  per booking; first return 2.25; long return 7.0. Assumes 30% better
+  conversion.
 - Assumptions: average click cost AED 7.90 and a 3% click-to-booking
   rate [judgment]; months 1 and 2 are the learning period with 50 to 60
   bookings.

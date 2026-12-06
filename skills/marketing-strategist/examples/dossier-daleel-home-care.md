@@ -19,9 +19,12 @@ or `[judgment]` are planning values to confirm in week 1.
 - Binding limit: capacity. 60 technicians at about 10 jobs each is about
   600 jobs a month [assumed], the goal itself; the plan must be able to
   slow down. Cost is second: 600 jobs on AED 18,000 is AED 30 each.
-- Findings: calls are not tracked, so spend cannot be steered; the
-  Google Ads account has one campaign, broad keywords and no negatives;
-  Al Ain has 73 reviews at 4.1 against Abu Dhabi's 540 at 4.6.
+- Finding 1: calls are not tracked, so spend cannot be steered.
+  Evidence: the dispatcher's spreadsheet holds jobs, not call sources.
+- Finding 2: the Google Ads account has one campaign, broad keywords and
+  no negatives. Evidence: account review in the client brief.
+- Finding 3: Al Ain has 73 reviews at 4.1 against Abu Dhabi's 540 at 4.6.
+  Evidence: the Business Profile counts under Funnel baseline.
 - Diagnosis: demand is paid for badly and served slowly. One dispatcher
   answers phone and WhatsApp, the quote form is long, and emergencies
   lose to faster rivals.
@@ -32,14 +35,12 @@ or `[judgment]` are planning values to confirm in week 1.
 | One-off job | 290 | 122 |
 | Annual contract | 1,450 | 797.50 |
 
-Margin (42 and 55 percent) is used as contribution [assumption: no per-job
-variable cost is given].
-
 - Capacity: 60 technicians, about 10 jobs each a month [assumed]; demand
   peaks April to September.
 - Sales process: one dispatcher, Mariam, answers calls and WhatsApp; no
-  response-time record; hours not stated. Not known: median reply time,
-  found from a week of logged calls.
+  response-time record. Not known: median reply time, found from a
+  week of logged calls. Hours: Not known: hours not stated, asked of
+  Khalid, owner, by 2026-12-16.
 - Strengths: 540 reviews at 4.6 in Abu Dhabi; 31% of first-time customers
   rebook within 12 months. Weaknesses: no tracking, one inbox.
 
@@ -54,8 +55,11 @@ variable cost is given].
   job rate (380 / 0.46 = 826 leads); error margin plus or minus 15% because
   calls are not tracked. The 118 rebookings are 31% of 380 first-time jobs,
   per year.
-- Owned channels, last 90 days: Business Profile Abu Dhabi 4.6 (540
-  reviews), Al Ain 4.1 (73); website quote form; Google Ads, one campaign.
+- Owned channels, numbers for the last 90 days:
+  - Business Profile Abu Dhabi: rating 4.6, 540 reviews.
+  - Business Profile Al Ain: rating 4.1, 73 reviews.
+  - Website quote form: Not known: no numbers given.
+  - Google Ads, one campaign: Not known: no numbers given.
 
 ## Market and demand
 - Served market: household air-conditioning, plumbing, electrical and
@@ -80,19 +84,24 @@ variable cost is given].
 | 0.8 | 0.8 | 0.9 | 1.0 | 1.2 | 1.3 | 1.4 | 1.3 | 1.2 | 0.9 | 0.6 | 0.6 |
 
   Peak months: June to August.
-- Category trend: flat to growing with population [judgment].
+- Category trend: flat. Reason: population growth lifts jobs only slowly
+  [judgment].
 
 ## Audience
 | Segment | Size | Value AED | Evidence | Choice |
 | --- | --- | --- | --- | --- |
-| Villa households | Not known: interviews | 290 a job | calls | primary |
-| Apartment households | Not known: interviews | 290 a job | calls | secondary |
-|Small landlords|Not known: interviews|1,450 a year|enquiries|contract|
+| Villa households | Not known: interviews | 290 | calls, a job | chosen |
+| Apartment households | Not known: interviews | 290 | calls, a job | chosen |
+|Small landlords|Not known: interviews|1,450|enquiries, a year|chosen|
 |Facility managers|Not known: interviews|Not known: interviews|none|excluded|
 
-- Jobs to be done: when the air conditioning stops in summer, I want
-  someone here today so I can sleep; when I own several flats, I want
-  one contract so I do not chase each job.
+- Jobs to be done, per target segment (situation, motivation, outcome):
+  - Villa households: the air conditioning stops in summer; I want
+    someone here today; I can sleep.
+  - Apartment households: the air conditioning stops in summer; I want a
+    fixed price; I know the cost before the visit.
+  - Small landlords: I own several flats; I want one contract; I do not
+    chase each job.
 - Category entry points: "AC not cooling", "water leak now", "before
   guests come", "move-in clean", in that order of frequency [judgment].
 - Language: customers write in Arabic, English and Urdu or Hindi; the
@@ -106,10 +115,15 @@ variable cost is given].
 | Handymen on WhatsApp | Cheapest option | Ad hoc | Negotiated |
 
 - Positioning map: speed (same hour to next week) against trust
-  (reviews and contract); the open space is fast and contract-backed.
+  (reviews and contract). Open space: fast and contract-backed. Why open:
+  no rival offers both same-day and a contract.
 - Share of search: Not known: brand terms read from Trends by 2026-12-16.
-- Live-ad themes: speed and price; review themes: punctuality and
-  honest quotes. Search presence grid to be filled from the ad library.
+- Themes per rival (live-ad, review):
+  - Local AC firms: speed and price; punctuality and honest quotes.
+  - App marketplaces: ease and fixed menu; punctuality and honest quotes.
+  - Handymen on WhatsApp: low price; punctuality and honest quotes.
+- Search presence grid: Not known: to be filled from the ad library by
+  2026-12-16.
 
 ## Keywords
 | Term | Language | Intent | Low | High | Rivals | Page |
@@ -120,8 +134,10 @@ variable cost is given].
 
 - Volumes: Not known: found by the planner export on 2026-12-16.
 - Gaps: Arabic urgent terms with few rivals; Al Ain terms.
-- Negatives: jobs, salary, course, wholesale, DIY. Local modifiers:
-  Khalifa City, Mussafah, Al Jimi. Seasonal: "before summer service".
+- Negatives, each with the reason: jobs (not a buying search); salary
+  (not a buying search); course (training, not repair); wholesale (trade
+  buyers); DIY (will not hire). Local modifiers: Khalifa City, Mussafah,
+  Al Jimi. Seasonal: "before summer service".
 
 ## Voice of customer
 - "He came the same hour" (trigger: speed); "I was afraid of the price"
@@ -131,7 +147,10 @@ variable cost is given].
   service, same day. Avoided: "maintenance contract" (read as a trap).
 
 ## Diagnosis and implications
-- Obstacles: capacity ceiling at the goal; untracked calls; one inbox.
+- Obstacles, each with evidence:
+  - Capacity ceiling at the goal: 60 technicians at about 10 jobs is 600.
+  - Untracked calls: error margin of 15% on the baseline.
+  - One inbox: one dispatcher answers phone and WhatsApp.
 - Match rivals on speed; differ on a written quote and a contract;
   avoid price wars.
 - Actions the strategy must take up: tracking, reply rule, rebuilt ads,
@@ -140,9 +159,10 @@ variable cost is given].
 ## Claims limits
 - Allowed with proof: "same-day service" only if dispatch logs support it;
   review ratings as shown on the profile.
-- Restricted: guarantees or price promises beyond the written quote;
-  promotions need a permit before they are advertised (see the
-  [compliance](../../compliance/SKILL.md) pack, promotions file).
+- Restricted, with the rule source: promotions need a permit before they
+  are advertised (rule source: the [compliance](../../compliance/SKILL.md)
+  pack, promotions file); guarantees or price promises beyond the written
+  quote (rule source: the client's own rule, set by Khalid, owner).
 - Approval route: the regulator for promotion permits is the local
   authority, the Abu Dhabi Department of Economic Development (confirm in
   the compliance pack, promotions file); lead time about 14 days
@@ -153,7 +173,10 @@ variable cost is given].
 ## Method and limits
 - Methods: Business Profile and review reading, spreadsheet rebuild,
   search tools, interviews to come. Sample: 0 interviews so far. Date
-  range: last 90 days.
+  range: 2026-09-07 to 2026-12-06.
+- Tools and limits: keyword planner, which shows ranges and rounded
+  values [S2]; review reading, which cannot count customers who left no
+  review.
 - Estimated: leads, capacity, seasonality. Findings change if jobs per
   technician is far from 10 or if the lead rate differs from 46%.
 
