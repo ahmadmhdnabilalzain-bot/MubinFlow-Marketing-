@@ -4,6 +4,7 @@ import type { ComponentDef } from './component';
 import type { PropSpec } from './props';
 import { isOptional } from './props';
 import { MARKETING_STUDIO_FONT_PAIR as FONTS } from './fonts';
+import { FAMILIES } from './families';
 import { COMPONENT_LIST } from './registry';
 import { validateComposition, format } from './validate';
 
@@ -94,11 +95,8 @@ function section(def: ComponentDef): string {
   ].join('\n');
 }
 
-export const FAMILY_TITLES: Record<string, string> = {
-  'type-in-motion': 'Type in motion',
-  picture: 'Picture',
-  brand: 'Brand',
-};
+export const FAMILY_TITLES: Record<string, string> = Object.fromEntries(
+  FAMILIES.map((f) => [f.id, f.title]));
 
 const MAX_LINES = 270;
 

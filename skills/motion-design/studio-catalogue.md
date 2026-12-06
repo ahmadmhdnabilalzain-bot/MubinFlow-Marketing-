@@ -147,14 +147,6 @@ curves are those of easing-and-springs.md.
   filled with the picture: footage or a photograph shows through the words,
   over a dimming plate.
 
-### Brand
-
-- [lower-third](studio-catalogue-brand.md#lower-third): A name and role plate
-  that wipes in from the reading start and out again, mirrored for Arabic.
-- [end-card](studio-catalogue-brand.md#end-card): The last card: brand mark,
-  one action line, an address in a pill, then terms; laid out by rule and at
-  rest in 24 frames, with the ground there at frame 0.
-
 ### Picture
 
 - [picture](studio-catalogue-picture.md#picture): A photograph or a footage
@@ -169,3 +161,11 @@ curves are those of easing-and-springs.md.
   canvas, screened over the picture: warms a corner, lifts a product, or
   breathes slowly behind type. Also the reference for plugging a canvas
   drawing in as a component.
+
+### Brand
+
+- [lower-third](studio-catalogue-brand.md#lower-third): A name and role plate
+  that wipes in from the reading start and out again, mirrored for Arabic.
+- [end-card](studio-catalogue-brand.md#end-card): The last card: brand mark,
+  one action line, an address in a pill, then terms; laid out by rule and at
+  rest in 24 frames, with the ground there at frame 0.
