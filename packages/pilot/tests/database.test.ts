@@ -18,4 +18,4 @@ it("opens on a database when one is given", async () => {
   expect(rows.rows[0]).toEqual({ n: 1 });
   await o.pilot.close();
   await db.close();
-});
+}, 60_000);

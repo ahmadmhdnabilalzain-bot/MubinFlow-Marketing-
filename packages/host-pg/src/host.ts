@@ -7,7 +7,7 @@ import {
   marketingFinanceOff, marketingMediaOff, marketingMemoryHost,
   marketingMemoryIdentity, marketingMemoryNotify, marketingMemorySecrets,
   marketingOk, marketingPeopleOff, marketingRefuse, marketingScriptedRunner,
-  marketingTestClock, marketingViewerOff,
+  marketingSiteOff, marketingTestClock, marketingViewerOff,
   type MarketingAnswer, type MarketingClock, type MarketingHostHands,
   type MarketingHostOptions, type MarketingMemoryHost, type MarketingPorts,
 } from "@payroll/marketing/marketing";
@@ -89,7 +89,7 @@ function build(options: PgHostOptions, clock: MarketingClock,
     finance: marketingFinanceOff(), people: marketingPeopleOff(),
     runner: marketingScriptedRunner({ clock, ids, scriptFor }),
     connector: connector.port, media: marketingMediaOff(),
-    viewer: marketingViewerOff(),
+    viewer: marketingViewerOff(), site: marketingSiteOff(),
   };
   const clockHands: MarketingHostHands["clock"] = options.clock
     ? { set: handsOff, advance: handsOff, peek: handsOff } : hand.test;
