@@ -112,8 +112,15 @@ Pure rules, added to `packages/engine/src/marketing/`:
   the ticked kinds, the default mix, the cost table and platform
   capabilities: the expected count and length per kind, and what is
   left over. The same inputs always give the same answer.
-- **Content budget.** Estimate, reserve, settle: cost times the
-  multiplier against what remains; never below zero.
+- **Right size.** From the destinations of a piece and their
+  capability data: the smallest output profile that serves them all
+  (one master, one file per destination). A media job above that
+  profile is refused.
+- **Content budget.** Size a plan so that estimated cost times the
+  multiplier equals the budget; reserve each piece; record actual
+  cost; at most two attempts per generated component and at most
+  twice the estimate per piece, a third only by the operator's
+  release; what each provider's balance must hold; price a top-up.
 - **Spend check** for a paid action against the boosting budget,
   what is committed and what platforms report.
 - **Due.** Which stored actions are due, inside quiet hours rules,
@@ -141,7 +148,7 @@ Ports, each with an in-memory or "off" form used by the proofs:
 | Identity | The signed-in user, the client, the role |
 | Audit | One entry per move, release, action and charge; checked keys |
 | Files | Read an attached file; give a media file a public address |
-| Secrets | Seal and open a token with the client's key |
+| Secrets | Seal and open a token or key with the client's key |
 | Notify | Put an item in a user's inbox; send by the user's channels |
 | Clock | Now, in Gulf time |
 | Payments | Save a card; charge; refund; read a charge; signed events |
@@ -184,8 +191,9 @@ Services:
   the operator.
 - **Meter.** Records the actual cost of every runner and media job
   for its client, and settles it against the content budget.
-- **Billing.** Charges the card, sends the invoice, renews with
-  notice, refunds on the operator's word, calls the Finance port.
+- **Billing.** Charges the card in full at plan approval and for a
+  top-up, sends the invoice, renews with notice, refunds only on the
+  operator's word, calls the Finance port.
 - **Sync.** Refreshes tokens before they lapse; reads results and
   actual spend; compares spend to the record; applies retention.
 - **Intake.** Reads the attached files into text for the onboarding
@@ -197,16 +205,18 @@ Client profile and intake; switch, level and pauses; scope; content
 choice; the cost table and default mix; budgets by period; plan
 approval; task; document and its
 versions (the stage 2 envelope); release-queue item and release;
-standing release and its usage; connection, its capabilities, tokens
-(sealed) and consents; post; action; media job; cost entry; charge
-and invoice; spend entry; customer material and its permission;
-agent run.
+standing release and its usage; connection, its way in (operator's
+application, scheduling platform or the client's own credentials),
+its capabilities, tokens and keys (sealed, write-only) and consents;
+post; action; media job; cost entry; charge and invoice; spend
+entry; customer material and its permission; agent run.
 
 ## 6. Connector
 
 `capabilities` (per content kind and operation: offered or not, the
 page and date, limits, quotas, minimum budget, whether a total is
-enforced, whether the holder must confirm each post, the consents to
+enforced, the output ceiling per placement, whether the holder
+must confirm each post, the consents to
 ask at linking, how long data may be kept); `link`, `refresh`,
 `unlink`; `accountState` (payment method present, restricted);
 `publish`, `removePost`; `createCampaign` (always paused, with a

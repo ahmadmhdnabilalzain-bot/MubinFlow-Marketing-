@@ -158,16 +158,24 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
-Stage 3 has begun. The owner's product concept and rulings are in
-`docs/direction/` (2 and 3) and `LEDGER.md` sections 4 to 4b. The
-research on every platform and on connecting services is in
-`docs/research/`.
+Stage 3 is designed and planned; part 3A has begun.
 
-1. Write the stage 3 design
-   (`docs/superpowers/specs/2026-12-06-stage-3-product-design.md`)
-   and plan 3; have the design read by an independent reviewer.
-2. Build plan 3 the same way: briefs, Sonnet 5.5 sub-sessions, an
-   independent review of anything that can spend, send or publish.
-3. Owner's part, asked once: a payment provider account and developer
-   accounts in the company's name, the rule for unspent budget,
-   content prices, a model usage ceiling, the pilot client.
+- Owner's words: `docs/direction/` files 2 to 11; rulings and the
+  lead's reading: `LEDGER.md` sections 4 to 4j.
+- Design: `docs/superpowers/specs/2026-12-06-stage-3-product-design.md`
+  and `2026-12-06-stage-3-core-design.md`. Plan:
+  `docs/superpowers/plans/2026-12-06-plan-3-product.md`. Facts:
+  `docs/research/`.
+- Running or waiting for review when this was written: unit A0 (the
+  policy map, `docs/briefs/s3-a0-policy-map.md`, branch
+  `claude/s3-a0`); the `video-editing` pack (branch
+  `claude/kb-video-editing`); delivery ceilings for `platform-specs`
+  (branch `claude/kb-platform-ceilings`). Merge the ceilings before
+  the video pack, then run `npm run gen` and `npm run check`.
+- Next units, in the plan's order: A1 and C1 once A0 is accepted,
+  then the engine units, then the core.
+- Owner's part: accounts in the company's name (payment provider,
+  ElevenLabs, Higgsfield, a developer account per platform), the
+  words of the client's terms, the product's name and domain. On the
+  Higgsfield account, switch on "Exclude data from training" before
+  any client material is sent.

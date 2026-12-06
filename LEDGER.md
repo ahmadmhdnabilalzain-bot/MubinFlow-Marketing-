@@ -566,3 +566,131 @@ The owner's words are in
   cost.
 - The split across ticked kinds follows a default mix held as data,
   so the same boxes and budget always give the same expectation.
+
+### 4i. The right output for each platform (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-10.md`. A piece is made
+at the size its destinations will really show, never above: a larger
+render costs more to make and is squeezed by the platform anyway.
+
+- **Knowledge.** The `platform-specs` pack gains, for every platform
+  and placement, the output that loses nothing after the platform
+  has processed it (pixels, frame rate, bit rate, codec, sound,
+  weight) and the rule for choosing it: `delivery-ceilings.md`. The
+  `video-editing` pack's delivery file applies it to video: one
+  master at the highest size any destination needs, each
+  destination's file cut from it.
+- **A rule in the product, not only advice.** Each platform adapter
+  carries the same ceilings as data. Before any render or generation
+  the engine works out the smallest output that serves the piece's
+  destinations, and a job asking for more is refused. Money is the
+  reason it is a rule: the cost of generated video rises with size
+  and length, and the client pays three times that cost.
+
+### 4j. Charging, VAT and the pilot (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-11.md`.
+
+- **The content creating budget is taken in full, at once, when the
+  client approves the plan.** It is not charged in parts and nothing
+  is carried into the next month. This closes the question of
+  charging at approval or afterwards.
+- What follows, by the lead's reading: a period's content is a fixed
+  price for a stated plan. The plan is sized so that its estimated
+  cost times the multiplier equals the budget, and the pieces the
+  client approved are delivered even where a job costs more than its
+  estimate; the margin carries that difference, inside a ceiling per
+  job. One round of changes per piece is inside the price. More
+  content or more changes in the same month is a top-up, charged the
+  same way. The terms the client accepts must say plainly that the
+  month's budget does not carry over; those words are the owner's.
+- **No value added tax for now.** The operating company is below the
+  registration threshold. The invoice carries no tax line; a tax
+  number and a rate are settings for the day that changes.
+- **The pilot is the owner's own company.** It tests the quality of
+  the work and the workflow, on accounts the company owns, which
+  work before any platform has approved the application.
+
+### 4k. Buy at cost, and two attempts at most (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-12.md`.
+
+- **Provider balances are funded for actual cost only.** The module
+  never spends a client's payment on credits. It tells the operator
+  what each provider's balance must hold for the plans approved (the
+  estimated cost, with room for one second attempt), and the rest of
+  what the client paid stays with the operator.
+- **Two attempts at most.** A generated component (a picture, a
+  clip, a voice line, a piece of music) may be generated twice, no
+  more, and a piece's actual cost may not pass twice its estimate.
+  This is a rule of the engine, not advice: a third attempt is
+  refused. What then happens is the operator's choice, as a person:
+  allow one more, make the piece another way (a template render from
+  the client's own pictures), or drop it and tell the client why.
+- This narrows a line of 4j: a change the client asks for on a
+  generated piece uses the second attempt when it is still unused;
+  otherwise it is a top-up. Changes to words and to template
+  renders stay inside the price, one round a piece.
+- **The agents must make the first request count.** A new shared
+  pack, `media-generation`, holds the craft: choosing the model for
+  the shot, writing the request, using the client's own pictures as
+  references, never asking a model for text, logos or Arabic
+  lettering (those are laid on by the template renderer), the checks
+  before an attempt is spent, judging the result from analysed
+  frames and sound, and changing one thing only for the second
+  attempt.
+
+### 4l. A scheduling platform where needed (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-13.md`. Each platform's
+own interface stays the first route (4b). A scheduling platform, a
+service that already holds the platforms' approvals and offers one
+interface to many of them, becomes a second route wherever the
+product needs it:
+
+- before a platform has approved the operator's own application, so
+  that outside clients can link accounts from the first day;
+- where a platform's own interface cannot carry something the
+  service can;
+- never for boosting unless the same three guards on spend hold
+  through it.
+
+The route is a setting per platform, changed without touching
+anything else, because both routes sit behind the same connector
+interface. What the service charges for a client is an outside cost
+like any other: metered for that client. Which service, and when to
+subscribe, is the owner's decision because it is a subscription; the
+lead brings the facts and a recommendation.
+
+### 4m. The client's own keys (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-14.md`. Every platform on
+the client's screen has a box where the client can enter the
+credentials of its own developer application for that platform (a
+key, a key and secret, or a token, as the platform issues them),
+instead of linking through the operator's application. It is a third
+way to reach a platform, beside the operator's own application and a
+scheduling platform (4l), behind the same connector interface.
+
+- **Only the client ever handles the key.** The client types it; it
+  is sealed with the client's key at once; it is never shown again,
+  to anyone: not to the client, not to the operator, not to an
+  agent, not in a log. The screen shows that a key is held, its last
+  four characters, when it was saved and whether its last test
+  passed. The client can replace or delete it at any time.
+- The key is tested on saving with a call that changes nothing.
+- The operator's console shows only that the client uses its own
+  key and whether it works.
+- What a platform charges against that key is charged to the client
+  by the platform, as with boosting.
+- A side effect worth having: an application a business owns can
+  usually act on that business's own accounts without the review a
+  platform demands of an application serving others (verified for
+  Meta in `docs/research/s3-meta-1.md`; to verify for the rest), so
+  a client with its own key need not wait for the operator's
+  approvals.

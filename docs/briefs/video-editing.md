@@ -111,6 +111,15 @@ One or more files per owner skill; these twelve are the floor.
     aspect ratios and reframing one edit for several, colour and
     audio settings per destination (social, web, broadcast), a
     delivery sheet. Platform figures by link to `platform-specs`.
+    The owner's rule (`docs/direction/2026-12-06-owner-direction-10.md`):
+    never render above what a destination really shows. Give the
+    procedure: list the destinations, take each one's ceiling from
+    `skills/platform-specs/delivery-ceilings.md` (another unit is
+    writing that file now: link to it by that path, restate no
+    figure), make one master at the highest size any destination
+    needs and cut each destination's file from it, and say what
+    over-rendering costs in money and in quality after the
+    platform's own compression. At least two eval questions on it.
 12. Problem-solving: a catalogue of problems (too little footage,
     flawed audio, pacing that drags, a missing shot, a weak ending,
     a mismatched camera) with the options for each, in order of

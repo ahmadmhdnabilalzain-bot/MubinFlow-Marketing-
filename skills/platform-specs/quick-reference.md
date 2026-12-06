@@ -17,6 +17,11 @@ the file that holds the source.
 - Pin: 1000 x 1500, 2:3 [S34].
 - Thumbnail: 3840 x 2160 (16:9); Short 2160 x 3840 [S2].
 
+## Choosing the output
+- Take the smallest master that meets the highest ceiling among the
+  destinations, and never above it: see
+  [delivery ceilings](delivery-ceilings.md).
+
 ## Safe margins on 9:16
 - Meta Reels ads: top 14%, bottom 35%, sides 6% [S12].
 - Pinterest: top 270, left 65, right 195, bottom 790 px at 1080 x 1920
