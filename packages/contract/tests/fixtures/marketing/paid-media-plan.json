@@ -1,0 +1,369 @@
+{
+  "_from": "skills/ppc-specialist/examples/sahaab-plan.md",
+  "envelope": {
+    "artifact": "paid-media-plan",
+    "client": "Sahaab Skin Clinic",
+    "version": 1,
+    "date": "2026-12-06",
+    "author": "ppc-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "budget-allocation",
+        "version": 1
+      },
+      {
+        "artifact": "marketing-strategy",
+        "version": 1
+      },
+      {
+        "artifact": "measurement-plan",
+        "version": 1
+      },
+      {
+        "artifact": "keyword-map",
+        "version": 1
+      },
+      {
+        "artifact": "research-dossier",
+        "version": 1
+      },
+      {
+        "artifact": "access-checklist",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "performance-lead",
+      "date": "2026-12-08"
+    },
+    "openItems": [
+      {
+        "item": "Healthcare ad approval number; claims signed",
+        "owner": {
+          "person": "Faisal"
+        },
+        "due": "2027-01-05"
+      },
+      {
+        "item": "Tracking live and tested",
+        "owner": "marketing-analyst",
+        "due": "2027-01-10"
+      },
+      {
+        "item": "WhatsApp reply under 5 minutes in hours",
+        "owner": {
+          "person": "Faisal"
+        },
+        "due": "2027-01-10"
+      },
+      {
+        "item": "Clinic cost per treatment",
+        "owner": {
+          "person": "Faisal"
+        },
+        "due": "2027-01-05"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "graphic-designer",
+        "next": "Make Arabic and English creatives",
+        "by": "2027-01-08"
+      },
+      {
+        "to": "copywriter",
+        "next": "Write ads from the offer and claims",
+        "by": "2027-01-08"
+      },
+      {
+        "to": "marketing-analyst",
+        "next": "Build the tracking items",
+        "by": "2027-01-10"
+      }
+    ]
+  },
+  "body": {
+    "objectiveAndBreakEven": {
+      "goal": {
+        "$lines": [
+          "from 55 to 95 new-patient consultations a month by",
+          "2027-06-30, at no more than AED 260 per booked consultation.",
+          "Stage paid for: a booked consultation."
+        ]
+      },
+      "contribution": {
+        "notKnown": {
+          "$lines": [
+            "the clinic's cost per treatment; found by asking Faisal.",
+            "Until then the 60% treatment margin stands in for the",
+            "contribution margin (assumption from the measurement",
+            "pack's method)."
+          ]
+        }
+      },
+      "breakEven": {
+        "$lines": [
+          "72% of bookings attend and 48% of those buy a treatment, so",
+          "cost per new patient at the cap is 260 / (0.72 x 0.48) = AED",
+          "752, the per-buyer basis used here. Twelve-month",
+          "contribution per patient is 4,200 x 0.60 = AED 2,520, so AED",
+          "752 is 30% of it: the plan pays back over twelve months, not",
+          "on the AED 650 first visit."
+        ]
+      },
+      "targets": {
+        "$lines": [
+          "AED 260 per booked consultation; AED 361 per attended visit",
+          "(260 / 0.72). Target return: Not applicable: bookings, not",
+          "online sales, are the result."
+        ]
+      },
+      "goalAgainstBudget": {
+        "$lines": [
+          "AED 25,000 at AED 260 buys 96 bookings a month, so the",
+          "budget only just covers the goal. Verdict: tight; any miss",
+          "against the forecast means the goal and budget disagree:",
+          "escalate."
+        ]
+      }
+    },
+    "platformChoice": {
+      "platforms": [
+        {
+          "platform": "Google Search",
+          "reason": {
+            "$lines": [
+              "demand that exists (laser hair removal, acne,",
+              "pigmentation)"
+            ]
+          },
+          "sharePercent": 60,
+          "amount": "15000.00"
+        },
+        {
+          "platform": "Meta, Instagram first",
+          "reason": {
+            "$lines": [
+              "women 24 to 45, Arabic and English, lead and chat",
+              "campaigns"
+            ]
+          },
+          "sharePercent": 35,
+          "amount": "8750.00"
+        },
+        {
+          "platform": "Reserve for tests",
+          "reason": "[judgment]",
+          "sharePercent": 5,
+          "amount": "1250.00"
+        }
+      ],
+      "leftOut": [
+        {
+          "platform": "TikTok and LinkedIn",
+          "reason": "no audience fit at this budget"
+        },
+        {
+          "platform": "Performance Max",
+          "reason": "no product feed, tracking too thin"
+        }
+      ]
+    },
+    "structure": [
+      {
+        "campaign": "`sah_dxb_lgn_goog_brand_always`",
+        "detail": {
+          "$lines": [
+            "exact brand terms; AED 15 a day; Maximise conversions;",
+            "English and Arabic; Dubai."
+          ]
+        }
+      },
+      {
+        "campaign": "`sah_dxb_lgn_goog_laser-hair_202701`",
+        "detail": {
+          "$lines": [
+            "Search, separate English and Arabic campaigns; AED 220 a",
+            "day each; Dubai; about 30 conversions a month each",
+            "([bidding](../frameworks/bidding.md))."
+          ]
+        }
+      },
+      {
+        "campaign": "`sah_dxb_lgn_goog_acne-pigment_202701`",
+        "detail": "as above; AED 180 a day."
+      },
+      {
+        "campaign": "Injectables Search",
+        "detail": "held until the approval covers them."
+      },
+      {
+        "campaign": "`sah_dxb_lgn_meta_laser-hair_202701`",
+        "detail": {
+          "$lines": [
+            "Meta leads; two ad sets (Arabic, English) and one",
+            "retargeting set; each sized to reach the learning volume",
+            "or merged."
+          ]
+        }
+      }
+    ],
+    "audiences": {
+      "prospecting": {
+        "$lines": [
+          "Search by keyword; Meta broad, women 24 to 45 in Dubai, with",
+          "Arabic and English as separate ad sets."
+        ]
+      },
+      "retargeting": {
+        "who": "site visitors and Instagram engagers",
+        "windowDays": 30
+      },
+      "exclusions": "booked patients and staff",
+      "customerLists": {
+        "notApplicable": {
+          "$lines": [
+            "no consented list exists; no lists or lookalikes for",
+            "health categories on Google [S58]."
+          ]
+        }
+      }
+    },
+    "creativeAndOffer": {
+      "offer": {
+        "$lines": [
+          "a doctor-led consultation, booked by phone or WhatsApp; no",
+          "outcome promises and no price claim until Dr Reem signs it."
+        ]
+      },
+      "sizes": {
+        "$lines": [
+          "per the platform-specs pack for each Meta placement and",
+          "Search asset; the designer takes them from there."
+        ]
+      },
+      "placements": "Meta automatic; Search has none to choose.",
+      "claimsNeedingApproval": {
+        "$lines": [
+          "every medical claim; Dr Reem approves each one in writing.",
+          "Before-and-after images: none until approved and consented,",
+          "per the [compliance pack](../../compliance/SKILL.md)."
+        ]
+      }
+    },
+    "budgetAndPacing": {
+      "monthly": "25000.00",
+      "weekly": "5770.00",
+      "daily": "820.00",
+      "seasonalShape": {
+        "$lines": [
+          "Ramadan about 8 February 2027 (estimate): move schedules to",
+          "the evening and keep the daily cap; Eid about 9 or 10 March;",
+          "summer travel dip from June."
+        ]
+      },
+      "testReserve": {
+        "percent": 5,
+        "amount": "1250.00"
+      }
+    },
+    "forecast": {
+      "scenarios": [
+        {
+          "scenario": "low",
+          "bookings": 70,
+          "costEach": "357.00"
+        },
+        {
+          "scenario": "base",
+          "bookings": 95,
+          "costEach": "263.00"
+        },
+        {
+          "scenario": "high",
+          "bookings": 120,
+          "costEach": "208.00"
+        }
+      ],
+      "assumptions": {
+        "$lines": [
+          "click-to-booking of 8% on Search and 3% on Meta [judgment].",
+          "Months 1 and 2 are learning: 50 to 60 bookings. Base sits",
+          "just over the cap, so the plan asks that the cap hold as an",
+          "average."
+        ]
+      }
+    },
+    "trackingAndAttribution": {
+      "tracking": {
+        "$lines": [
+          "Today the site counts page views only. Before launch:",
+          "booking-form event, call and WhatsApp click events, call",
+          "tracking at 60 seconds, hashed enhanced conversions, Meta",
+          "server events with shared event IDs, weekly import of booked",
+          "and attended outcomes from Faisal's sheet."
+        ]
+      },
+      "owner": "marketing-analyst",
+      "testDate": "2027-01-10",
+      "attribution": {
+        "$lines": [
+          "Google data-driven, 30-day click; Meta 7-day click and 1-day",
+          "view; recorded in the build."
+        ]
+      }
+    },
+    "policyAndApprovals": [
+      {
+        "$lines": [
+          "Healthcare advertising needs the regulator's approval before",
+          "it runs; the brief shows no approval number. Nothing is",
+          "built for release until Faisal supplies it and Dr Reem signs",
+          "the claims."
+        ]
+      },
+      {
+        "$lines": [
+          "Google disallows some healthcare topics in the UAE, such as",
+          "fertility and birth control [S56]; injectables copy is",
+          "checked against the sector rules in the compliance pack."
+        ]
+      }
+    ],
+    "guardrails": {
+      "monthlyCap": "25000.00",
+      "dailyCap": "820.00",
+      "perCampaignDailyCap": "250.00",
+      "budgetChangePercent": 20,
+      "bidChangePercent": 15,
+      "aboveLimit": "once per learning period; above that, a person's release"
+    },
+    "testPlan": [
+      {
+        "rank": 1,
+        "hypothesis": {
+          "$lines": [
+            "Arabic against English message on Search",
+            "(`experiment-plan` to come from `cro-specialist`)"
+          ]
+        }
+      },
+      {
+        "rank": 2,
+        "hypothesis": "Doctor-led video against clinic-room video on Meta"
+      },
+      {
+        "rank": 3,
+        "hypothesis": "WhatsApp entry against a short form"
+      }
+    ],
+    "reportingRhythm": {
+      "$lines": [
+        "Weekly note to the account manager; monthly `paid-report` by",
+        "the fifth working day."
+      ]
+    }
+  }
+}

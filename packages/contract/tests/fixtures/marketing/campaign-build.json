@@ -1,0 +1,244 @@
+{
+  "_from": "skills/ppc-specialist/examples/daleel-build.md",
+  "envelope": {
+    "artifact": "campaign-build",
+    "client": "Daleel Home Care",
+    "version": 1,
+    "date": "2026-12-10",
+    "author": "ppc-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "paid-media-plan",
+        "version": 1
+      },
+      {
+        "artifact": "copy-deliverable",
+        "version": 1
+      },
+      {
+        "artifact": "design-deliverable",
+        "version": 1
+      },
+      {
+        "artifact": "keyword-map",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "marketing-analyst",
+        "verdict": "agree",
+        "date": "2026-12-11"
+      }
+    ],
+    "signOff": {
+      "by": "performance-lead",
+      "date": "2026-12-12"
+    },
+    "release": {
+      "by": "account manager and Khalid",
+      "date": "2026-12-13",
+      "level": 1
+    },
+    "openItems": [
+      {
+        "item": "Which reading of the 600-job goal applies",
+        "owner": "performance-lead",
+        "due": "2026-12-12"
+      },
+      {
+        "item": "Al Ain review request before Al Ain budget",
+        "owner": {
+          "person": "Mariam"
+        },
+        "due": "2026-12-20"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "marketing-analyst",
+        "next": "Check call and booked-job imports",
+        "by": "2026-12-14"
+      }
+    ]
+  },
+  "body": {
+    "accountSettings": {
+      "platformAndAccount": "Google Ads, Abu Dhabi account",
+      "currency": "AED",
+      "timeZone": "Asia/Dubai",
+      "trackingTemplate": {
+        "$lines": [
+          "Auto-tagging on; UTM from the measurement pack's naming",
+          "rules; the campaign name equals `utm_campaign`."
+        ]
+      },
+      "attribution": {
+        "$lines": [
+          "data-driven, 30-day click. Calls of 60 seconds or more",
+          "count; a WhatsApp click is a secondary action; booked jobs",
+          "are imported weekly and are the primary action."
+        ]
+      }
+    },
+    "campaignTable": [
+      {
+        "name": "`dal_auh_sal_goog_ac-repair_always` (English)",
+        "dailyBudget": "220.00",
+        "settings": {
+          "$lines": [
+            "Maximise conversions, no target for 30 days; Abu Dhabi",
+            "emirate, presence only because the service area is strict",
+            "[S48]; schedule 07:00 to 22:00; paused at upload."
+          ]
+        }
+      },
+      {
+        "name": "`dal_auh_sal_goog_ac-repair-ar_always` (Arabic)",
+        "dailyBudget": "120.00",
+        "settings": "same settings."
+      },
+      {
+        "name": "`dal_auh_sal_goog_brand_always`",
+        "dailyBudget": "20.00",
+        "settings": "exact brand terms."
+      },
+      {
+        "name": "`dal_aln_sal_goog_ac-repair_always`",
+        "dailyBudget": "90.00",
+        "settings": {
+          "$lines": [
+            "Al Ain; (reviews 4.1 from 73, so the review request goes",
+            "first)."
+          ]
+        }
+      }
+    ],
+    "adGroupOrAdSetTable": [
+      {
+        "name": "`kw-exact_search_en_auh` and `kw-phrase_search_en_auh`",
+        "theme": "the core repair terms, one theme per group"
+      },
+      {
+        "name": "`kw-exact_search_ar_auh` and `kw-phrase_search_ar_auh`",
+        "theme": "the Arabic terms"
+      },
+      {
+        "name": "`kw-exact_search_en_aln`",
+        "theme": "Al Ain terms"
+      }
+    ],
+    "targetingDetail": [
+      {
+        "$lines": [
+          "Phrase and exact, English: \"ac repair abu dhabi\", \"air",
+          "conditioner repair abu dhabi\", \"ac not cooling abu dhabi\",",
+          "\"ac maintenance abu dhabi\", \"split ac service abu dhabi\"."
+        ]
+      },
+      {
+        "$lines": [
+          "Arabic: \"تصليح مكيفات ابو ظبي\" (AC repair Abu Dhabi), \"صيانة",
+          "مكيفات ابوظبي\" (AC maintenance Abu Dhabi), \"مكيف لا يبرد\"",
+          "(AC not cooling)."
+        ]
+      },
+      {
+        "$lines": [
+          "Negatives, account level: jobs, vacancy, salary, course,",
+          "training, free, diy, wholesale, \"وظائف\", \"مجانا\"; other",
+          "emirates: dubai, sharjah, ajman. Broad match: none until the",
+          "volume in [bidding](../frameworks/bidding.md) and a test."
+        ]
+      }
+    ],
+    "ads": [
+      {
+        "$lines": [
+          "English RSA (30 and 90 character limits [S26]): headlines",
+          "\"AC Repair Abu Dhabi, 2hr Visit\" (30), \"Technician Within 2",
+          "Hours\" (25), \"Free Quote, Fixed Prices\" (24), \"Villa and",
+          "Apartment AC Care\" (27), \"Rated 4.6 by 540 Customers\" (26).",
+          "Description: \"Call or WhatsApp now. Licensed technicians",
+          "across Abu Dhabi, 7am to 10pm. Clear price before work.\"",
+          "(about 69)."
+        ]
+      },
+      {
+        "$lines": [
+          "Arabic RSA: headline \"تصليح مكيفات خلال ساعتين\" (AC repair",
+          "within two hours); description \"اتصل أو راسلنا واتساب الآن.",
+          "فنيون في أبوظبي من 7 صباحاً إلى 10 مساءً.\" (Call or WhatsApp",
+          "us now. Technicians in Abu Dhabi, 7 am to 10 pm.)"
+        ]
+      },
+      {
+        "$lines": [
+          "Final URL: the repair page, with call and WhatsApp buttons",
+          "above the fold and a three-field form ([message",
+          "match](../frameworks/message-match.md)). Copy from",
+          "`copy-deliverable` v1. The \"4.6 by 540\" claim matches the",
+          "Business Profile on the build date."
+        ]
+      }
+    ],
+    "extensionsAndAssets": [
+      "Call asset with the dispatcher number, hours 07:00 to 22:00.",
+      "Sitelinks: Emergency AC, Annual contract, Plumbing, Reviews.",
+      {
+        "$lines": [
+          "Callouts: \"Same-day visits\", \"Fixed price quote\", \"Arabic",
+          "and English\"."
+        ]
+      }
+    ],
+    "trackingVerification": {
+      "testDate": "2026-12-09",
+      "tester": "marketing-analyst",
+      "evidence": {
+        "$lines": [
+          "test call of 75 seconds logged; WhatsApp click logged; form",
+          "logged; booked-job import tested with five rows; counts",
+          "matched the dispatcher's sheet. Evidence attached to the",
+          "build."
+        ]
+      }
+    },
+    "policyReview": {
+      "sector": "home services",
+      "restrictedTerms": "no restricted terms",
+      "permits": {
+        "notApplicable": "no permit or licence number is required in the ad."
+      }
+    },
+    "launchConditions": {
+      "goLiveDate": "2026-12-13",
+      "goLiveTime": "09:00",
+      "conditions": [
+        {
+          "$lines": [
+            "Go live Sunday after the release above; checks at hours 4,",
+            "24 and 72 ([launch](../playbooks/launch-72h.md)); Search",
+            "cap AED 450 a day in total."
+          ]
+        },
+        {
+          "$lines": [
+            "Capacity: Mariam sets a daily job cap. If bookings reach",
+            "90% of technician capacity by 14:00, the agent pauses or",
+            "cuts Search budgets by 50% as a safe stop under this rule,",
+            "tells the performance lead and account manager, and",
+            "restarting is a person's release."
+          ]
+        },
+        {
+          "$lines": [
+            "Summer peak: any raise is prepared for release, up to 20%",
+            "a week."
+          ]
+        }
+      ]
+    }
+  }
+}
