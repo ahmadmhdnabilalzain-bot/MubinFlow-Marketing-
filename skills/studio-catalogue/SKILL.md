@@ -1,6 +1,15 @@
+---
+name: studio-catalogue
+description: >-
+  The product's own studio: how to write a composition (canvas, tracks,
+  joins, camera, finish) and every component, join, camera move and
+  finish step it offers, with properties and worked examples. Read when
+  a piece is to be composed rather than animated from nothing.
+---
+
 # Studio catalogue
 
-Generated from the components of `packages/studio` by `npm run gen`.
+Generated from the families of `packages/studio` by `npm run gen`.
 Do not edit by hand. Read when a piece is to be composed from the
 product's own studio rather than animated from nothing.
 
@@ -31,16 +40,39 @@ A JSON file with these parts:
 - `render` (optional): `blurSamples` (sub-frames averaged for motion
   blur, 1 is off), `shutter` (share of the frame interval, 0.05 to
   1) and `scale` (internal scale; 2 gave no visible gain on text).
-- `tracks`: each `id` and `clips`; a clip is `id`,
+- `tracks`: each `id`, `clips`, `depth` (camera depth, 0.25 to 20,
+  default 1; larger is farther, so the camera moves it less) and
+  `fixed` (default false; a fixed track is never moved by the
+  camera: put text that must stay put there); a clip is `id`,
   `component`, `from` and `to` (first and last frame, inclusive),
   optional `layer` (higher is in front; default is the track's
   position), optional `preroll` (frames of the clip's own timeline
   already played at its first frame: `preroll` 20 makes a clip that
   starts settled, so the first frame of the piece, its thumbnail, is
   composed), and `props`.
+- `joins`: transitions between two clips, each `id`, `kind`,
+  `out` and `in` (clip ids), `at` (first frame), `frames` (the
+  window is `at` to `at` + `frames` - 1) and `props`. Both clips must
+  be alive across the whole window or the composition is refused with
+  the clip to extend. A clip that enters is held at the join's first
+  state before its window and a clip that leaves at its last state
+  after it.
+- `camera`: `{ "moves": [...] }`, each move `id`, `kind`, `from`,
+  `to` (its own window) and `props`. A move acts only inside its
+  window; overlapping moves add `x`, `y` and roll and multiply zoom.
+  A clip on a track of depth `d` is shifted by `-x/d`, scaled by
+  `1 + (zoom - 1)/d` and blurred by its distance from the focus, so
+  tracks at different depths move at different speeds (parallax).
+- `finish`: steps on every output frame after the blur average, in
+  the order listed, each `id`, `kind`, optional `from` and `to`
+  (frames) and `props`. They run on the finished picture in linear
+  light, so a still frame from `capture` shows what the file shows.
 - `cues`: sound, each `id`, `source`, `role` (`bed` or
   `effect`), `at` (frame), `to` (bed end), `gainDb`,
   `fadeInFrames`, `fadeOutFrames`.
+
+Joins, camera moves and finish steps are listed with their families
+below; each has a worked entry to copy.
 
 Every piece of text is `{ "text": "...", "lang": "en" }` or
 `"ar"`; `\n` breaks a line. Frame numbers inside a component's
@@ -116,56 +148,74 @@ curves are those of easing-and-springs.md.
   or the composition is refused (no silent fallback font).
 - A scene needs real or generated picture material; there is no
   component that draws a product or a scene.
+- A component may return SVG nodes (`svg`, `g`, `path`, `rect`,
+  `circle`, `line`, `defs`, gradients, `mask`, `clipPath`) with an
+  `attrs` record; the page builds them in the SVG namespace.
 
-## Components
+## Families
+
+Components, joins (transitions between two clips), camera moves and finish
+steps, by family. Open the file of the family you need.
 
 ### Type in motion
 
-- [headline](studio-catalogue-type-in-motion.md#headline): The hook or hero
-  line of a beat, built by line, by word or (Latin only) by letter, at rest
-  before it is read.
-- [kinetic-line](studio-catalogue-type-in-motion.md#kinetic-line): One line
-  that tracks open and scales into place with a small eased overshoot; the
-  line that carries a beat.
-- [highlight](studio-catalogue-type-in-motion.md#highlight): A line with one
-  word marked by a growing bar, an underline or a colour wipe, from the
-  reading start.
-- [counter](studio-catalogue-type-in-motion.md#counter): A figure that counts
-  from one value to another in digits of fixed width, so nothing shifts while
-  it runs.
-- [bilingual-pair](studio-catalogue-type-in-motion-2.md#bilingual-pair): The
-  same line in English and Arabic stacked in one frame, one box and one size,
-  the leader first and the second 6 frames later.
-- [caption](studio-catalogue-type-in-motion-2.md#caption): A caption line
-  timed to word timings: a page of words, the spoken word lit and nudged, the
-  rest dimmed until said.
-- [fact-list](studio-catalogue-type-in-motion-2.md#fact-list): A short stack
-  of facts, one per line, each arriving after the one before with a dot or a
-  rule at its reading start: the three facts of a listing, the three benefits
-  of an offer.
-- [text-mask](studio-catalogue-type-in-motion-2.md#text-mask): Giant letters
-  filled with the picture: footage or a photograph shows through the words,
-  over a dimming plate.
+- [headline](type-in-motion.md#headline): The hook or hero line of a beat,
+  built by line, by word or (Latin only) by letter, at rest before it is read.
+- [kinetic-line](type-in-motion.md#kinetic-line): One line that tracks open
+  and scales into place with a small eased overshoot; the line that carries a
+  beat.
+- [highlight](type-in-motion.md#highlight): A line with one word marked by a
+  growing bar, an underline or a colour wipe, from the reading start.
+- [counter](type-in-motion.md#counter): A figure that counts from one value to
+  another in digits of fixed width, so nothing shifts while it runs.
+- [bilingual-pair](type-in-motion-2.md#bilingual-pair): The same line in
+  English and Arabic stacked in one frame, one box and one size, the leader
+  first and the second 6 frames later.
+- [caption](type-in-motion-2.md#caption): A caption line timed to word
+  timings: a page of words, the spoken word lit and nudged, the rest dimmed
+  until said.
+- [fact-list](type-in-motion-2.md#fact-list): A short stack of facts, one per
+  line, each arriving after the one before with a dot or a rule at its reading
+  start: the three facts of a listing, the three benefits of an offer.
+- [text-mask](type-in-motion-2.md#text-mask): Giant letters filled with the
+  picture: footage or a photograph shows through the words, over a dimming
+  plate.
+
+### Transitions and joins
+
+- [dissolve](joins.md#dissolve-join): An eased cross-fade from one clip to the
+  next: the quiet join for a change of scene or of thought, with no motion of
+  its own.
+
+### Camera and depth
+
+- [push](camera.md#push-camera-move): A slow push in (or out) with an optional
+  drift, from the camera at rest to the end state on a curve, then held.
+  Tracks at different depths move by different amounts, which gives parallax;
+  set focus and aperture for depth of field.
 
 ### Picture
 
-- [picture](studio-catalogue-picture.md#picture): A photograph or a footage
-  clip cover-fitted under the type, with a slow eased push or drift and a
-  simple grade. Text clips carry their own soft plate measured from this
-  picture.
-- [overlay](studio-catalogue-picture.md#overlay): A picture placed over or
-  under the rest: a numbered image sequence or a video with alpha (a 3D
-  render, a particle pass, a product cut-out) or a still, positioned, scaled
-  and blended. Transparent pixels show what is behind.
-- [glow](studio-catalogue-picture.md#glow): A soft pool of light drawn on a
-  canvas, screened over the picture: warms a corner, lifts a product, or
-  breathes slowly behind type. Also the reference for plugging a canvas
-  drawing in as a component.
+- [picture](picture.md#picture): A photograph or a footage clip cover-fitted
+  under the type, with a slow eased push or drift and a simple grade. Text
+  clips carry their own soft plate measured from this picture.
+- [overlay](picture.md#overlay): A picture placed over or under the rest: a
+  numbered image sequence or a video with alpha (a 3D render, a particle pass,
+  a product cut-out) or a still, positioned, scaled and blended. Transparent
+  pixels show what is behind.
+- [glow](picture.md#glow): A soft pool of light drawn on a canvas, screened
+  over the picture: warms a corner, lifts a product, or breathes slowly behind
+  type. Also the reference for plugging a canvas drawing in as a component.
+
+### Finish
+
+- [vignette](finish.md#vignette-finish): Darkens the corners in linear light,
+  smoothly, to hold the eye on the middle of the frame.
 
 ### Brand
 
-- [lower-third](studio-catalogue-brand.md#lower-third): A name and role plate
-  that wipes in from the reading start and out again, mirrored for Arabic.
-- [end-card](studio-catalogue-brand.md#end-card): The last card: brand mark,
-  one action line, an address in a pill, then terms; laid out by rule and at
-  rest in 24 frames, with the ground there at frame 0.
+- [lower-third](brand.md#lower-third): A name and role plate that wipes in
+  from the reading start and out again, mirrored for Arabic.
+- [end-card](brand.md#end-card): The last card: brand mark, one action line,
+  an address in a pill, then terms; laid out by rule and at rest in 24 frames,
+  with the ground there at frame 0.

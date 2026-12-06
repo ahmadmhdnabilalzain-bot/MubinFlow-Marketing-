@@ -86,12 +86,18 @@ const fix = (n: number): number => Math.round(n * 1e4) / 1e4;
 /** The box effect of a camera state on a track of the given depth.
  * About the canvas centre: shift by -x/d, -y/d, scale by
  * 1 + (zoom - 1)/d, roll, and a Gaussian blur of the radius
- * aperture * |1/d - 1/focus|. A fixed track is never moved. */
+ * aperture * |1/d - 1/focus| (with the small overscan above). A fixed
+ * track is never moved. */
 export function cameraBox(
-  s: CameraState, depth: number, fixed: boolean,
+  s: CameraState, depth: number, fixed: boolean, width: number,
 ): BoxEffect | null {
   if (fixed) return null;
-  const k = 1 + (s.zoom - 1) / depth;
+  const blur = (s.focus !== undefined && s.aperture)
+    ? s.aperture * Math.abs(1 / depth - 1 / s.focus) : 0;
+  // A blur draws in transparent pixels from outside the box and darkens
+  // its edges: the box is overscanned by three radii a side to hide it.
+  const over = blur > 0.05 ? (width + 6 * blur) / width : 1;
+  const k = (1 + (s.zoom - 1) / depth) * over;
   const parts: string[] = [];
   if (s.roll !== 0) parts.push(`rotate(${fix(s.roll)}deg)`);
   if (k !== 1) parts.push(`scale(${fix(k)})`);
@@ -100,8 +106,6 @@ export function cameraBox(
   }
   const box: BoxEffect = {};
   if (parts.length) box.style = { transform: parts.join(' ') };
-  const blur = (s.focus !== undefined && s.aperture)
-    ? s.aperture * Math.abs(1 / depth - 1 / s.focus) : 0;
   if (blur > 0.05) {
     box.filters = [{ name: 'feGaussianBlur',
       attrs: { stdDeviation: fix(blur) } }];

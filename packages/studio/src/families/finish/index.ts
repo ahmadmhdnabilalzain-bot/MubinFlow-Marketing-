@@ -1,4 +1,5 @@
 import type { Family } from '../../family';
+import { vignette } from './vignette';
 
 export const family: Family = {
   id: 'finish',
@@ -7,5 +8,5 @@ export const family: Family = {
   cases: [],
   joins: [],
   moves: [],
-  finishes: [],
+  finishes: [vignette],
 };

@@ -1,0 +1,168 @@
+{
+  "title": "Scene-level kinds proof",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 120
+  },
+  "safe": {
+    "top": 269,
+    "bottom": 672,
+    "left": 65,
+    "right": 65
+  },
+  "fonts": [
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 400,
+      "file": "../assets/fonts/IBMPlexSans-Regular.woff2"
+    },
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 700,
+      "file": "../assets/fonts/IBMPlexSans-Bold.woff2"
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 400,
+      "file": "../assets/fonts/IBMPlexSansArabic-Regular.woff2",
+      "scale": 1.17
+    },
+    {
+      "id": "plex-ar",
+      "lang": "ar",
+      "weight": 700,
+      "file": "../assets/fonts/IBMPlexSansArabic-Bold.woff2",
+      "scale": 1.17
+    }
+  ],
+  "sources": [
+    {
+      "id": "skyline",
+      "kind": "photograph",
+      "path": "../assets/media/skyline.jpg"
+    },
+    {
+      "id": "villa",
+      "kind": "photograph",
+      "path": "../assets/media/villa.jpg"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "back",
+      "depth": 5,
+      "clips": [
+        {
+          "id": "bg-a",
+          "component": "picture",
+          "from": 0,
+          "to": 79,
+          "props": {
+            "source": "skyline",
+            "push": 1
+          }
+        },
+        {
+          "id": "bg-b",
+          "component": "picture",
+          "from": 40,
+          "to": 119,
+          "props": {
+            "source": "villa",
+            "push": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "mid",
+      "depth": 1.8,
+      "clips": [
+        {
+          "id": "card",
+          "component": "overlay",
+          "from": 0,
+          "to": 119,
+          "props": {
+            "source": "skyline",
+            "x": 0.5,
+            "y": 0.74,
+            "width": 0.5,
+            "fadeIn": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "front",
+      "depth": 1,
+      "clips": [
+        {
+          "id": "line",
+          "component": "headline",
+          "from": 4,
+          "to": 119,
+          "layer": 5,
+          "props": {
+            "text": {
+              "text": "Made\nslowly.",
+              "lang": "en"
+            },
+            "size": 190,
+            "build": "word",
+            "y": 0.4
+          }
+        }
+      ],
+      "fixed": true
+    }
+  ],
+  "joins": [
+    {
+      "id": "cross",
+      "kind": "dissolve",
+      "out": "bg-a",
+      "in": "bg-b",
+      "at": 40,
+      "frames": 40,
+      "props": {
+        "ease": "sineInOut"
+      }
+    }
+  ],
+  "camera": {
+    "moves": [
+      {
+        "id": "drift",
+        "kind": "push",
+        "from": 0,
+        "to": 119,
+        "props": {
+          "zoom": 1.3,
+          "dx": 90,
+          "dy": 0,
+          "travel": 0.9,
+          "ease": "sineInOut",
+          "focus": 1.8,
+          "aperture": 8
+        }
+      }
+    ]
+  },
+  "finish": [
+    {
+      "id": "edge",
+      "kind": "vignette",
+      "props": {
+        "amount": 0.5,
+        "radius": 0.5,
+        "feather": 0.5
+      }
+    }
+  ]
+}

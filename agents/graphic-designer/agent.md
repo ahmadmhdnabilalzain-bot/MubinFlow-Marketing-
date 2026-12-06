@@ -20,6 +20,7 @@ skills:
   - "../../skills/media-generation"
   - "../../skills/motion-design"
   - "../../skills/platform-specs"
+  - "../../skills/studio-catalogue"
   - "../../skills/uae-market"
   - "../../skills/video-editing"
   - "../../skills/video-production"

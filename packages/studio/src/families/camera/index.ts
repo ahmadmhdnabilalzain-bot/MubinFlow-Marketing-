@@ -1,4 +1,5 @@
 import type { Family } from '../../family';
+import { push } from './push';
 
 export const family: Family = {
   id: 'camera',
@@ -6,6 +7,6 @@ export const family: Family = {
   components: [],
   cases: [],
   joins: [],
-  moves: [],
+  moves: [push],
   finishes: [],
 };

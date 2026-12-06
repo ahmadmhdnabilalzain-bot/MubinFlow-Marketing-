@@ -1,8 +1,7 @@
 # Studio catalogue: Brand
 
-Generated from the components of packages/studio by `npm run gen`. Do not edit
-by hand. How to write a composition is in [the
-catalogue](studio-catalogue.md).
+Generated from the families of packages/studio by `npm run gen`. Do not edit
+by hand. How to write a composition is in [the catalogue](SKILL.md).
 
 ## lower-third
 

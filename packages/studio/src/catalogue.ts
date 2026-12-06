@@ -1,14 +1,16 @@
 // The catalogue: pack knowledge generated from the components' own
 // metadata, so the pack cannot drift from what the studio does.
 import type { ComponentDef } from './component';
+import type { Family } from './family';
 import type { PropSpec } from './props';
 import { isOptional } from './props';
 import { MARKETING_STUDIO_FONT_PAIR as FONTS } from './fonts';
 import { FAMILIES } from './families';
-import { COMPONENT_LIST } from './registry';
+import { skillIntro } from './catalogue-intro';
+import { kindSection, type Entry } from './catalogue-kinds';
 import { validateComposition, format } from './validate';
 
-const WIDTH = 78;
+export const WIDTH = 78;
 
 export function wrap(text: string, indent = '', first = indent): string {
   const lines: string[] = [];
@@ -44,10 +46,10 @@ function typeOf(s: PropSpec): string {
   }
 }
 
-function propLine(s: PropSpec): string {
+export function propLine(s: PropSpec): string {
   const dflt = s.def !== undefined ? `, default ${JSON.stringify(s.def)}`
     : isOptional(s) ? ', optional' : ', required';
-  return wrap(`${s.desc}`, '  ', `- \`${s.name}\` (${typeOf(s)}${dflt}):`);
+  return wrap(`- \`${s.name}\` (${typeOf(s)}${dflt}): ${s.desc}`, '  ', '');
 }
 
 /** The example as a clip, written the way a composition holds it. */
@@ -81,7 +83,7 @@ export function checkExample(def: ComponentDef): void {
   }
 }
 
-function section(def: ComponentDef): string {
+export function section(def: ComponentDef): string {
   checkExample(def);
   const m = def.meta;
   return [
@@ -99,36 +101,47 @@ export const FAMILY_TITLES: Record<string, string> = Object.fromEntries(
   FAMILIES.map((f) => [f.id, f.title]));
 
 const MAX_LINES = 270;
+export const SKILL_DIR = 'skills/studio-catalogue';
+
+/** What a family adds to the catalogue, in the order it is written. */
+function entries(f: Family): Entry[] {
+  return [
+    ...f.components.map((def) => ({ id: def.meta.id, anchor: def.meta.id,
+      purpose: def.meta.purpose, text: section(def) })),
+    ...f.joins.map((d) => kindSection('join', d)),
+    ...f.moves.map((d) => kindSection('camera move', d)),
+    ...f.finishes.map((d) => kindSection('finish', d)),
+  ];
+}
 
 /** Splits a family into files of about 300 lines at section edges. */
-function familyDocs(family: string, defs: ComponentDef[]): string[][] {
-  const parts: ComponentDef[][] = [[]];
+function parts(list: Entry[]): Entry[][] {
+  const out: Entry[][] = [[]];
   let lines = 0;
-  for (const d of defs) {
-    const n = section(d).split('\n').length;
+  for (const e of list) {
+    const n = e.text.split('\n').length;
     if (lines + n > MAX_LINES && lines > 0) {
-      parts.push([]);
+      out.push([]);
       lines = 0;
     }
-    (parts[parts.length - 1] as ComponentDef[]).push(d);
+    (out[out.length - 1] as Entry[]).push(e);
     lines += n;
   }
-  return parts.map((p) => p.map((d) => d.meta.id));
+  return out;
 }
 
-function familyDoc(family: string, defs: ComponentDef[], part: string)
-  : string {
+const fileName = (f: string, n: number): string => (n === 0
+  ? `${f}.md` : `${f}-${n + 1}.md`);
+
+function familyDoc(title: string, list: Entry[], part: string): string {
   return [
-    `# Studio catalogue: ${FAMILY_TITLES[family] ?? family}${part}`, '',
-    wrap('Generated from the components of packages/studio by `npm run '
+    `# Studio catalogue: ${title}${part}`, '',
+    wrap('Generated from the families of packages/studio by `npm run '
       + 'gen`. Do not edit by hand. How to write a composition is in '
-      + '[the catalogue](studio-catalogue.md).'), '',
-    ...defs.map(section),
+      + '[the catalogue](SKILL.md).'), '',
+    ...list.map((e) => e.text),
   ].join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 }
-
-const familyFile = (f: string, n = 0): string => (n === 0
-  ? `studio-catalogue-${f}.md` : `studio-catalogue-${f}-${n + 1}.md`);
 
 function fontsText(): string {
   const head = wrap(`Tested pair: ${FONTS.family} (${FONTS.licence}). Use `
@@ -140,146 +153,31 @@ function fontsText(): string {
   return `${head}\n\n${rows.join('\n')}`;
 }
 
-const INTRO = `# Studio catalogue
 
-Generated from the components of \`packages/studio\` by \`npm run gen\`.
-Do not edit by hand. Read when a piece is to be composed from the
-product's own studio rather than animated from nothing.
-
-## What the studio is
-
-A video is described as data, a composition, and rendered to the same
-frames every time. Each component is a pure function of its properties
-and the frame number, and is tested by rendered frames. Pictures are
-real or generated elsewhere; the studio letters, dresses and assembles
-them.
-
-## The composition
-
-A JSON file with these parts:
-
-- \`canvas\`: \`width\`, \`height\`, \`fps\`, \`frames\` (the length).
-- \`safe\`: \`top\`, \`bottom\`, \`left\`, \`right\` in pixels, the
-  destination's safe zone (platform-specs). Components keep text
-  inside it.
-- \`fonts\`: entries \`id\`, \`lang\` (\`en\` or \`ar\`), \`weight\`,
-  \`file\`, and \`scale\`: the size multiplier of that script measured
-  against its partner (1 when unmeasured).
-- \`sources\`: \`id\`, \`kind\` (\`footage\`, \`photograph\`, \`image\`,
-  \`sequence\`, \`sound\`), \`path\` (a sequence is numbered files, such
-  as \`frames/%05d.png\`); footage and sequences may carry \`fps\` and
-  \`alpha\` (keep transparency: a PNG sequence, or WebM or MOV with
-  alpha, placed over or under type by the overlay component).
-- \`render\` (optional): \`blurSamples\` (sub-frames averaged for motion
-  blur, 1 is off), \`shutter\` (share of the frame interval, 0.05 to
-  1) and \`scale\` (internal scale; 2 gave no visible gain on text).
-- \`tracks\`: each \`id\` and \`clips\`; a clip is \`id\`,
-  \`component\`, \`from\` and \`to\` (first and last frame, inclusive),
-  optional \`layer\` (higher is in front; default is the track's
-  position), optional \`preroll\` (frames of the clip's own timeline
-  already played at its first frame: \`preroll\` 20 makes a clip that
-  starts settled, so the first frame of the piece, its thumbnail, is
-  composed), and \`props\`.
-- \`cues\`: sound, each \`id\`, \`source\`, \`role\` (\`bed\` or
-  \`effect\`), \`at\` (frame), \`to\` (bed end), \`gainDb\`,
-  \`fadeInFrames\`, \`fadeOutFrames\`.
-
-Every piece of text is \`{ "text": "...", "lang": "en" }\` or
-\`"ar"\`; \`\\n\` breaks a line. Frame numbers inside a component's
-own properties (\`delay\`, \`from\`, \`to\` of a caption word) count
-from the first frame of its clip.
-
-A composition is refused, with the clip, the property and what is
-allowed, before anything renders. Render with \`pnpm --filter
-@payroll/marketing-studio render composition.json out.mp4\`; sound is
-mixed from the cues to -14 LUFS with a true peak under -1 dBTP.
-
-## Where things sit, and when
-
-- A component's \`y\` is a fraction of the safe zone's height (0 top, 1
-  bottom). The picture's \`zone\` is a band of the whole frame's
-  height. Text components do not know about each other: keep their
-  \`y\` values apart, allowing a line's height as its size times 1.1
-  (Arabic 1.3, and Arabic sizes are multiplied by the font scale).
-- Frame numbers in properties count from the clip's first frame, plus
-  its \`preroll\`. Type arrives from invisible at the start of its own
-  timeline: give the first clip a \`preroll\` at least as long as its
-  build if the first frame of the piece must already be composed.
-- Text over a picture: every text clip carries \`scrim: auto\`, a soft
-  plate sized to its block and darkened by what the picture under it
-  measured (bright, textured pictures get more, dark ones none), to a
-  \`contrast\` of 7. Put text clips on a higher layer than the picture
-  they sit on. Turn it off only on a plain ground.
-- Clearance: two text clips on screen together must have 48 px (2.5 per
-  cent of the height) between their text, or the composition is
-  refused with the pair named; move one with \`y\`.
-- Changing text (a count, a caption word) changes on whole frames and
-  is never blurred by averaging values; motion blur applies to
-  position, scale and opacity only.
-- Reading time: about 0.3 s plus 0.25 s a word in English and 0.3 s a
-  word in Arabic, plus 0.5 s when both languages share a frame
-  (end-cards.md has the arithmetic). Moving text must be at rest
-  before that time starts.
-- A photograph or footage wider than 9:16 is cropped; \`focusX\` and
-  \`focusY\` of the picture choose which part stays.
-
-## Fonts
-
-${fontsText()}
-
-## Easing names
-
-\`linear\`, \`standard\`, \`decelerate\`, \`accelerate\`, \`emphasised\`,
-\`emphasisedOut\`, \`expoOut\`, \`backOut\` (overshoot: playful only). The
-curves are those of easing-and-springs.md.
-
-## Rules the studio enforces, and rules it leaves to you
-
-- Arabic is built by word or line, never by letter, and is never
-  spaced; its direction is right to left and it enters from the
-  right.
-- A caption, counter or end card is refused when it cannot be at rest
-  or read in the clip's length.
-- The studio keeps text inside the safe zone and sizes it down to
-  fit; it does not choose what to say, which sizes make a hierarchy
-  (type-led-pieces.md), or whether the piece is good.
-- Every character must have a glyph in the fonts of its language,
-  or the composition is refused (no silent fallback font).
-- A scene needs real or generated picture material; there is no
-  component that draws a product or a scene.
-
-`;
-
-export interface Catalogue {
-  files: Record<string, string>;
-}
-
-/** Every generated file of the catalogue, by file name. */
+/** Every generated file of the skill, by file name inside its folder. */
 export function buildCatalogue(
-  list: readonly ComponentDef[] = COMPONENT_LIST,
+  families: readonly Family[] = FAMILIES,
 ): Record<string, string> {
-  const byFamily = new Map<string, ComponentDef[]>();
-  for (const d of list) {
-    const g = byFamily.get(d.meta.family) ?? [];
-    g.push(d);
-    byFamily.set(d.meta.family, g);
-  }
   const files: Record<string, string> = {};
-  const index: string[] = ['## Components', ''];
-  for (const [family, defs] of byFamily) {
-    index.push(`### ${FAMILY_TITLES[family] ?? family}`, '');
-    familyDocs(family, defs).forEach((ids, n) => {
-      const mine = defs.filter((d) => ids.includes(d.meta.id));
-      files[familyFile(family, n)] = familyDoc(family, mine,
+  const router: string[] = ['## Families', '',
+    wrap('Components, joins (transitions between two clips), camera '
+      + 'moves and finish steps, by family. Open the file of the family '
+      + 'you need.'), ''];
+  for (const f of families) {
+    const list = entries(f);
+    if (list.length === 0) continue;
+    router.push(`### ${f.title}`, '');
+    parts(list).forEach((part, n) => {
+      files[fileName(f.id, n)] = familyDoc(f.title, part,
         n ? ` (part ${n + 1})` : '');
-      for (const d of mine) {
-        index.push(wrap(d.meta.purpose, '  ',
-          `- [${d.meta.id}](${familyFile(family, n)}#${d.meta.id}):`));
+      for (const e of part) {
+        router.push(wrap(e.purpose, '  ',
+          `- [${e.id}](${fileName(f.id, n)}#${e.anchor}):`));
       }
     });
-    index.push('');
+    router.push('');
   }
-  files['studio-catalogue.md'] = `${INTRO}${index.join('\n')}`
+  files['SKILL.md'] = `${skillIntro(fontsText())}\n${router.join('\n')}`
     .replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
   return files;
 }

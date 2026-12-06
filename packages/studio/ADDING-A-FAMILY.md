@@ -1,55 +1,150 @@
-# Adding a family of components
+# Adding to a family
 
-For a worker who builds the next family (transitions, camera, finish,
-data, sound, more picture or brand). Read `src/components/headline.ts`
-and `tests/cases.ts` first: they are the pattern.
+For a worker who builds a family of effects: type in motion, joins,
+camera, picture, finish, graphics and data, brand. Read
+`src/components/headline.ts`, `src/families/type-in-motion/` and the
+three pattern kinds (`families/joins/dissolve.ts`,
+`families/camera/push.ts`, `families/finish/vignette.ts`) first.
 
 ## How the studio works, in one minute
 
 - A composition (`src/schema.ts`) is JSON: canvas, safe zone, fonts,
-  sources, tracks of clips, sound cues. `src/validate.ts` refuses it
-  with the clip, the property and what is allowed.
-- A component (`src/component.ts`) is `meta` + `props` + `render`.
-  `render(props, ctx)` returns plain nodes (`src/node.ts`) for one
-  frame. `ctx.frame` is local to the clip. It is a pure function: no
-  clock, no unseeded random, no network, no reading the DOM.
+  sources, tracks of clips (each track has a camera `depth` and may be
+  `fixed`), joins, camera moves, finish steps, sound cues.
+  `src/validate.ts` refuses it with the clip, the property and what is
+  allowed.
+- Four kinds of thing are built, each a pure function of its
+  properties and a frame number that may be fractional (motion blur
+  samples between frames):
+  - a **component** (`src/component.ts`): `render(props, ctx)` returns
+    plain nodes (`src/node.ts`) for one clip;
+  - a **join** (`src/join.ts`): a transition between two clips over a
+    window, `apply(props, progress, env)` returns a box effect for
+    each clip and optional nodes drawn above both;
+  - a **camera move** (`src/camera.ts`): `at(props, progress, env)`
+    returns a camera state; tracks are moved by their depth;
+  - a **finish step** (`src/finish.ts`): `apply(image, props, env)` on
+    the finished frame, in Node, in linear light.
 - The page (`src/runtime.ts`, bundled by esbuild in `src/page.ts`)
-  calls `render` for every clip alive at a frame, builds the elements
-  and waits for fonts and images. `src/renderer.ts` captures it with
-  Chromium; `src/render.ts` encodes with FFmpeg and mixes the sound.
-- `src/catalogue.ts` writes the pack files from `meta`, `props` and
-  the worked example. The example must itself validate.
+  builds the elements; `src/renderer.ts` captures with Chromium and runs
+  the finish chain; `src/render.ts` encodes with FFmpeg.
+- A **box effect** (`src/box.ts`) is data, `{ style?, filters? }`:
+  CSS on the clip's box (the `div` the page makes per clip) and SVG
+  filter primitives (`{ name, attrs }`) the page chains into one
+  filter. They combine in a fixed order: the camera, then the joins in
+  the order the composition lists them. `transform` strings are written
+  in that order, `opacity` multiplies, other keys take the last value.
+- `npm run gen` writes the generated skill `skills/studio-catalogue/`
+  from each kind's `meta`, `props` and worked example. The example must
+  itself validate.
 
-## Steps
+## Where each file goes
 
-1. Write `src/components/<name>.ts`. Declare properties with `p.*`
-   from `src/props.ts`: name, description, limits and default are
-   what the validator and the catalogue both read. Give every number a
-   `min` and `max`; unbounded numbers are how bad frames happen.
-2. Give `meta`: `id`, `family`, `purpose`, `notFor`, `languages`, and
-   one `example` (clip `from`/`to` and `props`). Add the family's
-   title to `FAMILY_TITLES` in `src/catalogue.ts`.
-3. Add refusals in `check(props, env)` for anything a writer can get
-   wrong that the limits cannot say (an animation longer than the clip,
-   Arabic used in a way that breaks it). Reasons are sentences naming
-   the property.
-4. Register it in `src/registry.ts`. A component not registered is not
-   in the catalogue.
-5. Add cases to `tests/cases.ts`, one per language and variant. The
-   rendered tests then prove, for each case: an element in every frame
-   of the clip; text inside the safe zone once at rest; measured
-   contrast of 4.5 or more behind the text; the same frame twice
-   byte-identical. Add unit tests in `tests/scene.test.ts` for the frame
-   mathematics (they need no browser) and refusals in
-   `tests/validate.test.ts`.
-6. Run `UPDATE_REFERENCES=1 pnpm --filter @payroll/marketing-studio
-   test` only if the test piece should change, look at the frames, and
-   commit the reference file. Then `npm run gen` and commit the
-   regenerated `skills/motion-design/studio-catalogue*.md`.
-7. A new family file also needs a link in the `motion-design`
-   `SKILL.md` router (the validator names it). The router is at its
-   150-line limit: shorten an entry to make room.
-8. `npm run check` and the rendered tests must pass.
+A family is a folder, `src/families/<id>/`, and nothing else:
+
+- `index.ts` exports `family`: `id`, `title`, `components`, `cases`,
+  `joins`, `moves`, `finishes` (lists; any may be empty). Import your
+  kinds there.
+- `cases.ts`: rendered cases of your components (see `Case` in
+  `src/family.ts`).
+- one file per component, join, move or finish kind, in the same
+  folder. Existing components stay in `src/components/`; new ones of a
+  family live in its folder.
+- tests in `tests/families/<id>/`.
+
+Never touch: `src/families/index.ts`, `src/registry.ts`,
+`src/runtime.ts`, `src/schema.ts`, `src/validate.ts`,
+`src/validate-scene.ts`, `src/scene.ts`, `src/scenefx.ts`,
+`src/renderer.ts`, another family's folder. If a kind needs something
+there, stop and report it to the lead.
+
+## Steps: a component
+
+1. Write `src/families/<id>/<name>.ts` with `defineComponent`. Declare
+   properties with `p.*` from `src/props.ts`: name, description,
+   limits and default are what the validator and the catalogue both
+   read. Give every number a `min` and `max`.
+2. Give `meta`: `id`, `family` (your folder id), `purpose`, `notFor`,
+   `languages`, one `example` (clip `from`/`to` and `props`).
+3. Add refusals in `check(props, env)` for anything the limits cannot
+   say. Reasons are sentences naming the property.
+4. List it in your `index.ts` (`components`) and add cases to
+   `cases.ts`, one per language and variant. `tests/rendered.test.ts`
+   then proves each: an element in every frame, text inside the safe
+   zone once at rest, contrast of 4.5 or more behind the text, the same
+   frame twice byte-identical. Unit tests of the frame mathematics go in
+   `tests/families/<id>/`; they need no browser.
+5. `tests/references/test-piece.json` must not change: run
+   `UPDATE_REFERENCES=1 pnpm --filter @payroll/marketing-studio test`
+   only if the test piece itself was meant to change, look at the
+   frames, and commit the file.
+6. `npm run gen` and commit the regenerated `skills/studio-catalogue/`.
+7. `npm run check` and the rendered tests must pass.
+
+## Steps: a join
+
+1. `defineJoin` from `src/join.ts`. `meta` has `id`, `family`,
+   `purpose`, `notFor` and `example` `{ at, frames, props }`.
+2. `apply(props, progress, env)` returns `{ out, in, over? }`:
+   `out` and `in` are box effects for the clip that leaves and the clip
+   that arrives; `over` is a list of nodes drawn above both for the
+   window (a flash, a matte). `progress` runs 0 to 1 across the window
+   (`at` to `at + frames - 1`) and may be fractional. Outside the window a
+   clip is held at progress 0 (the one that enters) or 1 (the one that
+   leaves), so an entering clip never shows early and a leaving one never
+   comes back.
+3. The window is validated for you: both clips must be alive across it,
+   and the refusal names the clip and the frames to add. Add `check` for
+   anything else.
+4. List it under `joins` in `index.ts`; tests go in
+   `tests/families/<id>/`: the mathematics (start, end, monotone,
+   smooth at fractional progress) and one rendered frame from the middle
+   of the window. Look at the frame before you report.
+
+## Steps: a camera move
+
+1. `defineMove` from `src/camera.ts`. `at(props, progress, env)`
+   returns `x`, `y` (pixels at depth 1), `zoom` (1 is none), `roll`
+   (degrees) and optionally `focus` and `aperture`. A move acts only
+   inside its own window; overlapping moves add `x`, `y` and `roll`,
+   multiply `zoom`, and take `focus` and `aperture` from the last
+   listed move that sets them. If the move should hold after it arrives,
+   build the hold into `at` (as `push` does with `travel`).
+2. For a clip on a track of depth `d` the page shifts by `-x/d, -y/d`,
+   scales by `1 + (zoom - 1)/d`, rolls, and blurs by
+   `aperture * |1/d - 1/focus|` pixels. A `fixed` track is never moved.
+   When it blurs, the box is overscanned by three blur radii a side,
+   because a filter draws in transparent pixels at the box's edge.
+3. A moved track shows its own edge when the shift is larger than the
+   picture's margin. Say so in the move's `check` where it can be told
+   from the properties, and write in `notFor` what it cannot cover.
+4. List it under `moves`; test the state at the start, at the end, at a
+   fractional progress and after the travel, and render one frame.
+
+## Steps: a finish kind
+
+1. `defineFinish` from `src/finish.ts`. `apply(image, props, env)`
+   gets a `FinishImage`: RGBA, linear light, floats 0 to 1, row by row.
+   It may change the image in place and return it; it keeps no state.
+   `env` holds the frame number, the canvas and a seed derived from the
+   step's id: noise comes from the seed and the frame number, never
+   from `Math.random` or a clock.
+2. Pure TypeScript, no GPU, no new dependency: the same numbers on every
+   machine. The chain is decoded once and encoded once per frame
+   (`src/pngcodec.ts`, `src/finishrun.ts`), about 0.2 s at 1080 by 1920
+   plus your own step, so keep a step to a few passes over the pixels.
+3. Test the mathematics on small flat or gradient images, and render a
+   frame: the step must show in `capture()` as it shows in the file.
+
+## SVG nodes
+
+A component may return nodes with `tag` `svg`, `g`, `path`, `rect`,
+`circle`, `line`, `defs`, `linearGradient`, `radialGradient`, `stop`,
+`mask` or `clipPath`, and an `attrs` record (`d`, `viewBox`, `fill`,
+`offset`, `stop-color`, `clip-path`). The page builds them in the SVG
+namespace; `style` and `children` work as for other nodes. Ids you use
+for gradients and masks (`url(#id)`) must be unique inside the frame:
+derive them from the clip id. `tests/svg-nodes.test.ts` is the pattern.
 
 ## Plugging in a canvas, SVG or WebGL drawing
 
@@ -63,10 +158,8 @@ clip does the same with `canvas.getContext('webgl')`: create the
 program inside `draw`, set the time uniform from the closed-over
 frame, draw, and let the context go. Seed any noise from the props.
 Keep scene-sized buffers modest (`size`) and blend with
-`mixBlendMode` (`screen`, `plus-lighter`, `multiply`). For SVG, build
-`div`/`span`/`img` nodes with `style`; raw SVG is not yet a node
-kind: add one in `node.ts` and `runtime.ts` (`build`) and test it
-as `glow` is tested in `tests/features.test.ts`.
+`mixBlendMode` (`screen`, `plus-lighter`, `multiply`). For SVG,
+return SVG nodes (below).
 
 ## Pictures with alpha, and capture settings
 

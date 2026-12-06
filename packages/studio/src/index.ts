@@ -12,3 +12,7 @@ export { buildCatalogue as marketingStudioCatalogue } from './catalogue';
 export { MARKETING_STUDIO_FONT_PAIR } from './fonts';
 export type { MarketingStudioRenderer } from './renderer';
 export type { ComponentDef as MarketingStudioComponent } from './component';
+export { JOINS as MARKETING_STUDIO_JOINS, MOVES as MARKETING_STUDIO_MOVES,
+  FINISHES as MARKETING_STUDIO_FINISHES } from './registry';
+export { FAMILIES as MARKETING_STUDIO_FAMILIES } from './families';
+export type { Family as MarketingStudioFamily } from './family';
