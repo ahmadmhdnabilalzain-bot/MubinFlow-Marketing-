@@ -72,21 +72,11 @@ const expire = (r: MarketingWorkerRun, l: Lease,
   outcome: "expired", code: "expired", tell: true,
   ...(giving ? { giving } : {}) });
 
-// engine: missing. The replies rule is the engine's, by what an action
-// does; until it applies to a reply or moderate under any class, the
-// worker refuses both while the client has not chosen the agents.
-const talks = (p: MarketingWorkerPayload) => p.op === "reply"
-  || p.op === "moderate";
-
 /** The payload as it is now: still the one released, not yet done. */
-async function reread(r: MarketingWorkerRun, l: Lease,
-  f: MarketingWorkerFacts) {
+async function reread(r: MarketingWorkerRun, l: Lease) {
   const a = l.action;
   const p = await marketingWorkerPayload(r.c.deps.store, a);
   if (!p.ok) return { end: await stop(r, l, p.code) };
-  if (talks(p.payload) && f.replies !== "agents") {
-    return { end: await stop(r, l, "replies-not-agents") };
-  }
   if (marketingWorkerAlready(p.payload)) {
     return { end: await marketingWorkerFinish(r.c, l, { outcome: "done",
       code: "already-done", attempts: Math.max(1, a.attempts) }) };
@@ -123,7 +113,7 @@ export async function carryOne(r: MarketingWorkerRun, l: Lease,
   const closed = shut(f, a);
   if (closed) return stop(r, l, closed);
   if (await late(r, a)) return expire(r, l);
-  const again = await reread(r, l, f);
+  const again = await reread(r, l);
   if (again.end) return again.end;
   const p = again.payload;
   const claim = await marketingWorkerClaim(r.c.deps, f, r.c.now, l,

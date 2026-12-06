@@ -16,8 +16,8 @@ describe("the trade licence", () => {
     const a = await read(r, "Medical clinic");
     expect(a).toMatchObject({ ok: true, verdict: "regulated",
       regulated: true, applied: true, tableVersion: 1 });
-    expect((await r.profile()).regulated)
-      .toEqual({ value: true, source: "licence-activity" });
+    expect((await r.profile()).regulated).toMatchObject({
+      value: true, verdict: "regulated", source: "licence-activity" });
   });
   it("answers not regulated for ordinary activities only", async () => {
     const r = await rig();
@@ -55,14 +55,31 @@ describe("the trade licence", () => {
     }
   });
   it("answers unsure, as regulated, with no table stored", async () => {
-    for (const table of [undefined, async () => null,
-      async () => { throw new Error("x"); }, async () => ({ version: 1 })]) {
-      const r = await rig({ table: table as any });
-      await r.setRegulated(false);
-      const a = await read(r, "Coffee");
-      expect(a).toMatchObject({ verdict: "unsure", regulated: true,
-        tableVersion: null });
-    }
+    const r = await rig({}, null);
+    await r.setRegulated(false);
+    const a = await read(r, "Coffee");
+    expect(a).toMatchObject({ verdict: "unsure", regulated: true,
+      tableVersion: null });
+    expect((await r.profile()).regulated).toMatchObject({
+      verdict: "unsure", value: true });
+  });
+  it("writes the whole answer, and what it replaced", async () => {
+    const r = await rig();
+    await r.setRegulated(false);
+    await read(r, "Medical clinic");
+    expect((await r.profile()).regulated).toMatchObject({
+      verdict: "regulated", source: "licence-activity", tableVersion: 1,
+      sectors: ["health"], earlier: "not-regulated" });
+    await read(r, "Coffee", { confirmSession: r.operator });
+    const g: any = (await r.profile()).regulated;
+    expect(g.verdict).toBe("not-regulated");
+    expect(g.confirmedBy.role).toBe("operator");
+  });
+  it("marks a prohibited client as unable to advertise", async () => {
+    const r = await rig();
+    await read(r, "Casino");
+    const { marketingMayAdvertise } = await import("@payroll/contract");
+    expect(marketingMayAdvertise(await r.profile())).toBe(false);
   });
   it("stops at prohibited, tells the operator once, holds the flag",
     async () => {

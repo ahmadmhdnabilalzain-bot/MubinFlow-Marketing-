@@ -1,4 +1,4 @@
-import { MarketingAgentId } from "@payroll/contract";
+import { MARKETING_ARABIC_REVIEWER, MarketingAgentId } from "@payroll/contract";
 import type { MarketingEnvelope } from "@payroll/contract";
 import { marketingCatalogueEntry, marketingLifecycleRow } from "./common";
 import { badDate, done, no, wrongStatus } from "./status-core";
@@ -22,7 +22,17 @@ export * from "./major";
 type Move<K extends MarketingMove["kind"]> = Extract<MarketingMove, {
   kind: K }>;
 
+/** Refuses a document the Arabic editor wrote when it carries Arabic. */
+function editorWrote(c: Ctx): Out | null {
+  return c.facts.carriesArabic === true
+    && c.env.author === MARKETING_ARABIC_REVIEWER
+    ? no("arabic-editor-is-author", "The Arabic editor wrote this "
+      + "document, so cannot be the one to review its Arabic.") : null;
+}
+
 function submit(c: Ctx, m: Move<"submit">): Out {
+  const mine = editorWrote(c);
+  if (mine) return mine;
   if (m.by !== c.entry.producer) {
     return no("wrong-actor", "Only the producer submits the document.");
   }
@@ -36,8 +46,11 @@ function submit(c: Ctx, m: Move<"submit">): Out {
 }
 
 function review(c: Ctx, m: Move<"review">): Out {
-  const reviewers: readonly string[] = c.entry.reviewers;
+  const reviewers: readonly string[] = c.facts.carriesArabic === true
+    ? [...c.entry.reviewers, MARKETING_ARABIC_REVIEWER] : c.entry.reviewers;
   if (c.env.status !== "in-review") return wrongStatus(c, "be reviewed");
+  const mine = editorWrote(c);
+  if (mine) return mine;
   if (!reviewers.includes(m.by)) {
     return no("not-reviewer", `${m.by} does not review this document.`);
   }
@@ -59,7 +72,7 @@ function decider(c: Ctx, by: MarketingAgentId): Out | null {
 }
 
 function signOff(c: Ctx, m: Move<"sign-off">): Out {
-  const bad = decider(c, m.by) ?? badDate(c, m.date);
+  const bad = decider(c, m.by) ?? editorWrote(c) ?? badDate(c, m.date);
   if (bad) return bad;
   const have = c.env.reviews.map((r) => r.by);
   if (!c.required.every((r) => have.includes(r as MarketingAgentId))) {
@@ -133,7 +146,9 @@ function invalidFacts(f: MarketingMoveFacts, reviewers: readonly string[]) {
   const asked = f.requiredReviewers ?? [];
   const wrong = !Array.isArray(asked)
     || asked.some((r) => !reviewers.includes(r));
-  return wrong || typeof f.today !== "string"
+  const flag = f.carriesArabic !== undefined
+    && typeof f.carriesArabic !== "boolean";
+  return wrong || flag || typeof f.today !== "string"
     || !/^\d{4}-\d{2}-\d{2}$/.test(f.today);
 }
 
@@ -171,7 +186,9 @@ function apply(
   if (problem !== null || invalidFacts(facts, entry.reviewers)) {
     return no("invalid-move", problem ?? "The facts are not valid.");
   }
-  const required = facts.requiredReviewers ?? entry.reviewers;
+  const own = facts.requiredReviewers ?? entry.reviewers;
+  const required = facts.carriesArabic === true
+    ? [...own, MARKETING_ARABIC_REVIEWER] : own;
   return dispatch({ env: envelope, entry, row, facts, required }, move);
 }
 

@@ -25,16 +25,9 @@ export type MarketingIntakeReader = (input: {
 }) => Promise<{ ok: true; text: string; truncated?: boolean }
   | { ok: false; reason: MarketingReaderReason }>;
 
-// ports: missing. The regulated-sector table has a contract record
-// but no collection holds it. This reads the latest table record the
-// operator keeps (any shape; the engine checks it), or null.
-/** Reads the latest regulated-sector table record. */
-export type MarketingIntakeTable = () => Promise<unknown>;
-
 /** What the factory is given besides the ports. */
 export type MarketingIntakeOptions = {
   reader: MarketingIntakeReader;
-  table?: MarketingIntakeTable;
   /** Most files kept for one client. Default 10. */
   maxFiles?: number;
   /** Most bytes in one file. Default 2 MiB. */
@@ -47,14 +40,12 @@ export type MarketingIntakeOptions = {
   maxJudgeChars?: number;
   /** Milliseconds the reader may take for one file. Default 30000. */
   readerTimeoutMs?: number;
-  /** Milliseconds the table read may take. Default 30000. */
+  /** Milliseconds reading the stored table may take. Default 30000. */
   tableTimeoutMs?: number;
 };
 
 /** The options with their defaults filled in. */
-export type MarketingIntakeSettings = Required<
-  Omit<MarketingIntakeOptions, "table">> & Pick<MarketingIntakeOptions,
-  "table">;
+export type MarketingIntakeSettings = Required<MarketingIntakeOptions>;
 
 /** Why a file was not kept; the client is shown the reason. */
 export type MarketingIntakeFileReason =

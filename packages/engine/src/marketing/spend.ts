@@ -1,7 +1,7 @@
 import { z } from "zod";
 import {
-  Id,
   MARKETING_PAYLOAD_OPERATION,
+  MarketingId,
   MarketingActionPayloadType,
   MarketingActionState,
   MarketingPeriod,
@@ -48,16 +48,16 @@ export function marketingMoneyFrom(fils: number): string {
 }
 
 const Campaign = z.looseObject({
-  id: Id,
+  id: MarketingId,
   total: Money,
   totalEnforced: z.boolean(),
   platform: z.string().optional(),
 });
 const Stored = z.looseObject({
-  id: Id,
+  id: MarketingId,
   amount: Money.optional(),
   state: MarketingActionState,
-  campaign: Id.optional(),
+  campaign: MarketingId.optional(),
   item: z.looseObject({ type: z.string(), id: z.string() }).optional(),
   payload: z.looseObject({ type: MarketingActionPayloadType }).optional(),
   platform: z.string().optional(),
@@ -75,7 +75,7 @@ const Judged = Stored.partial({ state: true });
 const Input = MarketingSpendFactsShape.extend({
   amount: Money.optional(),
   action: Judged.optional(),
-  self: Id.optional(),
+  self: MarketingId.optional(),
 }).refine((i) => (i.amount === undefined) !== (i.action === undefined),
 { message: "the amount or the action, not both" });
 

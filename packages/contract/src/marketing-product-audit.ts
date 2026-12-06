@@ -13,7 +13,7 @@ import {
 /** The kinds of move the trail records. */
 export const MarketingAuditKind = z.enum([
   "move", "release", "action", "charge", "link", "switch", "setting",
-  "secret",
+  "secret", "arabic-confirmation", "arabic-check",
 ]);
 export type MarketingAuditKind = z.infer<typeof MarketingAuditKind>;
 

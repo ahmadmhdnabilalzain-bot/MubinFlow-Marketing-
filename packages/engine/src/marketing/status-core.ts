@@ -15,6 +15,7 @@ export const MARKETING_STATUS_CODES = [
   "wrong-actor",
   "wrong-status",
   "no-signer",
+  "arabic-editor-is-author",
   "not-reviewer",
   "already-reviewed",
   "reviews-missing",
