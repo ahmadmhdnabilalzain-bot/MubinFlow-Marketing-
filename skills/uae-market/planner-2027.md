@@ -36,5 +36,10 @@ are estimates until announced [S7][S8][S9]; see
 - December: National Day 2 and 3 Dec [S1]; winter break from 13 Dec
   [S15].
 
+Sport, culture and community moments (Dubai Marathon 17 Jan, Easter
+28 Mar, Abu Dhabi Grand Prix 10 to 12 Dec, Haq Al Laila window) are in
+[the sport and culture calendar](calendar-sport-culture.md) [S80][S81]
+[S82][S83], with those still to confirm.
+
 Planning rule: lock fixed items; for every estimate, hold a flexible
 slot of three days either side [judgment].
