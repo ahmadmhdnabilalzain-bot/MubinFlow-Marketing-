@@ -1,13 +1,1 @@
-[
-  {
-    "path": "body.rights",
-    "example": "Stock and templates: Not applicable: none used.",
-    "fixture": null,
-    "why": {
-      "$lines": [
-        "the template lists each stock item and template as a row; it has",
-        "no line for a kind that is not used"
-      ]
-    }
-  }
-]
+[]

@@ -301,10 +301,9 @@
       }
     },
     "rights": {
-      "items": [
+      "photosDataAndOwnMaterial": [
         {
-          "kind": "image",
-          "item": "Reception photo",
+          "item": "reception photo",
           "source": "clinic shoot",
           "licenceType": "client-owned",
           "holder": "Sahaab Skin Clinic",
@@ -317,10 +316,14 @@
               ]
             }
           }
-        },
+        }
+      ],
+      "stockImages": {
+        "notApplicable": "none used"
+      },
+      "fonts": [
         {
-          "kind": "font",
-          "item": "Fonts Noto Kufi Arabic, IBM Plex Sans Arabic and Inter",
+          "item": "Noto Kufi Arabic, IBM Plex Sans Arabic and Inter",
           "source": "Google Fonts",
           "licenceType": "open licence",
           "holder": "open to all users",
@@ -329,6 +332,19 @@
           "proof": "the Google Fonts licence page"
         }
       ],
+      "iconsAndIllustrations": {
+        "notApplicable": {
+          "$lines": [
+            "the clinic logo is the only mark, supplied by the client"
+          ]
+        }
+      },
+      "musicAndFootage": {
+        "notApplicable": "still images only"
+      },
+      "templates": {
+        "notApplicable": "no template used"
+      },
       "aiOutput": {
         "notApplicable": "no AI imagery is used"
       }

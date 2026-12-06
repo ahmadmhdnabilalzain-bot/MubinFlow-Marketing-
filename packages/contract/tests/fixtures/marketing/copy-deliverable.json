@@ -42,16 +42,18 @@
         "owner": "account-manager"
       },
       {
-        "item": "Confirm call-first and the 2-hour window",
+        "item": "Confirm call-first, window, shoe covers",
         "owner": {
           "person": "Khalid, owner"
-        }
+        },
+        "due": "2026-12-13"
       },
       {
         "item": "Supply the 8-week same-day slot log",
         "owner": {
           "person": "Mariam, dispatcher"
-        }
+        },
+        "due": "2026-12-13"
       },
       {
         "item": "Choose the challenger test",
@@ -282,12 +284,7 @@
         },
         "variant": {
           "id": "dal_c0412",
-          "variable": {
-            "$lines": [
-              "control, which leads with the mechanism (call first,",
-              "window)"
-            ]
-          }
+          "variable": "control"
         }
       },
       {
@@ -404,19 +401,19 @@
         "approver": "Mariam, dispatcher"
       },
       {
-        "claim": "Calls You First",
+        "claim": "Call first",
         "type": "fact",
         "proofHeld": {
-          "notKnown": "needs document"
+          "notKnown": "Open items"
         },
         "status": "needs-document",
         "approver": "Khalid, owner"
       },
       {
-        "claim": "2-hour window",
+        "claim": "Window",
         "type": "fact",
         "proofHeld": {
-          "notKnown": "needs document"
+          "notKnown": "Open items"
         },
         "status": "needs-document",
         "approver": "Mariam, dispatcher"
@@ -450,10 +447,10 @@
         "approver": "Khalid, owner"
       },
       {
-        "claim": "Shoe covers each visit",
+        "claim": "Shoe covers",
         "type": "fact",
         "proofHeld": {
-          "notKnown": "needs document"
+          "notKnown": "Open items"
         },
         "status": "needs-document",
         "approver": "Khalid, owner"
