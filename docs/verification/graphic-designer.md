@@ -48,6 +48,12 @@ template carries the hand-off header and the two closing sections. Page
 weights point to the web-developer pack; sizes to platform-specs; dates
 to uae-market. `## Acting alone` has four columns.
 
+## Final round
+
+The template holds its whole structure in one fenced block and the four
+examples carry its headings in order. Banner sizes and weights point to
+the platform-specs pack; the `doc` file format is in the naming framework.
+
 ## Second pass
 
 All 63 researched sources are listed and cited. Four high-impact facts

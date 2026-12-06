@@ -1,86 +1,89 @@
+# Template: design-deliverable
+
+One per job. Fill every field. Where something does not apply write
+"Not applicable:" and why; where it is not yet known write "Not known:"
+and how it will be found. Examples follow this block heading for
+heading.
+
+```
 # Design deliverable (`design-deliverable`)
 
-- Client: <client>
-- Version: v<n>, <YYYY-MM-DD>
+- Client: client name
+- Version: v<n>, YYYY-MM-DD
 - Author: `graphic-designer`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
 - Built from: `creative-brief` v<n>, `creative-direction` v<n>,
-  `brand-guidelines` v<n>, `copy-deliverable` v<n>, `video-brief` v<n>
-  where used
-- Sign-off: `creative-director`, <date>
-- Client approval: <name and role>, <date>, <where the proof is>
+  `brand-guidelines` v<n> (all three required); `copy-deliverable` v<n>
+  (required when the asset carries copy); `video-brief` v<n> (required
+  when the asset is a video or a video cover); also `review-decision`,
+  `paid-media-plan`, `landing-page-spec`, `cro-audit`, `lifecycle-map`,
+  `content-calendar` where used
+- Sign-off: `creative-director`, YYYY-MM-DD
+- Client approval: name and role, YYYY-MM-DD, where the proof is
   (leave out when the client does not approve designs)
 
-One per job. Fill every field; write "none" rather than leave blank.
+## Summary
+- Job: one line, what is being made and where it will run.
+- Message and action: the one message and the one action, 20 words
+  or fewer.
+- Register: polished or creator-style, and the thumb-stop device, with
+  one line of reasoning each.
 
-## 1. Summary
-
-- The one message and the one action, in 20 words or fewer.
-- Register and thumb-stop device chosen and why (one line each).
-
-## 2. Assets
-
-One row per file:
+## Assets
+One row per file, as a Markdown table with columns: Asset id | File
+name | Media type | Ratio, size. Below it, one line each for:
 - Asset id: the id from the creative brief's deliverables table.
-- Creative id and file name (naming framework; measurement naming).
-- Media type: image, video, carousel or document.
-- Ratio and pixel size (or millimetres for print); placement.
-- Format, profile, weight in KB.
-- Language and variant tag.
-- Alt text (each language).
+- File name: per the naming framework (client code, creative id,
+  format, ratio, language, version).
+- Media type: one of image, carousel, video, thumbnail, layout, document.
+  A video gives its ratio (for example 9x16); a layout is a page or
+  email design with its breakpoints; a thumbnail is a video cover.
+- Ratio, size: ratio and pixel size (millimetres for print).
+- Format and weight: file type, colour profile, weight in KB.
+- Languages: each language shipped.
+- Alt text: one line per language for each public image.
 
-## 3. Variation matrix (leave out if no test)
+## Variation matrix
+- Hypothesis: "Changing X from A to B will raise Y because Z."
+- Variants: Markdown table, Creative id | Variable | Value, control first.
+- Metric: the number to read and who reads it.
 
-- Hypothesis line.
-- Control and each variant: creative id, the single variable, value.
-- Metric to read and who owns the reading.
-
-## 4. Design specification
-
-Enough for a renderer to rebuild the asset:
-- Canvas and grid: size, margins, columns, gutters.
-- Type: family, weight, size, line height, colour, per element.
-- Colour: hex values with token names; contrast pairs with ratios.
+## Design specification
+Enough for a renderer to rebuild the asset.
+- Canvas and grid: size, margins, columns, gutters in px.
+- Type: family, weight, size, line height, colour for each element.
+- Colour: hex values with token names; each text pair as
+  `#fg on #bg = n:1`.
 - Imagery: source, crop, treatment, edit log.
-- Spacing: key gaps in px.
-- Motion: frames, duration, easing, loop, end state.
-- Arabic notes: face, size ratio, numerals, mirrored items.
+- Spacing and motion: key gaps in px; frames, duration, easing, loop.
+- Arabic: face, size ratio to Latin, numerals used, what mirrors.
 
-## 5. Rights
+## Rights
+- Images, fonts, icons, music, templates: source, licence type, holder,
+  limits, date, proof, one row each.
+- AI output: tool, model, plan, date, prompt, settings, seed or
+  reference ids, edits, disclosure labels the posting owner applies;
+  Content Credentials kept (yes or no).
 
-Per image, font, icon, music, template and AI output: source, licence
-type, holder, limits, date, proof, Content Credentials kept (yes/no).
-For AI output also: tool, model, plan, date, prompt, settings, seed or
-reference ids, edits, and the disclosure labels the social or paid
-owner must apply.
+## Checks
+- Pre-handoff checklist: result with evidence.
+- Claims cleared: pointer to the claims log of the `copy-deliverable`;
+  any claim on the design not in that log.
+- Spec pages read: URL and date for each live spec used.
 
-## 6. Checks
-
-- Pre-handoff checklist result with evidence.
-- Claims cleared: point to the claims log of the `copy-deliverable`
-  this design is built from, and list any claim on the design that is
-  not in that log (there should be none).
-- Spec page read: URL and date of each live spec used.
-
-## 7. Changelog
-
-Version, change, requested by.
+## Changelog
+- One line per version: what changed, who asked.
 
 ## Open items
-
 | Item | Owner | Due |
 |------|-------|-----|
-
-Risks, unverified items, compliance flags and decisions still open go
-here, one row each.
+Risks, unverified items, compliance flags and decisions still open,
+one row each; owner is an agent id or a named role; due is a date.
 
 ## Hand-off
-
 | To | What they do next | By |
 |----|-------------------|----|
-
-One row per consumer: the Social Media Manager (scheduling and
-placement), PPC Specialist (ad upload), CRM Specialist (email
-build), Web Developer (build from specification); the file manifest
-location goes in the row.
+One row per consumer: `social-media-manager`, `ppc-specialist`,
+`crm-email-specialist`, `web-developer`; give the manifest location.
+```

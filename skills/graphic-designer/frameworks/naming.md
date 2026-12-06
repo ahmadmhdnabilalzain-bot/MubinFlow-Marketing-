@@ -20,7 +20,7 @@ pattern is:
   creative log; one id per concept, a new version number per edit, a
   new id only for a new idea. Ad names carry the same id, so a spend
   report joins to the file.
-- format: `img`, `vid`, `car`, `ugc`, `rsa`, `story`.
+- format: `img`, `vid`, `car`, `doc` (document), `ugc`, `rsa`, `story`.
 - ratio: `1x1`, `4x5`, `9x16`, `16x9`.
 - language: `en`, `ar`, `ur`, `hi`, `bi` (bilingual).
 - version: `v1`, `v2`.

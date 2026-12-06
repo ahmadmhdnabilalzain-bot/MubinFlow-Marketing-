@@ -13,25 +13,18 @@ A display or remarketing campaign needs banners in multiple sizes.
 `review-decision`, the ad network's current spec page (check before building),
 the size list from the ad owner.
 
-## Specifications to hold to (Google Ads, uploaded ads) [S61]
+## Specifications to hold to
 
-- Image ads (GIF, JPG, PNG): 150 KB maximum.
-- Animated GIF: 30 seconds or shorter; looping allowed but must stop
-  at 30 s; frame rate slower than 5 FPS.
-- HTML5: zipped, 600 KB or less, at most 40 files; external resources
-  only from Google fonts and Google-hosted libraries; include the
-  `ad.size` meta tag; account eligibility rules apply.
-- Responsive display ads: landscape 1.91:1 at 1200 x 628 (minimum
-  600 x 314), square 1200 x 1200 (minimum 300 x 300), each up to 5,120
-  KB; logos 1200 x 300 and 1200 x 1200 [S62].
-- IAB lightweight guidance: at most 10 file requests on initial load;
-  subload after the load event. Industry-body initial-load guidance by
-  size group, not the ad platform's cap: 50 KB for 320 x 50, 100 KB
-  for 728 x 90, 150 KB for 300 x 250, 160 x 600 and 970 x 90, 250 KB
-  for 300 x 600 and 970 x 250. Its fixed-size table lists 150 KB for
-  728 x 90, so use the stricter 100 KB [S63]. The ad platform's own
-  upload cap for image ads is 150 KB (see `platform-specs` display
-  banners); meet the stricter of the two.
+Sizes, weights, animation limits, responsive display image sizes and
+HTML5 rules are owned by the `platform-specs` pack: read its display
+banners file and its Google ads file at export, and link to them
+instead of copying numbers: [platform-specs](../../platform-specs/SKILL.md).
+Industry initial-load guidance (IAB) is a second, stricter cap in some
+size groups [S61] [S62] [S63]; where the two differ, meet the lower.
+
+Working rule [judgment]: aim for about a third below the cap, so a late
+change or a heavier fallback does not push a file over it.
+
 Networks change rules; read the live page before export and record
 its URL and the date read in the deliverable (step 1).
 
