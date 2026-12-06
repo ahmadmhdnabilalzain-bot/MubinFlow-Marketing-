@@ -1,3 +1,283 @@
 # Sources
 
-Every source used in this pack. Blocks follow the standard.
+Every source used in this pack, retrieved on the date shown.
+## S1
+- title: Understand how learning status works for bid strategies
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13020501
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: learning status lasts at most seven days; what triggers it
+## S2
+- title: Measure bid strategy performance and conversion volume
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7065882
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: at least 30 conversions advised in the measurement window
+## S3
+- title: Conversion delay and evaluating bid strategy changes
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17125145
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: wait one to two conversion cycles before judging
+## S4
+- title: Learning phase FAQ
+- publisher: TikTok For Business Help
+- url: https://ads.tiktok.com/help/article/learning-phase-faq
+- published: 2026-06
+- retrieved: 2026-12-06
+- tier: P
+- supports: volatility declines after about 25 results or 7 days
+## S5
+- title: Search engine optimisation starter guide
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: changes can take hours to several months to show
+## S6
+- title: How long does it take to rank
+- publisher: Ahrefs
+- url: https://ahrefs.com/blog/how-long-does-it-take-to-rank/
+- published: 2025-05-15
+- retrieved: 2026-12-06
+- tier: X
+- supports: share of new pages reaching the top ten within a year
+## S7
+- title: Send messages: customer service window
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 24-hour window, templates outside it, opt-in
+## S8
+- title: Schedule automatic report delivery
+- publisher: Google Cloud
+- url: https://docs.cloud.google.com/looker/docs/studio/schedule-automatic-report-delivery
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: scheduled email sends a PDF; frequency and quota limits
+## S9
+- title: Understand CRM objects
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/records/understand-objects
+- published: 2026-10-02
+- retrieved: 2026-12-06
+- tier: P
+- supports: contacts, companies, deals and tickets as standard objects
+## S10
+- title: Customise a health score in the customer success workspace
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/help-desk/customize-a-health-score-in-the-customer-success-workspace
+- published: 2026-06-15
+- retrieved: 2026-12-06
+- tier: P
+- supports: health scores from properties and events; plan needed
+## S11
+- title: Take notes for me in Google Meet
+- publisher: Google Meet Help
+- url: https://support.google.com/meet/answer/14754931
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: participants are told notes are taken; consent option
+## S12
+- title: The value of keeping the right customers
+- publisher: Harvard Business Review
+- url: https://hbr.org/2014/10/the-value-of-keeping-the-right-customers
+- published: 2014-10-29
+- retrieved: 2026-12-06
+- tier: S
+- supports: retention and profit rule of thumb, without a stated method
+## S13
+- title: Measuring your Net Promoter Score
+- publisher: Net Promoter System
+- url: https://www.netpromotersystem.com/about/measuring-your-net-promoter-score/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 0 to 10 scale, promoters 9 to 10, detractors 0 to 6
+## S14
+- title: Stop trying to delight your customers
+- publisher: Harvard Business Review
+- url: https://hbr.org/2010/07/stop-trying-to-delight-your-customers
+- published: 2010-07
+- retrieved: 2026-12-06
+- tier: P
+- supports: reducing customer effort builds loyalty more than delight
+## S15
+- title: Service recovery paradox: a meta-analysis
+- publisher: Journal of Service Research via University of Lisbon portal
+- url: https://researchportal.ulisboa.pt/en/publications/service-recovery-paradox-a-meta-analysis/
+- published: 2007-08
+- retrieved: 2026-12-06
+- tier: S
+- supports: satisfaction effect significant; repurchase effect not
+## S16
+- title: Principled negotiation: focus on interests to create value
+- publisher: Program on Negotiation, Harvard Law School
+- url: https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: principled negotiation steps
+## S17
+- title: Translate your BATNA to the current deal
+- publisher: Program on Negotiation, Harvard Law School
+- url: https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: definition of BATNA
+## S18
+- title: Pulse of the Profession 2018 media release
+- publisher: Project Management Institute
+- url: https://blog.westerndigital.com/wp-content/uploads/2022/10/pdf-post25167-Pulse-of-the-Profession-2018-Media-Release.pdf
+- published: 2018-02-15
+- retrieved: 2026-12-06
+- tier: S
+- supports: share of projects with scope creep and missed goals
+## S19
+- title: ANA and 4As agency-client tenure study
+- publisher: Association of National Advertisers
+- url: https://www.ana.net/content/show/id/pr-2025-04-tenure
+- published: 2025-04-30
+- retrieved: 2026-12-06
+- tier: P
+- supports: average relationship length; effect of mandatory reviews
+## S20
+- title: RAPID: a tool to clarify decision accountability
+- publisher: Bain and Company
+- url: https://www.bain.com/insights/rapid-tool-to-clarify-decision-accountability/
+- published: 2023-10-13
+- retrieved: 2026-12-06
+- tier: P
+- supports: decision roles in RAPID
+## S21
+- title: DACI: a decision-making framework
+- publisher: Atlassian
+- url: https://www.atlassian.com/blog/project-management/daci-method-for-better-project-decisions
+- published: 2020-10-29
+- retrieved: 2026-12-06
+- tier: X
+- supports: driver, approver, contributors and informed roles
+## S22
+- title: Removing the shadow of suspicion
+- publisher: Washington University in St. Louis
+- url: https://source.washu.edu/2004/09/removing-the-shadow-of-suspicion/
+- published: 2004-09-22
+- retrieved: 2026-12-06
+- tier: S
+- supports: apology and denial effects on trust by type of violation
+## S23
+- title: Page-led meetings
+- publisher: Atlassian
+- url: https://www.atlassian.com/blog/productivity/page-led-meetings
+- published: 2024-05-31
+- retrieved: 2026-12-06
+- tier: X
+- supports: internal experiment on pre-read meetings
+## S24
+- title: Working hours in the public sector
+- publisher: UAE Government portal
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/working-in-uae-government-sector/working-hours-in-the-public-sector
+- published: 2026-08-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: federal four-and-a-half-day working week
+## S25
+- title: Working hours in the private sector
+- publisher: UAE Government portal
+- url: https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/working-hours
+- published: 2026-08-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: daily and weekly limits; Ramadan two-hour reduction
+## S26
+- title: Reduction of working hours during Ramadan
+- publisher: Ministry of Human Resources and Emiratisation
+- url: https://mohre.gov.ae/en/media-center/news/12/2/2026/reduction-of-working-hours-for-private-sector-employees-by-two-hours-daily-during-the-holy-month-of
+- published: 2026-02-12
+- retrieved: 2026-12-06
+- tier: P
+- supports: annual notice of the two-hour reduction
+## S27
+- title: Ramadan, Eid al-Fitr and Eid al-Adha 2027 likely dates
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates
+- published: 2026-08-22
+- retrieved: 2026-12-06
+- tier: S
+- supports: provisional 2027 Islamic calendar dates
+## S28
+- title: Public holidays
+- publisher: UAE Government portal
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
+- published: 2026-10-29
+- retrieved: 2026-12-06
+- tier: P
+- supports: holiday list; Islamic holidays follow moon sighting
+## S29
+- title: Cheques FAQ under the Commercial Transactions Law
+- publisher: Central Bank of the UAE
+- url: https://www.centralbank.ae/media/nknfbci1/cheques-faq-commercial-transaction-law-en.pdf
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: cheque criminalisation changes; six-month presentation
+## S30
+- title: Executive Regulation of the VAT law, Cabinet Decision 52 of 2017
+- publisher: Ministry of Finance, UAE
+- url: https://mof.gov.ae/wp-content/uploads/2026/10/Cabinet-Decision-No.-52-of-2017-of-the-Executive-Regulation-of-Federal-Decree-Law-No-8-of-2017-and-its-amendments_En.pdf
+- published: 2026-10
+- retrieved: 2026-12-06
+- tier: P
+- supports: tax invoice particulars
+## S31
+- title: Federal Decree-Law 8 of 2017 on VAT, consolidated
+- publisher: Ministry of Finance, UAE
+- url: https://mof.gov.ae/wp-content/uploads/2025/12/Federal-Decree-Law-No.-8-of-2017-and-amendments-en-3.12.25.pdf
+- published: 2025-12-03
+- retrieved: 2026-12-06
+- tier: P
+- supports: tax invoice within 14 days of supply
+## S32
+- title: UAE phased implementation of e-invoicing from 1 January 2027
+- publisher: KPMG
+- url: https://kpmg.com/us/en/taxnewsflash/news/2026/07/tnf-uae-phased-implementation-of-e-invoicing-beginning-january-1-2027.html
+- published: 2026-07-22
+- retrieved: 2026-12-06
+- tier: S
+- supports: e-invoicing phases by revenue
+## S33
+- title: One region, multiple regimes: divergence in the GCC
+- publisher: Stephenson Harwood
+- url: https://www.stephensonharwood.com/insights/one-region-multiple-regimes-regulatory-divergence-in-gcc/
+- published: 2026-11-25
+- retrieved: 2026-12-06
+- tier: S
+- supports: status of the UAE data protection law
+## S34
+- title: Electronic transactions and trust services law
+- publisher: UAE Government portal
+- url: https://u.ae/en/about-the-uae/digital-uae/regulatory-framework/electronic-transactions-and-trust-services-law
+- published: 2026-10-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: legal recognition of electronic documents and signatures
+## S35
+- title: How to use approvals
+- publisher: Asana Help Center
+- url: https://help.asana.com/s/article/how-to-use-approvals
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: approval task outcomes and plan availability
