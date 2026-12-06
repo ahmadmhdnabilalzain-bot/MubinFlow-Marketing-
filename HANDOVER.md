@@ -42,14 +42,22 @@ started.
   release; one header for every hand-off document; one home for each
   kind of fact; break-even on contribution. Every check passes:
   `node tools/validate-pack.mjs --all`, `node tools/check-org.mjs`,
-  `node tools/check-lines.mjs`, 101 tool tests.
-- A final cross-pack check of the finished tree is running (three
-  read-only sub-sessions). Anything it finds goes back to the session
-  that built the pack.
+  `node tools/check-lines.mjs`, 209 tool tests.
+- A final cross-pack check of the finished tree found a last set of
+  small disagreements and one larger gap: worked examples that do not
+  follow their own templates. The standard (version 4) now makes a
+  template and its examples one contract, and the checker enforces
+  it. Each pack's writer is making its pack pass. Until those merges
+  land, `node tools/validate-pack.mjs --all` fails for the role packs
+  on the `frame` and `examples` checks: that is the to-do list, not a
+  regression.
 - Stage 2 (agents and workflow) is planned in
   `docs/superpowers/plans/2026-12-06-plan-2-agents-and-workflow.md`.
-  Unit A (foundation) is being built on `claude/s2-a-foundation` and
-  unit D (order and release data) on `claude/s2-d-order-release`.
+  Merged so far: unit A (the contract package, the shared frame, a
+  registry, three pilot schemas) and unit D (order of work in
+  `org/lifecycle/`, release rules in `org/release-policy/`). Running:
+  unit A2 (`docs/briefs/s2-a2-pattern-hardening.md`) on
+  `claude/s2-a-foundation`.
 - Not started: the runtime and its link to MubinFlow (stage 3),
   evaluation runs and an end-to-end dry run (stage 4).
 
@@ -104,9 +112,9 @@ See `docs/briefs/README.md` for the exact call and the kickoff message.
 
 ## Next step
 
-1. Act on the final cross-pack check, then mark stage 1 closed in plan
-   1 and the ledger.
-2. Stage 2: review and merge unit A, then start units B1 to B7 and C
-   from its pattern; merge unit D after deciding the rows where packs
-   disagree; then units E, F and G. Briefs go in `docs/briefs/` as
+1. Merge each pack's final round (`<pack>: final <sha>` from its
+   writer) once `node tools/validate-pack.mjs skills/<pack>` passes.
+2. Merge unit A2, then tighten the three pilot schemas to their
+   templates and start units B1 to B7 and C from the pattern; then
+   units E, F and G. Briefs go in `docs/briefs/` as
    `s2-<unit>-<name>.md`.
