@@ -6,11 +6,11 @@ Built 2026-12-06 on branch `claude/kb-industry-playbooks`.
 
 - `skills/industry-playbooks/`: router, 12 sector files, a file on
   choosing and adapting a playbook, a sector benchmarks file and
-  `sources.md` with 82 sources (23 primary, 39 secondary, 20
+  `sources.md` with 96 sources (31 primary, 40 secondary, 25
   practitioner or vendor).
 - `evals/industry-playbooks/questions.md` and `questions-2.md`: 54
   factual questions (30 and 24).
-- 16 files and 3,522 lines in the pack, with 163 `[judgment]` and 48
+- 16 files and 3,927 lines in the pack, with 185 `[judgment]` and 48
   `[unverified]` tags.
 - A second pass on 2026-12-06 rewrote the sector files to the depth
   standard in `docs/briefs/industry-playbooks.md`.

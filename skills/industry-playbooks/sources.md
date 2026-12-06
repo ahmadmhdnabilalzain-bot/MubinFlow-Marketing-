@@ -277,7 +277,6 @@ practitioner or vendor.
 - tier: S
 - supports: 80.7 per cent average occupancy; 154,264 rooms
 
-
 ## S31
 - title: Fundamentals every agent needs to know about off-plan deals
 - publisher: Property Finder Partner Hub
@@ -358,6 +357,15 @@ practitioner or vendor.
 - retrieved: 2026-12-06
 - tier: S
 - supports: SCA Decision 3 of 2017 promotion rule (2017 text; CMA succeeds SCA)
+
+## S40
+- title: Compare Insurance Quotes in UAE, 35+ Insurers
+- publisher: YallaCompare
+- url: https://www.yallacompare.com/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: comparison site claims 35+ insurers, CBUAE-regulated, AED 600 cover
 
 ## S71
 - title: Executive Council Resolution No. (2) of 2014 approving the Tourism
@@ -520,6 +528,60 @@ practitioner or vendor.
 - tier: X
 - supports: DET for Dubai, DCT for Abu Dhabi; permit cost range; vendor guide
 
+## S88
+- title: UAE residents choose bundle staycations in Ras Al Khaimah for Eid
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/ras-al-khaimah-hotels-high-occupancy-eid-al-adha-2026-staycation
+- published: 2026-05-23
+- retrieved: 2026-12-06
+- tier: S
+- supports: RAK resident demand at Eid; package prices; RAKTDA
+
+## S89
+- title: Ras Al Khaimah FY 2025 visitor arrivals and guest nights infographic
+- publisher: Ras Al Khaimah Tourism Development Authority
+- url: https://raktda.com/wp-content/uploads/2026/01/FY-2025-INFOGRAPHIC.pdf
+- published: 2026-01
+- retrieved: 2026-12-06
+- tier: P
+- supports: RAK 2025 occupancy, ADR, RevPAR, arrivals and stay (STR data)
+
+## S90
+- title: Dubai event permits during Ramadan 2026: DET guide
+- publisher: Ticmint
+- url: https://ticmint.com/blog/dtcm/det/dubai-event-permits-during-ramadan-2026-det-instructions-all-you-need-to-know
+- published: 2026-03-20
+- retrieved: 2026-12-06
+- tier: X
+- supports: vendor summary of DET Ramadan 2026 event categories; fee claim
+
+## S91
+- title: Events allowed during Ramadan in Dubai
+- publisher: Platinumlist for Business
+- url: https://platinumlist.net/for-organisers/guide/events-allowed-during-ramadan-in-dubai/
+- published: 2023-03-16
+- retrieved: 2026-12-06
+- tier: X
+- supports: vendor summary of an older DTCM Ramadan circular; dated
+
+## S92
+- title: Ticketmaster United Arab Emirates
+- publisher: Ticketmaster
+- url: https://www.ticketmaster.ae
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: ticketing platform listing UAE events; no fees on page
+
+## S93
+- title: Booking.com Partner Hub
+- publisher: Booking.com
+- url: https://partner.booking.com/en-gb
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: partner page; lists services; shows no commission rate
+
 ## S111
 - title: How does pricing work for Tabby?
 - publisher: Tabby (merchant help)
@@ -638,6 +700,17 @@ practitioner or vendor.
 - tier: X
 - supports: Dubizzle and Facebook Marketplace hold most private-seller stock;
   Dubizzle sets no inspection requirement or price floor
+
+## S123
+- title: Technical manual: managing delivery services through electronic
+  platforms and smart applications
+- publisher: Roads and Transport Authority, Dubai
+- url: https://rta.ae/links/licensing/delivery-services-manual-en.pdf
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: delivery permit needs a trade licence or initial approval;
+  activities include furniture delivery; no removals category named
 
 ## S151
 - title: Dubai Fitness Challenge 2025 concludes with over 3 million participants
@@ -763,77 +836,6 @@ practitioner or vendor.
 - published: 2025-02-28
 - retrieved: 2026-12-06
 - tier: X
-- supports: UAE agency CPC by industry; own UAE campaigns; sample not stated
-
-## S40
-- title: Compare Insurance Quotes in UAE, 35+ Insurers
-- publisher: YallaCompare
-- url: https://www.yallacompare.com/
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: X
-- supports: comparison site claims 35+ insurers, CBUAE-regulated, AED 600 cover
-## S88
-- title: UAE residents choose bundle staycations in Ras Al Khaimah for Eid
-- publisher: Khaleej Times
-- url: https://www.khaleejtimes.com/uae/ras-al-khaimah-hotels-high-occupancy-eid-al-adha-2026-staycation
-- published: 2026-05-23
-- retrieved: 2026-12-06
-- tier: S
-- supports: RAK resident demand at Eid; package prices; RAKTDA
-
-## S89
-- title: Ras Al Khaimah FY 2025 visitor arrivals and guest nights infographic
-- publisher: Ras Al Khaimah Tourism Development Authority
-- url: https://raktda.com/wp-content/uploads/2026/01/FY-2025-INFOGRAPHIC.pdf
-- published: 2026-01
-- retrieved: 2026-12-06
-- tier: P
-- supports: RAK 2025 occupancy, ADR, RevPAR, arrivals and stay (STR data)
-
-## S90
-- title: Dubai event permits during Ramadan 2026: DET guide
-- publisher: Ticmint
-- url: https://ticmint.com/blog/dtcm/det/dubai-event-permits-during-ramadan-2026-det-instructions-all-you-need-to-know
-- published: 2026-03-20
-- retrieved: 2026-12-06
-- tier: X
-- supports: vendor summary of DET Ramadan 2026 event categories; fee claim
-
-## S91
-- title: Events allowed during Ramadan in Dubai
-- publisher: Platinumlist for Business
-- url: https://platinumlist.net/for-organisers/guide/events-allowed-during-ramadan-in-dubai/
-- published: 2023-03-16
-- retrieved: 2026-12-06
-- tier: X
-- supports: vendor summary of an older DTCM Ramadan circular; dated
-
-## S92
-- title: Ticketmaster United Arab Emirates
-- publisher: Ticketmaster
-- url: https://www.ticketmaster.ae
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: X
-- supports: ticketing platform listing UAE events; no fees on page
-
-## S93
-- title: Booking.com Partner Hub
-- publisher: Booking.com
-- url: https://partner.booking.com/en-gb
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: partner page; lists services; shows no commission rate
-## S123
-- title: Technical manual: managing delivery services through electronic platforms and smart applications
-- publisher: Roads and Transport Authority, Dubai
-- url: https://rta.ae/links/licensing/delivery-services-manual-en.pdf
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: delivery permit needs a trade licence or initial approval; activities include furniture delivery; no removals category named
 - supports: UAE agency CPC by industry; sample not stated; date = last change
 
 ## S165
