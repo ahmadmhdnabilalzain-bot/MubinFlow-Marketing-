@@ -9,7 +9,8 @@ feeds are in [product feeds](product-feeds.md).
    first words stable across store, feed and marketplace so the same
    product is recognised. Feed titles may hold up to 150 characters.
    [S9]
-2. **Price and offer**: price with VAT included and clearly shown;
+2. **Price and offer**: final payable price clearly shown (price display rule in
+   [compliance](../compliance/SKILL.md)); 
    instalment price if pay later is on; the saving as a number.
 3. **Images**: main image on a clean background, then in-use, scale,
    detail and pack shots. Marketplaces and Google require the main

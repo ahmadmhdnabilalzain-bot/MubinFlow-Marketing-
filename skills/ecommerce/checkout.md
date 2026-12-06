@@ -18,7 +18,7 @@ checkout. Payment options are in [payments](payments.md).
 ## Build standard
 
 1. **Guest checkout** with an optional account after purchase.
-2. **Show total cost early**: delivery, VAT-inclusive total, any COD
+2. **Show total cost early**: delivery, the final payable total, any COD
    fee, before the last step.
 3. **Address entry without postcodes**: the UAE does not use postcodes;
    forms should make postcode optional and ask for emirate and area,

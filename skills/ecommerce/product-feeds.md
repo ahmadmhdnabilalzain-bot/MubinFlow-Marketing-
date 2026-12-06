@@ -1,7 +1,9 @@
 # Product feeds for shopping ads and catalogues
 
-Verified: 2026-12-06 against Google Merchant Center. Re-check the
-specification page before a client audit; Google changes limits.
+Verified: 2026-12-06 against Google Merchant Center. Sizes and
+limits have their home in [platform-specs](../platform-specs/SKILL.md);
+the feed limits below come from Google's specification page and yield
+to that pack if it differs. Re-check the page before a client audit.
 
 ## Required and strongly advised attributes
 

@@ -7,7 +7,11 @@ Rimal Roastery numbers: AED 138 average order, 58 per cent margin.
 
 - VAT is 5 per cent; a business registers when taxable supplies and
   imports exceed AED 375,000 in a year, and may register voluntarily
-  from AED 187,500. [S14] Show consumer prices inclusive of VAT.
+  from AED 187,500. [S14] Price display: the law as read does not set
+  VAT-inclusive or exclusive display; the agency rule is to show the
+  final payable price prominently, and "excl. VAT" for business buyers
+  (see the price display section of the consumer-protection file in
+  [compliance](../compliance/SKILL.md)). [judgment]
 - Compute margin on the ex-VAT price: a AED 105 tag is AED 100 net.
 - Price points: end in 5 or 9 for impulse lines; round numbers for
   premium gifts. [judgment]

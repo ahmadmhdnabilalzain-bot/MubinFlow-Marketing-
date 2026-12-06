@@ -47,11 +47,10 @@ request; get the client's own rate card before modelling.
   packaging + handling + the ad cost already spent + stock risk.
   For perishables such as roasted coffee the stock is lost.
 - Worked case: 1,000 orders a month at AED 138 gives 280 COD orders and
-  about 39 refusals. Assumed costs: AED 28 shipping each way, AED 10
-  handling, AED 15 of wasted ad spend and AED 57.96 of lost coffee
-  (42 per cent product cost). A refusal costs AED 138.96, so refusals
-  cost about AED 5,450 a month (39.2 refusals); without the lost
-  stock it is AED 81 each, about AED 3,170.
+  about 39 refusals. Costs per the fixture file: AED 28 delivery each
+  way, AED 10 handling, AED 15 of wasted ad spend and AED 57.96 of lost
+  coffee. A refusal costs AED 138.96, so refusals cost about AED 5,450
+  a month (39.2 refusals).
 - Levers, in order: confirm COD orders by WhatsApp before dispatch;
   add a small COD fee or a prepaid discount; limit COD by basket value
   or new customers; require phone verification; move to pay later or
