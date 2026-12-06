@@ -44,5 +44,6 @@ deferred until those packs merge.
 - Marketplace ranking signals, other GCC countries' customs rules,
   festival registration rules and social catalogue requirements are
   tagged `[unverified]` or `[judgment]` where not confirmed on a page.
-- Three-week return period under UAE Decree-Law 14 of 2023 is tagged [unverified]: it rests on a
+- Three-week return period under UAE Decree-Law 14 of 2023 is tagged
+  [unverified]: it rests on a
   secondary source; the official text was not reachable.

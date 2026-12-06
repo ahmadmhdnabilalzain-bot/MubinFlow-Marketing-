@@ -2,7 +2,8 @@
 
 ## What was built
 
-The role pack `skills/project-manager/`: a router, eleven playbooks (including the dashboard), ten
+The role pack `skills/project-manager/`: a router, eleven playbooks (including
+the dashboard), ten
 frameworks, three templates (`project-plan`, `status-report`, `task-log`), three
 worked examples (Daleel Home Care, Rimal Roastery, Sahaab Skin
 Clinic), three checklists, UAE scheduling notes, a tools file and 17

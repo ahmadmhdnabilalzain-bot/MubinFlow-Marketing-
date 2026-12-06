@@ -10,7 +10,7 @@ Built 2026-12-06 on branch `claude/kb-industry-playbooks`.
   practitioner or vendor).
 - `evals/industry-playbooks/questions.md` and `questions-2.md`: 54
   factual questions (30 and 24).
-- 16 files and 3,927 lines in the pack, with 185 `[judgment]` and 48
+- 16 files and 3,929 lines in the pack, with 185 `[judgment]` and 48
   `[unverified]` tags.
 - A second pass on 2026-12-06 rewrote the sector files to the depth
   standard in `docs/briefs/industry-playbooks.md`.
