@@ -159,3 +159,11 @@ Twenty sub-sessions each started several research helpers and the
 account returned HTTP 429 within three minutes. Sub-sessions now do
 their research themselves, a few requests at a time, and wait out a
 429 instead of stopping. The standard says so.
+
+### 3l. No line limit on a pack's source list (2026-12-06)
+
+The 300-line limit also bound `sources.md`, where a source takes eight
+lines, so packs could list only 37 sources. Sub-sessions cut verified
+sources and marked their facts unverified. The limit no longer applies
+to `sources.md`; every sub-session was told to restore what it cut.
+The 300-line rule stands for every other file.

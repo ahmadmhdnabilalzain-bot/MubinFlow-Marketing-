@@ -50,8 +50,10 @@ export function checkFiles(ctx) {
   return ctx.entries.flatMap((e) => entryProblems(ctx, e));
 }
 
+// sources.md is a register, not reading matter: it has no line limit.
 export function checkLength(ctx) {
   return ctx.md.flatMap((f) => {
+    if (f.rel === 'sources.md') return [];
     const max = f.rel === 'SKILL.md' ? 150 : 300;
     return tooLong('length', ctx.show(f.rel), f.lines, max);
   });

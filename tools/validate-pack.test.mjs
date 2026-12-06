@@ -78,6 +78,12 @@ test('length: a 301-line file fails', () => {
   assertFails(out, 'length', 'tools.md:301');
 });
 
+test('length: sources.md has no line limit', () => {
+  const { out } = withBreak(ROLE, (k) =>
+    append(k, 'skills/role-pack/sources.md', '\n'.repeat(400)));
+  assert.equal(out.status, 0, out.stdout);
+});
+
 test('length: SKILL.md over 150 lines fails', () => {
   const { out } = withBreak(ROLE, (k) =>
     append(k, 'skills/role-pack/SKILL.md', 'More.\n'.repeat(150)));

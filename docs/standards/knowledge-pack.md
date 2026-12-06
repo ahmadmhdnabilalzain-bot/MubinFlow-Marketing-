@@ -36,7 +36,8 @@ A pack is an Agent Skill: the directory `skills/<pack-id>/` with
   third person: what the pack covers and when an agent should load it).
   Write `description: >-` and wrap the text on the lines below it.
 - Every file is Markdown, UTF-8, at most 300 lines (`SKILL.md` at most
-  150). Split by job or topic when a file would run longer.
+  150; `sources.md` has no limit). Split by job or topic when a file
+  would run longer.
 - Every line is at most 80 characters: prose, lists, tables and code
   alike. The one exception is a `- url:` line in `sources.md`. When a
   table will not fit in 80 characters, write a list. Length is counted
@@ -168,7 +169,8 @@ or API capability, a date.
 `tier` is `P` (primary), `S` (reputable secondary) or `X` (practitioner
 or vendor material). `published` is `YYYY`, `YYYY-MM`, `YYYY-MM-DD` or
 `n.d.` when the page shows no date. `supports` names the claims the
-source backs. Every source is cited at least once in the pack.
+source backs. Every source is cited at least once in the pack. List
+every source you verified: never drop one to save space.
 
 ## 6. Content rules
 
