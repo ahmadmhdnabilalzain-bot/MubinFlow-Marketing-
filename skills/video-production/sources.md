@@ -233,3 +233,111 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: captions, subtitles, descriptions, transcripts
+
+## S27
+- title: Change the camera's video recording settings on iPhone
+- publisher: Apple Support, iPhone User Guide
+- url: https://support.apple.com/guide/iphone/change-video-recording-settings-iphc1827d32f/ios
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Auto FPS 24 in low light; white balance lock; slo-mo rates
+
+## S28
+- title: Record a video with your iPhone camera
+- publisher: Apple Support, iPhone User Guide
+- url: https://support.apple.com/guide/iphone/record-a-video-iph61f49e4bb/ios
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: frame rates 24, 25, 30, 60 or 120 by model; HD, 4K and PAL formats
+
+## S29
+- title: Get started creating YouTube Shorts
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/10059070
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Shorts up to 3 minutes long; vertical upload
+
+## S30
+- title: Explore the searches that are Trending now
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/3076011?hl=en
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: Trending now: 100+ countries; 4 hour to 7 day windows
+
+## S31
+- title: FAQ about Google Trends data
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365533?hl=en-GB
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: relative popularity scaled 0 to 100; not a scientific poll
+
+## S32
+- title: How to use Trends
+- publisher: TikTok for Business, Creative Center help
+- url: https://ads.tiktok.com/help/article/how-to-use-trends?lang=en
+- published: 2026-07
+- retrieved: 2026-12-06
+- tier: P
+- supports: hashtag trends by industry; trendline, regional popularity
+
+## S33
+- title: About the Meta Ad Library
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2405092116183307
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: active ads searchable; creative and start date; no spend
+
+## S34
+- title: Working in Studio: Key and Fill Lighting 101
+- publisher: Adorama Learning Center
+- url: https://www.adorama.com/alc/working-in-studio-key-fill-lighting-101
+- published: 2018-01-18
+- retrieved: 2026-12-06
+- tier: S
+- supports: key to fill ratio 1:2 and 1:4; soft source muted highlights
+
+## S35
+- title: 180 Degree Shutter Rule: Shutter Speed for Video Explained
+- publisher: theCamera.School
+- url: https://thecamera.school/learn/hubs/cameras/180-degree-shutter-rule
+- published: 2026-11-16
+- retrieved: 2026-12-06
+- tier: X
+- supports: shutter about double frame rate: 1/50 at 24p, 1/125 at 60p
+
+## S36
+- title: Flicker-Free Video Tutorial
+- publisher: RED Digital Cinema, RED 101
+- url: https://www.red.com/red-101/flicker-free-video-tutorial
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 50 Hz mains gives 100 light pulses a second; shutter angle
+
+## S37
+- title: Customize the Main camera lens on iPhone
+- publisher: Apple Support, iPhone User Guide
+- url: https://support.apple.com/guide/iphone/customize-the-main-camera-lens-iph72395b28f/ios
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: main lens 24 mm default; 28 and 35 mm secondary lenses
+
+## S38
+- title: iPhone 17 Pro - Tech Specs
+- publisher: Apple Support
+- url: https://support.apple.com/en-us/125090
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: ultra wide 13 mm; main 24 mm; 2x telephoto 48 mm

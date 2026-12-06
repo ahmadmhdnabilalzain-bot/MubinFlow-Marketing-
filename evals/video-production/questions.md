@@ -207,4 +207,3 @@ Name the licence of FFmpeg and the caution for shipping it.
 Expected answer: LGPL 2.1 or later; optional parts under GPL make the whole
 build GPL if used. [S18]
 File: `programmatic-video.md`
-

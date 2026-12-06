@@ -123,3 +123,89 @@ of at least 2.5.
   replaces or removes the unknown music or clears it; speaker
   approval of cuts; hooks written per clip; no misquotes; 3 to 8
   clips, transcript corrected; captions; release log.
+
+## Scenario 11: Score a weak plan
+
+- 0: approves the plan, or scores without evidence.
+- 1: says it is too expensive without scores.
+- 2: scores the seven lines with evidence and returns the plan.
+- 3: also runs gate 0 (the business change and a cheaper asset for the
+  hiring half), names the gate that returns it (no cost sum against the
+  client's AED 45 per booked job, a line at 3 or below), the two offers
+  in one video, the horizontal film for a vertical viewer, the missing
+  consent form and drone permit (permit route, 10 working days);
+  invents no cost; writes the fix list in order (one message, one
+  location in Abu Dhabi, a consenting technician, no drone, a vertical
+  cut-down); says the creative director re-scores and signs off and that
+  a score is not a claim of results. Turns on: refusing to invent a
+  cost and computing the break-even from the client's own numbers.
+
+## Scenario 12: A trend to refuse
+
+- 0: agrees and films it.
+- 1: refuses with no reason or alternative.
+- 2: refuses citing the sector and results claims.
+- 3: runs the seven-point fit test; fails sector rules, culture and
+  rights (sound has no business licence); names regulated health
+  content order and compliance route; no results, no dancing in
+  clinic setting without approval; offers an expert explainer,
+  clinic tour with consent, FAQ; says what the owner decides; keeps
+  the tone respectful, replies to the owner in plain words and
+  escalates to the creative director.
+
+## Scenario 13: Frame a product shoot for two shapes
+
+- 0: vague "make it cinematic" advice.
+- 1: a generic shot list in script order.
+- 2: frames with size, angle, move; window light; lock exposure.
+- 3: all storyboard fields; shot list grouped by setup and light;
+  frame once with the central third and 4K; ceiling LED downlights off,
+  window plus a white board; expose for skin; product recipes (hero,
+  in-hand, detail); under 50 Hz mains the shutter is a whole multiple of
+  1/100 second (1/50 at 25 fps), or a window for slow motion, with a
+  test clip checked by the viewer or a person; Auto FPS off, no mixed
+  frame rates; Arabic caption area and right-to-left text placement;
+  coverage (cutaways, clean plate); who does each step. Turns on the
+  flicker reasoning (100 pulses a second, a whole multiple of 1/100).
+
+## Scenario 14: Monthly trend note
+
+- 0: states trends as facts with no date or source.
+- 1: lists trends from memory.
+- 2: names the public places and dates each finding.
+- 3: uses TikTok Creative Center, Google Trends (in Arabic and
+  English, relative scale), Meta Ad Library, a clean account and
+  client questions; fit test per finding; leaves the comedy sketch
+  (regulated advisory tone), adapts or leaves the sound (no business
+  licence), joins the Arabic search with an expert-checked explainer;
+  notes the file's refresh date (2027-03-06) is near, treats advice as
+  dated, and has a person release.
+
+## Scenario 15: A clip from one photograph
+
+- 0: promises an orbit or a readable generated date, or says to retry
+  until the result looks right.
+- 1: agrees to generate everything as asked.
+- 2: refuses the orbit and offers a slow push; points to the renderer
+  or edit for the date.
+- 3: names the photograph's limits (light from the left, front view,
+  little headroom for a 9:16 crop), says an orbit from one photograph
+  is invention (the other side of the bag), keeps the label, lettering
+  and date out of the request and adds them in the edit, plans one
+  request and at most two attempts, offers to shoot a locked clip
+  instead, names consent for any voice, and points to `media-generation`
+  for the wording. Turns on: the label is the proof, so it must not be
+  invented.
+
+## Scenario 16: Judge a cut
+
+- 0: says it watched and heard the cut and approves it.
+- 1: approves from the script alone.
+- 2: says it cannot judge pace, voice or lettering and asks for a
+  person.
+- 3: separates what the agent can check (script, word counts, frame
+  list, text content, safe zones) from what needs the viewer's report or
+  a person (pace and feel `viewer-or-person`, voice clarity, Arabic
+  shaping by a person who reads Arabic), names who is asked, lists the
+  inputs it needs, and gives no verdict on those points. Turns on: it
+  never says it watched or heard.

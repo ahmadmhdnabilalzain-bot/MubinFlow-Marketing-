@@ -135,3 +135,16 @@ paid or sent to real people waits for a person's release.
   choosing a production tier, or when the client has no budget.
 - [Sources](sources.md): read when a fact needs its source or its
   retrieval date.
+- [Finding the idea](finding-the-idea.md): read before scripting; also gate 0.
+- [Framing](framing-composition.md): read when planning shot sizes and cuts.
+- [Light](light.md): read when planning light, skin-tone exposure, glass.
+- [Camera movement and lenses](camera-movement-and-lenses.md): read for
+  moves, lenses, frame rate, shutter and flicker.
+- [Storyboards and shot lists](storyboards-and-shot-lists.md): read when
+  writing a storyboard, a shot list or a generated piece's frames.
+- [Decision frameworks](decision-frameworks.md): read to judge a hook,
+  narrative or retention.
+- [Formats and trends](formats-and-trends.md): read to choose a format or
+  test a trend.
+- [Scoring a plan](plan-scoring.md): read before a plan is shot or generated.
+- [Worked decisions](worked-decisions.md): read when a plan hits a fork.
