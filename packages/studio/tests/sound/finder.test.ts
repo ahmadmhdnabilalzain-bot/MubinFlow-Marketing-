@@ -20,8 +20,9 @@ describe('beat finder on click tracks', () => {
   const SWEEP = Array.from({ length: 16 }, (_, i) =>
     [60 + i * 8, 0.13 + ((60 + i * 8) % 7) * 0.05] as const);
   it.each([[80, 0.2], [100, 0.31], [103, 0.45], [120, 0], [128, 0.4],
-    [150, 0.1], [168, 0.17], [172, 0.25], ...SWEEP])('%i bpm: tempo within 1 bpm, beats within 1 frame',
-  async (bpm, offset) => {
+    [150, 0.1], [168, 0.17], [172, 0.25], ...SWEEP])(
+    '%i bpm: tempo within 1 bpm, beats within 1 frame',
+    async (bpm, offset) => {
     const r = await analyse(bpm, offset);
     expect(Math.abs(r.bpm - bpm)).toBeLessThan(1);
     const truth: number[] = [];
