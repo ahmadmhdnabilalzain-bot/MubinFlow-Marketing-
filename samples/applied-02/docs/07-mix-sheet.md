@@ -27,10 +27,10 @@ from frame 446 to the end.
 | Cue | Frame | Event | Sound | Length (f) | Level vs bed (dB) | Layer |
 |---|---|---|---|---|---|---|
 | A1 | 75 | stamp lands | two-note crack: E5 659 Hz then B5 988 Hz, 70 ms apart, triangle, attack 1 ms, plus a 120 ms noise burst | 9 | +3 to +6 | accent |
-| A2 to A5 | 150, 168, 186, 204 | day 2 to 5 | 1200, 1350, 1500, 1650 Hz tick, 120 ms | 4 | +3 to +6 | accent |
+| A2 to A5 | 126, 150, 171, 193 | day 2 to 5 | 1200, 1350, 1500, 1650 Hz tick, 120 ms | 4 | +3 to +6 | accent |
 | A6 | 228 | bag lands | 90 Hz thump with a short noise tick | 9 | +3 to +6 | accent |
-| A7 | 300 | lockup | E6 1319 Hz and B6 1976 Hz bell, 1.4 s | 42 | +3 to +6 | accent |
-| R1 to R4 | 75, 150, 225, 300 | cuts | filtered noise rise, 0.25 s, ends on the cut | 8 | n/a | accent |
+| A7 | 315 | lockup | E6 1319 Hz and B6 1976 Hz bell, 1.4 s | 42 | +3 to +6 | accent |
+| R1 to R4 | 75, 150, 225, 315 | cuts | filtered noise rise, 0.25 s, ends on the cut | 8 | n/a | accent |
 | M1 | 83 to 155 | roasting crackle | 90 noise ticks, 12 ms | 72 | -12 | ambience |
 | M2 | 0 to 449 | room tone | low-passed noise | 450 | -18 | ambience |
 

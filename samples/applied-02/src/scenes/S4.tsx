@@ -8,7 +8,7 @@ import { BottomScrim, Defs, Motes, Scene } from '../draw/Shared';
 
 // The door: the bag arrives on the step, the cup steams beside it.
 export const S4: React.FC<{ f: number }> = ({ f }) => {
-  const push = mix(1, 1.05, f / 75);
+  const push = mix(1, 1.05, f / 90);
   const drop = 1 - prog(f, 3, 14, EASE.enter);
   const sh = 1 - drop;
   return (

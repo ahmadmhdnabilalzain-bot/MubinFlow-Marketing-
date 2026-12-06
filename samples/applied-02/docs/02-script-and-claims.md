@@ -8,13 +8,21 @@ message in one language each (the same cut, different cards).
 | Id | Frames | English | Arabic |
 |---|---|---|---|
 | T01 hook | 0-75 | Roasted / this week. | محمّصة / هذا الأسبوع |
-| T02 day label | 75-225 | Day | اليوم |
-| T03 numerals | 75-225 | 1, 2, 3, 4, 5 | 1, 2, 3, 4, 5 |
+| T02 day label | 78-225 | Day | اليوم |
+| T03 numerals | 77-225 | 1 (f77), 2 (f126), 3 (f150), 4 (f171), 5 (f193) | same digits |
 | T04 place | 93-150 | Roasted in Al Quoz. | محمّصة في القوز. |
-| T05 promise | 231-300 | At your door / in five days. | على بابك / خلال خمسة أيام. |
-| T06 lockup | 300-450 | RIMAL ROASTERY with the logotype رمال | the same lockup |
-| T07 action | 306-450 | rimalroastery.example | rimalroastery.example |
-| T08 terms | 312-450 | Five days counted from roasting. UAE-wide. | خمسة أيام من التحميص. التوصيل لكل الإمارات. |
+| T05 promise | 231-315 | At your door / in five days. | على بابك / خلال خمسة أيام. |
+| T06 lockup | 315-450 | RIMAL ROASTERY with the logotype رمال | the same lockup |
+| T07 address | 321-450 | rimalroastery.example | rimalroastery.example |
+| T09 action | 317-450 | Order this / week's roast | اطلب قهوة الأسبوع |
+| T08 terms | 324-450 | Five days counted from roasting. UAE-wide. | خمسة أيام من التحميص. التوصيل لكل الإمارات. |
+
+Round 2: T09 is new. English "Order this week's roast" (the lead's wording).
+Arabic "اطلب قهوة الأسبوع" is written here as the copywriter to the brand
+sheet's register: the masculine singular imperative the sheet gives for
+buttons, the plain noun "قهوة" (never "كوفي"), no Latin letters, no slash
+form. I avoided "محمّصة" here because it also means "a roastery" and an
+imperative with it would be ambiguous. Checked in 11.
 
 Notes: Western digits throughout (Arabic brand sheet, "Numbers and
 formats"). The bag label shows the lockup in both files because it is the
@@ -76,11 +84,31 @@ cut or exit. Numbers in `out/measurements.json`; summary:
 | T01 | 3 / 3 | 1.05 / 1.20 | 2.5 |
 | T04 | 4 / 3 | 1.30 / 1.20 | 1.6 |
 | T05 | 6 / 5 | 1.80 / 1.80 | 1.9 to 2.1 (rest f246-264 to f300) |
-| T08 + T07 + T06 card | 9 / 11 | 0.8 + 2.55 = 3.35 / 0.8 + 3.6 = 4.4 | 4.5 (f300-450) |
+| T09 + T07 + T08 (card) | 4+1+6 = 11 / 3+1+7 = 11 | 0.8 + 3.05 = 3.85 / 0.8 + 3.6 = 4.4 | 4.5 (f315-450) |
 | numerals | 1 glyph | 0.55 | 0.6 per digit |
 
-End card: 150 frames = 33.3 per cent of the piece, under the 35 per
-cent limit (`end-cards.md`); needed (Arabic) 4.4 s = 132 frames; available 150.
+End card (round 2): the action line adds words, so the card was
+re-worked by `end-cards.md`. W counts the words a viewer reads: action,
+address, terms. The lockup is a mark that is on screen from card frame 0
+and was already seen on the pack in every scene, so it is counted as a
+mark, not as words (if it were counted as words, the Arabic card would
+hold 14 words, need 0.8 + 0.3 + 0.3 x 14 = 5.3 s = 159 frames, 35.3 per
+cent: over the 35 per cent limit; this is flagged for the lead).
+
+| | English | Arabic |
+|---|---|---|
+| Words (action + address + terms) | 4 + 1 + 6 = 11 | 3 + 1 + 7 = 11 |
+| R = 0.3 + per-word x W | 0.3 + 0.25 x 11 = 3.05 s | 0.3 + 0.3 x 11 = 3.6 s |
+| needed = 0.8 settle + R | 3.85 s = 116 frames | 4.4 s = 132 frames |
+
+Both files share one cut, so the card takes the longer: 132 frames, plus
+3 frames (0.1 s) so the last line is not cut by the file end: **135
+frames, 30.0 per cent of the piece** (was 150, 33.3 per cent). The pack
+gives no other margin for a single-language card (its 0.5 s belongs to the
+bilingual hold). Every element is at rest by card frame 21 (limit 24).
+The 15 frames saved go to the door scene: scene 4 is now 90 frames (3.0 s)
+instead of 75. Its line "At your door in five days." is at rest from
+frame 246 and holds 69 frames (2.3 s) against 1.8 s needed.
 
 ## Claims log (`copywriter/checklists/claims-and-policy.md`)
 
@@ -91,6 +119,7 @@ cent limit (`end-cards.md`); needed (Arabic) 4.4 s = 132 frames; available 150.
 | C3 | Five days counted from roasting. | Fixtures (roast-to-door); counting basis assumed for the sample | Layla | open | assumed; client to confirm |
 | C4 | UAE-wide. | Fixtures: delivering across the UAE | Layla | as above | held for the client |
 | C5 | Roasted in Al Quoz. | Fixtures: roaster in Al Quoz, Dubai | Layla | as above | held for the client |
+| C7 | Order this week's roast. / اطلب قهوة الأسبوع | the call to action to the same roast as the hook (C1); no price or offer | Layla | open | held for the client |
 | C6 | Day 1 to Day 5 counting | The same five-day rule shown as a dial; no figure beyond five | Layla | as above | held for the client |
 
 No price, discount, "free", ranking, superlative, review, health claim or

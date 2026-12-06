@@ -46,3 +46,22 @@ throwaway script that is not kept; its rows and numbers are in the file.
 The decision log of the final run: before and after numbers for the three
 weakest lines are in `docs/12-scorecard.md`. Documents in `docs/` are tables
 and may exceed 80 columns; source files do not.
+
+## What only a person or a viewer model can do (read before the scorecard)
+
+The scorecard in `docs/12-scorecard.md` is the maker's and **is not a pass**.
+Two things cannot be done by this code and are open:
+
+1. **Hear the sound.** The sound was designed and measured in code (level,
+   peaks, cue timing) but nobody or no model has listened to it. A viewer's
+   report or a person must confirm it sounds right and that nothing grates,
+   and a person must give the final listen before any paid use. Until then
+   the audio area is `not scored`.
+2. **Confirm the Arabic lettering.** A person who reads Arabic must confirm,
+   on the rendered frames, that the letters join, the shadda and the full
+   stop sit right, the digit order is right, and the lines read naturally to
+   a Gulf reader, including the new action line. Until then every Arabic
+   row is `person to confirm`.
+
+Also open for a person: the client's packshot and files to replace the drawn
+stand-ins, and the compliance sign-off on the claims log.

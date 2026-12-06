@@ -15,10 +15,10 @@ SCENES = [
 # Declared holds (frames, inclusive start, exclusive end) with ambient motion.
 HOLDS = [
     ("S1 hook", 12, 75),
-    ("S2 day 1", 20, 75),
-    ("S3 day 5", 195, 225),
-    ("S4 door", 240, 300),
-    ("S5 card", 326, 450),
+    ("S2 day 2", 131, 150),
+    ("S3 days 3 to 5", 200, 225),
+    ("S4 door", 250, 315),
+    ("S5 card", 340, 450),
 ]
 SAMPLE = [
     0,
@@ -31,12 +31,12 @@ SAMPLE = [
     187,
     224,
     225,
-    262,
-    299,
-    300,
-    375,
+    270,
+    314,
+    315,
+    340,
+    380,
     449,
-    321,
 ]
 
 

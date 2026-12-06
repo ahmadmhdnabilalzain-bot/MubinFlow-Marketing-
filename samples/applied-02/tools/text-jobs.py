@@ -8,13 +8,16 @@ E = [  # id, frame (a frame where it is at rest), languages
     ("num1", 100),
     ("loc", 130),
     ("day", 190),
-    ("num4", 200),
-    ("num5", 215),
+    ("num2", 140),
+    ("num3", 160),
+    ("num4", 185),
+    ("num5", 210),
     ("door", 280),
     ("logoAr", 440),
     ("logoEn", 440),
     ("pill", 440),
     ("pilltext", 440),
+    ("action", 440),
     ("terms", 440),
 ]
 jobs = []

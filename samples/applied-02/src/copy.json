@@ -1,20 +1,45 @@
 {
   "en": {
     "dir": "ltr",
-    "hook": ["Roasted", "this week."],
+    "hook": [
+      "Roasted",
+      "this week."
+    ],
     "day": "Day",
     "loc": "Roasted in Al Quoz.",
-    "door": ["At your door", "in five days."],
-    "terms": ["Five days counted from roasting.", "UAE-wide."],
-    "link": "rimalroastery.example"
+    "door": [
+      "At your door",
+      "in five days."
+    ],
+    "terms": [
+      "Five days counted from roasting.",
+      "UAE-wide."
+    ],
+    "link": "rimalroastery.example",
+    "action": [
+      "Order this",
+      "week's roast"
+    ]
   },
   "ar": {
     "dir": "rtl",
-    "hook": ["محمّصة", "هذا الأسبوع"],
+    "hook": [
+      "محمّصة",
+      "هذا الأسبوع"
+    ],
     "day": "اليوم",
     "loc": "محمّصة في القوز.",
-    "door": ["على بابك", "خلال خمسة أيام."],
-    "terms": ["خمسة أيام من التحميص.", "التوصيل لكل الإمارات."],
-    "link": "rimalroastery.example"
+    "door": [
+      "على بابك",
+      "خلال خمسة أيام."
+    ],
+    "terms": [
+      "خمسة أيام من التحميص.",
+      "التوصيل لكل الإمارات."
+    ],
+    "link": "rimalroastery.example",
+    "action": [
+      "اطلب قهوة الأسبوع"
+    ]
   }
 }

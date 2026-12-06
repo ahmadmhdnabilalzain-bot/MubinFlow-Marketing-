@@ -26,6 +26,9 @@ export type TB = {
   pitch?: number;
   hide?: boolean;
   ls?: number;
+  inLen?: number;
+  outLen?: number;
+  rise?: number;
   id?: string;
   x0?: number;
   x1?: number;
@@ -63,12 +66,14 @@ const Line: React.FC<
 > = (p) => {
   const ar = p.lang === 'ar';
   const a = p.inF + (p.stagger ?? 6) * p.i;
-  const pin = prog(p.f, a, a + 9, EASE.enter);
+  const pin = prog(p.f, a, a + (p.inLen ?? 9), EASE.enter);
   const pout =
-    p.outF === undefined ? 0 : prog(p.f, p.outF, p.outF + 6, EASE.exit);
+    p.outF === undefined
+      ? 0
+      : prog(p.f, p.outF, p.outF + (p.outLen ?? 6), EASE.exit);
   const hidden = useHidden(p.id);
   const vis = hidden ? 0 : Math.min(1, pin * 1.6) * (1 - pout);
-  const dy = (1 - pin) * p.pitch * 0.95 - pout * 14;
+  const dy = (1 - pin) * p.pitch * (p.rise ?? 0.95) - pout * 14;
   const dx = (1 - pin) * 40 * (ar ? 1 : -1);
   return (
     <div

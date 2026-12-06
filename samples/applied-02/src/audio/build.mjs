@@ -94,7 +94,7 @@ function accents() {
     4.5,
     'accent',
   );
-  [150, 168, 186, 204].forEach((f, i) => {
+  [126, 150, 171, 193].forEach((f, i) => {
     note(o, f / FPS, 1200 + i * 150, 0.12, 0.72, 'sine', 0.002, 22);
     cue(
       `A${2 + i}`,
@@ -109,14 +109,14 @@ function accents() {
   note(o, 228 / FPS, 90, 0.3, 0.7, 'sine', 0.003, 14);
   noiseBurst(o, 228 / FPS, 0.06, 0.2, r, 70);
   cue('A6', 228, 'bag lands on the step', '90 Hz thump', 9, 4, 'accent');
-  note(o, 300 / FPS, 1318.5, 1.4, 0.24, 'sine', 0.002, 3.2);
-  note(o, 300 / FPS, 1975.5, 1.2, 0.16, 'sine', 0.002, 3.8);
-  cue('A7', 300, 'lockup chime', 'E6 1319 Hz + B6 1976 Hz', 42, 3.5, 'accent');
+  note(o, 315 / FPS, 1318.5, 1.4, 0.24, 'sine', 0.002, 3.2);
+  note(o, 315 / FPS, 1975.5, 1.2, 0.16, 'sine', 0.002, 3.8);
+  cue('A7', 315, 'lockup chime', 'E6 1319 Hz + B6 1976 Hz', 42, 3.5, 'accent');
   [
     [75, 'cut to day 1'],
     [150, 'cut to day 2'],
     [225, 'cut to door'],
-    [300, 'cut to card'],
+    [315, 'cut to card'],
   ].forEach(([f, e], i) => {
     riser(o, f / FPS, 0.25, 0.22, r);
     cue(

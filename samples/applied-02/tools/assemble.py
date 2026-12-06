@@ -153,7 +153,7 @@ for lang in ("en", "ar"):
         picture=dict(
             frames=fr,
             cuts_found=pic["cuts_found"],
-            cuts_spec=[75, 150, 225, 300],
+            cuts_spec=[75, 150, 225, 315],
             holds=pic["holds"],
             flash=pic["flash"],
             d_median=round(float(np.median(pic["d_series"])), 5),

@@ -7,7 +7,7 @@ import { HideCtx, Lang, TextBlock } from './Text';
 import { Grain, Vignette } from './draw/Shared';
 import { S1 } from './scenes/S1';
 import { S2 } from './scenes/S2';
-import { S3, dayOf } from './scenes/S3';
+import { S3 } from './scenes/S3';
 import { S4 } from './scenes/S4';
 import { S5 } from './scenes/S5';
 
@@ -107,6 +107,16 @@ const Texts: React.FC<{ f: number; lang: Lang; hide: boolean }> = ({
   );
 };
 
+// Numeral schedule (global frames): [digit, frame the change starts].
+// A change takes 4 frames; each digit is whole for at least 17 frames.
+const NUMS: [number, number][] = [
+  [1, 77],
+  [2, 126],
+  [3, 150],
+  [4, 171],
+  [5, 193],
+];
+
 const Days: React.FC<{ f: number; lang: Lang; hide: boolean }> = ({
   f,
   lang,
@@ -117,12 +127,7 @@ const Days: React.FC<{ f: number; lang: Lang; hide: boolean }> = ({
   const s3 = f >= SC.s3[0] && f < SC.s3[1];
   if (!s2 && !s3) return null;
   const col = s2 ? C.cream : C.black;
-  const lab = s2 ? C.cream : C.black;
-  const t0 = s2 ? SC.s2[0] + 3 : SC.s3[0] - 30;
-  const dayLocal = f - SC.s3[0];
-  const n = s2 ? 1 : dayOf(dayLocal);
-  const start = s2 ? SC.s2[0] + 3 : SC.s3[0] + (n - 2) * 18;
-  const out = s2 || n === 5 ? undefined : start + 18;
+  const scene = s2 ? SC.s2 : SC.s3;
   return (
     <>
       <TextBlock
@@ -132,27 +137,38 @@ const Days: React.FC<{ f: number; lang: Lang; hide: boolean }> = ({
         id="day"
         lines={[c.day]}
         size={T.dayLabel}
-        color={lab}
-        y={528}
-        inF={t0}
-        x0={190}
-        x1={890}
-      />
-      <TextBlock
-        lang="en"
-        f={f}
-        hide={hide}
-        id={`num${n}`}
-        lines={[String(n)]}
-        size={T.numeral}
         color={col}
-        y={640}
-        inF={n === 2 ? SC.s3[0] - 30 : start}
-        outF={out}
+        y={528}
+        inF={s2 ? SC.s2[0] + 3 : SC.s3[0] - 30}
         x0={190}
         x1={890}
-        pitch={1.1}
       />
+      {NUMS.map(([d, t], i) => {
+        const next = NUMS[i + 1]?.[1];
+        const inScene = t < scene[1] && (next === undefined || next > scene[0]);
+        if (!inScene) return null;
+        return (
+          <TextBlock
+            key={d}
+            lang="en"
+            f={f}
+            hide={hide}
+            id={`num${d}`}
+            lines={[String(d)]}
+            size={T.numeral}
+            color={col}
+            y={640}
+            inF={t <= scene[0] ? scene[0] - 30 : t}
+            outF={next !== undefined && next < scene[1] ? next : undefined}
+            inLen={4}
+            outLen={2}
+            rise={0.5}
+            x0={190}
+            x1={890}
+            pitch={1.1}
+          />
+        );
+      })}
     </>
   );
 };
@@ -172,9 +188,9 @@ const Card: React.FC<{ f: number; lang: Lang; hide: boolean }> = ({
         lang="ar"
         id="logoAr"
         lines={['رمال']}
-        size={170}
+        size={150}
         color={C.cream}
-        y={520}
+        y={436}
         inF={s - 30}
         pitch={1.1}
       />
@@ -186,10 +202,20 @@ const Card: React.FC<{ f: number; lang: Lang; hide: boolean }> = ({
         lines={['RIMAL ROASTERY']}
         size={T.wordmark}
         color={C.cream}
-        y={742}
+        y={636}
         inF={s - 30}
         ls={9}
         pitch={1.2}
+      />
+      <TextBlock
+        {...base}
+        id="action"
+        lines={c.action}
+        size={T.action}
+        color={C.cream}
+        y={742}
+        inF={s + 2}
+        stagger={6}
       />
       <TextBlock
         lang="en"
@@ -199,7 +225,7 @@ const Card: React.FC<{ f: number; lang: Lang; hide: boolean }> = ({
         lines={[c.link]}
         size={T.pill}
         color={C.black}
-        y={993}
+        y={1002}
         inF={s + 6}
         pitch={1.1}
         x0={140}
@@ -212,8 +238,8 @@ const Card: React.FC<{ f: number; lang: Lang; hide: boolean }> = ({
         lines={c.terms}
         size={T.terms}
         color={C.cream}
-        y={1118}
-        inF={s + 12}
+        y={1124}
+        inF={s + 9}
         weight={400}
         pitch={1.32}
         stagger={3}

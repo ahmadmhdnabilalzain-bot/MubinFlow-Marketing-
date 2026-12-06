@@ -59,3 +59,38 @@ numbers 1, 2, 3, 4 and 5 stay held for a person where marked in 10.
 - A first piece fails as a picture by eye; this one is only measured by
   number, so whether it now reads as a leading agency's work is for the
   viewer's report and the creative director. The agent does not claim it.
+
+## Round 2 (the lead's four findings)
+
+Round 1 scored line 4 at 8 and line 12 at 8 on measures that did not look at
+the day counter or the end card's lower third. The lead's frames showed
+both wrong. Corrected "before round 2" values: line 4 = 5 (digits absent
+or half drawn in a third of frames; test written, fails), line 11 = 6 (the
+skyline crossed the ring), line 12 = 6 (card a third of the piece, lower third
+beans only, address without a verb).
+
+| Line | Before round 2 (corrected) | After |
+|---|---|---|
+| 4 Legibility and reading time | 5 | 8: every digit whole 19 to 46 frames (need 17), changes 3 frames (limit 4), contrast min 4.65 |
+| 11 Composition and richness | 6 | 7: no background shape crosses the ring (0 of 11), tone bins 9 or more, ink balance still misses on S2, S3, S5 |
+| 12 First frame, product, end card | 6 | 8: action in words above the address, terms clear of the beans, card 135 f (30.0 %), pouch in the lower third, lockup width 66.9 % |
+
+| Area | Before round 2 (corrected) | After |
+|---|---|---|
+| 1 Objective | 7.6 | 8.0 |
+| 3 Story and script | 7.4 | 8.4 |
+| 4 Visual quality | 7.7 | 8.0 |
+| Other scored areas (2, 5, 7, 9, 10) | 45.6 | 45.6 |
+| **Total of the scored 80** | **68.3** | **70.0** |
+
+Audio (6) and factual accuracy (8) remain `not scored`; the piece does not
+pass. The new Arabic action line and the new claim C7 are added to the claims
+log and the Arabic review and stay `person to confirm` and `held for the
+client`.
+
+Ink balance (finding 4): after the three fixes it still misses 0.40 to 0.55 on
+S2 (0.62 to 0.66), S3 (0.33) and S5 (0.61 to 0.63). Rule followed: floor to
+the bottom edge with a filled lower third (vertical-composition, "floor" and
+"empty-band test") over the ink-weighted centre, because the empty-band rule
+is a pass and the balance rule is a judgment, and removing the beans would
+re-empty the lower third. Not chased.

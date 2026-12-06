@@ -28,14 +28,15 @@ export const SC = {
   s1: [0, 75],
   s2: [75, 150],
   s3: [150, 225],
-  s4: [225, 300],
-  s5: [300, 450],
+  s4: [225, 315],
+  s5: [315, 450],
 } as const;
 
 // Type sizes in px (share of the 1920 px height in the comment).
 export const T = {
   hook: 136, // 7.1%
   numeral: 268, // 14.0%
+  action: 88, // 4.6%
   hero: 110, // 5.7%
   dayLabel: 96, // 5.0%
   support: 65, // 3.4%

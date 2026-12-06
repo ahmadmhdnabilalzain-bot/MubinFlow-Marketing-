@@ -30,32 +30,35 @@ E10 78-87   numeral 1 y        +line>0        ease.enter
 E11 93-102  loc       y        +line>0        ease.enter
 E12 75-149  ground    scale    100>104.5 %    linear
 E13 79-125  beans     y        gravity        0.9 px per frame squared
-E14 150     ring,Day,2 cut in  composed at the first frame of the scene
-E15 150-204 van       x        110>970 px     ease.move (mirrored in ar)
-E16 168-177 numeral 3 y        +line>0        ease.enter   (E17 out 168-174)
-E17 168-174 numeral 2 y        0>-14 px       ease.exit
-E18 186-195 numeral 4 y        +line>0        ease.enter   (out 186-192)
-E19 204-213 numeral 5 y        +line>0        ease.enter   (out 204-210)
-E20 168,186,204  dots 3,4,5  fill  on         step, with the tick
+E14 150     ring,Day,3 cut in  composed at the first frame of the scene
+E15 150-193 van       x        540>970 px     ease.move (mirrored in ar)
+E16 126-130 numeral 2 y,opac   +0.5 line>0    ease.enter (4 f); 1 out 126-128
+E17 171-175 numeral 4 y,opac   +0.5 line>0    ease.enter (4 f); 3 out 171-173
+E18 193-197 numeral 5 y,opac   +0.5 line>0    ease.enter (4 f); 4 out 193-195
+E19 77-81   numeral 1 y,opac   +0.5 line>0    ease.enter (4 f)
+E20 126,171,193  dots 2,4,5  fill  0>1        linear 4 f, with the tick
 E21 150-224 ground    scale    100>104 %      linear
 E22 228-239 bag       y        -760>0 px      ease.enter
 E23 231-240 door l1   y,x,opac +line,+-40>0   ease.enter
 E24 237-246 door l2   y,x,opac +line,+-40>0   ease.enter
-E25 225-299 ground    scale    100>105 %      linear
-E26 225-299 steam     path     sine, seeded   continuous
-E27 300     lockup    cut in   composed at card frame 0
-E28 300-336 dots      fill     0>5            linear (the 1.2 s reveal)
-E29 300-449 ring      dots rot 0.5 deg a frame linear
-E30 306-315 pill      y,opac   +24>0 px, 0>1  ease.enter
-E31 312-321 terms l1  y,x,opac +line,+-40>0   ease.enter
-E32 315-324 terms l2  y,x,opac +line,+-40>0   ease.enter
-E33 300-449 ground    scale    100>103.5 %    linear (text and pill still)
+E25 225-314 ground    scale    100>105 %      linear
+E26 225-314 steam     path     sine, seeded   continuous
+E27 315     lockup    cut in   composed at card frame 0
+E28 315-351 dots      fill     0>5            linear (the 1.2 s reveal)
+E29 315-449 ring      dots rot 0.5 deg a frame linear
+E30 321-330 pill      y,opac   +24>0 px, 0>1  ease.enter
+E30b 330-339 pill     label    rise           ease.enter
+E31 317-326 action l1 y,x,opac +line,+-40>0   ease.enter
+E31b 323-332 action l2 y,x,opac +line,+-40>0  ease.enter (en only)
+E32 324-333 terms l1  y,x,opac +line,+-40>0   ease.enter
+E32b 327-336 terms l2 y,x,opac +line,+-40>0   ease.enter
+E33 315-449 ground    scale    100>103.5 %    linear (text and pill still)
 E34 0-449   grain     seed     every 2nd frame, 4.5 % overlay
 ```
 
-Cuts at 75, 150, 225, 300 (hard, with the sound hit). Beats: B1 0-75 lead
+Cuts at 75, 150, 225, 315 (hard, with the sound hit). Beats: B1 0-75 lead
 the bag and hook; B2 75-150 lead the stamp; B3 150-225 lead the numeral;
-B4 225-300 lead the promise; B5 300-450 lead the lockup, then the action.
+B4 225-315 lead the promise; B5 315-450 lead the lockup, then the action.
 
 ## Reasons (keyed)
 
@@ -72,12 +75,14 @@ B4 225-300 lead the promise; B5 300-450 lead the lockup, then the action.
   stagger; Arabic enters from the right, English from the left, 40 px
   (`type-led-pieces.md`; `arabic-titles.md` rule 1). Arabic moves as whole
   lines, never by letter.
-- E16 to E19: the numeral swap is a vertical mask roll, out 6 frames, in 9
-  frames, same box (`type-led-pieces.md`, point 3). The cadence is 18
-  frames, not the 15-frame beat, so that each digit is visible for 0.6 s,
-  above the 0.55 s a one-glyph reading needs. Deviation from "land on the
-  beat" accepted: reading beats rhythm.
-- E15: the van takes 54 frames from marker 1 to marker 5 on the move curve;
+- E16 to E19 (round 2): the numeral swap is a vertical mask roll in the same
+  box, but a change takes 4 frames (out 2, in 4, roll distance half a line, so
+  the largest step is 37 px, under 43 px), and every digit is whole and still
+  for at least 17 frames (the reading time of one glyph, 0.3 + 0.25 s). Digits
+  1 and 2 sit in scene 2, 3 to 5 in scene 3, which makes 5 digits fit in 150
+  frames; the cadence is not the 15-frame beat: reading beats rhythm. Test:
+  `tools/numeral_test.py` (fails on round 1: runs of 10 to 13 frames, gaps of 8).
+- E15: the van takes 43 frames from marker 3 to marker 5 on the move curve;
   its position leads the dots.
 - E22: the bag lands with ease.enter in 11 frames (no bounce); the contact
   shadow grows with it.
@@ -100,7 +105,7 @@ B4 225-300 lead the promise; B5 300-450 lead the lockup, then the action.
 4. Largest step within the limit: pass (largest: E05 above).
 5. Every text hold at least its reading time: see `02`, pass.
 6. No spring, so no overshoot: pass.
-7. Scenes sum to the duration: 75 + 75 + 75 + 75 + 150 = 450: pass.
+7. Scenes sum to the duration: 75 + 75 + 75 + 90 + 135 = 450: pass.
 8. Guardrails: the lockup is drawn once at one scale, no shadow, no
    recolour: pass.
 

@@ -5,18 +5,18 @@ import { Stamp } from '../draw/Stamp';
 import { Van } from '../draw/Van';
 import { BottomScrim, Defs, Motes, Scene } from '../draw/Shared';
 import { RING } from './S2';
+import { DOME, MINARET, SKYLINE } from '../geometry';
 
 const M = [110, 325, 540, 755, 970];
 
-// The day shown at a local frame: 2 at the cut, then one more every 18 frames.
-export const dayOf = (f: number) => Math.min(5, 2 + Math.floor(f / 18));
+// The day shown at a local frame (global 150 + f): 3, then 4 at 171, 5 at 193.
+export const dayOf = (f: number) => (f < 21 ? 3 : f < 43 ? 4 : 5);
 
-// Days 2 to 5: the van moves marker to marker, the dots light on the beat.
+// Days 3 to 5: the van moves marker to marker, the dots light with the digit.
 export const S3: React.FC<{ f: number; ar: boolean }> = ({ f, ar }) => {
   const push = mix(1, 1.04, f / 75);
-  const t = prog(f, 0, 54, EASE.move);
-  const vx = mix(M[0], M[4], t);
-  const dots = dayOf(f);
+  const vx = mix(M[2], M[4], prog(f, 0, 43, EASE.move));
+  const dots = 3 + prog(f, 21, 25, EASE.linear) + prog(f, 43, 47, EASE.linear);
   return (
     <Scene push={push}>
       <svg width={W} height={H} style={{ position: 'absolute' }}>
@@ -115,20 +115,17 @@ const Strip: React.FC<{ vx: number; f: number; ar: boolean }> = ({
 
 const Skyline: React.FC = () => (
   <g fill={C.orangeLo} opacity="0.55">
-    {[
-      [40, 1080, 90],
-      [150, 1010, 70],
-      [240, 1120, 110],
-      [380, 960, 60],
-      [460, 1060, 100],
-      [590, 990, 80],
-      [690, 1100, 120],
-      [830, 930, 56],
-      [900, 1040, 100],
-    ].map(([x, y, w]) => (
-      <rect key={x} x={x} y={y} width={w} height={1296 - y} />
+    {SKYLINE.map(([x, y, w, h]) => (
+      <rect key={x} x={x} y={y} width={w} height={h} />
     ))}
-    <path d="M610 990 Q650 940 690 990 Z" />
-    <rect x="648" y="900" width="6" height="90" />
+    <path
+      d={`M${DOME[0]} ${DOME[1] + DOME[3]} Q${DOME[0] + DOME[2] / 2} ${DOME[1] - DOME[3]} ${DOME[0] + DOME[2]} ${DOME[1] + DOME[3]} Z`}
+    />
+    <rect
+      x={MINARET[0]}
+      y={MINARET[1]}
+      width={MINARET[2]}
+      height={MINARET[3]}
+    />
   </g>
 );

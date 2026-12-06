@@ -13,7 +13,7 @@ export const S2: React.FC<{ f: number; glyph: string }> = ({ f, glyph }) => {
   const hit = prog(f, 0, 5, EASE.exit);
   const sc = mix(1.42, 1, hit);
   const ripple = prog(f, 5, 24, EASE.enter);
-  const lit = prog(f, 5, 12, EASE.linear);
+  const lit = prog(f, 5, 12, EASE.linear) + prog(f, 51, 55, EASE.linear);
   return (
     <Scene push={push}>
       <svg width={W} height={H} style={{ position: 'absolute' }}>

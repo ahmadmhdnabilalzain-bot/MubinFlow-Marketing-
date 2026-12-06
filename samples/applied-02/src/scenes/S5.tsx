@@ -1,17 +1,21 @@
 import React from 'react';
 import { C, H, W } from '../theme';
 import { mix, prog, EASE } from '../anim';
-import { Heap } from '../draw/Beans';
+import { Bag } from '../draw/Bag';
+import { Bean, Heap } from '../draw/Beans';
 import { Stamp } from '../draw/Stamp';
 import { BottomScrim, Defs, Motes, Scene } from '../draw/Shared';
 
-// End card ground: black, warm glow, the stamp mark turning on the ground.
+export const PILL = { x: 140, y: 975, w: 800, h: 120 };
+
+// End card ground: black, warm glow, the stamp mark turning on the ground,
+// the pouch standing on a bean floor in the lower third.
 export const S5: React.FC<{ f: number; hidePill?: boolean }> = ({
   f,
   hidePill = false,
 }) => {
   const pa = hidePill ? 0 : prog(f, 6, 15, EASE.enter);
-  const push = mix(1, 1.035, f / 150);
+  const push = mix(1, 1.035, f / 135);
   const lit = prog(f, 0, 36, EASE.linear) * 5;
   return (
     <Scene push={push}>
@@ -34,60 +38,57 @@ export const S5: React.FC<{ f: number; hidePill?: boolean }> = ({
         />
         <ellipse
           cx={540}
-          cy={660}
-          rx={430}
-          ry={340}
+          cy={690}
+          rx={440}
+          ry={420}
           fill={C.black}
           opacity="0.5"
           filter="url(#b60)"
         />
         <rect
           x={0}
-          y={1290}
+          y={1320}
           width={W}
-          height={H - 1290}
+          height={H - 1320}
           fill={C.floorLo}
           opacity="0.7"
         />
-        <Heap x0={-40} x1={1120} floorY={1480} height={190} n={80} seed={13} />
+        <Heap x0={-40} x1={1120} floorY={1560} height={190} n={70} seed={13} />
+        <ellipse
+          cx={540}
+          cy={1560}
+          rx={660}
+          ry={260}
+          fill="#FFD9B0"
+          opacity="0.5"
+          filter="url(#b60)"
+        />
+        <Bag x={392} y={1450} scale={0.55} />
         <Heap
           x0={-60}
           x1={1140}
-          floorY={1860}
-          height={210}
-          n={30}
+          floorY={1900}
+          height={150}
+          n={26}
           seed={33}
           sMin={2}
           sMax={3.2}
         />
-        <ellipse
-          cx={540}
-          cy={1500}
-          rx={660}
-          ry={260}
-          fill="#FFD9B0"
-          opacity="0.55"
-          filter="url(#b60)"
-        />
-        <path
-          d={`M0 1290 L${W} 1290`}
-          stroke={C.orange}
-          strokeOpacity="0.4"
-          strokeWidth="3"
-        />
+        <Bean x={150} y={1770} s={1.8} rot={30} />
+        <Bean x={930} y={1740} s={1.7} rot={-50} />
         <rect
-          x={140}
-          y={960 + (1 - pa) * 24}
-          width={800}
-          height={128}
-          rx={64}
+          x={PILL.x}
+          y={PILL.y + (1 - pa) * 24}
+          width={PILL.w}
+          height={PILL.h}
+          rx={PILL.h / 2}
           fill={C.orange}
           opacity={pa}
         />
         <Stamp
           cx={540}
-          cy={390}
-          r={118}
+          cy={352}
+          r={78}
           lit={lit}
           ink={C.orange}
           spin={f * 0.5}
