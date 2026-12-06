@@ -21,10 +21,11 @@ the message tests queue. No separate artifact.
    3 and paid active); paid only (no organic ranking); organic only
    (no paid); gap (neither). Done when each row has a class.
 3. **Decide bid or rely, per class.**
-   - Both strong, no competitor on the term: test a pause
-     ([demand creation and capture](../frameworks/demand-creation-capture.md));
-     keep paid only if the combined bookings fall by more than the
-     paid cost is worth at allowable CPA.
+   - Both strong, no competitor on the term: ask the PPC specialist to run a
+     pause test ([demand creation and
+     capture](../frameworks/demand-creation-capture.md)); keep paid only if
+     the combined bookings fall by more than the paid cost is worth at
+     allowable CPA.
    - Both strong with a competitor bidding on your name: keep paid,
      capped.
    - Organic position 4 or lower on a money term: keep paid and ask
@@ -58,8 +59,8 @@ the message tests queue. No separate artifact.
 
 ## Decision rules
 
-- Never pause paid on a query without a time-boxed test and a
-  rollback date.
+- Never order paid off on a query without a time-boxed test and a
+  rollback date; the PPC specialist runs it and logs it.
 - If the holdout shows less than about 10 per cent of paid
   conversions are incremental, cap the spend to a fifth
   [judgment].
@@ -73,8 +74,8 @@ the message tests queue. No separate artifact.
 Query "ac repair Al Ain": organic position 1 (240 clicks a month),
 paid 60 clicks at AED 6 = AED 360. Paid-off weeks: combined bookings
 fall from 25 to 23, so 2 incremental bookings for AED 360, AED 180
-each against the AED 45 ceiling. Decision: pause paid on the exact
-term, keep it on "ac repair Abu Dhabi" where organic is position 4,
+each against the AED 45 ceiling. Decision: the PPC specialist stops paid on the
+exact term, keep it on "ac repair Abu Dhabi" where organic is position 4,
 move the saved AED 360 to Abu Dhabi, and ask SEO to improve that
 page. Message test: "same-day technician" against "annual
 maintenance saving": the first wins on booked rate; SEO tests it in

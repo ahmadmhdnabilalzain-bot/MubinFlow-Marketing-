@@ -1,11 +1,17 @@
 # Playbook: review the channel strategy
 
-**Trigger.** A `marketing-strategy` is drafted or revised, or a client
-goal changes.
-**Inputs.** `marketing-strategy`, `research-dossier`, `measurement-plan`, the
-client's margin and volume data, last three months of `performance-report`.
-**Output.** A written review: accept, accept with changes, or send
-back, with the numbers. Feeds `budget-allocation`.
+**Trigger.** A `marketing-strategy` is in review (the performance lead
+is a listed reviewer, for channels), or a client goal changes.
+**Inputs.** `marketing-strategy`, `research-dossier`,
+`measurement-plan` v1, the client's margin and volume data, the last
+three months of `performance-report`.
+**Output.** Your verdict on the strategy's `Reviews` line:
+`performance-lead`: agree, change or object, with the date; plus a row
+in its Open items for each required change, with owner and due date.
+The numbers behind the verdict go in the same rows. A review does not
+pass or block the strategy; the Account Manager signs it off. It
+feeds `budget-allocation`, which starts after the strategy is signed
+off and client-approved.
 
 ## Steps
 
@@ -33,8 +39,8 @@ back, with the numbers. Feeds `budget-allocation`.
    extra demand (technicians, stock, doctors' diary)? Does a sector
    rule restrict the ads (healthcare, finance)? See the shared
    compliance pack; the Account Manager raises it with the client.
-7. **Write the verdict** with the three biggest risks and the
-   change needed for each.
+7. **Record the verdict** on the `Reviews` line and put the three
+   biggest risks and the change needed for each into Open items.
 
 ## Decision rules
 

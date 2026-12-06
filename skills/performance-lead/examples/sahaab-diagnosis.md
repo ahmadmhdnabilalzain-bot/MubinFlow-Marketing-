@@ -1,5 +1,13 @@
 # Example: diagnosing a clinic with weak tracking
 
+This is the diagnosis block of an `optimisation-plan`.
+
+- Client: Sahaab Skin Clinic (fictional)
+- Version: v1, 2027-02-08
+- Author: `performance-lead`
+- Status: draft
+- Built from: `paid-report` v1, front-desk booking log
+
 A worked use of the
 [diagnosis playbook](../playbooks/underperformance-diagnosis.md) for
 Sahaab Skin Clinic (fictional), ramp month with AED 8,400 of media.
@@ -66,3 +74,19 @@ better, and it lets us find where patients drop out."
 Healthcare ads need regulator approval before they run and doctors
 review medical content; the Account Manager confirms the approval
 reference before any new creative launches.
+
+## Open items
+
+| Item | Owner | Due |
+| --- | --- | --- |
+| Count calls, WhatsApp clicks, bookings | `ppc-specialist` | Day 2 |
+| Log the source of every booking | Faisal | Day 1 |
+| Regulator ad approval on file | `account-manager` | Pre-launch |
+
+## Hand-off
+
+| To | What they do next | By |
+| --- | --- | --- |
+| `ppc-specialist` | Rebuilds conversion tracking | Day 2 |
+| `marketing-analyst` | Collects the booking log each Monday | Weekly |
+| `account-manager` | Explains the figures to the client | Day 3 |

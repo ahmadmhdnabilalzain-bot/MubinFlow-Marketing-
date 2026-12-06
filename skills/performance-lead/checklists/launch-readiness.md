@@ -19,13 +19,13 @@ policy and follow-up items cannot be waived.
 ## Budgets and limits
 
 - [ ] Daily budgets, monthly caps and payment method match the
-  approved envelope.
+  client-approved envelope.
 - [ ] Alerts exist for 150 per cent of daily plan, zero conversions
   after twice the target CPA, and policy warnings.
 - [ ] Every campaign has a written stop-loss with owner.
 - [ ] First-week budget is set at about 50 to 70 per cent for
   automated campaigns.
-- [ ] A named person can pause within the hour.
+- [ ] The channel owner can stop its campaign within the hour (safe stop).
 
 ## Policy and claims (must pass)
 

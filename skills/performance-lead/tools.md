@@ -79,6 +79,6 @@ dates in a different time zone; formulas hidden in merged cells.
 Platform APIs let a program read reports and, with the right
 permissions, change budgets and statuses and upload conversions. Use
 them for reporting pipelines and conversion uploads; require a human
-to approve budget changes above the guardrails, and log every API
+a person's release for budget changes above the guardrails, and log every API
 change in the change log. Limits and versions change; confirm in the
 platform's developer documentation before building.

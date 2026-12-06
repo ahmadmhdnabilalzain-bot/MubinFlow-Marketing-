@@ -1,85 +1,96 @@
-# Unit economics
+# Unit economics for targets and budgets
 
-Use this before any target, budget or scale decision. Every target in
-this pack is derived from it. Do not use it to forecast company
-profit: it covers the cost of winning a customer, not overheads.
+Use this before any target, budget or scale decision. The definitions
+(contribution per order, break-even return on ad spend, payback,
+lifetime value, blended efficiency) and their method live in the
+measurement pack: read its unit economics file through
+[the measurement pack](../../measurement/SKILL.md) and use its names.
+Everything here is how the Performance Lead turns those numbers into a
+target. Break-even is on contribution, never on gross margin.
 
-## The five numbers to compute
+## What this file adds
 
-1. **Net price.** Revenue per order or job excluding VAT. UAE VAT is
-   5 per cent [S19], so a VAT-inclusive price is divided by 1.05. Ask
-   which basis the client's figures use; one wrong basis moves every
-   target by 5 per cent.
-2. **Contribution per order.** Net price minus every cost that rises
-   with an order: product cost, fulfilment, packaging, payment fees,
-   technician time, refunds and refused cash-on-delivery orders. Not
-   rent, salaries or advertising.
-3. **Break-even return on ad spend (ROAS).** Net price divided by
-   contribution per order. It is the return at which a first order
-   pays for its own advertising and nothing more.
-4. **Allowable cost per acquisition (CPA).** Contribution over the
-   payback window, divided by a cushion. The cushion is 1.5 unless the
-   client has proven repeat data [judgment].
-5. **Payback and lifetime value to cost ratio.** Months until
-   cumulative contribution covers the CPA; contribution over twelve
-   months divided by CPA. Aim for payback inside twelve months and a
-   ratio of at least 3 [judgment]. Cash-poor clients need payback
-   inside the first order or the first month.
+1. **VAT basis.** The UAE standard VAT rate is 5 per cent [S19]. Ask
+   whether the client's order values include VAT; a VAT-inclusive value
+   is divided by 1.05 before any target is set. One wrong basis moves
+   every target by 5 per cent.
+2. **Allowable CPA.** Contribution over the payback window, divided
+   by a cushion: 1.5 when repeat behaviour is unproven, 1.2 when the
+   client's own reorder rate is on record [judgment].
+3. **Goal check.** Goal conversions times allowable CPA against the
+   budget: can the money buy the goal at a cost that pays back?
+4. **Floor.** The break-even return is the floor for a first-order
+   channel; a creation channel may sit under it only while the
+   repeat contribution inside the window clears it.
 
 ## Procedure
 
-1. Collect price, cost lines, repeat rate, refusal or no-show rate.
-   Done when each line is a number with a source (client finance,
-   store export) or is marked as an assumption in the artifact.
-2. Compute items 1 to 5. Done when break-even ROAS and allowable CPA
-   are written to two decimals with the arithmetic shown.
-3. Compare with the client goal. If the goal CPA is above allowable,
-   the goal is unprofitable; if far below, the goal is conservative
-   and growth is being left unbought.
-4. Store the result in the `budget-allocation` assumptions block.
+1. Collect price, cost lines per order, refusal or no-show rate and
+   repeat rate from the client's finance data or the fixture file. Done
+   when each line is a number with a source or an "assumption" label.
+2. Compute contribution and break-even with the measurement pack's
+   definitions. Done when break-even ROAS is written to two decimals
+   with the arithmetic.
+3. Compute allowable CPA and the new-customer ROAS floor. Done when
+   both appear in the `budget-allocation` assumptions rows.
+4. Compare with the client's goal. A goal CPA above allowable loses
+   money; far below allowable leaves growth unbought.
 
 ## Worked example: Rimal Roastery (fictional)
 
-Fixture: average order AED 138, gross margin 58 per cent, cash on
-delivery 28 per cent of orders. Assumptions for the example,
-labelled as such: fulfilment and payment fees 14 per cent of
-revenue; 14 per cent of cash-on-delivery orders are refused and cost
-AED 25 each in two-way shipping; 1.6 orders per new customer in
-twelve months.
+Fixture costs per order: goods AED 57.96, card fee AED 5.00, delivery
+AED 12, packaging AED 4, and AED 5.45 an order for refused
+cash-on-delivery orders (28 per cent of orders on cash, 14 per cent of
+those refused). Average order AED 138.
 
-- Share of orders kept: 1 - (0.28 x 0.14) = 0.9608.
-- Contribution per placed order: 0.9608 x 138 x (0.58 - 0.14) =
-  0.9608 x 60.72 = 58.34, less refusal shipping 0.28 x 0.14 x 25 =
-  0.98, giving AED 57.36.
-- Break-even ROAS on first orders: 138 / 57.36 = 2.41.
-- Twelve-month contribution per new customer: 57.36 x 1.6 = AED 91.78.
-- Allowable CPA with the 1.5 cushion: 91.78 / 1.5 = AED 61.18, which
-  is a new-customer ROAS of 138 / 61.18 = 2.26.
+- Contribution before advertising: AED 53.59 (38.8 per cent).
+- Break-even ROAS: 138 / 53.59 = 2.58.
+- Ninety-day contribution per new customer: 34 per cent reorder within
+  90 days, so 1.34 x 53.59 = AED 71.81.
+- Allowable CPA with the 1.2 cushion: 71.81 / 1.2 = AED 59.84, a
+  new-customer ROAS floor of 138 / 59.84 = 2.31.
+- A creation campaign at first-order ROAS 2.1 loses on the first order
+  but returns 2.1 x 1.34 = 2.81 over 90 days, above 2.58: accept it
+  with the cash to wait.
 
 The founder's goal is blended efficiency (revenue over all marketing
 spend) of at least 4. That is an average across new and returning
-buyers; it does not say what a new customer may cost. Platform ROAS
-for acquisition campaigns can sit at 2.3 and still be on target.
+buyers; it does not say what a new customer may cost.
+
+## Worked example: Sahaab Skin Clinic (fictional)
+
+Fixture: of booked consultations 72 per cent attend and 48 per cent of
+those buy a treatment; twelve-month patient value AED 4,200; gross
+margin on treatments 60 per cent; ceiling AED 260 per booked
+consultation.
+
+- Expected twelve-month contribution per booked consultation:
+  0.72 x 0.48 x 4,200 x 0.60 = AED 871 (before the cost of delivering
+  the consultation itself; use the clinic's figure when known).
+- Ratio to the ceiling: 871 / 260 = 3.4. The ceiling is sound, but
+  payback sits in the treatment course, so the clinic must carry the
+  cash for months.
 
 ## When the standard method is wrong
 
-- Services with long sales cycles (Tharwa Advisory): use contribution
-  over the client lifetime and the close rate, and measure CPA at the
-  stage the client agrees is a qualified lead, not at the form fill.
+- Services with long sales cycles (Tharwa Advisory): measure CPA at the
+  stage the client calls a qualified lead and use the close rate; with
+  gross margin 52 per cent and 22 per cent of qualified leads becoming
+  clients, the cost per client is 900 / 0.22 = AED 4,091
+  ([strategy review example](../examples/tharwa-strategy-review.md)).
 - Capacity-bound businesses (Daleel Home Care): allowable CPA is a
-  ceiling, but the binding limit is technician hours; when the diary
-  is full the right CPA is zero extra jobs, not the allowable figure.
-- Clients who cannot supply costs: use the margin range the client is
-  willing to state, compute at both ends, and set the target at the
-  worse end until real data arrives.
-- Subscriptions: lifetime value is driven by retention; use the
-  observed monthly churn, not a plan duration.
+  ceiling, but technician hours bind first; when the diary is full the
+  right marginal spend is zero.
+- Clients who cannot supply costs: compute at both ends of the range
+  they will state and set the target at the worse end until real
+  data arrives.
+- Subscriptions: value comes from retention; use the observed monthly
+  churn, not a plan length.
 
 ## Failure modes
 
-- Gross margin used as contribution margin. Gross margin ignores
-  fulfilment, fees and returns; break-even ROAS comes out too low and
-  the account over-spends.
+- Gross margin used as contribution margin: break-even comes out too
+  low and the account over-spends.
 - Platform-reported revenue used as the numerator. See
   [blended against platform](blended-vs-platform.md).
 - Lifetime value built from a client's best cohort. Use the median

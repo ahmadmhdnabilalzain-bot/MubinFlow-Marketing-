@@ -10,10 +10,10 @@ checklist in the `optimisation-plan`.
 ## Steps
 
 1. **Fix the window dates** and mark which ones depend on moon
-   sighting. Ramadan 2027 is expected to start on or about
-   8 February 2027 [S18]; the Dubai Shopping Festival runs 4 December
-   2026 to 17 January 2027 [S17]. Done when each date has a source or
-   a "to be confirmed" mark.
+   sighting. Ramadan 2027 is forecast to start about Mon
+   8 February 2027 and Eid al-Fitr on Tue 9 or Wed 10 March [S18]; the Dubai
+   Shopping Festival runs 4 December 2026 to 17 January 2027 [S17]. Done when
+   each date has a source or a "to be confirmed" mark.
 2. **Pull last year's index** by week for spend, CPC, conversion rate
    and CPA ([seasonality](../frameworks/seasonality-auction.md)).
 3. **Decide the intent of the window**: capture existing demand
@@ -22,7 +22,7 @@ checklist in the `optimisation-plan`.
 4. **Set targets** at the allowable CPA times the seasonal index, never
    above allowable; write a burst budget and its funding source
    (the 5 per cent reserve, a reallocation, or a client top-up that
-   needs approval).
+   needs client approval).
 5. **Pre-load** creative and landing pages two weeks ahead; offers
    differ in Arabic and English where the audience differs; confirm
    policy and claims.
@@ -52,7 +52,7 @@ checklist in the `optimisation-plan`.
 Gifting and evening orders rise. Ten days before Eid, lift prospecting
 and shopping budgets 25 per cent (AED 35,000 base: a lift of
 about AED 3,250, funded by the AED 1,750 reserve and AED 1,500 moved
-from retargeting); schedule
+from the test budget); schedule
 ads for 9 pm to 1 am; enforce the roast-to-door five-day promise by
 setting delivery cut-off banners on Tuesday for Friday dispatch;
 brief the email specialist on a gifting send. Exit: halve the lift

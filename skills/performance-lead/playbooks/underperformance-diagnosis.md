@@ -54,7 +54,7 @@ layer cannot be read while an earlier one is broken.
 
 ## Decision rules
 
-- Tracking gap above 20 per cent: pause scale decisions until fixed;
+- Tracking gap above 20 per cent: hold scale decisions until fixed;
   continue spend only at the current level.
 - More than 25 per cent of spend on irrelevant queries: fix negatives
   and match types before touching creative [judgment].

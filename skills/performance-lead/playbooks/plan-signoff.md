@@ -6,7 +6,7 @@
 `email-campaign`, `lifecycle-report`, `ranking-report` or `paid-report`.
 **Inputs.** The artifact, the `budget-allocation`, the channel's
 guardrails, the checklist for the family.
-**Output.** A decision: approved, approved with changes, or returned,
+**Output.** A decision: signed off, signed off with changes, or returned,
 with the reasons.
 
 ## Steps
@@ -29,8 +29,8 @@ with the reasons.
    section (forecast, target, saving). Done when you have recomputed
    at least three numbers.
 5. **Decide:**
-   - **Approve** when all must-pass items are met.
-   - **Approve with changes** when only must-fix items remain and the
+   - **Sign off** when all must-pass items are met.
+   - **Sign off with changes** when only must-fix items remain and the
      specialist can correct them without a re-review.
    - **Return** when a must-pass item fails or the arithmetic does not
      reconcile; list each reason once and say what a passing version
@@ -39,12 +39,12 @@ with the reasons.
 
 ## Decision rules
 
-- Do not approve a paid plan whose tracking has not passed the
+- Do not sign off a paid plan whose tracking has not passed the
   [launch-readiness gate](launch-readiness-gate.md).
-- Do not approve a plan that spends on a claim the compliance pack
+- Do not sign off a plan that spends on a claim the compliance pack
   restricts without the Account Manager's confirmation of client and
-  regulator approval.
-- Do not approve a report that shows platform numbers without the
+  regulator approval and client approval on record.
+- Do not sign off a report that shows platform numbers without the
   business-side reconciliation
   ([blended against platform](../frameworks/blended-vs-platform.md)).
 - A specialist plan returned twice goes to the Managing Director with

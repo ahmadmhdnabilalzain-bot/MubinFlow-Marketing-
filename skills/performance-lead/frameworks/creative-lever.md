@@ -32,13 +32,13 @@ Director and specialists.
    - Trade or professional licence number: the client's owner
      confirms it is current; shown exactly as issued.
    - Health facility licence and doctors' credentials (Sahaab): the
-     medical director approves; the regulator's ad approval comes
+     medical director confirms; the regulator's ad approval comes
      first (compliance pack).
    - Review counts and star ratings: quoted as shown on the review
-     platform with the date; the client owner approves; never
+     platform with the date; the client owner confirms; never
      selected or edited.
    - Guarantee wording (delivery time, refund, freshness): the owner
-     approves the exact words; the compliance pack decides if it is
+     confirms the exact words; the compliance pack decides if it is
      allowed.
    - Client logos and testimonials: written consent from that
      client; Tharwa's case studies stay anonymous.
@@ -56,8 +56,8 @@ Signs, read together over at least 5 to 7 days:
 - Comment tone turning negative, or hide and report rates rising.
 
 Act: rotate in new angles before pausing the old one if the old one
-still beats break-even; pause when its cost per result exceeds the
-allowable CPA ([unit economics](unit-economics.md)) for two reads.
+still beats break-even; the specialist stops it when its cost per result
+exceeds the allowable CPA ([unit economics](unit-economics.md)) for two reads.
 
 ## Judging a creative test
 
@@ -72,7 +72,7 @@ allowable CPA ([unit economics](unit-economics.md)) for two reads.
 ## Worked example: Rimal Roastery
 
 Meta prospecting has three live ads with the same angle (product
-shots). Cost per new customer AED 79 against allowable AED 61.18.
+shots). Cost per new customer AED 79 against allowable AED 59.84.
 The brief to creative asks for three angles: roast-date freshness
 ("roasted four days ago"), gifting before Eid, and a subscription
 saving. Two weeks later the freshness angle returns AED 58 per new
