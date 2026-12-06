@@ -24,7 +24,8 @@ describe("the review switch", () => {
       expect(await kinds(r, "active")).not.toContain("released-paid-plan");
       expect(await review(r, "off")).toMatchObject({ ok: true, level: 2,
         already: false });
-      expect(await sw(r)).toMatchObject({ review: "off", level: 2 });
+      expect(await sw(r)).toMatchObject({ review: "off", level: 2,
+        changed: "review", changedBy: { role: "client-owner" } });
       expect(await kinds(r, "active")).toContain("released-paid-plan");
       const recs = await list(r, "standing-release");
       const use = await list(r, "standing-usage");
@@ -108,12 +109,16 @@ describe("pause and resume", () => {
     expect(await pause(r, r.operator)).toMatchObject({ ok: true, level: 0 });
     const s = await sw(r);
     expect(s.pauses.at(-1).by.role).toBe("operator");
-    expect(s.changedBy.role).toBe("client-owner");
+    expect(s.changedBy).toMatchObject({ role: "operator", userId:
+      "u-op-1" });
+    expect(s.changed).toBe("pause");
     expect(await resume(r, r.owner))
       .toMatchObject({ ok: false, code: "pause-held-by-operator" });
     expect((await sw(r)).level).toBe(0);
     expect(await resume(r, r.operator)).toMatchObject({ ok: true,
       level: 1 });
+    expect(await sw(r)).toMatchObject({ changed: "resume",
+      changedBy: { role: "operator" } });
   });
   it("two pauses need both to lift", async () => {
     const r = await plannedRig();

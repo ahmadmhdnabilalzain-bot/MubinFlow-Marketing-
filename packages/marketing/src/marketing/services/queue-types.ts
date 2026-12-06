@@ -14,7 +14,7 @@ export const MARKETING_ACT_CODES = [
   "withdrawn", "not-withdrawable", "batch-too-big", "batch-changed",
   "facts-missing", "rule-refused", "document-not-ready",
   "newer-version", "not-on-screen", "documents-missing",
-  "not-in-force", "no-switch", "pause-held-by-operator",
+  "not-in-force", "no-switch", "plan-only", "expired", "pause-held-by-operator",
   "nothing-to-end", "store-failed", "audit-failed",
   "internal-error",
 ] as const;

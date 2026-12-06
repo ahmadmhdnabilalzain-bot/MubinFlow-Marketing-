@@ -30,6 +30,7 @@ export const MarketingOperatorSettings = z.strictObject({
   pieceCeilingFactor: z.number().int().min(1).default(2),
   masterKeptDays: z.number().int().min(1).default(30),
   batchWindowDays: z.number().int().min(1).default(7),
+  batchMax: z.number().int().min(1).max(200),
   tax: Tax,
   retryMinutes: z.array(z.number().int().min(1)).min(1).max(6),
   minClassifierSureness: z.enum(["high", "medium"]),

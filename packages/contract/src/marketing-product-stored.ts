@@ -3,19 +3,88 @@
 import { z } from "zod";
 import { MarketingEnvelope } from "./marketing-envelope";
 import { marketingSchemaFor } from "./marketing-registry";
+import { MarketingPeriod, MarketingWeek } from "./marketing-fields";
+import { MARKETING_LIFECYCLE } from "./marketing-lifecycle";
 import { MarketingClientId } from "./marketing-product-ids";
 
 type Path = (string | number)[];
 
-/** A stored document. Key: the client, the artifact id and the version
- * (all three are in the envelope). */
+const KEY = /^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/;
+const TRIGGERED = ["on-event", "per-campaign"];
+
+const cadenceOf = (artifact: string): string | undefined =>
+  (MARKETING_LIFECYCLE as Record<string, { cadence: string }>)[artifact]
+    ?.cadence;
+
+/** What a document is a version of: its artifact, its period and its
+ * key. Two pieces of one calendar differ by key. */
+export type MarketingDocumentIdentity = {
+  artifact: string; period?: string | undefined; key?: string | undefined;
+};
+
+type Identified = {
+  envelope: { artifact: string; version: number };
+  period?: string | undefined; key?: string | undefined;
+};
+
+/** The identity of a document: artifact, period, key. */
+export function marketingDocumentIdentity(d: Identified):
+MarketingDocumentIdentity {
+  return { artifact: d.envelope.artifact, period: d.period, key: d.key };
+}
+
+/** The key a document is stored under: its identity plus its version,
+ * as `artifact/period/key/vN` with `-` for what is absent. The Store
+ * keys documents by it, under the client. */
+export function marketingDocumentStorageKey(d: Identified): string {
+  const i = marketingDocumentIdentity(d);
+  return [i.artifact, i.period ?? "-", i.key ?? "-",
+    `v${d.envelope.version}`].join("/");
+}
+
+/** A stored document. Key: the client and `marketingDocumentStorageKey`
+ * (artifact, period, key and version). `period` is required unless the
+ * artifact's cadence is `once`; `key` is the ISO week of a weekly
+ * document, the slot, campaign or event id of a triggered one, and
+ * absent for a periodic one; `major` is for a strategy only. */
+function checkIdentity(d: {
+  envelope: { artifact: string }; period?: string | undefined;
+  key?: string | undefined; major?: boolean | undefined;
+}, fail: (path: Path, message: string) => void) {
+  const cadence = cadenceOf(d.envelope.artifact);
+  if (d.major !== undefined && d.envelope.artifact !== "marketing-strategy") {
+    fail(["major"], "only a strategy is major or not");
+  }
+  if (cadence === undefined) return;
+  if (cadence === "once") {
+    if (d.period !== undefined) fail(["period"], "a once document has none");
+  } else if (d.period === undefined) {
+    fail(["period"], `a ${cadence} document has a period`);
+  }
+  const wanted = cadence === "weekly" || TRIGGERED.includes(cadence);
+  if (wanted && d.key === undefined) {
+    fail(["key"], `a ${cadence} document has a key`);
+  }
+  if (!wanted && d.key !== undefined) {
+    fail(["key"], `a ${cadence} document has no key`);
+  }
+  if (cadence === "weekly" && d.key !== undefined
+    && !MarketingWeek.safeParse(d.key).success) {
+    fail(["key"], "the key of a weekly document is its ISO week");
+  }
+}
+
 export const MarketingStoredDocument = z.strictObject({
   client: MarketingClientId,
   envelope: MarketingEnvelope,
+  period: MarketingPeriod.optional(),
+  key: z.string().regex(KEY).optional(),
+  major: z.boolean().optional(),
   body: z.record(z.string(), z.unknown()),
 }).superRefine((d, ctx) => {
   const fail = (path: Path, message: string) =>
     ctx.addIssue({ code: "custom", path, message });
+  checkIdentity(d, fail);
   if (d.envelope.client !== d.client) {
     fail(["envelope", "client"], "the envelope is for this client");
   }

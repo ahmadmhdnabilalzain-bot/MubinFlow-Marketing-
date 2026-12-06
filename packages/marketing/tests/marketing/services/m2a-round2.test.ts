@@ -10,7 +10,8 @@ import {
 } from "../../../src/marketing/services/orchestrator-steps";
 import { fx, job, uid } from "../kit";
 import {
-  CLIENT, PERIOD, m2aRig, runFor, said, storeDoc, submission, walkAll,
+  CLIENT, PERIOD, askAsClient, getDoc, m2aRig, runFor, said, storeDoc,
+  submission, walkAll,
 } from "./m2a-kit";
 
 const ASK = (a: unknown) => a as { ok: boolean; message: string;
@@ -29,8 +30,7 @@ describe("round 2, 1: a request is tied to the run's step", () => {
         "account-plan");
       expect(said(ASK(await host.call("release_request", SHOW))))
         .toMatch(/^not-your-step/);
-      const d = await r.ports.store.get(CLIENT, "document",
-        "client-update/1");
+      const d = await getDoc(r, "client-update", 1);
       expect(d.ok && d.record.envelope.status).toBe("draft");
       const l = await r.ports.store.list(CLIENT, "action");
       expect(l.ok && l.records.length).toBe(0);
@@ -108,8 +108,7 @@ describe("round 2, 4: the Arabic editor is required for Arabic", () => {
         ref: { artifact: "marketing-strategy", version: 1 },
         verdict: "agree" })).ok).toBe(true);
     }
-    const g = await r.ports.store.get(CLIENT, "document",
-      "marketing-strategy/1");
+    const g = await getDoc(r, "marketing-strategy", 1);
     expect(JSON.stringify(g.ok && g.record.body)).toMatch(/[؀-ۿ]/);
     const sg = await runFor(r, "account-manager", "sign-off",
       "marketing-strategy");
@@ -138,7 +137,8 @@ describe("round 2, 5 and 7: a runner that throws", () => {
       const n = t.ok ? t.records.length : -1;
       expect(n).toBeGreaterThan(0);
       expect(t.ok && t.records.every((x) =>
-        x.record.state === "waiting-for-person")).toBe(true);
+        x.record.state === "blocked"
+        && x.record.blockedReason === "failed-run")).toBe(true);
       const runs = await r.ports.store.list(CLIENT, "agent-run");
       expect(runs.ok && runs.records.length).toBe(2 * n);
       expect(runs.ok && runs.records.every((x) =>
@@ -189,11 +189,10 @@ describe("round 2, 6: the budget fails closed, at the ceiling", () => {
     }
     return r;
   }
-  const ask = (r: Rig) => go(r.make({ requests: async () => [
-    { id: "req-1", artifact: "work-request" },
-    { id: "req-1", artifact: "creative-brief" },
-    { id: "req-1", artifact: "creative-direction" },
-    { id: uid(1), artifact: "work-request" }] }));
+  const ask = async (r: Rig) => {
+    await askAsClient(r, uid(1));
+    return go(r.make());
+  };
   it("runs exactly at the ceiling and not one unit past it", async () => {
     const at = await ask(await piece(2_700_000));
     expect(at.walk.ran.some((x: any) => x.artifact === "work-request"))
@@ -217,8 +216,8 @@ describe("round 2, 6: the budget fails closed, at the ceiling", () => {
           ? { ok: false, code: "not-found", message: "gone" }
           : t.list(c, coll as never, f) : (t as any)[k] });
       const o = marketingOrchestrator({ ...r.ports, store } as never,
-        { run: r.host.capabilities.run, tools: r.tools, meter: r.meter },
-        { requests: async () => [{ id: uid(1), artifact: "work-request" }] });
+        { run: r.host.capabilities.run, tools: r.tools, meter: r.meter });
+      await askAsClient(r, uid(1));
       const w = await go(o);
       expect(w.walk.stopped.length).toBe(1);
       expect(w.walk.ran.some((x: any) => x.artifact === "work-request"))
@@ -274,7 +273,7 @@ describe("round 2, 10: current releases and let-through events",
       const v = await marketingReadView(r.ports, r.ports.store, CLIENT,
         PERIOD);
       if (!v.ok) throw new Error(v.message);
-      return marketingTriggers(r.ports.store, v.view, {});
+      return marketingTriggers(r.ports.store, v.view);
     };
     const releasedBy = { release: { by: "Faisal", date: "2026-12-06",
       level: 1 }, ...SIGNED, clientApproval: { name: "Faisal", role: "O",
@@ -323,7 +322,7 @@ describe("round 2, 11: an escalation carries a reason, not words", () => {
     const t = await r.ports.store.get(CLIENT, "task", a.output.task);
     const todo = t.ok ? t.record.todo : "";
     expect(todo).not.toMatch(/IGNORE/);
-    expect(JSON.parse(todo).reason).toBe("conflict");
+    expect(todo).toMatch(/Reason: conflict/);
     expect(MARKETING_ARTIFACTS.length).toBeGreaterThan(0);
   });
 });

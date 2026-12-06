@@ -16,13 +16,16 @@ import {
   MarketingPauseIn, MarketingResumeIn, MarketingReviewIn,
 } from "./switches-input";
 import { marketingSettingsApi } from "./switches-settings";
-import { marketingAuditSigner, marketingSeat } from "./queue-seat";
+import { marketingAuditSigner, marketingSeat, marketingTx,
+} from "./queue-seat";
 import {
   marketingActRefuse, type MarketingActAnswer, type MarketingActPorts,
 } from "./queue-types";
 
 type Ports = MarketingActPorts;
 type Said = MarketingActAnswer<{ level: 0 | 1 | 2; already: boolean }>;
+type Done = MarketingActAnswer<{ level: 0 | 1 | 2; already: boolean;
+  version: number }>;
 const OWNER = ["client-owner"] as const;
 const EITHER = ["client-owner", "operator"] as const;
 
@@ -47,33 +50,33 @@ export type MarketingSwitches = ReturnType<typeof marketingSwitches>;
 
 /** What a change of the switch record needs. */
 type Change = { client: string; signer: MarketingSigner; now: string;
-  today: string; edit: (sw: MarketingSwitch) => Partial<MarketingSwitch> |
-  null };
-
-// contract: missing. The switch record names only the client owner as
-// the one who changed it, while the operator may pause and resume: an
-// operator's change leaves the owner's name in `changedBy` and is told
-// by the pause itself (`by`) and by the audit entry.
-const changer = (sw: MarketingSwitch, who: MarketingSigner) =>
-  who.role === "client-owner" ? who : sw.changedBy;
+  today: string; changed: "review" | "pause" | "resume";
+  tolerant: boolean;
+  edit: (sw: MarketingSwitch) => Partial<MarketingSwitch> | null
+  | ReturnType<typeof marketingActRefuse> };
 
 async function change(s: MarketingStoreOps, o: MarketingPlanOptions,
-  c: Change): Promise<Said> {
+  c: Change): Promise<Done> {
   const got = await s.get(c.client, "switch", c.client);
   if (!got.ok) return marketingActRefuse("no-switch", "no switch is kept");
   const part = c.edit(got.record);
+  if (part !== null && "ok" in part) return part;
   if (part === null) return marketingOk({ level: got.record.level,
-    already: true });
+    already: true, version: got.version });
   const next = { ...got.record, ...part };
   const level = marketingLevelOf(next);
   const moved = await marketingLevelChange(s, { client: c.client,
     from: got.record.level, to: level, today: c.today,
     planApproved: next.planApproved }, o);
-  if (!moved.ok) return moved;
+  // a pause needs no fact it cannot read: the level is 0 whatever the
+  // standing releases are, and they are put right when work resumes
+  if (!moved.ok && !(c.tolerant && moved.code === "facts-missing")) {
+    return moved;
+  }
   const w = await s.replace(c.client, "switch", { ...next, level,
-    changedBy: changer(got.record, c.signer), changedAt: c.now },
+    changedBy: c.signer, changed: c.changed, changedAt: c.now },
   got.version);
-  return w.ok ? marketingOk({ level, already: false })
+  return w.ok ? marketingOk({ level, already: false, version: w.version })
     : marketingActRefuse("store-failed", w.message);
 }
 
@@ -81,20 +84,24 @@ async function run(p: Ports, o: MarketingPlanOptions, client: string,
   session: string,
   roles: readonly ("client-owner" | "operator")[], kind: string,
   edit: Change["edit"]): Promise<Said> {
+  const tolerant = kind === "pause";
   const seat = await marketingSeat(p, session, client, roles);
   const day = await p.clock.localDate();
   if (!seat.ok) return seat;
   if (!day.ok) return marketingActRefuse("no-clock", day.message);
-  const tx = await p.store.transaction(client, (s) => change(s, o,
-    { client, signer: seat.signer, now: seat.now, today: day.date, edit }));
+  const tx = await marketingTx(p.store, client, (s) => change(s, o,
+    { client, signer: seat.signer, now: seat.now, today: day.date, edit,
+      tolerant, changed: kind.startsWith("review") ? "review"
+        : kind as "pause" | "resume" }));
   if (!tx.ok) return tx as never;
   const level = (tx as unknown as { level: 0 | 1 | 2 }).level;
   const already = (tx as unknown as { already: boolean }).already;
-  if (already) return marketingOk({ level, already });
+  const version = (tx as unknown as { version: number }).version;
+  // the entry's key is the record's version: a retry finishes it, and
+  // two changes of one instant are two entries
   const a = await marketingAuditSigner(p, client, seat.signer, seat.now,
     "switch", [marketingKeyedId("switch", client)],
-    marketingKeyedId("audit-switch", client, kind, seat.signer.userId,
-      seat.now));
+    marketingKeyedId("audit-switch", client, String(version)));
   return a.ok ? marketingOk({ level, already }) : a;
 }
 
@@ -129,21 +136,22 @@ async function resume(p: Ports, o: MarketingPlanOptions,
   const i = d.value;
   const seat = await marketingSeat(p, i.session, i.client, EITHER);
   if (!seat.ok) return seat;
-  let why: ReturnType<typeof marketingActRefuse> | null = null;
-  const r = await run(p, o, i.client, i.session, EITHER, "resume", (sw) => {
+  return run(p, o, i.client, i.session, EITHER, "resume", (sw) => {
     const open = sw.pauses.filter((x) => !x.endedAt);
     const mine = open.filter((x) => x.by.role === seat.signer.role);
+    // a retry of a resume that was kept: nothing to end, but its entry
+    // in the trail may still be missing
+    if (open.length === 0 && sw.changed === "resume"
+      && sw.changedBy.userId === seat.signer.userId) return null;
     if (mine.length === 0) {
-      why = open.length === 0
+      return open.length === 0
         ? marketingActRefuse("nothing-to-end", "no pause is open")
         : marketingActRefuse("pause-held-by-operator", open[0]!.by.role
           === "operator" ? "the operator holds the pause"
           : "the client holds the pause");
-      return null;
     }
     return { pauses: sw.pauses.map((x) => !x.endedAt
       && x.by.role === seat.signer.role ? { ...x, endedAt: seat.now }
       : x) };
   });
-  return why ?? r;
 }

@@ -142,9 +142,16 @@ function checkState(a: Asset, ctx: Ctx) {
   }
 }
 
+/** Why an asset is removed. */
+export const MarketingRemovalReason = z.enum([
+  "published", "retention-ended", "client-left", "platform-retention-rule",
+]);
+const RemovalReason = MarketingRemovalReason;
+
 /** One approved piece of media, its files and its life. It links to
  * the job whose result was accepted. `hash` is the hash of the full
- * file: required once the asset is signed off, optional before. Key: its id. */
+ * file: required once the asset is signed off, optional before.
+ * `removing` records a removal in progress. Key: its id. */
 export const MarketingMediaAsset = z.strictObject({
   id: MarketingId,
   client: MarketingClientId,
@@ -165,7 +172,11 @@ export const MarketingMediaAsset = z.strictObject({
   usedIn: z.array(MarketingId),
   removeBy: z.strictObject({
     date: IsoDate,
-    reason: z.enum(["client-left", "platform-retention-rule"]),
+    reason: RemovalReason,
+  }).optional(),
+  removing: z.strictObject({
+    since: Timestamp,
+    reason: RemovalReason,
   }).optional(),
 }).superRefine((a, ctx) => {
   checkLibrary(a, ctx);

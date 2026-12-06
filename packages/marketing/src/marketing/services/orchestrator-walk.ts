@@ -51,7 +51,7 @@ async function loop(e: MarketingWalkEnv, client: string,
   for (;;) {
     const v = await marketingReadView(ports, ports.store, client, period);
     if (!v.ok) return failClosed(e, client, period, v.message);
-    const trig = await marketingTriggers(ports.store, v.view, options);
+    const trig = await marketingTriggers(ports.store, v.view);
     const s = marketingStepsOf(v.view, trig);
     if (!s.ok) return failClosed(e, client, period, s.message);
     w.waiting = s.steps.filter((x) => !isAgent(x));

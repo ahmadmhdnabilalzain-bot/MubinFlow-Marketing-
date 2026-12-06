@@ -27,9 +27,7 @@ export async function marketingWithdrawStep(
   if (!r.actions.some((x) => x.action === a.action)) {
     return marketingActRefuse("not-found", "it names no such action");
   }
-  if (r.withdrawnAt !== undefined) {
-    return marketingActRefuse("withdrawn", "it is withdrawn already");
-  }
+  if (r.withdrawnAt !== undefined) return marketingOk({ release: r.id });
   const act = await s.get(a.client, "action", a.action);
   if (!act.ok || !OPEN.includes(act.record.state)) {
     return marketingActRefuse("not-withdrawable",

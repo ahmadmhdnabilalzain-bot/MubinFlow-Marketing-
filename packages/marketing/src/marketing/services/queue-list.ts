@@ -10,6 +10,7 @@ import {
   type MarketingBatchInput, type MarketingHaveDoc,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
+import { marketingMajorOf } from "./queue-docs";
 import {
   marketingGatherFacts, type MarketingFacts, type MarketingItemFacts,
 } from "./queue-facts";
@@ -25,16 +26,12 @@ type Reads = Pick<MarketingStoreOps, "get" | "list">;
 type Seat = { kind: "client" | "operator" | null; owner: boolean };
 const OPEN = ["stored", "held", "awaiting-holder"];
 
-// contract: missing. A stored document carries no period and no key;
-// its period is read from its date, and it has no key.
-const periodOf = (d: MarketingStoredDocument) =>
-  d.envelope.date.slice(0, 7);
-
 function haveOf(d: MarketingStoredDocument): MarketingHaveDoc {
   const e = d.envelope;
   return { artifact: e.artifact, version: e.version, status: e.status,
     clientApproved: e.clientApproval !== undefined,
-    period: periodOf(d),
+    ...(d.period === undefined ? {} : { period: d.period }),
+    ...(d.key === undefined ? {} : { key: d.key }),
     reviewedBy: e.reviews.map((r) => r.by),
     approved: e.approval !== undefined };
 }
@@ -53,15 +50,15 @@ async function documentEntries(r: Reads, client: string, today: string,
   const steps = marketingNextSteps(docs.records.map((d) =>
     haveOf(d.record)), { client, period: today.slice(0, 7), today,
     level: lvl.level, scope: sc.record.inScope, conditions: held.held,
-    // contract: missing. Whether a strategy is major is not stored
-    // with it; true asks for the approval, the safe way.
-    major: true, standing: st.records.map((x) => x.record),
+    major: marketingMajorOf(docs.records.map((x) => x.record)),
+    standing: st.records.map((x) => x.record),
     ...(lvl.why ? { hold: lvl.why.reason === "paused" ? "paused" as const
       : "no-plan" as const } : {}) });
   if (!steps.ok) return [];
   return steps.steps.filter((s) => s.person === "client").map((s) => {
     const d = docs.records.find((x) => x.record.envelope.artifact
-      === s.artifact && x.record.envelope.version === s.version);
+      === s.artifact && x.record.envelope.version === s.version
+      && x.record.period === s.period && x.record.key === s.key);
     return marketingDocumentEntry(client, s,
       seat.kind === "client" && seat.owner,
       d ? { status: d.record.envelope.status, body: d.record.body } : null);
@@ -93,9 +90,13 @@ async function actionEntries(r: Reads, client: string, seat: Seat,
   const acts = await r.list(client, "action", (a) => OPEN.includes(a.state));
   const rels = await r.list(client, "release");
   if (!acts.ok || !rels.ok || acts.records.length === 0) return [];
-  const list = acts.records.map((x) => x.record);
-  const g = await marketingGatherFacts(r, clock, client, list);
+  const every = acts.records.map((x) => x.record);
+  const g = await marketingGatherFacts(r, clock, client, every);
   if (!g.ok) return [];
+  // what waits: an action that awaits a person, a held one, a flagged one
+  const list = every.filter((a) => a.allowedBy.by === "awaiting"
+    || a.state === "held" || g.facts.items.get(a.id)!.flags.length > 0);
+  if (list.length === 0) return [];
   const releases = rels.records.map((x) => x.record);
   const input: MarketingBatchInput = { usage: g.facts.usage,
     ...(g.facts.spend ? { spend: g.facts.spend } : {}),
@@ -118,8 +119,7 @@ async function actionEntries(r: Reads, client: string, seat: Seat,
 }
 
 async function taskEntries(r: Reads, client: string, seat: Seat) {
-  const t = await r.list(client, "task",
-    (x) => x.state === "waiting-for-person");
+  const t = await r.list(client, "task", (x) => x.state === "blocked");
   return t.ok ? t.records.map((x) => marketingTaskEntry(client, x.record,
     seat.kind === "operator")) : [];
 }

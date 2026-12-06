@@ -2,7 +2,7 @@
 // which client and on which step is the run's, never the input's.
 import type { MarketingAgentId, MarketingEnvelope } from "@payroll/contract";
 import {
-  marketingApplyMove, marketingCatalogueEntry,
+  marketingApplyMove, marketingCatalogueEntry, marketingLifecycleRow,
 } from "@payroll/engine/marketing";
 import type {
   MarketingArtifactSubmitInput, MarketingReviewRecordInput,
@@ -14,7 +14,7 @@ import {
 import { marketingReadView } from "./orchestrator-facts";
 import {
   marketingAuditMove, marketingMoveFacts, marketingMoveStored,
-  marketingStoreMajor,
+  marketingMajorOf,
 } from "./toolhost-moves";
 import {
   MARKETING_TOOL_REASONS, marketingToolNo, type MarketingToolAnswer,
@@ -83,6 +83,18 @@ function submitDoor(env: MarketingToolEnv, i: Submit):
   return null;
 }
 
+const KEYED = ["weekly", "on-event", "per-campaign"];
+
+/** The period and the key a document is stored with: the step's own,
+ * as far as the artifact's cadence asks for them. */
+function identityOf(env: MarketingToolEnv) {
+  const { step, task } = env.run;
+  const cadence = marketingLifecycleRow(step.artifact)?.cadence ?? "";
+  return { ...(cadence === "once" ? {} : { period: step.period
+    ?? task.period }), ...(KEYED.includes(cadence) && step.key !== undefined
+    ? { key: step.key } : {}) };
+}
+
 /** `artifact_submit`: a new version by its producer, as a draft or into
  * review, through the status machine. */
 export async function marketingToolSubmit(env: MarketingToolEnv,
@@ -96,15 +108,15 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
         run.task.period);
       if (!view.ok) return marketingRefuse("facts-unreadable",
         view.message);
+      const major = marketingMajorOf(view.view, i.document.envelope.artifact);
       const doc = { client: run.client, body: i.document.body,
+        ...identityOf(env), ...(major === undefined ? {} : { major }),
         envelope: { ...i.document.envelope, status: "draft" as const } };
-      const at = (await ports.clock.now());
-      const major = await marketingStoreMajor(env, view.view, doc,
-        at.ok ? at.instant : "1970-01-01T00:00:00.000Z");
       let envelope: MarketingEnvelope = doc.envelope;
       if (i.as === "for-review") {
         const m = marketingApplyMove(envelope, { kind: "submit",
-          by: run.agent }, marketingMoveFacts(env, view.view, doc, major));
+          by: run.agent }, marketingMoveFacts(env, view.view, doc,
+            major ?? view.view.major));
         if (!m.ok) return marketingRefuse("move-refused", m.message);
         envelope = m.envelope;
       }

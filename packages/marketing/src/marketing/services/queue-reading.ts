@@ -19,7 +19,13 @@ export async function marketingQueueList(
   const d = marketingDoor(MarketingQueueIn, input);
   if (!d.ok) return d;
   const me = await p.identity.current(d.value.session);
-  if (!me.ok) return marketingActRefuse(me.code, me.message);
+  if (me?.ok === false && me.code === "not-signed-in") {
+    return marketingActRefuse("not-signed-in", "no such session");
+  }
+  if (me?.ok !== true || typeof me.signer?.role !== "string") {
+    return marketingActRefuse("internal-error",
+      "identity gave no usable answer");
+  }
   const day = await p.clock.localDate();
   if (!day.ok) return marketingActRefuse("no-clock", day.message);
   const clients = await clientsOf(p, me.signer.role === "operator",

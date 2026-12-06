@@ -7,6 +7,7 @@ import {
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingAsked, marketingJudge } from "./queue-judge";
+import { marketingPayloadOf } from "./queue-payload";
 import {
   marketingActRefuse, marketingPersonKind, type MarketingActAnswer,
   type MarketingActPorts,
@@ -19,7 +20,7 @@ export type MarketingReleaseArgs = {
   pairs: readonly { action: string; hash: string }[];
 };
 type Pair = MarketingReleaseArgs["pairs"][number];
-const OPEN = ["stored", "held", "leased"];
+const OPEN = ["stored", "held"];
 
 async function loadActions(s: MarketingStoreOps, a: MarketingReleaseArgs):
   Promise<MarketingActAnswer<{ actions: MarketingAction[] }>> {
@@ -31,12 +32,19 @@ async function loadActions(s: MarketingStoreOps, a: MarketingReleaseArgs):
     if (x.client !== a.client) {
       return marketingActRefuse("not-this-client", "another client's");
     }
-    if (x.payload.hash !== p.hash) {
+    const read = await marketingPayloadOf(s, x);
+    if (!read.ok) return read;
+    if (read.carried.hash !== p.hash) {
       return marketingActRefuse("hash-changed",
         "the action changed after it was shown");
     }
     if (!OPEN.includes(x.state)) {
-      return marketingActRefuse("action-closed", "it is closed");
+      return marketingActRefuse("action-closed",
+        "it is being carried out, or closed");
+    }
+    if (x.notAfter !== undefined && Date.parse(x.notAfter)
+      < Date.parse(a.now)) {
+      return marketingActRefuse("expired", "its latest time has passed");
     }
     actions.push(x);
   }

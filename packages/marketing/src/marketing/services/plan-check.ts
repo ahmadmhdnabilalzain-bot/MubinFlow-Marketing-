@@ -6,6 +6,7 @@ import {
   marketingCatalogueEntry, marketingScreenOf, marketingServiceOf,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
+import { marketingDocumentHash } from "./plan-shown";
 import {
   marketingActRefuse, type MarketingActAnswer,
 } from "./queue-types";
@@ -60,14 +61,17 @@ function shownProblem(docs: MarketingStoredDocument[], x: Shown[number]) {
  * this client, each signed off and the newest version. */
 export async function marketingPlanCheck(
   r: Reads, client: string, period: string, shown: Shown,
-): Promise<MarketingActAnswer<object>> {
+): Promise<MarketingActAnswer<{ hashes: { artifact: string;
+  version: number; hash: string }[] }>> {
   const docs = await r.list(client, "document");
   const scope = await r.get(client, "scope", period);
   if (!docs.ok || !scope.ok) {
     return marketingActRefuse("facts-missing",
       "the documents or the scope cannot be read");
   }
-  const all = docs.records.map((d) => d.record);
+  // the plan's own documents: those of its period, and those with none
+  const all = docs.records.map((d) => d.record).filter((d) =>
+    d.period === undefined || d.period === period);
   for (const x of shown) {
     const bad = shownProblem(all, x);
     if (bad) return bad;
@@ -75,7 +79,10 @@ export async function marketingPlanCheck(
   const named = new Set(shown.map((x) => x.artifact));
   const lacking = required(all, scope.record.inScope)
     .filter((a) => !named.has(a));
-  return lacking.length === 0 ? marketingOk()
+  const hashes = shown.map((x) => ({ ...x, hash: marketingDocumentHash(
+    all.find((d) => d.envelope.artifact === x.artifact
+      && d.envelope.version === x.version)!) }));
+  return lacking.length === 0 ? marketingOk({ hashes })
     : marketingActRefuse("documents-missing",
       `the plan screen also lists: ${lacking.join(", ")}`);
 }

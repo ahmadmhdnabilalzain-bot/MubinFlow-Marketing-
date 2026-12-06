@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { MARKETING_ARTIFACTS } from "@payroll/contract";
 import {
   CLIENT, PERIOD, m2aRig, runFor, said, storeDoc, submission,
+  getDoc,
 } from "./m2a-kit";
 
 const producerOf = (id: string) => MARKETING_ARTIFACTS.find((a) =>
@@ -61,14 +62,13 @@ describe("tool host: artifact_submit", () => {
         submission("access-checklist", 1, "for-review")));
       expect(a.ok).toBe(true);
       expect(a.output.status).toBe("in-review");
-      const g = await r.ports.store.get(CLIENT, "document",
-        "access-checklist/1");
+      const g = await getDoc(r, "access-checklist", 1);
       expect(g.ok && g.record.envelope.status).toBe("in-review");
     });
   it("stores a draft for a document with no signer", async () => {
     const r = await m2aRig();
-    const { host } = await start(r, producerOf("work-request"),
-      "work-request");
+    const { host } = await runFor(r, producerOf("work-request"), "start",
+      "work-request", 1, { key: "k1" });
     const a = ASK(await host.call("artifact_submit",
       submission("work-request", 1, "draft")));
     expect(a.ok).toBe(true);

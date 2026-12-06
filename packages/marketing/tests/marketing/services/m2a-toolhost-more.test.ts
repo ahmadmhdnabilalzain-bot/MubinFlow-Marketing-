@@ -3,6 +3,7 @@ import { marketingPayloadHash } from "@payroll/contract";
 import { marketingToolHost } from "../../../src/marketing";
 import {
   CLIENT, m2aRig, runFor, said, storeDoc, submission,
+  getDoc,
 } from "./m2a-kit";
 import { fx, uid } from "../kit";
 
@@ -35,8 +36,7 @@ describe("tool host: release_request", () => {
           version: 1 }));
       expect(Date.parse(g.record.notAfter ?? "")).toBeGreaterThan(
         Date.parse(g.record.dueAt));
-      const d = await r.ports.store.get(CLIENT, "document",
-        "client-update/1");
+      const d = await getDoc(r, "client-update", 1);
       expect(d.ok && d.record.envelope.status).toBe("released");
       const box = await r.ports.notify.list(CLIENT, { kind: "user",
         userId: "u-owner-1", role: "client-owner" });
@@ -89,15 +89,15 @@ describe("tool host: release_request", () => {
         builtFrom: [{ artifact: "content-calendar", version: 1 }] });
       await r.ports.store.create(CLIENT, "post", post);
       const { host } = await runFor(r, "social-media-manager", "start",
-        "content-calendar", 1, { key: "rim_202612_001" });
+        "content-calendar", 1, { key: "rim-202612-001" });
       const a = ASK(await host.call("release_request", { client: CLIENT,
         action: "publish-post-in-released-calendar", summary: "Post it",
-        ref: { artifact: "content-calendar", version: 1 } }));
+        post: post.id }));
       expect(a.message).toBeUndefined();
       expect(a.output.waitsFor).toBe("a-person");
       const g = await r.ports.store.get(CLIENT, "action", a.output.action);
       expect(g.ok && [g.record.state, g.record.attempts,
-        g.record.allowedBy.by]).toEqual(["held", 0, "person"]);
+        g.record.allowedBy.by]).toEqual(["held", 0, "awaiting"]);
       expect(g.ok && g.record.payload.hash).toBe(
         marketingPayloadHash("post", post));
     });

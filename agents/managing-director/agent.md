@@ -544,7 +544,9 @@ tools:
       additionalProperties: false
   - type: custom
     name: release_request
-    description: Ask to act outwardly; the host applies the policy.
+    description: Ask to act outwardly, with what the action would do as its
+      payload (or the stored post, or a document to show); the host stores it,
+      hashes it and applies the policy.
     input_schema:
       type: object
       properties:
@@ -649,6 +651,340 @@ tools:
               maximum: 9007199254740991
           required: [artifact, version]
           additionalProperties: false
+        payload:
+          oneOf:
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: remove-post
+                post:
+                  type: string
+                  format: uuid
+                  pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}\
+                    -[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-\
+                    0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                platformPostIdData:
+                  type: string
+                  minLength: 1
+                  maxLength: 200
+                  pattern: "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f-\\u009f\\u\
+                    202a-\\u202e\\u2066-\\u2069]*$"
+              required: [type, post, platformPostIdData]
+              additionalProperties: false
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: moderate
+                conversation:
+                  type: string
+                  format: uuid
+                  pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}\
+                    -[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-\
+                    0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                message:
+                  type: string
+                  format: uuid
+                  pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}\
+                    -[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-\
+                    0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                how:
+                  type: string
+                  enum: [hide, delete]
+                replyClass:
+                  type: string
+                  pattern: "^[a-z0-9][a-z0-9-]{0,59}$"
+              required: [type, conversation, message, how, replyClass]
+              additionalProperties: false
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: update-campaign
+                campaign:
+                  type: string
+                  format: uuid
+                  pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}\
+                    -[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-\
+                    0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                changes:
+                  type: object
+                  properties:
+                    budget:
+                      type: object
+                      properties:
+                        amount:
+                          type: string
+                          pattern: "^\\d{1,9}\\.\\d{2}$"
+                        per:
+                          type: string
+                          enum: [day, lifetime]
+                      required: [amount, per]
+                      additionalProperties: false
+                    schedule:
+                      type: object
+                      properties:
+                        start:
+                          type: string
+                          format: date-time
+                          pattern: "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\
+                            \\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d\
+                            {4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|\
+                            (?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9\
+                            ]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-\
+                            5]\\d(?:\\.\\d+)?(?:Z))$"
+                        end:
+                          type: string
+                          format: date-time
+                          pattern: "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\
+                            \\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d\
+                            {4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|\
+                            (?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9\
+                            ]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-\
+                            5]\\d(?:\\.\\d+)?(?:Z))$"
+                      required: [start, end]
+                      additionalProperties: false
+                    audiences:
+                      minItems: 1
+                      type: array
+                      items:
+                        type: string
+                        format: uuid
+                        pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA\
+                          -F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|0000000\
+                          0-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff\
+                          -ffffffffffff)$"
+                    placements:
+                      minItems: 1
+                      type: array
+                      items:
+                        type: string
+                        minLength: 1
+                        maxLength: 80
+                        pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u2\
+                          02e\\u2066-\\u2069]*$"
+                    bidding:
+                      type: object
+                      properties:
+                        strategy:
+                          type: string
+                          enum: [lowest-cost, cost-cap, bid-cap, manual]
+                        cap:
+                          type: string
+                          pattern: "^\\d{1,9}\\.\\d{2}$"
+                      required: [strategy]
+                      additionalProperties: false
+                    creative:
+                      minItems: 1
+                      type: array
+                      items:
+                        type: string
+                        format: uuid
+                        pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA\
+                          -F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|0000000\
+                          0-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff\
+                          -ffffffffffff)$"
+                    tracking:
+                      type: object
+                      properties:
+                        pixel:
+                          type: string
+                          minLength: 1
+                          maxLength: 80
+                          pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\\
+                            u202e\\u2066-\\u2069]*$"
+                        conversion:
+                          type: string
+                          minLength: 1
+                          maxLength: 80
+                          pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\\
+                            u202e\\u2066-\\u2069]*$"
+                        utm:
+                          type: object
+                          propertyNames:
+                            type: string
+                          additionalProperties:
+                            type: string
+                            minLength: 1
+                            maxLength: 120
+                            pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\
+                              \\u202e\\u2066-\\u2069]*$"
+                      required: [utm]
+                      additionalProperties: false
+                    name:
+                      type: string
+                      minLength: 1
+                      maxLength: 120
+                      pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202\
+                        e\\u2066-\\u2069]*$"
+                  additionalProperties: false
+              required: [type, campaign, changes]
+              additionalProperties: false
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: raise-campaign-total
+                campaign:
+                  type: string
+                  format: uuid
+                  pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}\
+                    -[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-\
+                    0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                newTotal:
+                  type: string
+                  pattern: "^\\d{1,9}\\.\\d{2}$"
+              required: [type, campaign, newTotal]
+              additionalProperties: false
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: reply
+                conversation:
+                  type: string
+                  format: uuid
+                  pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}\
+                    -[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-\
+                    0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                words:
+                  type: string
+                  minLength: 1
+                  maxLength: 2000
+                  pattern: "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u\
+                    2066-\\u2069]*$"
+                replyClass:
+                  type: string
+                  pattern: "^[a-z0-9][a-z0-9-]{0,59}$"
+              required: [type, conversation, words, replyClass]
+              additionalProperties: false
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: pause
+                target:
+                  oneOf:
+                    - type: object
+                      properties:
+                        kind:
+                          type: string
+                          const: campaign
+                        id:
+                          type: string
+                          format: uuid
+                          pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-\
+                            fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|000\
+                            00000-0000-0000-0000-000000000000|ffffffff-ffff-fff\
+                            f-ffff-ffffffffffff)$"
+                      required: [kind, id]
+                      additionalProperties: false
+                    - type: object
+                      properties:
+                        kind:
+                          type: string
+                          const: schedule
+                        id:
+                          type: string
+                          format: uuid
+                          pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-\
+                            fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|000\
+                            00000-0000-0000-0000-000000000000|ffffffff-ffff-fff\
+                            f-ffff-ffffffffffff)$"
+                      required: [kind, id]
+                      additionalProperties: false
+              required: [type, target]
+              additionalProperties: false
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: campaign
+                spec:
+                  type: string
+                  format: uuid
+                  pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}\
+                    -[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-\
+                    0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                total:
+                  type: string
+                  pattern: "^\\d{1,9}\\.\\d{2}$"
+              required: [type, spec, total]
+              additionalProperties: false
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: audience
+                spec:
+                  type: string
+                  format: uuid
+                  pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}\
+                    -[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-\
+                    0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              required: [type, spec]
+              additionalProperties: false
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: boost
+                post:
+                  type: string
+                  format: uuid
+                  pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}\
+                    -[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-\
+                    0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                platform:
+                  type: string
+                  enum: [meta-ads, tiktok-ads, google-ads, linkedin-ads,
+                    snapchat-ads, x-ads]
+                amount:
+                  type: string
+                  pattern: "^\\d{1,9}\\.\\d{2}$"
+                days:
+                  type: integer
+                  minimum: 1
+                  maximum: 90
+              required: [type, post, platform, amount, days]
+              additionalProperties: false
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: activate
+                campaign:
+                  type: string
+                  format: uuid
+                  pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}\
+                    -[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-\
+                    0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                total:
+                  type: string
+                  pattern: "^\\d{1,9}\\.\\d{2}$"
+              required: [type, campaign, total]
+              additionalProperties: false
+            - type: object
+              properties:
+                type:
+                  type: string
+                  const: account-limit
+                platform:
+                  type: string
+                  enum: [meta-ads, tiktok-ads, google-ads, linkedin-ads,
+                    snapchat-ads, x-ads]
+                limit:
+                  type: string
+                  pattern: "^\\d{1,9}\\.\\d{2}$"
+              required: [type, platform, limit]
+              additionalProperties: false
+        post:
+          type: string
+          format: uuid
+          pattern: "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB\
+            ][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-00000000000\
+            0|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
         standingRelease:
           type: string
           maxLength: 80

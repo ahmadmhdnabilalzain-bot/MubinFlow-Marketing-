@@ -7,6 +7,7 @@ import type {
 import { MARKETING_ACTION_CLASSES } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
+import { marketingPayloadOf } from "./queue-payload";
 
 /** The words that say why an entry waits. */
 export type MarketingWhy = {
@@ -29,15 +30,9 @@ export type MarketingQueueEntry = {
 
 type Reads = Pick<MarketingStoreOps, "get">;
 
-/** The payload as stored: the record the action's reference names,
- * where the contract keeps one (a post, a campaign, an audience). */
-async function payloadRecord(r: Reads, a: MarketingAction) {
-  const from = ({ post: "post", campaign: "campaign-spec",
-    audience: "audience-spec" } as Record<string, string>)[a.payload.type];
-  if (from === undefined) return null;
-  const got = await (r.get as (c: string, k: string, i: string) =>
-  Promise<{ ok: boolean; record?: unknown }>)(a.client, from, a.payload.ref);
-  return got.ok ? got.record ?? null : null;
+async function body(r: Reads, a: MarketingAction) {
+  const got = await marketingPayloadOf(r, a);
+  return got.ok ? got.carried.body : null;
 }
 
 /** The entry of a stored action that waits for one kind of person. */
@@ -51,7 +46,7 @@ export async function marketingActionEntry(r: Reads, a: MarketingAction, p: {
       agent: a.agent, payload: a.payload, platform: a.platform ?? null,
       item: a.item ?? null, amount: a.amount ?? null, dueAt: a.dueAt,
       notAfter: a.notAfter ?? null, state: a.state,
-      payloadRecord: await payloadRecord(r, a) } };
+      payloadRecord: await body(r, a) } };
 }
 
 /** The entry of a document step that waits for the client. */
@@ -68,12 +63,18 @@ export function marketingDocumentEntry(client: string, s: MarketingStep,
       period: s.period ?? null, document: held } };
 }
 
-/** The entry of a task an agent could not finish; the operator reads it. */
+/** The entry of a task an agent could not finish; the operator reads
+ * why it is blocked. */
 export function marketingTaskEntry(client: string, t: {
   id: string; agent: string; artifact: string; period: string;
+  step: string; version: number; blockedReason?: string | undefined;
+  blockedAt?: string | undefined;
 }, canAct: boolean): MarketingQueueEntry {
   return { client, kind: "blocked-task", id: t.id, for: "operator",
-    canAct, until: null, why: { code: "waiting-for-person", flags: [],
-      message: "An agent's task waits for a person." },
-    prepared: { agent: t.agent, artifact: t.artifact, period: t.period } };
+    canAct, until: null, why: { code: t.blockedReason ?? "blocked",
+      flags: [], message: `An agent's task is blocked: `
+        + `${t.blockedReason ?? "no reason is stored"}.` },
+    prepared: { agent: t.agent, artifact: t.artifact, step: t.step,
+      version: t.version, period: t.period,
+      blockedAt: t.blockedAt ?? null } };
 }

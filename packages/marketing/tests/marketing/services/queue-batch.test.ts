@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { marketingPayloadHash } from "@payroll/contract";
 import { marketingQueue } from "../../../src/marketing";
-import { storePost, peopleRig, setSwitch, storePlanDocs, document }
+import { getDoc, storePost, peopleRig, setSwitch, storePlanDocs, document }
   from "./people-kit";
 
 const pair = (a: any) => ({ action: a.id, hash: a.payload.hash });
@@ -60,9 +60,9 @@ describe("batches", () => {
       client: r.client, batch: batch.id, shown: posts.slice(0, 2).map(pair) });
     expect(out).toMatchObject({ ok: false, code: "batch-changed" });
   });
-  it("refuses a batch above the size", async () => {
-    const r = await peopleRig();
-    for (let n = 1; n <= 51; n++) await storePost(r, n);
+  it("refuses a batch above the operator's batch size", async () => {
+    const r = await peopleRig({ batchMax: 2 });
+    for (let n = 1; n <= 3; n++) await storePost(r, n);
     const out = await r.queue.openBatch({ session: r.owner,
       client: r.client, from: "2026-12-06", to: "2026-12-08" });
     expect(out).toMatchObject({ ok: false, code: "batch-too-big" });
@@ -102,31 +102,30 @@ describe("batches", () => {
 describe("a document of the client", () => {
   it("is approved then released through the status machine", async () => {
     const r = await peopleRig();
-    await storePlanDocs(r, ["budget-allocation"]);
+    await storePlanDocs(r, ["client-brief"]);
     const a: any = await r.queue.approveDocument({ session: r.owner,
-      client: r.client, artifact: "budget-allocation", version: 1 });
+      client: r.client, artifact: "client-brief", version: 1 });
     expect(a).toMatchObject({ ok: true, status: "signed-off" });
     const b: any = await r.queue.releaseDocument({ session: r.owner,
-      client: r.client, artifact: "budget-allocation", version: 1 });
+      client: r.client, artifact: "client-brief", version: 1 });
     expect(b).toMatchObject({ ok: true, status: "released" });
-    const g: any = await r.host.ports.store.get(r.client, "document",
-      "budget-allocation/1");
+    const g: any = await getDoc(r, "client-brief");
     expect(g.record.envelope.release.by).toBe("Sam Owner");
   });
   it("is refused to a member and to the operator", async () => {
     const r = await peopleRig();
-    await storePlanDocs(r, ["budget-allocation"]);
+    await storePlanDocs(r, ["client-brief"]);
     for (const session of [r.member, r.operator]) {
       expect(await r.queue.approveDocument({ session, client: r.client,
-        artifact: "budget-allocation", version: 1 }))
+        artifact: "client-brief", version: 1 }))
         .toMatchObject({ ok: false, code: "wrong-role" });
     }
   });
   it("is refused a second time and for a missing document", async () => {
     const r = await peopleRig();
-    await storePlanDocs(r, ["budget-allocation"]);
+    await storePlanDocs(r, ["client-brief"]);
     const i = { session: r.owner, client: r.client,
-      artifact: "budget-allocation", version: 1 };
+      artifact: "client-brief", version: 1 };
     await r.queue.approveDocument(i);
     expect(await r.queue.approveDocument(i))
       .toMatchObject({ ok: false, code: "rule-refused" });
@@ -136,19 +135,19 @@ describe("a document of the client", () => {
   it("shows a waiting document in the queue until it is released",
     async () => {
       const r = await peopleRig();
-      await storePlanDocs(r, ["budget-allocation"]);
+      await storePlanDocs(r, ["client-brief"]);
       const q: any = await r.queue.list({ session: r.owner });
       expect(q.entries.map((e: any) => [e.kind, e.id, e.why.code]))
-        .toEqual([["document", "budget-allocation/1", "client-approve"]]);
+        .toEqual([["document", "client-brief/1", "client-approve"]]);
       const i = { session: r.owner, client: r.client,
-        artifact: "budget-allocation", version: 1 };
+        artifact: "client-brief", version: 1 };
       await r.queue.approveDocument(i);
       await r.queue.releaseDocument(i);
       expect(((await r.queue.list({ session: r.owner })) as any).entries)
         .toEqual([]);
     });
   it("keeps document envelopes honest: a fixture signs off", () => {
-    expect(document("budget-allocation", "demo-bakery").envelope.status)
+    expect(document("client-brief", "demo-bakery").envelope.status)
       .toBe("signed-off");
   });
 });
@@ -164,8 +163,8 @@ describe("a client's request", () => {
       duplicate: true });
     const l: any = await r.host.ports.store.list(r.client, "client-request");
     expect(l.records).toHaveLength(1);
-    expect(l.records[0].record).toMatchObject({ kind: "client-request",
-      wordsData: "Please add a Ramadan offer" });
+    expect(l.records[0].record).toMatchObject({
+      wordsData: "Please add a Ramadan offer", by: { userId: "u-member-1" } });
   });
   it("is refused to the operator, to a card number and to a taken id",
     async () => {

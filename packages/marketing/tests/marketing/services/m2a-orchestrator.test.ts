@@ -6,7 +6,8 @@ import {
 import { marketingReadView } from "../../../src/marketing";
 import { fx, job, uid } from "../kit";
 import {
-  CLIENT, PERIOD, REQUESTS, m2aRig, scriptOf, stateOf, storeDoc, walkAll,
+  CLIENT, PERIOD, askAsClient, m2aRig, scriptOf, stateOf, storeDoc, walkAll,
+  getDoc,
 } from "./m2a-kit";
 
 const go = (r: Awaited<ReturnType<typeof m2aRig>>, o = {}) =>
@@ -46,8 +47,9 @@ describe("orchestrator: one at a time", () => {
   });
   it("makes each task once with twenty calls at one instant", async () => {
     const r = await m2aRig();
-    const a = r.make({ owner: "one", requests: async () => REQUESTS });
-    const b = r.make({ owner: "two", requests: async () => REQUESTS });
+    await askAsClient(r, "00000000-0000-4000-8000-0000000000a1");
+    const a = r.make({ owner: "one" });
+    const b = r.make({ owner: "two" });
     const calls = Array.from({ length: 20 }, (_, i) => (i % 2 ? a : b)
       .runClient({ client: CLIENT, period: PERIOD }));
     const out = await Promise.all(calls);
@@ -64,8 +66,9 @@ describe("orchestrator: one at a time", () => {
     const solo = await m2aRig();
     await walkAll(solo);
     const r = await m2aRig();
-    const a = r.make({ owner: "one", requests: async () => REQUESTS });
-    const b = r.make({ owner: "two", requests: async () => REQUESTS });
+    await askAsClient(r, "00000000-0000-4000-8000-0000000000a1");
+    const a = r.make({ owner: "one" });
+    const b = r.make({ owner: "two" });
     for (let i = 0; i < 6; i += 1) {
       await Promise.all([a, b].map((o) => o.runClient({ client: CLIENT,
         period: PERIOD })));
@@ -86,7 +89,8 @@ describe("orchestrator: no loops", () => {
     expect(w.ok && w.walk.stopped.length).toBeGreaterThan(0);
     const t = await r.ports.store.list(CLIENT, "task");
     expect(t.ok && t.records.every((x) =>
-      x.record.state === "waiting-for-person")).toBe(true);
+      x.record.state === "blocked"
+        && x.record.blockedReason === "no-progress")).toBe(true);
     const box = await r.ports.notify.list(CLIENT, { kind: "operator" });
     const first = box.ok ? box.items.length : -1;
     expect(first).toBe(t.ok ? t.records.length : -2);
@@ -127,9 +131,10 @@ describe("orchestrator: the budget", () => {
     }
     return r;
   }
-  const ask = (r: Awaited<ReturnType<typeof m2aRig>>) =>
-    go(r, { requests: async () => [...REQUESTS,
-      { id: uid(1), artifact: "work-request" }] });
+  const ask = async (r: Awaited<ReturnType<typeof m2aRig>>) => {
+    await askAsClient(r, uid(1));
+    return go(r);
+  };
   it("does not run a piece past its ceiling; the operator is told",
     async () => {
       const r = await withPiece(3_500_000);
@@ -140,7 +145,7 @@ describe("orchestrator: the budget", () => {
       const t = await r.ports.store.list(CLIENT, "task",
         (x) => x.todo.includes(uid(1)));
       expect(t.ok && t.records.map((x) => x.record.state))
-        .toEqual(["waiting-for-person"]);
+        .toEqual(["blocked"]);
       const box = await r.ports.notify.list(CLIENT, { kind: "operator" });
       expect(box.ok && box.items.length).toBe(1);
     });
@@ -163,9 +168,8 @@ describe("orchestrator: work starts from a plan, never by itself", () => {
       const v = await marketingReadView(r.ports, r.ports.store, CLIENT,
         PERIOD);
       if (!v.ok) throw new Error(v.message);
-      expect(await marketingTriggers(r.ports.store, v.view, {})).toEqual([]);
-      const g = await r.ports.store.get(CLIENT, "document",
-        "content-calendar/1");
+      expect(await marketingTriggers(r.ports.store, v.view)).toEqual([]);
+      const g = await getDoc(r, "content-calendar", 1);
       if (!g.ok) throw new Error(g.message);
       await r.ports.store.replace(CLIENT, "document", { ...g.record,
         envelope: { ...g.record.envelope, status: "released",
@@ -174,14 +178,14 @@ describe("orchestrator: work starts from a plan, never by itself", () => {
       const v2 = await marketingReadView(r.ports, r.ports.store, CLIENT,
         PERIOD);
       if (!v2.ok) throw new Error(v2.message);
-      const t = await marketingTriggers(r.ports.store, v2.view, {});
+      const t = await marketingTriggers(r.ports.store, v2.view);
       expect(t.length).toBeGreaterThan(0);
       expect((t as { from: object }[]).every((x) =>
         "document" in x.from)).toBe(true);
     });
   it("starts no per-piece document from nothing", async () => {
     const r = await m2aRig();
-    await walkAll(r, { requests: async () => [] });
+    await walkAll(r, {}, false);
     const l = await r.ports.store.list(CLIENT, "task",
       (t) => ["creative-brief", "copy-deliverable", "work-request",
         "design-deliverable"].includes(t.artifact));
@@ -225,9 +229,8 @@ describe("orchestrator: returned work carries its open items", () => {
     async () => {
       let returned = false;
       const r = await m2aRig({ script: (t) => {
-        const todo = JSON.parse(t.todo);
-        if (todo.step === "sign-off" && todo.artifact === "access-checklist"
-          && todo.version === 1 && !returned) {
+        if (t.step === "sign-off" && t.artifact === "access-checklist"
+          && t.version === 1 && !returned) {
           returned = true;
           return { calls: [{ tool: "signoff_decide", input: {
             client: CLIENT, ref: { artifact: "access-checklist",
@@ -239,11 +242,10 @@ describe("orchestrator: returned work carries its open items", () => {
       } });
       await go(r);
       const l = await r.ports.store.list(CLIENT, "task", (t) =>
-        t.artifact === "access-checklist"
-        && JSON.parse(t.todo).step === "submit");
+        t.artifact === "access-checklist" && t.step === "submit");
       expect(l.ok && l.records.length).toBe(1);
-      expect(l.ok && JSON.parse(l.records[0]!.record.todo).openItems)
-        .toEqual(["Add the ad account"]);
+      expect(l.ok && l.records[0]!.record.todo)
+        .toMatch(/Add the ad account/);
       const docs = await stateOf(r);
       expect(docs).toContain("access-checklist@2 signed-off");
     });

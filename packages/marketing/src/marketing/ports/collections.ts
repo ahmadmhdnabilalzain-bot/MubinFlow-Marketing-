@@ -28,29 +28,15 @@ import {
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
   MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
   MarketingClassification, MarketingConversation, MarketingStoredPayload,
-  MarketingId, MarketingSigner, marketingData,
+  MarketingClientRequest, marketingDocumentStorageKey,
 } from "@payroll/contract";
+import { MarketingPlanShown } from "../services/plan-shown";
 
 function def<S extends z.ZodType>(
   schema: S, key: (r: z.infer<S>) => string, createOnly = false,
 ) {
   return { schema, key, createOnly };
 }
-
-// contract: missing. A request the client makes in the app, kept for
-// the orchestrator to turn into a trigger. The contract's call-back
-// event has a platform and a verified signature, which a request has
-// not. Fields: the client, an id the app made, the kind (always
-// `client-request`), who asked (a client user), their words (data) and
-// when. Key: the id. Written once.
-const MarketingClientRequest = z.strictObject({
-  id: MarketingId, client: MarketingClientId,
-  kind: z.literal("client-request"),
-  by: MarketingSigner.refine((s) => s.role !== "operator",
-    { message: "a client's user asks" }),
-  wordsData: marketingData(2000), at: Timestamp,
-});
-export type MarketingClientRequest = z.infer<typeof MarketingClientRequest>;
 
 /** Each collection: its schema and its key. */
 export const MARKETING_COLLECTIONS = {
@@ -80,6 +66,7 @@ export const MARKETING_COLLECTIONS = {
   "queue-item": def(MarketingQueueItem, (r) => r.id),
   flag: def(MarketingFlag, (r) => r.id, true),
   classification: def(MarketingClassification, (r) => r.event, true),
+  "plan-shown": def(MarketingPlanShown, (r) => r.approval, true),
   "client-request": def(MarketingClientRequest, (r) => r.id, true),
   release: def(MarketingRelease, (r) => r.id),
   batch: def(MarketingBatch, (r) => r.id),
@@ -125,8 +112,7 @@ export const MARKETING_COLLECTIONS = {
   "callback-event": def(MarketingCallbackEvent, (r) => r.id, true),
   payload: def(MarketingStoredPayload, (r) => r.ref.ref, true),
   conversation: def(MarketingConversation, (r) => r.id),
-  document: def(MarketingStoredDocument, (r) =>
-    `${r.envelope.artifact}/${r.envelope.version}`),
+  document: def(MarketingStoredDocument, marketingDocumentStorageKey),
 } as const;
 
 /** The name of a collection. */
