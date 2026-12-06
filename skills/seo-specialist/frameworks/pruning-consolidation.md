@@ -1,0 +1,70 @@
+# Framework: pruning and consolidating content
+
+Verified: 2026-12-06.
+
+Use when: a site has many thin, outdated or overlapping pages. Not for:
+deleting content because a tool shows "low traffic"; that is a hunch.
+
+## What Google says
+
+- Google warns against removing lots of older content purely to improve
+  rankings, and against faking freshness. [S28]
+- Core update guidance says deleting content is a last resort and that
+  there are no quick fixes. [S32]
+- So prune to reduce confusion and cost, never as a ranking trick.
+
+## Decision tree per URL (apply in this order)
+
+1. Does it earn clicks, conversions or links (last 12 months)? Keep and
+   improve if it is below standard; do not touch what works.
+2. Does a better page cover the same intent? Merge: move the useful
+   parts into the better page, then 301 redirect the weaker URL to it.
+   [S4][S5]
+3. Is the topic valuable but the page weak? Rewrite; keep the URL.
+4. Is it needed by users but useless to search (cart, account,
+   thank-you, internal search)? Keep, mark `noindex`, and do not block
+   it in robots.txt while noindex is the goal. [S16]
+5. Is it outdated, with no replacement and no links? Return 404 or 410. [S5]
+6. Is it a near-duplicate (suburb pages with the same text)? Consolidate
+   to one page that serves the area, redirect the rest. [S26]
+
+## Evidence to gather first
+
+A sheet with, per URL: indexed status, clicks and impressions (12
+months), conversions, referring domains, internal inlinks, word count,
+last update, intent. Done when every URL has an action and a reason.
+
+## Redirect rules
+
+- One hop, permanent redirect, to the closest relevant page. Mass
+  redirects to the home page may be treated as soft 404. [S12]
+- Keep redirects at least a year. [S12]
+- Update internal links to the new target. [S4]
+
+## Process and safety
+
+1. Prune in waves of no more than 10 to 20 per cent of indexed pages
+   per month [judgment].
+2. Log the date and URL list of each wave.
+3. Watch impressions for the merged target pages and indexing counts for
+   4 to 8 weeks.
+4. Roll back by restoring a redirect or page if a merged cluster loses
+   more than 15 per cent of impressions with no explanation
+   [judgment].
+
+## Failure modes
+
+- Redirecting everything to the home page. Detect: soft 404 status in
+  the page indexing report.
+- Deleting pages with backlinks. Detect: referring domains column in
+  the sheet; redirect those pages instead.
+- Pruning during a core update rollout, which confuses attribution; wait
+  until the rollout finishes plus a week. [S32]
+
+## Worked mini-example
+
+Daleel has 38 blog posts, 21 with under 50 clicks in 12 months. Eleven
+overlap on "AC maintenance tips". Merge into one guide, 301 the other
+ten to it, update 14 internal links, remove the ten from the sitemap.
+Expected result: one stronger page and a cleaner crawl; no traffic gain
+is promised.

@@ -1,0 +1,69 @@
+# Framework: Core Web Vitals
+
+Verified: 2026-12-06.
+
+Use when: a client asks about speed, or an audit shows slow templates.
+Not for: arguing that speed alone will lift rankings; it will not.
+
+## The three metrics and thresholds
+
+- LCP (largest contentful paint, loading): good at 2.5 seconds or
+  less. [S24]
+- INP (interaction to next paint, responsiveness): good at 200
+  milliseconds or less; poor above 500 milliseconds. [S24][S25]
+- CLS (cumulative layout shift, visual stability): good at 0.1 or less;
+  poor above 0.25. [S24][S25]
+- Poor LCP is above 4 seconds. [S25]
+- A page group passes only when the 75th percentile of real visits meets
+  the "good" target for all three metrics. [S24][S25]
+- FID is retired: INP replaced it, and FID support ended on 9 September
+  2024. Do not report FID. [S24]
+
+## What speed does for ranking
+
+Google says there is no single page-experience signal; its ranking
+systems use many signals that align with page experience, and good
+scores do not guarantee top rankings. Treat Core Web Vitals as a
+tie-breaker and a conversion lever, not as a rankings plan. [S24]
+Chasing a perfect lab score purely for SEO may not be the best use of
+time, so fix the worst template first and stop when it passes. [judgment]
+
+## Field data first, lab data second
+
+- Field data: the Search Console report and the CrUX API (28-day window;
+  mobile and desktop separately; status by the worst metric). [S25][S45]
+- Lab data: Lighthouse and PageSpeed Insights lab runs show causes but
+  cannot measure INP; total blocking time is the lab proxy. [S24]
+- When a URL group has no field data (low traffic), report "insufficient
+  data" and use lab results for diagnosis only.
+
+## Diagnosis order (stop at the first cause that explains it)
+
+1. LCP slow: find the LCP element (usually a hero image or heading).
+   Check server response time, render-blocking CSS and scripts, image
+   size and format, and whether the hero image is lazy-loaded (it must
+   not be). Preload the hero image. [judgment]
+2. CLS high: find shifting elements; set width and height on images
+   and embeds, reserve space for banners, consent bars and late-loading
+   fonts. Cookie banners are a frequent cause on UAE sites.
+3. INP poor: find long tasks; cut third-party tags (chat widgets, tag
+   manager clutter, review widgets), split heavy scripts, defer
+   non-critical code.
+
+## UAE notes
+
+Visitors are mostly on mobile and on strong networks, but the test
+profile for lab runs should still be a mid-range phone; WhatsApp and
+call buttons loaded through scripts are a common INP cost. Hosting in
+the region lowers server response time for UAE users; see [UAE](../uae.md).
+
+## Worked mini-example
+
+Sahaab Skin Clinic (WordPress, slow on mobile). Field data shows LCP at
+the 75th percentile of 4.6 seconds on service pages, INP good, CLS 0.18.
+Cause: a 1.9 MB hero photo served full size and a late-loading chat
+widget shifting the booking button. Change set: serve the hero as a
+sized, compressed responsive image, preload it, reserve a fixed-height
+slot for the widget. Target: LCP below 2.5 s and CLS below 0.1 after the
+28-day window refreshes; report "pass" only when the Search Console
+status changes, since the window lags the fix.
