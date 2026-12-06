@@ -6,7 +6,9 @@ import {
   marketingOrNotApplicable,
   marketingProse,
 } from "./marketing-fields";
-import { MarketingStepId, MarketingUsdMicros } from "./marketing-product-ids";
+import {
+  MarketingHash, MarketingStepId, MarketingUsdMicros,
+} from "./marketing-product-ids";
 
 /** The creative file pattern: lower case, language and version last. */
 export const MARKETING_FILE_NAME = new RegExp(
@@ -26,6 +28,8 @@ export const MarketingDeliveredFile = z.strictObject({
     truePeakDbtp: z.number().min(-40).max(3),
   })),
   fileSizeKb: z.number().int().min(1),
+  /** The hash of the file the host rendered for the piece. */
+  fileHash: MarketingHash.optional(),
 });
 
 /** The closed list of results of a check item (video-editing inputs). */
