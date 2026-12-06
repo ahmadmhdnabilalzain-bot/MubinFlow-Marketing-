@@ -6,7 +6,8 @@
 // given is a way that is not connected.
 import type { MarketingPlatform } from "@payroll/contract";
 import {
-  marketingPublicFirst, marketingRefuse, type MarketingPublicFigures,
+  marketingPublicFirst, marketingRefuse, type MarketingAnswer,
+  type MarketingPublicCode, type MarketingPublicFigures,
 } from "../ports";
 
 /** The adapters a host may give; each is optional. */
@@ -44,18 +45,20 @@ MarketingPublicFigures {
       ? marketingRefuse("not-offered", `no source serves ${p}`)
       : marketingRefuse("not-connected", needs);
   };
-  const lost = (r: { ok: boolean; code?: string }) =>
-    !r.ok && (r.code === "not-offered" || r.code === "not-connected");
+  // Where an adapter answered for the platform, its own words stand
+  // (they name the secret or the page); Instagram, whose two ways
+  // both refused, and a platform no adapter was given for, are named.
+  async function through<T extends object>(p: MarketingPlatform,
+    ask: (port: MarketingPublicFigures) =>
+    Promise<MarketingAnswer<T, MarketingPublicCode>>) {
+    const r = await ask(marketingPublicFirst(chain(p)));
+    const lost = !r.ok && (r.code === "not-offered"
+      || r.code === "not-connected");
+    return lost && (p === "instagram" || chain(p).length === 0)
+      ? none(p) : r;
+  }
   return {
-    account: async (c, w) => {
-      const r = await marketingPublicFirst(chain(w.platform))
-        .account(c, w);
-      return lost(r as never) ? none(w.platform) : r;
-    },
-    posts: async (c, q) => {
-      const r = await marketingPublicFirst(chain(q.platform))
-        .posts(c, q);
-      return lost(r as never) ? none(q.platform) : r;
-    },
+    account: (c, w) => through(w.platform, (x) => x.account(c, w)),
+    posts: (c, q) => through(q.platform, (x) => x.posts(c, q)),
   };
 }

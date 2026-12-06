@@ -125,6 +125,8 @@ export async function seedClient(p: Pilot, d: Decisions):
   const consents = [{ wording: "Automated posting is allowed.",
     givenAt: new Date().toISOString() }];
   for (const platform of d.platforms ?? (d.sample ? demo : [])) {
+    // a platform linked for real is linked by `linkReal`, not here
+    if (p.real.includes(platform)) continue;
     if (!demo.includes(platform)) {
       return fail("platform", `${platform} is not a demo platform`);
     }

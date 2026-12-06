@@ -95,6 +95,17 @@ describe("the composed public figures port", () => {
     expect(a).toMatchObject({ ok: false, code: "not-connected" });
     expect(a.message).toMatch(/Google/);
   });
+  it("an adapter that answers for the platform keeps its own words",
+    async () => {
+      const google: MarketingPublicFigures = {
+        account: async () => marketingRefuse("not-offered", "its page "
+          + "does not say the header is read"),
+        posts: async () => marketingRefuse("not-offered", "same") };
+      const a = await asks(marketingPublicRoute({ google }), "youtube",
+        "chan");
+      expect(a).toMatchObject({ ok: false, code: "not-offered" });
+      expect(a.message).toMatch(/header is read/);
+    });
   it("another platform is not offered", async () => {
     const port = marketingPublicRoute({ meta: scripted().port,
       provider: scripted().port, google: scripted().port });
