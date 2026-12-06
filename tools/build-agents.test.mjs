@@ -6,7 +6,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
-  generate, checkAgents, writeAgents, linkedPacks,
+  generate, checkAgents, writeAgents, linkedPacks, HOME_PACKS,
 } from './build-agents.mjs';
 import { bodySchema, jsonText } from './lib/build-shapes.mjs';
 import { scalarLines } from './lib/build-yaml.mjs';
@@ -85,6 +85,9 @@ function fixture() {
     'Dates: [d](../../dates/SKILL.md#x). Boss: [b](../../boss/SKILL.md).');
   put(root, 'skills/law/SKILL.md', skill('law', 'Law.'));
   put(root, 'skills/dates/SKILL.md', skill('dates', 'Dates.'));
+  for (const h of HOME_PACKS) {
+    put(root, `skills/${h}/SKILL.md`, skill(h, 'Home.'));
+  }
   return root;
 }
 
@@ -107,8 +110,12 @@ test('skills: the own pack, then linked shared packs, sorted', () => {
   const text = generate(fixture(), CTX)['agents/aide/agent.md'];
   const at = text.indexOf('skills:\n');
   assert.equal(text.slice(at, text.indexOf('tools:')),
-    'skills:\n  - "../../skills/aide"\n  - "../../skills/dates"\n'
-    + '  - "../../skills/document-shapes"\n  - "../../skills/law"\n');
+    'skills:\n  - "../../skills/aide"\n  - "../../skills/compliance"\n'
+    + '  - "../../skills/dates"\n  - "../../skills/document-shapes"\n'
+    + '  - "../../skills/ecommerce"\n  - "../../skills/law"\n'
+    + '  - "../../skills/measurement"\n'
+    + '  - "../../skills/platform-specs"\n'
+    + '  - "../../skills/uae-market"\n');
   assert.ok(!text.includes('skills/boss'));
 });
 
@@ -341,4 +348,27 @@ test('every agent file attaches the shapes skill', () => {
       path.join(ROOT, 'agents', id, 'agent.md'), 'utf8');
     assert.match(text, /\n {2}- "\.\.\/\.\.\/skills\/document-shapes"\n/);
   }
+});
+
+test('every agent file has the five home packs attached', () => {
+  assert.equal(HOME_PACKS.length, 5);
+  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+    const text = fs.readFileSync(
+      path.join(ROOT, 'agents', id, 'agent.md'), 'utf8');
+    for (const h of HOME_PACKS) {
+      assert.ok(text.includes(`  - "../../skills/${h}"\n`), `${id}: ${h}`);
+    }
+  }
+});
+
+test('a missing home pack is refused', () => {
+  const root = fixture();
+  fs.rmSync(path.join(root, 'skills/ecommerce'), { recursive: true });
+  assert.throws(() => generate(root, CTX), /home pack skills\/ecommerce/);
+});
+
+test('the shapes SKILL.md says what a shape does not carry', () => {
+  const text = generate(fixture(), CTX)['skills/document-shapes/SKILL.md'];
+  assert.match(text, /rules across fields/);
+  assert.match(text, /names them in its refusal/);
 });

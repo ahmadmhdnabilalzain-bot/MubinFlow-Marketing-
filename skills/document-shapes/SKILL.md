@@ -34,5 +34,8 @@ Each file here is named `<artifact-id>.json` and holds four things:
    Where it allows `{ "notApplicable": "..." }`, a section or cell
    that does not apply is that object, with why.
 5. Every text is plain: no control characters.
-6. When `artifact_submit` refuses the document, it lists the paths
+6. A shape does not carry the rules across fields: rows that must add
+   up, a total that must equal its lines, one row per id. The host
+   checks those and names them in its refusal.
+7. When `artifact_submit` refuses the document, it lists the paths
    at fault. Fix those and submit again.
