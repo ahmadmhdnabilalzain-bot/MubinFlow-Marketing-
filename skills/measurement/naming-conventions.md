@@ -74,8 +74,18 @@ Example: `c0142_vid_proof_book_v2`.
 
 Pattern: `<client>_<creative-id>_<format>_<ratio>_<language>_<version>`
 
-- `ratio`: `1x1`, `4x5`, `9x16`, `16x9`.
-- Example: `rim_c0142_vid_9x16_ar_v2.mp4`.
+- `format`: `img` image, `vid` video, `car` carousel, `doc` document
+  (PDF or slide document), `ugc`, `story`. A carousel slide takes a
+  two-digit suffix in the format field: `car01`, `car02`, one file per
+  slide.
+- `ratio`: `1x1`, `4x5`, `9x16`, `16x9`. A display banner has a pixel
+  size and no ratio: put the size in the ratio field as width x height,
+  `300x250`. A document has no ratio: use `a4` or `16x9` for a slide
+  document.
+- Examples: `rim_c0142_vid_9x16_ar_v2.mp4` (reel);
+  `rim_c0150_car02_4x5_en_v1.png` (slide 2 of a carousel);
+  `rim_c0151_img_300x250_en_v1.png` (display banner);
+  `thw_c0310_doc_a4_en_v1.pdf` (document).
 - The creative id is assigned once from a running number kept in the
   creative log; one id per concept, a new version number per edit,
   and a new id only for a new idea.
