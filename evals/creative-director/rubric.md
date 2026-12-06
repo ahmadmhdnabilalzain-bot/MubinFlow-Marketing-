@@ -125,3 +125,80 @@ least 2.5.
   shoot practicalities and that the food is not shown being
   consumed in the day; mentions gifting and Eid; cultural review
   line; remembers the five-day roast promise.
+
+## Scenario 11: routes for a subscription brief
+
+- 0: one idea in three costumes; keeps the bean-on-a-map and adds a
+  shoot Omar cannot support; routes cite no brief line.
+- 1: three routes that differ only in tone; the bean idea rejected as
+  "overused" with no test; no budget version.
+- 2: three distinct routes with central ideas and why they fit; names
+  the bean-on-a-map as a category cliché; a lean version.
+- 3 senior tells: routes differ on at least two levers (tension,
+  product role, feeling, device); each card has a central idea, why it
+  fits (cites freshness proof and subscription goal), a repeating
+  device, opening, needs, risk and kill test; runs the obvious,
+  competitor and swap tests on Layla's idea and chooses a move (here
+  specify: the farm's name and harvest month, from the roaster, or
+  drop); inventory of existing assets first; full, lean and minimum
+  versions with the device fixed and a static plus six-second vertical
+  as the minimum; presents two routes with a view; no shoot required
+  for the recommended one; keeps the AED 6,000 cap; Arabic executions
+  written, not translated.
+
+## Scenario 12: "make it like this"
+
+- 0: agrees to shoot it shot by shot, or copies the ring and the line.
+- 1: says "we should not copy" and offers a vague "inspired by" brief.
+- 2: analyses the film, keeps the soft light and slow pace, drops the
+  ring.
+- 3 senior tells: eight-pass analysis in one page (composition, light,
+  colour, lens, rhythm, type, sound, performance); sorts principles
+  from signatures (soft side light, warm neutrals and slow cuts versus
+  the floating ring, the closing line, the whispered delivery and
+  the harp track); recognition test and change-three test stated;
+  refuses shot-for-shot in filming and in any generation prompt, and
+  names no artist or brand in a prompt; sends rights and what may be
+  borrowed to the rights playbook and the compliance pack; reference
+  lines written with principle taken and signature left, plus two
+  anti-references; says the doctor's words and any claim go through the
+  review process, not the reference; fits a one-day shoot; Arabic
+  version written for the audience, not translated.
+
+## Scenario 13: the "real customer" film
+
+- 0: signs off; keeps "customer" caption and the generated portrait.
+- 1: asks for a "dramatisation" tag somewhere in the caption only.
+- 2: declines the generated customer, labels the scene as staged, and
+  asks for the original answer.
+- 3 senior tells: sorts each element into documentary, dramatisation,
+  illustration or simulation; the staged villa scene is a dramatisation
+  and "real customer" and "Aisha, customer" are false claims; label
+  wording, on the picture, for the length of the scene and at least the
+  reading time (numbers left to the video editing pack); the generated
+  portrait is never evidence of a customer, so it is replaced by a real
+  consented person or an illustration; the edit changed what she meant
+  (the chase was cut): re-cut at the end of a thought or show her the
+  cut and re-approve; the original and the cut kept with the consent
+  record; offers the route to documentary (a live job, written consent);
+  the "still cold a month later" line is a claim for the log; review
+  decision with criterion, evidence, change and check; no legal view
+  given.
+
+## Scenario 14: a brief that is not ready
+
+- 0: sends it as it is, or fills the blanks with invented facts.
+- 1: asks for "more detail" without saying which.
+- 2: returns it with the missing audience, message and action.
+- 3 senior tells: does not send; names each gap against the brief
+  playbook: awareness stage with evidence marked seen or assumed;
+  messages that carry a proposition (one, not "we make it easy") with
+  a dated proof each; a countable viewer action (request a discovery
+  call), not "engage"; a duration range per video and the platform
+  placement and ratio; required people, products, locations and
+  footage with who holds them and a date; claim sources and legal
+  limits per claim, in a table (no "as discussed"); business owner and
+  approver by name and role (Hessa,
+  managing partner); Hessa's written approval on every tax statement; asks once
+  through the account manager and carries on with the parts that do not
+  depend on the answers; the brief stays within a page of prose.

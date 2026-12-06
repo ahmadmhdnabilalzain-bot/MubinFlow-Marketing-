@@ -231,6 +231,16 @@
 | Coffee peaks in first weeks | fact | none | needs document | Layla, founder |
 | 48 hours | offer | Not known: Open items | needs document | Layla, founder |
 
+### Claim checks
+- Five days: none held; operations not yet asked; 2026-12-06; uncertain; ask
+  for approval.
+- Bag date: none held; label proof not seen; 2026-12-06; uncertain; ask for
+  approval.
+- Coffee peaks in first weeks: none; founder's belief only; 2026-12-06;
+  unsupported; remove.
+- 48 hours: none held; offer sheet not seen; 2026-12-06; uncertain; ask for
+  approval.
+
 ## Policy and compliance
 - Platform rules: freshness and delivery promises are the client's
   operations promises; the claims log holds each with its owner. No

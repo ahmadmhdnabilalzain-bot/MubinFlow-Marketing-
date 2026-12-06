@@ -34,6 +34,8 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
    never the same sentence twice, placed outside the platform's UI
    safe zones (the designer holds them in `platform-specs`). Keep to
    one line of about six words per card.
+   Hold times and spoken wording:
+   [screen writing](../frameworks/writing-for-screen.md).
 6. **Subtitles**: write them for sound-off viewing; break by meaning,
    not by character count; both languages if the audience is mixed.
 7. **Call to action**: spoken once, shown on the end card, matching

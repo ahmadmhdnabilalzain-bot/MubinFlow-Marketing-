@@ -28,4 +28,45 @@ describe("creative-brief", () => {
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
   });
+  describe("the optional blueprint fields", () => {
+    const without = (p: string) => withPath(good, p, undefined);
+    it("accepts each field present and each absent", () => {
+      for (const p of [
+        "body.reference.businessOwner", "body.reference.approver",
+        "body.objective.viewerAction", "body.audience.awareness",
+        "body.deliverables.0.platform", "body.deliverables.0.duration",
+        "body.messagesAndProof", "body.requiredAssets",
+        "body.claimSources",
+      ]) {
+        expect(MarketingCreativeBrief.safeParse(without(p)).success, p)
+          .toBe(true);
+      }
+    });
+    it("accepts a duration range on a video row", () => {
+      const row = good.body.deliverables.find((d: any) => d.duration);
+      expect(row.duration.minSeconds).toBeLessThanOrEqual(
+        row.duration.maxSeconds);
+      expect(MarketingCreativeBrief.safeParse(good).success).toBe(true);
+    });
+    it("holds the fields in the pack's example", () => {
+      const b = good.body;
+      expect(b.audience.awareness.stage).toBeTruthy();
+      expect(b.messagesAndProof.length).toBeGreaterThan(0);
+      expect(b.requiredAssets.length).toBeGreaterThan(0);
+      expect(b.claimSources.length).toBeGreaterThan(0);
+    });
+    it.each([
+      ["an awareness stage outside the list", "body.audience.awareness.stage",
+        "aware"],
+      ["a duration that runs backwards", "body.deliverables.0.duration",
+        { minSeconds: 30, maxSeconds: 10 }],
+      ["a required asset of an unknown kind",
+        "body.requiredAssets.0.kind", "crowd"],
+      ["a message without proof", "body.messagesAndProof.0.proof", undefined],
+      ["a claim source without its limit", "body.claimSources.0.limit",
+        undefined],
+    ])("rejects %s, at its path", (_n, p, value) => {
+      expect(path(p, value)).toBe(p);
+    });
+  });
 });

@@ -129,6 +129,13 @@
 | Registering not filing | fact | none | needs document | Hessa, partner |
 | Documents list | fact | forms | supported | Arjun, business development |
 
+### Claim checks
+- Licence not decisive: none; partner's reading, no page cited; 2026-12-06;
+  unsupported; ask for approval.
+- Registering not filing: none; partner's reading, no page cited; 2026-12-06;
+  unsupported; ask for approval.
+- Documents list: the official forms, read today; 2026-12-06; confirmed; use.
+
 ## Policy and compliance
 - Platform rules: people-first content with a clear byline, review date
   and a plain account of who wrote it, as Google's guidance asks [S1];
