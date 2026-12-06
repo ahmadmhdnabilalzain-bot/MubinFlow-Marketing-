@@ -7,7 +7,8 @@ The client's funnel runs through WhatsApp, phone or an instant form
 
 ## Inputs
 
-`paid-media-plan`, `copy-deliverable`, the client's reply process
+`paid-media-plan`, `copy-deliverable`, `access-checklist` (consent
+and data-use notes), the client's reply process
 (who answers, hours, speed), CRM or sheet for outcomes.
 
 ## Steps

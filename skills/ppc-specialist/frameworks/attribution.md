@@ -15,17 +15,18 @@ different numbers. Definitions of models live in the
   minimum [S40].
 - Google windows: click-through default 30 days (1 to 90); engaged-view
   default 3 days; view-through default 1 day [S41].
-- Meta standard settings: click-through 1 or 7 days after a link
-  click; view-through 1 day after impression; engaged view 1 day after
-  a non-link engagement. Results are not comparable across ad sets with
-  different settings [S5].
+- Meta: the click and view windows are listed in the attribution file
+  of the [measurement pack](../../measurement/SKILL.md); use that list.
+  Results are not comparable across ad sets with different settings
+  [S5].
 - LinkedIn: windows of 1, 7, 30 or 90 days; default and recommended 90
   click and 90 view, but older pages said 30 and 7, so read the setting
   on the account [S71].
 
 ## Why numbers disagree
 
-1. Different windows and models (7-day click against 30-day click).
+1. Different windows and models (7-day click against 30-day
+   click).
 2. View-through counted by one platform and not by the others.
 3. Each platform claims the sale; the sum exceeds the real total.
 4. Browser blocking and consent reduce analytics but not server events.
@@ -37,7 +38,9 @@ different numbers. Definitions of models live in the
 2. Put the client's record (sheet, CRM, store) in one table by day.
 3. Compare each platform's count with the record. Compute
    gap = platform / record - 1.
-4. Gap under 25%: report both and use the record for decisions.
+4. Spend against the invoice follows the data-quality checklist in the
+   [measurement pack](../../measurement/SKILL.md). For conversions, a
+   gap under 25% [judgment]: report both and use the record for decisions.
    Gap over 25% [judgment]: find the cause (duplicates, spam, windows)
    before reporting.
 5. Use blended efficiency (revenue over total marketing) as the

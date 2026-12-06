@@ -25,7 +25,10 @@ requirements.
 3. Viewability: Google counts a display ad viewable at 50% of pixels
    for 1 second, large ads (242,500 pixels or more) at 30%, and
    video at 50% for 2 seconds [S87][S103]. Buy on viewable
-   impressions; set a floor of 60% viewable [judgment].
+   impressions. The viewable-impression definition and its warning level
+   (below about 50% signals a quality problem) are in the
+   [measurement pack](../../measurement/SKILL.md); the agency's own
+   buying floor is 60% viewable [judgment].
 4. Supply path: buy only publishers with `ads.txt` and `sellers.json`
    entries that name the seller; check the file on the publisher's
    domain [S90]. No primary source lists UAE publishers; build

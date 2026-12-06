@@ -11,8 +11,8 @@ the paid platforms need.
 
 The algorithm optimises to the event you give it. A page-view counted
 as a conversion teaches it to find people who view pages. Give it the
-deepest event that still happens often enough (about 30 a month per
-Google campaign, 50 a week per Meta ad set).
+deepest event that still happens often enough for the volumes in
+[bidding](bidding.md).
 
 ## Meta
 

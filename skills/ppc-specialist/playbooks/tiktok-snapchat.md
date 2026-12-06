@@ -26,9 +26,8 @@ food, retail, events).
    regulator's permit [unverified].
 5. Events: pixel plus Events API with the same event ID so duplicates
    merge [S80].
-6. Learning: expect volatility until about 25 results or 7 days; 50
-   conversions is the main sign of exit [S75][S76]. Do not
-   edit in the meantime.
+6. Learning: see [bidding](../frameworks/bidding.md) for TikTok's
+   volumes. Do not edit in the meantime.
 7. Creative: new hook every 5 to 7 days for small audiences
    [judgment]; native vertical, sound-on, subtitles in Arabic and
    English.

@@ -5,7 +5,8 @@ attach the evidence to the `campaign-build`. One fail means no launch.
 
 ## Commercial
 
-- [ ] Break-even CPA and ROAS are written, with margin source.
+- [ ] Break-even cost and return are written on contribution, with
+      the source of the client's costs.
 - [ ] Target CPA is at or under break-even CPA.
 - [ ] Daily and monthly caps are in the build and match the plan.
 - [ ] Billing is active, with a payment method that will not fail
@@ -25,20 +26,22 @@ attach the evidence to the `campaign-build`. One fail means no launch.
 - [ ] Names follow the naming convention.
 - [ ] Locations, languages and schedule match the plan.
 - [ ] Every ad has a final URL with UTM and a working destination.
-- [ ] Copy matches the approved `copy-deliverable`; creative matches
-      the approved `design-deliverable`.
+- [ ] Copy matches the signed-off `copy-deliverable`; creative matches
+      the signed-off `design-deliverable`.
 - [ ] Negative keyword lists are attached where search is bought.
 - [ ] Brand and competitor terms are in their own campaigns.
 
 ## Policy
 
 - [ ] Sector rules checked (clinic, property, finance, alcohol, tax).
-- [ ] Required approval or licence numbers are in the ad or page.
+- [ ] Required licence or permit numbers, and the client's approval
+      where the sector needs it, are on record and in the ad or page.
 - [ ] No personal-attribute targeting or wording.
 - [ ] Consent basis is recorded for any customer-list audience.
 
 ## Control
 
-- [ ] Campaigns are uploaded paused; the unpause time is agreed.
+- [ ] Campaigns are uploaded paused; a person's release and the
+      unpause time are recorded.
 - [ ] Alert or daily check is scheduled for hours 4, 24 and 72.
 - [ ] Rollback is written: what to pause first, and who is told.

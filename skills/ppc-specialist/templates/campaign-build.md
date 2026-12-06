@@ -1,22 +1,24 @@
-# Template: campaign-build
+# Campaign build (`campaign-build`)
 
-Artifact id `campaign-build`. Producer: PPC Specialist. Sign-off:
-performance lead. Inputs: the signed `paid-media-plan`,
-`copy-deliverable`, `design-deliverable`, `keyword-map`. One build
-sheet per platform. A person must be able to upload it without asking
-a question.
+- Client: <client>
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `ppc-specialist`
+- Status: draft | in review | changes requested | signed off | released
+- Built from: `paid-media-plan` v<n>, `copy-deliverable` v<n>,
+  `design-deliverable` v<n>, `keyword-map` v<n>
+- Reviews: `marketing-analyst`: agree | change | object, <date>
+- Sign-off: `performance-lead`, <date>
+- Release: <who>, <date>, level <n> | standing release <name>
 
-## 1. Header
+One build sheet per platform. A person must be able to upload it
+without asking a question.
 
-- Client, platform, account name, plan version, build date, author,
-  status (draft, ready, launched).
-
-## 2. Account settings
+## 1. Account settings
 
 - Currency (AED), time zone, tracking template and UTM rules, auto-tag,
   attribution settings, conversion actions in use with primary flags.
 
-## 3. Campaign table
+## 2. Campaign table
 
 One block per campaign:
 
@@ -25,40 +27,53 @@ One block per campaign:
 - Locations and location option; languages; schedule; devices.
 - Network and placement settings; inventory type.
 
-## 4. Ad group or ad set table
+## 3. Ad group or ad set table
 
 - Name, audience or keyword theme, bid or cost control, placements,
   optimisation event, attribution window.
 
-## 5. Targeting detail
+## 4. Targeting detail
 
 - Keywords with match type; negatives with level; audiences with size
   and window; exclusions. Every item has a source (keyword map row,
   audience brief line).
 
-## 6. Ads
+## 5. Ads
 
 - One row per ad: final URL with UTM, headlines, descriptions or
   primary text with character counts, assets (links to
   `design-deliverable` ids), pins, call-to-action, language.
-- Copy linked to the `copy-deliverable` id and approver.
+- Copy linked to the `copy-deliverable` id and its sign-off.
 
-## 7. Extensions and assets
+## 6. Extensions and assets
 
 - Sitelinks, callouts, call, location, price, lead form, structured
   snippets; each with text and URL.
 
-## 8. Tracking verification
+## 7. Tracking verification
 
 - Result of the [tracking check](../playbooks/tracking-check.md):
   tag, event, test date, tester, evidence.
 
-## 9. Policy review
+## 8. Policy review
 
 - Sector category, restricted terms checked, approvals attached
   (permit or licence numbers where the sector needs them).
 
-## 10. Launch conditions
+## 9. Launch conditions
 
-- Go-live date and time, guardrails, who unpauses, first checks at
-  hours 4, 24, 72 ([launch](../playbooks/launch-72h.md)).
+- Go-live date and time, guardrails, who unpauses after release, first
+  checks at hours 4, 24, 72 ([launch](../playbooks/launch-72h.md)).
+
+## Open items
+
+| Item | Owner | Due |
+| --- | --- | --- |
+| Policy risks, missing approvals, tracking gaps | | |
+
+## Hand-off
+
+| To | What they do next | By |
+| --- | --- | --- |
+| `performance-lead` | Sign off the build; prepare it for release | <date> |
+| `marketing-analyst` | Check tracking evidence in section 7 | <date> |

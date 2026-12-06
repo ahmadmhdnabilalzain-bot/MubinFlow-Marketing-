@@ -25,9 +25,10 @@ current baseline, budget reserve.
      [S45][S46].
    - Audiences: split by audience with no overlap
      ([audiences](../frameworks/audiences.md)).
-3. Size: each cell needs at least 50 optimisation events in the test
-   window [S2]. If budget cannot buy that, test a bigger
-   difference or a higher-funnel event [judgment].
+3. Size: each cell needs the learning volume in
+   [bidding](../frameworks/bidding.md) in the test window. If the
+   budget cannot buy that, test a bigger difference or a
+   higher-funnel event [judgment].
 4. Do not edit during the test; edits reset learning [S4].
 5. Run for a full cycle and at least 14 days; avoid weeks with a
    holiday shift.

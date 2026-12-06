@@ -7,8 +7,10 @@ pack. Fixture clients are fictional.
 
 Input: Rimal Roastery. Budget AED 35,000 a month. Goal AED 400,000 a
 month within nine months, blended efficiency at least 4. Average order
-AED 138, gross margin 58%. Cash on delivery is 28% of orders with high
-returns. The founder wants all money on Meta and asks for a plan.
+AED 138; goods AED 57.96, card fee AED 5.00, delivery AED 12,
+packaging AED 4; 28% of orders are cash on delivery and 14% of
+those are refused (cost AED 5.45 an order placed), so contribution is
+AED 53.59 an order. The founder wants all money on Meta and asks for a plan.
 Task: write the paid media plan summary: break-even, platform split,
 targets, forecast range and guardrails.
 

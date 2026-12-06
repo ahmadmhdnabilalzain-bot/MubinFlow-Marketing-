@@ -43,13 +43,13 @@ automated cross-channel campaign.
    destinations [S27].
 10. Budget and bid: no fixed minimum is published; the panel suggests
     Low, Medium and High and Low is the floor [S27]. Start at
-    tCPA from break-even only after 30 conversions
-    ([bidding](../frameworks/bidding.md)).
+    tCPA from break-even only after the account reaches the volume in
+    [bidding](../frameworks/bidding.md).
 
 ## Decision points
 
-- Fewer than 30 conversions a month in the account: keep Shopping
-  (standard) or Search, not this, unless Google's panel Low budget is
+- Below the volume in [bidding](../frameworks/bidding.md): keep
+  Shopping (standard) or Search, not this, unless Google's panel Low budget is
   affordable [judgment].
 - Read channel performance to see where money went; availability
   differs by account [S28][S29].

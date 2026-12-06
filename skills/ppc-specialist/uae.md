@@ -59,8 +59,10 @@ in paid campaigns.
 
 ## Calendar and bidding
 
-- Ramadan 2027 is expected to start on 8 February 2027, with Eid
-  al-Fitr on 9 or 10 March 2027, pending moon sighting
+- Ramadan 2027 is forecast to start about 8 February 2027, with Eid
+  al-Fitr about 9 or 10 March 2027 (estimates; the dates in the
+  [UAE market pack](../uae-market/SKILL.md) planner apply), pending moon
+  sighting
   [S93][S94]. Official dates are set by sighting.
 - Private-sector working hours were cut by two hours a day in Ramadan
   2026, with flexible schedules [S95]; expect a similar rule
@@ -91,7 +93,8 @@ in paid campaigns.
   own permit process [unverified]. Put the number in every ad and page
   where required.
 - Alcohol: not allowed on Meta in the UAE [S101].
-- Gaming: licensed operators only on Google [S102].
+- Gaming: licensed operators only on Google [S102]; it stays a
+  compliance stop whatever the platform allows.
 - Tax and finance (Tharwa): no promises of a tax outcome; dated claims.
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

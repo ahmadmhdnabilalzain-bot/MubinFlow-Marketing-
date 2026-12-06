@@ -1,8 +1,17 @@
-# Example: campaign build for Daleel Home Care (fictional)
+# Campaign build (`campaign-build`)
 
-Artifact `campaign-build`, Google Search, Abu Dhabi, version 1.
-Plan: `paid-media-plan` v1 (AED 18,000 a month; goal 600 booked jobs a
-month at no more than AED 45 per booked job). Status: ready, paused.
+- Client: Daleel Home Care (fictional)
+- Version: v1, 2026-12-10
+- Author: `ppc-specialist`
+- Status: signed off
+- Built from: `paid-media-plan` v1, `copy-deliverable` v1,
+  `keyword-map` v1
+- Reviews: `marketing-analyst`: agree, 2026-12-11
+- Sign-off: `performance-lead`, 2026-12-12
+- Release: account manager and Khalid, 2026-12-13, level 1
+
+Google Search, Abu Dhabi, built paused. Plan: AED 18,000 a month; goal
+600 booked jobs a month at no more than AED 45 per booked job.
 
 ## 1. Account settings
 
@@ -12,8 +21,11 @@ month at no more than AED 45 per booked job). Status: ready, paused.
   secondary action; booked job imported weekly as the primary.
 - Attribution: data-driven; click window 30 days.
 - Economics: 46% of leads become booked jobs, so AED 45 per booked job
-  means at most AED 20.70 per lead (45 x 0.46). Gross margin is 42% on
-  one-off jobs (AED 290, so AED 122 profit) and 55% on annual contracts.
+  means at most AED 20.70 per lead (45 x 0.46). A one-off job of AED 290
+  at 42% margin leaves AED 122, used as contribution (assumption from
+  the measurement pack's method), so AED 45 is 37% of the first job and
+  28% of the AED 160 twelve-month contribution per first-time customer
+  ([break-even](../frameworks/break-even.md)).
 
 ## 2. Campaigns
 
@@ -68,9 +80,10 @@ month at no more than AED 45 per booked job). Status: ready, paused.
 ## 6. Capacity control
 
 - Mariam sets a daily job cap. If bookings hit 90% of technician
-  capacity by 14:00, the performance lead reduces daily budgets by
-  50% through a pre-approved rule (step above the usual 20% is allowed
-  for capacity only, recorded in the plan).
+  capacity by 14:00, the agent pauses or cuts the Search budgets by 50%
+  as a safe stop under a rule in the plan (capacity only), tells the
+  performance lead and account manager, and restarting is a person's
+  release.
 - Summer peak: raise the Search budget no more than 20% a week.
 
 ## 7. Tracking verification
@@ -83,3 +96,17 @@ month at no more than AED 45 per booked job). Status: ready, paused.
 - Go live Sunday 09:00; checks at hours 4, 24 and 72
   ([launch](../playbooks/launch-72h.md)); cap AED 450 a day in total
   for Search.
+
+## Open items
+
+| Item | Owner | Due |
+| --- | --- | --- |
+| Al Ain review request campaign before Al Ain budget | Mariam | 2026-12-20 |
+| Which reading of the 600-job goal applies | `performance-lead` | 2026-12-12 |
+
+## Hand-off
+
+| To | What they do next | By |
+| --- | --- | --- |
+| `performance-lead` | Sign off; prepare for release | 2026-12-12 |
+| `marketing-analyst` | Check call and booked-job imports | 2026-12-14 |

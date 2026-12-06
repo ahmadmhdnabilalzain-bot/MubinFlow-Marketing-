@@ -1,8 +1,14 @@
-# Example: paid media plan for Sahaab Skin Clinic (fictional)
+# Paid media plan (`paid-media-plan`)
 
-Artifact `paid-media-plan`, version 1, 2026-12-06. Client: Sahaab Skin
-Clinic, Jumeirah, Dubai. Author: PPC Specialist. Approver: performance
-lead. Period: January to June 2027.
+- Client: Sahaab Skin Clinic (fictional)
+- Version: v1, 2026-12-06
+- Author: `ppc-specialist`
+- Status: signed off
+- Built from: `budget-allocation` v1, `marketing-strategy` v1,
+  `measurement-plan` v1, `keyword-map` v1
+- Sign-off: `performance-lead`, 2026-12-08
+
+Period: January to June 2027.
 
 ## 1. Objective and break-even
 
@@ -11,11 +17,12 @@ lead. Period: January to June 2027.
 - Value: first visit AED 650; twelve-month patient value AED 4,200.
   Gross margin 60% on treatments; 72% of booked consultations attend;
   48% of those buy a treatment.
-- At the cap, cost per attended visit is 260 / 0.72 = AED 361 and per
-  treatment buyer 361 / 0.48 = AED 752, against twelve-month gross
-  profit of AED 2,520 (4,200 x 0.60). It pays back over twelve months,
-  not on the AED 650 first visit (gross profit AED 390); the plan says
-  so to the client.
+- Cost per new patient (treatment buyer), the per-buyer basis used for
+  this plan: 260 / (0.72 x 0.48) = AED 752. Twelve-month contribution
+  per patient is AED 2,520 (4,200 x 0.60; the treatment margin is
+  used as contribution, an assumption from the measurement pack's
+  method). AED 752 is 30% of it: the plan pays back over twelve
+  months, not on the AED 650 first visit. Say so to the client.
 - Budget check: AED 25,000 at AED 260 buys 96 bookings a month at the
   cap, so the budget only just covers the goal. Any miss against the
   forecast below means the goal and budget disagree: escalate.
@@ -35,10 +42,11 @@ lead. Period: January to June 2027.
 - Healthcare advertising needs the regulator's approval before it runs;
   the brief shows no approval number. No ad is built until Faisal
   supplies it and Dr Reem signs the claims.
-- No before-and-after images; no outcome promises; no "best" or
-  "only". Google disallows some healthcare topics in the UAE
+- Before-and-after images: none until approved and consented, per the
+  [compliance pack](../../compliance/SKILL.md). No outcome promises;
+  no "best" or "only". Google disallows some healthcare topics in the UAE
   (fertility, birth control) [S56]; injectables copy is checked
-  against sector rules ([compliance](../../compliance/SKILL.md)).
+  against sector rules.
 - No customer lists or lookalikes for sensitive health categories on
   Google [S58]; Meta lists are used only with consent on record.
 
@@ -86,10 +94,19 @@ lead. Period: January to June 2027.
 2. Doctor-led video against clinic-room video on Meta.
 3. WhatsApp entry against short form.
 
-## 9. Risks
 
-- Approval delay and tracking build delay both move launch.
-- Reply speed: Sahaab's WhatsApp reply must be under 5 minutes in
-  hours ([WhatsApp](../playbooks/whatsapp-lead-forms.md)).
-- Ramadan 2027 begins about 8 February: evening schedule shift
-  ([UAE angle](../uae.md)).
+## Open items
+
+| Item | Owner | Due |
+| --- | --- | --- |
+| Healthcare ad approval number; Dr Reem signs claims | Faisal | 2027-01-05 |
+| Booking, call and WhatsApp tracking live | `marketing-analyst` | 2027-01-10 |
+| WhatsApp reply under 5 minutes in hours | Faisal | 2027-01-10 |
+| Ramadan about 8 Feb (estimate): evening schedule | PPC | 2027-01-25 |
+
+## Hand-off
+
+| To | What they do next | By |
+| --- | --- | --- |
+| `performance-lead` | Prepare the plan for release to the client | 2026-12-09 |
+| `graphic-designer` | Brief Arabic and English creatives | 2026-12-12 |

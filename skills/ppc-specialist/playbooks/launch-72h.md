@@ -11,8 +11,9 @@ stops, export access to platform reports.
 
 ## Steps
 
-1. Unpause at the agreed time, on a working weekday morning so
-   problems show in daytime. Done when each campaign shows eligible.
+1. After a person's release, unpause at the agreed time, on a working
+   weekday morning so problems show in daytime. Done when each
+   campaign shows eligible.
 2. Hour 1: check that ads are approved, not "limited", and that spend
    has started. Pending review can take 1 to 2 days on new Google
    Shopping and similar campaigns [S22].
@@ -65,7 +66,7 @@ in the change log.
 
 ## Spend guardrail
 
-Daily caps from the plan; budget changes need sign-off in the first
+Daily caps from the plan; budget changes need a person's release in the first
 72 hours.
 
 ## Effort

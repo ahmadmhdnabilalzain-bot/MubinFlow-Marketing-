@@ -26,7 +26,8 @@ Conversions API status, customer list.
    placements, or sensitive categories [judgment].
 4. Audiences: broad prospecting, retargeting by window, exclusions
    ([audiences](../frameworks/audiences.md)).
-5. Budget: enough for 50 results a week per ad set
+5. Budget: enough for the learning volume in
+   [bidding](../frameworks/bidding.md) per ad set
    ([bidding](../frameworks/bidding.md)). Done when daily budget times 7
    divided by target CPA is at least 50, else merge ad sets or use a
    higher-funnel event [S3].

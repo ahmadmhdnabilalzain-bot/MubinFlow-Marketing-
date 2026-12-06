@@ -1,69 +1,101 @@
-# Example: paid report for Rimal Roastery (fictional)
+# Paid report (`paid-report`)
 
-Artifact `paid-report`, monthly, March 2027 (illustrative figures for
-a fictional client). Author: PPC Specialist. Sign-off: performance lead.
+- Client: Rimal Roastery (fictional; illustrative figures)
+- Version: v1, 2027-04-02 (monthly report for March 2027)
+- Author: `ppc-specialist`
+- Status: signed off
+- Built from: Shopify and platform exports, `measurement-plan` v2
+- Reviews: `marketing-analyst`: agree, 2027-04-01
+- Sign-off: `performance-lead`, 2027-04-02
+- Release: account manager, 2027-04-03, level 1
 
 ## 1. Headline
 
-Paid media drove AED 118,000 of store revenue in March at a blended
-efficiency (all revenue over all marketing spend) of 4.4, ahead of the
-4.0 target. Meta prospecting is the weak spot: its platform return fell
-because of Eid gifting fatigue. Next month we refresh creative and
-shift AED 3,000 to Search for brewing gear.
+Blended efficiency (all revenue over all marketing spend) was 4.40
+against the 4.0 target, but Meta prospecting lost money on first
+orders: its return of 2.0 is below the break-even of 2.58. We cut Meta
+prospecting by 25% from April, moved AED 3,000 to Search, and paused
+TikTok. Decision needed from Layla: approve a funded subscription test.
 
 ## 2. Scorecard
 
-- Media spend AED 35,000 (Meta AED 21,000; Google AED 11,000; TikTok
-  AED 3,000). Total marketing spend AED 41,500 with agency tools.
-- Total revenue AED 182,500; platform-attributed revenue AED 118,000.
-  Blended efficiency: 182,500 / 41,500 = 4.40.
-- Break-even ROAS 1.72 (margin 58%); target first-order ROAS 2.2.
-- Meta: 7-day click, 1-day view; ROAS 2.0 (target 2.2). Google
-  data-driven: ROAS 4.1 (Search incl. brand). TikTok: ROAS 0.9.
+- Media spend AED 35,000: Meta 21,000, Google 11,000, TikTok 3,000.
+  Total marketing spend AED 41,500 with tools.
+- Total revenue AED 182,500: blended efficiency 182,500 / 41,500 =
+  4.40.
+- Break-even return 2.58 (contribution AED 53.59 on an AED 138 order;
+  measurement pack method). Platform returns against it:
+  - Meta (7-day click, 1-day view): 2.0. Loses AED 22 per AED 100
+    spent; AED 4,690 on the month before repeat orders.
+  - Google (data-driven, 30-day click, brand included): 4.1. Earns
+    AED 59 per AED 100, AED 6,514, but brand search inflates it.
+  - TikTok: 0.9. Loses AED 1,952.
+- Repeat: 34% reorder within 90 days, so 90-day contribution per
+  customer is AED 71.8. Meta's first-order cost is above even that, so
+  repeat does not rescue it.
 
 ## 3. Reconciliation
 
-- Orders in Shopify from paid sources: 1,030. Platforms claim 1,190.
-  Gap 15.5%, under the 25% threshold
-  ([attribution](../frameworks/attribution.md)).
-  Cause: view-through on Meta and Google brand double counting.
-- Cash on delivery orders were 28% of orders; delivered orders imported
-  weekly so unreturned sales only are optimised on.
+- Platform-attributed revenue AED 89,800 (651 orders); Shopify orders
+  from paid sources 585. Gap 11%, under the 25% trigger [judgment];
+  cause: view-through on Meta and Google brand overlap.
+- Delivered orders, not placed orders, are imported weekly: 14% of
+  cash-on-delivery orders are refused at the door.
 
 ## 4. What changed
 
-- 3 March: Meta prospecting moved to Advantage+ audience; no budget
-  change (learning reset noted).
-- 10 March: added Eid gifting set; capped retargeting frequency at 5
-  a week.
+- 3 March: Meta prospecting moved to Advantage+ audience (learning
+  reset noted).
+- 10 March: Eid gifting ad set added; retargeting frequency capped at
+  5 a week.
 - 17 March: brand exclusions added to Performance Max.
 
 ## 5. What we learned
 
-- Test: gifting bundle creative against single-origin creative.
-  Gifting won on cost per purchase by 22% over 14 days with 60+ events
-  per cell; decision: keep gifting through Eid, then retest.
-- Retargeting frequency fell from 9 to 5: click rate rose from 0.9% to
-  1.4%; cost per purchase fell 18%.
+- Gifting bundle creative beat single-origin on cost per purchase by
+  22% over 14 days with over 50 results a cell
+  ([bidding](../frameworks/bidding.md) volume met). Keep gifting
+  through Eid, then retest.
+- Retargeting frequency 9 to 5: click rate 0.9% to 1.4%; cost per
+  purchase down 18%.
 
 ## 6. Diagnosis
 
-- Wasted: TikTok AED 3,000 at ROAS 0.9, mostly learning limited. Paused
-  until budget allows 50 purchases a week.
-- Recovered: brand exclusions moved AED 1,400 of Performance Max spend
-  off brand searches.
+- Wasted: Meta prospecting AED 4,690 below break-even; TikTok AED
+  1,952, mostly learning limited.
+- Recovered: brand exclusions moved AED 1,400 off brand searches.
 
 ## 7. Next period
 
-- Plan: April AED 35,000; Meta 17,000; Google 15,000; test reserve
-  3,000. Ramadan ended 9 March: shift schedules back to daytime
+- April media AED 35,000: Meta 15,750 (prospecting down 25%), Google
+  18,250 including AED 3,000 moved to brewing-gear Search, TikTok 0
+  (paused as a safe stop; restart is a release), test reserve inside
+  Google and Meta.
+- Targets: first-order return at or above 2.58 on prospecting, or an
+  agreed funded repeat-order test; target 3.47 for 10% profit after
+  ads ([break-even](../frameworks/break-even.md)).
+- Ramadan ended about 9 March (estimate); schedules back to daytime
   ([UAE angle](../uae.md)).
-- Test: subscription offer on Meta against first-order discount.
-- Decision needed from Layla: approve the subscription discount of 10%.
-- Risk: Eid stock; Omar confirms roast capacity for 12 percent more
-  orders.
+- Goal check: AED 400,000 a month at efficiency 4 needs AED 100,000 of
+  spend; the AED 35,000 budget supports about AED 140,000. Raised with
+  the performance lead.
 
 ## 8. Appendix
 
-- Definitions: blended efficiency is total revenue over total marketing
-  spend. Windows: Google 30-day click; Meta 7-day click, 1-day view.
+- Windows: Google 30-day click; Meta 7-day click, 1-day view.
+- Definitions in the measurement pack.
+
+## Open items
+
+| Item | Owner | Due |
+| --- | --- | --- |
+| Approve a 10% subscription discount test | Layla | 2027-04-10 |
+| Goal against budget gap | `performance-lead` | 2027-04-10 |
+| Stock for Eid gifting volume (12% more orders) | Omar | 2027-04-08 |
+
+## Hand-off
+
+| To | What they do next | By |
+| --- | --- | --- |
+| `account-manager` | Prepare the report for release | 2027-04-03 |
+| `marketing-analyst` | Use the reconciliation in April | 2027-04-30 |
