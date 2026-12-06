@@ -29,6 +29,7 @@ export const MARKETING_SERVICES = [
       "client-brief",
       "access-checklist",
       "onboarding-pack",
+      "arabic-brand-sheet",
       "research-dossier",
       "competitor-watch",
       "marketing-strategy",
@@ -149,6 +150,7 @@ export const MARKETING_SCREENS = {
     documents: [
       { artifact: "access-checklist", when: "always" },
       { artifact: "onboarding-pack", when: "always" },
+      { artifact: "arabic-brand-sheet", when: "always" },
     ],
   },
   terms: { person: "client", gesture: "Accept the terms of service." },

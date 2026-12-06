@@ -20,6 +20,11 @@ import {
   MarketingResourceConfirmation,
 } from "./marketing-art-resource-confirmation";
 import {
+  MARKETING_ARABIC_BRAND_SHEET_HEADER,
+  MARKETING_ARABIC_BRAND_SHEET_SECTIONS,
+  MarketingArabicBrandSheet,
+} from "./marketing-art-arabic-brand-sheet";
+import {
   MARKETING_PROPOSAL_HEADER,
   MARKETING_PROPOSAL_SECTIONS,
   MarketingProposal,
@@ -27,7 +32,7 @@ import {
 
 // Artifact ids that belong in this map:
 // proposal, client-brief, access-checklist, onboarding-pack,
-// resource-confirmation.
+// resource-confirmation, arabic-brand-sheet.
 /** Artifact id -> its entry (schema, sections, header) for this stage. */
 export const MARKETING_STAGE_ONBOARDING = {
   "proposal": {
@@ -49,6 +54,11 @@ export const MARKETING_STAGE_ONBOARDING = {
     schema: MarketingResourceConfirmation,
     sections: MARKETING_RESOURCE_CONFIRMATION_SECTIONS,
     header: MARKETING_RESOURCE_CONFIRMATION_HEADER,
+  },
+  "arabic-brand-sheet": {
+    schema: MarketingArabicBrandSheet,
+    sections: MARKETING_ARABIC_BRAND_SHEET_SECTIONS,
+    header: MARKETING_ARABIC_BRAND_SHEET_HEADER,
   },
   "client-brief": {
     schema: MarketingClientBrief,

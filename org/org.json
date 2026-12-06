@@ -76,7 +76,8 @@
       "reportsTo": "managing-director",
       "manages": [
         "graphic-designer",
-        "copywriter"
+        "copywriter",
+        "arabic-editor"
       ],
       "pipelineAgent": "Creative Director Agent",
       "placedBy": "owner"
@@ -97,6 +98,15 @@
       "reportsTo": "creative-director",
       "manages": [],
       "pipelineAgent": "Graphic Designer Agent",
+      "placedBy": "owner"
+    },
+    {
+      "id": "arabic-editor",
+      "title": "Arabic Language Editor",
+      "group": "creative",
+      "reportsTo": "creative-director",
+      "manages": [],
+      "pipelineAgent": null,
       "placedBy": "owner"
     },
     {

@@ -28,7 +28,8 @@
       "gesture": "Link accounts and confirm access.",
       "documents": [
         { "artifact": "access-checklist", "when": "always" },
-        { "artifact": "onboarding-pack", "when": "always" }
+        { "artifact": "onboarding-pack", "when": "always" },
+        { "artifact": "arabic-brand-sheet", "when": "always" }
       ]
     },
     "terms": {

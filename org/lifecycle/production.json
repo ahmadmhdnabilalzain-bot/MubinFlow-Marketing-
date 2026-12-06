@@ -17,6 +17,15 @@
         { "artifact": "marketing-strategy", "status": "signed-off" },
         { "artifact": "research-dossier", "status": "signed-off" }
       ],
+      "needsWhen": [
+        {
+          "artifact": "arabic-brand-sheet",
+          "status": "signed-off",
+          "when": "the piece carries Arabic",
+          "whenId": "piece-carries-arabic",
+          "holdsWhen": "plan"
+        }
+      ],
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
@@ -51,6 +60,15 @@
         { "artifact": "creative-brief", "status": "draft" },
         { "artifact": "creative-direction", "status": "signed-off" }
       ],
+      "needsWhen": [
+        {
+          "artifact": "arabic-brand-sheet",
+          "status": "signed-off",
+          "when": "the piece carries Arabic",
+          "whenId": "piece-carries-arabic",
+          "holdsWhen": "plan"
+        }
+      ],
       "cadence": "per-campaign",
       "clientApproval": "unless-standing",
       "release": true,
@@ -80,6 +98,13 @@
           "when": "the asset carries copy",
           "whenId": "asset-carries-copy",
           "holdsWhen": "agent"
+        },
+        {
+          "artifact": "arabic-brand-sheet",
+          "status": "signed-off",
+          "when": "the piece carries Arabic",
+          "whenId": "piece-carries-arabic",
+          "holdsWhen": "plan"
         }
       ],
       "cadence": "per-campaign",
@@ -99,6 +124,15 @@
         { "artifact": "content-pillars", "status": "signed-off" },
         { "artifact": "marketing-strategy", "status": "signed-off" }
       ],
+      "needsWhen": [
+        {
+          "artifact": "arabic-brand-sheet",
+          "status": "signed-off",
+          "when": "the piece carries Arabic",
+          "whenId": "piece-carries-arabic",
+          "holdsWhen": "plan"
+        }
+      ],
       "cadence": "monthly",
       "clientApproval": "always",
       "release": true,
@@ -110,6 +144,15 @@
         { "artifact": "content-calendar", "status": "signed-off" },
         { "artifact": "content-pillars", "status": "signed-off" },
         { "artifact": "brand-guidelines", "status": "signed-off" }
+      ],
+      "needsWhen": [
+        {
+          "artifact": "arabic-brand-sheet",
+          "status": "signed-off",
+          "when": "the piece carries Arabic",
+          "whenId": "piece-carries-arabic",
+          "holdsWhen": "plan"
+        }
       ],
       "cadence": "monthly",
       "clientApproval": "none",
