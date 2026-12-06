@@ -109,7 +109,7 @@ true peak?
 
 Expected answer: -23 LUFS and -1 dBTP; short-form content has its own
 supplement (R 128 s1). [S13]
-File: `editing.md`
+File: `editing.md` (points to `video-editing/loudness-standards.md`)
 
 ### Q14
 Which WCAG 2.2 level and criterion cover captions for prerecorded video, and
