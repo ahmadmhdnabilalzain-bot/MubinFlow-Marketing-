@@ -44,7 +44,7 @@ the CRO specialist. Playbook:
 | To | What they do next | By |
 | `account-manager` | <use the verdict in the client call> | <YYYY-MM-DD> |
 | `performance-lead` | <decide on the recommendations> | <YYYY-MM-DD> |
-| `marketing-strategist` | <check findings against the strategy> | <date> |
+| `marketing-strategist` | <check findings against the strategy> | <YYYY-MM-DD> |
 | `cro-specialist` | <use traffic and conversion findings> | <YYYY-MM-DD> |
 ```
 

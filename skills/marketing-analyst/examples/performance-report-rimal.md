@@ -10,25 +10,30 @@
 
 ## Verdict
 Revenue is AED 61,200, AED 8,800 (+17%) above the mean of the four
-preceding weeks (W44 to W47, same weekdays) and above the three-standard-
-deviation limit. The week held the White Friday sale (Friday 27 November),
-so most of the lift is probably the sale; spend ran 13% over the weekly
-plan. Data pulled at: 2026-11-30 08:00 GST.
+preceding weeks (2026-W44 to 2026-W47, same weekdays) and above the
+three-standard-deviation limit. The week held the White Friday sale
+(2026-11-27), so most of the lift is probably the sale; spend ran 13%
+over the weekly plan. Data pulled at: 2026-11-30 08:00 GST. Comparison
+basis: the four-week mean.
 
 ## Scorecard
-Columns: KPI, this week, mean W44-47, change, target or pace, status.
-- Revenue (Shopify, AED): 61,200; 52,400; +16.8%; limits 47,400 to
-  57,400 (four-week limits are a stopgap until eight weeks exist); act
-  (positive).
-- Orders: 420; 380; +10.5%; on pace.
-- Average order (AED): 145.7; 137.9; +5.7%; on pace.
-- Sessions: 21,400; 19,100; +12.0%; on pace.
-- Conversion rate: 1.96%; 1.99%; -0.03 pt; no reliable change.
-- Media spend (AED): 9,100; 8,300; +9.6%; weekly plan 8,077 (35,000 x 12
-  / 52), 113% of it; watch.
-- Revenue per AED spent: 6.73; 6.31; +6.5%; goal at least 4; on pace.
-Four-week revenue values: 51,000, 53,800, 50,900, 53,900 (mean 52,400,
-sample standard deviation 1,675).
+Each KPI: this week; comparison (mean W44-47); change; target or pace;
+status; source.
+- Revenue (AED): 61,200; 52,400; +16.8%; limits 47,400 to 57,400 (four-
+  week limits are a stopgap until eight weeks exist); act; Shopify.
+- Orders: 420; 380; +10.5%; no target, pace as the mean; on pace; Shopify.
+- Average order (AED): 145.7; 137.9; +5.7%; no target, pace as the mean; on
+  pace; Shopify.
+- Sessions: 21,400; 19,100; +12.0%; no target, pace as the mean; on pace;
+  GA4.
+- Conversion rate: 1.96%; 1.99%; -0.03 pt; no target, inside the interval;
+  no reliable change; Shopify and GA4.
+- Media spend (AED): 9,100; 8,300; +9.6%; weekly plan 8,077 (35,000 x 12 /
+  52), actual 113% of it; watch; ad platforms.
+- Revenue per AED spent: 6.73; 6.31; +6.5%; goal at least 4; on pace;
+  Shopify and ad platforms.
+- Four-week revenue values: 51,000, 53,800, 50,900, 53,900 (mean 52,400,
+  sample standard deviation 1,675).
 
 ## What changed and why
 1. Growth came from traffic and basket size, not conversion.
@@ -38,32 +43,37 @@ sample standard deviation 1,675).
      lifted the basket from AED 137.9 to AED 145.7.
    - So what: the lift will not repeat after the sale.
 2. Meta looks better inside Meta than outside it.
-   - What: Meta reports 160 purchases against 98 in GA4: ratio 1.63,
-     last month 1.53. Spend AED 5,300; cost per purchase AED 54 on GA4,
-     AED 33 in Meta.
+   - What: Meta reports 160 purchases against 98 in GA4: ratio 1.63, last
+     month 1.53. Spend AED 5,300; cost per purchase AED 54 on GA4, AED 33
+     in Meta.
    - Cause: probable, the usual view-window overlap; the tracking checks
      passed. Use AED 54 for decisions.
    - So what: raising budget on Meta's 160 would overspend.
 3. Cash on delivery hides sale revenue.
    - What: 29% of orders are cash on delivery (mean 28%) and confirm late;
      the last two days are provisional.
-   - Cause: confirmed. So what: revenue may move by a few percent.
+   - Cause: confirmed.
+   - So what: revenue may move by a few percent.
 
 ## Recommendations
-Columns: action, owner, impact (AED), effort (days), confidence, due.
-Score = impact x confidence / effort.
-1. Hold Meta prospecting budget; `performance-lead`; 4,000 saved a
-   quarter; 1 day; 0.6; 2026-12-02. Score 2,400.
-2. Extend the gifting bundle into December; `social-media-manager`; 9,000
-   over 90 days; 3 days; 0.6; 2026-12-07. Score 1,800.
+Each: action; owner; impact (AED); effort (days); confidence; due; how we
+will know it worked. Score = impact x confidence / effort.
+1. Hold Meta prospecting budget; `performance-lead`; AED 4,000 saved a
+   quarter; 1 day; 0.6; 2026-12-02; spend flat in W49. Score 2,400.
+2. Extend the gifting bundle into December; `social-media-manager`; AED
+   9,000 over 90 days; 3 days; 0.6; 2026-12-07; bundle share of orders
+   above 15%. Score 1,800.
 3. Add a cash-on-delivery confirmation step to the revenue view;
    `marketing-analyst`; AED 0 direct, improves accuracy; 1 day; 0.9;
-   2026-12-04.
+   2026-12-04; revenue ties to delivered orders. Score 0.
 
 ## Data caveats
-- GA4 purchases are about 61% of Meta-claimed purchases; consent-denied
-  users are missing (size not known: the consent rate is read in week 49).
-- Returns from cash on delivery are not netted from revenue yet.
+- GA4 purchases are about 61% of Meta-claimed purchases; size: 62
+  purchases (160 minus 98); consent-denied users are missing, share Not
+  known: read from the consent log on 2026-12-07.
+- Returns from cash on delivery are not netted from revenue; size: Not
+  known: Omar (operations and fulfilment) sends refused orders by
+  2026-12-04.
 
 ## Open items
 | Item | Owner | Due |
