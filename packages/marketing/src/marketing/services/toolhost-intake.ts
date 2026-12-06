@@ -75,6 +75,9 @@ async function choices(env: MarketingToolEnv) {
   return c.ok ? c.record : null;
 }
 
+const NO_BUDGET = "No budget is entered yet. This is not a budget of "
+  + "zero: nothing is stated, and no sum is assumed.";
+
 const NO_SIZING = { available: false, why: "the stated budget, days or "
   + "prices are not all stored yet: size nothing from a guess" };
 
@@ -84,7 +87,10 @@ async function sizingData(env: MarketingToolEnv,
   const s = await ports.store.transaction(run.client, async (tx) =>
     marketingOk({ s: await marketingSizingFor(tx, opts.pricing, run.client,
       run.task.period, ask) }));
-  return s.ok && s.s ? { available: true, ...s.s } : NO_SIZING;
+  if (s.ok && s.s) return { available: true, ...s.s };
+  const b = await ports.store.list(run.client, "period-budget");
+  return b.ok && b.records.length === 0 ? { available: false,
+    why: `${NO_BUDGET} Ask with a sum to see what it buys.` } : NO_SIZING;
 }
 
 async function sizingOf(env: MarketingToolEnv,
@@ -130,7 +136,12 @@ export async function marketingToolIntake(env: MarketingToolEnv,
   }
   if (want("notes")) all.notesData = t.record.notesData;
   if (want("choices")) all.choices = await choices(env);
-  if (want("budgets")) all.budgets = await budgets(env);
+  if (want("budgets")) {
+    all.budgets = await budgets(env);
+    if ((all.budgets as unknown[]).length === 0) {
+      all.budgetsNotice = NO_BUDGET;
+    }
+  }
   if (want("sorted")) all.sorted = t.record.sorted ?? null;
   if (want("sizing")) all.sizing = await sizingData(env);
   if (want("files")) all.files = await files(env, t.record.files);

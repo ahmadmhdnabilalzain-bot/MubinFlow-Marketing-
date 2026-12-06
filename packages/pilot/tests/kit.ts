@@ -30,6 +30,12 @@ export function scripted(seen: MarketingTask[] = []):
       if (t.artifact === "community-rules" && doc?.body?.machineBoundaries) {
         doc.body.machineBoundaries.sendAlone = [];
       }
+      // no platform is linked for a client with none: nothing is bought
+      const tiers = (doc?.body as { tiers?: { buys: { perWeek: number }[] }[]
+        } | undefined)?.tiers;
+      if (t.artifact === "agency-recommendation" && tiers) {
+        for (const x of tiers) for (const b of x.buys) b.perWeek = 0;
+      }
       await r.dispatch(c.tool, c.input);
     }
     return { reason: "finished", turns: 2, costMicros: 1000,
@@ -42,7 +48,8 @@ const OWNER = { userId: "u-owner-1", name: "Sam Owner",
 
 /** A made-up client's decisions: intake only, no approvals. */
 export function decisionsOf(more: Partial<Decisions> = {}): Decisions {
-  return { client: CLIENT, period: "2026-12", people: { owner: OWNER },
+  return { client: CLIENT, period: "2026-12", sample: true,
+    people: { owner: OWNER },
     intake: { by: "owner", at: "2026-12-06T08:00:00+04:00",
       website: "https://demo-bakery.example/",
       socialLinks: [{ platform: "instagram",

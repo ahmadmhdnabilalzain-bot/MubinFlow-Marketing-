@@ -67,11 +67,13 @@ async function scopeOf(ops: MarketingStoreOps, client: string,
     ops.get(client, "period-budget", period),
     ops.get(client, "content-choice", client),
     ops.list(client, "connection"), ops.list(client, "capability")]);
-  if (!b.ok || !c.ok || !conn.ok || !caps.ok) return null;
+  // No budget stored is a state of its own, never a budget of zero.
+  const none = !b.ok && b.code === "not-found";
+  if ((!b.ok && !none) || !c.ok || !conn.ok || !caps.ok) return null;
   const connections = conn.records.map((r) => ({
     platform: r.record.platform, state: r.record.state }));
   const s = marketingScope({ client, period, paidAdvertising,
-    budgets: b.record.budgets,
+    ...(b.ok ? { budgets: b.record.budgets } : {}),
     ticked: connections.map((x) => x.platform), connections,
     capabilities: caps.records.map((r) => ({ platform: r.record.platform,
       ...(r.record.contentKind === undefined ? {}

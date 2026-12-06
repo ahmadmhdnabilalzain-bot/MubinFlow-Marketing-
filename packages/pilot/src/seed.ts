@@ -2,6 +2,8 @@
 // the contract's sample records for what the file does not say, the
 // file's choices over them, and the demo platforms it links. The
 // profile is written last, so a profile means the seeding was whole.
+import { marketingMayAdvertise } from "@payroll/contract";
+import { marketingScope } from "@payroll/engine/marketing";
 import {
   marketingDemoCapabilities, marketingFixture,
   MARKETING_DEMO_PLATFORMS, type MarketingCollection,
@@ -26,24 +28,73 @@ function daysOf(d: Decisions): { days?: number } {
   return days === undefined ? {} : { days };
 }
 
-function records(d: Decisions): [MarketingCollection, Rec][] {
+function sampleRecords(d: Decisions): [MarketingCollection, Rec][] {
   const c = d.choices ?? {};
   const mine = (name: string, more: Rec | undefined, extra: Rec = {}):
     Rec => ({ ...marketingFixture(name), client: d.client, ...extra,
     ...(more ?? {}) });
   return [
-    ["switch", mine("switch", undefined, { review: "on",
-      planApproved: false, pauses: [], level: 0, changedAt:
-      new Date().toISOString(), changedBy: setter(d) })],
     ["period-budget", mine("period-budget", c.periodBudget,
       { period: d.period, ...daysOf(d) })],
     ["content-choice", mine("content-choice", c.contentChoice)],
     ["scope", mine("scope", c.scope, { period: d.period })],
     ["settings", mine("client-settings", c.settings)],
-    ["cost-table", marketingFixture("cost-table")],
-    ["default-mix", marketingFixture("default-mix")],
     ["profile", mine("client-profile", c.profile)],
   ];
+}
+
+const paidOf = (profile: Rec) => {
+  const v = (profile["regulated"] as { verdict?: string } | undefined)
+    ?.verdict;
+  return v === undefined ? "unknown" as const
+    : marketingMayAdvertise(profile as never) ? "allowed" as const
+      : "prohibited" as const;
+};
+
+/** What the file says and nothing else: no sample under it. */
+function ownRecords(d: Decisions):
+  { ok: true; list: [MarketingCollection, Rec][] }
+  | { ok: false; message: string } {
+  const c = d.choices ?? {};
+  if (!c.profile) return { ok: false, message: "the file gives no profile "
+    + "(choices.profile); a client's profile is never taken from a sample" };
+  if (!c.contentChoice) return { ok: false, message: "the file gives no "
+    + "content choice (choices.contentChoice), \"experts\" or ticked "
+    + "kinds; none is taken from a sample" };
+  const own = { client: d.client };
+  const choice = { ...own, ...c.contentChoice };
+  const budget: Rec | null = c.periodBudget
+    ? { ...own, period: d.period, ...daysOf(d), ...c.periodBudget } : null;
+  const scope = c.scope ? { ...own, period: d.period, ...c.scope }
+    : marketingScope({ client: d.client, period: d.period,
+      ...(budget ? { budgets: (budget as Rec)["budgets"] as never } : {}),
+      ticked: [], connections: [], capabilities: [],
+      choice: choice as never, paidAdvertising: paidOf(c.profile) });
+  if ("ok" in scope && scope.ok === false) {
+    return { ok: false, message: "the scope cannot be worked out: "
+      + String(scope.message) };
+  }
+  const record = "ok" in scope && scope.ok ? scope.scope : scope;
+  return { ok: true, list: [
+    ...(budget ? [["period-budget", budget] as [MarketingCollection, Rec]]
+      : []),
+    ["content-choice", choice], ["scope", record as Rec],
+    ["settings", { ...own, replies: null, arabicCheck: true,
+      changedAt: new Date().toISOString(), ...(c.settings ?? {}) }],
+    ["profile", { ...own, ...c.profile }]] };
+}
+
+function records(d: Decisions) {
+  const head = (): [MarketingCollection, Rec][] => [
+    ["switch", { ...marketingFixture("switch"), client: d.client,
+      review: "on", planApproved: false, pauses: [], level: 0,
+      changedAt: new Date().toISOString(), changedBy: setter(d) }],
+    ["cost-table", marketingFixture("cost-table")],
+    ["default-mix", marketingFixture("default-mix")]];
+  const rest = d.sample === true ? { ok: true as const,
+    list: sampleRecords(d) } : ownRecords(d);
+  return rest.ok ? { ok: true as const, list: [...head(), ...rest.list] }
+    : rest;
 }
 
 /** Seeds the client once; a folder that has its profile is left. */
@@ -54,20 +105,22 @@ export async function seedClient(p: Pilot, d: Decisions):
   if (held.ok) return { ok: true, seeded: false };
   const fail = (what: string, m: string) =>
     ({ ok: false as const, message: `seeding ${what}: ${m}` });
-  for (const [collection, rec] of records(d)) {
+  const all = records(d);
+  if (!all.ok) return fail("the records", all.message);
+  for (const [collection, rec] of all.list) {
     if (collection === "profile") break;
     const w = await store.create(d.client, collection,
       rec as never);
     if (!w.ok && w.code !== "exists") return fail(collection, w.message);
   }
-  for (const c of marketingDemoCapabilities({})) {
+  for (const c of d.sample ? marketingDemoCapabilities({}) : []) {
     const w = await store.create(d.client, "capability", c);
     if (!w.ok && w.code !== "exists") return fail("capability", w.message);
   }
   const demo: string[] = Object.values(MARKETING_DEMO_PLATFORMS);
   const consents = [{ wording: "Automated posting is allowed.",
     givenAt: new Date().toISOString() }];
-  for (const platform of d.platforms ?? demo) {
+  for (const platform of d.platforms ?? (d.sample ? demo : [])) {
     if (!demo.includes(platform)) {
       return fail("platform", `${platform} is not a demo platform`);
     }
@@ -81,7 +134,7 @@ export async function seedClient(p: Pilot, d: Decisions):
   }
   const docs = await beforeRun(p, d);
   if (!docs.ok) return docs;
-  const profile = records(d).find((r) => r[0] === "profile") as
+  const profile = all.list.find((r) => r[0] === "profile") as
     [MarketingCollection, Rec];
   const w = await store.create(d.client, "profile", profile[1] as never);
   return w.ok || w.code === "exists" ? { ok: true, seeded: true }

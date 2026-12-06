@@ -150,3 +150,46 @@ describe("the agency's own study and the client's own offers", () => {
       .toBe("AED 99");
   });
 });
+
+async function noBudgetRig() {
+  const r = await rig("50000.00");
+  const g: any = await r.ports.store.get(CLIENT, "period-budget", PERIOD);
+  const w = await r.ports.store.remove(CLIENT, "period-budget", PERIOD,
+    g.version);
+  if (!w.ok) throw new Error(w.message);
+  return r;
+}
+
+describe("a client with no budget entered", () => {
+  it("shows no budget, and says it is not zero", async () => {
+    const r = await noBudgetRig();
+    await r.ports.store.create(CLIENT, "intake", { client: CLIENT,
+      files: [], socialLinks: [], notesData: "A made-up bakery.",
+      submittedAt: "2026-12-06T09:00:00Z" });
+    const host = await r.run("account-manager", "agency-recommendation");
+    const a = ask(await host.call("intake_read", { part: "budgets" }));
+    expect(a.ok, a.message).toBe(true);
+    expect(a.output.intake.budgets).toEqual([]);
+    expect(a.output.intake.budgetsNotice).toMatch(/not a budget of zero/);
+    const z = ask(await host.call("intake_read", { part: "sizing" }));
+    expect(z.output.intake.sizing.available).toBe(false);
+    expect(z.output.intake.sizing.why).toMatch(/No budget is entered yet/);
+  });
+  it("holds a tier to its own sum", async () => {
+    const r = await noBudgetRig();
+    await signAll(r);
+    const host = await r.run("account-manager", "agency-recommendation");
+    const a = ask(await host.call("artifact_submit", recommendation((b) => {
+      b.tiers[0].monthlyContent = "10.00";
+    })));
+    expect(said(a)).toMatch(/^not-ready: the lean tier names/);
+  });
+  it("starts nothing that spends", async () => {
+    const r = await noBudgetRig();
+    const host = await r.run("ppc-specialist", "campaign-build");
+    const a = ask(await host.call("release_request", { client: CLIENT,
+      action: "spend-extra-for-tests", summary: "Extra for tests",
+      amount: "10.00" }));
+    expect(said(a)).toMatch(/no budget is entered yet/);
+  });
+});

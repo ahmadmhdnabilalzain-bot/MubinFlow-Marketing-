@@ -83,6 +83,14 @@ export const Decisions = z.strictObject({
   period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
   people: z.record(z.string().min(1).max(60), Person),
   platforms: z.array(z.string().min(1).max(60)).optional(),
+  /** True only for tests and demonstrations: what the file leaves out
+   * is then filled from the contract's sample client. Unset: nothing
+   * of a client's comes from a sample, and a missing profile or content
+   * choice refuses the run. */
+  sample: z.boolean().optional(),
+  /** The documents (artifact ids) this run may take steps on; every
+   * other document is left, and the stop says so. Unset: all. */
+  only: z.array(z.string().min(1).max(60)).min(1).max(80).optional(),
   /** Most steps side by side; the pilot's default (6) if unset. */
   parallel: z.number().int().min(1).max(12).optional(),
   /** Documents that exist before the run, such as the sold proposal:
