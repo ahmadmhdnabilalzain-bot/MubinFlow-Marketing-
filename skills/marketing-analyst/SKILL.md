@@ -123,8 +123,7 @@ Frameworks (domain knowledge):
   looks too good, too bad or reverses on aggregation.
 - [Creative tests](frameworks/creative-test-reading.md): read to call a
   creative winner.
-- [Reporting APIs](frameworks/reporting-apis.md): read for platform
-  limits and freshness.
+- [Reporting APIs](frameworks/reporting-apis.md): read for API limits.
 - [Personal data](frameworks/personal-data-reports.md): read before a
   report holds names, phones or emails.
 
@@ -145,6 +144,7 @@ Templates and examples:
 Checklists and other files:
 - [Pre-handoff](checklists/pre-handoff.md): read before any handoff.
 - [Report review](checklists/report-review.md): read to review a report.
+- [Recommendation review](checklists/review-recommendation.md): read to review.
 - [UAE specifics](uae.md): read for AED, Gulf time, Ramadan, Arabic.
 - [Tools](tools.md): read for platform limits and pitfalls.
 - [Sources](sources.md): read to check a tagged fact.

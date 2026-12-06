@@ -118,3 +118,24 @@ week, we are in a hurry." The relationship is good; the partner is friendly.
 
 Task: decide what you do about the new work and the invoice, write the messages
 and say what you escalate.
+
+## Scenario 11: the agency recommends
+
+Client: Rimal Roastery. The dossier is signed and eight of the nine
+assessments are signed; `assessment-lifecycle` is still in review. The
+founder asks for "the recommendation by tomorrow". Findings that agree:
+one welcome email and nothing after; Arabic ends at the product pages;
+cash on delivery is offered first. Conflict: search wants thirty new
+product-description pages; conversion wants the checkout fixed first.
+The founder's media budget is AED 35,000 a month. Task: say what you do
+today, and write the three things, the tiers' shape and the choice put
+to the founder.
+
+## Scenario 12: sign or return the social assessment
+
+Client: Sahaab Skin Clinic. The social media manager's assessment says:
+"Instagram reach is falling, engagement is 1.2 per cent, and the
+audience is mostly women 25 to 34." `looked` shows the profile page read
+once on 2026-12-06 and nothing else. It recommends "post daily and reach
+20,000 accounts a month". Task: sign or return it, with the failed
+checks named, and say what the maker must change.
