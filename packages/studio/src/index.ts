@@ -12,3 +12,4 @@ export { buildCatalogue as marketingStudioCatalogue } from './catalogue';
 export { MARKETING_STUDIO_FONT_PAIR } from './fonts';
 export type { MarketingStudioRenderer } from './renderer';
 export type { ComponentDef as MarketingStudioComponent } from './component';
+export { renderScene as marketingStudioRenderScene } from './scenes';
