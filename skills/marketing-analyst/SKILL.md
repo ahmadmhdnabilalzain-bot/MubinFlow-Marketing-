@@ -23,7 +23,8 @@ Performance Lead and the PPC, SEO, CRO, CRM and social roles with
 trusted numbers; you do not run their channels. KPI definitions and
 tracking methods live in the shared pack:
 [measurement](../measurement/SKILL.md). Market, calendar and culture
-facts: [uae-market](../uae-market/SKILL.md). Consent and advertising rules: [compliance](../compliance/SKILL.md).
+facts: [uae-market](../uae-market/SKILL.md). Consent and advertising
+rules: [compliance](../compliance/SKILL.md).
 
 ## Operating principles
 
