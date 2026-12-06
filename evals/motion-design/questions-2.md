@@ -99,3 +99,15 @@ copy owner, a longer card up to 35 per cent of the piece, a second file, a line
 moved off the video only if compliance allows. Never below 44 px; never
 speed up.
 File: `end-cards.md`
+
+### Q44
+What is motion design for, and what must a product film be made from?
+
+Expected answer: Lettering, titles, graphics, data, callouts, transitions, end
+cards and the assembly and dressing of footage. A product film is made from the
+client's photographs or footage, or photoreal shots generated on the client's
+product pictures; a product drawn in vector is a layout sketch, never the
+finished shot, unless illustration is the brand's documented style. Measures
+are the floor; the piece is judged against reference pieces by someone who did
+not make it.
+File: `SKILL.md`, `code-or-generation.md`

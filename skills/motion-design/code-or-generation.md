@@ -6,12 +6,23 @@ generation call is never the default. Requests, models, the attempt
 rule and fallbacks are in [media-generation](../media-generation/SKILL.md);
 this file decides whether to go there at all.
 
+## What a product film is made of
+
+A product film is made from the client's photographs or footage of the
+product, or from photoreal shots generated on the client's own product
+pictures ([media-generation](../media-generation/SKILL.md)), with designed
+sound. Code draws lettering, titles, graphics, data, transitions, end
+cards, and assembles and dresses that material. A product, a pack, a
+dish, a place or a person is not drawn in code to stand in for it. A
+piece drawn wholly in code is a sketch of the idea, and the finished work
+only where illustration is the brand's documented style.
+
 ## The ladder, cheapest first
 
 1. **Code draws it from the client's files.** Type, shapes, charts,
    screens, device frames, logos, patterns, gradients, procedural
    texture, particles with a seed, a camera move over a supplied
-   still, a 3D product from the client's CAD.
+   still. Not the product.
 2. **A photograph with motion.** The client's real photo, with a
    slow zoom, pan or a 2.5D parallax
    ([three-d-literacy.md](three-d-literacy.md)).
@@ -38,8 +49,10 @@ without a generation is a success. [judgment]
   every render is the same [S8].
 - Backgrounds: gradients, mesh shapes, patterns, subtle motion
   textures drawn from noise functions.
-- Simple lit objects: a cup, a box, a bottle drawn from dimensions
-  and the client's artwork.
+- Layout sketches and animatics: simple shapes that place and time
+  picture material before the real material exists
+  ([product-and-hook-frame.md](product-and-hook-frame.md)).
+- Illustration, where the brand's documented style is illustration.
 
 ## What code cannot draw
 
@@ -97,6 +110,19 @@ a reference and a fallback to the still.
 
 ## Failure modes
 
+- **A piece drawn in code delivered as a finished product film.**
+  Recognise it: flat fills where texture is expected, no depth of
+  field, no real light or shadow falling on a surface, a drawn pack,
+  cup, dish or door, hard vector edges on everything, and a clean
+  set of measures with no one able to say what category film it
+  resembles. Correct legibility, safe zones and loudness are the floor
+  and do not make it publishable. Instead: call it a sketch or
+  animatic, list the real material it needs (photographs, footage, a
+  generated shot, the logo file), build the finished piece from that
+  material with motion design dressing and assembling it, and have it
+  judged against reference pieces by someone who did not make it
+  (`docs/standards/quality-bar.md`). The exception is a brand whose
+  documented style is illustration.
 - Generating a background that a gradient would serve.
 - Generating a shot that includes a logo or the product's label.
 - Spending the second attempt on wording when the model cannot do the
