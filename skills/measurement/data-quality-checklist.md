@@ -1,0 +1,106 @@
+# Data-quality checklist
+
+Run before trusting, sending or building a decision on any report,
+dashboard or export. Each item passes or fails on evidence. A fail is
+recorded in the report's notes with its size and what it does to the
+conclusion. Run the full list at onboarding and each quarter; run the
+daily subset every day (marked D).
+
+## A. Tracking is alive and complete
+
+1. (D) Every primary conversion recorded at least one event in the last
+   24 hours, or the client had no activity (evidence: platform event
+   list with timestamps).
+2. Each primary conversion fires once per real-world action. Test by
+   submitting a test lead and a test order; the count rises by one in
+   the analytics debug view and in each ad platform.
+3. Conversion values are in the right currency and match the order
+   system within 2 percent on the same dates [judgment].
+4. Order or lead identifiers are unique: no repeated transaction id in
+   the period.
+5. Tag coverage: a crawl of 20 pages or the full set of templates shows
+   the tag manager container on every page, including the thank-you page,
+   the booking page and any subdomain or checkout domain.
+6. Cross-domain: a session crossing from the site to the checkout or
+   booking domain keeps its source (landing source equals purchase
+   source in a test).
+
+## B. Sources and channels are identifiable
+
+7. Share of sessions in unassigned or direct is within the client's own
+   normal range; a jump of more than 10 points week on week signals
+   broken tagging or stripped parameters [judgment].
+8. All paid links carry the agreed UTM set; sample 20 live ads per
+   channel and parse them against [UTM convention](utm-convention.md).
+9. Source and medium values are lowercase and from the controlled list;
+   the list of distinct values has no near-duplicates.
+10. Campaign names in platforms match the naming pattern
+    ([naming conventions](naming-conventions.md)).
+11. Internal traffic, agency and staff IPs, and test orders are
+    excluded or labelled.
+
+## C. Comparability
+
+12. Same date range, time zone and currency across all sources. UAE
+    clients: set every platform and the analytics property to Gulf
+    Standard Time (UTC+4) and AED, or convert and say so.
+13. Attribution settings written next to every platform number
+    (click and view windows, model).
+14. Both sides of a ratio come from the same system and period:
+    spend and conversions from different windows give false cost per
+    acquisition.
+15. Partial days and open attribution windows are marked provisional.
+
+## D. Reconciliation
+
+16. Platform spend equals the billed invoice or card statement within 2
+    percent (media spend rarely reconciles to the cent because of tax
+    and credit timing) [judgment].
+17. Analytics purchases or leads vs the order system or CRM: gap
+    explained. Typical sources: consent loss, ad blockers, failed
+    payment events, cancelled orders, offline sales (see
+    [consent and privacy](consent-and-privacy.md)).
+18. Platform-claimed conversions vs analytics and vs the client's
+    records: record the three numbers and the ratio each month; a
+    sudden change in the ratio signals a tracking or attribution change
+    (see [attribution](attribution.md)).
+19. Browser and server event counts agree within the expected overlap
+    and the de-duplication rate is high (see
+    [server-side events](server-side-and-dedup.md)).
+
+## E. Statistical sanity
+
+20. The sample behind a rate is shown; a rate on fewer than 100
+    events is flagged as unstable [judgment].
+21. A test's allocation matches the design (sample-ratio mismatch
+    test; see [test statistics](test-statistics.md)).
+22. No change in definition, tracking or site template during the
+    period; if there was, it is logged and the period split.
+23. Outliers checked: one huge order or a bot burst can swing an
+    average. Report the median beside the mean when values are skewed.
+24. Seasonal events and outages in the period are annotated.
+
+## F. Governance
+
+25. Who can edit conversions and the tag container is a short list; a
+    change log exists with dates (this explains most "sudden" changes).
+26. Consent banner behaviour tested on the live site in the last
+    quarter: reject-all blocks ad tags; accept fires them.
+27. The measurement plan is current: events, parameters and owners match
+    what is live.
+
+## Result
+
+Mark each item pass, fail or not applicable. Any fail on items 1 to 6
+or 17: stop, fix tracking, and do not make a budget decision from
+that data. Any fail in 7 to 15: report with the caveat stated. Fails in
+16 to 27: fix at the next sprint and record the risk.
+
+## Failure modes
+
+- A dashboard that looks smooth because data is missing: a flat line at
+  zero reads as stable. Check for gaps before reading the trend.
+- Trusting a platform's own "healthy" indicator: a tag can report
+  active yet fire on the wrong event. Verify with a test action.
+- Fixing the symptom: a spike in direct traffic is a cause to find
+  (lost parameters, redirects), not a result to report.
