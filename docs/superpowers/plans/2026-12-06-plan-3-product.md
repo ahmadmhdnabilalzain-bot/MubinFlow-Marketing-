@@ -134,6 +134,8 @@ fixed the interfaces.
 - **K8**: Snapchat.
 - **K9**: Google Business Profile.
 - **K10**: Google Ads.
+- **K11**: A scheduling platform as a second route for many platforms
+  (`LEDGER.md` 4l), once the owner has chosen the service.
 - **P1**: Payments: Stripe (hosted form, saved card, charge, refund, signed
   events).
 - **V1**: Media: analyse (probe, loudness, shots, frames) and right-size

@@ -642,3 +642,26 @@ The owner's words are in
   before an attempt is spent, judging the result from analysed
   frames and sound, and changing one thing only for the second
   attempt.
+
+### 4l. A scheduling platform where needed (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-13.md`. Each platform's
+own interface stays the first route (4b). A scheduling platform, a
+service that already holds the platforms' approvals and offers one
+interface to many of them, becomes a second route wherever the
+product needs it:
+
+- before a platform has approved the operator's own application, so
+  that outside clients can link accounts from the first day;
+- where a platform's own interface cannot carry something the
+  service can;
+- never for boosting unless the same three guards on spend hold
+  through it.
+
+The route is a setting per platform, changed without touching
+anything else, because both routes sit behind the same connector
+interface. What the service charges for a client is an outside cost
+like any other: metered for that client. Which service, and when to
+subscribe, is the owner's decision because it is a subscription; the
+lead brings the facts and a recommendation.
