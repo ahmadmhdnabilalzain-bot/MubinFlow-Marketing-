@@ -15,8 +15,8 @@
 
 Appointment-based, regulated. Follows the
 [template](../templates/marketing-strategy.md). Unit economics follow the
-[measurement](../../measurement/SKILL.md) pack. Figures marked
-`[judgment]` are planning ranges, replaced by day-60 data.
+[measurement](../../measurement/SKILL.md) pack. Planning ranges are
+replaced by day-60 data.
 
 ## Page one: the strategy on a page
 - Situation: 55 consultations a month; goal 95 within six months at no
@@ -75,15 +75,17 @@ Appointment-based, regulated. Follows the
 | Cost per booking, AED | 320 | 263 | 223 | 2027-06-30 | 25,000 / bookings |
 | Show rate, percent | 74 | 80 | 85 | 2027-06-30 | 72 today, reminders |
 
-  The ceiling is blended: all media over all bookings, paid and non-paid.
-  25,000 / 260 = 96.2, so 97 bookings meet it; the base case reaches 95 at
-  AED 263 and misses by AED 3. The response-speed test closes the gap.
+- Ceiling check: the ceiling is blended, all media over all bookings, paid
+  and non-paid. 25,000 / 260 = 96.2, so 97 bookings meet it; the base case
+  reaches 95 at AED 263 and misses by AED 3. The response-speed test
+  closes the gap.
 - Guardrails table:
 
 | Guardrail | Limit | Why |
 | --- | --- | --- |
 | Cost per booking, months 1 to 3 | AED 320 | calibration |
 | Claims rejected by the medical director | 0 | regulator |
+| Cost per new patient at the ceiling | AED 752 | 260 / 0.3456 |
 
 ## Audience and positioning
 - Target segments: women 24 to 45 in Dubai with a dated trigger (event,
@@ -115,12 +117,13 @@ Appointment-based, regulated. Follows the
 | Treatment plan with timeline | Process page | Dr Reem, medical director |
 | No outcome promises or superlatives | Rule | Dr Reem, medical director |
 
-  Before-and-after images: none until approved and consented, per the
-  [compliance](../../compliance/SKILL.md) pack (healthcare advertising
-  file); images are conditioned there, not banned, and any stricter rule
-  here is the agency's `[judgment]`. Dubai's health regulator's standards
-  require the medical director to approve social content that uses the
-  facility name and restrict words like "the best" [S16].
+- Image and wording rules: before-and-after images: none until approved
+  and consented, per the [compliance](../../compliance/SKILL.md) pack
+  (healthcare advertising file); images are conditioned there, not banned,
+  and any stricter rule here is the agency's own. Dubai's health
+  regulator's standards require the medical director to approve social
+  content that uses the facility name and restrict words like "the best".
+  Decided by Dr Reem, medical director.
 
 ## Journey and channel plan
 - Journey map table:
@@ -145,8 +148,6 @@ Appointment-based, regulated. Follows the
 | Tests | Learn | Mixed | Varies | Lift | 2,000 | `performance-lead` |
 |Business Profile|Trust|Local|Reason 3|Reviews|0|Faisal, operations manager|
 
-  Rows sum to AED 25,000 a month, the total monthly budget. Segment
-  "Women" is women 24 to 45 in Dubai.
 - Rejected channels table:
 
 | Channel | Rule it failed | Reason |
@@ -157,9 +158,9 @@ Appointment-based, regulated. Follows the
 ## Brand and activation balance
 - Split: about 70 percent conversion and 30 percent reach and trust (the
   reach lines are 14 percent of media plus reviews and doctor content);
-  search demand exists and the geography is tight.
-- Evidence grade: assumed. The general 60:40 finding is UK award data and
-  does not decide this case [S29].
+  search demand exists and the geography is tight. The general 60:40
+  finding is UK award data and does not decide this case.
+- Evidence grade: assumed.
 
 ## Budget and forecast
 - Funnel table:
@@ -171,17 +172,20 @@ Appointment-based, regulated. Follows the
 | Booked to attended | 72% | fixture | measured |
 | Attended to treatment | 48% | fixture | measured |
 
-- Contribution per sale: AED 2,520 per patient over twelve months (4,200
-  x 60 percent treatment margin, used as contribution [assumption]); per
-  attended first visit AED 390 (650 x 60 percent).
-- Break-even return on ad spend: 1.67 (1 / 0.60), on twelve-month patient
-  value.
-- Target cost per customer: AED 761 per new patient at AED 263 per booking
-  (263 / 0.3456, booked to patient 0.72 x 0.48); AED 752 at the AED 260
-  ceiling (measurement pack, unit economics file).
-- Payback months: 3.6 (761 / 210 contribution a month, 2,520 / 12). "Pays
-  for itself" per attended consultation: media AED 365 (263 / 0.72)
-  against AED 390 first-visit contribution.
+- Contribution per sale: AED 2,520 per patient over twelve months.
+- First-sale contribution: AED 390 per attended first visit.
+- Break-even return on ad spend: 1.67, on twelve-month patient value.
+- Target cost per customer: AED 761 per new patient, at AED 263 per
+  booking.
+- Payback months: 3.6.
+- Basis of the unit economics: 2,520 is 4,200 x 60 percent, treating
+  treatment margin as contribution [assumption: no per-visit variable
+  cost is given]; 390 is 650 x 60 percent; break-even is 1 / 0.60;
+  booked to patient is 0.72 x 0.48 = 34.6 percent, so 761 is 263 / 0.3456;
+  payback is 761 / 210, with 210 the monthly contribution (2,520 / 12).
+  "Pays for itself" is per attended consultation: media AED 365 (263 /
+  0.72) against the AED 390 first-sale contribution. Method: the
+  [measurement](../../measurement/SKILL.md) pack, unit economics file.
 - Revenue bridge table (bookings a month, month 6):
 
 | Scenario | Line | Unit | Amount |
