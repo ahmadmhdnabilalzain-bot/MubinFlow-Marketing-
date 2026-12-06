@@ -5,7 +5,7 @@ research: 2026-12-06.
 
 ## What was built
 
-- A router (`SKILL.md`), 26 topic files, `sources.md` with 110 sources
+- A router (`SKILL.md`), 26 topic files, `sources.md` with 111 sources
   and a question set of 107 questions in three files.
 - Facts were read on pages opened on the day. Where a primary source
   could not be opened the text says so and tags the statement
