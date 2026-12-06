@@ -67,10 +67,11 @@ apply the tasks.
 6. **Review.** A worker's "done" is a claim. A unit is accepted when
    you have read it, re-run its checks yourself and seen them pass.
 7. **Integrate.** Merge accepted worker branches into your own branch:
-   it is the integration branch. Open a pull request only when the
-   owner says "open the pull request". Update `HANDOVER.md` in the same
-   commit as any change of state, and `LEDGER.md` whenever the owner
-   decides or instructs anything.
+   it is the integration branch. Open a pull request to `main` and
+   merge it once your own checks and the pull request's check pass
+   (`LEDGER.md` 4bb). Update `HANDOVER.md` in the same commit as any
+   change of state, and `LEDGER.md` whenever the owner decides or
+   instructs anything.
 
 ## Worker
 
