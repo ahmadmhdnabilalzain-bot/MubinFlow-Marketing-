@@ -13,30 +13,18 @@ description: >-
 
 # Compliance (shared pack)
 
-Verified: 2026-12-06. UAE rules moved fast from 2023 to 2026. Treat
-every dated fact as a lead to re-check, not a permanent answer.
+Verified: 2026-12-06. UAE rules moved fast from 2023 to 2026; treat
+every dated fact as a lead to re-check.
 
-## Naming note
-
-The National Media Authority (NMA) replaced the UAE Media Council on
-1 January 2026 [S10]. Older sources and some laws still say "Media
-Council"; read it as the NMA unless a file says otherwise.
-
-## What this pack is
-
-The reference an agent reads before it drafts or publishes anything
-for a UAE business: advert, post, email, SMS, WhatsApp message,
-landing page, giveaway or creator brief. It maps the rule to the
-regulator, says what to ask the client for, and says when to stop and
-hand the question to a person.
+Naming: the National Media Authority (NMA) replaced the UAE Media
+Council on 1 January 2026 [S10]; read older "Media Council" as NMA.
 
 ## How to use it
 
-1. Run [the pre-flight check](preflight-check.md) on every item.
-2. Open the topic files the check points to.
-3. Where a stop rule fires, follow [the stop rules](stop-rules.md) and
-   do not publish, send or spend.
-4. Write down which rule you relied on and its source tag.
+1. Run [the pre-flight check](preflight-check.md) on every item, then
+   open the topic files it points to.
+2. Where a [stop rule](stop-rules.md) fires, do not publish, send or
+   spend. Write down the rule relied on and its source tag.
 
 ## Operating principles
 
@@ -133,18 +121,30 @@ Rights, platforms and technology:
 - [AI-generated content](ai-generated-content.md): read when any
   asset is made or altered by AI.
 
-Evidence: [sources](sources.md) lists every source tag used here.
+Media, privacy and rights:
 
-Out of scope: tax facts (VAT rate and thresholds, tax invoices,
-e-invoicing). Their home is the managing-director pack's uae file and
-the uae-market pack's money file.
+- [Private information in media](private-data-in-media.md): read before
+  filming or screen-recording, and before publishing footage.
+- [Third-party and AI services](third-party-services-and-ai-tools.md):
+  read before uploading any client media or data to a tool.
+- [Access and retention](media-access-and-retention.md): read when
+  sharing unreleased work, storing, or deleting media.
+- [People in media](people-consent-in-media.md): read for releases,
+  children, vulnerable adults, voice and likeness.
+- [Licence record](licence-record.md): read when any third-party or
+  generated asset enters a piece of work.
+- [Sponsored, opinion, demonstration, factual](content-types-and-disclosure.md):
+  read to sort a piece and set its disclosure.
+
+Evidence: [sources](sources.md) lists every source tag used here.
+Out of scope: tax facts (VAT, tax invoices, e-invoicing); their home
+is the managing-director pack's uae file and the uae-market pack.
 
 ## Escalation
 
 Hand the question to the account manager first; for a sector licence,
 claim or consent question the account manager takes it to the client's
-named licence-holder and the managing director. Roles and names are in
-`org/org.json`.
+named licence-holder and the managing director (roles: `org/org.json`).
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
