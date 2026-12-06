@@ -21,7 +21,7 @@ Creative Director approval.
 - The enhanced level is 7:1 for text, 4.5:1 for large text [S1]. Use it
   for small legal text and for audiences with likely low vision.
 - WCAG 3.0 is still a draft; its contrast method was undecided when
-  checked [unverified]. Measure with the WCAG 2 ratio now. A tool
+  checked [S2]. Measure with the WCAG 2 ratio now. A tool
   that reports APCA values is a second opinion, not a pass.
 - Logos are exempt from the text rule [S1]; still keep the logo at
   3:1 or more against its ground so people can find it [judgment].
@@ -55,9 +55,10 @@ Creative Director approval.
 ## Colour spaces
 
 - Screen assets: export in sRGB. Hex, rgb() and hsl() values in CSS
-  are sRGB. Embed an sRGB profile so apps do not guess [judgment].
-- Display P3 is a wider gamut than sRGB; CSS can name it with
-  `color(display-p3 ...)` [judgment]. Use it only for hero web graphics
+  are sRGB [S5]. Embed an sRGB profile so apps do not guess [S3].
+- Display P3 is around 50% larger than sRGB [S5]; CSS can name it
+  with `color(display-p3 ...)` and test support with the
+  `color-gamut` media query [S4]. Use it only for hero web graphics
   where saturated brand colours matter, with an sRGB fallback.
   Social platforms convert uploads; deliver sRGB.
 - Print: CMYK per the printer's profile (see print basics). A brand

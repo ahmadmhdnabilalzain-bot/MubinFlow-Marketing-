@@ -61,8 +61,8 @@ x-height impression at the sizes you set.
 - Diacritics (tashkeel): leave out in marketing copy unless needed for
   meaning or a religious quotation; if included, check mark positioning
   in the face. OpenType features `rlig`, `calt`, `mark` and `mkmk`
-  matter and should stay on [judgment].
-- Ligatures and joining: keep default features on [judgment]; a tool that
+  matter and should stay on [S27].
+- Ligatures and joining: keep default features on [S27]; a tool that
   breaks joined letters (letters appear isolated) is not set up for
   Arabic: stop and change the tool settings.
 
@@ -75,7 +75,7 @@ x-height impression at the sizes you set.
   digits for prices, phone numbers and dates; use
   Arabic-Indic digits only where the client's own Arabic style uses
   them, and be consistent within an asset [judgment].
-- Never reverse the digit order within a number [judgment]. A phone number
+- Never reverse the digit order within a number [S24]. A phone number
   in an Arabic sentence stays left-to-right as a unit.
 - Percent, currency and degree signs move with the language: in
   Arabic-Indic numbers the percent and currency sign sit left of the

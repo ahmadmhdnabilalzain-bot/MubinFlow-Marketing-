@@ -9,7 +9,7 @@ September; capacity limited, so the offer is "book this week".
 
 300 x 250, 728 x 90, 160 x 600, 320 x 50, 300 x 600, plus responsive
 assets 1200 x 628, 1200 x 1200 and logos 1200 x 300 and 1200 x 1200
-[unverified]. Weight target per image ad: 150 KB or less; animated GIF up to
+[S62]. Weight target per image ad: 150 KB or less; animated GIF up to
 30 s, slower than 5 FPS [S61]. Targets for this set: GIF at most 15 s,
 under 150 KB.
 
@@ -64,7 +64,7 @@ Text height checked at 100%.
 ## Export and weight
 
 - GIFs encoded with gifski, `--quality 80`, then size-checked against
-  150 KB [S61]. If over, reduce frames or colours.
+  150 KB [S57] [S61]. If over, reduce frames or colours.
 - End card also exported as PNG under 100 KB.
 - Names: `daleel_summer-ac_banner_base_300x250_en_v1.gif`.
 

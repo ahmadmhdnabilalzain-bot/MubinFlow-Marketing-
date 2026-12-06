@@ -13,16 +13,18 @@ requirements.
 
 1. Document at trim size plus bleed on all sides.
 2. Bleed: 3 mm past trim at a UAE flyer printer and a UK printer [S17]
-   [S18]; US printers commonly use 0.125 in (about 3.2 mm);
-   large-format printers ask for more, up to 0.25 in [S15]. Default 3 mm for
-   small print and 6 mm for large format unless the printer says
-   otherwise [judgment].
-3. Safe margin: keep text and logos at least 5 mm inside trim [S17] [S18];
-   0.25 in in US guides; much more on banners with hems [S15].
+   [S18]; US printers commonly use 0.125 in (about 3.2 mm) [S14];
+   large-format printers ask for more, up to 0.25 in [S15] [S16]. Default 3 mm
+   for small print and 6 mm for large format unless the printer
+   says otherwise [judgment].
+3. Safe margin: keep text and logos at least 5 mm inside trim [S17]
+   [S18]; 0.25 in in a US guide [S14]; much more on banners with hems [S15]
+   [S16].
 4. Colour: CMYK. UAE printers convert RGB and spot colours to CMYK
    themselves, so colours shift [S18]. Convert yourself with the
    printer's profile and check.
-5. Images: 300 dpi at final size for flyers and brochures [S17] [S18].
+5. Images: 300 dpi at final size for flyers and brochures [S14]
+   [S17] [S18].
 6. Fonts: embed or outline all fonts [S18].
 7. Export a PDF; ask which flavour. PDF/X-1a is CMYK only, no
    transparency; PDF/X-4 allows transparency and colour-managed
@@ -36,7 +38,8 @@ Resolution depends on viewing distance. Practical bands from printers:
 - 1 to 3 ft: 150 to 300 dpi [S15].
 - 3 to 10 ft: 100 to 150 dpi [S15].
 - Over 10 ft: 30 to 100 dpi [S15];
-  another printer uses 75 dpi above 20 ft [unverified].
+  another printer uses 75 dpi above 20 ft and 100 dpi from 5 to
+  20 ft [S16]; one lists billboards at 50 to 72 [S14].
 Resolution is at final size, so a 2 m wide banner at 100 dpi is 7,874 px
 wide. Design at 1:10 scale at 1,000 dpi equivalent where the tool
 allows, or at the printer's recommended scale.
@@ -44,11 +47,11 @@ allows, or at the printer's recommended scale.
 ## CMYK profiles
 
 - Coated offset in Europe and the Gulf: FOGRA39 and ISO Coated v2
-  [S7]; newer jobs may use PSO Coated v3 on FOGRA51 [S7].
-- US web offset: SWOP2006 Coated3 v2 [unverified].
+  [S6] [S7]; newer jobs may use PSO Coated v3 on FOGRA51 [S7].
+- US web offset: SWOP2006 Coated3 v2, total ink 300% [S8].
 - Digital presses: use the printer's own profile.
 - Total ink limit: keep below the profile's total area coverage (300%
-  for SWOP2006 [unverified]); rich black as 60/40/40/100 is a common working
+  for SWOP2006 [S8]); rich black as 60/40/40/100 is a common working
   value [judgment].
 Ask the printer which profile before converting.
 
