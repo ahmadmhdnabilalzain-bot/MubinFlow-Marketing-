@@ -52,7 +52,7 @@
 
 | ID | Task | Owner | Days | Class |
 |----|------|-------|------|-------|
-| T01 | Set-up walk-through and input list | account-manager | 1 | client input |
+| T01 | Set-up and input list | account-manager | 1 | client input |
 | T02 | Client access and numbers | client | 3 | client input |
 | T03 | measurement-plan | marketing-analyst | 3 | build |
 | T04 | Sign-off measurement plan | account-manager | 1 | sign-off |

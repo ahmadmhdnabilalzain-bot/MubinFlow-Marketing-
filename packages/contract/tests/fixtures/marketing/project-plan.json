@@ -213,7 +213,7 @@
       "tasks": [
         {
           "id": "T01",
-          "task": "Set-up walk-through and input list",
+          "task": "Set-up and input list",
           "owner": "account-manager",
           "days": 1,
           "class": "client-input"
