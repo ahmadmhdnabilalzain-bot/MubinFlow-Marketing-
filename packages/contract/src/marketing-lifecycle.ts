@@ -973,6 +973,19 @@ export const MARKETING_PIECE_KINDS = {
   video: ["reel", "short", "video"],
 } as const;
 
+/** The conditions a slot of each kind declares of its piece. */
+export const MARKETING_PIECE_DECLARES = {
+  picture: ["asset-carries-copy"],
+  video: ["asset-carries-copy", "piece-is-video"],
+} as const;
+
+/** The conditions the language of a slot declares of its piece. */
+export const MARKETING_PIECE_LANGUAGES = {
+  ar: ["piece-carries-arabic"],
+  both: ["piece-carries-arabic"],
+  en: [],
+} as const;
+
 /** The documents a slot of each kind starts, in order of work. */
 export const MARKETING_PIECE_DOCUMENTS = {
   picture: ["creative-brief", "copy-deliverable", "design-deliverable"],

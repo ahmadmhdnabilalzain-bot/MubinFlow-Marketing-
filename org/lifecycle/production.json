@@ -2,8 +2,19 @@
   "note": "Needs, cadence and order of work; rules: hand-offs.md s4.",
   "stage": "production",
   "pieceKinds": {
-    "video": ["reel", "short", "video"],
-    "picture": ["carousel", "live", "static", "story-set", "text"]
+    "video": {
+      "types": ["reel", "short", "video"],
+      "declares": ["asset-carries-copy", "piece-is-video"]
+    },
+    "picture": {
+      "types": ["carousel", "live", "static", "story-set", "text"],
+      "declares": ["asset-carries-copy"]
+    }
+  },
+  "pieceLanguages": {
+    "ar": ["piece-carries-arabic"],
+    "both": ["piece-carries-arabic"],
+    "en": []
   },
   "order": [
     "brand-guidelines",

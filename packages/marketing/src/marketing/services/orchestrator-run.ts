@@ -19,12 +19,12 @@ async function tellOnce(p: Ports, client: string, ref: string, key: string) {
     idempotencyKey: `${key}-${ref}` });
 }
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-
-/** The id of the stored piece a step's key names: a request's id is the
- * piece's own; a slot's key is hashed, as the render tool makes it. */
-export function marketingPieceIdOf(client: string, key: string): string {
-  return UUID.test(key) ? key : marketingKeyedId("piece", client, key);
+/** The id of the stored piece a step's key names: a step that comes
+ * from a client's request uses the request's id as the piece's; a step
+ * from a slot or a campaign uses the id the render tool makes. */
+export function marketingPieceIdOf(client: string, key: string,
+  fromRequest: boolean): string {
+  return fromRequest ? key : marketingKeyedId("piece", client, key);
 }
 
 /** Whether the run the step asks for may be made. A step on a stored
@@ -33,7 +33,8 @@ export function marketingPieceIdOf(client: string, key: string): string {
 async function budgetOk(p: Ports, d: Deps, client: string,
   s: MarketingStep): Promise<boolean> {
   if (s.key === undefined) return true;
-  const id = marketingPieceIdOf(client, s.key);
+  const asked = await p.store.get(client, "client-request", s.key);
+  const id = marketingPieceIdOf(client, s.key, asked.ok);
   const piece = await p.store.get(client, "piece", id);
   if (!piece.ok) return piece.code === "not-found";
   const jobs = await p.store.list(client, "media-job",

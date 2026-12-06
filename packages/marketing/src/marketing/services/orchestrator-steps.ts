@@ -6,6 +6,7 @@ import type { MarketingStoredDocument } from "@payroll/contract";
 import {
   marketingCarriesArabic, marketingCurrent,
   marketingNextSteps,
+  marketingPlanSlots,
   marketingPlanTriggers,
   type MarketingBlocked,
   type MarketingNextFacts, type MarketingStep,
@@ -109,6 +110,8 @@ export function marketingStepsOf(v: MarketingView,
     || carries(v, s) === own;
   const steps = [...plain.steps.filter((s) => pick(s, false)),
     ...full.steps.filter((s) => s.kind !== "start" && pick(s, true))];
-  return { ok: true, blocked: plain.blocked,
-    steps };
+  const held = marketingPlanSlots(released(v)).blocked.map((b) => ({
+    artifact: b.artifact, version: b.version, period: b.period, key: b.key,
+    why: b.why }));
+  return { ok: true, blocked: [...plain.blocked, ...held], steps };
 }

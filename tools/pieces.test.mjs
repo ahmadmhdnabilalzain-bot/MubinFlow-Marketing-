@@ -2,45 +2,78 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generatePieces } from './lib/pieces.mjs';
 
+const art = (o) => ({ needs: [], cadence: 'per-campaign', ...o });
 const stage = (over = {}) => ({
   stage: 's', order: ['a', 'b'],
-  pieceKinds: { video: ['reel'], picture: ['static'] },
+  pieceKinds: {
+    video: { types: ['reel'], declares: ['is-video'] },
+    picture: { types: ['static'], declares: [] } },
+  pieceLanguages: { en: [], ar: ['arabic'] },
   artifacts: {
-    a: { needs: [], cadence: 'per-campaign', perPiece: ['picture', 'video'] },
-    b: { needs: [{ artifact: 'a' }], cadence: 'per-campaign',
-      perPiece: ['video'], perCampaignStart: true },
+    a: art({ perPiece: ['picture', 'video'] }),
+    b: art({ needs: [{ artifact: 'a' }], perPiece: ['video'],
+      perCampaignStart: true }),
   }, ...over });
+const withRows = (rows, order) => stage({ artifacts: { ...stage().artifacts,
+  ...rows }, ...(order ? { order } : {}) });
+const bad = (s, re) => assert.throws(() => generatePieces([s]), re);
 
 test('names the documents of each kind in order of work', () => {
   const p = generatePieces([stage()]);
   assert.deepEqual(p.documents, { picture: ['a'], video: ['a', 'b'] });
   assert.deepEqual(p.kinds, { picture: ['static'], video: ['reel'] });
+  assert.deepEqual(p.declares, { picture: [], video: ['is-video'] });
+  assert.deepEqual(p.languages, { ar: ['arabic'], en: [] });
   assert.deepEqual(p.campaign, ['b']);
 });
 
 test('refuses a content type in two kinds', () => {
-  const s = stage({ pieceKinds: { video: ['reel'], picture: ['reel'] } });
-  assert.throws(() => generatePieces([s]), /reel/);
+  bad(stage({ pieceKinds: { video: { types: ['reel'], declares: [] },
+    picture: { types: ['reel'], declares: [] } } }), /reel/);
 });
 
 test('refuses a piece document that is not keyed', () => {
-  const a = { needs: [], cadence: 'monthly', perPiece: ['video'] };
-  assert.throws(() => generatePieces([stage({
-    artifacts: { a, b: stage().artifacts.b } })]), /keyed cadence/);
+  bad(withRows({ a: art({ cadence: 'monthly', perPiece: ['video'] }) }),
+    /keyed cadence/);
 });
 
 test('refuses an unknown kind', () => {
-  const a = { needs: [], cadence: 'per-campaign', perPiece: ['film'] };
-  assert.throws(() => generatePieces([stage({
-    artifacts: { a, b: stage().artifacts.b } })]), /film/);
+  bad(withRows({ a: art({ perPiece: ['film'] }) }), /film/);
+});
+
+test('refuses a perPiece that is not a list', () => {
+  bad(withRows({ a: art({ perPiece: 'video' }) }), /not a list/);
+});
+
+test('refuses a piece row that is missing from the order', () => {
+  bad(withRows({ c: art({ perPiece: ['video'] }) }), /not in the order/);
+});
+
+test('refuses a kind that no row names', () => {
+  bad(stage({ pieceKinds: { video: { types: ['reel'], declares: [] },
+    picture: { types: ['static'], declares: [] },
+    film: { types: ['clip'], declares: [] } } }), /film is named by no/);
 });
 
 test('refuses a document placed before what it needs', () => {
-  assert.throws(() => generatePieces([stage({ order: ['b', 'a'] })]),
-    /comes before/);
+  bad(stage({ order: ['b', 'a'] }), /not before it/);
+});
+
+test('refuses a conditional need that is not before it in the order', () => {
+  const b = art({ perPiece: ['video'], needsWhen: [{ artifact: 'a' }] });
+  bad(withRows({ b }, ['b', 'a']), /not before it/);
+  const c = art({ perPiece: ['picture'], needsWhen: [{ artifact: 'b' }] });
+  bad(withRows({ c }, ['a', 'b', 'c']), /not before it/);
+});
+
+test('refuses kinds that declare no list, or a language not a list', () => {
+  bad(stage({ pieceKinds: { video: { types: ['reel'] },
+    picture: { types: ['static'], declares: [] } } }), /declares/);
+  bad(stage({ pieceLanguages: { en: 'x' } }), /not a list/);
 });
 
 test('gives empty lists when the data names no kinds', () => {
   const p = generatePieces([{ stage: 's', order: [], artifacts: {} }]);
-  assert.deepEqual(p, { kinds: {}, documents: {}, campaign: [] });
+  assert.deepEqual(p, { kinds: {}, declares: {}, languages: {},
+    documents: {}, campaign: [] });
 });

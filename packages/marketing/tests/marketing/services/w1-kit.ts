@@ -27,6 +27,7 @@ export function calendarBody(): Row {
   const set = (k: string, f: (r: Row, i: number) => Row) =>
     cut(k, (r, i) => f({ ...r, id: ids[i] }, i));
   return { ...b,
+    calendarHeader: { ...b["calendarHeader"], month: PERIOD },
     postSlots: set("postSlots", (r) => r),
     postContent: set("postContent", (r, i) => ({ ...r,
       contentType: i === 0 ? "reel" : "static" })),
@@ -50,8 +51,8 @@ function identityOf(artifact: string, key?: string) {
 
 /** Stores a document as the Store would hold it, with its key. */
 export async function put(r: M2aRig, artifact: string, status: string,
-  more: Row = {}, key?: string) {
-  const s = submission(artifact, 1, "draft", CLIENT, true);
+  more: Row = {}, key?: string, version = 1) {
+  const s = submission(artifact, version, "draft", CLIENT, true);
   const w = await r.ports.store.create(CLIENT, "document", { client: CLIENT,
     body: more["body"] ?? s.document.body,
     ...identityOf(artifact, key),
@@ -86,3 +87,7 @@ export async function planned(r: M2aRig, body: Row = calendarBody(),
 /** Takes only the steps of the documents of one piece. */
 export const onlyPieces = (steps: readonly MarketingStep[]) =>
   steps.filter((s) => PIECE_IDS.includes(s.artifact));
+
+/** A version of the content calendar of the period. */
+export const putVersion = (r: M2aRig, version: number, status: string,
+  more: Row) => put(r, "content-calendar", status, more, undefined, version);

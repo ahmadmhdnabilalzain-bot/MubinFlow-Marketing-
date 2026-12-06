@@ -10,9 +10,18 @@ import { marketingCanStart } from "../../src/marketing/gates";
 import { marketingNextSteps } from "../../src/marketing/lifecycle";
 import { FULL_SCOPE } from "./walkthrough-kit";
 import {
-  MARKETING_DEFAULT_PIECE_KIND, marketingPlanTriggers,
-  marketingSlotConditions, marketingSlotDocuments, marketingSlotKindOf,
+  marketingPlanSlots, marketingPlanTriggers, marketingSlotKindOf,
 } from "../../src/marketing/plan-triggers";
+import {
+  MARKETING_PIECE_DECLARES, MARKETING_PIECE_LANGUAGES,
+} from "@payroll/contract";
+
+const kindOf = (type: string) => (Object.entries(MARKETING_PIECE_KINDS)
+  .find(([, ts]) => (ts as readonly string[]).includes(type)) as
+  [keyof typeof MARKETING_PIECE_DOCUMENTS, unknown])[0];
+const declared = (s: { type: string; language: string }) => [...new Set([
+  ...MARKETING_PIECE_DECLARES[kindOf(s.type)],
+  ...MARKETING_PIECE_LANGUAGES[s.language as "ar"]])].sort();
 
 const TYPES = MarketingContentCalendarBody.shape.postContent.element.shape
   .contentType.options as readonly string[];
@@ -42,8 +51,6 @@ describe("the data names the documents of a slot, by its kind", () => {
         r.cadence === "per-campaign").map(([id]) => id);
       expect(ids.every((id) => rows.includes(id)), kind).toBe(true);
     }
-    expect(MARKETING_DEFAULT_PIECE_KIND in MARKETING_PIECE_DOCUMENTS)
-      .toBe(true);
   });
   it("gives a video slot its five documents in order of work", () => {
     expect(MARKETING_PIECE_DOCUMENTS.video).toEqual(["creative-brief",
@@ -98,16 +105,76 @@ describe("a released calendar starts what each slot's content needs", () => {
     expect(of("rim-202612-004")).toEqual(["asset-carries-copy",
       "piece-carries-arabic"]);
   });
-  it("takes a slot with no readable content as a picture, as before",
+});
+
+describe("a slot that does not read starts nothing", () => {
+  const body = (over: Record<string, unknown>) => ({ artifact:
+    "content-calendar", version: 1, status: "released", period: "2026-12",
+  body: { ...calendar([slot(1, "static", "en")]).body, ...over } });
+  const one = (over: Record<string, unknown>) =>
+    marketingPlanSlots([body(over)]);
+  const id = "rim_202612_001";
+  const stops = (over: Record<string, unknown>, why: RegExp) => {
+    const r = one(over);
+    expect(r.triggers).toEqual([]);
+    expect(r.blocked.map((b) => b.key)).toEqual(["rim-202612-001"]);
+    expect(r.blocked[0]?.why).toMatch(why);
+  };
+  it("has no content row", () => {
+    stops({ postContent: [] }, /no content row/);
+  });
+  it("has no message row", () => {
+    stops({ postMessage: [] }, /no message row/);
+  });
+  it("names a content type or a language the data does not know", () => {
+    for (const t of ["REEL", "reels", "", 5, null]) {
+      stops({ postContent: [{ id, contentType: t }] }, /content type/);
+    }
+    for (const l of ["AR", "arabic", "", 5, null]) {
+      stops({ postMessage: [{ id, language: l }] }, /language/);
+    }
+  });
+  it("has rows with no value", () => {
+    stops({ postContent: [{ id }] }, /content type/);
+    stops({ postMessage: [{ id }] }, /language/);
+  });
+  it("is a video when any of its rows is, and Arabic when any row is", () => {
+    const r = one({ postContent: [{ id, contentType: "static" },
+      { id, contentType: "reel" }], postMessage: [{ id, language: "en" },
+      { id, language: "ar" }] });
+    expect(docsOf(r.triggers, "rim-202612-001"))
+      .toEqual([...MARKETING_PIECE_DOCUMENTS.video].sort());
+    expect(r.triggers[0]?.conditions).toEqual(["asset-carries-copy",
+      "piece-carries-arabic", "piece-is-video"]);
+    expect(r.blocked).toEqual([]);
+  });
+  it("is blocked, not lightened, by one unknown row among good ones", () => {
+    stops({ postContent: [{ id, contentType: "reel" },
+      { id, contentType: "REEL" }] }, /content type/);
+  });
+  it("has an id whose month is not the calendar's, or one in two slots",
     () => {
-      const bare = marketingPlanTriggers([{ artifact: "content-calendar",
-        version: 1, status: "released", period: "2026-12",
-        body: { postSlots: [{ id: "rim_202612_009" }] } }]);
-      expect(docsOf(bare, "rim-202612-009")).toEqual([
-        ...MARKETING_PIECE_DOCUMENTS.picture].sort());
-      expect(bare.every((x) => !x.conditions?.includes("piece-is-video")))
-        .toBe(true);
+      const r = marketingPlanSlots([{ ...body({}), period: "2027-01" }]);
+      expect(r.triggers).toEqual([]);
+      expect(r.blocked[0]?.why).toMatch(/month/);
+      const twice = one({ postSlots: [{ id }, { id }] });
+      expect(twice.triggers).toEqual([]);
+      expect(twice.blocked[0]?.why).toMatch(/same key/);
     });
+  it("holds the slot in a newer version, not only the older one", () => {
+    const bad = { ...body({ postContent: [] }), version: 2 };
+    const r = marketingPlanSlots([body({}), bad]);
+    expect(r.triggers).toEqual([]);
+  });
+  it("does not hold a slot beside it that reads", () => {
+    const b = calendar([slot(1, "reel", "en"), slot(2, "static", "en")])
+      .body;
+    const r = one({ ...b, postContent: [{ id: "rim_202612_001",
+      contentType: "REEL" }, ...b.postContent.slice(1)] });
+    expect(r.blocked.map((x) => x.key)).toEqual(["rim-202612-001"]);
+    expect(docsOf(r.triggers, "rim-202612-002")).toEqual(
+      [...MARKETING_PIECE_DOCUMENTS.picture].sort());
+  });
 });
 
 describe("for any calendar", () => {
@@ -121,8 +188,8 @@ describe("for any calendar", () => {
       const t = marketingPlanTriggers([calendar(slots)]);
       for (const s of slots) {
         const key = s.id.replace(/_/g, "-");
-        expect(docsOf(t, key)).toEqual([...marketingSlotDocuments(s.type)]
-          .sort());
+        expect(docsOf(t, key)).toEqual([...MARKETING_PIECE_DOCUMENTS[
+          kindOf(s.type)]].sort());
         const isVideo = (MARKETING_PIECE_KINDS.video as readonly string[])
           .includes(s.type);
         expect(docsOf(t, key).includes("video-deliverable")).toBe(isVideo);
@@ -141,7 +208,7 @@ describe("for any calendar", () => {
           .video as readonly string[]).includes(s.type));
         expect(c.includes("piece-carries-arabic"))
           .toBe(s.language !== "en");
-        expect(c).toEqual(marketingSlotConditions(s));
+        expect(c).toEqual(declared(s));
       }
     }), runs);
   });
@@ -276,3 +343,95 @@ describe("the kind of a slot, read from a calendar", () => {
     expect(marketingSlotKindOf(null, "x")).toBeNull();
   });
 });
+
+describe("a piece needs the creative directions of its period, all done",
+  () => {
+    const have = (artifact: string, status: string, key: string | undefined,
+      period = "2026-12") => ({ artifact, version: 1, status,
+      clientApproved: true, period, ...(key ? { key } : {}) });
+    const base = [...["marketing-strategy", "content-pillars",
+      "research-dossier", "brand-guidelines", "content-calendar"]
+      .map((a) => have(a, "signed-off", undefined)),
+    have("creative-brief", "draft", "a")];
+    const copy = (docs: object[]) => marketingCanStart(
+      "copy-deliverable" as never, [...base, ...docs] as never, {
+        scope: FULL_SCOPE, period: "2026-12", key: "a", conditions: [] });
+    it("starts on a signed direction of this period, of any key", () => {
+      expect(copy([have("creative-direction", "signed-off", "x")]).ok)
+        .toBe(true);
+    });
+    it("does not count a direction of an old period", () => {
+      const r = copy([have("creative-direction", "signed-off", "x",
+        "2026-11")]);
+      expect(r.ok).toBe(false);
+      expect(r.missing.map((m) => m.artifact))
+        .toEqual(["creative-direction"]);
+    });
+    it("holds for a draft direction beside a signed one, in any key order",
+      () => {
+        for (const [a, b] of [["a", "b"], ["b", "a"], ["z", "a"]]) {
+          const r = copy([have("creative-direction", "signed-off", a),
+            have("creative-direction", "draft", b)]);
+          expect(r.ok, `${a} ${b}`).toBe(false);
+        }
+      });
+    it("holds with no direction at all", () => {
+      expect(copy([]).ok).toBe(false);
+    });
+    it("is not helped by a direction of an old period beside a draft",
+      () => {
+        expect(copy([have("creative-direction", "signed-off", "x",
+          "2026-11"), have("creative-direction", "draft", "y")]).ok)
+          .toBe(false);
+      });
+  });
+
+describe("a keyed judgement of a start", () => {
+  const ids = ["creative-brief", "copy-deliverable", "video-brief",
+    "production-plan", "video-deliverable", "design-deliverable"];
+  const docArb = fc.record({ artifact: fc.constantFrom(...ids,
+    "creative-direction", "content-calendar", "marketing-strategy"),
+  version: fc.integer({ min: 1, max: 2 }),
+  status: fc.constantFrom("draft", "signed-off", "released"),
+  clientApproved: fc.constant(true), period: fc.constant("2026-12"),
+  key: fc.constantFrom("k1", "k2") });
+  const haveArb = fc.uniqueArray(docArb, { maxLength: 14, selector: (d) =>
+    `${d.artifact}/${d.version}/${d.key}` });
+  const o = (key?: string) => ({ scope: FULL_SCOPE, period: "2026-12",
+    conditions: ["piece-is-video", "asset-carries-copy"],
+    ...(key ? { key } : {}) });
+  const ok = (a: string, have: object[], key?: string) => marketingCanStart(
+    a as never, have as never, o(key)).ok;
+  it("equals the unkeyed one when every document has the asked key", () => {
+    fc.assert(fc.property(haveArb, fc.constantFrom(...ids), (have, a) => {
+      const mine = have.filter((d) => d.key === "k1");
+      expect(ok(a, mine, "k1")).toBe(ok(a, mine));
+    }), { numRuns: 300 });
+  });
+  it("is never easier for a document of another key", () => {
+    fc.assert(fc.property(haveArb, fc.constantFrom(...ids), (have, a) => {
+      const others = have.filter((d) => d.key === "k2");
+      if (ok(a, [...others], "k1")) expect(ok(a, [], "k1")).toBe(true);
+    }), { numRuns: 300 });
+  });
+});
+
+describe("the ruling that a calendar's slot is the request (LEDGER 4al)",
+  () => {
+    it("starts a slot's brief with no work request", () => {
+      const t = marketingPlanTriggers([calendar([slot(1, "static",
+        "en")])]);
+      const from = t.find((x) => x.artifact === "creative-brief")?.from;
+      expect(from).toEqual({ document: { artifact: "content-calendar",
+        version: 1 } });
+      const have = ["marketing-strategy", "content-pillars",
+        "research-dossier", "content-calendar"].map((a) => ({ artifact: a,
+        version: 1, status: a === "content-calendar" ? "released"
+          : "signed-off", clientApproved: true, period: "2026-12" }));
+      const r = marketingNextSteps(have as never, { client: "c-1" as never,
+        period: "2026-12", today: "2026-12-05", level: 1,
+        scope: FULL_SCOPE, major: false, conditions: [], triggers: t });
+      expect(r.ok && r.steps.some((s) => s.artifact === "creative-brief"))
+        .toBe(true);
+    });
+  });

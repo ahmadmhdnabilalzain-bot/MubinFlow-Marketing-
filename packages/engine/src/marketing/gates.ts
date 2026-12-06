@@ -223,12 +223,15 @@ function counting(n: MarketingNeed, live: StartIndex,
   const sameWeek = word === "weekly" && a.consumer === "weekly"
     && a.week !== undefined;
   // A piece's document shares its key with the other documents of its
-  // piece, not with a document made for a campaign (the creative
-  // direction), which every piece of that period answers to.
-  const sameKey = a.key !== undefined && word === a.consumer
-    && TRIGGERED.includes(word ?? "")
-    && !(a.piece === true && !PIECE.has(n.artifact));
+  // piece. A document made for a campaign (the creative direction) is
+  // not the piece's: the piece needs the directions of its period, all
+  // of them done (see `unmet`), whatever their keys.
+  const keyed = a.key !== undefined && word === a.consumer
+    && TRIGGERED.includes(word ?? "");
+  const wide = keyed && a.piece === true && !PIECE.has(n.artifact);
+  const sameKey = keyed && !wide;
   const inside = own.filter((h) => {
+    if (wide) return h.period === a.period;
     if (sameKey) return h.key === a.key;
     if (sameWeek) return h.key === a.week;
     if (word === "weekly" || word === "monthly") return h.period === a.period;
@@ -242,8 +245,29 @@ function counting(n: MarketingNeed, live: StartIndex,
     : 0));
 }
 
+/** True when a piece's need is on a document of its period as a whole:
+ * all of that period's must be done, and at least one must exist. */
+function wideNeed(n: MarketingNeed, a: Ask): boolean {
+  const word = marketingLifecycleRow(n.artifact)?.cadence;
+  return a.key !== undefined && word === a.consumer
+    && TRIGGERED.includes(word ?? "") && a.piece === true
+    && !PIECE.has(n.artifact);
+}
+
 function unmet(n: MarketingNeed, live: StartIndex, a: Ask) {
   const list = counting(n, live, a);
+  if (wideNeed(n, a)) {
+    // The latest version of each direction stands for it.
+    const latest = new Map<string, MarketingHave>();
+    for (const h of list) {
+      const top = latest.get(h.key ?? "");
+      if (!top || h.version > top.version) latest.set(h.key ?? "", h);
+    }
+    const now = [...latest.values()];
+    const open = now.find((h) => !met(n, h));
+    return now.length > 0 && open === undefined ? null
+      : missingOf(n, open ?? now[0]);
+  }
   const weekly = marketingLifecycleRow(n.artifact)?.cadence === "weekly";
   const ok = weekly ? list.some((h) => met(n, h)) : met(n, list[0]);
   return ok ? null : missingOf(n, list[0]);

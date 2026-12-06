@@ -136,6 +136,10 @@ function pieceConstants(stages) {
   return [
     '/** The content types of each kind of slot of a calendar. */',
     constant('MARKETING_PIECE_KINDS', p.kinds),
+    '/** The conditions a slot of each kind declares of its piece. */',
+    constant('MARKETING_PIECE_DECLARES', p.declares),
+    '/** The conditions the language of a slot declares of its piece. */',
+    constant('MARKETING_PIECE_LANGUAGES', p.languages),
     '/** The documents a slot of each kind starts, in order of work. */',
     constant('MARKETING_PIECE_DOCUMENTS', p.documents),
     '/** The documents each campaign of a released paid plan starts. */',

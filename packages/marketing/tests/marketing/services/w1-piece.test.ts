@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { marketingReadView } from "../../../src/marketing";
 import { marketingKeyedId } from "../../../src/marketing/services/common";
 import { fx, job } from "../kit";
-import { marketingTriggers }
+import { marketingStepsOf, marketingTriggers }
   from "../../../src/marketing/services/orchestrator-steps";
+import { marketingPieceIdOf }
+  from "../../../src/marketing/services/orchestrator-run";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import {
   CLIENT, PERIOD, approveAsClient, docOf, m2aRig, type M2aRig,
@@ -225,4 +227,42 @@ describe("the piece of a slot is the one the render tool makes", () => {
       expect(m.of(VIDEO_KEY)).toEqual([]);
       expect(m.of(PICTURE_KEY).length).toBeGreaterThan(0);
     }, 60_000);
+});
+
+describe("a slot that does not read is held and said so", () => {
+  it("starts nothing for it and lists it as blocked", async () => {
+    const r = await m2aRig();
+    await planned(r);
+    const v = await marketingReadView(r.ports, r.ports.store, CLIENT,
+      PERIOD);
+    if (!v.ok) throw new Error(v.message);
+    // The store keeps only calendars that read; the engine is asked as
+    // if one slot said a language the data does not know.
+    const docs = v.view.docs.map((d) => d.envelope.artifact
+      === "content-calendar" ? { ...d, body: { ...(d.body as object),
+        postMessage: (d.body as { postMessage: object[] }).postMessage
+          .map((m, i) => (i === 0 ? { ...m, language: "arabic" } : m)) } }
+      : d);
+    const view = { ...v.view, docs };
+    const trig = await marketingTriggers(r.ports.store, view);
+    expect(trig.some((t) => (t as { key: string }).key === VIDEO_KEY))
+      .toBe(false);
+    expect(trig.some((t) => (t as { key: string }).key === PICTURE_KEY))
+      .toBe(true);
+    const s = marketingStepsOf(view, trig);
+    expect(s.ok && s.blocked.some((x) => x.key === VIDEO_KEY
+      && /language/.test(x.why))).toBe(true);
+  });
+});
+
+describe("the id of a piece is decided by where the step came from", () => {
+  it("takes a request's own id, or the one the render tool makes", () => {
+    const key = "00000000-0000-4000-8000-0000000000a1";
+    expect(marketingPieceIdOf(CLIENT, key, true)).toBe(key);
+    const slot = marketingPieceIdOf(CLIENT, key, false);
+    expect(slot).toBe(marketingKeyedId("piece", CLIENT, key));
+    expect(slot).not.toBe(key);
+    expect(marketingPieceIdOf(CLIENT, VIDEO_KEY, false))
+      .toBe(marketingKeyedId("piece", CLIENT, VIDEO_KEY));
+  });
 });
