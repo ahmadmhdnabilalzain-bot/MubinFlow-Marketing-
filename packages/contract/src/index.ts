@@ -88,6 +88,7 @@ export * from "./marketing-product-audit";
 export * from "./marketing-product-billing";
 export * from "./marketing-product-callback";
 export * from "./marketing-product-campaign";
+export * from "./marketing-product-class-payloads";
 export * from "./marketing-product-client";
 export * from "./marketing-product-connection";
 export * from "./marketing-product-cost";

@@ -274,3 +274,25 @@ describe("capability quota", () => {
     expect(issuePath(MarketingCapability, q(quota))).toBe(at);
   });
 });
+
+describe("action notAfter", () => {
+  const as = (over: Record<string, unknown>) =>
+    ({ ...product("action"), ...over });
+  it("accepts a latest time after the due time, and on it", () => {
+    const due = product("action").dueAt;
+    for (const notAfter of ["2026-12-06T10:00:00Z", due]) {
+      expect(issuePath(MarketingAction, as({ notAfter }))).toBe(null);
+    }
+  });
+  it("accepts an action with no latest time", () => {
+    expect(issuePath(MarketingAction, product("action"))).toBe(null);
+  });
+  it("refuses a latest time before the due time", () => {
+    expect(issuePath(MarketingAction, as({ notAfter: "2026-12-06T08:00:00Z" })))
+      .toBe("notAfter");
+  });
+  it("refuses a latest time that is not a time", () => {
+    expect(issuePath(MarketingAction, as({ notAfter: "tomorrow" })))
+      .toBe("notAfter");
+  });
+});
