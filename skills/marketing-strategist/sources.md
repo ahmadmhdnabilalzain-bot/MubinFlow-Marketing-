@@ -320,3 +320,55 @@
 - tier: P
 - supports: robots rules ask crawlers to keep out and are not access
   authorization
+
+## S49
+- title: The Long and the Short of It: Balancing Short and Long-Term Marketing
+  Strategies
+- publisher: Institute of Practitioners in Advertising (Binet and Field)
+- url: https://ipa.co.uk/knowledge/publications-reports/the-long-and-the-short-of-it-balancing-short-and-long-term-marketing-strategies/
+- published: 2013
+- retrieved: 2026-12-06
+- tier: P
+- supports: emotional campaigns produce stronger long-term effects, rational
+  ones stronger short-term effects; the 60:40 brand to activation rule of
+  thumb (text read in a mirrored copy of the report)
+
+## S50
+- title: Hero-Hub-Help
+- publisher: Content Strategy Library
+- url: https://contentstrategylibrary.com/tools/hero-hub-help/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: hero, hub and help defined as a programming model from Google and
+  YouTube; a few tentpole moments, a regular series, always-on answers
+
+## S51
+- title: Custom product pages
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/custom-product-pages/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: up to 70 additional product page versions, each with a unique URL,
+  usable in ads
+
+## S52
+- title: Product page optimization
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/product-page-optimization/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: product page tests stated as hypothesis, duration, assets and
+  number of treatments
+
+## S53
+- title: Run A/B tests on your store listing
+- publisher: Play Console Help (Google)
+- url: https://support.google.com/googleplay/android-developer/answer/12053285
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: one asset at a time recommended; minimum detectable effect and
+  draw result; up to five localised experiments

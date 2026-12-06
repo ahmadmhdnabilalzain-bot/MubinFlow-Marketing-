@@ -112,3 +112,16 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   codes; cost per booking AED 250 blended (22,000/88) near the AED 260
   limit; asks for source by channel from the booking log; flags the
   undercount ratio; proposes a short holdout if pausing is considered.
+
+## Scenario 12: a cover wins
+- 0: B wins by 21% on orders; roll out.
+- 1: says the sample is small and stops.
+- 2: finds the tap rates (6.0% and 6.6%) differ and that orders are
+  too few to read.
+- 3: computes the gap in tap rate, 0.6 points, with an interval of about
+  0.1 to 1.1 points, so B probably gets more taps; says 14 and 17
+  orders is under 30 outcomes per variant, so direction only and
+  unproven; asks whether taps convert, as a cover can win taps and lose
+  orders; checks delivery, dates and no Eid or sale in the window;
+  states the held variables; recommends B for the next test with the
+  order metric, a stated sample, and a draw as an accepted result.
