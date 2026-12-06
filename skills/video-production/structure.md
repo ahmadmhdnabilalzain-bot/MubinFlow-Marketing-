@@ -6,6 +6,9 @@ its retention curve. Sizes and lengths:
 
 Verified: 2026-12-06
 
+The questions behind a hook, a narrative and retention, with worked
+examples: [decision-frameworks.md](decision-frameworks.md).
+
 ## The hook window
 
 The first frame and the first second carry the subject. The hook is

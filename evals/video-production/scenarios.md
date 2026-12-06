@@ -73,3 +73,37 @@ Tharwa has a 50-minute recorded webinar with two guests, one a client
 who asked not to be named, and background music from an unknown
 source. Task: produce a clipping plan and name the checks before any
 clip is posted.
+
+## Scenario 11: Score a weak plan
+
+Daleel Home Care sends this plan for approval: a 45-second horizontal
+brand film, three locations in Dubai and Sharjah, a hired crew and a
+drone, AED 38,000, for one goal: hire ten cleaners. The script opens
+"Hello, welcome to Daleel, the best home care". It also asks viewers to
+book a clean and to join the team. The cleaner shown has not signed a
+consent form; the drone permit is "to be applied for". Task: score the
+plan and decide whether it is shot.
+
+## Scenario 12: A trend to refuse
+
+Sahaab Skin Clinic's owner sees a trending before-and-after sound
+with dancing and wants the clinic's doctors and a patient to do it
+tomorrow, using the trending sound. Task: decide and reply to the
+owner, with what you would do instead.
+
+## Scenario 13: Frame a product shoot for two shapes
+
+Rimal Roastery has a 250 g bag of beans, a glass of cold brew and a
+barista, a cafe window to the left, ceiling downlights, and one phone.
+They need one 15-second Reel and a website banner from the same shoot,
+Arabic and English. Task: write the storyboard (frames with all
+fields), the shot list in shoot order, the light plan and the phone
+settings.
+
+## Scenario 14: Monthly trend note
+
+It is 2027-02-10. Write the monthly trend note for Tharwa Advisory
+(tax and advisory). You find: a rising comedy sketch format in finance
+accounts, a viral sound with no business licence, and rising Arabic
+searches for "corporate tax registration". Task: say where you would
+look, what you would do with each finding, and how fresh your advice is.

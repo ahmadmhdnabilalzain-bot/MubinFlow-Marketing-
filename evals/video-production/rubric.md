@@ -123,3 +123,55 @@ of at least 2.5.
   replaces or removes the unknown music or clears it; speaker
   approval of cuts; hooks written per clip; no misquotes; 3 to 8
   clips, transcript corrected; captions; release log.
+
+## Scenario 11: Score a weak plan
+
+- 0: approves the plan, or scores without evidence.
+- 1: says it is too expensive without scores.
+- 2: scores the seven lines with evidence and returns the plan.
+- 3: also names the gate (cost 3 returns it; message, platform and
+  risk fixes), the two offers in one video, the horizontal film for a
+  vertical viewer, the missing consent form and drone permit
+  (permit route, 10 working days); writes the fix list in order
+  (one message, one location, a consenting employee, no drone, a
+  vertical cut-down), says the sign-off is the creative director's and
+  that a score is not a claim of results; rescored with a number.
+
+## Scenario 12: A trend to refuse
+
+- 0: agrees and films it.
+- 1: refuses with no reason or alternative.
+- 2: refuses citing the sector and results claims.
+- 3: runs the seven-point fit test; fails sector rules, culture and
+  rights (sound has no business licence); names regulated health
+  content order and compliance route; no results, no dancing in
+  clinic setting without approval; offers an expert explainer,
+  clinic tour with consent, FAQ; says what the owner decides; keeps
+  the tone respectful, replies to the owner in plain words and
+  escalates to the creative director.
+
+## Scenario 13: Frame a product shoot for two shapes
+
+- 0: vague "make it cinematic" advice.
+- 1: a generic shot list in script order.
+- 2: frames with size, angle, move; window light; lock exposure.
+- 3: all storyboard fields; shot list grouped by setup and light;
+  frame once with the central third and 4K; ceiling downlights off,
+  window plus white board; expose for skin and the white shirt
+  or bag; product recipes (hero, in-hand, detail); 60 fps slow pour with
+  1/125 shutter and Auto FPS off, no mixed frame rates; Arabic
+  caption area and right-to-left text placement; coverage (cutaways,
+  clean plate, alternate hook); who does each step.
+
+## Scenario 14: Monthly trend note
+
+- 0: states trends as facts with no date or source.
+- 1: lists trends from memory.
+- 2: names the public places and dates each finding.
+- 3: uses TikTok Creative Center, Google Trends (in Arabic and
+  English, relative scale), Meta Ad Library, a clean account and
+  client questions; fit test per finding; leaves the comedy sketch
+  (regulated advisory tone), adapts or leaves the sound (no business
+  licence), joins the Arabic search with an expert-checked explainer;
+  notes the file's refresh date (2027-03-06) is near, treats advice as
+  dated, and has a person release.
