@@ -1,6 +1,10 @@
 import { z } from "zod";
 import { IsoDate, Money, text } from "./primitives";
 import {
+  MarketingMeasure,
+  MarketingOwner,
+  MarketingPerson,
+  MarketingQuantity,
   marketingKnown,
   marketingOptionalSection,
   marketingProse,
@@ -42,11 +46,10 @@ const ScopeOfWork = marketingSection({
   serviceLevels: z.strictObject({
     replyBusinessDays: z.number().int().min(1),
     reportDate: text(1, 80),
-    callRhythm: text(1, 120),
   }),
   languages: z.strictObject({
     spoken: z.array(text(1, 80)).min(1),
-    arabicChecker: marketingKnown(text(1, 200)),
+    arabicChecker: text(1, 200),
   }),
 });
 
@@ -65,9 +68,9 @@ const Assumptions = marketingOptionalSection({
 
 const Timeline = marketingOptionalSection({
   startTrigger: text(1, 200),
-  firstDeliverable: IsoDate,
+  firstDeliverable: z.strictObject({ what: text(1, 200), date: IsoDate }),
   firstReport: IsoDate,
-  reviewDay: z.number().int().min(1),
+  reviewPoint: IsoDate,
 });
 
 const FeeLine = z.strictObject({
@@ -90,7 +93,13 @@ const Performance = z.union([
 const FeesAndBilling = marketingSection({
   feeModel: z.enum(["retainer", "project", "performance", "hybrid"]),
   fees: marketingTable(FeeLine, { min: 1 }),
-  vat: text(1, 200),
+  vat: z.strictObject({
+    rate: MarketingMeasure,
+    amounts: marketingTable(z.strictObject({
+      invoice: text(1, 120),
+      amount: Money,
+    }), { min: 1 }),
+  }),
   deposit: z.strictObject({ amount: Money, invoiced: text(1, 200) }),
   billing: z.strictObject({
     date: text(1, 200),
@@ -108,17 +117,30 @@ const FeesAndBilling = marketingSection({
 });
 
 const ChangeControl = marketingOptionalSection({
-  process: marketingProse(600),
+  raised: text(1, 200),
+  estimated: text(1, 200),
+  approved: text(1, 200),
+  billed: text(1, 200),
   ratePerHour: Money,
   ratePerDay: Money,
-  approver: text(1, 120),
+  approver: MarketingPerson,
 });
 
 const Governance = marketingOptionalSection({
-  contacts: marketingProse(400),
-  meetingRhythm: text(1, 200),
+  contacts: z.strictObject({
+    agency: marketingTable(z.strictObject({
+      contact: MarketingOwner,
+      role: text(1, 120),
+    }), { min: 1 }),
+    client: marketingTable(MarketingPerson, { min: 1 }),
+  }),
+  meetingRhythm: z.strictObject({
+    who: text(1, 200),
+    length: MarketingMeasure,
+    often: text(1, 120),
+  }),
   reportDate: text(1, 120),
-  escalationRoute: marketingProse(400),
+  escalationRoute: text(1, 300),
   aiUse: z.strictObject({
     work: marketingProse(400),
     reviewer: marketingProse(400),
@@ -128,7 +150,7 @@ const Governance = marketingOptionalSection({
 });
 
 const Terms = marketingSection({
-  term: text(1, 200),
+  term: MarketingMeasure,
   renewal: text(1, 200),
   noticeDays: z.number().int().min(0),
   termination: text(1, 300),
@@ -137,7 +159,7 @@ const Terms = marketingSection({
   toolLicence: text(1, 300),
   confidentiality: text(1, 300),
   dataProtection: text(1, 400),
-  liabilityLimit: text(1, 300),
+  liabilityLimit: MarketingQuantity,
   governingLawAndForum: marketingKnown(text(1, 300)),
 });
 

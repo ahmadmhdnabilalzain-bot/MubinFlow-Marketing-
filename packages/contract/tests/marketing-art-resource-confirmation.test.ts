@@ -7,6 +7,7 @@ import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
 const good = loadFixture("resource-confirmation");
 const path = (p: string, v: unknown) =>
   firstIssuePath(MarketingResourceConfirmation, withPath(good, p, v));
+const dash = { notApplicable: "-" };
 
 describe("resource-confirmation", () => {
   it("accepts the pack's example", () => {
@@ -15,17 +16,23 @@ describe("resource-confirmation", () => {
   });
   it.each([
     ["hours that are text", "body.people.0.availableHours", "30"],
-    ["a load in the wrong unit", "body.people.0.load.unit"
-      , "hours"],
     ["a cost that is not Money", "body.hours.costToServe.0.amount", 14200],
-    ["a month outside 1 to 3", "body.hours.costToServe.0.month", 4],
-    ["a renewal that is not a date", "body.tools.tools.0.renews", "March"],
+    ["a cost row for month 2", "body.hours.costToServe.0.month", 2],
+    ["a seat outside the list", "body.tools.seats.0.seat", "bought"],
     ["a start date in words", "body.startDate.date", "early January"],
-    ["a load above 80 with no one deciding", "body.people.1.decidedBy",
-      undefined],
+    ["a missing decider", "body.people.0.decidedBy", undefined],
   ])("rejects %s, at its path", (_n, p, value) => {
-    const want = p === "body.people.0.load.unit" ? "body.people.0.load"
-      : p;
+    expect(path(p, value)).toBe(p);
+  });
+  it.each([
+    ["a dash for a person who is not an agent",
+      "body.people.2.availableHours", dash, "body.people.2.availableHours"],
+    ["a load above 80 per cent held",
+      "body.people.2.decision", "hold", "body.people.2.decision"],
+    ["a dashed cost for a tool that is not excluded",
+      "body.tools.terms.0.costMonthly", dash,
+      "body.tools.terms.0.costMonthly"],
+  ])("rejects %s, by the template's rule", (_n, p, value, want) => {
     expect(path(p, value)).toBe(want);
   });
 });

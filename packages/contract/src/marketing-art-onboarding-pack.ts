@@ -1,25 +1,21 @@
 import { z } from "zod";
 import { IsoDate, Lang, text } from "./primitives";
+import { MarketingAgentId } from "./marketing-org";
 import {
-  MarketingAgentId,
-} from "./marketing-org";
-import {
-  MarketingLooseMeasure,
+  MarketingClock,
+  MarketingMeasure,
   MarketingOwner,
-  marketingKnown,
   marketingProse,
   marketingSection,
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 
-const Time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
-
 const Welcome = marketingSection({
   languages: z.array(z.strictObject({ who: text(1, 80), language: Lang }))
     .min(1),
   subject: text(1, 200),
-  greeting: z.strictObject({ name: text(1, 80), title: text(1, 80) }),
+  greeting: z.strictObject({ name: text(1, 80), title: text(1, 120) }),
   message: z.strictObject({
     whatHappensNext: marketingProse(400),
     whatWeNeed: marketingProse(500),
@@ -27,14 +23,17 @@ const Welcome = marketingSection({
   }),
   kickoff: z.strictObject({
     date: IsoDate,
-    time: Time,
-    link: marketingKnown(text(1, 300)),
+    time: MarketingClock,
+    link: text(1, 300),
   }),
-  accessRequestList: text(1, 300),
+  accessRequestList: z.strictObject({
+    link: text(1, 300),
+    reason: text(1, 300),
+  }),
   contacts: z.strictObject({
-    accountManager: text(1, 200),
-    onboardingAgent: text(1, 200),
-    escalation: text(1, 200),
+    accountManager: MarketingAgentId,
+    onboardingAgent: MarketingAgentId,
+    escalation: MarketingAgentId,
   }),
   wontAsk: z.array(text(1, 120)).min(1),
   arabic: z.strictObject({
@@ -44,13 +43,10 @@ const Welcome = marketingSection({
 });
 
 const Agenda = marketingSection({
-  duration: MarketingLooseMeasure,
-  attendees: marketingTable(z.strictObject({
-    attendee: text(1, 80),
-    role: text(1, 120),
-  }), { min: 1 }),
+  duration: MarketingMeasure,
+  attendees: z.array(MarketingOwner).min(1),
   items: marketingTable(z.strictObject({
-    minutes: MarketingLooseMeasure,
+    minutes: MarketingMeasure,
     item: text(1, 400),
     decision: text(1, 400),
   }), { min: 1 }),
@@ -85,7 +81,7 @@ const ResponseTimes = marketingSection({
   agencyToClient: marketingTable(z.strictObject({
     channel: text(1, 80),
     urgency: z.enum(["normal", "urgent"]),
-    withinHours: MarketingLooseMeasure,
+    withinWorkingHours: MarketingMeasure,
   }), { min: 1 }),
   clientToAgencyApprovalWorkingDays: z.number().int().min(1),
   clientHours: z.strictObject({
@@ -103,13 +99,10 @@ const Milestone = z.strictObject({
   fixed: z.boolean(),
 });
 
-const FirstDays = marketingSection({
-  days: marketingTable(z.strictObject({
-    days: text(1, 60),
-    output: marketingProse(500),
-    owner: MarketingOwner,
-  }), { min: 1 }),
-  firstVisibleValue: marketingProse(500),
+const FirstDays = z.strictObject({
+  days: text(1, 60),
+  output: marketingProse(500),
+  owner: MarketingOwner,
 });
 
 /** The body of an onboarding pack, one key per template part. */
@@ -119,7 +112,7 @@ export const MarketingOnboardingPackBody = z.strictObject({
   partCProjectSetup: Setup,
   partDAgreedResponseTimes: ResponseTimes,
   partEOnboardingTimeline: marketingTable(Milestone, { min: 1 }),
-  partFFirst14Days: FirstDays,
+  partFFirst14Days: marketingTable(FirstDays, { min: 1 }),
 });
 export type MarketingOnboardingPackBody =
   z.infer<typeof MarketingOnboardingPackBody>;

@@ -27,30 +27,37 @@
       {
         "item": "Customer ID for the Google Ads link",
         "owner": {
-          "person": "Mariam"
+          "person": "Mariam, dispatcher"
         },
         "due": "2026-12-08"
       },
       {
-        "item": "Registrar account moved to company email",
+        "item": "Registrar moved to a company email",
         "owner": {
-          "person": "Khalid"
+          "person": "Khalid, owner"
         },
         "due": "2026-12-12"
       },
       {
         "item": "Two-step sign-in on owner logins",
         "owner": {
-          "person": "Khalid"
+          "person": "Khalid, owner"
         },
         "due": "2026-12-08"
       },
       {
         "item": "Vector logo from the printer",
         "owner": {
-          "person": "Khalid"
+          "person": "Khalid, owner"
         },
         "due": "2026-12-12"
+      },
+      {
+        "item": "Business portfolio created",
+        "owner": {
+          "person": "Khalid, owner"
+        },
+        "due": "2026-12-10"
       }
     ],
     "handOff": [
@@ -81,7 +88,7 @@
       },
       {
         "to": "crm-email-specialist",
-        "next": "Not applicable yet: no list shared",
+        "next": "Wait: no customer list shared",
         "by": "2026-12-20"
       },
       {
@@ -101,7 +108,7 @@
           "role": "dispatcher"
         }
       },
-      "assetOwner": "Khalid",
+      "assetOwner": "Daleel Home Care, through Khalid",
       "multiFactor": {
         "notKnown": {
           "$lines": [
@@ -114,20 +121,19 @@
     },
     "platformAccess": [
       {
-        "platformAndAsset": "Google Ads (inherited account)",
+        "platformAndAsset": "Google Ads, one campaign account.",
         "owner": "Daleel Home Care",
         "method": "manager-link",
         "level": {
           "$lines": [
-            "standard (edit campaigns; billing stays with the",
-            "client)"
+            "standard; edits campaigns, billing stays with the",
+            "client [S2][S3]."
           ]
         },
         "identifier": {
           "notKnown": {
             "$lines": [
-              "Mariam reads the customer ID from the top bar by",
-              "2026-12-08."
+              "Mariam reads it from the top bar by 2026-12-08."
             ]
           }
         },
@@ -135,170 +141,183 @@
           "state": "asked",
           "date": "2026-12-06"
         },
-        "verifiedBy": "not yet"
+        "verifiedBy": {
+          "$lines": [
+            "not yet; will open the campaign list as the",
+            "manager."
+          ]
+        }
       },
       {
-        "platformAndAsset": "Google Analytics 4",
-        "owner": "client",
+        "platformAndAsset": "GA4 property for `daleelhome.example`.",
+        "owner": "Daleel Home Care",
         "method": "user-invite",
         "level": {
           "$lines": [
-            "Editor for set-up, then Marketer. Reason: create",
-            "key events and audiences."
+            "Editor for set-up, then Marketer; to create key",
+            "events and audiences [S5]. Retention to 14 months",
+            "on first login [S6]."
           ]
         },
         "identifier": {
-          "notKnown": "not stated in the example"
+          "$lines": [
+            "the agency analytics mailbox, invited by Khalid."
+          ]
         },
         "status": {
           "state": "not-asked"
         },
-        "verifiedBy": "not yet"
-      },
-      {
-        "platformAndAsset": "Search Console",
-        "owner": "client",
-        "method": "user-invite",
-        "level": "full user",
-        "identifier": "agency email",
-        "status": {
-          "state": "not-asked"
-        },
-        "verifiedBy": "not yet"
-      },
-      {
-        "platformAndAsset": {
+        "verifiedBy": {
           "$lines": [
-            "Google Business Profile (Abu Dhabi and Al Ain)"
+            "not yet; will read the retention setting after the",
+            "grant."
           ]
-        },
-        "owner": "client",
+        }
+      },
+      {
+        "platformAndAsset": "Search Console property for the site.",
+        "owner": "Daleel Home Care",
         "method": "user-invite",
         "level": {
           "$lines": [
-            "manager. Reason: edit info, reply to reviews,",
-            "upload photos; no user changes."
+            "full user; enough to read data and submit",
+            "sitemaps."
           ]
         },
-        "identifier": {
-          "notKnown": "not stated in the example"
+        "identifier": "the agency search mailbox.",
+        "status": {
+          "state": "not-asked"
         },
+        "verifiedBy": "not yet; will open the performance report."
+      },
+      {
+        "platformAndAsset": "two profiles, one per city.",
+        "owner": "Daleel Home Care",
+        "method": "user-invite",
+        "level": {
+          "$lines": [
+            "manager; edit info, reviews, photos; no user",
+            "changes."
+          ]
+        },
+        "identifier": "the agency profile mailbox.",
         "status": {
           "state": "asked",
           "date": "2026-12-06"
         },
-        "verifiedBy": "not yet"
+        "verifiedBy": {
+          "$lines": [
+            "not yet; will edit a draft post after seven days."
+          ]
+        }
       },
       {
-        "platformAndAsset": "Meta (Facebook page, Instagram, ad account)",
-        "owner": "client",
-        "method": "partner-share",
-        "level": "partial access",
-        "identifier": "agency portfolio ID",
-        "status": {
-          "state": "not-asked"
+        "platformAndAsset": "page, Instagram account, ad account.",
+        "owner": {
+          "$lines": [
+            "Daleel Home Care, in a new business portfolio."
+          ]
         },
-        "verifiedBy": "not yet"
+        "method": "partner-share",
+        "level": {
+          "$lines": [
+            "partial access: content and ads, no billing or",
+            "users."
+          ]
+        },
+        "identifier": "the agency portfolio ID, sent by email.",
+        "status": {
+          "state": "blocked"
+        },
+        "verifiedBy": "not yet; will create a draft post."
       },
       {
-        "platformAndAsset": "WordPress (`daleelhome.example`)",
-        "owner": "client",
+        "platformAndAsset": "the site's admin area.",
+        "owner": "Daleel Home Care",
         "method": "user-invite",
         "level": {
           "$lines": [
-            "Editor; Administrator for a dated task only",
-            "(quote-form fix, 2026-12-17), then demoted."
+            "Editor [S15]; Administrator only for the",
+            "quote-form fix on 2026-12-17, then demoted."
           ]
         },
-        "identifier": {
-          "notKnown": "not stated in the example"
-        },
+        "identifier": "the agency web mailbox.",
         "status": {
           "state": "not-asked"
         },
-        "verifiedBy": "not yet"
+        "verifiedBy": "not yet; will edit a draft page."
       },
       {
-        "platformAndAsset": "Domain",
-        "owner": "client",
+        "platformAndAsset": "the domain at its registrar.",
+        "owner": "a former web freelancer's account today",
         "method": "delegated-owner",
-        "level": "limited delegate or member",
-        "identifier": {
-          "notKnown": "not stated in the example"
+        "level": {
+          "$lines": [
+            "DNS records only; no payment or password access."
+          ]
         },
+        "identifier": "the agency web mailbox.",
         "status": {
-          "state": "not-asked"
+          "state": "blocked"
         },
-        "verifiedBy": "not yet"
+        "verifiedBy": {
+          "$lines": [
+            "not yet; will list DNS records without editing."
+          ]
+        }
       }
     ],
     "assets": [
       {
         "asset": "Logo vector",
-        "status": {
-          "$lines": [
-            "missing; Khalid asks the printer by 2026-12-12"
-          ]
-        },
-        "format": "vector",
-        "qualityNote": {
-          "notKnown": "logo is missing"
-        },
+        "status": "missing",
+        "format": "AI or SVG",
+        "qualityNote": "raster only today",
         "owner": {
           "person": "Khalid"
         }
       },
       {
         "asset": "Photos",
-        "status": {
-          "$lines": [
-            "25 job photos on Mariam's phone; she uploads them",
-            "to the shared folder by 2026-12-10"
-          ]
-        },
-        "format": {
-          "notKnown": "not stated in the example"
-        },
-        "qualityNote": {
-          "notKnown": "not stated in the example"
-        },
+        "status": "present",
+        "format": "JPG",
+        "qualityNote": "25 job photos, phone size",
         "owner": {
           "person": "Mariam"
         }
       },
       {
         "asset": "Google Ads invoices and past reports",
-        "status": "requested 2026-12-06",
-        "format": {
-          "notKnown": "not stated in the example"
-        },
+        "status": "requested on 2026-12-06",
+        "format": "PDF",
         "qualityNote": {
-          "notKnown": "not stated in the example"
+          "notKnown": "not seen yet"
         },
-        "owner": "client"
+        "owner": {
+          "person": "Khalid"
+        }
       },
       {
-        "asset": "Customer list policy",
+        "asset": "Customer-list policy",
         "status": "no list requested at this stage",
-        "format": {
-          "notKnown": "no list requested"
-        },
+        "format": "none",
         "qualityNote": {
           "notKnown": "no list requested"
         },
-        "owner": "client"
+        "owner": {
+          "person": "Khalid"
+        }
       }
     ],
     "notAvailable": [
       {
         "item": {
           "$lines": [
-            "No call tracking exists; calls are not tracked. A",
-            "call-tracking number is proposed by 2026-12-15."
+            "No call tracking exists, so calls are not tracked"
           ]
         },
         "createdBy": "marketing-analyst",
-        "ownedBy": "client"
+        "ownedBy": "Daleel Home Care"
       }
     ],
     "exceptions": [
@@ -308,8 +327,8 @@
           "$lines": [
             "Khalid offered to send the Google Ads login by",
             "WhatsApp. Offered, declined, platform route used.",
-            "Sent the link-request steps and our manager ID. No",
-            "credential received."
+            "We sent the link-request steps and our manager ID.",
+            "No credential received."
           ]
         }
       }
