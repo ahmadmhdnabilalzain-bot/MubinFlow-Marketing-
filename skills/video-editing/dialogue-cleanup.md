@@ -31,8 +31,9 @@ the next step starts on the result.
   of 4 or more, is audible distortion. Light clipping can be repaired;
   heavy clipping cannot.
 - Intelligibility: compare transcript confidence per word with the
-  noise level. Words under 0.6 confidence in a clean-sounding
-  stretch point to mumbling, not noise.
+  measured signal-to-noise ratio (inputs 1 and 5). Words under 0.6
+  confidence where the ratio is 30 dB or more point to mumbling, not
+  noise. [judgment]
 
 ## Noise and hum
 
@@ -45,7 +46,9 @@ the next step starts on the result.
   voices, 90 to 110 Hz for female voices. Higher steals body.
   [judgment]
 - **Hiss and broadband noise**: sample 0.5 to 1 s of pure noise,
-  reduce 6 to 12 dB. More than 15 dB leaves "watery" artefacts.
+  reduce 6 to 12 dB. More than 15 dB leaves processing artefacts; stay
+  at 12 dB or less and `person to confirm` by ear that none are
+  audible.
   Noise reduction last in the chain, never on the loud music bed.
 - **Reverb**: do not remove heavy room echo by processing; cover it
   with a close-mic take, a light room tone bed, or text
@@ -62,11 +65,14 @@ the next step starts on the result.
   neighbouring words are intact.
 - Plosives ("p", "b"): reduce the low burst below 120 Hz with a short
   high-pass on that syllable, 6 to 12 dB.
-- Sibilance ("s"): reduce 5 to 8 kHz by 3 to 6 dB where it stings.
+- Sibilance ("s"): where a band reading shows 5 to 8 kHz more than
+  6 dB above 1 to 3 kHz during speech, reduce 5 to 8 kHz by 3 to 6 dB;
+  without a band reading, `person to confirm` by ear.
 - Breaths: lower 6 to 10 dB rather than delete; a deleted breath
   makes the voice sound edited. Delete only where they collide with
   the next word or in a hook. [judgment]
-- Lip smacks: remove singly; leave if only slightly audible.
+- Lip smacks: remove singly where the click detector flags them
+  (input 5); `person to confirm` by ear that any left are acceptable.
 
 ## Room tone and edits inside words
 
@@ -76,9 +82,10 @@ the next step starts on the result.
   every dialogue edit so the noise floor never drops to digital
   silence. If none exists, take the quietest 1 s from the clip.
 - Cut on silence or on the plosive of the next word, not mid-vowel.
-  Edits inside a word need a crossfade of 2 to 6 ms and the same
-  pitch on both sides; if the pitch differs by more than a semitone,
-  cut at the word boundary instead.
+  Edits inside a word need a crossfade of 2 to 6 ms. No input
+  measures pitch, so whether the join is inaudible is `person to
+  confirm`; where a person hears a jump, cut at the word boundary
+  instead.
 - Never cut a final consonant: keep 2 frames of tail
   (rhythm-by-format.md).
 - Join takes from different mics at a breath or a consonant, then add

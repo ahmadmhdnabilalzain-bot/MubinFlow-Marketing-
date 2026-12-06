@@ -30,7 +30,8 @@ Take shot A (the hero) and shot B. Read each at the same subject area.
 
 Worked pair: A face 62 per cent, B face 50 per cent. Raise B's gain
 by 1.24 (62 / 50), check blacks, then B's parade shows red +5 per cent;
-cool 125 K; skin angle 14 degrees off the line, rotate 8 degrees.
+cool about 250 K (5 per cent at about 150 K per 3 per cent); skin
+angle 14 degrees off the line, rotate 8 degrees.
 
 ## Camera log to display
 

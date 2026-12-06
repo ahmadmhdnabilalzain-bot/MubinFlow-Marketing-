@@ -107,7 +107,7 @@
 - published: 2015-06
 - retrieved: 2026-12-06
 - tier: P
-- supports: BT.709-6 primaries and matrix for HD SDR
+- supports: BT.709-6 primaries, matrix and 8-bit levels for HD SDR
 
 ## S13
 - title: ITU-R BT.2020: Parameter values for UHDTV systems

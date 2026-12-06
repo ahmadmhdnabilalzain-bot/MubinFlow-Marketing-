@@ -30,8 +30,10 @@ When does flashing become a risk under the ITU guidance, and why is the
 check partial for an agent?
 
 Expected answer: More than three flashes in any second with flashing
-areas together over 25 per cent of the screen; the agent cannot judge
-area and luminance reliably, so a person confirms. [S17]
+areas together over 25 per cent of the screen [S17]; it needs input 13
+(per-frame luminance, flash counts, share of frame); sampled frames
+cannot count flashes, so without it the item is `not checked`, and a
+person confirms the finished file.
 File: `final-check.md`
 
 ### Q35

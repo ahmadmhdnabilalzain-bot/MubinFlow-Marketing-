@@ -73,8 +73,9 @@ box. [judgment]
 
 - Same style, same weight, same duration for both blocks; a 4.0
   second card in and out together.
-- The second language holds 0.5 s longer than the first only for
-  on-screen text that must be read; a name card keeps one duration.
+- Read-only text in two languages shares one in and out, held for the
+  longer of the two reading times plus 0.5 s (reading time:
+  rhythm-by-format.md); a name card keeps its fixed duration.
   [judgment]
 - Keep the same message, not necessarily a literal translation; a
   person fluent in both checks that no claim differs.

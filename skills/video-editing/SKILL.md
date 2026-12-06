@@ -33,11 +33,11 @@ given and never reports a check it had no means to make.
   motion, sound, tone of voice, lip sync, or whether Arabic lettering is
   shaped correctly; a person confirms those, written `person to confirm`
   at the step itself.
-- Twelve inputs feed its decisions: timed transcript, frames, shot
+- Thirteen inputs feed its decisions: timed transcript, frames, shot
   boundaries, loudness, clipping and silence, file data, scopes, mono
   loudness, sound-to-picture offset, cut difference scores, speech rate
-  and pauses, stem levels. [inputs.md](inputs.md) says which decision
-  needs which and what to do when one is missing.
+  and pauses, stem levels, per-frame luminance. [inputs.md](inputs.md)
+  says which decision needs which and what to do when one is missing.
 - It produces, each exact enough for a renderer or a human editor:
   selects log, paper edit and edit decision list
   ([artifacts-picture.md](artifacts-picture.md)); grade notes and title

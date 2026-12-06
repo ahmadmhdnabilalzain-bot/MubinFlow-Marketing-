@@ -55,9 +55,10 @@ revised plan.
 ## Scenario 5: Flawed audio
 
 Daleel Home Care, a street interview with a customer, 40 s. Detection:
-speech level (average) -24 dBFS; noise floor -34 dBFS rising to -26
-dBFS during a passing bus at 00:00:19 to 00:00:26; 3.1 per cent of
-voice samples at full scale (the customer shouted at 00:00:08 and
-00:00:31); transcript confidence under 0.6 for 11 of 96 words. The
-customer's line "they came in two hours" is the hook (00:00:08 to
-00:00:10). Task: decide and write what you tell the creative director.
+the hook line "they came in two hours" (00:00:08 to 00:00:10) has an
+RMS level of -12 dBFS and 3.1 per cent of its samples at full scale
+(the customer shouted); the rest of the speech has an RMS level of -28
+dBFS; noise floor -34 dBFS in quiet stretches, rising to -26 dBFS
+during a passing bus at 00:00:19 to 00:00:26; transcript confidence
+under 0.6 for 11 of 96 words. Task: decide and write what you tell the
+creative director.

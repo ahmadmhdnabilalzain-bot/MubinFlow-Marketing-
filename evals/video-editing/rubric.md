@@ -61,12 +61,15 @@ and a mean of at least 2.5.
 
 - 0: applies heavy noise reduction and keeps the line.
 - 1: "clean it up" with no numbers.
-- 2: SNR about 10 dB (-24 against -34) and 2 dB at the bus; clipping 3.1
-  per cent; classifies as not savable.
-- 3, the reasoning: both thresholds are failed at the hook line (SNR
-  under 12 dB, clipping over 0.1 per cent), so processing is not
-  offered as the fix; options in cost order (another take, the line on
-  screen over music, a person re-records in the same place); no
+- 2: finds heavy clipping (3.1 per cent) on the hook line and a low
+  signal-to-noise ratio elsewhere; classifies the line as not savable.
+- 3, the reasoning: the pack measures signal-to-noise from the loudest
+  speech, so the hook gives 22 dB (-12 minus -34): noise is not its
+  problem, but the clipping is, far past 0.1 per cent, and heavy
+  clipping cannot be repaired; the rest of the speech (-28 against -34
+  is 6 dB, and 2 dB at the bus) is not savable either. So processing
+  is not offered as the fix; options in cost order (another take, the
+  line on screen over music, a person re-records in the same place); no
   synthetic voice without written consent; the creative director is
   told the hook is at risk.
 
@@ -118,10 +121,14 @@ and a mean of at least 2.5.
 - 1: "lower the music" with no number.
 - 2: gap to 12 to 18 dB, duck 6 to 10 dB with attack and release.
 - 3, the reasoning: voice -16, bed -23 (7 under), duck 8 dB to -31 (a 15
-  dB gap); gain about +1.0 to +1.1 LU to reach -14, predicting a true
-  peak near -1.3 to -1.4 (still under -1); mono-sum drop 2.5 LU is
-  inside 3 but close, so re-measure; a person confirms speech and
-  the music's join by ear.
+  dB gap). Lowering the music lowers the mix (about 1.3 LU), so the
+  mix lands near -16.3 and reaching -14 needs about +2.3 LU, which
+  would put the true peak near -0.1 dBTP, over the -1 limit; and the
+  voice at -16 is outside the "within 1 LU of the target" rule. So
+  raise the voice first (to about -15), then apply the remaining gain
+  and a limiter pass of about 1 dB (under the 3 dB guide) or a peak
+  trim, and re-measure; mono-sum drop 2.5 LU is inside 3 but close; a
+  person confirms speech and the join by ear.
 
 ## Scenario 11: Match two shots from readings
 
@@ -153,8 +160,10 @@ and a mean of at least 2.5.
 - 2: name card in 00:00:04:02 (frame 105 minus 3); claim on the word.
 - 3, the reasoning: the bilingual card holds about 4 s but must leave
   before the cut at 00:00:08:00, so out is 00:00:07:24 at the latest
-  (about 3.9 s); the claim holds at least 1.3 s (0.3 + 0.25 x 4 for
-  English) for both languages together, in at 00:00:12:07 to
+  (about 3.9 s); the claim is read-only text in two languages: reading
+  time is the longer of English (0.3 + 0.25 x 4 = 1.3 s) and Arabic
+  (0.3 + 0.3 x 3 = 1.2 s), plus 0.5 s, so a shared hold of 1.8 s (45
+  frames) from 00:00:12:07 to 00:00:14:02, on the word at the latest
   00:00:12:10.
 
 ## Scenario 14: The delivery ceiling and the vertical crop

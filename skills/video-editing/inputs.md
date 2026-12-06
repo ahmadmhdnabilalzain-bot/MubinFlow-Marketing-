@@ -14,7 +14,7 @@ Arabic lettering is shaped correctly. A person who reads Arabic
 confirms the lettering. Write `person to confirm` at the step itself,
 with the timecode, never in a footnote.
 
-## The twelve inputs
+## The thirteen inputs
 
 1. **Timed transcript with speakers**: every word with in and out
    time, speaker label, confidence per line.
@@ -44,6 +44,10 @@ with the timecode, never in a footnote.
 12. **Stem levels in the final mix**: measured level (LUFS) of voice,
     music and effects separately, so a speech-to-music gap is a
     measurement, not an intention.
+13. **Per-frame luminance series**: the average luminance of every
+    frame, the count of flashes per second (a flash is a pair of
+    opposing changes of luminance above a stated threshold), and the
+    share of the frame that changes at each flash.
 
 ## Which decision needs which
 
@@ -59,7 +63,8 @@ with the timecode, never in a footnote.
 - Grade: 2, 7, plus the brand colours as numbers.
 - Titles: 1, 2, 6 and the title sheet text as supplied.
 - Export: 6, then 4 and 8 re-measured on the exported file.
-- Final check: all twelve; each item names the input it used.
+- Flashing, flicker: 13, 3.
+- Final check: all thirteen; each item names the input it used.
 
 ## When an input is missing
 
@@ -76,7 +81,8 @@ with the timecode, never in a footnote.
   a probe before export.
 - No scopes: grade only from numbers you can compute from frames; say
   which values were estimated.
-- No offset, difference scores, mono loudness or stem levels: the check
+- No offset, difference scores, mono loudness, stem levels or
+  luminance series: the check
   item is `not checked: <input>`, never `pass`.
 - Proxy given, original needed: judge story, rhythm and titles on the
   proxy, never colour, noise or focus (media-management.md).

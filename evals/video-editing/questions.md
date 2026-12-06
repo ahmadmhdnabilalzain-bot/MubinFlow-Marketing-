@@ -85,11 +85,12 @@ colour shifts (washed out or neon). [S20]
 File: `export-and-delivery.md`
 
 ### Q11
-Give the container, video codec, audio codec and sample rate in one
-platform's recommended upload settings.
+When is two-pass encoding right, and what is the catch with
+quality-targeted (constant rate factor) encoding?
 
-Expected answer: MP4, H.264 (High profile, progressive, 4:2:0), AAC-LC,
-48 kHz, moov atom at the front, no edit lists. [S20]
+Expected answer: Two-pass fits a target size or a bit rate cap; the
+quality-targeted mode has no fixed size, so the maximum rate must be
+capped to stay under a platform ceiling. [judgment]
 File: `export-and-delivery.md`
 
 ### Q12
@@ -101,11 +102,12 @@ progressive platforms. [S20]
 File: `export-and-delivery.md`
 
 ### Q13
-What is the recommended video bit rate for 1080p SDR at standard frame
-rates in that platform guidance?
+Where does a delivery file's bit rate limit come from, and what does
+the delivery sheet record?
 
-Expected answer: 8 Mbps (12 Mbps for high frame rates); stereo audio
-384 kbps. [S20]
+Expected answer: From the destination's ceiling in platform-specs, never
+exceeded; the sheet records the ceiling by pointer (no figure) and the
+file's own rate, probed after rendering. [judgment]
 File: `export-and-delivery.md`
 
 ### Q14
@@ -149,14 +151,14 @@ to 1.5 times the size. [judgment]
 File: `arabic-titles.md`
 
 ### Q19
-Name the twelve inputs an agent needs, and what a frame can and cannot
+Name the thirteen inputs an agent needs, and what a frame can and cannot
 tell it.
 
 Expected answer: Timed transcript, frames, shot boundaries, loudness,
 clipping and silence, file data, scopes, mono-sum loudness, sound
-offset, cut difference scores, speech rate and pauses, stem levels. A
-frame shows framing, exposure, focus and text presence, not motion,
-sound, lip sync or Arabic shaping. [judgment]
+offset, cut difference scores, speech rate and pauses, stem levels,
+per-frame luminance. A frame shows framing, exposure, focus and text
+presence, not motion, sound, lip sync or Arabic shaping. [judgment]
 File: `inputs.md`
 
 ### Q20
@@ -174,11 +176,14 @@ three copies before the card is cleared. [S29][judgment]
 File: `media-management.md`
 
 ### Q22
-JUDGEMENT: Two takes of a key line: one flat and clean, one with a
-smile and a fixable breath noise. Which and why?
+JUDGEMENT: Two takes of a key line: one clean (SNR 30 dB, 2.1 words/s)
+and one with a fixable breath noise and hum (SNR 24 dB, 2.8 words/s).
+Nothing measured says which is better delivered. What do you do?
 
-Expected answer: The smiling take; performance outranks fixable
-flaws; log both with reasons. [judgment]
+Expected answer: Grade both A provisionally with `person-to-confirm`
+for performance, log the measurable reasons, and have a person listen;
+if the person finds the noisier take better, it wins, because
+performance outranks fixable flaws. [judgment]
 File: `choosing-takes.md`
 
 ### Q23

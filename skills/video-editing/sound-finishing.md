@@ -60,11 +60,14 @@ returns within the release time.
 - Match room: add the same room tone and, if one is dry and one
   roomy, a little reverb to the dry one (decay 0.3 to 0.6 s, mix 5 to
   10 per cent). [judgment]
-- Phase: two microphones on one source can cancel. Test by summing to
-  mono; a drop of more than 3 LU against stereo (input 8) means phase
-  problems. Flip the polarity of one, or shift by under 1 ms, and
-  re-measure. A lavalier and a boom on the same person often need a
-  delay of 1 to 3 ms on the closer microphone. [judgment]
+- Phase: two microphones on one source can cancel. Phase test: a drop
+  of more than 3 LU of the mono sum against stereo (input 8) means
+  phase problems; flip the polarity of one microphone and re-measure
+  the mono sum; keep the louder result.
+- Delay (a separate fix): a closer microphone hears the voice earlier;
+  delay it by the extra distance divided by the speed of sound (343
+  m/s, so about 2.9 ms per metre), for example 1 to 3 ms for a lavalier
+  0.3 to 1 m nearer than a boom, then re-measure. [judgment]
 - Never loudness-match by a single number: match short-term level
   with the voice speaking, and let a person confirm.
 

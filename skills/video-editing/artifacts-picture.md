@@ -49,6 +49,9 @@ S003 R022 sc4 tk1 00:01:02:00-00:01:09:12 handles 14/30
 S004 R031 sc5 tk1 00:00:00:00-00:00:41:00 handles 0/0
   street noise throughout
   R  speech unusable, air-conditioning hum and traffic  flags: noise
+S006 R033 sc6 tk1 00:00:05:00-00:00:11:00 handles 24/24
+  courier hands the box over at the door
+  A  clean picture, no speech needed  flags: -  use: proof
 ```
 
 ## Paper edit
@@ -91,11 +94,13 @@ track has no gap or overlap.
 Header: project, frame rate, timeline size in pixels, source sizes.
 Fields per event:
 - `n`; `track`: `V1`, `V2` (picture), `A1`, `A2` (sound).
-- `clip`; `src_in`, `src_out`; `handle`: frames of source left before
-  `src_in` and after `src_out`.
+- `clip`; `src_in`, `src_out`; `handle`: frames of source that exist
+  before `src_in` and after `src_out`, within the file (so a longer
+  figure than the selects log's, which counts only past the select).
 - `rec_in`, `rec_out`: positions on the timeline.
 - `speed`: percent of source speed; 100 unless stated. At other speeds
-  `rec` length is the source length divided by speed.
+  `rec` length is the source length divided by `speed / 100` (at 50
+  per cent a 24 frame source runs 48 frames).
 - `crop`: the source rectangle as `x y w h` in source pixels, from the
   top left; the renderer scales it to the timeline size.
 - `transition`: `cut` unless stated, with length in frames.
@@ -107,7 +112,7 @@ Filled example (24 fps; timeline 1080 x 1920; sources 3840 x 2160;
 first 16 seconds of a 30 second edit):
 
 ```
-001 V1 R022 src 00:01:02:00-00:01:04:12 handle 12/54
+001 V1 R022 src 00:01:02:00-00:01:04:12 handle 14/150
     rec 00:00:00:00-00:00:02:12 speed 100 crop 1312 0 1215 2160
     cut  audio A1 -12 dB fade-in 6f  note hook, steam
 002 V1 R014 src 00:00:12:08-00:00:19:20 handle 12/40
@@ -116,10 +121,10 @@ first 16 seconds of a 30 second edit):
 002a A1 R014 src 00:00:19:20-00:00:20:04
     rec 00:00:10:00-00:00:10:08  L-cut: R014 sound runs 8 frames
     under event 004; fade-out 8f  note hides the join
-003 V2 R022 src 00:01:05:00-00:01:07:00 handle 12/54
+003 V2 R022 src 00:01:05:00-00:01:07:00 handle 86/90
     rec 00:00:04:00-00:00:06:00 speed 100 crop 1500 0 1215 2160
     cut over event 002, audio none  note covers a breath
-004 V1 R031 src 00:00:05:00-00:00:11:00 handle 24/24
+004 V1 R033 src 00:00:05:00-00:00:11:00 handle 24/24
     rec 00:00:10:00-00:00:16:00 speed 100 crop 1100 0 1215 2160
     cut  audio A2 -20 dB  note proof, courier handover
 ```

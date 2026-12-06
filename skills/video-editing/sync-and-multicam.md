@@ -30,7 +30,8 @@ from the camera exists only to match the two.
 
 One tolerance: offset within 1 frame of the project frame rate (40 ms
 at 25 fps, 42 ms at 24 fps); over 1 frame is a fail. [judgment] Sound
-late of picture is more disturbing than early.
+ahead of picture is the more noticeable error [judgment], so when an
+offset is doubtful leave sound at zero or slightly late, never early.
 
 ## Slates and numbers
 

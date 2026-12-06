@@ -28,9 +28,10 @@ Grade every take in this order and stop at the first rule that decides.
 
 ## Performance against technical flaws
 
-- A flawless take that reads flat loses to a take with a fixable
-  flaw and a real laugh, because viewers forgive noise and do not
-  forgive reading. [judgment]
+- When a person confirms (`person to confirm`) that a clean take reads
+  flat and another has real energy and a fixable flaw, the energetic
+  take wins: viewers forgive noise and do not forgive reading.
+  [judgment] The agent cannot hear which is which.
 - Never choose a take on audio defects that a clean-up can remove if
   the other take has better meaning. Choose the other take only when
   the defect is on the unfixable list in dialogue-cleanup.md.
@@ -76,11 +77,14 @@ or cut-away.
 ## Worked case
 
 Rimal Roastery, 3 takes of the line "We roast on Monday and ship on
-Tuesday". Take 1: clean, flat. Take 2: slight smile, a breath noise
-before "Tuesday", room hum. Take 3: stumble on "ship". Grade take 2 `A`
-with flags `noise`: the smile carries the claim; the breath and hum are
-fixable (dialogue-cleanup.md). Take 1 `B`, take 3 `R`. The reason is
-logged so the next editor does not reopen the choice.
+Tuesday". Take 1: clean (SNR 30 dB), 2.1 words/s, three pauses over
+0.5 s. Take 2: SNR 24 dB, a breath noise before "Tuesday", hum at 100
+Hz, 2.8 words/s, one pause. Take 3: stumble on "ship", clipping.
+Provisional grades: take 3 `R` (unfixable: clipping, stumble); takes 1
+and 2 both `A`, flags `person-to-confirm` for performance, because
+nothing measured says which is better delivered; take 2's breath and
+hum are fixable (dialogue-cleanup.md). A person listens to both and the
+log records the choice and the reason.
 
 ## Failure modes
 

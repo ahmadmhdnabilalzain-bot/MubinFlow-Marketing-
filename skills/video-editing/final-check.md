@@ -10,12 +10,12 @@ starting points [judgment] unless a source is cited.
 ## Order by cost
 
 1. **Automated, from numbers** (cheapest, run first): 7, 9, 12, 11, 14,
-   13, 10, 17, 27, 28, 19 (string compare), 2, 3, 8.
-2. **From sampled frames** (the agent looks at stills): 1, 4, 5, 6, 15,
-   16, 18, 20, 21.
-3. **Needs a person** (ears, moving picture, Arabic, law): 24, 29,
-   the lettering in 21, the sense of 22 and 26, and any `person to
-   confirm` above.
+   13, 10, 15, 16, 17, 18, 27, 28, 19 (string compare), 2, 3, 8, 24, 23, 30.
+2. **From sampled frames** (the agent looks at stills): 1, 4, 5, 6, 20,
+   21, 25.
+3. **Needs a person** (ears, moving picture, Arabic, law): 29, the
+   lettering in 21, the sense of 22 and 26, the sync of 25, the final
+   file in 24, and any `person to confirm` above.
 Fix in that order too: re-run the failed items after every fix, plus
 every item the fix could touch.
 
@@ -61,8 +61,10 @@ never delivered.
 12. **Silence**: head under 0.4 s and tail under 1 s unless planned
     (input 5). [judgment]
 13. **Speech over music**: the gap between voice and ducked music
-    stems while speech is present, from input 12, at least 12 dB.
-    [judgment] Without input 12: `not checked`.
+    stems while speech is present, from input 12, at least 12 dB, or
+    the 8 to 10 dB of a music-led advert recorded as such in the mix
+    sheet (mixing-and-loudness.md). [judgment] Without input 12:
+    `not checked`.
 14. **Mono**: input 8 within 3 LU of stereo. [judgment] Without input
     8: `not checked`.
 
@@ -96,9 +98,10 @@ never delivered.
     music track, font and stock clip has an id on the delivery sheet.
 24. **Flashing**: ITU guidance treats a sequence as harmful when over
     three flashes occur in any second and the flashing areas together
-    cover over 25 per cent of the screen. [S17] The agent can count
-    flashes from input 10 and frames but cannot judge area and
-    luminance reliably: the item is partial and `person to confirm`.
+    cover over 25 per cent of the screen. [S17] Use input 13 (flashes
+    per second and the share of frame that changes). Without input 13:
+    `not checked`; sampled frames cannot count flashes. Confirm the
+    finished file with a person (`person to confirm`).
 25. **Captions** match the audio and sit inside safe zones
     (video-production captions.md); sync by a person.
 26. **Disclosure**: AI-made or altered content is labelled as the

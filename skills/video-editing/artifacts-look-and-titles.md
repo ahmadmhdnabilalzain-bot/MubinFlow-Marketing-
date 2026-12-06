@@ -12,29 +12,52 @@ operations. Done when every value has a unit, every operation says what
 it does and where in the chain, and a second colourist could rebuild
 the grade.
 
-Operations, in chain order (name them exactly so):
-- **Input transform**: from the clip's tagged space to the working
-  space; named in and out spaces. Log clips get the technical
-  transform here (colour-scopes-and-transforms.md).
-- **Exposure** in stops: a gain on linear light, factor `2^stops`
-  (+0.5 stop is x1.414), applied before contrast.
-- **White balance**: source illuminant in kelvin and tint on a scale
-  of -100 (green) to +100 (magenta), adapted to the working white
-  (D65 for BT.709).
-- **Contrast**: a factor around a pivot, both on a 0 to 1 signal scale
-  (pivot 0.40 [judgment]); above 1 steepens.
-- **Lift, gamma, gain**: lift is an offset (+0.02 raises blacks by 2
-  per cent of signal), gamma is a power (out = in^(1/gamma)), gain is
-  a multiplier; each as a number, 1.00 or 0.00 for no change.
-- **Saturation**: a factor on chroma, 1.00 for no change.
-- **Secondary**: hue range in degrees on a 0 to 360 HSL wheel,
-  saturation and luma range on 0 to 1, softness in degrees of
-  feather, then the change as a factor, hue shift in degrees or gain.
-- **Output transform**: working to delivery space, range and tags.
+Signal scale: every value below acts on the encoded signal `E` of each
+colour channel (red, green, blue) on a scale of 0 to 1. For 8-bit
+limited-range video, `E = (code - 16) / 219` for the colour channels
+and luma; chroma is `(code - 128) / 224`. [S12] The codes come from the
+tagged YCbCr by the tagged matrix (BT.709 coefficients 0.2126, 0.7152,
+0.0722 for luma). [S12] Values are not clipped until the output step.
+
+Operations, in chain order, each defined as a formula or named method:
+1. **Input transform**: from the clip's tagged space to the working
+   space; named in and out spaces. Log clips get the technical
+   transform here (colour-scopes-and-transforms.md).
+2. **Exposure** (per shot, correction): decode to linear light with the
+   reference power law, `L = E^2.4` [S15]; scale `L2 = L x 2^stops`
+   (+0.5 stop is x1.414); re-encode `E = L2^(1/2.4)`.
+3. **White balance** (per shot, correction): in linear light, scale
+   red, green and blue by gains that map the shot's source white point
+   to the working white D65 (von Kries adaptation, normalised so green
+   is 1). The source white point is the blackbody (Planckian) chromaticity
+   at the stated kelvin, moved by the tint; one tint unit is 0.0003 in
+   CIE 1960 uv distance, perpendicular to the Planckian locus, and
+   positive tint moves toward magenta.
+4. **Secondary** (per shot, correction): a matte is the product of
+   three trapezoids: hue (HSL hue angle of the encoded colour, 0 to 360
+   degrees), saturation (HSL saturation, 0 to 1) and luma (Y' computed
+   from the encoded colour with the luma coefficients, 0 to 1). Each
+   has a low and high limit and its own feather: the width of the
+   linear ramp from 0 to 1 beyond each limit, in degrees for hue and in
+   0-to-1 units for saturation and luma. The change is weighted by the
+   matte: `factor_applied = 1 + matte x (factor - 1)`.
+5. **Look** (once for the whole piece, the same numbers on every shot,
+   after the corrections above, never repeated inside a shot's own
+   values): in this order
+   - contrast: `E = pivot + (E - pivot) x c` with pivot 0.40 on the
+     encoded scale [judgment] and `c` a factor, 1.00 for no change;
+   - lift, gamma, gain as one formula per channel:
+     `E = max(0, gain x E + lift) ^ (1 / gamma)`; lift 0.00, gamma
+     1.00 and gain 1.00 change nothing;
+   - saturation: `C = Y' + s x (C - Y')` on each colour channel, which
+     scales chroma by `s`; 1.00 for no change.
+6. **Output transform**: working to delivery space, tags and range:
+   `code = round(E x 219 + 16)` for limited-range luma.
 
 Fields: project; frame rate; colour space in, working, out; per shot
-or group: the operations above; `skin` (measured hue angle offset from
-the skin line, in degrees); `look` (name and how built);
+or group: exposure, white balance, secondary; the `look` block once
+(name, contrast, lift, gamma, gain, saturation); `skin` per shot
+(measured hue angle offset from the skin line, in degrees);
 `reference frames` (frame ids); `do not touch`.
 
 ```
@@ -43,14 +66,16 @@ space in: BT.709 primaries and transfer, limited range (phone files,
   tagged); working: same; out: BT.709, limited range, 4:2:0 H.264
 shots 01-04 (interior, hero frame F-01-0120):
   exposure +0.5 stop; white balance source 4800 K tint +4 to D65;
-  contrast 1.08 pivot 0.40; lift +0.02, gamma 1.00, gain 1.00;
-  saturation 1.00; skin 6 degrees from skin line
+  secondary none; skin 6 degrees from skin line
 shot 05 (exterior, frame F-05-0030):
   exposure -0.3 stop; white balance source 6200 K tint 0 to D65;
-  secondary: hue 195-215 degrees, saturation 0.25-1.00, luma
-  0.40-0.95, softness 12 degrees, saturation factor 0.90 (sky)
-look "Daleel clean": lift +0.02 on all shots, contrast 1.08; the brand
-  blue is used exactly in logos and titles only, never pushed in footage
+  secondary hue 195-215 degrees feather 12, saturation 0.25-1.00
+  feather 0.05, luma 0.40-0.95 feather 0.05, saturation factor 0.90
+look "Daleel clean" (all shots 01-05, once, after the above):
+  contrast 1.08 pivot 0.40; lift +0.02, gamma 1.00, gain 1.00;
+  saturation 1.00
+brand blue used exactly in logos and titles only, never pushed in
+  footage
 do not touch: uniform colour, van paint, customer faces
 ```
 
@@ -77,9 +102,11 @@ control points (motion-numbers.md); `safe zone` result.
 
 ```
 Title sheet  Rimal Roastery  canvas 1080 x 1920, 24 fps
-safe zone x 72-1008, y 220-1560 (per platform-specs); numerals Western
+safe zone: the destination's margins from platform-specs (here the
+  vertical-ad margins of 14 per cent top, 35 bottom, 6 sides, which on
+  this canvas leave x 65-1015, y 269-1248); numerals Western
 T01 name card  in 00:00:04:00  out 00:00:08:00 (4.0 s)
-  box x72 y1270 w936 h288, padding 24 px
+  box x72 y940 w936 h288, padding 24 px
   l1 "ليلى الراشد"  ar rtl  align right  Noto Sans Arabic Bold 55 px
      line height 1.4
   l2 "المؤسِّسة"  ar rtl  align right  Noto Sans Arabic Regular 41 px
@@ -92,7 +119,7 @@ T01 name card  in 00:00:04:00  out 00:00:08:00 (4.0 s)
   motion in: x +60 to 0 px, 8 frames, cubic-bezier(0, 0, 0.2, 1),
     opacity 0 to 1, 6 frames, linear
   motion out: opacity 1 to 0, 6 frames, cubic-bezier(0.4, 0, 1, 1)
-  safe zone: box inside (y 1270-1558)
+  safe zone: box inside (x 72-1008, y 940-1228)
 ```
 
 (Gloss: Layla Al Rashid, the founder.) Line heights times sizes plus

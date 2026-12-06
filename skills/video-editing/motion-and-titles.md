@@ -26,8 +26,9 @@ and names. Proof-read by a person who reads the language.
   zone, clear of captions. Broadcast safe areas set the base: graphics
   inside 5 per cent from every edge of the 16:9 frame. [S7] Platform
   rules for vertical formats are in platform-specs.
-- Start the card 0.3 s after the person's first word, end it before
-  the next cut or 0.3 s after the last word.
+- Time it as in "Timing to speech" below (in = word start minus 3
+  frames); end it before the next cut or 0.3 s after the last word,
+  whichever comes first.
 - No emoji or decorations in a name card for a regulated sector.
 
 ## On-screen text
@@ -65,9 +66,10 @@ and names. Proof-read by a person who reads the language.
 - Flashing: the ITU guidance treats a sequence of flashes as harmful
   when more than three occur in any one second and the flashing areas
   together cover more than 25 per cent of the screen; fast cuts that
-  make areas flash count the same. [S17] The agent can count flashes
-  from frames but not judge area or luminance reliably: `person to
-  confirm` on the finished file.
+  make areas flash count the same. [S17] Sampled frames cannot count
+  flashes: use input 13 (flashes per second and share of frame
+  changed); without it the item is `not checked`; a person confirms the
+  finished file (`person to confirm`).
 
 ## Timing to speech
 

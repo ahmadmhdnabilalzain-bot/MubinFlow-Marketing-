@@ -19,9 +19,11 @@ confirm`. Numbers are starting points. [judgment]
 
 1. Choose the target length from the picture. Done when the end of
    the music falls on the last frame of action within 0.5 s.
-2. Find two places in the track with equal bar positions: the same
-   chord, the same density. Cut from the first and join to the
-   second, keeping the beat grid unbroken (the cut removes whole bars).
+2. Find two places in the track with equal bar positions and a
+   short-term level within 1 LU of each other (measurable). Whether
+   the chord and density match has no input: `person to confirm`. Cut
+   from the first and join to the second, keeping the beat grid
+   unbroken (the cut removes whole bars).
 3. Crossfade 2 to 8 frames at the join, or 1 to 2 beats for a smooth
    join; place the join under speech where possible.
 4. Check the removed length is whole bars: `removed seconds = bars x
@@ -39,9 +41,10 @@ confirm`. Numbers are starting points. [judgment]
 - A planned ending (a "button": the last chord and a short tail) is the
   best. Land the final hit on the last frame of action, or on the
   logo frame; the tail rings under the end card for 0.5 to 1.5 s.
-- With no button: fade the music out over 1 to 2 bars, 24 to 48 frames
-  at 24 fps, finishing as the call to action finishes. A hard stop
-  works only after a loud last note, with 3 frames of silence.
+- With no button: fade the music out over 1 to 2 bars (4 to 8 beats;
+  at 120 bpm and 24 fps, 48 to 96 frames), finishing as the call to
+  action finishes. A hard stop works only after a loud last note, with
+  3 frames of silence.
 - Never fade a track so slowly that the music is still audible after the
   end frame's text has been read.
 

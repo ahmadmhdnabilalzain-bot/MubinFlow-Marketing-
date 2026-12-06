@@ -9,8 +9,9 @@ Every number is a starting point. [judgment]
 ## Choose the cut
 
 - **Cut on action**: cut during a movement, 2 to 4 frames after it
-  starts, so the motion carries the eye across. Match direction and
-  speed of movement on both sides.
+  starts, so the motion carries the eye across. Direction of movement
+  is read from the frames either side of the cut; whether speed and
+  rhythm match is `person to confirm`.
 - **Match cut**: the next shot repeats a shape, a position or a motion
   from the last (the pour, then the cup at the same screen position).
   Place the shared element at the same coordinates in both frames
@@ -29,7 +30,8 @@ Every number is a starting point. [judgment]
   really moves. A wipe or a spin ages quickly and is avoided.
 - **Speed ramp**: ramp between 100 and 40 to 60 per cent over 6 to 12
   frames around the key moment; keep a ramp on footage shot at 48 fps
-  or more, or motion stutters. Never ramp speech.
+  or more (file data, input 6); whether a ramp stutters is `person to
+  confirm`. Never ramp speech.
 - **Sound bridge**: carry the sound of the next scene under the end
   of this one for 6 to 24 frames, or hold the last sound over the new
   picture.
@@ -60,8 +62,9 @@ Every number is a starting point. [judgment]
   "in some cases") that makes a claim true. `person to confirm` any
   join of more than one answer for a regulated-sector client, and send
   the edited lines to the speaker or the client for approval.
-- Keep the speaker's breath and pause pattern at the join; a join
-  with no pause sounds spliced.
+- Keep the speaker's breath and pause pattern at the join: a gap
+  under 0.1 s between the two answers in the transcript (input 11)
+  is a splice risk; whether it sounds spliced is `person to confirm`.
 
 ## Detecting problems with the inputs
 

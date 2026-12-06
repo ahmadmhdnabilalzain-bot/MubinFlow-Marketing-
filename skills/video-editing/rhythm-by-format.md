@@ -87,8 +87,8 @@ row has its value and its target.
   abrupt is `person to confirm`.
 - Gulf speakers often mix Arabic and English mid-sentence; do not cut
   between the two halves of a code-switched phrase.
-- In a bilingual cut, allow the second language 0.5 s longer text time
-  than the first. [judgment]
+- In a bilingual cut, hold read-only text for the longer of the two
+  reading times plus 0.5 s. [judgment]
 
 ## Failure modes
 

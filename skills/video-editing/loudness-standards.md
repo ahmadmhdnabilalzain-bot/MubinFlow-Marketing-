@@ -98,7 +98,9 @@ acting.
 2. With no specification, record the default you used and that it is
    an assumption: broadcast adverts -23 LUFS, -18 LUFS short-term
    maximum, -1 dBTP (R 128 s1) [S2]; web and social about -14 LUFS,
-   -1 dBTP. [judgment]
+   -1 dBTP. [judgment] For a Gulf broadcast programme that is not an
+   advert there is no default: ask for the specification, and if none
+   arrives do not deliver a broadcast file.
 3. Choose the mix order from the destinations (next section).
 4. Write target, source of target and measured result per destination
    in the mix sheet.
@@ -108,19 +110,22 @@ acting.
 Loudness changes with gain; peaks do not stay inside their ceiling when
 gain rises. A -23 LUFS master with peaks at -1 dBTP has 22 dB between
 peak and loudness; at -14 LUFS the same peaks would sit near +8 dBTP.
-[judgment] So direction matters.
+[judgment] So direction matters: going from -23 to -14 needs about
+9 dB less peak-to-loudness ratio, which no limiter pass delivers, so a
+broadcast master to a social file is always the separate-mix case.
 
 1. Mix once for the quietest, most dynamic destination (broadcast), and
    keep the unlimited stems. Done when it meets its target and peak.
 2. A quieter derivative (louder to quieter) is made by gain only: peaks
    fall with it.
-3. A louder derivative is made from the stems or the master by gain
-   then a limiter pass to the new peak ceiling. Done when the true peak
-   is at or under the ceiling and the limiter takes no more than about
-   3 dB at the loudest peaks. [judgment]
-4. When the limiter needs more than that, or the music swell dominates,
-   make a separate mix with a compressed bus. Done when the voice stays
-   clear; a person confirms by listening.
+3. A slightly louder derivative (a few LU) is made by gain then a
+   limiter pass to the new peak ceiling. Done when the true peak is at
+   or under the ceiling and the limiter takes no more than about 3 dB
+   at the loudest peaks. [judgment]
+4. When the limiter would need more than that (any jump of more than
+   a few LU, such as -23 to -14), make a separate mix from the stems
+   with a compressed bus. Done when the voice stays clear; a person
+   confirms by listening (`person to confirm`).
 5. Destinations that share a target share a file. Re-measure each.
 6. With no broadcast destination, mix directly to the web and social
    target (-14 LUFS) and skip step 1.

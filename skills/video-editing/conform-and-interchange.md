@@ -29,9 +29,10 @@ variable or constant rate, timecode. Numbers are starting points.
   original, keep the original, and check for dropped frames by
   comparing durations. Retiming by frame blending softens motion and is
   avoided unless the speed change is small.
-- A clip at a different frame rate from the project: convert if it is
-  under 5 seconds of the cut and moving; otherwise let the editor
-  conform it to the project rate with the clip's own timing kept.
+- One rule for a clip at a different frame rate: convert it once, at
+  conform, to the project rate with its own timing kept, and place only
+  the converted clip on the timeline. Check the converted file's frame
+  count against the expected (duration times project rate).
 
 ## Interchange files
 
