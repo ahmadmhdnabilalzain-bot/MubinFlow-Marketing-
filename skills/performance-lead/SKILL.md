@@ -52,7 +52,7 @@ Default is release level 1: a person makes every release.
   `budget-allocation` and `optimisation-plan`, review the channels of
   a `marketing-strategy`, sign off the specialists' artifacts, log
   changes, order a safe stop.
-- **Inside a standing release:** at level 2, budget moves between
+- **Inside a standing release:** from level 1, budget moves between
   channels within the limits a person set (steps up to 20 per cent,
   inside the envelope). Anything outside goes to a person.
 - **Prepared for a person's release:** any spend above the envelope, a

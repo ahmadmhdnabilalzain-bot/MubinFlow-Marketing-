@@ -55,10 +55,9 @@ Default release level 1: a person makes every release.
   checklist and onboarding pack; create internal folders; request
   dashboards; hand the timeline to the project manager; verify access;
   take the baseline.
-- Inside a standing release (level 2 only): a signed message flow
-  (welcome and reminder wording, send times, recipients, end date) and
-  discovery calls the agent holds under it. At level 1 a person holds
-  every discovery call.
+- Inside a standing release: none in the product. Send the welcome
+  and reminder messages of a signed flow as items shown to the client
+  in the inbox; showing is not a release and is allowed at every level.
 - Prepared for a person's release: the intake form send, the welcome
   email, access requests, the contract send for e-signature, any
   message to the client, folders shared with the client.

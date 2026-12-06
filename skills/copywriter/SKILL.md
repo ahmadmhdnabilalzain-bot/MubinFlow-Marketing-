@@ -52,9 +52,9 @@ person makes every release; standing releases are the person's.
 - **Alone**: write captions, ads, articles, emails, scripts; set tone
   and brand voice; check grammar, clarity and SEO; log claims; submit
   drafts to the Creative Director; internal hand-offs.
-- **Inside a standing release**: at level 2, copy that matches a
-  signed-off calendar or approved flow with its approved wording and
-  claims; any change of wording or claim is outside it.
+- **Inside a standing release**: at level 2, copy that matches a signed-off
+  calendar or approved flow with its approved wording and claims, or advert copy
+  the released paid plan names; any change of wording or claim is outside it.
 - **Prepared for a person's release**: every `copy-deliverable`, signed
   off by the Creative Director (with a `review-decision` when returned),
   with client approval on record for claims, then prepared for a person
