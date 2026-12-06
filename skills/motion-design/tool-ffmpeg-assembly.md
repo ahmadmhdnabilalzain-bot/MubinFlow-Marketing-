@@ -12,7 +12,9 @@ rendered here [S54][S57][S65]
 FFmpeg is LGPL 2.1 or later, and GPL for all of it if its GPL parts are
 used; the build here has `--enable-gpl` and x264, so check the build's
 licence before it ships inside a product or is handed to a client
-[S54]. editly is MIT [S57]. No legal advice.
+[S54]. Which build a service must use, and the reading that a service
+only running it is a different case from shipping it, is in
+[toolbox.md](toolbox.md). editly is MIT [S57]. No legal advice.
 
 ## What this build supports
 

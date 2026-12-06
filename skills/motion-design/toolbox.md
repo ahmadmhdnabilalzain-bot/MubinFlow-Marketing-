@@ -83,8 +83,17 @@ line is not "not proved" for that need.
   LottieFiles files in the studio or a client piece [S66][S67].
 - **HyperFrames sends telemetry**: run with `DO_NOT_TRACK=1`; decline its
   skill's usage note; never `share` or `publish` [S52][S66].
-- **FFmpeg**: this build is GPL (x264). Shipping it in an image is a
-  question for counsel [S54][S66].
+- **FFmpeg**: the build here is GPL (`--enable-gpl`, x264). A reading,
+  not legal advice: FFmpeg's own page says the GPL applies to all of it
+  when GPL parts are used [S54], and the GPL's source duties attach to
+  copies handed to others, so a service that only runs an unmodified
+  build on its own servers and delivers the videos (shipping none of the
+  program) is the case the owner's counsel is most likely to accept
+  [judgment][unverified]. Shipping the build in an image or a client
+  package is not. To stay clear of the GPL parts, the service must use
+  a build without `--enable-gpl` and without libx264 (check `ffmpeg
+  -buildconf`); H.264 then needs another encoder, such as OpenH264 or
+  a hardware one, which was not tried here [unverified].
 
 ## Arabic rules that decide a choice
 
@@ -97,7 +106,9 @@ line is not "not proved" for that need.
   letter with another font and string: do not use `drawtext` for
   Arabic [S66][S65].
 - Revideo, Motion Canvas and PixiJS cut the bottom of Arabic unless
-  padded (`cachePadding`, `padding`).
+  padded (`cachePadding`, `padding`); editly's built-in `title` layer
+  clips the last letter's dots (use its canvas layer); FFmpeg `drawtext`
+  is not used for Arabic.
 
 ## The tools
 
@@ -152,7 +163,8 @@ Proof: proved here (rendered, frames looked at), in part, not proved.
   `ass` for Arabic; averaging sub-frames for blur; whole simple pieces.
 - Cannot: layout and easing beyond expressions; editly needs native
   modules and a virtual display. Speed: 15 s each. Identical runs.
-- Licence: GPL build; editly MIT. Proof: both proved.
+- Licence: GPL build here (see the licence traps); editly MIT. Proof:
+  both proved.
 
 ### Blender: see the studio's 3D guide
 Photoreal 3D with real simulation (falling, pouring, collisions), depth
@@ -227,8 +239,9 @@ decision) [judgment].
 
 ## When the table cannot be filled
 
-- No material and the piece needs real appearance: say what is missing
-  (code-or-generation.md) rather than present a sketch as finished.
+- A piece that must look real and has no real material: build it, and
+  judge it beside its references (light, weight, blur, depth); say what
+  is missing (code-or-generation.md) if it falls short.
 - Two tools fit: the one the series already uses.
 - "Not proved" for the need: render a test frame before promising.
 
