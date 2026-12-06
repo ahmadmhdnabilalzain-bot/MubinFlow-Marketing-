@@ -29,17 +29,12 @@ const read = (a: string): Fixture => loadFixture(a) as Fixture;
 
 /** A document of the fixtures as an agent would submit it. */
 export function submission(artifact: string, version: number, as:
-  "draft" | "for-review", client = CLIENT, keep = false) {
+  "draft" | "for-review", client = CLIENT) {
   const f = read(artifact);
   const { signOff: _s, approval: _a, clientApproval: _c, release: _r,
     ...rest } = f.envelope;
   const row = MARKETING_ARTIFACTS.find((a) => a.id === artifact);
-  // A row that does not list the Arabic editor cannot be reviewed by
-  // the editor yet, so its words are Latin here.
-  const listed = (row?.reviewers as readonly string[] | undefined)
-    ?.includes("arabic-editor") ?? false;
-  const body = listed || keep ? f.body : JSON.parse(JSON.stringify(f.body)
-    .replace(/[\u0600-\u06FF]/g, "a"));
+  const body = f.body;
   return { document: { envelope: { ...rest, client, version, date: DATE,
     author: row?.producer, reviews: [], builtFrom: (rest.builtFrom as
       { artifact: string }[]).filter((b) => b.artifact !== artifact),
@@ -216,7 +211,7 @@ function identity(artifact: string) {
 export async function storeDoc(r: M2aRig, artifact: string, version: number,
   status: string, more: Record<string, unknown> = {}, client = CLIENT,
   latin = false) {
-  const s = submission(artifact, version, "draft", client, true);
+  const s = submission(artifact, version, "draft", client);
   const body = latin ? JSON.parse(JSON.stringify(s.document.body).replace(
     /[\u0600-\u06FF]/g, "a")) : s.document.body;
   const w = await r.ports.store.create(client, "document", { client, body,

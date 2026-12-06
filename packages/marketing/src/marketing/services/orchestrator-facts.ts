@@ -7,9 +7,11 @@ import {
   type MarketingStoredDocument,
 } from "@payroll/contract";
 import {
-  marketingConditions, marketingLevel, marketingScope,
+  marketingCarriesArabic, marketingCatalogueEntry, marketingConditions,
+  marketingLevel, marketingScope,
   type MarketingHaveDoc,
 } from "@payroll/engine/marketing";
+import { marketingRequiredReviewers } from "./orchestrator-reviewers";
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
   type MarketingStoreOps,
@@ -43,13 +45,18 @@ function majorOf(docs: readonly Doc[]): boolean {
   return top?.major === true;
 }
 
-function haveOf(d: Doc): MarketingHaveDoc {
+function haveOf(d: Doc, scope: readonly MarketingServiceId[]):
+  MarketingHaveDoc {
   const e = d.envelope;
+  const row = marketingCatalogueEntry(e.artifact)?.reviewers ?? [];
   return { artifact: e.artifact, version: e.version, status: e.status,
     clientApproved: e.clientApproval !== undefined,
     ...(d.period === undefined ? {} : { period: d.period }),
     ...(d.key === undefined ? {} : { key: d.key }),
     reviewedBy: e.reviews.map((r) => r.by),
+    carriesArabic: marketingCarriesArabic(JSON.stringify(d.body)),
+    requiredReviewers: marketingRequiredReviewers(
+      row, scope),
     approved: e.approval !== undefined };
 }
 
@@ -106,7 +113,7 @@ export async function marketingReadView(ports: MarketingFactsPorts,
         : "no-plan" as const }),
     scope, conditions: held.held, major,
     standing: standing.records.map((r) => r.record), docs: stored,
-    have: stored.map(haveOf),
+    have: stored.map((d) => haveOf(d, scope)),
     arabicCheck: st.record.arabicCheck, replies: st.record.replies,
     regulated: marketingMustReleasePublic(pr.record),
     paidAdvertising: paidOf(pr.record) } });

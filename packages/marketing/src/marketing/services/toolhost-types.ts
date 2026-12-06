@@ -15,7 +15,7 @@ export const MARKETING_TOOL_REASONS = [
   "no-such-document", "wrong-version", "set-by-agent", "version-taken",
   "move-refused", "action-refused", "no-payload", "not-your-task",
   "no-link", "over-quota", "facts-unreadable", "store-failed",
-  "internal", "arabic-unknown", "not-ready", "arabic-review-missing",
+  "internal", "arabic-unknown", "not-ready",
 ] as const;
 /** A reason a tool call is refused. */
 export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];

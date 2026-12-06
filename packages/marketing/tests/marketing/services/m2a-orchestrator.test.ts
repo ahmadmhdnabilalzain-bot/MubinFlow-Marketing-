@@ -256,7 +256,10 @@ describe("orchestrator: Arabic", () => {
     const r = await m2aRig();
     await walkAll(r);
     const l = await r.ports.store.list(CLIENT, "task", (t) =>
-      t.agent === "arabic-editor");
+      t.agent === "arabic-editor" && t.step === "review");
+    const strategy = l.ok && l.records.some((x) =>
+      x.record.artifact === "marketing-strategy");
+    expect(strategy).toBe(true);
     return l.ok ? l.records.length : -1;
   };
   it("asks the Arabic editor to review only what carries Arabic",

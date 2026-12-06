@@ -1,13 +1,13 @@
 // Who must review a document: every reviewer of its row that is in
-// scope, and the Arabic editor whenever the document carries Arabic.
-import { MARKETING_ARTIFACTS } from "@payroll/contract";
+// scope. The Arabic editor is added by the engine, for any document
+// that carries Arabic.
+import {
+  MARKETING_ARABIC_REVIEWER, MARKETING_ARTIFACTS,
+} from "@payroll/contract";
 import type {
   MarketingAgentId, MarketingArtifactId, MarketingServiceId,
 } from "@payroll/contract";
 import { marketingServiceOf } from "@payroll/engine/marketing";
-
-/** The language editor, who reviews only a document that carries Arabic. */
-export const MARKETING_ARABIC_EDITOR: MarketingAgentId = "arabic-editor";
 
 // engine: missing. Which reviewers are "in scope" has no engine rule.
 // Until it has, a reviewer is in scope when one document it produces
@@ -23,20 +23,13 @@ export function marketingReviewerInScope(agent: MarketingAgentId,
   });
 }
 
-/** The reviewers a document of this row needs, in the row's order. */
+/** The reviewers of a row that are in scope, in the row's order, the
+ * Arabic editor left out: the engine asks for the editor when the
+ * document carries Arabic, and for no one else. */
 export function marketingRequiredReviewers(
   reviewers: readonly MarketingAgentId[],
-  scope: readonly MarketingServiceId[], carriesArabic: boolean,
+  scope: readonly MarketingServiceId[],
 ): MarketingAgentId[] {
-  return reviewers.filter((r) => r === MARKETING_ARABIC_EDITOR
-    ? carriesArabic : marketingReviewerInScope(r, scope));
-}
-
-/** The one list the engine is asked with: with or without the editor. */
-export function marketingAskedReviewers(
-  scope: readonly MarketingServiceId[], withEditor: boolean,
-): MarketingAgentId[] {
-  const all = new Set(MARKETING_ARTIFACTS.flatMap((a) => a.reviewers));
-  return [...all].filter((r) => r === MARKETING_ARABIC_EDITOR
-    ? withEditor : marketingReviewerInScope(r, scope));
+  return reviewers.filter((r) => r !== MARKETING_ARABIC_REVIEWER
+    && marketingReviewerInScope(r, scope));
 }

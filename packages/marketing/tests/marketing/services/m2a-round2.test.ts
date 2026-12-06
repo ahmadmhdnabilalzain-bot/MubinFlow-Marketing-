@@ -96,7 +96,7 @@ describe("round 2, 3: one action for one thing asked", () => {
 });
 
 describe("round 2, 4: the Arabic editor is required for Arabic", () => {
-  it("refuses the sign-off of a strategy that holds Arabic", async () => {
+  it("needs the editor's review of a strategy that holds Arabic", async () => {
     const r = await m2aRig();
     const { host } = await runFor(r, "marketing-strategist", "start",
       "marketing-strategy");
@@ -115,7 +115,15 @@ describe("round 2, 4: the Arabic editor is required for Arabic", () => {
     const a = ASK(await sg.host.call("signoff_decide", { client: CLIENT,
       ref: { artifact: "marketing-strategy", version: 1 },
       kind: "sign-off", decision: "pass", openItems: [] }));
-    expect(said(a)).toMatch(/^arabic-review-missing/);
+    expect(said(a)).toMatch(/required review is still missing/);
+    const e = await runFor(r, "arabic-editor", "review",
+      "marketing-strategy");
+    expect(ASK(await e.host.call("review_record", { client: CLIENT,
+      ref: { artifact: "marketing-strategy", version: 1 },
+      verdict: "agree" })).ok).toBe(true);
+    expect(ASK(await sg.host.call("signoff_decide", { client: CLIENT,
+      ref: { artifact: "marketing-strategy", version: 1 },
+      kind: "sign-off", decision: "pass", openItems: [] })).ok).toBe(true);
   });
 });
 

@@ -93,6 +93,7 @@ describe("tool host: signoff_decide", () => {
     await strategy(r);
     await review(r, "creative-director");
     await review(r, "performance-lead");
+    await review(r, "arabic-editor");
     expect(said(await decide(r, "copywriter", "sign-off", "pass")))
       .toMatch(/move-refused/);
     expect((await decide(r, "account-manager", "sign-off", "pass")).ok)
@@ -117,6 +118,7 @@ describe("tool host: signoff_decide", () => {
     await strategy(r);
     await review(r, "creative-director");
     await review(r, "performance-lead");
+    await review(r, "arabic-editor");
     await decide(r, "account-manager", "sign-off", "pass");
     expect(said(await decide(r, "account-manager", "approval", "pass",
       [], "approve"))).toMatch(/move-refused/);

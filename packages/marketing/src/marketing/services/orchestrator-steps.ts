@@ -4,7 +4,7 @@
 // twice and each document takes the answer that suits it.
 import type { MarketingStoredDocument } from "@payroll/contract";
 import {
-  marketingCarriesArabic, marketingCurrent,
+  marketingCurrent,
   marketingNextSteps,
   marketingPlanTriggers,
   type MarketingBlocked,
@@ -14,7 +14,6 @@ import {
   marketingRefuse, type MarketingAnswer, type MarketingStoreOps,
 } from "../ports";
 import type { MarketingView } from "./orchestrator-facts";
-import { marketingAskedReviewers } from "./orchestrator-reviewers";
 
 
 type Doc = MarketingStoredDocument;
@@ -77,35 +76,20 @@ async function letThrough(ops: MarketingStoreOps, client: string) {
       || classified.has(e.id));
 }
 
-function carries(v: MarketingView, s: MarketingStep): boolean {
-  const d = v.docs.find((x: Doc) => x.envelope.artifact === s.artifact
-    && x.envelope.version === s.version);
-  return d !== undefined
-    && marketingCarriesArabic(JSON.stringify(d.body));
-}
-
 type Steps = MarketingAnswer<{ steps: MarketingStep[];
   blocked: MarketingBlocked[] }, "facts-unreadable">;
 
-/** The open steps now, and what cannot move. */
+/** The open steps now, and what cannot move. The engine is asked once:
+ * each document says who must review it, and whether it has Arabic. */
 export function marketingStepsOf(v: MarketingView,
   triggers: readonly MarketingTrigger[]): Steps {
-  const facts = (withEditor: boolean) => ({ client: v.client,
+  const r = marketingNextSteps(v.have, { client: v.client,
     period: v.period, today: v.today, level: v.level,
     ...(v.hold === undefined ? {} : { hold: v.hold }), scope: v.scope,
     major: v.major, conditions: v.conditions, standing: v.standing,
-    paidAdvertising: v.paidAdvertising,
-    triggers: [...triggers], requiredReviewers:
-      marketingAskedReviewers(v.scope, withEditor) });
-  const plain = marketingNextSteps(v.have, facts(false));
-  const full = marketingNextSteps(v.have, facts(true));
-  if (!plain.ok || !full.ok) {
+    paidAdvertising: v.paidAdvertising, triggers: [...triggers] });
+  if (!r.ok) {
     return marketingRefuse("facts-unreadable", "the next steps are refused");
   }
-  const pick = (s: MarketingStep, own: boolean) => s.kind === "start"
-    || carries(v, s) === own;
-  const steps = [...plain.steps.filter((s) => pick(s, false)),
-    ...full.steps.filter((s) => s.kind !== "start" && pick(s, true))];
-  return { ok: true, blocked: plain.blocked,
-    steps };
+  return { ok: true, blocked: r.blocked, steps: r.steps };
 }

@@ -15,9 +15,7 @@ import {
 } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingReadView, type MarketingView } from "./orchestrator-facts";
-import {
-  MARKETING_ARABIC_EDITOR, marketingRequiredReviewers,
-} from "./orchestrator-reviewers";
+import { marketingRequiredReviewers } from "./orchestrator-reviewers";
 import type { MarketingToolEnv } from "./toolhost-types";
 
 type Doc = MarketingStoredDocument;
@@ -27,10 +25,10 @@ type Ports = Pick<MarketingPorts, "clock" | "audit">;
 export function marketingMoveFacts(env: MarketingToolEnv, v: MarketingView,
   d: Doc, major: boolean): MarketingMoveFacts {
   const e = marketingCatalogueEntry(d.envelope.artifact);
-  const arabic = marketingCarriesArabic(JSON.stringify(d.body));
   return { today: v.today, major, newerSignedOff: false,
+    carriesArabic: marketingCarriesArabic(JSON.stringify(d.body)),
     requiredReviewers: marketingRequiredReviewers(
-      (e?.reviewers ?? []) as MarketingAgentId[], v.scope, arabic) };
+      (e?.reviewers ?? []) as MarketingAgentId[], v.scope) };
 }
 
 /** Writes the audit entry of a move, once for each move. */
@@ -76,16 +74,6 @@ export async function marketingFindDoc(ops: MarketingStoreOps,
     .localeCompare(a.record.period ?? ""))[0]) ?? null;
 }
 
-// engine: missing. Until the status machine takes the Arabic editor as
-// a reviewer of any document that carries Arabic, the host refuses the
-// sign-off of one the editor has not reviewed. (contract: missing: the
-// envelope refuses a review by an agent its row does not list, so the
-// editor's review cannot be stored for such a document yet.)
-function arabicUnreviewed(env: MarketingToolEnv, d: Doc): boolean {
-  return marketingCarriesArabic(JSON.stringify(d.body))
-    && !d.envelope.reviews.some((r) => r.by === MARKETING_ARABIC_EDITOR);
-}
-
 /** Applies one move to a stored document, in a transaction. */
 export async function marketingMoveStored(env: MarketingToolEnv,
   ref: { artifact: string; version: number }, move: MarketingMove,
@@ -99,10 +87,6 @@ export async function marketingMoveStored(env: MarketingToolEnv,
     if (!got) return marketingRefuse("no-such-document",
       "no such document");
     const d = got.record;
-    if (move.kind === "sign-off" && arabicUnreviewed(env, d)) {
-      return marketingRefuse("arabic-review-missing", "the Arabic "
-        + "editor has not reviewed words that carry Arabic");
-    }
     const facts = marketingMoveFacts(env, view.view, d,
       d.major ?? view.view.major);
     const moved = marketingApplyMove(d.envelope, move, facts);
