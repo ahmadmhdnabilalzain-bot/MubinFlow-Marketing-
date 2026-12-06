@@ -18,6 +18,7 @@ export const MARKETING_TOOL_REASONS = [
   "no-link", "over-quota", "facts-unreadable", "store-failed",
   "internal", "arabic-unknown", "not-ready", "arabic-review-missing",
   "render-refused", "not-rendered", "not-connected", "over-size",
+  "not-offered", "source-refused",
 ] as const;
 /** A reason a tool call is refused. */
 export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];
@@ -25,7 +26,7 @@ export type MarketingToolReason = (typeof MARKETING_TOOL_REASONS)[number];
 /** The ports the tool host works through. */
 export type MarketingToolPorts = Pick<MarketingPorts,
   "store" | "clock" | "audit" | "notify" | "connector" | "files"
-  | "media" | "viewer">;
+  | "media" | "viewer" | "publicFigures">;
 
 /** What the host knows of a run, and the input never says. */
 export type MarketingToolRun = {
