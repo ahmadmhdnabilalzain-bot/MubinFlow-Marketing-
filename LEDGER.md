@@ -518,3 +518,28 @@ The owner's words are in
 - Before a piece is made the engine estimates its cost; it does not
   start what the remaining budget cannot pay for at twice that
   estimate. A generation that fails is not charged to the client.
+
+### 4g. Boosting money and the margin (owner, 2026-12-06)
+
+The owner's words are in
+`docs/direction/2026-12-06-owner-direction-8.md`.
+
+- **Boosting money leaves the client's own account directly.** This
+  confirms the reading in 4d: each advertising platform charges the
+  client and invoices the client. The module never holds it.
+- **The set-up is done for the client, once.** Linking each
+  platform, opening an advertising account where the client has
+  none, and putting the payment method on it are one guided set-up
+  at the start, with a person at the operator helping where the
+  client wants. The client signs in and types the card on the
+  platform's own page; the operator and the module never receive a
+  card number or a platform password.
+- **The multiplier is three, by the lead's call.** The owner left
+  the choice between two and three to the lead. At two, half of what
+  the client pays is margin, and from it come the card fees, the
+  exchange between dollar costs and dirham charges, generations that
+  fail or are unusable and are not charged, and the providers' fixed
+  monthly fees, which with few clients can take all of it. At three
+  those are covered with room. It stays a setting; the meter reports
+  the real margin per client each month, so it can come down on
+  evidence.
