@@ -64,9 +64,18 @@ Read each row as "topic: file".
 The 2026-12-06 corrections added the `Acting alone` section in
 `SKILL.md` and the automated UX checks playbook.
 
+## Alignment pass (2026-12-06)
+
+Event names follow the measurement pack's event taxonomy. Release
+wording follows `docs/standards/hand-offs.md`: sign-off by agents,
+release by a person or inside a standing release (maintenance mandate).
+Templates carry the standard header and the Open items and Hand-off
+sections. Reconciliation tolerance and spam-rate targets link to their
+homes. The booking-page example uses the fixture figures.
+
 ## Source layout
 
-`sources.md` holds all 150 cited pages as `[S..]` tags.
+`sources.md` holds all cited pages as `[S..]` tags.
 
 ## What remains
 

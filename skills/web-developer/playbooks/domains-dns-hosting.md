@@ -44,8 +44,10 @@ certificate trouble, or domain renewal.
      `rua` mailbox, read reports for two to four weeks, then
      `quarantine`, then `reject` when all legitimate senders align. [S113]
      DMARC is specified by RFC 9989, which obsoletes RFC 7489. [S113]
-   - Bulk senders to Gmail need SPF, DKIM and DMARC, spam rate under
-     0.30%, one-click unsubscribe on marketing mail. [S111] Yahoo adds
+   - Bulk senders to Gmail need SPF, DKIM and DMARC and one-click
+     unsubscribe on marketing mail. [S111] The spam-rate target is the
+     one in the crm-email-specialist pack's deliverability playbook:
+     aim under 0.10 per cent and never reach 0.30. Yahoo adds
      the same expectations and processing unsubscribes within two
      days. [S112] Hand marketing-email set-up detail to the
      crm-email-specialist.

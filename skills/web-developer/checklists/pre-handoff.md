@@ -54,6 +54,6 @@ passes or fails on evidence; link the evidence in the `qa-report`.
 
 ## Release
 - [ ] Restore point taken; rollback steps and time written.
-- [ ] Release slot agreed; smoke test steps listed.
+- [ ] Release slot proposed to the person who releases; smoke test steps listed.
 - [ ] Hand-over notes followed once from the top and attached.
 - [ ] `qa-report` complete with evidence for each line.

@@ -5,8 +5,9 @@ Verified: 2026-12-06
 **Trigger**: a `measurement-plan` arrives for a page or site, an ad
 platform needs a new conversion, or a report shows events missing.
 **Inputs**: `measurement-plan` (events, names, UTM rules),
-`landing-page-build` in progress, access to the tag manager, analytics
-property and each ad account (ask the ppc-specialist for the pixel IDs).
+`access-checklist` (tag manager, analytics, ad accounts),
+`landing-page-build` in progress; ask the ppc-specialist for the pixel
+IDs.
 **Output**: tracking section of the `landing-page-build` and a
 tracking test log inside the `qa-report`.
 
@@ -97,10 +98,13 @@ For each event:
   second check when the platform needs a page and the page is reachable
   only after submission and fires once per session.
 - **WhatsApp click as conversion?** A click is intent, not a lead.
-  Track as `contact` or a micro conversion, and count a lead only when
-  the CRM receives a message; confirm with the marketing-analyst.
-- **Phone call clicks**: track `tel:` link clicks as an event; call
-  tracking numbers need the ppc-specialist.
+  Send `click_whatsapp` as a secondary event, and count a lead only
+  when the CRM receives a message; confirm with the marketing-analyst.
+- **Phone call clicks**: send `click_to_call` for `tel:` taps; call
+  tracking numbers need the ppc-specialist. Event names come from the
+  event taxonomy of the [measurement](../../measurement/SKILL.md) pack
+  (`generate_lead`, `click_to_call`, `click_whatsapp`,
+  `booking_confirmed`); the plan's names win if they differ.
 
 ## Keeping campaign parameters
 

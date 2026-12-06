@@ -23,14 +23,15 @@ more than AED 45 each, so the page must measure calls and chats.
 
 Read each row as "check: result".
 
-## Changes (all on staging, Tier 2, proposed to the operations-manager)
+## Changes (all on staging, Tier 2, prepared for the operations-manager's
+sign-off and a person's release)
 
 1. Remove the plugin's tag and the second container; one container
    remains. Done when page source shows one container ID.
 2. Data layer: on the server success of the quote form push
    `generate_lead` with `event_id`; remove the thank-you URL trigger.
-3. Add a click trigger for links starting `tel:` sending `call_click`
-   and for `wa.me` sending `whatsapp_click`.
+3. Add a click trigger for links starting `tel:` sending `click_to_call`
+   and for `wa.me` sending `click_whatsapp`.
 4. Add hidden fields for gclid and UTMs, filled from first-party
    storage; send to the dispatcher's sheet; add the gclid so the
    ppc-specialist can import booked jobs later (offline import uses the
@@ -48,25 +49,27 @@ Read each row as "check: result".
 |--------|---------------|-----------|------------|
 | Submit quote | generate_lead x1 | x1 | conversion x1 |
 | Reload thanks | none | none | none |
-| Tap call | call_click x1 | x1 | secondary x1 |
-| Tap WhatsApp | whatsapp_click x1 | x1 | secondary x1 |
+| Tap call | click_to_call x1 | x1 | secondary x1 |
+| Tap WhatsApp | click_whatsapp x1 | x1 | secondary x1 |
 | Consent denied | no ad tags | none | none |
 
 Read each row as "action: result per tool".
 
 ## Decision
 
-Proposal sent: release out of hours 2026-12-06 after 22:00; rollback by
-restoring the container version "daleel v3". The ppc-specialist sets
+Proposal sent: a person releases out of hours 2026-12-06 after 22:00;
+rollback by restoring the container version "daleel v3". The
+ppc-specialist sets
 call and chat as secondary conversions and the lead as primary; the
 marketing-analyst compares counts after 7 days and the dispatcher's
-sheet should agree within about 15%. [judgment]
+sheet should agree within the tolerance in the measurement pack
+(event taxonomy and data-quality checklist files).
 
 ## What a senior notices
 
 - Emergency jobs: no challenge widget on the call path, only honeypot
   and rate limit.
-- Capacity: a quick flag on the page lets Khalid pause the form when
+- Capacity: a quick flag on the page lets Khalid stop the form when
   technicians are full (a single setting, listed in the hand-over).
 - Call tracking numbers need a vendor and the ppc-specialist; not part
   of this change.

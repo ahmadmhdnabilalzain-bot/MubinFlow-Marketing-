@@ -3,15 +3,23 @@
 Fictional client from the fixture list. Numbers are invented.
 
 ```
-# QA report: Rimal Roastery, new gift-box collection page + checkout
-# change (Shopify theme v2026.12.1)
+# QA report (`qa-report`)
+
+- Client: Rimal Roastery (fictional)
+- Version: v1, 2026-12-05
+- Author: `web-developer`
+- Status: in review
+- Built from: `landing-page-build` v1 (gift-box collection, Shopify
+  theme v2026.12.1), `measurement-plan` v2
+- Reviews: `marketing-analyst`: agree, 2026-12-05
+- Sign-off: pending, `operations-manager`
 
 ## 1. Scope
 - Staging theme preview, 2026-12-05, tester: web-developer.
 - URLs: /collections/gift-boxes, 3 product pages, cart, checkout, the
   Arabic versions.
-- Not tested: live card payment (done after release with one refunded
-  order).
+- Not tested: live card payment (planned after a person releases, one
+  refunded order).
 
 ## 2. Result in one line
 - Pass with accepted defects: 0 blocker, 1 major, 3 minor.
@@ -42,8 +50,8 @@ Fictional client from the fixture list. Numbers are invented.
 ## 7. Speed
 - Collection page, throttled mobile: LCP 2.9 s (target 2.5), CLS 0.04,
   weight 1.4 MB against 1.5 MB budget. Cause: hero 310 KB JPEG.
-  Fix proposed: AVIF 70 KB. Major defect, accepted for release with
-  the fix scheduled 2026-12-07. [judgment]
+  Fix proposed: AVIF 70 KB. Major defect, accepted for a person's
+  release with the fix scheduled 2026-12-07. [judgment]
 
 ## 8. Accessibility
 - Automated scan: missing alt on 6 gift-box images (fixed); contrast
@@ -76,7 +84,20 @@ Fictional client from the fixture list. Numbers are invented.
 - D3 minor: alt text. Fixed.
 - D4 minor: sticky bar over focus. Fixed.
 
-## 15. Decision
-- Recommend release with D1 accepted. Operations-manager: decision and
-  date to be entered.
+## 15. Automated UX checks
+- Run 2026-12-05 on 5 pages, 4 widths, 2 languages: no horizontal
+  scroll; 2 flagged links were firewall false alarms; lab LCP as in
+  section 7.
+
+## Open items
+| Item | Owner | Due |
+|------|-------|-----|
+| D1 hero 310 KB to AVIF 70 KB, accepted | web-developer | 12-07 |
+| Real card test, one refunded order | web-developer | release |
+
+## Hand-off
+| To | What they do next | By |
+|----|-------------------|----|
+| operations-manager | sign off with D1 accepted; a person releases | 12-06 |
+| ppc-specialist | start the gift campaign once released | 12-06 |
 ```

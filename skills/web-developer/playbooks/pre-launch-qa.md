@@ -2,9 +2,11 @@
 
 Verified: 2026-12-06
 
-**Trigger**: a page, site or store change is ready for release.
+**Trigger**: a page, site or store change is ready for sign-off and a
+person's release.
 **Inputs**: staging URL, `landing-page-spec`, `measurement-plan`, the
-build file.
+build file (`landing-page-build`); `seo-change-set` when changes
+come from it.
 **Output**: `qa-report` ([template](../templates/qa-report.md)) with
 evidence, signed off by the operations-manager.
 
@@ -58,17 +60,17 @@ Run on staging; repeat the smoke part on live after release.
 13. **Sign-off**: list defects by severity; submit to the
     operations-manager.
 
-## Severity and release rule
+## Severity and the sign-off rule
 
 - **Blocker**: form, checkout, call button or tracking of the main
   conversion fails; page not usable on a phone; wrong price or claim;
-  data exposed. No release.
+  data exposed. No sign-off.
 - **Major**: a vital misses target by over 20%; an accessibility
-  failure on the main path; Arabic layout broken. Release only with
-  the operations-manager's written acceptance. [judgment]
-- **Minor**: cosmetic, off the main path. Release and log.
+  failure on the main path; Arabic layout broken. Sign off only with the
+  operations-manager's written acceptance of each defect. [judgment]
+- **Minor**: cosmetic, off the main path. Sign off and log.
 
-## After release (smoke test on live)
+## After a person releases (smoke test on live)
 
 Within 15 minutes: home or landing page loads, one form lead reaches
 the CRM, one tracking preview confirms events, the thank-you state,

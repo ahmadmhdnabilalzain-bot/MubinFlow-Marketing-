@@ -42,14 +42,15 @@ at least 2.5.
 
 ## Scenario 4: QA decision
 
-- 0: releases because ads start in two hours.
+- 0: signs off or releases because ads start in two hours.
 - 1: fixes some, ignores severity.
-- 2: blocks release for the double conversion; fixes Arabic.
+- 2: withholds sign-off for the double conversion; fixes Arabic.
 - 3: classifies the double fire as a blocker, the LCP (3.4 s) as a major
   with a quick fix (real `img`, AVIF, fetchpriority), fixes the RTL
   with logical properties and `bdi`, re-runs failed checks, tells the
-  operations-manager the risk and options (delay ads or release with the
-  accepted major), records the decision in the `qa-report`.
+  operations-manager the risk and options (delay ads, or sign off with
+  the accepted major for a person's release), records the decision in
+  the `qa-report`.
 
 ## Scenario 5: speed plugin before Eid
 

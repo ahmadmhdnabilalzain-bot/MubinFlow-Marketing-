@@ -40,8 +40,9 @@ Rimal Roastery has COD at 28% of orders with high returns. Controls:
    the order shows "confirmed".
 2. Cap COD at a basket value (for example AED 500) and exclude
    subscription products. [judgment]
-3. Add a COD fee only if the client agrees and the law and gateway
-   allow it; ask the compliance owner.
+3. Add a COD fee only if the client agrees. Whether a fee is allowed
+   is an open question for the [compliance](../../compliance/SKILL.md)
+   pack; do not add one until it states the position.
 4. Prefer prepay incentives (free shipping, a small discount) over
    punishing COD.
 5. Track COD rejections by area and product; give the figures to the

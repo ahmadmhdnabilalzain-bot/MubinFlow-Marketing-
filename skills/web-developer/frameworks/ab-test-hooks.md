@@ -1,6 +1,7 @@
 # A/B test hooks
 
-Use when the cro-specialist plans an experiment on a page you build.
+Use when an `experiment-plan` from the cro-specialist asks for hooks on
+a page you build.
 The cro-specialist owns hypothesis and statistics (see the
 [measurement](../../measurement/SKILL.md) pack); you own the hooks that
 make a clean test possible.
@@ -62,7 +63,7 @@ let the cro-specialist and the client choose.
   dozen visits a month; tell the cro-specialist to test sequentially or
   to use a larger change. [judgment]
 - Never test price, regulated claims or consent wording without client
-  approval of every variant.
+  client approval of every variant.
 - Cache layers can serve one variant to everyone; bypass the cache for
   the experiment cookie, or serve variants from the edge.
 
