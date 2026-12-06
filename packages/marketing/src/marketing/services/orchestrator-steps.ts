@@ -1,10 +1,9 @@
 // The engine's list of open steps for a view, with the triggers that
-// call for work. The reviewers asked are those in scope, and the Arabic
-// editor only on a document that carries Arabic, so the engine is asked
-// twice and each document takes the answer that suits it.
+// call for work. The reviewers asked are those in scope; a version that
+// carries Arabic is marked so, and the engine adds the Arabic editor.
 import type { MarketingStoredDocument } from "@payroll/contract";
 import {
-  marketingCarriesArabic, marketingCurrent,
+  marketingCurrent,
   marketingNextSteps,
   marketingPlanSlots,
   marketingPlanTriggers,
@@ -81,37 +80,24 @@ async function letThrough(ops: MarketingStoreOps, client: string) {
       || classified.has(e.id));
 }
 
-function carries(v: MarketingView, s: MarketingStep): boolean {
-  const d = v.docs.find((x: Doc) => x.envelope.artifact === s.artifact
-    && x.envelope.version === s.version);
-  return d !== undefined
-    && marketingCarriesArabic(JSON.stringify(d.body));
-}
-
 type Steps = MarketingAnswer<{ steps: MarketingStep[];
   blocked: MarketingBlocked[] }, "facts-unreadable">;
 
-/** The open steps now, and what cannot move. */
+/** The open steps now, and what cannot move. The engine adds the Arabic
+ * editor to the reviewers of any version that carries Arabic. */
 export function marketingStepsOf(v: MarketingView,
   triggers: readonly MarketingTrigger[]): Steps {
-  const facts = (withEditor: boolean) => ({ client: v.client,
+  const r = marketingNextSteps(v.have, { client: v.client,
     period: v.period, today: v.today, level: v.level,
     ...(v.hold === undefined ? {} : { hold: v.hold }), scope: v.scope,
     major: v.major, conditions: v.conditions, standing: v.standing,
-    paidAdvertising: v.paidAdvertising,
-    triggers: [...triggers], requiredReviewers:
-      marketingAskedReviewers(v.scope, withEditor) });
-  const plain = marketingNextSteps(v.have, facts(false));
-  const full = marketingNextSteps(v.have, facts(true));
-  if (!plain.ok || !full.ok) {
+    paidAdvertising: v.paidAdvertising, triggers: [...triggers],
+    requiredReviewers: marketingAskedReviewers(v.scope, false) });
+  if (!r.ok) {
     return marketingRefuse("facts-unreadable", "the next steps are refused");
   }
-  const pick = (s: MarketingStep, own: boolean) => s.kind === "start"
-    || carries(v, s) === own;
-  const steps = [...plain.steps.filter((s) => pick(s, false)),
-    ...full.steps.filter((s) => s.kind !== "start" && pick(s, true))];
   const held = marketingPlanSlots(released(v)).blocked.map((b) => ({
     artifact: b.artifact, version: b.version, period: b.period, key: b.key,
     why: b.why }));
-  return { ok: true, blocked: [...plain.blocked, ...held], steps };
+  return { ok: true, blocked: [...r.blocked, ...held], steps: r.steps };
 }

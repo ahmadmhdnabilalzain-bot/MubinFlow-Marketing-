@@ -64,19 +64,31 @@ describe("the Arabic editor is a required reviewer of a document with Arabic",
     });
   });
 
-describe("the editor is never the author of what it reviews", () => {
+describe("what the editor wrote needs no review of its Arabic by it", () => {
   const e = authoredByEditor;
+  const rows = [...e.reviewers].filter((r) => r !== ED) as string[];
   it("there is a document the editor writes", () => {
     expect(e).toBeDefined();
   });
-  it("with Arabic, submit, review and sign-off are refused", () => {
-    const asked = { carriesArabic: true };
-    expect(code(run(e, envelope(e), { kind: "submit", by: ED }, asked)))
+  it("with Arabic, it is submitted and signed off without the editor",
+    () => {
+      const asked = { carriesArabic: true };
+      expect(code(run(e, envelope(e), { kind: "submit", by: ED }, asked)))
+        .toBe("ok");
+      expect(code(run(e, inReview(e, rows), signOff(e), asked)))
+        .toBe("ok");
+    });
+  it("the editor still does not review it", () => {
+    expect(code(run(e, inReview(e), review(ED), { carriesArabic: true })))
       .toBe("arabic-editor-is-author");
-    expect(code(run(e, inReview(e), review(ED), asked)))
-      .toBe("arabic-editor-is-author");
-    expect(code(run(e, inReview(e, [...e.reviewers] as string[]),
-      signOff(e), asked))).toBe("arabic-editor-is-author");
+  });
+  it("its next steps never ask the editor, and reach the signer", () => {
+    const d = { artifact: e.id, version: 1, status: "in-review" as const,
+      clientApproved: false, carriesArabic: true, reviewedBy: rows };
+    const r = marketingNextSteps([d as never], nextFacts());
+    const own = r.ok ? r.steps.filter((s) => s.artifact === e.id) : [];
+    expect(own.some((s) => s.kind === "review" && s.by === ED)).toBe(false);
+    expect(own.map((s) => s.kind)).toContain("sign-off");
   });
   it("without Arabic, nothing changes", () => {
     expect(code(run(e, envelope(e), { kind: "submit", by: ED }))).toBe("ok");
@@ -148,17 +160,18 @@ describe("the list asks for the editor's review", () => {
     expect(kinds(ask(doc, { requiredReviewers: [] })))
       .toEqual([`review:${one[0]}`]);
   });
-  it("a document the editor wrote is blocked with that reason", () => {
-    for (const status of ["draft", "in-review", "changes-requested"]) {
-      const r = ask(docOf(authoredByEditor.id, { status: status as never,
-        carriesArabic: true }));
-      expect(r.ok && r.steps.filter((s) => s.artifact
-        === authoredByEditor.id)).toEqual([]);
-      expect(r.ok && r.blocked).toMatchObject([{
-        artifact: authoredByEditor.id,
-        why: expect.stringMatching(/Arabic editor.*author/) }]);
-    }
-  });
+  it("a document the editor wrote is not blocked, and not reviewed",
+    () => {
+      for (const status of ["draft", "in-review", "changes-requested"]) {
+        const r = ask(docOf(authoredByEditor.id, { status: status as never,
+          carriesArabic: true }));
+        const own = r.ok ? r.steps.filter((s) => s.artifact
+          === authoredByEditor.id) : [];
+        expect(own.length).toBeGreaterThan(0);
+        expect(own.some((s) => s.kind === "review" && s.by === ED))
+          .toBe(false);
+      }
+    });
   it("the same document without Arabic moves as before", () => {
     const r = ask(docOf(authoredByEditor.id, { status: "draft" }));
     expect(r.ok && r.steps.some((s) => s.artifact === authoredByEditor.id))

@@ -6,7 +6,7 @@ import {
   MARKETING_RENDER_LIMITS, type MarketingRenderOutput,
 } from "@payroll/contract";
 import {
-  marketingOk, marketingRefuse, MARKETING_FILE_MAX_BYTES,
+  marketingOk, marketingRefuse, marketingFileLimit,
   type MarketingFiles, type MarketingFilePurposeId,
 } from "@payroll/marketing/marketing";
 import { frameAt, sheet } from "./ff";
@@ -17,12 +17,15 @@ type Put = { purpose: MarketingFilePurposeId; extension: string };
 export async function putFile(files: MarketingFiles, client: string,
   file: string, how: Put, max: number) {
   const size = fs.statSync(file).size;
-  if (size > Math.min(max, MARKETING_FILE_MAX_BYTES)) {
+  const most = Math.min(max, marketingFileLimit(how.purpose));
+  if (size > most) {
     return marketingRefuse("render-refused", `the file is ${size} bytes; `
-      + `the store takes at most ${Math.min(max, MARKETING_FILE_MAX_BYTES)}`);
+      + `the store takes at most ${most}`);
   }
+  const read = fs.readFileSync(file);
+  // A view over the buffer read: a film's bytes are not copied again.
   const r = await files.put(client, { ...how,
-    bytes: new Uint8Array(fs.readFileSync(file)) });
+    bytes: new Uint8Array(read.buffer, read.byteOffset, read.length) });
   return r.ok ? marketingOk({ ref: r.ref })
     : marketingRefuse("render-refused", `the file was not kept: ${r.message}`);
 }
